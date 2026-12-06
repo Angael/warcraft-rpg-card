@@ -14,6 +14,7 @@ import type {
   HandbookEntry,
   IngredientEntry,
   ItemEntry,
+  Page,
   PathLevelEntry,
   PathOptionEntry,
   RaceEntry,
@@ -42,12 +43,14 @@ export interface RaceFile {
   }[];
 }
 
+export interface ContentTalentTier {
+  tier: NestedEntry<TalentTierEntry>;
+  talents: NestedEntry<TalentEntry>[];
+}
+
 export interface ClassFile {
   class: ContentEntry<ClassEntry>;
-  talentTiers: {
-    tier: NestedEntry<TalentTierEntry>;
-    talents: NestedEntry<TalentEntry>[];
-  }[];
+  talentTiers: ContentTalentTier[];
 }
 
 export interface PathFile {
@@ -57,6 +60,7 @@ export interface PathFile {
     level: NestedEntry<PathLevelEntry>;
     options: NestedEntry<PathOptionEntry>[];
   }[];
+  talentTiers: ContentTalentTier[];
 }
 
 export interface SchoolFile {
@@ -70,32 +74,46 @@ export interface EntryListFile<E extends HandbookEntry> {
 
 export type SkillsFile = EntryListFile<SkillEntry>;
 export type KeywordsFile = EntryListFile<RuleEntry & { kind: "keyword" }>;
-export type RulesFile = EntryListFile<
-  RuleEntry & { kind: "rule" | "supplement" }
->;
+export interface RulesFile {
+  entries: (
+    | ContentEntry<RuleEntry & { kind: "rule" }>
+    | {
+        supplement: ContentEntry<RuleEntry & { kind: "supplement" }>;
+        abilities: NestedEntry<AbilityEntry>[];
+      }
+  )[];
+}
 export type ItemsFile = EntryListFile<ItemEntry>;
 export type TablesFile = EntryListFile<TableEntry>;
-export type CreaturesFile = EntryListFile<CreatureEntry>;
-export type LeftoversFile = EntryListFile<HandbookEntry>;
+export interface CreaturesFile {
+  creatures: {
+    creature: ContentEntry<CreatureEntry>;
+    abilities: NestedEntry<AbilityEntry>[];
+  }[];
+}
+export interface LeftoversFile extends EntryListFile<HandbookEntry> {
+  reasons: Record<string, string>;
+}
 
 export interface CraftingFile {
-  recipes: ContentEntry<RecipeEntry>[];
+  recipes: {
+    recipe: ContentEntry<RecipeEntry>;
+    abilities: NestedEntry<AbilityEntry>[];
+  }[];
   ingredients: ContentEntry<IngredientEntry>[];
 }
 
 export interface MetaFile {
-  /** Source chunk IDs and ranges, with entry IDs in original within-chunk order. */
+  /** Original chapter ranges and extraction notes for source coverage checks. */
   chunks: Record<
     string,
-    Pick<HandbookChunk, "pageStart" | "pageEnd" | "leftovers"> & {
-      entryIds: string[];
-    }
+    Pick<HandbookChunk, "pageStart" | "pageEnd" | "leftovers">
   >;
   /** Original chapter mechanics where they differed from the effective overlay. */
   chapterMechanics: Record<string, AbilityMechanics | null>;
 }
 
-export type ContentFile =
+export type ContentData =
   | RaceFile
   | ClassFile
   | PathFile
@@ -110,68 +128,116 @@ export type ContentFile =
   | CraftingFile
   | MetaFile;
 
+export interface ContentFile {
+  /** Path relative to the content directory, used as the page-order tiebreaker. */
+  path: string;
+  data: ContentData;
+}
+
+function entriesInFile(file: ContentData): ContentEntry[] {
+  const entries: ContentEntry[] = [];
+
+  function add(entry: ContentEntry, parentId?: string) {
+    entries.push(parentId === undefined ? entry : { ...entry, parentId });
+  }
+
+  function addAbilities(
+    parent: ContentEntry,
+    abilities: NestedEntry<AbilityEntry>[],
+  ) {
+    for (const ability of abilities) add(ability, parent.id);
+  }
+
+  function addTiers(parentId: string, tiers: ContentTalentTier[]) {
+    for (const { tier, talents } of tiers) {
+      add(tier, parentId);
+      for (const talent of talents) add(talent, tier.id);
+    }
+  }
+
+  if ("race" in file) {
+    add(file.race);
+    addAbilities(file.race, file.abilities);
+    for (const { origin, abilities } of file.origins) {
+      add(origin, file.race.id);
+      addAbilities(origin, abilities);
+    }
+  } else if ("class" in file) {
+    add(file.class);
+    addTiers(file.class.id, file.talentTiers);
+  } else if ("path" in file) {
+    add(file.path, file.path.classId);
+    for (const { level, options } of file.levels) {
+      add(level, file.path.id);
+      for (const option of options) add(option, level.id);
+    }
+    addTiers(file.path.id, file.talentTiers);
+  } else if ("school" in file) {
+    add(file.school);
+    addAbilities(file.school, file.abilities);
+  } else if ("entries" in file) {
+    for (const entry of file.entries) {
+      if ("supplement" in entry) {
+        add(entry.supplement);
+        addAbilities(entry.supplement, entry.abilities);
+      } else {
+        add(entry);
+      }
+    }
+  } else if ("creatures" in file) {
+    for (const { creature, abilities } of file.creatures) {
+      add(creature);
+      addAbilities(creature, abilities);
+    }
+  } else if ("recipes" in file) {
+    for (const { recipe, abilities } of file.recipes) {
+      add(recipe);
+      addAbilities(recipe, abilities);
+    }
+    for (const ingredient of file.ingredients) add(ingredient);
+  }
+  return entries;
+}
+
 export function flattenContent(files: readonly ContentFile[]): {
   entries: HandbookEntry[];
   grants: Record<string, Grant[]>;
   mechanics: Record<string, AbilityMechanics>;
 } {
-  const entries: HandbookEntry[] = [];
   const grants: Record<string, Grant[]> = {};
   const mechanics: Record<string, AbilityMechanics> = {};
-  const meta = files.find((file) => "chunks" in file);
+  const meta = files.map(({ data }) => data).find((data) => "chunks" in data);
+  const groups = files.map(({ path, data }) => {
+    const entries = entriesInFile(data);
+    return {
+      path,
+      entries,
+      firstPage: entries.reduce<Page>(
+        (lowest, entry) => Math.min(lowest, entry.page),
+        Number.POSITIVE_INFINITY,
+      ),
+    };
+  });
+  groups.sort((a, b) => {
+    if (a.firstPage !== b.firstPage) return a.firstPage - b.firstPage;
+    if (a.path === b.path) return 0;
+    return a.path < b.path ? -1 : 1;
+  });
 
-  function add(source: ContentEntry, parentId?: string) {
-    const { grants: entryGrants, mechanics: entryMechanics, ...entry } = source;
-    if (entryGrants !== undefined) grants[entry.id] = entryGrants;
-    if (entryMechanics !== undefined) mechanics[entry.id] = entryMechanics;
+  const entries = groups.flatMap((group) =>
+    group.entries.map(
+      ({ grants: entryGrants, mechanics: entryMechanics, ...entry }) => {
+        if (entryGrants !== undefined) grants[entry.id] = entryGrants;
+        if (entryMechanics !== undefined) mechanics[entry.id] = entryMechanics;
 
-    const chapterMechanics = meta?.chapterMechanics[entry.id];
-    const originalMechanics =
-      chapterMechanics === undefined ? entryMechanics : chapterMechanics;
-    if (parentId !== undefined) entry.parentId = parentId;
-    if (originalMechanics)
-      Object.assign(entry, { mechanics: originalMechanics });
-    entries.push(entry);
-  }
-
-  for (const file of files) {
-    if ("race" in file) {
-      add(file.race);
-      for (const ability of file.abilities) add(ability, file.race.id);
-      for (const { origin, abilities } of file.origins) {
-        add(origin, file.race.id);
-        for (const ability of abilities) add(ability, origin.id);
-      }
-    } else if ("class" in file) {
-      add(file.class);
-      for (const { tier, talents } of file.talentTiers) {
-        add(tier, file.class.id);
-        for (const talent of talents) add(talent, tier.id);
-      }
-    } else if ("path" in file) {
-      add(file.path, file.path.classId);
-      for (const { level, options } of file.levels) {
-        add(level, file.path.id);
-        for (const option of options) add(option, level.id);
-      }
-    } else if ("school" in file) {
-      add(file.school);
-      for (const ability of file.abilities) add(ability, file.school.id);
-    } else if ("entries" in file) {
-      for (const entry of file.entries) add(entry);
-    } else if ("recipes" in file) {
-      for (const entry of file.recipes) add(entry);
-      for (const entry of file.ingredients) add(entry);
-    }
-  }
-
-  if (meta) {
-    const ids = Object.values(meta.chunks).flatMap(({ entryIds }) => entryIds);
-    const order = new Map(ids.map((id, index) => [id, index]));
-    entries.sort(
-      (a, b) =>
-        (order.get(a.id) ?? ids.length) - (order.get(b.id) ?? ids.length),
-    );
-  }
+        const chapterMechanics = meta?.chapterMechanics[entry.id];
+        const originalMechanics =
+          chapterMechanics === undefined ? entryMechanics : chapterMechanics;
+        if (originalMechanics)
+          Object.assign(entry, { mechanics: originalMechanics });
+        return entry;
+      },
+    ),
+  );
   return { entries, grants, mechanics };
 }

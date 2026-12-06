@@ -360,5 +360,183 @@
         }
       ]
     }
+  ],
+  "talentTiers": [
+    {
+      "tier": {
+        "id": "talentTier:lowca_demonow:5",
+        "kind": "talentTier",
+        "name": "Poziom 5",
+        "page": 414,
+        "text": "",
+        "level": 5,
+        "classId": "class:lowca_demonow"
+      },
+      "talents": [
+        {
+          "id": "talent:lowca_demonow:5:demoniczna_wytrzymalosc",
+          "kind": "talent",
+          "name": "Demoniczna wytrzymałość",
+          "page": 414,
+          "text": "zwiększa Pancerz o 1 oraz Maksymalne Życie o 4. Zapewnia +5 bonusu do „Atletyki” i „Wytrzymałości”.",
+          "classId": "class:lowca_demonow",
+          "level": 5,
+          "activation": "pasywna",
+          "grants": [
+            {
+              "kind": "armor",
+              "amount": 1
+            },
+            {
+              "kind": "resourceMax",
+              "resource": "health",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "talent:lowca_demonow:5:zemsta_nie_zna_leku",
+          "kind": "talent",
+          "name": "Zemsta nie zna lęku",
+          "page": 414,
+          "text": "zwiększa Odwagę o 20, jak również szansę na Koncentrację o +10. Jeśli przynajmniej 3 wrogie istoty znajdują się w zasięgu do 10 j, wszystkie zadawane przez postać obrażenia rosną o +1. [istoty duże liczą się jako 2 istoty dla tego efektu, a bardzo duże i większe na 3]",
+          "classId": "class:lowca_demonow",
+          "level": 5,
+          "activation": "pasywna"
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:lowca_demonow:10",
+        "kind": "talentTier",
+        "name": "Poziom 10",
+        "page": 414,
+        "text": "",
+        "level": 10,
+        "classId": "class:lowca_demonow"
+      },
+      "talents": [
+        {
+          "id": "talent:lowca_demonow:10:postrach_wirujacej_otchlani",
+          "kind": "talent",
+          "name": "Postrach Wirującej Otchłani",
+          "page": 414,
+          "text": "pozwala na [[wykupienie zdolności|rule:wydawanie_punktow_umiejetnosci:zdolnosci]] Kręgu III z Księgi Magii Chaosu. Zwiększa szansę na sukces wszystkich zdolności tego typu o 5.",
+          "classId": "class:lowca_demonow",
+          "level": 10,
+          "activation": "pasywna",
+          "grants": [
+            {
+              "kind": "schoolCircle",
+              "schoolId": "abilitySchool:ksiega_magii_chaosu",
+              "circle": 3
+            },
+            {
+              "kind": "schoolChance",
+              "schoolId": "abilitySchool:ksiega_magii_chaosu",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:lowca_demonow:15",
+        "kind": "talentTier",
+        "name": "Poziom 15",
+        "page": 414,
+        "text": "",
+        "level": 15,
+        "classId": "class:lowca_demonow"
+      },
+      "talents": [
+        {
+          "id": "talent:lowca_demonow:15:wypalajace_ataki",
+          "kind": "talent",
+          "name": "Wypalające ataki",
+          "page": 414,
+          "text": "twoje ataki podstawowe wypalają 1 punkt Energii celu i zadają o 1 punkt obrażeń więcej.",
+          "classId": "class:lowca_demonow",
+          "level": 15,
+          "activation": "pasywna"
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:lowca_demonow:20",
+        "kind": "talentTier",
+        "name": "Poziom 20",
+        "page": 414,
+        "text": "",
+        "level": 20,
+        "classId": "class:lowca_demonow"
+      },
+      "talents": [
+        {
+          "id": "talent:lowca_demonow:20:skupienie_na_celu",
+          "kind": "talent",
+          "name": "Skupienie na celu",
+          "page": 414,
+          "text": "jeśli zraniłeś jeden cel 3 razy w ciągu tury, otrzymujesz dodatkową akcję reakcji do początku następnej tury. Można otrzymać maksymalnie 1 dodatkową reakcję na turę.",
+          "classId": "class:lowca_demonow",
+          "level": 20,
+          "activation": "pasywna"
+        },
+        {
+          "id": "talent:lowca_demonow:20:rozerwanie",
+          "kind": "talent",
+          "name": "Rozerwanie",
+          "page": 414,
+          "text": "wzmacniasz swój kolejny atak spaczoną magią. Zada on dodatkowe obrażenia. Można użyć raz na atak. Można użyć drugi raz, by wzmocnić drugi atak w turze.",
+          "classId": "class:lowca_demonow",
+          "level": 20,
+          "activation": "aktywna",
+          "fields": {
+            "Typ": "wzmocnienie ataku",
+            "Dodatkowe obrażenia": "1d4 [Fel]",
+            "Koszt": "2 Energii",
+            "Czas rzucania": "darmowa",
+            "Szansa": "pewne"
+          },
+          "mechanics": {
+            "cost": [
+              {
+                "resource": "energy",
+                "amount": 2
+              }
+            ],
+            "castTime": {
+              "free": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:lowca_demonow:25",
+        "kind": "talentTier",
+        "name": "Poziom 25",
+        "page": 414,
+        "text": "",
+        "level": 25,
+        "classId": "class:lowca_demonow"
+      },
+      "talents": [
+        {
+          "id": "talent:lowca_demonow:25:absorbcja_mocy",
+          "kind": "talent",
+          "name": "Absorbcja mocy",
+          "page": 414,
+          "text": "możesz pochłaniać moc z przedmiotów dotkniętych mocą Fel. Koszt to 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]]. Po wykonaniu rytuału, przedmiot pozostaje najczęściej nieuszkodzony, zostawiony fizycznie w stanie w jakim był przed wpływem magii Fel, lecz pozbawiony magii. Czas poświęcony na wessanie mocy oraz bonusy zależą od stopnia spaczenia: Spaczenie Przykład Czas trwania rytuału Bonus Niewielkie Przedmiot magiczny lub 10 minut +2 do maksymalnej Energii inne źródło na lub Życia do końca dnia podobnym poziomie Średnie Artefakt lub inne źródło 1 godzina +3 do maksymalnej Energii na podobnym poziomie lub Życia do końca dnia, +1 do maksymalnej Energii Potężne Relikt lub inne źródło na 4 godziny +4 do maksymalnej Energii podobnym lub wyższym lub Życia do końca dnia, +1 poziomie do maksymalnej Energii, +1 do losowej cechy Możesz w ten sposób uzyskać na stałe maksymalnie +5 Energii oraz +5 do wszystkich cech. Jeśli wylosowałeś cechę, dla której posiadasz już bonus +5, losujesz ponownie. Nie ma ograniczenia na bonusy tymczasowe.",
+          "classId": "class:lowca_demonow",
+          "level": 25,
+          "activation": "aktywna"
+        }
+      ]
+    }
   ]
 }

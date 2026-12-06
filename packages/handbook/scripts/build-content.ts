@@ -6,7 +6,13 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import type { ContentEntry, ContentFile, MetaFile } from "../src/content.ts";
+import type {
+  ContentData,
+  ContentEntry,
+  LeftoversFile,
+  MetaFile,
+  RulesFile,
+} from "../src/content.ts";
 import type { EngineAbilityIndex, HandbookGrants } from "../src/grants.ts";
 import type { EntryKind, HandbookChunk, HandbookEntry } from "../src/types.ts";
 
@@ -23,17 +29,30 @@ const { grants } = readJson<HandbookGrants>("grants.json");
 const { mechanics } = readJson<EngineAbilityIndex>("abilities.json");
 
 const byId = new Map(entries.map((entry) => [entry.id, entry]));
+// The PDF names these two path talent trees (pp. 405, 414). The
+// Death Knight text explicitly names its path (p. 401), and the Demon
+// Hunter path and tree both point to the Book of Chaos Magic (pp. 151, 414).
+const advancedTalentOwners: Partial<Record<string, string>> = {
+  "class:rycerz_smierci": "classPath:paladyn:rycerz_smierci",
+  "class:lowca_demonow": "classPath:czarnoksieznik:lowca_demonow",
+};
+
 const children = new Map<string, HandbookEntry[]>();
 for (const entry of entries) {
-  if (entry.parentId === undefined) continue;
-  const siblings = children.get(entry.parentId);
+  const parentId =
+    entry.parentId ??
+    (entry.kind === "talentTier"
+      ? advancedTalentOwners[entry.classId]
+      : undefined);
+  if (parentId === undefined) continue;
+  const siblings = children.get(parentId);
   if (siblings) siblings.push(entry);
-  else children.set(entry.parentId, [entry]);
+  else children.set(parentId, [entry]);
 }
 
 const chapterMechanics: MetaFile["chapterMechanics"] = {};
 const placed = new Set<string>();
-const files = new Map<string, ContentFile>();
+const files = new Map<string, ContentData>();
 
 function inline<E extends HandbookEntry>(
   source: E,
@@ -65,6 +84,17 @@ function childrenOf<K extends EntryKind>(parent: HandbookEntry, kind: K) {
   return ofKind(children.get(parent.id) ?? [], kind);
 }
 
+function nestedAbilities(parent: HandbookEntry) {
+  return childrenOf(parent, "ability").map((ability) => inline(ability, true));
+}
+
+function nestedTiers(parent: HandbookEntry) {
+  return childrenOf(parent, "talentTier").map((tier) => ({
+    tier: inline(tier, true),
+    talents: childrenOf(tier, "talent").map((talent) => inline(talent, true)),
+  }));
+}
+
 function slug(entry: HandbookEntry) {
   return entry.id.slice(entry.kind.length + 1);
 }
@@ -72,14 +102,10 @@ function slug(entry: HandbookEntry) {
 for (const race of ofKind(entries, "race")) {
   files.set(`races/${slug(race)}.json`, {
     race: inline(race),
-    abilities: childrenOf(race, "ability").map((ability) =>
-      inline(ability, true),
-    ),
+    abilities: nestedAbilities(race),
     origins: childrenOf(race, "origin").map((origin) => ({
       origin: inline(origin, true),
-      abilities: childrenOf(origin, "ability").map((ability) =>
-        inline(ability, true),
-      ),
+      abilities: nestedAbilities(origin),
     })),
   });
 }
@@ -88,10 +114,7 @@ for (const cls of ofKind(entries, "class")) {
   const classSlug = slug(cls);
   files.set(`classes/${classSlug}.json`, {
     class: inline(cls),
-    talentTiers: childrenOf(cls, "talentTier").map((tier) => ({
-      tier: inline(tier, true),
-      talents: childrenOf(tier, "talent").map((talent) => inline(talent, true)),
-    })),
+    talentTiers: nestedTiers(cls),
   });
   for (const path of childrenOf(cls, "classPath")) {
     if (path.classId !== cls.id || !slug(path).startsWith(`${classSlug}:`))
@@ -107,6 +130,7 @@ for (const cls of ofKind(entries, "class")) {
           inline(option, true),
         ),
       })),
+      talentTiers: nestedTiers(path),
     });
   }
 }
@@ -114,53 +138,75 @@ for (const cls of ofKind(entries, "class")) {
 for (const school of ofKind(entries, "abilitySchool")) {
   files.set(`schools/${slug(school)}.json`, {
     school: inline(school),
-    abilities: childrenOf(school, "ability").map((ability) =>
-      inline(ability, true),
-    ),
+    abilities: nestedAbilities(school),
   });
 }
 
-for (const [file, kinds] of [
-  ["skills", ["skill"]],
-  ["keywords", ["keyword"]],
-  ["rules", ["rule", "supplement"]],
-  ["items", ["item"]],
-  ["tables", ["table"]],
-  ["creatures", ["creature"]],
-] as const) {
-  files.set(`${file}.json`, {
-    entries: entries
-      .filter((entry) => kinds.some((kind) => kind === entry.kind))
-      .map((entry) => inline(entry)),
-  });
-}
+files.set("skills.json", {
+  entries: ofKind(entries, "skill").map((entry) => inline(entry)),
+});
+files.set("keywords.json", {
+  entries: ofKind(entries, "keyword").map((entry) => inline(entry)),
+});
+files.set("items.json", {
+  entries: ofKind(entries, "item").map((entry) => inline(entry)),
+});
+files.set("tables.json", {
+  entries: ofKind(entries, "table").map((entry) => inline(entry)),
+});
+files.set("rules.json", {
+  entries: entries.flatMap((entry): RulesFile["entries"] => {
+    if (entry.kind === "supplement")
+      return [
+        {
+          supplement: inline({ ...entry, kind: entry.kind }),
+          abilities: nestedAbilities(entry),
+        },
+      ];
+    if (entry.kind === "rule") return [inline({ ...entry, kind: entry.kind })];
+    return [];
+  }),
+});
+files.set("creatures.json", {
+  creatures: ofKind(entries, "creature").map((creature) => ({
+    creature: inline(creature),
+    abilities: nestedAbilities(creature),
+  })),
+});
 files.set("crafting.json", {
-  recipes: ofKind(entries, "recipe").map((entry) => inline(entry)),
+  recipes: ofKind(entries, "recipe").map((recipe) => ({
+    recipe: inline(recipe),
+    abilities: nestedAbilities(recipe),
+  })),
   ingredients: ofKind(entries, "ingredient").map((entry) => inline(entry)),
 });
 
 const leftovers = entries.filter((entry) => !placed.has(entry.id));
-const reasons: Record<string, number> = {};
+const reasons: LeftoversFile["reasons"] = {};
+const counts: Record<string, number> = {};
 for (const entry of leftovers) {
   const parent = entry.parentId ? byId.get(entry.parentId) : undefined;
   const relationship = parent
     ? `under ${placed.has(parent.id) ? "" : "unplaced "}${parent.kind}`
     : entry.parentId
       ? "with missing parent"
-      : "without a parent";
+      : entry.kind === "talentTier" &&
+          entry.classId === "class:krwowego_kultysty"
+        ? // The Book of Blood unlocks the tree (pp. 415, 419) and is accessible from multiple paths.
+          "with no clear class or path owner"
+        : "without a parent";
   const reason = `${entry.kind} ${relationship}`;
-  reasons[reason] = (reasons[reason] ?? 0) + 1;
+  reasons[entry.id] = reason;
+  counts[reason] = (counts[reason] ?? 0) + 1;
 }
 files.set("leftovers.json", {
   entries: leftovers.map((entry) => inline(entry)),
+  reasons,
 });
 
 files.set("meta.json", {
   chunks: Object.fromEntries(
-    chunks.map(({ chunkId, entries, ...metadata }) => [
-      chunkId,
-      { ...metadata, entryIds: entries.map(({ id }) => id) },
-    ]),
+    chunks.map(({ chunkId, entries, ...metadata }) => [chunkId, metadata]),
   ),
   chapterMechanics,
 });
@@ -180,4 +226,4 @@ execFileSync(
     stdio: "inherit",
   },
 );
-console.log(`Leftover entries: ${leftovers.length}`, reasons);
+console.log(`Leftover entries: ${leftovers.length}`, counts);

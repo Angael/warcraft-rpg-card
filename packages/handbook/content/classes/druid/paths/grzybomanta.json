@@ -251,5 +251,134 @@
         }
       ]
     }
+  ],
+  "talentTiers": [
+    {
+      "tier": {
+        "id": "talentTier:druid:grzybomanta:5",
+        "kind": "talentTier",
+        "name": "Poziom 5",
+        "page": 453,
+        "text": "",
+        "classId": "class:druid",
+        "level": 5
+      },
+      "talents": [
+        {
+          "id": "talent:druid:grzybomanta:5:obslizgly_jak_maslak",
+          "kind": "talent",
+          "name": "Obślizgły jak maślak",
+          "page": 453,
+          "text": "jeśli otrzymujesz obrażenia [nie w czasie], istoty wokół ciebie zostają spowolnione [1,1]. Efekt ten nie kumuluje się. Jeśli postać ma już tożsamy efekt z innego źródła, zamiast tego wartość spowolnienia nakładanego przez ten efekt rośnie o +1/+0, a istota nim objęta otrzymuje karę -10 do sukcesu akcji „Unik”.",
+          "classId": "class:druid",
+          "level": 5,
+          "activation": "pasywna"
+        },
+        {
+          "id": "talent:druid:grzybomanta:5:szlachetny_jak_borowik",
+          "kind": "talent",
+          "name": "Szlachetny jak borowik",
+          "page": 453,
+          "text": "zwiększa Odwagę Grzybomanty o +10. Postać otrzymuje +4 PU do wydania na umiejętności podstawowe, których bazową Cechą jest/może być Charyzma.\n\nPOZIOM 10",
+          "classId": "class:druid",
+          "level": 5,
+          "activation": "pasywna",
+          "grants": [
+            {
+              "kind": "points",
+              "pool": "freeBasicPu",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:druid:grzybomanta:10",
+        "kind": "talentTier",
+        "name": "Poziom 10",
+        "page": 453,
+        "text": "",
+        "classId": "class:druid",
+        "level": 10
+      },
+      "talents": [
+        {
+          "id": "talent:druid:grzybomanta:10:medrzec_grzybni",
+          "kind": "talent",
+          "name": "Mędrzec Grzybni",
+          "page": 453,
+          "text": "pozwala na wykupienie zdolności III Kręgu z Księgi Grzybomanty. Zwiększa szansę na sukces wszystkich zdolności z tej księgi o 5.\n\nPOZIOM 15",
+          "classId": "class:druid",
+          "level": 10,
+          "activation": "pasywna",
+          "grants": [
+            {
+              "kind": "schoolCircle",
+              "schoolId": "abilitySchool:wielka_ksiega_grzybow",
+              "circle": 3
+            },
+            {
+              "kind": "schoolChance",
+              "schoolId": "abilitySchool:wielka_ksiega_grzybow",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:druid:grzybomanta:15",
+        "kind": "talentTier",
+        "name": "Poziom 15",
+        "page": 453,
+        "text": "",
+        "classId": "class:druid",
+        "level": 15
+      },
+      "talents": [
+        {
+          "id": "talent:druid:grzybomanta:15:prawdziwy_jak_prawdziwek",
+          "kind": "talent",
+          "name": "Prawdziwy jak prawdziwek",
+          "page": 453,
+          "text": "zdolność „Grzybowa Nova” zadaje od teraz obrażenia prawdziwe. Istota, która ma wykonać rzut na „Wytrzymałość” wobec tej zdolności, otrzymuje karę -10 do tego testu. Można wybrać, by zdolność obejmowała jedynie wybrane cele na obszarze rozbłysku.\n\nPOZIOM 20",
+          "classId": "class:druid",
+          "level": 15,
+          "activation": "pasywna"
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:druid:grzybomanta:20",
+        "kind": "talentTier",
+        "name": "Poziom 20",
+        "page": 453,
+        "text": "",
+        "classId": "class:druid",
+        "level": 20
+      },
+      "talents": [
+        {
+          "id": "talent:druid:grzybomanta:20:trujacy_jak_muchomor",
+          "kind": "talent",
+          "name": "Trujący jak Muchomor",
+          "page": 453,
+          "text": "Efekt pasywny: ataki podstawowe i zdolności typu „Uderzenie”, które zadają obrażenia Grzybomancie [wykonano rzut na obrażenia], nakładają na istotę je wyprowadzającą klątwę, która zadaje na koniec jej 2 najbliższych tur 1 punkt obrażeń [[prawdziwych|keyword:prawdziwe]]. Efekt aktywny: postać może zebrać esencję swojej trucizny i wzmocnić najbliższą zdolność typu pocisk, jaką uda mu się z sukcesem rzucić w tej lub następnej turze [nie obszarowa, nie grad]. Zdolność ta zada dodatkowo 2d4 punkty obrażeń prawdziwych natychmiastowo w momencie trafienia, jak również na koniec dwóch najbliższych tur celu. Cel może próbować wykonać (za koszt swojej reakcji) test na „Wytrzymałość”, by skrócić czas działania efektu o 1 turę. Oczyszczenie efektu skraca czas działania efektu o 1 turę.",
+          "classId": "class:druid",
+          "level": 20,
+          "activation": "pasywna/aktywna",
+          "fields": {
+            "Typ": "wzmocnienie",
+            "Czas rzucania": "darmowe;",
+            "Koszt": "brak;",
+            "Szansa": "pewne. Efektu można użyć nie częściej niż raz na minutę"
+          }
+        }
+      ]
+    }
   ]
 }

@@ -323,5 +323,242 @@
         }
       ]
     }
+  ],
+  "talentTiers": [
+    {
+      "tier": {
+        "id": "talentTier:rycerz_smierci:5",
+        "kind": "talentTier",
+        "name": "Poziom 5",
+        "page": 405,
+        "text": "",
+        "level": 5,
+        "classId": "class:rycerz_smierci"
+      },
+      "talents": [
+        {
+          "id": "talent:rycerz_smierci:5:okowy_mrozu",
+          "kind": "talent",
+          "name": "Okowy Mrozu",
+          "page": 405,
+          "text": "nakładasz na wybranego wroga zamarznięte łańcuchy. Powodują one [[Spętanie|keyword:spetanie]] celu do końca jego kolejnej tury. Po wyjściu ze spętania, cel zostaje [[spowolniony|keyword:spowolnienie_x_y]].",
+          "classId": "class:rycerz_smierci",
+          "level": 5,
+          "activation": "aktywna",
+          "fields": {
+            "Typ": "natychmiastowe, spętanie, spowolnienie (1,2)",
+            "Czas rzucania": "0,5 tury",
+            "Koszt": "1 Energii, 1 Mocy Runicznej",
+            "Zasięg": "8+1/20 SPT",
+            "Szansa": "UM+20"
+          },
+          "mechanics": {
+            "cost": [
+              {
+                "resource": "energy",
+                "amount": 1
+              },
+              {
+                "resource": "runicPower",
+                "amount": 1
+              }
+            ],
+            "range": {
+              "base": 8,
+              "scale": {
+                "characteristic": "SPT",
+                "add": 1,
+                "per": 20
+              }
+            },
+            "castTime": {
+              "turns": 0.5
+            }
+          }
+        },
+        {
+          "id": "talent:rycerz_smierci:5:lodowata_krew",
+          "kind": "talent",
+          "name": "Lodowata Krew",
+          "page": 405,
+          "text": "do początku następnej tury stajesz się odporny na [[efekty kontroli tłumu|keyword:efekty_kontroli_tlumu]].",
+          "classId": "class:rycerz_smierci",
+          "level": 5,
+          "activation": "aktywna",
+          "fields": {
+            "Koszt": "2 Energii, 1 Mocy Runicznej",
+            "Czas rzucania": "darmowa/reakcja",
+            "Szansa": "pewne"
+          },
+          "mechanics": {
+            "cost": [
+              {
+                "resource": "energy",
+                "amount": 2
+              },
+              {
+                "resource": "runicPower",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:rycerz_smierci:10",
+        "kind": "talentTier",
+        "name": "Poziom 10",
+        "page": 405,
+        "text": "",
+        "level": 10,
+        "classId": "class:rycerz_smierci"
+      },
+      "talents": [
+        {
+          "id": "talent:rycerz_smierci:10:wladca_smierci",
+          "kind": "talent",
+          "name": "Władca Śmierci",
+          "page": 405,
+          "text": "pozwala na [[wykupienie zdolności|rule:wydawanie_punktow_umiejetnosci:zdolnosci]] Kręgu III z Czarnej Księgi Śmierci. Zwiększa szansę na sukces wszystkich zdolności tego typu o 5.",
+          "classId": "class:rycerz_smierci",
+          "level": 10,
+          "activation": "pasywna",
+          "grants": [
+            {
+              "kind": "schoolCircle",
+              "schoolId": "abilitySchool:czarna_ksiega_smierci",
+              "circle": 3
+            },
+            {
+              "kind": "schoolChance",
+              "schoolId": "abilitySchool:czarna_ksiega_smierci",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:rycerz_smierci:15",
+        "kind": "talentTier",
+        "name": "Poziom 15",
+        "page": 405,
+        "text": "",
+        "level": 15,
+        "classId": "class:rycerz_smierci"
+      },
+      "talents": [
+        {
+          "id": "talent:rycerz_smierci:15:aura_szalu",
+          "kind": "talent",
+          "name": "Aura Szału",
+          "page": 405,
+          "text": "wszyscy sojusznicy Rycerza Śmierci zadają o 1 punkt Obrażeń więcej [nie tyczy się istot przywołanych].",
+          "classId": "class:rycerz_smierci",
+          "level": 15,
+          "activation": "pasywna"
+        },
+        {
+          "id": "talent:rycerz_smierci:15:aura_umarlych",
+          "kind": "talent",
+          "name": "Aura Umarłych",
+          "page": 405,
+          "text": "wszystkie Szkielety przywołane przez Rycerza Śmierci utrzymują się o 2 tury dłużej, a obrażenia przez nie zadawane rosną do 1d8+2. Zwiększa próg śmierci postaci o 5.",
+          "classId": "class:rycerz_smierci",
+          "level": 15,
+          "activation": "pasywna"
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:rycerz_smierci:20",
+        "kind": "talentTier",
+        "name": "Poziom 20",
+        "page": 405,
+        "text": "",
+        "level": 20,
+        "classId": "class:rycerz_smierci"
+      },
+      "talents": [
+        {
+          "id": "talent:rycerz_smierci:20:desakracja",
+          "kind": "talent",
+          "name": "Desakracja",
+          "page": 405,
+          "text": "koszt „Konsekracji” spada o 1 Energii. Możesz użyć zdolności w sposób alternatywny dopłacając 1 punkt Energii Runicznej, by zdolność zadała obrażenia zwiększone o 1+1/5 poziomu Jeśli obszar tak wzmocnionej Konsekracji obejmuje Rycerza Śmierci lub sprzymierzonego nieumarłego, zostają oni uzdrowieni o 2d4 punktów Życia.",
+          "classId": "class:rycerz_smierci",
+          "level": 20,
+          "activation": "pasywna",
+          "grants": [
+            {
+              "kind": "modifyAbility",
+              "abilityId": "ability:ochrona:konsekracja",
+              "ops": [
+                {
+                  "op": "addCost",
+                  "resource": "energy",
+                  "amount": -1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "talent:rycerz_smierci:20:hebanowy_pancerz",
+          "kind": "talent",
+          "name": "Hebanowy Pancerz",
+          "page": 405,
+          "text": "otrzymujesz +5 do Życia, +2 do Energii, +3% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]].",
+          "classId": "class:rycerz_smierci",
+          "level": 20,
+          "activation": "pasywna"
+        },
+        {
+          "id": "talent:rycerz_smierci:20:szkieletowy_giermek",
+          "kind": "talent",
+          "name": "Szkieletowy Giermek",
+          "page": 405,
+          "text": "możesz stale kontrolować jeden ze swoich przywołanych szkieletów bez zmniejszenia maksymalnej energii [nie liczy się do limitu „Mrocznej Sztuki Kontroli Zmarłych”]. Ów szkielet ma bonus +1 Pancerza, +1/+1/- do zasięgu ruchów, +5 do szansy na trafienie i +1d4 do obrażeń [[ataku podstawowego|keyword:atak_podstawowy]]. Zyskujesz możliwość widzenia jego oczami i dokładnej kontroli jego ruchów, jednak w tym celu sam musisz znajdować się w stanie medytacji. Maksymalny zasięg na jaki może odejść od Ciebie Szkielet to 1/10 SPT kilometrów.",
+          "classId": "class:rycerz_smierci",
+          "level": 20,
+          "activation": "pasywna"
+        }
+      ]
+    },
+    {
+      "tier": {
+        "id": "talentTier:rycerz_smierci:25",
+        "kind": "talentTier",
+        "name": "Poziom 25",
+        "page": 405,
+        "text": "",
+        "level": 25,
+        "classId": "class:rycerz_smierci"
+      },
+      "talents": [
+        {
+          "id": "talent:rycerz_smierci:25:runiczne_ostrze",
+          "kind": "talent",
+          "name": "Runiczne Ostrze",
+          "page": 405,
+          "text": "możesz wybrać 1 dodatkowy bonus ścieżki Rycerza Śmierci z poziomu 16-tego. Zwiększa liczbę jego użyć o 1 na godzinę.",
+          "classId": "class:rycerz_smierci",
+          "level": 25
+        },
+        {
+          "id": "talent:rycerz_smierci:25:absolutna_ochrona",
+          "kind": "talent",
+          "name": "Absolutna Ochrona",
+          "page": 405,
+          "text": "[[Tarcza Antymagiczna|ability:czarna_ksiega_smierci:tarcza_antymagiczna]] jest w stanie wytrzymać dodatkowo 10 obrażeń. Od teraz może chronić teraz również przed obrażeniami fizycznymi.",
+          "classId": "class:rycerz_smierci",
+          "level": 25
+        }
+      ]
+    }
   ]
 }

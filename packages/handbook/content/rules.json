@@ -540,26 +540,32 @@
       "pageEnd": 251
     },
     {
-      "id": "supplement:ksiegi_zaawansowane",
-      "kind": "supplement",
-      "name": "Księgi zaawansowane",
-      "page": 399,
-      "images": [
-        {
-          "src": "/wiki/images/supplement/ksiegi_zaawansowane.avif",
-          "page": 399,
-          "width": 1107,
-          "height": 1333
-        }
-      ],
-      "text": "Dostęp do poniższych ksiąg jest bazowo ograniczony dla większości klas – należy go najpierw otrzymać z konkretnego bonusu (np. ze ścieżki bądź z rozwiniętej Umiejętności Podstawowej).\n\nCzarna Księga Śmierci Księga Magii Chaosu Księga Tajemnic Alchemicznych Księga Kucharska Księga Kosmosu Wielka Księga Grzybów Księga Zaklinania Księga Tarczownika Księga Pojedynków Księga Dominacji Zakazana Księga Nekromancji Księga Krwi Księga Inskrypcji Księga Paktów Księga Moczarów Księga Zmierzchu Księga Technologii Księga Harpunnika Księga Manewrów Jeździeckich"
+      "supplement": {
+        "id": "supplement:ksiegi_zaawansowane",
+        "kind": "supplement",
+        "name": "Księgi zaawansowane",
+        "page": 399,
+        "images": [
+          {
+            "src": "/wiki/images/supplement/ksiegi_zaawansowane.avif",
+            "page": 399,
+            "width": 1107,
+            "height": 1333
+          }
+        ],
+        "text": "Dostęp do poniższych ksiąg jest bazowo ograniczony dla większości klas – należy go najpierw otrzymać z konkretnego bonusu (np. ze ścieżki bądź z rozwiniętej Umiejętności Podstawowej).\n\nCzarna Księga Śmierci Księga Magii Chaosu Księga Tajemnic Alchemicznych Księga Kucharska Księga Kosmosu Wielka Księga Grzybów Księga Zaklinania Księga Tarczownika Księga Pojedynków Księga Dominacji Zakazana Księga Nekromancji Księga Krwi Księga Inskrypcji Księga Paktów Księga Moczarów Księga Zmierzchu Księga Technologii Księga Harpunnika Księga Manewrów Jeździeckich"
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:prawa_mikstur",
-      "kind": "supplement",
-      "name": "Prawa Mikstur",
-      "page": 420,
-      "text": "KSIĘGA TAJEMNIC ALCHEMICZNYCH PRAWA MIKSTUR „Rozdziel materię suchą od mokrej. Rozdziel to, co znajdziesz na górze, od tego, co na dole. Rozdziel to, co\n\npochodzi ze wschodu, od tego, co narodziło się na zachodzie. A gdy tego dokonasz, posiądziesz tajemnicę wody, która nie moczy rąk, a postępując tak dalej cierpliwie, dokonasz wielkiego dzieła.” Anonimowy tekst alchemiczny\n\n- Przygotowanie mikstury będąc w posiadaniu potrzebnych składników zajmuje 10 minut w warunkach\n\npozwalających na swobodną pracę i skupienie. „I cały wóz roślin na nic, jak nie masz kiedy gotować. Gromrug, musimy gotować!”\n\n- Jeżeli efekt mikstury zależy od Cech, liczą się statystyki alchemika, a nie osoby pijącej. „Prawdziwy alchemik swoich dekoktów nigdy nie testuje na sobie”\n\n- O ile mikstura nie jest ukryta głęboko w bagażu, to jej wyjęcie i wypicie zajmuje 0,5 tury. „Jako rzeczą mędrcy – żadna mikstura lecznicza nie pomoże, gdy się jej nie wypije.”\n\n- W trakcie walki, możliwe jest podanie komuś mikstury, pod warunkiem że znajdujecie się w zasięgu\n\nwyciągniętej dłoni. Taka wymiana zajmuje osobie podającej 0,5 tury, oraz wymaga użycia reakcji od osoby otrzymującej (nie zużywa reakcji jeśli istota jest nieprzytomna). „Gromrug, pij, nie p**rdol!”\n\n- Niektórymi miksturami (T) możesz rzucać, gdyż ich efekt uaktywnia się po zbiciu fiolki. Jest to rzut\n\nna: 60+poziom. Zasięg to 5+1/20 STR jednostek. Przy niepowodzeniu na rzucanie, mikstura trafia o 1 j. bliżej Ciebie za każdy stopień porażki. „Mądrość ludowa rzecze: jak ni masz cela to nie rzucaj.”\n\n- Większość mikstur waży 0.25 j. wagi. Jeśli jest inaczej, będzie to zaznaczone. „Nie ma znaczenia ile mikstur wykonasz. Ma znaczenie ile mikstur uniesiesz.”\n\n- Każda zebrana roślina alchemiczna waży 0.05 j. wagi. Od tego prawa nie ma odstępstw. „Przezorny alchemik jest zawsze przygotowany. Mądry alchemik nie musi być przezorny.”\n\n- Jeżeli będąc pod wpływem mikstury zapewniającej bonus do jednej z Cech, wypijesz drugą taka miksturę jej efekty zostaną natychmiast zastąpione, a razem z efektem zakończenia działania mikstury, aktywuje się jeden efekt niepożądany (tabela). „Niestety istnieją takie wzmocnienia, które nie wzmacniają wcale.”\n\n- Standardowym sposobem na poznawanie nowych receptur jest uczenie się ich kosztem PU. Istnieją jednak inne możliwości poznawania ich, takie jak czytanie zdobytych ksiąg czy pobieranie nauk u doświadczonego alchemika. „Ciężka praca popłaca, ale czasem trzeba też zapłacić za ciężką pracę”"
+      "supplement": {
+        "id": "supplement:prawa_mikstur",
+        "kind": "supplement",
+        "name": "Prawa Mikstur",
+        "page": 420,
+        "text": "KSIĘGA TAJEMNIC ALCHEMICZNYCH PRAWA MIKSTUR „Rozdziel materię suchą od mokrej. Rozdziel to, co znajdziesz na górze, od tego, co na dole. Rozdziel to, co\n\npochodzi ze wschodu, od tego, co narodziło się na zachodzie. A gdy tego dokonasz, posiądziesz tajemnicę wody, która nie moczy rąk, a postępując tak dalej cierpliwie, dokonasz wielkiego dzieła.” Anonimowy tekst alchemiczny\n\n- Przygotowanie mikstury będąc w posiadaniu potrzebnych składników zajmuje 10 minut w warunkach\n\npozwalających na swobodną pracę i skupienie. „I cały wóz roślin na nic, jak nie masz kiedy gotować. Gromrug, musimy gotować!”\n\n- Jeżeli efekt mikstury zależy od Cech, liczą się statystyki alchemika, a nie osoby pijącej. „Prawdziwy alchemik swoich dekoktów nigdy nie testuje na sobie”\n\n- O ile mikstura nie jest ukryta głęboko w bagażu, to jej wyjęcie i wypicie zajmuje 0,5 tury. „Jako rzeczą mędrcy – żadna mikstura lecznicza nie pomoże, gdy się jej nie wypije.”\n\n- W trakcie walki, możliwe jest podanie komuś mikstury, pod warunkiem że znajdujecie się w zasięgu\n\nwyciągniętej dłoni. Taka wymiana zajmuje osobie podającej 0,5 tury, oraz wymaga użycia reakcji od osoby otrzymującej (nie zużywa reakcji jeśli istota jest nieprzytomna). „Gromrug, pij, nie p**rdol!”\n\n- Niektórymi miksturami (T) możesz rzucać, gdyż ich efekt uaktywnia się po zbiciu fiolki. Jest to rzut\n\nna: 60+poziom. Zasięg to 5+1/20 STR jednostek. Przy niepowodzeniu na rzucanie, mikstura trafia o 1 j. bliżej Ciebie za każdy stopień porażki. „Mądrość ludowa rzecze: jak ni masz cela to nie rzucaj.”\n\n- Większość mikstur waży 0.25 j. wagi. Jeśli jest inaczej, będzie to zaznaczone. „Nie ma znaczenia ile mikstur wykonasz. Ma znaczenie ile mikstur uniesiesz.”\n\n- Każda zebrana roślina alchemiczna waży 0.05 j. wagi. Od tego prawa nie ma odstępstw. „Przezorny alchemik jest zawsze przygotowany. Mądry alchemik nie musi być przezorny.”\n\n- Jeżeli będąc pod wpływem mikstury zapewniającej bonus do jednej z Cech, wypijesz drugą taka miksturę jej efekty zostaną natychmiast zastąpione, a razem z efektem zakończenia działania mikstury, aktywuje się jeden efekt niepożądany (tabela). „Niestety istnieją takie wzmocnienia, które nie wzmacniają wcale.”\n\n- Standardowym sposobem na poznawanie nowych receptur jest uczenie się ich kosztem PU. Istnieją jednak inne możliwości poznawania ich, takie jak czytanie zdobytych ksiąg czy pobieranie nauk u doświadczonego alchemika. „Ciężka praca popłaca, ale czasem trzeba też zapłacić za ciężką pracę”"
+      },
+      "abilities": []
     },
     {
       "id": "rule:zasady_ogolne_ksiega_kucharska",
@@ -577,20 +583,26 @@
       "text": "KRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego]"
     },
     {
-      "id": "supplement:dostep_do_kregu_iii_manewry_jezdzieckie",
-      "kind": "supplement",
-      "name": "Dostęp do Kręgu III",
-      "page": 480,
-      "parentId": "abilitySchool:ksiega_manewrow_jezdzieckich",
-      "text": "dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego"
+      "supplement": {
+        "id": "supplement:dostep_do_kregu_iii_manewry_jezdzieckie",
+        "kind": "supplement",
+        "name": "Dostęp do Kręgu III",
+        "page": 480,
+        "parentId": "abilitySchool:ksiega_manewrow_jezdzieckich",
+        "text": "dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego"
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:tabele_dodatkowe",
-      "kind": "supplement",
-      "name": "Tabele dodatkowe",
-      "page": 485,
-      "text": "TABELE DODATKOWE\n1. TABELA WARTOŚCI PANCERZA (tabelka)\n2. SUPLEMENT PRZEDMIOTÓW (tabelka)\n3. TABELE PECHA (tabelka)\n4. TABELE SZALEŃTWA (tabelka)\n5. TABELE FOBII I MANII (tabelka)\n6. SUPLEMENT WIERZCHOWCÓW (tabelka)\n7. TABELA MAGII ENTROPII (tabelka)\n8. TABELA EWOLUCJI (tabelka)\n9. TABELA SIEDMIU GŁÓW (tabelka)\n10. TABELA WSZECHOGARNIAJĄCEJ MOCY (tabelka)\n11. TABELA MAGII RYTUALNEJ (tabelka)\n12. SUPLEMENT DUCHOWYCH MANIFESTACJI (tabelka)\n13. SUPLEMENT ESENCJI BURZY, OGNIA I ZIEMI (tabelka)\n14. TABELA UKRYCIA (tabelka)\n15. TABELA MOCNEJ GŁOWY (tabelka)\n16. TABELA BAZOWYCH UMIEJĘTNOŚCI MAGICZNYCH (tabelka)\n17. TABELA DARÓW TYTANÓW (tabelka)\n18. TABELA METAMORFOZ (tabelka)\n19. TABELA ZMIAN POŚMIERTNYCH (tabelka)\n20. TABELA WIDZENIA W CIEMNOŚCI (tabelka)\n21. SUPLEMENT ISTOT NIESTANDARDOWYCH (tabelka)\n22. SUPLEMENT KLERYKA KUŹNI (tabelka)\n23. SUPLEMENT MAGICZNEGO OSTRZA (tabelka)\n24. TABELA DUCHOWYCH ZWIERZĘCYCH FORM (tabelka)\n25. SUPLEMENT KOWALA (tabelka)\n26. SUPLEMENT PRZEDSIĘBIORCY (tabelka)\n27. SUPLEMENT SZALONEGO NAUKOWCA (tabelka)\n28. SUPLEMENT ISTOTY CZWORONOŻNEJ I PEŁZAJĄCEJ (tabelka)\n29. SUPLEMENT CZARODZIEŁA (tabelka)\n\n30. SUPLEMENT SMOCZYCH STAD (tabelka)\n31. SUPLEMENT ZAKLĘTEGO KOTŁA (tabelka)\n32. SUPLEMENT MAGICZNYCH WYNALAZKÓW (tabelka)\n33. TABELA EFEKTÓW NIEPOŻĄDANYCH (tabelka)\n34. TABELA INFUZJI NEKROLITY (tabelka)\n35. TABELA TRANSMOGRYFIKACJI (tabelka)\n36. TABELA DEMONICZNEJ KRWI (tabelka)\n37. TABELA KONTROLI UMYSŁU (tabelka)\n38. TABELA FORMOWANIA CIAŁA (tabelka)\n39. TABELA CHRONOMANCJI (tabelka)\n40. TABELA ŚWIĄTECZNYCH UCZT (tabelka)",
-      "pageEnd": 486
+      "supplement": {
+        "id": "supplement:tabele_dodatkowe",
+        "kind": "supplement",
+        "name": "Tabele dodatkowe",
+        "page": 485,
+        "text": "TABELE DODATKOWE\n1. TABELA WARTOŚCI PANCERZA (tabelka)\n2. SUPLEMENT PRZEDMIOTÓW (tabelka)\n3. TABELE PECHA (tabelka)\n4. TABELE SZALEŃTWA (tabelka)\n5. TABELE FOBII I MANII (tabelka)\n6. SUPLEMENT WIERZCHOWCÓW (tabelka)\n7. TABELA MAGII ENTROPII (tabelka)\n8. TABELA EWOLUCJI (tabelka)\n9. TABELA SIEDMIU GŁÓW (tabelka)\n10. TABELA WSZECHOGARNIAJĄCEJ MOCY (tabelka)\n11. TABELA MAGII RYTUALNEJ (tabelka)\n12. SUPLEMENT DUCHOWYCH MANIFESTACJI (tabelka)\n13. SUPLEMENT ESENCJI BURZY, OGNIA I ZIEMI (tabelka)\n14. TABELA UKRYCIA (tabelka)\n15. TABELA MOCNEJ GŁOWY (tabelka)\n16. TABELA BAZOWYCH UMIEJĘTNOŚCI MAGICZNYCH (tabelka)\n17. TABELA DARÓW TYTANÓW (tabelka)\n18. TABELA METAMORFOZ (tabelka)\n19. TABELA ZMIAN POŚMIERTNYCH (tabelka)\n20. TABELA WIDZENIA W CIEMNOŚCI (tabelka)\n21. SUPLEMENT ISTOT NIESTANDARDOWYCH (tabelka)\n22. SUPLEMENT KLERYKA KUŹNI (tabelka)\n23. SUPLEMENT MAGICZNEGO OSTRZA (tabelka)\n24. TABELA DUCHOWYCH ZWIERZĘCYCH FORM (tabelka)\n25. SUPLEMENT KOWALA (tabelka)\n26. SUPLEMENT PRZEDSIĘBIORCY (tabelka)\n27. SUPLEMENT SZALONEGO NAUKOWCA (tabelka)\n28. SUPLEMENT ISTOTY CZWORONOŻNEJ I PEŁZAJĄCEJ (tabelka)\n29. SUPLEMENT CZARODZIEŁA (tabelka)\n\n30. SUPLEMENT SMOCZYCH STAD (tabelka)\n31. SUPLEMENT ZAKLĘTEGO KOTŁA (tabelka)\n32. SUPLEMENT MAGICZNYCH WYNALAZKÓW (tabelka)\n33. TABELA EFEKTÓW NIEPOŻĄDANYCH (tabelka)\n34. TABELA INFUZJI NEKROLITY (tabelka)\n35. TABELA TRANSMOGRYFIKACJI (tabelka)\n36. TABELA DEMONICZNEJ KRWI (tabelka)\n37. TABELA KONTROLI UMYSŁU (tabelka)\n38. TABELA FORMOWANIA CIAŁA (tabelka)\n39. TABELA CHRONOMANCJI (tabelka)\n40. TABELA ŚWIĄTECZNYCH UCZT (tabelka)",
+        "pageEnd": 486
+      },
+      "abilities": []
     },
     {
       "id": "rule:tabele_szalenstwa:zasady",
@@ -719,27 +731,36 @@
       "text": "Dosiadanie towarzysza tego samego rozmiaru\nJeździec oraz jego towarzysz czasami są w stanie być skuteczni w walce pomimo tego samego rozmiaru. Takie rozwiązanie należy jednak uzgodnić z mistrzem gry."
     },
     {
-      "id": "supplement:artykuly_spozywcze",
-      "kind": "supplement",
-      "name": "Pozostałe artykuły spożywcze",
-      "page": 492,
-      "text": "Ciąg dalszy tabeli „Artykuły spożywcze”.",
-      "refs": ["table:artykuly_spozywcze"]
+      "supplement": {
+        "id": "supplement:artykuly_spozywcze",
+        "kind": "supplement",
+        "name": "Pozostałe artykuły spożywcze",
+        "page": 492,
+        "text": "Ciąg dalszy tabeli „Artykuły spożywcze”.",
+        "refs": ["table:artykuly_spozywcze"]
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:skladniki_materialow",
-      "kind": "supplement",
-      "name": "Składniki alchemiczne",
-      "page": 493,
-      "text": "Ciąg dalszy tabeli „Materiały”.",
-      "refs": ["table:materialy"]
+      "supplement": {
+        "id": "supplement:skladniki_materialow",
+        "kind": "supplement",
+        "name": "Składniki alchemiczne",
+        "page": 493,
+        "text": "Ciąg dalszy tabeli „Materiały”.",
+        "refs": ["table:materialy"]
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:podpis_zakodowany",
-      "kind": "supplement",
-      "name": "Podpis zakodowany",
-      "page": 504,
-      "text": "01000001 01110101 01110100 01101111 01110010 01100001 01101101 01101001 00100000 01110000 01101111 01100100 01110010 11000100 10011001 01100011 01111010\n01101110 01101001 01101011 01100001 00100000 01110011 11000100 10000101 00111010 00100000 01000110 01101001 01101100 01101001 01110000 00100000 01010000\n01100001 01110011 01101110 01101001 01101011 00101100 00100000 01001101 01100001 01110010 01100101 01101011 00100000 01010011 01100001 01110010 01101110\n01100001 01100011 01101011 01101001 00100000 01101111 01110010 01100001 01111010 00100000 01001101 01100001 01110100 01100101 01110101 01110011 01111010\n00100000 01010111 01110010 01101111 01101110 01110011 01101011 01101001 00101110"
+      "supplement": {
+        "id": "supplement:podpis_zakodowany",
+        "kind": "supplement",
+        "name": "Podpis zakodowany",
+        "page": 504,
+        "text": "01000001 01110101 01110100 01101111 01110010 01100001 01101101 01101001 00100000 01110000 01101111 01100100 01110010 11000100 10011001 01100011 01111010\n01101110 01101001 01101011 01100001 00100000 01110011 11000100 10000101 00111010 00100000 01000110 01101001 01101100 01101001 01110000 00100000 01010000\n01100001 01110011 01101110 01101001 01101011 00101100 00100000 01001101 01100001 01110010 01100101 01101011 00100000 01010011 01100001 01110010 01101110\n01100001 01100011 01101011 01101001 00100000 01101111 01110010 01100001 01111010 00100000 01001101 01100001 01110100 01100101 01110101 01110011 01111010\n00100000 01010111 01110010 01101111 01101110 01110011 01101011 01101001 00101110"
+      },
+      "abilities": []
     },
     {
       "id": "rule:ewolucja:zasady_ogolne",
@@ -757,223 +778,391 @@
       "text": "Za każdym razem, kiedy istota poddawana jest Ewolucji, musi wykonać Trudny Test na Szaleństwo.\n- Istotę można „bezpiecznie” poddać Ewolucji 3 razy. Każda kolejna zmiana doprowadzi do spadku Maksymalnego Życia o 4.\n- Jeśli przy losowaniu efektu z tej tabeli, wyrzucisz drugi raz ten sam efekt, powtórz rzut [efekty te się nie kumulują]."
     },
     {
-      "id": "supplement:esencji_burzy_ognia_i_ziemi",
-      "kind": "supplement",
-      "name": "Suplement Esencji Burzy, Ognia i Ziemi",
-      "page": 515,
-      "images": [
-        {
-          "src": "/wiki/images/supplement/esencji_burzy_ognia_i_ziemi.avif",
-          "page": 515,
-          "width": 1320,
-          "height": 495
-        }
-      ],
-      "text": "Postać rozdziela się na 3 odrębne istoty – esencję Burzy, Ognia i Ziemi. Każda esencja liczy się jak oddzielna postać, korzystająca z szans, ekwipunku i bonusów dostępnych dla niepodzielonej postaci [a nie wyłącznie dla „esencji”]. Oznacza to, że czasy odnowienia zdolności poszczególnych esencji nie są dzielone, można obrać 3 esencje jako 3 osobne cele zdolności, każda z esencji atakuje czy rusza się niezależnie według swoich możliwości – wszystkimi jednak kieruje jeden, ten sam gracz.\n\nPodczas użycia zdolności „Burza, Ogień i Ziemia”, postać wybiera, która z esencji będzie esencją główną, a które 2 będą poboczną. Esencja główna pozostaje w miejscu postaci, poboczne pojawiają się w zasięgu 3 j. od niej, w wybranym przez Ciebie miejscu.\n\nNiektóre bonusy ze ścieżki dotyczą konkretnej esencji, wówczas zarówno niepodzielona postać jak i pozostałe esencje z niej nie korzystają.\n\nEsencja główna korzysta ze wszystkich Cech, bonusów i zdolności postaci. Jedyną różnicą, jest to, że wszelkie obrażenia, osłony oraz leczenie jakie wykona, zmniejszone są do połowy.\n\nEsencje poboczne posiadają bazowo 10 Życia, 4 Energii i nie mają Pancerza. Mogą wykonywać dowolne akcje m. in. ruch, atak strzał czy rzut, z wyjątkiem zdolności – dana esencja może korzystać wyłącznie ze zdolności odpowiadającej mu księgi Szamana (Burza – księga Powietrza, Ogień – księga Ognia, Ziemia – księga Ziemi). Życie i Energia podnoszą się odpowiednio o +5 i +2 co 5-ty poziom [5, 10, 15, 20, 25].\n\nUtrata przytomności dowolnej esencji nie wpływa w żaden sposób na inne esencje. Esencje poboczne jednak znikają, a ciało esencji głównej pozostaje na polu bitwy. Śmierć esencji głownej powoduje śmierć postaci.\n\nCzasy odnowienia zdolności zyskiwanych z magicznego ekwipunku są dzielone – nie jest możliwe wykorzystać zdolności aktywnej z broni 3 razy, na każdej z esencji, ale bonusy bierne obejmują wszystkie esencje. Każda esencja liczy się jako nosząca pełen ekwipunek postaci – jej wizerunek, zmieniony nieco dopasowując się do żywiołu, widnieje na każdej z esencji.\n\nEsencje poboczne nie mogą oddalić się od głównej na dystans większy niż 20 j. Jeśli dystans ten jest większy, esencja poboczna znika.\n\nJeśli obie esencje poboczne znikną lub zostaną zniszczone, postać wraca do normalnej postaci (kara do obrażeń, leczenia i osłon znika)."
+      "supplement": {
+        "id": "supplement:esencji_burzy_ognia_i_ziemi",
+        "kind": "supplement",
+        "name": "Suplement Esencji Burzy, Ognia i Ziemi",
+        "page": 515,
+        "images": [
+          {
+            "src": "/wiki/images/supplement/esencji_burzy_ognia_i_ziemi.avif",
+            "page": 515,
+            "width": 1320,
+            "height": 495
+          }
+        ],
+        "text": "Postać rozdziela się na 3 odrębne istoty – esencję Burzy, Ognia i Ziemi. Każda esencja liczy się jak oddzielna postać, korzystająca z szans, ekwipunku i bonusów dostępnych dla niepodzielonej postaci [a nie wyłącznie dla „esencji”]. Oznacza to, że czasy odnowienia zdolności poszczególnych esencji nie są dzielone, można obrać 3 esencje jako 3 osobne cele zdolności, każda z esencji atakuje czy rusza się niezależnie według swoich możliwości – wszystkimi jednak kieruje jeden, ten sam gracz.\n\nPodczas użycia zdolności „Burza, Ogień i Ziemia”, postać wybiera, która z esencji będzie esencją główną, a które 2 będą poboczną. Esencja główna pozostaje w miejscu postaci, poboczne pojawiają się w zasięgu 3 j. od niej, w wybranym przez Ciebie miejscu.\n\nNiektóre bonusy ze ścieżki dotyczą konkretnej esencji, wówczas zarówno niepodzielona postać jak i pozostałe esencje z niej nie korzystają.\n\nEsencja główna korzysta ze wszystkich Cech, bonusów i zdolności postaci. Jedyną różnicą, jest to, że wszelkie obrażenia, osłony oraz leczenie jakie wykona, zmniejszone są do połowy.\n\nEsencje poboczne posiadają bazowo 10 Życia, 4 Energii i nie mają Pancerza. Mogą wykonywać dowolne akcje m. in. ruch, atak strzał czy rzut, z wyjątkiem zdolności – dana esencja może korzystać wyłącznie ze zdolności odpowiadającej mu księgi Szamana (Burza – księga Powietrza, Ogień – księga Ognia, Ziemia – księga Ziemi). Życie i Energia podnoszą się odpowiednio o +5 i +2 co 5-ty poziom [5, 10, 15, 20, 25].\n\nUtrata przytomności dowolnej esencji nie wpływa w żaden sposób na inne esencje. Esencje poboczne jednak znikają, a ciało esencji głównej pozostaje na polu bitwy. Śmierć esencji głownej powoduje śmierć postaci.\n\nCzasy odnowienia zdolności zyskiwanych z magicznego ekwipunku są dzielone – nie jest możliwe wykorzystać zdolności aktywnej z broni 3 razy, na każdej z esencji, ale bonusy bierne obejmują wszystkie esencje. Każda esencja liczy się jako nosząca pełen ekwipunek postaci – jej wizerunek, zmieniony nieco dopasowując się do żywiołu, widnieje na każdej z esencji.\n\nEsencje poboczne nie mogą oddalić się od głównej na dystans większy niż 20 j. Jeśli dystans ten jest większy, esencja poboczna znika.\n\nJeśli obie esencje poboczne znikną lub zostaną zniszczone, postać wraca do normalnej postaci (kara do obrażeń, leczenia i osłon znika)."
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:istot_niestandardowych",
-      "kind": "supplement",
-      "name": "Suplement Istot Niestandardowych",
-      "page": 524,
-      "text": "Forma Ognistej Wiwerny. Forma Drzewca. Nowonarodzony Murlok."
+      "supplement": {
+        "id": "supplement:istot_niestandardowych",
+        "kind": "supplement",
+        "name": "Suplement Istot Niestandardowych",
+        "page": 524,
+        "text": "Forma Ognistej Wiwerny. Forma Drzewca. Nowonarodzony Murlok."
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:forma_ognistej_wiwerny",
-      "kind": "supplement",
-      "name": "Forma Ognistej Wiwerny",
-      "page": 524,
-      "images": [
+      "supplement": {
+        "id": "supplement:forma_ognistej_wiwerny",
+        "kind": "supplement",
+        "name": "Forma Ognistej Wiwerny",
+        "page": 524,
+        "images": [
+          {
+            "src": "/wiki/images/supplement/forma_ognistej_wiwerny.avif",
+            "page": 524,
+            "width": 400,
+            "height": 429
+          }
+        ],
+        "text": "Życie: forma bazowa +4\nRuch: +1/+1/+3\nObrażenia (zwarcie): 1d10+1/15 AGY + 1/15 INT\nDodatkowy Pancerz: +3\nKoncentracja: +20%\nWytrzymałość: +10%\nUwaga: Można wykonywać jedynie zdolności typu Dzikość. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n- Istota bardzo duża [3x3 j.]\n- Odporność na: „Spętanie”\n- Aura gorąca – wszystkie istoty sprzymierzone z Druidem w promieniu do 2 j., zyskują odporność na [[spętanie|keyword:spetanie]].\n- Lot – poza walką, Druid w tej formie może swobodnie latać w przestworzach. W walce, istota nie generuje ataków okazji, kiedy opuszcza strefę kontroli wroga.\n- Wzmocnienie Płomieni – podnosi obrażenia zapewniane przez Płomienne Formy do 3 punktów."
+      },
+      "abilities": []
+    },
+    {
+      "supplement": {
+        "id": "supplement:forma_drzewca",
+        "kind": "supplement",
+        "name": "Forma Drzewca",
+        "page": 524,
+        "text": ""
+      },
+      "abilities": [
         {
-          "src": "/wiki/images/supplement/forma_ognistej_wiwerny.avif",
+          "id": "ability:forma_drzewca:rzut_sadzonka",
+          "kind": "ability",
+          "name": "Rzut Sadzonką",
           "page": 524,
-          "width": 400,
-          "height": 429
-        }
-      ],
-      "text": "Życie: forma bazowa +4\nRuch: +1/+1/+3\nObrażenia (zwarcie): 1d10+1/15 AGY + 1/15 INT\nDodatkowy Pancerz: +3\nKoncentracja: +20%\nWytrzymałość: +10%\nUwaga: Można wykonywać jedynie zdolności typu Dzikość. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n- Istota bardzo duża [3x3 j.]\n- Odporność na: „Spętanie”\n- Aura gorąca – wszystkie istoty sprzymierzone z Druidem w promieniu do 2 j., zyskują odporność na [[spętanie|keyword:spetanie]].\n- Lot – poza walką, Druid w tej formie może swobodnie latać w przestworzach. W walce, istota nie generuje ataków okazji, kiedy opuszcza strefę kontroli wroga.\n- Wzmocnienie Płomieni – podnosi obrażenia zapewniane przez Płomienne Formy do 3 punktów."
-    },
-    {
-      "id": "supplement:forma_drzewca",
-      "kind": "supplement",
-      "name": "Forma Drzewca",
-      "page": 524,
-      "text": ""
-    },
-    {
-      "id": "supplement:duchowych_manifestacji",
-      "kind": "supplement",
-      "name": "Suplement Duchowych Manifestacji",
-      "page": 511,
-      "images": [
+          "text": "silnie rzucasz we wroga małym sprzymierzeńcem lasów. Zdolność ta przywołuje nieaktywną Sadzonkę na dowolnym polu przyległym do wroga, nawet jeśli zostanie uniknięta lub zniweczona inną reakcją (np. [[blokiem|ability:protekcja:blok_tarcza]]). Możesz użyć w jednej turze obok zdolności „Sadzonki”.",
+          "activation": "aktywna",
+          "fields": {
+            "Typ": "pocisk",
+            "Obrażenia": "1d6+1/20 SPT",
+            "Czas rzucania": "0,5 tury",
+            "Zasięg": "7+1/20 SPT",
+            "Szansa": "UM+5",
+            "Koszt": "1 Energii"
+          },
+          "mechanics": {
+            "cost": [
+              {
+                "resource": "energy",
+                "amount": 1
+              }
+            ],
+            "range": {
+              "base": 7,
+              "scale": {
+                "characteristic": "SPT",
+                "add": 1,
+                "per": 20
+              }
+            },
+            "castTime": {
+              "turns": 0.5
+            }
+          }
+        },
         {
-          "src": "/wiki/images/supplement/duchowych_manifestacji.avif",
-          "page": 511,
-          "width": 1261,
-          "height": 800
+          "id": "ability:forma_drzewca:drewniany_mot",
+          "kind": "ability",
+          "name": "Drewniany Młot",
+          "page": 524,
+          "text": "możesz zniszczyć jedną Sadzonkę w odległości do 4j. od Ciebie (obudzoną), by wzmocnić obrażenia od swojego kolejnego ataku podstawowego o +2+1/15 SPT. Będzie on niemożliwy do sparowania i zablokowania.",
+          "activation": "aktywna",
+          "fields": {
+            "Typ": "wzmocnienie ataku",
+            "Czas rzucania": "darmowe",
+            "Szansa": "pewne",
+            "Koszt": "2 Energii"
+          },
+          "mechanics": {
+            "cost": [
+              {
+                "resource": "energy",
+                "amount": 2
+              }
+            ],
+            "castTime": {
+              "free": true
+            }
+          }
         }
-      ],
-      "text": "Manifestacja i Mnich mają wspólną Pulę Energii, Życia, Kondycji, Punktów Przygotowania i Punktów Przeznaczenia.\n\nKiedy Manifestacja otrzyma obrażenia, są one redukowane przez jej [[Pancerz|keyword:pancerz]] i/lub [[Odporność na magię|keyword:odpornosc_na_magie]]. Następnie są one przekazywane Mnichowi poprzez ich połączenie jako [[obrażenia prawdziwe|keyword:prawdziwe]] (nie liczą się jako obrażenia własne).\n\nJeśli Manifestacja objęta jest [[osłoną|keyword:oslona]], nie jest objęty nią Mnich. Jeśli Mnich objęty jest osłoną, przyjmie ona obrażenia przekazywane przez Manifestację.\n\nManifestacja nie może wejść w [[Ukrycie|skill:ukrycie]] niemagiczne.\n\nEwentualne testy na umiejętności podstawowe są liczone z Ducha Mnicha + odpowiedni modyfikator.\n\nManifestacja nie może mówić.\n\nManifestacja może oddalić się od Mnicha na określony dystans (właściwy dla konkretnego typu Manifestacji). Jeśli dystans dzielący Mnicha od Manifestacji jest większy, Manifestacja znika.\n\nUtrata przytomności Mnicha powoduje dematerializację Manifestacji."
+      ]
     },
     {
-      "id": "supplement:nieumarly",
-      "kind": "supplement",
-      "name": "Nieumarły",
-      "page": 521,
-      "text": "Postać nie musi oddychać pod wodą, jeść, spać ani pić. Nieumarły może jednak spożywać przygotowane potrawy i napoje, czerpiąc z nich normalne korzyści."
+      "supplement": {
+        "id": "supplement:duchowych_manifestacji",
+        "kind": "supplement",
+        "name": "Suplement Duchowych Manifestacji",
+        "page": 511,
+        "images": [
+          {
+            "src": "/wiki/images/supplement/duchowych_manifestacji.avif",
+            "page": 511,
+            "width": 1261,
+            "height": 800
+          }
+        ],
+        "text": "Manifestacja i Mnich mają wspólną Pulę Energii, Życia, Kondycji, Punktów Przygotowania i Punktów Przeznaczenia.\n\nKiedy Manifestacja otrzyma obrażenia, są one redukowane przez jej [[Pancerz|keyword:pancerz]] i/lub [[Odporność na magię|keyword:odpornosc_na_magie]]. Następnie są one przekazywane Mnichowi poprzez ich połączenie jako [[obrażenia prawdziwe|keyword:prawdziwe]] (nie liczą się jako obrażenia własne).\n\nJeśli Manifestacja objęta jest [[osłoną|keyword:oslona]], nie jest objęty nią Mnich. Jeśli Mnich objęty jest osłoną, przyjmie ona obrażenia przekazywane przez Manifestację.\n\nManifestacja nie może wejść w [[Ukrycie|skill:ukrycie]] niemagiczne.\n\nEwentualne testy na umiejętności podstawowe są liczone z Ducha Mnicha + odpowiedni modyfikator.\n\nManifestacja nie może mówić.\n\nManifestacja może oddalić się od Mnicha na określony dystans (właściwy dla konkretnego typu Manifestacji). Jeśli dystans dzielący Mnicha od Manifestacji jest większy, Manifestacja znika.\n\nUtrata przytomności Mnicha powoduje dematerializację Manifestacji."
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:kowal_adept",
-      "kind": "supplement",
-      "name": "Kowal: Adept",
-      "page": 533,
-      "text": "",
-      "quest": {
-        "task": "Poświęć na pracę przy swoim rzemiośle 10 Punktów Przygotowania.",
-        "reward": "+1 STR, +1 STA, +1 % współczynnika doświadczenia"
-      }
+      "supplement": {
+        "id": "supplement:nieumarly",
+        "kind": "supplement",
+        "name": "Nieumarły",
+        "page": 521,
+        "text": "Postać nie musi oddychać pod wodą, jeść, spać ani pić. Nieumarły może jednak spożywać przygotowane potrawy i napoje, czerpiąc z nich normalne korzyści."
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:kowal_ekspert",
-      "kind": "supplement",
-      "name": "Kowal: Ekspert",
-      "page": 533,
-      "text": "",
-      "quest": {
-        "task": "Poświęć na pracę przy swoim rzemiośle 25 Punktów Przygotowania.",
-        "reward": "+2 STR, +1 STA +1% współczynnika doświadczenia"
-      }
+      "supplement": {
+        "id": "supplement:kowal_adept",
+        "kind": "supplement",
+        "name": "Kowal: Adept",
+        "page": 533,
+        "text": "",
+        "quest": {
+          "task": "Poświęć na pracę przy swoim rzemiośle 10 Punktów Przygotowania.",
+          "reward": "+1 STR, +1 STA, +1 % współczynnika doświadczenia"
+        }
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:kowal_mistrz",
-      "kind": "supplement",
-      "name": "Kowal: Mistrz",
-      "page": 533,
-      "text": "",
-      "quest": {
-        "task": "Poświęć na pracę przy swoim rzemiośle 60 Punktów Przygotowania.",
-        "reward": "+2 STR, +2 STA, +1% współczynnika doświadczenia"
-      }
+      "supplement": {
+        "id": "supplement:kowal_ekspert",
+        "kind": "supplement",
+        "name": "Kowal: Ekspert",
+        "page": 533,
+        "text": "",
+        "quest": {
+          "task": "Poświęć na pracę przy swoim rzemiośle 25 Punktów Przygotowania.",
+          "reward": "+2 STR, +1 STA +1% współczynnika doświadczenia"
+        }
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:kowal_legenda",
-      "kind": "supplement",
-      "name": "Kowal: Legenda",
-      "page": 533,
-      "text": "Proste Rzemiosło\nZyskujesz możliwość wykonywania niemagicznych elementów pancerza [lekki i płytowy], broni do walki w zwarciu, jak również zasięgowych broni palnych. Wykonania jednego z powyższych wymaga metalu o wartości 60% standardowej ceny przedmiotu wykonywanego, jak również 8 godzin czasu i 1 Punktu Przygotowania.\nDodatkowo, można wykonywać metalowe, niemagiczne przedmioty użytkowe, takie jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut. By wykonywać przedmioty, Kowal potrzebuje* kuźni.\nKunsztowne Przedmioty\nDoświadczony Kowal może wytwarzać unikatowe przedmioty z niestandardowych składników. Od poziomu 9-tego może wytwarzać w ten sposób artefakty, a od 18-tego relikty. Składniki, czas pracy i inne wymagania ustala Mistrz Gry, jednak standardowo wykonanie artefaktu wymaga co najmniej 10 Punktów Przygotowania i 10 godzin pracy, a reliktu 20 Punktów Przygotowania i 20 godzin pracy (praca może być rozłożona na kilka dni), jednak wartości te mogą być zmienne i zależne od oceny Mistrza Gry, typu wykonywanego przedmiotu, okoliczności w jakich praca się odbywa (np. wykonanie sztyletu zajmie prawdopodobnie mniej czasu niż napierśnika płytowego, a praca we własnym warsztacie przebiegać będzie sprawniej niż w prowizorycznie wykonanej kuźni).",
-      "quest": {
-        "task": "Poświęć na pracę przy swoim rzemiośle 150 Punktów Przygotowania.",
-        "reward": "+3 STR, +2 STA, +1% współczynnika doświadczenia"
-      }
+      "supplement": {
+        "id": "supplement:kowal_mistrz",
+        "kind": "supplement",
+        "name": "Kowal: Mistrz",
+        "page": 533,
+        "text": "",
+        "quest": {
+          "task": "Poświęć na pracę przy swoim rzemiośle 60 Punktów Przygotowania.",
+          "reward": "+2 STR, +2 STA, +1% współczynnika doświadczenia"
+        }
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:suplement_kowala",
-      "kind": "supplement",
-      "name": "Suplement kowala",
-      "page": 533,
-      "text": "SUPLEMENT KOWALA\nBycie Kowalem to ciężka praca, która pozwala wytwarzać doskonałej jakości pancerze i uzbrojenie, przedmioty użytkowe wykonane z metalu, jak również wzmacnia ciało tego, kto tą pracę wykonuje. Owy suplement stara się omówić zarys elementów, które składają się na bycie Kowalem-Bohaterem w świecie Azeroth.\nTesty na Kowalstwo\nWiele czynności opisanych w poniższym suplemencie będzie wymagało wykonania rzutu na „Kowalstwo”. Jest to modyfikacja umiejętności podstawowej „Majsterkowanie”, która jednak czerpie Siłę (STR) postaci jako bazową Cechę (zamiast Inteligencji).\nRzemiosło Kształtujące Ciało i Umysł\nPraca Kowala rozwija hartuje nie tylko metal, ale i Jego ciało i umysł. Kowal otrzymuje linię zadań, które zapewniają mu niewielkie bonusy do Cech w zależności od ilości Punktów Przygotowania, jakie poświęcił na wykonywanie przedmiotów przy pomocy Kowalstwa, jak również wybrane bonusy ze ścieżki: „Ostrzenie i przygotowanie broni” i „Najlepiej Dokuta Stal”."
+      "supplement": {
+        "id": "supplement:kowal_legenda",
+        "kind": "supplement",
+        "name": "Kowal: Legenda",
+        "page": 533,
+        "text": "Proste Rzemiosło\nZyskujesz możliwość wykonywania niemagicznych elementów pancerza [lekki i płytowy], broni do walki w zwarciu, jak również zasięgowych broni palnych. Wykonania jednego z powyższych wymaga metalu o wartości 60% standardowej ceny przedmiotu wykonywanego, jak również 8 godzin czasu i 1 Punktu Przygotowania.\nDodatkowo, można wykonywać metalowe, niemagiczne przedmioty użytkowe, takie jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut. By wykonywać przedmioty, Kowal potrzebuje* kuźni.\nKunsztowne Przedmioty\nDoświadczony Kowal może wytwarzać unikatowe przedmioty z niestandardowych składników. Od poziomu 9-tego może wytwarzać w ten sposób artefakty, a od 18-tego relikty. Składniki, czas pracy i inne wymagania ustala Mistrz Gry, jednak standardowo wykonanie artefaktu wymaga co najmniej 10 Punktów Przygotowania i 10 godzin pracy, a reliktu 20 Punktów Przygotowania i 20 godzin pracy (praca może być rozłożona na kilka dni), jednak wartości te mogą być zmienne i zależne od oceny Mistrza Gry, typu wykonywanego przedmiotu, okoliczności w jakich praca się odbywa (np. wykonanie sztyletu zajmie prawdopodobnie mniej czasu niż napierśnika płytowego, a praca we własnym warsztacie przebiegać będzie sprawniej niż w prowizorycznie wykonanej kuźni).",
+        "quest": {
+          "task": "Poświęć na pracę przy swoim rzemiośle 150 Punktów Przygotowania.",
+          "reward": "+3 STR, +2 STA, +1% współczynnika doświadczenia"
+        }
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:suplement_przedsiebiorcy",
-      "kind": "supplement",
-      "name": "Suplement przedsiębiorcy",
-      "page": 534,
-      "text": "SUPLEMENT PRZEDSIĘBIORCY\nPRZEDSIĘBIORSTWO\nNiewielka firma – może być to sklepik, niewielkie przedsiębiorstwo budowlane, tawerna czy też jedno z wielu innych możliwości.\nPrzedsiębiorstwo posiada dwóch stałych pracowników – 2 postacie niezależne [niebitewne], które pracują dla Bohatera gracza. Mogą być to jego znajomi z dotychczasowego życia, członkowie rodziny lub też niemal obcy ludzie. Każdy z nich posiada 1 Punkt Przygotowania, który przeznacza dziennie na czynności związane z zarządzaniem przedsiębiorstwem. Jeśli któregoś z nich nie ma w pracy, możesz poświęcić swój 1 Punkt Przygotowania, by nadzorować pracę Przedsiębiorstwa osobiście – w innym przypadku, przedsiębiorstwo będzie generowało dzienną stratę o wartości 1d4 srebrnych monet. Gdy nikt nie zarządza przedsiębiorstwem danego dnia, dzienna strata wynosi 2d4 oraz akcje zarobkowe są zawieszone.\nDodatkowo, w Przedsiębiorstwie stacjonuje 1+1/10 poziomu Ochroniarzy. Ci Bohaterowie Niezależni stacjonują w budynku Przedsiębiorstwa i bronią go przed zagrożeniami – takimi jak niepokorni „klienci”, złodzieje czy ataki sił przeciwnych ich pracodawcy. W razie śmierci jednego z nich, Przedsiębiorca musi wydać 25 sztuk srebra na zatrudnienie nowego Ochroniarza.\nSTATYSTYKI PRZEDSIĘBIORSTWA\nKoszt utrzymania przedsiębiorstwa [dziennie z puli w Skarbcu]: 4 srebra\nSkarbiec (pojemność): do (10+poziom) x 50 srebra\nAkcje zarobkowe:\n- Obrót podstawowy – 1d8 srebra dziennie. Rośnie do 2d8 na poziomie 10 Przedsiębiorcy i do 3d8 na poziomie 20-tym Przedsiębiorcy.\n- Obrót dodatkowy [za działania Przedsiębiorcy] – przedsiębiorca może poświęcić 1 godzinę czasu i 1 Punkt Przygotowania, by polepszyć prosperowania swojej działalności. Otrzymuje za tę akcję 1d4 srebrnych monet. Cyfra ta zwiększa się na poziomie 10 Łotra do 1d6, a na 20 do 1d8. Przedsiębiorca musi znajdować się w tym czasie w budynku swojej Firmy lub jednej z Filii.\n- Nieuczciwe Podejście [za działania Przedsiębiorcy] – Przedsiębiorca może wykorzystać swoje doświadczenie, by wykołować mniej zorientowanych w działaniu rynku czy też zdesperowanych.\nPoświęca 2 Punkty Przygotowania, 1 godzinę czasu, a jego reputacja spada o 10. W zamian, Przedsiębiorca otrzymuje zyski o wartości 10d8 srebrnych monet. Tym sposobem łatwo narobić sobie wrogów!\n\nSPECJALNOŚCI PRZEDSIĘBIORSTWA\nWybierz 1 z poniższych:\n- Branża Alchemiczna – zmniejsza koszt zakupu mikstur alchemicznych i ziół o 15%.\n- Branża Zbrojeniowa – zmniejsza koszt zakupu broni i pancerzy niemagicznych o 15%. Zwiększa koszt sprzedaży broni i pancerzy niemagicznych o 5% [np.: z 50% do 55% wartości].\n- Branża transportowa – możesz wypożyczyć jeden z wozów swojego przedsiębiorstwa, obniżasz jednak zarobki generowane przez obrót podstawowy o połowę na czas jego nieobecności w Przedsiębiorstwie.\nDodatkowo, dzięki koneksjom w światku karawan i przewoźników, automatycznie zdajesz testy na „Targowanie” w celu obniżenia kosztu przewozu o 15%.\n- Branża Zaklinaczy – Przedsiębiorca otrzymuje dostęp do Księgi Zaklinania. Zmniejsza koszt zakupu Pyłu Magicznego i Kryształów Magicznych o 10%.\n- Branża spożywcza – zapewnia 5 darmowych porcji prowiantu dziennie. Zmniejsza cenę zakupu produktów spożywczych o 25%."
+      "supplement": {
+        "id": "supplement:suplement_kowala",
+        "kind": "supplement",
+        "name": "Suplement kowala",
+        "page": 533,
+        "text": "SUPLEMENT KOWALA\nBycie Kowalem to ciężka praca, która pozwala wytwarzać doskonałej jakości pancerze i uzbrojenie, przedmioty użytkowe wykonane z metalu, jak również wzmacnia ciało tego, kto tą pracę wykonuje. Owy suplement stara się omówić zarys elementów, które składają się na bycie Kowalem-Bohaterem w świecie Azeroth.\nTesty na Kowalstwo\nWiele czynności opisanych w poniższym suplemencie będzie wymagało wykonania rzutu na „Kowalstwo”. Jest to modyfikacja umiejętności podstawowej „Majsterkowanie”, która jednak czerpie Siłę (STR) postaci jako bazową Cechę (zamiast Inteligencji).\nRzemiosło Kształtujące Ciało i Umysł\nPraca Kowala rozwija hartuje nie tylko metal, ale i Jego ciało i umysł. Kowal otrzymuje linię zadań, które zapewniają mu niewielkie bonusy do Cech w zależności od ilości Punktów Przygotowania, jakie poświęcił na wykonywanie przedmiotów przy pomocy Kowalstwa, jak również wybrane bonusy ze ścieżki: „Ostrzenie i przygotowanie broni” i „Najlepiej Dokuta Stal”."
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:suplement_przedsiebiorcy_akcje",
-      "kind": "supplement",
-      "name": "Suplement przedsiębiorcy – akcje",
-      "page": 535,
-      "text": ""
+      "supplement": {
+        "id": "supplement:suplement_przedsiebiorcy",
+        "kind": "supplement",
+        "name": "Suplement przedsiębiorcy",
+        "page": 534,
+        "text": "SUPLEMENT PRZEDSIĘBIORCY\nPRZEDSIĘBIORSTWO\nNiewielka firma – może być to sklepik, niewielkie przedsiębiorstwo budowlane, tawerna czy też jedno z wielu innych możliwości.\nPrzedsiębiorstwo posiada dwóch stałych pracowników – 2 postacie niezależne [niebitewne], które pracują dla Bohatera gracza. Mogą być to jego znajomi z dotychczasowego życia, członkowie rodziny lub też niemal obcy ludzie. Każdy z nich posiada 1 Punkt Przygotowania, który przeznacza dziennie na czynności związane z zarządzaniem przedsiębiorstwem. Jeśli któregoś z nich nie ma w pracy, możesz poświęcić swój 1 Punkt Przygotowania, by nadzorować pracę Przedsiębiorstwa osobiście – w innym przypadku, przedsiębiorstwo będzie generowało dzienną stratę o wartości 1d4 srebrnych monet. Gdy nikt nie zarządza przedsiębiorstwem danego dnia, dzienna strata wynosi 2d4 oraz akcje zarobkowe są zawieszone.\nDodatkowo, w Przedsiębiorstwie stacjonuje 1+1/10 poziomu Ochroniarzy. Ci Bohaterowie Niezależni stacjonują w budynku Przedsiębiorstwa i bronią go przed zagrożeniami – takimi jak niepokorni „klienci”, złodzieje czy ataki sił przeciwnych ich pracodawcy. W razie śmierci jednego z nich, Przedsiębiorca musi wydać 25 sztuk srebra na zatrudnienie nowego Ochroniarza.\nSTATYSTYKI PRZEDSIĘBIORSTWA\nKoszt utrzymania przedsiębiorstwa [dziennie z puli w Skarbcu]: 4 srebra\nSkarbiec (pojemność): do (10+poziom) x 50 srebra\nAkcje zarobkowe:\n- Obrót podstawowy – 1d8 srebra dziennie. Rośnie do 2d8 na poziomie 10 Przedsiębiorcy i do 3d8 na poziomie 20-tym Przedsiębiorcy.\n- Obrót dodatkowy [za działania Przedsiębiorcy] – przedsiębiorca może poświęcić 1 godzinę czasu i 1 Punkt Przygotowania, by polepszyć prosperowania swojej działalności. Otrzymuje za tę akcję 1d4 srebrnych monet. Cyfra ta zwiększa się na poziomie 10 Łotra do 1d6, a na 20 do 1d8. Przedsiębiorca musi znajdować się w tym czasie w budynku swojej Firmy lub jednej z Filii.\n- Nieuczciwe Podejście [za działania Przedsiębiorcy] – Przedsiębiorca może wykorzystać swoje doświadczenie, by wykołować mniej zorientowanych w działaniu rynku czy też zdesperowanych.\nPoświęca 2 Punkty Przygotowania, 1 godzinę czasu, a jego reputacja spada o 10. W zamian, Przedsiębiorca otrzymuje zyski o wartości 10d8 srebrnych monet. Tym sposobem łatwo narobić sobie wrogów!\n\nSPECJALNOŚCI PRZEDSIĘBIORSTWA\nWybierz 1 z poniższych:\n- Branża Alchemiczna – zmniejsza koszt zakupu mikstur alchemicznych i ziół o 15%.\n- Branża Zbrojeniowa – zmniejsza koszt zakupu broni i pancerzy niemagicznych o 15%. Zwiększa koszt sprzedaży broni i pancerzy niemagicznych o 5% [np.: z 50% do 55% wartości].\n- Branża transportowa – możesz wypożyczyć jeden z wozów swojego przedsiębiorstwa, obniżasz jednak zarobki generowane przez obrót podstawowy o połowę na czas jego nieobecności w Przedsiębiorstwie.\nDodatkowo, dzięki koneksjom w światku karawan i przewoźników, automatycznie zdajesz testy na „Targowanie” w celu obniżenia kosztu przewozu o 15%.\n- Branża Zaklinaczy – Przedsiębiorca otrzymuje dostęp do Księgi Zaklinania. Zmniejsza koszt zakupu Pyłu Magicznego i Kryształów Magicznych o 10%.\n- Branża spożywcza – zapewnia 5 darmowych porcji prowiantu dziennie. Zmniejsza cenę zakupu produktów spożywczych o 25%."
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:reputacja_przedsiebiorcy",
-      "kind": "supplement",
-      "name": "Reputacja przedsiębiorcy",
-      "page": 536,
-      "text": "Reputacja Przedsiębiorcy\nReputacja Przedsiębiorcy odzwierciedla jego szacunek wśród społeczeństwa i innych przedsiębiorców.\nW zależności od jej poziomu, Przedsiębiorca traktowany będzie inaczej w towarzystwie. Jej poziom zapewnia też rozmaite efekty pasywne [zarówno pozytywne, jak i negatywne]. Możesz mieć maksymalnie 100 Reputacji – co oznacza osobę uważaną za nieskazitelną, a minimalna granica nie istnieje, jednak osoby z reputacją poniżej -50 są uważane za kryminalistów i otwarcie ścigane.\nKażda akcja „Obrót dodatkowy” zapewnia +1 Reputacji, co odzwierciedla jego ciężką pracę.\nDecyzje i czyny Przedsiębiorcy w czasie przygód, mogą wpływać na jego Reputację – ocenia to Mistrz Gry."
-    },
-    {
-      "id": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-      "kind": "supplement",
-      "name": "Suplement szalonego naukowca – przełomowe ulepszenia",
-      "page": 537,
-      "text": "",
-      "pageEnd": 539
-    },
-    {
-      "id": "supplement:pozyskiwanie_wskaznika_fanatyzmu",
-      "kind": "supplement",
-      "name": "Pozyskiwanie wskaźnika fanatyzmu",
-      "page": 541,
-      "text": "Pozyskiwanie Wskaźnika Fanatyzmu\nWskaźnik Fanatyzmu postaci zależy od jej decyzji w czasie trwania sesji. Na koniec każdej sesji Mistrz Gry podejmuje decyzję, czy zwiększyć, zmniejszyć lub pozostawić niezmienionym poziom Fanatyzmu postaci.\nPodejmowanie akcji charakterystycznych dla fanatyzmu religijnego będzie skutkowało wzrostem WF, natomiast podejmowanie działań przeciwnym takiej postawie lub niewykorzystywanie nadarzających się okazji może wiązać się ze spadkiem Wskaźnika Fanatyzmu.\nNa końcu sesji Mistrz Gry może podjąć decyzję by nie zmieniać, zwiększyć lub zmniejszyć Wskaźnik Fanatyzmu postaci. Standardowym przedziałem modyfikacji WF jest od -3 do +3, a standardowym punktem wyjściowym jest zazywczaj 0 (brak modyfikacji). W wyjątkowych sytuacjach Mistrz Gry może podjąć decyzję o przyznaniu lub odebraniu większej ilości punktów (do -5 lub +5 WF), jednak jest to zarezerwowane do wyjątkowych sytuacji.\nPrzykłady akcji, które mogą skutkować wzrostem Wskaźnika Fanatyzmu:\n- Próby aktywnej indoktrynacji pozostałych członków drużyny i innych napotykanych postaci;\n- Bezwzględne egzekwowanie „sprawiedliwości” wobec wrogów wiary;\n- Konfrontowanie przedstawicieli inncych wierzeń (w tym innych odłamów wiary wyznawanej przez postać);\n- Bycie utwierdzonym w dogmatach swojego wierzenia i przestrzeganie ich ściśle, mimo potencjalnych korzyści z podjęcia działań z nimi niezgodnych;\n- Ignorowanie i wypieranie wszelkich argumentów sugerujących postępowanie niezgodnie z dogmatami.\nPrzykłady akcji, które mogą skutkować obniżeniem Wskaźnika Fanatyzmu:\n- Odstąpienie od wymierzenia kary „grzesznikowi” lub wymierzenie kary zbyt łagodnej wobec „przewinienia”.\n- Tolerancja dla głosicieli innych wierzeń;\n- Tolerowanie krytyki wobec dogmatów wiary postaci;\n- Przejawianie wątpliwości wobec prawideł wiary."
-    },
-    {
-      "id": "supplement:suplement_istoty_czworonoznej_i_pelzajacej",
-      "kind": "supplement",
-      "name": "Suplement istoty czworonożnej i pełzającej",
-      "page": 542,
-      "text": "SUPLEMENT ISTOTY CZWORONOŻNEJ\n- Ze względu na swoją budowę ciała, wspinaczka jest trudniejsza. Podczas korzystania z drabiny czy liny, musisz wykonać rzut na „[[Atletykę|skill:atletyka]]” z odpowiednim modyfikatorem według zaleceń Mistrza Gry. Kiedy korzystasz ze schodów, twoja prędkość ruchu jest równa jedynie połowie normalnej prędkości [zaokrąglane w górę].\n- Ze względu na 4 kończyny dolne, istota może nosić jedynie specjalnie zmodyfikowane przedmioty na części ciała – nogi. Modyfikacja winna być przeprowadzona przez odpowiedniego do typu pancerza rzemieślnika, a jej koszt to przeważnie około 10 srebra. Modyfikacje niektórych przedmiotów [np. reliktów] może wymagać znacznie większych nakładów finansowych.\n- Ze względu na dodatkowe kończyny, istota łatwiej może przenosić na sobie przedmioty. Maksymalne Obciążenie rośnie o 3 jednostki.\n- Budowa ciała istoty powoduje, że wolniej męczy ją ruch. Zwiększa Kondycję istoty o 2.\n\nSUPLEMENT ISTOTY PEŁZAJĄCEJ\n- Ze względu na brak kończyn dolnych, istota nie może nosić typowego przedmiotu na część ciała – nogi.\nElement pancerza przeznaczony na tułów (napierśnik) zapewnia Pancerz równy wartości typowej dla siebie + wartość elementu na nogi tego samego rodzaju.\n- Istnieje możliwość modyfikacji elementu pancerza na nogi, by postać mogła czerpać z niego efekty (bonus do Cech i zdolności pasywne i aktywne). Taka modyfikacja w specjalny pas wymaga eksperta w rzemiośle i kosztuje zazwyczaj powyżej kilkudziesięciu srebrnych monet (ocenia Mistrz Gry), a przedmiot taki przestaje liczyć się jako odpowiedni dla siebie typ pancerza (np. tkanina czy skóra). Element nie zapewnia żadnego bonusu do pancerza i jest praktycznie niemożliwym przywrócenie go do stanu sprzed modyfikacji.\n- Ze względu na swoją budowę ciała, postać jest odporna na [[spętanie|keyword:spetanie]] przez większość efektów (jedyne wyjątki mogą stanowić wyjątkowe efekty wskazane przez Mistrza Gry), a siła efektów [[spowolnienia|keyword:spowolnienie_x_y]], którymi jest objęta jest zmniejszona o 1 (X-1,Y).\n- Specyficzny układ ruchu utrudnia wykonywanie skoków, zmniejszając ich zasięg o -1.\n- Budowa ciała utrudnia optymalne rozmieszczenie pakunków, co zmniejsza Maksymalne Obciążenie postaci o -2 jednostki.\n- Ze względu na cichy charakter ruchu, postać zyskuje bonus +10 do testów na [[Ukrycie|skill:ukrycie]] w celu skradania się."
-    },
-    {
-      "id": "supplement:suplement_czarodziela",
-      "kind": "supplement",
-      "name": "Suplement czarodzieła",
-      "page": 543,
-      "images": [
+      "supplement": {
+        "id": "supplement:suplement_przedsiebiorcy_akcje",
+        "kind": "supplement",
+        "name": "Suplement przedsiębiorcy – akcje",
+        "page": 535,
+        "text": ""
+      },
+      "abilities": [
         {
-          "src": "/wiki/images/supplement/suplement_czarodziela.avif",
-          "page": 543,
-          "width": 916,
-          "height": 830
-        }
-      ],
-      "text": "SUPLEMENT CZARODZIEŁA\nCzarodzieła to efekt kultury przepełnionej magią i doskonałym rzemiosłem, która rozwija się nieprzerwanie od tysiącleci. Na początku walki postać mająca dostęp do owego suplementu, może wybrać jedno z poniższych Czarodzieł, a jego efekt aktywuje się we wskazanej obok turze i będzie działał wyłącznie w owej turze (chyba, że inaczej zaznaczono w opisie)."
-    },
-    {
-      "id": "supplement:suplement_smoczych_stad_blogoslawienstwa_i_rytualy",
-      "kind": "supplement",
-      "name": "Suplement smoczych stad – błogosławieństwa i rytuały",
-      "page": 544,
-      "text": ""
-    },
-    {
-      "id": "supplement:suplement_smoczych_stad_uderzenie_aspektu",
-      "kind": "supplement",
-      "name": "Suplement smoczych stad – uderzenie aspektu",
-      "page": 545,
-      "images": [
+          "id": "ability:suplement_przedsiebiorcy_akcje:dziaalnosc_charytatywna",
+          "kind": "ability",
+          "name": "Działalność Charytatywna",
+          "page": 535,
+          "text": "Organizujesz akcję charytatywną. Możesz wybrać jej formę. Czy będzie to organizacja gali charytatywnej w ważnej dla obywateli sprawie? Czy zorganizujesz posiłki dla głodujących? Czy będzie to protest na rzecz ochrony czyichś praw? Wszystko zależy od Przedsiębiorcy. W zależności od sukcesu, jaki odniesie twoja akcja charytatywna, zyskujesz +2d6 Reputacji. Rzutu tego nie można przerzucać używając Punktu Przeznaczenia. Rzutu tego dokonujesz dopiero po upływie 12 godzin od podjęcia decyzji o przeprowadzeniu „Działalności Charytatywnej”.",
+          "requirements": ["„Dobroczyńca”"],
+          "fields": {
+            "Koszt": "1 Punkt Przygotowania",
+            "Wydatek": "1 złota moneta"
+          },
+          "mechanics": {
+            "cost": [
+              {
+                "resource": "preparation",
+                "amount": 1
+              }
+            ]
+          }
+        },
         {
-          "src": "/wiki/images/supplement/suplement_smoczych_stad_uderzenie_aspektu.avif",
-          "page": 545,
-          "width": 1197,
-          "height": 662
+          "id": "ability:suplement_przedsiebiorcy_akcje:nielegalne_pieniadze",
+          "kind": "ability",
+          "name": "Nielegalne Pieniądze",
+          "page": 535,
+          "text": "Nie każdy Przedsiębiorca trzyma się litery prawa – czasami perspektywa łatwiejszego zarobku jest w stanie złamać nawet prawych ludzi. Nielegalne akcje obejmują przemyt, kradzieże, handel narkotykami, czy nielegalną produkcję alkoholu [a także wiele innych, których wymieniać tu nie ma sensu]. Gracz [za porozumieniem z Mistrzem Gry] powinien wybrać jaką dziedziną zbrodni będzie parać się Przedsiębiorca i jego firma. Każda nielegalna działalność obarczona jest ryzykiem i wymaga dokładnego planowania. Po podjęciu decyzji o użyciu „Nielegalnych Pieniędzy”, musisz odczekać 8 godzin, by dowiedzieć się, jaki był skutek akcji. W 8-mej godzinie oczekiwania wykonujesz rzut na sukces: d100-INT o progu zdawalności 50%. Za każdą popełnioną nielegalną akcję [chyba, że rzut na sukces osiągnął co najmniej 4 stopnie sukcesu], próg zdawalności obniża się o 10%, co reprezentuje zwiększoną czujność organów ścigania. Za każdy dzień bez popełnienia przestępstwa, wartość kary do sukcesu zmniejsza się o 5, aż do ponownego ustabilizowania na 50%. Za udaną nielegalną akcję, zyskujesz 20d8 srebrnych monet. W razie niepowodzenia nielegalnej akcji, tropy mogą prowadzić do twojego przedsiębiorstwa. Nie zdobywasz środków finansowych, a zamiast tego tracisz 15 Reputacji. Niepowodzenie w przedziale rzutu 92-100 powoduje utratę dodatkowo kolejnych 10 Reputacji.",
+          "requirements": ["„Szemrane Interesy”"],
+          "fields": {
+            "Koszt": "2 Punkty Przygotowania",
+            "Wydatek": "50 srebrnych monet"
+          },
+          "mechanics": {
+            "cost": [
+              {
+                "resource": "preparation",
+                "amount": 2
+              }
+            ]
+          }
         }
-      ],
-      "text": "Stado\n\nUderzenie Aspektu\n\nCzerwone\n\nKiedy postać użyje z sukcesem zdolności aktywującej (w przypadku wzmocnienia ataku/zdolności ofensywnej – zada obrażenia), może dopłacić 1 punkt Energii, by przywrócić najbliższemu rannemu sojusznikowi (w zasięg do maksymalnie 4+1/20 CHA j.; nie sobie) punkty życia o wartości 1d4-1+1/20 CHA – wartość ta rośnie o dodatkowe 1d4 na poziomie 13tym.\nZwiększa szansę na sukces zdolności mogących aktywować „Uderzenie Aspektu” o +10. Rzut na sukces takiej zdolności w zakresie trafienia krytycznego postaci, wywołuje przywołanie ducha natury ze Szmaragdowego Snu, w zasięgu do 5 jednostek od Paladyna. W momencie przyzywania, wykonaj rzut d100 – wartość decyduje o tym, jaki duch natury się pojawi: 01-40\n– Drzewiec, 41-60 – 2 Sadzonki (przebudzone), 61-100 – Sadzonka (przebudzona).\nPrzywołana istota będzie pomagała Czempionowi w walce, utrzymując się przez 3 tury paladyna (licząc od przyszłej tury). Istoty nie mogą wykonywać akcji w turze, w trakcie której zostały przywołane.\nKiedy postać użyje z sukcesem zdolności aktywującej (w przypadku wzmocnienia ataku/zdolności ofensywnej – zada obrażenia), zostaje chwilowo otoczona eteryczną osłoną z piasków czasu – przy otrzymaniu obrażeń w okresie do początku swojej najbliższej tury, może jako darmową reakcję użyć mocy czasu, by cofnąć swoje ciało do czasu sprzed otrzymania rany, uzdrawiając postać o maksymalną wartość 5+poziom+1/5 CHA. Nadmiar leczenia jest przekształcany w osłonę, która utrzymuje się 2 tury (licząc od kolejnej tury paladyna, do końca ostatniej tury). Efekt może nastąpić raz na 12 godzin, jednak możliwość aktywacji każdego kolejnego „Uderzenia Aspektu” skraca czas oczekiwania o 1 godzinę.\nOtrzymujesz dostęp do 1-wszego kręgu Księgi Mrozu Maga. Jeśli posiadasz co najmniej 35 INT i Sztukę Magiczną (3), otrzymujesz również dostęp do pierwszego kręgu Księgi Mocy Tajemnej Maga. Nie możesz wykupować zdolności z tych Ksiąg za PU – zamiast tego znasz ilość zaklęć równą 1/5 INT - 3 (jeśli INT postaci spada, postać nie może używać ostatnio poznanej zdolności, jednak gdy jej INT wzrośnie ponownie, odblokuje uprzednio wybraną zdolność).\nAkcje wzmocnione zdolnością aktywującą mają +1/10 INT % szansy na trafienie krytyczne. Kiedy postać zada trafienie krytyczne atakiem podstawowym zdolnością aktywującą (wykonano rzut na obrażenia lub spełniony został efekt odpowiadający), może użyć Glifu. Postać zna 3 Glify.\nKiedy postać awansuje na kolejny poziom, może wymienić jeden ze znanych sobie Glifów.\nKiedy postać użyje z sukcesem zdolności aktywującej (w przypadku wzmocnienia ataku/zdolności ofensywnej – zada obrażenia), może objąć mocą dwie wybrane istoty w zasięgu do 2+1/20 STA j. (można wybrać siebie). Jeśli wybrana istota jest sojusznikiem, energia ziemi nasyca jej pancerz i zapewnia +1 Pancerza na okres 2 tur. Jeśli cel jest zaś wrogiem, efekt zmniejsza jego Pancerz o 1 na okres 2 tur. Zwiększenie/zmniejszenie pancerza nie kumuluje się.\n\nZielone\n\nBrązowe\n\nNiebieskie\n\nCzarne"
+      ]
     },
     {
-      "id": "supplement:suplement_zakletego_kotla",
-      "kind": "supplement",
-      "name": "Suplement zaklętego kotła",
-      "page": 546,
-      "images": [
-        {
-          "src": "/wiki/images/supplement/suplement_zakletego_kotla.avif",
-          "page": 546,
-          "width": 1106,
-          "height": 898
-        }
-      ],
-      "text": "SUPLEMENT ZAKLĘTEGO KOTŁA\n- Kocioł liczy się jako obiekt średni, ma 5 punktów Pancerza, 20+poziom punktów Życia oraz waży 5 j.\n- Magia Kotła znika, gdy osiągnie 0 Punktów Życia.\n- Kocioł zostaje całkowicie rozbity przy -15 punktach Życia.\n- Możesz używać swoich mocy, by Kocioł lewitował w odległości do 8 j. od Ciebie (do 15 cm nad poziomem podłoża). Ruch Kotłem o maksymalnie 5 j. to akcja darmowa („Inne”), do użytku raz na turę.\n- Nie możesz korzystać z puli „Mocy Żywiołów”, jeśli w promieniu 3 j. nie masz sprawnego Zaklętego Kotła.\n- Kocioł zwiększa PU z puli „Mocy Duchów” o +2, jak również pozwala na wybieranie do tej puli zdolności aktywnych poziomu 1-wszego z ksiąg: Demonologii i Cierpienia Czarnoksiężnika, Magii Tajemnej Maga, Dzikości i Odnowienia Druida.\n- Naprawienie uszkodzonego Kotła zajmuje 15 minut i nie wymaga zasobów.\n- Jeśli kocioł zostanie całkowicie zniszczony, musisz poświęcić 1 Punkt Przygotowania i 1 godzinę, by zakląć inny metalowy kocioł."
+      "supplement": {
+        "id": "supplement:reputacja_przedsiebiorcy",
+        "kind": "supplement",
+        "name": "Reputacja przedsiębiorcy",
+        "page": 536,
+        "text": "Reputacja Przedsiębiorcy\nReputacja Przedsiębiorcy odzwierciedla jego szacunek wśród społeczeństwa i innych przedsiębiorców.\nW zależności od jej poziomu, Przedsiębiorca traktowany będzie inaczej w towarzystwie. Jej poziom zapewnia też rozmaite efekty pasywne [zarówno pozytywne, jak i negatywne]. Możesz mieć maksymalnie 100 Reputacji – co oznacza osobę uważaną za nieskazitelną, a minimalna granica nie istnieje, jednak osoby z reputacją poniżej -50 są uważane za kryminalistów i otwarcie ścigane.\nKażda akcja „Obrót dodatkowy” zapewnia +1 Reputacji, co odzwierciedla jego ciężką pracę.\nDecyzje i czyny Przedsiębiorcy w czasie przygód, mogą wpływać na jego Reputację – ocenia to Mistrz Gry."
+      },
+      "abilities": []
     },
     {
-      "id": "supplement:suplement_magicznych_wynalazkow",
-      "kind": "supplement",
-      "name": "Suplement magicznych wynalazków",
-      "page": 547,
-      "text": ""
+      "supplement": {
+        "id": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+        "kind": "supplement",
+        "name": "Suplement szalonego naukowca – przełomowe ulepszenia",
+        "page": 537,
+        "text": "",
+        "pageEnd": 539
+      },
+      "abilities": []
+    },
+    {
+      "supplement": {
+        "id": "supplement:pozyskiwanie_wskaznika_fanatyzmu",
+        "kind": "supplement",
+        "name": "Pozyskiwanie wskaźnika fanatyzmu",
+        "page": 541,
+        "text": "Pozyskiwanie Wskaźnika Fanatyzmu\nWskaźnik Fanatyzmu postaci zależy od jej decyzji w czasie trwania sesji. Na koniec każdej sesji Mistrz Gry podejmuje decyzję, czy zwiększyć, zmniejszyć lub pozostawić niezmienionym poziom Fanatyzmu postaci.\nPodejmowanie akcji charakterystycznych dla fanatyzmu religijnego będzie skutkowało wzrostem WF, natomiast podejmowanie działań przeciwnym takiej postawie lub niewykorzystywanie nadarzających się okazji może wiązać się ze spadkiem Wskaźnika Fanatyzmu.\nNa końcu sesji Mistrz Gry może podjąć decyzję by nie zmieniać, zwiększyć lub zmniejszyć Wskaźnik Fanatyzmu postaci. Standardowym przedziałem modyfikacji WF jest od -3 do +3, a standardowym punktem wyjściowym jest zazywczaj 0 (brak modyfikacji). W wyjątkowych sytuacjach Mistrz Gry może podjąć decyzję o przyznaniu lub odebraniu większej ilości punktów (do -5 lub +5 WF), jednak jest to zarezerwowane do wyjątkowych sytuacji.\nPrzykłady akcji, które mogą skutkować wzrostem Wskaźnika Fanatyzmu:\n- Próby aktywnej indoktrynacji pozostałych członków drużyny i innych napotykanych postaci;\n- Bezwzględne egzekwowanie „sprawiedliwości” wobec wrogów wiary;\n- Konfrontowanie przedstawicieli inncych wierzeń (w tym innych odłamów wiary wyznawanej przez postać);\n- Bycie utwierdzonym w dogmatach swojego wierzenia i przestrzeganie ich ściśle, mimo potencjalnych korzyści z podjęcia działań z nimi niezgodnych;\n- Ignorowanie i wypieranie wszelkich argumentów sugerujących postępowanie niezgodnie z dogmatami.\nPrzykłady akcji, które mogą skutkować obniżeniem Wskaźnika Fanatyzmu:\n- Odstąpienie od wymierzenia kary „grzesznikowi” lub wymierzenie kary zbyt łagodnej wobec „przewinienia”.\n- Tolerancja dla głosicieli innych wierzeń;\n- Tolerowanie krytyki wobec dogmatów wiary postaci;\n- Przejawianie wątpliwości wobec prawideł wiary."
+      },
+      "abilities": []
+    },
+    {
+      "supplement": {
+        "id": "supplement:suplement_istoty_czworonoznej_i_pelzajacej",
+        "kind": "supplement",
+        "name": "Suplement istoty czworonożnej i pełzającej",
+        "page": 542,
+        "text": "SUPLEMENT ISTOTY CZWORONOŻNEJ\n- Ze względu na swoją budowę ciała, wspinaczka jest trudniejsza. Podczas korzystania z drabiny czy liny, musisz wykonać rzut na „[[Atletykę|skill:atletyka]]” z odpowiednim modyfikatorem według zaleceń Mistrza Gry. Kiedy korzystasz ze schodów, twoja prędkość ruchu jest równa jedynie połowie normalnej prędkości [zaokrąglane w górę].\n- Ze względu na 4 kończyny dolne, istota może nosić jedynie specjalnie zmodyfikowane przedmioty na części ciała – nogi. Modyfikacja winna być przeprowadzona przez odpowiedniego do typu pancerza rzemieślnika, a jej koszt to przeważnie około 10 srebra. Modyfikacje niektórych przedmiotów [np. reliktów] może wymagać znacznie większych nakładów finansowych.\n- Ze względu na dodatkowe kończyny, istota łatwiej może przenosić na sobie przedmioty. Maksymalne Obciążenie rośnie o 3 jednostki.\n- Budowa ciała istoty powoduje, że wolniej męczy ją ruch. Zwiększa Kondycję istoty o 2.\n\nSUPLEMENT ISTOTY PEŁZAJĄCEJ\n- Ze względu na brak kończyn dolnych, istota nie może nosić typowego przedmiotu na część ciała – nogi.\nElement pancerza przeznaczony na tułów (napierśnik) zapewnia Pancerz równy wartości typowej dla siebie + wartość elementu na nogi tego samego rodzaju.\n- Istnieje możliwość modyfikacji elementu pancerza na nogi, by postać mogła czerpać z niego efekty (bonus do Cech i zdolności pasywne i aktywne). Taka modyfikacja w specjalny pas wymaga eksperta w rzemiośle i kosztuje zazwyczaj powyżej kilkudziesięciu srebrnych monet (ocenia Mistrz Gry), a przedmiot taki przestaje liczyć się jako odpowiedni dla siebie typ pancerza (np. tkanina czy skóra). Element nie zapewnia żadnego bonusu do pancerza i jest praktycznie niemożliwym przywrócenie go do stanu sprzed modyfikacji.\n- Ze względu na swoją budowę ciała, postać jest odporna na [[spętanie|keyword:spetanie]] przez większość efektów (jedyne wyjątki mogą stanowić wyjątkowe efekty wskazane przez Mistrza Gry), a siła efektów [[spowolnienia|keyword:spowolnienie_x_y]], którymi jest objęta jest zmniejszona o 1 (X-1,Y).\n- Specyficzny układ ruchu utrudnia wykonywanie skoków, zmniejszając ich zasięg o -1.\n- Budowa ciała utrudnia optymalne rozmieszczenie pakunków, co zmniejsza Maksymalne Obciążenie postaci o -2 jednostki.\n- Ze względu na cichy charakter ruchu, postać zyskuje bonus +10 do testów na [[Ukrycie|skill:ukrycie]] w celu skradania się."
+      },
+      "abilities": []
+    },
+    {
+      "supplement": {
+        "id": "supplement:suplement_czarodziela",
+        "kind": "supplement",
+        "name": "Suplement czarodzieła",
+        "page": 543,
+        "images": [
+          {
+            "src": "/wiki/images/supplement/suplement_czarodziela.avif",
+            "page": 543,
+            "width": 916,
+            "height": 830
+          }
+        ],
+        "text": "SUPLEMENT CZARODZIEŁA\nCzarodzieła to efekt kultury przepełnionej magią i doskonałym rzemiosłem, która rozwija się nieprzerwanie od tysiącleci. Na początku walki postać mająca dostęp do owego suplementu, może wybrać jedno z poniższych Czarodzieł, a jego efekt aktywuje się we wskazanej obok turze i będzie działał wyłącznie w owej turze (chyba, że inaczej zaznaczono w opisie)."
+      },
+      "abilities": []
+    },
+    {
+      "supplement": {
+        "id": "supplement:suplement_smoczych_stad_blogoslawienstwa_i_rytualy",
+        "kind": "supplement",
+        "name": "Suplement smoczych stad – błogosławieństwa i rytuały",
+        "page": 544,
+        "text": ""
+      },
+      "abilities": []
+    },
+    {
+      "supplement": {
+        "id": "supplement:suplement_smoczych_stad_uderzenie_aspektu",
+        "kind": "supplement",
+        "name": "Suplement smoczych stad – uderzenie aspektu",
+        "page": 545,
+        "images": [
+          {
+            "src": "/wiki/images/supplement/suplement_smoczych_stad_uderzenie_aspektu.avif",
+            "page": 545,
+            "width": 1197,
+            "height": 662
+          }
+        ],
+        "text": "Stado\n\nUderzenie Aspektu\n\nCzerwone\n\nKiedy postać użyje z sukcesem zdolności aktywującej (w przypadku wzmocnienia ataku/zdolności ofensywnej – zada obrażenia), może dopłacić 1 punkt Energii, by przywrócić najbliższemu rannemu sojusznikowi (w zasięg do maksymalnie 4+1/20 CHA j.; nie sobie) punkty życia o wartości 1d4-1+1/20 CHA – wartość ta rośnie o dodatkowe 1d4 na poziomie 13tym.\nZwiększa szansę na sukces zdolności mogących aktywować „Uderzenie Aspektu” o +10. Rzut na sukces takiej zdolności w zakresie trafienia krytycznego postaci, wywołuje przywołanie ducha natury ze Szmaragdowego Snu, w zasięgu do 5 jednostek od Paladyna. W momencie przyzywania, wykonaj rzut d100 – wartość decyduje o tym, jaki duch natury się pojawi: 01-40\n– Drzewiec, 41-60 – 2 Sadzonki (przebudzone), 61-100 – Sadzonka (przebudzona).\nPrzywołana istota będzie pomagała Czempionowi w walce, utrzymując się przez 3 tury paladyna (licząc od przyszłej tury). Istoty nie mogą wykonywać akcji w turze, w trakcie której zostały przywołane.\nKiedy postać użyje z sukcesem zdolności aktywującej (w przypadku wzmocnienia ataku/zdolności ofensywnej – zada obrażenia), zostaje chwilowo otoczona eteryczną osłoną z piasków czasu – przy otrzymaniu obrażeń w okresie do początku swojej najbliższej tury, może jako darmową reakcję użyć mocy czasu, by cofnąć swoje ciało do czasu sprzed otrzymania rany, uzdrawiając postać o maksymalną wartość 5+poziom+1/5 CHA. Nadmiar leczenia jest przekształcany w osłonę, która utrzymuje się 2 tury (licząc od kolejnej tury paladyna, do końca ostatniej tury). Efekt może nastąpić raz na 12 godzin, jednak możliwość aktywacji każdego kolejnego „Uderzenia Aspektu” skraca czas oczekiwania o 1 godzinę.\nOtrzymujesz dostęp do 1-wszego kręgu Księgi Mrozu Maga. Jeśli posiadasz co najmniej 35 INT i Sztukę Magiczną (3), otrzymujesz również dostęp do pierwszego kręgu Księgi Mocy Tajemnej Maga. Nie możesz wykupować zdolności z tych Ksiąg za PU – zamiast tego znasz ilość zaklęć równą 1/5 INT - 3 (jeśli INT postaci spada, postać nie może używać ostatnio poznanej zdolności, jednak gdy jej INT wzrośnie ponownie, odblokuje uprzednio wybraną zdolność).\nAkcje wzmocnione zdolnością aktywującą mają +1/10 INT % szansy na trafienie krytyczne. Kiedy postać zada trafienie krytyczne atakiem podstawowym zdolnością aktywującą (wykonano rzut na obrażenia lub spełniony został efekt odpowiadający), może użyć Glifu. Postać zna 3 Glify.\nKiedy postać awansuje na kolejny poziom, może wymienić jeden ze znanych sobie Glifów.\nKiedy postać użyje z sukcesem zdolności aktywującej (w przypadku wzmocnienia ataku/zdolności ofensywnej – zada obrażenia), może objąć mocą dwie wybrane istoty w zasięgu do 2+1/20 STA j. (można wybrać siebie). Jeśli wybrana istota jest sojusznikiem, energia ziemi nasyca jej pancerz i zapewnia +1 Pancerza na okres 2 tur. Jeśli cel jest zaś wrogiem, efekt zmniejsza jego Pancerz o 1 na okres 2 tur. Zwiększenie/zmniejszenie pancerza nie kumuluje się.\n\nZielone\n\nBrązowe\n\nNiebieskie\n\nCzarne"
+      },
+      "abilities": []
+    },
+    {
+      "supplement": {
+        "id": "supplement:suplement_zakletego_kotla",
+        "kind": "supplement",
+        "name": "Suplement zaklętego kotła",
+        "page": 546,
+        "images": [
+          {
+            "src": "/wiki/images/supplement/suplement_zakletego_kotla.avif",
+            "page": 546,
+            "width": 1106,
+            "height": 898
+          }
+        ],
+        "text": "SUPLEMENT ZAKLĘTEGO KOTŁA\n- Kocioł liczy się jako obiekt średni, ma 5 punktów Pancerza, 20+poziom punktów Życia oraz waży 5 j.\n- Magia Kotła znika, gdy osiągnie 0 Punktów Życia.\n- Kocioł zostaje całkowicie rozbity przy -15 punktach Życia.\n- Możesz używać swoich mocy, by Kocioł lewitował w odległości do 8 j. od Ciebie (do 15 cm nad poziomem podłoża). Ruch Kotłem o maksymalnie 5 j. to akcja darmowa („Inne”), do użytku raz na turę.\n- Nie możesz korzystać z puli „Mocy Żywiołów”, jeśli w promieniu 3 j. nie masz sprawnego Zaklętego Kotła.\n- Kocioł zwiększa PU z puli „Mocy Duchów” o +2, jak również pozwala na wybieranie do tej puli zdolności aktywnych poziomu 1-wszego z ksiąg: Demonologii i Cierpienia Czarnoksiężnika, Magii Tajemnej Maga, Dzikości i Odnowienia Druida.\n- Naprawienie uszkodzonego Kotła zajmuje 15 minut i nie wymaga zasobów.\n- Jeśli kocioł zostanie całkowicie zniszczony, musisz poświęcić 1 Punkt Przygotowania i 1 godzinę, by zakląć inny metalowy kocioł."
+      },
+      "abilities": []
+    },
+    {
+      "supplement": {
+        "id": "supplement:suplement_magicznych_wynalazkow",
+        "kind": "supplement",
+        "name": "Suplement magicznych wynalazków",
+        "page": 547,
+        "text": ""
+      },
+      "abilities": []
     },
     {
       "id": "rule:bestiariusz_wstep",
