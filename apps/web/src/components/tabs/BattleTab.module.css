@@ -176,8 +176,13 @@
   border-style: dashed;
 }
 
-.abilitiesTile {
-  min-height: 700px;
+/* The list sets the tile height, so it always fills the tile. */
+.abilitiesScroll {
+  height: 632px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  padding-right: 6px;
 }
 
 .skillGroupTitle {
@@ -212,8 +217,8 @@
 }
 
 @media (max-width: 640px) {
-  .abilitiesTile {
-    min-height: 620px;
+  .abilitiesScroll {
+    height: 560px;
   }
 }
 

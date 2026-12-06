@@ -29,7 +29,7 @@ import {
   Tooltip,
   UiTile,
 } from "@/ui";
-import { Grid, ScrollArea, TextInput, Textarea } from "@mantine/core";
+import { Grid, TextInput, Textarea } from "@mantine/core";
 import {
   Backpack,
   BookOpenText,
@@ -258,7 +258,6 @@ export function BattleTab() {
               title="Zdolności"
               titleIcon={<WandSparkles size={18} />}
               collapsible={false}
-              className={classes.abilitiesTile}
               rightSection={
                 <TextInput
                   className={classes.abilitySearch}
@@ -285,12 +284,12 @@ export function BattleTab() {
             >
               <Stack gap="md">
                 {character.abilities.abilities.length > 0 ? (
-                  <ScrollArea h={560} type="always" offsetScrollbars>
+                  <div className={classes.abilitiesScroll}>
                     <AbilityList
                       groups={filteredBattleAbilityGroups}
                       mode="battle"
                     />
-                  </ScrollArea>
+                  </div>
                 ) : (
                   <Text size="sm" color="muted">
                     Nie masz jeszcze zdolności w tej postaci.
