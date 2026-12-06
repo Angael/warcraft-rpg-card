@@ -1,5 +1,5 @@
-import FROZEN from "@/domain/save/v1/idMap.generated.json";
-import SKILL_KEYS from "@/domain/save/v1/skillKeys.json";
+import { V1_ID_MAP as FROZEN } from "@/domain/save/v1/idMapData";
+import { V1_SKILL_KEYS as SKILL_KEYS } from "@/domain/save/v1/skillKeysData";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../../../../../../packages/handbook/scripts/load-content.ts";
@@ -14,7 +14,7 @@ import {
 } from "./curated";
 import { type IdMapCategory, mapV1Id } from "./idMap";
 
-const { $comment: _comment, pathOptions, unmatched, ...mappings } = FROZEN;
+const { pathOptions, unmatched, ...mappings } = FROZEN;
 
 describe("v1 → handbook id map (#35)", () => {
   const handbookIds = new Set(loadContent().entries.map((entry) => entry.id));

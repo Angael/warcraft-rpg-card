@@ -20,14 +20,9 @@ import {
   type SaveV3,
   abilityOrderKeys,
 } from "../saveV2";
-import UNMAPPED from "./unmappedV1Abilities.json";
+import { UNMAPPED_V1_ABILITIES } from "./unmappedV1Abilities";
 
-const UNMAPPED_ABILITIES: Readonly<
-  Record<
-    string,
-    { name: string; description: string; isPassive: boolean; puCost?: number }
-  >
-> = UNMAPPED.abilities;
+const UNMAPPED_ABILITIES = UNMAPPED_V1_ABILITIES;
 
 const joinNotes = (a?: string, b?: string) =>
   [a, b].filter((note) => note?.trim()).join("\n\n") || undefined;

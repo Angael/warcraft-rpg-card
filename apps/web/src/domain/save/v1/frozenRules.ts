@@ -2,19 +2,12 @@
  * Frozen v1 lookups for the save migrator. Keep sheet code on handbook rules.
  */
 import { normalizeLabel } from "@/lib/idUtils";
-import UNMAPPED from "../migrations/unmappedV1Abilities.json";
-import ABILITIES from "./v1CatalogAbilities.json";
-import ORIGINS from "./v1OriginIds.json";
-
-interface V1CatalogAbility {
-  name: string;
-  description: string;
-  isPassive: boolean;
-  puCost: number;
-}
-
-const catalog: Readonly<Record<string, V1CatalogAbility>> = ABILITIES;
-const unmapped: Readonly<Record<string, V1CatalogAbility>> = UNMAPPED.abilities;
+import { UNMAPPED_V1_ABILITIES as unmapped } from "../migrations/unmappedV1Abilities";
+import {
+  type V1CatalogAbility,
+  V1_CATALOG_ABILITIES as catalog,
+} from "./v1CatalogAbilities";
+import { V1_ORIGIN_IDS as ORIGINS } from "./v1OriginIds";
 
 export const getV1CatalogAbility = (
   id: string | undefined,
@@ -42,8 +35,7 @@ export const getV1OriginId = (
   rawOrigin: string,
 ): string | undefined => {
   if (!Object.hasOwn(ORIGINS, raceId)) return undefined;
-  const origins: Readonly<Record<string, string>> =
-    ORIGINS[raceId as keyof typeof ORIGINS];
+  const origins = ORIGINS[raceId];
   const label = normalizeLabel(rawOrigin);
   return Object.hasOwn(origins, label) ? origins[label] : undefined;
 };

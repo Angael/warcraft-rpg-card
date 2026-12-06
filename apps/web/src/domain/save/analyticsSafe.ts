@@ -22,7 +22,7 @@ import {
   CHARACTER_IDENTITIES,
 } from "@/types/enums";
 import { ABILITY_TEXT_INDEX, HANDBOOK_GRANTS } from "@wrpg/handbook";
-import ID_MAP from "./v1/idMap.generated.json";
+import { V1_ID_MAP as ID_MAP } from "./v1/idMapData";
 
 const SEPARATOR = /([:/,])/;
 /** Game values (ranks, chances, maxima, levels); longer digit runs may be anything. */
@@ -30,9 +30,7 @@ const SMALL_NUMBER = /^-?\d{1,4}(\.\d{1,2})?$/;
 
 const idMapIds = (): string[] =>
   Object.entries(ID_MAP).flatMap(([category, entries]) =>
-    category === "$comment" ||
-    category === "recipes" ||
-    category === "ingredients"
+    category === "recipes" || category === "ingredients"
       ? []
       : Object.entries(entries as Record<string, string | string[]>).flatMap(
           ([v1Id, mapped]) => [v1Id, ...[mapped].flat()],

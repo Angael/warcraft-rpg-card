@@ -10,12 +10,10 @@ import {
   type ClassId,
 } from "@/types/enums";
 import { choiceKey } from "@wrpg/handbook";
-import CLASS_CHOICE_LABELS from "./classChoiceLabels.json";
+import { V1_CLASS_CHOICE_LABELS } from "./classChoiceLabelsData";
 
 type LabelMap = Readonly<Partial<Record<string, string>>>;
-const LABELS: Partial<
-  Record<ClassId, { starterAbility: LabelMap; advancedSkill: LabelMap }>
-> = CLASS_CHOICE_LABELS;
+const LABELS = V1_CLASS_CHOICE_LABELS;
 
 const optionFor = (labels: LabelMap | undefined, label: string) =>
   labels && Object.hasOwn(labels, label) ? labels[label] : undefined;
