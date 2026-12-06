@@ -2,7 +2,7 @@
  * Reads the domain files for Node scripts and tests. Browser callers load the
  * same files through their bundler and use the pure flattener.
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { type ContentFile, flattenContent } from "../src/content.ts";
 
@@ -29,4 +29,25 @@ export function readContentFiles(dir = contentDir): ContentFile[] {
 
 export function loadContent(dir = contentDir) {
   return flattenContent(readContentFiles(dir));
+}
+
+/** Optional hidden aliases, shared with the browser's full handbook loader. */
+export function readSearchAliases(): Record<string, string[]> {
+  const file = join(contentDir, "../search-aliases.json");
+  if (!existsSync(file)) return {};
+  const data: Record<string, unknown> = JSON.parse(readFileSync(file, "utf8"));
+  return Object.fromEntries(
+    Object.entries(data).flatMap(([id, list]) =>
+      Array.isArray(list)
+        ? [
+            [
+              id,
+              list.filter(
+                (alias): alias is string => typeof alias === "string",
+              ),
+            ],
+          ]
+        : [],
+    ),
+  );
 }

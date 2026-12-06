@@ -29,9 +29,13 @@ import {
   splitSentenceNames,
   words,
 } from "./entry-checks.ts";
-import { buildGrantsIndex, generatedIndexes } from "./generated-indexes.ts";
+import {
+  buildGrantsIndex,
+  generatedIndexes,
+  staleGeneratedIndexes,
+} from "./generated-indexes.ts";
 import { grantIssues } from "./grant-checks.ts";
-import { readContentFiles } from "./load-content.ts";
+import { readContentFiles, readSearchAliases } from "./load-content.ts";
 
 const COVERAGE_MIN = 0.9;
 /** Legal notice pages, intentionally not extracted. */
@@ -375,13 +379,11 @@ if (!only.size)
     errors.push(`inline grants: ${msg}`);
 
 if (!only.size && !process.env.HANDBOOK_CONTENT) {
-  for (const [file, expected] of Object.entries(generatedIndexes(content))) {
-    const indexPath = path.join(pkg, file);
-    if (!existsSync(indexPath) || readFileSync(indexPath, "utf8") !== expected)
-      errors.push(
-        `${file}: stale; run node packages/handbook/scripts/fill-mechanics.ts`,
-      );
-  }
+  const indexes = generatedIndexes(files, readSearchAliases(), content);
+  for (const file of staleGeneratedIndexes(pkg, indexes))
+    errors.push(
+      `${file}: stale; run node packages/handbook/scripts/fill-mechanics.ts`,
+    );
 }
 
 // Granularity: catch "page dump" extractions that pass coverage but don't split entries.

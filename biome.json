@@ -17,6 +17,8 @@
       "packages/handbook/grants.json",
       "packages/handbook/abilities.json",
       "packages/handbook/ability-text.json",
+      "packages/handbook/wiki-manifest.json",
+      "packages/handbook/wiki-search/*.json",
       "legacy",
       "tmp",
       ".skills",
