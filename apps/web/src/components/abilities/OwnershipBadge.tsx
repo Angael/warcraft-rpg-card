@@ -1,0 +1,60 @@
+/**
+ * Why: one look for "how do I have this ability" in the editor: a mark for list rows and a badge for
+ * the detail pane (bought, granted, custom, kept from an old save; open or locked when not owned).
+ * Use in: AbilityEditorModal, AbilityDetail.
+ */
+import type {
+  EditorEntry,
+  Ownership,
+} from "@/components/abilities/abilityEditorEntries";
+import { Badge } from "@/ui";
+import {
+  Circle,
+  CircleCheck,
+  Gift,
+  History,
+  Lock,
+  type LucideIcon,
+  Pencil,
+} from "lucide-react";
+
+type BadgeTone = "success" | "info" | "magic" | "warning";
+
+export const OWNERSHIP: Record<
+  Ownership,
+  { label: string; tone: BadgeTone; icon: LucideIcon }
+> = {
+  bought: { label: "Wykupiona", tone: "success", icon: CircleCheck },
+  granted: { label: "Przyznana", tone: "info", icon: Gift },
+  custom: { label: "Własna", tone: "magic", icon: Pencil },
+  legacy: { label: "Z dawnego zapisu", tone: "warning", icon: History },
+};
+
+export function OwnershipMark({ entry }: { entry: EditorEntry }) {
+  if (entry.ownership) {
+    const { icon: Icon, tone } = OWNERSHIP[entry.ownership];
+    return (
+      <Icon size={18} aria-hidden style={{ color: `var(--tone-${tone})` }} />
+    );
+  }
+  const Icon = entry.offer?.state.kind === "locked" ? Lock : Circle;
+  return <Icon size={18} aria-hidden style={{ color: "var(--text-faint)" }} />;
+}
+
+export function OwnershipBadge({ entry }: { entry: EditorEntry }) {
+  if (entry.ownership) {
+    const { icon: Icon, tone, label } = OWNERSHIP[entry.ownership];
+    return (
+      <Badge variant="light" tone={tone} leftSection={<Icon size={12} />}>
+        {label}
+      </Badge>
+    );
+  }
+  if (entry.offer?.state.kind === "locked")
+    return (
+      <Badge variant="light" tone="neutral" leftSection={<Lock size={12} />}>
+        {entry.offer.state.reason}
+      </Badge>
+    );
+  return null;
+}

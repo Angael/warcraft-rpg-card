@@ -1,6 +1,6 @@
 /**
  * The buy book's rules (#35): which books a character sees, the circle cap (Krąg III only through
- * an unlock for some classes), level gates, owned and affordable states.
+ * an unlock for some classes), level gates and affordable prices.
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -21,7 +21,6 @@ const input = (over: Partial<AbilityBookInput> = {}): AbilityBookInput => ({
   classId: "class:wojownik",
   level: 1,
   derived: noAccess,
-  ownedIds: new Set(),
   remainingPu: 10,
   ...over,
 });
@@ -97,15 +96,10 @@ describe("ability book", () => {
       });
   });
 
-  it("marks owned abilities and the ones the free PU cannot pay for", () => {
+  it("marks the abilities the free PU cannot pay for", () => {
     const first = buildAbilityBook(input())[0]?.circles[0]?.offers[0];
     if (!first) throw new Error("empty book");
     expect(first.price).toBeGreaterThan(0);
-
-    const owned = buildAbilityBook(
-      input({ ownedIds: new Set([first.ability.id]) }),
-    );
-    expect(offer(owned, first.ability.id)?.state).toEqual({ kind: "owned" });
 
     const broke = buildAbilityBook(input({ remainingPu: 0 }));
     expect(offer(broke, first.ability.id)?.state).toEqual({

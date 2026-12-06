@@ -31,5 +31,5 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Opening on the buy book. */
-export const BuyBook: Story = {};
+/** Bought abilities marked in the list, the first one open beside it. */
+export const Default: Story = {};

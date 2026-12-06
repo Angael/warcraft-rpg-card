@@ -15,7 +15,9 @@
  * Layouts: `list` (default) stacks rows; `gallery` lays each group's items out as a grid of picture cards
  * (`FinderRow variant="card"`) for kinds whose art is the point (races, classes, creatures). In a gallery ↑/↓ move
  * to the card visually above/below and ←/→ step through cards once the caret sits at that end of the search text.
- * Use in: list/finder pages. Rows are `FinderRow` (render it as a router Link via `component`).
+ * `fill`: for a container of fixed height (a dialog): the Finder takes all of it, and the list and the detail scroll
+ * on their own instead of sticking to the page.
+ * Use in: list/finder pages and dialogs. Rows are `FinderRow` (render it as a router Link via `component`).
  * Keep out: data, search ranking, routing, media queries (pass `detail` only when the screen is wide).
  */
 import { Search, X } from "lucide-react";
@@ -71,7 +73,8 @@ export type FinderOptionProps = {
 };
 
 export type FinderProps<T> = {
-  title: ReactNode;
+  /** Page heading; leave out where the container has one (a dialog). */
+  title?: ReactNode;
   /** Shown beside the title, e.g. "12 z 129". */
   count?: ReactNode;
   /** Leading icon of the title. */
@@ -99,6 +102,8 @@ export type FinderProps<T> = {
   selectInPlace?: boolean;
   /** `gallery`: each group's items form a grid of picture cards (render rows with `variant="card"`). */
   layout?: "list" | "gallery";
+  /** Fill a fixed-height container instead of the page. */
+  fill?: boolean;
   /** Wide-screen detail pane; the list becomes a sticky sidebar beside it. */
   detail?: ReactNode;
   /** Replaces the default "Brak wyników." block. */
@@ -129,6 +134,7 @@ export function Finder<T>({
   onActiveChange,
   selectInPlace,
   layout = "list",
+  fill,
   detail,
   empty,
   className,
@@ -353,19 +359,26 @@ export function Finder<T>({
 
   return (
     <div
-      className={cx(s.root, detail !== undefined && s.split, className)}
+      className={cx(
+        s.root,
+        detail !== undefined && s.split,
+        fill && s.fill,
+        className,
+      )}
       style={style}
     >
       <div className={s.finder}>
-        <header className={s.head}>
-          {icon ? <span className={s.icon}>{icon}</span> : null}
-          <Title order={1} className={s.title}>
-            {title}
-          </Title>
-          {count !== undefined ? (
-            <span className={s.count}>{count}</span>
-          ) : null}
-        </header>
+        {title !== undefined ? (
+          <header className={s.head}>
+            {icon ? <span className={s.icon}>{icon}</span> : null}
+            <Title order={1} className={s.title}>
+              {title}
+            </Title>
+            {count !== undefined ? (
+              <span className={s.count}>{count}</span>
+            ) : null}
+          </header>
+        ) : null}
         <TextInput
           ref={inputRef}
           className={s.search}

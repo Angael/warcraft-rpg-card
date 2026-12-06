@@ -1,0 +1,29 @@
+/* A fixed height: the list and the ability scroll on their own and the window never jumps. */
+.dialog {
+  height: 90dvh;
+}
+
+.sheet {
+  height: 88dvh;
+}
+
+/* Phone: the ability covers the list, which stays laid out underneath to keep its scroll. */
+.stack {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100%;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.layer[data-covered] {
+  visibility: hidden;
+}
+
+.locked {
+  opacity: 0.6;
+}

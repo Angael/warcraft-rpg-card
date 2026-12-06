@@ -3,7 +3,7 @@
  * engine ability (name, mechanics, modifications, legacy mark), plus abilities the handbook grants
  * that the save does not hold yet (shown read-only, index -1). Text comes from the handbook index
  * (domain/abilities/handbookAbilities.ts) by handbook id.
- * Use in: AbilitiesTable and BattleTab.
+ * Use in: AbilitiesTable, BattleTab and AbilityEditorModal.
  * Keep out: store writes. A catalog ability always shows the rule text (the card applies the
  * engine's changes: a transformation's text, changed stats); the player's own changes are the
  * ability's note, never a replaced text.

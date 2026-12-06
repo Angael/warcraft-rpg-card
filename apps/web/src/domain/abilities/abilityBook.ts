@@ -1,11 +1,12 @@
 /**
  * Why: what the buy book offers (#35): the character's books with each
- * ability's circle, PU price, purchase requirements and state (owned, open,
+ * ability's circle, PU price, purchase requirements and access (open,
  * locked and why, affordable), from the handbook text index and the engine's
  * book access (unlocked/lost books, max circle, circle III unlocks). Pure, so
  * the rules are tested without React.
- * Use in: AbilityEditorModal / AbilityBookBrowser.
- * Keep out: store access, UI, v1 catalogs.
+ * Use in: AbilityEditorModal.
+ * Keep out: store access, UI, v1 catalogs, what the character already owns
+ * (components/abilities/abilityEditorEntries.ts).
  */
 import {
   type HandbookAbility,
@@ -29,7 +30,6 @@ export const CIRCLE_III_BY_UNLOCK_CLASSES: readonly string[] = [
 ];
 
 export type OfferState =
-  | { kind: "owned" }
   | { kind: "open"; affordable: boolean }
   | { kind: "locked"; reason: string };
 
@@ -62,8 +62,6 @@ export interface AbilityBookInput {
     DerivedCharacter,
     "unlockedSchools" | "lostSchools" | "schoolMaxCircle" | "schoolCircles"
   >;
-  /** Handbook ids the character already has. */
-  ownedIds: ReadonlySet<string>;
   /** General PU left to spend. */
   remainingPu: number;
 }
@@ -114,8 +112,7 @@ export const buildAbilityBook = (input: AbilityBookInput): BookSection[] =>
       const circle = ability.circle ?? 0;
       const price = ability.puCost;
       let state: OfferState;
-      if (input.ownedIds.has(ability.id)) state = { kind: "owned" };
-      else if (circle > maxCircle)
+      if (circle > maxCircle)
         state = {
           kind: "locked",
           reason: `${circleLabel(circle)} niedostępny`,

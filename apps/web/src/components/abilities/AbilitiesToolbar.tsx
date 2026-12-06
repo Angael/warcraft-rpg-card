@@ -7,7 +7,7 @@ interface AbilitiesToolbarProps {
   onQueryChange: (value: string) => void;
   groupByCircle: boolean;
   onGroupByCircleChange: (value: boolean) => void;
-  onOpenCreate: () => void;
+  onOpenEditor: () => void;
 }
 
 export const AbilitiesToolbar = memo(function AbilitiesToolbar({
@@ -15,7 +15,7 @@ export const AbilitiesToolbar = memo(function AbilitiesToolbar({
   onQueryChange,
   groupByCircle,
   onGroupByCircleChange,
-  onOpenCreate,
+  onOpenEditor,
 }: AbilitiesToolbarProps) {
   return (
     <Card surface="inset" padding="sm">
@@ -38,7 +38,7 @@ export const AbilitiesToolbar = memo(function AbilitiesToolbar({
             onGroupByCircleChange(event.currentTarget.checked)
           }
         />
-        <Button onClick={onOpenCreate}>Dodaj</Button>
+        <Button onClick={onOpenEditor}>Edytuj</Button>
       </Group>
     </Card>
   );

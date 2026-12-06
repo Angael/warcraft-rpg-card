@@ -1,15 +1,27 @@
 /**
- * Why: add abilities: buy one from the character's books (stored as its handbook id, never edited;
- * changes go in the card's note) or write a custom one (e.g. granted by the GM), and edit custom ones.
- * A centered Dialog on desktop, a bottom Sheet on touch layouts.
+ * Why: the ability editor: the character's books and owned abilities as a Finder (groups by book and
+ * circle, marks for bought/granted/locked) with the selected ability beside it, where it is bought,
+ * removed or annotated. It stays open through changes. Custom abilities (e.g. from the GM) are
+ * written in the same place. A wide Dialog on desktop; on touch layouts a Sheet that shows the list
+ * or the ability, keeping the list's scroll.
  * Use in: the character sheet's ability manager (AbilitiesTable).
- * Keep out: book access rules (domain/abilities/abilityBook.ts) and stored-shape rules (editor.ts).
+ * Keep out: book access rules (domain/abilities/abilityBook.ts), list building
+ * (abilityEditorEntries.ts) and stored-shape rules (editor.ts).
  */
-import { AbilityBookBrowser } from "@/components/abilities/AbilityBookBrowser";
+import { AbilityDetail } from "@/components/abilities/AbilityDetail";
+import { CustomAbilityForm } from "@/components/abilities/CustomAbilityForm";
 import {
-  CustomAbilityForm,
-  type CustomAbilityFormProps,
-} from "@/components/abilities/CustomAbilityForm";
+  OWNERSHIP,
+  OwnershipMark,
+} from "@/components/abilities/OwnershipBadge";
+import {
+  type EditorEntry,
+  type EditorFilter,
+  buildEditorGroups,
+  countEntries,
+  filterEditorGroups,
+} from "@/components/abilities/abilityEditorEntries";
+import { buildAbilityItems } from "@/components/abilities/abilityItems";
 import { buildAbilityBook } from "@/domain/abilities/abilityBook";
 import {
   type AbilityDraft,
@@ -18,145 +30,354 @@ import {
   toAbilityDraft,
   toStoredCustomAbility,
 } from "@/domain/abilities/editor";
-import { calculatePuPools } from "@/lib/puSpending";
+import { formatPu } from "@/lib/formatPu";
+import {
+  calculateComputedPUSpending,
+  calculatePuPools,
+} from "@/lib/puSpending";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
-import { Button, Dialog, Group, Sheet, Stack } from "@/ui";
-import { PenLine } from "lucide-react";
-import { type ReactNode, memo, useEffect, useMemo, useState } from "react";
+import {
+  Button,
+  Card,
+  Chip,
+  ChipGroup,
+  Dialog,
+  EmptyState,
+  Finder,
+  type FinderGroup,
+  type FinderOptionProps,
+  FinderRow,
+  Group,
+  Sheet,
+  Stack,
+  Title,
+} from "@/ui";
+import { ArrowLeft, Plus } from "lucide-react";
+import { type ReactNode, memo, useMemo, useState } from "react";
+import s from "./AbilityEditorModal.module.css";
 
 interface AbilityEditorModalProps {
   opened: boolean;
+  /** Open straight on this custom ability's form; saving or cancelling closes the editor. */
   editingIndex: number | null;
   onClose: () => void;
 }
 
+const FILTERS: { value: EditorFilter; label: string }[] = [
+  { value: "all", label: "Wszystkie" },
+  { value: "owned", label: "Posiadane" },
+  { value: "available", label: "Do wykupienia" },
+];
+
+const entryKey = (entry: EditorEntry) => entry.key;
+
+const rowMeta = ({ ability, catalog, ownership, offer }: EditorEntry) =>
+  [
+    catalog?.activation ?? (ability.isPassive ? "pasywna" : "aktywna"),
+    ownership
+      ? OWNERSHIP[ownership].label.toLocaleLowerCase("pl")
+      : offer?.state.kind === "locked"
+        ? offer.state.reason
+        : undefined,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
 export const AbilityEditorModal = memo(function AbilityEditorModal({
   opened,
+  ...props
+}: AbilityEditorModalProps) {
+  // Mounted per opening: search, selection and drafts start fresh.
+  return opened ? <AbilityEditor {...props} /> : null;
+});
+
+/** The form open in place of the detail: a new custom ability (index null) or an owned one. */
+type FormState = { index: number | null; draft: AbilityDraft };
+
+function AbilityEditor({
   editingIndex,
   onClose,
-}: AbilityEditorModalProps) {
+}: Omit<AbilityEditorModalProps, "opened">) {
   const character = useCharacterStore((state) => state.character);
   const addAbility = useCharacterStore((state) => state.addAbility);
   const updateAbility = useCharacterStore((state) => state.updateAbility);
+  const removeAbility = useCharacterStore((state) => state.removeAbility);
+  const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const derived = useDerivedCharacter();
-  const isMobile = useMediaQuery("(max-width: 992px)");
+  const wide = useMediaQuery("(min-width: 1024px)");
   const abilities = character.abilities.abilities;
 
-  const [step, setStep] = useState<"book" | "form">("book");
-  const [draft, setDraft] = useState<AbilityDraft>(createEmptyAbilityDraft());
-
-  useEffect(() => {
-    if (!opened) return;
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<EditorFilter>("all");
+  const [pickedKey, setPickedKey] = useState<string>();
+  const [form, setForm] = useState<FormState | null>(() => {
     const ability = editingIndex === null ? undefined : abilities[editingIndex];
-    setStep(ability ? "form" : "book");
-    setDraft(ability ? toAbilityDraft(ability) : createEmptyAbilityDraft());
-  }, [abilities, editingIndex, opened]);
+    return ability
+      ? { index: editingIndex, draft: toAbilityDraft(ability) }
+      : null;
+  });
 
-  const remainingPu = useMemo(
-    () => (opened ? calculatePuPools(character).general.remaining : 0),
-    [character, opened],
-  );
-  const sections = useMemo(
+  const remainingPu = calculatePuPools(character, derived).general.remaining;
+  const paidPu = useMemo(
     () =>
-      opened
-        ? buildAbilityBook({
-            // v1 class id until the creation wizard stores handbook ids (PR C).
-            classId: character.classId,
-            level: character.experience.level,
-            derived,
-            ownedIds: new Set(
-              abilities.flatMap((ability) => ability.abilityId ?? []),
-            ),
-            remainingPu,
-          })
-        : [],
+      new Map(
+        calculateComputedPUSpending(character, derived).details.abilities.map(
+          (line) => [line.abilityKey, line.paidCost],
+        ),
+      ),
+    [character, derived],
+  );
+  const groups = useMemo(
+    () =>
+      buildEditorGroups(
+        buildAbilityBook({
+          classId: character.classId,
+          level: character.experience.level,
+          derived,
+          remainingPu,
+        }),
+        buildAbilityItems(abilities, derived),
+        derived,
+      ),
     [
-      opened,
       character.classId,
       character.experience.level,
       derived,
-      abilities,
       remainingPu,
+      abilities,
     ],
   );
-
-  if (!opened) return null;
-
-  const save = () => {
-    const existing =
-      editingIndex !== null ? abilities[editingIndex] : undefined;
-    const stored = toStoredCustomAbility(draft, existing);
-    if (editingIndex === null) addAbility(stored);
-    else updateAbility(editingIndex, stored);
-    onClose();
-  };
-  const buy = (abilityId: string) => {
-    addAbility(catalogAbility(abilityId));
-    onClose();
-  };
-
-  const formProps: CustomAbilityFormProps = { draft, onChange: setDraft };
-  let body: ReactNode;
-  if (step === "book")
-    body = (
-      <Stack gap="md">
-        <AbilityBookBrowser
-          sections={sections}
-          remainingPu={remainingPu}
-          onBuy={buy}
-        />
-        <Group justify="space-between" wrap="wrap">
-          <Button
-            variant="default"
-            leftSection={<PenLine size={14} />}
-            onClick={() => {
-              setDraft(createEmptyAbilityDraft());
-              setStep("form");
-            }}
-          >
-            Dodaj własną zdolność
-          </Button>
-          <Button variant="subtle" onClick={onClose}>
-            Zamknij
-          </Button>
-        </Group>
-      </Stack>
-    );
-  else
-    body = (
-      <Stack gap="md">
-        <CustomAbilityForm {...formProps} />
-        <Group justify="flex-end" wrap="wrap">
-          {editingIndex === null ? (
-            <Button variant="subtle" onClick={() => setStep("book")}>
-              Wróć do ksiąg
-            </Button>
-          ) : null}
-          <Button variant="default" onClick={onClose}>
-            Anuluj
-          </Button>
-          <Button onClick={save} disabled={!draft.name.trim()}>
-            Zapisz
-          </Button>
-        </Group>
-      </Stack>
-    );
-
-  const title =
-    editingIndex !== null
-      ? "Edytuj własną zdolność"
-      : step === "book"
-        ? "Księgi zdolności"
-        : "Nowa własna zdolność";
-  return isMobile ? (
-    <Sheet opened onClose={onClose} title={title}>
-      {body}
-    </Sheet>
-  ) : (
-    <Dialog opened onClose={onClose} title={title} size="lg">
-      {body}
-    </Dialog>
+  const shown = useMemo(
+    () => filterEditorGroups(groups, filter, query.trim()),
+    [groups, filter, query],
   );
-});
+  const finderGroups = useMemo(
+    () =>
+      shown.map(
+        (group): FinderGroup<EditorEntry> => ({
+          key: group.key,
+          title: group.title,
+          note: group.note,
+          level: group.level,
+          aside: (
+            <span aria-label={`posiadane ${group.owned} z ${group.total}`}>
+              {group.owned}/{group.total}
+            </span>
+          ),
+          items: group.entries,
+        }),
+      ),
+    [shown],
+  );
+
+  // Looked up in the unfiltered list, so an ability bought or removed under a filter stays open.
+  const picked = pickedKey
+    ? groups.flatMap((group) => group.entries).find((e) => e.key === pickedKey)
+    : undefined;
+  const selected =
+    picked ??
+    (wide
+      ? shown.find((group) => group.entries.length)?.entries[0]
+      : undefined);
+
+  const select = (entry: EditorEntry) => {
+    setForm(null);
+    setPickedKey(entry.key);
+  };
+  const buy = (entry: EditorEntry) => {
+    setPickedKey(entry.key);
+    addAbility(catalogAbility(entry.key));
+  };
+  const remove = (entry: EditorEntry) => {
+    if (!entry.item) return;
+    // One click undoes a purchase; ask only when something can't be had back by buying it again.
+    const recoverable =
+      (entry.offer?.state.kind === "open" && entry.ownership !== "legacy") ||
+      entry.ownership === "granted";
+    if (
+      (!recoverable || entry.ability.helperNote) &&
+      !window.confirm(
+        `Czy na pewno chcesz usunąć "${entry.ability.name || "tę zdolność"}"?`,
+      )
+    )
+      return;
+    setPickedKey(entry.offer ? entry.key : undefined);
+    removeAbility(entry.item.index);
+  };
+  const closeForm = () => {
+    if (editingIndex !== null) onClose();
+    else setForm(null);
+  };
+  const saveForm = ({ index, draft }: FormState) => {
+    if (index === null) {
+      addAbility(toStoredCustomAbility(draft));
+      // buildAbilityItems' key of the row just added.
+      setPickedKey(`custom-${abilities.length}`);
+    } else updateAbility(index, toStoredCustomAbility(draft, abilities[index]));
+    closeForm();
+  };
+
+  let detail: ReactNode = null;
+  if (form)
+    detail = (
+      <Card padding="lg">
+        <Stack gap="md">
+          <Title order={3}>
+            {form.index === null
+              ? "Nowa własna zdolność"
+              : "Edytuj własną zdolność"}
+          </Title>
+          <CustomAbilityForm
+            draft={form.draft}
+            onChange={(draft) => setForm({ ...form, draft })}
+          />
+          <Group justify="flex-end" wrap="wrap">
+            <Button variant="default" onClick={closeForm}>
+              Anuluj
+            </Button>
+            <Button
+              onClick={() => saveForm(form)}
+              disabled={!form.draft.name.trim()}
+            >
+              Zapisz
+            </Button>
+          </Group>
+        </Stack>
+      </Card>
+    );
+  else if (selected) {
+    const { item, ability } = selected;
+    detail = (
+      <AbilityDetail
+        key={selected.key}
+        entry={selected}
+        paidPu={
+          item
+            ? (paidPu.get(ability.abilityId ?? `custom:${item.index}`) ?? 0)
+            : 0
+        }
+        onBuy={() => buy(selected)}
+        onRemove={() => remove(selected)}
+        onEdit={() => {
+          const stored = item ? abilities[item.index] : undefined;
+          if (item && stored)
+            setForm({ index: item.index, draft: toAbilityDraft(stored) });
+        }}
+        onNoteSave={(note) => {
+          if (item) setAbilityNote(item.index, ability.abilityId, note);
+        }}
+      />
+    );
+  } else if (wide) detail = <EmptyState>Wybierz zdolność z listy.</EmptyState>;
+
+  const finder = (
+    <Finder
+      fill
+      query={query}
+      onQueryChange={(value) => {
+        setQuery(value);
+        setPickedKey(undefined);
+      }}
+      searchLabel="Szukaj zdolności"
+      placeholder="Szukaj: nazwa, opis, krąg…"
+      filters={
+        <ChipGroup>
+          {FILTERS.map(({ value, label }) => (
+            <Chip
+              key={value}
+              active={filter === value}
+              onClick={() => {
+                setFilter(value);
+                setPickedKey(undefined);
+              }}
+              rightSection={countEntries(groups, value)}
+            >
+              {label}
+            </Chip>
+          ))}
+          <Chip
+            tone="accent"
+            leftSection={<Plus size={13} />}
+            onClick={() =>
+              setForm({ index: null, draft: createEmptyAbilityDraft() })
+            }
+          >
+            Dodaj własną
+          </Chip>
+        </ChipGroup>
+      }
+      groups={finderGroups}
+      getKey={entryKey}
+      selectedKey={wide && !form ? selected?.key : undefined}
+      selectInPlace={wide}
+      onActiveChange={wide ? select : undefined}
+      onActivate={select}
+      empty={<EmptyState size="sm">Brak pasujących zdolności.</EmptyState>}
+      renderItem={(entry, option: FinderOptionProps) => (
+        <FinderRow
+          {...option}
+          {...(wide ? {} : { onClick: () => select(entry) })}
+          className={
+            !entry.ownership && entry.offer?.state.kind === "locked"
+              ? s.locked
+              : undefined
+          }
+          leading={<OwnershipMark entry={entry} />}
+          title={entry.ability.name || "Zdolność bez nazwy"}
+          meta={rowMeta(entry)}
+          trailing={
+            !entry.ownership && entry.offer
+              ? `${formatPu(entry.offer.price)} PU`
+              : undefined
+          }
+        />
+      )}
+      detail={wide ? detail : undefined}
+    />
+  );
+
+  const overlay = {
+    opened: true,
+    onClose,
+    title: "Edycja zdolności",
+    headerAside: (
+      <Chip label="Wolne PU" tone={remainingPu > 0 ? "accent" : "neutral"}>
+        {formatPu(remainingPu)}
+      </Chip>
+    ),
+  };
+  if (wide)
+    return (
+      <Dialog {...overlay} size="xl" className={s.dialog}>
+        {finder}
+      </Dialog>
+    );
+  return (
+    <Sheet {...overlay} className={s.sheet}>
+      <div className={s.stack}>
+        <div className={s.layer} data-covered={detail ? true : undefined}>
+          {finder}
+        </div>
+        {detail ? (
+          <div className={s.layer}>
+            <Stack gap="sm">
+              {form ? null : (
+                <Button
+                  variant="subtle"
+                  leftSection={<ArrowLeft size={15} />}
+                  style={{ alignSelf: "flex-start" }}
+                  onClick={() => setPickedKey(undefined)}
+                >
+                  Wróć do listy
+                </Button>
+              )}
+              {detail}
+            </Stack>
+          </div>
+        ) : null}
+      </div>
+    </Sheet>
+  );
+}
