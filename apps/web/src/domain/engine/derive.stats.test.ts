@@ -96,12 +96,12 @@ describe("Zandalari Loa choice grants", () => {
     const base = dalinarInputs();
     const plain = derive({
       ...base,
-      raceId: "trolle_zandalari",
+      raceId: "race:trolle_zandalari",
       originId: undefined,
     });
     const gonk = derive({
       ...base,
-      raceId: "trolle_zandalari",
+      raceId: "race:trolle_zandalari",
       originId: undefined,
       grantChoices: { ...base.grantChoices, [LOA_KEY]: "gonk" },
     });
@@ -109,7 +109,7 @@ describe("Zandalari Loa choice grants", () => {
     expect(gonk.movement.run).toBe(plain.movement.run + 2);
     const rezan = derive({
       ...base,
-      raceId: "trolle_zandalari",
+      raceId: "race:trolle_zandalari",
       originId: undefined,
       grantChoices: { ...base.grantChoices, [LOA_KEY]: "rezan" },
     });

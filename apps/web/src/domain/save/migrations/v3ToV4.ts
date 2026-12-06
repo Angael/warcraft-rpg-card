@@ -9,7 +9,7 @@
  * engine calls.
  */
 import type { MigrationReportItem } from "@/types/saveMigration";
-import { SAVE_VERSION, type SaveV3, type SaveV4 } from "../saveV2";
+import { SAVE_V4_VERSION, type SaveV3, type SaveV4 } from "../saveV2";
 import { mapV1Decisions } from "../v1Decisions";
 
 export interface V3ToV4Result {
@@ -48,7 +48,7 @@ export const migrateV3ToV4 = (
   } = save;
   const next: SaveV4 = {
     ...rest,
-    schemaVersion: SAVE_VERSION,
+    schemaVersion: SAVE_V4_VERSION,
     pathOptionIds: mapped.pathOptionIds,
     talentIds: mapped.talentIds,
     grantChoices: mapped.grantChoices,

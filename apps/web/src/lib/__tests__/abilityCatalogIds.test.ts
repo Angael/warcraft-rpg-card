@@ -1,7 +1,8 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
+import { isRaceId } from "@/domain/character/v1IdentityIds";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
-import { isAbilitySchoolId, isRaceId } from "@/types/enums";
+import { isAbilitySchoolId } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 
 describe("ability ID format by category", () => {

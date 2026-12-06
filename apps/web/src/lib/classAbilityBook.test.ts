@@ -1,13 +1,13 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { getClassStarterAbilities } from "@/lib/classStartingData";
-import { ABILITY_SCHOOL_ID, CLASS_ID } from "@/types/enums";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import { getClassAbilityBook } from "./classAbilityBook";
 
 describe("getClassAbilityBook", () => {
   it("dedupes default and extra schools by persisted ability ID", () => {
-    const baseIds = getClassAbilityBook(CLASS_ID.mag).map((entry) => entry.id);
-    const withDuplicateExtraIds = getClassAbilityBook(CLASS_ID.mag, [
+    const baseIds = getClassAbilityBook("class:mag").map((entry) => entry.id);
+    const withDuplicateExtraIds = getClassAbilityBook("class:mag", [
       ABILITY_SCHOOL_ID.magia_uniwersalna,
     ]).map((entry) => entry.id);
 
@@ -15,7 +15,7 @@ describe("getClassAbilityBook", () => {
   });
 
   it("keeps canonical school IDs beside display labels", () => {
-    const entry = getClassAbilityBook(CLASS_ID.wojownik).find(
+    const entry = getClassAbilityBook("class:wojownik").find(
       (ability) => ability.id === "school:furia:furia_gniew",
     );
 
@@ -28,7 +28,7 @@ describe("getClassAbilityBook", () => {
 
 describe("getClassStarterAbilities", () => {
   it("resolves starter ability school labels from school IDs", () => {
-    const starter = getClassStarterAbilities(CLASS_ID.wojownik);
+    const starter = getClassStarterAbilities("wojownik");
 
     expect(starter.alwaysGranted[0]).toMatchObject({
       id: "school:furia:furia_gniew",
@@ -38,9 +38,9 @@ describe("getClassStarterAbilities", () => {
   });
 
   it("resolves every Majster starter from the class book (10.1.0, s. 56)", () => {
-    const starter = getClassStarterAbilities(CLASS_ID.majster);
+    const starter = getClassStarterAbilities("majster");
     const bookIds = new Set(
-      getClassAbilityBook(CLASS_ID.majster).map((entry) => entry.id),
+      getClassAbilityBook("class:majster").map((entry) => entry.id),
     );
 
     expect(starter.alwaysGranted.map((entry) => entry.id)).toEqual([

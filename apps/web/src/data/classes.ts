@@ -1,4 +1,4 @@
-import { CLASS_ID, type ClassId } from "@/types/enums";
+import { CLASS_ID, type ClassId } from "@/domain/character/v1IdentityIds";
 
 export const CLASS_NAME: Record<ClassId, string> = {
   [CLASS_ID.wojownik]: "Wojownik",

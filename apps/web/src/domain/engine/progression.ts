@@ -1,4 +1,3 @@
-import { CLASS_PATH_ID, type ClassPathId } from "@/types/enums";
 /**
  * Why: the level-up structure of every class path and talent tree, read from the handbook's eager
  * index (`@wrpg/handbook/ability-text.json` › classPaths / pathLevels / talentTiers), so the
@@ -13,6 +12,7 @@ import { CLASS_PATH_ID, type ClassPathId } from "@/types/enums";
  * Use in: derive() (granted entries), the class tab and level-up UI, the save migrators.
  * Keep out: grant effects (./handbookGrants.ts, ./handbookUnlocks.ts) and state changes.
  */
+import { isClassPathId } from "@/types/enums";
 import type {
   AbilityTextIndex,
   ClassPathIndexEntry,
@@ -22,7 +22,6 @@ import type {
 } from "@wrpg/handbook";
 import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
 import { handbookGrantsFor } from "./handbookGrants";
-import { mapV1Id } from "./idMap/idMap";
 
 const INDEX = TEXT_INDEX as unknown as AbilityTextIndex;
 
@@ -31,7 +30,8 @@ export type { ClassPathIndexEntry, PathLevelIndexEntry, TalentTierIndexEntry };
 /** Handbook class path entry, or undefined. */
 export const classPathEntry = (
   classPathId: string,
-): ClassPathIndexEntry | undefined => INDEX.classPaths[classPathId];
+): ClassPathIndexEntry | undefined =>
+  isClassPathId(classPathId) ? INDEX.classPaths[classPathId] : undefined;
 
 export const pathLevelEntry = (
   pathLevelId: string,
@@ -41,19 +41,12 @@ export const talentTierEntry = (
   tierId: string,
 ): TalentTierIndexEntry | undefined => INDEX.talentTiers[tierId];
 
-/** Handbook class path ids of a handbook class, in handbook order. */
-export const classPathIdsOfClass = (handbookClassId: string): string[] =>
+/** Class path IDs for a class, in handbook order. */
+export const classPathIdsForClass = (classId: string) =>
   Object.entries(INDEX.classPaths)
-    .filter(([, path]) => path.classId === handbookClassId)
-    .map(([id]) => id);
-
-/** The handbook class id of a sheet class id (`wojownik` → `class:wojownik`). */
-export const handbookClassId = (classId: string): string | undefined =>
-  mapV1Id("classes", classId);
-
-/** The handbook class path id of a sheet path id (`wojownik_gladiator` → `classPath:…`). */
-export const handbookClassPathId = (pathId: string): string | undefined =>
-  mapV1Id("classPaths", pathId);
+    .filter(([, path]) => path.classId === classId)
+    .map(([id]) => id)
+    .filter(isClassPathId);
 
 /** The levels of a class path, by level. */
 export const pathLevelsOf = (
@@ -136,7 +129,7 @@ export interface ProgressionState {
  * (they come back when the level does) but give nothing; picks of another path are unknown.
  */
 export const progressionState = (input: {
-  classId: string;
+  classId?: string;
   pathId?: string;
   level: number;
   pathOptionIds: readonly string[];
@@ -150,9 +143,7 @@ export const progressionState = (input: {
   };
   const picks = new Set(input.pathOptionIds);
   const known = new Set<string>();
-  const classPathId = input.pathId
-    ? handbookClassPathId(input.pathId)
-    : undefined;
+  const classPathId = input.pathId;
   for (const level of pathLevelsOf(classPathId)) {
     for (const optionId of level.options) known.add(optionId);
     if (level.level > input.level) continue;
@@ -174,10 +165,7 @@ export const progressionState = (input: {
 
   const talents = new Set(input.talentIds);
   const knownTalents = new Set<string>();
-  for (const talentLevel of talentLevelsOf(
-    handbookClassId(input.classId),
-    classPathId,
-  )) {
+  for (const talentLevel of talentLevelsOf(input.classId, classPathId)) {
     for (const talentId of talentLevel.talentIds) knownTalents.add(talentId);
     if (talentLevel.level > input.level) continue;
     const chosen = talentLevel.talentIds.filter((id) => talents.has(id));
@@ -231,28 +219,9 @@ export const listsAsAbility = (entryId: string): boolean => {
   return text !== "" && text !== entry.name.trim();
 };
 
-/** Display name of a sheet path id, from its handbook class path ("Gladiator"). */
-export const classPathName = (pathId: string): string | undefined => {
-  const classPathId = handbookClassPathId(pathId);
-  return classPathId ? classPathEntry(classPathId)?.name : undefined;
-};
-
-/** Sheet path ids of a class, in handbook order (paths the id map knows). */
-export const classPathIdsForClass = (classId: string): ClassPathId[] => {
-  const classEntryId = handbookClassId(classId);
-  if (!classEntryId) return [];
-  const order = classPathIdsOfClass(classEntryId);
-  return (Object.values(CLASS_PATH_ID) as ClassPathId[])
-    .filter((pathId) => {
-      const id = handbookClassPathId(pathId);
-      return id !== undefined && order.includes(id);
-    })
-    .sort(
-      (a, b) =>
-        order.indexOf(handbookClassPathId(a) as string) -
-        order.indexOf(handbookClassPathId(b) as string),
-    );
-};
+/** Display name of a handbook class path ("Gladiator"). */
+export const classPathName = (pathId: string): string | undefined =>
+  classPathEntry(pathId)?.name;
 
 /** `progressionState` of a sheet character. */
 export const progressionOf = (character: {

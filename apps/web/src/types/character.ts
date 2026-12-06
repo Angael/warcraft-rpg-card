@@ -286,9 +286,9 @@ export const characterSchema = (data: unknown): Character => {
 export const createDefaultCharacter = (): Character => ({
   schemaVersion: CHARACTER_SCHEMA_VERSION,
   name: "Nowy Bohater",
-  raceId: "ludzie",
+  raceId: "race:ludzie",
   originId: "",
-  classId: "wojownik",
+  classId: "class:wojownik",
   classPathId: "",
   pathId: "",
   characterImageUrl: "",

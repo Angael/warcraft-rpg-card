@@ -7,13 +7,17 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import {
+  toV1ClassId,
+  toV1OriginId,
+  toV1RaceId,
+} from "@/domain/character/v1IdBridge";
 import { progressionOf } from "@/domain/engine/progression";
 import {
   getClassStarterAbilities,
   getClassStartingData,
 } from "@/lib/classStartingData";
 import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
-import { CLASS_ID, CLASS_PATH_ID, ORIGIN_ID, RACE_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import {
   BASE_CHARACTERISTIC_POOL,
@@ -87,14 +91,15 @@ describe("character creation helpers", () => {
   });
 
   it("builds a created character with grants and pending decisions", () => {
-    const raceId = RACE_ID.ludzie;
-    const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
-    const classId = CLASS_ID.wojownik;
-    const pathId = CLASS_PATH_ID.wojownik_gladiator;
-    const raceBook = getRaceAbilityBook(raceId);
+    const raceId = "race:ludzie";
+    const originId = "origin:ludzie:krolestwo_stormwind";
+    const classId = "class:wojownik";
+    const pathId = "classPath:wojownik:gladiator";
+    const raceBook = getRaceAbilityBook(toV1RaceId(raceId));
     const originAbilities =
-      raceBook?.origins.find((origin) => origin.originId === originId)
-        ?.abilities ?? [];
+      raceBook?.origins.find(
+        (origin) => origin.originId === toV1OriginId(originId),
+      )?.abilities ?? [];
 
     const character = createCharacterFromWizardInput({
       characterName: "Varian",
@@ -107,12 +112,15 @@ describe("character creation helpers", () => {
       chosenStat: "STA",
       chosenAbilityId: "",
       advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(raceId),
+      raceData: getRaceStartingData(toV1RaceId(raceId)),
       raceAbilityBook: raceBook,
-      originData: getOriginStartingData(raceId, originId),
+      originData: getOriginStartingData(
+        toV1RaceId(raceId),
+        toV1OriginId(originId),
+      ),
       originAbilities,
-      classStartingData: getClassStartingData(classId),
-      classStarterAbilities: getClassStarterAbilities(classId),
+      classStartingData: getClassStartingData(toV1ClassId(classId)),
+      classStarterAbilities: getClassStarterAbilities(toV1ClassId(classId)),
       starterKit: null,
       starterKitSelections: {},
     });
@@ -133,9 +141,9 @@ describe("character creation helpers", () => {
   });
 
   it("initializes size from race and origin exceptions", () => {
-    const raceId = RACE_ID.aqir;
-    const originId = ORIGIN_ID.aqir__nerubianie;
-    const classId = CLASS_ID.wojownik;
+    const raceId = "race:aqir";
+    const originId = "origin:aqir:nerubianie";
+    const classId = "class:wojownik";
     const character = createCharacterFromWizardInput({
       characterName: "Anub",
       selectedRace: raceId,
@@ -147,21 +155,24 @@ describe("character creation helpers", () => {
       chosenStat: "STA",
       chosenAbilityId: "",
       advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(raceId),
-      raceAbilityBook: getRaceAbilityBook(raceId),
-      originData: getOriginStartingData(raceId, originId),
+      raceData: getRaceStartingData(toV1RaceId(raceId)),
+      raceAbilityBook: getRaceAbilityBook(toV1RaceId(raceId)),
+      originData: getOriginStartingData(
+        toV1RaceId(raceId),
+        toV1OriginId(originId),
+      ),
       originAbilities: [],
-      classStartingData: getClassStartingData(classId),
-      classStarterAbilities: getClassStarterAbilities(classId),
+      classStartingData: getClassStartingData(toV1ClassId(classId)),
+      classStarterAbilities: getClassStarterAbilities(toV1ClassId(classId)),
     });
     expect(character.physicalAttributes.size).toBe("Duży");
   });
 
   it("uses class starter ability ids for pick-one grants", () => {
-    const raceId = RACE_ID.ludzie;
-    const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
-    const classId = CLASS_ID.paladyn;
-    const pathId = CLASS_PATH_ID.paladyn_rycerz_srebrnej_dloni;
+    const raceId = "race:ludzie";
+    const originId = "origin:ludzie:krolestwo_stormwind";
+    const classId = "class:paladyn";
+    const pathId = "classPath:paladyn:rycerz_srebrnej_dloni";
     // The wizard still picks by v1 starter id (until PR C); the sheet lists the handbook id.
     const chosenAbilityId = "school:pomsta:cios_krzyzowca";
 
@@ -176,12 +187,15 @@ describe("character creation helpers", () => {
       chosenStat: "STA",
       chosenAbilityId,
       advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(raceId),
-      raceAbilityBook: getRaceAbilityBook(raceId),
-      originData: getOriginStartingData(raceId, originId),
+      raceData: getRaceStartingData(toV1RaceId(raceId)),
+      raceAbilityBook: getRaceAbilityBook(toV1RaceId(raceId)),
+      originData: getOriginStartingData(
+        toV1RaceId(raceId),
+        toV1OriginId(originId),
+      ),
       originAbilities: [],
-      classStartingData: getClassStartingData(classId),
-      classStarterAbilities: getClassStarterAbilities(classId),
+      classStartingData: getClassStartingData(toV1ClassId(classId)),
+      classStarterAbilities: getClassStarterAbilities(toV1ClassId(classId)),
       starterKit: null,
       starterKitSelections: {},
     });
@@ -195,10 +209,12 @@ describe("character creation helpers", () => {
   });
 
   it("puts the handbook kit into the sheet's weapon, armor and notes fields", () => {
-    const raceId = RACE_ID.ludzie;
-    const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
-    const classId = CLASS_ID.wojownik;
-    const kit = CLASS_STARTER_KITS[classId];
+    const raceId = "race:ludzie";
+    const originId = "origin:ludzie:krolestwo_stormwind";
+    const classId = "class:wojownik";
+    const legacyClassId = toV1ClassId(classId);
+    if (!legacyClassId) throw new Error("Missing legacy starter kit ID");
+    const kit = CLASS_STARTER_KITS[legacyClassId];
 
     const character = createCharacterFromWizardInput({
       characterName: "Varian",
@@ -211,12 +227,15 @@ describe("character creation helpers", () => {
       chosenStat: "STA",
       chosenAbilityId: "",
       advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(raceId),
-      raceAbilityBook: getRaceAbilityBook(raceId),
-      originData: getOriginStartingData(raceId, originId),
+      raceData: getRaceStartingData(toV1RaceId(raceId)),
+      raceAbilityBook: getRaceAbilityBook(toV1RaceId(raceId)),
+      originData: getOriginStartingData(
+        toV1RaceId(raceId),
+        toV1OriginId(originId),
+      ),
       originAbilities: [],
-      classStartingData: getClassStartingData(classId),
-      classStarterAbilities: getClassStarterAbilities(classId),
+      classStartingData: getClassStartingData(toV1ClassId(classId)),
+      classStarterAbilities: getClassStarterAbilities(toV1ClassId(classId)),
       starterKit: kit,
       starterKitSelections: {
         bron: "topor_tarcza",

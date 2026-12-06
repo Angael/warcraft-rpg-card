@@ -6,8 +6,8 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { RACE_NAME } from "@/data/races";
 import { classPathName } from "@/domain/engine/progression";
+import { storedIdentityId } from "@/domain/save/migrations/identityId";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
-import type { ClassPathId } from "@/types/enums";
 import type { Ability } from "@/types/schemas";
 
 export type SourceCategory =
@@ -137,7 +137,10 @@ export const deriveAbilitySource = (
   if (parts[0] === "path" && parts.length >= 4) {
     const classId = parts[1];
     const pathSlug = parts[2];
-    const classPathId = `${classId}_${pathSlug}` as ClassPathId;
+    const classPathId = storedIdentityId(
+      "classPaths",
+      `${classId}_${pathSlug}`,
+    );
     const label = classPathName(classPathId) ?? pathSlug;
     return { category: "path", label };
   }

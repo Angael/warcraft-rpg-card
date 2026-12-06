@@ -1,6 +1,6 @@
 /**
- * Why: the save format (#35; v4 since path and talent picks use handbook ids,
- * v3 since abilities do, v2 had v1 ids): the save holds only the player's
+ * Why: the save format (#35; v5 uses handbook identities, v4 uses handbook path
+ * and talent picks, and v3 uses handbook abilities). The save holds only the player's
  * inputs, and everything the engine derives is filled back in on load.
  * Open level-up decisions are derived from the level (domain/engine/progression.ts),
  * not saved.
@@ -64,14 +64,16 @@ import type { UnmappedV1Decision } from "./v1Decisions";
 export const SAVE_V2_VERSION = 2 as const;
 /** v3 saves name path and talent decisions by v1 id; ./migrations/v3ToV4.ts maps them. */
 export const SAVE_V3_VERSION = 3 as const;
-/** The latest save version (written by persist): handbook ids everywhere. */
-export const SAVE_VERSION = 4 as const;
+/** v4 saves name race, origin, class and path by v1 ID. */
+export const SAVE_V4_VERSION = 4 as const;
+/** Latest save version written by persist. */
+export const SAVE_VERSION = 5 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The save (v4): player inputs only; abilities, path and talent picks by handbook id. */
-export interface SaveV4 {
+/** The v5 save: player inputs only, with handbook identity and ability IDs. */
+export interface SaveV5 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -148,6 +150,11 @@ export interface SaveV4 {
   /** Set once, when the save was migrated from v1 (v2→v3 items appended). */
   migration?: SaveMigrationInfo;
 }
+
+/** A v4 save: identity fields still use v1 IDs. */
+export type SaveV4 = Omit<SaveV5, "schemaVersion"> & {
+  schemaVersion: typeof SAVE_V4_VERSION;
+};
 
 /** A v3 save: abilities by handbook id, path and talent decisions by v1 id. */
 export type SaveV3 = Omit<
@@ -235,7 +242,7 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
-export const toSave = (character: Character): SaveV4 => {
+export const toSave = (character: Character): SaveV5 => {
   const skills: SaveV2["skills"] = {};
   for (const key of Object.keys(character.skills).sort()) {
     const levels = sortedLevels(character.skills[key]?.boughtLevels ?? []);
@@ -247,7 +254,7 @@ export const toSave = (character: Character): SaveV4 => {
     if (rank > 0) customSkillRanks[key] = rank;
   }
   const { resources, combatStats } = character;
-  const save: SaveV4 = {
+  const save: SaveV5 = {
     schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
@@ -511,8 +518,8 @@ export const fillDerivedFields = (character: Character): Character => {
   };
 };
 
-/** Hydrates an in-memory character from a v2 save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV4): Character => {
+/** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
+export const characterFromSave = (save: SaveV5): Character => {
   const defaults = createDefaultCharacter();
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
@@ -640,6 +647,10 @@ export const isSaveV2 = (value: unknown): value is SaveV2 =>
 export const isSaveV3 = (value: unknown): value is SaveV3 =>
   isSaveShape(value, SAVE_V3_VERSION);
 
-/** True for a record in the latest (v4) save shape. */
-export const isSave = (value: unknown): value is SaveV4 =>
+/** True for a v4 save (v1 identity ids). */
+export const isSaveV4 = (value: unknown): value is SaveV4 =>
+  isSaveShape(value, SAVE_V4_VERSION);
+
+/** True for a record in the latest save shape. */
+export const isSave = (value: unknown): value is SaveV5 =>
   isSaveShape(value, SAVE_VERSION);

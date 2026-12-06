@@ -1,12 +1,14 @@
-import { CLASS_NAME } from "@/data/classes";
-import { RACE_NAME } from "@/data/races";
-import { Badge, IconButton, PlainButton, Text } from "@/ui";
 /**
  * Why: one visual row for a character (avatar, name, race · class, last save) shared by the character
  * list on `/` and the cloud pickers in the creation wizard.
  * Use in: CharacterRoster, WizardImportPanel, RemoteCharacterImportPanel.
  * Keep out: loading/import logic; callers pass `onSelect` / `onDelete`.
  */
+import {
+  getWowClassNameById,
+  getWowRaceNameById,
+} from "@/lib/wowReferenceData";
+import { Badge, IconButton, PlainButton, Text } from "@/ui";
 import { Avatar, Loader } from "@mantine/core";
 import { Trash2 } from "lucide-react";
 import classes from "./CharacterRow.module.css";
@@ -27,9 +29,9 @@ const formatDate = (iso: string) => {
 };
 
 export const characterSubtitle = (raceId?: string, classId?: string) => {
-  const raceName = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? raceId ?? "";
+  const raceName = (raceId ? getWowRaceNameById(raceId) : null) ?? raceId ?? "";
   const className =
-    CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? classId ?? "";
+    (classId ? getWowClassNameById(classId) : null) ?? classId ?? "";
   return [raceName, className].filter(Boolean).join(" · ");
 };
 

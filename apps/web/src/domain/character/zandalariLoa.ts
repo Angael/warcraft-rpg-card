@@ -13,7 +13,6 @@ import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEf
 import { applyGrantBundle } from "@/lib/grants/engine";
 import { rollbackCharacterGrantSource } from "@/store/characterStore.helpers";
 import type { Character } from "@/types/character";
-import { RACE_ID } from "@/types/enums";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
 import { produce } from "immer";
 import { setV1SkillRank } from "./v1SkillRank";
@@ -26,7 +25,7 @@ export {
 } from "@/domain/character/zandalariLoaIds";
 
 /** Ledger source of the Loa blessing; rolled back when the pick changes. */
-export const ZANDALARI_LOA_SOURCE_ID = `race:${RACE_ID.trolle_zandalari}:loa`;
+export const ZANDALARI_LOA_SOURCE_ID = "race:trolle_zandalari:loa";
 
 export interface ZandalariLoaInfo {
   id: ZandalariLoaId;
@@ -118,7 +117,7 @@ export const zandalariLoaEffects = (
 };
 
 export const isZandalariCharacter = (character: Pick<Character, "raceId">) =>
-  character.raceId === RACE_ID.trolle_zandalari;
+  character.raceId === "race:trolle_zandalari";
 
 /** Undoes the skill ranks a source raised, back to the rank before it (or the next grant). */
 const rollbackSourceSkillRanks = (

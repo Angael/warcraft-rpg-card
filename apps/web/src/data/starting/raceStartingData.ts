@@ -5,7 +5,8 @@ import {
   type RaceId,
   isOriginId,
   isRaceId,
-} from "@/types/enums";
+} from "@/domain/character/v1IdentityIds";
+
 /**
  * Starting stat bonuses and skills for each race and origin.
  * Source: warcraft-rpg-9.3.0.txt (race descriptions)

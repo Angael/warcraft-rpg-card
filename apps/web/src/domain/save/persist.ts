@@ -1,11 +1,11 @@
 /**
  * Why: read and write saves in every place they live (localStorage,
  * cloud, JSON export/import) during the v1 → v2 rollout (#35).
- * - Writes are always the latest version (v4): `{ meta: { savedAt, saveHash,
- *   schemaVersion: 4 }, character: SaveV4 }`. `character` keeps name/raceId/classId/
+ * - Writes are always the latest version (v5): `{ meta: { savedAt, saveHash,
+ *   schemaVersion: 5 }, character: SaveV5 }`. `character` keeps name/raceId/classId/
  *   characterImageUrl at the top, so the cloud character list reads it unchanged.
- * - Reads accept v4, v3, v2 and v1 (schemaVersion missing or 1). A v3 record
- *   goes through ./migrations/v3ToV4.ts, a v2 record through v2ToV3 first; a
+ * - Reads accept v5, v4, v3, v2 and v1 (schemaVersion missing or 1). A v3 record
+ *   goes through ./migrations/v3ToV4.ts, a v2 record through v2ToV3 first. All reach v5 through v4ToV5. A
  *   v1 record is migrated (./migrateV1.ts, which ends with the same steps)
  *   and the report is stored in the save.
  * Older open tabs: a tab opened before the deploy keeps running v1 code and
@@ -34,13 +34,15 @@ import type { MigrationReportItem } from "@/types/saveMigration";
 import { migrateV1 } from "./migrateV1";
 import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import { migrateV3ToV4 } from "./migrations/v3ToV4";
+import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import {
   SAVE_VERSION,
-  type SaveV4,
+  type SaveV5,
   characterFromSave,
   isSave,
   isSaveV2,
   isSaveV3,
+  isSaveV4,
   toSave,
 } from "./saveV2";
 
@@ -57,7 +59,7 @@ export interface PersistedCharacterEnvelope {
     saveHash: string;
     schemaVersion: typeof SAVE_VERSION;
   };
-  character: SaveV4;
+  character: SaveV5;
 }
 
 const stableStringify = (value: unknown): string => {
@@ -87,7 +89,7 @@ const hashPersistedSave = (serialized: string): string => {
   return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 };
 
-/** The (v3) envelope written everywhere. */
+/** The v5 envelope written everywhere. */
 export const toPersistedCharacter = (
   character: Character,
   savedAt: string = new Date().toISOString(),
@@ -134,12 +136,12 @@ export const parseStoredCharacter = (
   const record = recordOf(value);
   if (!record) return null;
   if (isSave(record)) return characterFromSave(record);
-  if (isSaveV3(record))
-    return characterFromSave(migrateV3ToV4(record, options.now).save);
-  if (isSaveV2(record))
-    return characterFromSave(
-      migrateV3ToV4(migrateV2ToV3(record, options.now).save, options.now).save,
-    );
+  const v3 = isSaveV2(record)
+    ? migrateV2ToV3(record, options.now).save
+    : record;
+  const v4 = isSaveV3(v3) ? migrateV3ToV4(v3, options.now).save : v3;
+  if (isSaveV4(v4))
+    return characterFromSave(migrateV4ToV5(v4, options.now).save);
   const version = record.schemaVersion;
   if (
     version !== undefined &&
@@ -156,7 +158,10 @@ export const parseStoredCharacter = (
   const mirrorSave = recordOf(options.mirror);
   if (
     mirrorSave &&
-    (isSave(mirrorSave) || isSaveV3(mirrorSave) || isSaveV2(mirrorSave))
+    (isSave(mirrorSave) ||
+      isSaveV4(mirrorSave) ||
+      isSaveV3(mirrorSave) ||
+      isSaveV2(mirrorSave))
   ) {
     // An older tab wrote v1 after this browser wrote v2.
     const { migration: _old, ...replaced } = mirrorSave;

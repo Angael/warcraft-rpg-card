@@ -47,12 +47,7 @@ import {
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
-import {
-  handbookClassId,
-  handbookClassPathId,
-  pathLevelEntry,
-  talentLevelsOf,
-} from "@/domain/engine/progression";
+import { pathLevelEntry, talentLevelsOf } from "@/domain/engine/progression";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
@@ -636,10 +631,9 @@ export const useCharacterStore = create<CharacterState>()(
         ) =>
           updateDerivedCharacter((character) => {
             const levelTalents = new Set(
-              talentLevelsOf(
-                handbookClassId(character.classId),
-                handbookClassPathId(character.pathId),
-              ).find((entry) => entry.level === level)?.talentIds ?? [],
+              talentLevelsOf(character.classId, character.pathId).find(
+                (entry) => entry.level === level,
+              )?.talentIds ?? [],
             );
             const nextChoices = { ...(character.grantChoices ?? {}) };
             for (const key of Object.keys(nextChoices))

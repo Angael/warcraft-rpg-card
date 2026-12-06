@@ -22,18 +22,14 @@ import { parseV1Character } from "../character/persistence";
 import dalinarV2 from "../save/__fixtures__/v2-saves/dalinar.json";
 import saliV2 from "../save/__fixtures__/v2-saves/sali.json";
 import zhaaraV2 from "../save/__fixtures__/v2-saves/zhaara.json";
-import { migrateV2ToV3 } from "../save/migrations/v2ToV3";
-import { migrateV3ToV4 } from "../save/migrations/v3ToV4";
-import { characterFromSave } from "../save/saveV2";
-import type { SaveV2 } from "../save/saveV2";
+import { parseStoredCharacter } from "../save/persist";
 import { derive } from "./derive";
 import { collectHandbookGrants } from "./handbookGrants";
 import { mapV1Id } from "./idMap/idMap";
 import { inputsFromCharacter } from "./inputs";
 
-// The fixtures are production v2 saves (v1 ids): through the v2→v3→v4 steps first.
-const fromSave = (save: unknown): Character =>
-  characterFromSave(migrateV3ToV4(migrateV2ToV3(save as SaveV2).save).save);
+// Load these production v2 fixtures through the same chain as the sheet.
+const fromSave = (save: unknown): Character => parseStoredCharacter(save)!;
 const deriveSave = (save: unknown) =>
   derive(inputsFromCharacter(fromSave(save)).inputs);
 
@@ -204,13 +200,11 @@ describe("class resource maximum (Triumf)", () => {
 describe("class free basic PU is a handbook grant", () => {
   it("each class page's '+N PU na wybrane umiejętności podstawowe'", () => {
     const pu = (classId: string) =>
-      collectHandbookGrants(
-        [{ sourceId: "c", entryId: `class:${classId}` }],
-        {},
-      ).stats.points.freeBasicPu?.[0]?.amount;
-    expect(pu("druid")).toBe(3);
-    expect(pu("lotr")).toBe(5);
-    expect(pu("mag")).toBe(2);
+      collectHandbookGrants([{ sourceId: "c", entryId: classId }], {}).stats
+        .points.freeBasicPu?.[0]?.amount;
+    expect(pu("class:druid")).toBe(3);
+    expect(pu("class:lotr")).toBe(5);
+    expect(pu("class:mag")).toBe(2);
   });
   it("basic pools stay 12 for Sali and Dalinar (no double count)", () => {
     for (const save of [saliV1, dalinarV1]) {

@@ -1,3 +1,4 @@
+/** Coordinates the creation wizard and adapts handbook selections to the v1 starter catalogs. */
 import { analytics } from "@/analytics";
 import { WizardStepContent } from "@/components/creation/WizardStepContent";
 import {
@@ -19,11 +20,16 @@ import {
   createInitialBaseCharacteristics,
   getBaseValueOptions as getCreationBaseValueOptions,
 } from "@/domain/character/creation";
+import {
+  toV1ClassId,
+  toV1OriginId,
+  toV1PathId,
+  toV1RaceId,
+} from "@/domain/character/v1IdBridge";
 import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import {
   classPathIdsForClass,
   classPathName,
-  handbookClassPathId,
   pathLevelsOf,
 } from "@/domain/engine/progression";
 import {
@@ -34,13 +40,13 @@ import { getRaceAbilityBook, getRaceOriginsById } from "@/lib/raceAbilityBook";
 import {
   WOW_CLASS_NAMES_BY_ID,
   WOW_RACE_NAMES_BY_ID,
+  originOptionsForRace,
 } from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Characteristic, ClassId, RaceId } from "@/types/enums";
 import {
   CHARACTERISTICS,
   type ClassPathId,
-  RACE_ID,
   isClassId,
   isClassPathId,
   isRaceId,
@@ -100,7 +106,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   // Derived data
   const raceData = useMemo(
-    () => getRaceStartingData(selectedRace),
+    () => getRaceStartingData(toV1RaceId(selectedRace)),
     [selectedRace],
   );
   const selectedRaceName = useMemo(
@@ -108,13 +114,19 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     [selectedRace],
   );
   const raceAbilityBook = useMemo(
-    () => getRaceAbilityBook(selectedRace),
+    () => getRaceAbilityBook(toV1RaceId(selectedRace)),
     [selectedRace],
   );
-  const originOptions = useMemo(
-    () => getRaceOriginsById(selectedRace),
-    [selectedRace],
-  );
+  const originOptions = useMemo(() => {
+    const handbookOrigins = originOptionsForRace(selectedRace);
+    // Keep the legacy wizard's selectable origins and their order.
+    return getRaceOriginsById(toV1RaceId(selectedRace)).flatMap(({ id }) => {
+      const match = handbookOrigins.find(
+        (origin) => toV1OriginId(origin.id) === id,
+      );
+      return match ? [match] : [];
+    });
+  }, [selectedRace]);
   const selectedOriginName = useMemo(
     () =>
       originOptions.find((origin) => origin.id === selectedOrigin)?.name ??
@@ -124,14 +136,17 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const originData = useMemo(
     () =>
       selectedRace && selectedOrigin
-        ? getOriginStartingData(selectedRace, selectedOrigin)
+        ? getOriginStartingData(
+            toV1RaceId(selectedRace),
+            toV1OriginId(selectedOrigin),
+          )
         : null,
     [selectedRace, selectedOrigin],
   );
   const originAbilities = useMemo(() => {
     if (!raceAbilityBook || !selectedOrigin) return [];
     const originEntry = raceAbilityBook.origins.find(
-      (o) => o.originId === selectedOrigin,
+      (o) => o.originId === toV1OriginId(selectedOrigin),
     );
     return originEntry?.abilities ?? [];
   }, [raceAbilityBook, selectedOrigin]);
@@ -142,19 +157,21 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     [selectedClass],
   );
   const classStartingData = useMemo(
-    () => getClassStartingData(selectedClass),
+    () => getClassStartingData(toV1ClassId(selectedClass)),
     [selectedClass],
   );
   const classStarterAbilities = useMemo(
-    () => getClassStarterAbilities(selectedClass),
+    () => getClassStarterAbilities(toV1ClassId(selectedClass)),
     [selectedClass],
   );
   const pathOptions = useMemo(
     () =>
-      classPathIdsForClass(selectedClass).map((classPathId) => ({
-        value: classPathId,
-        label: classPathName(classPathId) ?? classPathId,
-      })),
+      classPathIdsForClass(selectedClass)
+        .filter(toV1PathId)
+        .map((classPathId) => ({
+          value: classPathId,
+          label: classPathName(classPathId) ?? classPathId,
+        })),
     [selectedClass],
   );
   const selectedPathName = useMemo(
@@ -173,27 +190,25 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     (!isClassPathId(selectedPath) || !TESTED_CLASS_PATH_IDS.has(selectedPath));
   // Level 1 of the path from the handbook (#35 PR B); its picks are made on the class tab.
   const level1PathLevel = useMemo(
-    () =>
-      pathLevelsOf(handbookClassPathId(selectedPath)).find(
-        (level) => level.level === 1,
-      ) ?? null,
+    () => pathLevelsOf(selectedPath).find((level) => level.level === 1) ?? null,
     [selectedPath],
   );
   const isSelectedPathManual =
-    selectedPath.trim() !== "" && !handbookClassPathId(selectedPath);
+    selectedPath.trim() !== "" && !isClassPathId(selectedPath);
   const hasChoiceAtLevel1 = level1PathLevel?.choose !== undefined;
 
   // Initialize class choices when class changes
   const handleClassChange = useCallback((value: string) => {
     setSelectedClass(isClassId(value) ? value : "");
-    const data = getClassStartingData(value);
+    const legacyClassId = toV1ClassId(value);
+    const data = getClassStartingData(legacyClassId);
     setChosenStat(data?.choiceStats?.options[0] ?? "");
-    const abilities = getClassStarterAbilities(value);
+    const abilities = getClassStarterAbilities(legacyClassId);
     setChosenAbilityId(abilities.choiceGroup[0]?.id ?? "");
     setAdvancedChoiceIdx(0);
     setStarterKitSelections(
       getInitialStarterKitSelections(
-        isClassId(value) ? CLASS_STARTER_KITS[value] : null,
+        legacyClassId ? CLASS_STARTER_KITS[legacyClassId] : null,
       ),
     );
     setSelectedPath("");
@@ -231,7 +246,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const canGoNext = (step: number): boolean => {
     switch (step) {
       case 0:
-        if (selectedRace === RACE_ID.trolle_zandalari && !zandalariLoa) {
+        if (selectedRace === "race:trolle_zandalari" && !zandalariLoa) {
           return false;
         }
         return selectedRace.trim() !== "";
@@ -258,6 +273,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     if (active > 0) setActive(active - 1);
   };
 
+  const legacyClassId = toV1ClassId(selectedClass);
+  const starterKit = legacyClassId ? CLASS_STARTER_KITS[legacyClassId] : null;
+
   const handleCreate = () => {
     const character = createCharacterFromWizardInput({
       characterName,
@@ -280,10 +298,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       originAbilities,
       classStartingData,
       classStarterAbilities,
-      starterKit:
-        includeStarterKit && selectedClass
-          ? CLASS_STARTER_KITS[selectedClass]
-          : null,
+      starterKit: includeStarterKit ? starterKit : null,
       starterKitSelections,
     });
 
@@ -323,6 +338,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           setZandalariLoa={setZandalariLoa}
           includeStarterKit={includeStarterKit}
           setIncludeStarterKit={setIncludeStarterKit}
+          starterKit={starterKit}
           starterKitSelections={starterKitSelections}
           setStarterKitSelection={setStarterKitSelection}
           handleRaceChange={handleRaceChange}

@@ -1,6 +1,5 @@
 import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
-import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ReactNode, useLayoutEffect } from "react";
 import { AlchemyTab } from "./AlchemyTab";
@@ -16,8 +15,8 @@ function TrucicielFixture({
     const previous = useCharacterStore.getState().character;
     const base = {
       ...createDefaultCharacter(),
-      classId: CLASS_ID.lotr,
-      pathId: CLASS_PATH_ID.lotr_truciciel,
+      classId: "class:lotr",
+      pathId: "classPath:lotr:truciciel",
     };
     // Circle III comes from the engine (#35): pick "Prawdziwy Alchemik" (level 13).
     const picked = unlocked

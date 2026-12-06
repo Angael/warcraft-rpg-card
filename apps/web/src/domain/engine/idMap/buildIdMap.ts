@@ -16,10 +16,11 @@ import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { ALCHEMY_INGREDIENTS, ALCHEMY_RECIPES } from "@/data/alchemy";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
+import { CLASS_ID, ORIGIN_ID, RACE_ID } from "@/domain/character/v1IdentityIds";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
-import { CLASS_ID, ORIGIN_ID, RACE_ID } from "@/types/enums";
+
 import { slugify } from "@wrpg/handbook";
 import {
   CURATED,

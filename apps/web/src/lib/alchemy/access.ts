@@ -8,7 +8,6 @@ import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import type { Character } from "@/types/character";
-import { CLASS_PATH_ID } from "@/types/enums";
 
 /** The alchemy book (handbook id) and its abilities' id prefix. */
 const ALCHEMY_SCHOOL_ID = "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i";
@@ -20,8 +19,8 @@ export const hasAlchemyCircleAccess = (
 ): boolean => {
   if (circle <= 2) return true;
   if (
-    character.pathId !== CLASS_PATH_ID.lotr_truciciel &&
-    character.classPathId !== CLASS_PATH_ID.lotr_truciciel
+    character.pathId !== "classPath:lotr:truciciel" &&
+    character.classPathId !== "classPath:lotr:truciciel"
   )
     return true;
   const circles = deriveFromV1(character).schoolCircles[ALCHEMY_SCHOOL_ID];

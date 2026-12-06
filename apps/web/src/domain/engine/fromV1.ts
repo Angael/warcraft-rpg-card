@@ -4,19 +4,19 @@
  * once per character change, not per row or per caller.
  * Use in: lib code (deriveFromV1) and components (useDerivedCharacter in
  * @/store/useDerivedCharacter). Also turns breakdown source ids into labels.
- * The in-memory character keeps the v1 shape but is hydrated from a v2 save
+ * The in-memory character keeps the v1 shape but is hydrated from the current save
  * (domain/save): inputs come from `inputsFromCharacter` (explicit modifiers and
  * purchases), never from stored totals. The name is historical.
  * Keep out: writes to the character.
  */
 import { migratedV1Inputs } from "@/domain/save/migrateV1";
 import {
-  WOW_CLASS_NAMES_BY_ID,
-  WOW_RACE_NAMES_BY_ID,
+  getWowClassNameById,
+  getWowRaceNameById,
 } from "@/lib/wowReferenceData";
 import type { Character } from "@/types/character";
 import { CHARACTER_SCHEMA_VERSION } from "@/types/character";
-import type { ClassId, RaceId } from "@/types/enums";
+import { CHARACTER_IDENTITIES } from "@/types/enums";
 import type { SkillsByKey } from "@/types/schemas/skills";
 import { current, isDraft } from "immer";
 import {
@@ -109,7 +109,8 @@ export const sourceLabel = (
   if (sourceId === LEGACY_ABILITY_SOURCE) {
     return "Dawna zdolność (podręcznik jej nie daje)";
   }
-  const handbookName = handbookNameOf(sourceId);
+  const handbookName =
+    CHARACTER_IDENTITIES[sourceId]?.name ?? handbookNameOf(sourceId);
   const talentTier = talentTierEntry(sourceId)?.level;
   if (talentTier) return `Talent (poziom ${talentTier})`;
   const path = pathSourceLabel(sourceId);
@@ -118,13 +119,13 @@ export const sourceLabel = (
   const tail = rest.join(":");
   const name =
     kind === "race"
-      ? WOW_RACE_NAMES_BY_ID[tail as RaceId]
+      ? getWowRaceNameById(tail)
       : kind === "class"
-        ? WOW_CLASS_NAMES_BY_ID[tail as ClassId]
+        ? getWowClassNameById(tail)
         : undefined;
   const kindLabel = KIND_LABELS[kind ?? ""];
   if (!kindLabel) return sourceId;
-  return `${kindLabel}: ${name ?? handbookName ?? (tail.split(":").pop() || tail).replaceAll("_", " ")}`;
+  return `${kindLabel}: ${handbookName ?? name ?? (tail.split(":").pop() || tail).replaceAll("_", " ")}`;
 };
 
 const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));

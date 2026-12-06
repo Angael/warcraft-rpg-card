@@ -9,14 +9,10 @@ import {
   type ClassStarterAbilities,
   type ClassStartingData,
 } from "@/data/starting/classStartingData";
+import { type ClassId, isClassId } from "@/domain/character/v1IdentityIds";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import type { ClassAbilityBookEntry } from "@/lib/classAbilityBook";
-import {
-  type AbilitySchoolId,
-  type ClassId,
-  isAbilitySchoolId,
-  isClassId,
-} from "@/types/enums";
+import { type AbilitySchoolId, isAbilitySchoolId } from "@/types/enums";
 
 const CLASS_STARTING_DATA_BY_ID: Record<ClassId, ClassStartingData> =
   Object.fromEntries(Object.entries(CLASS_STARTING_DATA)) as Record<

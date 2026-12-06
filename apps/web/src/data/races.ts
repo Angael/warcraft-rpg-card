@@ -3,8 +3,8 @@ import {
   type OriginId,
   RACE_ID,
   type RaceId,
-  type Size,
-} from "@/types/enums";
+} from "@/domain/character/v1IdentityIds";
+import { type Size } from "@/types/enums";
 
 export const RACE_NAME: Record<RaceId, string> = {
   [RACE_ID.ludzie]: "Ludzie",

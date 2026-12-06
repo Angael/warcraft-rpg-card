@@ -1,7 +1,12 @@
+/**
+ * Normalizes v1 character records and their derived fields before save migration.
+ * Use in the legacy reader and character mutations sharing the normalization rules.
+ */
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
 import { isHandbookAbilityId } from "@/domain/abilities/handbookAbilities";
 import { isZandalariLoaId } from "@/domain/character/zandalariLoaIds";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { identityFromV1 } from "@/domain/engine/inputs";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { mapV1Decisions } from "@/domain/save/v1Decisions";
 import {
@@ -22,13 +27,14 @@ import {
   createDefaultCharacterAlchemyState,
 } from "@/types/alchemy";
 import {
+  CHARACTER_SCHEMA_VERSION,
   type Character,
   V1_SCHEMA_VERSION,
   normalizeCharacterNotes,
   validateCharacter,
 } from "@/types/character";
 import type { RaceCreationChoices } from "@/types/classProgression";
-import { SIZES, type Size, isClassId } from "@/types/enums";
+import { SIZES, type Size } from "@/types/enums";
 import {
   type GrantLedger,
   createEmptyGrantLedger,
@@ -38,6 +44,7 @@ import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
+import { isClassId as isV1ClassId } from "./v1IdentityIds";
 
 const normalizeSize = (size: string): Size => {
   if (SIZES.includes(size as Size)) {
@@ -73,7 +80,7 @@ const normalizePathDecisionRecord = (
 ): V1PathDecisionRecord => ({
   ...record,
   pathId: record.pathId ?? "",
-  classId: isClassId(record.classId) ? record.classId : "",
+  classId: isV1ClassId(record.classId) ? record.classId : "",
   selectedOptions: record.selectedOptions.map((option) => ({
     optionId: option.optionId ?? "",
     manualOnly: Boolean(option.manualOnly),
@@ -89,7 +96,7 @@ const normalizeTalentDecisionRecord = (
   record: V1TalentDecisionRecord,
 ): V1TalentDecisionRecord => ({
   ...record,
-  classId: isClassId(record.classId) ? record.classId : "",
+  classId: isV1ClassId(record.classId) ? record.classId : "",
   notes: record.notes ?? [],
 });
 
@@ -392,15 +399,23 @@ export const applyDerivedFields = (character: Character): Character => {
         }
       : { triumfBaseline: 0, freeBasicPu: 0 };
 
+  const isV1 = character.schemaVersion < CHARACTER_SCHEMA_VERSION;
   const resolvedClassId = character.classId?.trim() ?? "";
   const resolvedRaceId = character.raceId?.trim() ?? "";
   const rawOriginId = character.originId?.trim() ?? "";
   const resolvedOriginId =
-    (resolvedRaceId && rawOriginId
+    (isV1 && resolvedRaceId && rawOriginId
       ? getOriginId(resolvedRaceId, rawOriginId)
       : null) ?? rawOriginId;
   const resolvedPathId =
     character.pathId?.trim() || character.classPathId?.trim() || "";
+  const identity = {
+    raceId: resolvedRaceId,
+    originId: resolvedOriginId,
+    classId: resolvedClassId,
+    pathId: resolvedPathId,
+  };
+  const rulesIdentity = isV1 ? identityFromV1(identity) : identity;
   const normalizedGrantLedger = normalizeGrantLedger(character.grantLedger);
   const normalizedSkills = Object.fromEntries(
     Object.entries(character.skills).map(([skillKey, progress]) => {
@@ -431,8 +446,8 @@ export const applyDerivedFields = (character: Character): Character => {
     calculateAlchemyPreparationPoints(
       intValue,
       grantedPathOptionIds({
-        classId: resolvedClassId,
-        pathId: resolvedPathId,
+        classId: rulesIdentity.classId,
+        pathId: rulesIdentity.pathId,
         experience: character.experience,
         ...mapV1Decisions(pathDecisionHistory, talentDecisionHistory),
       }),
@@ -459,11 +474,8 @@ export const applyDerivedFields = (character: Character): Character => {
 
   return {
     ...character,
-    raceId: resolvedRaceId,
-    originId: resolvedOriginId,
-    classId: resolvedClassId,
+    ...identity,
     classPathId: resolvedPathId,
-    pathId: resolvedPathId,
     characterImageUrl:
       typeof character.characterImageUrl === "string"
         ? character.characterImageUrl.trim()
@@ -490,7 +502,7 @@ export const applyDerivedFields = (character: Character): Character => {
       },
       energyName:
         character.resources.energyName?.trim() ||
-        getDefaultEnergyResourceNameForClass(character.classId),
+        getDefaultEnergyResourceNameForClass(rulesIdentity.classId),
       maxHealthBonus: character.resources.maxHealthBonus ?? 0,
       maxEnergyBonus: character.resources.maxEnergyBonus ?? 0,
       maxStaminaBonus: character.resources.maxStaminaBonus ?? 0,

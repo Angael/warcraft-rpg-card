@@ -1,6 +1,5 @@
 import { normalizeAndReconcileCharacter } from "@/domain/character/persistence";
 import { createDefaultCharacter } from "@/types/character";
-import { RACE_ID } from "@/types/enums";
 import { choiceKey } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
 import {
@@ -12,7 +11,7 @@ import {
 const zandalari = () =>
   normalizeAndReconcileCharacter({
     ...createDefaultCharacter(),
-    raceId: RACE_ID.trolle_zandalari,
+    raceId: "race:trolle_zandalari",
     isCreated: true,
   });
 
@@ -56,7 +55,7 @@ describe("Zandalari Loa", () => {
   });
 
   it("ignores other races and loads old saves without a pick", () => {
-    const human = { ...createDefaultCharacter(), raceId: RACE_ID.ludzie };
+    const human = { ...createDefaultCharacter(), raceId: "race:ludzie" };
     expect(setZandalariLoa(human, "gonk")).toBe(human);
     const { raceCreationChoices: _, ...old } = zandalari();
     expect(

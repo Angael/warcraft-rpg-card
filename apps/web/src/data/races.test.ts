@@ -4,7 +4,8 @@ import {
   RACE_SIZE,
   getStartingSize,
 } from "@/data/races";
-import { ORIGIN_ID, RACE_ID } from "@/types/enums";
+import { ORIGIN_ID, RACE_ID } from "@/domain/character/v1IdentityIds";
+
 import { describe, expect, it } from "vitest";
 
 describe("RACE_NAME map", () => {

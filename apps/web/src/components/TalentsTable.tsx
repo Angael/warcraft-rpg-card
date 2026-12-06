@@ -8,11 +8,7 @@
  */
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { PathLevelCard } from "@/components/tabs/classTab/PathLevelCard";
-import {
-  handbookClassId,
-  handbookClassPathId,
-  talentLevelsOf,
-} from "@/domain/engine/progression";
+import { talentLevelsOf } from "@/domain/engine/progression";
 import { useCharacterStore } from "@/store/characterStore";
 import { SimpleGrid, Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
@@ -24,11 +20,7 @@ export const TalentsTable = memo(function TalentsTable() {
 
   const level = character.experience.level;
   const talentLevels = useMemo(
-    () =>
-      talentLevelsOf(
-        handbookClassId(character.classId),
-        handbookClassPathId(character.pathId),
-      ),
+    () => talentLevelsOf(character.classId, character.pathId),
     [character.classId, character.pathId],
   );
   const reached = talentLevels.filter((entry) => entry.level <= level);

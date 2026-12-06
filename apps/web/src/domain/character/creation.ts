@@ -1,3 +1,4 @@
+/** Applies wizard selections to a new character before deriving the sheet fields. */
 import type {
   RaceAbilityBook,
   RaceAbilityBookEntry,
@@ -17,6 +18,7 @@ import type {
   RaceEntry,
   RaceStartingData,
 } from "@/data/starting/raceStartingData";
+import { toV1OriginId, toV1RaceId } from "@/domain/character/v1IdBridge";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
@@ -34,14 +36,10 @@ import { type Character, createDefaultCharacter } from "@/types/character";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
-  CLASS_ID,
-  CLASS_PATH_ID,
   type Characteristic,
   type ClassId,
   type ClassPathId,
-  RACE_ID,
   type RaceId,
-  isOriginId,
 } from "@/types/enums";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
 
@@ -50,21 +48,21 @@ export const BASE_CHARACTERISTIC_POOL = [
 ] as const;
 
 export const TESTED_RACE_IDS = new Set<RaceId>([
-  RACE_ID.sethrakowie,
-  RACE_ID.ludzie,
-  RACE_ID.draenei,
+  "race:sethrakowie",
+  "race:ludzie",
+  "race:draenei",
 ]);
 
 export const TESTED_CLASS_IDS = new Set<ClassId>([
-  CLASS_ID.druid,
-  CLASS_ID.wojownik,
-  CLASS_ID.lotr,
+  "class:druid",
+  "class:wojownik",
+  "class:lotr",
 ]);
 
 export const TESTED_CLASS_PATH_IDS = new Set<ClassPathId>([
-  CLASS_PATH_ID.druid_druid_kla,
-  CLASS_PATH_ID.wojownik_gladiator,
-  CLASS_PATH_ID.lotr_truciciel,
+  "classPath:druid:druid_kla",
+  "classPath:wojownik:gladiator",
+  "classPath:lotr:truciciel",
 ]);
 
 export const statLabel = (stat: string, bonus: number): string => {
@@ -209,6 +207,7 @@ export const createCharacterFromWizardInput = (
       (ability) => ability.id === input.chosenAbilityId,
     ) ?? null;
 
+  const legacyRaceId = toV1RaceId(input.selectedRace);
   character = {
     ...character,
     name: input.characterName.trim() || "Nowy Bohater",
@@ -217,12 +216,12 @@ export const createCharacterFromWizardInput = (
     classId: input.selectedClass,
     classPathId: input.selectedPathDefinitionPathId,
     pathId: input.selectedPath,
-    physicalAttributes: input.selectedRace
+    physicalAttributes: legacyRaceId
       ? {
           ...character.physicalAttributes,
           size: getStartingSize(
-            input.selectedRace,
-            isOriginId(input.originId) ? input.originId : null,
+            legacyRaceId,
+            toV1OriginId(input.originId) || null,
           ),
         }
       : character.physicalAttributes,
@@ -259,11 +258,7 @@ export const createCharacterFromWizardInput = (
         (abilityId) => ({ abilityId }),
       ),
     };
-    character = applyCreationEffects(
-      character,
-      effects,
-      `race:${input.selectedRace}`,
-    );
+    character = applyCreationEffects(character, effects, input.selectedRace);
   }
 
   if (input.originData && input.originId) {
@@ -276,11 +271,7 @@ export const createCharacterFromWizardInput = (
         abilityId,
       })),
     };
-    character = applyCreationEffects(
-      character,
-      effects,
-      `origin:${character.originId}`,
-    );
+    character = applyCreationEffects(character, effects, character.originId);
   }
 
   if (input.classStartingData) {
@@ -319,11 +310,7 @@ export const createCharacterFromWizardInput = (
       skillRanks: mapSkillRanks(character.skills, allSkills),
       abilities: classAbilityIds.map((abilityId) => ({ abilityId })),
     };
-    character = applyCreationEffects(
-      character,
-      effects,
-      `class:${input.selectedClass}`,
-    );
+    character = applyCreationEffects(character, effects, input.selectedClass);
   }
 
   if (input.starterKit) {

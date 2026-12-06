@@ -7,11 +7,17 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import {
+  toV1ClassId,
+  toV1OriginId,
+  toV1RaceId,
+} from "@/domain/character/v1IdBridge";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
-import { handbookClassPathId, pathLevelsOf } from "@/domain/engine/progression";
+import { identityFromV1 } from "@/domain/engine/inputs";
+import { pathLevelsOf } from "@/domain/engine/progression";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
-import type { Character } from "@/types/character";
+import { CHARACTER_SCHEMA_VERSION, type Character } from "@/types/character";
 
 export interface StartingDuplicateRefund {
   skillKey: string;
@@ -35,13 +41,16 @@ const addGrant = (
 export const getStartingDuplicateRefunds = (
   character: Character,
 ): StartingDuplicateRefund[] => {
-  const raceSource = `race:${character.raceId}`;
-  const originSource = `origin:${character.originId}`;
-  const classSource = `class:${character.classId}`;
+  const {
+    raceId: raceSource,
+    originId: originSource,
+    classId: classSource,
+    pathId,
+  } = character.schemaVersion < CHARACTER_SCHEMA_VERSION
+    ? identityFromV1(character)
+    : character;
   // The path's level-1 options count under their path level (engine source).
-  const startingPathSources = pathLevelsOf(
-    handbookClassPathId(character.pathId),
-  )
+  const startingPathSources = pathLevelsOf(pathId)
     .filter((level) => level.level === 1)
     .map((level) => level.id);
   const creationSources = [
@@ -51,15 +60,18 @@ export const getStartingDuplicateRefunds = (
   // sourceId -> skillKey -> rank. Static data covers the fixed grants; the
   // engine adds choices such as an advanced skill package.
   const bySource = new Map<string, Map<string, number>>();
-  const race = getRaceStartingData(character.raceId);
+  const race = getRaceStartingData(toV1RaceId(raceSource));
   for (const grant of race?.base.skills ?? []) {
     addGrant(bySource, raceSource, grant.skillKey, grant.rank);
   }
-  const origin = getOriginStartingData(character.raceId, character.originId);
+  const origin = getOriginStartingData(
+    toV1RaceId(raceSource),
+    toV1OriginId(originSource),
+  );
   for (const grant of origin?.skills ?? []) {
     addGrant(bySource, originSource, grant.skillKey, grant.rank);
   }
-  const classData = getClassStartingData(character.classId);
+  const classData = getClassStartingData(toV1ClassId(classSource));
   for (const grant of [
     ...(classData?.basicSkills ?? []),
     ...(classData?.combatSkills ?? []),

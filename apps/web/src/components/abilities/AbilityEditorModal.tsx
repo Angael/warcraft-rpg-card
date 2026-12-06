@@ -18,7 +18,6 @@ import {
   toAbilityDraft,
   toStoredCustomAbility,
 } from "@/domain/abilities/editor";
-import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { calculatePuPools } from "@/lib/puSpending";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
@@ -64,7 +63,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
       opened
         ? buildAbilityBook({
             // v1 class id until the creation wizard stores handbook ids (PR C).
-            classId: mapV1Id("classes", character.classId),
+            classId: character.classId,
             level: character.experience.level,
             derived,
             ownedIds: new Set(

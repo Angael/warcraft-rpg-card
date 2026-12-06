@@ -1,7 +1,11 @@
 import { CLASS_STARTING_DATA } from "@/data/starting/classStartingData";
 import { getRaceStartingData } from "@/data/starting/raceStartingData";
+import {
+  CLASS_ID,
+  RACE_ID,
+  isOriginId,
+} from "@/domain/character/v1IdentityIds";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
-import { CLASS_ID, RACE_ID, isOriginId } from "@/types/enums";
 import type { HandbookGrants } from "@wrpg/handbook";
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
 import { describe, expect, it } from "vitest";

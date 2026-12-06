@@ -38,7 +38,7 @@ import { RACE_VRYKULE_BOOK } from "@/data/abilities/races/books/vrykule";
 import { RACE_VULPERA_BOOK } from "@/data/abilities/races/books/vulpera";
 import { RACE_WYSOKIE_ELFY_BOOK } from "@/data/abilities/races/books/wysokie_elfy";
 import { RACE_ZARODNIKOWCE_BOOK } from "@/data/abilities/races/books/zarodnikowce";
-import { RACE_ID } from "@/types/enums";
+import { RACE_ID } from "@/domain/character/v1IdentityIds";
 
 export const RACE_ABILITY_BOOK_BY_ID = {
   [RACE_ID.ludzie]: RACE_LUDZIE_BOOK,

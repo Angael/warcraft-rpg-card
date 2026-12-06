@@ -1,11 +1,11 @@
-import { RACE_ART, RACE_IDS } from "@/components/shared/handbookArt";
 /**
  * Why: a sideways gallery of every playable people's portrait on `/`, each opening its race page. Forty
  * portraits would swamp the page as a grid; a scroll rail keeps them one row tall and lazy-loads the rest.
  * Use in: HomePage.
- * Keep out: handbook data imports (names from RACE_NAME, pictures and entry ids from handbookArt).
+ * Keep out: handbook data imports (names from WOW_RACE_NAMES_BY_ID, pictures and entry ids from handbookArt).
  */
-import { RACE_NAME } from "@/data/races";
+import { RACE_ART, RACE_IDS } from "@/components/shared/handbookArt";
+import { WOW_RACE_NAMES_BY_ID } from "@/lib/wowReferenceData";
 import { IconButton } from "@/ui";
 import { KIND_LABELS, entryHref, kindHref } from "@/wiki/lib/kinds";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -67,7 +67,7 @@ export function RaceRail({ activeRaceId }: { activeRaceId?: string }) {
                 loading="lazy"
                 decoding="async"
               />
-              <span className={s.name}>{RACE_NAME[id]}</span>
+              <span className={s.name}>{WOW_RACE_NAMES_BY_ID[id]}</span>
             </Link>
           </li>
         ))}

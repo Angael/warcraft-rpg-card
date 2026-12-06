@@ -1,7 +1,7 @@
 /**
  * Why: translate v1 persisted ids (abilities, races, paths, skills...) to the
  * handbook ids the new engine uses (#35 decision 3: ids follow the wiki).
- * Use in: the engine shadow comparison now, the save migrator later.
+ * Use in: save migration and compatibility lookups for the v1 catalogs.
  * Keep out: matching logic (./buildIdMap.ts) and hand curation (./curated.ts).
  */
 import type { IdMapCategory } from "./buildIdMap";
@@ -19,7 +19,8 @@ const MAPS = GENERATED as unknown as Record<
 export const mapV1Id = (
   category: IdMapCategory,
   v1Id: string,
-): string | undefined => MAPS[category][v1Id];
+): string | undefined =>
+  Object.hasOwn(MAPS[category], v1Id) ? MAPS[category][v1Id] : undefined;
 
 /** Handbook pathOption ids for a v1 path option. */
 export const mapV1PathOption = (

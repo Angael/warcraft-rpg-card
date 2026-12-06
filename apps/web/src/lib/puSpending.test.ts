@@ -152,7 +152,7 @@ describe("calculateComputedPUSpending", () => {
     };
     // The stored v1 sources no longer decide: only the handbook grant does.
     const warrior = createDefaultCharacter();
-    warrior.classId = "wojownik";
+    warrior.classId = "class:wojownik";
     warrior.abilities.abilities = [
       { ...bought, grantedBySourceIds: ["talent:wojownik::talent::10"] },
     ];
@@ -161,7 +161,7 @@ describe("calculateComputedPUSpending", () => {
 
     // The Druid class gives "Orzeźwienie".
     const druid = createDefaultCharacter();
-    druid.classId = "druid";
+    druid.classId = "class:druid";
     druid.abilities.abilities = [bought];
     const spent = calculateComputedPUSpending(druid);
     expect(spent.breakdown.abilities).toBe(0);

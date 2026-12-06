@@ -1,5 +1,6 @@
 import { CLASS_STARTER_KITS } from "@/data/starting/classStarterKits";
-import { CLASS_ID } from "@/types/enums";
+import { CLASS_ID } from "@/domain/character/v1IdentityIds";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { StarterKitChoice } from "./StarterKitChoice";

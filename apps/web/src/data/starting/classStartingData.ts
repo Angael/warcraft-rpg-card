@@ -1,5 +1,5 @@
 import type { ClassAbilityBookEntry } from "@/data/abilities/classes/classAbilityBook";
-import { CLASS_ID, type ClassId } from "@/types/enums";
+import { CLASS_ID, type ClassId } from "@/domain/character/v1IdentityIds";
 
 export interface SkillGrant {
   skillKey: string;

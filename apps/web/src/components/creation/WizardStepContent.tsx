@@ -1,12 +1,11 @@
+/** Renders the wizard steps using handbook identity labels and the selected class's starter kit. */
 import { ZandalariLoaPicker } from "@/components/shared/ZandalariLoaPicker/ZandalariLoaPicker";
 import {
   type RaceAbilityBook,
   type RaceAbilityBookEntry,
 } from "@/data/abilities/races/types";
-import { CLASS_NAME } from "@/data/classes";
-import { RACE_NAME } from "@/data/races";
 import {
-  CLASS_STARTER_KITS,
+  type ClassStarterKit,
   type StarterKitSelections,
 } from "@/data/starting/classStarterKits";
 import type {
@@ -21,12 +20,15 @@ import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import { fuzzyComboboxFilter } from "@/lib/fuzzy";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
+import {
+  WOW_CLASS_NAMES_BY_ID,
+  WOW_RACE_NAMES_BY_ID,
+} from "@/lib/wowReferenceData";
 import type { Characteristic, ClassId, RaceId } from "@/types/enums";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
   type ClassPathId,
-  RACE_ID,
 } from "@/types/enums";
 import { Badge, Box, Button, Card, Group, Stack, Text, Tooltip } from "@/ui";
 import { Alert, Radio, Select } from "@mantine/core";
@@ -227,6 +229,7 @@ interface WizardStepContentProps {
   setZandalariLoa: (value: ZandalariLoaId) => void;
   includeStarterKit: boolean;
   setIncludeStarterKit: (value: boolean) => void;
+  starterKit: ClassStarterKit | null;
   starterKitSelections: StarterKitSelections;
   setStarterKitSelection: (choiceId: string, optionId: string) => void;
   handleRaceChange: (value: string) => void;
@@ -288,6 +291,7 @@ export const WizardStepContent = memo(function WizardStepContent({
   setZandalariLoa,
   includeStarterKit,
   setIncludeStarterKit,
+  starterKit,
   starterKitSelections,
   setStarterKitSelection,
   handleRaceChange,
@@ -326,7 +330,7 @@ export const WizardStepContent = memo(function WizardStepContent({
             key="creator-race-select"
             label="Rasa"
             placeholder="Wybierz rasę"
-            data={Object.entries(RACE_NAME).map(([id, name]) => ({
+            data={Object.entries(WOW_RACE_NAMES_BY_ID).map(([id, name]) => ({
               value: id,
               label: name,
             }))}
@@ -357,7 +361,7 @@ export const WizardStepContent = memo(function WizardStepContent({
               }))}
             />
           ) : null}
-          {selectedRace === RACE_ID.trolle_zandalari ? (
+          {selectedRace === "race:trolle_zandalari" ? (
             <ZandalariLoaPicker
               value={zandalariLoa}
               onChange={setZandalariLoa}
@@ -414,7 +418,7 @@ export const WizardStepContent = memo(function WizardStepContent({
             key="creator-class-select"
             label="Klasa"
             placeholder="Wybierz klasę"
-            data={Object.entries(CLASS_NAME).map(([id, name]) => ({
+            data={Object.entries(WOW_CLASS_NAMES_BY_ID).map(([id, name]) => ({
               value: id,
               label: name,
             }))}
@@ -479,10 +483,10 @@ export const WizardStepContent = memo(function WizardStepContent({
                   />
                 </Card>
               ) : null}
-              {selectedClass ? (
+              {starterKit ? (
                 <Card surface="inset" padding="sm">
                   <StarterKitChoice
-                    kit={CLASS_STARTER_KITS[selectedClass]}
+                    kit={starterKit}
                     included={includeStarterKit}
                     setIncluded={setIncludeStarterKit}
                     selections={starterKitSelections}

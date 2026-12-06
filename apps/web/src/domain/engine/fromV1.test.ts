@@ -14,13 +14,15 @@ import {
 import { produce } from "immer";
 import { describe, expect, it } from "vitest";
 import { LEGACY_SKILL_GRANT_SOURCE } from "./derive";
-import { deriveFromV1 } from "./fromV1";
+import { deriveFromV1, sourceLabel } from "./fromV1";
 
 // A v1 save of a level-10 Wojownik, loaded (migrated to v2); rule data gives
 // Parada 1 (class grant).
 const load = (edit: (character: Character) => void): Character => {
   const character = createDefaultCharacter();
   character.schemaVersion = V1_SCHEMA_VERSION;
+  character.raceId = "ludzie";
+  character.classId = "wojownik";
   character.isCreated = true;
   character.experience.level = 10;
   edit(character);
@@ -199,5 +201,17 @@ describe("v1 ledger stat grants above the handbook (legacy floor)", () => {
         expect.objectContaining({ kind: "legacyGrant", id: "chance:unik" }),
       ]),
     );
+  });
+});
+
+describe("handbook identity breakdown labels", () => {
+  it("uses the handbook name for origins with a colon-separated ID", () => {
+    expect(sourceLabel("origin:ludzie:upadle_krolestwa")).toBe(
+      "Pochodzenie: Upadłe Królestwa",
+    );
+  });
+
+  it("uses the handbook name for classes", () => {
+    expect(sourceLabel("class:wojownik")).toBe("Klasa: Wojownik");
   });
 });

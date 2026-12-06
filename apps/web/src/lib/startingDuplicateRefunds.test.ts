@@ -3,6 +3,7 @@ import {
   createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
 } from "@/domain/character/creation";
+import { toV1ClassId, toV1RaceId } from "@/domain/character/v1IdBridge";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
 import {
   getClassStarterAbilities,
@@ -10,7 +11,6 @@ import {
 } from "@/lib/classStartingData";
 import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { createDefaultCharacter } from "@/types/character";
-import { CLASS_ID, CLASS_PATH_ID, RACE_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import { calculatePuPools } from "./puSpending";
 import {
@@ -21,21 +21,21 @@ import {
 const createSethrakRogue = () =>
   createCharacterFromWizardInput({
     characterName: "Sss",
-    selectedRace: RACE_ID.sethrakowie,
+    selectedRace: "race:sethrakowie",
     originId: "",
-    selectedClass: CLASS_ID.lotr,
+    selectedClass: "class:lotr",
     selectedPath: "",
     selectedPathDefinitionPathId: "",
     baseCharacteristics: createInitialBaseCharacteristics(true),
     chosenStat: "",
     chosenAbilityId: "",
     advancedChoiceIdx: 0,
-    raceData: getRaceStartingData(RACE_ID.sethrakowie),
-    raceAbilityBook: getRaceAbilityBook(RACE_ID.sethrakowie),
+    raceData: getRaceStartingData(toV1RaceId("race:sethrakowie")),
+    raceAbilityBook: getRaceAbilityBook(toV1RaceId("race:sethrakowie")),
     originData: null,
     originAbilities: [],
-    classStartingData: getClassStartingData(CLASS_ID.lotr),
-    classStarterAbilities: getClassStarterAbilities(CLASS_ID.lotr),
+    classStartingData: getClassStartingData(toV1ClassId("class:lotr")),
+    classStarterAbilities: getClassStarterAbilities(toV1ClassId("class:lotr")),
   });
 
 describe("starting duplicate skill refunds", () => {
@@ -61,8 +61,8 @@ describe("starting duplicate skill refunds", () => {
 
   it("covers legacy saves whose ledger lacks the dropped class grant", () => {
     const character = createDefaultCharacter();
-    character.raceId = RACE_ID.sethrakowie;
-    character.classId = CLASS_ID.lotr;
+    character.raceId = "race:sethrakowie";
+    character.classId = "class:lotr";
     character.skills.unik = { rank: 1 };
     character.grantLedger.skillRankGrantsByKey = {
       unik: { "race:sethrakowie": 1 },
@@ -75,8 +75,8 @@ describe("starting duplicate skill refunds", () => {
 
   it("gives nothing without overlaps", () => {
     const character = createDefaultCharacter();
-    character.raceId = RACE_ID.sethrakowie;
-    character.classId = CLASS_ID.kaplan;
+    character.raceId = "race:sethrakowie";
+    character.classId = "class:kaplan";
     expect(calculateStartingDuplicateRefundPU(character)).toEqual({
       basic: 0,
       general: 0,
@@ -84,8 +84,8 @@ describe("starting duplicate skill refunds", () => {
   });
 
   it("refunds the shared rank with a starting path and rolls it back", () => {
-    const classId = CLASS_ID.wojownik;
-    const pathId = CLASS_PATH_ID.wojownik_gladiator;
+    const classId = "class:wojownik";
+    const pathId = "classPath:wojownik:gladiator";
     const base = { ...createDefaultCharacter(), classId, pathId };
     base.skills.parada = { rank: 1 };
 

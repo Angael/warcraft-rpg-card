@@ -68,12 +68,20 @@ export interface TalentTierIndexEntry {
   talents: string[];
 }
 
+/** A character identity entry, keyed in the index by its handbook id. */
+export interface CharacterIdentityEntry {
+  kind: "race" | "origin" | "class" | "classPath";
+  name: string;
+  parentId?: string;
+}
+
 export interface AbilityTextIndex {
   $comment: string;
   abilities: Record<string, AbilityTextEntry>;
   schools: Record<string, AbilitySchoolTextEntry>;
   /** Every `parentId` the abilities use, other than books. */
   parents: Record<string, AbilityParentEntry>;
+  identities: Record<string, CharacterIdentityEntry>;
   /** Level-up structure (#35 PR B): paths, their levels and talent tiers. */
   classPaths: Record<string, ClassPathIndexEntry>;
   pathLevels: Record<string, PathLevelIndexEntry>;

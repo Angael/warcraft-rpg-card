@@ -38,6 +38,11 @@ import {
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
 import {
+  toV1ClassId,
+  toV1OriginId,
+  toV1RaceId,
+} from "@/domain/character/v1IdBridge";
+import {
   calculateCharge,
   calculateMaxEnergy,
   calculateMaxHealth,
@@ -76,7 +81,6 @@ import {
   handbookNameOf,
   handbookSchoolOf,
 } from "./handbookUnlocks";
-import { mapV1Id } from "./idMap/idMap";
 import {
   BASE_DESTINY_POINTS,
   type EngineInputs,
@@ -252,11 +256,14 @@ const creationSources = (
   const creation = (sourceId: string, effects: UnifiedGrantEffects) =>
     sources.push({ sourceId, key: sourceId, order: CREATION_ORDER, effects });
 
-  const race = getRaceStartingData(inputs.raceId);
-  const raceBook = getRaceAbilityBook(inputs.raceId);
-  if (race) {
+  const legacyRaceId = toV1RaceId(inputs.raceId ?? "");
+  const legacyOriginId = toV1OriginId(inputs.originId ?? "");
+  const legacyClassId = toV1ClassId(inputs.classId ?? "");
+  const race = getRaceStartingData(legacyRaceId);
+  const raceBook = getRaceAbilityBook(legacyRaceId);
+  if (inputs.raceId && race) {
     creation(
-      `race:${inputs.raceId}`,
+      inputs.raceId,
       toEffects({
         abilities: (raceBook?.baseAbilities ?? []).flatMap((ability) =>
           ability.id ? [{ id: ability.id }] : [],
@@ -266,14 +273,14 @@ const creationSources = (
   }
 
   const origin = inputs.originId
-    ? getOriginStartingData(inputs.raceId, inputs.originId)
+    ? getOriginStartingData(legacyRaceId, legacyOriginId)
     : null;
-  if (origin) {
+  if (inputs.originId && origin) {
     const originAbilities =
-      raceBook?.origins.find((entry) => entry.originId === inputs.originId)
+      raceBook?.origins.find((entry) => entry.originId === legacyOriginId)
         ?.abilities ?? [];
     creation(
-      `origin:${inputs.originId}`,
+      inputs.originId,
       toEffects({
         abilities: originAbilities.flatMap((ability) =>
           ability.id ? [{ id: ability.id }] : [],
@@ -282,11 +289,11 @@ const creationSources = (
     );
   }
 
-  const classData = getClassStartingData(inputs.classId);
-  if (classData) {
-    const sourceId = `class:${inputs.classId}`;
+  const classData = getClassStartingData(legacyClassId);
+  if (inputs.classId && classData) {
+    const sourceId = inputs.classId;
     const { chosenAbilityId } = inputs.creation;
-    const starterAbilities = getClassStarterAbilities(inputs.classId);
+    const starterAbilities = getClassStarterAbilities(legacyClassId);
     const chosenAbility = chosenAbilityId
       ? starterAbilities.choiceGroup.find(
           (ability) => ability.id === chosenAbilityId,
@@ -347,27 +354,9 @@ const grantedHandbookEntries = (
   unresolved: string[],
 ): { entries: GrantedEntry[]; picked: GrantedEntry[] } => {
   const entries: GrantedEntry[] = [];
-  const add = (
-    sourceId: string,
-    entryId: string | undefined,
-    order: number,
-  ) => {
-    if (entryId) entries.push({ sourceId, entryId, order });
-    else unresolved.push(`handbook:${sourceId}`);
-  };
-  add(`race:${inputs.raceId}`, mapV1Id("races", inputs.raceId), CREATION_ORDER);
-  if (inputs.originId) {
-    add(
-      `origin:${inputs.originId}`,
-      mapV1Id("origins", inputs.originId),
-      CREATION_ORDER,
-    );
+  for (const id of [inputs.raceId, inputs.originId, inputs.classId]) {
+    if (id) entries.push({ sourceId: id, entryId: id, order: CREATION_ORDER });
   }
-  add(
-    `class:${inputs.classId}`,
-    mapV1Id("classes", inputs.classId),
-    CREATION_ORDER,
-  );
   const progression = progressionState({
     classId: inputs.classId,
     pathId: inputs.pathId,

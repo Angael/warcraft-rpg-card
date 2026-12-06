@@ -62,12 +62,12 @@ describe("v3 → v4 save migration", () => {
       expect(restMigrated).toEqual(restExpected);
       expect((b as string[]).slice(0, (a as string[]).length)).toEqual(a);
     });
-    it(`loads ${name} through persist and writes v4`, () => {
+    it(`loads ${name} through persist and writes v5`, () => {
       const save = structuredClone((v3[path] as { default: SaveV3 }).default);
       const character = parseStoredCharacter({ character: save });
       expect(character).not.toBeNull();
       const written = toSave(character!) as unknown as Record<string, unknown>;
-      expect(written.schemaVersion).toBe(4);
+      expect(written.schemaVersion).toBe(5);
       expect(written).not.toHaveProperty("pathDecisionHistory");
       expect(written).not.toHaveProperty("pendingTalentDecisions");
       for (const id of written.pathOptionIds as string[])

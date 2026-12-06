@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { CLASS_PATH_ID } from "@/types/enums";
+import { CHARACTER_IDENTITIES, isClassPathId } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import {
   CLASS_IDS,
@@ -26,7 +26,9 @@ describe("home page art", () => {
     expect(
       missing([
         ...CLASS_IDS.flatMap((id) => [classArt(id), classEmblem(id)]),
-        ...Object.values(CLASS_PATH_ID).map(pathArt),
+        ...Object.keys(CHARACTER_IDENTITIES)
+          .filter(isClassPathId)
+          .map((id) => pathArt(id) ?? id),
         ...Object.values(RACE_ART).map((r) => r.src),
         ...HERO_ART,
         ...Object.values(SECTION_ART),
@@ -45,7 +47,7 @@ describe("home page art", () => {
     }
     const wanted = [
       ...Object.values(RACE_ART).map((r) => r.entryId),
-      ...CLASS_IDS.map((id) => `class:${id}`),
+      ...CLASS_IDS,
     ];
     expect(wanted.filter((id) => !ids.has(id))).toEqual([]);
   });

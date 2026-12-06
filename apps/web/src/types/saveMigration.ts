@@ -29,7 +29,9 @@ export type MigrationReportKind =
   /** A v1 ability id with no handbook entry (v2→v3): kept as a custom ability with its v1 text. */
   | "unmappedAbility"
   /** A v1 path or talent pick with no handbook entry (v3→v4): kept in `legacyDecisions`. */
-  | "unmappedDecision";
+  | "unmappedDecision"
+  /** A v1 character identity ID with no handbook entry (v4→v5): kept in place. */
+  | "unmappedIdentity";
 
 /** What the migrator did with the value. */
 export type MigrationAction =
@@ -68,8 +70,8 @@ export interface MigrationReportItem {
 }
 
 export interface SaveMigrationInfo {
-  /** 1: migrated from v1; 2/3: a v2/v3 save whose next step had something to report. */
-  from: 1 | 2 | 3;
+  /** 1: migrated from v1; 2–4: an older save whose next step had something to report. */
+  from: 1 | 2 | 3 | 4;
   /** ISO time of the migration. */
   at: string;
   report: MigrationReportItem[];

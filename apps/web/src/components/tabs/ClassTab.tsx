@@ -1,3 +1,4 @@
+/** Shows handbook progression and previews the legacy starting grants for a character. */
 import { TalentsTable } from "@/components/TalentsTable";
 import { ZandalariLoaTile } from "@/components/shared/ZandalariLoaPicker/ZandalariLoaTile";
 import {
@@ -6,16 +7,18 @@ import {
 } from "@/components/tabs/classTab/BonusSection";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { PathLevelCard } from "@/components/tabs/classTab/PathLevelCard";
-import { CLASS_NAME } from "@/data/classes";
-import { RACE_NAME } from "@/data/races";
 import type { SkillGrant } from "@/data/starting/classStartingData";
 import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
 import {
+  toV1ClassId,
+  toV1OriginId,
+  toV1RaceId,
+} from "@/domain/character/v1IdBridge";
+import {
   classPathName,
-  handbookClassPathId,
   pathLevelsOf,
   progressionOf,
 } from "@/domain/engine/progression";
@@ -23,12 +26,13 @@ import {
   getClassStarterAbilities,
   getClassStartingData,
 } from "@/lib/classStartingData";
-import {
-  getRaceAbilityBook,
-  getRaceOriginById,
-  getRaceOriginsById,
-} from "@/lib/raceAbilityBook";
+import { getRaceAbilityBook, getRaceOriginById } from "@/lib/raceAbilityBook";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
+import {
+  getWowClassNameById,
+  getWowOriginNameById,
+  getWowRaceNameById,
+} from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Badge,
@@ -62,20 +66,15 @@ export function ClassTab() {
     (state) => state.setPathLevelPicks,
   );
   const classChoices = character.classCreationChoices;
-  const characterClass =
-    CLASS_NAME[character.classId as keyof typeof CLASS_NAME] ?? "";
+  const characterClass = getWowClassNameById(character.classId) ?? "";
   const characterPath = classPathName(character.pathId) ?? "";
-  const characterRace =
-    RACE_NAME[character.raceId as keyof typeof RACE_NAME] ?? "";
-  const characterOrigin =
-    getRaceOriginsById(character.raceId).find(
-      (origin) => origin.id === character.originId,
-    )?.name ?? "";
+  const characterRace = getWowRaceNameById(character.raceId) ?? "";
+  const characterOrigin = getWowOriginNameById(character.originId) ?? "";
 
   // Handbook path levels reached so far (#35 PR B: from the ability-text index).
   const reachedLevels = useMemo(
     () =>
-      pathLevelsOf(handbookClassPathId(character.pathId)).filter(
+      pathLevelsOf(character.pathId).filter(
         (level) => level.level <= character.experience.level,
       ),
     [character.pathId, character.experience.level],
@@ -88,25 +87,31 @@ export function ClassTab() {
   const openLevel = reachedLevels.find((level) => level.id === openLevelId);
 
   const raceData = useMemo(
-    () => getRaceStartingData(character.raceId),
+    () => getRaceStartingData(toV1RaceId(character.raceId)),
     [character.raceId],
   );
   const originData = useMemo(
     () =>
       character.raceId && character.originId
-        ? getOriginStartingData(character.raceId, character.originId)
+        ? getOriginStartingData(
+            toV1RaceId(character.raceId),
+            toV1OriginId(character.originId),
+          )
         : null,
     [character.raceId, character.originId],
   );
   const raceAbilityBook = useMemo(
-    () => getRaceAbilityBook(character.raceId),
+    () => getRaceAbilityBook(toV1RaceId(character.raceId)),
     [character.raceId],
   );
   const originAbilities = useMemo(() => {
     if (!raceAbilityBook || !character.originId) {
       return [] as AbilityPreview[];
     }
-    const match = getRaceOriginById(character.raceId, character.originId);
+    const match = getRaceOriginById(
+      toV1RaceId(character.raceId),
+      toV1OriginId(character.originId),
+    );
     return (match?.abilities ?? []).map((entry) => ({
       id: entry.id,
       name: entry.name,
@@ -114,11 +119,11 @@ export function ClassTab() {
     }));
   }, [raceAbilityBook, character.raceId, character.originId]);
   const classStartingData = useMemo(
-    () => getClassStartingData(character.classId),
+    () => getClassStartingData(toV1ClassId(character.classId)),
     [character.classId],
   );
   const classStarterAbilities = useMemo(
-    () => getClassStarterAbilities(character.classId),
+    () => getClassStarterAbilities(toV1ClassId(character.classId)),
     [character.classId],
   );
 

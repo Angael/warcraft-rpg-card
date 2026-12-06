@@ -1,5 +1,4 @@
 import { createDefaultCharacter } from "@/types/character";
-import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import {
   calculateAlchemyRecipePuSpending,
@@ -11,8 +10,8 @@ import {
 // Level 1 has no choice: reaching it gives all its options.
 const poisonerWithBasics = () => ({
   ...createDefaultCharacter(),
-  classId: CLASS_ID.lotr,
-  pathId: CLASS_PATH_ID.lotr_truciciel,
+  classId: "class:lotr",
+  pathId: "classPath:lotr:truciciel",
 });
 
 describe("alchemy free recipes", () => {
