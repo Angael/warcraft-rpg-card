@@ -5,6 +5,7 @@
  * Use in: the creation wizard and tests that need a freshly created character.
  * Keep out: what the wizard offers (./creationOptions.ts) and rendering.
  */
+import { CLASS_CHARACTERISTIC_PRIORITY } from "@/data/recommendedCharacteristics";
 import {
   type ClassStarterKit,
   type StarterKitSelections,
@@ -26,6 +27,7 @@ import {
   type OriginId,
   type RaceId,
   type Size,
+  isClassId,
 } from "@/types/enums";
 import { choiceKey } from "@wrpg/handbook";
 
@@ -39,52 +41,26 @@ export const statLabel = (stat: string, bonus: number): string => {
   return `${stat} (${name}) ${sign}${bonus}`;
 };
 
-export const createInitialBaseCharacteristics = (
-  isDevMode: boolean,
-): Record<Characteristic, number | null> =>
-  Object.fromEntries(
-    CHARACTERISTICS.map((characteristic, index) => [
-      characteristic,
-      isDevMode ? BASE_CHARACTERISTIC_POOL[index] : null,
-    ]),
-  ) as Record<Characteristic, number | null>;
+export type BaseCharacteristics = Record<Characteristic, number>;
 
-export const buildValueCountMap = (
-  values: readonly (number | null)[],
-): Map<number, number> => {
-  const counts = new Map<number, number>();
-  for (const value of values) {
-    if (value === null) continue;
-    counts.set(value, (counts.get(value) ?? 0) + 1);
-  }
-  return counts;
+/** The pool split suggested for the class (largest value to its most important characteristic). */
+export const recommendedCharacteristics = (
+  classId: string,
+): BaseCharacteristics => {
+  const priority =
+    (isClassId(classId) && CLASS_CHARACTERISTIC_PRIORITY[classId]) ||
+    CHARACTERISTICS;
+  const values = [...BASE_CHARACTERISTIC_POOL].sort((a, b) => b - a);
+  return Object.fromEntries(
+    priority.map((characteristic, index) => [characteristic, values[index]]),
+  ) as BaseCharacteristics;
 };
 
-export const getBaseValueOptions = (
-  characteristic: Characteristic,
-  baseCharacteristics: Record<Characteristic, number | null>,
-  basePoolCounts: ReadonlyMap<number, number>,
-  baseAssignedCounts: ReadonlyMap<number, number>,
-): Array<{ value: string; label: string }> => {
-  const currentValue = baseCharacteristics[characteristic];
-
-  return [...basePoolCounts.entries()]
-    .map(([value, totalCount]) => {
-      const assignedCount = baseAssignedCounts.get(value) ?? 0;
-      const reservedByCurrent = currentValue === value ? 1 : 0;
-      const available = totalCount - (assignedCount - reservedByCurrent);
-      return { value, available };
-    })
-    .filter((entry) => entry.available > 0)
-    .sort((a, b) => a.value - b.value)
-    .map((entry) => ({
-      value: String(entry.value),
-      label:
-        entry.available > 1
-          ? `${entry.value} (${entry.available}x)`
-          : String(entry.value),
-    }));
-};
+export const swapCharacteristics = (
+  values: BaseCharacteristics,
+  a: Characteristic,
+  b: Characteristic,
+): BaseCharacteristics => ({ ...values, [a]: values[b], [b]: values[a] });
 
 /** Display labels the class tab still shows for the class picks (the picks themselves are in `grantChoices`). */
 const classCreationLabels = (
@@ -120,7 +96,7 @@ export interface CreateCharacterFromWizardInput {
   originId: OriginId | "";
   classId: ClassId | "";
   pathId: ClassPathId | "";
-  baseCharacteristics: Record<Characteristic, number | null>;
+  baseCharacteristics: BaseCharacteristics;
   /** Picks inside the race/origin/class grants by `choiceKey` (class characteristic, Loa…). */
   grantChoices: Readonly<Record<string, string>>;
   /** From the handbook "Rozmiar" field (./creationOptions.ts › startingSize). */
@@ -137,11 +113,9 @@ export const createCharacterFromWizardInput = (
   const updatedCharacteristics = { ...character.characteristics };
 
   for (const characteristic of CHARACTERISTICS) {
-    const assignedValue = input.baseCharacteristics[characteristic];
-    if (assignedValue === null) continue;
     updatedCharacteristics[characteristic] = {
       ...updatedCharacteristics[characteristic],
-      base: assignedValue,
+      base: input.baseCharacteristics[characteristic],
     };
   }
 

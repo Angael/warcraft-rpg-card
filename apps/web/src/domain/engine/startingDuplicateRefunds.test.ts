@@ -1,6 +1,6 @@
 import {
   createCharacterFromWizardInput,
-  createInitialBaseCharacteristics,
+  recommendedCharacteristics,
 } from "@/domain/character/creation";
 import { defaultClassChoices } from "@/domain/character/creationOptions";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
@@ -20,7 +20,7 @@ const createSethrakRogue = () =>
     originId: "",
     classId: "class:lotr",
     pathId: "",
-    baseCharacteristics: createInitialBaseCharacteristics(true),
+    baseCharacteristics: recommendedCharacteristics(""),
     grantChoices: defaultClassChoices("class:lotr"),
     size: "Średni",
   });

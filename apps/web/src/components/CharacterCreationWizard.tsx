@@ -16,11 +16,8 @@ import {
   getInitialStarterKitSelections,
 } from "@/data/starterKits";
 import {
-  BASE_CHARACTERISTIC_POOL,
-  buildValueCountMap,
   createCharacterFromWizardInput,
-  createInitialBaseCharacteristics,
-  getBaseValueOptions as getCreationBaseValueOptions,
+  recommendedCharacteristics,
 } from "@/domain/character/creation";
 import {
   creationChoicesOf,
@@ -29,14 +26,7 @@ import {
   startingSize,
 } from "@/domain/character/creationOptions";
 import { useCharacterStore } from "@/store/characterStore";
-import {
-  CHARACTERISTICS,
-  type Characteristic,
-  isClassId,
-  isClassPathId,
-  isOriginId,
-  isRaceId,
-} from "@/types/enums";
+import { isClassId, isClassPathId, isOriginId, isRaceId } from "@/types/enums";
 import { Stack, UiTile } from "@/ui";
 import { handbook } from "@/wiki/lib/handbookIndex";
 import { memo, useCallback, useMemo, useState } from "react";
@@ -55,9 +45,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   onComplete,
 }: CharacterCreationWizardProps) {
   const [active, setActive] = useState(0);
-  const [baseCharacteristics, setBaseCharacteristics] = useState<
-    Record<Characteristic, number | null>
-  >(() => createInitialBaseCharacteristics(import.meta.env.DEV));
+  const [baseCharacteristics, setBaseCharacteristics] = useState(() =>
+    recommendedCharacteristics(""),
+  );
   const [raceId, setRaceId] = useState("");
   const [originId, setOriginId] = useState("");
   const [classId, setClassId] = useState("");
@@ -82,16 +72,21 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     setRaceId(value);
     setOriginId("");
   }, []);
-  const onClassChange = useCallback((value: string) => {
-    setClassId(value);
-    setPicks((prev) => ({ ...prev, ...defaultClassChoices(value) }));
-    setStarterKitSelections(
-      getInitialStarterKitSelections(
-        (isClassId(value) && CLASS_STARTER_KITS[value]) || null,
-      ),
-    );
-    setPathId("");
-  }, []);
+  const onClassChange = useCallback(
+    (value: string) => {
+      setClassId(value);
+      setPicks((prev) => ({ ...prev, ...defaultClassChoices(value) }));
+      setStarterKitSelections(
+        getInitialStarterKitSelections(
+          (isClassId(value) && CLASS_STARTER_KITS[value]) || null,
+        ),
+      );
+      setPathId("");
+      if (value !== classId)
+        setBaseCharacteristics(recommendedCharacteristics(value));
+    },
+    [classId],
+  );
 
   const prose = useCallback(
     (entryId: string): IdentityProse | undefined =>
@@ -111,10 +106,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     );
   }, [raceId, originId, classId, picks]);
 
-  const allBaseCharacteristicsAssigned = CHARACTERISTICS.every(
-    (c) => baseCharacteristics[c] !== null,
-  );
-
   const canGoNext = (step: number): boolean => {
     switch (step) {
       case 0:
@@ -126,7 +117,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       case 3:
         return pathOptionsOf(classId).length === 0 || pathId !== "";
       case 4:
-        return allBaseCharacteristicsAssigned;
+        return true;
       default:
         return false;
     }
@@ -163,29 +154,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     starterKitSelections,
   ]);
 
-  const basePoolCounts = useMemo(
-    () => buildValueCountMap(BASE_CHARACTERISTIC_POOL),
-    [],
-  );
-  const getBaseValueOptions = useCallback(
-    (characteristic: Characteristic) =>
-      getCreationBaseValueOptions(
-        characteristic,
-        baseCharacteristics,
-        basePoolCounts,
-        buildValueCountMap(Object.values(baseCharacteristics)),
-      ),
-    [baseCharacteristics, basePoolCounts],
-  );
-  const setBaseCharacteristicValue = useCallback(
-    (characteristic: Characteristic, value: string | null) =>
-      setBaseCharacteristics((current) => ({
-        ...current,
-        [characteristic]: value === null ? null : Number(value),
-      })),
-    [],
-  );
-
   const handleCreate = () => {
     if (!preview) return;
     useCharacterStore.getState().setCharacterFromCreation(preview);
@@ -219,8 +187,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           starterKitSelections={starterKitSelections}
           setStarterKitSelection={setStarterKitSelection}
           baseCharacteristics={baseCharacteristics}
-          getBaseValueOptions={getBaseValueOptions}
-          setBaseCharacteristicValue={setBaseCharacteristicValue}
+          setBaseCharacteristics={setBaseCharacteristics}
           characterName={characterName}
           setCharacterName={setCharacterName}
           preview={preview}
