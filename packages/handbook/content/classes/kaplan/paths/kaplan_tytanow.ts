@@ -177,6 +177,9 @@ const data: PathFile = {
           classPathId: "classPath:kaplan:kaplan_tytanow",
           level: 7,
           activation: "pasywna",
+          grants: [
+            { kind: "ability", abilityId: "talent:mag:5:tajemny_intelekt" },
+          ],
         },
         {
           id: "pathOption:kaplan:kaplan_tytanow:7:mobilnosc_pasywna",
@@ -187,6 +190,7 @@ const data: PathFile = {
           classPathId: "classPath:kaplan:kaplan_tytanow",
           level: 7,
           activation: "pasywna",
+          grants: [{ kind: "ability", abilityId: "talent:mag:15:mobilnosc" }],
         },
         {
           id: "pathOption:kaplan:kaplan_tytanow:7:niewidzialnosc_aktywna",
@@ -197,6 +201,9 @@ const data: PathFile = {
           classPathId: "classPath:kaplan:kaplan_tytanow",
           level: 7,
           activation: "aktywna",
+          grants: [
+            { kind: "ability", abilityId: "talent:mag:15:niewidzialnosc" },
+          ],
         },
       ],
     },

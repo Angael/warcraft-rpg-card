@@ -4,6 +4,7 @@
  * locked with the reason, not enough PU) with the buy action.
  * Use in: AbilityBookBrowser. Keep out: book access rules (domain/abilities/abilityBook.ts).
  */
+import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import { AbilityRequirements } from "@/components/abilities/AbilityRequirements";
 import { renderDamageTags } from "@/components/abilities/DamageTagText";
 import { splitAbilityText } from "@/components/abilities/abilityText";
@@ -57,6 +58,7 @@ export const BookOfferCard = memo(function BookOfferCard({
           />
         </div>
       ) : null}
+      {ability.quest ? <AbilityQuest quest={ability.quest} /> : null}
       {text.stats.length ? (
         <dl className={s.stats}>
           {text.stats.map((stat) => (

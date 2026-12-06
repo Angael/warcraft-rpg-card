@@ -109,6 +109,9 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
 - Quest abilities (`Zadanie (!): … Nagroda (?): …`) → `activation: "zadanie"`,
   `quest: { task, reward }` (verbatim, without the labels), removed from `text`
   (`text` may become `""` or keep remaining notes).
+- Every ability, talent and path option must say what it does: text beyond its name, a quest, stats or
+  grants (a one-line path option may be its own rule: "+10 Szaleństwa"). "Wybierz 1 z poniższych:" is
+  the path level's `text`, never an option. The validator enforces it (`scripts/describes-itself.ts`).
 - `refs`: ids of entries the text points to (e.g. Herbalizm → the ingredient table / ingredient
   entries; "tworzenie mikstur z tabeli mikstur specyficznych" → that table / recipe entries).
   Only existing ids.

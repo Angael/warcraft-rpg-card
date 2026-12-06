@@ -21,6 +21,31 @@ type Story = StoryObj<typeof meta>;
 
 export const ChooseOne: Story = {};
 
+/** A quest, an active ability (stats on hover) and plain bonuses. */
+export const QuestAndAbility: Story = {
+  args: {
+    title: "Talent 5 lvl",
+    optionIds: [
+      "talent:lotr:5:treningi_sprawnosciowe",
+      "talent:lotr:5:czesty_konsument",
+      "talent:lotr:5:dziedzictwo_zlodzieja",
+      "talent:lotr:5:patroszacy_strzal",
+    ],
+  },
+};
+
+/** Options that are only another class's talents show those talents' text. */
+export const OtherClassTalents: Story = {
+  args: {
+    title: "Kapłan Tytanów · poziom 7",
+    optionIds: [
+      "pathOption:kaplan:kaplan_tytanow:7:tajemny_intelekt_pasywna",
+      "pathOption:kaplan:kaplan_tytanow:7:mobilnosc_pasywna",
+      "pathOption:kaplan:kaplan_tytanow:7:niewidzialnosc_aktywna",
+    ],
+  },
+};
+
 export const CharacteristicPicks: Story = {
   args: {
     title: "Truciciel · poziom 16",

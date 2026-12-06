@@ -156,15 +156,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_rownowagi:7:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 119,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_rownowagi",
-          level: 7,
-        },
-        {
           id: "pathOption:mnich:droga_rownowagi:7:ksiegi_blyskawic",
           kind: "pathOption",
           name: "Księgi Błyskawic",
@@ -206,15 +197,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_rownowagi:10:opt_1",
-          kind: "pathOption",
-          name: "Otrzymujesz 1 z poniższych [w zależności od wybranego talentu specjalizacji poziomu 10-tego].",
-          page: 119,
-          text: "Otrzymujesz 1 z poniższych [w zależności od wybranego talentu specjalizacji poziomu 10-tego].",
-          classPathId: "classPath:mnich:droga_rownowagi",
-          level: 10,
-        },
-        {
           id: "pathOption:mnich:droga_rownowagi:10:wiatr_wiatr_jak_podloga",
           kind: "pathOption",
           name: "Wiatr [„Wiatr jak podłoga”]",
@@ -255,15 +237,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_rownowagi:15:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 119,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_rownowagi",
-          level: 15,
-        },
         {
           id: "pathOption:mnich:droga_rownowagi:15:strefa_zakazana",
           kind: "pathOption",
@@ -328,15 +301,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_rownowagi:21:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 119,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_rownowagi",
-          level: 21,
-        },
         {
           id: "pathOption:mnich:droga_rownowagi:21:zelazny_umysl",
           kind: "pathOption",

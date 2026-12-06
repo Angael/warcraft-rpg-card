@@ -412,15 +412,16 @@ const data: ClassFile = {
         {
           id: "talent:szaman:15:opt_4",
           kind: "talent",
-          name: "Opt 4",
+          name: "Potęga Tarcz Żywiołów",
           page: 352,
-          text: "„Potęga Tarcz Żywiołów (aktywna/pasywna) Efekt pasywny: „Tarcze” Szamana („Tarcza Wichrów”, „Tarcza Błyskawic”, „Tarcza Ziemi”, „Tarcza Orzeźwiających Wód) zyskują +10 szansy na sukces, a ich koszt spada o 1 Energii. Aktywna: Następne 2 „Tarcze” rzucone przez Szamana w tej turze stają się akcjami darmowymi.",
+          text: "Efekt pasywny: „Tarcze” Szamana („Tarcza Wichrów”, „Tarcza Błyskawic”, „Tarcza Ziemi”, „Tarcza Orzeźwiających Wód) zyskują +10 szansy na sukces, a ich koszt spada o 1 Energii.\n\nAktywna: Następne 2 „Tarcze” rzucone przez Szamana w tej turze stają się akcjami darmowymi.",
           classId: "class:szaman",
           level: 15,
+          activation: "aktywna/pasywna",
           fields: {
-            Typ: "[[wzmocnienie|keyword:wzmocnienie]].",
-            "Czas rzucania": "1 tura.",
-            Koszt: "2 Energii.",
+            Typ: "[[wzmocnienie|keyword:wzmocnienie]]",
+            "Czas rzucania": "1 tura",
+            Koszt: "2 Energii",
             Szansa: "pewne",
           },
           grants: [

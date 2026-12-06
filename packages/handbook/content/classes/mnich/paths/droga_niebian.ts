@@ -155,15 +155,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_niebian:9:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 121,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_niebian",
-          level: 9,
-        },
-        {
           id: "pathOption:mnich:droga_niebian:9:pielgrzym_czterech_swiatyn",
           kind: "pathOption",
           name: "Pielgrzym Czterech Świątyń",
@@ -243,15 +234,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_niebian:19:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 121,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_niebian",
-          level: 19,
-        },
         {
           id: "pathOption:mnich:droga_niebian:19:cykl_niebios",
           kind: "pathOption",

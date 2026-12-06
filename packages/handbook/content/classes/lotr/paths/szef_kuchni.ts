@@ -68,8 +68,11 @@ const data: PathFile = {
           id: "pathOption:lotr:szef_kuchni:1:otrzymujesz_sztuka_przetrwania_1_i_2",
           kind: "pathOption",
           name: "Otrzymujesz „Sztuka Przetrwania (1 i 2)”.",
+          text: "Otrzymujesz „Sztuka Przetrwania (1 i 2)”.",
+          grants: [
+            { kind: "skillRank", skillId: "skill:sztuka_przetrwania", rank: 2 },
+          ],
           page: 100,
-          text: "",
           classPathId: "classPath:lotr:szef_kuchni",
           level: 1,
         },

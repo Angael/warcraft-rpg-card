@@ -85,15 +85,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_cieni:4:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 120,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_cieni",
-          level: 4,
-        },
-        {
           id: "pathOption:mnich:droga_cieni:4:wywazona_bron",
           kind: "pathOption",
           name: "Wyważona Broń",
@@ -132,15 +123,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_cieni:7:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 120,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_cieni",
-          level: 7,
-        },
         {
           id: "pathOption:mnich:droga_cieni:7:przyczajony_tygrys",
           kind: "pathOption",

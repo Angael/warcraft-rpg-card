@@ -241,12 +241,17 @@ const data: PathFile = {
         {
           id: "pathOption:lotr:bukanier:13:1_poziom_umiejetnosci_podstawowej_zegluga",
           kind: "pathOption",
-          name: "+1 poziom umiejętności podstawowej „Żegluga & Nawigacja”",
+          name: "+1 poziom umiejętności podstawowej „Żegluga & Nawigacja”, +3 PER",
           page: 99,
-          text: "+3 PER",
+          text: "+1 poziom umiejętności podstawowej „Żegluga & Nawigacja”, +3 PER",
           classPathId: "classPath:lotr:bukanier",
           level: 13,
           grants: [
+            {
+              kind: "skillRankIncrease",
+              skillId: "skill:zegluga_nawigacja",
+              levels: 1,
+            },
             {
               kind: "characteristic",
               stat: "PER",

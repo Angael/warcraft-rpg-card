@@ -112,15 +112,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_plomienia:17:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 126,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_plomienia",
-          level: 17,
-        },
-        {
           id: "pathOption:mnich:droga_plomienia:17:ogien_zwalczaj_ogniem",
           kind: "pathOption",
           name: "Ogień zwalczaj ogniem",
@@ -161,15 +152,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_plomienia:3:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 126,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_plomienia",
-          level: 3,
-        },
         {
           id: "pathOption:mnich:droga_plomienia:3:rozgrzewka",
           kind: "pathOption",

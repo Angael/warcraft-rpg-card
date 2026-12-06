@@ -35,6 +35,11 @@ export type SourceCategory =
   | "talent"
   | "custom";
 
+export interface AbilityQuestText {
+  task: string;
+  reward: string;
+}
+
 export interface HandbookAbility {
   id: string;
   kind: AbilityTextEntry["kind"];
@@ -42,6 +47,8 @@ export interface HandbookAbility {
   /** Prose plus "Label: value" stat lines (see the header). */
   description: string;
   isPassive: boolean;
+  /** A quest ability's task and reward (links stripped); its `description` may be empty. */
+  quest?: AbilityQuestText;
   /** The printed activation ("pasywna", "aktywna", "pasywna/aktywna"…). */
   activation?: string;
   /** PU price when bought from a book (handbook rule, see abilityPuPrice); 0 for others or unprinted. */
@@ -106,9 +113,10 @@ export const handbookCardText = (
 };
 
 // An entry without a printed activation is passive unless it has stats
-// (race and origin traits have neither).
+// (race and origin traits have neither). So is a quest: the handbook prints
+// "(pasywna/zadanie)", the reward just works once the task is done.
 const isPassiveEntry = (entry: AbilityTextEntry) =>
-  entry.activation
+  entry.activation && entry.activation !== "zadanie"
     ? entry.activation.trim().toLowerCase() === "pasywna"
     : !entry.fields;
 
@@ -133,6 +141,14 @@ export const handbookAbility = (
     name: entry.name,
     description: handbookCardText(entry),
     isPassive: isPassiveEntry(entry),
+    ...(entry.quest
+      ? {
+          quest: {
+            task: stripLinks(entry.quest.task),
+            reward: stripLinks(entry.quest.reward),
+          },
+        }
+      : {}),
     ...(entry.activation ? { activation: entry.activation } : {}),
     puCost: schoolId ? (abilityPuPrice(entry) ?? 0) : 0,
     requirements: (entry.requirements ?? []).map(stripLinks),
@@ -203,6 +219,7 @@ export interface ResolvedAbility {
   name: string;
   description: string;
   isPassive: boolean;
+  quest?: AbilityQuestText;
   puCost: number;
   helperNote: string;
   source: string;
@@ -221,6 +238,7 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
     name: entry?.name ?? ability.name ?? "",
     description: entry?.description ?? ability.description ?? "",
     isPassive: entry?.isPassive ?? ability.isPassive ?? false,
+    ...(entry?.quest ? { quest: entry.quest } : {}),
     puCost: granted
       ? 0
       : Math.max(0, entry ? entry.puCost : (ability.puCost ?? 0)),

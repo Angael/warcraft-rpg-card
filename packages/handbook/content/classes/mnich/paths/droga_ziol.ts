@@ -119,15 +119,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_ziol:13:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 123,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_ziol",
-          level: 13,
-        },
-        {
           id: "pathOption:mnich:droga_ziol:13:slaby_punkt",
           kind: "pathOption",
           name: "Słaby punkt",
@@ -228,15 +219,6 @@ const data: PathFile = {
           name: "Prawdziwy detoks",
           page: 123,
           text: "zdolność „Detoks” może zresetować limit bezpiecznie wypitych mikstur. Za każdy przywrócony w ten sposób ładunek, Mnich regeneruje 1 Energii celowi „Detoksu” i sobie (nie kumuluje się gdy użyte na sobie). Efekt może wystąpić na danym celu raz na dzień.",
-          classPathId: "classPath:mnich:droga_ziol",
-          level: 8,
-        },
-        {
-          id: "pathOption:mnich:droga_ziol:8:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 123,
-          text: "Wybierz 1 z poniższych:",
           classPathId: "classPath:mnich:droga_ziol",
           level: 8,
         },
