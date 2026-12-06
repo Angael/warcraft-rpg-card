@@ -2,7 +2,7 @@
  * Why: purchase requirements of a book ability (stats, other abilities, exclusions) matter only while
  * buying it, so they live outside the rule text: a small warning box in the buy UI, never on the
  * owned card or in battle.
- * Use in: the ability book browser and other places that offer an ability for purchase.
+ * Use in: AbilityDetail and other places that offer an ability for purchase.
  */
 import { renderDamageTags } from "@/components/abilities/DamageTagText";
 import { FormulaText } from "@/components/shared/FormulaText";

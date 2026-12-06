@@ -27,8 +27,8 @@ export type DialogProps = {
   title: ReactNode;
   /** Extra header content (right of the title, before ✕). */
   headerAside?: ReactNode;
-  /** Max width: sm 440px · md 640px · lg 880px. */
-  size?: "sm" | "md" | "lg";
+  /** Max width: sm 440px · md 640px · lg 880px · xl 1240px (list + detail). */
+  size?: "sm" | "md" | "lg" | "xl";
   children: ReactNode;
   className?: string;
 };

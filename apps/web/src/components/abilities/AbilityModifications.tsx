@@ -3,7 +3,7 @@
  * (poziom 1): Forma Kota [arrow icon] Forma Kobry", "Talent (poziom 5): zmienia koszt, odnowienie"
  * plus the handbook note, verbatim. The new values themselves are in the card's stats, so they
  * are shown once.
- * Use in: AbilityCard. Data comes from ./derivedAbilityView.ts.
+ * Use in: AbilityCard, AbilityDetail. Data comes from ./derivedAbilityView.ts.
  */
 import type { AbilityModificationLine } from "@/components/abilities/derivedAbilityView";
 import { ArrowRight } from "lucide-react";

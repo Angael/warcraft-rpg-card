@@ -3,7 +3,7 @@
  * edited; a GM's bonus, penalty or house rule is written here and shown right
  * under the rule text, visibly the player's own. Formulas in it ("Szansa: UM
  * + 10") resolve like in the rule text.
- * Use in: AbilityCard only. View mode by default; edit mode on demand, saved
+ * Use in: AbilityCard, AbilityDetail. View mode by default; edit mode on demand, saved
  * explicitly (Zapisz / Ctrl+Enter), so the card never re-keys while typing.
  */
 import { FormulaText } from "@/components/shared/FormulaText";

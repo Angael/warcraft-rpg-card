@@ -30,6 +30,9 @@
 .size-lg {
   max-width: 880px;
 }
+.size-xl {
+  max-width: 1240px;
+}
 
 .header {
   flex-shrink: 0;

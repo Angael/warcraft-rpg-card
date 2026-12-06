@@ -1,7 +1,7 @@
 /**
  * Why: a quest ability ("Zadanie (!): … Nagroda (?): …") has no prose of its own, so its task and
  * reward are what tells the player what it is.
- * Use in: every sheet view of a catalog ability (AbilityCard, BookOfferCard, PathOptionCard).
+ * Use in: every sheet view of a catalog ability (AbilityCard, AbilityDetail, PathOptionCard).
  */
 import type { AbilityQuestText } from "@/domain/abilities/handbookAbilities";
 import { cx } from "@/ui";

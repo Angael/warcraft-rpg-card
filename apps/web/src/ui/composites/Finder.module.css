@@ -243,6 +243,37 @@
   text-underline-offset: 2px;
 }
 
+/* ---------- fill: a fixed-height container (dialog) instead of the page ---------- */
+
+.fill {
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr);
+}
+.fill .finder {
+  min-height: 0;
+}
+.fill .list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (min-width: 1024px) {
+  .fill.split {
+    align-items: stretch;
+  }
+  .fill.split .finder {
+    position: static;
+    max-height: none;
+  }
+  .fill .detail {
+    position: static;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 /* ---------- media rows: a real picture beside the name ---------- */
 
 .media {

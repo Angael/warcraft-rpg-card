@@ -1,5 +1,5 @@
 /**
- * Why: the ability manager of the sheet: search, the list, adding and editing. By default one packed
+ * Why: the ability manager of the sheet: search, the list, and the editor that buys, removes and writes abilities. By default one packed
  * list, active abilities first and passive last; "Grupuj zdolności" splits it by source (book, race, path…).
  * Use in: AbilitiesTab.
  */
@@ -107,7 +107,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     saveGroupByCircle(value);
   };
 
-  const openCreateModal = () => {
+  const openEditor = () => {
     setEditingIndex(null);
     setModalOpen(true);
   };
@@ -124,7 +124,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         onQueryChange={setQuery}
         groupByCircle={groupByCircle}
         onGroupByCircleChange={changeGroupByCircle}
-        onOpenCreate={openCreateModal}
+        onOpenEditor={openEditor}
       />
 
       <AbilityList
