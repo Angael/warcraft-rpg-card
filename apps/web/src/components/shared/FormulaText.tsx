@@ -132,10 +132,7 @@ export function FormulaBreakdown({
 }) {
   return (
     <div className={s.breakdown}>
-      <div className={s.head}>
-        <span className={s.kicker}>Wzór</span>
-        <code className={s.source}>{segment.text}</code>
-      </div>
+      <code className={s.source}>{segment.text}</code>
       <div className={s.rows}>
         {segment.terms.map((term, i) => (
           <TermRow key={i} term={term} first={i === 0} />
