@@ -148,16 +148,11 @@
   --fact-tone: var(--tone-magic);
 }
 
-/* Changed by a talent or path: accent dot after the value. */
-.fact[data-changed] .factValue::after {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-left: 4px;
-  border-radius: 50%;
-  background: var(--tone-accent);
-  vertical-align: middle;
+/* More to the cost than the shown amount: the tooltip has the full text. */
+.factMore {
+  margin-left: 2px;
+  color: var(--text-faint);
+  font-weight: 600;
 }
 
 /* One line per row: long values end in an ellipsis, the tooltip has the whole text. */
@@ -190,14 +185,17 @@
   margin: 0;
 }
 
+.hintLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
 .hintValue {
   font-size: var(--fs-md);
   color: var(--text);
-}
-
-.hintChanged {
-  color: var(--tone-accent);
-  font-weight: 600;
 }
 
 .main {

@@ -112,16 +112,6 @@ const resolvePlain = (value: string, values: FormulaValues | null) => {
   };
 };
 
-function ChangedNote({ stat }: { stat?: AbilityTextStat }) {
-  if (!stat?.changed) return null;
-  return (
-    <p className={s.hintChanged}>
-      Zmienione: {stat.changed.sources.join(", ")}
-      {stat.changed.was ? ` (w podręczniku: ${stat.changed.was})` : ""}
-    </p>
-  );
-}
-
 /** Success chance as an orange percentage; hover shows how it is built. "Pewne" shows nothing. */
 function SpellChance({
   stat,
@@ -157,29 +147,27 @@ function SpellChance({
   );
 }
 
+/** Side-column fact hint: what the stat is (Zasięg, Odnowienie…) above its full value. */
 function FactTooltip({
   label,
   value,
   formulas,
-  stat,
   children,
 }: {
   label: string;
   value: string;
   formulas: Formula[];
-  stat?: AbilityTextStat;
   children: ReactNode;
 }) {
   return (
     <Tooltip
-      kicker={label}
       content={
         <div className={s.hint}>
+          <span className={s.hintLabel}>{label}</span>
           <strong className={s.hintValue}>{value}</strong>
           {formulas.map((formula, i) => (
             <FormulaBreakdown key={i} segment={formula} />
           ))}
-          <ChangedNote stat={stat} />
         </div>
       }
     >
@@ -190,11 +178,9 @@ function FactTooltip({
 
 function CostRow({
   part,
-  stat,
   values,
 }: {
   part: CostPart;
-  stat?: AbilityTextStat;
   values: FormulaValues | null;
 }) {
   const Icon = RESOURCE_ICONS[part.resource];
@@ -207,16 +193,18 @@ function CostRow({
       label="Koszt zdolności"
       value={full.text}
       formulas={full.formulas}
-      stat={stat}
     >
-      <div
-        className={s.fact}
-        data-tone={RESOURCE_TONE[part.resource]}
-        data-changed={stat?.changed ? true : undefined}
-      >
+      <div className={s.fact} data-tone={RESOURCE_TONE[part.resource]}>
         <Icon size={13} aria-hidden />
         <span className={s.factValue}>
           {shown}
+          {/* More than "<amount> <resource>" (e.g. "+ 3 Energii za turę"): flag the rest. */}
+          {part.amount &&
+          /\s\S+\s+\S/u.test(part.text.slice(part.amount.length).trim()) ? (
+            <span className={s.factMore} aria-hidden>
+              +…
+            </span>
+          ) : null}
           <span className={s.srOnly}> ({full.text})</span>
         </span>
       </div>
@@ -238,12 +226,7 @@ function SideFacts({
         const empty = isEmptyValue(stat?.value);
         if (field === "cost" && stat && !empty)
           return splitCost(stat.value).map((part, i) => (
-            <CostRow
-              key={`cost-${i}`}
-              part={part}
-              stat={stat}
-              values={values}
-            />
+            <CostRow key={`cost-${i}`} part={part} values={values} />
           ));
         const Icon = field === "cost" ? Droplet : FIELD_ICONS[field];
         const raw = stat
@@ -261,13 +244,8 @@ function SideFacts({
             label={label}
             value={empty ? "brak" : text}
             formulas={formulas}
-            stat={stat}
           >
-            <div
-              className={s.fact}
-              data-empty={empty || undefined}
-              data-changed={stat?.changed ? true : undefined}
-            >
+            <div className={s.fact} data-empty={empty || undefined}>
               <Icon size={13} aria-hidden />
               <span className={s.factValue}>
                 <span className={s.srOnly}>{label}: </span>

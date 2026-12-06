@@ -155,3 +155,17 @@ export const Battle: Story = { args: { variant: "battle" } };
 export const TransformedBattle: Story = {
   args: { ...Transformed.args, variant: "battle" },
 };
+
+/** A sustained cost: the side column shows "6 +…", the tooltip has the whole cost. */
+export const SustainedCost: Story = {
+  args: {
+    ability: {
+      ...meta.args.ability,
+      description: ORZEZWIENIE.replace(
+        "Koszt: 1 Energii",
+        "Koszt: 6 Energii + 3 Energii za każdą turę podtrzymania",
+      ),
+    },
+    derived: { ...meta.args.derived, stats: [], modifications: [] },
+  },
+};
