@@ -1,4 +1,3 @@
-import { adjustManualModifier } from "@/domain/character/mutations";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { classResourceAsOther } from "@/domain/save/saveV2";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
@@ -15,9 +14,10 @@ import {
   type Tone,
   Tooltip,
 } from "@/ui";
-import { Grid, Modal, NumberInput, Switch, TextInput } from "@mantine/core";
+import { Grid, NumberInput } from "@mantine/core";
 import { Pencil, RotateCcw } from "lucide-react";
 import { memo, useState } from "react";
+import { GmBonusDialog } from "./GmBonusDialog";
 import classes from "./SidebarResourcesPanel.module.css";
 
 interface SidebarResourceSliderProps {
@@ -86,22 +86,16 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
-  const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
 
-  // Maxima come from the engine (#35): grants from the handbook plus hand
-  // edits. The stored max fields are v1's and only hold the hand-edit part.
+  // Maxima come from the engine (#35): grants from the handbook plus modifiers
+  // (GM bonuses). They are never typed in.
   const derived = useDerivedCharacter();
   const { energyName } = character.resources;
-  // The class resource (Triumf) takes its maximum from the engine (#35): not editable here.
+  // The class resource (Triumf) takes its maximum from the engine (#35).
   const other = classResourceAsOther(
     character.resources.other,
     derived.resources.classResource,
   );
-  const otherIsClassResource =
-    derived.resources.classResource.max !== undefined &&
-    other.max === derived.resources.classResource.max &&
-    other.name.toLocaleLowerCase("pl-PL") ===
-      (derived.resources.classResource.name ?? "").toLocaleLowerCase("pl-PL");
   const health = {
     ...character.resources.health,
     max: derived.resources.health.max,
@@ -125,15 +119,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   );
 
   const [isEditOpen, setIsEditOpen] = useState(false);
-  const [draftHealthMax, setDraftHealthMax] = useState(health.max);
-  const [draftEnergyMax, setDraftEnergyMax] = useState(energy.max);
-  const [draftStaminaMax, setDraftStaminaMax] = useState(stamina.max);
-  const [draftDestinyMax, setDraftDestinyMax] = useState(maxDestinyPoints);
-  const [draftOtherEnabled, setDraftOtherEnabled] = useState(
-    other.name.trim().length > 0 && other.max > 0,
-  );
-  const [draftOtherName, setDraftOtherName] = useState(other.name);
-  const [draftOtherMax, setDraftOtherMax] = useState(other.max);
 
   const otherConfigured = other.name.trim().length > 0 && other.max > 0;
   const isGniew = energyName.trim().toLocaleLowerCase("pl-PL") === "gniew";
@@ -141,17 +126,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
     ? `${GAME_TOOLTIPS.energia}\n\n${GAME_TOOLTIPS.gniew}`
     : GAME_TOOLTIPS.energia;
   const deathThreshold = Math.floor(10 + health.max / 2);
-
-  const openEditModal = () => {
-    setDraftHealthMax(health.max);
-    setDraftEnergyMax(energy.max);
-    setDraftStaminaMax(stamina.max);
-    setDraftDestinyMax(maxDestinyPoints);
-    setDraftOtherEnabled(otherConfigured);
-    setDraftOtherName(other.name);
-    setDraftOtherMax(other.max);
-    setIsEditOpen(true);
-  };
 
   const handleResourcesReset = () => {
     updateResource("health", { current: health.max });
@@ -163,75 +137,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
     updatePreparationPoints(maxPreparationPoints);
     updateAlchemyPreparationPoints(alchemyPreparationMax);
     updateDestinyPoints(maxDestinyPoints);
-  };
-
-  const saveMaxValues = () => {
-    const nextHealthMax = Math.max(1, Math.floor(Number(draftHealthMax) || 0));
-    const nextEnergyMax = Math.max(1, Math.floor(Number(draftEnergyMax) || 0));
-    const nextStaminaMax = Math.max(
-      1,
-      Math.floor(Number(draftStaminaMax) || 0),
-    );
-    const nextPreparationMax = maxPreparationPoints;
-    const nextDestinyMax = Math.max(
-      0,
-      Math.floor(Number(draftDestinyMax) || 0),
-    );
-
-    // A new maximum is a manual modifier on that maximum (#35 decision 1):
-    // the difference to the derived maximum is added to it.
-    let edited = character;
-    for (const [resource, next, current] of [
-      ["health", nextHealthMax, health.max],
-      ["energy", nextEnergyMax, energy.max],
-      ["stamina", nextStaminaMax, stamina.max],
-      ["destinyPoints", nextDestinyMax, maxDestinyPoints],
-    ] as const) {
-      edited = adjustManualModifier(
-        edited,
-        { kind: "resourceMax", resource },
-        next - current,
-      );
-    }
-
-    const normalizedOtherName = draftOtherName.trim();
-    const normalizedOtherMax = Math.max(0, Number(draftOtherMax) || 0);
-    const shouldSaveOther =
-      draftOtherEnabled &&
-      normalizedOtherName.length > 0 &&
-      normalizedOtherMax > 0;
-
-    const nextOther = shouldSaveOther
-      ? {
-          name: normalizedOtherName,
-          max: normalizedOtherMax,
-          current: Math.min(other.current, normalizedOtherMax),
-        }
-      : { name: "", current: 0, max: 0 };
-
-    replaceCharacter({
-      ...edited,
-      resources: {
-        ...edited.resources,
-        health: {
-          ...health,
-          current: Math.min(health.current, nextHealthMax),
-        },
-        energy: {
-          ...energy,
-          current: Math.min(energy.current, nextEnergyMax),
-        },
-        stamina: {
-          ...stamina,
-          current: Math.min(stamina.current, nextStaminaMax),
-        },
-        preparationPoints: Math.min(preparationPoints, nextPreparationMax),
-        destinyPoints: Math.min(destinyPoints, nextDestinyMax),
-        other: nextOther,
-      },
-    });
-
-    setIsEditOpen(false);
   };
 
   return (
@@ -251,8 +156,8 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <IconButton
               size="sm"
               variant="subtle"
-              tooltip="Edytuj maksymalne wartości zasobów"
-              onClick={openEditModal}
+              tooltip="Bonusy od MG i dodatkowy zasób"
+              onClick={() => setIsEditOpen(true)}
             >
               <Pencil size={14} />
             </IconButton>
@@ -353,32 +258,18 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <NumberInput
               size="xs"
               label={
-                <Group gap={4} wrap="nowrap" align="center">
-                  <Tooltip
-                    label={GAME_TOOLTIPS.punktyPrzeznaczenia}
-                    width={460}
-                  >
-                    <Text
-                      as="span"
-                      size="xs"
-                      weight="bold"
-                      uppercase
-                      color="muted"
-                      style={{ cursor: "help" }}
-                    >
-                      Przeznaczenie
-                    </Text>
-                  </Tooltip>
-                  <IconButton
+                <Tooltip label={GAME_TOOLTIPS.punktyPrzeznaczenia} width={460}>
+                  <Text
+                    as="span"
                     size="xs"
-                    variant="subtle"
-                    aria-label="Edytuj maksymalne Przeznaczenie"
-                    onClick={openEditModal}
-                    tooltip="Edytuj maksymalną wartość Przeznaczenia"
+                    weight="bold"
+                    uppercase
+                    color="muted"
+                    style={{ cursor: "help" }}
                   >
-                    <Pencil size={12} />
-                  </IconButton>
-                </Group>
+                    Przeznaczenie
+                  </Text>
+                </Tooltip>
               }
               value={destinyPoints}
               min={0}
@@ -429,88 +320,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         </Grid>
       </Stack>
 
-      <Modal
-        opened={isEditOpen}
-        onClose={() => setIsEditOpen(false)}
-        title="Edytuj zasoby"
-        centered
-      >
-        <Stack gap="sm">
-          <Grid gutter="sm" className={classes.modalGrid}>
-            <Grid.Col span={6}>
-              <NumberInput
-                label="Maks Zdrowie"
-                min={1}
-                value={draftHealthMax}
-                onChange={(value) => setDraftHealthMax(Number(value) || 1)}
-              />
-            </Grid.Col>
-            <Grid.Col span={6}>
-              <NumberInput
-                label={`Maks ${energyName.trim() || "Energia"}`}
-                min={1}
-                value={draftEnergyMax}
-                onChange={(value) => setDraftEnergyMax(Number(value) || 1)}
-              />
-            </Grid.Col>
-            <Grid.Col span={6}>
-              <NumberInput
-                label="Maks Kondycja"
-                min={1}
-                value={draftStaminaMax}
-                onChange={(value) => setDraftStaminaMax(Number(value) || 1)}
-              />
-            </Grid.Col>
-            <Grid.Col span={6}>
-              <NumberInput
-                label="Maks Punkty Przeznaczenia"
-                min={0}
-                value={draftDestinyMax}
-                step={1}
-                allowDecimal={false}
-                onChange={(value) => setDraftDestinyMax(Number(value) || 0)}
-              />
-            </Grid.Col>
-          </Grid>
-
-          <Switch
-            checked={draftOtherEnabled}
-            onChange={(event) =>
-              setDraftOtherEnabled(event.currentTarget.checked)
-            }
-            label="Własny dodatkowy zasób"
-          />
-
-          <Grid gutter="sm">
-            <Grid.Col span={8}>
-              <TextInput
-                label="Nazwa dodatkowego zasobu"
-                value={draftOtherName}
-                disabled={!draftOtherEnabled}
-                onChange={(event) =>
-                  setDraftOtherName(event.currentTarget.value)
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={4}>
-              <NumberInput
-                label={otherIsClassResource ? "Maks (z zasad)" : "Maks"}
-                min={0}
-                disabled={!draftOtherEnabled || otherIsClassResource}
-                value={draftOtherMax}
-                onChange={(value) => setDraftOtherMax(Number(value) || 0)}
-              />
-            </Grid.Col>
-          </Grid>
-
-          <Group justify="flex-end" gap="sm">
-            <Button variant="default" onClick={() => setIsEditOpen(false)}>
-              Anuluj
-            </Button>
-            <Button onClick={saveMaxValues}>Zapisz</Button>
-          </Group>
-        </Stack>
-      </Modal>
+      {isEditOpen ? (
+        <GmBonusDialog onClose={() => setIsEditOpen(false)} />
+      ) : null}
     </>
   );
 });

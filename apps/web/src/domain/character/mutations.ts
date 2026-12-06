@@ -31,6 +31,7 @@ export {
   updateWeapon,
 } from "@/domain/character/mutations/equipment";
 export {
+  refillRaisedDestiny,
   setSkillRank,
   updateDestinyPoints,
   updateEnergyResourceName,
@@ -39,6 +40,8 @@ export {
   updateTrackedResource,
 } from "@/domain/character/mutations/resources";
 export {
-  adjustManualModifier,
+  type GmBonusResource,
+  resourceMaxBonus,
   setCharacteristicColumn,
+  setResourceMaxBonus,
 } from "@/domain/character/mutations/modifiers";
