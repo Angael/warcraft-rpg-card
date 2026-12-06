@@ -11,6 +11,7 @@ import { FloatingHelpers } from "@/components/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { OwnerBanner } from "@/components/shell/OwnerBanner";
+import { UpdateBanner } from "@/components/shell/UpdateBanner";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { HomePage } from "@/pages/HomePage";
@@ -155,6 +156,7 @@ function AppFrame() {
         <NoteEditorModal />
         {showHelpers ? <FloatingHelpers /> : null}
         <QuickFindHost />
+        <UpdateBanner />
       </div>
     </div>
   );

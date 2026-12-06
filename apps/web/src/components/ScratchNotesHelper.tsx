@@ -48,6 +48,7 @@ export function ScratchNotesHelper() {
         setScratchNoteDraft(nextValue);
         queueScratchNotesSave(nextValue);
       }}
+      onBlur={() => queueScratchNotesSave.flush()}
       placeholder="Szybkie notatki na teraz..."
       autosize
       minRows={7}
