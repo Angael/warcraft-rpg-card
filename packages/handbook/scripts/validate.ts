@@ -27,6 +27,10 @@ import type {
   HandbookEntry,
   HandbookImage,
 } from "../src/types.ts";
+import {
+  buildAbilityTextIndex,
+  serializeAbilityTextIndex,
+} from "./ability-text.ts";
 import { buildEngineAbilityIndex, serializeIndex } from "./engine-abilities.ts";
 import {
   ALIGN_MIN,
@@ -390,6 +394,15 @@ if (!only.size && grantsPath && !process.env.HANDBOOK_DATA) {
   if (!existsSync(indexPath) || readFileSync(indexPath, "utf8") !== expected)
     errors.push(
       "abilities.json: stale; run node packages/handbook/scripts/fill-mechanics.ts",
+    );
+  // The sheet's eager ability text index (ability-text.json) must match the entries.
+  const textPath = path.join(pkg, "ability-text.json");
+  const expectedText = serializeAbilityTextIndex(
+    buildAbilityTextIndex(allEntries.map(({ e }) => e)),
+  );
+  if (!existsSync(textPath) || readFileSync(textPath, "utf8") !== expectedText)
+    errors.push(
+      "ability-text.json: stale; run node packages/handbook/scripts/fill-mechanics.ts",
     );
 }
 

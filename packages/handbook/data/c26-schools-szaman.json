@@ -414,10 +414,7 @@
       "text": "Podwaja czas działania „Kruszyskalnego Oręża”, „Oręża Ognistego Języka” i „Oręż Fal Oceanów”.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ]
+      "puCost": 1
     },
     {
       "id": "ability:harmonia_zywiolow:prowokujaca_oslona",
@@ -428,10 +425,7 @@
       "text": "Kiedy rzucasz na siebie „Tarczę Błyskawic”, „Tarczę Orzeźwiających Wód” lub „Tarczę Ziemi”, wszyscy wrogowie na obszarze rozbłysku wokół Ciebie objęci są efektem Prowokacji (2).",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ]
+      "puCost": 1
     },
     {
       "id": "ability:harmonia_zywiolow:duch_przodkow",
@@ -444,7 +438,6 @@
       "activation": "aktywna",
       "puCost": 2,
       "requirements": [
-        "2 PU",
         "SPT >= 40; Zdolność nie może zostać wykupiona za pulę PU pochodzącą ze zdolności „Moc Duchów”",
         "SPT >= 40"
       ],
@@ -476,9 +469,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "[[pocisk|keyword:pocisk]] [lub [[natychmiastowe|keyword:natychmiastowe]], jeśli zaznaczono w opisie efektu]",
         "Czas rzucania": "0,5 tur",
@@ -890,9 +880,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ],
       "fields": {
         "Typ": "[[wzmocnienie|keyword:wzmocnienie]]",
         "Czas rzucania": "darmowe",
@@ -922,9 +909,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "[[wzmocnienie|keyword:wzmocnienie]]",
         "Czas rzucania": "darmowe",
@@ -957,9 +941,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ],
       "fields": {
         "Typ": "[[wzmocnienie|keyword:wzmocnienie]], [[natychmiastowe|keyword:natychmiastowe]], [[rozbłysk|keyword:rozblysk]]",
         "Obrażenia": "1d4+1/20 INT [Błyskawica]",
@@ -993,10 +974,7 @@
       "text": "Trafienia krytyczne oddziałują na zdolności typu Powietrze. Nie podnoszą jednak obrażeń, a mają szansę na [[ogłuszenie|keyword:ogluszenie_x]] celu – [[Ogłuszenie|keyword:ogluszenie_x]] (0).\n\n### Awanse (5)\n\nataki podstawowe Żywiołaka Powietrza mogą wywoływać trafienie krytyczne. Szansa istoty na trafienie krytyczne wynosi 20%.\n\n### Awanse (10)\n\nobrażenia zdolności z księgi „Powietrza” w zakresie trafienia krytycznego zadają +1d4+1 obrażeń.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ]
+      "puCost": 3
     },
     {
       "id": "ability:powietrze:lancuch_blyskawic",
@@ -1009,7 +987,6 @@
       "activation": "aktywna",
       "puCost": 1,
       "requirements": [
-        "1 PU",
         "„Rozwidlona Błyskawica”"
       ],
       "fields": {
@@ -1043,9 +1020,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "[[przywołanie|keyword:przywolanie]]",
         "Koszt": "10 Energii",
@@ -1085,9 +1059,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "stan",
         "Czas rzucania": "0,5 tury",
@@ -1108,10 +1079,7 @@
       "text": "Jeśli korzystasz z dwóch broni jednoręcznych, możesz kierować moc żywiołu z subtelnością niemożliwą do osiągnięcia użytkownikom broni dwuręcznej . Zadanie obrażeń wrogowi przy pomocy ataku podstawowego bronią jednoręczną [wykonany był rzut na obrażenia] generuje ładunek „Natarcia Burzy”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy bronią jednoręczną który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą [[przebijające|keyword:przebijajace]] [Błyskawica] zwiększone o 1d4 punktów. Atak, który zużywa zebrane ładunki „Natarcia Burzy”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego bronią jednoręczną. Awanse (5): Zadanie obrażeń przy użyciu ataku podstawowego bronią jednoręczną [wykonano rzut na obrażenia] skraca o 0,5 tury czas rzucania najbliższej zdolności (rzuconej w tej lub następnej turze) z Księgi Powietrza Szamana o czasie rzucania 1 tury",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ]
+      "puCost": 1
     },
     {
       "id": "ability:powietrze:prowadzace_wiatry",
@@ -1122,10 +1090,7 @@
       "text": "Zwiększa bonus do zasięgu ruchów „Pędu Wiatru” do +2/+2/+4.\n\n### Awanse (5)\n\nraz na turę możesz użyć „Pędu Wiatru” jako akcji darmowej.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ]
+      "puCost": 1
     },
     {
       "id": "ability:ogien:kontrola_plomieni",
@@ -1487,10 +1452,7 @@
       "text": "Trafienia krytyczne oddziałują na zdolności księgi Ognia. Podnoszą ich obrażenia do 150%.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ]
+      "puCost": 3
     },
     {
       "id": "ability:ogien:rozerwanie_magmy",
@@ -1502,9 +1464,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
-      "requirements": [
-        "2 PU"
-      ],
       "fields": {
         "Typ": "[[pocisk|keyword:pocisk]]",
         "Obrażenia": "1d12-1+1/15 INT [Ogień]",
@@ -1547,9 +1506,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "stan",
         "Czas rzucania": "0,5 tury",
@@ -1571,9 +1527,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
-      "requirements": [
-        "2 PU"
-      ],
       "fields": {
         "Typ": "[[pocisk|keyword:pocisk]], [[rozbłysk|keyword:rozblysk]]",
         "Obrażenia": "1d8+1/10 INT [Ogień]",
@@ -1606,10 +1559,7 @@
       "text": "Trafienie atakiem podstawowym lub zdolnością typu „Uderzenie” wroga (wykonano rzut na obrażenia) zmniejsza koszt Energii użycia kolejnej zdolności zadającej obrażenia od Ognia o 1 punkt (efekt może się kumulować). Po 1 minucie bez przeprowadzenia ataku podstawowego we wroga, korzyści z tej zdolności zanikają.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ]
+      "puCost": 1
     },
     {
       "id": "ability:ogien:nie_stoj_w_ogniu",
@@ -1622,7 +1572,6 @@
       "activation": "pasywna",
       "puCost": 1,
       "requirements": [
-        "1 PU",
         "zdolność „Ogniokół”"
       ]
     },
@@ -1637,7 +1586,6 @@
       "activation": "aktywna",
       "puCost": 10,
       "requirements": [
-        "10 PU",
         "INT >= 50, poziom >= 15"
       ],
       "minLevel": 15,
@@ -2008,9 +1956,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "stan",
         "Czas rzucania": "0,5 tury",
@@ -2032,9 +1977,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "[[natychmiastowe|keyword:natychmiastowe]], obszarowe (10), efekt powtórny (2), spowolnienie (2,2), [[prawdziwe|keyword:prawdziwe]]",
         "Obrażenia": "1d4+1+1/20 INT [fizyczne]",
@@ -2073,9 +2015,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
-      "requirements": [
-        "2 PU"
-      ],
       "fields": {
         "Typ": "[[pocisk|keyword:pocisk]], [[przywołanie|keyword:przywolanie]], [[prawdziwe|keyword:prawdziwe]]",
         "Obrażenia": "1d6+1/20 INT [fizyczne]",
@@ -2113,10 +2052,7 @@
       "text": "Na początku każdej tury Szamana, istoty które pozostają objęte „Fortyfikacją” oraz „Tarczą Ziemi” otrzymują zwiększenie wartości [[osłony|keyword:oslona]] zapewnianej przez tą zdolność o wartości +1d4 punktów. Efekt działa nawet, jeśli pierwotna [[osłona|keyword:oslona]] ze zdolności została już zniszczona. Efekt „Ufortyfikowanej Pozycji” kończy się wraz z ukończeniem czasu działania zdolności, otrzymaniem przez cel osłony z innego źródła, jak również w momencie gdy cel „Fortyfikacji” lub „Tarczy Ziemi” poruszy się z pierwotnego miejsca.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 2,
-      "requirements": [
-        "2 PU"
-      ]
+      "puCost": 2
     },
     {
       "id": "ability:ziemia:potega_ziemi",
@@ -2127,10 +2063,7 @@
       "text": "Bliskość z Duchami Ziemi pozwala Ci rzucać bieglej zdolności z tej Księgi. W zależności od zdolności, zdolności zyskują dodatkowe bonusy, ale też efekty negatywne, jak np. zwiększony koszt użycia. W momencie rzucania Szaman wybiera, czy używa wersji podstawowej czy wzmocnionej.\n\n### Awanse (3)\n\nPo objęciu [[osłoną|keyword:oslona]] ze zdolności Księgi Ziemi, cel otrzymuje +1 [[Pancerza|keyword:pancerz]] do końca swojej kolejnej tury.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ]
+      "puCost": 1
     },
     {
       "id": "ability:ziemia:rozdarcie",
@@ -2142,9 +2075,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "[[pocisk|keyword:pocisk]], przeszycie (6 + 1/20 INT)",
         "Obrażenia": "1d10+2+1/10 SPT [Natura]",
@@ -2187,9 +2117,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "[[pocisk|keyword:pocisk]], pierścień (3)",
         "Obrażenia": "1d4+1/20 SPT [fizyczne]",
@@ -2227,10 +2154,7 @@
       "text": "Trafienia krytyczne [i użycia zdolności w ich zakresie] dają Szamanowi ładunek „Starożytnej Siły”. Kiedy Szaman zbierze 4 ładunków, może je zużyć, by jego kolejna zdolność nie zużyła kosztu Energii. Otrzymane ładunki utrzymują się do najbliższego świtu Słońca.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 2,
-      "requirements": [
-        "2 PU"
-      ]
+      "puCost": 2
     },
     {
       "id": "ability:ziemia:rozzarzone_skaly",
@@ -2243,7 +2167,6 @@
       "activation": "pasywna",
       "puCost": 1,
       "requirements": [
-        "1 PU",
         "talent „Mistrzostwo Żywiołów: Ogień”"
       ]
     },
@@ -2716,9 +2639,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
-      "requirements": [
-        "2 PU"
-      ],
       "fields": {
         "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
         "Czas rzucania": "0,5 tury",
@@ -2759,10 +2679,7 @@
       "text": "Ataki podstawowe wzmocnione „Orężem Fal Oceanów” przywracają 1 wybranemu sojusznikowi w promieniu do 5 j. 1 punkt Życia. Trafienie krytyczne atakiem podstawowym przywraca zamiast tego 2 punkty Życia.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ]
+      "puCost": 1
     },
     {
       "id": "ability:woda:emisariusz_wody",
@@ -2785,9 +2702,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
-      "requirements": [
-        "2 PU"
-      ],
       "fields": {
         "Typ": "[[przywołanie|keyword:przywolanie]]",
         "Koszt": "4 Energii",
@@ -2823,7 +2737,6 @@
       "activation": "pasywna",
       "puCost": 2,
       "requirements": [
-        "2 PU",
         "talent „Mistrzostwo Żywiołów: Powietrze”; zdolność „Leczący Deszcz”",
         "talent „Mistrzostwo Żywiołów: Powietrze”"
       ]
@@ -2838,9 +2751,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
-      "requirements": [
-        "2 PU"
-      ],
       "fields": {
         "Typ": "[[przywołanie|keyword:przywolanie]]",
         "Koszt": "5 Energii",
@@ -2875,9 +2785,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
-      "requirements": [
-        "3 PU"
-      ],
       "fields": {
         "Typ": "stan",
         "Czas rzucania": "0,5 tury",
@@ -2899,9 +2806,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
-      "requirements": [
-        "1 PU"
-      ],
       "fields": {
         "Typ": "[[wzmocnienie|keyword:wzmocnienie]]",
         "Koszt": "2 Energii",
@@ -2931,7 +2835,6 @@
       "activation": "aktywna",
       "puCost": 1,
       "requirements": [
-        "1 PU",
         "zdolność „Przypływ”, poziom: 14"
       ],
       "minLevel": 14,
@@ -2967,9 +2870,6 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
-      "requirements": [
-        "2 PU"
-      ],
       "fields": {
         "Typ": "[[przywołanie|keyword:przywolanie]], [[pocisk|keyword:pocisk]], [[natychmiastowe|keyword:natychmiastowe]], spowolnienie (1,2)",
         "Obrażenia (pierwotne, pocisk)": "2d6+1/15 INT",
@@ -3006,7 +2906,6 @@
       "activation": "aktywna",
       "puCost": 2,
       "requirements": [
-        "2 PU",
         "zdolność „Bańka”"
       ],
       "fields": {

@@ -22,14 +22,17 @@ import { parseV1Character } from "../character/persistence";
 import dalinarV2 from "../save/__fixtures__/v2-saves/dalinar.json";
 import saliV2 from "../save/__fixtures__/v2-saves/sali.json";
 import zhaaraV2 from "../save/__fixtures__/v2-saves/zhaara.json";
+import { migrateV2ToV3 } from "../save/migrations/v2ToV3";
 import { characterFromSave } from "../save/saveV2";
 import type { SaveV2 } from "../save/saveV2";
 import { derive } from "./derive";
 import { collectHandbookGrants } from "./handbookGrants";
+import { mapV1Id } from "./idMap/idMap";
 import { inputsFromCharacter } from "./inputs";
 
+// The fixtures are production v2 saves (v1 ability ids): through the v2→v3 step first.
 const fromSave = (save: unknown): Character =>
-  characterFromSave(save as SaveV2);
+  characterFromSave(migrateV2ToV3(save as SaveV2).save);
 const deriveSave = (save: unknown) =>
   derive(inputsFromCharacter(fromSave(save)).inputs);
 
@@ -81,9 +84,7 @@ const chanceOf = (save: unknown, schoolId: string, abilityKey: string) => {
   const ability = (
     school.abilities as Record<string, { id: string; description: string }>
   )[abilityKey]!;
-  const engine = Object.values(derived.abilities).find((entry) =>
-    entry.v1Ids.includes(ability.id),
-  );
+  const engine = derived.abilities[mapV1Id("abilities", ability.id) ?? ""];
   const bonuses = (engine?.chanceBonus.parts ?? []).map((part) => ({
     label: part.sourceId,
     amount: part.amount,
@@ -115,7 +116,7 @@ describe("schoolChance: book-wide ability chance bonus", () => {
   });
   it("Dalinar: Heroiczny Cios 41 WS + 30 MBB + 10 + 5 = 86", () => {
     const derived = deriveSave(dalinarV2);
-    expect(derived.schoolChance.orez?.total).toBe(5);
+    expect(derived.schoolChance["abilitySchool:orez"]?.total).toBe(5);
     const { bonus, result, values } = chanceOf(
       dalinarV2,
       "orez",
@@ -146,7 +147,7 @@ describe("schoolChance: book-wide ability chance bonus", () => {
   });
   it("leaves other books alone", () => {
     const derived = deriveSave(dalinarV2);
-    expect(derived.schoolChance.furia).toBeUndefined();
+    expect(derived.schoolChance["abilitySchool:furia"]).toBeUndefined();
   });
 });
 

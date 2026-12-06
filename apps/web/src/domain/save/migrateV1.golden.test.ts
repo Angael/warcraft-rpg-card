@@ -1,3 +1,4 @@
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 /**
  * Every real v1 save migrated to v2 (#35 "New save format and migrator"): the
  * 3 PR1 fixtures plus the full cloud export of 2026-12-04 (every character
@@ -8,7 +9,8 @@
  * skill ranks, bonuses and chances, resource maxima, current resources, PU
  * pools and spending, and the ability list. Every difference must be on the
  * commented allowlist below. The migrated saves and reports are committed
- * (__fixtures__/v2-saves) and must not change unnoticed. No v1 ability
+ * (__fixtures__/v3-saves) and must not change unnoticed. __fixtures__/v2-saves
+ * keeps the v2 form production saves have (frozen; read through v2→v3). No v1 ability
  * school or circle may be lost.
  */
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
@@ -19,10 +21,8 @@ import {
   parseV1Character,
 } from "@/domain/character/persistence";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
-import {
-  getAbilityCatalogEntryById,
-  resolveAbility,
-} from "@/lib/abilityCatalog";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import {
   calculateSkillChance,
   getCharacteristicTotal,
@@ -38,7 +38,7 @@ import {
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
-import { CHARACTERISTICS } from "@/types/enums";
+import { type AbilitySchoolId, CHARACTERISTICS } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import exportDalinar from "./__fixtures__/v1-exports/dalinar.json";
 import exportSaliCopy from "./__fixtures__/v1-exports/sali-copy.json";
@@ -46,7 +46,7 @@ import exportSali from "./__fixtures__/v1-exports/sali.json";
 import exportZhaaraCopy from "./__fixtures__/v1-exports/zhaara-copy.json";
 import exportZhaara from "./__fixtures__/v1-exports/zhaara.json";
 import { parseStoredCharacter, toPersistedCharacter } from "./persist";
-import { characterFromSave, toSaveV2 } from "./saveV2";
+import { characterFromSave, toSave } from "./saveV2";
 
 // `*-copy`: the same character saved again under a second account.
 const SAVES = {
@@ -65,30 +65,20 @@ const MIGRATED_AT = "2026-12-04T00:00:00.000Z";
  * Intended differences between the v1 reference and the migrated save,
  * "<path>": why. Paths are the flattened view keys below.
  */
-// Her own "Forma Kobry" and "Orzeźwienie" texts: catalog abilities show the
-// rule text now, and these edits (reviewed in ./knownV1AbilityEdits.json) are
-// what her rules show by themselves (Forma Kobry's own text, Symbioza's cost
-// and cooldown), so they are dropped, not moved to the note.
-const FORMA_KOBRY_TEXT = {
-  "abilities.school:dzikosc:forma_kota.name":
-    "the stored name equalled the engine's rename (Forma Kobry, her path) and is derived; the sheet shows the rename, this catalog view does not",
-  "abilities.school:dzikosc:forma_kota.description":
-    "her hand-written Forma Kobry text: dropped: her rules show it (checked below)",
-};
-const ORZEZWIENIE_TEXT = {
-  "abilities.school:odnowienie:orzezwienie.description":
-    "her Symbioza text (ORAZ SOBIE, no cost): dropped: her rules show it (checked below)",
-};
-
+// Ability texts are not compared: since save v3 both sides read the
+// handbook text by handbook id (the v1 reference has its ids mapped, see
+// v1View), so a v1 text edit no longer shows here. Sali's dropped "Forma
+// Kobry" / "Orzeźwienie" edits are checked by the "moves … into their
+// notes" test below and the committed report snapshot.
 const ALLOWLIST: Record<keyof typeof SAVES, Record<string, string>> = {
   dalinar: {},
   // Her hat: v1 `INT.temporary: 7` becomes an equipment modifier; the INT
   // total is unchanged.
-  sali: { ...FORMA_KOBRY_TEXT, ...ORZEZWIENIE_TEXT },
+  sali: {},
   zhaara: {},
   "export-dalinar": {},
-  "export-sali": { ...FORMA_KOBRY_TEXT, ...ORZEZWIENIE_TEXT },
-  "export-sali-copy": FORMA_KOBRY_TEXT,
+  "export-sali": {},
+  "export-sali-copy": {},
   "export-zhaara": {},
   "export-zhaara-copy": {},
 };
@@ -128,19 +118,35 @@ const common = (character: Character) => ({
         const resolved = resolveAbility(ability);
         return [
           ability.abilityId,
-          {
-            bought: Boolean(ability.bought),
-            name: resolved.name,
-            description: resolved.description,
-            puCost: resolved.puCost,
-          },
+          { bought: Boolean(ability.bought), puCost: resolved.puCost },
         ];
       }),
   ),
 });
 
+/**
+ * The v1 character with its ability ids switched to handbook ids (save v3),
+ * nothing else changed: so both views read the same catalog.
+ */
+const withHandbookAbilityIds = (character: Character): Character => ({
+  ...character,
+  abilities: {
+    ...character.abilities,
+    abilities: character.abilities.abilities.map((ability) =>
+      ability.abilityId
+        ? {
+            ...ability,
+            abilityId:
+              mapV1Id("abilities", ability.abilityId) ?? ability.abilityId,
+          }
+        : ability,
+    ),
+  },
+});
+
 /** The v1 reference: stored values, as the PR1 golden reads them. */
-const v1View = (character: Character): View => {
+const v1View = (v1: Character): View => {
+  const character = withHandbookAbilityIds(v1);
   const view: View = {};
   flatten(
     {
@@ -253,17 +259,17 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
 
     it(`writes ${name}'s migrated save and report (committed snapshot)`, async () => {
       const character = migrate(save);
-      const saveV2 = toSaveV2(character);
+      const saveV2 = toSave(character);
       const { v1Backup, ...migration } = saveV2.migration ?? {};
       expect(v1Backup).toEqual(
         (save as { character?: unknown }).character ?? save,
       );
       await expect(
         `${JSON.stringify({ ...saveV2, migration }, null, 2)}\n`,
-      ).toMatchFileSnapshot(`./__fixtures__/v2-saves/${name}.json`);
+      ).toMatchFileSnapshot(`./__fixtures__/v3-saves/${name}.json`);
       await expect(
         `${JSON.stringify(saveV2.migration?.report, null, 2)}\n`,
-      ).toMatchFileSnapshot(`./__fixtures__/v2-saves/${name}.report.json`);
+      ).toMatchFileSnapshot(`./__fixtures__/v3-saves/${name}.report.json`);
     });
 
     it(`moves ${name}'s hand-edited ability texts into their notes verbatim, unless the rules show them`, () => {
@@ -279,7 +285,9 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       for (const ability of v1.abilities.abilities) {
         const catalog = getAbilityCatalogEntryById(ability.abilityId);
         if (!catalog) continue;
-        const entry = migrated.find((a) => a.abilityId === ability.abilityId);
+        // Save v3: the same ability under its handbook id.
+        const handbookId = mapV1Id("abilities", ability.abilityId ?? "");
+        const entry = migrated.find((a) => a.abilityId === handbookId);
         // Never an override on a catalog ability after migration.
         expect(entry).not.toHaveProperty("description");
         expect(entry).not.toHaveProperty("name");
@@ -302,18 +310,25 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       const lost = [
         // v1 also listed the class's own schools (always open) once circle
         // III was unlocked; only foreign books need an unlock.
-        ...v1.abilities.unlockedClassAbilitySchools
+        // v1 records hold v1 book ids; the engine keys books by handbook id.
+        ...(v1.abilities.unlockedClassAbilitySchools as string[])
           .filter(
             (school) =>
-              !getClassSchoolIds(v1.classId).includes(school) &&
-              !(school in derived.unlockedSchools),
+              !getClassSchoolIds(v1.classId).includes(
+                school as AbilitySchoolId,
+              ) &&
+              !(
+                (mapV1Id("schools", school) ?? school) in
+                derived.unlockedSchools
+              ),
           )
           .map((school) => `school:${school}`),
         ...Object.entries(v1.abilities.unlockedClassAbilityCircles)
           .filter(
             ([school, circle]) =>
               (derived.schoolCircles[
-                school as keyof typeof derived.schoolCircles
+                (mapV1Id("schools", school) ??
+                  school) as keyof typeof derived.schoolCircles
               ]?.total ?? 0) < (circle ?? 0),
           )
           .map(([school, circle]) => `circle:${school}:${circle}`),
@@ -326,18 +341,19 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       if (!v1) throw new Error("save did not parse");
       const ids = (character: Character) =>
         character.abilities.abilities.map((ability) => ability.abilityId);
-      const v1Ids = ids(v1);
+      // Save v3: v1 ids switched to handbook ids, order unchanged.
+      const v1Ids = ids(withHandbookAbilityIds(v1));
       const migrated = ids(migrate(save));
       // v1 entries first, in v1 order; abilities the v1 list lacked after.
       expect(migrated.slice(0, v1Ids.length)).toEqual(v1Ids);
       // And again after a save → hydrate round trip.
-      const reloaded = ids(characterFromSave(toSaveV2(migrate(save))));
+      const reloaded = ids(characterFromSave(toSave(migrate(save))));
       expect(reloaded).toEqual(migrated);
     });
 
     it(`round-trips ${name}: save → hydrate → save is identical`, () => {
-      const saveV2 = toSaveV2(migrate(save));
-      const again = toSaveV2(characterFromSave(structuredClone(saveV2)));
+      const saveV2 = toSave(migrate(save));
+      const again = toSave(characterFromSave(structuredClone(saveV2)));
       expect(again).toEqual(saveV2);
       // Through the stored envelope (JSON) as well.
       const reloaded = parseStoredCharacter(
@@ -345,11 +361,11 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
           JSON.stringify(toPersistedCharacter(characterFromSave(saveV2))),
         ),
       );
-      expect(reloaded && toSaveV2(reloaded)).toEqual(saveV2);
+      expect(reloaded && toSave(reloaded)).toEqual(saveV2);
     });
 
     it(`keeps no derived field in ${name}'s v2 save`, () => {
-      const saveV2 = toSaveV2(migrate(save)) as unknown as Record<
+      const saveV2 = toSave(migrate(save)) as unknown as Record<
         string,
         unknown
       >;

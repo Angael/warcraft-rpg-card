@@ -57,7 +57,7 @@ describe("cloud load write-back (#35)", () => {
     expect(saveMock).toHaveBeenCalledTimes(1);
     const [slug, envelope] = saveMock.mock.calls[0] ?? [];
     expect(slug).toBe("dalinar_kholin");
-    expect(envelope).toMatchObject({ meta: { schemaVersion: 2 } });
+    expect(envelope).toMatchObject({ meta: { schemaVersion: 3 } });
   });
 
   it("does not rewrite a v2 save opened from the cloud", () => {
@@ -84,7 +84,7 @@ it("autosaves a note on a path-modified ability through the character store", as
   saveMock.mockClear();
   try {
     expect(openFromCloud(sali).success).toBe(true);
-    const abilityId = "school:dzikosc:forma_kota";
+    const abilityId = "ability:dzikosc:forma_kota";
     const note = "Dostaje też odporność na poison";
     const { character, setAbilityNote } = useCharacterStore.getState();
     const index = character.abilities.abilities.findIndex(

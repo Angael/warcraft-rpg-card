@@ -1,0 +1,233 @@
+import type { Ability } from "@/types/schemas/abilities";
+/**
+ * Why: the sheet's ability catalog, read from the handbook's eager text index
+ * (`@wrpg/handbook/ability-text.json`, generated, verbatim text) by handbook
+ * id: name, card text, passive/active, purchase requirements, PU price, book
+ * and source line. Replaces the v1 TS catalog (lib/abilityCatalog) in sheet
+ * code.
+ * - Card text = the entry's prose (link markup stripped, like every card
+ *   text) plus its labelled stat fields as "Label: value" lines, which the
+ *   card splits into parameters (components/abilities/abilityText.ts).
+ * - PU price of a book ability: the handbook rule (`abilityPuPrice`: printed
+ *   price, else Krąg I 1 PU, Krąg II 2 PU).
+ * Use in: ability cards and lists, the buy book, PU spending, analytics.
+ * Keep out: engine rules (domain/engine), renames and transformed text (the
+ * engine's DerivedAbility), React.
+ */
+import {
+  type AbilityParentEntry,
+  type AbilitySchoolTextEntry,
+  type AbilityTextEntry,
+  type AbilityTextIndex,
+  abilityPuPrice,
+  stripLinks,
+} from "@wrpg/handbook";
+import INDEX_FILE from "@wrpg/handbook/ability-text.json";
+
+const INDEX = INDEX_FILE as unknown as AbilityTextIndex;
+
+export type { HandbookSchoolId } from "@/domain/engine/derive";
+import type { HandbookSchoolId } from "@/domain/engine/derive";
+
+export type SourceCategory =
+  | "race"
+  | "origin"
+  | "path"
+  | "school"
+  | "talent"
+  | "custom";
+
+export interface HandbookAbility {
+  id: string;
+  kind: AbilityTextEntry["kind"];
+  name: string;
+  /** Prose plus "Label: value" stat lines (see the header). */
+  description: string;
+  isPassive: boolean;
+  /** The printed activation ("pasywna", "aktywna", "pasywna/aktywna"…). */
+  activation?: string;
+  /** PU price when bought from a book (handbook rule, see abilityPuPrice); 0 for others or unprinted. */
+  puCost: number;
+  /** Purchase requirements, verbatim: for the buy book's "Przy wykupie" box. */
+  requirements: readonly string[];
+  circle?: number;
+  minLevel?: number;
+  /** The book it is in, if any. */
+  schoolId?: HandbookSchoolId;
+  source: { category: SourceCategory; label: string };
+}
+
+export interface HandbookSchool {
+  id: HandbookSchoolId;
+  name: string;
+  /** Handbook class id (`class:mag`) of a class book. */
+  classId?: string;
+  circleNotes: AbilitySchoolTextEntry["circleNotes"];
+}
+
+const isSchoolId = (id: string | undefined): id is HandbookSchoolId =>
+  Boolean(id?.startsWith("abilitySchool:"));
+
+const sourceOf = (
+  entry: AbilityTextEntry,
+): { category: SourceCategory; label: string } => {
+  const parentId = entry.parentId;
+  if (isSchoolId(parentId))
+    return {
+      category: "school",
+      label: INDEX.schools[parentId]?.name ?? parentId,
+    };
+  const parent: AbilityParentEntry | undefined = parentId
+    ? INDEX.parents[parentId]
+    : undefined;
+  if (!parent) return { category: "custom", label: "" };
+  switch (parent.kind) {
+    case "race":
+      return { category: "race", label: parent.name };
+    case "origin":
+      return { category: "origin", label: parent.name };
+    case "pathLevel":
+      return { category: "path", label: parent.name };
+    case "talentTier":
+      return { category: "talent", label: `Talenty: ${parent.name}` };
+    default:
+      return { category: "custom", label: parent.name };
+  }
+};
+
+/** Prose (links stripped) and the stat fields as lines. */
+export const handbookCardText = (
+  entry: Pick<AbilityTextEntry, "text" | "fields">,
+): string => {
+  const prose = stripLinks(entry.text).trim();
+  const stats = Object.entries(entry.fields ?? {}).map(
+    ([label, value]) =>
+      `${label.charAt(0).toUpperCase()}${label.slice(1)}: ${stripLinks(value)}`,
+  );
+  return [prose, stats.join("\n")].filter(Boolean).join("\n\n");
+};
+
+// An entry without a printed activation is passive unless it has stats
+// (race and origin traits have neither).
+const isPassiveEntry = (entry: AbilityTextEntry) =>
+  entry.activation
+    ? entry.activation.trim().toLowerCase() === "pasywna"
+    : !entry.fields;
+
+const CACHE = new Map<string, HandbookAbility | null>();
+
+/** The sheet view of a handbook ability, talent or path option; undefined for an unknown id. */
+export const handbookAbility = (
+  id: string | undefined,
+): HandbookAbility | undefined => {
+  if (!id) return undefined;
+  const cached = CACHE.get(id);
+  if (cached !== undefined) return cached ?? undefined;
+  const entry = INDEX.abilities[id];
+  if (!entry) {
+    CACHE.set(id, null);
+    return undefined;
+  }
+  const schoolId = isSchoolId(entry.parentId) ? entry.parentId : undefined;
+  const ability: HandbookAbility = {
+    id,
+    kind: entry.kind,
+    name: entry.name,
+    description: handbookCardText(entry),
+    isPassive: isPassiveEntry(entry),
+    ...(entry.activation ? { activation: entry.activation } : {}),
+    puCost: schoolId ? (abilityPuPrice(entry) ?? 0) : 0,
+    requirements: (entry.requirements ?? []).map(stripLinks),
+    ...(entry.circle !== undefined ? { circle: entry.circle } : {}),
+    ...(entry.minLevel !== undefined ? { minLevel: entry.minLevel } : {}),
+    ...(schoolId ? { schoolId } : {}),
+    source: sourceOf(entry),
+  };
+  CACHE.set(id, ability);
+  return ability;
+};
+
+export const isHandbookAbilityId = (id: string | undefined): boolean =>
+  Boolean(id && INDEX.abilities[id]);
+
+/** Every ability, talent and path option id in the index. */
+export const handbookAbilityIds = (): string[] => Object.keys(INDEX.abilities);
+
+export const handbookSchool = (
+  id: string | undefined,
+): HandbookSchool | undefined => {
+  if (!isSchoolId(id)) return undefined;
+  const entry = INDEX.schools[id];
+  return entry
+    ? {
+        id,
+        name: entry.name,
+        ...(entry.classId ? { classId: entry.classId } : {}),
+        circleNotes: entry.circleNotes,
+      }
+    : undefined;
+};
+
+let BY_SCHOOL: Map<HandbookSchoolId, HandbookAbility[]> | undefined;
+
+/** A book's abilities, by circle then handbook order (the index keeps it). */
+export const schoolAbilities = (
+  schoolId: HandbookSchoolId,
+): readonly HandbookAbility[] => {
+  if (!BY_SCHOOL) {
+    BY_SCHOOL = new Map();
+    for (const [id, entry] of Object.entries(INDEX.abilities)) {
+      if (!isSchoolId(entry.parentId)) continue;
+      const list = BY_SCHOOL.get(entry.parentId) ?? [];
+      list.push(handbookAbility(id) as HandbookAbility);
+      BY_SCHOOL.set(entry.parentId, list);
+    }
+    for (const list of BY_SCHOOL.values())
+      list.sort((a, b) => (a.circle ?? 0) - (b.circle ?? 0));
+  }
+  return BY_SCHOOL.get(schoolId) ?? [];
+};
+
+/** Class books (handbook class id → its book ids), in index order. */
+export const classSchoolIds = (handbookClassId: string): HandbookSchoolId[] =>
+  (
+    Object.entries(INDEX.schools) as [
+      HandbookSchoolId,
+      AbilitySchoolTextEntry,
+    ][]
+  )
+    .filter(([, school]) => school.classId === handbookClassId)
+    .map(([id]) => id);
+
+/** An owned ability as the sheet shows it (catalog text, or a custom ability's own). */
+export interface ResolvedAbility {
+  abilityId: string | undefined;
+  name: string;
+  description: string;
+  isPassive: boolean;
+  puCost: number;
+  helperNote: string;
+  source: string;
+  sourceCategory: SourceCategory;
+}
+
+/**
+ * A saved ability with its handbook text: a catalog ability (`abilityId`)
+ * shows the rule text, a custom one its own. Granted abilities cost nothing.
+ */
+export const resolveAbility = (ability: Ability): ResolvedAbility => {
+  const entry = handbookAbility(ability.abilityId);
+  const granted = (ability.grantedBySourceIds ?? []).some((id) => id.trim());
+  return {
+    abilityId: ability.abilityId,
+    name: entry?.name ?? ability.name ?? "",
+    description: entry?.description ?? ability.description ?? "",
+    isPassive: entry?.isPassive ?? ability.isPassive ?? false,
+    puCost: granted
+      ? 0
+      : Math.max(0, entry ? entry.puCost : (ability.puCost ?? 0)),
+    helperNote: ability.helperNote ?? "",
+    source: entry?.source.label ?? "",
+    sourceCategory: entry?.source.category ?? "custom",
+  };
+};

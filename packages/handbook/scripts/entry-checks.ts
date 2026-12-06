@@ -56,6 +56,41 @@ const isStrMap = (v: unknown) =>
  * Shape + reference problems of one entry. Each message starts with a stable rule slug
  * ("ref-parent", "shape-circle", ...) so the CLI and tests can identify failed rules.
  */
+const PU_ONLY = /^(\d+(?:[.,]\d+)?) PU$/;
+const NO_PU = /^brak kosztu PU$/i;
+
+/**
+ * `requirements` without extraction leftovers: PU prices (returned as `puCost`), a "Wymagania: "
+ * prefix, "!…!" ban markers, a leading ", ", duplicates. Wording otherwise verbatim.
+ */
+export function cleanRequirements(items: readonly string[]): {
+  requirements: string[];
+  puCost?: number;
+} {
+  let puCost: number | undefined;
+  const out: string[] = [];
+  for (const item of items) {
+    const text = item
+      .trim()
+      .replace(/^,\s*/, "")
+      .replace(/^Wymagania:\s*/i, "")
+      .replace(/^!\s*/, "")
+      .replace(/\s*!$/, "")
+      .trim();
+    const price = PU_ONLY.exec(text);
+    if (price) {
+      puCost ??= Number(price[1].replace(",", "."));
+      continue;
+    }
+    if (NO_PU.test(text)) {
+      puCost ??= 0;
+      continue;
+    }
+    if (text && !out.includes(text)) out.push(text);
+  }
+  return { requirements: out, ...(puCost !== undefined ? { puCost } : {}) };
+}
+
 export function entryIssues(e: HandbookEntry, byId: Index): string[] {
   const out: string[] = [];
   const a = e as unknown as Record<string, unknown>;
@@ -83,6 +118,16 @@ export function entryIssues(e: HandbookEntry, byId: Index): string[] {
     out.push(
       "shape-puCost: puCost must be a non-negative number (0.5 / 0.25 PU exist)",
     );
+  if (isStrArray(a.requirements)) {
+    const clean = cleanRequirements(a.requirements);
+    if (
+      JSON.stringify(clean.requirements) !== JSON.stringify(a.requirements) ||
+      (clean.puCost !== undefined && a.puCost === undefined)
+    )
+      out.push(
+        "requirements-hygiene: PU price, 'Wymagania:' prefix, '!' markers, leading ', ' or duplicates in requirements; run node packages/handbook/scripts/clean-requirements.ts",
+      );
+  }
   if (
     a.activation !== undefined &&
     !(isStr(a.activation) && ACTIVATION.test(a.activation))

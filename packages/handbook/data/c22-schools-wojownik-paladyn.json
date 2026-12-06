@@ -519,19 +519,13 @@
       "name": "Kulturystyka",
       "page": 252,
       "parentId": "abilitySchool:furia",
-      "text": "Wojownik jest niezrównanym siłaczem. Otrzymuje dodatkowe bonusy zależne od wartości swojej Siły (STR). **30 STR** Kiedy wykonujesz rzut na atletykę, możesz wybrać by rzucić 2 razy i skorzystać z lepszego rzutu. Efekt może wystąpić maksymalnie raz na godzinę. **35 STR** Możesz zużyć dodatkowo 2 punkty Kondycji, by twoja akcja „Szarża” zadała podwójne obrażenia przeszkodom, takim jak drzwi czy ściany. **40 STR** Zwiększa Maksymalne Obciążenie Wojownika o 4 j. **45 STR** Możesz używać 2 rzutów i wybierać korzystniejszy, przy każdym rzucie na sukces „Atletyki”, a nie tylko raz na godzinę.",
+      "text": "Wojownik jest niezrównanym siłaczem. Otrzymuje dodatkowe bonusy zależne od wartości swojej Siły (STR).\n\n- 30 STR: Kiedy wykonujesz rzut na atletykę, możesz wybrać by rzucić 2 razy i skorzystać z lepszego rzutu. Efekt może wystąpić maksymalnie raz na godzinę.\n- 35 STR: Możesz zużyć dodatkowo 2 punkty Kondycji, by twoja akcja „Szarża” zadała podwójne obrażenia przeszkodom, takim jak drzwi czy ściany.\n- 40 STR: Zwiększa Maksymalne Obciążenie Wojownika o 4 j.\n- 45 STR: Możesz używać 2 rzutów i wybierać korzystniejszy, przy każdym rzucie na sukces „Atletyki”, a nie tylko raz na godzinę.",
       "circle": 1,
       "activation": "pasywna",
       "puCost": 0,
       "requirements": [
         "umiejętność podstawowa Atletyka (3)"
-      ],
-      "fields": {
-        "30 STR": "Kiedy wykonujesz rzut na atletykę, możesz wybrać by rzucić 2 razy i skorzystać z lepszego rzutu.",
-        "35 STR": "Możesz zużyć dodatkowo 2 punkty Kondycji, by twoja akcja „Szarża” zadała podwójne obrażenia",
-        "40 STR": "Zwiększa Maksymalne Obciążenie Wojownika o 4 j.",
-        "45 STR": "Możesz używać 2 rzutów i wybierać korzystniejszy, przy każdym rzucie na sukces „Atletyki”, a nie"
-      }
+      ]
     },
     {
       "id": "ability:furia:podwojna_satysfakcja",

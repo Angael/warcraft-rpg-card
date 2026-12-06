@@ -36,7 +36,7 @@
       "name": "Księżycowy Ogień",
       "page": 318,
       "parentId": "abilitySchool:rownowaga",
-      "text": "Promień Energii, który zadaje obrażenia przeciwnikom natury. Promień porusza się od góry, nie od rzucającego, a pochodzi z nieboskłonu, przez co utrudnione jest używanie zdolności w zamkniętych przestrzeniach – szansa na sukces zmniejszona o 10, a obrażenia o 1. Jeśli „Księżycowy Ogień” używany jest natomiast w nocy pod otwartym niebem, obrażenia rosną o 1, a szansa na sukces o 10. Typ; [[pocisk|keyword:pocisk]]",
+      "text": "Promień Energii, który zadaje obrażenia przeciwnikom natury. Promień porusza się od góry, nie od rzucającego, a pochodzi z nieboskłonu, przez co utrudnione jest używanie zdolności w zamkniętych przestrzeniach – szansa na sukces zmniejszona o 10, a obrażenia o 1. Jeśli „Księżycowy Ogień” używany jest natomiast w nocy pod otwartym niebem, obrażenia rosną o 1, a szansa na sukces o 10.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
@@ -105,8 +105,8 @@
       "activation": "aktywna",
       "puCost": 0,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Zielone usta”!",
-        "Wymagania: SPT + INT >= 50"
+        "nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Zielone usta”",
+        "SPT + INT >= 50"
       ]
     },
     {
@@ -491,8 +491,8 @@
       "activation": "aktywna",
       "puCost": 0,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Astrologia” i „Zielone usta”!",
-        "Wymagania: wykupione przynajmniej 2 różne zwierzęce formy"
+        "nie można wykupić, jeśli wykupiono „Astrologia” i „Zielone usta”",
+        "wykupione przynajmniej 2 różne zwierzęce formy"
       ]
     },
     {
@@ -514,7 +514,7 @@
       "activation": "aktywna",
       "puCost": 0,
       "requirements": [
-        "Wymagania: umiejętność podstawowa „Jeździectwo (1)”, STA >= 30"
+        "umiejętność podstawowa „Jeździectwo (1)”, STA >= 30"
       ],
       "fields": {
         "Typ": "[[transformacja|keyword:transformacja]]",
@@ -872,8 +872,8 @@
       "activation": "aktywna",
       "puCost": 0,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Astrologia”!",
-        "Wymagania: 4 inne zdolności z księgi Odnowienia"
+        "nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Astrologia”",
+        "4 inne zdolności z księgi Odnowienia"
       ]
     },
     {
@@ -1108,7 +1108,7 @@
       "circle": 1,
       "activation": "aktywna",
       "requirements": [
-        "Wymagania: zdolność „Oplątujące korzenie”"
+        "zdolność „Oplątujące korzenie”"
       ],
       "fields": {
         "Typ": "[[natychmiastowe|keyword:natychmiastowe]], obszarowe (3), spętanie",

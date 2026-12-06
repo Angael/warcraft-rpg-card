@@ -6,7 +6,7 @@ import {
 } from "@/components/abilities/AbilityList";
 import { EmptyAbilitiesState } from "@/components/abilities/EmptyAbilitiesState";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
-import type { SourceCategory } from "@/lib/abilityCatalog";
+import type { SourceCategory } from "@/domain/abilities/handbookAbilities";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";

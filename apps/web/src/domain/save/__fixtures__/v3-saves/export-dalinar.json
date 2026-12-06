@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 3,
+  "name": "Dalinar Kholin",
+  "raceId": "ludzie",
+  "originId": "ludzie__upadle_krolestwa",
+  "classId": "wojownik",
+  "pathId": "wojownik_gladiator",
+  "characterImageUrl": "https://i.imgur.com/UNJJpXP.jpeg",
+  "background": "Nieumarli / Nekromanci zabili mi rodzinę, od tego czas zajmuję się jako awanturnik zabijaniem nieczystych sił jako najemnik.",
+  "faithOrPatron": "",
+  "affiliation": "",
+  "profession": "",
+  "madness": 0,
+  "phobias": "",
+  "manias": "",
+  "physicalAttributes": {
+    "age": 28,
+    "height": "180 cm",
+    "weight": "80 kg",
+    "size": "Średni",
+    "gender": "Mężczyzna",
+    "appearance": ""
+  },
+  "experience": {
+    "level": 10,
+    "currentXP": 190,
+    "sessionRawXP": 0
+  },
+  "isCreated": true,
+  "classCreationChoices": {
+    "chosenStat": "STA",
+    "chosenAbility": "",
+    "advancedSkillPackage": "",
+    "freePUBasic": 3
+  },
+  "raceCreationChoices": {},
+  "pathDecisionHistory": [
+    {
+      "decisionId": "wojownik_gladiator::1",
+      "pathId": "wojownik_gladiator",
+      "classId": "wojownik",
+      "level": 1,
+      "selectedOptions": [
+        {
+          "optionId": "zawodowiec",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    },
+    {
+      "decisionId": "wojownik_gladiator::4",
+      "pathId": "wojownik_gladiator",
+      "classId": "wojownik",
+      "level": 4,
+      "selectedOptions": [
+        {
+          "optionId": "spec-topory",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    },
+    {
+      "decisionId": "wojownik_gladiator::7",
+      "pathId": "wojownik_gladiator",
+      "classId": "wojownik",
+      "level": 7,
+      "selectedOptions": [
+        {
+          "optionId": "spec-tarcze",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "talentDecisionHistory": [
+    {
+      "decisionId": "wojownik::talent::5",
+      "classId": "wojownik",
+      "tier": 5,
+      "selectedOption": {
+        "optionId": "krzykacz"
+      },
+      "notes": []
+    },
+    {
+      "decisionId": "wojownik::talent::10",
+      "classId": "wojownik",
+      "tier": 10,
+      "selectedOption": {
+        "optionId": "specjalizacja_orez"
+      },
+      "notes": []
+    }
+  ],
+  "pendingPathDecisions": [],
+  "pendingTalentDecisions": [],
+  "characteristics": {
+    "WS": {
+      "base": 24,
+      "development": 15
+    },
+    "BS": {
+      "base": 16,
+      "development": 0
+    },
+    "STR": {
+      "base": 22,
+      "development": 5
+    },
+    "AGY": {
+      "base": 22,
+      "development": 10
+    },
+    "STA": {
+      "base": 20,
+      "development": 5
+    },
+    "INT": {
+      "base": 14,
+      "development": 0
+    },
+    "SPT": {
+      "base": 18,
+      "development": 0
+    },
+    "PER": {
+      "base": 20,
+      "development": 0
+    },
+    "CHA": {
+      "base": 18,
+      "development": 5
+    }
+  },
+  "skills": {
+    "akrobatyka": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    },
+    "atletyka": {
+      "boughtLevels": [
+        3
+      ]
+    },
+    "mbb": {
+      "boughtLevels": [
+        3
+      ]
+    },
+    "pierwsza-pomoc": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    },
+    "plywanie": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    },
+    "przeszukiwanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "sztuka-przetrwania": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "targowanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "zastraszanie": {
+      "boughtLevels": [
+        2,
+        3
+      ]
+    }
+  },
+  "abilities": [
+    {
+      "abilityId": "ability:ludzie:determinacja",
+      "bought": false,
+      "helperNote": "5"
+    },
+    {
+      "abilityId": "ability:orez:prawdziwa_szarza",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:orez:zwycieski_zryw",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:orez:kontratak",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:orez:stan_bitewny",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:protekcja:podstawy_obrony",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:protekcja:plomienna_obrona",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:protekcja:grzmotniecie_tarcza",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:orez:wykorzystanie_slabosci",
+      "bought": true
+    }
+  ],
+  "abilityOrder": [
+    "ability:ludzie:determinacja",
+    "ability:ludzie:wzajemna_nienawisc",
+    "ability:ludzie_upadle_krolestwa:silni_duchem",
+    "ability:ludzie_upadle_krolestwa:zemsta",
+    "ability:furia:gniew",
+    "ability:orez:heroiczny_cios",
+    "ability:orez:triumf",
+    "ability:orez:prawdziwa_szarza",
+    "ability:orez:zwycieski_zryw",
+    "ability:orez:kontratak",
+    "ability:orez:stan_bitewny",
+    "ability:protekcja:podstawy_obrony",
+    "ability:protekcja:plomienna_obrona",
+    "ability:protekcja:grzmotniecie_tarcza",
+    "ability:orez:wykorzystanie_slabosci",
+    "pathOption:wojownik:gladiator:4:specjalizacja_topory",
+    "pathOption:wojownik:gladiator:7:specjalizacja_tarcze",
+    "talent:wojownik:5:krzykacz",
+    "ability:orez:okrzyk_bitewny",
+    "ability:furia:demoralizujacy_okrzyk",
+    "ability:protekcja:prowokujacy_okrzyk",
+    "ability:protekcja:okrzyk_obronny",
+    "talent:wojownik:10:specjalizacja_orez"
+  ],
+  "permanentBonuses": [],
+  "bumBonusFromEquipment": 0,
+  "alchemy": {
+    "knownRecipeIds": [
+      "recipe:0:mikstura_prawdziwego_spokoju",
+      "recipe:0:mikstura_wewnetrznej_spojnosci",
+      "recipe:0:mikstura_plonacej_bramy",
+      "recipe:0:mikstura_niewidzialnosci",
+      "recipe:0:mikstura_pustynnego_zaru",
+      "recipe:0:mikstura_zlodowacenia",
+      "recipe:0:mikstura_wewnetrznego_ciepla",
+      "recipe:0:chlodnik"
+    ],
+    "completedQuestIds": [],
+    "ingredientStockById": {},
+    "brewedPotionStockByRecipeId": {},
+    "herbalismPrepSpentTotal": 0,
+    "alchemyPreparationPoints": 0,
+    "unlockedPerkIds": []
+  },
+  "weapons": [
+    {
+      "weight": 1,
+      "damage": "d6+1/20 STR",
+      "notes": "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. \nZadaje on 2 punkty prawdziwych obrażeń na turę, przez 2 tury. [Nie kumuluje się].",
+      "type": "melee",
+      "name": "Topór",
+      "count": 1,
+      "hitModifier": 0
+    },
+    {
+      "weight": 0.4,
+      "count": 1,
+      "name": "Pawęż Poltriego",
+      "type": "other",
+      "hitModifier": 0,
+      "notes": "15% na Blok\n+3 STA,\nEfekt aktywny: Możesz aktywować tarczę, by zasłonić stojące za tobą istoty - Tarcza zaczyna liczyć się jak Rozkładana Barykada z Księgi Inżynierii. Akcja ta zajmuje 0,5 tury i liczy się jako akcja inne (można powtórzyć w turze z dowolnymi innymi akcjami).\nW czasie aktywacji można się poruszać, ale o połowę ruchu",
+      "damage": ""
+    },
+    {
+      "damage": "d6+1/20 STR",
+      "notes": "10% szansy na złamanie po strzale\nZasięg rzutu równy jest 5+1/20 STR jednostek. Można używać również jako broni do walki w zwarciu, lecz szansa na trafienie jest wtedy zmniejszona o 10.",
+      "hitModifier": 0,
+      "type": "thrown",
+      "name": "Topór do miotania",
+      "count": 5,
+      "weight": 0.2
+    }
+  ],
+  "equipment": {
+    "encumbrance": 0,
+    "armor": [
+      {
+        "slot": "Głowa",
+        "weight": 0,
+        "notes": "",
+        "name": "Płytowe",
+        "armorValue": 1
+      },
+      {
+        "weight": 0,
+        "name": "Płytowe",
+        "notes": "",
+        "armorValue": 1.5,
+        "slot": "Tułów"
+      },
+      {
+        "notes": "",
+        "name": "Płytowe",
+        "weight": 0,
+        "armorValue": 1,
+        "slot": "Ręce"
+      },
+      {
+        "name": "Płytowe",
+        "weight": 0,
+        "armorValue": 1,
+        "notes": "",
+        "slot": "Nogi"
+      },
+      {
+        "armorValue": 0,
+        "slot": "Głowa",
+        "notes": "",
+        "name": "",
+        "weight": 0
+      },
+      {
+        "name": "",
+        "armorValue": 0,
+        "notes": "",
+        "weight": 0,
+        "slot": "Tułów"
+      },
+      {
+        "slot": "Ręce",
+        "name": "",
+        "notes": "",
+        "armorValue": 0,
+        "weight": 0
+      },
+      {
+        "slot": "Nogi",
+        "armorValue": 0,
+        "weight": 0,
+        "notes": "",
+        "name": ""
+      }
+    ],
+    "inventoryNotes": "prowiant na 4 dni\npusta butelka taniego wina\nOdznaka od Sary z nocnej straży w darkshire - Dwa miecze skrzyżowane.\nMarchew 2kg 0.5j\nPochodnia 1 srebra Pochodnię można zapalić. Wymaga rzutu na umiejętność „Sztuka Przetrwania”. 0,5 j.\nFragment żebra szkieletu\n1 potiony leczenia (1d8+4)\n1 Mikstura pustynnego żaru (od olivera) (można zamieszać dla światła albo wypić by zadawać obrażenia od ognia, alby wyżucić by wybuchła)\n\nPochodnia Velinde, nie zgasła od dawna.",
+    "currency": {
+      "gold": 1,
+      "copper": 46,
+      "silver": 82
+    },
+    "items": []
+  },
+  "resources": {
+    "health": 25,
+    "energy": 3,
+    "stamina": 0,
+    "preparationPoints": 2,
+    "destinyPoints": 1,
+    "energyName": "Gniew",
+    "other": {
+      "name": "Triumf",
+      "max": 4,
+      "current": 0
+    }
+  },
+  "combat": {
+    "resistance": 0,
+    "reactions": 1,
+    "initiative": 0
+  },
+  "notes": [
+    {
+      "id": "04f18ef9-83af-43b0-aa1f-27f6f67b6648",
+      "title": "Notatka 21.11.2026",
+      "content": "Zaczynamy od skrzyżowania pod zmiemią.\nMapa jest przykryta kartkami - fog of war.\n\nNie ma tutaj Ralar Fanfala - worgena alfy alfy, tego dobrego alfy mocnego alfy pierwszego alfy. Tak powiedział duch velinde, który jak zobaczyliśmy, jest przyczepiony do szarfy i jakiejś broszki z księżycem.\n\nW jaskini jest podobno jeden słabszy worgen niż prawdziwy alfa.\n\nVelinde szukała wiedzy na temat worgenow u arcymaga Arugala, ale padła zanim osiagnela swoja misje.\nArcymag jest dalej na wschód, ona nie wie czy on dalej zyje.\n\nArcymag cos zebral worgeny w gilneas, krolestwo ludzi jest krolestwem worgenow, tam odzsykali zmysly.\n\nVeinde czuje wiele kilometrow dalej w tej krainie, Velinde to czuje, druida watachy, na polnocy (chyba nie logosz ani goldrin).\n\nDostałem pochodnię Velindę, czujesz od niej magie Nekromantyczną.\nDostalismy magiczną kuszę.\n\nZnaleźliśmy szkielet smordka, wstał jako kupa kości, wstał jako szkieletobold ale jakoś tak niezręcznie. Przez chwile udawalismy ze to nie jest smrodek, ale w koncu powiedzielismy ze to smrodek. Podszedł do Zgredka i go kopnął w łydkę\n\nKradne mu głowę.\n\nJak widzimy jakieś worgeny to rzucam w ich strone, bijemy się przy jeziorku, gdzie wewnętrznie chciałem popływać.\n\nPrezencja prawie alfy się zbliża, okazuje się że to walka ze starym Hamei.\n\nZwiązaliśmy starego, znaleźliśmy jakiś loot. Graliśmy w kościanego pokera, zgredek nie lubił.\nZechciałem grać z bogiem losu (mistrzem gry), i mistrz gry wyrzucił pokera, więc dalinar był na mocno przegranej sytuacji",
+      "createdAt": "2026-11-21T13:43:02.500Z"
+    },
+    {
+      "id": "c39fd4f4-6123-4980-a8fe-788a26b7ec74",
+      "title": "Notatka 6.11.2026",
+      "content": "Rano Sali rozmawia z night elfkami i jakąś Dalissa  i Ramirą.\nDużo pierdolimy o głupotach.\n\nPojechaliśmy, Zhara uważyła potiona na uśpienie, bo chcemy uśpić worgeny, idealnie worgena alfa, bo oddadzą mu jedzenie.\nSali bardzo nie chce używać zgredka jako przynęty, więc Hamea idzie polować na jelenia.\n\nWgl Sali stwierdziła że ustawi mnie z Ramirą Clearsong.\n\nSali i Zhara idą szukać składników.\n\nI wtedy marek poszedł do kibla.\n\nDalinar rzucał wiele słabych rizzóœ do Ramiry.\n- Czy masz jakiś przydomek? Bo ja jestem Dalinar WIelki. Kiedyś byłem mały, a teraz jestem wielki.\n- Rozmowa o wypiekach, chcesz mieć wypieki?\n- Cżęsto się myjesz? Bo ja nie.\n\nPlan jest chyba taki, że bierzemy jelonka i maczamy go w miksturze usypiającej. Znajdujey worgena alfa i dajemy mu am am.\n\nSali zmienia się w kruka, by zrobić zwiad na południe, widzi jakieś worgeny latające jakieś polujące, jakieś zjadające nieumarłych.\n\nSali wydaje się żę znalazła zgubę rolanda i wleciała do dziury, tam nie było niebieskookiego worgena. Potem poleciała za jakąś garstką na wschód.\n\nJest pare wejść do Zguby rolanda, i wybieramy iść do zachodniego.\n\nWalka z worgenami. Gdzie zostawiliśmy jelonka, więc go straciliśmy.\n\nSchodzimy do kopalni rolanda zachodnim zejściem, idziemy w linii, dochodzimy do skrzyżowania, Zhara zostawia tam ziemniaka ze strzałką.\nMożna by spytać, a co jak ktoś to ruszy.\nAle każdy wie że w nikt nie obraca ziemniaka w zgubie rolanda.\n\nSchodzimy głębiej.",
+      "createdAt": "2026-11-06T19:22:12.374Z"
+    },
+    {
+      "id": "0cb8e997-aa77-4840-a7f8-b003a0d5a240",
+      "title": "Notatka 18.10.2026",
+      "content": "Powiedzieliśmy kolesiowi w więzieniu że jego żona się dalej puszcza, zlecił nam zadanie zabicia jej, i puści list do Ironforge do swoich bogatych ludków.\n\nStraż nocna poszła po dygotka.\n\nPojechaliśmy do Ravenhill, Zhara i Hamea zakradły się do Oliwera i Svena.\n\nBackstory jest tutaj, Lars, kolega svena został przemieniony, sven poszedł go szukać, i sven też został zmieniony.\n\nZhara dostała Statuetke kształtnej kobiety od Svena, może Worgen alfa opamięta się chociaż trochę jak to zobaczy.\nJest jakieś info, że miejsce gdzie było jaśniej miało zostawioną wędkę Larsa, może ona też na niego zadziała?\n\nWydaje się że Lars jako Worgen ma chodzone i duży respekt, więc Sven dlatego podejrzewa że to alfa.\n\nNa połódniu jest zguba rolanda, i tam jest dużo worgenów.\nJest duża szansa, że tam znajdziemy Worgena alfa.\n\nDuch Velinde jest w zgubie Rolanda.\nZdecydowaliśmy się pójść do zguby reolanda, ale jako że tam mogą być worgeny i nie chcemy zostawić konia.\n\nNajpierw jednak jedziemy do Gaju, by dostać szofera i by nas zawiozły.\n\nPo drodze Sali zkidnappowała kobolda, bo biegły. Wydaje się że uciekały przed duchami, może ze zguby rolanda. \n\nKobold to Zgredek, miał ciężkie dzieciństwo. Dalinar pierdnął, pokazując że jest jak smrodek, stary lider koboldów. Zgredek był odrzucany przez inne koboldy, ale i tak lubi Smordka, bo Smrodek ma dużą świecunię.\n\nZgredek jest przez nas adopotowany, ale chyba nie lubi Sali. Z resztą sprzedał jej kilofa w żebra na start.\n\nDojeżdżamy do Gaju, Sali idzie spać, Dalinar uczy Hazardu Zgredka, Zhara i Hamea idą sobie razem odpocząć (?).\n\nZbliża się kolejny dzień.",
+      "createdAt": "2026-10-18T17:26:47.964Z"
+    },
+    {
+      "id": "ca37276d-8d70-43d7-9545-388faac3480a",
+      "title": "Notatka 8.10.2026",
+      "content": "W archiwach nic nie znaleźliśmy, poza tym że Bilbo Bagins nigdy nie żenił się.\nNauczyliśmy się trochę o historii tego lasu, podobno kiedyś to było Brightwoods.\nWtedy zły portal, podczas jednej z pierwszych wojen, i spaczyło to ten las.\nWysłaliśmy list do Johna Warcrafta, który dał nam zlecenie w Stormwind, że chcemy podbić naszą stawkę z 4 Gp do 9 Gp za Varuiala Coldstalkera. To, no i pytanie czy ich magowie umieją rozpoznać runy magiczne które skopiowaliśmy z Obelisku z Amantytem nekromantów.\n\nSali poszła po Gurhana, Gurhan ofc sexual harasment dla Nilsona.\nPoszliśmy po niego, bo Gurhan musi torturować Nekromante - może uda się z niego wyciągnąć co to są za runy które spisaliśmy z obelisku.\n\nZaczeło się od propozycji że Nekromanta śmierdzi, więc może najlepiej go umyjemy.\n\nNekromanta w więzieniu niewiele powiedział, tyle że te runy miały coś  wspólnego z magią tajemną. Dodatkowo coś mówił że jest 5 grup nekromantów.\n1. Południowi, którzy zbierali ciała\n2. Północni, coś z runami?\n3. ?\n4. ?\n5. ?\n\nGdzieś na północy jest Aber Crombi, który jest balsamistą. Jak się dowie o tym że zabiliśmy Elizę to może się mocno na nas wkurzyć. Być może przez jego akcje są ci wszyscy uchodźcy w Darkshire.\n\nPodnobno nekromantami dowodzi Morbent Fel który jakoś powrócił.\n \nZaczepił nas ziomek od onanizacji, który chciał być nekromantom, i była kłótnia!\nBo on stwierdził że nekromancja jest fajna. Ale wleciał speech 100 i okazuje się że nie da się fapać bez chuja.\n\nJakiś krasnal w pierdlu ma żone która jest puszczalska i jebana w dupe kurwa jego mać - i ona ma na imie Garita Raffire. Jak ja znajdziemy to może koleś poprzez gruhe dowie się czegoś dla nas od nekromanty.\n\nPlan jest taki by udać się do Oliwera, dowiedzieć się czy oliwer wyciągnął już coś ze svena - gdzie jest worgen alfa. Jeśli uda nam się pomóc worgenom, będzie nam prościej walczyć z nieumarłymi, potencjalnie mając sprzymierzeńców w druidach i może worgenach.\n\nDytogtek siedzi w karczmie w pokoju, stracha się ciągle.\nZhara zaproponowała randkę Hameii. Coś o pokazaniu ładnych miejsc.\nSali chce pomagać biednym.\n\nDalinar śledził Garitę Raffire, śledził ją, wszedł do jej domu gdzie ona była posuwana przez jakiegoś randoma.",
+      "createdAt": "2026-10-08T19:30:39.235Z"
+    },
+    {
+      "id": "b7020bc9-dcbf-4f68-bd65-a2f09a649560",
+      "title": "Notatka 29.08.2026",
+      "content": "Jedziemy, hamea prowadzi wóz a Nilson świeci naokoło wozu.\n\nWidzimy coś po lewej, niebieskie światło i prawdopodobnie znowu Amantyt. We 3 schodzimy i zakradamy się tam.\n\nByło tam 3 nekromantów, 3 szkieletów, 1 kupa mięsa naokoło Obelisku z Amantytem, ale poszli sobie mówiąć coś o cmentarzu i że coś im się udało.\nAmantyt postarzał chwilowo rękę, i wywaliliśmy go z obelsku. \nSkopiowaliśmy go, jakieś różne runy z niego na kartkę papieru. Wracamy się do wozu.\n\nNa dalszej drodze marek nie chciał nam rzucać wrogów by nie przedłużać kampanii, ale wyrzuciliśmy idealnie dwa razy pod rząd najgorsze cyfry i stwierdziliśmy że to znak że jednak pająki zasadziły się na nas. Tutaj walka na wozie i przedzieranie się przez pajęcze sieci. Walka była cięzka, dygotek prawie umarł, ale wyszliśmy z tego z 3 kołami wozu.\n\nW mieście okazało się że uchodźcy przyszli masowo z zaatakowanych terenów północnej farmy. Jakieś ok. 80 osób w rodzinach z kozami i krowami.\n\nSara nie miała dużo czasu, ani Gurhan. Ludzie dostali jakąś kolejkę w karczmie od Zhary, Gurhan nie kojarzył run z obelisku, ale powiedział że może coś w archiwum będzie.\n\nDalinar w pokoju w karczmie musiał podzielić go z uchodźcami.\n\nGurhan skopiował runy z kartki, by pokazać swoim kolegom. Zasugerował że przesłuchanie nekromanty moze być dobrym pomysłem.\n\nW gabinecie Sary rozmawiamy o Dygotku i jego sytuacji - Sara nam wierzy, że warto go ukarać. Schodzimy do Daltriego zdać raport o Dygotku, o kole w wozie, o dostępie do Archiwum (by poszukać o tych runach).\nJakoś może jutro pójdziemy przesłuchać tego nekromantę.",
+      "createdAt": "2026-08-29T16:36:55.327Z"
+    },
+    {
+      "id": "e8568c2c-e7ba-4018-bcbc-404eba2193aa",
+      "title": "Notatka 11.08.2026",
+      "content": "Wszyscy wstają rano, spotykamy się i przychodzimy do domu gdzie Zhara i Hamea spały w dwóch przysuniętych łóżkach.\nDalinar dał w zastaw za opończę 1 złota i kość kościotrupa (udawaliśmy że morbentfela).\n\nPoszliśmy w 5 do Olivera Harrisa (alchemika).\nOliwer badał przez noc kamień i przekonał Dygotka.\nDalinar dostał od Oliwera za darmo miksturę pustynnego żaru.\nZhara dostała proszki czasu z tamtego amantytu - wydłuża dwa razy efekty czasu.\nDalinar dostał od Mary zapłatę za uratowanie Ashley.\n\nUstalamy że pójdziemy po mapę do Oliwera nr 2 do jego dworku,  a potem do dygotka. Poszukamy razem ziółek, a potem wracamy i robimy inscenizacje zabójstwa dygotka \n\nRailey (paladynka) mówi że przyszła z Oliverem do duskwood około 1.5 roku temu, oryginalnie chronić Oliwera.\n\nDogadaliśmy plan z dygotkiem, wróciliśmy do miasta, Oliwer poszedł upić svena.\n\nDalinar wygrywa z Dygotkiem w kościanego pokera 5 srebra, 2:1.\n\nSven padł bardzo szybko od alkoholu i nie mogliśmy go obudzić. W końcu postawiliśmy wszystko na jedną kartę, namówiliśmy Dygotka by się rozkrwawił trochę i to zbudziło Svena. Po tym odegraliśmy scenę, gdzie Dalinar ledwo nietrafił, dygotek pozwolił fake głowie opuścić się i opadł. Sven zobaczył to, poczuł krew Dygotka i opadł i usnął.\n\nPo czym zebraliśmy go szybko na wóz, i teraz jesteśmy w drodze do darkshire",
+      "createdAt": "2026-08-11T17:16:31.068Z"
+    },
+    {
+      "id": "b3fdead8-d4c3-46c7-8071-8e2aa4a2c9da",
+      "title": "Notatka 31.07.2026",
+      "content": "Dygotek zgodził się pójść z nami do Darkshire.\n\nHamea wątpi że aresztowanie Dygotka wystarczy Svenowi, Sven chce go martwego.\nPoszliśmy do Olivera, i na prywatności wyjaśniliśmy do czego doszliśmy w sprawie Dygotka i Svena.\n\nChcemy zrobić scenke zabicia Dygotka.\n\nZbieramy:\n- czaskę\n- płatek marzeń (zmiane aparycji/usypiania)\n- wtajemiczamy dygotka\n\nPoszliśmy całym squadem z wozem w kierunku gaju druidów, na drodze spotkaliśmy wóz, jakąś krzyczącą kobietę na drodze do Westfall. Oni uciekali od jakichś nieumarłych, w kierunku których naturalnie poszliśmy razem. Końcówkę drogi poszliśmy we 3 graczy, zostawiając Hamee i Nilsona pilnująych wozu.\n\nNa miejscu załątwiliśmy masę szkieletów i ghuli, Zhara critowała każdy kobiecy szkielet a nawet kobiece Ghule.\nUratowaliśmy jakąś kobietę, która była pozostawiona przez tamtych uciekających.\nPo tym Zhara i Dalinar próbowali, ale nie dali rady, dogonić zjawę (która prawdopodobnie miała taki sam kamyk jakie już 2 ma Sali).\n\nHamea uważa za dziwne, że szkielety szły od nas w kierunku tej zjawyObudziliśmy się, a Dalinar zrobił masę przysiadów.\n\nW kręgu oczyściliśmy czapkę Sali. Od teraz jest to „Czapka Pogromcy Nekromantów”. Marek poszedł siku, a Amalea poprosiła o kanapki Nilsona :>.\n\nGdy Hamea wreszcie wróciła do Gaju, wyruszyliśmy na Krucze Wzgórze w poszukiwaniu Olivera, worgena-alchemika.\n\nPo drodze minęliśmy ducha płaczącej kobiety, który prosił, żebyśmy za nim nie szli. Sali wyczuła magię czasu, prawdopodobnie pochodzącą z wężowego pomnika, który kiedyś zatrzymał czas.\n\nDuch trzymał niebieski kamień emanujący nekromantyczną aurą i powtarzał: „Nie mogę, nie mogę, pomóżcie mi”, prawie nie reagując na nasze nawoływania. Sali i Zhara go dogoniły. Duch chciał, żeby zabrały kamień, ale sam nie potrafił go oddać. Zhara rzuciła 8 i zdołała go wyrwać.\n\nDuch zranił Zharę w odwecie, a potem ponownie, gdy próbowała uciec. Zhara zrobiła Speech 100, przekonując go, żeby sam się powstrzymał. Duch zniknął, a Zhara potwierdziła, że naprawdę odszedł.\n\nMarek znowu poszedł siku. Podobno pojawił się jakiś mały, zakrwawiony, niebieski kamyk — chyba nerkowy.\n\nZdobyty kamień był przepełniony aurą, silniejszą niż amantyt, który Zhara kiedyś umieściła w posągu, będąc w bańce czasu w podziemiach.\n\nDotarliśmy do obozu, gdzie worgeni squattowali w domkach. Jeden z nich nas przywitał, dostał kanapkę, obwąchał nas i skierował do Olivera.\n\nOliver powitał nas w progu, ubrany w biały kitel. Chciał przywitać się z Dalinarem i dostał przy okazji dwie kanapki, po czym zaprosił nas do środka.\n\nOpowiedzieliśmy mu o Velindzie, worgenach kontrolowanych przez kosę, trzech fazach oraz całej masie matematycznych i geometrycznych szczegółów.\n\nDo mikstury Oliver potrzebuje:\n\n* materiału pochodzącego od samca alfa worgenów, np. kępki włosów. Nie chodzi o Olivera — gdy Dalinar to zasugerował, ten się roześmiał. Jeśli worgen potrafi się przemienić albo nas nie atakuje, nie jest ani dziki, ani alfą. Alfa prawdopodobnie nas zaatakuje;\n* 1× Rogu Wrzośca;\n* 1× Korzenia Życiodajnego;\n* 1× Królewskiego Magokwiatu.\n\nPo wlaniu mikstury do gardła worgena sprawi ona, że… i wtedy Zhara przerwała Oliverowi, przez co ten się obraził.\n\nJeśli sami ją wypijemy, dzikie worgeny mogą zastanowić się trzy, cztery, a nawet pięć razy, zanim nas zaatakują.\n\nOliver prosił, żebyśmy nie zabijali alfy. Istnieje szansa, że po przemianie przemówi on do pozostałych dzikich worgenów.\n\nDowiedzieliśmy się też, że Sven Jorgen, mieszkający w sąsiedniej chatce, może wiedzieć, gdzie znaleźć alfę. Poszliśmy do niego. Sven mieszka w znacznie gorszej chacie, ma lalkę oraz igłę i coś dzierga.\n\nSven chce, żebyśmy zabili Dygotka ukrywającego się w kościelnej wieży. Dygotek miał w jakiś sposób sprowadzić śmierć na jego rodzinę. Sven wrócił kiedyś do domu, zastał tam martwych bliskich i zobaczył uciekającego Dygotka, którego ścigały podobno nadprzyrodzone siły. Rodzina Svena znalazła się na ich drodze.\n\nDygotek miał wtedy Kosę Elune. Najwyraźniej nie był jej godzien i prawdopodobnie dlatego coś go ścigało. Według Olivera Dygotek jest ważną osobą w obozie, ale nie zapisałem dokładnie dlaczego.\n\nPoszliśmy do kościoła, żeby wysłuchać jego wersji. Broniły go dwie siostry, które kazały nam zachować dystans.\n\nZapytałem je o worgena alfa, ale niewiele wiedziały. Podeszła do nas Vala, jedna z dwóch worgenek, po czym magicznie otworzyły nam drzwi prowadzące do Dygotka.\n\nDygotek należał kiedyś do Braci Niesfornych. Razem z nimi przybył do Zguby Rolanda, kopalni na południu, w której miały znajdować się kosztowności i cenne przedmioty. Znalazł tam kosę i ją podniósł. Niedługo później znikąd pojawiły się worgeny i zaczęły atakować wszystkich — poza nim.\n\nDygotek uciekł i ukrył się w sianie w jakimś domku. Przeczekał tam, słysząc złe rzeczy i wyczuwając złą aurę. Według pierwszej wersji zostawił kosę i uciekł do Ravenhill, gdzie czasami pomaga Oliverowi zbierać składniki alchemiczne.\n\nDalinar zaproponował, żebyśmy oszukali Svena, przekonując go, że Dygotek nie żyje. Sven zdradzi nam wtedy położenie alfy, a Dygotek będzie bezpieczny — choć będzie musiał uciec.\n\nW zamian za bezpieczne miejsce w Darkshire, z dala od Jorgena, Dygotek zgodził się przekazać informacje. Przyznał wtedy, że tak naprawdę uciekł z kosą, bo uznał, że trzeba ją zniszczyć. Wrócił do Zguby Rolanda, lecz po drodze się rozmyślił, powiedział „chrzanić to” i wyrzucił kosę. Nie wie, co później się z nią stało.\n\nSali zaproponowała mu więzienie jako bezpieczne miejsce, w którym dostanie jedzenie i wszystko, czego potrzebuje. Lol, Dygotkowi chyba to odpowiada.\n, a Ghule skupiły na tej jednej kobiecie na ziemi. Oliwer mysli to samo (ze to dwa rozkazy, albo dwie grupy osobne, albo instynkt)\n\nOddaliśmy Lady Ashley do Olivera, tam byłą też reszta uciekinierów. Sali doprowadziła Mery do płaczu, mówiąc że Ashley była mocno ranna.\n\nCzyli mamy już szkielet, teraz musimy znaleźć tą trawę czy coś.\n\nPojechaliśmy szukać alchemicznych składników, i udało się świetnie znaleźć masę tego.\n\nWracamy do Oliwera ze wszystkim, jest dysponowanie łóżkami - hamea i zhara lądują w jednym łóżku ?!?!\n\nSali zostawia Oliwerowi słabiej naladowany kamień, z myślą że on go pobada (pewnie zmieli ten kamień).",
+      "createdAt": "2026-07-31T18:35:09.311Z"
+    },
+    {
+      "id": "450fb751-25c2-422c-a91c-a66a7c18bb06",
+      "title": "Notatka 24.07.2026",
+      "content": "Obudziliśmy się, Dalinar zrobił masę przysiadów.\n\nOczyściliśmy w kręgu czapke sali, teraz to \"Czapka pogromcy nekromantów\".\nMarek poszedł sisiu.\n\nAmalea poprosiła o kanapki nilsona :> .\n\nKiedy Hamea wreszcie wraca do Gaju, wyruszamy w drogę, na Krócze Wzgórze, szukać Olivera - tego Worgena Alchemika.\n\nW drodze jakiś duch przechodzi nam przez drogę, jakiś duch kobiety która płacze i mówi, byśmy nie szli za nią. \nSali w ogóle czuje magię, pewnie z tamtego wężowego pomnika co kiedyś zatrzymał czas. (Poczuła magię czasu).\n\nDuch rzyma jakiś kamień niebieski, emanuje chyba nekromantyczną energią,/aurą, i mówi że \"nie mogę, nie mogę, pomóżcie mi\". Nie reaguje dużo na nasze nawoływania.\n\nSali i Zhara doganiają ją. Duch chce by jej zabrać ten kamień, ale nie oddaje go sama z siebie. Zhara rzuca 8 i dałą radę go wziąć.\n\nDuch zadał Zharze dmg w retaliacji, i jeszcze gdy Zhara chce uciec. \n\nZhara robi speech 100 i mówi by duch się sam powstrzymał, a duch znika.\nMarek znowu mówi że idzie siku, podobno jakiś mały zakrwawiony niebieski kamyk? (nerkowy przy siku).\n\nDuch odszedł, zniknął, Zhara wykrywa że duch rzeczywiście odszedł.\n\nKamień który dostały jest pełen aury, mocniejszy niż tamten amantyt co kiedyś wsadzała posągowi, kiedy byłą w bomblu czasu w podziemiach.\n\nDotarliśmy do obozu, worgeni squattują w domkach. Jeden Worgen przywitał nas, dostał kanapkę, obwąchał nas i skierował do oliwera.\n\nOliwer przywitał nas w progu w swoim białym kitlu. Chciał przywitać Dalinara i dostał w ten sposób 2 kanapki. Po czym zaprosił nas do środka.\n\nW środku opowiedzieliśmy o Velinde, o tym że były worgeny kontrolowane przez kosę, o 3 fazach, i całą masę matematycznych i geometrycznych szczegółów.\n\nOliver potrzebuje pewnych alchemicznych elementów:\n- jakiś materiał od samcy alfy worgenów, np kęmpka włosów (to nie Oliver, jak Dalinar o tum wspomniał zaśmiał się z tego). Jeśli worgen jest w stanie zmienić się, albo nie atakuje nas - to znaczy że to nie jest worgen dziki ani alfa. Alfa pewnie nas zaatakuje.\n- 1x Róg wrzośca\n- 1x Korzeń życiodajny\n- 1x Królewski Magokwiat\n\nPo wlaniu w gardło Worgena taka mikstura sprawi że ... ... ... I wtedy Zhara przerwała mu a facet się obraził. \n\nJak my się napijemy takiej mikstury, to dzikie worgeny mogą pomyśleć 3, 4 a może nawet 5 razy zanim się na nas rzucą.\n\nOliver chciałby byśmy nie zabijali Worgena alfa, bo jest szansa że on przemówi po odmianie innym dzikim Worgenom.\n\nDostaliśmy też przydatne info:\nSven Jorgen - W chatce obok, ma może pojęcie gdzie taki Worgen alfa może być.\nPoszliśmy do niego. Sven mieszka w dużo gorszej hatce. Sven ma lalkę i igłę, coś dzierga.\n\nSven chce żebyśmy zabili Dygotka, który chowa się w wieży kościelnej. Dygotek zesłał w jakiś sposób śmierć na rodzinę Svena. Sven raz wrócił do domu, i tam zobaczył martwą rodzinę i uciekającego Dygotka. Dygotka podobno coś goniło, nadprzyrodzone siły. Rodzina Svena byłą na drodze.\nDygotek miał wtedy Kosę Elune, wychodzi na to że nie był jej godzien i pewnie dlatego coś go goniło.\n\nDygotek, jak nam mówił Oliver, jest ważny w tym obozie, ale nie zapisałem tego za dobrze.\n\nPoszliśmy do kościoła, usłyszeć od Dygotka jego historię. Dwie siostry go bronią, każą by zachowywać od niego dystans.\n\nSpytalem siostry o worgena alfa, nie do konca wiedzą. Podeszła do nas Vala, jedna z dwóch worgenek. Magicznie otwierają nam drzwi do Dygodtka.\n\nDygotek: Kiedyś należał do braci niesfornych, razem z braćmi przybył do Zguby rolanda, kopalni na połódniu. Tam miały być kosztowności i cenne przedmioty. Była tam kosa, i Dygotek ją podniósł. Niewiele później worgeni pojawili się z nikąd i zaczęły atakować wszystkich. Worgeny chyba nie atakowały go.\n\nDygotek uciekał, w jakimś domku się schował w sianie, przeczekał tam trochę (słyszał złe rzeczy, zła aura itp), zostawił kosę i uciekł do ravenhill.\nW ravenhill Dygotek pomaga czasami Oliverowi w zbieraniu skłądników alchemicznych.\n\nDalinar zasugerował, by oszukać Svena w jakiś sposób, że Dygotek został zabity.\nWtedy Sven nam powie o worgenie alfa, Dygotek będzie bezpieczny. Wtedy Dygotek będzie musiał uciec.\n\nW zamian za bezpieczne miejsce w darkshire zdala od jorgena, dygotek powiedział że da info. Jednak uciekł z kosą, nie zostawił jej w sianie. Stwierdził że kosę trzeba zniszczyć. Wróćił do Zguby Rolanda i w drodze do zguby Rolanda się rozmyślił i wyrzucił ją - powiedział \"chrzanić to\". Nie wie co dalej stało się z tą kosą.\n\nSali powiedziała że w więzieniu jest bezpieczne miejsce i dostanie tam jedzenie i w ogóle. Lol, Dygotkowi to chyba pasuje.",
+      "createdAt": "2026-07-24T18:24:42.268Z"
+    },
+    {
+      "id": "7e4b4d3b-6370-4473-a518-bfdd0acbdd94",
+      "title": "Notatka 7.07.2026",
+      "content": "Mamy Nielsona i jego kanapeczki.\n\nBierzemy bohatera i wóz. Zhara robi mikstury na wozie i udał jej się rzut.\n\nTuż po wyjeździe z miasta mijaliśmy warzywniak Sali oraz katakumby z Elizą.\n\nW dalszej drodze usłyszeliśmy walkę nieumarłych: nekromanty i licza. Widzieliśmy jakieś błyski niebieskiego światła — pewnie była to magia lodu, którą wyczuł Dalinar. Nie walczyliśmy, poszliśmy dalej.\n\nDojechaliśmy do grodu druidów. Uczyliśmy Nielsona, jak zrizzować Amalee.\nTrwa liturgia, więc musimy czekać.\n\nIdziemy do worgenów i Hamei. Są bardzo zmęczone i śpiące — niczego nie pamiętają.\nGdy zagadaliśmy Hameę, powiedziała, że nic nie wie o walkach nieumarłych między sobą.\n\nPotrzebujemy sposobu:\n\n* żeby móc porozmawiać z worgenami,\n* żeby zakraść się do miejsca, w którym znajduje się duch Velinde.\n\nNaszym następnym tropem może być Oliver Harris — alchemik, który sam jest worgenem.\n\nHamea = daddy issues = lesbijka.\nKręci z Zharą coraz bardziej.",
+      "createdAt": "2026-07-07T18:41:03.254Z"
+    },
+    {
+      "id": "fd0be78e-7502-476b-bf9b-ad65bfa6feb5",
+      "title": "Notatka 3.07.2026",
+      "content": "Wszyscy się otrzęsują z kurzu,\nAmalea nam dziękuję, mamy pogawędki, Amalea jednak nie kręciła z tym złym druidem Valorem.\nValor byl kiedyś druidem w innym miejscu, miał tą kosę Elune.\nPochodnia jest oczyszczona.\n\nIdziemy na górę z Hameą\n\nValorn był ostatnio w ogrodzie z Belissą (Belistra?) Starbreeze. Ona stworzyła kult Watahy. Kosa Elune wyrywa się z kontroli, ona myślała że da radę ją okiełznać do zwalczania nieumarłych? Oni wspólnie strzegli tej kosy.\nOk factcheck jednak nie byli razem w romantycznym tego słowa znaczeniu.\n\nVelinde Starsong jest 3cią osobą, też chciał użyć kosy, to onsa sprowadziłą worgeny na ten las. Zgineła w zgubie Rolanda.\n\nChcemy uwolnić duszę Velindę, bo to była obiecana pomoc za pomoc z pochodnią.\\\n\nKosa elune powstałą z mocy najświetniejszego wilka jakiegoś ziomka ale nie zapisałęm imienia na czas.\nMiała dać moce kożystania z formy watachy, ale \"nie byliśmy jej godni.\".\n\nChcemy zagadać 2 worgenów których schwytaliśmy.\n\nElfki nie chciały się kąpać z Dalinarem, ale z Zharą i Sali ok huh.\n\nNaszym generalnym celem jest pójście z pochodnią do Darkshire, a potem do worgenów.\n\nZhara rizzowałą Hamee, prawie wyszła na creepa ale przerzuciła i zostawiła jej 0.5kg marchwii, rano dostała na łóżku jagodki, hihi cute.\n\nW drodze powrotnej bohater nie wie co u niego, nikt go nigdy nie pytał.\nAle podobno czuje się bohatersko.\n\nW mieście ludzie klaskali i wiwatowali, rzucali kwiatami (przynajmniej w mojej wyobraźni).\n\nZhara dostała kuszę 2h, każdy dostał też 60 srebra,\nkupiliśmy za dużo kasy ziółka dla Zhary. Była długa scena bo Bilbo nie chciał uznać 50% zniżki gwarantowanej przez Sarę.\n\nByliśmy w karczmie, graliśmy w 3 kufle i 1 tarcza (nikt nie wygrał strzłu w 10).\nGadaliśmy z Nilsonem i nakręcaliśmy go na Amaleę, tym wąsem nie jedną pizdę trząsa.\n\nDalinar na śniadanie wziął Kaszę z truskawkami, zmienioną na kaszę z jabłkami.",
+      "createdAt": "2026-07-03T18:24:50.721Z"
+    },
+    {
+      "id": "10df6980-7d1c-4890-a128-baee9bfb25e0",
+      "title": "Notatka 16.06.2026",
+      "content": "Glut na koniec wleciał w portal,\nportal zrobił się czerwony i przynieśliśmy w dzbanach wodę z studzienek. Dalinar dał radę 2x 7dzbanów.\n\nStaraliśmy się zamknąć to\n\nStwory wyszły i powiedziały \"Armio pochłoniemy ich za kosę\"\nPowiedzili do Amalei \"Czy to jest to co sławiłaś i straciłaś głupcze\"\n\"Siewcy się mylili, przetrwają pierwotni\"\n\"Miałem strzec kosy, ... wy byście to przepaścili\"\nAmalea do big bad guy skorpion: \"Odpuść już, to ty Valorn\"\n\"Gdzie przepadłeś Stilbao\"\nJest teoria że ten zły druid to jakiś jej stary mąż, który może pracował nad szafirowym snem, ale no, nie pykło czy coś.\n\nHamea zabiła go pojebanym krytem 21 dmg.\n\nSkorpion boss dropi kosę, chyba ważna.\nTo druidzi watachy, chyba worgeny odzyskały troche zmysłów.\nZwiązujemy worgeny, tamujemy krwawienie Gurhana.\nAmalea nie chce byśmy trzymali kose.",
+      "createdAt": "2026-06-16T18:14:34.867Z"
+    },
+    {
+      "id": "7cf37aa0-8eb2-4fa1-a333-ec9024bef6e9",
+      "title": "Notatka 14.06.2026",
+      "content": "Zaczynamy w kolistej świątyni.\n\ngurhan będzie się starał pomagać z odkoruptowaniem pochodni w trakcie rytułału.\n\nPodobno ostatnio jakiaś chmurka walczyłą z nimi, ale rudzielec ze swoimi sztyletami go odgonił.\n\nUstawiamy się w podziemiach, gotowi do rytułału.\n\nSali poszła się odlać.\n\nWygralismy z normalnymi mobkami, zrespił się glut, zawalił na całym terenie.",
+      "createdAt": "2026-06-14T12:24:22.817Z"
+    },
+    {
+      "id": "b925302b-0a15-4f83-8ead-742198c76f30",
+      "title": "Notatka 16.05.2026",
+      "content": "Ranek - Schowałem zbroje do skrzyni i miecz na łóżko.\n\nZeszliśmy na śniadanie, night elf, gnomka dalej tam są. \nZamówiłem ryż z groszkiem, ale zamiast groszku ziemniaki a zamiast ryżu.\n\nPowiedziałem że zwykle jem surowe ziemniaki.\nWymieniłem się na jedzenie z Sali.\n\nGurhan chce z nami pójść do gaju, może druidzi pomogą z pochodnią.\n\nPoszliśmy najpierw jeszcze do ojca dziewczynkui którą uratowaliśmy, sharron.\n\nSharron robi fajne origami.\nOjciec sharron chce nam płacić, ale Marek robi zbyt dobrą interpretację biedaka więc zrobiło mi się przykro tego chłopa. Zwłaszcza że choruje mu Stara. No i Zhara nie bardzo dała rade pomóc, ale pozybła się cennego potiona (medium size).\nSali jednak wzieła jedną monetę, chciwcica jedna.\n\nWyruszamy, Marek poszedł się odlać, Teraz Sali poszła się odlać.\n\nZhara poszła szukać ziółek poza miasto, potem do zielarza.\n\nDałem 10 sztuk srebra Bilbo bagerowi jako datek, a potem 12 sztuk za duskwoodzki sztos bo marek mnie przekonał.\n\nPoszliśmy po gurhana, z nim już do ratuszu po wóz. Dostaliśmy pass do wozu, idziemy do stajni. Zagadałem Gurhana, czy nauczy mnie rzucać ognika światła. I mieliśmy potem rozmowę \"katehezę\".\n\nNasz koń w wozie został nazwany Bohaterem przez Sali, albo sam sie tak nazwal.\n\nJadąć miałem dalszą kateheze, ale nie dałem się przekonać do wiary. Dalinar nie wierzy i to jest problem bo wg gurhana wiara to wymóg.\n\nDojechaliśmy bezpiecznie, widzielismy nie jednego strażnika nocnej straży.\nNaszym punktem widokowym jest wielkie drzewo (jest w gaju druidów).\nGaj druidów jest naokoło wzgórz/wzniesień.\n\nW gaju jest taki mały \"raj\" - jest bezpiecznie, dużo kwiatków. \nPrzed wejściem blokują nas i przeszukują wóz oraz plecaki.\n\nHamea nas wpuściła, mimo ze strażniczki nie chciały bo miałem dynamit i chciały to wziąć na przeczekanie. \n\nZnaleźliśmy Amalee, tą high kapłankę night elfów druidów, powitała nas.\nDowiedzieliśmy się że pochodnia była już raz spaczona.\n\nZaprowadziła nas do podziemi i tam był jakiś krąg magiczny który rozświetlał pomieszcznie. Amalea powiedziała że tu jest najbliższe/najlepsze połączenie z magią natury.\n\nPoprzedniczka Amalei wywołała klątwe wilka, chyba zmieniało to istoty w wilki.\nNiestety Velinde umarła z powodu worgenów jakieś 10-15 lat temu. Po tym czasie była inna strażniczka która strzegła portalu do szmaragdowego snu.\n\nRok temu jakiś rudzielec \"spy\" przyszedł z pochodnią, też była spaczona ale wystarczyło ją zanurzyć w księżycowej fontanncie/czymś-tam.\n\nZgodzilismy sie pomoc z uwolnieniem esencji czy czegos tej Velinde, a ona powiedziala ze tak czy siak pomoże nam w odczarowaniu pochodni. Niesteyy rytułał oczyszczenia pewnie wymaga naszej pomocy, coś złęgo możę wyjść. Ostatnio też wyszło, rudzielec pomógł (ze swoimi sztyletami)\n\nFaceci druidzi dzielnie pracują w szmaragdowym śnie, ale dla kobiet to wygląda jakby po prostu leżeli i spali cały czas.\n\nNa koniec jeszcze było jedzenie, była uczta. Nafaszerowaliśmy kapłankę kanapkami.",
+      "createdAt": "2026-05-16T12:58:31.029Z"
+    },
+    {
+      "id": "ff96eced-b5a1-4fd2-b130-83addeff8090",
+      "title": "Notatka 8.05.2026",
+      "content": "Zabieram tarczę starą spowrotem.\n\nMamy pochodnię, jej światło nie jest za mocne, jest magiczne.\nNasz plan to wrócić razem kupą do miasta, broniąc pochodni we 4.\n\nRozmawialiśmy o tym czemu piersi są duże, są 3 teorie generalnie  (dojrzałość płciowa, zasoby energetyczne i ukryta owulacja + zatrzymanie stałe chłopa) - wszystko wzieło się od tego że dranei są rzadkie na świecie.\n\nZhara mówi że dranei się często witają (jako deflect bo zapomniała że niedawno się widziała)\n\nRobiliśmy przy sharron (dziewczynce) origami, nikomu nie wyszło. ALe dziewczynka się uśmiechnęła jak dałem jej chujową kupkę. Potem dałem jej jednak dobre origami.\n\nRobimy short resta czekając aż koboldy wykopią tunel.\nSali identyfikuje pelerynę dla Zhary.\n\nWyszliśmy z kopalni blisko cmentarza. Ja zaznaczyłem na mapie gdzie to przejście jest.\n\nWróciliśmy do miasta, bez konia chyba, nilson poszedł po gurhana kapłana.\nGurhan przyszedł do nas pod bramę.\n\nZdajemy raport Sarze (kapitanowi).\n\nAber Crombi wykroił swoje serce by włożyć w Elize, w ten sposób przywrócił ją do żywych. Niewiadomo czy Eliza miała jakieś serce wcześniej.\n\n60 srebra nagrody na główkę\n\nZostawiłem pancerz płytowy Poultriego w swoim pokoju:\nloot z kościotrupa wielkiego\nGłowa 20 srebra 0,7 j.\nTułów 30 srebra 2,8 j.\nRęce 20 srebra 2,1 j.\nNogi 20 srebra 1,4 j.\nMiecz dwuręczny 2j\nStara normalna tarcza 0.4j\n\nMój pokój to 3ka.\nIch to 7mka.\n\nNa noc Sali i Zhara gadają z jakąś night elfką w tawernie (ma glaive), Elfka przychodzi z gaju druidów.\nKapłanka elfów zastanawiała się jak rozwiązać klątwę wilka.\n\"Druidzi kła chcą sprowadzić szmaragdowy sen na te ziemie\" powiedziała elfka. Jakiś klasizm.\nPani Amalea z druidziego gaju próbuje się pozbyć nekromantów.\n\nSali jeszcze długo gadała z pijaczyną, który dalej mówił że Druidzi faceci nic nie robią.",
+      "createdAt": "2026-05-08T18:05:48.999Z"
+    },
+    {
+      "id": "17e16f89-d257-4a0b-9dee-7fed6eafbd90",
+      "title": "Notatka 2.05.2026",
+      "content": "Z nami jest Nielson\n\nSali zidentyfikowałą mi tarcze, Szkielet był a good guy actually.\n\nOtwieramy drzwi z czaszką i klejnotami.\n\nZnaleźliszmy korytarze w 2 strony, ołtarz z drewnianym znakiem światłości, naokoło dużó mięsa zepsutego i z obrażeniami od kwasu.\nZhara znalazła pierścionek.\n\nPrzesliszmy przez tunel z szponów i tam byl most i koboldy.\n\nKoboldy bilismy ale sie poddaly i wykopią nam wyjście, dały nam świeczki na głowy. Koboldy nie lubią nieumarlych, nieumarli sie do nich dostali.\n\nDziewczynka w trumnie dostała poświęcony znak od nielsona, dał jej buffa i światełko.\n\nPrzechidzmy przez most koboldów.\n- Nelson stracil amulet w przepasci\n- Sali ma Kamień niebieski kamień - z magiczną ancient magią w środku, schowala sobie.\n- Ja zostawiam mały tunel tarczą starą\n- Zhara znalazla tunel krory skręca w prawo idk co dalej\n\nKorytarz Sali mial dynamit, szkatułkę z peleryną, 222 srebrnych monet w komnacie sali, 74 na głowkę.\n\nWalczymy po drugim moście z banshie, przebieglismy ten most szybko.\n\nWalka z elizą była długa i oberwałem dużo critów ale żyje.\nGeomantki chcą bronić \"świeczuni\" niebieskiej pochodni.\nZhara stara się przekonać koboldy by oddały pochodnię.\n\nPo Elizie zostało na chwile serce ale sie spaliło.\nPowiedziała umierając że wreszcie jest wolna.\n\nSali wzieła ten niebieski kryształ do ołtażyka żmiji w jaskini.\n\nZhara ma teraz pochodnie niebieską bo wymienila koboldom za jakąś niebieską świeczunie.\n\nTODO w apce:\n- może edycja notatek w trybie walki?\n- jakieś dodatkowe notatki w trybie walki, na czas walki?",
+      "createdAt": "2026-05-02T14:09:06.236Z"
+    },
+    {
+      "id": "d5e9edf4-63eb-4712-9771-ac7699214613",
+      "title": "Notatka 20.03.2026",
+      "content": "Święty apostoł praktykant Staruszek Nielson Nottlei.\n\n10:00\nna 6 godzin +5 wszystkie akcje.\n\nPoszliśmy drugi raz do nekromanty, Eliza jest w spokojnych ogrodach.\n\nJesteśmy w krypcie, zeszliśmy  na dół, zamkneliśmy drzwi na dół.Tam są jakieś nowe drzwi z czaszka i dziurami w oczodołach.\n\nZnaleźliśmy dziewczynkę, ona jest w trumnie.\nMamy 2 klejnoty do otworzenia drzwi.\nJa zlootowałem dużego zioma, dużo mam ciężaru przez to.",
+      "createdAt": "2026-03-20T19:43:16.924Z"
+    },
+    {
+      "id": "324476f6-1785-4022-a9fc-bc80261a7100",
+      "title": "Nowa notatka",
+      "content": "Złapaliśmy nekromantę Sterel pod farmą farmerki Sali.\nPrzesłuchaliśmy go w lochach.\n\nTODO: poka cechy na battle mode\nnotatki create om sidebar\npancerz zle sie liczy magdzie\nzasięgi i szanse w Powietrze\n\nPierwsza Pomoc & Medycyna [INT]\n Zabezpieczenie Rany (1 tura) – przy sukcesie rzutu na tą umiejętność, przywracasz celowi 1d4 brakujących\npunktów życia. Po sukcesie, nie możesz znowu użyć na tym samym celu dopiero następnego dnia.\n Leczenie Ran (10 minut) – przy sukcesie rzutu na tą umiejętność, przywracasz celowi 2d4+4 brakujących\npunktów życia, jak również +1d4 za każdy nadliczbowy stopień sukcesu. Przy niepowodzeniu w rzucie na tą\nzdolność, przywracasz sojusznikowi 1d4 punktów życia, wartość ta jednak jest zmniejszana o 1 za każdy\nstopień porażki (przy dostatecznej ilości stopniu porażki, postać używająca umiejętności może niechcący\nzranić jeszcze bardziej r",
+      "createdAt": "2026-02-28T18:35:22.134Z"
+    },
+    {
+      "id": "d5c7027c-da8a-4787-b6a3-5f8527ac0aca",
+      "title": "Notatka",
+      "content": "Quest: Varuial Coldstalker\n\nDonny Spark\nJedziemy do DarkShire (nocna straż)\n\nJest tu jeszcze Druid grove\nI krucze wzgórze (tam na samotnym wzgórzu zabili poprzedniego nokromante Morbenda)\n\nOgłoszenia\n- Zaginela sharron wschodna brama\n- Ochrona dla kawarany południe od darkshire\n- Awanturnicy do poszukiwania artefaktu ważnego artefaktu pochodni świętego płomienia, by bronić miasta.\n\n5 miedziaków za kg marchwii\n\nStraż chce najbardziej pomocy z artefaktem\n\nAwanturnicy z nekromantą Morbendem podobno się rozprawili.",
+      "createdAt": "2026-02-28T17:58:59.784Z"
+    }
+  ],
+  "scratchNotes": "-25 na wszystko na ileś godzin, spada o 10 za godzine\n\n",
+  "modifiers": [
+    {
+      "id": "v1:equipment:STA",
+      "target": {
+        "kind": "characteristic",
+        "stat": "STA"
+      },
+      "amount": 3,
+      "source": "equipment",
+      "label": "Ekwipunek",
+      "temporary": false,
+      "freeFromGm": false
+    }
+  ],
+  "customSkillRanks": {},
+  "migration": {
+    "from": 1,
+    "at": "2026-12-04T00:00:00.000Z",
+    "report": [
+      {
+        "kind": "equipment",
+        "id": "v1:equipment:STA",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "keptAsModifier"
+      },
+      {
+        "kind": "classResourceMaxReplaced",
+        "id": "classResource",
+        "oldValue": 3,
+        "newValue": "wyliczane z zasad",
+        "action": "derived"
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "pierwsza-pomoc",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "sztuka-przetrwania",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "przeszukiwanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "akrobatyka",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "targowanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "zastraszanie",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "plywanie",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "atletyka",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "mbb",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 1
+        }
+      }
+    ]
+  }
+}

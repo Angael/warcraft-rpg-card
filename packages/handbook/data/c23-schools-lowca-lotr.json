@@ -1560,7 +1560,10 @@
       "parentId": "abilitySchool:mistrzostwo_cieni",
       "text": "Jeśli korzystasz z broni dwuręcznej do walki wręcz, twoja szansa na trafienie krytyczne rośnie o 2%, a trafienia krytyczne twoich ataków podstawowych są o 15 trudniejsze do uniknięcia/sparowania przez wroga.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "nie można wykupić, jeśli wykupiono „Kafar”"
+      ]
     },
     {
       "id": "ability:mistrzostwo_cieni:kafar",
@@ -1570,7 +1573,10 @@
       "parentId": "abilitySchool:mistrzostwo_cieni",
       "text": "Jeśli używasz jednej broni dwuręcznej do walki wręcz, obrażenia twoich ataków podstawowych wzrastają o 1.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "nie można wykupić, jeśli wykupiono „Szpon Ciemności”"
+      ]
     },
     {
       "id": "ability:mistrzostwo_cieni:zlowieszczy_cios",
@@ -1691,7 +1697,10 @@
       "parentId": "abilitySchool:mistrzostwo_cieni",
       "text": "Co trzecia użyta przez Ciebie zdolność z kosztem Energii (w ciągu maksymalnie minuty), ma ten koszt obniżony o 3 punkty.",
       "circle": 2,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "nie można wykupić, jeśli wykupiono „Zabójcza Kombinacja”"
+      ]
     },
     {
       "id": "ability:mistrzostwo_cieni:zabojcza_kombinacja",
@@ -1701,7 +1710,10 @@
       "parentId": "abilitySchool:mistrzostwo_cieni",
       "text": "Na koniec każdej tury, w której udało Ci się użyć zdolności aktywnej oraz zadać obrażenia, otrzymujesz ładunek „Zabójczej Kombinacji”, maksymalnie do 4. Możesz użyć 2 ładunki, by zmniejszyć koszt następnej zdolności o 4 Energii. Dodatkowo, przy odblokowaniu Kręgu III, otrzymujesz dostęp do potężnych zdolności wykorzystujących ładunki „Zabójczej Kombinacji”.",
       "circle": 2,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "nie można wykupić, jeśli wykupiono „Kombinacja”"
+      ]
     },
     {
       "id": "ability:mistrzostwo_cieni:szybki_i_ciemny",
@@ -1867,9 +1879,6 @@
       "text": "Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
       "circle": 3,
       "activation": "aktywna",
-      "requirements": [
-        "Brak kosztu PU"
-      ],
       "puCost": 0,
       "fields": {
         "Typ": "wzmocnienie",
@@ -2023,7 +2032,10 @@
       "parentId": "abilitySchool:walka",
       "text": "Jeśli używasz jednej broni jednoręcznej do walki wręcz, po wyprowadzeniu z sukcesem 2 ataków podst., które trafiły w cel (wykonano rzuty na obrażenia), możesz wyprowadzić dodatkowo 1 darmowy atak podstawowy. Darmowy atak z tej zdolności, sam nie liczy się na poczet tej zdolności. Możesz używać Zręczności jako modyfikatora obrażeń ataków podstawowych broni jednoręcznej [1/20 AGY zamiast 1/20 STR]. Dodatkowo, jeśli używasz jednej broni do walki wręcz, a twoja druga dłoń pozostaje pusta, obrażenia bazowe broni rosną do 1d8 [zamiast 1d6], a modyfikator obrażeń rośnie do +1/15 AGY.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "nie można wykupić, jeśli wykupiono „Cios i Strzał”"
+      ]
     },
     {
       "id": "ability:walka:cios_i_strzal",
@@ -2033,7 +2045,10 @@
       "parentId": "abilitySchool:walka",
       "text": "Jeśli używasz jednej broni jednoręcznej do walki wręcz, trafienie nią wroga (wykonano rzut na obrażenia) zwiększa szansę sukces kolejnego strzału podstawowego (w tej lub w następnej turze) wykonanego bronią zasięgową jednoręczną o +10, a jego obrażenia o +1. Jeśli używasz jednej broni jednoręcznej do walki zasięgowej, trafienie nią wroga (wykonano rzut na obrażenia) zwiększa szansę na trafienie krytyczne twojego kolejnego ataku podstawowego (w tej lub w następnej turze) wykonanego bronią jednoręczną do walki wręcz o +10%.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "nie można wykupić, jeśli wykupiono „Szybki Atak”"
+      ]
     },
     {
       "id": "ability:walka:nieczyste_zagrywki",

@@ -1,3 +1,4 @@
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
 /**
  * Safety net for #35 (derive the character at runtime).
  *
@@ -51,11 +52,33 @@ const PREVIOUS_RANKS =
 //   (handbook p.183 "Majsterkowanie [AGY]", wiki skill:majsterkowanie). The old
 //   reference listed AGY and INT, so the INT chance (Dalinar 22, Sali 35,
 //   Zhaara 44.5) is gone; the AGY chance is unchanged.
+// Save v3 (abilities by handbook id): the sheet's PU code reads the handbook
+// catalog by handbook id, so PU values are computed on the character with its
+// ability ids mapped (withHandbookAbilityIds), and the per-ability PU rows
+// (`puSpending.details.abilities`: keys, names) are the handbook's now.
+// Totals are unchanged.
+const HANDBOOK_ABILITY_ROWS = "puSpending.details.abilities";
 const INTENDED_DIFFERENCES: Record<string, string[]> = {
-  dalinar: [RACE_CHOICES, ...V2_FIELDS, PREVIOUS_RANKS],
-  sali: [RACE_CHOICES, ...V2_FIELDS],
-  zhaara: [RACE_CHOICES, ...V2_FIELDS],
+  dalinar: [RACE_CHOICES, ...V2_FIELDS, PREVIOUS_RANKS, HANDBOOK_ABILITY_ROWS],
+  sali: [RACE_CHOICES, ...V2_FIELDS, HANDBOOK_ABILITY_ROWS],
+  zhaara: [RACE_CHOICES, ...V2_FIELDS, HANDBOOK_ABILITY_ROWS],
 };
+
+const withHandbookAbilityIds = (character: Character): Character => ({
+  ...character,
+  abilities: {
+    ...character.abilities,
+    abilities: character.abilities.abilities.map((ability) =>
+      ability.abilityId
+        ? {
+            ...ability,
+            abilityId:
+              mapV1Id("abilities", ability.abilityId) ?? ability.abilityId,
+          }
+        : ability,
+    ),
+  },
+});
 
 const SAVES = { dalinar, sali, zhaara } as const;
 
@@ -99,8 +122,10 @@ describe("v1 saves golden snapshot (#35)", () => {
       const derived = structuredClone({
         character,
         skills: deriveSkills(character),
-        puPools: calculatePuPools(character),
-        puSpending: calculateComputedPUSpending(character),
+        puPools: calculatePuPools(withHandbookAbilityIds(character)),
+        puSpending: calculateComputedPUSpending(
+          withHandbookAbilityIds(character),
+        ),
       });
       for (const path of INTENDED_DIFFERENCES[name] ?? []) {
         omitPath(derived, path.split("."));

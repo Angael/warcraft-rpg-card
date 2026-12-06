@@ -9,10 +9,10 @@ import type { Character } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import sali from "./__fixtures__/v1-exports/sali.json";
 import { parseStoredCharacter } from "./persist";
-import { characterFromSave, refreshDerivedFields, toSaveV2 } from "./saveV2";
+import { characterFromSave, refreshDerivedFields, toSave } from "./saveV2";
 
-const DRUIDYCZNY_SEN = "path:druid:druid_kla:druidyczny_sen";
-const FORMA_KOTA = "school:dzikosc:forma_kota";
+const DRUIDYCZNY_SEN = "pathOption:druid:druid_kla:9:druidyczny_sen";
+const FORMA_KOTA = "ability:dzikosc:forma_kota";
 
 const loadSali = (): Character => {
   const character = parseStoredCharacter(structuredClone(sali));
@@ -37,7 +37,7 @@ describe("ability notes (v2 save)", () => {
       DRUIDYCZNY_SEN,
       "MG: działa też na bossów",
     );
-    const save = toSaveV2(character);
+    const save = toSave(character);
     expect(save.abilities).toContainEqual({
       abilityId: DRUIDYCZNY_SEN,
       bought: false,
@@ -64,7 +64,7 @@ describe("ability notes (v2 save)", () => {
     const rolledBack = rollbackPathDecisionRecord(character, record);
     expect(indexOf(rolledBack, DRUIDYCZNY_SEN)).toBe(-1);
     expect(
-      toSaveV2(rolledBack).abilities.map((ability) => ability.abilityId),
+      toSave(rolledBack).abilities.map((ability) => ability.abilityId),
     ).not.toContain(DRUIDYCZNY_SEN);
     // A bought ability with a note stays.
     expect(indexOf(rolledBack, FORMA_KOTA)).toBeGreaterThanOrEqual(0);
@@ -80,7 +80,7 @@ describe("ability notes (v2 save)", () => {
       puCost: 7,
       isPassive: true,
     });
-    const saved = toSaveV2(edited).abilities.find(
+    const saved = toSave(edited).abilities.find(
       (ability) => ability.abilityId === FORMA_KOTA,
     );
     // Her v1 Forma Kobry text is shown by the rules now (dropped on

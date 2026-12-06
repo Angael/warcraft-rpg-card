@@ -124,7 +124,7 @@ describe("character creation helpers", () => {
     expect(character.pendingPathDecisions).toHaveLength(1);
     expect(
       character.abilities.abilities.some(
-        (a) => a.abilityId === "school:furia:furia_gniew",
+        (a) => a.abilityId === "ability:furia:gniew",
       ),
     ).toBe(true);
     expect(character.skills.atletyka.rank).toBe(2);
@@ -162,6 +162,7 @@ describe("character creation helpers", () => {
     const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
     const classId = CLASS_ID.paladyn;
     const pathId = CLASS_PATH_ID.paladyn_rycerz_srebrnej_dloni;
+    // The wizard still picks by v1 starter id (until PR C); the sheet lists the handbook id.
     const chosenAbilityId = "school:pomsta:cios_krzyzowca";
 
     const character = createCharacterFromWizardInput({
@@ -189,7 +190,7 @@ describe("character creation helpers", () => {
     expect(character.classCreationChoices.chosenAbility).toBe("Cios Krzyżowca");
     expect(
       character.abilities.abilities.some(
-        (ability) => ability.abilityId === chosenAbilityId,
+        (ability) => ability.abilityId === "ability:pomsta:cios_krzyzowca",
       ),
     ).toBe(true);
   });

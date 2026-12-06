@@ -63,21 +63,23 @@ describe("unlocks and ability modifications (#35)", () => {
   it("unlocks a book from a path pick, and only while it is picked", () => {
     const inputs = saliInputs();
     const derived = derive(inputs);
-    expect(derived.unlockedSchools.powietrze).toEqual([
+    expect(derived.unlockedSchools["abilitySchool:powietrze"]).toEqual([
       "druid_druid_druid_kla_1",
     ]);
-    expect(derived.schoolMaxCircle.powietrze).toBe(2);
+    expect(derived.schoolMaxCircle["abilitySchool:powietrze"]).toBe(2);
     inputs.pathDecisions = inputs.pathDecisions.filter(
       (decision) => decision.level !== 1,
     );
-    expect(derive(inputs).unlockedSchools.powietrze).toBeUndefined();
+    expect(
+      derive(inputs).unlockedSchools["abilitySchool:powietrze"],
+    ).toBeUndefined();
   });
 
   it("keeps a v1-owned ability nobody grants as a labelled legacy source", () => {
     const inputs = saliInputs();
     inputs.customAbilityIds = [
       ...(inputs.customAbilityIds ?? []),
-      "school:dzikosc:forma_niedzwiedzia",
+      "ability:dzikosc:forma_niedzwiedzia",
     ];
     const ability =
       derive(inputs).abilities["ability:dzikosc:forma_niedzwiedzia"];

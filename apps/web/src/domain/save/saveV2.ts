@@ -1,7 +1,8 @@
 /**
- * Why: the v2 save format (#35): the save holds only the player's inputs, and
- * everything the engine derives is filled back in on load.
- * - `toSaveV2(character)` strips every derived field (grant ledger,
+ * Why: the save format (#35; v3 since abilities use handbook ids, v2 had v1
+ * ids): the save holds only the player's inputs, and everything the engine
+ * derives is filled back in on load.
+ * - `toSave(character)` strips every derived field (grant ledger,
  *   characteristic bonuses, maxima, ranks, chance bonuses, granted abilities,
  *   unlocked books, combat totals) and keeps identity, decisions, purchases,
  *   equipment, gameplay state, notes, modifiers and explicit custom entries.
@@ -13,7 +14,7 @@
  * save → hydrate → save is idempotent (saveV2.test.ts).
  * Use in: persistence (localStorage, cloud, JSON export) and the store,
  * which re-hydrates after every change (`refreshDerivedFields`).
- * Keep out: the v1 migration (./migrateV1.ts) and storage access.
+ * Keep out: the migrations (./migrateV1.ts, ./migrations/) and storage access.
  */
 import {
   normalizeHealthCurrentValue,
@@ -21,6 +22,7 @@ import {
 } from "@/domain/character/characterValues";
 import {
   type DerivedCharacter,
+  type HandbookSchoolId,
   LEGACY_ABILITY_SOURCE,
   derive,
 } from "@/domain/engine/derive";
@@ -41,11 +43,7 @@ import type {
   PendingPathDecision,
   RaceCreationChoices,
 } from "@/types/classProgression";
-import {
-  CHARACTERISTICS,
-  type Characteristic,
-  isAbilitySchoolId,
-} from "@/types/enums";
+import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import { createEmptyGrantLedger } from "@/types/grants/unified";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
@@ -61,14 +59,17 @@ import type {
   TalentDecisionRecord,
 } from "@/types/talentProgression";
 
+/** v2 saves name abilities by v1 id; ./migrations/v2ToV3.ts maps them. */
 export const SAVE_V2_VERSION = 2 as const;
+/** The latest save version (written by persist): abilities by handbook id. */
+export const SAVE_VERSION = 3 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v2 save: player inputs only. */
-export interface SaveV2 {
-  schemaVersion: typeof SAVE_V2_VERSION;
+/** The save (v3): player inputs only; abilities by handbook id. */
+export interface SaveV3 {
+  schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
   raceId: string;
@@ -138,9 +139,14 @@ export interface SaveV2 {
   modifiers: EngineModifier[];
   /** Custom skill grants kept from a v1 save (`v1:legacy-grant`). */
   customSkillRanks: Record<string, number>;
-  /** Set once, when the save was migrated from v1. */
+  /** Set once, when the save was migrated from v1 (v2→v3 items appended). */
   migration?: SaveMigrationInfo;
 }
+
+/** A v2 save: the same shape with v1 ability ids. */
+export type SaveV2 = Omit<SaveV3, "schemaVersion"> & {
+  schemaVersion: typeof SAVE_V2_VERSION;
+};
 
 const isLegacyAbility = (ability: Ability) =>
   Boolean(ability.grantedBySourceIds?.includes(LEGACY_ABILITY_SOURCE));
@@ -206,7 +212,7 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
-export const toSaveV2 = (character: Character): SaveV2 => {
+export const toSave = (character: Character): SaveV3 => {
   const skills: SaveV2["skills"] = {};
   for (const key of Object.keys(character.skills).sort()) {
     const levels = sortedLevels(character.skills[key]?.boughtLevels ?? []);
@@ -218,8 +224,8 @@ export const toSaveV2 = (character: Character): SaveV2 => {
     if (rank > 0) customSkillRanks[key] = rank;
   }
   const { resources, combatStats } = character;
-  const save: SaveV2 = {
-    schemaVersion: SAVE_V2_VERSION,
+  const save: SaveV3 = {
+    schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
     originId: character.originId,
@@ -413,14 +419,12 @@ export const fillDerivedFields = (character: Character): Character => {
 
   // Ability list: saved entries (bought, custom, overridden, kept legacy)
   // plus every ability the engine grants, with the engine's sources.
-  const byV1Id = new Map<string, (typeof derived.abilities)[string]>();
-  for (const ability of Object.values(derived.abilities)) {
-    for (const v1Id of ability.v1Ids) byV1Id.set(v1Id, ability);
-  }
   const listed = new Set<object>();
   const abilities: Ability[] = character.abilities.abilities.flatMap(
     (entry) => {
-      const engine = entry.abilityId ? byV1Id.get(entry.abilityId) : undefined;
+      const engine = entry.abilityId
+        ? derived.abilities[entry.abilityId]
+        : undefined;
       if (engine) {
         listed.add(engine);
         return [{ ...entry, grantedBySourceIds: [...engine.grantedBy] }];
@@ -434,11 +438,10 @@ export const fillDerivedFields = (character: Character): Character => {
     },
   );
   for (const ability of Object.values(derived.abilities)) {
-    if (listed.has(ability) || ability.legacy || ability.v1Ids.length === 0)
-      continue;
+    if (listed.has(ability) || ability.legacy) continue;
     if (ability.grantedBy.length === 0) continue;
     abilities.push({
-      abilityId: ability.v1Ids[0],
+      abilityId: ability.handbookId,
       bought: false,
       grantedBySourceIds: [...ability.grantedBy],
     });
@@ -446,8 +449,9 @@ export const fillDerivedFields = (character: Character): Character => {
   const unlockedClassAbilityCircles: Character["abilities"]["unlockedClassAbilityCircles"] =
     {};
   for (const [schoolId, breakdown] of Object.entries(derived.schoolCircles)) {
-    if (isAbilitySchoolId(schoolId) && breakdown && breakdown.total > 0)
-      unlockedClassAbilityCircles[schoolId] = breakdown.total;
+    if (breakdown && breakdown.total > 0)
+      unlockedClassAbilityCircles[schoolId as HandbookSchoolId] =
+        breakdown.total;
   }
 
   return {
@@ -471,16 +475,16 @@ export const fillDerivedFields = (character: Character): Character => {
     abilities: {
       ...character.abilities,
       abilities,
-      unlockedClassAbilitySchools: Object.keys(derived.unlockedSchools).filter(
-        isAbilitySchoolId,
-      ),
+      unlockedClassAbilitySchools: Object.keys(
+        derived.unlockedSchools,
+      ) as HandbookSchoolId[],
       unlockedClassAbilityCircles,
     },
   };
 };
 
 /** Hydrates an in-memory character from a v2 save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV2): Character => {
+export const characterFromSave = (save: SaveV3): Character => {
   const defaults = createDefaultCharacter();
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
@@ -582,7 +586,7 @@ export const characterFromSave = (save: SaveV2): Character => {
  * undo bookkeeping only).
  */
 export const refreshDerivedFields = (character: Character): Character => ({
-  ...characterFromSave(toSaveV2(character)),
+  ...characterFromSave(toSave(character)),
   grantLedger: character.grantLedger,
 });
 
@@ -592,10 +596,17 @@ export const refreshIfV2 = (character: Character): Character =>
     ? refreshDerivedFields(character)
     : character;
 
-/** True for a record in the v2 save shape. */
-export const isSaveV2 = (value: unknown): value is SaveV2 =>
+const isSaveShape = (value: unknown, version: number) =>
   Boolean(value) &&
   typeof value === "object" &&
-  (value as { schemaVersion?: unknown }).schemaVersion === SAVE_V2_VERSION &&
+  (value as { schemaVersion?: unknown }).schemaVersion === version &&
   typeof (value as { resources?: { health?: unknown } }).resources?.health ===
     "number";
+
+/** True for a record in the v2 save shape (v1 ability ids). */
+export const isSaveV2 = (value: unknown): value is SaveV2 =>
+  isSaveShape(value, SAVE_V2_VERSION);
+
+/** True for a record in the latest (v3) save shape. */
+export const isSave = (value: unknown): value is SaveV3 =>
+  isSaveShape(value, SAVE_VERSION);

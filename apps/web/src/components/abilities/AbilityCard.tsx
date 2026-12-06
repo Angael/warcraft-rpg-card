@@ -32,7 +32,7 @@ import {
   FormulaText,
   useFormulaValues,
 } from "@/components/shared/FormulaText";
-import type { ResolvedAbility } from "@/lib/abilityCatalog";
+import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import {
   type ChanceBonus,
   type FormulaSegment,

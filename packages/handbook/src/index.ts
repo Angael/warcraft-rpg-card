@@ -5,6 +5,8 @@
  */
 export * from "./types.ts";
 export * from "./grants.ts";
+export type * from "./abilityText.ts";
 export { slugify } from "./slug.ts";
 export { LINK_MARKUP, linkTargets, stripLinks } from "./links.ts";
+export { CIRCLE_DEFAULT_PU, abilityPuPrice } from "./abilityPrice.ts";
 export { deriveMechanics, effectiveMechanics } from "./mechanics.ts";

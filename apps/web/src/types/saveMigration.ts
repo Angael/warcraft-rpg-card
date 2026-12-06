@@ -25,7 +25,9 @@ export type MigrationReportKind =
   /** A v1 choice that could not be read as an id (kept in the v1 backup). */
   | "unresolvedChoice"
   /** An older open tab wrote a v1 save over a v2 one; it was migrated again. */
-  | "staleTabWrite";
+  | "staleTabWrite"
+  /** A v1 ability id with no handbook entry (v2→v3): kept as a custom ability with its v1 text. */
+  | "unmappedAbility";
 
 /** What the migrator did with the value. */
 export type MigrationAction =
@@ -63,13 +65,14 @@ export interface MigrationReportItem {
 }
 
 export interface SaveMigrationInfo {
-  from: 1;
+  /** 1: migrated from v1; 2: a v2 save whose v2→v3 step had something to report. */
+  from: 1 | 2;
   /** ISO time of the migration. */
   at: string;
   report: MigrationReportItem[];
   /** Legacy timestamp from saves written when the sheet showed a migration notice. */
   dismissedAt?: string;
-  /** The original v1 save JSON, kept once so a GM ruling the report missed can be recovered. */
+  /** The original v1 save JSON, kept once so a GM ruling the report missed can be recovered (null from v2). */
   v1Backup: unknown;
   /** The v2 save an older tab's v1 write replaced, if that happened (recovery only). */
   replacedV2?: unknown;

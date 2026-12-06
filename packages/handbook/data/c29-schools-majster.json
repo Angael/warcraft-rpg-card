@@ -648,7 +648,7 @@
       "activation": "pasywna",
       "puCost": 2,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Specyfikacja broni: karabin maszynowy”!"
+        "nie można wykupić, jeśli wykupiono „Specyfikacja broni: karabin maszynowy”"
       ]
     },
     {
@@ -662,7 +662,7 @@
       "activation": "pasywna",
       "puCost": 2,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Specyfikacja broni: karabin snajperski”!"
+        "nie można wykupić, jeśli wykupiono „Specyfikacja broni: karabin snajperski”"
       ]
     },
     {
@@ -885,7 +885,7 @@
       "activation": "pasywna",
       "requirements": [
         "zdolność „Mechanizm: Stacja uzdrawiająca”",
-        "!nie można wykupić, jeśli wykupiono „Stacja intensywnej terapii”!"
+        "nie można wykupić, jeśli wykupiono „Stacja intensywnej terapii”"
       ]
     },
     {
@@ -899,7 +899,7 @@
       "activation": "pasywna",
       "requirements": [
         "zdolność „Mechanizm: Stacja uzdrawiająca”",
-        "!nie można wykupić, jeśli wykupiono „Stacja mobilnego leczenia”"
+        "nie można wykupić, jeśli wykupiono „Stacja mobilnego leczenia”"
       ]
     },
     {
@@ -985,7 +985,7 @@
       "activation": "pasywna",
       "puCost": 2,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Mechanizm: Stacja profilaktyki obrażeń”!",
+        "nie można wykupić, jeśli wykupiono „Mechanizm: Stacja profilaktyki obrażeń”",
         "zdolność „Mechanizm: Stacja uzdrawiająca”"
       ],
       "fields": {
@@ -1005,7 +1005,7 @@
       "activation": "pasywna",
       "puCost": 2,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Mechanizm: Stacja leczenia obszarowego”!",
+        "nie można wykupić, jeśli wykupiono „Mechanizm: Stacja leczenia obszarowego”",
         "zdolność „Mechanizm: Stacja uzdrawiająca”"
       ]
     },
@@ -1376,7 +1376,7 @@
       "circle": 3,
       "activation": "pasywna",
       "requirements": [
-        ", STR + STA >/= 50; umiejętność „Wytrzymałość (2)”"
+        "STR + STA >/= 50; umiejętność „Wytrzymałość (2)”"
       ],
       "puCost": 0
     },

@@ -95,37 +95,37 @@ describe("calculateComputedPUSpending", () => {
 
     character.abilities.abilities = [
       {
-        abilityId: "race:ludzie:determinacja",
+        abilityId: "ability:ludzie:determinacja",
         bought: false,
         grantedBySourceIds: ["race:ludzie"],
       },
       {
-        abilityId: "race:ludzie:wzajemna_nienawisc",
+        abilityId: "ability:ludzie:wzajemna_nienawisc",
         bought: false,
         grantedBySourceIds: ["race:ludzie"],
       },
       {
-        abilityId: "origin:ludzie:upadle_krolestwa:silni_duchem",
+        abilityId: "ability:ludzie_upadle_krolestwa:silni_duchem",
         bought: false,
         grantedBySourceIds: ["origin:ludzie__upadle_krolestwa"],
       },
       {
-        abilityId: "origin:ludzie:upadle_krolestwa:zemsta",
+        abilityId: "ability:ludzie_upadle_krolestwa:zemsta",
         bought: false,
         grantedBySourceIds: ["origin:ludzie__upadle_krolestwa"],
       },
       {
-        abilityId: "school:furia:furia_gniew",
+        abilityId: "ability:furia:gniew",
         bought: false,
         grantedBySourceIds: ["class:wojownik"],
       },
       {
-        abilityId: "school:orez:heroiczny_cios",
+        abilityId: "ability:orez:heroiczny_cios",
         bought: false,
         grantedBySourceIds: ["class:wojownik"],
       },
       {
-        abilityId: "school:orez:triumf",
+        abilityId: "ability:orez:triumf",
         bought: false,
         grantedBySourceIds: ["class:wojownik"],
       },
@@ -145,7 +145,7 @@ describe("calculateComputedPUSpending", () => {
 
   it("refunds PU for a bought ability once a choice grants it (engine, #35)", () => {
     const bought = {
-      abilityId: "school:odnowienie:orzezwienie",
+      abilityId: "ability:odnowienie:orzezwienie",
       puCost: 2,
       bought: true,
       grantedBySourceIds: [],
@@ -156,7 +156,8 @@ describe("calculateComputedPUSpending", () => {
     warrior.abilities.abilities = [
       { ...bought, grantedBySourceIds: ["talent:wojownik::talent::10"] },
     ];
-    expect(calculateComputedPUSpending(warrior).breakdown.abilities).toBe(2);
+    // A catalog ability costs its handbook price (Krąg I: 1 PU), not a stored puCost.
+    expect(calculateComputedPUSpending(warrior).breakdown.abilities).toBe(1);
 
     // The Druid class gives "Orzeźwienie".
     const druid = createDefaultCharacter();

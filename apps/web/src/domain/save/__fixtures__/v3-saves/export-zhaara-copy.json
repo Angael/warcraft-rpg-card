@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 3,
+  "name": "Zhaara",
+  "raceId": "draenei",
+  "originId": "draenei__draenei_z_exodaru",
+  "classId": "lotr",
+  "pathId": "lotr_truciciel",
+  "characterImageUrl": "https://i.redd.it/pwyvqz9fvus31.jpg",
+  "background": "",
+  "faithOrPatron": "",
+  "affiliation": "",
+  "profession": "",
+  "madness": 0,
+  "phobias": "",
+  "manias": "",
+  "physicalAttributes": {
+    "age": 25,
+    "height": "230 cm",
+    "weight": "80 kg",
+    "size": "Duży",
+    "gender": "Kobieta",
+    "appearance": ""
+  },
+  "experience": {
+    "level": 8,
+    "currentXP": 111.29999999999993,
+    "sessionRawXP": 0
+  },
+  "isCreated": true,
+  "classCreationChoices": {
+    "chosenStat": "",
+    "chosenAbility": "",
+    "advancedSkillPackage": "Mistrzostwo Broni Strzeleckiej (MBS) (1)",
+    "freePUBasic": 5
+  },
+  "raceCreationChoices": {},
+  "pathDecisionHistory": [
+    {
+      "decisionId": "lotr_truciciel::1",
+      "pathId": "lotr_truciciel",
+      "classId": "lotr",
+      "level": 1,
+      "selectedOptions": [
+        {
+          "optionId": "truciciel-podstawy",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    },
+    {
+      "decisionId": "lotr_truciciel::4",
+      "pathId": "lotr_truciciel",
+      "classId": "lotr",
+      "level": 4,
+      "selectedOptions": [
+        {
+          "optionId": "truciciel-zestaw-malego-alchemika",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "talentDecisionHistory": [
+    {
+      "decisionId": "lotr::talent::5",
+      "classId": "lotr",
+      "tier": 5,
+      "selectedOption": {
+        "optionId": "dziedzictwo_zlodzieja"
+      },
+      "notes": []
+    }
+  ],
+  "pendingPathDecisions": [],
+  "pendingTalentDecisions": [],
+  "characteristics": {
+    "WS": {
+      "base": 14,
+      "development": 5
+    },
+    "BS": {
+      "base": 24,
+      "development": 5
+    },
+    "STR": {
+      "base": 16,
+      "development": 5
+    },
+    "AGY": {
+      "base": 20,
+      "development": 5
+    },
+    "STA": {
+      "base": 22,
+      "development": 5
+    },
+    "INT": {
+      "base": 22,
+      "development": 5
+    },
+    "SPT": {
+      "base": 18,
+      "development": 0
+    },
+    "PER": {
+      "base": 18,
+      "development": 10
+    },
+    "CHA": {
+      "base": 20,
+      "development": 5
+    }
+  },
+  "skills": {
+    "akrobatyka": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "atletyka": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "blefowanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "jezdziectwo": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "kuglarstwo": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "majsterkowanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "mbs": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "otwieranie-zamkow": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "plywanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "przekonywanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "przeszukiwanie": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "sztuka-przetrwania": {
+      "boughtLevels": [
+        1,
+        2,
+        3
+      ]
+    },
+    "wiedza-o-swiecie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "zastraszanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "zbieranie-informacji": {
+      "boughtLevels": [
+        1
+      ]
+    }
+  },
+  "abilities": [
+    {
+      "abilityId": "ability:zabojstwo:profesjonalny_zlodziej",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:zabojstwo:szczescie_zabojcy",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:mistrzostwo_cieni:znikniecie",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:walka:nieczyste_zagrywki",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:ksiega_tajemnic_alchemicznych:specyficzne_wywary",
+      "bought": false,
+      "grantedBySourceIds": [
+        "v1:legacy-ability"
+      ]
+    },
+    {
+      "abilityId": "ability:ksiega_tajemnic_alchemicznych:doswiadczenie_polowe",
+      "bought": false,
+      "grantedBySourceIds": [
+        "v1:legacy-ability"
+      ]
+    }
+  ],
+  "abilityOrder": [
+    "ability:draenei:meczenski_zywot",
+    "ability:draenei_draenei_z_exodaru:dar_naaru",
+    "ability:zabojstwo:profesjonalny_zlodziej",
+    "ability:zabojstwo:szczescie_zabojcy",
+    "ability:mistrzostwo_cieni:znikniecie",
+    "ability:walka:nieczyste_zagrywki",
+    "ability:ksiega_tajemnic_alchemicznych:herbalizm",
+    "ability:zabojstwo:trucizny_na_bronie",
+    "ability:ksiega_tajemnic_alchemicznych:specyficzne_wywary",
+    "ability:ksiega_tajemnic_alchemicznych:doswiadczenie_polowe",
+    "pathOption:lotr:truciciel:1:trwale_trucizny",
+    "pathOption:lotr:truciciel:4:zestaw_malego_alchemika",
+    "pathOption:lotr:truciciel:4:2_wybrane_mikstury_pierwszego_poziomu",
+    "talent:lotr:5:dziedzictwo_zlodzieja"
+  ],
+  "permanentBonuses": [],
+  "bumBonusFromEquipment": 0,
+  "alchemy": {
+    "knownRecipeIds": [
+      "recipe:0:mikstura_prawdziwego_spokoju",
+      "recipe:0:mikstura_wewnetrznej_spojnosci",
+      "recipe:0:mikstura_plonacej_bramy",
+      "recipe:0:mikstura_niewidzialnosci",
+      "recipe:0:mikstura_pustynnego_zaru",
+      "recipe:0:mikstura_zlodowacenia",
+      "recipe:0:mikstura_wewnetrznego_ciepla",
+      "recipe:0:chlodnik",
+      "recipe:1:mikstura_lewitacji",
+      "recipe:1:mikstura_magicznego_oczyszczenia",
+      "recipe:1:prosta_trucizna",
+      "recipe:1:mniejsza_mikstura_leczaca",
+      "recipe:2:mikstura_leczenia",
+      "recipe:1:mniejsza_mikstura_energii",
+      "recipe:1:mikstura_eksplozji",
+      "recipe:2:mikstura_energii"
+    ],
+    "completedQuestIds": [],
+    "ingredientStockById": {
+      "ingredient:dziki_zelaznokwiat": 1,
+      "ingredient:korzen_zyciodajny": 3,
+      "ingredient:rog_wrzosca": 2
+    },
+    "brewedPotionStockByRecipeId": {
+      "recipe:1:prosta_trucizna": 1
+    },
+    "herbalismPrepSpentTotal": 3,
+    "alchemyPreparationPoints": 2,
+    "unlockedPerkIds": []
+  },
+  "weapons": [
+    {
+      "notes": "Trafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza\n\n20 srebra 1 j.",
+      "count": 1,
+      "name": "Kusza",
+      "hitModifier": 0,
+      "type": "ranged",
+      "weight": 1,
+      "damage": "d6+1"
+    },
+    {
+      "type": "melee",
+      "damage": "d6+1",
+      "weight": 0.5,
+      "name": "Sztylet",
+      "hitModifier": 0,
+      "notes": "Przelicznik obrażeń wynosi 1/20 PER (zamiast 1/20 STR). Zmniejsza szansę na sukces testów na „Przeszukiwanie” w celu znalezienia tej broni (jeśli jest ukryta) o 25.",
+      "count": 1
+    }
+  ],
+  "equipment": {
+    "inventoryNotes": "26 bełtów 6 bełtów w trucizien \n1x Wytrych\n1x Lina (20 metrów)\nprowiant na 3 dni\nOdznaka dwóch mieczy - glait adepci Sary Ladimore\nPokrzywa na herbatę \n1,8 kg marchwi 2j\n2kg ziemniaków 2j\n3/6 zatrutych\nTani sikacz\nMiecz\nSkórzane rękawice \nSkrzynka z srebrnymi monetami\nPierścionek \n5 lasek dynamitu 0,5 jednostki\nSzpadel\nŚwiecunia ",
+    "items": [
+      {
+        "description": "Auto-sync alchemii (ingredient:rog_wrzosca)",
+        "name": "Składnik: Róg Wrzośca",
+        "quantity": 2,
+        "weight": 0.05
+      },
+      {
+        "name": "Składnik: Dziki Żelaznokwiat",
+        "quantity": 1,
+        "description": "Auto-sync alchemii (ingredient:dziki_zelaznokwiat)",
+        "weight": 0.05
+      },
+      {
+        "quantity": 3,
+        "name": "Składnik: Korzeń Życiodajny",
+        "description": "Auto-sync alchemii (ingredient:korzen_zyciodajny)",
+        "weight": 0.05
+      },
+      {
+        "description": "Auto-sync alchemii (recipe:1:prosta_trucizna)",
+        "weight": 0.25,
+        "quantity": 1,
+        "name": "Mikstura: Prosta Trucizna"
+      }
+    ],
+    "encumbrance": 0,
+    "armor": [
+      {
+        "weight": 0,
+        "notes": "",
+        "name": "",
+        "armorValue": 0,
+        "slot": "Głowa"
+      },
+      {
+        "name": "",
+        "notes": "",
+        "armorValue": 0,
+        "slot": "Tułów",
+        "weight": 0
+      },
+      {
+        "name": "",
+        "notes": "",
+        "weight": 0,
+        "slot": "Ręce",
+        "armorValue": 0
+      },
+      {
+        "notes": "",
+        "slot": "Nogi",
+        "weight": 0,
+        "name": "",
+        "armorValue": 0
+      },
+      {
+        "notes": "",
+        "weight": 0,
+        "name": "",
+        "slot": "Głowa",
+        "armorValue": 0
+      },
+      {
+        "weight": 0,
+        "armorValue": 0,
+        "name": "",
+        "notes": "",
+        "slot": "Tułów"
+      },
+      {
+        "weight": 0,
+        "armorValue": 0,
+        "notes": "",
+        "slot": "Ręce",
+        "name": ""
+      },
+      {
+        "armorValue": 0,
+        "slot": "Nogi",
+        "weight": 0,
+        "name": "",
+        "notes": ""
+      }
+    ],
+    "currency": {
+      "gold": 0,
+      "copper": 86,
+      "silver": 84
+    }
+  },
+  "resources": {
+    "health": 30,
+    "energy": 11,
+    "stamina": 8,
+    "preparationPoints": 2,
+    "destinyPoints": 0,
+    "energyName": "Energia",
+    "other": {
+      "name": "",
+      "current": 0,
+      "max": 0
+    }
+  },
+  "combat": {
+    "resistance": 0,
+    "reactions": 1,
+    "initiative": 0
+  },
+  "notes": [
+    {
+      "id": "9a9507aa-2a92-4f1f-b374-de73b27df964",
+      "title": "Notatka 16.06.2026",
+      "content": "Valorous - spaczony druid\nGdzie przepadłeś Stilbao\n\ntest",
+      "createdAt": "2026-06-16T18:11:22.025Z"
+    },
+    {
+      "id": "3a2f8b18-73b7-45d7-a5dd-3a69a6e0623b",
+      "title": "Notatka 20.03.2026",
+      "content": "+5 na wszystkie akcje -5 godzin",
+      "createdAt": "2026-03-20T19:44:17.518Z"
+    }
+  ],
+  "scratchNotes": "",
+  "modifiers": [],
+  "customSkillRanks": {},
+  "migration": {
+    "from": 1,
+    "at": "2026-12-04T00:00:00.000Z",
+    "report": [
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "zbieranie-informacji",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "jezdziectwo",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "przekonywanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "atletyka",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "otwieranie-zamkow",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "wiedza-o-swiecie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "blefowanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "sztuka-przetrwania",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 3
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "majsterkowanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "plywanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "mbs",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "zastraszanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "kuglarstwo",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "akrobatyka",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "przeszukiwanie",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "legacyAbility",
+        "id": "school:prawa_mikstur:specyficzne_wywary",
+        "oldValue": "owned",
+        "newValue": "owned",
+        "action": "keptAsLegacyAbility"
+      },
+      {
+        "kind": "legacyAbility",
+        "id": "school:prawa_mikstur:doswiadczenie_polowe",
+        "oldValue": "owned",
+        "newValue": "owned",
+        "action": "keptAsLegacyAbility"
+      }
+    ]
+  }
+}

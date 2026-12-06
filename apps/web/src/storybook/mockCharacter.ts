@@ -1,9 +1,9 @@
+import { schoolAbilities } from "@/domain/abilities/handbookAbilities";
 /**
  * Why: a believable created character for stories (sheet tabs, tiles, cards) without the wizard.
  * Use in: Storybook only, via `seedMockCharacter()` before rendering store-connected components.
  */
 import { applyDerivedFields } from "@/domain/character/persistence";
-import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
 import { type Character, createDefaultCharacter } from "@/types/character";
 
@@ -25,8 +25,8 @@ export function createMockCharacter(): Character {
     const ch = c.characteristics[k as keyof typeof c.characteristics];
     if (ch) ch.base = v;
   }
-  const abilityIds = Object.keys(ABILITY_REGISTRY_BY_ID)
-    .filter((id) => id.includes("wojownik"))
+  const abilityIds = schoolAbilities("abilitySchool:orez")
+    .map((ability) => ability.id)
     .slice(0, 5);
   return applyDerivedFields({
     ...c,

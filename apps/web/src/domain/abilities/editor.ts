@@ -3,10 +3,10 @@
  * id only (no overrides, the rules and the engine give the text); a player's
  * or GM's change goes into the ability's note. Only a custom ability (no
  * `abilityId`) has an editable name, description, type and cost.
- * Use in: AbilityEditorModal, EmptyAbilitiesState, the ability card's note.
+ * Use in: AbilityEditorModal, the ability card's note.
  * Keep out: store access and UI.
  */
-import { resolveAbility } from "@/lib/abilityCatalog";
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import type { Ability } from "@/types/schemas";
 
 /** The editable fields of a custom ability. */

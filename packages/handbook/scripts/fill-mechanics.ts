@@ -1,7 +1,8 @@
 /**
  * Writes `mechanics` (cost, range, cast time, cooldown) into abilities, talents and path options of
  * packages/handbook/data/*.json, from their verbatim `fields`/`text`. Idempotent; rerun after editing
- * those. Also writes ../abilities.json (the engine's eager mechanics index, ./engine-abilities.ts).
+ * those. Also writes ../abilities.json (the engine's eager mechanics index, ./engine-abilities.ts)
+ * and ../ability-text.json (the sheet's eager ability text index, ./ability-text.ts).
  * Usage: node packages/handbook/scripts/fill-mechanics.ts [--dry]
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -9,6 +10,10 @@ import path from "node:path";
 import type { HandbookGrants } from "../src/grants.ts";
 import { deriveMechanics } from "../src/mechanics.ts";
 import type { HandbookChunk, HandbookEntry } from "../src/types.ts";
+import {
+  buildAbilityTextIndex,
+  serializeAbilityTextIndex,
+} from "./ability-text.ts";
 import { buildEngineAbilityIndex, serializeIndex } from "./engine-abilities.ts";
 
 const dir = path.join(import.meta.dirname, "..", "data");
@@ -40,4 +45,6 @@ const grantsFile = JSON.parse(
 ) as HandbookGrants;
 const indexOut = serializeIndex(buildEngineAbilityIndex(all, grantsFile));
 if (!dry) writeFileSync(path.join(dir, "..", "abilities.json"), indexOut);
+const textOut = serializeAbilityTextIndex(buildAbilityTextIndex(all));
+if (!dry) writeFileSync(path.join(dir, "..", "ability-text.json"), textOut);
 console.log(count);

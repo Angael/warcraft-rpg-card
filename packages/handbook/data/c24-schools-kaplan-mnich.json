@@ -1013,9 +1013,6 @@
       "text": "Obrażenia zdolności „Pokuta” rosną do 1d8+1/20 SPT.\n\n### Awanse (6)\n\nObrażenie zdolności „Pokuta” rosną do 1d10+1/20 SPT.",
       "activation": "pasywna",
       "circle": 3,
-      "requirements": [
-        "Brak kosztu PU"
-      ],
       "puCost": 0
     },
     {
@@ -3094,7 +3091,7 @@
       "circle": 3,
       "puCost": 2,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”",
+        "nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”",
         "„Statuetka Jadeitowego Smoka”"
       ],
       "fields": {
@@ -3517,7 +3514,7 @@
       "circle": 3,
       "puCost": 2,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”",
+        "nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”",
         "zdolność „Antałek”"
       ],
       "fields": {
