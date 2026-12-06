@@ -29,41 +29,30 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - Visual changes are done only after you have looked at them. Typecheck/lint/tests can't catch layout bugs. Run the app (`pnpm dev`) or the story (`pnpm storybook`), screenshot at desktop width (~1400px) and phone width (~400px), and check width use, alignment, overflow, dark mode. Say in your report what you looked at; if you couldn't render it, say so plainly instead of implying it's done.
 
 ## Canonical sources
-- Class paths: `src/data/paths/classPathData.ts`.
-- Runtime grant engine: `src/domain/engine/derive.ts`.
-- Legacy save ledger types: `src/domain/save/v1/types.ts`.
-- Class path decision logic: `src/lib/classPathDecisions.ts`.
-- Ability text/price/requirements: `src/domain/abilities/handbookAbilities.ts` (handbook ids; `lib/abilityCatalog.ts` is v1, migrator only).
+- Rules (races, origins, classes, paths, talents, abilities, grants): `packages/handbook` only. There is no v1 rule data in the app any more.
+- Runtime engine: `src/domain/engine/derive.ts` (inputs in `inputs.ts`); path levels/talent tiers: `src/domain/engine/progression.ts`.
+- Ability text/price/requirements: `src/domain/abilities/handbookAbilities.ts`; buy book access: `src/domain/abilities/abilityBook.ts`.
+- Creation options (races/origins/classes/paths): `src/domain/character/creationOptions.ts`; starter kits (app data, the handbook only has prose): `src/data/starterKits.ts`.
+- Save versions and pure migration steps: `src/domain/save/saveV2.ts`, `src/domain/save/migrations/*`.
+- v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/` and the frozen `src/domain/engine/idMap/idMap.generated.json`. Migrator-only; never import them from sheet code, never regenerate them.
 
 ## ID-first rules (strict)
-- Use enum IDs from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`, `AbilitySchoolId`).
+- Use ID types from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`, `AbilitySchoolId`); they are handbook entry ids (`race:…`, `class:…`, `abilitySchool:…`).
 - Persist/use IDs, not labels; no name-keyed fallbacks unless explicitly requested.
-- Never rename an existing persisted ID/key (`optionId`, `skillKey`, ability IDs, enum IDs). Changing labels is safe; changing persisted IDs corrupts save compatibility.
+- Never rename an existing persisted ID/key (handbook entry ids, `grantChoices` keys, `skillKey`). Changing labels is safe; changing persisted IDs corrupts save compatibility.
 - Avoid `Record<string, ...>` for race/origin/class/school maps; use typed records.
 - Catalog ability (`abilityId`) => persist only `abilityId`, ownership and the player's note (`helperNote`). Never override its name/text/cost: the engine applies path changes (renames, a transformation's own text, cost/cooldown ops shown in the card's stat rows); a GM's or player's change goes in the note.
 - Custom ability (no `abilityId`, e.g. GM-granted) => persists its own name/description/type/cost.
+- Player picks inside a grant (class characteristic, starter ability, skill package, Loa, path-level choices) persist in `grantChoices[choiceKey(entryId, choiceId)]` as the option id.
 
 ## Abilities, schools, paths
-- School file (`src/data/abilities/classes/schools/*`) exports one school object:
-  - `id` snake_case, `name`, `abilities`.
-- `ABILITY_SCHOOLS_BY_ID` keys must match school `id` exactly.
-- Path abilities live at `src/data/abilities/paths/<class>/<path>.ts`.
-- Path ability ID format: `path:<classSlug>:<pathSlug>:<abilitySlug>`.
-- Class talent ID format: `class:talent:<classSlug>:<abilitySlug>`.
-- In path decisions, reference ability objects (not inline ability defs, not string lookups), eg `PATH_X_ABILITIES.y` / `SCHOOL_X.abilities.y`.
-- Skill rank grants use `skillKey` IDs, not localized names.
-- Race/origin ability IDs currently generated at runtime in `src/lib/raceAbilityBook.ts` (`withEntryIds`), not hardcoded in book files.
-- Saves store handbook ability ids (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`); v1 ids exist only in the save migrators.
-- If you add ability files (schools/paths/race books/talents), register in aggregator index or tests fail.
-
-## Class ability book contract
-- `CLASS_ABILITY_BOOK`: simple `ClassId -> AbilitySchoolId[]`.
-- `getClassAbilityBook(classId, extraSchoolIds?)`: flatten default + extra unlocked schools.
+- Saves store handbook ids only: abilities (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`), `pathOptionIds`, `talentIds`, identities. v1 ids exist only in the save migrators.
+- Anything an entry gives the character is a grant in the handbook (`packages/handbook/grants.json`), not app code.
 
 ## Validation commands
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`.
-- If class-path defs changed: also run `pnpm test`.
+- If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
 
 ## Logic file headers
 - Add a short header comment at the top of every new or significantly edited logic file.
