@@ -101,37 +101,6 @@
   }
 }
 
-.signIn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 14px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 12px;
-  background: transparent;
-  color: var(--text-secondary);
-  font: inherit;
-  font-size: 0.85rem;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease;
-}
-
-.signIn:hover {
-  border-color: var(--accent-5);
-  background: var(--bg-hover);
-}
-
-.signIn > span {
-  flex: 1;
-}
-
-.signInArrow {
-  flex-shrink: 0;
-  color: var(--tone-accent);
-}
-
 /* Placeholder cards while auth + cloud list resolve; sized like a CharacterCard. */
 .skeleton {
   height: 178px;

@@ -1,6 +1,7 @@
 import { analytics } from "@/analytics";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
 import { downloadCharacterJson } from "@/components/characters/characterFile";
+import { GoogleIcon } from "@/components/shared/GoogleIcon";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -13,14 +14,14 @@ import {
   cloudMirrorFor,
   setCloudLoadInProgress,
 } from "@/store/persistence/characterSync";
-import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
 /**
  * Why: the active character control in the top bar: `CharacterSwitcher`, a flat bar item (avatar + name +
  * chevron) that opens a small dropdown on every screen size (sheet, export, switch to another cloud character,
  * Google account). These are rare actions, so phones get the same dropdown, not a drawer.
  * Home (`/`) is NOT in here: it is a link of its own in the bar.
- * A Google badge on the avatar marks a character that is saved in the signed-in user's cloud.
+ * A Google badge on the avatar shows the sign-in state: full colour when signed in, greyed and struck
+ * through when signed out.
  * Use in: AppTopBar only.
  * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
  */
@@ -29,7 +30,6 @@ import { Avatar, Loader, Menu } from "@mantine/core";
 import {
   ChevronDown,
   Download,
-  LogIn,
   LogOut,
   Plus,
   ScrollText,
@@ -38,29 +38,6 @@ import {
 import { type ReactNode, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import classes from "./AppTopBar.module.css";
-
-function GoogleIcon({ size = 14 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      <path
-        fill="#FFC107"
-        d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"
-      />
-      <path
-        fill="#FF3D00"
-        d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"
-      />
-      <path
-        fill="#4CAF50"
-        d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"
-      />
-      <path
-        fill="#1976D2"
-        d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"
-      />
-    </svg>
-  );
-}
 
 type MenuAction = {
   key: string;
@@ -83,7 +60,6 @@ function useCharacterMenu(onNavigate?: () => void) {
   );
   const exportJSON = useCharacterStore((state) => state.exportJSON);
   const importJSON = useCharacterStore((state) => state.importJSON);
-  const saveStatus = useUiStore((state) => state.saveStatus);
   const user = useAuthStore((state) => state.user);
   const signIn = useAuthStore((state) => state.signInWithGoogle);
   const signOut = useAuthStore((state) => state.signOut);
@@ -91,8 +67,6 @@ function useCharacterMenu(onNavigate?: () => void) {
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
 
   const currentSlug = nameToSlug(name || "unnamed");
-  const inCloud =
-    Boolean(user) && cloudChars.some((meta) => meta.slug === currentSlug);
   const otherChars = user
     ? cloudChars.filter((meta) => !isCreated || meta.slug !== currentSlug)
     : [];
@@ -172,8 +146,6 @@ function useCharacterMenu(onNavigate?: () => void) {
         : "Wybierz lub stwórz",
     initial: (displayName.trim().charAt(0) || "?").toUpperCase(),
     imageUrl,
-    saving: saveStatus === "saving",
-    inCloud,
     actions,
     otherChars,
     loadingSlug,
@@ -213,13 +185,15 @@ function CharacterAvatar({
       >
         {model.initial}
       </Avatar>
-      {model.saving ? (
-        <span className={classes.saveDot} aria-label="Zapisywanie…" />
-      ) : model.inCloud ? (
-        <span className={classes.cloudBadge} title="Zapisana w chmurze Google">
-          <GoogleIcon size={10} />
-        </span>
-      ) : null}
+      <span
+        className={`${classes.cloudBadge} ${model.user ? "" : classes.cloudBadgeOff}`}
+        role="img"
+        aria-label={
+          model.user ? "Zalogowano przez Google" : "Nie zalogowano przez Google"
+        }
+      >
+        <GoogleIcon size={10} />
+      </span>
     </span>
   );
 }
@@ -350,7 +324,7 @@ export function CharacterSwitcher() {
               </>
             ) : (
               <Menu.Item
-                leftSection={<LogIn size={15} />}
+                leftSection={<GoogleIcon size={15} />}
                 onClick={model.signIn}
               >
                 Zaloguj przez Google

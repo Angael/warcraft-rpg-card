@@ -32,16 +32,10 @@ import {
   Stack,
   Text,
 } from "@/ui";
-import {
-  Cloud,
-  LogIn,
-  Plus,
-  ShieldCheck,
-  Upload,
-  UserRound,
-} from "lucide-react";
+import { Plus, ShieldCheck, Upload, UserRound } from "lucide-react";
 import { type ChangeEvent, type ReactNode, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { AccountBanner } from "./AccountBanner";
 import { CharacterCard } from "./CharacterCard";
 import classes from "./CharacterRoster.module.css";
 import { peekCharacterName, readTextFile } from "./characterFile";
@@ -78,6 +72,7 @@ export function CharacterRoster() {
   const isAuthLoading = useAuthStore((state) => state.isAuthLoading);
   const cloudEnabled = useAuthStore((state) => state.cloudEnabled);
   const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
+  const signOut = useAuthStore((state) => state.signOut);
   const cloudChars = useCloudCharacterListStore((state) => state.characters);
   const lastFetchedUserId = useCloudCharacterListStore(
     (state) => state.lastFetchedUserId,
@@ -200,6 +195,22 @@ export function CharacterRoster() {
 
   return (
     <section className={classes.roster} aria-labelledby="roster-title">
+      {cloudEnabled && !isAuthLoading ? (
+        <div className={classes.reveal}>
+          {user ? (
+            <AccountBanner
+              status="signedIn"
+              name={user.name}
+              email={user.email}
+              picture={user.picture}
+              onSignOut={() => void signOut()}
+            />
+          ) : (
+            <AccountBanner status="signedOut" onSignIn={signInWithGoogle} />
+          )}
+        </div>
+      ) : null}
+
       <header className={classes.head}>
         <h2 id="roster-title" className={classes.title}>
           Twoje postacie
@@ -281,21 +292,6 @@ export function CharacterRoster() {
           Stwórz bohatera w kreatorze albo zaimportuj plik JSON.
         </EmptyState>
       )}
-
-      {cloudEnabled && !user && !isAuthLoading ? (
-        <button
-          type="button"
-          className={`${classes.signIn} ${classes.reveal}`}
-          onClick={signInWithGoogle}
-        >
-          <Cloud size={16} />
-          <span>
-            Zaloguj się przez Google, aby zapisywać postacie w chmurze i
-            przełączać się między nimi.
-          </span>
-          <LogIn size={14} className={classes.signInArrow} />
-        </button>
-      ) : null}
 
       {error ? (
         <Text color="danger" size="sm">
