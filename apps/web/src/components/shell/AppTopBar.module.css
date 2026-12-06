@@ -126,26 +126,20 @@
   box-shadow: 0 0 0 1px rgba(73, 61, 41, 0.18);
 }
 
-.saveDot {
-  position: absolute;
-  right: -2px;
-  bottom: -2px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 2px solid #fffdf7;
-  background: rgb(255, 170, 50);
-  animation: savePulse 900ms ease-in-out infinite;
+.cloudBadgeOff > svg {
+  filter: grayscale(1);
+  opacity: 0.45;
 }
 
-@keyframes savePulse {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
+/* Diagonal strike over the greyed "G": signed out. */
+.cloudBadgeOff::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--text-secondary);
+  transform: rotate(-45deg);
 }
 
 /* ---------- dropdown: same surface as the bar, drops just under its edge ---------- */

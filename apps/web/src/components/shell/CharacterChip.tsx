@@ -14,14 +14,14 @@ import {
   cloudMirrorFor,
   setCloudLoadInProgress,
 } from "@/store/persistence/characterSync";
-import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
 /**
  * Why: the active character control in the top bar: `CharacterSwitcher`, a flat bar item (avatar + name +
  * chevron) that opens a small dropdown on every screen size (sheet, export, switch to another cloud character,
  * Google account). These are rare actions, so phones get the same dropdown, not a drawer.
  * Home (`/`) is NOT in here: it is a link of its own in the bar.
- * A Google badge on the avatar marks a character that is saved in the signed-in user's cloud.
+ * A Google badge on the avatar shows the sign-in state: full colour when signed in, greyed and struck
+ * through when signed out.
  * Use in: AppTopBar only.
  * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
  */
@@ -61,7 +61,6 @@ function useCharacterMenu(onNavigate?: () => void) {
   );
   const exportJSON = useCharacterStore((state) => state.exportJSON);
   const importJSON = useCharacterStore((state) => state.importJSON);
-  const saveStatus = useUiStore((state) => state.saveStatus);
   const user = useAuthStore((state) => state.user);
   const signIn = useAuthStore((state) => state.signInWithGoogle);
   const signOut = useAuthStore((state) => state.signOut);
@@ -69,8 +68,6 @@ function useCharacterMenu(onNavigate?: () => void) {
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
 
   const currentSlug = nameToSlug(name || "unnamed");
-  const inCloud =
-    Boolean(user) && cloudChars.some((meta) => meta.slug === currentSlug);
   const otherChars = user
     ? cloudChars.filter((meta) => !isCreated || meta.slug !== currentSlug)
     : [];
@@ -150,8 +147,6 @@ function useCharacterMenu(onNavigate?: () => void) {
         : "Wybierz lub stwórz",
     initial: (displayName.trim().charAt(0) || "?").toUpperCase(),
     imageUrl,
-    saving: saveStatus === "saving",
-    inCloud,
     actions,
     otherChars,
     loadingSlug,
@@ -191,13 +186,15 @@ function CharacterAvatar({
       >
         {model.initial}
       </Avatar>
-      {model.saving ? (
-        <span className={classes.saveDot} aria-label="Zapisywanie…" />
-      ) : model.inCloud ? (
-        <span className={classes.cloudBadge} title="Zapisana w chmurze Google">
-          <GoogleIcon size={10} />
-        </span>
-      ) : null}
+      <span
+        className={`${classes.cloudBadge} ${model.user ? "" : classes.cloudBadgeOff}`}
+        role="img"
+        aria-label={
+          model.user ? "Zalogowano przez Google" : "Nie zalogowano przez Google"
+        }
+      >
+        <GoogleIcon size={10} />
+      </span>
     </span>
   );
 }
