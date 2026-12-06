@@ -6,7 +6,8 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
 - `packages/handbook` — handbook domain files (`content/`), types, validator (`node packages/handbook/scripts/validate.ts`).
 - Content files are typed TS modules (`const data: RaceFile = {...}; export default data;`, file types in `packages/handbook/src/content.ts`), listed in `content/index.ts` (`CONTENT_FILES`); typecheck checks their shape. Never add JSON rule data.
-- Wiki code: `apps/web/src/wiki` (lazy chunk). Sheet/engine code imports handbook data from `@wrpg/handbook` (the catalog `packages/handbook/src/catalog.ts` computes at import: `HANDBOOK_GRANTS`, `ENGINE_ABILITY_INDEX`, `ABILITY_TEXT_INDEX`); don't walk `packages/handbook/content/` or import `wiki/lib/loadHandbook` from it.
+- Handbook data comes from `@wrpg/handbook` (`CONTENT_FILES` and the catalog `packages/handbook/src/catalog.ts` computes at import: `HANDBOOK_ENTRIES`, `HANDBOOK_GRANTS`, `ENGINE_ABILITY_INDEX`, `ABILITY_TEXT_INDEX`, `SEARCH_ALIASES`), loaded eagerly everywhere (sheet, wizard, wiki); no JSON rule data, no dynamic imports of handbook data.
+- Wiki code: `apps/web/src/wiki` (route code-split only). Its indexes are built once at import: `wiki/lib/handbookIndex.ts` (full entries) and `wiki/lib/wikiIndex.ts` (listing summaries).
 - Handbook text links: `[[visible text|kind:entry_id]]` for manual wiki links (inflections, unquoted terms); see `packages/handbook/FORMAT.md` › Entry links. Parser: `packages/handbook/src/links.ts`.
 - Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`.
 

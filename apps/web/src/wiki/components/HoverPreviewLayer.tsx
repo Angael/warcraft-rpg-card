@@ -5,14 +5,12 @@
  * pointer is still over that exact link, then place the card from its live rect after the card is measured,
  * so a scroll or a fast pass over other links never opens a stale preview in the wrong spot.
  * Use in: WikiRoutes (once). Touch devices skip previews and just follow the link.
- * Entry details start loading after the hover delay.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router";
-import { useEntry } from "../lib/contentFiles";
+import { getEntry } from "../lib/wikiIndex";
 import { EntryPreview } from "./Entry";
-import { EntryPending } from "./EntryLoading";
 import s from "./HoverPreviewLayer.module.css";
 
 const OPEN_DELAY_MS = 350;
@@ -40,7 +38,7 @@ export function HoverPreviewLayer() {
   const closeTimer = useRef<number | undefined>(undefined);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [placement, setPlacement] = useState<Placement>();
-  const result = useEntry(anchor?.id ?? "");
+  const entry = anchor ? getEntry(anchor.id) : undefined;
 
   // Navigating away closes the card.
   // biome-ignore lint/correctness/useExhaustiveDependencies: location change is the trigger
@@ -155,9 +153,9 @@ export function HoverPreviewLayer() {
     const observer = new ResizeObserver(place);
     if (card.firstElementChild) observer.observe(card.firstElementChild);
     return () => observer.disconnect();
-  }, [anchor, result.status]);
+  }, [anchor, entry]);
 
-  if (!anchor || result.status === "missing") return null;
+  if (!anchor || !entry) return null;
   return createPortal(
     <div
       ref={cardRef}
@@ -170,11 +168,7 @@ export function HoverPreviewLayer() {
         maxHeight: placement?.maxHeight ?? MAX_HEIGHT,
       }}
     >
-      {result.status === "ready" ? (
-        <EntryPreview entry={result.entry} />
-      ) : (
-        <EntryPending id={anchor.id} result={result} />
-      )}
+      <EntryPreview entry={entry} />
     </div>,
     document.body,
   );

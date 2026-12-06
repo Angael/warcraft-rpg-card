@@ -30,16 +30,11 @@ import {
   splitSentenceNames,
   words,
 } from "./entry-checks.ts";
-import {
-  generatedIndexes,
-  staleGeneratedIndexes,
-} from "./generated-indexes.ts";
 import { grantIssues } from "./grant-checks.ts";
 import {
   contentModulePaths,
   importContentFiles,
   readContentFiles,
-  readSearchAliases,
 } from "./load-content.ts";
 
 const COVERAGE_MIN = 0.9;
@@ -390,14 +385,6 @@ for (const msg of siblingDuplicates(allEntries.map(({ e }) => e)))
 if (!only.size)
   for (const msg of grantIssues(buildGrantsIndex(content), byId))
     errors.push(`inline grants: ${msg}`);
-
-if (!only.size && !process.env.HANDBOOK_CONTENT) {
-  const indexes = generatedIndexes(files, readSearchAliases(), content);
-  for (const file of staleGeneratedIndexes(pkg, indexes))
-    errors.push(
-      `${file}: stale; run node packages/handbook/scripts/fill-mechanics.ts`,
-    );
-}
 
 // Granularity: catch "page dump" extractions that pass coverage but don't split entries.
 const childCount = new Map<string, number>();

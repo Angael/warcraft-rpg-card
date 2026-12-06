@@ -9,7 +9,6 @@
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { EmptyState, TextInput, Title } from "@/ui";
-import type { WikiSummary } from "@wrpg/handbook/wikiManifest";
 import { Search } from "lucide-react";
 import {
   Fragment,
@@ -26,14 +25,14 @@ import {
   EntryThumb,
   PageRef,
 } from "../components/Entry";
-import { WikiLoading, WikiNotFound } from "../components/EntryLoading";
 import { KindIcon, kindGroup } from "../components/KindMarker";
+import { WikiNotFound } from "../components/WikiNotFound";
 import { entryMetaLine } from "../lib/entryMeta";
 import { entryTitle, groupLabel, groupOf } from "../lib/handbook";
-import { useKindSearch } from "../lib/kindSearch";
 import { KIND_LABELS, kindFromSlug } from "../lib/kinds";
-import { type ManifestIndex, useManifest } from "../lib/manifest";
 import { buildSearchDocs, search } from "../lib/search";
+import { type WikiIndex, wikiIndex } from "../lib/wikiIndex";
+import type { WikiSummary } from "../lib/wikiSummary";
 import { WikiFinderPage } from "./WikiFinderPage";
 import { Crumbs } from "./WikiShared";
 import { KIND_FINDERS } from "./kindFinders";
@@ -60,7 +59,7 @@ interface Group {
 }
 
 /** Parent → `group` sub-heading → entries, all in reading order. */
-function groupEntries(hb: ManifestIndex, entries: WikiSummary[]): Group[] {
+function groupEntries(hb: WikiIndex, entries: WikiSummary[]): Group[] {
   const map = new Map<string, Group>();
   for (const e of entries) {
     const group = groupOf(e);
@@ -96,7 +95,7 @@ function groupEntries(hb: ManifestIndex, entries: WikiSummary[]): Group[] {
 export function WikiKindPage() {
   const { kindSlug } = useParams();
   const kind = kindFromSlug(kindSlug);
-  const hb = useManifest();
+  const hb = wikiIndex;
   const [filter, setFilter] = useState("");
   const deferredFilter = useDeferredValue(filter.trim());
   // Finder kinds set their own title (the open entry).
@@ -106,21 +105,23 @@ export function WikiKindPage() {
   );
 
   const finder = kind ? KIND_FINDERS[kind] : undefined;
-  const shard = useKindSearch(finder ? undefined : kind, deferredFilter);
   const all = useMemo(
     () => (kind ? (hb.byKind.get(kind) ?? []) : []),
     [hb, kind],
   );
   const docs = useMemo(
-    () => (shard.text ? buildSearchDocs(all, undefined, shard.text) : []),
-    [all, shard.text],
+    () =>
+      deferredFilter && !finder
+        ? buildSearchDocs(all, undefined, hb.searchText)
+        : [],
+    [all, hb, deferredFilter, finder],
   );
   const visible = useMemo(
     () =>
-      deferredFilter && shard.text
+      deferredFilter
         ? search(docs, deferredFilter, { limit: 400 }).map((h) => h.entry)
         : all,
-    [all, docs, deferredFilter, shard.text],
+    [all, docs, deferredFilter],
   );
   const groups = useMemo<Group[]>(() => {
     if (deferredFilter)
@@ -176,9 +177,7 @@ export function WikiKindPage() {
           onChange={(e) => setFilter(e.currentTarget.value)}
         />
       </div>
-      {shard.pending || shard.retry ? (
-        <WikiLoading retry={shard.retry} />
-      ) : visible.length === 0 ? (
+      {visible.length === 0 ? (
         <EmptyState>Brak wpisów.</EmptyState>
       ) : (
         <div className={s.groups} data-flat={flat || undefined}>

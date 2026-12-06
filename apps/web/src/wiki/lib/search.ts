@@ -2,7 +2,7 @@
  * Why: in-house handbook search: Polish diacritics-insensitive, token AND matching, ranked by where tokens hit
  * (exact name > name prefix > word prefix > name substring > body text and ability school stats).
  * Container kinds (pathLevel/talentTier) only surface when nothing else matches; duplicates are collapsed.
- * Hidden aliases (`entry.aliases` + packages/handbook/search-aliases.json) score just below real name-word
+ * Hidden aliases (`entry.aliases` + packages/handbook/content/searchAliases.ts) score just below real name-word
  * hits; they are only matched, never displayed or highlighted.
  * Fuzzy tiers (lib/fuzzy) sit below literal name hits: initials ("ko" → "Kula Ognia"), then typos in name/alias
  * words ("fierball", "kual ognai"); body text only ever matches literally.
@@ -11,8 +11,8 @@
  */
 import { splitWords, typoMatch } from "@/lib/fuzzy";
 import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
-import { wikiDuplicateKey, wikiSearchText } from "@wrpg/handbook/wikiManifest";
 import { type WikiEntry, normalizeName } from "./handbook";
+import { wikiDuplicateKey, wikiSearchText } from "./wikiSummary";
 
 export interface SearchDoc<Entry extends WikiEntry = HandbookEntry> {
   entry: Entry;
@@ -66,16 +66,17 @@ export function isGenericName(name: string): boolean {
   return /^\s*[+\-−–]?\d/.test(name);
 }
 
-/** Extra aliases per entry id (search-aliases.json), merged with `entry.aliases`. */
+/** Extra aliases per entry id (content/searchAliases.ts), merged with `entry.aliases`. */
 export type AliasMap = ReadonlyMap<string, readonly string[]>;
 
 export function buildSearchDocs<Entry extends WikiEntry>(
   entries: Entry[],
   extraAliases?: AliasMap,
-  textByPosition?: readonly string[],
+  /** Folded full text of summary rows by id (summaries carry no text). */
+  summaryText?: ReadonlyMap<string, string>,
 ): SearchDoc<Entry>[] {
   // Creature stat-block fragments ("Szansa na Blok: 20%") are shown on the creature page, not as hits.
-  return entries.flatMap((entry, i) => {
+  return entries.flatMap((entry) => {
     if (isCreatureFragment(entry)) return [];
     const name = normalize(entry.name);
     const aliases = [
@@ -93,7 +94,9 @@ export function buildSearchDocs<Entry extends WikiEntry>(
         aliases,
         aliasWords: [...new Set(aliases.flatMap(splitWords))],
         text:
-          "file" in entry ? (textByPosition?.[i] ?? "") : wikiSearchText(entry),
+          "summary" in entry
+            ? (summaryText?.get(entry.id) ?? "")
+            : wikiSearchText(entry),
       },
     ];
   });
@@ -173,7 +176,7 @@ export function search<Entry extends WikiEntry>(
   const out: SearchHit<Entry>[] = [];
   for (const h of pool) {
     const key =
-      "file" in h.entry
+      "summary" in h.entry
         ? (h.entry.duplicateGroup ?? h.entry.id)
         : wikiDuplicateKey(h.entry, wikiSearchText(h.entry));
     const first = seen.get(key);

@@ -1,134 +1,137 @@
-{
+/** Hidden Quick Find synonyms by entry id, merged with each entry's own `aliases` by the wiki search. */
+import type { EntryId } from "../src/types.ts";
+
+export const SEARCH_ALIASES: Readonly<Record<EntryId, readonly string[]>> = {
   "rule:zasady_podstawowe": ["podstawy gry", "reguły gry", "jak grać"],
   "rule:cechy_i_statystyki": ["atrybuty", "parametry postaci", "staty"],
   "rule:mechaniki_gry": ["mechanika", "zasady rozgrywki", "reguły"],
   "rule:wykonywanie_rzutu_na_sukces": [
     "test",
     "rzut kością",
-    "sprawdzenie umiejętności"
+    "sprawdzenie umiejętności",
   ],
   "rule:okreslanie_stopni_sukcesu_lub_porazki": [
     "różnica wyniku",
     "margines testu",
-    "stopnie powodzenia"
+    "stopnie powodzenia",
   ],
   "rule:niepowodzenie_rzucania_zdolnosci": [
     "przerwanie czaru",
     "nieudany czar",
-    "porażka magiczna"
+    "porażka magiczna",
   ],
   "rule:sen_i_odpoczynek": [
     "regeneracja",
     "leczenie podczas snu",
     "krótka przerwa",
-    "wypoczynek nocny"
+    "wypoczynek nocny",
   ],
   "rule:utrata_przytomnosci": ["nokaut", "omdlenie", "nieprzytomny"],
   "rule:obrazenia_od_upadku": [
     "spadanie z wysokości",
     "upadek z wysokości",
-    "uderzenie o podłoże"
+    "uderzenie o podłoże",
   ],
   "rule:blokowanie_ruchu": [
     "zablokowana droga",
     "przemarsz między wrogami",
-    "zatrzymanie przejścia"
+    "zatrzymanie przejścia",
   ],
   "rule:wzmacnianie_atakow_strzalow": [
     "premia ofensywna",
     "bonus do trafienia",
-    "podbijanie siły ciosu"
+    "podbijanie siły ciosu",
   ],
   "rule:wzmacnianie_obrazen_w_czasie": [
     "dot",
     "obrażenia okresowe",
-    "obrażenia co turę"
+    "obrażenia co turę",
   ],
   "rule:zdolnosci_obszarowe": ["aoe", "atak obszarowy", "obszar rażenia"],
   "rule:czas_dzialania_zdolnosci": [
     "aktywacja",
     "ile trwa rzucanie",
-    "szybkość użycia"
+    "szybkość użycia",
   ],
   "rule:czas_odnowienia_zdolnosci_efektow": [
     "cooldown",
     "odnowienie mocy",
-    "ponowne użycie"
+    "ponowne użycie",
   ],
   "rule:efekty_jednoimienne": [
     "nakładanie statusów",
     "stackowanie",
-    "łączenie bonusów"
+    "łączenie bonusów",
   ],
   "rule:otrzymywanie_utrata_tur": [
     "kolejka",
     "utracona tura",
     "dodatkowa tura",
     "inicjatywa",
-    "kolejność inicjatywy"
+    "kolejność inicjatywy",
   ],
   "rule:rozwoj_postaci:poziom_postaci": [
     "level",
     "ranga bohatera",
-    "stopień awanturnika"
+    "stopień awanturnika",
   ],
   "rule:rozwoj_postaci:awans_na_wyzszy_poziom": [
     "level up",
     "wejście wyżej",
-    "osiągnięcie kolejnego levelu"
+    "osiągnięcie kolejnego levelu",
   ],
   "table:doswiadczenie_wymagane_do_awansu": [
     "xp",
     "pd",
     "punkty postępu",
-    "progi levelowania"
+    "progi levelowania",
   ],
   "rule:pomocnik_awansowania": [
     "rozwój bohatera",
     "wydawanie pd",
-    "postęp postaci"
+    "postęp postaci",
   ],
   "keyword:zycie": ["hp", "punkty życia", "punkty zdrowia", "obrażenia"],
   "keyword:energia": ["mana", "zasób energii", "punkty energii"],
   "keyword:umiejetnosci_magiczne": [
     "bum",
     "rzucanie czarów",
-    "bazowe zaklęcia"
+    "bazowe zaklęcia",
   ],
   "keyword:wspolczynnik_doswiadczenia": ["pd", "xp", "doświadczenie postaci"],
   "keyword:odpornosc_na_magie": [
     "obrona magiczna",
     "rezystancja czarów",
-    "blokowanie zaklęć"
+    "blokowanie zaklęć",
   ],
   "keyword:szybkosc": ["tempo ruchu", "prędkość postaci", "ile pól na turę"],
   "keyword:ruch_szarza_bieg": ["przemieszczanie", "marsz", "sprint"],
   "keyword:zasieg_strzalu": [
     "dystans ataku",
     "maksymalna odległość",
-    "ile leci pocisk"
+    "ile leci pocisk",
   ],
   "keyword:zasieg_rzutu": [
     "dystans pocisku",
     "odległość miotania",
-    "daleki rzut"
+    "daleki rzut",
   ],
   "keyword:kondycja": [
     "wydolność",
     "wytrzymałość fizyczna",
-    "zdolność przetrwania"
+    "zdolność przetrwania",
   ],
   "keyword:obciazenie": ["udźwig", "limit ekwipunku", "ciężar bagażu"],
   "keyword:odwaga": ["morale", "test strachu", "opanowanie"],
   "keyword:punkty_przeznaczenia": [
     "los bohatera",
     "przerzut kości",
-    "szczęście postaci"
+    "szczęście postaci",
   ],
   "keyword:punkty_przygotowania": [
     "pp",
     "planowanie przed starciem",
-    "przygotowań do wyprawy"
+    "przygotowań do wyprawy",
   ],
   "keyword:szalenstwo": ["obłęd", "poczytalność", "zdrowie psychiczne"],
   "keyword:trafienie_krytyczne": ["krytyk", "crit", "cios krytyczny"],
@@ -137,28 +140,28 @@
   "keyword:atak_podstawowy": [
     "zwykłe uderzenie",
     "cios bez mocy",
-    "uderzenie bronią białą"
+    "uderzenie bronią białą",
   ],
   "keyword:strzal_podstawowy": [
     "zwykłe strzelanie",
     "atak dystansowy",
-    "celowanie z broni"
+    "celowanie z broni",
   ],
   "keyword:pech": ["fatum", "krytyczna porażka", "najgorszy wynik"],
   "keyword:czekanie": [
     "opóźnienie tury",
     "wstrzymanie akcji",
-    "zachowanie kolejności"
+    "zachowanie kolejności",
   ],
   "keyword:trudny_teren": [
     "grząskie podłoże",
     "przeszkoda terenowa",
-    "utrudnione poruszanie"
+    "utrudnione poruszanie",
   ],
   "keyword:efekty_kontroli_tlumu": [
     "cc",
     "unieruchomienie",
-    "wyłączenie z walki"
+    "wyłączenie z walki",
   ],
   "keyword:ogluszenie_x": ["stun", "zamroczenie", "utrata akcji"],
   "keyword:strach_x": ["fear", "przerażenie", "ucieczka ze strachu"],
@@ -170,7 +173,7 @@
   "keyword:podtrzymywane_x": [
     "kanałowanie",
     "podtrzymanie czaru",
-    "ciągły efekt"
+    "ciągły efekt",
   ],
   "keyword:klatwa_x": ["hex", "przekleństwo", "negatywny efekt magiczny"],
   "keyword:uspienie_x": ["sleep", "sen magiczny", "uśpiony"],
@@ -178,25 +181,25 @@
   "keyword:ochrona_x": [
     "tarcza ochronna",
     "osłona magiczna",
-    "zmniejszenie obrażeń"
+    "zmniejszenie obrażeń",
   ],
   "keyword:oczyszczenie": ["dispel", "zdjęcie efektu", "usunięcie klątwy"],
   "keyword:oslona": ["cover", "zasłonięcie celu", "ochrona przed pociskiem"],
   "keyword:natychmiastowe": [
     "instant",
     "bez czasu rzucania",
-    "błyskawiczne użycie"
+    "błyskawiczne użycie",
   ],
   "keyword:obszarowe_x": ["aoe", "pole rażenia", "efekt na obszar"],
   "keyword:pocisk": [
     "magiczny bolt",
     "atak energetyczny",
-    "wystrzelony ładunek"
+    "wystrzelony ładunek",
   ],
   "keyword:przywolanie": [
     "summon",
     "wezwanie istoty",
-    "sprowadzanie sojusznika"
+    "sprowadzanie sojusznika",
   ],
   "keyword:translokacja": ["teleport", "przeniesienie", "skok przestrzenny"],
   "keyword:stan": ["status", "kondycja postaci", "efekt statusu"],
@@ -210,17 +213,17 @@
   "keyword:reaktywne": [
     "efekt wyzwalany",
     "automatyczna reakcja",
-    "reakcja na zdarzenie"
+    "reakcja na zdarzenie",
   ],
   "keyword:przeszycie_x": [
     "penetracja pancerza",
     "przebicie",
-    "atak przebijający"
+    "atak przebijający",
   ],
   "keyword:efekt_powtorny_x": [
     "drugi impuls",
     "powtórzenie działania",
-    "ponowny wybuch"
+    "ponowny wybuch",
   ],
   "keyword:awanse_x": [
     "premiowe poziomy",
@@ -228,79 +231,79 @@
     "dodatkowa progresja",
     "awansowanie",
     "progres",
-    "zdobywanie poziomów"
+    "zdobywanie poziomów",
   ],
   "keyword:grad_x": ["seria pocisków", "wielokrotny atak", "salwa"],
   "keyword:wieksza_klatwa": [
     "silniejsze przekleństwo",
     "mocne hex",
-    "złowroga magia"
+    "złowroga magia",
   ],
   "keyword:wieksze_oczyszczenie": [
     "mocne rozproszenie",
     "silniejsze dispel",
-    "większy dispel"
+    "większy dispel",
   ],
   "rule:tworzenie_postaci:krok_pierwszy_ustalanie_cech": [
     "rozdział atrybutów",
     "parametry startowe",
-    "bazowe wartości"
+    "bazowe wartości",
   ],
   "rule:tworzenie_postaci:krok_drugi_wybor_rasy": [
     "pochodzenie bohatera",
     "gatunek postaci",
-    "rasa startowa"
+    "rasa startowa",
   ],
   "rule:tworzenie_postaci:krok_trzeci_wybor_klasy": [
     "profesja bohatera",
     "rola postaci",
-    "archetyp bohatera"
+    "archetyp bohatera",
   ],
   "rule:tworzenie_postaci:krok_czwarty_wybor_sciezki": [
     "specjalizacja",
     "ścieżka rozwoju",
-    "build bohatera"
+    "build bohatera",
   ],
   "rule:tworzenie_postaci:krok_piaty_ustalanie_statystyk": [
     "staty początkowe",
     "parametry startowe",
-    "rozdanie wartości"
+    "rozdanie wartości",
   ],
   "rule:tworzenie_postaci:krok_szosty_rozdanie_punktow_umiejetnosci": [
     "punkty skilli",
     "rozdział wartości",
-    "kupowanie skilli"
+    "kupowanie skilli",
   ],
   "rule:klasy": ["profesje", "role drużynowe", "wybór bohatera"],
   "rule:sciezki_klasowe": [
     "specjalizacje klas",
     "drogi rozwoju",
-    "build postaci"
+    "build postaci",
   ],
   "rule:zasady_wykupywania_zdolnosci": [
     "cena mocy",
     "kupowanie talentów",
-    "nabywanie umiejętności"
+    "nabywanie umiejętności",
   ],
   "rule:slowa_kluczowe": [
     "glosariusz",
     "znaczniki zdolności",
-    "terminologia gry"
+    "terminologia gry",
   ],
   "rule:umiejetnosci:basic": [
     "skille bazowe",
     "zdolności startowe",
-    "testy bazowe"
+    "testy bazowe",
   ],
   "rule:umiejetnosci:battle": [
     "skille bojowe",
     "techniki walki",
-    "zdolności bojowe"
+    "zdolności bojowe",
   ],
   "rule:umiejetnosci:advanced": [
     "skille eksperckie",
     "testy specjalistyczne",
-    "trudne testy"
+    "trudne testy",
   ],
   "skill:akrobatyka": ["salto", "gimnastyka", "przewroty"],
   "skill:atletyka": ["wspinaczka", "skok w dal", "siła fizyczna"],
@@ -315,14 +318,14 @@
     "leczenie ran",
     "medyk",
     "opatrunek",
-    "leczenie"
+    "leczenie",
   ],
   "skill:plywanie": ["nurkowanie", "przeprawa wodna", "pokonywanie rzek"],
   "skill:przekonywanie_dyplomacja": ["perswazja", "negocjacje", "rozmowa"],
   "skill:przeszukiwanie": [
     "szukanie",
     "detekcja przedmiotów",
-    "przeszukanie pokoju"
+    "przeszukanie pokoju",
   ],
   "skill:rekodzielnictwo": ["rzemiosło", "tworzenie przedmiotów", "crafting"],
   "skill:sztuka_przetrwania": ["survival", "tropienie", "obozowanie"],
@@ -331,13 +334,13 @@
   "skill:zastraszanie_przesluchiwanie": [
     "groźby",
     "wypytywanie",
-    "intimidacja"
+    "intimidacja",
   ],
   "skill:zbieranie_informacji": ["plotki", "wywiad", "dochodzenie"],
   "skill:zegluga_nawigacja": [
     "żeglowanie",
     "kurs statku",
-    "orientacja na morzu"
+    "orientacja na morzu",
   ],
   "skill:spostrzegawczosc": ["percepcja", "wypatrywanie", "nasłuch"],
   "skill:wyczucie_aury": ["wykrywanie magii", "aura", "odczyt energii"],
@@ -350,12 +353,12 @@
   "skill:mistrzostwo_broni_bialej": [
     "miecznictwo",
     "walka ostrzem",
-    "broń ręczna"
+    "broń ręczna",
   ],
   "skill:mistrzostwo_broni_strzeleckiej": [
     "łucznictwo",
     "celność",
-    "strzelanie"
+    "strzelanie",
   ],
   "skill:sztuka_magiczna": ["czarowanie", "magia", "rzucanie zaklęć"],
   "race:ludzie": ["human", "człowiek", "stormwindczyk"],
@@ -373,7 +376,7 @@
   "race:trolle_mrocznej_wloczni": [
     "darkspear",
     "plemię z wysp",
-    "klan trolli z kalimdoru"
+    "klan trolli z kalimdoru",
   ],
   "race:gobliny": ["goblin", "kartel", "zielony handlarz"],
   "race:pandareni": ["pandaren", "panda", "wędrowiec z pandarii"],
@@ -394,7 +397,7 @@
   "race:smoczy_sluzebnicy": [
     "dragonkin",
     "lud smoczej krwi",
-    "służebnik aspektów"
+    "służebnik aspektów",
   ],
   "race:vrykule": ["nordycki olbrzym", "lud northrend", "wojownik z północy"],
   "race:centaury": ["centaur", "półkoń", "jeździec stepowy"],
@@ -420,14 +423,14 @@
     "miecz",
     "sztylet",
     "jednoręczna broń",
-    "broń biała"
+    "broń biała",
   ],
   "table:bronie_dwureczna": ["wielki miecz", "topór dwuręczny", "broń ciężka"],
   "table:bronie_miotane_1": ["rzucanie bronią", "oszczep", "nóż do rzucania"],
   "table:bronie_zasiegowa_jednoreczna_2": [
     "kusza lekka",
     "pistolet",
-    "oręż do strzelania jedną ręką"
+    "oręż do strzelania jedną ręką",
   ],
   "table:bronie_zasiegowa_dwureczna_2": ["łuk", "kusza ciężka", "karabin"],
   "table:amunicja_i_inne_bitewne": ["strzały", "bełty", "pociski"],
@@ -435,7 +438,7 @@
   "table:pancerz_lekki": [
     "lekka zbroja",
     "ubiór ochronny",
-    "ochrona skórzana lekka"
+    "ochrona skórzana lekka",
   ],
   "table:pancerz_skorzany": ["skóra", "leather armor", "kaftan"],
   "table:pancerz_z_tkaniny": ["szaty", "cloth armor", "tunika ochronna"],
@@ -443,92 +446,92 @@
   "table:artykuly_niebitewne": [
     "ekwipunek",
     "narzędzia",
-    "wyposażenie podróżne"
+    "wyposażenie podróżne",
   ],
   "table:artykuly_spozywcze": ["jedzenie", "prowiant", "racje żywnościowe"],
   "table:materialy": [
     "surowce",
     "składniki rzemieślnicze",
-    "komponenty craftu"
+    "komponenty craftu",
   ],
   "table:urzadzenia_technologiczne": [
     "gadżety",
     "sprzęt techniczny",
-    "technologia gnomów"
+    "technologia gnomów",
   ],
   "table:inflacji": [
     "kurs walut",
     "wymiana monet",
     "wartość pieniądza",
     "pieniądze",
-    "waluta"
+    "waluta",
   ],
   "table:suplement_przedmiotow": [
     "sklep",
     "przedmioty",
     "cennik",
     "cena",
-    "zakupy"
+    "zakupy",
   ],
   "table:halucynacja_modyfikatory": ["trip", "wizje", "modyfikator obłędu"],
   "table:tabele_szalenstwa": [
     "obłęd",
     "test poczytalności",
-    "psychiczne efekty"
+    "psychiczne efekty",
   ],
   "rule:tabele_szalenstwa:zasady": [
     "test obłędu",
     "rzut na poczytalność",
-    "utrata zdrowia psychicznego"
+    "utrata zdrowia psychicznego",
   ],
   "table:tabela_ukrycia": ["krycie się", "ukrywanie", "test skradania"],
   "table:tabela_mocnej_glowy": ["alkohol", "upijanie", "odporność na procenty"],
   "table:zbroje_wierzchowcow": [
     "konia pancerz",
     "opancerzenie mounta",
-    "ochrona wierzchowca"
+    "ochrona wierzchowca",
   ],
   "keyword:wierzchowiec": ["wierzchowiec", "jeździec", "zasady mountów"],
   "rule:spadanie_z_wierzchowca": [
     "zrzucenie z siodła",
     "upadek z konia",
-    "zejście awaryjne"
+    "zejście awaryjne",
   ],
   "rule:wchodzenie_i_schodzenie_z_wierzchowca": [
     "wsiadanie",
     "zsiadanie",
-    "dosiadanie konia"
+    "dosiadanie konia",
   ],
   "rule:zasady_walki_na_wierzchowcu": [
     "walka konna",
     "atak z siodła",
-    "starcie podczas jazdy"
+    "starcie podczas jazdy",
   ],
   "rule:wydawanie_polecen_wierzchowcowi": [
     "komendy dla konia",
     "sterowanie mountem",
-    "rozkaz zwierzęciu"
+    "rozkaz zwierzęciu",
   ],
   "rule:statystyki_wierzchowca": [
     "staty mounta",
     "cechy konia",
-    "parametry rumaka"
+    "parametry rumaka",
   ],
   "rule:szarza": ["charge", "atak z rozpędu", "szarżowanie"],
   "table:przepisy_podstawowe": [
     "receptury",
     "tworzenie mikstur",
-    "crafting podstawowy"
+    "crafting podstawowy",
   ],
   "table:przepisy_kucharskie": [
     "gotowanie",
     "receptury kuchni",
-    "jedzenie rzemieślnicze"
+    "jedzenie rzemieślnicze",
   ],
   "table:totemy_duchow_natury": [
     "kamienie rytualne",
     "duchy żywiołów",
-    "crafting szamana"
+    "crafting szamana",
   ],
   "table:przykladowe_fobie": ["lęki", "fobia postaci", "strach psychiczny"],
   "table:przykladowe_manie": ["obsesje", "mania postaci", "zaburzenia"],
@@ -536,17 +539,17 @@
   "table:widzenia_w_ciemnosci": [
     "darkvision",
     "widzenie nocne",
-    "wzrok przy braku światła"
+    "wzrok przy braku światła",
   ],
   "table:widzenia_w_ciemnosci_dalszy_ciag": [
     "darkvision",
     "widzenie nocne",
-    "wzrok przy braku światła"
+    "wzrok przy braku światła",
   ],
   "table:ataki_podstawowe_i_zdolnosci_typu_uderzenie": [
     "walka",
     "combat",
     "starcie",
-    "atak wręcz"
-  ]
-}
+    "atak wręcz",
+  ],
+};

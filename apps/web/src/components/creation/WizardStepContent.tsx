@@ -87,7 +87,7 @@ const PathLevelOne = ({ pathId }: { pathId: string }) => {
 export interface WizardStepContentProps {
   active: number;
   setActive: (index: number) => void;
-  /** Handbook entry prose by id; undefined while the handbook loads. */
+  /** Handbook entry prose by id; undefined for ids without an entry. */
   prose: (entryId: string) => IdentityProse | undefined;
   raceId: string;
   onRaceChange: (raceId: string) => void;

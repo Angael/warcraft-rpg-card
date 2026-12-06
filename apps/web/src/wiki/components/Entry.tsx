@@ -14,7 +14,6 @@ import {
   type LabeledFields,
   stripLinks,
 } from "@wrpg/handbook";
-import type { WikiSummary } from "@wrpg/handbook/wikiManifest";
 import {
   Coins,
   Gift,
@@ -61,9 +60,14 @@ import {
 } from "../lib/handbook";
 import { countLabel, entryHref, isSamePageHref } from "../lib/kinds";
 import { linkify, splitBold, stripMarkup, toBlocks } from "../lib/linkify";
-import { type ManifestIndex, useManifest } from "../lib/manifest";
+import {
+  type WikiIndex,
+  getEntries,
+  getEntry,
+  wikiIndex,
+} from "../lib/wikiIndex";
+import type { WikiSummary } from "../lib/wikiSummary";
 import s from "./Entry.module.css";
-import { LoadedEntries } from "./EntryLoading";
 import { KindIcon, kindGroup } from "./KindMarker";
 
 const cx = (...names: Array<string | false | undefined>) =>
@@ -80,7 +84,7 @@ export function EntryLink({
   className?: string;
   noPreview?: boolean;
 }) {
-  const hb = useManifest();
+  const hb = wikiIndex;
   const { pathname } = useLocation();
   const href = entryHref(id);
   const label = children ?? hb.byId.get(id)?.name ?? id;
@@ -130,7 +134,7 @@ function Inline({
   previews: boolean;
   links: boolean;
 }) {
-  const hb = useManifest();
+  const hb = wikiIndex;
   const linked = (t: string) =>
     !links ? (
       <FormulaText text={stripLinks(t)} />
@@ -334,13 +338,13 @@ export function EntryFacts({
   hideCircle?: boolean;
 }) {
   const act =
-    "file" in entry
+    "summary" in entry
       ? (normActivation(entry.activation) ?? entry.fallbackActivation)
       : activationOf(entry);
   const circle =
     entry.kind === "ability" && !hideCircle ? entry.circle : undefined;
   const pu =
-    "file" in entry
+    "summary" in entry
       ? (entry.puCost ?? entry.fallbackPuCost)
       : abilityMeta(entry).puCost;
   if (!act && !circle && pu === undefined) return null;
@@ -501,7 +505,7 @@ function IngredientList({
   ingredients: string[];
   compact?: boolean;
 }) {
-  const hb = useManifest();
+  const hb = wikiIndex;
   const byKey = useMemo(() => {
     const map = new Map<string, string>();
     for (const e of hb.byKind.get("ingredient") ?? [])
@@ -738,7 +742,7 @@ export function TableView({
   compact?: boolean;
   links?: boolean;
 }) {
-  const hb = useManifest();
+  const hb = wikiIndex;
   const shown = maxRows ? rows.slice(0, maxRows) : rows;
   const kinds = useMemo(() => columnKinds(columns, rows), [columns, rows]);
   const itemByName = useMemo(() => {
@@ -889,30 +893,26 @@ export function TableBlock({
 
 /** Tables whose parent is this entry (FORMAT.md moves inline tables into child `table` entries). */
 export function ChildTables({ entry }: { entry: HandbookEntry }) {
-  const hb = useManifest();
+  const hb = wikiIndex;
   const tables = (hb.children.get(entry.id) ?? []).filter(
     (c) => c.kind === "table",
   );
   if (!tables.length) return null;
   return (
     <div className={s.childTables}>
-      <LoadedEntries ids={tables.map((table) => table.id)}>
-        {(entries) =>
-          entries.map((t) =>
-            t.kind === "table" ? (
-              <TableBlock
-                key={t.id}
-                entry={t}
-                title={
-                  <EntryLink id={t.id} noPreview>
-                    {t.name}
-                  </EntryLink>
-                }
-              />
-            ) : null,
-          )
-        }
-      </LoadedEntries>
+      {getEntries(tables.map((table) => table.id)).map((t) =>
+        t.kind === "table" ? (
+          <TableBlock
+            key={t.id}
+            entry={t}
+            title={
+              <EntryLink id={t.id} noPreview>
+                {t.name}
+              </EntryLink>
+            }
+          />
+        ) : null,
+      )}
     </div>
   );
 }
@@ -1089,7 +1089,7 @@ export function EntryPreview({
   entry: HandbookEntry;
   links?: boolean;
 }) {
-  const hb = useManifest();
+  const hb = wikiIndex;
   const title = entryTitle(hb, entry);
   const context = entryContext(hb, entry);
   const kids = (hb.children.get(entry.id) ?? []).filter(
@@ -1155,7 +1155,7 @@ function PreviewChildren({
   title,
   detailed,
 }: {
-  hb: ManifestIndex;
+  hb: WikiIndex;
   list: WikiSummary[];
   title: string;
   detailed: boolean;
@@ -1164,61 +1164,46 @@ function PreviewChildren({
   const ids = shown
     .filter((c) => detailed || c.kind === "pathLevel")
     .map((c) => c.id);
+  const loadedIds = new Set(ids);
   return (
-    <LoadedEntries ids={ids}>
-      {(entries) => {
-        const byId = new Map(entries.map((entry) => [entry.id, entry]));
+    <ul className={s.previewChildren}>
+      {shown.map((c) => {
+        const loaded = loadedIds.has(c.id) ? getEntry(c.id) : undefined;
+        const body = detailed && loaded ? stripMarkup(bodyText(loaded)) : "";
+        // Own children drop the "<parent> · " prefix: the header already names the parent.
+        const full = entryTitle(hb, c);
+        const label = full.startsWith(`${title} · `)
+          ? full.slice(title.length + 3)
+          : full;
+        // A path level has no text of its own; sum it up by its options.
+        const grand =
+          detailed || c.kind !== "pathLevel"
+            ? []
+            : (hb.children.get(c.id) ?? []).filter((g) => g.kind !== "table");
+        const choose = loaded?.kind === "pathLevel" ? loaded.choose : undefined;
         return (
-          <ul className={s.previewChildren}>
-            {shown.map((c) => {
-              const loaded = byId.get(c.id);
-              const body =
-                detailed && loaded ? stripMarkup(bodyText(loaded)) : "";
-              // Own children drop the "<parent> · " prefix: the header already names the parent.
-              const full = entryTitle(hb, c);
-              const label = full.startsWith(`${title} · `)
-                ? full.slice(title.length + 3)
-                : full;
-              // A path level has no text of its own; sum it up by its options.
-              const grand =
-                detailed || c.kind !== "pathLevel"
-                  ? []
-                  : (hb.children.get(c.id) ?? []).filter(
-                      (g) => g.kind !== "table",
-                    );
-              const choose =
-                loaded?.kind === "pathLevel" ? loaded.choose : undefined;
-              return (
-                <li
-                  key={c.id}
-                  className={grand.length ? s.previewRow : undefined}
-                >
-                  <strong>{label}</strong>
-                  {grand.length ? (
-                    <span>
-                      {choose ? (
-                        <span className={s.previewChoose}>
-                          wybierz {choose}:{" "}
-                        </span>
-                      ) : null}
-                      {grand.map((g) => g.name).join(" / ")}
-                    </span>
-                  ) : body ? (
-                    ` — ${body.slice(0, 110)}${body.length > 110 ? "…" : ""}`
-                  ) : (
-                    ""
-                  )}
-                </li>
-              );
-            })}
-            {list.length > PREVIEW_CHILDREN ? (
-              <li className={s.previewMore}>
-                … i {list.length - PREVIEW_CHILDREN} więcej
-              </li>
-            ) : null}
-          </ul>
+          <li key={c.id} className={grand.length ? s.previewRow : undefined}>
+            <strong>{label}</strong>
+            {grand.length ? (
+              <span>
+                {choose ? (
+                  <span className={s.previewChoose}>wybierz {choose}: </span>
+                ) : null}
+                {grand.map((g) => g.name).join(" / ")}
+              </span>
+            ) : body ? (
+              ` — ${body.slice(0, 110)}${body.length > 110 ? "…" : ""}`
+            ) : (
+              ""
+            )}
+          </li>
         );
-      }}
-    </LoadedEntries>
+      })}
+      {list.length > PREVIEW_CHILDREN ? (
+        <li className={s.previewMore}>
+          … i {list.length - PREVIEW_CHILDREN} więcej
+        </li>
+      ) : null}
+    </ul>
   );
 }

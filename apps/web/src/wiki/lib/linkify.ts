@@ -8,7 +8,7 @@
 import { type EntryKind, LINK_MARKUP } from "@wrpg/handbook";
 import { type LinkTarget, normalizeName } from "./entryLookups";
 
-export { stripWikiMarkup as stripMarkup } from "@wrpg/handbook/wikiManifest";
+export { stripWikiMarkup as stripMarkup } from "./wikiSummary";
 
 interface LinkIndex<Entry extends LinkTarget = LinkTarget> {
   byId: ReadonlyMap<string, Entry>;

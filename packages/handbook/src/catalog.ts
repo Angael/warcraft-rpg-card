@@ -4,7 +4,8 @@
  * granted abilities, and the ability/talent/path option text projections (skills, alchemy, schools,
  * class path tree). Replaces the old generated grants/abilities/ability-text JSON indexes.
  * Use in: apps/web sheet and engine code (`import { HANDBOOK_GRANTS, … } from "@wrpg/handbook"`),
- * validate.ts (buildGrantsIndex). Keep out: file IO, wiki manifest and search indexes.
+ * the wiki and creation wizard (`HANDBOOK_ENTRIES`), validate.ts (buildGrantsIndex).
+ * Keep out: file IO and wiki display/search logic.
  */
 import { CONTENT_FILES } from "../content/index.ts";
 import type {
@@ -266,6 +267,9 @@ export const buildAbilityTextIndex = (
 
 const content = flattenContent(CONTENT_FILES);
 const entries = sourceEntries(content.entries, content.meta);
+
+/** Every handbook entry in source order (with retired-entry fixes), for the wiki and the wizard. */
+export const HANDBOOK_ENTRIES: readonly HandbookEntry[] = entries;
 
 /** Engine rule data: grants by entry id plus reviewed non-grants. */
 export const HANDBOOK_GRANTS: HandbookGrants = buildGrantsIndex(content);

@@ -10,12 +10,12 @@ import { EntryLink } from "../components/Entry";
 import { KindIcon } from "../components/KindMarker";
 import { QuickFindTrigger } from "../components/QuickFind";
 import { BROWSE_KINDS, KIND_LABELS, kindHref } from "../lib/kinds";
-import { useManifest } from "../lib/manifest";
+import { wikiIndex } from "../lib/wikiIndex";
 import s from "./wiki.module.css";
 
 export function WikiHomePage() {
   useDocumentTitle("Podręcznik");
-  const hb = useManifest();
+  const hb = wikiIndex;
   return (
     <div className={s.page}>
       <header className={s.hero}>

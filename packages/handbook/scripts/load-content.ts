@@ -3,7 +3,7 @@
  * helpers that read a fixture directory and write a content module back.
  * Browser callers import the modules through their bundler and use the pure flattener.
  */
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { CONTENT_FILES } from "../content/index.ts";
@@ -27,13 +27,13 @@ export function loadContent() {
   return flattenContent(readContentFiles());
 }
 
-/** Content modules on disk (paths relative to the content directory), except the index. */
+/** Content modules on disk (paths relative to the content directory), except the index and aliases. */
 export function contentModulePaths(dir = contentDir): string[] {
   return readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((file) => file.isFile())
     .map((file) => relative(dir, join(file.parentPath, file.name)))
     .map((file) => file.split(sep).join("/"))
-    .filter((file) => file !== "index.ts")
+    .filter((file) => file !== "index.ts" && file !== "searchAliases.ts")
     .sort();
 }
 
@@ -65,25 +65,4 @@ export function serializeContentFile(path: string, data: unknown): string {
   const type = contentFileType(path);
   const src = `${"../".repeat(path.split("/").length)}src/content.ts`;
   return `import type { ${type} } from "${src}";\n\nconst data: ${type} = ${JSON.stringify(data, null, 2)};\n\nexport default data;\n`;
-}
-
-/** Optional hidden aliases, shared with the browser's full handbook loader. */
-export function readSearchAliases(): Record<string, string[]> {
-  const file = join(contentDir, "../search-aliases.json");
-  if (!existsSync(file)) return {};
-  const data: Record<string, unknown> = JSON.parse(readFileSync(file, "utf8"));
-  return Object.fromEntries(
-    Object.entries(data).flatMap(([id, list]) =>
-      Array.isArray(list)
-        ? [
-            [
-              id,
-              list.filter(
-                (alias): alias is string => typeof alias === "string",
-              ),
-            ],
-          ]
-        : [],
-    ),
-  );
 }

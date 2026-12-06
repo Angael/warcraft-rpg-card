@@ -13,6 +13,8 @@
 
 /** Page number in the PDF (1-based, as printed "Strona | N"). */
 export type Page = number;
+/** Stable entry id (`kind:slug…`); persisted in saves, never renamed. */
+export type EntryId = string;
 
 /** An illustration extracted from a source handbook page. */
 export interface HandbookImage {

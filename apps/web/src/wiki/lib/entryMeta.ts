@@ -4,9 +4,12 @@
  * Use in: WikiKindPage rows, entry-page link cards.
  * Keep out: React and rendering.
  */
-import { type WikiSummary, clipWikiSnippet } from "@wrpg/handbook/wikiManifest";
 import { countLabel, plural } from "./kinds";
-import type { ManifestIndex } from "./manifest";
+import {
+  type WikiIndex,
+  type WikiSummary,
+  clipWikiSnippet,
+} from "./wikiSummary";
 
 const SNIPPET_KINDS = new Set<WikiSummary["kind"]>([
   "keyword",
@@ -23,7 +26,7 @@ export function snippet(e: WikiSummary, max = 110): string {
 
 export function entryMetaLine(
   e: WikiSummary,
-  hb: ManifestIndex,
+  hb: WikiIndex,
 ): string | undefined {
   switch (e.kind) {
     case "race":

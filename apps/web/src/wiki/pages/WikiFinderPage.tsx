@@ -12,9 +12,14 @@
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import { EmptyState, Finder, type FinderGroup, FinderRow } from "@/ui";
+import {
+  EmberwakeLoader,
+  EmptyState,
+  Finder,
+  type FinderGroup,
+  FinderRow,
+} from "@/ui";
 import type { EntryKind } from "@wrpg/handbook";
-import type { WikiSummary } from "@wrpg/handbook/wikiManifest";
 import {
   startTransition,
   useDeferredValue,
@@ -32,16 +37,15 @@ import {
   useSearchParams,
 } from "react-router";
 import { EntryLink, EntryThumb } from "../components/Entry";
-import { WikiLoading } from "../components/EntryLoading";
 import { Highlighted } from "../components/Highlighted";
 import { KindIcon, kindGroup } from "../components/KindMarker";
 import { entryThumbSrc } from "../lib/alchemyImages";
 import { entryTitle, firstImage } from "../lib/handbook";
-import { useKindSearch } from "../lib/kindSearch";
 import { KIND_LABELS, entryHref } from "../lib/kinds";
-import type { ManifestIndex } from "../lib/manifest";
 import { recordRecentEntry } from "../lib/recentEntries";
 import { buildSearchDocs, normalize, search } from "../lib/search";
+import type { WikiIndex } from "../lib/wikiIndex";
+import type { WikiSummary } from "../lib/wikiSummary";
 import { EntryPane } from "./WikiEntryPage";
 import { Crumbs } from "./WikiShared";
 import {
@@ -66,7 +70,7 @@ export function WikiFinderPage({
   config,
 }: {
   kind: EntryKind;
-  hb: ManifestIndex;
+  hb: WikiIndex;
   config: KindFinderConfig;
 }) {
   const [params, setParams] = useSearchParams();
@@ -112,12 +116,12 @@ export function WikiFinderPage({
       ),
     );
 
-  const shard = useKindSearch(kind, searchQ);
   const all = useMemo(() => hb.byKind.get(kind) ?? [], [hb, kind]);
+  const searching = Boolean(searchQ);
   // Search also sees each entry's group headers and meta line, standing in for filters ("kapłan", "krąg ii").
   const docs = useMemo(
     () =>
-      (shard.text ? buildSearchDocs(all, undefined, shard.text) : []).map(
+      (searching ? buildSearchDocs(all, undefined, hb.searchText) : []).map(
         (d) => {
           const context = [
             ...config.levels.map(
@@ -128,17 +132,16 @@ export function WikiFinderPage({
           return { ...d, text: `${d.text} ${normalize(context)}` };
         },
       ),
-    [all, hb, config, shard.text],
+    [all, hb, config, searching],
   );
 
   const bookIndex = useMemo(() => new Map(all.map((e, i) => [e.id, i])), [all]);
   const visible = useMemo(() => {
-    if (shard.retry) return [];
-    if (searchQ && shard.text)
+    if (searchQ)
       return search(docs, searchQ, { limit: all.length }).map((h) => h.entry);
     const sortItems = config.sortItems ?? byName;
     return [...all].sort((x, y) => sortItems(x, y, hb));
-  }, [all, docs, searchQ, config, hb, shard.text, shard.retry]);
+  }, [all, docs, searchQ, config, hb]);
 
   const groups = useMemo<FinderGroup<WikiSummary>[]>(() => {
     const [outer, inner] = config.levels;
@@ -198,10 +201,7 @@ export function WikiFinderPage({
   const pickRaw = pickedId ? hb.byId.get(pickedId) : undefined;
   const picked = pickRaw?.kind === kind ? pickRaw : undefined;
   const selected =
-    picked ??
-    (wide && !shard.pending
-      ? groups.find((g) => g.items.length)?.items[0]
-      : undefined);
+    picked ?? (wide ? groups.find((g) => g.items.length)?.items[0] : undefined);
   const wanted = wide ? selected : undefined;
   const deferred = useDeferredValue(wanted);
   const shown = deferred?.id === wanted?.id ? deferred : undefined;
@@ -260,7 +260,7 @@ export function WikiFinderPage({
           setPickedId("");
           setParam({ q: value, id: undefined });
         }}
-        pending={pending || shard.pending}
+        pending={pending}
         searchLabel={`Szukaj: ${label.toLocaleLowerCase("pl")}`}
         placeholder={config.placeholder}
         groups={groups}
@@ -269,13 +269,7 @@ export function WikiFinderPage({
         onActiveChange={wide ? select : undefined}
         selectInPlace={wide}
         onActivate={(e) => navigate(entryHref(e.id))}
-        empty={
-          shard.retry ? (
-            <WikiLoading retry={shard.retry} />
-          ) : (
-            <EmptyState size="sm">Brak wpisów.</EmptyState>
-          )
-        }
+        empty={<EmptyState size="sm">Brak wpisów.</EmptyState>}
         layout={view === "gallery" ? "gallery" : "list"}
         renderItem={(e, option) => (
           <FinderRow
@@ -295,8 +289,8 @@ export function WikiFinderPage({
           wide ? (
             shown ? (
               <EntryPane key={shown.id} id={shown.id} anchor={anchor} />
-            ) : wanted || shard.pending ? (
-              <WikiLoading />
+            ) : wanted ? (
+              <EmberwakeLoader label="Wczytywanie wpisu…" />
             ) : (
               <EmptyState>Wybierz wpis z listy.</EmptyState>
             )
@@ -341,7 +335,7 @@ function rowPicture(
 function bucket(
   items: WikiSummary[],
   level: FinderLevelDef,
-  hb: ManifestIndex,
+  hb: WikiIndex,
   bookIndex: Map<string, number> | undefined,
 ): [string, WikiSummary[]][] {
   const map = new Map<string, WikiSummary[]>();

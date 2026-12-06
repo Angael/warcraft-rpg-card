@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/** Mounts wiki routes with the real hooks and an injected handbook file loader. */
+/** Mounts wiki routes on the eager handbook data and checks what each page shows. */
 import { act } from "react";
 import { type Root, createRoot } from "react-dom/client";
 import {
@@ -10,28 +10,8 @@ import {
   useNavigate,
 } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { readContentFiles } from "../../../../packages/handbook/scripts/load-content.ts";
 import WikiRoutes from "./WikiRoutes";
-import {
-  createContentFileHooks,
-  createContentFileStore,
-} from "./lib/contentFiles";
-import { manifestIndex } from "./lib/manifest";
 
-const injected = vi.hoisted(() => ({
-  hooks: undefined as ReturnType<typeof createContentFileHooks> | undefined,
-}));
-
-vi.mock("./lib/contentFiles", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./lib/contentFiles")>()),
-  useEntry: (id: string) => injected.hooks!.useEntry(id),
-  useEntries: (ids: readonly string[]) => injected.hooks!.useEntries(ids),
-}));
-
-const content = new Map(
-  readContentFiles().map(({ path, data }) => [path, data]),
-);
-const request = vi.fn(async (path: string) => content.get(path)!);
 let root: Root;
 let container: HTMLDivElement;
 let navigate: NavigateFunction;
@@ -41,12 +21,6 @@ beforeEach(() => {
   const matchMedia = window.matchMedia.bind(window);
   vi.spyOn(window, "matchMedia").mockImplementation((query) =>
     Object.defineProperty(matchMedia(query), "matches", { value: false }),
-  );
-  request.mockReset();
-  injected.hooks = createContentFileHooks(
-    createContentFileStore(manifestIndex, (path) =>
-      content.has(path) ? () => request(path) : undefined,
-    ),
   );
   container = document.createElement("div");
   document.body.append(container);
@@ -81,69 +55,40 @@ it.each([
   ["/", "Warcraft RPG 10.1", "Gnomy"],
   ["/rasy", "Rasy", "Aqir"],
   ["/poziomy-sciezek", "Poziomy ścieżek", "Rycerz · Poziom 1"],
-])(
-  "renders the narrow wiki route %s without content requests",
-  async (path, title, row) => {
-    await open(path);
-    expect(container.querySelector("h1")?.textContent).toBe(title);
-    expect(container.textContent).toContain(row);
-    expect(request).not.toHaveBeenCalled();
-  },
-);
+])("renders the narrow wiki route %s", async (path, title, row) => {
+  await open(path);
+  expect(container.querySelector("h1")?.textContent).toBe(title);
+  expect(container.textContent).toContain(row);
+});
 
 it.each([
-  ["race:gnomy", "Gnomy", "Gnomy Gnomereganu", ["races/gnomy.ts"]],
-  ["class:wojownik", "Wojownik", "Rycerz", ["classes/wojownik.ts"]],
-  [
-    "ability:ksiega_ognia:kula_ognia",
-    "Kula Ognia",
-    "Wystrzeliwujesz we wroga",
-    ["schools/ksiega_ognia.ts"],
-  ],
+  ["race:gnomy", "Gnomy", "Gnomy Gnomereganu"],
+  ["class:wojownik", "Wojownik", "Rycerz"],
+  ["ability:ksiega_ognia:kula_ognia", "Kula Ognia", "Wystrzeliwujesz we wroga"],
   [
     "rule:rozwoj_postaci:poziom_postaci",
     "Poziom postaci",
     "Doświadczenie wymagane do awansu",
-    ["rules.ts", "tables.ts"],
   ],
-] as const)(
-  "loads only the content for %s and its inline children",
-  async (id, title, body, paths) => {
-    await open(`/wpis/${encodeURIComponent(id)}`);
-    expect(container.querySelector("h1")?.textContent).toBe(title);
-    expect(container.textContent).toContain(body);
-    expect(request.mock.calls.flat()).toEqual(paths);
-  },
-);
+] as const)("renders %s with its inline children", async (id, title, body) => {
+  await open(`/wpis/${encodeURIComponent(id)}`);
+  expect(container.querySelector("h1")?.textContent).toBe(title);
+  expect(container.textContent).toContain(body);
+});
 
-it("drops the old entry during navigation and ignores a file that resolves late", async () => {
-  const delayed = "races/arakkoa.ts";
-  let release!: () => void;
-  const gate = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  request.mockImplementation(async (path) => {
-    if (path === delayed) await gate;
-    return content.get(path)!;
-  });
+it("swaps the entry on navigation", async () => {
   const title = () => container.querySelector("h1")?.textContent;
   await open("/wpis/race%3Agnomy");
   expect(title()).toBe("Gnomy");
-
   await act(async () => navigate("/wiki/wpis/race%3Aarakkoa"));
-  expect(container.textContent).toContain("Wczytywanie podręcznika…");
-  expect(title()).toBeUndefined();
-
+  expect(title()).toBe("Arakkoa");
   await act(async () =>
     navigate("/wiki/wpis/ability%3Aksiega_ognia%3Akula_ognia"),
   );
   expect(title()).toBe("Kula Ognia");
+});
 
-  await act(async () => release());
-  expect(title()).toBe("Kula Ognia");
-  expect(request.mock.calls.flat()).toEqual([
-    "races/gnomy.ts",
-    delayed,
-    "schools/ksiega_ognia.ts",
-  ]);
+it("shows not found for an unknown entry", async () => {
+  await open("/wpis/race%3Anieznana");
+  expect(container.textContent).toContain("Nie znaleziono");
 });

@@ -1,28 +1,31 @@
 /**
- * Projects full handbook entries into compact wiki listing and search data.
- * Use in the index generator and browser wiki code that needs the same projections.
+ * Why: projects full handbook entries into the wiki's listing rows (snippets, list meta, fallback
+ * stats, duplicate groups) and search text, built once from the eager handbook entries.
+ * Use in: wikiIndex.ts (the summary index) and search/listing code needing the same projections.
+ * Keep out: React, data imports.
  */
-import { stripLinks } from "./links.ts";
-import type {
-  EntryKind,
-  HandbookEntry,
-  HandbookImage,
-  LabeledFields,
-  Page,
-} from "./types.ts";
+import {
+  type EntryKind,
+  type HandbookEntry,
+  type HandbookImage,
+  type LabeledFields,
+  type Page,
+  stripLinks,
+} from "@wrpg/handbook";
+import { buildBackrefs, buildEntryLookups } from "./entryLookups";
 import {
   abilityMeta,
   activationOf,
   bodyText,
   recipeIngredientLists,
-} from "./wikiEntryText.ts";
+} from "./entryText";
 
 export interface WikiSummary {
   id: string;
   kind: EntryKind;
   name: string;
-  /** Index into WikiManifest.files. */
-  file: number;
+  /** Marks a listing row (full entries have `text`). */
+  summary: true;
   page: Page;
   pageEnd?: Page;
   parentId?: string;
@@ -51,21 +54,8 @@ export interface WikiSummary {
   characteristics?: string[];
   ingredientTeaser?: string;
   itemMeta?: string;
-  /** Full entry text is loaded from the owning file. */
+  /** Full entry text lives on the entry (`wikiIndex` › `getEntry`). */
   text?: never;
-}
-
-export interface WikiManifest {
-  files: string[];
-  retired: Readonly<Record<string, string>>;
-  entries: WikiSummary[];
-}
-
-/** Arrays align with the manifest rows of this kind, in manifest order. */
-export interface WikiSearchShard {
-  text: string[];
-  /** A blank cell means the row has no snippet or the manifest already carries it. */
-  snippets?: string[];
 }
 
 export const RETIRED_ENTRY_IDS: Readonly<Record<string, string>> = {
@@ -152,7 +142,6 @@ function ingredientTeaser(entry: Extract<HandbookEntry, { kind: "recipe" }>) {
 
 export function wikiSummary(
   entry: HandbookEntry,
-  file: number,
   extraAliases: readonly string[] = [],
   snippetText = wikiSnippetText(entry),
 ): WikiSummary {
@@ -170,7 +159,7 @@ export function wikiSummary(
     id: entry.id,
     kind: entry.kind,
     name: entry.name,
-    file,
+    summary: true,
     page: entry.page,
     pageEnd: entry.pageEnd,
     parentId: entry.parentId,
@@ -212,3 +201,33 @@ export function wikiSummary(
         : undefined,
   };
 }
+
+/** Summary rows with shared lookups; entries with the same search text share a `duplicateGroup`. */
+export function buildWikiIndex(
+  entries: readonly HandbookEntry[],
+  aliases: Readonly<Record<string, readonly string[]>> = {},
+) {
+  const firstInGroup = new Map<string, WikiSummary>();
+  const searchText = new Map<string, string>();
+  const summaries = entries.map((entry) => {
+    const summary = wikiSummary(entry, aliases[entry.id]);
+    const text = wikiSearchText(entry);
+    searchText.set(entry.id, text);
+    const key = wikiDuplicateKey(entry, text);
+    const first = firstInGroup.get(key);
+    if (first) {
+      first.duplicateGroup = first.id;
+      summary.duplicateGroup = first.id;
+    } else firstInGroup.set(key, summary);
+    return summary;
+  });
+  const lookups = buildEntryLookups(summaries, RETIRED_ENTRY_IDS);
+  return {
+    ...lookups,
+    /** Folded full text per entry id, for list filters. */
+    searchText,
+    backrefs: buildBackrefs(lookups.entries),
+  };
+}
+
+export type WikiIndex = ReturnType<typeof buildWikiIndex>;

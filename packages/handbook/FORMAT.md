@@ -7,9 +7,10 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
 
 Grants and mechanics live only in the content entries (`content/`). The sheet and engine read
 them through the catalog `src/catalog.ts` computes at import (`HANDBOOK_GRANTS`,
-`ENGINE_ABILITY_INDEX`, `ABILITY_TEXT_INDEX` from `@wrpg/handbook`); there are no generated JSON
-indexes for them. Run `node packages/handbook/scripts/fill-mechanics.ts` after changing entries to
-refresh parsed mechanics and the wiki indexes.
+`ENGINE_ABILITY_INDEX`, `ABILITY_TEXT_INDEX`, `HANDBOOK_ENTRIES` from `@wrpg/handbook`), and the wiki
+builds its index from the same entries; there is no generated JSON. Run
+`node packages/handbook/scripts/fill-mechanics.ts` after changing entries to refresh parsed mechanics.
+Hidden Quick Find synonyms live in `content/searchAliases.ts`.
 
 ## File layout
 

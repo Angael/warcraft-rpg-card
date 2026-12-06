@@ -112,15 +112,7 @@ export function IdentityDetails({
                 ))}
               </Stack>
             ) : null}
-            {prose ? (
-              prose.text ? (
-                <Description text={prose.text} />
-              ) : null
-            ) : (
-              <Text size="sm" color="muted">
-                Wczytywanie opisu z podręcznika…
-              </Text>
-            )}
+            {prose?.text ? <Description text={prose.text} /> : null}
           </Stack>
         </div>
         <Stack gap="xs">

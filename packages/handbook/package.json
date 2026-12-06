@@ -3,11 +3,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./wiki-manifest.json": "./wiki-manifest.json",
-    "./wiki-search/*.json": "./wiki-search/*.json",
-    "./wikiManifest": "./src/wikiManifest.ts",
-    "./wikiEntryText": "./src/wikiEntryText.ts"
+    ".": "./src/index.ts"
   },
   "scripts": {
     "pages": "node scripts/pages.ts",

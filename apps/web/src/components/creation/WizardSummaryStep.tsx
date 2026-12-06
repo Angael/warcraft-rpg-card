@@ -26,7 +26,7 @@ import { memo, useMemo } from "react";
 interface WizardSummaryStepProps {
   characterName: string;
   setCharacterName: (value: string) => void;
-  /** The character creation would make now; null until the handbook (size) has loaded. */
+  /** The character creation would make now; null off the last step. */
   preview: Character | null;
 }
 
@@ -39,12 +39,7 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
     () => (preview ? deriveCharacter(preview) : null),
     [preview],
   );
-  if (!preview || !derived)
-    return (
-      <Text size="sm" color="muted">
-        Wczytywanie danych z podręcznika…
-      </Text>
-    );
+  if (!preview || !derived) return null;
   const skills = Object.entries(derived.skills)
     .filter(([, skill]) => skill.rank > 0)
     .map(([key, skill]) => `${getSkillNameByKey(key)} (${skill.rank})`)

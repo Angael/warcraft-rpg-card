@@ -1,20 +1,17 @@
 /**
  * Why: in-memory handbook index (by id, children, kind, name) plus display helpers (titles, context lines,
  * breadcrumbs, back-references) shared by every wiki view.
- * Use in: wiki pages, quick find and linkify with either manifest rows or full entries.
+ * Use in: wiki pages, quick find and linkify with either summary rows or full entries.
  * Keep out: data imports (keeps this testable) and rules logic.
  */
 import type { EntryKind, HandbookEntry, HandbookImage } from "@wrpg/handbook";
 
 import {
-  RETIRED_ENTRY_IDS,
-  type WikiSummary,
-} from "@wrpg/handbook/wikiManifest";
-import {
   buildBackrefs,
   buildEntryLookups,
   normalizeName,
 } from "./entryLookups";
+import { RETIRED_ENTRY_IDS, type WikiSummary } from "./wikiSummary";
 
 export { RETIRED_ENTRY_IDS, normalizeName };
 
@@ -31,11 +28,11 @@ export interface HandbookIndex {
   byKind: Map<EntryKind, HandbookEntry[]>;
   /** Normalized name → entries (for linking „quoted" names in rules text). */
   byName: Map<string, HandbookEntry[]>;
-  /** Hidden search synonyms by entry id (search-aliases.json); merged with `entry.aliases` by search. */
+  /** Hidden search synonyms by entry id (content/searchAliases.ts); merged with `entry.aliases` by search. */
   aliases: Map<string, string[]>;
 }
 
-/** Shared display fields for loaded entries and manifest rows. */
+/** Shared display fields for full entries and summary rows. */
 export type WikiEntry = HandbookEntry | WikiSummary;
 type EntryById = { byId: ReadonlyMap<string, WikiEntry> };
 
@@ -70,12 +67,12 @@ export function schoolEmblem(
 
 /** First illustration, available on both full entries and summary rows. */
 export function firstImage(entry: WikiEntry): HandbookImage | undefined {
-  return "file" in entry ? entry.image : entry.images?.[0];
+  return "summary" in entry ? entry.image : entry.images?.[0];
 }
 
 export function buildIndex(
   sourceEntries: readonly HandbookEntry[],
-  aliasFile?: Record<string, string[]>,
+  aliasFile?: Readonly<Record<string, readonly string[]>>,
 ): HandbookIndex {
   const aliases = new Map<string, string[]>();
   for (const [id, list] of Object.entries(aliasFile ?? {}))
