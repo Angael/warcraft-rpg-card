@@ -2,6 +2,7 @@ import {
   createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
 } from "@/domain/character/creation";
+import { defaultClassChoices } from "@/domain/character/creationOptions";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
 import {
   CHARACTER_STORAGE_KEY,
@@ -15,15 +16,13 @@ import { describe, expect, it } from "vitest";
 const createSethrakRogue = () =>
   createCharacterFromWizardInput({
     characterName: "Sss",
-    selectedRace: "race:sethrakowie",
+    raceId: "race:sethrakowie",
     originId: "",
-    selectedClass: "class:lotr",
-    selectedPath: "",
-    selectedPathDefinitionPathId: "",
+    classId: "class:lotr",
+    pathId: "",
     baseCharacteristics: createInitialBaseCharacteristics(true),
-    chosenStat: "",
-    chosenAbilityId: "",
-    advancedChoiceIdx: 0,
+    grantChoices: defaultClassChoices("class:lotr"),
+    size: "Średni",
   });
 
 describe("starting duplicate skill refunds", () => {

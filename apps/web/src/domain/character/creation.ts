@@ -1,25 +1,22 @@
-/** Applies wizard selections to a new character before deriving the sheet fields. */
-import { getStartingSize } from "@/data/races";
+/**
+ * Why: turns the creation wizard's picks into a new character. It stores choices only (handbook
+ * identity ids, `grantChoices` picks, base characteristics, size, the optional starter kit);
+ * derive() fills everything the race, origin, class and path grant.
+ * Use in: the creation wizard and tests that need a freshly created character.
+ * Keep out: what the wizard offers (./creationOptions.ts) and rendering.
+ */
 import {
   type ClassStarterKit,
   type StarterKitSelections,
   resolveStarterKitItems,
-} from "@/data/starting/classStarterKits";
+} from "@/data/starterKits";
+import { handbookAbility } from "@/domain/abilities/handbookAbilities";
+import { classFreeBasicPu } from "@/domain/character/creationOptions";
 import {
-  toV1ClassId,
-  toV1OriginId,
-  toV1RaceId,
-} from "@/domain/character/v1IdBridge";
-import {
-  type ZandalariLoaId,
-  setZandalariLoa,
-} from "@/domain/character/zandalariLoa";
-import { classCreationGrantChoices } from "@/domain/engine/inputs";
+  handbookChoiceOptions,
+  skillKeyOf,
+} from "@/domain/engine/handbookGrants";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
-import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/lib/classStartingData";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import { type Character, createDefaultCharacter } from "@/types/character";
@@ -29,30 +26,15 @@ import {
   type Characteristic,
   type ClassId,
   type ClassPathId,
+  type OriginId,
   type RaceId,
+  type Size,
 } from "@/types/enums";
+import { choiceKey } from "@wrpg/handbook";
 
 export const BASE_CHARACTERISTIC_POOL = [
   14, 16, 18, 18, 20, 20, 22, 22, 24,
 ] as const;
-
-export const TESTED_RACE_IDS = new Set<RaceId>([
-  "race:sethrakowie",
-  "race:ludzie",
-  "race:draenei",
-]);
-
-export const TESTED_CLASS_IDS = new Set<ClassId>([
-  "class:druid",
-  "class:wojownik",
-  "class:lotr",
-]);
-
-export const TESTED_CLASS_PATH_IDS = new Set<ClassPathId>([
-  "classPath:druid:druid_kla",
-  "classPath:wojownik:gladiator",
-  "classPath:lotr:truciciel",
-]);
 
 export const statLabel = (stat: string, bonus: number): string => {
   const name = CHARACTERISTIC_NAMES[stat as Characteristic] ?? stat;
@@ -107,19 +89,46 @@ export const getBaseValueOptions = (
     }));
 };
 
-interface CreateCharacterFromWizardInput {
+/** Display labels the class tab still shows for the class picks (the picks themselves are in `grantChoices`). */
+const classCreationLabels = (
+  classId: string,
+  grantChoices: Readonly<Record<string, string>>,
+) => {
+  const picked = (choiceId: string) =>
+    handbookChoiceOptions(classId, choiceId)?.find(
+      (option) => option.id === grantChoices[choiceKey(classId, choiceId)],
+    );
+  const stat = picked("characteristic")?.id.toUpperCase() ?? "";
+  const ability = picked("starter_ability")?.grants.find(
+    (grant) => grant.kind === "ability",
+  );
+  const skills = (picked("advanced_skill")?.grants ?? []).flatMap((grant) => {
+    if (grant.kind !== "skillRank") return [];
+    const key = skillKeyOf(grant.skillId);
+    return key ? [`${getSkillNameByKey(key)} (${grant.rank})`] : [];
+  });
+  return {
+    chosenStat: stat,
+    chosenAbility:
+      ability?.kind === "ability"
+        ? (handbookAbility(ability.abilityId)?.name ?? "")
+        : "",
+    advancedSkillPackage: skills.join(", "),
+    freePUBasic: classFreeBasicPu(classId),
+  };
+};
+
+export interface CreateCharacterFromWizardInput {
   characterName: string;
-  selectedRace: RaceId | "";
-  originId: string;
-  selectedClass: ClassId | "";
-  selectedPath: ClassPathId | "";
-  selectedPathDefinitionPathId: ClassPathId | "";
+  raceId: RaceId | "";
+  originId: OriginId | "";
+  classId: ClassId | "";
+  pathId: ClassPathId | "";
   baseCharacteristics: Record<Characteristic, number | null>;
-  chosenStat: string;
-  chosenAbilityId: string;
-  advancedChoiceIdx: number;
-  /** Zandalari "Kraina Bogów" pick; ignored for other races. */
-  zandalariLoa?: ZandalariLoaId | null;
+  /** Picks inside the race/origin/class grants by `choiceKey` (class characteristic, Loa…). */
+  grantChoices: Readonly<Record<string, string>>;
+  /** From the handbook "Rozmiar" field (./creationOptions.ts › startingSize). */
+  size: Size;
   /** Null: player skips the handbook kit (campaign-adjusted equipment). */
   starterKit?: ClassStarterKit | null;
   starterKitSelections?: StarterKitSelections;
@@ -140,53 +149,24 @@ export const createCharacterFromWizardInput = (
     };
   }
 
-  const legacyClassId = toV1ClassId(input.selectedClass);
-  const classStartingData = getClassStartingData(legacyClassId);
-  const selectedClassAbility = getClassStarterAbilities(
-    legacyClassId,
-  ).choiceGroup.find((ability) => ability.id === input.chosenAbilityId);
-  const advancedSkills =
-    classStartingData?.advancedSkillChoice?.options[input.advancedChoiceIdx] ??
-    [];
-  const legacyRaceId = toV1RaceId(input.selectedRace);
   character = {
     ...character,
     name: input.characterName.trim() || "Nowy Bohater",
-    raceId: input.selectedRace,
+    raceId: input.raceId,
     originId: input.originId,
-    classId: input.selectedClass,
-    classPathId: input.selectedPathDefinitionPathId,
-    pathId: input.selectedPath,
-    physicalAttributes: legacyRaceId
-      ? {
-          ...character.physicalAttributes,
-          size: getStartingSize(
-            legacyRaceId,
-            toV1OriginId(input.originId) || null,
-          ),
-        }
-      : character.physicalAttributes,
+    classId: input.classId,
+    classPathId: input.pathId,
+    pathId: input.pathId,
+    physicalAttributes: { ...character.physicalAttributes, size: input.size },
     resources: {
       ...character.resources,
-      energyName: getDefaultEnergyResourceNameForClass(input.selectedClass),
+      energyName: getDefaultEnergyResourceNameForClass(input.classId),
     },
     characteristics: updatedCharacteristics,
-    classCreationChoices: {
-      chosenStat: input.chosenStat,
-      chosenAbility: selectedClassAbility?.name ?? "",
-      advancedSkillPackage: advancedSkills
-        .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
-        .join(", "),
-      freePUBasic: classStartingData?.freePUBasic ?? 0,
-    },
-    grantChoices: input.selectedClass
-      ? classCreationGrantChoices(
-          input.selectedClass,
-          input.chosenStat,
-          selectedClassAbility?.id,
-          advancedSkills,
-        )
-      : {},
+    classCreationChoices: input.classId
+      ? classCreationLabels(input.classId, input.grantChoices)
+      : character.classCreationChoices,
+    grantChoices: { ...input.grantChoices },
   };
 
   if (input.starterKit) {
@@ -220,10 +200,6 @@ export const createCharacterFromWizardInput = (
   }
 
   // Path level 1 picks and talents stay open: they are derived from the level (progression.ts).
-  if (input.zandalariLoa) {
-    character = setZandalariLoa(character, input.zandalariLoa);
-  }
-
   const created = refreshDerivedFields({ ...character, isCreated: true });
   return {
     ...created,

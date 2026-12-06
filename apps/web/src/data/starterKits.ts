@@ -1,15 +1,15 @@
-import { CLASS_ID, type ClassId } from "@/domain/character/v1IdentityIds";
-
-import type { ArmorPiece, Item, Weapon } from "@/types/schemas";
-
 /**
- * Class starting equipment ("Ekwipunek początkowy").
+ * Why: class starting equipment ("Ekwipunek początkowy") as app data. The handbook prints each kit
+ * only as prose in its class entry ("miecz dwuręczny lub topór jednoręczny + tarcza"), with no item
+ * stats, so the weapons, armour and weights the sheet needs live here, keyed by handbook class id.
  * Source: 10.1.0 class descriptions (pp. 50–56) and equipment tables (pp. 487–492).
  * Use in: the wizard preview and creation's equipment initializer.
  * Unspecified weight stays unset in the equipment notes.
  * The handbook allows the kit to be adjusted for the campaign, so creation
  * treats the whole kit as optional.
  */
+import type { ClassId } from "@/types/enums";
+import type { ArmorPiece, Item, Weapon } from "@/types/schemas";
 
 export interface StarterKitOption {
   /** Stable id within its choice; never rename. */
@@ -88,8 +88,8 @@ const weaponChoice = (options: StarterKitOption[]): StarterKitChoice => ({
   options,
 });
 
-export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
-  [CLASS_ID.wojownik]: {
+export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
+  "class:wojownik": {
     choices: [
       weaponChoice([
         weaponOption("miecz_dwureczny", "Miecz dwuręczny", [twoHandedSword]),
@@ -113,7 +113,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
     ],
     items: [chainmail, rations(5)],
   },
-  [CLASS_ID.paladyn]: {
+  "class:paladyn": {
     choices: [
       weaponChoice([
         weaponOption("miecz_dwureczny", "Miecz dwuręczny", [twoHandedSword]),
@@ -125,7 +125,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
     ],
     items: [chainmail, item("Bandaż", 5, "", 0.1), rations(4)],
   },
-  [CLASS_ID.lowca]: {
+  "class:lowca": {
     choices: [
       weaponChoice([
         weaponOption("dzida_dwureczna", "Dzida dwuręczna", [
@@ -139,7 +139,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
     ],
     items: [rope, item("Pochodnia", 5, "", 0.5), flint, rations(6)],
   },
-  [CLASS_ID.lotr]: {
+  "class:lotr": {
     choices: [
       weaponChoice([
         weaponOption("dwa_sztylety", "2x sztylet", [
@@ -159,7 +159,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
     ],
     items: [item("Wytrych", 1, "", 0.2), rope, rations(4)],
   },
-  [CLASS_ID.kaplan]: {
+  "class:kaplan": {
     choices: [],
     items: [
       staff,
@@ -168,7 +168,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
       rations(4),
     ],
   },
-  [CLASS_ID.mnich]: {
+  "class:mnich": {
     choices: [],
     items: [
       weapon("Broń drzewcowa dwuręczna", "melee", "1d10+1/10 STR", 2.5),
@@ -178,7 +178,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
       rations(5),
     ],
   },
-  [CLASS_ID.druid]: {
+  "class:druid": {
     choices: [],
     items: [
       staff,
@@ -192,7 +192,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
       rations(6),
     ],
   },
-  [CLASS_ID.szaman]: {
+  "class:szaman": {
     choices: [
       weaponChoice([
         weaponOption("maczuga_dwureczna", "Maczuga dwuręczna", [
@@ -206,7 +206,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
     ],
     items: [armor("Napierśnik", "Tułów", 1.25, 2, "lekki pancerz"), rations(5)],
   },
-  [CLASS_ID.czarnoksieznik]: {
+  "class:czarnoksieznik": {
     choices: [],
     items: [
       staff,
@@ -220,7 +220,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
       rations(4),
     ],
   },
-  [CLASS_ID.mag]: {
+  "class:mag": {
     choices: [],
     items: [
       staff,
@@ -229,7 +229,7 @@ export const CLASS_STARTER_KITS: Record<ClassId, ClassStarterKit> = {
       rations(4),
     ],
   },
-  [CLASS_ID.majster]: {
+  "class:majster": {
     choices: [
       weaponChoice([
         weaponOption("mlot_dwureczny", "Młot dwuręczny", [

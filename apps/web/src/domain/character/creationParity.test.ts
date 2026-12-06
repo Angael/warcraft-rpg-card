@@ -10,43 +10,49 @@ import dalinar from "./__fixtures__/v1-saves/dalinar.json";
 import sali from "./__fixtures__/v1-saves/sali.json";
 import zhaara from "./__fixtures__/v1-saves/zhaara.json";
 import {
+  type CreateCharacterFromWizardInput,
   createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
 } from "./creation";
-const humanGladiator = {
-  selectedRace: "race:ludzie",
+import { defaultClassChoices } from "./creationOptions";
+import { ZANDALARI_LOA_CHOICE_KEY } from "./zandalariLoaIds";
+type CreationPick = Pick<
+  CreateCharacterFromWizardInput,
+  "raceId" | "originId" | "classId" | "pathId" | "grantChoices"
+>;
+
+const humanGladiator: CreationPick = {
+  raceId: "race:ludzie",
   originId: "origin:ludzie:krolestwo_stormwind",
-  selectedClass: "class:wojownik",
-  selectedPath: "classPath:wojownik:gladiator",
-  selectedPathDefinitionPathId: "classPath:wojownik:gladiator",
-  chosenStat: "STA",
-} as const;
+  classId: "class:wojownik",
+  pathId: "classPath:wojownik:gladiator",
+  grantChoices: { "class:wojownik/characteristic": "sta" },
+};
 
-const zandalariGladiator = {
+const zandalariGladiator: CreationPick = {
   ...humanGladiator,
-  selectedRace: "race:trolle_zandalari",
+  raceId: "race:trolle_zandalari",
   originId: "",
-  zandalariLoa: "gonk",
-} as const;
+  grantChoices: {
+    ...humanGladiator.grantChoices,
+    [ZANDALARI_LOA_CHOICE_KEY]: "gonk",
+  },
+};
 
-const sethrakRogue = {
-  selectedRace: "race:sethrakowie",
+const sethrakRogue: CreationPick = {
+  raceId: "race:sethrakowie",
   originId: "",
-  selectedClass: "class:lotr",
-  selectedPath: "",
-  selectedPathDefinitionPathId: "",
-  chosenStat: "",
-} as const;
+  classId: "class:lotr",
+  pathId: "",
+  grantChoices: defaultClassChoices("class:lotr"),
+};
 
-const create = (
-  pick: typeof humanGladiator | typeof zandalariGladiator | typeof sethrakRogue,
-) =>
+const create = (pick: CreationPick) =>
   createCharacterFromWizardInput({
     ...pick,
     characterName: "Bohater",
     baseCharacteristics: createInitialBaseCharacteristics(true),
-    chosenAbilityId: "",
-    advancedChoiceIdx: 0,
+    size: "Średni",
   });
 
 const sheet = (character: Character) => {

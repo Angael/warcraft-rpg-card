@@ -3,11 +3,8 @@
  * Use in: the creation wizard class step. The kit is optional because the handbook
  * lets the campaign adjust it; skipping leaves equipment empty for manual entry.
  */
-import type {
-  ClassStarterKit,
-  StarterKitSelections,
-} from "@/data/starting/classStarterKits";
-import { resolveStarterKitItems } from "@/data/starting/classStarterKits";
+import type { ClassStarterKit, StarterKitSelections } from "@/data/starterKits";
+import { resolveStarterKitItems } from "@/data/starterKits";
 import { Chip, Group, Stack, Text } from "@/ui";
 
 interface StarterKitChoiceProps {
