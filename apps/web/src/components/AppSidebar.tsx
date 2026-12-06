@@ -119,7 +119,7 @@ export function AppSidebar({
                     onOpenNotes();
                   }}
                 >
-                  Ostatnie Notatki
+                  Notatki
                 </a>
               }
               titleIcon={<NotebookText size={16} />}
