@@ -1,0 +1,153 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.signedOut {
+  border-color: var(--accent-4);
+  background: color-mix(in srgb, var(--accent-5) 10%, var(--bg-solid));
+}
+
+.signedIn {
+  background: var(--bg-inset);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--tone-accent);
+  background: color-mix(in srgb, var(--accent-5) 18%, transparent);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.synced {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--tone-success);
+}
+
+.synced > svg {
+  flex-shrink: 0;
+}
+
+.google {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 9px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-solid);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 12%, transparent);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.google:hover {
+  border-color: var(--accent-5);
+  background: var(--bg-hover);
+}
+
+.signOut {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.signOut:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.avatar img,
+.initial {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  background: var(--accent-5);
+  color: var(--text-on-tone);
+  font-weight: 700;
+}
+
+.badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-solid);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+@media (max-width: 560px) {
+  .signedOut {
+    flex-wrap: wrap;
+  }
+  .signOut > span {
+    display: none;
+  }
+  .signedOut .google {
+    width: 100%;
+    justify-content: center;
+  }
+}
