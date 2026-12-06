@@ -26,12 +26,8 @@ import {
   derive,
 } from "./derive";
 import { handbookNameOf } from "./handbookUnlocks";
-import {
-  classPathEntry,
-  pathLevelEntry,
-  talentTierEntry,
-} from "./progression";
 import { inputsFromCharacter } from "./inputs";
+import { classPathEntry, pathLevelEntry, talentTierEntry } from "./progression";
 import type { SkillContribution } from "./skills";
 
 export interface V1Derived extends DerivedCharacter {

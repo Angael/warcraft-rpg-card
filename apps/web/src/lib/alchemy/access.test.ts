@@ -1,12 +1,5 @@
 import { setAlchemyRecipeKnown } from "@/domain/character/mutations/alchemy";
-import {
-  applyPathDecisionSelection,
-  buildPathDecisionId,
-  getPathDecisionForLevel,
-  rollbackPathDecisionRecord,
-} from "@/lib/classPathDecisions";
 import { createDefaultCharacter } from "@/types/character";
-import type { PendingPathDecision } from "@/types/classProgression";
 import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import { canLearnAlchemyRecipe } from "./access";
@@ -21,19 +14,10 @@ const poisoner = () => ({
   experience: { ...createDefaultCharacter().experience, level: 13 },
 });
 
-const level13Def = getPathDecisionForLevel(
-  CLASS_ID.lotr,
-  CLASS_PATH_ID.lotr_truciciel,
-  13,
-);
-const level13: PendingPathDecision = {
-  decisionId: buildPathDecisionId(CLASS_PATH_ID.lotr_truciciel, 13),
-  classId: CLASS_ID.lotr,
-  pathId: CLASS_PATH_ID.lotr_truciciel,
-  level: 13,
-  chooseCount: 1,
-  options: level13Def?.options ?? [],
-};
+const pick = (optionId: string) => ({
+  ...poisoner(),
+  pathOptionIds: [`pathOption:lotr:truciciel:13:${optionId}`],
+});
 
 describe("Truciciel level 13 — Prawdziwy Alchemik", () => {
   it("blocks Circle III recipes before the unlock", () => {
@@ -45,16 +29,12 @@ describe("Truciciel level 13 — Prawdziwy Alchemik", () => {
   });
 
   it("does not unlock Circle III via Lepsze Trucizny", () => {
-    const updated = applyPathDecisionSelection(poisoner(), level13, [
-      "truciciel-lepsze-trucizny",
-    ]);
+    const updated = pick("lepsze_trucizny");
     expect(canLearnAlchemyRecipe(updated, CIRCLE_3_RECIPE)).toBe(false);
   });
 
   it("unlocks Circle III and 3 restricted alchemy PU, rolled back cleanly", () => {
-    const updated = applyPathDecisionSelection(poisoner(), level13, [
-      "truciciel-prawdziwy-alchemik",
-    ]);
+    const updated = pick("prawdziwy_alchemik");
     expect(canLearnAlchemyRecipe(updated, CIRCLE_3_RECIPE)).toBe(true);
     const learned = setAlchemyRecipeKnown(updated, CIRCLE_3_RECIPE, true);
     expect(learned.alchemy.knownRecipeIds).toContain(CIRCLE_3_RECIPE);
@@ -68,12 +48,7 @@ describe("Truciciel level 13 — Prawdziwy Alchemik", () => {
     expect(spending.restrictedPU.spent).toBe(Math.min(3, paid));
     expect(spending.totalSpentPU).toBe(Math.max(0, paid - 3));
 
-    const record = learned.pathDecisionHistory.find(
-      (entry) => entry.decisionId === level13.decisionId,
-    );
-    expect(record).toBeDefined();
-    if (!record) return;
-    const rolledBack = rollbackPathDecisionRecord(learned, record);
+    const rolledBack = { ...learned, pathOptionIds: [] };
     expect(
       calculateAlchemyRecipePuSpending(rolledBack).restrictedPU.total,
     ).toBe(0);

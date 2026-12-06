@@ -1,8 +1,3 @@
-import {
-  applyPathDecisionSelection,
-  buildPathDecisionId,
-  getPathDecisionForLevel,
-} from "@/lib/classPathDecisions";
 import { createDefaultCharacter } from "@/types/character";
 import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
@@ -13,25 +8,12 @@ import {
 
 // Free slots come from the engine (#35): Truciciel level 1 "Podstawy Alchemii"
 // states "2 wybrane mikstury 1-wszego Kręgu".
-const poisonerWithBasics = () =>
-  applyPathDecisionSelection(
-    {
-      ...createDefaultCharacter(),
-      classId: CLASS_ID.lotr,
-      pathId: CLASS_PATH_ID.lotr_truciciel,
-    },
-    {
-      decisionId: buildPathDecisionId(CLASS_PATH_ID.lotr_truciciel, 1),
-      classId: CLASS_ID.lotr,
-      pathId: CLASS_PATH_ID.lotr_truciciel,
-      level: 1,
-      chooseCount: 1,
-      options:
-        getPathDecisionForLevel(CLASS_ID.lotr, CLASS_PATH_ID.lotr_truciciel, 1)
-          ?.options ?? [],
-    },
-    ["truciciel-podstawy"],
-  );
+// Level 1 has no choice: reaching it gives all its options.
+const poisonerWithBasics = () => ({
+  ...createDefaultCharacter(),
+  classId: CLASS_ID.lotr,
+  pathId: CLASS_PATH_ID.lotr_truciciel,
+});
 
 describe("alchemy free recipes", () => {
   it("reads free slots from the engine, not the grant ledger", () => {

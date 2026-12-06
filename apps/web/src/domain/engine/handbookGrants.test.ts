@@ -1,7 +1,5 @@
-import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
 import { CLASS_STARTING_DATA } from "@/data/starting/classStartingData";
 import { getRaceStartingData } from "@/data/starting/raceStartingData";
-import { CLASS_TALENT_DEFINITIONS } from "@/data/talents/classTalentData";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { CLASS_ID, RACE_ID, isOriginId } from "@/types/enums";
 import type { HandbookGrants } from "@wrpg/handbook";
@@ -12,7 +10,7 @@ import {
   handbookChoiceOptions,
   skillKeyOf,
 } from "./handbookGrants";
-import { mapV1Id, mapV1PathOption } from "./idMap/idMap";
+import { mapV1Id } from "./idMap/idMap";
 
 /**
  * skill key → "2" (rank) or "+1" (increase), "<key> chance" → "+5"; one map
@@ -131,38 +129,7 @@ const allDifferences = (): string[] => {
       );
     }
   }
-  for (const [pathId, path] of Object.entries(CLASS_PATH_DEFINITIONS)) {
-    for (const decision of path?.decisions ?? []) {
-      for (const option of decision.options) {
-        found.push(
-          ...differences(
-            `path:${pathId}/${option.optionId}`,
-            // v1 path options have no chance grant kind.
-            v1Summary(option.grants?.skillRanks),
-            handbookSummary(mapV1PathOption(pathId, option.optionId) ?? []),
-          ),
-        );
-      }
-    }
-  }
-  for (const [classId, tiers] of Object.entries(CLASS_TALENT_DEFINITIONS)) {
-    for (const tier of tiers ?? []) {
-      for (const option of tier.options) {
-        found.push(
-          ...differences(
-            `talent:${classId}/${option.optionId}`,
-            v1Summary(
-              option.grants?.skillRanks,
-              option.grants?.skillChanceBonuses,
-            ),
-            handbookSummary([
-              mapV1Id("talents", `${classId}/${option.optionId}`),
-            ]),
-          ),
-        );
-      }
-    }
-  }
+  // Path options and talents: v1 data deleted (#35 PR B); the handbook is the only source.
   return found;
 };
 
@@ -183,11 +150,6 @@ const KNOWN_DIFFERENCES = [
   "origin:nagi__syrena sm: v1 -, handbook +1",
   "origin:ogry__ogrzy_magowie sm: v1 -, handbook +1",
   "race:ogry mbb: v1 -, handbook +1",
-  // "Rośnie na poziom wyżej" is one level above the current rank, even past
-  // the purchase cap; v1 grants an absolute rank 1, which adds nothing to a
-  // rank already at 1+.
-  "talent:lotr/treningi_sprawnosciowe akrobatyka: v1 1, handbook +1",
-  "talent:lotr/treningi_sprawnosciowe atletyka: v1 1, handbook +1",
 ];
 
 describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () => {
@@ -195,7 +157,7 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
     expect(allDifferences().sort()).toEqual([...KNOWN_DIFFERENCES].sort());
   });
 
-  it("maps every v1 creation pick, path option and talent to a handbook entry", () => {
+  it("maps every v1 creation pick to a handbook entry", () => {
     const missing: string[] = [];
     for (const raceId of Object.values(RACE_ID)) {
       if (!mapV1Id("races", raceId)) missing.push(`race:${raceId}`);
@@ -207,22 +169,6 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
     }
     for (const classId of Object.values(CLASS_ID)) {
       if (!mapV1Id("classes", classId)) missing.push(`class:${classId}`);
-    }
-    for (const [pathId, path] of Object.entries(CLASS_PATH_DEFINITIONS)) {
-      for (const decision of path?.decisions ?? []) {
-        for (const { optionId } of decision.options) {
-          if (!mapV1PathOption(pathId, optionId)?.length)
-            missing.push(`path:${pathId}/${optionId}`);
-        }
-      }
-    }
-    for (const [classId, tiers] of Object.entries(CLASS_TALENT_DEFINITIONS)) {
-      for (const tier of tiers ?? []) {
-        for (const { optionId } of tier.options) {
-          if (!mapV1Id("talents", `${classId}/${optionId}`))
-            missing.push(`talent:${classId}/${optionId}`);
-        }
-      }
     }
     expect(missing).toEqual([]);
   });

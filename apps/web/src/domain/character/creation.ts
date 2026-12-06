@@ -2,7 +2,6 @@ import type {
   RaceAbilityBook,
   RaceAbilityBookEntry,
 } from "@/data/abilities/races/types";
-import type { ClassPathDecisionDefinition } from "@/data/paths/types";
 import { getStartingSize } from "@/data/races";
 import {
   type ClassStarterKit,
@@ -23,7 +22,6 @@ import {
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
-import { buildPathDecisionId } from "@/lib/classPathDecisions";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle } from "@/lib/grants/engine";
 import {
@@ -31,7 +29,6 @@ import {
   getSkillNameByKey,
   getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
-import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import { type Character, createDefaultCharacter } from "@/types/character";
 import {
@@ -162,7 +159,6 @@ interface CreateCharacterFromWizardInput {
   originAbilities: readonly RaceAbilityBookEntry[];
   classStartingData: ClassStartingData | null;
   classStarterAbilities: ClassStarterAbilities;
-  level1PathDecision: ClassPathDecisionDefinition | null;
   /** Null: player skips the handbook kit (campaign-adjusted equipment). */
   starterKit?: ClassStarterKit | null;
   starterKitSelections?: StarterKitSelections;
@@ -360,25 +356,7 @@ export const createCharacterFromWizardInput = (
     };
   }
 
-  if (input.level1PathDecision) {
-    character = {
-      ...character,
-      pendingPathDecisions: [
-        {
-          decisionId: buildPathDecisionId(
-            input.selectedPathDefinitionPathId,
-            1,
-          ),
-          pathId: input.selectedPathDefinitionPathId,
-          classId: input.selectedClass,
-          level: 1,
-          chooseCount: input.level1PathDecision.chooseCount,
-          options: input.level1PathDecision.options,
-        },
-      ],
-    };
-  }
-
+  // Path level 1 picks and talents stay open: they are derived from the level (progression.ts).
   if (input.zandalariLoa) {
     character = setZandalariLoa(character, input.zandalariLoa);
   }
@@ -386,7 +364,6 @@ export const createCharacterFromWizardInput = (
   // Derived fields (ranks, bonuses, granted abilities) come from derive().
   return refreshDerivedFields({
     ...character,
-    pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(character),
     isCreated: true,
   });
 };

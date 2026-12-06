@@ -8,10 +8,7 @@ import {
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
-import {
-  handbookClassPathId,
-  pathLevelsOf,
-} from "@/domain/engine/progression";
+import { handbookClassPathId, pathLevelsOf } from "@/domain/engine/progression";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";

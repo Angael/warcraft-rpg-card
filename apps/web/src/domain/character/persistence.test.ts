@@ -20,7 +20,7 @@ describe("character persistence boundary", () => {
     character.scratchNotes = "Burza, ognisko, wilki";
 
     const envelope = toPersistedCharacter(character);
-    expect(envelope.character.schemaVersion).toBe(3);
+    expect(envelope.character.schemaVersion).toBe(4);
     const loaded = parseStoredCharacter(envelope);
 
     expect(loaded?.name).toBe("Thrall");

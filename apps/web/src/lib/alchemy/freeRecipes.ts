@@ -1,5 +1,5 @@
 /**
- * Why: calculate free and paid alchemy recipe spending; free recipe slots come from the engine (#35, rebuilt from the handbook), restricted alchemy PU (pointsBonuses.alchemyRecipePu) pays before general PU.
+ * Why: calculate free and paid alchemy recipe spending; free recipe slots come from the engine (#35, rebuilt from the handbook), restricted alchemy PU (engine points.alchemyRecipePu) pays before general PU.
  * Use in: PU spending summaries and alchemy progression displays.
  * Keep out: brewing execution and UI-only formatting.
  */
@@ -59,9 +59,10 @@ export const getAppliedFreeRecipeIds = (character: Character): string[] => {
 };
 
 export const getAlchemyRestrictedPu = (character: Character): number =>
-  Object.values(
-    character.grantLedger.pointsBonuses.alchemyRecipePu ?? {},
-  ).reduce((sum, amount) => sum + Math.max(0, Math.floor(amount)), 0);
+  Math.max(
+    0,
+    Math.floor(deriveFromV1(character).points.alchemyRecipePu?.total ?? 0),
+  );
 
 export interface AlchemyRecipePuEntry {
   recipeId: string;

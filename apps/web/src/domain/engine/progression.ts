@@ -1,3 +1,4 @@
+import { CLASS_PATH_ID, type ClassPathId } from "@/types/enums";
 /**
  * Why: the level-up structure of every class path and talent tree, read from the handbook's eager
  * index (`@wrpg/handbook/ability-text.json` › classPaths / pathLevels / talentTiers), so the
@@ -21,7 +22,6 @@ import type {
 } from "@wrpg/handbook";
 import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
 import { handbookGrantsFor } from "./handbookGrants";
-import { CLASS_PATH_ID, type ClassPathId } from "@/types/enums";
 import { mapV1Id } from "./idMap/idMap";
 
 const INDEX = TEXT_INDEX as unknown as AbilityTextIndex;

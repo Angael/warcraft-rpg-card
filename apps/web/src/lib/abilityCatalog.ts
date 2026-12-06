@@ -4,8 +4,8 @@
  * Keep out: UI state, store writes, and source ability definitions.
  */
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
-import { classPathName } from "@/domain/engine/progression";
 import { RACE_NAME } from "@/data/races";
+import { classPathName } from "@/domain/engine/progression";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
 import type { ClassPathId } from "@/types/enums";
 import type { Ability } from "@/types/schemas";

@@ -7,7 +7,7 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
-import { getPathDecisionForLevel } from "@/lib/classPathDecisions";
+import { progressionOf } from "@/domain/engine/progression";
 import {
   getClassStarterAbilities,
   getClassStartingData,
@@ -113,7 +113,6 @@ describe("character creation helpers", () => {
       originAbilities,
       classStartingData: getClassStartingData(classId),
       classStarterAbilities: getClassStarterAbilities(classId),
-      level1PathDecision: getPathDecisionForLevel(classId, pathId, 1),
       starterKit: null,
       starterKitSelections: {},
     });
@@ -121,7 +120,9 @@ describe("character creation helpers", () => {
     expect(character.isCreated).toBe(true);
     expect(character.name).toBe("Varian");
     expect(character.originId).toBe(originId);
-    expect(character.pendingPathDecisions).toHaveLength(1);
+    expect(progressionOf(character).pendingPathLevelIds).toEqual([
+      "pathLevel:wojownik:gladiator:1",
+    ]);
     expect(
       character.abilities.abilities.some(
         (a) => a.abilityId === "ability:furia:gniew",
@@ -152,7 +153,6 @@ describe("character creation helpers", () => {
       originAbilities: [],
       classStartingData: getClassStartingData(classId),
       classStarterAbilities: getClassStarterAbilities(classId),
-      level1PathDecision: null,
     });
     expect(character.physicalAttributes.size).toBe("Duży");
   });
@@ -182,7 +182,6 @@ describe("character creation helpers", () => {
       originAbilities: [],
       classStartingData: getClassStartingData(classId),
       classStarterAbilities: getClassStarterAbilities(classId),
-      level1PathDecision: null,
       starterKit: null,
       starterKitSelections: {},
     });
@@ -218,7 +217,6 @@ describe("character creation helpers", () => {
       originAbilities: [],
       classStartingData: getClassStartingData(classId),
       classStarterAbilities: getClassStarterAbilities(classId),
-      level1PathDecision: null,
       starterKit: kit,
       starterKitSelections: {
         bron: "topor_tarcza",

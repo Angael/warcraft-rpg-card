@@ -52,9 +52,7 @@ export const migrateV3ToV4 = (
     pathOptionIds: mapped.pathOptionIds,
     talentIds: mapped.talentIds,
     grantChoices: mapped.grantChoices,
-    ...(mapped.unmapped.length > 0
-      ? { legacyDecisions: mapped.unmapped }
-      : {}),
+    ...(mapped.unmapped.length > 0 ? { legacyDecisions: mapped.unmapped } : {}),
     ...(migration ? { migration } : {}),
   };
   return { save: next, report };

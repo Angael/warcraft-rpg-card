@@ -4,7 +4,6 @@
  * granted an ability takes it (and its note) off the sheet.
  */
 import { setAbilityNote } from "@/domain/character/mutations";
-import { rollbackPathDecisionRecord } from "@/lib/classPathDecisions";
 import type { Character } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import sali from "./__fixtures__/v1-exports/sali.json";
@@ -56,12 +55,13 @@ describe("ability notes (v2 save)", () => {
       DRUIDYCZNY_SEN,
       "MG: działa też na bossów",
     );
-    const record = character.pathDecisionHistory.find(
-      (entry) => entry.decisionId === "druid_druid_kla::9",
-    );
-    if (!record) throw new Error("Sali has no level 9 path decision");
-
-    const rolledBack = rollbackPathDecisionRecord(character, record);
+    expect(character.pathOptionIds).toContain(DRUIDYCZNY_SEN);
+    const rolledBack = refreshDerivedFields({
+      ...character,
+      pathOptionIds: character.pathOptionIds.filter(
+        (id) => id !== DRUIDYCZNY_SEN,
+      ),
+    });
     expect(indexOf(rolledBack, DRUIDYCZNY_SEN)).toBe(-1);
     expect(
       toSave(rolledBack).abilities.map((ability) => ability.abilityId),

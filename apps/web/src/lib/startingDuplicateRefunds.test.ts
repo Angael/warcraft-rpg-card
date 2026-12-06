@@ -5,12 +5,6 @@ import {
 } from "@/domain/character/creation";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
 import {
-  applyPathDecisionSelection,
-  buildPathDecisionId,
-  getPathDecisionForLevel,
-  rollbackPathDecisionRecord,
-} from "@/lib/classPathDecisions";
-import {
   getClassStarterAbilities,
   getClassStartingData,
 } from "@/lib/classStartingData";
@@ -42,7 +36,6 @@ const createSethrakRogue = () =>
     originAbilities: [],
     classStartingData: getClassStartingData(CLASS_ID.lotr),
     classStarterAbilities: getClassStarterAbilities(CLASS_ID.lotr),
-    level1PathDecision: null,
   });
 
 describe("starting duplicate skill refunds", () => {
@@ -93,31 +86,20 @@ describe("starting duplicate skill refunds", () => {
   it("refunds the shared rank with a starting path and rolls it back", () => {
     const classId = CLASS_ID.wojownik;
     const pathId = CLASS_PATH_ID.wojownik_gladiator;
-    const level = 1;
-    const definition = getPathDecisionForLevel(classId, pathId, level);
-    if (!definition) throw new Error("Missing Gladiator level 1");
     const base = { ...createDefaultCharacter(), classId, pathId };
     base.skills.parada = { rank: 1 };
 
-    const granted = applyPathDecisionSelection(
-      base,
-      {
-        ...definition,
-        decisionId: buildPathDecisionId(pathId, level),
-        classId,
-        pathId,
-      },
-      ["zawodowiec"],
-    );
+    const granted = {
+      ...base,
+      pathOptionIds: ["pathOption:wojownik:gladiator:1:zawodowiec"],
+    };
     // Ranks are derived (#35): read them from the engine, not the stored cache.
     const rank = (character: typeof granted) =>
       deriveFromV1(character).skills.parada?.rank;
     expect(rank(granted)).toBe(2);
     expect(calculateStartingDuplicateRefundPU(granted).general).toBe(1);
 
-    const [record] = granted.pathDecisionHistory;
-    if (!record) throw new Error("Missing Gladiator decision");
-    const rolledBack = rollbackPathDecisionRecord(granted, record);
+    const rolledBack = { ...granted, pathOptionIds: [] };
     expect(rank(rolledBack)).toBe(1);
     expect(calculateStartingDuplicateRefundPU(rolledBack).general).toBe(0);
   });

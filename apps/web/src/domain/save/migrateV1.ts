@@ -31,7 +31,6 @@
  */
 import { LEGACY_ABILITY_SOURCE, derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
-import { progressionState } from "@/domain/engine/progression";
 import {
   type EngineInputs,
   inputsFromV1Character,
@@ -39,6 +38,7 @@ import {
   v1LegacySkillRanks,
   v1OwnedAbilityIds,
 } from "@/domain/engine/inputs";
+import { progressionState } from "@/domain/engine/progression";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { CHARACTER_SCHEMA_VERSION, type Character } from "@/types/character";
 import { CHARACTERISTICS, CLASS_ID, type ClassId } from "@/types/enums";
@@ -399,7 +399,9 @@ const migrateAbilityOverrides = (
   const catalog =
     getAbilityCatalogEntryById(ability.abilityId) ??
     (ability.abilityId && mapV1Id("abilities", ability.abilityId)
-      ? ({} as Partial<NonNullable<ReturnType<typeof getAbilityCatalogEntryById>>>)
+      ? ({} as Partial<
+          NonNullable<ReturnType<typeof getAbilityCatalogEntryById>>
+        >)
       : undefined);
   if (!catalog || !ability.abilityId) return ability;
   const next: Ability = { ...ability };
