@@ -140,16 +140,16 @@ it("keeps the derived Zandalari creation sheet with Gonk", () => {
   `);
 });
 
-it("preserves starting duplicate refunds for real v1 saves and new creations", () => {
+it("preserves starting duplicate refunds for real v1 saves and new creations", async () => {
   const load = (fixture: unknown) =>
     loadCharacterFromStorage({
       getItem: (key) =>
         key === CHARACTER_STORAGE_KEY ? JSON.stringify(fixture) : null,
     });
   const characters = {
-    dalinar: load(dalinar),
-    sali: load(sali),
-    zhaara: load(zhaara),
+    dalinar: await load(dalinar),
+    sali: await load(sali),
+    zhaara: await load(zhaara),
     humanGladiator: create(humanGladiator),
     zandalariGladiator: create(zandalariGladiator),
     sethrakRogue: create(sethrakRogue),

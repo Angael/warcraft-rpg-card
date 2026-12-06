@@ -5,7 +5,7 @@
  * picks become grant choice picks, unmapped decisions are kept and reported.
  */
 import { describe, expect, it } from "vitest";
-import { parseStoredCharacter } from "../persist";
+import { parseStoredCharacterAsync } from "../persist";
 import { SAVE_VERSION, type SaveV3, toSave } from "../saveV2";
 import { migrateV3ToV4 } from "./v3ToV4";
 
@@ -62,9 +62,9 @@ describe("v3 → v4 save migration", () => {
       expect(restMigrated).toEqual(restExpected);
       expect((b as string[]).slice(0, (a as string[]).length)).toEqual(a);
     });
-    it(`loads ${name} through persist and writes the latest save`, () => {
+    it(`loads ${name} through persist and writes the latest save`, async () => {
       const save = structuredClone((v3[path] as { default: SaveV3 }).default);
-      const character = parseStoredCharacter({ character: save });
+      const character = await parseStoredCharacterAsync({ character: save });
       expect(character).not.toBeNull();
       const written = toSave(character!) as unknown as Record<string, unknown>;
       expect(written.schemaVersion).toBe(SAVE_VERSION);
@@ -119,7 +119,7 @@ describe("v3 → v4 save migration", () => {
     expect(save.talentIds).toEqual(["talent:wojownik:5:krzykacz"]);
   });
 
-  it("keeps and reports a decision with no handbook counterpart", () => {
+  it("keeps and reports a decision with no handbook counterpart", async () => {
     const { save, report } = migrateV3ToV4(
       withDecisions(
         [decision("wojownik_gladiator", 4, "no-such-option")],
@@ -153,7 +153,7 @@ describe("v3 → v4 save migration", () => {
     ]);
     expect(save.migration).toMatchObject({ from: 3, v1Backup: null });
     // Kept through a load → save round trip.
-    const character = parseStoredCharacter({ character: save });
+    const character = await parseStoredCharacterAsync({ character: save });
     expect(character && toSave(character).legacyDecisions).toEqual(
       save.legacyDecisions,
     );

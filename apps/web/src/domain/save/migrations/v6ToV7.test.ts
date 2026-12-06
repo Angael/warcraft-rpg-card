@@ -1,7 +1,7 @@
 /** Covers alchemy references in v6 saves and in the shared load path. */
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
-import { parseStoredCharacter } from "../persist";
+import { parseStoredCharacterAsync } from "../persist";
 import { SAVE_V6_VERSION, SAVE_VERSION, type SaveV6, toSave } from "../saveV2";
 import { migrateV6ToV7 } from "./v6ToV7";
 
@@ -17,7 +17,7 @@ const INGREDIENT = "ingredient:dziki_zelazno_kwiat";
 const QUEST_PREFIX = "ability:ksiega_tajemnic_alchemicznych:";
 
 describe("v6 → v7 alchemy migration", () => {
-  it("maps recipes, stock, all four quests and the mirrored inventory without mutating v6", () => {
+  it("maps recipes, stock, all four quests and the mirrored inventory without mutating v6", async () => {
     const input: SaveV6 = {
       ...v6,
       alchemy: {
@@ -75,7 +75,10 @@ describe("v6 → v7 alchemy migration", () => {
     ]);
     expect(report).toEqual([]);
     expect(input).toEqual(original);
-    const character = parseStoredCharacter({ character: input }, { now });
+    const character = await parseStoredCharacterAsync(
+      { character: input },
+      { now },
+    );
     expect(character?.alchemy).toMatchObject({
       brewedPotionStockByRecipeId: { [RECIPE]: 2 },
     });

@@ -1,6 +1,7 @@
 import { setSkillRank } from "@/domain/character/mutations";
 import {
   parseStoredCharacter,
+  parseStoredCharacterAsync,
   toPersistedCharacter,
 } from "@/domain/save/persist";
 import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
@@ -22,7 +23,9 @@ import { LEGACY_SKILL_GRANT_SOURCE } from "./derive";
 
 // A v1 save of a level-10 Wojownik, loaded (migrated to v2); rule data gives
 // Parada 1 (class grant).
-const load = (edit: (character: V1CharacterRecord) => void): Character => {
+const load = async (
+  edit: (character: V1CharacterRecord) => void,
+): Promise<Character> => {
   const character = {
     ...createDefaultCharacter(),
     grantLedger: createEmptyGrantLedger(),
@@ -34,7 +37,9 @@ const load = (edit: (character: V1CharacterRecord) => void): Character => {
   character.isCreated = true;
   character.experience.level = 10;
   edit(character);
-  const parsed = parseStoredCharacter(JSON.parse(JSON.stringify(character)));
+  const parsed = await parseStoredCharacterAsync(
+    JSON.parse(JSON.stringify(character)),
+  );
   if (!parsed) throw new Error("save did not parse");
   return parsed;
 };
@@ -43,8 +48,8 @@ const parada = (character: Character) =>
   deriveCharacter(character).skills["skill:parada"];
 
 describe("handbook skill grants on the sheet path", () => {
-  it("keeps a ledger grant above the handbook as a legacy floor, with a bought level on top", () => {
-    const character = load((c) => {
+  it("keeps a ledger grant above the handbook as a legacy floor, with a bought level on top", async () => {
+    const character = await load((c) => {
       c.skills[v1SkillKeyFromHandbook("skill:parada")] = { rank: 3 };
       c.grantLedger.skillRankGrantsByKey[
         v1SkillKeyFromHandbook("skill:parada")
@@ -73,8 +78,8 @@ describe("handbook skill grants on the sheet path", () => {
     });
   });
 
-  it("refunds a bought level the handbook grant covers", () => {
-    const character = load((c) => {
+  it("refunds a bought level the handbook grant covers", async () => {
+    const character = await load((c) => {
       c.skills[v1SkillKeyFromHandbook("skill:parada")] = { rank: 3 };
       c.grantLedger.skillRankGrantsByKey[
         v1SkillKeyFromHandbook("skill:parada")
@@ -92,8 +97,8 @@ describe("handbook skill grants on the sheet path", () => {
     );
   });
 
-  it("reads back a typed rank as bought levels, above a legacy floor too", () => {
-    const character = load((c) => {
+  it("reads back a typed rank as bought levels, above a legacy floor too", async () => {
+    const character = await load((c) => {
       c.skills[v1SkillKeyFromHandbook("skill:parada")] = { rank: 2 };
       c.grantLedger.skillRankGrantsByKey[
         v1SkillKeyFromHandbook("skill:parada")
@@ -119,9 +124,9 @@ describe("handbook skill grants on the sheet path", () => {
     });
   });
 
-  it("buys one level above a free level, not two", () => {
+  it("buys one level above a free level, not two", async () => {
     // "Magia w Żyłach": SM (1) from nothing; one typed level up is one level.
-    const elf = load((c) => {
+    const elf = await load((c) => {
       c.raceId = "wysokie_elfy";
       c.originId = "";
     });
@@ -142,8 +147,8 @@ describe("handbook skill grants on the sheet path", () => {
     });
   });
 
-  it("buys a level from inside an Immer draft, as the store calls it", () => {
-    const elf = load((c) => {
+  it("buys a level from inside an Immer draft, as the store calls it", async () => {
+    const elf = await load((c) => {
       c.raceId = "wysokie_elfy";
       c.originId = "";
     });
@@ -160,8 +165,8 @@ describe("handbook skill grants on the sheet path", () => {
     });
   });
 
-  it("reads stored bought levels, not the v1 rank, and keeps them through v1 rank writes", () => {
-    const character = load((c) => {
+  it("reads stored bought levels, not the v1 rank, and keeps them through v1 rank writes", async () => {
+    const character = await load((c) => {
       c.skills[v1SkillKeyFromHandbook("skill:parada")] = {
         rank: 0,
         boughtLevels: [3, 2, 9, 2],
@@ -185,9 +190,9 @@ describe("v1 hand-edited bonuses", () => {
     c.skillChanceBonusesByKey[v1SkillKeyFromHandbook("skill:unik")] = 5;
   };
 
-  it("adds residual characteristic and chance bonuses on load", () => {
-    const plain = deriveCharacter(load(() => {}));
-    const edited = deriveCharacter(load(edit));
+  it("adds residual characteristic and chance bonuses on load", async () => {
+    const plain = deriveCharacter(await load(() => {}));
+    const edited = deriveCharacter(await load(edit));
     expect(edited.characteristics.AGY.total).toBe(
       plain.characteristics.AGY.total + 10,
     );
@@ -199,8 +204,8 @@ describe("v1 hand-edited bonuses", () => {
     );
   });
 
-  it("keeps them after a later edit", () => {
-    const edited = load(edit);
+  it("keeps them after a later edit", async () => {
+    const edited = await load(edit);
     const before = deriveCharacter(edited);
     const after = deriveCharacter(setSkillRank(edited, "skill:unik", 1));
     expect(after.characteristics.AGY.total).toBe(
@@ -213,8 +218,8 @@ describe("v1 hand-edited bonuses", () => {
 });
 
 describe("v1 ledger stat grants above the handbook (legacy floor)", () => {
-  it("keeps a ledger stat grant above the handbook; chance grants come from the handbook", () => {
-    const character = load((c) => {
+  it("keeps a ledger stat grant above the handbook; chance grants come from the handbook", async () => {
+    const character = await load((c) => {
       // An old save whose class stat and chance grants differ from rule data.
       c.grantLedger.statBonuses.STR = { "class:wojownik": 7 };
       c.characteristics.STR.bonus = 7;

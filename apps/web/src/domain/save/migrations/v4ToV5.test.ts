@@ -1,7 +1,7 @@
 /** Verifies identity and class-choice migration across old saves. */
 import { isClassId, isClassPathId, isOriginId, isRaceId } from "@/types/enums";
 import { describe, expect, it } from "vitest";
-import { parseStoredCharacter, toPersistedCharacter } from "../persist";
+import { parseStoredCharacterAsync, toPersistedCharacter } from "../persist";
 import { SAVE_VERSION, type SaveV4 } from "../saveV2";
 import { migrateV4ToV5 } from "./v4ToV5";
 
@@ -18,8 +18,8 @@ const now = "2026-12-06T00:00:00.000Z";
 describe("v4 → v5 save migration", () => {
   it.each(Object.entries(fixtures))(
     "loads %s and writes handbook identities",
-    (_name, fixture) => {
-      const character = parseStoredCharacter(fixture, { now });
+    async (_name, fixture) => {
+      const character = await parseStoredCharacterAsync(fixture, { now });
       expect(character).not.toBeNull();
       if (!character) return;
       const { character: save, meta } = toPersistedCharacter(character, now);
@@ -29,7 +29,7 @@ describe("v4 → v5 save migration", () => {
       expect(isClassId(save.classId)).toBe(true);
       expect(save.originId === "" || isOriginId(save.originId)).toBe(true);
       expect(save.pathId === "" || isClassPathId(save.pathId)).toBe(true);
-      expect(parseStoredCharacter(save, { now })).toMatchObject({
+      expect(await parseStoredCharacterAsync(save, { now })).toMatchObject({
         raceId: save.raceId,
         originId: save.originId,
         classId: save.classId,
@@ -54,7 +54,7 @@ describe("v4 → v5 save migration", () => {
     expect(migrateV4ToV5(result.save, now)).toEqual(result);
   });
 
-  it("keeps an unknown ID verbatim, reports it once and leaves blank IDs alone", () => {
+  it("keeps an unknown ID verbatim, reports it once and leaves blank IDs alone", async () => {
     const { migration: _previous, ...base } = dalinar;
     const v4 = { ...base, raceId: "constructor", originId: "", pathId: "" };
     const result = migrateV4ToV5(v4, now);
@@ -78,7 +78,7 @@ describe("v4 → v5 save migration", () => {
       save: result.save,
       report: [],
     });
-    const parsed = parseStoredCharacter(v4, { now });
+    const parsed = await parseStoredCharacterAsync(v4, { now });
     expect(parsed).not.toBeNull();
     if (parsed)
       expect(toPersistedCharacter(parsed, now).character.raceId).toBe(

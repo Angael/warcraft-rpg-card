@@ -1,77 +1,51 @@
 /**
- * Why: read and write saves in every place they live (localStorage,
- * cloud, JSON export/import) during the v1 → v2 rollout (#35).
- * - Writes are always the latest version (v7): `{ meta: { savedAt, saveHash,
- *   schemaVersion: 7 }, character: SaveV7 }`. `character` keeps name/raceId/classId/
- *   characterImageUrl at the top, so the cloud character list reads it unchanged.
- * - Reads accept v7, v6, v5, v4, v3, v2 and v1 (schemaVersion missing or 1). A v3 record
- *   goes through ./migrations/v3ToV4.ts, a v2 record through v2ToV3 first. The v4,
- *   v5 and v6 steps finish the upgrade to v7. A v1 record is migrated (./migrateV1.ts, which ends with the same steps)
- *   and the report is stored in the save.
- * Older open tabs: a tab opened before the deploy keeps running v1 code and
- *   may still write a v1 save under the same localStorage key or cloud
- *   document (it never re-reads storage, so it can't load v2). Newer code
- *   writes a mirror of every v2 save next to it (localStorage
- *   `V2_MIRROR_KEY`, or `cloudMirrorKey(uid, slug)` for a cloud character).
- *   On load, a v1 record next to a v2 mirror means an older tab wrote after
- *   us: the v1 record is the player's latest edit, so it is migrated again,
- *   but the report gets a `staleTabWrite` item and the replaced v2 save is
- *   kept in `migration.replacedV2`. So an old tab's write is never silently
- *   taken for the whole truth, and v2-only data (modifiers added since)
- *   stays recoverable. Without a mirror (another device) a v1 record is
- *   just migrated (and reported) like a first migration.
- * Use in: the character store, characterSync, useAuthStore.
- * Keep out: Cloud API calls (store/cloudCharacterRepository.ts) and the
- *   save shape (./saveV2.ts).
+ * Reads and writes character saves in localStorage, the cloud and JSON files.
+ * parseStoredCharacter reads v7 synchronously. needsStoredCharacterMigration
+ * identifies older records, which parseStoredCharacterAsync upgrades on demand.
+ * loadCharacterFromStorage returns a promise only when a migration is needed.
+ * Mirrors preserve the previous save when an older tab overwrites it with v1.
  */
-import {
-  CHARACTER_SCHEMA_VERSION,
-  type Character,
-  createDefaultCharacter,
-} from "@/types/character";
-import type { MigrationReportItem } from "@/types/saveMigration";
-import { migrateV1 } from "./migrateV1";
-import { storedIdentityId } from "./migrations/identityId";
-import { migrateV2ToV3 } from "./migrations/v2ToV3";
-import { migrateV3ToV4 } from "./migrations/v3ToV4";
-import { migrateV4ToV5 } from "./migrations/v4ToV5";
-import { migrateV5ToV6 } from "./migrations/v5ToV6";
-import { migrateV6ToV7 } from "./migrations/v6ToV7";
+import { type Character, createDefaultCharacter } from "@/types/character";
 import {
   SAVE_VERSION,
   type SaveV7,
   characterFromSave,
   isSave,
-  isSaveV2,
-  isSaveV3,
-  isSaveV4,
-  isSaveV5,
-  isSaveV6,
   toSave,
 } from "./saveV2";
-import { parseV1Character } from "./v1/persistence";
+import { recordOf } from "./storedCharacterRecord";
 
 interface StoredCharacterIdentity {
   raceId?: string;
   classId?: string;
+  schemaVersion?: number;
 }
 
-/** Normalizes identity metadata from cloud listings, which can include older saves. */
-export const normalizeStoredCharacterIdentity = <
+/** Older cloud listing rows may still use unqualified v1 identity IDs. */
+export const normalizeStoredCharacterIdentity = async <
   T extends StoredCharacterIdentity,
 >(
   summary: T,
-): Omit<T, keyof StoredCharacterIdentity> & StoredCharacterIdentity => ({
-  ...summary,
-  raceId:
-    typeof summary.raceId === "string"
-      ? storedIdentityId("races", summary.raceId)
-      : undefined,
-  classId:
-    typeof summary.classId === "string"
-      ? storedIdentityId("classes", summary.classId)
-      : undefined,
-});
+): Promise<
+  Omit<T, keyof StoredCharacterIdentity> & StoredCharacterIdentity
+> => {
+  const raceId =
+    typeof summary.raceId === "string" ? summary.raceId : undefined;
+  const classId =
+    typeof summary.classId === "string" ? summary.classId : undefined;
+  const hasLegacyId = [raceId, classId].some((id) => id && !id.includes(":"));
+  if (!hasLegacyId || (summary.schemaVersion ?? 1) >= SAVE_VERSION) {
+    return { ...summary, raceId, classId };
+  }
+  const { storedIdentityId } = await import("./migrations/identityId");
+  return {
+    ...summary,
+    raceId:
+      raceId === undefined ? undefined : storedIdentityId("races", raceId),
+    classId:
+      classId === undefined ? undefined : storedIdentityId("classes", classId),
+  };
+};
 
 export const CHARACTER_STORAGE_KEY = "wow-rpg-character";
 /** The last v2 save this browser wrote (older tabs don't know this key). */
@@ -132,19 +106,6 @@ export const toPersistedCharacter = (
   };
 };
 
-const recordOf = (value: unknown): Record<string, unknown> | null => {
-  if (!value || typeof value !== "object") return null;
-  const candidate = value as { character?: unknown };
-  if (candidate.character && typeof candidate.character === "object")
-    return candidate.character as Record<string, unknown>;
-  return value as Record<string, unknown>;
-};
-
-const savedAtOf = (value: unknown): string | undefined => {
-  const meta = (value as { meta?: { savedAt?: unknown } } | null)?.meta;
-  return typeof meta?.savedAt === "string" ? meta.savedAt : undefined;
-};
-
 /** Called once per v1 → v2 migration (analytics). */
 export type OnMigrated = (character: Character) => void;
 
@@ -155,65 +116,31 @@ export interface ParseOptions {
   now?: string;
 }
 
-/** Reads a stored or imported save (v2, or v1 migrated); null when it isn't one. */
-export const parseStoredCharacter = (
+/** Reads a current-version save synchronously, or returns null. */
+export const parseStoredCharacter = (value: unknown): Character | null => {
+  const record = recordOf(value);
+  return isSave(record) ? characterFromSave(record) : null;
+};
+
+/** Unversioned character records predate schemaVersion and are treated as v1. */
+export const needsStoredCharacterMigration = (value: unknown): boolean => {
+  const record = recordOf(value);
+  if (!record) return false;
+  const { schemaVersion } = record;
+  return schemaVersion === undefined
+    ? typeof record.name === "string"
+    : typeof schemaVersion === "number" && schemaVersion < SAVE_VERSION;
+};
+
+export const parseStoredCharacterAsync = async (
   value: unknown,
   options: ParseOptions = {},
-): Character | null => {
-  const record = recordOf(value);
-  if (!record) return null;
-  if (isSave(record)) return characterFromSave(record);
-  const v3 = isSaveV2(record)
-    ? migrateV2ToV3(record, options.now).save
-    : record;
-  const v4 = isSaveV3(v3) ? migrateV3ToV4(v3, options.now).save : v3;
-  const v5 = isSaveV4(v4) ? migrateV4ToV5(v4, options.now).save : v4;
-  const v6 = isSaveV5(v5) ? migrateV5ToV6(v5, options.now).save : v5;
-  if (isSaveV6(v6))
-    return characterFromSave(migrateV6ToV7(v6, options.now).save);
-  const version = record.schemaVersion;
-  if (
-    version !== undefined &&
-    !(typeof version === "number" && version < CHARACTER_SCHEMA_VERSION)
-  ) {
-    // A newer or unknown format: refuse rather than misread it.
-    return null;
-  }
-  const v1 = parseV1Character(value);
-  if (!v1) return null;
-
-  const extra: MigrationReportItem[] = [];
-  let replacedV2: unknown;
-  const mirrorSave = recordOf(options.mirror);
-  if (
-    mirrorSave &&
-    (isSave(mirrorSave) ||
-      isSaveV6(mirrorSave) ||
-      isSaveV5(mirrorSave) ||
-      isSaveV4(mirrorSave) ||
-      isSaveV3(mirrorSave) ||
-      isSaveV2(mirrorSave))
-  ) {
-    // An older tab wrote v1 after this browser wrote v2.
-    const { migration: _old, ...replaced } = mirrorSave;
-    replacedV2 = replaced;
-    extra.push({
-      kind: "staleTabWrite",
-      id: "save",
-      oldValue: savedAtOf(options.mirror) ?? null,
-      newValue: savedAtOf(value) ?? null,
-      action: "flagged",
-    });
-  }
-  const { character } = migrateV1(
-    v1,
-    structuredClone(record),
-    options.now,
-    extra,
-    replacedV2,
-  );
-  options.onMigrated?.(character);
-  return character;
+): Promise<Character | null> => {
+  if (!needsStoredCharacterMigration(value)) return parseStoredCharacter(value);
+  const { migrateLegacySave } = await import("./migrateLegacySave");
+  const result = migrateLegacySave(value, options);
+  if (result?.migratedV1) options.onMigrated?.(result.character);
+  return result?.character ?? null;
 };
 
 export const createDefaultLoadedCharacter = (): Character =>
@@ -230,31 +157,61 @@ const readJson = (storage: Pick<Storage, "getItem">, key: string): unknown => {
 };
 
 export const loadCharacterFromStorage = (
-  storage: Pick<Storage, "getItem"> | undefined = globalThis.localStorage,
+  storage:
+    | (Pick<Storage, "getItem"> & Partial<Pick<Storage, "setItem">>)
+    | undefined = undefined,
   onMigrated?: OnMigrated,
-): Character => {
-  if (!storage) return createDefaultLoadedCharacter();
-  try {
-    const stored = storage.getItem(CHARACTER_STORAGE_KEY);
-    if (!stored) return createDefaultLoadedCharacter();
-    const parsed = parseStoredCharacter(JSON.parse(stored), {
-      mirror: readJson(storage, V2_MIRROR_KEY),
-      onMigrated,
-    });
-    if (parsed) return parsed;
+): Character | Promise<Character> => {
+  const useDefaultIfInvalid = (character: Character | null): Character => {
+    if (character) return character;
     console.warn("Invalid stored character, using default");
     return createDefaultLoadedCharacter();
-  } catch (error) {
+  };
+  const recover = (error: unknown): Character => {
     console.error("Error loading character from storage:", error);
     return createDefaultLoadedCharacter();
+  };
+
+  try {
+    const target = storage ?? globalThis.localStorage;
+    if (!target) return createDefaultLoadedCharacter();
+    const stored = target.getItem(CHARACTER_STORAGE_KEY);
+    if (!stored) return createDefaultLoadedCharacter();
+    const value: unknown = JSON.parse(stored);
+    if (!needsStoredCharacterMigration(value)) {
+      return useDefaultIfInvalid(parseStoredCharacter(value));
+    }
+    let migratedV1 = false;
+    return parseStoredCharacterAsync(value, {
+      mirror: readJson(target, V2_MIRROR_KEY),
+      onMigrated: () => {
+        migratedV1 = true;
+      },
+    })
+      .then((character) => {
+        // Another tab may have replaced this save while the chunk was loading.
+        if (target.getItem(CHARACTER_STORAGE_KEY) !== stored) {
+          return loadCharacterFromStorage(target, onMigrated);
+        }
+        if (character) {
+          if (migratedV1) onMigrated?.(character);
+          saveCharacterToStorage(character, target);
+        }
+        return useDefaultIfInvalid(character);
+      })
+      .catch(recover);
+  } catch (error) {
+    return recover(error);
   }
 };
 
 export const saveCharacterToStorage = (
   character: Character,
-  storage: Pick<Storage, "setItem"> | undefined = globalThis.localStorage,
+  storage:
+    | Partial<Pick<Storage, "setItem">>
+    | undefined = globalThis.localStorage,
 ): void => {
-  if (!storage) return;
+  if (!storage?.setItem) return;
   try {
     const serialized = JSON.stringify(toPersistedCharacter(character));
     storage.setItem(CHARACTER_STORAGE_KEY, serialized);

@@ -1,5 +1,6 @@
 import {
   parseStoredCharacter,
+  parseStoredCharacterAsync,
   toPersistedCharacter,
 } from "@/domain/save/persist";
 import { SAVE_VERSION } from "@/domain/save/saveV2";
@@ -32,24 +33,24 @@ describe("character persistence boundary", () => {
     expect(loaded?.migration).toBeUndefined();
   });
 
-  it("loads a raw v1 character object without an envelope (migrated)", () => {
+  it("loads a raw v1 character object without an envelope (migrated)", async () => {
     const raw = v1Record();
     raw.name = "Jaina";
 
-    const loaded = parseStoredCharacter(raw);
+    const loaded = await parseStoredCharacterAsync(raw);
 
     expect(loaded?.name).toBe("Jaina");
     expect(loaded?.schemaVersion).toBe(2);
     expect(loaded?.migration?.from).toBe(1);
   });
 
-  it("migrates legacy string notes and missing isCreated", () => {
+  it("migrates legacy string notes and missing isCreated", async () => {
     const legacy = v1Record();
     legacy.isCreated = undefined;
     legacy.notes = "stara notatka";
     legacy.schemaVersion = undefined;
 
-    const loaded = parseStoredCharacter(legacy);
+    const loaded = await parseStoredCharacterAsync(legacy);
 
     expect(loaded?.isCreated).toBe(true);
     expect(loaded?.notes).toHaveLength(1);
@@ -57,17 +58,17 @@ describe("character persistence boundary", () => {
     expect(loaded?.scratchNotes).toBe("");
   });
 
-  it("migrates legacy origin labels to persisted origin IDs", () => {
+  it("migrates legacy origin labels to persisted origin IDs", async () => {
     const legacy = v1Record();
     legacy.raceId = "ludzie";
     legacy.originId = "KRÓLESTWO STORMWIND";
 
-    const loaded = parseStoredCharacter(legacy);
+    const loaded = await parseStoredCharacterAsync(legacy);
 
     expect(loaded?.originId).toBe("origin:ludzie:krolestwo_stormwind");
   });
 
-  it("keeps a v1 hand-edited Kondycja maximum as a modifier, once", () => {
+  it("keeps a v1 hand-edited Kondycja maximum as a modifier, once", async () => {
     const legacy = v1Record() as unknown as ReturnType<
       typeof createDefaultCharacter
     >;
@@ -75,7 +76,7 @@ describe("character persistence boundary", () => {
     legacy.skills[v1SkillKeyFromHandbook("skill:atletyka")] = { rank: 5 };
     legacy.resources.maxStaminaBonus = 2;
 
-    const migrated = parseStoredCharacter(legacy);
+    const migrated = await parseStoredCharacterAsync(legacy);
     expect(migrated?.resources.stamina.max).toBe(9);
     expect(migrated?.modifiers).toContainEqual(
       expect.objectContaining({

@@ -1,7 +1,7 @@
 /** Exercises v5 skill migration through the pure step and the shared load path. */
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
-import { parseStoredCharacter } from "../persist";
+import { parseStoredCharacterAsync } from "../persist";
 import {
   SAVE_V5_VERSION,
   SAVE_V6_VERSION,
@@ -56,7 +56,7 @@ describe("v5 → v6 skill migration", () => {
     expect(input.skills["pierwsza-pomoc"]).toEqual({ boughtLevels: [2] });
   });
 
-  it("flags an unknown skill key and preserves it when re-saving", () => {
+  it("flags an unknown skill key and preserves it when re-saving", async () => {
     const input: SaveV5 = {
       ...v5,
       skills: { "unknown-skill": { boughtLevels: [1] } },
@@ -74,7 +74,10 @@ describe("v5 → v6 skill migration", () => {
       },
     ]);
     expect(save.migration?.report).toContainEqual(report[0]);
-    const character = parseStoredCharacter({ character: input }, { now });
+    const character = await parseStoredCharacterAsync(
+      { character: input },
+      { now },
+    );
     expect(character).not.toBeNull();
     if (!character) return;
     expect(toSave(character)).toMatchObject({
@@ -90,7 +93,7 @@ describe("v5 → v6 skill migration", () => {
     expect(repeated.report).toEqual([]);
   });
 
-  it("rewrites v1 skill picks while preserving existing and unrelated option IDs", () => {
+  it("rewrites v1 skill picks while preserving existing and unrelated option IDs", async () => {
     const input: SaveV5 = {
       ...v5,
       classId: "class:lowca",
@@ -107,7 +110,7 @@ describe("v5 → v6 skill migration", () => {
       "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
     });
     expect(report).toEqual([]);
-    const character = parseStoredCharacter(input, { now });
+    const character = await parseStoredCharacterAsync(input, { now });
     expect(
       character?.skills["skill:mistrzostwo_broni_strzeleckiej"]?.rank,
     ).toBeGreaterThanOrEqual(2);

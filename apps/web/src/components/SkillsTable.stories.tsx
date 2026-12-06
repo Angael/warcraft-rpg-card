@@ -1,5 +1,5 @@
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
-import { parseStoredCharacter } from "@/domain/save/persist";
+import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import { useCharacterStore } from "@/store/characterStore";
 import { type Character, createDefaultCharacter } from "@/types/character";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -7,27 +7,21 @@ import { type ReactNode, useLayoutEffect } from "react";
 import { SkillsTable } from "./SkillsTable";
 
 function CharacterFixture({
-  make,
+  character,
   children,
 }: {
-  make: () => Character;
+  character: Character;
   children: ReactNode;
 }) {
   useLayoutEffect(() => {
     const previous = useCharacterStore.getState().character;
-    useCharacterStore.setState({ character: make() });
+    useCharacterStore.setState({ character });
     return () => {
       useCharacterStore.setState({ character: previous });
     };
-  }, [make]);
+  }, [character]);
   return children;
 }
-
-const withCharacter = (make: () => Character) => (Story: () => ReactNode) => (
-  <CharacterFixture make={make}>
-    <Story />
-  </CharacterFixture>
-);
 
 const meta = {
   title: "Composites/Skills Table",
@@ -39,9 +33,17 @@ type Story = StoryObj<typeof meta>;
 
 /** A real v1 save (Dalinar): grants, bought levels and chance bonuses. */
 export const Dalinar: Story = {
+  loaders: [
+    async () => ({
+      character:
+        (await parseStoredCharacterAsync(dalinar)) ?? createDefaultCharacter(),
+    }),
+  ],
   decorators: [
-    withCharacter(
-      () => parseStoredCharacter(dalinar) ?? createDefaultCharacter(),
+    (Story, { loaded }) => (
+      <CharacterFixture character={loaded.character}>
+        <Story />
+      </CharacterFixture>
     ),
   ],
 };

@@ -24,6 +24,7 @@ export interface CharacterMeta {
   raceId?: string;
   classId?: string;
   characterImageUrl?: string;
+  schemaVersion?: number;
 }
 
 interface CloudCharacterListState {
@@ -66,7 +67,7 @@ export const fetchAllCharactersAsAdmin = async (): Promise<
   const res = await fetch("/api/admin/characters", { credentials: "include" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const metas = (await res.json()) as AdminCharacterMeta[];
-  return metas.map(normalizeStoredCharacterIdentity);
+  return Promise.all(metas.map(normalizeStoredCharacterIdentity));
 };
 
 /** List the signed-in user's characters (metadata), newest first, and cache them for `userId`. */
@@ -78,9 +79,8 @@ export const fetchCharactersForUser = async (
   try {
     const res = await fetch("/api/characters", { credentials: "include" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const metas = ((await res.json()) as CharacterMeta[]).map(
-      normalizeStoredCharacterIdentity,
-    );
+    const rows = (await res.json()) as CharacterMeta[];
+    const metas = await Promise.all(rows.map(normalizeStoredCharacterIdentity));
     metas.sort((a, b) => b.savedAt.localeCompare(a.savedAt));
     setCharacters(metas, userId);
     return metas;

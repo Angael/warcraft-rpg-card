@@ -4,7 +4,7 @@
  * Plus the edge cases: duplicates merged, unmapped ids kept as custom abilities and reported.
  */
 import { describe, expect, it } from "vitest";
-import { parseStoredCharacter } from "../persist";
+import { parseStoredCharacterAsync } from "../persist";
 import { SAVE_VERSION, type SaveV2, toSave } from "../saveV2";
 import { migrateV2ToV3 } from "./v2ToV3";
 
@@ -38,9 +38,9 @@ describe("v2 → v3 save migration", () => {
       ).default;
       expect(migrateV2ToV3(save).save).toEqual(expected);
     });
-    it(`loads ${name} through persist and writes the latest save`, () => {
+    it(`loads ${name} through persist and writes the latest save`, async () => {
       const save = structuredClone((v2[path] as { default: SaveV2 }).default);
-      const character = parseStoredCharacter({ character: save });
+      const character = await parseStoredCharacterAsync({ character: save });
       expect(character).not.toBeNull();
       const written = toSave(character!);
       expect(written.schemaVersion).toBe(SAVE_VERSION);

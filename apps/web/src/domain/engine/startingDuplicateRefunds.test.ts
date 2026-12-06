@@ -39,10 +39,10 @@ describe("starting duplicate skill refunds", () => {
     expect(pools.basic).toEqual({ total: 5, spent: 0, remaining: 5 });
   });
 
-  it("is idempotent and survives a persistence round-trip", () => {
+  it("is idempotent and survives a persistence round-trip", async () => {
     const character = createSethrakRogue();
     const first = calculatePuPools(character);
-    const restored = loadCharacterFromStorage({
+    const restored = await loadCharacterFromStorage({
       getItem: (key) =>
         key === CHARACTER_STORAGE_KEY
           ? JSON.stringify(toPersistedCharacter(character))

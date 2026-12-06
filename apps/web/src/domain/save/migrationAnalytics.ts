@@ -8,16 +8,28 @@
  */
 import { analytics } from "@/analytics";
 import type { Character } from "@/types/character";
-import { toKnownId, toSafeCount } from "./analyticsSafe";
-import { countReportKinds } from "./migrateV1";
+import type {
+  MigrationReportItem,
+  MigrationReportKind,
+} from "@/types/saveMigration";
+
+/** Report item counts per kind (analytics and the notice). */
+const countReportKinds = (
+  report: readonly MigrationReportItem[],
+): Partial<Record<MigrationReportKind, number>> => {
+  const counts: Partial<Record<MigrationReportKind, number>> = {};
+  for (const item of report) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
+  return counts;
+};
 
 type Track = typeof analytics.track;
 
-export const trackSaveMigration = (
+export const trackSaveMigration = async (
   character: Character,
   source: "local" | "cloud" | "file",
   track: Track = analytics.track,
 ) => {
+  const { toKnownId, toSafeCount } = await import("./analyticsSafe");
   const counts = countReportKinds(character.migration?.report ?? []);
   track("save_migrated", {
     from_version: 1,

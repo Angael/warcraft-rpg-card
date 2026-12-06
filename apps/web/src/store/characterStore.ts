@@ -52,12 +52,13 @@ import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
   createDefaultLoadedCharacter,
-  parseStoredCharacter,
+  parseStoredCharacterAsync,
   serializeCharacterForExport,
 } from "@/domain/save/persist";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import { calculateSpeed, calculateTotalArmor } from "@/lib/calculations";
+import type { CharacterOwner } from "@/store/characterOwnerStore";
 import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
   characterStorePersistStorage,
@@ -97,6 +98,8 @@ export interface ImportOptions {
   source?: "file" | "cloud";
   /** v2 mirror of the cloud document, to detect an older tab's v1 write. */
   mirror?: unknown;
+  /** Owner of a cloud save opened by an admin. */
+  owner?: CharacterOwner | null;
 }
 
 interface CharacterState {
@@ -220,7 +223,7 @@ interface CharacterState {
   importJSON: (
     json: string,
     options?: ImportOptions,
-  ) => { success: boolean; error?: string };
+  ) => Promise<{ success: boolean; error?: string }>;
   /** Adds `delta` to the player's manual modifier on a target (#35 decision 1). */
   adjustManualModifier: (target: ModifierTarget, delta: number) => void;
   resetCharacter: () => void;
@@ -231,7 +234,7 @@ export const useCharacterStore = create<CharacterState>()(
     immer((set, get) => {
       const setCharacterImmediately = (
         nextCharacter: Character,
-        options?: { syncCloud?: boolean; migrated?: boolean },
+        options?: Parameters<typeof syncCharacterImmediately>[1],
       ) => {
         set((state) => {
           state.character = nextCharacter;
@@ -656,24 +659,37 @@ export const useCharacterStore = create<CharacterState>()(
           return serializeCharacterForExport(character);
         },
 
-        importJSON: (json: string, options: ImportOptions = {}) => {
+        importJSON: async (json: string, options: ImportOptions = {}) => {
           try {
+            const previous = get().character;
             const source = options.source ?? "file";
-            let migrated = false;
-            const importedCharacter = parseStoredCharacter(JSON.parse(json), {
+            const value: unknown = JSON.parse(json);
+            let migratedV1 = false;
+            const importedCharacter = await parseStoredCharacterAsync(value, {
               mirror: options.mirror,
-              onMigrated: (character) => {
-                migrated = true;
-                trackSaveMigration(character, source);
+              onMigrated: () => {
+                migratedV1 = true;
               },
             });
             if (!importedCharacter) {
               return { success: false, error: "Invalid character data" };
             }
-            // A migrated cloud save is written back as v2 once its load ends.
+            if (get().character !== previous) {
+              return {
+                success: false,
+                error: "Postać zmieniła się podczas wczytywania.",
+              };
+            }
+            if (migratedV1) {
+              void trackSaveMigration(importedCharacter, source).catch(
+                console.error,
+              );
+            }
+            // A migrated cloud save is written back as v7 once its load ends.
             setCharacterImmediately(importedCharacter, {
               syncCloud: true,
-              migrated,
+              migrated: migratedV1,
+              owner: options.owner,
             });
             return { success: true };
           } catch (error) {
@@ -704,3 +720,15 @@ export const useCharacterStore = create<CharacterState>()(
     },
   ),
 );
+
+/** Waits for initial local hydration before switching to a cloud character. */
+export const waitForCharacterHydration = (): Promise<void> => {
+  const { hasHydrated, onFinishHydration } = useCharacterStore.persist;
+  if (hasHydrated()) return Promise.resolve();
+  return new Promise((resolve) => {
+    const unsubscribe = onFinishHydration(() => {
+      unsubscribe();
+      resolve();
+    });
+  });
+};

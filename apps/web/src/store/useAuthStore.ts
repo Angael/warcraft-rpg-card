@@ -3,12 +3,12 @@
  * Use in: auth lifecycle events where signing in should ignore local saves and signing out can restore them.
  * Keep out: character HTTP calls (cloudCharacterRepository).
  */
-import {
-  createDefaultLoadedCharacter,
-  loadCharacterFromStorage,
-} from "@/domain/save/persist";
+import { createDefaultLoadedCharacter } from "@/domain/save/persist";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
-import { useCharacterStore } from "@/store/characterStore";
+import {
+  useCharacterStore,
+  waitForCharacterHydration,
+} from "@/store/characterStore";
 import {
   fetchCharactersForUser,
   loadCharacter,
@@ -20,7 +20,6 @@ import {
   readLastCloudCharacter,
   setCloudLoadInProgress,
   setCloudUserId,
-  stageCharacterOwner,
 } from "@/store/persistence/characterSync";
 import { create } from "zustand";
 
@@ -63,18 +62,19 @@ export const useAuthStore = create<AuthState>(() => ({
       method: "POST",
       credentials: "include",
     }).catch(() => {});
-    applyUser(null);
+    await applyUser(null);
   },
 }));
 
 /** Sole place that switches the signed-in user and the character source with it. */
-function applyUser(user: AuthUser | null) {
+async function applyUser(user: AuthUser | null) {
   setCloudUserId(user?.id ?? null);
   useCharacterOwnerStore.setState({ owner: null });
   if (!user) {
     useCloudCharacterListStore.getState().clearCharacters();
-    useCharacterStore.setState({ character: loadCharacterFromStorage() });
-    useAuthStore.setState({ user: null, isAuthLoading: false });
+    useAuthStore.setState({ user: null, isAuthLoading: true });
+    await useCharacterStore.persist.rehydrate();
+    useAuthStore.setState({ isAuthLoading: false });
     return;
   }
   useCharacterStore.setState({ character: createDefaultLoadedCharacter() });
@@ -93,8 +93,10 @@ async function resolveSession(): Promise<void> {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { user } = (await res.json()) as { user: AuthUser | null };
     useAuthStore.setState({ cloudEnabled: true });
-    if (user) applyUser(user);
-    else useAuthStore.setState({ isAuthLoading: false });
+    if (user) {
+      await waitForCharacterHydration();
+      await applyUser(user);
+    } else useAuthStore.setState({ isAuthLoading: false });
   } catch {
     // No API (offline, static preview): behave as signed out without cloud features; local saves keep working.
     useAuthStore.setState({ isAuthLoading: false, cloudEnabled: false });
@@ -112,14 +114,15 @@ async function restoreLastCloudCharacter(userId: string): Promise<void> {
   try {
     const raw = await loadCharacter(slug, owner?.id);
     if (useAuthStore.getState().user?.id !== userId) return;
-    if (raw !== null) stageCharacterOwner(owner);
     const ok =
       raw !== null &&
-      useCharacterStore.getState().importJSON(JSON.stringify(raw), {
-        source: "cloud",
-        mirror: cloudMirrorFor(owner?.id ?? userId, slug),
-      }).success;
-    stageCharacterOwner(null);
+      (
+        await useCharacterStore.getState().importJSON(JSON.stringify(raw), {
+          source: "cloud",
+          mirror: cloudMirrorFor(owner?.id ?? userId, slug),
+          owner,
+        })
+      ).success;
     if (!ok) forgetLastCloudCharacter();
   } catch {
     forgetLastCloudCharacter();

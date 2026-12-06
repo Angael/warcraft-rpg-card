@@ -17,7 +17,6 @@ import {
 import {
   cloudMirrorFor,
   setCloudLoadInProgress,
-  stageCharacterOwner,
 } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import { Badge, EmberwakeLoader, EmptyState, Text } from "@/ui";
@@ -77,12 +76,11 @@ export function AdminPage() {
         return;
       }
       // Own characters open normally; anyone else's keep saving into their account.
-      stageCharacterOwner(meta.owner.id === user.id ? null : meta.owner);
-      const result = importJSON(JSON.stringify(raw), {
+      const result = await importJSON(JSON.stringify(raw), {
         source: "cloud",
+        owner: meta.owner.id === user.id ? null : meta.owner,
         mirror: cloudMirrorFor(meta.owner.id, meta.slug),
       });
-      stageCharacterOwner(null);
       if (!result.success) {
         setError(result.error || "Nie udało się wczytać postaci.");
         return;

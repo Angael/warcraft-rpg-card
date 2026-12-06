@@ -37,7 +37,6 @@ import { CHARACTERISTICS, type ClassId } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
 import type {
   MigrationReportItem,
-  MigrationReportKind,
   SaveMigrationInfo,
 } from "@/types/saveMigration";
 import type { Ability } from "@/types/schemas";
@@ -564,13 +563,4 @@ export const migrateV1 = (
     character,
     report: character.migration?.report ?? report,
   };
-};
-
-/** Report item counts per kind (analytics and the notice). */
-export const countReportKinds = (
-  report: readonly MigrationReportItem[],
-): Partial<Record<MigrationReportKind, number>> => {
-  const counts: Partial<Record<MigrationReportKind, number>> = {};
-  for (const item of report) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
-  return counts;
 };
