@@ -207,14 +207,15 @@ const data: PathFile = {
           name: "Garść Przypraw",
           page: 100,
           text: "możesz cisnąć garścią przypraw, by szybko rozproszyć wroga. Nie otrzymujesz w tej turze od niego Ataków Okazji, oraz zmniejszasz jego szanse na akcje do początku twojej kolejnej tury o 10. Nie działa na cele bez oczu i Konstrukty. Można użyć raz na turę na cel.",
-          classPathId: "classPath:lotr:szef_kuchni",
-          level: 16,
           fields: {
             Typ: "pocisk",
             "Czas rzucania": "darmowe",
             Koszt: "1x Przyprawa (dowolna), 1 Kondycji",
             Szansa: "pewne",
+            Odnowienie: "raz na turę na cel",
           },
+          classPathId: "classPath:lotr:szef_kuchni",
+          level: 16,
           mechanics: {
             castTime: {
               free: true,

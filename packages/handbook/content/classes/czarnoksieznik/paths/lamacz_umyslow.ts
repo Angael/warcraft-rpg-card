@@ -218,13 +218,14 @@ const data: PathFile = {
           name: "Demoniczne Podszepty",
           page: 158,
           text: "otrzymujesz talent „Demoniczne Opętanie”. Możesz użyć go w walce, wywołując rzut na „Koncentrację”. Jeśli wróg nie zda, demon przejmie kontrolę nad wybranym wrogiem w walce na 0,5 tury, po czym opuści ciało. Można użyć raz na cel na godzinę.",
-          classPathId: "classPath:czarnoksieznik:lamacz_umyslow",
-          level: 15,
           fields: {
             Typ: "natychmiastowe, klątwa (1)",
             Koszt: "3 Energii",
             "Czas rzucania": "1 tura",
+            Odnowienie: "raz na godzinę na cel",
           },
+          classPathId: "classPath:czarnoksieznik:lamacz_umyslow",
+          level: 15,
           mechanics: {
             cost: [
               {

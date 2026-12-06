@@ -47,8 +47,17 @@ const data: PathFile = {
           name: "Jasnowidzenie",
           page: 138,
           text: "na początku sesji wykonujesz 3 rzuty d100. Rzuty te mogą odpowiadać akcjom z przyszłości. Gdy istota którą widzisz wykonuje test, którego jesteś świadomy, możesz podmienić wynik rzutu z jedną z wyrzuconych przez Ciebie kości. Możesz zamienić rzuty swoje, sojusznika lub wroga. Podmiana następuje po ujawnieniu efektu rzutu [np. trafienie, trafienie kryt., niepowodzenie itp.]. Rzut sprzed zamiany uważany jest za alternatywną przyszłość, która się nie wydarzyła. Zamiany można użyć 1 raz na turę (obecnej istoty)",
+          fields: {
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:szaman:prorok",
           level: 1,
+          mechanics: {
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:szaman:prorok:1:swiadek_przeznaczenia",
@@ -88,8 +97,24 @@ const data: PathFile = {
           name: "Przewidywanie ruchów",
           page: 138,
           text: "jeśli nie posiadasz już reakcji, możesz zapłacić 2 punkty Energii, by móc wykonać kolejną reakcję. Twoja szansa na sukces tej reakcji jest większa o 3+1/10 SPT. Efektu tego można użyć nie więcej niż raz na turę.",
+          fields: {
+            Koszt: "2 Energii",
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:szaman:prorok",
           level: 13,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 2,
+              },
+            ],
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:szaman:prorok:13:skupienie_na_wizji",
@@ -217,6 +242,12 @@ const data: PathFile = {
           name: "Ten, który odmienia kolej rzeczy",
           page: 138,
           text: "możesz użyć swojego [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], by móc przerzucić rzut sojuszniczego celu [nie musi być chętny]. Jest to darmowa reakcja, którą możesz użyć raz na turę. Dodatkowo, zyskujesz 1 dodatkowy Punkt Przeznaczenia.",
+          fields: {
+            Typ: "reakcja",
+            "Czas rzucania": "darmowe",
+            Koszt: "1 Punkt Przeznaczenia",
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:szaman:prorok",
           level: 19,
           grants: [
@@ -225,6 +256,15 @@ const data: PathFile = {
               amount: 1,
             },
           ],
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:szaman:prorok:19:ten_ktory_lamie_przeznaczenie",
@@ -232,8 +272,18 @@ const data: PathFile = {
           name: "Ten, który łamie przeznaczenie",
           page: 138,
           text: "raz na dzień, możesz zużyć 2 [[Punkty Przeznaczenia|keyword:punkty_przeznaczenia]], by użyć akcji „Trybu Heroicznego” bez niszczenia swojego Punktu Przeznaczenia.",
+          fields: {
+            Koszt: "2 Punkty Przeznaczenia",
+            Odnowienie: "raz na dzień",
+          },
           classPathId: "classPath:szaman:prorok",
           level: 19,
+          mechanics: {
+            cooldown: {
+              every: 1,
+              unit: "day",
+            },
+          },
         },
         {
           id: "pathOption:szaman:prorok:19:ten_ktory_widzi_przyszlosci",

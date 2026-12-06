@@ -42,8 +42,23 @@ const data: PathFile = {
           name: "„Dar Naaru”",
           page: 76,
           text: "przywraca celowi w zasięgu 10 j. 1d6+2 [[Życia|keyword:zycie]]. Można użyć trzy razy na dzień, raz na 2 tury, jako darmowej, pewnej akcji „Inne”.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+            Szansa: "pewne",
+            Odnowienie: "raz na 2 tury, 3 razy na dzień",
+          },
           classPathId: "classPath:paladyn:obronca",
           level: 1,
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:paladyn:obronca:1:gniew_naaru",
@@ -51,8 +66,23 @@ const data: PathFile = {
           name: "„Gniew Naaru”",
           page: 76,
           text: "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych [[obrażeń przebijających|keyword:przebijajace]]. Można użyć trzy razy na dzień, raz na 2 tury, jako darmowej, pewnej akcji „Inne”.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+            Szansa: "pewne",
+            Odnowienie: "raz na 2 tury, 3 razy na dzień",
+          },
           classPathId: "classPath:paladyn:obronca",
           level: 1,
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },
@@ -158,8 +188,21 @@ const data: PathFile = {
           name: "Naprzeciw Demonom!",
           page: 76,
           text: 'zwiększa pierwszą instancję obrażeń w turze o 1 [bonus podwaja się wobec Demonów]. Raz na 10 minut możesz zredukować instancję obrażeń, którą masz przyjąć Ty lub sojusznik w zasięgu do 10 j. o 2d4+1/15 SPT [3d4+1/10 SPT, jeśli istotą atakującą był Demon i/lub akcja ofensywna ma typ obrażeń "Fel"]',
+          fields: {
+            Zasięg: "10 j.",
+            Odnowienie: "raz na 10 minut",
+          },
           classPathId: "classPath:paladyn:obronca",
           level: 12,
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            cooldown: {
+              every: 10,
+              unit: "minute",
+            },
+          },
         },
         {
           id: "pathOption:paladyn:obronca:12:blogoslawiony_orez",

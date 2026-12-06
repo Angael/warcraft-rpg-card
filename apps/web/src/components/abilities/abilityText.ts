@@ -37,9 +37,9 @@ const STAT_LINE =
 const KNOWN_STAT_LABEL =
   /^(?:typ|czas rzucania|koszt|szansa|zasięg|odnowienie|obrażenia|leczenie|wartość)\b/iu;
 
-/** "Można użyć raz na 4 tury." — the handbook's cooldown sentence (src/mechanics.ts reads it too). */
+/** "(Zdolności) można użyć (maksymalnie) raz na 4 tury." — the handbook's cooldown sentence (src/mechanics.ts reads it too). */
 const COOLDOWN_SENTENCE =
-  /(^|[.!?][ \t]+)([Mm]ożna (?:go |jej |ich )?użyć raz na [^.\n]+\.)[ \t]*/u;
+  /(^|[.!?][ \t]+|\n)((?:(?:Zdolności |Tej zdolności |Efektu )?[Mm]ożna (?:go |jej |ich |tej zdolności )?użyć )(?:maksymalnie |nie częściej niż )?(?:1 )?(raz na [^.\n]+)\.)[ \t]*/u;
 
 const FIELD_BY_LABEL = new Map<string, MechanicField>(
   Object.entries(MECHANIC_LABELS).map(([field, label]) => [
@@ -83,8 +83,8 @@ export const splitAbilityText = (
 
 /**
  * What the card shows: the transformation's prose (else the catalog prose) and one row per stat,
- * the engine's value where a modification changed it. With the engine's view, a cooldown sentence
- * in the prose becomes an "Odnowienie" row.
+ * the engine's value where a modification changed it. With the engine's view, a cooldown is
+ * always an "Odnowienie" row, and its sentence leaves the prose.
  */
 export const abilityTextView = (
   description: string,
@@ -124,34 +124,31 @@ export const abilityTextView = (
         .replace(/[ \t]+\n/g, "\n")
         .trim();
     }
-    if (match || cooldown.changed) {
-      engine.delete("cooldown");
-      const was = match?.[2]
-        ?.replace(/^[Mm]ożna (?:go |jej |ich )?użyć /, "")
-        .replace(/\.$/, "");
-      const row: AbilityTextStat = {
-        key: "cooldown",
-        label: cooldown.label,
-        value: cooldown.changed ? cooldown.value : (was ?? cooldown.value),
-        ...(cooldown.changed
-          ? {
-              changed: {
-                ...cooldown.changed,
-                ...(was || cooldown.changed.was
-                  ? { was: was ?? cooldown.changed.was }
-                  : {}),
-              },
-            }
-          : {}),
-      };
-      // Right after the cost / cast time, where a reader looks for it.
-      let after = -1;
-      stats.forEach((stat, index) => {
-        if (["koszt", "czas rzucania"].includes(stat.label.toLowerCase()))
-          after = index;
-      });
-      stats.splice(after + 1, 0, row);
-    }
+    // Always a row: a limit worded another way stays in the prose too.
+    engine.delete("cooldown");
+    const was = match?.[3];
+    const row: AbilityTextStat = {
+      key: "cooldown",
+      label: cooldown.label,
+      value: cooldown.changed ? cooldown.value : (was ?? cooldown.value),
+      ...(cooldown.changed
+        ? {
+            changed: {
+              ...cooldown.changed,
+              ...(was || cooldown.changed.was
+                ? { was: was ?? cooldown.changed.was }
+                : {}),
+            },
+          }
+        : {}),
+    };
+    // Right after the cost / cast time, where a reader looks for it.
+    let after = -1;
+    stats.forEach((stat, index) => {
+      if (["koszt", "czas rzucania"].includes(stat.label.toLowerCase()))
+        after = index;
+    });
+    stats.splice(after + 1, 0, row);
   }
 
   // A stat the rules changed but the text never printed (e.g. a cooldown added by a talent).

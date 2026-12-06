@@ -1,3 +1,4 @@
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AbilityCard } from "./AbilityCard";
 
@@ -113,6 +114,15 @@ export const Legacy: Story = {
       stats: [],
       modifications: [],
     },
+  },
+};
+/** Two use limits: the shorter period shows in the side column, the tooltip has both. */
+export const TwoUseLimits: Story = {
+  args: {
+    ability: resolveAbility({
+      abilityId: "ability:draenei_draenei_z_exodaru:dar_naaru",
+    }),
+    derived: undefined,
   },
 };
 /** A GM's change kept as the player's note under the rule text (formulas resolve). */

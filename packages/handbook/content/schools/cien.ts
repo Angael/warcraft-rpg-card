@@ -487,7 +487,6 @@ const data: SchoolFile = {
       page: 302,
       text: "Wyzwalasz wewnątrz istoty wybuch energii pustki, który razi zarówno jej ciało i duszę. Nie można użyć na istotach nieposiadających duszy czy jej odpowiednika. Jeśli cel straci przytomność w wyniku obrażeń tej zdolności, zdolność podwoi swoje obrażenia. Jeśli cel pozostaje przytomny po otrzymaniu obrażeń tej zdolności, Kapłan otrzyma równowartość tych obrażeń. Jeśli postać używająca zdolności ma mniej niż 50 Punktów Szaleństwa, zdolność wygeneruje jej 1d4+2 punktów Szaleństwa. Można użyć na celu maksymalnie raz na dzień.",
       activation: "aktywna",
-      circle: 2,
       fields: {
         Typ: "[[natychmiastowe|keyword:natychmiastowe]], [[przebijające|keyword:przebijajace]]",
         Obrażenia: "2d6+1/2 poziomu [Cień]",
@@ -495,7 +494,9 @@ const data: SchoolFile = {
         Koszt: "8 Energii, 1 Punkt Przygotowania",
         "Czas rzucania": "0,5 tury",
         Szansa: "UM",
+        Odnowienie: "raz na dzień na cel",
       },
+      circle: 2,
       mechanics: {
         cost: [
           {

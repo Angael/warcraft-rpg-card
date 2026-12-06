@@ -110,11 +110,11 @@ const unitOf = (u: string): TimeUnit | undefined =>
           ? "day"
           : undefined;
 
-/** "4 tury" / "turę" / "dwie tury" / "godzinę" → { every, unit }. */
+/** "4 tury" / "turę" / "raz na dwie tury" / "godzinę" → { every, unit }. */
 export function parsePeriod(raw: string): Cooldown | undefined {
   const s = clean(raw);
   const m =
-    /^(?:(\d+|dwie|trzy|cztery|pięć) )?(turę|tury|tur|minutę|minuty|minut|godzinę|godziny|dzień|dni)$/.exec(
+    /^(?:raz na )?(?:(\d+|dwie|trzy|cztery|pięć) )?(turę|tury|tur|minutę|minuty|minut|godzinę|godziny|dzień|dni)$/.exec(
       s,
     );
   if (!m) return undefined;
@@ -130,13 +130,13 @@ const ANY_LIMIT =
 
 /**
  * The entry's own use limit: a sentence that is exactly "Można (jej/go) użyć raz na X." at a sentence
- * start. Undefined when the text has any other frequency clause (conditional or second limit, e.g.
+ * start ("maksymalnie raz", "nie częściej niż raz" and "1 raz" say the same). Undefined when the text has any other frequency clause (conditional or second limit, e.g.
  * "raz na turę, jeśli…"), when the clause continues with a scope ("raz na turę na cel"), or when the
  * sentence is about another ability ("„Gniew” … których można użyć raz na turę" is a modification,
  * rule data for `grants`, not this entry's cooldown).
  */
 const OWN_LIMIT =
-  /(?:^|[.!?:]\s+|\n)(?:Można|(?:Zdolności|Tej zdolności|Efektu) można) (?:jej |go |tej zdolności )?użyć raz na ((?:\d+|dwie|trzy|cztery|pięć) )?(turę|tury|tur|minutę|minut|godzinę|dzień)\s*(?:\.|$)/g;
+  /(?:^|[.!?:]\s+|\n)(?:Można|(?:Zdolności|Tej zdolności|Efektu) można) (?:jej |go |tej zdolności )?użyć (?:maksymalnie |nie częściej niż )?(?:1 )?raz na ((?:\d+|dwie|trzy|cztery|pięć) )?(turę|tury|tur|minutę|minut|godzinę|dzień)\s*(?:\.|$)/g;
 
 export function textCooldown(text: string): Cooldown | undefined {
   const plain = stripLinks(text);

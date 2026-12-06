@@ -126,8 +126,18 @@ const data: PathFile = {
           name: "Słowo Mocy: Deflacja",
           page: 113,
           text: "postać poświęca 1 monetę, by zyskać bonus do końca obecnego dnia (bonus zależny od jakości poświęconej monety):\n- moneta miedziana - +1 do wszystkich Cech;\n- moneta srebra - +3 do wszystkich Cech;\n- moneta złota - +6 wszystkich Cech, +1 do Pancerza, +3 do Szybkości.\n\nJest to darmowa akcja pewna. Bonusy zapewniane przez „Słowo Mocy: Deflacja” nie kumulują się.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "1 moneta",
+            Szansa: "pewne",
+          },
           classPathId: "classPath:kaplan:kaplan_banku_swiatowego",
           level: 4,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },
@@ -210,6 +220,10 @@ const data: PathFile = {
             },
             castTime: {
               turns: 0.5,
+            },
+            cooldown: {
+              every: 4,
+              unit: "turn",
             },
           },
         },

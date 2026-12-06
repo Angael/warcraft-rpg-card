@@ -265,6 +265,12 @@ const data: PathFile = {
           text: "jeśli postać posiada efekt „Fanatyk”, może poświęcić 1 Punkt Przygotowania i 1 godzinę swojego czasu, by odpokutować za swoje błędy i oczyścić z grzechów. Postać generuje sobie 1 Punkt Wskaźnika Fanatyzmu, zyskuje na okres 1 dnia bonus +1 do zadawnych wrogom obrażeń od Ognia i Mocy Świętej, jednak jej Maksymalne Życia na ten okres spada o 15%. Można użyć 1 raz na dzień.",
           classPathId: "classPath:kaplan:opiekun_swietych_plomieni",
           level: 14,
+          mechanics: {
+            cooldown: {
+              every: 1,
+              unit: "day",
+            },
+          },
         },
       ],
     },

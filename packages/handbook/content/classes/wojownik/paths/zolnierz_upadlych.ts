@@ -114,6 +114,9 @@ const data: PathFile = {
           name: "Nieuchronna Śmierć",
           page: 67,
           text: "możesz wykonać darmowy atak okazji, kosztem zyskania 1d4 [[Szaleństwa|keyword:szalenstwo]]. Efekt może wystąpić raz na 4 tury. Jeśli posiadasz więcej niż 75 Szaleństwa, efektu można użyć raz na turę, a szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] takiego ataku zwiększa się o 3%.",
+          fields: {
+            Odnowienie: "raz na 4 tury [raz na turę powyżej 75 Szaleństwa]",
+          },
           classPathId: "classPath:wojownik:zolnierz_upadlych",
           level: 4,
         },
@@ -146,6 +149,9 @@ const data: PathFile = {
           name: "W objęciach śmierci",
           page: 67,
           text: "zamiast Gniewu, możesz podtrzymywać „Ostatni Bastion” kosztem 2 Mocy Runicznej i zyskania 1d4 [[Szaleństwa|keyword:szalenstwo]]. Efektu można użyć (1+1/25 Szaleństwa) razy w ciągu dnia.",
+          fields: {
+            Odnowienie: "1+1/25 Szaleństwa razy na dzień",
+          },
           classPathId: "classPath:wojownik:zolnierz_upadlych",
           level: 9,
         },
@@ -209,8 +215,16 @@ const data: PathFile = {
           name: "Krwotok",
           page: 67,
           text: "zwiększa kostkę obrażeń „Krwawienia” [z d4 do d6, z d6 do d8]. Możesz jako akcja darmowa pochłonąć wszystkie efekty „Krwawienia” i odzyskać 1d6+2 [[Życia|keyword:zycie]] za każdy.",
+          fields: {
+            "Czas rzucania": "darmowe",
+          },
           classPathId: "classPath:wojownik:zolnierz_upadlych",
           level: 19,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:wojownik:zolnierz_upadlych:19:kontrola_posoki",

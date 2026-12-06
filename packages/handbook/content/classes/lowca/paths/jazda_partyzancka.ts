@@ -178,8 +178,26 @@ const data: PathFile = {
           name: "Bolas",
           page: 83,
           text: "raz na godzinę, jako darmową akcję typu [[strzał|keyword:strzal]], możesz spowodować Spętanie przeciwnika w zasięgu do 6 j. Szansa akcji ofensywnych Jeźdźca, jak i Towarzysza wobec [[spętanych|keyword:spetanie]] celów rosną o +10.",
+          fields: {
+            Typ: "strzał",
+            "Czas rzucania": "darmowe",
+            Zasięg: "6 j.",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:lowca:jazda_partyzancka",
           level: 12,
+          mechanics: {
+            range: {
+              base: 6,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:lowca:jazda_partyzancka:12:przejmowanie_ciosu",

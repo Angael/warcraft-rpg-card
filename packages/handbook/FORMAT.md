@@ -84,11 +84,17 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
   "Wymagania:" label, e.g. `"Poziom 5"`, `"zdolność „Teleportacja”"`), and are removed from `text`.
 - Stat lines / brackets (`Typ:`, `Koszt:`, `Czas rzucania:`, `Zasięg:`, `Szansa:`, `Czas trwania:`,
   `Odnowienie:`, …) → `fields`, removed from `text`.
+- Stats told in prose ("Można użyć raz na godzinę, jako darmowej akcji „Inne”", "cel w zasięgu 10 j.")
+  → also `fields`, in the stat lines' wording (`Czas rzucania: darmowe`, `Szansa: pewne`, `Odnowienie:
+  raz na 2 tury, 3 razy na dzień`, shortest period first); the sentence stays verbatim in `text`. The
+  sheet's side column reads only `fields` and `mechanics`. `scripts/prose-stats.test.ts` finds missing
+  ones; a false positive goes to its `KNOWN_EXCLUSIONS` with a reason. A plain "Można użyć (maksymalnie /
+  nie częściej niż) raz na N tury." needs no `Odnowienie`: `mechanics` reads it.
 - `mechanics` (abilities, talents, path options) is **generated**, never hand-edited: run
   `node packages/handbook/scripts/fill-mechanics.ts` after changing `fields` or `text`. It holds the
   engine-readable cost (`[{ resource, amount }]`, `[]` = free), range (`{ base, scale? }`, "5+1/10 PER"
   → `{ base: 5, scale: { characteristic: "PER", add: 1, per: 10 } }`), cast time and cooldown (from
-  `Odnowienie:` or a single sentence that is exactly "(Zdolności/Efektu) można użyć raz na N tury.").
+  `Odnowienie:` or a single sentence that is exactly "(Zdolności/Efektu) można użyć (maksymalnie/nie częściej niż) raz na N tury.").
   Values the parser (`src/mechanics.ts`) can't read fully are left out: no cooldown when the text has
   any other frequency clause (conditional or second limit), a scope after it ("raz na turę na cel"),
   or the limit sits in a clause about another ability (a modification; that belongs to `grants`).

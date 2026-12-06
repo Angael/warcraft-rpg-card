@@ -106,8 +106,21 @@ const data: PathFile = {
           name: "Dary Żywiołów",
           page: 62,
           text: "zyskujesz możliwość otoczyć się Mocą konkretnego Żywiołu, która wspomoże Cię w walce. Raz na godzinę, jako akcja darmowa, możesz na okres 10 tur wzmocnić się jednym z poniższych efektów:\n- Dar Powietrza – zwiększa twój zasięg ruchu o +1/+1/+2.\n- Dar Ognia – na koniec tury generujesz 1 punkt Gniewu.\n- Dar Wody – na koniec każdej tury regenerujesz 1 punkt [[Energii|keyword:energia]].\n- Dar Ziemi – na koniec tury zyskujesz [[Osłonę|keyword:oslona]] o wartości 2, która utrzymuje się do końca kolejnej tury. Wartość otrzymywanej osłony rośnie o 1 na poziomach 10-tym i 20-tym.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:wojownik:wojownik_zywiolow",
           level: 4,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
       ],
     },

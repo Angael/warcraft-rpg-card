@@ -112,6 +112,27 @@ const data: RaceFile = {
           name: "Duch Eche’ro",
           page: 29,
           text: "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3 i otrzymać dodatkowo Osłonę o wartości 3 punkty [[Życia|keyword:zycie]] do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Koszt: "2 Energii",
+            Odnowienie: "raz na 4 tury",
+          },
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 2,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 4,
+              unit: "turn",
+            },
+          },
         },
       ],
     },

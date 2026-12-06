@@ -181,6 +181,12 @@ const data: PathFile = {
           text: "kiedy postać używała zdolności leczącej, która uzdrowiła przynajmniej 1 sojusznika (innego niż sam Szaman), może dopłacić 2 punkty Energii, by uzdrowić sojusznika dodatkowo o 1d4+1/20 SPT i zapewnić mu Ochronę (10/+5) na okres 3 tur. Jeśli zdolność uzdrowiła więcej niż 1 cel, koszt użycia efektu rośnie o +1 Energii za każdy dodatkowy cel. Efektu można użyć nie częściej niż raz na 3 tury.",
           classPathId: "classPath:szaman:stroz_duchow_dziczy",
           level: 7,
+          mechanics: {
+            cooldown: {
+              every: 3,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:szaman:stroz_duchow_dziczy:7:duchowe_orzezwienie",

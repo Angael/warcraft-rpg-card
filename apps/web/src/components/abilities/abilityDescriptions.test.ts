@@ -51,7 +51,7 @@ const REQUIREMENT_TEXT =
 
 /**
  * Verbatim handbook text that describes several sub-effects, each with its own stats in one run
- * (path options offering variants, a device's mode): no single stat block to split out.
+ * (path options offering variants): no single stat block to split out.
  */
 const INLINE_STATS_VERBATIM = new Set([
   "pathOption:mnich:droga_piesci:4:fala",
@@ -59,7 +59,6 @@ const INLINE_STATS_VERBATIM = new Set([
   "pathOption:mag:mag_starszej_drogi:22:osobliwosc_magia_tajemna",
   "pathOption:mag:mag_starszej_drogi:22:meteor_ogien",
   "pathOption:mag:mag_starszej_drogi:22:fala_glebi_mroz",
-  "ability:suplement_magicznych_wynalazkow_arkano_amplifikator_m4n4:kwantowa_relokalizacja",
   "ability:draenei_zlamani:sciezka_przez_cienie",
 ]);
 

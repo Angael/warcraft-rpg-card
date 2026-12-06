@@ -117,6 +117,9 @@ const data: PathFile = {
           name: "Równowaga",
           page: 119,
           text: "możesz przywrócić sobie trochę brakującej siły. Jeśli twoja Energia jest poniżej połowy, możesz przywrócić sobie 1d4+1 Energii i zyskać +10% szansy na kolejną akcję ofensywną. Jeśli twoje Życie jest poniżej połowy, możesz przywrócić sobie 1d4+1 Życia i otrzymać +10% szansy na kolejną reakcję. Można użyć efektu 1+1/5 poziomu razy na godzinę.",
+          fields: {
+            Odnowienie: "1+1/5 poziomu razy na godzinę",
+          },
           classPathId: "classPath:mnich:droga_rownowagi",
           level: 3,
         },
@@ -188,8 +191,23 @@ const data: PathFile = {
           name: "Dobrze wyważony kij",
           page: 119,
           text: "zwiększa obrażenia ataku dwuręcznego kosturem do 1d10. Możesz (jako akcja darmowa) wydać 1 Energii, by zwiększyć obrażenia ataku podstawowego lub szarży przy użyciu kostura o 1d4 [przed rzutem na obrażenia, po potwierdzeniu trafienia celu]. Kostur zwiększa od teraz twoje UM o +10 [zamiast +5].",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "1 Energii",
+          },
           classPathId: "classPath:mnich:droga_rownowagi",
           level: 7,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 1,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },
@@ -220,8 +238,22 @@ const data: PathFile = {
           name: "Wiatr [„Wiatr jak podłoga”]",
           page: 119,
           text: "otrzymujesz „blok” o wartości 15% przeciwko strzałom i pociskom. Raz na 10 tur możesz wywołać porywisty wiatr, który odepchnie widoczną istotę [duża lub mniejsza] o 1 j. w wybranym kierunku. Jest to darmowa akcja pewna.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+            Odnowienie: "raz na 10 tur",
+          },
           classPathId: "classPath:mnich:droga_rownowagi",
           level: 10,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 10,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:mnich:droga_rownowagi:10:woda_medycyna_poludnia",
@@ -229,8 +261,22 @@ const data: PathFile = {
           name: "Woda [„Medycyna Południa”]",
           page: 119,
           text: "zyskujesz zdolność oczyszczenia wybranego celu w zasięgu 12 j. z wszystkich negatywnych efektów. Jest to akcja darmowa, którą możesz wykonać 3 razy na godzinę. Szansa na sukces akcji wynosi 91%. Dodatkowo zwiększa zasięg wszystkich innych zdolności zasięgowych Mnicha o 2.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Zasięg: "12 j.",
+            Szansa: "91%",
+            Odnowienie: "3 razy na godzinę",
+          },
           classPathId: "classPath:mnich:droga_rownowagi",
           level: 10,
+          mechanics: {
+            range: {
+              base: 12,
+            },
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:mnich:droga_rownowagi:10:ziemia_zawodowy_alkoholik",
@@ -270,13 +316,14 @@ const data: PathFile = {
           name: "„Strefa Zakazana”",
           page: 119,
           text: "tworzy na obszarze rozbłysku strefę, której nie mogą przekroczyć wrogowie. Wrogowie aktualnie znajdujący się w strefie zostają poza nią odepchnięci. Strefa utrzymuje się przez 3 tury. Można użyć z sukcesem raz na godzinę.",
-          classPathId: "classPath:mnich:droga_rownowagi",
-          level: 15,
           fields: {
             Koszt: "3 Energii",
             "Czas rzucania": "darmowa",
             Szansa: "UM + 15",
+            Odnowienie: "raz na godzinę [z sukcesem]",
           },
+          classPathId: "classPath:mnich:droga_rownowagi",
+          level: 15,
           mechanics: {
             cost: [
               {
@@ -295,13 +342,14 @@ const data: PathFile = {
           name: "„Strefa bez wyjścia”",
           page: 119,
           text: "tworzy w promieniu 4,5 jednostki od Mnicha strefę, której wrogowie nie mogą opuścić. Strefa utrzymuje się przez 3 tury lub do momentu, kiedy sam Mnich ją opuści. Nowi wrogowie mogą wejść do strefy. Można użyć z sukcesem raz na godzinę.",
-          classPathId: "classPath:mnich:droga_rownowagi",
-          level: 15,
           fields: {
             Koszt: "3 Energii",
             "Czas rzucania": "darmowa",
             Szansa: "UM + 10",
+            Odnowienie: "raz na godzinę [z sukcesem]",
           },
+          classPathId: "classPath:mnich:droga_rownowagi",
+          level: 15,
           mechanics: {
             cost: [
               {

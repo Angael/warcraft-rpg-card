@@ -125,8 +125,21 @@ const data: PathFile = {
           name: "Wewnętrzny Ogień",
           page: 74,
           text: "możesz wykorzystać pokłady swojej wewnętrznej siły, by przywrócić sobie część utraconej żywotności. Raz na godzinę, możesz jako darmową akcję przywrócić sobie 1d6+1/5 poziomu [[Życia|keyword:zycie]].",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:paladyn:kleryk_kuzni",
           level: 4,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:paladyn:kleryk_kuzni:4:inzynier",

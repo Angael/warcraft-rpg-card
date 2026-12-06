@@ -148,7 +148,16 @@ const data: RaceFile = {
           name: "Ognista Krew",
           page: 22,
           text: "zyskujesz możliwość oczyszczenia jednego z negatywnych efektów magicznych, którym jesteś objęty. Jeśli Ci się to uda, regenerujesz 3 punkty [[Życia|keyword:zycie]]. Jest to pewna akcja darmowa „Inne” o koszcie 3 punktów Energii / Gniewu. Można użyć raz na turę.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Koszt: "3 Energii / Gniewu",
+            Szansa: "pewne",
+          },
           mechanics: {
+            castTime: {
+              free: true,
+            },
             cooldown: {
               every: 1,
               unit: "turn",
@@ -202,6 +211,20 @@ const data: RaceFile = {
           page: 22,
           text: "zwiększa [[Pancerz|keyword:pancerz]] krasnoluda o 5. Działa do początku następnej tury krasnoluda. Aktywacja „Formy z kamienia” usuwa z krasnoluda 1 negatywny (wybrany) efekt. Można użyć raz na godzinę, jako darmowej akcji „Inne”.",
           activation: "aktywna",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na godzinę",
+          },
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
       ],
     },

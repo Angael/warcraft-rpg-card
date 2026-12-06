@@ -177,8 +177,22 @@ const data: PathFile = {
           name: "Awatar Zemsty",
           page: 91,
           text: "na okres 3 tur przywołujesz swoją kopię. Rzucasz osobno na inicjatywę dla Awatara. Awatar dzieli z tobą [[Życie|keyword:zycie]] i [[Energię|keyword:energia]], ale może wykonywać wszystkie akcje co ty [z karą -30 do szans sukcesu] i reakcje [z karą -15]. [[Przywołanie|keyword:przywolanie]] to akcja o czasie rzucania 0,5 tury, którą można użyć raz na dzień. Awatar ma swoją pierwszą turę w kolejnej kolejce.",
+          fields: {
+            Typ: "przywołanie",
+            "Czas rzucania": "0,5 tury",
+            Odnowienie: "raz na dzień",
+          },
           classPathId: "classPath:lotr:msciciel",
           level: 21,
+          mechanics: {
+            castTime: {
+              turns: 0.5,
+            },
+            cooldown: {
+              every: 1,
+              unit: "day",
+            },
+          },
         },
         {
           id: "pathOption:lotr:msciciel:21:upadly_straznik",

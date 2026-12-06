@@ -3707,12 +3707,23 @@ const data: CraftingFile = {
           kind: "ability",
           name: "Kwantowa Relokalizacja",
           page: 547,
-          text: "Możesz aktywować Kwantową Relokalizację – dowolnie zamienić miejscami wszystkie istoty w zasięgu 6 j. Efektowi można się oprzeć, zdając darmowy test na „[[Koncentrację|skill:koncentracja]]” (Typ: inne, Czas rzucania: 1 tura, Szansa: pewne, Koszt: 2 energii za każdą zamienioną miejscami parę istot). Można użyć raz na 10 tur.",
+          text: "Możesz aktywować Kwantową Relokalizację – dowolnie zamienić miejscami wszystkie istoty w zasięgu 6 j. Efektowi można się oprzeć, zdając darmowy test na „[[Koncentrację|skill:koncentracja]]”. Można użyć raz na 10 tur.",
           activation: "aktywna",
           fields: {
             Odnowienie: "10 tur",
+            Typ: "inne",
+            "Czas rzucania": "1 tura",
+            Koszt: "2 energii za każdą zamienioną miejscami parę istot",
+            Zasięg: "6 j.",
+            Szansa: "pewne",
           },
           mechanics: {
+            range: {
+              base: 6,
+            },
+            castTime: {
+              turns: 1,
+            },
             cooldown: {
               every: 10,
               unit: "turn",

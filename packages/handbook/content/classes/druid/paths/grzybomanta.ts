@@ -144,8 +144,24 @@ const data: PathFile = {
           name: "Zapasy zarodników",
           page: 131,
           text: "jako akcję darmową możesz objąć do 1/10 SPT sojuszników w zasięgu efektem „Magicznych Spor”, jednak bez kosztu Energii. Akcja ta jest pewna, a jej koszt wynosi 3 Kondycji.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "3 Kondycji",
+            Szansa: "pewne",
+          },
           classPathId: "classPath:druid:grzybomanta",
           level: 8,
+          mechanics: {
+            cost: [
+              {
+                resource: "stamina",
+                amount: 3,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:druid:grzybomanta:8:agresywne_grzyby",
@@ -153,8 +169,20 @@ const data: PathFile = {
           name: "Agresywne Grzyby",
           page: 131,
           text: "możesz wybrać, by to twój wróg stał się celem „Magicznych Spor”. W tym wariancie efekt zada obrażenia [[przebijające|keyword:przebijajace]] równe wartości [[osłony|keyword:oslona]], a bonus do szansy na sukces zdolności zamienia się w karę na sukces pierwszej akcji ofensywnej o wartości -15. Tego efektu można użyć maksymalnie raz na cel na godzinę, a jego koszt Energii jest zwiększony do 2 punktów.",
+          fields: {
+            Koszt: "2 Energii",
+            Odnowienie: "raz na godzinę na cel",
+          },
           classPathId: "classPath:druid:grzybomanta",
           level: 8,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 2,
+              },
+            ],
+          },
         },
         {
           id: "pathOption:druid:grzybomanta:8:szybki_rozklad",

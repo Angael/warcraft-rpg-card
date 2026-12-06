@@ -224,8 +224,21 @@ const data: PathFile = {
           name: "Opiekun Kniei",
           page: 127,
           text: "jeśli kontrolujesz przynajmniej 3 Sadzonki lub Drzewce, jako darmową akcję raz na turę możesz przywrócić wybranej istocie przywołanej [swojej] d6+1/20 SPT punktów Życia.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:druid:nauki_cenariusa",
           level: 13,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:druid:nauki_cenariusa:13:rownowaga_w_naturze",

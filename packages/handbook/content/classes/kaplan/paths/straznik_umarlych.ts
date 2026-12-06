@@ -201,8 +201,17 @@ const data: PathFile = {
           name: "Łaska Śmierci",
           page: 109,
           text: "kiedy otrzymujesz obrażenia i masz z tego powodu stracić przytomność, otrzymujesz dodatkową pełną turę (można użyć raz na godzinę). Zdolność nie aktywuje się, jeśli otrzymane obrażenia są wystarczające do zabicia postaci. Tracisz przytomność dopiero, jeśli na jej koniec twoje Życie nadal pozostaje ujemne. Jeśli postać posiada już zdolność z tożsamym efektem, zamiast tego otrzymuje +4 Życia, +2 Energii, jak również +2 PU do wykorzystania na dowolne zdolności.",
+          fields: {
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:kaplan:straznik_umarlych",
           level: 12,
+          mechanics: {
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:kaplan:straznik_umarlych:12:tozsamy_efekt",

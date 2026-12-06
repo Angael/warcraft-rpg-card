@@ -309,7 +309,21 @@ const data: ClassFile = {
           classId: "class:wojownik",
           level: 20,
           activation: "aktywna",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+            Odnowienie: "raz na godzinę",
+          },
           text: "możesz sprawić, by twój następny okrzyk, przywrócił Ci ilość punktów Triumfu równą ilości celów (nie więcej niż 4), jakie obejmie. Można użyć jako darmowej akcji pewnej raz na godzinę.",
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
       ],
     },
@@ -352,7 +366,20 @@ const data: ClassFile = {
           classId: "class:wojownik",
           level: 25,
           activation: "aktywna/pasywna",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na godzinę",
+          },
           text: "w obecnej turze koszt Gniewu wszystkich zdolności wynosi 0. W tej turze nie można używać Heroicznego Ciosu więcej niż raz. Można użyć raz na godzinę, jako darmowej akcji.",
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "talent:wojownik:25:szarze_za_szarzami",
@@ -428,10 +455,11 @@ const data: ClassFile = {
           classId: "class:wojownik",
           level: 5,
           activation: "aktywna",
-          text: "wojownik wywołuje test na [[Strach|keyword:strach_x]] (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
           fields: {
             Szansa: "pewne",
+            Odnowienie: "raz na 4 tury na cel",
           },
+          text: "wojownik wywołuje test na [[Strach|keyword:strach_x]] (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
         },
         {
           id: "talent:wojownik:5:tratujaca_szarza",

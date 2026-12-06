@@ -276,8 +276,23 @@ const data: PathFile = {
           name: "Żywotność Moczarów",
           page: 130,
           text: "zwiększa dwie wybrane cechy o +3. Raz na godzinę możesz (jako darmowa akcja pewna o zasięgu dotyk) przywrócić +4d6 brakujących punktów Życia i zapewnić na początku 4 kolejnych tur celu regenerację po 1d6 dodatkowych punktów Życia.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Zasięg: "dotyk",
+            Szansa: "pewne",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:druid:mieszkaniec_moczarow",
           level: 22,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
       ],
     },

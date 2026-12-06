@@ -517,6 +517,15 @@ const data: ClassFile = {
           classId: "class:szaman",
           level: 20,
           activation: "aktywna",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na walkę",
+          },
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "talent:szaman:20:totem_podniebny",
@@ -532,6 +541,7 @@ const data: ClassFile = {
             Koszt: "6 Energii.",
             "Czas rzucania": "0,5 tury.",
             Szansa: "UM",
+            Odnowienie: "3 razy na godzinę, 5 razy na dzień",
           },
           mechanics: {
             cost: [

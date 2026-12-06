@@ -208,6 +208,10 @@ const data: SchoolFile = {
         castTime: {
           free: true,
         },
+        cooldown: {
+          every: 3,
+          unit: "turn",
+        },
       },
     },
   ],

@@ -60,8 +60,17 @@ const data: PathFile = {
           name: "Zielone Sfery",
           page: 164,
           text: "zyskujesz możliwość wzmocnienia kolejnej zdolności z księgi Ognia (akcja darmowa). Można użyć do 3 razy na godzinę, nie częściej niż raz na turę. Wybierz jeden z efektów:\n- Zwiększasz obrażenia zdolności o 2+1/10 INT (1+1/20 INT w przypadku obrażeń w czasie, obrażeń obszarowych i gradu)\n- Podwajasz zasięg rzucenia zdolności\n- Zwiększasz obszar zdolności obszarowych (z X do X+4)",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na turę, 3 razy na godzinę",
+          },
           classPathId: "classPath:mag:spaczony_mag",
           level: 1,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:mag:spaczony_mag:1:opt_3",
@@ -268,8 +277,16 @@ const data: PathFile = {
           name: "Piromanta",
           page: 164,
           text: "za każdym razem kiedy wróg otrzymuje obrażenia w czasie (zadane przez jedną z twoich zdolności z księgi Ognia lub Cierpienia), otrzymujesz ładunek 1 ładunek „Piromanty”. Możesz mieć maksymalnie 10 ładunków. Tracisz 1 ładunek na koniec każdej tury, w której nie użyłeś żadnej zdolności ofensywnej. Jako akcję darmową możesz zużywać ładunki, by otrzymać wybrany z poniższych efektów:\n- Regenerujesz 1d4 Energii – koszt: 3 ładunki\n- Regenerujesz 2d4 Życia – koszt: 3 ładunki\n- Zwiększasz zasięg swoich ruchów do końca obecnej tury o +1/+2/+3 – koszt: 3 ładunki\n- Regenerujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] – koszt: 8 ładunków",
+          fields: {
+            "Czas rzucania": "darmowe",
+          },
           classPathId: "classPath:mag:spaczony_mag",
           level: 20,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:mag:spaczony_mag:20:moc_otchlani",

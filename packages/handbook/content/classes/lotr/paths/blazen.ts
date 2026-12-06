@@ -48,8 +48,16 @@ const data: PathFile = {
           name: "Sztuczki Kuglarza",
           page: 94,
           text: "możesz użyć naszykowanych sztuczek, by zwiększyć swoje szanse w walce. Jako akcja darmowa, możesz sprawić, by na szansę kolejnej akcji ofensywnej jaką wykonasz w tej turze móc wykonać 2 rzuty na sukces i wybrać dowolny z nich, jako ten wiążący. Alternatywnie, kiedy możesz wykonać „Unik” lub „Paradę” możesz wybrać, by móc wykonać na tę [[reakcję|keyword:reakcja]] 2 rzuty na jej sukces i wybrać korzystniejszy. Ilość możliwych użyć „Sztuczek Kuglarza” nie jest stała. Na początku każdego dnia wykonaj 5 razy rzut na „Kuglarstwo” – za każdy zdany rzut, zyskujesz 1 użycie tego efektu w obecnym dniu.",
+          fields: {
+            "Czas rzucania": "darmowe",
+          },
           classPathId: "classPath:lotr:blazen",
           level: 1,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:lotr:blazen:1:cyrkowe_zycie",

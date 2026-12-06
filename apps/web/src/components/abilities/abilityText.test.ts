@@ -81,6 +81,33 @@ describe("ability card text", () => {
     ]);
   });
 
+  it("shows a cooldown worded another way", () => {
+    const derived = {
+      legacy: false,
+      chanceBonuses: [],
+      modifications: [],
+      stats: [
+        {
+          field: "cooldown" as const,
+          label: "Odnowienie",
+          value: "raz na 3 tury",
+        },
+      ],
+    };
+    const limited = abilityTextView(
+      "Leczy cel. Zdolności można użyć nie częściej niż raz na 3 tury.",
+      derived,
+    );
+    expect(limited.prose).toBe("Leczy cel.");
+    expect(limited.stats.map((row) => row.value)).toEqual(["raz na 3 tury"]);
+    // Own "Odnowienie" line and the verbatim sentence: one row.
+    const stated = abilityTextView(
+      "Można użyć raz na 3 tury, jako darmowej akcji.\n\nOdnowienie: raz na 3 tury",
+      derived,
+    );
+    expect(stated.stats).toHaveLength(1);
+  });
+
   it("keeps a lone 'Aktywna:' line as prose and stats after prose", () => {
     const split = splitAbilityText(
       "Aktywna: możesz zużyć 4 ładunki.\n\nTyp: inne\nSzansa: pewne\nNie można używać broni.",

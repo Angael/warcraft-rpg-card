@@ -329,14 +329,15 @@ const data: SchoolFile = {
       text: 'Możesz wybrać co cel zrobi za 0,5 tury w następnej turze. Aby się oprzeć, cel musi zdać darmowy test na "Koncentrację". Istnieje odpowiedni modyfikator, w zależności od celu wybranej przez Ciebie akcji. Można użyć raz na 10 tur na cel. - Akcja szkodzi wrogowi celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -20 - Akcja jest neutralna dla celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -10 - Akcja szkodzi celowi manipulacji lub jego sojusznikom – brak dodatkowego modyfikatora Zdolności można użyć niebitewnie, by podsunąć komuś myśl do rozważenia, będzie mu się wydawała jego myślą. Jeśli istota uznałaby myśl za zupełnie do niej nie pasującą, może zdawać się sceptyczna, lub aktywnie próbować wykryć ślady magiczne (o ile ma do tego zdolność), jak również zyskuje bonus +10 na rzut przeciw każdemu kolejnemu użyciu "Manipulacji Podświadomością" wykonanego na niej na najbliższe 24 godziny.',
       circle: 3,
       activation: "aktywna",
-      puCost: 2,
       fields: {
         Typ: "natychmiastowe",
         "Czas rzucania": "1 tura",
         Koszt: "4 Energii",
         Zasięg: "8+1/10 INT",
         Szansa: "UM-5",
+        Odnowienie: "raz na 10 tur na cel",
       },
+      puCost: 2,
       mechanics: {
         cost: [
           {
@@ -472,14 +473,15 @@ const data: SchoolFile = {
       text: "Pasywna: Na początku każdego dnia generujesz 1d4 Szaleństwa. Za każdym razem gdy generujesz Szaleństwo, generujesz go 1 więcej. Aktywna: Możesz przekazać wybranej istocie 1d4+1 twojego Szaleństwa, zadając mu jednocześnie obrażenia przebijające o tej wartości. Można użyć raz na cel na dzień.",
       circle: 3,
       activation: "pasywna/aktywna",
-      puCost: 1,
       fields: {
         Typ: "natychmiastowe",
         "Czas rzucania": "darmowe",
         Koszt: "2 Energii",
         Zasięg: "5+1/10 INT",
         Szansa: "UM + 10",
+        Odnowienie: "raz na dzień na cel",
       },
+      puCost: 1,
       mechanics: {
         cost: [
           {

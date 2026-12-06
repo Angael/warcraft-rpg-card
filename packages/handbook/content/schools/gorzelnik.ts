@@ -358,18 +358,19 @@ const data: SchoolFile = {
       page: 315,
       text: "„Złamanie Limitu”! Na 3 tury [wliczając obecną] użycie „Antałka” staje się akcją darmową, która może być wykonana raz na turę, a generowana [[osłona|keyword:oslona]] wzrasta o 150%. Użycie „Antałka” w tym czasie zapewnia do początku następnej tury odporność na efekty kontroli tłumu. Można użyć raz na 10 tur.",
       activation: "aktywna",
+      fields: {
+        Typ: "wzmocnienie",
+        "Czas rzucania": "darmowe",
+        Koszt: "3 Energii, 3 Kondycji",
+        Szansa: "pewne",
+        Odnowienie: "raz na 10 tur",
+      },
       circle: 3,
       puCost: 2,
       requirements: [
         "nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”",
         "zdolność „Antałek”",
       ],
-      fields: {
-        Typ: "wzmocnienie",
-        "Czas rzucania": "darmowe",
-        Koszt: "3 Energii, 3 Kondycji",
-        Szansa: "pewne",
-      },
       mechanics: {
         cost: [
           {
@@ -383,6 +384,10 @@ const data: SchoolFile = {
         ],
         castTime: {
           free: true,
+        },
+        cooldown: {
+          every: 10,
+          unit: "turn",
         },
       },
     },

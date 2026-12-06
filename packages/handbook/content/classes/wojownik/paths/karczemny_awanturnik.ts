@@ -204,8 +204,23 @@ const data: PathFile = {
           name: "Pijany Zwycięzca",
           page: 63,
           text: "jeśli używasz swojego „Ulubionego Kufla” jako talizmanu, możesz sprawić, by przez najbliższą minutę nie być pod wpływem kar do szans na sukces w wyniku negatywnych efektów z Tabeli Mocnej Głowy, Ponadto 3 najbliższe akcje jakich użyjesz otrzymają bonus do szansy na sukces równy wcześniejszej karze. Aktywacja „Pijanego Zwycięzcy” jest darmową, pewną akcją typu „inne”, którą można wykonać raz na godzinę bez kosztu zasobów (każde kolejne użycie wymaga 1 Punktu Przygotowania). Ta zdolność nie wpływa na efekty inne niż kara do szans na sukces.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:wojownik:karczemny_awanturnik",
           level: 8,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:wojownik:karczemny_awanturnik:8:do_bitki_i_do_wypitki",

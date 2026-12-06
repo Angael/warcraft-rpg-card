@@ -207,8 +207,22 @@ const data: PathFile = {
           name: "Zmumifikowani Strażnicy",
           page: 111,
           text: "Kapłan wzywa przodków krainy, by stanęli do walki. Przywołujesz 2 Mikro-mumie i 1 Czcigodną Mumię. Pozostają one pod twoją komendą przez maksymalnie 10 tur. Można użyć nie częściej niż raz dziennie, jako pewną akcję o czasie użycia 1 tury.",
+          fields: {
+            "Czas rzucania": "1 tura",
+            Szansa: "pewne",
+            Odnowienie: "raz na dzień",
+          },
           classPathId: "classPath:kaplan:dziedzic_starozytnych",
           level: 11,
+          mechanics: {
+            castTime: {
+              turns: 1,
+            },
+            cooldown: {
+              every: 1,
+              unit: "day",
+            },
+          },
         },
         {
           id: "pathOption:kaplan:dziedzic_starozytnych:11:straz_obelisku_slonca",

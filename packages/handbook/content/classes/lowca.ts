@@ -379,6 +379,16 @@ const data: ClassFile = {
           classId: "class:lowca",
           level: 20,
           activation: "aktywna",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "2 Energii lub 1 Kondycji",
+            Szansa: "pewne",
+          },
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "talent:lowca:20:koordynacja_ruchow",

@@ -182,13 +182,14 @@ const data: SchoolFile = {
       page: 446,
       text: "Moc natury przepełnia twojego Żywiołaka Moczarów. Zyskuje on dodatkowe 0,5 tury w tej turze. Można użyć raz na godzinę. Jeśli posiadasz poziom 10-ty, można użyć 1 dodatkowy raz na godzinę, a jeśli na poziomie 13tym wybrałeś bonus ze ścieżki „Ale bagienna ta istota!”, ilość użyć tej zdolności (na godzinę) staje się równa 2+1/15 STA. Dodatkowo, jeśli posiadasz poziom 17-ty, w turze użycia „Bagiennej Woli Walki” Żywiołak Moczarów zyskuje 1 dodatkową akcję reakcji.",
       activation: "aktywna",
-      circle: 2,
       fields: {
         Typ: "wzmocnienie",
         "Czas rzucania": "darmowe",
         Koszt: "brak",
         Szansa: "pewne",
+        Odnowienie: "raz na godzinę [więcej od poziomu 10]",
       },
+      circle: 2,
       mechanics: {
         cost: [],
         castTime: {

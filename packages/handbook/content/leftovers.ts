@@ -121,6 +121,15 @@ const data: LeftoversFile = {
       classId: "class:krwowego_kultysty",
       level: 15,
       activation: "aktywna",
+      fields: {
+        "Czas rzucania": "darmowe",
+        Odnowienie: "3 razy na dzień",
+      },
+      mechanics: {
+        castTime: {
+          free: true,
+        },
+      },
     },
     {
       id: "talentTier:krwowego_kultysty:20",
