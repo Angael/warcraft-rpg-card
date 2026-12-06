@@ -30,7 +30,6 @@ import { Avatar, Loader, Menu } from "@mantine/core";
 import {
   ChevronDown,
   Download,
-  LogIn,
   LogOut,
   Plus,
   ScrollText,
@@ -325,7 +324,7 @@ export function CharacterSwitcher() {
               </>
             ) : (
               <Menu.Item
-                leftSection={<LogIn size={15} />}
+                leftSection={<GoogleIcon size={15} />}
                 onClick={model.signIn}
               >
                 Zaloguj przez Google
