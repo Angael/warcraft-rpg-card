@@ -15,6 +15,7 @@ import { fuzzySearch } from "@/lib/fuzzy";
 import {
   SKILL_REFERENCES,
   getSkillBonusForRank,
+  getUnlockedSkillEffects,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -112,10 +113,10 @@ export function BattleTab() {
               }
             />
           );
-          const unlockedEffects = (reference.effectByRank ?? [])
-            .slice(0, skill.rank)
-            .map((effect) => effect.trim())
-            .filter(Boolean);
+          const unlockedEffects = getUnlockedSkillEffects(
+            reference,
+            skill.rank,
+          );
           return {
             key: reference.id,
             name: reference.name,
@@ -172,8 +173,8 @@ export function BattleTab() {
                 </Group>
                 {entry.unlockedEffects.length > 0 && (
                   <Stack gap="xs">
-                    {entry.unlockedEffects.map((effect) => (
-                      <Text key={effect} size="xs" color="muted" lineClamp={3}>
+                    {entry.unlockedEffects.map((effect, index) => (
+                      <Text key={index} size="xs" color="muted" lineClamp={3}>
                         {effect}
                       </Text>
                     ))}
