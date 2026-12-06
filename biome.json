@@ -13,7 +13,6 @@
       "**/__fixtures__/v3-saves",
       "**/__fixtures__/v4-saves",
       "packages/handbook/.pages",
-      "packages/handbook/chunks.json",
       "legacy",
       "tmp",
       ".skills",
