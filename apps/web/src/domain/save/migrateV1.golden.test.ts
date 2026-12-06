@@ -17,11 +17,12 @@ import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
 import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
-import { parseV1Character } from "@/domain/character/persistence";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { type DerivedCharacter, derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { getV1CatalogAbility } from "@/domain/save/v1/frozenRules";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import { parseV1Character } from "@/domain/save/v1/persistence";
 import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
@@ -46,6 +47,7 @@ import exportSali from "./__fixtures__/v1-exports/sali.json";
 import exportZhaaraCopy from "./__fixtures__/v1-exports/zhaara-copy.json";
 import exportZhaara from "./__fixtures__/v1-exports/zhaara.json";
 import V1_CLASS_SCHOOLS from "./__fixtures__/v1ClassSchools.json";
+import { migratedV1Inputs } from "./migrateV1";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import { parseStoredCharacter, toPersistedCharacter } from "./persist";
@@ -115,7 +117,7 @@ const flatten = (value: unknown, prefix: string, out: View) => {
   }
 };
 
-const common = (character: Character) => ({
+const common = (character: Character, derived?: DerivedCharacter) => ({
   characteristics: Object.fromEntries(
     CHARACTERISTICS.map((stat) => [
       stat,
@@ -129,8 +131,8 @@ const common = (character: Character) => ({
     preparationPoints: character.resources.preparationPoints,
     destinyPoints: character.resources.destinyPoints,
   },
-  puPools: calculatePuPools(character),
-  puSpending: calculateComputedPUSpending(character).breakdown,
+  puPools: calculatePuPools(character, derived),
+  puSpending: calculateComputedPUSpending(character, derived).breakdown,
   abilities: Object.fromEntries(
     character.abilities.abilities
       .filter((ability) => ability.abilityId)
@@ -175,7 +177,7 @@ const v1View = (v1: V1CharacterRecord): View => {
   const view: View = {};
   flatten(
     {
-      ...common(character),
+      ...common(character, derive(migratedV1Inputs(character).inputs)),
       maxima: {
         health: character.resources.health.max,
         energy: character.resources.energy.max,
@@ -212,7 +214,7 @@ const v1View = (v1: V1CharacterRecord): View => {
 
 /** The migrated character: everything read from the engine. */
 const v2View = (character: Character): View => {
-  const derived = deriveFromV1(character);
+  const derived = deriveCharacter(character);
   const view: View = {};
   flatten(
     {
@@ -385,7 +387,7 @@ describe("v1 migration of the real saves (#35)", () => {
     it(`keeps every v1 ability school and circle of ${name}`, () => {
       const v1 = parseV1Character(structuredClone(save));
       if (!v1) throw new Error("save did not parse");
-      const derived = deriveFromV1(migrate(save));
+      const derived = deriveCharacter(migrate(save));
       const classId = mapV1Id("classes", v1.classId) ?? v1.classId;
       const ownSchools =
         V1_CLASS_SCHOOLS[classId as keyof typeof V1_CLASS_SCHOOLS] ?? [];

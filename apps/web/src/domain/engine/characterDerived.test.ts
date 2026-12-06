@@ -17,8 +17,8 @@ import {
 } from "@/types/character";
 import { produce } from "immer";
 import { describe, expect, it } from "vitest";
+import { deriveCharacter, sourceLabel } from "./characterDerived";
 import { LEGACY_SKILL_GRANT_SOURCE } from "./derive";
-import { deriveFromV1, sourceLabel } from "./fromV1";
 
 // A v1 save of a level-10 Wojownik, loaded (migrated to v2); rule data gives
 // Parada 1 (class grant).
@@ -40,7 +40,7 @@ const load = (edit: (character: V1CharacterRecord) => void): Character => {
 };
 
 const parada = (character: Character) =>
-  deriveFromV1(character).skills["skill:parada"];
+  deriveCharacter(character).skills["skill:parada"];
 
 describe("handbook skill grants on the sheet path", () => {
   it("keeps a ledger grant above the handbook as a legacy floor, with a bought level on top", () => {
@@ -126,7 +126,7 @@ describe("handbook skill grants on the sheet path", () => {
       c.originId = "";
     });
     const sm = (character: Character) =>
-      deriveFromV1(character).skills["skill:sztuka_magiczna"];
+      deriveCharacter(character).skills["skill:sztuka_magiczna"];
     expect(sm(elf)).toMatchObject({ rank: 1, freeLevels: [1] });
     const bought = setSkillRank(elf, "skill:sztuka_magiczna", 2);
     expect(sm(bought)).toMatchObject({
@@ -186,8 +186,8 @@ describe("v1 hand-edited bonuses", () => {
   };
 
   it("adds residual characteristic and chance bonuses on load", () => {
-    const plain = deriveFromV1(load(() => {}));
-    const edited = deriveFromV1(load(edit));
+    const plain = deriveCharacter(load(() => {}));
+    const edited = deriveCharacter(load(edit));
     expect(edited.characteristics.AGY.total).toBe(
       plain.characteristics.AGY.total + 10,
     );
@@ -201,8 +201,8 @@ describe("v1 hand-edited bonuses", () => {
 
   it("keeps them after a later edit", () => {
     const edited = load(edit);
-    const before = deriveFromV1(edited);
-    const after = deriveFromV1(setSkillRank(edited, "skill:unik", 1));
+    const before = deriveCharacter(edited);
+    const after = deriveCharacter(setSkillRank(edited, "skill:unik", 1));
     expect(after.characteristics.AGY.total).toBe(
       before.characteristics.AGY.total,
     );
@@ -223,7 +223,7 @@ describe("v1 ledger stat grants above the handbook (legacy floor)", () => {
       ] = { "class:wojownik": 4 };
       c.skillChanceBonusesByKey[v1SkillKeyFromHandbook("skill:unik")] = 4;
     });
-    const derived = deriveFromV1(character);
+    const derived = deriveCharacter(character);
     expect(derived.characteristics.STR.total).toBe(
       getCharacteristicTotal(character.characteristics, "STR"),
     );

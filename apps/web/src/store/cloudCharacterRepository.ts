@@ -2,8 +2,9 @@
  * Why: talk to our API (`/api/characters`) for the signed-in user's cloud saves and cache the listing.
  * Admins also list, load and save other players' characters through `/api/admin/*` (pass an owner id).
  * Use in: auth store, autosave (persistence/characterSync) and the character pickers.
- * Keep out: auth/session handling (useAuthStore) and the envelope format (domain/character/persistence).
+ * Keep out: auth/session handling (useAuthStore) and the envelope format (domain/save/persist).
  */
+import { normalizeStoredCharacterIdentity } from "@/domain/save/persist";
 import { create } from "zustand";
 
 /** Converts a character name to a stable cloud save key. Persisted: never change the output for a name. */
@@ -64,7 +65,8 @@ export const fetchAllCharactersAsAdmin = async (): Promise<
 > => {
   const res = await fetch("/api/admin/characters", { credentials: "include" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return (await res.json()) as AdminCharacterMeta[];
+  const metas = (await res.json()) as AdminCharacterMeta[];
+  return metas.map(normalizeStoredCharacterIdentity);
 };
 
 /** List the signed-in user's characters (metadata), newest first, and cache them for `userId`. */
@@ -76,7 +78,9 @@ export const fetchCharactersForUser = async (
   try {
     const res = await fetch("/api/characters", { credentials: "include" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const metas = (await res.json()) as CharacterMeta[];
+    const metas = ((await res.json()) as CharacterMeta[]).map(
+      normalizeStoredCharacterIdentity,
+    );
     metas.sort((a, b) => b.savedAt.localeCompare(a.savedAt));
     setCharacters(metas, userId);
     return metas;

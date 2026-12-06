@@ -1,20 +1,7 @@
 /**
- * Why: one cached derive() per in-memory character object for #35, so the sheet,
- * battle view and PU spending all read the same engine result and derive runs
- * once per character change, not per row or per caller.
- * Use in: lib code (deriveFromV1) and components (useDerivedCharacter in
- * @/store/useDerivedCharacter). Also turns breakdown source ids into labels.
- * The in-memory character is hydrated from the current save (domain/save). Its
- * inputs come from `inputsFromCharacter` (explicit modifiers and
- * purchases), never from stored totals. The name is historical.
- * Keep out: writes to the character.
+ * Converts a live Character to EngineInputs and caches derive() per character snapshot.
+ * Use in sheet logic and store mutations, or via useDerivedCharacter in components.
  */
-import { migratedV1Inputs } from "@/domain/save/migrateV1";
-import { isV1CharacterRecord } from "@/domain/save/v1/types";
-import {
-  getWowClassNameById,
-  getWowRaceNameById,
-} from "@/lib/wowReferenceData";
 import type { Character } from "@/types/character";
 import { CHARACTER_IDENTITIES } from "@/types/enums";
 import type { SkillsByKey } from "@/types/schemas/skills";
@@ -30,33 +17,26 @@ import { inputsFromCharacter } from "./inputs";
 import { classPathEntry, pathLevelEntry, talentTierEntry } from "./progression";
 import type { SkillContribution } from "./skills";
 
-export interface V1Derived extends DerivedCharacter {
+export interface CharacterDerived extends DerivedCharacter {
   /** Labels of the modifiers by breakdown source id ("modifier:<id>"). */
   modifierLabels: Record<string, string>;
-  /**
-   * The engine's final skill ranks in the v1 skills shape, for code that
-   * reads ranks through the v1 helpers (getSkillRankByKey/ByName).
-   */
+  /** Final skill ranks for callers that read a SkillsByKey record. */
   skillRanks: SkillsByKey;
 }
 
-const cache = new WeakMap<Character, V1Derived>();
+const cache = new WeakMap<Character, CharacterDerived>();
 
 /**
- * derive() for a live character or a parsed v1 record, cached per object.
+ * derive() for a live character, cached per snapshot.
  * Store mutations run on Immer drafts: those are read as a plain snapshot and not cached.
  */
-export const deriveFromV1 = (character: Character): V1Derived => {
-  if (isDraft(character)) return deriveFromV1(current(character));
+export const deriveCharacter = (character: Character): CharacterDerived => {
+  if (isDraft(character)) return deriveCharacter(current(character));
   const cached = cache.get(character);
   if (cached) return cached;
-  // A character still in the v1 shape (v1 load path: golden and shadow
-  // tests) derives from what the migrator would make of it.
-  const inputs = isV1CharacterRecord(character)
-    ? migratedV1Inputs(character).inputs
-    : inputsFromCharacter(character).inputs;
+  const inputs = inputsFromCharacter(character);
   const derived = derive(inputs);
-  const result: V1Derived = {
+  const result: CharacterDerived = {
     ...derived,
     skillRanks: Object.fromEntries(
       Object.entries(derived.skills).map(([key, skill]) => [
@@ -116,15 +96,9 @@ export const sourceLabel = (
   if (path) return path;
   const [kind, ...rest] = sourceId.split(":");
   const tail = rest.join(":");
-  const name =
-    kind === "race"
-      ? getWowRaceNameById(tail)
-      : kind === "class"
-        ? getWowClassNameById(tail)
-        : undefined;
   const kindLabel = KIND_LABELS[kind ?? ""];
   if (!kindLabel) return sourceId;
-  return `${kindLabel}: ${handbookName ?? name ?? (tail.split(":").pop() || tail).replaceAll("_", " ")}`;
+  return `${kindLabel}: ${handbookName ?? (tail.split(":").pop() || tail).replaceAll("_", " ")}`;
 };
 
 const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));

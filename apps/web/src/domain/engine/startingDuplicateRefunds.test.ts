@@ -3,7 +3,7 @@ import {
   createInitialBaseCharacteristics,
 } from "@/domain/character/creation";
 import { defaultClassChoices } from "@/domain/character/creationOptions";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
@@ -29,7 +29,7 @@ describe("starting duplicate skill refunds", () => {
   it("refunds Sethrak + Łotr duplicate Unik (battle) into general PU", () => {
     const character = createSethrakRogue();
     expect(character.skills["skill:unik"].rank).toBe(1);
-    expect(deriveFromV1(character).startingDuplicateRefunds).toEqual({
+    expect(deriveCharacter(character).startingDuplicateRefunds).toEqual({
       basic: 0,
       general: 1,
     });
@@ -56,7 +56,7 @@ describe("starting duplicate skill refunds", () => {
     const character = createDefaultCharacter();
     character.raceId = "race:sethrakowie";
     character.classId = "class:kaplan";
-    expect(deriveFromV1(character).startingDuplicateRefunds).toEqual({
+    expect(deriveCharacter(character).startingDuplicateRefunds).toEqual({
       basic: 0,
       general: 0,
     });
@@ -73,12 +73,14 @@ describe("starting duplicate skill refunds", () => {
     };
     // Ranks are derived (#35): read them from the engine, not the stored cache.
     const rank = (character: typeof granted) =>
-      deriveFromV1(character).skills["skill:parada"]?.rank;
+      deriveCharacter(character).skills["skill:parada"]?.rank;
     expect(rank(granted)).toBe(2);
-    expect(deriveFromV1(granted).startingDuplicateRefunds.general).toBe(1);
+    expect(deriveCharacter(granted).startingDuplicateRefunds.general).toBe(1);
 
     const rolledBack = { ...granted, pathOptionIds: [] };
     expect(rank(rolledBack)).toBe(1);
-    expect(deriveFromV1(rolledBack).startingDuplicateRefunds.general).toBe(0);
+    expect(deriveCharacter(rolledBack).startingDuplicateRefunds.general).toBe(
+      0,
+    );
   });
 });

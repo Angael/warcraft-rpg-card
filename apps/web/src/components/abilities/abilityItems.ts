@@ -14,15 +14,15 @@ import {
   handbookAbility,
   resolveAbility,
 } from "@/domain/abilities/handbookAbilities";
+import type { CharacterDerived } from "@/domain/engine/characterDerived";
 import type { DerivedAbility } from "@/domain/engine/derive";
-import type { V1Derived } from "@/domain/engine/fromV1";
 import type { Ability } from "@/types/schemas/abilities";
 
 export const NOT_STORED_INDEX = -1;
 
 export const buildAbilityItems = (
   abilities: readonly Ability[],
-  derived: V1Derived,
+  derived: CharacterDerived,
 ): AbilityListItem[] => {
   const shown = new Set<DerivedAbility>();
 

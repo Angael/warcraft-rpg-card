@@ -10,7 +10,6 @@ import {
   classArt,
   classEmblem,
 } from "@/components/shared/handbookArt";
-import { storedIdentityId } from "@/domain/save/migrations/identityId";
 import { isClassId, isRaceId } from "@/types/enums";
 import { Badge, IconButton, PlainButton } from "@/ui";
 import { Loader2, Trash2 } from "lucide-react";
@@ -43,10 +42,8 @@ export function CharacterCard({
   onSelect,
   onDelete,
 }: CharacterRowProps) {
-  const displayClassId = storedIdentityId("classes", classId ?? "");
-  const displayRaceId = storedIdentityId("races", raceId ?? "");
-  const cls = isClassId(displayClassId) ? displayClassId : undefined;
-  const race = isRaceId(displayRaceId) ? displayRaceId : undefined;
+  const cls = classId && isClassId(classId) ? classId : undefined;
+  const race = raceId && isRaceId(raceId) ? raceId : undefined;
   const portrait = imageUrl || (race ? RACE_ART[race].src : "");
   const displayName = name || "Nowy Bohater";
 

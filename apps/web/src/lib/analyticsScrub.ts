@@ -1,7 +1,7 @@
 /**
  * Why: cut quoted runtime values (save text) from error messages and stacks before minalytics sends them.
  * Use in: src/analytics.ts (`errors.beforeSendError`).
- * Keep out: event props; values read from a save go through domain/engine/analyticsSafe.ts.
+ * Keep out: event props; values read from a save go through domain/save/analyticsSafe.ts.
  */
 import type { ErrorInfo } from "minalytics";
 
@@ -11,7 +11,7 @@ export const REDACTED = "<redacted>";
 // values in messages: a property key read from a save ("reading 'Jan'"), a
 // JSON snippet ("\"Jan K\"... is not valid JSON"). Best effort: an unquoted
 // value still passes, so code that knows its error may hold save text sends a
-// fixed message instead (see domain/engine/analyticsSafe.ts).
+// fixed message instead (see domain/save/analyticsSafe.ts).
 
 // A quoted span on one line; an unclosed quote runs to the end of the line
 // (messages are clipped, so the closing quote may be gone).

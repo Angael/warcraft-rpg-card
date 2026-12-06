@@ -1,5 +1,6 @@
+import { sourceLabel } from "@/domain/engine/characterDerived";
 /**
- * Why: turns an engine ability (#35, `DerivedAbility` from deriveFromV1) into what an ability card
+ * Why: turns an engine ability (#35, `DerivedAbility` from deriveCharacter) into what an ability card
  * shows: the effective name, the transformation's text, the stats the rules changed (cost, cast
  * time, cooldown, range: new value, handbook value, which source) and one line per source.
  * Text comes from the handbook data, never from v1 `replaceText`-style writes.
@@ -8,7 +9,6 @@
  * Keep out: store writes, Mantine, rule data.
  */
 import type { DerivedAbility } from "@/domain/engine/derive";
-import { sourceLabel } from "@/domain/engine/fromV1";
 import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import type { ChanceBonus } from "@/lib/formula";
 import type {

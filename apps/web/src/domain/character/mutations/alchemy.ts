@@ -4,7 +4,7 @@ import {
   ALCHEMY_RECIPES_BY_ID,
 } from "@/domain/alchemy/handbookAlchemy";
 import { withAlwaysKnownAlchemyRecipeIds } from "@/domain/character/alchemyRecipes";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { canLearnAlchemyRecipe } from "@/lib/alchemy/access";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
@@ -235,7 +235,7 @@ export const updateAlchemyPreparationPoints = (
   points: number,
 ): Character => {
   const max = calculateAlchemyPreparationPoints(
-    deriveFromV1(character).characteristics.INT.total,
+    deriveCharacter(character).characteristics.INT.total,
     grantedPathOptionIds(character),
   );
   return produce(character, (draft) => {

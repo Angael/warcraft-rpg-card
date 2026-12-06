@@ -9,10 +9,13 @@
  */
 import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 
+import { derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { migratedV1Inputs } from "@/domain/save/migrateV1";
 import { migrateV6ToV7 } from "@/domain/save/migrations/v6ToV7";
 import { SAVE_V6_VERSION, toSave } from "@/domain/save/saveV2";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import { parseV1Character } from "@/domain/save/v1/persistence";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
   calculateSkillChance,
@@ -31,7 +34,6 @@ import { describe, expect, it } from "vitest";
 import dalinar from "./__fixtures__/v1-saves/dalinar.json";
 import sali from "./__fixtures__/v1-saves/sali.json";
 import zhaara from "./__fixtures__/v1-saves/zhaara.json";
-import { parseV1Character } from "./persistence";
 
 /**
  * Intended differences from the snapshot, one entry per change, each with a
@@ -132,11 +134,13 @@ describe("v1 saves golden snapshot (#35)", () => {
         schemaVersion: SAVE_V6_VERSION,
       }).save;
       const sheet = { ...character, alchemy, equipment };
+      const priced = withHandbookAbilityIds(sheet);
+      const engine = derive(migratedV1Inputs(priced).inputs);
       const derived = structuredClone({
         character: sheet,
         skills: deriveSkills(character),
-        puPools: calculatePuPools(withHandbookAbilityIds(sheet)),
-        puSpending: calculateComputedPUSpending(withHandbookAbilityIds(sheet)),
+        puPools: calculatePuPools(priced, engine),
+        puSpending: calculateComputedPUSpending(priced, engine),
       });
       for (const path of INTENDED_DIFFERENCES[name] ?? []) {
         omitPath(derived, path.split("."));

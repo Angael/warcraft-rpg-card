@@ -11,7 +11,6 @@ import {
 } from "@/domain/character/characterValues";
 import { isZandalariLoaId } from "@/domain/character/zandalariLoaIds";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
-import { identityFromV1 } from "@/domain/engine/inputs";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { getV1OriginId, isV1ClassId } from "@/domain/save/v1/frozenRules";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
@@ -47,6 +46,7 @@ import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
+import { identityFromV1 } from "./engineInputs";
 
 const normalizeSize = (size: string): Size => {
   if (SIZES.includes(size as Size)) {

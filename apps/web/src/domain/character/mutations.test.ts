@@ -1,3 +1,4 @@
+import { createDefaultLoadedCharacter } from "@/domain/save/persist";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import {
@@ -29,7 +30,6 @@ import {
   updateTrackedResource,
   updateWeapon,
 } from "./mutations";
-import { parseV1Character } from "./persistence";
 
 describe("character mutations", () => {
   it("clamps tracked resource updates", () => {
@@ -98,11 +98,10 @@ describe("character mutations", () => {
   });
 
   it("keeps zero-pu alchemy recipes always known", () => {
-    const character = parseV1Character(createDefaultCharacter());
-    expect(character).not.toBeNull();
+    const character = createDefaultLoadedCharacter();
 
     const next = setAlchemyRecipeKnown(
-      character!,
+      character,
       "recipe:mikstura_prawdziwego_spokoju",
       false,
     );

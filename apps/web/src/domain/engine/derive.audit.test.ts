@@ -26,11 +26,11 @@ import { inputsFromCharacter } from "./inputs";
 // Load these production v2 fixtures through the same chain as the sheet.
 const fromSave = (save: unknown): Character => parseStoredCharacter(save)!;
 const deriveSave = (save: unknown) =>
-  derive(inputsFromCharacter(fromSave(save)).inputs);
+  derive(inputsFromCharacter(fromSave(save)));
 
 /** What FormulaText's useFormulaValues gives for a character (characteristics, MBB/MBS/SM, UM). */
 const formulaValues = (character: Character): FormulaValues => {
-  const derived = derive(inputsFromCharacter(character).inputs);
+  const derived = derive(inputsFromCharacter(character));
   const values: FormulaValues = {};
   for (const [stat, value] of Object.entries(derived.characteristics))
     values[stat as keyof FormulaValues] = value.total;

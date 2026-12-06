@@ -2,7 +2,6 @@
  * Why: read character identity names and relationships from the eager handbook index.
  * Use in: the sheet, creation wizard and stored character summaries.
  */
-import { storedIdentityId } from "@/domain/save/migrations/identityId";
 import { normalizeLabel } from "@/lib/idUtils";
 import {
   CHARACTER_IDENTITIES,
@@ -40,15 +39,11 @@ export const getWowRaceId = (name: string): RaceId | null =>
       normalizeLabel(CHARACTER_IDENTITIES[id].name) === normalizeLabel(name),
   ) as RaceId | undefined) ?? null;
 
-export const getWowClassNameById = (id: string): string | null => {
-  const classId = storedIdentityId("classes", id);
-  return isClassId(classId) ? WOW_CLASS_NAMES_BY_ID[classId] : null;
-};
+export const getWowClassNameById = (id: string): string | null =>
+  isClassId(id) ? WOW_CLASS_NAMES_BY_ID[id] : null;
 
-export const getWowRaceNameById = (id: string): string | null => {
-  const raceId = storedIdentityId("races", id);
-  return isRaceId(raceId) ? WOW_RACE_NAMES_BY_ID[raceId] : null;
-};
+export const getWowRaceNameById = (id: string): string | null =>
+  isRaceId(id) ? WOW_RACE_NAMES_BY_ID[id] : null;
 
 export const getWowOriginNameById = (id: string): string | undefined =>
   CHARACTER_IDENTITIES[id]?.kind === "origin"

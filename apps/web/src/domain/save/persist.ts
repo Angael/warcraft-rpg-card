@@ -24,7 +24,6 @@
  * Keep out: Cloud API calls (store/cloudCharacterRepository.ts) and the
  *   save shape (./saveV2.ts).
  */
-import { parseV1Character } from "@/domain/character/persistence";
 import {
   CHARACTER_SCHEMA_VERSION,
   type Character,
@@ -32,6 +31,7 @@ import {
 } from "@/types/character";
 import type { MigrationReportItem } from "@/types/saveMigration";
 import { migrateV1 } from "./migrateV1";
+import { storedIdentityId } from "./migrations/identityId";
 import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
@@ -49,6 +49,29 @@ import {
   isSaveV6,
   toSave,
 } from "./saveV2";
+import { parseV1Character } from "./v1/persistence";
+
+interface StoredCharacterIdentity {
+  raceId?: string;
+  classId?: string;
+}
+
+/** Normalizes identity metadata from cloud listings, which can include older saves. */
+export const normalizeStoredCharacterIdentity = <
+  T extends StoredCharacterIdentity,
+>(
+  summary: T,
+): Omit<T, keyof StoredCharacterIdentity> & StoredCharacterIdentity => ({
+  ...summary,
+  raceId:
+    typeof summary.raceId === "string"
+      ? storedIdentityId("races", summary.raceId)
+      : undefined,
+  classId:
+    typeof summary.classId === "string"
+      ? storedIdentityId("classes", summary.classId)
+      : undefined,
+});
 
 export const CHARACTER_STORAGE_KEY = "wow-rpg-character";
 /** The last v2 save this browser wrote (older tabs don't know this key). */

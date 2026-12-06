@@ -1,4 +1,6 @@
+import { inputsFromV1Character } from "@/domain/save/v1/engineInputs";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import { parseV1Character } from "@/domain/save/v1/persistence";
 import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 import {
   calculateSkillChance,
@@ -13,9 +15,8 @@ import { describe, expect, it } from "vitest";
 import dalinar from "../character/__fixtures__/v1-saves/dalinar.json";
 import sali from "../character/__fixtures__/v1-saves/sali.json";
 import zhaara from "../character/__fixtures__/v1-saves/zhaara.json";
-import { parseV1Character } from "../character/persistence";
 import { derive } from "./derive";
-import { type EngineModifier, inputsFromV1Character } from "./inputs";
+import type { EngineModifier } from "./inputs";
 import { type SkillsInputs, deriveSkills, levelsForRank } from "./skills";
 
 const STAT = 40;

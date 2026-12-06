@@ -1,5 +1,5 @@
 /** Records the derived creation sheet and starting PU across the v1 runtime removal. */
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
@@ -56,7 +56,7 @@ const create = (pick: CreationPick) =>
   });
 
 const sheet = (character: Character) => {
-  const { characteristics, skills, abilities } = deriveFromV1(character);
+  const { characteristics, skills, abilities } = deriveCharacter(character);
   return {
     characteristics: Object.fromEntries(
       Object.entries(characteristics).map(([id, stat]) => [id, stat.total]),
@@ -158,7 +158,7 @@ it("preserves starting duplicate refunds for real v1 saves and new creations", (
     Object.fromEntries(
       Object.entries(characters).map(([id, character]) => [
         id,
-        deriveFromV1(character).startingDuplicateRefunds,
+        deriveCharacter(character).startingDuplicateRefunds,
       ]),
     ),
   ).toMatchInlineSnapshot(`

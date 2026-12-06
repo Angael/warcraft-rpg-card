@@ -46,7 +46,7 @@ import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { pathLevelEntry, talentLevelsOf } from "@/domain/engine/progression";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
@@ -90,7 +90,7 @@ import { immer } from "zustand/middleware/immer";
 
 // The rank the sheet shows (engine, handbook grants, #35).
 const getEngineSkillRank = (character: Character, key: SkillKey): number =>
-  deriveFromV1(character).skills[key]?.rank ?? 0;
+  deriveCharacter(character).skills[key]?.rank ?? 0;
 
 export interface ImportOptions {
   /** Where the JSON came from (analytics of a v1 migration). */
@@ -312,7 +312,7 @@ export const useCharacterStore = create<CharacterState>()(
       const resourceAndCombatActions = {
         // Engine values (#35): grants come from the handbook, not the stored bonus.
         getCharacteristicTotal: (char: Characteristic) =>
-          deriveFromV1(get().character).characteristics[char].total,
+          deriveCharacter(get().character).characteristics[char].total,
 
         updateResource: (
           resource: "health" | "energy" | "stamina",
@@ -365,7 +365,7 @@ export const useCharacterStore = create<CharacterState>()(
           // The engine's armor bonus holds grants, the typed-in bonus and hand edits.
           return calculateTotalArmor(
             equipmentArmor,
-            deriveFromV1(character).armorBonus.total,
+            deriveCharacter(character).armorBonus.total,
             0,
             getEngineSkillRank(character, "skill:wytrzymalosc"),
           );
@@ -373,7 +373,7 @@ export const useCharacterStore = create<CharacterState>()(
 
         getSpeed: () => {
           const { character } = get();
-          const derived = deriveFromV1(character);
+          const derived = deriveCharacter(character);
           return (
             calculateSpeed(
               derived.characteristics.AGY.total,
@@ -394,7 +394,7 @@ export const useCharacterStore = create<CharacterState>()(
 
         // First tested characteristic, as the sheet's chance column (engine).
         getSkillChance: (key: SkillKey) =>
-          deriveFromV1(get().character).skills[key]?.chances[0] ?? 0,
+          deriveCharacter(get().character).skills[key]?.chances[0] ?? 0,
       };
 
       const equipmentAndAlchemyActions = {

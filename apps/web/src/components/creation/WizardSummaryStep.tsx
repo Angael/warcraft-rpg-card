@@ -6,7 +6,7 @@
  */
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { identityName } from "@/domain/character/creationOptions";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { classPathName } from "@/domain/engine/progression";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
@@ -36,7 +36,7 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
   preview,
 }: WizardSummaryStepProps) {
   const derived = useMemo(
-    () => (preview ? deriveFromV1(preview) : null),
+    () => (preview ? deriveCharacter(preview) : null),
     [preview],
   );
   if (!preview || !derived)

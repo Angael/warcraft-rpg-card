@@ -4,13 +4,11 @@
  * the entries a character's choices point at (race, origin, class, path options, talents, owned
  * abilities) and returns the grants per source: skill grants (ranks, rank increases, chance
  * bonuses) and numeric bonuses (characteristics, resource maxima, destiny points, movement,
- * speed, PU pools, armor), so derive() needs no v1 rule data or stored ledger for them.
+ * speed, PU pools, armor), so derive() can rebuild them from handbook entries.
  * `walkGrants` is the one traversal (choices, followed abilities) that these and unlocks
  * (./handbookUnlocks.ts) all read.
- * Race and origin abilities are reached only through their race or origin (handbook parentage),
- * never through v1 ownership: v1 race books miss some and hold other races' abilities.
- * Use in: derive.ts (skill grants), inputs.ts (translating a v1 pick into a choice option id).
- * Keep out: rank arithmetic (./skills.ts), id translation (./idMap), v1 rule data.
+ * Race and origin abilities are reached through their handbook parent.
+ * Use in derive.ts and handbookUnlocks.ts. Rank arithmetic belongs in skills.ts.
  */
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
@@ -246,7 +244,7 @@ export const walkGrants = (
 
 /**
  * Skill grants of the given entries (see `walkGrants` for which entries count). Ranks of one
- * source combine by max (a v1 path option can bundle several handbook options), increases and
+ * source combine by max, while increases and
  * chance bonuses add up.
  */
 export const collectSkillGrants = (

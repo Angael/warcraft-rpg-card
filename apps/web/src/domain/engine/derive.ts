@@ -67,6 +67,7 @@ import {
   BASE_DESTINY_POINTS,
   type EngineInputs,
   type EngineModifier,
+  LEGACY_ABILITY_SOURCE,
 } from "./inputs";
 import { listsAsAbility, progressionState } from "./progression";
 import {
@@ -260,7 +261,7 @@ const grantedHandbookEntries = (
 /** Source of a v1-owned ability no handbook grant gives and nobody bought. */
 const PICKED_ENTRY = /^(pathOption|talent):/;
 
-export const LEGACY_ABILITY_SOURCE = "v1:legacy-ability";
+export { LEGACY_ABILITY_SOURCE } from "./inputs";
 
 // Unlock grants name books by their handbook id.
 const schoolEntries = <T>(record: Record<string, T>) =>

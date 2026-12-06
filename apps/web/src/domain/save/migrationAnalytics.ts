@@ -4,11 +4,11 @@
  * legacy data show up across real saves.
  * Use in: the load paths in domain/save/persist.ts callers (store, sync).
  * Keep out: save text. Only counts, schema versions, level, class and path
- * (known ids only, through ../engine/analyticsSafe.ts) are sent.
+ * (known ids only, through ./analyticsSafe.ts) are sent.
  */
 import { analytics } from "@/analytics";
-import { toKnownId, toSafeCount } from "@/domain/engine/analyticsSafe";
 import type { Character } from "@/types/character";
+import { toKnownId, toSafeCount } from "./analyticsSafe";
 import { countReportKinds } from "./migrateV1";
 
 type Track = typeof analytics.track;

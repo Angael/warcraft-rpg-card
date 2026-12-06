@@ -1,4 +1,3 @@
-import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
 /**
  * Why: the privacy gate for engine/save analytics (#35). Values read from a
  * save may hold anything a player typed or an imported file carried, and an
@@ -7,15 +6,15 @@ import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
  * token of the app's own vocabulary: enum ids, rule-data and handbook ids,
  * or a small number. Anything else is dropped
  * whole (the owner wants only level, class, path and ids; no free text).
- * Use in: domain/save/migrationAnalytics.ts, for every id it sends.
+ * Use in migrationAnalytics.ts to screen report IDs from both the old and new save.
  * Keep out: the analytics client.
  */
+import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
 import {
   ALCHEMY_INGREDIENTS,
   ALCHEMY_QUESTS,
   ALCHEMY_RECIPES,
 } from "@/domain/alchemy/handbookAlchemy";
-import ID_MAP from "@/domain/save/v1/idMap.generated.json";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import {
   ABILITY_SCHOOL_ID,
@@ -25,6 +24,7 @@ import {
 import type { AbilityTextIndex } from "@wrpg/handbook";
 import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
+import ID_MAP from "./v1/idMap.generated.json";
 
 const SEPARATOR = /([:/,])/;
 /** Game values (ranks, chances, maxima, levels); longer digit runs may be anything. */

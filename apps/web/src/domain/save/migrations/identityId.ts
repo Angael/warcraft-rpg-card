@@ -1,6 +1,6 @@
 /**
  * Resolves character identity IDs from older saves.
- * Use in save migration and when displaying summaries of stored characters.
+ * Use when migrating saves or reading stored identity metadata.
  */
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
 

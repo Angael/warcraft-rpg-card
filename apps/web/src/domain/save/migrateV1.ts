@@ -25,20 +25,12 @@
  *   flagged (v1 can't tell PU purchases from typed-in ranks).
  * Report rows carry named facts (`detail`: rank, levels bought, effective
  * maximum) so the notice can say what happened without an "old → new" read.
- * Use in: persistence when a v1 record is loaded or imported; deriveFromV1
- * for a character still in the v1 shape (golden and shadow tests).
+ * Use in persistence when a v1 record is loaded or imported.
  * Keep out: storage access, UI.
  */
 import { LEGACY_ABILITY_SOURCE, derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
-import {
-  type EngineInputs,
-  inputsFromV1Character,
-  v1BoughtSkillLevels,
-  v1LegacyNumericGrants,
-  v1LegacySkillRanks,
-  v1OwnedAbilityIds,
-} from "@/domain/engine/inputs";
+import type { EngineInputs } from "@/domain/engine/inputs";
 import { progressionState } from "@/domain/engine/progression";
 import { CHARACTER_SCHEMA_VERSION, type Character } from "@/types/character";
 import { CHARACTERISTICS, type ClassId } from "@/types/enums";
@@ -64,13 +56,20 @@ import {
   toSave,
 } from "./saveV2";
 import { V1_ALCHEMY_EXPERT_QUEST_ID } from "./v1/alchemyQuestIds";
+import {
+  inputsFromV1Character,
+  v1BoughtSkillLevels,
+  v1LegacyNumericGrants,
+  v1LegacySkillRanks,
+  v1OwnedAbilityIds,
+} from "./v1/engineInputs";
 import { getV1CatalogAbility } from "./v1/frozenRules";
 import { handbookSkillIdFromV1, v1SkillKeyFromHandbook } from "./v1/skillKeys";
 import type { V1CharacterRecord } from "./v1/types";
 
 export const LEGACY_GRANT_MODIFIER_SOURCE = "v1:legacy-grant";
 
-export interface MigratedV1Inputs {
+interface MigratedV1Inputs {
   inputs: EngineInputs;
   report: MigrationReportItem[];
   /**
@@ -96,7 +95,7 @@ const legacyModifier = (
 
 // v1 "temporary" characteristic values stayed until the player cleared them
 // (Sali's hat); they become permanent equipment modifiers with the same total.
-const fromV1Modifier = (modifier: EngineModifier): EngineModifier =>
+const migrateTemporaryModifier = (modifier: EngineModifier): EngineModifier =>
   modifier.source === "temporary"
     ? {
         ...modifier,
@@ -121,10 +120,6 @@ const sum = (values: readonly number[]) =>
   values.reduce((total, value) => total + value, 0);
 
 /**
- * The engine inputs a v1 character migrates to, with the report items that
- * explain them (everything except the ability overrides, see migrateV1).
- */
-/**
  * The v1 destiny maximum is a stored total (3 + ledger grants + what the player typed), so the
  * hand edit is "stored minus ledger". A grant the ledger lacked but the handbook now gives
  * ("Szczęście Zabójcy" +1) would count twice: the hand edit shrinks by what grants give above the
@@ -142,6 +137,10 @@ const withoutDestinyGrantedNow = (
   });
 };
 
+/**
+ * The engine inputs a v1 character migrates to, with the report items that
+ * explain them (everything except the ability overrides, see migrateV1).
+ */
 export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   const { inputs, unresolved } = inputsFromV1Character(v1);
   const report: MigrationReportItem[] = [];
@@ -170,7 +169,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   }
 
   const modifiers = withoutDestinyGrantedNow(
-    inputs.modifiers.map(fromV1Modifier),
+    inputs.modifiers.map(migrateTemporaryModifier),
     handbook.resources.destinyPoints.bonus.total -
       (legacy.resourceMax.destinyPoints ?? 0),
   );

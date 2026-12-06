@@ -4,7 +4,7 @@
  * the prose), and every stat shows once.
  */
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import sali from "@/domain/save/__fixtures__/v1-exports/sali.json";
 import { parseStoredCharacter } from "@/domain/save/persist";
 import { describe, expect, it } from "vitest";
@@ -16,7 +16,7 @@ const saliCard = (abilityId: string) => {
   if (!character) throw new Error("Sali did not load");
   const item = buildAbilityItems(
     character.abilities.abilities,
-    deriveFromV1(character),
+    deriveCharacter(character),
   ).find((entry) => entry.ability.abilityId === abilityId);
   if (!item) throw new Error(`${abilityId} not on the sheet`);
   return {

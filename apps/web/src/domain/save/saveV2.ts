@@ -390,7 +390,7 @@ export const classResourceAsOther = (
  * as inputs (domain/engine/inputs.ts › inputsFromCharacter).
  */
 export const fillDerivedFields = (character: Character): Character => {
-  const derived = derive(inputsFromCharacter(character).inputs);
+  const derived = derive(inputsFromCharacter(character));
   const modifiers = character.modifiers ?? [];
 
   const characteristics = { ...character.characteristics };
