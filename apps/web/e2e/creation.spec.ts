@@ -73,7 +73,16 @@ for (const character of characters) {
       .click();
     await next.click();
 
-    // The Vite dev wizard pre-fills its characteristic pool.
+    // Dev builds pre-fill the characteristic pool; the production build (CI) doesn't.
+    const pool = [14, 16, 18, 18, 20, 20, 22, 22, 24];
+    const characteristics = page.getByRole("combobox");
+    await expect(characteristics).toHaveCount(pool.length);
+    for (const [index, value] of pool.entries()) {
+      const select = characteristics.nth(index);
+      if ((await select.inputValue()) === "") {
+        await select.selectOption(String(value));
+      }
+    }
     await next.click();
     const summary = page.getByRole("main");
     await summary
