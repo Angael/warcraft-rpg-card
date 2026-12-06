@@ -61,6 +61,7 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 
 ## Deployment
 - `main` auto-deploys to production (Dokploy): whatever lands there goes live.
+- Committing and pushing directly to `main` is fine; no branch or PR needed unless asked.
 
 ## Logic file headers
 - Add a short header comment at the top of every new or significantly edited logic file.
