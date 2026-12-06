@@ -71,7 +71,7 @@ describe("talentDecisions", () => {
     expect(
       applied.abilities.abilities.some(
         (entry) =>
-          entry.abilityId === "class:talent:lotr:dziedzictwo_zlodzieja",
+          entry.abilityId === "talent:lotr:5:dziedzictwo_zlodzieja",
       ),
     ).toBe(true);
 

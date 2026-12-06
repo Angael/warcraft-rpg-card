@@ -11,8 +11,8 @@ import sali from "./__fixtures__/v1-exports/sali.json";
 import { parseStoredCharacter } from "./persist";
 import { characterFromSave, refreshDerivedFields, toSave } from "./saveV2";
 
-const DRUIDYCZNY_SEN = "path:druid:druid_kla:druidyczny_sen";
-const FORMA_KOTA = "school:dzikosc:forma_kota";
+const DRUIDYCZNY_SEN = "pathOption:druid:druid_kla:9:druidyczny_sen";
+const FORMA_KOTA = "ability:dzikosc:forma_kota";
 
 const loadSali = (): Character => {
   const character = parseStoredCharacter(structuredClone(sali));

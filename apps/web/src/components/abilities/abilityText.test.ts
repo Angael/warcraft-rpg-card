@@ -30,7 +30,7 @@ const stat = (text: ReturnType<typeof abilityTextView>, label: string) =>
 
 describe("ability card text", () => {
   it("shows Forma Kobry's own text, not Forma Kota's, with the base stats", () => {
-    const { item, text } = saliCard("school:dzikosc:forma_kota");
+    const { item, text } = saliCard("ability:dzikosc:forma_kota");
     expect(item.ability.name).toBe("Forma Kobry");
     expect(text.prose).toContain("Przemienia Druida w Formę Kobry");
     expect(text.prose).toContain("Strzał Kobry");
@@ -44,7 +44,7 @@ describe("ability card text", () => {
   });
 
   it("puts Symbioza's cost and cooldown in the stats, once", () => {
-    const { text } = saliCard("school:odnowienie:orzezwienie");
+    const { text } = saliCard("ability:odnowienie:orzezwienie");
     expect(stat(text, "Koszt")).toMatchObject({
       value: "brak",
       changed: { was: "1 Energii" },

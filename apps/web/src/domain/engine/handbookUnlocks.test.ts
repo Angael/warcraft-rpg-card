@@ -77,7 +77,7 @@ describe("unlocks and ability modifications (#35)", () => {
     const inputs = saliInputs();
     inputs.customAbilityIds = [
       ...(inputs.customAbilityIds ?? []),
-      "school:dzikosc:forma_niedzwiedzia",
+      "ability:dzikosc:forma_niedzwiedzia",
     ];
     const ability =
       derive(inputs).abilities["ability:dzikosc:forma_niedzwiedzia"];

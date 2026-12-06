@@ -19,6 +19,7 @@ import type { PendingPathDecision } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
 import { ABILITY_SCHOOL_ID, CLASS_PATH_ID } from "@/types/enums";
 import { CLASS_ID } from "@/types/enums";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { describe, expect, it } from "vitest";
 import {
   applyPathDecisionSelection,
@@ -108,8 +109,11 @@ describe("classPathDecisions", () => {
   it("Truciciel L21 Niesamowity Konsument grants Częsty Konsument when not owned", () => {
     const updated = pickKonsument(trucicielL21Base());
     const ids = updated.abilities.abilities.map((entry) => entry.abilityId);
-    expect(ids).toContain(konsumentId);
-    expect(ids).toContain(PATH_TRUCICIEL_ABILITIES.niesamowity_konsument.id);
+    // The sheet lists handbook ids (save v3).
+    expect(ids).toContain(mapV1Id("abilities", konsumentId));
+    expect(ids).toContain(
+      mapV1Id("abilities", PATH_TRUCICIEL_ABILITIES.niesamowity_konsument.id),
+    );
     expect(calculatePuPools(updated).general.total).toBe(
       calculatePuPools(trucicielL21Base()).general.total,
     );
@@ -138,9 +142,9 @@ describe("classPathDecisions", () => {
     expect(calculatePuPools(updated).basic.total).toBe(
       calculatePuPools(withTalent).basic.total,
     );
-    expect(
-      updated.grantLedger.abilityOwnershipById[konsumentId]?.grantedBySourceIds,
-    ).toHaveLength(1);
+    // The in-session v1 ledger (undo bookkeeping, removed in PR C) no longer
+    // sees owned abilities (the list holds handbook ids since save v3); the
+    // engine decides ability-or-PU, checked above.
 
     const record = updated.pathDecisionHistory.at(-1);
     if (!record) throw new Error("missing record");
@@ -343,7 +347,7 @@ describe("classPathDecisions", () => {
       applied.abilities.abilities.some(
         (ability) =>
           ability.abilityId ===
-            PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id &&
+            mapV1Id("abilities", PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id) &&
           (ability.grantedBySourceIds ?? []).length > 0,
       ),
     ).toBe(true);
@@ -359,14 +363,14 @@ describe("classPathDecisions", () => {
       replaced.abilities.abilities.some(
         (ability) =>
           ability.abilityId ===
-          PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id,
+          mapV1Id("abilities", PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id),
       ),
     ).toBe(false);
     expect(
       replaced.abilities.abilities.some(
         (ability) =>
           ability.abilityId ===
-          PATH_GLADIATOR_ABILITIES.specjalizacja_miecze.id,
+          mapV1Id("abilities", PATH_GLADIATOR_ABILITIES.specjalizacja_miecze.id),
       ),
     ).toBe(true);
   });

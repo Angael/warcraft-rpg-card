@@ -137,7 +137,7 @@ export const handbookAbility = (
     isPassive: isPassiveEntry(entry),
     ...(entry.activation ? { activation: entry.activation } : {}),
     puCost: schoolId ? (abilityPuPrice(entry) ?? 0) : 0,
-    requirements: entry.requirements ?? [],
+    requirements: (entry.requirements ?? []).map(stripLinks),
     ...(entry.circle !== undefined ? { circle: entry.circle } : {}),
     ...(entry.minLevel !== undefined ? { minLevel: entry.minLevel } : {}),
     ...(schoolId ? { schoolId } : {}),

@@ -37,20 +37,14 @@ const outcome = (source: GrantSource) =>
   source.effects.abilities ? "ability" : "pu";
 
 describe("derive (#35)", () => {
-  it("merges v1 ids that name the same handbook ability", () => {
+  // Two v1 ids of one handbook entry are merged by the save migration (v2→v3).
+  it("keys a bought ability by its handbook id", () => {
     const inputs = dalinarInputs();
-    inputs.boughtAbilityIds = [
-      "origin:nagi:origin_1:wezowe_cialo",
-      "origin:nagi:syrena:wezowe_cialo",
-    ];
+    inputs.boughtAbilityIds = ["ability:nagi_syrena:wezowe_cialo"];
     expect(
       derive(inputs).abilities["ability:nagi_syrena:wezowe_cialo"],
     ).toMatchObject({
       handbookId: "ability:nagi_syrena:wezowe_cialo",
-      v1Ids: [
-        "origin:nagi:origin_1:wezowe_cialo",
-        "origin:nagi:syrena:wezowe_cialo",
-      ],
       grantedBy: [],
       bought: true,
       legacy: false,

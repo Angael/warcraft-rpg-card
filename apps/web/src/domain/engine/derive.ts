@@ -443,9 +443,12 @@ export const resolveConditionals = (
   boughtAbilityIds: ReadonlySet<string>,
 ): GrantSource[] => {
   const resolved: GrantSource[] = [];
+  // v1 rule data names abilities by v1 id (until PR B); conditionals by handbook id.
   const grants = (source: GrantSource, abilityId: string) =>
     source.effects.abilities?.some(
-      (ability) => ability.abilityId === abilityId,
+      (ability) =>
+        (mapV1Id("abilities", ability.abilityId) ?? ability.abilityId) ===
+        abilityId,
     );
   for (const { sourceId, key, order, abilityId, generalPu } of conditionals) {
     const owned =
