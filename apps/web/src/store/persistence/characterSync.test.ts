@@ -13,13 +13,17 @@ import {
 } from "@/domain/save/persist";
 import { SAVE_VERSION } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
-import { saveCharacter } from "@/store/cloudCharacterRepository";
+import {
+  type SaveResult,
+  saveCharacter,
+} from "@/store/cloudCharacterRepository";
+import { notifications } from "@mantine/notifications";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setCloudLoadInProgress, setCloudUserId } from "./characterSync";
 
 vi.mock("@/store/cloudCharacterRepository", async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  saveCharacter: vi.fn(async () => true),
+  saveCharacter: vi.fn(async (): Promise<SaveResult> => "saved"),
 }));
 vi.mock("@/domain/save/migrationAnalytics", () => ({
   trackSaveMigration: vi.fn(async () => {}),
@@ -105,6 +109,24 @@ it("autosaves a note on a path-modified ability through the character store", as
     ).toBe(note);
   } finally {
     vi.useRealTimers();
+    setCloudUserId(null);
+  }
+});
+
+it("tells the player to refresh when the cloud refuses an outdated save", async () => {
+  const show = vi.spyOn(notifications, "show").mockReturnValue("");
+  setCloudUserId("user-1");
+  saveMock.mockResolvedValueOnce("outdated");
+  try {
+    await openFromCloud(dalinar);
+    await vi.waitFor(() =>
+      expect(show).toHaveBeenCalledWith(
+        expect.objectContaining({ id: "outdated-app", autoClose: false }),
+      ),
+    );
+    expect(show).toHaveBeenCalledTimes(1);
+  } finally {
+    show.mockRestore();
     setCloudUserId(null);
   }
 });

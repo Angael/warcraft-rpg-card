@@ -1,5 +1,7 @@
 /**
  * Why: the whole persistence layer of the API: one SQLite file binding user emails to their character envelopes.
+ * putCharacter refuses a save in an older format than the stored one (a tab left open across a deploy) and
+ * keeps replaced saves in `character_versions`, so an overwritten character can be restored by hand.
  * Use in: the Hono app and API tests.
  * Keep out: HTTP, cookies and Google token checks.
  */
@@ -25,6 +27,10 @@ export interface UpsertUser {
 
 export const SESSION_TTL_MS = 60 * 24 * 60 * 60 * 1000;
 
+/** Autosave writes every few seconds, so replaced saves are kept at most this often (always on a format change). */
+export const VERSION_INTERVAL_MS = 30 * 60 * 1000;
+export const MAX_VERSIONS = 10;
+
 export function openDb(path: string) {
   if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
   const db = new Database(path, { create: true });
@@ -45,6 +51,17 @@ export function openDb(path: string) {
     saved_at TEXT NOT NULL,
     PRIMARY KEY (user_id, slug)
   )`);
+  db.run(`CREATE TABLE IF NOT EXISTS character_versions (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    slug TEXT NOT NULL,
+    data TEXT NOT NULL,
+    saved_at TEXT NOT NULL,
+    replaced_at INTEGER NOT NULL
+  )`);
+  db.run(
+    "CREATE INDEX IF NOT EXISTS character_versions_slot ON character_versions (user_id, slug, id)",
+  );
   db.run(`CREATE TABLE IF NOT EXISTS sessions (
     id TEXT PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -93,6 +110,27 @@ export function openDb(path: string) {
   const deleteStmt = db.query<unknown, [number, string]>(
     "DELETE FROM characters WHERE user_id = ? AND slug = ?",
   );
+  const lastVersionStmt = db.query<{ replaced_at: number }, [number, string]>(
+    "SELECT replaced_at FROM character_versions WHERE user_id = ? AND slug = ? ORDER BY id DESC LIMIT 1",
+  );
+  const keepVersionStmt = db.query<unknown, [number, number, string]>(`
+    INSERT INTO character_versions (user_id, slug, data, saved_at, replaced_at)
+    SELECT user_id, slug, data, saved_at, ? FROM characters WHERE user_id = ? AND slug = ?`);
+  const pruneVersionsStmt = db.query<
+    unknown,
+    [number, string, number, string, number]
+  >(`
+    DELETE FROM character_versions WHERE user_id = ? AND slug = ? AND id NOT IN (
+      SELECT id FROM character_versions WHERE user_id = ? AND slug = ? ORDER BY id DESC LIMIT ?)`);
+  const listVersionsStmt = db.query<
+    { data: string; saved_at: string; replaced_at: number },
+    [number, string]
+  >(
+    "SELECT data, saved_at, replaced_at FROM character_versions WHERE user_id = ? AND slug = ? ORDER BY id DESC",
+  );
+  const deleteVersionsStmt = db.query<unknown, [number, string]>(
+    "DELETE FROM character_versions WHERE user_id = ? AND slug = ?",
+  );
   const createSessionStmt = db.query<unknown, [string, number, number]>(
     "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)",
   );
@@ -105,6 +143,38 @@ export function openDb(path: string) {
   const pruneSessionsStmt = db.query<unknown, [number]>(
     "DELETE FROM sessions WHERE expires_at <= ?",
   );
+
+  const putCharacter = db.transaction(
+    (
+      userId: number,
+      slug: string,
+      data: string,
+      savedAt: string,
+      now: number,
+    ): boolean => {
+      const stored = getStmt.get(userId, slug)?.data;
+      if (stored !== undefined) {
+        const storedVersion = envelopeSchemaVersion(JSON.parse(stored));
+        const version = envelopeSchemaVersion(JSON.parse(data));
+        if (version < storedVersion) return false;
+        const last = lastVersionStmt.get(userId, slug);
+        if (
+          version > storedVersion ||
+          !last ||
+          now - last.replaced_at >= VERSION_INTERVAL_MS
+        ) {
+          keepVersionStmt.run(now, userId, slug);
+          pruneVersionsStmt.run(userId, slug, userId, slug, MAX_VERSIONS);
+        }
+      }
+      putStmt.run(userId, slug, data, savedAt);
+      return true;
+    },
+  );
+  const deleteCharacter = db.transaction((userId: number, slug: string) => {
+    deleteStmt.run(userId, slug);
+    deleteVersionsStmt.run(userId, slug);
+  });
 
   return {
     upsertUser: (u: UpsertUser): UserRow =>
@@ -121,16 +191,20 @@ export function openDb(path: string) {
       userByIdStmt.get(userId) ?? null,
     getCharacter: (userId: number, slug: string): string | null =>
       getStmt.get(userId, slug)?.data ?? null,
+    /** False (nothing written) when the stored save has a newer format than `data`. */
     putCharacter: (
       userId: number,
       slug: string,
       data: string,
       savedAt: string,
-    ) => {
-      putStmt.run(userId, slug, data, savedAt);
-    },
+      now: number = Date.now(),
+    ): boolean => putCharacter.immediate(userId, slug, data, savedAt, now),
+    /** Replaced saves of a character, newest first. */
+    listCharacterVersions: (userId: number, slug: string) =>
+      listVersionsStmt.all(userId, slug),
+    /** Deletes the character and its kept versions. */
     deleteCharacter: (userId: number, slug: string) => {
-      deleteStmt.run(userId, slug);
+      deleteCharacter(userId, slug);
     },
     createSession: (userId: number): string => {
       const now = Date.now();
@@ -148,6 +222,14 @@ export function openDb(path: string) {
 }
 
 export type Db = ReturnType<typeof openDb>;
+
+/** Save format of a character envelope; saves from before `schemaVersion` existed are v1. */
+export function envelopeSchemaVersion(envelope: unknown): number {
+  const version = (
+    envelope as { character?: { schemaVersion?: unknown } | null } | null
+  )?.character?.schemaVersion;
+  return typeof version === "number" ? version : 1;
+}
 
 /** `meta.savedAt` of a character envelope, if it has a usable one. */
 export function envelopeSavedAt(envelope: unknown): string | null {

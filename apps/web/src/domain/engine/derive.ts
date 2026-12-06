@@ -33,7 +33,7 @@ import {
  * book lacks gives its skill grant but is not in `abilities` (Grummle
  * "Obładowani Handlarze"), and another race's ability a v1 book holds is in
  * `abilities` but gives nothing (Hozeni "Gibka Małpa" for Furbolgi).
- * Use in: shadow mode (./shadow.ts) today; the sheet once each area is proven.
+ * Use in: the live sheet, through ./characterDerived.ts, and save hydration (domain/save/saveV2.ts).
  * Inputs are ids only (./inputs.ts); nothing here matches by display name.
  * Abilities are keyed by handbook id, so two v1 ids for the same handbook
  * entry merge into one ability instead of overwriting each other.

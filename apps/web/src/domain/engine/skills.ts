@@ -7,7 +7,7 @@
  * Stranded levels stay stored and count again once the gap is filled.
  * Rank increases ("+1 level") are free levels that fill the lowest levels
  * neither granted nor bought, so they never refund a purchase.
- * Use in: derive() (and through it shadow mode). The sheet, battle view and PU
+ * Use in: derive(). The sheet, battle view and PU
  * spending read it through ./characterDerived.ts (deriveCharacter / useDerivedCharacter).
  * Keep out: collecting grants (derive.ts), reading v1 saves (inputs.ts), UI.
  */

@@ -1,6 +1,6 @@
 # Bare-Min Agent Notes
 
-Current major effort: #35 (derive the character at runtime, save only player choices; new engine in `src/domain/engine`, shadow mode only for now); keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
+The sheet is derived at runtime by `src/domain/engine`; saves hold only player choices (#35), never derived values. Keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
 
 ## Layout (pnpm workspace)
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
@@ -56,6 +56,7 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - Default post-change validation: `pnpm lint:fix`.
 - If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
 - Flows (saves, creation, level-up, buy book, alchemy): `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`).
+- Changing the save format: bump `SAVE_VERSION`; the API refuses (409) saves whose `character.schemaVersion` is older than the stored one and keeps replaced saves in `character_versions` (`apps/api/src/db.ts`).
 - Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
 
 ## Logic file headers
