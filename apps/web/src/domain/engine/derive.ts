@@ -1,4 +1,4 @@
-import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
+import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   calculateCharge,
   calculateMaxEnergy,
@@ -22,7 +22,7 @@ import {
  * ability modifications (./handbookUnlocks.ts). Class resource maxima with a
  * handbook formula ("Triumf") come from ./classResources.ts. Path options and talents come from
  * the picks and the level (./progression.ts); "the ability, or PU if owned" is a handbook grant
- * (`abilityOrPoints`). v1 rule data still gives quest rewards (until PR C).
+ * (`abilityOrPoints`). Completed alchemy quests contribute their own handbook grants.
  * Old saves: the v1 migrator (domain/save) keeps what the v1 ledger granted
  * above the handbook as explicit save data: custom skill grants
  * (`customSkillRanks`, source LEGACY_GRANT_SOURCE), `v1:legacy-grant`
@@ -46,7 +46,6 @@ import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
   SkillKey,
-  UnifiedGrantEffects,
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
 import type { AbilityMechanics, GrantPointPool } from "@wrpg/handbook";
@@ -210,29 +209,6 @@ export interface DerivedCharacter {
 
 const CREATION_ORDER = 0;
 
-// Alchemy quest rewards still come from v1 quest data (until PR C).
-const questSources = (
-  inputs: EngineInputs,
-  unresolved: string[],
-): { sourceId: string; effects: UnifiedGrantEffects }[] => {
-  const sources: { sourceId: string; effects: UnifiedGrantEffects }[] = [];
-  for (const questId of inputs.completedAlchemyQuestIds) {
-    const quest = ALCHEMY_QUESTS_BY_ID[questId];
-    if (!quest) {
-      unresolved.push(`alchemyQuest:${questId}`);
-      continue;
-    }
-    const effects = quest.reward?.grantEffects;
-    if (effects) {
-      sources.push({
-        sourceId: questId,
-        effects,
-      });
-    }
-  }
-  return sources;
-};
-
 // The handbook entries the choices point at. Race and origin abilities come
 // through their race or origin (walkGrants follows the handbook parentage and
 // ignores them as owned abilities). Path options and talents come from the
@@ -264,6 +240,13 @@ const grantedHandbookEntries = (
     order: pick.order,
   }));
   entries.push(...picked);
+  for (const id of inputs.completedAlchemyQuestIds) {
+    if (ALCHEMY_QUESTS_BY_ID[id]) {
+      entries.push({ sourceId: id, entryId: id, order: OWNED_ORDER });
+    } else {
+      unresolved.push(`alchemyQuest:${id}`);
+    }
+  }
   for (const handbookId of ownedHandbookIds) {
     entries.push({
       sourceId: handbookId,
@@ -331,7 +314,6 @@ const withCustomSkillRanks = (
 
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const unresolvedChoices: string[] = [];
-  const sources = questSources(inputs, unresolvedChoices);
   const bought = new Set(inputs.boughtAbilityIds);
 
   const statGrants = Object.fromEntries(
@@ -340,27 +322,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
-
-  for (const { sourceId, effects } of sources) {
-    for (const [stat, amount] of Object.entries(effects.statBonuses ?? {})) {
-      if (stat in statGrants) {
-        addPart(statGrants[stat as Characteristic], sourceId, amount);
-      }
-    }
-    for (const [key, amount] of Object.entries(
-      effects.resourceMaxBonuses ?? {},
-    )) {
-      addPart(
-        breakdownMap(resourceBonus, key as ResourceBonusKey),
-        sourceId,
-        amount,
-      );
-    }
-    for (const [key, amount] of Object.entries(effects.pointsBonuses ?? {})) {
-      addPart(breakdownMap(points, key as PointsBonusKey), sourceId, amount);
-    }
-    addPart(armorBonus, sourceId, effects.armorBonus);
-  }
 
   const modifierPart = (modifier: EngineModifier) => ({
     sourceId: `modifier:${modifier.id}`,

@@ -24,6 +24,7 @@ import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
+import { handbookAlchemyQuestIdFromV1 } from "@/domain/save/v1/alchemyQuestIds";
 import { migrateClassChoiceLabels } from "@/domain/save/v1/classChoiceLabels";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
 import type { GrantLedger, V1CharacterRecord } from "@/domain/save/v1/types";
@@ -432,6 +433,10 @@ export const inputsFromV1Character = (
     character.pathDecisionHistory,
     character.talentDecisionHistory,
   );
+  result.inputs.completedAlchemyQuestIds =
+    result.inputs.completedAlchemyQuestIds.map(
+      (id) => handbookAlchemyQuestIdFromV1(id) ?? id,
+    );
   result.inputs.pathOptionIds = mapped.pathOptionIds;
   result.inputs.talentIds = mapped.talentIds;
   Object.assign(result.inputs.grantChoices, mapped.grantChoices);

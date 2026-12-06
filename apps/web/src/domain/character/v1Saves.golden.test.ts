@@ -10,6 +10,8 @@
 import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { migrateV6ToV7 } from "@/domain/save/migrations/v6ToV7";
+import { SAVE_V6_VERSION, toSave } from "@/domain/save/saveV2";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
@@ -125,13 +127,16 @@ describe("v1 saves golden snapshot (#35)", () => {
       expect(character).not.toBeNull();
       if (!character) return;
 
+      const { alchemy, equipment } = migrateV6ToV7({
+        ...toSave(character),
+        schemaVersion: SAVE_V6_VERSION,
+      }).save;
+      const sheet = { ...character, alchemy, equipment };
       const derived = structuredClone({
-        character,
+        character: sheet,
         skills: deriveSkills(character),
-        puPools: calculatePuPools(withHandbookAbilityIds(character)),
-        puSpending: calculateComputedPUSpending(
-          withHandbookAbilityIds(character),
-        ),
+        puPools: calculatePuPools(withHandbookAbilityIds(sheet)),
+        puSpending: calculateComputedPUSpending(withHandbookAbilityIds(sheet)),
       });
       for (const path of INTENDED_DIFFERENCES[name] ?? []) {
         omitPath(derived, path.split("."));

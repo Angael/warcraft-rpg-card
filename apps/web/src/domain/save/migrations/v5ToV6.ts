@@ -3,7 +3,7 @@
  * Use when loading a v5 save, before hydrating the character.
  */
 import type { MigrationReportItem } from "@/types/saveMigration";
-import { SAVE_VERSION, type SaveV5, type SaveV6 } from "../saveV2";
+import { SAVE_V6_VERSION, type SaveV5, type SaveV6 } from "../saveV2";
 import { resolveV1SkillChoice } from "../v1/skillChoiceOptions";
 import { handbookSkillIdFromV1 } from "../v1/skillKeys";
 import SKILL_KEYS from "../v1/skillKeys.json";
@@ -14,7 +14,7 @@ export const migrateV5ToV6 = (
   save: SaveV5 | SaveV6,
   now: string = new Date().toISOString(),
 ): { save: SaveV6; report: MigrationReportItem[] } => {
-  if (save.schemaVersion === SAVE_VERSION) return { save, report: [] };
+  if (save.schemaVersion === SAVE_V6_VERSION) return { save, report: [] };
 
   const report: MigrationReportItem[] = [];
   const reported = new Set<string>();
@@ -55,7 +55,7 @@ export const migrateV5ToV6 = (
   }
   const next: SaveV6 = {
     ...save,
-    schemaVersion: SAVE_VERSION,
+    schemaVersion: SAVE_V6_VERSION,
     skills: Object.fromEntries(skills),
     customSkillRanks: Object.fromEntries(customSkillRanks),
     modifiers: (save.modifiers ?? []).map((modifier) =>

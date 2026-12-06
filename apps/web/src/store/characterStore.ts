@@ -5,7 +5,7 @@
  * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
-import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
+import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   addAbility as addAbilityMutation,
   addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,

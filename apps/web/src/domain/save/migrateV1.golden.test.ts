@@ -47,9 +47,11 @@ import exportZhaaraCopy from "./__fixtures__/v1-exports/zhaara-copy.json";
 import exportZhaara from "./__fixtures__/v1-exports/zhaara.json";
 import V1_CLASS_SCHOOLS from "./__fixtures__/v1ClassSchools.json";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
+import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import { parseStoredCharacter, toPersistedCharacter } from "./persist";
 import {
   SAVE_V5_VERSION,
+  SAVE_V6_VERSION,
   type SaveV4,
   characterFromSave,
   toSave,
@@ -143,8 +145,7 @@ const common = (character: Character) => ({
 });
 
 /**
- * The v1 character with its ability ids switched to handbook ids (save v3),
- * nothing else changed: so both views read the same catalog.
+ * Translate catalog references so the v1 and hydrated views use the same PU rules.
  */
 const withHandbookAbilityIds = (
   character: V1CharacterRecord,
@@ -166,7 +167,11 @@ const withHandbookAbilityIds = (
 
 /** The v1 reference: stored values, as the PR1 golden reads them. */
 const v1View = (v1: V1CharacterRecord): View => {
-  const character = withHandbookAbilityIds(v1);
+  const { alchemy } = migrateV6ToV7({
+    ...toSave(v1),
+    schemaVersion: SAVE_V6_VERSION,
+  }).save;
+  const character = { ...withHandbookAbilityIds(v1), alchemy };
   const view: View = {};
   flatten(
     {
@@ -262,7 +267,26 @@ const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
   },
 };
 
-describe("v1 → v2 migration of the real saves (#35)", () => {
+describe("v1 migration of the real saves (#35)", () => {
+  it("replaces Expert's v1 ledger STA bonus with maximum Kondycja", () => {
+    const baseline = migrate(zhaara);
+    const original = parseV1Character(structuredClone(zhaara));
+    if (!original) throw new Error("v1 save did not load");
+    const expert = "alchemy:quest:zielarz_ekspert";
+    original.alchemy.completedQuestIds.push(expert);
+    original.characteristics.STA.bonus += 1;
+    original.grantLedger.statBonuses.STA = {
+      ...original.grantLedger.statBonuses.STA,
+      [expert]: 1,
+    };
+
+    const character = migrate(original);
+    expect(character.characteristics.STA).toEqual(baseline.characteristics.STA);
+    expect(character.resources.stamina.max).toBe(
+      baseline.resources.stamina.max + 1,
+    );
+  });
+
   for (const [name, save] of Object.entries(SAVES) as [
     keyof typeof SAVES,
     unknown,
@@ -306,7 +330,7 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
           "utf8",
         ),
       );
-      const expected = migrateV5ToV6(
+      const v6 = migrateV5ToV6(
         {
           ...v4,
           schemaVersion: SAVE_V5_VERSION,
@@ -318,6 +342,7 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
         },
         MIGRATED_AT,
       ).save;
+      const expected = migrateV6ToV7(v6, MIGRATED_AT).save;
       expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual(
         expected,
       );

@@ -103,12 +103,12 @@ describe("character mutations", () => {
 
     const next = setAlchemyRecipeKnown(
       character!,
-      "recipe:0:mikstura_prawdziwego_spokoju",
+      "recipe:mikstura_prawdziwego_spokoju",
       false,
     );
 
     expect(next.alchemy.knownRecipeIds).toContain(
-      "recipe:0:mikstura_prawdziwego_spokoju",
+      "recipe:mikstura_prawdziwego_spokoju",
     );
   });
 
@@ -212,14 +212,10 @@ describe("character mutations", () => {
     );
     const withPotion = setAlchemyBrewedPotionStock(
       withIngredient,
-      "recipe:1:mniejsza_mikstura_energii",
+      "recipe:mniejsza_mikstura_energii",
       2,
     );
-    const brewed = brewAlchemyRecipe(
-      withPotion,
-      "recipe:2:mikstura_energii",
-      1,
-    );
+    const brewed = brewAlchemyRecipe(withPotion, "recipe:mikstura_energii", 1);
 
     expect(
       withIngredient.alchemy.ingredientStockById[
@@ -228,11 +224,11 @@ describe("character mutations", () => {
     ).toBe(3);
     expect(
       withPotion.alchemy.brewedPotionStockByRecipeId[
-        "recipe:1:mniejsza_mikstura_energii"
+        "recipe:mniejsza_mikstura_energii"
       ],
     ).toBe(2);
     expect(
-      brewed.alchemy.brewedPotionStockByRecipeId["recipe:2:mikstura_energii"],
+      brewed.alchemy.brewedPotionStockByRecipeId["recipe:mikstura_energii"],
     ).toBe(1);
     expect(
       brewed.equipment.items.some((item) =>

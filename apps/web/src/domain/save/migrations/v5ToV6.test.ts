@@ -2,7 +2,12 @@
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import { parseStoredCharacter } from "../persist";
-import { SAVE_V5_VERSION, SAVE_VERSION, type SaveV5, toSave } from "../saveV2";
+import {
+  SAVE_V5_VERSION,
+  SAVE_V6_VERSION,
+  type SaveV5,
+  toSave,
+} from "../saveV2";
 import { migrateV5ToV6 } from "./v5ToV6";
 
 const now = "2026-12-06T00:00:00.000Z";
@@ -32,7 +37,7 @@ describe("v5 → v6 skill migration", () => {
       modifiers: [modifier],
     };
     const { save, report } = migrateV5ToV6(input, now);
-    expect(save.schemaVersion).toBe(SAVE_VERSION);
+    expect(save.schemaVersion).toBe(SAVE_V6_VERSION);
     expect(save.skills).toEqual({
       "skill:pierwsza_pomoc_medycyna": { boughtLevels: [2, 3] },
     });

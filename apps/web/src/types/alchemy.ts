@@ -1,5 +1,3 @@
-import type { UnifiedGrantEffects } from "@/types/grants/unified";
-
 export interface AlchemyIngredientDefinition {
   id: string;
   name: string;
@@ -13,18 +11,12 @@ export interface AlchemyIngredientDefinition {
 export interface AlchemyRecipeDefinition {
   id: string;
   name: string;
-  imageSrc?: string;
+  imageSrc: string;
   circle: 0 | 1 | 2 | 3;
   puCost: number;
-  throwable: boolean;
   ingredients: Array<{ ingredientId: string; amount: number }>;
   effect: string;
-  weight?: number;
-}
-
-export interface AlchemyQuestReward {
-  grantEffects?: UnifiedGrantEffects;
-  perkId?: string;
+  weight: number;
 }
 
 export interface AlchemyQuestDefinition {
@@ -32,7 +24,6 @@ export interface AlchemyQuestDefinition {
   name: string;
   requirementText: string;
   rewardText: string;
-  reward?: AlchemyQuestReward;
 }
 
 export interface CharacterAlchemyState {
@@ -42,6 +33,7 @@ export interface CharacterAlchemyState {
   brewedPotionStockByRecipeId: Record<string, number>;
   herbalismPrepSpentTotal: number;
   alchemyPreparationPoints: number;
+  /** Historical save field. Quest rewards are derived from completedQuestIds. */
   unlockedPerkIds: string[];
 }
 

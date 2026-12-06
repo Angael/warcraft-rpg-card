@@ -18,7 +18,7 @@ const v1Record = () => {
 };
 
 describe("character persistence boundary", () => {
-  it("loads a persisted v6 envelope", () => {
+  it("loads a persisted v7 envelope", () => {
     const character = createDefaultCharacter();
     character.name = "Thrall";
     character.scratchNotes = "Burza, ognisko, wilki";

@@ -48,6 +48,32 @@ describe("derive (#35)", () => {
     });
   });
 
+  it("gives +1 maximum Kondycja for Expert and +3 PER for Adept under the quest sources", () => {
+    const inputs = dalinarInputs();
+    const baseline = derive(inputs);
+    const expert = "ability:ksiega_tajemnic_alchemicznych:zielarz_ekspert";
+    const adept = "ability:ksiega_tajemnic_alchemicznych:zielarz_adept";
+    const result = derive({
+      ...inputs,
+      completedAlchemyQuestIds: [adept, expert],
+    });
+    expect(result.resources.stamina.max).toBe(
+      baseline.resources.stamina.max + 1,
+    );
+    expect(result.resources.stamina.bonus.parts).toContainEqual({
+      sourceId: expert,
+      amount: 1,
+    });
+    expect(result.characteristics.STA).toEqual(baseline.characteristics.STA);
+    expect(result.characteristics.PER.total).toBe(
+      baseline.characteristics.PER.total + 3,
+    );
+    expect(result.characteristics.PER.grants.parts).toContainEqual({
+      sourceId: adept,
+      amount: 3,
+    });
+  });
+
   it("reports an unknown alchemy quest and starter picks", () => {
     const inputs = dalinarInputs();
     inputs.completedAlchemyQuestIds = ["quest:removed"];

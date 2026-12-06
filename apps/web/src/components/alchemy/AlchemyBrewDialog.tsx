@@ -1,7 +1,7 @@
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
-} from "@/data/alchemy";
+} from "@/domain/alchemy/handbookAlchemy";
 import { useCharacterStore } from "@/store/characterStore";
 import { Button, Group, Stack, Text } from "@/ui";
 import { Modal, NumberInput } from "@mantine/core";

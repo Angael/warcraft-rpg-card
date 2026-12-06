@@ -1,3 +1,4 @@
+import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
 /**
  * Why: the privacy gate for engine/save analytics (#35). Values read from a
  * save may hold anything a player typed or an imported file carried, and an
@@ -9,8 +10,11 @@
  * Use in: domain/save/migrationAnalytics.ts, for every id it sends.
  * Keep out: the analytics client.
  */
-import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy/quests";
-import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
+import {
+  ALCHEMY_INGREDIENTS,
+  ALCHEMY_QUESTS,
+  ALCHEMY_RECIPES,
+} from "@/domain/alchemy/handbookAlchemy";
 import ID_MAP from "@/domain/save/v1/idMap.generated.json";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import {
@@ -28,7 +32,9 @@ const SMALL_NUMBER = /^-?\d{1,4}(\.\d{1,2})?$/;
 
 const idMapIds = (): string[] =>
   Object.entries(ID_MAP).flatMap(([category, entries]) =>
-    category === "$comment"
+    category === "$comment" ||
+    category === "recipes" ||
+    category === "ingredients"
       ? []
       : Object.entries(entries as Record<string, string | string[]>).flatMap(
           ([v1Id, mapped]) => [v1Id, ...[mapped].flat()],
@@ -60,7 +66,9 @@ const ruleDataOptionIds = (): string[] => {
     ...Object.keys(index.classPaths),
     ...Object.keys(index.pathLevels),
     ...Object.keys(index.talentTiers),
-    ...Object.keys(ALCHEMY_QUESTS_BY_ID),
+    ...[...ALCHEMY_RECIPES, ...ALCHEMY_INGREDIENTS, ...ALCHEMY_QUESTS].map(
+      ({ id }) => id,
+    ),
   ];
 };
 

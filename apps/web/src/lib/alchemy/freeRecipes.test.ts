@@ -27,9 +27,9 @@ describe("alchemy free recipes", () => {
       alchemy: {
         ...base.alchemy,
         knownRecipeIds: [
-          "recipe:1:mniejsza_mikstura_energii",
-          "recipe:1:mniejsza_mikstura_leczaca",
-          "recipe:1:mikstura_mgly",
+          "recipe:mniejsza_mikstura_energii",
+          "recipe:mniejsza_mikstura_leczaca",
+          "recipe:mikstura_mgly_t",
         ],
       },
     };

@@ -1,8 +1,8 @@
 /**
  * Regression tests for cloud autosave through the character store.
- * A v1 cloud save migrated on open is written back as v2 once the load ends
- * (#35), so the next open reads v2 instead of migrating, reporting and
- * tracking the same save again. A v2 save opened from the cloud is not
+ * A v1 cloud save migrated on open is written back in the current format once the load ends
+ * (#35), so the next open loads it directly instead of migrating, reporting and
+ * tracking the same save again. A current save opened from the cloud is not
  * rewritten.
  */
 import dalinar from "@/domain/save/__fixtures__/v1-exports/dalinar.json";
@@ -11,6 +11,7 @@ import {
   parseStoredCharacter,
   toPersistedCharacter,
 } from "@/domain/save/persist";
+import { SAVE_VERSION } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import { saveCharacter } from "@/store/cloudCharacterRepository";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -44,7 +45,7 @@ describe("cloud load write-back (#35)", () => {
     setCloudUserId("user-1");
   });
 
-  it("writes a migrated v1 cloud save back as v2 once the load ends", () => {
+  it("writes a migrated v1 cloud save back in the current format once the load ends", () => {
     setCloudLoadInProgress(true);
     const result = useCharacterStore
       .getState()
@@ -57,13 +58,13 @@ describe("cloud load write-back (#35)", () => {
     expect(saveMock).toHaveBeenCalledTimes(1);
     const [slug, envelope] = saveMock.mock.calls[0] ?? [];
     expect(slug).toBe("dalinar_kholin");
-    expect(envelope).toMatchObject({ meta: { schemaVersion: 6 } });
+    expect(envelope).toMatchObject({ meta: { schemaVersion: SAVE_VERSION } });
   });
 
-  it("does not rewrite a v2 save opened from the cloud", () => {
-    const v2 = toPersistedCharacter(useCharacterStore.getState().character);
+  it("does not rewrite a current save opened from the cloud", () => {
+    const save = toPersistedCharacter(useCharacterStore.getState().character);
     saveMock.mockClear();
-    expect(openFromCloud(v2).success).toBe(true);
+    expect(openFromCloud(save).success).toBe(true);
     expect(saveMock).not.toHaveBeenCalled();
   });
 

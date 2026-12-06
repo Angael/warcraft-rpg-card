@@ -3,10 +3,7 @@
  * Use in: alchemy UI and store actions before brewing recipes.
  * Keep out: persistence, notifications, and component state.
  */
-import {
-  ALCHEMY_INGREDIENTS_BY_ID,
-  ALCHEMY_RECIPES_BY_ID,
-} from "@/data/alchemy";
+import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import type { CharacterAlchemyState } from "@/types/alchemy";
 
 export interface BrewValidationResult {
@@ -21,8 +18,6 @@ export const normalizeStockValue = (value: unknown): number => {
 
 export const getIngredientWeight = (ingredientId: string): number => {
   if (ALCHEMY_RECIPES_BY_ID[ingredientId]) return getPotionWeight(ingredientId);
-  const ingredient = ALCHEMY_INGREDIENTS_BY_ID[ingredientId];
-  if (!ingredient) return 0.05;
   return 0.05;
 };
 

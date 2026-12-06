@@ -54,14 +54,16 @@ import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
+import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV6,
+  type SaveV7,
   characterFromSave,
   toSave,
 } from "./saveV2";
+import { V1_ALCHEMY_EXPERT_QUEST_ID } from "./v1/alchemyQuestIds";
 import { getV1CatalogAbility } from "./v1/frozenRules";
 import { handbookSkillIdFromV1, v1SkillKeyFromHandbook } from "./v1/skillKeys";
 import type { V1CharacterRecord } from "./v1/types";
@@ -158,6 +160,14 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   // What the handbook grants give without any v1 extra.
   const handbook = derive({ ...inputs, modifiers: [] });
   const legacy = v1LegacyNumericGrants(v1.grantLedger);
+  // Expert's old STA grant becomes a maximum Kondycja grant. The v1 ledger
+  // still subtracts it from the stored bonus when identifying hand edits.
+  const legacyExpertBonus =
+    v1.grantLedger.statBonuses.STA?.[V1_ALCHEMY_EXPERT_QUEST_ID] ?? 0;
+  if (legacyExpertBonus) {
+    legacy.characteristics.STA =
+      (legacy.characteristics.STA ?? 0) - legacyExpertBonus;
+  }
 
   const modifiers = withoutDestinyGrantedNow(
     inputs.modifiers.map(fromV1Modifier),
@@ -447,14 +457,14 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV6;
+  save: SaveV7;
   character: Character;
   report: MigrationReportItem[];
 }
 
 /**
  * Migrates a v1 character (already through the v1 load path) to the latest
- * save: the v2 form first, then the v3, v4, v5 and v6 migrations.
+ * save: the v2 form first, then the v3, v4, v5, v6 and v7 migrations.
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
@@ -548,7 +558,8 @@ export const migrateV1 = (
     { ...v4, grantChoices: { ...v1.grantChoices, ...v4.grantChoices } },
     now,
   ).save;
-  const character = characterFromSave(migrateV5ToV6(v5, now).save);
+  const v6 = migrateV5ToV6(v5, now).save;
+  const character = characterFromSave(migrateV6ToV7(v6, now).save);
   return {
     save: toSave(character),
     character,

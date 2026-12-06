@@ -1,12 +1,15 @@
 /**
  * Why: the sheet already ships icons for alchemy ingredients (`/ingredients/*.webp`) and potions
- * (`/potions/*.webp`); the wiki maps handbook ingredient/recipe entries to them by normalized name.
+ * (`/potions/*.webp`); wiki entries use handbook IDs and free-text tables use normalized names.
  * Use in: wiki renderers (entry pages, school pages, tables, kind lists). Unknown names return undefined;
  * the <img> also hides itself if a file is missing.
- * Keep out: sheet alchemy logic (only the two small data catalogs are imported, inside the lazy wiki chunk).
  */
-import { ALCHEMY_INGREDIENTS } from "@/data/alchemy/ingredients";
-import { ALCHEMY_RECIPES } from "@/data/alchemy/recipes";
+import {
+  ALCHEMY_INGREDIENTS,
+  ALCHEMY_INGREDIENTS_BY_ID,
+  ALCHEMY_RECIPES,
+  ALCHEMY_RECIPES_BY_ID,
+} from "@/domain/alchemy/handbookAlchemy";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { normalizeName } from "./handbook";
 
@@ -24,17 +27,10 @@ function maps() {
   if (!ingredientImages || !recipeImages) {
     ingredientImages = new Map();
     recipeImages = new Map();
-    for (const i of Object.values(ALCHEMY_INGREDIENTS))
+    for (const i of ALCHEMY_INGREDIENTS)
       ingredientImages.set(alchemyKey(i.name), i.imageSrc);
-    for (const r of Object.values(ALCHEMY_RECIPES) as Array<{
-      id: string;
-      name: string;
-      imageSrc?: string;
-    }>) {
-      const suffix = r.id.split(":")[2];
-      const src = r.imageSrc ?? (suffix ? `/potions/${suffix}.webp` : "");
-      if (src) recipeImages.set(alchemyKey(r.name), src);
-    }
+    for (const r of ALCHEMY_RECIPES)
+      recipeImages.set(alchemyKey(r.name), r.imageSrc);
   }
   return { ingredientImages, recipeImages };
 }
@@ -49,8 +45,8 @@ export function recipeImage(name: string): string | undefined {
 
 /** Icon for an ingredient or recipe entry (other kinds: undefined). */
 export function entryImage(e: HandbookEntry): string | undefined {
-  if (e.kind === "ingredient") return ingredientImage(e.name);
-  if (e.kind === "recipe") return recipeImage(e.name);
+  if (e.kind === "ingredient") return ALCHEMY_INGREDIENTS_BY_ID[e.id]?.imageSrc;
+  if (e.kind === "recipe") return ALCHEMY_RECIPES_BY_ID[e.id]?.imageSrc;
   return undefined;
 }
 

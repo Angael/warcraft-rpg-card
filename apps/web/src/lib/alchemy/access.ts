@@ -3,7 +3,7 @@
  * Use in: tab gating, alchemy UI, and the recipe-learning mutation.
  * Keep out: recipe calculations and inventory mutations.
  */
-import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
+import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";

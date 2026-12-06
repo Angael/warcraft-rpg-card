@@ -1,7 +1,7 @@
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
-} from "@/data/alchemy";
+} from "@/domain/alchemy/handbookAlchemy";
 import { useCharacterStore } from "@/store/characterStore";
 import type {
   AlchemyIngredientDefinition,
@@ -36,12 +36,6 @@ type IngredientInventoryEntry = Extract<
   AlchemyInventoryEntry,
   { kind: "ingredient" }
 >;
-
-const getRecipeIconSrc = (recipe: AlchemyRecipeDefinition): string => {
-  if (recipe.imageSrc) return recipe.imageSrc;
-  const [, , suffix = ""] = recipe.id.split(":");
-  return suffix ? `/potions/${suffix}.webp` : "";
-};
 
 const InventoryIcon = memo(function InventoryIcon({
   name,
@@ -97,7 +91,7 @@ export function AlchemyInventoryList() {
           kind: "potion" as const,
           id: recipe.id,
           name: recipe.name,
-          imageSrc: getRecipeIconSrc(recipe),
+          imageSrc: recipe.imageSrc,
           count,
           recipe,
         };

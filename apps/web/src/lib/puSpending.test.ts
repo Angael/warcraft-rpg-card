@@ -217,7 +217,7 @@ describe("calculateComputedPUSpending", () => {
 
   it("counts fractional alchemy recipe costs (0.5 PU)", () => {
     const character = createDefaultCharacter();
-    character.alchemy.knownRecipeIds = ["recipe:1:mniejsza_mikstura_energii"];
+    character.alchemy.knownRecipeIds = ["recipe:mniejsza_mikstura_energii"];
 
     const spending = calculateComputedPUSpending(character);
     expect(spending.breakdown.alchemyRecipes).toBe(0.5);

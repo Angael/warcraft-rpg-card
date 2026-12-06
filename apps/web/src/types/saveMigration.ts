@@ -33,7 +33,9 @@ export type MigrationReportKind =
   /** A v1 character identity ID with no handbook entry (v4→v5): kept in place. */
   | "unmappedIdentity"
   /** A v1 skill key with no handbook entry (v5→v6): kept in place. */
-  | "unmappedSkill";
+  | "unmappedSkill"
+  /** A v1 alchemy ID with no handbook entry (v6→v7): kept in place. */
+  | "unmappedAlchemyId";
 
 /** What the migrator did with the value. */
 export type MigrationAction =
@@ -72,8 +74,8 @@ export interface MigrationReportItem {
 }
 
 export interface SaveMigrationInfo {
-  /** 1: migrated from v1; 2–5: an older save whose next step had something to report. */
-  from: 1 | 2 | 3 | 4 | 5;
+  /** 1: migrated from v1; 2–6: an older save whose next step had something to report. */
+  from: 1 | 2 | 3 | 4 | 5 | 6;
   /** ISO time of the migration. */
   at: string;
   report: MigrationReportItem[];

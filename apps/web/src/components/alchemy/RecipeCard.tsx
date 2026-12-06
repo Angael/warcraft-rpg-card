@@ -7,7 +7,6 @@ import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import { Badge, Button, Group, IconButton, Tooltip } from "@/ui";
 import { BookCheck, BookX, Minus, Plus } from "lucide-react";
-import { useMemo } from "react";
 import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
 import { AlchemyItemCard } from "./AlchemyItemCard";
 import classes from "./HerbalismHelperPanel.module.css";
@@ -32,16 +31,11 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
   const isLocked = useCharacterStore(
     (state) => !isKnown && !canLearnAlchemyRecipe(state.character, recipe.id),
   );
-  const recipeIconSrc = useMemo(() => {
-    if (recipe.imageSrc) return recipe.imageSrc;
-    const [, , suffix = ""] = recipe.id.split(":");
-    return suffix ? `/potions/${suffix}.webp` : "";
-  }, [recipe.id, recipe.imageSrc]);
 
   return (
     <AlchemyItemCard
       name={recipe.name}
-      imageSrc={recipeIconSrc}
+      imageSrc={recipe.imageSrc}
       dimmed={!isKnown}
       headerBadge={
         !isKnown ? (
