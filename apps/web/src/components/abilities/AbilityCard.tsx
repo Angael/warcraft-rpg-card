@@ -70,6 +70,8 @@ interface AbilityCardProps {
   derived?: DerivedAbilityView;
   /** A custom ability (no catalog entry): marked, and editable via `onEdit`. */
   isCustom?: boolean;
+  /** Granted and not bought: the engine restores it, so no remove action. */
+  grantedOnly?: boolean;
   onEdit?: (index: number) => void;
   variant?: "default" | "battle";
   /** No delete/edit (battle view, abilities the save doesn't list yet). */
@@ -316,6 +318,7 @@ export function AbilityCard({
   ability,
   derived,
   isCustom = false,
+  grantedOnly = false,
   onEdit,
   variant = "default",
   readOnly = false,
@@ -379,7 +382,7 @@ export function AbilityCard({
         <Edit3 size={15} />
       </IconButton>,
     );
-  if (!readOnly)
+  if (!readOnly && !grantedOnly)
     actions.push(
       <IconButton
         key="delete"
