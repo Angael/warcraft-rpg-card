@@ -15,7 +15,11 @@ export function QuestsTab() {
         const completed = alchemy.completedQuestIds.includes(quest.id);
 
         return (
-          <div key={quest.id} className={classes.questCard}>
+          <div
+            key={quest.id}
+            className={classes.questCard}
+            data-testid="alchemy-quest"
+          >
             <Group justify="space-between" align="start" wrap="wrap">
               <Stack gap={2}>
                 <Text weight="bold">{quest.name}</Text>
