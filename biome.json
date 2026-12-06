@@ -12,6 +12,7 @@
       "packages/handbook/.pages",
       "packages/handbook/chunks.json",
       "packages/handbook/abilities.json",
+      "packages/handbook/ability-text.json",
       "legacy",
       "tmp",
       ".skills",
