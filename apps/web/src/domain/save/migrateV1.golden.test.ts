@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 /**
  * Every real v1 save migrated to v5 (#35 "New save format and migrator"): the
  * 3 PR1 fixtures plus the full cloud export of 2026-12-04 (every character
@@ -13,6 +12,7 @@ import { readFile } from "node:fs/promises";
  * identity IDs, checked separately for v5. No v1 ability
  * school or circle may be lost.
  */
+import { readFile } from "node:fs/promises";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
@@ -20,14 +20,13 @@ import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
 import { parseV1Character } from "@/domain/character/persistence";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { getV1CatalogAbility } from "@/domain/save/v1/frozenRules";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
-import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import {
   calculateSkillChance,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import { getClassSchoolIds } from "@/lib/classAbilityBook";
 import {
   calculateComputedPUSpending,
   calculatePuPools,
@@ -38,13 +37,14 @@ import {
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
-import { type AbilitySchoolId, CHARACTERISTICS } from "@/types/enums";
+import { CHARACTERISTICS } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import exportDalinar from "./__fixtures__/v1-exports/dalinar.json";
 import exportSaliCopy from "./__fixtures__/v1-exports/sali-copy.json";
 import exportSali from "./__fixtures__/v1-exports/sali.json";
 import exportZhaaraCopy from "./__fixtures__/v1-exports/zhaara-copy.json";
 import exportZhaara from "./__fixtures__/v1-exports/zhaara.json";
+import V1_CLASS_SCHOOLS from "./__fixtures__/v1ClassSchools.json";
 import { parseStoredCharacter, toPersistedCharacter } from "./persist";
 import { SAVE_VERSION, type SaveV4, characterFromSave, toSave } from "./saveV2";
 
@@ -323,7 +323,7 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
           .map((item) => item.id),
       );
       for (const ability of v1.abilities.abilities) {
-        const catalog = getAbilityCatalogEntryById(ability.abilityId);
+        const catalog = getV1CatalogAbility(ability.abilityId);
         if (!catalog) continue;
         // Save v3: the same ability under its handbook id.
         const handbookId = mapV1Id("abilities", ability.abilityId ?? "");
@@ -347,6 +347,9 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       const v1 = parseV1Character(structuredClone(save));
       if (!v1) throw new Error("save did not parse");
       const derived = deriveFromV1(migrate(save));
+      const classId = mapV1Id("classes", v1.classId) ?? v1.classId;
+      const ownSchools =
+        V1_CLASS_SCHOOLS[classId as keyof typeof V1_CLASS_SCHOOLS] ?? [];
       const lost = [
         // v1 also listed the class's own schools (always open) once circle
         // III was unlocked; only foreign books need an unlock.
@@ -354,9 +357,7 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
         ...(v1.abilities.unlockedClassAbilitySchools as string[])
           .filter(
             (school) =>
-              !getClassSchoolIds(
-                mapV1Id("classes", v1.classId) ?? v1.classId,
-              ).includes(school as AbilitySchoolId) &&
+              !ownSchools.includes(school) &&
               !(
                 (mapV1Id("schools", school) ?? school) in
                 derived.unlockedSchools

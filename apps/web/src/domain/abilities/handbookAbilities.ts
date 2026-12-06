@@ -3,8 +3,7 @@ import type { Ability } from "@/types/schemas/abilities";
  * Why: the sheet's ability catalog, read from the handbook's eager text index
  * (`@wrpg/handbook/ability-text.json`, generated, verbatim text) by handbook
  * id: name, card text, passive/active, purchase requirements, PU price, book
- * and source line. Replaces the v1 TS catalog (lib/abilityCatalog) in sheet
- * code.
+ * and source line.
  * - Card text = the entry's prose (link markup stripped, like every card
  *   text) plus its labelled stat fields as "Label: value" lines, which the
  *   card splits into parameters (components/abilities/abilityText.ts).

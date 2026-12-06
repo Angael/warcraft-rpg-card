@@ -1,0 +1,29 @@
+{
+  "class:czarnoksieznik": ["zniszczenie", "cierpienie", "demonologia"],
+  "class:druid": ["rownowaga", "dzikosc", "odnowienie"],
+  "class:kaplan": ["swiatlo", "dyscyplina", "cien"],
+  "class:lotr": ["zabojstwo", "mistrzostwo_cieni", "walka"],
+  "class:lowca": [
+    "strzelectwo",
+    "przetrwanie",
+    "wladza_nad_zwierzetami",
+    "poziom_20"
+  ],
+  "class:mag": [
+    "magia_uniwersalna",
+    "ksiega_ognia",
+    "ksiega_mrozu",
+    "ksiega_mocy_tajemnych"
+  ],
+  "class:majster": [
+    "inzynieria_ogolna",
+    "rozbiorka",
+    "wsparcie",
+    "fortyfikacja",
+    "ksiega_technologii"
+  ],
+  "class:mnich": ["chodzacy_po_wietrze", "tkanie_mgiel", "gorzelnik"],
+  "class:paladyn": ["swiatlo", "ochrona", "pomsta"],
+  "class:szaman": ["harmonia_zywiolow", "powietrze", "ogien", "ziemia", "woda"],
+  "class:wojownik": ["furia", "orez", "protekcja"]
+}

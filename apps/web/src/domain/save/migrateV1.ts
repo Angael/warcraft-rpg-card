@@ -39,7 +39,6 @@ import {
   v1OwnedAbilityIds,
 } from "@/domain/engine/inputs";
 import { progressionState } from "@/domain/engine/progression";
-import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { CHARACTER_SCHEMA_VERSION, type Character } from "@/types/character";
 import { CHARACTERISTICS, type ClassId } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
@@ -61,6 +60,7 @@ import {
   characterFromSave,
   toSave,
 } from "./saveV2";
+import { getV1CatalogAbility } from "./v1/frozenRules";
 import type { V1CharacterRecord } from "./v1/types";
 
 export const LEGACY_GRANT_MODIFIER_SOURCE = "v1:legacy-grant";
@@ -398,14 +398,9 @@ const migrateAbilityOverrides = (
 ): Ability => {
   // A v1 path or talent ability left the v1 catalog with the v1 path data
   // (#35 PR B): any override it has is the player's and goes to the note.
-  const catalog =
-    getAbilityCatalogEntryById(ability.abilityId) ??
-    (ability.abilityId && mapV1Id("abilities", ability.abilityId)
-      ? ({} as Partial<
-          NonNullable<ReturnType<typeof getAbilityCatalogEntryById>>
-        >)
-      : undefined);
-  if (!catalog || !ability.abilityId) return ability;
+  if (!ability.abilityId) return ability;
+  const catalog = getV1CatalogAbility(ability.abilityId);
+  if (!catalog && !mapV1Id("abilities", ability.abilityId)) return ability;
   const next: Ability = { ...ability };
   const noteLines = ability.helperNote?.trim() ? [ability.helperNote] : [];
   for (const field of OVERRIDE_FIELDS) {
@@ -419,8 +414,9 @@ const migrateAbilityOverrides = (
           ? String(value)
           : "edited";
     const coveredBy = coveringSource(ability.abilityId, field, engine.sources);
+    const catalogValue = catalog?.[field];
     const derivable =
-      value === catalog[field] ||
+      value === catalogValue ||
       (field === "name" &&
         engine.rename !== undefined &&
         value === engine.rename) ||
@@ -433,8 +429,8 @@ const migrateAbilityOverrides = (
       id: `${ability.abilityId}:${field}`,
       oldValue: marker,
       newValue: derivable
-        ? typeof catalog[field] === "number"
-          ? (catalog[field] as number)
+        ? typeof catalogValue === "number"
+          ? catalogValue
           : "derived"
         : "note",
       action: derivable ? "derived" : "movedToNote",

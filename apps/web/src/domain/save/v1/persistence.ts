@@ -9,11 +9,11 @@ import {
   normalizeNonNegativeValue,
   normalizeResourceValue,
 } from "@/domain/character/characterValues";
-import { isClassId as isV1ClassId } from "@/domain/character/v1IdentityIds";
 import { isZandalariLoaId } from "@/domain/character/zandalariLoaIds";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { identityFromV1 } from "@/domain/engine/inputs";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
+import { getV1OriginId, isV1ClassId } from "@/domain/save/v1/frozenRules";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
 import { normalizeGrantLedger } from "@/domain/save/v1/normalizeGrantLedger";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
@@ -29,7 +29,6 @@ import {
   calculateRun,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import { getOriginId } from "@/lib/raceAbilityBook";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import {
   type CharacterAlchemyState,
@@ -313,7 +312,7 @@ const normalizeV1Fields = (character: V1CharacterRecord): V1CharacterRecord => {
   const rawOriginId = character.originId?.trim() ?? "";
   const resolvedOriginId =
     (isV1 && resolvedRaceId && rawOriginId
-      ? getOriginId(resolvedRaceId, rawOriginId)
+      ? getV1OriginId(resolvedRaceId, rawOriginId)
       : null) ?? rawOriginId;
   const resolvedPathId =
     character.pathId?.trim() || character.classPathId?.trim() || "";

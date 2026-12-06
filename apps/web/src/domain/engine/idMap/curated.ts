@@ -1,11 +1,9 @@
 /**
- * Hand-curated part of the v1 → handbook id map (checked against handbook 10.1.0).
- * The generator (./buildIdMap.ts) seeds its output with CURATED before matching,
- * so ids that depend on a curated parent (abilities of a curated race) resolve too.
- * Every v1 id the generator cannot match must be listed here or in UNMAPPED
- * (enforced by idMap.test.ts).
+ * Hand-curated mappings and exceptions for the frozen v1 → handbook ID map.
+ * The runtime uses UNMAPPED for migration reports, and idMap.test.ts checks
+ * the documented mappings against the frozen map.
  */
-import type { IdMapCategory } from "./buildIdMap";
+import type { IdMapCategory } from "./idMap";
 
 export const CURATED: Partial<Record<IdMapCategory, Record<string, string>>> = {
   races: {
@@ -73,30 +71,6 @@ export const CURATED: Partial<Record<IdMapCategory, Record<string, string>>> = {
 };
 
 /**
- * Extra handbook parents to search, in order, when a v1 ability is not found
- * under its own parent. Keyed by the v1 id prefix ("school:<id>", "race:<id>").
- * The generator never matches outside the own parent and these lists.
- */
-export const FALLBACK_ABILITY_PARENTS: Record<string, string[]> = {
-  // v1 bundles books the handbook splits.
-  "school:swiatlo": ["abilitySchool:swiatlo_kaplana"],
-  "school:prawa_inskrypcji": ["abilitySchool:ksiega_inskrypcji_kregi_ii_iii"],
-  "school:mistrzostwo_cieni": [
-    "abilitySchool:walka",
-    "abilitySchool:zabojstwo",
-  ],
-  "school:furia": ["abilitySchool:orez"],
-  // v1 race books that reuse another race's abilities (v1 data, kept as is:
-  // the ability is the same handbook entry whichever race lists it).
-  "race:furbolgi": ["race:hozeni"],
-  "race:koboldy": ["race:gnolle"],
-  "race:kolcobestie": ["race:centaury"],
-  "race:plemie_mrocznej_wloczni": ["race:gobliny"],
-  "race:tol_vir": ["race:mogu"],
-  "race:tuskarrowie": ["race:pandareni"],
-};
-
-/**
  * Handbook ability ids that more than one v1 ability id maps to, on purpose (v1 lists the same
  * entry twice). Any other collision fails idMap.test.ts, because derive() and
  * the migrator would merge two different v1 abilities into one.
@@ -106,7 +80,7 @@ export const ALLOWED_ALIASES: Record<string, string> = {
     "v1 Naga 'Origin 1' placeholder repeats the Syrena abilities",
 };
 
-/** v1 path options ("<v1PathId>/<optionId>") the generator cannot match. */
+/** v1 path options ("<v1PathId>/<optionId>") that required hand curation. */
 export const CURATED_PATH_OPTIONS: Record<string, string[]> = {
   "wojownik_gladiator/bonus-gniew-start": [
     "pathOption:wojownik:gladiator:11:opt_2",

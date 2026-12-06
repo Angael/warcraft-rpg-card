@@ -1,58 +1,69 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { describe, expect, it } from "vitest";
 import dalinar from "../../character/__fixtures__/v1-saves/dalinar.json";
 import sali from "../../character/__fixtures__/v1-saves/sali.json";
 import zhaara from "../../character/__fixtures__/v1-saves/zhaara.json";
 import {
-  type IdMapHandbookEntry,
-  buildIdMap,
-  renderGeneratedIdMap,
-} from "./buildIdMap";
-import { ALLOWED_ALIASES, UNMAPPED } from "./curated";
-import { mapV1Id } from "./idMap";
+  ALLOWED_ALIASES,
+  CURATED,
+  CURATED_PATH_OPTIONS,
+  UNMAPPED,
+} from "./curated";
+import { type IdMapCategory, mapV1Id } from "./idMap";
+import FROZEN from "./idMap.generated.json";
+
+const { $comment: _comment, pathOptions, unmatched, ...mappings } = FROZEN;
 
 const HANDBOOK_DIR = path.resolve(
   import.meta.dirname,
   "../../../../../../packages/handbook/data",
 );
 
-const loadHandbook = (): IdMapHandbookEntry[] =>
+const loadHandbook = (): { id: string }[] =>
   readdirSync(HANDBOOK_DIR)
     .filter((file) => file.endsWith(".json"))
     .sort()
     .flatMap(
       (file) =>
         JSON.parse(readFileSync(path.join(HANDBOOK_DIR, file), "utf8"))
-          .entries as IdMapHandbookEntry[],
+          .entries as { id: string }[],
     );
 
 describe("v1 → handbook id map (#35)", () => {
   const handbookIds = new Set(loadHandbook().map((entry) => entry.id));
-  const built = buildIdMap(loadHandbook());
 
-  it("checked-in idMap.generated.json is up to date (vitest -u rewrites it)", async () => {
-    await expect(renderGeneratedIdMap(built)).toMatchFileSnapshot(
-      "./idMap.generated.json",
-    );
+  it("includes the curated mappings", () => {
+    for (const [category, entries] of Object.entries(CURATED)) {
+      for (const [id, target] of Object.entries(entries)) {
+        expect(mapV1Id(category as IdMapCategory, id)).toBe(target);
+      }
+    }
+    expect(pathOptions).toMatchObject(CURATED_PATH_OPTIONS);
   });
 
-  it("explains every v1 id the matcher cannot resolve", () => {
-    expect(built.unmatched.filter((entry) => !UNMAPPED[entry])).toEqual([]);
+  it("documents every unmapped ID and keeps it out of the mappings", () => {
+    expect([...unmatched].sort()).toEqual(Object.keys(UNMAPPED).sort());
+    for (const entry of unmatched) {
+      const separator = entry.indexOf(":");
+      const category = entry.slice(0, separator) as IdMapCategory;
+      expect(mapV1Id(category, entry.slice(separator + 1))).toBeUndefined();
+    }
   });
 
-  it("does not list mapped ids as unmapped", () => {
-    const stale = Object.keys(UNMAPPED).filter(
-      (entry) => !built.unmatched.includes(entry),
-    );
-    expect(stale).toEqual([]);
+  it("maps every sheet skill", () => {
+    const unmappedSkills = SKILL_REFERENCES.map(
+      (reference) => reference.key,
+    ).filter((id) => !mapV1Id("skills", id));
+    expect(unmappedSkills).toEqual([]);
   });
 
   // Per category: a v1 talent option and its talent ability are meant to
   // share one handbook entry.
   it("maps two v1 ids of a category to one handbook id only when ALLOWED_ALIASES says so", () => {
     const byTarget = new Map<string, string[]>();
-    for (const [category, entries] of Object.entries(built.map)) {
+    for (const [category, entries] of Object.entries(mappings)) {
       for (const [v1Id, target] of Object.entries(entries)) {
         const key = `${category}:${target}`;
         byTarget.set(key, [...(byTarget.get(key) ?? []), v1Id]);
@@ -73,8 +84,8 @@ describe("v1 → handbook id map (#35)", () => {
 
   it("points only at handbook entries that exist", () => {
     const missing = [
-      ...Object.values(built.map).flatMap((entries) => Object.values(entries)),
-      ...Object.values(built.pathOptions).flat(),
+      ...Object.values(mappings).flatMap((entries) => Object.values(entries)),
+      ...Object.values(pathOptions).flat(),
     ].filter((id) => !handbookIds.has(id));
     expect(missing).toEqual([]);
   });
