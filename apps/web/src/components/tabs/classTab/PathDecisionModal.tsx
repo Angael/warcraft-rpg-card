@@ -1,176 +1,141 @@
-import {
-  EffectsList,
-  OptionBadges,
-} from "@/components/tabs/classTab/OptionEffects";
-import type {
-  PathDecisionOption,
-  PendingPathDecision,
-} from "@/types/classProgression";
-import { CHARACTERISTICS } from "@/types/enums";
-import { Badge, Button, Card, Group, Stack, Text } from "@/ui";
-import { Checkbox, Modal, Radio, Select } from "@mantine/core";
+/**
+ * Why: the level-up pick dialog for a handbook path level or talent level: choose N of its
+ * options (handbook text and grant chips per option), then the grant choice picks the chosen
+ * options need ("+2 do wybranej Cechy", "Do wyboru: …"). A bottom Sheet on touch layouts, a
+ * centered Dialog on desktop.
+ * Use in: the class tab (path levels, talents).
+ * Keep out: saving (the caller gets the picks in `onSubmit`) and rules.
+ */
+import { useMediaQuery } from "@/lib/useMediaQuery";
+import { Button, Dialog, Group, Select, Sheet, Stack, Text } from "@/ui";
+import { useState } from "react";
+import { PathOptionCard } from "./PathOptionCard";
+import { pickSlotsOf } from "./grantSummary";
 
-interface PathDecisionModalProps {
-  opened: boolean;
+export interface PathDecisionModalProps {
   onClose: () => void;
-  activeDecision: PendingPathDecision | null;
-  pathName: string;
-  prompt: string;
-  selectedOptionIds: string[];
-  setSelectedOptionIds: (ids: string[]) => void;
-  selectedParametersByOption: Record<string, Record<string, string>>;
-  updateSelectedParameter: (
-    optionId: string,
-    parameterId: string,
-    value: string | null,
-  ) => void;
-  selectedOptions: PathDecisionOption[];
-  canSubmitDecision: boolean;
-  submitDecision: () => void;
+  title: string;
+  /** "Wybierz 1 z 4" etc.; defaults from `choose`. */
+  prompt?: string;
+  optionIds: readonly string[];
+  /** How many options to pick. */
+  choose: number;
+  initialSelected?: readonly string[];
+  /** Current `character.grantChoices`. */
+  initialPicks?: Readonly<Record<string, string>>;
+  onSubmit: (selected: string[], picks: Record<string, string>) => void;
 }
 
-export const PathDecisionModal = ({
-  opened,
+/** Mount it only while open (state starts from the current picks). */
+export function PathDecisionModal({
   onClose,
-  activeDecision,
-  pathName,
+  title,
   prompt,
-  selectedOptionIds,
-  setSelectedOptionIds,
-  selectedParametersByOption,
-  updateSelectedParameter,
-  selectedOptions,
-  canSubmitDecision,
-  submitDecision,
-}: PathDecisionModalProps) => (
-  <Modal
-    opened={opened}
-    onClose={onClose}
-    title="Decyzja ścieżki"
-    centered
-    size="lg"
-  >
-    {activeDecision ? (
-      <Stack gap="md">
-        <Group gap={8}>
-          <Badge variant="light">Poziom {activeDecision.level}</Badge>
-          <Badge variant="outline">{pathName}</Badge>
-        </Group>
-        <Text size="sm" weight="semibold">
-          {prompt}
-        </Text>
+  optionIds,
+  choose,
+  initialSelected = [],
+  initialPicks = {},
+  onSubmit,
+}: PathDecisionModalProps) {
+  const isMobile = useMediaQuery("(max-width: 992px)");
+  const [selected, setSelected] = useState<string[]>([...initialSelected]);
+  const [picks, setPicks] = useState<Record<string, string>>({
+    ...initialPicks,
+  });
 
-        {activeDecision.chooseCount === 1 ? (
-          <Radio.Group
-            value={selectedOptionIds[0] ?? ""}
-            onChange={(value) => setSelectedOptionIds(value ? [value] : [])}
-          >
-            <Stack gap={8}>
-              {activeDecision.options.map((option) => (
-                <Radio
-                  key={option.optionId}
-                  value={option.optionId}
-                  label={
-                    <Stack gap={4}>
-                      <Group justify="space-between" align="center">
-                        <Text size="sm" weight="semibold">
-                          {option.title}
-                        </Text>
-                        <OptionBadges option={option} />
-                      </Group>
-                      <EffectsList
-                        option={option}
-                        keyPrefix={option.optionId}
-                      />
-                    </Stack>
-                  }
-                />
-              ))}
-            </Stack>
-          </Radio.Group>
-        ) : (
-          <Checkbox.Group
-            value={selectedOptionIds}
-            onChange={(values) =>
-              setSelectedOptionIds(values.slice(0, activeDecision.chooseCount))
-            }
-          >
-            <Stack gap={8}>
-              {activeDecision.options.map((option) => (
-                <Checkbox
-                  key={option.optionId}
-                  value={option.optionId}
-                  label={
-                    <Stack gap={4}>
-                      <Group justify="space-between" align="center">
-                        <Text size="sm" weight="semibold">
-                          {option.title}
-                        </Text>
-                        <OptionBadges option={option} />
-                      </Group>
-                      <EffectsList
-                        option={option}
-                        keyPrefix={option.optionId}
-                      />
-                    </Stack>
-                  }
-                />
-              ))}
-            </Stack>
-          </Checkbox.Group>
-        )}
+  const toggle = (optionId: string) =>
+    setSelected((current) =>
+      current.includes(optionId)
+        ? current.filter((id) => id !== optionId)
+        : choose === 1
+          ? [optionId]
+          : current.length < choose
+            ? [...current, optionId]
+            : current,
+    );
 
-        {selectedOptions.map((option) => {
-          if (!option.parameters || option.parameters.length === 0) return null;
+  const slots = selected.flatMap(pickSlotsOf);
+  const canSubmit =
+    selected.length === choose &&
+    slots.every((slot) => Boolean(picks[slot.key]));
+
+  const submit = () => {
+    if (!canSubmit) return;
+    const keys = new Set(slots.map((slot) => slot.key));
+    onSubmit(
+      selected,
+      Object.fromEntries(
+        Object.entries(picks).filter(([key]) => keys.has(key)),
+      ),
+    );
+  };
+
+  const body = (
+    <Stack gap="md">
+      <Text size="sm" weight="semibold">
+        {prompt ??
+          (choose === optionIds.length
+            ? "Otrzymujesz wszystkie poniższe opcje."
+            : `Wybierz ${choose} z ${optionIds.length}.`)}
+      </Text>
+      <Stack gap="sm">
+        {optionIds.map((optionId) => {
+          const isSelected = selected.includes(optionId);
+          const optionSlots = isSelected ? pickSlotsOf(optionId) : [];
           return (
-            <Card
-              surface="inset"
-              key={`params-${option.optionId}`}
-              padding="sm"
-            >
-              <Stack gap="xs">
-                <Text size="sm" weight="semibold">
-                  Parametry: {option.title}
-                </Text>
-                {option.parameters.map((parameter) => (
-                  <Select
-                    key={`${option.optionId}-${parameter.parameterId}`}
-                    label={parameter.label}
-                    placeholder="Wybierz"
-                    data={CHARACTERISTICS}
-                    value={
-                      selectedParametersByOption[option.optionId]?.[
-                        parameter.parameterId
-                      ] ?? null
-                    }
-                    onChange={(value) =>
-                      updateSelectedParameter(
-                        option.optionId,
-                        parameter.parameterId,
-                        value,
-                      )
-                    }
-                    searchable={false}
-                    clearable={false}
-                  />
-                ))}
-              </Stack>
-            </Card>
+            <PathOptionCard
+              key={optionId}
+              entryId={optionId}
+              picks={picks}
+              selected={isSelected}
+              onToggle={() => toggle(optionId)}
+              toggleDisabled={choose > 1 && selected.length >= choose}
+              footer={
+                optionSlots.length > 0 ? (
+                  <Group gap="sm" align="flex-end">
+                    {optionSlots.map((slot) => (
+                      <Select
+                        key={slot.key}
+                        label={slot.label}
+                        size="sm"
+                        options={[
+                          { value: "", label: "Wybierz…", disabled: true },
+                          ...slot.options,
+                        ]}
+                        value={picks[slot.key] ?? ""}
+                        onChange={(value) =>
+                          setPicks((current) => ({
+                            ...current,
+                            [slot.key]: value,
+                          }))
+                        }
+                      />
+                    ))}
+                  </Group>
+                ) : null
+              }
+            />
           );
         })}
-
-        <Text size="xs" color="muted">
-          Wymagany wybór: {activeDecision.chooseCount}
-        </Text>
-        <Group justify="flex-end">
-          <Button variant="default" onClick={onClose}>
-            Anuluj
-          </Button>
-          <Button disabled={!canSubmitDecision} onClick={submitDecision}>
-            Zapisz decyzję
-          </Button>
-        </Group>
       </Stack>
-    ) : null}
-  </Modal>
-);
+      <Group justify="flex-end" gap="sm">
+        <Button variant="default" onClick={onClose}>
+          Anuluj
+        </Button>
+        <Button disabled={!canSubmit} onClick={submit}>
+          Zapisz wybór
+        </Button>
+      </Group>
+    </Stack>
+  );
+
+  return isMobile ? (
+    <Sheet opened onClose={onClose} title={title}>
+      {body}
+    </Sheet>
+  ) : (
+    <Dialog opened onClose={onClose} title={title} size="lg">
+      {body}
+    </Dialog>
+  );
+}

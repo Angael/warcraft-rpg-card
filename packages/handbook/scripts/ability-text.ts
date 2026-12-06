@@ -6,12 +6,12 @@
  */
 import type {
   AbilityParentEntry,
-  ClassPathIndexEntry,
-  PathLevelIndexEntry,
-  TalentTierIndexEntry,
   AbilitySchoolTextEntry,
   AbilityTextEntry,
   AbilityTextIndex,
+  ClassPathIndexEntry,
+  PathLevelIndexEntry,
+  TalentTierIndexEntry,
 } from "../src/abilityText.ts";
 import type { HandbookEntry } from "../src/types.ts";
 

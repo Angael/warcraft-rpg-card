@@ -1,6 +1,6 @@
 import { adjustManualModifier } from "@/domain/character/mutations";
-import { classResourceAsOther } from "@/domain/save/saveV2";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
+import { classResourceAsOther } from "@/domain/save/saveV2";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";

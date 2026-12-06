@@ -53,3 +53,12 @@ Each entry: what went wrong → why → the rule now.
   existed but wasn't read, and the result was never looked at.
 - **Now:** `SimpleGrid` stretches (`auto-fit`) by default; galleries that want fixed card widths opt in
   with `keepEmptyColumns`. Always render the result at wide width with the *real* item count.
+
+### 2026-12-06 · No NumberInput, and a Chip toggle inside a card
+- `NumberInput` has no primitive yet: for plain integer fields `TextInput type="number" inputMode="numeric"`
+  (parse `event.target.value`) is enough (ExperiencePanel). Build a real primitive when steppers matter.
+- `Chip` is polymorphic through `component`, not `as`: `component="button"` (or any `onClick`) makes it a
+  toggle with `aria-pressed` from `active`. Don't wrap a whole card in `PlainButton` when the card holds
+  tooltips or chips of its own; put the toggle chip in the card header (PathOptionCard).
+- `Select` has no `placeholder`: add a first `{ value: "", label: "Wybierz…", disabled: true }` option.
+- `pnpm lint:fix` reformats byte-compared JSON fixtures: list each fixture dir in biome.json ignore.

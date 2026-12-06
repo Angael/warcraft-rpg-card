@@ -5,7 +5,7 @@ import {
   BonusSection,
 } from "@/components/tabs/classTab/BonusSection";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
-import { ResolvedDecisionCard } from "@/components/tabs/classTab/ResolvedDecisionCard";
+import { PathLevelCard } from "@/components/tabs/classTab/PathLevelCard";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import type { SkillGrant } from "@/data/starting/classStartingData";
@@ -13,15 +13,12 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
-import { getClassPathNameById } from "@/lib/classPathCatalog";
 import {
-  applyPathDecisionSelection,
-  buildPathDecisionId,
-  getClassPathDefinition,
-  getMissingPathDecisionsUpToLevel,
-  replacePathDecisionRecord,
-  rollbackPathDecisionRecord,
-} from "@/lib/classPathDecisions";
+  classPathName,
+  handbookClassPathId,
+  pathLevelsOf,
+  progressionOf,
+} from "@/domain/engine/progression";
 import {
   getClassStarterAbilities,
   getClassStartingData,
@@ -32,25 +29,18 @@ import {
   getRaceOriginsById,
 } from "@/lib/raceAbilityBook";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
-import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
-import type {
-  PathDecisionOption,
-  PathDecisionRecord,
-  PendingPathDecision,
-} from "@/types/classProgression";
-import { CHARACTERISTICS } from "@/types/enums";
 import {
   Badge,
   Chip,
   ChipGroup,
   IconMark,
+  SimpleGrid,
   Stack,
   Text,
   Tooltip,
   UiTile,
 } from "@/ui";
-import { Grid } from "@mantine/core";
 import {
   ArrowBigRightDash,
   CircleHelp,
@@ -61,11 +51,6 @@ import {
 import { type ReactNode, useMemo, useState } from "react";
 import classes from "./ClassTab.module.css";
 
-interface ModalState {
-  decision: PendingPathDecision;
-  existingRecord: PathDecisionRecord | null;
-}
-
 const buildSkillGroupKey = (skills: SkillGrant[]): string =>
   skills
     .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
@@ -73,12 +58,13 @@ const buildSkillGroupKey = (skills: SkillGrant[]): string =>
 
 export function ClassTab() {
   const character = useCharacterStore((state) => state.character);
-  const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
+  const setPathLevelPicks = useCharacterStore(
+    (state) => state.setPathLevelPicks,
+  );
   const classChoices = character.classCreationChoices;
-  const pathDecisionHistory = character.pathDecisionHistory;
   const characterClass =
     CLASS_NAME[character.classId as keyof typeof CLASS_NAME] ?? "";
-  const characterPath = getClassPathNameById(character.pathId) ?? "";
+  const characterPath = classPathName(character.pathId) ?? "";
   const characterRace =
     RACE_NAME[character.raceId as keyof typeof RACE_NAME] ?? "";
   const characterOrigin =
@@ -86,25 +72,20 @@ export function ClassTab() {
       (origin) => origin.id === character.originId,
     )?.name ?? "";
 
-  const pathDefinition = useMemo(
-    () => getClassPathDefinition(character.classId, character.pathId),
-    [character.classId, character.pathId],
+  // Handbook path levels reached so far (#35 PR B: from the ability-text index).
+  const reachedLevels = useMemo(
+    () =>
+      pathLevelsOf(handbookClassPathId(character.pathId)).filter(
+        (level) => level.level <= character.experience.level,
+      ),
+    [character.pathId, character.experience.level],
   );
-
-  const availableDecisionDefs = useMemo(() => {
-    if (!pathDefinition) return [];
-    return pathDefinition.decisions
-      .filter((decision) => decision.level <= character.experience.level)
-      .sort((a, b) => a.level - b.level);
-  }, [pathDefinition, character.experience.level]);
-
-  const historyByDecisionId = useMemo(() => {
-    const map = new Map<string, PathDecisionRecord>();
-    for (const record of pathDecisionHistory) {
-      map.set(record.decisionId, record);
-    }
-    return map;
-  }, [pathDecisionHistory]);
+  const progression = progressionOf(character);
+  const pendingLevelIds = new Set(progression.pendingPathLevelIds);
+  const pickedOptionIds = new Set(character.pathOptionIds ?? []);
+  const grantChoices = character.grantChoices ?? {};
+  const [openLevelId, setOpenLevelId] = useState<string | null>(null);
+  const openLevel = reachedLevels.find((level) => level.id === openLevelId);
 
   const raceData = useMemo(
     () => getRaceStartingData(character.raceId),
@@ -264,143 +245,6 @@ export function ClassTab() {
     classSummaryAbilities,
   ]);
 
-  const [modalState, setModalState] = useState<ModalState | null>(null);
-  const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
-  const [selectedParametersByOption, setSelectedParametersByOption] = useState<
-    Record<string, Record<string, string>>
-  >({});
-
-  const openDecisionModal = (
-    decision: PendingPathDecision,
-    existingRecord: PathDecisionRecord | null,
-  ) => {
-    setModalState({ decision, existingRecord });
-
-    if (existingRecord) {
-      setSelectedOptionIds(
-        existingRecord.selectedOptions.map((option) => option.optionId),
-      );
-      const params: Record<string, Record<string, string>> = {};
-      for (const option of existingRecord.selectedOptions) {
-        params[option.optionId] = option.selectedParameters ?? {};
-      }
-      setSelectedParametersByOption(params);
-      return;
-    }
-
-    setSelectedOptionIds([]);
-    setSelectedParametersByOption({});
-  };
-
-  const closeModal = () => {
-    setModalState(null);
-    setSelectedOptionIds([]);
-    setSelectedParametersByOption({});
-  };
-
-  const updateSelectedParameter = (
-    optionId: string,
-    parameterId: string,
-    value: string | null,
-  ) => {
-    setSelectedParametersByOption((prev) => ({
-      ...prev,
-      [optionId]: {
-        ...(prev[optionId] ?? {}),
-        [parameterId]: value ?? "",
-      },
-    }));
-  };
-
-  const activeDecision = modalState?.decision ?? null;
-  const activeDecisionPrompt = useMemo(() => {
-    if (!activeDecision) return "";
-    return (
-      availableDecisionDefs.find(
-        (decision) => decision.level === activeDecision.level,
-      )?.prompt ?? ""
-    );
-  }, [activeDecision, availableDecisionDefs]);
-
-  const selectedOptions = useMemo(() => {
-    if (!activeDecision) return [] as PathDecisionOption[];
-    return activeDecision.options.filter((option) =>
-      selectedOptionIds.includes(option.optionId),
-    );
-  }, [activeDecision, selectedOptionIds]);
-
-  const areParametersValid = selectedOptions.every((option) => {
-    if (!option.parameters || option.parameters.length === 0) return true;
-    const selected = selectedParametersByOption[option.optionId] ?? {};
-    return option.parameters.every((parameter) => {
-      const value = selected[parameter.parameterId];
-      if (parameter.kind === "characteristic") {
-        return CHARACTERISTICS.includes(
-          value as (typeof CHARACTERISTICS)[number],
-        );
-      }
-      return Boolean(value);
-    });
-  });
-
-  const canSubmitDecision =
-    activeDecision !== null &&
-    selectedOptionIds.length === activeDecision.chooseCount &&
-    areParametersValid;
-
-  const submitDecision = () => {
-    if (!modalState || !canSubmitDecision) return;
-
-    const { decision, existingRecord } = modalState;
-    const nextCharacter = existingRecord
-      ? replacePathDecisionRecord(
-          character,
-          decision,
-          existingRecord,
-          selectedOptionIds,
-          selectedParametersByOption,
-        )
-      : applyPathDecisionSelection(
-          character,
-          decision,
-          selectedOptionIds,
-          selectedParametersByOption,
-        );
-
-    replaceCharacter({
-      ...nextCharacter,
-      pendingPathDecisions: getMissingPathDecisionsUpToLevel(nextCharacter),
-      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(nextCharacter),
-    });
-    closeModal();
-  };
-
-  const deleteDecision = (record: PathDecisionRecord) => {
-    const rolledBack = rollbackPathDecisionRecord(character, record);
-    replaceCharacter({
-      ...rolledBack,
-      pendingPathDecisions: getMissingPathDecisionsUpToLevel(rolledBack),
-      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(rolledBack),
-    });
-  };
-
-  const toPendingDecision = (level: number): PendingPathDecision | null => {
-    if (!pathDefinition) return null;
-    const decisionDef = availableDecisionDefs.find(
-      (decision) => decision.level === level,
-    );
-    if (!decisionDef) return null;
-
-    return {
-      decisionId: buildPathDecisionId(pathDefinition.pathId, decisionDef.level),
-      pathId: pathDefinition.pathId,
-      classId: character.classId,
-      level: decisionDef.level,
-      chooseCount: decisionDef.chooseCount,
-      options: decisionDef.options,
-    };
-  };
-
   return (
     <Stack gap="lg">
       <header className={classes.hero}>
@@ -453,22 +297,11 @@ export function ClassTab() {
         collapsible={false}
       >
         <Stack gap="sm">
-          <Grid gutter="sm">
-            {startingBonusSections.map((section) => {
-              const mdSpan =
-                startingBonusSections.length === 3
-                  ? 4
-                  : startingBonusSections.length === 2
-                    ? 6
-                    : 12;
-
-              return (
-                <Grid.Col key={section.key} span={{ base: 12, md: mdSpan }}>
-                  {section.content}
-                </Grid.Col>
-              );
-            })}
-          </Grid>
+          <SimpleGrid minColWidth={260} spacing="sm">
+            {startingBonusSections.map((section) => (
+              <div key={section.key}>{section.content}</div>
+            ))}
+          </SimpleGrid>
         </Stack>
       </UiTile>
 
@@ -476,48 +309,43 @@ export function ClassTab() {
         title="Decyzje ścieżki"
         titleIcon={<GitBranchPlus size={18} />}
         rightSection={
-          character.pendingPathDecisions.length > 0 ? (
+          pendingLevelIds.size > 0 ? (
             <Badge tone="warning" variant="light">
-              Nierozstrzygnięte: {character.pendingPathDecisions.length}
+              Nierozstrzygnięte: {pendingLevelIds.size}
             </Badge>
           ) : (
             <Badge tone="success" variant="light">
-              Wszystkie decyzje uzupełnione
+              Uzupełnione
             </Badge>
           )
         }
         collapsible={false}
       >
         <Stack gap="sm">
-          {!pathDefinition ? (
+          {reachedLevels.length === 0 ? (
             <Text size="sm" color="muted">
-              Ta ścieżka nie ma jeszcze danych progresji w aplikacji — żadne jej
-              decyzje ani bonusy nie są przyznawane automatycznie. Prowadź ją
-              ręcznie według podręcznika.
-            </Text>
-          ) : availableDecisionDefs.length === 0 ? (
-            <Text size="sm" color="muted">
-              Na obecnym poziomie nie ma jeszcze decyzji ścieżki.
+              {characterPath
+                ? "Na obecnym poziomie nie ma jeszcze decyzji ścieżki."
+                : "Postać nie ma wybranej ścieżki."}
             </Text>
           ) : (
-            availableDecisionDefs.map((decision) => {
-              const decisionId = buildPathDecisionId(
-                pathDefinition.pathId,
-                decision.level,
-              );
-              const record = historyByDecisionId.get(decisionId) ?? null;
-              const pending = toPendingDecision(decision.level);
-
+            reachedLevels.map((level) => {
+              const hasChoice = level.choose !== undefined;
               return (
-                <ResolvedDecisionCard
-                  key={decisionId}
-                  decision={decision}
-                  record={record}
-                  pending={pending}
-                  pathName={characterPath}
-                  onEdit={openDecisionModal}
-                  onDelete={deleteDecision}
-                  onMake={(p) => openDecisionModal(p, null)}
+                <PathLevelCard
+                  key={level.id}
+                  title={`Poziom ${level.level}`}
+                  subtitle={characterPath}
+                  entryIds={
+                    hasChoice
+                      ? level.options.filter((id) => pickedOptionIds.has(id))
+                      : level.options
+                  }
+                  picks={grantChoices}
+                  hasChoice={hasChoice}
+                  pending={pendingLevelIds.has(level.id)}
+                  onPick={() => setOpenLevelId(level.id)}
+                  onClear={() => setPathLevelPicks(level.id, [])}
                 />
               );
             })
@@ -533,20 +361,22 @@ export function ClassTab() {
         <TalentsTable />
       </UiTile>
 
-      <PathDecisionModal
-        opened={Boolean(modalState)}
-        onClose={closeModal}
-        activeDecision={activeDecision}
-        pathName={characterPath}
-        prompt={activeDecisionPrompt}
-        selectedOptionIds={selectedOptionIds}
-        setSelectedOptionIds={setSelectedOptionIds}
-        selectedParametersByOption={selectedParametersByOption}
-        updateSelectedParameter={updateSelectedParameter}
-        selectedOptions={selectedOptions}
-        canSubmitDecision={canSubmitDecision}
-        submitDecision={submitDecision}
-      />
+      {openLevel ? (
+        <PathDecisionModal
+          title={`${characterPath} · poziom ${openLevel.level}`}
+          optionIds={openLevel.options}
+          choose={openLevel.choose ?? openLevel.options.length}
+          initialSelected={openLevel.options.filter((id) =>
+            pickedOptionIds.has(id),
+          )}
+          initialPicks={grantChoices}
+          onClose={() => setOpenLevelId(null)}
+          onSubmit={(selected, picks) => {
+            setPathLevelPicks(openLevel.id, selected, picks);
+            setOpenLevelId(null);
+          }}
+        />
+      ) : null}
     </Stack>
   );
 }
