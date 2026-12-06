@@ -19,7 +19,11 @@ import {
 } from "@/store/cloudCharacterRepository";
 import { notifications } from "@mantine/notifications";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { setCloudLoadInProgress, setCloudUserId } from "./characterSync";
+import {
+  flushCloudSaves,
+  setCloudLoadInProgress,
+  setCloudUserId,
+} from "./characterSync";
 
 vi.mock("@/store/cloudCharacterRepository", async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -129,4 +133,21 @@ it("tells the player to refresh when the cloud refuses an outdated save", async 
     show.mockRestore();
     setCloudUserId(null);
   }
+});
+
+it("flushCloudSaves sends the pending edit at once and reports whether it was saved", async () => {
+  setCloudUserId("user-1");
+  expect((await openFromCloud(sali)).success).toBe(true);
+  await flushCloudSaves();
+  saveMock.mockClear();
+  const { updateScratchNotes } = useCharacterStore.getState();
+
+  updateScratchNotes("przed odświeżeniem");
+  expect(saveMock).not.toHaveBeenCalled();
+  expect(await flushCloudSaves()).toBe(true);
+  expect(saveMock).toHaveBeenCalledTimes(1);
+
+  saveMock.mockResolvedValueOnce("failed");
+  updateScratchNotes("bez sieci");
+  expect(await flushCloudSaves()).toBe(false);
 });

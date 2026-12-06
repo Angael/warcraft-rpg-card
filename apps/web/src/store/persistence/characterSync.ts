@@ -145,6 +145,9 @@ export const forgetLastCloudCharacter = () => {
   }
 };
 
+/** Settles when every cloud save started so far has; true when the latest one succeeded. */
+let cloudSaves: Promise<boolean> = Promise.resolve(true);
+
 /** `owner` is captured when the save is queued, so a debounced save never lands in a different account. */
 const saveToCloud = (
   character: Character,
@@ -156,11 +159,16 @@ const saveToCloud = (
   if (cloudLoadInProgress) return;
   const slug = nameToSlug(character.name || "unnamed");
   const envelope = toPersistedCharacter(character);
-  void saveCharacter(
+  const previousSaves = cloudSaves;
+  const save = saveCharacter(
     slug,
     envelope as unknown as Record<string, unknown>,
     owner?.id,
-  ).then((result) => {
+  );
+  cloudSaves = Promise.all([save, previousSaves]).then(
+    ([result]) => result === "saved",
+  );
+  void save.then((result) => {
     if (result === "saved") {
       // The mirror belongs to the document's account (another player's, for an admin).
       writeCloudMirror(owner?.id ?? userId, slug, envelope);
@@ -195,6 +203,22 @@ const debouncedSaveToCloud = debounce(
   },
   6_000,
 );
+
+const FLUSH_TIMEOUT_MS = 10_000;
+
+/**
+ * Send the pending cloud edit now and wait for it, e.g. before a page reload.
+ * False when the latest save failed or takes too long, so unsaved edits may be lost.
+ */
+export const flushCloudSaves = (): Promise<boolean> => {
+  debouncedSaveToCloud.flush();
+  return Promise.race([
+    cloudSaves,
+    new Promise<boolean>((resolve) =>
+      setTimeout(() => resolve(false), FLUSH_TIMEOUT_MS),
+    ),
+  ]);
+};
 
 export const queueCharacterSync = (character: Character) => {
   setUiSaveStatus("saving");

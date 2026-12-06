@@ -1,0 +1,22 @@
+/* Above the floating helpers (120), below modals (200): an open dialog is finished first. */
+.banner {
+  display: block;
+  position: fixed;
+  z-index: 130;
+  left: 0;
+  right: 0;
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+  width: min(400px, calc(100% - 24px));
+  margin-inline: auto;
+}
+
+/* Tablets/phones: above the bottom tab bar and the floating buttons that sit on it. */
+@media (max-width: 992px) {
+  .banner {
+    bottom: calc(
+      var(--sheet-tabbar-h, 60px) +
+      env(safe-area-inset-bottom) +
+      68px
+    );
+  }
+}
