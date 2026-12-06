@@ -11,17 +11,25 @@ Run it after changing entries or grant metadata.
 
 ## File layout
 
-- `races/<race>.json` holds one race, its abilities, and its origins with their own abilities.
-- `classes/<class>.json` holds one class and its talent tiers with their talents.
-  `classes/<class>/paths/<path>.json` holds one class path, its levels with their options, and any
+Content files are typed TypeScript modules, not JSON. Each one annotates its data with the file type
+from `src/content.ts` and default-exports it:
+`import type { RaceFile } from "../../src/content.ts"; const data: RaceFile = { ... }; export default data;`.
+`pnpm -r typecheck` checks every file's shape (entry kinds, fields, grants, mechanics). `content/index.ts`
+imports every file and lists it in `CONTENT_FILES`; add new files there (the validator fails on an
+unlisted file). Keep the data plain literals (no code, no computed values); `fill-mechanics.ts` rewrites
+modules from their data.
+
+- `races/<race>.ts` holds one race, its abilities, and its origins with their own abilities.
+- `classes/<class>.ts` holds one class and its talent tiers with their talents.
+  `classes/<class>/paths/<path>.ts` holds one class path, its levels with their options, and any
   path talent tiers with their talents.
-- `schools/<school>.json` holds one ability school and its abilities.
-- `rules.json` holds rules and supplements with their abilities. `creatures.json` holds creatures with
-  their abilities. `crafting.json` holds recipes with their abilities and a list of ingredients.
-- `skills.json`, `keywords.json`, `items.json`, and `tables.json` each hold an `entries` list.
-- `leftovers.json` holds valid entries without a clear domain owner, with a reason keyed by entry ID.
+- `schools/<school>.ts` holds one ability school and its abilities.
+- `rules.ts` holds rules and supplements with their abilities. `creatures.ts` holds creatures with
+  their abilities. `crafting.ts` holds recipes with their abilities and a list of ingredients.
+- `skills.ts`, `keywords.ts`, `items.ts`, and `tables.ts` each hold an `entries` list.
+- `leftovers.ts` holds valid entries without a clear domain owner, with a reason keyed by entry ID.
   These entries still appear in the wiki and count toward source coverage.
-- `meta.json` holds PDF page ranges, unpublished source excerpts flagged for review, the established
+- `meta.ts` holds PDF page ranges, unpublished source excerpts flagged for review, the established
   entry and grant order, and the `notGrants` and `unlockNotGrants` exceptions. Unpublished excerpts do
   not count toward coverage.
 
@@ -30,7 +38,7 @@ Use the entry ID's slug as the filename for a race, class, path, or school. Nest
 explicitly for links outside the file's nesting, such as a table attached to a rule.
 
 The flattener visits domain files by earliest entry page, then by relative path, and visits children
-in their arrays' order. The wiki and text index use `meta.json`'s per-range `entryOrder` to preserve
+in their arrays' order. The wiki and text index use `meta.ts`'s per-range `entryOrder` to preserve
 the established reading order across domains. New entries without an explicit position are placed by
 PDF page with domain order as a tiebreaker. Add a position when an entry needs a specific place among
 entries on its page. Remove any recorded position when retiring an entry. The grants index keeps the

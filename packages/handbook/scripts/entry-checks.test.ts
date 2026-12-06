@@ -432,11 +432,14 @@ function runFixture(
   const content = path.join(dir, "content");
   try {
     mkdirSync(content);
-    for (const [file, value] of Object.entries(files)) {
-      const target = path.join(content, file);
-      mkdirSync(path.dirname(target), { recursive: true });
-      writeFileSync(target, JSON.stringify(value));
-    }
+    const list = Object.entries(files).map(([file, data]) => ({
+      path: file,
+      data,
+    }));
+    writeFileSync(
+      path.join(content, "index.ts"),
+      `export const CONTENT_FILES = ${JSON.stringify(list)};\n`,
+    );
     const src = path.join(dir, "source.txt");
     if (source !== null) writeFileSync(src, source);
     return spawnSync(
@@ -457,17 +460,17 @@ function runFixture(
 }
 
 const fixtureContent = (entries: object[], leftovers?: object[]) => ({
-  "rules.json": {
+  "rules.ts": {
     entries: entries.filter(
       (entry) => !("kind" in entry && entry.kind === "table"),
     ),
   },
-  "tables.json": {
+  "tables.ts": {
     entries: entries.filter(
       (entry) => "kind" in entry && entry.kind === "table",
     ),
   },
-  "meta.json": { chunks: { c01: { pageStart: 2, pageEnd: 2, leftovers } } },
+  "meta.ts": { chunks: { c01: { pageStart: 2, pageEnd: 2, leftovers } } },
 });
 const PAGE2 =
   "pierwsza strona\fTabela kosztów przemiany wygląd przedmiotu koloru zmiana kształtu ostrza poświaty 3x Magiczny Pył";
@@ -518,7 +521,7 @@ test("validator warns when a number (table cell) is lost", () => {
 test("validator warns on truncated circle notes", () => {
   const r = runFixture(PAGE2, {
     ...fixtureContent([fullEntry]),
-    "schools/x.json": {
+    "schools/x.ts": {
       abilities: [],
       school: {
         id: "abilitySchool:x",

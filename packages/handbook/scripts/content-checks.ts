@@ -22,20 +22,20 @@ const talentTiers: Shape = [
 const supplement = object({ supplement: entry("supplement"), abilities });
 
 const rootFiles: Record<string, Shape> = {
-  "skills.json": object({ entries: [entry("skill")] }),
-  "keywords.json": object({ entries: [entry("keyword")] }),
-  "rules.json": object({ entries: [{ ruleOrSupplement: true }] }),
-  "items.json": object({ entries: [entry("item")] }),
-  "tables.json": object({ entries: [entry("table")] }),
-  "creatures.json": object({
+  "skills.ts": object({ entries: [entry("skill")] }),
+  "keywords.ts": object({ entries: [entry("keyword")] }),
+  "rules.ts": object({ entries: [{ ruleOrSupplement: true }] }),
+  "items.ts": object({ entries: [entry("item")] }),
+  "tables.ts": object({ entries: [entry("table")] }),
+  "creatures.ts": object({
     creatures: [object({ creature: entry("creature"), abilities })],
   }),
-  "crafting.json": object({
+  "crafting.ts": object({
     recipes: [object({ recipe: entry("recipe"), abilities })],
     ingredients: [entry("ingredient")],
   }),
-  "leftovers.json": object({ entries: [entry("any")], reasons: RECORD }),
-  "meta.json": {
+  "leftovers.ts": object({ entries: [entry("any")], reasons: RECORD }),
+  "meta.ts": {
     fields: { chunks: RECORD },
     optional: {
       grantOrder: ["string"],
@@ -46,17 +46,17 @@ const rootFiles: Record<string, Shape> = {
 };
 
 function fileShape(path: string): Shape | undefined {
-  const race = /^races\/([a-z0-9_]+)\.json$/.exec(path);
+  const race = /^races\/([a-z0-9_]+)\.ts$/.exec(path);
   if (race)
     return object({
       race: entry("race", `race:${race[1]}`),
       abilities,
       origins: [object({ origin: entry("origin"), abilities })],
     });
-  const cls = /^classes\/([a-z0-9_]+)\.json$/.exec(path);
+  const cls = /^classes\/([a-z0-9_]+)\.ts$/.exec(path);
   if (cls)
     return object({ class: entry("class", `class:${cls[1]}`), talentTiers });
-  const classPath = /^classes\/([a-z0-9_]+)\/paths\/([a-z0-9_]+)\.json$/.exec(
+  const classPath = /^classes\/([a-z0-9_]+)\/paths\/([a-z0-9_]+)\.ts$/.exec(
     path,
   );
   if (classPath)
@@ -67,7 +67,7 @@ function fileShape(path: string): Shape | undefined {
       ],
       talentTiers,
     });
-  const school = /^schools\/([a-z0-9_]+)\.json$/.exec(path);
+  const school = /^schools\/([a-z0-9_]+)\.ts$/.exec(path);
   if (school)
     return object({
       school: entry("abilitySchool", `abilitySchool:${school[1]}`),

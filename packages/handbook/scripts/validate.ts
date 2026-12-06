@@ -1,9 +1,9 @@
 /**
  * Validates domain handbook entries, their inline grants and the generated
- * indexes. Source coverage and alignment use the PDF page ranges in meta.json.
+ * indexes. Source coverage and alignment use the PDF page ranges in meta.ts.
  * Usage: node packages/handbook/scripts/validate.ts [chunkId ...]
  * HANDBOOK_SOURCE and HANDBOOK_CONTENT override the source text and content
- * directory for fixtures. Coverage compares word and number sets per page.
+ * directory for fixtures (a directory with an index.ts exporting CONTENT_FILES). Coverage compares word and number sets per page.
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -35,7 +35,12 @@ import {
   staleGeneratedIndexes,
 } from "./generated-indexes.ts";
 import { grantIssues } from "./grant-checks.ts";
-import { readContentFiles, readSearchAliases } from "./load-content.ts";
+import {
+  contentModulePaths,
+  importContentFiles,
+  readContentFiles,
+  readSearchAliases,
+} from "./load-content.ts";
 
 const COVERAGE_MIN = 0.9;
 /** Legal notice pages, intentionally not extracted. */
@@ -121,8 +126,16 @@ const KINDS = new Set([
 
 const errors: string[] = [];
 const warnings: string[] = [];
-const files = readContentFiles(process.env.HANDBOOK_CONTENT);
+const files = process.env.HANDBOOK_CONTENT
+  ? await importContentFiles(process.env.HANDBOOK_CONTENT)
+  : readContentFiles();
 const layoutIssues = contentIssues(files);
+if (!process.env.HANDBOOK_CONTENT) {
+  const listed = new Set(files.map((file) => file.path));
+  for (const file of contentModulePaths())
+    if (!listed.has(file))
+      layoutIssues.push(`${file}: not listed in content/index.ts`);
+}
 if (layoutIssues.length) {
   for (const issue of layoutIssues) console.error(`error ${issue}`);
   process.exit(1);
@@ -141,14 +154,14 @@ for (const chunk of chunks) {
     chunk.pageEnd < chunk.pageStart ||
     chunk.pageEnd > pages.length
   ) {
-    errors.push(`meta.json: invalid page range for ${chunk.chunkId}`);
+    errors.push(`meta.ts: invalid page range for ${chunk.chunkId}`);
     continue;
   }
   for (const id of chunk.entryOrder ?? []) {
     if (!byId.has(id))
-      errors.push(`meta.json: unknown entry in source order: ${id}`);
+      errors.push(`meta.ts: unknown entry in source order: ${id}`);
     if (sourceChunk.has(id))
-      errors.push(`meta.json: duplicate entry in source order: ${id}`);
+      errors.push(`meta.ts: duplicate entry in source order: ${id}`);
     sourceChunk.set(id, chunk.chunkId);
   }
 }

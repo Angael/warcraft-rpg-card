@@ -1,0 +1,554 @@
+import type { SchoolFile } from "../../src/content.ts";
+
+const data: SchoolFile = {
+  school: {
+    id: "abilitySchool:ksiega_mocy_tajemnych",
+    kind: "abilitySchool",
+    name: "Księga Mocy Tajemnych",
+    page: 379,
+    text: "",
+    classId: "class:mag",
+  },
+  abilities: [
+    {
+      id: "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
+      kind: "ability",
+      name: "Tajemny Wybuch",
+      page: 379,
+      text: "Mag wywołuje wybuch czystej Mocy Tajemnej.",
+      circle: 1,
+      activation: "aktywna",
+      fields: {
+        Typ: "natychmiastowe",
+        Obrażenia: "1d8+1+1/20 INT [Magia Tajemna]",
+        "Czas rzucania": "1 tura",
+        Koszt: "1 Energii",
+        Zasięg: "5+1/20 INT",
+        Szansa: "UM + 5",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 1,
+          },
+        ],
+        range: {
+          base: 5,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 20,
+          },
+        },
+        castTime: {
+          turns: 1,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:blysk",
+      kind: "ability",
+      name: "Błysk",
+      page: 379,
+      text: "Czarodziej używa swojej tajemnej sztuki, by przenieść się w mgnieniu oka w niedalekie miejsce, nie bliżej niż 5j. od miejsca użycia. Nie generuje ataków okazji. Można użyć będąc Powalonym.",
+      circle: 1,
+      activation: "aktywna",
+      fields: {
+        Typ: "translokacja, natychmiastowe",
+        Zasięg: "5+1/20 INT",
+        "Czas rzucania": "0,5 tury",
+        Koszt: "1 Energii",
+        Szansa: "UM + 5",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 1,
+          },
+        ],
+        range: {
+          base: 5,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 20,
+          },
+        },
+        castTime: {
+          turns: 0.5,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:tajemne_pociski",
+      kind: "ability",
+      name: "Tajemne pociski",
+      page: 379,
+      text: "Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 1 punkt Energii.",
+      circle: 1,
+      activation: "aktywna",
+      fields: {
+        Typ: "pocisk, grad (3)",
+        Obrażenia: "1d6+1/20 INT [Magia Tajemna]",
+        "Czas rzucania": "1 tura",
+        Koszt: "1 Energii",
+        Zasięg: "8+1/20 INT",
+        Szansa: "UM - 5",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 1,
+          },
+        ],
+        range: {
+          base: 8,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 20,
+          },
+        },
+        castTime: {
+          turns: 1,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:tajemna_eksplozja",
+      kind: "ability",
+      name: "Tajemna Eksplozja",
+      page: 379,
+      text: "Wyzwalasz z siebie magiczną energię i zadajesz obrażenia wszystkim wrogom dookoła Ciebie.",
+      circle: 1,
+      activation: "aktywna",
+      fields: {
+        Typ: "natychmiastowe, rozbłysk",
+        Obrażenia: "1d6+1/10 INT [Magia Tajemna]",
+        "Czas rzucania": "1 tura",
+        Koszt: "3 Energii",
+        Szansa: "UM + 5",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
+        castTime: {
+          turns: 1,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:podstawy_korzystania_z_rozdzek_i_kosturow",
+      kind: "ability",
+      name: "Podstawy korzystania z różdżek i kosturów",
+      page: 379,
+      text: "Umożliwia postaci prawidłowe korzystanie z różdżek. Używanie Kostura zwiększa szansę na sukces „Uniku” i „Parady” o 5.",
+      circle: 1,
+      activation: "pasywna",
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:zebranie_magii",
+      kind: "ability",
+      name: "Zebranie Magii",
+      page: 379,
+      text: "Wzmacniasz zmysły istoty Magią Tajemną. Zyskuje ona na czas działania efektu +5% szansy na „Spostrzegawczość” i +2% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]]. Można objąć na raz maksymalnie 1 cel. Można użyć na sobie. Zdolność przestanie działać w momencie, gdy Energia użytkownika się skończy, lub jeśli użyto na sojuszniku, w momencie gdy dzieli was więcej niż wynosi maksymalny zasięg zdolności.",
+      circle: 1,
+      activation: "aktywna",
+      fields: {
+        Typ: "wzmocnienie",
+        "Czas rzucania": "0,5 tury",
+        Koszt:
+          "3 Energii + 1 Energii za każdą kolejną turę [liczy się co koniec tury Maga]",
+        Szansa: "UM + 5",
+        Zasięg: "8+1/20 INT",
+      },
+      mechanics: {
+        range: {
+          base: 8,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 20,
+          },
+        },
+        castTime: {
+          turns: 0.5,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:zaklecie_spowalniajace",
+      kind: "ability",
+      name: "Zaklęcie spowalniające",
+      page: 380,
+      text: "Mag zaburza upływ czasu celu. Cel straci 0,5 tury w swojej najbliższej turze. Można użyć nie częściej niż raz na 4 tury.",
+      circle: 2,
+      activation: "aktywna",
+      fields: {
+        Typ: "natychmiastowe, klątwa",
+        "Czas rzucania": "0,5 tury",
+        Koszt: "4 Energii",
+        Zasięg: "5+1/20 INT",
+        Szansa: "UM + 5",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 4,
+          },
+        ],
+        range: {
+          base: 5,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 20,
+          },
+        },
+        castTime: {
+          turns: 0.5,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:polimorfia",
+      kind: "ability",
+      name: "Polimorfia",
+      page: 380,
+      text: "Zamienia cel w owcę (będącą wielkości oryginalnego celu). Cel musi być istotą organiczną. Otrzymanie obrażeń przez cel lub próba zmiany lokalizacji celu przez osoby inne niż sam cel znosi efekt. Efekt utrzymuje się przez 1d10+1/10 INT minut. Będąc w formie owcy, istota może jedynie wykonywać ruchy 3/-/-. W momencie rzucenia zdolności i na koniec każdej swojej tury, cel wykonuje rzut na „Koncentrację”. Jeśli powiedzie, efekty zaklęcia zostają zniesione. Zaklęcie to działa dużo skutecznej na prostaczków (brana jest pod uwagę różnica INT rzucającego i celu, jak również poziom celu). Poniższa tabelka przedstawia zmienne i ich wpływ: INT (celu) INT(rzucającego) Efekt Maksymalne Życie (celu) poziom (rzucającego) Efekt ≥2 Brak modyfikatorów do rzutu na „Koncentrację” ≥ 15 Cel rzuca na „Koncentrację” 2 razy i wybiera lepszy wynik > 0,5 i < 2 Cel zyskuje karę do rzutu na „Koncentrację” o wartości -10 > 3 i < 15 Cel wykonuje pojedynczy rzut na „Koncentrację” ≤ 0,5 Cel zyskuje karę do rzutu na „Koncentrację” o wartości -20 ≤3 Cel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik Jeśli zdolność użyta została poza walką na celu niespodziewającym się tego, cel wykonuje jedynie rzut wstępny na „Koncentrację”, a następnie powtarza rzut jedynie co minutę (zamiast co turę). Przez cel niespodziewający się rozumiemy taki, który nie ma obecnie powodów do niepokoju o swój dobrostan –przykładowo będzie to strażnik stojący spokojnie na nocnej warcie, ale nie gwardzista wyczekujący intruzów w czasie ataku na jego twierdzę.",
+      circle: 2,
+      activation: "aktywna",
+      fields: {
+        Typ: "przemiana",
+        "Czas rzucania": "1 tura",
+        Koszt: "4 Energii",
+        Zasięg: "6+1/20 INT",
+        "Czas działania": "1d10+1/10 INT minut",
+        Szansa: "UM",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 4,
+          },
+        ],
+        range: {
+          base: 6,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 20,
+          },
+        },
+        castTime: {
+          turns: 1,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:teleportacja",
+      kind: "ability",
+      name: "Teleportacja",
+      page: 380,
+      text: "Potężniejsza wersja błyśnięcia. Pozwala Magowi na przeniesienie się na dużo większy dystans. Czas rzucania można wydłużyć się do 5 tur, by szansa na zdolność stała się pewna.",
+      circle: 2,
+      activation: "aktywna",
+      fields: {
+        Typ: "translokacja",
+        Dystans:
+          "(1/5 INT) km, lub niedawno odwiedzone miejsce (max. 1 dzień temu)",
+        "Czas rzucania": "2 tury / 5 tur",
+        Koszt: "3 Energii",
+        Szansa: "UM + 10 (x2) / pewne",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:oslona_mocy_tajemnych",
+      kind: "ability",
+      name: "Osłona Mocy Tajemnych",
+      page: 380,
+      text: "Mag otacza wybrany cel (nie siebie) magiczną osłoną. Tarcza ta całkowicie chroni przed obrażeniami na okres 1 tury. Za każde 3 punkty obrażeń, jakie przyjęła na siebie tarcza (przed redukcją przez pancerz), rzucający Mag traci 1 punkt Energii.",
+      circle: 2,
+      activation: "aktywna",
+      fields: {
+        Typ: "reakcja / natychmiastowe, reaktywne",
+        "Czas rzucania": "reakcja / 0,5 tury",
+        Koszt:
+          "2 Energii + 1 Energii za każde 3 obrażeń przyjętych przez tarczę",
+        "Czas działania":
+          "do początku tury celu tarczy / do początku tury maga",
+        Zasięg: "10+1/10 INT",
+        Szansa: "UM",
+      },
+      mechanics: {
+        range: {
+          base: 10,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 10,
+          },
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:tajemne_mistrzostwo",
+      kind: "ability",
+      name: "Tajemne Mistrzostwo",
+      page: 381,
+      text: "Pasywnie zwiększa twoją maksymalną Energię o 2. Ponadto zwiększa ono szansę na sukces umiejętności „Wyczucie Aury” o 10.",
+      circle: 2,
+      activation: "pasywna",
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:ciasteczka_magiczne",
+      kind: "ability",
+      name: "Ciasteczka Magiczne",
+      page: 381,
+      text: "Wytwarza magiczne ciastka, które kiedy spożyte, zwiększają Maksymalną Energię o 1+1/20 INT Energii przez 30 minut. Ciastka znikają po godzinie. Przy zjedzeniu więcej niż 1 ciastka, efekty nie kumulują się.",
+      circle: 2,
+      activation: "aktywna",
+      fields: {
+        Typ: "przywołanie",
+        "Czas rzucania": "1 tura",
+        Koszt: "3 Energii Ilość wytwarzanych ciasteczek: 1d4+1",
+        Szansa: "UM + 10",
+      },
+      mechanics: {
+        castTime: {
+          turns: 1,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:mistrzostwo_energii",
+      kind: "ability",
+      name: "Mistrzostwo Energii",
+      page: 381,
+      text: "Za każdym razem, kiedy udaje Ci się rzucić zdolność „Tajemny Wybuch”, otrzymujesz poziom kumulacji „Przeładowania”, maksymalnie do 4 ładunków. Każdy ładunek „Przeładowania” zwiększa obrażenia zadawane przez kolejny „Tajemny Wybuch” o 1d8, lecz podwaja także koszt Energii tej zdolności. Użycie Tajemnych Pocisków usuwa wszystkie ładunki „Przeładowania” i przywraca 2d(obecna ilość ładunków) Energii. Niepowodzenie w rzucie na „Tajemny Wybuch” usuwa wszystkie obecne ładunki.",
+      circle: 3,
+      activation: "pasywna",
+      puCost: 3,
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:przyspieszenie_fazowe",
+      kind: "ability",
+      name: "Przyspieszenie Fazowe",
+      page: 381,
+      text: "Zwiększa Zręczność (AGY) Maga o 3. Kiedy rzucisz „Tajemny Wybuch” lub „Tajemne Pociski”, masz możliwość wykonania jednej akcji „Ruch” jako akcji darmowej.",
+      circle: 3,
+      activation: "pasywna",
+      puCost: 1,
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:pryzmat_arkanum",
+      kind: "ability",
+      name: "Pryzmat Arkanum",
+      page: 381,
+      text: "Wytwarzasz na wybranym polu magiczny pryzmat, który przekształca magię tajemną. Posiada on 12 Życia, 3 odporności na magię i ma rozmiar mały. Możesz rzucić na pryzmat „Tajemne Pociski”, by oprócz zadania mu obrażeń spowodować, że każdy trafiony pocisk zmieni się kolejno w „Tajemny Wybuch”, „Lodowy Pocisk”, i „Kulę Ognia”, rzucane z miejsca pryzmatu. Te zaklęcia objęte są wszelkimi efektami pasywnymi maga. W przypadku dodatkowych instancji obrażeń, kolejność się powtarza (po Kuli Ognia rzucany jest [[Tajemny Wybuch|ability:ksiega_mocy_tajemnych:tajemny_wybuch]]). Jednocześnie istnieć może maksymalnie 1/20 INT pryzmatów.",
+      circle: 3,
+      activation: "aktywna",
+      puCost: 2,
+      requirements: [
+        "zdolności „Tajemne Pociski”, „Tajemny Wybuch”, „Lodowy Pocisk”, „Kula Ognia”",
+      ],
+      fields: {
+        Typ: "przywołanie",
+        "Czas rzucania": "0,5 tury Czas działania (po stworzeniu): 5 tur",
+        Koszt: "5 energii",
+        Zasięg: "3+1/20 PER",
+        Szansa: "UM",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 5,
+          },
+        ],
+        range: {
+          base: 3,
+          scale: {
+            characteristic: "PER",
+            add: 1,
+            per: 20,
+          },
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:wieksze_tajemne_pociski",
+      kind: "ability",
+      name: "Większe tajemne pociski",
+      page: 381,
+      text: "Pasywna: Jeśli cel „Tajemnych Pocisków” lub „Większych Tajemnych Pocisków” ma 4 punkty Pancerza lub więcej, wartość jego Pancerza względem tych zdolności liczy się jako 3. Aktywna: Mag wystrzeliwuje w cel trzy potężne magiczne pociski. Za każdy trafiony pocisk [wykonano rzut na obrażenia], Mag regeneruje 2 punkty Energii. Można użyć raz na 4 tury.",
+      circle: 3,
+      activation: "pasywna/aktywna",
+      puCost: 3,
+      requirements: ["zdolność „Tajemne pociski”"],
+      fields: {
+        Typ: "pocisk, grad (3)",
+        Obrażenia: "2d6+1/15 INT [Magia Tajemna]",
+        "Czas rzucania": "1 tura",
+        Koszt: "8 Energii",
+        Zasięg: "14+1/20 INT",
+        Szansa: "UM – 15",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 8,
+          },
+        ],
+        range: {
+          base: 14,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 20,
+          },
+        },
+        castTime: {
+          turns: 1,
+        },
+        cooldown: {
+          every: 4,
+          unit: "turn",
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:ewokacja",
+      kind: "ability",
+      name: "Ewokacja",
+      page: 381,
+      text: "Dzięki mistrzostwu w swojej dziedzinie, Czarodziej potrafi wyczuć subtelny [[przepływ Mocy|ability:ksiega_tarczownika:przeplyw_mocy]] Tajemnej przez otaczający go świat. Raz na godzinę, Mag może wykonać rytuał, który przywraca mu wartość zasobów energii równą jego INT.",
+      circle: 3,
+      activation: "aktywna",
+      puCost: 2,
+      fields: {
+        Typ: "natychmiastowe",
+        "Czas rzucania": "1 tura",
+        Koszt: "brak",
+        Szansa: "UM",
+      },
+      mechanics: {
+        cost: [],
+        castTime: {
+          turns: 1,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:portal",
+      kind: "ability",
+      name: "Portal",
+      page: 382,
+      text: "Najpotężniejsze zaklęcie translokacji. Mag otwiera portal do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Portal może pozostać otwarty maksymalnie przez 1 minutę. Po zamknięciu Portalu Mag rzuca dodatkowo 1d12 – jeśli wynik rzutu będzie równy lub mniejszy niż ilość użyć „Portalu” w ciągu ostatniego dnia, zdolności tej nie będzie można użyć przez kolejne 4+1d4 godziny. Portal stanowi wir energii tajemnej, przez środek którego można dostrzec bardzo rozmyty obraz strony przeciwnej – wszystkie testy na [[spostrzegawczość|skill:spostrzegawczosc]] na dostrzeżenie czegoś przez portal odbywają się z modyfikatorem -40, a nawet w razie sukcesu pozyskane informacje są dość ogólnikowe. Koszt utworzenia portalu różni się w zależności od dystansu (poszczególne dystanse opisano jako „stopnie” – im większy zasięg, tym wyższy stopień, a co za tym idzie większy koszt energii, większa szansa na otępienie, jak również ewentualne wymaganie wykorzystania dodatkowych zasobów. W czasie, gdy portal jest otwarty, Energia Maga nie regeneruje się, ani nie może zostać przywrócona. Osoba przechodząca przez portal musi wykonać rzut na Koncentrację lub [[Wytrzymałość|skill:wytrzymalosc]] (wybór rzucającego, z odpowiednim modyfikatorem zależnym od stopnia zdolności). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście.",
+      circle: 3,
+      activation: "aktywna",
+      puCost: 1,
+      requirements: ["zdolność „Teleportacja”, >/= 40 INT"],
+      fields: {
+        Typ: "portal",
+        Dystans:
+          "miejsce, które odwiedził już Mag (dokładny zasięg zależny od „stopnia”)",
+        "Czas rzucania": "1 minuta",
+        Zasięg: "5+1/20 INT",
+        "Długość efektu otępienia": "(1 x ilość stopni porażki) godzin",
+        Szansa: "pewne",
+        "Zasięg (Stopień 1)": "do 2 + 1/5 INT km",
+        "Koszt (Stopień 1)":
+          "4 Energii (otwarcie) oraz 1 Energii za każdą istotę, która przemieszcza się przez Portal",
+        "Modyfikator do testu na Koncentrację (Stopień 1)": "+15",
+        "Zasięg (Stopień 2)": "do 10 + 3 x INT km",
+        "Koszt (Stopień 2)":
+          "7 Energii + 1 Pył Magiczny (otwarcie) oraz 2 Energii za każdą istotę przechodzącą przez Portal",
+        "Modyfikator do testu na Koncentrację (Stopień 2)": "+0",
+        "Zasięg (Stopień 3)": "globalny",
+        "Koszt (Stopień 3)":
+          "10 Energii + 1 Kryształ Magiczny (otwarcie) oraz 3 Energii za każdą istotę przechodzącą przez Portal",
+        "Modyfikator do testu na Koncentrację (Stopień 3)": "-15",
+      },
+      mechanics: {
+        range: {
+          base: 5,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 20,
+          },
+        },
+        castTime: {
+          minutes: 1,
+        },
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:wrota_miedzywymiarowe",
+      kind: "ability",
+      name: "Wrota Międzywymiarowe",
+      page: 382,
+      text: "Dodaje dodatkowy „stopień” zasięgu do zdolności „Portal” Stopień 4.",
+      circle: 3,
+      activation: "pasywna",
+      puCost: 0,
+      requirements: ["zdolność „Portal”, >/= 60 INT, poziom >/= 20"],
+      minLevel: 20,
+      fields: {
+        Zasięg: "inna planeta bądź inny wymiar",
+        Koszt:
+          "13 Energii + 3x Kryształ Magiczny (otwarcie) oraz 4 Energii za każdą istotę przechodzącą przez Portal",
+        "Modyfikator do testu na Koncentrację": "-30",
+      },
+    },
+    {
+      id: "ability:ksiega_mocy_tajemnych:skupienie_magii",
+      kind: "ability",
+      name: "Skupienie Magii",
+      page: 382,
+      text: "Pasywna: Zapewnia dodatkowo 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]]. Aktywna: Mag skupia magię tajemną zwiększając swoją szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] o 1+1/10 INT %. Trafienie krytyczne wpływa na zdolności Maga – zamiast jednak zwiększać wartość obrażeń do 150%, zapewnia w przypadku rzucenia zdolności w ich zakresie bonus do obrażeń (tej zdolności) o wartości +3, a w przypadku zdolności typu „grad”, zwiększa ilość instancji o 1.",
+      circle: 3,
+      activation: "pasywna/aktywna",
+      puCost: 2,
+      fields: {
+        Typ: "wzmocnienie",
+        "Czas rzucania": "1 minuta",
+        "Czas działania": "10 minut",
+        Koszt: "1 Punkt Przygotowania",
+        Szansa: "pewne",
+      },
+      mechanics: {
+        cost: [
+          {
+            resource: "preparation",
+            amount: 1,
+          },
+        ],
+        castTime: {
+          minutes: 1,
+        },
+      },
+    },
+  ],
+};
+
+export default data;

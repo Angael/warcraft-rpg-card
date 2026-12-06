@@ -12,7 +12,10 @@ import { type ManifestIndex, manifestIndex } from "./manifest";
 
 const CONTENT_ROOT = "../../../../../packages/handbook/content/";
 const contentLoaders = import.meta.glob<ContentData>(
-  "../../../../../packages/handbook/content/**/*.json",
+  [
+    "../../../../../packages/handbook/content/**/*.ts",
+    "!../../../../../packages/handbook/content/index.ts",
+  ],
   { import: "default" },
 );
 type Loader = () => Promise<ContentData>;

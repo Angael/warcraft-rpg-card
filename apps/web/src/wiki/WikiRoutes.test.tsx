@@ -92,19 +92,19 @@ it.each([
 );
 
 it.each([
-  ["race:gnomy", "Gnomy", "Gnomy Gnomereganu", ["races/gnomy.json"]],
-  ["class:wojownik", "Wojownik", "Rycerz", ["classes/wojownik.json"]],
+  ["race:gnomy", "Gnomy", "Gnomy Gnomereganu", ["races/gnomy.ts"]],
+  ["class:wojownik", "Wojownik", "Rycerz", ["classes/wojownik.ts"]],
   [
     "ability:ksiega_ognia:kula_ognia",
     "Kula Ognia",
     "Wystrzeliwujesz we wroga",
-    ["schools/ksiega_ognia.json"],
+    ["schools/ksiega_ognia.ts"],
   ],
   [
     "rule:rozwoj_postaci:poziom_postaci",
     "Poziom postaci",
     "Doświadczenie wymagane do awansu",
-    ["rules.json", "tables.json"],
+    ["rules.ts", "tables.ts"],
   ],
 ] as const)(
   "loads only the content for %s and its inline children",
@@ -117,7 +117,7 @@ it.each([
 );
 
 it("drops the old entry during navigation and ignores a file that resolves late", async () => {
-  const delayed = "races/arakkoa.json";
+  const delayed = "races/arakkoa.ts";
   let release!: () => void;
   const gate = new Promise<void>((resolve) => {
     release = resolve;
@@ -142,8 +142,8 @@ it("drops the old entry during navigation and ignores a file that resolves late"
   await act(async () => release());
   expect(title()).toBe("Kula Ognia");
   expect(request.mock.calls.flat()).toEqual([
-    "races/gnomy.json",
+    "races/gnomy.ts",
     delayed,
-    "schools/ksiega_ognia.json",
+    "schools/ksiega_ognia.ts",
   ]);
 });

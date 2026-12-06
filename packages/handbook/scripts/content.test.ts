@@ -15,7 +15,7 @@ import { loadContent, readContentFiles } from "./load-content.ts";
 test("domain traversal uses the first page, path and nested array order", () => {
   const { entries } = flattenContent([
     {
-      path: "tables.json",
+      path: "tables.ts",
       data: {
         entries: [
           {
@@ -31,7 +31,7 @@ test("domain traversal uses the first page, path and nested array order", () => 
       },
     },
     {
-      path: "races/sample.json",
+      path: "races/sample.ts",
       data: {
         race: {
           kind: "race",
@@ -113,7 +113,7 @@ test("domain trees preserve hierarchy and every entry has a place in source read
 test("content layout rejects wrong slot kinds, file slugs and duplicate ids", () => {
   const issues = contentIssues([
     {
-      path: "races/town.json",
+      path: "races/town.ts",
       data: {
         race: { id: "race:other", kind: "class" },
         abilities: [{ id: "race:other", kind: "talent" }],

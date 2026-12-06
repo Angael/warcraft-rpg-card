@@ -1,5 +1,5 @@
 /**
- * Why: lazy-load the ~3 MB handbook JSON (plus optional search-aliases.json) once (one Vite chunk per domain file) and expose it to React.
+ * Why: lazy-load the ~3 MB handbook content modules (plus optional search-aliases.json) once (one Vite chunk per domain file) and expose it to React.
  * Use in: wiki pages and the quick-find dialog via `useHandbook()`; call `loadHandbook()` to prefetch.
  * Keep out: rendering and search ranking. Never import this from the sheet's eager code paths.
  */
@@ -12,7 +12,10 @@ import { useSyncExternalStore } from "react";
 import { type HandbookIndex, buildIndex } from "./handbook";
 
 const contentLoaders = import.meta.glob<ContentData>(
-  "../../../../../packages/handbook/content/**/*.json",
+  [
+    "../../../../../packages/handbook/content/**/*.ts",
+    "!../../../../../packages/handbook/content/index.ts",
+  ],
   { import: "default" },
 );
 // Optional (may not exist yet): `{ [entryId]: string[] }` hidden search synonyms. A glob keeps a missing

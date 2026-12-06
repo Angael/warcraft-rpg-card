@@ -43,7 +43,7 @@ describe("no arrow characters in the app's text", () => {
   });
 
   it("handbook data", () => {
-    const found = files(HANDBOOK_CONTENT, /\.json$/).flatMap((path) =>
+    const found = files(HANDBOOK_CONTENT, /\.ts$/).flatMap((path) =>
       hits(path, readFileSync(path, "utf8")),
     );
     expect(found).toEqual([]);

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
-const contentPath = /(?:^|\/)packages\/handbook\/content\/(.+\.json)$/;
+const contentPath = /(?:^|\/)packages\/handbook\/content\/(.+\.ts)$/;
 const fullLoader =
   /\/(?:loadHandbook(?:-[^/]+)?\.(?:ts|js)|search-aliases(?:-[^/]+)?\.(?:json|js))$/;
 const buildChunks = new Map<string, string>();
@@ -48,7 +48,7 @@ function handbookRequests(page: Page) {
 
 const entry = (id: string) => `/wiki/wpis/${encodeURIComponent(id)}`;
 const racePage = entry("race:gnomy");
-const gnomy = "races/gnomy.json";
+const gnomy = "races/gnomy.ts";
 
 test("home renders the handbook links from the manifest", async ({ page }) => {
   const requests = handbookRequests(page);
@@ -95,7 +95,7 @@ test("Kula Ognia loads one school file", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Księga Ognia", exact: true }).first(),
   ).toBeVisible();
-  await requests("schools/ksiega_ognia.json");
+  await requests("schools/ksiega_ognia.ts");
 });
 
 test("race finder loads a domain only for the desktop pane", async ({
@@ -120,7 +120,7 @@ test("race finder loads a domain only for the desktop pane", async ({
     await expect(
       page.getByText(/Aqir to zdecydowanie jedna z najstarszych ras/),
     ).toBeVisible();
-    await requests("races/aqir.json");
+    await requests("races/aqir.ts");
   }
 });
 
@@ -178,7 +178,7 @@ test("a delayed desktop selection clears the old detail and cannot replace a new
       page.getByRole("heading", { name: "Arakkoa", exact: true }),
     ).toBeVisible();
     releaseFile();
-    await requests("races/aqir.json", gnomy, "races/arakkoa.json");
+    await requests("races/aqir.ts", gnomy, "races/arakkoa.ts");
     await expect(
       page.getByRole("heading", { name: "Arakkoa", exact: true }),
     ).toBeVisible();
@@ -201,7 +201,7 @@ test("a path-level URL preserves its anchor after loading", async ({
   ).toBeVisible();
   await expect(page.locator("#poziom-4")).toBeInViewport();
   if (!isMobile) await expect(page).toHaveURL(/#poziom-4$/);
-  await requests("classes/wojownik/paths/rycerz.json");
+  await requests("classes/wojownik/paths/rycerz.ts");
 });
 
 test("rules load inline tables from their own file", async ({ page }) => {
@@ -216,7 +216,7 @@ test("rules load inline tables from their own file", async ({ page }) => {
       exact: true,
     }),
   ).toBeVisible();
-  await requests("rules.json", "tables.json");
+  await requests("rules.ts", "tables.ts");
 });
 
 test("a table's item links do not load the item file", async ({ page }) => {
@@ -228,7 +228,7 @@ test("a table's item links do not load the item file", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Miecz Jednoręczny", exact: true }),
   ).toHaveAttribute("href", /\/wpis\/item%3A/);
-  await requests("tables.json");
+  await requests("tables.ts");
 });
 
 test("schools load recipe cards from crafting", async ({ page }) => {
@@ -249,8 +249,8 @@ test("schools load recipe cards from crafting", async ({ page }) => {
       }),
   ).toBeVisible();
   await requests(
-    "schools/ksiega_tajemnic_alchemicznych_krag_i.json",
-    "crafting.json",
+    "schools/ksiega_tajemnic_alchemicznych_krag_i.ts",
+    "crafting.ts",
   );
 });
 

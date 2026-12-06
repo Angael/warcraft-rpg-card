@@ -9,7 +9,7 @@ under `packages/handbook/content/`. Read `FORMAT.md`, `src/content.ts`, and `src
 - If `.pages/` is missing run: `node packages/handbook/scripts/pages.ts`.
 
 ## Golden rules
-1. **Lossless.** Every sentence on your pages must end up in some entry's `text` (or a structured field, or an unpublished source excerpt in `meta.json`).
+1. **Lossless.** Every sentence on your pages must end up in some entry's `text` (or a structured field, or an unpublished source excerpt in `meta.ts`).
    Do not summarize, shorten, translate, or fix typos. Keep Polish characters and the exact numbers.
 2. **One entry per heading-level thing** (rule section, race, origin, path, path level, option, ability, talent, creature, table, item, recipe...).
 3. `text` = the entry's own body text. Do not repeat the heading line. Do not include text of child entries in the parent.
@@ -18,7 +18,7 @@ under `packages/handbook/content/`. Read `FORMAT.md`, `src/content.ts`, and `src
    Follow `FORMAT.md` for markup and field placement.
 5. Skip only: page footers `Strona | N`, empty pages, and the legal notice header/footer.
 6. Pages: `page` = page where the heading is; `pageEnd` only when the entry continues to later pages.
-7. If something can't be placed, record the excerpt in the relevant range’s `leftovers` in `meta.json` with the page and a short reason. Better leftovers than lost text.
+7. If something can't be placed, record the excerpt in the relevant range’s `leftovers` in `meta.ts` with the page and a short reason. Better leftovers than lost text.
 8. Valid JSON only (escape `"` inside strings as `\"`; Polish quotes „ ” can stay as-is).
 
 ## IDs (deterministic — follow exactly)

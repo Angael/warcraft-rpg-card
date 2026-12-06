@@ -6,7 +6,7 @@ import { createContentFileStore, loadContentFile } from "./contentFiles";
 import { manifestIndex } from "./manifest";
 
 const raceId = "race:gnomy";
-const raceFile = "races/gnomy.json";
+const raceFile = "races/gnomy.ts";
 const files = readContentFiles();
 const raceData = files.find(({ path }) => path === raceFile)!.data;
 
@@ -104,10 +104,10 @@ it("loads a real Vite glob entry and resolves a retired ID through the canonical
   const canonical = "race:trolle_zandalari";
   const load = vi.fn(
     async () =>
-      files.find(({ path }) => path === "races/trolle_zandalari.json")!.data,
+      files.find(({ path }) => path === "races/trolle_zandalari.ts")!.data,
   );
   const store = createContentFileStore(manifestIndex, (path) =>
-    path === "races/trolle_zandalari.json" ? load : undefined,
+    path === "races/trolle_zandalari.ts" ? load : undefined,
   );
   await store.ensureEntries([retired]);
   expect(load).toHaveBeenCalledTimes(1);

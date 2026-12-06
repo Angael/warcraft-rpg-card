@@ -2,6 +2,7 @@
  * Refreshes the parsed mechanics in each domain file and generates the
  * sheet and wiki indexes. Run after editing handbook entries. Pass --dry to skip writes.
  */
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { entriesInFile } from "../src/content.ts";
@@ -11,6 +12,7 @@ import {
   contentDir,
   readContentFiles,
   readSearchAliases,
+  serializeContentFile,
 } from "./load-content.ts";
 
 const dry = process.argv.includes("--dry");
@@ -23,6 +25,7 @@ function writeChanged(file: string, value: string) {
     writeFileSync(file, value);
   }
 }
+const changedModules: string[] = [];
 
 for (const { path, data } of files) {
   let changed = false;
@@ -44,9 +47,20 @@ for (const { path, data } of files) {
       changed = true;
     }
   });
-  if (changed)
-    writeChanged(join(contentDir, path), `${JSON.stringify(data, null, 2)}\n`);
+  if (changed && !dry) {
+    const file = join(contentDir, path);
+    writeFileSync(file, serializeContentFile(path, data));
+    changedModules.push(file);
+  }
 }
+if (changedModules.length)
+  execFileSync(
+    "pnpm",
+    ["exec", "biome", "format", "--write", ...changedModules],
+    {
+      stdio: "inherit",
+    },
+  );
 
 for (const [file, value] of Object.entries(
   generatedIndexes(files, readSearchAliases()),
