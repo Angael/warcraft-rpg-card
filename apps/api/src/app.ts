@@ -257,6 +257,19 @@ export function createApp(opts: AppOptions) {
     ),
   );
 
+  // Every stored save untouched (no migration), in one file for checking offline. Owner emails stay out of it.
+  app.get("/api/admin/export", (c) =>
+    c.json({
+      exportedAt: new Date().toISOString(),
+      characters: db.listAllCharacters().map((row) => ({
+        owner: { id: String(row.user_id), name: row.user_name },
+        slug: row.slug,
+        savedAt: row.saved_at,
+        save: JSON.parse(row.data) as unknown,
+      })),
+    }),
+  );
+
   const ownerId = (c: Context) => {
     const id = Number(c.req.param("userId"));
     return Number.isInteger(id) && db.userById(id) ? id : null;

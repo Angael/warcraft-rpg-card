@@ -212,6 +212,43 @@ test("admins read and save other players' characters; others get 403", async () 
   ).toBe(404);
 });
 
+test("admins export every player's full saves; others are refused", async () => {
+  const t = make();
+  expect((await t.app.request("/api/admin/export")).status).toBe(401);
+  const boss = await login(t, "boss@x.com");
+  const player = await login(t, "p@x.com");
+  const save = (name: string) => ({
+    character: { name, schemaVersion: 3, notes: "kept" },
+    meta: { savedAt: "2026-01-01T00:00:00Z" },
+  });
+  // Same slug on two accounts: both must be in the export.
+  for (const [headers, name] of [
+    [boss, "Boss Thrall"],
+    [player, "Player Thrall"],
+  ] as const) {
+    await t.app.request("/api/characters/thrall", {
+      method: "PUT",
+      headers,
+      body: JSON.stringify(save(name)),
+    });
+  }
+  expect(
+    (await t.app.request("/api/admin/export", { headers: player })).status,
+  ).toBe(403);
+
+  const res = await t.app.request("/api/admin/export", { headers: boss });
+  const text = await res.text();
+  expect(text).not.toContain("@x.com");
+  const { characters } = JSON.parse(text) as {
+    characters: { slug: string; owner: { id: string }; save: unknown }[];
+  };
+  expect(characters.map((c) => c.slug)).toEqual(["thrall", "thrall"]);
+  expect(new Set(characters.map((c) => c.owner.id)).size).toBe(2);
+  expect(characters.map((c) => c.save)).toEqual(
+    expect.arrayContaining([save("Boss Thrall"), save("Player Thrall")]),
+  );
+});
+
 test("a stale tab cannot replace a save with an older format", async () => {
   const t = make();
   const headers = await login(t, "boss@x.com");

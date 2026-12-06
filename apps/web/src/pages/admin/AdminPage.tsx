@@ -2,15 +2,18 @@
  * Why: the admin page at `/admin`: every player's cloud characters grouped by owner. Opening one loads it as
  * the active character with its owner staged, so the sheet works as usual and autosave writes back into that
  * player's account (the shell shows OwnerBanner meanwhile).
+ * "Eksportuj wszystkie" downloads all stored saves as one JSON file, for checking them outside the app.
  * Use in: App route `/admin` (only admins, `isAdmin` from /api/auth/me; the API enforces it too).
  * Keep out: save routing (persistence/characterSync) and HTTP details (cloudCharacterRepository).
  */
 import { CharacterCard } from "@/components/characters/CharacterCard";
+import { downloadJson } from "@/components/characters/characterFile";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type AdminCharacterMeta,
   fetchAllCharactersAsAdmin,
+  fetchCharactersExportAsAdmin,
   loadCharacter,
   nameToSlug,
 } from "@/store/cloudCharacterRepository";
@@ -19,8 +22,8 @@ import {
   setCloudLoadInProgress,
 } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Badge, EmberwakeLoader, EmptyState, Text } from "@/ui";
-import { ShieldCheck, Users } from "lucide-react";
+import { Badge, Button, EmberwakeLoader, EmptyState, Text } from "@/ui";
+import { Download, ShieldCheck, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
 import classes from "./AdminPage.module.css";
@@ -39,6 +42,7 @@ export function AdminPage() {
   const openName = useCharacterStore((s) => s.character.name);
   const [chars, setChars] = useState<AdminCharacterMeta[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
 
   useEffect(() => {
@@ -94,6 +98,20 @@ export function AdminPage() {
     }
   };
 
+  const exportAll = async () => {
+    setError(null);
+    setIsExporting(true);
+    try {
+      const json = await fetchCharactersExportAsAdmin();
+      const date = new Date().toISOString().slice(0, 10);
+      downloadJson(json, `warcraft-rpg-characters-${date}.json`);
+    } catch {
+      setError("Nie udało się wyeksportować postaci. Sprawdź połączenie.");
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   return (
     <main className={classes.page}>
       <header className={classes.head}>
@@ -104,6 +122,16 @@ export function AdminPage() {
           Postacie wszystkich graczy. Otwarta postać zapisuje się na koncie
           swojego właściciela.
         </Text>
+        <Button
+          className={classes.export}
+          variant="light"
+          leftSection={<Download size={16} />}
+          loading={isExporting}
+          disabled={!chars?.length}
+          onClick={() => void exportAll()}
+        >
+          Eksportuj wszystkie (JSON)
+        </Button>
       </header>
 
       {error ? (

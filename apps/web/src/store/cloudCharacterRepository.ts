@@ -70,6 +70,13 @@ export const fetchAllCharactersAsAdmin = async (): Promise<
   return Promise.all(metas.map(normalizeStoredCharacterIdentity));
 };
 
+/** Admin only: every player's full saves exactly as stored, as readable JSON text. Throws on failure. */
+export const fetchCharactersExportAsAdmin = async (): Promise<string> => {
+  const res = await fetch("/api/admin/export", { credentials: "include" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return JSON.stringify(await res.json(), null, 2);
+};
+
 /** List the signed-in user's characters (metadata), newest first, and cache them for `userId`. */
 export const fetchCharactersForUser = async (
   userId: string,
