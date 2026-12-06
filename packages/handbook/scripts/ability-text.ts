@@ -5,6 +5,7 @@
  * Use in: packages/handbook/scripts only. Keep out: file IO, hand data (the index is generated).
  */
 import type {
+  AbilityParentEntry,
   AbilitySchoolTextEntry,
   AbilityTextEntry,
   AbilityTextIndex,
@@ -28,7 +29,9 @@ const ABILITY_KEYS = [
 export const buildAbilityTextIndex = (
   entries: Iterable<HandbookEntry>,
 ): AbilityTextIndex => {
-  const sorted = [...entries].sort((a, b) => a.id.localeCompare(b.id));
+  // Handbook order (files by name, entries in page order): the buy book lists a circle's
+  // abilities in this order.
+  const sorted = [...entries];
   const abilities: Record<string, AbilityTextEntry> = {};
   const schools: Record<string, AbilitySchoolTextEntry> = {};
   for (const entry of sorted) {
@@ -56,7 +59,21 @@ export const buildAbilityTextIndex = (
       if (source[key] !== undefined) target[key] = source[key];
     abilities[entry.id] = out;
   }
-  return { $comment: COMMENT, abilities, schools };
+  const byId = new Map(sorted.map((entry) => [entry.id, entry]));
+  const parents: Record<string, AbilityParentEntry> = {};
+  const parentIds = new Set(
+    Object.values(abilities).flatMap((entry) => entry.parentId ?? []),
+  );
+  for (const id of parentIds) {
+    const parent = byId.get(id);
+    if (!parent || parent.kind === "abilitySchool") continue;
+    const path =
+      parent.kind === "pathLevel" && parent.parentId
+        ? byId.get(parent.parentId)
+        : undefined;
+    parents[id] = { kind: parent.kind, name: (path ?? parent).name };
+  }
+  return { $comment: COMMENT, abilities, schools, parents };
 };
 
 export const serializeAbilityTextIndex = (index: AbilityTextIndex): string =>

@@ -28,8 +28,17 @@ export interface AbilitySchoolTextEntry {
   circleNotes?: Partial<Record<"1" | "2" | "3", string>>;
 }
 
+/** The entry an ability sits under (its card's source line). */
+export interface AbilityParentEntry {
+  kind: string;
+  /** Its name; a path level's is its class path's ("Rycerz"). */
+  name: string;
+}
+
 export interface AbilityTextIndex {
   $comment: string;
   abilities: Record<string, AbilityTextEntry>;
   schools: Record<string, AbilitySchoolTextEntry>;
+  /** Every `parentId` the abilities use, other than books. */
+  parents: Record<string, AbilityParentEntry>;
 }
