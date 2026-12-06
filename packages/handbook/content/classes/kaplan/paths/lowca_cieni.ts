@@ -103,7 +103,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Strzały Uroków",
           page: 107,
-          text: "możesz wytworzyć wzmocnione magicznie strzały. Wybierasz jedną znaną Ci zdolność 1-wszego Kręgu o czasie rzucania 0,5 tury, która jest typu pocisk lub natychmiastowe, a za koszt 1 Punkt Przygotowania może ona zostać zaklęta w wybrany kawałek amunicji. Kiedy wystrzeliwujesz strzał podstawowy [po sukcesie rzutu na trafienie, ale przed reakcjami celu], możesz zdecydować by użyć Strzały Uroków. Kiedy strzał trafi w cel [musi wystąpić rzut na obrażenia, nie ma znaczenia jednak czy życie celu spadnie], zostanie celem tej zdolności [jej sukces jest pewny, bez kosztu Energii]. Możesz posiadać 4+1/5 poziomu wzmocnionych strzał na raz.",
+          text: "możesz wytworzyć wzmocnione magicznie strzały. Wybierasz jedną znaną Ci zdolność 1-wszego Kręgu o czasie rzucania 0,5 tury, która jest typu pocisk lub natychmiastowe, a za koszt 1 Punkt Przygotowania może ona zostać zaklęta w wybrany kawałek amunicji.\n\nKiedy wystrzeliwujesz strzał podstawowy [po sukcesie rzutu na trafienie, ale przed reakcjami celu], możesz zdecydować by użyć Strzały Uroków. Kiedy strzał trafi w cel [musi wystąpić rzut na obrażenia, nie ma znaczenia jednak czy życie celu spadnie], zostanie celem tej zdolności [jej sukces jest pewny, bez kosztu Energii]. Możesz posiadać 4+1/5 poziomu wzmocnionych strzał na raz.",
           classPathId: "classPath:kaplan:lowca_cieni",
           level: 4,
         },

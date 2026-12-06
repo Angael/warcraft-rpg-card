@@ -381,7 +381,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Mroczny Portal",
       page: 357,
-      text: "Potężne zaklęcie translokacji. Rzucający rozrywa strukturę rzeczywistości i otwiera [[portal|keyword:portal]] do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Osoba przechodząca przez portal musi wykonać rzut na [[Koncentrację|skill:koncentracja]] lub [[Wytrzymałość|skill:wytrzymalosc]] (wybór rzucającego). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście. Otwarty portal wstrzymuje bazową regenerację Energii. Portalu można użyć raz na dzień.",
+      text: "Potężne zaklęcie translokacji. Rzucający rozrywa strukturę rzeczywistości i otwiera [[portal|keyword:portal]] do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony).\n\nOsoba przechodząca przez portal musi wykonać rzut na [[Koncentrację|skill:koncentracja]] lub [[Wytrzymałość|skill:wytrzymalosc]] (wybór rzucającego). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście.\n\nOtwarty portal wstrzymuje bazową regenerację Energii. Portalu można użyć raz na dzień.",
       activation: "aktywna",
       fields: {
         Typ: "[[portal|keyword:portal]]",

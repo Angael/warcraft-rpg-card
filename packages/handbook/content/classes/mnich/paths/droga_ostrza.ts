@@ -141,7 +141,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Lustrzane Odbicia",
           page: 118,
-          text: "Przemieszczasz się o 2j. (nie generuje ataków okazji) tworząc w nowej lokacji 3 Lustrzane Odbicia swojej postaci, w promieniu 2j. od siebie. Powidoki są dla wrogów niemożliwe do odróżnienia i poruszają się w tym samym czasie co mnich, sojusznicy są jednak w stanie rozpoznać właściwą wersję. Odbicia zawsze pozostają w zasięgu 2j. od ciebie, odwzorowując akcje i obierając te same cele ataków. Wróg jest w stanie wykryć, która wersja jest [[prawdziwa|keyword:prawdziwe]], o ile ma „Wyczucie Aury (3)” i zda test z modyfikatorem -10 (automatyczny). Odbicia utrzymują się przez okres 3 tur (począwszy od tury kolejnej). Można użyć raz na 5 tur.",
+          text: "Przemieszczasz się o 2j. (nie generuje ataków okazji) tworząc w nowej lokacji 3 Lustrzane Odbicia swojej postaci, w promieniu 2j. od siebie. Powidoki są dla wrogów niemożliwe do odróżnienia i poruszają się w tym samym czasie co mnich, sojusznicy są jednak w stanie rozpoznać właściwą wersję. Odbicia zawsze pozostają w zasięgu 2j. od ciebie, odwzorowując akcje i obierając te same cele ataków.\n\nWróg jest w stanie wykryć, która wersja jest [[prawdziwa|keyword:prawdziwe]], o ile ma „Wyczucie Aury (3)” i zda test z modyfikatorem -10 (automatyczny). Odbicia utrzymują się przez okres 3 tur (począwszy od tury kolejnej). Można użyć raz na 5 tur.",
           classPathId: "classPath:mnich:droga_ostrza",
           level: 15,
           fields: {

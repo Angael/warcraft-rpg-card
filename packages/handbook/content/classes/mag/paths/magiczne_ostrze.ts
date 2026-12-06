@@ -263,7 +263,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Wachlarz Mieczy",
           page: 166,
-          text: "za 0,5 tury [akcja typu „Inne”] masz możliwość [[przywołania|keyword:przywolanie]] 6 mieczy z czystej magii, które tworzą wachlarz za twoimi plecami. Koszt tej akcji to 6 Energii. Miecze dają Ci 24% szansy na „blok”. Raz na turę, jako akcję darmową, możesz chwycić jedno z ostrzy w swoją wolną rękę i wykonać nią atak podstawowy. Obrażenia tego ataku to 1d8+ 1/20 INT + 1/20 AGY. Niezależnie czy atak zadał obrażenia czy nie, miecz znika po jego wyprowadzeniu, a szansa na „blok” tej zdolności zmniejsza się o 4%. Skuteczny „blok” również powoduje utratę 1 miecza i spadek szansy na blok o 4%. Wszystkie miecze znikają po upływie 10 tur. Można użyć raz na dzień.",
+          text: "za 0,5 tury [akcja typu „Inne”] masz możliwość [[przywołania|keyword:przywolanie]] 6 mieczy z czystej magii, które tworzą wachlarz za twoimi plecami. Koszt tej akcji to 6 Energii. Miecze dają Ci 24% szansy na „blok”.\n\nRaz na turę, jako akcję darmową, możesz chwycić jedno z ostrzy w swoją wolną rękę i wykonać nią atak podstawowy. Obrażenia tego ataku to 1d8+ 1/20 INT + 1/20 AGY. Niezależnie czy atak zadał obrażenia czy nie, miecz znika po jego wyprowadzeniu, a szansa na „blok” tej zdolności zmniejsza się o 4%. Skuteczny „blok” również powoduje utratę 1 miecza i spadek szansy na blok o 4%. Wszystkie miecze znikają po upływie 10 tur. Można użyć raz na dzień.",
           fields: {
             Typ: "Inne",
             "Czas rzucania": "0,5 tury",
@@ -293,7 +293,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Mur Ostrzy",
           page: 166,
-          text: "wytwarzasz mur wirujących ostrzy na wybranej pozycji. Mur obejmuje 3x1 j., a jego środek musi znajdować się w czasie rzucania w zasięgu 6+1/20 INT. Powstający mur odrzuca cele na swoim obszarze o 1d4 j. do tyłu względem Maga i zadaje im 2d8+1/10 INT obrażeń natychmiastowych. W każdą istotę, która przechodzi przez pola zajęte przez mur, wyprowadzone zostaje uderzenie o pewnym sukcesie, a którego obrażenia to 2d6+1/15 INT. Istoty, które otrzymały te obrażenia, zostają spowolnione (3,1). Jest to zdolność o czasie rzucania 1 tury i szansie pewnej, koszcie Energii równym 6. Można użyć raz na 4 tury. Mur utrzymuje się przez 3 tury.",
+          text: "wytwarzasz mur wirujących ostrzy na wybranej pozycji. Mur obejmuje 3x1 j., a jego środek musi znajdować się w czasie rzucania w zasięgu 6+1/20 INT. Powstający mur odrzuca cele na swoim obszarze o 1d4 j. do tyłu względem Maga i zadaje im 2d8+1/10 INT obrażeń natychmiastowych. W każdą istotę, która przechodzi przez pola zajęte przez mur, wyprowadzone zostaje uderzenie o pewnym sukcesie, a którego obrażenia to 2d6+1/15 INT. Istoty, które otrzymały te obrażenia, zostają spowolnione (3,1).\n\nJest to zdolność o czasie rzucania 1 tury i szansie pewnej, koszcie Energii równym 6. Można użyć raz na 4 tury. Mur utrzymuje się przez 3 tury.",
           fields: {
             "Czas rzucania": "1 tura",
             Koszt: "6 Energii",

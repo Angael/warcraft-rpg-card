@@ -244,7 +244,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Mulista Esencja",
           page: 130,
-          text: "twój Żywiołak Moczarów ma możliwość raz na godzinę (jako akcję pewną o czasie rzucania 0,5 tury) wywołać na obszarze (5) w zasięgu do 10 j. wybuch energii moczarów. Wrogie istoty otrzymują 1d6+2 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [Natura], a sojusznicy zostają uzdrowieni za taką samą wartość. Na obszarze zdolności wytwarza się wilgotny, mulisty teren, który sprawia, że każda istota, która na niego wchodzi lub zaczyna na nim turę otrzymuje [[spowolnienie|keyword:spowolnienie_x_y]] (2,1), ale regeneruje też dodatkowo +1 Energii na początku każdej tury [efekt spowolnienia nie obejmuje Żywiołaka ani samego Druida]. Teren utrzymuje się 10 minut.",
+          text: "twój Żywiołak Moczarów ma możliwość raz na godzinę (jako akcję pewną o czasie rzucania 0,5 tury) wywołać na obszarze (5) w zasięgu do 10 j. wybuch energii moczarów. Wrogie istoty otrzymują 1d6+2 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [Natura], a sojusznicy zostają uzdrowieni za taką samą wartość.\n\nNa obszarze zdolności wytwarza się wilgotny, mulisty teren, który sprawia, że każda istota, która na niego wchodzi lub zaczyna na nim turę otrzymuje [[spowolnienie|keyword:spowolnienie_x_y]] (2,1), ale regeneruje też dodatkowo +1 Energii na początku każdej tury [efekt spowolnienia nie obejmuje Żywiołaka ani samego Druida]. Teren utrzymuje się 10 minut.",
           classPathId: "classPath:druid:mieszkaniec_moczarow",
           level: 17,
         },
