@@ -1,19 +1,13 @@
 /**
- * Validates extracted handbook chunks (packages/handbook/data/*.json).
- * Checks: JSON shape per kind, id format/uniqueness, references (including public illustrations),
- * page ranges, per-page text coverage against the source handbook (lossless extraction),
- * per-entry source alignment (entry text must come from its own pages) and the engine grants in
- * ../grants.json. Rules: ./entry-checks.ts, ./grant-checks.ts.
+ * Validates domain handbook entries, their inline grants and the generated
+ * indexes. Source coverage and alignment use the PDF page ranges in meta.json.
  * Usage: node packages/handbook/scripts/validate.ts [chunkId ...]
- *   exit 1 on errors. Coverage below threshold is reported as an error per page.
- *   HANDBOOK_SOURCE / HANDBOOK_DATA / HANDBOOK_GRANTS override the source text, data dir and
- *   grants file (fixtures only; with HANDBOOK_DATA alone the grants check is skipped).
- * Limits: word/number coverage is a set comparison — it proves words exist somewhere on the page,
- * not their order, cell association or that the rule reads correctly. Warnings are a review queue.
- * `leftovers` are not published in the wiki, so they never count toward coverage.
+ * HANDBOOK_SOURCE and HANDBOOK_CONTENT override the source text and content
+ * directory for fixtures. Coverage compares word and number sets per page.
  */
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { flattenContent } from "../src/content.ts";
 import { linkTargets } from "../src/links.ts";
 import { deriveMechanics } from "../src/mechanics.ts";
 import {
@@ -22,16 +16,8 @@ import {
   RESOURCE_IDS,
   type ResourceId,
 } from "../src/types.ts";
-import type {
-  HandbookChunk,
-  HandbookEntry,
-  HandbookImage,
-} from "../src/types.ts";
-import {
-  buildAbilityTextIndex,
-  serializeAbilityTextIndex,
-} from "./ability-text.ts";
-import { buildEngineAbilityIndex, serializeIndex } from "./engine-abilities.ts";
+import type { HandbookEntry, HandbookImage } from "../src/types.ts";
+import { contentIssues } from "./content-checks.ts";
 import {
   ALIGN_MIN,
   alignment,
@@ -43,7 +29,9 @@ import {
   splitSentenceNames,
   words,
 } from "./entry-checks.ts";
+import { buildGrantsIndex, generatedIndexes } from "./generated-indexes.ts";
 import { grantIssues } from "./grant-checks.ts";
+import { readContentFiles } from "./load-content.ts";
 
 const COVERAGE_MIN = 0.9;
 /** Legal notice pages, intentionally not extracted. */
@@ -95,11 +83,6 @@ const only = new Set(process.argv.slice(2));
 const sourcePath =
   process.env.HANDBOOK_SOURCE ??
   path.join(root, "apps/web/public/warcraft-rpg-10.1.0.txt");
-const dataDir = process.env.HANDBOOK_DATA ?? path.join(pkg, "data");
-// Fixture data dirs have no grants file of their own unless HANDBOOK_GRANTS names one.
-const grantsPath =
-  process.env.HANDBOOK_GRANTS ??
-  (process.env.HANDBOOK_DATA ? undefined : path.join(pkg, "grants.json"));
 if (!existsSync(sourcePath)) {
   console.error(`error source handbook text not found: ${sourcePath}`);
   process.exit(1);
@@ -134,38 +117,50 @@ const KINDS = new Set([
 
 const errors: string[] = [];
 const warnings: string[] = [];
-const allIds = new Map<string, string>();
-const allEntries: { chunk: string; e: HandbookEntry }[] = [];
-const chunks: HandbookChunk[] = [];
-
-const files = readdirSync(dataDir)
-  .filter((f) => f.endsWith(".json"))
-  .sort();
-for (const file of files) {
-  let chunk: HandbookChunk;
-  try {
-    chunk = JSON.parse(readFileSync(path.join(dataDir, file), "utf8"));
-  } catch (err) {
-    const mine = !only.size || only.has(file.replace(/\.json$/, ""));
-    (mine ? errors : warnings).push(
-      `${file}: invalid JSON (${(err as Error).message})`,
-    );
+const files = readContentFiles(process.env.HANDBOOK_CONTENT);
+const layoutIssues = contentIssues(files);
+if (layoutIssues.length) {
+  for (const issue of layoutIssues) console.error(`error ${issue}`);
+  process.exit(1);
+}
+const content = flattenContent(files);
+const chunks = Object.entries(content.meta?.chunks ?? {}).map(
+  ([chunkId, range]) => ({ chunkId, ...range }),
+);
+const byId = new Map(content.entries.map((entry) => [entry.id, entry]));
+const sourceChunk = new Map<string, string>();
+for (const chunk of chunks) {
+  if (
+    !Number.isInteger(chunk.pageStart) ||
+    !Number.isInteger(chunk.pageEnd) ||
+    chunk.pageStart < 1 ||
+    chunk.pageEnd < chunk.pageStart ||
+    chunk.pageEnd > pages.length
+  ) {
+    errors.push(`meta.json: invalid page range for ${chunk.chunkId}`);
     continue;
   }
-  chunks.push(chunk);
-  for (const e of chunk.entries ?? []) {
-    allEntries.push({ chunk: chunk.chunkId, e });
-    const prev = allIds.get(e.id);
-    if (prev)
-      (only.size && !only.has(chunk.chunkId) && !only.has(prev)
-        ? warnings
-        : errors
-      ).push(`${chunk.chunkId}: duplicate id ${e.id} (also in ${prev})`);
-    allIds.set(e.id, chunk.chunkId);
+  for (const id of chunk.entryOrder ?? []) {
+    if (!byId.has(id))
+      errors.push(`meta.json: unknown entry in source order: ${id}`);
+    if (sourceChunk.has(id))
+      errors.push(`meta.json: duplicate entry in source order: ${id}`);
+    sourceChunk.set(id, chunk.chunkId);
   }
 }
-
-const byId = new Map(allEntries.map(({ e }) => [e.id, e]));
+if (errors.length) {
+  for (const error of errors) console.error(`error ${error}`);
+  process.exit(1);
+}
+const allEntries = content.entries.map((e) => {
+  const chunk =
+    sourceChunk.get(e.id) ??
+    chunks.find(
+      ({ pageStart, pageEnd }) => e.page >= pageStart && e.page <= pageEnd,
+    )?.chunkId;
+  if (!chunk) errors.push(`${e.id}: page ${e.page} outside all source ranges`);
+  return { chunk: chunk ?? "<no source range>", e };
+});
 const chunkRange = new Map(
   chunks.map((c) => [c.chunkId, [c.pageStart, c.pageEnd]]),
 );
@@ -190,7 +185,7 @@ for (const { chunk, e } of allEntries) {
     errors.push(`${at}: bad pageEnd`);
   // Manual `[[label|id]]` links anywhere in the entry must point at existing ids.
   for (const id of linkTargets(JSON.stringify(e)))
-    if (!allIds.has(id)) errors.push(`${at}: link target ${id} not found`);
+    if (!byId.has(id)) errors.push(`${at}: link target ${id} not found`);
   for (const msg of entryIssues(e, byId)) errors.push(`${at}: ${msg}`);
   const seen = new Set<string>();
   const checkImage = (image: HandbookImage | undefined) => {
@@ -374,36 +369,19 @@ function mechanicsShapeErrors(m: unknown): string[] {
 for (const msg of siblingDuplicates(allEntries.map(({ e }) => e)))
   errors.push(msg);
 
-// Engine grants (grants.json) are checked against the whole handbook, so only on a full run.
-if (!only.size && grantsPath)
-  for (const msg of grantIssues(
-    JSON.parse(readFileSync(grantsPath, "utf8")),
-    byId,
-  ))
-    errors.push(`grants.json: ${msg}`);
+// Grant checks need the whole handbook because effects can reference other domains.
+if (!only.size)
+  for (const msg of grantIssues(buildGrantsIndex(content), byId))
+    errors.push(`inline grants: ${msg}`);
 
-// The engine's eager mechanics index (abilities.json) must match the entries and grants.
-if (!only.size && grantsPath && !process.env.HANDBOOK_DATA) {
-  const indexPath = path.join(pkg, "abilities.json");
-  const expected = serializeIndex(
-    buildEngineAbilityIndex(
-      allEntries.map(({ e }) => e),
-      JSON.parse(readFileSync(grantsPath, "utf8")),
-    ),
-  );
-  if (!existsSync(indexPath) || readFileSync(indexPath, "utf8") !== expected)
-    errors.push(
-      "abilities.json: stale; run node packages/handbook/scripts/fill-mechanics.ts",
-    );
-  // The sheet's eager ability and skill text index (ability-text.json) must match the entries.
-  const textPath = path.join(pkg, "ability-text.json");
-  const expectedText = serializeAbilityTextIndex(
-    buildAbilityTextIndex(allEntries.map(({ e }) => e)),
-  );
-  if (!existsSync(textPath) || readFileSync(textPath, "utf8") !== expectedText)
-    errors.push(
-      "ability-text.json: stale; run node packages/handbook/scripts/fill-mechanics.ts",
-    );
+if (!only.size && !process.env.HANDBOOK_CONTENT) {
+  for (const [file, expected] of Object.entries(generatedIndexes(content))) {
+    const indexPath = path.join(pkg, file);
+    if (!existsSync(indexPath) || readFileSync(indexPath, "utf8") !== expected)
+      errors.push(
+        `${file}: stale; run node packages/handbook/scripts/fill-mechanics.ts`,
+      );
+  }
 }
 
 // Granularity: catch "page dump" extractions that pass coverage but don't split entries.

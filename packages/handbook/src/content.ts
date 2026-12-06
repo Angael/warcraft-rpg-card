@@ -2,7 +2,8 @@
  * Types for the domain-grouped handbook files and a pure adapter for consumers of
  * the flat entry and overlay maps. File loading belongs to the caller.
  */
-import type { Grant } from "./grants.ts";
+import type { Grant, HandbookGrants } from "./grants.ts";
+import { effectiveMechanics } from "./mechanics.ts";
 import type {
   AbilityEntry,
   AbilityMechanics,
@@ -10,7 +11,6 @@ import type {
   ClassEntry,
   ClassPathEntry,
   CreatureEntry,
-  HandbookChunk,
   HandbookEntry,
   IngredientEntry,
   ItemEntry,
@@ -28,8 +28,6 @@ import type {
 
 export type ContentEntry<E extends HandbookEntry = HandbookEntry> = E & {
   grants?: Grant[];
-  /** Effective mechanics, including any chapter entry's curated adjustments. */
-  mechanics?: AbilityMechanics;
 };
 
 type NestedEntry<E extends HandbookEntry> = Omit<ContentEntry<E>, "parentId">;
@@ -103,14 +101,21 @@ export interface CraftingFile {
   ingredients: ContentEntry<IngredientEntry>[];
 }
 
+export interface SourceRange {
+  pageStart: Page;
+  pageEnd: Page;
+  /** PDF text excluded from the entries and tracked for coverage review. */
+  leftovers?: { page: Page; text: string; reason: string }[];
+  /** Established reading order for the wiki and the generated text index. */
+  entryOrder?: string[];
+}
+
 export interface MetaFile {
-  /** Original chapter ranges and extraction notes for source coverage checks. */
-  chunks: Record<
-    string,
-    Pick<HandbookChunk, "pageStart" | "pageEnd" | "leftovers">
-  >;
-  /** Original chapter mechanics where they differed from the effective overlay. */
-  chapterMechanics: Record<string, AbilityMechanics | null>;
+  chunks: Record<string, SourceRange>;
+  /** Established serialization order for the generated grants index. */
+  grantOrder?: string[];
+  notGrants?: HandbookGrants["notGrants"];
+  unlockNotGrants?: HandbookGrants["unlockNotGrants"];
 }
 
 export type ContentData =
@@ -134,10 +139,14 @@ export interface ContentFile {
   data: ContentData;
 }
 
-function entriesInFile(file: ContentData): ContentEntry[] {
+export function entriesInFile(
+  file: ContentData,
+  visit?: (entry: ContentEntry) => void,
+): ContentEntry[] {
   const entries: ContentEntry[] = [];
 
   function add(entry: ContentEntry, parentId?: string) {
+    visit?.(entry);
     entries.push(parentId === undefined ? entry : { ...entry, parentId });
   }
 
@@ -203,6 +212,7 @@ export function flattenContent(files: readonly ContentFile[]): {
   entries: HandbookEntry[];
   grants: Record<string, Grant[]>;
   mechanics: Record<string, AbilityMechanics>;
+  meta: MetaFile | undefined;
 } {
   const grants: Record<string, Grant[]> = {};
   const mechanics: Record<string, AbilityMechanics> = {};
@@ -225,19 +235,50 @@ export function flattenContent(files: readonly ContentFile[]): {
   });
 
   const entries = groups.flatMap((group) =>
-    group.entries.map(
-      ({ grants: entryGrants, mechanics: entryMechanics, ...entry }) => {
-        if (entryGrants !== undefined) grants[entry.id] = entryGrants;
-        if (entryMechanics !== undefined) mechanics[entry.id] = entryMechanics;
-
-        const chapterMechanics = meta?.chapterMechanics[entry.id];
-        const originalMechanics =
-          chapterMechanics === undefined ? entryMechanics : chapterMechanics;
-        if (originalMechanics)
-          Object.assign(entry, { mechanics: originalMechanics });
-        return entry;
-      },
-    ),
+    group.entries.map(({ grants: entryGrants, ...entry }) => {
+      if (entryGrants !== undefined) grants[entry.id] = entryGrants;
+      if (
+        entry.kind === "ability" ||
+        entry.kind === "talent" ||
+        entry.kind === "pathOption"
+      ) {
+        const effective = effectiveMechanics(entry);
+        if (effective) mechanics[entry.id] = effective;
+      }
+      return entry;
+    }),
   );
-  return { entries, grants, mechanics };
+  return { entries, grants, mechanics, meta };
+}
+
+/**
+ * Preserve the published reading order within each source range. New entries
+ * fall into their page's position, keeping domain order for ties.
+ */
+export function sourceEntries(
+  entries: readonly HandbookEntry[],
+  meta: MetaFile | undefined,
+): HandbookEntry[] {
+  const ranges = Object.values(meta?.chunks ?? {}).sort(
+    (a, b) => a.pageStart - b.pageStart,
+  );
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+  const placed = new Set(ranges.flatMap((range) => range.entryOrder ?? []));
+  const pending = entries
+    .filter((entry) => !placed.has(entry.id))
+    .sort((a, b) => a.page - b.page);
+  let next = 0;
+  const ordered: HandbookEntry[] = [];
+  for (const range of ranges) {
+    for (const id of range.entryOrder ?? []) {
+      const entry = byId.get(id);
+      if (!entry) continue;
+      while (pending[next] && pending[next].page < entry.page)
+        ordered.push(pending[next++]);
+      ordered.push(entry);
+    }
+    while (pending[next] && pending[next].page <= range.pageEnd)
+      ordered.push(pending[next++]);
+  }
+  return ordered.concat(pending.slice(next));
 }

@@ -4,13 +4,14 @@
  * left and right columns on many pages. For each entry we compare its word 3-grams against
  * NNN.columns.txt (true order, see columns.ts) and against NNN.txt. Entries better explained by
  * the interleaved order, or poorly matched by the column order, are flagged.
- * Writes packages/handbook/.pages/order-audit.json (gitignored); used by scripts/fix-order.ts.
+ * Writes packages/handbook/.pages/order-audit.json (gitignored) for manual review.
  * Usage: node packages/handbook/scripts/audit-order.ts
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import type { HandbookChunk, HandbookEntry } from "../src/types.ts";
+import type { HandbookEntry } from "../src/types.ts";
 import { detectGutter } from "./columns.ts";
+import { loadContent } from "./load-content.ts";
 
 const pkg = path.resolve(import.meta.dirname, "..");
 const pagesDir = path.join(pkg, ".pages");
@@ -89,33 +90,31 @@ export const isLowMatch = (r: AuditRow) => !isGarbled(r) && r.cols < 0.85;
 export const isFlagged = (r: AuditRow) => isGarbled(r) || isLowMatch(r);
 
 if (process.argv[1]?.endsWith("audit-order.ts")) {
-  const dataDir = path.join(pkg, "data");
   const report: Record<string, (AuditRow & { reason: string })[]> = {};
   const perKind: Record<string, number> = {};
   let checked = 0;
-  for (const f of readdirSync(dataDir)
-    .filter((x) => x.endsWith(".json"))
-    .sort()) {
-    const chunk = JSON.parse(
-      readFileSync(path.join(dataDir, f), "utf8"),
-    ) as HandbookChunk;
-    for (const e of chunk.entries) {
-      if (e.text.split(/\s+/).length < 8) continue;
-      const r = auditEntry(e);
-      if (!r) continue;
-      checked++;
-      if (!isFlagged(r)) continue;
-      const reason = isGarbled(r) ? "interleaved" : "lowMatch";
-      report[chunk.chunkId] ??= [];
-      report[chunk.chunkId].push({
-        ...r,
-        cols: round(r.cols),
-        txt: round(r.txt),
-        reason,
-      });
-      const k = `${e.kind} (${reason})`;
-      perKind[k] = (perKind[k] ?? 0) + 1;
-    }
+  const { entries, meta } = loadContent();
+  const ranges = Object.entries(meta?.chunks ?? {});
+  for (const e of entries) {
+    const chunk = ranges.find(
+      ([, range]) => e.page >= range.pageStart && e.page <= range.pageEnd,
+    );
+    if (!chunk) continue;
+    if (e.text.split(/\s+/).length < 8) continue;
+    const r = auditEntry(e);
+    if (!r) continue;
+    checked++;
+    if (!isFlagged(r)) continue;
+    const reason = isGarbled(r) ? "interleaved" : "lowMatch";
+    report[chunk[0]] ??= [];
+    report[chunk[0]].push({
+      ...r,
+      cols: round(r.cols),
+      txt: round(r.txt),
+      reason,
+    });
+    const k = `${e.kind} (${reason})`;
+    perKind[k] = (perKind[k] ?? 0) + 1;
   }
   writeFileSync(
     path.join(pagesDir, "order-audit.json"),

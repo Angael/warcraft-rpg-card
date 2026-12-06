@@ -4,7 +4,7 @@
  * pages, which garbled extracted entries. This reads NNN.layout.txt, detects the column gutter
  * and writes NNN.columns.txt = left column, then right column (per region between full-width
  * lines). Single-column pages and tables are copied as-is. Deterministic; output is gitignored.
- * Used by: scripts/audit-order.ts, scripts/fix-order.ts (and extraction agents as a source).
+ * Used by: scripts/pages.ts and scripts/audit-order.ts.
  * Usage: node packages/handbook/scripts/columns.ts [page...]
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";

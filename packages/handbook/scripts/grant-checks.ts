@@ -1,5 +1,5 @@
 /**
- * Why: checks ../grants.json against the handbook entries: shape and ids, that every curated
+ * Why: checks inline grants against the handbook entries: shape and ids, that every curated
  * skill grant is stated in its entry's text (source check; for `skillChance`, a clause with the
  * amount that names the skill), that every skill rank mention in an
  * entry that can grant something is either curated or explained in `notGrants` (completeness),
@@ -362,7 +362,7 @@ const choiceIssues = (
 
 const sortedList = (values: Iterable<string>) => [...values].sort().join(", ");
 
-/** Issues in grants.json (`data`) against the handbook entries. */
+/** Issues in the grant index built from handbook entries. */
 export const grantIssues = (
   data: unknown,
   byId: Map<string, HandbookEntry>,

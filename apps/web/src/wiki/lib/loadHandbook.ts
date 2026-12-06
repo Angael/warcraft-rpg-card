@@ -1,14 +1,18 @@
 /**
- * Why: lazy-load the ~3 MB handbook JSON (plus optional search-aliases.json) once (one Vite chunk per data file) and expose it to React.
+ * Why: lazy-load the ~3 MB handbook JSON (plus optional search-aliases.json) once (one Vite chunk per domain file) and expose it to React.
  * Use in: wiki pages and the quick-find dialog via `useHandbook()`; call `loadHandbook()` to prefetch.
  * Keep out: rendering and search ranking. Never import this from the sheet's eager code paths.
  */
-import type { HandbookChunk } from "@wrpg/handbook";
+import {
+  type ContentData,
+  flattenContent,
+  sourceEntries,
+} from "@wrpg/handbook";
 import { useSyncExternalStore } from "react";
 import { type HandbookIndex, buildIndex } from "./handbook";
 
-const chunkLoaders = import.meta.glob<HandbookChunk>(
-  "../../../../../packages/handbook/data/*.json",
+const contentLoaders = import.meta.glob<ContentData>(
+  "../../../../../packages/handbook/content/**/*.json",
   { import: "default" },
 );
 // Optional (may not exist yet): `{ [entryId]: string[] }` hidden search synonyms. A glob keeps a missing
@@ -34,21 +38,29 @@ export function loadHandbook(): Promise<HandbookIndex> {
   if (!loadPromise) {
     loadError = undefined;
     loadPromise = Promise.all([
-      Promise.all(Object.values(chunkLoaders).map((load) => load())),
+      Promise.all(
+        Object.entries(contentLoaders).map(async ([file, load]) => ({
+          path: file.split("/content/")[1],
+          data: await load(),
+        })),
+      ),
       Promise.all(Object.values(aliasLoaders).map((load) => load())),
-    ]).then(
-      ([chunks, aliasFiles]) => {
-        index = buildIndex(chunks, Object.assign({}, ...aliasFiles));
+    ])
+      .then(([files, aliasFiles]) => {
+        const { entries, meta } = flattenContent(files);
+        index = buildIndex(
+          sourceEntries(entries, meta),
+          Object.assign({}, ...aliasFiles),
+        );
         notify();
         return index;
-      },
-      (error: unknown) => {
+      })
+      .catch((error: unknown) => {
         loadPromise = undefined;
         loadError = error;
         notify();
         throw error;
-      },
-    );
+      });
   }
   return loadPromise;
 }

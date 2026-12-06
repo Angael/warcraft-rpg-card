@@ -383,13 +383,3 @@ export type HandbookEntry =
   | ItemEntry
   | RecipeEntry
   | IngredientEntry;
-
-/** One extraction chunk file: packages/handbook/data/<chunkId>.json */
-export interface HandbookChunk {
-  chunkId: string;
-  pageStart: Page;
-  pageEnd: Page;
-  entries: HandbookEntry[];
-  /** Anything the extractor could not place or was unsure about (page + verbatim text + reason). */
-  leftovers?: { page: Page; text: string; reason: string }[];
-}

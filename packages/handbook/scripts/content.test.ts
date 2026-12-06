@@ -1,120 +1,128 @@
 /**
- * Prove the grouped handbook preserves the source entries and overlays
- * before the wiki and engine switch to loading it.
+ * Checks the domain traversal and implied parents used by both the wiki and
+ * the handbook tools.
  */
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
-import { join, sep } from "node:path";
 import test from "node:test";
-import type { EngineAbilityIndex, HandbookGrants } from "../src/grants.ts";
-import { type ContentData, flattenContent } from "../src/index.ts";
-import type { HandbookChunk, HandbookEntry } from "../src/types.ts";
+import {
+  type ContentFile,
+  flattenContent,
+  sourceEntries,
+} from "../src/content.ts";
+import { contentIssues } from "./content-checks.ts";
+import { loadContent, readContentFiles } from "./load-content.ts";
 
-// The PDF ties these trees to the named paths (Death Knight pp. 401, 405;
-// Demon Hunter pp. 151, 410, 414). The chapter entries had no parentId.
-const correctedParents: Partial<Record<string, string>> = {
-  "talentTier:rycerz_smierci:5": "classPath:paladyn:rycerz_smierci",
-  "talentTier:rycerz_smierci:10": "classPath:paladyn:rycerz_smierci",
-  "talentTier:rycerz_smierci:15": "classPath:paladyn:rycerz_smierci",
-  "talentTier:rycerz_smierci:20": "classPath:paladyn:rycerz_smierci",
-  "talentTier:rycerz_smierci:25": "classPath:paladyn:rycerz_smierci",
-  "talentTier:lowca_demonow:5": "classPath:czarnoksieznik:lowca_demonow",
-  "talentTier:lowca_demonow:10": "classPath:czarnoksieznik:lowca_demonow",
-  "talentTier:lowca_demonow:15": "classPath:czarnoksieznik:lowca_demonow",
-  "talentTier:lowca_demonow:20": "classPath:czarnoksieznik:lowca_demonow",
-  "talentTier:lowca_demonow:25": "classPath:czarnoksieznik:lowca_demonow",
-};
+test("domain traversal uses the first page, path and nested array order", () => {
+  const { entries } = flattenContent([
+    {
+      path: "tables.json",
+      data: {
+        entries: [
+          {
+            kind: "table",
+            id: "table:sample",
+            name: "Table",
+            text: "",
+            page: 10,
+            columns: [],
+            rows: [],
+          },
+        ],
+      },
+    },
+    {
+      path: "races/sample.json",
+      data: {
+        race: {
+          kind: "race",
+          id: "race:sample",
+          name: "Race",
+          text: "",
+          page: 10,
+        },
+        abilities: [
+          {
+            kind: "ability",
+            id: "ability:sample:trait",
+            name: "Trait",
+            text: "",
+            page: 11,
+          },
+        ],
+        origins: [
+          {
+            origin: {
+              kind: "origin",
+              id: "origin:sample:town",
+              name: "Town",
+              text: "",
+              page: 10,
+            },
+            abilities: [
+              {
+                kind: "ability",
+                id: "ability:town:trait",
+                name: "Trait",
+                text: "",
+                page: 10,
+              },
+            ],
+          },
+        ],
+      },
+    },
+  ]);
+  assert.deepEqual(
+    entries.map(({ id, parentId }) => [id, parentId]),
+    [
+      ["race:sample", undefined],
+      ["ability:sample:trait", "race:sample"],
+      ["origin:sample:town", "race:sample"],
+      ["ability:town:trait", "origin:sample:town"],
+      ["table:sample", undefined],
+    ],
+  );
+});
 
-const root = join(import.meta.dirname, "..");
-const readJson = <T>(file: string): T =>
-  JSON.parse(readFileSync(join(root, file), "utf8"));
+test("domain trees preserve hierarchy and every entry has a place in source reading order", () => {
+  const content = readContentFiles();
+  const { entries, meta } = loadContent();
+  assert.deepEqual(contentIssues(content), []);
+  assert.deepEqual(flattenContent(content.toReversed()).entries, entries);
 
-function readDirectory<T>(dir: string) {
-  return readdirSync(join(root, dir), { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith(".json"))
-    .sort()
-    .map((file) => ({
-      path: file.split(sep).join("/"),
-      data: readJson<T>(join(dir, file)),
-    }));
-}
-
-// Nesting makes each subtree contiguous. Each array's sibling entries
-// still follow chapter order, even when children came from other pages.
-function fileOrder(
-  value: unknown,
-  originalOrder: ReadonlyMap<string, number>,
-  path: string,
-): { id: string; page: number }[] {
-  if (value === null || typeof value !== "object") return [];
-  if (
-    "id" in value &&
-    typeof value.id === "string" &&
-    "page" in value &&
-    typeof value.page === "number"
-  )
-    return [{ id: value.id, page: value.page }];
-  if (Array.isArray(value)) {
-    const groups = value.map((child) => fileOrder(child, originalOrder, path));
-    const siblings = groups.flatMap((group) => group.slice(0, 1));
-    const ranks = siblings.map(({ id }) => originalOrder.get(id)!);
-    assert.deepEqual(
-      ranks,
-      ranks.toSorted((a, b) => a - b),
-      path,
+  const tiers = entries.filter((entry) => entry.kind === "talentTier");
+  for (const [slug, parent] of [
+    ["rycerz_smierci", "classPath:paladyn:rycerz_smierci"],
+    ["lowca_demonow", "classPath:czarnoksieznik:lowca_demonow"],
+  ]) {
+    const advancedTiers = tiers.filter(
+      (tier) => tier.classId === `class:${slug}`,
     );
-    return groups.flat();
+    assert.equal(advancedTiers.length, 5);
+    for (const tier of advancedTiers) assert.equal(tier.parentId, parent);
   }
-  return Object.values(value).flatMap((child) =>
-    fileOrder(child, originalOrder, path),
-  );
-}
 
-test("domain content round-trips the chapter entries and overlays", () => {
-  const chapters = readDirectory<HandbookChunk>("data").map(({ data }) => data);
-  const original = chapters.flatMap((chapter) => chapter.entries);
-  const originalOrder = new Map(original.map(({ id }, index) => [id, index]));
-  const content = readDirectory<ContentData>("content");
-  const { entries, grants, mechanics } = flattenContent(content.toReversed());
-
-  assert.equal(new Set(entries.map(({ id }) => id)).size, entries.length);
-  const expected = original.map((entry) => {
-    const parentId = correctedParents[entry.id];
-    if (parentId === undefined) return entry;
-    assert.equal(entry.parentId, undefined, entry.id);
-    return { ...entry, parentId };
-  });
-  const inPageOrder = (list: HandbookEntry[]) =>
-    list.toSorted(
-      (a, b) =>
-        a.page - b.page || originalOrder.get(a.id)! - originalOrder.get(b.id)!,
-    );
-  assert.deepEqual(inPageOrder(entries), inPageOrder(expected));
-
-  const orderedFiles = content.map(({ data, path }) => {
-    const entries = fileOrder(data, originalOrder, path);
-    return { entries, firstPage: Math.min(...entries.map(({ page }) => page)) };
-  });
-  // readDirectory sorts paths first, so the stable page sort retains that tiebreaker.
-  const expectedOrder = orderedFiles
-    .sort((a, b) => a.firstPage - b.firstPage)
-    .flatMap(({ entries }) => entries.map(({ id }) => id));
   assert.deepEqual(
-    entries.map(({ id }) => id),
-    expectedOrder,
+    sourceEntries(entries, meta)
+      .map(({ id }) => id)
+      .sort(),
+    entries.map(({ id }) => id).sort(),
   );
+});
 
-  assert.deepEqual(grants, readJson<HandbookGrants>("grants.json").grants);
-  assert.deepEqual(
-    mechanics,
-    readJson<EngineAbilityIndex>("abilities.json").mechanics,
-  );
-
-  const meta = content.map(({ data }) => data).find((data) => "chunks" in data);
-  assert.deepEqual(
-    meta?.chunks,
-    Object.fromEntries(
-      chapters.map(({ chunkId, entries, ...metadata }) => [chunkId, metadata]),
-    ),
-  );
+test("content layout rejects wrong slot kinds, file slugs and duplicate ids", () => {
+  const issues = contentIssues([
+    {
+      path: "races/town.json",
+      data: {
+        race: { id: "race:other", kind: "class" },
+        abilities: [{ id: "race:other", kind: "talent" }],
+        origins: [],
+      },
+    },
+  ] as unknown as ContentFile[]);
+  assert.match(issues.join("\n"), /race: expected kind "race"/);
+  assert.match(issues.join("\n"), /file name requires id "race:town"/);
+  assert.match(issues.join("\n"), /abilities\[0\]: expected kind "ability"/);
+  assert.match(issues.join("\n"), /duplicate id race:other/);
 });

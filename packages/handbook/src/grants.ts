@@ -1,7 +1,7 @@
 /**
  * Why: engine rule data (#35 "Grants rebuilt from choices"): what a race, origin, class, path
  * option, talent or ability gives a character, as data instead of prose. Hand-curated in
- * ../grants.json (keyed by entry id, so the ~3 MB entry data stays lazy for the wiki) and checked
+ * content files and exported in ../grants.json (keyed by entry id for eager sheet code) and checked
  * against each entry's text by scripts/grant-checks.ts.
  * Use in: the character engine (apps/web/src/domain/engine) and the handbook validator.
  * Keep out: grant kinds without an engine consumer. Skill grants (rank, rank increase, chance),

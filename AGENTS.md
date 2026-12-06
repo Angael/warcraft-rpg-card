@@ -4,8 +4,8 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 
 ## Layout (pnpm workspace)
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
-- `packages/handbook` — handbook JSON (`data/`), types, validator (`node packages/handbook/scripts/validate.ts`).
-- Wiki code: `apps/web/src/wiki` (lazy chunk). Never import `wiki/lib/loadHandbook` or handbook entry data (`packages/handbook/data`) from eager sheet code. Exceptions, imported directly: engine rule data (`@wrpg/handbook/grants.json`, hand-curated) and the generated indexes `@wrpg/handbook/abilities.json` (mechanics) and `@wrpg/handbook/ability-text.json` (ability/talent/path option text for cards and the buy book).
+- `packages/handbook` — handbook domain files (`content/`), types, validator (`node packages/handbook/scripts/validate.ts`).
+- Wiki code: `apps/web/src/wiki` (lazy chunk). Keep `wiki/lib/loadHandbook` and `packages/handbook/content/` out of eager sheet code. Use the generated indexes `@wrpg/handbook/grants.json`, `@wrpg/handbook/abilities.json`, and `@wrpg/handbook/ability-text.json` there.
 - Handbook text links: `[[visible text|kind:entry_id]]` for manual wiki links (inflections, unquoted terms); see `packages/handbook/FORMAT.md` › Entry links. Parser: `packages/handbook/src/links.ts`.
 - Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`.
 
@@ -47,7 +47,7 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 
 ## Abilities, schools, paths
 - Saves store handbook ids only: abilities (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`), `pathOptionIds`, `talentIds`, identities. v1 ids exist only in the save migrators.
-- Anything an entry gives the character is a grant in the handbook (`packages/handbook/grants.json`), not app code.
+- Define character grants inline on their entries in `packages/handbook/content/`.
 
 ## Validation commands
 - Package manager: `pnpm`.

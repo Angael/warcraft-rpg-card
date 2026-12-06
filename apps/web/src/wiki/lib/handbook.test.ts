@@ -1,5 +1,6 @@
 import type { HandbookEntry } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
+import { loadContent } from "../../../../../packages/handbook/scripts/load-content.ts";
 import { buildIndex, crumbTrail, entryContext, groupLabel } from "./handbook";
 
 const e = (
@@ -7,29 +8,22 @@ const e = (
 ) => ({ page: 1, text: "", ...x }) as HandbookEntry;
 
 const index = buildIndex([
-  {
-    chunkId: "t",
-    pageStart: 1,
-    pageEnd: 1,
-    entries: [
-      e({
-        id: "rule:slowa_kluczowe",
-        kind: "rule",
-        name: "Słowa kluczowe",
-        text: "Wstęp.",
-      }),
-      e({
-        id: "keyword:dotyk",
-        kind: "keyword",
-        name: "Dotyk",
-        parentId: "rule:slowa_kluczowe",
-        group: "Główne (decydujące o rodzaju akcji)",
-      } as Partial<HandbookEntry> as HandbookEntry),
-      e({ id: "rule:a", kind: "rule", name: "Sekcja" }),
-      e({ id: "rule:b", kind: "rule", name: "Sekcja", parentId: "rule:a" }),
-      e({ id: "rule:c", kind: "rule", name: "Punkt", parentId: "rule:b" }),
-    ],
-  },
+  e({
+    id: "rule:slowa_kluczowe",
+    kind: "rule",
+    name: "Słowa kluczowe",
+    text: "Wstęp.",
+  }),
+  e({
+    id: "keyword:dotyk",
+    kind: "keyword",
+    name: "Dotyk",
+    parentId: "rule:slowa_kluczowe",
+    group: "Główne (decydujące o rodzaju akcji)",
+  } as Partial<HandbookEntry> as HandbookEntry),
+  e({ id: "rule:a", kind: "rule", name: "Sekcja" }),
+  e({ id: "rule:b", kind: "rule", name: "Sekcja", parentId: "rule:a" }),
+  e({ id: "rule:c", kind: "rule", name: "Punkt", parentId: "rule:b" }),
 ]);
 
 describe("crumbTrail", () => {
@@ -69,20 +63,13 @@ it("keyword context is its group", () => {
 describe("retired entry ids", () => {
   it("resolve to the entry that absorbed them without duplicating it", () => {
     const idx = buildIndex([
-      {
-        chunkId: "x",
-        pageStart: 522,
+      e({
+        id: "table:widzenia_w_ciemnosci",
+        kind: "table",
+        name: "Tabela Widzenia w Ciemności",
+        page: 522,
         pageEnd: 523,
-        entries: [
-          e({
-            id: "table:widzenia_w_ciemnosci",
-            kind: "table",
-            name: "Tabela Widzenia w Ciemności",
-            page: 522,
-            pageEnd: 523,
-          }),
-        ],
-      },
+      }),
     ]);
     expect(idx.byId.get("table:widzenia_w_ciemnosci_dalszy_ciag")?.id).toBe(
       "table:widzenia_w_ciemnosci",
@@ -91,18 +78,8 @@ describe("retired entry ids", () => {
   });
 });
 
-it("legacy entry ids resolve to the moved entry", async () => {
-  const { readFileSync } = await import("node:fs");
-  const chunk = JSON.parse(
-    readFileSync(
-      new URL(
-        "../../../../../packages/handbook/data/c04-races-b.json",
-        import.meta.url,
-      ),
-      "utf8",
-    ),
-  );
-  const index = buildIndex([chunk]);
+it("legacy entry ids resolve to the moved entry", () => {
+  const index = buildIndex(loadContent().entries);
   const zandalari = index.byId.get("race:trolle_zandalari");
   expect(zandalari?.kind).toBe("race");
   expect(zandalari?.parentId).toBeUndefined();

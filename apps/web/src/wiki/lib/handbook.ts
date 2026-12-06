@@ -8,7 +8,6 @@ import { foldText } from "@/lib/fuzzy";
 import type {
   ClassEntry,
   EntryKind,
-  HandbookChunk,
   HandbookEntry,
   HandbookImage,
 } from "@wrpg/handbook";
@@ -72,7 +71,7 @@ export const RETIRED_ENTRY_IDS: Readonly<Record<string, string>> = {
 };
 
 export function buildIndex(
-  chunks: HandbookChunk[],
+  sourceEntries: readonly HandbookEntry[],
   aliasFile?: Record<string, string[]>,
 ): HandbookIndex {
   const entries: HandbookEntry[] = [];
@@ -80,16 +79,13 @@ export function buildIndex(
   const children = new Map<string, HandbookEntry[]>();
   const byKind = new Map<EntryKind, HandbookEntry[]>();
   const byName = new Map<string, HandbookEntry[]>();
-  const sorted = [...chunks].sort((a, b) => a.pageStart - b.pageStart);
-  for (const chunk of sorted) {
-    for (const e of chunk.entries) {
-      if (byId.has(e.id)) continue;
-      entries.push(e);
-      byId.set(e.id, e);
-      push(byKind, e.kind, e);
-      push(byName, normalizeName(e.name), e);
-      if (e.parentId) push(children, e.parentId, e);
-    }
+  for (const e of sourceEntries) {
+    if (byId.has(e.id)) continue;
+    entries.push(e);
+    byId.set(e.id, e);
+    push(byKind, e.kind, e);
+    push(byName, normalizeName(e.name), e);
+    if (e.parentId) push(children, e.parentId, e);
   }
   for (const [oldId, newId] of Object.entries(RETIRED_ENTRY_IDS)) {
     const target = byId.get(newId);

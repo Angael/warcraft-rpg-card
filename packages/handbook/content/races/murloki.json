@@ -121,6 +121,12 @@
       "text": "Murlok rozpoczyna grę, jako młody osobnik. Co poziom, wzrost Murloka rośnie dodatkowo o 0,09 metra. Z biegiem czasu dorasta i zdobywa dodatkowe umiejętności:\n- Poziom 3: Dorastanie – istota staje się średnia, a więc wzrasta jej życie, lecz staje się łatwiejsza do trafienia. Otrzymuje dodatkowo +2 AGY i +2 STA.\n- Poziom 7: Gotowość do Reprodukcji (aktywna) – Murlok może złożyć Jajko. Musi o nie dbać przez 1 dzień. Po tym okresie, Jajko wykluwa się. Nowonarodzony Murlok będzie towarzyszył rodzicowi przez 7 dni, jako jego „Towarzysz”. Po tym czasie, może usamodzielnić się i opuścić swojego opiekuna lub pozostać z nim dalej. Jeśli w czasie wychowywania, opiekun zginie, młody osobnik przejmuje po nim schedę. Nie możesz złożyć kolejnego jajka, póki towarzyszy Ci Nowonarodzony.\n- Poziom 11: Rola Społeczna – wybierz jedną z poniższych ról społecznych, jaką pełnić będziesz: o Murlok Grabieżca – zwiększa statystyki: +4 WS, +4 STR, +2 AGY, +2 STA. Zwiększa zasięg Szarży o 1 j. Jeśli masz przy sobie przedmiot: sieć, możesz zarzucić ją przy wykonaniu akcji „Szarża” z sukcesem krytycznym. Jako akcję darmową, możesz wykonać rzut, o szansie na sukces 60+poziom. Rzut może być wykonany w cel szarży lub inny cel w zasięgu 5+1/20 STR. Przy trafieniu siecią celu, otrzymuje 1d6+1/20 STR + 1/20 AGY obrażeń i zostaje spętany na okres 1 tury. o Murlok Brzegowiec – zwiększa statystyki: +2 WS lub +2 BS, +4 PER, +4 AGY, +2 SPT. Ataki i strzały podst. z 4 stopniami sukcesu obejmują cel „śluzem”. o Murlok Wyrocznia - zwiększa statystyki: +4 SPT, +4 INT, +4 CHA. Zyskujesz możliwość zaczerpnięcia z naturalnego związku z wodą, by przywrócić sobie i 2 wybranych istotom w promieniu 5 j. Energię, o wartości 1d4 punktów. Akcja zajmuje 0,5 tury, jest pewna i liczy się jako typ „Inne”. Można użyć raz na 4 tury.\n- Poziom 18: Nadmurlok – rozmiar zwiększa się do rozmiaru: duży, a więc bonus do [[Życia|keyword:zycie]] zapewniany przez rozmiar rośnie, ale cel jest łatwiejszy do trafienia. Zwiększa spowolnienie zapewniane przez „Śluz” do [2,2]. Dodatkowo, zapewnia +4 STA i +4 do innej, wybranej cechy i 0,25 metra wzrostu.",
       "mechanicsCurated": {
         "cooldown": null
+      },
+      "mechanics": {
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     }
   ],

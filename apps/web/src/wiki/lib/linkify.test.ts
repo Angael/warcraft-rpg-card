@@ -1,47 +1,42 @@
-import type { HandbookChunk } from "@wrpg/handbook";
+import type { HandbookEntry } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
 import { breadcrumb, buildIndex } from "./handbook";
 import { linkify, splitBold, stripMarkup, toBlocks } from "./linkify";
 
-const chunk = {
-  chunkId: "t",
-  pageStart: 1,
-  pageEnd: 2,
-  entries: [
-    {
-      id: "class:wojownik",
-      kind: "class",
-      name: "Wojownik",
-      page: 1,
-      text: "",
-    },
-    {
-      id: "abilitySchool:wojownik:orez",
-      kind: "abilitySchool",
-      name: "Oręż",
-      page: 1,
-      text: "",
-      parentId: "class:wojownik",
-    },
-    {
-      id: "ability:gniew",
-      kind: "ability",
-      name: "Gniew",
-      page: 1,
-      text: "",
-      parentId: "abilitySchool:wojownik:orez",
-    },
-    { id: "rule:gniew", kind: "rule", name: "Gniew", page: 2, text: "" },
-    {
-      id: "keyword:ogluszenie",
-      kind: "keyword",
-      name: "Ogłuszenie",
-      page: 2,
-      text: "",
-    },
-  ],
-} as unknown as HandbookChunk;
-const index = buildIndex([chunk]);
+const entries: HandbookEntry[] = [
+  {
+    id: "class:wojownik",
+    kind: "class",
+    name: "Wojownik",
+    page: 1,
+    text: "",
+  },
+  {
+    id: "abilitySchool:wojownik:orez",
+    kind: "abilitySchool",
+    name: "Oręż",
+    page: 1,
+    text: "",
+    parentId: "class:wojownik",
+  },
+  {
+    id: "ability:gniew",
+    kind: "ability",
+    name: "Gniew",
+    page: 1,
+    text: "",
+    parentId: "abilitySchool:wojownik:orez",
+  },
+  { id: "rule:gniew", kind: "rule", name: "Gniew", page: 2, text: "" },
+  {
+    id: "keyword:ogluszenie",
+    kind: "keyword",
+    name: "Ogłuszenie",
+    page: 2,
+    text: "",
+  },
+];
+const index = buildIndex(entries);
 
 describe("linkify", () => {
   it("links „quoted” names, preferring abilities over rules", () => {
@@ -78,7 +73,7 @@ describe("toBlocks", () => {
     ]);
   });
 
-  // Real extracted texts (packages/handbook/data/c03-races-a.json) with the PDF's hard line breaks.
+  // Real race text with the PDF's hard line breaks.
   it("unwraps hard line breaks mid-sentence", () => {
     const t =
       "jeżeli postać nie zda testu, otrzymuje\nładunek „Determinacji” [maksymalnie 7 ładunków].\nPostać może zużyć (jako darmową akcję) wszystkie\nzebrane przez siebie ładunki, gdy ma nie zdać\nwybranego testu, by obniżyć wyrzucony wynik o\n2 x liczba ładunków. Obniżenie wartości rzutu nie\nmoże wywołać krytycznego sukcesu.";
@@ -180,7 +175,7 @@ describe("breadcrumb", () => {
 });
 
 describe("manual [[label|id]] links", () => {
-  const index = buildIndex([chunk]);
+  const index = buildIndex(entries);
   it("links the label to the id, inflected or not", () => {
     expect(linkify(index, "poza [[Gniewem|ability:gniew]] i reszta")).toEqual([
       { text: "poza " },

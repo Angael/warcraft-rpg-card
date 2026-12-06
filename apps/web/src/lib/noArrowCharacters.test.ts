@@ -9,7 +9,10 @@ import { describe, expect, it } from "vitest";
 
 const ARROWS = /[←-⇿⟰-⟿⤀-⥿⬀-⬯]/u;
 const SRC = join(__dirname, "..");
-const HANDBOOK_DATA = join(__dirname, "../../../../packages/handbook/data");
+const HANDBOOK_CONTENT = join(
+  __dirname,
+  "../../../../packages/handbook/content",
+);
 
 const files = (dir: string, ext: RegExp): string[] =>
   readdirSync(dir).flatMap((name) => {
@@ -40,7 +43,7 @@ describe("no arrow characters in the app's text", () => {
   });
 
   it("handbook data", () => {
-    const found = files(HANDBOOK_DATA, /\.json$/).flatMap((path) =>
+    const found = files(HANDBOOK_CONTENT, /\.json$/).flatMap((path) =>
       hits(path, readFileSync(path, "utf8")),
     );
     expect(found).toEqual([]);

@@ -1,5 +1,5 @@
 /**
- * Data hygiene checks for packages/handbook/data (see FORMAT.md).
+ * Data hygiene checks for packages/handbook/content (see FORMAT.md).
  * Why: costs, requirements, quests and stat lines must live in typed fields
  * (puCost, requirements, quest, fields, stats) so app code can use them, and
  * `text` must stay clean prose the wiki renderer can format.
@@ -7,23 +7,27 @@
  * Run with pnpm --filter @wrpg/handbook test.
  */
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
-import path from "node:path";
 import { test } from "node:test";
 import type { HandbookEntry } from "../src/types.ts";
 
-const dataDir = path.resolve(import.meta.dirname, "../data");
-/** Optional filter for agents working on a few chunks: HYGIENE_CHUNKS=c03-races-a,c04-races-b */
+import { loadContent } from "./load-content.ts";
+
+const content = loadContent();
+/** Optional filter for reviewers working on a few PDF ranges. */
 const onlyChunks = new Set(
   (process.env.HYGIENE_CHUNKS ?? "").split(",").filter(Boolean),
 );
-const entries: HandbookEntry[] = readdirSync(dataDir)
-  .filter((f) => f.endsWith(".json"))
-  .filter((f) => !onlyChunks.size || onlyChunks.has(f.replace(/\.json$/, "")))
-  .sort()
-  .flatMap(
-    (f) => JSON.parse(readFileSync(path.join(dataDir, f), "utf8")).entries,
-  );
+const ranges = Object.entries(content.meta?.chunks ?? {})
+  .filter(([id]) => onlyChunks.has(id))
+  .map(([, range]) => range);
+const entries = content.entries.filter(
+  (entry) =>
+    !onlyChunks.size ||
+    ranges.some(
+      ({ pageStart, pageEnd }) =>
+        entry.page >= pageStart && entry.page <= pageEnd,
+    ),
+);
 
 type Rule =
   | "inline-pu"

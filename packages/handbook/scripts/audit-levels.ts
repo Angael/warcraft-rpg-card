@@ -6,9 +6,9 @@
  * Reports options whose assigned level differs. Heuristic: review reported items manually.
  * Usage: node packages/handbook/scripts/audit-levels.ts [chunkId ...]
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { HandbookChunk } from "../src/types.ts";
+import { loadContent } from "./load-content.ts";
 
 const pkg = path.resolve(import.meta.dirname, "..");
 const only = new Set(process.argv.slice(2));
@@ -37,41 +37,43 @@ const parsePage = (page: number) => {
 };
 
 let issues = 0;
-for (const file of readdirSync(path.join(pkg, "data")).sort()) {
-  const chunk: HandbookChunk = JSON.parse(
-    readFileSync(path.join(pkg, "data", file), "utf8"),
+const { entries, meta } = loadContent();
+const ranges = Object.entries(meta?.chunks ?? {}).filter(
+  ([id]) => !only.size || only.has(id),
+);
+for (const e of entries) {
+  const chunk = ranges.find(
+    ([, range]) => e.page >= range.pageStart && e.page <= range.pageEnd,
   );
-  if (only.size && !only.has(chunk.chunkId)) continue;
-  for (const e of chunk.entries) {
-    if (e.kind !== "pathOption" || e.id.includes(":opt_")) continue;
-    const name = norm(e.name).slice(0, 24);
-    if (name.length < 4) continue;
-    let found = false;
-    for (let p = e.page; p <= (e.pageEnd ?? e.page) + 1 && !found; p++) {
-      let parsed: ReturnType<typeof parsePage>;
-      try {
-        parsed = parsePage(p);
-      } catch {
-        continue;
-      }
-      const { lines, split, headers } = parsed;
-      for (let i = 0; i < lines.length && !found; i++) {
-        const idx = norm(lines[i]).indexOf(name);
-        if (idx < 0) continue;
-        const rawIdx = lines[i]
-          .toLowerCase()
-          .indexOf(e.name.toLowerCase().split(" ")[0]);
-        const col = rawIdx >= split ? 1 : 0;
-        const above =
-          headers.filter((h) => h.col === col && h.line <= i).at(-1) ??
-          (col === 1 ? headers.filter((h) => h.col === 0).at(-1) : undefined);
-        found = true;
-        if (above && above.level !== e.level) {
-          issues++;
-          console.log(
-            `${chunk.chunkId}: ${e.id} assigned level ${e.level}, layout suggests ${above.level} (page ${p})`,
-          );
-        }
+  if (!chunk) continue;
+  if (e.kind !== "pathOption" || e.id.includes(":opt_")) continue;
+  const name = norm(e.name).slice(0, 24);
+  if (name.length < 4) continue;
+  let found = false;
+  for (let p = e.page; p <= (e.pageEnd ?? e.page) + 1 && !found; p++) {
+    let parsed: ReturnType<typeof parsePage>;
+    try {
+      parsed = parsePage(p);
+    } catch {
+      continue;
+    }
+    const { lines, split, headers } = parsed;
+    for (let i = 0; i < lines.length && !found; i++) {
+      const idx = norm(lines[i]).indexOf(name);
+      if (idx < 0) continue;
+      const rawIdx = lines[i]
+        .toLowerCase()
+        .indexOf(e.name.toLowerCase().split(" ")[0]);
+      const col = rawIdx >= split ? 1 : 0;
+      const above =
+        headers.filter((h) => h.col === col && h.line <= i).at(-1) ??
+        (col === 1 ? headers.filter((h) => h.col === 0).at(-1) : undefined);
+      found = true;
+      if (above && above.level !== e.level) {
+        issues++;
+        console.log(
+          `${chunk[0]}: ${e.id} assigned level ${e.level}, layout suggests ${above.level} (page ${p})`,
+        );
       }
     }
   }

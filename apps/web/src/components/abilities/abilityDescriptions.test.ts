@@ -5,7 +5,7 @@
  * and no stats written inline in the prose ("Typ: …; Koszt: …" mid-sentence): stats are their own
  * lines, so the card shows them as parameters.
  * Prose is verbatim handbook text, so plain "[maksymalnie 7 ładunków]" brackets are allowed.
- * Fix a failure in the handbook data (packages/handbook/data), not by widening these rules.
+ * Fix a failure in the handbook data (packages/handbook/content), not by widening these rules.
  */
 import { splitAbilityText } from "@/components/abilities/abilityText";
 import { parseDamageTag } from "@/components/abilities/damageTags";
