@@ -5,7 +5,7 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 ## Layout (pnpm workspace)
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
 - `packages/handbook` — handbook JSON (`data/`), types, validator (`node packages/handbook/scripts/validate.ts`).
-- Wiki code: `apps/web/src/wiki` (lazy chunk). Never import `wiki/lib/loadHandbook` or handbook entry data (`packages/handbook/data`) from eager sheet code. Engine rule data (`@wrpg/handbook/grants.json`, hand-curated, small) is the exception: the engine imports it directly.
+- Wiki code: `apps/web/src/wiki` (lazy chunk). Never import `wiki/lib/loadHandbook` or handbook entry data (`packages/handbook/data`) from eager sheet code. Exceptions, imported directly: engine rule data (`@wrpg/handbook/grants.json`, hand-curated) and the generated indexes `@wrpg/handbook/abilities.json` (mechanics) and `@wrpg/handbook/ability-text.json` (ability/talent/path option text for cards and the buy book).
 - Handbook text links: `[[visible text|kind:entry_id]]` for manual wiki links (inflections, unquoted terms); see `packages/handbook/FORMAT.md` › Entry links. Parser: `packages/handbook/src/links.ts`.
 - Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`.
 
@@ -34,7 +34,7 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - Grant engine: `src/lib/grants/engine.ts`.
 - Unified effects applier: `src/lib/grants/applyUnifiedEffects.ts`.
 - Class path decision logic: `src/lib/classPathDecisions.ts`.
-- Ability registry: `src/lib/abilityCatalog.ts` (`ABILITY_REGISTRY_BY_ID`).
+- Ability text/price/requirements: `src/domain/abilities/handbookAbilities.ts` (handbook ids; `lib/abilityCatalog.ts` is v1, migrator only).
 
 ## ID-first rules (strict)
 - Use enum IDs from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`, `AbilitySchoolId`).
@@ -54,7 +54,7 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - In path decisions, reference ability objects (not inline ability defs, not string lookups), eg `PATH_X_ABILITIES.y` / `SCHOOL_X.abilities.y`.
 - Skill rank grants use `skillKey` IDs, not localized names.
 - Race/origin ability IDs currently generated at runtime in `src/lib/raceAbilityBook.ts` (`withEntryIds`), not hardcoded in book files.
-- Every source-defined ability must exist in `ABILITY_REGISTRY_BY_ID`.
+- Saves store handbook ability ids (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`); v1 ids exist only in the save migrators.
 - If you add ability files (schools/paths/race books/talents), register in aggregator index or tests fail.
 
 ## Class ability book contract
