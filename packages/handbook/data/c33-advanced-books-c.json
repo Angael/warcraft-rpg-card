@@ -1159,7 +1159,7 @@
       "circle": 2,
       "activation": "pasywna",
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Duch Zakazanych Mórz”!",
+        "nie można wykupić, jeśli wykupiono „Duch Zakazanych Mórz”",
         "umiejętność podstawowa Żegluga & Nawigacja (3)",
         "zdolność „Heroiczny Rzut (aktywna)”; STR + AGY >/= 60",
         "bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"
@@ -1200,7 +1200,7 @@
       "circle": 2,
       "activation": "pasywna",
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Duch Wielkiego Morza”!",
+        "nie można wykupić, jeśli wykupiono „Duch Wielkiego Morza”",
         "umiejętność podstawowa Żegluga & Nawigacja (3)”"
       ]
     },

@@ -1398,7 +1398,7 @@
       "circle": 3,
       "puCost": 2,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Ekspertyza Przywołania Pomniejszego Demona”!"
+        "nie można wykupić, jeśli wykupiono „Ekspertyza Przywołania Pomniejszego Demona”"
       ]
     },
     {
@@ -1412,7 +1412,7 @@
       "circle": 3,
       "puCost": 3,
       "requirements": [
-        "!nie można wykupić, jeśli wykupiono „Imp-onujące Impy”!"
+        "nie można wykupić, jeśli wykupiono „Imp-onujące Impy”"
       ]
     },
     {

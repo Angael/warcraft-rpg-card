@@ -1867,9 +1867,6 @@
       "text": "Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
       "circle": 3,
       "activation": "aktywna",
-      "requirements": [
-        "Brak kosztu PU"
-      ],
       "puCost": 0,
       "fields": {
         "Typ": "wzmocnienie",
