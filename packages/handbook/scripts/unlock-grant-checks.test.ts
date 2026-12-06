@@ -307,3 +307,26 @@ test("a modification may be a note only (a duration the mechanics have no field 
     /needs ops, a rename or a note/,
   );
 });
+
+test("ability-or-points must name the ability, state the PU and the 'already own it' condition", () => {
+  const grant = {
+    kind: "abilityOrPoints",
+    abilityId: "ability:odnowienie:orzezwienie",
+    pool: "generalPu",
+    amount: 2,
+  };
+  const ok = option(
+    "otrzymujesz zdolność „Orzeźwienie” (jeśli już ją posiadasz, otrzymujesz zamiast tego +2 PU).",
+  );
+  assert.deepEqual(check(ok, [grant]), []);
+  const noCondition = option("otrzymujesz zdolność „Orzeźwienie” i +2 PU.");
+  assert.match(check(noCondition, [grant]).join(), /condition/);
+  const wrongAmount = option(
+    "otrzymujesz zdolność „Orzeźwienie” (jeśli już ją posiadasz, odzyskujesz 3 PU).",
+  );
+  assert.match(check(wrongAmount, [grant]).join(), /never states 2 PU/);
+  assert.match(
+    check(ok, [{ ...grant, abilityId: "ability:nope" }]).join(),
+    /unknown ability/,
+  );
+});

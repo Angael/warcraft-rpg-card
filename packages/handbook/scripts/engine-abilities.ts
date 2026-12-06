@@ -20,7 +20,11 @@ const referencedIds = (grants: Grant[]): string[] =>
   grants.flatMap((grant): string[] => {
     if (grant.kind === "choice")
       return referencedIds(grant.options.flatMap((o) => o.grants) as Grant[]);
-    if (grant.kind === "ability" || grant.kind === "modifyAbility")
+    if (
+      grant.kind === "ability" ||
+      grant.kind === "abilityOrPoints" ||
+      grant.kind === "modifyAbility"
+    )
       return [grant.abilityId];
     return [];
   });

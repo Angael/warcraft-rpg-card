@@ -6,6 +6,9 @@
  */
 import type {
   AbilityParentEntry,
+  ClassPathIndexEntry,
+  PathLevelIndexEntry,
+  TalentTierIndexEntry,
   AbilitySchoolTextEntry,
   AbilityTextEntry,
   AbilityTextIndex,
@@ -73,7 +76,55 @@ export const buildAbilityTextIndex = (
         : undefined;
     parents[id] = { kind: parent.kind, name: (path ?? parent).name };
   }
-  return { $comment: COMMENT, abilities, schools, parents };
+  const classPaths: Record<string, ClassPathIndexEntry> = {};
+  const pathLevels: Record<string, PathLevelIndexEntry> = {};
+  const talentTiers: Record<string, TalentTierIndexEntry> = {};
+  for (const entry of sorted) {
+    if (entry.kind === "classPath")
+      classPaths[entry.id] = {
+        name: entry.name,
+        classId: entry.classId,
+        levels: [],
+      };
+  }
+  for (const entry of sorted) {
+    if (entry.kind === "pathLevel") {
+      const level: PathLevelIndexEntry = {
+        classPathId: entry.classPathId,
+        level: entry.level,
+        options: [],
+      };
+      if (entry.choose !== undefined) level.choose = entry.choose;
+      pathLevels[entry.id] = level;
+      classPaths[entry.classPathId]?.levels.push(entry.id);
+    } else if (entry.kind === "talentTier") {
+      talentTiers[entry.id] = {
+        classId: entry.classId,
+        parentId: entry.parentId ?? entry.classId,
+        level: entry.level,
+        talents: [],
+      };
+    }
+  }
+  for (const entry of sorted) {
+    if (entry.kind === "pathOption" && entry.parentId)
+      pathLevels[entry.parentId]?.options.push(entry.id);
+    else if (entry.kind === "talent" && entry.parentId)
+      talentTiers[entry.parentId]?.talents.push(entry.id);
+  }
+  for (const classPath of Object.values(classPaths))
+    classPath.levels.sort(
+      (a, b) => (pathLevels[a]?.level ?? 0) - (pathLevels[b]?.level ?? 0),
+    );
+  return {
+    $comment: COMMENT,
+    abilities,
+    schools,
+    parents,
+    classPaths,
+    pathLevels,
+    talentTiers,
+  };
 };
 
 export const serializeAbilityTextIndex = (index: AbilityTextIndex): string =>

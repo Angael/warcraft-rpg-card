@@ -12,7 +12,7 @@
  * Modifications have no completeness check: most "koszt"/"zasięg" sentences are situational.
  */
 import type { Grant } from "../src/grants.ts";
-import { UNLOCK_ENTRY_KINDS } from "../src/grants.ts";
+import { GRANT_POINT_POOLS, UNLOCK_ENTRY_KINDS } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
 import { RESOURCE_IDS } from "../src/types.ts";
 import type { HandbookEntry } from "../src/types.ts";
@@ -267,6 +267,25 @@ export const unlockGrantIssues = (
     return namesAll(entry, ability.name)
       ? []
       : [`ability ${ability.id}: text does not name "${ability.name}"`];
+  }
+  if (kind === "abilityOrPoints") {
+    const ability = byId.get(String(grant.abilityId));
+    if (ability?.kind !== "ability" && ability?.kind !== "talent")
+      return [`abilityOrPoints: unknown ability ${String(grant.abilityId)}`];
+    const at = `abilityOrPoints ${ability.id}`;
+    const issues: string[] = [];
+    if (!namesAll(entry, ability.name))
+      issues.push(`${at}: text does not name "${ability.name}"`);
+    if (!(GRANT_POINT_POOLS as readonly string[]).includes(String(grant.pool)))
+      issues.push(`${at}: unknown pool ${String(grant.pool)}`);
+    const amount = grant.amount;
+    if (!Number.isInteger(amount) || (amount as number) <= 0)
+      issues.push(`${at}: amount must be positive`);
+    else if (!new RegExp(`\\b${amount}\\s*PU\\b`).test(text))
+      issues.push(`${at}: text never states ${amount} PU`);
+    if (!/jeśli już (go|ją) posiadasz/i.test(text))
+      issues.push(`${at}: text has no "jeśli już go posiadasz" condition`);
+    return issues;
   }
   if (kind === "modifyAbility") {
     const ability = byId.get(String(grant.abilityId));
