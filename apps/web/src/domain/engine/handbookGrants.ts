@@ -150,6 +150,8 @@ export interface WalkResult {
 export const walkGrants = (
   entries: readonly GrantedEntry[],
   picks: Readonly<Record<string, string>>,
+  /** Abilities the character owns outside grants (bought): an `abilityOrPoints` gives PU. */
+  boughtIds: ReadonlySet<string> = new Set(),
 ): WalkResult => {
   const result: WalkResult = {
     grants: [],
@@ -158,12 +160,23 @@ export const walkGrants = (
   };
   const seen = new Set<string>();
   const usedPicks = new Set<string>();
+  // "The ability, or PU if you already own it": judged after the walk (see below).
+  const deferred: Array<{
+    sourceId: string;
+    entryId: string;
+    order: number;
+    grant: Extract<Grant, { kind: "abilityOrPoints" }>;
+  }> = [];
   const reach = (
     sourceId: string,
     entryId: string,
     order: number,
     grant: Exclude<Grant, { kind: "choice" }>,
   ) => {
+    if (grant.kind === "abilityOrPoints") {
+      deferred.push({ sourceId, entryId, order, grant });
+      return;
+    }
     // "+N do wybranej Cechy": its pick is stored like a choice's; no pick, no bonus.
     if (grant.kind === "characteristicChoice") {
       const pickKey = choiceKey(entryId, grant.id);
@@ -201,6 +214,40 @@ export const walkGrants = (
     if (!ENTRY_GRANTED_ABILITIES.has(entryId))
       visit(sourceId, entryId, order ?? 0);
   }
+  // Owned when bought, or given by a source gained at the same level or earlier (a talent picked
+  // at a lower tier, an `ability` grant, an earlier `abilityOrPoints` that gave it). In source
+  // order, so a second one for the same ability gives the PU.
+  const ownedAt = (abilityId: string, order: number, entryId: string) =>
+    boughtIds.has(abilityId) ||
+    entries.some(
+      (entry) => entry.entryId === abilityId && (entry.order ?? 0) <= order,
+    ) ||
+    result.grants.some(
+      (reached) =>
+        reached.grant.kind === "ability" &&
+        reached.grant.abilityId === abilityId &&
+        reached.entryId !== entryId &&
+        reached.order <= order,
+    );
+  deferred.sort((a, b) => a.order - b.order);
+  for (const { sourceId, entryId, order, grant } of deferred) {
+    if (ownedAt(grant.abilityId, order, entryId))
+      result.grants.push({
+        sourceId,
+        entryId,
+        order,
+        grant: { kind: "points", pool: grant.pool, amount: grant.amount },
+      });
+    else {
+      result.grants.push({
+        sourceId,
+        entryId,
+        order,
+        grant: { kind: "ability", abilityId: grant.abilityId },
+      });
+      visit(grant.abilityId, grant.abilityId, order);
+    }
+  }
   // A pick for an option or a choice the character doesn't have (rule data
   // changed, or the entry with the choice is gone) is kept but reported.
   for (const [pickKey, pick] of Object.entries(picks)) {
@@ -218,8 +265,9 @@ export const walkGrants = (
 export const collectSkillGrants = (
   entries: readonly GrantedEntry[],
   picks: Readonly<Record<string, string>>,
+  boughtIds?: ReadonlySet<string>,
 ): HandbookSkillGrants => {
-  const walked = walkGrants(entries, picks);
+  const walked = walkGrants(entries, picks, boughtIds);
   const result: HandbookSkillGrants = {
     ranks: {},
     increases: {},
@@ -279,7 +327,8 @@ export const collectSkillGrants = (
 export const collectHandbookGrants = (
   entries: readonly GrantedEntry[],
   picks: Readonly<Record<string, string>>,
-): HandbookSkillGrants => collectSkillGrants(entries, picks);
+  boughtIds?: ReadonlySet<string>,
+): HandbookSkillGrants => collectSkillGrants(entries, picks, boughtIds);
 
 // ---------------------------------------------------------------------------------------------
 // Numeric bonuses (characteristics and resources area of #35). Kept apart from the skill code

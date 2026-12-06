@@ -10,8 +10,9 @@
  * maxima, destiny points, movement, speed, PU pools, armor), abilities, book
  * access, circles, book-wide ability chance bonuses, free alchemy recipes and
  * ability modifications (./handbookUnlocks.ts). Class resource maxima with a
- * handbook formula ("Triumf") come from ./classResources.ts. v1 rule data still gives quest rewards, alchemy
- * recipe PU and the "ability or PU" conditional.
+ * handbook formula ("Triumf") come from ./classResources.ts. Path options and talents come from
+ * the picks and the level (./progression.ts); "the ability, or PU if owned" is a handbook grant
+ * (`abilityOrPoints`). v1 rule data still gives quest rewards (until PR C).
  * Old saves: the v1 migrator (domain/save) keeps what the v1 ledger granted
  * above the handbook as explicit save data: custom skill grants
  * (`customSkillRanks`, source LEGACY_GRANT_SOURCE), `v1:legacy-grant`
@@ -46,27 +47,20 @@ import {
   calculateRun,
 } from "@/lib/calculations";
 import {
-  buildPathDecisionSourceId,
-  getPathDecisionForLevel,
-} from "@/lib/classPathDecisions";
-import {
   getClassStarterAbilities,
   getClassStartingData,
 } from "@/lib/classStartingData";
-import { getClassTalentDecisionForTier } from "@/lib/classTalentData";
 import {
   type UnifiedOptionGrantInput,
   buildUnifiedEffectsFromOptionGrants,
 } from "@/lib/grants/effectsBuilder";
 import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
-import type { PathDecisionOptionGrant } from "@/types/classProgression";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
   SkillKey,
   UnifiedGrantEffects,
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
-import type { TalentTier } from "@/types/talentProgression";
 import type { AbilityMechanics, GrantPointPool } from "@wrpg/handbook";
 import { CLASS_RESOURCE_RULES } from "./classResources";
 import {
@@ -82,12 +76,13 @@ import {
   handbookNameOf,
   handbookSchoolOf,
 } from "./handbookUnlocks";
-import { mapV1Id, mapV1PathOption, v1IdsFor } from "./idMap/idMap";
+import { mapV1Id } from "./idMap/idMap";
 import {
   BASE_DESTINY_POINTS,
   type EngineInputs,
   type EngineModifier,
 } from "./inputs";
+import { listsAsAbility, progressionState } from "./progression";
 import {
   type DerivedSkill,
   type SkillContribution,
@@ -245,22 +240,6 @@ const toEffects = (
     true,
   );
 
-// Numeric bonuses come from the handbook; v1 path/talent rule data keeps only
-// what the handbook has no kind for (alchemy recipe PU).
-const withoutNumericBonuses = ({
-  statBonuses: _stats,
-  resourceMaxBonuses: _resources,
-  pointsBonuses,
-  armorBonus: _armor,
-  ...effects
-}: UnifiedGrantEffects): UnifiedGrantEffects =>
-  pointsBonuses?.alchemyRecipePu
-    ? {
-        ...effects,
-        pointsBonuses: { alchemyRecipePu: pointsBonuses.alchemyRecipePu },
-      }
-    : effects;
-
 const CREATION_ORDER = 0;
 // v1 does not record when a quest was finished; treat quests as the latest source.
 const QUEST_ORDER = Number.POSITIVE_INFINITY;
@@ -329,87 +308,12 @@ const creationSources = (
   return sources;
 };
 
-export interface PendingConditional {
-  sourceId: string;
-  key: string;
-  order: number;
-  abilityId: string;
-  generalPu: number;
-}
-
-const decisionSources = (
+// Alchemy quest rewards still come from v1 quest data (until PR C).
+const questSources = (
   inputs: EngineInputs,
   unresolved: string[],
-): { sources: GrantSource[]; conditionals: PendingConditional[] } => {
+): GrantSource[] => {
   const sources: GrantSource[] = [];
-  const conditionals: PendingConditional[] = [];
-
-  const ordered = [...inputs.pathDecisions].sort((a, b) => a.level - b.level);
-  for (const decision of ordered) {
-    const sourceId = buildPathDecisionSourceId(
-      decision.classId,
-      decision.pathId,
-      decision.level,
-    );
-    const definition = getPathDecisionForLevel(
-      decision.classId,
-      decision.pathId,
-      decision.level,
-    );
-    for (const picked of decision.options) {
-      const option = definition?.options.find(
-        (entry) => entry.optionId === picked.optionId,
-      );
-      if (!option) {
-        unresolved.push(`${sourceId}:${picked.optionId}`);
-        continue;
-      }
-      const { abilityOrDuplicatePu, ...grants }: PathDecisionOptionGrant =
-        option.grants ?? {};
-      const key = `${sourceId}:${picked.optionId}`;
-      if (abilityOrDuplicatePu) {
-        // v1 path data names the ability by its v1 id (until PR B).
-        const abilityId = mapV1Id("abilities", abilityOrDuplicatePu.ability.id);
-        if (abilityId)
-          conditionals.push({
-            sourceId,
-            key,
-            order: decision.level,
-            abilityId,
-            generalPu: abilityOrDuplicatePu.generalPu,
-          });
-        else unresolved.push(`${key}:${abilityOrDuplicatePu.ability.id}`);
-      }
-      sources.push({
-        sourceId,
-        key,
-        order: decision.level,
-        effects: withoutNumericBonuses(
-          toEffects(grants, picked.selectedParameters),
-        ),
-      });
-    }
-  }
-
-  const tiers = [...inputs.talentDecisions].sort((a, b) => a.tier - b.tier);
-  for (const decision of tiers) {
-    const sourceId = `${decision.classId}::talent::${decision.tier}`;
-    const option = getClassTalentDecisionForTier(
-      decision.classId,
-      decision.tier as TalentTier,
-    )?.options.find((entry) => entry.optionId === decision.optionId);
-    if (!option) {
-      unresolved.push(`${sourceId}:${decision.optionId}`);
-      continue;
-    }
-    sources.push({
-      sourceId,
-      key: sourceId,
-      order: decision.tier,
-      effects: withoutNumericBonuses(toEffects(option.grants ?? {})),
-    });
-  }
-
   for (const questId of inputs.completedAlchemyQuestIds) {
     const quest = ALCHEMY_QUESTS_BY_ID[questId];
     if (!quest) {
@@ -426,59 +330,16 @@ const decisionSources = (
       });
     }
   }
-
-  return { sources, conditionals };
+  return sources;
 };
 
-// Why: "ability, or PU if you already own it" is judged at the moment the
-// option is picked, like v1 does when it applies a decision: the ability is
-// owned when it was bought, or granted by any other option gained at the same
-// level or earlier, including an earlier conditional that already granted it.
-// Conditionals resolve one at a time in pick order, so two of them for the same
-// ability give the ability once and PU once.
-/** Exported for derive.test.ts. */
-export const resolveConditionals = (
-  sources: GrantSource[],
-  conditionals: PendingConditional[],
-  boughtAbilityIds: ReadonlySet<string>,
-): GrantSource[] => {
-  const resolved: GrantSource[] = [];
-  // v1 rule data names abilities by v1 id (until PR B); conditionals by handbook id.
-  const grants = (source: GrantSource, abilityId: string) =>
-    source.effects.abilities?.some(
-      (ability) =>
-        (mapV1Id("abilities", ability.abilityId) ?? ability.abilityId) ===
-        abilityId,
-    );
-  for (const { sourceId, key, order, abilityId, generalPu } of conditionals) {
-    const owned =
-      boughtAbilityIds.has(abilityId) ||
-      [...sources, ...resolved].some(
-        (source) =>
-          source.key !== key &&
-          source.order <= order &&
-          grants(source, abilityId),
-      );
-    resolved.push({
-      sourceId,
-      key,
-      order,
-      effects: owned
-        ? { pointsBonuses: { generalPu } }
-        : { abilities: [{ abilityId }] },
-    });
-  }
-  return resolved;
-};
-
-// The handbook entries the choices point at, under the source ids the v1
-// grants use, so breakdowns and the shadow comparison line up. Race and origin
-// abilities come through their race or origin (walkGrants follows the handbook
-// parentage and ignores them as owned abilities). Other owned abilities
-// (bought, v1 conditional or legacy) come last, under their own id, so a talent
-// that is also an owned ability keeps its talent source. Picks whose v1 rule
-// data is gone are skipped here: decisionSources reports them. `picked` lists
-// the picked path options and talents (owned entries in their own right).
+// The handbook entries the choices point at. Race and origin abilities come
+// through their race or origin (walkGrants follows the handbook parentage and
+// ignores them as owned abilities). Path options and talents come from the
+// picks and the level (./progression.ts), under their path level or talent
+// tier. Other owned abilities (bought or legacy) come last, under their own id,
+// so a talent that is also an owned ability keeps its talent source. `picked`
+// lists the granted path options and talents (owned entries in their own right).
 const OWNED_ORDER = Number.MAX_SAFE_INTEGER;
 const grantedHandbookEntries = (
   inputs: EngineInputs,
@@ -486,7 +347,6 @@ const grantedHandbookEntries = (
   unresolved: string[],
 ): { entries: GrantedEntry[]; picked: GrantedEntry[] } => {
   const entries: GrantedEntry[] = [];
-  const picked: GrantedEntry[] = [];
   const add = (
     sourceId: string,
     entryId: string | undefined,
@@ -508,45 +368,20 @@ const grantedHandbookEntries = (
     mapV1Id("classes", inputs.classId),
     CREATION_ORDER,
   );
-  const decisions = [...inputs.pathDecisions].sort((a, b) => a.level - b.level);
-  for (const decision of decisions) {
-    const sourceId = buildPathDecisionSourceId(
-      decision.classId,
-      decision.pathId,
-      decision.level,
-    );
-    const definition = getPathDecisionForLevel(
-      decision.classId,
-      decision.pathId,
-      decision.level,
-    );
-    for (const { optionId } of decision.options) {
-      if (!definition?.options.some((option) => option.optionId === optionId))
-        continue;
-      const mapped = mapV1PathOption(decision.pathId, optionId) ?? [];
-      if (mapped.length === 0)
-        add(`${sourceId}:${optionId}`, undefined, decision.level);
-      for (const entryId of mapped) {
-        add(sourceId, entryId, decision.level);
-        picked.push({ sourceId, entryId, order: decision.level });
-      }
-    }
-  }
-  const tiers = [...inputs.talentDecisions].sort((a, b) => a.tier - b.tier);
-  for (const decision of tiers) {
-    const known = getClassTalentDecisionForTier(
-      decision.classId,
-      decision.tier as TalentTier,
-    )?.options.some((option) => option.optionId === decision.optionId);
-    if (!known) continue;
-    const sourceId = `${decision.classId}::talent::${decision.tier}`;
-    const entryId = mapV1Id(
-      "talents",
-      `${decision.classId}/${decision.optionId}`,
-    );
-    add(sourceId, entryId, decision.tier);
-    if (entryId) picked.push({ sourceId, entryId, order: decision.tier });
-  }
+  const progression = progressionState({
+    classId: inputs.classId,
+    pathId: inputs.pathId,
+    level: inputs.level,
+    pathOptionIds: inputs.pathOptionIds,
+    talentIds: inputs.talentIds,
+  });
+  for (const id of progression.unknownPicks) unresolved.push(id);
+  const picked: GrantedEntry[] = progression.granted.map((pick) => ({
+    sourceId: pick.sourceId,
+    entryId: pick.entryId,
+    order: pick.order,
+  }));
+  entries.push(...picked);
   for (const handbookId of ownedHandbookIds) {
     entries.push({
       sourceId: handbookId,
@@ -613,21 +448,11 @@ const withCustomSkillRanks = (
 
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const unresolvedChoices: string[] = [];
-  const { sources: decisionGrants, conditionals } = decisionSources(
-    inputs,
-    unresolvedChoices,
-  );
-  const unconditional = [
+  const sources = [
     ...creationSources(inputs, unresolvedChoices),
-    ...decisionGrants,
+    ...questSources(inputs, unresolvedChoices),
   ];
   const bought = new Set(inputs.boughtAbilityIds);
-  const conditionalSources = resolveConditionals(
-    unconditional,
-    conditionals,
-    bought,
-  );
-  const sources = [...unconditional, ...conditionalSources];
 
   const statGrants = Object.fromEntries(
     CHARACTERISTICS.map((stat) => [stat, emptyBreakdown()]),
@@ -635,8 +460,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
-  // Handbook ability id → sources, from the v1 conditional only (see the loop below).
-  const abilityGrants = new Map<string, string[]>();
 
   for (const { sourceId, effects } of sources) {
     for (const [stat, amount] of Object.entries(effects.statBonuses ?? {})) {
@@ -660,15 +483,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     }
     addPart(armorBonus, sourceId, effects.armorBonus);
     // Abilities, books, circles and alchemy slots come from the handbook
-    // (collectUnlocks below), not from v1 rule data; only the v1 conditional
-    // "ability, or PU if owned" still gives an ability from v1 data.
-  }
-  for (const source of conditionalSources) {
-    for (const { abilityId } of source.effects.abilities ?? []) {
-      const grantedBy = abilityGrants.get(abilityId) ?? [];
-      if (!grantedBy.includes(source.sourceId)) grantedBy.push(source.sourceId);
-      abilityGrants.set(abilityId, grantedBy);
-    }
+    // (collectUnlocks below), not from v1 rule data.
   }
 
   const modifierPart = (modifier: EngineModifier) => ({
@@ -691,16 +506,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   };
   // Handbook grants (skills, numeric bonuses, abilities, unlocks) come from one
   // walk of the character's choices; modifiers go on top afterwards.
-  // Owned outside the handbook grants: bought, the v1 conditional, and v1
-  // legacy ownership. They join the walk under their own id (their own
-  // grants, e.g. a bought ability's skill rank).
-  const owned = [
-    ...new Set([
-      ...bought,
-      ...abilityGrants.keys(),
-      ...(inputs.customAbilityIds ?? []),
-    ]),
-  ];
+  // Owned outside the handbook grants: bought and v1 legacy ownership. They
+  // join the walk under their own id (their own grants, e.g. a bought
+  // ability's skill rank).
+  const owned = [...new Set([...bought, ...(inputs.customAbilityIds ?? [])])];
   // Path options and talents reach the walk only through their pick, so that
   // removing the pick removes their grants even while a save still lists them.
   const ownedHandbookIds = owned.filter((id) => !PICKED_ENTRY.test(id));
@@ -709,7 +518,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     ownedHandbookIds,
     unresolvedChoices,
   );
-  const walked = walkGrants(handbookEntries, inputs.grantChoices);
+  const walked = walkGrants(handbookEntries, inputs.grantChoices, bought);
   const unlocks = collectUnlocks(walked.grants);
 
   const abilities: Record<string, DerivedAbility> = {};
@@ -727,19 +536,13 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const grant = (ability: DerivedAbility, sourceId: string) => {
     if (!ability.grantedBy.includes(sourceId)) ability.grantedBy.push(sourceId);
   };
-  // Picked path options and talents are owned entries when v1 shows them as
-  // abilities (a stat-only option such as "+5 INT" is not one). Until PR B
-  // moves path decisions to the handbook, the id map tells which those are.
+  // Granted path options and talents are owned entries when they read as an
+  // ability (a bonus row such as "+5 INT" is not one, ./progression.ts).
   for (const { sourceId, entryId } of picked) {
-    if (v1IdsFor("abilities", entryId).length > 0)
-      grant(abilityAt(entryId), sourceId);
+    if (listsAsAbility(entryId)) grant(abilityAt(entryId), sourceId);
   }
   for (const [handbookId, sourceIds] of unlocks.abilities) {
     const ability = abilityAt(handbookId);
-    for (const sourceId of sourceIds) grant(ability, sourceId);
-  }
-  for (const [abilityId, sourceIds] of abilityGrants) {
-    const ability = abilityAt(abilityId);
     for (const sourceId of sourceIds) grant(ability, sourceId);
   }
   for (const abilityId of bought) abilityAt(abilityId).bought = true;
@@ -802,6 +605,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const handbookSkills = collectSkillGrants(
     handbookEntries,
     inputs.grantChoices,
+    bought,
   );
   unresolvedChoices.push(
     ...handbookSkills.unresolved.map((id) => `handbook:${id}`),

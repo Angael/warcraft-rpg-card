@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 4,
+  "name": "Zhaara",
+  "raceId": "draenei",
+  "originId": "draenei__draenei_z_exodaru",
+  "classId": "lotr",
+  "pathId": "lotr_truciciel",
+  "characterImageUrl": "https://i.redd.it/pwyvqz9fvus31.jpg",
+  "background": "",
+  "faithOrPatron": "",
+  "affiliation": "",
+  "profession": "",
+  "madness": 1,
+  "phobias": "",
+  "manias": "",
+  "physicalAttributes": {
+    "age": 5000,
+    "height": "230 cm",
+    "weight": "80 kg",
+    "size": "Duży",
+    "gender": "Kobieta",
+    "appearance": ""
+  },
+  "experience": {
+    "level": 10,
+    "currentXP": 127.3999999999999,
+    "sessionRawXP": 0
+  },
+  "isCreated": true,
+  "classCreationChoices": {
+    "chosenStat": "",
+    "chosenAbility": "",
+    "advancedSkillPackage": "Mistrzostwo Broni Strzeleckiej (MBS) (1)",
+    "freePUBasic": 5
+  },
+  "raceCreationChoices": {},
+  "pathOptionIds": [
+    "pathOption:lotr:truciciel:9:wytrwaly_zielarz"
+  ],
+  "talentIds": [
+    "talent:lotr:5:dziedzictwo_zlodzieja",
+    "talent:lotr:10:zabojca_cieni"
+  ],
+  "grantChoices": {},
+  "characteristics": {
+    "WS": {
+      "base": 14,
+      "development": 5
+    },
+    "BS": {
+      "base": 24,
+      "development": 10
+    },
+    "STR": {
+      "base": 16,
+      "development": 5
+    },
+    "AGY": {
+      "base": 20,
+      "development": 5
+    },
+    "STA": {
+      "base": 22,
+      "development": 5
+    },
+    "INT": {
+      "base": 22,
+      "development": 10
+    },
+    "SPT": {
+      "base": 18,
+      "development": 0
+    },
+    "PER": {
+      "base": 18,
+      "development": 10
+    },
+    "CHA": {
+      "base": 20,
+      "development": 5
+    }
+  },
+  "skills": {
+    "akrobatyka": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "atletyka": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "blefowanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "jezdziectwo": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "kuglarstwo": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "majsterkowanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "mbs": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "otwieranie-zamkow": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "pierwsza-pomoc": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "plywanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "przekonywanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "przeszukiwanie": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "sztuka-przetrwania": {
+      "boughtLevels": [
+        1,
+        2,
+        3
+      ]
+    },
+    "wiedza-o-swiecie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "zastraszanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "zbieranie-informacji": {
+      "boughtLevels": [
+        1
+      ]
+    }
+  },
+  "abilities": [
+    {
+      "abilityId": "ability:zabojstwo:profesjonalny_zlodziej",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:zabojstwo:szczescie_zabojcy",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:mistrzostwo_cieni:znikniecie",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:walka:nieczyste_zagrywki",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:mistrzostwo_cieni:gwiazdy_cieni",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:ksiega_tajemnic_alchemicznych:specyficzne_wywary",
+      "bought": false,
+      "grantedBySourceIds": [
+        "v1:legacy-ability"
+      ]
+    },
+    {
+      "abilityId": "ability:ksiega_tajemnic_alchemicznych:doswiadczenie_polowe",
+      "bought": false,
+      "grantedBySourceIds": [
+        "v1:legacy-ability"
+      ]
+    }
+  ],
+  "abilityOrder": [
+    "ability:draenei:meczenski_zywot",
+    "ability:draenei_draenei_z_exodaru:dar_naaru",
+    "ability:zabojstwo:profesjonalny_zlodziej",
+    "ability:zabojstwo:szczescie_zabojcy",
+    "ability:mistrzostwo_cieni:znikniecie",
+    "ability:walka:nieczyste_zagrywki",
+    "ability:mistrzostwo_cieni:gwiazdy_cieni",
+    "ability:ksiega_tajemnic_alchemicznych:herbalizm",
+    "ability:zabojstwo:trucizny_na_bronie",
+    "ability:ksiega_tajemnic_alchemicznych:specyficzne_wywary",
+    "ability:ksiega_tajemnic_alchemicznych:doswiadczenie_polowe",
+    "pathOption:lotr:truciciel:1:trwale_trucizny",
+    "pathOption:lotr:truciciel:4:zestaw_malego_alchemika",
+    "pathOption:lotr:truciciel:4:2_wybrane_mikstury_pierwszego_poziomu",
+    "pathOption:lotr:truciciel:9:wytrwaly_zielarz",
+    "talent:lotr:5:dziedzictwo_zlodzieja",
+    "talent:lotr:10:zabojca_cieni",
+    "pathOption:lotr:truciciel:1:podstawy_alchemii"
+  ],
+  "permanentBonuses": [],
+  "bumBonusFromEquipment": 0,
+  "alchemy": {
+    "knownRecipeIds": [
+      "recipe:0:mikstura_prawdziwego_spokoju",
+      "recipe:0:mikstura_wewnetrznej_spojnosci",
+      "recipe:0:mikstura_plonacej_bramy",
+      "recipe:0:mikstura_niewidzialnosci",
+      "recipe:0:mikstura_pustynnego_zaru",
+      "recipe:0:mikstura_zlodowacenia",
+      "recipe:0:mikstura_wewnetrznego_ciepla",
+      "recipe:0:chlodnik",
+      "recipe:1:mikstura_lewitacji",
+      "recipe:1:mikstura_magicznego_oczyszczenia",
+      "recipe:1:prosta_trucizna",
+      "recipe:1:mniejsza_mikstura_leczaca",
+      "recipe:2:mikstura_leczenia",
+      "recipe:1:mniejsza_mikstura_energii",
+      "recipe:1:mikstura_eksplozji",
+      "recipe:2:mikstura_energii",
+      "recipe:1:mikstura_fotosyntezy",
+      "recipe:1:mikstura_mgly",
+      "recipe:1:srodek_usypiajacy",
+      "recipe:2:butelka_feromonow"
+    ],
+    "completedQuestIds": [
+      "alchemy:quest:zielarz_adept"
+    ],
+    "ingredientStockById": {
+      "ingredient:dziki_zelaznokwiat": 7,
+      "ingredient:sine_ziele": 1,
+      "ingredient:krolewski_mago_kwiat": 1,
+      "ingredient:sloneczna_trawa": 3,
+      "ingredient:rog_wrzosca": 5,
+      "ingredient:korzen_zyciodajny": 9,
+      "ingredient:platki_marzen": 3,
+      "ingredient:korzen_ziemny": 3
+    },
+    "brewedPotionStockByRecipeId": {
+      "recipe:1:srodek_usypiajacy": 3,
+      "recipe:1:mikstura_magicznego_oczyszczenia": 1,
+      "recipe:2:mikstura_energii": 5,
+      "recipe:1:prosta_trucizna": 1,
+      "recipe:1:mikstura_eksplozji": 2,
+      "recipe:2:mikstura_leczenia": 3
+    },
+    "herbalismPrepSpentTotal": 15,
+    "alchemyPreparationPoints": 0,
+    "unlockedPerkIds": [
+      "alchemy:perk:herbalism_commonness_minus_5"
+    ]
+  },
+  "weapons": [
+    {
+      "name": "Kusza",
+      "hitModifier": 0,
+      "notes": "Trafienie strzałem podstawowym tą bronią z 3 stopniami sukcesu zapewnia penetrację 2 punktu Pancerza 30 srebra 1 j.",
+      "weight": 1,
+      "type": "ranged",
+      "count": 1,
+      "damage": "d8+1/10 PER"
+    }
+  ],
+  "equipment": {
+    "currency": {
+      "copper": 56,
+      "silver": 47,
+      "gold": 1
+    },
+    "encumbrance": 0,
+    "inventoryNotes": "40 bełtów Dynamit 17 4,25 j Kusza 1 J 1x Wytrych 1x Lina (20 metrów) prowiant na 6 dni Odznaka dwóch mieczy - glait adepci Sary Ladimore Pokrzywa na herbatę 1,8 kg marchwi 2j 2kg ziemniaków 2j 3/6 zatrutych Tani sikacz Miecz Skórzane rękawice Skrzynka z srebrnymi monetami Pierścionek 5 lasek dynamitu 0,5 jednostki Szpadel Świecunia Mały zakrwawiony niebieski kamyk 2xpiasek amantytowy Szkielet cały zapis run na kartce z jednym stopniem porażki - wyrzuciłam 35, a próg 34 Amantyt Statuetka ,",
+    "items": [
+      {
+        "description": "Auto-sync alchemii (ingredient:dziki_zelaznokwiat)",
+        "quantity": 7,
+        "weight": 0.05,
+        "name": "Składnik: Dziki Żelaznokwiat"
+      },
+      {
+        "description": "Auto-sync alchemii (ingredient:korzen_zyciodajny)",
+        "name": "Składnik: Korzeń Życiodajny",
+        "quantity": 9,
+        "weight": 0.05
+      },
+      {
+        "name": "Mikstura: Prosta Trucizna",
+        "description": "Auto-sync alchemii (recipe:1:prosta_trucizna)",
+        "quantity": 1,
+        "weight": 0.25
+      },
+      {
+        "weight": 0.05,
+        "name": "Składnik: Królewski Mago-kwiat",
+        "description": "Auto-sync alchemii (ingredient:krolewski_mago_kwiat)",
+        "quantity": 1
+      },
+      {
+        "weight": 0.25,
+        "quantity": 2,
+        "description": "Auto-sync alchemii (recipe:1:mikstura_eksplozji)",
+        "name": "Mikstura: Mikstura Eksplozji"
+      },
+      {
+        "description": "Auto-sync alchemii (recipe:1:mikstura_magicznego_oczyszczenia)",
+        "quantity": 1,
+        "name": "Mikstura: Mikstura Magicznego Oczyszczenia",
+        "weight": 0.25
+      },
+      {
+        "name": "Mikstura: Mikstura Lecząca",
+        "quantity": 3,
+        "weight": 0.25,
+        "description": "Auto-sync alchemii (recipe:2:mikstura_leczenia)"
+      },
+      {
+        "weight": 0.25,
+        "description": "Auto-sync alchemii (recipe:2:mikstura_energii)",
+        "quantity": 5,
+        "name": "Mikstura: Mikstura Energii"
+      },
+      {
+        "quantity": 3,
+        "description": "Auto-sync alchemii (ingredient:sloneczna_trawa)",
+        "weight": 0.05,
+        "name": "Składnik: Słoneczna Trawa"
+      },
+      {
+        "description": "Auto-sync alchemii (ingredient:platki_marzen)",
+        "weight": 0.05,
+        "quantity": 3,
+        "name": "Składnik: Płatki Marzeń"
+      },
+      {
+        "quantity": 5,
+        "name": "Składnik: Róg Wrzośca",
+        "description": "Auto-sync alchemii (ingredient:rog_wrzosca)",
+        "weight": 0.05
+      },
+      {
+        "description": "Auto-sync alchemii (ingredient:korzen_ziemny)",
+        "weight": 0.05,
+        "name": "Składnik: Korzeń Ziemny",
+        "quantity": 3
+      },
+      {
+        "quantity": 3,
+        "weight": 0.25,
+        "name": "Mikstura: Środek Usypiający",
+        "description": "Auto-sync alchemii (recipe:1:srodek_usypiajacy)"
+      },
+      {
+        "name": "Składnik: Sine Ziele",
+        "weight": 0.05,
+        "quantity": 1,
+        "description": "Auto-sync alchemii (ingredient:sine_ziele)"
+      }
+    ],
+    "armor": [
+      {
+        "slot": "Głowa",
+        "name": "Skórzany ",
+        "notes": "",
+        "armorValue": 0.5,
+        "weight": 0
+      },
+      {
+        "weight": 0,
+        "armorValue": 0.5,
+        "name": "Skórzany",
+        "slot": "Tułów",
+        "notes": ""
+      },
+      {
+        "notes": "",
+        "name": "Skórzany",
+        "slot": "Ręce",
+        "weight": 0,
+        "armorValue": 0.5
+      },
+      {
+        "name": "Skórzany",
+        "weight": 0,
+        "armorValue": 0.5,
+        "slot": "Nogi",
+        "notes": ""
+      },
+      {
+        "armorValue": 0,
+        "notes": "",
+        "name": "",
+        "weight": 0,
+        "slot": "Głowa"
+      },
+      {
+        "notes": "",
+        "slot": "Tułów",
+        "weight": 0,
+        "armorValue": 0,
+        "name": ""
+      },
+      {
+        "notes": "",
+        "slot": "Ręce",
+        "weight": 0,
+        "armorValue": 0,
+        "name": ""
+      },
+      {
+        "slot": "Nogi",
+        "armorValue": 0,
+        "name": "",
+        "notes": "",
+        "weight": 0
+      }
+    ]
+  },
+  "resources": {
+    "health": 17,
+    "energy": 12,
+    "stamina": 6,
+    "preparationPoints": 2,
+    "destinyPoints": 0,
+    "energyName": "Energia",
+    "other": {
+      "name": "",
+      "current": 0,
+      "max": 0
+    }
+  },
+  "combat": {
+    "resistance": 0,
+    "reactions": 1,
+    "initiative": 0
+  },
+  "notes": [
+    {
+      "id": "5f380e32-0df9-4e16-a404-c173fb262ee9",
+      "title": "Notatka 6.11.2026",
+      "content": "Ramia - wolna Danisa - mąż śpi 60 lat",
+      "createdAt": "2026-11-06T19:22:04.207Z"
+    },
+    {
+      "id": "54875165-f29e-4086-b900-b03915d959fc",
+      "title": "Notatka 29.08.2026",
+      "content": "Nekromantów trzech 1. 2. 3. Z północy wyciągali ludzi i stąd tyle imigrantów",
+      "createdAt": "2026-08-29T17:46:45.769Z"
+    },
+    {
+      "id": "270072a7-577f-40b5-ab43-5a52c19962c7",
+      "title": "Notatka 31.07.2026",
+      "content": "Słoneczna trawa Płatki marzeń Sine ziele",
+      "createdAt": "2026-07-31T19:12:39.168Z"
+    },
+    {
+      "id": "bbb12dc9-2f06-4aa5-9c2e-baf74612c6c2",
+      "title": "Notatka 24.07.2026",
+      "content": "-5 do akcji Róg wrzośca Korzeń życiodajny Królewski magokwiat Dygotek - Sven nienawidzi",
+      "createdAt": "2026-07-24T17:31:43.653Z"
+    },
+    {
+      "id": "9a9507aa-2a92-4f1f-b374-de73b27df964",
+      "title": "Notatka 16.06.2026",
+      "content": "Valorous - spaczony druid Gdzie przepadłeś Stilbao Stara niania w Ravenhill Oliver Harris -worgen alchemik",
+      "createdAt": "2026-06-16T18:11:22.025Z"
+    },
+    {
+      "id": "3a2f8b18-73b7-45d7-a5dd-3a69a6e0623b",
+      "title": "Notatka 20.03.2026",
+      "content": "+5 na wszystkie akcje -5 godzin",
+      "createdAt": "2026-03-20T19:44:17.518Z"
+    }
+  ],
+  "scratchNotes": "Szaleństwo: 1",
+  "modifiers": [],
+  "customSkillRanks": {},
+  "migration": {
+    "from": 1,
+    "at": "2026-12-04T00:00:00.000Z",
+    "report": [
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "kuglarstwo",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "otwieranie-zamkow",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "blefowanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "zbieranie-informacji",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "pierwsza-pomoc",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "majsterkowanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "mbs",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "sztuka-przetrwania",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 3
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "przekonywanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "atletyka",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "jezdziectwo",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "plywanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "przeszukiwanie",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "wiedza-o-swiecie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "akrobatyka",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "zastraszanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "legacyAbility",
+        "id": "school:prawa_mikstur:specyficzne_wywary",
+        "oldValue": "owned",
+        "newValue": "owned",
+        "action": "keptAsLegacyAbility"
+      },
+      {
+        "kind": "legacyAbility",
+        "id": "school:prawa_mikstur:doswiadczenie_polowe",
+        "oldValue": "owned",
+        "newValue": "owned",
+        "action": "keptAsLegacyAbility"
+      },
+      {
+        "kind": "abilityDerived",
+        "id": "school:mistrzostwo_cieni:gwiazdy_cieni:puCost",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "derived"
+      }
+    ]
+  }
+}

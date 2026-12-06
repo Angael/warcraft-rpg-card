@@ -9,8 +9,8 @@ import { resolveAbility } from "@/domain/abilities/handbookAbilities";
  * skill ranks, bonuses and chances, resource maxima, current resources, PU
  * pools and spending, and the ability list. Every difference must be on the
  * commented allowlist below. The migrated saves and reports are committed
- * (__fixtures__/v3-saves) and must not change unnoticed. __fixtures__/v2-saves
- * keeps the v2 form production saves have (frozen; read through v2→v3). No v1 ability
+ * (__fixtures__/v4-saves) and must not change unnoticed. __fixtures__/v2-saves
+ * and v3-saves keep the older forms (frozen; read through v2→v3→v4). No v1 ability
  * school or circle may be lost.
  */
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
@@ -70,17 +70,28 @@ const MIGRATED_AT = "2026-12-04T00:00:00.000Z";
 // v1View), so a v1 text edit no longer shows here. Sali's dropped "Forma
 // Kobry" / "Orzeźwienie" edits are checked by the "moves … into their
 // notes" test below and the committed report snapshot.
+// Save v4 (#35 PR B): Truciciel's level-1 "Podstawy Alchemii" is a handbook
+// path option with its own text (book access, Herbalizm, 2 recipes), so the
+// sheet lists it as an ability card like every other named path feature
+// (domain/engine/progression.ts › listsAsAbility). v1 bundled it into the
+// cardless "Podstawy Truciciela" decision. Nothing it grants changed.
+const PODSTAWY_ALCHEMII = {
+  "abilities.pathOption:lotr:truciciel:1:podstawy_alchemii.bought":
+    "listed as a path ability card since save v4 (granted, not bought)",
+  "abilities.pathOption:lotr:truciciel:1:podstawy_alchemii.puCost":
+    "listed as a path ability card since save v4 (no PU cost)",
+};
 const ALLOWLIST: Record<keyof typeof SAVES, Record<string, string>> = {
   dalinar: {},
   // Her hat: v1 `INT.temporary: 7` becomes an equipment modifier; the INT
   // total is unchanged.
   sali: {},
-  zhaara: {},
+  zhaara: PODSTAWY_ALCHEMII,
   "export-dalinar": {},
   "export-sali": {},
   "export-sali-copy": {},
-  "export-zhaara": {},
-  "export-zhaara-copy": {},
+  "export-zhaara": PODSTAWY_ALCHEMII,
+  "export-zhaara-copy": PODSTAWY_ALCHEMII,
 };
 
 type View = Record<string, number | string | boolean>;
@@ -266,10 +277,10 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       );
       await expect(
         `${JSON.stringify({ ...saveV2, migration }, null, 2)}\n`,
-      ).toMatchFileSnapshot(`./__fixtures__/v3-saves/${name}.json`);
+      ).toMatchFileSnapshot(`./__fixtures__/v4-saves/${name}.json`);
       await expect(
         `${JSON.stringify(saveV2.migration?.report, null, 2)}\n`,
-      ).toMatchFileSnapshot(`./__fixtures__/v3-saves/${name}.report.json`);
+      ).toMatchFileSnapshot(`./__fixtures__/v4-saves/${name}.report.json`);
     });
 
     it(`moves ${name}'s hand-edited ability texts into their notes verbatim, unless the rules show them`, () => {

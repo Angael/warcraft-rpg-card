@@ -2,6 +2,8 @@ import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
 import { isHandbookAbilityId } from "@/domain/abilities/handbookAbilities";
 import { isZandalariLoaId } from "@/domain/character/zandalariLoaIds";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { grantedPathOptionIds } from "@/domain/engine/progression";
+import { mapV1Decisions } from "@/domain/save/v1Decisions";
 import {
   calculateAlchemyPreparationPoints,
   calculateCharge,
@@ -13,15 +15,7 @@ import {
   calculateRun,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import {
-  getPathDecisionForLevel,
-  replacePathDecisionRecord,
-} from "@/lib/classPathDecisions";
 import { getOriginId } from "@/lib/raceAbilityBook";
-import {
-  getTalentDecisionForTier,
-  replaceTalentDecisionRecord,
-} from "@/lib/talentDecisions";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import {
   type CharacterAlchemyState,
@@ -33,17 +27,17 @@ import {
   normalizeCharacterNotes,
   validateCharacter,
 } from "@/types/character";
-import type {
-  PathDecisionRecord,
-  RaceCreationChoices,
-} from "@/types/classProgression";
+import type { RaceCreationChoices } from "@/types/classProgression";
 import { SIZES, type Size, isClassId } from "@/types/enums";
 import {
   type GrantLedger,
   createEmptyGrantLedger,
 } from "@/types/grants/unified";
 import type { Ability } from "@/types/schemas";
-import type { TalentDecisionRecord } from "@/types/talentProgression";
+import type {
+  V1PathDecisionRecord,
+  V1TalentDecisionRecord,
+} from "@/types/v1Decisions";
 
 const normalizeSize = (size: string): Size => {
   if (SIZES.includes(size as Size)) {
@@ -75,8 +69,8 @@ export const normalizeNonNegativeValue = (value: number): number => {
 };
 
 const normalizePathDecisionRecord = (
-  record: PathDecisionRecord,
-): PathDecisionRecord => ({
+  record: V1PathDecisionRecord,
+): V1PathDecisionRecord => ({
   ...record,
   pathId: record.pathId ?? "",
   classId: isClassId(record.classId) ? record.classId : "",
@@ -92,8 +86,8 @@ const normalizePathDecisionRecord = (
 });
 
 const normalizeTalentDecisionRecord = (
-  record: TalentDecisionRecord,
-): TalentDecisionRecord => ({
+  record: V1TalentDecisionRecord,
+): V1TalentDecisionRecord => ({
   ...record,
   classId: isClassId(record.classId) ? record.classId : "",
   notes: record.notes ?? [],
@@ -352,26 +346,20 @@ export const applyDerivedFields = (character: Character): Character => {
     : {};
   const pathDecisionHistory = Array.isArray(character.pathDecisionHistory)
     ? character.pathDecisionHistory.map((record) =>
-        normalizePathDecisionRecord(record as PathDecisionRecord),
+        normalizePathDecisionRecord(record as V1PathDecisionRecord),
       )
     : [];
+  // v1 open decisions: v4 derives them from the level; kept as read.
   const pendingPathDecisions = Array.isArray(character.pendingPathDecisions)
-    ? character.pendingPathDecisions.map((decision) => ({
-        ...decision,
-        pathId: decision.pathId ?? "",
-        classId: isClassId(decision.classId) ? decision.classId : "",
-      }))
+    ? [...character.pendingPathDecisions]
     : [];
   const talentDecisionHistory = Array.isArray(character.talentDecisionHistory)
     ? character.talentDecisionHistory.map((record) =>
-        normalizeTalentDecisionRecord(record as TalentDecisionRecord),
+        normalizeTalentDecisionRecord(record as V1TalentDecisionRecord),
       )
     : [];
   const pendingTalentDecisions = Array.isArray(character.pendingTalentDecisions)
-    ? character.pendingTalentDecisions.map((decision) => ({
-        ...decision,
-        classId: isClassId(decision.classId) ? decision.classId : "",
-      }))
+    ? [...character.pendingTalentDecisions]
     : [];
   const normalizedAbilities = {
     ...character.abilities,
@@ -440,7 +428,15 @@ export const applyDerivedFields = (character: Character): Character => {
   );
   const alchemyPreparationMax = Math.max(
     0,
-    calculateAlchemyPreparationPoints(intValue, pathDecisionHistory),
+    calculateAlchemyPreparationPoints(
+      intValue,
+      grantedPathOptionIds({
+        classId: resolvedClassId,
+        pathId: resolvedPathId,
+        experience: character.experience,
+        ...mapV1Decisions(pathDecisionHistory, talentDecisionHistory),
+      }),
+    ),
   );
   const normalizedAlchemyPreparationPoints = Math.min(
     normalizeResourceValue(normalizedAlchemy.alchemyPreparationPoints),
@@ -541,93 +537,19 @@ export const applyDerivedFields = (character: Character): Character => {
     pendingPathDecisions,
     talentDecisionHistory,
     pendingTalentDecisions,
+    pathOptionIds: [],
+    talentIds: [],
+    grantChoices: {},
   };
-};
-
-const reconcileHistoricalDecisionGrants = (character: Character): Character => {
-  let next = { ...character };
-
-  const orderedPathRecords = [...next.pathDecisionHistory].sort(
-    (a, b) => a.level - b.level,
-  );
-  for (const record of orderedPathRecords) {
-    const decisionDef = getPathDecisionForLevel(
-      record.classId,
-      record.pathId,
-      record.level,
-    );
-    if (!decisionDef) continue;
-
-    const selectedOptionIds = record.selectedOptions.map(
-      (option) => option.optionId,
-    );
-    const hasAllSelectedOptions = selectedOptionIds.every((selectedOptionId) =>
-      decisionDef.options.some(
-        (option) => option.optionId === selectedOptionId,
-      ),
-    );
-    if (!hasAllSelectedOptions) continue;
-
-    const selectedParametersByOption = Object.fromEntries(
-      record.selectedOptions.map((option) => [
-        option.optionId,
-        option.selectedParameters ?? {},
-      ]),
-    );
-
-    next = replacePathDecisionRecord(
-      next,
-      {
-        decisionId: record.decisionId,
-        pathId: record.pathId,
-        classId: record.classId,
-        level: record.level,
-        chooseCount: decisionDef.chooseCount,
-        options: decisionDef.options,
-      },
-      record,
-      selectedOptionIds,
-      selectedParametersByOption,
-    );
-  }
-
-  const orderedTalentRecords = [...next.talentDecisionHistory].sort(
-    (a, b) => a.tier - b.tier,
-  );
-  for (const record of orderedTalentRecords) {
-    const decisionDef = getTalentDecisionForTier(record.classId, record.tier);
-    if (!decisionDef) continue;
-    if (
-      !decisionDef.options.some(
-        (option) => option.optionId === record.selectedOption.optionId,
-      )
-    ) {
-      continue;
-    }
-
-    next = replaceTalentDecisionRecord(
-      next,
-      {
-        decisionId: record.decisionId,
-        classId: record.classId,
-        tier: record.tier,
-        chooseCount: 1,
-        options: decisionDef.options,
-      },
-      record,
-      record.selectedOption.optionId,
-    );
-  }
-
-  return next;
 };
 
 export const normalizeAndReconcileCharacter = (
   character: Character,
 ): Character => {
-  const normalized = applyDerivedFields(character);
-  const reconciled = reconcileHistoricalDecisionGrants(normalized);
-  return applyDerivedFields(reconciled);
+  // v1 re-applied path and talent decision grants to the stored ledger here
+  // with the v1 path data; that data is gone (#35 PR B), so the stored ledger
+  // is taken as the v1 save wrote it.
+  return applyDerivedFields(character);
 };
 
 const asCharacterRecord = (value: unknown): Record<string, unknown> | null => {
