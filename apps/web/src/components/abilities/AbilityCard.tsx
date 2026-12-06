@@ -408,6 +408,7 @@ export function AbilityCard({
       <header className={s.head}>
         <div className={s.titleBlock}>
           <h4 className={s.name}>
+            {isSpell ? null : <Leaf size={15} className={s.leaf} aria-hidden />}
             {ability.name || "Nowa zdolność"}
             {isCustom ? (
               <Tooltip label="Zdolność własna (spoza podręcznika)">
@@ -468,7 +469,6 @@ export function AbilityCard({
   if (!isSpell)
     return (
       <article className={cx(s.inscription, isBattle && s.battle)}>
-        <Leaf size={15} className={s.leaf} aria-hidden />
         <div className={s.main}>{body}</div>
       </article>
     );

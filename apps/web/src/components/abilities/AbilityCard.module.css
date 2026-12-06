@@ -25,7 +25,6 @@
 
 .leaf {
   flex: none;
-  margin-top: 4px;
   color: var(--tone-magic);
 }
 
