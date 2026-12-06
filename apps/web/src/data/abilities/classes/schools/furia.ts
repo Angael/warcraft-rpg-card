@@ -26,12 +26,12 @@ export const SCHOOL_FURIA = {
     kulturystyka: {
       id: "school:furia:kulturystyka",
       name: "Kulturystyka",
-      description: `[Wymagania: umiejętność podstawowa Atletyka (3)]
-Wojownik jest niezrównanym siłaczem. Otrzymuje dodatkowe bonusy zależne od wartości swojej Siły (STR).
+      description: `Wojownik jest niezrównanym siłaczem. Otrzymuje dodatkowe bonusy zależne od wartości swojej Siły (STR).
 30 STR: Kiedy wykonujesz rzut na atletykę, możesz wybrać by rzucić 2 razy i skorzystać z lepszego rzutu. Efekt może wystąpić maksymalnie raz na godzinę.
 35 STR: Możesz zużyć dodatkowo 2 punkty Kondycji, by twoja akcja „Szarża” zadała podwójne obrażenia przeszkodom, takim jak drzwi czy ściany.
 40 STR: Zwiększa Maksymalne Obciążenie Wojownika o 4 j.
 45 STR: Możesz używać 2 rzutów i wybierać korzystniejszy, przy każdym rzucie na sukces „Atletyki”, a nie tylko raz na godzinę.`,
+      requirements: ["umiejętność podstawowa Atletyka (3)"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -120,8 +120,8 @@ Szansa: 75% (porażka zabiera cały koszt Życia)`,
     pragnienie_zmiazdzenia: {
       id: "school:furia:pragnienie_zmiazdzenia",
       name: "Pragnienie Zmiażdżenia",
-      description: `[Wymagania: poziom 15; „Pragnienie Juchy”]
-Kiedy skupiasz swoją furię na celu, nie liczy się czy jest to lekko opancerzony mag czy też olbrzymi smok. Kiedy zużywasz ładunki „Juchy” możesz wybrać, by zamiast otrzymać punkty Gniewu móc z większą łatwością przebijać się przez ciężko uzbrojone cele – dla 4 twoich kolejnych akcji ofensywnych, które zadadzą celowi obrażenia (wykonano rzut na obrażenia), wartość Pancerza celu będzie liczyła się jako 4 (chyba, że wartość Pancerza celu jest mniejsza).`,
+      description: `Kiedy skupiasz swoją furię na celu, nie liczy się czy jest to lekko opancerzony mag czy też olbrzymi smok. Kiedy zużywasz ładunki „Juchy” możesz wybrać, by zamiast otrzymać punkty Gniewu móc z większą łatwością przebijać się przez ciężko uzbrojone cele – dla 4 twoich kolejnych akcji ofensywnych, które zadadzą celowi obrażenia (wykonano rzut na obrażenia), wartość Pancerza celu będzie liczyła się jako 4 (chyba, że wartość Pancerza celu jest mniejsza).`,
+      requirements: ["poziom 15; „Pragnienie Juchy”"],
       isPassive: true,
       puCost: 1,
       krag: 3,
@@ -138,7 +138,7 @@ Kiedy skupiasz swoją furię na celu, nie liczy się czy jest to lekko opancerzo
     grad_ciosow: {
       id: "school:furia:grad_ciosow",
       name: "Grad Ciosów",
-      description: `W tej turze możesz wykonać 3 darmowe ataki podstawowe przy użyciu broni [trzymanej w jednej ręce, do walki w zwarciu]. Szansa na trafienie każdego z tych ataków jest mniejsza o 30. Można użyć raz na 4 tury.
+      description: `W tej turze możesz wykonać 3 darmowe ataki podstawowe przy użyciu broni (trzymanej w jednej ręce, do walki w zwarciu). Szansa na trafienie każdego z tych ataków jest mniejsza o 30. Można użyć raz na 4 tury.
 
 Typ: wzmocnienie
 Czas rzucania: 0,5 tury
@@ -160,14 +160,14 @@ Szansa: pewne`,
     gniewne_uderzenia: {
       id: "school:furia:gniewne_uderzenia",
       name: "Gniewne Uderzenia",
-      description: `[Wymagania: poziom 15]
-Uderzasz wroga w zwarciu. Jeśli zostanie on trafiony przez tę zdolność [niezależnie czy zniweczy atak czy nie], Wojownik generuje 4 punkty Gniewu. Można użyć raz na 4 tury. Można użyć w turze obok ataku podstawowego.
+      description: `Uderzasz wroga w zwarciu. Jeśli zostanie on trafiony przez tę zdolność (niezależnie czy zniweczy atak czy nie), Wojownik generuje 4 punkty Gniewu. Można użyć raz na 4 tury. Można użyć w turze obok ataku podstawowego.
 
 Typ: uderzenie
 Obrażenia: 1d8+1/20 STR
 Czas rzucania: 0,5 tury
 Koszt: brak
 Szansa: WS+MBB`,
+      requirements: ["poziom 15"],
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -184,8 +184,8 @@ Szansa: WS+MBB`,
     masywne_ciecie: {
       id: "school:furia:masywne_ciecie",
       name: "Masywne Cięcie",
-      description: `[Brak kosztu PU; Wymagania: poziom 15, zdolność „Rozpłatanie”]
-Usuwa karę do szansy na trafienie oraz trafienie krytyczne „Rozpłatania”, oraz zmniejsza koszt użycia dla broni dwuręcznej do 3 Gniewu.`,
+      description: `Usuwa karę do szansy na trafienie oraz trafienie krytyczne „Rozpłatania”, oraz zmniejsza koszt użycia dla broni dwuręcznej do 3 Gniewu.`,
+      requirements: ["poziom 15, zdolność „Rozpłatanie”"],
       isPassive: true,
       puCost: 0,
       krag: 3,

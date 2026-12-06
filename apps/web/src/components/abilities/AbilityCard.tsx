@@ -1,21 +1,67 @@
 /**
- * Why: one owned ability on the sheet: the rule text (a transformation's own
- * text when a path replaced it), its stats with the rules' changes marked, one
- * line per changing source, and the player's note under it. A catalog
- * ability is never edited, only annotated; a custom one has an editor.
+ * Why: one owned ability on the sheet. An ability with a roll or core stats is a spell card: a side
+ * column with the success chance (orange percentage, its calculation on hover) and the core stats
+ * in a fixed order (one row per cost resource, cast time, cooldown, range); the rule text (a
+ * transformation's own text when a path replaced it), the other stats, one line per changing
+ * source and the player's note on the right. A passive without stats is a frameless inscription.
+ * A catalog ability is never edited, only annotated; a custom one has an editor.
  * Use in: AbilityList (manage and battle views).
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
-import { AbilityStats } from "@/components/abilities/AbilityStats";
-import { abilityTextView } from "@/components/abilities/abilityText";
+import { renderDamageTags } from "@/components/abilities/DamageTagText";
+import {
+  type CostPart,
+  RESOURCE_TONE,
+  type ResourceKey,
+  SIDE_FIELDS,
+  type SideField,
+  hasSpellStats,
+  isEmptyValue,
+  splitCost,
+  splitSpellStats,
+  withRangeUnit,
+} from "@/components/abilities/abilitySpellStats";
+import {
+  type AbilityTextStat,
+  abilityTextView,
+} from "@/components/abilities/abilityText";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
-import { FormulaText } from "@/components/shared/FormulaText";
+import {
+  FormulaBreakdown,
+  FormulaText,
+  useFormulaValues,
+} from "@/components/shared/FormulaText";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
+import {
+  type ChanceBonus,
+  type FormulaSegment,
+  type FormulaValues,
+  resolveChance,
+  resolveFormulas,
+} from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Group, IconButton, Stack, Text, Tooltip, UiTile } from "@/ui";
-import { Edit3, Pencil, StickyNote, Trash2 } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { Group, IconButton, Tooltip, cx } from "@/ui";
+import {
+  Crosshair,
+  Droplet,
+  Edit3,
+  Flame,
+  Footprints,
+  Gem,
+  Hand,
+  Heart,
+  Hourglass,
+  Leaf,
+  type LucideIcon,
+  Pencil,
+  RotateCcw,
+  StickyNote,
+  Trash2,
+  Trophy,
+} from "lucide-react";
+import { type ReactNode, useCallback, useMemo, useState } from "react";
+import s from "./AbilityCard.module.css";
 
 interface AbilityCardProps {
   abilityIndex: number;
@@ -28,8 +74,241 @@ interface AbilityCardProps {
   variant?: "default" | "battle";
   /** No delete/edit (battle view, abilities the save doesn't list yet). */
   readOnly?: boolean;
-  /** The note can be written (manage view, listed or granted abilities). */
+  /** The note can be written (counters, GM changes): on in every view. */
   noteEditable?: boolean;
+  /** Override the character's formula values (stories). */
+  values?: FormulaValues | null;
+}
+
+const FIELD_ICONS: Record<Exclude<SideField, "cost">, LucideIcon> = {
+  castTime: Hourglass,
+  cooldown: RotateCcw,
+  range: Crosshair,
+};
+
+const RESOURCE_ICONS: Record<ResourceKey, LucideIcon> = {
+  energy: Droplet,
+  stamina: Footprints,
+  preparation: Hand,
+  rage: Flame,
+  health: Heart,
+  triumph: Trophy,
+  other: Gem,
+};
+
+type Formula = Extract<FormulaSegment, { type: "formula" }>;
+
+/** A stat value with formulas replaced by numbers, as plain text: the row's own tooltip explains it. */
+const resolvePlain = (value: string, values: FormulaValues | null) => {
+  if (!values) return { text: value, formulas: [] as Formula[] };
+  const segments = resolveFormulas(value, values, true);
+  return {
+    text: segments
+      .map((seg) => (seg.type === "text" ? seg.text : seg.result))
+      .join(""),
+    formulas: segments.filter((seg): seg is Formula => seg.type === "formula"),
+  };
+};
+
+function ChangedNote({ stat }: { stat?: AbilityTextStat }) {
+  if (!stat?.changed) return null;
+  return (
+    <p className={s.hintChanged}>
+      Zmienione: {stat.changed.sources.join(", ")}
+      {stat.changed.was ? ` (w podręczniku: ${stat.changed.was})` : ""}
+    </p>
+  );
+}
+
+/** Success chance as an orange percentage; hover shows how it is built. "Pewne" shows nothing. */
+function SpellChance({
+  stat,
+  chanceBonuses,
+  values,
+}: {
+  stat?: AbilityTextStat;
+  chanceBonuses?: readonly ChanceBonus[];
+  values: FormulaValues | null;
+}) {
+  if (!stat) return <span className={s.noRoll}>bez rzutu</span>;
+  const raw = stat.value.trim();
+  const seg = values
+    ? resolveChance(raw, values, chanceBonuses).find(
+        (part): part is Formula => part.type === "formula",
+      )
+    : undefined;
+  if (!seg && /^pewn/i.test(raw)) return null;
+  const number = seg ? seg.result : raw;
+  const isNumber = /^-?\d+([,.]\d+)?$/.test(number);
+  return (
+    <Tooltip
+      kicker="Szansa na sukces"
+      {...(seg
+        ? { content: <FormulaBreakdown segment={seg} /> }
+        : { title: raw })}
+    >
+      <span className={cx(s.chance, !isNumber && s.chanceText)}>
+        {number}
+        {isNumber ? <small>%</small> : null}
+      </span>
+    </Tooltip>
+  );
+}
+
+function FactTooltip({
+  label,
+  value,
+  formulas,
+  stat,
+  children,
+}: {
+  label: string;
+  value: string;
+  formulas: Formula[];
+  stat?: AbilityTextStat;
+  children: ReactNode;
+}) {
+  return (
+    <Tooltip
+      kicker={label}
+      content={
+        <div className={s.hint}>
+          <strong className={s.hintValue}>{value}</strong>
+          {formulas.map((formula, i) => (
+            <FormulaBreakdown key={i} segment={formula} />
+          ))}
+          <ChangedNote stat={stat} />
+        </div>
+      }
+    >
+      {children}
+    </Tooltip>
+  );
+}
+
+function CostRow({
+  part,
+  stat,
+  values,
+}: {
+  part: CostPart;
+  stat?: AbilityTextStat;
+  values: FormulaValues | null;
+}) {
+  const Icon = RESOURCE_ICONS[part.resource];
+  const full = resolvePlain(part.text, values);
+  const shown = part.amount
+    ? resolvePlain(part.amount, values).text
+    : full.text;
+  return (
+    <FactTooltip
+      label="Koszt zdolności"
+      value={full.text}
+      formulas={full.formulas}
+      stat={stat}
+    >
+      <div
+        className={s.fact}
+        data-tone={RESOURCE_TONE[part.resource]}
+        data-changed={stat?.changed ? true : undefined}
+      >
+        <Icon size={13} aria-hidden />
+        <span className={s.factValue}>
+          {shown}
+          <span className={s.srOnly}> ({full.text})</span>
+        </span>
+      </div>
+    </FactTooltip>
+  );
+}
+
+function SideFacts({
+  side,
+  values,
+}: {
+  side: ReturnType<typeof splitSpellStats>["side"];
+  values: FormulaValues | null;
+}) {
+  return (
+    <div className={s.facts}>
+      {SIDE_FIELDS.flatMap(({ field, label }) => {
+        const stat = side[field];
+        const empty = isEmptyValue(stat?.value);
+        if (field === "cost" && stat && !empty)
+          return splitCost(stat.value).map((part, i) => (
+            <CostRow
+              key={`cost-${i}`}
+              part={part}
+              stat={stat}
+              values={values}
+            />
+          ));
+        const Icon = field === "cost" ? Droplet : FIELD_ICONS[field];
+        const raw = stat
+          ? field === "range"
+            ? withRangeUnit(stat.value)
+            : stat.value
+          : "";
+        const { text, formulas } = resolvePlain(raw, values);
+        // "raz na 5 tur" fits the column as "5 tur"; the tooltip keeps the full wording.
+        const shown =
+          field === "cooldown" ? text.replace(/^raz na (?=\d)/, "") : text;
+        return [
+          <FactTooltip
+            key={field}
+            label={label}
+            value={empty ? "brak" : text}
+            formulas={formulas}
+            stat={stat}
+          >
+            <div
+              className={s.fact}
+              data-empty={empty || undefined}
+              data-changed={stat?.changed ? true : undefined}
+            >
+              <Icon size={13} aria-hidden />
+              <span className={s.factValue}>
+                <span className={s.srOnly}>{label}: </span>
+                {empty ? "—" : shown}
+              </span>
+            </div>
+          </FactTooltip>,
+        ];
+      })}
+    </div>
+  );
+}
+
+/** Stats outside the side column (Wartość, Obrażenia…): one label + value line each. */
+function ExtraStats({
+  stats,
+  values,
+  chanceBonuses,
+}: {
+  stats: AbilityTextStat[];
+  values: FormulaValues | null;
+  chanceBonuses?: readonly ChanceBonus[];
+}) {
+  if (!stats.length) return null;
+  return (
+    <dl className={s.extra}>
+      {stats.map((stat) => (
+        <div key={stat.key} data-changed={stat.changed ? true : undefined}>
+          <dt>{stat.label}</dt>
+          <dd>
+            <FormulaText
+              text={stat.value}
+              standalone
+              chance={stat.label.toLowerCase() === "szansa"}
+              chanceBonuses={chanceBonuses}
+              values={values}
+              renderText={renderDamageTags}
+            />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
 }
 
 export function AbilityCard({
@@ -41,9 +320,13 @@ export function AbilityCard({
   variant = "default",
   readOnly = false,
   noteEditable = false,
+  values: valuesOverride,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
+  const characterValues = useFormulaValues();
+  const values =
+    valuesOverride === undefined ? characterValues : valuesOverride;
   const [editingNote, setEditingNote] = useState(false);
   // Catalog text splits into prose and stats; a custom ability's text is the player's own.
   const text = useMemo(
@@ -53,9 +336,10 @@ export function AbilityCard({
         : abilityTextView(ability.description, derived),
     [ability.description, derived, isCustom],
   );
+  const stats = useMemo(() => splitSpellStats(text.stats), [text.stats]);
   const note = ability.helperNote ?? "";
-  const showActions = !readOnly;
-  const isBattleVariant = variant === "battle";
+  const isBattle = variant === "battle";
+  const isSpell = !ability.isPassive || hasSpellStats(stats);
   const handleEdit = useCallback(() => {
     onEdit?.(abilityIndex);
   }, [abilityIndex, onEdit]);
@@ -70,104 +354,99 @@ export function AbilityCard({
     [abilityIndex, ability.abilityId, setAbilityNote],
   );
 
-  return (
-    <UiTile collapsible={false}>
-      <Group
-        style={{ marginBottom: "var(--sp-xs)" }}
-        justify="space-between"
-        align="flex-start"
+  const actions: ReactNode[] = [];
+  if (noteEditable && !note && !editingNote)
+    actions.push(
+      <IconButton
+        key="note"
+        variant="subtle"
+        size="sm"
+        tooltip="Dodaj notatkę"
+        onClick={() => setEditingNote(true)}
       >
-        <Stack gap={4}>
-          <Group gap={6} wrap="wrap">
-            <Text weight="bold">{ability.name || "Nowa zdolność"}</Text>
-            <Badge
-              variant="light"
-              tone={ability.isPassive ? "magic" : "accent"}
-              size={isBattleVariant ? "sm" : "md"}
-            >
-              {ability.isPassive ? "Pasywna" : "Aktywna"}
-            </Badge>
-            {ability.puCost ? (
-              <Badge
-                variant="outline"
-                tone={isBattleVariant ? "accent" : "info"}
-              >
-                {ability.puCost} PU
-              </Badge>
-            ) : null}
-            {derived?.legacy ? (
-              <Tooltip label="Zdolność z dawnego zapisu: podręcznik jej nie przyznaje, a nie została wykupiona.">
-                <Badge variant="outline" tone="warning" size="sm">
-                  Dawna
-                </Badge>
-              </Tooltip>
-            ) : null}
+        <StickyNote size={15} />
+      </IconButton>,
+    );
+  if (!readOnly && isCustom && onEdit)
+    actions.push(
+      <IconButton
+        key="edit"
+        variant="subtle"
+        size="sm"
+        tooltip="Edytuj zdolność"
+        onClick={handleEdit}
+      >
+        <Edit3 size={15} />
+      </IconButton>,
+    );
+  if (!readOnly)
+    actions.push(
+      <IconButton
+        key="delete"
+        variant="subtle"
+        size="sm"
+        tone="danger"
+        tooltip="Usuń zdolność"
+        onClick={handleDelete}
+      >
+        <Trash2 size={15} />
+      </IconButton>,
+    );
+
+  const subtitle = [
+    stats.type?.value ?? (ability.isPassive ? undefined : "aktywna"),
+    ability.isPassive ? "pasywna" : undefined,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const body = (
+    <>
+      <header className={s.head}>
+        <div className={s.titleBlock}>
+          <h4 className={s.name}>
+            {ability.name || "Nowa zdolność"}
             {isCustom ? (
               <Tooltip label="Zdolność własna (spoza podręcznika)">
-                <Pencil size={14} />
+                <Pencil size={13} className={s.mark} />
               </Tooltip>
             ) : null}
-          </Group>
-        </Stack>
-        {showActions || (noteEditable && !note) ? (
-          <Group gap={4}>
-            {noteEditable && !note && !editingNote ? (
-              <IconButton
-                variant="subtle"
-                tooltip="Dodaj notatkę"
-                onClick={() => setEditingNote(true)}
-              >
-                <StickyNote size={16} />
-              </IconButton>
+          </h4>
+          <span className={s.sub}>
+            {subtitle}
+            {derived?.legacy ? (
+              <Tooltip label="Zdolność z dawnego zapisu: podręcznik jej nie przyznaje, a nie została wykupiona.">
+                <span className={s.legacy}> · z dawnego zapisu</span>
+              </Tooltip>
             ) : null}
-            {showActions && isCustom && onEdit ? (
-              <IconButton
-                variant="subtle"
-                tooltip="Edytuj zdolność"
-                onClick={handleEdit}
-              >
-                <Edit3 size={16} />
-              </IconButton>
-            ) : null}
-            {showActions ? (
-              <IconButton
-                variant="subtle"
-                tone="danger"
-                tooltip="Usuń zdolność"
-                onClick={handleDelete}
-              >
-                <Trash2 size={16} />
-              </IconButton>
-            ) : null}
-          </Group>
-        ) : null}
-      </Group>
+          </span>
+        </div>
+        {actions.length ? <Group gap={2}>{actions}</Group> : null}
+      </header>
 
-      <Text
-        size={isBattleVariant ? "xs" : "sm"}
-        color={isBattleVariant ? "secondary" : undefined}
-        style={{ whiteSpace: "pre-wrap" }}
-      >
+      <p className={s.prose}>
         {text.prose ? (
           <FormulaText
             text={text.prose}
             chanceBonuses={derived?.chanceBonuses}
+            values={values}
+            renderText={renderDamageTags}
           />
         ) : (
           "Brak opisu."
         )}
-      </Text>
+      </p>
 
-      <AbilityStats
-        stats={text.stats}
+      <ExtraStats
+        stats={isSpell ? stats.rest : text.stats}
+        values={values}
         chanceBonuses={derived?.chanceBonuses}
-        compact={isBattleVariant}
       />
 
       {derived ? (
         <AbilityModifications
           modifications={derived.modifications}
-          compact={isBattleVariant}
+          compact={isBattle}
         />
       ) : null}
 
@@ -177,8 +456,31 @@ export function AbilityCard({
         onEditingChange={setEditingNote}
         onSave={noteEditable ? handleNoteSave : undefined}
         chanceBonuses={derived?.chanceBonuses}
-        compact={isBattleVariant}
+        compact={isBattle}
+        values={values}
       />
-    </UiTile>
+    </>
+  );
+
+  if (!isSpell)
+    return (
+      <article className={cx(s.inscription, isBattle && s.battle)}>
+        <Leaf size={15} className={s.leaf} aria-hidden />
+        <div className={s.main}>{body}</div>
+      </article>
+    );
+
+  return (
+    <article className={cx(s.card, isBattle && s.battle)}>
+      <aside className={s.side}>
+        <SpellChance
+          stat={stats.chance}
+          chanceBonuses={derived?.chanceBonuses}
+          values={values}
+        />
+        <SideFacts side={stats.side} values={values} />
+      </aside>
+      <div className={s.main}>{body}</div>
+    </article>
   );
 }

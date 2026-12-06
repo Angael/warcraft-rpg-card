@@ -41,7 +41,7 @@ export const RACE_FURBOLGI_BOOK: RaceAbilityBook = {
     {
       name: "Dar Ursoca",
       description:
-        "jeśli w ciągu tury zużyłeś przynajmniej 3 Energii / Gniewu, zyskujesz na jej koniec 1 Odporności na Magię do końca swojej następnej tury. Raz na dzień, może wyzwolić z siebie okrzyk, który zwiększy Pancerz wszystkich twoich sojuszników [nie twój] o +1 do początku twojej kolejnej tury.",
+        "jeśli w ciągu tury zużyłeś przynajmniej 3 Energii / Gniewu, zyskujesz na jej koniec 1 Odporności na Magię do końca swojej następnej tury. Raz na dzień, może wyzwolić z siebie okrzyk, który zwiększy Pancerz wszystkich twoich sojuszników (nie twój) o +1 do początku twojej kolejnej tury.",
       isPassive: true,
       puCost: null,
       krag: null,

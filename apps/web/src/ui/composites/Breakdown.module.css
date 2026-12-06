@@ -1,0 +1,66 @@
+@layer ui {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 200px;
+  }
+  .title {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .heading {
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--text-secondary);
+  }
+  .sub {
+    padding-left: 12px;
+    font-size: var(--fs-xs);
+    color: var(--text-faint);
+  }
+  .label {
+    min-width: 0;
+  }
+  .value {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .sub .value {
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .total {
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .total .value {
+    font-weight: 800;
+  }
+  .note {
+    font-size: var(--fs-xs);
+    color: var(--text-faint);
+    white-space: pre-line;
+  }
+}

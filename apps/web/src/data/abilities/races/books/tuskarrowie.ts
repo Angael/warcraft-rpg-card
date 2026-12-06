@@ -5,7 +5,7 @@ export const RACE_TUSKARROWIE_BOOK: RaceAbilityBook = {
     {
       name: "Przetrwanie w Chłodzie",
       description:
-        "co piąty poziom otrzymuje 2 żywotności (STA) [poziomy: 5, 10, 15, 20, 25].",
+        "co piąty poziom otrzymuje 2 żywotności (STA) (poziomy: 5, 10, 15, 20, 25).",
       isPassive: true,
       puCost: null,
       krag: null,
@@ -41,7 +41,7 @@ export const RACE_TUSKARROWIE_BOOK: RaceAbilityBook = {
     {
       name: "Wielki apetyt",
       description:
-        "jeśli nie jesteś głodny, w pierwszych 4 turach walki [w których twoja energia nie jest równa wartości maksymalnej] regeneracja Energii zwiększa się o 1. Pandaren musi spożywać 1,5x standardowych dziennych porcji prowiantu dziennie.",
+        "jeśli nie jesteś głodny, w pierwszych 4 turach walki (w których twoja energia nie jest równa wartości maksymalnej) regeneracja Energii zwiększa się o 1. Pandaren musi spożywać 1,5x standardowych dziennych porcji prowiantu dziennie.",
       isPassive: true,
       puCost: null,
       krag: null,

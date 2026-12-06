@@ -1,0 +1,21 @@
+/* Manage view: spell cards two per row on wide screens, one on phones. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: var(--sp-sm);
+  align-items: start;
+}
+
+/* Passives without stats: inscriptions in two columns under the cards. */
+.passives {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: var(--sp-sm) var(--sp-xl);
+  margin-top: var(--sp-xs);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}

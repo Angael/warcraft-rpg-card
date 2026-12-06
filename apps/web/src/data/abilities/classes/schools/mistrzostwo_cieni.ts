@@ -8,8 +8,10 @@ export const SCHOOL_MISTRZOSTWO_CIENI = {
     cienista_dlon: {
       id: "school:mistrzostwo_cieni:cienista_dlon",
       name: "Cienista dłoń",
-      description: `[Wymagania: umiejętność zaawansowana Sztuka Magiczna (2), SPT + INT >= 40]
-Możesz użyć magii Cieni, by otworzyć niewielki portal magiczny do wybranej zacienionej lokacji w promieniu do 10 j. Łotr nie musi widzieć tej lokacji, jednak musi być świadomy jej pozycji w przestrzeni. Przykładami takich lokacji są cień pod murem, ale też m.in. wnętrze cudzej torby czy kieszeni. Przez portal wejściowy przełożyć można tylko dłoń, na maksymalną odległość 20 cm. Po przejściu przez portal, przybiera ona formę niewidzialnej energii magicznej – nie może bezpośrednio uszkodzić lub zranić celu za portalem. Podniesione za portalem przedmioty będą dla obserwatora widoczne jako lewitujące i mogą być przesuwane powoli. Portal może pozostać otwarty maksymalnie przez 30 sekund. W tym czasie Łotr nie może się ruszać, ani wykonywać innych czynności, bez wcześniejszego wyciągnięcia ręki z portalu. Zdolności tej można użyć nie częściej niż raz na godzinę.`,
+      description: `Możesz użyć magii Cieni, by otworzyć niewielki portal magiczny do wybranej zacienionej lokacji w promieniu do 10 j. Łotr nie musi widzieć tej lokacji, jednak musi być świadomy jej pozycji w przestrzeni. Przykładami takich lokacji są cień pod murem, ale też m.in. wnętrze cudzej torby czy kieszeni. Przez portal wejściowy przełożyć można tylko dłoń, na maksymalną odległość 20 cm. Po przejściu przez portal, przybiera ona formę niewidzialnej energii magicznej – nie może bezpośrednio uszkodzić lub zranić celu za portalem. Podniesione za portalem przedmioty będą dla obserwatora widoczne jako lewitujące i mogą być przesuwane powoli. Portal może pozostać otwarty maksymalnie przez 30 sekund. W tym czasie Łotr nie może się ruszać, ani wykonywać innych czynności, bez wcześniejszego wyciągnięcia ręki z portalu. Zdolności tej można użyć nie częściej niż raz na godzinę.`,
+      requirements: [
+        "umiejętność zaawansowana Sztuka Magiczna (2), SPT + INT >= 40",
+      ],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -92,8 +94,8 @@ Szansa: UM + 10`,
     zabojcza_kombinacja: {
       id: "school:mistrzostwo_cieni:zabojcza_kombinacja",
       name: "Zabójcza Kombinacja",
-      description: `[!nie można wykupić, jeśli wykupiono „Kombinacja”!]
-Na koniec każdej tury, w której udało Ci się użyć zdolności aktywnej oraz zadać obrażenia, otrzymujesz ładunek „Zabójczej Kombinacji”, maksymalnie do 4. Możesz użyć 2 ładunki, by zmniejszyć koszt następnej zdolności o 4 Energii. Dodatkowo, przy odblokowaniu Kręgu III, otrzymujesz dostęp do potężnych zdolności zużywających 4 ładunki „Zabójczej Kombinacji”.`,
+      description: `Na koniec każdej tury, w której udało Ci się użyć zdolności aktywnej oraz zadać obrażenia, otrzymujesz ładunek „Zabójczej Kombinacji”, maksymalnie do 4. Możesz użyć 2 ładunki, by zmniejszyć koszt następnej zdolności o 4 Energii. Dodatkowo, przy odblokowaniu Kręgu III, otrzymujesz dostęp do potężnych zdolności zużywających 4 ładunki „Zabójczej Kombinacji”.`,
+      requirements: ["Nie można wykupić, jeśli wykupiono „Kombinacja”"],
       isPassive: true,
       puCost: 2,
       krag: 2,
@@ -101,8 +103,10 @@ Na koniec każdej tury, w której udało Ci się użyć zdolności aktywnej oraz
     kombinacja: {
       id: "school:mistrzostwo_cieni:kombinacja",
       name: "Kombinacja",
-      description: `[!nie można wykupić, jeśli wykupiono „Zabójcza Kombinacja”!]
-Co trzecia użyta przez Ciebie zdolność z kosztem Energii (w ciągu maksymalnie minuty), ma ten koszt obniżony o 3 punkty.`,
+      description: `Co trzecia użyta przez Ciebie zdolność z kosztem Energii (w ciągu maksymalnie minuty), ma ten koszt obniżony o 3 punkty.`,
+      requirements: [
+        "Nie można wykupić, jeśli wykupiono „Zabójcza Kombinacja”",
+      ],
       isPassive: true,
       puCost: 2,
       krag: 2,
@@ -119,14 +123,14 @@ Co trzecia użyta przez Ciebie zdolność z kosztem Energii (w ciągu maksymalni
     ostrze_nocy: {
       id: "school:mistrzostwo_cieni:ostrze_nocy",
       name: "Ostrze Nocy",
-      description: `[Wymagania: zdolność „Złowieszczy Cios”]
-Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu i nałoży na cel klątwę, która pochłonie 4+1/10 SPT leczenia, które cel ma przyjąć. Klątwa utrzymuje się do początku kolejnej tury łotra lub do momentu, kiedy pochłonie odpowiednią wartość leczenia. Nie można wzmocnić jednego ataku tą zdolnością oraz „Złowieszczym Ciosem”.
+      description: `Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu i nałoży na cel klątwę, która pochłonie 4+1/10 SPT leczenia, które cel ma przyjąć. Klątwa utrzymuje się do początku kolejnej tury łotra lub do momentu, kiedy pochłonie odpowiednią wartość leczenia. Nie można wzmocnić jednego ataku tą zdolnością oraz „Złowieszczym Ciosem”.
 
 Typ: wzmocnienie ataku
 Wartość Przebicia: 50% pancerza celu
 Czas rzucania: darmowe
 Koszt: 3 Energii
 Szansa: UM + 10`,
+      requirements: ["zdolność „Złowieszczy Cios”"],
       isPassive: false,
       puCost: 0,
       krag: 3,
@@ -186,7 +190,7 @@ Szansa: pewne`,
     znak_zniwiarza: {
       id: "school:mistrzostwo_cieni:znak_zniwiarza",
       name: "Znak Żniwiarza",
-      description: `Oznaczasz cel upiornym piętnem Mrocznej Energii. Obrażenia od kolejnego ataku podstawowego lub strzału podstawowego Łotra są zwiększone do 150% [całość liczy się jako obrażenia od Cienia]. Można użyć z ukrycia. Nie inicjalizuje walki. Znak utrzymuje się na celu przez 2 tury (licząc od kolejnej tury Łotra, do końca ostatniej tury).
+      description: `Oznaczasz cel upiornym piętnem Mrocznej Energii. Obrażenia od kolejnego ataku podstawowego lub strzału podstawowego Łotra są zwiększone do 150% (całość liczy się jako obrażenia od Cienia). Można użyć z ukrycia. Nie inicjalizuje walki. Znak utrzymuje się na celu przez 2 tury (licząc od kolejnej tury Łotra, do końca ostatniej tury).
 
 Typ: natychmiastowa, klątwa
 Energia: 3 Energii
@@ -200,8 +204,7 @@ Szansa: UM + 5`,
     cieniste_rozprucie: {
       id: "school:mistrzostwo_cieni:cieniste_rozprucie",
       name: "Cieniste Rozprucie",
-      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
-Wykonujesz potężne cięcie, przepełnione energią cieni. Wyzwolona energia po skutecznym ataku daje ci Osłonę, jeśli przeciwnik straci przytomność, albo zadaje Ci obrażenia prawdziwe, jeśli tak się nie stanie.
+      description: `Wykonujesz potężne cięcie, przepełnione energią cieni. Wyzwolona energia po skutecznym ataku daje ci Osłonę, jeśli przeciwnik straci przytomność, albo zadaje Ci obrażenia prawdziwe, jeśli tak się nie stanie.
 
 Typ: uderzenie, osłona, prawdziwe
 Obrażenia (uderzenie): 2d10+1/10 SPT
@@ -209,6 +212,7 @@ Osłona/obrażenia prawdziwe: 1d8 +1/20 SPT
 Czas rzucania: darmowe
 Koszt: 4 Energii, 4 ładunki Zabójczej Kombinacji
 Szansa: WS+MBB+5`,
+      requirements: ["zdolność „Zabójcza Kombinacja”"],
       isPassive: false,
       puCost: 0,
       krag: 3,
@@ -216,8 +220,7 @@ Szansa: WS+MBB+5`,
     kradziez_cienia: {
       id: "school:mistrzostwo_cieni:kradziez_cienia",
       name: "Kradzież Cienia",
-      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
-Znikasz z obecnego miejsca i chowasz się w cieniu swojego przeciwnika, odsłaniając jego słabe punkty, powodując zmniejszenie jego pancerza o 50%, szanse na trafienie go zwiększają się o 10, a szansa na trafienie krytyczne wobec niego zwiększona jest o 5 do początku twojej następnej tury. Można użyć tylko z ukrycia. W czasie trwania efektu nie możesz wykonywać akcji, ale nie możesz być również celem akcji ofensywnych (dalej możesz otrzymać obrażenia obszarowe) i nieprzerwanie znajdujesz się w Ukryciu. Na początku twojej następnej tury, wyskakujesz z cienia pojawiając się na wybranym polu obok celu, wyprowadzając pewny atak podstawowy, który zada pewne obrażenia krytyczne.
+      description: `Znikasz z obecnego miejsca i chowasz się w cieniu swojego przeciwnika, odsłaniając jego słabe punkty, powodując zmniejszenie jego pancerza o 50%, szanse na trafienie go zwiększają się o 10, a szansa na trafienie krytyczne wobec niego zwiększona jest o 5 do początku twojej następnej tury. Można użyć tylko z ukrycia. W czasie trwania efektu nie możesz wykonywać akcji, ale nie możesz być również celem akcji ofensywnych (dalej możesz otrzymać obrażenia obszarowe) i nieprzerwanie znajdujesz się w Ukryciu. Na początku twojej następnej tury, wyskakujesz z cienia pojawiając się na wybranym polu obok celu, wyprowadzając pewny atak podstawowy, który zada pewne obrażenia krytyczne.
 
 Typ: translokacja, uderzenie, klątwa (1)
 Czas rzucania: 1 tura
@@ -225,6 +228,7 @@ Obrażenia: obrażenia ataku podstawowego (150%)
 Koszt: 2 Energii, 4 ładunki Zabójczej Kombinacji
 Zasięg: 8+1/20 PER
 Szansa: UM`,
+      requirements: ["zdolność „Zabójcza Kombinacja”"],
       isPassive: false,
       puCost: 0,
       krag: 3,
@@ -232,8 +236,7 @@ Szansa: UM`,
     smierc_z_wysoka: {
       id: "school:mistrzostwo_cieni:smierc_z_wysoka",
       name: "Śmierć z wysoka",
-      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
-Wykonujesz zwinny manewr zadając natychmiastowe obrażenia w rozbłysku, następnie wyskakujesz i rzucasz się na cel w zasięgu, wykonując w niego atak podstawowy, z szansą na trafienie krytyczne zwiększoną o 10. Każdy cel trafiony przez rozbłysk liczy się jako 1 atak na poczet zdolności pasywnych "Skrytobójca" i "Szybki Atak". Wyskok nie generuje Ataków Okazji.
+      description: `Wykonujesz zwinny manewr zadając natychmiastowe obrażenia w rozbłysku, następnie wyskakujesz i rzucasz się na cel w zasięgu, wykonując w niego atak podstawowy, z szansą na trafienie krytyczne zwiększoną o 10. Każdy cel trafiony przez rozbłysk liczy się jako 1 atak na poczet zdolności pasywnych "Skrytobójca" i "Szybki Atak". Wyskok nie generuje Ataków Okazji.
 
 Typ: uderzenie, translokacja, rozbłysk, natychmiastowe
 Obrażenia (rozbłysk): 1d6+1/20 AGY
@@ -242,6 +245,7 @@ Czas rzucania: 0,5 tury
 Koszt: 4 ładunki Zabójczej Kombinacji, 2 Kondycji
 Zasięg: 2+1/10 AGY
 Szansa: WS+MBB+10 (rozbłysk), szansa na atak podstawowy (doskok)`,
+      requirements: ["zdolność „Zabójcza Kombinacja”"],
       isPassive: false,
       puCost: 0,
       krag: 3,
@@ -249,8 +253,7 @@ Szansa: WS+MBB+10 (rozbłysk), szansa na atak podstawowy (doskok)`,
     zabojczy_wir: {
       id: "school:mistrzostwo_cieni:zabojczy_wir",
       name: "Zabójczy Wir",
-      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
-Wykonujesz obrót, wykonując wściekłe, szybkie ataki wszystkimi brońmi jakie trzymasz w rękach. Każdą bronią jaką trzymasz, możesz wykonać 4+1/10 PER ataków lub strzałów podstawowych w cele w zasięgu danej broni. Każda broń nie może wyprowadzić więcej niż 1 atak/strzał w 1 cel.
+      description: `Wykonujesz obrót, wykonując wściekłe, szybkie ataki wszystkimi brońmi jakie trzymasz w rękach. Każdą bronią jaką trzymasz, możesz wykonać 4+1/10 PER ataków lub strzałów podstawowych w cele w zasięgu danej broni. Każda broń nie może wyprowadzić więcej niż 1 atak/strzał w 1 cel.
 
 Typ: uderzenie, strzał
 Obrażenia: równe obrażeniom używanych broni
@@ -258,6 +261,7 @@ Czas rzucania: 1 tura
 Koszt: 4 ładunki Zabójczej Kombinacji
 Zasięg: rozbłysk (broń do walki wręcz), zasięg broni (broń do walki zasięgowej)
 Szansa: pewne`,
+      requirements: ["zdolność „Zabójcza Kombinacja”"],
       isPassive: false,
       puCost: 0,
       krag: 3,
@@ -265,9 +269,10 @@ Szansa: pewne`,
     wachlarz_zatrutych_ostrzy: {
       id: "school:mistrzostwo_cieni:wachlarz_zatrutych_ostrzy",
       name: "Wachlarz Zatrutych Ostrzy",
-      description: `[Brak kosztu PU; Wymagania: zdolności „Wachlarz Ostrzy”, „Trucizny na bronie”, SPT>=35]
-
-Użycie „Wachlarza Ostrzy” obejmuje cele wybranym efektem z „Trucizn na bronie”.`,
+      description: `Użycie „Wachlarza Ostrzy” obejmuje cele wybranym efektem z „Trucizn na bronie”.`,
+      requirements: [
+        "zdolności „Wachlarz Ostrzy”, „Trucizny na bronie”, SPT>=35",
+      ],
       isPassive: true,
       puCost: 0,
       krag: 3,

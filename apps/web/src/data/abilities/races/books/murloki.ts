@@ -5,7 +5,7 @@ export const RACE_MURLOKI_BOOK: RaceAbilityBook = {
     {
       name: "Śluz",
       description:
-        "kiedy Murlok otrzymuje obrażenia [nie w czasie], istoty wokół niego zostają spowolnione [1,1]. Efekt ten nie kumuluje się.",
+        "kiedy Murlok otrzymuje obrażenia (nie w czasie), istoty wokół niego zostają spowolnione (1,1). Efekt ten nie kumuluje się.",
       isPassive: true,
       puCost: null,
       krag: null,

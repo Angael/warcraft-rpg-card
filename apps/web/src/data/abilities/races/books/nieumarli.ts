@@ -21,7 +21,7 @@ export const RACE_NIEUMARLI_BOOK: RaceAbilityBook = {
         {
           name: "Krzyk Banshee",
           description:
-            "wydajesz przeraźliwy krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymają 1d4 prawdziwych obrażeń, a ich szansa na sukces kolejnej akcji spadnie o 15. Można wykonać raz na godzinę, jako darmową, pewną akcję [typ: Inne].",
+            "wydajesz przeraźliwy krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymają 1d4 prawdziwych obrażeń, a ich szansa na sukces kolejnej akcji spadnie o 15. Można wykonać raz na godzinę, jako darmową, pewną akcję (typ: Inne).",
           isPassive: true,
           puCost: null,
           krag: null,

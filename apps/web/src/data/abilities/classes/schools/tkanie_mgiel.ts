@@ -65,7 +65,7 @@ Szansa: 91%`,
     odnawiajaca_mgla: {
       id: "school:tkanie_mgiel:odnawiajaca_mgla",
       name: "Odnawiająca Mgła",
-      description: `Przywraca wszystkim sojusznikom na obszarze brakujące punkty Życia. Daje im 1 Punkt Pancerza na okres 1 tury [do początku kolejnej tury Mnicha].
+      description: `Przywraca wszystkim sojusznikom na obszarze brakujące punkty Życia. Daje im 1 Punkt Pancerza na okres 1 tury (do początku kolejnej tury Mnicha).
 
 Typ: natychmiastowe, obszarowe (3)
 Wartość leczenia: 1d6+1/20 SPT
@@ -94,13 +94,14 @@ Szansa: UM+15`,
     medytacja: {
       id: "school:tkanie_mgiel:medytacja",
       name: "Medytacja",
-      description: `[Wymagania: umiejętność bitewna „Koncentracja (1)”, SPT ≥ 30] Wyciszasz swoje myśli, oczyszczasz swój umysł. W zamian za godzinę czasu i przygotowanie, zmniejszasz swój poziom Szaleństwa. Można użyć alternatywnie w ciągu 15 minut, jednak wówczas szansa na sukces równa jest „Koncentracji” + 30.
+      description: `Wyciszasz swoje myśli, oczyszczasz swój umysł. W zamian za godzinę czasu i przygotowanie, zmniejszasz swój poziom Szaleństwa. Można użyć alternatywnie w ciągu 15 minut, jednak wówczas szansa na sukces równa jest „Koncentracji” + 30.
 
 Typ: wzmocnienie
 Czas rzucania: 15 minut / 1 godzina
 Redukcja Szaleństwa: 1d4
 Koszt: 2 Punkty Przygotowania
 Szansa: „Koncentracja” + 30 / pewne`,
+      requirements: ["umiejętność bitewna „Koncentracja (1)”, SPT ≥ 30"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -108,7 +109,7 @@ Szansa: „Koncentracja” + 30 / pewne`,
     ki_otoczenia: {
       id: "school:tkanie_mgiel:ki_otoczenia",
       name: "Ki otoczenia",
-      description: `Skupiasz się na otaczającym Cię świecie, wykrywając Energii Ki wszystkich pobliskich istot. Twoja szansa na trafienie krytyczne wzrasta do końca kolejnej tury o 1/10 SPT. Dodatkowo może mieć dodatkowe właściwości:  Jeśli posiadasz „Wyczucie Aury (3)”: automatycznie wykrywa wszystkie istoty [włącznie z Ukrytymi] w promieniu 10+1/20 SPT jednostek [nie działa na Konstrukty, ale działa na Nieumarłych].  Jeśli posiadasz zdolność „Precyzja Cięcia”: automatycznie wykonujesz akcję „Celowanie” jako darmową.
+      description: `Skupiasz się na otaczającym Cię świecie, wykrywając Energii Ki wszystkich pobliskich istot. Twoja szansa na trafienie krytyczne wzrasta do końca kolejnej tury o 1/10 SPT. Dodatkowo może mieć dodatkowe właściwości:  Jeśli posiadasz „Wyczucie Aury (3)”: automatycznie wykrywa wszystkie istoty (włącznie z Ukrytymi) w promieniu 10+1/20 SPT jednostek (nie działa na Konstrukty, ale działa na Nieumarłych).  Jeśli posiadasz zdolność „Precyzja Cięcia”: automatycznie wykonujesz akcję „Celowanie” jako darmową.
 
 Typ: wzmocnienie
 Czas rzucania: 0,5 tury
@@ -221,7 +222,7 @@ Szansa: UM`,
       id: "school:tkanie_mgiel:odrodzenie_smoka_przyczajone_szczescie",
       name: "Odrodzenie Smoka, Przyczajone Szczęście",
       description: `Bliskość z Chi Świata zbliża Cię do świata duchów. Zdolność ma 2 zastosowania:
- Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, należy użyć 1 Kryształu Magicznego jako katalizatora.
+ Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia (jeśli jej dusza jest do tego chętna) – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, należy użyć 1 Kryształu Magicznego jako katalizatora.
  Rytuał Większego Oczyszczenia – Mnich koncentruje otaczającą Energię Ki, by przywrócić wewnętrzną równowagę otaczajacego Świata. Mnich może objąć 1/15 SPT istot w zasięgu do 10 j. efektem większego oczyszczenia (można objąć siebie). Mnich wykonuje rzut UM z karą -10 przeciwko UM istoty, która nałożyła większą klątwę – jeśli osiągnie większą ilość stopni sukcesu, efekt większej klątwy zostaje oczyszczony. Istota może wybrać, by skupić swoje siły duchowe na mniejszej ilości celów – za każdy potencjalny cel, którego nie obejmuje, zyskuje bonus +10 wobec pozostałych celów tej zdolności. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
 
 Typ: natychmiastowe/przywołanie, dotyk

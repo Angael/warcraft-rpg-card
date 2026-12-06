@@ -93,7 +93,7 @@ Szansa: UM`,
     imp_lozja: {
       id: "school:demonologia:imp_lozja",
       name: "Imp-lozja",
-      description: `[Wymagania: zdolność „Przywołanie Impów”] Ciskasz pocisk magicznej energii, który zadaje prawdziwe obrażenia. Przywołuje Impy w liczbie równej zadanym obrażeniom [nie więcej niż 4 Impy]. Impy utrzymują się przez 2 tury. Impy pojawiają się przy celu trafienia. Jeśli cel uniknie trafienia, następuje rzut na przywołanie samych Impów w odległości maksymalnego zasięgu zdolności.
+      description: `Ciskasz pocisk magicznej energii, który zadaje prawdziwe obrażenia. Przywołuje Impy w liczbie równej zadanym obrażeniom (nie więcej niż 4 Impy). Impy utrzymują się przez 2 tury. Impy pojawiają się przy celu trafienia. Jeśli cel uniknie trafienia, następuje rzut na przywołanie samych Impów w odległości maksymalnego zasięgu zdolności.
 
 Typ: pocisk, prawdziwe, przywołanie
 Obrażenia: 1d4+1/20 INT [Fel]
@@ -101,6 +101,7 @@ Koszt: 4 Energii
 Czas rzucania: 1 tura
 Zasięg: 6+1/20 INT
 Szansa: UM`,
+      requirements: ["zdolność „Przywołanie Impów”"],
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -112,7 +113,7 @@ Szansa: UM`,
 
 Typ: przywołanie
 Czas rzucania: 1 tura / 1 minuta
-Czas przywołania: do odwołania (1 tura [Akcja typu „Inne”]) lub do snu / utraty przytomności
+Czas przywołania: do odwołania (1 tura (Akcja typu „Inne”)) lub do snu / utraty przytomności
 Koszt: zmniejsza maksymalną Energię na czas przywołania o 3
 Zasięg: 3
 Szansa: UM + 15`,
@@ -127,7 +128,7 @@ Szansa: UM + 15`,
 
 Typ: przywołanie
 Koszt: zmniejsza maksymalną Energię na czas przywołania o 3
-Czas przywołania: do odwołania (1 tura [Akcja typu „Inne”]) lub do snu / utraty przytomności
+Czas przywołania: do odwołania (1 tura (Akcja typu „Inne”)) lub do snu / utraty przytomności
 Czas rzucania: 1 minuta
 Szansa: pewne`,
       isPassive: false,
@@ -137,12 +138,13 @@ Szansa: pewne`,
     rytual_komunikacji_z_wirujaca_otchlania: {
       id: "school:demonologia:rytual_komunikacji_z_wirujaca_otchlania",
       name: "Rytuał Komunikacji z Wirującą Otchłanią",
-      description: `[Wymagania: umiejętność podstawowa Mistycyzm (3), poziom 10] Doświadczenie w Mocy Fel i kontaktach z Demonami umożliwia Ci komunikację z Wirującą Otchłanią. Po 30 minutowym przygotowaniu, możesz wysłać wiadomość głosową prosto do Wymiaru Wirującej Otchłani. Możesz próbować nadać ją do konkretnego Demona lub „w eter”. Demon, który usłyszy wiadomość może odpowiedzieć Ci, a nawet wdać się w konwersację.
+      description: `Doświadczenie w Mocy Fel i kontaktach z Demonami umożliwia Ci komunikację z Wirującą Otchłanią. Po 30 minutowym przygotowaniu, możesz wysłać wiadomość głosową prosto do Wymiaru Wirującej Otchłani. Możesz próbować nadać ją do konkretnego Demona lub „w eter”. Demon, który usłyszy wiadomość może odpowiedzieć Ci, a nawet wdać się w konwersację.
 
 Typ: natychmiastowe
 Koszt: 2 Punkty Przygotowania, 15 Energii + brak regeneracji Energii w czasie komunikacji
 Czas rzucania: 30 minut
 Szansa: pewne`,
+      requirements: ["umiejętność podstawowa Mistycyzm (3), poziom 10"],
       isPassive: false,
       puCost: 0,
       krag: 2,
@@ -194,13 +196,14 @@ Szansa: UM + 10`,
     przywolanie_wiekszego_demona: {
       id: "school:demonologia:przywolanie_wiekszego_demona",
       name: "Przywołanie Większego Demona",
-      description: `[Wymagania: poziom 15] Czarnoksiężnik sięga swoją mocą do samych czeluści Wirującej Pustki, by wezwać Większego Demona, który będzie towarzyszył mu przez okres 10 minut. Wybierasz jednego z poniższych Demonów: 1. Imp-ulsywna Matka 2. Inkwizytor 3. Mroczny Patrzący 4. Imp-erator 5. Strażnik Zagłady
+      description: `Czarnoksiężnik sięga swoją mocą do samych czeluści Wirującej Pustki, by wezwać Większego Demona, który będzie towarzyszył mu przez okres 10 minut. Wybierasz jednego z poniższych Demonów: 1. Imp-ulsywna Matka 2. Inkwizytor 3. Mroczny Patrzący 4. Imp-erator 5. Strażnik Zagłady
 
 Typ: przywołanie
 Koszt: 15 Energii, 1 Kamień Życia
 Czas rzucania: 1 tura
 Zasięg: 3+1/20 INT
 Szansa: pewne`,
+      requirements: ["poziom 15"],
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -209,7 +212,10 @@ Szansa: pewne`,
       id: "school:demonologia:mistrzostwo_przywolania_pomniejszego_demona",
       name: "Mistrzostwo Przywołania Pomniejszego Demona",
       description:
-        "[Wymagania: zdolność „Ekspertyza Przywołania Pomniejszego Demona; poziom: 14] Wiedza Czarnoksiężnika pozwala mu przywoływać Pomniejsze Demony z ich pełną siłą. Każdy ze standardowych Pomniejszych Demonów otrzymuje dodatkowe bonusy: 1. Szef Impów – zwiększa Maksymalne Życie o +4, a jego Energię o +2. Szansa na sukces ataku i strzału podstawowego tego demona rośnie o +10, jeśli swoje bonusy zapewnia mu „Odwaga w liczbie”. 2. Sukkub – zwiększa Maksymalne Życie o +4, zasięg ruchów o +1/+1/+3, jak również szansę na trafienie ataku podstawowego o +5. Zwiększa szansę na sukces „Uwiedzenia” do 70% (zamiast 55%). 3. Strażnik Gniewu – zwiększa Maksymalne Życie o +7, Pancerz o +1, a szanse na sukces ataku podstawowego o +10. „Natarcie Legionu” pozwala na wyprowadzenie 3 darmowych ataków podstawowych (zamiast 2), a kara do obrażeń nakładana przez tą zdolność zmniejsza się do -1. 4. Strażnik Spaczenia – zwiększa Maksymalne Życie o +8, Pancerz o +1, obrażenia ataku podstawowego o +2, a szansę na trafienie krytyczne o +6%. Trafienie ataku podstawowego w zakresie połowy wartości trafienia krytycznego zadaje 200% obrażeń (zamiast 150%). 5. Ogar Spaczenia – zwiększa Maksymalne Życie o +6, Odporność na Magię o +2 a szansę na trafienie ataku podstawowego o +5. Szansa na sukces „Łowcy Magów” rośnie do 45% (zamiast 30%), a próg dodatkowych efektów wzrasta do 01-15 (zamiast 01-10). Po udanym pożarciu zaklęcia wroga, kolejny atak podstawowy Ogara Spaczenia (w tej lub kolejnej turze) może zadać swojemu celowi +1d4+1 punktów obrażeń [Fel]. 6. Wędrowiec Pustki – zwiększa Maksymalne Życie o +12, wartość bloku do 20% (zamiast 15%), jak również obrażenia ataku podstawowego do 1d6+2 (zamiast 1d4+1). Dodatkowo, wiedza na temat mieszkańców Wirującej Otchłani pozwala Czarnoksiężnikowi przywoływać jako swoje Pomniejsze Demony dodatkowe istoty, które poszerzają pulę wyboru. Przy losowaniu przyzwanego Pomniejszego Demona postać rzuca 1d10 i wybiera z całości puli: 7. Biesun 8. Mo’arg Inżynier 9. Bestia Spaczenia 10. Nietoperz Spaczenia",
+        "Wiedza Czarnoksiężnika pozwala mu przywoływać Pomniejsze Demony z ich pełną siłą. Każdy ze standardowych Pomniejszych Demonów otrzymuje dodatkowe bonusy: 1. Szef Impów – zwiększa Maksymalne Życie o +4, a jego Energię o +2. Szansa na sukces ataku i strzału podstawowego tego demona rośnie o +10, jeśli swoje bonusy zapewnia mu „Odwaga w liczbie”. 2. Sukkub – zwiększa Maksymalne Życie o +4, zasięg ruchów o +1/+1/+3, jak również szansę na trafienie ataku podstawowego o +5. Zwiększa szansę na sukces „Uwiedzenia” do 70% (zamiast 55%). 3. Strażnik Gniewu – zwiększa Maksymalne Życie o +7, Pancerz o +1, a szanse na sukces ataku podstawowego o +10. „Natarcie Legionu” pozwala na wyprowadzenie 3 darmowych ataków podstawowych (zamiast 2), a kara do obrażeń nakładana przez tą zdolność zmniejsza się do -1. 4. Strażnik Spaczenia – zwiększa Maksymalne Życie o +8, Pancerz o +1, obrażenia ataku podstawowego o +2, a szansę na trafienie krytyczne o +6%. Trafienie ataku podstawowego w zakresie połowy wartości trafienia krytycznego zadaje 200% obrażeń (zamiast 150%). 5. Ogar Spaczenia – zwiększa Maksymalne Życie o +6, Odporność na Magię o +2 a szansę na trafienie ataku podstawowego o +5. Szansa na sukces „Łowcy Magów” rośnie do 45% (zamiast 30%), a próg dodatkowych efektów wzrasta do 01-15 (zamiast 01-10). Po udanym pożarciu zaklęcia wroga, kolejny atak podstawowy Ogara Spaczenia (w tej lub kolejnej turze) może zadać swojemu celowi +1d4+1 punktów obrażeń [Fel]. 6. Wędrowiec Pustki – zwiększa Maksymalne Życie o +12, wartość bloku do 20% (zamiast 15%), jak również obrażenia ataku podstawowego do 1d6+2 (zamiast 1d4+1). Dodatkowo, wiedza na temat mieszkańców Wirującej Otchłani pozwala Czarnoksiężnikowi przywoływać jako swoje Pomniejsze Demony dodatkowe istoty, które poszerzają pulę wyboru. Przy losowaniu przyzwanego Pomniejszego Demona postać rzuca 1d10 i wybiera z całości puli: 7. Biesun 8. Mo’arg Inżynier 9. Bestia Spaczenia 10. Nietoperz Spaczenia",
+      requirements: [
+        "zdolność „Ekspertyza Przywołania Pomniejszego Demona; poziom: 14",
+      ],
       isPassive: true,
       puCost: 2,
       krag: 3,

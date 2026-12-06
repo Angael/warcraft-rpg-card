@@ -10,7 +10,7 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
       name: "Zwierzęcy Towarzysz",
       description: `Pasywna: Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy. Można wybrać jednego z trzech podstawowych typów towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające (do ustalenia z Mistrzem Gry).
 Gdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza.
-Aktywna: Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego]. Typ nowego towarzysza [ofensywny, defensywny, przebiegły] określa Mistrz Gry.
+Aktywna: Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem (zamiast poprzedniego). Typ nowego towarzysza (ofensywny, defensywny, przebiegły) określa Mistrz Gry.
 
 Typ: natychmiastowe
 Czas rzucania: 30 minut
@@ -44,8 +44,8 @@ Szansa: CHA+30+/-modyfikator za trudność Triku`,
     oswojenie: {
       id: "school:wladza_nad_zwierzetami:oswojenie",
       name: "Oswojenie",
-      description: `[10.1.0: zdolność włączona do „Zwierzęcego Towarzysza” – nie wymaga osobnego wykupienia]
-Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego].
+      description: `(10.1.0: zdolność włączona do „Zwierzęcego Towarzysza” – nie wymaga osobnego wykupienia)
+Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem (zamiast poprzedniego).
 
 Typ: natychmiastowe
 Czas rzucania: 30 minut
@@ -185,7 +185,7 @@ Szansa: CHA+15`,
     zabkowany_strzal: {
       id: "school:wladza_nad_zwierzetami:zabkowany_strzal",
       name: "Ząbkowany strzał",
-      description: `Wzmacniasz swój strzał podstawowy, by pobudzić dzikość Towarzysza. Jeśli strzał trafi w cel [nie zostanie zablokowany lub zniweczy reakcją], Towarzysz wyprowadzi w niego darmowy atak lub strzał podstawowy [o ile jest w zasięgu]. Można użyć maksymalnie raz na turę.
+      description: `Wzmacniasz swój strzał podstawowy, by pobudzić dzikość Towarzysza. Jeśli strzał trafi w cel (nie zostanie zablokowany lub zniweczy reakcją), Towarzysz wyprowadzi w niego darmowy atak lub strzał podstawowy (o ile jest w zasięgu). Można użyć maksymalnie raz na turę.
 
 Typ: wzmocnienie strzału
 Czas rzucania: darmowe
@@ -198,17 +198,17 @@ Szansa: pewne`,
     sztuczka: {
       id: "school:wladza_nad_zwierzetami:sztuczka",
       name: "Sztuczka",
-      description: `[Brak kosztu PU; Wymagania: zdolność „Trik”]
-Twój towarzysz może wykonać nagłą sztuczkę w czasie walki. Można użyć zdolności na poniższe sposoby:
+      description: `Twój towarzysz może wykonać nagłą sztuczkę w czasie walki. Można użyć zdolności na poniższe sposoby:
 - Towarzysz może przeturlać się o 3 j. Jeśli wykonano z sukcesem, towarzysz odzyskuje 0,5 tury. Generuje Ataki Okazji.
 - Towarzysz może przemieścić się za istotę, z którą jest w zwarciu. Kolejny atak/strzał podstawowy który Towarzysz wyprowadzi w cel za który się przemieścił, będzie niemożliwy do zniweczenia reakcją.
-- Towarzysz może zamienić się z chętnym sojusznikiem [mogącym się przemieścić] w odległości do 2 j. miejscami. Nie generuje Ataków Okazji.
+- Towarzysz może zamienić się z chętnym sojusznikiem (mogącym się przemieścić) w odległości do 2 j. miejscami. Nie generuje Ataków Okazji.
 Sztuczki można użyć raz na 3 tury. Nie można użyć, kiedy Łowca jest nieprzytomny.
 
 Typ: translokacja
 Czas rzucania: 0,5 tury (Towarzysza), darmowe (Łowcy)
 Koszt: darmowe
 Szansa: CHA+30`,
+      requirements: ["zdolność „Trik”"],
       isPassive: true,
       puCost: 0,
       krag: 3,

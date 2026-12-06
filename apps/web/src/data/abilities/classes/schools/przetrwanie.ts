@@ -144,13 +144,15 @@ Szansa: pewne`,
     elastyczna_taktyka: {
       id: "school:przetrwanie:elastyczna_taktyka",
       name: "Elastyczna Taktyka",
-      description: `[Brak kosztu PU; Wymagania: posiadanie co najmniej 3 zdolności lub talentów typu „Stan”]
-Łowca może w pewnych warunkach skrócić czas rzucania zdolności typu „Stan” z ksiąg i drzewka talentów Łowcy do 0,5 tury (zamiast 1 tury). Aby było to możliwe, postać musi spełniać warunek zależny od Aspektu:
+      description: `Łowca może w pewnych warunkach skrócić czas rzucania zdolności typu „Stan” z ksiąg i drzewka talentów Łowcy do 0,5 tury (zamiast 1 tury). Aby było to możliwe, postać musi spełniać warunek zależny od Aspektu:
 - Aspekt Sokoła – w odległości 10-1/10 PER j. nie znajduje się żadna wroga istota;
 - Aspekt Małpy – 2 lub więcej wrogów znajduje się w zwarciu z postacią;
 - Aspekt Żółwia – obecne Życie postaci mniejsze lub równe 50% Maksymalnego Życia;
 - Aspekt Geparda – postać lub Zwierzęcy Towarzysz znajdują się pod wpływem spowolnienia lub spętania;
 - Aspekt Żelaznego Jastrzębia – suma Strzelectwa (BS) i Percepcji (PER) postaci większe lub równe 90.`,
+      requirements: [
+        "posiadanie co najmniej 3 zdolności lub talentów typu „Stan”",
+      ],
       isPassive: true,
       puCost: 0,
       krag: 2,
@@ -159,7 +161,10 @@ Szansa: pewne`,
       id: "school:przetrwanie:pulapki_bezpieczenstwa",
       name: "Pułapki bezpieczeństwa",
       description:
-        "[Wymagania: umiejętność podstawowa „Sztuka Przetrwania (4)”, PER >= 30] Możesz wykonać sieć zabezpieczeń wokół obecnej pozycji. Wymaga to użycia co najmniej 6 pułapek. Istota która będzie chciała wkroczyć na tą pozycję będzie musiała zdać przeciwstawny test: swoja „Spostrzegawczość” przeciwko „Sztuce Przetrwania” Łowcy. Jeśli nie zda, wpada w jedną z pułapek i informuje Łowcę o swoim położeniu. Każda dodatkowa rozstawiona pułapka zwiększa szansę Łowcy przy przeciwstawnym teście o 10. Niewykorzystane pułapki Łowca może zebrać przed opuszczeniem lokacji. Lokacja powinna być naturalnie predysponowana do zabezpieczenia: jaskinia, kanion, wąwóz, strome wzgórze, budynek itp.",
+        "Możesz wykonać sieć zabezpieczeń wokół obecnej pozycji. Wymaga to użycia co najmniej 6 pułapek. Istota która będzie chciała wkroczyć na tą pozycję będzie musiała zdać przeciwstawny test: swoja „Spostrzegawczość” przeciwko „Sztuce Przetrwania” Łowcy. Jeśli nie zda, wpada w jedną z pułapek i informuje Łowcę o swoim położeniu. Każda dodatkowa rozstawiona pułapka zwiększa szansę Łowcy przy przeciwstawnym teście o 10. Niewykorzystane pułapki Łowca może zebrać przed opuszczeniem lokacji. Lokacja powinna być naturalnie predysponowana do zabezpieczenia: jaskinia, kanion, wąwóz, strome wzgórze, budynek itp.",
+      requirements: [
+        "umiejętność podstawowa „Sztuka Przetrwania (4)”, PER >= 30",
+      ],
       isPassive: true,
       puCost: 0,
       krag: 3,
@@ -180,7 +185,7 @@ Szansa: pewne`,
     uderzenie_raptora: {
       id: "school:przetrwanie:uderzenie_raptora",
       name: "Uderzenie Raptora",
-      description: `Silne uderzenie, które jest niemożliwe do zablokowania lub zniweczenia reakcją. Można użyć raz na turę. Trafienie [rzut na obrażenia] celu atakiem wzmocnionym „Ciosem Mangusty” zmniejsza koszt użycia tej zdolności o 1 Energii.
+      description: `Silne uderzenie, które jest niemożliwe do zablokowania lub zniweczenia reakcją. Można użyć raz na turę. Trafienie (rzut na obrażenia) celu atakiem wzmocnionym „Ciosem Mangusty” zmniejsza koszt użycia tej zdolności o 1 Energii.
 
 Typ: uderzenie
 Obrażenia: obrażenia broni z odpowiednim modyfikatorem
@@ -194,8 +199,7 @@ Szansa: WS + MBB + 10`,
     jadowita_pulapka: {
       id: "school:przetrwanie:jadowita_pulapka",
       name: "Jadowita Pułapka",
-      description: `[Wymagania: zdolność „Ognista Pułapka”]
-Umieszczasz na polu pułapkę, która wybucha i zatruwa cel, gdy ten znajduje się nad nią. Cel otrzymuje obrażenia prawdziwe w momencie aktywacji, jak również na początku swoich kolejnych 3 tur. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 4 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”.
+      description: `Umieszczasz na polu pułapkę, która wybucha i zatruwa cel, gdy ten znajduje się nad nią. Cel otrzymuje obrażenia prawdziwe w momencie aktywacji, jak również na początku swoich kolejnych 3 tur. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 4 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”.
 
 Typ: pułapka, natychmiastowe, obrażenia w czasie (3), prawdziwe
 Obrażenia (pierwotne): 1d6+1/5 poziomu [Trucizna]
@@ -203,6 +207,7 @@ Obrażenia (w czasie): 1d4+1/5 poziomu [Trucizna]
 Czas rzucania: 0,5 tury
 Czas wykonania: 30 minut
 Szansa: pewne`,
+      requirements: ["zdolność „Ognista Pułapka”"],
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -228,9 +233,10 @@ Szansa: pewne`,
     mistrz_pulapek_miotanych: {
       id: "school:przetrwanie:mistrz_pulapek_miotanych",
       name: "Mistrz Pułapek Miotanych",
-      description: `[Wymagania: zdolność „Pułapki Miotane”] Zwiększa szansę na sukces rzutu pułapką o +10. Jeśli rzut wykonano przynajmniej z 3 stopniami sukcesu, obrażenia pułapki przy trafieniu celu rosną o +1d4 (wzrost obrażeń nie dotyczy obrażeń w czasie).
+      description: `Zwiększa szansę na sukces rzutu pułapką o +10. Jeśli rzut wykonano przynajmniej z 3 stopniami sukcesu, obrażenia pułapki przy trafieniu celu rosną o +1d4 (wzrost obrażeń nie dotyczy obrażeń w czasie).
 Awanse (3): zwiększa zasięg rzutu pułapką o +2 j.
 Awanse (6): zwiększa szansę na sukces rzutu pułapką o dodatkowe +5. Rzuty wykonane z przynajmniej 5 stopniami sukcesu zadają dodatkowo +1d4 obrażeń (wzrost obrażeń nie dotyczy obrażeń w czasie).`,
+      requirements: ["zdolność „Pułapki Miotane”"],
       isPassive: true,
       puCost: 2,
       krag: 3,

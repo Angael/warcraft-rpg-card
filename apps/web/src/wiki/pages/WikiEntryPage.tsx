@@ -2,7 +2,7 @@ import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { ActionCard, Badge, Card, Chip, ChipGroup, Title } from "@/ui";
 import type { HandbookEntry } from "@wrpg/handbook";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router";
 /**
@@ -989,7 +989,7 @@ export function WikiEntryPage() {
             <SchoolSiblings hb={hb} entry={entry} />
             {itemTable ? (
               <EntryLink id={itemTable.id} className={s.itemTable}>
-                ← {entryTitle(hb, itemTable)}
+                <ArrowLeft size={12} aria-hidden /> {entryTitle(hb, itemTable)}
               </EntryLink>
             ) : null}
             {entry.kind === "table" ? (

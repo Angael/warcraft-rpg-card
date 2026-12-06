@@ -42,7 +42,7 @@ export const RACE_SMOCZY_SLUZEBNICY_BOOK: RaceAbilityBook = {
         {
           name: "Smocze Skrzydła",
           description:
-            "istota ma zdolność lotu. W czasie lotu nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Istota nie może zatrzymać się w powietrzu.",
+            "istota ma zdolność lotu. W czasie lotu nie może wykonywać żadnych skomplikowanych akcji (m.in. bitewnych). Istota nie może zatrzymać się w powietrzu.",
           isPassive: true,
           puCost: null,
           krag: null,

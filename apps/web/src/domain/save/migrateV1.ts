@@ -73,7 +73,7 @@ const legacyModifier = (
   target,
   amount,
   source: LEGACY_GRANT_MODIFIER_SOURCE,
-  label: "Dawny grant (zapisany w v1)",
+  label: "Dawna premia (zapisana w starej wersji arkusza)",
   temporary: false,
   freeFromGm: true,
 });

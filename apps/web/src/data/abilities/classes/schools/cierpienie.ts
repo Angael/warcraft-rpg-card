@@ -83,7 +83,7 @@ Koszt: zatrzymuje bazową regenerację Energii.
 Czas rzucania: 60 - 1/5 INT minut
 Wymaga: unieruchomionego, bezbronnego celu posiadającego duszę
 Użycie:
-Typ: użycie przedmiotu [inne]
+Typ: użycie przedmiotu (inne)
 Waga: 0,05 j.
 Wartość leczenia: 1d4+1/10 SPT poświęconej istoty
 Koszt: 1 Kamień Życia
@@ -97,7 +97,8 @@ Szansa: pewne`,
       id: "school:cierpienie:niestabilne_cierpienie",
       name: "Niestabilne cierpienie",
       description:
-        "[Wymagania: zdolność „Agonia”] Trafienie krytyczne wpływa na zdolność „Wyssanie Życia”: Zadaje 150% obrażeń i nakłada na cel zdolność „Agonia”.",
+        "Trafienie krytyczne wpływa na zdolność „Wyssanie Życia”: Zadaje 150% obrażeń i nakłada na cel zdolność „Agonia”.",
+      requirements: ["zdolność „Agonia”"],
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -114,7 +115,7 @@ Szansa: pewne`,
     pietno_zepsucia: {
       id: "school:cierpienie:pietno_zepsucia",
       name: "Piętno zepsucia",
-      description: `Nakłada na wroga piętno. Kiedy otrzymuje on obrażenia, szansa na sukces jego akcji zmniejsza się do końca walki o 1 [Kumuluje się do maksymalnie 10].
+      description: `Nakłada na wroga piętno. Kiedy otrzymuje on obrażenia, szansa na sukces jego akcji zmniejsza się do końca walki o 1 (Kumuluje się do maksymalnie 10).
 
 Typ: natychmiastowe, klątwa
 Koszt: 4 Energii
@@ -127,7 +128,7 @@ Szansa: UM`,
     chmura_cierpienia: {
       id: "school:cierpienie:chmura_cierpienia",
       name: "Chmura Cierpienia",
-      description: `[Wymagania: zdolność „Agonia”] Wywołujesz na obszarze eksplozję mieszanki magii Fel i Pustki. Wszystkie istoty na obszarze otrzymują obrażenia przebijające i muszą wykonać darmowy test na „Koncentrację” (Koncentracja - 25). Jeśli go nie zdadzą, zostają objęci zdolnością „Agonia”.
+      description: `Wywołujesz na obszarze eksplozję mieszanki magii Fel i Pustki. Wszystkie istoty na obszarze otrzymują obrażenia przebijające i muszą wykonać darmowy test na „Koncentrację” (Koncentracja - 25). Jeśli go nie zdadzą, zostają objęci zdolnością „Agonia”.
 
 Typ: natychmiastowe, obszarowe (5), przebijające
 Obrażenia: 1d6+1/20 INT [Cień]
@@ -135,6 +136,7 @@ Koszt: 5 Energii
 Czas rzucania: 1 tura
 Zasięg: 8+1/20 INT
 Szansa: UM + 5`,
+      requirements: ["zdolność „Agonia”"],
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -181,7 +183,7 @@ Zasięg: 10`,
       id: "school:cierpienie:oczy_inkwizytora",
       name: "Oczy Inkwizytora",
       description:
-        "Pasywna: Twoim narządem wzroku stają się dwie kule mocy Fel - Oczy Inkwizytora [by wykupić zdolność wymagany brak fizycznego narządu wzroku]. Kule nie są fizycznie połączone z twoim ciałem, łączą się jednak z twoim umysłem. Kule te mają średnie około 15 cm i liczą się jako obiekty bardzo małe. Kąt widzenia Oczu Inkwizytora jest niemal identyczny z oryginalnymi oczami. Oczy mogą dzielić z Tobą zajmowane pole, lub oddalić się od Ciebie na odległość maksymalnie 5 j. - mogą swobodnie latać w tym promieniu: przemieszczenie oka jest akcją darmową, jednak nie możesz przemieścić ponownie oka do początku swojej kolejnej tury. Oczy liczą się jako elementy ciała postaci. Akcja ofensywa przeciw oku jest równoznaczna z akcją ofensywną przeciw Czarnoksiężnikowi, jednak z racji na bardzo mały rozmiar obiektu, szansa na sukces akcji typu „atak” i „strzał” mają karę do szansy na trafienie o wartości -10. Jeśli Czarnoksiężnik i jego Oko zostają objęci zdolnością obszarową, efekt nie mnoży się, gdyż liczą się oni jako jedna istota (wyjątek stanowią zdolności, których efekt zależy od ilości pól objętych obszarem, a Oczy nie dzielą aktualnie pola z Czarnoksiężnikiem. Nie można objąć zarówno Oka jak i Czarnoksiężnika efektem zwiększającym liczbę celów objętych efektem (np. „Rozpłatanie” czy „Wielostrzał”, gdyż Czarnoksiężnik i Oko Inkwizytora liczą się jako jedna istota.\n\nAktywna - „Spojrzenie Inkwizytora”: wystrzeliwujesz promień Energii z jednego z Oczu Inkwizytora. Zasięg zdolności jest liczony od obecnej pozycji Oka. Po użyciu tej zdolności (niezależnie od sukcesu rzutu na sukces) z jednego Oka, możesz jako akcję darmową powtórzyć użycie tej zdolności jako akcję darmową i wystrzelić z drugiego Oka Inkwizytora, jednak z szansą na sukces zmniejszoną o -15. Użycie „Spojrzenia Inkwizytora” liczy się jako akcja typu „Inne”. Z pojedynczego Oka można próbować oddać wystrzał nie więcej niż raz na turę.\n\nTyp: pocisk\nObrażenia: 1d6+1/20 INT [Fel] (+1 jeśli cel jest objęty zdolnością „Agonia”)\nCzas rzucania: 0,5 tury\nKoszt: 1 Energii\nZasięg: 8+1/20 PER\nSzansa: „Spostrzegawczość” + 10",
+        "Pasywna: Twoim narządem wzroku stają się dwie kule mocy Fel - Oczy Inkwizytora (by wykupić zdolność wymagany brak fizycznego narządu wzroku). Kule nie są fizycznie połączone z twoim ciałem, łączą się jednak z twoim umysłem. Kule te mają średnie około 15 cm i liczą się jako obiekty bardzo małe. Kąt widzenia Oczu Inkwizytora jest niemal identyczny z oryginalnymi oczami. Oczy mogą dzielić z Tobą zajmowane pole, lub oddalić się od Ciebie na odległość maksymalnie 5 j. - mogą swobodnie latać w tym promieniu: przemieszczenie oka jest akcją darmową, jednak nie możesz przemieścić ponownie oka do początku swojej kolejnej tury. Oczy liczą się jako elementy ciała postaci. Akcja ofensywa przeciw oku jest równoznaczna z akcją ofensywną przeciw Czarnoksiężnikowi, jednak z racji na bardzo mały rozmiar obiektu, szansa na sukces akcji typu „atak” i „strzał” mają karę do szansy na trafienie o wartości -10. Jeśli Czarnoksiężnik i jego Oko zostają objęci zdolnością obszarową, efekt nie mnoży się, gdyż liczą się oni jako jedna istota (wyjątek stanowią zdolności, których efekt zależy od ilości pól objętych obszarem, a Oczy nie dzielą aktualnie pola z Czarnoksiężnikiem. Nie można objąć zarówno Oka jak i Czarnoksiężnika efektem zwiększającym liczbę celów objętych efektem (np. „Rozpłatanie” czy „Wielostrzał”, gdyż Czarnoksiężnik i Oko Inkwizytora liczą się jako jedna istota.\n\nAktywna - „Spojrzenie Inkwizytora”: wystrzeliwujesz promień Energii z jednego z Oczu Inkwizytora. Zasięg zdolności jest liczony od obecnej pozycji Oka. Po użyciu tej zdolności (niezależnie od sukcesu rzutu na sukces) z jednego Oka, możesz jako akcję darmową powtórzyć użycie tej zdolności jako akcję darmową i wystrzelić z drugiego Oka Inkwizytora, jednak z szansą na sukces zmniejszoną o -15. Użycie „Spojrzenia Inkwizytora” liczy się jako akcja typu „Inne”. Z pojedynczego Oka można próbować oddać wystrzał nie więcej niż raz na turę.\n\nTyp: pocisk\nObrażenia: 1d6+1/20 INT [Fel] (+1 jeśli cel jest objęty zdolnością „Agonia”)\nCzas rzucania: 0,5 tury\nKoszt: 1 Energii\nZasięg: 8+1/20 PER\nSzansa: „Spostrzegawczość” + 10",
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -190,7 +192,8 @@ Zasięg: 10`,
       id: "school:cierpienie:dusza_spaczona_magia_otchlani",
       name: "Dusza Spaczona Magią Otchłani",
       description:
-        "[Wymagania: zdolność „Zepsuta Dusza”] Powodzenie w rzucaniu zdolności zwiększa szansę na sukces pierwszej zdolności (której rzucania podejmiesz się) w kolejnej turze o dodatkowe +5, jak również zwiększa obrażenia tej zdolności o +1.",
+        "Powodzenie w rzucaniu zdolności zwiększa szansę na sukces pierwszej zdolności (której rzucania podejmiesz się) w kolejnej turze o dodatkowe +5, jak również zwiększa obrażenia tej zdolności o +1.",
+      requirements: ["zdolność „Zepsuta Dusza”"],
       isPassive: true,
       puCost: 1,
       krag: 3,
@@ -217,7 +220,7 @@ Zasięg: 10`,
       id: "school:cierpienie:aura_zepsucia",
       name: "Aura Zepsucia",
       description:
-        "Każdy przeciwnik, który rozpoczyna turę na polach wokół Czarnoksiężnika, otrzymuje klątwę „Zepsucie” na okres 2 tur. „Zepsucie” zadaje obrażenia w czasie na początku tury objętego celu [1/20 INT, prawdziwe]. Kolejne nałożenie „Zepsucia” nie powoduje kumulacji efektu klątwy, a jedynie odświeżenie czasu jego trwania. Zdolność „Wyssanie Życia” nakłada na wroga ładunek „Zepsucia”.",
+        "Każdy przeciwnik, który rozpoczyna turę na polach wokół Czarnoksiężnika, otrzymuje klątwę „Zepsucie” na okres 2 tur. „Zepsucie” zadaje obrażenia w czasie na początku tury objętego celu (1/20 INT, prawdziwe). Kolejne nałożenie „Zepsucia” nie powoduje kumulacji efektu klątwy, a jedynie odświeżenie czasu jego trwania. Zdolność „Wyssanie Życia” nakłada na wroga ładunek „Zepsucia”.",
       isPassive: true,
       puCost: 2,
       krag: 3,

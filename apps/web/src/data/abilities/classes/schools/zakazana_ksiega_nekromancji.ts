@@ -17,13 +17,14 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     zakazana_ksiega_nekromancji_wejrzenie_w_cienie: {
       id: "school:zakazana_ksiega_nekromancji:zakazana_ksiega_nekromancji_wejrzenie_w_cienie",
       name: "Wejrzenie w cienie",
-      description: `[Wymagania: >45 SPT] Zdolność pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
+      description: `Zdolność pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
 
 Typ: wzmocnienie
 Zasięg: 15+1/20 PER
 Koszt: 1 Energii, wstrzymuje bazową regenerację Energii
 Czas rzucania: 0,5 tury
 Szansa: UM + 15`,
+      requirements: [">45 SPT"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -31,7 +32,7 @@ Szansa: UM + 15`,
     zakazana_ksiega_nekromancji_ozywienie_zwlok: {
       id: "school:zakazana_ksiega_nekromancji:zakazana_ksiega_nekromancji_ozywienie_zwlok",
       name: "Ożywienie zwłok",
-      description: `Przelewasz w pobliskie zwłoki czarną magię, powołując je do służby jako Ożywione Zwłoki. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].
+      description: `Przelewasz w pobliskie zwłoki czarną magię, powołując je do służby jako Ożywione Zwłoki. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok (szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować).
 
 Typ: przywołanie
 Czas rzucania: 1 tura
@@ -78,7 +79,8 @@ Szansa: UM + 5`,
       id: "school:zakazana_ksiega_nekromancji:zakazana_ksiega_nekromancji_mroczna_sztuka_kontroli_zmarlych",
       name: "Mroczna Sztuka Kontroli Zmarłych",
       description:
-        "[Wymagania: poziom 5, „Ożywienie zwłok (aktywna)”] Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Nekromanta jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Nekromanty jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
+        "Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Nekromanta jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Nekromanty jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
+      requirements: ["poziom 5, „Ożywienie zwłok (aktywna)”"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -129,13 +131,13 @@ Szansa: UM`,
     wiezienie_ciala: {
       id: "school:zakazana_ksiega_nekromancji:wiezienie_ciala",
       name: "Więzienie ciała",
-      description: `Wykorzystujesz swoje moce, by powstrzymać Duszę istoty od opuszczenia ciała. Życie istoty może spaść do wartości ujemnych (przekraczając nawet próg śmierci). Istota traci przytomność lub umiera w takich sytuacjach dopiero, gdy Nekromanta przestanie podtrzymywać tę zdolność [przerwie lub zawiedzie w teście na szanse].
+      description: `Wykorzystujesz swoje moce, by powstrzymać Duszę istoty od opuszczenia ciała. Życie istoty może spaść do wartości ujemnych (przekraczając nawet próg śmierci). Istota traci przytomność lub umiera w takich sytuacjach dopiero, gdy Nekromanta przestanie podtrzymywać tę zdolność (przerwie lub zawiedzie w teście na szanse).
 
 Typ: natychmiastowe
 Czas rzucania: 1 tura (zdolność wymaga podtrzymywania)
-Koszt: 1 Energii [na turę]
+Koszt: 1 Energii (na turę)
 Zasięg: 3 j.
-Szansa: UM + 10 [rzut co turę]`,
+Szansa: UM + 10 (rzut co turę)`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -153,7 +155,7 @@ Szansa: UM + 10 [rzut co turę]`,
       id: "school:zakazana_ksiega_nekromancji:udreczone_fragmenty",
       name: "Udręczone Fragmenty",
       description:
-        "Jeśli jesteś w posiadaniu co najmniej 6 fragmentów Dusz, na koniec tury przywracasz sobie 1 punkt Życia lub Energii [Nekromanta sam wybiera].",
+        "Jeśli jesteś w posiadaniu co najmniej 6 fragmentów Dusz, na koniec tury przywracasz sobie 1 punkt Życia lub Energii (Nekromanta sam wybiera).",
       isPassive: true,
       puCost: 2,
       krag: 2,
@@ -177,7 +179,7 @@ Szansa: UM`,
       id: "school:zakazana_ksiega_nekromancji:filakterium",
       name: "Filakterium",
       description:
-        "Mistrz Nekromancji może wytworzyć obiekt, który ochroni go przed wizją niechybnego zgonu. W momencie śmierci Nekromanty, zostanie od wskrzeszony jako potężny Lisz. Pojawi się w miejscu pozostawienia przez siebie Filakterium. Filakterium jest powiązane z duszą Nekromanty, aktywuje się niezależnie od dystansu dzielącego postać od obiektu, o ile oboje przebywają w tym samym wymiarze lub dusza Nekromanty nie zostanie pochwycona. Wykonanie Filakterium wymaga drogocennych składników: 2x Serce Magii/6x Magiczny Kryształ, przetopionego czystego złota (o wartości 25 złotych monet). Filakterium rozładowuje się przy aktywacji [można je doładować wykorzystując 1x Serce Magii/2x Magiczny Kryształ]. Obiekt ten waży 10 jednostek. Po wskrzeszeniu się przy pomocy Filakterium (po raz pierwszy), dotyka cię efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność pasywną [jeśli już umarłeś, tracisz zdolność „Nieumarły” i zyskujesz poniższą zdolność]:  „Lisz” – postać Lisza to jedynie szkielet, a więc nie posiada Żywotności (STA). Wszystkie testy i współczynniki, których składową jest Żywotność, opierają się zamiast tego na średniej wartości Charyzmy i Ducha (1/2 CHA + 1/2 SPT). Nie musi jeść, pić, spać, czy też oddychać, a spożywanie pokarmów nie przynosi żadnych korzyści. Zmniejsza zasięg Ruchu, Szarży i Biegu o 1. Jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, obrażenia zadawane przez twoje Istoty Przywołane rosną o 1. Dodatkowo, im dłużej jesteś Liszem, tym większą moc zyskujesz, Zyskujesz dodatkowe bonusy co kilka poziomów względem zyskania zdolności [„Awanse” na kolejne poziomy].  Przyzwyczajenie do ruchu eterycznego (2 Awanse): usuwa karę do zasięgów Ruchu, Szarży i Biegu zapewniają przez zdolność „Lisz”.  Generał Umarłych (4 Awanse): jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, zwiększa zasięg ruchów wszystkich twoich istot przywołanych o +1/+1/+3.  Arcylisz (6 Awansów): otrzymujesz jednorazowo +5 do dwóch wybranych Cech. Otrzymujesz jednorazowo +2 PU. Otrzymujesz dodatkowy bonus zależny od twojej klasy: - „Mistrz Potępionych” (Mag) – Ty, jak również wszystkie istoty przez Ciebie przywołane otrzymują +1 Odporności na Magię. Otrzymujesz zdolność „Sieć Myśli” oraz możliwość wyboru 2 innych zdolności 1-wszego poziomu z Księgi Cienia Kapłana. Możesz stale łączyć się w „Sieci Myśli” ze swoim Panem, niezależnie od odległości was dzielącej. - „Prawda Boga Śmierci” (Kapłan) – zdolności z Księgi Cieni Kapłana powodują wytworzenie 1 dodatkowego „Fragmentu Duszy”, jeśli zadały obrażenia przynajmniej 1 celowi. - „Tarcza Splugawionych Dusz” (Szaman) – jeśli użyjesz na sobie „Tarczy Dusz”, jej efekt nie kończy się, dopóki nie utracisz przytomności lub sam jej nie wyłączysz (0,5 tury, pewne). - „Wysłannik Krainy Cieni” (Druid) – wszyscy wrogowie w promieniu 25 j. mają szansę na sukces reakcji oraz Odwagę zmniejszone o 10. - „Herald Rozkładu” (Czarnoksiężnik) – zwiększa obrażenia i bonus do obrażeń „Niestabilności Dusz” odpowiednio do 4d4 oraz 3+1/20 INT. „Wir Krainy Cieni”może zostać teraz użyty raz na 3 tury, a w przypadku porażki można użyć w kolejnej turze.",
+        "Mistrz Nekromancji może wytworzyć obiekt, który ochroni go przed wizją niechybnego zgonu. W momencie śmierci Nekromanty, zostanie od wskrzeszony jako potężny Lisz. Pojawi się w miejscu pozostawienia przez siebie Filakterium. Filakterium jest powiązane z duszą Nekromanty, aktywuje się niezależnie od dystansu dzielącego postać od obiektu, o ile oboje przebywają w tym samym wymiarze lub dusza Nekromanty nie zostanie pochwycona. Wykonanie Filakterium wymaga drogocennych składników: 2x Serce Magii/6x Magiczny Kryształ, przetopionego czystego złota (o wartości 25 złotych monet). Filakterium rozładowuje się przy aktywacji (można je doładować wykorzystując 1x Serce Magii/2x Magiczny Kryształ). Obiekt ten waży 10 jednostek. Po wskrzeszeniu się przy pomocy Filakterium (po raz pierwszy), dotyka cię efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność pasywną (jeśli już umarłeś, tracisz zdolność „Nieumarły” i zyskujesz poniższą zdolność):  „Lisz” – postać Lisza to jedynie szkielet, a więc nie posiada Żywotności (STA). Wszystkie testy i współczynniki, których składową jest Żywotność, opierają się zamiast tego na średniej wartości Charyzmy i Ducha (1/2 CHA + 1/2 SPT). Nie musi jeść, pić, spać, czy też oddychać, a spożywanie pokarmów nie przynosi żadnych korzyści. Zmniejsza zasięg Ruchu, Szarży i Biegu o 1. Jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, obrażenia zadawane przez twoje Istoty Przywołane rosną o 1. Dodatkowo, im dłużej jesteś Liszem, tym większą moc zyskujesz, Zyskujesz dodatkowe bonusy co kilka poziomów względem zyskania zdolności („Awanse” na kolejne poziomy).  Przyzwyczajenie do ruchu eterycznego (2 Awanse): usuwa karę do zasięgów Ruchu, Szarży i Biegu zapewniają przez zdolność „Lisz”.  Generał Umarłych (4 Awanse): jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, zwiększa zasięg ruchów wszystkich twoich istot przywołanych o +1/+1/+3.  Arcylisz (6 Awansów): otrzymujesz jednorazowo +5 do dwóch wybranych Cech. Otrzymujesz jednorazowo +2 PU. Otrzymujesz dodatkowy bonus zależny od twojej klasy: - „Mistrz Potępionych” (Mag) – Ty, jak również wszystkie istoty przez Ciebie przywołane otrzymują +1 Odporności na Magię. Otrzymujesz zdolność „Sieć Myśli” oraz możliwość wyboru 2 innych zdolności 1-wszego poziomu z Księgi Cienia Kapłana. Możesz stale łączyć się w „Sieci Myśli” ze swoim Panem, niezależnie od odległości was dzielącej. - „Prawda Boga Śmierci” (Kapłan) – zdolności z Księgi Cieni Kapłana powodują wytworzenie 1 dodatkowego „Fragmentu Duszy”, jeśli zadały obrażenia przynajmniej 1 celowi. - „Tarcza Splugawionych Dusz” (Szaman) – jeśli użyjesz na sobie „Tarczy Dusz”, jej efekt nie kończy się, dopóki nie utracisz przytomności lub sam jej nie wyłączysz (0,5 tury, pewne). - „Wysłannik Krainy Cieni” (Druid) – wszyscy wrogowie w promieniu 25 j. mają szansę na sukces reakcji oraz Odwagę zmniejszone o 10. - „Herald Rozkładu” (Czarnoksiężnik) – zwiększa obrażenia i bonus do obrażeń „Niestabilności Dusz” odpowiednio do 4d4 oraz 3+1/20 INT. „Wir Krainy Cieni”może zostać teraz użyty raz na 3 tury, a w przypadku porażki można użyć w kolejnej turze.",
       isPassive: true,
       puCost: 3,
       krag: 3,
@@ -208,7 +210,8 @@ Szansa: pewne`,
       id: "school:zakazana_ksiega_nekromancji:armia_szkieletow",
       name: "Armia Szkieletów",
       description:
-        "Kiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii za sztukę) wybrać jeden z dwóch zaawansowanych wariantów: Szkielet Rozrywacz lub Szkielet Mag. Wśród Ożywionych Zwłok zapewnianych przez „Mroczną Sztukę Kontroli Zmarłych (pasywna)”, może być obecnych 1/10 poziomu tych zaawansowanych wariantów. Ożywiona Ręka (pasywna) [Wymagania: „Ożywienie zwłok (aktywna)”] Kiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii) przywołać dodatkowo Ożywioną Rękę, która będzie twoim wiernym przywołańcem rozmiaru małego. Ożywiona Ręka nie wlicza się do limitu „Ożywienia Zwłok”, jednak można posiadać przywołaną jedynie 1 rękę na raz. Ręka utrzymuje się do czasu jej zniszczenia, lub utraty przytomności/śmierci przywołującego.",
+        "Kiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii za sztukę) wybrać jeden z dwóch zaawansowanych wariantów: Szkielet Rozrywacz lub Szkielet Mag. Wśród Ożywionych Zwłok zapewnianych przez „Mroczną Sztukę Kontroli Zmarłych (pasywna)”, może być obecnych 1/10 poziomu tych zaawansowanych wariantów. Ożywiona Ręka (pasywna) Kiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii) przywołać dodatkowo Ożywioną Rękę, która będzie twoim wiernym przywołańcem rozmiaru małego. Ożywiona Ręka nie wlicza się do limitu „Ożywienia Zwłok”, jednak można posiadać przywołaną jedynie 1 rękę na raz. Ręka utrzymuje się do czasu jej zniszczenia, lub utraty przytomności/śmierci przywołującego.",
+      requirements: ["„Ożywienie zwłok (aktywna)”"],
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -220,7 +223,7 @@ Szansa: pewne`,
 
 Typ: przywołanie
 Koszt: zmniejsza maksymalną Energię na czas przywołania o 4
-Czas przywołania: do odwołania (1 tura [Akcja typu „Inne”]) lub utraty przytomności/śmierci użytkownika
+Czas przywołania: do odwołania (1 tura (Akcja typu „Inne”)) lub utraty przytomności/śmierci użytkownika
 Czas rzucania: 1 minuta
 Szansa: pewne`,
       isPassive: false,

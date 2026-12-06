@@ -6,7 +6,7 @@ export const RACE_NOCNE_ELFY_BOOK: RaceAbilityBook = {
     {
       name: "Dzieci Gwiazd",
       description:
-        "co piąty poziom otrzymujesz dodatkowo 2 Ducha (SPT)[poziomy: 5, 10, 15, 20, 25].",
+        "co piąty poziom otrzymujesz dodatkowo 2 Ducha (SPT) (poziomy: 5, 10, 15, 20, 25).",
       isPassive: true,
       puCost: null,
       krag: null,

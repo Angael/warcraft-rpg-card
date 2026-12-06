@@ -13,7 +13,7 @@ export const PATH_PLUGAWICIEL_KRWI_ABILITIES = {
     id: "path:czarnoksieznik:plugawiciel_krwi:zasilenie_zyciem",
     name: "Zasilenie Życiem",
     description:
-      "za każdym razem gdy zadajesz obrażenia własne lub płacisz Życiem za zdolność, zyskujesz ładunek Zasilenia. Możesz posiadać maksymalnie 10 ładunków. Utrzymują się przez godzinę. Możesz użyć ładunków [akcja darmowa] by wywołać jeden z poniższych efektów: zwiększasz swój zasięg ruchów o +1/+2/+3 do końca swojej tury – koszt: 2 ładunki; kolejna istota przywołana przez Ciebie zyskuje +(3+1/5 poziomu) Życia – koszt: 3 ładunki; twoja kolejna zdolność przywróci ci 50% zadanych obrażeń – koszt: 5 ładunków; zadajesz wszystkim istotom w zasięgu 6 j. 1d10 obrażeń prawdziwych – koszt: 7 ładunków; do początku kolejnej tury wszystkie rzuty kością wykonujesz 2 razy i wybierasz lepszy wynik – koszt: 10 ładunków.",
+      "za każdym razem gdy zadajesz obrażenia własne lub płacisz Życiem za zdolność, zyskujesz ładunek Zasilenia. Możesz posiadać maksymalnie 10 ładunków. Utrzymują się przez godzinę. Możesz użyć ładunków (akcja darmowa) by wywołać jeden z poniższych efektów: zwiększasz swój zasięg ruchów o +1/+2/+3 do końca swojej tury – koszt: 2 ładunki; kolejna istota przywołana przez Ciebie zyskuje +(3+1/5 poziomu) Życia – koszt: 3 ładunki; twoja kolejna zdolność przywróci ci 50% zadanych obrażeń – koszt: 5 ładunków; zadajesz wszystkim istotom w zasięgu 6 j. 1d10 obrażeń prawdziwych – koszt: 7 ładunków; do początku kolejnej tury wszystkie rzuty kością wykonujesz 2 razy i wybierasz lepszy wynik – koszt: 10 ładunków.",
     isPassive: true,
     puCost: 0,
   },
@@ -37,7 +37,7 @@ export const PATH_PLUGAWICIEL_KRWI_ABILITIES = {
     id: "path:czarnoksieznik:plugawiciel_krwi:rozbryzg",
     name: "Rozbryzg",
     description:
-      "gdy unieprzytomnisz wroga [istotę organiczną], którego zraniłeś w walce zdolnością z Księgi Krwi, możesz spowodować wybuch jego tkanek. Nieprzytomny cel otrzymuje dwukrotność normalnych obrażeń „Rozbryzgu”, czyli 2 x (1d4+1/10 INT) obrażeń prawdziwych wokół celu. Rozbryzg można aktywować raz na turę, maksymalnie 1/10 Szaleństwa razy na dobę.",
+      "gdy unieprzytomnisz wroga (istotę organiczną), którego zraniłeś w walce zdolnością z Księgi Krwi, możesz spowodować wybuch jego tkanek. Nieprzytomny cel otrzymuje dwukrotność normalnych obrażeń „Rozbryzgu”, czyli 2 x (1d4+1/10 INT) obrażeń prawdziwych wokół celu. Rozbryzg można aktywować raz na turę, maksymalnie 1/10 Szaleństwa razy na dobę.",
     isPassive: true,
     puCost: 0,
   },
@@ -53,7 +53,7 @@ export const PATH_PLUGAWICIEL_KRWI_ABILITIES = {
     id: "path:czarnoksieznik:plugawiciel_krwi:kula_krwi",
     name: "Kula Krwi",
     description:
-      "masz możliwość przeprowadzenia rytuału, który wyssie z istoty krew i zmagazynuje ją w postaci kuli lewitującej w odległości do 2 j. od postaci i podążającej za jej wolą. Cel musi mieć rozmiar średni lub duży i być żywy [nie Nieumarły, Konstrukt, Demon lub byt Pustki]. Przeprowadzenie rytuału zajmuje 10 minut i ma pewny sukces. Kula znika, kiedy stracisz przytomność, uśniesz lub po upływie 24 godzin. Kula ma 7+poziom postaci punktów Życia. Istota objęta rytuałem otrzymuje obrażenia prawdziwe o wartości Życia Kuli. Możesz kontrolować jedynie 1 kulę na raz. Kula nie może zostać uleczona. Jako akcję [Inną] zajmującą 0,5 tury o pewnym sukcesie możesz wyssać z Kuli 1d8+1/20 SPT Życia i zadać tyle samo obrażeń natychmiastowych, przebijających istocie w zasięgu 10 j. od postaci. Kula znika po wyczerpaniu zapasów zmagazynowanej krwi.",
+      "masz możliwość przeprowadzenia rytuału, który wyssie z istoty krew i zmagazynuje ją w postaci kuli lewitującej w odległości do 2 j. od postaci i podążającej za jej wolą. Cel musi mieć rozmiar średni lub duży i być żywy (nie Nieumarły, Konstrukt, Demon lub byt Pustki). Przeprowadzenie rytuału zajmuje 10 minut i ma pewny sukces. Kula znika, kiedy stracisz przytomność, uśniesz lub po upływie 24 godzin. Kula ma 7+poziom postaci punktów Życia. Istota objęta rytuałem otrzymuje obrażenia prawdziwe o wartości Życia Kuli. Możesz kontrolować jedynie 1 kulę na raz. Kula nie może zostać uleczona. Jako akcję (Inną) zajmującą 0,5 tury o pewnym sukcesie możesz wyssać z Kuli 1d8+1/20 SPT Życia i zadać tyle samo obrażeń natychmiastowych, przebijających istocie w zasięgu 10 j. od postaci. Kula znika po wyczerpaniu zapasów zmagazynowanej krwi.",
     isPassive: false,
     puCost: 0,
   },

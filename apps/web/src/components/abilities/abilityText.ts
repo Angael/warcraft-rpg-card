@@ -26,8 +26,16 @@ export interface AbilityTextView {
   stats: AbilityTextStat[];
 }
 
-/** "Czas rzucania: 1 tura": a capitalised label of up to four words, then the value. */
-const STAT_LINE = /^(\p{Lu}[\p{L}]*(?: [\p{L}]+){0,3}):[ \t]+(\S.*)$/u;
+/**
+ * "Czas rzucania: 1 tura", "Zasięg (aktywacja): dotyk": a capitalised label of up to four words
+ * (optionally with a short qualifier in parentheses), then the value.
+ */
+const STAT_LINE =
+  /^(\p{Lu}[\p{L}]*(?: [\p{L}/]+){0,3}(?: \([^()\n]{1,30}\))?):[ \t]+(\S.*)$/u;
+
+/** Labels that are a stat even on a line of their own ("Typ: pasywna" closing the text). */
+const KNOWN_STAT_LABEL =
+  /^(?:typ|czas rzucania|koszt|szansa|zasięg|odnowienie|obrażenia|leczenie|wartość)\b/iu;
 
 /** "Można użyć raz na 4 tury." — the handbook's cooldown sentence (src/mechanics.ts reads it too). */
 const COOLDOWN_SENTENCE =
@@ -41,16 +49,21 @@ const FIELD_BY_LABEL = new Map<string, MechanicField>(
 );
 
 /**
- * Prose and stat lines of a description. A stat block is two or more stat lines in a row: a lone
- * "Aktywna: …" line is prose.
+ * Prose and stat lines of a description. A stat block is two or more stat lines in a row, or one
+ * line with a known stat label: a lone "Aktywna: …" line is prose.
  */
 export const splitAbilityText = (
   description: string,
 ): { prose: string; stats: { label: string; value: string }[] } => {
   const lines = description.split("\n");
-  const isStat = lines.map((line) => STAT_LINE.test(line.trim()));
-  const inBlock = isStat.map(
-    (stat, i) => stat && (isStat[i - 1] === true || isStat[i + 1] === true),
+  const matches = lines.map((line) => STAT_LINE.exec(line.trim()));
+  const isStat = matches.map(Boolean);
+  const inBlock = matches.map(
+    (match, i) =>
+      Boolean(match) &&
+      (isStat[i - 1] === true ||
+        isStat[i + 1] === true ||
+        KNOWN_STAT_LABEL.test(match![1]!)),
   );
   const stats: { label: string; value: string }[] = [];
   const prose: string[] = [];

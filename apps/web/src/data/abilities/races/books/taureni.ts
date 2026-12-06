@@ -5,7 +5,7 @@ export const RACE_TAURENI_BOOK: RaceAbilityBook = {
     {
       name: "Długa Wędrówka",
       description:
-        "co piąty poziom otrzymujesz 2 Żywotności (STA)[poziomy: 5, 10, 15, 20, 25].",
+        "co piąty poziom otrzymujesz 2 Żywotności (STA) (poziomy: 5, 10, 15, 20, 25).",
       isPassive: true,
       puCost: null,
       krag: null,
@@ -19,7 +19,7 @@ export const RACE_TAURENI_BOOK: RaceAbilityBook = {
         {
           name: "Dar Cenariusa",
           description:
-            "zwiększa bonus do szansy na sukces „Szarży” do 15 [zamiast 10]. Zwiększa obrażenia akcji „Szarża” o 1/20 STA.",
+            "zwiększa bonus do szansy na sukces „Szarży” do 15 (zamiast 10). Zwiększa obrażenia akcji „Szarża” o 1/20 STA.",
           isPassive: true,
           puCost: null,
           krag: null,
@@ -42,7 +42,7 @@ export const RACE_TAURENI_BOOK: RaceAbilityBook = {
         {
           name: "Krzepa",
           description:
-            "obrażenia krytyczne zadawane przez postać zostają zwiększone o 1+1/20 STR [nie mnożące się]. Zdolności leczące w zakresie wartości krytycznych przywracają dodatkowo 1+1/20 SPT Życia swojemu celowi.",
+            "obrażenia krytyczne zadawane przez postać zostają zwiększone o 1+1/20 STR (nie mnożące się). Zdolności leczące w zakresie wartości krytycznych przywracają dodatkowo 1+1/20 SPT Życia swojemu celowi.",
           isPassive: true,
           puCost: null,
           krag: null,

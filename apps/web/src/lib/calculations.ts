@@ -249,8 +249,29 @@ export interface WeaponHitCalculation {
   totalChanceLabel: string;
   equationShorthand: string;
   breakdownLabel: string;
+  /** Label → signed value lines for the hit-chance tooltip. */
+  breakdownParts: Array<{ label: string; value: string }>;
   isStandard: boolean;
 }
+
+const signedHit = (value: number) => (value >= 0 ? `+${value}` : String(value));
+
+const hitParts = (
+  characteristic: string,
+  characteristicValue: number,
+  skillName: string,
+  skillRank: number,
+  hitModifier: number,
+) => [
+  { label: `Cecha ${characteristic}`, value: String(characteristicValue) },
+  {
+    label: `${skillName} (ranga ${skillRank})`,
+    value: signedHit(skillRank * 10),
+  },
+  ...(hitModifier !== 0
+    ? [{ label: "Modyfikator", value: signedHit(hitModifier) }]
+    : []),
+];
 
 /**
  * Calculate weapon hit chance and textual equation/breakdown.
@@ -278,6 +299,13 @@ export const calculateWeaponHitCalculation = (
       totalChanceLabel: `${totalChance}%`,
       equationShorthand: "WS + MBB + MOD",
       breakdownLabel: `WS(${ws}) + MBB(${mbbRank * 10})${modifierLabel}`,
+      breakdownParts: hitParts(
+        "WS",
+        ws,
+        "Mistrzostwo Broni Białej",
+        mbbRank,
+        hitModifier,
+      ),
       isStandard: true,
     };
   }
@@ -289,6 +317,13 @@ export const calculateWeaponHitCalculation = (
       totalChanceLabel: `${totalChance}%`,
       equationShorthand: "BS + MBS + MOD",
       breakdownLabel: `BS(${bs}) + MBS(${mbsRank * 10})${modifierLabel}`,
+      breakdownParts: hitParts(
+        "BS",
+        bs,
+        "Mistrzostwo Broni Strzeleckiej",
+        mbsRank,
+        hitModifier,
+      ),
       isStandard: true,
     };
   }
@@ -300,6 +335,13 @@ export const calculateWeaponHitCalculation = (
       totalChanceLabel: `${totalChance}%`,
       equationShorthand: "BS + MBB + MOD",
       breakdownLabel: `BS(${bs}) + MBB(${mbbRank * 10})${modifierLabel}`,
+      breakdownParts: hitParts(
+        "BS",
+        bs,
+        "Mistrzostwo Broni Białej",
+        mbbRank,
+        hitModifier,
+      ),
       isStandard: true,
     };
   }
@@ -309,6 +351,7 @@ export const calculateWeaponHitCalculation = (
     totalChanceLabel: "0%",
     equationShorthand: "—",
     breakdownLabel: "Brak standardowego równania dla tego typu broni.",
+    breakdownParts: [],
     isStandard: false,
   };
 };

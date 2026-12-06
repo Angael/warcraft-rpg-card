@@ -2,7 +2,7 @@ export const sharedSkills = {
   determinacja: {
     name: "Determinacja",
     description:
-      "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu.",
+      "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” (maksymalnie 7 ładunków). Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu.",
     isPassive: true,
     puCost: null,
     krag: null,
@@ -11,7 +11,7 @@ export const sharedSkills = {
   magiaWZylach: {
     name: "Magia w Żyłach",
     description:
-      "rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz [z roli], zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.",
+      "rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz (z roli), zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.",
     isPassive: true,
     puCost: null,
     krag: null,

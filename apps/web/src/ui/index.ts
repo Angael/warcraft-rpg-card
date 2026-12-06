@@ -11,6 +11,7 @@ export * from "./composites/EmberwakeLoader";
 export * from "./composites/EmptyState";
 export * from "./composites/Finder";
 export * from "./composites/LegendInputGrid";
+export * from "./composites/Breakdown";
 export * from "./composites/Stat";
 export * from "./composites/UiTile";
 export * from "./composites/ImageMosaic";

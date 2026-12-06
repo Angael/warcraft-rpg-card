@@ -155,8 +155,10 @@ export interface MechanicStat {
 export interface AbilityModificationLine {
   key: string;
   source: string;
-  /** "Forma Kota → Forma Kobry", "zmienia: koszt, odnowienie". */
-  change: string;
+  /** A path renamed the ability: the handbook name (when known) and the new one. */
+  rename?: { from?: string; to: string };
+  /** Stats it changed, lower case ("koszt", "odnowienie"). */
+  fields: string[];
   note?: string;
   /** Ops that could not be applied (no base value); shown so nothing is silently lost. */
   unapplied: string[];
@@ -233,12 +235,15 @@ export const derivedAbilityView = (
       return {
         key: `${part.sourceId}-${index}`,
         source: label(part.sourceId),
-        change: [
-          ...(part.rename
-            ? [baseName ? `${baseName} → ${part.rename}` : part.rename]
-            : []),
-          ...(fields.length ? [`zmienia: ${fields.join(", ")}`] : []),
-        ].join("; "),
+        ...(part.rename
+          ? {
+              rename: {
+                ...(baseName ? { from: baseName } : {}),
+                to: part.rename,
+              },
+            }
+          : {}),
+        fields,
         ...(part.note ? { note: part.note } : {}),
         unapplied: part.unapplied.map(opText),
       };

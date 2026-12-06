@@ -18,7 +18,10 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
       id: "school:ksiega_magii_chaosu:slad_duszy",
       name: "Ślad Duszy",
       description:
-        "[Wymagania: SPT >= 30, umiejętność podstawowa „Sztuka Przetrwania (2)”] Ataki i zdolności Łowcy Demonów ranią też duszę celu. Pozostawia po sobie ślad niczym krwawienia, który jest w stanie wyczuć Łowca Demonów, nawet z odległości wielu kilometrów. Tropienie celu, który był przez Ciebie zraniony w okresie do 7 dni staje się łatwiejsze. Szansa na sukces umiejętności rośnie o 1/2 SPT, lub SPT jeśli cel był demonem.",
+        "Ataki i zdolności Łowcy Demonów ranią też duszę celu. Pozostawia po sobie ślad niczym krwawienia, który jest w stanie wyczuć Łowca Demonów, nawet z odległości wielu kilometrów. Tropienie celu, który był przez Ciebie zraniony w okresie do 7 dni staje się łatwiejsze. Szansa na sukces umiejętności rośnie o 1/2 SPT, lub SPT jeśli cel był demonem.",
+      requirements: [
+        "SPT >= 30, umiejętność podstawowa „Sztuka Przetrwania (2)”",
+      ],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -74,7 +77,7 @@ Szansa: UM + 5`,
       id: "school:ksiega_magii_chaosu:ostrza_wyrzeczen",
       name: "Ostrza Wyrzeczeń",
       description:
-        "Bonus ataku do broni dwuręcznych zmienia się na 1/10 STA, a jednoręcznych na 1/20 AGY (zamiast poprzedniego modyfikatora do obrażeń z cechy). Rzucenie zdolności sprawia, że twój kolejny skuteczny atak podstawowy (zadano obrażenia) zada dodatkowo 1d4-1+1/20 INT obrażeń [nie kumuluje się].",
+        "Bonus ataku do broni dwuręcznych zmienia się na 1/10 STA, a jednoręcznych na 1/20 AGY (zamiast poprzedniego modyfikatora do obrażeń z cechy). Rzucenie zdolności sprawia, że twój kolejny skuteczny atak podstawowy (zadano obrażenia) zada dodatkowo 1d4-1+1/20 INT obrażeń (nie kumuluje się).",
       isPassive: true,
       puCost: 2,
       krag: 2,
@@ -106,7 +109,8 @@ Szansa: UM + 10`,
       id: "school:ksiega_magii_chaosu:mrok_z_wnetrza",
       name: "Mrok z Wnętrza",
       description:
-        "[Wymagania: poziom 10] Łowca Demonów zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Mistrzostwo Zniszczenia – zwiększa szansę na trafienie krytyczne postaci o 3%, a jej Inteligencję (INT) o +4. Kiedy użyjesz z sukcesem zdolność typu „Pocisk” lub „Natychmiastowe” możesz dopłacić 2 punkty Energii i 1 Kondycji, by zwiększyć jej obrażenia o 1d4.  Mistrzostwo Cierpienia – zwiększa maksymalne Życie postaci o 10. Cele objęte twoją „Agonią” lub „Zepsuciem” zadają Ci obrażenia zmniejszone o 1 punkt (ze wszystkich źródeł) [jeśli cel jest objęty obydwoma efektami, wartość otrzymywanych obrażeń jest zmniejszona o 2].  Postrach Wirującej Otchłani – zwiększa Walkę Wręcz (WS) postaci o +3, a jej Umiejętności Magiczne (UM) o +5. Na początku walki możesz wydać 3 punkty Energii, by zwiększyć swoją Szybkość na czas jej trwania o +4.  Strzelec wyborowy – zwiększa Strzelectwo (BS) postaci o 4. Trafienie krytyczne strzału podstawowego skraca czas użycia kolejnej akcji „Celowanie” o 0,5 tury [skrócenie czasu użycia kumuluje się].  Mistrz Przetrwania – zwiększa Zręczność (AGY) postaci o 3. Utrata przytomności lub śmierć celu twojego ataku podstawowego w twojej turze pozwala wykonać natychmiastową, darmową akcję „Szarża” w cel w zasięgu, o koszcie Kondycji zwiększonym o 3.  Władca Bestii – zwiększa maksymalne Życie zwierzęcego towarzysza o 5. Po akcji „Szarża” lub „Bieg”, towarzysz otrzymuje dodatkową reakcję do wykorzystania do swojej następnej tury.",
+        "Łowca Demonów zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Mistrzostwo Zniszczenia – zwiększa szansę na trafienie krytyczne postaci o 3%, a jej Inteligencję (INT) o +4. Kiedy użyjesz z sukcesem zdolność typu „Pocisk” lub „Natychmiastowe” możesz dopłacić 2 punkty Energii i 1 Kondycji, by zwiększyć jej obrażenia o 1d4.  Mistrzostwo Cierpienia – zwiększa maksymalne Życie postaci o 10. Cele objęte twoją „Agonią” lub „Zepsuciem” zadają Ci obrażenia zmniejszone o 1 punkt (ze wszystkich źródeł) (jeśli cel jest objęty obydwoma efektami, wartość otrzymywanych obrażeń jest zmniejszona o 2).  Postrach Wirującej Otchłani – zwiększa Walkę Wręcz (WS) postaci o +3, a jej Umiejętności Magiczne (UM) o +5. Na początku walki możesz wydać 3 punkty Energii, by zwiększyć swoją Szybkość na czas jej trwania o +4.  Strzelec wyborowy – zwiększa Strzelectwo (BS) postaci o 4. Trafienie krytyczne strzału podstawowego skraca czas użycia kolejnej akcji „Celowanie” o 0,5 tury (skrócenie czasu użycia kumuluje się).  Mistrz Przetrwania – zwiększa Zręczność (AGY) postaci o 3. Utrata przytomności lub śmierć celu twojego ataku podstawowego w twojej turze pozwala wykonać natychmiastową, darmową akcję „Szarża” w cel w zasięgu, o koszcie Kondycji zwiększonym o 3.  Władca Bestii – zwiększa maksymalne Życie zwierzęcego towarzysza o 5. Po akcji „Szarża” lub „Bieg”, towarzysz otrzymuje dodatkową reakcję do wykorzystania do swojej następnej tury.",
+      requirements: ["poziom 10"],
       isPassive: true,
       puCost: 2,
       krag: 2,
@@ -115,7 +119,8 @@ Szansa: UM + 10`,
       id: "school:ksiega_magii_chaosu:esencja_demona",
       name: "Esencja Demona",
       description:
-        "[Wymagania: poziom 22, „Mrok z Wnętrza”] „Forma Demona” zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Mistrzostwo Zniszczenia – kiedy znajdujesz się w „Formie Demona”, obrażenia wszystkich twoich zdolności rosną o +2, a twoja szansa na trafienie krytyczne rośnie o +2%.  Mistrzostwo Cierpienia – „Forma Demona” zapewnia +1d4 Pancerza (zamiast +1), a koszt Kondycji wejścia w nią zostaje usunięty.  Postrach Wirującej Otchłani – kiedy znajdujesz się w „Formie Demona” wykonanie akcji „Ruch”, „Szarża” lub „Bieg” zapewnia dodatkową reakcję do początku następnej tury.  Strzelec wyborowy – kiedy znajdujesz się w „Formie Demona”, zasięg i obrażenia twojego strzału podstawowego wzrastają o 2.  Mistrz Przetrwania – kiedy znajdujesz się w „Formie Demona” i używasz dwóch broni jednoręcznych, użycie „Ciosu Mangusty” nakłada wzmocnienie jednocześnie na obie bronie. Jeśli używasz broni dwuręcznej, zwiększa bonus do obrażeń „Ciosu Mangusty” do +1/8 AGY.  Władca Bestii – kiedy twój towarzysz znajduje się w „Zwierzęcej Formie Demona”, zyskuje 2 Pancerza, a jego zasięg ruchów zwiększa się o +1/+2/+2.",
+        "„Forma Demona” zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Mistrzostwo Zniszczenia – kiedy znajdujesz się w „Formie Demona”, obrażenia wszystkich twoich zdolności rosną o +2, a twoja szansa na trafienie krytyczne rośnie o +2%.  Mistrzostwo Cierpienia – „Forma Demona” zapewnia +1d4 Pancerza (zamiast +1), a koszt Kondycji wejścia w nią zostaje usunięty.  Postrach Wirującej Otchłani – kiedy znajdujesz się w „Formie Demona” wykonanie akcji „Ruch”, „Szarża” lub „Bieg” zapewnia dodatkową reakcję do początku następnej tury.  Strzelec wyborowy – kiedy znajdujesz się w „Formie Demona”, zasięg i obrażenia twojego strzału podstawowego wzrastają o 2.  Mistrz Przetrwania – kiedy znajdujesz się w „Formie Demona” i używasz dwóch broni jednoręcznych, użycie „Ciosu Mangusty” nakłada wzmocnienie jednocześnie na obie bronie. Jeśli używasz broni dwuręcznej, zwiększa bonus do obrażeń „Ciosu Mangusty” do +1/8 AGY.  Władca Bestii – kiedy twój towarzysz znajduje się w „Zwierzęcej Formie Demona”, zyskuje 2 Pancerza, a jego zasięg ruchów zwiększa się o +1/+2/+2.",
+      requirements: ["poziom 22, „Mrok z Wnętrza”"],
       isPassive: true,
       puCost: 0,
       krag: 2,
@@ -154,7 +159,8 @@ Szansa: UM + 10`,
       id: "school:ksiega_magii_chaosu:wola_lamiaca_przeznaczenie",
       name: "Wola Łamiąca Przeznaczenie",
       description:
-        "[Wymagania: poziom 7] Kiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat. Awanse (5): Zyskujesz dodatkowy Punkt Przeznaczenia.",
+        "Kiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat. Awanse (5): Zyskujesz dodatkowy Punkt Przeznaczenia.",
+      requirements: ["poziom 7"],
       isPassive: true,
       puCost: 2,
       krag: 2,
@@ -214,7 +220,7 @@ Szansa: pewne`,
     demoniczny_skok: {
       id: "school:ksiega_magii_chaosu:demoniczny_skok",
       name: "Demoniczny Skok",
-      description: `[Wymagania: AGY >= 30, umiejętność podstawowa „Akrobatyka (3)” lub „Atletyka (3)”] Pasywna: zwiększa zasięg „Skoku w dal” o 1/15 AGY, a „Skoku wzwyż” o 1/20 AGY. Aktywna: Postać skacze, po czym spada na ziemię w innym miejscu, zadając obrażenia wszystkim celom na obszarze rozbłysku w miejscu lądowania (można uniknąć). Demoniczny Skok nie generuje ataków okazji.
+      description: `Pasywna: zwiększa zasięg „Skoku w dal” o 1/15 AGY, a „Skoku wzwyż” o 1/20 AGY. Aktywna: Postać skacze, po czym spada na ziemię w innym miejscu, zadając obrażenia wszystkim celom na obszarze rozbłysku w miejscu lądowania (można uniknąć). Demoniczny Skok nie generuje ataków okazji.
 
 Typ: Translokacja, rozbłysk
 Obrażenia: 1d8+1/20 INT [fizyczne]
@@ -222,6 +228,9 @@ Zasięg: 3+1/10 AGY
 Czas rzucania: 1 tura
 Koszt: 2 Energii, 2 Kondycji
 Szansa: umiejętność „Atletyka”+10 lub „Akrobatyka”+10`,
+      requirements: [
+        "AGY >= 30, umiejętność podstawowa „Akrobatyka (3)” lub „Atletyka (3)”",
+      ],
       isPassive: false,
       puCost: 1,
       krag: 3,

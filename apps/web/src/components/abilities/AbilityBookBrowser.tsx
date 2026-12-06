@@ -1,3 +1,5 @@
+import { AbilityRequirements } from "@/components/abilities/AbilityRequirements";
+import { renderDamageTags } from "@/components/abilities/DamageTagText";
 import { FormulaText } from "@/components/shared/FormulaText";
 import { getAbilityIdentityKey } from "@/domain/abilities/editor";
 import { Badge, Card, IconButton, Stack, Text } from "@/ui";
@@ -15,6 +17,8 @@ export interface AbilityBookCandidate {
   puCost: number | null;
   krag: number | null;
   school: string | null;
+  /** Purchase requirements, shown as a warning under the text. */
+  requirements?: readonly string[];
 }
 
 interface AbilityCircleGroup {
@@ -66,11 +70,15 @@ const AbilityBookItem = memo(function AbilityBookItem({
         <Text weight="bold">{candidate.name}</Text>
         <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
           {candidate.description ? (
-            <FormulaText text={candidate.description} />
+            <FormulaText
+              text={candidate.description}
+              renderText={renderDamageTags}
+            />
           ) : (
             "Brak opisu."
           )}
         </Text>
+        <AbilityRequirements requirements={candidate.requirements} />
         <Stack gap={6}>
           <Badge
             variant="light"

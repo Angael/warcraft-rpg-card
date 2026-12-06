@@ -98,6 +98,9 @@
   letter-spacing: 0.08em;
   line-height: 1.2;
   text-transform: uppercase;
+}
+
+.attackPanelLabelHinted {
   cursor: help;
 }
 

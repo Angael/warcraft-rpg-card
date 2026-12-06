@@ -81,7 +81,7 @@ Koszt: 3 Energii`,
       id: "school:ksiega_dominacji:kryzys_egzystencjalny",
       name: "Kryzys Egzystencjalny",
       description:
-        "Trafienia krytyczne oddziałują na zdolności zadające obrażenia typu „Cień”. Nie podnoszą jednak obrażeń, a zmniejszają szanse akcji celu o 10 w jego kolejnej turze. [nie kumuluje się].",
+        "Trafienia krytyczne oddziałują na zdolności zadające obrażenia typu „Cień”. Nie podnoszą jednak obrażeń, a zmniejszają szanse akcji celu o 10 w jego kolejnej turze. (nie kumuluje się).",
       isPassive: true,
       puCost: 1,
       krag: 1,

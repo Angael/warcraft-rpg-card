@@ -119,10 +119,11 @@ Szansa: UM`,
     lodowa_lanca: {
       id: "school:ksiega_mrozu:lodowa_lanca",
       name: "Lodowa Lanca",
-      description: `Tworzysz i wystrzeliwujesz lancę, która zadaje obrażenia wrogowi i celowi za nim. Efekt przeszycia jest niwelowany, jeśli pierwszy cel zablokuje Lancę blokiem. Mag może jej używać również jako broni do walki wręcz (dwuręczna) [Obrażenia: 1d6+1/10 INT+1/10 STR; +1/10 INT do reakcji „Parady”].
+      description: `Tworzysz i wystrzeliwujesz lancę, która zadaje obrażenia wrogowi i celowi za nim. Efekt przeszycia jest niwelowany, jeśli pierwszy cel zablokuje Lancę blokiem. Mag może jej używać również jako dwuręcznej broni do walki wręcz; wtedy dodaje +1/10 INT do reakcji „Parady”.
 
 Typ: pocisk, przeszycie (1)
 Obrażenia: 1d12+1/10 INT [Lód]
+Obrażenia (wręcz): 1d6+1/10 INT+1/10 STR
 Czas rzucania: 1 tura
 Koszt: 3 Energii
 Zasięg: 12+1/20 INT
@@ -162,7 +163,7 @@ Szansa: UM – 10`,
     lodowa_kula: {
       id: "school:ksiega_mrozu:lodowa_kula",
       name: "Lodowa Kula",
-      description: `Tworzysz na niezajętej pozycji w zasięgu Lodową Kulę. Utrzymuje się ona 3 tury, jest rozmiaru małego. Na końcu każdej tury zadaje 1 punkt obrażeń na obszarze rozbłysku wokół siebie. Generuje Magowi 1 ładunek „Lodowych Sopli” za każdy zraniony cel. Kula może się przemieszczać [począwszy od kolejnej tury od przywołania] o 3 j. na turę – nie przenika ona przez przeszkody czy istoty. Można użyć raz na 10 tur.
+      description: `Tworzysz na niezajętej pozycji w zasięgu Lodową Kulę. Utrzymuje się ona 3 tury, jest rozmiaru małego. Na końcu każdej tury zadaje 1 punkt obrażeń na obszarze rozbłysku wokół siebie. Generuje Magowi 1 ładunek „Lodowych Sopli” za każdy zraniony cel. Kula może się przemieszczać (począwszy od kolejnej tury od przywołania) o 3 j. na turę – nie przenika ona przez przeszkody czy istoty. Można użyć raz na 10 tur.
 
 Typ: przywołanie, natychmiastowe, prawdziwe
 Czas rzucania: darmowe
@@ -214,7 +215,7 @@ Czas przywołania: 10 minut`,
     lodowe_pociski: {
       id: "school:ksiega_mrozu:lodowe_pociski",
       name: "Lodowe pociski",
-      description: `[jeśli wykupiono „Tajemne pociski (aktywna)”, koszt wykupienia zdolności jest obniżony o 1 PU] Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 2 punkt Energii. Jeśli wszystkie 3 trafiły w cel [wykonano rzut na obrażenia], generujesz dodatkowo 1 ładunek „Lodowych Sopli”.
+      description: `(jeśli wykupiono „Tajemne pociski (aktywna)”, koszt wykupienia zdolności jest obniżony o 1 PU) Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu (rzut na obrażenia został wykonany), przywraca 2 punkt Energii. Jeśli wszystkie 3 trafiły w cel (wykonano rzut na obrażenia), generujesz dodatkowo 1 ładunek „Lodowych Sopli”.
 
 Typ: pocisk, grad (3), spowolnienie (1,1)
 Obrażenia: 1d8-1+1/20 INT [Lód]

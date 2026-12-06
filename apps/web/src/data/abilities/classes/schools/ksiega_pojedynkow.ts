@@ -121,13 +121,14 @@ Szansa: pewne`,
     w_slaby_punkt: {
       id: "school:ksiega_pojedynkow:w_slaby_punkt",
       name: "W słaby punkt",
-      description: `[Wymagania: umiejętność podstawowa „Pierwsza pomoc & Medycyna (2)”] Łotr wyprowadza atak, aby zaatakować punkt witalny. Uderzenie to może zadać obrażenia krytyczne, które liczą się dla niego jako 200%. Przy zadaniu obrażeń, generuje 1 punkt Gniewu, a 2 punkty przy trafieniu krytycznym.
+      description: `Łotr wyprowadza atak, aby zaatakować punkt witalny. Uderzenie to może zadać obrażenia krytyczne, które liczą się dla niego jako 200%. Przy zadaniu obrażeń, generuje 1 punkt Gniewu, a 2 punkty przy trafieniu krytycznym.
 
 Typ: uderzenie
 Obrażenia: 1d12 + 1/15 AGY
 Czas rzucania: 0,5 tury
 Koszt 3 Gniewu
 Szansa WS + MBB + 5`,
+      requirements: ["umiejętność podstawowa „Pierwsza pomoc & Medycyna (2)”"],
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -135,7 +136,7 @@ Szansa WS + MBB + 5`,
     rytm_walki: {
       id: "school:ksiega_pojedynkow:rytm_walki",
       name: "Rytm Walki",
-      description: `Zwadźca wczuwa się w rytm walki, zdobywając na okres 3 tur [wliczając turę rzucania] bonusy: +5 szansy na trafienie ataku podstawowego, +3% szansy na trafienie krytyczne.
+      description: `Zwadźca wczuwa się w rytm walki, zdobywając na okres 3 tur (wliczając turę rzucania) bonusy: +5 szansy na trafienie ataku podstawowego, +3% szansy na trafienie krytyczne.
 
 Typ: wzmocnienie
 Czas rzucania: darmowe
@@ -150,7 +151,10 @@ Szansa: pewne`,
       id: "school:ksiega_pojedynkow:bron_na_kazda_okazje",
       name: "Broń na każdą okazję",
       description:
-        "[Wymagania: umiejętności podstawowe „Atletyka (3)”, „Kuglarstwo (3)”] Liczne przygody nauczyły Cię, że różne bronie są dobre na różne okazje. Waga każdej broni znajdującej się na twoim wyposażeniu jest przez ciebie odczuwana jako jedynie połowa wartości realnej. Wymiana broni staje się akcją darmową, którą wykonać możesz maksymalnie raz na turę.",
+        "Liczne przygody nauczyły Cię, że różne bronie są dobre na różne okazje. Waga każdej broni znajdującej się na twoim wyposażeniu jest przez ciebie odczuwana jako jedynie połowa wartości realnej. Wymiana broni staje się akcją darmową, którą wykonać możesz maksymalnie raz na turę.",
+      requirements: [
+        "umiejętności podstawowe „Atletyka (3)”, „Kuglarstwo (3)”",
+      ],
       isPassive: true,
       puCost: 1,
       krag: 3,
@@ -159,7 +163,8 @@ Szansa: pewne`,
       id: "school:ksiega_pojedynkow:ekspercka_walka_oburacz",
       name: "Ekspercka Walka Oburącz",
       description:
-        "[Wymagania: zdolności „Walka oburącz”, „Kontratak”] Kiedy postać korzystająca z dwóch broni jednoręcznych do walki wręcz ma wyprowadzić Kontratak, może dopłacić dodatkowo 1 Kondycji i Gniewu, by móc również wykonać atak podstawowy bronią trzymaną w drugiej ręce. Ten dodatkowy atak jest objęty wszystkimi modyfikatorami standardowymi dla zdolności „Kontratak”. Efekt można aktywować nie częściej niż raz na turę.",
+        "Kiedy postać korzystająca z dwóch broni jednoręcznych do walki wręcz ma wyprowadzić Kontratak, może dopłacić dodatkowo 1 Kondycji i Gniewu, by móc również wykonać atak podstawowy bronią trzymaną w drugiej ręce. Ten dodatkowy atak jest objęty wszystkimi modyfikatorami standardowymi dla zdolności „Kontratak”. Efekt można aktywować nie częściej niż raz na turę.",
+      requirements: ["zdolności „Walka oburącz”, „Kontratak”"],
       isPassive: true,
       puCost: 1,
       krag: 3,
@@ -168,7 +173,8 @@ Szansa: pewne`,
       id: "school:ksiega_pojedynkow:finta",
       name: "Finta",
       description:
-        "[Wymagania: zdolność „Walka Oburącz” lub „Szybki Atak”] Postać może wybrać, by nie wyprowadzać dodatkowego ataku z „Walki Oburącz” lub „Szybkiego Ataku”, by zyskać do początku kolejnej tury bonus +1 do Pancerza, zapewnić sobie Ochronę (10), jak również zwiększyć szansę na sukces ataków okazji i ataków ze zdolności „Kontratak” o +5.",
+        "Postać może wybrać, by nie wyprowadzać dodatkowego ataku z „Walki Oburącz” lub „Szybkiego Ataku”, by zyskać do początku kolejnej tury bonus +1 do Pancerza, zapewnić sobie Ochronę (10), jak również zwiększyć szansę na sukces ataków okazji i ataków ze zdolności „Kontratak” o +5.",
+      requirements: ["zdolność „Walka Oburącz” lub „Szybki Atak”"],
       isPassive: true,
       puCost: 1,
       krag: 3,

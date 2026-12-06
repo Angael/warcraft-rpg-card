@@ -8,7 +8,7 @@ export const SCHOOL_ROWNOWAGA = {
     ksiezycowy_ogien: {
       id: "school:rownowaga:ksiezycowy_ogien",
       name: "Księżycowy Ogień",
-      description: `Promień Energii, który zadaje obrażenia przeciwnikom natury. Promień porusza się od góry, nie od rzucającego, a pochodzi z nieboskłonu, przez co utrudnione jest używanie zdolności w zamkniętych przestrzeniach – szansa na sukces zmniejszona o 10, a obrażenia o 1. Jeśli „Księżycowy Ogień” używany jest natomiast w nocy pod otwartym niebem, obrażenia rosną o 1, a szansa na sukces o 10. 
+      description: `Promień Energii, który zadaje obrażenia przeciwnikom natury. Promień porusza się od góry, nie od rzucającego, a pochodzi z nieboskłonu, przez co utrudnione jest używanie zdolności w zamkniętych przestrzeniach – szansa na sukces zmniejszona o 10, a obrażenia o 1. Jeśli „Księżycowy Ogień” używany jest natomiast w nocy pod otwartym niebem, obrażenia rosną o 1, a szansa na sukces o 10.
 
 Typ: pocisk
 Obrażenia: 1d6+1+1/20 SPT [Magia Tajemna]
@@ -40,11 +40,14 @@ Szansa: UM + 15`,
     astrologia: {
       id: "school:rownowaga:astrologia",
       name: "Astrologia",
-      description: `[!nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Zielone usta”!] [Wymagania: SPT + INT >= 50]
-Bliski kontakt z ciałami firmamentu daje Ci możliwość wejrzenia w przyszłość. Szukasz na nocnym [bezchmurnym] niebie śladów dotyczących określonego wydarzenia, osoby, czynności lub celu. Wykonujesz rzut na INT + 1/2 SPT. 
-Jeśli go zdasz, Mistrz Gry udziela prawdziwej odpowiedzi na tajemnicę, którą chciałeś odkryć. Możesz zobaczyć przyszłość, która będzie miała miejsce maksymalnie za 7 dni. 
+      description: `Bliski kontakt z ciałami firmamentu daje Ci możliwość wejrzenia w przyszłość. Szukasz na nocnym (bezchmurnym) niebie śladów dotyczących określonego wydarzenia, osoby, czynności lub celu. Wykonujesz rzut na INT + 1/2 SPT.
+Jeśli go zdasz, Mistrz Gry udziela prawdziwej odpowiedzi na tajemnicę, którą chciałeś odkryć. Możesz zobaczyć przyszłość, która będzie miała miejsce maksymalnie za 7 dni.
 Próbę można podejmować tylko raz na noc. Za każdą dodatkową godzinę, szansa na sukces rośnie o 5, maksymalnie do +15.
 `,
+      requirements: [
+        "Nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Zielone usta”",
+        "SPT + INT >= 50",
+      ],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -98,7 +101,7 @@ Szansa: UM`,
     rownowaga_gniew: {
       id: "school:rownowaga:rownowaga_gniew",
       name: "Gniew",
-      description: `Pocisk, który zadaje obrażenia celowi i daje najbliższemu sojusznikowi [w zasięgu do 3 j.] osłonę o wartości otrzymanych przez wroga obrażeń [przed redukcją przez pancerz]. Utrzymuje się ona przez 2 tury (licząc od kolejnej tury osłoniętego, do końca ostatniej tury). Cel, który posiada osłonę otrzymaną w wyniku sukcesu „Gniewu”, nie może być objęty kolejną osłoną.
+      description: `Pocisk, który zadaje obrażenia celowi i daje najbliższemu sojusznikowi (w zasięgu do 3 j.) osłonę o wartości otrzymanych przez wroga obrażeń (przed redukcją przez pancerz). Utrzymuje się ona przez 2 tury (licząc od kolejnej tury osłoniętego, do końca ostatniej tury). Cel, który posiada osłonę otrzymaną w wyniku sukcesu „Gniewu”, nie może być objęty kolejną osłoną.
 
 Typ: pocisk
 Obrażenia: 1d8+1/20 SPT [Natura]
@@ -137,7 +140,7 @@ Szansa: UM`,
     furia_nocy: {
       id: "school:rownowaga:furia_nocy",
       name: "Furia Nocy",
-      description: `Z Księżyca spada filar płomieni. Tworzy na 5 tur strefę tajemnych wyładowań. Wszyscy, którzy rozpoczynają na niej turę, otrzymują 1d6+1/20 INT [Magia Tajemna] obrażeń (prawdziwych) i zostają spowolnieni. 
+      description: `Z Księżyca spada filar płomieni. Tworzy na 5 tur strefę tajemnych wyładowań. Wszyscy, którzy rozpoczynają na niej turę, otrzymują 1d6+1/20 INT [Magia Tajemna] obrażeń (prawdziwych) i zostają spowolnieni.
 Można użyć o dowolnej porze; w dzień obowiązuje kara -20.
 Można używać w zamkniętych pomieszczeniach.
 
@@ -185,7 +188,7 @@ Szansa: UM+5`,
     tajemna_szczelina: {
       id: "school:rownowaga:tajemna_szczelina",
       name: "Tajemna Szczelina",
-      description: `Wzywasz mistyczne moce, by otworzyły przed tobą wszystkie drogi. Kiedy zdolność użyta zostaje na ścianie, przestrzeń zakrzywia się, łącząc punkt wyjściowy z najbliższą wolną przestrzenią po drugiej stronie tej ściany [maksymalnie około 100+SPT metrów]. Szczelina pozostaje otwarta na okres 30 sekund [5 tur], a Druid nie może jej zamknąć przed czasem. Na raz może być otwarta maksymalnie 1 Szczelina.
+      description: `Wzywasz mistyczne moce, by otworzyły przed tobą wszystkie drogi. Kiedy zdolność użyta zostaje na ścianie, przestrzeń zakrzywia się, łącząc punkt wyjściowy z najbliższą wolną przestrzenią po drugiej stronie tej ściany (maksymalnie około 100+SPT metrów). Szczelina pozostaje otwarta na okres 30 sekund (5 tur), a Druid nie może jej zamknąć przed czasem. Na raz może być otwarta maksymalnie 1 Szczelina.
 
 Typ: natychmiastowe
 Koszt: 5 Energii

@@ -30,8 +30,8 @@ Szansa: pewne`,
     mistrz_zwarcia: {
       id: "school:walka:mistrz_zwarcia",
       name: "Mistrz zwarcia",
-      description:
-        "[Wymagania: umiejętność „Mistrzostwo Broni Strzeleckiej (3)”]\n\nZnosi karę za strzał w zwarciu.",
+      description: "Znosi karę za strzał w zwarciu.",
+      requirements: ["umiejętność „Mistrzostwo Broni Strzeleckiej (3)”"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -55,8 +55,8 @@ Szansa: WS + MBB + 10`,
       description: `Wykonujesz dokładny strzał ze swojej broni zasięgowej, zadając dotkliwe obrażenia. Może zadawać obrażenia krytyczne, a i szansa na zadanie obrażeń krytycznych rośnie o 7. Zasięg równy zasięgowy broni zasięgowej Łotra. Można użyć raz na turę. Dla innych zdolności i efektów liczy się jako strzał podstawowy.
 
 Typ: strzał
-Obrażenia: 1d6+1/10 PER [broń jednoręczna] | 1d8+1/8 PER [broń dwuręczna]
-Koszt: 2 Energii [broń jednoręczna] | 4 Energii [broń dwuręczna]
+Obrażenia: 1d6+1/10 PER (broń jednoręczna) | 1d8+1/8 PER (broń dwuręczna)
+Koszt: 2 Energii (broń jednoręczna) | 4 Energii (broń dwuręczna)
 Czas rzucania: 0,5 tury
 Szansa: BS + MBS`,
       isPassive: false,
@@ -89,7 +89,7 @@ Szansa: BS + MBS`,
 Typ: wzmocnienie ataku, przebicie (1)
 Obrażenia dodatkowe: 1+1/20 AGY
 Czas rzucania: darmowe
-Koszt: 2 Energii [broń jednoręczna] | 3 Energii [broń dwuręczna]
+Koszt: 2 Energii (broń jednoręczna) | 3 Energii (broń dwuręczna)
 Szansa: pewna`,
       isPassive: false,
       puCost: 2,
@@ -169,9 +169,10 @@ Szansa: pewne`,
     ekspercki_kontratak: {
       id: "school:walka:ekspercki_kontratak",
       name: "Ekspercki Kontratak",
-      description: `[Wymagania: umiejętność „Spostrzegawczość (2)”, zdolności „Krytyczne Podejście”, „Kontratak”]
-
-Usuwa koszt Kondycji Kontrataku. Jeśli Kontratak wykonano przy pomocy broni jednoręcznej w zakresie trafienia krytycznego, zadaje on 150% obrażeń [zdolność „Krytyczne Podejście” nie wpływa na kontrataki].`,
+      description: `Usuwa koszt Kondycji Kontrataku. Jeśli Kontratak wykonano przy pomocy broni jednoręcznej w zakresie trafienia krytycznego, zadaje on 150% obrażeń (zdolność „Krytyczne Podejście” nie wpływa na kontrataki).`,
+      requirements: [
+        "umiejętność „Spostrzegawczość (2)”, zdolności „Krytyczne Podejście”, „Kontratak”",
+      ],
       isPassive: true,
       puCost: 1,
       krag: 3,

@@ -88,7 +88,6 @@
     "wydawanie pd",
     "postęp postaci"
   ],
-  "keyword:awanse": ["awansowanie", "progres", "zdobywanie poziomów"],
   "keyword:zycie": ["hp", "punkty życia", "punkty zdrowia", "obrażenia"],
   "keyword:energia": ["mana", "zasób energii", "punkty energii"],
   "keyword:umiejetnosci_magiczne": [
@@ -226,7 +225,10 @@
   "keyword:awanse_x": [
     "premiowe poziomy",
     "skok rozwoju",
-    "dodatkowa progresja"
+    "dodatkowa progresja",
+    "awansowanie",
+    "progres",
+    "zdobywanie poziomów"
   ],
   "keyword:grad_x": ["seria pocisków", "wielokrotny atak", "salwa"],
   "keyword:wieksza_klatwa": [

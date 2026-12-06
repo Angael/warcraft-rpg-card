@@ -111,7 +111,7 @@ export function SkillPointsPanel() {
           key: `skill-${entry.skillKey}`,
           kind: "Umiejętność",
           name: `${skillName(entry.skillKey)} (${entry.rank})`,
-          cost: "grant",
+          cost: "darmowe",
           tone: "success" as const,
         })),
       ...details.abilities
@@ -120,7 +120,7 @@ export function SkillPointsPanel() {
           key: `ability-${entry.abilityKey}`,
           kind: "Zdolność",
           name: entry.name,
-          cost: "grant",
+          cost: "darmowe",
           tone: "success" as const,
         })),
       ...details.alchemyRecipes

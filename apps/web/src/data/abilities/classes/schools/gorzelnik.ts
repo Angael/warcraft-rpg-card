@@ -63,7 +63,8 @@ Szansa: WS + MBB`,
       id: "school:gorzelnik:mityczna_glowa",
       name: "Mityczna głowa",
       description:
-        "[Wymagania: STA >= 40] Logiczne ilości trunku nie wpływają już negatywnie na Gorzelnika. Najpotężniejsze trunki natomiast lub absurdalna ilość słabszych, cały czas mogą wpływać na niego niekorzystnie, jednak wyniki rzutów na ich skutek są zmniejszone o 20. Od teraz, co czwarte (nie co trzecie) użycie „Antałka” w okresie 10 minut, powoduje test na „Mocną Głowę”.",
+        "Logiczne ilości trunku nie wpływają już negatywnie na Gorzelnika. Najpotężniejsze trunki natomiast lub absurdalna ilość słabszych, cały czas mogą wpływać na niego niekorzystnie, jednak wyniki rzutów na ich skutek są zmniejszone o 20. Od teraz, co czwarte (nie co trzecie) użycie „Antałka” w okresie 10 minut, powoduje test na „Mocną Głowę”.",
+      requirements: ["STA >= 40"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -71,13 +72,14 @@ Szansa: WS + MBB`,
     oplucie_gorzalka: {
       id: "school:gorzelnik:oplucie_gorzalka",
       name: "Oplucie Gorzałką",
-      description: `[Wymagania: zdolność „Antałek”] Pijesz część swojego trunku i opluwasz nim obszar. Oblani wrogowie są spowolnieni gorzałką na 2 tury.
+      description: `Pijesz część swojego trunku i opluwasz nim obszar. Oblani wrogowie są spowolnieni gorzałką na 2 tury.
 
 Typ: pocisk, obszarowe (3), spowolnienie (2,2)
 Czas rzucania: 0,5 tury
 Zasięg: 6
 Koszt: 1 Energii, 0,2 litra trunku
 Szansa: UM + 15`,
+      requirements: ["zdolność „Antałek”"],
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -85,13 +87,14 @@ Szansa: UM + 15`,
     ognisty_oddech: {
       id: "school:gorzelnik:ognisty_oddech",
       name: "Ognisty Oddech",
-      description: `[Wymagania: zdolność „Antałek”] Wypijasz ognisty trunek, po czym zioniesz płomieniami we wrogów.
+      description: `Wypijasz ognisty trunek, po czym zioniesz płomieniami we wrogów.
 
 Typ: pocisk, stożek
 Obrażenia: 1d6 + 1/20 STA [Ogień] (podwójne w przypadku celów spowolnionych gorzałką)
 Czas rzucania: 0,5 tury
 Koszt: 3 Energii, 0,15 litra trunku
 Szansa: UM + 10`,
+      requirements: ["zdolność „Antałek”"],
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -109,7 +112,7 @@ Szansa: UM + 10`,
       id: "school:gorzelnik:przeskok",
       name: "Przeskok",
       description:
-        "Akcja „Szarża” pozwala na przeskok za wroga (jeśli zakończona sukcesem, przeskok możliwy nad wrogiem rozmiaru bardzo dużego [3x3] lub mniejszego). Wykonana w taki sposób powoduje spowolnienie celu (1,1).",
+        "Akcja „Szarża” pozwala na przeskok za wroga (jeśli zakończona sukcesem, przeskok możliwy nad wrogiem rozmiaru bardzo dużego (3x3) lub mniejszego). Wykonana w taki sposób powoduje spowolnienie celu (1,1).",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -117,13 +120,14 @@ Szansa: UM + 10`,
     szybki_lyk: {
       id: "school:gorzelnik:szybki_lyk",
       name: "Szybki Łyk",
-      description: `[Wymagania: zdolność „Antałek”] Zaczerpujesz pośpiesznie ze swojego Antałka. Zyskujesz niewielką osłonę do początku twojej kolejnej tury.
+      description: `Zaczerpujesz pośpiesznie ze swojego Antałka. Zyskujesz niewielką osłonę do początku twojej kolejnej tury.
 
 Typ: wzmocnienie
 Wartość osłony: 1d4 + 1/20 STA
 Koszt: 1 Energii, 0,1 litra gorzałki, 1 kondycji
 Czas rzucania: darmowe
 Szansa: pewne`,
+      requirements: ["zdolność „Antałek”"],
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -131,7 +135,7 @@ Szansa: pewne`,
     obrot_na_druga_nozke: {
       id: "school:gorzelnik:obrot_na_druga_nozke",
       name: "Obrót na drugą nóżkę",
-      description: `Uderza wszystkich pobliskich wrogów pociskami Energii, odsuwa ich od siebie o 1 jednostkę [jeśli rozmiar istot jest duży lub mniejszy]. Ma szansę na ogłuszenie celu.
+      description: `Uderza wszystkich pobliskich wrogów pociskami Energii, odsuwa ich od siebie o 1 jednostkę (jeśli rozmiar istot jest duży lub mniejszy). Ma szansę na ogłuszenie celu.
 
 Typ: pocisk, rozbłysk, ogłuszenie (-10)
 Obrażenia: 1d4 + 1/10 STA [Natura]
@@ -145,13 +149,14 @@ Szansa: UM + 10`,
     trzep_przez_leb: {
       id: "school:gorzelnik:trzep_przez_leb",
       name: "Trzep Przez Łeb!",
-      description: `[Wymagania: zdolność „Antałek”] Uderzasz wroga swoim antałkiem oraz oblewasz go swoim alkoholem, spowalniając go gorzałką. Obrażenia zwiększają się o +2 za każdy 1 litr alkoholu użytego z antałka w tej walce. [maksymalnie +6].
+      description: `Uderzasz wroga swoim antałkiem oraz oblewasz go swoim alkoholem, spowalniając go gorzałką. Obrażenia zwiększają się o +2 za każdy 1 litr alkoholu użytego z antałka w tej walce. (maksymalnie +6).
 
 Typ: uderzenie, spowolnienie (2,2)
 Obrażenia: 1d6 + 1/20 STR + 1/20 STA
 Koszt: 2 Energii, 0,15 litra gorzałki
 Czas rzucania: 0,5 tury
 Szansa: WS + MBB + 10`,
+      requirements: ["zdolność „Antałek”"],
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -185,7 +190,10 @@ Szansa: pewne`,
       id: "school:gorzelnik:niekonczacy_sie_antalek",
       name: "Niekończący się Antałek",
       description:
-        "[Wymagania: SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”] W antałku Gorzelnika nigdy nie zabraknie dla niego trunku. Działa tylko, gdy pije się bezpośrednio z antałka, nie można przelewać ani magazynować alkoholu poza nim.",
+        "W antałku Gorzelnika nigdy nie zabraknie dla niego trunku. Działa tylko, gdy pije się bezpośrednio z antałka, nie można przelewać ani magazynować alkoholu poza nim.",
+      requirements: [
+        "SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”",
+      ],
       isPassive: true,
       puCost: 0,
       krag: 3,
@@ -203,7 +211,10 @@ Szansa: pewne`,
       id: "school:gorzelnik:lotnik_na_podwojnym_gazie",
       name: "Lotnik na podwójnym gazie",
       description:
-        "[Wymagania: STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”] Jeśli Mnich w ciągu ostatniej minuty był objęty osłoną wywołaną przez zdolności z księgi Gorzelnika, obrażenia od upadku zmniejszone są o połowę.",
+        "Jeśli Mnich w ciągu ostatniej minuty był objęty osłoną wywołaną przez zdolności z księgi Gorzelnika, obrażenia od upadku zmniejszone są o połowę.",
+      requirements: [
+        "STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”",
+      ],
       isPassive: true,
       puCost: 0,
       krag: 3,
@@ -212,7 +223,7 @@ Szansa: pewne`,
       id: "school:gorzelnik:dar_byka",
       name: "Dar Byka",
       description:
-        "Na początku walki pozwala zwiększyć maksymalną wartość Życia wybranego sojusznika o 1+1/10 STA Gorzelnika. Nie można użyć na sobie. Działa do końca walki. Kiedy cel „Daru Byka” zostaje zaatakowany, a Mnich znajduje się na polu przyległym do atakującego, może wyprowadzić w niego darmowy atak podstawowy [niemożliwy do zablokowania czy zniweczenia reakcją]. Efekt może aktywować się maksymalnie raz na turę. Zdolności obszarowe nie aktywują tego efektu.",
+        "Na początku walki pozwala zwiększyć maksymalną wartość Życia wybranego sojusznika o 1+1/10 STA Gorzelnika. Nie można użyć na sobie. Działa do końca walki. Kiedy cel „Daru Byka” zostaje zaatakowany, a Mnich znajduje się na polu przyległym do atakującego, może wyprowadzić w niego darmowy atak podstawowy (niemożliwy do zablokowania czy zniweczenia reakcją). Efekt może aktywować się maksymalnie raz na turę. Zdolności obszarowe nie aktywują tego efektu.",
       isPassive: true,
       puCost: 3,
       krag: 3,
@@ -221,7 +232,8 @@ Szansa: pewne`,
       id: "school:gorzelnik:uzdrawiajacy_eliksir",
       name: "Uzdrawiający Eliksir",
       description:
-        "[Wymagania: zdolność „Antałek”] Użycie „Antałka” przywraca dodatkowo Mnichowi 1d4 punktów Życia. Dodatkowo zwiększa ono szansę na sukces kolejnego akcji ofensywnej Mnicha o 10 [bonus ten nie kumuluje się].",
+        "Użycie „Antałka” przywraca dodatkowo Mnichowi 1d4 punktów Życia. Dodatkowo zwiększa ono szansę na sukces kolejnego akcji ofensywnej Mnicha o 10 (bonus ten nie kumuluje się).",
+      requirements: ["zdolność „Antałek”"],
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -229,12 +241,13 @@ Szansa: pewne`,
     napojenie: {
       id: "school:gorzelnik:napojenie",
       name: "Napojenie",
-      description: `[Wymagania: zdolność „Antałek”] Unieruchamiasz przeciwnika i wlewasz w niego alkohol ze swojego antałka. Wybrany wróg musi wykonać test na „Mocną Głowę”. Kolejne użycia na tym samym celu powodują test na „Mocną Głowę” trudnejszy do zdania o 5, ale nie kumulują efektów – natomiast wyrzucenie efektu gorszego dla celu nadpisuje obecny. Jeśli wynik jest korzystniejszy dla celu, nic się nie dzieje. Cel musi być w stanie spożywać napoje, być istotą organiczną, oraz rozmiaru dużego lub mniejszego. Wróg zostaje spowolniony gorzałką.
+      description: `Unieruchamiasz przeciwnika i wlewasz w niego alkohol ze swojego antałka. Wybrany wróg musi wykonać test na „Mocną Głowę”. Kolejne użycia na tym samym celu powodują test na „Mocną Głowę” trudnejszy do zdania o 5, ale nie kumulują efektów – natomiast wyrzucenie efektu gorszego dla celu nadpisuje obecny. Jeśli wynik jest korzystniejszy dla celu, nic się nie dzieje. Cel musi być w stanie spożywać napoje, być istotą organiczną, oraz rozmiaru dużego lub mniejszego. Wróg zostaje spowolniony gorzałką.
 
-Typ: dotyk, spowolnienie [2,1]
+Typ: dotyk, spowolnienie (2,1)
 Czas rzucania: 1 tura
 Koszt: 2 Energii, 0,4 litra gorzałki
 Szansa: Sztuki Walki + 10`,
+      requirements: ["zdolność „Antałek”"],
       isPassive: false,
       puCost: 2,
       krag: 3,

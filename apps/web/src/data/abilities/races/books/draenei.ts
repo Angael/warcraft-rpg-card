@@ -33,7 +33,7 @@ export const RACE_DRAENEI_BOOK: RaceAbilityBook = {
         {
           name: "Ścieżka przez Cienie (aktywna)",
           description:
-            "Złamany ma możliwość wejścia w magiczne Ukrycie. Szansa na sukces równa „Ukrycie”+20, czas rzucania: darmowe, koszt: 2 Energii. Ukrycie utrzymuje się 10 minut. Można użyć trzy razy dziennie, nie częściej niż raz na godzinę.",
+            "Złamany ma możliwość wejścia w magiczne Ukrycie. Ukrycie utrzymuje się 10 minut. Można użyć trzy razy dziennie, nie częściej niż raz na godzinę.\n\nCzas rzucania: darmowe\nKoszt: 2 Energii\nSzansa: „Ukrycie” + 20",
           isPassive: false,
           puCost: null,
           krag: null,

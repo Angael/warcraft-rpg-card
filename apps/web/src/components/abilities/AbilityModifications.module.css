@@ -1,0 +1,58 @@
+/* Rule changes on an ability: source in small caps, then what changed. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 8px 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--border);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+}
+
+.source {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.rename {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rename svg {
+  color: var(--text-faint);
+  align-self: center;
+}
+
+.to {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.fields {
+  color: var(--text-muted);
+}
+
+.note {
+  flex-basis: 100%;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.unapplied {
+  flex-basis: 100%;
+  color: var(--tone-warning);
+}

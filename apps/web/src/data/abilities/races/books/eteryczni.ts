@@ -5,7 +5,7 @@ export const RACE_ETERYCZNI_BOOK: RaceAbilityBook = {
     {
       name: "Ciało z Energii",
       description:
-        "Eteryczni nie mają ciała; składają się z czystej magii i bandaży trzymających ich kształt w ryzach. Zyskują następujące cechy: o Początkowe Życie Eterycznego zmniejsza się o 10. Otrzymuje za to dodatkowe Życie o wartości 1/3 SPT. Jeśli nie posiadasz zasobu Energii (np. z powodu zdolności), co piąty poziom otrzymujesz +2 SPT [poziomy: 5, 10, 15, 20, 25]. o Nie możesz stać się Nieumarłym. Nie musisz oddychać ani spać. Musisz spożywać posiłki i pić. o Możesz dostosowywać kształt i rozmiar swojego ciała (+- 40 cm).",
+        "Eteryczni nie mają ciała; składają się z czystej magii i bandaży trzymających ich kształt w ryzach. Zyskują następujące cechy: o Początkowe Życie Eterycznego zmniejsza się o 10. Otrzymuje za to dodatkowe Życie o wartości 1/3 SPT. Jeśli nie posiadasz zasobu Energii (np. z powodu zdolności), co piąty poziom otrzymujesz +2 SPT (poziomy: 5, 10, 15, 20, 25). o Nie możesz stać się Nieumarłym. Nie musisz oddychać ani spać. Musisz spożywać posiłki i pić. o Możesz dostosowywać kształt i rozmiar swojego ciała (+- 40 cm).",
       isPassive: true,
       puCost: null,
       krag: null,

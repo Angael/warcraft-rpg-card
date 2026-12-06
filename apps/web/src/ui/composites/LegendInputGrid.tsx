@@ -21,7 +21,7 @@ export interface LegendGridCell {
   type?: "number" | "text";
   readOnly?: boolean;
   multiline?: boolean;
-  description?: string;
+  description?: ReactNode;
   state?: "granted";
   render?: ReactNode;
   ariaLabel?: string;
@@ -122,7 +122,12 @@ function GridInput({
     }
 
     return (
-      <Tooltip size="md" label={cell.description}>
+      <Tooltip
+        size={typeof cell.description === "string" ? "md" : "sm"}
+        {...(typeof cell.description === "string"
+          ? { label: cell.description }
+          : { content: cell.description })}
+      >
         {content}
       </Tooltip>
     );
@@ -194,7 +199,12 @@ function GridInput({
   if (!cell.description) return input;
 
   return (
-    <Tooltip size="md" label={cell.description}>
+    <Tooltip
+      size={typeof cell.description === "string" ? "md" : "sm"}
+      {...(typeof cell.description === "string"
+        ? { label: cell.description }
+        : { content: cell.description })}
+    >
       {input}
     </Tooltip>
   );

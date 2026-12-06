@@ -8,17 +8,17 @@ export const SCHOOL_WODA = {
     woda_kontrola_wody: {
       id: "school:woda:woda_kontrola_wody",
       name: "Kontrola Wody",
-      description: `[Wymagania: SPT >= 35]
-Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:
+      description: `Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:
 • Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.
 • Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra kwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Szaman tego zażyczy.
-• Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].
+• Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki (zależnie od stopnia wilgotności powietrza).
 
 Typ: natychmiastowe
 Czas rzucania: 1 tura
 Koszt: 1 Energii
 Zasięg: 10
 Szansa: pewna`,
+      requirements: ["SPT >= 35"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -86,9 +86,9 @@ Czas działania: 3 Tury`,
     pomniejszy_duch_wody: {
       id: "school:woda:pomniejszy_duch_wody",
       name: "Pomniejszy Duch Wody",
-      description: `Wykonujesz rytuał, który przywołuje Pomniejszego Żywiołaka Wody. Do rytuału potrzebna jest 1 jednostka Pyłu Magicznego. Istota jest z tobą Duchowo związana. Wykonuje twoje polecenia, o ile nie stoją w sprzeczności z interesem jego Władcy Żywiołów. Możesz odwołać przywołanego Ducha do jego Domeny Żywiołu, o ile znajduje się on w promieniu 20 j. od Ciebie [zajmuje to 0,5 tury i jest akcją pewną [„inne”]. Jeśli sam odwołałeś Duszka, jego kolejny czas przywołania spada do 1 tury i nie musisz wydawać Pyłu Magicznego. Jeśli duszek zginie w fizycznym świecie, również powraca do Tronu Głębi, ale musisz go ponownie przyzwać z pełnym czasem przywoływania i ofiarą z Magii dla Neptulona.
+      description: `Wykonujesz rytuał, który przywołuje Pomniejszego Żywiołaka Wody. Do rytuału potrzebna jest 1 jednostka Pyłu Magicznego. Istota jest z tobą Duchowo związana. Wykonuje twoje polecenia, o ile nie stoją w sprzeczności z interesem jego Władcy Żywiołów. Możesz odwołać przywołanego Ducha do jego Domeny Żywiołu, o ile znajduje się on w promieniu 20 j. od Ciebie (zajmuje to 0,5 tury i jest akcją pewną „Inne”). Jeśli sam odwołałeś Duszka, jego kolejny czas przywołania spada do 1 tury i nie musisz wydawać Pyłu Magicznego. Jeśli duszek zginie w fizycznym świecie, również powraca do Tronu Głębi, ale musisz go ponownie przyzwać z pełnym czasem przywoływania i ofiarą z Magii dla Neptulona.
 Duszek może:
-• Komunikować się z Tobą werbalnie i telepatycznie [i wzajemnie], o ile znajdujecie się od siebie w zasięgu do 20 jednostek [metrów].
+• Komunikować się z Tobą werbalnie i telepatycznie (i wzajemnie), o ile znajdujecie się od siebie w zasięgu do 20 jednostek (metrów).
 • Po odwołaniu i zniszczeniu fizycznej powłoki zachowywać swoje wspomnienia.
 
 Typ: przywołanie, prawdziwe
@@ -119,8 +119,7 @@ Szansa: UM + 10`,
     banka: {
       id: "school:woda:banka",
       name: "Bańka",
-      description: `[Wymagania: umiejętność podstawowa Pływanie (3), SPT >= 30]
-Przejrzysta sfera wody pokrywa wybraną chętną istotę, pozwalając jej swobodnie poruszać się i oddychać pod wodą, bez kontaktu z nią. Obrażenia, które obejmują pole na którym znajduje się postać powodują pęknięcie bańki (np. obrażenia mentalne, trucizny i klątwy nie przerywają efektu). Jeśli integralność bańki zostanie zaburzona, bańka pęknie.
+      description: `Przejrzysta sfera wody pokrywa wybraną chętną istotę, pozwalając jej swobodnie poruszać się i oddychać pod wodą, bez kontaktu z nią. Obrażenia, które obejmują pole na którym znajduje się postać powodują pęknięcie bańki (np. obrażenia mentalne, trucizny i klątwy nie przerywają efektu). Jeśli integralność bańki zostanie zaburzona, bańka pęknie.
 Typ: wzmocnienie
 Czas rzucania: 1 tura
 Czas działania: 8 godzin lub do czasu pęknięcia bańki
@@ -129,6 +128,7 @@ Zasięg: 8+1/20 PER
 Szansa: UM+10
 Awanse (5): Bańka umożliwia niebitewne interakcje ze światem zewnętrznym bez uszkodzeń i może przetrwać (1/2 SPT) punktów obrażeń bez przerwania.
 Awanse (10): Bańka nie pęka przy otrzymaniu obrażeń. Szaman może celową ją odwołać, jako akcję darmową.`,
+      requirements: ["umiejętność podstawowa Pływanie (3), SPT >= 30"],
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -174,7 +174,7 @@ Szansa: UM – 5`,
     strumien_gejzeru: {
       id: "school:woda:strumien_gejzeru",
       name: "Strumień Gejzeru",
-      description: `Wystrzeliwujesz promień, który zadaje obrażenia pierwszemu trafionemu celowi w linii i odrzuca go o 1d4+1 j. [jeśli cel jest duży lub mniejszy]. Jeśli odrzucony cel trafi w ścianę (lub inną przeszkodę terenową), będzie musiał wykonać test na Ogłuszenie (0), a jeśli w inną istotę, obie będą musiały zdać test na Ogłuszenie (-10).
+      description: `Wystrzeliwujesz promień, który zadaje obrażenia pierwszemu trafionemu celowi w linii i odrzuca go o 1d4+1 j. (jeśli cel jest duży lub mniejszy). Jeśli odrzucony cel trafi w ścianę (lub inną przeszkodę terenową), będzie musiał wykonać test na Ogłuszenie (0), a jeśli w inną istotę, obie będą musiały zdać test na Ogłuszenie (-10).
 
 Typ: pocisk, przebijające
 Obrażenia: 1d6+1/20 INT [Natura]
@@ -218,7 +218,7 @@ Szansa: UM - 5`,
     uzdrowienie_przodkow: {
       id: "school:woda:uzdrowienie_przodkow",
       name: "Uzdrowienie Przodków",
-      description: `Przywracasz sojusznika [nie siebie] do pełni Życia. Wartość uzdrowienia nie może przekroczyć INT + SPT rzucającego. Można użyć raz na dzień.
+      description: `Przywracasz sojusznika (nie siebie) do pełni Życia. Wartość uzdrowienia nie może przekroczyć INT + SPT rzucającego. Można użyć raz na dzień.
 
 Typ: natychmiastowe
 Czas rzucania: 0,5 tury
@@ -242,7 +242,7 @@ Szansa: UM + 10`,
       id: "school:woda:emisariusz_wody",
       name: "Emisariusz Wody",
       description:
-        "Zwiększa Odporność na Magię i Życie twoich Żywiołaków o 2. Zwiększa zasięg ”Wodnego Pocisku” i „Życiodajnej Wody” Żywiołaka Wody o 4. Zwiększa wartość obrażeń/leczenia z „Wodnego Pocisku” i „Życiodajnej Wody” o +2. Cele trafione „Wodnym Pociskiem” zostają Spowolnione [1,1], a cele „Życiodajnej Wody” otrzymują Ochronę (10).",
+        "Zwiększa Odporność na Magię i Życie twoich Żywiołaków o 2. Zwiększa zasięg ”Wodnego Pocisku” i „Życiodajnej Wody” Żywiołaka Wody o 4. Zwiększa wartość obrażeń/leczenia z „Wodnego Pocisku” i „Życiodajnej Wody” o +2. Cele trafione „Wodnym Pociskiem” zostają Spowolnione (1,1), a cele „Życiodajnej Wody” otrzymują Ochronę (10).",
       isPassive: true,
       puCost: 0,
       krag: 3,
@@ -266,7 +266,10 @@ Czas działania: 3 Tury`,
       id: "school:woda:deszcz_i_pioruny",
       name: "Deszcz i Pioruny",
       description:
-        '[Wymagania: talent „Mistrzostwo Żywiołów: Powietrze”; zdolność „Leczący Deszcz”] Podczas rzucania lub podtrzymywania zdolności "Burza z Piorunami", postać może rzucić zdolność „Leczący Deszcz” jako akcję darmową w ramach rzucania lub podtrzymywania Burzy (musi ona wtedy obejmować ten sam obszar, który zajmuje "Burza z Piorunami").',
+        'Podczas rzucania lub podtrzymywania zdolności "Burza z Piorunami", postać może rzucić zdolność „Leczący Deszcz” jako akcję darmową w ramach rzucania lub podtrzymywania Burzy (musi ona wtedy obejmować ten sam obszar, który zajmuje "Burza z Piorunami").',
+      requirements: [
+        "talent „Mistrzostwo Żywiołów: Powietrze”; zdolność „Leczący Deszcz”",
+      ],
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -289,7 +292,7 @@ Czas działania: 3 Tury`,
     dar_tronu_glebin: {
       id: "school:woda:dar_tronu_glebin",
       name: "Dar Tronu Głębin",
-      description: `Otrzymujesz Błogosławieństwo Łowcy Głębin. Kiedy masz otrzymać obrażenia, możesz przemienić część swojego ciała narażoną na nie w formę wodną, co sprawi, że otrzymasz ich jedynie połowę. Efekt jest darmową reakcją, która ma sukces pewny, a którą wykorzystać można raz na turę, maksymalnie 3+1/15 SPT razy dziennie. Dodatkowo, kiedy aktywny masz ten stan, twój przywołany Żywiołak [o ile nie jest to Żywiołak Ognia] regeneruje na początku każdej twojej tury 1 punkt Życia [2 punkty Życia, jeśli jest to Żywiołak Wody].
+      description: `Otrzymujesz Błogosławieństwo Łowcy Głębin. Kiedy masz otrzymać obrażenia, możesz przemienić część swojego ciała narażoną na nie w formę wodną, co sprawi, że otrzymasz ich jedynie połowę. Efekt jest darmową reakcją, która ma sukces pewny, a którą wykorzystać można raz na turę, maksymalnie 3+1/15 SPT razy dziennie. Dodatkowo, kiedy aktywny masz ten stan, twój przywołany Żywiołak (o ile nie jest to Żywiołak Ognia) regeneruje na początku każdej twojej tury 1 punkt Życia (2 punkty Życia, jeśli jest to Żywiołak Wody).
 
 Typ: stan
 Czas rzucania: 0,5 tury
@@ -317,8 +320,7 @@ Szansa: UM`,
     hydrosfera: {
       id: "school:woda:hydrosfera",
       name: "Hydrosfera",
-      description: `[Wymagania: zdolność „Bańka”]
-Zamykasz wybraną istotę (dużą lub mniejszą) w sferze wody, uniemożliwiając wykonywanie przez nią ruchu do czasu przerwania Hydrosfery. Przez kolejne 2 tury celu, sfera zacznie podtapiać cel – zmniejsza szansę wszystkich akcji poza testami na „Pływanie” o 15, oraz jeśli cel nie posiada przynajmniej „Pływanie (2)”, w swojej turze musi wykonać rzut na sukces „Pływania” (0,5 tury), a w razie porażki traci pozostałą część tury i zaczyna się topić, otrzymując obrażenia. W trakcie trwania zdolności, istota wewnątrz nie może być celem akcji ofensywnych (wówczas obrażenia przyjmuje Hydrosfera, a nie cel, działając podobnie do Osłony) oraz sama nie może wykonywać akcji ofensywnych w cele inne niż Hydrosfera. Po pęknięciu Hydrosfery, cel jest spowolniony (2,1) i odporny na działanie Hydrosfery przez kolejną godzinę.
+      description: `Zamykasz wybraną istotę (dużą lub mniejszą) w sferze wody, uniemożliwiając wykonywanie przez nią ruchu do czasu przerwania Hydrosfery. Przez kolejne 2 tury celu, sfera zacznie podtapiać cel – zmniejsza szansę wszystkich akcji poza testami na „Pływanie” o 15, oraz jeśli cel nie posiada przynajmniej „Pływanie (2)”, w swojej turze musi wykonać rzut na sukces „Pływania” (0,5 tury), a w razie porażki traci pozostałą część tury i zaczyna się topić, otrzymując obrażenia. W trakcie trwania zdolności, istota wewnątrz nie może być celem akcji ofensywnych (wówczas obrażenia przyjmuje Hydrosfera, a nie cel, działając podobnie do Osłony) oraz sama nie może wykonywać akcji ofensywnych w cele inne niż Hydrosfera. Po pęknięciu Hydrosfery, cel jest spowolniony (2,1) i odporny na działanie Hydrosfery przez kolejną godzinę.
 
 Typ: pocisk, spowolnienie (2,1)
 Czas rzucania: 0,5 tury
@@ -327,6 +329,7 @@ Koszt: 4 Energii
 Obrażenia: 1d4 + liczba stopni porażki w teście na „Pływanie” [prawdziwe]
 Życie Hydrosfery: 5+1/5 SPT
 Szansa: UM`,
+      requirements: ["zdolność „Bańka”"],
       isPassive: false,
       puCost: 2,
       krag: 3,

@@ -9,7 +9,7 @@ const meta = {
       {
         key: "symbioza",
         source: "Talent (poziom 5)",
-        change: "zmienia: koszt, odnowienie",
+        fields: ["koszt", "odnowienie"],
         note: "przywraca Energię zarówno sojusznikowi, jak i rzucającemu Druidowi",
         unapplied: [],
       },
@@ -33,7 +33,8 @@ export const Rename: Story = {
       {
         key: "kobra",
         source: "Ścieżka: Druid Kła (poziom 1)",
-        change: "Forma Kota → Forma Kobry",
+        rename: { from: "Forma Kota", to: "Forma Kobry" },
+        fields: [],
         unapplied: [],
       },
     ],
@@ -45,7 +46,7 @@ export const Unapplied: Story = {
       {
         key: "pijak",
         source: "Talent (poziom 10)",
-        change: "",
+        fields: [],
         unapplied: ["bez kosztu Energii"],
       },
     ],

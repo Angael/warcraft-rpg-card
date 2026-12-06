@@ -6,7 +6,7 @@ export const RACE_WYSOKIE_ELFY_BOOK: RaceAbilityBook = {
     {
       name: "Magiczne Zmysły",
       description:
-        "co piąty poziom otrzymujesz dodatkowo 2 Percepcji (PER)[poziomy: 5, 10, 15, 20, 25].",
+        "co piąty poziom otrzymujesz dodatkowo 2 Percepcji (PER) (poziomy: 5, 10, 15, 20, 25).",
       isPassive: true,
       puCost: null,
       krag: null,

@@ -8,7 +8,7 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     ognista_piesc: {
       id: "school:chodzacy_po_wietrze:ognista_piesc",
       name: "Ognista Pięść",
-      description: `Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury. Trafienie wroga atakiem podstawowym [jeśli wykonano rzut na obrażenia] skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji reakcji celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje.
+      description: `Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury. Trafienie wroga atakiem podstawowym (jeśli wykonano rzut na obrażenia) skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji reakcji celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje.
 
 Typ: uderzenie
 Obrażenia: 2d6+1/20 AGY+1/20 STR
@@ -73,7 +73,7 @@ Szansa: pewne`,
       id: "school:chodzacy_po_wietrze:precyzja_ciecia",
       name: "Precyzja Cięcia",
       description:
-        "Możesz używać akcji „Celowanie”, by zwiększyć szansę na sukces najbliższego ataku podstawowego w tej lub kolejnej turze [zamiast strzału podstawowego]. Celowanie zwiększa szansę na trafienie krytyczne „celowanego” ataku podstawowego o 3%.",
+        "Możesz używać akcji „Celowanie”, by zwiększyć szansę na sukces najbliższego ataku podstawowego w tej lub kolejnej turze (zamiast strzału podstawowego). Celowanie zwiększa szansę na trafienie krytyczne „celowanego” ataku podstawowego o 3%.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -82,7 +82,8 @@ Szansa: pewne`,
       id: "school:chodzacy_po_wietrze:chodzenie_po_powietrzu",
       name: "Chodzenie po powietrzu",
       description:
-        "[Wymagania: SPT + AGY >= 70] Akcja bieg pozwala Mnichowi przebiec po pionowej powierzchni. Zabiera jednak wtedy dodatkowy punkt Kondycji. Może zakończyć turę na pionowej powierzchni, jednak jeśli na początku kolejnej tury nie będzie kontynuował tej akcji, zacznie spadać z owej powierzchni.",
+        "Akcja bieg pozwala Mnichowi przebiec po pionowej powierzchni. Zabiera jednak wtedy dodatkowy punkt Kondycji. Może zakończyć turę na pionowej powierzchni, jednak jeśli na początku kolejnej tury nie będzie kontynuował tej akcji, zacznie spadać z owej powierzchni.",
+      requirements: ["SPT + AGY >= 70"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -90,7 +91,7 @@ Szansa: pewne`,
     blyskajace_ostrze: {
       id: "school:chodzacy_po_wietrze:blyskajace_ostrze",
       name: "Błyskające Ostrze",
-      description: `Wzmacniasz swój kolejny atak podstawowy przy użyciu miecza, topora lub broni drzewcowej. Zada on dodatkowo 1/20 WS obrażeń. Jeśli trafi on krytycznie [nawet jeśli zostanie zniweczony reakcją lub blokiem], będziesz mógł wyprowadzić w cel 2 szybkie ataki podstawowe, jednak szansa na sukces każdego z nich będzie zmniejszona o 30. Można użyć raz na turę.
+      description: `Wzmacniasz swój kolejny atak podstawowy przy użyciu miecza, topora lub broni drzewcowej. Zada on dodatkowo 1/20 WS obrażeń. Jeśli trafi on krytycznie (nawet jeśli zostanie zniweczony reakcją lub blokiem), będziesz mógł wyprowadzić w cel 2 szybkie ataki podstawowe, jednak szansa na sukces każdego z nich będzie zmniejszona o 30. Można użyć raz na turę.
 
 Typ: wzmocnienie ataku
 Obrażenia: +1/20 WS
@@ -173,7 +174,7 @@ Szansa: „Sztuki Walki”`,
       id: "school:chodzacy_po_wietrze:pancerz_wiatru",
       name: "Pancerz Wiatru",
       description:
-        "Po wyprowadzeniu trafienia krytycznego [nawet jeśli zostało zniweczone], twój Pancerz wzrasta o 1 do początku twojej następnej tury. Bonus z tej zdolności kumuluje się maksymalnie 2 razy.",
+        "Po wyprowadzeniu trafienia krytycznego (nawet jeśli zostało zniweczone), twój Pancerz wzrasta o 1 do początku twojej następnej tury. Bonus z tej zdolności kumuluje się maksymalnie 2 razy.",
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -182,7 +183,7 @@ Szansa: „Sztuki Walki”`,
       id: "school:chodzacy_po_wietrze:przeminelo_z_trafieniem_krytycznym",
       name: "Przeminęło z trafieniem krytycznym",
       description:
-        "Wszystkie zdolności, które zadają obrażenia, mogą wywołać trafienie krytyczne [nie działa w przypadku zdolności zapewnianych przez przedmioty]. Zdolności typu „grad” nie zadają 150% obrażeń w przypadku trafienia krytycznego, a zamiast tego powodują wyprowadzenie jednego dodatkowego ciosu z serii – może być nadliczbowy [np. zdolność „grad (4)” może wyprowadzić 5 instancji obrażeń].",
+        "Wszystkie zdolności, które zadają obrażenia, mogą wywołać trafienie krytyczne (nie działa w przypadku zdolności zapewnianych przez przedmioty). Zdolności typu „grad” nie zadają 150% obrażeń w przypadku trafienia krytycznego, a zamiast tego powodują wyprowadzenie jednego dodatkowego ciosu z serii – może być nadliczbowy (np. zdolność „grad (4)” może wyprowadzić 5 instancji obrażeń).",
       isPassive: true,
       puCost: 3,
       krag: 3,
@@ -191,7 +192,10 @@ Szansa: „Sztuki Walki”`,
       id: "school:chodzacy_po_wietrze:polaczenie_duszy",
       name: "Połączenie Duszy",
       description:
-        "Twoja broń zyskuje połączenie z twoją duszą. W momencie wykupienia tej zdolności wybierz jedną z poniższych esencji, która przeniknie z twojego wnętrza i zasili broń. Dodatkowo możesz dematerializować i materializować swoją broń jako darmową akcję [raz na turę]. Możesz złączyć z duszą maksymalnie 3 bronie na raz. Połączenie broni z duszą wymaga medytacji i zajmuje co najmniej 30 minut. Jeśli nie korzystasz z żadnej broni, twoje nieuzbrojone ataki czerpią korzyści z wybranego efektu.  Cień: zwiększa szansę na sukces ataku podstawowego o 5. ataki podstawowe zmniejszają skuteczność leczenia otrzymywanego przez cel do końca kolejnej tury Mnicha o 2.  Ogień: pierwsze trafienie atakiem podstawowym w turze zada celowi obrażenia zwiększone o d4.  Woda: cel trafiony atakiem [wykonano rzut na obrażenia] zostaje spowolniony [2,1]. Dodatkowo, trafienia krytyczne twoich ataków podstawowych przywracają Ci 2 Energii.  Wiatr: akcja „Celowanie” staje się akcją darmową, którą można wykonać raz na turę. Trafienie krytyczne atakiem podstawowym sprawia, że możesz przemieścić się o 1+1/20 SPT j. w wybranym kierunku [generuje ataki okazji].  Ziemia: niweluje efekty „Pecha” przy rzutach 96-100. Wciąż liczą się jako niepowodzenie.   Błyskawica: trafienia krytyczne twoich ataków wywołują wiązkę błyskawic, która zada celowi 1d4+1 obrażeń przebijających [Błyskawica] i przeskoczy na maksymalnie 2 inne cele w zasięgu 3+1/20 SPT j. od celu ataku.  Światło: ataki podstawowe nakładają na swoje cele ładunek „Światła”. Póki znajduje się on na celu, szansa na sukces akcji ofensywnych twoich sojuszników [nie Mnicha] w ten cel wzrasta o 10. Kiedy istota otrzyma obrażenia od istoty innej niż Mnich, ładunek ulegnie detonacji i znika. Detonacja ładunku zadaje d4 prawdziwych obrażeń. Złamanie Limitu: Prędkość (aktywna) [3 PU] [!nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”!] Na 2 tury [wliczając obecną] zyskujesz możliwość powtarzania akcji tego samego typu. W tym czasie, możesz użyć jednej akcji „Ruch” na turę jako akcji darmowej. Można użyć raz na 4 tury.",
+        "Twoja broń zyskuje połączenie z twoją duszą. W momencie wykupienia tej zdolności wybierz jedną z poniższych esencji, która przeniknie z twojego wnętrza i zasili broń. Dodatkowo możesz dematerializować i materializować swoją broń jako darmową akcję (raz na turę). Możesz złączyć z duszą maksymalnie 3 bronie na raz. Połączenie broni z duszą wymaga medytacji i zajmuje co najmniej 30 minut. Jeśli nie korzystasz z żadnej broni, twoje nieuzbrojone ataki czerpią korzyści z wybranego efektu.  Cień: zwiększa szansę na sukces ataku podstawowego o 5. ataki podstawowe zmniejszają skuteczność leczenia otrzymywanego przez cel do końca kolejnej tury Mnicha o 2.  Ogień: pierwsze trafienie atakiem podstawowym w turze zada celowi obrażenia zwiększone o d4.  Woda: cel trafiony atakiem (wykonano rzut na obrażenia) zostaje spowolniony (2,1). Dodatkowo, trafienia krytyczne twoich ataków podstawowych przywracają Ci 2 Energii.  Wiatr: akcja „Celowanie” staje się akcją darmową, którą można wykonać raz na turę. Trafienie krytyczne atakiem podstawowym sprawia, że możesz przemieścić się o 1+1/20 SPT j. w wybranym kierunku (generuje ataki okazji).  Ziemia: niweluje efekty „Pecha” przy rzutach 96-100. Wciąż liczą się jako niepowodzenie.  Błyskawica: trafienia krytyczne twoich ataków wywołują wiązkę błyskawic, która zada celowi 1d4+1 obrażeń przebijających [Błyskawica] i przeskoczy na maksymalnie 2 inne cele w zasięgu 3+1/20 SPT j. od celu ataku.  Światło: ataki podstawowe nakładają na swoje cele ładunek „Światła”. Póki znajduje się on na celu, szansa na sukces akcji ofensywnych twoich sojuszników (nie Mnicha) w ten cel wzrasta o 10. Kiedy istota otrzyma obrażenia od istoty innej niż Mnich, ładunek ulegnie detonacji i znika. Detonacja ładunku zadaje d4 prawdziwych obrażeń. Złamanie Limitu: Prędkość (aktywna) (3 PU) Na 2 tury (wliczając obecną) zyskujesz możliwość powtarzania akcji tego samego typu. W tym czasie, możesz użyć jednej akcji „Ruch” na turę jako akcji darmowej. Można użyć raz na 4 tury.",
+      requirements: [
+        "Nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”",
+      ],
       isPassive: true,
       puCost: 3,
       krag: 3,

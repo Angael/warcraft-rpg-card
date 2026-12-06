@@ -8,8 +8,7 @@ export const SCHOOL_MAGIA_UNIWERSALNA = {
     magia_uniwersalna_kontrola_plomieni: {
       id: "school:magia_uniwersalna:magia_uniwersalna_kontrola_plomieni",
       name: "Kontrola Płomieni",
-      description: `[Wymagania: INT >= 30 + zdolność „Kula Ognia” lub INT >= 40]
-Zyskujesz możliwość wpływania poprzez Moc Tajemną na otaczające Cię niemagiczny ogień. Możesz używać tej zdolności na poniższe sposoby:
+      description: `Zyskujesz możliwość wpływania poprzez Moc Tajemną na otaczające Cię niemagiczny ogień. Możesz używać tej zdolności na poniższe sposoby:
 • Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.
 • Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.
 • Możesz sprawić, by ogień rozjaśniał silniej, w niewielkim rozbłysku.
@@ -19,6 +18,7 @@ Czas rzucania: 0,5 tury
 Koszt: brak
 Zasięg: 12 j.
 Szansa: pewne`,
+      requirements: ["INT >= 30 + zdolność „Kula Ognia” lub INT >= 40"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -26,16 +26,16 @@ Szansa: pewne`,
     magia_uniwersalna_kontrola_wody: {
       id: "school:magia_uniwersalna:magia_uniwersalna_kontrola_wody",
       name: "Kontrola Wody",
-      description: `[Wymagania: INT >= 30 + zdolność „Lodowy Pocisk” lub INT >=40]
-Zyskujesz możliwość wpływania poprzez magię tajemną na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:
+      description: `Zyskujesz możliwość wpływania poprzez magię tajemną na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:
 • Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.
 • Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra kwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Mag sobie tego zażyczy.
-• Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].
+• Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki (zależnie od stopnia wilgotności powietrza).
 Typ: natychmiastowe
 Czas rzucania: 1 tura
 Koszt: 1 Energii
 Zasięg: 10
 Szansa: pewna`,
+      requirements: ["INT >= 30 + zdolność „Lodowy Pocisk” lub INT >=40"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -43,16 +43,16 @@ Szansa: pewna`,
     magia_uniwersalna_kontrola_wiatru: {
       id: "school:magia_uniwersalna:magia_uniwersalna_kontrola_wiatru",
       name: "Kontrola Wiatru",
-      description: `[Wymagania: umiejętność zaawansowana Sztuka Magiczna (3)]
-Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:
+      description: `Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:
 • Możesz stworzyć podmuch wiatru zdolny do poniesienia ze sobą obiektu o masie do 1 kilograma, lub przewrócenia obiektu o masie o 10 kilogramów. Podmuch może zatrzasnąć lub otworzyć drzwi, zgasić pochodnie lub zerwać część liści z drzewa.
-• Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę [metr]. Jest to efekt typu pocisk, a więc można go unikać.
+• Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę (metr). Jest to efekt typu pocisk, a więc można go unikać.
 • Możesz osłabiać istniejący wiatr niemagiczny lub zmienić delikatnie jego trasę.
 Typ: natychmiastowe
 Czas rzucania: 1 tura
 Koszt: 1 Energii
 Zasięg: 10
 Szansa: pewna`,
+      requirements: ["umiejętność zaawansowana Sztuka Magiczna (3)"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -61,7 +61,8 @@ Szansa: pewna`,
       id: "school:magia_uniwersalna:telekineza",
       name: "Telekineza",
       description:
-        "[Wymagania: INT >= 30, umiejętność podstawowa Mistycyzm (3)] Zyskujesz możliwość przemieszczania przedmiotów siłą swojej woli i energią magiczną. Możesz przesuwać przedmioty o masie do 3 j. wagi. Zasięg twojej telekinezy to 10+1/5 poziomu j. odległości. Przedmiot można przesunąć maksymalnie o 1/20 INT jednostek co turę.",
+        "Zyskujesz możliwość przemieszczania przedmiotów siłą swojej woli i energią magiczną. Możesz przesuwać przedmioty o masie do 3 j. wagi. Zasięg twojej telekinezy to 10+1/5 poziomu j. odległości. Przedmiot można przesunąć maksymalnie o 1/20 INT jednostek co turę.",
+      requirements: ["INT >= 30, umiejętność podstawowa Mistycyzm (3)"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -70,7 +71,8 @@ Szansa: pewna`,
       id: "school:magia_uniwersalna:naprawa",
       name: "Naprawa",
       description:
-        "[Wymagania: INT >= 35, umiejętność podstawowa Rękodzielnictwo (2)] Zyskujesz możliwość wpływania naprawy uszkodzonych obiektów, których dotykasz. Im większe uszkodzenie, tym dłużej czasu należy poświęcić na naprawę [scalenie pojedynczego przerwanego ogniwa w łańcuchu może zająć 6 sekund, a naprawa wyważonych drzwi np. minutę]. Jeśli w uszkodzonym przedmiocie brakuje części, musisz mieć materiał potrzebny do jej uzupełnienia. Przedmiot naprawiany jest według twojej wizji – jeśli w uszkodzonym fragmencie był element, o istnieniu którego nie wiesz, zostanie naprawiony według stanu twojej wiedzy. Nie możesz naprawić przedmiotów, których konstrukcji nie rozumiesz. Aby ocenić, czy przedmiot został poprawnie odtworzony, możesz wykonać test na Rękodzielnictwo.",
+        "Zyskujesz możliwość wpływania naprawy uszkodzonych obiektów, których dotykasz. Im większe uszkodzenie, tym dłużej czasu należy poświęcić na naprawę (scalenie pojedynczego przerwanego ogniwa w łańcuchu może zająć 6 sekund, a naprawa wyważonych drzwi np. minutę). Jeśli w uszkodzonym przedmiocie brakuje części, musisz mieć materiał potrzebny do jej uzupełnienia. Przedmiot naprawiany jest według twojej wizji – jeśli w uszkodzonym fragmencie był element, o istnieniu którego nie wiesz, zostanie naprawiony według stanu twojej wiedzy. Nie możesz naprawić przedmiotów, których konstrukcji nie rozumiesz. Aby ocenić, czy przedmiot został poprawnie odtworzony, możesz wykonać test na Rękodzielnictwo.",
+      requirements: ["INT >= 35, umiejętność podstawowa Rękodzielnictwo (2)"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -78,7 +80,7 @@ Szansa: pewna`,
     lewitacja: {
       id: "school:magia_uniwersalna:lewitacja",
       name: "Lewitacja",
-      description: `Dotykasz chętną istotę (lub obiekt nieożywiony o masie do 2xINT) sprawiając, że będzie ona unosiła się do 2 metrów nad powierzchnią ziemi przez okres do 2 minut [Mag może wcześniej zakończyć ten efekt]. W razie upadku z wysokości, powoduje wyhamowanie i brak otrzymania obrażeń (musi być czas na rzucenie zaklęcia w trakcie upadku). Można użyć na sobie. Mag może poświęcić 0,5 tury, aby poruszyć osobą/obiektem z prędkością 1/20 INT j. na turę. Można kontrolować na raz 1/10 INT zaklęć „Lewitacji”. Postać unosząca się nad ziemią, nie może wykonywać akcji ofensywnych. Regeneracja Energii celu jest wstrzymana przez czas trwania efektu.
+      description: `Dotykasz chętną istotę (lub obiekt nieożywiony o masie do 2xINT) sprawiając, że będzie ona unosiła się do 2 metrów nad powierzchnią ziemi przez okres do 2 minut (Mag może wcześniej zakończyć ten efekt). W razie upadku z wysokości, powoduje wyhamowanie i brak otrzymania obrażeń (musi być czas na rzucenie zaklęcia w trakcie upadku). Można użyć na sobie. Mag może poświęcić 0,5 tury, aby poruszyć osobą/obiektem z prędkością 1/20 INT j. na turę. Można kontrolować na raz 1/10 INT zaklęć „Lewitacji”. Postać unosząca się nad ziemią, nie może wykonywać akcji ofensywnych. Regeneracja Energii celu jest wstrzymana przez czas trwania efektu.
 
 Typ: wzmocnienie, dotyk
 Koszt: 1 Energii
@@ -181,7 +183,7 @@ Szansa: UM + 20`,
     ukazanie_mysli: {
       id: "school:magia_uniwersalna:ukazanie_mysli",
       name: "Ukazanie Myśli",
-      description: `Zyskujesz możliwość ukazania swoich myśli w formie hologramu z energii magicznej [ma barwę odpowiednią dla typu energii używanej przez rzucającego]. Obraz znika, kiedy rzucający przestanie się na nim skupiać.
+      description: `Zyskujesz możliwość ukazania swoich myśli w formie hologramu z energii magicznej (ma barwę odpowiednią dla typu energii używanej przez rzucającego). Obraz znika, kiedy rzucający przestanie się na nim skupiać.
 
 Typ: przywołanie
 Czas rzucania: 1 tura
@@ -219,13 +221,13 @@ Koszt: wstrzymuje regenerację Energii.`,
     specjalizacja_w_iluzjach: {
       id: "school:magia_uniwersalna:specjalizacja_w_iluzjach",
       name: "Specjalizacja w Iluzjach",
-      description: `[Wymagania: zdolność „Iluzja”, INT >= 50]
-Zdolność „Iluzja” zyskuje 4 alternatywne możliwości użycia:
+      description: `Zdolność „Iluzja” zyskuje 4 alternatywne możliwości użycia:
 1.
-Większa iluzja – Wytwarzasz bardziej zaawansowany iluzoryczny obiekt. Zwiększa maksymalny rozmiar iluzji do 1/10 INT metra3 oraz umożliwia jej poruszanie i wydawanie dźwięków według mentalnych rozkazów Maga. Zmiana cech iluzji zajmuje 0,5 tury [akcja typu „Inne”].
+Większa iluzja – Wytwarzasz bardziej zaawansowany iluzoryczny obiekt. Zwiększa maksymalny rozmiar iluzji do 1/10 INT metra3 oraz umożliwia jej poruszanie i wydawanie dźwięków według mentalnych rozkazów Maga. Zmiana cech iluzji zajmuje 0,5 tury (akcja typu „Inne”).
 2. Magiczne przebranie – Możesz zmienić wygląd swój lub wybranego sojusznika, aby upodobnić go do innej istoty. Pod wpływem zaklęcia, szansa na sukces umiejętności „Odgrywanie & Występy” (użytej w celu podszywania się), wzrasta o maksymalnie 1/3 INT rzucającego. Efektywność zaklęcia jest mniejsza przy drastycznych zmianach wyglądu (np. próba upodobnienia centaura do ogra), a jego skuteczność ocenia Mistrz Gry.
 3. Iluzoryczny kamuflaż – Możesz zmienić wygląd ciała i ekwipunku tak, aby nadać im kolory zbliżone do otoczenia. Można użyć na sobie lub sojuszniku. Pod wpływem zaklęcia, szansa na sukces umiejętności „Ukrycie” wzrasta o maksymalnie 1/3 INT rzucającego. Efektywnosć zaklęcia jest większa w bardziej jednorodnych lokacjach (np. na polanie, w przeciwieństwie do miasta), a jego skuteczność ocenia Mistrz Gry.
 4. Lustrzane Odbicia - Możesz wygenerować 1d4 Lustrzanych Odbić. Koszt użycia zdolności w tym celu jest większy o 2. Każde Lustrzane Odbicie ma 1 punkt Życia i znika po otrzymaniu obrażeń. Wszystkie odbicia wyglądają jak idealne kopie rzucającego, dokładnie odzwierciedlając jego akcje, nie zadają jednak obrażeń i nie wywołują żadnych efektów. Iluzje nie mogą fizycznie oddziaływać na świat zewnętrzny, oraz są odporne na efekty mentalne. Utrzymuje się do 2+1/20 INT tur lub do momentu zakończenia Iluzji przez Maga. Przez ten czas wstrzymuje bazową regenerację Energii. Do odróżnienia odbicia od rzeczywistej postaci wymagane jest zdanie testu posiadając „Wyczucie Aury (3)”. Test jest darmowy oraz odbywa się oraz z szansą +10 jeżeli przeciwnik znajdzie się w odległości 7 j. od iluzji.`,
+      requirements: ["zdolność „Iluzja”, INT >= 50"],
       isPassive: true,
       puCost: 2,
       krag: 2,

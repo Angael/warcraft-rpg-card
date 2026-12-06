@@ -12,6 +12,7 @@ const meta = {
   title: "Composites/AbilityCard",
   component: AbilityCard,
   args: {
+    values: { STR: 52, AGY: 38, INT: 31, SPT: 45, CHA: 40, PER: 38, UM: 42 },
     abilityIndex: 0,
     readOnly: true,
     ability: {
@@ -47,7 +48,7 @@ const meta = {
         {
           key: "symbioza",
           source: "Talent (poziom 5)",
-          change: "zmienia: koszt, odnowienie",
+          fields: ["koszt", "odnowienie"],
           note: "przywraca Energię zarówno sojusznikowi, jak i rzucającemu Druidowi",
           unapplied: [],
         },
@@ -89,7 +90,8 @@ export const Transformed: Story = {
         {
           key: "kobra",
           source: "Ścieżka: Druid Kła (poziom 1)",
-          change: "Forma Kota → Forma Kobry",
+          rename: { from: "Forma Kota", to: "Forma Kobry" },
+          fields: [],
           unapplied: [],
         },
       ],

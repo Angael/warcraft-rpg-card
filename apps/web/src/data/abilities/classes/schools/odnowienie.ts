@@ -8,9 +8,12 @@ export const SCHOOL_ODNOWIENIE = {
     zielone_usta: {
       id: "school:odnowienie:zielone_usta",
       name: "Zielone Usta",
-      description: `[!nie można wykupić, jeśli wykupiono „Mówca zwierząt" i „Zielone usta"!] [Wymagania: 4 inne zdolności z księgi Odnowienia]
-Bliski kontakt z roślinami pozwala Ci na ich zrozumienie. Możesz wykonać przez minutę rytuał, który po ukończeniu pozwoli Ci na wyczucie emocji pobliskich roślin. Napełni je też energią magiczną, dzięki czemu będą w stanie się z tobą  komunikować. Rośliny będą w stanie udzielić Ci informacji dotyczących wydarzeń w okolicy swojego wzrostu, lecz będą odpowiadać tylko na zadane konkretne pytania.
+      description: `Bliski kontakt z roślinami pozwala Ci na ich zrozumienie. Możesz wykonać przez minutę rytuał, który po ukończeniu pozwoli Ci na wyczucie emocji pobliskich roślin. Napełni je też energią magiczną, dzięki czemu będą w stanie się z tobą komunikować. Rośliny będą w stanie udzielić Ci informacji dotyczących wydarzeń w okolicy swojego wzrostu, lecz będą odpowiadać tylko na zadane konkretne pytania.
 Efektu rytuały traci moc po 10 minutach. Rytuał można przeprowadzić raz na godzinę`,
+      requirements: [
+        "Nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Zielone usta”",
+        "4 inne zdolności z księgi Odnowienia",
+      ],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -75,7 +78,7 @@ Szansa: UM + 15`,
     sadzonki: {
       id: "school:odnowienie:sadzonki",
       name: "Sadzonki",
-      description: `Przywołujesz 3 Sadzonki na wybranych polach w zasięgu. Rozpoczynają one jako nieaktywne i na początku każdej tury Druida mają szansę obudzić się. Kiedy Sadzonki obudzą się na początku tury Druida, mogą wykonywać swoje akcje od razu po tym, jak Druid wykona swoje. [Po użyciu tej zdolności, możesz za kolejne 0,5 tury ponowić rzucanie „Sadzonek" mimo, że są to akcje tego samego typu.]
+      description: `Przywołujesz 3 Sadzonki na wybranych polach w zasięgu. Rozpoczynają one jako nieaktywne i na początku każdej tury Druida mają szansę obudzić się. Kiedy Sadzonki obudzą się na początku tury Druida, mogą wykonywać swoje akcje od razu po tym, jak Druid wykona swoje. (Po użyciu tej zdolności, możesz za kolejne 0,5 tury ponowić rzucanie „Sadzonek" mimo, że są to akcje tego samego typu.)
 
 Typ: natychmiastowe, przywołanie
 Czas rzucania: 0,5 tury
@@ -118,14 +121,14 @@ Szansa: UM`,
     strefa_korzeni: {
       id: "school:odnowienie:strefa_korzeni",
       name: "Strefa Korzeni",
-      description: `[Wymagania: zdolność „Oplątujące korzenie"]
-Wszystkie cele na obszarze zostają spętane przez korzenie.
+      description: `Wszystkie cele na obszarze zostają spętane przez korzenie.
 
 Typ: natychmiastowe, obszarowe (3), spętanie
 Czas rzucania: 1 tura
 Zasięg: 10
 Koszt: 4 Energii
 Szansa: UM`,
+      requirements: ["zdolność „Oplątujące korzenie”"],
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -195,8 +198,7 @@ Szansa: UM + 10`,
     cierniste_pociski: {
       id: "school:odnowienie:cierniste_pociski",
       name: "Cierniste Pociski",
-      description: `[Wymagania: zdolność „Nasionka"]
-Wypuszczasz we wroga pociski stworzone z żywych roślin. Pozostawia na wrogu 2 „Nasionka".
+      description: `Wypuszczasz we wroga pociski stworzone z żywych roślin. Pozostawia na wrogu 2 „Nasionka".
 
 Typ: pocisk
 Obrażenia: 1d10+1/10 SPT [Natura]
@@ -204,6 +206,7 @@ Czas rzucania: 0,5 tury
 Koszt: 3 Energii
 Zasięg: 10
 Szansa: UM + 5`,
+      requirements: ["zdolność „Nasionka”"],
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -234,7 +237,7 @@ Szansa: UM - 5`,
     nasionka: {
       id: "school:odnowienie:nasionka",
       name: "Nasionka",
-      description: `Druid rozkłada ręce i wypuszcza dookoła nasiona przepełnione mocą natury. Może rozdzielić je na cele w zasięgu – zarówno sojuszników, jak i wrogów [można użyć na sobie]. Na raz, nie możesz nałożyć na 1 cel więcej niż 5 Nasionek. Nasionka mogą zostać „oczyszczone" ze swojego celu. Jeśli na 1 celu znajdują się przynajmniej 3 Nasionka, 3 Nasionka zostają automatycznie zużyte, by wywołać 1 z poniższych efektów [wybiera Druid]:
+      description: `Druid rozkłada ręce i wypuszcza dookoła nasiona przepełnione mocą natury. Może rozdzielić je na cele w zasięgu – zarówno sojuszników, jak i wrogów (można użyć na sobie). Na raz, nie możesz nałożyć na 1 cel więcej niż 5 Nasionek. Nasionka mogą zostać „oczyszczone" ze swojego celu. Jeśli na 1 celu znajdują się przynajmniej 3 Nasionka, 3 Nasionka zostają automatycznie zużyte, by wywołać 1 z poniższych efektów (wybiera Druid):
 Zrośnięcie Ran – przywraca istocie 1d4+1 Życia.
 Wrośnięcie w Ciało – zadaje istocie 1d4+1 obrażeń prawdziwych.
 Lotki – zwiększa zasięg ruchów celu do końca jej najbliższej tury o +1/+1/+2.
@@ -287,7 +290,7 @@ Szansa: pewne`,
       id: "school:odnowienie:odnowienie_zycia",
       name: "Odnowienie Życia",
       description: `Przelewasz moc natury skupiając się na siłach życiowych, które opuściły żywe stworzenia. Zdolność ma 2 zastosowania:
-Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać przywrócenie, Druid powinien użyć 1 Kryształu Magicznego jako katalizatora.
+Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia (jeśli jej dusza jest do tego chętna) – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać przywrócenie, Druid powinien użyć 1 Kryształu Magicznego jako katalizatora.
 Przebudzenie natury – energia natury przywraca do życia okoliczne rośliny i zwierzęta. W zasięgu 10 j./metrów od użytkownika, wszystkie zwierzęta i rośliny których resztki organiczne się tam znajdują, wracają do życia w pełni sił. Jeśli w okolicy nie było roślin i zwierząt, miejsce porasta bujną roślinnością. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
 
 Typ: natychmiastowe, dotyk

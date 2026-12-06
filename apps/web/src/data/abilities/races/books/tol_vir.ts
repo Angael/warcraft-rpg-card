@@ -14,7 +14,7 @@ export const RACE_TOL_VIR_BOOK: RaceAbilityBook = {
     {
       name: "Potęga Króla Grzmotu",
       description:
-        "za każdym razem, kiedy zadajesz wrogowi obrażenia [nie obrażenia w czasie], zyskujesz 1 ładunek „Grzmotu”. Po zebraniu 5 ładunków, możesz przywrócić sobie 1d4 Energii i sprawić, by kolejny trafiony atak podstawowy, strzał podstawowy lub pocisk użyty w tej turze zadały obrażenia zwiększone o 1/15 SPT. Ładunki resetują się każdego dnia.",
+        "za każdym razem, kiedy zadajesz wrogowi obrażenia (nie obrażenia w czasie), zyskujesz 1 ładunek „Grzmotu”. Po zebraniu 5 ładunków, możesz przywrócić sobie 1d4 Energii i sprawić, by kolejny trafiony atak podstawowy, strzał podstawowy lub pocisk użyty w tej turze zadały obrażenia zwiększone o 1/15 SPT. Ładunki resetują się każdego dnia.",
       isPassive: true,
       puCost: null,
       krag: null,

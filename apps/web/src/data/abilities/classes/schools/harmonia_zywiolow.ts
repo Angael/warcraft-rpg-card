@@ -9,7 +9,7 @@ export const SCHOOL_HARMONIA_ZYWIOLOW = {
       id: "school:harmonia_zywiolow:moc_duchow",
       name: "Moc Duchów",
       description:
-        "Szaman zyskuje o 1 mniej PU przy awansie na kolejne poziomy. W zamian, zyskuje pulę Punktów Umiejętności [3+poziom] do wykorzystania na zdolności aktywne z dostępnych dla siebie Ksiąg. Zdolności poznane w ten sposób reprezentują moc wspierających Szamana Duchów, a nie jego własną siłę. Szaman może, podczas rytualnej modlitwy [zajmującej co najmniej 1 godzinę w całkowitym skupieniu], wymieniać dowolnie te zdolności aktywne.",
+        "Szaman zyskuje o 1 mniej PU przy awansie na kolejne poziomy. W zamian, zyskuje pulę Punktów Umiejętności (3+poziom) do wykorzystania na zdolności aktywne z dostępnych dla siebie Ksiąg. Zdolności poznane w ten sposób reprezentują moc wspierających Szamana Duchów, a nie jego własną siłę. Szaman może, podczas rytualnej modlitwy (zajmującej co najmniej 1 godzinę w całkowitym skupieniu), wymieniać dowolnie te zdolności aktywne.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -17,12 +17,12 @@ export const SCHOOL_HARMONIA_ZYWIOLOW = {
     rytual_komunikacji: {
       id: "school:harmonia_zywiolow:rytual_komunikacji",
       name: "Rytuał Komunikacji",
-      description: `[Wymagania: SPT >= 25]
-Szaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może poprosić o przybycie pobliskiego ducha danego Żywiołu. Duch nie musi stawić się na wezwanie.
+      description: `Szaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może poprosić o przybycie pobliskiego ducha danego Żywiołu. Duch nie musi stawić się na wezwanie.
 Typ: przywołanie
 Koszt: 1 Punkt Przygotowania
 Czas rzucania: 30 minut
 Szansa: pewne`,
+      requirements: ["SPT >= 25"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -30,12 +30,12 @@ Szansa: pewne`,
     blaganie_do_zywiolow: {
       id: "school:harmonia_zywiolow:blaganie_do_zywiolow",
       name: "Błaganie do Żywiołów",
-      description: `[Wymagania: poziom 5, SPT >=40]
-Zbliżasz się coraz bardziej do Duchów Żywiołów. Zyskujesz możliwość wezwania ich na pomoc z konkretną prośbą. Zyskujesz możliwość zamiany zdolności z puli zapewnianej przez „Moc Duchów” o łącznej wartości do 3 PU. Po użyciu, nie można użyć ponownie tej zdolności do kolejnego wschodu Słońca.
+      description: `Zbliżasz się coraz bardziej do Duchów Żywiołów. Zyskujesz możliwość wezwania ich na pomoc z konkretną prośbą. Zyskujesz możliwość zamiany zdolności z puli zapewnianej przez „Moc Duchów” o łącznej wartości do 3 PU. Po użyciu, nie można użyć ponownie tej zdolności do kolejnego wschodu Słońca.
 Typ: natychmiastowe
 Koszt: 4 Energii
 Czas rzucania: 0,5 tury
 Szansa: pewne`,
+      requirements: ["poziom 5, SPT >=40"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -65,7 +65,7 @@ Szansa: pewne`,
       id: "school:harmonia_zywiolow:harmonia_zywiolow_zasoby_rytualne",
       name: "Zasoby Rytualne",
       description:
-        "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut [spędzonych na medytacji]. Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień. Pula Rytualna: specjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
+        "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut (spędzonych na medytacji). Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień. Pula Rytualna: specjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -91,7 +91,7 @@ Szansa: pewne`,
     zly_urok: {
       id: "school:harmonia_zywiolow:zly_urok",
       name: "Zły urok",
-      description: `Zamienia cel w żabę o rozmiarze odpowiadającym przemienionej istocie. Przemieniony cel może się jedynie przemieszczać z prędkością [2/-/5]. Może używać reakcji, jednak ma szansę na ich sukces zmniejszoną o 20. Nie może wykonywać akcji ofensywnych, używać zdolności czy mówić. Może wykonywać interakcje z przedmiotami, o ile nie wymagają one chwytnych dłoni. Otrzymanie obrażeń przez cel zniesie efekt przemiany. W momencie rzucenia zdolności i na koniec każdej swojej tury, cel wykonuje rzut na „Koncentrację”. Jeśli powiedzie, efekty zaklęcia zostają zniesione.
+      description: `Zamienia cel w żabę o rozmiarze odpowiadającym przemienionej istocie. Przemieniony cel może się jedynie przemieszczać z prędkością (2/-/5). Może używać reakcji, jednak ma szansę na ich sukces zmniejszoną o 20. Nie może wykonywać akcji ofensywnych, używać zdolności czy mówić. Może wykonywać interakcje z przedmiotami, o ile nie wymagają one chwytnych dłoni. Otrzymanie obrażeń przez cel zniesie efekt przemiany. W momencie rzucenia zdolności i na koniec każdej swojej tury, cel wykonuje rzut na „Koncentrację”. Jeśli powiedzie, efekty zaklęcia zostają zniesione.
 Zaklęcie to działa dużo skutecznej na prostaczków (brana jest pod uwagę różnica INT rzucającego i celu, jak również poziom celu). Poniższa tabelka przedstawia zmienne i ich wpływ:
 INT (celu)
 INT(rzucającego)
@@ -125,7 +125,7 @@ Szansa: UM`,
     duch_wilka: {
       id: "school:harmonia_zywiolow:duch_wilka",
       name: "Duch Wilka",
-      description: `Szaman przemienia się w Ducha Wilka. W tej formie nie może rozmawiać, ani używać zdolności. Obrażenia ataków podstawowych w tej formie to 1d8 + 1/20 INT + 1/20 SPT, a zasięg ruchów to 5/7/12. W turze wejścia w tą formę, postać może wykonać pojedynczą akcję „Ruch” jako akcję darmową, która nie generuje ataków okazji. W tej formie możesz wykonywać akcję typu atak wielokrotnie w trakcie tury. Wyjście z formy Ducha Wilka zajmuje 0,5 tury [akcja „Inne”]. Będąc w formie Ducha Wilka, możesz przedłużyć jej czas działania bez wychodzenia z niej, dopłacając jedynie koszt Energii.
+      description: `Szaman przemienia się w Ducha Wilka. W tej formie nie może rozmawiać, ani używać zdolności. Obrażenia ataków podstawowych w tej formie to 1d8 + 1/20 INT + 1/20 SPT, a zasięg ruchów to 5/7/12. W turze wejścia w tą formę, postać może wykonać pojedynczą akcję „Ruch” jako akcję darmową, która nie generuje ataków okazji. W tej formie możesz wykonywać akcję typu atak wielokrotnie w trakcie tury. Wyjście z formy Ducha Wilka zajmuje 0,5 tury (akcja „Inne”). Będąc w formie Ducha Wilka, możesz przedłużyć jej czas działania bez wychodzenia z niej, dopłacając jedynie koszt Energii.
 Typ: transformacja
 Czas rzucania: 1 tura
 Koszt: 6 Energii
@@ -138,7 +138,7 @@ Szansa: UM + 10`,
     harmonia_zywiolow_przywolanie_zywiolaka: {
       id: "school:harmonia_zywiolow:harmonia_zywiolow_przywolanie_zywiolaka",
       name: "Przywołanie Żywiołaka",
-      description: `Prosisz Duchy Żywiołów o przybycie. Wybierasz, którego z nich chcesz wezwać. Utrzymuje się przez 10 tur (licząc od kolejnej tury Szamana, do końca ostatniej tury). Żywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi. Żywiołak wspiera Cię według twoich poleceń. Można kontrolować jednego z Żywiołaków tej zdolności na raz. Możesz odwołać przywołanego Żywiołaka [0,5 tury]. Dostępne Duchy Żywiołów to:
+      description: `Prosisz Duchy Żywiołów o przybycie. Wybierasz, którego z nich chcesz wezwać. Utrzymuje się przez 10 tur (licząc od kolejnej tury Szamana, do końca ostatniej tury). Żywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi. Żywiołak wspiera Cię według twoich poleceń. Można kontrolować jednego z Żywiołaków tej zdolności na raz. Możesz odwołać przywołanego Żywiołaka (0,5 tury). Dostępne Duchy Żywiołów to:
 1. Żywiołak Powietrza
 2. Żywiołak Wody
 3. Żywiołak Ognia
@@ -155,11 +155,11 @@ Szansa: UM`,
     pierwotne_wyladowanie: {
       id: "school:harmonia_zywiolow:pierwotne_wyladowanie",
       name: "Pierwotne wyładowanie",
-      description: `Wystrzeliwujesz moc samej esencji żywiołów w wybranego wroga. Zdolność ta liczy się jako zdolność każdej księgi Żywiołu. Otrzymuje również dodatkowe efekty, w zależności od twojej bliskości z danym żywiołem [posiadasz odpowiedni talent poziomu 10-tego]:
+      description: `Wystrzeliwujesz moc samej esencji żywiołów w wybranego wroga. Zdolność ta liczy się jako zdolność każdej księgi Żywiołu. Otrzymuje również dodatkowe efekty, w zależności od twojej bliskości z danym żywiołem (posiadasz odpowiedni talent poziomu 10-tego):
 • Mistrzostwo Żywiołów: Ogień – zwiększa kostkę obrażeń do 1d12.
 • Mistrzostwo Żywiołów: Powietrze – zwiększa zasięg zdolności o 5 j.
-• Mistrzostwo Żywiołów: Ziemia – zdolność obejmuje teraz obszar 2x2 [obszarowe (2)]
-• Mistrzostwo Żywiołów: Woda – zdolność nakłada Spowolnienie [1,1] oraz leczy za 1d4+1 sojuszników w odległości 3 j. od celu/obszaru
+• Mistrzostwo Żywiołów: Ziemia – zdolność obejmuje teraz obszar 2x2 (obszarowe (2))
+• Mistrzostwo Żywiołów: Woda – zdolność nakłada Spowolnienie (1,1) oraz leczy za 1d4+1 sojuszników w odległości 3 j. od celu/obszaru
 Typ: pocisk
 Obrażenia: 1d10+1/10 INT
 Czas rzucania: 1 tura
@@ -200,15 +200,16 @@ Szansa: UM + 10`,
     duch_przodkow: {
       id: "school:harmonia_zywiolow:duch_przodkow",
       name: "Duch Przodków",
-      description: `[Wymagania: SPT >= 40; Zdolność nie może zostać wykupiona za pulę PU pochodzącą ze zdolności „Moc Duchów”]
-
-Twoja bliskość z przodkami pozwala przywoływać duchy zmarłych. Zdolność ma 2 zastosowania:
- Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, Szaman powinien użyć 1 Kryształu Magicznego jako katalizatora.
+      description: `Twoja bliskość z przodkami pozwala przywoływać duchy zmarłych. Zdolność ma 2 zastosowania:
+ Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia (jeśli jej dusza jest do tego chętna) – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, Szaman powinien użyć 1 Kryształu Magicznego jako katalizatora.
  Wezwanie Czcigodnego Przodka – prosisz ducha zmarłej istoty o przybycie. Musisz wywołać ducha poprzez jeden z warunków: znasz jego imię, znajdujesz się blisko miejsca jego śmierci / pochówku, posiadasz przedmiot ważny dla zmarłego. Im więcej z tych warunków spełniasz, tym większa szansa, że Duch przybędzie (jednak decyzja zawsze jest w rękach Mistrza Gry, gdyż nie każdy Duch chce być wezwanym). Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
 Typ: natychmiastowe/przywołanie, dotyk
 Czas rzucania: 10 minut
 Koszt: 8 Energii
 Szansa: pewne`,
+      requirements: [
+        "SPT >= 40; Zdolność nie może zostać wykupiona za pulę PU pochodzącą ze zdolności „Moc Duchów”",
+      ],
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -216,24 +217,24 @@ Szansa: pewne`,
     pocisk_zywiolow: {
       id: "school:harmonia_zywiolow:pocisk_zywiolow",
       name: "Pocisk Żywiołów",
-      description: `Wystrzeliwujesz pocisk z Żywiołu, z którym jesteś najbardziej związany [posiadasz odpowiedni talent poziomu 10-tego]. Jeśli jesteś związany z więcej niż 1 Żywiołem, możesz wybrać, jaki efekt wybierasz, lub wybrać efekt łączony. Zdolności liczą się jako pochodzące z księgi żywiołu zawartego w opisie. Można użyć raz na 10 tur. Każdy wybrany talent „Mistrzostwa Żywiołów” skraca czas odnowienia o 1 turę.
-Typ: pocisk [lub natychmiastowe, jeśli zaznaczono w opisie efektu]
+      description: `Wystrzeliwujesz pocisk z Żywiołu, z którym jesteś najbardziej związany (posiadasz odpowiedni talent poziomu 10-tego). Jeśli jesteś związany z więcej niż 1 Żywiołem, możesz wybrać, jaki efekt wybierasz, lub wybrać efekt łączony. Zdolności liczą się jako pochodzące z księgi żywiołu zawartego w opisie. Można użyć raz na 10 tur. Każdy wybrany talent „Mistrzostwa Żywiołów” skraca czas odnowienia o 1 turę.
+Typ: pocisk (lub natychmiastowe, jeśli zaznaczono w opisie efektu)
 Czas rzucania: 0,5 tury
 Koszt: 6 Energii
 Zasięg: 10+1/20 PER
 Szansa: UM
 Efekty podstawowe:
- Nawał Burzy (Powietrze) – posyłasz w cel furię wichury i błyskawic. Zadajesz przy trafieniu 3d6+1/20 INT obrażeń [Powietrze] i odrzucasz trafiony cel [duży lub mniejszy] o 2d4 j.
+ Nawał Burzy (Powietrze) – posyłasz w cel furię wichury i błyskawic. Zadajesz przy trafieniu 3d6+1/20 INT obrażeń [Powietrze] i odrzucasz trafiony cel (duży lub mniejszy) o 2d4 j.
  Dziki Pirowybuch (Ogień) – posyłasz najpotężniejszą kulę Ognia. Zadaje 4d4+4+1/10 INT obrażeń [Ogień]. Za każdą 4 wyrzuconą na kości d4 w pierwotnym rzucie dorzucasz kolejną d4. Wyniki dodatkowych kości mogą generować kolejne rzuty dodatkowymi kośćmi.
  Szczelina (Ziemia) – fala sejsmiczna rozchodzi się w linii o szerokości 3 j. i długości równej zasięgowi, w wybranym przez Szamana kierunku, zadając wszystkim istotom na swoim obszarze 2d8+1/20 INT obrażeń [Ziemia]. Dodatkowo na obszarze powstaje gruzowisko, która stanowi wyjątkowo trudny teren. Ruch na dystansie 1 j. przez gruzowisko wymaga poświęcenia aż 3 j. normalnego ruchu.
  Fala Przypływu (Woda) – zadaje wybranemu celowi 1d8+1/10 INT obrażeń [Natura] i przywraca wszystkim sojusznikom w zasięgu rozbłysku wokół niego tyle samo brakujących punktów Życia.
 Efekty łączone:
  Furia Słoneczna (Powietrze + Ogień) – na wrogów spadają z nieba siarczyste promienie plazmy. Zadają obrażenia na obszarze (3) o wartości 2d6+6+1/20 INT [Powietrze, Ogień]. Cele, które otrzymały obrażenia od tej zdolności otrzymują karę -2 do pancerza do końca kolejnej tury Szamana.
- Erupcja Wulkaniczna (Ogień + Ziemia) – na obszarze [5] eksploduje podłoże skalne. Wszystkie istoty na obszarze otrzymują 3d4+4 obrażeń natychmiastowych [fizyczne, Ogień, Ziemia]. Ze szczelin w strzaskanej ziemi wylewa się Magma, pokrywając ten sam obszar. Każda istota, która zaczyna na nim turę lub przez niego przechodzi, otrzymuje 1d4+1 natychmiastowych obrażeń prawdziwych [Ogień, Ziemia] i zostaje spowolniona [2,1]. Efekt Magmy utrzymuje się przez 5 minut [50 tur] – po tym czasie Magma stygnie i zamienia się z powrotem w kamień.
- Grząskie Błota (Ziemia + Woda) – wytwarzasz na obszarze strefę błota, którego łączna powierzchnia musi być równa obszarowi 9+1/10 SPT pól. Przynajmniej 1 pole błota musi znajdować się w odległości do 1,5 j. od Szamana, a każde pole błota musi łączyć się przynajmniej z jednym innym polem błota. Każda istota przechodząca przez pole z błotem zostaje spowolniona [2,2], a jej szansa na sukces wszystkich akcji spada o 15 do początku jego kolejnej tury. Błoto utrzymuje się przez 10 minut [100 tur].
+ Erupcja Wulkaniczna (Ogień + Ziemia) – na obszarze (5) eksploduje podłoże skalne. Wszystkie istoty na obszarze otrzymują 3d4+4 obrażeń natychmiastowych [fizyczne, Ogień, Ziemia]. Ze szczelin w strzaskanej ziemi wylewa się Magma, pokrywając ten sam obszar. Każda istota, która zaczyna na nim turę lub przez niego przechodzi, otrzymuje 1d4+1 natychmiastowych obrażeń prawdziwych [Ogień, Ziemia] i zostaje spowolniona (2,1). Efekt Magmy utrzymuje się przez 5 minut (50 tur) – po tym czasie Magma stygnie i zamienia się z powrotem w kamień.
+ Grząskie Błota (Ziemia + Woda) – wytwarzasz na obszarze strefę błota, którego łączna powierzchnia musi być równa obszarowi 9+1/10 SPT pól. Przynajmniej 1 pole błota musi znajdować się w odległości do 1,5 j. od Szamana, a każde pole błota musi łączyć się przynajmniej z jednym innym polem błota. Każda istota przechodząca przez pole z błotem zostaje spowolniona (2,2), a jej szansa na sukces wszystkich akcji spada o 15 do początku jego kolejnej tury. Błoto utrzymuje się przez 10 minut (100 tur).
  Pole Statyczne (Woda + Powietrze) – w powietrzu wokół Ciebie czuć elektryczność. Wszyscy wrogowie Szamana w promieniu równym zasięgowi zdolności otrzymują na koniec jego tury 1d4+1 obrażeń prawdziwych natychmiastowych [Natura, Powietrze]. Efekt utrzymuje się 6 tur i przez cały czas jest wycentrowany na Szamanie.
- Burza Piaskowa (Powietrze + Ziemia) – wzbijasz ogromne tumany kurzu i pyłu, które pokrywają obszar [7], zadając 2d4+1/20 INT obrażeń natychmiastowych [Powietrze, Ziemia] wszystkim wrogom w zasięgu i powodując utrudnione widzenie na obszarze – wszystkie istoty w jej obrębie mogą próbować wejść w „Ukrycie”. Burza szaleje na terenie przez 3 tury – zdolność ma Efekt Powtórny (3).
- Gejzer (Woda + Ogień) – z gruntu bucha wrząca woda pod ogromnym ciśnieniem. Zadaje przy trafieniu 2d10+1/10 INT [Natura, Ogień] na obszarze [3], odrzucając wszystkie cele [duże lub mniejsze] poza obszar efektu zdolności. Jeśli odrzucenie jest niemożliwe, zadaje obrażenia prawdziwe.`,
+ Burza Piaskowa (Powietrze + Ziemia) – wzbijasz ogromne tumany kurzu i pyłu, które pokrywają obszar (7), zadając 2d4+1/20 INT obrażeń natychmiastowych [Powietrze, Ziemia] wszystkim wrogom w zasięgu i powodując utrudnione widzenie na obszarze – wszystkie istoty w jej obrębie mogą próbować wejść w „Ukrycie”. Burza szaleje na terenie przez 3 tury – zdolność ma Efekt Powtórny (3).
+ Gejzer (Woda + Ogień) – z gruntu bucha wrząca woda pod ogromnym ciśnieniem. Zadaje przy trafieniu 2d10+1/10 INT [Natura, Ogień] na obszarze (3), odrzucając wszystkie cele (duże lub mniejsze) poza obszar efektu zdolności. Jeśli odrzucenie jest niemożliwe, zadaje obrażenia prawdziwe.`,
       isPassive: false,
       puCost: 3,
       krag: 3,
