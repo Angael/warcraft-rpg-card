@@ -14,7 +14,6 @@ import type { ChanceBonus } from "@/lib/formula";
 import type {
   AbilityMechanics,
   AbilityMechanicsOp,
-  ResourceCost,
   ResourceId,
   TimeUnit,
 } from "@wrpg/handbook";
@@ -177,8 +176,6 @@ export interface DerivedAbilityView {
   legacy: boolean;
   /** Book-wide chance bonuses for the card's "Szansa:" line, labelled by source. */
   chanceBonuses: ChanceBonus[];
-  /** Effective cost per resource (handbook + modifications), for the battle view's "Użyj". */
-  cost?: ResourceCost[];
 }
 
 export const derivedAbilityView = (
@@ -252,9 +249,6 @@ export const derivedAbilityView = (
       };
     }),
     legacy: ability.legacy,
-    ...(ability.mechanics?.cost?.length
-      ? { cost: ability.mechanics.cost }
-      : {}),
     chanceBonuses: ability.chanceBonus.parts.map((part) => ({
       label: label(part.sourceId),
       amount: part.amount,

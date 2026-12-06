@@ -1,7 +1,4 @@
-import { useCharacterStore } from "@/store/characterStore";
-import { createDefaultCharacter } from "@/types/character";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { type ReactNode, useLayoutEffect } from "react";
 import { AbilityCard } from "./AbilityCard";
 
 const ORZEZWIENIE =
@@ -157,72 +154,4 @@ export const Custom: Story = {
 export const Battle: Story = { args: { variant: "battle" } };
 export const TransformedBattle: Story = {
   args: { ...Transformed.args, variant: "battle" },
-};
-
-const OKRZYK_BITEWNY =
-  "Zwiększasz szansę na sukces pierwszej akcji twojej [w obecnej turze] i twoich sojuszników [w ich kolejnej turze] o 10.\n\nTyp: natychmiastowe, okrzyk\nCzas rzucania: darmowe\nKoszt: 1 Triumfu\nZasięg: 3+1/20 CHA\nSzansa: pewne";
-
-/** Sets the store's Triumf (CHA 40: rule maximum 6) so "Użyj" has something to pay from. */
-function TriumfFixture({
-  children,
-  current,
-}: {
-  children: ReactNode;
-  current: number;
-}) {
-  useLayoutEffect(() => {
-    const previous = useCharacterStore.getState().character;
-    const base = createDefaultCharacter();
-    useCharacterStore.setState({
-      character: {
-        ...base,
-        characteristics: {
-          ...base.characteristics,
-          CHA: { ...base.characteristics.CHA, base: 40 },
-        },
-        resources: {
-          ...base.resources,
-          other: { name: "Triumf", current, max: 6 },
-        },
-      },
-    });
-    return () => {
-      useCharacterStore.setState({ character: previous });
-    };
-  }, [current]);
-  return children;
-}
-const withTriumf = (current: number) => (Story: () => ReactNode) => (
-  <TriumfFixture current={current}>
-    <Story />
-  </TriumfFixture>
-);
-
-const okrzyk = {
-  variant: "battle" as const,
-  ability: {
-    ...meta.args.ability,
-    abilityId: "ability:orez:okrzyk_bitewny",
-    name: "Okrzyk bitewny",
-    description: OKRZYK_BITEWNY,
-    source: "Oręż",
-  },
-  derived: {
-    legacy: false,
-    chanceBonuses: [],
-    stats: [],
-    modifications: [],
-    cost: [{ resource: "triumph" as const, amount: 1 }],
-  },
-};
-
-/** Battle view: "Użyj" pays 1 Triumfu from the tracked Triumf. */
-export const BattleUseTriumf: Story = {
-  args: okrzyk,
-  decorators: [withTriumf(2)],
-};
-/** No Triumf left: "Użyj" is off and its tooltip says why. */
-export const BattleUseTriumfEmpty: Story = {
-  args: okrzyk,
-  decorators: [withTriumf(0)],
 };

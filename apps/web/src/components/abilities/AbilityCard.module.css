@@ -191,12 +191,6 @@
   margin: 0;
 }
 
-/* Battle view "Użyj": pinned to the bottom of the side column. */
-.use {
-  display: block;
-  margin-top: auto;
-}
-
 .hintValue {
   font-size: var(--fs-md);
   color: var(--text);
