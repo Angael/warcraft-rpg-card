@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { canLearnAlchemyRecipe } from "./access";
 import { calculateAlchemyRecipePuSpending } from "./freeRecipes";
 
-const CIRCLE_3_RECIPE = "recipe:3:wieksza_mikstura_leczenia";
+const CIRCLE_3_RECIPE = "recipe:wieksza_mikstura_leczenia";
 
 const poisoner = () => ({
   ...createDefaultCharacter(),
@@ -52,7 +52,7 @@ describe("Truciciel level 13 — Prawdziwy Alchemik", () => {
       calculateAlchemyRecipePuSpending(rolledBack).restrictedPU.total,
     ).toBe(0);
     expect(
-      canLearnAlchemyRecipe(rolledBack, "recipe:3:wieksza_mikstura_energii"),
+      canLearnAlchemyRecipe(rolledBack, "recipe:wieksza_mikstura_energii"),
     ).toBe(false);
   });
 

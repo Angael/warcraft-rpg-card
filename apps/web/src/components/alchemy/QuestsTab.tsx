@@ -1,9 +1,7 @@
-import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
+import { ALCHEMY_QUESTS } from "@/domain/alchemy/handbookAlchemy";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Button, Group, Stack, Text } from "@/ui";
 import classes from "./HerbalismHelperPanel.module.css";
-
-const QUESTS = Object.values(ALCHEMY_QUESTS_BY_ID);
 
 export function QuestsTab() {
   const alchemy = useCharacterStore((state) => state.character.alchemy);
@@ -13,14 +11,15 @@ export function QuestsTab() {
 
   return (
     <Stack gap="sm">
-      {QUESTS.map((quest) => {
+      {ALCHEMY_QUESTS.map((quest) => {
         const completed = alchemy.completedQuestIds.includes(quest.id);
-        const isUnlockedPerk =
-          quest.reward?.perkId &&
-          alchemy.unlockedPerkIds.includes(quest.reward.perkId);
 
         return (
-          <div key={quest.id} className={classes.questCard}>
+          <div
+            key={quest.id}
+            className={classes.questCard}
+            data-testid="alchemy-quest"
+          >
             <Group justify="space-between" align="start" wrap="wrap">
               <Stack gap={2}>
                 <Text weight="bold">{quest.name}</Text>
@@ -39,7 +38,7 @@ export function QuestsTab() {
               </Button>
             </Group>
 
-            {isUnlockedPerk ? (
+            {completed ? (
               <Badge size="sm" tone="success" variant="light">
                 Perk aktywny
               </Badge>

@@ -1,4 +1,3 @@
-import { ALCHEMY_INGREDIENTS, ALCHEMY_RECIPES } from "@/data/alchemy";
 import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
 import { describe, expect, it } from "vitest";
 import { calculateAlchemyStockWeight, validateBrewIngredients } from "./engine";
@@ -10,7 +9,7 @@ describe("alchemy engine", () => {
 
     const result = validateBrewIngredients(
       alchemy,
-      "recipe:1:mniejsza_mikstura_energii",
+      "recipe:mniejsza_mikstura_energii",
       1,
     );
 
@@ -26,13 +25,12 @@ describe("alchemy engine", () => {
 
   it("accepts recipe ingredient inputs from brewed potion stock", () => {
     const alchemy = createDefaultCharacterAlchemyState();
-    alchemy.brewedPotionStockByRecipeId["recipe:1:mniejsza_mikstura_energii"] =
-      1;
+    alchemy.brewedPotionStockByRecipeId["recipe:mniejsza_mikstura_energii"] = 1;
     alchemy.ingredientStockById["ingredient:krolewski_mago_kwiat"] = 1;
 
     const result = validateBrewIngredients(
       alchemy,
-      "recipe:2:mikstura_energii",
+      "recipe:mikstura_energii",
       1,
     );
 
@@ -42,8 +40,9 @@ describe("alchemy engine", () => {
 
   it("weighs structured stock: potions 0.25 j., plants 0.05 j.", () => {
     const state = createDefaultCharacterAlchemyState();
-    state.ingredientStockById[Object.values(ALCHEMY_INGREDIENTS)[0].id] = 10;
-    state.brewedPotionStockByRecipeId[Object.values(ALCHEMY_RECIPES)[0].id] = 3;
+    state.ingredientStockById["ingredient:korzen_ziemny"] = 10;
+    state.brewedPotionStockByRecipeId["recipe:mikstura_prawdziwego_spokoju"] =
+      3;
     expect(calculateAlchemyStockWeight(state)).toBe(1.25);
   });
 });

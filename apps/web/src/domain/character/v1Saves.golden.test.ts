@@ -7,9 +7,15 @@
  * Every engine PR on #35 must keep this snapshot unchanged, except for
  * differences listed in INTENDED_DIFFERENCES below.
  */
+import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 
+import { derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { migratedV1Inputs } from "@/domain/save/migrateV1";
+import { migrateV6ToV7 } from "@/domain/save/migrations/v6ToV7";
+import { SAVE_V6_VERSION, toSave } from "@/domain/save/saveV2";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import { parseV1Character } from "@/domain/save/v1/persistence";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
   calculateSkillChance,
@@ -28,7 +34,6 @@ import { describe, expect, it } from "vitest";
 import dalinar from "./__fixtures__/v1-saves/dalinar.json";
 import sali from "./__fixtures__/v1-saves/sali.json";
 import zhaara from "./__fixtures__/v1-saves/zhaara.json";
-import { parseV1Character } from "./persistence";
 
 /**
  * Intended differences from the snapshot, one entry per change, each with a
@@ -50,7 +55,7 @@ const V2_FIELDS = ["character.modifiers", "character.customSkillRanks"];
 const PREVIOUS_RANKS =
   "character.grantLedger.skillPreviousRanksBySource.wojownik_wojownik_gladiator_1";
 // Snapshot updates (values the old code got wrong; the snapshot was re-recorded):
-// - 2026-12-05 `skills.majsterkowanie.chances`: Majsterkowanie tests AGY only
+// - 2026-12-05 `skills["skill:majsterkowanie"].chances`: Majsterkowanie tests AGY only
 //   (handbook p.183 "Majsterkowanie [AGY]", wiki skill:majsterkowanie). The old
 //   reference listed AGY and INT, so the INT chance (Dalinar 22, Sali 35,
 //   Zhaara 44.5) is gone; the AGY chance is unchanged.
@@ -98,13 +103,14 @@ const omitPath = (value: unknown, path: string[]): void => {
 const deriveSkills = (character: V1CharacterRecord) =>
   Object.fromEntries(
     SKILL_REFERENCES.map((reference) => {
+      const v1Key = v1SkillKeyFromHandbook(reference.id);
       const rank = Math.max(
-        getSkillRankByKey(character.skills, reference.key),
-        getMinGrantedSkillRank(character.grantLedger, reference.key),
+        getSkillRankByKey(character.skills, v1Key),
+        getMinGrantedSkillRank(character.grantLedger, v1Key),
       );
       const bonus =
         getSkillBonusForRank(reference, rank) +
-        (character.skillChanceBonusesByKey[reference.key] ?? 0);
+        (character.skillChanceBonusesByKey[v1Key] ?? 0);
       const chances = reference.characteristics.map((characteristic) =>
         calculateSkillChance(
           getCharacteristicTotal(character.characteristics, characteristic),
@@ -112,7 +118,7 @@ const deriveSkills = (character: V1CharacterRecord) =>
           bonus,
         ),
       );
-      return [reference.key, { rank, bonus, chances }];
+      return [v1Key, { rank, bonus, chances }];
     }),
   );
 
@@ -123,13 +129,18 @@ describe("v1 saves golden snapshot (#35)", () => {
       expect(character).not.toBeNull();
       if (!character) return;
 
+      const { alchemy, equipment } = migrateV6ToV7({
+        ...toSave(character),
+        schemaVersion: SAVE_V6_VERSION,
+      }).save;
+      const sheet = { ...character, alchemy, equipment };
+      const priced = withHandbookAbilityIds(sheet);
+      const engine = derive(migratedV1Inputs(priced).inputs);
       const derived = structuredClone({
-        character,
+        character: sheet,
         skills: deriveSkills(character),
-        puPools: calculatePuPools(withHandbookAbilityIds(character)),
-        puSpending: calculateComputedPUSpending(
-          withHandbookAbilityIds(character),
-        ),
+        puPools: calculatePuPools(priced, engine),
+        puSpending: calculateComputedPUSpending(priced, engine),
       });
       for (const path of INTENDED_DIFFERENCES[name] ?? []) {
         omitPath(derived, path.split("."));

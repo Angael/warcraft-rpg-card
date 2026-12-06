@@ -6,11 +6,15 @@
  * token of the app's own vocabulary: enum ids, rule-data and handbook ids,
  * or a small number. Anything else is dropped
  * whole (the owner wants only level, class, path and ids; no free text).
- * Use in: domain/save/migrationAnalytics.ts, for every id it sends.
+ * Use in migrationAnalytics.ts to screen report IDs from both the old and new save.
  * Keep out: the analytics client.
  */
-import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy/quests";
 import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
+import {
+  ALCHEMY_INGREDIENTS,
+  ALCHEMY_QUESTS,
+  ALCHEMY_RECIPES,
+} from "@/domain/alchemy/handbookAlchemy";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import {
   ABILITY_SCHOOL_ID,
@@ -20,7 +24,7 @@ import {
 import type { AbilityTextIndex } from "@wrpg/handbook";
 import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
-import ID_MAP from "./idMap/idMap.generated.json";
+import ID_MAP from "./v1/idMap.generated.json";
 
 const SEPARATOR = /([:/,])/;
 /** Game values (ranks, chances, maxima, levels); longer digit runs may be anything. */
@@ -28,7 +32,9 @@ const SMALL_NUMBER = /^-?\d{1,4}(\.\d{1,2})?$/;
 
 const idMapIds = (): string[] =>
   Object.entries(ID_MAP).flatMap(([category, entries]) =>
-    category === "$comment"
+    category === "$comment" ||
+    category === "recipes" ||
+    category === "ingredients"
       ? []
       : Object.entries(entries as Record<string, string | string[]>).flatMap(
           ([v1Id, mapped]) => [v1Id, ...[mapped].flat()],
@@ -60,7 +66,9 @@ const ruleDataOptionIds = (): string[] => {
     ...Object.keys(index.classPaths),
     ...Object.keys(index.pathLevels),
     ...Object.keys(index.talentTiers),
-    ...Object.keys(ALCHEMY_QUESTS_BY_ID),
+    ...[...ALCHEMY_RECIPES, ...ALCHEMY_INGREDIENTS, ...ALCHEMY_QUESTS].map(
+      ({ id }) => id,
+    ),
   ];
 };
 
@@ -73,7 +81,7 @@ const getVocabulary = (): ReadonlySet<string> => {
     ...Object.keys(CHARACTER_IDENTITIES),
     ...Object.values(ABILITY_SCHOOL_ID),
     ...CHARACTERISTICS,
-    ...SKILL_REFERENCES.map((reference) => reference.key),
+    ...SKILL_REFERENCES.map((reference) => reference.id),
     ...handbookAbilityIds(),
     ...idMapIds(),
     ...handbookGrantIds(),

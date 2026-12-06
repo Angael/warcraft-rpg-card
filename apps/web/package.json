@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsgo -b && vite build",
     "typecheck": "tsgo --noEmit -p tsconfig.app.json && tsgo --noEmit -p tsconfig.node.json",
+    "e2e": "playwright test",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:persisted-ids": "vitest run src/lib/persistedIds.test.ts",
@@ -36,6 +37,7 @@
     "zustand": "^5.0.11"
   },
   "devDependencies": {
+    "@playwright/test": "1.61.1",
     "@storybook/react-vite": "11.0.0-rc.1",
     "@types/debounce": "^1.2.4",
     "@types/node": "^24.10.1",

@@ -23,12 +23,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Active: Story = { args: { isCurrent: true, savedAt: undefined } };
-// Older cloud documents still store these v1 IDs.
 export const Cloud: Story = {
   args: {
     name: "Fizzle Iskrownik",
-    raceId: "gnomy",
-    classId: "majster",
+    raceId: "race:gnomy",
+    classId: "class:majster",
     onDelete: () => {},
   },
 };

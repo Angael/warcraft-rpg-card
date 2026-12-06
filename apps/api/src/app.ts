@@ -72,6 +72,7 @@ const characterMeta = (row: {
     raceId: ch.raceId,
     classId: ch.classId,
     characterImageUrl: ch.characterImageUrl,
+    schemaVersion: ch.schemaVersion,
   };
 };
 

@@ -16,11 +16,10 @@ import {
   resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
-import { ADVANCED_SHORTCUT_NAMES } from "@/lib/shortcutText";
 import {
   getSkillBonusForRank,
-  getSkillRankByName,
-  getSkillReferenceByName,
+  getSkillRankByKey,
+  getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -38,15 +37,15 @@ export function useFormulaValues(): FormulaValues | null {
     const get = useCharacterStore.getState().getCharacteristicTotal;
     const values: FormulaValues = {};
     for (const c of CHARACTERISTICS) values[c] = get(c);
-    const skill = (name: string) => {
-      const ref = getSkillReferenceByName(name);
+    const skill = (id: string) => {
+      const ref = getSkillReferenceByKey(id);
       return ref
-        ? getSkillBonusForRank(ref, getSkillRankByName(skillRanks, name))
+        ? getSkillBonusForRank(ref, getSkillRankByKey(skillRanks, id))
         : 0;
     };
-    values.MBB = skill(ADVANCED_SHORTCUT_NAMES.MBB);
-    values.MBS = skill(ADVANCED_SHORTCUT_NAMES.MBS);
-    values.SM = skill(ADVANCED_SHORTCUT_NAMES.SM);
+    values.MBB = skill("skill:mistrzostwo_broni_bialej");
+    values.MBS = skill("skill:mistrzostwo_broni_strzeleckiej");
+    values.SM = skill("skill:sztuka_magiczna");
     if (isClassId(character.classId)) {
       const bum = calculateClassBUM(
         character.classId,
@@ -59,7 +58,7 @@ export function useFormulaValues(): FormulaValues | null {
         Math.round(
           calculateUM(
             bum,
-            getSkillRankByName(skillRanks, ADVANCED_SHORTCUT_NAMES.SM),
+            getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
             character.abilities.bumBonusFromEquipment || 0,
           ) * 10,
         ) / 10;

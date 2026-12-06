@@ -87,14 +87,14 @@ export function BattleTab() {
     ) =>
       SKILL_REFERENCES.filter((entry) => entry.category === category).map(
         (reference) => {
-          const skill = derived.skills[reference.key] as DerivedSkill;
+          const skill = derived.skills[reference.id] as DerivedSkill;
           const value =
             reference.category === "advanced"
               ? String(skill.bonus)
               : skill.chances.map((chance) => chance.toFixed(1)).join(" / ");
           const breakdown = (
             <SkillBonusBreakdown
-              key={reference.key}
+              key={reference.id}
               title={reference.name}
               skill={skill}
               rankBonus={getSkillBonusForRank(reference, skill.rank)}
@@ -117,7 +117,7 @@ export function BattleTab() {
             .map((effect) => effect.trim())
             .filter(Boolean);
           return {
-            key: reference.key,
+            key: reference.id,
             name: reference.name,
             value,
             breakdown,

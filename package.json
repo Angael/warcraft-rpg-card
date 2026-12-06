@@ -11,6 +11,7 @@
     "preview": "pnpm --filter @wrpg/web preview",
     "storybook": "pnpm --filter @wrpg/storybook dev",
     "build-storybook": "pnpm --filter @wrpg/storybook build",
+    "e2e": "pnpm --filter web e2e",
     "test": "pnpm -r --if-present test",
     "lint": "biome lint .",
     "lint:fix": "biome check . --write --unsafe && pnpm -r --if-present typecheck",

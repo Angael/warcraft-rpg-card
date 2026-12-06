@@ -371,6 +371,13 @@
       "fields": {
         "Pospolitość": "60",
         "Teren": "Tereny górskie i wyżyny: +30"
+      },
+      "alchemy": {
+        "commonness": 60,
+        "imageSrc": "/ingredients/korzen_ziemny.webp",
+        "whereToFind": [
+          "Tereny górskie i wyżyny: +30"
+        ]
       }
     },
     {
@@ -391,6 +398,13 @@
       "fields": {
         "Pospolitość": "60",
         "Teren": "Tereny łąk i polan: +30"
+      },
+      "alchemy": {
+        "commonness": 60,
+        "imageSrc": "/ingredients/ziolo_pokoju.webp",
+        "whereToFind": [
+          "Tereny łąk i polan: +30"
+        ]
       }
     },
     {
@@ -411,6 +425,13 @@
       "fields": {
         "Pospolitość": "50",
         "Teren": "Okolice zbiorników wodnych: +40"
+      },
+      "alchemy": {
+        "commonness": 50,
+        "imageSrc": "/ingredients/korzen_zyciodajny.webp",
+        "whereToFind": [
+          "Okolice zbiorników wodnych: +40"
+        ]
       }
     },
     {
@@ -431,6 +452,13 @@
       "fields": {
         "Pospolitość": "50",
         "Teren": "Okolice zbiorników wodnych: +30"
+      },
+      "alchemy": {
+        "commonness": 50,
+        "imageSrc": "/ingredients/dusichwast.webp",
+        "whereToFind": [
+          "Okolice zbiorników wodnych: +30"
+        ]
       }
     },
     {
@@ -451,6 +479,13 @@
       "fields": {
         "Pospolitość": "50",
         "Teren": "Okolice lasów lub wiosek Kolcobestii: +30"
+      },
+      "alchemy": {
+        "commonness": 50,
+        "imageSrc": "/ingredients/rog_wrzosca.webp",
+        "whereToFind": [
+          "Okolice lasów lub wiosek Kolcobestii: +30"
+        ]
       }
     },
     {
@@ -471,6 +506,13 @@
       "fields": {
         "Pospolitość": "45",
         "Teren": "Kiedy szuka istota mała lub mniejsza: +15"
+      },
+      "alchemy": {
+        "commonness": 45,
+        "imageSrc": "/ingredients/sine_ziele.webp",
+        "whereToFind": [
+          "Kiedy szuka istota mała lub mniejsza: +15"
+        ]
       }
     },
     {
@@ -491,6 +533,10 @@
       "fields": {
         "Pospolitość": "40",
         "Teren": "Brak"
+      },
+      "alchemy": {
+        "commonness": 40,
+        "imageSrc": "/ingredients/krolewski_mago_kwiat.webp"
       }
     },
     {
@@ -511,6 +557,13 @@
       "fields": {
         "Pospolitość": "40",
         "Teren": "Zerwanie wymaga zdania testu: Atletyka"
+      },
+      "alchemy": {
+        "commonness": 40,
+        "imageSrc": "/ingredients/dziki_zelaznokwiat.webp",
+        "harvestChecks": [
+          "Zerwanie wymaga zdania testu: Atletyka"
+        ]
       }
     },
     {
@@ -531,6 +584,13 @@
       "fields": {
         "Pospolitość": "40",
         "Teren": "Spokojne lasy, legowiska dzikich zwierząt: +25"
+      },
+      "alchemy": {
+        "commonness": 40,
+        "imageSrc": "/ingredients/platki_marzen.webp",
+        "whereToFind": [
+          "Spokojne lasy, legowiska dzikich zwierząt: +25"
+        ]
       }
     },
     {
@@ -551,6 +611,13 @@
       "fields": {
         "Pospolitość": "30",
         "Teren": "Tereny dawnych wojen z demonami: +30"
+      },
+      "alchemy": {
+        "commonness": 30,
+        "imageSrc": "/ingredients/felwzrost.webp",
+        "whereToFind": [
+          "Tereny dawnych wojen z demonami: +30"
+        ]
       }
     },
     {
@@ -571,6 +638,13 @@
       "fields": {
         "Pospolitość": "25",
         "Teren": "Zielone tereny oddalone od miast: +15"
+      },
+      "alchemy": {
+        "commonness": 25,
+        "imageSrc": "/ingredients/krew_krolow.webp",
+        "whereToFind": [
+          "Zielone tereny oddalone od miast: +15"
+        ]
       }
     },
     {
@@ -591,6 +665,13 @@
       "fields": {
         "Pospolitość": "25",
         "Teren": "Zerwanie wymaga zdania testu: Wyczucie aury"
+      },
+      "alchemy": {
+        "commonness": 25,
+        "imageSrc": "/ingredients/sloneczna_trawa.webp",
+        "harvestChecks": [
+          "Zerwanie wymaga zdania testu: Wyczucie aury"
+        ]
       }
     },
     {
@@ -611,6 +692,13 @@
       "fields": {
         "Pospolitość": "25",
         "Teren": "Ciepłe wyspy oraz okolice portów: +25"
+      },
+      "alchemy": {
+        "commonness": 25,
+        "imageSrc": "/ingredients/lisi_kwiat.webp",
+        "whereToFind": [
+          "Ciepłe wyspy oraz okolice portów: +25"
+        ]
       }
     },
     {
@@ -631,6 +719,13 @@
       "fields": {
         "Pospolitość": "20",
         "Teren": "Zerwanie wymaga zdania testu: Rękodzielnictwo"
+      },
+      "alchemy": {
+        "commonness": 20,
+        "imageSrc": "/ingredients/zloty_kolec.webp",
+        "harvestChecks": [
+          "Zerwanie wymaga zdania testu: Rękodzielnictwo"
+        ]
       }
     },
     {
@@ -651,6 +746,10 @@
       "fields": {
         "Pospolitość": "1*",
         "Teren": "Brak"
+      },
+      "alchemy": {
+        "commonness": 1,
+        "imageSrc": "/ingredients/czarny_lotos.webp"
       }
     },
     {
@@ -671,6 +770,13 @@
       "fields": {
         "Pospolitość": "40",
         "Teren": "Teren permanentnie zaśnieżony"
+      },
+      "alchemy": {
+        "commonness": 40,
+        "imageSrc": "/ingredients/czubek_lodowy.webp",
+        "whereToFind": [
+          "Wymagania: Teren permanentnie zaśnieżony"
+        ]
       }
     },
     {
@@ -691,6 +797,13 @@
       "fields": {
         "Pospolitość": "40",
         "Teren": "Teren pustynny"
+      },
+      "alchemy": {
+        "commonness": 40,
+        "imageSrc": "/ingredients/ognik_kwiecisty.webp",
+        "whereToFind": [
+          "Wymagania: Teren pustynny"
+        ]
       }
     },
     {
@@ -711,6 +824,13 @@
       "fields": {
         "Pospolitość": "40",
         "Teren": "Las Felwood (lub inne miejsce nasączone energią Fel)"
+      },
+      "alchemy": {
+        "commonness": 40,
+        "imageSrc": "/ingredients/fioletowy_lotos.webp",
+        "whereToFind": [
+          "Wymagania: Las Felwood (lub inne miejsce nasączone energią Fel)"
+        ]
       }
     },
     {
@@ -731,6 +851,13 @@
       "fields": {
         "Pospolitość": "40",
         "Teren": "Jaskinie"
+      },
+      "alchemy": {
+        "commonness": 40,
+        "imageSrc": "/ingredients/duchowy_grzyb.webp",
+        "whereToFind": [
+          "Wymagania: Jaskinie"
+        ]
       }
     },
     {
@@ -750,7 +877,17 @@
       "puCost": 0,
       "refs": [
         "ingredient:czarny_lotos"
-      ]
+      ],
+      "alchemy": {
+        "circle": 0,
+        "imageSrc": "/potions/mikstura_prawdziwego_spokoju.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:czarny_lotos",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_wewnetrznej_spojnosci",
@@ -771,7 +908,21 @@
       "refs": [
         "ingredient:platki_marzen",
         "ingredient:krew_krolow"
-      ]
+      ],
+      "alchemy": {
+        "circle": 0,
+        "imageSrc": "/potions/mikstura_wewnetrznej_spojnosci.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:platki_marzen",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:krew_krolow",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_plonacej_bramy_t",
@@ -792,7 +943,21 @@
       "refs": [
         "ingredient:felwzrost",
         "ingredient:fioletowy_lotos"
-      ]
+      ],
+      "alchemy": {
+        "circle": 0,
+        "imageSrc": "/potions/mikstura_plonacej_bramy.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:fioletowy_lotos",
+            "amount": 2
+          },
+          {
+            "ingredientId": "ingredient:felwzrost",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_niewidzialnosci",
@@ -813,7 +978,21 @@
       "refs": [
         "ingredient:ziolo_pokoju",
         "ingredient:duchowy_grzyb"
-      ]
+      ],
+      "alchemy": {
+        "circle": 0,
+        "imageSrc": "/potions/mikstura_niewidzialnosci.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:duchowy_grzyb",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:ziolo_pokoju",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_pustynnego_zaru_t",
@@ -834,7 +1013,21 @@
       "refs": [
         "ingredient:rog_wrzosca",
         "ingredient:ognik_kwiecisty"
-      ]
+      ],
+      "alchemy": {
+        "circle": 0,
+        "imageSrc": "/potions/mikstura_pustynnego_zaru.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:ognik_kwiecisty",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:rog_wrzosca",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_zlodowacenia_t",
@@ -855,7 +1048,21 @@
       "refs": [
         "ingredient:rog_wrzosca",
         "ingredient:czubek_lodowy"
-      ]
+      ],
+      "alchemy": {
+        "circle": 0,
+        "imageSrc": "/potions/mikstura_zlodowacenia.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:czubek_lodowy",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:rog_wrzosca",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_wewnetrznego_ciepla",
@@ -876,7 +1083,21 @@
       "refs": [
         "ingredient:ziolo_pokoju",
         "ingredient:ognik_kwiecisty"
-      ]
+      ],
+      "alchemy": {
+        "circle": 0,
+        "imageSrc": "/potions/mikstura_wewnetrznego_ciepla.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:ognik_kwiecisty",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:ziolo_pokoju",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:chlodnik",
@@ -897,7 +1118,21 @@
       "refs": [
         "ingredient:ziolo_pokoju",
         "ingredient:czubek_lodowy"
-      ]
+      ],
+      "alchemy": {
+        "circle": 0,
+        "imageSrc": "/potions/chlodnik.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:czubek_lodowy",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:ziolo_pokoju",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mniejsza_mikstura_leczaca",
@@ -916,7 +1151,17 @@
       "puCost": 0.5,
       "refs": [
         "ingredient:korzen_zyciodajny"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mniejsza_mikstura_leczaca.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:korzen_zyciodajny",
+            "amount": 2
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mniejsza_mikstura_energii",
@@ -935,7 +1180,17 @@
       "puCost": 0.5,
       "refs": [
         "ingredient:korzen_ziemny"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mniejsza_mikstura_energii.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:korzen_ziemny",
+            "amount": 2
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_banki_wodnej",
@@ -954,7 +1209,17 @@
       "puCost": 0.5,
       "refs": [
         "ingredient:dusichwast"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mikstura_banki_wodnej.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:dusichwast",
+            "amount": 2
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_mgly_t",
@@ -975,7 +1240,21 @@
       "refs": [
         "ingredient:korzen_ziemny",
         "ingredient:sine_ziele"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mikstura_mgly.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:sine_ziele",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:korzen_ziemny",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_stalowego_zoladka",
@@ -996,7 +1275,21 @@
       "refs": [
         "ingredient:korzen_ziemny",
         "ingredient:ziolo_pokoju"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mikstura_stalowego_zoladka.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:korzen_ziemny",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:ziolo_pokoju",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_fotosyntezy",
@@ -1015,7 +1308,17 @@
       "puCost": 0.5,
       "refs": [
         "ingredient:korzen_zyciodajny"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mikstura_fotosyntezy.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:korzen_zyciodajny",
+            "amount": 2
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_lewitacji",
@@ -1036,7 +1339,21 @@
       "refs": [
         "ingredient:ziolo_pokoju",
         "ingredient:krolewski_mago_kwiat"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mikstura_lewitacji.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:krolewski_mago_kwiat",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:ziolo_pokoju",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_eksplozji_t",
@@ -1057,7 +1374,21 @@
       "refs": [
         "ingredient:rog_wrzosca",
         "ingredient:krolewski_mago_kwiat"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mikstura_eksplozji.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:krolewski_mago_kwiat",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:rog_wrzosca",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_lepkiego_smaru_t",
@@ -1078,7 +1409,21 @@
       "refs": [
         "ingredient:korzen_ziemny",
         "ingredient:rog_wrzosca"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mikstura_lepkiego_smaru.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:rog_wrzosca",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:korzen_ziemny",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_sliskiego_smaru_t",
@@ -1099,7 +1444,21 @@
       "refs": [
         "ingredient:dusichwast",
         "ingredient:rog_wrzosca"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mikstura_sliskiego_smaru.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:rog_wrzosca",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:dusichwast",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:srodek_usypiajacy",
@@ -1118,7 +1477,17 @@
       "puCost": 0.5,
       "refs": [
         "ingredient:sine_ziele"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/srodek_usypiajacy.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:sine_ziele",
+            "amount": 2
+          }
+        ]
+      }
     },
     {
       "id": "recipe:prosta_trucizna",
@@ -1139,7 +1508,21 @@
       "refs": [
         "ingredient:rog_wrzosca",
         "ingredient:dziki_zelazno_kwiat"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/prosta_trucizna.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:rog_wrzosca",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:dziki_zelazno_kwiat",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:srodek_przeczyszczajacy",
@@ -1160,7 +1543,21 @@
       "refs": [
         "ingredient:rog_wrzosca",
         "ingredient:sine_ziele"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/srodek_przeczyszczajacy.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:rog_wrzosca",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:sine_ziele",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_magicznego_oczyszczenia_t",
@@ -1181,7 +1578,21 @@
       "refs": [
         "ingredient:ziolo_pokoju",
         "ingredient:krew_krolow"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/mikstura_magicznego_oczyszczenia.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:krew_krolow",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:ziolo_pokoju",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:butelka_magicznego_pylu_t",
@@ -1200,7 +1611,17 @@
       "puCost": 0.5,
       "refs": [
         "ingredient:krolewski_mago_kwiat"
-      ]
+      ],
+      "alchemy": {
+        "circle": 1,
+        "imageSrc": "/potions/butelka_magicznego_pylu.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:krolewski_mago_kwiat",
+            "amount": 2
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_leczaca",
@@ -1219,8 +1640,23 @@
       },
       "puCost": 1,
       "refs": [
-        "ingredient:dziki_zelazno_kwiat"
-      ]
+        "ingredient:dziki_zelazno_kwiat",
+        "recipe:mniejsza_mikstura_leczaca"
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/mikstura_leczenia.webp",
+        "ingredients": [
+          {
+            "recipeId": "recipe:mniejsza_mikstura_leczaca",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:dziki_zelazno_kwiat",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_energii",
@@ -1239,8 +1675,23 @@
       },
       "puCost": 1,
       "refs": [
-        "ingredient:krolewski_mago_kwiat"
-      ]
+        "ingredient:krolewski_mago_kwiat",
+        "recipe:mniejsza_mikstura_energii"
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/mikstura_energii.webp",
+        "ingredients": [
+          {
+            "recipeId": "recipe:mniejsza_mikstura_energii",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:krolewski_mago_kwiat",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_silnych_rak",
@@ -1261,7 +1712,21 @@
       "refs": [
         "ingredient:korzen_zyciodajny",
         "ingredient:dziki_zelazno_kwiat"
-      ]
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/mikstura_silnych_rak.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:dziki_zelazno_kwiat",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:korzen_zyciodajny",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_szybkich_nog",
@@ -1282,7 +1747,21 @@
       "refs": [
         "ingredient:korzen_zyciodajny",
         "ingredient:lisi_kwiat"
-      ]
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/mikstura_szybkich_nog.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:lisi_kwiat",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:korzen_zyciodajny",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_wyostrzenia_wzroku",
@@ -1303,7 +1782,21 @@
       "refs": [
         "ingredient:ziolo_pokoju",
         "ingredient:lisi_kwiat"
-      ]
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/mikstura_wyostrzenia_wzroku.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:lisi_kwiat",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:ziolo_pokoju",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:butelka_feromonow_t",
@@ -1324,7 +1817,21 @@
       "refs": [
         "ingredient:platki_marzen",
         "ingredient:krew_krolow"
-      ]
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/butelka_feromonow.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:platki_marzen",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:krew_krolow",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:piorun_w_kolbie_t",
@@ -1345,7 +1852,21 @@
       "refs": [
         "ingredient:krolewski_mago_kwiat",
         "ingredient:felwzrost"
-      ]
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/piorun_w_kolbie.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:krolewski_mago_kwiat",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:felwzrost",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:niestabilna_mikstura_t",
@@ -1364,7 +1885,17 @@
       "puCost": 1,
       "refs": [
         "ingredient:felwzrost"
-      ]
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/niestabilna_mikstura.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:felwzrost",
+            "amount": 3
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_zmiany_aparycji",
@@ -1385,7 +1916,21 @@
       "refs": [
         "ingredient:platki_marzen",
         "ingredient:sloneczna_trawa"
-      ]
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/mikstura_zmiany_aparycji.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:sloneczna_trawa",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:platki_marzen",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_zmiany_rozmiaru",
@@ -1406,7 +1951,21 @@
       "refs": [
         "ingredient:platki_marzen",
         "ingredient:duchowy_grzyb"
-      ]
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/mikstura_zmiany_rozmiaru.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:platki_marzen",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:duchowy_grzyb",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:butelka_skrystalizowanej_magii_t",
@@ -1429,7 +1988,25 @@
         "ingredient:krolewski_mago_kwiat",
         "ingredient:krew_krolow",
         "ingredient:sloneczna_trawa"
-      ]
+      ],
+      "alchemy": {
+        "circle": 2,
+        "imageSrc": "/potions/butelka_skrystalizowanej_magii.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:sloneczna_trawa",
+            "amount": 2
+          },
+          {
+            "ingredientId": "ingredient:krew_krolow",
+            "amount": 2
+          },
+          {
+            "ingredientId": "ingredient:krolewski_mago_kwiat",
+            "amount": 2
+          }
+        ]
+      }
     },
     {
       "id": "recipe:wieksza_mikstura_leczenia",
@@ -1456,8 +2033,40 @@
       "puCost": 1,
       "refs": [
         "ingredient:dziki_zelazno_kwiat",
-        "ingredient:krew_krolow"
-      ]
+        "ingredient:krew_krolow",
+        "recipe:mikstura_leczaca",
+        "recipe:mniejsza_mikstura_leczaca"
+      ],
+      "alchemy": {
+        "circle": 3,
+        "imageSrc": "/potions/wieksza_mikstura_leczenia.webp",
+        "ingredients": [
+          {
+            "recipeId": "recipe:mikstura_leczaca",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:krew_krolow",
+            "amount": 1
+          }
+        ],
+        "alternativeIngredients": [
+          [
+            {
+              "recipeId": "recipe:mniejsza_mikstura_leczaca",
+              "amount": 1
+            },
+            {
+              "ingredientId": "ingredient:krew_krolow",
+              "amount": 1
+            },
+            {
+              "ingredientId": "ingredient:dziki_zelazno_kwiat",
+              "amount": 1
+            }
+          ]
+        ]
+      }
     },
     {
       "id": "recipe:wieksza_mikstura_energii",
@@ -1484,8 +2093,40 @@
       "puCost": 1,
       "refs": [
         "ingredient:krolewski_mago_kwiat",
-        "ingredient:sloneczna_trawa"
-      ]
+        "ingredient:sloneczna_trawa",
+        "recipe:mikstura_energii",
+        "recipe:mniejsza_mikstura_energii"
+      ],
+      "alchemy": {
+        "circle": 3,
+        "imageSrc": "/potions/wieksza_mikstura_energii.webp",
+        "ingredients": [
+          {
+            "recipeId": "recipe:mikstura_energii",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:sloneczna_trawa",
+            "amount": 1
+          }
+        ],
+        "alternativeIngredients": [
+          [
+            {
+              "recipeId": "recipe:mniejsza_mikstura_energii",
+              "amount": 1
+            },
+            {
+              "ingredientId": "ingredient:sloneczna_trawa",
+              "amount": 1
+            },
+            {
+              "ingredientId": "ingredient:krolewski_mago_kwiat",
+              "amount": 1
+            }
+          ]
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_kwasu_spaczenia_t",
@@ -1506,7 +2147,21 @@
       "refs": [
         "ingredient:sine_ziele",
         "ingredient:felwzrost"
-      ]
+      ],
+      "alchemy": {
+        "circle": 3,
+        "imageSrc": "/potions/mikstura_kwasu_spaczenia.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:felwzrost",
+            "amount": 2
+          },
+          {
+            "ingredientId": "ingredient:sine_ziele",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_promienia_t",
@@ -1527,7 +2182,21 @@
       "refs": [
         "ingredient:krolewski_mago_kwiat",
         "ingredient:zloty_kolec"
-      ]
+      ],
+      "alchemy": {
+        "circle": 3,
+        "imageSrc": "/potions/mikstura_promienia.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:krolewski_mago_kwiat",
+            "amount": 2
+          },
+          {
+            "ingredientId": "ingredient:zloty_kolec",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_brutalnej_sily",
@@ -1546,8 +2215,23 @@
       },
       "puCost": 1,
       "refs": [
-        "ingredient:krew_krolow"
-      ]
+        "ingredient:krew_krolow",
+        "recipe:mikstura_silnych_rak"
+      ],
+      "alchemy": {
+        "circle": 3,
+        "imageSrc": "/potions/mikstura_brutalnej_sily.webp",
+        "ingredients": [
+          {
+            "recipeId": "recipe:mikstura_silnych_rak",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:krew_krolow",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_ekstremalnej_gibkosci",
@@ -1566,8 +2250,23 @@
       },
       "puCost": 1,
       "refs": [
-        "ingredient:krew_krolow"
-      ]
+        "ingredient:krew_krolow",
+        "recipe:mikstura_szybkich_nog"
+      ],
+      "alchemy": {
+        "circle": 3,
+        "imageSrc": "/potions/mikstura_ekstremalnej_gibkosci.webp",
+        "ingredients": [
+          {
+            "recipeId": "recipe:mikstura_szybkich_nog",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:krew_krolow",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:mikstura_sokolego_oka",
@@ -1586,8 +2285,23 @@
       },
       "puCost": 1,
       "refs": [
-        "ingredient:krew_krolow"
-      ]
+        "ingredient:krew_krolow",
+        "recipe:mikstura_wyostrzenia_wzroku"
+      ],
+      "alchemy": {
+        "circle": 3,
+        "imageSrc": "/potions/mikstura_sokolego_oka.webp",
+        "ingredients": [
+          {
+            "recipeId": "recipe:mikstura_wyostrzenia_wzroku",
+            "amount": 1
+          },
+          {
+            "ingredientId": "ingredient:krew_krolow",
+            "amount": 1
+          }
+        ]
+      }
     },
     {
       "id": "recipe:silna_trucizna",
@@ -1606,7 +2320,17 @@
       "puCost": 1,
       "refs": [
         "ingredient:zloty_kolec"
-      ]
+      ],
+      "alchemy": {
+        "circle": 3,
+        "imageSrc": "/potions/silna_trucizna.webp",
+        "ingredients": [
+          {
+            "ingredientId": "ingredient:zloty_kolec",
+            "amount": 2
+          }
+        ]
+      }
     },
     {
       "id": "ability:ksiega_tajemnic_alchemicznych:herbalizm",
@@ -1666,7 +2390,8 @@
       },
       "refs": [
         "ability:ksiega_tajemnic_alchemicznych:herbalizm"
-      ]
+      ],
+      "alchemyPerkId": "alchemy:perk:herbalism_commonness_minus_5"
     },
     {
       "id": "ability:ksiega_tajemnic_alchemicznych:zielarz_ekspert",
@@ -1682,7 +2407,8 @@
       },
       "refs": [
         "ability:ksiega_tajemnic_alchemicznych:herbalizm"
-      ]
+      ],
+      "alchemyPerkId": "alchemy:perk:herbalism_commonness_minus_10"
     },
     {
       "id": "ability:ksiega_tajemnic_alchemicznych:zielarz_mistrz",
@@ -1698,7 +2424,8 @@
       },
       "refs": [
         "ability:ksiega_tajemnic_alchemicznych:herbalizm"
-      ]
+      ],
+      "alchemyPerkId": "alchemy:perk:extra_plant_except_black_lotus"
     },
     {
       "id": "ability:ksiega_tajemnic_alchemicznych:zielarz_legenda",
@@ -1718,7 +2445,8 @@
       },
       "refs": [
         "ability:ksiega_tajemnic_alchemicznych:herbalizm"
-      ]
+      ],
+      "alchemyPerkId": "alchemy:perk:herbalism_advantage"
     },
     {
       "id": "ability:ksiega_tajemnic_alchemicznych:specyficzne_wywary",

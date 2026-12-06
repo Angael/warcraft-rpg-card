@@ -1,6 +1,6 @@
 /**
  * Why: builds ../ability-text.json (see src/abilityText.ts), the sheet's eager index of ability,
- * talent and path option texts and book names, from data/*.json. fill-mechanics.ts writes it,
+ * talent and path option texts, skills, alchemy and book names, from data/*.json. fill-mechanics.ts writes it,
  * validate.ts fails when it is stale.
  * Use in: packages/handbook/scripts only. Keep out: file IO, hand data (the index is generated).
  */
@@ -12,6 +12,7 @@ import type {
   CharacterIdentityEntry,
   ClassPathIndexEntry,
   PathLevelIndexEntry,
+  SkillTextEntry,
   TalentTierIndexEntry,
 } from "../src/abilityText.ts";
 import type { HandbookEntry } from "../src/types.ts";
@@ -38,7 +39,55 @@ export const buildAbilityTextIndex = (
   const sorted = [...entries];
   const abilities: Record<string, AbilityTextEntry> = {};
   const schools: Record<string, AbilitySchoolTextEntry> = {};
+  const skills: AbilityTextIndex["skills"] = {};
+  const alchemy: AbilityTextIndex["alchemy"] = {
+    recipes: {},
+    ingredients: {},
+    quests: {},
+  };
   for (const entry of sorted) {
+    if (
+      entry.kind === "recipe" &&
+      entry.alchemy &&
+      entry.puCost !== undefined
+    ) {
+      alchemy.recipes[entry.id as `recipe:${string}`] = {
+        name: entry.name,
+        puCost: entry.puCost,
+        text: entry.text,
+        ...entry.alchemy,
+        weight: entry.alchemy.weight ?? 0.25,
+      };
+      continue;
+    }
+    if (entry.kind === "ingredient" && entry.alchemy) {
+      alchemy.ingredients[entry.id as `ingredient:${string}`] = {
+        name: entry.name,
+        text: entry.text,
+        ...entry.alchemy,
+      };
+      continue;
+    }
+    if (entry.kind === "ability" && entry.quest && entry.alchemyPerkId) {
+      alchemy.quests[entry.id as `ability:${string}`] = {
+        name: entry.name,
+        ...entry.quest,
+        perkId: entry.alchemyPerkId,
+        ...(entry.minLevel === undefined ? {} : { minLevel: entry.minLevel }),
+      };
+    }
+    if (entry.kind === "skill") {
+      const { name, category, characteristics, text, ranks = [] } = entry;
+      const skill: SkillTextEntry = {
+        name,
+        category,
+        characteristics,
+        text,
+        ranks,
+      };
+      skills[entry.id as `skill:${string}`] = skill;
+      continue;
+    }
     if (entry.kind === "abilitySchool") {
       const school: AbilitySchoolTextEntry = { name: entry.name };
       if (entry.classId) school.classId = entry.classId;
@@ -134,11 +183,13 @@ export const buildAbilityTextIndex = (
     $comment: COMMENT,
     abilities,
     schools,
+    skills,
     parents,
     identities,
     classPaths,
     pathLevels,
     talentTiers,
+    alchemy,
   };
 };
 

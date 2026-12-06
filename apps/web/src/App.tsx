@@ -20,7 +20,7 @@ import { EmberwakeLoader } from "@/ui";
 import { QuickFindHost } from "@/wiki/components/QuickFind";
 import { MantineProvider } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useSyncExternalStore } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -160,12 +160,30 @@ function AppFrame() {
   );
 }
 
+function subscribeToCharacterHydration(onChange: () => void) {
+  const { onHydrate, onFinishHydration } = useCharacterStore.persist;
+  const unsubscribeStart = onHydrate(onChange);
+  const unsubscribeFinish = onFinishHydration(onChange);
+  return () => {
+    unsubscribeStart();
+    unsubscribeFinish();
+  };
+}
+
 function App() {
+  const isCharacterHydrated = useSyncExternalStore(
+    subscribeToCharacterHydration,
+    useCharacterStore.persist.hasHydrated,
+  );
   return (
     <MantineProvider theme={theme}>
       <Notifications position="top-right" zIndex={1000} />
       <BrowserRouter>
-        <AppFrame />
+        {isCharacterHydrated ? (
+          <AppFrame />
+        ) : (
+          <EmberwakeLoader label="Wczytywanie postaci…" />
+        )}
       </BrowserRouter>
     </MantineProvider>
   );

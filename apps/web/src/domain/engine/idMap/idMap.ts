@@ -1,3 +1,4 @@
+import GENERATED from "@/domain/save/v1/idMap.generated.json";
 /**
  * Why: translate v1 persisted ids (abilities, races, paths, skills...) to the
  * handbook ids the new engine uses (#35 decision 3: ids follow the wiki).
@@ -5,7 +6,6 @@
  * The checked-in ID map is frozen and no longer regenerated.
  */
 import { UNMAPPED } from "./curated";
-import GENERATED from "./idMap.generated.json";
 
 export type IdMapCategory = Exclude<
   keyof typeof GENERATED,

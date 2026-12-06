@@ -1,0 +1,83 @@
+/**
+ * Upgrades v1–v6 character saves to the current format. Loaded on demand by
+ * persist.ts after it identifies an older record.
+ */
+import type { Character } from "@/types/character";
+import type { MigrationReportItem } from "@/types/saveMigration";
+import { migrateV1 } from "./migrateV1";
+import { migrateV2ToV3 } from "./migrations/v2ToV3";
+import { migrateV3ToV4 } from "./migrations/v3ToV4";
+import { migrateV4ToV5 } from "./migrations/v4ToV5";
+import { migrateV5ToV6 } from "./migrations/v5ToV6";
+import { migrateV6ToV7 } from "./migrations/v6ToV7";
+import type { ParseOptions } from "./persist";
+import {
+  characterFromSave,
+  isSave,
+  isSaveV2,
+  isSaveV3,
+  isSaveV4,
+  isSaveV5,
+  isSaveV6,
+} from "./saveV2";
+import { recordOf } from "./storedCharacterRecord";
+import { parseV1Character } from "./v1/persistence";
+
+const savedAtOf = (value: unknown): string | undefined => {
+  const meta = (value as { meta?: { savedAt?: unknown } } | null)?.meta;
+  return typeof meta?.savedAt === "string" ? meta.savedAt : undefined;
+};
+
+export const migrateLegacySave = (
+  value: unknown,
+  options: Omit<ParseOptions, "onMigrated">,
+): { character: Character; migratedV1: boolean } | null => {
+  const record = recordOf(value);
+  if (!record) return null;
+  const v3 = isSaveV2(record)
+    ? migrateV2ToV3(record, options.now).save
+    : record;
+  const v4 = isSaveV3(v3) ? migrateV3ToV4(v3, options.now).save : v3;
+  const v5 = isSaveV4(v4) ? migrateV4ToV5(v4, options.now).save : v4;
+  const v6 = isSaveV5(v5) ? migrateV5ToV6(v5, options.now).save : v5;
+  if (isSaveV6(v6)) {
+    return {
+      character: characterFromSave(migrateV6ToV7(v6, options.now).save),
+      migratedV1: false,
+    };
+  }
+  const v1 = parseV1Character(value);
+  if (!v1) return null;
+
+  const extra: MigrationReportItem[] = [];
+  let replacedV2: unknown;
+  const mirrorSave = recordOf(options.mirror);
+  if (
+    mirrorSave &&
+    (isSave(mirrorSave) ||
+      isSaveV6(mirrorSave) ||
+      isSaveV5(mirrorSave) ||
+      isSaveV4(mirrorSave) ||
+      isSaveV3(mirrorSave) ||
+      isSaveV2(mirrorSave))
+  ) {
+    // An older tab wrote v1 after this browser wrote v2.
+    const { migration: _old, ...replaced } = mirrorSave;
+    replacedV2 = replaced;
+    extra.push({
+      kind: "staleTabWrite",
+      id: "save",
+      oldValue: savedAtOf(options.mirror) ?? null,
+      newValue: savedAtOf(value) ?? null,
+      action: "flagged",
+    });
+  }
+  const { character } = migrateV1(
+    v1,
+    structuredClone(record),
+    options.now,
+    extra,
+    replacedV2,
+  );
+  return { character, migratedV1: true };
+};

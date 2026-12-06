@@ -1,3 +1,4 @@
+import { createDefaultLoadedCharacter } from "@/domain/save/persist";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import {
@@ -29,7 +30,6 @@ import {
   updateTrackedResource,
   updateWeapon,
 } from "./mutations";
-import { parseV1Character } from "./persistence";
 
 describe("character mutations", () => {
   it("clamps tracked resource updates", () => {
@@ -81,34 +81,33 @@ describe("character mutations", () => {
   it("does not allow lowering granted skill ranks", () => {
     const character = createDefaultCharacter();
     // An explicit custom grant (kept v1 grant) of Parada 2.
-    character.customSkillRanks = { parada: 2 };
+    character.customSkillRanks = { "skill:parada": 2 };
 
-    const next = setSkillRank(character, "parada", 0);
+    const next = setSkillRank(character, "skill:parada", 0);
 
-    expect(next.skills.parada.rank).toBe(2);
+    expect(next.skills["skill:parada"].rank).toBe(2);
   });
 
   it("does not allow raising skill ranks above the level cap", () => {
     const character = createDefaultCharacter();
     character.experience.level = 1;
 
-    const next = setSkillRank(character, "parada", 3);
+    const next = setSkillRank(character, "skill:parada", 3);
 
-    expect(next.skills.parada.rank).toBe(2);
+    expect(next.skills["skill:parada"].rank).toBe(2);
   });
 
   it("keeps zero-pu alchemy recipes always known", () => {
-    const character = parseV1Character(createDefaultCharacter());
-    expect(character).not.toBeNull();
+    const character = createDefaultLoadedCharacter();
 
     const next = setAlchemyRecipeKnown(
-      character!,
-      "recipe:0:mikstura_prawdziwego_spokoju",
+      character,
+      "recipe:mikstura_prawdziwego_spokoju",
       false,
     );
 
     expect(next.alchemy.knownRecipeIds).toContain(
-      "recipe:0:mikstura_prawdziwego_spokoju",
+      "recipe:mikstura_prawdziwego_spokoju",
     );
   });
 
@@ -212,14 +211,10 @@ describe("character mutations", () => {
     );
     const withPotion = setAlchemyBrewedPotionStock(
       withIngredient,
-      "recipe:1:mniejsza_mikstura_energii",
+      "recipe:mniejsza_mikstura_energii",
       2,
     );
-    const brewed = brewAlchemyRecipe(
-      withPotion,
-      "recipe:2:mikstura_energii",
-      1,
-    );
+    const brewed = brewAlchemyRecipe(withPotion, "recipe:mikstura_energii", 1);
 
     expect(
       withIngredient.alchemy.ingredientStockById[
@@ -228,11 +223,11 @@ describe("character mutations", () => {
     ).toBe(3);
     expect(
       withPotion.alchemy.brewedPotionStockByRecipeId[
-        "recipe:1:mniejsza_mikstura_energii"
+        "recipe:mniejsza_mikstura_energii"
       ],
     ).toBe(2);
     expect(
-      brewed.alchemy.brewedPotionStockByRecipeId["recipe:2:mikstura_energii"],
+      brewed.alchemy.brewedPotionStockByRecipeId["recipe:mikstura_energii"],
     ).toBe(1);
     expect(
       brewed.equipment.items.some((item) =>

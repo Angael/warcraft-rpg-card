@@ -1,7 +1,7 @@
 /**
  * Why: keep the zustand character store aligned with the chosen persistence backend.
  * Use in: store hydration and autosave so auth state cleanly switches between local and cloud storage.
- * Save format (#35): every write is a v2 save (domain/save/persist.ts); a v1
+ * Save format (#35): every write is a v7 save (domain/save/persist.ts); a v1
  * save found in localStorage or a cloud document is migrated on load.
  * Older open tabs: a tab opened before the v2 deploy never re-reads storage
  * and keeps writing v1 to the same key / document. This file mirrors every
@@ -50,25 +50,13 @@ export const setCloudUserId = (userId: string | null) => {
   cloudUserId = userId;
 };
 
-/**
- * Owner for the next whole-character replace (import/creation/reset). Every replace resets the owner to this
- * (normally null = own account), so opening any other character can never keep saving into another player's account.
- */
-let stagedOwner: CharacterOwner | null = null;
-
-/** Admin: the next loaded character belongs to `owner`; its autosaves go to their account. */
-export const stageCharacterOwner = (owner: CharacterOwner | null) => {
-  stagedOwner = owner;
-};
-
 const currentOwner = () => useCharacterOwnerStore.getState().owner;
 
 const shouldUseLocalStorage = (): boolean => cloudUserId === null;
 
 /**
  * A v1 cloud save migrated while its load was in flight (saves are held
- * back then): written back as v2 once the load ends, so the next open reads
- * v2 instead of migrating (and reporting) the same v1 save again.
+ * back then): written back as v7 once the load ends.
  */
 let migratedCloudWriteBack: {
   character: Character;
@@ -206,13 +194,16 @@ export const queueCharacterSync = (character: Character) => {
 
 export const syncCharacterImmediately = (
   character: Character,
-  options?: { syncCloud?: boolean; migrated?: boolean },
+  options?: {
+    syncCloud?: boolean;
+    migrated?: boolean;
+    owner?: CharacterOwner | null;
+  },
 ) => {
   setUiSaveStatus("saving");
   // A pending edit of the previous character still saves into its own account (owner captured at queue time).
   debouncedSaveToCloud.flush();
-  const owner = stagedOwner;
-  stagedOwner = null;
+  const owner = options?.owner ?? null;
   useCharacterOwnerStore.setState({ owner });
   trackActiveCloudCharacter(character, owner);
   if (options?.migrated && cloudLoadInProgress) {
@@ -231,22 +222,21 @@ type PersistedCharacterSlice = { character: Character };
 
 export const characterStorePersistStorage: PersistStorage<PersistedCharacterSlice> =
   {
-    getItem: (_name): StorageValue<PersistedCharacterSlice> => {
-      let migrated: Character | undefined;
+    getItem: () => {
       const character = shouldUseLocalStorage()
-        ? loadCharacterFromStorage(globalThis.localStorage, (result) => {
-            migrated = result;
-            trackSaveMigration(result, "local");
+        ? loadCharacterFromStorage(undefined, (result) => {
+            void trackSaveMigration(result, "local").catch(console.error);
           })
         : createDefaultLoadedCharacter();
-      // Write a migrated save back at once, so the next load reads v2 instead
-      // of migrating (and reporting) the same v1 save again.
-      if (migrated) saveToStorage(migrated);
-
-      return {
+      const wrap = (
+        character: Character,
+      ): StorageValue<PersistedCharacterSlice> => ({
         state: { character },
         version: 0,
-      };
+      });
+      return character instanceof Promise
+        ? character.then(wrap)
+        : wrap(character);
     },
     setItem: (_name, value) => {
       saveToStorage(value.state.character);

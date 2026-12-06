@@ -25,26 +25,18 @@
  *   flagged (v1 can't tell PU purchases from typed-in ranks).
  * Report rows carry named facts (`detail`: rank, levels bought, effective
  * maximum) so the notice can say what happened without an "old → new" read.
- * Use in: persistence when a v1 record is loaded or imported; deriveFromV1
- * for a character still in the v1 shape (golden and shadow tests).
+ * Use in persistence when a v1 record is loaded or imported.
  * Keep out: storage access, UI.
  */
 import { LEGACY_ABILITY_SOURCE, derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
-import {
-  type EngineInputs,
-  inputsFromV1Character,
-  v1LegacyNumericGrants,
-  v1LegacySkillRanks,
-  v1OwnedAbilityIds,
-} from "@/domain/engine/inputs";
+import type { EngineInputs } from "@/domain/engine/inputs";
 import { progressionState } from "@/domain/engine/progression";
 import { CHARACTER_SCHEMA_VERSION, type Character } from "@/types/character";
 import { CHARACTERISTICS, type ClassId } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
 import type {
   MigrationReportItem,
-  MigrationReportKind,
   SaveMigrationInfo,
 } from "@/types/saveMigration";
 import type { Ability } from "@/types/schemas";
@@ -52,20 +44,31 @@ import KNOWN_V1_ABILITY_EDITS from "./knownV1AbilityEdits.json";
 import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
+import { migrateV5ToV6 } from "./migrations/v5ToV6";
+import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV5,
+  type SaveV7,
   characterFromSave,
   toSave,
 } from "./saveV2";
+import { V1_ALCHEMY_EXPERT_QUEST_ID } from "./v1/alchemyQuestIds";
+import {
+  inputsFromV1Character,
+  v1BoughtSkillLevels,
+  v1LegacyNumericGrants,
+  v1LegacySkillRanks,
+  v1OwnedAbilityIds,
+} from "./v1/engineInputs";
 import { getV1CatalogAbility } from "./v1/frozenRules";
+import { handbookSkillIdFromV1, v1SkillKeyFromHandbook } from "./v1/skillKeys";
 import type { V1CharacterRecord } from "./v1/types";
 
 export const LEGACY_GRANT_MODIFIER_SOURCE = "v1:legacy-grant";
 
-export interface MigratedV1Inputs {
+interface MigratedV1Inputs {
   inputs: EngineInputs;
   report: MigrationReportItem[];
   /**
@@ -91,7 +94,7 @@ const legacyModifier = (
 
 // v1 "temporary" characteristic values stayed until the player cleared them
 // (Sali's hat); they become permanent equipment modifiers with the same total.
-const fromV1Modifier = (modifier: EngineModifier): EngineModifier =>
+const migrateTemporaryModifier = (modifier: EngineModifier): EngineModifier =>
   modifier.source === "temporary"
     ? {
         ...modifier,
@@ -116,10 +119,6 @@ const sum = (values: readonly number[]) =>
   values.reduce((total, value) => total + value, 0);
 
 /**
- * The engine inputs a v1 character migrates to, with the report items that
- * explain them (everything except the ability overrides, see migrateV1).
- */
-/**
  * The v1 destiny maximum is a stored total (3 + ledger grants + what the player typed), so the
  * hand edit is "stored minus ledger". A grant the ledger lacked but the handbook now gives
  * ("Szczęście Zabójcy" +1) would count twice: the hand edit shrinks by what grants give above the
@@ -137,6 +136,10 @@ const withoutDestinyGrantedNow = (
   });
 };
 
+/**
+ * The engine inputs a v1 character migrates to, with the report items that
+ * explain them (everything except the ability overrides, see migrateV1).
+ */
 export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   const { inputs, unresolved } = inputsFromV1Character(v1);
   const report: MigrationReportItem[] = [];
@@ -155,9 +158,17 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   // What the handbook grants give without any v1 extra.
   const handbook = derive({ ...inputs, modifiers: [] });
   const legacy = v1LegacyNumericGrants(v1.grantLedger);
+  // Expert's old STA grant becomes a maximum Kondycja grant. The v1 ledger
+  // still subtracts it from the stored bonus when identifying hand edits.
+  const legacyExpertBonus =
+    v1.grantLedger.statBonuses.STA?.[V1_ALCHEMY_EXPERT_QUEST_ID] ?? 0;
+  if (legacyExpertBonus) {
+    legacy.characteristics.STA =
+      (legacy.characteristics.STA ?? 0) - legacyExpertBonus;
+  }
 
   const modifiers = withoutDestinyGrantedNow(
-    inputs.modifiers.map(fromV1Modifier),
+    inputs.modifiers.map(migrateTemporaryModifier),
     handbook.resources.destinyPoints.bonus.total -
       (legacy.resourceMax.destinyPoints ?? 0),
   );
@@ -256,22 +267,24 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   for (const [skillKey, sources] of Object.entries(
     v1.grantLedger.skillChanceBonusesByKey,
   )) {
+    const id = handbookSkillIdFromV1(skillKey);
     keep(
       `chance:${skillKey}`,
-      { kind: "skill", skillKey, aspect: "chance" },
+      { kind: "skill", skillKey: id ?? skillKey, aspect: "chance" },
       sum(Object.values(sources ?? {})),
-      handbook.skills[skillKey]?.chanceBonus.total ?? 0,
+      (id && handbook.skills[id]?.chanceBonus.total) || 0,
     );
   }
 
   const customSkillRanks: Record<string, number> = {};
   for (const [key, rank] of Object.entries(v1LegacySkillRanks(v1))) {
-    const skill = handbook.skills[key];
+    const id = handbookSkillIdFromV1(key);
+    const skill = id ? handbook.skills[id] : undefined;
     const free =
       (skill?.grantedRank ?? 0) +
       sum((skill?.grantedIncreases ?? []).map((part) => part.amount));
     if (rank <= free) continue;
-    customSkillRanks[key] = rank;
+    customSkillRanks[id ?? key] = rank;
     add({
       kind: "legacyGrant",
       id: `skill:${key}`,
@@ -281,7 +294,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
     });
   }
 
-  for (const [key, levels] of Object.entries(inputs.boughtSkillLevels)) {
+  for (const [key, levels] of Object.entries(v1BoughtSkillLevels(v1))) {
     if (v1.skills[key]?.boughtLevels) continue;
     add({
       kind: "skillRanksAssumedBought",
@@ -442,14 +455,14 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV5;
+  save: SaveV7;
   character: Character;
   report: MigrationReportItem[];
 }
 
 /**
  * Migrates a v1 character (already through the v1 load path) to the latest
- * save: the v2 form first, then the v3, v4 and v5 migrations.
+ * save: the v2 form first, then the v3, v4, v5, v6 and v7 migrations.
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
@@ -483,7 +496,7 @@ export const migrateV1 = (
   report.push(...extra);
 
   const skills: Character["skills"] = {};
-  for (const [key, levels] of Object.entries(inputs.boughtSkillLevels)) {
+  for (const [key, levels] of Object.entries(v1BoughtSkillLevels(v1))) {
     skills[key] = { rank: 0, boughtLevels: [...levels] };
   }
   const migration: SaveMigrationInfo = {
@@ -499,8 +512,23 @@ export const migrateV1 = (
     schemaVersion: CHARACTER_SCHEMA_VERSION,
     skills,
     abilities: { ...v1.abilities, abilities },
-    modifiers: inputs.modifiers,
-    customSkillRanks: inputs.customSkillRanks ?? {},
+    modifiers: inputs.modifiers.map((modifier) =>
+      modifier.target.kind === "skill"
+        ? {
+            ...modifier,
+            target: {
+              ...modifier.target,
+              skillKey: v1SkillKeyFromHandbook(modifier.target.skillKey),
+            },
+          }
+        : modifier,
+    ),
+    customSkillRanks: Object.fromEntries(
+      Object.entries(inputs.customSkillRanks ?? {}).map(([id, rank]) => [
+        v1SkillKeyFromHandbook(id),
+        rank,
+      ]),
+    ),
     migration,
   };
   // The v2 form names abilities by v1 id; the v2→v3 step maps them (and
@@ -524,19 +552,15 @@ export const migrateV1 = (
   };
   const v3 = migrateV2ToV3(v2, now).save;
   const v4 = migrateV3ToV4(v3, now).save;
-  const character = characterFromSave(migrateV4ToV5(v4, now).save);
+  const v5 = migrateV4ToV5(
+    { ...v4, grantChoices: { ...v1.grantChoices, ...v4.grantChoices } },
+    now,
+  ).save;
+  const v6 = migrateV5ToV6(v5, now).save;
+  const character = characterFromSave(migrateV6ToV7(v6, now).save);
   return {
     save: toSave(character),
     character,
     report: character.migration?.report ?? report,
   };
-};
-
-/** Report item counts per kind (analytics and the notice). */
-export const countReportKinds = (
-  report: readonly MigrationReportItem[],
-): Partial<Record<MigrationReportKind, number>> => {
-  const counts: Partial<Record<MigrationReportKind, number>> = {};
-  for (const item of report) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
-  return counts;
 };

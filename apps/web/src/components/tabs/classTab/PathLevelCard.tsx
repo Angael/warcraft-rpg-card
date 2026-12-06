@@ -35,7 +35,7 @@ export function PathLevelCard({
   onClear,
 }: PathLevelCardProps) {
   return (
-    <Card padding="sm">
+    <Card padding="sm" data-testid="path-level-card">
       <Stack gap="sm">
         <Group justify="space-between" align="center">
           <Group gap={8}>

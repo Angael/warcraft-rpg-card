@@ -3,8 +3,9 @@
  * Use in: PU spending summaries and alchemy progression displays.
  * Keep out: brewing execution and UI-only formatting.
  */
-import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import type { DerivedCharacter } from "@/domain/engine/derive";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import type { Character } from "@/types/character";
 import type { UnifiedAlchemyRecipeCircle } from "@/types/grants/unified";
@@ -21,10 +22,11 @@ const EMPTY_SLOTS: FreeRecipeSlots = {
 
 export const getAlchemyFreeRecipeSlots = (
   character: Character,
+  derived: DerivedCharacter = deriveCharacter(character),
 ): FreeRecipeSlots => {
   const slots: FreeRecipeSlots = { ...EMPTY_SLOTS };
   for (const [circleKey, breakdown] of Object.entries(
-    deriveFromV1(character).alchemyFreeRecipeSlots,
+    derived.alchemyFreeRecipeSlots,
   )) {
     const circle = Number(circleKey);
     if (circle < 0 || circle > 3 || !breakdown) continue;
@@ -37,8 +39,11 @@ export const getAlchemyFreeRecipeSlots = (
   return slots;
 };
 
-export const getAppliedFreeRecipeIds = (character: Character): string[] => {
-  const freeSlotsByCircle = getAlchemyFreeRecipeSlots(character);
+export const getAppliedFreeRecipeIds = (
+  character: Character,
+  derived: DerivedCharacter = deriveCharacter(character),
+): string[] => {
+  const freeSlotsByCircle = getAlchemyFreeRecipeSlots(character, derived);
   const knownRecipes = character.alchemy.knownRecipeIds
     .map((recipeId) => ALCHEMY_RECIPES_BY_ID[recipeId])
     .filter((recipe): recipe is AlchemyRecipeDefinition => Boolean(recipe))
@@ -58,11 +63,11 @@ export const getAppliedFreeRecipeIds = (character: Character): string[] => {
   return applied;
 };
 
-export const getAlchemyRestrictedPu = (character: Character): number =>
-  Math.max(
-    0,
-    Math.floor(deriveFromV1(character).points.alchemyRecipePu?.total ?? 0),
-  );
+export const getAlchemyRestrictedPu = (
+  character: Character,
+  derived: DerivedCharacter = deriveCharacter(character),
+): number =>
+  Math.max(0, Math.floor(derived.points.alchemyRecipePu?.total ?? 0));
 
 export interface AlchemyRecipePuEntry {
   recipeId: string;
@@ -84,8 +89,9 @@ export interface AlchemyRecipePuSpending {
 
 export const calculateAlchemyRecipePuSpending = (
   character: Character,
+  derived: DerivedCharacter = deriveCharacter(character),
 ): AlchemyRecipePuSpending => {
-  const appliedFreeIds = new Set(getAppliedFreeRecipeIds(character));
+  const appliedFreeIds = new Set(getAppliedFreeRecipeIds(character, derived));
   const entries = character.alchemy.knownRecipeIds
     .map((recipeId) => {
       const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
@@ -107,7 +113,7 @@ export const calculateAlchemyRecipePuSpending = (
       return a.name.localeCompare(b.name, "pl-PL");
     });
 
-  const restrictedTotal = getAlchemyRestrictedPu(character);
+  const restrictedTotal = getAlchemyRestrictedPu(character, derived);
   let available = restrictedTotal;
   for (const entry of entries) {
     entry.restrictedCost = Math.min(entry.paidCost, available);

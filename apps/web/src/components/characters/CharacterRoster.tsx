@@ -120,7 +120,7 @@ export function CharacterRoster() {
         setError("Nie znaleziono postaci w chmurze.");
         return;
       }
-      const result = importJSON(JSON.stringify(raw), {
+      const result = await importJSON(JSON.stringify(raw), {
         source: "cloud",
         mirror: cloudMirrorFor(user.id, meta.slug),
       });
@@ -139,8 +139,8 @@ export function CharacterRoster() {
     }
   };
 
-  const applyImport = (json: string) => {
-    const result = importJSON(json);
+  const applyImport = async (json: string) => {
+    const result = await importJSON(json);
     if (!result.success) {
       setError(result.error || "Nieprawidłowy plik postaci");
       return;
@@ -166,7 +166,7 @@ export function CharacterRoster() {
       setPendingImport({ json, name });
       return;
     }
-    applyImport(json);
+    await applyImport(json);
   };
 
   const handleNew = () => {
@@ -329,7 +329,7 @@ export function CharacterRoster() {
               onClick={() => {
                 const json = pendingImport?.json;
                 setPendingImport(null);
-                if (json) applyImport(json);
+                if (json) void applyImport(json);
               }}
             >
               Importuj mimo to

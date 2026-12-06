@@ -86,10 +86,12 @@ function useCharacterMenu(onNavigate?: () => void) {
       const raw = await loadCharacter(meta.slug);
       if (
         !raw ||
-        !importJSON(JSON.stringify(raw), {
-          source: "cloud",
-          mirror: cloudMirrorFor(user.id, meta.slug),
-        }).success
+        !(
+          await importJSON(JSON.stringify(raw), {
+            source: "cloud",
+            mirror: cloudMirrorFor(user.id, meta.slug),
+          })
+        ).success
       )
         return;
       analytics.track("character_loaded", { source: "cloud" });

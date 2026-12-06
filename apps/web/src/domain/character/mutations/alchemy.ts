@@ -2,9 +2,9 @@
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
-} from "@/data/alchemy";
+} from "@/domain/alchemy/handbookAlchemy";
 import { withAlwaysKnownAlchemyRecipeIds } from "@/domain/character/alchemyRecipes";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { canLearnAlchemyRecipe } from "@/lib/alchemy/access";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
@@ -31,7 +31,9 @@ const syncInventoryQuantityForAlchemyItem = (
   const targetName = buildAlchemyInventoryItemName(kind, label);
   const normalizedQuantity = Math.max(0, Math.floor(quantity));
   const description = `Auto-sync alchemii (${itemId})`;
-  const existingIndex = items.findIndex((entry) => entry.name === targetName);
+  const existingIndex = items.findIndex(
+    (entry) => entry.description === description,
+  );
 
   return produce(items, (draft) => {
     if (normalizedQuantity <= 0) {
@@ -132,7 +134,7 @@ export const setAlchemyBrewedPotionStock = (
       recipe.id,
       recipe.name,
       normalizedQuantity,
-      recipe.weight ?? 0.25,
+      recipe.weight,
     );
   });
 };
@@ -169,7 +171,7 @@ export const brewAlchemyRecipe = (
           sourceRecipe.id,
           sourceRecipe.name,
           nextPotion,
-          sourceRecipe.weight ?? 0.25,
+          sourceRecipe.weight,
         );
         continue;
       }
@@ -207,7 +209,7 @@ export const brewAlchemyRecipe = (
       recipe.id,
       recipe.name,
       draft.alchemy.brewedPotionStockByRecipeId[recipe.id],
-      recipe.weight ?? 0.25,
+      recipe.weight,
     );
   });
 };
@@ -233,7 +235,7 @@ export const updateAlchemyPreparationPoints = (
   points: number,
 ): Character => {
   const max = calculateAlchemyPreparationPoints(
-    deriveFromV1(character).characteristics.INT.total,
+    deriveCharacter(character).characteristics.INT.total,
     grantedPathOptionIds(character),
   );
   return produce(character, (draft) => {

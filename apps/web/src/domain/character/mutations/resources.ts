@@ -10,7 +10,7 @@ import {
   normalizeNonNegativeValue,
   normalizeResourceValue,
 } from "@/domain/character/characterValues";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { levelsForRank, maxRank } from "@/domain/engine/skills";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
@@ -28,7 +28,7 @@ export const updateTrackedResource = (
   const currentMax =
     updates.max !== undefined
       ? normalizeResourceValue(updates.max)
-      : deriveFromV1(character).resources[resource].max;
+      : deriveCharacter(character).resources[resource].max;
 
   if (updates.current !== undefined) {
     normalizedUpdates.current =
@@ -52,7 +52,7 @@ export const updatePreparationPoints = (
 ): Character => {
   const normalizedPoints = normalizeResourceValue(points);
   const maxPoints = normalizeNonNegativeValue(
-    deriveFromV1(character).resources.preparationPoints.max,
+    deriveCharacter(character).resources.preparationPoints.max,
   );
 
   return produce(character, (draft) => {
@@ -66,7 +66,7 @@ export const updateDestinyPoints = (
 ): Character => {
   const normalizedPoints = normalizeResourceValue(points);
   const maxPoints = normalizeNonNegativeValue(
-    deriveFromV1(character).resources.destinyPoints.max,
+    deriveCharacter(character).resources.destinyPoints.max,
   );
 
   return produce(character, (draft) => {
@@ -111,8 +111,9 @@ export const setSkillRank = (
   rank: number,
 ): Character => {
   const reference = getSkillReferenceByKey(key);
-  const skill = deriveFromV1(character).skills[key];
-  if (!reference || !skill) return character;
+  if (!reference) return character;
+  const skill = deriveCharacter(character).skills[reference.id];
+  if (!skill) return character;
   const next = levelsForRank(skill, maxRank(reference), rank);
   return produce(character, (draft) => {
     draft.skills[key] = {

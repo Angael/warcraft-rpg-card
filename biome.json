@@ -3,6 +3,8 @@
   "files": {
     "ignore": [
       "**/dist",
+      "apps/web/playwright-report",
+      "apps/web/test-results",
       "**/node_modules",
       "pnpm-lock.yaml",
       "**/tsconfig*.json",

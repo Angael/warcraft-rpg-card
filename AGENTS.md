@@ -34,7 +34,7 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - Ability text/price/requirements: `src/domain/abilities/handbookAbilities.ts`; buy book access: `src/domain/abilities/abilityBook.ts`.
 - Creation options (races/origins/classes/paths): `src/domain/character/creationOptions.ts`; starter kits (app data, the handbook only has prose): `src/data/starterKits.ts`.
 - Save versions and pure migration steps: `src/domain/save/saveV2.ts`, `src/domain/save/migrations/*`.
-- v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/` and the frozen `src/domain/engine/idMap/idMap.generated.json`. Migrator-only; never import them from sheet code, never regenerate them.
+- v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/`. Migrator-only; never import them from sheet code, never regenerate them.
 
 ## ID-first rules (strict)
 - Use ID types from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`, `AbilitySchoolId`); they are handbook entry ids (`race:…`, `class:…`, `abilitySchool:…`).
@@ -53,6 +53,8 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`.
 - If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
+- Flows (saves, creation, level-up, buy book, alchemy): `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`).
+- Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
 
 ## Logic file headers
 - Add a short header comment at the top of every new or significantly edited logic file.

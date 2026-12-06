@@ -1,8 +1,8 @@
 /**
  * Regression tests for cloud autosave through the character store.
- * A v1 cloud save migrated on open is written back as v2 once the load ends
- * (#35), so the next open reads v2 instead of migrating, reporting and
- * tracking the same save again. A v2 save opened from the cloud is not
+ * A v1 cloud save migrated on open is written back in the current format once the load ends
+ * (#35), so the next open loads it directly instead of migrating, reporting and
+ * tracking the same save again. A current save opened from the cloud is not
  * rewritten.
  */
 import dalinar from "@/domain/save/__fixtures__/v1-exports/dalinar.json";
@@ -11,6 +11,7 @@ import {
   parseStoredCharacter,
   toPersistedCharacter,
 } from "@/domain/save/persist";
+import { SAVE_VERSION } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import { saveCharacter } from "@/store/cloudCharacterRepository";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -21,16 +22,16 @@ vi.mock("@/store/cloudCharacterRepository", async (importOriginal) => ({
   saveCharacter: vi.fn(async () => true),
 }));
 vi.mock("@/domain/save/migrationAnalytics", () => ({
-  trackSaveMigration: vi.fn(),
+  trackSaveMigration: vi.fn(async () => {}),
 }));
 
 const saveMock = vi.mocked(saveCharacter);
 
 /** What CharacterRoster / CharacterChip / useAuthStore do on a cloud open. */
-const openFromCloud = (raw: unknown) => {
+const openFromCloud = async (raw: unknown) => {
   setCloudLoadInProgress(true);
   try {
-    return useCharacterStore
+    return await useCharacterStore
       .getState()
       .importJSON(JSON.stringify(raw), { source: "cloud" });
   } finally {
@@ -44,9 +45,9 @@ describe("cloud load write-back (#35)", () => {
     setCloudUserId("user-1");
   });
 
-  it("writes a migrated v1 cloud save back as v2 once the load ends", () => {
+  it("writes a migrated v1 cloud save back in the current format once the load ends", async () => {
     setCloudLoadInProgress(true);
-    const result = useCharacterStore
+    const result = await useCharacterStore
       .getState()
       .importJSON(JSON.stringify(dalinar), { source: "cloud" });
     expect(result.success).toBe(true);
@@ -57,19 +58,19 @@ describe("cloud load write-back (#35)", () => {
     expect(saveMock).toHaveBeenCalledTimes(1);
     const [slug, envelope] = saveMock.mock.calls[0] ?? [];
     expect(slug).toBe("dalinar_kholin");
-    expect(envelope).toMatchObject({ meta: { schemaVersion: 5 } });
+    expect(envelope).toMatchObject({ meta: { schemaVersion: SAVE_VERSION } });
   });
 
-  it("does not rewrite a v2 save opened from the cloud", () => {
-    const v2 = toPersistedCharacter(useCharacterStore.getState().character);
+  it("does not rewrite a current save opened from the cloud", async () => {
+    const save = toPersistedCharacter(useCharacterStore.getState().character);
     saveMock.mockClear();
-    expect(openFromCloud(v2).success).toBe(true);
+    expect((await openFromCloud(save)).success).toBe(true);
     expect(saveMock).not.toHaveBeenCalled();
   });
 
-  it("a load that starts again drops the pending write-back", () => {
+  it("a load that starts again drops the pending write-back", async () => {
     setCloudLoadInProgress(true);
-    useCharacterStore
+    await useCharacterStore
       .getState()
       .importJSON(JSON.stringify(dalinar), { source: "cloud" });
     setCloudLoadInProgress(true); // another character opened before the first ended
@@ -83,7 +84,7 @@ it("autosaves a note on a path-modified ability through the character store", as
   setCloudUserId("user-1");
   saveMock.mockClear();
   try {
-    expect(openFromCloud(sali).success).toBe(true);
+    expect((await openFromCloud(sali)).success).toBe(true);
     const abilityId = "ability:dzikosc:forma_kota";
     const note = "Dostaje też odporność na poison";
     const { character, setAbilityNote } = useCharacterStore.getState();

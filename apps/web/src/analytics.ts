@@ -1,6 +1,6 @@
 // Cookieless analytics (pulse.widacki.me). Import `analytics` and call `track` for meaningful user actions only.
 // Pageviews/SPA navigations are automatic. Never send PII or free-text (names, note contents).
-// Values read from a save go through an allowlist first (domain/engine/analyticsSafe.ts).
+// Values read from a save go through an allowlist first (domain/save/analyticsSafe.ts).
 // minalytics adds click breadcrumbs (button text, max 30 chars) to error reports; it has no option to turn that off.
 
 import { scrubErrorInfo } from "@/lib/analyticsScrub";

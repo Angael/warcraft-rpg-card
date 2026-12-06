@@ -1,3 +1,13 @@
+import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import {
+  calculateCharge,
+  calculateMaxEnergy,
+  calculateMaxHealth,
+  calculateMaxStamina,
+  calculateMovement,
+  calculatePreparationPoints,
+  calculateRun,
+} from "@/lib/calculations";
 /**
  * Why: pure derive(inputs) for #35. Rebuilds every grant from the player's
  * choices (race, origin, class creation picks, path and talent decisions,
@@ -12,7 +22,7 @@
  * ability modifications (./handbookUnlocks.ts). Class resource maxima with a
  * handbook formula ("Triumf") come from ./classResources.ts. Path options and talents come from
  * the picks and the level (./progression.ts); "the ability, or PU if owned" is a handbook grant
- * (`abilityOrPoints`). v1 rule data still gives quest rewards (until PR C).
+ * (`abilityOrPoints`). Completed alchemy quests contribute their own handbook grants.
  * Old saves: the v1 migrator (domain/save) keeps what the v1 ledger granted
  * above the handbook as explicit save data: custom skill grants
  * (`customSkillRanks`, source LEGACY_GRANT_SOURCE), `v1:legacy-grant`
@@ -32,20 +42,10 @@
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
-import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
-import {
-  calculateCharge,
-  calculateMaxEnergy,
-  calculateMaxHealth,
-  calculateMaxStamina,
-  calculateMovement,
-  calculatePreparationPoints,
-  calculateRun,
-} from "@/lib/calculations";
+import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
   SkillKey,
-  UnifiedGrantEffects,
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
 import type { AbilityMechanics, GrantPointPool } from "@wrpg/handbook";
@@ -67,6 +67,7 @@ import {
   BASE_DESTINY_POINTS,
   type EngineInputs,
   type EngineModifier,
+  LEGACY_ABILITY_SOURCE,
 } from "./inputs";
 import { listsAsAbility, progressionState } from "./progression";
 import {
@@ -209,29 +210,6 @@ export interface DerivedCharacter {
 
 const CREATION_ORDER = 0;
 
-// Alchemy quest rewards still come from v1 quest data (until PR C).
-const questSources = (
-  inputs: EngineInputs,
-  unresolved: string[],
-): { sourceId: string; effects: UnifiedGrantEffects }[] => {
-  const sources: { sourceId: string; effects: UnifiedGrantEffects }[] = [];
-  for (const questId of inputs.completedAlchemyQuestIds) {
-    const quest = ALCHEMY_QUESTS_BY_ID[questId];
-    if (!quest) {
-      unresolved.push(`alchemyQuest:${questId}`);
-      continue;
-    }
-    const effects = quest.reward?.grantEffects;
-    if (effects) {
-      sources.push({
-        sourceId: questId,
-        effects,
-      });
-    }
-  }
-  return sources;
-};
-
 // The handbook entries the choices point at. Race and origin abilities come
 // through their race or origin (walkGrants follows the handbook parentage and
 // ignores them as owned abilities). Path options and talents come from the
@@ -263,6 +241,13 @@ const grantedHandbookEntries = (
     order: pick.order,
   }));
   entries.push(...picked);
+  for (const id of inputs.completedAlchemyQuestIds) {
+    if (ALCHEMY_QUESTS_BY_ID[id]) {
+      entries.push({ sourceId: id, entryId: id, order: OWNED_ORDER });
+    } else {
+      unresolved.push(`alchemyQuest:${id}`);
+    }
+  }
   for (const handbookId of ownedHandbookIds) {
     entries.push({
       sourceId: handbookId,
@@ -276,7 +261,7 @@ const grantedHandbookEntries = (
 /** Source of a v1-owned ability no handbook grant gives and nobody bought. */
 const PICKED_ENTRY = /^(pathOption|talent):/;
 
-export const LEGACY_ABILITY_SOURCE = "v1:legacy-ability";
+export { LEGACY_ABILITY_SOURCE } from "./inputs";
 
 // Unlock grants name books by their handbook id.
 const schoolEntries = <T>(record: Record<string, T>) =>
@@ -314,13 +299,14 @@ export const LEGACY_SKILL_GRANT_SOURCE = LEGACY_GRANT_SOURCE;
 /** Adds the explicit custom skill grants (kept v1 grants) as grants from LEGACY_GRANT_SOURCE. */
 const withCustomSkillRanks = (
   ranks: Record<SkillKey, SkillContribution[]>,
-  custom: Record<SkillKey, number>,
+  custom: Record<string, number>,
 ): Record<SkillKey, SkillContribution[]> => {
   const result = { ...ranks };
   for (const [key, rank] of Object.entries(custom)) {
-    if (Math.floor(rank) <= 0) continue;
-    result[key] = [
-      ...(ranks[key] ?? []),
+    const id = getSkillReferenceByKey(key)?.id;
+    if (!id || Math.floor(rank) <= 0) continue;
+    result[id] = [
+      ...(ranks[id] ?? []),
       { sourceId: LEGACY_GRANT_SOURCE, amount: Math.floor(rank) },
     ];
   }
@@ -329,7 +315,6 @@ const withCustomSkillRanks = (
 
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const unresolvedChoices: string[] = [];
-  const sources = questSources(inputs, unresolvedChoices);
   const bought = new Set(inputs.boughtAbilityIds);
 
   const statGrants = Object.fromEntries(
@@ -338,27 +323,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
-
-  for (const { sourceId, effects } of sources) {
-    for (const [stat, amount] of Object.entries(effects.statBonuses ?? {})) {
-      if (stat in statGrants) {
-        addPart(statGrants[stat as Characteristic], sourceId, amount);
-      }
-    }
-    for (const [key, amount] of Object.entries(
-      effects.resourceMaxBonuses ?? {},
-    )) {
-      addPart(
-        breakdownMap(resourceBonus, key as ResourceBonusKey),
-        sourceId,
-        amount,
-      );
-    }
-    for (const [key, amount] of Object.entries(effects.pointsBonuses ?? {})) {
-      addPart(breakdownMap(points, key as PointsBonusKey), sourceId, amount);
-    }
-    addPart(armorBonus, sourceId, effects.armorBonus);
-  }
 
   const modifierPart = (modifier: EngineModifier) => ({
     sourceId: `modifier:${modifier.id}`,
@@ -576,12 +540,13 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
-  const skillChance: Record<SkillKey, Breakdown> = {};
-  for (const [key, parts] of Object.entries(handbookSkills.chances)) {
-    skillChance[key] = emptyBreakdown();
-    for (const part of parts)
-      addPart(skillChance[key], part.sourceId, part.amount);
-  }
+  const skillChance = Object.fromEntries(
+    Object.entries(handbookSkills.chances).map(([id, parts]) => {
+      const breakdown = emptyBreakdown();
+      for (const part of parts) addPart(breakdown, part.sourceId, part.amount);
+      return [id, breakdown];
+    }),
+  );
   const skills: Record<SkillKey, DerivedSkill> = deriveSkills({
     grants: withCustomSkillRanks(
       handbookSkills.ranks,
@@ -628,8 +593,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       },
       stamina: {
         max: floorNonNegative(
-          calculateMaxStamina(total("STA"), skills.atletyka?.rank ?? 0) +
-            staminaBonus.total,
+          calculateMaxStamina(
+            total("STA"),
+            skills["skill:atletyka"]?.rank ?? 0,
+          ) + staminaBonus.total,
         ),
         bonus: staminaBonus,
       },

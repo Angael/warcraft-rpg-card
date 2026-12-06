@@ -90,6 +90,27 @@
         "amount": 2
       }
     ],
+    "ability:ksiega_tajemnic_alchemicznych:zielarz_adept": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      }
+    ],
+    "ability:ksiega_tajemnic_alchemicznych:zielarz_ekspert": [
+      {
+        "kind": "resourceMax",
+        "resource": "stamina",
+        "amount": 1
+      }
+    ],
+    "ability:ksiega_tajemnic_alchemicznych:zielarz_legenda": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      }
+    ],
     "ability:murloki:jak_ryba_w_wodzie": [
       {
         "kind": "skillRank",

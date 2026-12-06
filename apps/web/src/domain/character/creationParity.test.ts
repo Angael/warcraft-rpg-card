@@ -1,5 +1,5 @@
 /** Records the derived creation sheet and starting PU across the v1 runtime removal. */
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
@@ -56,7 +56,7 @@ const create = (pick: CreationPick) =>
   });
 
 const sheet = (character: Character) => {
-  const { characteristics, skills, abilities } = deriveFromV1(character);
+  const { characteristics, skills, abilities } = deriveCharacter(character);
   return {
     characteristics: Object.fromEntries(
       Object.entries(characteristics).map(([id, stat]) => [id, stat.total]),
@@ -93,13 +93,13 @@ it("keeps the derived Human Gladiator creation sheet", () => {
         "WS": 16,
       },
       "skills": {
-        "atletyka": 2,
-        "mbb": 2,
-        "parada": 1,
-        "sztuki-walki": 1,
-        "wytrzymalosc": 1,
-        "zastraszanie": 1,
-        "zbieranie-informacji": 1,
+        "skill:atletyka": 2,
+        "skill:mistrzostwo_broni_bialej": 2,
+        "skill:parada": 1,
+        "skill:sztuki_walki": 1,
+        "skill:wytrzymalosc": 1,
+        "skill:zastraszanie_przesluchiwanie": 1,
+        "skill:zbieranie_informacji": 1,
       },
     }
   `);
@@ -127,29 +127,29 @@ it("keeps the derived Zandalari creation sheet with Gonk", () => {
         "WS": 16,
       },
       "skills": {
-        "atletyka": 2,
-        "mbb": 2,
-        "mistycyzm": 1,
-        "parada": 1,
-        "sztuka-przetrwania": 1,
-        "sztuki-walki": 1,
-        "wytrzymalosc": 1,
-        "zastraszanie": 1,
+        "skill:atletyka": 2,
+        "skill:mistrzostwo_broni_bialej": 2,
+        "skill:mistycyzm": 1,
+        "skill:parada": 1,
+        "skill:sztuka_przetrwania": 1,
+        "skill:sztuki_walki": 1,
+        "skill:wytrzymalosc": 1,
+        "skill:zastraszanie_przesluchiwanie": 1,
       },
     }
   `);
 });
 
-it("preserves starting duplicate refunds for real v1 saves and new creations", () => {
+it("preserves starting duplicate refunds for real v1 saves and new creations", async () => {
   const load = (fixture: unknown) =>
     loadCharacterFromStorage({
       getItem: (key) =>
         key === CHARACTER_STORAGE_KEY ? JSON.stringify(fixture) : null,
     });
   const characters = {
-    dalinar: load(dalinar),
-    sali: load(sali),
-    zhaara: load(zhaara),
+    dalinar: await load(dalinar),
+    sali: await load(sali),
+    zhaara: await load(zhaara),
     humanGladiator: create(humanGladiator),
     zandalariGladiator: create(zandalariGladiator),
     sethrakRogue: create(sethrakRogue),
@@ -158,7 +158,7 @@ it("preserves starting duplicate refunds for real v1 saves and new creations", (
     Object.fromEntries(
       Object.entries(characters).map(([id, character]) => [
         id,
-        deriveFromV1(character).startingDuplicateRefunds,
+        deriveCharacter(character).startingDuplicateRefunds,
       ]),
     ),
   ).toMatchInlineSnapshot(`

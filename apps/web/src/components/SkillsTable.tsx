@@ -121,7 +121,7 @@ const renderEffectPreview = (
       {levels.map(({ level, levelBonus, levelEffect, unlocked }) => {
         return (
           <Text
-            key={`${reference.key}-preview-${level}`}
+            key={`${reference.id}-preview-${level}`}
             size="xs"
             style={{ lineHeight: 1.2 }}
           >
@@ -227,7 +227,7 @@ export const SkillsTable = memo(function SkillsTable({
     rank: number,
   ) => {
     // The engine clamps to what grants, free levels and the cap allow.
-    setSkillRank(reference.key, clampSkillRank(reference, rank));
+    setSkillRank(reference.id, clampSkillRank(reference, rank));
   };
 
   const rankCell = (
@@ -260,10 +260,10 @@ export const SkillsTable = memo(function SkillsTable({
 
   const toRows = (references: typeof SKILL_REFERENCES): LegendGridRow[] =>
     references.map((reference) => {
-      const skill = derived.skills[reference.key] as DerivedSkill;
+      const skill = derived.skills[reference.id] as DerivedSkill;
       const hasChanceBonus = skill.chanceBonus.total !== 0;
       return {
-        key: reference.key,
+        key: reference.id,
         legendCode: reference.name,
         legendTooltip: reference.description,
         cells: {
@@ -324,9 +324,9 @@ export const SkillsTable = memo(function SkillsTable({
     references: typeof SKILL_REFERENCES,
   ): LegendGridRow[] =>
     references.map((reference) => {
-      const skill = derived.skills[reference.key] as DerivedSkill;
+      const skill = derived.skills[reference.id] as DerivedSkill;
       return {
-        key: reference.key,
+        key: reference.id,
         legendCode: reference.name,
         legendTooltip: reference.description,
         cells: {
@@ -350,7 +350,7 @@ export const SkillsTable = memo(function SkillsTable({
   const showAdvanced = selectedCategories.has("advanced");
 
   const refunds = SKILL_REFERENCES.flatMap((reference) =>
-    (derived.skills[reference.key]?.refunds ?? []).map((refund) => ({
+    (derived.skills[reference.id]?.refunds ?? []).map((refund) => ({
       name: reference.name,
       ...refund,
     })),

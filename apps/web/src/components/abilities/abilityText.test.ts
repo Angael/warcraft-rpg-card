@@ -4,19 +4,19 @@
  * the prose), and every stat shows once.
  */
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import sali from "@/domain/save/__fixtures__/v1-exports/sali.json";
-import { parseStoredCharacter } from "@/domain/save/persist";
+import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import { describe, expect, it } from "vitest";
 import { abilityTextView, splitAbilityText } from "./abilityText";
 import { splitDamageTags } from "./damageTags";
 
-const saliCard = (abilityId: string) => {
-  const character = parseStoredCharacter(structuredClone(sali));
+const saliCard = async (abilityId: string) => {
+  const character = await parseStoredCharacterAsync(structuredClone(sali));
   if (!character) throw new Error("Sali did not load");
   const item = buildAbilityItems(
     character.abilities.abilities,
-    deriveFromV1(character),
+    deriveCharacter(character),
   ).find((entry) => entry.ability.abilityId === abilityId);
   if (!item) throw new Error(`${abilityId} not on the sheet`);
   return {
@@ -29,8 +29,8 @@ const stat = (text: ReturnType<typeof abilityTextView>, label: string) =>
   text.stats.find((row) => row.label === label);
 
 describe("ability card text", () => {
-  it("shows Forma Kobry's own text, not Forma Kota's, with the base stats", () => {
-    const { item, text } = saliCard("ability:dzikosc:forma_kota");
+  it("shows Forma Kobry's own text, not Forma Kota's, with the base stats", async () => {
+    const { item, text } = await saliCard("ability:dzikosc:forma_kota");
     expect(item.ability.name).toBe("Forma Kobry");
     expect(text.prose).toContain("Przemienia Druida w Formę Kobry");
     expect(text.prose).toContain("Strzał Kobry");
@@ -43,8 +43,8 @@ describe("ability card text", () => {
     });
   });
 
-  it("puts Symbioza's cost and cooldown in the stats, once", () => {
-    const { text } = saliCard("ability:odnowienie:orzezwienie");
+  it("puts Symbioza's cost and cooldown in the stats, once", async () => {
+    const { text } = await saliCard("ability:odnowienie:orzezwienie");
     expect(stat(text, "Koszt")).toMatchObject({
       value: "brak",
       changed: { was: "1 Energii" },

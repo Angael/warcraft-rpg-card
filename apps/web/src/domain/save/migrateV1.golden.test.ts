@@ -17,11 +17,13 @@ import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
 import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
-import { parseV1Character } from "@/domain/character/persistence";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { type DerivedCharacter, derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { getV1CatalogAbility } from "@/domain/save/v1/frozenRules";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import { parseV1Character } from "@/domain/save/v1/persistence";
+import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
   calculateSkillChance,
@@ -45,8 +47,21 @@ import exportSali from "./__fixtures__/v1-exports/sali.json";
 import exportZhaaraCopy from "./__fixtures__/v1-exports/zhaara-copy.json";
 import exportZhaara from "./__fixtures__/v1-exports/zhaara.json";
 import V1_CLASS_SCHOOLS from "./__fixtures__/v1ClassSchools.json";
-import { parseStoredCharacter, toPersistedCharacter } from "./persist";
-import { SAVE_VERSION, type SaveV4, characterFromSave, toSave } from "./saveV2";
+import { migratedV1Inputs } from "./migrateV1";
+import { migrateV5ToV6 } from "./migrations/v5ToV6";
+import { migrateV6ToV7 } from "./migrations/v6ToV7";
+import {
+  parseStoredCharacter,
+  parseStoredCharacterAsync,
+  toPersistedCharacter,
+} from "./persist";
+import {
+  SAVE_V5_VERSION,
+  SAVE_V6_VERSION,
+  type SaveV4,
+  characterFromSave,
+  toSave,
+} from "./saveV2";
 
 // `*-copy`: the same character saved again under a second account.
 const SAVES = {
@@ -106,7 +121,7 @@ const flatten = (value: unknown, prefix: string, out: View) => {
   }
 };
 
-const common = (character: Character) => ({
+const common = (character: Character, derived?: DerivedCharacter) => ({
   characteristics: Object.fromEntries(
     CHARACTERISTICS.map((stat) => [
       stat,
@@ -120,8 +135,8 @@ const common = (character: Character) => ({
     preparationPoints: character.resources.preparationPoints,
     destinyPoints: character.resources.destinyPoints,
   },
-  puPools: calculatePuPools(character),
-  puSpending: calculateComputedPUSpending(character).breakdown,
+  puPools: calculatePuPools(character, derived),
+  puSpending: calculateComputedPUSpending(character, derived).breakdown,
   abilities: Object.fromEntries(
     character.abilities.abilities
       .filter((ability) => ability.abilityId)
@@ -136,8 +151,7 @@ const common = (character: Character) => ({
 });
 
 /**
- * The v1 character with its ability ids switched to handbook ids (save v3),
- * nothing else changed: so both views read the same catalog.
+ * Translate catalog references so the v1 and hydrated views use the same PU rules.
  */
 const withHandbookAbilityIds = (
   character: V1CharacterRecord,
@@ -159,11 +173,15 @@ const withHandbookAbilityIds = (
 
 /** The v1 reference: stored values, as the PR1 golden reads them. */
 const v1View = (v1: V1CharacterRecord): View => {
-  const character = withHandbookAbilityIds(v1);
+  const { alchemy } = migrateV6ToV7({
+    ...toSave(v1),
+    schemaVersion: SAVE_V6_VERSION,
+  }).save;
+  const character = { ...withHandbookAbilityIds(v1), alchemy };
   const view: View = {};
   flatten(
     {
-      ...common(character),
+      ...common(character, derive(migratedV1Inputs(character).inputs)),
       maxima: {
         health: character.resources.health.max,
         energy: character.resources.energy.max,
@@ -173,13 +191,14 @@ const v1View = (v1: V1CharacterRecord): View => {
       },
       skills: Object.fromEntries(
         SKILL_REFERENCES.map((reference) => {
+          const v1Key = v1SkillKeyFromHandbook(reference.id);
           const rank = Math.max(
-            getSkillRankByKey(character.skills, reference.key),
-            getMinGrantedSkillRank(character.grantLedger, reference.key),
+            getSkillRankByKey(character.skills, v1Key),
+            getMinGrantedSkillRank(character.grantLedger, v1Key),
           );
           const bonus =
             getSkillBonusForRank(reference, rank) +
-            (character.skillChanceBonusesByKey[reference.key] ?? 0);
+            (character.skillChanceBonusesByKey[v1Key] ?? 0);
           const chances = reference.characteristics.map((stat) =>
             calculateSkillChance(
               getCharacteristicTotal(character.characteristics, stat),
@@ -187,7 +206,7 @@ const v1View = (v1: V1CharacterRecord): View => {
               bonus,
             ),
           );
-          return [reference.key, { rank, bonus, chances }];
+          return [reference.id, { rank, bonus, chances }];
         }),
       ),
     },
@@ -199,7 +218,7 @@ const v1View = (v1: V1CharacterRecord): View => {
 
 /** The migrated character: everything read from the engine. */
 const v2View = (character: Character): View => {
-  const derived = deriveFromV1(character);
+  const derived = deriveCharacter(character);
   const view: View = {};
   flatten(
     {
@@ -213,9 +232,9 @@ const v2View = (character: Character): View => {
       },
       skills: Object.fromEntries(
         SKILL_REFERENCES.map((reference) => {
-          const skill = derived.skills[reference.key];
+          const skill = derived.skills[reference.id];
           return [
-            reference.key,
+            reference.id,
             {
               rank: skill?.rank ?? 0,
               bonus: skill?.bonus ?? 0,
@@ -231,8 +250,8 @@ const v2View = (character: Character): View => {
   return view;
 };
 
-const migrate = (save: unknown) => {
-  const character = parseStoredCharacter(structuredClone(save), {
+const migrate = async (save: unknown) => {
+  const character = await parseStoredCharacterAsync(structuredClone(save), {
     now: MIGRATED_AT,
   });
   if (!character) throw new Error("save did not migrate");
@@ -254,16 +273,35 @@ const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
   },
 };
 
-describe("v1 → v2 migration of the real saves (#35)", () => {
+describe("v1 migration of the real saves (#35)", () => {
+  it("replaces Expert's v1 ledger STA bonus with maximum Kondycja", async () => {
+    const baseline = await migrate(zhaara);
+    const original = parseV1Character(structuredClone(zhaara));
+    if (!original) throw new Error("v1 save did not load");
+    const expert = "alchemy:quest:zielarz_ekspert";
+    original.alchemy.completedQuestIds.push(expert);
+    original.characteristics.STA.bonus += 1;
+    original.grantLedger.statBonuses.STA = {
+      ...original.grantLedger.statBonuses.STA,
+      [expert]: 1,
+    };
+
+    const character = await migrate(original);
+    expect(character.characteristics.STA).toEqual(baseline.characteristics.STA);
+    expect(character.resources.stamina.max).toBe(
+      baseline.resources.stamina.max + 1,
+    );
+  });
+
   for (const [name, save] of Object.entries(SAVES) as [
     keyof typeof SAVES,
     unknown,
   ][]) {
-    it(`migrates ${name} with only allowlisted differences`, () => {
+    it(`migrates ${name} with only allowlisted differences`, async () => {
       const v1 = parseV1Character(structuredClone(save));
       if (!v1) throw new Error("v1 save did not load");
       const before = v1View(v1);
-      const after = v2View(migrate(save));
+      const after = v2View(await migrate(save));
       const differences = [
         ...new Set([...Object.keys(before), ...Object.keys(after)]),
       ]
@@ -286,7 +324,7 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
     });
 
     it(`writes ${name}'s migrated save and report (committed snapshot)`, async () => {
-      const character = migrate(save);
+      const character = await migrate(save);
       const latest = toSave(character);
       const { v1Backup, ...migration } = latest.migration ?? {};
       expect(v1Backup).toEqual(
@@ -298,24 +336,31 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
           "utf8",
         ),
       );
-      expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual({
-        ...v4,
-        schemaVersion: SAVE_VERSION,
-        raceId: mapV1Id("races", v4.raceId) ?? v4.raceId,
-        originId: mapV1Id("origins", v4.originId) ?? v4.originId,
-        classId: mapV1Id("classes", v4.classId) ?? v4.classId,
-        pathId: mapV1Id("classPaths", v4.pathId) ?? v4.pathId,
-        grantChoices: { ...v4.grantChoices, ...V5_LABEL_CHOICES[name] },
-      });
+      const v6 = migrateV5ToV6(
+        {
+          ...v4,
+          schemaVersion: SAVE_V5_VERSION,
+          raceId: mapV1Id("races", v4.raceId) ?? v4.raceId,
+          originId: mapV1Id("origins", v4.originId) ?? v4.originId,
+          classId: mapV1Id("classes", v4.classId) ?? v4.classId,
+          pathId: mapV1Id("classPaths", v4.pathId) ?? v4.pathId,
+          grantChoices: { ...v4.grantChoices, ...V5_LABEL_CHOICES[name] },
+        },
+        MIGRATED_AT,
+      ).save;
+      const expected = migrateV6ToV7(v6, MIGRATED_AT).save;
+      expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual(
+        expected,
+      );
       await expect(
         `${JSON.stringify(latest.migration?.report, null, 2)}\n`,
       ).toMatchFileSnapshot(`./__fixtures__/v4-saves/${name}.report.json`);
     });
 
-    it(`moves ${name}'s hand-edited ability texts into their notes verbatim, unless the rules show them`, () => {
+    it(`moves ${name}'s hand-edited ability texts into their notes verbatim, unless the rules show them`, async () => {
       const v1 = parseV1Character(structuredClone(save));
       if (!v1) throw new Error("save did not parse");
-      const character = migrate(save);
+      const character = await migrate(save);
       const migrated = character.abilities.abilities;
       const covered = new Set(
         (character.migration?.report ?? [])
@@ -343,10 +388,10 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       }
     });
 
-    it(`keeps every v1 ability school and circle of ${name}`, () => {
+    it(`keeps every v1 ability school and circle of ${name}`, async () => {
       const v1 = parseV1Character(structuredClone(save));
       if (!v1) throw new Error("save did not parse");
-      const derived = deriveFromV1(migrate(save));
+      const derived = deriveCharacter(await migrate(save));
       const classId = mapV1Id("classes", v1.classId) ?? v1.classId;
       const ownSchools =
         V1_CLASS_SCHOOLS[classId as keyof typeof V1_CLASS_SCHOOLS] ?? [];
@@ -377,23 +422,23 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       expect(lost).toEqual([]);
     });
 
-    it(`lists ${name}'s abilities in the v1 order after migration`, () => {
+    it(`lists ${name}'s abilities in the v1 order after migration`, async () => {
       const v1 = parseV1Character(structuredClone(save));
       if (!v1) throw new Error("save did not parse");
       const ids = (character: Character) =>
         character.abilities.abilities.map((ability) => ability.abilityId);
       // Save v3: v1 ids switched to handbook ids, order unchanged.
       const v1Ids = ids(withHandbookAbilityIds(v1));
-      const migrated = ids(migrate(save));
+      const migrated = ids(await migrate(save));
       // v1 entries first, in v1 order; abilities the v1 list lacked after.
       expect(migrated.slice(0, v1Ids.length)).toEqual(v1Ids);
       // And again after a save → hydrate round trip.
-      const reloaded = ids(characterFromSave(toSave(migrate(save))));
+      const reloaded = ids(characterFromSave(toSave(await migrate(save))));
       expect(reloaded).toEqual(migrated);
     });
 
-    it(`round-trips ${name}: save → hydrate → save is identical`, () => {
-      const saveV2 = toSave(migrate(save));
+    it(`round-trips ${name}: save → hydrate → save is identical`, async () => {
+      const saveV2 = toSave(await migrate(save));
       const again = toSave(characterFromSave(structuredClone(saveV2)));
       expect(again).toEqual(saveV2);
       // Through the stored envelope (JSON) as well.
@@ -405,8 +450,8 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       expect(reloaded && toSave(reloaded)).toEqual(saveV2);
     });
 
-    it(`keeps no derived field in ${name}'s v2 save`, () => {
-      const saveV2 = toSave(migrate(save)) as unknown as Record<
+    it(`keeps no derived field in ${name}'s v2 save`, async () => {
+      const saveV2 = toSave(await migrate(save)) as unknown as Record<
         string,
         unknown
       >;

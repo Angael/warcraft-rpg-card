@@ -240,7 +240,7 @@ export interface SkillEntry extends HandbookEntryBase {
   /** Characteristic abbreviations from the heading, e.g. ["INT", "CHA"]. */
   characteristics: string[];
   /** Per-rank effect text when the handbook lists ranks ("Poziom 1:", "Ranga 2"...). */
-  ranks?: { rank: number; text: string }[];
+  ranks?: { rank: number; text: string; bonus?: number }[];
 }
 
 export interface AbilitySchoolEntry extends HandbookEntryBase {
@@ -253,6 +253,8 @@ export interface AbilitySchoolEntry extends HandbookEntryBase {
 
 export interface AbilityEntry extends HandbookEntryBase {
   kind: "ability";
+  /** Existing save key for the perk unlocked by completing a Herbalizm quest. */
+  alchemyPerkId?: `alchemy:perk:${string}`;
   /** Circle from "KRĄG I/II/III" headers → 1/2/3. Omit if none. */
   circle?: number;
   /** Normalized marker: "aktywna" | "pasywna" | "zadanie" | other, bare lowercase word without parentheses. */
@@ -321,6 +323,29 @@ export interface ItemEntry extends HandbookEntryBase {
   fields?: LabeledFields;
 }
 
+export type AlchemyRecipeInput = { amount: number } & (
+  | { ingredientId: `ingredient:${string}`; recipeId?: never }
+  | { recipeId: `recipe:${string}`; ingredientId?: never }
+);
+
+export interface AlchemyRecipeData {
+  /** 0 is the table of specific potions. */
+  circle: 0 | 1 | 2 | 3;
+  imageSrc: `/potions/${string}.webp`;
+  ingredients: AlchemyRecipeInput[];
+  /** Other complete lists that can each replace ingredients. */
+  alternativeIngredients?: AlchemyRecipeInput[][];
+  /** An exception to the standard potion weight of 0.25. */
+  weight?: number;
+}
+
+export interface AlchemyIngredientData {
+  commonness: number;
+  imageSrc: `/ingredients/${string}.webp`;
+  whereToFind?: string[];
+  harvestChecks?: string[];
+}
+
 export interface RecipeEntry extends HandbookEntryBase {
   kind: "recipe";
   /** e.g. "mikstura", "gotowanie", "projekt", "zwój", "zaklęcie przedmiotu", "rytuał". */
@@ -330,11 +355,15 @@ export interface RecipeEntry extends HandbookEntryBase {
   /** Alternative complete ingredient lists. Use instead of ingredients when any one list suffices. */
   ingredientVariants?: string[][];
   fields?: LabeledFields;
+  /** Structured inputs and sheet metadata for potions. */
+  alchemy?: AlchemyRecipeData;
 }
 
 export interface IngredientEntry extends HandbookEntryBase {
   kind: "ingredient";
   fields?: LabeledFields;
+  /** Sheet metadata for the plants in the alchemy tables. */
+  alchemy?: AlchemyIngredientData;
 }
 
 export type HandbookEntry =

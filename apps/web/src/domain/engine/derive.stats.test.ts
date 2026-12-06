@@ -1,3 +1,5 @@
+import { inputsFromV1Character } from "@/domain/save/v1/engineInputs";
+import { parseV1Character } from "@/domain/save/v1/persistence";
 /**
  * Engine tests for the numeric grant kinds (#35 grants rebuilt from choices:
  * characteristics and resources): each kind read from the handbook, a choice
@@ -6,10 +8,9 @@
 import type { EngineModifier } from "@/types/modifiers";
 import { describe, expect, it } from "vitest";
 import dalinar from "../character/__fixtures__/v1-saves/dalinar.json";
-import { parseV1Character } from "../character/persistence";
 import { LEGACY_GRANT_SOURCE, derive } from "./derive";
 import { collectHandbookGrants } from "./handbookGrants";
-import { type EngineInputs, inputsFromV1Character } from "./inputs";
+import type { EngineInputs } from "./inputs";
 
 const dalinarInputs = (): EngineInputs => {
   const character = parseV1Character(dalinar);

@@ -1,10 +1,10 @@
+import { sourceLabel } from "@/domain/engine/characterDerived";
 /**
  * Why: builds the calculation tooltips for skills (where the rank comes from, what adds to the bonus)
  * as Breakdown rows with readable source names ("Klasa: Druid"), so no screen shows raw engine terms.
  * Use in: SkillsTable (rank/bonus/chance cells), BattleTab skill summary.
  */
 import type { DerivedSkill } from "@/domain/engine/derive";
-import { sourceLabel } from "@/domain/engine/fromV1";
 import { Breakdown, type BreakdownRow } from "@/ui";
 import type { ReactNode } from "react";
 

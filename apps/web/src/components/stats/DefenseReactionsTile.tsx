@@ -52,31 +52,31 @@ export function DefenseReactionsTile() {
         <SimpleGrid minColWidth={190} spacing="sm">
           <Stat
             label="Parada"
-            value={`${Math.floor(getSkillChance("parada"))}%`}
+            value={`${Math.floor(getSkillChance("skill:parada"))}%`}
             icon={<Sword size={16} />}
             tone="warning"
-            hint={GAME_TOOLTIPS.parada}
+            hint={GAME_TOOLTIPS["skill:parada"]}
           />
           <Stat
             label="Unik"
-            value={`${Math.floor(getSkillChance("unik"))}%`}
+            value={`${Math.floor(getSkillChance("skill:unik"))}%`}
             icon={<Wind size={16} />}
             tone="warning"
-            hint={GAME_TOOLTIPS.unik}
+            hint={GAME_TOOLTIPS["skill:unik"]}
           />
           <Stat
             label="Koncentracja"
-            value={`${Math.floor(getSkillChance("koncentracja"))}%`}
+            value={`${Math.floor(getSkillChance("skill:koncentracja"))}%`}
             icon={<Brain size={16} />}
             tone="warning"
-            hint={GAME_TOOLTIPS.koncentracja}
+            hint={GAME_TOOLTIPS["skill:koncentracja"]}
           />
           <Stat
             label="Wytrzymałość"
-            value={`${Math.floor(getSkillChance("wytrzymalosc"))}%`}
+            value={`${Math.floor(getSkillChance("skill:wytrzymalosc"))}%`}
             icon={<Heart size={16} />}
             tone="warning"
-            hint={GAME_TOOLTIPS.wytrzymalosc}
+            hint={GAME_TOOLTIPS["skill:wytrzymalosc"]}
           />
         </SimpleGrid>
       </Stack>

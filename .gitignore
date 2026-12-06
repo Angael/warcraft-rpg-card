@@ -28,3 +28,7 @@ Thumbs.db
 
 # Local temporary files
 tmp/
+
+# Playwright output
+/apps/web/playwright-report/
+/apps/web/test-results/

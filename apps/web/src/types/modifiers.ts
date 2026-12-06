@@ -1,5 +1,4 @@
 import type { Characteristic } from "@/types/enums";
-import type { SkillKey } from "@/types/grants/unified";
 
 /** PU pools a modifier can add to (same keys as derive's POINTS_BONUS_KEYS). */
 export type ModifierPointsPool =
@@ -12,7 +11,8 @@ export type ModifierPointsPool =
 
 /** What a modifier changes. Only additive amounts; nothing is overridden. */
 export type ModifierTarget =
-  | { kind: "skill"; skillKey: SkillKey; aspect: "rank" | "chance" }
+  // Saves also retain unrecognized skill keys for recovery.
+  | { kind: "skill"; skillKey: string; aspect: "rank" | "chance" }
   | { kind: "characteristic"; stat: Characteristic }
   | {
       kind: "resourceMax";

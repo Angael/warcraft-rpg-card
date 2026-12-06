@@ -7,14 +7,14 @@ import { setAbilityNote } from "@/domain/character/mutations";
 import type { Character } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import sali from "./__fixtures__/v1-exports/sali.json";
-import { parseStoredCharacter } from "./persist";
+import { parseStoredCharacterAsync } from "./persist";
 import { characterFromSave, refreshDerivedFields, toSave } from "./saveV2";
 
 const DRUIDYCZNY_SEN = "pathOption:druid:druid_kla:9:druidyczny_sen";
 const FORMA_KOTA = "ability:dzikosc:forma_kota";
 
-const loadSali = (): Character => {
-  const character = parseStoredCharacter(structuredClone(sali));
+const loadSali = async (): Promise<Character> => {
+  const character = await parseStoredCharacterAsync(structuredClone(sali));
   if (!character) throw new Error("Sali did not load");
   return character;
 };
@@ -30,9 +30,9 @@ const noted = (character: Character, abilityId: string, note: string) =>
   );
 
 describe("ability notes (v2 save)", () => {
-  it("keeps a note on a granted ability through save → load", () => {
+  it("keeps a note on a granted ability through save → load", async () => {
     const character = noted(
-      loadSali(),
+      await loadSali(),
       DRUIDYCZNY_SEN,
       "MG: działa też na bossów",
     );
@@ -49,9 +49,9 @@ describe("ability notes (v2 save)", () => {
     ).toBe("MG: działa też na bossów");
   });
 
-  it("undoing the path decision removes the granted ability, note and all", () => {
+  it("undoing the path decision removes the granted ability, note and all", async () => {
     const character = noted(
-      loadSali(),
+      await loadSali(),
       DRUIDYCZNY_SEN,
       "MG: działa też na bossów",
     );
@@ -70,8 +70,8 @@ describe("ability notes (v2 save)", () => {
     expect(indexOf(rolledBack, FORMA_KOTA)).toBeGreaterThanOrEqual(0);
   });
 
-  it("never saves an override on a catalog ability", () => {
-    const character = loadSali();
+  it("never saves an override on a catalog ability", async () => {
+    const character = await loadSali();
     const index = indexOf(character, FORMA_KOTA);
     const edited = structuredClone(character);
     Object.assign(edited.abilities.abilities[index] ?? {}, {

@@ -1,6 +1,6 @@
 import { AlchemyBrewDialog } from "@/components/alchemy/AlchemyBrewDialog";
 import { RecipeCard } from "@/components/alchemy/RecipeCard";
-import { ALCHEMY_RECIPES } from "@/data/alchemy";
+import { ALCHEMY_RECIPES_BY_CIRCLE } from "@/domain/alchemy/handbookAlchemy";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
@@ -9,14 +9,16 @@ import { SegmentedControl, TextInput } from "@mantine/core";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 
-const RECIPES = Object.values(ALCHEMY_RECIPES);
-
 const CIRCLE_GROUPS: Array<{ circle: 0 | 1 | 2 | 3; title: string }> = [
   { circle: 0, title: "Mikstury Specyficzne" },
   { circle: 1, title: "Mikstury Poziomu Pierwszego" },
   { circle: 2, title: "Mikstury Poziomu Drugiego" },
   { circle: 3, title: "Mikstury Poziomu Trzeciego" },
 ];
+
+const RECIPES = CIRCLE_GROUPS.flatMap(
+  ({ circle }) => ALCHEMY_RECIPES_BY_CIRCLE[circle],
+);
 
 export function RecipesTab() {
   const character = useCharacterStore((state) => state.character);

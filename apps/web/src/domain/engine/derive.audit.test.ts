@@ -18,29 +18,27 @@ import { describe, expect, it } from "vitest";
 import dalinarV2 from "../save/__fixtures__/v2-saves/dalinar.json";
 import saliV2 from "../save/__fixtures__/v2-saves/sali.json";
 import zhaaraV2 from "../save/__fixtures__/v2-saves/zhaara.json";
-import { parseStoredCharacter } from "../save/persist";
+import { parseStoredCharacterAsync } from "../save/persist";
 import { derive } from "./derive";
 import { collectHandbookGrants } from "./handbookGrants";
 import { inputsFromCharacter } from "./inputs";
 
 // Load these production v2 fixtures through the same chain as the sheet.
-const fromSave = (save: unknown): Character => parseStoredCharacter(save)!;
-const deriveSave = (save: unknown) =>
-  derive(inputsFromCharacter(fromSave(save)).inputs);
+const fromSave = async (save: unknown): Promise<Character> =>
+  (await parseStoredCharacterAsync(save))!;
+const deriveSave = async (save: unknown) =>
+  derive(inputsFromCharacter(await fromSave(save)));
 
 /** What FormulaText's useFormulaValues gives for a character (characteristics, MBB/MBS/SM, UM). */
 const formulaValues = (character: Character): FormulaValues => {
-  const derived = derive(inputsFromCharacter(character).inputs);
+  const derived = derive(inputsFromCharacter(character));
   const values: FormulaValues = {};
   for (const [stat, value] of Object.entries(derived.characteristics))
     values[stat as keyof FormulaValues] = value.total;
   const bonus = (name: string) => {
     const reference = getSkillReferenceByName(name);
     return reference
-      ? getSkillBonusForRank(
-          reference,
-          derived.skills[reference.key]?.rank ?? 0,
-        )
+      ? getSkillBonusForRank(reference, derived.skills[reference.id]?.rank ?? 0)
       : 0;
   };
   values.MBB = bonus(ADVANCED_SHORTCUT_NAMES.MBB);
@@ -57,9 +55,7 @@ const formulaValues = (character: Character): FormulaValues => {
       Math.round(
         calculateUM(
           bum,
-          derived.skills[
-            getSkillReferenceByName(ADVANCED_SHORTCUT_NAMES.SM)?.key ?? ""
-          ]?.rank ?? 0,
+          derived.skills["skill:sztuka_magiczna"]?.rank ?? 0,
           character.abilities.bumBonusFromEquipment || 0,
         ) * 10,
       ) / 10;
@@ -68,9 +64,9 @@ const formulaValues = (character: Character): FormulaValues => {
 };
 
 /** The card's "Szansa:" value from the handbook, with its engine chance bonus. */
-const chanceOf = (save: unknown, abilityId: string) => {
-  const character = fromSave(save);
-  const derived = deriveSave(save);
+const chanceOf = async (save: unknown, abilityId: string) => {
+  const character = await fromSave(save);
+  const derived = await deriveSave(save);
   const ability = handbookAbility(abilityId)!;
   const engine = derived.abilities[abilityId];
   const bonuses = (engine?.chanceBonus.parts ?? []).map((part) => ({
@@ -102,10 +98,10 @@ describe("schoolChance: book-wide ability chance bonus", () => {
     // Not a skill chance: the general skill values stay unchanged.
     expect(grants.chances).toEqual({});
   });
-  it("Dalinar: Heroiczny Cios 41 WS + 30 MBB + 10 + 5 = 86", () => {
-    const derived = deriveSave(dalinarV2);
+  it("Dalinar: Heroiczny Cios 41 WS + 30 MBB + 10 + 5 = 86", async () => {
+    const derived = await deriveSave(dalinarV2);
     expect(derived.schoolChance["abilitySchool:orez"]?.total).toBe(5);
-    const { bonus, result, values } = chanceOf(
+    const { bonus, result, values } = await chanceOf(
       dalinarV2,
       "ability:orez:heroiczny_cios",
     );
@@ -114,8 +110,8 @@ describe("schoolChance: book-wide ability chance bonus", () => {
     expect(bonus).toBe(5);
     expect(result).toBe("86");
   });
-  it("Sali: Orzeźwienie UM 61 + 10 + 5 = 76", () => {
-    const { bonus, result, values } = chanceOf(
+  it("Sali: Orzeźwienie UM 61 + 10 + 5 = 76", async () => {
+    const { bonus, result, values } = await chanceOf(
       saliV2,
       "ability:odnowienie:orzezwienie",
     );
@@ -123,16 +119,20 @@ describe("schoolChance: book-wide ability chance bonus", () => {
     expect(bonus).toBe(5);
     expect(result).toBe("76");
   });
-  it("Zhaara: Gwiazdy Cieni 40.5, Zniknięcie gets +5", () => {
+  it("Zhaara: Gwiazdy Cieni 40.5, Zniknięcie gets +5", async () => {
     expect(
-      chanceOf(zhaaraV2, "ability:mistrzostwo_cieni:gwiazdy_cieni").result,
+      (await chanceOf(zhaaraV2, "ability:mistrzostwo_cieni:gwiazdy_cieni"))
+        .result,
     ).toBe("40.5");
-    const vanish = chanceOf(zhaaraV2, "ability:mistrzostwo_cieni:znikniecie");
+    const vanish = await chanceOf(
+      zhaaraV2,
+      "ability:mistrzostwo_cieni:znikniecie",
+    );
     expect(vanish.bonus).toBe(5);
     expect(vanish.result).toBe("Ukrycie + 10 + 5");
   });
-  it("leaves other books alone", () => {
-    const derived = deriveSave(dalinarV2);
+  it("leaves other books alone", async () => {
+    const derived = await deriveSave(dalinarV2);
     expect(derived.schoolChance["abilitySchool:furia"]).toBeUndefined();
   });
 });
@@ -146,10 +146,10 @@ describe("destinyPoints from an ability (Szczęście Zabójcy)", () => {
       ).stats.destinyPoints,
     ).toEqual([{ sourceId: "a", amount: 1 }]);
   });
-  it("Zhaara's migrated destiny maximum stays 4 with no hand edit", () => {
-    const character = fromSave(zhaaraV2);
+  it("Zhaara's migrated destiny maximum stays 4 with no hand edit", async () => {
+    const character = await fromSave(zhaaraV2);
     expect(character.modifiers ?? []).toEqual([]);
-    const derived = deriveSave(zhaaraV2);
+    const derived = await deriveSave(zhaaraV2);
     expect(derived.resources.destinyPoints.max).toBe(4);
     expect(derived.resources.destinyPoints.bonus.parts).toEqual([
       { sourceId: "ability:zabojstwo:szczescie_zabojcy", amount: 1 },
@@ -158,8 +158,8 @@ describe("destinyPoints from an ability (Szczęście Zabójcy)", () => {
 });
 
 describe("class resource maximum (Triumf)", () => {
-  it("Dalinar: floor(23/5 - 2 + 10/10 + 1 Krzykacz) = 4", () => {
-    const derived = deriveSave(dalinarV2);
+  it("Dalinar: floor(23/5 - 2 + 10/10 + 1 Krzykacz) = 4", async () => {
+    const derived = await deriveSave(dalinarV2);
     const triumf = derived.resources.classResource;
     expect(derived.characteristics.CHA.total).toBe(23);
     expect(triumf.name).toBe("Triumf");
@@ -167,17 +167,17 @@ describe("class resource maximum (Triumf)", () => {
     expect(triumf.bonus.total).toBe(1);
     expect(triumf.max).toBe(4);
     // The sheet's resource slot follows it (was the saved 0/3).
-    expect(fromSave(dalinarV2).resources.other).toEqual({
+    expect((await fromSave(dalinarV2)).resources.other).toEqual({
       name: "Triumf",
       current: 0,
       max: 4,
     });
   });
-  it("only for a character with the ability; others keep their own slot", () => {
-    const derived = deriveSave(saliV2);
+  it("only for a character with the ability; others keep their own slot", async () => {
+    const derived = await deriveSave(saliV2);
     expect(derived.resources.classResource.max).toBeUndefined();
-    expect(fromSave(saliV2).resources.other.name).toBe("Ładunki");
-    expect(fromSave(saliV2).resources.other.max).toBe(10);
+    expect((await fromSave(saliV2)).resources.other.name).toBe("Ładunki");
+    expect((await fromSave(saliV2)).resources.other.max).toBe(10);
   });
 });
 
@@ -190,9 +190,9 @@ describe("class free basic PU is a handbook grant", () => {
     expect(pu("class:lotr")).toBe(5);
     expect(pu("class:mag")).toBe(2);
   });
-  it("basic pools stay 12 for Sali and Dalinar (no double count)", () => {
+  it("basic pools stay 12 for Sali and Dalinar (no double count)", async () => {
     for (const save of [saliV2, dalinarV2]) {
-      expect(calculatePuPools(fromSave(save)).basic.total).toBe(12);
+      expect(calculatePuPools(await fromSave(save)).basic.total).toBe(12);
     }
   });
 });

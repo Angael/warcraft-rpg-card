@@ -31,7 +31,7 @@ function TrucicielFixture({
           ...picked,
           alchemy: {
             ...picked.alchemy,
-            knownRecipeIds: ["recipe:3:wieksza_mikstura_leczenia"],
+            knownRecipeIds: ["recipe:wieksza_mikstura_leczenia"],
           },
         }
       : picked;

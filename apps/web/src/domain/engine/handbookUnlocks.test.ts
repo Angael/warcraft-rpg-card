@@ -1,3 +1,5 @@
+import { inputsFromV1Character } from "@/domain/save/v1/engineInputs";
+import { parseV1Character } from "@/domain/save/v1/persistence";
 /**
  * Unlocks and ability modifications rebuilt from choices (#35 unlocks area): Sali's Wężowe Formy
  * rename and Symbiosis on Orzeźwienie, book access from a path pick, removal of a choice taking
@@ -5,9 +7,8 @@
  */
 import { describe, expect, it } from "vitest";
 import sali from "../character/__fixtures__/v1-saves/sali.json";
-import { parseV1Character } from "../character/persistence";
 import { LEGACY_ABILITY_SOURCE, derive } from "./derive";
-import { type EngineInputs, inputsFromV1Character } from "./inputs";
+import type { EngineInputs } from "./inputs";
 
 const saliInputs = (): EngineInputs => {
   const character = parseV1Character(sali);

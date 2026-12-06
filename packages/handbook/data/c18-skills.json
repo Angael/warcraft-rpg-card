@@ -37,23 +37,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Niezachwiana równowaga (pasywna)” – kiedy wykonujesz rzut na „Akrobatykę” w celu utrzymania równowagi, wykonujesz 2 rzuty i wybierasz korzystniejszy wynik."
+          "text": "+ 5 szansy na sukces; „Niezachwiana równowaga (pasywna)” – kiedy wykonujesz rzut na „Akrobatykę” w celu utrzymania równowagi, wykonujesz 2 rzuty i wybierasz korzystniejszy wynik.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces; „Zawsze na cztery łapy (pasywna)” – upadki z wysokości liczą się względem twojej postaci tak, jakby były o 1/10 AGY jednostek / metrów z niższej wysokości."
+          "text": "+ 5 szansy na sukces; „Zawsze na cztery łapy (pasywna)” – upadki z wysokości liczą się względem twojej postaci tak, jakby były o 1/10 AGY jednostek / metrów z niższej wysokości.",
+          "bonus": 5
         }
       ]
     },
@@ -70,23 +75,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; +1 Maksymalnego Obciążenia; +1 Zasięgu Rzutu"
+          "text": "+ 5 szansy na sukces; +1 Maksymalnego Obciążenia; +1 Zasięgu Rzutu",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces; +2 Maksymalnego Obciążenia; +1 [[Kondycji|keyword:kondycja]], Zmienia przelicznik do bonusu obrażeń z „Szarży” do +1/10 AGY (z +1/20 AGY)."
+          "text": "+ 5 szansy na sukces; +2 Maksymalnego Obciążenia; +1 [[Kondycji|keyword:kondycja]], Zmienia przelicznik do bonusu obrażeń z „Szarży” do +1/10 AGY (z +1/20 AGY).",
+          "bonus": 5
         }
       ]
     },
@@ -103,23 +113,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Szczęście Oszusta (pasywna)” – możesz przerzucić efekt rzutu na „Blefowanie” bez korzystania z [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]]. Efektu można użyć raz na dzień."
+          "text": "+ 5 szansy na sukces; „Szczęście Oszusta (pasywna)” – możesz przerzucić efekt rzutu na „Blefowanie” bez korzystania z [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]]. Efektu można użyć raz na dzień.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces; „Blef w Walce (aktywna)” – twoje ruchy i zachowania mogą zmylić wroga, który jest celem twojej akcji ofensywnej. Twoja następna akcja ofensywna (nie obszarowa) będzie trudniejsza do zniweczenia reakcją (nie blokiem). Wykonaj rzut na „Blefowanie” – kara na sukces reakcji dla wroga będzie wynosiła 5 x ilość stopni sukcesu rzutu. Efektu można użyć raz na godzinę. Jest to darmowa, pewna akcja typu „Inne”."
+          "text": "+ 5 szansy na sukces; „Blef w Walce (aktywna)” – twoje ruchy i zachowania mogą zmylić wroga, który jest celem twojej akcji ofensywnej. Twoja następna akcja ofensywna (nie obszarowa) będzie trudniejsza do zniweczenia reakcją (nie blokiem). Wykonaj rzut na „Blefowanie” – kara na sukces reakcji dla wroga będzie wynosiła 5 x ilość stopni sukcesu rzutu. Efektu można użyć raz na godzinę. Jest to darmowa, pewna akcja typu „Inne”.",
+          "bonus": 5
         }
       ]
     },
@@ -136,23 +151,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces, pozwala powozić i jeździć wierzchem"
+          "text": "+ 10 szansy na sukces, pozwala powozić i jeździć wierzchem",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces, pozwala walczyć na wierzchowcu, jednak z modyfikatorem -15 na sukces wszystkich akcji;"
+          "text": "+ 10 szansy na sukces, pozwala walczyć na wierzchowcu, jednak z modyfikatorem -15 na sukces wszystkich akcji;",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces, znosi modyfikator -15 na sukces do wszystkich akcji podczas walki na wierzchowcu"
+          "text": "+ 10 szansy na sukces, znosi modyfikator -15 na sukces do wszystkich akcji podczas walki na wierzchowcu",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Jeździec (pasywna)” - postać otrzymuje dostęp do Księgi Manewrów Jeździeckich. Otrzymuje zdolność pasywną „Swoboda w siodle” z tejże księgi. Jeśli postać ma już dostęp do Księgi Jeździectwa, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi."
+          "text": "+ 5 szansy na sukces; „Jeździec (pasywna)” - postać otrzymuje dostęp do Księgi Manewrów Jeździeckich. Otrzymuje zdolność pasywną „Swoboda w siodle” z tejże księgi. Jeśli postać ma już dostęp do Księgi Jeździectwa, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces; Pozwala korzystać z wierzchowców latających."
+          "text": "+ 5 szansy na sukces; Pozwala korzystać z wierzchowców latających.",
+          "bonus": 5
         }
       ]
     },
@@ -169,23 +189,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Szybkie dobywanie (pasywna)” – raz na turę możesz wykonać akcję „Dobranie / Zmiana Broni” jako akcję darmową."
+          "text": "+ 5 szansy na sukces; „Szybkie dobywanie (pasywna)” – raz na turę możesz wykonać akcję „Dobranie / Zmiana Broni” jako akcję darmową.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Niewykrywalny (pasywna)” – kiedy wykonujesz rzut na „Kuglarstwo” w celu dokonania kradzieży lub skrytego użycia zdolności, rzucasz kostką d100 dwa razy i wybierasz korzystniejszy wynik. Nawet w przypadku niepowodzenia – wróg musi zdać test na „Spostrzegawczość” z modyfikatorem -20 na sukces rzutu."
+          "text": "+ 5 szansy na sukces, „Niewykrywalny (pasywna)” – kiedy wykonujesz rzut na „Kuglarstwo” w celu dokonania kradzieży lub skrytego użycia zdolności, rzucasz kostką d100 dwa razy i wybierasz korzystniejszy wynik. Nawet w przypadku niepowodzenia – wróg musi zdać test na „Spostrzegawczość” z modyfikatorem -20 na sukces rzutu.",
+          "bonus": 5
         }
       ]
     },
@@ -202,23 +227,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Początkujący Inżynier (pasywna)” – postać otrzymuje dostęp do Księgi Technologii. Otrzymuje zdolność pasywną „Majster” z tejże księgi. Jeśli postać ma już dostęp do Księgi Technologii, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi."
+          "text": "+ 5 szansy na sukces; „Początkujący Inżynier (pasywna)” – postać otrzymuje dostęp do Księgi Technologii. Otrzymuje zdolność pasywną „Majster” z tejże księgi. Jeśli postać ma już dostęp do Księgi Technologii, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, Otrzymujesz 3 PU do wykorzystania na zawartość Księgi Technologii."
+          "text": "+ 5 szansy na sukces, Otrzymujesz 3 PU do wykorzystania na zawartość Księgi Technologii.",
+          "bonus": 5
         }
       ]
     },
@@ -235,23 +265,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces, pozwala na identyfikację przedmiotów magicznych"
+          "text": "+ 10 szansy na sukces, pozwala na identyfikację przedmiotów magicznych",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces, pozwala na identyfikację artefaktów"
+          "text": "+ 10 szansy na sukces, pozwala na identyfikację artefaktów",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Zaklinacz (pasywna)” – postać otrzymuje dostęp do Księgi Zaklinania. Otrzymuje zdolność pasywną „Odczarowanie” z tejże księgi (jeżeli posiada tę zdolność z innego źródła, odzyskuje 1 PU). Jeśli postać ma już dostęp do Księgi Zaklinania, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi."
+          "text": "+ 5 szansy na sukces; „Zaklinacz (pasywna)” – postać otrzymuje dostęp do Księgi Zaklinania. Otrzymuje zdolność pasywną „Odczarowanie” z tejże księgi (jeżeli posiada tę zdolność z innego źródła, odzyskuje 1 PU). Jeśli postać ma już dostęp do Księgi Zaklinania, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, pozwala na identyfikację reliktów."
+          "text": "+ 5 szansy na sukces, pozwala na identyfikację reliktów.",
+          "bonus": 5
         }
       ]
     },
@@ -268,23 +303,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Doskonały aktor (pasywna)” – możesz przerzucić efekt rzutu na „Odgrywanie & Występy” bez korzystania z [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]]. Efektu można użyć raz na dzień."
+          "text": "+ 5 szansy na sukces; „Doskonały aktor (pasywna)” – możesz przerzucić efekt rzutu na „Odgrywanie & Występy” bez korzystania z [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]]. Efektu można użyć raz na dzień.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Sława (pasywna)” – opowieści o umiejętnościach Postaci są opowiadane niemal na całym świecie. Każda postać, która spotyka bohatera wykonuje rzut na „Wiedzę o Świecie”. Jeśli zdaje, postać słyszała o osiągnięciach postaci w sferach muzycznych i aktorskich."
+          "text": "+ 5 szansy na sukces, „Sława (pasywna)” – opowieści o umiejętnościach Postaci są opowiadane niemal na całym świecie. Każda postać, która spotyka bohatera wykonuje rzut na „Wiedzę o Świecie”. Jeśli zdaje, postać słyszała o osiągnięciach postaci w sferach muzycznych i aktorskich.",
+          "bonus": 5
         }
       ]
     },
@@ -301,23 +341,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Wszystko się otworzy! (pasywna)” – zmniejsza wymagany próg punktów sukcesu do otwarcia z sukcesem sejfów o 2 stopnie sukcesu."
+          "text": "+ 5 szansy na sukces; „Wszystko się otworzy! (pasywna)” – zmniejsza wymagany próg punktów sukcesu do otwarcia z sukcesem sejfów o 2 stopnie sukcesu.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Mistrz Włamania (pasywna)” – przed próbą otwarcia zamka możesz wydać 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by spróbować otworzyć zamek (niezależnie od jego skomplikowania) w ciągu 1 tury. Ta zdolność pasywna nie wpływa na szanse na sukces otwarcia zamka. Jeśli nie uda Ci się otworzyć zamka w ciągu 1 tury, możesz podjąć kolejną próbę otwarcia, jednak nie możesz użyć już efektu tej zdolności przeciwko temu zamkowi."
+          "text": "+ 5 szansy na sukces, „Mistrz Włamania (pasywna)” – przed próbą otwarcia zamka możesz wydać 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by spróbować otworzyć zamek (niezależnie od jego skomplikowania) w ciągu 1 tury. Ta zdolność pasywna nie wpływa na szanse na sukces otwarcia zamka. Jeśli nie uda Ci się otworzyć zamka w ciągu 1 tury, możesz podjąć kolejną próbę otwarcia, jednak nie możesz użyć już efektu tej zdolności przeciwko temu zamkowi.",
+          "bonus": 5
         }
       ]
     },
@@ -334,23 +379,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Chirurg polowy (pasywna)” – zwiększa wartość leczenia „Zabezpieczenia Rany” o +1/10 INT. Jeśli na rzucie na sukces tej akcji postać uzyskała przynajmniej 4 stopnie sukcesu, wartość otrzymanego przez cel leczenia wzrasta o +1d4."
+          "text": "+ 5 szansy na sukces; „Chirurg polowy (pasywna)” – zwiększa wartość leczenia „Zabezpieczenia Rany” o +1/10 INT. Jeśli na rzucie na sukces tej akcji postać uzyskała przynajmniej 4 stopnie sukcesu, wartość otrzymanego przez cel leczenia wzrasta o +1d4.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Cudowny Lekarz (pasywna)” – kiedy wykonujesz rzut na „Pierwszą Pomoc & Medycynę” w celu uzyskania faktów na tematy Medycyny, wykonujesz 2 rzuty kością d100 i wybierasz korzystniejszy. Zwiększa wartość uzdrowienia za „Leczenie Ran” o +2d4 (przy sukcesie) lub o +1d4 (przy niepowodzeniu rzutu na umiejętność)."
+          "text": "+ 5 szansy na sukces, „Cudowny Lekarz (pasywna)” – kiedy wykonujesz rzut na „Pierwszą Pomoc & Medycynę” w celu uzyskania faktów na tematy Medycyny, wykonujesz 2 rzuty kością d100 i wybierasz korzystniejszy. Zwiększa wartość uzdrowienia za „Leczenie Ran” o +2d4 (przy sukcesie) lub o +1d4 (przy niepowodzeniu rzutu na umiejętność).",
+          "bonus": 5
         }
       ]
     },
@@ -367,23 +417,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces „Sprawny Pływak (pasywna)” – na początku tury którą zaczynasz pływając wykonaj rzut na „Pływanie” – jeśli zdasz, Zasięg akcji „Ruch” zostaje przywrócony do standardowej wartości do końca tej tury."
+          "text": "+ 10 szansy na sukces „Sprawny Pływak (pasywna)” – na początku tury którą zaczynasz pływając wykonaj rzut na „Pływanie” – jeśli zdasz, Zasięg akcji „Ruch” zostaje przywrócony do standardowej wartości do końca tej tury.",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Pełna skuteczność w poruszaniu się w wodzie (pasywna)” – znosi karę na sukces wszystkich akcji w czasie „Pływania”. W czasie „Pływania” możesz wykonywać akcje „Szarża” czy „Bieg”. Zasięg akcji „Ruch” zostaje przywrócony do standardowej wartości podczas pływania (nie ma potrzeby wykonywania darmowych rzutów na „Pływanie”)."
+          "text": "+ 5 szansy na sukces; „Pełna skuteczność w poruszaniu się w wodzie (pasywna)” – znosi karę na sukces wszystkich akcji w czasie „Pływania”. W czasie „Pływania” możesz wykonywać akcje „Szarża” czy „Bieg”. Zasięg akcji „Ruch” zostaje przywrócony do standardowej wartości podczas pływania (nie ma potrzeby wykonywania darmowych rzutów na „Pływanie”).",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, +3 [[Kondycji|keyword:kondycja]] „Lepsza Termoregulacja (aktywna)” – przywracasz sobie 2d4 [[brakujących punktów Życia|keyword:zycie]]. Jest to akcja pewna, darmowa o koszcie 4 punktów Kondycji, którą wykonać można maksymalnie raz na turę. Kiedy postać topi się, zanurza się o 1 + liczba stopni porażki w rzucie na pływanie jednostek (metrów) pod powierzchnię cieczy i otrzymuje 1d4 + liczba stopni porażki w rzucie na pływanie obrażeń ([[prawdziwych|keyword:prawdziwe]]). Obrażenia te otrzymuje na koniec każdej tury, aż do czasu gdy wynurzy się na powierzchnię wody."
+          "text": "+ 5 szansy na sukces, +3 [[Kondycji|keyword:kondycja]] „Lepsza Termoregulacja (aktywna)” – przywracasz sobie 2d4 [[brakujących punktów Życia|keyword:zycie]]. Jest to akcja pewna, darmowa o koszcie 4 punktów Kondycji, którą wykonać można maksymalnie raz na turę. Kiedy postać topi się, zanurza się o 1 + liczba stopni porażki w rzucie na pływanie jednostek (metrów) pod powierzchnię cieczy i otrzymuje 1d4 + liczba stopni porażki w rzucie na pływanie obrażeń ([[prawdziwych|keyword:prawdziwe]]). Obrażenia te otrzymuje na koniec każdej tury, aż do czasu gdy wynurzy się na powierzchnię wody.",
+          "bonus": 5
         }
       ]
     },
@@ -401,23 +456,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Wygadanemu ujdzie płazem” (pasywna)” – kiedy wykonasz rzut na „Przekonywanie & Dyplomację” i osiągniesz porażkę, możesz wybrać, by liczyła się ona jako jeden stopień porażki. Efektu można użyć raz na godzinę."
+          "text": "+ 5 szansy na sukces; „Wygadanemu ujdzie płazem” (pasywna)” – kiedy wykonasz rzut na „Przekonywanie & Dyplomację” i osiągniesz porażkę, możesz wybrać, by liczyła się ona jako jeden stopień porażki. Efektu można użyć raz na godzinę.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Mistrz Pierwszego Wrażenia (aktywna)” – po chwili rozmowy z nowo napotkaną istotą (istotą, wobec której rzut na tę zdolność nie był wykonywany) Bohater może wykonać rzut na pierwsze wrażenie, jakie zrobi na rozmówcy (rzut na „Przekonywanie & Dyplomację). W zależności od wyniku rzutu, od pierwotnego nastawienia rozmówcy, okoliczności i innych czynników ocenianych przez Mistrza Gry, stosunek rozmówcy z Bohaterem poprawia się."
+          "text": "+ 5 szansy na sukces, „Mistrz Pierwszego Wrażenia (aktywna)” – po chwili rozmowy z nowo napotkaną istotą (istotą, wobec której rzut na tę zdolność nie był wykonywany) Bohater może wykonać rzut na pierwsze wrażenie, jakie zrobi na rozmówcy (rzut na „Przekonywanie & Dyplomację). W zależności od wyniku rzutu, od pierwotnego nastawienia rozmówcy, okoliczności i innych czynników ocenianych przez Mistrza Gry, stosunek rozmówcy z Bohaterem poprawia się.",
+          "bonus": 5
         }
       ]
     },
@@ -434,23 +494,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Oko do szczegółów (pasywna)” – zwiększa szansę na trafienie krytyczne postaci o 1% lub zwiększa maksymalną Energię o 1 (wybór przy awansowaniu „Przeszukiwania” na poziom 4. Jeśli zyskałeś sukces w teście na „Przeszukiwanie”, możesz zwiększyć ilość uzyskanych stopni sukcesu o 1d4-1 (efekt można użyć raz na dzień)."
+          "text": "+ 5 szansy na sukces; „Oko do szczegółów (pasywna)” – zwiększa szansę na trafienie krytyczne postaci o 1% lub zwiększa maksymalną Energię o 1 (wybór przy awansowaniu „Przeszukiwania” na poziom 4. Jeśli zyskałeś sukces w teście na „Przeszukiwanie”, możesz zwiększyć ilość uzyskanych stopni sukcesu o 1d4-1 (efekt można użyć raz na dzień).",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Sokole Oko (pasywna)” – kiedy nie zdajesz testu na „Spostrzegawczość” lub „Przeszukiwanie”, możesz wybrać by przerzucić obecną wartość tego rzutu, a następnie wybrać korzystniejszy wynik. Efektu można użyć raz na dzień."
+          "text": "+ 5 szansy na sukces, „Sokole Oko (pasywna)” – kiedy nie zdajesz testu na „Spostrzegawczość” lub „Przeszukiwanie”, możesz wybrać by przerzucić obecną wartość tego rzutu, a następnie wybrać korzystniejszy wynik. Efektu można użyć raz na dzień.",
+          "bonus": 5
         }
       ]
     },
@@ -467,23 +532,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Jak to jest być skrybą? (pasywna)” – postać otrzymuje dostęp do Księgi Inskrypcji. Otrzymuje zdolność pasywną „Odczarowanie” z tejże księgi (jeżeli posiada tę zdolność z innego źródła, odzyskuje 1 PU). Jeśli postać ma już dostęp do Księgi Inskrypcji, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi."
+          "text": "+ 5 szansy na sukces; „Jak to jest być skrybą? (pasywna)” – postać otrzymuje dostęp do Księgi Inskrypcji. Otrzymuje zdolność pasywną „Odczarowanie” z tejże księgi (jeżeli posiada tę zdolność z innego źródła, odzyskuje 1 PU). Jeśli postać ma już dostęp do Księgi Inskrypcji, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Kreatywny umysł (pasywna)” – przed użyciem broni improwizowanej lub umiejętności podstawowej, w której postać nie posiada wykupionej rangi (Poziomu), możesz dodatkowo rzucić na „Rękodzielnictwo”. W przypadku sukcesu rzutu, otrzymujesz bonus +10 do pierwotnego rzutu. Z efektu można skorzystać 3 razy na dzień."
+          "text": "+ 5 szansy na sukces, „Kreatywny umysł (pasywna)” – przed użyciem broni improwizowanej lub umiejętności podstawowej, w której postać nie posiada wykupionej rangi (Poziomu), możesz dodatkowo rzucić na „Rękodzielnictwo”. W przypadku sukcesu rzutu, otrzymujesz bonus +10 do pierwotnego rzutu. Z efektu można skorzystać 3 razy na dzień.",
+          "bonus": 5
         }
       ]
     },
@@ -500,23 +570,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Łowy (aktywna)” – Jeśli widzisz cel lub właśnie wpadłeś na jego trop przy pomocy rzutu na „Sztukę Przetrwania”, możesz wyznaczyć go sobie za Cel Łowów. Przez następną godzinę zyskujesz bonus do wartości +30 do wszelkich rzutów na tropienie tego celu, a jeśli odniesiesz porażkę, możesz wybrać, by osiągnąć jedynie 1 stopień porażki. postać otrzymuje dostęp do Księgi Kucharskiej. Jeśli postać ma już dostęp do Księgi Kucharskiej, otrzymuje zamiast tego 1 PU do wykorzystania na zawartość tej księgi."
+          "text": "+ 5 szansy na sukces; „Łowy (aktywna)” – Jeśli widzisz cel lub właśnie wpadłeś na jego trop przy pomocy rzutu na „Sztukę Przetrwania”, możesz wyznaczyć go sobie za Cel Łowów. Przez następną godzinę zyskujesz bonus do wartości +30 do wszelkich rzutów na tropienie tego celu, a jeśli odniesiesz porażkę, możesz wybrać, by osiągnąć jedynie 1 stopień porażki. postać otrzymuje dostęp do Księgi Kucharskiej. Jeśli postać ma już dostęp do Księgi Kucharskiej, otrzymuje zamiast tego 1 PU do wykorzystania na zawartość tej księgi.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Mistrz Przetrwania we wszelkim terenie (aktywna)” – do końca tury Bohater staje się niewrażliwy na [[spowolnienie|keyword:spowolnienie_x_y]] (jeśli jest objęty efektem spowolnienia, zostaje on z niego zdjęty). Może poruszać się po [[Trudnym Terenie|keyword:trudny_teren]] (wymagających poświęcenia 2 jednostek ruchu za przejście 1 jednostki dystansu) bez kar. Efekt to akcja darmowa, której można użyć raz na godzinę."
+          "text": "+ 5 szansy na sukces, „Mistrz Przetrwania we wszelkim terenie (aktywna)” – do końca tury Bohater staje się niewrażliwy na [[spowolnienie|keyword:spowolnienie_x_y]] (jeśli jest objęty efektem spowolnienia, zostaje on z niego zdjęty). Może poruszać się po [[Trudnym Terenie|keyword:trudny_teren]] (wymagających poświęcenia 2 jednostek ruchu za przejście 1 jednostki dystansu) bez kar. Efekt to akcja darmowa, której można użyć raz na godzinę.",
+          "bonus": 5
         }
       ]
     },
@@ -533,23 +608,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Ochrona Pieniądza (pasywna)” – twoje przywiązanie do pieniądza jest niezłomne. Raz dziennie możesz użyć szansy na sukces „Targowania” przy rzucie na [[Koncentrację|skill:koncentracja]]. Efektu można użyć raz na dzień."
+          "text": "+ 5 szansy na sukces; „Ochrona Pieniądza (pasywna)” – twoje przywiązanie do pieniądza jest niezłomne. Raz dziennie możesz użyć szansy na sukces „Targowania” przy rzucie na [[Koncentrację|skill:koncentracja]]. Efektu można użyć raz na dzień.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Awatar Banku Światowego (aktywna)” – zyskujesz możliwość zaczerpnięcia z całej mocy handlu, jaka jest w tobie skumulowana. Regenerujesz 1d(1/10 CHA) + 1 Energii, jak również (przy pomocy bardzo chciwego/irracjonalnego pomysłu) sprawiasz, że szansa na sukces kolejnej (w tej lub przyszłej turze) umiejętności podstawowej jest równa szansie na sukces „Targowania” (o ile szansa na sukces „Targowania” jest wyższa). Można użyć raz na dzień, jako darmowej akcji."
+          "text": "+ 5 szansy na sukces, „Awatar Banku Światowego (aktywna)” – zyskujesz możliwość zaczerpnięcia z całej mocy handlu, jaka jest w tobie skumulowana. Regenerujesz 1d(1/10 CHA) + 1 Energii, jak również (przy pomocy bardzo chciwego/irracjonalnego pomysłu) sprawiasz, że szansa na sukces kolejnej (w tej lub przyszłej turze) umiejętności podstawowej jest równa szansie na sukces „Targowania” (o ile szansa na sukces „Targowania” jest wyższa). Można użyć raz na dzień, jako darmowej akcji.",
+          "bonus": 5
         }
       ]
     },
@@ -566,23 +646,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „A to ciekawostka! (pasywna)” – kiedy masz wykonać rzut na „Wiedzę o Świecie”, możesz przed jego wykonaniem wybrać, by móc wykonać 2 rzuty i wybrać korzystniejszy wynik. Efektu można użyć raz na dzień."
+          "text": "+ 5 szansy na sukces; „A to ciekawostka! (pasywna)” – kiedy masz wykonać rzut na „Wiedzę o Świecie”, możesz przed jego wykonaniem wybrać, by móc wykonać 2 rzuty i wybrać korzystniejszy wynik. Efektu można użyć raz na dzień.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Przydatny Fakt (aktywna)” – kiedy sojusznik ma wykonać test na umiejętność podstawową, którego jesteś świadomy, masz możliwość wykonania rzutu na „Wiedzę o Świecie”, by przypomnieć sobie fakty i informacje, które przekażesz mu w ramach porady. Jeśli osiągnąłeś sukces, szansa na sukces umiejętności podstawowej sojusznika rośnie o +5, a jeśli osiągnąłeś co najmniej 4 stopnie sukcesu, sojusznik ten zyskuje bonus o wartości dodatkowego +5. Akcja ta zajmuje 3 tury i wymaga, by sojusznik skupił się na słuchaniu twojej rady. Po użyciu nie możesz powtórzyć tej akcji przez 10 minut."
+          "text": "+ 5 szansy na sukces, „Przydatny Fakt (aktywna)” – kiedy sojusznik ma wykonać test na umiejętność podstawową, którego jesteś świadomy, masz możliwość wykonania rzutu na „Wiedzę o Świecie”, by przypomnieć sobie fakty i informacje, które przekażesz mu w ramach porady. Jeśli osiągnąłeś sukces, szansa na sukces umiejętności podstawowej sojusznika rośnie o +5, a jeśli osiągnąłeś co najmniej 4 stopnie sukcesu, sojusznik ten zyskuje bonus o wartości dodatkowego +5. Akcja ta zajmuje 3 tury i wymaga, by sojusznik skupił się na słuchaniu twojej rady. Po użyciu nie możesz powtórzyć tej akcji przez 10 minut.",
+          "bonus": 5
         }
       ],
       "pageEnd": 188
@@ -601,23 +686,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Zastraszanie Bojowe (pasywna)” – podczas wykonywania rzutu na Inicjatywę lub jako pierwsza akcja w pierwszej turze postaci, możesz wybrać 1 cel w zasięgu do 20 j., by zmniejszyć go zastraszyć i zmniejszyć morale. Istota musi wykonać test na Odwagę – jeśli nie zda, zyskuje karę -10 na sukces wszystkich akcji ofensywnych na ilość tur równą ilości stopni porażki na rzucie."
+          "text": "+ 5 szansy na sukces; „Zastraszanie Bojowe (pasywna)” – podczas wykonywania rzutu na Inicjatywę lub jako pierwsza akcja w pierwszej turze postaci, możesz wybrać 1 cel w zasięgu do 20 j., by zmniejszyć go zastraszyć i zmniejszyć morale. Istota musi wykonać test na Odwagę – jeśli nie zda, zyskuje karę -10 na sukces wszystkich akcji ofensywnych na ilość tur równą ilości stopni porażki na rzucie.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Moc Strachu (pasywna)” – cel „Zastraszania Bojowego” otrzymuje karę do tego testu na Odwagę o wartości -10. Jeśli osiągnie 3 lub więcej stopni porażki, zostaje na niego nałożone [[spowolnienie|keyword:spowolnienie_x_y]] (2,1)."
+          "text": "+ 5 szansy na sukces, „Moc Strachu (pasywna)” – cel „Zastraszania Bojowego” otrzymuje karę do tego testu na Odwagę o wartości -10. Jeśli osiągnie 3 lub więcej stopni porażki, zostaje na niego nałożone [[spowolnienie|keyword:spowolnienie_x_y]] (2,1).",
+          "bonus": 5
         }
       ]
     },
@@ -635,23 +725,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Szybkie poszukiwania (pasywna)” – skraca czas, jaki musisz poświęcić na „Zbieranie informacji” o 25%."
+          "text": "+ 5 szansy na sukces; „Szybkie poszukiwania (pasywna)” – skraca czas, jaki musisz poświęcić na „Zbieranie informacji” o 25%.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Informacja z tyłu głowy (pasywna)” – jeśli nie zdasz testu na „Wiedzę o Świecie”, możesz wykonać rzut na „Zbieranie Informacji”, jednak z karą -15 na sukces. Jeśli zdasz, okazuje się, że faktycznie kiedyś słyszałeś lub czytałeś coś na temat wykonywanego rzutu na „Wiedzę o Świecie”. Efektu możesz użyć raz na godzinę."
+          "text": "+ 5 szansy na sukces, „Informacja z tyłu głowy (pasywna)” – jeśli nie zdasz testu na „Wiedzę o Świecie”, możesz wykonać rzut na „Zbieranie Informacji”, jednak z karą -15 na sukces. Jeśli zdasz, okazuje się, że faktycznie kiedyś słyszałeś lub czytałeś coś na temat wykonywanego rzutu na „Wiedzę o Świecie”. Efektu możesz użyć raz na godzinę.",
+          "bonus": 5
         }
       ]
     },
@@ -668,23 +763,28 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Dusza Żeglarza (pasywna)” – zyskujesz 1 dodatkowy Punkt Przeznaczenia, którego możesz jednak używać płynąc na pokładzie okrętu. Tego [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] nie można poświęcić na użycie „Trybu Heroicznego”."
+          "text": "+ 5 szansy na sukces; „Dusza Żeglarza (pasywna)” – zyskujesz 1 dodatkowy Punkt Przeznaczenia, którego możesz jednak używać płynąc na pokładzie okrętu. Tego [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] nie można poświęcić na użycie „Trybu Heroicznego”.",
+          "bonus": 5
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Refleks Wilka Morskiego (pasywna)” – kiedy nie masz już akcji reakcji do wykorzystania, a jesteś celem akcji, która pozwala na wykonanie „Uniku” lub „Parady”, możesz pozyskać dodatkową reakcję na użycie przeciw tej akcji. Można użyć tylko, jeśli bitwa dzieje się na zbiorniku wodnym (w wodzie, na pokładzie okrętu). Efektu można użyć 3 razy na dzień."
+          "text": "+ 5 szansy na sukces, „Refleks Wilka Morskiego (pasywna)” – kiedy nie masz już akcji reakcji do wykorzystania, a jesteś celem akcji, która pozwala na wykonanie „Uniku” lub „Parady”, możesz pozyskać dodatkową reakcję na użycie przeciw tej akcji. Można użyć tylko, jeśli bitwa dzieje się na zbiorniku wodnym (w wodzie, na pokładzie okrętu). Efektu można użyć 3 razy na dzień.",
+          "bonus": 5
         }
       ],
       "pageEnd": 189
@@ -702,11 +802,13 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
@@ -727,15 +829,18 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces, pozwala na identyfikację rodzaju energii"
+          "text": "+ 10 szansy na sukces, pozwala na identyfikację rodzaju energii",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 5 szansy na sukces; pozwala na wyczucie śladów Energii z przeszłości"
+          "text": "+ 5 szansy na sukces; pozwala na wyczucie śladów Energii z przeszłości",
+          "bonus": 5
         }
       ]
     },
@@ -752,11 +857,13 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
@@ -777,11 +884,13 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 5 szansy na sukces"
+          "text": "+ 5 szansy na sukces",
+          "bonus": 5
         },
         {
           "rank": 3,
@@ -802,11 +911,13 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
@@ -828,11 +939,13 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
@@ -853,11 +966,13 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
@@ -878,15 +993,18 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "+ 10 szansy na sukces"
+          "text": "+ 10 szansy na sukces",
+          "bonus": 10
         }
       ],
       "pageEnd": 191
@@ -912,15 +1030,18 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK"
+          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK"
+          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: POZIOM 5"
+          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: POZIOM 5",
+          "bonus": 10
         }
       ]
     },
@@ -945,15 +1066,18 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK"
+          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK"
+          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: POZIOM 5"
+          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: POZIOM 5",
+          "bonus": 10
         }
       ]
     },
@@ -978,15 +1102,18 @@
       "ranks": [
         {
           "rank": 1,
-          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK"
+          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK",
+          "bonus": 10
         },
         {
           "rank": 2,
-          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK"
+          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: BRAK",
+          "bonus": 10
         },
         {
           "rank": 3,
-          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: POZIOM 5"
+          "text": "2 PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI: POZIOM 5",
+          "bonus": 10
         }
       ]
     },

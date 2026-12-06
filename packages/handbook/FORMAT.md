@@ -80,6 +80,10 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
 - Tiers/sections of a path or advanced book hang under that path, not next to the class's own
   same-named ones (`struct-sibling-duplicate`).
 
+## Skills
+- Skill `ranks[]` can carry an incremental chance bonus as `bonus` (non-negative number, omit when unspecified).
+- `bonus` is the chance (or UM for Sztuka Magiczna) a rank adds; MBB/MBS/SM use 10 per rank (PDF p.15: rank × 10; SM's scale is not printed, kept at 10 like MBB/MBS).
+
 ## Grants (engine rule data)
 What a race, origin, class, path option, talent or ability gives a character lives in
 `packages/handbook/grants.json`, keyed by entry id (types and semantics: `src/grants.ts`). It is
@@ -231,6 +235,24 @@ Manual links win over auto-links; search and previews see only the visible text 
   `fields` for time/requirements/effect labels. `ingredient.fields` for rarity, price, where found.
 - For alternative recipes use `recipe.ingredientVariants` in place of `recipe.ingredients`.
   Each inner list contains the full set required for one variant, including any shared ingredients.
+- Potions (`category: "mikstura"`) also carry `alchemy: { circle, imageSrc, ingredients, alternativeIngredients?, weight? }`.
+  Circle 0 is the table of specific potions. Each input is `{ ingredientId, amount }` for a plant
+  or `{ recipeId, amount }` for a brewed potion, using an existing handbook id and a positive
+  whole quantity. Include the input ids in `refs`. With alternatives, `ingredients` is the first
+  printed list and each `alternativeIngredients` list is a complete substitute in PDF order.
+  Keep the verbatim lists for wiki display. The optional weight overrides the default 0.25
+  (p. 420). `imageSrc` points to an existing sheet icon in `/potions/`.
+- Herbalism plants carry `alchemy: { commonness, imageSrc, whereToFind?, harvestChecks? }`.
+  `commonness` is the numeric part of `fields.Pospolitość`. Location, context and harvest checks
+  use the wording of the terrain column. `imageSrc` points to a sheet icon in `/ingredients/`.
+  Each plant weighs 0.05 (p. 420).
+- Herbalizm quest abilities carry `alchemyPerkId`, the existing save key used to track their
+  unlocked perk. The quest text and optional `minLevel` stay on the ability. Standing bonuses
+  from completing the quest live in `grants.json`, keyed by quest ability id. Search-roll
+  adjustments, additional plants and rerolls stay in `quest.reward`.
+- `ability-text.json` includes `alchemy.recipes`, `alchemy.ingredients` and `alchemy.quests`
+  keyed by handbook id. The generator combines the metadata with names, prose, PU prices,
+  effective potion weights and quest task/reward text; reward grants remain in `grants.json`.
 
 ## Illustrations
 

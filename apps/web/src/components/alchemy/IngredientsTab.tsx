@@ -1,15 +1,11 @@
 import { IngredientCard } from "@/components/alchemy/IngredientCard";
-import { ALCHEMY_INGREDIENTS } from "@/data/alchemy";
+import { ALCHEMY_INGREDIENTS } from "@/domain/alchemy/handbookAlchemy";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import type { AlchemyIngredientDefinition } from "@/types/alchemy";
 import { Group, Stack } from "@/ui";
 import { SegmentedControl, TextInput } from "@mantine/core";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
-
-const INGREDIENTS: AlchemyIngredientDefinition[] =
-  Object.values(ALCHEMY_INGREDIENTS);
 
 export function IngredientsTab() {
   const ingredientStockById = useCharacterStore(
@@ -23,7 +19,7 @@ export function IngredientsTab() {
   const [, startSearchTransition] = useTransition();
 
   const filteredIngredients = useMemo(() => {
-    const visible = INGREDIENTS.filter(
+    const visible = ALCHEMY_INGREDIENTS.filter(
       (ingredient) =>
         ingredientVisibility !== "owned" ||
         (ingredientStockById[ingredient.id] ?? 0) > 0,

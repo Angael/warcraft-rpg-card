@@ -10,10 +10,7 @@ import {
   getCriticalDamageMultiplier,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import {
-  getSkillRankByKey,
-  getSkillRankByName,
-} from "@/lib/skillReferenceData";
+import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 /**
@@ -127,13 +124,13 @@ export function AttackTile() {
   const agy = getCharacteristicTotal("AGY");
   const per = getCharacteristicTotal("PER");
   const { skillRanks } = useDerivedCharacter();
-  const mbbRank = getSkillRankByName(
+  const mbbRank = getSkillRankByKey(
     skillRanks,
-    "Mistrzostwo Broni Białej (MBB)",
+    "skill:mistrzostwo_broni_bialej",
   );
-  const mbsRank = getSkillRankByName(
+  const mbsRank = getSkillRankByKey(
     skillRanks,
-    "Mistrzostwo Broni Strzeleckiej (MBS)",
+    "skill:mistrzostwo_broni_strzeleckiej",
   );
 
   const meleeHit = calculateWeaponHitCalculation(
@@ -170,7 +167,7 @@ export function AttackTile() {
   );
 
   const improvisedHitChance = Math.floor(ws + mbbRank * 10 - 10);
-  const athleticsRank = getSkillRankByKey(skillRanks, "atletyka");
+  const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
   const chargeDamageBonus = calculateChargeDamageBonus(agy, athleticsRank);
   const chargeDivisor = getAthleticsBonuses(athleticsRank).chargeDamageDivisor;
   const shotRange = calculateShotRange(per);

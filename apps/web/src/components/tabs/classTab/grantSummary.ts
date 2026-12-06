@@ -9,7 +9,7 @@ import {
   handbookAbility,
   handbookSchool,
 } from "@/domain/abilities/handbookAbilities";
-import { handbookGrantsFor, skillKeyOf } from "@/domain/engine/handbookGrants";
+import { handbookGrantsFor } from "@/domain/engine/handbookGrants";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import {
   type ChoiceOptionGrant,
@@ -44,10 +44,6 @@ const POOL_LABEL: Record<GrantPointPool, string> = {
 };
 
 const signed = (amount: number) => `${amount >= 0 ? "+" : ""}${amount}`;
-const skillName = (skillId: string) => {
-  const key = skillKeyOf(skillId);
-  return key ? getSkillNameByKey(key) : skillId;
-};
 const abilityName = (abilityId: string) =>
   handbookAbility(abilityId)?.name ?? abilityId;
 const schoolName = (schoolId: string) =>
@@ -60,13 +56,15 @@ const summarize = (
 ): GrantSummary[] => {
   switch (grant.kind) {
     case "skillRank":
-      return [{ label: `${skillName(grant.skillId)} (${grant.rank})` }];
+      return [{ label: `${getSkillNameByKey(grant.skillId)} (${grant.rank})` }];
     case "skillRankIncrease":
-      return [{ label: `${skillName(grant.skillId)} +${grant.levels} poz.` }];
+      return [
+        { label: `${getSkillNameByKey(grant.skillId)} +${grant.levels} poz.` },
+      ];
     case "skillChance":
       return [
         {
-          label: `${skillName(grant.skillId)}: szansa ${signed(grant.amount)}`,
+          label: `${getSkillNameByKey(grant.skillId)}: szansa ${signed(grant.amount)}`,
         },
       ];
     case "ability":

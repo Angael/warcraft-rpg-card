@@ -4,7 +4,8 @@
  * Keep out: component rendering and store mutation logic.
  */
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
-import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import type { DerivedCharacter } from "@/domain/engine/derive";
 import {
   type AlchemyRecipePuEntry,
   calculateAlchemyRecipePuSpending,
@@ -70,6 +71,7 @@ export interface ComputedPUSpending {
 
 export const calculateComputedPUSpending = (
   character: Character,
+  derived: DerivedCharacter = deriveCharacter(character),
 ): ComputedPUSpending => {
   const characteristicDetails: ComputedPUSpending["details"]["characteristics"] =
     Object.entries(character.characteristics).map(
@@ -95,16 +97,16 @@ export const calculateComputedPUSpending = (
 
   // Skill rank, grants and PU paid come from the engine; levels a grant covers
   // or that are stranded above a gap are refunded (not in paidCost).
-  const derivedSkills = deriveFromV1(character).skills;
+  const derivedSkills = derived.skills;
   for (const reference of SKILL_REFERENCES) {
-    const skill = derivedSkills[reference.key];
+    const skill = derivedSkills[reference.id];
     if (!skill) continue;
     const paidCost = skill.puSpent;
     if (reference.category === "battle") battleSkills += paidCost;
     else if (reference.category === "basic") basicSkills += paidCost;
     else advancedSkills += paidCost;
     skillDetails.push({
-      skillKey: reference.key,
+      skillKey: reference.id,
       category: reference.category,
       rank: skill.baseRank,
       grantedRank: Math.min(skill.baseRank, skill.grantedRank),
@@ -118,9 +120,7 @@ export const calculateComputedPUSpending = (
   // cost from spending. The bought flag can then take effect if the grant goes away.
   const engineGranted = new Set<string>();
   const legacyHeld = new Set<string>();
-  for (const derivedAbility of Object.values(
-    deriveFromV1(character).abilities,
-  )) {
+  for (const derivedAbility of Object.values(derived.abilities)) {
     const target = derivedAbility.legacy
       ? legacyHeld
       : derivedAbility.grantedBy.length > 0
@@ -154,14 +154,17 @@ export const calculateComputedPUSpending = (
   );
 
   const { points: derivedPoints, startingDuplicateRefunds: duplicateRefund } =
-    deriveFromV1(character);
+    derived;
   // The class's "+N PU na wybrane umiejętności podstawowe" is a handbook
   // `freeBasicPu` grant on the class entry, already in derivedPoints.
   const totalBasicPU = calculateTotalBasicPU(
     character.experience.level,
     derivedPoints.freeBasicPu.total + duplicateRefund.basic,
   );
-  const alchemyRecipeSpending = calculateAlchemyRecipePuSpending(character);
+  const alchemyRecipeSpending = calculateAlchemyRecipePuSpending(
+    character,
+    derived,
+  );
   // Why: basic-skill upgrades have a dedicated pool; general PU should only
   // pay for the part that exceeds currently available basic PU.
   const spentBasicPU = Math.min(basicSkills, totalBasicPU);
@@ -216,14 +219,15 @@ export interface PuPool {
 /** General + basic PU pools (total, spent, remaining) for the character's current level. */
 export const calculatePuPools = (
   character: Character,
+  derived: DerivedCharacter = deriveCharacter(character),
 ): { general: PuPool; basic: PuPool } => {
-  const spending = calculateComputedPUSpending(character);
+  const spending = calculateComputedPUSpending(character, derived);
   // Why: duplicate starting skills (race vs class) refund PU — basic into the
   // basic pool, battle/advanced into general PU (handbook creation step 3).
   // Engine values (#35): handbook PU grants, the v1 "ability or PU" option,
   // and legacy floors from the save's ledger.
   const { points: derivedPoints, startingDuplicateRefunds: duplicateRefund } =
-    deriveFromV1(character);
+    derived;
   const grantedGeneralPU = derivedPoints.generalPu.total;
   const generalTotal =
     calculateTotalPU(character.experience.level) +
@@ -259,6 +263,7 @@ export interface SkillRefund {
  * stranded above a gap. Already left out of calculateComputedPUSpending.
  */
 export const calculateSkillRefunds = (character: Character): SkillRefund[] =>
-  Object.entries(deriveFromV1(character).skills).flatMap(([skillKey, skill]) =>
-    skill.refunds.map((refund) => ({ skillKey, ...refund })),
+  Object.entries(deriveCharacter(character).skills).flatMap(
+    ([skillKey, skill]) =>
+      skill.refunds.map((refund) => ({ skillKey, ...refund })),
   );

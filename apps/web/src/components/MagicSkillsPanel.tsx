@@ -4,7 +4,7 @@ import {
   calculateUM,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { getSkillRankByName } from "@/lib/skillReferenceData";
+import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { isClassId } from "@/types/enums";
@@ -30,7 +30,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const cha = getCharacteristicTotal("CHA");
   const sta = getCharacteristicTotal("STA");
   const intValue = getCharacteristicTotal("INT");
-  const smRank = getSkillRankByName(skills, "Sztuka Magiczna (SM)");
+  const smRank = getSkillRankByKey(skills, "skill:sztuka_magiczna");
   const smFromRank = smRank * 10;
 
   const knownClassId = isClassId(classId) ? classId : null;

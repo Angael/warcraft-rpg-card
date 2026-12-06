@@ -8,7 +8,7 @@
  * Rank increases ("+1 level") are free levels that fill the lowest levels
  * neither granted nor bought, so they never refund a purchase.
  * Use in: derive() (and through it shadow mode). The sheet, battle view and PU
- * spending read it through ./fromV1.ts (deriveFromV1 / useDerivedCharacter).
+ * spending read it through ./characterDerived.ts (deriveCharacter / useDerivedCharacter).
  * Keep out: collecting grants (derive.ts), reading v1 saves (inputs.ts), UI.
  */
 import { calculateSkillChance } from "@/lib/calculations";
@@ -171,15 +171,15 @@ const deriveSkill = (
   reference: SkillReference,
   inputs: SkillsInputs,
 ): DerivedSkill => {
-  const grantedBy = inputs.grants[reference.key] ?? [];
+  const grantedBy = inputs.grants[reference.id] ?? [];
   const grantedRank = grantedBy.reduce(
     (max, part) => Math.max(max, part.amount),
     0,
   );
-  const bought = [...new Set(inputs.boughtLevels[reference.key] ?? [])].sort(
+  const bought = [...new Set(inputs.boughtLevels[reference.id] ?? [])].sort(
     (a, b) => a - b,
   );
-  const grantedIncreases = inputs.increases[reference.key] ?? [];
+  const grantedIncreases = inputs.increases[reference.id] ?? [];
   const { baseRank, freeLevels, boughtLevels } = placeSkillLevels(
     grantedRank,
     grantedIncreases.reduce((total, part) => total + part.amount, 0),
@@ -220,12 +220,12 @@ const deriveSkill = (
 
   const rankModifiers: SkillBreakdown = { total: 0, parts: [] };
   const chanceBonus: SkillBreakdown = {
-    total: inputs.chanceGrants[reference.key]?.total ?? 0,
-    parts: [...(inputs.chanceGrants[reference.key]?.parts ?? [])],
+    total: inputs.chanceGrants[reference.id]?.total ?? 0,
+    parts: [...(inputs.chanceGrants[reference.id]?.parts ?? [])],
   };
   for (const modifier of inputs.modifiers) {
     const { target } = modifier;
-    if (target.kind !== "skill" || target.skillKey !== reference.key) continue;
+    if (target.kind !== "skill" || target.skillKey !== reference.id) continue;
     const breakdown = target.aspect === "rank" ? rankModifiers : chanceBonus;
     breakdown.parts.push(modifierPart(modifier));
     breakdown.total += modifier.amount;
@@ -277,7 +277,7 @@ export const deriveSkills = (
 ): Record<SkillKey, DerivedSkill> =>
   Object.fromEntries(
     SKILL_REFERENCES.map((reference) => [
-      reference.key,
+      reference.id,
       deriveSkill(reference, inputs),
     ]),
   );
