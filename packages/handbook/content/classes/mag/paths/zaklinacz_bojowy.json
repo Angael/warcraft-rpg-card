@@ -1,0 +1,271 @@
+{
+  "path": {
+    "id": "classPath:mag:zaklinacz_bojowy",
+    "kind": "classPath",
+    "name": "Zaklinacz Bojowy",
+    "page": 170,
+    "images": [
+      {
+        "src": "/wiki/images/classPath/mag_zaklinacz_bojowy.avif",
+        "page": 170,
+        "width": 610,
+        "height": 506
+      },
+      {
+        "src": "/wiki/images/classPath/mag_zaklinacz_bojowy_02.avif",
+        "page": 170,
+        "width": 515,
+        "height": 447
+      }
+    ],
+    "text": "",
+    "classId": "class:mag"
+  },
+  "levels": [
+    {
+      "level": {
+        "id": "pathLevel:mag:zaklinacz_bojowy:1",
+        "kind": "pathLevel",
+        "name": "Poziom 1",
+        "page": 170,
+        "text": "",
+        "classPathId": "classPath:mag:zaklinacz_bojowy",
+        "level": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:1:zaklinanie_bojowe",
+          "kind": "pathOption",
+          "name": "Zaklinanie Bojowe",
+          "page": 170,
+          "text": "na początku walki, możesz objąć elementy pancerza jednego sojusznika (nie siebie) jednym typem poznanego Zaklęcia z Księgi Zaklinania. Użycie Zaklęcia Kręgu II i III zawiera w sobie również ulepszenia wcześniejszych kręgów danego rodzaju. Zaklinanie Bojowe kosztuje 4 Energii i 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], nie posiada standardowego kosztu, czasu nakładania ani wymagań, ale znika po minucie poza walką. Można użyć Zaklinania Bojowego na standardowo zaklętym ekwipunku bez utraty pierwotnych wzmocnień.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 1
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:1:rozpoczynasz_gre_ze_zdolnoscia_zaklinanie_z",
+          "kind": "pathOption",
+          "name": "Rozpoczynasz grę ze zdolnością „Zaklinanie” z",
+          "page": 170,
+          "text": "Księgi Magii Uniwersalnej.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 1
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:1:mistyk",
+          "kind": "pathOption",
+          "name": "Mistyk",
+          "page": 170,
+          "text": "za każdy wykupiony poziom „Mistycyzmu” otrzymujesz 1 PU do wydania na zdolności z Księgi Zaklinania, +1 INT oraz +2 UM.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:zaklinacz_bojowy:4",
+        "kind": "pathLevel",
+        "name": "Poziom 4",
+        "page": 170,
+        "text": "",
+        "classPathId": "classPath:mag:zaklinacz_bojowy",
+        "level": 4,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:4:tajemna_doskonalosc",
+          "kind": "pathOption",
+          "name": "Tajemna Doskonałość",
+          "page": 170,
+          "text": "roztaczasz wokół siebie magiczną aurę. Wszyscy sojusznicy Zaklinacza w promieniu 5j. od niego otrzymują +5 INT.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 4
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:4:runiczne_gniazda",
+          "kind": "pathOption",
+          "name": "Runiczne Gniazda",
+          "page": 170,
+          "text": "możesz zaklinać pancerz na tułów dwoma różnymi rodzajami Zaklęć, bez niszczenia pierwotnego efektu. Drugie Zaklęcie nie może być ulepszane zaklęciami z wyższych kręgów, nie liczy się również do limitu Zaklęć z Zaklinania Bojowego.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 4
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:4:magiczny_splot",
+          "kind": "pathOption",
+          "name": "Magiczny Splot",
+          "page": 170,
+          "text": "po użyciu Zaklinania Bojowego, możesz dodatkowo użyć 4 Energii i uwspólnić zasoby Energii twoje i celu. Oboje korzystacie ze wspólnej puli sumy waszych Energii. Nie można użyć na celu, który nie korzysta z Energii.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:zaklinacz_bojowy:12",
+        "kind": "pathLevel",
+        "name": "Poziom 12",
+        "page": 170,
+        "text": "",
+        "classPathId": "classPath:mag:zaklinacz_bojowy",
+        "level": 12,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:12:zaklecie_ofensywne",
+          "kind": "pathOption",
+          "name": "Zaklęcie ofensywne",
+          "page": 170,
+          "text": "możesz dopłacić 3 Energii, by Zaklinanie Bojowe nałożyło na cel efekt, który będzie zwiększał obrażenia celu o 1.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 12
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:12:zaklecie_defensywne",
+          "kind": "pathOption",
+          "name": "Zaklęcie defensywne",
+          "page": 170,
+          "text": "możesz dopłacić 3 Energii, by Zaklinanie Bojowe zwiększyło Pancerz celu o 1.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 12
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:12:zaklecie_leczace",
+          "kind": "pathOption",
+          "name": "Zaklęcie leczące",
+          "page": 170,
+          "text": "możesz dopłacić 3 Energii, by Zaklinanie Bojowe nałożyło na cel efekt, który będzie przywracał mu na koniec każdej tury 1d4-1 Życia.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 12
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:12:zaklecie_rozszerzone",
+          "kind": "pathOption",
+          "name": "Zaklęcie rozszerzone",
+          "page": 170,
+          "text": "możesz dopłacić 3 Energii, by Zaklinanie Bojowe objęło również bronie celu.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 12
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:zaklinacz_bojowy:16",
+        "kind": "pathLevel",
+        "name": "Poziom 16",
+        "page": 170,
+        "text": "",
+        "classPathId": "classPath:mag:zaklinacz_bojowy",
+        "level": 16
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:16:transmogryfikacja",
+          "kind": "pathOption",
+          "name": "Transmogryfikacja",
+          "page": 170,
+          "text": "zyskujesz dostęp do potężnej magii, mogącej drastycznie zmieniać wygląd przedmiotów, za koszt pyłu lub kryształów magicznych, według tabeli.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 16,
+          "refs": ["table:tabela_transmogryfikacji"]
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:16:przekuwanie",
+          "kind": "pathOption",
+          "name": "Przekuwanie",
+          "page": 170,
+          "text": "możesz zmieniać bonus przedmiotu do wybranej statystyki na wybraną dowolną statystykę (poza WS i BS), o wartości zmniejszonej o 1. Zmiana jednej statystyki wymaga 30 minut pracy i 1 j. Pyłu Magicznego.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 16
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:zaklinacz_bojowy:21",
+        "kind": "pathLevel",
+        "name": "Poziom 21",
+        "page": 170,
+        "text": "",
+        "classPathId": "classPath:mag:zaklinacz_bojowy",
+        "level": 21,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:21:wybuch_zaklec",
+          "kind": "pathOption",
+          "name": "Wybuch Zaklęć",
+          "page": 170,
+          "text": "cel Zaklinania Bojowego może wysadzić Zaklęcia, tracąc bonusy z Zaklinania Bojowego, by zadać 1d4+1 obrażeń magicznych w rozbłysku za każdy zaklęty przedmiot. [0,5 tury, akcja pewna typu „inne”]",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 21
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:21:symulakrum",
+          "kind": "pathOption",
+          "name": "Symulakrum",
+          "page": 170,
+          "text": "cel twojego Zaklinania Bojowego może korzystać z dwóch wybranych, wykupionych przez Ciebie zdolności pasywnych.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 21
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:21:ulepszone_zaklinanie_bojowe",
+          "kind": "pathOption",
+          "name": "Ulepszone Zaklinanie Bojowe",
+          "page": 170,
+          "text": "możesz wybrać dodatkowy cel Zaklinania Bojowego na początku walki, za dopłatą 3 Energii.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 21
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:zaklinacz_bojowy:9",
+        "kind": "pathLevel",
+        "name": "Poziom 9",
+        "page": 170,
+        "text": "",
+        "classPathId": "classPath:mag:zaklinacz_bojowy",
+        "level": 9,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:9:pieczec_lodu",
+          "kind": "pathOption",
+          "name": "Pieczęć Lodu",
+          "page": 170,
+          "text": "po użyciu zdolności z Księgi Lodu, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by spowolnić [2,1] wszystkich wrogów w zasięgu 4j. wokół celu Zaklinania Bojowego.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 9
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:9:pieczec_tajemna",
+          "kind": "pathOption",
+          "name": "Pieczęć Tajemna",
+          "page": 170,
+          "text": "po użyciu zdolności z Księgi Mocy Tajemnych, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by przywrócić sobie oraz celowi twojego Zaklinania Bojowego 1d4 Energii.",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 9
+        },
+        {
+          "id": "pathOption:mag:zaklinacz_bojowy:9:pieczec_ognia",
+          "kind": "pathOption",
+          "name": "Pieczęć Ognia",
+          "page": 170,
+          "text": "po użyciu zdolności z Księgi Ognia, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by zadać wszystkim wrogom w rozbłysku wokół celu twojego Zaklinania Bojowego 1d4+2 obrażeń natychmiastowych [[przebijających|keyword:przebijajace]].",
+          "classPathId": "classPath:mag:zaklinacz_bojowy",
+          "level": 9
+        }
+      ]
+    }
+  ]
+}

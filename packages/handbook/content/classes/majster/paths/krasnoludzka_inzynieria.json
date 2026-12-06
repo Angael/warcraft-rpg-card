@@ -1,0 +1,249 @@
+{
+  "path": {
+    "id": "classPath:majster:krasnoludzka_inzynieria",
+    "kind": "classPath",
+    "name": "Krasnoludzka Inżynieria",
+    "page": 175,
+    "images": [
+      {
+        "src": "/wiki/images/classPath/majster_krasnoludzka_inzynieria.avif",
+        "page": 175,
+        "width": 580,
+        "height": 651
+      },
+      {
+        "src": "/wiki/images/classPath/majster_krasnoludzka_inzynieria_02.avif",
+        "page": 175,
+        "width": 563,
+        "height": 432
+      },
+      {
+        "src": "/wiki/images/classPath/majster_krasnoludzka_inzynieria_03.avif",
+        "page": 175,
+        "width": 551,
+        "height": 659
+      }
+    ],
+    "text": "",
+    "classId": "class:majster"
+  },
+  "levels": [
+    {
+      "level": {
+        "id": "pathLevel:majster:krasnoludzka_inzynieria:1",
+        "kind": "pathLevel",
+        "name": "Poziom 1",
+        "page": 175,
+        "text": "",
+        "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+        "level": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:1:dary_kuzni",
+          "kind": "pathOption",
+          "name": "Dary Kuźni",
+          "page": 175,
+          "text": "masz możliwość wzmocnienia przedmiotów swoich i sojuszników (według tabeli). Kiedy Majster awansuje na kolejny poziom, ma możliwość wymiany jednego znanego Wzmocnienia na inne dostępne. Wzmocnienie przedmiotu wymaga przebywania w Kuźni przez określony czas [podany przy opisie wzmocnienia]. Otrzymuje dodatkowo wzmocnienie „Kowal”, które nie wlicza się do limitu z tabeli. Nie można wielokrotnie wzmocnić jednego przedmiotu.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 1,
+          "refs": ["table:wzmocnienia_kleryka_kuzni"]
+        },
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:1:wyliczona_stabilnosc",
+          "kind": "pathOption",
+          "name": "Wyliczona Stabilność",
+          "page": 175,
+          "text": "obrażenia zadawane zdolnościami z ksiąg Majstra oraz „Projektami” z Księgi Technologii są zmniejszone o 1. Jednocześnie zwiększa ich szansę na sukces i aktywację o 10. Ignorujesz negatywne efekty przy rzutach 99 i 100.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 1
+        },
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:1:opt_3",
+          "kind": "pathOption",
+          "name": "+2 STR, +2 PER",
+          "page": 175,
+          "text": "+2 STR, +2 PER",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "STR",
+              "amount": 2
+            },
+            {
+              "kind": "characteristic",
+              "stat": "PER",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:krasnoludzka_inzynieria:3",
+        "kind": "pathLevel",
+        "name": "Poziom 3",
+        "page": 175,
+        "text": "",
+        "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+        "level": 3
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:3:rozwijajace_odkrycia",
+          "kind": "pathOption",
+          "name": "Rozwijające odkrycia",
+          "page": 175,
+          "text": "odnalezienie przedmiotu rzadkości \"Artefakt\" lub wyższej, albo związanego z historią istot wykutych przez tytanów, zapewnia +25 doświadczenia [max 1 raz na sesję].",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 3
+        },
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:3:metalurg",
+          "kind": "pathOption",
+          "name": "Metalurg",
+          "page": 175,
+          "text": "elementy pancerza objęte Wzmocnieniami Kuźni otrzymują +0,25 Pancerza. Otrzymujesz zdolność „Znawca Metali” z Księgi Technologii.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 3,
+          "grants": [
+            {
+              "kind": "ability",
+              "abilityId": "ability:ksiega_technologii:znawca_metali"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:krasnoludzka_inzynieria:7",
+        "kind": "pathLevel",
+        "name": "Poziom 7",
+        "page": 175,
+        "text": "",
+        "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+        "level": 7,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:7:specjalizacja_bron_palna",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Broń palna",
+          "page": 175,
+          "text": "efekt dodatkowy broni palnej (z Suplementu Przedmiotów) nie zabiera dodatkowej amunicji i zadaje podwójne obrażenia.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 7
+        },
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:7:specjalizacja_bron_biala",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Broń biała",
+          "page": 175,
+          "text": "zwiększa szansę na trafienie krytyczne podczas ataku bronią do walki wręcz o 3%. „Cios Techniczny” w zakresie trafienia krytycznego zadaje dodatkowo +1/15 PER obrażeń.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 7
+        },
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:7:specjalizacja_materialy_wybuchowe",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Materiały wybuchowe",
+          "page": 175,
+          "text": "przy niepowodzeniu na rzut granatem, upada on o 1j. bliżej celu.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 7
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:krasnoludzka_inzynieria:13",
+        "kind": "pathLevel",
+        "name": "Poziom 13",
+        "page": 175,
+        "text": "",
+        "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+        "level": 13,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:13:rozkladane_barykowadlo",
+          "kind": "pathOption",
+          "name": "Rozkładane Barykowadło",
+          "page": 175,
+          "text": "„Projekt: Rozkładana Barykada” może służyć jako kowadło i liczy się (na potrzeby tworzenia Wzmocnień) jako kuźnia. Życie twoich barykad wzrasta o 15.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 13
+        },
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:13:na_mozdzierze",
+          "kind": "pathOption",
+          "name": "„Na Moździerze!”",
+          "page": 175,
+          "text": "otrzymujesz Wzmocnienie „Modyfikacja: Moździerz”, które nie wlicza się do limitu z tabeli. Możesz zmodyfikować tak dowolną dwuręczną broń palną, jednak tylko Ty możesz z niej korzystać. Możesz użyć granatu podczas strzału podstawowego z moździerza.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 13
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:krasnoludzka_inzynieria:17",
+        "kind": "pathLevel",
+        "name": "Poziom 17",
+        "page": 175,
+        "text": "",
+        "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+        "level": 17,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:17:sila_prochu",
+          "kind": "pathOption",
+          "name": "Siła prochu",
+          "page": 175,
+          "text": "trafienia krytyczne bronią palną powodują zmniejszenie kosztu Energii „Energii Naboju” i „Genialnego Strzału” o 1.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 17
+        },
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:17:rozgrzane_tloki",
+          "kind": "pathOption",
+          "name": "Rozgrzane Tłoki",
+          "page": 175,
+          "text": "każda aktywacja „Mechanizmu: Stacji” zwiększa szansę na aktywację wszystkich „Mechanizmów: Stacji” w zasięgu 5 j. od aktywowanej stacji o 5. Kumuluje się do 2 razy.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 17
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:krasnoludzka_inzynieria:22",
+        "kind": "pathLevel",
+        "name": "Poziom 22",
+        "page": 175,
+        "text": "",
+        "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+        "level": 22
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:krasnoludzka_inzynieria:22:krasnoludzkie_wynalazki",
+          "kind": "pathOption",
+          "name": "Krasnoludzkie wynalazki",
+          "page": 175,
+          "text": "możesz stworzyć Golema Kuźni, Żyrokopter i Czołg Parowy. Stworzenie każdego z nich zajmuje 12 godzin i wymaga surowców o koszcie 15 złotych monet. Możesz jednocześnie kontrolować 1 Golema Kuźni.",
+          "classPathId": "classPath:majster:krasnoludzka_inzynieria",
+          "level": 22
+        }
+      ]
+    }
+  ]
+}

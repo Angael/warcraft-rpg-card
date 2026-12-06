@@ -1,0 +1,311 @@
+{
+  "path": {
+    "id": "classPath:wojownik:zwojownik",
+    "kind": "classPath",
+    "name": "Zwojownik",
+    "page": 69,
+    "images": [
+      {
+        "src": "/wiki/images/classPath/wojownik_zwojownik.avif",
+        "page": 69,
+        "width": 547,
+        "height": 677
+      },
+      {
+        "src": "/wiki/images/classPath/wojownik_zwojownik_02.avif",
+        "page": 69,
+        "width": 519,
+        "height": 697
+      }
+    ],
+    "text": "",
+    "classId": "class:wojownik"
+  },
+  "levels": [
+    {
+      "level": {
+        "id": "pathLevel:wojownik:zwojownik:1",
+        "kind": "pathLevel",
+        "name": "Poziom 1",
+        "page": 69,
+        "text": "",
+        "classPathId": "classPath:wojownik:zwojownik",
+        "level": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:zwojownik:1:pioro_silniejsze_od_miecza",
+          "kind": "pathOption",
+          "name": "Pióro silniejsze od miecza",
+          "page": 69,
+          "text": "otrzymujesz dostęp do Księgi Inskrypcji oraz 4 PU do wydania na jej zawartość. Tracisz jednak dostęp do [[pancerzy|keyword:pancerz]] ciężkich.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:ksiega_inskrypcji_krag_i"
+            }
+          ]
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:1:kompetencje_na_pismie",
+          "kind": "pathOption",
+          "name": "Kompetencje na piśmie",
+          "page": 69,
+          "text": "obok Gniewu, zyskujesz również zasoby [[Energii|keyword:energia]]. Twoja Energia jest równa 5+1/5 poziomu+1/10 SPT. Możesz wykupywać zdolności zdolności 1-wszego Kręgu Maga. Nie możesz jednak dowolnie ich używać, a jedynie tworzyć zwoje na ich podstawie.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 1
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:1:zasob_wiedzy",
+          "kind": "pathOption",
+          "name": "Zasób wiedzy",
+          "page": 69,
+          "text": "Zwojownik może wykonywać zwoje o łącznej wartości 1/10 INT + 1/5 poziomu Pyłu Magicznego dziennie, bez zużycia Pyłu.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 1
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:1:opt_4",
+          "kind": "pathOption",
+          "name": "+4 CHA, +2 STA",
+          "page": 69,
+          "text": "+4 CHA, +2 STA",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "CHA",
+              "amount": 4
+            },
+            {
+              "kind": "characteristic",
+              "stat": "STA",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:zwojownik:4",
+        "kind": "pathLevel",
+        "name": "Poziom 4",
+        "page": 69,
+        "text": "",
+        "classPathId": "classPath:wojownik:zwojownik",
+        "level": 4
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:zwojownik:4:pisarz_zawodowy",
+          "kind": "pathOption",
+          "name": "Pisarz zawodowy",
+          "page": 69,
+          "text": "skraca czas potrzebny na spisywanie zwojów do 20 min. Twoja Inteligencja rośnie o 5+1/5 STR.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 4
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:4:gniewne_czary",
+          "kind": "pathOption",
+          "name": "Gniewne czary",
+          "page": 69,
+          "text": "Zwojownik może rzucać zaklęcia ze zwojów zarówno za pomocą [[Energii|keyword:energia]] jak i Gniewu. Zdolność rzucona z uzyciem co najmniej 1 Gniewu, ma szansę na sukces zwiększoną o 10. Zadanie obrażeń za pomocą zwoju generuje 1 Gniewu.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 4
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:4:opt_3",
+          "kind": "pathOption",
+          "name": "+2 SPT",
+          "page": 69,
+          "text": "+2 SPT",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 4,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "SPT",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:zwojownik:7",
+        "kind": "pathLevel",
+        "name": "Poziom 7",
+        "page": 69,
+        "text": "",
+        "classPathId": "classPath:wojownik:zwojownik",
+        "level": 7,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:zwojownik:7:pisarskie_oswiecenie",
+          "kind": "pathOption",
+          "name": "Pisarskie oświecenie",
+          "page": 69,
+          "text": "otrzymujesz dostęp do I i II Kręgu Księgi Światła Kapłana i 2 PU do wydania w ich obrębie. Nie możesz jednak dowolnie ich używać, a jedynie tworzyć zwoje na ich podstawie. Dodatkowo otrzymujesz +2 SPT.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 7,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "SPT",
+              "amount": 2
+            },
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:swiatlo_kaplana",
+              "maxCircle": 2
+            }
+          ]
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:7:kaligraficzna_rownowaga",
+          "kind": "pathOption",
+          "name": "Kaligraficzna równowaga",
+          "page": 69,
+          "text": "otrzymujesz dostęp do I i II Kręgu Księgi Równowagi Druida i 2 PU do wydania w ich obrębie. Nie możesz jednak dowolnie ich używać, a jedynie tworzyć zwoje na ich podstawie. Dodatkowo otrzymujesz +2 STA.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 7,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "STA",
+              "amount": 2
+            },
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:rownowaga",
+              "maxCircle": 2
+            }
+          ]
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:7:mroczne_natchnienie",
+          "kind": "pathOption",
+          "name": "Mroczne natchnienie",
+          "page": 69,
+          "text": "otrzymujesz dostęp do I i II Kręgu Księgi Cierpienia Czarnoksiężnika i 2 PU do wydania w ich obrębie. Nie możesz jednak dowolnie ich używać, a jedynie tworzyć zwoje na ich podstawie. Dodatkowo otrzymujesz +2 INT.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 7,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "INT",
+              "amount": 2
+            },
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:cierpienie",
+              "maxCircle": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:zwojownik:12",
+        "kind": "pathLevel",
+        "name": "Poziom 12",
+        "page": 69,
+        "text": "",
+        "classPathId": "classPath:wojownik:zwojownik",
+        "level": 12,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:zwojownik:12:szybki_zwoj",
+          "kind": "pathOption",
+          "name": "Szybki zwój",
+          "page": 69,
+          "text": "jeżeli zwojownik w ciągu tury zużył łącznie co najmniej 5 Gniewu lub [[Energii|keyword:energia]], czas rzucania kolejnego zwoju w tej lub kolejnej turze zmiejsza się o 0,5 tury.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 12
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:12:magia_i_miecz",
+          "kind": "pathOption",
+          "name": "Magia i miecz",
+          "page": 69,
+          "text": "po zadaniu przeciwnikowi obrażeń za pomocą ataku podstawowego, szansa na trafienie go za pomocą zdolności ze zwoju zwiększa się o 15. Zadanie przeciwnikowi obrażeń za pomocą zwoju, zwiększa szansę na trafienie [[atakiem podstawowym|keyword:atak_podstawowy]] o 15, do końca twojej kolejnej tury. Kumuluje się do 2 razy.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 12
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:zwojownik:18",
+        "kind": "pathLevel",
+        "name": "Poziom 18",
+        "page": 69,
+        "text": "",
+        "classPathId": "classPath:wojownik:zwojownik",
+        "level": 18
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:zwojownik:18:cialo_i_umysl",
+          "kind": "pathOption",
+          "name": "Ciało i Umysł",
+          "page": 69,
+          "text": "rzucenie zdolności ze zwoju zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] o 4% na 2 tury. Trafienie Krytyczne zmniejsza koszt użycia kolejnego zwoju o 1 [[Energii|keyword:energia]]. Oba efekty nie kumulują się.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 18
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:18:magiczny_okrzyk",
+          "kind": "pathOption",
+          "name": "Magiczny Okrzyk",
+          "page": 69,
+          "text": "podczas wykonywania Okrzyku, Zwojownik może dopłacić 2 [[Kondycji|keyword:kondycja]], aby przywrócić 1d4+1 [[Energii|keyword:energia]] sobie i swoim sojusznikom w zasięgu 2+1/10 CHA.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 18
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:zwojownik:22",
+        "kind": "pathLevel",
+        "name": "Poziom 22",
+        "page": 69,
+        "text": "",
+        "classPathId": "classPath:wojownik:zwojownik",
+        "level": 22
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:zwojownik:22:heroiczny_zwoj",
+          "kind": "pathOption",
+          "name": "Heroiczny Zwój",
+          "page": 69,
+          "text": "podczas używania „Heroicznego Rzutu” możesz rzucić przygotowanym zwojem. Bazowe obrażenia takiego zwoju wynoszą 1d4+1/10 INT. Po trafieniu przeciwnika, aktywuje się zdolność na nim zapisana, obierając za cel trafioną istotę.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 22
+        },
+        {
+          "id": "pathOption:wojownik:zwojownik:22:ulepszona_formula",
+          "kind": "pathOption",
+          "name": "Ulepszona Formuła",
+          "page": 69,
+          "text": "zdolności używane za pomocą twoich zwojów mogą zadawać obrażenia krytyczne.",
+          "classPathId": "classPath:wojownik:zwojownik",
+          "level": 22
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "path": {
+    "id": "classPath:majster:inzynieria_plagi",
+    "kind": "classPath",
+    "name": "Inżynieria Plagi",
+    "page": 177,
+    "images": [
+      {
+        "src": "/wiki/images/classPath/majster_inzynieria_plagi.avif",
+        "page": 177,
+        "width": 582,
+        "height": 397
+      },
+      {
+        "src": "/wiki/images/classPath/majster_inzynieria_plagi_02.avif",
+        "page": 177,
+        "width": 569,
+        "height": 723
+      }
+    ],
+    "text": "",
+    "classId": "class:majster"
+  },
+  "levels": [
+    {
+      "level": {
+        "id": "pathLevel:majster:inzynieria_plagi:1",
+        "kind": "pathLevel",
+        "name": "Poziom 1",
+        "page": 177,
+        "text": "",
+        "classPathId": "classPath:majster:inzynieria_plagi",
+        "level": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:inzynieria_plagi:1:zwlomiarz",
+          "kind": "pathOption",
+          "name": "Zwłomiarz",
+          "page": 177,
+          "text": "zyskujesz dostęp do Zakazanej Księgi Nekromancji. Otrzymujesz zdolność „Kolekcjoner Dusz” z tejże księgi. Tracisz dostęp do zdolności z Księgi Wsparcia.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "ability",
+              "abilityId": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz"
+            },
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:zakazana_ksiega_nekromancji"
+            },
+            {
+              "kind": "schoolLoss",
+              "schoolId": "abilitySchool:wsparcie"
+            }
+          ]
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:1:makabryczne_konstrukcje",
+          "kind": "pathOption",
+          "name": "Makabryczne konstrukcje",
+          "page": 177,
+          "text": "otrzymujesz zdolność „Recykling Golemów” (nawet jeśli nie spełniasz wymagań). Możesz używać tej zdolności na zwłokach, wykonując rzut na „Pierwszą Pomoc & Medycynę” zamiast „Mistycyzmu”.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 1
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:1:eksperymentator",
+          "kind": "pathOption",
+          "name": "Eksperymentator",
+          "page": 177,
+          "text": "otrzymujesz „Pierwsza Pomoc & Medycyna (1 i 2). Twoje UM zwiększa się o 2 za każdy poziom „Pierwszej Pomocy & Medycyny” oraz „Majsterkowania”.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "skillRank",
+              "skillId": "skill:pierwsza_pomoc_medycyna",
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:1:opt_4",
+          "kind": "pathOption",
+          "name": "+3 SPT, +5 Szaleństwa",
+          "page": 177,
+          "text": "+3 SPT, +5 [[Szaleństwa|keyword:szalenstwo]]",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "SPT",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:inzynieria_plagi:3",
+        "kind": "pathLevel",
+        "name": "Poziom 3",
+        "page": 177,
+        "text": "",
+        "classPathId": "classPath:majster:inzynieria_plagi",
+        "level": 3,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:inzynieria_plagi:3:aptekarz",
+          "kind": "pathOption",
+          "name": "Aptekarz",
+          "page": 177,
+          "text": "postać zyskuje dostęp do I i II kręgu Księgi Tajemnic Alchemicznych, oraz zdolności „Herbalizm” i „Prosta Trucizna” z tej Księgi. Trucizny z tej Księgi mogą zostać nałożona na bronie/amunicję, granaty i bomby, i działają po 4/8/12 turach.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 3,
+          "grants": [
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+              "maxCircle": 2
+            },
+            {
+              "kind": "ability",
+              "abilityId": "ability:ksiega_tajemnic_alchemicznych:herbalizm"
+            }
+          ]
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:3:miotacz_spreju",
+          "kind": "pathOption",
+          "name": "Miotacz Spreju",
+          "page": 177,
+          "text": "możesz zmodyfikować dwuręczną broń palną. Możesz użyć jej w sposób alternatywny, by zadała obrażenia natychmiastowe w stożku. Szansa na sukces tej akcji jest równa BS+MBS+10. Zajmuje ona 1 turę [akcja typu „Strzał”]. Załadowanie specjalnego specyfiku [wystarczającego na 1/10 INT użyć] do broni wymaga użycia 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]], składników o koszcie 5 srebra i 10 minut czasu.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:inzynieria_plagi:8",
+        "kind": "pathLevel",
+        "name": "Poziom 8",
+        "page": 177,
+        "text": "",
+        "classPathId": "classPath:majster:inzynieria_plagi",
+        "level": 8,
+        "choose": 2
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:inzynieria_plagi:8:znajomosc_anatomii",
+          "kind": "pathOption",
+          "name": "Znajomość Anatomii",
+          "page": 177,
+          "text": "„Naprawa Metalu” może zostać użyta na dowolnym celu. Jeśli celem jest nieumarły, otrzymuje uzdrowienie ze zdolności.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 8
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:8:gnijace_czesci",
+          "kind": "pathOption",
+          "name": "Gnijące części",
+          "page": 177,
+          "text": "zdolności wykorzystujące Złom ze zwłok zadają +1 obrażeń, a mechanizmy z niego wytworzone liczą się jako jednostki organiczne.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 8
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:8:pelne_zuzycie",
+          "kind": "pathOption",
+          "name": "Pełne zużycie",
+          "page": 177,
+          "text": "stworzenie „Ożywionych Zwłok” zapewnia 1 Złomu.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 8
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:8:mieso_armatnie",
+          "kind": "pathOption",
+          "name": "Mięso armatnie",
+          "page": 177,
+          "text": "możesz poświęcić przyzwanego przez Ciebie nieumarłego, by zaczął liczyć się jako „Projekt: Rozkładana Barykada”. Jest to akcja natychmiastowa, darmowa, o koszcie 1 Energii i szansie UM+10.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:inzynieria_plagi:12",
+        "kind": "pathLevel",
+        "name": "Poziom 12",
+        "page": 177,
+        "text": "",
+        "classPathId": "classPath:majster:inzynieria_plagi",
+        "level": 12,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:inzynieria_plagi:12:rzeznia_na_kolach",
+          "kind": "pathOption",
+          "name": "Rzeźnia na kołach",
+          "page": 177,
+          "text": "możesz stworzyć Wóz z Mięsem, maszynę do przechowywania i miotania zwłok. Wytworzenie wymaga części o koszcie 10 Złota, 1 Kryształu Magicznego i 6h czasu.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 12
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:12:duma_konstruktora",
+          "kind": "pathOption",
+          "name": "Duma konstruktora",
+          "page": 177,
+          "text": "jeśli na koniec tury kontrolujesz co najmniej 6 istot przywołanych /mechanizmów, otrzymujesz 1 Życia, Energii, Fragment Dusz, Kondycji, [[Osłony|keyword:oslona]] i [[Szaleństwa|keyword:szalenstwo]].",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 12
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:inzynieria_plagi:17",
+        "kind": "pathLevel",
+        "name": "Poziom 17",
+        "page": 177,
+        "text": "",
+        "classPathId": "classPath:majster:inzynieria_plagi",
+        "level": 17,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:inzynieria_plagi:17:konsyliarz",
+          "kind": "pathOption",
+          "name": "Konsyliarz",
+          "page": 177,
+          "text": "[Aptekarz] – otrzymujesz dostęp do III kręgu Księgi Tajemnic Alchemicznych. Efektami niepożądanymi objęte zostają również cele mikstur miotanych. Przy rzutach 91-100 na efekty niepożądane, możesz wybrać by nastąpił efekt Ewolucji.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 17,
+          "grants": [
+            {
+              "kind": "schoolCircle",
+              "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+              "circle": 3
+            }
+          ]
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:17:eradykacja",
+          "kind": "pathOption",
+          "name": "Eradykacja",
+          "page": 177,
+          "text": "[Miotacz Spreju] – użycie „Miotacza Spreju” aktywuje się ponownie na koniec twojej kolejnej tury [bez zużycia ładunku]. Obszar po ataku zostaje skażony. Przejście przez skażone pole lub zakończenie na nim tury zadaje 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] (+1 za każde kolejne aktywowane pole w turze) i powoduje zniknięcie pola.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 17
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:majster:inzynieria_plagi:22",
+        "kind": "pathLevel",
+        "name": "Poziom 22",
+        "page": 177,
+        "text": "",
+        "classPathId": "classPath:majster:inzynieria_plagi",
+        "level": 22
+      },
+      "options": [
+        {
+          "id": "pathOption:majster:inzynieria_plagi:22:zepsuta_moralnosc",
+          "kind": "pathOption",
+          "name": "Zepsuta moralność",
+          "page": 177,
+          "text": "podnosi wartość Progu Obłędu o 25. Zmniejsza karę z „Obłędu” o połowę.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 22
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:22:amalgamacja_zwlok",
+          "kind": "pathOption",
+          "name": "Amalgamacja Zwłok",
+          "page": 177,
+          "text": "możesz stworzyć istotę nieumarłą poziomu rycerskiego. Do ich utworzenia potrzebne jest 6 pobliskich zwłok [zwłoki istoty dużej liczą się za 2 średnie lub mniejsze], jak również 3 [[Punkty Przygotowania|keyword:punkty_przygotowania]]. Możesz kontrolować na raz jednego takiego nieumarłego.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 22
+        },
+        {
+          "id": "pathOption:majster:inzynieria_plagi:22:naladowane_trupy",
+          "kind": "pathOption",
+          "name": "Naładowane Trupy",
+          "page": 177,
+          "text": "otrzymujesz zdolność „Protokół Szokowego Uzdrowienia”. Twoi nieumarli objęci zdolnością otrzymują +1/33 [[Szaleństwa|keyword:szalenstwo]] do obrażeń w najbliższej turze i mogą wykonać natychmiastową akcję „Ruch”.",
+          "classPathId": "classPath:majster:inzynieria_plagi",
+          "level": 22,
+          "grants": [
+            {
+              "kind": "ability",
+              "abilityId": "ability:wsparcie:protokol_szokowego_uzdrowienia"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

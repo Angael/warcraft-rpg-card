@@ -1,0 +1,268 @@
+{
+  "path": {
+    "id": "classPath:lotr:przedsiebiorca",
+    "kind": "classPath",
+    "name": "Przedsiębiorca",
+    "page": 96,
+    "images": [
+      {
+        "src": "/wiki/images/classPath/lotr_przedsiebiorca.avif",
+        "page": 96,
+        "width": 594,
+        "height": 354
+      },
+      {
+        "src": "/wiki/images/classPath/lotr_przedsiebiorca_02.avif",
+        "page": 96,
+        "width": 608,
+        "height": 364
+      }
+    ],
+    "text": "",
+    "classId": "class:lotr"
+  },
+  "levels": [
+    {
+      "level": {
+        "id": "pathLevel:lotr:przedsiebiorca:1",
+        "kind": "pathLevel",
+        "name": "Poziom 1",
+        "page": 96,
+        "text": "",
+        "classPathId": "classPath:lotr:przedsiebiorca",
+        "level": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:przedsiebiorca:1:przedsiebiorstwo",
+          "kind": "pathOption",
+          "name": "Przedsiębiorstwo",
+          "page": 96,
+          "text": "rozpoczynasz grę posiadając Przedsiębiorstwo. Zyskujesz dodatkowo na start 40 srebrnych monet w Skarbcu Przedsiębiorstwa. Możesz wpłacać i wypłacać gotówkę ze skarbca w dowolnym momencie, kiedy przebywasz w Przedsiębiorstwie. Wybierz jedną ze Specjalności Przedsiębiorstwa.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 1
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:1:znana_twarz",
+          "kind": "pathOption",
+          "name": "Znana Twarz",
+          "page": 96,
+          "text": "Przedsiębiorca traci dostęp do zdolności z Księgi Mistrzostwa Cieni, z wyjątkiem zdolności „Zabójcza Kombinacja”.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "schoolLoss",
+              "schoolId": "abilitySchool:mistrzostwo_cieni"
+            }
+          ]
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:1:reputacja",
+          "kind": "pathOption",
+          "name": "Reputacja",
+          "page": 96,
+          "text": "twoja firma staje się bardziej prosperująca i zaczyna zwracać na siebie uwagę inwestorów. Równie ważna co obroty, zaczyna stawać się twoja reputacja jako Przedsiębiorcy. Na start posiadasz ją na poziomie +10. Zasady korzystania z reputacji znajdują się w tabeli.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 1,
+          "refs": ["table:reputacja_przedsiebiorcy"]
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:1:4_pu_do_wydania_na_umiejetnosci_podstawowe",
+          "kind": "pathOption",
+          "name": "+4 PU do wydania na Umiejętności podstawowe poziomu 1-wszego i 2-giego",
+          "page": 96,
+          "text": "+4 PU do wydania na Umiejętności podstawowe poziomu 1-wszego i 2-giego",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 1
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:1:przyszlosciowe_umiejetnosci",
+          "kind": "pathOption",
+          "name": "Przyszłościowe Umiejętności",
+          "page": 96,
+          "text": "za każdą umiejętność podstawową podniesioną na poziom 3-ci, Przedsiębiorca zyskuje +2 INT i +1 CHA [maksymalnie +20 INT / +10 CHA]. Dodatkowo, kiedy posiądziesz co najmniej 7 umiejętności podstawowych na poziomie 3-cim, możesz wybrać by otrzymać +30 lub -30 Reputacji, jak również zyskujesz na stałe +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:przedsiebiorca:3",
+        "kind": "pathLevel",
+        "name": "Poziom 3",
+        "page": 96,
+        "text": "",
+        "classPathId": "classPath:lotr:przedsiebiorca",
+        "level": 3
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:przedsiebiorca:3:znawca_rynku",
+          "kind": "pathOption",
+          "name": "Znawca rynku",
+          "page": 96,
+          "text": "Przedsiębiorca widział w [[życiu|keyword:zycie]] już niejeden towar. Po ujrzeniu przedmiotu [jeśli jest to przedmiot magiczny, winien znać jego właściwości], może wykonać rzut na „Wiedzę o Świecie” + 15, by określić jego przybliżoną wartość rynkową.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 3
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:3:trzeci",
+          "kind": "pathOption",
+          "name": "Trzeci",
+          "page": 96,
+          "text": "zyskujesz dodatkowego Pracownika – Bohatera Niezależnego. Może on poświęcać swój [[Punkt Przygotowania|keyword:punkty_przygotowania]], by wykonać akcję Obrotu Dodatkowego, lecz jego akcja wlicza się do limitu 1/10 INT akcji dodatkowych na dzień.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:przedsiebiorca:6",
+        "kind": "pathLevel",
+        "name": "Poziom 6",
+        "page": 96,
+        "text": "",
+        "classPathId": "classPath:lotr:przedsiebiorca",
+        "level": 6
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:przedsiebiorca:6:leb_do_interesow",
+          "kind": "pathOption",
+          "name": "Łeb do Interesów",
+          "page": 96,
+          "text": "kiedy osiągniesz 35 INT, czas potrzebny na przeprowadzenie akcji Obrotu Dodatkowego spada do 30 minut.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 6
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:6:alternatywy_biznesowe",
+          "kind": "pathOption",
+          "name": "Alternatywy biznesowe",
+          "page": 96,
+          "text": "kiedy posiadasz 50 INT, otrzymujesz +5% szansy na sukces ataków i strzałów podstawowych.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 6
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:przedsiebiorca:9",
+        "kind": "pathLevel",
+        "name": "Poziom 9",
+        "page": 96,
+        "text": "",
+        "classPathId": "classPath:lotr:przedsiebiorca",
+        "level": 9
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:przedsiebiorca:9:filia",
+          "kind": "pathOption",
+          "name": "Filia",
+          "page": 96,
+          "text": "masz możliwość budowy filii firmy w innym mieście. Koszt budowy filii to 40 srebra. Filia staje się aktywna po 5 dniach. Jest to mniejszy budynek, podległy pod główne Przedsiębiorstwo. Jego koszt utrzymania to 1 srebro dziennie. Nie generuje on dodatkowych zysków Obrotu podstawowego, lecz umożliwia Ci wykonywania w nim akcji Obrotu dodatkowego, jak również stanowi miejsce schronienia. Zyskujesz tam 1 Pracownika – Bohatera Niezależnego, który może wykonać za swój [[Punkt Przygotowania|keyword:punkty_przygotowania]] 1 akcję Obrotu dodatkowego. W Filii znajduje się 2 Ochroniarzy. Możesz używać z niej akcji: specjalnych. Na poziomie 15-tym i 20-tym zyskujesz możliwość otwarcia kolejnych Filii.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 9
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:9:handlarz",
+          "kind": "pathOption",
+          "name": "Handlarz",
+          "page": 96,
+          "text": "zwiększa ceny sprzedaży twoich dóbr o 5% [do 55% wartości]. Na poziomie 18-tym bonus ten rośnie do 10% [60% wartości].",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 9
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:9:dobroczynca",
+          "kind": "pathOption",
+          "name": "Dobroczyńca",
+          "page": 96,
+          "text": "zyskujesz dostęp do dodatkowej akcji specjalnej: „Działalność Charytatywna”.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 9
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:9:szemrane_interesy",
+          "kind": "pathOption",
+          "name": "Szemrane Interesy",
+          "page": 96,
+          "text": "zyskujesz dostęp do dodatkowej akcji specjalnej: „Nielegalne Pieniądze”.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 9
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:przedsiebiorca:17",
+        "kind": "pathLevel",
+        "name": "Poziom 17",
+        "page": 96,
+        "text": "",
+        "classPathId": "classPath:lotr:przedsiebiorca",
+        "level": 17,
+        "choose": 2
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:przedsiebiorca:17:mistrz_zbrodni",
+          "kind": "pathOption",
+          "name": "Mistrz Zbrodni",
+          "page": 96,
+          "text": "jeśli twoja Reputacja jest na poziomie „Filantrop”, akcje „Nielegalne Pieniądze” zapewniają dodatkowo 10 srebra.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 17
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:17:blogoslawienstwo_pieniadza",
+          "kind": "pathOption",
+          "name": "Błogosławieństwo Pieniądza",
+          "page": 96,
+          "text": "jeśli twoja Reputacja jest na poziomie od 61 do 100, zyskujesz błogosławieństwo Banku Światowego. Dostajesz dostęp do zdolności z 1-wszego kręgu Księgi Światła Kapłana i 3 PU do wydania na zdolności z tejże Księgi.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 17,
+          "grants": [
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:swiatlo_kaplana",
+              "maxCircle": 1
+            }
+          ]
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:17:koneksje_z_silami_porzadku",
+          "kind": "pathOption",
+          "name": "Koneksje z siłami porządku",
+          "page": 96,
+          "text": "kiedy twoja Reputacja jest na poziomie między -50 a -80, cały czas liczy się to jako „Najgorsza Kanalia”, jednak zyskujesz możliwość przerzucenia rzutu na „Zastraszanie” raz na dzień. Jeśli twoja reputacja spadnie poniżej -80, zyskujesz 1d4 dni [zamiast godzin] do czasu działania służb państwowych.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 17
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:17:cwany_osobnik_jesli_twoja_reputacja_jest_na",
+          "kind": "pathOption",
+          "name": "Cwany Osobnik",
+          "page": 96,
+          "text": "Jeśli twoja reputacja jest na poziomie „Szary Przedsiębiorca” lub niższa, zyskujesz dostęp do zdolności z Księgi Mistrzostwa Cieni [Krąg 1-]. Zyskujesz 2 PU do wydania na zdolności z tej Księgi.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 17
+        },
+        {
+          "id": "pathOption:lotr:przedsiebiorca:17:mozliwosci_sie_nie_koncza",
+          "kind": "pathOption",
+          "name": "Możliwości się nie kończą",
+          "page": 96,
+          "text": "zyskujesz 4 PU do wydania na Umiejętności Podstawowe, Bitewne lub Zaawansowane.",
+          "classPathId": "classPath:lotr:przedsiebiorca",
+          "level": 17
+        }
+      ]
+    }
+  ]
+}

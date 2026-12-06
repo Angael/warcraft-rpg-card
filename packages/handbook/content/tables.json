@@ -1,0 +1,3399 @@
+{
+  "entries": [
+    {
+      "id": "table:doswiadczenie_wymagane_do_awansu",
+      "kind": "table",
+      "name": "Doświadczenie wymagane do awansu",
+      "page": 17,
+      "text": "",
+      "columns": ["Poziom", "Doświadczenie wymagane do awansu"],
+      "rows": [
+        ["1", "–"],
+        ["2", "75"],
+        ["3", "100"],
+        ["4", "125"],
+        ["5", "150"],
+        ["6", "175"],
+        ["7", "200"],
+        ["8", "225"],
+        ["9", "250"],
+        ["10", "275"],
+        ["11", "300"],
+        ["12", "325"],
+        ["13", "350"],
+        ["14", "375"],
+        ["15", "400"],
+        ["16", "425"],
+        ["17", "450"],
+        ["18", "475"],
+        ["19", "500"],
+        ["20", "525"],
+        ["21", "550"],
+        ["22", "575"],
+        ["23", "600"],
+        ["24", "625"],
+        ["25", "650"]
+      ],
+      "aliases": ["doswiadczenie", "wymagane", "awansu", "tabela", "zasady"],
+      "parentId": "rule:rozwoj_postaci:poziom_postaci"
+    },
+    {
+      "id": "table:koszt_rozwoju_cech",
+      "kind": "table",
+      "name": "Koszt rozwoju cech",
+      "page": 18,
+      "text": "",
+      "columns": ["Numer ulepszenia", "Koszt ulepszenia"],
+      "rows": [
+        ["Pierwsze", "1 Punkt Umiejętności"],
+        ["Drugie", "2 Punkty Umiejętności"],
+        ["Trzecie", "3 Punkty Umiejętności"],
+        ["Czwarte", "4 Punkty Umiejętności"]
+      ],
+      "aliases": ["koszt", "rozwoju", "cech", "tabela", "zasady"],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:rozwoj_cech"
+    },
+    {
+      "id": "table:wykupienie_umiejetnosci_podstawowej",
+      "kind": "table",
+      "name": "Wykupienie umiejętności podstawowej",
+      "page": 18,
+      "text": "",
+      "columns": [
+        "Poziom umiejętności",
+        "Koszt ulepszenia",
+        "Wymagany poziom postaci"
+      ],
+      "rows": [
+        ["Pierwszy (1)", "1 Punkt Umiejętności", "Brak"],
+        ["Drugi (2)", "1 Punkt Umiejętności", "Brak"],
+        ["Trzeci (3)", "1 Punkt Umiejętności", "Poziom 8"],
+        ["Czwarty (4)", "1 Punkt Umiejętności", "Poziom 12"],
+        ["Piąty (5)", "1 Punkt Umiejętności", "Poziom 16"]
+      ],
+      "aliases": [
+        "wykupienie",
+        "umiejetnosci",
+        "podstawowej",
+        "tabela",
+        "zasady"
+      ],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:umiejetnosc_podstawowa"
+    },
+    {
+      "id": "table:wykupienie_umiejetnosci_bitewnej",
+      "kind": "table",
+      "name": "Wykupienie umiejętności bitewnej",
+      "page": 18,
+      "text": "",
+      "columns": [
+        "Poziom umiejętności",
+        "Koszt ulepszenia",
+        "Wymagany poziom postaci"
+      ],
+      "rows": [
+        ["Pierwszy (1)", "1 Punkt Umiejętności", "Brak"],
+        ["Drugi (2)", "2 Punkty Umiejętności", "Brak"],
+        ["Trzeci (3)", "3 Punkty Umiejętności", "Poziom 8"]
+      ],
+      "aliases": ["wykupienie", "umiejetnosci", "bitewnej", "tabela", "zasady"],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:umiejetnosc_bitewna"
+    },
+    {
+      "id": "table:wykupienie_umiejetnosci_zaawansowanej",
+      "kind": "table",
+      "name": "Wykupienie umiejętności zaawansowanej",
+      "page": 18,
+      "text": "",
+      "columns": [
+        "Poziom umiejętności",
+        "Koszt ulepszenia",
+        "Wymagany poziom postaci"
+      ],
+      "rows": [
+        ["Pierwszy (1)", "2 Punkt Umiejętności", "Brak"],
+        ["Drugi (2)", "2 Punkty Umiejętności", "Brak"],
+        ["Trzeci (3)", "2 Punkty Umiejętności", "Poziom 5"]
+      ],
+      "aliases": [
+        "wykupienie",
+        "umiejetnosci",
+        "zaawansowanej",
+        "tabela",
+        "zasady"
+      ],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:umiejetnosc_zaawansowana"
+    },
+    {
+      "id": "table:wykupienie_zdolnosci",
+      "kind": "table",
+      "name": "Wykupienie zdolności",
+      "page": 18,
+      "text": "",
+      "columns": ["Krąg zdolności", "Koszt zdolności", "Wymagania"],
+      "rows": [
+        ["Pierwszy (1)", "1 Punkt Umiejętności", "Brak"],
+        ["Drugi (2)", "2 Punkty Umiejętności", "Brak"],
+        ["Trzeci (3)", "Różny", "Odpowiedni talent lub efekt"]
+      ],
+      "aliases": ["wykupienie", "zdolnosci", "tabela", "zasady", "efekty"],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:zdolnosci"
+    },
+    {
+      "id": "table:umiejetnosci_podstawowe_poziomy",
+      "kind": "table",
+      "name": "Koszt ulepszenia umiejętności podstawowych",
+      "page": 182,
+      "parentId": "rule:umiejetnosci:basic",
+      "text": "",
+      "columns": [
+        "Poziom umiejętności",
+        "Koszt ulepszenia",
+        "Wymagany poziom postaci"
+      ],
+      "rows": [
+        ["Pierwszy (1)", "1 Punkt Umiejętności", "Brak"],
+        ["Drugi (2)", "1 Punkt Umiejętności", "Brak"],
+        ["Trzeci (3)", "1 Punkt Umiejętności", "Poziom 8"],
+        ["Czwarty (4)", "1 Punkt Umiejętności", "Poziom 12"],
+        ["Piąty (5)", "1 Punkt Umiejętności", "Poziom 16"]
+      ]
+    },
+    {
+      "id": "table:umiejetnosci_bitewne_poziomy",
+      "kind": "table",
+      "name": "Koszt ulepszenia umiejętności bitewnych",
+      "page": 189,
+      "parentId": "rule:umiejetnosci:battle",
+      "text": "",
+      "columns": ["Poziom umiejętności", "Koszt ulepszenia", "Wymagania"],
+      "rows": [
+        ["Pierwszy (1)", "1 Punkt Umiejętności", "Brak"],
+        ["Drugi (2)", "2 Punkty Umiejętności", "Brak"],
+        ["Trzeci (3)", "3 Punkty Umiejętności", "Poziom 8 postaci"]
+      ]
+    },
+    {
+      "id": "table:umiejetnosci_zaawansowane_poziomy",
+      "kind": "table",
+      "name": "Koszt ulepszenia umiejętności zaawansowanych",
+      "page": 191,
+      "parentId": "rule:umiejetnosci:advanced",
+      "text": "",
+      "columns": [
+        "Poziom umiejętności",
+        "Koszt ulepszenia",
+        "Wymagany poziom postaci"
+      ],
+      "rows": [
+        ["Pierwszy (1)", "2 Punkt Umiejętności", "Brak"],
+        ["Drugi (2)", "2 Punkty Umiejętności", "Brak"],
+        ["Trzeci (3)", "2 Punkty Umiejętności", "Poziom 5"]
+      ]
+    },
+    {
+      "id": "table:koszt_wykupywania_zdolnosci",
+      "kind": "table",
+      "name": "Koszt wykupywania zdolności",
+      "page": 248,
+      "parentId": "rule:zasady_wykupywania_zdolnosci",
+      "text": "",
+      "columns": ["Krąg", "Koszt", "Wymagania"],
+      "rows": [
+        ["I", "1 Punkt Umiejętności", "Brak"],
+        ["II", "2 Punkty Umiejętności", "Brak"],
+        ["III", "Różny", "Wybór odpowiedniego talentu na poziomie 10"]
+      ],
+      "aliases": ["koszt", "wykupywania", "zdolnosci", "tabela", "zasady"]
+    },
+    {
+      "id": "table:trucizny_na_bronie_trucizny",
+      "kind": "table",
+      "name": "Trucizny",
+      "page": 282,
+      "parentId": "ability:zabojstwo:trucizny_na_bronie",
+      "text": "",
+      "columns": ["Trucizna", "Opis efektu"],
+      "rows": [
+        [
+          "Przeciwkrzepliwa",
+          "Po otrzymaniu obrażeń, wartość leczenia, jaką zraniony cel otrzymuje, jest obniżona o 3. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra."
+        ],
+        [
+          "Dezorientacji",
+          "Cel zraniony tą bronią, będzie miał obniżoną szansę na sukces wszystkich akcji i [[reakcji|keyword:reakcja_2]] o 5. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra."
+        ],
+        [
+          "Martwicza",
+          "Cel zraniony tą bronią otrzymuje na początku swojej tury 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń [Natura]. Efekt nie kumuluje się. Efekt kończy się od razu, po zadaniu celowi obrażeń."
+        ],
+        [
+          "Niestabilnej Magii",
+          "Atak bronią zatrutą tą trucizną zadaje o +1 obrażeń więcej, jak również liczy się jako atak magiczny."
+        ]
+      ]
+    },
+    {
+      "id": "table:zly_urok_int",
+      "kind": "table",
+      "name": "Zły urok – INT (celu) / INT (rzucającego)",
+      "page": 331,
+      "parentId": "ability:harmonia_zywiolow:zly_urok",
+      "text": "",
+      "columns": ["INT (celu) / INT(rzucającego)", "Efekt"],
+      "rows": [
+        ["≥2", "Brak modyfikatorów do rzutu na „Koncentrację”"],
+        [
+          "> 0,5 i < 2",
+          "Cel zyskuje karę do rzutu na „Koncentrację” o wartości -10"
+        ],
+        ["≤ 0,5", "Cel zyskuje karę do rzutu na „Koncentrację” o wartości -20"]
+      ]
+    },
+    {
+      "id": "table:zly_urok_zycie",
+      "kind": "table",
+      "name": "Zły urok – Maksymalne Życie (celu) / poziom (rzucającego)",
+      "page": 331,
+      "parentId": "ability:harmonia_zywiolow:zly_urok",
+      "text": "",
+      "columns": ["Maksymalne Życie (celu) / poziom (rzucającego)", "Efekt"],
+      "rows": [
+        ["≥ 15", "Cel rzuca na „Koncentrację” 2 razy i wybiera lepszy wynik"],
+        ["> 3 i < 15", "Cel wykonuje pojedynczy rzut na „Koncentrację”"],
+        ["≤3", "Cel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik"]
+      ]
+    },
+    {
+      "id": "table:moc_inwazji",
+      "kind": "table",
+      "name": "Moc Inwazji – Siła Inwazji",
+      "page": 367,
+      "pageEnd": 368,
+      "parentId": "talent:czarnoksieznik:25:inwazja",
+      "text": "",
+      "columns": ["Wartość MI", "Siła Inwazji"],
+      "rows": [
+        [
+          "100-249",
+          "Rozpoczyna się „Impwazja”. Na obszarze pojawia się grupa Żałosnych Impów (10d4). Zaczynają siać chaos, psocić i robić złe uczynki (jak podpalania, kradzieże, znęcanie się nad innymi i sobą nawzajem)."
+        ],
+        [
+          "250-399",
+          "W ziemi na obszarze rytuału pojawia się wyrwa (3x5 j.), która bucha zielonymi płomieniami i wypluwa Demony: 10d4 Żałosne Impy i 2d4 Pomniejszych Demonów. Siła będzie przeprowadzać nieskoordynowane ataki i nawiedzać okoliczne trudno dostępne tereny w oczekiwaniu na łatwą zdobycz."
+        ],
+        [
+          "400-549",
+          "Z portali Wirującej Otchłani wyłaniają się uformowane szeregi demonicznych oddziałów, które posługują się taktyką i planem działania. Przybywa 10d10+10 Żałosnych Impów, 2d10+2 Pomniejszych Demonów, jak również jeden Większy Demon, który stara się zarządzać ofensywą."
+        ],
+        [
+          "550-749",
+          "Armia Demonów przybywa w znacznej liczbie: 20d10+10 Żałosnych Impów, 4d10+4 Pomniejszych Demonów, 1d4 Większych Demonów. Siły podzielone są na kilka oddziałów, które przyjmują wcześniej zaplanowane działania. Ze względu na obecność wyrw do Wirującej Otchłani, UM wszystkich istot na obszarze (nie licząc Demonów i Czarnoksiężników) spada o -10."
+        ],
+        [
+          "750-999",
+          "Lokacje nawiedzają czarne chmury, a w powietrzu czuć można zbierający się chaos. Z portali wylewają się 50d10 Żałosnych Impów, 6d10+6 Pomniejszych Demonów, jak i 1d6+1 Większych Demonów. Z nieba spada pojedyncza fala Infernali (2d4+2). Ze względu na chaos wybuchają losowe pożary, a demoniczna magia zakłóca działanie zaklęć (Umiejętności Magiczne spadają o -15 dla wszystkich poza Czarnoksiężnikami i Demonami)."
+        ],
+        [
+          "1000 i więcej",
+          "Niebo nad lokacją zakrywa tafla czarnych chmur, a smugi chaotycznej energii przecinają jej powierzchnię. Z nieba spadają potężne Infernale (4d4+4), armia demonów wylewa się z otwierających się po obszarze wyrw i portali: 100d10 Żałosnych Impów, 9d10+10 Pomniejszych Demonów, jak również 2d6+2 Większych Demonów. Wraz z siłami pojawia się potężny dowódca (np. Eredarski Władca lub Anihiliański Pan Otchłani), który zarządza siłami. . Kara do Umiejętności Magicznych na obszarze wzrasta do -20, a skuteczność wszystkich efektów leczących (poza efektami z ksiąg Czarnoksiężnika i Łowcy Demonów) spada o -2."
+        ]
+      ],
+      "aliases": ["moc", "inwazji", "tabela", "zasady", "efekty"]
+    },
+    {
+      "id": "table:przepisy_podstawowe",
+      "kind": "table",
+      "name": "Przepisy podstawowe",
+      "page": 432,
+      "text": "",
+      "columns": ["Nazwa", "Składniki", "Efekt", "Czas przygotowania"],
+      "rows": [
+        [
+          "Porcjowanie",
+          "2 kg surowej tuszy zwierzęcia",
+          "Zyskujesz 1x Porcję mięsa. Można powtórzyć Porcjowanie na większym zwierzęciu.",
+          "30 minut"
+        ],
+        [
+          "Rozcieranie Przypraw Wytrawnych",
+          "1x Zioło Pokoju lub 1x Dusichwast lub 1x Dziki Żelaznokwiat lub 1x Słoneczna Trawa lub 1x Lisi Kwiat lub 1x Duchowy Grzyb",
+          "Zyskujesz Przyprawy Wytrawne. Aby określić ile jednostek przypraw otrzymasz, od 8 j. odejmij 1 j. za każde 10 bazowej pospolitości roztartego zioła.",
+          "5 minut"
+        ],
+        [
+          "Rozcieranie Przypraw Słodkich",
+          "1x Korzeń Ziemny lub 1x Sine Ziele lub 1x Królewski Mago-kwiat lub 1x Płatki Marzeń lub 1x Krew Królów lub 1x Czubek Lodowy",
+          "Zyskujesz Przyprawy Słodkie. Aby określić ile jednostek przypraw otrzymasz, od 8 j. odejmij 1 j. za każde 10 pospolitości roztartej rośliny.",
+          "5 minut"
+        ],
+        [
+          "Rozcieranie Przypraw Ostrych",
+          "1x Korzeń Życiodajny lub 1x Róg Wrzośca lub 1x Felwzrost lub 1x Złoty Kolec lub 1x Ognik Kwiecisty lub 1x Fioletowy Lotos",
+          "Zyskujesz Przyprawy Ostre. Aby określić ile jednostek przypraw otrzymasz, od 8 j. odejmij 1 j. za każde 10 pospolitości roztartej rośliny.",
+          "5 minut"
+        ]
+      ],
+      "aliases": ["przepisy", "gotowanie", "składniki", "przyprawy", "potrawy"],
+      "puCost": 0,
+      "requirements": [
+        "zdolność „[[Podstawy Kuchni|ability:ksiega_kucharska:podstawy_kuchni]]”"
+      ]
+    },
+    {
+      "id": "table:przepisy_kucharskie",
+      "kind": "table",
+      "name": "Przepisy kucharskie",
+      "page": 432,
+      "text": "",
+      "columns": [
+        "Nazwa",
+        "Koszt PU",
+        "Typ",
+        "Składniki",
+        "Czas przygotowania",
+        "Efekty"
+      ],
+      "rows": [
+        [
+          "Chleb",
+          "0,25 PU",
+          "Pieczenie",
+          "1x Mąka",
+          "30 minut",
+          "Nie traci przydatności do spożycia. Stanowi składnik do bardziej skomplikowanych przepisów."
+        ],
+        [
+          "Ser",
+          "0,25 PU",
+          "Gotowanie",
+          "2x Mleko",
+          "1 godzina",
+          "Nie traci przydatności do spożycia. Stanowi składnik do bardziej skomplikowanych przepisów."
+        ],
+        [
+          "Czekolada",
+          "0,25 PU",
+          "Gotowanie",
+          "1x Kakao, 1x Mleko, 1x Miód",
+          "30 minut",
+          "Nie traci przydatności do spożycia. Stanowi składnik do bardziej skomplikowanych przepisów."
+        ],
+        [
+          "Zapiekane Mięsiwo",
+          "0,25 PU",
+          "Pieczenie, Konserwowanie",
+          "1x Porcja Mięsa, 1x Przyprawy Wytrawne",
+          "30 minut",
+          "Przydatność do spożycia wynosi tydzień. Stanowi składnik do bardziej skomplikowanych przepisów."
+        ],
+        [
+          "Żeberka z Szaszłykiem",
+          "0,5 PU",
+          "Pieczenie, Konserwowanie",
+          "2x Porcja Mięsa, 1x Przyprawy Wytrawne",
+          "1 godzina",
+          "+1 do STR/STA. Efekt trwa do końca dnia."
+        ],
+        [
+          "Aromatyczna Potrawka",
+          "0,5 PU",
+          "Smażenie, Gotowanie, Konserwowanie",
+          "1x Porcja Mięsa, 1x Warzywa, 1x Przyprawy Wytrawne, 1x Przyprawy Ostre",
+          "1 godzina",
+          "+1 do SPT/PER/AGY. Efekt trwa do końca dnia."
+        ],
+        [
+          "Ciasto z Owocami",
+          "0,5 PU",
+          "Pieczenie",
+          "2x Mąka, 1x Miód, 1x Słodkie Owoce, 1x Przyprawy Słodkie",
+          "1 godzina",
+          "+1 do CHA/INT. Efekt trwa do końca dnia."
+        ],
+        [
+          "Lekkostrawna Sałatka",
+          "0,5 PU",
+          "",
+          "2x Warzywa, 1x Przyprawy Wytrawne",
+          "10 minut",
+          "+1 do AGY/Maksymalnego Życia. Efekt trwa do końca dnia."
+        ],
+        [
+          "Wykwintny, dojrzewający ser",
+          "0,5 PU",
+          "Gotowanie",
+          "2x Mleko, 1x Przyprawy Wytrawne",
+          "2 godziny",
+          "Nie traci przydatności do spożycia. Zapewnia 1% Współczynnika Doświadczenia na koniec obecnej sesji [zwiększa się o 1% za każdy miesiąc starzenia sera, max. 12%]"
+        ],
+        [
+          "Batonik",
+          "0,5 PU",
+          "Gotowanie",
+          "1x Czekolada, 1x Miód, 1x Suszone Owoce, 1x Przyprawy Słodkie",
+          "1 godzina",
+          "Nie traci przydatności do spożycia. Jeśli twoja Kondycja spadnie do 0, zapewnia +1 Kondycji. Może aktywować się do 3 razy. Efekt trwa do końca dnia."
+        ],
+        [
+          "Ragna-sos",
+          "0,5 PU",
+          "Gotowanie, dodatek (wytrawne)",
+          "2x Warzywa, 1x Przyprawy Ostre, 1x Miód, 1x Przyprawy Wytrawne",
+          "30 minut",
+          "Nie traci przydatności do spożycia. Pierwsza po spożyciu użyta zdolność typu „Okrzyk” wywołuje falę ognia, zadając 1 prawdziwych obrażeń wrogom w zasięgu 2 j. Po aktywacji, przez następną turę nie możesz korzystać ze zdolności „Okrzyk”. Efekt trwa do końca dnia."
+        ],
+        [
+          "Magiczny Lukier",
+          "0,5 PU",
+          "Gotowanie, dodatek (słodkie)",
+          "2x Miód, 1x dowolne Ziele z Księgi Tajemnic Alchemicznych",
+          "30 minut",
+          "Nie traci przydatności do spożycia. Pierwsza po spożyciu użyta zdolność typu „Translokacja” zapewnia Ochronę (5) na 2 tury. Efekt trwa do końca dnia."
+        ],
+        [
+          "Owocowy Aromat",
+          "0,5 PU",
+          "Gotowanie, dodatek (słodkie)",
+          "1x Miód, 3x Słodkie Owoce, 1x Butelka Destylatu",
+          "1 godzina",
+          "Nie traci przydatności do spożycia. Pierwsza po spożyciu użyta zdolność typu „Transformacja” lub „Przemiana” rzucona w zakresie 92-95 może liczyć się jako sukces, a 96-100 ignoruje efekty z Tabeli Pecha. Efekt trwa do końca dnia."
+        ],
+        [
+          "Zupa Rybna a’la Mogu",
+          "1 PU",
+          "Gotowanie, konserwowanie",
+          "2x Porcja Mięsa (ryba), 1x Warzywa, 2x Przyprawy Wytrawne",
+          "1,5 godziny",
+          "+1 do dwóch wybranych Cech, -1 CHA. Efekt trwa do końca dnia."
+        ],
+        [
+          "Zupa Grzybowa z Zangarmarsh",
+          "1 PU",
+          "Gotowanie, konserwowanie",
+          "1x Duchowy Grzyb, 1x Chleb, 2x Przyprawy Wytrawne",
+          "1,5 godziny",
+          "+5 do Wyczucia Aury. Efekt trwa do końca dnia."
+        ],
+        [
+          "Fel-tastyczna Kanapka",
+          "1 PU",
+          "",
+          "2x Chleb, 1x Zapiekane Mięsiwo (ze spaczonego zwierzęcia), 1x Ser, 1x Przyprawy Wytrawne",
+          "5 minut",
+          "Zwiększa pierwsze zadawane obrażenia od [Fel] w każdej turze o 1. Efekt trwa do końca dnia."
+        ],
+        [
+          "S-Tyr-nik",
+          "1 PU",
+          "pieczenie",
+          "2x Ser, 1x Miód, 1x Słoneczna Trawa, 1x Przyprawy Słodkie",
+          "30 minut",
+          "Zwiększa pierwsze zadawane obrażenia od [Moc Święta] w każdej turze o 1. Efekt trwa do końca dnia."
+        ],
+        [
+          "Smażona (nie podejrzana) Macka",
+          "1 PU",
+          "smażenie, konserwowanie",
+          "2x Porcja Mięsa (głowonóg lub istota pustki), 1x Dusichwast, 1x Przyprawy Wytrawne, 1x Przyprawy Ostre",
+          "30 minut",
+          "Zwiększa pierwsze zadawane obrażenia od [Cień] w każdej turze o 1. Efekt trwa do końca dnia."
+        ],
+        [
+          "Napar z Owoców Many",
+          "1 PU",
+          "gotowanie",
+          "2x Owoce (z miejsca nasyconego magią), 1x Królewski Mago-kwiat, 1x Przyprawy Słodkie",
+          "10 minut",
+          "Zwiększa pierwsze zadawane obrażenia od [Magia Tajemna] w każdej turze o 1. Efekt trwa do końca dnia."
+        ],
+        [
+          "Rybne Ciastka w Ziołach",
+          "1 PU",
+          "gotowanie, pieczenie, konserwowanie",
+          "2x Porcja Mięsa (ryba), 2x Ryż, 1x Przyprawy Wytrawne, 1x dowolne Ziele z Księgi Tajemnic Alchemicznych",
+          "1 godzina",
+          "Zwiększa pierwsze zadawane obrażenia od [Natura] w każdej turze o 1. Efekt trwa do końca dnia."
+        ],
+        [
+          "Krwawa Polewka na Kościach",
+          "1 PU",
+          "gotowanie, konserwowanie",
+          "1x Porcja Mięsa, 2x Kości (z 2x porcjowania), 1x Krew (250 ml), 2x Przyprawy Wytrawne, 1x Duchowy Grzyb",
+          "1 godzina",
+          "Zwiększa pierwsze zadawane obrażenia od [Śmierć] albo [Krew] w każdej turze o 1. Efekt trwa do końca dnia."
+        ],
+        [
+          "Piorunujący Napitek",
+          "1 PU",
+          "gotowanie",
+          "1x Piwo, 1/2 Butelki Destylatu, 1x Owoce, 1x Róg Wrzośca, 1x Przyprawy Słodkie",
+          "1 godzina",
+          "Nie traci przydatności do spożycia, lecz powoduje rzut na Mocną Głowę. Zwiększa pierwsze zadawane obrażenia od [Błyskawica] w każdej turze o 1. Efekt trwa do końca dnia."
+        ],
+        [
+          "Filet na Ostro",
+          "1 PU",
+          "smażenie",
+          "2x Porcja Mięsa (ryba), 1/4 Butelki Destylatu, 2x Warzywa, 1x Ognik Kwiecisty, 4x Przyprawy Ostre",
+          "1 godzina",
+          "Zwiększa pierwsze zadawane obrażenia od [Ogień] w każdej turze o 1. Efekt trwa do końca dnia."
+        ],
+        [
+          "Nadziewane Pierożki po pandareńsku",
+          "1 PU",
+          "Gotowanie, konserwowanie",
+          "1x Zapiekane Mięsiwo, 1x Warzywa, 2x Przyprawy Wytrawne, 3x Przyprawy Ostre",
+          "1,5 godziny",
+          "Po zjedzeniu, wykonujesz test na „Wytrzymałość”. Jeśli go zdasz, otrzymujesz bonus +3 do wszystkich akcji. Jeśli nie zdasz, zyskujesz karę -3 do wszystkich akcji. Efekt trwa do końca dnia."
+        ],
+        [
+          "Makaron Taunka po gadżetońsku",
+          "1 PU",
+          "Gotowanie, smażenie, konserwowanie",
+          "2x Mąka, 2x Jajko, 1x Warzywa, 2x Przyprawy Wytrawne, 1x Przyprawy Ostre",
+          "1,5 godziny",
+          "Rozpoczynasz walkę posiadając 2 [[Osłony|keyword:oslona]]. Jeśli korzystasz z Tarczy, zapewnia +1% Bloku. Efekt trwa do końca dnia."
+        ],
+        [
+          "Pyszny Czekoladowy Tort",
+          "1 PU",
+          "Gotowanie, pieczenie",
+          "2x Mąka, 2x Jajko, 2x Czekolada, 2x Przyprawy Słodkie",
+          "1,5 godziny",
+          "+1 generacji Energii/Gniewu w pierwszych 3 turach walki (w których brakuje ci danego zasobu). Efekt trwa do końca dnia."
+        ],
+        [
+          "Fala-Fel",
+          "1 PU",
+          "Gotowanie, pieczenie, konserwowanie",
+          "3x Warzywa, 1x Felwzrost, 1x Przyprawy Ostre, 1x Przyprawy Wytrawne",
+          "30 minut",
+          "Po spożyciu, możesz jednokrotnie użyć zdolności „Stożek Płomieni Spaczenia” z księgi Zniszczenia Czarnoksiężnika (objętej efektem pasywnym zdolności „Fala Fel”)."
+        ]
+      ],
+      "aliases": [
+        "przepisy",
+        "gotowanie",
+        "chleb",
+        "ser",
+        "jedzenie",
+        "składniki",
+        "potrawy"
+      ]
+    },
+    {
+      "id": "table:totemy_duchow_natury",
+      "kind": "table",
+      "name": "Totemy Duchów Natury",
+      "page": 444,
+      "parentId": "abilitySchool:ksiega_moczarow",
+      "text": "",
+      "columns": ["Rodzaj Totemu", "Bonus Druida", "Bonus Szamana"],
+      "rows": [
+        [
+          "Totem niedźwiedzia",
+          "Umożliwia przemianę w „Formę Niedźwiedzia”. Zwiększa bonus do maksymalnych punktów życia formy z +2 do +8.",
+          "Zwiększa Życie totemu o 5+1/20 SPT i 1/20 SPT Pancerza."
+        ],
+        [
+          "Totem kota",
+          "Umożliwia przemianę w „Formę Kota”. Będąc w tej formie, zyskujesz 1 dodatkową akcję reakcji na turę.",
+          "Postawienie totemu zadaje 1d6+1/20 SPT obrażeń w rozbłysku wokół totemu."
+        ],
+        [
+          "Totem wrony",
+          "Umożliwia przemianę w „Formę Wrony”. Będąc w tej formie, zyskujesz +10 szansy na „Ukrycie” i na „Spostrzegawczość”.",
+          "Totem unosi się nad ziemią. Może przesunąć się o 2 j. na turę w wybranym kierunku."
+        ],
+        [
+          "Totem jelenia",
+          "Umożliwia przemianę w „Formę Jelenia”. Zwiększa wartość obrażeń ataku podstawowego o 5 j. w tej formie do 1d8+1/20 STA (zamiast 1d6+1/20 STA). Zapewnia bonus do maksymalnych punktów życia tej formy o wartości +3.",
+          "Zwiększa zasięg postawienia totemu do 5 j. Sojusznicy rozpoczynający turę w rozbłysku wokół totemu, dostają bonus +1/+1/+2 do zasięgu ruchów."
+        ],
+        [
+          "Totem morsa",
+          "Umożliwia przemianę w „Formę Morsa”. Przedłuża czas oddychania pod wodą do 3 godzin w tej formie. Zyskujesz +15 szansy na „Spostrzegawczość”, „Sztukę Przetrwania” oraz dodatkowe +1 pancerza kiedy postać jest pod wodą.",
+          "Istoty w zasięgu 5 j. wokół totemu mogą oddychać pod wodą."
+        ],
+        [
+          "Totem żaby",
+          "Umożliwia przemianę w „Formę Żaby”.",
+          "Umożliwia przemianę w „Formę Żaby”. Za 0,5 tury, możesz skakać na zasięg 5 j., zadając 1d4+1/20 STA w rozbłysku wokół miejsca lądowania."
+        ],
+        [
+          "Totem krokoliszka",
+          "Umożliwia przemianę w „Formę Krokoliszka”.",
+          "Umożliwia przemianę w „Formę Krokoliszka”. Znosi wszystkie kary dostępne w tej formie."
+        ]
+      ],
+      "aliases": ["totemy", "duchow", "natury", "tabela", "zasady"]
+    },
+    {
+      "id": "table:halucynacja_modyfikatory",
+      "kind": "table",
+      "name": "Tabela Halucynacji",
+      "page": 483,
+      "parentId": "ability:ksiega_dominacji:halucynacja",
+      "text": "",
+      "columns": [
+        "INT (celu) / INT(rzucającego)",
+        "Efekt",
+        "Maksymalne Życie (celu) / poziom (rzucającego)",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "≥2",
+          "Brak modyfikatorów do rzutu na „Koncentrację”",
+          "≥ 15",
+          "Cel rzuca na „Koncentrację” 2 razy i wybiera lepszy wynik"
+        ],
+        [
+          "> 0,5 i < 2",
+          "Cel zyskuje karę do rzutu na „Koncentrację” o wartości -10",
+          "> 3 i < 15",
+          "Cel wykonuje pojedynczy rzut na „Koncentrację”"
+        ],
+        [
+          "≤ 0,5",
+          "Cel zyskuje karę do rzutu na „Koncentrację” o wartości -20",
+          "≤3",
+          "Cel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik"
+        ]
+      ],
+      "aliases": ["halucynacja", "modyfikatory", "tabela", "zasady", "efekty"]
+    },
+    {
+      "id": "table:pancerz_plytowy_wartosci_na_element_ekwipunku",
+      "kind": "table",
+      "name": "Pancerz płytowy — wartości na element ekwipunku",
+      "page": 487,
+      "text": "",
+      "columns": ["Element", "Zwyczajny", "Magiczny", "Artefakt", "Relikwia"],
+      "rows": [
+        ["Głowa", "1", "1", "1,25", "1,5"],
+        ["Tułów", "1,5", "1,5", "1,75", "2"],
+        ["Ręce", "1", "1", "1,25", "1,5"],
+        ["Nogi", "1", "1", "1,25", "1,5"],
+        ["SUMA", "4,5", "4,5", "5,5", "6,5"]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:pancerz_lekki_wartosci_na_element_ekwipunku",
+      "kind": "table",
+      "name": "Pancerz lekki — wartości na element ekwipunku",
+      "page": 487,
+      "text": "",
+      "columns": ["Element", "Zwyczajny", "Magiczny", "Artefakt", "Relikwia"],
+      "rows": [
+        ["Głowa", "0,75", "0,75", "1", "1,25"],
+        ["Tułów", "1,25", "1,25", "1,5", "1,75"],
+        ["Ręce", "0,75", "0,75", "1", "1,25"],
+        ["Nogi", "0,75", "0,75", "1", "1,25"],
+        ["SUMA", "3,5", "3,5", "4,5", "5,5"]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:pancerz_skorzany_wartosci_na_element_ekwipunku",
+      "kind": "table",
+      "name": "Pancerz skórzany — wartości na element ekwipunku",
+      "page": 487,
+      "text": "",
+      "columns": ["Element", "Zwyczajny", "Magiczny", "Artefakt", "Relikwia"],
+      "rows": [
+        ["Głowa", "0,5", "0,5", "0,75", "1"],
+        ["Tułów", "1", "1", "1,25", "1,5"],
+        ["Ręce", "0,5", "0,5", "0,75", "1"],
+        ["Nogi", "0,5", "0,5", "0,75", "1"],
+        ["SUMA", "2,5", "2,5", "3,5", "4,5"]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:pancerz_z_tkaniny_wartosci_na_element_ekwipunku",
+      "kind": "table",
+      "name": "Pancerz z tkaniny — wartości na element ekwipunku",
+      "page": 487,
+      "text": "",
+      "columns": ["Element", "Zwyczajny", "Magiczny", "Artefakt", "Relikwia"],
+      "rows": [
+        ["Głowa", "0,25", "0,25", "0,5", "0,75"],
+        ["Tułów", "0,75", "0,75", "1", "1,25"],
+        ["Ręce", "0,25", "0,25", "0,5", "0,75"],
+        ["Nogi", "0,25", "0,25", "0,5", "0,75"],
+        ["SUMA", "1,5", "1,5", "2,5", "3,5"]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:zbroje_wierzchowcow",
+      "kind": "table",
+      "name": "Zbroje wierzchowców",
+      "page": 487,
+      "images": [
+        {
+          "src": "/wiki/images/table/zbroje_wierzchowcow.avif",
+          "page": 487,
+          "width": 765,
+          "height": 576
+        }
+      ],
+      "text": "",
+      "columns": [
+        "Zestaw",
+        "Tkanina",
+        "Skóra",
+        "Pancerz lekki",
+        "Pancerz płytowy"
+      ],
+      "rows": [["Zestaw", "1,5", "2,5", "3,5", "4,5"]],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:suplement_przedmiotow",
+      "kind": "table",
+      "name": "Suplement Przedmiotów",
+      "page": 488,
+      "text": "",
+      "columns": ["Informacja", "Treść"],
+      "rows": [
+        [
+          "Suplement przedmiotów",
+          "Poniższy suplement nie zawiera zbyt wielkiej ilości przedmiotów. W razie chęci kupna przedmiotu niezawartego w tym suplemencie, skonsultuj to z Mistrzem Gry."
+        ]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:bronie_jednoreczne",
+      "kind": "table",
+      "name": "Bronie Jednoręczne",
+      "page": 488,
+      "text": "",
+      "columns": ["Nazwa", "Obrażenia", "Efekty dodatkowe", "Cena", "Waga"],
+      "rows": [
+        [
+          "Miecz Jednoręczny",
+          "d6+1/20 STR",
+          "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +1 (kumuluje się do 2 razy).",
+          "30 srebra",
+          "1 j."
+        ],
+        [
+          "Topór Jednoręczny",
+          "d6+1/20 STR",
+          "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 2 tury. [Nie kumuluje się].",
+          "25 srebra",
+          "1 j."
+        ],
+        [
+          "Młot jednoręczny / Maczuga jednoręczna",
+          "d6+1/20 STR",
+          "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 2 punkty pancerza.",
+          "20 srebra",
+          "1,5 j."
+        ],
+        [
+          "Broń Drzewcowa Jednoręczna",
+          "d6+1/20 STR",
+          "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +1.",
+          "20 srebra",
+          "1 j."
+        ],
+        [
+          "Sztylet",
+          "d6+1/20 PER",
+          "Przelicznik obrażeń wynosi 1/20 PER (zamiast 1/20 STR). Zmniejsza szansę na sukces testów na „Przeszukiwanie” w celu znalezienia tej broni (jeśli jest ukryta) o 25.",
+          "15 srebra",
+          "0,5 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "table:bronie_dwureczna",
+      "kind": "table",
+      "name": "Bronie Dwuręczna",
+      "page": 488,
+      "text": "",
+      "columns": ["Nazwa", "Obrażenia", "Efekty dodatkowe", "Cena", "Waga"],
+      "rows": [
+        [
+          "Miecz Dwuręczny",
+          "d10+1/10 STR",
+          "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +2 (Kumuluje się do 2 razy).",
+          "45 srebra",
+          "2 j."
+        ],
+        [
+          "Topór Dwuręczny",
+          "d10+1/10 STR",
+          "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 3 tury. [Nie kumuluje się].",
+          "40 srebra",
+          "2,5 j."
+        ],
+        [
+          "Młot Dwuręczny / Maczuga Dwuręczna",
+          "d10+1/10 STR",
+          "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 3 punkty pancerza.",
+          "35 srebra",
+          "3 j."
+        ],
+        [
+          "Broń Drzewcowa Dwuręczna",
+          "d10+1/10 STR",
+          "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +2.",
+          "35 srebra",
+          "2,5 j."
+        ],
+        [
+          "Kostur",
+          "d8+1/10 STR",
+          "UM posiadacza zwiększa się o 5. Może być trzymany w jednej ręce, ale zmniejsza to obrażenia ataku tej broni do 1d6+1/20 STR.",
+          "15 srebra",
+          "1,5 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "table:bronie_miotane_1",
+      "kind": "table",
+      "name": "Bronie Miotane",
+      "page": 489,
+      "text": "Zasięg rzutu równy jest 5+1/20 STR jednostek. Można używać również jako broni do walki w zwarciu, lecz szansa na trafienie jest wtedy zmniejszona o 10.",
+      "columns": ["Nazwa", "Obrażenia", "Efekty dodatkowe", "Cena", "Waga"],
+      "rows": [
+        [
+          "Oszczep/Harpun",
+          "d8+1/20 STR",
+          "20% szansy na złamanie po strzale.",
+          "15 srebra",
+          "1 j."
+        ],
+        [
+          "Topór do miotania",
+          "d6+1/20 STR",
+          "10% szansy na złamanie po strzale.",
+          "10 srebra",
+          "0,4 j."
+        ],
+        [
+          "Sztylet do rzucania",
+          "d6+1/20 PER",
+          "10% szansy na złamanie po strzale.",
+          "8 srebra",
+          "0,25 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "table:bronie_zasiegowa_jednoreczna_2",
+      "kind": "table",
+      "name": "Bronie Zasięgowa Jednoręczna",
+      "page": 489,
+      "text": "Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
+      "columns": ["Nazwa", "Obrażenia", "Efekty dodatkowe", "Cena", "Waga"],
+      "rows": [
+        [
+          "Kusza jednoręczna",
+          "d6+1/20 PER",
+          "Trafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza celu.",
+          "20 srebra",
+          "1 j."
+        ],
+        [
+          "Broń palna jednoręczna",
+          "d6+1/20 PER",
+          "Trafienie strzałem podstawowym tą bronią w zakresie 5+1/2 BS, zabierze dodatkowo 1 jednostkę amunicji i zada obrażenia zwiększone o 1d4.",
+          "30 srebra",
+          "1 j."
+        ],
+        [
+          "Różdżka",
+          "d6+1/20 INT",
+          "Szansa na trafienie strzału podstawowego różdżką jest zwiększona o 1/5 twoich Umiejętności Magicznych (UM). Korzystać z różdżek mogą tylko istoty posiadające odpowiednią zdolność pasywną.",
+          "50 srebra",
+          "0,5 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "table:bronie_zasiegowa_dwureczna_2",
+      "kind": "table",
+      "name": "Bronie Zasięgowa Dwuręczna",
+      "page": 489,
+      "text": "Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
+      "columns": ["Nazwa", "Obrażenia", "Efekty dodatkowe", "Cena", "Waga"],
+      "rows": [
+        [
+          "Łuk",
+          "d8+1/10 PER",
+          "Strzał oddany z Ukrycia nie zawsze powoduje twoje wyjście z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w Ukryciu.",
+          "20 srebra",
+          "1,5 j."
+        ],
+        [
+          "Kusza",
+          "d8+1/10 PER",
+          "Trafienie strzałem podstawowym tą bronią z 3 stopniami sukcesu zapewnia penetrację 2 punktów Pancerza celu.",
+          "30 srebra",
+          "2 j."
+        ],
+        [
+          "Broń palna dwuręczna",
+          "d8+1/10 PER",
+          "Trafienie strzałem podstawowym w zakresie 5+1/2 BS, zabierze dodatkowo 2 jednostki amunicji i zada obrażenia zwiększone o 1d6.",
+          "45 srebra",
+          "2 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "table:amunicja_i_inne_bitewne",
+      "kind": "table",
+      "name": "Amunicja I Inne Bitewne",
+      "page": 489,
+      "text": "",
+      "columns": ["Nazwa", "Efekty dodatkowe", "Cena", "Waga"],
+      "rows": [
+        [
+          "Strzała",
+          "30% szansy na złamanie po strzale",
+          "10 miedziaków",
+          "0,02 j."
+        ],
+        [
+          "Bełt",
+          "30% szansy na złamanie po strzale",
+          "15 miedziaków",
+          "0,02 j."
+        ],
+        [
+          "Pocisk + Proch na 1 strzał",
+          "Nie do wielokrotnego użycia.",
+          "20 miedziaków",
+          "0,02 j."
+        ],
+        [
+          "Garota",
+          "Postać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” + 10 przeciwko „Wytrzymałości” celu. Jeśli cel go nie zda, zostaje wyciszony na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości -20 do szansy na test. 25% szansy na przerwanie po użyciu.",
+          "1 srebra",
+          "0,1 j."
+        ]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:pancerz_plytowy",
+      "kind": "table",
+      "name": "Pancerz Płytowy",
+      "page": 490,
+      "text": "",
+      "columns": ["Nazwa", "Cena", "Waga"],
+      "rows": [
+        ["Głowa", "20 srebra", "0,7 j."],
+        ["Tułów", "30 srebra", "2,8 j."],
+        ["Ręce", "20 srebra", "2,1 j."],
+        ["Nogi", "20 srebra", "1,4 j."]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:pancerz_lekki",
+      "kind": "table",
+      "name": "Pancerz Lekki",
+      "page": 490,
+      "text": "",
+      "columns": ["Nazwa", "Cena", "Waga"],
+      "rows": [
+        ["Głowa", "15 srebra", "0,5 j."],
+        ["Tułów", "25 srebra", "2 j."],
+        ["Ręce", "15 srebra", "1,5 j."],
+        ["Nogi", "15 srebra", "1 j."]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:pancerz_skorzany",
+      "kind": "table",
+      "name": "Pancerz Skórzany",
+      "page": 490,
+      "text": "",
+      "columns": ["Nazwa", "Cena", "Waga"],
+      "rows": [
+        ["Głowa", "12 srebra", "0,3 j."],
+        ["Tułów", "20 srebra", "1,2 j."],
+        ["Ręce", "12 srebra", "0,9 j."],
+        ["Nogi", "12 srebra", "0,6 j."]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:pancerz_z_tkaniny",
+      "kind": "table",
+      "name": "Pancerz z Tkaniny",
+      "page": 490,
+      "text": "",
+      "columns": ["Nazwa", "Cena", "Waga"],
+      "rows": [
+        ["Głowa", "8 srebra", "0,1 j."],
+        ["Tułów", "12 srebra", "0,4 j."],
+        ["Ręce", "8 srebra", "0,3 j."],
+        ["Nogi", "8 srebra", "0,2 j."]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:zbroje_dla_wierzchowcow",
+      "kind": "table",
+      "name": "Zbroje dla Wierzchowców",
+      "page": 490,
+      "text": "Waga pancerzy noszonych w ekwipunku liczy się do Obciążenia, a podczas ich noszenia, nie dolicza się ich.",
+      "columns": ["Nazwa", "Cena", "Waga"],
+      "rows": [
+        ["Zbroja płytowa", "80 srebra", "7 j."],
+        ["Zbroja lekka", "50 srebra", "5 j."],
+        ["Zbroja skórzana", "35 srebra", "3 j."],
+        ["Zbroja z tkaniny", "20 srebra", "1.5 j."]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:tarcze_3",
+      "kind": "table",
+      "name": "Tarcze",
+      "page": 490,
+      "text": "Korzystanie z Tarczy możliwe jest tylko, jeśli postać posiada odpowiednią zdolność pasywną.",
+      "columns": ["Nazwa", "Cena", "Waga"],
+      "rows": [
+        ["Tarcza Improwizowana (10% na „Blok”)", "5 srebra", "0,2 j."],
+        ["Tarcza (15% na „Blok”)", "20 srebra", "0,4 j."]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:artykuly_niebitewne",
+      "kind": "table",
+      "name": "Artykuły Niebitewne",
+      "page": 490,
+      "text": "",
+      "columns": ["Nazwa", "Cena", "Efekt", "Waga"],
+      "rows": [
+        ["Lina [10 metrów]", "2 srebra", "To jest lina.", "0,5 j."],
+        [
+          "Pochodnia",
+          "1 srebra",
+          "Pochodnię można zapalić. Wymaga rzutu na umiejętność „Sztuka Przetrwania”.",
+          "0,5 j."
+        ],
+        [
+          "Wędka",
+          "5 srebra",
+          "Zwiększa szansę na sukces „Sztuki Przetrwania” przy łowieniu ryb o 30.",
+          "1 j."
+        ],
+        [
+          "Krzesiwo",
+          "3 srebra",
+          "Zwiększa szansę na sukces „Sztuki Przetrwania” przy próbie rozpalenia ognia o 30.",
+          "0,5 j."
+        ],
+        [
+          "Instrument muzyczny",
+          "+/- 10 srebra",
+          "Do ustalenia z Mistrzem Gry.",
+          "+/- 1j."
+        ],
+        [
+          "Antałek Gorzelnika",
+          "10 srebra",
+          "Interesujący Antałek dla prawdziwego miłośnika alkoholu. Ma pojemność do 10 litrów cieczy.",
+          "1 j. [liczone bez trunku]"
+        ],
+        [
+          "1 litr „sikacza” do Antałka",
+          "50 miedziaków",
+          "Nie najlepsze, ale klepie!",
+          "0,5 j."
+        ],
+        [
+          "Luneta",
+          "12 srebra",
+          "Pozwala obserwować lokacje oraz istoty ze znacznie większej odległości.",
+          "0,5 j."
+        ],
+        [
+          "Bandaże",
+          "1 srebra",
+          "Zwiększa szansę na sukces „Medycyny i Pierwszej Pomocy” w celu Zabezpieczenia Rany lub Leczenia Ran o 30. Zużywa się.",
+          "0,1 j."
+        ],
+        [
+          "Wytrych",
+          "4 srebra",
+          "Wyspecjalizowane narzędzie do otwierania zamków. Dodatkowo zwiększa szansę na sukces „Otwierania zamków” o 10. Łamie się przy rzucie w zakresie 92-100.",
+          "0,2 j."
+        ],
+        [
+          "Zestaw do makijażu",
+          "10 srebra",
+          "Pozwala upiększyć twarz lub podszyć się pod inną osobę. Skuteczność charakteryzacji ocenia Mistrz Gry. Zestaw zawiera 10 użyć.",
+          "1 j."
+        ],
+        [
+          "Zestaw wspinaczkowy",
+          "25 srebra",
+          "Zestaw zawiera haki, czekany oraz zaczepy. Zwiększa szansę na sukces umiejętności wykorzystywanych do wspinaczki o 30. Można połączyć z liną, aby znacznie zwiększyć bezpieczeństwo wspinania.",
+          "1 j."
+        ],
+        [
+          "Zestaw do pisania",
+          "5 srebra",
+          "Zawiera 20 stron pergaminu, kałamarz z atramentem z zapasem na zapisanie 20 stron oraz pióro.",
+          "0,5 j."
+        ],
+        [
+          "Śpiwór",
+          "5 srebra",
+          "Wygodniejszy niż spanie na ziemi. Śpiwory specjalistyczne (dostosowane do specyficznych klimatów) kosztują 10 srebra i ważą 0,5 j. więcej.",
+          "0,5 j."
+        ],
+        [
+          "Namiot",
+          "30 srebra",
+          "Dobrze mieć dach nad głową. Namioty specjalistyczne (dostosowane do specyficznych klimatów) kosztują 45 srebra i ważą 1,5 j. więcej.",
+          "1,5 j."
+        ]
+      ],
+      "pageEnd": 491,
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:artykuly_spozywcze",
+      "kind": "table",
+      "name": "Artykuły Spożywcze",
+      "page": 491,
+      "text": "",
+      "columns": ["Nazwa", "Cena", "Efekt", "Waga"],
+      "rows": [
+        [
+          "Mąka",
+          "3 miedziaki",
+          "Stanowi składnik do przepisów w Księdze Kucharskiej.",
+          "0,05 j."
+        ],
+        [
+          "Jajko",
+          "2 miedziaki/sztuka",
+          "Stanowi składnik do przepisów w Księdze Kucharskiej. Po podstawowej obróbce (bez wymaganego przepisu), 10 jajek zapewnia pokarm na 1 dzień.",
+          "0,05 j."
+        ],
+        [
+          "Kakao",
+          "2 miedziaki",
+          "Stanowi składnik do przepisów w Księdze Kucharskiej.",
+          "0,05 j."
+        ],
+        [
+          "Prowiant na 1 dzień",
+          "25 miedziaków",
+          "Generyczny, suchy prowiant. Zapewnia pokarm na 1 dzień.",
+          "0,1 j."
+        ],
+        [
+          "Chleb",
+          "12 miedziaków",
+          "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+          "0,1 j."
+        ],
+        [
+          "Ser",
+          "25-90 miedziaków",
+          "Zapewnia pokarm na 1 dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej. Wykwintne, starzone Sery mogą wywołać efekt dodatkowy „Wykwintnego, Dojrzewającego Sera” [do decyzji MG].",
+          "0,1 j."
+        ],
+        [
+          "Miód",
+          "40 miedziaków",
+          "Zapewnia pokarm na 1 dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+          "0,1 j."
+        ],
+        [
+          "Warzywa/Owoce",
+          "10 miedziaków",
+          "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej. Tracą zdatność do spożycia po 3 dniach bez warunków konserwujących.",
+          "0,1 j."
+        ],
+        [
+          "Czekolada",
+          "20 miedziaków",
+          "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+          "0,1 j."
+        ],
+        [
+          "1 porcja surowego mięsa",
+          "8 miedziaków",
+          "Stanowi 1 porcję pokarmu dla Zwierzęcego Towarzysza. Zwierzak powinien otrzymywać 3 takie porcje na dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+          "0,05 j."
+        ],
+        [
+          "Porcja pokarmu dla Zwierzęcego Towarzysza",
+          "8 miedziaków",
+          "Generyczny prowiant dla towarzysza. Zawiera pojedynczą porcję pokarmu. Zwierzak powinien otrzymać 3 takie porcje na dzień.",
+          "0,05 j."
+        ],
+        [
+          "Butelka piwa",
+          "20 miedziaków – 2 srebra",
+          "Wypicie 2 butelek wywołuje test na mocną głowę.",
+          "0,5 j."
+        ],
+        [
+          "Butelka wina",
+          "1-4 srebra",
+          "Wypicie wywołuje test na mocną głowę.",
+          "0,5 j."
+        ],
+        [
+          "Butelka destylatu",
+          "3-7 srebra",
+          "Wywołuje 1/4 zawartości wywołuje test na mocną głowę.",
+          "0,5 j."
+        ],
+        [
+          "Antałek Gorzelnika",
+          "10 srebra",
+          "Interesujący Antałek dla prawdziwego miłośnika alkoholu. Ma pojemność do 10 litrów cieczy.",
+          "1 j. [liczone bez trunku]"
+        ],
+        [
+          "1 litr „sikacza” do Antałka",
+          "50 miedziaków",
+          "Nie najlepsze, ale klepie!",
+          "0,5 j."
+        ]
+      ],
+      "pageEnd": 492,
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:materialy",
+      "kind": "table",
+      "name": "Materiały",
+      "page": 492,
+      "text": "",
+      "columns": ["Nazwa", "Cena", "Waga"],
+      "rows": [
+        ["1x Żółty Proch", "50 miedziaków", "0,02 j."],
+        ["1x Pył Magiczny", "20 srebra", "0,02 j."],
+        ["1x Kryształ Magiczny", "3 złota", "0,5 j."],
+        ["1x Serce Magii", "100 złota", "1 j."],
+        ["1x Miedź", "10 srebra", "0,25 j."],
+        ["1x Żelazo", "25 srebra", "0,25 j."],
+        ["1x Korzeń Ziemny", "8 srebra", "0,05 j."],
+        ["1x Zioło Pokoju", "12 srebra", "0,05 j."],
+        ["1x Korzeń Życiodajny", "10 srebra", "0,05 j."],
+        ["1x Dusichwast", "8 srebra", "0,05 j."],
+        ["1x Róg Wrzośca", "12 srebra", "0,05 j."],
+        ["1x Sine Ziele", "15 srebra", "0,05 j."],
+        ["1x Królewski Mago-Kwiat", "25 srebra", "0,05 j."],
+        ["1x Dziki Żelazno-Kwiat", "30 srebra", "0,05 j."],
+        ["1x Płatki Marzeń", "25 srebra", "0,05 j."],
+        ["1x Felwzrost", "35 srebra", "0,05 j."],
+        ["1x Krew Królów", "45 srebra", "0,05 j."],
+        ["1x Słoneczna Trawa", "50 srebra", "0,05 j."],
+        ["1x Lisi Kwiat", "45 srebra", "0,05 j."],
+        ["1x Złoty Kolec", "55 srebra", "0,05 j."],
+        ["1x Czubek Lodowy", "30 srebra", "0,05 j."],
+        ["1x Ognik Kwiecisty", "30 srebra", "0,05 j."],
+        ["1x Fioletowy Lotos", "30 srebra", "0,05 j."],
+        ["1x Duchowy Grzyb", "25 srebra", "0,05 j."]
+      ],
+      "pageEnd": 493,
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:urzadzenia_technologiczne",
+      "kind": "table",
+      "name": "Urządzenia Technologiczne",
+      "page": 493,
+      "text": "Granat: zasięg rzutu równy jest 5+1/20 STR jednostek. Szansa na trafienie to 60+poziom rzucającego.",
+      "columns": ["Nazwa", "Opis", "Cena", "Waga"],
+      "rows": [
+        ["Granat", "d8+3 obrażeń przy trafieniu", "12 srebra", "0,25 j."],
+        [
+          "Flara",
+          "Odsłania ukryte istoty na obszarze (5). Zasięg: 10 j.",
+          "10 srebra",
+          "0,25 j."
+        ],
+        [
+          "Bomba Miedziowa",
+          "Zadaje 2d20+8 obrażeń na obszarze (7). Wymaga podpalenia lontu. Detonacja po 0,5 tury + 0,5 tury za 3 metry lontu",
+          "2 złota",
+          "10 j."
+        ],
+        ["Lont", "3 metry lontu", "1 srebra", "0,1 j."]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:gadzety_gadzetonu_dodatek",
+      "kind": "table",
+      "name": "Gadżety Gadżetonu [Dodatek]",
+      "page": 493,
+      "text": "",
+      "columns": ["Nazwa", "Opis", "Cena", "Waga"],
+      "rows": [
+        [
+          "Telefon [Stacjonarny]",
+          "Pozwala dzwonić na inne telefony.",
+          "10 srebra",
+          "3 j."
+        ],
+        [
+          "Radiostacja [Mobilna]",
+          "Może służyć do nadawania sygnałów i wiadomości do innych radiostacji. Musi być podłączona do pojazdu.",
+          "50 srebra",
+          "4 j."
+        ],
+        [
+          "Radiostacja [Stacjonarna]",
+          "Może służyć do nadawania sygnałów i wiadomości do innych radiostacji.",
+          "30 srebra",
+          "10 j."
+        ],
+        [
+          "Motorower [Wierzchowiec]",
+          "Z. ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej. Może udźwignąć istoty małe i średnie [o zbliżonej łącznej masie do 200 kg – 2 miejsca siedzące]. Udźwig na sprzęt to 7 j. Kondycja: niewyczerpana",
+          "8 złota",
+          "20 j."
+        ],
+        [
+          "Samochód",
+          "Zasięg ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Udźwig na sprzęt to 20 j. Kondycja: niewyczerpana",
+          "16 złota",
+          "80 j."
+        ]
+      ],
+      "aliases": ["sklep", "cennik", "przedmioty", "ekwipunek"]
+    },
+    {
+      "id": "table:ataki_podstawowe_i_zdolnosci_typu_uderzenie",
+      "kind": "table",
+      "name": "Ataki podstawowe i zdolności typu „Uderzenie”",
+      "page": 494,
+      "text": "",
+      "columns": ["Rzut", "Efekt"],
+      "rows": [
+        ["92-95", "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."],
+        [
+          "96-97",
+          "Postać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona."
+        ],
+        [
+          "98-99",
+          "Postać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu."
+        ],
+        [
+          "100",
+          "Postać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu zwiększone o 2. Musi wykonać darmowy test na „Wytrzymałość”, lub zostanie Ogłuszona na 1 turę."
+        ]
+      ],
+      "aliases": ["walka", "atak", "uderzenie", "wzmocnienie", "obrażenia"]
+    },
+    {
+      "id": "table:strzaly_podstawowe_i_zdolnosci_typu_strzal",
+      "kind": "table",
+      "name": "Strzały podstawowe i zdolności typu „Strzał”",
+      "page": 494,
+      "text": "",
+      "columns": ["Rzut", "Efekt"],
+      "rows": [
+        ["92-95", "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."],
+        [
+          "96-97",
+          "Postać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona."
+        ],
+        [
+          "98-99",
+          "Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela w swoją część ciała i sam otrzymuje obrażenia."
+        ],
+        [
+          "100",
+          "Próbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela on sobie w nogę i sam otrzymuje obrażenia. Siła strzału powoduje, że broń uderza strzelającego w głowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę."
+        ]
+      ],
+      "aliases": ["walka", "strzał", "dystans", "wzmocnienie", "obrażenia"]
+    },
+    {
+      "id": "table:zdolnosci_typu_pocisk_natychmiastowe_i_przywolanie",
+      "kind": "table",
+      "name": "Zdolności typu „Pocisk”, „Natychmiastowe” i „Przywołanie”",
+      "page": 494,
+      "text": "",
+      "columns": ["Rzut", "Efekt"],
+      "rows": [
+        ["92-95", "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."],
+        [
+          "96-97",
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Postać otrzymuje również obrażenia prawdziwe o wartości 1d4+1 (związane z utratą kontroli nad niebezpieczną Energią)."
+        ],
+        [
+          "98-99",
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią)."
+        ],
+        [
+          "100",
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d8+2/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
+        ]
+      ],
+      "aliases": ["czar", "pocisk", "magia", "wzmocnienie", "obrażenia"]
+    },
+    {
+      "id": "table:zdolnosci_typu_wzmocnienie_wzmocnienie_ataku_i_wzmocnienie_strzalu",
+      "kind": "table",
+      "name": "Zdolności typu „Wzmocnienie”, „Wzmocnienie Ataku” i „Wzmocnienie Strzału”",
+      "page": 494,
+      "text": "",
+      "columns": ["Rzut", "Efekt"],
+      "rows": [
+        ["92-95", "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."],
+        [
+          "96-97",
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności."
+        ],
+        [
+          "98-99",
+          "Bohater zużywa wszystkie punkty Energii. Szansa na jego kolejną akcję zmniejsza się o 20."
+        ],
+        [
+          "100",
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Szansa na jego kolejną akcję zmniejsza się o 20. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1. Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
+        ]
+      ],
+      "aliases": ["buff", "wzmocnienie", "premia", "bonus"]
+    },
+    {
+      "id": "table:akcje_reakcji",
+      "kind": "table",
+      "name": "Akcje reakcji",
+      "page": 494,
+      "text": "",
+      "columns": ["Rzut", "Efekt"],
+      "rows": [
+        ["92-95", "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."],
+        [
+          "96-97",
+          "Pewne niepowodzenie. Obrażenia od akcji wywołującej tę reakcję są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]."
+        ],
+        [
+          "98-99",
+          "Pewne niepowodzenie. Wszelkie obrażenia jakie postać otrzymuje do początku swojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]."
+        ],
+        [
+          "100",
+          "Pewne niepowodzenie. Obrażenia jakie otrzymujesz do początku twojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Musisz zdać darmowy test na „Koncentrację”/„Wytrzymałość” lub zostaniesz ogłuszony na 1 turę."
+        ]
+      ],
+      "aliases": ["reakcja", "walka", "kontratak", "akcja"]
+    },
+    {
+      "id": "table:tabele_szalenstwa",
+      "kind": "table",
+      "name": "Tabele szaleństwa",
+      "page": 495,
+      "text": "",
+      "columns": [
+        "Typ testu",
+        "Szansa na zdanie testu",
+        "Punkty szaleństwa przy porażce",
+        "Szansa na racjonalizację",
+        "Przykłady sytuacji"
+      ],
+      "rows": [
+        [
+          "Test łatwy (Mroczne Myśli)",
+          "SPT + 15",
+          "1d4",
+          "INT-10",
+          "Bycie świadkiem niewytłumaczalnej sytuacji; Bycie ofiarą zdrady; Ujrzenie mrocznych wizji;"
+        ],
+        [
+          "Test średni (Trauma)",
+          "SPT",
+          "2d4",
+          "INT",
+          "Śmierć członka drużyny lub ukochanej osoby; Ujrzenie po raz pierwszy Przedwiecznej Istoty"
+        ],
+        [
+          "Test trudny (Paszcza Szaleństwa!)",
+          "SPT - 15",
+          "3d4",
+          "INT+10",
+          "Śmierć wszystkich pozostałych członków drużyny; Walka z istotą boską; Stanie naprzeciwko armii Demonów"
+        ]
+      ],
+      "aliases": ["szaleństwo", "obłęd", "psychika", "fobia", "mania"]
+    },
+    {
+      "id": "table:przykladowe_fobie",
+      "kind": "table",
+      "name": "Przykładowe fobie",
+      "page": 496,
+      "text": "",
+      "columns": ["Lp.", "Fobia"],
+      "rows": [
+        ["1", "Ablutofobia: lęk przed myciem i kąpielami"],
+        ["2", "Akrofobia: lęk wysokości"],
+        ["3", "Aerofobia: lęk przed lataniem"],
+        ["4", "Agorafobia: lęk przed otwartą przestrzenią"],
+        ["5", "Androfobia: lęk przed mężczyznami"],
+        ["6", "Arachnofobia: lęk przed pająkami"],
+        ["7", "Astrafobia: lęk przed błyskawicami"],
+        ["8", "Atefobia: lęk przed ruinami"],
+        ["9", "Balistofobia: lęk przed pociskami i kulami"],
+        ["10", "Basofobia: lęk przed upadkiem"],
+        ["11", "Botanofobia: lęk przed roślinami"],
+        ["12", "Cheimafobia: lęk przed zimnem"],
+        ["13", "Dementofobia: lęk przed szaleństwem"],
+        ["14", "Demonofobia: lęk przed demonami"],
+        ["15", "Demofobia: lęk przed tłumami"],
+        ["16", "Disposofobia: lęk przed wyrzucaniem rzeczy"],
+        ["17", "Ejsoptrofobia: lęk przed odbiciem w lustrze"],
+        [
+          "18",
+          "Eklezjofobia: lęk przed miejscami kultu                  sprawowania ważnego stanowiska"
+        ],
+        ["19", "Entofobia: lęk przed owadami"],
+        ["20", "Fasmofobia: lęk przed duchami i zjawami"],
+        ["21", "Gerontofobia: lęk przed starymi i starością"],
+        ["22", "Gynofobia: lęk przed kobietami"],
+        ["23", "Hemofobia: lęk przed krwią"],
+        ["24", "Hamartofobia: lęk przed zgrzeszeniem"],
+        ["25", "Hafefobia: lęk przed dotykiem"],
+        ["26", "Herpetofobia: lęk przed gadami"],
+        ["27", "Hoplofobia: lęk przed bronią palną"],
+        ["28", "Hydrofobia: lęk przed wodą"],
+        ["29", "Ksenofobia: lęk przed obcymi/ cudzoziemcami"],
+        ["30", "Ligirofobia: lęk przed głośnymi dźwiękami"],
+        ["31", "Mechanofobia: lęk przed maszynami"],
+        ["32", "Megalofobia: lęk przed dużymi rzeczami / istotami"],
+        [
+          "33",
+          "Mikrofobia: lęk przed małymi rzeczami / istotami                                             melodii"
+        ],
+        [
+          "34",
+          "Mizofobia: lęk przed brudem, zanieczyszczeniami                                   historii"
+        ],
+        ["35", "Monofobia: lęk przed samotnością"],
+        [
+          "36",
+          "Myksofobia: lęk przed śluzem                         wszystkiego lub konkretnej grupy / osoby"
+        ],
+        ["37", "Nekrofobia: lęk przed istotami martwymi"],
+        [
+          "38",
+          "Ornitofobia: lęk przed ptakami                       (zdarzeń, myśli itp.) np. przez zapisywanie ich"
+        ],
+        ["39", "Parazytofobia: lęk przed pasożytami"],
+        [
+          "40",
+          "Pirofobia: lęk przed ogniem                          maski / zasłaniania twarzy"
+        ],
+        ["41", "Potofobia: lęk przed alkoholem"],
+        ["42", "Rabdofobia: lęk przed magią"],
+        [
+          "43",
+          "Selenofobia: lęk przed księżycem                     śmiertelnej klątwy"
+        ],
+        ["44", "Skotofobia: lęk przed ciemnością"],
+        ["45", "Wikkafobia: lęk przed czarownikami / czarami"]
+      ],
+      "aliases": ["strach", "szaleństwo", "obłęd", "lęk"]
+    },
+    {
+      "id": "table:przykladowe_manie",
+      "kind": "table",
+      "name": "Przykładowe manie",
+      "page": 496,
+      "text": "",
+      "columns": ["Lp.", "Mania"],
+      "rows": [
+        ["1", "Ablutomania: kompulsywne mycie się"],
+        ["2", "Aboulomania: niezdolność decydowania"],
+        ["3", "Achluomania: zamiłowanie do ciemności"],
+        ["4", "Agatomania: patologiczna uprzejmość"],
+        ["5", "Aichmomania: obsesja na punkcie ostrzy"],
+        ["6", "Algomania: obsesja na punkcie bólu"],
+        ["7", "Amenomania: irracjonalna wesołość"],
+        ["8", "Antomania: obsesja na punkcie kwiatów"],
+        ["9", "Asotikomania: obsesyjne wydawanie pieniędzy"],
+        ["10", "Bibliomania: obsesja na punkcie czytania"],
+        ["11", "Cheimatomania: anormalna miłość do zimna"],
+        ["12", "Daknomania: obsesja na punkcie zabijania"],
+        ["13", "Dikemania: obsesyjna potrzeba sprawiedliwości"],
+        ["14", "Dipsomania: potrzeba ciągłego picia alkoholu"],
+        ["15", "Egomania: skrajny egocentryzm"],
+        ["16", "Ekdemomania: obsesyjna potrzeba wędrówek"],
+        ["17", "Empleomania: nienasycona potrzeba"],
+        ["18", "Episteomania: nienasycona potrzeba wiedzy"],
+        ["19", "Fotomania: patologiczna miłość do światła"],
+        ["20", "Hemartomania: przekonanie o byciu grzesznym"],
+        ["21", "Hoplomania: miłość do broni palnej"],
+        ["22", "Hydromania: irracjonalna potrzeba picia wody"],
+        ["23", "Ikonomania: obsesja na punkcie portretów"],
+        ["24", "Kallomania : obsesja na punkcie własnej urody"],
+        ["25", "Klazomania: kompulsja wydawania okrzyków"],
+        ["26", "Kleptomania: potrzeba dokonywania kradzieży"],
+        ["27", "Koloromania: obsesja na punkcie danego koloru"],
+        ["28", "Ksenomania: obsesja na punkcie obcych"],
+        ["29", "Linonomania: obsesja na punkcie lin i sznurów"],
+        ["30", "Lipemania: skłonność do napadów melancholii"],
+        ["31", "Mania zadawania pytań"],
+        ["32", "Melomania: obsesja na punkcie muzyki /"],
+        ["33", "Mitomania: patologiczne wyolbrzymianie"],
+        ["34", "Mizomania: obsesyjna nienawiść wobec"],
+        ["35", "Notomania: przymus utrwalania wszystkiego"],
+        ["36", "Personamania: kompulsja ciągłego noszenia"],
+        ["37", "Piromania: obsesja zaprószania ognia"],
+        ["38", "Tanatomania: przekonanie, że padło się ofiarą"],
+        ["39", "Teomania: przekonanie o własnej boskości"],
+        ["40", "Wikkamania: obsesja na punkcie magii"]
+      ],
+      "aliases": ["szaleństwo", "obłęd", "obsesja"]
+    },
+    {
+      "id": "table:tabela_magii_entropii",
+      "kind": "table",
+      "name": "Tabela Magii Entropii",
+      "page": 505,
+      "text": "",
+      "columns": ["Rzut", "Efekt"],
+      "rows": [
+        [
+          "01",
+          "Pomijasz ten efekt i rzucasz zamiast tego na 2 efekty z tej tabeli. Jeśli masz co najmniej 50 punktów Szaleństwa, zyskujesz do końca sesji dodatkowy Punkt Przeznaczenia."
+        ],
+        [
+          "02-03",
+          "Przywołujesz jednego (1) Wędrowca Pustki. Będzie Ci służył przez 10 minut, po czym zniknie bez śladu."
+        ],
+        [
+          "04-05",
+          "Możesz użyć w tej turze dwukrotnie zdolności „Pocisk Pustki” jako akcji darmowych, bez kosztu Energii, lecz z szansą zmniejszoną o 15. Cele wybierane przez Kapłana."
+        ],
+        [
+          "06-07",
+          "Przywołujesz Mocarną Mackę w wybranym punkcie w promieniu 5 jednostek. Macka utrzymuje się przez 4 tury i zadaje obrażenia w zwarciu o wartości 1d8+4. Szansa na trafienie: 70%. Życie Macki równe 25."
+        ],
+        ["08-10", "Otrzymujesz dodatkowe 0,5 tury w kolejnej turze."],
+        [
+          "11-13",
+          "Twoja kolejna próba przywołania Cienistego Stwora staje się akcją darmową i nie wymaga kosztu Energii. Efekt utrzymuje się do 10 tur."
+        ],
+        [
+          "14-17",
+          "Przenosisz się do wybranego punktu w promieniu 8 jednostek."
+        ],
+        [
+          "18-22",
+          "Twój Pancerz wzrasta o 1 do początku kolejnej tury. Szansa na twoją kolejną akcję rośnie o 10."
+        ],
+        [
+          "23-25",
+          "Wchodzisz w Ukrycie magiczne na okres 3 tur. Szansa na kolejną akcję rośnie o 7."
+        ],
+        [
+          "26-28",
+          "Tworzysz na niezajętym polu pułapkę ze skoncentrowanych cieni, która jest niewidoczna dla wrogów (w zasięgu do 8 jednostek). Po wejściu w nią, istota otrzyma 1d6 prawdziwych obrażeń i będzie mogła zostać Ogłuszona (1)."
+        ],
+        [
+          "29-30",
+          "Jeśli w tej lub kolejnej turze użyjesz Macki Pustki i akcja ta zakończy się sukcesem, koszt Energii tej zdolności zostanie zrefundowany."
+        ],
+        [
+          "31-33",
+          "Pierwszy atak podstawowy, wyprowadzony przez Ciebie w ciągu najbliższych 3 tur, zada dodatkowo 1d4+2 obrażeń prawdziwych."
+        ],
+        [
+          "34-37",
+          "Twoje trzy (3) kolejne zdolności mogą zadać obrażenia krytyczne."
+        ],
+        [
+          "38-41",
+          "Wywołujesz eksplozję Cieni wokół Ciebie. Nova zadaje 1d4+2 prawdziwych obrażeń wszystkim celom w promieniu 3 jednostek."
+        ],
+        [
+          "42-44",
+          "Otrzymujesz 2 punkty prawdziwych obrażeń. Regenerujesz 4 punkty Energii."
+        ],
+        ["45-47", "Regenerujesz 1d8 punktów Energii."],
+        [
+          "48-50",
+          "Twoje ciało się zmienia. Rzucasz na 1 z efektów z tabeli Ewolucji."
+        ],
+        [
+          "51-53",
+          "Twoje kolejne Uzdrowienie Cieni nie nałoży na cel obrażeń w czasie, a wartość przywróconego Życia zostanie zwiększona o 2. Efekt utrzymuje się do 10 tur."
+        ],
+        [
+          "54-56",
+          "Otrzymujesz osłonę o wartości d10+2 punktów Życia. Utrzymuje się ona do końca kolejnej tury."
+        ],
+        [
+          "57-60",
+          "Trzy (3) najbliższe istoty (w promieniu do 10 jednostek) otrzymują 1d4 prawdziwych obrażeń natychmiastowych. Regenerujesz Życie o wartości połowy sumy zadanych obrażeń."
+        ],
+        [
+          "61-63",
+          "Rzucasz „Pocisk Pustki” w najbliższy cel – jako darmowej akcji jednak z kosztem Energii. Jeśli nie masz zasobów na zdolność, otrzymujesz 1d8+2 punktów obrażeń."
+        ],
+        [
+          "64-66",
+          "Możesz użyć 1 Punkt Przygotowania, by przywrócić sobie 3 punkty Życia i Energii."
+        ],
+        [
+          "67-69",
+          "Możesz poświęcić wybraną ilość punktów Życia (od 1 do 5). Otrzymujesz ilość punktów Energii o wartości poświęconego Życia."
+        ],
+        ["70-72", "Przenosisz się na losową pozycję w promieniu 8 jednostek."],
+        ["73-75", "Tracisz 2 punkty Energii, ale regenerujesz 2 punkty Życia."],
+        ["76-77", "Tracisz 1 Energii."],
+        [
+          "78-80",
+          "Wybierz jeden z poniższych efektów: - Zostajesz wyciszony na 1 turę. - Wybrany sojusznik w promieniu do 10 j. otrzymuje d6+2 obrażeń przebijających. - Tracisz 5 Energii."
+        ],
+        [
+          "81-83",
+          "Ty i wszystkie istoty w promieniu do 10 j. muszą wykonać Łatwy Test na Szaleństwo."
+        ],
+        ["84-87", "Otrzymujesz 2 obrażeń na koniec turę przez 3 tury."],
+        ["88-90", "Zostajesz Ogłuszony do końca kolejnej tury."],
+        [
+          "91-93",
+          "Na początku tury otrzymujesz 3 punkty obrażeń. Utrzymuje się aż do momentu oczyszczenia."
+        ],
+        [
+          "94-96",
+          "Przywołujesz trzech (3) Wędrowców Pustki. Będą atakować Kapłana. Utrzymują się przez 5 tur lub do śmierci Kapłana."
+        ],
+        ["97-98", "Tracisz całą Energię."],
+        [
+          "99-100",
+          "Otrzymujesz 1d10+5 prawdziwych obrażeń. Wykonujesz Trudny Test na Szaleństwo."
+        ]
+      ],
+      "aliases": ["entropia", "chaos", "dzika magia", "rzut", "losowy efekt"]
+    },
+    {
+      "id": "table:tabela_ewolucji",
+      "kind": "table",
+      "name": "Tabela Ewolucji",
+      "page": 506,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_ewolucji.avif",
+          "page": 506,
+          "width": 1131,
+          "height": 605
+        }
+      ],
+      "text": "",
+      "columns": ["NR", "KOSZT [PE]", "NAZWA & EFEKT"],
+      "rows": [
+        [
+          "1",
+          "5",
+          "Liczne Macki: Na twoim ciele rosną liczne macki. Twoja Charyzma (CHA) spada o 8. Wygląda to paskudnie…"
+        ],
+        [
+          "2",
+          "10",
+          "Pokrycie Śluzem: Za każdym razem, kiedy zostajesz zraniony przez wroga w zwarciu, zostaje on spowolniony (2,2). Zmniejsza Charyzmę (CHA) o 5."
+        ],
+        [
+          "3",
+          "10",
+          "Macka za rękę: Tracisz jedną z rąk, a zamiast jej zyskujesz długą mackę. Możesz używać broni dwuręcznej bez zmian. Nie możesz używać broni jednoręcznej przy użyciu macki. Ręką-Macką możesz atakować cele oddalone do 3 j. (o ile na drodze nie stoi żadna przeszkoda / inna istota) atak zadaje 1d8+3 obrażeń. Możesz go wykonać za 0,5 tury (niezależnie od ataku zdrową ręką), a jeśli jesteś wyszkolony w użytkowaniu dwóch broni na raz, możesz wykonać oba ataki za 0,5 tury. Zmniejsza Siłę (STR) o 5."
+        ],
+        [
+          "4",
+          "10",
+          "Łuski: Zwiększa Żywotność (STA) o 8. Zmniejsza Zręczność (AGY) o 5. Otrzymanie obrażeń w tej turze zmniejsza wartość kolejnych obrażeń otrzymanych w tej turze o 1."
+        ],
+        [
+          "5",
+          "10",
+          "Ogon zamiast Nóg: Tracisz swoje nogi, a zamiast nich zyskujesz długi wężowy ogon (jeśli ma już ogon, pojawić się może dodatkowy). Zyskujesz dodatkową akcję reakcji na turę, jednak zasięg twoich ruchów spada (-1/-1/-1). Stworzenia zaczynają dotyczyć cechy z suplementu pełzającej istoty."
+        ],
+        [
+          "6",
+          "10",
+          "Błoniaste Skrzydła: Umożliwia postaci latanie. Zasięg lotu (1 tura) to zasięg Biegu-1. Każda tura zakończona w locie kosztuje 1 punkt Kondycji. W czasie lotu postać nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Zmniejsza Żywotność (STA) o 5."
+        ],
+        [
+          "7",
+          "10",
+          "Dodatkowe Oczy: Na twoim ciele pojawiają się dodatkowe oczy. Zwiększają twoją Percepcję (PER) o 5. Zwiększa szansa na sukces wszystkich testów na „Spostrzegawczość” o 15. Zmniejsza maksymalną Energię o 3."
+        ],
+        [
+          "8",
+          "10",
+          "Śmierć przed oczami: Kiedy spoglądasz przez dłuższy czas (ponad 1 minutę) na daną istotę, zaczynasz dostrzegasz liczne, szaleńcze wizję dotyczące jej zgonu. Możesz zwiększyć kolejne obrażenia zadawane przez Ciebie w ten cel o 2+1/20 Szaleństwa. Musisz pozostawać w kontakcie wzrokowym z tym celem przez przynajmniej 10 tur. Zwiększenie obrażeń jest akcją darmową i tyczy się kolejnego trafionego ciosu wobec danego celu w tej turze. Można użyć raz na walkę (nie częściej niż na godzinę)."
+        ],
+        [
+          "9",
+          "12",
+          "Przerost Mięśni: Twoje ramiona i barki rosną nieproporcjonalnie do reszty twojego ciała [gdzieniegdzie widać nienaturalne ruchy pod powierzchnią skóry]. Zwiększa Siłę (STR) o 6, ale zmniejsza Inteligencję (INT) o 6. Przelicznik (o ile jest z Siły) do używania broni w zwarciu rośnie do: 1/8 STR (broń dwuręczna), 1/15 STR (broń jednoręczna)."
+        ],
+        [
+          "10",
+          "12",
+          "Ręka Szaleństwa: Macki oplatają twoją rękę. Obrażenia twoich ataków podstawowych jedną z broni (jedną jednoręczną lub dwuręczną) trzymanej w tej ręce rosną o 1/20 twojego Szaleństwa. Zmniejsza twoją Zręczność (AGY) o 10."
+        ],
+        [
+          "11",
+          "12",
+          "Oko Przedwiecznych: Na twojej klatce piersiowej pojawia się wielkie Oko (rozmiarów zbliżonych do twojej pięści). Jeżeli nie jest zakryte, zwiększa twoją Percepcję (PER) o 10. Ponadto, możesz wysłać z oka pocisk psychiczny, który zada celowi 1d10+4+1/5 poziomu obrażeń [Cień] i odepchnie go o 2+1d4 j. [czas rzucania: 1 tura; Koszt: 4 Energii/Gniewu; Zasięg: 5+1/10 PER; Szansa: PER+20]. Wycięcie otworu tej wielkości na napierśniku (u profesjonalisty) zmniejszy jego Pancerz o 0,5."
+        ],
+        [
+          "12",
+          "14",
+          "Zdegenerowany Umysł: Podnosi Próg Obłędu [PO] o 50 punktów. Obniża Inteligencję (INT) o 5."
+        ]
+      ],
+      "aliases": ["tabela", "ewolucji", "tabela", "zasady", "efekty"]
+    },
+    {
+      "id": "table:tabela_ukrycia",
+      "kind": "table",
+      "name": "Tabela Ukrycia",
+      "page": 516,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_ukrycia.avif",
+          "page": 516,
+          "width": 1260,
+          "height": 946
+        }
+      ],
+      "text": "Wykonywanie akcji reakcji względem akcji ofensywnych wyprowadzanych przez Ukryty dla Ciebie cel ma karę do sukcesu o wartości -20. Odległość 4 j. od istoty sprawia, że wykonać ona może darmowy rzut na [[Spostrzegawczość|skill:spostrzegawczosc]] w celu wykrycia. Odległość 2 j. od istoty sprawia, że automatycznie zostajesz dla niej ujawniony (chyba, że między wami znajduje się przeszkoda). [[Ukrycie magiczne|skill:ukrycie]] pozwala na negację efektów wykrycia (zarówno darmowego rzutu z 4 j. jak i automatycznego wykrycia z 2 j.).",
+      "columns": [
+        "W ukryciu można",
+        "Sytuacje, które spowodują wyjście z Ukrycia"
+      ],
+      "rows": [
+        ["używać akcji „Ruch” i „Bieg”", "atak podstawowy"],
+        ["pić mikstury", "akcja „Szarża”"],
+        ["zmienić broń", "strzał podstawowy"],
+        [
+          "wykonywać niektóre zdolności (zaznaczone w opisie)",
+          "użycie zdolności (chyba, że zaznaczone inaczej w opisie)"
+        ],
+        ["wykonywać akcję „Celowania”", "wykonanie akcji reakcji"],
+        [
+          "wykonywać akcję „Skupienie”",
+          "użycie większości przedmiotów zużywalnych"
+        ],
+        [
+          "wykonywać akcję „Akcja defensywna”",
+          "używanie większości umiejętności"
+        ],
+        [
+          "użyć umiejętności „Kuglarstwo”",
+          "otrzymanie obrażeń (w razie obrażeń w czasie nałożonych wcześniej, Istota musi wykonać darmowy test na Koncentrację – jeśli go nie zda, wychodzi z Ukrycia)"
+        ],
+        [
+          "podnosić niewielkie przedmioty (istota musi wtedy zdać test na Kuglarstwo z modyfikatorem nadanym przez Mistrza Gry)",
+          "utrata przytomności lub śmierć"
+        ]
+      ],
+      "aliases": ["skradanie", "niewidzialność", "wykrywanie", "ukrywanie"]
+    },
+    {
+      "id": "table:tabela_mocnej_glowy",
+      "kind": "table",
+      "name": "Tabela Mocnej Głowy",
+      "page": 517,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_mocnej_glowy.avif",
+          "page": 517,
+          "width": 685,
+          "height": 599
+        }
+      ],
+      "text": "Kiedy gracz wykonuje test na skutki upicia alkoholem, wykonuje poniższy test: 1d100 – STA +/- modyfikator od Mistrza Gry, a następnie sprawdza skutki alkoholu w tabeli.",
+      "columns": ["Wartość", "Efekt"],
+      "rows": [
+        ["0 i wartości ujemne", "Twarda Głowa. Alkohol nawet Cię nie rusza."],
+        [
+          "01-10",
+          "„Na drugą nóżkę”. Jesteś lekko podchmielony. Szansa na sukces twojej następnej akcji w ciągu godziny spada o 5. Z pewnością chcesz pić więcej."
+        ],
+        [
+          "11-20",
+          "Jadaczka się nie zamyka. Alkohol sprawia, że się rozgadasz. Szansa na sukces wszystkich akcji w ciągu kolejnej godziny spada o 5, ale szansa na sukces testów opartych a Charyzmie rośnie o 15."
+        ],
+        [
+          "21-30",
+          "„Widziałem Murloka Cień! …”. Zaczynasz śpiewać piosenki z głębi serca. Szansa na sukces wszystkich akcji w ciągu kolejnej godziny spada o 5."
+        ],
+        [
+          "31-40",
+          "„Hej! Hej! Hej! Cześć! Tutaj! Halo!”. Robisz się pobudzony. Denerwujesz wszystkich dookoła Ciebie. Szansa na sukces wszystkich akcji w ciągu kolejnych dwóch godzin spada o 5."
+        ],
+        [
+          "41-50",
+          "„Ten Gnom wygląda podejrzanie!”. Przyczepiasz się do pojedynczego osobnika w karczmie, który wygląda najbardziej podejrzanie (według Ciebie). Jesteś wobec niego natarczywy i irytujący – ewidentnie szukasz okazji, żeby go wywalić z lokalu. Szansa na sukces wszystkich akcji w spada o 5, aż do momentu odespania przynajmniej 8 godzin."
+        ],
+        [
+          "51-60",
+          "Karczemna Bójka. Rozpoczynasz bójkę z osobnikami w promieniu do 20 metrów. Szansa na sukces wszystkich akcji w spada o 10, aż do momentu odespania przynajmniej 8 godzin."
+        ],
+        [
+          "61-70",
+          "„To mi chyba jednak na dziś starczy …”. Wymiotujesz i stajesz się śpiący. Szansa na sukces wszystkich akcji w spada o 10, aż do momentu odespania przynajmniej 8 godzin"
+        ],
+        [
+          "71 i więcej",
+          "Gasną Światła. Tracisz przytomność. Twoje ciało jest wyczerpane – twoja obecna Kondycja i Energia spadają o 6. Po przebudzeniu, szansa na sukces wszystkich akcji spada o 20 na 24 godziny."
+        ]
+      ],
+      "aliases": ["alkohol", "upicie", "pijany", "trzeźwość"]
+    },
+    {
+      "id": "table:tabela_bazowych_umiejetnosci_magicznych_bum",
+      "kind": "table",
+      "name": "Tabela Bazowych Umiejętności Magicznych (BUM)",
+      "page": 518,
+      "text": "",
+      "columns": ["Klasa", "Bazowe UM (BUM)"],
+      "rows": [
+        ["Wojownik", "1/2 x (SPT + CHA)"],
+        ["Paladyn", "1/2 x (SPT + CHA)"],
+        ["Łowca", "1/2 x (SPT + STA)"],
+        ["Łotr", "1/2 x (SPT + INT)"],
+        ["Kapłan", "1/2 x (SPT + CHA)"],
+        ["Mnich", "1/2 x (SPT + STA)"],
+        ["Druid", "1/2 x (SPT + STA)"],
+        ["Szaman", "1/2 x (SPT + INT)"],
+        ["Czarnoksiężnik", "1/2 x (SPT + INT)"],
+        ["Mag", "1/2 x (SPT + INT)"],
+        ["Majster", "1/2 x (SPT + INT)"]
+      ],
+      "aliases": ["tabela", "bazowych", "umiejetnosci", "magicznych", "bum"]
+    },
+    {
+      "id": "table:dary_tytanow",
+      "kind": "table",
+      "name": "Tabela Darów Tytanów",
+      "page": 519,
+      "images": [
+        {
+          "src": "/wiki/images/table/dary_tytanow.avif",
+          "page": 519,
+          "width": 1029,
+          "height": 507
+        }
+      ],
+      "text": "",
+      "columns": ["Tytan", "Dar"],
+      "rows": [
+        [
+          "Eonar, Dawczyni Życia",
+          "+7 Ducha (SPT). Ta, która sieje życie we Wszechświecie (pasywna): zyskujesz dostęp do 1-wszego i 2-giego Kręgu Księgi Odnowienia Druida. Zyskujesz 8 PU do wydania na zdolności zawarte w tej Księdze. Na poziomie 18-tym zyskujesz talent „Wielki Uzdrowiciel” z drzewka talentów Druida, jak również 1 talent jego 5-tego poziomu."
+        ],
+        [
+          "Aman’Thul, Wysoki Ojciec Panteonu",
+          "+3 Inteligencji (INT), +3 Ducha (SPT). Pan Czasu (pasywna): otrzymujesz talent „Zakrzywienie Czasu” (tabela talentów Maga, poziom 25-ty). Otrzymujesz zdolność „Zaklęcie spowalniające” z Księgi Mocy Tajemnej Maga (jeśli ją posiadałeś, odzyskujesz 2 PU; możesz użyć go raz na dzień jako darmowej akcji pewnej bez kosztu Energii)."
+        ],
+        [
+          "Khaz’goroth, Kowal Światów",
+          "+10 Siły (STR), +5 Walki Wręcz (WS). Młot Stworzenia (pasywna): tak długo, jak dzierżysz w dłoniach młot (jednoręczny lub dwuręczny), zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Ziemi” i „Ognia” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Ziemia” lub „Mistrzostwo Żywiołów: Ogień”. Pan Ognia i Ziemi (pasywna): zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Ognia lub Ziemi."
+        ],
+        [
+          "Golganneth, Pan Niebios i Huczących Oceanów",
+          "+7 SPT. Ten, który stworzył Nieboskłon i Morza: zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Powietrza” i „Wody” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Powietrze” lub „Mistrzostwo Żywiołów: Woda”. Pan Wód i Wiatrów: zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Powietrza lub Wody."
+        ],
+        [
+          "Aggramar, Czempion Panteonu",
+          "+5 WS, +7 STA. Zyskujesz zdolność „Podstawy obrony” paladyna. Kiedy korzystasz z tarczy, twoja szansa na blok rośnie o +1/10 INT. Niebiański Obrońca (pasywna): otrzymujesz dostęp do 1-wszego i 2-giego poziomu Księgi Ochrony Paladyna. Zmniejsz koszt Energii zdolności Paladyna o 1. Otrzymujesz 5 PU do wydania na zawartość tej księgi."
+        ],
+        [
+          "Norgannon, Strażnik Niebiańskiej Magii i Wiedzy",
+          "+5 Inteligencji (INT). Wiedza Kosmosu (pasywna): Otrzymujesz wszystkie talenty 10-tego poziomu Maga. Uzyskujesz po 8 PU do wydania na zdolności 3 Kręgu. Mistrz Magii (pasywna): rzuty w zakresie 92-94 nie kończą się zawsze pewną porażką. Znosi negatywne efekty za rzuty w zakresie 95-98, ale nadal kończą się one porażką."
+        ],
+        [
+          "Sargeras, Mroczny Tytan",
+          "+2 do wszystkich Cech; na poziomie 22-gim nie otrzymujesz bonusu ze ścieżki. Upadek (pasywna): tracisz dostęp do Księgi Mocy Tajemnych Maga (wszystkie zainwestowane PU zostają zrefundowane). Zyskujesz dostęp do Ksiąg Zniszczenia, Cierpienia i Demonologii Czarnoksiężnika (1-wszy i 2-gi Krąg). Na poziomie 18-tym zyskujesz dostęp do wybranego talentu 10-tego poziomu Czarnoksiężnika i 4 PU. Moc Antorusa (pasywna): na 22-gim poziomie Życie postaci zwiększa się o 5+1/10 SPT. Pierwsza instancja obrażeń jaką zadajesz danemu wrogowi zadaje mu +2d4 obrażeń (nie obszarowe; reset co dzień)."
+        ]
+      ],
+      "aliases": ["dary", "tytanow", "tabela", "zasady", "efekty"]
+    },
+    {
+      "id": "table:widzenia_w_ciemnosci",
+      "kind": "table",
+      "name": "Tabela Widzenia w Ciemności",
+      "page": 522,
+      "pageEnd": 523,
+      "images": [
+        {
+          "src": "/wiki/images/table/widzenia_w_ciemnosci.avif",
+          "page": 523,
+          "width": 1295,
+          "height": 740
+        }
+      ],
+      "text": "Istoty nie widzące w ciemnościach, standardowo widzą na odległość do 5 j. w półmroku (zależnie od różnych czynników jak jasność księżyca czy świec). W całkowitej ciemności nie widzą nic. Obiekty w ciemnościach liczą się jak posiadające [[Ukrycie|skill:ukrycie]] wobec obserwatora (i dopóki nie wyjdą z ciemności, pozostają w tym stanie).",
+      "columns": [
+        "Rasa",
+        "Umiejętność widzenia w ciemności",
+        "Zasięg widzenia"
+      ],
+      "rows": [
+        ["Ludzie", "Brak", "-"],
+        ["Krasnoludy [Miedziobrodzi, Dziki Młot]", "Pólmrok", "10 j."],
+        ["Krasnolud [Czarnorytni]", "Całkowita ciemność", "15 j."],
+        ["Gnomy", "Brak", "-"],
+        ["Ludzie z Gilneas", "Brak", "-"],
+        [
+          "Worgeni",
+          "Brak (w formie człowieka); Pólmrok (w formie Worgena)",
+          "15 j."
+        ],
+        ["Draenei [Exodaru]", "Całkowita ciemność", "15 j."],
+        ["Draenei [A.Ś.]", "Całkowita ciemność", "15 j."],
+        ["Draenei [Złamani]", "Brak", "-"],
+        ["Nocne Elfy", "Całkowita ciemność", "20 j."],
+        ["Wysokie Elfy", "Całkowita ciemność", "20 j."],
+        ["Orkowie", "Brak", "-"],
+        ["Taureni", "Brak", "-"],
+        ["Ogry", "Brak", "-"],
+        ["Trolle [Zandalari]", "Całkowita ciemność", "15 j."],
+        ["Trolle [wszystkie inne plemiona]", "Brak", "-"],
+        ["Gobliny", "Brak", "-"],
+        ["Nieumarli", "Całkowita ciemność", "20 j."],
+        ["Pandareni", "Brak", "-"],
+        ["Tuskarrowie", "Brak", "-"],
+        ["Tortollanie", "Brak", "-"],
+        ["Sethrakowie", "Pólmrok", "10 j."],
+        ["Arakkoa [Wysoki]", "Brak", "-"],
+        ["Arakkoa [Przeklęty]", "Półmrok", "10 j."],
+        ["Aqir", "Całkowita ciemność", "20 j."],
+        ["Mogu", "Brak", "-"],
+        ["Tol’vir", "Pólmrok", "10 j."],
+        ["Murloki", "Brak", "-"],
+        ["Nagi", "Całkowita ciemność", "20 j."],
+        ["Jinyu [z Pearlfin]", "Brak", "-"],
+        ["Jinyu [Ankoan]", "Całkowita ciemność", "20 j."],
+        ["Saurokowie", "Półmrok", "15 j."],
+        ["Grummle", "Brak (opierają się za to na węchu)", "15 j."],
+        ["Hozeni", "Brak", "-"],
+        ["Furbolgi", "Pólmrok", "10 j."],
+        ["Smoczy Służebnicy", "Brak", "-"],
+        ["Vrykule [N.K.]", "Brak", "-"],
+        ["Vrykule [K.B.Sz]", "Brak", "-"],
+        ["Vrykule [Ymirjar]", "Całkowita ciemność", "20 j."],
+        ["Centaury", "Brak", "-"],
+        ["Kolcobestie", "Brak", "-"],
+        ["Gnolle", "Półmrok", "15 j."],
+        ["Koboldy", "Brak", "-"],
+        ["Eteryczny", "Całkowita ciemność", "20 j."],
+        ["Vulpera", "Pólmrok", "10 j."],
+        ["Zarodnikowce", "Całkowita Ciemność", "10 j."],
+        [
+          "Niffen",
+          "Brak (opierają się za to na wstrząsach gruntu i węchu)",
+          "20 j."
+        ]
+      ],
+      "aliases": ["ciemność", "noc", "wzrok", "widzenie"]
+    },
+    {
+      "id": "table:broni_kleryka_kuzni",
+      "kind": "table",
+      "name": "Tabela Broni Kleryka Kuźni",
+      "page": 525,
+      "text": "",
+      "columns": [
+        "Nazwa",
+        "Typ",
+        "Obrażenia",
+        "Bonusy do Cech",
+        "Bonusy dodatkowe"
+      ],
+      "rows": [
+        [
+          "Młot Błogosławionego Ognia",
+          "Młot dwuręczny",
+          "1d12+1/8 STR",
+          "1+1/5 poziomu do: WS, STR, SPT",
+          "Aktywacja efektu dodatkowego Młota Dwuręcznego [z Suplementu Przedmiotów] powoduje Ogłuszenie (-10) oraz zadaje dodatkowo 1/20 SPT obrażeń [Ogień]. Ogłuszenie (-10) zmienia się w Ogłuszenie (0) na poziomie 15-tym."
+        ],
+        [
+          "Bastion Kowadła",
+          "Tarcza",
+          "1d6+1/10 STR",
+          "1+1/5 poziomu do: STR, STA, SPT",
+          "Tarcza ta musi być trzymana oburącz. Kleryk blokuje linię strzału wrogom, przez co nie mogą wystrzelić strzałów i pocisków w cele w linii prostej za Klerykiem. Dodatkowo, raz na turę, kiedy sojusznik znajdujący się obok Kleryka ma zostać uderzony akcją „uderzenie” lub „strzał”, Kleryk może sprawić, by atakujący wykonał 2 rzuty i wybrał gorszy wynik."
+        ],
+        [
+          "Wierny Towarzysz Kowala",
+          "Młot jednoręczny",
+          "1d8+1/15 STR",
+          "1+1/5 poziomu do: SPT, CHA, STA",
+          "Zwiększa limit Wzmocnień przedmiotów, jakie utrzymać może Kleryk o 2. Do wytwarzania wzmocnień nie potrzebujesz już kuźni. Czas potrzebny do wytworzenia Wzmocnień przedmiotów jest skrócony o połowę."
+        ],
+        [
+          "Węglowy Smok",
+          "Strzelba dwuręczna",
+          "1d10+1/8 PER",
+          "1+1/5 poziomu do: BS, CHA, STA",
+          "Przy wyborze tej broni przy tworzeniu postaci, Mistrzostwo Broni Strzeleckiej postaci podnosi się na wyższy poziom. Kiedy rzucasz zdolności typu „Wzmocnienie ataku”, możesz wybrać, by wzmocniły zamiast tego twój strzał podstawowy."
+        ]
+      ],
+      "aliases": ["broni", "kleryka", "kuzni", "tabela", "zasady"]
+    },
+    {
+      "id": "table:wzmocnienia_kleryka_kuzni",
+      "kind": "table",
+      "name": "Tabela Wzmocnień",
+      "page": 525,
+      "images": [
+        {
+          "src": "/wiki/images/table/wzmocnienia_kleryka_kuzni.avif",
+          "page": 528,
+          "width": 884,
+          "height": 675
+        }
+      ],
+      "text": "",
+      "columns": ["Poziom", "Limit Wzmocnień", "Znane Wzmocnienia"],
+      "rows": [
+        ["1", "3", "2"],
+        ["2", "3", "2"],
+        ["3", "3", "2"],
+        ["4", "3", "3"],
+        ["5", "3", "3"],
+        ["6", "4", "3"],
+        ["7", "4", "4"],
+        ["8", "4", "4"],
+        ["9", "4", "4"],
+        ["10", "4", "5"],
+        ["11", "4", "5"],
+        ["12", "5", "5"],
+        ["13", "5", "6"],
+        ["14", "5", "6"],
+        ["15", "5", "7"],
+        ["16", "6", "7"],
+        ["17", "6", "7"],
+        ["18", "6", "7"],
+        ["19", "6", "8"],
+        ["20", "6", "8"],
+        ["21", "6", "8"],
+        ["22", "7", "9"],
+        ["23", "7", "9"],
+        ["24", "7", "9"],
+        ["25", "7", "10"]
+      ],
+      "aliases": ["wzmocnienia", "kleryka", "kuzni", "tabela", "zasady"]
+    },
+    {
+      "id": "table:glify_magicznego_ostrza",
+      "kind": "table",
+      "name": "Glify",
+      "page": 529,
+      "images": [
+        {
+          "src": "/wiki/images/table/glify_magicznego_ostrza.avif",
+          "page": 529,
+          "width": 722,
+          "height": 756
+        }
+      ],
+      "text": "SUPLEMENT MAGICZNEGO OSTRZA",
+      "columns": ["Nazwa", "Wymagania", "Efekt"],
+      "rows": [
+        [
+          "Glif Pomniejszego Zaklęcia",
+          "INT >= 30",
+          "Używając Glifu rzucasz wybraną znaną Ci zdolność z ksiąg Maga o czasie rzucania 0,5 tury."
+        ],
+        [
+          "Glif Porywistego Wiatru",
+          "brak",
+          "Odrzucasz wszystkich wrogów [rozmiar duży lub mniejszy] na obszarze rozbłysku o 1d4 j. od siebie. Odrzucenie nie generuje Ataków Okazji."
+        ],
+        [
+          "Glif Ochrony",
+          "Parada (1)",
+          "Tworzysz magiczną barierę wokół siebie. Kiedy masz otrzymać obrażenia, możesz otrzymać Osłonę o wartości 1d8+1/15 INT. Efekt utrzymuje się dwie kolejne tury."
+        ],
+        [
+          "Glif Naładowania",
+          "MBB (3)",
+          "Zwiększa obrażenia 3 kolejnych wyprowadzonych ataków podstawowych o 1d4+1/20 INT."
+        ],
+        [
+          "Glif Prędkości",
+          "AGY >= 30",
+          "Możesz wykonać w tej turze darmową akcję „Bieg”. Akcja ta nie wywoła ataków okazji."
+        ],
+        [
+          "Glif Większego Zaklęcia",
+          "INT >= 45",
+          "Używając Glifu rzucasz wybraną znaną Ci zdolność z ksiąg Maga o czasie rzucania 1 tury."
+        ]
+      ],
+      "aliases": ["glify", "magicznego", "ostrza", "tabela", "zasady"]
+    },
+    {
+      "id": "table:inflacji",
+      "kind": "table",
+      "name": "Tabela Inflacji",
+      "page": 530,
+      "images": [
+        {
+          "src": "/wiki/images/table/inflacji.avif",
+          "page": 530,
+          "width": 1261,
+          "height": 709
+        }
+      ],
+      "text": "Wartość wygenerowanyc monet.",
+      "columns": [
+        "Poziom postaci",
+        "Monety miedziane",
+        "Monety srebrne",
+        "Monety złote"
+      ],
+      "rows": [
+        ["1-2", "2d6", "-", "-"],
+        ["3-4", "4d6", "-", "-"],
+        ["5-6", "6d6", "-", "-"],
+        ["7-8", "10d6", "-", "-"],
+        ["9-10", "2d6", "1", "-"],
+        ["11-12", "6d6", "1", "-"],
+        ["13-14", "10d6", "1d4", "-"],
+        ["15-16", "10d6", "2d4", "-"],
+        ["17-18", "10d6", "4d6", "-"],
+        ["19-20", "10d6", "8d6", "-"],
+        ["21-22", "10d6", "10d6", "-"],
+        ["23-24", "10d6", "10d6", "1"],
+        ["25 i wyżej", "10d6", "10d6", "1d4"]
+      ],
+      "aliases": ["pieniądze", "monety", "złoto", "waluta"]
+    },
+    {
+      "id": "table:tabela_siedmiu_glow",
+      "kind": "table",
+      "name": "Tabela Siedmiu Głów",
+      "page": 508,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_siedmiu_glow.avif",
+          "page": 508,
+          "width": 944,
+          "height": 625
+        }
+      ],
+      "columns": ["RZUT", "EFEKT"],
+      "rows": [
+        [
+          "01",
+          "SHA ZWĄTPIENIA: Zdolności ofensywne zmniejszają szansę na sukces kolejnej akcji wroga o 5, kiedy zadają obrażenia. Efekt ten nie może się kumulować. Aura Zwątpienia: w razie niepowodzenia wykonywanej akcji, istota otrzyma karę -10 na sukces kolejnej swojej akcji. Tyczy się wszystkich istot w promieniu 20 jednostek."
+        ],
+        [
+          "02",
+          "SHA ROZPACZY: Kiedy nakładasz na wroga wyciszenie, spętanie lub ogłuszenie, szansa na sukces kolejnej akcji celu zmniejsza się o 10. Aura Rozpaczy: kiedy poziom życia istot w promieniu 20 j. spada poniżej połowy, szansa na sukces ich akcji jest mniejsza o 10."
+        ],
+        [
+          "03",
+          "SHA PRZEMOCY: Jeśli twoja zdolność zraniła wroga, wszyscy sojusznicy w promieniu 4j. od niego otrzymują bonus +5 do sukcesu akcji ofensywnych wymierzonych w ten cel w ich kolejnej turze. Aura Przemocy: zwiększa zasięg ruchów wszystkich istot w promieniu 20 j. o +1/+1/+2, o ile wykazują one chęć wyrządzenia krzywdy widzianej przez siebie istocie."
+        ],
+        [
+          "04",
+          "SHA NIENAWIŚCI: Raz na 10 tur, masz możliwość przelania w istotę otaczających negatywnych emocji. Obrażenia zadawane przez nią wzrosną o 2, ale jej szansa na sukces wszystkich akcji spadnie o 10. Efekt utrzymuje się 3 tury (licząc od kolejnej tury celu, do końca ostatniej tury). Aura Nienawiści: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zwiększy się jej szansa na sukces jej kolejnej akcji o 10. Efekt nie kumuluje się."
+        ],
+        [
+          "05",
+          "SHA GNIEWU: Za każdym razem, gdy rzucisz zdolność i zada ona obrażenia wrogowi, lub otrzymasz obrażenia z rąk wroga, zyskujesz 1 ładunek „Mrocznego Gniewu”. Kiedy zbierzesz 7 ładunków, możesz je wykorzystać, by zyskać dodatkowe 0,5 tury w turze. Aura Gniewu: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zregeneruje 1 punkt Energii (lub Gniewu). Efekt może wystąpić maksymalnie raz na turę."
+        ],
+        [
+          "06",
+          "SHA STRACHU: Kiedy wróg nie zdaje wywołanego przez Ciebie testu na strach, otrzymuje dodatkowo 1d4+1/5 poziomu prawdziwych obrażeń [nie przerywających efektu strachu]. Aura Strachu: zmniejsza Odwagę wszystkich istot w promieniu 20 j. o 15."
+        ],
+        [
+          "07",
+          "SHA PYCHY: Kiedy ginie/przytomność traci istota, której zadałeś obrażenia w przeciągu ostatnich 3 tur, regenerujesz 1 punkt Energii. Efekt może wystąpić tylko raz w przypadku pojedynczej istoty. Aura Pychy: zwiększa szansę na sukces akcji ofensywnych wszystkich istot w promieniu 20 j. o 5, ale zmniejsza szansę na sukces ich akcji reakcji o 5 [nie tyczy się bloku]."
+        ]
+      ],
+      "text": "",
+      "aliases": ["tabela", "siedmiu", "glow", "tabela", "zasady"]
+    },
+    {
+      "id": "table:tabela_wszechogarniajacej_mocy",
+      "kind": "table",
+      "name": "Tabela Wszechogarniającej Mocy",
+      "page": 509,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_wszechogarniajacej_mocy.avif",
+          "page": 509,
+          "width": 1386,
+          "height": 739
+        }
+      ],
+      "columns": ["RZUT", "EFEKT"],
+      "rows": [
+        ["01", "Nieograniczona Moc! Zdolność zadaje 200% swoich obrażeń."],
+        ["02", "Tajemne wzmocnienie. Zdolność zadaje 150% swoich obrażeń."],
+        [
+          "03",
+          "Zakrzywienie czasu: Przyspieszenie. Rzucający otrzymuje dodatkowe 0,5 tury w tej turze."
+        ],
+        [
+          "04",
+          "Pryzmatyczny pancerz. Otrzymujesz osłonę o wartości 1d6+2 Życia do początku swojej następnej tury."
+        ],
+        [
+          "05",
+          "Zwiększony Przepływ. Zdolność zadaje dodatkowo 1d6 obrażeń, ale zabiera o 1 Energii więcej."
+        ],
+        [
+          "06",
+          "Przeładowanie Kinetyczne. Zdolność odrzuca swój cel/cele o 1d4+1 j. w stronę przeciwną od Maga (działa, jeśli istota jest duża lub mniejsza)."
+        ],
+        ["07", "Mana w Powietrzu. Regenerujesz 2 punkty Energii."],
+        [
+          "08",
+          "Zakrzywienie Czasu: Spowolnienie. Rzucający traci 0,5 tury w swojej kolejnej turze."
+        ],
+        [
+          "09",
+          "Krystalizacja. Otrzymujesz 1d4+2 prawdziwych obrażeń (natychmiastowe). Twój Pancerz zwiększa się o 3 do końca twojej kolejnej tury."
+        ],
+        [
+          "10",
+          "Przeciążenie. Tracisz kontrolę nad mocą. Możesz stracić 4 Energii lub stać się celem zdolności."
+        ]
+      ],
+      "text": "",
+      "aliases": ["tabela", "wszechogarniajacej", "mocy", "tabela", "zasady"]
+    },
+    {
+      "id": "table:tabela_magii_rytualnej",
+      "kind": "table",
+      "name": "Tabela Magii Rytualnej",
+      "page": 510,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_magii_rytualnej.avif",
+          "page": 510,
+          "width": 1075,
+          "height": 753
+        }
+      ],
+      "columns": ["Nazwa Rytuału", "Opis"],
+      "rows": [
+        [
+          "Rytuał Szybkiego Przywołania",
+          "Zmniejsza czas rzucania zdolności typu „Przywołanie” o 0,5 tury oraz jej koszt Energii o 1, jednak tak użytej zdolności można użyć maksymalnie raz na turę. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału."
+        ],
+        [
+          "Rytuał Wzmocnienia Pocisku",
+          "Zwiększa zadawane obrażenia przez zdolność typu „Pocisk” o 1d6, ale zwiększa również koszt Energii zdolności o 2. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału."
+        ],
+        [
+          "Rytuał Oszczędzania Energii",
+          "Zmniejsza koszt Energii wybranej zdolności o 3. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału."
+        ],
+        [
+          "Rytuał Przywołania Impów",
+          "Kiedy w czasie walki otrzymujesz obrażenia, możesz użyć darmowej reakcji by aktywować ten rytuał. Spowoduje on pojawienie się obok Ciebie [na przyległych polach] 2 Żałosnych Impów. Dwukrotne użycie reakcji zużywa rytuał."
+        ],
+        [
+          "Rytuał Poświęcenia",
+          "Kiedy masz otrzymać obrażenia ze źródła innego niż zdolności „natychmiastowe”, możesz zużyć swoją reakcję by aktywować ten rytuał. Spowoduje on, że pobliski Imp (w zasięgu do 3j. od celu) skoczy na drogę ciosu / strzału / pocisku i przyjmie go zamiast celu. Jeśli kontrolujesz Impa, możesz wybrać który z nich otrzyma cios. Jeśli nie kontrolujesz w danej chwili Impa również możesz aktywować ten Rytuał, jednak będziesz musiał zapłacić 2 Energii i stracić 0,5 tury z twojej najbliższej tury. Dwukrotne użycie tej reakcji zużywa rytuał."
+        ],
+        [
+          "Rytuał Demonicznej Tarczy",
+          "Możesz zwiększyć Pancerz swoich Demonów o 2 na okres 3 tur. Aktywacja jest akcją darmową. Efekt nie kumuluje się. Akcja ta zużywa rytuał."
+        ],
+        [
+          "Rytuał Zielonego Światła",
+          "Jako akcja darmowa, możesz wyzwolić wokół siebie błysk o zasięgu 3j., który zabierze wszystkim wrogim istotom w zasięgu 1 akcję reakcji do początku ich kolejnej tury oraz zada im 1d4 prawdziwych obrażeń natychmiastowych. Dwukrotne użycie tej akcji zużywa rytuał."
+        ],
+        [
+          "Rytuał Reanimacji",
+          "Rytuał aktywuje się automatycznie w momencie, kiedy twoje Życie spadnie poniżej 0. Przywraca Ci on 1d6+1/5 poziomu Życia. Można być w posiadaniu tylko jednego Rytuału Reanimacji naraz. Aktywacja zużywa rytuał."
+        ],
+        [
+          "Rytuał Kręgu Magicznego",
+          "Pozostawiasz Krąg Magiczny w miejscu przeprowadzania Rytuału. Jeśli krąg znajduje się na obiekcie przemieszczającym się, przemieszcza się wraz z nim. Możesz użyć 3 tur, by otworzyć portal z obecnej lokalizacji do kręgu. Portal utrzymuje się minutę."
+        ]
+      ],
+      "text": "",
+      "aliases": ["tabela", "magii", "rytualnej", "tabela", "zasady"]
+    },
+    {
+      "id": "table:metamorfoz",
+      "kind": "table",
+      "name": "Tabela Metamorfoz",
+      "page": 520,
+      "images": [
+        {
+          "src": "/wiki/images/table/metamorfoz.avif",
+          "page": 520,
+          "width": 1236,
+          "height": 609
+        }
+      ],
+      "columns": ["Metamorfoza", "Efekt"],
+      "rows": [
+        [
+          "Skrzydła",
+          "Mantyd może latać z prędkością 4/-/-. W czasie lotu postać nie może wykonywać skomplikowanych akcji [m.in. ofensywnych]. Jeśli postać otrzyma obrażenia w czasie lotu [nie obrażenia w czasie], musi zdać test na Wytrzymałość, albo jego prędkość ruchu w kolejnej turze zostanie przepołowiona. W przypadku utraty przytomności, zaczyna spadać i może otrzymać obrażenia od upadku."
+        ],
+        [
+          "Gruczoły Adrenaliny",
+          "Mantyd może zyskać w tej turze dodatkowe 0,5 tury. Użycie gruczołów jest akcją darmową, pewną. W kolejnej turze natomiast, Mantyd utraci 0,5 tury. Gruczołów można użyć nie częściej niż raz na cztery tury."
+        ],
+        [
+          "Odnóża skoczne",
+          "Para odnóży Mantyda przystosowuje się do skoku. Możesz zwiększyć zasięg Biegu o +3 oraz sprawić, że zajmą one jedynie 0,5 tury. Tak wzmocnione pochłoną one jednak dodatkowo 2 punkty kondycji. Używając wzmocnionego biegu możesz przeskakiwać nad przeszkodami o wysokości do 4 m, istotami oraz wszelkimi rozpadlinami."
+        ],
+        [
+          "Przedłużone kończyny chwytne",
+          "Zwiększa zasięg ataku wręcz i strefę kontroli o 1 j. Nie możesz wykonywać ataków wręcz, jeśli między tobą a celem znajduje się inna istota lub przeszkoda uniemożliwiająca kontakt."
+        ],
+        [
+          "Oczy Mozaikowe",
+          "Szansa na Spostrzegawczość postaci wzrasta o +5, a jej szansa na trafienie krytyczne o +1%. Raz na dzień możesz wykonać przerzut testu na Spostrzegawczość bez użycia Punktu Przeznaczenia."
+        ],
+        [
+          "Naturalny Kamuflaż",
+          "Chitynowy Pancerz Mantyda może dostosować się do otaczającego środowiska, zwiększając szansę na zlanie się z otoczeniem. Przed pójściem spać [co najmniej 6h] wybierz środowisko: las, kamieniste, pustynne, pustynia śnieżna, moczary, miasto. Typ kamuflażu można zmienić tylko we śnie. Kiedy jesteś w wybranym typie środowiska, masz możliwość wejścia w Ukrycie nawet na otwartym terenie, zyskujesz +5 do szansy na sukces tej umiejętności. Dodatkowo, jeśli nie zdasz rzutu na sukces Ukrycia, masz możliwość wykonania przerzutu bez użycia Punktu Przeznaczenia (efekt ten może się aktywować raz na dzień)."
+        ],
+        [
+          "Termowizja",
+          "Możesz wyczuwać temperaturę celów. Ciemność nie stanowi dla ciebie przeszkody w wizji, o ile cel oddaje do środowiska więcej ciepła niż tło. Dodatkowo możesz tropić istoty po śladach ciepła jakie zostawiły po sobie w otoczeniu. Kiedy wykonujesz test na „Sztukę Przetrwania”, by wytropić cel, który znajdował się w twojej lokacji do godziny, zyskujesz +10 szansy na sukces, a kiedy nie zdasz owego testu, możesz go przerzucić bez użycia Punktu Przeznaczenia (raz na dzień)."
+        ],
+        [
+          "Gruczoł Jadowy",
+          "Zyskujesz możliwość wyprowadzenia ataku w zwarciu przy pomocy żuwaczek. Obrażenia żuwaczek to 1d8+1/15 STR. Jeśli zadasz obrażenia atakiem żuwaczek, cel będzie otrzymywał 2 punkty obrażeń prawdziwych przez kolejne 3 tury."
+        ]
+      ],
+      "text": "",
+      "aliases": ["metamorfoz", "tabela", "zasady", "efekty"]
+    },
+    {
+      "id": "table:zmian_posmiertnych",
+      "kind": "table",
+      "name": "Tabela Zmian Pośmiertnych",
+      "page": 521,
+      "text": "",
+      "columns": ["Rasa", "Tracona zdolność / efekt"],
+      "rows": [
+        ["Ludzie", "Traci: „Determinacja”"],
+        ["Krasnoludy", "Traci: „Pragnienie Odkryć”"],
+        ["Gnomy", "Traci: „Mistrzowie Ucieczki”"],
+        ["Ludzie z Gilneas", "Traci: „Determinacja”"],
+        ["Worgeni", "! Nie mogą zostać nieumarłymi!"],
+        ["Draenei [Exodaru]", "Traci: „Dar Naaru”"],
+        ["Draenei [A.Ś.]", "Traci: „Gniew Naaru”"],
+        ["Draenei [Złamani]", "Traci: „Męczeński Żywot”"],
+        ["Nocne Elfy", "Traci: „Dzieci Gwiazd”"],
+        ["Wysokie Elfy", "Traci: „Magiczne Zmysły”"],
+        ["Orkowie", "Traci: „Szał Bitewny”"],
+        ["Taureni", "Traci: „Długa Wędrówka”"],
+        [
+          "Ogry",
+          "Tracisz 2 PU [jeśli pozostaje niewykorzystane] lub kolejny awans na poziom nie zapewni 2 PU [jeśli przemiana zaszła na maksymalnym poziomie, zamiast tego zyskuje -3 do wszystkich Cech]."
+        ],
+        ["Trolle [wszystkie]", "Traci: „Trollowa Regeneracja”"],
+        ["Gobliny", "Traci: „Niewyparzona Gęba”"],
+        ["Nieumarli", "Brak efektów"],
+        ["Pandareni", "Traci: „Dusza Podróżnika”"],
+        ["Tuskarrowie", "Traci: „Przetrwanie w Chłodzie”"],
+        ["Tortollanie", "Traci: „Pancerna Skorupa”"],
+        ["Sethrakowie", "Traci: „Dzieci Loa Błyskawic”"],
+        ["Arakkoa [Wysoki]", "Traci: „Dzieci Niebios”"],
+        [
+          "Arakkoa [Przeklęty]",
+          "Tracisz 2 PU [jeśli pozostaje niewykorzystane] lub kolejny awans na poziom nie zapewni 2 PU [jeśli przemiana zaszła na maksymalnym poziomie, zamiast tego zyskuje -3 do wszystkich Cech]."
+        ],
+        ["Aqir", "Traci: „Wysłannik Przedwiecznych Bogów”"],
+        ["Mogu", "Traci: „Dziedzictwo Tytanów”"],
+        ["Tol’vir", "Traci: „Kraina Stwórców”"],
+        ["Murloki", "Traci: „Śluz”"],
+        ["Nagi", "Traci: „Czarodzieło”"],
+        ["Jinyu [z Pearlfin]", "Traci: „Strumień Świadomości”"],
+        ["Jinyu [Ankoan]", "Traci: „Taniec Ostrzy”"],
+        ["Saurokowie", "Traci: „Zasadzka”"],
+        ["Grummle", "Traci: „Grummlo-plecak”"],
+        ["Hozeni", "Traci: „Małpia Ucieczka”"],
+        [
+          "Furbolgi",
+          "Traci: „Dar Ursola” lub „Dar Ursoca” [do wyboru przez gracza]"
+        ],
+        ["Smoczy Służebnicy", "Traci: „Moc Aspektów”"],
+        ["Vrykule [N.K.]", "Traci: „Atak Łupieżcy”"],
+        ["Vrykule [K.B.Sz]", "Traci: „Gniew Thorima”"],
+        ["Vrykule [Ymirjar]", "Brak efektów"],
+        ["Centaury", "Traci: „Końska Prędkość”"],
+        ["Kolcobestie", "Traci: „Dar Agamaggana”"],
+        ["Gnolle", "Traci: „Taktyka Stadna”"],
+        ["Koboldy", "Traci: „Lęk przed Ciemnością”"],
+        ["Eteryczny", "! Nie mogą zostać nieumarłymi!"],
+        ["Vulpera", "Traci: „Mistrzowie Przetrwania”"],
+        ["Zarodnikowce", "Traci: „Rozsianie Zarodników”"],
+        ["Niffeni", "Traci: „Rzut smrodkiem”"]
+      ],
+      "aliases": ["zmian", "posmiertnych", "tabela", "zasady", "efekty"]
+    },
+    {
+      "id": "table:tabela_duchowych_zwierzecych_form",
+      "kind": "table",
+      "name": "Tabela duchowych zwierzęcych form",
+      "page": 531,
+      "pageEnd": 532,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_duchowych_zwierzecych_form.avif",
+          "page": 532,
+          "width": 986,
+          "height": 838
+        }
+      ],
+      "text": "",
+      "columns": ["Rodzaj Formy", "Efekty"],
+      "rows": [
+        [
+          "Forma Wilka",
+          "Bonus podstawowy: Jeśli dana zdolność ma zaznaczone w opisie, że można użyć jej w Formie Kota lub Niedźwiedzia, można użyć jej również w Formie Wilka. Usuwa koszt Energii zdolności „Duch Wilka”. Bonus zależny od Żywiołu: - Powietrze – zwiększa zasięgi ruchów swoje i sojuszników w promieniu do 3 j. o +1/+1/+2. Będąc w Formie Wilka, postać może używać zdolności typu pocisk z Księgi Powietrza, jednak z karą -20 do szans na sukces. Co trzecie trafienie ataku podst. (niezależnie sukcesu od reakcji celu) skraca czas użycia kolejnej zdolności typu pocisk z Księgi Powietrza o -0,5 tury (może się kumulować). - Ogień – zwiększa obrażenia ataku podstawowego do 1d10+1/20 STR+1/15 SPT. Zwiększa obrażenia ataków i strzałów podstawowych sojuszników w promieniu 3 j. o +1. - Ziemia – zwiększa Pancerz o +1. Co drugie trafienie ataku podstawowego (niezależnie od zniweczenia go przez cel) skraca czas odnowienia odpowiedniego talentu „Wstrząs” o 1 turę. „Wstrząsy” mogą być używane podczas przebywania w tej Formie. - Woda - wrogie istoty, które zaczynają turę w promieniu 3 j. od tej postaci, otrzymują [[spowolnienie|keyword:spowolnienie_x_y]] (1,2). Atak podst. w zakresie trafienia krytycznego nakłada na cel efekt [[spętania|keyword:spetanie]]."
+        ],
+        [
+          "Forma Kota",
+          "Bonus podstawowy: Wartość Ochrony tej formy rośnie do Ochrona (10). Bonus zależny od Żywiołu: - Powietrze – zwiększa szansę na trafienie krytyczne o +1+1/15 SPT %. Ataki podstawowe w zakresie połowy trafienia krytycznego zadają 200% obrażeń. - Ogień – jeśli przy rzucie na wartość obrażeń ataku podstawowego w tej formie wyrzucono (na kości) wartość 10, postać może zwiększyć wartość obrażeń o dodatkowe 1d10. Jeśli postać posiada wykupioną zdolność pasywną „Jedność z Naturą” i wyrzuci na dodanej przez ową zdolność kostce wartość 4, może dorzucić odpowiednio dodatkowo 1d4. W przypadku obu efektów, dodatkowe kości nie mogą generować dodatkowych bonusów. - Ziemia – kiedy postać zada obrażenia swoim atakiem podstawowym (wykonano rzut na obrażenia), skraca czas użycia kolejnej zdolności „Tarcza Ziemi” lub „Fortyfikacja” o 0,5 tury – użycie tak skróconych zdolności zwiększa jednak ich koszt do 5 punktów Energii (zamiast 3). - Woda - trafiony atak podstawowy w tej Formie przywraca 1 punkt Energii (sukces przy rzucie na trafnie, niezależnie od reakcji wroga). Raz na 3 tury postać może użyć zdolności leczącej z Księgi Wody przebywając w Formie Kota. Postać może oddychać pod wodą."
+        ],
+        [
+          "Forma Niedźwiedzia",
+          "Bonus podstawowy: Odporność na Magię postaci rośnie o +1. Bonus zależny od Żywiołu: - Powietrze – postać może użyć akcji „Bieg” za 0,5 tury – efekt może nastąpić nie częściej niż raz na 3 tury. Po wykonaniu akcji „Bieg” postać regeneruje 1 punkt Energii, a wartość jej Ochrony wzrasta o +10 do początku kolejnej tury. - Ogień – na początku każdej swojej tury postać zadaje wrogom na obszarze rozbłysku wokół siebie obrażenia natychmiastowe ([[prawdziwe|keyword:prawdziwe]]) o wartości 1+1/20 SPT [Ogień]. - Ziemia – zwiększa bonus od Pancerza zapewniany przez tą formę o +1. Kiedy postać przebywa w tej formie, wartość wszystkich Osłon jakie otrzymuje wzrasta o +2. - Woda - na początku każdej tury w tej formie postać generuje 1d4-1 punktów Życia (jeśli wartość punktów Życia jest pełna, generuje zamiast tego punkty Energii). Postać może wybrać, by zamienić bonus modyfikatora do obrażeń tej formy na +1+1/20 SPT (zamiast +1/15 STR) – jeśli postać posiada zdolność pasywną „Jedność z naturą”, wartość ta wzrasta do +1+1/15 SPT (zamiast +1/10 STR). Postać może oddychać pod wodą."
+        ],
+        [
+          "Forma Jelenia",
+          "Bonus podstawowy: Podczas długich podróży (nie w walce) postać w tej formie jest w stanie wejść w harmonię z otaczającymi ją duchami żywiołów. Tempo podróży poza walką wzrasta o +25%. Szansa na trafienie krytyczne akcji „szarża” wzrasta o +5%. Bonus zależny od Żywiołu: - Powietrze – zwiększa zasięg ruchów postaci do 6/10/14. Jeśli postać posiada wykupioną (za stałe PU) zdolność „Chodzenie po wietrze”, może jej używać przebywając w tej formie z kosztem 1 Energii na turę. - Ogień – po trafieniu celu „szarżą” postać zyskuje możliwość wyjścia (jako akcja darmowa o koszcie 4 punktów Energii) z tej Zwierzęcej Formy, zadając przy tym wszystkim celom na obszarze rozbłysku wokół siebie natychmiastowe [[obrażenia przebijające|keyword:przebijajace]] o wartości 1d6+1/20 SPT. - Ziemia – zmniejsza zasięg ruchów do 4/7/11. Ataki podstawowe w tej formie zadają od teraz obrażenia równe 1d8+1/15 STA (zamiast 1d6+1/20 STA). Forma zapewnia również bonus +2 Pancerza. Jeśli zdolność może być użyta w Formie Kota lub Niedźwiedzia, może być użyta także w tej formie. - Woda - forma zapewnia dodatkowo 2 punkty Odporności na Magię. Przebywając w tej formie postać może przemieszczać się po powierzchni wody jakby była stałą powierzchnią. Postać może oddychać pod wodą."
+        ],
+        [
+          "Forma Wrony",
+          "Bonus podstawowy: Szansa na [[Ukrycie|skill:ukrycie]] postaci w tej formie rośnie o +1/5 SPT. Bonus zależny od Żywiołu: - Powietrze – zwiększa bonusy do zasięgów ruchu w czasie lotu do +1/-/+4. Przebywając w tej formie postać może zaczerpnąć moc z otaczającej energii żywiołu powietrza, by przywrócić sobie punkty Energii i Kondycji o wartości 1+1/15 SPT (efekt to akcja darmowa, można użyć w czasie lotu, może wystąpić nie częściej niż raz na dzień). - Ogień – zmniejsza szansę na [[Ukrycie|skill:ukrycie]] w tej formie o -20 (o ile postać nie znajduję się w pożarze lub innym miejscu silnej aktywności żywiołu Ognia). Postać zyskuje możliwość nagłego przyspieszenia – może jako akcja darmowa dopłacić 2 punkty Energii, by kolejna akcja „bieg” wykonana w czasie lotu kosztowała wymagała jedynie 0,5 tury. Efekt może nastąpić maksymalnie 1/20 SPT razy na godzinę. - Ziemia – przebywając w tej formie, postać może rozpędzić się i zamiast spokojnego lądowania uderzyć w ziemię z impetem. Postać lądując zadaje obrażenia – obszarowe (3) – o wartości 1d10+1/15 STA, jak również ma szanse nałożyć [[Ogłuszenie|keyword:ogluszenie_x]] (-20). Takie lądowanie liczy się jako zmodyfikowana szarża, a więc wymaga 1 tury, może być parowane lub unikane, ma ograniczony nią zasięg, jest jednak akcją pewną. Postać może wybrać, by jako część tej akcji, powrócić do swojej pierwotnej formy lub pozostać w Formie Wrony. - Woda - kiedy postać leci podczas deszczu, znacznego zachmurzenia lub gęstej mgły, jej szansa na [[Ukrycie|skill:ukrycie]] rośnie o dodatkowe +15. Forma Wrony zapewnia dodatkowo 3 Odporności na Magię. Postać może oddychać pod wodą."
+        ],
+        [
+          "Forma Morsa",
+          "Bonus podstawowy: Forma zyskuje dodatkowo szansę na Blok o wartości 10+1/10 SPT %. Bonus zależny od Żywiołu: - Powietrze – postać posiada pewien elektryczny ładunek, który może wyzwolić. Jako akcję pewną o czasie rzucania 0,5 tury, może zadać na obszarze rozbłysku wokół siebie obrażenia natychmiastowe o wartości 1d8+1/15 SPT. Efekt może nastąpić raz na 4 tury. Jeśli postać znajduje się w środowisku wodnym, obrażenia stają się [[przebijające|keyword:przebijajace]], obszar działania zwiększa się do 3 j. wokół postaci, a cele muszą wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (-10). - Ogień – zwiększa Odporność na Magię o +1. Postać może pływać w zbiornikach lawy tak, jakby były one wodą. - Ziemia – zwiększa Pancerz postaci o +1. Postać zyskuje możliwość przekopywania się i wytwarzanie odpowiednich dla siebie wielkości tuneli w stałym podłożu – zyskuje możliwość kopania z prędkością od 1/-/- (w przypadku litej skały i innych powierzchni twardych) do 3/-/- (w przypadku podłoży bardziej miękkich, m.in. gleba). - Woda – kiedy postać przemieszcza się pod wodą, zyskuje dodatkową reakcję na turę. Postać może zapewniać istotom w zasięgu 5 j. bonus do prędkości [[pływania|skill:plywanie]] o wartości +1/+1/+2, jak również sprawić, że będą mogły one wstrzymać oddech na minutę dłużej."
+        ]
+      ],
+      "aliases": [
+        "druid",
+        "formy zwierzęce",
+        "postać zwierzęca",
+        "wilkołak",
+        "przemiana"
+      ]
+    },
+    {
+      "id": "table:tabela_fanatyzmu",
+      "kind": "table",
+      "name": "Tabela fanatyzmu",
+      "page": 540,
+      "text": "Fanatyk (pasywna) – postać jest skrajnym przykładem przykładności i interetacji prawideł swojej wiary.\nUzyskuje dostęp do Wskaźnika Fanatyzmu (WF). Startowy poziom WF postaci wynosi 0 (chyba, że Mistrz Gry podejmie inną decyzję). Kiedy poziom WF wynosi 0 lub powyżej, postać posiada bonusy zapewniane przez obecny poziom WF, jak również wszystkie poprzednie bonusy. Jeśli poziom WF ma wartość mniejszą niż 0, postać zyskuje karę zapewnianą przez aktualny poziom ujemnego wskaźnika WF, jak również wszystkie wcześniejsze kary.",
+      "columns": ["Wskaźnik Fanatyzmu", "Efekt"],
+      "rows": [
+        [
+          "-16",
+          "„Płomień gaśnie … na zawsze (pasywna)” – płomień żarliwości wiary Fanatyka nieodwracalnie gaśnie. Wskaźnik Fanatyzmu postaci nie może już wzrosnąć."
+        ],
+        [
+          "Między -15 a -11",
+          "„Gasnący płomień (pasywna)” – Umiejętności magiczne postaci spadają o dodatkowe -15, a wszystkie jej Cechy zmniejszają się o -5."
+        ],
+        [
+          "Między -10 a -6",
+          "„Przyćmiony płomień (pasywna)” – postać zyskuje karę -15 do Umiejętności Magicznych, a obrażenia jej zdolności spadają o -1."
+        ],
+        ["Między -5 a -1", "-2 SPT, -2 CHA"],
+        ["Między 0 a 5", "+2 SPT, +2 CHA"],
+        [
+          "Między 6 a 12",
+          "„Światło Stosów (aktywna)” – postać może przeprowadzić egzekucję heretyka zgodnie z obrządkami swojej wiary (najczęściej poprzez spalenie na stosie lub powieszenie). Przeprowadzenie egzekucji zgodnie z rytem zajmuje co najmniej 1 godzinę i wymaga 1 Punktu Przygotowania. Skazany na śmierć musi być przytomny tak długo, aż nie straci przytomności w wyniku obrzędu. Po sprowadzeniu kary na grzesznika, Fanatyk i wszystkie istoty które podzielają jego wiarę zyskują +1+1/10 poziomu do wszystkich Cech na kolejną dobę. Istoty, które nie podzielają poglądów Fanatyka (a są obecne podczas egzekucji) zyskują zamiast tego karę -10 do szansy na sukces wszystkich akcji na kolejną dobę."
+        ],
+        [
+          "Między 13 a 19",
+          "„Ekskomunika (aktywna)” – postać wybiera za cel istotę w zasięgu do 10+1/10 SPT jednostek. Względem bonusów dla zdolności i efektów Fanatyka (i potencjalnie jego istot przywołanych), istota ta może liczyć się jako „Istota Pustki”, „Nieumarły”, jak również „Demon”. Jeśli Fanatyk posiada „Mistrzostwo Broni Białej (3)”, jego akcje ofensywne penetrować będą 1 punkt Pancerza celu „Ekskomuniki”. Jeśli Fanatyk posiada „Sztukę Magiczną (3)”, jego akcje ofensywne ignorować będą 1 punkt Odporności na Magię celu „Ekskomuniki”. Użycie „Ekskomuniki” jest pewną akcją darmową, którą można wykonać maksymalnie 1 raz na dzień [Typ: natychmiastowe, większa [[klątwa|keyword:klatwa_x]]]. Za cel można wybrać jedynie istotę, wobec której Fanatyk ma całkowite przeświadczenie, że jej dusza jest niemożliwa do nawrócenia na słuszną ścieżkę i zasługuje na nieodwołalne potępienie."
+        ],
+        [
+          "20 i powyżej",
+          "„Wzór Wszystkich Cnót (pasywna)” – postać zyskuje +2 do wszystkich Cech. Fanatyk nie może otrzymać kolejnych punktów Szaleństwa i automatycznie zdaje wszystkie testy na Odwagę. Jeśli postać i tak miałaby automatycznie zdawać testy na Odwagę, zyskuje ona 2 dodatkowe efekty: - ilekroć postać ma się stać celem testu na Odwagę wywołanego akcją wroga, istota wywołująca test otrzymuje 1d6+1/15 SPT natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [Ogień]; - jeśli wróg wywołujący efekt [[strachu|keyword:strach_x]] posiadałby efekt pozwalający na pominięcie odporności na [[Strach|keyword:strach_x]], Fanatyk ignoruje ten efekt i dalej zdaje automatycznie."
+        ]
+      ],
+      "aliases": ["fanatyk", "wiara", "wskaźnik fanatyzmu", "wf"]
+    },
+    {
+      "id": "table:czarodziela",
+      "kind": "table",
+      "name": "Czarodzieła i ich efekty",
+      "page": 543,
+      "parentId": "supplement:suplement_czarodziela",
+      "text": "",
+      "columns": ["Czarodzieło", "Efekt", "Tura działania Czarodzieła"],
+      "rows": [
+        [
+          "Mały Amulet Trójzębu",
+          "Pierwsze trzy rzuty na obrażenia w tej turze są zwiększone o +1 [Natura].",
+          "1"
+        ],
+        [
+          "Medalik Głębin",
+          "Na początku tury, wartość twojego Maksymalnego Życia zwiększa się o +2+1/5 poziomu. Efekt utrzymuje się do końca walki i nie kumuluje się. Jeśli przy aktywacji efektu postać jest ranna, dodatkowo przywraca sobie 1d4+1 punktów Życia.",
+          "2"
+        ],
+        [
+          "Posążek Elektrycznego Węgorza",
+          "Na początku tury zadaj natychmiastowo dowolnemu celowi w zasięgu 10 j. 7+1/5 poziomu punktów obrażeń [[prawdziwych|keyword:prawdziwe]] [Błyskawica].",
+          "3"
+        ],
+        [
+          "Błyszczący Diadem",
+          "Na początku tury zostajesz uzdrowiony o 10+1/5 poziomu punktów Życia. Otrzymujesz dodatkowo osłonę o wartości dwukrotności nadmiarowi leczenia z tego efektu, która utrzymuje się przez 2 tury. (licząc od kolejnej tury nagi, do końca ostatniej tury).",
+          "4"
+        ],
+        [
+          "Pełnia Czarodzieła",
+          "Na początku każdej tury (wliczając obecną) wykonaj rzut i wylosuj jedno spośród powyższych Czarodzieł (1d4).",
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "table:tabela_efektow_niepozadanych",
+      "kind": "table",
+      "name": "Tabela efektów niepożądanych",
+      "page": 548,
+      "text": "- Bezpiecznie wypić można 3 mikstury na dzień. Jeśli postać wypije więcej, za każdą kolejną rzuca na efekt z tabeli poniżej.",
+      "columns": ["Wartość", "Efekt"],
+      "rows": [
+        [
+          "01-10",
+          "Szansa na sukces wszystkich kolejnych akcji spada o 5 na okres 1 godziny."
+        ],
+        [
+          "11-20",
+          "Szansa na sukces wszystkich kolejnych akcji spada o 10 na okres 1 godziny."
+        ],
+        [
+          "21-30",
+          "Otrzymujesz 1d4 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]]."
+        ],
+        [
+          "31-40",
+          "Otrzymujesz 2d4 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]]."
+        ],
+        ["41-50", "Otrzymujesz nagłe rozwolnienie. Tracisz kolejne 0,5 tury."],
+        [
+          "51-60",
+          "Otrzymujesz 1d4-1 punktów obrażeń [[prawdziwych|keyword:prawdziwe]] na turę przez 5 tur lub do „Oczyszczenia”."
+        ],
+        [
+          "61-70",
+          "Zostajesz całkowicie wyciszony na okres 1 minuty. Nie może być „oczyszczone” ani zdjęte „[[Koncentracją|skill:koncentracja]]”."
+        ],
+        [
+          "71-80",
+          "Maksymalna Energia spada do swojej połowy na okres 24 godzin."
+        ],
+        [
+          "81-90",
+          "Wstrzymuje regenerację Energii ze wszystkich źródeł na okres 6 godzin."
+        ],
+        ["91-100", "Rzut 1d6 na efekt z tabeli skutków niepożądanych."]
+      ],
+      "aliases": ["mikstury", "zatrucie", "skutki uboczne", "eliksiry"]
+    },
+    {
+      "id": "table:tabela_infuzji_nekrolity",
+      "kind": "table",
+      "name": "Tabela infuzji nekrolity",
+      "page": 549,
+      "text": "",
+      "columns": ["Rodzaj Demona", "Koszt Infuzji", "Efekt"],
+      "rows": [
+        [
+          "Żałosny Imp",
+          "2",
+          "Istota może wykonać w turze przywołania strzał podstawowy w cel w zasięgu."
+        ],
+        [
+          "Imp Kawalerzysta",
+          "1",
+          "Zwiększa obrażenia „Szarży” w turze przywołania o +1, a jej szansę na sukces o +5."
+        ],
+        [
+          "Szef Impów",
+          "2",
+          "Wszystkie pozostałe Impy mogą wykonać raz na turę darmową akcję „Ruch”."
+        ],
+        [
+          "Sukkub",
+          "4",
+          "Zwiększa zasięg ataku podstawowego o kolejne +1 j. Kiedy Sukkub trafi atakiem podstawowym [ma wykonać test na obrażenia], Nekrolita może zużyć 1 Mocy Runicznej lub 2 Fragmenty Duszy, by obrażenia tego ataku wzrosły o 1d4+2 [Śmierć]."
+        ],
+        [
+          "Strażnik Gniewu",
+          "5",
+          "Zapewnia Demonowi +5 do Życia. Jeśli Czarnoksiężnik zostaje trafiony przez wrogą akcję, Strażnik Gniewu będzie mógł wykonać w swojej najbliższej turze akcję „Szarża” za 0,5 tury."
+        ],
+        [
+          "Strażnik Spaczenia",
+          "5",
+          "Akcja „Szarża” zwiększa wartość Pancerza o +1 i trafienia krytycznego o +3% do początku następnej tury Demona."
+        ],
+        [
+          "Ogar Spaczenia",
+          "1",
+          "Ataki podstawowe niszczą 1d4 Energii celu (zamiast 1)."
+        ],
+        [
+          "Wędrowiec Pustki",
+          "3",
+          "Demon zyskuje Ochronę (20), jak również pełną odporność na [[Ogłuszenie|keyword:ogluszenie_x]] i [[Spętanie|keyword:spetanie]]."
+        ],
+        [
+          "Potężny Infernal",
+          "8",
+          "„Przyzwanie Potężnego Infernala” nie wywoła u trafionych wrogów testu na [[Ogłuszenie|keyword:ogluszenie_x]], ale zamiast tego zdolność uleczy Czarnoksiężnika o 50% zadanych obrażeń."
+        ]
+      ],
+      "aliases": ["nekrolita", "infuzja", "demony", "koszt"]
+    },
+    {
+      "id": "table:tabela_transmogryfikacji",
+      "kind": "table",
+      "name": "Tabela transmogryfikacji",
+      "page": 550,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_transmogryfikacji.avif",
+          "page": 550,
+          "width": 924,
+          "height": 1086
+        }
+      ],
+      "text": "Transmogryfikacja zmienia właściwości przedmiotu dotyczące wyglądu przedmiotu – jednak funkcjonuje on tak samo. Patyk wyglądający jak miecz nie będzie ostry i nie będzie w stanie zadawać większych obrażeń, a ciężki pancerz zmieniony w zwiewną szatę nie będzie mógł być noszony przez przeciętnego Maga – traktować je można jako będące pod silną iluzją pod względem wyglądu oraz dotyku, jednak nawet tak silna magia ma swoje ograniczenia. Wyczuć ją mogą jedynie istoty posiadające co najmniej Wyczucie Aury (3), zdając specjalny rzut przeciwstawny z modyfikatorem -20. Transmogryfikacja jednego przedmiotu zajmuje 30 minut.\nOdczarowanie Transmogryfikacji do stanu pierwotnego odbywa się bez kosztu i trwa 15 minut.",
+      "columns": ["Koszt Przemiany", "Rodzaj zmiany"],
+      "rows": [
+        [
+          "1x Magiczny Pył",
+          "Niewielka – na przykład zmiana koloru, subtelne zmiany kształtu rzędu delikatne zakrzywienie ostrza, dodanie delikatnej poświaty"
+        ],
+        [
+          "3x Magiczny Pył",
+          "Średnia – na przykład dodanie skomplikowanych wzorów, dodanie lub zmiana elementów w około ~50% powierzchni przedmiotu, większa zmiana kształtu bez dużych zmian właściwości przedmiotu (z miecza na szablę, z długiej zbroi za pas na napierśnik o tym samym wyglądzie),"
+        ],
+        [
+          "1x Magiczny Kryształ",
+          "Duża – na przykład zupełna zmiana wyglądu przedmiotu na inny przedmiot tego typu, dodanie wielu nieistniejących wcześniej elementów"
+        ],
+        [
+          "1x Magiczny Kryształ, 2x Magiczny Pył",
+          "Drastyczna – zmiana typu przedmiotu (pancerza płytowego na tkaninę, miecza na włócznię, kija na broń palną itd.), całkowite ukrycie całego elementu ekwipunku"
+        ]
+      ],
+      "aliases": ["tabela", "transmogryfikacji", "tabela", "zasady", "efekty"]
+    },
+    {
+      "id": "table:tabela_demonicznego_towarzysza",
+      "kind": "table",
+      "name": "Tabela demonicznego towarzysza",
+      "page": 551,
+      "text": "",
+      "columns": ["Rodzaj Demona", "Efekt"],
+      "rows": [
+        [
+          "Szef Impów",
+          "Wszyscy sojusznicy w zasięgu 3j . wokół towarzysza posiadają bonus +5 do wszystkich akcji ofensywnych. Demony otrzymują dodatkowo bonus +1 do obrażeń. [nie obejmuje samego towarzysza]"
+        ],
+        [
+          "Sukkub",
+          "Zwierzęcy towarzysz może z pomocą niegodziwej magii i naturalnych feromonów uwodzić inne zwierzęta oraz demony. Wybrany cel w zasięgu zostaje uwiedziony i musi podążać w stronę towarzysza. Efekt trwa aż do niego dotrze, do otrzymania przez niego obrażeń lub do upłynięcia 1 minuty. Cel, który podąża za towarzyszem otrzymuje na początku każdej swojej tury [[Spowolnienie|keyword:spowolnienie_x_y]] (1,1). Cel może używać swoich reakcji, by raz na turę spróbować wyrwać się spod wpływu przez test na „[[Koncentrację|skill:koncentracja]]”. Użyte na istotach innych niż zwierzęta i demony, nakłada jedynie [[Spowolnienie|keyword:spowolnienie_x_y]] [2,1]. [Typ: natychmiastowe; Szansa: 55%; Czas rzucania: 0,5 tury; Zasięg: 10 j.]."
+        ],
+        [
+          "Strażnik Gniewu",
+          "Po sukcesie akcji „Parada” towarzysz może wyprowadzić w istotę, której akcję zniweczono, atak podstawowy z karą do trafienia równą -15, którego nie da się zniweczyć akcjami reakcji (standardowymi jak i darmowymi)."
+        ],
+        [
+          "Strażnik Spaczenia",
+          "Kiedy wartość Życia towarzysza znajduje się poniżej 1/3 wartości maksymalnej, może on sprawić, by wszystkie obrażenia jakie on otrzymuje, były zredukowane do 50% wartości (po redukcji przez Pancerz) – efekt trwa do początku najbliższej tury towarzysza, a jego aktywacja jest akcją darmową/darmową reakcją, o pewnej szansie, która może wystąpić raz na godzinę."
+        ],
+        [
+          "Ogar Spaczenia",
+          "Kiedy staje się celem zaklęcia, znajduje się na trajektorii pocisku lub na polu przyległym do istoty rzucającej zaklęcie, ma 30% szansy na jego pożarcie i zniwelowanie. Jest to akcja reakcji. Pożarcie zaklęcia przywraca towarzyszowi 2d4+2 punkty brakującego życia. Można użyć przeciwko zaklęć natychmiastowych. Rzut w przedziale 01-10 powoduje refundację reakcji i możliwość odbicia zaklęcia w rzucającego (zamiast zjedzenia)."
+        ],
+        [
+          "Wędrowiec Pustki",
+          "Towarzysz otrzymuje szansę na blok równą 15%, +1 Odporności na Magię oraz +6 Życia. Dodatkowo, towarzysz nie musi chodzić po ziemi, a może lewitować (ok. 20 cm nad ziemią)."
+        ],
+        [
+          "Biesun",
+          "Istota może przemieszczać się po niemal pionowych powierzchniach (o ile nie są one całkowicie gładkie).W czasie wspinaczki szanse na akcje ofensywne spadają o -20. Zakończenie tury na takiej powierzchni kosztuje 1 Kondycji – jeśli towarzysz nie ma Kondycji, zaczyna spadać. Kiedy życie towarzysza spada do zera, z jego ciała wydobywa się fala kwasu i niestabilnej magii, które go wypełniają. Zadaje on wszystkim istotom na obszarze rozbłysku natychmiastowo 3d4+2 punkty obrażeń [[przebijających|keyword:przebijajace]] [Fel]. Efekt może aktywować się raz na dzień."
+        ],
+        [
+          "Mo’Arg Inżynier",
+          "Zwiększa INT towarzysza o 10. Towarzysz może na podstawowym poziomie porozumiewać się językiem wspólnym. Zdolność „Trik” staje się akcją pewną. Zapewnia towarzyszowi bonus +20 do rzutów na Wiedzę o Świecie dotyczącą technologii demonów."
+        ],
+        [
+          "Bestia Spaczenia",
+          "W pierwszej turze walki towarzysz otrzymuje 0,5 tury. Po akcji „Szarża” towarzysz może wyzwolić z paszczy falę energii Fel, która zada wszystkim istotom w stożku obrażenia o połowie wartości wyprowadzonego ataku jako obrażenia magiczne [Fel]. Efekt może aktywować się raz na godzinę."
+        ],
+        [
+          "Nietoperz Spaczenia",
+          "Istota widzi w zakresie światła nieosiągalnym dla ras Azeroth. Jeśli wykonuje rzut na „Spostrzegawczość” bazujący na wzroku, raz na dzień możesz wykonać przerzut testu bez użycia Punktu Przeznaczenia. Dodatkowo, towarzyszowi wyrastają skrzydła i zyskuje możliwość latania. Zasięg lotu jest tożsamy z zasięgiem ruchu. Towarzysz nie może wykonywać żadnych akcji ofensywnych w czasie lotu."
+        ]
+      ],
+      "aliases": [
+        "demony",
+        "towarzysz",
+        "efekty",
+        "zwierzęta",
+        "czarnoksiężnik"
+      ]
+    },
+    {
+      "id": "table:tabela_demonicznej_krwi",
+      "kind": "table",
+      "name": "Tabela demonicznej krwi",
+      "page": 552,
+      "text": "Krew Demonów wypełniona jest potężną magią Fel. Skaża swoją mocą wszystko - od ujścia wód, sprawiając, że jest ona niezdatna do picia, gleby z którą ma kontakt, wyjaławiając ją, czy mutując i zabijąc zwierzęta które mają z nią styczność. Szczegóły i zakres jej działania, zależą czynników takich jak obecność innej silnej magii w okolicy, siły demona z którego uzyskana jest krew i wielu innych - stąd nietypowe wykorzystania demonicznej krwi wymagają uzgodnienia efektu z Mistrzem Gry.\n\nJej spożywanie wzmaga niszczycielski potencjał w istotach oraz wielką żądzę krwi, jednak kosztem ich klarowności myślenia oraz często moralności. Skóra zażywającego może zmienić kolor, mogą pojawić się deformacje ciała jak kolce, długie zęby, czy nadnaturalny przerost mięśni. W skrajnych przypadkach, użytkownik może sam zmienić się w demona i stracić nad sobą panowanie. Dodatkowo, picie krwi demona może uzależnić - zarówno psychicznie, jak i fizycznie. Nie powstrzymało to jednak wielu śmiałków, lub zdesperowanych osobników, od wypicia krwi, by pozwolić im rozszarpać swoich wrogów na kawałki.\n\nPrzykładowe efekty działania krwi w zależności od mocy demona podane są w poniższej tabeli. Przy spożyciu, istota wykonuje darmowy rzut na „Wytrzymałość” lub „[[Koncentrację|skill:koncentracja]]” z odpowiednim modyfikatorem, by ocenić czy nastąpi uzależnienie. Krew 3 pierwszych kręgów demonów wywołuje Łatwy Test na Szaleństwo, każdy kolejny wywołuje Trudny test na Szaleństwo. Po uzależnieniu, nie spożycie krwi demona w przeciągu 12 h powoduje efekty odstawienne - zmniejszenie szans wszystkich akcji o 5 na kolejne 24 h. Każda kolejna przyjęta dawka zwiększa czas trwania efektów odstawiennych o 1d12 h.",
+      "columns": [
+        "Rodzaj Demona",
+        "Przykładowy efekt skażenia terenu",
+        "Efekt przy spożyciu"
+      ],
+      "rows": [
+        [
+          "Demon Kręgu Pospolitego (np. podstawowy pomniejszy demon czarnoksiężnika)",
+          "Magiczna choroba roślin i zwierząt w zasięgu 10 j., skażenie studni lub 25 kg jedzenia",
+          "Zapewnia +1 do zadawanych obrażeń na 5 tur. Rzut na uzależnienie odbywa się z bonusem +30. Oczy pijącego zmieniają kolor na zielony lub czerwony."
+        ],
+        [
+          "Demon Kręgu Awanturniczego (np. mistrzowski pomniejszy demon czarnoksiężnika)",
+          "Magiczna choroba roślin i zwierząt w zasięgu 200 m, trudniejsza do oczyszczenia, skażenie małego strumienia lub 200 kg jedzenia",
+          "Zapewnia +1 do zadawanych obrażeń i zwiększa szanse na akcje ofensywne o 5 na 5 tur. Rzut na uzależnienie odbywa się z bonusem +20. Następują drobne zmiany w wyglądzie np. skóra delikatnie zielenieje, pojawia się kilka kolców na ciele"
+        ],
+        [
+          "Demon Kręgu Rycerskiego (np. większy demon czarnoksiężnika)",
+          "Magiczna choroba roślin i zwierząt w zasięgu 0,5 km, wymagająca Większego Oczyszczenia, skażenie stawu lub magazynu jedzenia",
+          "Zapewnia +2 do zadawanych obrażeń i zwiększa szanse na akcje ofensywne o 5 na 5 tur. Rzut na uzależnienie odbywa się z bonusem +10. Zmniejszenie szans z efektów odstawiennych wynosi 10. Następuje większe zmiany w wyglądzie np. stała zmiana koloru skóry, wyrastają małe rogi"
+        ],
+        [
+          "Demon Kręgu Bohaterskiego (np. silniejsze, wolne demony, których typowy czarnoksiężnik nie jest w stanie spętać)",
+          "Śmiertelna magiczna choroba roślin i zwierząt w zasięgu 2 km, wymagająca wielokrotnego Większego Oczyszczenia, skażenie dużej rzeki lub jeziora",
+          "Zapewnia +2 do zadawanych obrażeń i zwiększa szanse na akcje ofensywne o 4+1d4 na 4+1d4 tur. Zmniejszenie szans z efektów odstawiennych wynosi 15. Następują drastyczne zmiany w wyglądzie np. pojawienie się kolców, pazurów czy nadnaturalny wzrost"
+        ],
+        [
+          "Demon Kręgu Epickiego (np. Nathrezim, pomniejsi generałowie legionu)",
+          "Śmiertelna, nieuleczalna magiczna choroba roślin i zwierząt w zasięgu 5 km, skażenie dużej rzeki lub jeziora",
+          "Zapewnia +3 do zadawanych obrażeń i zwiększa szanse na akcje ofensywne o 6+1d6 na 4+1d6 tur. Rzut na uzależnienie odbywa się z karą -15. Zmniejszenie szans z efektów odstawiennych wynosi 20. Istota staje się demonem."
+        ],
+        [
+          "Demon Kręgu Legendarnego (np. więksi generałowie Legionu, Annihilarowie, najsilniejsze Nathrezimy)",
+          "Śmiertelna, nieuleczalna magiczna choroba roślin i zwierząt w zasięgu 25 km, szaleństwo istot rozumnych w zasięgu 10 km, skażenie zatoki lub wyspy",
+          "Zapewnia +4 do zadawanych obrażeń i zwiększa szanse na akcje ofensywne o 10+1d6 na 6+1d6 tur. Uzależnienie jest pewne. Zmniejszenie szans z efektów odstawiennych wynosi 25. Istota staje się demonem i objęta zostaje efektem Ewolucji."
+        ],
+        [
+          "Demon Kręgu Boskiego (np. najpotężniejsi generałowie legionu, przyboczni Sargerasa)",
+          "Nieodwracalne skażenie całych regionów, natychmiastowa śmierć większości populacji",
+          "Zapewnia +5 do zadawanych obrażeń i zwiększa szanse na akcje ofensywne i krytyczne o 10+1d6 na 10+1d6 tur. Uzależnienie jest pewne. Zmniejszenie szans z efektów odstawiennych wynosi 35. Istota staje się demonem, zostaje objęta efektem Ewolucji. Dodatkowe efekty ocenia mistrz gry."
+        ]
+      ],
+      "aliases": ["tabela", "demonicznej", "krwi", "tabela", "zasady"]
+    },
+    {
+      "id": "table:tabela_kontroli_umyslu",
+      "kind": "table",
+      "name": "Tabela kontroli umysłu",
+      "page": 553,
+      "text": "Kontrola umysłu istoty rozumnej jest niesamowicie delikatną sztuką prawdziwych ekspertów magii umysłu.\nKoszta i trudność w utrzymaniu zaklęcia będą różnić się w zależności od potęgi samej istoty.\nPo wykonaniu rytuału, istota rzuca Rzut Obronny według tabeli i ocenia się skuteczność rytuału. Umysł będzie walczył z obcymi myślami i opiniami – raz na godzinę odbywa się kolejny Rzut Obronny, który jeśli zostanie zdany, przerywa kontrolę. Kolejne nie zdane Rzuty Obronne nie zmieniają efektu rytuału – efekt uzyskany przy pierwszym rzucie pozostaje ten sam, aż do zupełnego przerwania kontroli.\n\nEfekt pierwotny:\n1-2 Stopnie porażki – Istota ma do ciebie pozytywne nastawienie. Traktuje Cię jak osobę godną zaufania, kogoś, komu warto pomóc, jednak będzie działał zgodnie ze swoim sumieniem. Zdecydowanie odrzuci skrajne sugestie i może kwestionować te kłócące się z jej przemyśleniami.\n\n3-5 Stopnie porażki – Istota staje się bardzo przychylna do twoich sugestii. Nie masz pełnej kontroli nad jej akcjami, jednak traktuje Cię jak bliskiego przyjaciela czy członka rodziny. Będzie próbował Cię bronić i działać na twoją korzyść, jednak może odrzucić skrajne sugestie.\n\n5< Stopnie porażki – Istota staje ci się absolutnie posłuszna. Staje się twoim sługą i bezwarunkowo słucha twoich rozkazów, wykonując je najlepiej wedle swoich możliwości.",
+      "columns": [
+        "Przybliżona Siła istoty",
+        "Rzuty Obronne Istoty",
+        "Koszt Rytuału"
+      ],
+      "rows": [
+        ["Istota Kręgu Pospolitego", "„Koncentracja”-25", "brak"],
+        [
+          "Istota Kręgu Awanturniczego",
+          "„Koncentracja” -15",
+          "1x Magiczny Pył"
+        ],
+        ["Istota Kręgu Rycerskiego", "„Koncentracja”", "3x Magiczny Pył"],
+        [
+          "Istota Kręgu Epickiego",
+          "„Koncentracja”+10",
+          "1x Magiczny Kryształ, 3x Magiczny Pył"
+        ],
+        ["Istota Kręgu Legendarnego", "„Koncentracja” +20", "1x Serce Magii"],
+        ["Istota Kręgu Boskiego", "„Koncentracja”+30", "3x Serce Magii"]
+      ],
+      "aliases": ["kontrola", "umysł", "rytuał", "rzuty obronne"]
+    },
+    {
+      "id": "table:tabela_formowania_ciala",
+      "kind": "table",
+      "name": "Tabela formowania ciała",
+      "page": 554,
+      "text": "Formowanie Ciała jest niesamowicie bolesnym procesem, z użyciem którego Mogu tworzyli potężnych, zmutowanych strażników, jak i część ras Pandarii, które dostosowali jako idealne sługusy. Ze względu na bolesność, proces wymaga unieruchomienia istoty na której jest przeprowadzany, oraz wymaga zdania Średniego Testu na Szaleństwo (w przypadku operacji dłuższych niż 3 godziny, zamiast tego Trudny Test na Szaleństwo). Sam przeprowadzający rytuał wykonuje Łatwy Test na Szaleństwo. Z jego pomocą można zmieniać kształt skóry, kości i narządów istot wedle swojej woli. Kolejne użycia Formowania Ciała na jednej istocie zwiększają koszt o 2 Maksymalnego Życia lub Energii.\n\nStandardowe efekty użycia Formowania Ciała oraz wymagane zasoby podane są poniżej, jednak niestandardowe użycia w celu modyfikacji ciał wymagają konsultacji z Mistrzem Gry.",
+      "columns": ["Koszt", "Czas", "Efekt"],
+      "rows": [
+        [
+          "3 Maksymalnego Życia lub Energii istoty",
+          "2 godziny",
+          "Możesz zmniejszyć lub zwiększyć rozmiar istoty [max 1 raz na istotę]. W przypadku zmniejszenia istoty, bonus do Życia z racji rozmiaru nie ulega zmniejszeniu, podlega jednak zwiększeniu przy zwiększeniu rozmiaru."
+        ],
+        [
+          "1 Maksymalnego Życia (możliwe do oczyszczenia jako Większa [[Klątwa|keyword:klatwa_x]])",
+          "30 minut",
+          "Możesz zmienić wygląd istoty – np. włosy na ciele, ich kolor, kolor skóry, kształt twarzy. W zależności od drastyczności zmian w wyglądanie, otrzymujesz bonus od +5 do +30 w testach na rozpoznanie twojej osoby."
+        ],
+        [
+          "2 Maksymalnego Życia lub Energii istoty",
+          "1 godzina",
+          "Tworzysz istocie dodatkową, funkcjonującą kończynę, lub zregenerować brakującą. Posiadanie dodatkowej kończyny zapewnia +10 do [[Atletyki|skill:atletyka]] i Kuglarstwa."
+        ],
+        [
+          "1 Maksymalnego Życia lub Energii istoty",
+          "1 godzina",
+          "Ciało istoty zaczynają pokrywać kolczaste wypustki kostne – gdy otrzyma ona obrażenia wręcz, atakujący otrzymuje 1 obrażeń [[prawdziwych|keyword:prawdziwe]]."
+        ],
+        [
+          "1 Maksymalnego Życia lub Energii istoty za każde 4 wymagane PE",
+          "3 godziny",
+          "Możesz wywołać wybrany efekt Ewolucji z tabeli. Poddanie Ewolucji nie wywołuje dodatkowego testu na Szaleństwo."
+        ],
+        [
+          "1 Maksymalnego Życia lub Energii istoty",
+          "1 godzina",
+          "Możesz zmodyfikować oczy istoty, by zyskał możliwość widzenia w całkowitej ciemności w promieniu 15 j. (lub wydłużył o tyle obecne widzenie w ciemności. Zapewnia również bonus +10 do [[Spostrzegawczości|skill:spostrzegawczosc]] i +2 Szybkości."
+        ],
+        [
+          "2 Maksymalnego Życia lub Energii istoty",
+          "1 godzina",
+          "Skóra istoty pokrywa się łuskami odpornymi na magiczne energie – zapewnia +1 Odporności na Magię."
+        ],
+        [
+          "3 Maksymalnego Życia lub Energii istoty, -3 AGY",
+          "3 godziny",
+          "Układ kostny istoty zrasta się w potężne płyty. Zapewnia +1 Pancerza."
+        ],
+        [
+          "1 Maksymalnego Życia lub Energii istoty",
+          "30 minut",
+          "Dostosowuje budowę ciała do optymalnego przenoszenia ciężarów. Zapewnia +2 do Maksymalnego Obciążenia."
+        ],
+        [
+          "1 Maksymalnego Życia lub Energii istoty",
+          "1 godzina",
+          "Układ oddechowy istoty pozwala na oddychanie zarówno na lądzie, jak i w wodzie."
+        ]
+      ],
+      "aliases": ["tabela", "formowania", "ciala", "tabela", "zasady"]
+    },
+    {
+      "id": "table:tabela_chronomancji",
+      "kind": "table",
+      "name": "Tabela chronomancji",
+      "page": 555,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_chronomancji.avif",
+          "page": 555,
+          "width": 1198,
+          "height": 974
+        }
+      ],
+      "text": "Poniższa tabela listuje alternatywne sposoby użycia zdolności „Zaklęcie Spowalniające” z Księgi Mocy Tajemnych Maga. Wszystkie użycia dzielą ze sobą wspólny czas odnowienia (chyba, że napisane jest inaczej).",
+      "columns": ["Nazwa", "Dodatkowy koszt", "Efekt"],
+      "rows": [
+        [
+          "Zaklęcie Przyspieszające",
+          "-",
+          "Zamiast odbierać turę, zapewniasz celowi +0,5 tury w najbliższej turze."
+        ],
+        [
+          "Przesunięcie fazowe",
+          "-",
+          "Zamiast odbierać turę, możesz użyć byście ty i sojusznicy w zasięgu 7 j. mogli wykonać darmową akcję „Ruch”."
+        ],
+        [
+          "[[Prawdziwe|keyword:prawdziwe]] [[Spowolnienie|keyword:spowolnienie_x_y]]",
+          "1 PC",
+          "Dodatkowo zmniejszasz zasięg ruchów celu w najbliższej turze o -1/-2/-3."
+        ],
+        [
+          "Pętla czasowa",
+          "2 PC",
+          "Zamiast odbierać turę, wywołujesz test na „[[Koncentrację|skill:koncentracja]]”. Przy porażce, cel ponawia wszystkie akcje, jakie wykonał w ostatniej turze (o ile nie ograniczają go czasy odnowienia)."
+        ],
+        [
+          "Kradzież czasu",
+          "3 PC",
+          "Możesz wzmocnić „Zaklęcie Spowalniające”, by dodatkowo poza bazowym efektem, zapewniło Ci +0,5 tury w najbliższej turze. Dodatkowy efekt aktywuje się wyłącznie jeśli osiągniesz co najmniej 5 stopni sukcesu na rzucie na zdolność."
+        ]
+      ],
+      "aliases": ["tabela", "chronomancji", "tabela", "zasady", "efekty"]
+    },
+    {
+      "id": "table:tabela_swiatecznych_uczt",
+      "kind": "table",
+      "name": "Tabela świątecznych uczt",
+      "page": 556,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_swiatecznych_uczt.avif",
+          "page": 556,
+          "width": 667,
+          "height": 529
+        }
+      ],
+      "text": "",
+      "columns": ["Święto", "Data", "Efekt"],
+      "rows": [
+        [
+          "Święto Nowego Roku",
+          "31 grudnia – 1 stycznia",
+          "Fajerwerki rozbłyskują na niebie. Do końca walki, sojusznicy posiadają bonus +5 do akcji ofensywnych i +1/+1/+2 do Zasięgu Ruchów."
+        ],
+        [
+          "Święto Miłogrodu",
+          "pierwsza niedziela po 21 marca",
+          "Święto Miłogrodu (Noblegarden) W momencie aktywacji „Błogosławieństwa Uczty”, Mistrz Gry (potajemnie) rozmieszcza w obszarze 8x8 wycentrowanym na kapłanie 5 jajek (determinowane dwukrotnym rzutem 1d8, pierwszy będący szerokością od lewej do prawej na jakiej zostanie umieszczone jajko, a drugi wysokością.) Są one pułapką, która po przejściu przez pole zadaje (wrogom) 2d8+1/5 STA natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]], lub uzdrawia sojusznika za tę wartość."
+        ],
+        [
+          "Festiwal Letniego Przesilenia",
+          "21 czerwca – 5 lipca",
+          "Zwiększa pierwsze zadawane w turze obrażenia sojuszników do końca walki o 1. Bonus jest podwojony w przypadku obrażeń typu [Ogień]. Kapłan w momencie aktywacji może jako akcję darmową bez kosztu Energii użyć zdolności „Krzyż Płomieni”."
+        ],
+        [
+          "Święto Piwowaru",
+          "20 września – 4 października",
+          "Święto Piwowaru (Brewfest) „Błogosławieństwo Uczty” przywraca dodatkowo 1d4+1/5 poziomu Energii. W momencie aktywacji, wszyscy objęci „Błogosławieństwem Uczty” mogą spożyć dowolny napój (np. Miksturę czy gorzałkę, w tym zdolności mnicha „Szybki Łyk” i „Antałek”) jako akcję darmową."
+        ],
+        [
+          "Zaduszniki",
+          "18 października – 1 listopada",
+          "Zaduszniki (Hallow’s End) Wybierz ducha święta którego przyzwiesz na 10 tur: Cukierka (Żywiołak Słodyczy) albo Psikus (3x Dyniątko)."
+        ],
+        [
+          "Święto Obfitości",
+          "22 listopada – 28 listopada",
+          "Święto Obfitości (Pilgrim’s Bounty) Wszystkie efekty z przepisów Kapłana obecne na sojusznikach z „Błogosławieńswem Uczty” obejmują również wszystkich innych sojuszników z „Błogosławieństwem Uczty”."
+        ],
+        [
+          "Zimowa Uczta",
+          "15 grudnia – 30 grudnia",
+          "Zimowa Uczta (Feast of Winterveil) Efekt „Błogosławieństwa Uczty” jest podwojony. Wszystkie postacie objęte tym efektem muszą jednak w przeciągu 2 tur obdarować dowolną istotę dowolnym przedmiotem z ekwipunku [0,5 tury, zasięg: dotyk], albo otrzymają 2d4+1/5 poziomu Obrażeń [[[prawdziwych|keyword:prawdziwe]]] i stracą tyle samo Kondycji. Istota obdarowana zyskuje +0,5 tury w kolejnej turze i nie może zostać obdarowana ponownie do końca dnia."
+        ]
+      ],
+      "aliases": ["święta", "uczty", "błogosławieństwo", "kapłan", "kalendarz"]
+    },
+    {
+      "id": "table:tabela_nadania_swiadomosci",
+      "kind": "table",
+      "name": "Tabela nadania świadomości",
+      "page": 553,
+      "text": "Wytworzenie świadomości w przedmiocie może sprawić, że przedmiot będzie Ci służył. Może telepatycznie porozumiewać się z innymi istotami rozumnymi, jak również służyć w walce. Jeśli nie posiada nóg ani innych elementów które mogą pomóc mu się przemieszczać, może unosić się w powietrzu. Gdy obiekt traci świadomość (w wyniku nadania jej innemu przedmiotowi) a następnie zostaje mu ona przywrócona, jest to ta sama świadomość – obiekty zachowują pamięć zarówno sprzed jak i po nadaniu świadomości. Po zniszczeniu przedmiotu, świadomość rozmywa się. Wspomnienia przedmiotu utrzymują się w nim, o ile 50% elementów tego przedmiotu pozostają zachowane. Efekty i statystyki danego przedmiotu w walce będą znacznie różnić się w zależności od natury przedmiotu, do uzgodnienia z Mistrzem Gry (jeśli sprawdziłby się jako broń, może mieć bonus do obrażeń, jeśli jest wykonany z kamienia może mieć bonusy do pancerza itd.) Dla uproszczenia, poniżej wymienione są podstawowe cechy bazowe dla przedmiotów do walki, w zależności od ich wielkości:",
+      "columns": [
+        "Rozmiar",
+        "Życie",
+        "Panc.",
+        "Szansa na trafienie",
+        "Obr. od ataku",
+        "Zasięg ruchów",
+        "Unik",
+        "Parada",
+        "Reakcje",
+        "Wytrz.",
+        "Konc."
+      ],
+      "rows": [
+        [
+          "Bardzo mały",
+          "5",
+          "0",
+          "85",
+          "1d4",
+          "5/7/10",
+          "70",
+          "5",
+          "1",
+          "15",
+          "20"
+        ],
+        [
+          "Mały",
+          "10",
+          "0",
+          "65",
+          "1d4+2",
+          "4/6/9",
+          "50",
+          "15",
+          "1",
+          "25",
+          "20"
+        ],
+        [
+          "Średni",
+          "15",
+          "1",
+          "50",
+          "1d6+3",
+          "3/5/7",
+          "30",
+          "30",
+          "1",
+          "35",
+          "20"
+        ],
+        [
+          "Duży",
+          "20",
+          "2",
+          "45",
+          "1d8+4",
+          "2/4/6",
+          "15",
+          "50",
+          "1",
+          "45",
+          "20"
+        ],
+        [
+          "Bardzo duży",
+          "30",
+          "3",
+          "40",
+          "1d10+5",
+          "1/3/4",
+          "5",
+          "70",
+          "1",
+          "55",
+          "20"
+        ]
+      ],
+      "aliases": [
+        "ożywianie przedmiotów",
+        "konstrukty",
+        "statystyki",
+        "rozmiar"
+      ]
+    },
+    {
+      "id": "table:tabela_smoczych_blogoslawienstw",
+      "kind": "table",
+      "name": "Tabela smoczych błogosławieństw",
+      "page": 544,
+      "text": "",
+      "columns": [
+        "Stado",
+        "Błogosławieństwo Postaci",
+        "Błogosławieństwo Zdolności Kapłana"
+      ],
+      "rows": [
+        [
+          "Czerwone",
+          "+1 STA +1 CHA",
+          "Jeśli sojusznik ma otrzymać obrażenia od twoich zdolności obszarowych objętych Smoczym Błogosławieństwem, zamiast tego zostaje uleczony o wartość obrażeń. Użycie zdolności objętej Smoczym Błogosławieństwem zwiększają wartość leczenia twojej kolejnej zdolności leczącej o 1/20 CHA."
+        ],
+        [
+          "Zielone",
+          "+2 SPT",
+          "Zdolność nakłada [[Spowolnienie|keyword:spowolnienie_x_y]] (2,1). Użycie zdolności przywraca 1 wybranemu sojusznikowi znajdującemu się w zasięgu do 3 j. od celu 1 punkt Energii."
+        ],
+        [
+          "Brązowe",
+          "+4% współczynnika doświadczenia, +1 SPT",
+          "Możesz skrócić czas rzucania tej zdolności o 0,5 tury. Efektu możesz użyć raz na 3 tury, maksymalnie 1+1/20 SPT razy dziennie."
+        ],
+        [
+          "Niebieskie",
+          "+2% szansy na trafienie krytyczne, +1 INT",
+          "Zdolność może wywołać trafienie krytyczne (150% obrażeń). Zadaje również dodatkowe 1/20 INT obrażeń."
+        ],
+        [
+          "Czarne",
+          "+2 STA",
+          "Po trafieniu zmniejsza Pancerz celu o 1 i zwiększa twój pancerz o 1 do początku twojej kolejnej tury(nie kumuluje się)."
+        ]
+      ],
+      "parentId": "supplement:suplement_smoczych_stad_blogoslawienstwa_i_rytualy",
+      "aliases": ["smoki", "błogosławieństwo", "stado", "kapłan"]
+    },
+    {
+      "id": "table:tabela_rytualow_aspektu",
+      "kind": "table",
+      "name": "Tabela rytuałów aspektu",
+      "page": 544,
+      "text": "",
+      "columns": ["Stado", "Rytuał Aspektu"],
+      "rows": [
+        [
+          "Czerwone",
+          "Siły życiowe wypełniają Ciebie i maksymalnie 5 innych osób. Usuwasz wszelkie choroby, szkodliwe efekty magiczne, regenerujesz przewlekłe dolegliwości, zwiększasz płodność oraz uniemożliwiasz powstanie istoty po śmierci jako nieumarły. Zapewnia uczestnikom jednorazowo +1 STA."
+        ],
+        [
+          "Zielone",
+          "Ty i maksymalnie 5 innych osób pogrążasz się we śnie i przechodzicie do Szmaragdowego Snu – alternatywnego niematerialnego wymiaru odzwierciedlającego Azeroth, jakim byłoby bez ingerencji śmiertelnych ras. W tym wymiarze, na czas trwania rytuału możecie porozumieć się z duchami samej natury, zmarłymi Dzikimi Bogami, zwierzętami i potężnymi druidami, a przy odrobinie szczęścia – z samą patronką Yserą. Wokół śpiących ciał uczestników rytuału na Azeroth, natura w obrębie do 1 km odnawia się – np. zwierzęta zdrowieją i stają się silniejsze, a rośliny bujnie rosną i puszczają pąki. Przejście duszą do Szmaragdowego snu zapewnia uczestnikom jednorazowo +1 SPT."
+        ],
+        [
+          "Brązowe",
+          "Tobie i maksymalnie 5 innym osobom ukazuje się wizja przeszłości lub przyszłości (wybierasz na początku rytuału). Moce Brązowego Aspektu – Nozdormu, jednak są słabsze i mniej przewidywalne niż przed wiekami. W związku z tym, nie potrafisz określić kiedy dokładnie miały miejsce wydarzenia które zaobserwujesz, niektóre szczegóły mogą zostać pominięte lub rozmyte, widziane zza burzy piasku czasu. Doznanie wyjścia ze swojej linii czasowej po raz pierwszy daje uczestnikom jednorazowo 25 punktów doświadczenia."
+        ],
+        [
+          "Niebieskie",
+          "Skupiasz się na żyłach magii tajemnej ukrytej pod ziemią. Możesz wyczuć zakrzywienia w magii na wiele kilometrów – pozwala to określić położenie potężnych repozytoriów magii w postaci silnych użytkowników magii, artefaktów bądź samych węzłów żył magicznych. Jeśli posiadasz „Wyczucie Aury (3)”, jesteś w stanie określić położenie, typ magii oraz kierunek poruszania się w czasie rytuału wszystkich śladów magii w okręgu ok. 20 km – od amatorskich adeptów magii, przez drobne magiczne przedmioty. Odkrycie żył magii w gruncie uszlachetnia umysł twój i maksymalnie 5 innych osób przebywających przy tobie w czasie rytuału, zapewniając jednorazowo +1 INT."
+        ],
+        [
+          "Czarne",
+          "Pogrążasz się w głosach samej ziemi, skałach i magmie tworzących Azeroth. Bliskość żywiołu umożliwia Ci poznanie sekretów pod powierzchnią gruntu jak np. zakopane obiekty czy układ potencjalnych jaskiń. Duchy gruntu mogą udzielić Ci też np. informacji o istotach które niedawno stąpały po tej ziemi i inne pytania – o ile, jako obserwatorzy z ziemi, będą w stanie na nie odpowiedzieć. Moce ziemi wzmacniają Ciebie i maksymalnie 5 innych osób, zapewniając na stałe +5 do „Wytrzymałości”"
+        ]
+      ],
+      "parentId": "supplement:suplement_smoczych_stad_blogoslawienstwa_i_rytualy",
+      "aliases": ["rytuał", "aspekty", "smoki", "ceremonia"]
+    },
+    {
+      "id": "table:efekty_niepozadane_rzut_1d6",
+      "kind": "table",
+      "name": "Tabela skutków niepożądanych przy rzucie 1d6",
+      "page": 548,
+      "text": "Rzut 1d6 na efekt z tabeli poniżej.",
+      "columns": ["Wartość", "Efekt"],
+      "rows": [
+        [
+          "1",
+          "Początkowo nic Ci nie jest, jednak co noc czujesz silny ból mięśni. Co noc tracisz 1 punkt Siły (STR). Kumuluje się od maksymalnie 3 punktów utraconej Siły, jednak nocne bóle pozostają na stałe. Efekt można oczyścić w ciągu pierwszej doby od otrzymania tego statusu. Efekt jest usuwany przez wszelkie formy „Wskrzeszenia”."
+        ],
+        [
+          "2",
+          "W ciągu najbliższych 2 godzin wypadnie Ci około połowa włosów na ciele, a skóra pokryje się strupami. Włosy będą powoli odrastać, jednak nigdy nie będą już tak gęste jak kiedyś. Zmniejsza twoją Charyzmę (CHA) na stałe o 3. Efekt jest usuwany przez wszelkie formy „Wskrzeszenia”."
+        ],
+        [
+          "3",
+          "Odczuwasz bardzo silne zawroty głowy. Zostajesz ogłuszony na 1 turę. Toksyczne nagromadzenie składników mikstur uszkodziła część twojego mózgu. Zmniejsza twoją Inteligencję (INT) na stałe o 3. Efekt jest usuwany przez wszelkie formy „Wskrzeszenia”. Efekt nie dotyczy Nieumarłych."
+        ],
+        [
+          "4",
+          "Odczuwasz, jakby cała siła odpłynęła z twojego ciała. Przewracasz się i nie możesz wykonywać żadnych akcji. Na początek każdej tury wykonaj test na „[[Koncentrację|skill:koncentracja]]” z karą -10 na sukces – jeśli zdasz, przełamujesz paraliż i możesz normalnie wykonywać akcję. Okazuje się wtedy jednak, ze porażenie nie przeminęło całkowicie, a ty otrzymujesz na stałe karę -3 do Zręczności (AGY). Efekt jest usuwany przez wszelkie formy „Wskrzeszenia”."
+        ],
+        [
+          "5",
+          "Twój wzrok staje się zamglony. Otrzymujesz karę -3 do Percepcji (PER) na stałe. Dodatkowo, w ciągu 1 minuty od otrzymania tego efektu, szansa na sukces twoich reakcji spada o 20."
+        ],
+        [
+          "6",
+          "Toksyczna kumulacja mikstur wypala od środka twoje ciało. Wymiotujesz krwią i czujesz niesamowity ból w brzuchu. Szansa na sukces wszystkich akcji i reakcji na okres następnych 2d4 minut spada o 15. Zmniejsza twoją Żywotność (STA) na stałe o 3. Efekt jest usuwany przez wszelkie formy „Wskrzeszenia”."
+        ]
+      ],
+      "aliases": ["mikstury", "zatrucie", "efekty uboczne", "eliksiry"]
+    },
+    {
+      "id": "table:reputacja_przedsiebiorcy",
+      "kind": "table",
+      "name": "Tabela reputacji Przedsiębiorcy",
+      "page": 536,
+      "parentId": "supplement:reputacja_przedsiebiorcy",
+      "text": "",
+      "columns": ["Wartość Reputacji", "Poziom reputacji i efekty"],
+      "rows": [
+        [
+          "81 - 100",
+          "Filantrop – osoba uważana za męża stanu. Każdy zastanowi się dwa razy, nim oskarży takiego czcigodnego osobnika o coś niecnego. Próg szansy na sukces „Nielegalnych Pieniędzy” podnosi się do 55%. +10% szansy na sukces umiejętności „Blefowanie”. Każda akcja Obrotu dodatkowego zapewnia +4 srebra. Zwiększa współczynnik doświadczenia o 10%. Możesz wybrać jeden dodatkowy bonus ścieżki z poziomu 9-tego. Możesz z niego korzystać tak długo, jak twoja Reputacja jest na poziomie Filantrop. +4 Szybkości."
+        ],
+        [
+          "31 - 80",
+          "Szanowany i Ceniony – przedsiębiorca jest przykładem dla innych w swoim fachu. +5% szansy na sukces umiejętności „Blefowanie”. Każda akcja Obrotu dodatkowego zapewnia +2 srebra. Zwiększa współczynnik doświadczenia o 5%. +2 Szybkości."
+        ],
+        [
+          "01 - 30",
+          "Szary Przedsiębiorca – ludzie nie mają wobec niego zbyt wiele uwag – zarówno pozytywnych, jak i negatywnych. Typowy „przeciętniak”. +5% szansy na sukces umiejętności „Ukrycie”. +5% szansy na sukces umiejętności „Działanie w przebraniu”."
+        ],
+        [
+          "-35 - 0",
+          "Szumowina – ludzie wiedzą, że przedsiębiorca nie jest osobą, której można ufać. Mogą mieć negatywne nastawienie do jego osoby. Niektórzy, mogą czuć wobec niego [[strach|keyword:strach_x]]. +5% szansy na sukces umiejętności „Zastraszanie”. Każda udana akcja „Nielegalne Pieniądze” zapewnia +15 srebra. Zmniejsza próg powodzenia tej akcji do 45%."
+        ],
+        [
+          "-49 - -34",
+          "Najgorsza Kanalia – przedsiębiorca jest powszechnie nienawidzony. Zwykli ludzie mogą bać się sprzeciwić się jego działaniom ze względu na obawę o własne bezpieczeństwo, jednak organy władzy z pewnością zbierają już na niego listę dowodów. +10% szansy na sukces akcji „Zastraszanie”. Każda udana akcja „Nielegalne Pieniądze” zapewnia +40 srebra. Zmniejsza próg powodzenia tej akcji do 40%. Kiedy wykonujesz rzut na „Zastraszanie”, raz na dzień możesz przerzucić wynik bez korzystania z Punktu Przeznaczenia. +3% szansy na sukces ataku podstawowego i strzału podstawowego."
+        ],
+        [
+          "- 50 i niżej",
+          "Kryminalista – organy władzy stawiają kropkę nad Przedsiębiorcą. Po upływie 1d4 godzin od osiągnięcia przez Przedsiębiorcę tego poziomu [rzut Mistrza Gry], firma łotra zostaje zamknięta, wraz z wszystkimi ewentualnymi Filiami [w przypadku filii w innych krajach proces może trwać do kilku dni], wszyscy pracownicy i ochroniarze aresztowani [chyba, że zostaną ewakuowani przez Przedsiębiorcę]. Jeśli tak się stanie: Otrzymujesz status „Kryminalista”. Każda organizacja państwowa, która miała szansę wiedzieć o twoich winach i Cię rozpozna, będzie do Ciebie wrogo nastawiona. Obrót podstawowy zostaje zniesiony. Obrót dodatkowy staje się niemożliwy. +10% szansy na sukces umiejętności „Działanie w przebraniu”. +10% szansy na sukces umiejętności „Zastraszanie”. Każda udana akcja „Nielegalne Pieniądze” zapewnia +80 srebra. Zmniejsza próg powodzenia tej akcji do 40%. Kiedy wykonujesz rzut na „Zastraszanie”, raz na dzień możesz przerzucić wynik bez korzystania z Punktu Przeznaczenia. +5% szansy na sukces ataku i strzału podstawowego."
+        ]
+      ],
+      "aliases": [
+        "reputacja",
+        "przedsiębiorca",
+        "filantrop",
+        "szumowina",
+        "kryminalista",
+        "poziomy reputacji"
+      ]
+    }
+  ]
+}

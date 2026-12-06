@@ -1,0 +1,360 @@
+{
+  "path": {
+    "id": "classPath:wojownik:gladiator",
+    "kind": "classPath",
+    "name": "Gladiator",
+    "page": 59,
+    "images": [
+      {
+        "src": "/wiki/images/classPath/wojownik_gladiator.avif",
+        "page": 59,
+        "width": 540,
+        "height": 648
+      },
+      {
+        "src": "/wiki/images/classPath/wojownik_gladiator_02.avif",
+        "page": 59,
+        "width": 449,
+        "height": 521
+      },
+      {
+        "src": "/wiki/images/classPath/wojownik_gladiator_03.avif",
+        "page": 59,
+        "width": 519,
+        "height": 551
+      }
+    ],
+    "text": "",
+    "classId": "class:wojownik"
+  },
+  "levels": [
+    {
+      "level": {
+        "id": "pathLevel:wojownik:gladiator:1",
+        "kind": "pathLevel",
+        "name": "Poziom 1",
+        "page": 59,
+        "text": "",
+        "classPathId": "classPath:wojownik:gladiator",
+        "level": 1,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:gladiator:1:zawodowiec",
+          "kind": "pathOption",
+          "name": "Zawodowiec",
+          "page": 59,
+          "text": "zwiększa Siłę (STR) o 4. Rozpoczynasz z umiejętnością „Parada (2)”.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "skillRank",
+              "skillId": "skill:parada",
+              "rank": 2
+            },
+            {
+              "kind": "characteristic",
+              "stat": "STR",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:1:niewolnik",
+          "kind": "pathOption",
+          "name": "Niewolnik",
+          "page": 59,
+          "text": "zwiększa Żywotność (STA) o 4. Rozpoczynasz z umiejętnością „Wytrzymałość (2)”.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "skillRank",
+              "skillId": "skill:wytrzymalosc",
+              "rank": 2
+            },
+            {
+              "kind": "characteristic",
+              "stat": "STA",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:1:awanturnik",
+          "kind": "pathOption",
+          "name": "Awanturnik",
+          "page": 59,
+          "text": "zwiększa Charyzmę (CHA) o 6. Rozpoczynasz z umiejętnością „Sztuki Walki (2)”.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "skillRank",
+              "skillId": "skill:sztuki_walki",
+              "rank": 2
+            },
+            {
+              "kind": "characteristic",
+              "stat": "CHA",
+              "amount": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:gladiator:4",
+        "kind": "pathLevel",
+        "name": "Poziom 4",
+        "page": 59,
+        "text": "",
+        "classPathId": "classPath:wojownik:gladiator",
+        "level": 4,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:gladiator:4:specjalizacja_miecze",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Miecze",
+          "page": 59,
+          "text": "kiedy korzystasz z samych mieczy, twoje szanse na Paradę i Unik rosną o 4+1/20 WS.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 4
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:4:specjalizacja_mloty",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Młoty",
+          "page": 59,
+          "text": "kiedy wykonujesz [[atak podstawowy|keyword:atak_podstawowy]] młotem, jego obrażenia penetrują dodatkowo 1 punkt [[Pancerza|keyword:pancerz]].",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 4
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:4:specjalizacja_topory",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Topory",
+          "page": 59,
+          "text": "[[atak podstawowy|keyword:atak_podstawowy]] przy użyciu topora, który trafił w zakresie 01-08, będzie zadawał 200% obrażeń (zamiast 150%).",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 4
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:4:specjalizacja_bron_drzewcowa",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Broń Drzewcowa",
+          "page": 59,
+          "text": "twoje [[ataki podstawowe|keyword:atak_podstawowy]] wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele w zasięgu 2,5 jednostki (o ile pomiędzy tobą a celem nie znajduje się żadna przeszkoda lub istota).",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:gladiator:11",
+        "kind": "pathLevel",
+        "name": "Poziom 11",
+        "page": 59,
+        "text": "",
+        "classPathId": "classPath:wojownik:gladiator",
+        "level": 11,
+        "choose": 2
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:gladiator:11:opt_1",
+          "kind": "pathOption",
+          "name": "+2 do wybranej Cechy",
+          "page": 59,
+          "text": "+2 do wybranej Cechy",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 11,
+          "grants": [
+            {
+              "kind": "characteristicChoice",
+              "id": "a",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:11:opt_2",
+          "kind": "pathOption",
+          "name": "Zaczynasz każdą walkę z 1 dodatkowym punktem Gniewu",
+          "page": 59,
+          "text": "Zaczynasz każdą walkę z 1 dodatkowym punktem Gniewu",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 11
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:11:opt_3",
+          "kind": "pathOption",
+          "name": "-1 Życia, +5 wybranej Cechy",
+          "page": 59,
+          "text": "-1 [[Życia|keyword:zycie]], +5 wybranej Cechy",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 11,
+          "grants": [
+            {
+              "kind": "resourceMax",
+              "resource": "health",
+              "amount": -1
+            },
+            {
+              "kind": "characteristicChoice",
+              "id": "a",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:11:opt_4",
+          "kind": "pathOption",
+          "name": "+4 CHA",
+          "page": 59,
+          "text": "+4 CHA",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 11,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "CHA",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:gladiator:16",
+        "kind": "pathLevel",
+        "name": "Poziom 16",
+        "page": 59,
+        "text": "",
+        "classPathId": "classPath:wojownik:gladiator",
+        "level": 16
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:gladiator:16:mistrz_areny",
+          "kind": "pathOption",
+          "name": "Mistrz Areny",
+          "page": 59,
+          "text": "jeśli w promieniu 8-1/10 CHA [min. 2,5 j.] jest tylko jeden wróg, twoja szansa na wszystkie akcje wymierzone przeciw niemu rośnie o 6, a także generujesz dodatkowo 1 punkt Gniewu na koniec tury.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 16
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:16:opt_2",
+          "kind": "pathOption",
+          "name": "+2 STR, +2 CHA",
+          "page": 59,
+          "text": "+2 STR, +2 CHA",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 16,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "STR",
+              "amount": 2
+            },
+            {
+              "kind": "characteristic",
+              "stat": "CHA",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:gladiator:22",
+        "kind": "pathLevel",
+        "name": "Poziom 22",
+        "page": 59,
+        "text": "",
+        "classPathId": "classPath:wojownik:gladiator",
+        "level": 22,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:gladiator:22:ostrze_gniewu",
+          "kind": "pathOption",
+          "name": "Ostrze Gniewu",
+          "page": 59,
+          "text": "jeśli korzystasz z 1 broni, twoje [[ataki podstawowe|keyword:atak_podstawowy]] generują dodatkowo 1 Punkt Gniewu. Zmniejsza szansę na zablokowanie twoich ataków przy użyciu „Parady” o 10.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 22
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:22:rozdzierajace_uderzenia",
+          "kind": "pathOption",
+          "name": "Rozdzierające Uderzenia",
+          "page": 59,
+          "text": "zadanie obrażeń atakiem podstawowym sprawia, że twoje kolejne [[ataki podstawowe|keyword:atak_podstawowy]] zignorują 1 punkt [[Pancerza|keyword:pancerz]] celu. Efekt może kumulować się maksymalnie 3 razy. Niepowodzenie w rzucie na atak podstawowy lub jego zniweczenie reakcją spowoduje zresetowanie tego bonusu.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 22
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:wojownik:gladiator:7",
+        "kind": "pathLevel",
+        "name": "Poziom 7",
+        "page": 59,
+        "text": "",
+        "classPathId": "classPath:wojownik:gladiator",
+        "level": 7,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:wojownik:gladiator:7:specjalizacja_tarcze",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Tarcze",
+          "page": 59,
+          "text": "jeśli korzystasz z tarczy, jej szansa na blok rośnie o 5, a twój [[Pancerz|keyword:pancerz]] o 1.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 7
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:7:specjalizacja_blizniacze_ostrza",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Bliźniacze Ostrza",
+          "page": 59,
+          "text": "jeśli oba twoje [[ataki podstawowe|keyword:atak_podstawowy]] w twojej turze trafiły cel [wykonywałeś rzuty na obrażenia], możesz wyprowadzić kolejny atak podstawowy, jednak jego szansa na trafienie jest zmniejszona o 20.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 7
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:7:specjalizacja_wielkie_ostrze",
+          "kind": "pathOption",
+          "name": "Specjalizacja: Wielkie Ostrze",
+          "page": 59,
+          "text": "jeśli korzystasz z jednej broni dwuręcznej, obrażenia „Heroicznego Ciosu” rosną do 1d10+1/10 STR.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 7
+        },
+        {
+          "id": "pathOption:wojownik:gladiator:7:ulubieniec_tlumu",
+          "kind": "pathOption",
+          "name": "Ulubieniec Tłumu",
+          "page": 59,
+          "text": "użycie okrzyku bojowego zwiększa obrażenia twojego kolejnego trafionego [[ataku podstawowego|keyword:atak_podstawowy]] lub [[szarży|keyword:ruch_szarza_bieg]] o 1/10 CHA.",
+          "classPathId": "classPath:wojownik:gladiator",
+          "level": 7
+        }
+      ]
+    }
+  ]
+}

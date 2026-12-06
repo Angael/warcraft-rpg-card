@@ -1,0 +1,273 @@
+{
+  "path": {
+    "id": "classPath:lotr:komandos",
+    "kind": "classPath",
+    "name": "Komandos",
+    "page": 98,
+    "images": [
+      {
+        "src": "/wiki/images/classPath/lotr_komandos.avif",
+        "page": 98,
+        "width": 563,
+        "height": 578
+      },
+      {
+        "src": "/wiki/images/classPath/lotr_komandos_02.avif",
+        "page": 98,
+        "width": 555,
+        "height": 655
+      }
+    ],
+    "text": "",
+    "classId": "class:lotr"
+  },
+  "levels": [
+    {
+      "level": {
+        "id": "pathLevel:lotr:komandos:1",
+        "kind": "pathLevel",
+        "name": "Poziom 1",
+        "page": 98,
+        "text": "",
+        "classPathId": "classPath:lotr:komandos",
+        "level": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:komandos:1:doswiadczony_strzelec",
+          "kind": "pathOption",
+          "name": "Doświadczony Strzelec",
+          "page": 98,
+          "text": "Komandos otrzymuje dostęp do Księgi Strzelectwa Łowcy. Na poziomie 10-tym możesz wybrać talent „Strzelec Wyborowy” z drzewka Łowcy, zamiast talentu Łotra. Twoje zdolności typu [[wzmocnienie ataku|keyword:wzmocnienie_ataku_strzalu]] mogą wzmocnić zamiast tego twój najbliższy [[strzał|keyword:strzal]]. Otrzymujesz zdolność „Duchowy Strzał” z tejże księgi i 1 PU do wydania na zdolność z tejże księgi.",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "ability",
+              "abilityId": "ability:strzelectwo:duchowy_strzal"
+            },
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:strzelectwo"
+            }
+          ]
+        },
+        {
+          "id": "pathOption:lotr:komandos:1:tajemna_strzala",
+          "kind": "pathOption",
+          "name": "Tajemna Strzała",
+          "page": 98,
+          "text": "jeśli masz przynajmniej 40 Inteligencji, możesz wzmocnić obrażenia kolejnego [[strzału podstawowego|keyword:strzal_podstawowy]] o 1d4+1/20 INT [magia tajemna]. Jest to darmowa zdolność o pewnym sukcesie. Koszt to 3 [[Energii|keyword:energia]]. Można wzmocnić jednokrotnie pojedynczy [[strzał|keyword:strzal]].",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 1
+        },
+        {
+          "id": "pathOption:lotr:komandos:1:4_int",
+          "kind": "pathOption",
+          "name": "+4 INT",
+          "page": 98,
+          "text": "",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "INT",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:komandos:3",
+        "kind": "pathLevel",
+        "name": "Poziom 3",
+        "page": 98,
+        "text": "",
+        "classPathId": "classPath:lotr:komandos",
+        "level": 3
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:komandos:3:tajemny_adept",
+          "kind": "pathOption",
+          "name": "Tajemny Adept",
+          "page": 98,
+          "text": "zyskujesz dostęp do Księgi Magii Uniwersalnej Maga i 2 PU do wydania na zdolności z tej Księgi.",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 3,
+          "grants": [
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:magia_uniwersalna"
+            }
+          ]
+        },
+        {
+          "id": "pathOption:lotr:komandos:3:tajemna_duchowa_strzala",
+          "kind": "pathOption",
+          "name": "Tajemna Duchowa Strzała",
+          "page": 98,
+          "text": "jeśli masz przynajmniej 40 Inteligencji, obrażenia twojej „Duchowej Strzały (aktywna)” są zwiększone o +2d4+1/20 INT. [[Trafienie krytyczne|keyword:trafienie_krytyczne]] „Duchowego Strzału” zmniejsza koszt [[Energii|keyword:energia]] użycia kolejnego „Duchowego Strzału” (w tej lub kolejnej turze) o 3.",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:komandos:8",
+        "kind": "pathLevel",
+        "name": "Poziom 8",
+        "page": 98,
+        "text": "",
+        "classPathId": "classPath:lotr:komandos",
+        "level": 8,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:komandos:8:szkolenie_tajemne",
+          "kind": "pathOption",
+          "name": "Szkolenie Tajemne",
+          "page": 98,
+          "text": "zyskujesz dostęp do zdolności 1-wszego Kręgu Księgi Mocy Tajemnych Maga. Otrzymujesz 2 zdolności z tej księgi.",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 8,
+          "grants": [
+            {
+              "kind": "schoolAccess",
+              "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
+              "maxCircle": 1
+            }
+          ]
+        },
+        {
+          "id": "pathOption:lotr:komandos:8:mistrzostwo_wladania_lukiem",
+          "kind": "pathOption",
+          "name": "Mistrzostwo władania łukiem",
+          "page": 98,
+          "text": "kiedy wykonujesz strzał łukiem z Ukrycia, obrażenia tego [[strzału|keyword:strzal]] rosną o +1d2. Zwiększa szansę na pozostanie w [[Ukryciu|skill:ukrycie]] po oddaniu tego strzału o 1+1/10 INT.",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 8
+        },
+        {
+          "id": "pathOption:lotr:komandos:8:lodowe_strzaly",
+          "kind": "pathOption",
+          "name": "Lodowe strzały",
+          "page": 98,
+          "text": "[[strzały|keyword:strzal]] podstawowe Komandosa nakładają przy zadaniu obrażeń na cel [[spowolnienie|keyword:spowolnienie_x_y]] [1,1]. Wartość spowolnienia może się kumulować, jednak nie jego czas. Dodatkowo zwiększa zasięg [[strzału podstawowego|keyword:strzal_podstawowy]] o 1.",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:komandos:13",
+        "kind": "pathLevel",
+        "name": "Poziom 13",
+        "page": 98,
+        "text": "",
+        "classPathId": "classPath:lotr:komandos",
+        "level": 13,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:komandos:13:widmowy_przesladowca",
+          "kind": "pathOption",
+          "name": "Widmowy Prześladowca",
+          "page": 98,
+          "text": "otrzymujesz zdolność maga „Błysk”. Jeśli już wykupiłeś zdolność „Błysk”, użycie jej będzie sprawiało, że otrzymasz do początku swojej następnej tury 10% szansy na blok, a twój kolejny [[strzał podstawowy|keyword:strzal_podstawowy]] będzie niemożliwy do zablokowania czy uniknięcia.",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 13
+        },
+        {
+          "id": "pathOption:lotr:komandos:13:tajemny_celownik",
+          "kind": "pathOption",
+          "name": "Tajemny Celownik",
+          "page": 98,
+          "text": "raz na turę możesz wykonać akcję Celowanie, jako akcję darmową. Celowanie zwiększa dodatkowo zasięg twojego kolejnego [[strzału podstawowego|keyword:strzal_podstawowy]] o 1/10 INT [bonus ten nie kumuluje się].",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 13
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:komandos:17",
+        "kind": "pathLevel",
+        "name": "Poziom 17",
+        "page": 98,
+        "text": "",
+        "classPathId": "classPath:lotr:komandos",
+        "level": 17,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:komandos:17:pelna_skutecznosc_w_walce_w_zwarciu",
+          "kind": "pathOption",
+          "name": "Pełna Skuteczność w walce w zwarciu",
+          "page": 98,
+          "text": "zwiększa WS Komandosa o +10. Zwiększa obrażenia ataków podst. o 1/15 INT. Jeśli Łotr posiada broń do walki wręcz w swoim ekwipunku (np. przy pasie), nie otrzymuje kary do [[Parady|skill:parada]] za brak broni do walki wręcz w dłoni.",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 17
+        },
+        {
+          "id": "pathOption:lotr:komandos:17:zapasy_mocy_tajemnej",
+          "kind": "pathOption",
+          "name": "Zapasy Mocy Tajemnej",
+          "page": 98,
+          "text": "twoja maksymalna [[Energia|keyword:energia]] rośnie o 1+1/15 INT.",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 17
+        },
+        {
+          "id": "pathOption:lotr:komandos:17:chromatyczny_kamuflaz",
+          "kind": "pathOption",
+          "name": "Chromatyczny Kamuflaż",
+          "page": 98,
+          "text": "kiedy jesteś w [[Ukryciu|skill:ukrycie]], otrzymujesz jedynie 50% obrażeń od zdolności obszarowych [odliczane przed [[Pancerzem|keyword:pancerz]]].",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 17
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:komandos:22",
+        "kind": "pathLevel",
+        "name": "Poziom 22",
+        "page": 98,
+        "text": "",
+        "classPathId": "classPath:lotr:komandos",
+        "level": 22,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:komandos:22:mistyczna_strzala",
+          "kind": "pathOption",
+          "name": "Mistyczna Strzała",
+          "page": 98,
+          "text": "zwiększa Umiejętności Magiczne Łotra o +5. Raz na dzień możesz sprawić, że twój kolejny „Duchowy Strzał” trafi we wszystkich widocznych przez Ciebie wrogów w zasięgu tej zdolności [istoty te nadal mogą używać swoich [[reakcji|keyword:reakcja]] wobec tej akcji ofensywnej].",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 22
+        },
+        {
+          "id": "pathOption:lotr:komandos:22:jak_duch",
+          "kind": "pathOption",
+          "name": "Jak Duch",
+          "page": 98,
+          "text": "jeśli Łotr zaczyna walkę przebywając w „Ukryciu”, zyskuje na jej czas +5 [[Szybkości|keyword:szybkosc]]. „Ukrycie” magiczne ze zdolności Komandosa zapewnia +2 [[Odporności na Magię|keyword:odpornosc_na_magie]], jak również zwiększa zasięgi ruchów o +1/+1/+3 (dopóki jest aktywne).",
+          "classPathId": "classPath:lotr:komandos",
+          "level": 22
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "path": {
+    "id": "classPath:lotr:szybkostrzelny",
+    "kind": "classPath",
+    "name": "Szybkostrzelny",
+    "page": 93,
+    "images": [
+      {
+        "src": "/wiki/images/classPath/lotr_szybkostrzelny.avif",
+        "page": 93,
+        "width": 599,
+        "height": 493
+      },
+      {
+        "src": "/wiki/images/classPath/lotr_szybkostrzelny_02.avif",
+        "page": 93,
+        "width": 587,
+        "height": 695
+      }
+    ],
+    "text": "",
+    "classId": "class:lotr"
+  },
+  "levels": [
+    {
+      "level": {
+        "id": "pathLevel:lotr:szybkostrzelny:1",
+        "kind": "pathLevel",
+        "name": "Poziom 1",
+        "page": 93,
+        "text": "",
+        "classPathId": "classPath:lotr:szybkostrzelny",
+        "level": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:szybkostrzelny:1:podwojny_ostrzal",
+          "kind": "pathOption",
+          "name": "Podwójny ostrzał",
+          "page": 93,
+          "text": "jeśli korzystasz z 2 broni zasięgowych jednoręcznych, po wykonaniu [[strzału podstawowego|keyword:strzal_podstawowy]] możesz natychmiast wykonać darmowy strzał drugą bronią. Jeśli znajdujesz się więcej niż 2+1/20 PER j. od przeciwnika, szansa na trafienie drugiego [[strzału|keyword:strzal]] jest zmniejszona o 30. Dodatkowy strzał może wystąpić 1 raz na turę.",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 1
+        },
+        {
+          "id": "pathOption:lotr:szybkostrzelny:1:otrzymujesz_umiejetnosc_akrobatyka_1",
+          "kind": "pathOption",
+          "name": "Otrzymujesz umiejętność „Akrobatyka (1)”.",
+          "page": 93,
+          "text": "",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 1
+        },
+        {
+          "id": "pathOption:lotr:szybkostrzelny:1:pasy_z_amunicja",
+          "kind": "pathOption",
+          "name": "Pasy z amunicją",
+          "page": 93,
+          "text": "Amunicja w ekwipunku zajmuje 50% mniej obciążenia.",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 1
+        },
+        {
+          "id": "pathOption:lotr:szybkostrzelny:1:2_agy_2_per",
+          "kind": "pathOption",
+          "name": "+2 AGY, +2 PER",
+          "page": 93,
+          "text": "",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "characteristic",
+              "stat": "AGY",
+              "amount": 2
+            },
+            {
+              "kind": "characteristic",
+              "stat": "PER",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:szybkostrzelny:3",
+        "kind": "pathLevel",
+        "name": "Poziom 3",
+        "page": 93,
+        "text": "",
+        "classPathId": "classPath:lotr:szybkostrzelny",
+        "level": 3,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:szybkostrzelny:3:zwinny_krok",
+          "kind": "pathOption",
+          "name": "Zwinny Krok",
+          "page": 93,
+          "text": "jeżeli oba [[strzały|keyword:strzal]] „Podwójnego Ostrzału” trafiły w cel [wykonano rzut na obrażenia], możesz do końca tury wykonać darmową akcję „Ruch”.",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 3
+        },
+        {
+          "id": "pathOption:lotr:szybkostrzelny:3:motywacja",
+          "kind": "pathOption",
+          "name": "Motywacja",
+          "page": 93,
+          "text": "jeżeli oba [[strzały|keyword:strzal]] „Podwójnego ostrzału” trafiły cel [wykonano rzut na obrażenia], regenerujesz 1/20 SPT [[Energii|keyword:energia]].",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:szybkostrzelny:7",
+        "kind": "pathLevel",
+        "name": "Poziom 7",
+        "page": 93,
+        "text": "",
+        "classPathId": "classPath:lotr:szybkostrzelny",
+        "level": 7,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:szybkostrzelny:7:przeslizg",
+          "kind": "pathOption",
+          "name": "Prześlizg",
+          "page": 93,
+          "text": "po udanym „Uniku” akcji „Szarża” wroga (której celem byłeś), możesz wykonać ślizg oddalając się do 3 j. Możesz w takim momencie wykonać (jako darmową [[reakcję|keyword:reakcja]]) wycelowany w istotę, której „Szarży” uniknąłeś, niemożliwy do zniweczenia [[strzał podstawowy|keyword:strzal_podstawowy]], z szansą na trafienie zmniejszoną o -20. Użycie kosztuje 1 [[kondycji|keyword:kondycja]].",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 7
+        },
+        {
+          "id": "pathOption:lotr:szybkostrzelny:7:msciwy_strzal",
+          "kind": "pathOption",
+          "name": "Mściwy strzał",
+          "page": 93,
+          "text": "po udanym „Uniku”, twoja szansa na trafienie źródła akcji ofensywnej rośnie o +15 do końca twojej najbliższej tury. Efekt nie kumuluje się.",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 7
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:szybkostrzelny:14",
+        "kind": "pathLevel",
+        "name": "Poziom 14",
+        "page": 93,
+        "text": "",
+        "classPathId": "classPath:lotr:szybkostrzelny",
+        "level": 14
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:szybkostrzelny:14:strzelecka_satysfakcja",
+          "kind": "pathOption",
+          "name": "Strzelecka satysfakcja",
+          "page": 93,
+          "text": "twój każdy oddany [[strzał podstawowy|keyword:strzal_podstawowy]] generuje ładunek ekscytacji. Możesz mieć maksymalnie 5+1/5 PER ładunków na raz. Umiejętności zużywające Ekscytacje nie generują jej ładunków.",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 14
+        },
+        {
+          "id": "pathOption:lotr:szybkostrzelny:14:wzmocnione_kolby",
+          "kind": "pathOption",
+          "name": "Wzmocnione kolby",
+          "page": 93,
+          "text": "Znosi karę za „Paradę” przy użyciu broni zasięgowej.",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 14
+        },
+        {
+          "id": "pathOption:lotr:szybkostrzelny:14:rozstrzelanie",
+          "kind": "pathOption",
+          "name": "Rozstrzelanie",
+          "page": 93,
+          "text": "wykonujesz ślizg na 4j. w prostej linii, nie generując ataków okazji. Na końcu [[ruchu|keyword:ruch]] możesz oddać 3 darmowe [[strzały podstawowe|keyword:strzal_podstawowy]] o maksymalnym zasięgu równym 2+1/20 PER i szansie na trafienie zmniejszonej o 30.",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 14,
+          "fields": {
+            "Typ": "strzał, translokacja",
+            "Czas rzucania": "0,5 tury",
+            "Szansa": "91%",
+            "Koszt": "4 Energii, 6 ekscytacji [broń jednoręczna] | 6 Energii, 9 ekscytacji [broń dwuręczna]"
+          },
+          "mechanics": {
+            "castTime": {
+              "turns": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:szybkostrzelny:17",
+        "kind": "pathLevel",
+        "name": "Poziom 17",
+        "page": 93,
+        "text": "",
+        "classPathId": "classPath:lotr:szybkostrzelny",
+        "level": 17
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:szybkostrzelny:17:ostrzal_na_oslep",
+          "kind": "pathOption",
+          "name": "Ostrzał na oślep",
+          "page": 93,
+          "text": "zaczynasz chaotycznie strzelać przed siebie, trafiając wszystkie cele w stożku. Po sukcesie zdolności, można ją podtrzymać do 2 razy za pół kosztu ekscytacji oraz [[energii|keyword:energia]].",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 17,
+          "fields": {
+            "Typ": "strzał, stożek, grad (3), podtrzymywane (2)",
+            "Obrażenia": "1d8+1/20 PER",
+            "Czas rzucania": "1 tura",
+            "Szansa": "BS+MBS+10",
+            "Koszt": "4 Energii, 6 Ekscytacji"
+          },
+          "mechanics": {
+            "castTime": {
+              "turns": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:lotr:szybkostrzelny:22",
+        "kind": "pathLevel",
+        "name": "Poziom 22",
+        "page": 93,
+        "text": "",
+        "classPathId": "classPath:lotr:szybkostrzelny",
+        "level": 22,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:lotr:szybkostrzelny:22:ciagly_ostrzal",
+          "kind": "pathOption",
+          "name": "Ciągły ostrzał",
+          "page": 93,
+          "text": "jeśli oba [[strzały|keyword:strzal]] „Podwójnego strzału” trafiły w cel, możesz wykonać kolejny darmowy [[strzał podstawowy|keyword:strzal_podstawowy]] w ten sam cel, z szansą na trafienie zmniejszoną o 30.",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 22
+        },
+        {
+          "id": "pathOption:lotr:szybkostrzelny:22:dobry_omen",
+          "kind": "pathOption",
+          "name": "Dobry omen",
+          "page": 93,
+          "text": "jeżeli twój pierwszy [[strzał podstawowy|keyword:strzal_podstawowy]] w turze zadał obrażenia, szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] twoich pozostałych strzałów podstawowych w tej turze zwiększa się o +6%.",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 22
+        },
+        {
+          "id": "pathOption:lotr:szybkostrzelny:22:taniec_smierci",
+          "kind": "pathOption",
+          "name": "Taniec śmierci",
+          "page": 93,
+          "text": "obracasz się oddając [[strzały podstawowe|keyword:strzal_podstawowy]] w każdego przeciwnika w zasięgu 4+1/20 PER. Jeżeli zadałeś obrażenia co najmniej 4 celom, możesz wykonać darmową akcję „Ruch” oraz podtrzymać umiejętność za pół kosztu Ekscytacji i [[Energii|keyword:energia]].",
+          "classPathId": "classPath:lotr:szybkostrzelny",
+          "level": 22,
+          "fields": {
+            "Typ": "Strzał, podtrzymywane (2)",
+            "Czas rzucania": "1 tura",
+            "Szansa": "91%",
+            "Koszt": "6 Energii, 9 ekscytacji (broń jednoręczna) | 9 Energii, 12 ekscytacji (broń dwuręczna)"
+          },
+          "mechanics": {
+            "castTime": {
+              "turns": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

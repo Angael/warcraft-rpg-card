@@ -1,0 +1,269 @@
+{
+  "path": {
+    "id": "classPath:mag:wedrujacy_w_czasie",
+    "kind": "classPath",
+    "name": "Wędrujący w czasie",
+    "page": 172,
+    "images": [
+      {
+        "src": "/wiki/images/classPath/mag_wedrujacy_w_czasie.avif",
+        "page": 172,
+        "width": 504,
+        "height": 484
+      },
+      {
+        "src": "/wiki/images/classPath/mag_wedrujacy_w_czasie_02.avif",
+        "page": 172,
+        "width": 551,
+        "height": 423
+      },
+      {
+        "src": "/wiki/images/classPath/mag_wedrujacy_w_czasie_03.avif",
+        "page": 172,
+        "width": 1179,
+        "height": 375
+      }
+    ],
+    "text": "",
+    "classId": "class:mag"
+  },
+  "levels": [
+    {
+      "level": {
+        "id": "pathLevel:mag:wedrujacy_w_czasie:1",
+        "kind": "pathLevel",
+        "name": "Poziom 1",
+        "page": 172,
+        "text": "",
+        "classPathId": "classPath:mag:wedrujacy_w_czasie",
+        "level": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:1:chronomancja",
+          "kind": "pathOption",
+          "name": "Chronomancja",
+          "page": 172,
+          "text": "otrzymujesz „Zaklęcie Spowalniające” z Księgi Mocy Tajemnych Maga. Możesz używać tej zdolności w sposoby alternatywne według tabeli. Każdy sposób użycia dzieli czas odnowienia zdolności.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 1,
+          "refs": ["table:tabela_chronomancji"]
+        },
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:1:skradziony_czas",
+          "kind": "pathOption",
+          "name": "Skradziony czas",
+          "page": 172,
+          "text": "otrzymujesz zasób Piasków Czasu (PC), który pozwala Ci używać zdolności zdobywanej w tej ścieżce. Możesz posiadać maksymalnie 4 PC. Generujesz 1 PC za każdym razem gdy użyjesz „Zaklęcia Spowalniającego” lub [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] [Tryb Heroiczny zapewnia 2 PC]. Możesz użyć 4 PC, by kolejne użycie „Zaklęcia Spowalniającego” stało się akcją darmową.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 1
+        },
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:1:opt_3",
+          "kind": "pathOption",
+          "name": "+5% współczynnik doświadczenia, +1 Punkt Przeznaczenia",
+          "page": 172,
+          "text": "+5% współczynnik doświadczenia, +1 [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]]",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 1,
+          "grants": [
+            {
+              "kind": "destinyPoints",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:wedrujacy_w_czasie:3",
+        "kind": "pathLevel",
+        "name": "Poziom 3",
+        "page": 172,
+        "text": "",
+        "classPathId": "classPath:mag:wedrujacy_w_czasie",
+        "level": 3,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:3:wejrzenie_w_linie_czasu",
+          "kind": "pathOption",
+          "name": "Wejrzenie w linie czasu",
+          "page": 172,
+          "text": "możesz użyć 1 PC, by podczas użycia kolejnego [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] rzucić 2 razy i móc wybrać wynik.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 3
+        },
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:3:zamrozony_czas",
+          "kind": "pathOption",
+          "name": "Zamrożony czas",
+          "page": 172,
+          "text": "użycie „Lodowych Sopli” zapewnia 1 PC.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:wedrujacy_w_czasie:7",
+        "kind": "pathLevel",
+        "name": "Poziom 7",
+        "page": 172,
+        "text": "",
+        "classPathId": "classPath:mag:wedrujacy_w_czasie",
+        "level": 7,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:7:przejscie_czasoprzestrzenne",
+          "kind": "pathOption",
+          "name": "Przejście czasoprzestrzenne",
+          "page": 172,
+          "text": "użycie „Błysku” w zakresie trafienia krytycznego zapewnia natychmiastowo 1 PC oraz 1d4 Życia i Energii.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 7
+        },
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:7:cofniecie",
+          "kind": "pathOption",
+          "name": "Cofnięcie",
+          "page": 172,
+          "text": "możesz wywołać ponowny rzut na reakcję celu. Rzut następuje po ujawnieniu efektu rzutu. Jest to darmowa reakcja, nie zużywa więc reakcji w turze.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 7,
+          "fields": {
+            "Typ": "reakcja",
+            "Koszt": "1 Energii + 1 PC",
+            "Szansa": "UM+10",
+            "Zasięg": "10+1/10 INT"
+          },
+          "mechanics": {
+            "range": {
+              "base": 10,
+              "scale": {
+                "characteristic": "INT",
+                "add": 1,
+                "per": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:wedrujacy_w_czasie:12",
+        "kind": "pathLevel",
+        "name": "Poziom 12",
+        "page": 172,
+        "text": "",
+        "classPathId": "classPath:mag:wedrujacy_w_czasie",
+        "level": 12
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:12:przewiniecie_czasu",
+          "kind": "pathOption",
+          "name": "Przewinięcie czasu",
+          "page": 172,
+          "text": "dla wszystkich celów w zasięgu, natychmiastowo mijają 4 tury. Nikt nie może w ich czasie podjąć akcji, ale efekty w czasie, czasy odnowienia i inne efekty liczą się, tak, jakby upłynęły 4 tury.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 12,
+          "fields": {
+            "Typ": "natychmiastowe",
+            "Czas rzucania": "0,5 tury",
+            "Koszt": "3 PC",
+            "Zasięg": "10 j.",
+            "Szansa": "UM"
+          },
+          "mechanics": {
+            "range": {
+              "base": 10
+            },
+            "castTime": {
+              "turns": 0.5
+            }
+          }
+        },
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:12:temporalne_wizje",
+          "kind": "pathOption",
+          "name": "Temporalne Wizje",
+          "page": 172,
+          "text": "otrzymujesz dostęp do rytuału Brązowego smoczego stada z tabeli.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 12,
+          "refs": ["table:tabela_rytualow_aspektu"]
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:wedrujacy_w_czasie:17",
+        "kind": "pathLevel",
+        "name": "Poziom 17",
+        "page": 172,
+        "text": "",
+        "classPathId": "classPath:mag:wedrujacy_w_czasie",
+        "level": 17,
+        "choose": 1
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:17:nieoznaczonosc",
+          "kind": "pathOption",
+          "name": "Nieoznaczoność",
+          "page": 172,
+          "text": "po wygenerowaniu PC, tworzysz 1 Lustrzane Odbicie [efekt ze zdolności „Specjalizacja w Iluzjach”]. Możesz do woli zamieniać się miejscami ze swoimi Lustrzanymi Odbiciami, jako darmowa akcja do użycia raz na turę, lub darmowa reakcja [w turze innych istot].",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 17
+        },
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:17:zatrzymanie",
+          "kind": "pathOption",
+          "name": "Zatrzymanie",
+          "page": 172,
+          "text": "otrzymujesz nowe alternatywne użycie „Zaklęcia Spowalniającego” - wprowadzasz cel w stazę, przez co nie można obrać go jako cel dowolnych efektów, ale traci on swoją kolejną turę. Otrzymuje on w tym czasie 50% obrażeń. Koszt takiego użycia to 4 PC.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 17
+        }
+      ]
+    },
+    {
+      "level": {
+        "id": "pathLevel:mag:wedrujacy_w_czasie:22",
+        "kind": "pathLevel",
+        "name": "Poziom 22",
+        "page": 172,
+        "text": "",
+        "classPathId": "classPath:mag:wedrujacy_w_czasie",
+        "level": 22
+      },
+      "options": [
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:22:ochrona_przed_paradoksem",
+          "kind": "pathOption",
+          "name": "Ochrona przed paradoksem",
+          "page": 172,
+          "text": "jeśli po użyciu [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] nie osiągnąłeś sukcesu, możesz ponowić rzut. Efekt może aktywować się raz dziennie.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 22
+        },
+        {
+          "id": "pathOption:mag:wedrujacy_w_czasie:22:krok_w_wiecznosc",
+          "kind": "pathOption",
+          "name": "Krok w wieczność",
+          "page": 172,
+          "text": "podnosisz swój maksymalny poziom do 30. Poziomy po 25-tym poziomie zapewniają jedynie 1 PU. Na poziomie 30 możesz wybrać kolejny talent poziomu 25-tego. Przestajesz się starzeć i nie możesz umrzeć z przyczyn naturalnych.",
+          "classPathId": "classPath:mag:wedrujacy_w_czasie",
+          "level": 22
+        }
+      ]
+    }
+  ]
+}
