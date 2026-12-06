@@ -47,8 +47,16 @@ const data: PathFile = {
           name: "Opieka Bogów",
           page: 104,
           text: "nad losem Kapłana czuwają liczni Bogowie. Kapłan otrzymuje 3 Punkty Opieki [PO]. Użycie ich jest darmową akcją. Zużyte PO regenerują się na początku każdego dnia. Punkty można zużyć na poniższe czynności:\n- Przerzut (wybranego rzutu)– koszt 2 PO;\n- Zadanie obrażeń większych o 1d6 (decyzja przed rzutem na obrażenia) – 1 PO;\n- Regeneracja (sobie; będąc przytomnym) 1d4 punktów Życia i Energii – 1 PO;\n- Powstanie (będąc nieprzytomnym) na 1d4+2 punktach Życia – 2 PO.",
+          fields: {
+            "Czas rzucania": "darmowe",
+          },
           classPathId: "classPath:kaplan:kaplan_dzikich_bogow",
           level: 1,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:kaplan:kaplan_dzikich_bogow:1:wyslannik_dzikich_bogow",
@@ -116,9 +124,22 @@ const data: PathFile = {
           name: "Transfer Sił",
           page: 104,
           text: "jako akcję darmową możesz zamienić 1 Punkt Przygotowania na 1 brakujący Punkt Opieki. Musisz być przytomny, by wykonać tą akcję. Można użyć raz na turę.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "1 Punkt Przygotowania",
+          },
           classPathId: "classPath:kaplan:kaplan_dzikich_bogow",
           level: 4,
           mechanics: {
+            cost: [
+              {
+                resource: "preparation",
+                amount: 1,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
             cooldown: {
               every: 1,
               unit: "turn",

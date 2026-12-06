@@ -114,8 +114,21 @@ const data: PathFile = {
           name: "Adwokat",
           page: 156,
           text: "kiedy jeden z twoich sojuszników (którego widzisz i znajduje się w zasięgu do 10 j.) odnosi krytyczną porażkę na jednym z rzutów na sukces, możesz anulować efekty jego krytycznej porażki. Efektu możesz użyć raz na godzinę.",
+          fields: {
+            Zasięg: "10 j.",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
           level: 4,
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:4:prokurator",
@@ -123,9 +136,15 @@ const data: PathFile = {
           name: "Prokurator",
           page: 156,
           text: "kiedy wróg (widziany przez Prawnika, w zasięgu do 10 j.) odnosi porażkę na rzucie na sukces zdolności (o którym Prawnik wiedział), może nałożyć na niego karę, którą otrzymałby w razie rzutu o wartości 99. Efektu można użyć raz na godzinę.",
+          fields: {
+            Zasięg: "10 j.",
+          },
           classPathId: "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
           level: 4,
           mechanics: {
+            range: {
+              base: 10,
+            },
             cooldown: {
               every: 1,
               unit: "hour",
@@ -161,8 +180,31 @@ const data: PathFile = {
           name: "Jeden świadek, żaden świadek",
           page: 156,
           text: "jeśli w zasięgu 7 j. od Prawnika znajduje się maksymalnie 1 przeciwnik, możesz jako darmową akcję o koszcie 2 Energii zadać mu 1d4+1/20 PER obrażeń [[prawdziwych|keyword:prawdziwe]]. Można użyć maksymalnie raz na turę.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "2 Energii",
+            Zasięg: "7 j.",
+          },
           classPathId: "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
           level: 7,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 2,
+              },
+            ],
+            range: {
+              base: 7,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
       ],
     },
@@ -272,9 +314,16 @@ const data: PathFile = {
           name: "Aut dedere, aut iudicare",
           page: 156,
           text: "gdy w zasięgu do 10 j. istota traci przytomność, możesz jako reakcję zadać jej 1d10+4 punktów obrażeń, lub uleczyć za tę wartość. Efektu można użyć raz na godzinę.",
+          fields: {
+            Typ: "reakcja",
+            Zasięg: "10 j.",
+          },
           classPathId: "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
           level: 21,
           mechanics: {
+            range: {
+              base: 10,
+            },
             cooldown: {
               every: 1,
               unit: "hour",

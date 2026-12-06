@@ -73,8 +73,24 @@ const data: PathFile = {
           name: "Dekonstrukcja",
           page: 160,
           text: "skraca czas rzucania Kuli Ognia, Lodowego Pocisku i Tajemnego Wybuchu do 0,5 tury. Możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by skrócić czas rzucania dowolnej zdolności o 0,5 tury (można użyć raz na turę). Jeśli czas rzucania zostaje skrócony do 0, akcja liczy się jako darmowa i nie zużywa limitu akcji danego typu.",
+          fields: {
+            Koszt: "1 Punkt Przygotowania",
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:mag:mag_dalaranu",
           level: 11,
+          mechanics: {
+            cost: [
+              {
+                resource: "preparation",
+                amount: 1,
+              },
+            ],
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:mag:mag_dalaranu:11:wirtuoz_magii",

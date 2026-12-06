@@ -109,8 +109,29 @@ const data: PathFile = {
           name: "Heroiczny Cios Krzyżowca",
           page: 58,
           text: "wyprowadzasz potężny cios, który zadaje 1d12 + 1/20 STR + 1/20 CHA. Użycie jest darmową akcją typu „Uderzenie” o szansie na sukces równej WS+MBB+10 i koszcie 6 [[Energii|keyword:energia]] i 6 Gniewu. Zadanie obrażeń „Heroicznym Ciosem” zmniejsza koszt następnego użycia o 1 Energii, a zadanie obrażeń atakiem wzmocnionym „Ciosem Krzyżowca” zmniejsza koszt następnego użycia o 1 Gniewu.",
+          fields: {
+            Typ: "Uderzenie",
+            "Czas rzucania": "darmowe",
+            Koszt: "6 Energii, 6 Gniewu",
+            Szansa: "WS+MBB+10",
+          },
           classPathId: "classPath:wojownik:rycerz",
           level: 4,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 6,
+              },
+              {
+                resource: "rage",
+                amount: 6,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },

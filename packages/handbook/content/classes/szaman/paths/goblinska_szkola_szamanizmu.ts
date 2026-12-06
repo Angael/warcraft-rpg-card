@@ -311,8 +311,19 @@ const data: PathFile = {
           name: "Układ Scalonych Żywiołów",
           page: 149,
           text: "możesz natychmiast wyzerować Czas Odnowienia zdolności „Pocisk Żywiołów”, kosztem 1 Złomu za każdą pozostałą turę odnowienia, oraz dodatkowo 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]]. Dodatkowo, akcja ta zwiększa zasięg kolejnego „Pocisku Żywiołów” o 1 za każdy wydany punkt Złomu. Jest to pewna akcja darmowa.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt:
+              "1 Złomu za każdą pozostałą turę odnowienia, 1 Punkt Przygotowania",
+            Szansa: "pewne",
+          },
           classPathId: "classPath:szaman:goblinska_szkola_szamanizmu",
           level: 16,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:szaman:goblinska_szkola_szamanizmu:16:doladowanie",

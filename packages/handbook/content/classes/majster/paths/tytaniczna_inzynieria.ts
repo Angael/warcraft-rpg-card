@@ -114,8 +114,22 @@ const data: PathFile = {
           name: "Forma z kamienia",
           page: 179,
           text: 'zwiększa Pancerz o 5. Działa do początku następnej tury. Aktywacja "Formy z kamienia" usuwa 1 wybrany, negatywny efekt. Można użyć raz na godzinę, jako darmowej akcji "Inne". Jeśli już posiadasz ten efekt ze swojej rasy, wydłuża to efekt działania "Formy z kamienia" o 1 turę i pozwala usunąć 1 dodatkowy negatywny efekt przy aktywacji.',
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:majster:tytaniczna_inzynieria",
           level: 4,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
       ],
     },
@@ -137,14 +151,15 @@ const data: PathFile = {
           name: "Oczyszczenie Organiczne",
           page: 179,
           text: "zwiększasz obrażenia od twoich materiałów wybuchowych o 1/20 INT na najbliższe 2 tury. Bonus działa wyłącznie na istoty organiczne i podwaja się w przypadku istot pustki. Można użyć 1/20 INT razy dziennie.",
-          classPathId: "classPath:majster:tytaniczna_inzynieria",
-          level: 7,
           fields: {
             Typ: "wzmocnienie",
             "Czas rzucania": "0,5 tury",
             Szansa: "INT+25",
             Koszt: "3 Energii",
+            Odnowienie: "1/20 INT razy dziennie",
           },
+          classPathId: "classPath:majster:tytaniczna_inzynieria",
+          level: 7,
           mechanics: {
             cost: [
               {

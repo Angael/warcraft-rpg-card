@@ -75,6 +75,15 @@ const data: RaceFile = {
       name: "Dar Ursoca",
       page: 44,
       text: "jeśli w ciągu tury zużyłeś przynajmniej 3 Energii / Gniewu, zyskujesz na jej koniec 1 Odporności na Magię do końca swojej następnej tury. Raz na dzień, może wyzwolić z siebie okrzyk, który zwiększy [[Pancerz|keyword:pancerz]] wszystkich twoich sojuszników [nie twój] o +1 do początku twojej kolejnej tury.",
+      fields: {
+        Odnowienie: "raz na dzień",
+      },
+      mechanics: {
+        cooldown: {
+          every: 1,
+          unit: "day",
+        },
+      },
     },
     {
       id: "ability:furbolgi:lud_lasow",
@@ -82,6 +91,9 @@ const data: RaceFile = {
       name: "Lud Lasów",
       page: 44,
       text: "rozpoczyna z umiejętnością „Sztuka Przetrwania (1)” Jeśli znajdujesz się na terenach leśnych [nie dżungla tropikalna], zyskujesz możliwość przerzucenia rzutu na tę umiejętność podstawową bez zużycia punktu przeznaczenia. Efekt można wykorzystać 3 razy na dzień.",
+      fields: {
+        Odnowienie: "3 razy na dzień",
+      },
       grants: [
         {
           kind: "skillRank",

@@ -200,8 +200,17 @@ const data: PathFile = {
           name: "Reinkarnacja",
           page: 137,
           text: "kiedy tracisz przytomność, możesz użyć 1 [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] by móc powrócić z 1d8+1/10 STA Życia. Jest to akcja darmowa.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "1 Punkt Przeznaczenia",
+          },
           classPathId: "classPath:szaman:szaman_bitewny",
           level: 18,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:szaman:szaman_bitewny:18:przeladowana_ofensywa",

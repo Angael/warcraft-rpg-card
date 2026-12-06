@@ -204,8 +204,29 @@ const data: PathFile = {
           name: "Uderzenie Śmierci",
           page: 90,
           text: "możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by zwiększyć obrażanie zadane przez atak lub [[strzał podstawowy|keyword:strzal_podstawowy]] o 1d6 [przed rzutem na obrażenia]. Można użyć maksymalnie raz na turę, jako darmowa akcja typu „Inne”.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Koszt: "1 Punkt Przygotowania",
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:lotr:zawodowiec",
           level: 14,
+          mechanics: {
+            cost: [
+              {
+                resource: "preparation",
+                amount: 1,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:lotr:zawodowiec:14:nie_tak_latwo",
@@ -213,8 +234,29 @@ const data: PathFile = {
           name: "Nie tak łatwo!",
           page: 90,
           text: "możesz użyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by móc wykonać dodatkową akcję [[reakcji|keyword:reakcja]] w turze. Szansa na sukces tej akcji jest większa o 15. Można użyć jako darmowej reakcji, raz na turę.",
+          fields: {
+            Typ: "reakcja",
+            "Czas rzucania": "darmowe",
+            Koszt: "1 Punkt Przygotowania",
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:lotr:zawodowiec",
           level: 14,
+          mechanics: {
+            cost: [
+              {
+                resource: "preparation",
+                amount: 1,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
       ],
     },
@@ -304,8 +346,17 @@ const data: PathFile = {
           name: "Kontrakt",
           page: 90,
           text: "na początku walki możesz wybrać swój cel (jako akcja darmowa). Kiedy cel ten straci przytomność lub zginie, regenerujesz 50% swojej Maksymalnej [[Energii|keyword:energia]]. Można użyć maksymalnie 3 razy na dzień. Możesz wybrać maksymalnie 1 cel na walkę.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "3 razy na dzień",
+          },
           classPathId: "classPath:lotr:zawodowiec",
           level: 18,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },

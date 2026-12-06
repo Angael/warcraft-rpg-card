@@ -129,6 +129,15 @@ const data: RaceFile = {
           name: "Taniec ostrzy",
           page: 42,
           text: "jeśli w swojej turze przemieściłeś się o co najmniej 4 j., oraz wykonałeś akcję ofensywną, zyskujesz 1 ładunek Zwinności. Możesz posiadać maksymalnie 5 ładunków. Na początku tury, możesz jako darmowa akcja wykorzystać 2 Zwinności by podnieść pierwsze zadawane obrażenia w obecnej turze o 1+1/10 poziomu lub zwiększyć zasięg ruchów o +1/+1/+2 w tej turze.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "2 ładunki Zwinności",
+          },
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "ability:jinyu_ankoanie:walczacy_o_przetrwanie",

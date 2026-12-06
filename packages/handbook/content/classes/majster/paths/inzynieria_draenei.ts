@@ -249,8 +249,26 @@ const data: PathFile = {
           name: "Pieczęć Karaboru",
           page: 176,
           text: "postać zapewnia sojusznikom (posiadającym choć 1 element pancerza zaklęty przez Majstra) w zasięgu 10 j. bonus +1/15 SPT do otrzymywanego leczenia i osłon, a także +1 do zadawanych obrażeń. Efekt trwa do początku kolejnej tury Majstra. Jest to akcja darmowa, pewna, której można użyć raz na minutę.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+            Szansa: "pewne",
+            Odnowienie: "raz na minutę",
+          },
           classPathId: "classPath:majster:inzynieria_draenei",
           level: 18,
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "minute",
+            },
+          },
         },
       ],
     },

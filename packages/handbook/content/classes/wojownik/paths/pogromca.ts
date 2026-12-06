@@ -154,6 +154,9 @@ const data: PathFile = {
           name: "Bez litości!",
           page: 61,
           text: "jeśli posiadasz przy sobie jednoręczną broń zasięgową, po próbie wyprowadzenia [[ataku podstawowego|keyword:atak_podstawowy]] o wartości 11, 22, 33, 44, 55, 66, 77, 88 lub 99, możesz jako akcja darmowa podjąć ją, wykonać 1 darmowy [[strzał podstawowy|keyword:strzal_podstawowy]], a następnie odłożyć. Zapewnia MBS (1, 2, 3).",
+          fields: {
+            "Czas rzucania": "darmowe",
+          },
           classPathId: "classPath:wojownik:pogromca",
           level: 14,
           grants: [
@@ -163,6 +166,11 @@ const data: PathFile = {
               rank: 3,
             },
           ],
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },

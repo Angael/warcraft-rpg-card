@@ -98,6 +98,20 @@ const data: RaceFile = {
           page: 21,
           text: "zwiększasz szansę na sukces kolejnej akcji swojej i sojuszników w ich najbliższej turze o 10 oraz wartość pierwszych zadanych przez nich i siebie obrażeń o 2. Można użyć raz na godzinę, jako akcji darmowej „Inne”.",
           activation: "aktywna",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na godzinę",
+          },
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
       ],
     },

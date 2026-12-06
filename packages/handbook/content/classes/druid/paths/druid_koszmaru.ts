@@ -53,6 +53,12 @@ const data: PathFile = {
           text: "możesz wykonać nadliczbową akcję reakcji. Skorzystanie z tego efektu generuje jednak Druidowi 1d6 punktów Szaleństwa. Można użyć maksymalnie raz na turę.",
           classPathId: "classPath:druid:druid_koszmaru",
           level: 1,
+          mechanics: {
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:druid:druid_koszmaru:1:wykrzywienie_natury",
@@ -185,6 +191,10 @@ const data: PathFile = {
           name: "Ciało Koszmarów",
           page: 132,
           text: "ciało Druida może stać się amalgamatem posiadanych form, co pozwala mu korzystać z części ich bonusów w bazowej formie. Możesz korzystać z 1 bonusu na raz [wymaga posiadania danej formy jako wykupionej].\n- Forma Niedźwiedzia: +4 Życia, +1 Pancerza\n- Forma Kota: obrażenia ataków podstawowych rosną o +1/20 AGY, +5 szansy na „Unik”\n- Forma Morsa: +6 Życia, +2/+3/+5 do ruchu w wodzie, -1/-2/-3 do ruchu na lądzie\n- Forma Wrony: zwiększa UM o 5, a obrażenia zdolności o 1. Zwiększa zasięg skoków (w dal o 3, a wzwyż o 2).\n- Forma Jelenia: +1/+2/+3 do ruchów (na lądzie), zwiększa obrażenia szarży o 1d4\n\nAktywacja „Ciała Koszmarów” jest akcją darmową o koszcie 1 Punku Przygotowania i trwa do godziny. Użycie zwierzęcej formy przerywa bonus (poza wejściem w formę odpowiadającą bonusowi – wtedy po wyjściu z niej, bonus pozostaje). Podczas gdy bonus jest aktywny, postać zyskuje +10 do testów na „Zastraszanie & Przesłuchiwanie”. Zapewnia postaci +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "1 Punkt Przygotowania",
+          },
           classPathId: "classPath:druid:druid_koszmaru",
           level: 15,
           grants: [
@@ -194,6 +204,17 @@ const data: PathFile = {
               amount: 1,
             },
           ],
+          mechanics: {
+            cost: [
+              {
+                resource: "preparation",
+                amount: 1,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:druid:druid_koszmaru:15:oszalaly_drzewiec",
@@ -223,8 +244,17 @@ const data: PathFile = {
           name: "Oko Koszmaru",
           page: 132,
           text: "jeśli posiadasz ponad 90 punktów Szaleństwa, możesz wywołać u wszystkich istot w promieniu 10+1/20 SPT test na [[Strach|keyword:strach_x]] (10). Można użyć 2 razy na dzień, jako darmowej akcji. Dodatkowo twoja Energia rośnie o 1/25 Szaleństwa.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "2 razy na dzień",
+          },
           classPathId: "classPath:druid:druid_koszmaru",
           level: 18,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:druid:druid_koszmaru:18:skraj_poczytalnosci",

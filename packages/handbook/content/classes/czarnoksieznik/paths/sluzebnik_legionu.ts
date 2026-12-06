@@ -135,6 +135,10 @@ const data: PathFile = {
           name: "Potęga Archimonda",
           page: 153,
           text: "Wszechogarniająca Moc – zwiększasz obrażenia zadawane przez wybrany cel o 1/20 INT [Czarnoksiężnika] na okres 3 tur. Po upływie czasu, cel otrzymuje 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń. Można użyć raz na godzinę jako darmowej akcji.\n\n+3 INT, +3 STA",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:czarnoksieznik:sluzebnik_legionu",
           level: 16,
           grants: [
@@ -149,6 +153,15 @@ const data: PathFile = {
               amount: 3,
             },
           ],
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:czarnoksieznik:sluzebnik_legionu:16:przewrotnosc_kil_jaedena",
@@ -156,6 +169,9 @@ const data: PathFile = {
           name: "Przewrotność Kil’jaedena",
           page: 153,
           text: "Mroczne Knowania – możesz dokonać przerzutu jednego ze swoich rzutów za koszt 1d6+1 [[Szaleństwa|keyword:szalenstwo]]. Efekt można użyć 2 razy na dzień. Jeśli nie możesz już otrzymać Szaleństwa, otrzymujesz tę samą wartość obrażeń [[prawdziwych|keyword:prawdziwe]].\n\nMetoda w Szaleństwie – twoje Szaleństwo nie może przekroczyć 99 punktów. Za każde 33 punktów Szaleństwa zyskujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i +2 Energii.\n\n+2 INT, +4 CHA",
+          fields: {
+            Odnowienie: "2 razy na dzień",
+          },
           classPathId: "classPath:czarnoksieznik:sluzebnik_legionu",
           level: 16,
           grants: [

@@ -55,6 +55,17 @@ const data: RaceFile = {
       name: "Dzieci Loa Błyskawic",
       page: 35,
       text: "jeśli w przeciągu tury zużyłeś 3 punkty Energii / Gniewu lub więcej, zyskujesz na jej koniec 1 ładunek „Napięcia”. Kiedy zbierzesz 3 ładunki, możesz je zużyć, by wywołać u istot na obszarze (4) test na Ogłuszenie (0). Jest to akcja darmowa „Inne” o zasięgu rzucania równym 4+1/15 SPT+1/20 STA. Ładunki nie są przenoszone między walkami.",
+      fields: {
+        Typ: "Inne",
+        "Czas rzucania": "darmowe",
+        Koszt: "3 ładunki „Napięcia”",
+        Zasięg: "4+1/15 SPT+1/20 STA",
+      },
+      mechanics: {
+        castTime: {
+          free: true,
+        },
+      },
     },
     {
       id: "ability:sethrakowie:toksyna",

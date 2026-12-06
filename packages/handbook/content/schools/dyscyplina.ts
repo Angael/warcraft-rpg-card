@@ -48,9 +48,18 @@ const data: SchoolFile = {
       page: 297,
       text: "Kiedy twój sojusznik wykonuje test na sukces umiejętności podstawowej, o której próbie podjęcia wiesz, możesz go dotknąć i pobłogosławić, zwiększając jego szansę na sukces o 10. Można użyć nie częściej niż raz na minutę.",
       activation: "aktywna",
+      fields: {
+        Zasięg: "dotyk",
+      },
       circle: 1,
       requirements: ["CHA >= 30"],
       puCost: 0,
+      mechanics: {
+        cooldown: {
+          every: 1,
+          unit: "minute",
+        },
+      },
     },
     {
       id: "ability:dyscyplina:krzyz_plomieni",

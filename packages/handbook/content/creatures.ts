@@ -176,6 +176,7 @@ const data: CreaturesFile = {
           fields: {
             Koszt: "2 [[Kondycji|keyword:kondycja]]",
             Szansa: "pewne",
+            "Czas rzucania": "darmowe",
           },
           mechanics: {
             cost: [
@@ -184,6 +185,9 @@ const data: CreaturesFile = {
                 amount: 2,
               },
             ],
+            castTime: {
+              free: true,
+            },
           },
         },
       ],
@@ -1360,6 +1364,20 @@ const data: CreaturesFile = {
           name: "Pieniądz czyni cuda",
           page: 204,
           text: "kiedy Kapłan lub jego sprzymierzeniec ma wykonać przerzut (rzut na szansę) przy pomocy [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], Kapłan Banku Światowego może poświęcić 1 złotą monetę (jako darmowa reakcja), by postać wykonująca przerzutu rzuciła dodatkową kość 1d100 i wybrała korzystniejszy wynik. Można użyć nie częściej niż raz na turę.",
+          fields: {
+            Typ: "reakcja",
+            "Czas rzucania": "darmowe",
+            Koszt: "1 złota moneta",
+          },
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "ability:istoty_przywolane:zywiolak_pieniadza_deszcz_pieniedzy",

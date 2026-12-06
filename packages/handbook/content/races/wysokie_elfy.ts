@@ -125,7 +125,19 @@ const data: RaceFile = {
           name: "Pakt Upadku",
           page: 27,
           text: "Krwawy elf kradnie celowi część siły życiowej. Zadaje celowi 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i przywraca sobie Energię o tej samej wartości. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 j.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+            Szansa: "pewne",
+          },
           mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
             cooldown: {
               every: 1,
               unit: "hour",
@@ -183,7 +195,19 @@ const data: RaceFile = {
           name: "Światło Studni",
           page: 27,
           text: "przywracasz sobie i wybranemu celowi 1d4+1 [[Życia|keyword:zycie]]. Regenerujesz tyle samo Energii. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+            Szansa: "pewne",
+          },
           mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
             cooldown: {
               every: 1,
               unit: "hour",

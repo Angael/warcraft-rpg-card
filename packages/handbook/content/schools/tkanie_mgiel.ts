@@ -18,16 +18,21 @@ const data: SchoolFile = {
       page: 309,
       text: "Przywołujesz Chmurkę, na której możesz przemieszczać się równolegle do podłoża lub powoli opadać. Niweluje ona obrażenia od upadku, jeśli jest użyta na czas. Można próbować użyć raz na turę. Można użyć będąc powalonym.",
       activation: "aktywna",
-      circle: 1,
       fields: {
         Typ: "[[przywołanie|keyword:przywolanie]], [[translokacja|keyword:translokacja]]",
         "Czas rzucania": "darmowe",
         Koszt: "1 Energii na turę użytkowania",
         Szansa: "91%",
+        Odnowienie: "raz na turę",
       },
+      circle: 1,
       mechanics: {
         castTime: {
           free: true,
+        },
+        cooldown: {
+          every: 1,
+          unit: "turn",
         },
       },
     },

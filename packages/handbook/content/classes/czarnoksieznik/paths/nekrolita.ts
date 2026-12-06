@@ -246,8 +246,22 @@ const data: PathFile = {
           page: 154,
           pageEnd: 155,
           text: "na początku walki (jako akcja darmowa) lub w dowolnym jej momencie (akcja typu „Inne” za 0,5 tury) możesz wybrać istotę w zasięgu do 15 j. i objąć ją wersją zdolności „Agonia”, która jest większą klątwą i, utrzymuje się aż 10 tur. Efektu można użyć nie częściej niż raz na godzinę.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "0,5 tury [na początku walki: darmowe]",
+            Zasięg: "15 j.",
+          },
           classPathId: "classPath:czarnoksieznik:nekrolita",
           level: 8,
+          mechanics: {
+            range: {
+              base: 15,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:czarnoksieznik:nekrolita:8:pozywka_z_dusz",

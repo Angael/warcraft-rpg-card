@@ -136,14 +136,15 @@ const data: PathFile = {
           name: "Cofnięcie",
           page: 172,
           text: "możesz wywołać ponowny rzut na reakcję celu. Rzut następuje po ujawnieniu efektu rzutu. Jest to darmowa reakcja, nie zużywa więc reakcji w turze.",
-          classPathId: "classPath:mag:wedrujacy_w_czasie",
-          level: 7,
           fields: {
             Typ: "reakcja",
             Koszt: "1 Energii + 1 PC",
             Szansa: "UM+10",
             Zasięg: "10+1/10 INT",
+            "Czas rzucania": "darmowe",
           },
+          classPathId: "classPath:mag:wedrujacy_w_czasie",
+          level: 7,
           mechanics: {
             range: {
               base: 10,
@@ -152,6 +153,9 @@ const data: PathFile = {
                 add: 1,
                 per: 10,
               },
+            },
+            castTime: {
+              free: true,
             },
           },
         },

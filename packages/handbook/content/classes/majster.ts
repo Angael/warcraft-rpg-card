@@ -381,6 +381,10 @@ const data: ClassFile = {
             castTime: {
               free: true,
             },
+            cooldown: {
+              every: 1,
+              unit: "minute",
+            },
           },
         },
         {

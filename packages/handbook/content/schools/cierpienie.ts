@@ -299,6 +299,10 @@ const data: SchoolFile = {
         castTime: {
           free: true,
         },
+        cooldown: {
+          every: 3,
+          unit: "turn",
+        },
       },
     },
     {
@@ -354,6 +358,9 @@ const data: SchoolFile = {
       page: 360,
       text: "Jesteś prawdziwym mistrzem w pozyskiwaniu informacji. Używając mrocznych mocy i odpowiednich technik możesz namówić do mówienia niemal każdego. Wybierz jak wiele czasu starasz się poświęcić na wydobycie informacji, a otrzymasz różne bonusy do szansy na sukces:\n- 1 minuta – rzucasz 1 dodatkową kością d100 i wybierasz lepszy wynik;\n- 5 minut – rzucasz 2 dodatkowymi kośćmi d100 i wybierasz najlepszy wynik;\n- 20 minut – rzucasz 3 dodatkowymi kośćmi d100 i wybierasz najlepszy wynik;\n- 1 godzina – rzucasz 4 dodatkowymi kośćmi d100 i wybierasz najlepszy wynik. Istota otrzymuję karę do Maksymalnego Życia o wartości zależnej od czasu trwania tortur (1 min.: -5; 5 min.: -10; 20 min.: -20; 1 godzina: -60). Jeśli Maksymalne Życie celu będzie </= 0, istota umiera. Jeśli istota umiera w wyniku tortur uznajemy, że potencjalne informacje zdradza przed swoją śmiercią (zależne od rzutów na sukces). Po zakończeniu tortur, istota regeneruje +15 Maksymalnego Życia za każde 6 godzin wypoczynku. Efektu „Mistrz Tortur” można użyć na 1 istocie nie częściej niż raz na 8 godzin.",
       activation: "pasywna",
+      fields: {
+        Odnowienie: "raz na 8 godzin na cel",
+      },
       circle: 3,
       puCost: 0,
       requirements: [

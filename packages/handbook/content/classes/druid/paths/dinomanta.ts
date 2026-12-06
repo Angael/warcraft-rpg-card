@@ -173,8 +173,23 @@ const data: PathFile = {
           name: "Żywotność Gonka",
           page: 128,
           text: "raz na godzinę możesz przywrócić sobie natychmiastowo 1d4+1 Życia i 1d4 Energii [akcja darmowa, bez kosztu Energii].",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "brak",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:druid:dinomanta",
           level: 14,
+          mechanics: {
+            cost: [],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:druid:dinomanta:14:dar_gonka",
