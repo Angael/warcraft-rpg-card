@@ -1,8 +1,8 @@
 /**
  * Why: owns the creation wizard's state (identity picks, grant choice picks, characteristics, starter
  * kit) and turns it into a new character through creation.ts. Everything offered comes from the
- * handbook (./creation/WizardStepContent.tsx); the entry prose and the "Rozmiar" field are loaded
- * lazily (./creation/useCreationHandbook.ts).
+ * handbook (./creation/WizardStepContent.tsx); the entry prose and the "Rozmiar" field come from the
+ * handbook index (@/wiki/lib/handbookIndex).
  * Use in: the /create route.
  */
 import { analytics } from "@/analytics";
@@ -10,7 +10,6 @@ import {
   LAST_STEP,
   WizardStepContent,
 } from "@/components/creation/WizardStepContent";
-import { useCreationHandbook } from "@/components/creation/useCreationHandbook";
 import {
   CLASS_STARTER_KITS,
   type StarterKitSelections,
@@ -39,6 +38,7 @@ import {
   isRaceId,
 } from "@/types/enums";
 import { Stack, UiTile } from "@/ui";
+import { handbook } from "@/wiki/lib/handbookIndex";
 import { memo, useCallback, useMemo, useState } from "react";
 import type { IdentityProse } from "./creation/IdentityDetails";
 
@@ -54,7 +54,6 @@ const hasOpenPick = (
 export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   onComplete,
 }: CharacterCreationWizardProps) {
-  const handbook = useCreationHandbook();
   const [active, setActive] = useState(0);
   const [baseCharacteristics, setBaseCharacteristics] = useState<
     Record<Characteristic, number | null>
@@ -96,8 +95,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   const prose = useCallback(
     (entryId: string): IdentityProse | undefined =>
-      handbook?.byId.get(entryId) as IdentityProse | undefined,
-    [handbook],
+      handbook.byId.get(entryId) as IdentityProse | undefined,
+    [],
   );
   const starterKit =
     (isClassId(classId) && CLASS_STARTER_KITS[classId]) || null;
@@ -133,9 +132,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     }
   };
 
-  // The character "Utwórz" creates; it needs the handbook for the size field.
+  // The character "Utwórz" creates (the size comes from the handbook fields).
   const preview = useMemo(() => {
-    if (!handbook || active !== LAST_STEP) return null;
+    if (active !== LAST_STEP) return null;
     const fields = (id: string) =>
       (handbook.byId.get(id) as IdentityProse | undefined)?.fields;
     return createCharacterFromWizardInput({
@@ -151,7 +150,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       starterKitSelections,
     });
   }, [
-    handbook,
     active,
     characterName,
     raceId,

@@ -1,9 +1,51 @@
 # Handbook data format rules (v1.1)
 
-Contract between `data/*.json` and the web renderer (`apps/web/src/wiki`). Types: `src/types.ts`.
+Contract between `content/` and the web renderer (`apps/web/src/wiki`). Types are in `src/types.ts` and `src/content.ts`.
 Goal: everything a program could use (costs, requirements, quests, stats, tables, ingredients) lives in
 typed fields, and `text` is clean prose the renderer can format. Never translate, summarize or reword:
 content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source for tables).
+
+Grants and mechanics live only in the content entries (`content/`). The sheet and engine read
+them through the catalog `src/catalog.ts` computes at import (`HANDBOOK_GRANTS`,
+`ENGINE_ABILITY_INDEX`, `ABILITY_TEXT_INDEX`, `HANDBOOK_ENTRIES` from `@wrpg/handbook`), and the wiki
+builds its index from the same entries; there is no generated JSON. Run
+`node packages/handbook/scripts/fill-mechanics.ts` after changing entries to refresh parsed mechanics.
+Hidden Quick Find synonyms live in `content/searchAliases.ts`.
+
+## File layout
+
+Content files are typed TypeScript modules, not JSON. Each one annotates its data with the file type
+from `src/content.ts` and default-exports it:
+`import type { RaceFile } from "../../src/content.ts"; const data: RaceFile = { ... }; export default data;`.
+`pnpm -r typecheck` checks every file's shape (entry kinds, fields, grants, mechanics). `content/index.ts`
+imports every file and lists it in `CONTENT_FILES`; add new files there (the validator fails on an
+unlisted file). Keep the data plain literals (no code, no computed values); `fill-mechanics.ts` rewrites
+modules from their data.
+
+- `races/<race>.ts` holds one race, its abilities, and its origins with their own abilities.
+- `classes/<class>.ts` holds one class and its talent tiers with their talents.
+  `classes/<class>/paths/<path>.ts` holds one class path, its levels with their options, and any
+  path talent tiers with their talents.
+- `schools/<school>.ts` holds one ability school and its abilities.
+- `rules.ts` holds rules and supplements with their abilities. `creatures.ts` holds creatures with
+  their abilities. `crafting.ts` holds recipes with their abilities and a list of ingredients.
+- `skills.ts`, `keywords.ts`, `items.ts`, and `tables.ts` each hold an `entries` list.
+- `leftovers.ts` holds valid entries without a clear domain owner, with a reason keyed by entry ID.
+  These entries still appear in the wiki and count toward source coverage.
+- `meta.ts` holds PDF page ranges, unpublished source excerpts flagged for review, the established
+  entry and grant order, and the `notGrants` and `unlockNotGrants` exceptions. Unpublished excerpts do
+  not count toward coverage.
+
+Use the entry ID's slug as the filename for a race, class, path, or school. Nested entries inherit
+`parentId` from their enclosing entry. A path inherits its parent from `classId`. Set `parentId`
+explicitly for links outside the file's nesting, such as a table attached to a rule.
+
+The flattener visits domain files by earliest entry page, then by relative path, and visits children
+in their arrays' order. The wiki and text index use `meta.ts`'s per-range `entryOrder` to preserve
+the established reading order across domains. New entries without an explicit position are placed by
+PDF page with domain order as a tiebreaker. Add a position when an entry needs a specific place among
+entries on its page. Remove any recorded position when retiring an entry. The grants index keeps the
+published key order from `grantOrder` and appends new grant IDs in lexical order.
 
 ## `text` markup (the only markup allowed)
 - Paragraphs: separated by `\n\n`. No hard line wraps inside a paragraph or list item: a single `\n`
@@ -86,9 +128,8 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
 
 ## Grants (engine rule data)
 What a race, origin, class, path option, talent or ability gives a character lives in
-`packages/handbook/grants.json`, keyed by entry id (types and semantics: `src/grants.ts`). It is
-**hand data**: `text` stays verbatim, and the engine reads the grants, never the prose. It is a
-separate file so the character sheet can import it eagerly while the ~3 MB entry data stays lazy.
+the entry's `grants` array (types and semantics in `src/grants.ts`). Write grants by hand and keep
+`text` verbatim. The character sheet reads them through `HANDBOOK_GRANTS` (src/catalog.ts).
 - Skill grants, abilities, unlocks and ability modifications exist so far: `skillRank` ("Atletyka (1 i 2)" → rank
   2; "(2, 3, 4)" → 4), `skillRankIncrease` ("+1 poziom umiejętności „Majsterkowanie”", "Podnosi
   „X” na poziom wyżej", "Magia w Żyłach": one level above what the character has), `skillChance`
@@ -129,8 +170,7 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
   `kopyta` ("+0/+1/+/1" typo), `dary_zywiolow` and `wybraniec_wladcy_zywiolow` (choice within a
   choice), `przedsiebiorca` (PU only at levels 1–2), `gwiazda_przewodnia`, arakkoa
   `szybka_nauka`, `myrmidon`, `eteryczni`, `swiadek_przeznaczenia`.
-  TODO(rules): literal readings to confirm (grants.json cannot hold comments, so they are listed
-  here): `bukanier` level 13 option grants the "+3 PER" its text states though its name is a skill
+  TODO(rules): literal readings to confirm: `bukanier` level 13 option grants the "+3 PER" its text states though its name is a skill
   increase; "Otrzymujesz N PU" (`pelne_uswiecenie`, `hold_natury`) and Kolcobestie's "+2 PU (only
   for skills)" are read as `generalPu`; `dziedzictwo_zlodzieja` and `grzybomanta` restricted basic
   PU as `freeBasicPu`; Torga's PU "for active abilities" as `abilityPu` (the sheet does not check
@@ -218,9 +258,9 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   must have a school grant or a reason in `unlockNotGrants` (`{ "<entryId>": "reason" }`); a
   listed entry without such wording is stale. Modifications have no completeness check (most cost
   and range sentences are situational).
-- `abilities.json` is generated by `scripts/fill-mechanics.ts`: the effective mechanics of every
+- `ENGINE_ABILITY_INDEX` (src/catalog.ts) holds the effective mechanics of every
   ability/talent/path option and the names of every entry a grant gives or modifies, so the sheet
-  can compute effective costs without loading the entry data. The validator fails when it is stale.
+  can compute effective costs.
 
 ## Entry links in text
 The wiki auto-links a name in „quotes” that exactly matches an entry, plus the first mention of each
@@ -248,11 +288,11 @@ Manual links win over auto-links; search and previews see only the visible text 
   Each plant weighs 0.05 (p. 420).
 - Herbalizm quest abilities carry `alchemyPerkId`, the existing save key used to track their
   unlocked perk. The quest text and optional `minLevel` stay on the ability. Standing bonuses
-  from completing the quest live in `grants.json`, keyed by quest ability id. Search-roll
+  from completing the quest live in the quest ability’s inline `grants`. Search-roll
   adjustments, additional plants and rerolls stay in `quest.reward`.
-- `ability-text.json` includes `alchemy.recipes`, `alchemy.ingredients` and `alchemy.quests`
-  keyed by handbook id. The generator combines the metadata with names, prose, PU prices,
-  effective potion weights and quest task/reward text; reward grants remain in `grants.json`.
+- `ABILITY_TEXT_INDEX` includes `alchemy.recipes`, `alchemy.ingredients` and `alchemy.quests`
+  keyed by handbook id. The catalog combines the metadata with names, prose, PU prices,
+  effective potion weights and quest task/reward text; `HANDBOOK_GRANTS` includes the rewards.
 
 ## Illustrations
 

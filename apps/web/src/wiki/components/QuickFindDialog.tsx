@@ -1,11 +1,11 @@
 /**
  * Why: body of the quick-find dialog: ARIA combobox over the whole handbook with v2 ranking (lib/search),
  * fixed-width kind markers, context subtitles + text snippets, ↑/↓/Enter keyboard navigation and a live preview pane.
- * Empty query lists recently opened entries. Lazy chunk: loaded on first open.
+ * Empty query lists recently opened entries. Lazy chunk (code only): loaded on first open.
  * Use in: QuickFindPanel only (it owns the eager input and passes the query + a key-handler slot here).
  * Keep out: modal frame / hotkeys / the input itself / page nav chips (QuickFind.tsx).
  */
-import { EmberwakeLoader, EmptyState } from "@/ui";
+import { EmptyState } from "@/ui";
 import type { HandbookEntry } from "@wrpg/handbook";
 import {
   ArrowRight,
@@ -20,13 +20,9 @@ import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { bodyText } from "../lib/entryText";
 import { type HandbookIndex, entryContext, entryTitle } from "../lib/handbook";
+import { handbook } from "../lib/handbookIndex";
 import { KIND_SINGULAR, entryHref } from "../lib/kinds";
 import { stripMarkup } from "../lib/linkify";
-import {
-  retryHandbook,
-  useHandbook,
-  useHandbookError,
-} from "../lib/loadHandbook";
 import { type PageTarget, searchPages } from "../lib/pageTargets";
 import { readRecentEntries } from "../lib/recentEntries";
 import {
@@ -85,11 +81,10 @@ function snippet(entry: HandbookEntry): string {
   return t.length > 120 ? `${t.slice(0, 119).trimEnd()}…` : t;
 }
 
-let docsCache: { index: HandbookIndex; docs: SearchDoc[] } | undefined;
-function docsFor(index: HandbookIndex): SearchDoc[] {
-  if (docsCache?.index !== index)
-    docsCache = { index, docs: buildSearchDocs(index.entries, index.aliases) };
-  return docsCache.docs;
+let docsCache: SearchDoc[] | undefined;
+function searchDocs(): SearchDoc[] {
+  docsCache ??= buildSearchDocs(handbook.entries, handbook.aliases);
+  return docsCache;
 }
 
 const MAX_TITLE = 64;
@@ -124,8 +119,6 @@ export default function QuickFindDialog({
   keyHandlerRef: RefObject<QuickFindKeyHandler | null>;
   onClose: () => void;
 }) {
-  const hb = useHandbook();
-  const loadError = useHandbookError();
   const navigate = useNavigate();
   const [active, setActive] = useState(0);
   const [prevQuery, setPrevQuery] = useState(query);
@@ -138,16 +131,15 @@ export default function QuickFindDialog({
   const [quip] = useState(() => Math.random());
 
   const items = useMemo<SearchHit[]>(() => {
-    if (!hb) return [];
     const q = query.trim();
     if (!q)
       return readRecentEntries()
-        .map((r) => hb.byId.get(r.id))
+        .map((r) => handbook.byId.get(r.id))
         .filter((e): e is HandbookEntry => Boolean(e))
         .slice(0, MAX_RECENT)
         .map((entry) => ({ entry, score: 0 }));
-    return search(docsFor(hb), q, { limit: 40 });
-  }, [hb, query]);
+    return search(searchDocs(), q, { limit: 40 });
+  }, [query]);
 
   // Section/app pages ("Przedmioty", "Karta postaci — Ekwipunek") sit above entry hits; they need no handbook.
   const pages = useMemo(() => searchPages(query), [query]);
@@ -211,19 +203,6 @@ export default function QuickFindDialog({
         className={s.list}
         aria-label="Wyniki"
       >
-        {!hb && loadError ? (
-          <li className={s.note}>
-            Nie udało się wczytać podręcznika.{" "}
-            <button type="button" className={s.retry} onClick={retryHandbook}>
-              Spróbuj ponownie
-            </button>
-          </li>
-        ) : null}
-        {!hb && !loadError ? (
-          <li>
-            <EmberwakeLoader label="Wczytywanie podręcznika…" compact />
-          </li>
-        ) : null}
         {showRecentLabel ? (
           <li className={s.groupLabel}>Ostatnio otwierane</li>
         ) : null}
@@ -280,19 +259,19 @@ export default function QuickFindDialog({
                 <KindMarker kind={item.entry.kind} />
                 <span className={s.name} title={KIND_SINGULAR[item.entry.kind]}>
                   <Highlighted
-                    text={hb ? shortTitle(hb, item.entry) : item.entry.name}
+                    text={shortTitle(handbook, item.entry)}
                     query={query}
                   />
                 </span>
                 <span className={s.meta}>
-                  {hb ? subtitle(hb, item) : ""}
+                  {subtitle(handbook, item)}
                   {text ? <span className={s.snippet}> — {text}</span> : null}
                 </span>
               </div>
             </li>
           );
         })}
-        {hb && hasQuery && total === 0 ? (
+        {hasQuery && total === 0 ? (
           <li className={s.note}>Brak wyników dla „{query.trim()}”.</li>
         ) : null}
       </ul>
@@ -307,7 +286,7 @@ export default function QuickFindDialog({
           </EmptyState>
         ) : activeItem ? (
           <EntryPreview entry={activeItem.entry} />
-        ) : hb ? (
+        ) : (
           <EmptyState
             className={s.empty}
             icon={<q.icon size={44} strokeWidth={1.4} />}
@@ -315,7 +294,7 @@ export default function QuickFindDialog({
           >
             {q.text}
           </EmptyState>
-        ) : null}
+        )}
       </aside>
     </div>
   );

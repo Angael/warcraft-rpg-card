@@ -53,5 +53,5 @@ export const PaladinClass: Story = {
     },
   },
 };
-/** Before the handbook entry data has loaded. */
-export const Loading: Story = { args: { prose: undefined } };
+/** An id without handbook prose: name and effects only. */
+export const WithoutProse: Story = { args: { prose: undefined } };

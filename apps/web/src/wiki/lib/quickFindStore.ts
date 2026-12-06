@@ -20,8 +20,7 @@ export const useQuickFindStore = create<QuickFindState>((set) => ({
   close: () => set({ opened: false }),
 }));
 
-/** Starts downloading the dialog code and the handbook data before the user needs them. */
+/** Starts downloading the dialog code before the user needs it. */
 export function prefetchQuickFind(): void {
   void import("../components/QuickFindDialog");
-  void import("./loadHandbook").then((m) => m.loadHandbook());
 }

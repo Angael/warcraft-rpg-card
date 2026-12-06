@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 
 // Path and talent decision ids and v1 path/talent ability ids were frozen here until #35 PR B;
 // saves now store handbook ids, and the v1 ids live on only in the frozen id map
-// (domain/save/v1/idMap.generated.json), which its own test keeps unchanged.
+// (domain/save/v1/idMapData.ts), which its own test keeps unchanged.
 const collectPersistedIds = () => {
   const skillKeys = SKILL_REFERENCES.map(({ id }) => id).sort((left, right) =>
     v1SkillKeyFromHandbook(left).localeCompare(v1SkillKeyFromHandbook(right)),

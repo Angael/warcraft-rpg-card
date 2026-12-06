@@ -6,7 +6,7 @@ import type { MigrationReportItem } from "@/types/saveMigration";
 import { SAVE_V6_VERSION, type SaveV5, type SaveV6 } from "../saveV2";
 import { resolveV1SkillChoice } from "../v1/skillChoiceOptions";
 import { handbookSkillIdFromV1 } from "../v1/skillKeys";
-import SKILL_KEYS from "../v1/skillKeys.json";
+import { V1_SKILL_KEYS as SKILL_KEYS } from "../v1/skillKeysData";
 
 const HANDBOOK_SKILL_IDS = new Set<string>(Object.values(SKILL_KEYS));
 

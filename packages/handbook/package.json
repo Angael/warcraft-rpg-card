@@ -3,20 +3,15 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./grants.json": "./grants.json",
-    "./abilities.json": "./abilities.json",
-    "./ability-text.json": "./ability-text.json"
+    ".": "./src/index.ts"
   },
   "scripts": {
     "pages": "node scripts/pages.ts",
     "validate": "node scripts/validate.ts",
     "test": "node --test 'scripts/*.test.ts'",
-    "normalize": "node scripts/normalize.ts",
     "audit-levels": "node scripts/audit-levels.ts",
     "columns": "node scripts/columns.ts",
     "audit-order": "node scripts/audit-order.ts",
-    "fix-order": "node scripts/fix-order.ts",
     "typecheck": "tsgo --noEmit -p tsconfig.json"
   },
   "devDependencies": {

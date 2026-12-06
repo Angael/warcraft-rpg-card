@@ -4,20 +4,19 @@
  * `walkGrants`), works out the abilities they give, book access, losses and circle III, free
  * alchemy recipe slots, book-wide ability chance bonuses (`schoolChance`), and each owned
  * ability's effective mechanics (handbook
- * `effectiveMechanics()` via @wrpg/handbook/abilities.json, plus `modifyAbility` ops), all with
+ * `effectiveMechanics()` via ENGINE_ABILITY_INDEX, plus `modifyAbility` ops), all with
  * the source of every part. Semantics: packages/handbook/FORMAT.md › Grants.
  * Use in: derive.ts. Keep out: v1 ids and v1 rule data (derive.ts maps ids for the sheet), UI.
  */
-import type {
-  AbilityMechanics,
-  AbilityMechanicsOp,
-  EngineAbilityIndex,
-  ModifyAbilityGrant,
+import {
+  type AbilityMechanics,
+  type AbilityMechanicsOp,
+  ENGINE_ABILITY_INDEX,
+  type ModifyAbilityGrant,
 } from "@wrpg/handbook";
-import ABILITY_INDEX_FILE from "@wrpg/handbook/abilities.json";
 import type { ReachedGrant } from "./handbookGrants";
 
-const ABILITY_INDEX = ABILITY_INDEX_FILE as unknown as EngineAbilityIndex;
+const ABILITY_INDEX = ENGINE_ABILITY_INDEX;
 
 /** Base (unmodified) mechanics of a handbook ability, talent or path option. */
 export const baseMechanicsOf = (

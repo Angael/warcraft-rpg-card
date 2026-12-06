@@ -12,8 +12,14 @@
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import { EmptyState, Finder, type FinderGroup, FinderRow } from "@/ui";
-import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
+import {
+  EmberwakeLoader,
+  EmptyState,
+  Finder,
+  type FinderGroup,
+  FinderRow,
+} from "@/ui";
+import type { EntryKind } from "@wrpg/handbook";
 import {
   startTransition,
   useDeferredValue,
@@ -34,10 +40,12 @@ import { EntryLink, EntryThumb } from "../components/Entry";
 import { Highlighted } from "../components/Highlighted";
 import { KindIcon, kindGroup } from "../components/KindMarker";
 import { entryThumbSrc } from "../lib/alchemyImages";
-import { type HandbookIndex, entryTitle } from "../lib/handbook";
+import { entryTitle, firstImage } from "../lib/handbook";
 import { KIND_LABELS, entryHref } from "../lib/kinds";
 import { recordRecentEntry } from "../lib/recentEntries";
 import { buildSearchDocs, normalize, search } from "../lib/search";
+import type { WikiIndex } from "../lib/wikiIndex";
+import type { WikiSummary } from "../lib/wikiSummary";
 import { EntryPane } from "./WikiEntryPage";
 import { Crumbs } from "./WikiShared";
 import {
@@ -47,7 +55,6 @@ import {
   byName,
   finderHref,
 } from "./kindFinders";
-import w from "./wiki.module.css";
 import s from "./wikiFinder.module.css";
 
 /** An entry counts as "visited" (recents) once it stays selected this long, so ↑/↓ doesn't flood the list. */
@@ -55,7 +62,7 @@ const RECENT_AFTER_MS = 1200;
 /** The URL follows the selection once ↑/↓ rests this long: held keys don't churn the router/history. */
 const URL_AFTER_MS = 250;
 
-const entryKey = (e: HandbookEntry) => e.id;
+const entryKey = (e: WikiSummary) => e.id;
 
 export function WikiFinderPage({
   kind,
@@ -63,7 +70,7 @@ export function WikiFinderPage({
   config,
 }: {
   kind: EntryKind;
-  hb: HandbookIndex;
+  hb: WikiIndex;
   config: KindFinderConfig;
 }) {
   const [params, setParams] = useSearchParams();
@@ -110,17 +117,22 @@ export function WikiFinderPage({
     );
 
   const all = useMemo(() => hb.byKind.get(kind) ?? [], [hb, kind]);
+  const searching = Boolean(searchQ);
   // Search also sees each entry's group headers and meta line, standing in for filters ("kapłan", "krąg ii").
   const docs = useMemo(
     () =>
-      buildSearchDocs(all, hb.aliases).map((d) => {
-        const context = [
-          ...config.levels.map((l) => l.headOf(l.keyOf(d.entry, hb), hb).title),
-          config.meta(d.entry, hb),
-        ].join(" ");
-        return { ...d, text: `${d.text} ${normalize(context)}` };
-      }),
-    [all, hb, config],
+      (searching ? buildSearchDocs(all, undefined, hb.searchText) : []).map(
+        (d) => {
+          const context = [
+            ...config.levels.map(
+              (l) => l.headOf(l.keyOf(d.entry, hb), hb).title,
+            ),
+            config.meta(d.entry, hb),
+          ].join(" ");
+          return { ...d, text: `${d.text} ${normalize(context)}` };
+        },
+      ),
+    [all, hb, config, searching],
   );
 
   const bookIndex = useMemo(() => new Map(all.map((e, i) => [e.id, i])), [all]);
@@ -131,14 +143,10 @@ export function WikiFinderPage({
     return [...all].sort((x, y) => sortItems(x, y, hb));
   }, [all, docs, searchQ, config, hb]);
 
-  const groups = useMemo<FinderGroup<HandbookEntry>[]>(() => {
+  const groups = useMemo<FinderGroup<WikiSummary>[]>(() => {
     const [outer, inner] = config.levels;
     if (!outer) return [{ key: "all", items: visible }];
-    const head = (
-      level: FinderLevelDef,
-      key: string,
-      items: HandbookEntry[],
-    ) => {
+    const head = (level: FinderLevelDef, key: string, items: WikiSummary[]) => {
       const h = level.headOf(key, hb);
       const linkId = h.linkId ?? level.linkOfItems?.(items);
       return {
@@ -162,7 +170,7 @@ export function WikiFinderPage({
         aside: items.length,
       };
     };
-    const out: FinderGroup<HandbookEntry>[] = [];
+    const out: FinderGroup<WikiSummary>[] = [];
     for (const [key, items] of bucket(
       visible,
       outer,
@@ -194,12 +202,14 @@ export function WikiFinderPage({
   const picked = pickRaw?.kind === kind ? pickRaw : undefined;
   const selected =
     picked ?? (wide ? groups.find((g) => g.items.length)?.items[0] : undefined);
-  const shown = useDeferredValue(wide ? selected : undefined);
+  const wanted = wide ? selected : undefined;
+  const deferred = useDeferredValue(wanted);
+  const shown = deferred?.id === wanted?.id ? deferred : undefined;
   const label = KIND_LABELS[kind];
   const view = config.view ?? "list";
   useDocumentTitle(wide && picked && shown ? shown.name : label);
 
-  const select = (e: HandbookEntry) => {
+  const select = (e: WikiSummary) => {
     setPickedId(e.id);
     window.clearTimeout(urlTimer.current);
     urlTimer.current = window.setTimeout(() => {
@@ -209,23 +219,7 @@ export function WikiFinderPage({
     }, URL_AFTER_MS);
   };
 
-  // New entry in the pane: back to its top (or to the #anchor, e.g. a path level), and count it as visited.
   const anchor = hash ? decodeURIComponent(hash.slice(1)) : "";
-  const shownId = shown?.id;
-  useEffect(() => {
-    if (!shownId) return;
-    const frame = requestAnimationFrame(() => {
-      const el = anchor ? document.getElementById(anchor) : null;
-      if (!el) {
-        if (window.scrollY > 0) window.scrollTo({ top: 0 });
-        return;
-      }
-      el.scrollIntoView({ block: "start" });
-      el.classList.add(w.flash);
-      window.setTimeout(() => el.classList.remove(w.flash), 1600);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [shownId, anchor]);
   useEffect(() => {
     if (!picked || !wide) return;
     const t = window.setTimeout(
@@ -244,7 +238,7 @@ export function WikiFinderPage({
   if (!wide && picked) return <Navigate replace to={entryHref(picked.id)} />;
 
   // Desktop rows are links only for Ctrl/middle-click (new tab); a plain click selects in place.
-  const rowHref = (e: HandbookEntry) =>
+  const rowHref = (e: WikiSummary) =>
     wide ? finderHref(kind, e.id) : entryHref(e.id);
 
   return (
@@ -294,7 +288,9 @@ export function WikiFinderPage({
         detail={
           wide ? (
             shown ? (
-              <EntryPane key={shown.id} entry={shown} hb={hb} />
+              <EntryPane key={shown.id} id={shown.id} anchor={anchor} />
+            ) : wanted ? (
+              <EmberwakeLoader label="Wczytywanie wpisu…" />
             ) : (
               <EmptyState>Wybierz wpis z listy.</EmptyState>
             )
@@ -310,7 +306,7 @@ export function WikiFinderPage({
  * rows and cards, the kind icon standing in where an entry has none (so media rows and cards stay aligned).
  */
 function rowPicture(
-  e: HandbookEntry,
+  e: WikiSummary,
   kind: EntryKind,
   view: NonNullable<KindFinderConfig["view"]>,
 ) {
@@ -318,7 +314,7 @@ function rowPicture(
   if (view === "list")
     return src ? <EntryThumb entry={e} size={22} /> : undefined;
   if (!src) return <KindIcon kind={kind} size={view === "gallery" ? 36 : 20} />;
-  const art = e.images?.[0];
+  const art = firstImage(e);
   return (
     <img
       src={src}
@@ -337,12 +333,12 @@ function rowPicture(
  * the default falling back to book order (the group's earliest entry in the handbook).
  */
 function bucket(
-  items: HandbookEntry[],
+  items: WikiSummary[],
   level: FinderLevelDef,
-  hb: HandbookIndex,
+  hb: WikiIndex,
   bookIndex: Map<string, number> | undefined,
-): [string, HandbookEntry[]][] {
-  const map = new Map<string, HandbookEntry[]>();
+): [string, WikiSummary[]][] {
+  const map = new Map<string, WikiSummary[]>();
   for (const e of items) {
     const k = level.keyOf(e, hb);
     const list = map.get(k);

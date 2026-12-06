@@ -13,6 +13,8 @@
 
 /** Page number in the PDF (1-based, as printed "Strona | N"). */
 export type Page = number;
+/** Stable entry id (`kind:slug…`); persisted in saves, never renamed. */
+export type EntryId = string;
 
 /** An illustration extracted from a source handbook page. */
 export interface HandbookImage {
@@ -383,13 +385,3 @@ export type HandbookEntry =
   | ItemEntry
   | RecipeEntry
   | IngredientEntry;
-
-/** One extraction chunk file: packages/handbook/data/<chunkId>.json */
-export interface HandbookChunk {
-  chunkId: string;
-  pageStart: Page;
-  pageEnd: Page;
-  entries: HandbookEntry[];
-  /** Anything the extractor could not place or was unsure about (page + verbatim text + reason). */
-  leftovers?: { page: Page; text: string; reason: string }[];
-}

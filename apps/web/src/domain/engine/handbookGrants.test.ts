@@ -1,14 +1,11 @@
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
-import type { HandbookGrants } from "@wrpg/handbook";
-import GRANTS_FILE from "@wrpg/handbook/grants.json";
+import { HANDBOOK_GRANTS } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
 import { collectSkillGrants } from "./handbookGrants";
 describe("handbook skill grants", () => {
   it("only grants skills the sheet has", () => {
     const skillIds = new Set<string>();
-    for (const grants of Object.values(
-      (GRANTS_FILE as HandbookGrants).grants,
-    )) {
+    for (const grants of Object.values(HANDBOOK_GRANTS.grants)) {
       for (const grant of grants) {
         if (grant.kind === "choice") {
           for (const option of grant.options) {

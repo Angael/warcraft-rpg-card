@@ -10,8 +10,7 @@ import {
   ALCHEMY_RECIPES,
   ALCHEMY_RECIPES_BY_ID,
 } from "@/domain/alchemy/handbookAlchemy";
-import type { HandbookEntry } from "@wrpg/handbook";
-import { normalizeName } from "./handbook";
+import { type WikiEntry, firstImage, normalizeName } from "./handbook";
 
 /** "Mikstura Płonącej Bramy (T)" / "Dziki Żelazno-kwiat" → "miksturaplonacejbramy" / "dzikizelaznokwiat". */
 export function alchemyKey(name: string): string {
@@ -44,14 +43,14 @@ export function recipeImage(name: string): string | undefined {
 }
 
 /** Icon for an ingredient or recipe entry (other kinds: undefined). */
-export function entryImage(e: HandbookEntry): string | undefined {
+export function entryImage(e: WikiEntry): string | undefined {
   if (e.kind === "ingredient") return ALCHEMY_INGREDIENTS_BY_ID[e.id]?.imageSrc;
   if (e.kind === "recipe") return ALCHEMY_RECIPES_BY_ID[e.id]?.imageSrc;
   return undefined;
 }
 
 /** Kinds whose handbook illustration doubles as a list avatar (a portrait of the subject). */
-const PORTRAIT_KINDS = new Set<HandbookEntry["kind"]>([
+const PORTRAIT_KINDS = new Set<WikiEntry["kind"]>([
   "race",
   "origin",
   "class",
@@ -61,10 +60,10 @@ const PORTRAIT_KINDS = new Set<HandbookEntry["kind"]>([
 ]);
 
 /** List/link thumbnail: the alchemy icon, else the first handbook portrait for subject kinds. */
-export function entryThumbSrc(e: HandbookEntry): string | undefined {
+export function entryThumbSrc(e: WikiEntry): string | undefined {
   return (
     entryImage(e) ??
-    (PORTRAIT_KINDS.has(e.kind) ? e.images?.[0]?.src : undefined)
+    (PORTRAIT_KINDS.has(e.kind) ? firstImage(e)?.src : undefined)
   );
 }
 

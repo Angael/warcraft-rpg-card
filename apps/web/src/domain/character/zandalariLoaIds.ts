@@ -1,4 +1,4 @@
-/** Option ids of the handbook choice (`packages/handbook/grants.json`). Persisted: never rename. */
+/** Option ids of the handbook choice (handbook content grants). Persisted: never rename. */
 export const ZANDALARI_LOA_IDS = [
   "rezan",
   "gonk",

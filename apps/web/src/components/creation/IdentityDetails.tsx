@@ -1,6 +1,6 @@
 /**
  * Why: what the wizard shows for a race, origin, class or path: its handbook name, picture,
- * description and fields ("Rozmiar", "Języki"…), what it gives (grants.json, the class tab's effect
+ * description and fields ("Rozmiar", "Języki"…), what it gives (HANDBOOK_GRANTS, the class tab's effect
  * chips) and the picks its grants ask for.
  * Use in: the creation wizard steps.
  * Keep out: wizard state (the parent owns the picks).
@@ -23,7 +23,7 @@ export interface IdentityProse {
   images?: ReadonlyArray<{ src: string }>;
 }
 
-// Shown as effect chips from grants.json instead.
+// Shown as effect chips from HANDBOOK_GRANTS instead.
 const HIDDEN_FIELDS = new Set(["Cechy rasowe", "Cechy", "Otrzymuje"]);
 
 const Description = ({ text }: { text: string }) => {
@@ -112,15 +112,7 @@ export function IdentityDetails({
                 ))}
               </Stack>
             ) : null}
-            {prose ? (
-              prose.text ? (
-                <Description text={prose.text} />
-              ) : null
-            ) : (
-              <Text size="sm" color="muted">
-                Wczytywanie opisu z podręcznika…
-              </Text>
-            )}
+            {prose?.text ? <Description text={prose.text} /> : null}
           </Stack>
         </div>
         <Stack gap="xs">

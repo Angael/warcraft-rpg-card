@@ -1,15 +1,14 @@
+import { describe, expect, it } from "vitest";
 /**
  * Why: check the handbook skill bonuses and the cumulative references used by the sheet.
  * Use in: the web test suite.
  */
-import type { HandbookChunk } from "@wrpg/handbook";
-import { describe, expect, it } from "vitest";
-import skillChapter from "../../../../packages/handbook/data/c18-skills.json";
+import { loadContent } from "../../../../packages/handbook/scripts/load-content.ts";
 import { SKILL_REFERENCES } from "./skillReferenceData";
 
 describe("handbook skill references", () => {
   it("records the incremental bonus stated at each rank", () => {
-    for (const skill of (skillChapter as HandbookChunk).entries) {
+    for (const skill of loadContent().entries) {
       if (skill.kind !== "skill") continue;
       for (const rank of skill.ranks ?? []) {
         const match = rank.text.match(/^\+\s*(\d+(?:[.,]\d+)?)\s+szansy\b/u);

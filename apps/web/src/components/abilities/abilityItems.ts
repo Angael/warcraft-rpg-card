@@ -45,6 +45,11 @@ export const buildAbilityItems = (
         name: view?.rename ?? resolved.name,
       },
       ...(catalog ? {} : { isCustom: true }),
+      // Granted and not bought: the engine brings it back, so it can't be removed.
+      // A legacy ability (kept from a v1 save) counts as the player's own.
+      ...(engine && !engine.bought && !engine.legacy && engine.grantedBy.length
+        ? { grantedOnly: true }
+        : {}),
       ...(view ? { derived: view } : {}),
     };
   });

@@ -1,5 +1,5 @@
 /**
- * Why: one pick inside a race, origin or class grant (grants.json `choice`): the class "+2 STA lub
+ * Why: one pick inside a race, origin or class grant (HANDBOOK_GRANTS `choice`): the class "+2 STA lub
  * +2 CHA", the starter ability "X lub Y", the advanced skill package, the Zandalari Loa. Saved as
  * `grantChoices[choice.key] = optionId`.
  * Use in: the creation wizard (IdentityDetails).

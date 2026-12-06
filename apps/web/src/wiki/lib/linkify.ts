@@ -5,13 +5,15 @@
  * Use in: wiki RichText rendering (pages, previews, quick find).
  * Keep out: React and data loading.
  */
-import {
-  type EntryKind,
-  type HandbookEntry,
-  LINK_MARKUP,
-  stripLinks,
-} from "@wrpg/handbook";
-import { type HandbookIndex, normalizeName } from "./handbook";
+import { type EntryKind, LINK_MARKUP } from "@wrpg/handbook";
+import { type LinkTarget, normalizeName } from "./entryLookups";
+
+export { stripWikiMarkup as stripMarkup } from "./wikiSummary";
+
+interface LinkIndex<Entry extends LinkTarget = LinkTarget> {
+  byId: ReadonlyMap<string, Entry>;
+  byName: ReadonlyMap<string, readonly Entry[]>;
+}
 
 export type Segment = { text: string; id?: string };
 
@@ -31,14 +33,14 @@ const LINK_KIND_ORDER: EntryKind[] = [
   "rule",
 ];
 
-export function resolveName(
-  index: HandbookIndex,
+export function resolveName<Entry extends LinkTarget>(
+  index: Pick<LinkIndex<Entry>, "byName">,
   name: string,
   selfId?: string,
-): HandbookEntry | undefined {
+): Entry | undefined {
   const list = index.byName.get(normalizeName(name));
   if (!list) return undefined;
-  let best: HandbookEntry | undefined;
+  let best: Entry | undefined;
   let bestRank = Number.POSITIVE_INFINITY;
   for (const e of list) {
     if (e.id === selfId) continue;
@@ -56,7 +58,7 @@ export function resolveName(
  * is auto-linked. Unknown ids render as plain label.
  */
 export function linkify(
-  index: HandbookIndex | undefined,
+  index: LinkIndex | undefined,
   text: string,
   refs?: string[],
   selfId?: string,
@@ -85,7 +87,7 @@ export function linkify(
 }
 
 function autoLink(
-  index: HandbookIndex | undefined,
+  index: LinkIndex | undefined,
   text: string,
   refs?: string[],
   selfId?: string,
@@ -244,11 +246,4 @@ export function splitBold(text: string): Emphasis[] {
   }
   if (pos < text.length) out.push({ text: text.slice(pos) });
   return out;
-}
-
-/** Plain text without markup (for snippets, search previews and length checks). */
-export function stripMarkup(text: string): string {
-  return stripLinks(text)
-    .replace(/\*\*(.+?)\*\*/g, "$1")
-    .replace(/^\s*#{2,4}\s+/gm, "");
 }

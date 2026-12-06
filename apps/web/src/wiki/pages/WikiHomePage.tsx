@@ -10,21 +10,20 @@ import { EntryLink } from "../components/Entry";
 import { KindIcon } from "../components/KindMarker";
 import { QuickFindTrigger } from "../components/QuickFind";
 import { BROWSE_KINDS, KIND_LABELS, kindHref } from "../lib/kinds";
-import { useHandbook } from "../lib/loadHandbook";
-import { WikiLoading } from "./WikiShared";
+import { wikiIndex } from "../lib/wikiIndex";
 import s from "./wiki.module.css";
 
 export function WikiHomePage() {
   useDocumentTitle("Podręcznik");
-  const hb = useHandbook();
+  const hb = wikiIndex;
   return (
     <div className={s.page}>
       <header className={s.hero}>
         <div className={s.overline}>Podręcznik</div>
         <Title order={1}>Warcraft RPG 10.1</Title>
         <p className={s.heroLead}>
-          {hb ? `${hb.entries.length} wpisów z podręcznika. ` : ""}Najedź na
-          link, by zobaczyć podgląd; kliknij, by otworzyć.
+          {hb.entries.length} wpisów z podręcznika. Najedź na link, by zobaczyć
+          podgląd; kliknij, by otworzyć.
         </p>
         <QuickFindTrigger
           className={s.heroSearch}
@@ -40,111 +39,105 @@ export function WikiHomePage() {
             to={kindHref(k)}
             leading={<KindIcon kind={k} size={15} />}
             title={KIND_LABELS[k]}
-            trailing={
-              hb ? <Chip size="sm">{hb.byKind.get(k)?.length ?? 0}</Chip> : null
-            }
+            trailing={<Chip size="sm">{hb.byKind.get(k)?.length ?? 0}</Chip>}
           />
         ))}
       </section>
 
-      {!hb ? (
-        <WikiLoading />
-      ) : (
-        <div className={s.twoCol}>
-          <Card padding="md">
-            <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
-              Klasy i ścieżki
-            </Title>
-            <ul className={s.tree}>
-              {(hb.byKind.get("class") ?? []).map((c) => (
-                <li key={c.id}>
-                  <EntryLink id={c.id} />
-                  <ul>
-                    {(hb.children.get(c.id) ?? [])
-                      .filter((x) => x.kind === "classPath")
-                      .map((p) => (
-                        <li key={p.id}>
-                          <EntryLink id={p.id} />
-                        </li>
-                      ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </Card>
-          <Card padding="md">
-            <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
-              Rasy i pochodzenia
-            </Title>
-            <ul className={s.tree}>
-              {(hb.byKind.get("race") ?? []).map((r) => (
-                <li key={r.id}>
-                  <EntryLink id={r.id} />
-                  <ul>
-                    {(hb.children.get(r.id) ?? [])
-                      .filter((x) => x.kind === "origin")
-                      .map((o) => (
-                        <li key={o.id}>
-                          <EntryLink id={o.id} />
-                        </li>
-                      ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </Card>
-          <Card padding="md" className={s.homeWide}>
-            <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
-              Szkoły i księgi zdolności
-            </Title>
-            <ul className={s.tree}>
-              {(hb.byKind.get("class") ?? []).map((c) => {
-                const schools = (hb.byKind.get("abilitySchool") ?? []).filter(
-                  (x) => x.kind === "abilitySchool" && x.classId === c.id,
-                );
-                if (!schools.length) return null;
-                const emblem = c.kind === "class" ? c.emblem : undefined;
-                return (
-                  <li key={c.id}>
-                    <span className={s.treeHead}>
-                      {emblem ? (
-                        <img
-                          className={s.treeEmblem}
-                          src={emblem.src}
-                          width={emblem.width}
-                          height={emblem.height}
-                          alt=""
-                          decoding="async"
-                        />
-                      ) : null}
-                      <EntryLink id={c.id} />
-                    </span>
-                    <ul>
-                      {schools.map((x) => (
-                        <li key={x.id}>
-                          <EntryLink id={x.id} />
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                );
-              })}
-              <li>
-                Księgi zaawansowane
+      <div className={s.twoCol}>
+        <Card padding="md">
+          <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
+            Klasy i ścieżki
+          </Title>
+          <ul className={s.tree}>
+            {(hb.byKind.get("class") ?? []).map((c) => (
+              <li key={c.id}>
+                <EntryLink id={c.id} />
                 <ul>
-                  {(hb.byKind.get("abilitySchool") ?? [])
-                    .filter((x) => x.kind === "abilitySchool" && !x.classId)
-                    .map((x) => (
-                      <li key={x.id}>
-                        <EntryLink id={x.id} />
+                  {(hb.children.get(c.id) ?? [])
+                    .filter((x) => x.kind === "classPath")
+                    .map((p) => (
+                      <li key={p.id}>
+                        <EntryLink id={p.id} />
                       </li>
                     ))}
                 </ul>
               </li>
-            </ul>
-          </Card>
-        </div>
-      )}
+            ))}
+          </ul>
+        </Card>
+        <Card padding="md">
+          <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
+            Rasy i pochodzenia
+          </Title>
+          <ul className={s.tree}>
+            {(hb.byKind.get("race") ?? []).map((r) => (
+              <li key={r.id}>
+                <EntryLink id={r.id} />
+                <ul>
+                  {(hb.children.get(r.id) ?? [])
+                    .filter((x) => x.kind === "origin")
+                    .map((o) => (
+                      <li key={o.id}>
+                        <EntryLink id={o.id} />
+                      </li>
+                    ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </Card>
+        <Card padding="md" className={s.homeWide}>
+          <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
+            Szkoły i księgi zdolności
+          </Title>
+          <ul className={s.tree}>
+            {(hb.byKind.get("class") ?? []).map((c) => {
+              const schools = (hb.byKind.get("abilitySchool") ?? []).filter(
+                (x) => x.kind === "abilitySchool" && x.classId === c.id,
+              );
+              if (!schools.length) return null;
+              const emblem = c.kind === "class" ? c.emblem : undefined;
+              return (
+                <li key={c.id}>
+                  <span className={s.treeHead}>
+                    {emblem ? (
+                      <img
+                        className={s.treeEmblem}
+                        src={emblem.src}
+                        width={emblem.width}
+                        height={emblem.height}
+                        alt=""
+                        decoding="async"
+                      />
+                    ) : null}
+                    <EntryLink id={c.id} />
+                  </span>
+                  <ul>
+                    {schools.map((x) => (
+                      <li key={x.id}>
+                        <EntryLink id={x.id} />
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+            <li>
+              Księgi zaawansowane
+              <ul>
+                {(hb.byKind.get("abilitySchool") ?? [])
+                  .filter((x) => x.kind === "abilitySchool" && !x.classId)
+                  .map((x) => (
+                    <li key={x.id}>
+                      <EntryLink id={x.id} />
+                    </li>
+                  ))}
+              </ul>
+            </li>
+          </ul>
+        </Card>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import type { Ability } from "@/types/schemas/abilities";
 /**
  * Why: the sheet's ability catalog, read from the handbook's eager text index
- * (`@wrpg/handbook/ability-text.json`, generated, verbatim text) by handbook
+ * (`ABILITY_TEXT_INDEX` from `@wrpg/handbook`, verbatim text) by handbook
  * id: name, card text, passive/active, purchase requirements, PU price, book
  * and source line.
  * - Card text = the entry's prose (link markup stripped, like every card
@@ -14,16 +14,15 @@ import type { Ability } from "@/types/schemas/abilities";
  * engine's DerivedAbility), React.
  */
 import {
+  ABILITY_TEXT_INDEX,
   type AbilityParentEntry,
   type AbilitySchoolTextEntry,
   type AbilityTextEntry,
-  type AbilityTextIndex,
   abilityPuPrice,
   stripLinks,
 } from "@wrpg/handbook";
-import INDEX_FILE from "@wrpg/handbook/ability-text.json";
 
-const INDEX = INDEX_FILE as unknown as AbilityTextIndex;
+const INDEX = ABILITY_TEXT_INDEX;
 
 export type { HandbookSchoolId } from "@/domain/engine/derive";
 import type { HandbookSchoolId } from "@/domain/engine/derive";

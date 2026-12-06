@@ -5,12 +5,11 @@
  * pointer is still over that exact link, then place the card from its live rect after the card is measured,
  * so a scroll or a fast pass over other links never opens a stale preview in the wrong spot.
  * Use in: WikiRoutes (once). Touch devices skip previews and just follow the link.
- * Keep out: link rendering (EntryLink) and data loading.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router";
-import { useHandbook } from "../lib/loadHandbook";
+import { getEntry } from "../lib/wikiIndex";
 import { EntryPreview } from "./Entry";
 import s from "./HoverPreviewLayer.module.css";
 
@@ -33,20 +32,20 @@ interface Placement {
 }
 
 export function HoverPreviewLayer() {
-  const hb = useHandbook();
   const location = useLocation();
   const [anchor, setAnchor] = useState<Anchor | null>(null);
   const openTimer = useRef<number | undefined>(undefined);
   const closeTimer = useRef<number | undefined>(undefined);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [placement, setPlacement] = useState<Placement>();
+  const entry = anchor ? getEntry(anchor.id) : undefined;
 
   // Navigating away closes the card.
   // biome-ignore lint/correctness/useExhaustiveDependencies: location change is the trigger
   useEffect(() => {
     window.clearTimeout(openTimer.current);
     setAnchor(null);
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     const linkOf = (target: EventTarget | null) =>
@@ -114,43 +113,49 @@ export function HoverPreviewLayer() {
 
   // Measure the rendered card, then place it below the link, above it, or (neither fits) on the roomier
   // side with a capped height, so it never covers the hovered link.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the card contents change with the load state
   useLayoutEffect(() => {
     const card = cardRef.current;
     if (!anchor || !card) {
       setPlacement(undefined);
       return;
     }
-    const rect = anchor.link.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const width = Math.min(WIDTH, vw - MARGIN * 2);
-    // scrollHeight excludes borders; with border-box sizing, a max-height of exactly scrollHeight overflows by
-    // the border width and shows a needless scrollbar.
-    const borders = card.offsetHeight - card.clientHeight;
-    const natural = Math.min(card.scrollHeight + borders, MAX_HEIGHT);
-    const spaceBelow = vh - rect.bottom - GAP - MARGIN;
-    const spaceAbove = rect.top - GAP - MARGIN;
-    let top: number;
-    let maxHeight: number;
-    if (natural <= spaceBelow) {
-      top = rect.bottom + GAP;
-      maxHeight = natural;
-    } else if (natural <= spaceAbove) {
-      top = rect.top - GAP - natural;
-      maxHeight = natural;
-    } else if (spaceBelow >= spaceAbove) {
-      top = rect.bottom + GAP;
-      maxHeight = spaceBelow;
-    } else {
-      maxHeight = spaceAbove;
-      top = MARGIN;
-    }
-    const left = Math.max(MARGIN, Math.min(rect.left, vw - width - MARGIN));
-    setPlacement({ top, left, maxHeight: Math.max(120, maxHeight) });
-  }, [anchor]);
+    const place = () => {
+      const rect = anchor.link.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const width = Math.min(WIDTH, vw - MARGIN * 2);
+      // scrollHeight excludes borders; with border-box sizing, a max-height of exactly scrollHeight overflows by
+      // the border width and shows a needless scrollbar.
+      const borders = card.offsetHeight - card.clientHeight;
+      const natural = Math.min(card.scrollHeight + borders, MAX_HEIGHT);
+      const spaceBelow = vh - rect.bottom - GAP - MARGIN;
+      const spaceAbove = rect.top - GAP - MARGIN;
+      let top: number;
+      let maxHeight: number;
+      if (natural <= spaceBelow) {
+        top = rect.bottom + GAP;
+        maxHeight = natural;
+      } else if (natural <= spaceAbove) {
+        top = rect.top - GAP - natural;
+        maxHeight = natural;
+      } else if (spaceBelow >= spaceAbove) {
+        top = rect.bottom + GAP;
+        maxHeight = spaceBelow;
+      } else {
+        maxHeight = spaceAbove;
+        top = MARGIN;
+      }
+      const left = Math.max(MARGIN, Math.min(rect.left, vw - width - MARGIN));
+      setPlacement({ top, left, maxHeight: Math.max(120, maxHeight) });
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    if (card.firstElementChild) observer.observe(card.firstElementChild);
+    return () => observer.disconnect();
+  }, [anchor, entry]);
 
-  const entry = anchor ? hb?.byId.get(anchor.id) : undefined;
-  if (!entry) return null;
+  if (!anchor || !entry) return null;
   return createPortal(
     <div
       ref={cardRef}

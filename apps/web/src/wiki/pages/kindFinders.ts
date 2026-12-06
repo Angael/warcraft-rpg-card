@@ -4,12 +4,9 @@
  * Keep out: React and rendering; search ranking (lib/search).
  */
 import { foldText } from "@/lib/fuzzy";
-import type { EntryKind, HandbookEntry, HandbookImage } from "@wrpg/handbook";
-import { itemMetaLine } from "../components/Entry";
+import type { EntryKind, HandbookImage } from "@wrpg/handbook";
 import { entryMetaLine, snippet } from "../lib/entryMeta";
 import {
-  type HandbookIndex,
-  backrefs,
   classEmblem,
   entryTitle,
   groupLabel,
@@ -17,6 +14,8 @@ import {
   roman,
 } from "../lib/handbook";
 import { countLabel, kindHref, plural } from "../lib/kinds";
+import type { WikiIndex } from "../lib/wikiIndex";
+import type { WikiSummary } from "../lib/wikiSummary";
 
 /** From this width finder kinds show list + entry side by side, and entry pages redirect there. */
 export const FINDER_MIN_WIDTH = "(min-width: 1024px)";
@@ -37,12 +36,12 @@ export interface FinderGroupHead {
 
 /** One grouping level. Keys only need to be unique inside the parent group. */
 export interface FinderLevelDef {
-  keyOf: (e: HandbookEntry, hb: HandbookIndex) => string;
-  headOf: (key: string, hb: HandbookIndex) => FinderGroupHead;
+  keyOf: (e: WikiSummary, hb: WikiIndex) => string;
+  headOf: (key: string, hb: WikiIndex) => FinderGroupHead;
   /** Group order without a query; default: first appearance (book order). Searching puts the best hit first. */
-  sort?: (a: string, b: string, hb: HandbookIndex) => number;
+  sort?: (a: string, b: string, hb: WikiIndex) => number;
   /** Link target derived from the group's entries when the key alone can't name one. */
-  linkOfItems?: (items: HandbookEntry[]) => string | undefined;
+  linkOfItems?: (items: WikiSummary[]) => string | undefined;
 }
 
 export interface KindFinderConfig {
@@ -56,15 +55,15 @@ export interface KindFinderConfig {
   /** Fixed grouping, outermost first: none (flat list), one level, or groups with sub-groups. */
   levels: [] | [FinderLevelDef] | [FinderLevelDef, FinderLevelDef];
   /** Item order inside the innermost group without a query; default: by name. */
-  sortItems?: (a: HandbookEntry, b: HandbookEntry, hb: HandbookIndex) => number;
+  sortItems?: (a: WikiSummary, b: WikiSummary, hb: WikiIndex) => number;
   /** Row second line; leave out what the group headers already say. */
-  meta: (e: HandbookEntry, hb: HandbookIndex) => string | undefined;
+  meta: (e: WikiSummary, hb: WikiIndex) => string | undefined;
 }
 
-export const byName = (a: HandbookEntry, b: HandbookEntry) =>
+export const byName = (a: WikiSummary, b: WikiSummary) =>
   a.name.localeCompare(b.name, "pl");
 
-const parentHead = (key: string, hb: HandbookIndex): FinderGroupHead => {
+const parentHead = (key: string, hb: WikiIndex): FinderGroupHead => {
   const p = key ? hb.byId.get(key) : undefined;
   return p ? { title: entryTitle(hb, p), linkId: p.id } : { title: "Inne" };
 };
@@ -78,7 +77,7 @@ const join = (...parts: Array<string | false | undefined | null>) =>
  * Class name for a `classId`. Advanced-book talents point at ids with no class entry ("class:rycerz_smierci"):
  * fall back to the class path with that slug ("Rycerz Śmierci"), then to the slug itself.
  */
-function classLabel(hb: HandbookIndex, id: string): string {
+function classLabel(hb: WikiIndex, id: string): string {
   const own = hb.byId.get(id)?.name;
   if (own) return own;
   const slug = id.replace(/^class:/, "");
@@ -91,18 +90,18 @@ function classLabel(hb: HandbookIndex, id: string): string {
 }
 
 /** Group header for a class key: its name, a link to it and its crest. */
-const classHead = (hb: HandbookIndex, id: string): FinderGroupHead => ({
+const classHead = (hb: WikiIndex, id: string): FinderGroupHead => ({
   title: classLabel(hb, id),
   linkId: hb.byId.has(id) ? id : undefined,
   emblem: classEmblem(hb, id)?.image,
 });
 
-const classIdOf = (e: HandbookEntry) =>
+const classIdOf = (e: WikiSummary) =>
   "classId" in e && e.classId ? e.classId : "";
 const ADVANCED = "zaawansowane";
 
 /** Book order of the core classes; ids without a class entry (advanced books) after them, by name. */
-function byClass(a: string, b: string, hb: HandbookIndex): number {
+function byClass(a: string, b: string, hb: WikiIndex): number {
   const classes = hb.byKind.get("class") ?? [];
   const rank = (id: string) => {
     const i = classes.findIndex((c) => c.id === id);
@@ -114,7 +113,7 @@ function byClass(a: string, b: string, hb: HandbookIndex): number {
   );
 }
 const classLevel = (
-  keyOf: (e: HandbookEntry, hb: HandbookIndex) => string = classIdOf,
+  keyOf: (e: WikiSummary, hb: WikiIndex) => string = classIdOf,
 ): FinderLevelDef => ({
   keyOf: (e, hb) => keyOf(e, hb) || ADVANCED,
   headOf: (k, hb) =>
@@ -126,13 +125,13 @@ const parentLevel = (sort?: FinderLevelDef["sort"]): FinderLevelDef => ({
   headOf: parentHead,
   sort,
 });
-const byParentName = (a: string, b: string, hb: HandbookIndex) =>
+const byParentName = (a: string, b: string, hb: WikiIndex) =>
   parentHead(a, hb).title.localeCompare(parentHead(b, hb).title, "pl");
 
 /* ---------- abilities: source › school/race/creature › circle, name ---------- */
 
 /** Where an ability comes from: its class (via school), "advanced books", or race/origin/creature/other. */
-function abilitySource(e: HandbookEntry, hb: HandbookIndex): string {
+function abilitySource(e: WikiSummary, hb: WikiIndex): string {
   const parent = e.parentId ? hb.byId.get(e.parentId) : undefined;
   if (parent?.kind === "abilitySchool") return parent.classId || ADVANCED;
   if (
@@ -152,15 +151,15 @@ const SOURCE_LABELS: Record<string, string> = {
 };
 /** Classes (book order) first, then advanced books, races, origins, creatures, the rest. */
 const SOURCE_TAIL = [ADVANCED, "race", "origin", "creature", "inne"];
-const bySource = (a: string, b: string, hb: HandbookIndex) => {
+const bySource = (a: string, b: string, hb: WikiIndex) => {
   const ta = SOURCE_TAIL.indexOf(a);
   const tb = SOURCE_TAIL.indexOf(b);
   if (ta < 0 && tb < 0) return byClass(a, b, hb);
   return ta - tb;
 };
-const circleOf = (e: HandbookEntry) =>
+const circleOf = (e: WikiSummary) =>
   e.kind === "ability" && e.circle ? String(e.circle) : "";
-const puOf = (e: HandbookEntry) =>
+const puOf = (e: WikiSummary) =>
   e.puCost === undefined ? undefined : `${e.puCost} PU`;
 
 const ability: KindFinderConfig = {
@@ -190,7 +189,7 @@ const ability: KindFinderConfig = {
 };
 
 /** The parent (table, tier…) a group's entries all come from, if exactly one. */
-const singleParent = (items: HandbookEntry[]) => {
+const singleParent = (items: WikiSummary[]) => {
   const ids = new Set(items.map((e) => e.parentId));
   const [only] = ids;
   return ids.size === 1 ? only : undefined;
@@ -198,7 +197,7 @@ const singleParent = (items: HandbookEntry[]) => {
 
 /* ---------- talents: class › tier level, name ---------- */
 
-const levelOf = (e: HandbookEntry) =>
+const levelOf = (e: WikiSummary) =>
   "level" in e && typeof e.level === "number" ? String(e.level) : "";
 
 const talent: KindFinderConfig = {
@@ -221,7 +220,7 @@ const talent: KindFinderConfig = {
 
 /* ---------- creatures, keywords: book sections, name ---------- */
 
-const sectionOf = (e: HandbookEntry) => groupOf(e) ?? "";
+const sectionOf = (e: WikiSummary) => groupOf(e) ?? "";
 
 const creature: KindFinderConfig = {
   placeholder: "Szukaj istoty: wilk, imp, golem…",
@@ -236,9 +235,9 @@ const creature: KindFinderConfig = {
 };
 
 /** Keywords sit under a rule (parent) and, for ability keywords, a `group` inside it. */
-const keywordSection = (e: HandbookEntry) =>
+const keywordSection = (e: WikiSummary) =>
   `${e.parentId ?? ""}|${groupOf(e) ?? ""}`;
-const keywordHead = (k: string, hb: HandbookIndex): FinderGroupHead => {
+const keywordHead = (k: string, hb: WikiIndex): FinderGroupHead => {
   const [parentId, group] = k.split("|") as [string, string];
   if (group) return { ...groupLabel(group), linkId: parentId || undefined };
   return parentHead(parentId, hb);
@@ -286,7 +285,7 @@ const abilitySchool: KindFinderConfig = {
 
 /* ---------- recipes, items: category (book order), name ---------- */
 
-const categoryOf = (e: HandbookEntry) =>
+const categoryOf = (e: WikiSummary) =>
   ("category" in e && typeof e.category === "string" && e.category.trim()) ||
   "inne";
 
@@ -311,7 +310,7 @@ const item: KindFinderConfig = {
       linkOfItems: singleParent,
     },
   ],
-  meta: (e) => (e.kind === "item" ? itemMetaLine(e) : undefined),
+  meta: (e) => e.itemMeta,
 };
 
 /* ---------- tables: book section, book order ---------- */
@@ -371,7 +370,7 @@ const TABLE_SECTION_HEADS: Record<string, FinderGroupHead> = {
   ...Object.fromEntries(TABLE_PAGE_SECTIONS.map((s) => [s.key, s.head])),
 };
 
-function tableSection(e: HandbookEntry, hb: HandbookIndex): string {
+function tableSection(e: WikiSummary, hb: WikiIndex): string {
   const parent = e.parentId ? hb.byId.get(e.parentId) : undefined;
   if (parent) return TABLE_PARENT_SECTIONS[parent.kind] ?? "inne";
   return (
@@ -384,18 +383,20 @@ function tableSection(e: HandbookEntry, hb: HandbookIndex): string {
  * What a table belongs to: its parent, else (for the catch-all section) the path option / ability / rule that
  * links it. Left out when it only repeats the table's name; equipment tables don't name the odd linking option.
  */
-function tableOwner(e: HandbookEntry, hb: HandbookIndex): string | undefined {
+function tableOwner(e: WikiSummary, hb: WikiIndex): string | undefined {
   const owner =
     (e.parentId ? hb.byId.get(e.parentId) : undefined) ??
     (tableSection(e, hb) === "inne"
-      ? backrefs(hb, e.id).find((r) =>
-          ["pathOption", "ability", "talent", "rule"].includes(r.kind),
-        )
+      ? hb.backrefs
+          .get(e.id)
+          ?.find((r) =>
+            ["pathOption", "ability", "talent", "rule"].includes(r.kind),
+          )
       : undefined);
   if (!owner) return undefined;
   const label =
     owner.kind === "pathOption"
-      ? [hb.byId.get(owner.classPathId)?.name, owner.name]
+      ? [owner.classPathId && hb.byId.get(owner.classPathId)?.name, owner.name]
           .filter(Boolean)
           .join(": ")
       : entryTitle(hb, owner);
@@ -417,9 +418,7 @@ const table: KindFinderConfig = {
   meta: (e, hb) =>
     join(
       tableOwner(e, hb),
-      e.kind === "table" &&
-        e.rows.length > 0 &&
-        plural(e.rows.length, ROW_FORMS),
+      e.rowCount ? plural(e.rowCount, ROW_FORMS) : undefined,
     ),
 };
 
@@ -450,19 +449,16 @@ const chapterLevel = (chapters: Chapter[]): FinderLevelDef => {
   };
 };
 
-const byPage = (a: HandbookEntry, b: HandbookEntry) => a.page - b.page;
+const byPage = (a: WikiSummary, b: WikiSummary) => a.page - b.page;
 
 /**
  * Quest reward, snippet, or for an entry with no text of its own what it holds: "12 istot" (a summon list),
  * "3 receptury".
  * Children first, else the entries it links.
  */
-function textOrContents(
-  e: HandbookEntry,
-  hb: HandbookIndex,
-): string | undefined {
+function textOrContents(e: WikiSummary, hb: WikiIndex): string | undefined {
   // Quest steps (Kowal: Adept…) read best by what they give.
-  if ("quest" in e && e.quest?.reward) return `Nagroda: ${e.quest.reward}`;
+  if (e.questReward) return `Nagroda: ${e.questReward}`;
   const line = entryMetaLine(e, hb);
   if (line) return line;
   const kids = hb.children.get(e.id) ?? [];
@@ -547,7 +543,7 @@ const supplement: KindFinderConfig = {
 
 /* ---------- classes, skills, ingredients: book order ---------- */
 
-const field = (e: HandbookEntry, key: string) =>
+const field = (e: WikiSummary, key: string) =>
   ("fields" in e && e.fields?.[key]?.trim()) || undefined;
 
 const klass: KindFinderConfig = {
@@ -569,7 +565,7 @@ const skill: KindFinderConfig = {
   placeholder: "Szukaj umiejętności: unik, akrobatyka…",
   levels: [
     {
-      keyOf: (e) => (e.kind === "skill" ? e.category : ""),
+      keyOf: (e) => (e.kind === "skill" ? (e.category ?? "") : ""),
       headOf: (k, hb) => ({
         title: SKILL_CATEGORIES[k] ?? "Inne",
         linkId: hb.byId.has(`rule:umiejetnosci:${k}`)
@@ -581,7 +577,7 @@ const skill: KindFinderConfig = {
   sortItems: byPage,
   meta: (e) =>
     e.kind === "skill"
-      ? join(e.characteristics.join(" / "), snippet(e, 90))
+      ? join(e.characteristics?.join(" / "), snippet(e, 90))
       : undefined,
 };
 

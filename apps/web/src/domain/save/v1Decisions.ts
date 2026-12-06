@@ -1,7 +1,7 @@
 /**
  * Why: v1 records and saves v2/v3 store path and talent decisions by v1 option id; save v4 and the
  * engine use handbook ids. This pure mapping reads only the frozen id map
- * (`idMap.generated.json` › pathOptions, talents) and the handbook level-up index, never the
+ * (`idMapData.ts` › pathOptions, talents) and the handbook level-up index, never the
  * deleted v1 rule data:
  * - A v1 path option maps to its handbook option(s); only those at a level with a choice are
  *   stored (a level without one gives all of its options anyway).

@@ -9,7 +9,6 @@
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { EmptyState, TextInput, Title } from "@/ui";
-import type { HandbookEntry } from "@wrpg/handbook";
 import { Search } from "lucide-react";
 import {
   Fragment,
@@ -27,18 +26,15 @@ import {
   PageRef,
 } from "../components/Entry";
 import { KindIcon, kindGroup } from "../components/KindMarker";
+import { WikiNotFound } from "../components/WikiNotFound";
 import { entryMetaLine } from "../lib/entryMeta";
-import {
-  type HandbookIndex,
-  entryTitle,
-  groupLabel,
-  groupOf,
-} from "../lib/handbook";
+import { entryTitle, groupLabel, groupOf } from "../lib/handbook";
 import { KIND_LABELS, kindFromSlug } from "../lib/kinds";
-import { useHandbook } from "../lib/loadHandbook";
 import { buildSearchDocs, search } from "../lib/search";
+import { type WikiIndex, wikiIndex } from "../lib/wikiIndex";
+import type { WikiSummary } from "../lib/wikiSummary";
 import { WikiFinderPage } from "./WikiFinderPage";
-import { Crumbs, WikiLoading, WikiNotFound } from "./WikiShared";
+import { Crumbs } from "./WikiShared";
 import { KIND_FINDERS } from "./kindFinders";
 import s from "./wiki.module.css";
 
@@ -49,12 +45,12 @@ interface Subgroup {
   key: string;
   title?: string;
   note?: string;
-  items: HandbookEntry[];
+  items: WikiSummary[];
 }
 
 interface Group {
   key: string;
-  parent?: HandbookEntry;
+  parent?: WikiSummary;
   /** Heading for parentless groups (from `group`, or "Inne"). */
   title?: string;
   note?: string;
@@ -63,7 +59,7 @@ interface Group {
 }
 
 /** Parent → `group` sub-heading → entries, all in reading order. */
-function groupEntries(hb: HandbookIndex, entries: HandbookEntry[]): Group[] {
+function groupEntries(hb: WikiIndex, entries: WikiSummary[]): Group[] {
   const map = new Map<string, Group>();
   for (const e of entries) {
     const group = groupOf(e);
@@ -99,7 +95,7 @@ function groupEntries(hb: HandbookIndex, entries: HandbookEntry[]): Group[] {
 export function WikiKindPage() {
   const { kindSlug } = useParams();
   const kind = kindFromSlug(kindSlug);
-  const hb = useHandbook();
+  const hb = wikiIndex;
   const [filter, setFilter] = useState("");
   const deferredFilter = useDeferredValue(filter.trim());
   // Finder kinds set their own title (the open entry).
@@ -108,11 +104,18 @@ export function WikiKindPage() {
     !(kind && KIND_FINDERS[kind]),
   );
 
+  const finder = kind ? KIND_FINDERS[kind] : undefined;
   const all = useMemo(
-    () => (hb && kind ? (hb.byKind.get(kind) ?? []) : []),
+    () => (kind ? (hb.byKind.get(kind) ?? []) : []),
     [hb, kind],
   );
-  const docs = useMemo(() => buildSearchDocs(all, hb?.aliases), [all, hb]);
+  const docs = useMemo(
+    () =>
+      deferredFilter && !finder
+        ? buildSearchDocs(all, undefined, hb.searchText)
+        : [],
+    [all, hb, deferredFilter, finder],
+  );
   const visible = useMemo(
     () =>
       deferredFilter
@@ -121,7 +124,6 @@ export function WikiKindPage() {
     [all, docs, deferredFilter],
   );
   const groups = useMemo<Group[]>(() => {
-    if (!hb) return [];
     if (deferredFilter)
       return [
         {
@@ -146,8 +148,6 @@ export function WikiKindPage() {
   const shownGroups = allGroups ? groups : groups.slice(0, FIRST_GROUPS);
 
   if (!kind) return <WikiNotFound what={kindSlug ?? ""} />;
-  if (!hb) return <WikiLoading />;
-  const finder = KIND_FINDERS[kind];
   if (finder)
     return <WikiFinderPage key={kind} kind={kind} hb={hb} config={finder} />;
 

@@ -1,7 +1,8 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { CHARACTER_IDENTITIES, isClassPathId } from "@/types/enums";
 import { describe, expect, it } from "vitest";
+import { loadContent } from "../../../../../packages/handbook/scripts/load-content.ts";
 import {
   CLASS_IDS,
   HERO_ART,
@@ -14,10 +15,6 @@ import {
 } from "./handbookArt";
 
 const publicDir = path.resolve(import.meta.dirname, "../../../public");
-const dataDir = path.resolve(
-  import.meta.dirname,
-  "../../../../../packages/handbook/data",
-);
 const missing = (srcs: string[]) =>
   srcs.filter((src) => !existsSync(path.join(publicDir, src)));
 
@@ -38,13 +35,7 @@ describe("home page art", () => {
   });
 
   it("links races and classes to existing handbook entries", () => {
-    const ids = new Set<string>();
-    for (const file of readdirSync(dataDir).filter((f) =>
-      f.endsWith(".json"),
-    )) {
-      const chunk = JSON.parse(readFileSync(path.join(dataDir, file), "utf8"));
-      for (const entry of chunk.entries ?? chunk) ids.add(entry.id);
-    }
+    const ids = new Set(loadContent().entries.map((entry) => entry.id));
     const wanted = [
       ...Object.values(RACE_ART).map((r) => r.entryId),
       ...CLASS_IDS,

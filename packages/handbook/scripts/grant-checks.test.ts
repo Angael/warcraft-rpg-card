@@ -1,8 +1,8 @@
 /**
- * Fixture tests for ./grant-checks.ts. Why: grants.json is hand data the engine trusts; these pin
+ * Fixture tests for ./grant-checks.ts. Why: inline grants feed the engine; these pin
  * the source check (a grant must be stated in its entry) and the completeness check (a stated rank
  * must be curated or explained), so a loosened matcher fails here. The real-data run is in
- * entry-checks.test.ts (validate.ts includes grants.json). Run with pnpm --filter @wrpg/handbook test.
+ * entry-checks.test.ts (validate.ts checks the inline grants). Run with pnpm --filter @wrpg/handbook test.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";

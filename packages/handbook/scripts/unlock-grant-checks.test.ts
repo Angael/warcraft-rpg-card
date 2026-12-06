@@ -3,7 +3,7 @@
  * ability-modification grants are hand data the engine trusts; these pin that each one must be
  * stated in its entry (book, circle III, recipe count, ability name, every op number, rename,
  * verbatim note) and that book-access wording is either granted or explained. The real-data run is
- * entry-checks.test.ts (validate.ts includes grants.json).
+ * entry-checks.test.ts (validate.ts checks the inline grants).
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";

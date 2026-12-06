@@ -40,7 +40,7 @@ import type {
   SaveMigrationInfo,
 } from "@/types/saveMigration";
 import type { Ability } from "@/types/schemas";
-import KNOWN_V1_ABILITY_EDITS from "./knownV1AbilityEdits.json";
+import { KNOWN_V1_ABILITY_EDITS } from "./knownV1AbilityEdits";
 import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
@@ -393,7 +393,7 @@ const coveringSource = (
   field: string,
   sources: ReadonlySet<string>,
 ): string | undefined =>
-  KNOWN_V1_ABILITY_EDITS.edits.find(
+  KNOWN_V1_ABILITY_EDITS.find(
     (edit) =>
       edit.abilityId === abilityId &&
       edit.field === field &&

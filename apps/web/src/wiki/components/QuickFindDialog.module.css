@@ -102,13 +102,3 @@
     display: none;
   }
 }
-
-.retry {
-  border: 0;
-  background: none;
-  padding: 0;
-  color: var(--mantine-color-orange-7);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}

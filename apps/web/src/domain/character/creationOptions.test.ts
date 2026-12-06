@@ -1,7 +1,6 @@
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
-import type { HandbookChunk, LabeledFields } from "@wrpg/handbook";
+import type { LabeledFields } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
+import { loadContent } from "../../../../../packages/handbook/scripts/load-content.ts";
 import {
   classOptions,
   creationChoicesOf,
@@ -12,18 +11,11 @@ import {
   startingSize,
 } from "./creationOptions";
 
-const DATA_DIR = join(__dirname, "../../../../../packages/handbook/data");
 const FIELDS = new Map<string, LabeledFields | undefined>(
-  readdirSync(DATA_DIR)
-    .filter((file) => file.endsWith(".json"))
-    .flatMap((file) =>
-      (
-        JSON.parse(readFileSync(join(DATA_DIR, file), "utf8")) as HandbookChunk
-      ).entries.map(
-        (entry) =>
-          [entry.id, "fields" in entry ? entry.fields : undefined] as const,
-      ),
-    ),
+  loadContent().entries.map((entry) => [
+    entry.id,
+    "fields" in entry ? entry.fields : undefined,
+  ]),
 );
 
 describe("creation options", () => {

@@ -1,7 +1,7 @@
 /**
  * Public entry of @wrpg/handbook. Exposes entry types and slug helper.
- * Data loading and the search index live in apps/web/src/wiki (lazy-loaded by the web app).
- * Engine rule data (grants.json) is imported directly as `@wrpg/handbook/grants.json`.
+ * The catalog (entries, grants, mechanics, ability text) is computed from content at import and
+ * loaded eagerly; the wiki index and search live in apps/web/src/wiki.
  */
 export * from "./types.ts";
 export * from "./grants.ts";
@@ -10,3 +10,11 @@ export { slugify } from "./slug.ts";
 export { LINK_MARKUP, linkTargets, stripLinks } from "./links.ts";
 export { CIRCLE_DEFAULT_PU, abilityPuPrice } from "./abilityPrice.ts";
 export { deriveMechanics, effectiveMechanics } from "./mechanics.ts";
+export * from "./content.ts";
+export { SEARCH_ALIASES } from "../content/searchAliases.ts";
+export {
+  ABILITY_TEXT_INDEX,
+  HANDBOOK_ENTRIES,
+  ENGINE_ABILITY_INDEX,
+  HANDBOOK_GRANTS,
+} from "./catalog.ts";

@@ -1,6 +1,6 @@
 /**
  * Why: the creation wizard's steps (race, origin, class, path, characteristics, summary), all read
- * from the handbook: lists from the identity index, effects and picks from grants.json, prose and
+ * from the handbook: lists from the identity index, effects and picks from HANDBOOK_GRANTS, prose and
  * fields from the lazily loaded entry data.
  * Use in: CharacterCreationWizard (which owns the state).
  */
@@ -87,7 +87,7 @@ const PathLevelOne = ({ pathId }: { pathId: string }) => {
 export interface WizardStepContentProps {
   active: number;
   setActive: (index: number) => void;
-  /** Handbook entry prose by id; undefined while the handbook loads. */
+  /** Handbook entry prose by id; undefined for ids without an entry. */
   prose: (entryId: string) => IdentityProse | undefined;
   raceId: string;
   onRaceChange: (raceId: string) => void;

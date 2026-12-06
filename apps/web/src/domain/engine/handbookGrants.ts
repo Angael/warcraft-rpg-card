@@ -1,6 +1,6 @@
 /**
  * Why: grants rebuilt from choices (#35 "Grants rebuilt from choices", skills, characteristics
- * and resources areas). Reads the handbook's engine rule data (@wrpg/handbook/grants.json) for
+ * and resources areas). Reads the handbook's engine rule data (HANDBOOK_GRANTS from @wrpg/handbook) for
  * the entries a character's choices point at (race, origin, class, path options, talents, owned
  * abilities) and returns the grants per source: skill grants (ranks, rank increases, chance
  * bonuses) and numeric bonuses (characteristics, resource maxima, destiny points, movement,
@@ -19,15 +19,14 @@ import {
   type GrantChoiceOption,
   type GrantPointPool,
   type GrantResource,
-  type HandbookGrants,
+  HANDBOOK_GRANTS,
   type StatGrant,
   choiceKey,
   isStatGrant,
 } from "@wrpg/handbook";
-import GRANTS_FILE from "@wrpg/handbook/grants.json";
 import type { SkillContribution } from "./skills";
 
-const GRANTS = (GRANTS_FILE as HandbookGrants).grants;
+const GRANTS = HANDBOOK_GRANTS.grants;
 
 /** Abilities a race or origin gives (`ability` grants): they count only through it. */
 const ENTRY_GRANTED_ABILITIES: ReadonlySet<string> = new Set(

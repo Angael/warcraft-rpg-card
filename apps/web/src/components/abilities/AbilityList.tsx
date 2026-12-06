@@ -13,6 +13,8 @@ export interface AbilityListItem {
   ability: ResolvedAbility;
   /** A custom ability (no catalog entry). */
   isCustom?: boolean;
+  /** Granted by a race/class/path and not bought: no remove action. */
+  grantedOnly?: boolean;
   /** Engine view (#35): effective name, mechanics, modifications, legacy mark. */
   derived?: DerivedAbilityView;
 }
@@ -64,6 +66,7 @@ function AbilityGroupItems({
       readOnly={battle || item.index < 0}
       noteEditable
       isCustom={item.isCustom}
+      grantedOnly={item.grantedOnly}
       onEdit={onEdit}
       variant={battle ? "battle" : "default"}
       values={values}

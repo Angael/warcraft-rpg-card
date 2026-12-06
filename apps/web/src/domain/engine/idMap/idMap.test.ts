@@ -1,9 +1,8 @@
-import { readFileSync, readdirSync } from "node:fs";
-import path from "node:path";
-import FROZEN from "@/domain/save/v1/idMap.generated.json";
-import SKILL_KEYS from "@/domain/save/v1/skillKeys.json";
+import { V1_ID_MAP as FROZEN } from "@/domain/save/v1/idMapData";
+import { V1_SKILL_KEYS as SKILL_KEYS } from "@/domain/save/v1/skillKeysData";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { describe, expect, it } from "vitest";
+import { loadContent } from "../../../../../../packages/handbook/scripts/load-content.ts";
 import dalinar from "../../character/__fixtures__/v1-saves/dalinar.json";
 import sali from "../../character/__fixtures__/v1-saves/sali.json";
 import zhaara from "../../character/__fixtures__/v1-saves/zhaara.json";
@@ -15,25 +14,10 @@ import {
 } from "./curated";
 import { type IdMapCategory, mapV1Id } from "./idMap";
 
-const { $comment: _comment, pathOptions, unmatched, ...mappings } = FROZEN;
-
-const HANDBOOK_DIR = path.resolve(
-  import.meta.dirname,
-  "../../../../../../packages/handbook/data",
-);
-
-const loadHandbook = (): { id: string }[] =>
-  readdirSync(HANDBOOK_DIR)
-    .filter((file) => file.endsWith(".json"))
-    .sort()
-    .flatMap(
-      (file) =>
-        JSON.parse(readFileSync(path.join(HANDBOOK_DIR, file), "utf8"))
-          .entries as { id: string }[],
-    );
+const { pathOptions, unmatched, ...mappings } = FROZEN;
 
 describe("v1 → handbook id map (#35)", () => {
-  const handbookIds = new Set(loadHandbook().map((entry) => entry.id));
+  const handbookIds = new Set(loadContent().entries.map((entry) => entry.id));
 
   it("includes the curated mappings", () => {
     for (const [category, entries] of Object.entries(CURATED)) {

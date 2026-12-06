@@ -21,10 +21,8 @@ import {
   CHARACTERISTICS,
   CHARACTER_IDENTITIES,
 } from "@/types/enums";
-import type { AbilityTextIndex } from "@wrpg/handbook";
-import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
-import GRANTS_FILE from "@wrpg/handbook/grants.json";
-import ID_MAP from "./v1/idMap.generated.json";
+import { ABILITY_TEXT_INDEX, HANDBOOK_GRANTS } from "@wrpg/handbook";
+import { V1_ID_MAP as ID_MAP } from "./v1/idMapData";
 
 const SEPARATOR = /([:/,])/;
 /** Game values (ranks, chances, maxima, levels); longer digit runs may be anything. */
@@ -32,9 +30,7 @@ const SMALL_NUMBER = /^-?\d{1,4}(\.\d{1,2})?$/;
 
 const idMapIds = (): string[] =>
   Object.entries(ID_MAP).flatMap(([category, entries]) =>
-    category === "$comment" ||
-    category === "recipes" ||
-    category === "ingredients"
+    category === "recipes" || category === "ingredients"
       ? []
       : Object.entries(entries as Record<string, string | string[]>).flatMap(
           ([v1Id, mapped]) => [v1Id, ...[mapped].flat()],
@@ -52,8 +48,8 @@ const handbookGrantIds = (): string[] => {
       }
     }
   };
-  ids.push(...Object.keys(GRANTS_FILE.grants));
-  walk(GRANTS_FILE.grants);
+  ids.push(...Object.keys(HANDBOOK_GRANTS.grants));
+  walk(HANDBOOK_GRANTS.grants);
   return ids;
 };
 
@@ -61,7 +57,7 @@ const handbookGrantIds = (): string[] => {
 // path and talent sources) and alchemy quests. v1 path/talent option ids are
 // in the id map.
 const ruleDataOptionIds = (): string[] => {
-  const index = TEXT_INDEX as unknown as AbilityTextIndex;
+  const index = ABILITY_TEXT_INDEX;
   return [
     ...Object.keys(index.classPaths),
     ...Object.keys(index.pathLevels),

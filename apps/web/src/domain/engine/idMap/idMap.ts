@@ -1,16 +1,16 @@
-import GENERATED from "@/domain/save/v1/idMap.generated.json";
 /**
  * Why: translate v1 persisted ids (abilities, races, paths, skills...) to the
  * handbook ids the new engine uses (#35 decision 3: ids follow the wiki).
  * Use in: save migration and compatibility lookups for persisted IDs.
  * The checked-in ID map is frozen and no longer regenerated.
  */
+import {
+  V1_ID_MAP as GENERATED,
+  type V1IdMapCategory,
+} from "@/domain/save/v1/idMapData";
 import { UNMAPPED } from "./curated";
 
-export type IdMapCategory = Exclude<
-  keyof typeof GENERATED,
-  "$comment" | "pathOptions" | "unmatched"
->;
+export type IdMapCategory = V1IdMapCategory;
 
 const MAPS: Record<IdMapCategory, Readonly<Record<string, string>>> = GENERATED;
 const PATH_OPTIONS: Readonly<Record<string, readonly string[]>> =

@@ -1,8 +1,7 @@
 # Handbook extraction guide (for extraction agents)
 
-You transcribe **one chunk** (a page range) of the Warcraft RPG 10.1.0 handbook into
-`packages/handbook/data/<chunkId>.json`, a `HandbookChunk` as typed in `packages/handbook/src/types.ts`.
-Read `types.ts` fully first. This is data entry: do not write or change any code.
+Transcribe the assigned pages of the Warcraft RPG 10.1.0 handbook into the relevant domain files
+under `packages/handbook/content/`. Read `FORMAT.md`, `src/content.ts`, and `src/types.ts` before editing.
 
 ## Inputs
 - `packages/handbook/.pages/NNN.txt` — page NNN text in reading order (primary source).
@@ -10,7 +9,7 @@ Read `types.ts` fully first. This is data entry: do not write or change any code
 - If `.pages/` is missing run: `node packages/handbook/scripts/pages.ts`.
 
 ## Golden rules
-1. **Lossless.** Every sentence on your pages must end up in some entry's `text` (or a structured field, or `leftovers`).
+1. **Lossless.** Every sentence on your pages must end up in some entry's `text` (or a structured field, or an unpublished source excerpt in `meta.ts`).
    Do not summarize, shorten, translate, or fix typos. Keep Polish characters and the exact numbers.
 2. **One entry per heading-level thing** (rule section, race, origin, path, path level, option, ability, talent, creature, table, item, recipe...).
 3. `text` = the entry's own body text. Do not repeat the heading line. Do not include text of child entries in the parent.
@@ -19,7 +18,7 @@ Read `types.ts` fully first. This is data entry: do not write or change any code
    Follow `FORMAT.md` for markup and field placement.
 5. Skip only: page footers `Strona | N`, empty pages, and the legal notice header/footer.
 6. Pages: `page` = page where the heading is; `pageEnd` only when the entry continues to later pages.
-7. If something can't be placed, put it in `leftovers` with the page and a short reason. Better leftovers than lost text.
+7. If something can't be placed, record the excerpt in the relevant range’s `leftovers` in `meta.ts` with the page and a short reason. Better leftovers than lost text.
 8. Valid JSON only (escape `"` inside strings as `\"`; Polish quotes „ ” can stay as-is).
 
 ## IDs (deterministic — follow exactly)
@@ -50,7 +49,7 @@ Example: `slug("Łowca Głów") = "lowca_glow"`, `slug("Specjalizacja: Topory") 
 
 Class slugs (fixed): `wojownik, paladyn, lowca, lotr, kaplan, mnich, druid, szaman, czarnoksieznik, mag, majster`.
 If a path/ability/option has no explicit name (e.g. "+2 STR, +2 CHA"), use `opt_<n>` in the **id** (n = 1-based position in the level) and set `name` to the option text itself (e.g. name "+2 STR, +2 CHA").
-If two ids would collide inside your chunk, append `_2`, `_3`.
+If two ids would collide in the handbook, append `_2`, `_3`.
 
 ## Per-kind hints
 - **Path pages**: `classPath` entry (intro text, if any) → one `pathLevel` per "Poziom N:" (with `choose` from "Wybierz N z poniższych") → one `pathOption` per bullet/option. Granted (non-choice) lines are options too.
@@ -58,11 +57,10 @@ If two ids would collide inside your chunk, append `_2`, `_3`.
 - **Talents**: `TALENTY X` / `POZIOM 5` → one `talentTier`, numbered talents `1. „Name” (pasywna) – ...` → `talent` entries.
 - **Creatures**: stat lines (`Życie: 11 [istota średnia]`, WS, BS, Pancerz, ...) → `stats` (key = label, value = verbatim rest), size from the brackets, attacks/abilities → `actions`.
 - **Tables**: `columns` = header cells, `rows` = one array per row, every row same length (pad with ""). Use the `.layout.txt` file. Put any prose around the table in `text`.
-- **Races/origins**: race intro + rules → `race`; each origin/subrace heading (e.g. "KRÓLESTWA WSCHODU") → `origin` with `parentId` = race id. Bonus lines (cechy, umiejętności, zdolności) → keep in `text`; optional `fields`.
+- **Races/origins**: race intro + rules → `race`; each origin/subrace heading (e.g. "KRÓLESTWA WSCHODU") → `origin` nested under the race. Bonus lines (cechy, umiejętności, zdolności) → keep in `text`; optional `fields`.
 - `refs`: optional; add only ids you are confident about.
 
 ## Done criteria
 Run `node packages/handbook/scripts/validate.ts <chunkId>` and fix until it prints 0 errors for your chunk
-(coverage ≥ 90% of words per page; "parentId not found" warnings for parents in other chunks are fine).
-Do not edit any file other than your `data/<chunkId>.json`.
-Final message: chunk id, entry count, validator summary line, and anything you were unsure about.
+(coverage ≥ 90% of words per page), then regenerate the indexes as described in `FORMAT.md`.
+Report the page range, edited domain files, entry count, validator summary, and any unresolved questions.

@@ -3,7 +3,7 @@
  * only as text (new FORMAT.md data moves them out); these pure helpers derive what the UI shows either way:
  * stat fields, PU cost / requirements / quest with a parse-at-render fallback, body text without those
  * duplicates, creature blocks and table notes without the flattened table dump.
- * Use in: wiki entry renderers and quick-find previews.
+ * Use in: wiki summaries and snippets, entry renderers and quick-find previews.
  * Keep out: rules logic and DOM code.
  */
 import {

@@ -1,5 +1,5 @@
 /**
- * Why: one handbook path option or talent as a card: name, activation, effect chips (grants.json)
+ * Why: one handbook path option or talent as a card: name, activation, effect chips (HANDBOOK_GRANTS)
  * and its text (ability-text index, link markup stripped like every ability card). With
  * `onToggle` it is a selectable choice in the pick dialog.
  * Use in: the class tab's path level and talent cards and the pick dialog.

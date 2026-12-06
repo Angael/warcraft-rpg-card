@@ -4,8 +4,10 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 
 ## Layout (pnpm workspace)
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
-- `packages/handbook` — handbook JSON (`data/`), types, validator (`node packages/handbook/scripts/validate.ts`).
-- Wiki code: `apps/web/src/wiki` (lazy chunk). Never import `wiki/lib/loadHandbook` or handbook entry data (`packages/handbook/data`) from eager sheet code. Exceptions, imported directly: engine rule data (`@wrpg/handbook/grants.json`, hand-curated) and the generated indexes `@wrpg/handbook/abilities.json` (mechanics) and `@wrpg/handbook/ability-text.json` (ability/talent/path option text for cards and the buy book).
+- `packages/handbook` — handbook domain files (`content/`), types, validator (`node packages/handbook/scripts/validate.ts`).
+- Content files are typed TS modules (`const data: RaceFile = {...}; export default data;`, file types in `packages/handbook/src/content.ts`), listed in `content/index.ts` (`CONTENT_FILES`); typecheck checks their shape. Never add JSON rule data.
+- Handbook data comes from `@wrpg/handbook` (`CONTENT_FILES` and the catalog `packages/handbook/src/catalog.ts` computes at import: `HANDBOOK_ENTRIES`, `HANDBOOK_GRANTS`, `ENGINE_ABILITY_INDEX`, `ABILITY_TEXT_INDEX`, `SEARCH_ALIASES`), loaded eagerly everywhere (sheet, wizard, wiki); no JSON rule data, no dynamic imports of handbook data.
+- Wiki code: `apps/web/src/wiki` (route code-split only). Its indexes are built once at import: `wiki/lib/handbookIndex.ts` (full entries) and `wiki/lib/wikiIndex.ts` (listing summaries).
 - Handbook text links: `[[visible text|kind:entry_id]]` for manual wiki links (inflections, unquoted terms); see `packages/handbook/FORMAT.md` › Entry links. Parser: `packages/handbook/src/links.ts`.
 - Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`.
 
@@ -47,7 +49,7 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 
 ## Abilities, schools, paths
 - Saves store handbook ids only: abilities (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`), `pathOptionIds`, `talentIds`, identities. v1 ids exist only in the save migrators.
-- Anything an entry gives the character is a grant in the handbook (`packages/handbook/grants.json`), not app code.
+- Define character grants inline on their entries in `packages/handbook/content/`.
 
 ## Validation commands
 - Package manager: `pnpm`.

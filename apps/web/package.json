@@ -45,6 +45,7 @@
     "@types/react-dom": "^19.2.3",
     "@typescript/native-preview": "^7.0.0-dev.20250906.1",
     "@vitejs/plugin-react": "^6.3.0",
+    "happy-dom": "^21.0.4",
     "storybook": "11.0.0-rc.1",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

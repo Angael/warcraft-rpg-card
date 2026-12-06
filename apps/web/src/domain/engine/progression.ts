@@ -1,6 +1,6 @@
 /**
  * Why: the level-up structure of every class path and talent tree, read from the handbook's eager
- * index (`@wrpg/handbook/ability-text.json` › classPaths / pathLevels / talentTiers), so the
+ * index (`ABILITY_TEXT_INDEX` › classPaths / pathLevels / talentTiers), so the
  * engine, the level-up dialog and the class tab share one reading of "what a level gives":
  * - A path level with `choose` gives the options the player picked (save: `pathOptionIds`).
  * - A path level without `choose` gives all of its options once the character reaches it.
@@ -13,17 +13,16 @@
  * Keep out: grant effects (./handbookGrants.ts, ./handbookUnlocks.ts) and state changes.
  */
 import { isClassPathId } from "@/types/enums";
-import type {
-  AbilityTextIndex,
-  ClassPathIndexEntry,
-  Grant,
-  PathLevelIndexEntry,
-  TalentTierIndexEntry,
+import {
+  ABILITY_TEXT_INDEX,
+  type ClassPathIndexEntry,
+  type Grant,
+  type PathLevelIndexEntry,
+  type TalentTierIndexEntry,
 } from "@wrpg/handbook";
-import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
 import { handbookGrantsFor } from "./handbookGrants";
 
-const INDEX = TEXT_INDEX as unknown as AbilityTextIndex;
+const INDEX = ABILITY_TEXT_INDEX;
 
 export type { ClassPathIndexEntry, PathLevelIndexEntry, TalentTierIndexEntry };
 

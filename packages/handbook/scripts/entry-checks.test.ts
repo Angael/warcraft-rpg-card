@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -423,30 +423,54 @@ test("misleadingLinks flags known plain-word links", () => {
   );
 });
 
-/** Runs validate.ts against a throwaway source text and data dir. */
-function runFixture(source: string | null, chunk?: object) {
+/** Runs the validator against temporary domain files and source pages. */
+function runFixture(
+  source: string | null,
+  files: Record<string, unknown> = {},
+) {
   const dir = mkdtempSync(path.join(tmpdir(), "handbook-validate-"));
-  const data = path.join(dir, "data");
-  spawnSync("mkdir", [data]);
-  if (chunk) writeFileSync(path.join(data, "c01.json"), JSON.stringify(chunk));
-  const src = path.join(dir, "source.txt");
-  if (source !== null) writeFileSync(src, source);
-  return spawnSync(
-    process.execPath,
-    [path.join(import.meta.dirname, "validate.ts")],
-    {
-      encoding: "utf8",
-      env: { ...process.env, HANDBOOK_SOURCE: src, HANDBOOK_DATA: data },
-    },
-  );
+  const content = path.join(dir, "content");
+  try {
+    mkdirSync(content);
+    const list = Object.entries(files).map(([file, data]) => ({
+      path: file,
+      data,
+    }));
+    writeFileSync(
+      path.join(content, "index.ts"),
+      `export const CONTENT_FILES = ${JSON.stringify(list)};\n`,
+    );
+    const src = path.join(dir, "source.txt");
+    if (source !== null) writeFileSync(src, source);
+    return spawnSync(
+      process.execPath,
+      [path.join(import.meta.dirname, "validate.ts")],
+      {
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          HANDBOOK_SOURCE: src,
+          HANDBOOK_CONTENT: content,
+        },
+      },
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
-const fixtureChunk = (entries: object[], leftovers?: object[]) => ({
-  chunkId: "c01",
-  pageStart: 2,
-  pageEnd: 2,
-  entries,
-  ...(leftovers ? { leftovers } : {}),
+const fixtureContent = (entries: object[], leftovers?: object[]) => ({
+  "rules.ts": {
+    entries: entries.filter(
+      (entry) => !("kind" in entry && entry.kind === "table"),
+    ),
+  },
+  "tables.ts": {
+    entries: entries.filter(
+      (entry) => "kind" in entry && entry.kind === "table",
+    ),
+  },
+  "meta.ts": { chunks: { c01: { pageStart: 2, pageEnd: 2, leftovers } } },
 });
 const PAGE2 =
   "pierwsza strona\fTabela kosztów przemiany wygląd przedmiotu koloru zmiana kształtu ostrza poświaty 3x Magiczny Pył";
@@ -459,16 +483,16 @@ const fullEntry = {
 };
 
 test("validator fails clearly on a missing or empty source", () => {
-  const missing = runFixture(null, fixtureChunk([fullEntry]));
+  const missing = runFixture(null, fixtureContent([fullEntry]));
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /source handbook text not found/);
-  const empty = runFixture("", fixtureChunk([fullEntry]));
+  const empty = runFixture("", fixtureContent([fullEntry]));
   assert.equal(empty.status, 1);
   assert.match(empty.stderr, /source handbook text is empty/);
 });
 
 test("validator passes a faithful fixture", () => {
-  const r = runFixture(PAGE2, fixtureChunk([fullEntry]));
+  const r = runFixture(PAGE2, fixtureContent([fullEntry]));
   assert.equal(r.status, 0, r.stderr);
   assert.doesNotMatch(r.stderr, /warn/);
 });
@@ -476,7 +500,7 @@ test("validator passes a faithful fixture", () => {
 test("leftovers do not count toward page coverage", () => {
   const r = runFixture(
     PAGE2,
-    fixtureChunk(
+    fixtureContent(
       [{ ...fullEntry, text: "przemiany" }],
       [{ page: 2, text: fullEntry.text, reason: "test" }],
     ),
@@ -489,17 +513,17 @@ test("leftovers do not count toward page coverage", () => {
 test("validator warns when a number (table cell) is lost", () => {
   const r = runFixture(
     PAGE2,
-    fixtureChunk([{ ...fullEntry, text: fullEntry.text.replace("3x ", "") }]),
+    fixtureContent([{ ...fullEntry, text: fullEntry.text.replace("3x ", "") }]),
   );
   assert.match(r.stderr, /page 2 numbers missing from published content: 3/);
 });
 
 test("validator warns on truncated circle notes", () => {
-  const r = runFixture(
-    PAGE2,
-    fixtureChunk([
-      fullEntry,
-      {
+  const r = runFixture(PAGE2, {
+    ...fixtureContent([fullEntry]),
+    "schools/x.ts": {
+      abilities: [],
+      school: {
         id: "abilitySchool:x",
         kind: "abilitySchool",
         name: "Tabela",
@@ -508,7 +532,7 @@ test("validator warns on truncated circle notes", () => {
         circleNotes: { "3": "[przemiany wygląd przedmiotu" },
         refs: ["rule:przemiana"],
       },
-    ]),
-  );
+    },
+  });
   assert.match(r.stderr, /circleNotes\.3 ends inside an unclosed/);
 });

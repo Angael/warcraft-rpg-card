@@ -256,7 +256,7 @@ export function entryIssues(e: HandbookEntry, byId: Index): string[] {
       (clean.puCost !== undefined && a.puCost === undefined)
     )
       out.push(
-        "requirements-hygiene: PU price, 'Wymagania:' prefix, '!' markers, leading ', ' or duplicates in requirements; run node packages/handbook/scripts/clean-requirements.ts",
+        "requirements-hygiene: PU price, 'Wymagania:' prefix, '!' markers, leading ', ' or duplicates in requirements; edit requirements in the entry",
       );
   }
   if (

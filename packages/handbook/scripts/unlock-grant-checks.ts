@@ -1,5 +1,5 @@
 /**
- * Why: source checks for the unlock and ability-modification grants in ../grants.json (#35
+ * Why: source checks for the unlock and ability-modification inline grants (#35
  * "Grants rebuilt from choices", unlocks area): ids exist, and the entry's own text states each
  * change (the book it opens or closes, circle III, the recipe count, the ability it gives or
  * changes, every number of a mechanics op, a rename, a verbatim note). Plus a completeness check:
