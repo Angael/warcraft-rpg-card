@@ -183,3 +183,15 @@ export const getSkillEffectAtRank = (
 
   return rawEffect.replace(/^Poziom\s+\d+:\s*/i, "").trim();
 };
+
+/** Some ranks (MBB, MBS, SM) only state their purchase price and required level. */
+const PURCHASE_TERMS = /^\d+ PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI:/u;
+
+/** Effects of the owned ranks, without ranks whose text is only purchase terms. */
+export const getUnlockedSkillEffects = (
+  reference: SkillReference,
+  rank: number,
+): string[] =>
+  (reference.effectByRank ?? [])
+    .slice(0, rank)
+    .filter((effect) => effect && !PURCHASE_TERMS.test(effect));

@@ -4,7 +4,10 @@ import { describe, expect, it } from "vitest";
  * Use in: the web test suite.
  */
 import { loadContent } from "../../../../packages/handbook/scripts/load-content.ts";
-import { SKILL_REFERENCES } from "./skillReferenceData";
+import {
+  SKILL_REFERENCES,
+  getUnlockedSkillEffects,
+} from "./skillReferenceData";
 
 describe("handbook skill references", () => {
   it("records the incremental bonus stated at each rank", () => {
@@ -30,5 +33,13 @@ describe("handbook skill references", () => {
         );
       }
     }
+  });
+
+  it("leaves purchase terms out of unlocked effects", () => {
+    const effects = SKILL_REFERENCES.flatMap((skill) =>
+      getUnlockedSkillEffects(skill, 5),
+    );
+    expect(effects.length).toBeGreaterThan(0);
+    expect(effects.filter((text) => /WYMAGANY POZIOM/u.test(text))).toEqual([]);
   });
 });
