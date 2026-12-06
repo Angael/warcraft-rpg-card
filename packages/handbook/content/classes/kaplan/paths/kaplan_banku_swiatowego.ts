@@ -171,7 +171,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Słowo Cienia: Wyzysk",
           page: 113,
-          text: "[„Objęcia Cieni”] – kiedy zadajesz obrażenia zdolnością z Księgi Cienia, generujesz 1 ładunek „Wyzysku” (zdolności typu obszarowe i grad mogą nałożyć maksymalnie 1 ładunek). Ładunki resetują się w ciągu 1 ładunek na minutę poza walką. Postać może użyć 4 ładunków, by (jako akcja natychmiastowa, pewna, darmowa, zasięg: 10 j.) zadać celowi 1d4+1/15 SPT obrażeń [[prawdziwych|keyword:prawdziwe]] i przywrócić sobie tyle samo punktów Życia (jeśli postać posiada maksymalną ilość punktów Życia, zamiast tego przywraca punkty Energii). Postać może poświęcić 6 ładunków, by przywrócić sobie 1 Punkt Przygotowania (nie więcej niż 1 na dzień).",
+          text: "[„Objęcia Cieni”] – kiedy zadajesz obrażenia zdolnością z Księgi Cienia, generujesz 1 ładunek „Wyzysku” (zdolności typu obszarowe i grad mogą nałożyć maksymalnie 1 ładunek). Ładunki resetują się w ciągu 1 ładunek na minutę poza walką.\n\nPostać może użyć 4 ładunków, by (jako akcja natychmiastowa, pewna, darmowa, zasięg: 10 j.) zadać celowi 1d4+1/15 SPT obrażeń [[prawdziwych|keyword:prawdziwe]] i przywrócić sobie tyle samo punktów Życia (jeśli postać posiada maksymalną ilość punktów Życia, zamiast tego przywraca punkty Energii). Postać może poświęcić 6 ładunków, by przywrócić sobie 1 Punkt Przygotowania (nie więcej niż 1 na dzień).",
           classPathId: "classPath:kaplan:kaplan_banku_swiatowego",
           level: 10,
         },

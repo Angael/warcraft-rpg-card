@@ -43,7 +43,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Rzut Harpunem",
       page: 474,
-      text: "Rzucasz swoim harpunem w cel. Zadajesz mu dotkliwe obrażenia przy trafieniu. Po trafieniu możesz zdecydować czy wyrywasz harpun z celu (zadaje dodatkowe obrażenia i wraca do twojej ręki), czy naprężasz łańcuch i ciągniesz przykuty cel w swoją stronę. Jeśli złapany cel chce wyrwać się z Harpuna, cel i postać wykonują test przeciwstawny na Siłę (d100+STR) – jeśli cel ma więcej stopni sukcesu, uwalnia się on z uścisku. Harpun pozostaje w celu do momentu wyrwania przez rzucającego lub do uwolnienia się przez cel. Cel nie może poruszać się w stronę przeciwną do rzucającego. Można wykonać akcje „przyciągania” 2 razy w ciągu tury.",
+      text: "Rzucasz swoim harpunem w cel. Zadajesz mu dotkliwe obrażenia przy trafieniu. Po trafieniu możesz zdecydować czy wyrywasz harpun z celu (zadaje dodatkowe obrażenia i wraca do twojej ręki), czy naprężasz łańcuch i ciągniesz przykuty cel w swoją stronę.\n\nJeśli złapany cel chce wyrwać się z Harpuna, cel i postać wykonują test przeciwstawny na Siłę (d100+STR) – jeśli cel ma więcej stopni sukcesu, uwalnia się on z uścisku. Harpun pozostaje w celu do momentu wyrwania przez rzucającego lub do uwolnienia się przez cel. Cel nie może poruszać się w stronę przeciwną do rzucającego. Można wykonać akcje „przyciągania” 2 razy w ciągu tury.",
       circle: 1,
       activation: "aktywna",
       fields: {

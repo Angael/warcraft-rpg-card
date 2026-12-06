@@ -208,7 +208,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Nova Pustki i Zepsucia",
           page: 140,
-          text: "Wywołujesz wybuch negatywnych energii, który obejmuje wszystkie cele na obszarze (9, 18 lub 27) w zasięgu do 10+1/5 INT j. Nova zadaje natychmiastowo obrażenia o wartości 1/15 INT(1d4+1) obrażeń [[prawdziwych|keyword:prawdziwe]] [Cień], jak również nakłada [[klątwę|keyword:klatwa_x]], która zadaje na początku każdej tury celu dodatkowe 1d4+1 obrażeń prawdziwych [Śmierć] – klątwa utrzymuje się do 10 tur. Istoty, które otrzymały od zdolności co najmniej 30 punktów obrażeń, zostają objęte losową Mutacją [jeśli istota jest śmiertelna – ostateczną decyzję co do statusu podejmuje Mistrz Gry]. W chwili przemiany istota musi zdać test na Odwagę – jeśli nie zda, zostaje Ogłuszona na 1d4 tur, jak również [[spowolnienie|keyword:spowolnienie_x_y]] (2,10)",
+          text: "Wywołujesz wybuch negatywnych energii, który obejmuje wszystkie cele na obszarze (9, 18 lub 27) w zasięgu do 10+1/5 INT j. Nova zadaje natychmiastowo obrażenia o wartości 1/15 INT(1d4+1) obrażeń [[prawdziwych|keyword:prawdziwe]] [Cień], jak również nakłada [[klątwę|keyword:klatwa_x]], która zadaje na początku każdej tury celu dodatkowe 1d4+1 obrażeń prawdziwych [Śmierć] – klątwa utrzymuje się do 10 tur.\n\nIstoty, które otrzymały od zdolności co najmniej 30 punktów obrażeń, zostają objęte losową Mutacją [jeśli istota jest śmiertelna – ostateczną decyzję co do statusu podejmuje Mistrz Gry]. W chwili przemiany istota musi zdać test na Odwagę – jeśli nie zda, zostaje Ogłuszona na 1d4 tur, jak również [[spowolnienie|keyword:spowolnienie_x_y]] (2,10)",
           classPathId: "classPath:szaman:mroczny_szaman",
           level: 19,
           fields: {

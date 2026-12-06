@@ -40,7 +40,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Wężowe Formy",
           page: 135,
-          text: '„Forma Kota” zmienia się w Formę Kobry. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń (utrzymuje się przez 2 kolejne tury celu). "Forma Niedźwiedzia" zmienia się w "Formę Żmiji", zwiększając szansę na Unik o 5 i zapewniając Ochronę (10). Każda z form zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu "Strzał Kobry" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).',
+          text: '„Forma Kota” zmienia się w Formę Kobry. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń (utrzymuje się przez 2 kolejne tury celu).\n\n"Forma Niedźwiedzia" zmienia się w "Formę Żmiji", zwiększając szansę na Unik o 5 i zapewniając Ochronę (10).\n\nKażda z form zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu "Strzał Kobry" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).',
           classPathId: "classPath:druid:druid_kla",
           level: 1,
           grants: [

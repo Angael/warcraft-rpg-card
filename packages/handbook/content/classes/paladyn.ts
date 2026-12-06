@@ -312,7 +312,7 @@ const data: ClassFile = {
           classId: "class:paladyn",
           level: 20,
           activation: "aktywna",
-          text: "kiedy wartość Życia Paladyna znajduje się poniżej 1/3 wartości maksymalnej, może on jako darmową akcję lub reakcję przywołać do swojej pomocy szlachetnego Strażnika Królów. Duch Światłości zstępuje na pole bitwy, zajmując wybraną wolną przestrzeń w zasięgu do 6 j. od Paladyna. Swoją turę wykonuje on po turach Paladyna, pierwszą z nich po jego najbliższej turze (jeśli Strażnik Królów został przywołany w trakcie tury Paladyna, będzie on mógł wykonać swoją turę dopiero po zakończeniu kolejnej tury Paladyna). Strażnik Królów utrzymuje się przez 1+1/20 SPT tur (Paladyna, do końca ostatniej tury). Może on zostać przywołany maksymalnie 1 raz na dzień.",
+          text: "kiedy wartość Życia Paladyna znajduje się poniżej 1/3 wartości maksymalnej, może on jako darmową akcję lub reakcję przywołać do swojej pomocy szlachetnego Strażnika Królów. Duch Światłości zstępuje na pole bitwy, zajmując wybraną wolną przestrzeń w zasięgu do 6 j. od Paladyna.\n\nSwoją turę wykonuje on po turach Paladyna, pierwszą z nich po jego najbliższej turze (jeśli Strażnik Królów został przywołany w trakcie tury Paladyna, będzie on mógł wykonać swoją turę dopiero po zakończeniu kolejnej tury Paladyna). Strażnik Królów utrzymuje się przez 1+1/20 SPT tur (Paladyna, do końca ostatniej tury). Może on zostać przywołany maksymalnie 1 raz na dzień.",
         },
       ],
     },
