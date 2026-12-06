@@ -1,5 +1,5 @@
 /**
- * Why: every ability's sheet text, read from the handbook text index (ability-text.json), must
+ * Why: every ability's sheet text, read from the handbook text index (ABILITY_TEXT_INDEX), must
  * read cleanly. Heuristic audit over the whole index: no leftover link markup ("[[…|…]]"), no
  * purchase requirements in the rule text (they go in `requirements`), requirements as plain text,
  * and no stats written inline in the prose ("Typ: …; Koszt: …" mid-sentence): stats are their own

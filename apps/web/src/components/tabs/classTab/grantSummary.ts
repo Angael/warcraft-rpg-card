@@ -1,6 +1,6 @@
 /**
  * Why: short labels for what a path option or talent grants ("+4 STR", "Parada (2)", "Dostęp do
- * Księgi Powietrza"), read from the handbook grant data (`@wrpg/handbook/grants.json`), so the
+ * Księgi Powietrza"), read from the handbook grant data (`HANDBOOK_GRANTS`), so the
  * class tab and the level-up dialog show the same effects the engine applies.
  * Use in: the class tab's path level and talent cards and the pick dialog.
  * Keep out: rules (domain/engine) and the full text (shown from the ability-text index).

@@ -7,11 +7,9 @@ import type {
   AlchemyQuestDefinition,
   AlchemyRecipeDefinition,
 } from "@/types/alchemy";
-import { type AbilityTextIndex, stripLinks } from "@wrpg/handbook";
-import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
+import { ABILITY_TEXT_INDEX, stripLinks } from "@wrpg/handbook";
 
-const { recipes, ingredients, quests } = (TEXT_INDEX as AbilityTextIndex)
-  .alchemy;
+const { recipes, ingredients, quests } = ABILITY_TEXT_INDEX.alchemy;
 
 export const ALCHEMY_RECIPES: readonly AlchemyRecipeDefinition[] =
   Object.entries(recipes).map(([id, recipe]) => ({

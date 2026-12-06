@@ -6,8 +6,7 @@
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
 import type { SkillsByKey } from "@/types/schemas/skills";
-import { type AbilityTextIndex, stripLinks } from "@wrpg/handbook";
-import textIndex from "@wrpg/handbook/ability-text.json";
+import { ABILITY_TEXT_INDEX, stripLinks } from "@wrpg/handbook";
 
 export type SkillCategory = "battle" | "basic" | "advanced";
 
@@ -31,7 +30,7 @@ const DISPLAY_ABBREVIATIONS: Partial<Record<SkillKey, string>> = {
 };
 
 const CHANCE_PREFIX = /^\+\s*\d+(?:[.,]\d+)?\s+szansy na sukces\b\s*[;,]?\s*/u;
-const skills = (textIndex as unknown as AbilityTextIndex).skills;
+const skills = ABILITY_TEXT_INDEX.skills;
 
 export const SKILL_REFERENCES: SkillReference[] = Object.entries(skills).map(
   ([key, entry]) => {

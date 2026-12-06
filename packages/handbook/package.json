@@ -4,9 +4,6 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./grants.json": "./grants.json",
-    "./abilities.json": "./abilities.json",
-    "./ability-text.json": "./ability-text.json",
     "./wiki-manifest.json": "./wiki-manifest.json",
     "./wiki-search/*.json": "./wiki-search/*.json",
     "./wikiManifest": "./src/wikiManifest.ts",

@@ -1,9 +1,8 @@
 /** Shared sheet enums and guards for handbook character identities. */
-import type { AbilityTextIndex } from "@wrpg/handbook";
-import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
+import { ABILITY_TEXT_INDEX, type AbilityTextIndex } from "@wrpg/handbook";
 
 export const CHARACTER_IDENTITIES: AbilityTextIndex["identities"] =
-  TEXT_INDEX.identities as AbilityTextIndex["identities"];
+  ABILITY_TEXT_INDEX.identities;
 
 // Races from WoW RPG
 export const RACES = [

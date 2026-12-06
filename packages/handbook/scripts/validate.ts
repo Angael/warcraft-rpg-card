@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { buildGrantsIndex } from "../src/catalog.ts";
 import { flattenContent } from "../src/content.ts";
 import { linkTargets } from "../src/links.ts";
 import { deriveMechanics } from "../src/mechanics.ts";
@@ -30,7 +31,6 @@ import {
   words,
 } from "./entry-checks.ts";
 import {
-  buildGrantsIndex,
   generatedIndexes,
   staleGeneratedIndexes,
 } from "./generated-indexes.ts";

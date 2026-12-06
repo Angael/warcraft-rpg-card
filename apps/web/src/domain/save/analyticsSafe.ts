@@ -21,9 +21,7 @@ import {
   CHARACTERISTICS,
   CHARACTER_IDENTITIES,
 } from "@/types/enums";
-import type { AbilityTextIndex } from "@wrpg/handbook";
-import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
-import GRANTS_FILE from "@wrpg/handbook/grants.json";
+import { ABILITY_TEXT_INDEX, HANDBOOK_GRANTS } from "@wrpg/handbook";
 import ID_MAP from "./v1/idMap.generated.json";
 
 const SEPARATOR = /([:/,])/;
@@ -52,8 +50,8 @@ const handbookGrantIds = (): string[] => {
       }
     }
   };
-  ids.push(...Object.keys(GRANTS_FILE.grants));
-  walk(GRANTS_FILE.grants);
+  ids.push(...Object.keys(HANDBOOK_GRANTS.grants));
+  walk(HANDBOOK_GRANTS.grants);
   return ids;
 };
 
@@ -61,7 +59,7 @@ const handbookGrantIds = (): string[] => {
 // path and talent sources) and alchemy quests. v1 path/talent option ids are
 // in the id map.
 const ruleDataOptionIds = (): string[] => {
-  const index = TEXT_INDEX as unknown as AbilityTextIndex;
+  const index = ABILITY_TEXT_INDEX;
   return [
     ...Object.keys(index.classPaths),
     ...Object.keys(index.pathLevels),

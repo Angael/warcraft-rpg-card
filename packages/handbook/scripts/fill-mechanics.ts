@@ -1,6 +1,6 @@
 /**
  * Refreshes the parsed mechanics in each domain file and generates the
- * sheet and wiki indexes. Run after editing handbook entries. Pass --dry to skip writes.
+ * wiki indexes (the sheet catalog is computed at import, src/catalog.ts). Run after editing handbook entries. Pass --dry to skip writes.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

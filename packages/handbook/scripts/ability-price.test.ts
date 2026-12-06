@@ -1,9 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { test } from "node:test";
 import { abilityPuPrice } from "../src/abilityPrice.ts";
-import type { AbilityTextIndex } from "../src/abilityText.ts";
+import { ABILITY_TEXT_INDEX } from "../src/catalog.ts";
 
 test("price: printed puCost wins, else circle I → 1, II → 2", () => {
   assert.equal(abilityPuPrice({ circle: 1 }), 1);
@@ -21,13 +19,7 @@ const UNPRICED_CIRCLE_III = new Set([
 ]);
 
 test("every book ability in a circle has a price (known Krąg III gaps listed)", () => {
-  const index = JSON.parse(
-    readFileSync(
-      path.join(import.meta.dirname, "..", "ability-text.json"),
-      "utf8",
-    ),
-  ) as AbilityTextIndex;
-  const missing = Object.entries(index.abilities)
+  const missing = Object.entries(ABILITY_TEXT_INDEX.abilities)
     .filter(
       ([, e]) =>
         e.parentId?.startsWith("abilitySchool:") && e.circle !== undefined,

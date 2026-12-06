@@ -368,9 +368,9 @@ export const grantIssues = (
   byId: Map<string, HandbookEntry>,
 ): string[] => {
   if (!isObject(data) || !isObject(data.grants) || !isObject(data.notGrants))
-    return ["grants.json needs `grants` and `notGrants` objects"];
+    return ["grant index needs `grants` and `notGrants` objects"];
   if (data.unlockNotGrants !== undefined && !isObject(data.unlockNotGrants))
-    return ["grants.json `unlockNotGrants` must be an object"];
+    return ["grant index `unlockNotGrants` must be an object"];
   const skills = skillIndex(byId.values());
   const issues: string[] = [];
   const grantsById = data.grants as Record<string, unknown>;

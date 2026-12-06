@@ -1,6 +1,6 @@
 /**
  * Why: the class tab's small pieces for a handbook path option or talent: its effect chips (from
- * grants.json, see ./grantSummary.ts), an ability name with its card text on hover, and the
+ * HANDBOOK_GRANTS, see ./grantSummary.ts), an ability name with its card text on hover, and the
  * starting-bonus stat label.
  * Use in: the class tab (path level cards, talent cards, pick dialog, starting bonuses).
  * Keep out: picking state and rules.

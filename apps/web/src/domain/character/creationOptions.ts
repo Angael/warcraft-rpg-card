@@ -1,6 +1,6 @@
 /**
  * Why: what the creation wizard offers, read from the handbook only: race, origin, class and path
- * lists (eager identity index), the picks their grants ask for (grants.json `choice` grants on the
+ * lists (eager identity index), the picks their grants ask for (HANDBOOK_GRANTS `choice` grants on the
  * entry and on the abilities it gives, e.g. the class "+2 STA lub +2 CHA" or the Zandalari Loa),
  * and the starting size from the entries' "Rozmiar" field.
  * Use in: the creation wizard and creation.ts.
@@ -108,7 +108,7 @@ export const defaultClassChoices = (classId: string): Record<string, string> =>
     ),
   );
 
-/** Free PU on basic skills a class starts with (grants.json `points`/`freeBasicPu`). */
+/** Free PU on basic skills a class starts with (HANDBOOK_GRANTS `points`/`freeBasicPu`). */
 export const classFreeBasicPu = (classId: string): number =>
   handbookGrantsFor(classId).reduce(
     (total, grant) =>
