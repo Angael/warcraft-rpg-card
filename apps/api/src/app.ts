@@ -105,6 +105,9 @@ const checkEnvelope = (slug: string, text: string): EnvelopeCheck => {
   };
 };
 
+/** Answer to a save in an older format than the stored one: the client runs outdated code. */
+const OUTDATED_SAVE = { error: "outdated save format" } as const;
+
 /** Only same-origin absolute paths, so the state can't redirect elsewhere. */
 const safeReturnPath = (value: string | undefined) =>
   value?.startsWith("/") && !value.startsWith("//") && !/[\\\t\r\n]/.test(value)
@@ -221,7 +224,8 @@ export function createApp(opts: AppOptions) {
     const slug = c.req.param("slug");
     const check = checkEnvelope(slug, await c.req.text());
     if (!check.ok) return c.json({ error: check.error }, check.status);
-    db.putCharacter(c.get("user").id, slug, check.text, check.savedAt);
+    if (!db.putCharacter(c.get("user").id, slug, check.text, check.savedAt))
+      return c.json(OUTDATED_SAVE, 409);
     return c.body(null, 204);
   });
 
@@ -271,7 +275,8 @@ export function createApp(opts: AppOptions) {
     const slug = c.req.param("slug");
     const check = checkEnvelope(slug, await c.req.text());
     if (!check.ok) return c.json({ error: check.error }, check.status);
-    db.putCharacter(id, slug, check.text, check.savedAt);
+    if (!db.putCharacter(id, slug, check.text, check.savedAt))
+      return c.json(OUTDATED_SAVE, 409);
     return c.body(null, 204);
   });
 

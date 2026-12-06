@@ -104,12 +104,15 @@ export const loadCharacter = async (
   return (await res.json()) as Record<string, unknown>;
 };
 
+/** `outdated`: the cloud holds a newer save format, so this tab runs old code and must be refreshed. */
+export type SaveResult = "saved" | "outdated" | "failed";
+
 /** Save a character envelope under `slug` in the signed-in user's account, or in `ownerId`'s (admin only). */
 export const saveCharacter = async (
   slug: string,
   envelope: Record<string, unknown>,
   ownerId?: string | null,
-): Promise<boolean> => {
+): Promise<SaveResult> => {
   try {
     const res = await fetch(charUrl(slug, ownerId), {
       method: "PUT",
@@ -117,10 +120,11 @@ export const saveCharacter = async (
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(envelope),
     });
-    return res.ok;
+    if (res.status === 409) return "outdated";
+    return res.ok ? "saved" : "failed";
   } catch (err) {
     console.error("[cloudCharacterRepository] Failed to save character:", err);
-    return false;
+    return "failed";
   }
 };
 

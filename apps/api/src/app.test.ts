@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createApp } from "./app.ts";
-import { openDb } from "./db.ts";
+import { MAX_VERSIONS, VERSION_INTERVAL_MS, openDb } from "./db.ts";
 
 const make = (extra: { staticDir?: string } = {}) => {
   let lastNonce = "";
@@ -210,4 +210,70 @@ test("admins read and save other players' characters; others get 403", async () 
       })
     ).status,
   ).toBe(404);
+});
+
+test("a stale tab cannot replace a save with an older format", async () => {
+  const t = make();
+  const headers = await login(t, "boss@x.com");
+  const me = (await (
+    await t.app.request("/api/auth/me", { headers })
+  ).json()) as { user: { id: string } };
+  const own = "/api/characters/sali";
+  const put = (url: string, schemaVersion: number | undefined, notes = "") =>
+    t.app.request(url, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        character: { name: "Sali", schemaVersion, notes },
+      }),
+    });
+  expect((await put(own, undefined)).status).toBe(204);
+  expect((await put(own, 7, "new")).status).toBe(204);
+  for (const url of [own, `/api/admin/users/${me.user.id}/characters/sali`]) {
+    expect((await put(url, 6, "stale")).status).toBe(409);
+    expect((await put(url, undefined, "stale")).status).toBe(409);
+  }
+  const stored = (await (await t.app.request(own, { headers })).json()) as {
+    character: { notes: string };
+  };
+  expect(stored.character.notes).toBe("new");
+  expect((await put(own, 7, "newer")).status).toBe(204);
+});
+
+test("replaced saves are kept: spaced out, on format changes, capped, per character", () => {
+  const db = openDb(":memory:");
+  const { id } = db.upsertUser({ email: "a@x.com" });
+  const put = (schemaVersion: number, hp: number, now: number, slug = "sali") =>
+    db.putCharacter(
+      id,
+      slug,
+      JSON.stringify({ character: { schemaVersion, hp } }),
+      "2026-01-01T00:00:00Z",
+      now,
+    );
+  const kept = (slug = "sali") =>
+    db
+      .listCharacterVersions(id, slug)
+      .map((row) => JSON.parse(row.data).character.hp);
+
+  put(6, 1, 0);
+  expect(kept()).toEqual([]);
+  put(6, 2, 1);
+  put(6, 3, 2); // too soon after the last kept save
+  expect(kept()).toEqual([1]);
+  put(7, 4, 3); // a format change always keeps the old save
+  expect(kept()).toEqual([3, 1]);
+  put(7, 5, 3 + VERSION_INTERVAL_MS);
+  expect(kept()).toEqual([4, 3, 1]);
+
+  put(7, 100, 0, "other");
+  put(7, 101, 1, "other");
+  for (let i = 2; i < 20; i++) put(7, i, i * VERSION_INTERVAL_MS);
+  expect(kept()).toHaveLength(MAX_VERSIONS);
+  expect(kept()[0]).toBe(18);
+  expect(kept("other")).toEqual([100]);
+
+  db.deleteCharacter(id, "sali");
+  expect(kept()).toEqual([]);
+  expect(kept("other")).toEqual([100]);
 });

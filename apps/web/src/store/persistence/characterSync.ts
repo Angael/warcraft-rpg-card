@@ -11,6 +11,8 @@
  * `staleTabWrite`, keeping the replaced v2 save in `migration.replacedV2`.
  * The old tab can overwrite, but never silently, and the v2 data stays
  * recoverable. `meta.savedAt` orders the writes.
+ * In the cloud the API also refuses (409) a save older in format than the
+ * stored one; the player is then told to refresh the tab.
  * Keep out: HTTP details (cloudCharacterRepository) and character mutation logic.
  */
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
@@ -158,8 +160,8 @@ const saveToCloud = (
     slug,
     envelope as unknown as Record<string, unknown>,
     owner?.id,
-  ).then((ok) => {
-    if (ok) {
+  ).then((result) => {
+    if (result === "saved") {
       // The mirror belongs to the document's account (another player's, for an admin).
       writeCloudMirror(owner?.id ?? userId, slug, envelope);
       settleSaveStatus();
@@ -167,6 +169,17 @@ const saveToCloud = (
     }
 
     setUiSaveStatus("idle");
+    if (result === "outdated") {
+      notifications.show({
+        id: "outdated-app",
+        color: "red",
+        title: "Odśwież stronę",
+        message:
+          "Ta karta działa na starej wersji aplikacji, a postać w chmurze ma już nowszy format. Ostatnie zmiany nie zostały zapisane: zanotuj je, odśwież stronę i wprowadź ponownie.",
+        autoClose: false,
+      });
+      return;
+    }
     notifications.show({
       color: "red",
       title: "Błąd zapisu w chmurze",
