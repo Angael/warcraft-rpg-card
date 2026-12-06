@@ -1155,40 +1155,13 @@
       "name": "Duch Wielkiego Morza",
       "page": 475,
       "parentId": "abilitySchool:ksiega_harpunnika",
-      "text": "Trafienie krytyczne atakiem podstawowym lub trafienie w zakresie trafienia krytycznego „Rzutu Harpunem” („Akcja Rzut” i „Akcja wyrwania”) regenerują 1 punkt Energii harpunnika. Jeśli wartość Energii jest już maksymalna, zwiększona zostaje szansa na kolejny atak podstawowy o +5. Duch Zakazanych Mórz (pasywna) [!nie można wykupić, jeśli wykupiono „Duch Wielkiego Morza”!]  Otrzymujesz dostęp do księgi Magii Uniwersalnej Maga i zyskujesz 2 PU do wykorzystania na zdolności zawarte w tej księdze. Jeśli posiadasz przynajmniej 33 punktów Szaleństwa, zyskujesz dostęp do I Kręgu Księgi Cieni Kapłana, jak również 1 PU do wykorzystania na zdolności z tej Księgi. Przy wyliczaniu szansy na sukces zdolności z tych ksiąg, UM są zwiększone o +20. Furia Pogromcy (aktywna)  Możesz wejść w stan furii zrównoważonej z ekstremalną koncentracją. W czasie trwania efektu wyprowadzenie ataku podstawowego w cel duży lub większy z sukcesem (wykonano rzut na obrażenia) zwiększa obrażenia kolejnej zdolności o +1/20 STR + 1/20 PER (efekt nie kumuluje się). Efekt trwa 3 tury (wliczając turę rzucenia).",
+      "text": "Trafienie krytyczne atakiem podstawowym lub trafienie w zakresie trafienia krytycznego „Rzutu Harpunem” („Akcja Rzut” i „Akcja wyrwania”) regenerują 1 punkt Energii harpunnika. Jeśli wartość Energii jest już maksymalna, zwiększona zostaje szansa na kolejny atak podstawowy o +5.",
       "circle": 2,
       "activation": "pasywna",
       "requirements": [
         "nie można wykupić, jeśli wykupiono „Duch Zakazanych Mórz”",
-        "umiejętność podstawowa Żegluga & Nawigacja (3)",
-        "zdolność „Heroiczny Rzut (aktywna)”; STR + AGY >/= 60",
-        "bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"
-      ],
-      "fields": {
-        "Typ": "wzmocnienie",
-        "Czas rzucania": "darmowy",
-        "Koszt": "2 Energii, 2 Gniewu, 4 Kondycji",
-        "Szansa": "pewne"
-      },
-      "mechanics": {
-        "cost": [
-          {
-            "resource": "energy",
-            "amount": 2
-          },
-          {
-            "resource": "rage",
-            "amount": 2
-          },
-          {
-            "resource": "stamina",
-            "amount": 4
-          }
-        ],
-        "castTime": {
-          "free": true
-        }
-      }
+        "umiejętność podstawowa Żegluga & Nawigacja (3)"
+      ]
     },
     {
       "id": "ability:ksiega_harpunnika:duch_zakazanych_morz",
@@ -1201,7 +1174,7 @@
       "activation": "pasywna",
       "requirements": [
         "nie można wykupić, jeśli wykupiono „Duch Wielkiego Morza”",
-        "umiejętność podstawowa Żegluga & Nawigacja (3)”"
+        "umiejętność podstawowa Żegluga & Nawigacja (3)"
       ]
     },
     {
