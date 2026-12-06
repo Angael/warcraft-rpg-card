@@ -14,6 +14,23 @@
   margin-top: var(--sp-xs);
 }
 
+/* One long list: cards flow down balanced columns, so a short card leaves no hole beside a tall one. */
+.packed,
+.packedPassives {
+  columns: 2 440px;
+  column-gap: var(--sp-sm);
+}
+
+.packedPassives {
+  column-gap: var(--sp-xl);
+}
+
+.packed > *,
+.packedPassives > * {
+  break-inside: avoid;
+  margin-bottom: var(--sp-sm);
+}
+
 .stack {
   display: flex;
   flex-direction: column;

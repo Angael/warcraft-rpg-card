@@ -1,16 +1,20 @@
-import { Button, Card, Group, TextInput } from "@/ui";
+import { Button, Card, Group, Switch, TextInput } from "@/ui";
 import { Search } from "lucide-react";
 import { memo } from "react";
 
 interface AbilitiesToolbarProps {
   query: string;
   onQueryChange: (value: string) => void;
+  groupByCircle: boolean;
+  onGroupByCircleChange: (value: boolean) => void;
   onOpenCreate: () => void;
 }
 
 export const AbilitiesToolbar = memo(function AbilitiesToolbar({
   query,
   onQueryChange,
+  groupByCircle,
+  onGroupByCircleChange,
   onOpenCreate,
 }: AbilitiesToolbarProps) {
   return (
@@ -26,6 +30,13 @@ export const AbilitiesToolbar = memo(function AbilitiesToolbar({
           type="search"
           aria-label="Szukaj zdolności"
           leftSection={<Search size={14} />}
+        />
+        <Switch
+          label="Grupuj zdolności"
+          checked={groupByCircle}
+          onChange={(event) =>
+            onGroupByCircleChange(event.currentTarget.checked)
+          }
         />
         <Button onClick={onOpenCreate}>Dodaj</Button>
       </Group>
