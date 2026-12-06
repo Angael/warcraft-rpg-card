@@ -22,7 +22,7 @@ export const RACE_VULPERA_BOOK: RaceAbilityBook = {
     {
       name: "Mistrzowie Przetrwania",
       description:
-        "rozpoczyna z umiejętnością „Sztuka Przetrwania (3)”. Rzuty na „Sztukę Przetrwania” mogą się odbywać przy korzystaniu ze Zręczności albo Percepcji (zamiast Żywotności) Jeśli istota poświęci na odpoczynek przynajmniej 10 minut, otrzymuje dodatkowe maksymalne punkty Życia o wartości 1 + 1/5 poziomu + 1/20 AGY [nie kumulują się]. Zanikają one po 3 godzinach bez odpoczynku.",
+        "rozpoczyna z umiejętnością „Sztuka Przetrwania (3)”. Rzuty na „Sztukę Przetrwania” mogą się odbywać przy korzystaniu ze Zręczności albo Percepcji (zamiast Żywotności) Jeśli istota poświęci na odpoczynek przynajmniej 10 minut, otrzymuje dodatkowe maksymalne punkty Życia o wartości 1 + 1/5 poziomu + 1/20 AGY (nie kumulują się). Zanikają one po 3 godzinach bez odpoczynku.",
       isPassive: true,
       puCost: null,
       krag: null,

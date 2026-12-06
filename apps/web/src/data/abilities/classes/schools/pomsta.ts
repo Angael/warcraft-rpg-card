@@ -147,7 +147,7 @@ Szansa: UM + 10`,
       id: "school:pomsta:moc_pomsty",
       name: "Moc Pomsty",
       description:
-        "Zyskujesz dodatkowy zasób: „Moc Pomsty”, który pozwala ci używać potężnych zdolności niniejszego Kręgu III. Za każdym razem kiedy twój Cios Krzyżowca trafi w cel [nie zostanie sparowany czy zablokowany], zyskujesz 1% szansy na trafienie krytyczne do końca walki [maksymalnie 4%] oraz 1 jednostkę „Mocy Pomsty”. Trafienie krytyczne ataku podstawowego wzmocnionego Ciosem Krzyżowca generuje dodatkowo 2 jednostki „Mocy Pomsty”. Jednostki „Mocy Pomsty” nie resetują się po walce.",
+        "Zyskujesz dodatkowy zasób: „Moc Pomsty”, który pozwala ci używać potężnych zdolności niniejszego Kręgu III. Za każdym razem kiedy twój Cios Krzyżowca trafi w cel (nie zostanie sparowany czy zablokowany), zyskujesz 1% szansy na trafienie krytyczne do końca walki (maksymalnie 4%) oraz 1 jednostkę „Mocy Pomsty”. Trafienie krytyczne ataku podstawowego wzmocnionego Ciosem Krzyżowca generuje dodatkowo 2 jednostki „Mocy Pomsty”. Jednostki „Mocy Pomsty” nie resetują się po walce.",
       isPassive: true,
       puCost: 3,
       krag: 3,
@@ -155,8 +155,7 @@ Szansa: UM + 10`,
     ostrze_sprawiedliwosci: {
       id: "school:pomsta:ostrze_sprawiedliwosci",
       name: "Ostrze Sprawiedliwości",
-      description: `[Wymagania: zdolność „Moc Pomsty”]
-Wystrzeliwujesz w wybranego wroga miecz stworzony z czystego światła.
+      description: `Wystrzeliwujesz w wybranego wroga miecz stworzony z czystego światła.
 
 Typ: pocisk
 Obrażenia: d10+1/15 SPT [Moc Święta]
@@ -164,6 +163,7 @@ Czas rzucania: 0,5 tury
 Zasięg: 4+1/10 PER
 Koszt: 3 Mocy Pomsty
 Szansa: UM + 10`,
+      requirements: ["zdolność „Moc Pomsty”"],
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -185,14 +185,14 @@ Szansa: UM`,
     nawalnica_swiatla: {
       id: "school:pomsta:nawalnica_swiatla",
       name: "Nawałnica Światła",
-      description: `[Wymagania: zdolność „Moc Pomsty”]
-Burza Światła, która zadaje obrażenia i ogłusza wszystkich wrogów wokół Paladyna.
+      description: `Burza Światła, która zadaje obrażenia i ogłusza wszystkich wrogów wokół Paladyna.
 
 Typ: natychmiastowe, rozbłysk, ogłuszenie (20)
 Obrażenia: 1d12+2+1/10 SPT [Moc Święta]
 Czas rzucania: 1 tura
 Koszt: 6 Mocy Pomsty
 Szansa: UM`,
+      requirements: ["zdolność „Moc Pomsty”"],
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -210,7 +210,8 @@ Szansa: UM`,
       id: "school:pomsta:orez_swiatlosci",
       name: "Oręż Światłości",
       description:
-        "[Wymagania: zdolność „Moc Pomsty”] Przyzywasz uświęconą broń, która służy Ci za osłonę. Jeśli do początku kolejnej tury osłona ta nie zostanie zniszczona, przemienia się ona w rząd broni, która zostaje wystrzelona w tej turze. Powstają 4 bronie, które liczą się jako pociski. Pociski wystrzeliwane są w tym samym czasie, jednak cele dla każdego z nich mogą być wybierane niezależnie. Zdolności można użyć raz na godzinę.\n\nEtap 1: Osłona Broni\nTyp: wzmocnienie\nOsłona: (1/10 SPT)d4 + 8\nCzas rzucania: 0,5 tury\nKoszt: 3 Mocy Pomsty, 6 Energii, 2 Kondycji\nSzansa: pewne\n\nEtap 2: Ostrzał\nTyp: pocisk\nObrażenia: d8+1/20 SPT [za 1 pocisk] [Moc Święta]\nCzas rzucania: 0,5 tury\nZasięg: 4+1/10 PER\nKoszt: brak\nSzansa: UM [4 rzuty - każdy osobny na trafienie dla poszczególnych pocisków]",
+        "Przyzywasz uświęconą broń, która służy Ci za osłonę. Jeśli do początku kolejnej tury osłona ta nie zostanie zniszczona, przemienia się ona w rząd broni, która zostaje wystrzelona w tej turze. Powstają 4 bronie, które liczą się jako pociski. Pociski wystrzeliwane są w tym samym czasie, jednak cele dla każdego z nich mogą być wybierane niezależnie. Zdolności można użyć raz na godzinę.\n\nEtap 1: Osłona Broni\nTyp: wzmocnienie\nOsłona: (1/10 SPT)d4 + 8\nCzas rzucania: 0,5 tury\nKoszt: 3 Mocy Pomsty, 6 Energii, 2 Kondycji\nSzansa: pewne\n\nEtap 2: Ostrzał\nTyp: pocisk\nObrażenia: d8+1/20 SPT (za 1 pocisk) [Moc Święta]\nCzas rzucania: 0,5 tury\nZasięg: 4+1/10 PER\nKoszt: brak\nSzansa: UM (4 rzuty - każdy osobny na trafienie dla poszczególnych pocisków)",
+      requirements: ["zdolność „Moc Pomsty”"],
       isPassive: false,
       puCost: 1,
       krag: 3,

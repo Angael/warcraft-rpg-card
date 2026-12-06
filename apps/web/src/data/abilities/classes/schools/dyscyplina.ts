@@ -72,7 +72,8 @@ Szansa: UM`,
       id: "school:dyscyplina:duchowe_przewodzenie",
       name: "Duchowe Przewodzenie",
       description:
-        "[Wymagania: CHA >= 30] Kiedy twój sojusznik wykonuje test na sukces umiejętności podstawowej, o której próbie podjęcia wiesz, możesz go dotknąć i pobłogosławić, zwiększając jego szansę na sukces o 10. Można użyć nie częściej niż raz na minutę.",
+        "Kiedy twój sojusznik wykonuje test na sukces umiejętności podstawowej, o której próbie podjęcia wiesz, możesz go dotknąć i pobłogosławić, zwiększając jego szansę na sukces o 10. Można użyć nie częściej niż raz na minutę.",
+      requirements: ["CHA >= 30"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -202,7 +203,7 @@ Szansa: UM`,
     sila_ducha: {
       id: "school:dyscyplina:sila_ducha",
       name: "Siła Ducha",
-      description: `Zbierasz wokół sojusznika (lub siebie) moc magiczną, która na początku jego najbliższej tury uwolni się i odepchnie wszystkie pobliskie istoty [duże lub mniejsze] o 1d4+1/20 SPT jednostek od celu zdolności. Można użyć raz na 4 tury. Efekt tej zdolności nie generuje wobec odrzuconych celów ataków okazji.
+      description: `Zbierasz wokół sojusznika (lub siebie) moc magiczną, która na początku jego najbliższej tury uwolni się i odepchnie wszystkie pobliskie istoty (duże lub mniejsze) o 1d4+1/20 SPT jednostek od celu zdolności. Można użyć raz na 4 tury. Efekt tej zdolności nie generuje wobec odrzuconych celów ataków okazji.
 
 Typ: wzmocnienie
 Zasięg: 10

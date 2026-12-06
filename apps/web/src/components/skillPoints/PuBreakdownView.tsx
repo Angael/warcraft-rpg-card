@@ -22,7 +22,7 @@ export type PuLineView = {
   /** Short category label: Cecha, Umiejętność, Zdolność, Receptura. */
   kind: string;
   name: string;
-  /** Badge text, e.g. "2 PU", "1 podst. + 1 PU", "grant". */
+  /** Badge text, e.g. "2 PU", "1 podst. + 1 PU", "darmowe". */
   cost: string;
   tone?: Tone;
 };

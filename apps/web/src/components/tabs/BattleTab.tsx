@@ -4,13 +4,13 @@ import {
 } from "@/components/abilities/AbilityList";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
 import { AlchemyInventoryList } from "@/components/alchemy/AlchemyInventoryList";
+import { SkillBonusBreakdown } from "@/components/shared/skillBreakdown";
 import { AttackTile } from "@/components/stats/AttackTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import type { DerivedSkill } from "@/domain/engine/derive";
-import { formatParts } from "@/domain/engine/fromV1";
 import { fuzzySearch } from "@/lib/fuzzy";
 import {
   SKILL_REFERENCES,
@@ -38,7 +38,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { MagicSkillsPanel } from "../MagicSkillsPanel";
 import classes from "./BattleTab.module.css";
 
@@ -92,16 +92,26 @@ export function BattleTab() {
             reference.category === "advanced"
               ? String(skill.bonus)
               : skill.chances.map((chance) => chance.toFixed(1)).join(" / ");
-          const breakdown = [
-            `Ranga ${skill.rank}: +${getSkillBonusForRank(reference, skill.rank)}`,
-            ...formatParts(skill.grantedBy, derived.modifierLabels).map(
-              (line) => `  grant ${line}`,
-            ),
-            ...formatParts(
-              [...skill.rankModifiers.parts, ...skill.chanceBonus.parts],
-              derived.modifierLabels,
-            ),
-          ].join("\n");
+          const breakdown = (
+            <SkillBonusBreakdown
+              key={reference.key}
+              title={reference.name}
+              skill={skill}
+              rankBonus={getSkillBonusForRank(reference, skill.rank)}
+              labels={derived.modifierLabels}
+              chanceFrom={
+                reference.category === "advanced"
+                  ? undefined
+                  : {
+                      battle: reference.category === "battle",
+                      stats: reference.characteristics.map((stat) => ({
+                        stat,
+                        value: derived.characteristics[stat].total,
+                      })),
+                    }
+              }
+            />
+          );
           const unlockedEffects = (reference.effectByRank ?? [])
             .slice(0, skill.rank)
             .map((effect) => effect.trim())
@@ -129,7 +139,7 @@ export function BattleTab() {
       key: string;
       name: string;
       value: string;
-      breakdown: string;
+      breakdown: ReactNode;
       unlockedEffects: string[];
     }>,
   ) => {
@@ -149,7 +159,7 @@ export function BattleTab() {
                   <Text weight="bold" size="sm">
                     {entry.name}
                   </Text>
-                  <Tooltip size="md" label={entry.breakdown}>
+                  <Tooltip size="sm" content={entry.breakdown}>
                     <Text
                       as="span"
                       weight="bold"

@@ -1,10 +1,12 @@
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import {
+  type WeaponHitCalculation,
   calculateChargeDamageBonus,
   calculateCriticalHitChance,
   calculateShotRange,
   calculateThrownWeaponRange,
   calculateWeaponHitCalculation,
+  getAthleticsBonuses,
   getCriticalDamageMultiplier,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -19,17 +21,17 @@ import { useDerivedCharacter } from "@/store/useDerivedCharacter";
  * Use in: battle tab quick-reference where attack mode rules should stay visible even without a weapon selected.
  * Keep out: per-weapon descriptions, inventory editing, and equipment management.
  */
-import { Stack, Stat, Text, Tooltip, UiTile } from "@/ui";
+import { Breakdown, Stack, Stat, Text, Tooltip, UiTile } from "@/ui";
 import { SegmentedControl } from "@mantine/core";
 import { Sword } from "lucide-react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
 type AttackMode = "melee" | "shot" | "throw" | "improvised";
 
 interface AttackPanelRow {
   label: string;
   value: string;
-  tooltip?: string;
+  tooltip?: ReactNode;
 }
 
 interface AttackPanelCardProps {
@@ -55,14 +57,19 @@ const TARGET_SIZE_MODIFIERS = [
 const formatMetric = (value: number): string =>
   Number.isInteger(value) ? String(value) : value.toFixed(1);
 
-const formatHitTooltip = (
-  breakdownLabel: string,
-  fallbackModifierText?: string,
-): string => {
-  if (fallbackModifierText) {
-    return `${breakdownLabel}\n${fallbackModifierText}`;
-  }
-  return breakdownLabel;
+const hitTooltip = (
+  hit: WeaponHitCalculation,
+  extra?: { label: string; value: string },
+): ReactNode => {
+  const rows = extra ? [...hit.breakdownParts, extra] : hit.breakdownParts;
+  const total = extra ? hit.totalChance + Number(extra.value) : hit.totalChance;
+  return (
+    <Breakdown
+      title="Szansa trafienia"
+      rows={rows}
+      total={{ label: "Razem", value: `${total}%` }}
+    />
+  );
 };
 
 function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
@@ -74,7 +81,13 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
         {rows.map((row) => {
           const content = (
             <div className={battleClasses.attackPanelRow}>
-              <Text className={battleClasses.attackPanelLabel}>
+              <Text
+                className={
+                  row.tooltip
+                    ? `${battleClasses.attackPanelLabel} ${battleClasses.attackPanelLabelHinted}`
+                    : battleClasses.attackPanelLabel
+                }
+              >
                 {row.label}
               </Text>
               <Text className={battleClasses.attackPanelValue}>
@@ -89,8 +102,9 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
           return (
             <Tooltip
               key={`${title}-${row.label}`}
-              label={row.tooltip}
-              width={420}
+              {...(typeof row.tooltip === "string"
+                ? { label: row.tooltip, width: 420 }
+                : { content: row.tooltip, size: "sm" as const })}
             >
               {content}
             </Tooltip>
@@ -156,10 +170,9 @@ export function AttackTile() {
   );
 
   const improvisedHitChance = Math.floor(ws + mbbRank * 10 - 10);
-  const chargeDamageBonus = calculateChargeDamageBonus(
-    agy,
-    getSkillRankByKey(skillRanks, "atletyka"),
-  );
+  const athleticsRank = getSkillRankByKey(skillRanks, "atletyka");
+  const chargeDamageBonus = calculateChargeDamageBonus(agy, athleticsRank);
+  const chargeDivisor = getAthleticsBonuses(athleticsRank).chargeDamageDivisor;
   const shotRange = calculateShotRange(per);
   const throwRange = calculateThrownWeaponRange(str);
   const criticalHitChance = calculateCriticalHitChance(per);
@@ -174,7 +187,7 @@ export function AttackTile() {
               {
                 label: "Trafienie",
                 value: meleeHit.totalChanceLabel,
-                tooltip: formatHitTooltip(meleeHit.breakdownLabel),
+                tooltip: hitTooltip(meleeHit),
               },
             ],
           },
@@ -184,11 +197,26 @@ export function AttackTile() {
               {
                 label: "Trafienie",
                 value: chargeHit.totalChanceLabel,
-                tooltip: formatHitTooltip(chargeHit.breakdownLabel),
+                tooltip: hitTooltip(chargeHit),
               },
               {
                 label: "Bonus obrażeń",
                 value: `+${formatMetric(chargeDamageBonus)} dmg`,
+                tooltip: (
+                  <Breakdown
+                    title="Bonus obrażeń z szarży"
+                    rows={[
+                      {
+                        label: `AGY ${agy} / ${chargeDivisor}`,
+                        value: `+${formatMetric(chargeDamageBonus)}`,
+                      },
+                    ]}
+                    total={{
+                      label: "Razem",
+                      value: `+${formatMetric(chargeDamageBonus)} dmg`,
+                    }}
+                  />
+                ),
               },
               { label: "Czas", value: "1 tura" },
               { label: "Koszt", value: "1 Kondycji" },
@@ -203,7 +231,7 @@ export function AttackTile() {
                 {
                   label: "Trafienie",
                   value: shotHit.totalChanceLabel,
-                  tooltip: formatHitTooltip(shotHit.breakdownLabel),
+                  tooltip: hitTooltip(shotHit),
                 },
                 {
                   label: "Zasięg",
@@ -246,7 +274,7 @@ export function AttackTile() {
                   {
                     label: "Trafienie",
                     value: throwHit.totalChanceLabel,
-                    tooltip: formatHitTooltip(throwHit.breakdownLabel),
+                    tooltip: hitTooltip(throwHit),
                   },
                   {
                     label: "Zasięg",
@@ -269,10 +297,10 @@ export function AttackTile() {
                   {
                     label: "Trafienie",
                     value: `${improvisedHitChance}%`,
-                    tooltip: formatHitTooltip(
-                      `WS(${ws}) + MBB(${mbbRank * 10})`,
-                      "-10 za improwizowaną broń",
-                    ),
+                    tooltip: hitTooltip(meleeHit, {
+                      label: "Improwizowana broń",
+                      value: "-10",
+                    }),
                   },
                   { label: "Kara improw.", value: "-10 traf." },
                 ],

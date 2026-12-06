@@ -23,7 +23,7 @@ Szansa: UM + 20`,
     rykoszet: {
       id: "school:strzelectwo:rykoszet",
       name: "Rykoszet",
-      description: `Twój kolejny strzał podstawowy ma szansę odbić się od pierwotnego celu i uderzyć w dodatkowy cel w zasięgu – wymaga to jednak osiągnięcia 3 stopni sukcesu na rzucie na sukces strzału. Obrażenia odbitego strzału są tożsame z pierwotnym [rzut na obrażenia], jednak jego szansa na trafienie krytyczne jest zmniejszona o połowę.
+      description: `Twój kolejny strzał podstawowy ma szansę odbić się od pierwotnego celu i uderzyć w dodatkowy cel w zasięgu – wymaga to jednak osiągnięcia 3 stopni sukcesu na rzucie na sukces strzału. Obrażenia odbitego strzału są tożsame z pierwotnym (rzut na obrażenia), jednak jego szansa na trafienie krytyczne jest zmniejszona o połowę.
 
 Typ: wzmocnienie strzału
 Czas rzucania: darmowe
@@ -172,7 +172,7 @@ Szansa: BS + MBS + 10`,
       id: "school:strzelectwo:ciagly_ogien",
       name: "Ciągły Ogień",
       description:
-        "Jeśli wykonałeś lub próbowałeś wykonać strzał podstawowy 3 tury pod rząd, w czwartej turze i każdej kolejnej (o ile wymagania pozostają spełnione) [po kolejnym strzale / próbie; maksymalnie raz na turę] możesz wystrzelić dodatkowe 2 strzały podstawowe jako darmową akcję. Szansa na trafienie tych strzałów, jak również ich szansa na trafienie krytyczne, są równe jedynie połowie tych wartości dla zwykłego strzału podstawowego, jak również z obrażeniami zmniejszonymi o -1. Strzały te nie mogą być wzmocnione zdolnościami i efektami typu „Wzmocnienie strzału”.",
+        "Jeśli wykonałeś lub próbowałeś wykonać strzał podstawowy 3 tury pod rząd, w czwartej turze i każdej kolejnej (o ile wymagania pozostają spełnione) (po kolejnym strzale / próbie; maksymalnie raz na turę) możesz wystrzelić dodatkowe 2 strzały podstawowe jako darmową akcję. Szansa na trafienie tych strzałów, jak również ich szansa na trafienie krytyczne, są równe jedynie połowie tych wartości dla zwykłego strzału podstawowego, jak również z obrażeniami zmniejszonymi o -1. Strzały te nie mogą być wzmocnione zdolnościami i efektami typu „Wzmocnienie strzału”.",
       isPassive: true,
       puCost: 2,
       krag: 3,

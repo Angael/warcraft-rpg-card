@@ -45,7 +45,7 @@ export const PATH_GLADIATOR_ABILITIES = {
     id: "path:wojownik:gladiator:specjalizacja_blizniacze_ostrza",
     name: "Specjalizacja: Bliźniacze Ostrza",
     description:
-      "Jeśli oba twoje ataki podstawowe w twojej turze trafiły cel [wykonywałeś rzuty na obrażenia], możesz wyprowadzić kolejny atak podstawowy, jednak jego szansa na trafienie jest zmniejszona o 20.",
+      "Jeśli oba twoje ataki podstawowe w twojej turze trafiły cel (wykonywałeś rzuty na obrażenia), możesz wyprowadzić kolejny atak podstawowy, jednak jego szansa na trafienie jest zmniejszona o 20.",
     isPassive: true,
     puCost: 0,
   },
@@ -76,7 +76,7 @@ export const PATH_GLADIATOR_ABILITIES = {
     id: "path:wojownik:gladiator:mistrz_areny",
     name: "Mistrz Areny",
     description:
-      "Jeśli w promieniu 8-1/10 CHA [min. 2,5 j.] jest tylko jeden wróg, twoja szansa na wszystkie akcje wymierzone przeciw niemu rośnie o 6, a także generujesz dodatkowo 1 punkt Gniewu na koniec tury.",
+      "Jeśli w promieniu 8-1/10 CHA (min. 2,5 j.) jest tylko jeden wróg, twoja szansa na wszystkie akcje wymierzone przeciw niemu rośnie o 6, a także generujesz dodatkowo 1 punkt Gniewu na koniec tury.",
     isPassive: true,
     puCost: 0,
   },

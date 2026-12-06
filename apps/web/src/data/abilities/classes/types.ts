@@ -7,6 +7,8 @@ export interface ClassAbilityDefinition {
   isPassive: boolean;
   puCost: number;
   krag: number | null;
+  /** What buying it needs (stats, other abilities, exclusions): shown only where it can be bought. */
+  requirements?: readonly string[];
 }
 
 export interface AbilitySchoolDefinition {

@@ -37,7 +37,7 @@ Szansa: UM + 5`,
     tajemne_pociski: {
       id: "school:ksiega_mocy_tajemnych:tajemne_pociski",
       name: "Tajemne pociski",
-      description: `Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 1 punkt Energii.
+      description: `Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu (rzut na obrażenia został wykonany), przywraca 1 punkt Energii.
 
 Typ: pocisk, grad (3)
 Obrażenia: 1d6+1/20 INT
@@ -79,7 +79,7 @@ Szansa: UM + 5`,
 
 Typ: wzmocnienie
 Czas rzucania: 0,5 tury
-Koszt: 3 Energii + 1 Energii za każdą kolejną turę [liczy się co koniec tury Maga]
+Koszt: 3 Energii + 1 Energii za każdą kolejną turę (liczy się co koniec tury Maga)
 Szansa: UM + 5
 Zasięg: 8+1/20 INT`,
       isPassive: false,
@@ -188,7 +188,7 @@ Szansa: UM + 10`,
     pryzmat_arkanum: {
       id: "school:ksiega_mocy_tajemnych:pryzmat_arkanum",
       name: "Pryzmat Arkanum",
-      description: `[Wymagania: zdolności „Tajemne Pociski”, „Tajemny Wybuch”, „Lodowy Pocisk”, „Kula Ognia”] Wytwarzasz na wybranym polu magiczny pryzmat, który przekształca magię tajemną. Posiada on 12 Życia, 3 odporności na magię i ma rozmiar mały. Możesz rzucić na pryzmat „Tajemne Pociski”, by oprócz zadania mu obrażeń spowodować, że każdy trafiony pocisk zmieni się kolejno w „Tajemny Wybuch”, „Lodowy Pocisk”, i „Kulę Ognia”, rzucane z miejsca pryzmatu. Te zaklęcia objęte są wszelkimi efektami pasywnymi maga. W przypadku dodatkowych instancji obrażeń, kolejność się powtarza (po Kuli Ognia rzucany jest Tajemny Wybuch). Jednocześnie istnieć może maksymalnie 1/20 INT pryzmatów.
+      description: `Wytwarzasz na wybranym polu magiczny pryzmat, który przekształca magię tajemną. Posiada on 12 Życia, 3 odporności na magię i ma rozmiar mały. Możesz rzucić na pryzmat „Tajemne Pociski”, by oprócz zadania mu obrażeń spowodować, że każdy trafiony pocisk zmieni się kolejno w „Tajemny Wybuch”, „Lodowy Pocisk”, i „Kulę Ognia”, rzucane z miejsca pryzmatu. Te zaklęcia objęte są wszelkimi efektami pasywnymi maga. W przypadku dodatkowych instancji obrażeń, kolejność się powtarza (po Kuli Ognia rzucany jest Tajemny Wybuch). Jednocześnie istnieć może maksymalnie 1/20 INT pryzmatów.
 
 Typ: przywołanie
 Czas rzucania: 0,5 tury
@@ -196,6 +196,9 @@ Czas działania (po stworzeniu): 5 tur
 Koszt: 5 energii
 Zasięg: 3+1/20 PER
 Szansa: UM`,
+      requirements: [
+        "zdolności „Tajemne Pociski”, „Tajemny Wybuch”, „Lodowy Pocisk”, „Kula Ognia”",
+      ],
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -203,7 +206,7 @@ Szansa: UM`,
     wieksze_tajemne_pociski: {
       id: "school:ksiega_mocy_tajemnych:wieksze_tajemne_pociski",
       name: "Większe tajemne pociski",
-      description: `[Wymagania: zdolność „Tajemne pociski”] Pasywna: Jeśli cel „Tajemnych Pocisków” lub „Większych Tajemnych Pocisków” ma 4 punkty Pancerza lub więcej, wartość jego Pancerza względem tych zdolności liczy się jako 3. Aktywna: Mag wystrzeliwuje w cel trzy potężne magiczne pociski. Za każdy trafiony pocisk [wykonano rzut na obrażenia], Mag regeneruje 2 punkty Energii. Można użyć raz na 4 tury.
+      description: `Pasywna: Jeśli cel „Tajemnych Pocisków” lub „Większych Tajemnych Pocisków” ma 4 punkty Pancerza lub więcej, wartość jego Pancerza względem tych zdolności liczy się jako 3. Aktywna: Mag wystrzeliwuje w cel trzy potężne magiczne pociski. Za każdy trafiony pocisk (wykonano rzut na obrażenia), Mag regeneruje 2 punkty Energii. Można użyć raz na 4 tury.
 
 Typ: pocisk, grad (3)
 Obrażenia: 2d6+1/15 INT
@@ -211,6 +214,7 @@ Czas rzucania: 1 tura
 Koszt: 8 Energii
 Zasięg: 14+1/20 INT
 Szansa: UM – 15`,
+      requirements: ["zdolność „Tajemne pociski”"],
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -231,7 +235,7 @@ Szansa: UM`,
     portal: {
       id: "school:ksiega_mocy_tajemnych:portal",
       name: "Portal",
-      description: `[Wymagania: zdolność „Teleportacja”, >/= 40 INT] Najpotężniejsze zaklęcie translokacji. Mag otwiera portal do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Portal może pozostać otwarty maksymalnie przez 1 minutę. Po zamknięciu Portalu Mag rzuca dodatkowo 1d12 – jeśli wynik rzutu będzie równy lub mniejszy niż ilość użyć „Portalu” w ciągu ostatniego dnia, zdolności tej nie będzie można użyć przez kolejne 4+1d4 godziny. Portal stanowi wir energii tajemnej, przez środek którego można dostrzec bardzo rozmyty obraz strony przeciwnej – wszystkie testy na spostrzegawczość na dostrzeżenie czegoś przez portal odbywają się z modyfikatorem -40, a nawet w razie sukcesu pozyskane informacje są dość ogólnikowe. Koszt utworzenia portalu różni się w zależności od dystansu (poszczególne dystanse opisano jako „stopnie” – im większy zasięg, tym wyższy stopień, a co za tym idzie większy koszt energii, większa szansa na otępienie, jak również ewentualne wymaganie wykorzystania dodatkowych zasobów. W czasie, gdy portal jest otwarty, Energia Maga nie regeneruje się, ani nie może zostać przywrócona. Osoba przechodząca przez portal musi wykonać rzut na Koncentrację lub Wytrzymałość (wybór rzucającego, z odpowiednim modyfikatorem zależnym od stopnia zdolności). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście.
+      description: `Najpotężniejsze zaklęcie translokacji. Mag otwiera portal do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Portal może pozostać otwarty maksymalnie przez 1 minutę. Po zamknięciu Portalu Mag rzuca dodatkowo 1d12 – jeśli wynik rzutu będzie równy lub mniejszy niż ilość użyć „Portalu” w ciągu ostatniego dnia, zdolności tej nie będzie można użyć przez kolejne 4+1d4 godziny. Portal stanowi wir energii tajemnej, przez środek którego można dostrzec bardzo rozmyty obraz strony przeciwnej – wszystkie testy na spostrzegawczość na dostrzeżenie czegoś przez portal odbywają się z modyfikatorem -40, a nawet w razie sukcesu pozyskane informacje są dość ogólnikowe. Koszt utworzenia portalu różni się w zależności od dystansu (poszczególne dystanse opisano jako „stopnie” – im większy zasięg, tym wyższy stopień, a co za tym idzie większy koszt energii, większa szansa na otępienie, jak również ewentualne wymaganie wykorzystania dodatkowych zasobów. W czasie, gdy portal jest otwarty, Energia Maga nie regeneruje się, ani nie może zostać przywrócona. Osoba przechodząca przez portal musi wykonać rzut na Koncentrację lub Wytrzymałość (wybór rzucającego, z odpowiednim modyfikatorem zależnym od stopnia zdolności). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście.
 
 Typ: portal
 Dystans: miejsce, które odwiedził już Mag (dokładny zasięg zależny od „stopnia”)
@@ -239,6 +243,7 @@ Czas rzucania: 1 minuta
 Zasięg: 5+1/20 INT
 Długość efektu otępienia: (1 x ilość stopni porażki) godzin
 Szansa: pewne`,
+      requirements: ["zdolność „Teleportacja”, >/= 40 INT"],
       isPassive: false,
       puCost: 1,
       krag: 3,

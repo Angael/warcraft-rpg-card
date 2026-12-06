@@ -1,3 +1,7 @@
+import {
+  SkillBonusBreakdown,
+  rankSourceRows,
+} from "@/components/shared/skillBreakdown";
 /**
  * Why: the skill sheet. Rank, bonus, chance, purchase cap and refunds come from
  * the engine (useDerivedCharacter, #35); a typed rank is turned into bought
@@ -5,7 +9,6 @@
  * Keep out: skill maths (domain/engine/skills.ts).
  */
 import type { DerivedSkill } from "@/domain/engine/derive";
-import { formatParts } from "@/domain/engine/fromV1";
 import {
   ADVANCED_SKILL_RANK_COSTS,
   BASIC_SKILL_RANK_COSTS,
@@ -22,6 +25,8 @@ import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import {
+  Breakdown,
+  type BreakdownRow,
   type LegendGridCell,
   type LegendGridColumn,
   type LegendGridRow,
@@ -30,7 +35,7 @@ import {
   Text,
   Tooltip,
 } from "@/ui";
-import { memo } from "react";
+import { type ReactNode, memo } from "react";
 
 const SKILL_COLUMNS: LegendGridColumn[] = [
   {
@@ -166,54 +171,41 @@ const formatRankCostsCaption = (
 
 const REFUND_REASON: Record<DerivedSkill["refunds"][number]["reason"], string> =
   {
-    covered: "pokryty grantem",
+    covered: "ranga już darmowa",
     stranded: "luka poniżej",
   };
 
-/** Rank tooltip: grants, bought levels, modifiers, next price and refunds. */
+/** Rank tooltip: where the rank comes from, bought levels, next price and refunds. */
 const describeRank = (
+  name: string,
   skill: DerivedSkill,
   labels: Record<string, string>,
-): string | undefined => {
-  const lines: string[] = [];
-  if (skill.grantedRank > 0) {
-    lines.push(`Grant do rangi ${skill.grantedRank}:`);
-    lines.push(
-      ...formatParts(skill.grantedBy, labels).map((line) => `  ${line}`),
-    );
-  }
-  if (skill.freeLevels.length > 0) {
-    lines.push(`Darmowe poziomy: ${skill.freeLevels.join(", ")}`);
-    lines.push(
-      ...formatParts(skill.grantedIncreases, labels).map(
-        (line) => `  ${line} poziom`,
-      ),
-    );
-  }
-  if (skill.boughtLevels.length > 0) {
-    lines.push(
-      `Kupione za PU: ${skill.boughtLevels.join(", ")} (${skill.puSpent} PU)`,
-    );
-  }
-  if (skill.rankModifiers.parts.length > 0) {
-    lines.push(`Modyfikatory rangi (razem ${skill.rank}):`);
-    lines.push(
-      ...formatParts(skill.rankModifiers.parts, labels).map(
-        (line) => `  ${line}`,
-      ),
-    );
-  }
+): ReactNode => {
+  const rows: BreakdownRow[] = rankSourceRows(skill, labels).map((row) => ({
+    ...row,
+    sub: false,
+  }));
   for (const refund of skill.refunds) {
-    lines.push(
-      `Zwrot ${refund.pu} PU za poziom ${refund.level} (${REFUND_REASON[refund.reason]})`,
-    );
+    rows.push({
+      label: `Zwrot za poziom ${refund.level} (${REFUND_REASON[refund.reason]})`,
+      value: `${refund.pu} PU`,
+    });
   }
-  if (skill.nextLevelCost !== null) {
-    lines.push(`Następny poziom: ${skill.nextLevelCost} PU`);
-  } else if (skill.baseRank >= skill.rankCap && lines.length > 0) {
-    lines.push(`Limit zakupu na tym poziomie postaci: ${skill.purchaseCap}`);
-  }
-  return lines.length > 0 ? lines.join("\n") : undefined;
+  const note =
+    skill.nextLevelCost !== null
+      ? `Następny poziom: ${skill.nextLevelCost} PU`
+      : skill.baseRank >= skill.rankCap && rows.length > 0
+        ? `Limit zakupu na tym poziomie postaci: ${skill.purchaseCap}`
+        : undefined;
+  if (rows.length === 0 && !note) return undefined;
+  return (
+    <Breakdown
+      title={name}
+      rows={rows}
+      total={{ label: "Ranga", value: skill.rank }}
+      note={note}
+    />
+  );
 };
 
 interface SkillsTableProps {
@@ -248,7 +240,7 @@ export const SkillsTable = memo(function SkillsTable({
     min: skill.freeRank,
     max: skill.rankCap,
     ariaLabel: `${reference.name} ranga`,
-    description: describeRank(skill, labels),
+    description: describeRank(reference.name, skill, labels),
     state: skill.freeRank > 0 ? "granted" : undefined,
     onChange: (value) => updateRank(reference, Number(value) || 0),
   });
@@ -257,12 +249,14 @@ export const SkillsTable = memo(function SkillsTable({
     reference: (typeof SKILL_REFERENCES)[number],
     skill: DerivedSkill,
   ) =>
-    skill.chanceBonus.parts.length > 0
-      ? [
-          `Ranga ${skill.rank}: +${getSkillBonusForRank(reference, skill.rank)}`,
-          ...formatParts(skill.chanceBonus.parts, labels),
-        ].join("\n")
-      : undefined;
+    skill.chanceBonus.parts.length > 0 ? (
+      <SkillBonusBreakdown
+        title={reference.name}
+        skill={skill}
+        rankBonus={getSkillBonusForRank(reference, skill.rank)}
+        labels={labels}
+      />
+    ) : undefined;
 
   const toRows = (references: typeof SKILL_REFERENCES): LegendGridRow[] =>
     references.map((reference) => {
@@ -292,7 +286,22 @@ export const SkillsTable = memo(function SkillsTable({
                 ? "—"
                 : skill.chances.map((value) => value.toFixed(1)).join(" / "),
             type: "text",
-            description: bonusDescription(reference, skill),
+            description:
+              skill.chances.length === 0 ? undefined : (
+                <SkillBonusBreakdown
+                  title={reference.name}
+                  skill={skill}
+                  rankBonus={getSkillBonusForRank(reference, skill.rank)}
+                  labels={labels}
+                  chanceFrom={{
+                    battle: reference.category === "battle",
+                    stats: reference.characteristics.map((stat) => ({
+                      stat,
+                      value: derived.characteristics[stat].total,
+                    })),
+                  }}
+                />
+              ),
             readOnly: true,
           },
           effect: {

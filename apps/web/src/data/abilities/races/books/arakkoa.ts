@@ -28,7 +28,7 @@ export const RACE_ARAKKOA_BOOK: RaceAbilityBook = {
         {
           name: "Dzieci Niebios",
           description:
-            "Arakkoa ma zdolność lotu. W czasie lotu nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych].",
+            "Arakkoa ma zdolność lotu. W czasie lotu nie może wykonywać żadnych skomplikowanych akcji (m.in. bitewnych).",
           isPassive: true,
           puCost: null,
           krag: null,

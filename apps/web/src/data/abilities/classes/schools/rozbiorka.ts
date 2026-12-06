@@ -27,7 +27,7 @@ export const SCHOOL_ROZBIORKA = {
       id: "school:rozbiorka:pole_minowe",
       name: "Pole Minowe",
       description:
-        "Przygotowujesz pole min [liczy się jako materiał wybuchowy], które zadają obrażenia istotom, które w nie wchodzą. Za każde pole objęte zdolnością, które istota (inna niż używający zdolności Majster) pokonuje, wykonuje rzut (d100) – w przypadku wartości równych lub większych niż 51 natrafia na ukrytą minę, która zadaje mu obrażenia natychmiastowe i spowalnia. Jeśli wrogowie byli świadkami utworzenia „Pola Minowego”, będą go świadomi. Jeśli nie byli świadkami jego rozstawienia, kiedy zbliżają się na co najmniej 3 jednostki od jego granicy wykonują darmowy rzut na „Spostrzegawczość”-10 – jeśli zdadzą, są świadomi zagrożenia i jego granic.\n\nTyp: Inne, natychmiastowe, obszarowe (7), spowolnienie (1,1)\nObrażenia: 1d6+1/20 INT [fizyczne]\nCzas rzucania: 1 tura\nZasięg: 4+1/20 INT\nKoszt: 4 Energii, 1 Złom\nSzansa: „Majsterkowanie”+1/5 INT + 10",
+        "Przygotowujesz pole min (liczy się jako materiał wybuchowy), które zadają obrażenia istotom, które w nie wchodzą. Za każde pole objęte zdolnością, które istota (inna niż używający zdolności Majster) pokonuje, wykonuje rzut (d100) – w przypadku wartości równych lub większych niż 51 natrafia na ukrytą minę, która zadaje mu obrażenia natychmiastowe i spowalnia. Jeśli wrogowie byli świadkami utworzenia „Pola Minowego”, będą go świadomi. Jeśli nie byli świadkami jego rozstawienia, kiedy zbliżają się na co najmniej 3 jednostki od jego granicy wykonują darmowy rzut na „Spostrzegawczość”-10 – jeśli zdadzą, są świadomi zagrożenia i jego granic.\n\nTyp: Inne, natychmiastowe, obszarowe (7), spowolnienie (1,1)\nObrażenia: 1d6+1/20 INT [fizyczne]\nCzas rzucania: 1 tura\nZasięg: 4+1/20 INT\nKoszt: 4 Energii, 1 Złom\nSzansa: „Majsterkowanie”+1/5 INT + 10",
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -45,7 +45,7 @@ export const SCHOOL_ROZBIORKA = {
       id: "school:rozbiorka:mechanizm_stacja_z_uzbrojeniem",
       name: "Mechanizm: Stacja z uzbrojeniem",
       description:
-        "Postać rozstawia maszynę, która wzmacnia potencjał ofensywny sojuszników Majstra. Mechanizm ma 20 punktów Życia, 4 punkty Pancerza i ma rozmiar „średni”. Po upływie czasu działania Mechanizmu kończy się zasilanie efektu (mechanizm przestaje działać), jednak samo urządzenie pozostaje na polu bitwy. Jeśli w ciągu walki mechanizm nie został zniszczony, Majster odzyskuje 1 punkt Złomu.\n\nTyp: przywołanie\nCzas rzucania: 0,5 tury\nZasięg: 3 j.\nKoszt: 2 Energii, 1 Złom\nSzansa: Majsterkowanie + 15\nCzas działania: 5 tur\nEfekt: Na koniec tury Majstra, Mechanizm może wzmocnić obrażenia następnej akcji ofensywnej celu (nie Majstra) o +1d4 [typ tożsamy z głównym typem wzmacnianej instancji obrażeń]. Jeśli wzmacniana akcja ofensywna ma typ „obszarowe”, „grad” lub „obrażenia w czasie”, bonus do obrażeń wynosi +1 (zamiast +1d4).\nSzansa na aktywację efektu: 67% Zasięg efektu: 3+1/20 INT\nZasięg efektu: 3+1/20 INT",
+        "Postać rozstawia maszynę, która wzmacnia potencjał ofensywny sojuszników Majstra. Mechanizm ma 20 punktów Życia, 4 punkty Pancerza i ma rozmiar „średni”. Po upływie czasu działania Mechanizmu kończy się zasilanie efektu (mechanizm przestaje działać), jednak samo urządzenie pozostaje na polu bitwy. Jeśli w ciągu walki mechanizm nie został zniszczony, Majster odzyskuje 1 punkt Złomu.\n\nTyp: przywołanie\nCzas rzucania: 0,5 tury\nZasięg: 3 j.\nKoszt: 2 Energii, 1 Złom\nSzansa: Majsterkowanie + 15\nCzas działania: 5 tur\nEfekt: Na koniec tury Majstra, Mechanizm może wzmocnić obrażenia następnej akcji ofensywnej celu (nie Majstra) o +1d4 (typ tożsamy z głównym typem wzmacnianej instancji obrażeń). Jeśli wzmacniana akcja ofensywna ma typ „obszarowe”, „grad” lub „obrażenia w czasie”, bonus do obrażeń wynosi +1 (zamiast +1d4).\nSzansa na aktywację efektu: 67% Zasięg efektu: 3+1/20 INT\nZasięg efektu: 3+1/20 INT",
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -153,7 +153,7 @@ export const SCHOOL_ROZBIORKA = {
       id: "school:rozbiorka:specyfikacja_broni_karabin_snajperski",
       name: "Specyfikacja broni: karabin snajperski",
       description:
-        "Kiedy postać używa dwuręcznej broni zasięgowej, zasięg jej strzału rośnie o +2 j. Kiedy postać używa akcji „Celowanie”, może ona dopłacić 2 punkty Energii, by zwiększyła ona obrażenia kolejnego strzału podstawowego o +1d4, jak również zasięg strzału o dodatkowe +2 j. [dopłacenie Energii w taki sposób liczy się jako użycie zdolności Majstra na potrzeby innych efektów].",
+        "Kiedy postać używa dwuręcznej broni zasięgowej, zasięg jej strzału rośnie o +2 j. Kiedy postać używa akcji „Celowanie”, może ona dopłacić 2 punkty Energii, by zwiększyła ona obrażenia kolejnego strzału podstawowego o +1d4, jak również zasięg strzału o dodatkowe +2 j. (dopłacenie Energii w taki sposób liczy się jako użycie zdolności Majstra na potrzeby innych efektów).",
       isPassive: true,
       puCost: 2,
       krag: 3,

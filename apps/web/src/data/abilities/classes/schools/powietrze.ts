@@ -8,16 +8,16 @@ export const SCHOOL_POWIETRZE = {
     powietrze_kontrola_wiatru: {
       id: "school:powietrze:powietrze_kontrola_wiatru",
       name: "Kontrola Wiatru",
-      description: `[Wymagania: umiejętność zaawansowana Sztuka Magiczna (2)]
-Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:
+      description: `Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:
 • Możesz stworzyć podmuch wiatru zdolny do poniesienia ze sobą obiektu o masie do 1 kilograma, lub przewrócenia obiektu o masie o 10 kilogramów. Podmuch może zatrzasnąć lub otworzyć drzwi, zgasić pochodnie lub zerwać część liści z drzewa.
-• Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę [metr]. Jest to efekt typu pocisk, a więc można go unikać.
+• Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę (metr). Jest to efekt typu pocisk, a więc można go unikać.
 • Możesz osłabiać istniejący wiatr niemagiczny lub zmienić delikatnie jego trasę.
 
 Czas rzucania: 1 tura
 Koszt: 1 Energii
 Zasięg: 10
 Szansa: pewna`,
+      requirements: ["umiejętność zaawansowana Sztuka Magiczna (2)"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -40,8 +40,7 @@ Szansa: UM + 15`,
     rozwidlona_blyskawica: {
       id: "school:powietrze:rozwidlona_blyskawica",
       name: "Rozwidlona Błyskawica",
-      description: `[Wymagania: „Pocisk Błyskawic”]
-Z dłoni Szamana uwalnia się oszczep błyskawic, który rozwidla się i uderza 2 różne cele w zasięgu. Cele nie może dzielić odległość większa niż zasięg zdolności. Koszt użycia zdolności podczas przebywania w miejscu zadaszonym wzrasta o 1 Energii.
+      description: `Z dłoni Szamana uwalnia się oszczep błyskawic, który rozwidla się i uderza 2 różne cele w zasięgu. Cele nie może dzielić odległość większa niż zasięg zdolności. Koszt użycia zdolności podczas przebywania w miejscu zadaszonym wzrasta o 1 Energii.
 
 Typ: pocisk
 Obrażenia: 1d8+1/10 INT [Błyskawica]
@@ -49,6 +48,7 @@ Czas rzucania: 1 Tura
 Koszt: 2 Energii
 Zasięg: 10+1/20 PER
 Szansa: UM + 10`,
+      requirements: ["„Pocisk Błyskawic”"],
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -56,9 +56,9 @@ Szansa: UM + 10`,
     pomniejszy_duch_powietrza: {
       id: "school:powietrze:pomniejszy_duch_powietrza",
       name: "Pomniejszy Duch Powietrza",
-      description: `Wykonujesz rytuał, który przywołuje Pomniejszego Żywiołaka Powietrza. Do rytuału potrzebna jest 1 jednostka Pyłu Magicznego. Istota jest z tobą Duchowo związana. Wykonuje twoje polecenia, o ile nie stoją w sprzeczności z interesem jego Władcy Żywiołów. Możesz odwołać przywołanego Ducha do jego Domeny Żywiołu, o ile znajduje się on w promieniu 20 j. od Ciebie [zajmuje to 0,5 tury i jest akcją pewną [„inne”]. Jeśli sam odwołałeś Duszka, jego kolejny czas przywołania spada do 1 tury i nie musisz wydawać Pyłu Magicznego. Jeśli duszek zginie w fizycznym świecie, również powraca do Krainy Ognia, ale musisz go ponownie przyzwać z pełnym czasem przywoływania i ofiarą z Magii dla Ragnarosa.
+      description: `Wykonujesz rytuał, który przywołuje Pomniejszego Żywiołaka Powietrza. Do rytuału potrzebna jest 1 jednostka Pyłu Magicznego. Istota jest z tobą Duchowo związana. Wykonuje twoje polecenia, o ile nie stoją w sprzeczności z interesem jego Władcy Żywiołów. Możesz odwołać przywołanego Ducha do jego Domeny Żywiołu, o ile znajduje się on w promieniu 20 j. od Ciebie (zajmuje to 0,5 tury i jest akcją pewną „Inne”). Jeśli sam odwołałeś Duszka, jego kolejny czas przywołania spada do 1 tury i nie musisz wydawać Pyłu Magicznego. Jeśli duszek zginie w fizycznym świecie, również powraca do Krainy Ognia, ale musisz go ponownie przyzwać z pełnym czasem przywoływania i ofiarą z Magii dla Ragnarosa.
 Duszek może:
-• Komunikować się z Tobą werbalnie i telepatycznie [i wzajemnie], o ile znajdujecie się od siebie w zasięgu do 20 jednostek [metrów].
+• Komunikować się z Tobą werbalnie i telepatycznie (i wzajemnie), o ile znajdujecie się od siebie w zasięgu do 20 jednostek (metrów).
 • Podpalać! Może nie z zawrotną prędkością, ale może zająć coś ogniem.
 • Po odwołaniu i zniszczeniu fizycznej powłoki zachowywać swoje wspomnienia.
 
@@ -81,7 +81,7 @@ Typ: natychmiastowe
 Czas rzucania: darmowe
 Koszt: 1 Energii
 Zasięg: 6+1/20 INT
-Obszar: 1x4 j. [metrów]
+Obszar: 1x4 j. (metrów)
 Czas działania: 5+1/20 PER
 Szansa: UM + 10`,
       isPassive: false,
@@ -105,7 +105,7 @@ Szansa: UM + 5`,
     tarcza_blyskawic: {
       id: "school:powietrze:tarcza_blyskawic",
       name: "Tarcza Błyskawic",
-      description: `Otacza sojusznika tarczą błyskawic. Zadaje ona na początku kolejnej tury Szamana 1d6+1/10 INT obrażeń wszystkim wrogom wokół celu tarczy [rozbłysk], po czym zniknie. Jeśli zada obrażenia co najmniej 3 wrogom, regeneruje rzucającemu 1d4 punktów Energii. Można użyć na sobie.
+      description: `Otacza sojusznika tarczą błyskawic. Zadaje ona na początku kolejnej tury Szamana 1d6+1/10 INT obrażeń wszystkim wrogom wokół celu tarczy (rozbłysk), po czym zniknie. Jeśli zada obrażenia co najmniej 3 wrogom, regeneruje rzucającemu 1d4 punktów Energii. Można użyć na sobie.
 
 Typ: natychmiastowe
 Koszt: 3 Energii
@@ -163,7 +163,7 @@ Szansa: UM + 10`,
     rytual_znalezienia_wiatrem: {
       id: "school:powietrze:rytual_znalezienia_wiatrem",
       name: "Rytuał Znalezienia Wiatrem",
-      description: `Wzywasz Duchy 4 Wiatrów, by wyruszyły w poszukiwania wskazanej przez Ciebie istoty. Musisz podać imię poszukiwanej istoty lub określoną charakterystyczną dla niej nazwę [taką jak przydomek]. Przez cały czas rzucania, Szaman musi skupiać się na zaklęciu – może jedynie porozumiewać się ustnie prostymi zwrotami, nie może wykonywać innych ruchów, niż te wymagane do wykonania z sukcesem rytuału. Po zakończeniu rytuału, Szaman otrzymuje informacje zwrotną o znalezieniu istoty za okres czasu równy 5 minut x 1 km dzielący od istoty, jeśli istota znajduje się w promieniu do 10 km. Jeśli cel przemieszcza się, Szaman otrzymuje również informacje o sposobie przemieszczania się [konno, pieszo] i kierunku ruchu w danym momencie.
+      description: `Wzywasz Duchy 4 Wiatrów, by wyruszyły w poszukiwania wskazanej przez Ciebie istoty. Musisz podać imię poszukiwanej istoty lub określoną charakterystyczną dla niej nazwę (taką jak przydomek). Przez cały czas rzucania, Szaman musi skupiać się na zaklęciu – może jedynie porozumiewać się ustnie prostymi zwrotami, nie może wykonywać innych ruchów, niż te wymagane do wykonania z sukcesem rytuału. Po zakończeniu rytuału, Szaman otrzymuje informacje zwrotną o znalezieniu istoty za okres czasu równy 5 minut x 1 km dzielący od istoty, jeśli istota znajduje się w promieniu do 10 km. Jeśli cel przemieszcza się, Szaman otrzymuje również informacje o sposobie przemieszczania się (konno, pieszo) i kierunku ruchu w danym momencie.
 
 Typ: natychmiastowe
 Czas rzucania: 30 minut
@@ -178,7 +178,7 @@ Szansa: pewne`,
       id: "school:powietrze:chodzenie_po_wietrze",
       name: "Chodzenie po wietrze",
       description: `Zyskujesz możliwość chodzenia w powietrzu, tak jakby było ono twardą powierzchnią. Prędkość ruchu pozostaje niezmieniona. Akt wystartowania do góry zajmuje 0,5 tury i normalnie generuje ataki okazji. Unosisz się wtedy na wysokość o maksymalnej wartości długości ruchu. Będąc w powietrzu nie możesz rzucać innych zdolności, wykonywać ataków czy strzałów.
-Awanse (3): Jeśli przemieszczasz się na Wierzchowcu, możesz sprawić, by był objęty efektem zdolności [działa tylko, jeśli postać wykupiła zdolność za stałe PU]
+Awanse (3): Jeśli przemieszczasz się na Wierzchowcu, możesz sprawić, by był objęty efektem zdolności (działa tylko, jeśli postać wykupiła zdolność za stałe PU)
 
 Typ: wzmocnienie
 Czas rzucania: darmowe
@@ -230,8 +230,7 @@ Awanse (10): obrażenia zdolności z księgi „Powietrza” w zakresie trafieni
     lancuch_blyskawic: {
       id: "school:powietrze:lancuch_blyskawic",
       name: "Łańcuch Błyskawic",
-      description: `[Wymagania: „Rozwidlona Błyskawica”]
-Pocisk spleciony z błyskawic, który po trafieniu w cel może odbić się do kolejnych wrogów (1 za 1 nadliczbowy stopień sukcesu). Może uderzyć maksymalnie 4 wrogów. Koszt użycia zdolności podczas przebywania w miejscu zadaszonym wzrasta o 1 Energii.
+      description: `Pocisk spleciony z błyskawic, który po trafieniu w cel może odbić się do kolejnych wrogów (1 za 1 nadliczbowy stopień sukcesu). Może uderzyć maksymalnie 4 wrogów. Koszt użycia zdolności podczas przebywania w miejscu zadaszonym wzrasta o 1 Energii.
 
 Typ: pocisk
 Obrażenia: 1d8+1/10 INT [Błyskawica]
@@ -240,6 +239,7 @@ Koszt: 4 Energii
 Zasięg: 10+1/20 PER
 Zasięg odbicia: 5+1/20 PER
 Szansa: UM + 10`,
+      requirements: ["„Rozwidlona Błyskawica”"],
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -254,7 +254,7 @@ Koszt: 10 Energii
 Zasięg: 3
 Czas rzucania: 0,5 tury
 Szansa: UM – 10
-Efekt: Wszyscy pobliscy sojusznicy [rozbłysk] otrzymują efekt zdolności „Furia Wichru”, przez cały okres działania totemu.
+Efekt: Wszyscy pobliscy sojusznicy (rozbłysk) otrzymują efekt zdolności „Furia Wichru”, przez cały okres działania totemu.
 Zasięg: 6+1/20 INT
 Czas działania: 2 Tury`,
       isPassive: false,
@@ -264,7 +264,7 @@ Czas działania: 2 Tury`,
     dar_czterech_wiatrow: {
       id: "school:powietrze:dar_czterech_wiatrow",
       name: "Dar Czterech Wiatrów",
-      description: `Otrzymujesz Błogosławieństwa Tronu Czterech Wiatrów. Zwiększa zasięg ruchów o +1/+1/+2. Jeśli trzymasz dwie bronie jednoręczne do walki wręcz, po trafieniu jedną z nich, możesz wykonać atak drugą z nich jako darmową akcję [efekt może aktywować się raz a turę, lecz „Furia Wichrów” resetuje limit]. Możesz otrzymać dodatkową akcję reakcji [maksymalnie 1x na turę, maksymalnie 1+1/10 SPT razy na dzień].
+      description: `Otrzymujesz Błogosławieństwa Tronu Czterech Wiatrów. Zwiększa zasięg ruchów o +1/+1/+2. Jeśli trzymasz dwie bronie jednoręczne do walki wręcz, po trafieniu jedną z nich, możesz wykonać atak drugą z nich jako darmową akcję (efekt może aktywować się raz a turę, lecz „Furia Wichrów” resetuje limit). Możesz otrzymać dodatkową akcję reakcji (maksymalnie 1x na turę, maksymalnie 1+1/10 SPT razy na dzień).
 
 Typ: stan
 Czas rzucania: 0,5 tury
@@ -276,8 +276,8 @@ Szansa: pewne`,
     natarcie_burzy: {
       id: "school:powietrze:natarcie_burzy",
       name: "Natarcie Burzy",
-      description: `Jeśli korzystasz z dwóch broni jednoręcznych, możesz kierować moc żywiołu z subtelnością niemożliwą do osiągnięcia użytkownikom broni dwuręcznej . Zadanie obrażeń wrogowi przy pomocy ataku podstawowego bronią jednoręczną [wykonany był rzut na obrażenia] generuje ładunek „Natarcia Burzy”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy bronią jednoręczną który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą przebijające [Błyskawica] zwiększone o 1d4-1 punktów. Atak, który zużywa zebrane ładunki „Natarcia Burzy”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego bronią jednoręczną.
-Awanse (5): Zadanie obrażeń przy użyciu ataku podstawowego bronią jednoręczną [wykonano rzut na obrażenia] skraca o 0,5 tury czas rzucania najbliższej zdolności (rzuconej w tej lub następnej turze) z Księgi Powietrza Szamana o czasie rzucania 1 tury`,
+      description: `Jeśli korzystasz z dwóch broni jednoręcznych, możesz kierować moc żywiołu z subtelnością niemożliwą do osiągnięcia użytkownikom broni dwuręcznej. Zadanie obrażeń wrogowi przy pomocy ataku podstawowego bronią jednoręczną (wykonany był rzut na obrażenia) generuje ładunek „Natarcia Burzy”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy bronią jednoręczną który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą przebijające [Błyskawica] zwiększone o 1d4-1 punktów. Atak, który zużywa zebrane ładunki „Natarcia Burzy”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego bronią jednoręczną.
+Awanse (5): Zadanie obrażeń przy użyciu ataku podstawowego bronią jednoręczną (wykonano rzut na obrażenia) skraca o 0,5 tury czas rzucania najbliższej zdolności (rzuconej w tej lub następnej turze) z Księgi Powietrza Szamana o czasie rzucania 1 tury`,
       isPassive: true,
       puCost: 1,
       krag: 3,

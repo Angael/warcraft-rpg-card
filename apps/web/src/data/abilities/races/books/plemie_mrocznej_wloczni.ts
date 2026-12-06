@@ -25,7 +25,7 @@ export const RACE_PLEMIE_MROCZNEJ_WLOCZNI_BOOK: RaceAbilityBook = {
     {
       name: "Niewyparzona Gęba",
       description:
-        "co piąty poziom otrzymujesz 2 punkty Charyzmy (CHA) [poziomy: 5, 10, 15, 20, 25].",
+        "co piąty poziom otrzymujesz 2 punkty Charyzmy (CHA) (poziomy: 5, 10, 15, 20, 25).",
       isPassive: true,
       puCost: null,
       krag: null,

@@ -58,13 +58,14 @@ Szansa: pewne`,
     mistrzowski_rzut: {
       id: "school:ksiega_harpunnika:mistrzowski_rzut",
       name: "Mistrzowski Rzut",
-      description: `[Wymagania: zdolność „Heroiczny Rzut; STR + AGY >/= 60]” Możesz zwiększyć obrażenia kolejnego „Heroicznego Rzutu” (wykonanego w tej lub kolejnej turze).
+      description: `” Możesz zwiększyć obrażenia kolejnego „Heroicznego Rzutu” (wykonanego w tej lub kolejnej turze).
 
 Typ: wzmocnienie
 Obrażenia: +1d4-1+1/20 PER
 Czas rzucania: darmowy
 Koszt: 2 Energii
 Szansa: pewne`,
+      requirements: ["zdolność „Heroiczny Rzut; STR + AGY >/= 60"],
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -72,12 +73,13 @@ Szansa: pewne`,
     furia_pogromcy: {
       id: "school:ksiega_harpunnika:furia_pogromcy",
       name: "Furia Pogromcy",
-      description: `[Wymagania: zdolność „Heroiczny Rzut (aktywna)”; STR + AGY >/= 60] Możesz wejść w stan furii zrównoważonej z ekstremalną koncentracją. W czasie trwania efektu wyprowadzenie ataku podstawowego w cel duży lub większy z sukcesem (wykonano rzut na obrażenia) zwiększa obrażenia kolejnej zdolności o +1/20 STR + 1/20 PER (efekt nie kumuluje się). Efekt trwa 3 tury (wliczając turę rzucenia).
+      description: `Możesz wejść w stan furii zrównoważonej z ekstremalną koncentracją. W czasie trwania efektu wyprowadzenie ataku podstawowego w cel duży lub większy z sukcesem (wykonano rzut na obrażenia) zwiększa obrażenia kolejnej zdolności o +1/20 STR + 1/20 PER (efekt nie kumuluje się). Efekt trwa 3 tury (wliczając turę rzucenia).
 
 Typ: wzmocnienie
 Czas rzucania: darmowy
 Koszt: 2 Energii, 2 Gniewu, 4 Kondycji
 Szansa: pewne`,
+      requirements: ["zdolność „Heroiczny Rzut (aktywna)”; STR + AGY >/= 60"],
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -86,7 +88,8 @@ Szansa: pewne`,
       id: "school:ksiega_harpunnika:harpun_i_tarcza",
       name: "Harpun i Tarcza",
       description:
-        "[Wymagania: bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”] Wykonanie z sukcesem ataku podstawowego (niezależnie od reakcji celu) zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” o +1/20 STR. Szansa na trafienie krytyczne wpływa na „Grzmotnięcie Tarczą” sprawiając jednak, że zamiast zadawać 150% obrażeń, przywraca Wojownikowi +1 Energii, jak również zwiększa wartość Pancerza Wojownika o +1 do początku kolejnej tury.",
+        "Wykonanie z sukcesem ataku podstawowego (niezależnie od reakcji celu) zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” o +1/20 STR. Szansa na trafienie krytyczne wpływa na „Grzmotnięcie Tarczą” sprawiając jednak, że zamiast zadawać 150% obrażeń, przywraca Wojownikowi +1 Energii, jak również zwiększa wartość Pancerza Wojownika o +1 do początku kolejnej tury.",
+      requirements: ["bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"],
       isPassive: true,
       puCost: 2,
       krag: 2,

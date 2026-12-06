@@ -1,3 +1,4 @@
+import { renderDamageTags } from "@/components/abilities/DamageTagText";
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
@@ -73,7 +74,7 @@ export const AbilityHoverCard = ({
           {ability.isPassive ? "Pasywna" : "Aktywna"}
         </Badge>
       }
-      label={description || "Brak opisu."}
+      label={description ? renderDamageTags(description) : "Brak opisu."}
     >
       <Text
         size="xs"

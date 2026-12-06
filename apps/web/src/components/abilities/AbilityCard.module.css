@@ -1,0 +1,320 @@
+/* Spell card: a side column (chance + four fixed stats) and the rule text. A passive has no side
+   column: a magic-tone rule on the left marks "always on". */
+.card {
+  display: flex;
+  min-width: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Passive without stats: frameless, a leaf in the magic tone, a dashed rule under it. */
+.inscription {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 0 12px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.inscription .main {
+  padding: 0;
+}
+
+.leaf {
+  flex: none;
+  margin-top: 4px;
+  color: var(--tone-magic);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 108px;
+  flex: none;
+  padding: 14px 8px;
+  background: var(--bg-inset);
+  border-right: 1px solid var(--border);
+}
+
+/* Orange percentage: the number a player rolls against. */
+.chance {
+  align-self: center;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tone-accent);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted
+    color-mix(in srgb, var(--tone-accent) 50%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+
+.chance small {
+  margin-left: 1px;
+  font-size: 0.55em;
+}
+
+.chanceText {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.certain,
+.noRoll {
+  align-self: center;
+  padding-block: 7px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.certain {
+  color: var(--tone-success);
+  cursor: help;
+}
+
+.noRoll {
+  color: var(--text-faint);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.facts:not(:first-child) {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.fact {
+  --fact-tone: var(--text-secondary);
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  padding: 3px 4px;
+  border-radius: 6px;
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  color: var(--fact-tone);
+  cursor: help;
+}
+
+.fact:hover {
+  background: var(--bg-panel);
+}
+
+.fact svg {
+  color: var(--fact-tone);
+  opacity: 0.8;
+}
+
+.fact[data-empty] {
+  --fact-tone: var(--text-faint);
+}
+
+.fact[data-tone] {
+  font-weight: 600;
+}
+
+.fact[data-tone="info"] {
+  --fact-tone: var(--tone-info);
+}
+
+.fact[data-tone="warning"] {
+  --fact-tone: var(--tone-warning);
+}
+
+.fact[data-tone="danger"] {
+  --fact-tone: var(--tone-danger);
+}
+
+.fact[data-tone="success"] {
+  --fact-tone: var(--tone-success);
+}
+
+.fact[data-tone="magic"] {
+  --fact-tone: var(--tone-magic);
+}
+
+/* Changed by a talent or path: accent dot after the value. */
+.fact[data-changed] .factValue::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--tone-accent);
+  vertical-align: middle;
+}
+
+/* One line per row: long values end in an ellipsis, the tooltip has the whole text. */
+.factValue {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.hint {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 260px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.hint p {
+  margin: 0;
+}
+
+.hintValue {
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+
+.hintChanged {
+  color: var(--tone-accent);
+  font-weight: 600;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px 14px 16px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mark {
+  color: var(--text-muted);
+}
+
+.sub {
+  font-size: var(--fs-xs);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.legacy {
+  color: var(--tone-warning);
+  cursor: help;
+}
+
+.prose {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+.battle .prose {
+  font-size: var(--fs-xs);
+}
+
+/* Other stats (Wartość, Obrażenia…): small-caps label, value beside it. */
+.extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+}
+
+.extra > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.extra dt {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.extra dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.extra > div[data-changed] dd {
+  color: var(--tone-accent);
+}
+
+.battle .side {
+  width: 96px;
+  padding: 10px 6px;
+}
+
+.battle .chance {
+  font-size: 24px;
+}
+
+.battle .main {
+  padding: 10px 12px;
+}
+
+@media (max-width: 480px) {
+  .side {
+    width: 92px;
+    padding-inline: 6px;
+  }
+
+  .main {
+    padding: 10px 12px 12px;
+  }
+}

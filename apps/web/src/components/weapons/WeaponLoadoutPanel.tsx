@@ -97,7 +97,7 @@ export function WeaponLoadoutPanel({
   return (
     <Stack gap="sm">
       <Group justify="space-between" align="center" gap="sm" wrap="nowrap">
-        <Group gap="xs" wrap="nowrap" className={classes.selectorRow}>
+        <Group gap="xs" className={classes.selectorRow}>
           {weapons.map((entry, index) => (
             <Button
               key={`${entry.name}-${index}`}

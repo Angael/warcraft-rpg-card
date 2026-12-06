@@ -26,6 +26,8 @@ export interface AbilityCatalogEntry {
   description: string;
   isPassive: boolean;
   puCost: number;
+  /** Purchase requirements (school abilities): for the buy UI, never the owned card. */
+  requirements?: readonly string[];
 }
 
 export interface ResolvedAbility {
@@ -59,6 +61,7 @@ for (const school of Object.values(ABILITY_SCHOOLS_BY_ID)) {
       description: ability.description,
       isPassive: ability.isPassive,
       puCost: ability.puCost,
+      ...(ability.requirements ? { requirements: ability.requirements } : {}),
     });
   }
 }

@@ -14,7 +14,7 @@ export const RACE_SAUROKOWIE_BOOK: RaceAbilityBook = {
     {
       name: "Zasadzka",
       description:
-        "pierwsza akcja ofensywna wykonana z Ukrycia lub w turze zaskoczenia zadaje obrażenia zwiększone o 3. [1 dla zdolności obszarowych i „grad”].",
+        "pierwsza akcja ofensywna wykonana z Ukrycia lub w turze zaskoczenia zadaje obrażenia zwiększone o 3. (1 dla zdolności obszarowych i „grad”).",
       isPassive: true,
       puCost: null,
       krag: null,

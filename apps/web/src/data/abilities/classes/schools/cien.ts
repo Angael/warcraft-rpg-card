@@ -8,7 +8,7 @@ export const SCHOOL_CIEN = {
     uderzenie_umyslu: {
       id: "school:cien:uderzenie_umyslu",
       name: "Uderzenie umysłu",
-      description: `Kapłan atakuje umysł wroga. Cel musi wykonać darmowy test na „Koncentrację” – jeśli nie zda, obrażenia zdolności rosną do 150%. Nie działa przeciwko obiektom nieożywionym [w tym Konstruktom]. Obrażenia względem Nieumarłych są zmniejszone o połowę.
+      description: `Kapłan atakuje umysł wroga. Cel musi wykonać darmowy test na „Koncentrację” – jeśli nie zda, obrażenia zdolności rosną do 150%. Nie działa przeciwko obiektom nieożywionym (w tym Konstruktom). Obrażenia względem Nieumarłych są zmniejszone o połowę.
 
 Typ: natychmiastowe, przebijające
 Obrażenia: 1d6+1/15 SPT [Cień]
@@ -23,13 +23,14 @@ Szansa: UM + 15`,
     cien_wejrzenie_w_cienie: {
       id: "school:cien:cien_wejrzenie_w_cienie",
       name: "Wejrzenie w cienie",
-      description: `[Wymagania: 5 PU wydane na zdolności z księgi Cienia] Kapłan pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
+      description: `Kapłan pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
 
 Typ: wzmocnienie
 Zasięg: 15+1/20 PER
 Koszt: 1 Energii, wstrzymuje bazową regenerację Energii
 Czas rzucania: 0,5 tury
 Szansa: UM + 15`,
+      requirements: ["5 PU wydane na zdolności z księgi Cienia"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -55,7 +56,7 @@ Szansa: UM + 10`,
 
 Typ: natychmiastowe, obrażenia w czasie (2), prawdziwe
 Wartość leczenia: 1d12-1+1/20 CHA
-Obrażenia: 2 [mogą się kumulować]
+Obrażenia: 2 (mogą się kumulować)
 Czas rzucania: 0,5 tury
 Koszt: 2 Energii
 Zasięg: 10+1/20 PER
@@ -110,7 +111,8 @@ Szansa: UM + 10`,
       id: "school:cien:siec_mysli",
       name: "Sieć Myśli",
       description:
-        "[Wymagania: umiejętność bitewna Wyczucie Aury (2), INT >= 20] Możesz stworzyć pomiędzy sobą i chętnymi istotami w promieniu do 3 j. połączenie umysłów. Dzięki niemu, możecie porozumiewać się myślami, bez użycia słów. Połączenie pozostaje aktywne do momentu, gdy Kapłan je zakończy lub aż minie 10 minut. W tym czasie, bazowa regeneracja Energii Kapłana zostaje wstrzymana. Połączenie zostaje zakłócone, jeśli między istotami jest warstwa 1 metra kamienia lub ponad 25 cm metalu, jak również jeśli osoba oddali się od innych członków sieci na dystans ponad 100 j. Połączenie nie musi być liczone w prostej linii – może zakręcać w drzwiach, oknach czy szczelinach.",
+        "Możesz stworzyć pomiędzy sobą i chętnymi istotami w promieniu do 3 j. połączenie umysłów. Dzięki niemu, możecie porozumiewać się myślami, bez użycia słów. Połączenie pozostaje aktywne do momentu, gdy Kapłan je zakończy lub aż minie 10 minut. W tym czasie, bazowa regeneracja Energii Kapłana zostaje wstrzymana. Połączenie zostaje zakłócone, jeśli między istotami jest warstwa 1 metra kamienia lub ponad 25 cm metalu, jak również jeśli osoba oddali się od innych członków sieci na dystans ponad 100 j. Połączenie nie musi być liczone w prostej linii – może zakręcać w drzwiach, oknach czy szczelinach.",
+      requirements: ["umiejętność bitewna Wyczucie Aury (2), INT >= 20"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -118,7 +120,7 @@ Szansa: UM + 10`,
     objecia_wampiryzmu: {
       id: "school:cien:objecia_wampiryzmu",
       name: "Objęcia Wampiryzmu",
-      description: `Kolejna zdolność typu Pocisk lub Natychmiastowe, jaką spróbujesz rzucić, przywróci Ci punkty Życia o wartości 50% zadanych obrażeń [nie uwzględniając Pancerza czy Odporności na Magię]. Można użyć raz na turę.
+      description: `Kolejna zdolność typu Pocisk lub Natychmiastowe, jaką spróbujesz rzucić, przywróci Ci punkty Życia o wartości 50% zadanych obrażeń (nie uwzględniając Pancerza czy Odporności na Magię). Można użyć raz na turę.
 
 Typ: wzmocnienie
 Koszt: 3 Energii
@@ -245,7 +247,7 @@ Szansa: UM + 10`,
       id: "school:cien:slowo_cienia_pustka",
       name: "Słowo Cienia: Pustka",
       description:
-        "Wyciszenie, spowolnienie, spętanie lub wywołanie strachu u wroga za pomocą zdolności z Księgi Cienia zmniejsza koszt użycia następnej zdolności o 1 – jeśli jest to zdolność mogąca zadać obrażenia, ich wartość wzrasta o 1. [Efekt kumuluje się maksymalnie 2 razy].",
+        "Wyciszenie, spowolnienie, spętanie lub wywołanie strachu u wroga za pomocą zdolności z Księgi Cienia zmniejsza koszt użycia następnej zdolności o 1 – jeśli jest to zdolność mogąca zadać obrażenia, ich wartość wzrasta o 1. (Efekt kumuluje się maksymalnie 2 razy).",
       isPassive: true,
       puCost: 1,
       krag: 3,
@@ -254,7 +256,7 @@ Szansa: UM + 10`,
       id: "school:cien:forma_cienia",
       name: "Forma Cienia",
       description:
-        "Uczysz się jednoczyć z mocą cieni. Możesz wzmocnić się poprzez otoczenie swojego ciała mocą pustki. Wejście w formę zajmuje 0,5 tury i jest akcją typu „Inne”. Wyjście z formy zajmuje 1 turę i jest akcją typu „Inne”.  Forma Cienia (wykupienie): Możesz wejść w Formę Cienia [stan]. Kiedy się w niej znajdujesz, zyskujesz Ochronę (15), a wszystkie zadawane przez Ciebie obrażenia wzrastają o 1. Przebywanie w formie cienia wstrzymuje regenerację Energii na początku tury.  Ulepszone Zanikanie (3 Awanse): Będąc w „Formie Cieni” możesz podtrzymać „Zanikanie” bez potrzeby wychodzenia z magicznego ukrycia, jednak z normalnym kosztem Energii.  Konwersja Materii (6 Awansów): Zadanie obrażeń w „Formie Cienia” regeneruje Kapłanowi 1d4-1+1/25 Szaleństwa, punktów Życia. Może się aktywować maksymalnie raz na turę.  Aura Nieuchronnej Zagłady (9 Awansów): Odwaga wszystkich wrogów w promieniu 10+1/10 SPT j. od Kapłana w „Formie Cienia” spada o 10+1/8 CHA. Dodatkowo, wejście w „Formę Cienia” staje się akcją darmową, a wyjście z niej zajmuje jedynie 0,5 tury.  Forma Pustki (12 Awansów): Zwiększa bonus do obrażeń zapewniany przez „Formę Cieni” do +3, jednak na początku każdej tury tracisz dodatkowo 1 punkt Energii [jeśli nie masz punktów Energii, tracisz 1 punkt Życia]. Dodatkowo „Pocisk Pustki” rzucony w „Formie Pustki” może zadać teraz obrażenia na obszarze (3), a efekt Ochrony zostaje podniesiony do Ochrona (20).",
+        "Uczysz się jednoczyć z mocą cieni. Możesz wzmocnić się poprzez otoczenie swojego ciała mocą pustki. Wejście w formę zajmuje 0,5 tury i jest akcją typu „Inne”. Wyjście z formy zajmuje 1 turę i jest akcją typu „Inne”.  Forma Cienia (wykupienie): Możesz wejść w Formę Cienia (stan). Kiedy się w niej znajdujesz, zyskujesz Ochronę (15), a wszystkie zadawane przez Ciebie obrażenia wzrastają o 1. Przebywanie w formie cienia wstrzymuje regenerację Energii na początku tury.  Ulepszone Zanikanie (3 Awanse): Będąc w „Formie Cieni” możesz podtrzymać „Zanikanie” bez potrzeby wychodzenia z magicznego ukrycia, jednak z normalnym kosztem Energii.  Konwersja Materii (6 Awansów): Zadanie obrażeń w „Formie Cienia” regeneruje Kapłanowi 1d4-1+1/25 Szaleństwa, punktów Życia. Może się aktywować maksymalnie raz na turę.  Aura Nieuchronnej Zagłady (9 Awansów): Odwaga wszystkich wrogów w promieniu 10+1/10 SPT j. od Kapłana w „Formie Cienia” spada o 10+1/8 CHA. Dodatkowo, wejście w „Formę Cienia” staje się akcją darmową, a wyjście z niej zajmuje jedynie 0,5 tury.  Forma Pustki (12 Awansów): Zwiększa bonus do obrażeń zapewniany przez „Formę Cieni” do +3, jednak na początku każdej tury tracisz dodatkowo 1 punkt Energii (jeśli nie masz punktów Energii, tracisz 1 punkt Życia). Dodatkowo „Pocisk Pustki” rzucony w „Formie Pustki” może zadać teraz obrażenia na obszarze (3), a efekt Ochrony zostaje podniesiony do Ochrona (20).",
       isPassive: false,
       puCost: 4,
       krag: 3,
@@ -276,7 +278,7 @@ Szansa: UM + 10`,
       id: "school:cien:slowo_cienia_widmo_spoza_czasu",
       name: "Słowo Cienia: Widmo spoza Czasu",
       description:
-        "Jeśli jedna z twoich zdolności [nie istoty przywołane] zada obrażenia (przynajmniej 1 celowi), zyskujesz 1 ładunek „Widma” (maksymalnie 7 ładunków). Kiedy posiadasz 5 ładunków „Widma”, obrażenia Pocisku Pustki rosną o 1d6+2, a na koniec tury regenerujesz 1d4 Punkt Życia. Niepowodzenie w rzucaniu „Pocisku Pustki” sprawia, że tracisz 2 ładunki „Widma”. Zablokowanie lub uniknięcie tej zdolności, jak również nie rzucenie żadnej zdolności w turze powoduje utratę 1 ładunku „Widma”.",
+        "Jeśli jedna z twoich zdolności (nie istoty przywołane) zada obrażenia (przynajmniej 1 celowi), zyskujesz 1 ładunek „Widma” (maksymalnie 7 ładunków). Kiedy posiadasz 5 ładunków „Widma”, obrażenia Pocisku Pustki rosną o 1d6+2, a na koniec tury regenerujesz 1d4 Punkt Życia. Niepowodzenie w rzucaniu „Pocisku Pustki” sprawia, że tracisz 2 ładunki „Widma”. Zablokowanie lub uniknięcie tej zdolności, jak również nie rzucenie żadnej zdolności w turze powoduje utratę 1 ładunku „Widma”.",
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -299,7 +301,7 @@ Szansa: UM + 10`,
       id: "school:cien:uderzenie_wizji",
       name: "Uderzenie Wizji",
       description:
-        "Kiedy rzucasz „Uderzenie Umysłu”, możesz wybrać, by cel zdał darmowy test na „Koncentrację” z karą -10 na sukces. Jeśli cel nie zda tego testu, wybierasz efekt, jakie „Uderzenie Umysłu” wywrze na umysł celu:  Mroczki przed oczami – cienie zasłaniają pole widzenia celu. Zmniejsza szansę na sukces kolejnej reakcji celu o 15, jak również zmniejsza zasięg strzałów i zdolności celu o 1+1/10 INT jednostek [efekt nie kumuluje się].  Koszmary za plecami – istocie wydaje się, że tuż za jej plecami znajduje się nieznany mu koszmar. Musi wykonać test na Strach (10). Efekt działa raz na cel na 4 tury.  Zapadanie się – istota uważa, że grunt rozmywa się pod jego stopami. Zostaje spowolniony (2,1) [efekt nie kumuluje się].  Depresja – znacząco obniża nastrój istoty. Staje się nerwowa. Zmniejsza szansę na sukces umiejętności interpersonalnych celu o 10 na okres 1 godzinę [efekt nie kumuluje się]. Poza tymi efektami, zyskujesz większą kontrolę nad mocą psychiczną. Kostka obrażeń zdolności rośnie do d8 [z d6]. Alternatywnie, przy rzucaniu zdolności, możesz wybrać, by cel zdolności nie otrzymał od niej obrażeń, a jedynie mógł być ofiarą efektu „Uderzenia wizji”.",
+        "Kiedy rzucasz „Uderzenie Umysłu”, możesz wybrać, by cel zdał darmowy test na „Koncentrację” z karą -10 na sukces. Jeśli cel nie zda tego testu, wybierasz efekt, jakie „Uderzenie Umysłu” wywrze na umysł celu:  Mroczki przed oczami – cienie zasłaniają pole widzenia celu. Zmniejsza szansę na sukces kolejnej reakcji celu o 15, jak również zmniejsza zasięg strzałów i zdolności celu o 1+1/10 INT jednostek (efekt nie kumuluje się).  Koszmary za plecami – istocie wydaje się, że tuż za jej plecami znajduje się nieznany mu koszmar. Musi wykonać test na Strach (10). Efekt działa raz na cel na 4 tury.  Zapadanie się – istota uważa, że grunt rozmywa się pod jego stopami. Zostaje spowolniony (2,1) (efekt nie kumuluje się).  Depresja – znacząco obniża nastrój istoty. Staje się nerwowa. Zmniejsza szansę na sukces umiejętności interpersonalnych celu o 10 na okres 1 godzinę (efekt nie kumuluje się). Poza tymi efektami, zyskujesz większą kontrolę nad mocą psychiczną. Kostka obrażeń zdolności rośnie do d8 (z d6). Alternatywnie, przy rzucaniu zdolności, możesz wybrać, by cel zdolności nie otrzymał od niej obrażeń, a jedynie mógł być ofiarą efektu „Uderzenia wizji”.",
       isPassive: true,
       puCost: 1,
       krag: 3,

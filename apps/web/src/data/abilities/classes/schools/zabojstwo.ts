@@ -8,8 +8,8 @@ export const SCHOOL_ZABOJSTWO = {
     profesjonalny_zlodziej: {
       id: "school:zabojstwo:profesjonalny_zlodziej",
       name: "Profesjonalny złodziej",
-      description: `[Wymagania: AGY >= 30]
-Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.`,
+      description: `Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.`,
+      requirements: ["AGY >= 30"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -33,7 +33,7 @@ Niestabilnej Magii: Atak bronią zatrutą tą trucizną zadaje o +1 obrażeń wi
 
 Użycie Trucizny:
 Zamaczasz wybraną broń w truciźnie, którą przy sobie posiadasz. Trucizna utrzymuje się na broni przez okres 1 minuty lub do czasu zadania obrażeń 6 razy atakami podstawowymi tą bronią (wykonany rzut na obrażenia, niezależnie od przebicia pancerza celu). Cel zostaje objęty efektem trucizny tylko, jeśli atak sprawił, że cel stracił choć jeden punkt życia.
-[Alternatywnie zanurzyć możesz w truciźnie 6 sztuk amunicji do broni zasięgowej. Wystrzelony strzał podstawowy z trucizną jest tracony w razie niepowodzenia trafienia celu. Inne szczegóły bez zmian]
+ (Alternatywnie zanurzyć możesz w truciźnie 6 sztuk amunicji do broni zasięgowej. Wystrzelony strzał podstawowy z trucizną jest tracony w razie niepowodzenia trafienia celu. Inne szczegóły bez zmian)
 Koszt: 1 dawka Trucizny
 Czas rzucania: 0,5 tury
 Szansa: pewne`,
@@ -62,7 +62,7 @@ Szansa: pewne`,
       id: "school:zabojstwo:skrytobojca",
       name: "Skrytobójca",
       description:
-        "Jeśli korzystasz z dwóch sztyletów, możesz wykonywać kombinacje ataków niedostępne mniej subtelnym łotrom. Zadanie obrażeń wrogowi przy pomocy ataku podstawowego sztyletem [wykonany był rzut na obrażenia] generuje ładunek „Skrytobójstwa”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy sztyletem który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą prawdziwe. Atak, który zużywa zebrane ładunki „Skrytobójstwa”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego sztyletem.",
+        "Jeśli korzystasz z dwóch sztyletów, możesz wykonywać kombinacje ataków niedostępne mniej subtelnym łotrom. Zadanie obrażeń wrogowi przy pomocy ataku podstawowego sztyletem (wykonany był rzut na obrażenia) generuje ładunek „Skrytobójstwa”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy sztyletem który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą prawdziwe. Atak, który zużywa zebrane ładunki „Skrytobójstwa”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego sztyletem.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -136,7 +136,7 @@ Szansa: WS + MBB`,
     vendetta: {
       id: "school:zabojstwo:vendetta",
       name: "Vendetta",
-      description: `Oznaczasz cel. Za każdym razem, gdy twój atak podstawowy lub strzał podstawowy trafia w cel, koszt następnego użycia zdolności „Wypatroszenie” [lub „Patroszący Strzał”] jest zmniejszony o 1. Jednocześnie może być oznaczony tylko 1 cel. Utrzymuje się do śmierci celu lub przez 10 minut.
+      description: `Oznaczasz cel. Za każdym razem, gdy twój atak podstawowy lub strzał podstawowy trafia w cel, koszt następnego użycia zdolności „Wypatroszenie” (lub „Patroszący Strzał”) jest zmniejszony o 1. Jednocześnie może być oznaczony tylko 1 cel. Utrzymuje się do śmierci celu lub przez 10 minut.
 
 Typ: natychmiastowe, klątwa
 Czas rzucania: darmowe
@@ -212,8 +212,7 @@ Szansa: pewne`,
     dobijajacy_strzal: {
       id: "school:zabojstwo:dobijajacy_strzal",
       name: "Dobijający Strzał",
-      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
-Wykonujesz precyzyjny strzał, mający na celu dobić przeciwnika. Unieprzytomnienie lub zabicie wroga Dobijającym Strzałem powoduje odzyskanie 1d4+1 Energii i 1 ładunku Kombinacji. Zadaje 200% obrażeń w nieprzytomne lub powalone cele.
+      description: `Wykonujesz precyzyjny strzał, mający na celu dobić przeciwnika. Unieprzytomnienie lub zabicie wroga Dobijającym Strzałem powoduje odzyskanie 1d4+1 Energii i 1 ładunku Kombinacji. Zadaje 200% obrażeń w nieprzytomne lub powalone cele.
 
 Typ: strzał
 Obrażenia: 1d12+2+1/10 PER
@@ -221,6 +220,7 @@ Czas rzucania: darmowe
 Koszt: 2 Energii (broń dwuręczna)/6 Energii (broń jednoręczna), 4 ładunki Zabójczej Kombinacji
 Szansa: BS+MBS+10
 Zasięg: równy strzałowi podstawowemu`,
+      requirements: ["zdolność „Zabójcza Kombinacja”"],
       isPassive: false,
       puCost: 0,
       krag: 3,
@@ -228,14 +228,14 @@ Zasięg: równy strzałowi podstawowemu`,
     rozjatrzenie: {
       id: "school:zabojstwo:rozjatrzenie",
       name: "Rozjątrzenie",
-      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
-Wpuszczasz silną truciznę przy kolejnym ataku/strzale podstawowym, zadając obrażenia prawdziwe co turę. Wszystkie efekty "Trucizn na Bronie" na celu Rozjątrzenia trwają aż do zakończenia trwania efektu Rozjątrzenia.
+      description: `Wpuszczasz silną truciznę przy kolejnym ataku/strzale podstawowym, zadając obrażenia prawdziwe co turę. Wszystkie efekty "Trucizn na Bronie" na celu Rozjątrzenia trwają aż do zakończenia trwania efektu Rozjątrzenia.
 
 Typ: wzmocnienie ataku/wzmocnienie strzału, obrażenia w czasie (3), prawdziwe
 Obrażenia: 1d8 + 1/20 AGY
 Czas rzucania: darmowe
 Koszt: 2 Energii, 4 ładunki Zabójczej Kombinacji
 Szansa: pewne`,
+      requirements: ["zdolność „Zabójcza Kombinacja”"],
       isPassive: false,
       puCost: 0,
       krag: 3,

@@ -39,7 +39,7 @@ Szansa: UM + 20`,
       id: "school:swiatlo:nauki_milosierdzia",
       name: "Nauki Miłosierdzia",
       description:
-        "Na stałe zwiększa wartość Ducha (SPT) Paladyna o 6 i Charyzmy (CHA) o 6. Zmniejsza obrażenia zadawane przez twoje ataki podstawowe i strzały podstawowe o 2 [nie dotyczy ataków i strzałów wyprowadzanych w Demony, Istoty Pustki i Nieumarłych].",
+        "Na stałe zwiększa wartość Ducha (SPT) Paladyna o 6 i Charyzmy (CHA) o 6. Zmniejsza obrażenia zadawane przez twoje ataki podstawowe i strzały podstawowe o 2 (nie dotyczy ataków i strzałów wyprowadzanych w Demony, Istoty Pustki i Nieumarłych).",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -72,7 +72,8 @@ Szansa: UM + 10`,
       id: "school:swiatlo:swiatlosc_mym_obronca",
       name: "Światłość mym Obrońcą!",
       description:
-        "[Wymagania: SPT >= 30, poziom: 5] Kiedy nie zdasz testu na „Odwagę”, możesz wykonać ponowny rzut. Efekt może wystąpić nie częściej niż raz na godzinę.",
+        "Kiedy nie zdasz testu na „Odwagę”, możesz wykonać ponowny rzut. Efekt może wystąpić nie częściej niż raz na godzinę.",
+      requirements: ["SPT >= 30, poziom: 5"],
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -81,7 +82,7 @@ Szansa: UM + 10`,
       id: "school:swiatlo:swietliste_znaki",
       name: "Świetliste Znaki",
       description:
-        "Zdolności leczące Paladyna zwiększają wartość Pancerza uleczonego celu o +1 na jedną turę [nie kumuluje się].",
+        "Zdolności leczące Paladyna zwiększają wartość Pancerza uleczonego celu o +1 na jedną turę (nie kumuluje się).",
       isPassive: true,
       puCost: 2,
       krag: 2,
@@ -142,7 +143,7 @@ Szansa: UM`,
     zbawienie: {
       id: "school:swiatlo:zbawienie",
       name: "Zbawienie",
-      description: `Modlisz się do Świętego Światła i do Jego nieskończonej Łaski. Zdolność ma 2 zastosowania:  Wskrzeszenie – istota, która zmarła do 3 dni temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna]. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Regularne modlitwy w miejscu kultu lub chłodzenie zwłok może przedłużyć okres 3 dni do maksymalnie 7 dni. Aby wykonać Wskrzeszenie, należy poświęcić Światłu 1 Kryształ Magiczny.  Uświęcenie – pieczętujesz światłem zwłoki zmarłej istoty [niezależnie od okresu jaki upłynął od jej śmierci]. Istota ta nie będzie mogła zostać ożywiona jako nieumarły przez następny rok. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
+      description: `Modlisz się do Świętego Światła i do Jego nieskończonej Łaski. Zdolność ma 2 zastosowania:  Wskrzeszenie – istota, która zmarła do 3 dni temu, ma możliwość powrotu do Życia (jeśli jej dusza jest do tego chętna). Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Regularne modlitwy w miejscu kultu lub chłodzenie zwłok może przedłużyć okres 3 dni do maksymalnie 7 dni. Aby wykonać Wskrzeszenie, należy poświęcić Światłu 1 Kryształ Magiczny.  Uświęcenie – pieczętujesz światłem zwłoki zmarłej istoty (niezależnie od okresu jaki upłynął od jej śmierci). Istota ta nie będzie mogła zostać ożywiona jako nieumarły przez następny rok. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
 
 Typ: natychmiastowe
 Czas rzucania: 10 minut / 3 tury
@@ -203,7 +204,7 @@ Szansa: UM`,
     swiete_uniesienie: {
       id: "school:swiatlo:swiete_uniesienie",
       name: "Święte Uniesienie",
-      description: `Na 3 tury [wliczając turę użycia], zwiększa zakres krytyczny dla twoich zdolności leczących o 30. Można użyć raz godzinę. Niepowodzenie w rzucie na sukces pozwala na powtórzenie rzutu w kolejnych turach.
+      description: `Na 3 tury (wliczając turę użycia), zwiększa zakres krytyczny dla twoich zdolności leczących o 30. Można użyć raz godzinę. Niepowodzenie w rzucie na sukces pozwala na powtórzenie rzutu w kolejnych turach.
 
 Typ: wzmocnienie
 Czas rzucania: darmowe
@@ -217,7 +218,8 @@ Szansa: UM`,
       id: "school:swiatlo:oczyszczajaca_laska",
       name: "Oczyszczająca Łaska",
       description:
-        "[Wymagania: zdolność „Oczyszczenie”, SPT >/= 40, poziom: 14]\n\nPasywna: zdolność „Oczyszczenie” zdejmuje teraz z celu do 2 wybranych negatywnych efektów magicznych.\nAktywna: Przeprowadzasz rytuał zdejmujący potężne klątwy i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego. W czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę [rzut za każde 10 minut ukończonego rytuału]. Jeśli Paladyn wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy. Cel rytuału musi być chętny lub unieruchomiony, lecz musi być przytomny. Po zakończeniu obrzędu, Paladyn wie zazwyczaj czy udało mu się zdjąć klątwę.\n\nTyp: natychmiastowe, większe oczyszczenie\nCzas rzucania: 30 minut\nKoszt: 2 Punkty Przygotowania\nZasięg: 2 j.\nSzansa: UM",
+        "Pasywna: zdolność „Oczyszczenie” zdejmuje teraz z celu do 2 wybranych negatywnych efektów magicznych.\nAktywna: Przeprowadzasz rytuał zdejmujący potężne klątwy i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego. W czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę (rzut za każde 10 minut ukończonego rytuału). Jeśli Paladyn wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy. Cel rytuału musi być chętny lub unieruchomiony, lecz musi być przytomny. Po zakończeniu obrzędu, Paladyn wie zazwyczaj czy udało mu się zdjąć klątwę.\n\nTyp: natychmiastowe, większe oczyszczenie\nCzas rzucania: 30 minut\nKoszt: 2 Punkty Przygotowania\nZasięg: 2 j.\nSzansa: UM",
+      requirements: ["zdolność „Oczyszczenie”, SPT >/= 40, poziom: 14"],
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -314,12 +316,13 @@ Szansa: UM + 20`,
     swiete_slowo_ukojenie: {
       id: "school:swiatlo:swiete_slowo_ukojenie",
       name: "Święte Słowo: Ukojenie",
-      description: `[Wymagania: SPT >= 40] Kiedy jeden z twoich sojuszników nie zda testu na Odwagę, Kapłan może uspokoić go swoją mocą.
+      description: `Kiedy jeden z twoich sojuszników nie zda testu na Odwagę, Kapłan może uspokoić go swoją mocą.
 
 Typ: reakcja, natychmiastowe
 Koszt: 1 Energii
 Zasięg: 12
 Szansa: UM + 10`,
+      requirements: ["SPT >= 40"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -453,7 +456,7 @@ Szansa: UM + 5`,
     zbawienie_2: {
       id: "school:swiatlo:zbawienie_2",
       name: "Zbawienie",
-      description: `Modlisz się do Świętego Światła i do Jego nieskończonej Łaski. Zdolność ma 2 zastosowania:  Wskrzeszenie – istota, która zmarła do 3 dni temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna]. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Regularne modlitwy w miejscu kultu lub chłodzenie zwłok może przedłużyć okres 3 dni do maksymalnie 7 dni. Aby wykonać Wskrzeszenie, należy poświęcić Światłu 1 Kryształ Magiczny.  Uświęcenie – pieczętujesz światłem zwłoki zmarłej istoty [niezależnie od okresu jaki upłynął od jej śmierci]. Istota ta nie będzie mogła zostać ożywiona przez następny rok. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
+      description: `Modlisz się do Świętego Światła i do Jego nieskończonej Łaski. Zdolność ma 2 zastosowania:  Wskrzeszenie – istota, która zmarła do 3 dni temu, ma możliwość powrotu do Życia (jeśli jej dusza jest do tego chętna). Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Regularne modlitwy w miejscu kultu lub chłodzenie zwłok może przedłużyć okres 3 dni do maksymalnie 7 dni. Aby wykonać Wskrzeszenie, należy poświęcić Światłu 1 Kryształ Magiczny.  Uświęcenie – pieczętujesz światłem zwłoki zmarłej istoty (niezależnie od okresu jaki upłynął od jej śmierci). Istota ta nie będzie mogła zostać ożywiona przez następny rok. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
 
 Typ: natychmiastowe
 Czas rzucania: 10 minut / 3 tury

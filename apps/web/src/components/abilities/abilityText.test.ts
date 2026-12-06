@@ -9,6 +9,7 @@ import sali from "@/domain/save/__fixtures__/v1-exports/sali.json";
 import { parseStoredCharacter } from "@/domain/save/persist";
 import { describe, expect, it } from "vitest";
 import { abilityTextView, splitAbilityText } from "./abilityText";
+import { splitDamageTags } from "./damageTags";
 
 const saliCard = (abilityId: string) => {
   const character = parseStoredCharacter(structuredClone(sali));
@@ -36,9 +37,10 @@ describe("ability card text", () => {
     expect(text.prose).not.toContain("drapieżnego Kota");
     expect(stat(text, "Obrażenia")?.value).toBe("1d10+1/15 AGY [fizyczne]");
     expect(text.stats.some((row) => row.changed)).toBe(false);
-    expect(item.derived?.modifications[0]?.change).toBe(
-      "Forma Kota → Forma Kobry",
-    );
+    expect(item.derived?.modifications[0]?.rename).toEqual({
+      from: "Forma Kota",
+      to: "Forma Kobry",
+    });
   });
 
   it("puts Symbioza's cost and cooldown in the stats, once", () => {
@@ -90,5 +92,35 @@ describe("ability card text", () => {
       { label: "Typ", value: "inne" },
       { label: "Szansa", value: "pewne" },
     ]);
+  });
+});
+
+describe("splitAbilityText: labels with a qualifier and lone stats", () => {
+  it("reads 'Zasięg (aktywacja): dotyk' as a stat", () => {
+    const { prose, stats } = splitAbilityText(
+      "Opis.\n\nTyp: wzmocnienie\nZasięg (aktywacja): dotyk",
+    );
+    expect(prose).toBe("Opis.");
+    expect(stats.map((s) => s.label)).toEqual(["Typ", "Zasięg (aktywacja)"]);
+  });
+
+  it("reads a lone known stat line as a stat, a lone unknown one as prose", () => {
+    expect(splitAbilityText("Opis.\n\nTyp: pasywna").stats).toEqual([
+      { label: "Typ", value: "pasywna" },
+    ]);
+    expect(splitAbilityText("Aktywna: coś robi.").stats).toEqual([]);
+  });
+});
+
+describe("splitDamageTags", () => {
+  it("turns damage-type tags into chips and leaves other text alone", () => {
+    expect(splitDamageTags("1d6+1/10 INT [Natychmiastowe, Fel]")).toEqual([
+      "1d6+1/10 INT",
+      [
+        { label: "Natychmiastowe", tone: "neutral" },
+        { label: "Fel", tone: "success" },
+      ],
+    ]);
+    expect(splitDamageTags("zdolność [inna]")).toEqual(["zdolność [inna]"]);
   });
 });

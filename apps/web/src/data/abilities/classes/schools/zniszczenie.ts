@@ -8,9 +8,7 @@ export const SCHOOL_ZNISZCZENIE = {
     adept_magii_upadku: {
       id: "school:zniszczenie:adept_magii_upadku",
       name: "Adept Magii Upadku",
-      description: `[Wymagania: INT >= 30]
-
-Zyskujesz możliwość wpływania poprzez Moc Fel na otaczające Cię żywioły. Możesz używać tej zdolności na poniższe sposoby:
+      description: `Zyskujesz możliwość wpływania poprzez Moc Fel na otaczające Cię żywioły. Możesz używać tej zdolności na poniższe sposoby:
 - Możesz wpływać na niemagiczny ogień.
 - Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.
 - Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.
@@ -26,6 +24,7 @@ Koszt: brak
 Czas rzucania: 1 tura
 Zasięg: 10
 Szansa: pewne`,
+      requirements: ["INT >= 30"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -187,7 +186,7 @@ Szansa: UM + 10`,
       id: "school:zniszczenie:wybuch_duszy",
       name: "Wybuch duszy",
       description:
-        "Kiedy zabijasz lub pozbawiasz przytomności wroga poprzez twoje zdolności, możesz wywołać jego wybuch. Cel [jeśli żyje] oraz istoty wokół niego [rozbłysk] otrzymują 1d8+1/10 INT obrażeń [Natychmiastowe, Fel].",
+        "Kiedy zabijasz lub pozbawiasz przytomności wroga poprzez twoje zdolności, możesz wywołać jego wybuch. Cel (jeśli żyje) oraz istoty wokół niego (rozbłysk) otrzymują 1d8+1/10 INT obrażeń [Natychmiastowe, Fel].",
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -196,7 +195,7 @@ Szansa: UM + 10`,
       id: "school:zniszczenie:chaotyczny_smiech_demonow",
       name: "Chaotyczny Śmiech Demonów",
       description:
-        "Zadanie obrażeń w turze zwiększa obrażenia zadawane przez twoją pierwszą zdolność w kolejnej turze o 1 [może się kumulować do maksymalnego bonusu +3 obrażeń].",
+        "Zadanie obrażeń w turze zwiększa obrażenia zadawane przez twoją pierwszą zdolność w kolejnej turze o 1 (może się kumulować do maksymalnego bonusu +3 obrażeń).",
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -208,7 +207,7 @@ Szansa: UM + 10`,
 1. Wybrany z pozostałych efektów.
 2. Płomienie z zewnątrz - zadaje 1d12+3+1/10 INT obrażeń. [Natychmiastowe, Fel]
 3. Pierścień Ognia - wytwarza krąg ognia (4x4), którego przekroczenie (oraz rozpoczęcie tury na polu zajętym przez pierścień) zadaje 1d10+1/10INT [Natychmiastowe, Fel] obrażeń. Czas działania ściany to 10 tur.
-4. Bicz Dusz - pocisk, który zadaje 1d12+1/10 INT [Fel] obrażeń. Jeśli istota traci przytomność w wyniku działania tej zdolności, zamiast tego umiera. Jeśli Bicz zabije cel, na stałe zwiększa Energię o 1 [kumuluje się maksymalnie 5 razy].
+4. Bicz Dusz - pocisk, który zadaje 1d12+1/10 INT [Fel] obrażeń. Jeśli istota traci przytomność w wyniku działania tej zdolności, zamiast tego umiera. Jeśli Bicz zabije cel, na stałe zwiększa Energię o 1 (kumuluje się maksymalnie 5 razy).
 5. Zdradziecki Chaos - ty i wszystkie cele w rozbłysku otrzymujecie 1d10+1/10 INT obrażeń [Natychmiastowe, Fel]
 6. Gniew Mrocznego Tytana - ostateczny wybuch Energii Fel. Zadaje 2d20+1/5 INT obrażeń [Natychmiastowe, Fel] na obszarze (10). Obszar zostaje skażony na wieki. Każdy kto rozpoczyna na nim turę otrzymuje 1 punkt prawdziwych obrażeń
 7. Ściana Ognia - wytwarza ścianę (6x1) z ognia, której przekroczenie (oraz rozpoczęcie tury na polu zajętej przez ścianę zadaje 1d10+1/10 INT [Fel] obrażeń natychmiastowych. Czas działania ściany to 10 tur.
@@ -218,7 +217,7 @@ Typ: ? / natychmiastowe / natychmiastowe, pierścień (4) / pocisk / natychmiast
 Czas rzucania: 2 tury
 Zasięg: 10+1/10 PER
 Koszt: 9 Energii
-Szansa: UM - 10 (x2) [dowolny z rzutów liczy się do trafienia krytycznego, jeśli oba zostaną rzucone w zakresie trafienia krytycznego, obrażenia zwiększają się o kolejne 50%]`,
+Szansa: UM - 10 (x2) (dowolny z rzutów liczy się do trafienia krytycznego, jeśli oba zostaną rzucone w zakresie trafienia krytycznego, obrażenia zwiększają się o kolejne 50%)`,
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -227,7 +226,7 @@ Szansa: UM - 10 (x2) [dowolny z rzutów liczy się do trafienia krytycznego, je�
       id: "school:zniszczenie:niestabilne_wyladowania",
       name: "Niestabilne Wyładowania",
       description:
-        "Zdolności ofensywne Czarnoksiężnika [nie w czasie] mogą zadawać obrażenia krytyczne [150%]. Zwiększa szansę na trafienie krytyczne Czarnoksiężnika o +3%. Awanse (5): Rzut na sukces zdolności ofensywnej w zakresie połowy wartości trafienia krytycznego zadaje 200% obrażeń (zamiast 150%).",
+        "Zdolności ofensywne Czarnoksiężnika (nie w czasie) mogą zadawać obrażenia krytyczne (150%). Zwiększa szansę na trafienie krytyczne Czarnoksiężnika o +3%. Awanse (5): Rzut na sukces zdolności ofensywnej w zakresie połowy wartości trafienia krytycznego zadaje 200% obrażeń (zamiast 150%).",
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -235,8 +234,7 @@ Szansa: UM - 10 (x2) [dowolny z rzutów liczy się do trafienia krytycznego, je�
     mroczny_portal: {
       id: "school:zniszczenie:mroczny_portal",
       name: "Mroczny Portal",
-      description: `[Wymagania: "Niestabilna Teleportacja", INT >/= 55]
-Potężne zaklęcie translokacji. Rzucający rozrywa strukturę rzeczywistości i otwiera portal do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Osoba przechodząca przez portal musi wykonać rzut na Koncentrację lub Wytrzymałość (wybór rzucającego). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście. Otwarty portal wstrzymuje bazową regenerację Energii. Portalu można użyć raz na dzień.
+      description: `Potężne zaklęcie translokacji. Rzucający rozrywa strukturę rzeczywistości i otwiera portal do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Osoba przechodząca przez portal musi wykonać rzut na Koncentrację lub Wytrzymałość (wybór rzucającego). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście. Otwarty portal wstrzymuje bazową regenerację Energii. Portalu można użyć raz na dzień.
 
 Typ: portal
 Zasięg: 4+1/20 INT j.
@@ -245,6 +243,7 @@ Czas rzucania: 3 tury
 Koszt: 10 Energii (otwarcie) oraz 2 Energii za każdą istotę, która przemieszcza się przez Portal
 Szansa: UM (3 rzuty - 1 na każdą turę rzucania)
 Długość efektu otępienia: (1 x ilość stopni porażki) godzin`,
+      requirements: ["”Niestabilna Teleportacja”, INT >/= 55"],
       isPassive: false,
       puCost: 2,
       krag: 3,

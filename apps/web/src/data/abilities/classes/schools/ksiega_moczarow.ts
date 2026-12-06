@@ -83,12 +83,13 @@ Szansa: UM + 10`,
     forma_krokoliszka: {
       id: "school:ksiega_moczarow:forma_krokoliszka",
       name: "Forma Krokoliszka",
-      description: `[Wymagania: umiejętność podstawowa „Pływanie (3)”] Przemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu. Krokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.
+      description: `Przemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu. Krokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.
 
 Typ: transformacja
 Czas rzucania: 1 tura
 Koszt: brak
 Szansa: pewne`,
+      requirements: ["umiejętność podstawowa „Pływanie (3)”"],
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -161,7 +162,7 @@ Szansa: pewne`,
       id: "school:ksiega_moczarow:krew_orzezwia_moczary",
       name: "Krew orzeźwia moczary",
       description:
-        "Kiedy Żywiołak Moczarów zadaje obrażenia istocie, której wartość Życia jest równa lub mniejsza 1/3 jej wartości maksymalnej, Żywiołak może przywrócić 1 punkt Energii sobie lub innej istocie w promieniu do 6 j. Efekt może przywrócić maksymalnie 2 punkty Energii na turę. Błoto Ostateczne (pasywna / aktywna) [4 PU] Pasywna: ilekroć zadajesz obrażenia w cel, który jest spowolniony, te obrażenia są zwiększone o X wartości spowolnienia (X, Y). Zdolność nie daje korzyści, jeśli cel jest odporny na spowolnienie. Aktywna: Wytwarzasz strefę błota, która spowalnia wszystkie cele na obszarze (nie licząc rzucającego i jego Żywiołaka Moczarów) (1,1) – efekt ten odświeża się co turę, o ile cel nie jest objęty innymi efektami spowolnienia. Jeśli istota była już spowolniona przed użyciem tej zdolności, wartość i czas tego spowolnienia (1,1) są dodawane do wartości spowolnienia, jakim objęty jest już cel.",
+        "Kiedy Żywiołak Moczarów zadaje obrażenia istocie, której wartość Życia jest równa lub mniejsza 1/3 jej wartości maksymalnej, Żywiołak może przywrócić 1 punkt Energii sobie lub innej istocie w promieniu do 6 j. Efekt może przywrócić maksymalnie 2 punkty Energii na turę. Błoto Ostateczne (pasywna / aktywna) (4 PU) Pasywna: ilekroć zadajesz obrażenia w cel, który jest spowolniony, te obrażenia są zwiększone o X wartości spowolnienia (X, Y). Zdolność nie daje korzyści, jeśli cel jest odporny na spowolnienie. Aktywna: Wytwarzasz strefę błota, która spowalnia wszystkie cele na obszarze (nie licząc rzucającego i jego Żywiołaka Moczarów) (1,1) – efekt ten odświeża się co turę, o ile cel nie jest objęty innymi efektami spowolnienia. Jeśli istota była już spowolniona przed użyciem tej zdolności, wartość i czas tego spowolnienia (1,1) są dodawane do wartości spowolnienia, jakim objęty jest już cel.",
       isPassive: true,
       puCost: 2,
       krag: 3,

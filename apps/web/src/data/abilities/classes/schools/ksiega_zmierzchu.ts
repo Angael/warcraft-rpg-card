@@ -9,7 +9,7 @@ export const SCHOOL_KSIEGA_ZMIERZCHU = {
       id: "school:ksiega_zmierzchu:dziedzictwo_czarnego_imperium",
       name: "Dziedzictwo Czarnego Imperium",
       description:
-        "Szaman wymusza na Żywiołach swoją wolę – czy to poprzez starożytne pakty, czy też łamanie ich woli za pomocą przedwiecznych inkantacji. Wszystkie modyfikatory z Inteligencji [INT] z pozostałych ksiąg Szamana są zamienione na średnią wartość Ducha i Charyzmy [1/2 (SPT+CHA)].",
+        "Szaman wymusza na Żywiołach swoją wolę – czy to poprzez starożytne pakty, czy też łamanie ich woli za pomocą przedwiecznych inkantacji. Wszystkie modyfikatory z Inteligencji (INT) z pozostałych ksiąg Szamana są zamienione na średnią wartość Ducha i Charyzmy (1/2 (SPT+CHA)).",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -17,12 +17,13 @@ export const SCHOOL_KSIEGA_ZMIERZCHU = {
     inkantacja_wezwania: {
       id: "school:ksiega_zmierzchu:inkantacja_wezwania",
       name: "Inkantacja Wezwania",
-      description: `[Wymagania: SPT >= 40] Szaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może zmusić do przybycia pobliskiego ducha danego Żywiołu – przy czym jego forma jest najczęściej jedynie eteryczna. Jeśli Duch nie chce udzielać odpowiedzi na pytania, Kultysta Zmierzchu może zmusić go do odpowiedzi wykonując z nim przeciwstawny rzut: UM Kultysty przeciwko Koncentracji ducha żywiołu.
+      description: `Szaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może zmusić do przybycia pobliskiego ducha danego Żywiołu – przy czym jego forma jest najczęściej jedynie eteryczna. Jeśli Duch nie chce udzielać odpowiedzi na pytania, Kultysta Zmierzchu może zmusić go do odpowiedzi wykonując z nim przeciwstawny rzut: UM Kultysty przeciwko Koncentracji ducha żywiołu.
 
 Typ: przywołanie
 Koszt: 1 Punkt Przygotowania
 Czas rzucania: 30 minut
 Szansa: pewne`,
+      requirements: ["SPT >= 40"],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -30,12 +31,15 @@ Szansa: pewne`,
     nagiecie_woli_zywiolow: {
       id: "school:ksiega_zmierzchu:nagiecie_woli_zywiolow",
       name: "Nagięcie Woli Żywiołów",
-      description: `[Wymagania: umiejętność podstawowa „Zastraszanie & Przesłuchiwanie (3)”] Twoje mroczne komendy mogą zmusić Duchy do usłuchania niemal każdego rozkazu. W turze rzucenia tej zdolności z sukcesem masz możliwość używania 1 wybranej zdolności aktywnej z dostępnych Ci Ksiąg, która nie została przez Ciebie wykupiona. Zdolności można użyć nie częściej niż raz na 4 tury.
+      description: `Twoje mroczne komendy mogą zmusić Duchy do usłuchania niemal każdego rozkazu. W turze rzucenia tej zdolności z sukcesem masz możliwość używania 1 wybranej zdolności aktywnej z dostępnych Ci Ksiąg, która nie została przez Ciebie wykupiona. Zdolności można użyć nie częściej niż raz na 4 tury.
 
 Typ: natychmiastowe
 Koszt: 1 Energii, +1 Punkt Szaleństwa
 Czas rzucania: darmowe
 Szansa: Zastraszanie & Przesłuchiwanie + 5`,
+      requirements: [
+        "umiejętność podstawowa „Zastraszanie & Przesłuchiwanie (3)”",
+      ],
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -53,7 +57,7 @@ Szansa: Zastraszanie & Przesłuchiwanie + 5`,
       id: "school:ksiega_zmierzchu:ksiega_zmierzchu_zasoby_rytualne",
       name: "Zasoby Rytualne",
       description:
-        "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut [spędzonych na medytacji]. Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień. Pula Rytualna: specjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
+        "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut (spędzonych na medytacji). Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień. Pula Rytualna: specjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -83,7 +87,7 @@ Szansa: pewne`,
     ksiega_zmierzchu_przywolanie_zywiolaka: {
       id: "school:ksiega_zmierzchu:ksiega_zmierzchu_przywolanie_zywiolaka",
       name: "Przywołanie Żywiołaka",
-      description: `Przywołujesz Duchy Żywiołów. Wybierasz, którego z nich chcesz wezwać. Utrzymuje się przez 10 tur. (licząc od kolejnej tury Szamana, do końca ostatniej tury). Żywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi. Żywiołak wspiera Cię według twoich poleceń. Możesz odwołać przywołanego Żywiołaka [0,5 tury]. Dostępne Duchy Żywiołów to: 1. Żywiołak Powietrza 2. Żywiołak Wody 3. Żywiołak Ognia 4. Żywiołak Ziemi
+      description: `Przywołujesz Duchy Żywiołów. Wybierasz, którego z nich chcesz wezwać. Utrzymuje się przez 10 tur. (licząc od kolejnej tury Szamana, do końca ostatniej tury). Żywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi. Żywiołak wspiera Cię według twoich poleceń. Możesz odwołać przywołanego Żywiołaka (0,5 tury). Dostępne Duchy Żywiołów to: 1. Żywiołak Powietrza 2. Żywiołak Wody 3. Żywiołak Ognia 4. Żywiołak Ziemi
 
 Typ: przywołanie
 Koszt: 6 Energii
@@ -135,7 +139,7 @@ Szansa: UM`,
       id: "school:ksiega_zmierzchu:granica_poczytalnosci",
       name: "Granica Poczytalności",
       description:
-        "Kiedy poziom postaci Szaleństwa osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może zwiększyć się powyżej tego poziomu. Zamiast tego, za każdym razem, kiedy masz otrzymać kolejne punkty Szaleństwa, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt prawdziwych obrażeń za każdy nadliczbowy punkt Szaleństwa. Jeśli nie zdasz natomiast tego testu, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się]. Pierwsze 5 Punktów Szaleństwa każdego dnia nie wymaga wykonywania testów, o ile ich źródłem są zdolności i efekty Szamana, a nie czynniki zewnętrzne.",
+        "Kiedy poziom postaci Szaleństwa osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może zwiększyć się powyżej tego poziomu. Zamiast tego, za każdym razem, kiedy masz otrzymać kolejne punkty Szaleństwa, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt prawdziwych obrażeń za każdy nadliczbowy punkt Szaleństwa. Jeśli nie zdasz natomiast tego testu, szansa na sukces wszystkich akcji do końca dnia spada o 5 (kumuluje się). Pierwsze 5 Punktów Szaleństwa każdego dnia nie wymaga wykonywania testów, o ile ich źródłem są zdolności i efekty Szamana, a nie czynniki zewnętrzne.",
       isPassive: true,
       puCost: 3,
       krag: 3,

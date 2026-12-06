@@ -9,7 +9,7 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
       id: "school:ksiega_tarczownika:niegodziwe_narzedzia_wielka_tarcza_opieki",
       name: "Niegodziwe narzędzia: Wielka Tarcza Opieki",
       description:
-        "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń prawdziwych [Moc Święta] pod koniec jego tury. Jakakolwiek tarcza podniesiona przez Tarczownika zostaje świetliście rozszerzona, stając się bronią dwuręczną zadającą 1d6 + 1/20 SPT obrażeń. Szansa na paradę jest obliczana za pomocą średniej wartości Walki Wręcz (WS) i Ducha (SPT) [zamiast WS].",
+        "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń prawdziwych [Moc Święta] pod koniec jego tury. Jakakolwiek tarcza podniesiona przez Tarczownika zostaje świetliście rozszerzona, stając się bronią dwuręczną zadającą 1d6 + 1/20 SPT obrażeń. Szansa na paradę jest obliczana za pomocą średniej wartości Walki Wręcz (WS) i Ducha (SPT) (zamiast WS).",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -39,7 +39,7 @@ Szansa: UM+15`,
     zakonczenie_konfliktu: {
       id: "school:ksiega_tarczownika:zakonczenie_konfliktu",
       name: "Zakończenie konfliktu",
-      description: `Tarczownik skupia się na konkretnym przeciwniku. Szansa na sparowanie ataków celu zwiększa się o 20 do kolejnej tury tarczownika. Udane sparowanie liczy się jako próba rozbrojenia przeciwnika. Dodatkowo, cel wykonuje darmowy test na „Wytrzymałość”. Jeśli go nie zda, zostanie odepchnięty o 1 j. do tyłu [o ile jest duży lub mniejszy]. Nie możesz wykonywać akcji ofensywnych wobec tego celu do końca swojej kolejnej tury. Można użyć tylko raz na jednym przeciwniku w ciągu walki. Można użyć maksymalnie raz na turę.
+      description: `Tarczownik skupia się na konkretnym przeciwniku. Szansa na sparowanie ataków celu zwiększa się o 20 do kolejnej tury tarczownika. Udane sparowanie liczy się jako próba rozbrojenia przeciwnika. Dodatkowo, cel wykonuje darmowy test na „Wytrzymałość”. Jeśli go nie zda, zostanie odepchnięty o 1 j. do tyłu (o ile jest duży lub mniejszy). Nie możesz wykonywać akcji ofensywnych wobec tego celu do końca swojej kolejnej tury. Można użyć tylko raz na jednym przeciwniku w ciągu walki. Można użyć maksymalnie raz na turę.
 
 Typ: wzmocnienie
 Koszt: 3 Energii
@@ -112,7 +112,7 @@ Czas rzucania: 1 Tura`,
     swietliste_polaczenie: {
       id: "school:ksiega_tarczownika:swietliste_polaczenie",
       name: "Świetliste połączenie",
-      description: `Łączysz się z sojusznikiem. Jeżeli otrzyma obrażenia [z rąk wroga], regenerujesz 1 Energii. Jeśli ty otrzymasz obrażenia [z rąk wroga], sojusznik ten zregeneruje 1 Energii. Połączenie zostanie zerwane, jeśli istoty nim objęte oddalą się o 12 j. od siebie.
+      description: `Łączysz się z sojusznikiem. Jeżeli otrzyma obrażenia (z rąk wroga), regenerujesz 1 Energii. Jeśli ty otrzymasz obrażenia (z rąk wroga), sojusznik ten zregeneruje 1 Energii. Połączenie zostanie zerwane, jeśli istoty nim objęte oddalą się o 12 j. od siebie.
 
 Typ: wzmocnienie, dotyk
 Zasięg (aktywacja): dotyk
@@ -162,7 +162,7 @@ Szansa: UM`,
       id: "school:ksiega_tarczownika:swiatlo_pokory",
       name: "Światło Pokory",
       description:
-        "[brak kosztu PU] Tarczownik uczy się skuteczniej bronić swoich sojuszników przed wrogimi atakami. Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d8+1/10 CHA. Awanse (4): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d10+1/10 CHA. Awanse (8): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d12+1/10 CHA.",
+        "(brak kosztu PU) Tarczownik uczy się skuteczniej bronić swoich sojuszników przed wrogimi atakami. Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d8+1/10 CHA. Awanse (4): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d10+1/10 CHA. Awanse (8): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d12+1/10 CHA.",
       isPassive: true,
       puCost: 0,
       krag: 3,

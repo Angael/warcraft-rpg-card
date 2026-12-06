@@ -410,14 +410,6 @@
       "text": "Obszar zdolności obszarowych (Obszarowe [X]) jest liczony od środka obszaru, który zdolność ma objąć. Jeśli liczba X jest parzysta, jakiekolwiek ze środkowych pól liczyć się może jako środek obszaru. Zdolności „Obszarowe”, „Stożek” i „Pierścień” aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności muszą pokrywać się z polami zajmowanymi przez cel. Jako zdolności obszarowe (na potrzeby różnych bonusów) liczy się zdolności typu „Obszarowe”, „Stożek”, „Pierścień”, „Rozbłysk”, „Przeszycie” i „Okrzyk”."
     },
     {
-      "id": "keyword:awanse",
-      "kind": "keyword",
-      "name": "Awanse",
-      "page": 12,
-      "parentId": "rule:mechaniki_gry",
-      "text": "Część zdolności ma wpisany pod sobą efekt „Awanse (X)”. Oznacza to, że zdolność otrzymuje dodatkowe efekty po X awansach na wyższy poziom postaci od czasu wykupienia zdolności."
-    },
-    {
       "id": "rule:kolizja_przy_przesunieciach",
       "kind": "rule",
       "name": "Kolizja przy przesunięciach",

@@ -1,0 +1,15 @@
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-inline-start: 5px;
+  vertical-align: 1px;
+}
+
+.tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding-block: 0;
+  white-space: nowrap;
+}

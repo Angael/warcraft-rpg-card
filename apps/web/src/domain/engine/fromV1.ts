@@ -110,7 +110,7 @@ export const sourceLabel = (
 ): string => {
   if (modifierLabels[sourceId]) return modifierLabels[sourceId];
   if (sourceId === LEGACY_SKILL_GRANT_SOURCE) {
-    return "Dawny grant (zapisany przy tworzeniu postaci)";
+    return "Dawna ranga (zapisana przy tworzeniu postaci)";
   }
   if (sourceId === LEGACY_ABILITY_SOURCE) {
     return "Dawna zdolność (podręcznik jej nie daje)";

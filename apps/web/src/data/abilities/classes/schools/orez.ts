@@ -31,7 +31,7 @@ Szansa: WS + MBB + 10`,
     okrzyk_bitewny: {
       id: "school:orez:okrzyk_bitewny",
       name: "Okrzyk bitewny",
-      description: `Zwiększasz szansę na sukces pierwszej akcji twojej [w obecnej turze] i twoich sojuszników [w ich kolejnej turze] o 10.
+      description: `Zwiększasz szansę na sukces pierwszej akcji twojej (w obecnej turze) i twoich sojuszników (w ich kolejnej turze) o 10.
 
 Typ: natychmiastowe, okrzyk
 Czas rzucania: darmowe
@@ -72,7 +72,7 @@ Szansa: umiejętność „Atletyka" + 10`,
       description: `Wykonujesz rzut przy użyciu jednej z broni z ekwipunku. Musisz być w stanie używać tej broni w jednej ręce. Podniesienie rzuconej broni zajmuje 0,5 tury. Możesz wykonać maksymalnie 1 rzut na turę.
 
 Typ: strzał
-Obrażenia: obrażenia broni [bazowe] + 1/20 STR +1/20 PER
+Obrażenia: obrażenia broni (bazowe) + 1/20 STR +1/20 PER
 Czas rzucania: darmowe
 Koszt: 1 Punkt Przygotowania
 Zasięg: 6+1/10 STR
@@ -192,7 +192,7 @@ Szansa: pewne`,
       id: "school:orez:mistrz_pojedynkow",
       name: "Mistrz pojedynków",
       description:
-        "Jeśli korzystasz z broni dwuręcznej, szansa na obrażenia krytyczne twoich ataków rośnie o 4. Kiedy walczysz z jednym przeciwnikiem [brak dodatkowych wrogów w promieniu do 5 j.], twoja szansa na sukces zdolności z ksiąg wojownika oraz ataku podstawowego wzrasta o 10.",
+        "Jeśli korzystasz z broni dwuręcznej, szansa na obrażenia krytyczne twoich ataków rośnie o 4. Kiedy walczysz z jednym przeciwnikiem (brak dodatkowych wrogów w promieniu do 5 j.), twoja szansa na sukces zdolności z ksiąg wojownika oraz ataku podstawowego wzrasta o 10.",
       isPassive: true,
       puCost: 2,
       krag: 3,

@@ -1,9 +1,12 @@
 import { AbilityCard } from "@/components/abilities/AbilityCard";
+import { isSpellAbility } from "@/components/abilities/abilitySpellStats";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
+import type { FormulaValues } from "@/lib/formula";
 import { Stack, Text } from "@/ui";
-import { Grid, ScrollArea } from "@mantine/core";
-import { memo } from "react";
+import { ScrollArea } from "@mantine/core";
+import { memo, useMemo } from "react";
+import s from "./AbilityList.module.css";
 
 export interface AbilityListItem {
   key: string;
@@ -27,6 +30,58 @@ interface AbilityListProps {
   emptyMessage?: string;
   scrollAreaHeight?: number;
   onEdit?: (index: number) => void;
+  /** Override the character's formula values (stories). */
+  values?: FormulaValues | null;
+}
+
+/** Spell cards in a grid, then the passive inscriptions under them. */
+function AbilityGroupItems({
+  items,
+  battle,
+  onEdit,
+  values,
+}: {
+  items: AbilityListItem[];
+  battle: boolean;
+  onEdit?: (index: number) => void;
+  values?: FormulaValues | null;
+}) {
+  const [spells, passives] = useMemo(() => {
+    const spell = (item: AbilityListItem) =>
+      isSpellAbility(
+        item.ability.description,
+        item.ability.isPassive,
+        item.derived,
+        item.isCustom,
+      );
+    return [items.filter(spell), items.filter((item) => !spell(item))];
+  }, [items]);
+  const card = (item: AbilityListItem) => (
+    <AbilityCard
+      key={item.key}
+      abilityIndex={item.index}
+      ability={item.ability}
+      derived={item.derived}
+      readOnly={battle || item.index < 0}
+      noteEditable
+      isCustom={item.isCustom}
+      onEdit={onEdit}
+      variant={battle ? "battle" : "default"}
+      values={values}
+    />
+  );
+  return (
+    <>
+      {spells.length ? (
+        <div className={battle ? s.stack : s.grid}>{spells.map(card)}</div>
+      ) : null}
+      {passives.length ? (
+        <div className={battle ? s.stack : s.passives}>
+          {passives.map(card)}
+        </div>
+      ) : null}
+    </>
+  );
 }
 
 const AbilityListInner = memo(function AbilityListInner({
@@ -34,6 +89,7 @@ const AbilityListInner = memo(function AbilityListInner({
   mode = "manage",
   emptyMessage = "Brak zdolności.",
   onEdit,
+  values,
 }: Omit<AbilityListProps, "scrollAreaHeight">) {
   const isBattleMode = mode === "battle";
 
@@ -72,36 +128,12 @@ const AbilityListInner = memo(function AbilityListInner({
               </Text>
             ) : null}
 
-            {isBattleMode ? (
-              <Stack gap="sm">
-                {group.items.map((item) => (
-                  <AbilityCard
-                    key={item.key}
-                    abilityIndex={item.index}
-                    ability={item.ability}
-                    derived={item.derived}
-                    readOnly
-                    variant="battle"
-                  />
-                ))}
-              </Stack>
-            ) : (
-              <Grid gutter="md">
-                {group.items.map((item) => (
-                  <Grid.Col key={item.key} span={{ base: 12, md: 6 }}>
-                    <AbilityCard
-                      abilityIndex={item.index}
-                      ability={item.ability}
-                      derived={item.derived}
-                      readOnly={item.index < 0}
-                      noteEditable
-                      isCustom={item.isCustom}
-                      onEdit={onEdit}
-                    />
-                  </Grid.Col>
-                ))}
-              </Grid>
-            )}
+            <AbilityGroupItems
+              items={group.items}
+              battle={isBattleMode}
+              onEdit={onEdit}
+              values={values}
+            />
           </Stack>
         );
       })}

@@ -38,7 +38,7 @@ Szansa: UM`,
     ksiega_ognia_ognisty_cios: {
       id: "school:ksiega_ognia:ksiega_ognia_ognisty_cios",
       name: "Ognisty Cios",
-      description: `Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego, a trafiony cel musi wykonać test na Wytrzymałość; jeśli go nie zda, zostanie odrzucony o 1d4 jednostki [odrzucenie działa na istoty rozmiaru: duży lub mniejsze]. Jeśli wzmocnioną bronią jest „Lodowa Lanca”, trafiony cios spowoduje dodatkowo spowolnienie celu [2,2].
+      description: `Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego, a trafiony cel musi wykonać test na Wytrzymałość; jeśli go nie zda, zostanie odrzucony o 1d4 jednostki (odrzucenie działa na istoty rozmiaru: duży lub mniejsze). Jeśli wzmocnioną bronią jest „Lodowa Lanca”, trafiony cios spowoduje dodatkowo spowolnienie celu (2,2).
 
 Typ: wzmocnienie ataku
 Obrażenia dodatkowe: 1d4+1+1/20 INT [Ogień]
@@ -53,7 +53,7 @@ Szansa: UM + 10`,
       id: "school:ksiega_ognia:plomienne_ostrze",
       name: "Płomienne Ostrze",
       description:
-        "Po przemieszczeniu się o przynajmniej 5 j., twój kolejny atak podstawowy zada dodatkowo 1+1/20 INT obrażeń [nie kumuluje się]. Bonus utrzymuje się do 3 tur.",
+        "Po przemieszczeniu się o przynajmniej 5 j., twój kolejny atak podstawowy zada dodatkowo 1+1/20 INT obrażeń (nie kumuluje się). Bonus utrzymuje się do 3 tur.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -176,7 +176,8 @@ Szansa: UM-15`,
       id: "school:ksiega_ognia:ostrze_zywego_ognia",
       name: "Ostrze Żywego Ognia",
       description:
-        "[Wymagania: zdolność „Płomienne Ostrze”] Dodatkowe obrażenia zapewniane przez „Płomienne Ostrze” wzrastają do 1d4+1/20 INT (zamiast 1+1/20 INT).",
+        "Dodatkowe obrażenia zapewniane przez „Płomienne Ostrze” wzrastają do 1d4+1/20 INT (zamiast 1+1/20 INT).",
+      requirements: ["zdolność „Płomienne Ostrze”"],
       isPassive: true,
       puCost: 1,
       krag: 3,
@@ -185,7 +186,8 @@ Szansa: UM-15`,
       id: "school:ksiega_ognia:piromania",
       name: "Piromania",
       description:
-        "[Wymagania: zdolność „Podpalenie”] Trafienia krytyczne wpływają teraz na zdolności Księgi Ognia, a twoja szansa na trafienie krytyczne rośnie o 4%. Zamiast zwiększać obrażenia, powodują jednak możliwość objęcia celów, które otrzymały od zdolności obrażenia zdolnością „Podpalenie” (akcja pewna, darmowa i bez kosztu Energii). Pierwotne obrażenia „Podpalenia” rzuconego dzięki „Piromanii” kumulują się z obrażeniami zdolności, która wywołała „Piromanię”, dzięki czemu nie przechodzą powtórnie przez Pancerz czy Odporność na Magię. Awanse (4): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/20 INT (zamiast 1d4+1+1/20 INT). Awanse (8): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/15 INT (zamiast 2d4+1+1/20 INT).",
+        "Trafienia krytyczne wpływają teraz na zdolności Księgi Ognia, a twoja szansa na trafienie krytyczne rośnie o 4%. Zamiast zwiększać obrażenia, powodują jednak możliwość objęcia celów, które otrzymały od zdolności obrażenia zdolnością „Podpalenie” (akcja pewna, darmowa i bez kosztu Energii). Pierwotne obrażenia „Podpalenia” rzuconego dzięki „Piromanii” kumulują się z obrażeniami zdolności, która wywołała „Piromanię”, dzięki czemu nie przechodzą powtórnie przez Pancerz czy Odporność na Magię. Awanse (4): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/20 INT (zamiast 1d4+1+1/20 INT). Awanse (8): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/15 INT (zamiast 2d4+1+1/20 INT).",
+      requirements: ["zdolność „Podpalenie”"],
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -193,7 +195,7 @@ Szansa: UM-15`,
     ogniste_pociski: {
       id: "school:ksiega_ognia:ogniste_pociski",
       name: "Ogniste pociski",
-      description: `[jeśli wykupiono „Tajemne pociski (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU] Mag wystrzeliwuje w cel pięć magicznych pocisków Jeśli przynajmniej 3 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 3 punkty Energii.
+      description: `(jeśli wykupiono „Tajemne pociski (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU) Mag wystrzeliwuje w cel pięć magicznych pocisków Jeśli przynajmniej 3 pociski sięgnęły celu (rzut na obrażenia został wykonany), przywraca 3 punkty Energii.
 
 Typ: pocisk, grad (5)
 Obrażenia: 1d6+1/20 INT
@@ -208,7 +210,7 @@ Szansa: UM + 5`,
     przyzwanie_feniksa: {
       id: "school:ksiega_ognia:przyzwanie_feniksa",
       name: "Przyzwanie Feniksa",
-      description: `Posyłasz w niebo Ognistego Feniksa. W momencie przywołania wykona on lot od Ciebie na wskazaną pozycję w zasięgu, obejmując wszystkie cele w linii [szerokość 2 j.] zdolnością „Podpalenie” [typ: pocisk]. Obrażenia zadawane przez „Ognisty Pocisk” Feniksa liczą się jako zdolności Maga, więc czerpią wszystkie benefity z jego zdolności pasywnych.
+      description: `Posyłasz w niebo Ognistego Feniksa. W momencie przywołania wykona on lot od Ciebie na wskazaną pozycję w zasięgu, obejmując wszystkie cele w linii (szerokość 2 j.) zdolnością „Podpalenie” (typ: pocisk). Obrażenia zadawane przez „Ognisty Pocisk” Feniksa liczą się jako zdolności Maga, więc czerpią wszystkie benefity z jego zdolności pasywnych.
 
 Typ: przywołanie, pocisk
 Czas rzucania: 1 tura
@@ -223,7 +225,7 @@ Szansa: UM`,
     plomien_feniksa: {
       id: "school:ksiega_ognia:plomien_feniksa",
       name: "Płomień Feniksa",
-      description: `Mag otacza się płaszczem płomieni. Otrzymuje bonus +2 do Odporności na Magię. Na początku dwóch kolejnych tur tracisz po 1 punkt Odporności na Magię i możesz wystrzelić w cel w zasięgu pocisk ognia (jako akcja darmowa), który zada obrażenia przy trafieniu celu. Jeśli pocisk ten trafi cel (wykonano rzut na obrażenia), wybucha i może trafić swoimi odłamkami w 2 inne cele w zasięgu do 3 j. od pierwotnego celu zdolności (odłamki zadają obrażenia prawdziwe). Zdolności tej można użyć jedynie raz na 3 tury. Jeśli w tej lub poprzedniej turze wyprowadziłeś trafienie krytyczne lub rzuciłeś na sukces zdolności w zakresie trafienia krytycznego [niezależnie czy wykonano rzut na obrażenia], możesz użyć tej zdolności obok innej zdolności w turze [niezależnie od ograniczeń akcji na turę].
+      description: `Mag otacza się płaszczem płomieni. Otrzymuje bonus +2 do Odporności na Magię. Na początku dwóch kolejnych tur tracisz po 1 punkt Odporności na Magię i możesz wystrzelić w cel w zasięgu pocisk ognia (jako akcja darmowa), który zada obrażenia przy trafieniu celu. Jeśli pocisk ten trafi cel (wykonano rzut na obrażenia), wybucha i może trafić swoimi odłamkami w 2 inne cele w zasięgu do 3 j. od pierwotnego celu zdolności (odłamki zadają obrażenia prawdziwe). Zdolności tej można użyć jedynie raz na 3 tury. Jeśli w tej lub poprzedniej turze wyprowadziłeś trafienie krytyczne lub rzuciłeś na sukces zdolności w zakresie trafienia krytycznego (niezależnie czy wykonano rzut na obrażenia), możesz użyć tej zdolności obok innej zdolności w turze (niezależnie od ograniczeń akcji na turę).
 
 Typ: wzmocnienie, pocisk, natychmiastowe
 Czas rzucania: 0,5 tury
