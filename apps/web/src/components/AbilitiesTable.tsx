@@ -1,3 +1,8 @@
+/**
+ * Why: the ability manager of the sheet: search, the list, adding and editing. By default one packed
+ * list, active abilities first and passive last; "Grupuj zdolności" splits it by source (book, race, path…).
+ * Use in: AbilitiesTab.
+ */
 import { AbilitiesToolbar } from "@/components/abilities/AbilitiesToolbar";
 import { AbilityEditorModal } from "@/components/abilities/AbilityEditorModal";
 import {
@@ -6,6 +11,10 @@ import {
 } from "@/components/abilities/AbilityList";
 import { EmptyAbilitiesState } from "@/components/abilities/EmptyAbilitiesState";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
+import {
+  readGroupByCircle,
+  saveGroupByCircle,
+} from "@/components/abilities/groupByCirclePreference";
 import type { SourceCategory } from "@/domain/abilities/handbookAbilities";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
@@ -37,6 +46,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   );
 
   const [query, setQuery] = useState("");
+  const [groupByCircle, setGroupByCircle] = useState(readGroupByCircle);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
@@ -56,7 +66,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       { keepOrder: true },
     ).sort((a, b) => {
       if (a.ability.isPassive !== b.ability.isPassive) {
-        return a.ability.isPassive ? -1 : 1;
+        return a.ability.isPassive === groupByCircle ? -1 : 1;
       }
       if (a.ability.puCost !== b.ability.puCost) {
         return a.ability.puCost - b.ability.puCost;
@@ -65,9 +75,10 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         sensitivity: "base",
       });
     });
-  }, [items, query]);
+  }, [items, query, groupByCircle]);
 
   const groupedAbilities = useMemo<AbilityListGroup[]>(() => {
+    if (!groupByCircle) return [{ key: "all", items: filtered }];
     const groups = new Map<
       string,
       { category: SourceCategory; label: string; items: typeof filtered }
@@ -89,7 +100,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       label: group.label,
       items: group.items,
     }));
-  }, [filtered]);
+  }, [filtered, groupByCircle]);
+
+  const changeGroupByCircle = (value: boolean) => {
+    setGroupByCircle(value);
+    saveGroupByCircle(value);
+  };
 
   const openCreateModal = () => {
     setEditingIndex(null);
@@ -106,12 +122,15 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       <AbilitiesToolbar
         query={query}
         onQueryChange={setQuery}
+        groupByCircle={groupByCircle}
+        onGroupByCircleChange={changeGroupByCircle}
         onOpenCreate={openCreateModal}
       />
 
       <AbilityList
         groups={groupedAbilities}
         mode="manage"
+        packed={!groupByCircle}
         onEdit={openEditModal}
       />
 

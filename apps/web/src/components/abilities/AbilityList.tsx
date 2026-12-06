@@ -28,6 +28,8 @@ export interface AbilityListGroup {
 interface AbilityListProps {
   groups: AbilityListGroup[];
   mode?: "manage" | "battle";
+  /** Manage view: cards flow down the columns without row gaps (one long list). */
+  packed?: boolean;
   emptyMessage?: string;
   scrollAreaHeight?: number;
   onEdit?: (index: number) => void;
@@ -39,11 +41,13 @@ interface AbilityListProps {
 function AbilityGroupItems({
   items,
   battle,
+  packed,
   onEdit,
   values,
 }: {
   items: AbilityListItem[];
   battle: boolean;
+  packed: boolean;
   onEdit?: (index: number) => void;
   values?: FormulaValues | null;
 }) {
@@ -75,10 +79,14 @@ function AbilityGroupItems({
   return (
     <>
       {spells.length ? (
-        <div className={battle ? s.stack : s.grid}>{spells.map(card)}</div>
+        <div className={battle ? s.stack : packed ? s.packed : s.grid}>
+          {spells.map(card)}
+        </div>
       ) : null}
       {passives.length ? (
-        <div className={battle ? s.stack : s.passives}>
+        <div
+          className={battle ? s.stack : packed ? s.packedPassives : s.passives}
+        >
           {passives.map(card)}
         </div>
       ) : null}
@@ -89,6 +97,7 @@ function AbilityGroupItems({
 const AbilityListInner = memo(function AbilityListInner({
   groups,
   mode = "manage",
+  packed = false,
   emptyMessage = "Brak zdolności.",
   onEdit,
   values,
@@ -133,6 +142,7 @@ const AbilityListInner = memo(function AbilityListInner({
             <AbilityGroupItems
               items={group.items}
               battle={isBattleMode}
+              packed={packed}
               onEdit={onEdit}
               values={values}
             />

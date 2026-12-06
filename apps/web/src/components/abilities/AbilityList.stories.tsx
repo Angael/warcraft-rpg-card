@@ -161,6 +161,13 @@ type Story = StoryObj<typeof meta>;
 
 /** Manage view: spell cards two per row, passives without stats as inscriptions under them. */
 export const Manage: Story = {};
+/** Ungrouped manage view: one list, cards packed into balanced columns. */
+export const Packed: Story = {
+  args: {
+    groups: [{ key: "all", items: [...druid, ...warrior] }],
+    packed: true,
+  },
+};
 /** Battle view: one column, no delete; the note stays editable (counters). */
 export const Battle: Story = {
   args: { mode: "battle" },

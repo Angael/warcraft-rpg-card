@@ -18,3 +18,4 @@ export type {
 } from "./styleProps";
 export * from "./TextInput";
 export * from "./Select";
+export * from "./Switch";
