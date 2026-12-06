@@ -1,78 +1,75 @@
 /**
- * Why: provide normalized Warcraft race/class name lookup tables.
- * Use in: import flows and UI that maps external names back to canonical IDs.
- * Keep out: gameplay calculations and persisted character state changes.
+ * Why: read character identity names and relationships from the eager handbook index.
+ * Use in: the sheet, creation wizard and stored character summaries.
  */
-import { CLASS_NAME } from "@/data/classes";
-import { RACE_NAME } from "@/data/races";
+import { storedIdentityId } from "@/domain/save/migrations/identityId";
 import { normalizeLabel } from "@/lib/idUtils";
 import {
-  CLASS_ID,
+  CHARACTER_IDENTITIES,
   type ClassId,
   type RaceId,
   isClassId,
   isRaceId,
 } from "@/types/enums";
 
-export const WOW_CLASSES = Object.values(CLASS_NAME);
-export const WOW_RACES = Object.values(RACE_NAME);
+const identityNames = <Id extends string>(
+  isId: (value: string) => value is Id,
+) =>
+  Object.fromEntries(
+    Object.entries(CHARACTER_IDENTITIES)
+      .filter(([id]) => isId(id))
+      .map(([id, entry]) => [id, entry.name]),
+  ) as Record<Id, string>;
 
+export const WOW_CLASS_NAMES_BY_ID = identityNames(isClassId);
+export const WOW_RACE_NAMES_BY_ID = identityNames(isRaceId);
+
+export const WOW_CLASSES = Object.values(WOW_CLASS_NAMES_BY_ID);
+export const WOW_RACES = Object.values(WOW_RACE_NAMES_BY_ID);
 export type WowClass = ClassId;
 
-export const WOW_CLASS_NAMES_BY_ID: Record<ClassId, string> =
-  CLASS_NAME as Record<ClassId, string>;
+export const getWowClassId = (name: string): ClassId | null =>
+  (Object.keys(WOW_CLASS_NAMES_BY_ID).find(
+    (id) =>
+      normalizeLabel(CHARACTER_IDENTITIES[id].name) === normalizeLabel(name),
+  ) as ClassId | undefined) ?? null;
 
-export const WOW_RACE_NAMES_BY_ID: Record<RaceId, string> = Object.fromEntries(
-  Object.entries(RACE_NAME),
-) as Record<RaceId, string>;
+export const getWowRaceId = (name: string): RaceId | null =>
+  (Object.keys(WOW_RACE_NAMES_BY_ID).find(
+    (id) =>
+      normalizeLabel(CHARACTER_IDENTITIES[id].name) === normalizeLabel(name),
+  ) as RaceId | undefined) ?? null;
 
-const WOW_CLASS_ID_BY_NAME: Record<string, ClassId> = Object.fromEntries(
-  Object.entries(CLASS_NAME).map(([id, name]) => [name, id]),
-) as Record<string, ClassId>;
-
-const WOW_RACE_ID_BY_NAME: Record<string, RaceId> = Object.fromEntries(
-  Object.entries(RACE_NAME).map(([id, name]) => [name, id]),
-) as Record<string, RaceId>;
-
-export const WOW_CLASSES_WITH_GNIEW: readonly ClassId[] = [CLASS_ID.wojownik];
-
-export const getWowClassId = (className: string): string | null => {
-  const target = normalizeLabel(className);
-  for (const [knownName, knownId] of Object.entries(WOW_CLASS_ID_BY_NAME)) {
-    if (normalizeLabel(knownName) === target) return knownId;
-  }
-  return null;
+export const getWowClassNameById = (id: string): string | null => {
+  const classId = storedIdentityId("classes", id);
+  return isClassId(classId) ? WOW_CLASS_NAMES_BY_ID[classId] : null;
 };
 
-export const getWowClassNameById = (classId: string): string | null =>
-  isClassId(classId) ? WOW_CLASS_NAMES_BY_ID[classId] : null;
-
-export const getWowRaceId = (raceName: string): string | null => {
-  const target = normalizeLabel(raceName);
-  for (const [knownName, knownId] of Object.entries(WOW_RACE_ID_BY_NAME)) {
-    if (normalizeLabel(knownName) === target) return knownId;
-  }
-  return null;
+export const getWowRaceNameById = (id: string): string | null => {
+  const raceId = storedIdentityId("races", id);
+  return isRaceId(raceId) ? WOW_RACE_NAMES_BY_ID[raceId] : null;
 };
 
-export const getWowRaceNameById = (raceId: string): string | null =>
-  isRaceId(raceId) ? WOW_RACE_NAMES_BY_ID[raceId] : null;
+export const getWowOriginNameById = (id: string): string | undefined =>
+  CHARACTER_IDENTITIES[id]?.kind === "origin"
+    ? CHARACTER_IDENTITIES[id].name
+    : undefined;
 
-export const isKnownWowClass = (value: string): value is WowClass => {
-  const normalized = normalizeLabel(value);
-  return WOW_CLASSES.some(
-    (className) => normalizeLabel(className) === normalized,
+export const originOptionsForRace = (
+  raceId: string,
+): Array<{ id: string; name: string }> =>
+  Object.entries(CHARACTER_IDENTITIES).flatMap(([id, entry]) =>
+    entry.kind === "origin" && entry.parentId === raceId
+      ? [{ id, name: entry.name }]
+      : [],
   );
-};
 
-export const isKnownWowRace = (value: string): boolean => {
-  const normalized = normalizeLabel(value);
-  return WOW_RACES.some((raceName) => normalizeLabel(raceName) === normalized);
-};
+export const isKnownWowClass = (value: string): value is WowClass =>
+  getWowClassId(value) !== null;
+
+export const isKnownWowRace = (value: string): boolean =>
+  getWowRaceId(value) !== null;
 
 export const getDefaultEnergyResourceNameForClass = (
   classId: string,
-): string =>
-  isClassId(classId) && WOW_CLASSES_WITH_GNIEW.includes(classId)
-    ? "Gniew"
-    : "Energia";
+): string => (classId === "class:wojownik" ? "Gniew" : "Energia");

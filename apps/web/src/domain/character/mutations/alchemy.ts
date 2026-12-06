@@ -1,12 +1,13 @@
+/** Updates the live character's alchemy collection, inventory, and preparation pool. */
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
 } from "@/data/alchemy";
-import {
-  applyDerivedFields,
-  withAlwaysKnownAlchemyRecipeIds,
-} from "@/domain/character/persistence";
+import { withAlwaysKnownAlchemyRecipeIds } from "@/domain/character/alchemyRecipes";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { canLearnAlchemyRecipe } from "@/lib/alchemy/access";
+import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import type { Character } from "@/types/character";
 import type { Item } from "@/types/schemas";
 import { produce } from "immer";
@@ -91,7 +92,7 @@ export const setAlchemyIngredientStock = (
   if (!ingredient) return character;
 
   const normalizedQuantity = Math.max(0, Math.floor(quantity));
-  const nextCharacter = produce(character, (draft) => {
+  return produce(character, (draft) => {
     if (normalizedQuantity <= 0) {
       delete draft.alchemy.ingredientStockById[ingredientId];
     } else {
@@ -107,8 +108,6 @@ export const setAlchemyIngredientStock = (
       0.05,
     );
   });
-
-  return applyDerivedFields(nextCharacter);
 };
 
 export const setAlchemyBrewedPotionStock = (
@@ -120,7 +119,7 @@ export const setAlchemyBrewedPotionStock = (
   if (!recipe) return character;
 
   const normalizedQuantity = Math.max(0, Math.floor(quantity));
-  const nextCharacter = produce(character, (draft) => {
+  return produce(character, (draft) => {
     if (normalizedQuantity <= 0) {
       delete draft.alchemy.brewedPotionStockByRecipeId[recipeId];
     } else {
@@ -136,8 +135,6 @@ export const setAlchemyBrewedPotionStock = (
       recipe.weight ?? 0.25,
     );
   });
-
-  return applyDerivedFields(nextCharacter);
 };
 
 export const brewAlchemyRecipe = (
@@ -149,7 +146,7 @@ export const brewAlchemyRecipe = (
   if (!recipe) return character;
 
   const normalizedQuantity = Math.max(1, Math.floor(quantity));
-  const nextCharacter = produce(character, (draft) => {
+  return produce(character, (draft) => {
     for (const entry of recipe.ingredients) {
       const sourceRecipe = ALCHEMY_RECIPES_BY_ID[entry.ingredientId];
       if (sourceRecipe) {
@@ -213,39 +210,36 @@ export const brewAlchemyRecipe = (
       recipe.weight ?? 0.25,
     );
   });
-
-  return applyDerivedFields(nextCharacter);
 };
 
 export const addAlchemyHerbalismPrepSpent = (
   character: Character,
   amount: number,
 ): Character =>
-  applyDerivedFields(
-    produce(character, (draft) => {
-      draft.alchemy.herbalismPrepSpentTotal += Math.max(0, Math.floor(amount));
-    }),
-  );
+  produce(character, (draft) => {
+    draft.alchemy.herbalismPrepSpentTotal += Math.max(0, Math.floor(amount));
+  });
 
 export const setAlchemyHerbalismPrepSpentTotal = (
   character: Character,
   amount: number,
 ): Character =>
-  applyDerivedFields(
-    produce(character, (draft) => {
-      draft.alchemy.herbalismPrepSpentTotal = Math.max(0, Math.floor(amount));
-    }),
-  );
+  produce(character, (draft) => {
+    draft.alchemy.herbalismPrepSpentTotal = Math.max(0, Math.floor(amount));
+  });
 
 export const updateAlchemyPreparationPoints = (
   character: Character,
   points: number,
-): Character =>
-  applyDerivedFields(
-    produce(character, (draft) => {
-      draft.alchemy.alchemyPreparationPoints = Math.max(
-        0,
-        Math.floor(points || 0),
-      );
-    }),
+): Character => {
+  const max = calculateAlchemyPreparationPoints(
+    deriveFromV1(character).characteristics.INT.total,
+    grantedPathOptionIds(character),
   );
+  return produce(character, (draft) => {
+    draft.alchemy.alchemyPreparationPoints = Math.min(
+      Math.max(0, max),
+      Math.max(0, Math.floor(points || 0)),
+    );
+  });
+};

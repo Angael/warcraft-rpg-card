@@ -1,11 +1,12 @@
-import { CLASS_STARTER_KITS } from "@/data/starting/classStarterKits";
-import { CLASS_ID } from "@/types/enums";
+import { CLASS_STARTER_KITS } from "@/data/starterKits";
+
+import type { ClassId } from "@/types/enums";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { StarterKitChoice } from "./StarterKitChoice";
 
-function Demo({ classId }: { classId: keyof typeof CLASS_STARTER_KITS }) {
-  const kit = CLASS_STARTER_KITS[classId];
+function Demo({ classId }: { classId: ClassId }) {
+  const kit = CLASS_STARTER_KITS[classId] ?? { choices: [], items: [] };
   const [included, setIncluded] = useState(true);
   const [selections, setSelections] = useState<Record<string, string>>(
     Object.fromEntries(
@@ -28,12 +29,12 @@ function Demo({ classId }: { classId: keyof typeof CLASS_STARTER_KITS }) {
 const meta = {
   title: "Composites/StarterKitChoice",
   component: Demo,
-  args: { classId: CLASS_ID.wojownik },
+  args: { classId: "class:wojownik" },
 } satisfies Meta<typeof Demo>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Warrior: Story = {};
-export const Rogue: Story = { args: { classId: CLASS_ID.lotr } };
-export const Mage: Story = { args: { classId: CLASS_ID.mag } };
+export const Rogue: Story = { args: { classId: "class:lotr" } };
+export const Mage: Story = { args: { classId: "class:mag" } };

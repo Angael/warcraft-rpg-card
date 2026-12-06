@@ -1,5 +1,8 @@
 import {
-  type Character,
+  type V1CharacterRecord,
+  createEmptyGrantLedger,
+} from "@/domain/save/v1/types";
+import {
   V1_SCHEMA_VERSION,
   createDefaultCharacter as createDefault,
 } from "@/types/character";
@@ -8,9 +11,10 @@ import { calculateComputedPUSpending } from "./puSpending";
 
 // These cases describe v1-shaped characters (typed ranks, ledger grants): the
 // engine reads them through the v1 migrator (deriveFromV1 on schemaVersion 1).
-const createDefaultCharacter = (): Character => ({
+const createDefaultCharacter = (): V1CharacterRecord => ({
   ...createDefault(),
   schemaVersion: V1_SCHEMA_VERSION,
+  grantLedger: createEmptyGrantLedger(),
 });
 
 describe("calculateComputedPUSpending", () => {
@@ -152,7 +156,7 @@ describe("calculateComputedPUSpending", () => {
     };
     // The stored v1 sources no longer decide: only the handbook grant does.
     const warrior = createDefaultCharacter();
-    warrior.classId = "wojownik";
+    warrior.classId = "class:wojownik";
     warrior.abilities.abilities = [
       { ...bought, grantedBySourceIds: ["talent:wojownik::talent::10"] },
     ];
@@ -161,7 +165,7 @@ describe("calculateComputedPUSpending", () => {
 
     // The Druid class gives "Orzeźwienie".
     const druid = createDefaultCharacter();
-    druid.classId = "druid";
+    druid.classId = "class:druid";
     druid.abilities.abilities = [bought];
     const spent = calculateComputedPUSpending(druid);
     expect(spent.breakdown.abilities).toBe(0);

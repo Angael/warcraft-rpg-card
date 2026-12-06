@@ -1,11 +1,14 @@
+/** Displays character identity from the handbook and edits personal sheet details. */
 import { ExperiencePanel } from "@/components/ExperiencePanel";
 import { MadnessField, MadnessMeter } from "@/components/info/MadnessInput";
 import { ProfileDetailsTile } from "@/components/info/ProfileDetailsTile";
 import { CharacterNotesPanel } from "@/components/notes/CharacterNotesPanel";
-import { CLASS_NAME } from "@/data/classes";
-import { RACE_NAME } from "@/data/races";
 import { classPathName } from "@/domain/engine/progression";
-import { getRaceOriginsById } from "@/lib/raceAbilityBook";
+import {
+  getWowClassNameById,
+  getWowOriginNameById,
+  getWowRaceNameById,
+} from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Button,
@@ -49,11 +52,9 @@ export function InfoTab() {
   const [nameDraft, setNameDraft] = useState(name);
   const [genderDraft, setGenderDraft] = useState(physicalAttributes.gender);
 
-  const race = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? "";
-  const origin =
-    getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
-    "";
-  const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
+  const race = getWowRaceNameById(raceId) ?? "";
+  const origin = getWowOriginNameById(originId) ?? "";
+  const characterClass = getWowClassNameById(classId) ?? "";
   const path = classPathName(pathId) ?? "";
 
   const identityFacts: [string, string][] = [

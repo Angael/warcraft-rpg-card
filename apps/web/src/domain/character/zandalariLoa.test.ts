@@ -1,20 +1,22 @@
-import { normalizeAndReconcileCharacter } from "@/domain/character/persistence";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
+import {
+  parseStoredCharacter,
+  toPersistedCharacter,
+} from "@/domain/save/persist";
 import { createDefaultCharacter } from "@/types/character";
-import { RACE_ID } from "@/types/enums";
 import { choiceKey } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
 import {
   ZANDALARI_LOA_CHOICE_KEY,
-  ZANDALARI_LOA_SOURCE_ID,
+  getZandalariLoa,
   setZandalariLoa,
 } from "./zandalariLoa";
 
-const zandalari = () =>
-  normalizeAndReconcileCharacter({
-    ...createDefaultCharacter(),
-    raceId: RACE_ID.trolle_zandalari,
-    isCreated: true,
-  });
+const zandalari = () => ({
+  ...createDefaultCharacter(),
+  raceId: "race:trolle_zandalari",
+  isCreated: true,
+});
 
 describe("Zandalari Loa", () => {
   it("uses the handbook choice key", () => {
@@ -23,44 +25,52 @@ describe("Zandalari Loa", () => {
     );
   });
 
-  it("grants Gonk's skill and undoes it when the pick changes", () => {
-    let character = setZandalariLoa(zandalari(), "gonk");
-    expect(character.raceCreationChoices.zandalariLoa).toBe("gonk");
-    expect(character.skills["sztuka-przetrwania"]?.rank).toBe(1);
+  it("replaces Gonk's derived skill with Torga's when the pick changes", () => {
+    const gonk = setZandalariLoa(zandalari(), "gonk");
+    expect(gonk.grantChoices[ZANDALARI_LOA_CHOICE_KEY]).toBe("gonk");
+    expect(deriveFromV1(gonk).skills["sztuka-przetrwania"].rank).toBe(1);
 
-    character = setZandalariLoa(character, "torga");
-    expect(character.skills["sztuka-przetrwania"]).toBeUndefined();
-    expect(character.skills.koncentracja?.rank).toBe(1);
-    expect(
-      character.grantLedger.skillRankGrantsByKey.sztuka_przetrwania?.[
-        ZANDALARI_LOA_SOURCE_ID
-      ],
-    ).toBeUndefined();
+    const torga = setZandalariLoa(gonk, "torga");
+    expect(deriveFromV1(torga).skills["sztuka-przetrwania"].rank).toBe(0);
+    expect(deriveFromV1(torga).skills.koncentracja.rank).toBe(1);
+
+    const restored = parseStoredCharacter(toPersistedCharacter(torga));
+    expect(restored && getZandalariLoa(restored)).toBe("torga");
   });
 
-  it("keeps a rank the character already had", () => {
+  it("keeps bought ranks after the blessing is removed", () => {
     const base = zandalari();
-    base.skills.koncentracja = { rank: 2 };
-    let character = setZandalariLoa(base, "torga");
-    expect(character.skills.koncentracja?.rank).toBe(2);
-    character = setZandalariLoa(character, "jani");
-    expect(character.skills.koncentracja?.rank).toBe(2);
+    base.skills.koncentracja = { rank: 2, boughtLevels: [1, 2] };
+    const torga = setZandalariLoa(base, "torga");
+    expect(deriveFromV1(torga).skills.koncentracja.rank).toBe(2);
+    const jani = setZandalariLoa(torga, "jani");
+    expect(deriveFromV1(jani).skills.koncentracja.rank).toBe(2);
   });
 
-  it("gives Rezan's destiny point and takes it back", () => {
-    const before = zandalari().resources.destinyPoints;
-    let character = setZandalariLoa(zandalari(), "rezan");
-    expect(character.resources.destinyPoints).toBe(before + 1);
-    character = setZandalariLoa(character, "paku");
-    expect(character.resources.destinyPoints).toBe(before);
+  it("derives Rezan's destiny maximum from the pick", () => {
+    const base = zandalari();
+    const before = deriveFromV1(base).resources.destinyPoints.max;
+    const rezan = setZandalariLoa(base, "rezan");
+    expect(rezan.resources).toBe(base.resources);
+    expect(deriveFromV1(rezan).resources.destinyPoints.max).toBe(before + 1);
+    const paku = setZandalariLoa(rezan, "paku");
+    expect(deriveFromV1(paku).resources.destinyPoints.max).toBe(before);
   });
 
-  it("ignores other races and loads old saves without a pick", () => {
-    const human = { ...createDefaultCharacter(), raceId: RACE_ID.ludzie };
+  it("can clear a Loa stored in older race choices", () => {
+    const legacy = {
+      ...zandalari(),
+      raceCreationChoices: { zandalariLoa: "gonk" as const },
+    };
+    expect(getZandalariLoa(legacy)).toBe("gonk");
+    expect(deriveFromV1(legacy).skills["sztuka-przetrwania"].rank).toBe(1);
+    const cleared = setZandalariLoa(legacy, null);
+    expect(getZandalariLoa(cleared)).toBeNull();
+    expect(deriveFromV1(cleared).skills["sztuka-przetrwania"].rank).toBe(0);
+  });
+
+  it("ignores other races", () => {
+    const human = { ...createDefaultCharacter(), raceId: "race:ludzie" };
     expect(setZandalariLoa(human, "gonk")).toBe(human);
-    const { raceCreationChoices: _, ...old } = zandalari();
-    expect(
-      normalizeAndReconcileCharacter(old as never).raceCreationChoices,
-    ).toEqual({});
   });
 });

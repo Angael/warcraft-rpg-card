@@ -3,7 +3,7 @@
  * book-wide ability chance bonuses (`schoolChance`), a destiny point from an ability, the class
  * resource maximum (Triumf) and the class free basic PU as a handbook grant.
  */
-import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
+import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import { type FormulaValues, resolveFormulas } from "@/lib/formula";
 import { calculatePuPools } from "@/lib/puSpending";
@@ -15,25 +15,16 @@ import {
 import type { Character } from "@/types/character";
 import { isClassId } from "@/types/enums";
 import { describe, expect, it } from "vitest";
-import dalinarV1 from "../character/__fixtures__/v1-saves/dalinar.json";
-import saliV1 from "../character/__fixtures__/v1-saves/sali.json";
-import zhaaraV1 from "../character/__fixtures__/v1-saves/zhaara.json";
-import { parseV1Character } from "../character/persistence";
 import dalinarV2 from "../save/__fixtures__/v2-saves/dalinar.json";
 import saliV2 from "../save/__fixtures__/v2-saves/sali.json";
 import zhaaraV2 from "../save/__fixtures__/v2-saves/zhaara.json";
-import { migrateV2ToV3 } from "../save/migrations/v2ToV3";
-import { migrateV3ToV4 } from "../save/migrations/v3ToV4";
-import { characterFromSave } from "../save/saveV2";
-import type { SaveV2 } from "../save/saveV2";
+import { parseStoredCharacter } from "../save/persist";
 import { derive } from "./derive";
 import { collectHandbookGrants } from "./handbookGrants";
-import { mapV1Id } from "./idMap/idMap";
 import { inputsFromCharacter } from "./inputs";
 
-// The fixtures are production v2 saves (v1 ids): through the v2→v3→v4 steps first.
-const fromSave = (save: unknown): Character =>
-  characterFromSave(migrateV3ToV4(migrateV2ToV3(save as SaveV2).save).save);
+// Load these production v2 fixtures through the same chain as the sheet.
+const fromSave = (save: unknown): Character => parseStoredCharacter(save)!;
 const deriveSave = (save: unknown) =>
   derive(inputsFromCharacter(fromSave(save)).inputs);
 
@@ -76,16 +67,12 @@ const formulaValues = (character: Character): FormulaValues => {
   return values;
 };
 
-/** The card's "Szansa:" value for a v1 school ability, with its engine chance bonus. */
-const chanceOf = (save: unknown, schoolId: string, abilityKey: string) => {
+/** The card's "Szansa:" value from the handbook, with its engine chance bonus. */
+const chanceOf = (save: unknown, abilityId: string) => {
   const character = fromSave(save);
   const derived = deriveSave(save);
-  const school =
-    ABILITY_SCHOOLS_BY_ID[schoolId as keyof typeof ABILITY_SCHOOLS_BY_ID];
-  const ability = (
-    school.abilities as Record<string, { id: string; description: string }>
-  )[abilityKey]!;
-  const engine = derived.abilities[mapV1Id("abilities", ability.id) ?? ""];
+  const ability = handbookAbility(abilityId)!;
+  const engine = derived.abilities[abilityId];
   const bonuses = (engine?.chanceBonus.parts ?? []).map((part) => ({
     label: part.sourceId,
     amount: part.amount,
@@ -120,8 +107,7 @@ describe("schoolChance: book-wide ability chance bonus", () => {
     expect(derived.schoolChance["abilitySchool:orez"]?.total).toBe(5);
     const { bonus, result, values } = chanceOf(
       dalinarV2,
-      "orez",
-      "heroiczny_cios",
+      "ability:orez:heroiczny_cios",
     );
     expect(values.WS).toBe(41);
     expect(values.MBB).toBe(30);
@@ -131,8 +117,7 @@ describe("schoolChance: book-wide ability chance bonus", () => {
   it("Sali: Orzeźwienie UM 61 + 10 + 5 = 76", () => {
     const { bonus, result, values } = chanceOf(
       saliV2,
-      "odnowienie",
-      "orzezwienie",
+      "ability:odnowienie:orzezwienie",
     );
     expect(values.UM).toBe(61);
     expect(bonus).toBe(5);
@@ -140,9 +125,9 @@ describe("schoolChance: book-wide ability chance bonus", () => {
   });
   it("Zhaara: Gwiazdy Cieni 40.5, Zniknięcie gets +5", () => {
     expect(
-      chanceOf(zhaaraV2, "mistrzostwo_cieni", "gwiazdy_cieni").result,
+      chanceOf(zhaaraV2, "ability:mistrzostwo_cieni:gwiazdy_cieni").result,
     ).toBe("40.5");
-    const vanish = chanceOf(zhaaraV2, "mistrzostwo_cieni", "znikniecie");
+    const vanish = chanceOf(zhaaraV2, "ability:mistrzostwo_cieni:znikniecie");
     expect(vanish.bonus).toBe(5);
     expect(vanish.result).toBe("Ukrycie + 10 + 5");
   });
@@ -169,11 +154,6 @@ describe("destinyPoints from an ability (Szczęście Zabójcy)", () => {
     expect(derived.resources.destinyPoints.bonus.parts).toEqual([
       { sourceId: "ability:zabojstwo:szczescie_zabojcy", amount: 1 },
     ]);
-  });
-  it("v1 load path: same maximum", () => {
-    const character = parseV1Character(zhaaraV1);
-    if (!character) throw new Error("fixture failed to load");
-    expect(character.resources.maxDestinyPoints).toBe(4);
   });
 });
 
@@ -204,20 +184,13 @@ describe("class resource maximum (Triumf)", () => {
 describe("class free basic PU is a handbook grant", () => {
   it("each class page's '+N PU na wybrane umiejętności podstawowe'", () => {
     const pu = (classId: string) =>
-      collectHandbookGrants(
-        [{ sourceId: "c", entryId: `class:${classId}` }],
-        {},
-      ).stats.points.freeBasicPu?.[0]?.amount;
-    expect(pu("druid")).toBe(3);
-    expect(pu("lotr")).toBe(5);
-    expect(pu("mag")).toBe(2);
+      collectHandbookGrants([{ sourceId: "c", entryId: classId }], {}).stats
+        .points.freeBasicPu?.[0]?.amount;
+    expect(pu("class:druid")).toBe(3);
+    expect(pu("class:lotr")).toBe(5);
+    expect(pu("class:mag")).toBe(2);
   });
   it("basic pools stay 12 for Sali and Dalinar (no double count)", () => {
-    for (const save of [saliV1, dalinarV1]) {
-      const character = parseV1Character(save);
-      if (!character) throw new Error("fixture failed to load");
-      expect(calculatePuPools(character).basic.total).toBe(12);
-    }
     for (const save of [saliV2, dalinarV2]) {
       expect(calculatePuPools(fromSave(save)).basic.total).toBe(12);
     }

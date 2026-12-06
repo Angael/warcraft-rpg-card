@@ -1,9 +1,9 @@
-import { schoolAbilities } from "@/domain/abilities/handbookAbilities";
 /**
  * Why: a believable created character for stories (sheet tabs, tiles, cards) without the wizard.
  * Use in: Storybook only, via `seedMockCharacter()` before rendering store-connected components.
  */
-import { applyDerivedFields } from "@/domain/character/persistence";
+import { schoolAbilities } from "@/domain/abilities/handbookAbilities";
+import { fillDerivedFields } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import { type Character, createDefaultCharacter } from "@/types/character";
 
@@ -28,11 +28,11 @@ export function createMockCharacter(): Character {
   const abilityIds = schoolAbilities("abilitySchool:orez")
     .map((ability) => ability.id)
     .slice(0, 5);
-  return applyDerivedFields({
+  return fillDerivedFields({
     ...c,
     name: "Grommash Krwawy Kieł",
-    raceId: "orkowie" as Character["raceId"],
-    classId: "wojownik",
+    raceId: "race:orkowie",
+    classId: "class:wojownik",
     experience: { level: 5, currentXP: 340, sessionRawXP: 0 },
     profession: "Najemnik",
     affiliation: "Horda",
@@ -60,7 +60,7 @@ export function createMockCharacter(): Character {
     ],
     abilities: {
       ...c.abilities,
-      abilities: abilityIds.map((abilityId) => ({ abilityId })),
+      abilities: abilityIds.map((abilityId) => ({ abilityId, bought: true })),
     },
     isCreated: true,
   });

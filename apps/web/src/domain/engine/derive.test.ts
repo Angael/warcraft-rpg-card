@@ -51,12 +51,14 @@ describe("derive (#35)", () => {
   it("reports an unknown alchemy quest and starter picks", () => {
     const inputs = dalinarInputs();
     inputs.completedAlchemyQuestIds = ["quest:removed"];
-    inputs.creation.chosenAbilityId = "school:removed:ability";
-    inputs.grantChoices = { "class:wojownik/advanced_skill": "removed" };
+    inputs.grantChoices = {
+      "class:wojownik/advanced_skill": "removed",
+      "class:wojownik/starter_ability": "removed",
+    };
     expect(derive(inputs).unresolvedChoices).toEqual(
       expect.arrayContaining([
         "alchemyQuest:quest:removed",
-        "class:wojownik:chosenAbility:school:removed:ability",
+        "handbook:class:wojownik/starter_ability:removed",
         "handbook:class:wojownik/advanced_skill:removed",
       ]),
     );
@@ -83,12 +85,12 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
   });
 
   it("gives a class choice's grants only once it is picked", () => {
-    const unpicked = derive(fresh({ classId: "lowca" }));
+    const unpicked = derive(fresh({ classId: "class:lowca" }));
     expect(unpicked.pendingChoices).toContain("class:lowca/advanced_skill");
     expect(unpicked.skills.mbs.grantedRank).toBe(0);
     const picked = derive(
       fresh({
-        classId: "lowca",
+        classId: "class:lowca",
         grantChoices: {
           "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
         },
@@ -101,14 +103,16 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
   });
 
   it("gives the skill grants of owned abilities under the ability's id", () => {
-    const murlok = derive(fresh({ raceId: "murloki", originId: undefined }));
+    const murlok = derive(
+      fresh({ raceId: "race:murloki", originId: undefined }),
+    );
     expect(murlok.skills.plywanie.grantedBy).toEqual([
       { sourceId: "ability:murloki:jak_ryba_w_wodzie", amount: 3 },
     ]);
     const KRAINA_BOGOW =
       "ability:plemiona_trolli_trolle_zandalari:kraina_bogow";
     const zandalari = derive(
-      fresh({ raceId: "trolle_zandalari", originId: undefined }),
+      fresh({ raceId: "race:trolle_zandalari", originId: undefined }),
     );
     expect(zandalari.skills.mistycyzm.grantedBy).toEqual([
       { sourceId: KRAINA_BOGOW, amount: 1 },
@@ -116,7 +120,7 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     expect(zandalari.pendingChoices).toEqual([`${KRAINA_BOGOW}/loa`]);
     const gonk = derive(
       fresh({
-        raceId: "trolle_zandalari",
+        raceId: "race:trolle_zandalari",
         originId: undefined,
         grantChoices: { [`${KRAINA_BOGOW}/loa`]: "gonk" },
       }),
@@ -128,7 +132,9 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
 
   it("reaches race and origin abilities by handbook parentage, not v1 race books", () => {
     // The v1 Grummle book lacks "Obładowani Handlarze".
-    const grummle = derive(fresh({ raceId: "grummle", originId: undefined }));
+    const grummle = derive(
+      fresh({ raceId: "race:grummle", originId: undefined }),
+    );
     const HANDLARZE = "ability:grummle:obladowani_handlarze";
     expect(grummle.skills.targowanie.grantedBy).toEqual([
       { sourceId: HANDLARZE, amount: 1 },
@@ -143,13 +149,15 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
       legacy: false,
     });
     // v1 keeps "Postrach Wód" in a placeholder origin the Naga race never reaches.
-    const naga = derive(fresh({ raceId: "nagi", originId: undefined }));
+    const naga = derive(fresh({ raceId: "race:nagi", originId: undefined }));
     expect(naga.skills.plywanie.grantedBy).toEqual([
       { sourceId: "ability:nagi:postrach_wod", amount: 4 },
     ]);
     // The v1 Furbolg book holds Hozeni's "Gibka Małpa"; the handbook race does not
     // give it, so it is neither owned nor a source, while "Lud Lasów" is.
-    const furbolg = derive(fresh({ raceId: "furbolgi", originId: undefined }));
+    const furbolg = derive(
+      fresh({ raceId: "race:furbolgi", originId: undefined }),
+    );
     expect(furbolg.abilities["ability:hozeni:gibka_malpa"]).toBeUndefined();
     expect(furbolg.skills.unik.grantedBy).not.toContainEqual(
       expect.objectContaining({ sourceId: "ability:hozeni:gibka_malpa" }),
@@ -163,7 +171,9 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
   it("gives Vulpera their racial grants without an origin (regression)", () => {
     // Source p. 49: one "BONUSY RASOWE" block for the race; v1 Vulpera have
     // no origin, so grants filed under the Vol'dunai origin never arrived.
-    const vulpera = derive(fresh({ raceId: "vulpera", originId: undefined }));
+    const vulpera = derive(
+      fresh({ raceId: "race:vulpera", originId: undefined }),
+    );
     expect(vulpera.skills.targowanie.grantedBy).toEqual([
       { sourceId: "race:vulpera", amount: 1 },
     ]);
@@ -180,21 +190,21 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     const elf = (classId: EngineInputs["classId"], bought: number[]) =>
       derive(
         fresh({
-          raceId: "wysokie_elfy",
+          raceId: "race:wysokie_elfy",
           originId: undefined,
           classId,
           boughtSkillLevels: { sm: bought },
         }),
       ).skills.sm;
     // Mag: SM (2) from the class, the race adds the third level.
-    expect(elf("mag", [])).toMatchObject({
+    expect(elf("class:mag", [])).toMatchObject({
       grantedRank: 2,
       freeLevels: [3],
       rank: 3,
     });
     // Without a class grant the extra level sits on top of a bought level
     // (owner ruling, FORMAT.md › Grants).
-    expect(elf("wojownik", [1])).toMatchObject({
+    expect(elf("class:wojownik", [1])).toMatchObject({
       grantedRank: 0,
       boughtLevels: [1],
       freeLevels: [2],
@@ -207,7 +217,7 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     const zandalari = (loa: string) =>
       derive(
         fresh({
-          raceId: "trolle_zandalari",
+          raceId: "race:trolle_zandalari",
           originId: undefined,
           grantChoices: {
             "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa": loa,

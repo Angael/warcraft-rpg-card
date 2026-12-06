@@ -34,10 +34,6 @@
  */
 import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
 import {
-  getOriginStartingData,
-  getRaceStartingData,
-} from "@/data/starting/raceStartingData";
-import {
   calculateCharge,
   calculateMaxEnergy,
   calculateMaxHealth,
@@ -46,15 +42,6 @@ import {
   calculatePreparationPoints,
   calculateRun,
 } from "@/lib/calculations";
-import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/lib/classStartingData";
-import {
-  type UnifiedOptionGrantInput,
-  buildUnifiedEffectsFromOptionGrants,
-} from "@/lib/grants/effectsBuilder";
-import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
   SkillKey,
@@ -76,7 +63,6 @@ import {
   handbookNameOf,
   handbookSchoolOf,
 } from "./handbookUnlocks";
-import { mapV1Id } from "./idMap/idMap";
 import {
   BASE_DESTINY_POINTS,
   type EngineInputs,
@@ -88,6 +74,11 @@ import {
   type SkillContribution,
   deriveSkills,
 } from "./skills";
+
+import {
+  type StartingDuplicateRefunds,
+  startingDuplicateRefunds,
+} from "./startingDuplicateRefunds";
 
 export type { DerivedSkill } from "./skills";
 
@@ -183,6 +174,7 @@ export interface DerivedCharacter {
   };
   armorBonus: Breakdown;
   points: Record<PointsBonusKey, Breakdown>;
+  startingDuplicateRefunds: StartingDuplicateRefunds;
   /** Keyed by handbook id. */
   abilities: Record<string, DerivedAbility>;
   /** Books opened by grants (handbook `abilitySchool:` ids): book → sources. */
@@ -215,105 +207,14 @@ export interface DerivedCharacter {
   pendingChoices: string[];
 }
 
-export interface GrantSource {
-  /** What the breakdown shows ("+2 from <sourceId>"); options of one path level share it. */
-  sourceId: string;
-  /** Unique per picked option, so siblings at one path level count as other sources. */
-  key: string;
-  /** When the source was gained: 0 creation, then character level; quests last. */
-  order: number;
-  effects: UnifiedGrantEffects;
-}
-
-const NO_SKILLS = { skills: {} };
-
-// Why: every source goes through the same builder the old code uses, with
-// overlapping skill grants kept: the max is taken when ranks are combined.
-const toEffects = (
-  grants: UnifiedOptionGrantInput,
-  selectedParameters: Record<string, string> = {},
-): UnifiedGrantEffects =>
-  buildUnifiedEffectsFromOptionGrants(
-    NO_SKILLS,
-    grants,
-    selectedParameters,
-    true,
-  );
-
 const CREATION_ORDER = 0;
-// v1 does not record when a quest was finished; treat quests as the latest source.
-const QUEST_ORDER = Number.POSITIVE_INFINITY;
-
-const creationSources = (
-  inputs: EngineInputs,
-  unresolved: string[],
-): GrantSource[] => {
-  const sources: GrantSource[] = [];
-  const creation = (sourceId: string, effects: UnifiedGrantEffects) =>
-    sources.push({ sourceId, key: sourceId, order: CREATION_ORDER, effects });
-
-  const race = getRaceStartingData(inputs.raceId);
-  const raceBook = getRaceAbilityBook(inputs.raceId);
-  if (race) {
-    creation(
-      `race:${inputs.raceId}`,
-      toEffects({
-        abilities: (raceBook?.baseAbilities ?? []).flatMap((ability) =>
-          ability.id ? [{ id: ability.id }] : [],
-        ),
-      }),
-    );
-  }
-
-  const origin = inputs.originId
-    ? getOriginStartingData(inputs.raceId, inputs.originId)
-    : null;
-  if (origin) {
-    const originAbilities =
-      raceBook?.origins.find((entry) => entry.originId === inputs.originId)
-        ?.abilities ?? [];
-    creation(
-      `origin:${inputs.originId}`,
-      toEffects({
-        abilities: originAbilities.flatMap((ability) =>
-          ability.id ? [{ id: ability.id }] : [],
-        ),
-      }),
-    );
-  }
-
-  const classData = getClassStartingData(inputs.classId);
-  if (classData) {
-    const sourceId = `class:${inputs.classId}`;
-    const { chosenAbilityId } = inputs.creation;
-    const starterAbilities = getClassStarterAbilities(inputs.classId);
-    const chosenAbility = chosenAbilityId
-      ? starterAbilities.choiceGroup.find(
-          (ability) => ability.id === chosenAbilityId,
-        )
-      : undefined;
-    if (chosenAbilityId && !chosenAbility) {
-      unresolved.push(`${sourceId}:chosenAbility:${chosenAbilityId}`);
-    }
-    creation(
-      sourceId,
-      toEffects({
-        abilities: [
-          ...starterAbilities.alwaysGranted,
-          ...(chosenAbility ? [chosenAbility] : []),
-        ].map((ability) => ({ id: ability.id })),
-      }),
-    );
-  }
-  return sources;
-};
 
 // Alchemy quest rewards still come from v1 quest data (until PR C).
 const questSources = (
   inputs: EngineInputs,
   unresolved: string[],
-): GrantSource[] => {
-  const sources: GrantSource[] = [];
+): { sourceId: string; effects: UnifiedGrantEffects }[] => {
+  const sources: { sourceId: string; effects: UnifiedGrantEffects }[] = [];
   for (const questId of inputs.completedAlchemyQuestIds) {
     const quest = ALCHEMY_QUESTS_BY_ID[questId];
     if (!quest) {
@@ -324,8 +225,6 @@ const questSources = (
     if (effects) {
       sources.push({
         sourceId: questId,
-        key: questId,
-        order: QUEST_ORDER,
         effects,
       });
     }
@@ -347,27 +246,9 @@ const grantedHandbookEntries = (
   unresolved: string[],
 ): { entries: GrantedEntry[]; picked: GrantedEntry[] } => {
   const entries: GrantedEntry[] = [];
-  const add = (
-    sourceId: string,
-    entryId: string | undefined,
-    order: number,
-  ) => {
-    if (entryId) entries.push({ sourceId, entryId, order });
-    else unresolved.push(`handbook:${sourceId}`);
-  };
-  add(`race:${inputs.raceId}`, mapV1Id("races", inputs.raceId), CREATION_ORDER);
-  if (inputs.originId) {
-    add(
-      `origin:${inputs.originId}`,
-      mapV1Id("origins", inputs.originId),
-      CREATION_ORDER,
-    );
+  for (const id of [inputs.raceId, inputs.originId, inputs.classId]) {
+    if (id) entries.push({ sourceId: id, entryId: id, order: CREATION_ORDER });
   }
-  add(
-    `class:${inputs.classId}`,
-    mapV1Id("classes", inputs.classId),
-    CREATION_ORDER,
-  );
   const progression = progressionState({
     classId: inputs.classId,
     pathId: inputs.pathId,
@@ -448,10 +329,7 @@ const withCustomSkillRanks = (
 
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const unresolvedChoices: string[] = [];
-  const sources = [
-    ...creationSources(inputs, unresolvedChoices),
-    ...questSources(inputs, unresolvedChoices),
-  ];
+  const sources = questSources(inputs, unresolvedChoices);
   const bought = new Set(inputs.boughtAbilityIds);
 
   const statGrants = Object.fromEntries(
@@ -467,8 +345,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         addPart(statGrants[stat as Characteristic], sourceId, amount);
       }
     }
-    // effects.skillRanks and effects.skillChanceBonuses (v1 rule data) are
-    // ignored: skill grants come from the handbook grants below.
     for (const [key, amount] of Object.entries(
       effects.resourceMaxBonuses ?? {},
     )) {
@@ -482,8 +358,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       addPart(breakdownMap(points, key as PointsBonusKey), sourceId, amount);
     }
     addPart(armorBonus, sourceId, effects.armorBonus);
-    // Abilities, books, circles and alchemy slots come from the handbook
-    // (collectUnlocks below), not from v1 rule data.
   }
 
   const modifierPart = (modifier: EngineModifier) => ({
@@ -790,6 +664,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     points: Object.fromEntries(
       POINTS_BONUS_KEYS.map((key) => [key, points[key] ?? emptyBreakdown()]),
     ) as Record<PointsBonusKey, Breakdown>,
+    startingDuplicateRefunds: startingDuplicateRefunds(
+      handbookSkills.ranks,
+      inputs,
+    ),
     abilities,
     unlockedSchools,
     schoolMaxCircle,

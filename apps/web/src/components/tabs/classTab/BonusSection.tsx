@@ -2,15 +2,8 @@ import {
   AbilityHoverCard,
   statLabel,
 } from "@/components/tabs/classTab/OptionEffects";
-import type { SkillGrant } from "@/data/starting/classStartingData";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { Card, Stack, Text } from "@/ui";
-
-export interface AbilityPreview {
-  id?: string;
-  name: string;
-  isPassive: boolean;
-}
 
 export const BonusSection = ({
   label,
@@ -20,8 +13,8 @@ export const BonusSection = ({
 }: {
   label: string;
   stats: Partial<Record<string, number>>;
-  skills: SkillGrant[];
-  abilities: AbilityPreview[];
+  skills: { skillKey: string; rank: number }[];
+  abilities: { id: string; name: string }[];
 }) => {
   const hasContent =
     Object.keys(stats).length > 0 || skills.length > 0 || abilities.length > 0;
@@ -53,12 +46,8 @@ export const BonusSection = ({
           ))}
           {abilities.map((ability) => (
             <AbilityHoverCard
-              key={`${label}-ability-${ability.id ?? ability.name}`}
-              ability={{
-                id: ability.id ?? "",
-                name: ability.name,
-                isPassive: ability.isPassive,
-              }}
+              key={`${label}-ability-${ability.id}`}
+              ability={ability}
             />
           ))}
         </Stack>

@@ -1,4 +1,3 @@
-import { mapV1Id } from "@/domain/engine/idMap/idMap";
 /**
  * Safety net for #35 (derive the character at runtime).
  *
@@ -8,6 +7,10 @@ import { mapV1Id } from "@/domain/engine/idMap/idMap";
  * Every engine PR on #35 must keep this snapshot unchanged, except for
  * differences listed in INTENDED_DIFFERENCES below.
  */
+
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
   calculateSkillChance,
   getCharacteristicTotal,
@@ -21,12 +24,11 @@ import {
   getSkillBonusForRank,
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
-import type { Character } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import dalinar from "./__fixtures__/v1-saves/dalinar.json";
 import sali from "./__fixtures__/v1-saves/sali.json";
 import zhaara from "./__fixtures__/v1-saves/zhaara.json";
-import { getMinGrantedSkillRank, parseV1Character } from "./persistence";
+import { parseV1Character } from "./persistence";
 
 /**
  * Intended differences from the snapshot, one entry per change, each with a
@@ -64,7 +66,9 @@ const INTENDED_DIFFERENCES: Record<string, string[]> = {
   zhaara: [RACE_CHOICES, ...V2_FIELDS, HANDBOOK_ABILITY_ROWS],
 };
 
-const withHandbookAbilityIds = (character: Character): Character => ({
+const withHandbookAbilityIds = (
+  character: V1CharacterRecord,
+): V1CharacterRecord => ({
   ...character,
   abilities: {
     ...character.abilities,
@@ -91,7 +95,7 @@ const omitPath = (value: unknown, path: string[]): void => {
 };
 
 // Mirrors the skill rank/chance logic in the sheet, battle view and store.
-const deriveSkills = (character: Character) =>
+const deriveSkills = (character: V1CharacterRecord) =>
   Object.fromEntries(
     SKILL_REFERENCES.map((reference) => {
       const rank = Math.max(

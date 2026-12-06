@@ -1,71 +1,40 @@
-import type {
-  RaceAbilityBook,
-  RaceAbilityBookEntry,
-} from "@/data/abilities/races/types";
-import { getStartingSize } from "@/data/races";
+/**
+ * Why: turns the creation wizard's picks into a new character. It stores choices only (handbook
+ * identity ids, `grantChoices` picks, base characteristics, size, the optional starter kit);
+ * derive() fills everything the race, origin, class and path grant.
+ * Use in: the creation wizard and tests that need a freshly created character.
+ * Keep out: what the wizard offers (./creationOptions.ts) and rendering.
+ */
 import {
   type ClassStarterKit,
   type StarterKitSelections,
   resolveStarterKitItems,
-} from "@/data/starting/classStarterKits";
-import type {
-  ClassStarterAbilities,
-  ClassStartingData,
-  SkillGrant,
-} from "@/data/starting/classStartingData";
-import type {
-  RaceEntry,
-  RaceStartingData,
-} from "@/data/starting/raceStartingData";
+} from "@/data/starterKits";
+import { handbookAbility } from "@/domain/abilities/handbookAbilities";
+import { classFreeBasicPu } from "@/domain/character/creationOptions";
 import {
-  type ZandalariLoaId,
-  setZandalariLoa,
-} from "@/domain/character/zandalariLoa";
+  handbookChoiceOptions,
+  skillKeyOf,
+} from "@/domain/engine/handbookGrants";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
-import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
-import { applyGrantBundle } from "@/lib/grants/engine";
-import {
-  clampSkillRank,
-  getSkillNameByKey,
-  getSkillReferenceByKey,
-} from "@/lib/skillReferenceData";
+import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import { type Character, createDefaultCharacter } from "@/types/character";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
-  CLASS_ID,
-  CLASS_PATH_ID,
   type Characteristic,
   type ClassId,
   type ClassPathId,
-  RACE_ID,
+  type OriginId,
   type RaceId,
-  isOriginId,
+  type Size,
 } from "@/types/enums";
-import type { UnifiedGrantEffects } from "@/types/grants/unified";
+import { choiceKey } from "@wrpg/handbook";
 
 export const BASE_CHARACTERISTIC_POOL = [
   14, 16, 18, 18, 20, 20, 22, 22, 24,
 ] as const;
-
-export const TESTED_RACE_IDS = new Set<RaceId>([
-  RACE_ID.sethrakowie,
-  RACE_ID.ludzie,
-  RACE_ID.draenei,
-]);
-
-export const TESTED_CLASS_IDS = new Set<ClassId>([
-  CLASS_ID.druid,
-  CLASS_ID.wojownik,
-  CLASS_ID.lotr,
-]);
-
-export const TESTED_CLASS_PATH_IDS = new Set<ClassPathId>([
-  CLASS_PATH_ID.druid_druid_kla,
-  CLASS_PATH_ID.wojownik_gladiator,
-  CLASS_PATH_ID.lotr_truciciel,
-]);
 
 export const statLabel = (stat: string, bonus: number): string => {
   const name = CHARACTERISTIC_NAMES[stat as Characteristic] ?? stat;
@@ -120,74 +89,50 @@ export const getBaseValueOptions = (
     }));
 };
 
-export const mapSkillRanks = (
-  characterSkills: Record<string, { rank: number }>,
-  skills: SkillGrant[],
-): NonNullable<UnifiedGrantEffects["skillRanks"]> =>
-  skills
-    .map((entry) => {
-      const reference = getSkillReferenceByKey(entry.skillKey);
-      if (!reference) return null;
-      const rank = clampSkillRank(reference, entry.rank);
-      const previousRank = characterSkills[reference.key]?.rank ?? 0;
-      if (rank <= 0) return null;
-      return { skillKey: reference.key, rank, previousRank };
-    })
-    .filter(
-      (
-        entry,
-      ): entry is { skillKey: string; rank: number; previousRank: number } =>
-        Boolean(entry?.skillKey),
+/** Display labels the class tab still shows for the class picks (the picks themselves are in `grantChoices`). */
+const classCreationLabels = (
+  classId: string,
+  grantChoices: Readonly<Record<string, string>>,
+) => {
+  const picked = (choiceId: string) =>
+    handbookChoiceOptions(classId, choiceId)?.find(
+      (option) => option.id === grantChoices[choiceKey(classId, choiceId)],
     );
+  const stat = picked("characteristic")?.id.toUpperCase() ?? "";
+  const ability = picked("starter_ability")?.grants.find(
+    (grant) => grant.kind === "ability",
+  );
+  const skills = (picked("advanced_skill")?.grants ?? []).flatMap((grant) => {
+    if (grant.kind !== "skillRank") return [];
+    const key = skillKeyOf(grant.skillId);
+    return key ? [`${getSkillNameByKey(key)} (${grant.rank})`] : [];
+  });
+  return {
+    chosenStat: stat,
+    chosenAbility:
+      ability?.kind === "ability"
+        ? (handbookAbility(ability.abilityId)?.name ?? "")
+        : "",
+    advancedSkillPackage: skills.join(", "),
+    freePUBasic: classFreeBasicPu(classId),
+  };
+};
 
-interface CreateCharacterFromWizardInput {
+export interface CreateCharacterFromWizardInput {
   characterName: string;
-  selectedRace: RaceId | "";
-  originId: string;
-  selectedClass: ClassId | "";
-  selectedPath: ClassPathId | "";
-  selectedPathDefinitionPathId: ClassPathId | "";
+  raceId: RaceId | "";
+  originId: OriginId | "";
+  classId: ClassId | "";
+  pathId: ClassPathId | "";
   baseCharacteristics: Record<Characteristic, number | null>;
-  chosenStat: string;
-  chosenAbilityId: string;
-  advancedChoiceIdx: number;
-  /** Zandalari "Kraina Bogów" pick; ignored for other races. */
-  zandalariLoa?: ZandalariLoaId | null;
-  raceData: RaceEntry | null;
-  raceAbilityBook: RaceAbilityBook | null;
-  originData: RaceStartingData | null;
-  originAbilities: readonly RaceAbilityBookEntry[];
-  classStartingData: ClassStartingData | null;
-  classStarterAbilities: ClassStarterAbilities;
+  /** Picks inside the race/origin/class grants by `choiceKey` (class characteristic, Loa…). */
+  grantChoices: Readonly<Record<string, string>>;
+  /** From the handbook "Rozmiar" field (./creationOptions.ts › startingSize). */
+  size: Size;
   /** Null: player skips the handbook kit (campaign-adjusted equipment). */
   starterKit?: ClassStarterKit | null;
   starterKitSelections?: StarterKitSelections;
 }
-
-const applyCreationEffects = (
-  character: Character,
-  effects: UnifiedGrantEffects,
-  sourceId: string,
-): Character => {
-  const withEffects = applyUnifiedGrantEffectsToCharacter(
-    character,
-    effects,
-    sourceId,
-  );
-
-  return {
-    ...withEffects,
-    grantLedger: applyGrantBundle(withEffects.grantLedger, {
-      sourceId,
-      effects,
-    }),
-  };
-};
-
-const toAbilityIds = (entries: readonly { id?: string }[]): string[] =>
-  entries
-    .map((entry) => entry.id)
-    .filter((abilityId): abilityId is string => Boolean(abilityId));
 
 export const createCharacterFromWizardInput = (
   input: CreateCharacterFromWizardInput,
@@ -204,127 +149,25 @@ export const createCharacterFromWizardInput = (
     };
   }
 
-  const selectedClassAbility =
-    input.classStarterAbilities.choiceGroup.find(
-      (ability) => ability.id === input.chosenAbilityId,
-    ) ?? null;
-
   character = {
     ...character,
     name: input.characterName.trim() || "Nowy Bohater",
-    raceId: input.selectedRace,
+    raceId: input.raceId,
     originId: input.originId,
-    classId: input.selectedClass,
-    classPathId: input.selectedPathDefinitionPathId,
-    pathId: input.selectedPath,
-    physicalAttributes: input.selectedRace
-      ? {
-          ...character.physicalAttributes,
-          size: getStartingSize(
-            input.selectedRace,
-            isOriginId(input.originId) ? input.originId : null,
-          ),
-        }
-      : character.physicalAttributes,
+    classId: input.classId,
+    classPathId: input.pathId,
+    pathId: input.pathId,
+    physicalAttributes: { ...character.physicalAttributes, size: input.size },
     resources: {
       ...character.resources,
-      energyName: getDefaultEnergyResourceNameForClass(input.selectedClass),
+      energyName: getDefaultEnergyResourceNameForClass(input.classId),
     },
     characteristics: updatedCharacteristics,
-    classCreationChoices: {
-      chosenStat: input.chosenStat,
-      chosenAbility: selectedClassAbility?.name ?? "",
-      advancedSkillPackage: input.classStartingData?.advancedSkillChoice
-        ? (
-            input.classStartingData.advancedSkillChoice.options[
-              input.advancedChoiceIdx
-            ] ?? []
-          )
-            .map(
-              (entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`,
-            )
-            .join(", ")
-        : "",
-      freePUBasic: input.classStartingData?.freePUBasic ?? 0,
-    },
+    classCreationChoices: input.classId
+      ? classCreationLabels(input.classId, input.grantChoices)
+      : character.classCreationChoices,
+    grantChoices: { ...input.grantChoices },
   };
-
-  if (input.raceData) {
-    const effects: UnifiedGrantEffects = {
-      statBonuses: input.raceData.base.stats as Partial<
-        Record<Characteristic, number>
-      >,
-      skillRanks: mapSkillRanks(character.skills, input.raceData.base.skills),
-      abilities: toAbilityIds(input.raceAbilityBook?.baseAbilities ?? []).map(
-        (abilityId) => ({ abilityId }),
-      ),
-    };
-    character = applyCreationEffects(
-      character,
-      effects,
-      `race:${input.selectedRace}`,
-    );
-  }
-
-  if (input.originData && input.originId) {
-    const effects: UnifiedGrantEffects = {
-      statBonuses: input.originData.stats as Partial<
-        Record<Characteristic, number>
-      >,
-      skillRanks: mapSkillRanks(character.skills, input.originData.skills),
-      abilities: toAbilityIds(input.originAbilities).map((abilityId) => ({
-        abilityId,
-      })),
-    };
-    character = applyCreationEffects(
-      character,
-      effects,
-      `origin:${character.originId}`,
-    );
-  }
-
-  if (input.classStartingData) {
-    const classStats = { ...input.classStartingData.stats };
-    if (input.chosenStat && input.classStartingData.choiceStats) {
-      classStats[input.chosenStat] =
-        (classStats[input.chosenStat] ?? 0) +
-        input.classStartingData.choiceStats.bonus;
-    }
-
-    const allSkills = [
-      ...input.classStartingData.basicSkills,
-      ...input.classStartingData.combatSkills,
-      ...input.classStartingData.advancedSkills,
-    ];
-    if (input.classStartingData.advancedSkillChoice) {
-      const group =
-        input.classStartingData.advancedSkillChoice.options[
-          input.advancedChoiceIdx
-        ];
-      if (group) allSkills.push(...group);
-    }
-
-    const classAbilityIds = input.classStarterAbilities.alwaysGranted.map(
-      (ability) => ability.id,
-    );
-    if (input.chosenAbilityId) {
-      const chosen = input.classStarterAbilities.choiceGroup.find(
-        (ability) => ability.id === input.chosenAbilityId,
-      );
-      if (chosen) classAbilityIds.push(chosen.id);
-    }
-
-    const effects: UnifiedGrantEffects = {
-      statBonuses: classStats as Partial<Record<Characteristic, number>>,
-      skillRanks: mapSkillRanks(character.skills, allSkills),
-      abilities: classAbilityIds.map((abilityId) => ({ abilityId })),
-    };
-    character = applyCreationEffects(
-      character,
-      effects,
-      `class:${input.selectedClass}`,
-    );
-  }
 
   if (input.starterKit) {
     const kitItems = resolveStarterKitItems(
@@ -357,13 +200,15 @@ export const createCharacterFromWizardInput = (
   }
 
   // Path level 1 picks and talents stay open: they are derived from the level (progression.ts).
-  if (input.zandalariLoa) {
-    character = setZandalariLoa(character, input.zandalariLoa);
-  }
-
-  // Derived fields (ranks, bonuses, granted abilities) come from derive().
-  return refreshDerivedFields({
-    ...character,
-    isCreated: true,
-  });
+  const created = refreshDerivedFields({ ...character, isCreated: true });
+  return {
+    ...created,
+    resources: {
+      ...created.resources,
+      health: {
+        ...created.resources.health,
+        current: created.resources.health.max,
+      },
+    },
+  };
 };

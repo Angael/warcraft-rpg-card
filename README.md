@@ -52,4 +52,4 @@ pnpm build      # production build
 
 ## Note on tests
 
-`pnpm test` currently includes a strict class-path coverage test (`apps/web/src/data/paths/classPathData.test.ts`) that fails until all planned path definitions are implemented.
+Rules come from `packages/handbook`; `pnpm validate:handbook` checks its data and `pnpm test` covers the engine and the v1 save migration (golden tests on real saves).

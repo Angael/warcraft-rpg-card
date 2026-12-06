@@ -39,9 +39,8 @@ import {
   v1OwnedAbilityIds,
 } from "@/domain/engine/inputs";
 import { progressionState } from "@/domain/engine/progression";
-import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { CHARACTER_SCHEMA_VERSION, type Character } from "@/types/character";
-import { CHARACTERISTICS, CLASS_ID, type ClassId } from "@/types/enums";
+import { CHARACTERISTICS, type ClassId } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
 import type {
   MigrationReportItem,
@@ -52,14 +51,17 @@ import type { Ability } from "@/types/schemas";
 import KNOWN_V1_ABILITY_EDITS from "./knownV1AbilityEdits.json";
 import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import { migrateV3ToV4 } from "./migrations/v3ToV4";
+import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV4,
+  type SaveV5,
   characterFromSave,
   toSave,
 } from "./saveV2";
+import { getV1CatalogAbility } from "./v1/frozenRules";
+import type { V1CharacterRecord } from "./v1/types";
 
 export const LEGACY_GRANT_MODIFIER_SOURCE = "v1:legacy-grant";
 
@@ -107,7 +109,7 @@ const fromV1Modifier = (modifier: EngineModifier): EngineModifier =>
  * the v1 stored maximum is reported as replaced instead of being kept.
  */
 export const CLASSES_WITH_DERIVED_RESOURCE_MAX: readonly ClassId[] = [
-  CLASS_ID.wojownik,
+  "class:wojownik",
 ];
 
 const sum = (values: readonly number[]) =>
@@ -135,7 +137,7 @@ const withoutDestinyGrantedNow = (
   });
 };
 
-export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
+export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   const { inputs, unresolved } = inputsFromV1Character(v1);
   const report: MigrationReportItem[] = [];
   const add = (item: MigrationReportItem) => report.push(item);
@@ -191,8 +193,8 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
   const classResourceMax = v1.resources.other?.max ?? 0;
   if (
     classResourceMax > 0 &&
-    v1.classId &&
-    CLASSES_WITH_DERIVED_RESOURCE_MAX.includes(v1.classId as ClassId)
+    inputs.classId &&
+    CLASSES_WITH_DERIVED_RESOURCE_MAX.includes(inputs.classId)
   ) {
     add({
       kind: "classResourceMaxReplaced",
@@ -396,14 +398,9 @@ const migrateAbilityOverrides = (
 ): Ability => {
   // A v1 path or talent ability left the v1 catalog with the v1 path data
   // (#35 PR B): any override it has is the player's and goes to the note.
-  const catalog =
-    getAbilityCatalogEntryById(ability.abilityId) ??
-    (ability.abilityId && mapV1Id("abilities", ability.abilityId)
-      ? ({} as Partial<
-          NonNullable<ReturnType<typeof getAbilityCatalogEntryById>>
-        >)
-      : undefined);
-  if (!catalog || !ability.abilityId) return ability;
+  if (!ability.abilityId) return ability;
+  const catalog = getV1CatalogAbility(ability.abilityId);
+  if (!catalog && !mapV1Id("abilities", ability.abilityId)) return ability;
   const next: Ability = { ...ability };
   const noteLines = ability.helperNote?.trim() ? [ability.helperNote] : [];
   for (const field of OVERRIDE_FIELDS) {
@@ -417,8 +414,9 @@ const migrateAbilityOverrides = (
           ? String(value)
           : "edited";
     const coveredBy = coveringSource(ability.abilityId, field, engine.sources);
+    const catalogValue = catalog?.[field];
     const derivable =
-      value === catalog[field] ||
+      value === catalogValue ||
       (field === "name" &&
         engine.rename !== undefined &&
         value === engine.rename) ||
@@ -431,8 +429,8 @@ const migrateAbilityOverrides = (
       id: `${ability.abilityId}:${field}`,
       oldValue: marker,
       newValue: derivable
-        ? typeof catalog[field] === "number"
-          ? (catalog[field] as number)
+        ? typeof catalogValue === "number"
+          ? catalogValue
           : "derived"
         : "note",
       action: derivable ? "derived" : "movedToNote",
@@ -444,18 +442,18 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV4;
+  save: SaveV5;
   character: Character;
   report: MigrationReportItem[];
 }
 
 /**
  * Migrates a v1 character (already through the v1 load path) to the latest
- * save: the v2 form (v1 ability ids) first, then ./migrations/v2ToV3.ts.
+ * save: the v2 form first, then the v3, v4 and v5 migrations.
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
-  v1: Character,
+  v1: V1CharacterRecord,
   raw: unknown,
   now: string = new Date().toISOString(),
   extra: MigrationReportItem[] = [],
@@ -495,8 +493,9 @@ export const migrateV1 = (
     v1Backup: structuredClone(raw),
   };
   if (replacedV2 !== undefined) migration.replacedV2 = replacedV2;
+  const { grantLedger: _ledger, ...legacyFields } = v1;
   const v2Character: Character = {
-    ...v1,
+    ...legacyFields,
     schemaVersion: CHARACTER_SCHEMA_VERSION,
     skills,
     abilities: { ...v1.abilities, abilities },
@@ -525,7 +524,7 @@ export const migrateV1 = (
   };
   const v3 = migrateV2ToV3(v2, now).save;
   const v4 = migrateV3ToV4(v3, now).save;
-  const character = characterFromSave(v4);
+  const character = characterFromSave(migrateV4ToV5(v4, now).save);
   return {
     save: toSave(character),
     character,

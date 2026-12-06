@@ -1,15 +1,15 @@
 /**
  * Why: the engine's input contract (#35 target model: save = player choices).
  * Inputs hold ids only, typed where an enum exists, so derive() never looks
- * anything up by a display name or label. The v2 save (domain/save) stores
+ * anything up by a display name or label. The save (domain/save) stores
  * exactly these choices plus gameplay state.
  * Two readers:
  * - `inputsFromCharacter`: the live path. Reads an in-memory character that
- *   was hydrated from a v2 save: explicit modifiers, bought skill levels,
+ *   was hydrated from a current save: explicit modifiers, bought skill levels,
  *   explicit custom grants. It never reads the grant ledger or any stored
  *   total (those are caches filled from derive()).
  * - `inputsFromV1Character`: the v1 migrator and shadow tests only. Reads a
- *   v1 record: translates label-keyed creation picks to ids and splits stored
+ *   v1 record: applies the save migration's choice mapping and splits stored
  *   totals into bought levels and hand edits ("stored minus ledger").
  *   `v1LegacySkillRanks`, `v1LegacyNumericGrants` and `v1OwnedAbilityIds` read
  *   what the v1 ledger grants, so the migrator can keep anything above the
@@ -17,17 +17,15 @@
  * Use in: derive() callers, the shadow comparison, the save migrator.
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
-import { getMinGrantedSkillRank } from "@/domain/character/grantLedgerRanks";
+
 import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
+import { migrateClassChoiceLabels } from "@/domain/save/v1/classChoiceLabels";
+import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import type { GrantLedger, V1CharacterRecord } from "@/domain/save/v1/types";
 import { mapV1Decisions } from "@/domain/save/v1Decisions";
-import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/lib/classStartingData";
-import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import {
   CHARACTERISTICS,
@@ -35,7 +33,6 @@ import {
   type ClassId,
   type ClassPathId,
   type OriginId,
-  RACE_ID,
   type RaceId,
   SIZES,
   type Size,
@@ -44,17 +41,8 @@ import {
   isOriginId,
   isRaceId,
 } from "@/types/enums";
-import type { GrantLedger, SkillKey } from "@/types/grants/unified";
-import { choiceKey } from "@wrpg/handbook";
-import {
-  choiceOptionGivingAbility,
-  handbookChoiceOptions,
-  skillKeyOf,
-} from "./handbookGrants";
+import type { SkillKey } from "@/types/grants/unified";
 import { mapV1Id } from "./idMap/idMap";
-
-/** Choice id of a class's "X lub Y" starter ability in grants.json. */
-export const STARTER_ABILITY_CHOICE = "starter_ability";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -73,18 +61,13 @@ export interface EngineInputs {
   schemaVersion: number;
   level: number;
   size: Size;
-  raceId: RaceId;
+  raceId?: RaceId;
   /** Undefined until an origin is picked. */
   originId?: OriginId;
-  classId: ClassId;
+  classId?: ClassId;
   /** Undefined until a path is picked. */
   pathId?: ClassPathId;
   characteristics: Record<Characteristic, EngineCharacteristicInput>;
-  creation: {
-    chosenStat?: Characteristic;
-    /** Ability id from the class starter choice group. */
-    chosenAbilityId?: string;
-  };
   /**
    * Picks inside handbook grant choices: option id by `choiceKey(entryId,
    * choiceId)`, e.g. `{ "class:lowca/advanced_skill": "mistrzostwo_broni_bialej" }`.
@@ -154,44 +137,6 @@ export interface V1InputsResult {
 const toSize = (value: string): Size =>
   SIZES.includes(value as Size) ? (value as Size) : "Średni";
 
-const isCharacteristic = (value: string): value is Characteristic =>
-  CHARACTERISTICS.includes(value as Characteristic);
-
-const v1SkillPackageLabel = (skills: { skillKey: string; rank: number }[]) =>
-  skills
-    .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
-    .join(", ");
-
-const sameSkillSet = (a: readonly string[], b: readonly string[]) =>
-  a.length === b.length && a.every((key) => b.includes(key));
-
-// v1 identifies the advanced skill package by its rendered label; the handbook
-// class choice identifies it by option id. Both name the same skills.
-const ADVANCED_SKILL_CHOICE = "advanced_skill";
-const advancedSkillPick = (
-  classId: ClassId,
-  label: string,
-): { key: string; optionId: string } | undefined => {
-  const classData = getClassStartingData(classId);
-  const v1Package = classData?.advancedSkillChoice?.options.find(
-    (option) => v1SkillPackageLabel(option) === label,
-  );
-  const entryId = mapV1Id("classes", classId);
-  if (!v1Package || !entryId) return undefined;
-  const option = handbookChoiceOptions(entryId, ADVANCED_SKILL_CHOICE)?.find(
-    (candidate) =>
-      sameSkillSet(
-        candidate.grants.map((grant) =>
-          "skillId" in grant ? (skillKeyOf(grant.skillId) ?? "") : "",
-        ),
-        v1Package.map((grant) => grant.skillKey),
-      ),
-  );
-  return option
-    ? { key: choiceKey(entryId, ADVANCED_SKILL_CHOICE), optionId: option.id }
-    : undefined;
-};
-
 const sumValues = (values: Record<string, number> | undefined) =>
   Object.values(values ?? {}).reduce((total, value) => total + value, 0);
 
@@ -199,7 +144,7 @@ const sumValues = (values: Record<string, number> | undefined) =>
 // Older entries have only one rank per skill: levels above the highest ledger
 // grant are the ones the player added; v1 cannot tell PU purchases from hand
 // edits, so all count as bought (v1 charges PU for them too).
-export const v1BoughtSkillLevels = (character: Character) => {
+export const v1BoughtSkillLevels = (character: V1CharacterRecord) => {
   const bought: Record<SkillKey, number[]> = {};
   for (const [key, progress] of Object.entries(character.skills)) {
     if (progress?.boughtLevels) {
@@ -219,7 +164,7 @@ export const v1BoughtSkillLevels = (character: Character) => {
 };
 
 /** Per skill, the highest rank the v1 ledger grants (migrator input). */
-export const v1LegacySkillRanks = (character: Character) => {
+export const v1LegacySkillRanks = (character: V1CharacterRecord) => {
   const ranks: Record<SkillKey, number> = {};
   for (const key of Object.keys(character.grantLedger.skillRankGrantsByKey)) {
     const rank = getMinGrantedSkillRank(character.grantLedger, key);
@@ -269,7 +214,7 @@ export const BASE_DESTINY_POINTS = 3;
 
 // v1 characteristic equipment/temporary fields and the hand-edited part of the
 // resource maxima (stored bonus minus what grants give) become modifiers.
-export const v1Modifiers = (character: Character): EngineModifier[] => {
+export const v1Modifiers = (character: V1CharacterRecord): EngineModifier[] => {
   const modifiers: EngineModifier[] = [];
   for (const stat of CHARACTERISTICS) {
     const { equipment, temporary } = character.characteristics[stat];
@@ -381,24 +326,8 @@ export const v1Modifiers = (character: Character): EngineModifier[] => {
   return modifiers;
 };
 
-// The class's "+2 STA lub +2 CHA" is a handbook choice (option ids are the
-// lowercase characteristic); v1 stores the pick as `chosenStat`.
-const CLASS_CHARACTERISTIC_CHOICE = "characteristic";
-const classCharacteristicPick = (
-  classId: ClassId,
-  stat: Characteristic,
-): { key: string; optionId: string } | undefined => {
-  const entryId = mapV1Id("classes", classId);
-  if (!entryId) return undefined;
-  const optionId = stat.toLowerCase();
-  const options = handbookChoiceOptions(entryId, CLASS_CHARACTERISTIC_CHOICE);
-  return options?.some((option) => option.id === optionId)
-    ? { key: choiceKey(entryId, CLASS_CHARACTERISTIC_CHOICE), optionId }
-    : undefined;
-};
-
 /** v1 ids of abilities a v1 save owns without having bought them. */
-export const v1OwnedAbilityIds = (character: Character): string[] =>
+export const v1OwnedAbilityIds = (character: V1CharacterRecord): string[] =>
   character.abilities.abilities
     .filter((ability) => !ability.bought && ability.abilityId)
     .map((ability) => ability.abilityId as string);
@@ -407,65 +336,28 @@ export const v1OwnedAbilityIds = (character: Character): string[] =>
  * Reads the choices of a character (identity, creation picks, decisions,
  * characteristics, quests, bought abilities). Purchases of skill levels,
  * modifiers and custom grants are filled by the two exported readers.
- * Throws only when race or class is not a known id.
+ * Unknown identity fields are recorded without deriving grants from them.
  */
 const choiceInputs = (character: Character): V1InputsResult => {
   const unresolved: V1Unresolved[] = [];
   const note = (field: string, value: string) =>
     unresolved.push({ field, value });
 
-  const { raceId, originId, classId, pathId } = character;
-  if (!isRaceId(raceId) || !isClassId(classId)) {
-    // The message reaches analytics (captureError): no raw save text in it.
-    throw new Error(
-      `v1 character has unknown ${isRaceId(raceId) ? "class" : "race"}`,
-    );
-  }
-  if (originId && !isOriginId(originId)) note("originId", originId);
-  if (pathId && !isClassPathId(pathId)) note("pathId", pathId);
-
-  // v1 stores the starter ability by display name and the skill package as
-  // its rendered label; both are resolved to ids here, once.
-  const choices = character.classCreationChoices;
-  if (choices.chosenStat && !isCharacteristic(choices.chosenStat)) {
-    note("chosenStat", choices.chosenStat);
-  }
-  let chosenAbilityId: string | undefined;
-  if (choices.chosenAbility) {
-    // v1 starting data stores the pick by name (until PR C).
-    chosenAbilityId = getClassStarterAbilities(classId).choiceGroup.find(
-      (ability) => ability.name === choices.chosenAbility,
-    )?.id;
-    if (!chosenAbilityId) note("chosenAbility", choices.chosenAbility);
-  }
-  const grantChoices: Record<string, string> = {};
-  if (choices.advancedSkillPackage) {
-    const pick = advancedSkillPick(classId, choices.advancedSkillPackage);
-    if (pick) grantChoices[pick.key] = pick.optionId;
-    else note("advancedSkillPackage", choices.advancedSkillPackage);
-  }
-  if (choices.chosenStat && isCharacteristic(choices.chosenStat)) {
-    const pick = classCharacteristicPick(classId, choices.chosenStat);
-    if (pick) grantChoices[pick.key] = pick.optionId;
-    else note("chosenStat", choices.chosenStat);
-  }
-  // The class starter ability ("X lub Y") is a handbook choice on the class.
-  const classEntryId = mapV1Id("classes", classId);
-  const chosenHandbookAbility = chosenAbilityId
-    ? mapV1Id("abilities", chosenAbilityId)
+  const raceId = isRaceId(character.raceId) ? character.raceId : undefined;
+  const classId = isClassId(character.classId) ? character.classId : undefined;
+  const originId = isOriginId(character.originId)
+    ? character.originId
     : undefined;
-  if (classEntryId && chosenHandbookAbility) {
-    const option = choiceOptionGivingAbility(
-      classEntryId,
-      STARTER_ABILITY_CHOICE,
-      chosenHandbookAbility,
-    );
-    if (option)
-      grantChoices[choiceKey(classEntryId, STARTER_ABILITY_CHOICE)] = option;
-  }
+  const pathId = isClassPathId(character.pathId) ? character.pathId : undefined;
+  if (!raceId && character.raceId) note("raceId", character.raceId);
+  if (!classId && character.classId) note("classId", character.classId);
+  if (!originId && character.originId) note("originId", character.originId);
+  if (!pathId && character.pathId) note("pathId", character.pathId);
+
+  const grantChoices = { ...character.grantChoices };
   const loa = character.raceCreationChoices?.zandalariLoa;
-  if (raceId === RACE_ID.trolle_zandalari && isZandalariLoaId(loa)) {
-    grantChoices[ZANDALARI_LOA_CHOICE_KEY] = loa;
+  if (raceId === "race:trolle_zandalari" && isZandalariLoaId(loa)) {
+    grantChoices[ZANDALARI_LOA_CHOICE_KEY] ??= loa;
   }
 
   const inputs: EngineInputs = {
@@ -473,23 +365,16 @@ const choiceInputs = (character: Character): V1InputsResult => {
     level: character.experience.level,
     size: toSize(character.physicalAttributes.size),
     raceId,
-    originId: originId && isOriginId(originId) ? originId : undefined,
+    originId,
     classId,
-    pathId: pathId && isClassPathId(pathId) ? pathId : undefined,
+    pathId,
     characteristics: Object.fromEntries(
       CHARACTERISTICS.map((stat) => {
         const value = character.characteristics[stat];
         return [stat, { base: value.base, development: value.development }];
       }),
     ) as Record<Characteristic, EngineCharacteristicInput>,
-    creation: {
-      chosenStat:
-        choices.chosenStat && isCharacteristic(choices.chosenStat)
-          ? choices.chosenStat
-          : undefined,
-      chosenAbilityId,
-    },
-    grantChoices: { ...character.grantChoices, ...grantChoices },
+    grantChoices,
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
     completedAlchemyQuestIds: [...character.alchemy.completedQuestIds],
@@ -502,13 +387,35 @@ const choiceInputs = (character: Character): V1InputsResult => {
   return { inputs, unresolved };
 };
 
+/** Reads identity fields from a v1 record, preserving unknown IDs for migration. */
+export const identityFromV1 = ({
+  raceId,
+  originId,
+  classId,
+  pathId,
+}: Pick<Character, "raceId" | "originId" | "classId" | "pathId">) => ({
+  raceId: mapV1Id("races", raceId) ?? raceId,
+  originId: mapV1Id("origins", originId) ?? originId,
+  classId: mapV1Id("classes", classId) ?? classId,
+  pathId: mapV1Id("classPaths", pathId) ?? pathId,
+});
+
 /**
  * Inputs of a v1 record (migrator, shadow tests): bought levels and hand
  * edits split from the stored totals by the ledger. Custom grants are left
  * out: the migrator decides them (domain/save/migrateV1.ts).
  */
-export const inputsFromV1Character = (character: Character): V1InputsResult => {
-  const result = choiceInputs(character);
+export const inputsFromV1Character = (
+  character: V1CharacterRecord,
+): V1InputsResult => {
+  const identity = identityFromV1(character);
+  const { grantChoices, unresolved } = migrateClassChoiceLabels(
+    identity.classId,
+    character.classCreationChoices,
+    character.grantChoices,
+  );
+  const result = choiceInputs({ ...character, ...identity, grantChoices });
+  result.unresolved.push(...unresolved);
   // v1 decisions name v1 options: mapped to handbook ids with the id map.
   const mapped = mapV1Decisions(
     character.pathDecisionHistory,
@@ -540,7 +447,7 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
 const CUSTOM_ABILITY_SOURCE = "v1:legacy-ability";
 
 /**
- * Inputs of a live (v2-hydrated) character: explicit modifiers, stored bought
+ * Inputs of a live character: explicit modifiers, stored bought
  * levels and custom grants only. Never reads the ledger or a stored total.
  */
 export const inputsFromCharacter = (character: Character): V1InputsResult => {

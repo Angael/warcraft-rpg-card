@@ -57,7 +57,7 @@ describe("cloud load write-back (#35)", () => {
     expect(saveMock).toHaveBeenCalledTimes(1);
     const [slug, envelope] = saveMock.mock.calls[0] ?? [];
     expect(slug).toBe("dalinar_kholin");
-    expect(envelope).toMatchObject({ meta: { schemaVersion: 4 } });
+    expect(envelope).toMatchObject({ meta: { schemaVersion: 5 } });
   });
 
   it("does not rewrite a v2 save opened from the cloud", () => {

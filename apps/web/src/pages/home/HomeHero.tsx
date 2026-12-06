@@ -1,12 +1,3 @@
-import {
-  HERO_ART,
-  RACE_ART,
-  classArt,
-  classEmblem,
-  isClassId,
-  isRaceId,
-  pathArt,
-} from "@/components/shared/handbookArt";
 /**
  * Why: the first thing on `/`. With an active character it is that character's banner (their class-path art,
  * portrait, crest, level) and a one-click way back into the sheet; without one it is an invitation, slowly
@@ -14,9 +5,19 @@ import {
  * Use in: HomePage. `HomeHeroView` is the store-free view (stories); `HomeHero` wires the active character.
  * Keep out: character list / import logic (CharacterRoster) and handbook data imports.
  */
-import { CLASS_NAME } from "@/data/classes";
-import { RACE_NAME } from "@/data/races";
+import {
+  HERO_ART,
+  RACE_ART,
+  classArt,
+  classEmblem,
+  pathArt,
+} from "@/components/shared/handbookArt";
+import {
+  WOW_CLASS_NAMES_BY_ID,
+  WOW_RACE_NAMES_BY_ID,
+} from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { isClassId, isRaceId } from "@/types/enums";
 import { Button } from "@/ui";
 import { entryHref } from "@/wiki/lib/kinds";
 import { ArrowRight, BookOpen, Plus, ScrollText } from "lucide-react";
@@ -35,15 +36,19 @@ export interface HeroCharacter {
 
 /** Path art when the character has a path, else class art, else none. */
 function bannerArt(c: HeroCharacter): string | undefined {
-  if (c.pathId) return pathArt(c.pathId);
-  if (isClassId(c.classId)) return classArt(c.classId);
-  return undefined;
+  const classId = c.classId ?? "";
+  return (
+    pathArt(c.pathId ?? "") ??
+    (isClassId(classId) ? classArt(classId) : undefined)
+  );
 }
 
 function CharacterBanner({ character }: { character: HeroCharacter }) {
   const [artFailed, setArtFailed] = useState(false);
-  const classId = isClassId(character.classId) ? character.classId : undefined;
-  const raceId = isRaceId(character.raceId) ? character.raceId : undefined;
+  const rawClassId = character.classId ?? "";
+  const classId = isClassId(rawClassId) ? rawClassId : undefined;
+  const rawRaceId = character.raceId ?? "";
+  const raceId = isRaceId(rawRaceId) ? rawRaceId : undefined;
   const preferred = bannerArt(character);
   // A path picture that fails to load falls back to the class picture.
   const art =
@@ -109,7 +114,10 @@ function CharacterBanner({ character }: { character: HeroCharacter }) {
                 <span className={s.level}>Poziom {character.level}</span>
               ) : null}
               <span>
-                {[raceId && RACE_NAME[raceId], classId && CLASS_NAME[classId]]
+                {[
+                  raceId && WOW_RACE_NAMES_BY_ID[raceId],
+                  classId && WOW_CLASS_NAMES_BY_ID[classId],
+                ]
                   .filter(Boolean)
                   .join(" · ")}
               </span>
@@ -129,13 +137,13 @@ function CharacterBanner({ character }: { character: HeroCharacter }) {
           {classId ? (
             <Button
               component={Link}
-              to={entryHref(`class:${classId}`)}
+              to={entryHref(classId)}
               variant="default"
               size="md"
               className={s.onArt}
               leftSection={<BookOpen size={16} />}
             >
-              {CLASS_NAME[classId]} w podręczniku
+              {WOW_CLASS_NAMES_BY_ID[classId]} w podręczniku
             </Button>
           ) : null}
         </div>

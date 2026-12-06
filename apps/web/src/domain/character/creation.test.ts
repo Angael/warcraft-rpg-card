@@ -2,18 +2,8 @@ import {
   CLASS_STARTER_KITS,
   getInitialStarterKitSelections,
   resolveStarterKitItems,
-} from "@/data/starting/classStarterKits";
-import {
-  getOriginStartingData,
-  getRaceStartingData,
-} from "@/data/starting/raceStartingData";
+} from "@/data/starterKits";
 import { progressionOf } from "@/domain/engine/progression";
-import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/lib/classStartingData";
-import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
-import { CLASS_ID, CLASS_PATH_ID, ORIGIN_ID, RACE_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import {
   BASE_CHARACTERISTIC_POOL,
@@ -21,9 +11,9 @@ import {
   createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
   getBaseValueOptions,
-  mapSkillRanks,
   statLabel,
 } from "./creation";
+import { classOptions } from "./creationOptions";
 
 describe("character creation helpers", () => {
   it("creates dev-mode base characteristics from the default pool", () => {
@@ -70,54 +60,32 @@ describe("character creation helpers", () => {
     expect(options.some((option) => option.value === "18")).toBe(true);
   });
 
-  it("keeps overlapping grants for starting PU refunds", () => {
-    const mapped = mapSkillRanks({ parada: { rank: 1 } }, [
-      { skillKey: "parada", rank: 1 },
-      { skillKey: "sztuki-walki", rank: 2 },
-    ]);
-
-    expect(mapped).toEqual([
-      { skillKey: "parada", rank: 1, previousRank: 1 },
-      { skillKey: "sztuki-walki", rank: 2, previousRank: 0 },
-    ]);
-  });
-
   it("formats stat labels consistently", () => {
     expect(statLabel("STR", 2)).toBe("STR (Siła) +2");
   });
 
   it("builds a created character with grants and pending decisions", () => {
-    const raceId = RACE_ID.ludzie;
-    const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
-    const classId = CLASS_ID.wojownik;
-    const pathId = CLASS_PATH_ID.wojownik_gladiator;
-    const raceBook = getRaceAbilityBook(raceId);
-    const originAbilities =
-      raceBook?.origins.find((origin) => origin.originId === originId)
-        ?.abilities ?? [];
-
+    const raceId = "race:ludzie";
+    const originId = "origin:ludzie:krolestwo_stormwind";
+    const classId = "class:wojownik";
+    const pathId = "classPath:wojownik:gladiator";
     const character = createCharacterFromWizardInput({
       characterName: "Varian",
-      selectedRace: raceId,
+      raceId,
       originId,
-      selectedClass: classId,
-      selectedPath: pathId,
-      selectedPathDefinitionPathId: pathId,
+      classId,
+      pathId,
       baseCharacteristics: createInitialBaseCharacteristics(true),
-      chosenStat: "STA",
-      chosenAbilityId: "",
-      advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(raceId),
-      raceAbilityBook: raceBook,
-      originData: getOriginStartingData(raceId, originId),
-      originAbilities,
-      classStartingData: getClassStartingData(classId),
-      classStarterAbilities: getClassStarterAbilities(classId),
+      grantChoices: { "class:wojownik/characteristic": "sta" },
+      size: "Średni",
       starterKit: null,
-      starterKitSelections: {},
     });
 
     expect(character.isCreated).toBe(true);
+    expect(character.resources.health.current).toBe(
+      character.resources.health.max,
+    );
+    expect(character.grantChoices["class:wojownik/characteristic"]).toBe("sta");
     expect(character.name).toBe("Varian");
     expect(character.originId).toBe(originId);
     expect(progressionOf(character).pendingPathLevelIds).toEqual([
@@ -130,63 +98,35 @@ describe("character creation helpers", () => {
     ).toBe(true);
     expect(character.skills.atletyka.rank).toBe(2);
     expect(character.physicalAttributes.size).toBe("Średni");
-  });
-
-  it("initializes size from race and origin exceptions", () => {
-    const raceId = RACE_ID.aqir;
-    const originId = ORIGIN_ID.aqir__nerubianie;
-    const classId = CLASS_ID.wojownik;
-    const character = createCharacterFromWizardInput({
-      characterName: "Anub",
-      selectedRace: raceId,
-      originId,
-      selectedClass: classId,
-      selectedPath: "",
-      selectedPathDefinitionPathId: "",
-      baseCharacteristics: createInitialBaseCharacteristics(true),
+    expect(character.classCreationChoices).toMatchObject({
       chosenStat: "STA",
-      chosenAbilityId: "",
-      advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(raceId),
-      raceAbilityBook: getRaceAbilityBook(raceId),
-      originData: getOriginStartingData(raceId, originId),
-      originAbilities: [],
-      classStartingData: getClassStartingData(classId),
-      classStarterAbilities: getClassStarterAbilities(classId),
+      freePUBasic: 3,
     });
-    expect(character.physicalAttributes.size).toBe("Duży");
   });
 
-  it("uses class starter ability ids for pick-one grants", () => {
-    const raceId = RACE_ID.ludzie;
-    const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
-    const classId = CLASS_ID.paladyn;
-    const pathId = CLASS_PATH_ID.paladyn_rycerz_srebrnej_dloni;
-    // The wizard still picks by v1 starter id (until PR C); the sheet lists the handbook id.
-    const chosenAbilityId = "school:pomsta:cios_krzyzowca";
-
+  it("stores the class starter ability pick as a grant choice", () => {
+    const raceId = "race:ludzie";
+    const originId = "origin:ludzie:krolestwo_stormwind";
+    const classId = "class:paladyn";
+    const pathId = "classPath:paladyn:rycerz_srebrnej_dloni";
     const character = createCharacterFromWizardInput({
       characterName: "Turalyon",
-      selectedRace: raceId,
+      raceId,
       originId,
-      selectedClass: classId,
-      selectedPath: pathId,
-      selectedPathDefinitionPathId: "",
+      classId,
+      pathId,
       baseCharacteristics: createInitialBaseCharacteristics(true),
-      chosenStat: "STA",
-      chosenAbilityId,
-      advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(raceId),
-      raceAbilityBook: getRaceAbilityBook(raceId),
-      originData: getOriginStartingData(raceId, originId),
-      originAbilities: [],
-      classStartingData: getClassStartingData(classId),
-      classStarterAbilities: getClassStarterAbilities(classId),
-      starterKit: null,
-      starterKitSelections: {},
+      grantChoices: {
+        "class:paladyn/characteristic": "sta",
+        "class:paladyn/starter_ability": "cios_krzyzowca",
+      },
+      size: "Średni",
     });
 
     expect(character.classCreationChoices.chosenAbility).toBe("Cios Krzyżowca");
+    expect(character.grantChoices["class:paladyn/starter_ability"]).toBe(
+      "cios_krzyzowca",
+    );
     expect(
       character.abilities.abilities.some(
         (ability) => ability.abilityId === "ability:pomsta:cios_krzyzowca",
@@ -195,28 +135,21 @@ describe("character creation helpers", () => {
   });
 
   it("puts the handbook kit into the sheet's weapon, armor and notes fields", () => {
-    const raceId = RACE_ID.ludzie;
-    const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
-    const classId = CLASS_ID.wojownik;
+    const raceId = "race:ludzie";
+    const originId = "origin:ludzie:krolestwo_stormwind";
+    const classId = "class:wojownik";
     const kit = CLASS_STARTER_KITS[classId];
+    if (!kit) throw new Error("Missing starter kit");
 
     const character = createCharacterFromWizardInput({
       characterName: "Varian",
-      selectedRace: raceId,
+      raceId,
       originId,
-      selectedClass: classId,
-      selectedPath: "",
-      selectedPathDefinitionPathId: "",
+      classId,
+      pathId: "",
       baseCharacteristics: createInitialBaseCharacteristics(true),
-      chosenStat: "STA",
-      chosenAbilityId: "",
-      advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(raceId),
-      raceAbilityBook: getRaceAbilityBook(raceId),
-      originData: getOriginStartingData(raceId, originId),
-      originAbilities: [],
-      classStartingData: getClassStartingData(classId),
-      classStarterAbilities: getClassStarterAbilities(classId),
+      grantChoices: { "class:wojownik/characteristic": "sta" },
+      size: "Średni",
       starterKit: kit,
       starterKitSelections: {
         bron: "topor_tarcza",
@@ -249,7 +182,13 @@ describe("character creation helpers", () => {
 
 describe("class starter kits", () => {
   it("defines unique choice/option ids and a non-empty kit for every class", () => {
+    expect(Object.keys(CLASS_STARTER_KITS).sort()).toEqual(
+      classOptions()
+        .map((option) => option.id)
+        .sort(),
+    );
     for (const kit of Object.values(CLASS_STARTER_KITS)) {
+      if (!kit) continue;
       expect(kit.items.length).toBeGreaterThan(0);
       const choiceIds = kit.choices.map((c) => c.choiceId);
       expect(new Set(choiceIds).size).toBe(choiceIds.length);

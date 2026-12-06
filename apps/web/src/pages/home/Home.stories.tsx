@@ -25,9 +25,9 @@ export const HeroCharacter: Story = {
       onCreate={noop}
       character={{
         name: "Grokka Pieśń Burzy",
-        raceId: "orkowie",
-        classId: "szaman",
-        pathId: "szaman_prorok",
+        raceId: "race:orkowie",
+        classId: "class:szaman",
+        pathId: "classPath:szaman:prorok",
         level: 6,
       }}
     />
@@ -41,8 +41,8 @@ export const HeroCharacterNoPath: Story = {
       onCreate={noop}
       character={{
         name: "Lady Seraphine z Wysokiego Kamienia",
-        raceId: "ludzie",
-        classId: "paladyn",
+        raceId: "race:ludzie",
+        classId: "class:paladyn",
         level: 1,
       }}
     />

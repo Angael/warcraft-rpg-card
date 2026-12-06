@@ -9,6 +9,7 @@ import type {
   AbilitySchoolTextEntry,
   AbilityTextEntry,
   AbilityTextIndex,
+  CharacterIdentityEntry,
   ClassPathIndexEntry,
   PathLevelIndexEntry,
   TalentTierIndexEntry,
@@ -76,10 +77,23 @@ export const buildAbilityTextIndex = (
         : undefined;
     parents[id] = { kind: parent.kind, name: (path ?? parent).name };
   }
+  const identities: Record<string, CharacterIdentityEntry> = {};
   const classPaths: Record<string, ClassPathIndexEntry> = {};
   const pathLevels: Record<string, PathLevelIndexEntry> = {};
   const talentTiers: Record<string, TalentTierIndexEntry> = {};
   for (const entry of sorted) {
+    if (
+      entry.kind === "race" ||
+      entry.kind === "origin" ||
+      entry.kind === "class" ||
+      entry.kind === "classPath"
+    ) {
+      identities[entry.id] = {
+        kind: entry.kind,
+        name: entry.name,
+        ...(entry.parentId ? { parentId: entry.parentId } : {}),
+      };
+    }
     if (entry.kind === "classPath")
       classPaths[entry.id] = {
         name: entry.name,
@@ -121,6 +135,7 @@ export const buildAbilityTextIndex = (
     abilities,
     schools,
     parents,
+    identities,
     classPaths,
     pathLevels,
     talentTiers,

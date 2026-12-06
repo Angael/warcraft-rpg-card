@@ -4,19 +4,19 @@
  * once per character change, not per row or per caller.
  * Use in: lib code (deriveFromV1) and components (useDerivedCharacter in
  * @/store/useDerivedCharacter). Also turns breakdown source ids into labels.
- * The in-memory character keeps the v1 shape but is hydrated from a v2 save
- * (domain/save): inputs come from `inputsFromCharacter` (explicit modifiers and
+ * The in-memory character is hydrated from the current save (domain/save). Its
+ * inputs come from `inputsFromCharacter` (explicit modifiers and
  * purchases), never from stored totals. The name is historical.
  * Keep out: writes to the character.
  */
 import { migratedV1Inputs } from "@/domain/save/migrateV1";
+import { isV1CharacterRecord } from "@/domain/save/v1/types";
 import {
-  WOW_CLASS_NAMES_BY_ID,
-  WOW_RACE_NAMES_BY_ID,
+  getWowClassNameById,
+  getWowRaceNameById,
 } from "@/lib/wowReferenceData";
 import type { Character } from "@/types/character";
-import { CHARACTER_SCHEMA_VERSION } from "@/types/character";
-import type { ClassId, RaceId } from "@/types/enums";
+import { CHARACTER_IDENTITIES } from "@/types/enums";
 import type { SkillsByKey } from "@/types/schemas/skills";
 import { current, isDraft } from "immer";
 import {
@@ -43,7 +43,7 @@ export interface V1Derived extends DerivedCharacter {
 const cache = new WeakMap<Character, V1Derived>();
 
 /**
- * derive() for a v1 character; cached per character object (the store replaces it on change).
+ * derive() for a live character or a parsed v1 record, cached per object.
  * Store mutations run on Immer drafts: those are read as a plain snapshot and not cached.
  */
 export const deriveFromV1 = (character: Character): V1Derived => {
@@ -52,10 +52,9 @@ export const deriveFromV1 = (character: Character): V1Derived => {
   if (cached) return cached;
   // A character still in the v1 shape (v1 load path: golden and shadow
   // tests) derives from what the migrator would make of it.
-  const inputs =
-    character.schemaVersion >= CHARACTER_SCHEMA_VERSION
-      ? inputsFromCharacter(character).inputs
-      : migratedV1Inputs(character).inputs;
+  const inputs = isV1CharacterRecord(character)
+    ? migratedV1Inputs(character).inputs
+    : inputsFromCharacter(character).inputs;
   const derived = derive(inputs);
   const result: V1Derived = {
     ...derived,
@@ -109,7 +108,8 @@ export const sourceLabel = (
   if (sourceId === LEGACY_ABILITY_SOURCE) {
     return "Dawna zdolność (podręcznik jej nie daje)";
   }
-  const handbookName = handbookNameOf(sourceId);
+  const handbookName =
+    CHARACTER_IDENTITIES[sourceId]?.name ?? handbookNameOf(sourceId);
   const talentTier = talentTierEntry(sourceId)?.level;
   if (talentTier) return `Talent (poziom ${talentTier})`;
   const path = pathSourceLabel(sourceId);
@@ -118,13 +118,13 @@ export const sourceLabel = (
   const tail = rest.join(":");
   const name =
     kind === "race"
-      ? WOW_RACE_NAMES_BY_ID[tail as RaceId]
+      ? getWowRaceNameById(tail)
       : kind === "class"
-        ? WOW_CLASS_NAMES_BY_ID[tail as ClassId]
+        ? getWowClassNameById(tail)
         : undefined;
   const kindLabel = KIND_LABELS[kind ?? ""];
   if (!kindLabel) return sourceId;
-  return `${kindLabel}: ${name ?? handbookName ?? (tail.split(":").pop() || tail).replaceAll("_", " ")}`;
+  return `${kindLabel}: ${handbookName ?? name ?? (tail.split(":").pop() || tail).replaceAll("_", " ")}`;
 };
 
 const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));

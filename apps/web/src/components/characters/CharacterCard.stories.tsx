@@ -6,8 +6,8 @@ const meta = {
   component: CharacterCard,
   args: {
     name: "Grokka Pieśń Burzy",
-    raceId: "orkowie",
-    classId: "szaman",
+    raceId: "race:orkowie",
+    classId: "class:szaman",
     savedAt: "2026-11-28T19:42:00.000Z",
     onSelect: () => {},
   },
@@ -23,6 +23,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Active: Story = { args: { isCurrent: true, savedAt: undefined } };
+// Older cloud documents still store these v1 IDs.
 export const Cloud: Story = {
   args: {
     name: "Fizzle Iskrownik",
@@ -35,8 +36,8 @@ export const Loading: Story = { args: { isLoading: true } };
 export const LongName: Story = {
   args: {
     name: "Lady Seraphine z Wysokiego Kamienia",
-    raceId: "ludzie",
-    classId: "paladyn",
+    raceId: "race:ludzie",
+    classId: "class:paladyn",
   },
 };
 export const NoArt: Story = {

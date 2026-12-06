@@ -62,3 +62,13 @@ Each entry: what went wrong → why → the rule now.
   tooltips or chips of its own; put the toggle chip in the card header (PathOptionCard).
 - `Select` has no `placeholder`: add a first `{ value: "", label: "Wybierz…", disabled: true }` option.
 - `pnpm lint:fix` reformats byte-compared JSON fixtures: list each fixture dir in biome.json ignore.
+
+### 2026-12-06 · Wizard: searchable Select and Radio.Group
+- Mantine `Select searchable` has no primitive (the `@/ui` `Select` is a native `<select>`, no filtering).
+  For a closed list of ~40 (races) the native select is fine (phones get the OS picker); for short pick-one
+  lists (origins, classes, paths) use an `ActionCard` grid with `role="radio"`/`aria-checked` instead.
+- `Radio.Group` → a row of `Chip component="button"` toggles (`active` = picked). Labels stay short; long
+  option text belongs in the card above, not in the chip.
+- Native `Select` has no clear button: add a `{ value: "", label: "—" }` option and map `""` back to null.
+- `Chip` doesn't wrap its text: long "label: value" facts overflow at 400px. Render them as `Text` lines
+  (bold `Text as="span"` label + value) instead.

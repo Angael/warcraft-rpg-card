@@ -3,24 +3,25 @@ import {
   toPersistedCharacter,
 } from "@/domain/save/persist";
 import { V1_SCHEMA_VERSION, createDefaultCharacter } from "@/types/character";
-import { ORIGIN_ID, RACE_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 
 /** A v1 record as an old tab or an old export wrote it. */
 const v1Record = () => {
   const record = createDefaultCharacter() as unknown as Record<string, unknown>;
   record.schemaVersion = V1_SCHEMA_VERSION;
+  record.raceId = "ludzie";
+  record.classId = "wojownik";
   return record;
 };
 
 describe("character persistence boundary", () => {
-  it("loads a persisted v2 envelope", () => {
+  it("loads a persisted v5 envelope", () => {
     const character = createDefaultCharacter();
     character.name = "Thrall";
     character.scratchNotes = "Burza, ognisko, wilki";
 
     const envelope = toPersistedCharacter(character);
-    expect(envelope.character.schemaVersion).toBe(4);
+    expect(envelope.character.schemaVersion).toBe(5);
     const loaded = parseStoredCharacter(envelope);
 
     expect(loaded?.name).toBe("Thrall");
@@ -55,12 +56,12 @@ describe("character persistence boundary", () => {
 
   it("migrates legacy origin labels to persisted origin IDs", () => {
     const legacy = v1Record();
-    legacy.raceId = RACE_ID.ludzie;
+    legacy.raceId = "ludzie";
     legacy.originId = "KRÓLESTWO STORMWIND";
 
     const loaded = parseStoredCharacter(legacy);
 
-    expect(loaded?.originId).toBe(ORIGIN_ID.ludzie__krolestwo_stormwind);
+    expect(loaded?.originId).toBe("origin:ludzie:krolestwo_stormwind");
   });
 
   it("keeps a v1 hand-edited Kondycja maximum as a modifier, once", () => {

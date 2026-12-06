@@ -15,10 +15,7 @@ import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import {
   ABILITY_SCHOOL_ID,
   CHARACTERISTICS,
-  CLASS_ID,
-  CLASS_PATH_ID,
-  ORIGIN_ID,
-  RACE_ID,
+  CHARACTER_IDENTITIES,
 } from "@/types/enums";
 import type { AbilityTextIndex } from "@wrpg/handbook";
 import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
@@ -73,10 +70,7 @@ let vocabulary: ReadonlySet<string> | undefined;
 const getVocabulary = (): ReadonlySet<string> => {
   if (vocabulary) return vocabulary;
   const ids = [
-    ...Object.values(RACE_ID),
-    ...Object.values(ORIGIN_ID),
-    ...Object.values(CLASS_ID),
-    ...Object.values(CLASS_PATH_ID),
+    ...Object.keys(CHARACTER_IDENTITIES),
     ...Object.values(ABILITY_SCHOOL_ID),
     ...CHARACTERISTICS,
     ...SKILL_REFERENCES.map((reference) => reference.key),

@@ -1,5 +1,5 @@
 import { withAbilityNote } from "@/domain/abilities/editor";
-import { normalizeResourceValue } from "@/domain/character/persistence";
+import { normalizeResourceValue } from "@/domain/character/characterValues";
 import type { Character } from "@/types/character";
 import type { Ability, PermanentBonus } from "@/types/schemas";
 import { produce } from "immer";

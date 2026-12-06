@@ -9,7 +9,7 @@ import {
   normalizeHealthCurrentValue,
   normalizeNonNegativeValue,
   normalizeResourceValue,
-} from "@/domain/character/persistence";
+} from "@/domain/character/characterValues";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { levelsForRank, maxRank } from "@/domain/engine/skills";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";

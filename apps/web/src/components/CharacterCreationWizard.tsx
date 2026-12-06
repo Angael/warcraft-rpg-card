@@ -1,247 +1,131 @@
+/**
+ * Why: owns the creation wizard's state (identity picks, grant choice picks, characteristics, starter
+ * kit) and turns it into a new character through creation.ts. Everything offered comes from the
+ * handbook (./creation/WizardStepContent.tsx); the entry prose and the "Rozmiar" field are loaded
+ * lazily (./creation/useCreationHandbook.ts).
+ * Use in: the /create route.
+ */
 import { analytics } from "@/analytics";
-import { WizardStepContent } from "@/components/creation/WizardStepContent";
+import {
+  LAST_STEP,
+  WizardStepContent,
+} from "@/components/creation/WizardStepContent";
+import { useCreationHandbook } from "@/components/creation/useCreationHandbook";
 import {
   CLASS_STARTER_KITS,
   type StarterKitSelections,
   getInitialStarterKitSelections,
-} from "@/data/starting/classStarterKits";
-import {
-  getOriginStartingData,
-  getRaceStartingData,
-} from "@/data/starting/raceStartingData";
+} from "@/data/starterKits";
 import {
   BASE_CHARACTERISTIC_POOL,
-  TESTED_CLASS_IDS,
-  TESTED_CLASS_PATH_IDS,
-  TESTED_RACE_IDS,
   buildValueCountMap,
   createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
   getBaseValueOptions as getCreationBaseValueOptions,
 } from "@/domain/character/creation";
-import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import {
-  classPathIdsForClass,
-  classPathName,
-  handbookClassPathId,
-  pathLevelsOf,
-} from "@/domain/engine/progression";
-import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/lib/classStartingData";
-import { getRaceAbilityBook, getRaceOriginsById } from "@/lib/raceAbilityBook";
-import {
-  WOW_CLASS_NAMES_BY_ID,
-  WOW_RACE_NAMES_BY_ID,
-} from "@/lib/wowReferenceData";
+  creationChoicesOf,
+  defaultClassChoices,
+  pathOptionsOf,
+  startingSize,
+} from "@/domain/character/creationOptions";
 import { useCharacterStore } from "@/store/characterStore";
-import type { Characteristic, ClassId, RaceId } from "@/types/enums";
 import {
   CHARACTERISTICS,
-  type ClassPathId,
-  RACE_ID,
+  type Characteristic,
   isClassId,
   isClassPathId,
+  isOriginId,
   isRaceId,
 } from "@/types/enums";
 import { Stack, UiTile } from "@/ui";
 import { memo, useCallback, useMemo, useState } from "react";
+import type { IdentityProse } from "./creation/IdentityDetails";
 
 interface CharacterCreationWizardProps {
   onComplete: () => void;
 }
 
+const hasOpenPick = (
+  entryId: string,
+  picks: Readonly<Record<string, string>>,
+) => creationChoicesOf(entryId).some((choice) => !picks[choice.key]);
+
 export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   onComplete,
 }: CharacterCreationWizardProps) {
+  const handbook = useCreationHandbook();
   const [active, setActive] = useState(0);
-  const isDevMode = import.meta.env.DEV;
-
-  // Step 5: Base characteristics (before summary)
   const [baseCharacteristics, setBaseCharacteristics] = useState<
     Record<Characteristic, number | null>
-  >(() => createInitialBaseCharacteristics(isDevMode));
-
-  // Step 1: Race
-  const [selectedRace, setSelectedRace] = useState<RaceId | "">("");
-  // Step 2: Origin
-  const [selectedOrigin, setSelectedOrigin] = useState("");
-  // Step 3: Class
-  const [selectedClass, setSelectedClass] = useState<ClassId | "">("");
+  >(() => createInitialBaseCharacteristics(import.meta.env.DEV));
+  const [raceId, setRaceId] = useState("");
+  const [originId, setOriginId] = useState("");
+  const [classId, setClassId] = useState("");
+  const [pathId, setPathId] = useState("");
+  const [picks, setPicks] = useState<Record<string, string>>({});
   const [characterName, setCharacterName] = useState("");
-  const [chosenStat, setChosenStat] = useState("");
-  const [chosenAbilityId, setChosenAbilityId] = useState("");
-  const [advancedChoiceIdx, setAdvancedChoiceIdx] = useState(0);
-  const [zandalariLoa, setZandalariLoa] = useState<ZandalariLoaId | null>(null);
   const [includeStarterKit, setIncludeStarterKit] = useState(true);
   const [starterKitSelections, setStarterKitSelections] =
     useState<StarterKitSelections>({});
+
+  const onPick = useCallback(
+    (key: string, optionId: string) =>
+      setPicks((prev) => ({ ...prev, [key]: optionId })),
+    [],
+  );
   const setStarterKitSelection = useCallback(
     (choiceId: string, optionId: string) =>
       setStarterKitSelections((prev) => ({ ...prev, [choiceId]: optionId })),
     [],
   );
-  // Step 4: Path
-  const [selectedPath, setSelectedPath] = useState("");
-
-  const basePoolCounts = useMemo(() => {
-    return buildValueCountMap(BASE_CHARACTERISTIC_POOL);
+  const onRaceChange = useCallback((value: string) => {
+    setRaceId(value);
+    setOriginId("");
   }, []);
-
-  const baseAssignedCounts = useMemo(() => {
-    return buildValueCountMap(Object.values(baseCharacteristics));
-  }, [baseCharacteristics]);
-
-  const allBaseCharacteristicsAssigned = useMemo(
-    () => CHARACTERISTICS.every((c) => baseCharacteristics[c] !== null),
-    [baseCharacteristics],
-  );
-
-  // Derived data
-  const raceData = useMemo(
-    () => getRaceStartingData(selectedRace),
-    [selectedRace],
-  );
-  const selectedRaceName = useMemo(
-    () => (isRaceId(selectedRace) ? WOW_RACE_NAMES_BY_ID[selectedRace] : ""),
-    [selectedRace],
-  );
-  const raceAbilityBook = useMemo(
-    () => getRaceAbilityBook(selectedRace),
-    [selectedRace],
-  );
-  const originOptions = useMemo(
-    () => getRaceOriginsById(selectedRace),
-    [selectedRace],
-  );
-  const selectedOriginName = useMemo(
-    () =>
-      originOptions.find((origin) => origin.id === selectedOrigin)?.name ??
-      selectedOrigin,
-    [originOptions, selectedOrigin],
-  );
-  const originData = useMemo(
-    () =>
-      selectedRace && selectedOrigin
-        ? getOriginStartingData(selectedRace, selectedOrigin)
-        : null,
-    [selectedRace, selectedOrigin],
-  );
-  const originAbilities = useMemo(() => {
-    if (!raceAbilityBook || !selectedOrigin) return [];
-    const originEntry = raceAbilityBook.origins.find(
-      (o) => o.originId === selectedOrigin,
-    );
-    return originEntry?.abilities ?? [];
-  }, [raceAbilityBook, selectedOrigin]);
-
-  const selectedClassName = useMemo(
-    () =>
-      isClassId(selectedClass) ? WOW_CLASS_NAMES_BY_ID[selectedClass] : "",
-    [selectedClass],
-  );
-  const classStartingData = useMemo(
-    () => getClassStartingData(selectedClass),
-    [selectedClass],
-  );
-  const classStarterAbilities = useMemo(
-    () => getClassStarterAbilities(selectedClass),
-    [selectedClass],
-  );
-  const pathOptions = useMemo(
-    () =>
-      classPathIdsForClass(selectedClass).map((classPathId) => ({
-        value: classPathId,
-        label: classPathName(classPathId) ?? classPathId,
-      })),
-    [selectedClass],
-  );
-  const selectedPathName = useMemo(
-    () =>
-      (selectedPath && classPathName(selectedPath)) ||
-      pathOptions.find((option) => option.value === selectedPath)?.label ||
-      "",
-    [pathOptions, selectedPath],
-  );
-  const showUntestedRaceAlert =
-    isRaceId(selectedRace) && !TESTED_RACE_IDS.has(selectedRace);
-  const showUntestedClassAlert =
-    isClassId(selectedClass) && !TESTED_CLASS_IDS.has(selectedClass);
-  const showUntestedPathAlert =
-    selectedPath.trim() !== "" &&
-    (!isClassPathId(selectedPath) || !TESTED_CLASS_PATH_IDS.has(selectedPath));
-  // Level 1 of the path from the handbook (#35 PR B); its picks are made on the class tab.
-  const level1PathLevel = useMemo(
-    () =>
-      pathLevelsOf(handbookClassPathId(selectedPath)).find(
-        (level) => level.level === 1,
-      ) ?? null,
-    [selectedPath],
-  );
-  const isSelectedPathManual =
-    selectedPath.trim() !== "" && !handbookClassPathId(selectedPath);
-  const hasChoiceAtLevel1 = level1PathLevel?.choose !== undefined;
-
-  // Initialize class choices when class changes
-  const handleClassChange = useCallback((value: string) => {
-    setSelectedClass(isClassId(value) ? value : "");
-    const data = getClassStartingData(value);
-    setChosenStat(data?.choiceStats?.options[0] ?? "");
-    const abilities = getClassStarterAbilities(value);
-    setChosenAbilityId(abilities.choiceGroup[0]?.id ?? "");
-    setAdvancedChoiceIdx(0);
+  const onClassChange = useCallback((value: string) => {
+    setClassId(value);
+    setPicks((prev) => ({ ...prev, ...defaultClassChoices(value) }));
     setStarterKitSelections(
       getInitialStarterKitSelections(
-        isClassId(value) ? CLASS_STARTER_KITS[value] : null,
+        (isClassId(value) && CLASS_STARTER_KITS[value]) || null,
       ),
     );
-    setSelectedPath("");
+    setPathId("");
   }, []);
 
-  // Reset origin when race changes
-  const handleRaceChange = useCallback((value: string) => {
-    setSelectedRace(isRaceId(value) ? value : "");
-    setSelectedOrigin("");
-    setZandalariLoa(null);
-  }, []);
-
-  const setBaseCharacteristicValue = useCallback(
-    (characteristic: Characteristic, value: string | null) => {
-      setBaseCharacteristics((current) => ({
-        ...current,
-        [characteristic]: value === null ? null : Number(value),
-      }));
-    },
-    [],
+  const prose = useCallback(
+    (entryId: string): IdentityProse | undefined =>
+      handbook?.byId.get(entryId) as IdentityProse | undefined,
+    [handbook],
   );
+  const starterKit =
+    (isClassId(classId) && CLASS_STARTER_KITS[classId]) || null;
 
-  const getBaseValueOptions = useCallback(
-    (characteristic: Characteristic) => {
-      return getCreationBaseValueOptions(
-        characteristic,
-        baseCharacteristics,
-        basePoolCounts,
-        baseAssignedCounts,
-      );
-    },
-    [baseAssignedCounts, baseCharacteristics, basePoolCounts],
+  // Only picks of the current race, origin and class are saved.
+  const grantChoices = useMemo(() => {
+    const keys = [raceId, originId, classId].flatMap((id) =>
+      creationChoicesOf(id).map((choice) => choice.key),
+    );
+    return Object.fromEntries(
+      keys.flatMap((key) => (picks[key] ? [[key, picks[key]]] : [])),
+    );
+  }, [raceId, originId, classId, picks]);
+
+  const allBaseCharacteristicsAssigned = CHARACTERISTICS.every(
+    (c) => baseCharacteristics[c] !== null,
   );
 
   const canGoNext = (step: number): boolean => {
     switch (step) {
       case 0:
-        if (selectedRace === RACE_ID.trolle_zandalari && !zandalariLoa) {
-          return false;
-        }
-        return selectedRace.trim() !== "";
+        return raceId !== "" && !hasOpenPick(raceId, picks);
       case 1:
-        return true; // Origin is optional
+        return !originId || !hasOpenPick(originId, picks);
       case 2:
-        return selectedClass.trim() !== "";
+        return classId !== "" && !hasOpenPick(classId, picks);
       case 3:
-        if (pathOptions.length > 0 && !selectedPath.trim()) return false;
-        return true;
+        return pathOptionsOf(classId).length === 0 || pathId !== "";
       case 4:
         return allBaseCharacteristicsAssigned;
       default:
@@ -249,106 +133,104 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     }
   };
 
-  const nextStep = () => {
-    if (active < 5 && canGoNext(active)) {
-      setActive(active + 1);
-    }
-  };
-  const prevStep = () => {
-    if (active > 0) setActive(active - 1);
-  };
-
-  const handleCreate = () => {
-    const character = createCharacterFromWizardInput({
+  // The character "Utwórz" creates; it needs the handbook for the size field.
+  const preview = useMemo(() => {
+    if (!handbook || active !== LAST_STEP) return null;
+    const fields = (id: string) =>
+      (handbook.byId.get(id) as IdentityProse | undefined)?.fields;
+    return createCharacterFromWizardInput({
       characterName,
-      selectedRace,
-      originId: selectedOrigin,
-      selectedClass,
-      selectedPath: selectedPath as ClassPathId | "",
-      selectedPathDefinitionPathId:
-        !isSelectedPathManual && isClassPathId(selectedPath)
-          ? selectedPath
-          : "",
+      raceId: isRaceId(raceId) ? raceId : "",
+      originId: isOriginId(originId) ? originId : "",
+      classId: isClassId(classId) ? classId : "",
+      pathId: isClassPathId(pathId) ? pathId : "",
       baseCharacteristics,
-      chosenStat,
-      chosenAbilityId,
-      advancedChoiceIdx,
-      zandalariLoa,
-      raceData,
-      raceAbilityBook,
-      originData,
-      originAbilities,
-      classStartingData,
-      classStarterAbilities,
-      starterKit:
-        includeStarterKit && selectedClass
-          ? CLASS_STARTER_KITS[selectedClass]
-          : null,
+      grantChoices,
+      size: startingSize(fields(raceId), fields(originId)),
+      starterKit: includeStarterKit ? starterKit : null,
       starterKitSelections,
     });
+  }, [
+    handbook,
+    active,
+    characterName,
+    raceId,
+    originId,
+    classId,
+    pathId,
+    baseCharacteristics,
+    grantChoices,
+    includeStarterKit,
+    starterKit,
+    starterKitSelections,
+  ]);
 
-    // Commit to store
-    const store = useCharacterStore.getState();
-    store.setCharacterFromCreation(character);
+  const basePoolCounts = useMemo(
+    () => buildValueCountMap(BASE_CHARACTERISTIC_POOL),
+    [],
+  );
+  const getBaseValueOptions = useCallback(
+    (characteristic: Characteristic) =>
+      getCreationBaseValueOptions(
+        characteristic,
+        baseCharacteristics,
+        basePoolCounts,
+        buildValueCountMap(Object.values(baseCharacteristics)),
+      ),
+    [baseCharacteristics, basePoolCounts],
+  );
+  const setBaseCharacteristicValue = useCallback(
+    (characteristic: Characteristic, value: string | null) =>
+      setBaseCharacteristics((current) => ({
+        ...current,
+        [characteristic]: value === null ? null : Number(value),
+      })),
+    [],
+  );
+
+  const handleCreate = () => {
+    if (!preview) return;
+    useCharacterStore.getState().setCharacterFromCreation(preview);
     analytics.track("character_created", {
-      race: character.raceId,
-      class: character.classId,
+      race: preview.raceId,
+      class: preview.classId,
     });
     onComplete();
   };
 
   return (
-    <Stack gap="lg" style={{ maxWidth: 860, marginInline: "auto" }}>
+    <Stack gap="lg" style={{ maxWidth: 960, marginInline: "auto" }}>
       <UiTile collapsible={false}>
         <WizardStepContent
           active={active}
           setActive={setActive}
-          selectedRace={selectedRace}
-          selectedOrigin={selectedOrigin}
-          selectedClass={selectedClass}
-          selectedPath={selectedPath}
-          selectedRaceName={selectedRaceName}
-          selectedOriginName={selectedOriginName}
-          selectedClassName={selectedClassName}
-          selectedPathName={selectedPathName}
-          characterName={characterName}
-          setCharacterName={setCharacterName}
-          chosenStat={chosenStat}
-          setChosenStat={setChosenStat}
-          chosenAbilityId={chosenAbilityId}
-          setChosenAbilityId={setChosenAbilityId}
-          advancedChoiceIdx={advancedChoiceIdx}
-          setAdvancedChoiceIdx={setAdvancedChoiceIdx}
-          zandalariLoa={zandalariLoa}
-          setZandalariLoa={setZandalariLoa}
+          prose={prose}
+          raceId={raceId}
+          onRaceChange={onRaceChange}
+          originId={originId}
+          setOriginId={setOriginId}
+          classId={classId}
+          onClassChange={onClassChange}
+          pathId={pathId}
+          setPathId={setPathId}
+          picks={picks}
+          onPick={onPick}
+          starterKit={starterKit}
           includeStarterKit={includeStarterKit}
           setIncludeStarterKit={setIncludeStarterKit}
           starterKitSelections={starterKitSelections}
           setStarterKitSelection={setStarterKitSelection}
-          handleRaceChange={handleRaceChange}
-          handleClassChange={handleClassChange}
-          setSelectedOrigin={setSelectedOrigin}
-          setSelectedPath={setSelectedPath}
-          raceData={raceData}
-          raceAbilityBook={raceAbilityBook}
-          originOptions={originOptions}
-          originData={originData}
-          originAbilities={originAbilities}
-          classStartingData={classStartingData}
-          classStarterAbilities={classStarterAbilities}
-          pathOptions={pathOptions}
-          level1PathLevel={level1PathLevel}
-          hasChoiceAtLevel1={hasChoiceAtLevel1}
           baseCharacteristics={baseCharacteristics}
           getBaseValueOptions={getBaseValueOptions}
           setBaseCharacteristicValue={setBaseCharacteristicValue}
-          showUntestedRaceAlert={showUntestedRaceAlert}
-          showUntestedClassAlert={showUntestedClassAlert}
-          showUntestedPathAlert={showUntestedPathAlert}
-          isSelectedPathManual={isSelectedPathManual}
+          characterName={characterName}
+          setCharacterName={setCharacterName}
+          preview={preview}
           canGoNext={canGoNext}
-          prevStep={prevStep}
-          nextStep={nextStep}
+          prevStep={() => setActive(Math.max(0, active - 1))}
+          nextStep={() => {
+            if (active < LAST_STEP && canGoNext(active)) setActive(active + 1);
+          }}
           handleCreate={handleCreate}
         />
       </UiTile>

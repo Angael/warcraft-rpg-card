@@ -1,6 +1,5 @@
 import { setAlchemyRecipeKnown } from "@/domain/character/mutations/alchemy";
 import { createDefaultCharacter } from "@/types/character";
-import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import { canLearnAlchemyRecipe } from "./access";
 import { calculateAlchemyRecipePuSpending } from "./freeRecipes";
@@ -9,8 +8,8 @@ const CIRCLE_3_RECIPE = "recipe:3:wieksza_mikstura_leczenia";
 
 const poisoner = () => ({
   ...createDefaultCharacter(),
-  classId: CLASS_ID.lotr,
-  pathId: CLASS_PATH_ID.lotr_truciciel,
+  classId: "class:lotr",
+  pathId: "classPath:lotr:truciciel",
   experience: { ...createDefaultCharacter().experience, level: 13 },
 });
 
@@ -58,7 +57,7 @@ describe("Truciciel level 13 — Prawdziwy Alchemik", () => {
   });
 
   it("preserves access for other paths with manual progression", () => {
-    const rogue = { ...createDefaultCharacter(), classId: CLASS_ID.lotr };
+    const rogue = { ...createDefaultCharacter(), classId: "class:lotr" };
     expect(canLearnAlchemyRecipe(rogue, CIRCLE_3_RECIPE)).toBe(true);
   });
 });

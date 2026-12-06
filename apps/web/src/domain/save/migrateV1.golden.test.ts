@@ -1,33 +1,32 @@
-import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 /**
- * Every real v1 save migrated to v2 (#35 "New save format and migrator"): the
+ * Every real v1 save migrated to v5 (#35 "New save format and migrator"): the
  * 3 PR1 fixtures plus the full cloud export of 2026-12-04 (every character
  * of every user, `__fixtures__/v1-exports`). If these migrate, every save
- * does; the migrator can go once they are all v2.
+ * does.
  * compared with what the v1 load path gives (the PR1 golden reference,
  * pinned by domain/character/v1Saves.golden.test.ts): characteristic totals,
  * skill ranks, bonuses and chances, resource maxima, current resources, PU
  * pools and spending, and the ability list. Every difference must be on the
  * commented allowlist below. The migrated saves and reports are committed
- * (__fixtures__/v4-saves) and must not change unnoticed. __fixtures__/v2-saves
- * and v3-saves keep the older forms (frozen; read through v2→v3→v4). No v1 ability
+ * (__fixtures__/v4-saves) pin every field except the schema version and four
+ * identity IDs, checked separately for v5. No v1 ability
  * school or circle may be lost.
  */
+import { readFile } from "node:fs/promises";
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
 import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
-import {
-  getMinGrantedSkillRank,
-  parseV1Character,
-} from "@/domain/character/persistence";
+import { parseV1Character } from "@/domain/character/persistence";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
-import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
+import { getV1CatalogAbility } from "@/domain/save/v1/frozenRules";
+import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
   calculateSkillChance,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import { getClassSchoolIds } from "@/lib/classAbilityBook";
 import {
   calculateComputedPUSpending,
   calculatePuPools,
@@ -38,15 +37,16 @@ import {
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
-import { type AbilitySchoolId, CHARACTERISTICS } from "@/types/enums";
+import { CHARACTERISTICS } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import exportDalinar from "./__fixtures__/v1-exports/dalinar.json";
 import exportSaliCopy from "./__fixtures__/v1-exports/sali-copy.json";
 import exportSali from "./__fixtures__/v1-exports/sali.json";
 import exportZhaaraCopy from "./__fixtures__/v1-exports/zhaara-copy.json";
 import exportZhaara from "./__fixtures__/v1-exports/zhaara.json";
+import V1_CLASS_SCHOOLS from "./__fixtures__/v1ClassSchools.json";
 import { parseStoredCharacter, toPersistedCharacter } from "./persist";
-import { characterFromSave, toSave } from "./saveV2";
+import { SAVE_VERSION, type SaveV4, characterFromSave, toSave } from "./saveV2";
 
 // `*-copy`: the same character saved again under a second account.
 const SAVES = {
@@ -139,7 +139,9 @@ const common = (character: Character) => ({
  * The v1 character with its ability ids switched to handbook ids (save v3),
  * nothing else changed: so both views read the same catalog.
  */
-const withHandbookAbilityIds = (character: Character): Character => ({
+const withHandbookAbilityIds = (
+  character: V1CharacterRecord,
+): V1CharacterRecord => ({
   ...character,
   abilities: {
     ...character.abilities,
@@ -156,7 +158,7 @@ const withHandbookAbilityIds = (character: Character): Character => ({
 });
 
 /** The v1 reference: stored values, as the PR1 golden reads them. */
-const v1View = (v1: Character): View => {
+const v1View = (v1: V1CharacterRecord): View => {
   const character = withHandbookAbilityIds(v1);
   const view: View = {};
   flatten(
@@ -237,6 +239,21 @@ const migrate = (save: unknown) => {
   return character;
 };
 
+// Save v5 turns the class picks v1 stored as labels (classCreationChoices) into
+// grantChoices, so the engine no longer reads v1 starting data. The v4 fixtures
+// predate that step; these are the picks it adds (same derived sheet).
+const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
+  dalinar: { "class:wojownik/characteristic": "sta" },
+  "export-dalinar": { "class:wojownik/characteristic": "sta" },
+  zhaara: { "class:lotr/advanced_skill": "mistrzostwo_broni_strzeleckiej" },
+  "export-zhaara": {
+    "class:lotr/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+  },
+  "export-zhaara-copy": {
+    "class:lotr/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+  },
+};
+
 describe("v1 → v2 migration of the real saves (#35)", () => {
   for (const [name, save] of Object.entries(SAVES) as [
     keyof typeof SAVES,
@@ -270,16 +287,28 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
 
     it(`writes ${name}'s migrated save and report (committed snapshot)`, async () => {
       const character = migrate(save);
-      const saveV2 = toSave(character);
-      const { v1Backup, ...migration } = saveV2.migration ?? {};
+      const latest = toSave(character);
+      const { v1Backup, ...migration } = latest.migration ?? {};
       expect(v1Backup).toEqual(
         (save as { character?: unknown }).character ?? save,
       );
+      const v4: SaveV4 = JSON.parse(
+        await readFile(
+          new URL(`./__fixtures__/v4-saves/${name}.json`, import.meta.url),
+          "utf8",
+        ),
+      );
+      expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual({
+        ...v4,
+        schemaVersion: SAVE_VERSION,
+        raceId: mapV1Id("races", v4.raceId) ?? v4.raceId,
+        originId: mapV1Id("origins", v4.originId) ?? v4.originId,
+        classId: mapV1Id("classes", v4.classId) ?? v4.classId,
+        pathId: mapV1Id("classPaths", v4.pathId) ?? v4.pathId,
+        grantChoices: { ...v4.grantChoices, ...V5_LABEL_CHOICES[name] },
+      });
       await expect(
-        `${JSON.stringify({ ...saveV2, migration }, null, 2)}\n`,
-      ).toMatchFileSnapshot(`./__fixtures__/v4-saves/${name}.json`);
-      await expect(
-        `${JSON.stringify(saveV2.migration?.report, null, 2)}\n`,
+        `${JSON.stringify(latest.migration?.report, null, 2)}\n`,
       ).toMatchFileSnapshot(`./__fixtures__/v4-saves/${name}.report.json`);
     });
 
@@ -294,7 +323,7 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
           .map((item) => item.id),
       );
       for (const ability of v1.abilities.abilities) {
-        const catalog = getAbilityCatalogEntryById(ability.abilityId);
+        const catalog = getV1CatalogAbility(ability.abilityId);
         if (!catalog) continue;
         // Save v3: the same ability under its handbook id.
         const handbookId = mapV1Id("abilities", ability.abilityId ?? "");
@@ -318,6 +347,9 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       const v1 = parseV1Character(structuredClone(save));
       if (!v1) throw new Error("save did not parse");
       const derived = deriveFromV1(migrate(save));
+      const classId = mapV1Id("classes", v1.classId) ?? v1.classId;
+      const ownSchools =
+        V1_CLASS_SCHOOLS[classId as keyof typeof V1_CLASS_SCHOOLS] ?? [];
       const lost = [
         // v1 also listed the class's own schools (always open) once circle
         // III was unlocked; only foreign books need an unlock.
@@ -325,9 +357,7 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
         ...(v1.abilities.unlockedClassAbilitySchools as string[])
           .filter(
             (school) =>
-              !getClassSchoolIds(v1.classId).includes(
-                school as AbilitySchoolId,
-              ) &&
+              !ownSchools.includes(school) &&
               !(
                 (mapV1Id("schools", school) ?? school) in
                 derived.unlockedSchools
