@@ -84,9 +84,9 @@ const offenders = (
     }),
   );
 
-/** Position of leftover handbook link markup. */
+/** Position of leftover handbook link or bold ("**") markup. */
 const linkMarkup = (text: string) => {
-  const at = text.search(/\[\[|\]\]/);
+  const at = text.search(/\[\[|\]\]|\*\*/);
   return at >= 0 ? at : undefined;
 };
 
