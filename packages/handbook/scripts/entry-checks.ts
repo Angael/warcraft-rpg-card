@@ -6,7 +6,7 @@
  * text-hygiene.test.ts).
  */
 import { stripLinks } from "../src/links.ts";
-import type { HandbookEntry } from "../src/types.ts";
+import type { AlchemyRecipeInput, HandbookEntry } from "../src/types.ts";
 
 /** Lowercase words (>= 3 chars) of a string, with "Strona | N" footers removed. */
 export const words = (s: string): string[] =>
@@ -52,6 +52,137 @@ const isStrMap = (v: unknown) =>
   !Array.isArray(v) &&
   Object.values(v).every(isStr);
 
+function alchemyIssues(e: HandbookEntry, byId: Index): string[] {
+  const issues: string[] = [];
+  if (e.kind === "ability") {
+    const isHerbalismQuest =
+      e.id.startsWith("ability:ksiega_tajemnic_alchemicznych:zielarz_") &&
+      e.activation === "zadanie";
+    if (
+      isHerbalismQuest
+        ? !e.quest ||
+          !isStr(e.alchemyPerkId) ||
+          !/^alchemy:perk:[a-z0-9_]+$/.test(e.alchemyPerkId)
+        : e.alchemyPerkId !== undefined
+    )
+      issues.push(
+        "shape-alchemy-quest: only Herbalizm quests need an alchemyPerkId",
+      );
+  }
+  if (
+    e.kind === "ingredient" &&
+    (e.alchemy !== undefined || e.fields?.Pospolitość)
+  ) {
+    const data = e.alchemy;
+    if (
+      !isStr(data?.imageSrc) ||
+      !/^\/ingredients\/[a-z0-9_]+\.webp$/.test(data.imageSrc)
+    )
+      issues.push(
+        "shape-alchemy-ingredient: expected an ingredients asset path",
+      );
+    const commonness = Number.parseInt(e.fields?.Pospolitość ?? "", 10);
+    if (!Number.isInteger(data?.commonness) || data?.commonness !== commonness)
+      issues.push(
+        "shape-alchemy-commonness: commonness must match Pospolitość",
+      );
+    for (const key of ["whereToFind", "harvestChecks"] as const) {
+      const list = data?.[key];
+      if (
+        list !== undefined &&
+        (!isStrArray(list) || !list.length || list.some((item) => !item.trim()))
+      )
+        issues.push(
+          `shape-alchemy-ingredient: ${key} must be a nonempty string array`,
+        );
+    }
+  }
+  if (
+    e.kind !== "recipe" ||
+    (e.category !== "mikstura" && e.alchemy === undefined)
+  )
+    return issues;
+
+  const data = e.alchemy;
+  if (!data || e.category !== "mikstura") {
+    issues.push("shape-alchemy-recipe: potions require alchemy data");
+    return issues;
+  }
+  if (
+    ![0, 1, 2, 3].includes(data.circle) ||
+    data.circle !== Number(e.fields?.Krąg ?? 0) ||
+    e.puCost === undefined ||
+    !isStr(data.imageSrc) ||
+    !/^\/potions\/[a-z0-9_]+\.webp$/.test(data.imageSrc) ||
+    (data.weight !== undefined &&
+      !(Number.isFinite(data.weight) && data.weight > 0))
+  )
+    issues.push(
+      "shape-alchemy-recipe: expected circle matching Krąg, PU cost, potion asset path and positive optional weight",
+    );
+
+  if (
+    data.alternativeIngredients !== undefined &&
+    !Array.isArray(data.alternativeIngredients)
+  ) {
+    issues.push(
+      "shape-alchemy-inputs: alternativeIngredients must be an array of complete lists",
+    );
+    return issues;
+  }
+  const lists = [data.ingredients, ...(data.alternativeIngredients ?? [])];
+  const sourceLists = e.ingredientVariants ?? [e.ingredients];
+  if (lists.length !== sourceLists.length)
+    issues.push(
+      "shape-alchemy-inputs: need a structured list for each printed ingredient list",
+    );
+  lists.forEach((list: AlchemyRecipeInput[], index) => {
+    const source = sourceLists[index];
+    if (
+      !Array.isArray(list) ||
+      !list.length ||
+      list.length !== source?.length
+    ) {
+      issues.push(
+        "shape-alchemy-inputs: ingredient list must match the printed list length",
+      );
+      return;
+    }
+    const seen = new Set<string>();
+    list.forEach((input, position) => {
+      const amount = /^(\d+)x /i.exec(source[position] ?? "")?.[1];
+      const id = input?.ingredientId ?? input?.recipeId;
+      if (
+        !input ||
+        !isStr(id) ||
+        "ingredientId" in input === "recipeId" in input ||
+        !(Number.isSafeInteger(input.amount) && input.amount > 0) ||
+        input.amount !== Number(amount)
+      ) {
+        issues.push(
+          "shape-alchemy-inputs: expected one ingredientId or recipeId and the printed amount",
+        );
+        return;
+      }
+      const target = byId.get(id);
+      const expectedKind =
+        input.recipeId === undefined ? "ingredient" : "recipe";
+      if (
+        id === e.id ||
+        target?.kind !== expectedKind ||
+        !target.alchemy ||
+        !e.refs?.includes(id) ||
+        seen.has(id)
+      )
+        issues.push(
+          `ref-alchemy-input: invalid, missing or repeated input ${id}`,
+        );
+      seen.add(id);
+    });
+  });
+  return issues;
+}
+
 /**
  * Shape + reference problems of one entry. Each message starts with a stable rule slug
  * ("ref-parent", "shape-circle", ...) so the CLI and tests can identify failed rules.
@@ -92,7 +223,7 @@ export function cleanRequirements(items: readonly string[]): {
 }
 
 export function entryIssues(e: HandbookEntry, byId: Index): string[] {
-  const out: string[] = [];
+  const out = alchemyIssues(e, byId);
   const a = e as unknown as Record<string, unknown>;
   const get = (id: unknown) => (isStr(id) ? byId.get(id) : undefined);
 

@@ -1,6 +1,6 @@
 /**
  * Why: builds ../ability-text.json (see src/abilityText.ts), the sheet's eager index of ability,
- * talent and path option texts, skills and book names, from data/*.json. fill-mechanics.ts writes it,
+ * talent and path option texts, skills, alchemy and book names, from data/*.json. fill-mechanics.ts writes it,
  * validate.ts fails when it is stale.
  * Use in: packages/handbook/scripts only. Keep out: file IO, hand data (the index is generated).
  */
@@ -40,7 +40,42 @@ export const buildAbilityTextIndex = (
   const abilities: Record<string, AbilityTextEntry> = {};
   const schools: Record<string, AbilitySchoolTextEntry> = {};
   const skills: AbilityTextIndex["skills"] = {};
+  const alchemy: AbilityTextIndex["alchemy"] = {
+    recipes: {},
+    ingredients: {},
+    quests: {},
+  };
   for (const entry of sorted) {
+    if (
+      entry.kind === "recipe" &&
+      entry.alchemy &&
+      entry.puCost !== undefined
+    ) {
+      alchemy.recipes[entry.id as `recipe:${string}`] = {
+        name: entry.name,
+        puCost: entry.puCost,
+        text: entry.text,
+        ...entry.alchemy,
+        weight: entry.alchemy.weight ?? 0.25,
+      };
+      continue;
+    }
+    if (entry.kind === "ingredient" && entry.alchemy) {
+      alchemy.ingredients[entry.id as `ingredient:${string}`] = {
+        name: entry.name,
+        text: entry.text,
+        ...entry.alchemy,
+      };
+      continue;
+    }
+    if (entry.kind === "ability" && entry.quest && entry.alchemyPerkId) {
+      alchemy.quests[entry.id as `ability:${string}`] = {
+        name: entry.name,
+        ...entry.quest,
+        perkId: entry.alchemyPerkId,
+        ...(entry.minLevel === undefined ? {} : { minLevel: entry.minLevel }),
+      };
+    }
     if (entry.kind === "skill") {
       const { name, category, characteristics, text, ranks = [] } = entry;
       const skill: SkillTextEntry = {
@@ -154,6 +189,7 @@ export const buildAbilityTextIndex = (
     classPaths,
     pathLevels,
     talentTiers,
+    alchemy,
   };
 };
 
