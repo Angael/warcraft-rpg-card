@@ -6,7 +6,7 @@
  * Keep out: the sheet chrome (top bar character menu lives in components/shell).
  */
 import { analytics } from "@/analytics";
-import { useResetCharacter } from "@/components/shell/ResetCharacterModal";
+import { useResetCharacter } from "@/components/shell/useResetCharacter";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
@@ -91,9 +91,8 @@ export function CharacterRoster() {
     name: string;
   } | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
-  const { requestReset, modal: resetModal } = useResetCharacter(() =>
-    navigate("/create"),
-  );
+  const [resetConfirm, setResetConfirm] = useState(false);
+  const resetCharacter = useResetCharacter(() => navigate("/create"));
 
   const isLoggedIn = Boolean(user);
   const currentSlug = nameToSlug(character.name || "unnamed");
@@ -175,7 +174,8 @@ export function CharacterRoster() {
       return;
     }
     // Safe to drop the local copy without asking only when it lives in the cloud.
-    requestReset(currentInCloud);
+    if (currentInCloud) resetCharacter();
+    else setResetConfirm(true);
   };
 
   const handleDelete = async () => {
@@ -366,7 +366,53 @@ export function CharacterRoster() {
         </Stack>
       </ConfirmDialog>
 
-      {resetModal}
+      <ConfirmDialog
+        opened={resetConfirm}
+        onClose={() => setResetConfirm(false)}
+        title="Zastąpić obecną postać?"
+      >
+        <Stack gap="md">
+          <Text size="sm">
+            {isLoggedIn
+              ? "Postać "
+              : "Bez logowania możesz mieć tylko jedną postać. Utworzenie nowej usunie postać "}
+            <Text as="span" weight="bold">
+              {character.name || "bez imienia"}
+            </Text>
+            {isLoggedIn
+              ? " nie jest zapisana w chmurze. Nowa postać ją zastąpi i zostanie utracona."
+              : " z tej przeglądarki."}
+            {!isLoggedIn && cloudEnabled
+              ? " Zaloguj się, aby zapisać ją w chmurze i mieć wiele postaci."
+              : null}
+          </Text>
+          <Group justify="flex-end" gap="sm">
+            <Button variant="subtle" onClick={() => setResetConfirm(false)}>
+              Anuluj
+            </Button>
+            {!isLoggedIn && cloudEnabled ? (
+              <Button
+                variant="default"
+                onClick={() => {
+                  setResetConfirm(false);
+                  void signInWithGoogle();
+                }}
+              >
+                Zaloguj się
+              </Button>
+            ) : null}
+            <Button
+              tone="danger"
+              onClick={() => {
+                setResetConfirm(false);
+                resetCharacter();
+              }}
+            >
+              Usuń i stwórz nową
+            </Button>
+          </Group>
+        </Stack>
+      </ConfirmDialog>
     </section>
   );
 }
