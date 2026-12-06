@@ -53,6 +53,8 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`.
 - If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
+- Flows (saves, creation, level-up, buy book, alchemy): `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`).
+- Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
 
 ## Logic file headers
 - Add a short header comment at the top of every new or significantly edited logic file.
