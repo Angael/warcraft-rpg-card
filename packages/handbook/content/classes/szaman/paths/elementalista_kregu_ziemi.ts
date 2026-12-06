@@ -184,8 +184,25 @@ const data: PathFile = {
           name: "Wchłonięcie Elementu",
           page: 139,
           text: "gdy szaman otrzyma obrażenia typu Ogień, Błyskawica, fizyczne lub Natura, może wchłonąć 1d4 obrażeń i wzmocnić o tę samą wartość kolejną zdolność zadającą obrażenia tego typu. Jest to darmowa, pewna reakcja o koszcie 3 Energii.",
+          fields: {
+            Typ: "reakcja",
+            "Czas rzucania": "darmowe",
+            Koszt: "3 Energii",
+            Szansa: "pewne",
+          },
           classPathId: "classPath:szaman:elementalista_kregu_ziemi",
           level: 13,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 3,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "pathOption:szaman:elementalista_kregu_ziemi:13:opanowane_zywiolaki",

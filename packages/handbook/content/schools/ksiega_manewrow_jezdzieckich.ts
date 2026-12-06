@@ -57,6 +57,16 @@ const data: SchoolFile = {
       text: "Wierzchowiec w trakcie swojej akcji biegu, może przeskoczyć nad istotą mniejszą od siebie, z którą nie sąsiaduje w momencie rozpoczynania ruchu. Nie generuje przy tym ataków okazji. Jeździec w trakcie skoku musi wykonać test na „Jeździectwo”+10. Niepowodzenie spowoduje upadek jeźdźca (nie wierzchowca) w miejscu skoku, oraz pozwoli wrogowi wyprowadzić ataki okazji. Skok można wykonać maksymalnie 1 raz na turę.",
       circle: 1,
       activation: "pasywna",
+      fields: {
+        Szansa: "„Jeździectwo”+10",
+        Odnowienie: "raz na turę",
+      },
+      mechanics: {
+        cooldown: {
+          every: 1,
+          unit: "turn",
+        },
+      },
     },
     {
       id: "ability:ksiega_manewrow_jezdzieckich:swoboda_w_siodle",

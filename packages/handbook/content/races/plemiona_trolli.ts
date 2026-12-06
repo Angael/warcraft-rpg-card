@@ -274,6 +274,24 @@ const data: RaceFile = {
           name: "Eraka no Kimbul",
           page: 31,
           text: "zwiększa Odwagę o 20. Raz na 5 tur możesz wywołać u wybranego wroga w promieniu 3 j. test na Strach (0). Jest to darmowa akcja „Inna”.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Zasięg: "3 j.",
+            Odnowienie: "raz na 5 tur",
+          },
+          mechanics: {
+            range: {
+              base: 3,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 5,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:elortha_no_shadra",
@@ -281,6 +299,25 @@ const data: RaceFile = {
           name: "Elortha no Shadra",
           page: 31,
           text: "zwiększa szansę na sukces umiejętności „Spostrzegawczość” o 10. Raz na 5 tur możesz wyciszyć istotę w promieniu do 10 j. Jest to pewna akcja darmowa typu „Inne”.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+            Szansa: "pewne",
+            Odnowienie: "raz na 5 tur",
+          },
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 5,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:ueetay_no_mueh_zala",

@@ -186,6 +186,7 @@ const data: SchoolFile = {
         Koszt: "2 Energii",
         Zasięg: "6+1/10 PER",
         Szansa: "INT+30",
+        Odnowienie: "raz na 4 tury",
       },
       mechanics: {
         cost: [
@@ -204,6 +205,10 @@ const data: SchoolFile = {
         },
         castTime: {
           free: true,
+        },
+        cooldown: {
+          every: 4,
+          unit: "turn",
         },
       },
     },
@@ -337,6 +342,10 @@ const data: SchoolFile = {
         ],
         castTime: {
           free: true,
+        },
+        cooldown: {
+          every: 3,
+          unit: "turn",
         },
       },
     },

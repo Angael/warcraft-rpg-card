@@ -156,15 +156,16 @@ const data: PathFile = {
           name: "Druidyczny Sen",
           page: 135,
           text: "wywołujesz Uśpienie (10) u wybranej istoty. Można użyć raz na 5 tur na celu.",
-          classPathId: "classPath:druid:druid_kla",
-          level: 9,
           fields: {
             Typ: "natychmiastowe",
             "Czas rzucania": "0,5 tury",
             Koszt: "2 Energii",
             Szansa: "UM+10",
             Zasięg: "12 j.",
+            Odnowienie: "raz na 5 tur na cel",
           },
+          classPathId: "classPath:druid:druid_kla",
+          level: 9,
           mechanics: {
             cost: [
               {
@@ -273,14 +274,15 @@ const data: PathFile = {
           name: "Objęcia Koszmaru",
           page: 135,
           text: "wyzwalasz potężną Energię wypaczonego Szmaragdowego Koszmaru, wykrzywiając okoliczną naturę i mutując zwierzęta. Obejmujesz Uśpieniem (10) wszystkie istoty w zasięgu 10 j., nie licząc siebie i twoich istot przywołanych. Istoty śniące otrzymują 1d8+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i 1 Szaleństwa na początku swojej tury. Można użyć raz na dzień.",
-          classPathId: "classPath:druid:druid_kla",
-          level: 22,
           fields: {
             Typ: "natychmiastowe",
             "Czas rzucania": "1 tura",
             Koszt: "10 Energii",
             Szansa: "UM-10",
+            Zasięg: "10 j.",
           },
+          classPathId: "classPath:druid:druid_kla",
+          level: 22,
           mechanics: {
             cost: [
               {
@@ -288,6 +290,9 @@ const data: PathFile = {
                 amount: 10,
               },
             ],
+            range: {
+              base: 10,
+            },
             castTime: {
               turns: 1,
             },

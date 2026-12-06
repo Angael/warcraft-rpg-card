@@ -233,6 +233,21 @@ const data: RaceFile = {
           name: "Potężne Grzmotnięcie",
           page: 30,
           text: "raz na 4 tury masz możliwość wzmocnić swój kolejny atak podstawowy w tej turze. Jeśli trafi cel, zada mu dodatkowo 1d4 obrażeń i odrzuci cel o 1d4 j. do tyłu [o ile jest duży lub mniejszy]. Jest to darmowa, pewna akcja „Inne” .",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+            Odnowienie: "raz na 4 tury",
+          },
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 4,
+              unit: "turn",
+            },
+          },
         },
       ],
     },

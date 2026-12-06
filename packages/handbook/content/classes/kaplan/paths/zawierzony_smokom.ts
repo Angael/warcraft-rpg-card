@@ -51,6 +51,9 @@ const data: PathFile = {
           name: "Smocze Skrzydła",
           page: 106,
           text: "jeśli suma twojego Ducha (SPT) i Zręczności (AGY) wynosi co najmniej 70, możesz wezwać moc stada, by użyczyło Ci skrzydeł i zdolności latania na 10 minut. Można użyć 1+1/5 poziomu razy na dzień. W czasie lotu nie możesz wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Jeśli już posiadałeś zdolność do lotu, możesz dać „Smocze Skrzydła” wybranemu sojusznikowi, jednak wówczas efekt ten trwa jedynie 1 minutę.",
+          fields: {
+            Odnowienie: "1+1/5 poziomu razy na dzień",
+          },
           classPathId: "classPath:kaplan:zawierzony_smokom",
           level: 1,
         },

@@ -135,8 +135,21 @@ const data: PathFile = {
           name: "Wewnętrzny Żar",
           page: 126,
           text: "oczyszczasz do 2 negatywnych efektów jakimi jesteś objęty. Za każdy oczyszczony efekt, odzyskujesz 1 Energii, 1 Kondycji i zwiększasz kolejne zadawane obrażenia od Ognia o 1. Można użyć raz na 4 tury, jako darmowej akcji. Dodatkowo, stajesz się odporny na negatywne efekty zimnego klimatu. Postać jest zawsze ciepła w dotyku i stanowi delikatne źródło światła [do 5 j. w całkowitej ciemności, otrzymuje wówczas karę -5 na „Ukrycie”]",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na 4 tury",
+          },
           classPathId: "classPath:mnich:droga_plomienia",
           level: 17,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 4,
+              unit: "turn",
+            },
+          },
         },
       ],
     },

@@ -170,8 +170,22 @@ const data: PathFile = {
           name: "Przyjaciel w Wierze",
           page: 71,
           text: "kiedy jeden z twoich Sojuszników ma otrzymać punkty [[Szaleństwa|keyword:szalenstwo]], możesz obniżyć ilość otrzymanych przez niego punktów Szaleństwa o 1d4. Jest to darmowa reakcja, którą możesz wykonać raz na turę.",
+          fields: {
+            Typ: "reakcja",
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:paladyn:rycerz_srebrnej_dloni",
           level: 7,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:paladyn:rycerz_srebrnej_dloni:7:opt_2",

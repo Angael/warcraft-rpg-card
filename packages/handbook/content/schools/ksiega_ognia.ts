@@ -443,7 +443,6 @@ const data: SchoolFile = {
       text: "Mag otacza się płaszczem płomieni. Otrzymuje bonus +2 do Odporności na Magię. Na początku dwóch kolejnych tur tracisz po 1 punkt Odporności na Magię i możesz wystrzelić w cel w zasięgu [[pocisk ognia|ability:ogien:pocisk_ognia]] (jako akcja darmowa), który zada obrażenia przy trafieniu celu. Jeśli pocisk ten trafi cel (wykonano rzut na obrażenia), wybucha i może trafić swoimi odłamkami w 2 inne cele w zasięgu do 3 j. od pierwotnego celu zdolności (odłamki zadają obrażenia [[natychmiastowe|keyword:natychmiastowe]] [[prawdziwe|keyword:prawdziwe]]).\n\nZdolności tej można użyć jedynie raz na 3 tury. Jeśli w tej lub poprzedniej turze wyprowadziłeś trafienie krytyczne lub rzuciłeś na sukces zdolności w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]] [niezależnie czy wykonano rzut na obrażenia], możesz użyć tej zdolności obok innej zdolności w turze [niezależnie od ograniczeń akcji na turę].",
       circle: 3,
       activation: "aktywna",
-      puCost: 2,
       fields: {
         Typ: "wzmocnienie, pocisk, natychmiastowe",
         "Czas rzucania": "0,5 tury",
@@ -453,7 +452,9 @@ const data: SchoolFile = {
         "Obrażenia (odłamek)": "1d4+1 [Ogień, prawdziwe]",
         "Zasięg (pocisk)": "10+1/20 PER",
         "Szansa (pocisk)": "UM+ 5",
+        Odnowienie: "raz na 3 tury",
       },
+      puCost: 2,
       mechanics: {
         cost: [
           {
@@ -463,6 +464,10 @@ const data: SchoolFile = {
         ],
         castTime: {
           turns: 0.5,
+        },
+        cooldown: {
+          every: 3,
+          unit: "turn",
         },
       },
     },

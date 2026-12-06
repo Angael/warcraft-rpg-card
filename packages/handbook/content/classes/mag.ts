@@ -429,6 +429,23 @@ const data: ClassFile = {
           classId: "class:mag",
           level: 25,
           activation: "aktywna",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Zasięg: "100 j.",
+            Odnowienie: "raz na dzień",
+          },
+          mechanics: {
+            range: {
+              base: 100,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "day",
+            },
+          },
         },
         {
           id: "talent:mag:25:polibomba",

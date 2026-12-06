@@ -240,14 +240,15 @@ const data: PathFile = {
           name: "Poświęcenie dla nauki",
           page: 180,
           text: "generujesz 1d4 Złomu i Energii. Można użyć 1/20 SPT razy na dzień.",
-          classPathId: "classPath:majster:inzynieria_mogu",
-          level: 17,
           fields: {
             Typ: "natychmiastowe",
             "Czas rzucania": "darmowe",
             Koszt: "6 Życia",
             Szansa: "UM+15",
+            Odnowienie: "1/20 SPT razy na dzień",
           },
+          classPathId: "classPath:majster:inzynieria_mogu",
+          level: 17,
           mechanics: {
             cost: [
               {

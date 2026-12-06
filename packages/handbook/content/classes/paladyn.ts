@@ -259,7 +259,20 @@ const data: ClassFile = {
           classId: "class:paladyn",
           level: 15,
           activation: "aktywna",
+          fields: {
+            Zasięg: "10 j.",
+            Odnowienie: "raz na godzinę",
+          },
           text: "kiedy któryś członek drużyny w promieniu do 10 jednostek ma otrzymać obrażenia większe, niż jego aktualna wartość życia, zamiast tego może otrzymać je Paladyn (po redukcji przez pancerz) [można użyć raz na godzinę].",
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
       ],
     },
@@ -355,8 +368,18 @@ const data: ClassFile = {
           classId: "class:paladyn",
           level: 25,
           activation: "aktywna",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+          },
           text: "obrażenia zadane przez Ciebie w tej turze leczą wszystkich sojuszników w zasięgu do 10 j. (wartość przed redukcją przez pancerz). Jest to darmowa akcja. Można użyć raz na dzień.",
           mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
             cooldown: {
               every: 1,
               unit: "day",

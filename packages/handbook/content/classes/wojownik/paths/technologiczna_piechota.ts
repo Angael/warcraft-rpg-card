@@ -155,8 +155,29 @@ const data: PathFile = {
           name: "Megafon",
           page: 70,
           text: "zwiększa zasięg [[okrzyków|keyword:okrzyk]] o 1/10 INT j. Raz na dzień, możesz jako pewna akcja darmowa zużyć 2 Złomu i wygenerować 1+1/20 INT Triumfu.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "2 Złomu",
+            Szansa: "pewne",
+            Odnowienie: "raz na dzień",
+          },
           classPathId: "classPath:wojownik:technologiczna_piechota",
           level: 4,
+          mechanics: {
+            cost: [
+              {
+                resource: "scrap",
+                amount: 2,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "day",
+            },
+          },
         },
         {
           id: "pathOption:wojownik:technologiczna_piechota:4:obuwie_odrzutowe",

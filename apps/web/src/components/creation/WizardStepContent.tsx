@@ -7,47 +7,25 @@
 import type { ClassStarterKit, StarterKitSelections } from "@/data/starterKits";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import {
+  type BaseCharacteristics,
+  recommendedCharacteristics,
+} from "@/domain/character/creation";
+import {
   classOptions,
   originOptionsOf,
   pathOptionsOf,
   raceOptions,
 } from "@/domain/character/creationOptions";
 import { pathLevelsOf } from "@/domain/engine/progression";
-import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import type { Character } from "@/types/character";
-import {
-  CHARACTERISTICS,
-  CHARACTERISTIC_NAMES,
-  type Characteristic,
-} from "@/types/enums";
-import {
-  Button,
-  Card,
-  Group,
-  Select,
-  SimpleGrid,
-  Stack,
-  Text,
-  Tooltip,
-} from "@/ui";
+import { Button, Card, Group, Select, Stack, Text } from "@/ui";
 import { memo } from "react";
+import { CharacteristicAssigner } from "./CharacteristicAssigner";
 import { IdentityCardPicker } from "./IdentityCardPicker";
 import { IdentityDetails, type IdentityProse } from "./IdentityDetails";
 import { StarterKitChoice } from "./StarterKitChoice";
 import { WizardStepHeader } from "./WizardStepHeader";
 import { WizardSummaryStep } from "./WizardSummaryStep";
-
-const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
-  WS: GAME_TOOLTIPS.ws,
-  BS: GAME_TOOLTIPS.bs,
-  STR: GAME_TOOLTIPS.str,
-  AGY: GAME_TOOLTIPS.agy,
-  STA: GAME_TOOLTIPS.sta,
-  INT: GAME_TOOLTIPS.int,
-  SPT: GAME_TOOLTIPS.spt,
-  PER: GAME_TOOLTIPS.per,
-  CHA: GAME_TOOLTIPS.cha,
-};
 
 const RACES = raceOptions();
 const CLASSES = classOptions();
@@ -105,14 +83,8 @@ export interface WizardStepContentProps {
   setIncludeStarterKit: (value: boolean) => void;
   starterKitSelections: StarterKitSelections;
   setStarterKitSelection: (choiceId: string, optionId: string) => void;
-  baseCharacteristics: Record<Characteristic, number | null>;
-  getBaseValueOptions: (
-    characteristic: Characteristic,
-  ) => Array<{ value: string; label: string }>;
-  setBaseCharacteristicValue: (
-    characteristic: Characteristic,
-    value: string | null,
-  ) => void;
+  baseCharacteristics: BaseCharacteristics;
+  setBaseCharacteristics: (values: BaseCharacteristics) => void;
   characterName: string;
   setCharacterName: (value: string) => void;
   /** The character "Utwórz" would create; null until the handbook has loaded. */
@@ -248,49 +220,14 @@ export const WizardStepContent = memo(function WizardStepContent(
       ) : null}
 
       {active === 4 ? (
-        <Stack gap="md">
-          <Text size="sm">
-            Rozdziel poniższe wartości między Cechy (każdą wartość z puli
-            przypisujesz raz):
-          </Text>
-          <Text weight="semibold">14, 16, 18, 18, 20, 20, 22, 22, 24</Text>
-          <SimpleGrid minColWidth={240} spacing="sm">
-            {CHARACTERISTICS.map((characteristic) => (
-              <Group
-                key={characteristic}
-                justify="space-between"
-                gap="sm"
-                wrap="nowrap"
-              >
-                <Tooltip
-                  label={CHARACTERISTIC_TOOLTIPS[characteristic]}
-                  width={460}
-                >
-                  <Text size="sm" weight="medium" style={{ cursor: "help" }}>
-                    {characteristic} ({CHARACTERISTIC_NAMES[characteristic]})
-                  </Text>
-                </Tooltip>
-                <Select
-                  aria-label={`${characteristic} (${CHARACTERISTIC_NAMES[characteristic]})`}
-                  options={[
-                    { value: "", label: "—" },
-                    ...props.getBaseValueOptions(characteristic),
-                  ]}
-                  value={String(
-                    props.baseCharacteristics[characteristic] ?? "",
-                  )}
-                  onChange={(value) =>
-                    props.setBaseCharacteristicValue(
-                      characteristic,
-                      value === "" ? null : value,
-                    )
-                  }
-                  style={{ width: 110, flexShrink: 0 }}
-                />
-              </Group>
-            ))}
-          </SimpleGrid>
-        </Stack>
+        <CharacteristicAssigner
+          values={props.baseCharacteristics}
+          recommended={recommendedCharacteristics(props.classId)}
+          className={
+            CLASSES.find((option) => option.id === props.classId)?.name ?? ""
+          }
+          onChange={props.setBaseCharacteristics}
+        />
       ) : null}
 
       {active === LAST_STEP ? (

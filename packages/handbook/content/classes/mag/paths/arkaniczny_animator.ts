@@ -189,15 +189,16 @@ const data: PathFile = {
           name: "Burza materii",
           page: 169,
           text: "mag wzbudza wszystkie przedmioty na obszarze, rozpętując chaos. Istoty znajdujące się w burzy dostają karę -10 do wszystkich akcji, a na koniec tury otrzymują obrażenia. Burza liczy się jako trudny teren. Każdy przedmiot ożywiony przez Maga jest odporny na te efekty, ponadto w obrębie burzy otrzymuje bonus +10 do wszystkich akcji, może wykonać darmową akcję „Ruch” raz na turę, oraz zwiększa obrażenia burzy o 1 [max 4]. Można użyć raz na godzinę.",
-          classPathId: "classPath:mag:arkaniczny_animator",
-          level: 21,
           fields: {
             Typ: "natychmiastowe, obszarowe (5), efekt powtórny (3)",
             Obrażenia: "1d12+1/10 INT",
             Koszt: "6 Energii",
             Zasięg: "10j.",
             "Czas rzucania": "1 tura",
+            Odnowienie: "raz na godzinę",
           },
+          classPathId: "classPath:mag:arkaniczny_animator",
+          level: 21,
           mechanics: {
             cost: [
               {
@@ -210,6 +211,10 @@ const data: PathFile = {
             },
             castTime: {
               turns: 1,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
             },
           },
         },

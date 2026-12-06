@@ -41,8 +41,29 @@ const data: PathFile = {
           name: "Duchowa Manifestacja",
           page: 117,
           text: "zyskujesz możliwość przyzwania do walki swojej formy astralnej. Ty i twoja Manifestacja macie łącznie 1 turę do rozdysponowania na wykonywane akcje. Możecie wykonywać akcje tego samego typu. Manifestacja jest przedłużeniem twojej duszy.\n\nW tabeli znajdują się zasady działania Manifestacji i typy Manifestacji dostępne do wyboru (wybór rodzaju jest dokonywany raz i do końca życia Mnicha nie ulegnie ona zmianie).\n\nPrzywołanie Manifestacji jest akcją darmową, bez Kosztu Energii, o szansie na sukces równiej 91% i zasięgu 3 j., której można użyć raz na turę. Odwołanie raz przywołanej manifestacji zajmuje 0,5 tury, lecz jest akcją o pewnym sukcesie.",
+          fields: {
+            Typ: "przywołanie",
+            "Czas rzucania": "darmowe",
+            Koszt: "brak",
+            Zasięg: "3 j.",
+            Szansa: "91%",
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:mnich:droga_duszy",
           level: 1,
+          mechanics: {
+            cost: [],
+            range: {
+              base: 3,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:mnich:droga_duszy:1:ograniczony_cielesny_potencjal",
@@ -171,8 +192,17 @@ const data: PathFile = {
           name: "Uwolnienie Mocy",
           page: 117,
           text: "po turze przywołania swojej Manifestacji, możesz zyskać nadliczbową turę (w jej trakcie akcje może wykonywać jedynie Manifestacja). Możesz zdecydować czy chcesz ją wykonać od razu po swojej poprzedniej turze, czy na koniec kolejki. Efekt można użyć raz na godzinę.",
+          fields: {
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:mnich:droga_duszy",
           level: 11,
+          mechanics: {
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:mnich:droga_duszy:11:kooperacja",
@@ -189,8 +219,22 @@ const data: PathFile = {
           name: "Emanująca Energia",
           page: 117,
           text: "wyzwalasz ze swojej Manifestacji rozbłysk Energii. Wszyscy sojusznicy wokół niej odzyskują 1d4+2 Energii. Jest to akcja darmowa, którą możesz wykonać raz na 4 tury. Szansa na sukces tej akcji jest pewna.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+            Odnowienie: "raz na 4 tury",
+          },
           classPathId: "classPath:mnich:droga_duszy",
           level: 11,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 4,
+              unit: "turn",
+            },
+          },
         },
       ],
     },

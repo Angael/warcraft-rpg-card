@@ -350,6 +350,28 @@ const data: ClassFile = {
           classId: "class:mnich",
           level: 25,
           activation: "aktywna",
+          fields: {
+            Typ: "natychmiastowe, stożek",
+            "Czas rzucania": "darmowe",
+            Koszt: "4 Energii",
+            Szansa: "91%",
+            Odnowienie: "raz na 4 tury",
+          },
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 4,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 4,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "talent:mnich:25:podmuch_wiatru",

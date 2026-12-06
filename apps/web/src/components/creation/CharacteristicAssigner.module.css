@@ -1,0 +1,80 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-sm);
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  padding: var(--sp-sm) var(--sp-md);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+
+.tile[data-over] {
+  border-color: var(--tone-accent);
+  background: color-mix(in srgb, var(--tone-accent) 16%, transparent);
+}
+
+.name {
+  min-width: 0;
+  cursor: help;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-width: 76px;
+  min-height: 44px;
+  padding-inline: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-solid);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+  /* A finger on the value drags it; the rest of the tile still scrolls the page. */
+  touch-action: none;
+}
+
+.value:hover,
+.value[aria-pressed="true"] {
+  border-color: var(--tone-accent);
+}
+
+.value[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--tone-accent);
+}
+
+.value[data-dragging] {
+  position: relative;
+  z-index: var(--z-float);
+  border-color: var(--tone-accent);
+  box-shadow: var(--shadow-float);
+  cursor: grabbing;
+}
+
+.grip {
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  .tile {
+    flex-direction: column;
+    padding: var(--sp-sm) 4px;
+    text-align: center;
+  }
+}

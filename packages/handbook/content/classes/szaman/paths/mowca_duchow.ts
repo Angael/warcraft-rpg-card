@@ -247,8 +247,29 @@ const data: PathFile = {
           name: "Harmonia Drewna i Magii",
           page: 145,
           text: "możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by wydłużyć czas działania twoich przywołanych totemów o 1 turę. Jest to pewna akcja darmowa [można użyć raz na godzinę].",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "1 Punkt Przygotowania",
+            Szansa: "pewne",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:szaman:mowca_duchow",
           level: 18,
+          mechanics: {
+            cost: [
+              {
+                resource: "preparation",
+                amount: 1,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:szaman:mowca_duchow:18:totemiczne_obrzedy",

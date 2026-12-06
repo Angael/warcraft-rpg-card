@@ -130,9 +130,15 @@ const data: PathFile = {
           name: "Zakłócający Cios",
           page: 73,
           text: "jako akcja darmowa możesz wzmocnić swój kolejny „Cios Krzyżowca” tak, by spowodował on u istoty, która otrzymała od niego obrażenia, rzut na „Koncentrację” z bonusem +10 - jeśli go nie zda, cel zostaje wyciszony na 1 turę. Efektu można użyć raz na 4 tury.",
+          fields: {
+            "Czas rzucania": "darmowe",
+          },
           classPathId: "classPath:paladyn:lamacz_zaklec",
           level: 4,
           mechanics: {
+            castTime: {
+              free: true,
+            },
             cooldown: {
               every: 4,
               unit: "turn",
@@ -280,8 +286,34 @@ const data: PathFile = {
           name: "Łamiąca Pieczęć",
           page: 73,
           text: "gdy widoczny przez ciebie wróg w zasięgu 10+1/10 PER j. używa zdolności, której szansa na sukces liczona jest z UM, możesz jako reakcja próbować stłamsić magię w jego rękach, wykonując test przeciwstawny – twoje UM+30, przeciwko jego UM. W przypadku twojej przewagi stopni sukcesu, wróg zużywa całe zasoby oraz czas rzucania, jednak bez żadnego efektu. Jeśli osiągnąłeś przynajmniej 5 stopni sukcesu w tym teście, refundujesz reakcję, a cel otrzyma karę do UM o wysokości -20 na 3 tury. Reakcji można użyć raz na 5 tur, kosztem 4 [[Energii|keyword:energia]].",
+          fields: {
+            Typ: "reakcja",
+            Koszt: "4 Energii",
+            Zasięg: "10+1/10 PER",
+            Odnowienie: "raz na 5 tur",
+          },
           classPathId: "classPath:paladyn:lamacz_zaklec",
           level: 22,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 4,
+              },
+            ],
+            range: {
+              base: 10,
+              scale: {
+                characteristic: "PER",
+                add: 1,
+                per: 10,
+              },
+            },
+            cooldown: {
+              every: 5,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:paladyn:lamacz_zaklec:22:kat_magow",

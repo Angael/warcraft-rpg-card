@@ -87,6 +87,21 @@ const data: RaceFile = {
           page: 25,
           text: "przywraca celowi w zasięgu 10 j. 1d6+2 [[Życia|keyword:zycie]]. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
           activation: "aktywna",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+            Szansa: "pewne",
+            Odnowienie: "raz na 2 tury, 3 razy na dzień",
+          },
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },
@@ -145,6 +160,21 @@ const data: RaceFile = {
           page: 25,
           text: "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych obrażeń [[przebijających|keyword:przebijajace]]. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
           activation: "aktywna",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+            Szansa: "pewne",
+            Odnowienie: "raz na 2 tury, 3 razy na dzień",
+          },
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },
@@ -203,6 +233,23 @@ const data: RaceFile = {
           page: 25,
           text: "### Złamany ma możliwość\n\nwejścia w magiczne Ukrycie. Szansa na sukces równa „Ukrycie”+20, czas rzucania: darmowe, koszt: 2 Energii. Ukrycie utrzymuje się 10 minut. Można użyć trzy razy dziennie, nie częściej niż raz na godzinę.",
           activation: "aktywna",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "2 Energii",
+            Szansa: "„Ukrycie”+20",
+            Odnowienie: "raz na godzinę, 3 razy dziennie",
+          },
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 2,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },

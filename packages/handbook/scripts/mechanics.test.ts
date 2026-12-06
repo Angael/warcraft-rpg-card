@@ -5,7 +5,9 @@ import {
   effectiveMechanics,
   parseCastTime,
   parseCost,
+  parsePeriod,
   parseRange,
+  textCooldown,
 } from "../src/mechanics.ts";
 
 test("cost", () => {
@@ -114,4 +116,15 @@ test("curated null removes a wrong generated key", () => {
     }),
     undefined,
   );
+});
+
+test("a use limit reads the same with maksymalnie / nie częściej niż / 1 raz and a raz na field", () => {
+  for (const text of [
+    "Można użyć maksymalnie raz na 3 tury.",
+    "Leczy cel. Zdolności można użyć nie częściej niż raz na 3 tury.",
+    "Można użyć 1 raz na 3 tury.",
+  ])
+    assert.deepEqual(textCooldown(text), { every: 3, unit: "turn" });
+  assert.deepEqual(parsePeriod("raz na 3 tury"), { every: 3, unit: "turn" });
+  assert.equal(parsePeriod("raz na 2 tury, 3 razy na dzień"), undefined);
 });

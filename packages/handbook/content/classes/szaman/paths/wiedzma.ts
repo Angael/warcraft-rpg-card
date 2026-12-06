@@ -125,8 +125,24 @@ const data: PathFile = {
           name: "Soki Przyjaciela",
           page: 141,
           text: "możesz uwarzyć dawkę eliksiru z krwi sojusznika, którą możesz wypić jedynie ty. Za 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i 15 minut wytwarzasz miksturę, która na 1 dobę zmniejsza Maksymalne Życie sojusznika o 1d4, ale w zamian otrzymujesz 1 z jego zdolności rasowych. Można użyć raz na dobę. Eliksir jest stabilny przez 1 dobę.",
+          fields: {
+            "Czas rzucania": "15 minut",
+            Koszt: "1 Punkt Przygotowania",
+            Odnowienie: "raz na dobę",
+          },
           classPathId: "classPath:szaman:wiedzma",
           level: 8,
+          mechanics: {
+            cost: [
+              {
+                resource: "preparation",
+                amount: 1,
+              },
+            ],
+            castTime: {
+              minutes: 15,
+            },
+          },
         },
         {
           id: "pathOption:szaman:wiedzma:8:kociol_kolizyjny",
@@ -149,8 +165,25 @@ const data: PathFile = {
           name: "Tele-kotłacja",
           page: 141,
           text: "wskakujesz do kotła (oddalonego o max. 3 jednostki od Ciebie) i teleportujesz się z nim na widoczne pole w zasięgu 15 j. Po efekcie znajdujesz się na polu przyległym do Kotła, jak również odzyskujesz 1d4+1 Życia i Energii. Jest to akcja darmowa, do użycia raz na godzinę.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Zasięg: "15 j.",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:szaman:wiedzma",
           level: 8,
+          mechanics: {
+            range: {
+              base: 15,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
       ],
     },
@@ -171,8 +204,21 @@ const data: PathFile = {
           name: "Dziki Kocioł",
           page: 141,
           text: "jako akcję darmową możesz przelać wiele mocy w swój Kocioł. Kocioł wystrzeli w 3 wybranych wrogów w zasięgu do 10 j. od siebie pociski zadające 1d4+1 obrażeń [[przebijających|keyword:przebijajace]] [Natura], jak również przyzwie na polach w promieniu do 3 j. 2 Żałosne Impy. Efektu można użyć 3 razy dziennie, maksymalnie 1 raz na turę.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Zasięg: "10 j.",
+            Odnowienie: "raz na turę, 3 razy dziennie",
+          },
           classPathId: "classPath:szaman:wiedzma",
           level: 14,
+          mechanics: {
+            range: {
+              base: 10,
+            },
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },

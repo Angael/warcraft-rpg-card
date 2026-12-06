@@ -116,6 +116,15 @@ export const Legacy: Story = {
     },
   },
 };
+/** Two use limits: the shorter period shows in the side column, the tooltip has both. */
+export const TwoUseLimits: Story = {
+  args: {
+    ability: resolveAbility({
+      abilityId: "ability:draenei_draenei_z_exodaru:dar_naaru",
+    }),
+    derived: undefined,
+  },
+};
 /** A GM's change kept as the player's note under the rule text (formulas resolve). */
 export const WithNote: Story = {
   args: {

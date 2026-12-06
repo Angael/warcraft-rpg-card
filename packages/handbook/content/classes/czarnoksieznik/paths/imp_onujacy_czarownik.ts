@@ -222,8 +222,21 @@ const data: PathFile = {
           name: "Imp-onująca Zamiana",
           page: 152,
           text: "kiedy masz przywołać Żałosnego Impa, możesz wybrać, by spróbować wezwać na jego miejsce innego przedstawiciela Impiego Rodzaju. Wykonujesz rzut d100 – w zależności od wyniku, masz szansę, by pojawił się potężniejszy Imp:\n- 01-06: Imp-ulsywna Matka\n- 07-12: Imp-erator\n- 13-40: Szef Impów\n- 41-70: Imp Kawalerzysta\n- 71-100: Żałosny Imp\n\nCzas [[przywołania|keyword:przywolanie]] tego Impa jest równy czasowi przywołania Żałosnego Impa, który miał się pojawić. Efektu możesz użyć jako akcji darmowej raz na 4 tury.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na 4 tury",
+          },
           classPathId: "classPath:czarnoksieznik:imp_onujacy_czarownik",
           level: 21,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 4,
+              unit: "turn",
+            },
+          },
         },
       ],
     },

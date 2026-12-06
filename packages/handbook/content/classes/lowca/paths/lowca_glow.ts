@@ -283,8 +283,29 @@ const data: PathFile = {
           name: "Gniewne Rzuty",
           page: 85,
           text: "możesz wydać 2 punkt Gniewu, by zwiększyć obrażenia kolejnego [[strzału podstawowego|keyword:strzal_podstawowy]] przy pomocy broni miotanej o d6. Jest to pewna akcja darmowa, którą można wykonać raz na turę.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "2 Gniewu",
+            Szansa: "pewne",
+            Odnowienie: "raz na turę",
+          },
           classPathId: "classPath:lowca:lowca_glow",
           level: 13,
+          mechanics: {
+            cost: [
+              {
+                resource: "rage",
+                amount: 2,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:lowca:lowca_glow:13:prosto_w_pulapke",

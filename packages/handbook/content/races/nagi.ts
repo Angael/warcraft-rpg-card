@@ -138,6 +138,30 @@ const data: RaceFile = {
           name: "Blask Azshary",
           page: 41,
           text: "Charyzma postaci rośnie o 1+1/10 INT. Raz na minutę możesz przywrócić celowi w zasięgu do 5+1/10 INT j. Energię o wartości 1d4+1/20 CHA (akcja pewna typu „Inne” o czasie rzucania 0,5 tury).",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "0,5 tury",
+            Zasięg: "5+1/10 INT",
+            Szansa: "pewne",
+            Odnowienie: "raz na minutę",
+          },
+          mechanics: {
+            range: {
+              base: 5,
+              scale: {
+                characteristic: "INT",
+                add: 1,
+                per: 10,
+              },
+            },
+            castTime: {
+              turns: 0.5,
+            },
+            cooldown: {
+              every: 1,
+              unit: "minute",
+            },
+          },
         },
       ],
     },

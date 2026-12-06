@@ -136,8 +136,27 @@ const data: PathFile = {
           name: "Wampiryzm",
           page: 105,
           text: "raz na godzinę możesz wyssać energię życiową z istoty w zasięgu do 5 jednostek. Jest to darmowa, pewna akcja typu natychmiastowe. Zadaje 1d4+2 obrażeń [[prawdziwych|keyword:prawdziwe]] i przywraca tę samą ilość Życia rzucającemu.",
+          fields: {
+            Typ: "natychmiastowe",
+            "Czas rzucania": "darmowe",
+            Zasięg: "5 j.",
+            Szansa: "pewne",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:kaplan:krwawy_apostol",
           level: 8,
+          mechanics: {
+            range: {
+              base: 5,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:kaplan:krwawy_apostol:8:skazona_krew",

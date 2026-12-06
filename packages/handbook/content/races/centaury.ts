@@ -66,6 +66,11 @@ const data: RaceFile = {
       name: "Atak kopytami",
       page: 47,
       text: "Centaur może poświęcić 0,5 tury by wyprowadzić specjalną akcję typu „Atak” przy pomocy swoich kopyt [może zadawać obrażenia krytyczne]. Zadaje on obrażenia o wartości 1d4+1/20 STA i szansie na sukces równej WS+MBB+10. Atak ten możesz wykonać jako akcję darmową, po zakończeniu ruchu przy pomocy „Szarży” lub „Biegu”.",
+      fields: {
+        Typ: "Atak",
+        "Czas rzucania": "0,5 tury [po „Szarży” lub „Biegu”: darmowe]",
+        Szansa: "WS+MBB+10",
+      },
     },
     {
       id: "ability:centaury:istota_czteronozna",
@@ -102,6 +107,9 @@ const data: RaceFile = {
       name: "Stepowy Łupieżca",
       page: 47,
       text: "otrzymuje „Przeszukiwanie (1)”. Raz na dzień możesz przerzucić wartość rzutu na tą umiejętność bez użycia Punktu Przeznaczenia.",
+      fields: {
+        Odnowienie: "raz na dzień",
+      },
       grants: [
         {
           kind: "skillRank",
@@ -109,6 +117,12 @@ const data: RaceFile = {
           rank: 1,
         },
       ],
+      mechanics: {
+        cooldown: {
+          every: 1,
+          unit: "day",
+        },
+      },
     },
   ],
   origins: [],

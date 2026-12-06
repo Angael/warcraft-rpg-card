@@ -144,14 +144,15 @@ const data: SchoolFile = {
       page: 355,
       text: "Czarnoksiężnik karmi energię Fel swoją siłą życiową. Otrzymuje [[prawdziwe|keyword:prawdziwe]] obrażenia i przywraca sobie Energię. Można użyć maksymalnie 2 razy na turę.",
       activation: "aktywna",
-      circle: 1,
       fields: {
         Typ: "[[natychmiastowe|keyword:natychmiastowe]]",
         "Przywrócona Energia": "1d4+1",
         Koszt: "3 Życia",
         "Czas rzucania": "darmowe",
         Szansa: "pewne",
+        Odnowienie: "2 razy na turę",
       },
+      circle: 1,
       mechanics: {
         cost: [
           {
@@ -382,8 +383,6 @@ const data: SchoolFile = {
       page: 357,
       text: "Potężne zaklęcie translokacji. Rzucający rozrywa strukturę rzeczywistości i otwiera [[portal|keyword:portal]] do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony).\n\nOsoba przechodząca przez portal musi wykonać rzut na [[Koncentrację|skill:koncentracja]] lub [[Wytrzymałość|skill:wytrzymalosc]] (wybór rzucającego). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście.\n\nOtwarty portal wstrzymuje bazową regenerację Energii. Portalu można użyć raz na dzień.",
       activation: "aktywna",
-      circle: 3,
-      puCost: 2,
       fields: {
         Typ: "[[portal|keyword:portal]]",
         Zasięg: "4+1/20 INT j.",
@@ -393,7 +392,10 @@ const data: SchoolFile = {
         Szansa: "UM (3 rzuty – 1 na każdą turę rzucania)",
         Dystans: "miejsce, które odwiedził już rzucający",
         "Długość efektu otępienia": "(1 x ilość stopni porażki) godzin",
+        Odnowienie: "raz na dzień",
       },
+      circle: 3,
+      puCost: 2,
       requirements: ["„Niestabilna Teleportacja”, INT >/= 55"],
       mechanics: {
         range: {
@@ -406,6 +408,10 @@ const data: SchoolFile = {
         },
         castTime: {
           turns: 3,
+        },
+        cooldown: {
+          every: 1,
+          unit: "day",
         },
       },
     },

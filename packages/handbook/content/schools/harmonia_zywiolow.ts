@@ -124,7 +124,16 @@ const data: SchoolFile = {
       text: "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut [spędzonych na medytacji]. Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień.\n\n### Pula Rytualna\n\nspecjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
       circle: 1,
       activation: "pasywna",
+      fields: {
+        "Czas rzucania": "30 minut",
+        Odnowienie: "raz na dzień [2 razy od poziomu 20]",
+      },
       pageEnd: 331,
+      mechanics: {
+        castTime: {
+          minutes: 30,
+        },
+      },
     },
     {
       id: "ability:harmonia_zywiolow:moc_i_sila",

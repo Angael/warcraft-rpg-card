@@ -19,10 +19,23 @@ const data: SchoolFile = {
       text: "Możesz użyć magii Cieni, by otworzyć niewielki portal magiczny do wybranej zacienionej lokacji w promieniu do 10 j. Łotr nie musi widzieć tej lokacji, jednak musi być świadomy jej pozycji w przestrzeni. Przykładami takich lokacji są cień pod murem, ale też m.in. wnętrze cudzej torby czy kieszeni.\n\nPrzez portal wejściowy przełożyć można tylko dłoń, na maksymalną odległość 20 cm. Po przejściu przez portal, przybiera ona formę niewidzialnej energii magicznej – nie może bezpośrednio uszkodzić lub zranić celu za portalem. Podniesione za portalem przedmioty będą dla obserwatora widoczne jako lewitujące i mogą być przesuwane powoli.\n\nPortal może pozostać otwarty maksymalnie przez 30 sekund. W tym czasie Łotr nie może się ruszać, ani wykonywać innych czynności, bez wcześniejszego wyciągnięcia ręki z portalu. Zdolności tej można użyć nie częściej niż raz na godzinę.",
       circle: 1,
       activation: "pasywna",
+      fields: {
+        Zasięg: "10 j.",
+        Odnowienie: "raz na godzinę",
+      },
       requirements: [
         "umiejętność zaawansowana Sztuka Magiczna (2), SPT + INT >= 40",
       ],
       puCost: 0,
+      mechanics: {
+        range: {
+          base: 10,
+        },
+        cooldown: {
+          every: 1,
+          unit: "hour",
+        },
+      },
     },
     {
       id: "ability:mistrzostwo_cieni:szpon_ciemnosci",

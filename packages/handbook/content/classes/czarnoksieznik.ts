@@ -179,6 +179,22 @@ const data: ClassFile = {
           classId: "class:czarnoksieznik",
           level: 5,
           activation: "pasywna",
+          fields: {
+            Koszt: "1 Kondycji",
+            Odnowienie: "raz na turę",
+          },
+          mechanics: {
+            cost: [
+              {
+                resource: "stamina",
+                amount: 1,
+              },
+            ],
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
+          },
         },
       ],
     },

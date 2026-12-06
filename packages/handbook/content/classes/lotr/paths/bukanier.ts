@@ -320,8 +320,21 @@ const data: PathFile = {
           name: "Postrach Mórz",
           page: 99,
           text: 'za każdym razem gdy zadajesz obrażenia, otrzymujesz ładunek "Postrachu". Możesz użyć 15 ładunków, by jako akcja darmowa wywołać test na [[Strach|keyword:strach_x]] (10) u istoty w zasięgu 12 j.',
+          fields: {
+            "Czas rzucania": "darmowe",
+            Koszt: "15 ładunków „Postrachu”",
+            Zasięg: "12 j.",
+          },
           classPathId: "classPath:lotr:bukanier",
           level: 23,
+          mechanics: {
+            range: {
+              base: 12,
+            },
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },

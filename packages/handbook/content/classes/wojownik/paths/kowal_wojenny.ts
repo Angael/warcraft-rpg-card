@@ -305,8 +305,18 @@ const data: PathFile = {
           name: "Runiczne wzmocnienia",
           page: 65,
           text: "Kowal Wojenny uczy się podstawowych run wzmacniających przedmioty. Podczas „Ostrzenia i przygotowania broni” może nałożyć na oręż runę, którą można jednorazowo aktywować, aby przy następnym ataku eksplodowała, zadając dodatkowo 1d10 obrażeń [Ogień]. Aktywacja runy jest darmową akcją typu „inne” o pewnym sukcesie.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+          },
           classPathId: "classPath:wojownik:kowal_wojenny",
           level: 17,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },

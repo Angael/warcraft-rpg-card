@@ -146,14 +146,15 @@ const data: PathFile = {
           name: "Wygnanie",
           page: 161,
           text: "możesz wygnać wybrany cel ze świata materialnego na okres 1 tury. Cel pojawia się z powrotem na koniec kolejnej tury Maga. W tym czasie cel nie może otrzymywać, ani zadawać obrażeń, ale może się przemieszczać. Można użyć na celu nie częściej niż 1 raz na 10 tur. Cel może zdać test na swoje UM-30, by wyjść z tego stanu (akcja ta wymaga 0,5 tury).",
-          classPathId: "classPath:mag:mag_starszej_drogi",
-          level: 13,
           fields: {
             Typ: "„Inne”, klątwa",
             "Czas rzucania": "0,5 tury",
             Szansa: "UM+5",
             Koszt: "4 Energii",
+            Odnowienie: "raz na 10 tur na cel",
           },
+          classPathId: "classPath:mag:mag_starszej_drogi",
+          level: 13,
           mechanics: {
             cost: [
               {

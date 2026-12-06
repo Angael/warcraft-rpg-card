@@ -179,6 +179,10 @@ const data: SchoolFile = {
             amount: 4,
           },
         ],
+        cooldown: {
+          every: 4,
+          unit: "turn",
+        },
       },
     },
     {
@@ -283,6 +287,10 @@ const data: SchoolFile = {
         castTime: {
           free: true,
         },
+        cooldown: {
+          every: 1,
+          unit: "turn",
+        },
       },
     },
     {
@@ -293,16 +301,21 @@ const data: SchoolFile = {
       text: "Twój towarzysz może wykonać nagłą sztuczkę w czasie walki. Można użyć zdolności na poniższe sposoby:\n\n- Towarzysz może przeturlać się o 3 j. Jeśli wykonano z sukcesem, towarzysz odzyskuje 0,5 tury.\n\nGeneruje ataki Okazji.\n\n- Towarzysz może przemieścić się za istotę, z którą jest w zwarciu. Kolejny atak/strzał podstawowy\n\nktóry Towarzysz wyprowadzi w cel za który się przemieścił, będzie niemożliwy do zniweczenia [[reakcją|keyword:reakcja_2]].\n\n- Towarzysz może zamienić się z chętnym sojusznikiem [mogącym się przemieścić] w odległości do 2 j.\n\nmiejscami. Nie generuje Ataków Okazji Sztuczki można użyć raz na 3 tury. Nie można użyć, kiedy Łowca jest nieprzytomny.",
       circle: 3,
       activation: "pasywna",
-      requirements: ["zdolność „Trik”"],
-      puCost: 0,
       fields: {
         Typ: "[[translokacja|keyword:translokacja]]",
         "Czas rzucania": "0,5 tury (Towarzysza), darmowe (Łowcy)",
         Koszt: "darmowe",
         Szansa: "CHA+30",
+        Odnowienie: "raz na 3 tury",
       },
+      requirements: ["zdolność „Trik”"],
+      puCost: 0,
       mechanics: {
         cost: [],
+        cooldown: {
+          every: 3,
+          unit: "turn",
+        },
       },
     },
   ],

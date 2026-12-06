@@ -200,6 +200,10 @@ const data: SchoolFile = {
         castTime: {
           free: true,
         },
+        cooldown: {
+          every: 1,
+          unit: "turn",
+        },
       },
     },
     {
@@ -337,7 +341,6 @@ const data: SchoolFile = {
       text: "Pasywna: Zwiększa maksymalną ilość Mocy Runicznej o 4. Za każdym razem, kiedy w promieniu 10 j. ginie istota (posiadająca duszę), generujesz dodatkowy punkt (1) Energii Runicznej. Aktywna: Chwytasz duszę wroga który stracił przytomność jednak nadal żyje, zadając jej dotkliwe obrażenia [[przebijające|keyword:przebijajace]]. Można użyć 1 raz na cel na dzień.",
       circle: 3,
       activation: "pasywna/aktywna",
-      puCost: 2,
       fields: {
         Typ: "natychmiastowe, przebijające",
         Obrażenia: "1d12+1/10 SPT [Śmierć]",
@@ -345,7 +348,9 @@ const data: SchoolFile = {
         Koszt: "2 Energii",
         Zasięg: "3",
         Szansa: "UM+20",
+        Odnowienie: "raz na dzień na cel",
       },
+      puCost: 2,
       mechanics: {
         cost: [
           {

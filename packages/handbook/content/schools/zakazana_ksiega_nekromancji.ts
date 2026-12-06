@@ -306,6 +306,7 @@ const data: SchoolFile = {
         Koszt: "6 Energii, 5 Fragmenty Duszy",
         Zasięg: "10 j.",
         Szansa: "UM",
+        Odnowienie: "raz na 4 tury [2 tury w razie porażki]",
       },
       mechanics: {
         cost: [

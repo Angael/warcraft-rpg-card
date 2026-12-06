@@ -160,8 +160,26 @@ const data: PathFile = {
           name: "Zalesianie",
           page: 129,
           text: "na początku każdej tury na wybranym polu w zasięgu do 3 j. od Druida może wyrosnąć nieaktywna Sadzonka. Efekt ten trwa 5 tur. Można użyć go raz na godzinę jako darmowej akcji typu „Inne”. Rzut na obudzenie Sadzonki w zakresie trafienia krytycznego daje jej dodatkowo 0,5 tury w najbliższej turze.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Zasięg: "3 j.",
+            Odnowienie: "raz na godzinę",
+          },
           classPathId: "classPath:druid:mowca_lasu",
           level: 8,
+          mechanics: {
+            range: {
+              base: 3,
+            },
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
+          },
         },
         {
           id: "pathOption:druid:mowca_lasu:8:szybkie_ukorzenienie",
@@ -262,6 +280,10 @@ const data: PathFile = {
           name: "Rozsiewanie",
           page: 129,
           text: "otrzymujesz zdolność „Nasionka”. „Rzut Sadzonką”, ataki podstawowe Sadzonek i Drzewców nakładają na cel ładunek „Nasionek”. Ataki podstawowe Druida nakładają 2 ładunki „Nasionek” przy zadaniu obrażeń celowi (wykonano rzut na obrażenia). Raz na 4 tury, jako akcje darmową, możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by nałożyć po 4 ładunki „Nasionek” na wszystkie istoty na obszarze [[rozbłysku|keyword:rozblysk]] wokół niej.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na 4 tury",
+          },
           classPathId: "classPath:druid:mowca_lasu",
           level: 19,
           grants: [
@@ -270,6 +292,15 @@ const data: PathFile = {
               abilityId: "ability:odnowienie:nasionka",
             },
           ],
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 4,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:druid:mowca_lasu:19:namaszczenie_matecznika",
@@ -277,8 +308,17 @@ const data: PathFile = {
           name: "Namaszczenie Matecznika",
           page: 129,
           text: "przy użyciu „Daru Dzikich Ostępów”, jego efekt obejmuje również Druida. W czasie trwania tej zdolności, obrażenia „Drewnianego Młota” zwiększają się do 3+1/10 SPT, jak również przy zadaniu obrażeń (wykonano rzut na obrażenia) przywołują 1 Sadzonkę w zasięgu do 5j. Raz na 4 tury, możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by móc wykonać nadliczbową akcję reakcji w tej turze.",
+          fields: {
+            Odnowienie: "raz na 4 tury",
+          },
           classPathId: "classPath:druid:mowca_lasu",
           level: 19,
+          mechanics: {
+            cooldown: {
+              every: 4,
+              unit: "turn",
+            },
+          },
         },
         {
           id: "pathOption:druid:mowca_lasu:19:forma_pradrzewca",
@@ -286,8 +326,21 @@ const data: PathFile = {
           name: "Forma Pradrzewca",
           page: 129,
           text: "w formie Drzewca przyjmujesz rozmiar duży, zwiększa bonus do Życia do +12, a zasięg ruchów wynosi stałe, niemodyfikowalne 2/4/6. Obrażenia zwiększają się do 1d8+1/15 SPT, a „Drewniany Młot” sprawia, że atak nim wzmocniony w zakresie trafienia krytycznego powoduje [[Ogłuszenie|keyword:ogluszenie_x]] (0). Ponadto, raz na 4 tury (jako akcja darmowa) możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by odzyskać 2d4+1/10 STA Życia.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na 4 tury",
+          },
           classPathId: "classPath:druid:mowca_lasu",
           level: 19,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 4,
+              unit: "turn",
+            },
+          },
         },
       ],
     },

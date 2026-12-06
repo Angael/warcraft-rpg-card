@@ -348,9 +348,22 @@ const data: PathFile = {
           name: "Przygotowany Truciciel",
           page: 92,
           text: "podwaja pulę [[Punktów Przygotowania|keyword:punkty_przygotowania]] zapewnianą przez „Zestaw Małego Alchemika”. Na początku walki możesz zużyć 1 punkt Przygotowania, by zatruć do 4 broni (swoich lub sojuszników w zasięgu do 10 j.) dowolnymi truciznami. Zdolność ta nie pobiera trucizn z twojego ekwipunku. Zdolności można użyć raz na dzień.",
+          fields: {
+            Koszt: "1 Punkt Przygotowania",
+            Zasięg: "10 j.",
+          },
           classPathId: "classPath:lotr:truciciel",
           level: 21,
           mechanics: {
+            cost: [
+              {
+                resource: "preparation",
+                amount: 1,
+              },
+            ],
+            range: {
+              base: 10,
+            },
             cooldown: {
               every: 1,
               unit: "day",

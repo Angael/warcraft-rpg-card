@@ -86,7 +86,15 @@ const data: RaceFile = {
           name: "Ochrona Przodków",
           page: 28,
           text: "prosisz przodków o pomoc. Generujesz 1d6+2 punktów Energii / Gniewu i zwiększasz swoją Odporność na Magię o 5 do początku swojej kolejnej tury. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne”.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+          },
           mechanics: {
+            castTime: {
+              free: true,
+            },
             cooldown: {
               every: 1,
               unit: "hour",
@@ -201,7 +209,15 @@ const data: RaceFile = {
           name: "Lok’tar Ogar!",
           page: 28,
           text: "zwiększasz szansę na sukces kolejnej akcji swojej i sojuszników o 10. Do końca swoich kolejnych tur otrzymujecie odporność na efekty kontroli tłumu. Jest to darmowa, pewna akcja „Inne”. Można użyć raz na godzinę. Można użyć jako reakcji.",
+          fields: {
+            Typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+          },
           mechanics: {
+            castTime: {
+              free: true,
+            },
             cooldown: {
               every: 1,
               unit: "hour",

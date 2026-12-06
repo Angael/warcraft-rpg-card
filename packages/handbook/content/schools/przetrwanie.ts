@@ -258,13 +258,14 @@ const data: SchoolFile = {
       text: "Zwiększa obrażenia kolejnego ataku podstawowego do 150%. Można użyć raz na 4 tury jako darmowej akcji. Bonus może się mnożyć z bonusem zapewnianym przez trafienie krytyczne i inne modyfikatory. Efekt nie działa na atak wykonany w ramach akcji „Szarża”.",
       circle: 3,
       activation: "aktywna",
-      puCost: 2,
       fields: {
         Typ: "wzmocnienie ataku",
         "Czas rzucania": "darmowe",
         Koszt: "3 Energii",
         Szansa: "pewne",
+        Odnowienie: "raz na 4 tury",
       },
+      puCost: 2,
       mechanics: {
         cost: [
           {
@@ -274,6 +275,10 @@ const data: SchoolFile = {
         ],
         castTime: {
           free: true,
+        },
+        cooldown: {
+          every: 4,
+          unit: "turn",
         },
       },
     },

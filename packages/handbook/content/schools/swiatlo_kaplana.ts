@@ -301,14 +301,15 @@ const data: SchoolFile = {
       page: 293,
       text: "Obdarza sojusznika mocą Światła. Na okres 1 tury zyskuje +5 szansy na sukces wszystkich akcji ofensywnych, a także zadaje obrażenia zwiększone o 1/20 CHA kapłana. Można użyć na celu nie częściej niż raz na 4 tury.",
       activation: "aktywna",
-      circle: 2,
       fields: {
         Typ: "wzmocnienie",
         "Czas rzucania": "0,5 tury",
         Koszt: "5 Energii",
         Zasięg: "12",
         Szansa: "UM + 10",
+        Odnowienie: "raz na 4 tury na cel",
       },
+      circle: 2,
       mechanics: {
         cost: [
           {

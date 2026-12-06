@@ -225,6 +225,9 @@ const data: PathFile = {
           name: "Pewna Ręka",
           page: 81,
           text: "maksymalnie 3 razy na dzień masz możliwość przerzucenia rzutu na atak lub [[strzał podstawowy|keyword:strzal_podstawowy]], który jest wymierzony w cel duży lub większy [rzut na trafienie lub obrażenia]. Zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wobec celów dużych lub większych o 3%.",
+          fields: {
+            Odnowienie: "3 razy na dzień",
+          },
           classPathId: "classPath:lowca:lowca_grubego_zwierza",
           level: 12,
         },

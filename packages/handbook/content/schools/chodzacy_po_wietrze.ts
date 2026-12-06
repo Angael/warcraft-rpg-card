@@ -106,14 +106,15 @@ const data: SchoolFile = {
       page: 305,
       text: "Wykonujesz przekręcenie się i przemieszczasz się na niewielki dystans. Normalnie generuje ataki okazji. Można wykonać maksymalnie 3 razy na turę. Można wykonać będąc Powalonym, jednak za połowę zasięgu.",
       activation: "aktywna",
-      circle: 1,
       fields: {
         Typ: "[[translokacja|keyword:translokacja]]",
         "Czas rzucania": "darmowe",
         Koszt: "1 Energii",
         Zasięg: "1+1/20 AGY",
         Szansa: "pewne",
+        Odnowienie: "3 razy na turę",
       },
+      circle: 1,
       mechanics: {
         cost: [
           {
@@ -200,6 +201,10 @@ const data: SchoolFile = {
         ],
         castTime: {
           turns: 0.5,
+        },
+        cooldown: {
+          every: 1,
+          unit: "turn",
         },
       },
     },
@@ -396,14 +401,15 @@ const data: SchoolFile = {
       page: 308,
       text: '„Złamanie Limitu”!] Na 3 tury [wliczając obecną] twoje zdolności wymagające wolnej ręki oraz ataki podstawowe zadają dodatkowo 1d6+1 obrażeń [[prawdziwych|keyword:prawdziwe]] [Ogień] w [[stożku|keyword:stozek]] za celem (nie wliczając celu). Efekt może aktywować się raz na turę. Podczas trwania zdolności, trafienie krytyczne akcji ofensywnej podwaja te obrażenia i skraca czas odnowienia "Ognistej Pięści" o dodatkową turę. Można użyć raz na 10 tur.',
       activation: "aktywna",
-      circle: 3,
-      puCost: 2,
       fields: {
         Typ: "wzmocnienie, [[prawdziwe|keyword:prawdziwe]]",
         "Czas rzucania": "darmowe",
         Koszt: "3 Energii, 2 kondycji",
         Szansa: "pewne",
+        Odnowienie: "raz na 10 tur",
       },
+      circle: 3,
+      puCost: 2,
       mechanics: {
         cost: [
           {
@@ -417,6 +423,10 @@ const data: SchoolFile = {
         ],
         castTime: {
           free: true,
+        },
+        cooldown: {
+          every: 10,
+          unit: "turn",
         },
       },
     },

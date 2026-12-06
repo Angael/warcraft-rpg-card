@@ -266,10 +266,31 @@ const data: PathFile = {
           classPathId: "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
           level: 16,
           activation: "zadanie",
+          fields: {
+            "Czas rzucania": "1 godzina",
+            Koszt: "2 Punkty Przygotowania",
+            Zasięg: "10 j.",
+            Odnowienie: "raz na dzień",
+          },
           quest: {
             task: "Poprowadź łącznie 5 Spotkań Loży.",
             reward:
               "Jeśli jesteś przynajmniej 10 j. od innego członka loży, wasze UM rośnie o +10, a obrażenia waszych zdolności rosną o +1 [nie kumuluje się].",
+          },
+          mechanics: {
+            cost: [
+              {
+                resource: "preparation",
+                amount: 2,
+              },
+            ],
+            range: {
+              base: 10,
+            },
+            cooldown: {
+              every: 1,
+              unit: "day",
+            },
           },
         },
       ],

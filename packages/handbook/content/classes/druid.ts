@@ -375,6 +375,20 @@ const data: ClassFile = {
           classId: "class:druid",
           level: 20,
           activation: "aktywna",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+            Odnowienie: "raz na minutę",
+          },
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "minute",
+            },
+          },
         },
       ],
     },

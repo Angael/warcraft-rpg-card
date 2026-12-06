@@ -270,8 +270,20 @@ const data: PathFile = {
           name: "Runa Popielnego Lodowca",
           page: 78,
           text: "możesz zużyć 1 punkt [[Energii|keyword:energia]], by móc wykonać nadliczbową [[akcję reakcji|keyword:reakcja]]. Można użyć 1/20 STA razy na godzinę.",
+          fields: {
+            Koszt: "1 Energii",
+            Odnowienie: "1/20 STA razy na godzinę",
+          },
           classPathId: "classPath:paladyn:rycerz_smierci",
           level: 16,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 1,
+              },
+            ],
+          },
         },
         {
           id: "pathOption:paladyn:rycerz_smierci:16:runa_upadlego_krzyzowca",
@@ -279,6 +291,9 @@ const data: PathFile = {
           name: "Runa Upadłego Krzyżowca",
           page: 78,
           text: "po rzuceniu z sukcesem „Ciosu Krzyżowca”, możesz zwiększyć wartość jego bonusu do obrażeń o 1, jak również swoją [[Odporność na Magię|keyword:odpornosc_na_magie]] o 1 (do początku następnej tury). Efekt nie kumuluje się. Można użyć 1/15 STR razy na godzinę.",
+          fields: {
+            Odnowienie: "1/15 STR razy na godzinę",
+          },
           classPathId: "classPath:paladyn:rycerz_smierci",
           level: 16,
         },
@@ -288,8 +303,17 @@ const data: PathFile = {
           name: "Runa Antymagiczna",
           page: 78,
           text: "kiedy istota w zasięgu do 10 j. rzuci zdolność „natychmiastową” lub „pocisk”, możesz zmienić jej cel na siebie (stać się centrum obszaru dla zdolności [[obszarowych|keyword:obszarowe_x]]). Można użyć 1/15 SPT razy na godzinę.",
+          fields: {
+            Zasięg: "10 j.",
+            Odnowienie: "1/15 SPT razy na godzinę",
+          },
           classPathId: "classPath:paladyn:rycerz_smierci",
           level: 16,
+          mechanics: {
+            range: {
+              base: 10,
+            },
+          },
         },
       ],
     },

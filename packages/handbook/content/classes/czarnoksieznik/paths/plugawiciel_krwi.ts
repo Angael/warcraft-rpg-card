@@ -218,8 +218,17 @@ const data: PathFile = {
           name: "Fel w żyłach",
           page: 159,
           text: "zmieniasz całą swoją krew w żyłach w płonący Fel. Przez 1/20 INT tur, wszystkie zadawane oraz otrzymywane przez Ciebie obrażenia wzrastają o 2 i otrzymujesz +10% do szansy na trafienie krytyczne. Na koniec tury twoja gorejąca krew zadaje tobie oraz istotom w zasięgu 4 j. od Ciebie 1d6+1/10 INT obrażeń, Można użyć jako darmowej akcji, raz na dobę.",
+          fields: {
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na dobę",
+          },
           classPathId: "classPath:czarnoksieznik:plugawiciel_krwi",
           level: 23,
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+          },
         },
       ],
     },

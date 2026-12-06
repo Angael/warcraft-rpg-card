@@ -107,7 +107,18 @@ const data: RaceFile = {
           text: "wydajesz przeraźliwy krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymają 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń, a ich szansa na sukces kolejnej akcji spadnie o 15. Można wykonać raz na godzinę, jako darmową, pewną akcję.",
           fields: {
             Typ: "Inne",
-            typ: "Inne",
+            "Czas rzucania": "darmowe",
+            Szansa: "pewne",
+            Odnowienie: "raz na godzinę",
+          },
+          mechanics: {
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
           },
         },
       ],

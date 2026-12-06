@@ -400,6 +400,8 @@ const data: ClassFile = {
           fields: {
             Szansa: "pewne",
             Koszt: "4 punkty Kondycji",
+            "Czas rzucania": "darmowe",
+            Odnowienie: "raz na turę",
           },
           mechanics: {
             cost: [
@@ -408,6 +410,13 @@ const data: ClassFile = {
                 amount: 4,
               },
             ],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "turn",
+            },
           },
         },
         {

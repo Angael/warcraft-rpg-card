@@ -368,6 +368,7 @@ const data: ClassFile = {
             "Czas rzucania": "1 tura",
             Szansa: "pewne",
             Koszt: "4 Energii",
+            Odnowienie: "1+1/10 SPT razy dziennie",
           },
           mechanics: {
             cost: [

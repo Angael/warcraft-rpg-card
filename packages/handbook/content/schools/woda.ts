@@ -453,6 +453,10 @@ const data: SchoolFile = {
         castTime: {
           turns: 0.5,
         },
+        cooldown: {
+          every: 4,
+          unit: "turn",
+        },
       },
     },
     {
@@ -523,7 +527,6 @@ const data: SchoolFile = {
       text: "Przywołujesz totem, który przywraca Energię wszystkim pobliskim celom. Utrzymuje się 3 tury. (licząc od kolejnej tury Szamana, do końca ostatniej tury). Można użyć raz na walkę. Totem ma 5 punktów Życia i 1 punkt [[pancerza|keyword:pancerz]].",
       circle: 3,
       activation: "aktywna",
-      puCost: 2,
       fields: {
         Typ: "[[przywołanie|keyword:przywolanie]]",
         Koszt: "4 Energii",
@@ -533,7 +536,9 @@ const data: SchoolFile = {
         Efekt:
           "Na koniec tury Szamana, totem przywraca wszystkim pobliskim (2,5 j.) istotom 1 punkt Energii.",
         "Czas działania": "3 Tury",
+        Odnowienie: "raz na walkę",
       },
+      puCost: 2,
       mechanics: {
         cost: [
           {
