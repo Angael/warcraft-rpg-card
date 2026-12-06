@@ -7,7 +7,6 @@
  */
 import { renderDamageTags } from "@/components/abilities/DamageTagText";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
-import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
 import { Badge, Chip, ChipGroup, Text, Tooltip } from "@/ui";
 import { grantSummaries } from "./grantSummary";
@@ -65,13 +64,9 @@ const AbilityTooltip = ({
 export const AbilityHoverCard = ({
   ability,
 }: {
-  ability: { id: string; name: string; isPassive: boolean };
+  ability: { id: string; name: string };
 }) => (
-  // Race books still name generated v1 ids; the text comes from the handbook.
-  <AbilityTooltip
-    abilityId={mapV1Id("abilities", ability.id) ?? ability.id}
-    name={ability.name}
-  >
+  <AbilityTooltip abilityId={ability.id} name={ability.name}>
     <Text
       size="xs"
       color="muted"

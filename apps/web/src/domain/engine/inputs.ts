@@ -9,7 +9,7 @@
  *   explicit custom grants. It never reads the grant ledger or any stored
  *   total (those are caches filled from derive()).
  * - `inputsFromV1Character`: the v1 migrator and shadow tests only. Reads a
- *   v1 record: translates label-keyed creation picks to ids and splits stored
+ *   v1 record: applies the save migration's choice mapping and splits stored
  *   totals into bought levels and hand edits ("stored minus ledger").
  *   `v1LegacySkillRanks`, `v1LegacyNumericGrants` and `v1OwnedAbilityIds` read
  *   what the v1 ledger grants, so the migrator can keep anything above the
@@ -18,19 +18,14 @@
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
 
-import { toV1ClassId } from "@/domain/character/v1IdBridge";
 import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
+import { migrateClassChoiceLabels } from "@/domain/save/v1/classChoiceLabels";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
 import type { GrantLedger, V1CharacterRecord } from "@/domain/save/v1/types";
 import { mapV1Decisions } from "@/domain/save/v1Decisions";
-import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/lib/classStartingData";
-import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import {
   CHARACTERISTICS,
@@ -47,16 +42,7 @@ import {
   isRaceId,
 } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
-import { choiceKey } from "@wrpg/handbook";
-import {
-  choiceOptionGivingAbility,
-  handbookChoiceOptions,
-  skillKeyOf,
-} from "./handbookGrants";
 import { mapV1Id } from "./idMap/idMap";
-
-/** Choice id of a class's "X lub Y" starter ability in grants.json. */
-export const STARTER_ABILITY_CHOICE = "starter_ability";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -82,11 +68,6 @@ export interface EngineInputs {
   /** Undefined until a path is picked. */
   pathId?: ClassPathId;
   characteristics: Record<Characteristic, EngineCharacteristicInput>;
-  creation: {
-    chosenStat?: Characteristic;
-    /** Ability id from the class starter choice group. */
-    chosenAbilityId?: string;
-  };
   /**
    * Picks inside handbook grant choices: option id by `choiceKey(entryId,
    * choiceId)`, e.g. `{ "class:lowca/advanced_skill": "mistrzostwo_broni_bialej" }`.
@@ -155,50 +136,6 @@ export interface V1InputsResult {
 
 const toSize = (value: string): Size =>
   SIZES.includes(value as Size) ? (value as Size) : "Średni";
-
-const isCharacteristic = (value: string): value is Characteristic =>
-  CHARACTERISTICS.includes(value as Characteristic);
-
-const v1SkillPackageLabel = (skills: { skillKey: string; rank: number }[]) =>
-  skills
-    .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
-    .join(", ");
-
-const sameSkillSet = (a: readonly string[], b: readonly string[]) =>
-  a.length === b.length && a.every((key) => b.includes(key));
-
-// v1 identifies the advanced skill package by its rendered label; the handbook
-// class choice identifies it by option id. Both name the same skills.
-const ADVANCED_SKILL_CHOICE = "advanced_skill";
-const advancedSkillPick = (
-  classId: ClassId,
-  label: string,
-): { key: string; optionId: string } | undefined => {
-  const classData = getClassStartingData(toV1ClassId(classId));
-  const v1Package = classData?.advancedSkillChoice?.options.find(
-    (option) => v1SkillPackageLabel(option) === label,
-  );
-  if (!v1Package) return undefined;
-  return advancedSkillOption(classId, v1Package);
-};
-
-const advancedSkillOption = (
-  classId: ClassId,
-  skills: readonly { skillKey: string }[],
-) => {
-  const option = handbookChoiceOptions(classId, ADVANCED_SKILL_CHOICE)?.find(
-    (candidate) =>
-      sameSkillSet(
-        candidate.grants.map((grant) =>
-          "skillId" in grant ? (skillKeyOf(grant.skillId) ?? "") : "",
-        ),
-        skills.map((grant) => grant.skillKey),
-      ),
-  );
-  return option
-    ? { key: choiceKey(classId, ADVANCED_SKILL_CHOICE), optionId: option.id }
-    : undefined;
-};
 
 const sumValues = (values: Record<string, number> | undefined) =>
   Object.values(values ?? {}).reduce((total, value) => total + value, 0);
@@ -389,51 +326,6 @@ export const v1Modifiers = (character: V1CharacterRecord): EngineModifier[] => {
   return modifiers;
 };
 
-// The class's "+2 STA lub +2 CHA" is a handbook choice (option ids are the
-// lowercase characteristic); v1 stores the pick as `chosenStat`.
-const CLASS_CHARACTERISTIC_CHOICE = "characteristic";
-const classCharacteristicPick = (
-  classId: ClassId,
-  stat: Characteristic,
-): { key: string; optionId: string } | undefined => {
-  const optionId = stat.toLowerCase();
-  const options = handbookChoiceOptions(classId, CLASS_CHARACTERISTIC_CHOICE);
-  return options?.some((option) => option.id === optionId)
-    ? { key: choiceKey(classId, CLASS_CHARACTERISTIC_CHOICE), optionId }
-    : undefined;
-};
-
-const classStarterAbilityOption = (classId: ClassId, abilityId: string) => {
-  const handbookId = mapV1Id("abilities", abilityId);
-  return handbookId
-    ? choiceOptionGivingAbility(classId, STARTER_ABILITY_CHOICE, handbookId)
-    : undefined;
-};
-
-/** Converts the wizard's class picks to handbook option IDs as they are saved. */
-export const classCreationGrantChoices = (
-  classId: ClassId,
-  stat: string,
-  starterAbilityId: string | undefined,
-  skills: readonly { skillKey: string }[],
-): Record<string, string> => {
-  const choices: Record<string, string> = {};
-  const characteristic = isCharacteristic(stat)
-    ? classCharacteristicPick(classId, stat)
-    : undefined;
-  const advanced = skills.length
-    ? advancedSkillOption(classId, skills)
-    : undefined;
-  const ability = starterAbilityId
-    ? classStarterAbilityOption(classId, starterAbilityId)
-    : undefined;
-  for (const pick of [characteristic, advanced]) {
-    if (pick) choices[pick.key] = pick.optionId;
-  }
-  if (ability) choices[choiceKey(classId, STARTER_ABILITY_CHOICE)] = ability;
-  return choices;
-};
-
 /** v1 ids of abilities a v1 save owns without having bought them. */
 export const v1OwnedAbilityIds = (character: V1CharacterRecord): string[] =>
   character.abilities.abilities
@@ -462,54 +354,10 @@ const choiceInputs = (character: Character): V1InputsResult => {
   if (!originId && character.originId) note("originId", character.originId);
   if (!pathId && character.pathId) note("pathId", character.pathId);
 
-  // Older saves store the starter ability and skill package as display labels.
-  // Resolve them only when the save has no handbook option id.
-  const choices = character.classCreationChoices;
-  if (choices.chosenStat && !isCharacteristic(choices.chosenStat)) {
-    note("chosenStat", choices.chosenStat);
-  }
-  const storedGrantChoices = character.grantChoices ?? {};
-  let chosenAbilityId: string | undefined;
-  if (
-    classId &&
-    choices.chosenAbility &&
-    !storedGrantChoices[choiceKey(classId, STARTER_ABILITY_CHOICE)]
-  ) {
-    // v1 starting data stores the pick by name (until PR C).
-    chosenAbilityId = getClassStarterAbilities(
-      toV1ClassId(classId),
-    ).choiceGroup.find((ability) => ability.name === choices.chosenAbility)?.id;
-    if (!chosenAbilityId) note("chosenAbility", choices.chosenAbility);
-  }
-  const grantChoices: Record<string, string> = {};
-  if (
-    classId &&
-    choices.advancedSkillPackage &&
-    !storedGrantChoices[choiceKey(classId, ADVANCED_SKILL_CHOICE)]
-  ) {
-    const pick = advancedSkillPick(classId, choices.advancedSkillPackage);
-    if (pick) grantChoices[pick.key] = pick.optionId;
-    else note("advancedSkillPackage", choices.advancedSkillPackage);
-  }
-  if (
-    classId &&
-    choices.chosenStat &&
-    isCharacteristic(choices.chosenStat) &&
-    !storedGrantChoices[choiceKey(classId, CLASS_CHARACTERISTIC_CHOICE)]
-  ) {
-    const pick = classCharacteristicPick(classId, choices.chosenStat);
-    if (pick) grantChoices[pick.key] = pick.optionId;
-    else note("chosenStat", choices.chosenStat);
-  }
-  // The class starter ability ("X lub Y") is a handbook choice on the class.
-  if (classId && chosenAbilityId) {
-    const option = classStarterAbilityOption(classId, chosenAbilityId);
-    if (option)
-      grantChoices[choiceKey(classId, STARTER_ABILITY_CHOICE)] = option;
-  }
+  const grantChoices = { ...character.grantChoices };
   const loa = character.raceCreationChoices?.zandalariLoa;
   if (raceId === "race:trolle_zandalari" && isZandalariLoaId(loa)) {
-    grantChoices[ZANDALARI_LOA_CHOICE_KEY] = loa;
+    grantChoices[ZANDALARI_LOA_CHOICE_KEY] ??= loa;
   }
 
   const inputs: EngineInputs = {
@@ -526,14 +374,7 @@ const choiceInputs = (character: Character): V1InputsResult => {
         return [stat, { base: value.base, development: value.development }];
       }),
     ) as Record<Characteristic, EngineCharacteristicInput>,
-    creation: {
-      chosenStat:
-        choices.chosenStat && isCharacteristic(choices.chosenStat)
-          ? choices.chosenStat
-          : undefined,
-      chosenAbilityId,
-    },
-    grantChoices: { ...grantChoices, ...storedGrantChoices },
+    grantChoices,
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
     completedAlchemyQuestIds: [...character.alchemy.completedQuestIds],
@@ -567,7 +408,14 @@ export const identityFromV1 = ({
 export const inputsFromV1Character = (
   character: V1CharacterRecord,
 ): V1InputsResult => {
-  const result = choiceInputs({ ...character, ...identityFromV1(character) });
+  const identity = identityFromV1(character);
+  const { grantChoices, unresolved } = migrateClassChoiceLabels(
+    identity.classId,
+    character.classCreationChoices,
+    character.grantChoices,
+  );
+  const result = choiceInputs({ ...character, ...identity, grantChoices });
+  result.unresolved.push(...unresolved);
   // v1 decisions name v1 options: mapped to handbook ids with the id map.
   const mapped = mapV1Decisions(
     character.pathDecisionHistory,

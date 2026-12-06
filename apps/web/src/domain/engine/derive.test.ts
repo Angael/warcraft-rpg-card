@@ -51,12 +51,14 @@ describe("derive (#35)", () => {
   it("reports an unknown alchemy quest and starter picks", () => {
     const inputs = dalinarInputs();
     inputs.completedAlchemyQuestIds = ["quest:removed"];
-    inputs.creation.chosenAbilityId = "school:removed:ability";
-    inputs.grantChoices = { "class:wojownik/advanced_skill": "removed" };
+    inputs.grantChoices = {
+      "class:wojownik/advanced_skill": "removed",
+      "class:wojownik/starter_ability": "removed",
+    };
     expect(derive(inputs).unresolvedChoices).toEqual(
       expect.arrayContaining([
         "alchemyQuest:quest:removed",
-        "class:wojownik:chosenAbility:school:removed:ability",
+        "handbook:class:wojownik/starter_ability:removed",
         "handbook:class:wojownik/advanced_skill:removed",
       ]),
     );

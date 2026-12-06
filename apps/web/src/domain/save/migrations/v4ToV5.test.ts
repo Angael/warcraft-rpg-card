@@ -1,4 +1,4 @@
-/** Verifies identity migration across real saves and checks how unknown IDs are preserved. */
+/** Verifies identity and class-choice migration across old saves. */
 import { isClassId, isClassPathId, isOriginId, isRaceId } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import { parseStoredCharacter, toPersistedCharacter } from "../persist";
@@ -48,6 +48,7 @@ describe("v4 → v5 save migration", () => {
       originId: "origin:ludzie:upadle_krolestwa",
       classId: "class:wojownik",
       pathId: "classPath:wojownik:gladiator",
+      grantChoices: { "class:wojownik/characteristic": "sta" },
     });
     expect(result.report).toEqual([]);
     expect(migrateV4ToV5(result.save, now)).toEqual(result);
@@ -92,6 +93,7 @@ it("appends unknown IDs to the existing report and preserves prefixed IDs", () =
       ...dalinar,
       originId: "origin:unlisted",
       classId: "unlisted",
+      classCreationChoices: { ...dalinar.classCreationChoices, chosenStat: "" },
     },
     now,
   );
@@ -101,5 +103,65 @@ it("appends unknown IDs to the existing report and preserves prefixed IDs", () =
   expect(result.save.migration).toEqual({
     ...dalinar.migration,
     report: [...(dalinar.migration?.report ?? []), ...result.report],
+  });
+});
+
+describe("class creation labels", () => {
+  const hunter: SaveV4 = {
+    ...dalinar,
+    classId: "lowca",
+    classCreationChoices: {
+      ...dalinar.classCreationChoices,
+      chosenStat: "",
+      chosenAbility: "Cios Mangusty",
+      advancedSkillPackage: "Mistrzostwo Broni Strzeleckiej (MBS) (2)",
+    },
+  };
+
+  it("translates a starter name and an advanced package label and keeps both labels", () => {
+    const { save, report } = migrateV4ToV5(hunter, now);
+    expect(save.grantChoices).toEqual({
+      "class:lowca/starter_ability": "cios_mangusty",
+      "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+    });
+    expect(save.classCreationChoices).toEqual(hunter.classCreationChoices);
+    expect(report).toEqual([]);
+  });
+
+  it("preserves existing grant choices", () => {
+    const stored = { "class:lowca/starter_ability": "duchowy_strzal" };
+    const { save, report } = migrateV4ToV5(
+      { ...hunter, grantChoices: stored },
+      now,
+    );
+    expect(save.grantChoices).toEqual({
+      ...stored,
+      "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+    });
+    expect(stored).toEqual({ "class:lowca/starter_ability": "duchowy_strzal" });
+    expect(report).toEqual([]);
+  });
+
+  it("keeps an unknown label and flags it in the report", () => {
+    const labels = {
+      ...hunter.classCreationChoices,
+      chosenAbility: "constructor",
+    };
+    const { save, report } = migrateV4ToV5(
+      { ...hunter, classCreationChoices: labels },
+      now,
+    );
+    expect(save.grantChoices).not.toHaveProperty("class:lowca/starter_ability");
+    expect(save.classCreationChoices).toEqual(labels);
+    expect(report).toEqual([
+      {
+        kind: "unresolvedChoice",
+        id: "chosenAbility",
+        oldValue: "constructor",
+        newValue: null,
+        action: "flagged",
+      },
+    ]);
+    expect(save.migration?.report).toContainEqual(report[0]);
   });
 });

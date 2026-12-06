@@ -33,7 +33,6 @@
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
 import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
-import { toV1ClassId } from "@/domain/character/v1IdBridge";
 import {
   calculateCharge,
   calculateMaxEnergy,
@@ -43,7 +42,6 @@ import {
   calculatePreparationPoints,
   calculateRun,
 } from "@/lib/calculations";
-import { getClassStarterAbilities } from "@/lib/classStartingData";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
   SkillKey,
@@ -331,17 +329,6 @@ const withCustomSkillRanks = (
 
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const unresolvedChoices: string[] = [];
-  const { chosenAbilityId } = inputs.creation;
-  if (inputs.classId && chosenAbilityId) {
-    const { choiceGroup } = getClassStarterAbilities(
-      toV1ClassId(inputs.classId),
-    );
-    if (!choiceGroup.some(({ id }) => id === chosenAbilityId)) {
-      unresolvedChoices.push(
-        `${inputs.classId}:chosenAbility:${chosenAbilityId}`,
-      );
-    }
-  }
   const sources = questSources(inputs, unresolvedChoices);
   const bought = new Set(inputs.boughtAbilityIds);
 

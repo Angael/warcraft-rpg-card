@@ -239,6 +239,21 @@ const migrate = (save: unknown) => {
   return character;
 };
 
+// Save v5 turns the class picks v1 stored as labels (classCreationChoices) into
+// grantChoices, so the engine no longer reads v1 starting data. The v4 fixtures
+// predate that step; these are the picks it adds (same derived sheet).
+const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
+  dalinar: { "class:wojownik/characteristic": "sta" },
+  "export-dalinar": { "class:wojownik/characteristic": "sta" },
+  zhaara: { "class:lotr/advanced_skill": "mistrzostwo_broni_strzeleckiej" },
+  "export-zhaara": {
+    "class:lotr/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+  },
+  "export-zhaara-copy": {
+    "class:lotr/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+  },
+};
+
 describe("v1 → v2 migration of the real saves (#35)", () => {
   for (const [name, save] of Object.entries(SAVES) as [
     keyof typeof SAVES,
@@ -290,6 +305,7 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
         originId: mapV1Id("origins", v4.originId) ?? v4.originId,
         classId: mapV1Id("classes", v4.classId) ?? v4.classId,
         pathId: mapV1Id("classPaths", v4.pathId) ?? v4.pathId,
+        grantChoices: { ...v4.grantChoices, ...V5_LABEL_CHOICES[name] },
       });
       await expect(
         `${JSON.stringify(latest.migration?.report, null, 2)}\n`,

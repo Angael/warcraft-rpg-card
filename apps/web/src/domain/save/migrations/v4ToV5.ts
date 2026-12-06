@@ -1,9 +1,10 @@
 /**
- * Upgrades the four character identity fields to handbook IDs.
- * Use in persist and migrateV1. Preserve and report unrecognized legacy IDs.
+ * Upgrades character identities and class creation picks to handbook IDs.
+ * Use in persist and migrateV1. Preserve and report unrecognized legacy IDs and labels.
  */
 import type { MigrationReportItem } from "@/types/saveMigration";
 import { SAVE_VERSION, type SaveV4, type SaveV5 } from "../saveV2";
+import { migrateClassChoiceLabels } from "../v1/classChoiceLabels";
 import { storedIdentityId } from "./identityId";
 
 const IDENTITY_FIELDS = {
@@ -35,6 +36,31 @@ export const migrateV4ToV5 = (
         action: "flagged",
       });
     }
+  }
+  const { grantChoices, unresolved } = migrateClassChoiceLabels(
+    next.classId,
+    save.classCreationChoices,
+    save.grantChoices,
+  );
+  next.grantChoices = grantChoices;
+  for (const { field, value } of unresolved) {
+    // A v1 save is checked before deriving the legacy grants as well.
+    if (
+      save.migration?.report.some(
+        (item) =>
+          item.kind === "unresolvedChoice" &&
+          item.id === field &&
+          item.oldValue === value,
+      )
+    )
+      continue;
+    report.push({
+      kind: "unresolvedChoice",
+      id: field,
+      oldValue: value,
+      newValue: null,
+      action: "flagged",
+    });
   }
   if (report.length > 0) {
     next.migration = save.migration
