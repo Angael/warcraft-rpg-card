@@ -59,6 +59,9 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 - Changing the save format: bump `SAVE_VERSION`; the API refuses (409) saves whose `character.schemaVersion` is older than the stored one and keeps replaced saves in `character_versions` (`apps/api/src/db.ts`).
 - Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
 
+## Deployment
+- `main` auto-deploys to production (Dokploy): whatever lands there goes live.
+
 ## Logic file headers
 - Add a short header comment at the top of every new or significantly edited logic file.
 - Include: why the file exists, where it should be used, and optionally what should not live there.
