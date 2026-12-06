@@ -80,6 +80,10 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
 - Tiers/sections of a path or advanced book hang under that path, not next to the class's own
   same-named ones (`struct-sibling-duplicate`).
 
+## Skills
+- Skill `ranks[]` can carry an incremental chance bonus as `bonus` (non-negative number, omit when unspecified).
+- `bonus` is the chance (or UM for Sztuka Magiczna) a rank adds; MBB/MBS/SM use 10 per rank (PDF p.15: rank × 10; SM's scale is not printed, kept at 10 like MBB/MBS).
+
 ## Grants (engine rule data)
 What a race, origin, class, path option, talent or ability gives a character lives in
 `packages/handbook/grants.json`, keyed by entry id (types and semantics: `src/grants.ts`). It is

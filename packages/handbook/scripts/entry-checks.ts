@@ -242,11 +242,17 @@ export function entryIssues(e: HandbookEntry, byId: Index): string[] {
         e.ranks !== undefined &&
         !(
           Array.isArray(e.ranks) &&
-          e.ranks.every((r) => Number.isInteger(r?.rank) && isStr(r?.text))
+          e.ranks.every(
+            (r) =>
+              Number.isInteger(r?.rank) &&
+              isStr(r?.text) &&
+              (r.bonus === undefined ||
+                (Number.isFinite(r.bonus) && r.bonus >= 0)),
+          )
         )
       )
         out.push(
-          "shape-ranks: ranks must be { rank: integer, text: string }[]",
+          "shape-ranks: ranks must be { rank: integer, text: string, bonus?: non-negative number }[]",
         );
       break;
     case "creature":

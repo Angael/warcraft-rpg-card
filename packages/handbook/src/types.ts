@@ -240,7 +240,7 @@ export interface SkillEntry extends HandbookEntryBase {
   /** Characteristic abbreviations from the heading, e.g. ["INT", "CHA"]. */
   characteristics: string[];
   /** Per-rank effect text when the handbook lists ranks ("Poziom 1:", "Ranga 2"...). */
-  ranks?: { rank: number; text: string }[];
+  ranks?: { rank: number; text: string; bonus?: number }[];
 }
 
 export interface AbilitySchoolEntry extends HandbookEntryBase {

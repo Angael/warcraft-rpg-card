@@ -41,11 +41,7 @@ export const GAME_TOOLTIPS = {
     "Odporność Bohatera na straszne widoki i sytuacje. Rzut na Odwagę wykonuje się, gdy zostaniesz objęty celem zdolności ze słowem kluczowym „Strach”.",
   odwagaRownanie: "Wyliczane automatycznie: 20 + poziom + 1/2 SPT",
 
-  // Opisy umiejętności (SKILL_REFERENCES).
-  "skill:spostrzegawczosc":
-    "Wykrywanie zagrożeń, pułapek i ukrytych szczegółów otoczenia.",
-  "skill:wyczucie_aury":
-    "Pozwala wyczuwać źródła energii magicznej i aurę potężnych istot.",
+  // Skrócone opisy reakcji w panelu obrony.
   "skill:parada": "Reakcyjna obrona w zwarciu przeciw atakom i szarżom.",
   "skill:unik":
     "Reakcyjne unikanie ataków wymagających przemieszczenia na sąsiednie pole.",
@@ -53,54 +49,6 @@ export const GAME_TOOLTIPS = {
     "Odporność umysłu i utrzymanie rzucania zdolności pod presją.",
   "skill:wytrzymalosc":
     "Przeciwstawianie się efektom fizycznym działającym na ciało.",
-  "skill:ukrycie": "Skryte poruszanie i znikanie z pola widzenia przeciwników.",
-  "skill:sztuki_walki":
-    "Chwyty i techniki walki wręcz wykonywane bez użycia broni.",
-  "skill:akrobatyka":
-    "Koordynacja i zwinność: akrobacje, balans, przeciskanie przez ciasne przejścia.",
-  "skill:atletyka":
-    "Sprawność fizyczna: dźwiganie, skoki, wspinaczka i wysiłek.",
-  "skill:blefowanie":
-    "Wprowadzanie innych w błąd i kontrolowanie odbioru własnych działań.",
-  "skill:jezdziectwo":
-    "Prowadzenie i dosiadanie wierzchowców, także podczas walki.",
-  "skill:kuglarstwo":
-    "Precyzja dłoni: kradzież kieszonkowa, ukryte ruchy, sztuczki manualne.",
-  "skill:majsterkowanie":
-    "Naprawa i budowa urządzeń oraz obsługa prostych mechanizmów.",
-  "skill:mistycyzm":
-    "Wiedza o magii i religii, identyfikacja właściwości magicznych przedmiotów.",
-  "skill:odgrywanie_wystepy":
-    "Sztuka występu i ekspresji: muzyka, aktorstwo i praca z publicznością.",
-  "skill:otwieranie_zamkow":
-    "Pokonywanie zamków i zabezpieczeń bez użycia klucza.",
-  "skill:pierwsza_pomoc_medycyna":
-    "Opatrywanie ran, leczenie oraz wiedza medyczna o chorobach i lekarstwach.",
-  "skill:plywanie":
-    "Poruszanie się w wodzie i przeciwdziałanie zagrożeniom podczas pływania.",
-  "skill:rekodzielnictwo":
-    "Tworzenie i naprawa przedmiotów użytkowych oraz prace rzemieślnicze.",
-  "skill:przekonywanie_dyplomacja":
-    "Negocjacje, mediacje i wpływanie na decyzje rozmówców argumentacją lub charyzmą.",
-  "skill:przeszukiwanie":
-    "Wyszukiwanie śladów, ukrytych obiektów i cennych zasobów w otoczeniu.",
-  "skill:sztuka_przetrwania":
-    "Przetrwanie w terenie: orientacja, pozyskiwanie zasobów i radzenie sobie w naturze.",
-  "skill:targowanie": "Negocjowanie cen, warunków handlu i opłacalnych umów.",
-  "skill:wiedza_o_swiecie":
-    "Znajomość historii, geografii i realiów świata przydatna w eksploracji i interakcjach.",
-  "skill:zastraszanie_przesluchiwanie":
-    "Wywieranie presji psychicznej i wymuszanie informacji lub posłuszeństwa.",
-  "skill:zbieranie_informacji":
-    "Pozyskiwanie użytecznych informacji z rozmów, kontaktów i obserwacji.",
-  "skill:zegluga_nawigacja":
-    "Prowadzenie jednostek pływających i wyznaczanie kursu na akwenach.",
-  "skill:mistrzostwo_broni_bialej":
-    "Premia do działań opartych o walkę wręcz i broń białą.",
-  "skill:mistrzostwo_broni_strzeleckiej":
-    "Premia do działań opartych o broń strzelecką i dystansową.",
-  "skill:sztuka_magiczna":
-    "Premia do umiejętności magicznych i skuteczniejszego władania magią.",
 
   trafienieKrytyczne:
     "Szansa na trafienie krytyczne.\n\nRównanie: 10 + 1/5 PER",

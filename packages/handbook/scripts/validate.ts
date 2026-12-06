@@ -395,7 +395,7 @@ if (!only.size && grantsPath && !process.env.HANDBOOK_DATA) {
     errors.push(
       "abilities.json: stale; run node packages/handbook/scripts/fill-mechanics.ts",
     );
-  // The sheet's eager ability text index (ability-text.json) must match the entries.
+  // The sheet's eager ability and skill text index (ability-text.json) must match the entries.
   const textPath = path.join(pkg, "ability-text.json");
   const expectedText = serializeAbilityTextIndex(
     buildAbilityTextIndex(allEntries.map(({ e }) => e)),
