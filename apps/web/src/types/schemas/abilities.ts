@@ -38,7 +38,9 @@ export interface Abilities {
   /** Books the engine opened (handbook `abilitySchool:` ids). */
   unlockedClassAbilitySchools: `abilitySchool:${string}`[];
   /** Highest circle per book above the default (handbook ids). */
-  unlockedClassAbilityCircles: Partial<Record<`abilitySchool:${string}`, number>>;
+  unlockedClassAbilityCircles: Partial<
+    Record<`abilitySchool:${string}`, number>
+  >;
 }
 
 // Helper to create default abilities

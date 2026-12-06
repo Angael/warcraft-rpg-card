@@ -70,7 +70,9 @@ describe("unlocks and ability modifications (#35)", () => {
     inputs.pathDecisions = inputs.pathDecisions.filter(
       (decision) => decision.level !== 1,
     );
-    expect(derive(inputs).unlockedSchools["abilitySchool:powietrze"]).toBeUndefined();
+    expect(
+      derive(inputs).unlockedSchools["abilitySchool:powietrze"],
+    ).toBeUndefined();
   });
 
   it("keeps a v1-owned ability nobody grants as a labelled legacy source", () => {

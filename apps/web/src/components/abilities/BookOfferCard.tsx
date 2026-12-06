@@ -14,8 +14,7 @@ import { Check, Lock } from "lucide-react";
 import { memo, useMemo } from "react";
 import s from "./BookOfferCard.module.css";
 
-const formatPu = (value: number) =>
-  `${String(value).replace(".", ",")} PU`;
+const formatPu = (value: number) => `${String(value).replace(".", ",")} PU`;
 
 export const BookOfferCard = memo(function BookOfferCard({
   offer,
@@ -71,11 +70,19 @@ export const BookOfferCard = memo(function BookOfferCard({
       <AbilityRequirements requirements={ability.requirements} />
       <div className={s.foot}>
         {state.kind === "owned" ? (
-          <Badge tone="success" variant="light" leftSection={<Check size={12} />}>
+          <Badge
+            tone="success"
+            variant="light"
+            leftSection={<Check size={12} />}
+          >
             Posiadana
           </Badge>
         ) : state.kind === "locked" ? (
-          <Badge tone="neutral" variant="light" leftSection={<Lock size={12} />}>
+          <Badge
+            tone="neutral"
+            variant="light"
+            leftSection={<Lock size={12} />}
+          >
             {state.reason}
           </Badge>
         ) : (

@@ -1,6 +1,7 @@
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
+import { isHandbookAbilityId } from "@/domain/abilities/handbookAbilities";
 import { isZandalariLoaId } from "@/domain/character/zandalariLoaIds";
-import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import {
   calculateAlchemyPreparationPoints,
   calculateCharge,
@@ -300,7 +301,10 @@ const normalizeAbilityEntry = (ability: Ability): Ability => {
     typeof ability.abilityId === "string" && ability.abilityId.trim()
       ? ability.abilityId
       : undefined;
-  const catalogEntry = getAbilityCatalogEntryById(abilityId);
+  // A catalog ability (handbook id, or a v1 id the migrator maps) takes its price from the book.
+  const catalogEntry =
+    abilityId &&
+    (isHandbookAbilityId(abilityId) || mapV1Id("abilities", abilityId));
 
   return {
     abilityId,

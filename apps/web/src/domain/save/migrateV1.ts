@@ -30,6 +30,7 @@
  * Keep out: storage access, UI.
  */
 import { LEGACY_ABILITY_SOURCE, derive } from "@/domain/engine/derive";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import {
   type EngineInputs,
   inputsFromV1Character,
@@ -47,7 +48,6 @@ import type {
   SaveMigrationInfo,
 } from "@/types/saveMigration";
 import type { Ability } from "@/types/schemas";
-import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import KNOWN_V1_ABILITY_EDITS from "./knownV1AbilityEdits.json";
 import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import {

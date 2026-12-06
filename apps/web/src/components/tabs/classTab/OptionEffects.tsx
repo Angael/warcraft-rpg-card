@@ -1,6 +1,7 @@
 import { renderDamageTags } from "@/components/abilities/DamageTagText";
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
-import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
+import { handbookAbility } from "@/domain/abilities/handbookAbilities";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { PathDecisionOption } from "@/types/classProgression";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
@@ -57,7 +58,10 @@ export const AbilityHoverCard = ({
 }: {
   ability: { id: string; name: string; isPassive: boolean };
 }) => {
-  const catalogEntry = getAbilityCatalogEntryById(ability.id);
+  // Path data still names v1 ids (until PR B); the text comes from the handbook.
+  const catalogEntry = handbookAbility(
+    mapV1Id("abilities", ability.id) ?? ability.id,
+  );
   const description = catalogEntry?.description ?? "";
 
   return (

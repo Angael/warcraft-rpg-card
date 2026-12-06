@@ -3,8 +3,8 @@
  * Use in: skill point and progression summary UI.
  * Keep out: component rendering and store mutation logic.
  */
-import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
 import {
   type AlchemyRecipePuEntry,
   calculateAlchemyRecipePuSpending,

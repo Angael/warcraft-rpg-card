@@ -1,10 +1,9 @@
 import { AbilityCard } from "@/components/abilities/AbilityCard";
 import { isSpellAbility } from "@/components/abilities/abilitySpellStats";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
-import type { ResolvedAbility } from "@/lib/abilityCatalog";
+import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import type { FormulaValues } from "@/lib/formula";
 import { Stack, Text } from "@/ui";
-import { ScrollArea } from "@mantine/core";
 import { memo, useMemo } from "react";
 import s from "./AbilityList.module.css";
 
@@ -147,9 +146,9 @@ export const AbilityList = memo(function AbilityList({
 }: AbilityListProps) {
   if (scrollAreaHeight) {
     return (
-      <ScrollArea h={scrollAreaHeight} type="always" offsetScrollbars>
+      <div className={s.scroll} style={{ height: scrollAreaHeight }}>
         <AbilityListInner {...props} />
-      </ScrollArea>
+      </div>
     );
   }
 

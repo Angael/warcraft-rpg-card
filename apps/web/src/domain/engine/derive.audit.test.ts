@@ -22,12 +22,12 @@ import { parseV1Character } from "../character/persistence";
 import dalinarV2 from "../save/__fixtures__/v2-saves/dalinar.json";
 import saliV2 from "../save/__fixtures__/v2-saves/sali.json";
 import zhaaraV2 from "../save/__fixtures__/v2-saves/zhaara.json";
-import { characterFromSave } from "../save/saveV2";
 import { migrateV2ToV3 } from "../save/migrations/v2ToV3";
+import { characterFromSave } from "../save/saveV2";
 import type { SaveV2 } from "../save/saveV2";
 import { derive } from "./derive";
-import { mapV1Id } from "./idMap/idMap";
 import { collectHandbookGrants } from "./handbookGrants";
+import { mapV1Id } from "./idMap/idMap";
 import { inputsFromCharacter } from "./inputs";
 
 // The fixtures are production v2 saves (v1 ability ids): through the v2→v3 step first.

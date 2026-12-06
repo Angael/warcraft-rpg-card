@@ -81,8 +81,7 @@ export const maxCircleOf = (
 ): number => {
   const circleIii = Boolean(derived.schoolCircles[schoolId]?.parts.length);
   if (own)
-    return circleIii ||
-      !CIRCLE_III_BY_UNLOCK_CLASSES.includes(classId ?? "")
+    return circleIii || !CIRCLE_III_BY_UNLOCK_CLASSES.includes(classId ?? "")
       ? 3
       : 2;
   return circleIii ? 3 : (derived.schoolMaxCircle[schoolId] ?? 2);
@@ -97,7 +96,9 @@ export const bookSchoolIds = (
   const result = own
     .filter((id) => !lost.has(id))
     .map((schoolId) => ({ schoolId, own: true }));
-  for (const id of Object.keys(input.derived.unlockedSchools) as HandbookSchoolId[])
+  for (const id of Object.keys(
+    input.derived.unlockedSchools,
+  ) as HandbookSchoolId[])
     if (!result.some((entry) => entry.schoolId === id))
       result.push({ schoolId: id, own: own.includes(id) });
   return result;

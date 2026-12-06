@@ -6,10 +6,7 @@
  * Use in: AbilityEditorModal. Keep out: store access, access rules.
  */
 import { BookOfferCard } from "@/components/abilities/BookOfferCard";
-import {
-  type BookSection,
-  circleLabel,
-} from "@/domain/abilities/abilityBook";
+import { type BookSection, circleLabel } from "@/domain/abilities/abilityBook";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { Chip, EmptyState, SimpleGrid, Stack, Text, TextInput } from "@/ui";
 import { BookOpen, Search } from "lucide-react";
@@ -51,10 +48,14 @@ export function AbilityBookBrowser({
             return {
               ...circle,
               offers: searching
-                ? fuzzySearch(offers, query.trim(), (offer): [string, string] => [
-                    offer.ability.name,
-                    offer.ability.description,
-                  ])
+                ? fuzzySearch(
+                    offers,
+                    query.trim(),
+                    (offer): [string, string] => [
+                      offer.ability.name,
+                      offer.ability.description,
+                    ],
+                  )
                 : offers,
             };
           })
@@ -65,10 +66,7 @@ export function AbilityBookBrowser({
 
   if (sections.length === 0)
     return (
-      <EmptyState
-        icon={<BookOpen size={20} />}
-        title="Brak ksiąg"
-      >
+      <EmptyState icon={<BookOpen size={20} />} title="Brak ksiąg">
         Postać nie ma dostępu do żadnej księgi zdolności.
       </EmptyState>
     );
@@ -92,7 +90,7 @@ export function AbilityBookBrowser({
         </Chip>
       </div>
       {searching ? null : (
-        <div className={s.books} role="group" aria-label="Księgi">
+        <div className={s.books}>
           {sections.map((section) => (
             <Chip
               key={section.schoolId}
@@ -106,10 +104,7 @@ export function AbilityBookBrowser({
         </div>
       )}
       {shown.length === 0 ? (
-        <EmptyState
-          icon={<Search size={20} />}
-          title="Nic nie znaleziono"
-        >
+        <EmptyState icon={<Search size={20} />} title="Nic nie znaleziono">
           Zmień wyszukiwanie albo pokaż posiadane zdolności.
         </EmptyState>
       ) : (

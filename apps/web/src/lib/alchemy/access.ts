@@ -24,8 +24,7 @@ export const hasAlchemyCircleAccess = (
     character.classPathId !== CLASS_PATH_ID.lotr_truciciel
   )
     return true;
-  const circles =
-    deriveFromV1(character).schoolCircles[ALCHEMY_SCHOOL_ID];
+  const circles = deriveFromV1(character).schoolCircles[ALCHEMY_SCHOOL_ID];
   return (circles?.parts.length ? 3 : 2) >= circle;
 };
 
@@ -50,9 +49,7 @@ export const canLearnAlchemyRecipe = (
 const FIELD_EXPERIENCE_ABILITY_ID = `${ALCHEMY_ABILITY_PREFIX}doswiadczenie_polowe`;
 
 export const hasAlchemySchoolAccess = (character: Character): boolean => {
-  if (
-    deriveFromV1(character).unlockedSchools[ALCHEMY_SCHOOL_ID]
-  ) {
+  if (deriveFromV1(character).unlockedSchools[ALCHEMY_SCHOOL_ID]) {
     return true;
   }
 

@@ -1,5 +1,5 @@
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
-import type { ResolvedAbility } from "@/lib/abilityCatalog";
+import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AbilityList, type AbilityListItem } from "./AbilityList";
 

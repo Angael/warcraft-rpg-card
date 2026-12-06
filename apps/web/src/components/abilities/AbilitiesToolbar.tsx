@@ -1,6 +1,5 @@
-import { Button, Card, Group, IconButton } from "@/ui";
-import { TextInput } from "@mantine/core";
-import { X } from "lucide-react";
+import { Button, Card, Group, TextInput } from "@/ui";
+import { Search } from "lucide-react";
 import { memo } from "react";
 
 interface AbilitiesToolbarProps {
@@ -24,17 +23,9 @@ export const AbilitiesToolbar = memo(function AbilitiesToolbar({
           name="ability-search-toolbar"
           value={query}
           onChange={(event) => onQueryChange(event.currentTarget.value)}
-          rightSection={
-            query ? (
-              <IconButton
-                tooltip="Wyczyść wyszukiwanie"
-                size="sm"
-                onClick={() => onQueryChange("")}
-              >
-                <X size={14} />
-              </IconButton>
-            ) : null
-          }
+          type="search"
+          aria-label="Szukaj zdolności"
+          leftSection={<Search size={14} />}
         />
         <Button onClick={onOpenCreate}>Dodaj</Button>
       </Group>

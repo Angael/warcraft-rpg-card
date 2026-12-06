@@ -45,7 +45,9 @@ describe("v2 → v3 save migration", () => {
       const written = toSave(character!);
       expect(written.schemaVersion).toBe(3);
       for (const ability of written.abilities)
-        expect(ability.abilityId ?? "").not.toMatch(/^(school|race|origin|path|class):/);
+        expect(ability.abilityId ?? "").not.toMatch(
+          /^(school|race|origin|path|class):/,
+        );
     });
   }
 
@@ -64,7 +66,11 @@ describe("v2 → v3 save migration", () => {
       ),
     );
     expect(save.abilities).toEqual([
-      { abilityId: "ability:orez:prawdziwa_szarza", bought: true, helperNote: "x" },
+      {
+        abilityId: "ability:orez:prawdziwa_szarza",
+        bought: true,
+        helperNote: "x",
+      },
     ]);
     expect(save.abilityOrder).toEqual(["ability:orez:prawdziwa_szarza"]);
   });

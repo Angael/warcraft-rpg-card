@@ -1,6 +1,6 @@
 import { AbilitiesTable } from "@/components/AbilitiesTable";
 import { MagicSkillsPanel } from "@/components/MagicSkillsPanel";
-import { resolveAbility } from "@/lib/abilityCatalog";
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import { useCharacterStore } from "@/store/characterStore";
 import { Chip, Stack, UiTile } from "@/ui";
 import { Sparkles } from "lucide-react";

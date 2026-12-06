@@ -1,3 +1,4 @@
+import type { Ability } from "@/types/schemas/abilities";
 /**
  * Why: the sheet's ability catalog, read from the handbook's eager text index
  * (`@wrpg/handbook/ability-text.json`, generated, verbatim text) by handbook
@@ -21,7 +22,6 @@ import {
   abilityPuPrice,
   stripLinks,
 } from "@wrpg/handbook";
-import type { Ability } from "@/types/schemas/abilities";
 import INDEX_FILE from "@wrpg/handbook/ability-text.json";
 
 const INDEX = INDEX_FILE as unknown as AbilityTextIndex;
@@ -189,10 +189,13 @@ export const schoolAbilities = (
 };
 
 /** Class books (handbook class id → its book ids), in index order. */
-export const classSchoolIds = (
-  handbookClassId: string,
-): HandbookSchoolId[] =>
-  (Object.entries(INDEX.schools) as [HandbookSchoolId, AbilitySchoolTextEntry][])
+export const classSchoolIds = (handbookClassId: string): HandbookSchoolId[] =>
+  (
+    Object.entries(INDEX.schools) as [
+      HandbookSchoolId,
+      AbilitySchoolTextEntry,
+    ][]
+  )
     .filter(([, school]) => school.classId === handbookClassId)
     .map(([id]) => id);
 

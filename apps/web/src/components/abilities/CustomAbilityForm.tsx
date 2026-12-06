@@ -53,7 +53,7 @@ export function CustomAbilityForm({ draft, onChange }: CustomAbilityFormProps) {
             })
           }
         />
-        <Group gap="xs" role="group" aria-label="Rodzaj">
+        <Group gap="xs">
           <Chip
             active={!draft.isPassive}
             onClick={() => onChange({ ...draft, isPassive: false })}

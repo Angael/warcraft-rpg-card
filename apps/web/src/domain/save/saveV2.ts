@@ -22,9 +22,9 @@ import {
 } from "@/domain/character/characterValues";
 import {
   type DerivedCharacter,
+  type HandbookSchoolId,
   LEGACY_ABILITY_SOURCE,
   derive,
-  type HandbookSchoolId,
 } from "@/domain/engine/derive";
 import { inputsFromCharacter } from "@/domain/engine/inputs";
 import type { CharacterAlchemyState } from "@/types/alchemy";
@@ -43,10 +43,7 @@ import type {
   PendingPathDecision,
   RaceCreationChoices,
 } from "@/types/classProgression";
-import {
-  CHARACTERISTICS,
-  type Characteristic,
-} from "@/types/enums";
+import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import { createEmptyGrantLedger } from "@/types/grants/unified";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";

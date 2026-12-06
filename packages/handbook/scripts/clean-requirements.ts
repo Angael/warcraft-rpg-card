@@ -25,7 +25,7 @@ for (const f of readdirSync(dir)
       continue;
     changed++;
     if (requirements.length) e.requirements = requirements;
-    else delete e.requirements;
+    else e.requirements = undefined;
   }
   const out = `${JSON.stringify(chunk, null, 2)}\n`;
   if (out !== raw) writeFileSync(fp, out);

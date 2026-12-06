@@ -12,7 +12,7 @@
 import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy/quests";
 import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
 import { CLASS_TALENT_DEFINITIONS } from "@/data/talents/classTalentData";
-import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
+import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
 import { buildPathDecisionSourceId } from "@/lib/classPathDecisions";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import {
@@ -88,7 +88,7 @@ const getVocabulary = (): ReadonlySet<string> => {
     ...Object.values(ABILITY_SCHOOL_ID),
     ...CHARACTERISTICS,
     ...SKILL_REFERENCES.map((reference) => reference.key),
-    ...Object.keys(ABILITY_REGISTRY_BY_ID),
+    ...handbookAbilityIds(),
     ...idMapIds(),
     ...handbookGrantIds(),
     ...ruleDataOptionIds(),

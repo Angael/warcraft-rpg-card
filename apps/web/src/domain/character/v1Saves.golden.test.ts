@@ -1,3 +1,4 @@
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
 /**
  * Safety net for #35 (derive the character at runtime).
  *
@@ -20,7 +21,6 @@ import {
   getSkillBonusForRank,
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
-import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import type { Character } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import dalinar from "./__fixtures__/v1-saves/dalinar.json";

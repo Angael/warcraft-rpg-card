@@ -4,6 +4,7 @@ import { SCHOOL_ZABOJSTWO } from "@/data/abilities/classes/schools/zabojstwo";
 import { LOTR_TALENT_ABILITIES } from "@/data/abilities/classes/talents/lotr";
 import { PATH_TRUCICIEL_ABILITIES } from "@/data/abilities/paths/lotr/truciciel";
 import { PATH_GLADIATOR_ABILITIES } from "@/data/abilities/paths/wojownik/gladiator";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getClassAbilityBook } from "@/lib/classAbilityBook";
@@ -19,7 +20,6 @@ import type { PendingPathDecision } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
 import { ABILITY_SCHOOL_ID, CLASS_PATH_ID } from "@/types/enums";
 import { CLASS_ID } from "@/types/enums";
-import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { describe, expect, it } from "vitest";
 import {
   applyPathDecisionSelection,
@@ -347,8 +347,10 @@ describe("classPathDecisions", () => {
       applied.abilities.abilities.some(
         (ability) =>
           ability.abilityId ===
-            mapV1Id("abilities", PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id) &&
-          (ability.grantedBySourceIds ?? []).length > 0,
+            mapV1Id(
+              "abilities",
+              PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id,
+            ) && (ability.grantedBySourceIds ?? []).length > 0,
       ),
     ).toBe(true);
 
@@ -363,14 +365,20 @@ describe("classPathDecisions", () => {
       replaced.abilities.abilities.some(
         (ability) =>
           ability.abilityId ===
-          mapV1Id("abilities", PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id),
+          mapV1Id(
+            "abilities",
+            PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id,
+          ),
       ),
     ).toBe(false);
     expect(
       replaced.abilities.abilities.some(
         (ability) =>
           ability.abilityId ===
-          mapV1Id("abilities", PATH_GLADIATOR_ABILITIES.specjalizacja_miecze.id),
+          mapV1Id(
+            "abilities",
+            PATH_GLADIATOR_ABILITIES.specjalizacja_miecze.id,
+          ),
       ),
     ).toBe(true);
   });

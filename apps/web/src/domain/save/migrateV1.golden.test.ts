@@ -1,3 +1,4 @@
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 /**
  * Every real v1 save migrated to v2 (#35 "New save format and migrator"): the
  * 3 PR1 fixtures plus the full cloud export of 2026-12-04 (every character
@@ -20,7 +21,7 @@ import {
   parseV1Character,
 } from "@/domain/character/persistence";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
-import { resolveAbility } from "@/domain/abilities/handbookAbilities";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import {
   calculateSkillChance,
@@ -38,7 +39,6 @@ import {
 } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import { type AbilitySchoolId, CHARACTERISTICS } from "@/types/enums";
-import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { describe, expect, it } from "vitest";
 import exportDalinar from "./__fixtures__/v1-exports/dalinar.json";
 import exportSaliCopy from "./__fixtures__/v1-exports/sali-copy.json";
@@ -317,7 +317,10 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
               !getClassSchoolIds(v1.classId).includes(
                 school as AbilitySchoolId,
               ) &&
-              !((mapV1Id("schools", school) ?? school) in derived.unlockedSchools),
+              !(
+                (mapV1Id("schools", school) ?? school) in
+                derived.unlockedSchools
+              ),
           )
           .map((school) => `school:${school}`),
         ...Object.entries(v1.abilities.unlockedClassAbilityCircles)
