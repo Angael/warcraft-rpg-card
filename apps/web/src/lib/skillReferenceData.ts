@@ -5,12 +5,13 @@
  */
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import type { Characteristic } from "@/types/enums";
+import type { SkillKey } from "@/types/grants/unified";
 import type { SkillsByKey } from "@/types/schemas/skills";
 
 export type SkillCategory = "battle" | "basic" | "advanced";
 
 export interface SkillReference {
-  key: string;
+  id: SkillKey;
   name: string;
   characteristics: Characteristic[];
   category: SkillCategory;
@@ -25,75 +26,75 @@ const BASIC_BONUS_BY_RANK = [0, 10, 20, 30, 35, 40] as const;
 
 export const SKILL_REFERENCES: SkillReference[] = [
   {
-    key: "spostrzegawczosc",
+    id: "skill:spostrzegawczosc",
     name: "Spostrzegawczość",
     characteristics: ["PER"],
     category: "battle",
-    description: GAME_TOOLTIPS.spostrzegawczosc,
+    description: GAME_TOOLTIPS["skill:spostrzegawczosc"],
     bonusByRank: [0, 10, 20, 20],
   },
   {
-    key: "wyczucie-aury",
+    id: "skill:wyczucie_aury",
     name: "Wyczucie Aury",
     characteristics: ["SPT"],
     category: "battle",
-    description: GAME_TOOLTIPS["wyczucie-aury"],
+    description: GAME_TOOLTIPS["skill:wyczucie_aury"],
     bonusByRank: [0, 10, 20, 25],
   },
   {
-    key: "parada",
+    id: "skill:parada",
     name: "Parada",
     characteristics: ["WS"],
     category: "battle",
-    description: GAME_TOOLTIPS.parada,
+    description: GAME_TOOLTIPS["skill:parada"],
     bonusByRank: [0, 10, 20, 20],
   },
   {
-    key: "unik",
+    id: "skill:unik",
     name: "Unik",
     characteristics: ["AGY"],
     category: "battle",
-    description: GAME_TOOLTIPS.unik,
+    description: GAME_TOOLTIPS["skill:unik"],
     bonusByRank: [0, 10, 15, 15],
   },
   {
-    key: "wytrzymalosc",
+    id: "skill:wytrzymalosc",
     name: "Wytrzymałość",
     characteristics: ["STA"],
     category: "battle",
-    description: GAME_TOOLTIPS.wytrzymalosc,
+    description: GAME_TOOLTIPS["skill:wytrzymalosc"],
     bonusByRank: [0, 10, 20, 20],
   },
   {
-    key: "koncentracja",
+    id: "skill:koncentracja",
     name: "Koncentracja",
     characteristics: ["SPT"],
     category: "battle",
-    description: GAME_TOOLTIPS.koncentracja,
+    description: GAME_TOOLTIPS["skill:koncentracja"],
     bonusByRank: [0, 10, 20, 20],
   },
   {
-    key: "ukrycie",
+    id: "skill:ukrycie",
     name: "Ukrycie",
     characteristics: ["AGY"],
     category: "battle",
-    description: GAME_TOOLTIPS.ukrycie,
+    description: GAME_TOOLTIPS["skill:ukrycie"],
     bonusByRank: [0, 10, 20, 20],
   },
   {
-    key: "sztuki-walki",
+    id: "skill:sztuki_walki",
     name: "Sztuki Walki",
     characteristics: ["WS"],
     category: "battle",
-    description: GAME_TOOLTIPS["sztuki-walki"],
+    description: GAME_TOOLTIPS["skill:sztuki_walki"],
     bonusByRank: [0, 10, 20, 30],
   },
   {
-    key: "akrobatyka",
+    id: "skill:akrobatyka",
     name: "Akrobatyka",
     characteristics: ["AGY"],
     category: "basic",
-    description: GAME_TOOLTIPS.akrobatyka,
+    description: GAME_TOOLTIPS["skill:akrobatyka"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -104,11 +105,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "atletyka",
+    id: "skill:atletyka",
     name: "Atletyka",
     characteristics: ["STR"],
     category: "basic",
-    description: GAME_TOOLTIPS.atletyka,
+    description: GAME_TOOLTIPS["skill:atletyka"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -119,11 +120,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "blefowanie",
+    id: "skill:blefowanie",
     name: "Blefowanie",
     characteristics: ["CHA"],
     category: "basic",
-    description: GAME_TOOLTIPS.blefowanie,
+    description: GAME_TOOLTIPS["skill:blefowanie"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -134,11 +135,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "jezdziectwo",
+    id: "skill:jezdziectwo",
     name: "Jeździectwo",
     characteristics: ["AGY"],
     category: "basic",
-    description: GAME_TOOLTIPS.jezdziectwo,
+    description: GAME_TOOLTIPS["skill:jezdziectwo"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "Poziom 1: Pozwala powozić i jeździć wierzchem.",
@@ -149,11 +150,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "kuglarstwo",
+    id: "skill:kuglarstwo",
     name: "Kuglarstwo",
     characteristics: ["AGY"],
     category: "basic",
-    description: GAME_TOOLTIPS.kuglarstwo,
+    description: GAME_TOOLTIPS["skill:kuglarstwo"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -164,12 +165,12 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "majsterkowanie",
+    id: "skill:majsterkowanie",
     name: "Majsterkowanie",
     // p.183 "Majsterkowanie [AGY]" (wiki skill:majsterkowanie): AGY only.
     characteristics: ["AGY"],
     category: "basic",
-    description: GAME_TOOLTIPS.majsterkowanie,
+    description: GAME_TOOLTIPS["skill:majsterkowanie"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -180,11 +181,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "mistycyzm",
+    id: "skill:mistycyzm",
     name: "Mistycyzm",
     characteristics: ["INT"],
     category: "basic",
-    description: GAME_TOOLTIPS.mistycyzm,
+    description: GAME_TOOLTIPS["skill:mistycyzm"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "Poziom 1: Pozwala identyfikować przedmioty magiczne.",
@@ -195,11 +196,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "odgrywanie",
+    id: "skill:odgrywanie_wystepy",
     name: "Odgrywanie & Występy",
     characteristics: ["CHA"],
     category: "basic",
-    description: GAME_TOOLTIPS.odgrywanie,
+    description: GAME_TOOLTIPS["skill:odgrywanie_wystepy"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -210,11 +211,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "otwieranie-zamkow",
+    id: "skill:otwieranie_zamkow",
     name: "Otwieranie zamków",
     characteristics: ["PER"],
     category: "basic",
-    description: GAME_TOOLTIPS["otwieranie-zamkow"],
+    description: GAME_TOOLTIPS["skill:otwieranie_zamkow"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -225,11 +226,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "pierwsza-pomoc",
+    id: "skill:pierwsza_pomoc_medycyna",
     name: "Pierwsza pomoc & Medycyna",
     characteristics: ["INT"],
     category: "basic",
-    description: GAME_TOOLTIPS["pierwsza-pomoc"],
+    description: GAME_TOOLTIPS["skill:pierwsza_pomoc_medycyna"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -240,11 +241,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "plywanie",
+    id: "skill:plywanie",
     name: "Pływanie",
     characteristics: ["STA"],
     category: "basic",
-    description: GAME_TOOLTIPS.plywanie,
+    description: GAME_TOOLTIPS["skill:plywanie"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -255,11 +256,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "rekodzielnictwo",
+    id: "skill:rekodzielnictwo",
     name: "Rękodzielnictwo",
     characteristics: ["INT"],
     category: "basic",
-    description: GAME_TOOLTIPS.rekodzielnictwo,
+    description: GAME_TOOLTIPS["skill:rekodzielnictwo"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -270,11 +271,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "przekonywanie",
+    id: "skill:przekonywanie_dyplomacja",
     name: "Przekonywanie & Dyplomacja",
     characteristics: ["INT", "CHA"],
     category: "basic",
-    description: GAME_TOOLTIPS.przekonywanie,
+    description: GAME_TOOLTIPS["skill:przekonywanie_dyplomacja"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -285,11 +286,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "przeszukiwanie",
+    id: "skill:przeszukiwanie",
     name: "Przeszukiwanie",
     characteristics: ["PER"],
     category: "basic",
-    description: GAME_TOOLTIPS.przeszukiwanie,
+    description: GAME_TOOLTIPS["skill:przeszukiwanie"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -300,11 +301,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "sztuka-przetrwania",
+    id: "skill:sztuka_przetrwania",
     name: "Sztuka Przetrwania",
     characteristics: ["STA"],
     category: "basic",
-    description: GAME_TOOLTIPS["sztuka-przetrwania"],
+    description: GAME_TOOLTIPS["skill:sztuka_przetrwania"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -315,11 +316,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "targowanie",
+    id: "skill:targowanie",
     name: "Targowanie",
     characteristics: ["CHA"],
     category: "basic",
-    description: GAME_TOOLTIPS.targowanie,
+    description: GAME_TOOLTIPS["skill:targowanie"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -330,11 +331,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "wiedza-o-swiecie",
+    id: "skill:wiedza_o_swiecie",
     name: "Wiedza o Świecie",
     characteristics: ["INT"],
     category: "basic",
-    description: GAME_TOOLTIPS["wiedza-o-swiecie"],
+    description: GAME_TOOLTIPS["skill:wiedza_o_swiecie"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -345,11 +346,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "zastraszanie",
+    id: "skill:zastraszanie_przesluchiwanie",
     name: "Zastraszanie & Przesłuchiwanie",
     characteristics: ["CHA", "STR"],
     category: "basic",
-    description: GAME_TOOLTIPS.zastraszanie,
+    description: GAME_TOOLTIPS["skill:zastraszanie_przesluchiwanie"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -360,11 +361,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "zbieranie-informacji",
+    id: "skill:zbieranie_informacji",
     name: "Zbieranie Informacji",
     characteristics: ["CHA", "INT"],
     category: "basic",
-    description: GAME_TOOLTIPS["zbieranie-informacji"],
+    description: GAME_TOOLTIPS["skill:zbieranie_informacji"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -375,11 +376,11 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "zegluga",
+    id: "skill:zegluga_nawigacja",
     name: "Żegluga & Nawigacja",
     characteristics: ["PER"],
     category: "basic",
-    description: GAME_TOOLTIPS.zegluga,
+    description: GAME_TOOLTIPS["skill:zegluga_nawigacja"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -390,27 +391,27 @@ export const SKILL_REFERENCES: SkillReference[] = [
     ],
   },
   {
-    key: "mbb",
+    id: "skill:mistrzostwo_broni_bialej",
     name: "Mistrzostwo Broni Białej (MBB)",
     characteristics: [],
     category: "advanced",
-    description: GAME_TOOLTIPS.mbb,
+    description: GAME_TOOLTIPS["skill:mistrzostwo_broni_bialej"],
     bonusByRank: [0, 10, 20, 30],
   },
   {
-    key: "mbs",
+    id: "skill:mistrzostwo_broni_strzeleckiej",
     name: "Mistrzostwo Broni Strzeleckiej (MBS)",
     characteristics: [],
     category: "advanced",
-    description: GAME_TOOLTIPS.mbs,
+    description: GAME_TOOLTIPS["skill:mistrzostwo_broni_strzeleckiej"],
     bonusByRank: [0, 10, 20, 30],
   },
   {
-    key: "sm",
+    id: "skill:sztuka_magiczna",
     name: "Sztuka Magiczna (SM)",
     characteristics: [],
     category: "advanced",
-    description: GAME_TOOLTIPS.sm,
+    description: GAME_TOOLTIPS["skill:sztuka_magiczna"],
     bonusByRank: [0, 10, 20, 30],
   },
 ];
@@ -418,8 +419,8 @@ export const SKILL_REFERENCES: SkillReference[] = [
 export const SKILL_REFERENCE_BY_NAME = new Map(
   SKILL_REFERENCES.map((skill) => [skill.name, skill]),
 );
-export const SKILL_REFERENCE_BY_KEY = new Map(
-  SKILL_REFERENCES.map((skill) => [skill.key, skill]),
+export const SKILL_REFERENCE_BY_KEY = new Map<string, SkillReference>(
+  SKILL_REFERENCES.map((skill) => [skill.id, skill]),
 );
 
 export const getSkillReferenceByName = (name: string): SkillReference | null =>
@@ -430,7 +431,7 @@ export const getSkillNameByKey = (key: string): string =>
   getSkillReferenceByKey(key)?.name ?? key;
 
 export const createDefaultSkillsByKey = (): SkillsByKey =>
-  Object.fromEntries(SKILL_REFERENCES.map((skill) => [skill.key, { rank: 0 }]));
+  Object.fromEntries(SKILL_REFERENCES.map((skill) => [skill.id, { rank: 0 }]));
 
 export const getSkillRankByKey = (skills: SkillsByKey, key: string): number =>
   Math.max(0, Math.floor(skills[key]?.rank ?? 0));
@@ -441,7 +442,7 @@ export const getSkillRankByName = (
 ): number => {
   const reference = getSkillReferenceByName(name);
   if (!reference) return 0;
-  return getSkillRankByKey(skills, reference.key);
+  return getSkillRankByKey(skills, reference.id);
 };
 
 export const clampSkillRank = (

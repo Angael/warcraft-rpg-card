@@ -1,7 +1,8 @@
+import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { HandbookGrants } from "@wrpg/handbook";
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
 import { describe, expect, it } from "vitest";
-import { collectSkillGrants, skillKeyOf } from "./handbookGrants";
+import { collectSkillGrants } from "./handbookGrants";
 describe("handbook skill grants", () => {
   it("only grants skills the sheet has", () => {
     const skillIds = new Set<string>();
@@ -17,7 +18,9 @@ describe("handbook skill grants", () => {
         } else if ("skillId" in grant) skillIds.add(grant.skillId);
       }
     }
-    expect([...skillIds].filter((id) => !skillKeyOf(id))).toEqual([]);
+    expect([...skillIds].filter((id) => !getSkillReferenceByKey(id))).toEqual(
+      [],
+    );
   });
 
   it("combines ranks by max and increases by sum, per source", () => {
@@ -40,15 +43,15 @@ describe("handbook skill grants", () => {
       ],
       {},
     );
-    expect(result.ranks.parada).toEqual([
+    expect(result.ranks["skill:parada"]).toEqual([
       { sourceId: "class", amount: 1 },
       { sourceId: "path", amount: 2 },
     ]);
     // A talent reached again as an owned ability counts once, as the talent.
-    expect(result.increases.atletyka).toEqual([
+    expect(result.increases["skill:atletyka"]).toEqual([
       { sourceId: "talent", amount: 1 },
     ]);
-    expect(result.increases.majsterkowanie).toEqual([
+    expect(result.increases["skill:majsterkowanie"]).toEqual([
       { sourceId: "path", amount: 1 },
     ]);
     // Only the class's "+2 STA lub +2 CHA", which has no pick here.
@@ -60,7 +63,7 @@ describe("handbook skill grants", () => {
       [{ sourceId: "race:murloki", entryId: "race:murloki" }],
       {},
     );
-    expect(viaRace.ranks.plywanie).toEqual([
+    expect(viaRace.ranks["skill:plywanie"]).toEqual([
       { sourceId: "ability:murloki:jak_ryba_w_wodzie", amount: 3 },
     ]);
     const owned = collectSkillGrants(
@@ -84,14 +87,16 @@ describe("handbook skill grants", () => {
     const picked = collectSkillGrants(lowca, {
       "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
     });
-    expect(picked.ranks.mbs).toEqual([{ sourceId: "class:lowca", amount: 2 }]);
-    expect(picked.ranks.mbb).toBeUndefined();
+    expect(picked.ranks["skill:mistrzostwo_broni_strzeleckiej"]).toEqual([
+      { sourceId: "class:lowca", amount: 2 },
+    ]);
+    expect(picked.ranks["skill:mistrzostwo_broni_bialej"]).toBeUndefined();
     expect(picked.unresolved).toEqual([]);
     const stale = collectSkillGrants(lowca, {
       "class:lowca/advanced_skill": "removed",
       "ability:gone/loa": "gonk",
     });
-    expect(stale.ranks.mbs).toBeUndefined();
+    expect(stale.ranks["skill:mistrzostwo_broni_strzeleckiej"]).toBeUndefined();
     expect(stale.unresolved).toEqual([
       "class:lowca/advanced_skill:removed",
       "ability:gone/loa:gonk",

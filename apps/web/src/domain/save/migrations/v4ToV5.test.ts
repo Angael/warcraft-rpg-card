@@ -24,7 +24,7 @@ describe("v4 → v5 save migration", () => {
       if (!character) return;
       const { character: save, meta } = toPersistedCharacter(character, now);
       expect(meta.schemaVersion).toBe(SAVE_VERSION);
-      expect(save.schemaVersion).toBe(5);
+      expect(save.schemaVersion).toBe(SAVE_VERSION);
       expect(isRaceId(save.raceId)).toBe(true);
       expect(isClassId(save.classId)).toBe(true);
       expect(save.originId === "" || isOriginId(save.originId)).toBe(true);

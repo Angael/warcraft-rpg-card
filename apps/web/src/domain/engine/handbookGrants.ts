@@ -12,7 +12,7 @@
  * Use in: derive.ts (skill grants), inputs.ts (translating a v1 pick into a choice option id).
  * Keep out: rank arithmetic (./skills.ts), id translation (./idMap), v1 rule data.
  */
-import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
+import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
 import {
   GRANT_CHARACTERISTICS,
@@ -27,7 +27,6 @@ import {
   isStatGrant,
 } from "@wrpg/handbook";
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
-import { mapV1Id } from "./idMap/idMap";
 import type { SkillContribution } from "./skills";
 
 const GRANTS = (GRANTS_FILE as HandbookGrants).grants;
@@ -41,14 +40,6 @@ const ENTRY_GRANTED_ABILITIES: ReadonlySet<string> = new Set(
         )
       : [],
   ),
-);
-
-/** Handbook skill id → the skill key the sheet and saves use. */
-const SKILL_KEY_BY_HANDBOOK_ID: ReadonlyMap<string, SkillKey> = new Map(
-  SKILL_REFERENCES.flatMap((reference) => {
-    const handbookId = mapV1Id("skills", reference.key);
-    return handbookId ? [[handbookId, reference.key] as const] : [];
-  }),
 );
 
 /** The handbook grants of one entry ([] when it has none). */
@@ -76,10 +67,6 @@ export const choiceOptionGivingAbility = (
       (grant) => grant.kind === "ability" && grant.abilityId === abilityId,
     ),
   )?.id;
-
-/** Skill key of a handbook skill id (undefined when the sheet has no such skill). */
-export const skillKeyOf = (handbookSkillId: string): SkillKey | undefined =>
-  SKILL_KEY_BY_HANDBOOK_ID.get(handbookSkillId);
 
 /** An entry the character has, and the breakdown source its grants show under. */
 export interface GrantedEntry {
@@ -295,7 +282,7 @@ export const collectSkillGrants = (
       grant.kind !== "skillChance"
     )
       continue;
-    const skillKey = skillKeyOf(grant.skillId);
+    const skillKey = getSkillReferenceByKey(grant.skillId)?.id;
     if (!skillKey) {
       result.unresolved.push(`skill:${grant.skillId}`);
       continue;

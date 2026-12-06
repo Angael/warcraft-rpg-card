@@ -11,6 +11,7 @@
  */
 import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy/quests";
 import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
+import ID_MAP from "@/domain/save/v1/idMap.generated.json";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import {
   ABILITY_SCHOOL_ID,
@@ -20,7 +21,6 @@ import {
 import type { AbilityTextIndex } from "@wrpg/handbook";
 import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
-import ID_MAP from "./idMap/idMap.generated.json";
 
 const SEPARATOR = /([:/,])/;
 /** Game values (ranks, chances, maxima, levels); longer digit runs may be anything. */
@@ -73,7 +73,7 @@ const getVocabulary = (): ReadonlySet<string> => {
     ...Object.keys(CHARACTER_IDENTITIES),
     ...Object.values(ABILITY_SCHOOL_ID),
     ...CHARACTERISTICS,
-    ...SKILL_REFERENCES.map((reference) => reference.key),
+    ...SKILL_REFERENCES.map((reference) => reference.id),
     ...handbookAbilityIds(),
     ...idMapIds(),
     ...handbookGrantIds(),

@@ -32,7 +32,7 @@ export function EquipmentTab() {
   );
   const athleticsRank = getSkillRankByKey(
     useDerivedCharacter().skillRanks,
-    "atletyka",
+    "skill:atletyka",
   );
   const updateCurrency = useCharacterStore((state) => state.updateCurrency);
   const [isCurrencyModalOpen, setIsCurrencyModalOpen] = useState(false);

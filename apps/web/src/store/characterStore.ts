@@ -71,6 +71,7 @@ import type {
 } from "@/types/character";
 import { createDefaultCharacter } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
+import type { SkillKey } from "@/types/grants/unified";
 import type { ModifierTarget } from "@/types/modifiers";
 import type {
   Ability,
@@ -88,7 +89,7 @@ import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
 // The rank the sheet shows (engine, handbook grants, #35).
-const getEngineSkillRank = (character: Character, key: string): number =>
+const getEngineSkillRank = (character: Character, key: SkillKey): number =>
   deriveFromV1(character).skills[key]?.rank ?? 0;
 
 export interface ImportOptions {
@@ -153,7 +154,7 @@ interface CharacterState {
 
   // Skills
   setSkillRank: (key: string, rank: number) => void;
-  getSkillChance: (key: string) => number;
+  getSkillChance: (key: SkillKey) => number;
 
   // Equipment
   addArmor: (armor: ArmorPiece) => void;
@@ -366,7 +367,7 @@ export const useCharacterStore = create<CharacterState>()(
             equipmentArmor,
             deriveFromV1(character).armorBonus.total,
             0,
-            getEngineSkillRank(character, "wytrzymalosc"),
+            getEngineSkillRank(character, "skill:wytrzymalosc"),
           );
         },
 
@@ -376,7 +377,7 @@ export const useCharacterStore = create<CharacterState>()(
           return (
             calculateSpeed(
               derived.characteristics.AGY.total,
-              getEngineSkillRank(character, "spostrzegawczosc"),
+              getEngineSkillRank(character, "skill:spostrzegawczosc"),
             ) + derived.speed.total
           );
         },
@@ -392,7 +393,7 @@ export const useCharacterStore = create<CharacterState>()(
           ),
 
         // First tested characteristic, as the sheet's chance column (engine).
-        getSkillChance: (key: string) =>
+        getSkillChance: (key: SkillKey) =>
           deriveFromV1(get().character).skills[key]?.chances[0] ?? 0,
       };
 

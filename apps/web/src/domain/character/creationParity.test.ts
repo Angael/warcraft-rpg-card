@@ -93,13 +93,13 @@ it("keeps the derived Human Gladiator creation sheet", () => {
         "WS": 16,
       },
       "skills": {
-        "atletyka": 2,
-        "mbb": 2,
-        "parada": 1,
-        "sztuki-walki": 1,
-        "wytrzymalosc": 1,
-        "zastraszanie": 1,
-        "zbieranie-informacji": 1,
+        "skill:atletyka": 2,
+        "skill:mistrzostwo_broni_bialej": 2,
+        "skill:parada": 1,
+        "skill:sztuki_walki": 1,
+        "skill:wytrzymalosc": 1,
+        "skill:zastraszanie_przesluchiwanie": 1,
+        "skill:zbieranie_informacji": 1,
       },
     }
   `);
@@ -127,14 +127,14 @@ it("keeps the derived Zandalari creation sheet with Gonk", () => {
         "WS": 16,
       },
       "skills": {
-        "atletyka": 2,
-        "mbb": 2,
-        "mistycyzm": 1,
-        "parada": 1,
-        "sztuka-przetrwania": 1,
-        "sztuki-walki": 1,
-        "wytrzymalosc": 1,
-        "zastraszanie": 1,
+        "skill:atletyka": 2,
+        "skill:mistrzostwo_broni_bialej": 2,
+        "skill:mistycyzm": 1,
+        "skill:parada": 1,
+        "skill:sztuka_przetrwania": 1,
+        "skill:sztuki_walki": 1,
+        "skill:wytrzymalosc": 1,
+        "skill:zastraszanie_przesluchiwanie": 1,
       },
     }
   `);

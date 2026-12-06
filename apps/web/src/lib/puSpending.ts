@@ -97,14 +97,14 @@ export const calculateComputedPUSpending = (
   // or that are stranded above a gap are refunded (not in paidCost).
   const derivedSkills = deriveFromV1(character).skills;
   for (const reference of SKILL_REFERENCES) {
-    const skill = derivedSkills[reference.key];
+    const skill = derivedSkills[reference.id];
     if (!skill) continue;
     const paidCost = skill.puSpent;
     if (reference.category === "battle") battleSkills += paidCost;
     else if (reference.category === "basic") basicSkills += paidCost;
     else advancedSkills += paidCost;
     skillDetails.push({
-      skillKey: reference.key,
+      skillKey: reference.id,
       category: reference.category,
       rank: skill.baseRank,
       grantedRank: Math.min(skill.baseRank, skill.grantedRank),

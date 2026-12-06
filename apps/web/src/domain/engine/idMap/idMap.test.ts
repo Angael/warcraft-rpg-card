@@ -1,5 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import FROZEN from "@/domain/save/v1/idMap.generated.json";
+import SKILL_KEYS from "@/domain/save/v1/skillKeys.json";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { describe, expect, it } from "vitest";
 import dalinar from "../../character/__fixtures__/v1-saves/dalinar.json";
@@ -12,7 +14,6 @@ import {
   UNMAPPED,
 } from "./curated";
 import { type IdMapCategory, mapV1Id } from "./idMap";
-import FROZEN from "./idMap.generated.json";
 
 const { $comment: _comment, pathOptions, unmatched, ...mappings } = FROZEN;
 
@@ -53,10 +54,10 @@ describe("v1 → handbook id map (#35)", () => {
   });
 
   it("maps every sheet skill", () => {
-    const unmappedSkills = SKILL_REFERENCES.map(
-      (reference) => reference.key,
-    ).filter((id) => !mapV1Id("skills", id));
-    expect(unmappedSkills).toEqual([]);
+    expect(SKILL_KEYS).toEqual(FROZEN.skills);
+    expect(new Set(SKILL_REFERENCES.map(({ id }) => id))).toEqual(
+      new Set(Object.values(SKILL_KEYS)),
+    );
   });
 
   // Per category: a v1 talent option and its talent ability are meant to

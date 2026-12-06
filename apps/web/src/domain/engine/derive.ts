@@ -1,3 +1,13 @@
+import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
+import {
+  calculateCharge,
+  calculateMaxEnergy,
+  calculateMaxHealth,
+  calculateMaxStamina,
+  calculateMovement,
+  calculatePreparationPoints,
+  calculateRun,
+} from "@/lib/calculations";
 /**
  * Why: pure derive(inputs) for #35. Rebuilds every grant from the player's
  * choices (race, origin, class creation picks, path and talent decisions,
@@ -32,16 +42,7 @@
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
-import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
-import {
-  calculateCharge,
-  calculateMaxEnergy,
-  calculateMaxHealth,
-  calculateMaxStamina,
-  calculateMovement,
-  calculatePreparationPoints,
-  calculateRun,
-} from "@/lib/calculations";
+import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
   SkillKey,
@@ -314,13 +315,14 @@ export const LEGACY_SKILL_GRANT_SOURCE = LEGACY_GRANT_SOURCE;
 /** Adds the explicit custom skill grants (kept v1 grants) as grants from LEGACY_GRANT_SOURCE. */
 const withCustomSkillRanks = (
   ranks: Record<SkillKey, SkillContribution[]>,
-  custom: Record<SkillKey, number>,
+  custom: Record<string, number>,
 ): Record<SkillKey, SkillContribution[]> => {
   const result = { ...ranks };
   for (const [key, rank] of Object.entries(custom)) {
-    if (Math.floor(rank) <= 0) continue;
-    result[key] = [
-      ...(ranks[key] ?? []),
+    const id = getSkillReferenceByKey(key)?.id;
+    if (!id || Math.floor(rank) <= 0) continue;
+    result[id] = [
+      ...(ranks[id] ?? []),
       { sourceId: LEGACY_GRANT_SOURCE, amount: Math.floor(rank) },
     ];
   }
@@ -576,12 +578,13 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
-  const skillChance: Record<SkillKey, Breakdown> = {};
-  for (const [key, parts] of Object.entries(handbookSkills.chances)) {
-    skillChance[key] = emptyBreakdown();
-    for (const part of parts)
-      addPart(skillChance[key], part.sourceId, part.amount);
-  }
+  const skillChance = Object.fromEntries(
+    Object.entries(handbookSkills.chances).map(([id, parts]) => {
+      const breakdown = emptyBreakdown();
+      for (const part of parts) addPart(breakdown, part.sourceId, part.amount);
+      return [id, breakdown];
+    }),
+  );
   const skills: Record<SkillKey, DerivedSkill> = deriveSkills({
     grants: withCustomSkillRanks(
       handbookSkills.ranks,
@@ -628,8 +631,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       },
       stamina: {
         max: floorNonNegative(
-          calculateMaxStamina(total("STA"), skills.atletyka?.rank ?? 0) +
-            staminaBonus.total,
+          calculateMaxStamina(
+            total("STA"),
+            skills["skill:atletyka"]?.rank ?? 0,
+          ) + staminaBonus.total,
         ),
         bonus: staminaBonus,
       },

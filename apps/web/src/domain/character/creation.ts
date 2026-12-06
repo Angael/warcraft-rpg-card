@@ -12,10 +12,7 @@ import {
 } from "@/data/starterKits";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { classFreeBasicPu } from "@/domain/character/creationOptions";
-import {
-  handbookChoiceOptions,
-  skillKeyOf,
-} from "@/domain/engine/handbookGrants";
+import { handbookChoiceOptions } from "@/domain/engine/handbookGrants";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
@@ -104,8 +101,7 @@ const classCreationLabels = (
   );
   const skills = (picked("advanced_skill")?.grants ?? []).flatMap((grant) => {
     if (grant.kind !== "skillRank") return [];
-    const key = skillKeyOf(grant.skillId);
-    return key ? [`${getSkillNameByKey(key)} (${grant.rank})`] : [];
+    return [`${getSkillNameByKey(grant.skillId)} (${grant.rank})`];
   });
   return {
     chosenStat: stat,

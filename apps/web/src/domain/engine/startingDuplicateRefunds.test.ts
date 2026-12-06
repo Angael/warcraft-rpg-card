@@ -28,7 +28,7 @@ const createSethrakRogue = () =>
 describe("starting duplicate skill refunds", () => {
   it("refunds Sethrak + Łotr duplicate Unik (battle) into general PU", () => {
     const character = createSethrakRogue();
-    expect(character.skills.unik.rank).toBe(1);
+    expect(character.skills["skill:unik"].rank).toBe(1);
     expect(deriveFromV1(character).startingDuplicateRefunds).toEqual({
       basic: 0,
       general: 1,
@@ -73,7 +73,7 @@ describe("starting duplicate skill refunds", () => {
     };
     // Ranks are derived (#35): read them from the engine, not the stored cache.
     const rank = (character: typeof granted) =>
-      deriveFromV1(character).skills.parada?.rank;
+      deriveFromV1(character).skills["skill:parada"]?.rank;
     expect(rank(granted)).toBe(2);
     expect(deriveFromV1(granted).startingDuplicateRefunds.general).toBe(1);
 

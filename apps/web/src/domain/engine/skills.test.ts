@@ -1,4 +1,5 @@
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 import {
   calculateSkillChance,
   getCharacteristicTotal,
@@ -53,18 +54,20 @@ const load = (save: unknown) => {
 describe("deriveSkills (#35 skills slice)", () => {
   it("follows a grant change", () => {
     const one = deriveSkills(
-      skillsInputs({ grants: { parada: [{ sourceId: "a", amount: 1 }] } }),
-    ).parada;
+      skillsInputs({
+        grants: { "skill:parada": [{ sourceId: "a", amount: 1 }] },
+      }),
+    )["skill:parada"];
     const two = deriveSkills(
       skillsInputs({
         grants: {
-          parada: [
+          "skill:parada": [
             { sourceId: "a", amount: 1 },
             { sourceId: "b", amount: 2 },
           ],
         },
       }),
-    ).parada;
+    )["skill:parada"];
     expect(one.rank).toBe(1);
     expect(two.rank).toBe(2);
     expect(two.grantedBy.map((part) => part.sourceId)).toEqual(["a", "b"]);
@@ -72,24 +75,24 @@ describe("deriveSkills (#35 skills slice)", () => {
 
   it("uses the handbook chance formula (battle 10 + 1/2 stat, others 15 + 1/2 stat)", () => {
     const skills = deriveSkills(skillsInputs());
-    expect(skills.parada.chances).toEqual([10 + STAT / 2]);
-    expect(skills.atletyka.chances).toEqual([15 + STAT / 2]);
+    expect(skills["skill:parada"].chances).toEqual([10 + STAT / 2]);
+    expect(skills["skill:atletyka"].chances).toEqual([15 + STAT / 2]);
   });
 
   it("refunds a level bought before a grant covers it", () => {
     const before = deriveSkills(
-      skillsInputs({ boughtLevels: { parada: [1, 2] } }),
-    ).parada;
+      skillsInputs({ boughtLevels: { "skill:parada": [1, 2] } }),
+    )["skill:parada"];
     expect(before.rank).toBe(2);
     expect(before.puSpent).toBe(1 + 2);
     expect(before.nextLevelCost).toBe(3);
 
     const granted = deriveSkills(
       skillsInputs({
-        boughtLevels: { parada: [1, 2] },
-        grants: { parada: [{ sourceId: "talent", amount: 1 }] },
+        boughtLevels: { "skill:parada": [1, 2] },
+        grants: { "skill:parada": [{ sourceId: "talent", amount: 1 }] },
       }),
-    ).parada;
+    )["skill:parada"];
     expect(granted.rank).toBe(2);
     expect(granted.refunds).toEqual([{ level: 1, pu: 1, reason: "covered" }]);
     expect(granted.puSpent).toBe(2);
@@ -98,14 +101,14 @@ describe("deriveSkills (#35 skills slice)", () => {
   it("refunds bought levels stranded when a grant is removed, and restores them with the grant", () => {
     const withGrant = deriveSkills(
       skillsInputs({
-        boughtLevels: { parada: [3] },
-        grants: { parada: [{ sourceId: "path", amount: 2 }] },
+        boughtLevels: { "skill:parada": [3] },
+        grants: { "skill:parada": [{ sourceId: "path", amount: 2 }] },
       }),
-    ).parada;
+    )["skill:parada"];
     expect(withGrant.rank).toBe(3);
     const withoutGrant = deriveSkills(
-      skillsInputs({ boughtLevels: { parada: [3] } }),
-    ).parada;
+      skillsInputs({ boughtLevels: { "skill:parada": [3] } }),
+    )["skill:parada"];
     expect(withGrant.puSpent).toBe(3);
     expect(withGrant.refunds).toEqual([]);
     // Level 3 alone has no levels 1-2 under it: it stays stored but is refunded.
@@ -120,8 +123,8 @@ describe("deriveSkills (#35 skills slice)", () => {
 
   it("refunds a bought level above a gap", () => {
     const skill = deriveSkills(
-      skillsInputs({ boughtLevels: { parada: [1, 3] } }),
-    ).parada;
+      skillsInputs({ boughtLevels: { "skill:parada": [1, 3] } }),
+    )["skill:parada"];
     expect(skill.rank).toBe(1);
     expect(skill.puSpent).toBe(1);
     expect(skill.refunds).toEqual([{ level: 3, pu: 3, reason: "stranded" }]);
@@ -131,30 +134,30 @@ describe("deriveSkills (#35 skills slice)", () => {
     const low = deriveSkills(
       skillsInputs({
         level: 1,
-        boughtLevels: { parada: [1, 2], atletyka: [1, 2] },
+        boughtLevels: { "skill:parada": [1, 2], "skill:atletyka": [1, 2] },
       }),
     );
-    expect(low.parada.purchaseCap).toBe(2);
-    expect(low.parada.nextLevelCost).toBeNull();
-    expect(low.atletyka.nextLevelCost).toBeNull();
+    expect(low["skill:parada"].purchaseCap).toBe(2);
+    expect(low["skill:parada"].nextLevelCost).toBeNull();
+    expect(low["skill:atletyka"].nextLevelCost).toBeNull();
     const high = deriveSkills(
       skillsInputs({
         level: 8,
-        boughtLevels: { parada: [1, 2] },
+        boughtLevels: { "skill:parada": [1, 2] },
       }),
-    ).parada;
+    )["skill:parada"];
     expect(high.nextLevelCost).toBe(3);
   });
 
   it("fills free levels from a rank increase above grants and purchases, without refunds", () => {
-    const increase = { atletyka: [{ sourceId: "talent", amount: 1 }] };
+    const increase = { "skill:atletyka": [{ sourceId: "talent", amount: 1 }] };
     const bought = deriveSkills(
       skillsInputs({
         level: 1,
-        boughtLevels: { atletyka: [1, 2] },
+        boughtLevels: { "skill:atletyka": [1, 2] },
         increases: increase,
       }),
-    ).atletyka;
+    )["skill:atletyka"];
     // Past the level-1 purchase cap (2), and the bought levels keep their PU.
     expect(bought.purchaseCap).toBe(2);
     expect(bought.rank).toBe(3);
@@ -165,28 +168,28 @@ describe("deriveSkills (#35 skills slice)", () => {
 
     const aboveGrant = deriveSkills(
       skillsInputs({
-        grants: { atletyka: [{ sourceId: "class", amount: 2 }] },
+        grants: { "skill:atletyka": [{ sourceId: "class", amount: 2 }] },
         increases: increase,
       }),
-    ).atletyka;
+    )["skill:atletyka"];
     expect(aboveGrant.grantedRank).toBe(2);
     expect(aboveGrant.freeLevels).toEqual([3]);
     expect(aboveGrant.rank).toBe(3);
-    expect(aboveGrant.grantedIncreases).toEqual(increase.atletyka);
+    expect(aboveGrant.grantedIncreases).toEqual(increase["skill:atletyka"]);
   });
 
   it("lets a free level fill a gap, and strands the level above when it goes", () => {
     const inputs = {
-      boughtLevels: { atletyka: [1, 2, 4] },
-      increases: { atletyka: [{ sourceId: "path", amount: 1 }] },
+      boughtLevels: { "skill:atletyka": [1, 2, 4] },
+      increases: { "skill:atletyka": [{ sourceId: "path", amount: 1 }] },
     };
-    const withIncrease = deriveSkills(skillsInputs(inputs)).atletyka;
+    const withIncrease = deriveSkills(skillsInputs(inputs))["skill:atletyka"];
     expect(withIncrease.freeLevels).toEqual([3]);
     expect(withIncrease.rank).toBe(4);
     expect(withIncrease.refunds).toEqual([]);
-    const without = deriveSkills(
-      skillsInputs({ ...inputs, increases: {} }),
-    ).atletyka;
+    const without = deriveSkills(skillsInputs({ ...inputs, increases: {} }))[
+      "skill:atletyka"
+    ];
     expect(without.rank).toBe(2);
     expect(without.refunds).toEqual([{ level: 4, pu: 1, reason: "stranded" }]);
   });
@@ -194,15 +197,15 @@ describe("deriveSkills (#35 skills slice)", () => {
   it("adds increases up, stopping at the skill's maximum", () => {
     const skill = deriveSkills(
       skillsInputs({
-        grants: { parada: [{ sourceId: "class", amount: 2 }] },
+        grants: { "skill:parada": [{ sourceId: "class", amount: 2 }] },
         increases: {
-          parada: [
+          "skill:parada": [
             { sourceId: "a", amount: 1 },
             { sourceId: "b", amount: 1 },
           ],
         },
       }),
-    ).parada;
+    )["skill:parada"];
     expect(skill.freeLevels).toEqual([3]);
     expect(skill.rank).toBe(3);
   });
@@ -211,10 +214,10 @@ describe("deriveSkills (#35 skills slice)", () => {
     const parada = (bought: number[]) =>
       deriveSkills(
         skillsInputs({
-          boughtLevels: { parada: bought },
-          increases: { parada: [{ sourceId: "race", amount: 1 }] },
+          boughtLevels: { "skill:parada": bought },
+          increases: { "skill:parada": [{ sourceId: "race", amount: 1 }] },
         }),
-      ).parada;
+      )["skill:parada"];
     expect(parada([])).toMatchObject({
       freeRank: 1,
       freeLevels: [1],
@@ -235,10 +238,10 @@ describe("deriveSkills (#35 skills slice)", () => {
       deriveSkills(
         skillsInputs({
           level: 1,
-          boughtLevels: { atletyka: bought },
-          increases: { atletyka: [{ sourceId: "talent", amount: 1 }] },
+          boughtLevels: { "skill:atletyka": bought },
+          increases: { "skill:atletyka": [{ sourceId: "talent", amount: 1 }] },
         }),
-      ).atletyka;
+      )["skill:atletyka"];
     const fresh = atletyka([]);
     // Level 1 buys up to 2; the free level sits on top, past the cap.
     expect(fresh.rankCap).toBe(3);
@@ -260,10 +263,10 @@ describe("deriveSkills (#35 skills slice)", () => {
   it("keeps covered and stranded levels stored when buying or selling", () => {
     const skill = deriveSkills(
       skillsInputs({
-        grants: { atletyka: [{ sourceId: "class", amount: 2 }] },
-        boughtLevels: { atletyka: [1, 3, 5] },
+        grants: { "skill:atletyka": [{ sourceId: "class", amount: 2 }] },
+        boughtLevels: { "skill:atletyka": [1, 3, 5] },
       }),
-    ).atletyka;
+    )["skill:atletyka"];
     expect(skill.refunds.map((refund) => refund.level)).toEqual([1, 5]);
     // Buying 4 fills the gap, so the stranded 5 counts again.
     expect(levelsForRank(skill, 5, 5)).toEqual({
@@ -279,14 +282,14 @@ describe("deriveSkills (#35 skills slice)", () => {
   it("adds a temporary rank bonus on top, without changing the PU price", () => {
     const skill = deriveSkills(
       skillsInputs({
-        grants: { parada: [{ sourceId: "race", amount: 1 }] },
-        modifiers: [rankModifier("parada", 1, true)],
+        grants: { "skill:parada": [{ sourceId: "race", amount: 1 }] },
+        modifiers: [rankModifier("skill:parada", 1, true)],
       }),
-    ).parada;
+    )["skill:parada"];
     expect(skill.baseRank).toBe(1);
     expect(skill.rank).toBe(2);
     expect(skill.rankModifiers.parts).toEqual([
-      { sourceId: "modifier:test:parada", amount: 1 },
+      { sourceId: "modifier:test:skill:parada", amount: 1 },
     ]);
     expect(skill.nextLevelCost).toBe(2);
   });
@@ -298,10 +301,10 @@ describe("skills inside derive (#35 skills slice)", () => {
     const without = { ...inputs, boughtSkillLevels: {} };
     const rank5 = {
       ...inputs,
-      boughtSkillLevels: { atletyka: [1, 2, 3, 4, 5] },
+      boughtSkillLevels: { "skill:atletyka": [1, 2, 3, 4, 5] },
     };
-    expect(derive(without).skills.atletyka.rank).toBeLessThan(5);
-    expect(derive(rank5).skills.atletyka.rank).toBe(5);
+    expect(derive(without).skills["skill:atletyka"].rank).toBeLessThan(5);
+    expect(derive(rank5).skills["skill:atletyka"].rank).toBe(5);
     expect(derive(rank5).resources.stamina.max).toBe(
       derive(without).resources.stamina.max + 1,
     );
@@ -323,28 +326,27 @@ describe("skills inside derive (#35 skills slice)", () => {
       const character = load(save);
       const derived = derive(inputsFromV1Character(character).inputs);
       for (const reference of SKILL_REFERENCES) {
+        const v1Key = v1SkillKeyFromHandbook(reference.id);
         const rank = Math.max(
-          getSkillRankByKey(character.skills, reference.key),
-          getMinGrantedSkillRank(character.grantLedger, reference.key),
+          getSkillRankByKey(character.skills, v1Key),
+          getMinGrantedSkillRank(character.grantLedger, v1Key),
         );
         const bonus =
           getSkillBonusForRank(reference, rank) +
-          (character.skillChanceBonusesByKey[reference.key] ?? 0);
-        const skill = derived.skills[reference.key];
-        expect([reference.key, skill.rank, skill.bonus, skill.chances]).toEqual(
-          [
-            reference.key,
-            rank,
-            bonus,
-            reference.characteristics.map((stat) =>
-              calculateSkillChance(
-                getCharacteristicTotal(character.characteristics, stat),
-                reference.category === "battle",
-                bonus,
-              ),
+          (character.skillChanceBonusesByKey[v1Key] ?? 0);
+        const skill = derived.skills[reference.id];
+        expect([reference.id, skill.rank, skill.bonus, skill.chances]).toEqual([
+          reference.id,
+          rank,
+          bonus,
+          reference.characteristics.map((stat) =>
+            calculateSkillChance(
+              getCharacteristicTotal(character.characteristics, stat),
+              reference.category === "battle",
+              bonus,
             ),
-          ],
-        );
+          ),
+        ]);
       }
     });
   }

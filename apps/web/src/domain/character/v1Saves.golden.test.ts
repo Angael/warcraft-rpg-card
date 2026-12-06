@@ -7,6 +7,7 @@
  * Every engine PR on #35 must keep this snapshot unchanged, except for
  * differences listed in INTENDED_DIFFERENCES below.
  */
+import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
@@ -50,7 +51,7 @@ const V2_FIELDS = ["character.modifiers", "character.customSkillRanks"];
 const PREVIOUS_RANKS =
   "character.grantLedger.skillPreviousRanksBySource.wojownik_wojownik_gladiator_1";
 // Snapshot updates (values the old code got wrong; the snapshot was re-recorded):
-// - 2026-12-05 `skills.majsterkowanie.chances`: Majsterkowanie tests AGY only
+// - 2026-12-05 `skills["skill:majsterkowanie"].chances`: Majsterkowanie tests AGY only
 //   (handbook p.183 "Majsterkowanie [AGY]", wiki skill:majsterkowanie). The old
 //   reference listed AGY and INT, so the INT chance (Dalinar 22, Sali 35,
 //   Zhaara 44.5) is gone; the AGY chance is unchanged.
@@ -98,13 +99,14 @@ const omitPath = (value: unknown, path: string[]): void => {
 const deriveSkills = (character: V1CharacterRecord) =>
   Object.fromEntries(
     SKILL_REFERENCES.map((reference) => {
+      const v1Key = v1SkillKeyFromHandbook(reference.id);
       const rank = Math.max(
-        getSkillRankByKey(character.skills, reference.key),
-        getMinGrantedSkillRank(character.grantLedger, reference.key),
+        getSkillRankByKey(character.skills, v1Key),
+        getMinGrantedSkillRank(character.grantLedger, v1Key),
       );
       const bonus =
         getSkillBonusForRank(reference, rank) +
-        (character.skillChanceBonusesByKey[reference.key] ?? 0);
+        (character.skillChanceBonusesByKey[v1Key] ?? 0);
       const chances = reference.characteristics.map((characteristic) =>
         calculateSkillChance(
           getCharacteristicTotal(character.characteristics, characteristic),
@@ -112,7 +114,7 @@ const deriveSkills = (character: V1CharacterRecord) =>
           bonus,
         ),
       );
-      return [reference.key, { rank, bonus, chances }];
+      return [v1Key, { rank, bonus, chances }];
     }),
   );
 

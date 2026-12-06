@@ -17,6 +17,8 @@
  * Use in: derive() callers, the shadow comparison, the save migrator.
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
+import { resolveV1SkillChoice } from "@/domain/save/v1/skillChoiceOptions";
+import { handbookSkillIdFromV1 } from "@/domain/save/v1/skillKeys";
 
 import {
   ZANDALARI_LOA_CHOICE_KEY,
@@ -84,7 +86,7 @@ export interface EngineInputs {
   /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
   /**
-   * Skill rank levels bought with PU (#35 decision 2), e.g. `{ atletyka: [2, 3] }`.
+   * Skill rank levels bought with PU (#35 decision 2), e.g. `{ "skill:atletyka": [2, 3] }`.
    * A level a grant also covers is refunded, not lost.
    */
   boughtSkillLevels: Record<SkillKey, number[]>;
@@ -96,7 +98,7 @@ export interface EngineInputs {
    * Parada 1); the migrator keeps each one here instead of dropping it. They
    * act like any grant (cover the bottom levels).
    */
-  customSkillRanks?: Record<SkillKey, number>;
+  customSkillRanks?: Record<string, number>;
   /**
    * Explicit custom abilities (#35 migrator): abilities (handbook ids) the player
    * keeps although no handbook grant gives them and they were not bought.
@@ -145,7 +147,7 @@ const sumValues = (values: Record<string, number> | undefined) =>
 // grant are the ones the player added; v1 cannot tell PU purchases from hand
 // edits, so all count as bought (v1 charges PU for them too).
 export const v1BoughtSkillLevels = (character: V1CharacterRecord) => {
-  const bought: Record<SkillKey, number[]> = {};
+  const bought: Record<string, number[]> = {};
   for (const [key, progress] of Object.entries(character.skills)) {
     if (progress?.boughtLevels) {
       if (progress.boughtLevels.length > 0)
@@ -165,7 +167,7 @@ export const v1BoughtSkillLevels = (character: V1CharacterRecord) => {
 
 /** Per skill, the highest rank the v1 ledger grants (migrator input). */
 export const v1LegacySkillRanks = (character: V1CharacterRecord) => {
-  const ranks: Record<SkillKey, number> = {};
+  const ranks: Record<string, number> = {};
   for (const key of Object.keys(character.grantLedger.skillRankGrantsByKey)) {
     const rank = getMinGrantedSkillRank(character.grantLedger, key);
     if (rank > 0) ranks[key] = rank;
@@ -414,7 +416,16 @@ export const inputsFromV1Character = (
     character.classCreationChoices,
     character.grantChoices,
   );
-  const result = choiceInputs({ ...character, ...identity, grantChoices });
+  const result = choiceInputs({
+    ...character,
+    ...identity,
+    grantChoices: Object.fromEntries(
+      Object.entries(grantChoices).map(([choice, value]) => [
+        choice,
+        resolveV1SkillChoice(choice, value).value,
+      ]),
+    ),
+  });
   result.unresolved.push(...unresolved);
   // v1 decisions name v1 options: mapped to handbook ids with the id map.
   const mapped = mapV1Decisions(
@@ -438,8 +449,25 @@ export const inputsFromV1Character = (
       ),
     ),
   ];
-  result.inputs.boughtSkillLevels = v1BoughtSkillLevels(character);
-  result.inputs.modifiers = v1Modifiers(character);
+  result.inputs.boughtSkillLevels = Object.fromEntries(
+    Object.entries(v1BoughtSkillLevels(character)).map(([key, levels]) => [
+      handbookSkillIdFromV1(key) ?? key,
+      levels,
+    ]),
+  );
+  result.inputs.modifiers = v1Modifiers(character).map((modifier) =>
+    modifier.target.kind === "skill"
+      ? {
+          ...modifier,
+          target: {
+            ...modifier.target,
+            skillKey:
+              handbookSkillIdFromV1(modifier.target.skillKey) ??
+              modifier.target.skillKey,
+          },
+        }
+      : modifier,
+  );
   return result;
 };
 
@@ -452,7 +480,7 @@ const CUSTOM_ABILITY_SOURCE = "v1:legacy-ability";
  */
 export const inputsFromCharacter = (character: Character): V1InputsResult => {
   const result = choiceInputs(character);
-  const bought: Record<SkillKey, number[]> = {};
+  const bought: Record<string, number[]> = {};
   for (const [key, progress] of Object.entries(character.skills)) {
     if (progress?.boughtLevels?.length)
       bought[key] = [...progress.boughtLevels];

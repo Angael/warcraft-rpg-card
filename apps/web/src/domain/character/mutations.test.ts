@@ -81,20 +81,20 @@ describe("character mutations", () => {
   it("does not allow lowering granted skill ranks", () => {
     const character = createDefaultCharacter();
     // An explicit custom grant (kept v1 grant) of Parada 2.
-    character.customSkillRanks = { parada: 2 };
+    character.customSkillRanks = { "skill:parada": 2 };
 
-    const next = setSkillRank(character, "parada", 0);
+    const next = setSkillRank(character, "skill:parada", 0);
 
-    expect(next.skills.parada.rank).toBe(2);
+    expect(next.skills["skill:parada"].rank).toBe(2);
   });
 
   it("does not allow raising skill ranks above the level cap", () => {
     const character = createDefaultCharacter();
     character.experience.level = 1;
 
-    const next = setSkillRank(character, "parada", 3);
+    const next = setSkillRank(character, "skill:parada", 3);
 
-    expect(next.skills.parada.rank).toBe(2);
+    expect(next.skills["skill:parada"].rank).toBe(2);
   });
 
   it("keeps zero-pu alchemy recipes always known", () => {

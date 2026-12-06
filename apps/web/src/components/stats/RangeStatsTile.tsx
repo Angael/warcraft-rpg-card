@@ -15,7 +15,7 @@ export function RangeStatsTile() {
   const str = getCharacteristicTotal("STR");
   const athleticsRank = getSkillRankByKey(
     useDerivedCharacter().skillRanks,
-    "atletyka",
+    "skill:atletyka",
   );
 
   return (

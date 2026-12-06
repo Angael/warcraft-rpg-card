@@ -3,7 +3,7 @@
  * Use in persist and migrateV1. Preserve and report unrecognized legacy IDs and labels.
  */
 import type { MigrationReportItem } from "@/types/saveMigration";
-import { SAVE_VERSION, type SaveV4, type SaveV5 } from "../saveV2";
+import { SAVE_V5_VERSION, type SaveV4, type SaveV5 } from "../saveV2";
 import { migrateClassChoiceLabels } from "../v1/classChoiceLabels";
 import { storedIdentityId } from "./identityId";
 
@@ -18,9 +18,9 @@ export const migrateV4ToV5 = (
   save: SaveV4 | SaveV5,
   now: string = new Date().toISOString(),
 ): { save: SaveV5; report: MigrationReportItem[] } => {
-  if (save.schemaVersion === SAVE_VERSION) return { save, report: [] };
+  if (save.schemaVersion === SAVE_V5_VERSION) return { save, report: [] };
   const report: MigrationReportItem[] = [];
-  const next: SaveV5 = { ...save, schemaVersion: SAVE_VERSION };
+  const next: SaveV5 = { ...save, schemaVersion: SAVE_V5_VERSION };
   for (const field of Object.keys(
     IDENTITY_FIELDS,
   ) as (keyof typeof IDENTITY_FIELDS)[]) {

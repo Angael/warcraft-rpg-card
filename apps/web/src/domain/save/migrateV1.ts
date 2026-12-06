@@ -34,6 +34,7 @@ import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import {
   type EngineInputs,
   inputsFromV1Character,
+  v1BoughtSkillLevels,
   v1LegacyNumericGrants,
   v1LegacySkillRanks,
   v1OwnedAbilityIds,
@@ -52,15 +53,17 @@ import KNOWN_V1_ABILITY_EDITS from "./knownV1AbilityEdits.json";
 import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
+import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV5,
+  type SaveV6,
   characterFromSave,
   toSave,
 } from "./saveV2";
 import { getV1CatalogAbility } from "./v1/frozenRules";
+import { handbookSkillIdFromV1, v1SkillKeyFromHandbook } from "./v1/skillKeys";
 import type { V1CharacterRecord } from "./v1/types";
 
 export const LEGACY_GRANT_MODIFIER_SOURCE = "v1:legacy-grant";
@@ -256,22 +259,24 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   for (const [skillKey, sources] of Object.entries(
     v1.grantLedger.skillChanceBonusesByKey,
   )) {
+    const id = handbookSkillIdFromV1(skillKey);
     keep(
       `chance:${skillKey}`,
-      { kind: "skill", skillKey, aspect: "chance" },
+      { kind: "skill", skillKey: id ?? skillKey, aspect: "chance" },
       sum(Object.values(sources ?? {})),
-      handbook.skills[skillKey]?.chanceBonus.total ?? 0,
+      (id && handbook.skills[id]?.chanceBonus.total) || 0,
     );
   }
 
   const customSkillRanks: Record<string, number> = {};
   for (const [key, rank] of Object.entries(v1LegacySkillRanks(v1))) {
-    const skill = handbook.skills[key];
+    const id = handbookSkillIdFromV1(key);
+    const skill = id ? handbook.skills[id] : undefined;
     const free =
       (skill?.grantedRank ?? 0) +
       sum((skill?.grantedIncreases ?? []).map((part) => part.amount));
     if (rank <= free) continue;
-    customSkillRanks[key] = rank;
+    customSkillRanks[id ?? key] = rank;
     add({
       kind: "legacyGrant",
       id: `skill:${key}`,
@@ -281,7 +286,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
     });
   }
 
-  for (const [key, levels] of Object.entries(inputs.boughtSkillLevels)) {
+  for (const [key, levels] of Object.entries(v1BoughtSkillLevels(v1))) {
     if (v1.skills[key]?.boughtLevels) continue;
     add({
       kind: "skillRanksAssumedBought",
@@ -442,14 +447,14 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV5;
+  save: SaveV6;
   character: Character;
   report: MigrationReportItem[];
 }
 
 /**
  * Migrates a v1 character (already through the v1 load path) to the latest
- * save: the v2 form first, then the v3, v4 and v5 migrations.
+ * save: the v2 form first, then the v3, v4, v5 and v6 migrations.
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
@@ -483,7 +488,7 @@ export const migrateV1 = (
   report.push(...extra);
 
   const skills: Character["skills"] = {};
-  for (const [key, levels] of Object.entries(inputs.boughtSkillLevels)) {
+  for (const [key, levels] of Object.entries(v1BoughtSkillLevels(v1))) {
     skills[key] = { rank: 0, boughtLevels: [...levels] };
   }
   const migration: SaveMigrationInfo = {
@@ -499,8 +504,23 @@ export const migrateV1 = (
     schemaVersion: CHARACTER_SCHEMA_VERSION,
     skills,
     abilities: { ...v1.abilities, abilities },
-    modifiers: inputs.modifiers,
-    customSkillRanks: inputs.customSkillRanks ?? {},
+    modifiers: inputs.modifiers.map((modifier) =>
+      modifier.target.kind === "skill"
+        ? {
+            ...modifier,
+            target: {
+              ...modifier.target,
+              skillKey: v1SkillKeyFromHandbook(modifier.target.skillKey),
+            },
+          }
+        : modifier,
+    ),
+    customSkillRanks: Object.fromEntries(
+      Object.entries(inputs.customSkillRanks ?? {}).map(([id, rank]) => [
+        v1SkillKeyFromHandbook(id),
+        rank,
+      ]),
+    ),
     migration,
   };
   // The v2 form names abilities by v1 id; the v2→v3 step maps them (and
@@ -524,7 +544,11 @@ export const migrateV1 = (
   };
   const v3 = migrateV2ToV3(v2, now).save;
   const v4 = migrateV3ToV4(v3, now).save;
-  const character = characterFromSave(migrateV4ToV5(v4, now).save);
+  const v5 = migrateV4ToV5(
+    { ...v4, grantChoices: { ...v1.grantChoices, ...v4.grantChoices } },
+    now,
+  ).save;
+  const character = characterFromSave(migrateV5ToV6(v5, now).save);
   return {
     save: toSave(character),
     character,

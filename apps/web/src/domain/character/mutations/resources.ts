@@ -111,8 +111,9 @@ export const setSkillRank = (
   rank: number,
 ): Character => {
   const reference = getSkillReferenceByKey(key);
-  const skill = deriveFromV1(character).skills[key];
-  if (!reference || !skill) return character;
+  if (!reference) return character;
+  const skill = deriveFromV1(character).skills[reference.id];
+  if (!skill) return character;
   const next = levelsForRank(skill, maxRank(reference), rank);
   return produce(character, (draft) => {
     draft.skills[key] = {

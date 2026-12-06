@@ -1,10 +1,7 @@
 /** Parsed v1 save shape and its source ledger, used only while reading old saves. */
 import { CHARACTER_SCHEMA_VERSION, type Character } from "@/types/character";
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
-import type {
-  SkillKey,
-  UnifiedAlchemyRecipeCircle,
-} from "@/types/grants/unified";
+import type { UnifiedAlchemyRecipeCircle } from "@/types/grants/unified";
 
 export interface V1CharacterRecord extends Character {
   grantLedger: GrantLedger;
@@ -19,10 +16,10 @@ export const isV1CharacterRecord = (
 export type GrantSourceId = string;
 export type AbilityId = string;
 export type SourceValueMap = Record<GrantSourceId, number>;
-export type SkillSourceValueLedger = Record<SkillKey, SourceValueMap>;
+export type SkillSourceValueLedger = Record<string, SourceValueMap>;
 export type SourceSkillValueLedger = Record<
   GrantSourceId,
-  Record<SkillKey, number>
+  Record<string, number>
 >;
 
 export type SourceNumericLedger<T extends string> = Partial<

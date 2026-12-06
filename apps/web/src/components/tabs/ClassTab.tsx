@@ -9,7 +9,7 @@ import {
   identityName,
   originOptionsOf,
 } from "@/domain/character/creationOptions";
-import { handbookGrantsFor, skillKeyOf } from "@/domain/engine/handbookGrants";
+import { handbookGrantsFor } from "@/domain/engine/handbookGrants";
 import {
   classPathName,
   pathLevelsOf,
@@ -58,8 +58,7 @@ const startingBonuses = (
     if (grant.kind === "characteristic") {
       stats[grant.stat] = (stats[grant.stat] ?? 0) + grant.amount;
     } else if (grant.kind === "skillRank") {
-      const skillKey = skillKeyOf(grant.skillId);
-      if (skillKey) skills.push({ skillKey, rank: grant.rank });
+      skills.push({ skillKey: grant.skillId, rank: grant.rank });
     } else if (grant.kind === "ability") {
       const ability = handbookAbility(grant.abilityId);
       if (ability) abilities.push({ id: ability.id, name: ability.name });

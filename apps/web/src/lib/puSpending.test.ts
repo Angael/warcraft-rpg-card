@@ -1,3 +1,4 @@
+import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 import {
   type V1CharacterRecord,
   createEmptyGrantLedger,
@@ -14,6 +15,7 @@ import { calculateComputedPUSpending } from "./puSpending";
 const createDefaultCharacter = (): V1CharacterRecord => ({
   ...createDefault(),
   schemaVersion: V1_SCHEMA_VERSION,
+  skills: {},
   grantLedger: createEmptyGrantLedger(),
 });
 
@@ -22,9 +24,11 @@ describe("calculateComputedPUSpending", () => {
     const character = createDefaultCharacter();
     character.characteristics.STR.development = 10; // 1 + 2 PU
     // Unik: a battle skill the default Wojownik gets no grant for.
-    character.skills.unik = { rank: 3 }; // battle: 1 + 2 + 3
-    character.skills.akrobatyka = { rank: 4 }; // basic: 1 + 1 + 1 + 1
-    character.skills.mbs = { rank: 2 }; // advanced: 2 + 2 (no grant)
+    character.skills[v1SkillKeyFromHandbook("skill:unik")] = { rank: 3 }; // battle: 1 + 2 + 3
+    character.skills[v1SkillKeyFromHandbook("skill:akrobatyka")] = { rank: 4 }; // basic: 1 + 1 + 1 + 1
+    character.skills[
+      v1SkillKeyFromHandbook("skill:mistrzostwo_broni_strzeleckiej")
+    ] = { rank: 2 }; // advanced: 2 + 2 (no grant)
     character.abilities.abilities = [
       {
         abilityId: "custom:test",
@@ -49,11 +53,11 @@ describe("calculateComputedPUSpending", () => {
 
   it("does not charge PU for skill ranks fully covered by grants", () => {
     const character = createDefaultCharacter();
-    character.skills.parada = { rank: 2 };
-    character.skills.akrobatyka = { rank: 1 };
+    character.skills[v1SkillKeyFromHandbook("skill:parada")] = { rank: 2 };
+    character.skills[v1SkillKeyFromHandbook("skill:akrobatyka")] = { rank: 1 };
     character.grantLedger.skillRankGrantsByKey = {
-      parada: { "class:wojownik": 2 },
-      akrobatyka: { "path:example": 1 },
+      [v1SkillKeyFromHandbook("skill:parada")]: { "class:wojownik": 2 },
+      [v1SkillKeyFromHandbook("skill:akrobatyka")]: { "path:example": 1 },
     };
 
     const result = calculateComputedPUSpending(character);
@@ -65,9 +69,9 @@ describe("calculateComputedPUSpending", () => {
 
   it("charges only incremental PU above granted rank", () => {
     const character = createDefaultCharacter();
-    character.skills.parada = { rank: 3 }; // battle total 6
+    character.skills[v1SkillKeyFromHandbook("skill:parada")] = { rank: 3 }; // battle total 6
     character.grantLedger.skillRankGrantsByKey = {
-      parada: { "class:wojownik": 2 }, // grant covers 1+2=3
+      [v1SkillKeyFromHandbook("skill:parada")]: { "class:wojownik": 2 }, // grant covers 1+2=3
     };
 
     const result = calculateComputedPUSpending(character);
@@ -79,22 +83,37 @@ describe("calculateComputedPUSpending", () => {
   it("keeps PU at zero for a fresh granted-only Wojownik/Gladiator profile", () => {
     const character = createDefaultCharacter();
 
-    character.skills.atletyka = { rank: 2 };
-    character.skills.mbb = { rank: 2 };
-    character.skills.parada = { rank: 1 };
-    character.skills["sztuka-przetrwania"] = { rank: 1 };
-    character.skills["sztuki-walki"] = { rank: 1 };
-    character.skills.wytrzymalosc = { rank: 1 };
-    character.skills.zastraszanie = { rank: 1 };
+    character.skills[v1SkillKeyFromHandbook("skill:atletyka")] = { rank: 2 };
+    character.skills[v1SkillKeyFromHandbook("skill:mistrzostwo_broni_bialej")] =
+      { rank: 2 };
+    character.skills[v1SkillKeyFromHandbook("skill:parada")] = { rank: 1 };
+    character.skills[v1SkillKeyFromHandbook("skill:sztuka_przetrwania")] = {
+      rank: 1,
+    };
+    character.skills[v1SkillKeyFromHandbook("skill:sztuki_walki")] = {
+      rank: 1,
+    };
+    character.skills[v1SkillKeyFromHandbook("skill:wytrzymalosc")] = {
+      rank: 1,
+    };
+    character.skills[
+      v1SkillKeyFromHandbook("skill:zastraszanie_przesluchiwanie")
+    ] = { rank: 1 };
 
     character.grantLedger.skillRankGrantsByKey = {
-      atletyka: { "class:wojownik": 2 },
-      mbb: { "class:wojownik": 2 },
-      parada: { "class:wojownik": 1 },
-      "sztuka-przetrwania": { "origin:ludzie__upadle_krolestwa": 1 },
-      "sztuki-walki": { "class:wojownik": 1 },
-      wytrzymalosc: { "class:wojownik": 1 },
-      zastraszanie: { "origin:ludzie__upadle_krolestwa": 1 },
+      [v1SkillKeyFromHandbook("skill:atletyka")]: { "class:wojownik": 2 },
+      [v1SkillKeyFromHandbook("skill:mistrzostwo_broni_bialej")]: {
+        "class:wojownik": 2,
+      },
+      [v1SkillKeyFromHandbook("skill:parada")]: { "class:wojownik": 1 },
+      [v1SkillKeyFromHandbook("skill:sztuka_przetrwania")]: {
+        "origin:ludzie__upadle_krolestwa": 1,
+      },
+      [v1SkillKeyFromHandbook("skill:sztuki_walki")]: { "class:wojownik": 1 },
+      [v1SkillKeyFromHandbook("skill:wytrzymalosc")]: { "class:wojownik": 1 },
+      [v1SkillKeyFromHandbook("skill:zastraszanie_przesluchiwanie")]: {
+        "origin:ludzie__upadle_krolestwa": 1,
+      },
     };
 
     character.abilities.abilities = [
@@ -174,7 +193,7 @@ describe("calculateComputedPUSpending", () => {
 
   it("uses basic pool first for basic skill spending", () => {
     const character = createDefaultCharacter();
-    character.skills.akrobatyka = { rank: 2 }; // basic cost 2
+    character.skills[v1SkillKeyFromHandbook("skill:akrobatyka")] = { rank: 2 }; // basic cost 2
 
     const spending = calculateComputedPUSpending(character);
 
@@ -185,8 +204,8 @@ describe("calculateComputedPUSpending", () => {
 
   it("spills basic skill spending into general PU only after basic pool is exhausted", () => {
     const character = createDefaultCharacter();
-    character.skills.akrobatyka = { rank: 4 }; // basic cost 4
-    character.skills.unik = { rank: 1 }; // battle cost 1 (no grant)
+    character.skills[v1SkillKeyFromHandbook("skill:akrobatyka")] = { rank: 4 }; // basic cost 4
+    character.skills[v1SkillKeyFromHandbook("skill:unik")] = { rank: 1 }; // battle cost 1 (no grant)
 
     const spending = calculateComputedPUSpending(character);
 

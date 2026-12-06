@@ -1,11 +1,11 @@
 /**
  * Why: read and write saves in every place they live (localStorage,
  * cloud, JSON export/import) during the v1 → v2 rollout (#35).
- * - Writes are always the latest version (v5): `{ meta: { savedAt, saveHash,
- *   schemaVersion: 5 }, character: SaveV5 }`. `character` keeps name/raceId/classId/
+ * - Writes are always the latest version (v6): `{ meta: { savedAt, saveHash,
+ *   schemaVersion: 6 }, character: SaveV6 }`. `character` keeps name/raceId/classId/
  *   characterImageUrl at the top, so the cloud character list reads it unchanged.
- * - Reads accept v5, v4, v3, v2 and v1 (schemaVersion missing or 1). A v3 record
- *   goes through ./migrations/v3ToV4.ts, a v2 record through v2ToV3 first. All reach v5 through v4ToV5. A
+ * - Reads accept v6, v5, v4, v3, v2 and v1 (schemaVersion missing or 1). A v3 record
+ *   goes through ./migrations/v3ToV4.ts, a v2 record through v2ToV3 first. The v4 and v5 steps finish the upgrade to v6. A
  *   v1 record is migrated (./migrateV1.ts, which ends with the same steps)
  *   and the report is stored in the save.
  * Older open tabs: a tab opened before the deploy keeps running v1 code and
@@ -35,14 +35,16 @@ import { migrateV1 } from "./migrateV1";
 import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
+import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import {
   SAVE_VERSION,
-  type SaveV5,
+  type SaveV6,
   characterFromSave,
   isSave,
   isSaveV2,
   isSaveV3,
   isSaveV4,
+  isSaveV5,
   toSave,
 } from "./saveV2";
 
@@ -59,7 +61,7 @@ export interface PersistedCharacterEnvelope {
     saveHash: string;
     schemaVersion: typeof SAVE_VERSION;
   };
-  character: SaveV5;
+  character: SaveV6;
 }
 
 const stableStringify = (value: unknown): string => {
@@ -89,7 +91,7 @@ const hashPersistedSave = (serialized: string): string => {
   return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 };
 
-/** The v5 envelope written everywhere. */
+/** The v6 envelope written everywhere. */
 export const toPersistedCharacter = (
   character: Character,
   savedAt: string = new Date().toISOString(),
@@ -140,8 +142,9 @@ export const parseStoredCharacter = (
     ? migrateV2ToV3(record, options.now).save
     : record;
   const v4 = isSaveV3(v3) ? migrateV3ToV4(v3, options.now).save : v3;
-  if (isSaveV4(v4))
-    return characterFromSave(migrateV4ToV5(v4, options.now).save);
+  const v5 = isSaveV4(v4) ? migrateV4ToV5(v4, options.now).save : v4;
+  if (isSaveV5(v5))
+    return characterFromSave(migrateV5ToV6(v5, options.now).save);
   const version = record.schemaVersion;
   if (
     version !== undefined &&
@@ -159,6 +162,7 @@ export const parseStoredCharacter = (
   if (
     mirrorSave &&
     (isSave(mirrorSave) ||
+      isSaveV5(mirrorSave) ||
       isSaveV4(mirrorSave) ||
       isSaveV3(mirrorSave) ||
       isSaveV2(mirrorSave))

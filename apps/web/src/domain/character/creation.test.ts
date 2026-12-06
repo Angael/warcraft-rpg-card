@@ -96,7 +96,7 @@ describe("character creation helpers", () => {
         (a) => a.abilityId === "ability:furia:gniew",
       ),
     ).toBe(true);
-    expect(character.skills.atletyka.rank).toBe(2);
+    expect(character.skills["skill:atletyka"].rank).toBe(2);
     expect(character.physicalAttributes.size).toBe("Średni");
     expect(character.classCreationChoices).toMatchObject({
       chosenStat: "STA",

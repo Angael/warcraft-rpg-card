@@ -37,10 +37,7 @@ const formulaValues = (character: Character): FormulaValues => {
   const bonus = (name: string) => {
     const reference = getSkillReferenceByName(name);
     return reference
-      ? getSkillBonusForRank(
-          reference,
-          derived.skills[reference.key]?.rank ?? 0,
-        )
+      ? getSkillBonusForRank(reference, derived.skills[reference.id]?.rank ?? 0)
       : 0;
   };
   values.MBB = bonus(ADVANCED_SHORTCUT_NAMES.MBB);
@@ -57,9 +54,7 @@ const formulaValues = (character: Character): FormulaValues => {
       Math.round(
         calculateUM(
           bum,
-          derived.skills[
-            getSkillReferenceByName(ADVANCED_SHORTCUT_NAMES.SM)?.key ?? ""
-          ]?.rank ?? 0,
+          derived.skills["skill:sztuka_magiczna"]?.rank ?? 0,
           character.abilities.bumBonusFromEquipment || 0,
         ) * 10,
       ) / 10;

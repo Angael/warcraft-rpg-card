@@ -4,10 +4,7 @@ import {
   calculateThrowRange,
   calculateWeaponHitCalculation,
 } from "@/lib/calculations";
-import {
-  getSkillRankByKey,
-  getSkillRankByName,
-} from "@/lib/skillReferenceData";
+import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import type { Weapon } from "@/types/schemas";
@@ -43,10 +40,10 @@ export const WeaponsTable = memo(function WeaponsTable() {
   const updateWeapon = useCharacterStore((state) => state.updateWeapon);
   const removeWeapon = useCharacterStore((state) => state.removeWeapon);
 
-  const mbbRank = getSkillRankByName(skills, "Mistrzostwo Broni Białej (MBB)");
-  const mbsRank = getSkillRankByName(
+  const mbbRank = getSkillRankByKey(skills, "skill:mistrzostwo_broni_bialej");
+  const mbsRank = getSkillRankByKey(
     skills,
-    "Mistrzostwo Broni Strzeleckiej (MBS)",
+    "skill:mistrzostwo_broni_strzeleckiej",
   );
   const ws = getCharacteristicTotal("WS");
   const bs = getCharacteristicTotal("BS");
@@ -180,7 +177,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                         <Text size="sm" weight="bold">
                           {calculateThrowRange(
                             str,
-                            getSkillRankByKey(skills, "atletyka"),
+                            getSkillRankByKey(skills, "skill:atletyka"),
                           ).toFixed(1)}
                           j
                         </Text>

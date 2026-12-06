@@ -22,6 +22,7 @@ import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { getV1CatalogAbility } from "@/domain/save/v1/frozenRules";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
   calculateSkillChance,
@@ -45,8 +46,14 @@ import exportSali from "./__fixtures__/v1-exports/sali.json";
 import exportZhaaraCopy from "./__fixtures__/v1-exports/zhaara-copy.json";
 import exportZhaara from "./__fixtures__/v1-exports/zhaara.json";
 import V1_CLASS_SCHOOLS from "./__fixtures__/v1ClassSchools.json";
+import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { parseStoredCharacter, toPersistedCharacter } from "./persist";
-import { SAVE_VERSION, type SaveV4, characterFromSave, toSave } from "./saveV2";
+import {
+  SAVE_V5_VERSION,
+  type SaveV4,
+  characterFromSave,
+  toSave,
+} from "./saveV2";
 
 // `*-copy`: the same character saved again under a second account.
 const SAVES = {
@@ -173,13 +180,14 @@ const v1View = (v1: V1CharacterRecord): View => {
       },
       skills: Object.fromEntries(
         SKILL_REFERENCES.map((reference) => {
+          const v1Key = v1SkillKeyFromHandbook(reference.id);
           const rank = Math.max(
-            getSkillRankByKey(character.skills, reference.key),
-            getMinGrantedSkillRank(character.grantLedger, reference.key),
+            getSkillRankByKey(character.skills, v1Key),
+            getMinGrantedSkillRank(character.grantLedger, v1Key),
           );
           const bonus =
             getSkillBonusForRank(reference, rank) +
-            (character.skillChanceBonusesByKey[reference.key] ?? 0);
+            (character.skillChanceBonusesByKey[v1Key] ?? 0);
           const chances = reference.characteristics.map((stat) =>
             calculateSkillChance(
               getCharacteristicTotal(character.characteristics, stat),
@@ -187,7 +195,7 @@ const v1View = (v1: V1CharacterRecord): View => {
               bonus,
             ),
           );
-          return [reference.key, { rank, bonus, chances }];
+          return [reference.id, { rank, bonus, chances }];
         }),
       ),
     },
@@ -213,9 +221,9 @@ const v2View = (character: Character): View => {
       },
       skills: Object.fromEntries(
         SKILL_REFERENCES.map((reference) => {
-          const skill = derived.skills[reference.key];
+          const skill = derived.skills[reference.id];
           return [
-            reference.key,
+            reference.id,
             {
               rank: skill?.rank ?? 0,
               bonus: skill?.bonus ?? 0,
@@ -298,15 +306,21 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
           "utf8",
         ),
       );
-      expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual({
-        ...v4,
-        schemaVersion: SAVE_VERSION,
-        raceId: mapV1Id("races", v4.raceId) ?? v4.raceId,
-        originId: mapV1Id("origins", v4.originId) ?? v4.originId,
-        classId: mapV1Id("classes", v4.classId) ?? v4.classId,
-        pathId: mapV1Id("classPaths", v4.pathId) ?? v4.pathId,
-        grantChoices: { ...v4.grantChoices, ...V5_LABEL_CHOICES[name] },
-      });
+      const expected = migrateV5ToV6(
+        {
+          ...v4,
+          schemaVersion: SAVE_V5_VERSION,
+          raceId: mapV1Id("races", v4.raceId) ?? v4.raceId,
+          originId: mapV1Id("origins", v4.originId) ?? v4.originId,
+          classId: mapV1Id("classes", v4.classId) ?? v4.classId,
+          pathId: mapV1Id("classPaths", v4.pathId) ?? v4.pathId,
+          grantChoices: { ...v4.grantChoices, ...V5_LABEL_CHOICES[name] },
+        },
+        MIGRATED_AT,
+      ).save;
+      expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual(
+        expected,
+      );
       await expect(
         `${JSON.stringify(latest.migration?.report, null, 2)}\n`,
       ).toMatchFileSnapshot(`./__fixtures__/v4-saves/${name}.report.json`);
