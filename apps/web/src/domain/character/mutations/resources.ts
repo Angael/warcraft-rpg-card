@@ -122,3 +122,20 @@ export const setSkillRank = (
     };
   });
 };
+
+/**
+ * A higher destiny maximum (GM bonus, new ability, level) refills the points.
+ * Both characters must have fresh derived fields.
+ */
+export const refillRaisedDestiny = (
+  previous: Character,
+  next: Character,
+): Character => {
+  const { maxDestinyPoints } = next.resources;
+  return maxDestinyPoints > previous.resources.maxDestinyPoints
+    ? {
+        ...next,
+        resources: { ...next.resources, destinyPoints: maxDestinyPoints },
+      }
+    : next;
+};

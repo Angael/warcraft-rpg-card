@@ -13,10 +13,12 @@ import {
   removeArmor,
   removeItem,
   removeWeapon,
+  resourceMaxBonus,
   setAlchemyBrewedPotionStock,
   setAlchemyHerbalismPrepSpentTotal,
   setAlchemyIngredientStock,
   setAlchemyRecipeKnown,
+  setResourceMaxBonus,
   setSkillRank,
   updateAbility,
   updateAlchemyPreparationPoints,
@@ -246,5 +248,32 @@ describe("character mutations", () => {
     expect(withSpent.alchemy.herbalismPrepSpentTotal).toBe(2);
     expect(withTotal.alchemy.herbalismPrepSpentTotal).toBe(7);
     expect(withPrepPoints.alchemy.alchemyPreparationPoints).toBe(0);
+  });
+
+  it("keeps one GM bonus per maximum and replaces older hand edits only on change", () => {
+    const character = {
+      ...createDefaultCharacter(),
+      modifiers: [
+        {
+          id: "v1:hand-edit:health",
+          target: { kind: "resourceMax" as const, resource: "health" as const },
+          amount: 2,
+          source: "v1:hand-edit",
+          label: "Ręczna zmiana",
+          temporary: false,
+          freeFromGm: false,
+        },
+      ],
+    };
+
+    expect(setResourceMaxBonus(character, "health", 2)).toBe(character);
+
+    const raised = setResourceMaxBonus(character, "health", 5);
+    expect(raised.modifiers).toEqual([
+      expect.objectContaining({ amount: 5, source: "gm", freeFromGm: true }),
+    ]);
+    expect(resourceMaxBonus(raised, "health")).toBe(5);
+    expect(resourceMaxBonus(raised, "stamina")).toBe(0);
+    expect(setResourceMaxBonus(raised, "health", 0).modifiers).toEqual([]);
   });
 });

@@ -13,8 +13,8 @@ import {
   addItem as addItemMutation,
   addPermanentBonus as addPermanentBonusMutation,
   addWeapon as addWeaponMutation,
-  adjustManualModifier,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
+  refillRaisedDestiny,
   removeAbility as removeAbilityMutation,
   removeArmor as removeArmorMutation,
   removeItem as removeItemMutation,
@@ -73,7 +73,6 @@ import type {
 import { createDefaultCharacter } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
-import type { ModifierTarget } from "@/types/modifiers";
 import type {
   Ability,
   ArmorPiece,
@@ -224,8 +223,6 @@ interface CharacterState {
     json: string,
     options?: ImportOptions,
   ) => Promise<{ success: boolean; error?: string }>;
-  /** Adds `delta` to the player's manual modifier on a target (#35 decision 1). */
-  adjustManualModifier: (target: ModifierTarget, delta: number) => void;
   resetCharacter: () => void;
 }
 
@@ -250,7 +247,10 @@ export const useCharacterStore = create<CharacterState>()(
           const character = get().character;
           const changed = transform(character);
           if (changed === character) return;
-          const nextCharacter = refreshDerivedFields(changed);
+          const nextCharacter = refillRaisedDestiny(
+            character,
+            refreshDerivedFields(changed),
+          );
           queueCharacterSync(nextCharacter);
           state.character = nextCharacter;
         });
@@ -598,11 +598,6 @@ export const useCharacterStore = create<CharacterState>()(
 
         replaceCharacter: (character: Character) =>
           updateCharacter(() => ({ ...character })),
-
-        adjustManualModifier: (target: ModifierTarget, delta: number) =>
-          updateCharacter((character) =>
-            adjustManualModifier(character, target, delta),
-          ),
 
         setPathLevelPicks: (
           pathLevelId: string,

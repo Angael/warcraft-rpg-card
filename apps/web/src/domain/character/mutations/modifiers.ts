@@ -1,17 +1,14 @@
 /**
  * Why: manual edits are additive modifiers (#35 decision 1). The sheet's
- * typed-in values (characteristic equipment/temporary columns, the sidebar's
- * maxima) are written here as modifiers, never as stored totals.
- * Use in: store actions behind the characteristic grid and resource editor.
+ * typed-in values (characteristic equipment/temporary columns, GM bonuses to
+ * resource maxima) are written here as modifiers, never as stored totals.
+ * Use in: store actions behind the characteristic grid and GmBonusDialog.
  * Keep out: calculation (derive), the derived caches (refilled on hydration).
  */
 import { EQUIPMENT_MODIFIER_SOURCE } from "@/domain/save/saveV2";
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
-import type { EngineModifier, ModifierTarget } from "@/types/modifiers";
-
-const MANUAL_LABEL = "Ręczna zmiana";
-export const MANUAL_MODIFIER_SOURCE = "manual";
+import type { EngineModifier } from "@/types/modifiers";
 
 const withModifier = (
   character: Character,
@@ -63,37 +60,51 @@ export const setCharacteristicColumn = (
   );
 };
 
-/** Adds `delta` to the manual modifier of a target (one per target). */
-export const adjustManualModifier = (
+/** Maxima the GM can raise (or lower) from the sidebar. */
+export type GmBonusResource = "health" | "energy" | "stamina" | "destinyPoints";
+
+const isMaxModifierOf = (
+  modifier: EngineModifier,
+  resource: GmBonusResource,
+): boolean =>
+  modifier.target.kind === "resourceMax" &&
+  modifier.target.resource === resource;
+
+/** Everything added to a maximum outside the rules, older hand edits included. */
+export const resourceMaxBonus = (
   character: Character,
-  target: ModifierTarget,
-  delta: number,
+  resource: GmBonusResource,
+): number =>
+  (character.modifiers ?? [])
+    .filter((modifier) => isMaxModifierOf(modifier, resource))
+    .reduce((sum, modifier) => sum + modifier.amount, 0);
+
+/**
+ * Sets the whole bonus on a maximum as one GM modifier, replacing older hand
+ * edits of it. An unchanged bonus keeps its modifiers and their sources.
+ */
+export const setResourceMaxBonus = (
+  character: Character,
+  resource: GmBonusResource,
+  bonus: number,
 ): Character => {
-  if (!delta || !Number.isFinite(delta)) return character;
-  const key =
-    target.kind === "resourceMax"
-      ? `resourceMax:${target.resource}`
-      : target.kind === "characteristic"
-        ? `characteristic:${target.stat}`
-        : target.kind === "skill"
-          ? `skill:${target.skillKey}:${target.aspect}`
-          : target.kind === "points"
-            ? `points:${target.pool}`
-            : target.kind;
-  const id = `manual:${key}`;
-  const current =
-    (character.modifiers ?? []).find((modifier) => modifier.id === id)
-      ?.amount ?? 0;
+  const amount = Number.isFinite(bonus) ? Math.trunc(bonus) : 0;
+  if (amount === resourceMaxBonus(character, resource)) return character;
   return withModifier(
-    character,
     {
-      id,
-      target,
-      source: MANUAL_MODIFIER_SOURCE,
-      label: MANUAL_LABEL,
-      temporary: false,
-      freeFromGm: false,
+      ...character,
+      modifiers: (character.modifiers ?? []).filter(
+        (modifier) => !isMaxModifierOf(modifier, resource),
+      ),
     },
-    current + delta,
+    {
+      id: `gm:resourceMax:${resource}`,
+      target: { kind: "resourceMax", resource },
+      source: "gm",
+      label: "Bonus od MG",
+      temporary: false,
+      freeFromGm: true,
+    },
+    amount,
   );
 };
