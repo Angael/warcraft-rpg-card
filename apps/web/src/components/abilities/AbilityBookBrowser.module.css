@@ -1,0 +1,43 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.search {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.books {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.circle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.circleHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.note {
+  white-space: pre-line;
+}

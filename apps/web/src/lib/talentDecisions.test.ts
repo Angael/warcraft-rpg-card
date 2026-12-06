@@ -110,14 +110,14 @@ describe("talentDecisions", () => {
       "cichy_ale_zabojczy",
     );
 
-    expect(applied.abilities.unlockedClassAbilityCircles.zabojstwo).toBe(3);
+    expect(applied.abilities.unlockedClassAbilityCircles["abilitySchool:zabojstwo"]).toBe(3);
     // Zabojstwo is a Łotr class book: derive() lists only books opened by grants.
 
     const record = applied.talentDecisionHistory[0];
     const rolledBack = rollbackTalentDecisionRecord(applied, record);
 
     expect(
-      rolledBack.abilities.unlockedClassAbilityCircles.zabojstwo,
+      rolledBack.abilities.unlockedClassAbilityCircles["abilitySchool:zabojstwo"],
     ).toBeUndefined();
   });
 

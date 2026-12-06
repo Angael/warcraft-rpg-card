@@ -1,4 +1,3 @@
-import type { AbilitySchoolId } from "@/types/enums";
 import { type } from "arktype";
 
 /**
@@ -36,8 +35,10 @@ export interface Abilities {
   abilities: Ability[];
   permanentBonuses: PermanentBonus[];
   bumBonusFromEquipment: number;
-  unlockedClassAbilitySchools: AbilitySchoolId[];
-  unlockedClassAbilityCircles: Partial<Record<AbilitySchoolId, number>>;
+  /** Books the engine opened (handbook `abilitySchool:` ids). */
+  unlockedClassAbilitySchools: `abilitySchool:${string}`[];
+  /** Highest circle per book above the default (handbook ids). */
+  unlockedClassAbilityCircles: Partial<Record<`abilitySchool:${string}`, number>>;
 }
 
 // Helper to create default abilities

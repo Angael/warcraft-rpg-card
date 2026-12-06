@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 3,
+  "name": "Sali deWąż Vel Serpentinus di Żmijowola Viperelli di Constricta von Łuskowładca z rodu Serpentyndywąż",
+  "raceId": "sethrakowie",
+  "originId": "",
+  "classId": "druid",
+  "pathId": "druid_druid_kla",
+  "characterImageUrl": "https://i.imgur.com/H4e9Vxh.jpeg",
+  "background": "",
+  "faithOrPatron": "",
+  "affiliation": "",
+  "profession": "",
+  "madness": 0,
+  "phobias": "",
+  "manias": "",
+  "physicalAttributes": {
+    "age": 24,
+    "height": "200 cm",
+    "weight": "80 kg",
+    "size": "Średni",
+    "gender": "Kobieta",
+    "appearance": ""
+  },
+  "experience": {
+    "level": 9,
+    "currentXP": 139,
+    "sessionRawXP": 0
+  },
+  "isCreated": true,
+  "classCreationChoices": {
+    "chosenStat": "",
+    "chosenAbility": "",
+    "advancedSkillPackage": "",
+    "freePUBasic": 3
+  },
+  "raceCreationChoices": {},
+  "pathDecisionHistory": [
+    {
+      "decisionId": "druid_druid_kla::1",
+      "pathId": "druid_druid_kla",
+      "classId": "druid",
+      "level": 1,
+      "selectedOptions": [
+        {
+          "optionId": "druid-kla-formy-i-moc",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    },
+    {
+      "decisionId": "druid_druid_kla::4",
+      "pathId": "druid_druid_kla",
+      "classId": "druid",
+      "level": 4,
+      "selectedOptions": [
+        {
+          "optionId": "druid-kla-placzace-weze",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "talentDecisionHistory": [
+    {
+      "decisionId": "druid::talent::5",
+      "classId": "druid",
+      "tier": 5,
+      "selectedOption": {
+        "optionId": "naturalna_korelacja"
+      },
+      "notes": []
+    }
+  ],
+  "pendingPathDecisions": [
+    {
+      "pathId": "druid_druid_kla",
+      "chooseCount": 1,
+      "decisionId": "druid_druid_kla::9",
+      "options": [
+        {
+          "title": "Druidyczny Sen",
+          "optionId": "druid-kla-druidyczny-sen",
+          "grants": {
+            "abilities": [
+              {
+                "id": "path:druid:druid_kla:druidyczny_sen",
+                "isPassive": false,
+                "puCost": 0,
+                "name": "Druidyczny Sen",
+                "description": "Wywołujesz Uśpienie (10) u wybranej istoty. Można użyć raz na 5 tur na celu. [Typ: natychmiastowe; Czas rzucania: 0,5 tury; Koszt: 2 Energii; Szansa: UM+10; Zasięg: 12 j.]"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Dusiciel",
+          "optionId": "druid-kla-dusiciel",
+          "grants": {
+            "abilities": [
+              {
+                "isPassive": true,
+                "name": "Dusiciel",
+                "puCost": 0,
+                "id": "path:druid:druid_kla:dusiciel",
+                "description": "Gdy znajdujesz się w Formie Kobry lub Żmiji, po skutecznym ataku możesz wykonać darmowy rzut na „Sztuki Walki”, by owinąć się wokół swojej ofiary, powodując Spętanie jej oraz siebie (do czasu wyswobodzenia się ofiary, lub gdy puścisz ją za 0,5 tury). Zadanie obrażeń nie przerywa tego Spętania."
+              }
+            ]
+          }
+        }
+      ],
+      "level": 9,
+      "classId": "druid"
+    }
+  ],
+  "pendingTalentDecisions": [],
+  "characteristics": {
+    "WS": {
+      "base": 24,
+      "development": 5
+    },
+    "BS": {
+      "base": 14,
+      "development": 0
+    },
+    "STR": {
+      "base": 16,
+      "development": 0
+    },
+    "AGY": {
+      "base": 22,
+      "development": 5
+    },
+    "STA": {
+      "base": 20,
+      "development": 0
+    },
+    "INT": {
+      "base": 18,
+      "development": 0
+    },
+    "SPT": {
+      "base": 20,
+      "development": 0
+    },
+    "PER": {
+      "base": 22,
+      "development": 0
+    },
+    "CHA": {
+      "base": 18,
+      "development": 0
+    }
+  },
+  "skills": {
+    "atletyka": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    },
+    "mbb": {
+      "boughtLevels": [
+        2,
+        3
+      ]
+    },
+    "mistycyzm": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    },
+    "odgrywanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "przeszukiwanie": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    },
+    "sm": {
+      "boughtLevels": [
+        2,
+        3
+      ]
+    },
+    "wiedza-o-swiecie": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "zbieranie-informacji": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    }
+  },
+  "abilities": [
+    {
+      "abilityId": "ability:dzikosc:forma_kota",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:powietrze:burza_z_piorunami",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:powietrze:tarcza_blyskawic",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:dzikosc:forma_wrony",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:dzikosc:dzikosc",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:dzikosc:mowca_zwierzat",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:odnowienie:oplatujace_korzenie",
+      "bought": true
+    },
+    {
+      "abilityId": "ability:odnowienie:strefa_korzeni",
+      "bought": true
+    }
+  ],
+  "abilityOrder": [
+    "ability:sethrakowie:dzieci_loa_blyskawic",
+    "ability:sethrakowie:toksyna",
+    "ability:odnowienie:orzezwienie",
+    "ability:dzikosc:forma_kota",
+    "ability:powietrze:burza_z_piorunami",
+    "ability:powietrze:tarcza_blyskawic",
+    "ability:dzikosc:forma_wrony",
+    "ability:dzikosc:dzikosc",
+    "ability:dzikosc:mowca_zwierzat",
+    "ability:odnowienie:oplatujace_korzenie",
+    "ability:odnowienie:strefa_korzeni",
+    "pathOption:druid:druid_kla:1:wezowe_formy",
+    "pathOption:druid:druid_kla:1:moc_natury",
+    "ability:powietrze:pocisk_blyskawic",
+    "pathOption:druid:druid_kla:4:placzace_weze",
+    "talent:druid:5:naturalna_korelacja"
+  ],
+  "permanentBonuses": [],
+  "bumBonusFromEquipment": 5,
+  "alchemy": {
+    "knownRecipeIds": [
+      "recipe:0:mikstura_prawdziwego_spokoju",
+      "recipe:0:mikstura_wewnetrznej_spojnosci",
+      "recipe:0:mikstura_plonacej_bramy",
+      "recipe:0:mikstura_niewidzialnosci",
+      "recipe:0:mikstura_pustynnego_zaru",
+      "recipe:0:mikstura_zlodowacenia",
+      "recipe:0:mikstura_wewnetrznego_ciepla",
+      "recipe:0:chlodnik"
+    ],
+    "completedQuestIds": [],
+    "ingredientStockById": {},
+    "brewedPotionStockByRecipeId": {},
+    "herbalismPrepSpentTotal": 0,
+    "alchemyPreparationPoints": 0,
+    "unlockedPerkIds": []
+  },
+  "weapons": [
+    {
+      "weight": 0,
+      "count": 1,
+      "type": "melee",
+      "notes": "W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu). \nZasięg ruchów: +0/+0/+1",
+      "damage": "1d10+1/15 AGY",
+      "hitModifier": 0,
+      "name": "Atak w formie Kobry(kot)"
+    },
+    {
+      "count": 1,
+      "hitModifier": 0,
+      "notes": "Wzmacniasz kolejny efekt uzdrowienia na sobie lub sojuszniku o +1/10 SPT. Możesz aktywować raz na godzinę (darmowa akcja \"wzmocnienie\")",
+      "name": "Krzyż Świętego Światła",
+      "weight": 0,
+      "damage": "",
+      "type": "other"
+    },
+    {
+      "notes": "+3 STA, zmniejsza obrażenia od obrażeń w czasie o 1",
+      "count": 1,
+      "name": "Opończa panicza na \"N\"",
+      "hitModifier": 0,
+      "type": "other",
+      "weight": 0,
+      "damage": ""
+    }
+  ],
+  "equipment": {
+    "armor": [
+      {
+        "armorValue": 0.5,
+        "weight": 0,
+        "slot": "Głowa",
+        "name": "",
+        "notes": ""
+      },
+      {
+        "name": "",
+        "armorValue": 1,
+        "weight": 0,
+        "notes": "",
+        "slot": "Tułów"
+      },
+      {
+        "notes": "",
+        "weight": 0,
+        "armorValue": 0.5,
+        "slot": "Ręce",
+        "name": ""
+      },
+      {
+        "armorValue": 0.5,
+        "name": "",
+        "weight": 0,
+        "notes": "",
+        "slot": "Nogi"
+      },
+      {
+        "notes": "",
+        "weight": 0,
+        "slot": "Głowa",
+        "name": "",
+        "armorValue": 0
+      },
+      {
+        "slot": "Tułów",
+        "name": "",
+        "weight": 0,
+        "armorValue": 0,
+        "notes": ""
+      },
+      {
+        "slot": "Ręce",
+        "armorValue": 0,
+        "weight": 0,
+        "name": "",
+        "notes": ""
+      },
+      {
+        "slot": "Nogi",
+        "name": "",
+        "armorValue": 0,
+        "notes": "",
+        "weight": 0
+      }
+    ],
+    "items": [],
+    "encumbrance": 0,
+    "currency": {
+      "copper": 52,
+      "gold": 2,
+      "silver": 9
+    },
+    "inventoryNotes": "- Kostur 1j\n- Znak lasu [talizman] (+2 losowej statystyki, +2 losowej statystyki, 0,25 j.) Spirit i WS\n-1x Krzesiwo\n- prowiant na 5 dni\n- odznaka dwóch skrzyżowanych mieczy(jeden złamany) kapitana nocnej straży - JESTEŚMY ADEPTAMI Sary Ladimor 8)\n- czaszka jelenia jako czapka (skażony jeleni hełm) 0,5 j. +7 INT -3 SPT przy założeniu -do założenia przed końcem sesji i zdjęcia tuż na początek następnej\n- krzyż świętego światła +2 SPT (Wzmacniasz kolejny efekt uzdrowienia na sobie lub sojuszniku o +1/10 SPT. Możesz aktywować raz na godzinę (darmowa akcja \"wzmocnienie\"))\n- zielona peleryna - Opończa panicza na \"N\" - +3 STA, zmniejsza obrażenia od obrażeń w czasie o 1.\n- nasiona warzyw - 0.05j \n- skopiowane informacje o roślinach w trudnych warunkach\n\n- kostur z kościotrupa 1j 15 srebra"
+  },
+  "resources": {
+    "health": 25,
+    "energy": 2,
+    "stamina": 6,
+    "preparationPoints": 1,
+    "destinyPoints": 0,
+    "energyName": "Energia",
+    "other": {
+      "name": "Ładunki",
+      "current": 0,
+      "max": 10
+    }
+  },
+  "combat": {
+    "resistance": 0,
+    "reactions": 1,
+    "initiative": 0
+  },
+  "notes": [
+    {
+      "id": "91ef6fae-8c4a-4431-ae86-4326911ffc09",
+      "title": "Notatka 16.06.2026",
+      "content": "",
+      "createdAt": "2026-06-16T21:14:53.712Z"
+    },
+    {
+      "id": "30f682ca-79fc-4f8b-93a8-51f88066091c",
+      "title": "Notatka 16.05.2026",
+      "content": "Hamea to night elfka co w barze była i mnie nie lubiła\n\nEluna to jakaś bogini kapłanek druidów w gaju\n\nAmalea Wolfwhisper\n\nPomnik Goldrina\n\nLogosz to trolli zandalari bóstwo też taki wilk, chcę zapytać Amaleę\n\nvelinde, poprzedniczka Amalei, przepadła z paręnaście/dziesiąt lat temu\nVelinde szukała odpowiedzi na swoją klątwę wilka, wypuściła ją żeby walczyć z nekro, ale sama została pochłonięta przez nią i teraz samo jest problemem\nkopalnia na południu - tam zginęła od worgenów, krąży jako błędny ognik, mamy ją odnaleźć i przyprowadzić do gaju\n\npoprzednia pochodnia od rudzielca szpiega i kolegi sprzed roku została oczyszczona przez zanurzenie w studni księżycowej, ale wygląda jakby zaklęcie które ją wiąże może być trochę inne",
+      "createdAt": "2026-05-16T18:59:44.007Z"
+    },
+    {
+      "id": "d585f01e-00f6-400e-9647-d34f956c9f39",
+      "title": "Notatka 9.05.2026",
+      "content": "druidka kła chce przynieść szamaragdowy sen, inni druidzi tutaj nie lubią mnie :(",
+      "createdAt": "2026-05-08T22:13:56.695Z"
+    },
+    {
+      "id": "d1eff319-1cbd-4df6-a68e-1801b43ae7c2",
+      "title": "posąg od zatrzymania czasu powiedział",
+      "content": "dziękuję za amantyt, dziecko",
+      "createdAt": "2026-05-02T14:09:05.376Z"
+    },
+    {
+      "id": "fdf6a3bb-f998-49c2-aa2d-a7c98eadd680",
+      "title": "Nowa notatka",
+      "content": "12h od momentu modlitwy\n-5 na wszystkie akcje nieumarłych w odległości 10 jednostek ode mnie",
+      "createdAt": "2026-02-28T23:31:46.028Z"
+    }
+  ],
+  "scratchNotes": "1 stack",
+  "modifiers": [
+    {
+      "id": "v1:equipment:WS",
+      "target": {
+        "kind": "characteristic",
+        "stat": "WS"
+      },
+      "amount": 2,
+      "source": "equipment",
+      "label": "Ekwipunek",
+      "temporary": false,
+      "freeFromGm": false
+    },
+    {
+      "id": "v1:equipment:STA",
+      "target": {
+        "kind": "characteristic",
+        "stat": "STA"
+      },
+      "amount": 3,
+      "source": "equipment",
+      "label": "Ekwipunek",
+      "temporary": false,
+      "freeFromGm": false
+    },
+    {
+      "id": "v1:equipment:SPT",
+      "target": {
+        "kind": "characteristic",
+        "stat": "SPT"
+      },
+      "amount": 4,
+      "source": "equipment",
+      "label": "Ekwipunek",
+      "temporary": false,
+      "freeFromGm": false
+    },
+    {
+      "id": "v1:hand-edit:energy",
+      "target": {
+        "kind": "resourceMax",
+        "resource": "energy"
+      },
+      "amount": 1,
+      "source": "v1:hand-edit",
+      "label": "Ręczna zmiana",
+      "temporary": false,
+      "freeFromGm": false
+    }
+  ],
+  "customSkillRanks": {},
+  "migration": {
+    "from": 1,
+    "at": "2026-12-04T00:00:00.000Z",
+    "report": [
+      {
+        "kind": "equipment",
+        "id": "v1:equipment:WS",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "keptAsModifier"
+      },
+      {
+        "kind": "equipment",
+        "id": "v1:equipment:STA",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "keptAsModifier"
+      },
+      {
+        "kind": "equipment",
+        "id": "v1:equipment:SPT",
+        "oldValue": 4,
+        "newValue": 4,
+        "action": "keptAsModifier"
+      },
+      {
+        "kind": "handEdit",
+        "id": "v1:hand-edit:energy",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "keptAsModifier",
+        "detail": {
+          "effectiveMax": 15
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "mbb",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "mistycyzm",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "przeszukiwanie",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "zbieranie-informacji",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "odgrywanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "wiedza-o-swiecie",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "sm",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "atletyka",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "abilityDerived",
+        "id": "school:dzikosc:forma_kota:name",
+        "oldValue": "edited",
+        "newValue": "derived",
+        "action": "derived"
+      },
+      {
+        "kind": "abilityDerived",
+        "id": "school:dzikosc:forma_kota:description",
+        "oldValue": "edited",
+        "newValue": "derived",
+        "action": "derived",
+        "detail": {
+          "coveredBy": "pathOption:druid:druid_kla:1:wezowe_formy"
+        }
+      }
+    ]
+  }
+}

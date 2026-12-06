@@ -47,12 +47,15 @@ import type {
   SaveMigrationInfo,
 } from "@/types/saveMigration";
 import type { Ability } from "@/types/schemas";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import KNOWN_V1_ABILITY_EDITS from "./knownV1AbilityEdits.json";
+import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
-  type SaveV2,
+  SAVE_V2_VERSION,
+  type SaveV3,
   characterFromSave,
-  toSaveV2,
+  toSave,
 } from "./saveV2";
 
 export const LEGACY_GRANT_MODIFIER_SOURCE = "v1:legacy-grant";
@@ -60,7 +63,10 @@ export const LEGACY_GRANT_MODIFIER_SOURCE = "v1:legacy-grant";
 export interface MigratedV1Inputs {
   inputs: EngineInputs;
   report: MigrationReportItem[];
-  /** v1 ids of abilities kept as custom (`v1:legacy-ability`). */
+  /**
+   * v1 ids of abilities kept as custom (`v1:legacy-ability`; one with no
+   * handbook entry becomes a custom ability in the v2→v3 step).
+   */
   customAbilityIds: string[];
 }
 
@@ -284,20 +290,28 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
 
   // Owned v1 abilities that nothing gives any more stay as custom abilities.
   const owned = v1OwnedAbilityIds(v1);
+  const ownedHandbookIds = [
+    ...new Set(owned.flatMap((v1Id) => mapV1Id("abilities", v1Id) ?? [])),
+  ];
   const withOwned = derive({
     ...inputs,
     modifiers,
     customSkillRanks,
-    customAbilityIds: owned,
+    customAbilityIds: ownedHandbookIds,
   });
   for (const { item, resource } of pendingResourceRows) {
     item.detail = { effectiveMax: withOwned.resources[resource].max };
   }
-  const customAbilityIds = owned.filter((v1Id) =>
-    Object.values(withOwned.abilities).some(
-      (ability) => ability.legacy && ability.v1Ids.includes(v1Id),
+  // An owned id with no handbook entry is kept too (nothing can grant it).
+  const customAbilityIds = owned.filter((v1Id) => {
+    const handbookId = mapV1Id("abilities", v1Id);
+    return !handbookId || withOwned.abilities[handbookId]?.legacy;
+  });
+  const legacyHandbookIds = [
+    ...new Set(
+      customAbilityIds.flatMap((v1Id) => mapV1Id("abilities", v1Id) ?? []),
     ),
-  );
+  ];
   for (const v1Id of customAbilityIds) {
     add({
       kind: "legacyAbility",
@@ -309,7 +323,12 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
   }
 
   return {
-    inputs: { ...inputs, modifiers, customSkillRanks, customAbilityIds },
+    inputs: {
+      ...inputs,
+      modifiers,
+      customSkillRanks,
+      customAbilityIds: legacyHandbookIds,
+    },
     report,
     customAbilityIds,
   };
@@ -408,13 +427,14 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV2;
+  save: SaveV3;
   character: Character;
   report: MigrationReportItem[];
 }
 
 /**
- * Migrates a v1 character (already through the v1 load path) to a v2 save.
+ * Migrates a v1 character (already through the v1 load path) to the latest
+ * save: the v2 form (v1 ability ids) first, then ./migrations/v2ToV3.ts.
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
@@ -426,24 +446,19 @@ export const migrateV1 = (
 ): V1MigrationResult => {
   const { inputs, report, customAbilityIds } = migratedV1Inputs(v1);
   const derived = derive(inputs);
-  const engineByV1Id = new Map<
-    string,
-    { rename?: string; sources: ReadonlySet<string> }
-  >();
-  for (const ability of Object.values(derived.abilities)) {
-    const engine = {
-      ...(ability.name ? { rename: ability.name } : {}),
-      sources: new Set(ability.modifications.map((part) => part.ruleId)),
+  const engineOf = (v1Id: string | undefined) => {
+    const handbookId = v1Id ? mapV1Id("abilities", v1Id) : undefined;
+    const ability = handbookId ? derived.abilities[handbookId] : undefined;
+    return {
+      ...(ability?.name ? { rename: ability.name } : {}),
+      sources: new Set(ability?.modifications.map((part) => part.ruleId)),
     };
-    for (const v1Id of ability.v1Ids) engineByV1Id.set(v1Id, engine);
-  }
+  };
   const custom = new Set(customAbilityIds);
   const abilities = v1.abilities.abilities.map((ability) => {
     const migrated = migrateAbilityOverrides(
       ability,
-      (ability.abilityId && engineByV1Id.get(ability.abilityId)) || {
-        sources: new Set(),
-      },
+      engineOf(ability.abilityId),
       report,
     );
     if (ability.abilityId && custom.has(ability.abilityId) && !ability.bought)
@@ -472,9 +487,17 @@ export const migrateV1 = (
     customSkillRanks: inputs.customSkillRanks ?? {},
     migration,
   };
-  // Canonical form: hydrate once, so the stored save equals save(hydrate(save)).
-  const character = characterFromSave(toSaveV2(v2Character));
-  return { save: toSaveV2(character), character, report };
+  // The v2 form names abilities by v1 id; the v2→v3 step maps them (and
+  // turns the unmapped ones into custom abilities). Canonical form: hydrate
+  // once, so the stored save equals save(hydrate(save)).
+  const v2 = { ...toSave(v2Character), schemaVersion: SAVE_V2_VERSION };
+  const v3 = migrateV2ToV3(v2, now).save;
+  const character = characterFromSave(v3);
+  return {
+    save: toSave(character),
+    character,
+    report: character.migration?.report ?? report,
+  };
 };
 
 /** Report item counts per kind (analytics and the notice). */

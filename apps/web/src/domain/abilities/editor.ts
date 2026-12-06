@@ -6,7 +6,7 @@
  * Use in: AbilityEditorModal, EmptyAbilitiesState, the ability card's note.
  * Keep out: store access and UI.
  */
-import { resolveAbility } from "@/lib/abilityCatalog";
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import type { Ability } from "@/types/schemas";
 
 /** The editable fields of a custom ability. */

@@ -4,7 +4,7 @@
  * Keep out: component rendering and store mutation logic.
  */
 import { deriveFromV1 } from "@/domain/engine/fromV1";
-import { resolveAbility } from "@/lib/abilityCatalog";
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import {
   type AlchemyRecipePuEntry,
   calculateAlchemyRecipePuSpending,
@@ -125,7 +125,7 @@ export const calculateComputedPUSpending = (
       : derivedAbility.grantedBy.length > 0
         ? engineGranted
         : undefined;
-    for (const v1Id of derivedAbility.v1Ids) target?.add(v1Id);
+    target?.add(derivedAbility.handbookId);
   }
   const abilities = (character.abilities?.abilities ?? []).reduce(
     (total, ability, index) => {

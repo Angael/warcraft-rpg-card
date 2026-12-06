@@ -1,11 +1,12 @@
 /**
  * Why: read and write saves in every place they live (localStorage,
  * cloud, JSON export/import) during the v1 → v2 rollout (#35).
- * - Writes are always v2: `{ meta: { savedAt, saveHash, schemaVersion: 2 },
- *   character: SaveV2 }`. `character` keeps name/raceId/classId/
+ * - Writes are always the latest version (v3): `{ meta: { savedAt, saveHash,
+ *   schemaVersion: 3 }, character: SaveV3 }`. `character` keeps name/raceId/classId/
  *   characterImageUrl at the top, so the cloud character list reads it unchanged.
- * - Reads accept v2 and v1 (schemaVersion missing or 1). A v1 record is
- *   migrated (./migrateV1.ts) and the report is stored in the save.
+ * - Reads accept v3, v2 and v1 (schemaVersion missing or 1). A v2 record goes
+ *   through ./migrations/v2ToV3.ts; a v1 record is migrated (./migrateV1.ts,
+ *   which ends with the same step) and the report is stored in the save.
  * Older open tabs: a tab opened before the deploy keeps running v1 code and
  *   may still write a v1 save under the same localStorage key or cloud
  *   document (it never re-reads storage, so it can't load v2). Newer code
@@ -30,12 +31,14 @@ import {
 } from "@/types/character";
 import type { MigrationReportItem } from "@/types/saveMigration";
 import { migrateV1 } from "./migrateV1";
+import { migrateV2ToV3 } from "./migrations/v2ToV3";
 import {
-  SAVE_V2_VERSION,
-  type SaveV2,
+  SAVE_VERSION,
+  type SaveV3,
   characterFromSave,
+  isSave,
   isSaveV2,
-  toSaveV2,
+  toSave,
 } from "./saveV2";
 
 export const CHARACTER_STORAGE_KEY = "wow-rpg-character";
@@ -49,9 +52,9 @@ export interface PersistedCharacterEnvelope {
   meta: {
     savedAt: string;
     saveHash: string;
-    schemaVersion: typeof SAVE_V2_VERSION;
+    schemaVersion: typeof SAVE_VERSION;
   };
-  character: SaveV2;
+  character: SaveV3;
 }
 
 const stableStringify = (value: unknown): string => {
@@ -81,17 +84,17 @@ const hashPersistedSave = (serialized: string): string => {
   return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 };
 
-/** The v2 envelope written everywhere. */
+/** The (v3) envelope written everywhere. */
 export const toPersistedCharacter = (
   character: Character,
   savedAt: string = new Date().toISOString(),
 ): PersistedCharacterEnvelope => {
-  const save = toSaveV2(character);
+  const save = toSave(character);
   return {
     meta: {
       savedAt,
       saveHash: hashPersistedSave(stableStringify({ savedAt, save })),
-      schemaVersion: SAVE_V2_VERSION,
+      schemaVersion: SAVE_VERSION,
     },
     character: save,
   };
@@ -127,7 +130,9 @@ export const parseStoredCharacter = (
 ): Character | null => {
   const record = recordOf(value);
   if (!record) return null;
-  if (isSaveV2(record)) return characterFromSave(record);
+  if (isSave(record)) return characterFromSave(record);
+  if (isSaveV2(record))
+    return characterFromSave(migrateV2ToV3(record, options.now).save);
   const version = record.schemaVersion;
   if (
     version !== undefined &&
@@ -142,7 +147,7 @@ export const parseStoredCharacter = (
   const extra: MigrationReportItem[] = [];
   let replacedV2: unknown;
   const mirrorSave = recordOf(options.mirror);
-  if (mirrorSave && isSaveV2(mirrorSave)) {
+  if (mirrorSave && (isSave(mirrorSave) || isSaveV2(mirrorSave))) {
     // An older tab wrote v1 after this browser wrote v2.
     const { migration: _old, ...replaced } = mirrorSave;
     replacedV2 = replaced;
@@ -166,7 +171,7 @@ export const parseStoredCharacter = (
 };
 
 export const createDefaultLoadedCharacter = (): Character =>
-  characterFromSave(toSaveV2(createDefaultCharacter()));
+  characterFromSave(toSave(createDefaultCharacter()));
 
 const readJson = (storage: Pick<Storage, "getItem">, key: string): unknown => {
   const raw = storage.getItem(key);

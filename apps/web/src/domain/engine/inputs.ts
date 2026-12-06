@@ -22,9 +22,11 @@ import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
-import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { getPathDecisionForLevel } from "@/lib/classPathDecisions";
-import { getClassStartingData } from "@/lib/classStartingData";
+import {
+  getClassStarterAbilities,
+  getClassStartingData,
+} from "@/lib/classStartingData";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import {
@@ -108,7 +110,7 @@ export interface EngineInputs {
   pathDecisions: EnginePathDecisionInput[];
   talentDecisions: EngineTalentDecisionInput[];
   completedAlchemyQuestIds: string[];
-  /** Abilities the player bought with PU (v1 ids). */
+  /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
   /**
    * Skill rank levels bought with PU (#35 decision 2), e.g. `{ atletyka: [2, 3] }`.
@@ -125,7 +127,7 @@ export interface EngineInputs {
    */
   customSkillRanks?: Record<SkillKey, number>;
   /**
-   * Explicit custom abilities (#35 migrator): abilities (v1 ids) the player
+   * Explicit custom abilities (#35 migrator): abilities (handbook ids) the player
    * keeps although no handbook grant gives them and they were not bought.
    * derive() shows them from `v1:legacy-ability`.
    */
@@ -482,16 +484,15 @@ const choiceInputs = (character: Character): V1InputsResult => {
   // v1 stores the starter ability by display name and the skill package as
   // its rendered label; both are resolved to ids here, once.
   const choices = character.classCreationChoices;
-  const classData = getClassStartingData(classId);
   if (choices.chosenStat && !isCharacteristic(choices.chosenStat)) {
     note("chosenStat", choices.chosenStat);
   }
   let chosenAbilityId: string | undefined;
   if (choices.chosenAbility) {
-    const choiceGroup = classData?.startingAbilities?.choiceGroup ?? [];
-    chosenAbilityId = choiceGroup.find(
-      (id) => ABILITY_REGISTRY_BY_ID[id]?.name === choices.chosenAbility,
-    );
+    // v1 starting data stores the pick by name (until PR C).
+    chosenAbilityId = getClassStarterAbilities(classId).choiceGroup.find(
+      (ability) => ability.name === choices.chosenAbility,
+    )?.id;
     if (!chosenAbilityId) note("chosenAbility", choices.chosenAbility);
   }
   const grantChoices: Record<string, string> = {};
@@ -598,6 +599,15 @@ const choiceInputs = (character: Character): V1InputsResult => {
  */
 export const inputsFromV1Character = (character: Character): V1InputsResult => {
   const result = choiceInputs(character);
+  // A v1 record names abilities by v1 id; one without a handbook entry is
+  // left out (the migrator keeps it as a custom ability).
+  result.inputs.boughtAbilityIds = [
+    ...new Set(
+      result.inputs.boughtAbilityIds.flatMap(
+        (v1Id) => mapV1Id("abilities", v1Id) ?? [],
+      ),
+    ),
+  ];
   result.inputs.boughtSkillLevels = v1BoughtSkillLevels(character);
   result.inputs.modifiers = v1Modifiers(character);
   return result;
