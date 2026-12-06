@@ -5,6 +5,8 @@
  * transformation's own text when a path replaced it), the other stats, one line per changing
  * source and the player's note on the right. A passive without stats is a frameless inscription.
  * A catalog ability is never edited, only annotated; a custom one has an editor.
+ * In the battle view an ability with a known cost gets "Użyj", which pays the cost from the
+ * character's pools (domain/character/abilityCost.ts), Triumf included.
  * Use in: AbilityList (manage and battle views).
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
@@ -33,6 +35,7 @@ import {
   useFormulaValues,
 } from "@/components/shared/FormulaText";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
+import { planAbilityCost } from "@/domain/character/abilityCost";
 import {
   type ChanceBonus,
   type FormulaSegment,
@@ -41,7 +44,9 @@ import {
   resolveFormulas,
 } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, IconButton, Tooltip, cx } from "@/ui";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import { Button, Group, IconButton, Tooltip, cx } from "@/ui";
+import type { ResourceCost } from "@wrpg/handbook";
 import {
   Crosshair,
   Droplet,
@@ -55,6 +60,7 @@ import {
   Leaf,
   type LucideIcon,
   Pencil,
+  Play,
   RotateCcw,
   StickyNote,
   Trash2,
@@ -281,6 +287,45 @@ function SideFacts({
   );
 }
 
+/** Battle view: pays the ability's effective cost from the character's pools. */
+function UseAbilityButton({ cost }: { cost: readonly ResourceCost[] }) {
+  const resources = useCharacterStore((state) => state.character.resources);
+  const payAbilityCost = useCharacterStore((state) => state.payAbilityCost);
+  const classResource = useDerivedCharacter().resources.classResource;
+  const plan = planAbilityCost(resources, classResource, cost);
+  const hint = (
+    <div className={s.hint}>
+      <strong className={s.hintValue}>
+        {plan.payable ? "Użyj: pobierze koszt" : "Za mało zasobów"}
+      </strong>
+      {plan.lines.map((line) => (
+        <p key={line.resource}>
+          {line.pool
+            ? `${line.poolName}: −${line.amount} (masz ${line.available})`
+            : `${line.amount} pkt zasobu, którego postać nie śledzi`}
+        </p>
+      ))}
+    </div>
+  );
+  return (
+    <Tooltip content={hint}>
+      {/* A disabled button fires no pointer events: the span keeps the tooltip. */}
+      <span className={s.use}>
+        <Button
+          size="compact-xs"
+          variant="light"
+          fullWidth
+          disabled={!plan.payable}
+          leftSection={<Play size={12} aria-hidden />}
+          onClick={() => payAbilityCost(cost)}
+        >
+          Użyj
+        </Button>
+      </span>
+    </Tooltip>
+  );
+}
+
 /** Stats outside the side column (Wartość, Obrażenia…): one label + value line each. */
 function ExtraStats({
   stats,
@@ -482,6 +527,9 @@ export function AbilityCard({
           values={values}
         />
         <SideFacts side={stats.side} values={values} />
+        {isBattle && derived?.cost ? (
+          <UseAbilityButton cost={derived.cost} />
+        ) : null}
       </aside>
       <div className={s.main}>{body}</div>
     </article>

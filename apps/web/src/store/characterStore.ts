@@ -6,6 +6,7 @@
  * Use in: components that read or update the active character.
  */
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import { payAbilityCost as payAbilityCostMutation } from "@/domain/character/abilityCost";
 import {
   addAbility as addAbilityMutation,
   addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,
@@ -84,6 +85,7 @@ import type {
   Resource,
   Weapon,
 } from "@/types/schemas";
+import type { ResourceCost } from "@wrpg/handbook";
 import { produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -144,6 +146,8 @@ interface CharacterState {
     updates: Partial<{ name: string; current: number; max: number }>,
   ) => void;
   updateEnergyResourceName: (name: string) => void;
+  /** Subtracts an ability's effective cost from the matching pools (no-op if it can't be paid). */
+  payAbilityCost: (cost: readonly ResourceCost[]) => void;
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
@@ -345,6 +349,15 @@ export const useCharacterStore = create<CharacterState>()(
         updateEnergyResourceName: (name: string) =>
           updateCharacter((character) =>
             updateEnergyResourceNameMutation(character, name),
+          ),
+
+        payAbilityCost: (cost: readonly ResourceCost[]) =>
+          updateCharacter((character) =>
+            payAbilityCostMutation(
+              character,
+              deriveCharacter(character).resources.classResource,
+              cost,
+            ),
           ),
 
         // Maxima are derived on every update; kept for callers.
