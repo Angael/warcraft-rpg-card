@@ -10,7 +10,8 @@ import { splitWords, typoMatch } from "@/lib/fuzzy";
  * Use in: quick find dialog, wiki kind filter.
  * Keep out: React and data loading.
  */
-import { type EntryKind, type HandbookEntry, stripLinks } from "@wrpg/handbook";
+import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
+import { wikiDuplicateKey, wikiSearchText } from "@wrpg/handbook/wikiManifest";
 import { normalizeName } from "./handbook";
 
 export interface SearchDoc {
@@ -68,17 +69,6 @@ export function isGenericName(name: string): boolean {
 /** Extra aliases per entry id (search-aliases.json), merged with `entry.aliases`. */
 export type AliasMap = ReadonlyMap<string, readonly string[]>;
 
-function searchableText(entry: HandbookEntry): string {
-  const fields =
-    entry.kind === "ability" && entry.parentId?.startsWith("abilitySchool:")
-      ? entry.fields
-      : undefined;
-  const stats = Object.entries(fields ?? {}).map(
-    ([label, value]) => `${label}: ${value}`,
-  );
-  return normalize(stripLinks([entry.text, ...stats].join(" ")));
-}
-
 export function buildSearchDocs(
   entries: HandbookEntry[],
   extraAliases?: AliasMap,
@@ -101,7 +91,7 @@ export function buildSearchDocs(
         words: splitWords(name),
         aliases,
         aliasWords: [...new Set(aliases.flatMap(splitWords))],
-        text: searchableText(entry),
+        text: wikiSearchText(entry),
       };
     });
 }
@@ -179,11 +169,7 @@ export function search(
   const seen = new Map<string, SearchHit>();
   const out: SearchHit[] = [];
   for (const h of pool) {
-    const text = searchableText(h.entry);
-    const key =
-      text.length >= 40
-        ? `t|${h.entry.kind}|${text}`
-        : `${normalize(h.entry.name)}|${text}`;
+    const key = wikiDuplicateKey(h.entry, wikiSearchText(h.entry));
     const first = seen.get(key);
     if (first) {
       first.dupes = [...(first.dupes ?? []), h.entry];

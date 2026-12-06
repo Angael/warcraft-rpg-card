@@ -4,13 +4,21 @@
  * Use in: wiki pages, quick find, linkify; data loading lives in loadHandbook.ts.
  * Keep out: data imports (keeps this testable) and rules logic.
  */
-import { foldText } from "@/lib/fuzzy";
 import type {
   ClassEntry,
   EntryKind,
   HandbookEntry,
   HandbookImage,
 } from "@wrpg/handbook";
+
+import { RETIRED_ENTRY_IDS } from "@wrpg/handbook/wikiManifest";
+import {
+  buildBackrefs,
+  buildEntryLookups,
+  normalizeName,
+} from "./entryLookups";
+
+export { RETIRED_ENTRY_IDS, normalizeName };
 
 export {
   BROWSE_KINDS,
@@ -58,46 +66,10 @@ export function schoolEmblem(
   return classEmblem(hb, e.classId);
 }
 
-/** Folding shared with every app search box (lib/fuzzy). */
-export const normalizeName = foldText;
-
-/**
- * Retired IDs point to the entry that now holds their content. Old deep links,
- * saved recents and text links resolve through byId.
- */
-export const RETIRED_ENTRY_IDS: Readonly<Record<string, string>> = {
-  "table:widzenia_w_ciemnosci_dalszy_ciag": "table:widzenia_w_ciemnosci",
-  "origin:plemiona_trolli:trolle_zandalari": "race:trolle_zandalari",
-};
-
 export function buildIndex(
   sourceEntries: readonly HandbookEntry[],
   aliasFile?: Record<string, string[]>,
 ): HandbookIndex {
-  const entries: HandbookEntry[] = [];
-  const byId = new Map<string, HandbookEntry>();
-  const children = new Map<string, HandbookEntry[]>();
-  const byKind = new Map<EntryKind, HandbookEntry[]>();
-  const byName = new Map<string, HandbookEntry[]>();
-  for (const e of sourceEntries) {
-    if (byId.has(e.id)) continue;
-    entries.push(e);
-    byId.set(e.id, e);
-    push(byKind, e.kind, e);
-    push(byName, normalizeName(e.name), e);
-    if (e.parentId) push(children, e.parentId, e);
-  }
-  for (const [oldId, newId] of Object.entries(RETIRED_ENTRY_IDS)) {
-    const target = byId.get(newId);
-    if (target && !byId.has(oldId)) byId.set(oldId, target);
-  }
-  // Source order follows the page layout, which can put e.g. "Poziom 8" after "Poziom 22"; leveled siblings sort by level.
-  for (const list of children.values())
-    if (list.every((c) => "level" in c && typeof c.level === "number"))
-      list.sort(
-        (a, b) =>
-          (a as { level: number }).level - (b as { level: number }).level,
-      );
   const aliases = new Map<string, string[]>();
   for (const [id, list] of Object.entries(aliasFile ?? {}))
     if (Array.isArray(list))
@@ -105,13 +77,7 @@ export function buildIndex(
         id,
         list.filter((a) => typeof a === "string"),
       );
-  return { entries, byId, children, byKind, byName, aliases };
-}
-
-function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
-  const list = map.get(key);
-  if (list) list.push(value);
-  else map.set(key, [value]);
+  return { ...buildEntryLookups(sourceEntries, RETIRED_ENTRY_IDS), aliases };
 }
 
 /** Ancestors from root to the direct parent. */
@@ -174,12 +140,8 @@ let backrefCache:
   | { index: HandbookIndex; map: Map<string, HandbookEntry[]> }
   | undefined;
 export function backrefs(index: HandbookIndex, id: string): HandbookEntry[] {
-  if (backrefCache?.index !== index) {
-    const map = new Map<string, HandbookEntry[]>();
-    for (const e of index.entries)
-      for (const r of e.refs ?? []) push(map, r, e);
-    backrefCache = { index, map };
-  }
+  if (backrefCache?.index !== index)
+    backrefCache = { index, map: buildBackrefs(index.entries) };
   return backrefCache.map.get(id) ?? [];
 }
 

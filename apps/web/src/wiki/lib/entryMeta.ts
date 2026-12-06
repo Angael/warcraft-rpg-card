@@ -5,10 +5,10 @@
  * Keep out: React and rendering.
  */
 import type { HandbookEntry } from "@wrpg/handbook";
-import { bodyText, recipeIngredientLists } from "./entryText";
+import { clipWikiSnippet, wikiSnippetText } from "@wrpg/handbook/wikiManifest";
+import { recipeIngredientLists } from "./entryText";
 import type { HandbookIndex } from "./handbook";
 import { countLabel, plural } from "./kinds";
-import { stripMarkup } from "./linkify";
 
 const SNIPPET_KINDS = new Set<HandbookEntry["kind"]>([
   "keyword",
@@ -20,8 +20,7 @@ const SNIPPET_KINDS = new Set<HandbookEntry["kind"]>([
 
 /** First sentence-ish of the body, trimmed to `max` chars ("" when there is no text). */
 export function snippet(e: HandbookEntry, max = 110): string {
-  const t = stripMarkup(bodyText(e)).replace(/\s+/g, " ").trim();
-  return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
+  return clipWikiSnippet(wikiSnippetText(e), max);
 }
 
 const field = (e: HandbookEntry, ...keys: string[]) => {
