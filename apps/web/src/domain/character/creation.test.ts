@@ -3,21 +3,8 @@ import {
   getInitialStarterKitSelections,
   resolveStarterKitItems,
 } from "@/data/starting/classStarterKits";
-import {
-  getOriginStartingData,
-  getRaceStartingData,
-} from "@/data/starting/raceStartingData";
-import {
-  toV1ClassId,
-  toV1OriginId,
-  toV1RaceId,
-} from "@/domain/character/v1IdBridge";
+import { toV1ClassId } from "@/domain/character/v1IdBridge";
 import { progressionOf } from "@/domain/engine/progression";
-import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/lib/classStartingData";
-import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { describe, expect, it } from "vitest";
 import {
   BASE_CHARACTERISTIC_POOL,
@@ -25,7 +12,6 @@ import {
   createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
   getBaseValueOptions,
-  mapSkillRanks,
   statLabel,
 } from "./creation";
 
@@ -74,18 +60,6 @@ describe("character creation helpers", () => {
     expect(options.some((option) => option.value === "18")).toBe(true);
   });
 
-  it("keeps overlapping grants for starting PU refunds", () => {
-    const mapped = mapSkillRanks({ parada: { rank: 1 } }, [
-      { skillKey: "parada", rank: 1 },
-      { skillKey: "sztuki-walki", rank: 2 },
-    ]);
-
-    expect(mapped).toEqual([
-      { skillKey: "parada", rank: 1, previousRank: 1 },
-      { skillKey: "sztuki-walki", rank: 2, previousRank: 0 },
-    ]);
-  });
-
   it("formats stat labels consistently", () => {
     expect(statLabel("STR", 2)).toBe("STR (Siła) +2");
   });
@@ -95,12 +69,6 @@ describe("character creation helpers", () => {
     const originId = "origin:ludzie:krolestwo_stormwind";
     const classId = "class:wojownik";
     const pathId = "classPath:wojownik:gladiator";
-    const raceBook = getRaceAbilityBook(toV1RaceId(raceId));
-    const originAbilities =
-      raceBook?.origins.find(
-        (origin) => origin.originId === toV1OriginId(originId),
-      )?.abilities ?? [];
-
     const character = createCharacterFromWizardInput({
       characterName: "Varian",
       selectedRace: raceId,
@@ -112,20 +80,15 @@ describe("character creation helpers", () => {
       chosenStat: "STA",
       chosenAbilityId: "",
       advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(toV1RaceId(raceId)),
-      raceAbilityBook: raceBook,
-      originData: getOriginStartingData(
-        toV1RaceId(raceId),
-        toV1OriginId(originId),
-      ),
-      originAbilities,
-      classStartingData: getClassStartingData(toV1ClassId(classId)),
-      classStarterAbilities: getClassStarterAbilities(toV1ClassId(classId)),
       starterKit: null,
       starterKitSelections: {},
     });
 
     expect(character.isCreated).toBe(true);
+    expect(character.resources.health.current).toBe(
+      character.resources.health.max,
+    );
+    expect(character.grantChoices["class:wojownik/characteristic"]).toBe("sta");
     expect(character.name).toBe("Varian");
     expect(character.originId).toBe(originId);
     expect(progressionOf(character).pendingPathLevelIds).toEqual([
@@ -155,15 +118,6 @@ describe("character creation helpers", () => {
       chosenStat: "STA",
       chosenAbilityId: "",
       advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(toV1RaceId(raceId)),
-      raceAbilityBook: getRaceAbilityBook(toV1RaceId(raceId)),
-      originData: getOriginStartingData(
-        toV1RaceId(raceId),
-        toV1OriginId(originId),
-      ),
-      originAbilities: [],
-      classStartingData: getClassStartingData(toV1ClassId(classId)),
-      classStarterAbilities: getClassStarterAbilities(toV1ClassId(classId)),
     });
     expect(character.physicalAttributes.size).toBe("Duży");
   });
@@ -187,20 +141,14 @@ describe("character creation helpers", () => {
       chosenStat: "STA",
       chosenAbilityId,
       advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(toV1RaceId(raceId)),
-      raceAbilityBook: getRaceAbilityBook(toV1RaceId(raceId)),
-      originData: getOriginStartingData(
-        toV1RaceId(raceId),
-        toV1OriginId(originId),
-      ),
-      originAbilities: [],
-      classStartingData: getClassStartingData(toV1ClassId(classId)),
-      classStarterAbilities: getClassStarterAbilities(toV1ClassId(classId)),
       starterKit: null,
       starterKitSelections: {},
     });
 
     expect(character.classCreationChoices.chosenAbility).toBe("Cios Krzyżowca");
+    expect(character.grantChoices["class:paladyn/starter_ability"]).toBe(
+      "cios_krzyzowca",
+    );
     expect(
       character.abilities.abilities.some(
         (ability) => ability.abilityId === "ability:pomsta:cios_krzyzowca",
@@ -227,15 +175,6 @@ describe("character creation helpers", () => {
       chosenStat: "STA",
       chosenAbilityId: "",
       advancedChoiceIdx: 0,
-      raceData: getRaceStartingData(toV1RaceId(raceId)),
-      raceAbilityBook: getRaceAbilityBook(toV1RaceId(raceId)),
-      originData: getOriginStartingData(
-        toV1RaceId(raceId),
-        toV1OriginId(originId),
-      ),
-      originAbilities: [],
-      classStartingData: getClassStartingData(toV1ClassId(classId)),
-      classStarterAbilities: getClassStarterAbilities(toV1ClassId(classId)),
       starterKit: kit,
       starterKitSelections: {
         bron: "topor_tarcza",

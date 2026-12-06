@@ -1,21 +1,10 @@
-/**
- * Why: a Zandalari Troll picks one Loa in "Kraina Bogów" (handbook ability
- * `ability:plemiona_trolli_trolle_zandalari:kraina_bogow`, choice `loa`). v1 stores
- * the pick by id and applies the parts it has a grant kind for, under one ledger
- * source so a changed pick undoes the old one.
- * Use from: the creation wizard, the sheet's Loa prompt, the store, and
- * `inputsFromV1Character` (maps the pick to the engine's grantChoices key).
- * Keep out: other races' choices; effects v1 has no grant kind for stay as text.
- */
-import { applyDerivedFields } from "@/domain/character/persistence";
-import type { ZandalariLoaId } from "@/domain/character/zandalariLoaIds";
-import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
-import { applyGrantBundle } from "@/lib/grants/engine";
-import { rollbackCharacterGrantSource } from "@/store/characterStore.helpers";
+/** Stores the Kraina Bogów pick from the wizard or sheet for handbook derivation. */
+import {
+  ZANDALARI_LOA_CHOICE_KEY,
+  type ZandalariLoaId,
+  isZandalariLoaId,
+} from "@/domain/character/zandalariLoaIds";
 import type { Character } from "@/types/character";
-import type { UnifiedGrantEffects } from "@/types/grants/unified";
-import { produce } from "immer";
-import { setV1SkillRank } from "./v1SkillRank";
 
 export {
   ZANDALARI_LOA_CHOICE_KEY,
@@ -23,9 +12,6 @@ export {
   type ZandalariLoaId,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
-
-/** Ledger source of the Loa blessing; rolled back when the pick changes. */
-export const ZANDALARI_LOA_SOURCE_ID = "race:trolle_zandalari:loa";
 
 export interface ZandalariLoaInfo {
   id: ZandalariLoaId;
@@ -95,110 +81,31 @@ export const ZANDALARI_LOA_BY_ID = Object.fromEntries(
   ZANDALARI_LOA.map((loa) => [loa.id, loa]),
 ) as Record<ZandalariLoaId, ZandalariLoaInfo>;
 
-/**
- * The parts of each blessing v1 has a grant kind for. Gonk/Torga skills match
- * the handbook grants the engine reads; Rezan's destiny point is v1-only (the
- * engine has no resource grants yet). Pa'ku's +5 chance is left out on purpose:
- * the engine has no chance grant, so shadow compare would report it.
- */
-export const zandalariLoaEffects = (
-  loaId: ZandalariLoaId,
-): UnifiedGrantEffects => {
-  switch (loaId) {
-    case "gonk":
-      return { skillRanks: [{ skillKey: "sztuka-przetrwania", rank: 1 }] };
-    case "torga":
-      return { skillRanks: [{ skillKey: "koncentracja", rank: 1 }] };
-    case "rezan":
-      return { resourceMaxBonuses: { destinyPoints: 1 } };
-    default:
-      return {};
-  }
-};
-
 export const isZandalariCharacter = (character: Pick<Character, "raceId">) =>
   character.raceId === "race:trolle_zandalari";
 
-/** Undoes the skill ranks a source raised, back to the rank before it (or the next grant). */
-const rollbackSourceSkillRanks = (
-  character: Character,
-  sourceId: string,
-): Character => {
-  const ledger = character.grantLedger;
-  return produce(character, (draft) => {
-    for (const [skillKey, sourceMap] of Object.entries(
-      ledger.skillRankGrantsByKey,
-    )) {
-      if (!sourceMap || !(sourceId in sourceMap)) continue;
-      const granted = sourceMap[sourceId] ?? 0;
-      if ((draft.skills[skillKey]?.rank ?? 0) !== granted) continue;
-      const others = Object.entries(sourceMap)
-        .filter(([id]) => id !== sourceId)
-        .map(([, rank]) => rank);
-      const previous =
-        ledger.skillPreviousRanksBySource[sourceId]?.[skillKey] ?? 0;
-      const next = Math.max(previous, ...others, 0);
-      setV1SkillRank(draft.skills, skillKey, next);
-    }
-  });
+export const getZandalariLoa = (
+  character: Pick<Character, "grantChoices" | "raceCreationChoices">,
+): ZandalariLoaId | null => {
+  const pick =
+    character.grantChoices[ZANDALARI_LOA_CHOICE_KEY] ??
+    character.raceCreationChoices.zandalariLoa;
+  return isZandalariLoaId(pick) ? pick : null;
 };
 
-/** Sets (or clears, with null) the Loa pick, undoing the old blessing's grants first. */
+/** Sets or clears the handbook choice. Earlier saves may carry the pick in the race choices. */
 export const setZandalariLoa = (
   character: Character,
   loaId: ZandalariLoaId | null,
 ): Character => {
   if (!isZandalariCharacter(character)) return character;
-  if ((character.raceCreationChoices.zandalariLoa ?? null) === loaId) {
-    return character;
-  }
-  // v1 keeps the destiny maximum as a plain number; move it with the grant so
-  // normalisation does not clamp the granted point away.
-  const oldDestiny =
-    character.grantLedger.resourceMaxBonuses.destinyPoints?.[
-      ZANDALARI_LOA_SOURCE_ID
-    ] ?? 0;
-  const newDestiny = loaId
-    ? (zandalariLoaEffects(loaId).resourceMaxBonuses?.destinyPoints ?? 0)
-    : 0;
-  let next = rollbackSourceSkillRanks(character, ZANDALARI_LOA_SOURCE_ID);
-  next = rollbackCharacterGrantSource(next, ZANDALARI_LOA_SOURCE_ID);
-  if (loaId) {
-    const base = zandalariLoaEffects(loaId);
-    const current = next;
-    const effects: UnifiedGrantEffects = {
-      ...base,
-      skillRanks: base.skillRanks?.map((grant) => ({
-        ...grant,
-        previousRank: current.skills[grant.skillKey]?.rank ?? 0,
-      })),
-    };
-    next = applyUnifiedGrantEffectsToCharacter(
-      next,
-      effects,
-      ZANDALARI_LOA_SOURCE_ID,
-    );
-    next = {
-      ...next,
-      grantLedger: applyGrantBundle(next.grantLedger, {
-        sourceId: ZANDALARI_LOA_SOURCE_ID,
-        effects,
-      }),
-    };
-  }
-  next = {
-    ...next,
-    resources: {
-      ...next.resources,
-      maxDestinyPoints: Math.max(
-        0,
-        next.resources.maxDestinyPoints + newDestiny - oldDestiny,
-      ),
-    },
-    raceCreationChoices: {
-      ...next.raceCreationChoices,
-      zandalariLoa: loaId ?? undefined,
-    },
-  };
-  return applyDerivedFields(next);
+  if (getZandalariLoa(character) === loaId) return character;
+
+  const grantChoices = { ...character.grantChoices };
+  if (loaId) grantChoices[ZANDALARI_LOA_CHOICE_KEY] = loaId;
+  else delete grantChoices[ZANDALARI_LOA_CHOICE_KEY];
+
+  const { zandalariLoa: _legacy, ...raceCreationChoices } =
+    character.raceCreationChoices;
+  return { ...character, grantChoices, raceCreationChoices };
 };

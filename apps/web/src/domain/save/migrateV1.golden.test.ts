@@ -17,12 +17,11 @@ import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
 import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
-import {
-  getMinGrantedSkillRank,
-  parseV1Character,
-} from "@/domain/character/persistence";
+import { parseV1Character } from "@/domain/character/persistence";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import {
   calculateSkillChance,
@@ -140,7 +139,9 @@ const common = (character: Character) => ({
  * The v1 character with its ability ids switched to handbook ids (save v3),
  * nothing else changed: so both views read the same catalog.
  */
-const withHandbookAbilityIds = (character: Character): Character => ({
+const withHandbookAbilityIds = (
+  character: V1CharacterRecord,
+): V1CharacterRecord => ({
   ...character,
   abilities: {
     ...character.abilities,
@@ -157,7 +158,7 @@ const withHandbookAbilityIds = (character: Character): Character => ({
 });
 
 /** The v1 reference: stored values, as the PR1 golden reads them. */
-const v1View = (v1: Character): View => {
+const v1View = (v1: V1CharacterRecord): View => {
   const character = withHandbookAbilityIds(v1);
   const view: View = {};
   flatten(

@@ -11,7 +11,6 @@ import {
 } from "@/lib/alchemy/freeRecipes";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
-import { calculateStartingDuplicateRefundPU } from "@/lib/startingDuplicateRefunds";
 import type { Character } from "@/types/character";
 
 // Why: keep PU spending derived from canonical character state so refunds from
@@ -115,6 +114,8 @@ export const calculateComputedPUSpending = (
   const abilityDetails: ComputedPUSpending["details"]["abilities"] = [];
   // Granted = some choice reaches it in the engine (#35), not the v1 stored
   // sources; a legacy-held ability (v1 only) keeps its old free status.
+  // A grant covering a bought ability refunds its purchase by removing its
+  // cost from spending. The bought flag can then take effect if the grant goes away.
   const engineGranted = new Set<string>();
   const legacyHeld = new Set<string>();
   for (const derivedAbility of Object.values(
@@ -152,13 +153,13 @@ export const calculateComputedPUSpending = (
     0,
   );
 
-  const derivedPoints = deriveFromV1(character).points;
+  const { points: derivedPoints, startingDuplicateRefunds: duplicateRefund } =
+    deriveFromV1(character);
   // The class's "+N PU na wybrane umiejętności podstawowe" is a handbook
   // `freeBasicPu` grant on the class entry, already in derivedPoints.
   const totalBasicPU = calculateTotalBasicPU(
     character.experience.level,
-    derivedPoints.freeBasicPu.total +
-      calculateStartingDuplicateRefundPU(character).basic,
+    derivedPoints.freeBasicPu.total + duplicateRefund.basic,
   );
   const alchemyRecipeSpending = calculateAlchemyRecipePuSpending(character);
   // Why: basic-skill upgrades have a dedicated pool; general PU should only
@@ -219,10 +220,10 @@ export const calculatePuPools = (
   const spending = calculateComputedPUSpending(character);
   // Why: duplicate starting skills (race vs class) refund PU — basic into the
   // basic pool, battle/advanced into general PU (handbook creation step 3).
-  const duplicateRefund = calculateStartingDuplicateRefundPU(character);
   // Engine values (#35): handbook PU grants, the v1 "ability or PU" option,
   // and legacy floors from the save's ledger.
-  const derivedPoints = deriveFromV1(character).points;
+  const { points: derivedPoints, startingDuplicateRefunds: duplicateRefund } =
+    deriveFromV1(character);
   const grantedGeneralPU = derivedPoints.generalPu.total;
   const generalTotal =
     calculateTotalPU(character.experience.level) +

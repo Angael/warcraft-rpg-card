@@ -5,6 +5,7 @@
  */
 import {
   ZANDALARI_LOA_BY_ID,
+  getZandalariLoa,
   isZandalariCharacter,
 } from "@/domain/character/zandalariLoa";
 import { useCharacterStore } from "@/store/characterStore";
@@ -14,9 +15,7 @@ import { ZandalariLoaPicker } from "./ZandalariLoaPicker";
 
 export function ZandalariLoaTile() {
   const raceId = useCharacterStore((state) => state.character.raceId);
-  const loaId = useCharacterStore(
-    (state) => state.character.raceCreationChoices.zandalariLoa ?? null,
-  );
+  const loaId = useCharacterStore((state) => getZandalariLoa(state.character));
   const setLoa = useCharacterStore((state) => state.setZandalariLoa);
   if (!isZandalariCharacter({ raceId })) return null;
   return (

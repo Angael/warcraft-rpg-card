@@ -7,10 +7,6 @@ import type {
   ClassCreationChoices,
   RaceCreationChoices,
 } from "@/types/classProgression";
-import {
-  type GrantLedger,
-  createEmptyGrantLedger,
-} from "@/types/grants/unified";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
 import {
@@ -185,7 +181,6 @@ export interface Character {
    * v1 bookkeeping for in-session undo of path/talent picks. Never saved
    * (save v2): after a load it is empty, and nothing derived reads it.
    */
-  grantLedger: GrantLedger;
 
   /** Manual edits as additive modifiers (#35 decision 1). Saved. */
   modifiers: EngineModifier[];
@@ -207,7 +202,7 @@ export interface Character {
   // Read-only summary of class picks made during creation
   classCreationChoices: ClassCreationChoices;
 
-  // Race ability picks (e.g. Zandalari Loa); missing in older saves
+  // Legacy race picks, retained to read earlier saves.
   raceCreationChoices: RaceCreationChoices;
 
   /**
@@ -218,9 +213,8 @@ export interface Character {
   /** Handbook talents picked, one per talent level (`talent:…`). */
   talentIds: string[];
   /**
-   * Picks inside handbook grant choices of path options and talents ("+2 do wybranej Cechy"),
-   * option id by `choiceKey(entryId, choiceId)`. Creation picks are still read from
-   * `classCreationChoices`/`raceCreationChoices` (domain/engine/inputs.ts).
+   * Creation, path and talent grant picks, stored by `choiceKey(entryId, choiceId)`.
+   * Older saves can supply creation picks through the legacy summary fields.
    */
   grantChoices: Record<string, string>;
   /** v1 decisions with no handbook counterpart, kept from the v3→v4 migration. Saved. */
@@ -347,7 +341,6 @@ export const createDefaultCharacter = (): Character => ({
   equipment: createDefaultEquipment(),
 
   abilities: createDefaultAbilities(),
-  grantLedger: createEmptyGrantLedger(),
   modifiers: [],
   customSkillRanks: {},
 

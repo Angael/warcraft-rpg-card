@@ -1,4 +1,4 @@
-import type { GrantLedger } from "@/types/grants/unified";
+import type { GrantLedger } from "./types";
 
 /** Highest skill rank the v1 grant ledger gives a skill (v1 reads and the migrator only). */
 export const getMinGrantedSkillRank = (

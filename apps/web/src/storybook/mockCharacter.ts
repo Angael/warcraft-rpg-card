@@ -3,7 +3,7 @@
  * Use in: Storybook only, via `seedMockCharacter()` before rendering store-connected components.
  */
 import { schoolAbilities } from "@/domain/abilities/handbookAbilities";
-import { applyDerivedFields } from "@/domain/character/persistence";
+import { fillDerivedFields } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import { type Character, createDefaultCharacter } from "@/types/character";
 
@@ -28,7 +28,7 @@ export function createMockCharacter(): Character {
   const abilityIds = schoolAbilities("abilitySchool:orez")
     .map((ability) => ability.id)
     .slice(0, 5);
-  return applyDerivedFields({
+  return fillDerivedFields({
     ...c,
     name: "Grommash Krwawy Kieł",
     raceId: "race:orkowie",
@@ -60,7 +60,7 @@ export function createMockCharacter(): Character {
     ],
     abilities: {
       ...c.abilities,
-      abilities: abilityIds.map((abilityId) => ({ abilityId })),
+      abilities: abilityIds.map((abilityId) => ({ abilityId, bought: true })),
     },
     isCreated: true,
   });

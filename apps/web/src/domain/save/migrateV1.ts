@@ -61,6 +61,7 @@ import {
   characterFromSave,
   toSave,
 } from "./saveV2";
+import type { V1CharacterRecord } from "./v1/types";
 
 export const LEGACY_GRANT_MODIFIER_SOURCE = "v1:legacy-grant";
 
@@ -136,7 +137,7 @@ const withoutDestinyGrantedNow = (
   });
 };
 
-export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
+export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   const { inputs, unresolved } = inputsFromV1Character(v1);
   const report: MigrationReportItem[] = [];
   const add = (item: MigrationReportItem) => report.push(item);
@@ -456,7 +457,7 @@ export interface V1MigrationResult {
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
-  v1: Character,
+  v1: V1CharacterRecord,
   raw: unknown,
   now: string = new Date().toISOString(),
   extra: MigrationReportItem[] = [],
@@ -496,8 +497,9 @@ export const migrateV1 = (
     v1Backup: structuredClone(raw),
   };
   if (replacedV2 !== undefined) migration.replacedV2 = replacedV2;
+  const { grantLedger: _ledger, ...legacyFields } = v1;
   const v2Character: Character = {
-    ...v1,
+    ...legacyFields,
     schemaVersion: CHARACTER_SCHEMA_VERSION,
     skills,
     abilities: { ...v1.abilities, abilities },

@@ -4,12 +4,10 @@
  * inputs, and everything the engine derives is filled back in on load.
  * Open level-up decisions are derived from the level (domain/engine/progression.ts),
  * not saved.
- * - `toSave(character)` strips every derived field (grant ledger,
- *   characteristic bonuses, maxima, ranks, chance bonuses, granted abilities,
+ * - `toSave(character)` strips every derived field (characteristic bonuses, maxima, ranks, chance bonuses, granted abilities,
  *   unlocked books, combat totals) and keeps identity, decisions, purchases,
  *   equipment, gameplay state, notes, modifiers and explicit custom entries.
- * - `characterFromSave(save)` hydrates the in-memory character (still the v1
- *   `Character` shape) and fills the derived fields from derive(), so
+ * - `characterFromSave(save)` hydrates the in-memory character and fills the derived fields from derive(), so
  *   components that read stored fields keep working.
  * - `abilityOrder` keeps the full list order (saved + granted abilities), so
  *   lists read the same before and after a save round trip or migration.
@@ -18,6 +16,7 @@
  * which re-hydrates after every change (`refreshDerivedFields`).
  * Keep out: the migrations (./migrateV1.ts, ./migrations/) and storage access.
  */
+import { withAlwaysKnownAlchemyRecipeIds } from "@/domain/character/alchemyRecipes";
 import {
   normalizeHealthCurrentValue,
   normalizeResourceValue,
@@ -44,7 +43,6 @@ import type {
   RaceCreationChoices,
 } from "@/types/classProgression";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
-import { createEmptyGrantLedger } from "@/types/grants/unified";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
 import type {
@@ -521,6 +519,7 @@ export const fillDerivedFields = (character: Character): Character => {
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
 export const characterFromSave = (save: SaveV5): Character => {
   const defaults = createDefaultCharacter();
+  const alchemy = structuredClone(save.alchemy ?? defaults.alchemy);
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
     const saved = save.characteristics?.[stat];
@@ -578,7 +577,12 @@ export const characterFromSave = (save: SaveV5): Character => {
       permanentBonuses: structuredClone(save.permanentBonuses ?? []),
       bumBonusFromEquipment: save.bumBonusFromEquipment ?? 0,
     },
-    alchemy: structuredClone(save.alchemy ?? defaults.alchemy),
+    alchemy: {
+      ...alchemy,
+      knownRecipeIds: withAlwaysKnownAlchemyRecipeIds(
+        alchemy.knownRecipeIds ?? [],
+      ),
+    },
     weapons: structuredClone(save.weapons ?? []),
     equipment: structuredClone(save.equipment ?? defaults.equipment),
     resources: {
@@ -599,7 +603,6 @@ export const characterFromSave = (save: SaveV5): Character => {
     },
     notes: normalizeCharacterNotes(save.notes ?? []),
     scratchNotes: save.scratchNotes ?? "",
-    grantLedger: createEmptyGrantLedger(),
     modifiers: structuredClone(save.modifiers ?? []),
     customSkillRanks: { ...save.customSkillRanks },
   };
@@ -616,15 +619,9 @@ export const characterFromSave = (save: SaveV5): Character => {
   };
 };
 
-/**
- * Re-derives the cached fields of a live character after a change: the same
- * as a save → hydrate round trip, keeping the in-session ledger (path/talent
- * undo bookkeeping only).
- */
-export const refreshDerivedFields = (character: Character): Character => ({
-  ...characterFromSave(toSave(character)),
-  grantLedger: character.grantLedger,
-});
+/** Refreshes the live sheet caches through the current save format. */
+export const refreshDerivedFields = (character: Character): Character =>
+  characterFromSave(toSave(character));
 
 /** refreshDerivedFields for a v2 character; a v1-shaped one (v1 load path) is returned as is. */
 export const refreshIfV2 = (character: Character): Character =>

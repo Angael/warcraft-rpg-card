@@ -1,9 +1,12 @@
 import { setSkillRank } from "@/domain/character/mutations";
-import { setV1SkillRank } from "@/domain/character/v1SkillRank";
 import {
   parseStoredCharacter,
   toPersistedCharacter,
 } from "@/domain/save/persist";
+import {
+  type V1CharacterRecord,
+  createEmptyGrantLedger,
+} from "@/domain/save/v1/types";
 import { getCharacteristicTotal } from "@/lib/calculations";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
 import {
@@ -18,8 +21,11 @@ import { deriveFromV1, sourceLabel } from "./fromV1";
 
 // A v1 save of a level-10 Wojownik, loaded (migrated to v2); rule data gives
 // Parada 1 (class grant).
-const load = (edit: (character: Character) => void): Character => {
-  const character = createDefaultCharacter();
+const load = (edit: (character: V1CharacterRecord) => void): Character => {
+  const character = {
+    ...createDefaultCharacter(),
+    grantLedger: createEmptyGrantLedger(),
+  };
   character.schemaVersion = V1_SCHEMA_VERSION;
   character.raceId = "ludzie";
   character.classId = "wojownik";
@@ -139,7 +145,7 @@ describe("handbook skill grants on the sheet path", () => {
     expect(character.skills.parada).toEqual({ rank: 3, boughtLevels: [2, 3] });
     expect(parada(character)).toMatchObject({ rank: 3, puSpent: 5 });
     const skills = structuredClone(character.skills);
-    setV1SkillRank(skills, "parada", 0);
+    skills.parada.rank = 0;
     expect(skills.parada).toEqual({ rank: 0, boughtLevels: [2, 3] });
     // A rank write is a cache: the levels are what's saved.
   });

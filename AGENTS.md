@@ -30,9 +30,8 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 
 ## Canonical sources
 - Class paths: `src/data/paths/classPathData.ts`.
-- Grant ledger types: `src/types/grants/unified.ts`.
-- Grant engine: `src/lib/grants/engine.ts`.
-- Unified effects applier: `src/lib/grants/applyUnifiedEffects.ts`.
+- Runtime grant engine: `src/domain/engine/derive.ts`.
+- Legacy save ledger types: `src/domain/save/v1/types.ts`.
 - Class path decision logic: `src/lib/classPathDecisions.ts`.
 - Ability text/price/requirements: `src/domain/abilities/handbookAbilities.ts` (handbook ids; `lib/abilityCatalog.ts` is v1, migrator only).
 

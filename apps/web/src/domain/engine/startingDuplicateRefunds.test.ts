@@ -1,22 +1,16 @@
-import { getRaceStartingData } from "@/data/starting/raceStartingData";
 import {
   createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
 } from "@/domain/character/creation";
-import { toV1ClassId, toV1RaceId } from "@/domain/character/v1IdBridge";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
 import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/lib/classStartingData";
-import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
+  CHARACTER_STORAGE_KEY,
+  loadCharacterFromStorage,
+  toPersistedCharacter,
+} from "@/domain/save/persist";
+import { calculatePuPools } from "@/lib/puSpending";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
-import { calculatePuPools } from "./puSpending";
-import {
-  calculateStartingDuplicateRefundPU,
-  getStartingDuplicateRefunds,
-} from "./startingDuplicateRefunds";
 
 const createSethrakRogue = () =>
   createCharacterFromWizardInput({
@@ -30,21 +24,16 @@ const createSethrakRogue = () =>
     chosenStat: "",
     chosenAbilityId: "",
     advancedChoiceIdx: 0,
-    raceData: getRaceStartingData(toV1RaceId("race:sethrakowie")),
-    raceAbilityBook: getRaceAbilityBook(toV1RaceId("race:sethrakowie")),
-    originData: null,
-    originAbilities: [],
-    classStartingData: getClassStartingData(toV1ClassId("class:lotr")),
-    classStarterAbilities: getClassStarterAbilities(toV1ClassId("class:lotr")),
   });
 
 describe("starting duplicate skill refunds", () => {
   it("refunds Sethrak + Łotr duplicate Unik (battle) into general PU", () => {
     const character = createSethrakRogue();
     expect(character.skills.unik.rank).toBe(1);
-    expect(getStartingDuplicateRefunds(character)).toEqual([
-      { skillKey: "unik", category: "battle", refundPU: 1 },
-    ]);
+    expect(deriveFromV1(character).startingDuplicateRefunds).toEqual({
+      basic: 0,
+      general: 1,
+    });
     const pools = calculatePuPools(character);
     // Level 1: 5 general + 1 refund; basic = Łotr's 5 free basic PU.
     expect(pools.general).toEqual({ total: 6, spent: 0, remaining: 6 });
@@ -54,30 +43,21 @@ describe("starting duplicate skill refunds", () => {
   it("is idempotent and survives a persistence round-trip", () => {
     const character = createSethrakRogue();
     const first = calculatePuPools(character);
-    const restored = JSON.parse(JSON.stringify(character));
-    expect(calculatePuPools(restored)).toEqual(first);
-    expect(calculatePuPools(restored)).toEqual(first);
-  });
-
-  it("covers legacy saves whose ledger lacks the dropped class grant", () => {
-    const character = createDefaultCharacter();
-    character.raceId = "race:sethrakowie";
-    character.classId = "class:lotr";
-    character.skills.unik = { rank: 1 };
-    character.grantLedger.skillRankGrantsByKey = {
-      unik: { "race:sethrakowie": 1 },
-    };
-    expect(calculateStartingDuplicateRefundPU(character)).toEqual({
-      basic: 0,
-      general: 1,
+    const restored = loadCharacterFromStorage({
+      getItem: (key) =>
+        key === CHARACTER_STORAGE_KEY
+          ? JSON.stringify(toPersistedCharacter(character))
+          : null,
     });
+    expect(calculatePuPools(restored)).toEqual(first);
+    expect(calculatePuPools(restored)).toEqual(first);
   });
 
   it("gives nothing without overlaps", () => {
     const character = createDefaultCharacter();
     character.raceId = "race:sethrakowie";
     character.classId = "class:kaplan";
-    expect(calculateStartingDuplicateRefundPU(character)).toEqual({
+    expect(deriveFromV1(character).startingDuplicateRefunds).toEqual({
       basic: 0,
       general: 0,
     });
@@ -87,7 +67,6 @@ describe("starting duplicate skill refunds", () => {
     const classId = "class:wojownik";
     const pathId = "classPath:wojownik:gladiator";
     const base = { ...createDefaultCharacter(), classId, pathId };
-    base.skills.parada = { rank: 1 };
 
     const granted = {
       ...base,
@@ -97,10 +76,10 @@ describe("starting duplicate skill refunds", () => {
     const rank = (character: typeof granted) =>
       deriveFromV1(character).skills.parada?.rank;
     expect(rank(granted)).toBe(2);
-    expect(calculateStartingDuplicateRefundPU(granted).general).toBe(1);
+    expect(deriveFromV1(granted).startingDuplicateRefunds.general).toBe(1);
 
     const rolledBack = { ...granted, pathOptionIds: [] };
     expect(rank(rolledBack)).toBe(1);
-    expect(calculateStartingDuplicateRefundPU(rolledBack).general).toBe(0);
+    expect(deriveFromV1(rolledBack).startingDuplicateRefunds.general).toBe(0);
   });
 });

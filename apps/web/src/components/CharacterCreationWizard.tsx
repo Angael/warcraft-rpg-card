@@ -292,12 +292,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       chosenAbilityId,
       advancedChoiceIdx,
       zandalariLoa,
-      raceData,
-      raceAbilityBook,
-      originData,
-      originAbilities,
-      classStartingData,
-      classStarterAbilities,
       starterKit: includeStarterKit ? starterKit : null,
       starterKitSelections,
     });

@@ -15,13 +15,9 @@ const poisonerWithBasics = () => ({
 });
 
 describe("alchemy free recipes", () => {
-  it("reads free slots from the engine, not the grant ledger", () => {
+  it("gives free slots for Podstawy Alchemii", () => {
     expect(getAlchemyFreeRecipeSlots(poisonerWithBasics())[1]).toBe(2);
-    const handEdited = createDefaultCharacter();
-    handEdited.grantLedger.alchemyFreeRecipeSlotsByCircle = {
-      1: { "path:lotr:truciciel:1": 2 },
-    };
-    expect(getAlchemyFreeRecipeSlots(handEdited)[1]).toBe(0);
+    expect(getAlchemyFreeRecipeSlots(createDefaultCharacter())[1]).toBe(0);
   });
 
   it("applies free slots automatically to known recipes in a circle", () => {
