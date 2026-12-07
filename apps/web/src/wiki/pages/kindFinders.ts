@@ -112,14 +112,12 @@ function byClass(a: string, b: string, hb: WikiIndex): number {
     classLabel(hb, a).localeCompare(classLabel(hb, b), "pl")
   );
 }
-const classLevel = (
-  keyOf: (e: WikiSummary, hb: WikiIndex) => string = classIdOf,
-): FinderLevelDef => ({
-  keyOf: (e, hb) => keyOf(e, hb) || ADVANCED,
+const classLevel: FinderLevelDef = {
+  keyOf: (e) => classIdOf(e) || ADVANCED,
   headOf: (k, hb) =>
     k === ADVANCED ? { title: "Księgi zaawansowane" } : classHead(hb, k),
   sort: byClass,
-});
+};
 const parentLevel = (sort?: FinderLevelDef["sort"]): FinderLevelDef => ({
   keyOf: (e) => e.parentId ?? "",
   headOf: parentHead,
@@ -203,7 +201,7 @@ const levelOf = (e: WikiSummary) =>
 const talent: KindFinderConfig = {
   placeholder: "Szukaj talentu…",
   levels: [
-    classLevel(),
+    classLevel,
     // By level, not tier entry: some classes have a second tier set per level (…:5 and …:5_2).
     {
       keyOf: (e, hb) => {
@@ -268,13 +266,13 @@ const origin: KindFinderConfig = {
 const classPath: KindFinderConfig = {
   placeholder: "Szukaj ścieżki…",
   view: "gallery",
-  levels: [classLevel()],
+  levels: [classLevel],
   meta: (e, hb) => entryMetaLine(e, hb),
 };
 
 const abilitySchool: KindFinderConfig = {
   placeholder: "Szukaj szkoły lub księgi…",
-  levels: [classLevel()],
+  levels: [classLevel],
   // Book order: a class's schools read as its handbook chapter (core school first), advanced books as printed.
   sortItems: (a, b, hb) => {
     const list = hb.byKind.get("abilitySchool") ?? [];

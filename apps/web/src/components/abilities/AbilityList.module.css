@@ -36,10 +36,3 @@
   flex-direction: column;
   gap: var(--sp-sm);
 }
-
-/* Fixed-height list (picker views): scrolls inside, scrollbar gutter kept. */
-.scroll {
-  overflow-y: auto;
-  scrollbar-gutter: stable;
-  padding-inline-end: var(--sp-xs);
-}
