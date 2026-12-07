@@ -94,6 +94,7 @@ describe("schoolChance: book-wide ability chance bonus", () => {
     const grants = collectHandbookGrants(
       [{ sourceId: "t", entryId: "talent:wojownik:10:specjalizacja_orez" }],
       {},
+      10,
     );
     // Not a skill chance: the general skill values stay unchanged.
     expect(grants.chances).toEqual({});
@@ -143,6 +144,7 @@ describe("destinyPoints from an ability (Szczęście Zabójcy)", () => {
       collectHandbookGrants(
         [{ sourceId: "a", entryId: "ability:zabojstwo:szczescie_zabojcy" }],
         {},
+        1,
       ).stats.destinyPoints,
     ).toEqual([{ sourceId: "a", amount: 1 }]);
   });
@@ -184,7 +186,7 @@ describe("class resource maximum (Triumf)", () => {
 describe("class free basic PU is a handbook grant", () => {
   it("each class page's '+N PU na wybrane umiejętności podstawowe'", () => {
     const pu = (classId: string) =>
-      collectHandbookGrants([{ sourceId: "c", entryId: classId }], {}).stats
+      collectHandbookGrants([{ sourceId: "c", entryId: classId }], {}, 1).stats
         .points.freeBasicPu?.[0]?.amount;
     expect(pu("class:druid")).toBe(3);
     expect(pu("class:lotr")).toBe(5);

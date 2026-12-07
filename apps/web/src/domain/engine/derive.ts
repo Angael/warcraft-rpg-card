@@ -53,11 +53,13 @@ import { CLASS_RESOURCE_RULES } from "./classResources";
 import {
   type GrantedEntry,
   type MovementKey,
-  collectSkillGrants,
+  collectWalkedSkillGrants,
   walkGrants,
 } from "./handbookGrants";
 import {
   type AbilityModification,
+  type AbilityPointPool,
+  type HandbookSchoolId,
   collectUnlocks,
   effectiveAbility,
   handbookNameOf,
@@ -83,8 +85,7 @@ import {
 
 export type { DerivedSkill } from "./skills";
 
-/** A handbook ability book id (`abilitySchool:<slug>`). */
-export type HandbookSchoolId = `abilitySchool:${string}`;
+export type { AbilityPointPool, HandbookSchoolId } from "./handbookUnlocks";
 
 export interface Contribution {
   sourceId: string;
@@ -143,8 +144,7 @@ export interface DerivedAbility {
   /** Per-source modifications (rename, notes, mechanics ops), in apply order. */
   modifications: AbilityModification[];
   /**
-   * Success chance bonus for this ability from `schoolChance` grants on its book ("+5 to every
-   * Oręż ability"). Added to the ability's "Szansa" line only; skill and UM values are unchanged.
+   * Standing success chance bonus from `abilityChance` and `schoolChance` grants.
    */
   chanceBonus: Breakdown;
 }
@@ -175,15 +175,18 @@ export interface DerivedCharacter {
   };
   armorBonus: Breakdown;
   points: Record<PointsBonusKey, Breakdown>;
+  abilityPointPools: AbilityPointPool[];
   startingDuplicateRefunds: StartingDuplicateRefunds;
   /** Keyed by handbook id. */
   abilities: Record<string, DerivedAbility>;
+  lostAbilities: Record<string, string[]>;
   /** Books opened by grants (handbook `abilitySchool:` ids): book → sources. */
   unlockedSchools: Partial<Record<HandbookSchoolId, string[]>>;
   /** Highest circle (1 or 2) reachable in each opened book; III comes from `schoolCircles`. */
   schoolMaxCircle: Partial<Record<HandbookSchoolId, number>>;
   /** Books lost and not given back (class books too): book → the losing sources. */
   lostSchools: Partial<Record<HandbookSchoolId, string[]>>;
+  refundedSchools: Partial<Record<HandbookSchoolId, string[]>>;
   schoolCircles: Partial<Record<HandbookSchoolId, Breakdown>>;
   /** Book-wide ability chance bonuses (`schoolChance`): book → bonus. */
   schoolChance: Partial<Record<HandbookSchoolId, Breakdown>>;
@@ -356,7 +359,12 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     ownedHandbookIds,
     unresolvedChoices,
   );
-  const walked = walkGrants(handbookEntries, inputs.grantChoices, bought);
+  const walked = walkGrants(
+    handbookEntries,
+    inputs.grantChoices,
+    inputs.level,
+    bought,
+  );
   const unlocks = collectUnlocks(walked.grants);
 
   const abilities: Record<string, DerivedAbility> = {};
@@ -392,9 +400,11 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     }
   }
   for (const ability of Object.values(abilities)) {
+    const book = handbookSchoolOf(ability.handbookId);
     const effective = effectiveAbility(
       ability.handbookId,
-      unlocks.modifications[ability.handbookId],
+      unlocks.modifications,
+      book,
     );
     ability.mechanics = effective.mechanics;
     if (effective.baseMechanics)
@@ -403,7 +413,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     ability.modifications = effective.modifications;
     const name = effective.name ?? handbookNameOf(ability.handbookId);
     if (name) ability.name = name;
-    const book = handbookSchoolOf(ability.handbookId);
+    if (ability.handbookId.startsWith("ability:")) {
+      for (const part of unlocks.abilityChances)
+        addPart(ability.chanceBonus, part.sourceId, part.amount);
+    }
     for (const part of (book && unlocks.schoolChances[book]) || [])
       addPart(ability.chanceBonus, part.sourceId, part.amount);
   }
@@ -440,11 +453,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     for (const part of parts) addPart(breakdown, part.sourceId, part.amount);
   }
 
-  const handbookSkills = collectSkillGrants(
-    handbookEntries,
-    inputs.grantChoices,
-    bought,
-  );
+  const handbookSkills = collectWalkedSkillGrants(walked, inputs.grantChoices);
   unresolvedChoices.push(
     ...handbookSkills.unresolved.map((id) => `handbook:${id}`),
   );
@@ -636,6 +645,9 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       inputs,
     ),
     abilities,
+    abilityPointPools: unlocks.abilityPointPools,
+    lostAbilities: unlocks.lostAbilities,
+    refundedSchools: unlocks.refundedSchools,
     unlockedSchools,
     schoolMaxCircle,
     lostSchools,

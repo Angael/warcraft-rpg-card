@@ -17,6 +17,7 @@ import {
   type Grant,
   type GrantCharacteristic,
   type GrantChoiceOption,
+  type GrantCondition,
   type GrantPointPool,
   type GrantResource,
   HANDBOOK_GRANTS,
@@ -134,6 +135,7 @@ export interface WalkResult {
 export const walkGrants = (
   entries: readonly GrantedEntry[],
   picks: Readonly<Record<string, string>>,
+  level: number,
   /** Abilities the character owns outside grants (bought): an `abilityOrPoints` gives PU. */
   boughtIds: ReadonlySet<string> = new Set(),
 ): WalkResult => {
@@ -144,6 +146,18 @@ export const walkGrants = (
   };
   const seen = new Set<string>();
   const usedPicks = new Set<string>();
+  const ownedIds = new Set([
+    ...entries.map(({ entryId }) => entryId),
+    ...boughtIds,
+  ]);
+  const matches = (when: GrantCondition | undefined): boolean =>
+    !when ||
+    ((when.level === undefined || level >= when.level) &&
+      (when.has === undefined || ownedIds.has(when.has)) &&
+      (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
+      (when.notPick === undefined ||
+        (picks[when.notPick.key] !== undefined &&
+          picks[when.notPick.key] !== when.notPick.option)));
   // "The ability, or PU if you already own it": judged after the walk (see below).
   const deferred: Array<{
     sourceId: string;
@@ -154,9 +168,15 @@ export const walkGrants = (
   const reach = (
     sourceId: string,
     entryId: string,
-    order: number,
+    sourceOrder: number,
     grant: Exclude<Grant, { kind: "choice" }>,
   ) => {
+    if (!matches(grant.when)) {
+      if (grant.kind === "characteristicChoice")
+        usedPicks.add(choiceKey(entryId, grant.id));
+      return;
+    }
+    const order = Math.max(sourceOrder, grant.when?.level ?? sourceOrder);
     if (grant.kind === "abilityOrPoints") {
       deferred.push({ sourceId, entryId, order, grant });
       return;
@@ -184,6 +204,15 @@ export const walkGrants = (
       }
       const pickKey = choiceKey(entryId, grant.id);
       const pick = picks[pickKey];
+      if (!matches(grant.when)) {
+        usedPicks.add(pickKey);
+        for (const inner of grant.options.find(({ id }) => id === pick)
+          ?.grants ?? []) {
+          if (inner.kind === "characteristicChoice")
+            usedPicks.add(choiceKey(entryId, inner.id));
+        }
+        continue;
+      }
       if (pick === undefined) {
         result.pendingChoices.push(pickKey);
         continue;
@@ -191,7 +220,9 @@ export const walkGrants = (
       const option = grant.options.find((entry) => entry.id === pick);
       if (!option) continue;
       usedPicks.add(pickKey);
-      for (const inner of option.grants) reach(sourceId, entryId, order, inner);
+      const choiceOrder = Math.max(order, grant.when?.level ?? order);
+      for (const inner of option.grants)
+        reach(sourceId, entryId, choiceOrder, inner);
     }
   };
   for (const { sourceId, entryId, order } of entries) {
@@ -249,9 +280,19 @@ export const walkGrants = (
 export const collectSkillGrants = (
   entries: readonly GrantedEntry[],
   picks: Readonly<Record<string, string>>,
+  level: number,
   boughtIds?: ReadonlySet<string>,
 ): HandbookSkillGrants => {
-  const walked = walkGrants(entries, picks, boughtIds);
+  return collectWalkedSkillGrants(
+    walkGrants(entries, picks, level, boughtIds),
+    picks,
+  );
+};
+
+export const collectWalkedSkillGrants = (
+  walked: WalkResult,
+  picks: Readonly<Record<string, string>>,
+): HandbookSkillGrants => {
   const result: HandbookSkillGrants = {
     ranks: {},
     increases: {},
@@ -311,8 +352,9 @@ export const collectSkillGrants = (
 export const collectHandbookGrants = (
   entries: readonly GrantedEntry[],
   picks: Readonly<Record<string, string>>,
+  level: number,
   boughtIds?: ReadonlySet<string>,
-): HandbookSkillGrants => collectSkillGrants(entries, picks, boughtIds);
+): HandbookSkillGrants => collectSkillGrants(entries, picks, level, boughtIds);
 
 // ---------------------------------------------------------------------------------------------
 // Numeric bonuses (characteristics and resources area of #35). Kept apart from the skill code

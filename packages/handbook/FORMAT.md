@@ -148,7 +148,7 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   ("w celu tropienia") is not one and stays in `text`.
   Other effects stay in `text` until their engine area lands, so a missing kind is not a claim
   that the entry gives nothing else.
-- Numeric bonuses (standing, unconditional; amounts add up across sources):
+- Numeric bonuses (standing; amounts add up across sources):
   - `characteristic` `{ stat, amount }`: "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4"; `stat` is one
     of the sheet's nine (`WS`, `BS`, `STR`, `AGY`, `STA`, `INT`, `SPT`, `CHA`, `PER`). "+N do
     wszystkich Cech" is nine grants. "X lub Y" is a `choice` (id `characteristic`, option ids the
@@ -166,15 +166,17 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   - `speed` `{ amount }`: "zwiększa Szybkość o 3".
   - `points` `{ pool, amount }`: PU. `generalPu` ("+1 PU", "Otrzymujesz 2 PU"), `freeBasicPu` (PU for
     basic skills; every class page's "+N PU na wybrane umiejętności podstawowe" is one), `battleSkillPu`, `advancedSkillPu`, `abilityPu`, `alchemyRecipePu` (PU for Księga Tajemnic
-    Alchemicznych recipes: "3 PU do wydania na zawartość tejże księgi"). PU for any other book stays in `text`.
+    Alchemicznych recipes: "3 PU do wydania na zawartość tejże księgi").
+  - `abilityPoints` `{ amount, schoolIds?, maxCircle?, activeOnly? }`: PU for abilities of the
+    listed books (any book when omitted), optionally limited to circle I or II and/or active
+    abilities. These are separate derived pools. Spending them is a later task.
   - `abilityOrPoints` `{ abilityId, pool, amount }`: "otrzymujesz talent „X” (jeśli już go posiadasz,
     otrzymujesz zamiast tego +2 PU)": the ability or talent, or the PU when the character already
     owns it (bought, or given by a source gained at the same level or earlier).
   - `armor` `{ amount }`: "zwiększa Pancerz o 1".
-  Left in `text` on purpose: anything conditional (a form, a stance, armor type worn, "if you
-  have X", per item or per ally), level-gated or per-level gains ("na poziomach 5, 10…"), values
-  that are formulas of other stats ("1+1/10 CHA"), Odwaga, Szaleństwo, Odporność na Magię,
-  Obciążenie, experience rate and book-restricted PU. All may appear inside `choice` options.
+  Standing numeric bonuses can appear inside `choice` options. Keep situational effects (forms,
+  stances, worn armor, per item or per ally), formulas of other stats, and bonuses to unmodelled
+  stats in `text`.
   Skipped entries whose text is broken or needs an inner pick the format cannot hold yet:
   `kopyta` ("+0/+1/+/1" typo), `dary_zywiolow` and `wybraniec_wladcy_zywiolow` (choice within a
   choice), `przedsiebiorca` (PU only at levels 1–2), `gwiazda_przewodnia`, arakkoa
@@ -193,6 +195,17 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
 - `choice` holds "X lub Y" picks: `{ kind: "choice", id, options: [{ id, grants }] }`, ids are slugs,
   an option's `grants` may be `[]` (its effects are other kinds), no nested choices. The pick is
   saved under `<entryId>/<choice id>` (`choiceKey()`).
+- Any grant, including a `choice` or a grant inside one of its options, can have a `when`
+  object. All supplied fields must hold:
+  - `level`: character level is at least this number. The entry text must state the number, and
+    the grant's source order is raised to that level when needed.
+  - `has`: a handbook entry id among the entries supplied to the grant walk (such as a picked
+    path option or talent) or a bought ability. Abilities reached by following grants do not
+    qualify on that basis alone.
+  - `pick: { key, option }`: the saved pick at `choiceKey(entryId, choiceId)` equals the option.
+  - `notPick: { key, option }`: the saved pick exists and differs from the option.
+  A choice whose condition fails is inactive. Its saved pick is retained without becoming
+  pending or unresolved.
 - Combining: grants are derived from the choices the character has now, never applied or undone.
   `skillRank` sources don't add up (the highest wins); `skillRankIncrease` levels add up and fill
   the lowest levels that are neither granted nor bought (so they never refund a bought level and
@@ -223,21 +236,21 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   as I–II like a class's own books (TODO(rules): the handbook doesn't say). Circle III always
   needs `schoolCircle`.
 - `schoolCircle` `{ schoolId, circle: 3 }`: "pozwala na wykupienie zdolności Kręgu III".
-- `schoolLoss` `{ schoolId }`: "traci dostęp do Księgi X" (a class book too). Access and loss
-  apply in source order (creation, then path levels and talent tiers by level), so a later
-  "przywraca dostęp" wins. "z wyjątkiem „Zabójczej Kombinacji”" stays text.
-- `schoolChance` `{ schoolId, amount }`: "Zwiększa szansę na sukces wszystkich zdolności typu
-  Oręża o 5", "Zdolności tego typu mają +5 szansy na sukces". Standing and unconditional; amounts
-  add up. The sheet adds it to the "Szansa:" line of that book's abilities only (skill and UM
-  values stay unchanged elsewhere) and lists it in the tooltip. Every circle III talent that states
-  it has it (38 talents; not "Tarcza to życie", which states no bonus). Left in text:
-  "Dusza Wojownika" and "Naginanie Woli" (level 10 "instead of a talent" options: TODO(rules), the
-  engine has no such pick), "Znaki na Niebie" (+10 to every ability, not one book: TODO(rules)),
-  conditional ones ("Czysty umysł, brak zmartwień", "Mistrz pojedynków", "Krwawe Ożywienie").
+- `schoolLoss` `{ schoolId, refund? }`: "traci dostęp do Księgi X" (a class book too). Access and
+  loss apply in source order (creation, then path levels and talent tiers by level), so a later
+  "przywraca dostęp" wins. `refund: true` records refund sources while the book is lost.
+- `abilityLoss` `{ abilityId }`: "tracisz dostęp do zdolności X". Removes earlier ownership
+  grants for the named ability, leaving bought ownership intact. A later `ability` grant restores it.
+- `schoolChance` `{ schoolId, amount }` and `abilityChance` `{ amount }`: standing success-chance
+  bonuses to the named book's abilities ("Zwiększa szansę na sukces wszystkich zdolności typu Oręża
+  o 5") or to every ability ("+10 do szansy na sukces wszystkich zdolności"). The bonuses add up
+  on the sheet's "Szansa" line. `abilityChance` applies to `ability:` entries only.
 - `alchemyFreeRecipes` `{ circle, count }`: "2 wybrane mikstury 1-wszego Kręgu". Counts add up.
   Cooking recipes ("przepisy" of Księga Kucharska) are not alchemy and stay text.
 - `modifyAbility` `{ abilityId, ops?, rename?, text?, note? }`: a standing change to one ability.
-  `ops`: `setCost`/`addCost` (per resource; `setCost` 0 removes it), `setCooldown`/`addCooldown`
+  `ops`: `setCost`/`addCost` (per resource; `setCost` 0 removes it), `convertCost`
+  `{ from, to }` (moves the amount to another resource, adding it to any existing cost there),
+  `setCooldown`/`addCooldown`
   (turns in the cooldown's unit), `setRange`/`addRange`, `setCastTime`. `rename` is a display name
   ("„Forma Kota” zmienia się w Formę Kobry"); the id and the save keep the ability's id. `note` is
   a verbatim excerpt of the source text that the sheet shows under the ability (decision 6 of
@@ -248,23 +261,26 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   prose, curated (the base text rewritten with the source's sentences), so the sheet shows the new
   ability instead of the old text with a note. No stat lines in it (cost, cast time… stay the base
   ability's, changed by `ops`) and no `note` beside it.
+- `modifySchool` `{ schoolId, ops?, note? }`: standing mechanics ops and/or a verbatim note for
+  every owned ability of the book. Book and individual ability modifications share source order.
 - **Op order**: every `set*` op first, in source order (creation, then path level / talent tier
   by level, then pick order), so on a conflict (two sets of one field) the later source wins
   (TODO(rules): no precedence rule in the handbook; this is the literal "now it is X" reading).
-  Then every `add*` op, in source order, on top. A cost never goes below 0. A cost op on an
-  ability whose base cost was not parsed is not applied and is reported (never guessed).
-- **Conditions**: only standing, unconditional changes are data. "Jeśli…", "po użyciu…", "w tej
-  turze", level-gated ("Na poziomie 15-tym") and changes to every ability of a book or type stay
-  text (TODO(rules) for level-gated and book-wide changes).
+  Then every `convertCost` op, then every `add*` op, each in source order. A conversion with a
+  known cost and no matching `from` resource counts as applied. A cost never goes below 0. A
+  cost op on an ability whose base cost was not parsed is reported as unapplied.
 - **Removal**: everything is rebuilt from the current choices; dropping the path option or talent
   drops its access, loss, slots and modifications. Nothing is written back into the save.
 - Validator (`scripts/unlock-grant-checks.ts`): books, abilities and resources must exist; the
   entry's name/text must name the book (a word of its name, its class, or a listed old name such
   as "Wiatru" for Powietrze), speak of access/loss, state circle III, the recipe count and circle,
   name the modified ability, state every op number ("Usuwa koszt" for `setCost` 0), the rename,
-  and contain each `note` verbatim; a `text` needs a `rename` and holds no stat lines. Completeness: an entry whose text speaks of book access
+  and contain each `note` verbatim. Restricted ability PU must state the amount and "PU". An
+  ability loss must name the ability and use loss wording. An ability chance bonus must state
+  the amount in a clause about chance. Condition ids, choice keys and option ids must exist.
+  A replacement `text` needs a `rename` and holds no stat lines. Completeness: an entry whose text speaks of book access
   ("dostęp do … Księgi/Kręgu", "wykupienie zdolności … Kręgu", "traci dostęp do zdolności/Księgi")
-  must have a school grant or a reason in `unlockNotGrants` (`{ "<entryId>": "reason" }`); a
+  must have an unlock or loss grant or a reason in `unlockNotGrants` (`{ "<entryId>": "reason" }`); a
   listed entry without such wording is stale. Modifications have no completeness check (most cost
   and range sentences are situational).
 - `ENGINE_ABILITY_INDEX` (src/catalog.ts) holds the effective mechanics of every

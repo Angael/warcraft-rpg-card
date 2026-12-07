@@ -10,11 +10,13 @@ import {
   handbookSchool,
 } from "@/domain/abilities/handbookAbilities";
 import { handbookGrantsFor } from "@/domain/engine/handbookGrants";
+import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import {
   type ChoiceOptionGrant,
   GRANT_CHARACTERISTICS,
   type Grant,
+  type GrantCondition,
   type GrantPointPool,
   type GrantResource,
   choiceKey,
@@ -49,7 +51,16 @@ const abilityName = (abilityId: string) =>
 const schoolName = (schoolId: string) =>
   handbookSchool(schoolId)?.name ?? schoolId;
 
-const summarize = (
+const conditionSuffix = (when: GrantCondition | undefined): string => {
+  const level = when?.level === undefined ? "" : ` (od ${when.level} poz.)`;
+  const has =
+    when?.has === undefined
+      ? ""
+      : ` (jeśli masz: ${handbookNameOf(when.has) ?? when.has})`;
+  return level + has;
+};
+
+const summarizeEffect = (
   entryId: string,
   grant: Grant | ChoiceOptionGrant,
   picks: Readonly<Record<string, string>>,
@@ -71,6 +82,20 @@ const summarize = (
       return [
         { label: abilityName(grant.abilityId), abilityId: grant.abilityId },
       ];
+    case "abilityPoints": {
+      const books = grant.schoolIds?.map(schoolName).join(", ");
+      return [
+        {
+          label: `${signed(grant.amount)} PU na zdolności${grant.activeOnly ? " aktywne" : ""}${books ? `: ${books}` : ""}`,
+        },
+      ];
+    }
+    case "abilityLoss":
+      return [{ label: `Utrata: ${abilityName(grant.abilityId)}` }];
+    case "abilityChance":
+      return [{ label: `Szansa na sukces zdolności ${signed(grant.amount)}` }];
+    case "modifySchool":
+      return [{ label: `Zmienia księgę: ${schoolName(grant.schoolId)}` }];
     case "abilityOrPoints":
       return [
         {
@@ -155,6 +180,18 @@ const summarize = (
   }
 };
 
+const summarize = (
+  entryId: string,
+  grant: Grant | ChoiceOptionGrant,
+  picks: Readonly<Record<string, string>>,
+): GrantSummary[] => {
+  const suffix = conditionSuffix(grant.when);
+  return summarizeEffect(entryId, grant, picks).map((summary) => ({
+    ...summary,
+    label: summary.label + suffix,
+  }));
+};
+
 /** Effect labels of a path option or talent, choice picks applied. */
 export const grantSummaries = (
   entryId: string,
@@ -181,7 +218,7 @@ export const pickSlotsOf = (entryId: string): PickSlot[] =>
       return [
         {
           key: choiceKey(entryId, grant.id),
-          label: `${signed(grant.amount)} do Cechy`,
+          label: `${signed(grant.amount)} do Cechy${conditionSuffix(grant.when)}`,
           options: GRANT_CHARACTERISTICS.map((stat) => ({
             value: stat,
             label: stat,
@@ -192,7 +229,7 @@ export const pickSlotsOf = (entryId: string): PickSlot[] =>
       return [
         {
           key: choiceKey(entryId, grant.id),
-          label: "Do wyboru",
+          label: `Do wyboru${conditionSuffix(grant.when)}`,
           options: grant.options.map((option) => ({
             value: option.id,
             label: option.grants

@@ -330,3 +330,132 @@ test("ability-or-points must name the ability, state the PU and the 'already own
     /unknown ability/,
   );
 });
+
+test("restricted ability points need a stated amount and PU, and valid restrictions", () => {
+  const grant = {
+    kind: "abilityPoints",
+    amount: 2,
+    schoolIds: ["abilitySchool:powietrze"],
+    maxCircle: 1,
+    activeOnly: true,
+  };
+  const entry = option(
+    "Otrzymujesz 2 PU na aktywne zdolności I Kręgu Powietrza.",
+  );
+  assert.deepEqual(check(entry, [grant]), []);
+  assert.deepEqual(check(entry, [{ kind: "abilityPoints", amount: 2 }]), []);
+  assert.match(
+    check(entry, [{ ...grant, amount: 3 }]).join(),
+    /never states 3 PU/,
+  );
+  assert.match(
+    check(option("Otrzymujesz 2 punkty."), [grant]).join(),
+    /never states 2 PU/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, amount: 0 }]).join(),
+    /amount must be positive/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, schoolIds: ["abilitySchool:missing"] }]).join(),
+    /unknown book/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, schoolIds: "abilitySchool:powietrze" }]).join(),
+    /schoolIds must be an array/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, maxCircle: 3 }]).join(),
+    /maxCircle must be 1 or 2/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, activeOnly: false }]).join(),
+    /activeOnly must be true/,
+  );
+});
+
+test("ability loss needs a known ability, its name and loss wording", () => {
+  const grant = {
+    kind: "abilityLoss",
+    abilityId: "ability:odnowienie:orzezwienie",
+  };
+  const entry = option("Tracisz dostęp do zdolności „Orzeźwienie”.");
+  assert.deepEqual(check(entry, [grant]), []);
+  assert.match(
+    check(entry, [{ ...grant, abilityId: "ability:missing" }]).join(),
+    /unknown ability/,
+  );
+  assert.match(
+    check(option("Tracisz dostęp do zdolności „Forma Kota”."), [grant]).join(),
+    /does not name/,
+  );
+  assert.match(
+    check(option("Otrzymujesz „Orzeźwienie”."), [grant]).join(),
+    /never speaks of losing/,
+  );
+});
+
+test("school loss accepts an explicit refund", () => {
+  const entry = option(
+    "Tracisz dostęp do Księgi Równowagi i odzyskujesz wydane PU.",
+  );
+  const grant = {
+    kind: "schoolLoss",
+    schoolId: "abilitySchool:rownowaga",
+    refund: true,
+  };
+  assert.deepEqual(check(entry, [grant]), []);
+  assert.match(
+    check(entry, [{ ...grant, refund: false }]).join(),
+    /refund must be true/,
+  );
+});
+
+test("global ability chance requires a stated amount in a chance clause", () => {
+  const entry = talent("Zwiększa szansę na sukces wszystkich zdolności o 10.");
+  const grant = { kind: "abilityChance", amount: 10 };
+  assert.deepEqual(check(entry, [grant]), []);
+  assert.match(
+    check(entry, [{ ...grant, amount: 1 }]).join(),
+    /no clause speaks of success chance/,
+  );
+  assert.match(
+    check(talent("Otrzymujesz 10 PU."), [grant]).join(),
+    /no clause speaks of success chance/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, amount: 0 }]).join(),
+    /amount must be positive/,
+  );
+});
+
+test("book modifications require a known and named book and a verbatim note", () => {
+  const note = "Zdolności Księgi Powietrza kosztują Gniew zamiast Energii.";
+  const entry = talent(note);
+  const op = { op: "convertCost", from: "energy", to: "rage" };
+  const grant = {
+    kind: "modifySchool",
+    schoolId: "abilitySchool:powietrze",
+    ops: [op],
+  };
+  assert.deepEqual(check(entry, [{ ...grant, note }]), []);
+  assert.deepEqual(check(entry, [{ ...grant, ops: undefined, note }]), []);
+  assert.match(
+    check(entry, [{ ...grant, schoolId: "abilitySchool:missing" }]).join(),
+    /unknown book/,
+  );
+  assert.match(
+    check(talent("Zdolności kosztują Gniew zamiast Energii."), [grant]).join(),
+    /does not name the book/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, note: "Zdolności kosztują Gniew." }]).join(),
+    /note is not verbatim/,
+  );
+  assert.match(check(entry, [{ ...grant, ops: [] }]).join(), /non-empty array/);
+  for (const resource of ["from", "to"])
+    assert.match(
+      check(entry, [{ ...grant, ops: [{ ...op, [resource]: "mana" }] }]).join(),
+      /unknown resource mana/,
+    );
+});

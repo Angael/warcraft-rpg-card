@@ -107,6 +107,7 @@ export const formatMechanic = (
 const OP_FIELD: Record<AbilityMechanicsOp["op"], MechanicField> = {
   setCost: "cost",
   addCost: "cost",
+  convertCost: "cost",
   setCooldown: "cooldown",
   addCooldown: "cooldown",
   setRange: "range",
@@ -123,6 +124,8 @@ const opText = (op: AbilityMechanicsOp): string => {
       return op.amount === 0
         ? `bez kosztu ${RESOURCE_GENITIVE[op.resource]}`
         : `koszt ${op.amount} ${RESOURCE_GENITIVE[op.resource]}`;
+    case "convertCost":
+      return `zamiana kosztu ${RESOURCE_GENITIVE[op.from]} na koszt ${RESOURCE_GENITIVE[op.to]}`;
     case "addCost":
       return `koszt ${signed(op.amount)} ${RESOURCE_GENITIVE[op.resource]}`;
     case "setCooldown":

@@ -126,9 +126,9 @@ const data: RaceFile = {
                   rank: 1,
                 },
                 {
-                  kind: "points",
-                  pool: "abilityPu",
+                  kind: "abilityPoints",
                   amount: 3,
+                  activeOnly: true,
                 },
               ],
             },

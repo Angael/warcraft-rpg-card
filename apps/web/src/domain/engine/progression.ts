@@ -194,6 +194,7 @@ const BONUS_KINDS: ReadonlySet<Grant["kind"]> = new Set([
   "movement",
   "speed",
   "points",
+  "abilityPoints",
   "armor",
   "skillRank",
   "skillRankIncrease",

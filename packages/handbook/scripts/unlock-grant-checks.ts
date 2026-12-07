@@ -16,7 +16,7 @@ import { GRANT_POINT_POOLS, UNLOCK_ENTRY_KINDS } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
 import { RESOURCE_IDS } from "../src/types.ts";
 import type { HandbookEntry } from "../src/types.ts";
-import { sameWord, wordsOf } from "./grant-checks.ts";
+import { sameWord, statStated, wordsOf } from "./grant-checks.ts";
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -106,6 +106,12 @@ const opIssues = (op: unknown, text: string): string[] => {
     typeof value === "string" &&
     (RESOURCE_IDS as readonly string[]).includes(value);
   switch (op.op) {
+    case "convertCost":
+      return [op.from, op.to].flatMap((resource) =>
+        resourceOk(resource)
+          ? []
+          : [`convertCost: unknown resource ${String(resource)}`],
+      );
     case "setCost":
     case "addCost": {
       if (!resourceOk(op.resource))
@@ -180,6 +186,25 @@ export const chanceClauseStates = (text: string, amount: number): boolean =>
 const normalizeQuotes = (s: string) =>
   s.replace(/[„”“"]/g, '"').replace(/\s+/g, " ");
 
+const opsAndNoteIssues = (
+  grant: Record<string, unknown>,
+  text: string,
+): string[] => {
+  const issues: string[] = [];
+  if (grant.ops !== undefined) {
+    if (!Array.isArray(grant.ops) || grant.ops.length === 0)
+      issues.push("ops must be a non-empty array");
+    else for (const op of grant.ops) issues.push(...opIssues(op, text));
+  }
+  if (
+    grant.note !== undefined &&
+    (typeof grant.note !== "string" ||
+      !normalizeQuotes(text).includes(normalizeQuotes(grant.note)))
+  )
+    issues.push("note is not verbatim from the text");
+  return issues;
+};
+
 /**
  * Issues of one unlock, `ability` (on a class/path option/talent) or `modifyAbility` grant, or
  * undefined when `grant` is none of those kinds.
@@ -195,7 +220,8 @@ export const unlockGrantIssues = (
   if (
     kind === "schoolAccess" ||
     kind === "schoolCircle" ||
-    kind === "schoolLoss"
+    kind === "schoolLoss" ||
+    kind === "modifySchool"
   ) {
     const book = byId.get(String(grant.schoolId));
     if (book?.kind !== "abilitySchool")
@@ -216,8 +242,19 @@ export const unlockGrantIssues = (
           `schoolAccess ${book.id}: text never limits it to circle I`,
         );
     }
-    if (kind === "schoolLoss" && !LOSS_WORDING.test(text))
-      issues.push(`schoolLoss ${book.id}: text never speaks of losing it`);
+    if (kind === "schoolLoss") {
+      if (!LOSS_WORDING.test(text))
+        issues.push(`schoolLoss ${book.id}: text never speaks of losing it`);
+      if (grant.refund !== undefined && grant.refund !== true)
+        issues.push(`schoolLoss ${book.id}: refund must be true`);
+    }
+    if (kind === "modifySchool") {
+      issues.push(
+        ...opsAndNoteIssues(grant, text).map(
+          (issue) => `modifySchool ${book.id}: ${issue}`,
+        ),
+      );
+    }
     if (kind === "schoolCircle") {
       if (grant.circle !== 3)
         issues.push(`schoolCircle ${book.id}: circle must be 3`);
@@ -225,6 +262,55 @@ export const unlockGrantIssues = (
         issues.push(`schoolCircle ${book.id}: text never names circle III`);
     }
     return issues;
+  }
+  if (kind === "abilityPoints") {
+    const issues: string[] = [];
+    if (!Number.isInteger(grant.amount) || (grant.amount as number) <= 0)
+      issues.push("abilityPoints: amount must be positive");
+    else if (!statStated(entry, grant))
+      issues.push(
+        `abilityPoints: text never states ${String(grant.amount)} PU`,
+      );
+    if (grant.schoolIds !== undefined) {
+      if (!Array.isArray(grant.schoolIds))
+        issues.push("abilityPoints: schoolIds must be an array");
+      else
+        for (const id of grant.schoolIds)
+          if (typeof id !== "string" || byId.get(id)?.kind !== "abilitySchool")
+            issues.push(`abilityPoints: unknown book ${String(id)}`);
+    }
+    if (
+      grant.maxCircle !== undefined &&
+      grant.maxCircle !== 1 &&
+      grant.maxCircle !== 2
+    )
+      issues.push("abilityPoints: maxCircle must be 1 or 2");
+    if (grant.activeOnly !== undefined && grant.activeOnly !== true)
+      issues.push("abilityPoints: activeOnly must be true");
+    return issues;
+  }
+  if (kind === "abilityLoss") {
+    const ability = byId.get(String(grant.abilityId));
+    if (ability?.kind !== "ability")
+      return [`abilityLoss: unknown ability ${String(grant.abilityId)}`];
+    const issues: string[] = [];
+    if (!namesAll(entry, ability.name))
+      issues.push(
+        `abilityLoss ${ability.id}: text does not name "${ability.name}"`,
+      );
+    if (!LOSS_WORDING.test(text))
+      issues.push(`abilityLoss ${ability.id}: text never speaks of losing it`);
+    return issues;
+  }
+  if (kind === "abilityChance") {
+    const amount = grant.amount;
+    if (!Number.isInteger(amount) || (amount as number) <= 0)
+      return ["abilityChance: amount must be positive"];
+    return chanceClauseStates(text, amount as number)
+      ? []
+      : [
+          `abilityChance: no clause speaks of success chance with +${String(amount)}`,
+        ];
   }
   if (kind === "schoolChance") {
     const book = byId.get(String(grant.schoolId));
@@ -302,13 +388,9 @@ export const unlockGrantIssues = (
       grant.text === undefined
     )
       issues.push(`${at}: needs ops, a rename or a note`);
-    if (grant.ops !== undefined) {
-      if (!Array.isArray(grant.ops) || grant.ops.length === 0)
-        issues.push(`${at}: ops must be a non-empty array`);
-      else
-        for (const op of grant.ops)
-          for (const msg of opIssues(op, text)) issues.push(`${at}: ${msg}`);
-    }
+    issues.push(
+      ...opsAndNoteIssues(grant, text).map((issue) => `${at}: ${issue}`),
+    );
     if (grant.rename !== undefined) {
       if (typeof grant.rename !== "string" || !namesAll(entry, grant.rename))
         issues.push(`${at}: text does not state the rename`);
@@ -327,29 +409,24 @@ export const unlockGrantIssues = (
           );
       }
     }
-    if (grant.note !== undefined) {
-      if (
-        typeof grant.note !== "string" ||
-        !normalizeQuotes(text).includes(normalizeQuotes(grant.note))
-      )
-        issues.push(`${at}: note is not verbatim from the text`);
-    }
     return issues;
   }
   return undefined;
 };
 
-/** Book access/loss wording that should be curated or explained. */
-const UNLOCK_WORDING =
-  /dostęp\w* do [^.]{0,80}(księg|kręg)|wykupi\w* zdolności [^.]{0,20}kręgu|traci\w* (jednak |również )?dostęp\w* do (zdolności|księg)|możliwość wykupywania zdolności z księgi/i;
+/** Book access/loss and named ability loss wording that should be curated or explained. */
+const BOOK_UNLOCK_WORDING =
+  /dostęp\w* do [^.]{0,80}(księg|kręg)|wykupi\w* zdolności [^.]{0,20}kręgu|traci\w* (jednak |również )?dostęp\w* do księg|możliwość wykupywania zdolności z księgi/i;
+const ABILITY_LOSS_WORDING =
+  /traci\w* (jednak |również )?dostęp\w* do zdolności/i;
 
 const SCHOOL_KINDS = new Set(["schoolAccess", "schoolCircle", "schoolLoss"]);
 
-const hasSchoolGrant = (grants: Grant[]): boolean =>
+const hasUnlockGrant = (grants: readonly Grant[], book: boolean): boolean =>
   grants.some((grant) =>
     grant.kind === "choice"
-      ? grant.options.some((option) => hasSchoolGrant(option.grants as Grant[]))
-      : SCHOOL_KINDS.has(grant.kind),
+      ? grant.options.some((option) => hasUnlockGrant(option.grants, book))
+      : SCHOOL_KINDS.has(grant.kind) || (!book && grant.kind === "abilityLoss"),
   );
 
 /** Entries that speak of book access but are neither granted nor listed (and stale listings). */
@@ -367,16 +444,20 @@ export const unlockCompletenessIssues = (
     }
     if (typeof reason !== "string" || !reason.trim())
       issues.push(`unlockNotGrants ${entryId}: needs a reason`);
-    if (!UNLOCK_WORDING.test(plainText(entry)))
+    const text = plainText(entry);
+    if (!BOOK_UNLOCK_WORDING.test(text) && !ABILITY_LOSS_WORDING.test(text))
       issues.push(
         `unlockNotGrants ${entryId}: stale, text has no book access wording`,
       );
   }
   for (const entry of byId.values()) {
     if (!UNLOCK_ENTRY_KINDS.includes(entry.kind)) continue;
-    if (!UNLOCK_WORDING.test(plainText(entry))) continue;
+    const text = plainText(entry);
+    const book = BOOK_UNLOCK_WORDING.test(text);
+    if (!book && !ABILITY_LOSS_WORDING.test(text)) continue;
     const grants = grantsById[entry.id];
-    const granted = Array.isArray(grants) && hasSchoolGrant(grants as Grant[]);
+    const granted =
+      Array.isArray(grants) && hasUnlockGrant(grants as Grant[], book);
     const listed = entry.id in unlockNotGrants;
     if (!granted && !listed)
       issues.push(

@@ -26,6 +26,7 @@ import {
   type Grant,
   STAT_GRANT_KINDS,
   type SkillGrant,
+  choiceKey,
   mentionKey,
 } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
@@ -317,12 +318,85 @@ const skillGrantIssues = (
   return [];
 };
 
+/** Index the saved keys and allowed picks before checking cross-entry conditions. */
+const choiceOptionsByKey = (grantsById: Record<string, unknown>) => {
+  const choices = new Map<string, readonly string[]>();
+  const register = (entryId: string, grant: unknown) => {
+    if (!isObject(grant) || typeof grant.id !== "string") return;
+    const key = choiceKey(entryId, grant.id);
+    if (grant.kind === "characteristicChoice")
+      choices.set(key, GRANT_CHARACTERISTICS);
+    if (grant.kind === "choice" && Array.isArray(grant.options)) {
+      const options = grant.options.filter(isObject);
+      choices.set(
+        key,
+        options.flatMap(({ id }) => (typeof id === "string" ? [id] : [])),
+      );
+      for (const { grants } of options)
+        if (Array.isArray(grants))
+          for (const inner of grants)
+            if (isObject(inner) && inner.kind === "characteristicChoice")
+              register(entryId, inner);
+    }
+  };
+  for (const [entryId, grants] of Object.entries(grantsById))
+    if (Array.isArray(grants))
+      for (const grant of grants) register(entryId, grant);
+  return choices;
+};
+
+const conditionIssues = (
+  grant: unknown,
+  entry: HandbookEntry,
+  byId: Map<string, HandbookEntry>,
+  choices: ReadonlyMap<string, readonly string[]>,
+): string[] => {
+  if (!isObject(grant) || grant.when === undefined) return [];
+  const { when } = grant;
+  if (!isObject(when)) return ["when: must be an object"];
+  const issues: string[] = [];
+  if (when.level !== undefined) {
+    const level = when.level;
+    if (!positiveInt(level))
+      issues.push("when.level: must be a positive integer");
+    else if (
+      !grantText(entry).some((text) => amountIn(stripLinks(text), level))
+    )
+      issues.push(`when.level: text never states ${level}`);
+  }
+  if (
+    when.has !== undefined &&
+    (typeof when.has !== "string" || !byId.has(when.has))
+  )
+    issues.push(`when.has: unknown entry ${String(when.has)}`);
+  for (const kind of ["pick", "notPick"] as const) {
+    const pick = when[kind];
+    if (pick === undefined) continue;
+    if (
+      !isObject(pick) ||
+      typeof pick.key !== "string" ||
+      typeof pick.option !== "string"
+    ) {
+      issues.push(`when.${kind}: needs a key and option`);
+      continue;
+    }
+    const options = choices.get(pick.key);
+    if (!options) issues.push(`when.${kind}: unknown choice key ${pick.key}`);
+    else if (!options.includes(pick.option))
+      issues.push(
+        `when.${kind}: unknown option ${pick.option} for ${pick.key}`,
+      );
+  }
+  return issues;
+};
+
 const choiceIssues = (
   grant: Record<string, unknown>,
   entry: HandbookEntry,
   skills: SkillIndex,
   mentions: SkillMention[],
   byId: Map<string, HandbookEntry>,
+  choices: ReadonlyMap<string, readonly string[]>,
 ): string[] => {
   const issues: string[] = [];
   if (typeof grant.id !== "string" || !SLUG.test(grant.id))
@@ -353,7 +427,10 @@ const choiceIssues = (
         (isObject(inner) && isStatKind(inner.kind)
           ? statGrantIssues(inner, entry)
           : skillGrantIssues(inner, entry, skills, mentions));
-      for (const msg of messages)
+      for (const msg of [
+        ...conditionIssues(inner, entry, byId, choices),
+        ...messages,
+      ])
         issues.push(`choice ${String(grant.id)}/${option.id}: ${msg}`);
     }
   }
@@ -375,6 +452,7 @@ export const grantIssues = (
   const issues: string[] = [];
   const grantsById = data.grants as Record<string, unknown>;
   const notGrants = data.notGrants as Record<string, unknown>;
+  const choices = choiceOptionsByKey(grantsById);
 
   for (const [entryId, grants] of Object.entries(grantsById)) {
     const at = `grants ${entryId}`;
@@ -395,11 +473,20 @@ export const grantIssues = (
     const choiceIds = new Set<string>();
     const keys = new Set<string>();
     for (const grant of grants) {
+      for (const msg of conditionIssues(grant, entry, byId, choices))
+        issues.push(`${at}: ${msg}`);
       if (isObject(grant) && grant.kind === "choice") {
         if (choiceIds.has(String(grant.id)))
           issues.push(`${at}: duplicate choice ${String(grant.id)}`);
         choiceIds.add(String(grant.id));
-        for (const msg of choiceIssues(grant, entry, skills, mentions, byId))
+        for (const msg of choiceIssues(
+          grant,
+          entry,
+          skills,
+          mentions,
+          byId,
+          choices,
+        ))
           issues.push(`${at}: ${msg}`);
         continue;
       }
@@ -614,6 +701,9 @@ export const statStated = (
       break;
     case "speed":
       names = /Szybkoś/i;
+      break;
+    case "abilityPoints":
+      names = /\bPU\b/;
       break;
     case "points":
       names = /\bPU\b|Punkt\w* Umiejętności/;
