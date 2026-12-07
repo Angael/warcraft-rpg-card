@@ -42,6 +42,15 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:wyczucie_aury",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ziemia:szarza_duchow_ziemi",
@@ -332,6 +341,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["zdolność „Kontrola Ziemi”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ziemia:kontrola_ziemi"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ziemia:emisariusz_ziemi",
@@ -555,6 +572,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["talent „Mistrzostwo Żywiołów: Ogień”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["talent:szaman:10:mistrzostwo_zywiolow_ogien"],
+          },
+        ],
+      ],
     },
   ],
 };

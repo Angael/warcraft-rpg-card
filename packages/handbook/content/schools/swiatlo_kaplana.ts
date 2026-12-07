@@ -293,6 +293,15 @@ const data: SchoolFile = {
           base: 12,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:swiatlo_kaplana:swiete_slowo_umocnienie",
@@ -597,6 +606,23 @@ const data: SchoolFile = {
           minutes: 30,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:swiatlo_kaplana:oczyszczenie"],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:koncentracja",
+            rank: 3,
+          },
+          {
+            kind: "level",
+            min: 14,
+          },
+        ],
+      ],
     },
     {
       id: "ability:swiatlo_kaplana:swietlista_studnia",
@@ -673,6 +699,7 @@ const data: SchoolFile = {
           minutes: 10,
         },
       },
+      requirementRules: [null, null],
     },
   ],
 };

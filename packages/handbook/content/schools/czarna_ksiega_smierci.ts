@@ -75,6 +75,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 7,
+          },
+        ],
+      ],
     },
     {
       id: "ability:czarna_ksiega_smierci:ozywienie_zwlok",
@@ -126,6 +134,18 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: ["poziom 5, zdolność „Ożywienie zwłok (aktywna)”"],
       minLevel: 5,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 5,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:czarna_ksiega_smierci:ozywienie_zwlok"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:czarna_ksiega_smierci:walka_oburacz",
@@ -322,6 +342,19 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Walka oburącz”; STR >= 35"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:czarna_ksiega_smierci:walka_oburacz"],
+          },
+          {
+            kind: "stat",
+            stats: ["STR"],
+            min: 35,
+          },
+        ],
+      ],
     },
     {
       id: "ability:czarna_ksiega_smierci:cios_rycerza_smierci",
@@ -387,6 +420,22 @@ const data: SchoolFile = {
       puCost: 1,
       requirements: [
         "zdolności „Walka oburącz”, „Moc Mrozu”; umiejętność zaawansowana Sztuka Magiczna (2)",
+      ],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: [
+              "ability:czarna_ksiega_smierci:walka_oburacz",
+              "pathOption:paladyn:rycerz_smierci:11:moc_mrozu",
+            ],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_magiczna",
+            rank: 2,
+          },
+        ],
       ],
     },
     {

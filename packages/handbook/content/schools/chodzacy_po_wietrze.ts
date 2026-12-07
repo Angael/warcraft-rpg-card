@@ -176,6 +176,15 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["SPT + AGY >= 70"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT", "AGY"],
+            min: 70,
+          },
+        ],
+      ],
     },
     {
       id: "ability:chodzacy_po_wietrze:grad_piesci",

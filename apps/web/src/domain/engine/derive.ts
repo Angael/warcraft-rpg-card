@@ -152,6 +152,8 @@ export interface DerivedAbility {
 export type AlchemyCircleKey = "0" | "1" | "2" | "3";
 
 export interface DerivedCharacter {
+  /** Class identity used by rules that check access to class books. */
+  classId?: EngineInputs["classId"];
   characteristics: Record<Characteristic, DerivedCharacteristic>;
   skills: Record<SkillKey, DerivedSkill>;
   resources: {
@@ -575,6 +577,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   });
 
   return {
+    classId: inputs.classId,
     characteristics,
     skills,
     resources: {

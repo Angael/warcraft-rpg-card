@@ -178,6 +178,15 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "puInSchool",
+            schoolId: "abilitySchool:cien",
+            amount: 5,
+          },
+        ],
+      ],
     },
     {
       id: "ability:cien:zanikanie",
@@ -371,6 +380,20 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["umiejętność bitewna Wyczucie Aury (2), INT >= 20"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:wyczucie_aury",
+            rank: 2,
+          },
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 20,
+          },
+        ],
+      ],
     },
     {
       id: "ability:cien:cienisty_stwor",

@@ -236,6 +236,7 @@ const data: SchoolFile = {
         "posiadanie co najmniej 3 zdolności lub talentów typu „Stan”",
       ],
       puCost: 0,
+      requirementRules: [null],
     },
     {
       id: "ability:przetrwanie:pulapki_bezpieczenstwa",
@@ -249,6 +250,20 @@ const data: SchoolFile = {
         "umiejętność podstawowa „Sztuka Przetrwania (4)”, PER >= 30",
       ],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_przetrwania",
+            rank: 4,
+          },
+          {
+            kind: "stat",
+            stats: ["PER"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:przetrwanie:cios_drapieznika",
@@ -331,6 +346,14 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury Czas wykonania: 30 minut",
         Szansa: "pewne",
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:przetrwanie:ognista_pulapka"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:przetrwanie:furia_mangusty",
@@ -362,6 +385,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Pułapki Miotane”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:przetrwanie:pulapki_miotane"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:przetrwanie:sztuka_praktycznych_pulapek",

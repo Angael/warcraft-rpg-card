@@ -5,6 +5,7 @@
  * read compact projections instead of walking the entries. Computed at import from content.
  * Use in: apps/web sheet ability, skill and alchemy code (`ABILITY_TEXT_INDEX` from `@wrpg/handbook`).
  */
+import type { RequirementRule } from "./requirements.ts";
 import type {
   AbilityEntry,
   AlchemyIngredientData,
@@ -20,6 +21,7 @@ export interface AbilityTextEntry {
   text: string;
   activation?: string;
   fields?: LabeledFields;
+  requirementRules?: (RequirementRule[] | null)[];
   requirements?: string[];
   puCost?: number;
   circle?: number;

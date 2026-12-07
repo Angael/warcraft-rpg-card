@@ -96,6 +96,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Galop”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_manewrow_jezdzieckich:galop"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_manewrow_jezdzieckich:galop",
@@ -106,6 +114,14 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["„Kłus”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_manewrow_jezdzieckich:klus"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_manewrow_jezdzieckich:jezdziecki_unik",
@@ -117,6 +133,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Swoboda w siodle”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_manewrow_jezdzieckich:swoboda_w_siodle"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_manewrow_jezdzieckich:pelne_oddanie",
@@ -128,6 +152,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Wierność”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_manewrow_jezdzieckich:wiernosc"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_manewrow_jezdzieckich:wiernosc",
@@ -138,6 +170,14 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["zdolność „Zaufanie”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_manewrow_jezdzieckich:zaufanie"],
+          },
+        ],
+      ],
     },
   ],
 };

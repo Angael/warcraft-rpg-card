@@ -190,6 +190,19 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: ["SPT >= 30, poziom: 5"],
       minLevel: 5,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 30,
+          },
+          {
+            kind: "level",
+            min: 5,
+          },
+        ],
+      ],
     },
     {
       id: "ability:swiatlo:swieta_ochrona",
@@ -375,6 +388,23 @@ const data: SchoolFile = {
           minutes: 30,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:swiatlo:oczyszczenie"],
+          },
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 40,
+          },
+          {
+            kind: "level",
+            min: 14,
+          },
+        ],
+      ],
     },
     {
       id: "ability:swiatlo:swiatlo_poranka",

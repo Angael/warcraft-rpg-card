@@ -31,6 +31,15 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["umiejętność podstawowa: „Mistycyzm (2)”"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:mistycyzm",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_zaklinania:zaklinacz_adept",
@@ -86,6 +95,14 @@ const data: SchoolFile = {
         reward:
           "Przy rzucie na „Mistycyzm” rzucasz dwukrotnie i wybierasz lepszy wynik. +1 Odporności na Magię",
       },
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 15,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_zaklinania:odczarowanie",

@@ -107,6 +107,18 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Astrologia” i „Zielone usta”",
         "wykupione przynajmniej 2 różne zwierzęce formy",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:rownowaga:astrologia",
+              "ability:odnowienie:zielone_usta",
+            ],
+          },
+        ],
+        null,
+      ],
     },
     {
       id: "ability:dzikosc:forma_jelenia",
@@ -139,6 +151,20 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:jezdziectwo",
+            rank: 1,
+          },
+          {
+            kind: "stat",
+            stats: ["STA"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:dzikosc:dzikosc",

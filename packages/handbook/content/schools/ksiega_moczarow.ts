@@ -174,6 +174,15 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:plywanie",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_moczarow:bagienna_wola_walki",
@@ -269,6 +278,7 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [null],
     },
     {
       id: "ability:ksiega_moczarow:wiekszy_zwierzecy_totem",
@@ -425,6 +435,7 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [null],
     },
   ],
 };

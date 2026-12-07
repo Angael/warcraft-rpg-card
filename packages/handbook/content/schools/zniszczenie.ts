@@ -37,6 +37,15 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:zniszczenie:inkantacja_do_chaosu",
@@ -414,6 +423,19 @@ const data: SchoolFile = {
           unit: "day",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:zniszczenie:niestabilna_teleportacja"],
+          },
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 55,
+          },
+        ],
+      ],
     },
   ],
 };

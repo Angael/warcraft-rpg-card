@@ -42,6 +42,15 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 35,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ogien:pocisk_ognia",
@@ -472,6 +481,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Ogniokół”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ogien:ogniokol"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ogien:wulkan",
@@ -493,6 +510,19 @@ const data: SchoolFile = {
           "ustawia Energię na 0 na cały czas rzucania zdolności, 1 Punkt Przygotowania za godzinę rzucania",
         Szansa: "pewne",
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 50,
+          },
+          {
+            kind: "level",
+            min: 15,
+          },
+        ],
+      ],
     },
   ],
 };

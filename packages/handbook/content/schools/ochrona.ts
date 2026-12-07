@@ -20,6 +20,15 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["CHA >= 30"],
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["CHA"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ochrona:doskok",
@@ -323,6 +332,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Dar Królów”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ochrona:dar_krolow"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ochrona:niezlamany_duch",
@@ -378,6 +395,27 @@ const data: SchoolFile = {
           unit: "hour",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ochrona:swiatlo_mnie_broni"],
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ochrona:dar_krolow"],
+          },
+        ],
+        [
+          {
+            kind: "stat",
+            stats: ["STA", "CHA"],
+            min: 75,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ochrona:swiety_cel_tyra",
@@ -418,6 +456,19 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:swiatlo:nauki_milosierdzia"],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:mistycyzm",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ochrona:uswiecony_grunt",
@@ -429,6 +480,17 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["„Konsekracja”, „Światło Mnie Broni!”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: [
+              "ability:ochrona:konsekracja",
+              "ability:ochrona:swiatlo_mnie_broni",
+            ],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ochrona:wieksza_modlitwa_obroncy",
@@ -442,6 +504,15 @@ const data: SchoolFile = {
       requirements: [
         "„Modlitwa Obrońcy”",
         "„[[Koncentracja|skill:koncentracja]] (2)",
+      ],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ochrona:modlitwa_obroncy"],
+          },
+        ],
+        null,
       ],
     },
     {

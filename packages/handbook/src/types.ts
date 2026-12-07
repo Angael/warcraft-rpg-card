@@ -11,6 +11,8 @@
  * - Unknown/unclear values stay as strings. Never invent numbers.
  */
 
+import type { RequirementRule } from "./requirements.ts";
+
 /** Page number in the PDF (1-based, as printed "Strona | N"). */
 export type Page = number;
 /** Stable entry id (`kind:slug…`); persisted in saves, never renamed. */
@@ -104,6 +106,8 @@ export interface HandbookEntryBase {
    * items and recipes.
    */
   requirements?: string[];
+  /** Generated purchase rules, one result (or null) per verbatim note. */
+  requirementRules?: (RequirementRule[] | null)[];
   /** PU cost ("[N PU]" → N, "[Brak kosztu PU]" → 0), removed from `text`. */
   puCost?: number;
 }
