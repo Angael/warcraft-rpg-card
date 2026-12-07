@@ -48,6 +48,19 @@ test("Sali can buy and remove an ability from Dzikość", async ({ page }) => {
   await expect(purchased).toHaveCount(0);
 });
 
+test("the book select narrows the list to one book", async ({ page }) => {
+  await page.getByRole("button", { name: "Edytuj", exact: true }).click();
+  const editor = page.getByRole("dialog", { name: "Edycja zdolności" });
+  const options = editor.getByRole("listbox").getByRole("option");
+  const book = editor.getByRole("combobox", { name: "Księga" });
+  const all = await options.count();
+  await book.selectOption("Dzikość");
+  await expect(options.filter({ hasText: "Forma Morsa" })).toBeVisible();
+  expect(await options.count()).toBeLessThan(all);
+  await book.selectOption("Wszystkie księgi");
+  await expect(options).toHaveCount(all);
+});
+
 test("a custom ability is added, edited and removed in the editor", async ({
   page,
 }) => {

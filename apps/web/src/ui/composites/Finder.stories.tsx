@@ -206,11 +206,12 @@ export const ListOnly: Story = {
   },
 };
 
-/** Two-level grouping: level-2 groups render as dashed sub-headings; `leading` puts an emblem before a title. */
+/** Two-level grouping: level-2 groups render as dashed sub-headings; `leading` puts an emblem before a title; `searchAside` holds the main scope. */
 export const NestedGroups: Story = {
   args: {} as never,
   render: () => {
     const [query, setQuery] = useState("");
+    const [kind, setKind] = useState("");
     const weapons = ITEMS.filter((i) => i.category.startsWith("broń"));
     const armor = ITEMS.filter(
       (i) => i.category === "pancerz" || i.category === "tarcza",
@@ -243,10 +244,26 @@ export const NestedGroups: Story = {
       <div style={{ maxWidth: 480 }}>
         <Finder
           title="Arsenał"
+          searchAside={
+            <Select
+              aria-label="Rodzaj"
+              style={{ width: "9rem" }}
+              value={kind}
+              active={Boolean(kind)}
+              onChange={setKind}
+              options={[
+                { value: "", label: "Wszystkie" },
+                { value: "w", label: "Broń" },
+                { value: "a", label: "Pancerze" },
+              ]}
+            />
+          }
           query={query}
           onQueryChange={setQuery}
           searchLabel="Szukaj"
-          groups={groups}
+          groups={groups.filter(
+            (g) => !kind || (g.key === "a") === (kind === "a"),
+          )}
           getKey={(i) => i.id}
           renderItem={(i, option) => (
             <FinderRow {...option} title={i.name} meta={i.meta} />

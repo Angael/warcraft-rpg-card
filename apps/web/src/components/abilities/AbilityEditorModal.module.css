@@ -27,3 +27,8 @@
 .locked {
   opacity: 0.6;
 }
+
+/* Fixed, so the search box keeps its width whatever book is picked. */
+.book {
+  width: 10.5rem;
+}

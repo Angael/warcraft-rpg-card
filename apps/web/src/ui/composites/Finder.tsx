@@ -87,6 +87,8 @@ export type FinderProps<T> = {
   pending?: boolean;
   searchLabel: string;
   placeholder?: string;
+  /** Control at the right of the search box (a fixed-width Select for the main scope). */
+  searchAside?: ReactNode;
   /** Filter controls under the search box (Selects, toggles). */
   filters?: ReactNode;
   groups: FinderGroup<T>[];
@@ -125,6 +127,7 @@ export function Finder<T>({
   pending,
   searchLabel,
   placeholder,
+  searchAside,
   filters,
   groups,
   getKey,
@@ -379,44 +382,49 @@ export function Finder<T>({
             ) : null}
           </header>
         ) : null}
-        <TextInput
-          ref={inputRef}
-          className={s.search}
-          type="search"
-          role="combobox"
-          aria-label={searchLabel}
-          aria-controls={listId}
-          aria-expanded={flat.length > 0}
-          aria-autocomplete="list"
-          aria-activedescendant={
-            focused && activeIndex >= 0 ? optionId(activeIndex) : undefined
-          }
-          autoComplete="off"
-          spellCheck={false}
-          placeholder={placeholder}
-          leftSection={<Search size={16} />}
-          rightSection={
-            draft ? (
-              <IconButton
-                size="sm"
-                variant="subtle"
-                tone="neutral"
-                tooltip="Wyczyść"
-                onClick={() => {
-                  changeQuery("");
-                  inputRef.current?.focus();
-                }}
-              >
-                <X size={14} />
-              </IconButton>
-            ) : undefined
-          }
-          value={draft}
-          onChange={(e) => changeQuery(e.currentTarget.value)}
-          onKeyDown={onKeyDown}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-        />
+        <div className={s.searchRow}>
+          <TextInput
+            ref={inputRef}
+            className={s.search}
+            type="search"
+            role="combobox"
+            aria-label={searchLabel}
+            aria-controls={listId}
+            aria-expanded={flat.length > 0}
+            aria-autocomplete="list"
+            aria-activedescendant={
+              focused && activeIndex >= 0 ? optionId(activeIndex) : undefined
+            }
+            autoComplete="off"
+            spellCheck={false}
+            placeholder={placeholder}
+            leftSection={<Search size={16} />}
+            rightSection={
+              draft ? (
+                <IconButton
+                  size="sm"
+                  variant="subtle"
+                  tone="neutral"
+                  tooltip="Wyczyść"
+                  onClick={() => {
+                    changeQuery("");
+                    inputRef.current?.focus();
+                  }}
+                >
+                  <X size={14} />
+                </IconButton>
+              ) : undefined
+            }
+            value={draft}
+            onChange={(e) => changeQuery(e.currentTarget.value)}
+            onKeyDown={onKeyDown}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+          />
+          {searchAside ? (
+            <div className={s.searchAside}>{searchAside}</div>
+          ) : null}
+        </div>
         {filters ? <div className={s.filters}>{filters}</div> : null}
         {list}
       </div>
