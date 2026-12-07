@@ -17,6 +17,7 @@
   .field {
     --ta-lh: 1.55em;
     --ta-pad: 0.5rem;
+    --ta-border: 1px;
     width: 100%;
     box-sizing: border-box;
     padding: var(--ta-pad) 0.75rem;
@@ -25,7 +26,7 @@
     line-height: var(--ta-lh);
     color: var(--text);
     background: var(--bg-field);
-    border: 1px solid var(--border-strong);
+    border: var(--ta-border) solid var(--border-strong);
     border-radius: var(--r-md);
     resize: vertical;
     transition: border-color var(--dur-fast) var(--ease-out), box-shadow
@@ -51,6 +52,22 @@
     cursor: not-allowed;
   }
 
+  /* Text edited in place: looks exactly like the text around it. */
+  .plain,
+  .plain:focus-visible {
+    --ta-lh: 1lh;
+    --ta-pad: 0px;
+    --ta-border: 0px;
+    display: block;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
   /* Auto-grow: the box sizes to its content, bounded by min/max rows. */
   @supports (field-sizing: content) {
     .field {
@@ -61,14 +78,16 @@
         var(--ta-lh) +
         2 *
         var(--ta-pad) +
-        2px
+        2 *
+        var(--ta-border)
       );
       max-height: calc(
         var(--ta-max-rows) *
         var(--ta-lh) +
         2 *
         var(--ta-pad) +
-        2px
+        2 *
+        var(--ta-border)
       );
     }
   }

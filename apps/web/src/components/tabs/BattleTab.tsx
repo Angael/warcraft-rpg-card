@@ -55,7 +55,9 @@ export function BattleTab() {
     (state) => state.updateInventoryNotes,
   );
 
-  const [abilityQuery, setAbilityQuery] = useState("");
+  // Notes as they were when the search was typed: editing one must not drop its card mid-word.
+  const [{ query: abilityQuery, notes: searchedNotes }, setAbilitySearch] =
+    useState({ query: "", notes: new Map<string, string>() });
   const derived = useDerivedCharacter();
 
   const battleAbilityGroups = useMemo<AbilityListGroup[]>(() => {
@@ -70,17 +72,27 @@ export function BattleTab() {
     ];
   }, [character.abilities.abilities, derived]);
 
+  const setAbilityQuery = (query: string) =>
+    setAbilitySearch({
+      query,
+      notes: new Map(
+        battleAbilityGroups.flatMap((group) =>
+          group.items.map((item) => [item.key, item.ability.helperNote]),
+        ),
+      ),
+    });
+
   const filteredBattleAbilityGroups = useMemo(() => {
     if (!abilityQuery.trim()) return battleAbilityGroups;
     return battleAbilityGroups.map((group) => ({
       ...group,
-      items: fuzzySearch(group.items, abilityQuery, ({ ability }) => [
+      items: fuzzySearch(group.items, abilityQuery, ({ key, ability }) => [
         ability.name,
         ability.description,
-        ability.helperNote,
+        searchedNotes.get(key),
       ]),
     }));
-  }, [battleAbilityGroups, abilityQuery]);
+  }, [battleAbilityGroups, abilityQuery, searchedNotes]);
 
   const skillSummaryByCategory = useMemo(() => {
     const mapCategory = (

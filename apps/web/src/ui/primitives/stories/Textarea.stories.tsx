@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { SimpleGrid, Textarea } from "../index";
+import { Card, SimpleGrid, Textarea } from "../index";
 
 const meta = {
   title: "Primitives/Textarea",
@@ -20,6 +20,20 @@ function Controlled(props: React.ComponentProps<typeof Textarea>) {
     />
   );
 }
+
+/** In-place editing: the field takes the type of the text around it. */
+export const Plain: Story = {
+  render: () => (
+    <Card surface="inset" style={{ maxWidth: 360 }}>
+      <Controlled
+        variant="plain"
+        aria-label="Note"
+        minRows={1}
+        defaultValue="Edited in place, no frame of its own."
+      />
+    </Card>
+  ),
+};
 
 export const AutoGrow: Story = {
   render: () => (
