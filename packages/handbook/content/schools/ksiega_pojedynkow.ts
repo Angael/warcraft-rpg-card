@@ -171,6 +171,20 @@ const data: SchoolFile = {
       requirements: [
         "umiejętności podstawowe „Atletyka (3)”, „Kuglarstwo (3)”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:atletyka",
+            rank: 3,
+          },
+          {
+            kind: "skill",
+            skillId: "skill:kuglarstwo",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_pojedynkow:cios_w_gardlo",
@@ -202,6 +216,7 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolności „Walka oburącz”, „Kontratak”"],
+      requirementRules: [null],
     },
     {
       id: "ability:ksiega_pojedynkow:pozycja_bojowa",
@@ -275,6 +290,15 @@ const data: SchoolFile = {
         Obrażenia: "1d12 + 1/15 AGY",
         "Czas rzucania": "0,5 tury Koszt 3 Gniewu Szansa WS + MBB + 5",
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:pierwsza_pomoc_medycyna",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_pojedynkow:finta",
@@ -286,6 +310,7 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Walka Oburącz” lub „Szybki Atak”"],
+      requirementRules: [null],
     },
     {
       id: "ability:ksiega_pojedynkow:zamaszyste_uderzenie",

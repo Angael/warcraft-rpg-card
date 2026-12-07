@@ -53,6 +53,11 @@ const data: PathFile = {
               schoolId: "abilitySchool:ksiega_paktow",
               maxCircle: 1,
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:ksiega_paktow"],
+            },
           ],
         },
         {

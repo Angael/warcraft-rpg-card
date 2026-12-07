@@ -7,6 +7,11 @@
  */
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
+  setPathLevelPicks,
+  setStartingChoice,
+  setTalentPick,
+} from "@/domain/character/grantPicks";
+import {
   addAbility as addAbilityMutation,
   addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,
   addArmor as addArmorMutation,
@@ -47,7 +52,6 @@ import {
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { pathLevelEntry, talentLevelsOf } from "@/domain/engine/progression";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
@@ -218,6 +222,8 @@ interface CharacterState {
     talentId: string | null,
     grantChoices?: Record<string, string>,
   ) => void;
+  /** Saves a race, origin or class pick that waits on the sheet (later-level ones can change). */
+  setStartingChoice: (key: string, optionId: string) => void;
   exportJSON: () => string;
   importJSON: (
     json: string,
@@ -604,50 +610,23 @@ export const useCharacterStore = create<CharacterState>()(
           optionIds: string[],
           grantChoices: Record<string, string> = {},
         ) =>
-          updateDerivedCharacter((character) => {
-            const levelOptions = new Set(
-              pathLevelEntry(pathLevelId)?.options ?? [],
-            );
-            const nextChoices = { ...(character.grantChoices ?? {}) };
-            for (const key of Object.keys(nextChoices))
-              if (levelOptions.has(key.split("/")[0])) delete nextChoices[key];
-            return {
-              ...character,
-              pathOptionIds: [
-                ...(character.pathOptionIds ?? []).filter(
-                  (id) => !levelOptions.has(id),
-                ),
-                ...optionIds,
-              ],
-              grantChoices: { ...nextChoices, ...grantChoices },
-            };
-          }),
+          updateDerivedCharacter((character) =>
+            setPathLevelPicks(character, pathLevelId, optionIds, grantChoices),
+          ),
 
         setTalentPick: (
           level: number,
           talentId: string | null,
           grantChoices: Record<string, string> = {},
         ) =>
-          updateDerivedCharacter((character) => {
-            const levelTalents = new Set(
-              talentLevelsOf(character.classId, character.pathId).find(
-                (entry) => entry.level === level,
-              )?.talentIds ?? [],
-            );
-            const nextChoices = { ...(character.grantChoices ?? {}) };
-            for (const key of Object.keys(nextChoices))
-              if (levelTalents.has(key.split("/")[0])) delete nextChoices[key];
-            return {
-              ...character,
-              talentIds: [
-                ...(character.talentIds ?? []).filter(
-                  (id) => !levelTalents.has(id),
-                ),
-                ...(talentId ? [talentId] : []),
-              ],
-              grantChoices: { ...nextChoices, ...grantChoices },
-            };
-          }),
+          updateDerivedCharacter((character) =>
+            setTalentPick(character, level, talentId, grantChoices),
+          ),
+
+        setStartingChoice: (key: string, optionId: string) =>
+          updateDerivedCharacter((character) =>
+            setStartingChoice(character, key, optionId),
+          ),
 
         exportJSON: () => {
           const { character } = get();

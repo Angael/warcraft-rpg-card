@@ -81,6 +81,35 @@ const data: RaceFile = {
       name: "Technomancja",
       page: 49,
       text: "otrzymujesz oba bonusy poziomu 16 ze ścieżki „Zaklinacza Bojowego”. Jeśli zyskasz te bonusy na późniejszym etapie gry (ze ścieżki), zamiast tego otrzymasz +3 do dwóch wybranych cech i 1 PU.",
+      grants: [
+        {
+          kind: "characteristicChoice",
+          id: "a",
+          amount: 3,
+          when: {
+            level: 16,
+            has: "pathOption:mag:zaklinacz_bojowy:16:transmogryfikacja",
+          },
+        },
+        {
+          kind: "characteristicChoice",
+          id: "b",
+          amount: 3,
+          when: {
+            level: 16,
+            has: "pathOption:mag:zaklinacz_bojowy:16:transmogryfikacja",
+          },
+        },
+        {
+          kind: "points",
+          pool: "generalPu",
+          amount: 1,
+          when: {
+            level: 16,
+            has: "pathOption:mag:zaklinacz_bojowy:16:transmogryfikacja",
+          },
+        },
+      ],
     },
     {
       id: "ability:eteryczni:miedzygwiezdni_handlarze",

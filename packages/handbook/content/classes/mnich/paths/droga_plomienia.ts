@@ -49,6 +49,11 @@ const data: PathFile = {
               schoolId: "abilitySchool:ksiega_ognia",
               maxCircle: 1,
             },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:ksiega_ognia",
+              note: "Wszystkie przeliczniki zmieniają się na SPT, ale zdolności z tej księgi kosztują dodatkowo po 0,1 litra gorzałki za każde 1 Energii zdolności.",
+            },
           ],
         },
         {

@@ -99,6 +99,7 @@ export const WizardStepContent = memo(function WizardStepContent(
   props: WizardStepContentProps,
 ) {
   const { active, prose, picks, onPick } = props;
+  const identityIds = [props.raceId, props.originId, props.classId];
   const origins = originOptionsOf(props.raceId);
   const paths = pathOptionsOf(props.classId);
 
@@ -122,6 +123,7 @@ export const WizardStepContent = memo(function WizardStepContent(
               entryId={props.raceId}
               prose={prose(props.raceId)}
               picks={picks}
+              identityIds={identityIds}
               onPick={onPick}
             />
           ) : null}
@@ -143,6 +145,7 @@ export const WizardStepContent = memo(function WizardStepContent(
                   entryId={props.originId}
                   prose={prose(props.originId)}
                   picks={picks}
+                  identityIds={identityIds}
                   onPick={onPick}
                 />
               ) : (
@@ -172,6 +175,7 @@ export const WizardStepContent = memo(function WizardStepContent(
               entryId={props.classId}
               prose={prose(props.classId)}
               picks={picks}
+              identityIds={identityIds}
               onPick={onPick}
             >
               {props.starterKit ? (

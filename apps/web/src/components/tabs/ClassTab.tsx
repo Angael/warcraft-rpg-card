@@ -4,12 +4,24 @@ import { ZandalariLoaTile } from "@/components/shared/ZandalariLoaPicker/Zandala
 import { BonusSection } from "@/components/tabs/classTab/BonusSection";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { PathLevelCard } from "@/components/tabs/classTab/PathLevelCard";
+import { StartingChoices } from "@/components/tabs/classTab/StartingChoices";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import {
   identityName,
   originOptionsOf,
 } from "@/domain/character/creationOptions";
-import { handbookGrantsFor } from "@/domain/engine/handbookGrants";
+import {
+  setPathLevelPicks as draftPathLevelPicks,
+  editableStartingChoices,
+  openDecisions,
+  walkCharacter,
+} from "@/domain/character/grantPicks";
+import { ZANDALARI_LOA_CHOICE_KEY } from "@/domain/character/zandalariLoaIds";
+import {
+  type GrantContext,
+  grantApplies,
+  handbookGrantsFor,
+} from "@/domain/engine/handbookGrants";
 import {
   classPathName,
   pathLevelsOf,
@@ -27,7 +39,7 @@ import {
   Tooltip,
   UiTile,
 } from "@/ui";
-import { choiceKey } from "@wrpg/handbook";
+import { type Grant, choiceKey } from "@wrpg/handbook";
 import {
   ArrowBigRightDash,
   CircleHelp,
@@ -37,12 +49,12 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import classes from "./ClassTab.module.css";
+import { pickSlotsOf } from "./classTab/grantSummary";
 
-const startingBonuses = (
-  entryId: string,
-  picks: Readonly<Record<string, string>>,
-) => {
-  const base = handbookGrantsFor(entryId);
+const startingBonuses = (entryId: string, context: GrantContext) => {
+  const { picks } = context;
+  const applies = (grant: Grant) => grantApplies(grant.when, context);
+  const base = handbookGrantsFor(entryId).filter(applies);
   // List fixed bonuses first, followed by the chosen extras, in each section.
   const selected = base.flatMap((grant) =>
     grant.kind === "choice"
@@ -54,9 +66,12 @@ const startingBonuses = (
   const stats: Partial<Record<string, number>> = {};
   const skills: { skillKey: string; rank: number }[] = [];
   const abilities: { id: string; name: string }[] = [];
-  for (const grant of [...base, ...selected]) {
+  for (const grant of [...base, ...selected.filter(applies)]) {
     if (grant.kind === "characteristic") {
       stats[grant.stat] = (stats[grant.stat] ?? 0) + grant.amount;
+    } else if (grant.kind === "characteristicChoice") {
+      const stat = picks[choiceKey(entryId, grant.id)];
+      if (stat) stats[stat] = (stats[stat] ?? 0) + grant.amount;
     } else if (grant.kind === "skillRank") {
       skills.push({ skillKey: grant.skillId, rank: grant.rank });
     } else if (grant.kind === "ability") {
@@ -71,6 +86,9 @@ export function ClassTab() {
   const character = useCharacterStore((state) => state.character);
   const setPathLevelPicks = useCharacterStore(
     (state) => state.setPathLevelPicks,
+  );
+  const setStartingChoice = useCharacterStore(
+    (state) => state.setStartingChoice,
   );
   const classChoices = character.classCreationChoices;
   const characterClass = identityName(character.classId);
@@ -90,9 +108,22 @@ export function ClassTab() {
     [character.pathId, character.experience.level],
   );
   const progression = progressionOf(character);
+  const walked = walkCharacter(character);
+  const openDecisionCount = openDecisions(character);
   const pendingLevelIds = new Set(progression.pendingPathLevelIds);
   const pickedOptionIds = new Set(character.pathOptionIds ?? []);
   const grantChoices = character.grantChoices ?? {};
+  const automaticWithChoices = new Set<string>();
+  for (const level of reachedLevels) {
+    const slots = level.options.flatMap((id) => pickSlotsOf(walked, id));
+    if (level.choose === undefined && slots.length > 0)
+      automaticWithChoices.add(level.id);
+    if (slots.some(({ pick }) => pick === undefined))
+      pendingLevelIds.add(level.id);
+  }
+  const startingChoices = editableStartingChoices(character, walked).filter(
+    ({ key }) => key !== ZANDALARI_LOA_CHOICE_KEY, // has its own tile
+  );
   const [openLevelId, setOpenLevelId] = useState<string | null>(null);
   const openLevel = reachedLevels.find((level) => level.id === openLevelId);
 
@@ -116,6 +147,10 @@ export function ClassTab() {
       name: characterClass,
     },
   ].filter((section) => section.name);
+  // Choices of abilities owned outside the race, origin and class (bought, kept from old saves).
+  const otherChoices = startingChoices.filter(
+    ({ root }) => !startingBonusSections.some(({ id }) => id === root.entryId),
+  );
 
   return (
     <Stack gap="lg">
@@ -171,13 +206,25 @@ export function ClassTab() {
         <Stack gap="sm">
           <SimpleGrid minColWidth={260} spacing="sm">
             {startingBonusSections.map((section) => (
-              <div key={section.key}>
+              <Stack key={section.key} gap="xs">
                 <BonusSection
                   label={section.label}
-                  {...startingBonuses(section.id, grantChoices)}
+                  {...startingBonuses(section.id, walked.context)}
                 />
-              </div>
+                <StartingChoices
+                  title={`Wybory: ${section.name}`}
+                  choices={startingChoices.filter(
+                    ({ root }) => root.entryId === section.id,
+                  )}
+                  onSave={setStartingChoice}
+                />
+              </Stack>
             ))}
+            <StartingChoices
+              title="Wybory: zdolności"
+              choices={otherChoices}
+              onSave={setStartingChoice}
+            />
           </SimpleGrid>
         </Stack>
       </UiTile>
@@ -186,9 +233,9 @@ export function ClassTab() {
         title="Decyzje ścieżki"
         titleIcon={<GitBranchPlus size={18} />}
         rightSection={
-          pendingLevelIds.size > 0 ? (
+          openDecisionCount.path > 0 ? (
             <Badge tone="warning" variant="light">
-              Nierozstrzygnięte: {pendingLevelIds.size}
+              Do wyboru: {openDecisionCount.path}
             </Badge>
           ) : (
             <Badge tone="success" variant="light">
@@ -219,7 +266,7 @@ export function ClassTab() {
                       : level.options
                   }
                   picks={grantChoices}
-                  hasChoice={hasChoice}
+                  hasChoice={hasChoice || automaticWithChoices.has(level.id)}
                   pending={pendingLevelIds.has(level.id)}
                   onPick={() => setOpenLevelId(level.id)}
                   onClear={() => setPathLevelPicks(level.id, [])}
@@ -243,10 +290,14 @@ export function ClassTab() {
           title={`${characterPath} · poziom ${openLevel.level}`}
           optionIds={openLevel.options}
           choose={openLevel.choose ?? openLevel.options.length}
-          initialSelected={openLevel.options.filter((id) =>
-            pickedOptionIds.has(id),
+          fixedOptions={openLevel.choose === undefined}
+          initialSelected={openLevel.options.filter(
+            (id) => openLevel.choose === undefined || pickedOptionIds.has(id),
           )}
           initialPicks={grantChoices}
+          draftCharacter={(selected, picks) =>
+            draftPathLevelPicks(character, openLevel.id, selected, picks)
+          }
           onClose={() => setOpenLevelId(null)}
           onSubmit={(selected, picks) => {
             setPathLevelPicks(openLevel.id, selected, picks);

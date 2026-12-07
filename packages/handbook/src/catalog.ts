@@ -44,17 +44,27 @@ export function buildGrantsIndex({
   };
 }
 
-const referencedIds = (grants: Grant[]): string[] =>
-  grants.flatMap((grant): string[] => {
+const referencedIds = (grants: readonly Grant[]): string[] =>
+  grants.flatMap((grant) => {
+    const ids = grant.when?.has ? [grant.when.has] : [];
     if (grant.kind === "choice")
-      return referencedIds(grant.options.flatMap((o) => o.grants) as Grant[]);
+      ids.push(
+        ...referencedIds(grant.options.flatMap((option) => option.grants)),
+      );
+    if (grant.kind === "talentAlternative")
+      ids.push(...referencedIds(grant.grants));
+    if (grant.kind === "talentOption") {
+      ids.push(...grant.talentIds);
+      if (grant.replaces) ids.push(grant.replaces);
+    }
     if (
       grant.kind === "ability" ||
       grant.kind === "abilityOrPoints" ||
+      grant.kind === "abilityLoss" ||
       grant.kind === "modifyAbility"
     )
-      return [grant.abilityId];
-    return [];
+      ids.push(grant.abilityId);
+    return ids;
   });
 
 export const buildEngineAbilityIndex = (
@@ -91,6 +101,7 @@ const ABILITY_KEYS = [
   "activation",
   "fields",
   "requirements",
+  "requirementRules",
   "puCost",
   "circle",
   "parentId",

@@ -407,3 +407,164 @@ test("statGrantIssues: shape errors and unstated grants are reported", () => {
     /no clause in the text states it/,
   );
 });
+
+test("grant conditions check stated levels and existing entries, keys and options", () => {
+  const entry = E({
+    kind: "pathOption",
+    id: "pathOption:x",
+    text: "Na 5 poziomie zwiększa Pancerz o 2 i Szybkość o 1.",
+  });
+  const prerequisite = E({
+    kind: "pathOption",
+    id: "pathOption:prerequisite",
+    text: "Zwiększa Pancerz o 1.",
+  });
+  const check = (when: unknown) =>
+    grantIssues(
+      file({
+        [entry.id]: [
+          {
+            kind: "choice",
+            id: "reward",
+            when: { level: 5 },
+            options: [
+              { id: "a", grants: [{ kind: "armor", amount: 2, when }] },
+              { id: "b", grants: [{ kind: "speed", amount: 1 }] },
+            ],
+          },
+        ],
+        [prerequisite.id]: [
+          {
+            kind: "choice",
+            id: "pick",
+            options: [
+              { id: "first", grants: [{ kind: "armor", amount: 1 }] },
+              { id: "second", grants: [] },
+            ],
+          },
+        ],
+      }),
+      byId(entry, prerequisite),
+    );
+  const key = `${prerequisite.id}/pick`;
+  const when = {
+    level: 5,
+    has: prerequisite.id,
+    pick: { key, option: "first" },
+    notPick: { key, option: "second" },
+  };
+  assert.deepEqual(check(when), []);
+  assert.match(check("level 5").join(), /when: must be an object/);
+  assert.match(
+    check({ ...when, level: "5" }).join(),
+    /when.level: must be a positive integer/,
+  );
+  assert.match(
+    check({ ...when, level: 9 }).join(),
+    /when.level: text never states 9/,
+  );
+  assert.match(
+    check({ ...when, has: "pathOption:missing" }).join(),
+    /when.has: unknown entry/,
+  );
+  for (const kind of ["pick", "notPick"]) {
+    assert.match(
+      check({ ...when, [kind]: { key } }).join(),
+      /needs a key and option/,
+    );
+    assert.match(
+      check({ ...when, [kind]: { key: "missing", option: "first" } }).join(),
+      /unknown choice key/,
+    );
+    assert.match(
+      check({ ...when, [kind]: { key, option: "missing" } }).join(),
+      /unknown option/,
+    );
+  }
+  assert.match(
+    check({ ...when, level: 9 }).join(),
+    /choice reward\/a: when.level/,
+  );
+});
+
+test("statStated: a decrease can apply to all characteristics", () => {
+  const grant = { kind: "characteristic", stat: "WS", amount: -1 };
+  assert.ok(statStated(stat("Wszystkie twoje Cechy spadają o 1."), grant));
+  assert.ok(!statStated(stat("Wszystkie twoje Cechy rosną o 1."), grant));
+});
+
+test("statStated: two named characteristics can share a single increase", () => {
+  const entry = stat(
+    "Spełniony Geniusz",
+    "Po osiągnięciu poziomu 20-tego, Gnom otrzymuje 1 dodatkowy PU, a jego Inteligencja (INT) i Charyzma (CHA) rosną o 2.",
+  );
+  assert.ok(
+    statStated(entry, { kind: "characteristic", stat: "INT", amount: 2 }),
+  );
+  assert.ok(
+    statStated(entry, { kind: "characteristic", stat: "CHA", amount: 2 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "characteristic", stat: "INT", amount: 1 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "characteristic", stat: "SPT", amount: 2 }),
+  );
+});
+
+test("dragon flight grants use only the selected flight's character blessing", () => {
+  const entry = E({
+    id: "ability:smoczy_sluzebnicy:moc_aspektow",
+    kind: "ability",
+    name: "Moc Aspektów",
+    text: "Wybierz Smocze Stado z tabeli, a otrzymasz jego błogosławieństwo postaci.",
+  });
+  const table = E({
+    id: "table:tabela_smoczych_blogoslawienstw",
+    kind: "table",
+    columns: [
+      "Stado",
+      "Błogosławieństwo Postaci",
+      "Błogosławieństwo Zdolności Kapłana",
+    ],
+    rows: [
+      ["Brązowe", "+1 SPT", "+2 INT"],
+      ["Zielone", "+2 SPT", ""],
+    ],
+  });
+  const byId = new Map([
+    [entry.id, entry],
+    [table.id, table],
+  ]);
+  const checkBlessing = (stat: string, amount: number) =>
+    grantIssues(
+      {
+        notGrants: {},
+        grants: {
+          [entry.id]: [
+            {
+              kind: "choice",
+              id: "stado",
+              options: [
+                {
+                  id: "brazowe",
+                  grants: [{ kind: "characteristic", stat, amount }],
+                },
+                { id: "zielone", grants: [] },
+              ],
+            },
+          ],
+        },
+      },
+      byId,
+    );
+  assert.deepEqual(checkBlessing("SPT", 1), []);
+  assert.match(
+    checkBlessing("SPT", 2).join(),
+    /no clause in the text states it/,
+  );
+  assert.match(
+    checkBlessing("INT", 2).join(),
+    /no clause in the text states it/,
+  );
+});

@@ -62,6 +62,16 @@ const data: PathFile = {
               kind: "ability",
               abilityId: "ability:ksiega_tajemnic_alchemicznych:herbalizm",
             },
+            {
+              kind: "points",
+              pool: "alchemyRecipePu",
+              amount: 4,
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+              note: "Wszystkie przeliczniki w tej księdze liczone są z SPT zamiast INT.",
+            },
           ],
         },
         {
@@ -141,6 +151,12 @@ const data: PathFile = {
               schoolId: "abilitySchool:odnowienie",
               maxCircle: 2,
             },
+            {
+              kind: "abilityPoints",
+              amount: 4,
+              schoolIds: ["abilitySchool:odnowienie"],
+              maxCircle: 2,
+            },
           ],
         },
         {
@@ -178,6 +194,11 @@ const data: PathFile = {
               kind: "schoolCircle",
               schoolId: "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
               circle: 3,
+            },
+            {
+              kind: "points",
+              pool: "alchemyRecipePu",
+              amount: 3,
             },
           ],
         },

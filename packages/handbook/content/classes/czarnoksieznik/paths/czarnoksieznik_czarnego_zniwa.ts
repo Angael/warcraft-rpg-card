@@ -64,6 +64,16 @@ const data: PathFile = {
               schoolId: "abilitySchool:ksiega_mocy_tajemnych",
               maxCircle: 1,
             },
+            {
+              kind: "abilityPoints",
+              amount: 4,
+              schoolIds: [
+                "abilitySchool:magia_uniwersalna",
+                "abilitySchool:ksiega_ognia",
+                "abilitySchool:ksiega_mrozu",
+                "abilitySchool:ksiega_mocy_tajemnych",
+              ],
+            },
           ],
         },
         {
@@ -174,6 +184,11 @@ const data: PathFile = {
                       schoolId: "abilitySchool:ksiega_ognia",
                       maxCircle: 2,
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:ksiega_ognia"],
+                    },
                   ],
                 },
                 {
@@ -184,6 +199,11 @@ const data: PathFile = {
                       schoolId: "abilitySchool:ksiega_mrozu",
                       maxCircle: 2,
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:ksiega_mrozu"],
+                    },
                   ],
                 },
                 {
@@ -193,6 +213,11 @@ const data: PathFile = {
                       kind: "schoolAccess",
                       schoolId: "abilitySchool:ksiega_mocy_tajemnych",
                       maxCircle: 2,
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:ksiega_mocy_tajemnych"],
                     },
                   ],
                 },

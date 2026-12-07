@@ -18,6 +18,7 @@ import {
   type AbilityParentEntry,
   type AbilitySchoolTextEntry,
   type AbilityTextEntry,
+  type RequirementRule,
   abilityPuPrice,
   stripLinks,
 } from "@wrpg/handbook";
@@ -55,6 +56,7 @@ export interface HandbookAbility {
   puCost: number;
   /** Purchase requirements, verbatim: for the buy book's "Przy wykupie" box. */
   requirements: readonly string[];
+  requirementRules?: readonly (RequirementRule[] | null)[];
   circle?: number;
   minLevel?: number;
   /** The book it is in, if any. */
@@ -152,6 +154,9 @@ export const handbookAbility = (
     ...(entry.activation ? { activation: entry.activation } : {}),
     puCost: schoolId ? (abilityPuPrice(entry) ?? 0) : 0,
     requirements: (entry.requirements ?? []).map(stripLinks),
+    ...(entry.requirementRules
+      ? { requirementRules: entry.requirementRules }
+      : {}),
     ...(entry.circle !== undefined ? { circle: entry.circle } : {}),
     ...(entry.minLevel !== undefined ? { minLevel: entry.minLevel } : {}),
     ...(schoolId ? { schoolId } : {}),

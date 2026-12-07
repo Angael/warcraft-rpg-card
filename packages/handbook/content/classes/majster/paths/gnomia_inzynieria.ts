@@ -104,6 +104,13 @@ const data: PathFile = {
           text: "+2 PU do wykorzystania na projekty z Księgi Technologii",
           classPathId: "classPath:majster:gnomia_inzynieria",
           level: 4,
+          grants: [
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:ksiega_technologii"],
+            },
+          ],
         },
       ],
     },

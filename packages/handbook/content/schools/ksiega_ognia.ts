@@ -347,6 +347,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Płomienne Ostrze”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_ognia:plomienne_ostrze"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_ognia:piromania",
@@ -358,6 +366,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Podpalenie”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_ognia:podpalenie"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_ognia:ogniste_pociski",
@@ -398,6 +414,7 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [null],
     },
     {
       id: "ability:ksiega_ognia:przyzwanie_feniksa",

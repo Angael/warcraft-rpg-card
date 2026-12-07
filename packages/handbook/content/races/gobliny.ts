@@ -72,6 +72,48 @@ const data: RaceFile = {
       name: "Niewyparzona Gęba",
       page: 32,
       text: "co piąty poziom otrzymujesz 2 punkty Charyzmy (CHA) [poziomy: 5, 10, 15, 20, 25].",
+      grants: [
+        {
+          kind: "characteristic",
+          stat: "CHA",
+          amount: 2,
+          when: {
+            level: 5,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "CHA",
+          amount: 2,
+          when: {
+            level: 10,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "CHA",
+          amount: 2,
+          when: {
+            level: 15,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "CHA",
+          amount: 2,
+          when: {
+            level: 20,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "CHA",
+          amount: 2,
+          when: {
+            level: 25,
+          },
+        },
+      ],
     },
     {
       id: "ability:gobliny:inzynieria_goblinow",
@@ -79,6 +121,21 @@ const data: RaceFile = {
       name: "Inżynieria Goblinów",
       page: 32,
       text: "zyskujesz dostęp do Księgi Technologii. Otrzymujesz za darmo zdolność „Majster” oraz 3 PU do wydania na projekty z tejże Księgi.",
+      grants: [
+        {
+          kind: "schoolAccess",
+          schoolId: "abilitySchool:ksiega_technologii",
+        },
+        {
+          kind: "ability",
+          abilityId: "ability:ksiega_technologii:majster",
+        },
+        {
+          kind: "abilityPoints",
+          amount: 3,
+          schoolIds: ["abilitySchool:ksiega_technologii"],
+        },
+      ],
     },
   ],
   origins: [

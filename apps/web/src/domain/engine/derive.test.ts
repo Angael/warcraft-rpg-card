@@ -23,7 +23,7 @@ const konsument = (sourceId: string, order: number): GrantedEntry => ({
 });
 
 const outcomes = (entries: GrantedEntry[], bought: string[] = []) =>
-  walkGrants(entries, {}, new Set(bought))
+  walkGrants(entries, {}, 20, new Set(bought))
     .grants.filter((reached) => reached.entryId === KONSUMENT)
     .map((reached) =>
       reached.grant.kind === "ability"

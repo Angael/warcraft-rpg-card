@@ -505,6 +505,7 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [null],
     },
   ],
 };

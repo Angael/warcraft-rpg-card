@@ -1,27 +1,23 @@
 /**
  * The buy book's rules (#35): which books a character sees, the circle cap (Krąg III only through
- * an unlock for some classes), level gates and affordable prices.
+ * an unlock for some classes), purchase warnings and affordable prices.
  */
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import {
   type AbilityBookInput,
+  abilityBookInputOf,
   bookSchoolIds,
   buildAbilityBook,
   maxCircleOf,
 } from "./abilityBook";
 
-const noAccess: AbilityBookInput["derived"] = {
-  unlockedSchools: {},
-  lostSchools: {},
-  schoolMaxCircle: {},
-  schoolCircles: {},
-};
+const character = createDefaultCharacter();
+const noAccess = deriveCharacter(character);
 
 const input = (over: Partial<AbilityBookInput> = {}): AbilityBookInput => ({
-  classId: "class:wojownik",
-  level: 1,
-  derived: noAccess,
-  remainingPu: 10,
+  ...abilityBookInputOf(character, noAccess, 10),
   ...over,
 });
 
@@ -64,7 +60,7 @@ describe("ability book", () => {
             total: 3,
             parts: [{ sourceId: "talent", amount: 3 }],
           },
-        } as unknown as AbilityBookInput["derived"]["schoolCircles"],
+        },
       }),
     ).toBe(3);
     expect(
@@ -78,22 +74,76 @@ describe("ability book", () => {
     ).toBe(1);
   });
 
-  it("locks circles above the cap and abilities above the character's level", () => {
+  it("locks circles above the cap", () => {
     const book = buildAbilityBook(input());
     expect(offer(book, "ability:orez:masywne_ciecie")?.state).toEqual({
       kind: "locked",
       reason: "Krąg III niedostępny",
     });
+  });
 
-    const paladin = buildAbilityBook(input({ classId: "class:paladyn" }));
-    const gated = paladin
-      .flatMap((s) => s.circles.flatMap((c) => c.offers))
-      .find((o) => o.ability.minLevel && o.ability.minLevel > 1);
-    if (gated)
-      expect(gated.state).toEqual({
-        kind: "locked",
-        reason: `Od poziomu ${gated.ability.minLevel}`,
-      });
+  it("warns below the minimum level when the circle is open", () => {
+    const book = buildAbilityBook(
+      input({
+        derived: {
+          ...noAccess,
+          schoolCircles: {
+            "abilitySchool:furia": {
+              total: 3,
+              parts: [{ sourceId: "test", amount: 3 }],
+            },
+          },
+        },
+      }),
+    );
+    expect(offer(book, "ability:furia:gniewne_uderzenia")).toMatchObject({
+      state: { kind: "open", affordable: true },
+      unmet: [{ text: "poziom 15" }],
+    });
+  });
+
+  it("warns about an unmet stat without locking the offer", () => {
+    const paladin = { ...createDefaultCharacter(), classId: "class:paladyn" };
+    const book = buildAbilityBook(abilityBookInputOf(paladin));
+    expect(
+      offer(book, "ability:ochrona:charyzmatyczna_osobowosc"),
+    ).toMatchObject({
+      state: { kind: "open" },
+      unmet: [{ text: "CHA >= 30" }],
+    });
+  });
+
+  it("can pay from a restricted pool with no general PU left", () => {
+    const torga = {
+      ...createDefaultCharacter(),
+      raceId: "race:trolle_zandalari",
+      grantChoices: {
+        "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa": "torga",
+      },
+    };
+    const book = buildAbilityBook(
+      abilityBookInputOf(torga, deriveCharacter(torga), 0),
+    );
+    expect(offer(book, "ability:orez:heroiczny_rzut")).toMatchObject({
+      price: 1,
+      generalPrice: 0,
+      state: { kind: "open", affordable: true },
+    });
+  });
+
+  it("locks a lost ability", () => {
+    const book = buildAbilityBook(
+      input({
+        derived: {
+          ...noAccess,
+          lostAbilities: { "ability:orez:heroiczny_rzut": ["test"] },
+        },
+      }),
+    );
+    expect(offer(book, "ability:orez:heroiczny_rzut")?.state).toEqual({
+      kind: "locked",
+      reason: "Utracona",
+    });
   });
 
   it("marks the abilities the free PU cannot pay for", () => {

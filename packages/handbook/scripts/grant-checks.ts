@@ -26,11 +26,14 @@ import {
   type Grant,
   STAT_GRANT_KINDS,
   type SkillGrant,
+  choiceKey,
   mentionKey,
 } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
 import type { HandbookEntry, SkillEntry } from "../src/types.ts";
 import {
+  namesAll,
+  plainText,
   unlockCompletenessIssues,
   unlockGrantIssues,
 } from "./unlock-grant-checks.ts";
@@ -317,12 +320,224 @@ const skillGrantIssues = (
   return [];
 };
 
+/** Index the saved keys and allowed picks before checking cross-entry conditions. */
+const choiceOptionsByKey = (grantsById: Record<string, unknown>) => {
+  const choices = new Map<string, readonly string[]>();
+  const register = (entryId: string, grant: unknown) => {
+    if (!isObject(grant)) return;
+    if (grant.kind === "talentAlternative" && Array.isArray(grant.grants)) {
+      for (const inner of grant.grants) register(entryId, inner);
+    }
+    if (typeof grant.id !== "string") return;
+    const key = choiceKey(entryId, grant.id);
+    if (grant.kind === "characteristicChoice")
+      choices.set(key, GRANT_CHARACTERISTICS);
+    if (grant.kind === "choice" && Array.isArray(grant.options)) {
+      const options = grant.options.filter(isObject);
+      choices.set(
+        key,
+        options.flatMap(({ id }) => (typeof id === "string" ? [id] : [])),
+      );
+      for (const { grants } of options)
+        if (Array.isArray(grants))
+          for (const inner of grants)
+            if (isObject(inner) && inner.kind === "characteristicChoice")
+              register(entryId, inner);
+    }
+  };
+  for (const [entryId, grants] of Object.entries(grantsById))
+    if (Array.isArray(grants))
+      for (const grant of grants) register(entryId, grant);
+  return choices;
+};
+
+const conditionIssues = (
+  grant: unknown,
+  entry: HandbookEntry,
+  byId: Map<string, HandbookEntry>,
+  choices: ReadonlyMap<string, readonly string[]>,
+): string[] => {
+  if (!isObject(grant) || grant.when === undefined) return [];
+  const { when } = grant;
+  if (!isObject(when)) return ["when: must be an object"];
+  const issues: string[] = [];
+  if (when.level !== undefined) {
+    const level = when.level;
+    if (!positiveInt(level))
+      issues.push("when.level: must be a positive integer");
+    else if (
+      !grantText(entry).some((text) => amountIn(stripLinks(text), level))
+    )
+      issues.push(`when.level: text never states ${level}`);
+  }
+  if (
+    when.has !== undefined &&
+    (typeof when.has !== "string" || !byId.has(when.has))
+  )
+    issues.push(`when.has: unknown entry ${String(when.has)}`);
+  for (const kind of ["pick", "notPick"] as const) {
+    const pick = when[kind];
+    if (pick === undefined) continue;
+    if (
+      !isObject(pick) ||
+      typeof pick.key !== "string" ||
+      typeof pick.option !== "string"
+    ) {
+      issues.push(`when.${kind}: needs a key and option`);
+      continue;
+    }
+    const options = choices.get(pick.key);
+    if (!options) issues.push(`when.${kind}: unknown choice key ${pick.key}`);
+    else if (!options.includes(pick.option))
+      issues.push(
+        `when.${kind}: unknown option ${pick.option} for ${pick.key}`,
+      );
+  }
+  return issues;
+};
+
+interface InnerGrantContext {
+  entry: HandbookEntry;
+  skills: SkillIndex;
+  mentions: SkillMention[];
+  byId: Map<string, HandbookEntry>;
+  choices: ReadonlyMap<string, readonly string[]>;
+  statSource?: HandbookEntry;
+}
+
+const innerGrantIssues = (
+  grant: unknown,
+  { entry, skills, mentions, byId, choices, statSource }: InnerGrantContext,
+  allowTierReference = false,
+): string[] => {
+  if (
+    isObject(grant) &&
+    (grant.kind === "choice" ||
+      grant.kind === "modifyAbility" ||
+      grant.kind === "abilityOrPoints" ||
+      isTalentProgressionKind(grant.kind))
+  )
+    return [`${grant.kind}: not allowed inside another grant`];
+  return [
+    ...conditionIssues(grant, entry, byId, choices),
+    ...(unlockGrantIssues(grant, entry, byId, allowTierReference) ??
+      (isObject(grant) && isStatKind(grant.kind)
+        ? statGrantIssues(grant, statSource ?? entry)
+        : skillGrantIssues(grant, entry, skills, mentions))),
+  ];
+};
+
+const isTalentProgressionKind = (kind: unknown): boolean =>
+  kind === "talentOption" ||
+  kind === "talentAlternative" ||
+  kind === "talentLoss";
+
+// Require a level reference, including a list such as "na poziomie 15, 20 i 25".
+const statedTalentLevels = (entry: HandbookEntry): Set<number> =>
+  new Set(
+    [
+      ...plainText(entry).matchAll(
+        /\bpoziom(?:ie|u|ach)?\s+(\d+(?:-?(?:tym|tego|ego))?(?:\s*(?:,|\bi\b)\s*\d+(?:-?(?:tym|tego|ego))?)*)/gi,
+      ),
+    ].flatMap(([, levels]) => (levels?.match(/\d+/g) ?? []).map(Number)),
+  );
+
+const talentProgressionIssues = (
+  grant: Record<string, unknown>,
+  context: InnerGrantContext,
+): string[] => {
+  const { entry, byId } = context;
+  const kind = String(grant.kind);
+  const issues: string[] = [];
+  if (entry.kind !== "pathOption")
+    issues.push(`${kind}: requires a path option`);
+  if (grant.when !== undefined)
+    issues.push(`${kind}: does not accept a condition`);
+  const stated = statedTalentLevels(entry);
+  const levels = kind === "talentLoss" ? grant.levels : [grant.level];
+  if (!Array.isArray(levels) || levels.length === 0)
+    issues.push(`${kind}: needs at least one level`);
+  else
+    for (const level of levels) {
+      if (![5, 10, 15, 20, 25].includes(level))
+        issues.push(`${kind}: invalid talent level ${String(level)}`);
+      else if (!stated.has(level))
+        issues.push(`${kind}: text never states level ${level}`);
+    }
+  if (kind === "talentOption") {
+    if (!Array.isArray(grant.talentIds) || grant.talentIds.length === 0)
+      issues.push("talentOption: needs at least one talent id");
+    else {
+      const ids =
+        grant.replaces === undefined
+          ? grant.talentIds
+          : [...grant.talentIds, grant.replaces];
+      for (const id of ids) {
+        const talent = typeof id === "string" ? byId.get(id) : undefined;
+        if (talent?.kind !== "talent")
+          issues.push(`talentOption: unknown talent ${String(id)}`);
+        else if (!namesAll(entry, talent.name))
+          issues.push(`talentOption: text does not name "${talent.name}"`);
+      }
+      if (grant.replaces !== undefined && entry.kind === "pathOption") {
+        const replaced = byId.get(String(grant.replaces));
+        const path = byId.get(entry.classPathId);
+        if (
+          replaced?.kind === "talent" &&
+          (path?.kind !== "classPath" ||
+            replaced.classId !== path.classId ||
+            replaced.level !== grant.level ||
+            (replaced.parentId &&
+              byId.get(replaced.parentId)?.parentId !== path.classId))
+        )
+          issues.push(
+            "talentOption: replaces must be a talent from the class tree at this level",
+          );
+      }
+    }
+  }
+  if (kind === "talentAlternative") {
+    if (!Array.isArray(grant.grants) || grant.grants.length === 0)
+      issues.push("talentAlternative: needs at least one grant");
+    else
+      for (const inner of grant.grants)
+        for (const msg of innerGrantIssues(inner, context))
+          issues.push(`talentAlternative: ${msg}`);
+  }
+  return issues;
+};
+
+// Only the two entries that explicitly grant character blessings read this table column.
+const dragonBlessingStatSource = (
+  entry: HandbookEntry,
+  choiceId: unknown,
+  optionId: string,
+  byId: Map<string, HandbookEntry>,
+): HandbookEntry | undefined => {
+  if (
+    choiceId !== "stado" ||
+    (entry.id !== "ability:smoczy_sluzebnicy:moc_aspektow" &&
+      entry.id !== "pathOption:kaplan:zawierzony_smokom:1:stado") ||
+    !/Smocze Stado z tabeli/i.test(entry.text) ||
+    !/błogosławieństw\w* postaci/i.test(entry.text)
+  )
+    return undefined;
+  const table = byId.get("table:tabela_smoczych_blogoslawienstw");
+  if (table?.kind !== "table") return undefined;
+  const row = table.rows.find(
+    ([flight]) => wordsOf(flight ?? "").join("_") === optionId,
+  );
+  const blessing = row?.[table.columns.indexOf("Błogosławieństwo Postaci")];
+  return blessing ? { ...entry, text: blessing } : undefined;
+};
+
 const choiceIssues = (
   grant: Record<string, unknown>,
   entry: HandbookEntry,
   skills: SkillIndex,
   mentions: SkillMention[],
   byId: Map<string, HandbookEntry>,
+  choices: ReadonlyMap<string, readonly string[]>,
 ): string[] => {
   const issues: string[] = [];
   if (typeof grant.id !== "string" || !SLUG.test(grant.id))
@@ -347,13 +562,18 @@ const choiceIssues = (
       );
       continue;
     }
+    const statSource = dragonBlessingStatSource(
+      entry,
+      grant.id,
+      option.id,
+      byId,
+    );
     for (const inner of option.grants) {
-      const messages =
-        unlockGrantIssues(inner, entry, byId) ??
-        (isObject(inner) && isStatKind(inner.kind)
-          ? statGrantIssues(inner, entry)
-          : skillGrantIssues(inner, entry, skills, mentions));
-      for (const msg of messages)
+      for (const msg of innerGrantIssues(
+        inner,
+        { entry, skills, mentions, byId, choices, statSource },
+        true,
+      ))
         issues.push(`choice ${String(grant.id)}/${option.id}: ${msg}`);
     }
   }
@@ -375,6 +595,7 @@ export const grantIssues = (
   const issues: string[] = [];
   const grantsById = data.grants as Record<string, unknown>;
   const notGrants = data.notGrants as Record<string, unknown>;
+  const choices = choiceOptionsByKey(grantsById);
 
   for (const [entryId, grants] of Object.entries(grantsById)) {
     const at = `grants ${entryId}`;
@@ -394,12 +615,38 @@ export const grantIssues = (
     const { mentions } = skillMentions(entry, skills);
     const choiceIds = new Set<string>();
     const keys = new Set<string>();
+    let hasTalentAlternative = false;
     for (const grant of grants) {
+      for (const msg of conditionIssues(grant, entry, byId, choices))
+        issues.push(`${at}: ${msg}`);
+      if (isObject(grant) && isTalentProgressionKind(grant.kind)) {
+        if (grant.kind === "talentAlternative") {
+          if (hasTalentAlternative)
+            issues.push(`${at}: duplicate talentAlternative`);
+          hasTalentAlternative = true;
+        }
+        for (const msg of talentProgressionIssues(grant, {
+          entry,
+          skills,
+          mentions,
+          byId,
+          choices,
+        }))
+          issues.push(`${at}: ${msg}`);
+        continue;
+      }
       if (isObject(grant) && grant.kind === "choice") {
         if (choiceIds.has(String(grant.id)))
           issues.push(`${at}: duplicate choice ${String(grant.id)}`);
         choiceIds.add(String(grant.id));
-        for (const msg of choiceIssues(grant, entry, skills, mentions, byId))
+        for (const msg of choiceIssues(
+          grant,
+          entry,
+          skills,
+          mentions,
+          byId,
+          choices,
+        ))
           issues.push(`${at}: ${msg}`);
         continue;
       }
@@ -547,6 +794,7 @@ const STAT_WORDS: Record<string, RegExp> = {
   CHA: /\bCHA\b|Charyzm\w*/,
   PER: /\bPER\b|Percepcj\w*/,
 };
+const ALL_STATS_DECREASE = /wszystkie twoje Cechy spadają o /i;
 const ALL_STATS = /wszystki\w* Cech/i;
 
 const RESOURCE_WORDS: Record<string, RegExp> = {
@@ -615,6 +863,9 @@ export const statStated = (
     case "speed":
       names = /Szybkoś/i;
       break;
+    case "abilityPoints":
+      names = /\bPU\b/;
+      break;
     case "points":
       names = /\bPU\b|Punkt\w* Umiejętności/;
       allowOneWord = true;
@@ -637,8 +888,19 @@ export const statStated = (
       (allowOneWord && amount === 1 && ONE_WORD.test(text)));
   return clausesOf(entry).some((clause) => {
     if (atomsOf(clause).some(states)) return true;
-    if (grant.kind === "characteristic" && ALL_STATS.test(clause))
+    if (
+      grant.kind === "characteristic" &&
+      (ALL_STATS.test(clause) ||
+        (amount < 0 && ALL_STATS_DECREASE.test(clause)))
+    )
       return amountIn(clause, amount);
+    if (grant.kind === "characteristic") {
+      const pair = clause.match(
+        /(\p{L}+\s*\([A-Z]{2,3}\))\s+i\s+(\p{L}+\s*\([A-Z]{2,3}\))\s+rosną o\s+([+−-]?\d+)\s*$/u,
+      );
+      if (pair?.slice(1, 3).some((stat) => names.test(stat!)))
+        return amountIn(pair[3]!, amount);
+    }
     const numbers = new Set(clause.match(/\d+/g) ?? []);
     return numbers.size === 1 && states(clause);
   });

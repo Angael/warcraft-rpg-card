@@ -106,6 +106,11 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_mocy_tajemnych",
             },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:ksiega_mocy_tajemnych"],
+            },
           ],
         },
         {

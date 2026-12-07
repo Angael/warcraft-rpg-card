@@ -19,7 +19,7 @@ const dalinarInputs = (): EngineInputs => {
 };
 
 const stats = (entryId: string, picks: Record<string, string> = {}) =>
-  collectHandbookGrants([{ sourceId: "src", entryId }], picks).stats;
+  collectHandbookGrants([{ sourceId: "src", entryId }], picks, 20).stats;
 const one = (amount: number) => [{ sourceId: "src", amount }];
 
 const LOA = "ability:plemiona_trolli_trolle_zandalari:kraina_bogow";
@@ -37,6 +37,7 @@ describe("handbook numeric grants, one per kind", () => {
     const pending = collectHandbookGrants(
       [{ sourceId: "src", entryId: entry }],
       {},
+      11,
     );
     expect(pending.pendingChoices).toContain(`${entry}/a`);
     expect(pending.stats.characteristics).toEqual({});
@@ -71,6 +72,7 @@ const loaStats = (loa: string) =>
     {
       [LOA_KEY]: loa,
     },
+    1,
   ).stats;
 
 // Child-ability grants keep the ability as their source in the breakdown.
@@ -86,7 +88,16 @@ describe("Zandalari Loa choice grants", () => {
   });
   it("Rezan gives +1 destiny point, Torga and Akunda restricted PU", () => {
     expect(loaStats("rezan").destinyPoints).toEqual(fromLoa(1));
-    expect(loaStats("torga").points.abilityPu).toEqual(fromLoa(3));
+    const base = dalinarInputs();
+    const torga = derive({
+      ...base,
+      raceId: "race:trolle_zandalari",
+      originId: undefined,
+      grantChoices: { ...base.grantChoices, [LOA_KEY]: "torga" },
+    });
+    expect(torga.abilityPointPools).toEqual([
+      { sourceId: LOA, amount: 3, activeOnly: true },
+    ]);
     expect(loaStats("akunda").points).toEqual({
       freeBasicPu: fromLoa(2),
       battleSkillPu: fromLoa(2),

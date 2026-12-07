@@ -36,6 +36,20 @@ const data: SchoolFile = {
           unit: "hour",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_magiczna",
+            rank: 2,
+          },
+          {
+            kind: "stat",
+            stats: ["SPT", "INT"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:szpon_ciemnosci",
@@ -46,6 +60,14 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Kafar”"],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: ["ability:mistrzostwo_cieni:kafar"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:kafar",
@@ -56,6 +78,14 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Szpon Ciemności”"],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: ["ability:mistrzostwo_cieni:szpon_ciemnosci"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:zlowieszczy_cios",
@@ -174,6 +204,14 @@ const data: SchoolFile = {
       requirements: [
         "nie można wykupić, jeśli wykupiono „Zabójcza Kombinacja”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: ["ability:mistrzostwo_cieni:zabojcza_kombinacja"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:zabojcza_kombinacja",
@@ -184,6 +222,14 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Kombinacja”"],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: ["ability:mistrzostwo_cieni:kombinacja"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:szybki_i_ciemny",
@@ -258,6 +304,14 @@ const data: SchoolFile = {
           free: true,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:mistrzostwo_cieni:zabojcza_kombinacja"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:kradziez_cienia",
@@ -300,6 +354,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:mistrzostwo_cieni:zabojcza_kombinacja"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:ostrze_nocy",
@@ -328,6 +390,14 @@ const data: SchoolFile = {
           free: true,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:mistrzostwo_cieni:zlowieszczy_cios"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:oczy_ciemnosci",

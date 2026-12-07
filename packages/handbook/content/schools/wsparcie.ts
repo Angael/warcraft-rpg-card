@@ -173,6 +173,22 @@ const data: SchoolFile = {
         "zdolność „Mechanizm: Stacja uzdrawiająca”",
         "nie można wykupić, jeśli wykupiono „Stacja intensywnej terapii”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wsparcie:mechanizm_stacja_uzdrawiajaca"],
+          },
+        ],
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:wsparcie:stacja_intensywnej_terapii_nie_mozna_wykupic_jesli_wykupiono_stacja_mobilnego_leczeni",
+            ],
+          },
+        ],
+      ],
     },
     {
       id: "ability:wsparcie:stacja_intensywnej_terapii_nie_mozna_wykupic_jesli_wykupiono_stacja_mobilnego_leczeni",
@@ -185,6 +201,22 @@ const data: SchoolFile = {
       requirements: [
         "zdolność „Mechanizm: Stacja uzdrawiająca”",
         "nie można wykupić, jeśli wykupiono „Stacja mobilnego leczenia”",
+      ],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wsparcie:mechanizm_stacja_uzdrawiajaca"],
+          },
+        ],
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:wsparcie:stacja_mobilnego_leczenia_nie_mozna_wykupic_jesli_wykupiono_stacja_intensywnej_terapi",
+            ],
+          },
+        ],
       ],
     },
     {
@@ -276,6 +308,22 @@ const data: SchoolFile = {
         "Szansa na uzdrowienie": "67%",
         "Zasięg uzdrowienia": "2+1/20 INT",
       },
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:wsparcie:mechanizm_stacja_profilaktyki_obrazen",
+            ],
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wsparcie:mechanizm_stacja_uzdrawiajaca"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:wsparcie:mechanizm_stacja_profilaktyki_obrazen",
@@ -290,6 +338,22 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Mechanizm: Stacja leczenia obszarowego”",
         "zdolność „Mechanizm: Stacja uzdrawiająca”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:wsparcie:mechanizm_stacja_leczenia_obszarowego",
+            ],
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wsparcie:mechanizm_stacja_uzdrawiajaca"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:wsparcie:wyzsze_napiecia",
@@ -301,6 +365,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Defibrylacja”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wsparcie:defibrylacja"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:wsparcie:analiza_postepowania_leczniczego",
@@ -455,6 +527,7 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [null],
     },
   ],
 };

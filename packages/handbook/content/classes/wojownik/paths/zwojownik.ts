@@ -48,6 +48,14 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_inskrypcji_krag_i",
             },
+            {
+              kind: "abilityPoints",
+              amount: 4,
+              schoolIds: [
+                "abilitySchool:ksiega_inskrypcji_krag_i",
+                "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
+              ],
+            },
           ],
         },
         {
@@ -169,6 +177,12 @@ const data: PathFile = {
               schoolId: "abilitySchool:swiatlo_kaplana",
               maxCircle: 2,
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:swiatlo_kaplana"],
+              maxCircle: 2,
+            },
           ],
         },
         {
@@ -190,6 +204,12 @@ const data: PathFile = {
               schoolId: "abilitySchool:rownowaga",
               maxCircle: 2,
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:rownowaga"],
+              maxCircle: 2,
+            },
           ],
         },
         {
@@ -209,6 +229,12 @@ const data: PathFile = {
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:cierpienie",
+              maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:cierpienie"],
               maxCircle: 2,
             },
           ],

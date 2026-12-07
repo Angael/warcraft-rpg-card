@@ -62,6 +62,48 @@ const data: PathFile = {
           text: "na poziomach 5, 10, 15, 20 i 25 otrzymujesz +2 Ducha (SPT).",
           classPathId: "classPath:mag:akolita_kultu_potepionych",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+              when: {
+                level: 5,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+              when: {
+                level: 10,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+              when: {
+                level: 15,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+              when: {
+                level: 20,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+          ],
         },
         {
           id: "pathOption:mag:akolita_kultu_potepionych:1:opt_3",

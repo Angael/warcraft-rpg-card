@@ -11,11 +11,22 @@
 import {
   type HandbookAbility,
   type HandbookSchoolId,
-  classSchoolIds,
+  handbookAbility,
   handbookSchool,
   schoolAbilities,
 } from "@/domain/abilities/handbookAbilities";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { DerivedCharacter } from "@/domain/engine/derive";
+import { progressionOf } from "@/domain/engine/progression";
+import { calculatePuPools, generalPuCostOf } from "@/lib/puSpending";
+import type { Character } from "@/types/character";
+import { bookSchoolIds } from "./bookAccess";
+import {
+  type PurchaseRequirementContext,
+  unmetRequirements,
+} from "./purchaseRequirements";
+
+export { bookSchoolIds } from "./bookAccess";
 
 /**
  * Classes whose own books open Krąg III only through an unlock (a talent or
@@ -36,6 +47,8 @@ export type OfferState =
 export interface BookOffer {
   ability: HandbookAbility;
   price: number;
+  generalPrice: number;
+  unmet: { text: string }[];
   state: OfferState;
 }
 
@@ -54,16 +67,13 @@ export interface BookSection {
   circles: BookCircle[];
 }
 
-export interface AbilityBookInput {
+export interface AbilityBookInput extends PurchaseRequirementContext {
   /** Handbook class id (`class:mag`). */
   classId: string | undefined;
-  level: number;
-  derived: Pick<
-    DerivedCharacter,
-    "unlockedSchools" | "lostSchools" | "schoolMaxCircle" | "schoolCircles"
-  >;
   /** General PU left to spend. */
   remainingPu: number;
+  generalCostOf: (ability: HandbookAbility) => number;
+  pickedEntryIds: ReadonlySet<string>;
 }
 
 const ROMAN = ["", "I", "II", "III"];
@@ -75,7 +85,7 @@ export const maxCircleOf = (
   schoolId: HandbookSchoolId,
   own: boolean,
   classId: string | undefined,
-  derived: AbilityBookInput["derived"],
+  derived: Pick<DerivedCharacter, "schoolMaxCircle" | "schoolCircles">,
 ): number => {
   const circleIii = Boolean(derived.schoolCircles[schoolId]?.parts.length);
   if (own)
@@ -85,21 +95,32 @@ export const maxCircleOf = (
   return circleIii ? 3 : (derived.schoolMaxCircle[schoolId] ?? 2);
 };
 
-/** The character's books: own class books not lost, then opened ones. */
-export const bookSchoolIds = (
-  input: Pick<AbilityBookInput, "classId" | "derived">,
-): { schoolId: HandbookSchoolId; own: boolean }[] => {
-  const own = input.classId ? classSchoolIds(input.classId) : [];
-  const lost = new Set(Object.keys(input.derived.lostSchools));
-  const result = own
-    .filter((id) => !lost.has(id))
-    .map((schoolId) => ({ schoolId, own: true }));
-  for (const id of Object.keys(
-    input.derived.unlockedSchools,
-  ) as HandbookSchoolId[])
-    if (!result.some((entry) => entry.schoolId === id))
-      result.push({ schoolId: id, own: own.includes(id) });
-  return result;
+/** Capture the sheet state needed to price offers and evaluate purchase warnings. */
+export const abilityBookInputOf = (
+  character: Character,
+  derived: DerivedCharacter = deriveCharacter(character),
+  remainingPu = calculatePuPools(character, derived).general.remaining,
+): AbilityBookInput => {
+  const boughtPuBySchool: AbilityBookInput["boughtPuBySchool"] = {};
+  for (const owned of Object.values(derived.abilities)) {
+    if (!owned.bought || owned.grantedBy.length) continue;
+    const ability = handbookAbility(owned.handbookId);
+    if (!ability?.schoolId) continue;
+    boughtPuBySchool[ability.schoolId] =
+      (boughtPuBySchool[ability.schoolId] ?? 0) + ability.puCost;
+  }
+
+  return {
+    classId: character.classId,
+    level: character.experience.level,
+    derived,
+    remainingPu,
+    boughtPuBySchool,
+    pickedEntryIds: new Set(
+      progressionOf(character).granted.map(({ entryId }) => entryId),
+    ),
+    generalCostOf: generalPuCostOf(character, derived),
+  };
 };
 
 export const buildAbilityBook = (input: AbilityBookInput): BookSection[] =>
@@ -111,17 +132,25 @@ export const buildAbilityBook = (input: AbilityBookInput): BookSection[] =>
     for (const ability of schoolAbilities(schoolId)) {
       const circle = ability.circle ?? 0;
       const price = ability.puCost;
+      const generalPrice = input.generalCostOf(ability);
+      const unmet = unmetRequirements(ability, input).map(({ text }) => ({
+        text,
+      }));
       let state: OfferState;
-      if (circle > maxCircle)
+      if (Object.hasOwn(input.derived.lostAbilities, ability.id))
+        state = { kind: "locked", reason: "Utracona" };
+      else if (circle > maxCircle)
         state = {
           kind: "locked",
           reason: `${circleLabel(circle)} niedostępny`,
         };
-      else if (ability.minLevel && input.level < ability.minLevel)
-        state = { kind: "locked", reason: `Od poziomu ${ability.minLevel}` };
-      else state = { kind: "open", affordable: price <= input.remainingPu };
+      else
+        state = {
+          kind: "open",
+          affordable: generalPrice === 0 || generalPrice <= input.remainingPu,
+        };
       const list = circles.get(circle) ?? [];
-      list.push({ ability, price, state });
+      list.push({ ability, price, generalPrice, state, unmet });
       circles.set(circle, list);
     }
     return [

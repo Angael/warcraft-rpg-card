@@ -1,5 +1,5 @@
 /**
- * Why: the pure view of the floating "unspent PU" card. Renders nothing when both pools are settled, so day to
+ * Why: the pure view of the floating "unspent PU" card. Renders nothing when every pool is settled, so day to
  * day browsing carries no PU chrome at all; after a level-up (or an overspend) it shows the counts plus links to
  * the tabs where PU are spent: Statystyki, Zdolności and (only while a class choice is open) Klasa.
  * Use in: PuDock (store + fixed positioning). Keep out: store access, positioning, PU maths.
@@ -15,6 +15,8 @@ export type PuDockViewProps = {
   general: number;
   /** Remaining basic-skill PU (negative = overspent). */
   basic: number;
+  /** Remaining PU of the pools for abilities only. */
+  abilities?: number;
   /** Unresolved class path/talent choices; > 0 adds the "Klasa" link. */
   pendingClassChoices?: number;
   className?: string;
@@ -23,14 +25,16 @@ export type PuDockViewProps = {
 export function PuDockView({
   general,
   basic,
+  abilities = 0,
   pendingClassChoices = 0,
   className,
 }: PuDockViewProps) {
-  if (general === 0 && basic === 0) return null;
+  if (general === 0 && basic === 0 && abilities === 0) return null;
   const over = general < 0 || basic < 0;
   const parts = [
     { key: "general", value: general, unit: "PU" },
     { key: "basic", value: basic, unit: "podst." },
+    { key: "abilities", value: abilities, unit: "zdoln." },
   ].filter((part) => part.value !== 0);
 
   const links = [

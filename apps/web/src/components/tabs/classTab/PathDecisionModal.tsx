@@ -6,7 +6,9 @@
  * Use in: the class tab (path levels, talents).
  * Keep out: saving (the caller gets the picks in `onSubmit`) and rules.
  */
+import { walkCharacter } from "@/domain/character/grantPicks";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import type { Character } from "@/types/character";
 import { Button, Dialog, Group, Select, Sheet, Stack, Text } from "@/ui";
 import { useState } from "react";
 import { PathOptionCard } from "./PathOptionCard";
@@ -20,9 +22,18 @@ export interface PathDecisionModalProps {
   optionIds: readonly string[];
   /** How many options to pick. */
   choose: number;
+  /** All options are granted by the path level. Only their grant choices are editable. */
+  fixedOptions?: boolean;
+  /** Path option ids offered at a talent level represent only their alternative effects. */
+  talentLevel?: boolean;
   initialSelected?: readonly string[];
   /** Current `character.grantChoices`. */
   initialPicks?: Readonly<Record<string, string>>;
+  /** The character as saving these picks would leave it: decides which grant choices are open. */
+  draftCharacter: (
+    selected: readonly string[],
+    picks: Readonly<Record<string, string>>,
+  ) => Character;
   onSubmit: (selected: string[], picks: Record<string, string>) => void;
 }
 
@@ -33,8 +44,11 @@ export function PathDecisionModal({
   prompt,
   optionIds,
   choose,
+  fixedOptions,
+  talentLevel,
   initialSelected = [],
   initialPicks = {},
+  draftCharacter,
   onSubmit,
 }: PathDecisionModalProps) {
   const isMobile = useMediaQuery("(max-width: 992px)");
@@ -54,7 +68,19 @@ export function PathDecisionModal({
             : current,
     );
 
-  const slots = selected.flatMap(pickSlotsOf);
+  const isAlternative = (id: string) =>
+    Boolean(talentLevel && id.startsWith("pathOption:"));
+  // Options and picks made here count at once, so a choice that depends on them shows live.
+  const draftPicks = Object.fromEntries(
+    Object.entries(picks).filter(([key]) => {
+      const entryId = key.split("/")[0]!;
+      return selected.includes(entryId) || !optionIds.includes(entryId);
+    }),
+  );
+  const draft = walkCharacter(draftCharacter(selected, draftPicks));
+  const slots = selected.flatMap((id) =>
+    pickSlotsOf(draft, id, isAlternative(id)),
+  );
   const canSubmit =
     selected.length === choose &&
     slots.every((slot) => Boolean(picks[slot.key]));
@@ -70,25 +96,31 @@ export function PathDecisionModal({
     );
   };
 
+  const defaultPrompt = fixedOptions
+    ? "Uzupełnij wybory dla tego poziomu."
+    : choose === optionIds.length
+      ? "Otrzymujesz wszystkie poniższe opcje."
+      : `Wybierz ${choose} z ${optionIds.length}.`;
   const body = (
     <Stack gap="md">
       <Text size="sm" weight="semibold">
-        {prompt ??
-          (choose === optionIds.length
-            ? "Otrzymujesz wszystkie poniższe opcje."
-            : `Wybierz ${choose} z ${optionIds.length}.`)}
+        {prompt ?? defaultPrompt}
       </Text>
       <Stack gap="sm">
         {optionIds.map((optionId) => {
           const isSelected = selected.includes(optionId);
-          const optionSlots = isSelected ? pickSlotsOf(optionId) : [];
+          const alternative = isAlternative(optionId);
+          const optionSlots = isSelected
+            ? pickSlotsOf(draft, optionId, alternative)
+            : [];
           return (
             <PathOptionCard
               key={optionId}
               entryId={optionId}
               picks={picks}
-              selected={isSelected}
-              onToggle={() => toggle(optionId)}
+              selected={!fixedOptions && isSelected}
+              alternative={alternative}
+              onToggle={fixedOptions ? undefined : () => toggle(optionId)}
               toggleDisabled={choose > 1 && selected.length >= choose}
               footer={
                 optionSlots.length > 0 ? (

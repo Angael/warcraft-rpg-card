@@ -1,6 +1,7 @@
 .pool {
   display: flex;
   flex-direction: column;
+  justify-content: space-between; /* bars line up when one label wraps */
   gap: 8px;
   padding: 10px 12px;
   border-radius: var(--r-md);

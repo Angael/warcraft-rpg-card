@@ -19,6 +19,7 @@ import s from "./PathOptionCard.module.css";
 
 export interface PathOptionCardProps {
   entryId: string;
+  alternative?: boolean;
   /** Grant choice picks (`character.grantChoices`) for the effect chips. */
   picks?: Readonly<Record<string, string>>;
   /** Selectable mode: the dialog's toggle. */
@@ -46,6 +47,7 @@ const describedBy = (entryId: string): string => {
 
 export function PathOptionCard({
   entryId,
+  alternative,
   picks,
   selected,
   onToggle,
@@ -95,13 +97,19 @@ export function PathOptionCard({
             </Chip>
           ) : null}
         </Group>
-        <OptionEffects entryId={shownId} picks={picks} />
-        {text ? (
+        <OptionEffects
+          entryId={shownId}
+          picks={picks}
+          alternative={alternative}
+        />
+        {!alternative && text ? (
           <Text size="sm" color="muted" className={s.text}>
             <FormulaText text={text} renderText={renderDamageTags} />
           </Text>
         ) : null}
-        {entry?.quest ? <AbilityQuest quest={entry.quest} /> : null}
+        {!alternative && entry?.quest ? (
+          <AbilityQuest quest={entry.quest} />
+        ) : null}
         {footer}
       </Stack>
     </Card>

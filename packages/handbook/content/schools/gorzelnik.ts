@@ -87,6 +87,15 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["STA >= 40"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["STA"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:nie_odplywamy",
@@ -119,6 +128,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:oplucie_gorzalka",
@@ -144,6 +161,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:czysty_umysl_brak_zmartwien",
@@ -166,6 +191,24 @@ const data: SchoolFile = {
         "SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”",
       ],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 30,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:koncentracja",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:obrot_na_druga_nozke",
@@ -272,6 +315,14 @@ const data: SchoolFile = {
           free: true,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:trzep_przez_leb",
@@ -294,6 +345,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:dar_byka",
@@ -317,6 +376,24 @@ const data: SchoolFile = {
         "STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”",
       ],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["STA"],
+            min: 40,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:wytrzymalosc",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:napojenie",
@@ -339,6 +416,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:uzdrawiajacy_eliksir",
@@ -350,6 +435,14 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 2,
       requirements: ["zdolność „Antałek”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:zlamanie_limitu_alkoholizm",
@@ -390,6 +483,15 @@ const data: SchoolFile = {
           unit: "turn",
         },
       },
+      requirementRules: [
+        null,
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:zlamanie_limitu_odleglosc",

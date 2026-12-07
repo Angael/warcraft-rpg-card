@@ -45,6 +45,11 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:mag:10:specjalizacja_w_magii_tajemnej"],
+            },
+            {
               kind: "schoolLoss",
               schoolId: "abilitySchool:cien",
             },

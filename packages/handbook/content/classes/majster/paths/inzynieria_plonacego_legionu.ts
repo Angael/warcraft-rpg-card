@@ -101,6 +101,15 @@ const data: PathFile = {
                 },
               ],
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:zniszczenie",
+                "abilitySchool:cierpienie",
+                "abilitySchool:demonologia",
+              ],
+            },
           ],
         },
         {
@@ -191,6 +200,41 @@ const data: PathFile = {
           text: "otrzymujesz dostęp do zdolności II Kręgu pozostałych ksiąg Czarnoksiężnika. Możesz wykupić jedną zdolność z jednej z tych ksiąg za darmo.",
           classPathId: "classPath:majster:inzynieria_plonacego_legionu",
           level: 9,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:zniszczenie",
+              maxCircle: 2,
+              when: {
+                notPick: {
+                  key: "pathOption:majster:inzynieria_plonacego_legionu:1:demoniczna_technologia/krag_ii",
+                  option: "zniszczenie",
+                },
+              },
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:cierpienie",
+              maxCircle: 2,
+              when: {
+                notPick: {
+                  key: "pathOption:majster:inzynieria_plonacego_legionu:1:demoniczna_technologia/krag_ii",
+                  option: "cierpienie",
+                },
+              },
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:demonologia",
+              maxCircle: 2,
+              when: {
+                notPick: {
+                  key: "pathOption:majster:inzynieria_plonacego_legionu:1:demoniczna_technologia/krag_ii",
+                  option: "demonologia",
+                },
+              },
+            },
+          ],
         },
       ],
     },
@@ -284,6 +328,12 @@ const data: PathFile = {
           text: "otrzymujesz talent „Mechanizm: Stacja Automatycznego Ostrzału”. Stacja ta zadaje obrażenia magiczne [Fel] na obszarze 2x2 j. Nie otrzymujesz kolejnego talentu na poziomie 20-tym.",
           classPathId: "classPath:majster:inzynieria_plonacego_legionu",
           level: 18,
+          grants: [
+            {
+              kind: "talentLoss",
+              levels: [20],
+            },
+          ],
         },
       ],
     },

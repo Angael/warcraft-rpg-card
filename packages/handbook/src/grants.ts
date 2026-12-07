@@ -4,14 +4,10 @@
  * content files, exposed as HANDBOOK_GRANTS (src/catalog.ts, keyed by entry id) and checked
  * against each entry's text by scripts/grant-checks.ts.
  * Use in: the character engine (apps/web/src/domain/engine) and the handbook validator.
- * Keep out: grant kinds without an engine consumer. Skill grants (rank, rank increase, chance),
- * abilities, standing numeric bonuses (characteristics, resource maxima, destiny points, movement,
- * speed, PU pools, armor), unlocks (school access, circles, losses, book-wide ability chance,
- * free alchemy recipes) and
- * ability modifications exist; an entry's other effects stay in its text, so an empty or partial
- * list is not a claim that nothing else is given.
+ * Keep out: grant kinds without an engine consumer and effects that depend on combat state.
  *
- * Semantics (one rule per kind, so no source order or tie-breaking is ever needed):
+ * Grants can depend on level, owned entries and stored picks. Unlocks and modifications use
+ * source order (see below).
  * - Grants are never applied or undone: the engine reads the grants of the choices the character
  *   has now. Losing a choice drops its grants; PU on levels they covered comes back via refunds.
  * - `skillRank` covers levels 1..rank. Several sources don't add up: the highest rank wins.
@@ -20,14 +16,11 @@
  *   bought level, and it may go past the PU purchase cap (only the skill's maximum stops it).
  *   Several increases add up.
  * - `skillChance` adds a flat bonus to the skill's success chance ("+5 do szansy na „Unik”"). Only
- *   standing, unconditional bonuses: a stance, an item, a companion's or a situational bonus is not
- *   one. Several sources add up.
+ *   standing bonuses count. Several sources add up.
  * - `choice` gives the grants of the one option the player picked; no pick, no grants (the
  *   engine reports it as pending).
  * - Numeric bonuses (`characteristic`, `characteristicChoice`, `resourceMax`, `destinyPoints`,
- *   `movement`, `speed`, `points`, `armor`): standing, unconditional bonuses only (no "while in a
- *   form", "per item", "at level N", "if you have X", formulas of other stats). Several sources
- *   add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
+ *   `movement`, `speed`, `points`, `armor`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
  *   stored under `choiceKey(entryId, id)` like a choice; no pick, no bonus (pending).
  * - `abilityOrPoints`: the ability, or PU when the character already owns it (see the type).
  * - `ability`: the entry gives that ability, so the ability's own grants reach the character
@@ -69,10 +62,10 @@ export interface SkillChanceGrant {
   amount: number;
 }
 
-/** A race or origin trait ("Zdolności rasowe"): one of the entry's child abilities. */
+/** An ability or talent given by the entry. On a race or origin it must be a child ability. */
 export interface AbilityGrant {
   kind: "ability";
-  /** Handbook ability id (`ability:<slug path>`). */
+  /** Handbook ability or talent id. */
   abilityId: string;
 }
 
@@ -87,16 +80,28 @@ export interface ChoiceGrant {
 export interface GrantChoiceOption {
   /** Slug, unique within the choice; what the save stores. */
   id: string;
+  /** Shown name; needed when the option's effects stay text (no grants to describe it). */
+  label?: string;
   /** No nested choices. */
   grants: ChoiceOptionGrant[];
 }
 
+/** All supplied fields must hold for the grant to apply. */
+export interface GrantCondition {
+  level?: number;
+  /** An entry passed to the grant walk, or a bought ability id. */
+  has?: string;
+  pick?: { key: string; option: string };
+  /** The key has a stored pick different from option. */
+  notPick?: { key: string; option: string };
+}
+
+type Conditional<T> = T & { when?: GrantCondition };
+
 /** The grant kinds allowed inside a choice option. */
-export type ChoiceOptionGrant =
-  | SkillGrant
-  | StatGrant
-  | AbilityGrant
-  | UnlockGrant;
+export type ChoiceOptionGrant = Conditional<
+  SkillGrant | StatGrant | AbilityGrant | UnlockGrant | ModifySchoolGrant
+>;
 
 /** The grant kinds that change a skill (allowed inside a choice option). */
 export type SkillGrant =
@@ -105,15 +110,21 @@ export type SkillGrant =
   | SkillChanceGrant;
 
 export type Grant =
-  | SkillRankGrant
-  | SkillRankIncreaseGrant
-  | SkillChanceGrant
-  | StatGrant
-  | AbilityGrant
-  | AbilityOrPointsGrant
-  | ChoiceGrant
-  | UnlockGrant
-  | ModifyAbilityGrant;
+  | ChoiceOptionGrant
+  | Conditional<AbilityOrPointsGrant | ChoiceGrant | ModifyAbilityGrant>
+  | TalentProgressionGrant;
+
+/** A path option can change the choices at a talent level. These grants are top-level only. */
+export type TalentProgressionGrant = (
+  | {
+      kind: "talentOption";
+      level: number;
+      talentIds: string[];
+      replaces?: string;
+    }
+  | { kind: "talentAlternative"; level: number; grants: ChoiceOptionGrant[] }
+  | { kind: "talentLoss"; levels: number[] }
+) & { when?: never };
 
 /**
  * "otrzymujesz talent „Częsty Konsument” (jeśli już go posiadasz, otrzymujesz zamiast tego
@@ -143,29 +154,29 @@ export interface AbilityOrPointsGrant {
 // - `schoolLoss`: the character loses a book ("traci dostęp do Księgi X"), including a class book.
 //   Access and loss apply in source order (creation, then path levels and talent tiers by level):
 //   a later source that gives the book back wins ("Cień Mgły" restores "Mistrzostwo Cieni").
-//   Exceptions inside a lost book ("z wyjątkiem „Zabójczej Kombinacji”") stay in the text.
+//   Set `refund: true` to record a lost book eligible for a refund.
+// - `abilityLoss`: removes earlier grants of a named ability; a later grant restores it.
+// - `abilityPoints`: restricted ability PU pools, optionally scoped by book, circle or active type.
 // - `alchemyFreeRecipes`: recipes of one alchemy circle learned for free ("2 wybrane mikstury
 //   1-wszego Kręgu"). Several sources add up. Cooking recipes are not alchemy and stay text.
 // - `modifyAbility`: a standing change to one ability the character may own: mechanics `ops`, a
 //   display `rename` ("„Forma Kota” zmienia się w Formę Kobry") and a verbatim `note` from the
 //   source text that the sheet shows under the ability (decision 6 of #35). A transformation
 //   ("X zmienia się w Y") is a `rename` plus the new ability's whole `text` (curated prose), so the
-//   sheet shows the new ability, not the old text with a note. Only standing,
-//   unconditional changes are data; "jeśli…", "po użyciu…", "w tej turze…" stay text. Changes to
-//   every ability of a book or of a type are not modelled (TODO(rules)) and stay text.
+//   sheet shows the new ability, not the old text with a note. Only standing changes are data;
+//   effects such as "po użyciu…" and "w tej turze…" stay text.
+// - `modifySchool`: the same mechanics ops and/or verbatim note for every owned ability of a book.
 //   Op order: all `set*` ops first, in source order, so on a conflict (two sets of one field) the
 //   later source wins (creation < path level / talent tier by level, then pick order;
 //   TODO(rules): the handbook has no precedence rule, this is the literal "now it is X" reading);
-//   then all `add*` ops, in source order, on top. A cost op on an ability whose base cost the
-//   parser couldn't read (no `mechanics.cost`) is not applied and is reported, never guessed.
+//   then cost conversions, then all `add*` ops, each in source order. A cost op on an ability
+//   whose base cost the parser could not read (no `mechanics.cost`) is reported as unapplied.
 //   Setting a cost resource to 0 removes it. Removal: modifications are rebuilt from the current
 //   choices, so dropping the choice drops its modification; nothing is ever written back.
 //   A note-only `modifyAbility` is allowed: a change the mechanics type has no field for (a
 //   duration: "Trwałe Trucizny") is shown as its verbatim note.
-// - `schoolChance`: "+N to the success chance of every ability of book X", standing and
-//   unconditional only (no "while in a form", no level-gated "instead of a talent" options).
-//   Amounts add up across sources. The sheet adds it to the "Szansa" line of that book's abilities;
-//   skill and UM values stay unchanged everywhere else.
+// - `schoolChance` and `abilityChance`: standing bonuses to the success chance of a book's
+//   abilities or all abilities, respectively. Amounts add up across sources.
 // ---------------------------------------------------------------------------------------------
 
 /** "zyskujesz dostęp do Księgi Harpunnika", "dostęp do 1-wszego Kręgu Księgi X" → maxCircle 1. */
@@ -187,6 +198,7 @@ export interface SchoolCircleGrant {
 export interface SchoolLossGrant {
   kind: "schoolLoss";
   schoolId: string;
+  refund?: true;
 }
 
 /** "2 wybrane mikstury 1-wszego Kręgu" → circle 1, count 2. */
@@ -204,7 +216,35 @@ export interface SchoolChanceGrant {
   amount: number;
 }
 
+export interface AbilityPointsGrant {
+  kind: "abilityPoints";
+  amount: number;
+  schoolIds?: string[];
+  maxCircle?: 1 | 2;
+  activeOnly?: true;
+}
+
+export interface AbilityLossGrant {
+  kind: "abilityLoss";
+  abilityId: string;
+}
+
+export interface AbilityChanceGrant {
+  kind: "abilityChance";
+  amount: number;
+}
+
+export interface ModifySchoolGrant {
+  kind: "modifySchool";
+  schoolId: string;
+  ops?: AbilityMechanicsOp[];
+  note?: string;
+}
+
 export type UnlockGrant =
+  | AbilityPointsGrant
+  | AbilityLossGrant
+  | AbilityChanceGrant
   | SchoolAccessGrant
   | SchoolCircleGrant
   | SchoolLossGrant
@@ -215,6 +255,8 @@ export type UnlockGrant =
 export type AbilityMechanicsOp =
   /** "Usuwa koszt Energii" → amount 0 (removes the resource from the cost). */
   | { op: "setCost"; resource: ResourceId; amount: number }
+  /** "kosztują Gniew zamiast Energii, o tej samej wartości". */
+  | { op: "convertCost"; from: ResourceId; to: ResourceId }
   /** "koszt rośnie o 1 Mocy Runicznej" → +1; "spada o 1 Energii" → -1. Never below 0. */
   | { op: "addCost"; resource: ResourceId; amount: number }
   /** "Orzeźwienia można teraz użyć raz na 5 tur"; null removes the cooldown. */
@@ -394,8 +436,8 @@ export interface SpeedGrant {
  * PU pools. `generalPu`: "+1 PU", "Otrzymujesz 2 PU"; `freeBasicPu`: PU for basic skills;
  * `battleSkillPu` / `advancedSkillPu`: PU for battle / advanced skills; `abilityPu`: PU for
  * abilities; `alchemyRecipePu`: PU for recipes of Księga Tajemnic Alchemicznych ("3 PU do
- * wydania na zawartość tejże księgi"), the sheet's alchemy pool. PU restricted to any other book
- * stays in the entry's text (unlocks area).
+ * wydania na zawartość tejże księgi"), the sheet's alchemy pool. Use `abilityPoints` for
+ * restricted ability PU.
  */
 export const GRANT_POINT_POOLS = [
   "generalPu",

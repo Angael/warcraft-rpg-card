@@ -226,6 +226,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:pomsta:moc_pomsty"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:pomsta:oko_za_oko",
@@ -304,6 +312,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:pomsta:moc_pomsty"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:pomsta:piesc_sprawiedliwosci",
@@ -433,6 +449,14 @@ const data: SchoolFile = {
           unit: "hour",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:pomsta:moc_pomsty"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:pomsta:prawdziwy_krzyzowiec",

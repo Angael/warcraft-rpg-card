@@ -225,6 +225,42 @@ const data: PathFile = {
           text: "możesz wybrać 1 dodatkowy talent poziomu 5.",
           classPathId: "classPath:czarnoksieznik:lowca_demonow",
           level: 12,
+          grants: [
+            {
+              kind: "choice",
+              id: "extra_talent",
+              options: [
+                {
+                  id: "imp_onujacy_ochroniarze",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId:
+                        "talent:czarnoksieznik:5:imp_onujacy_ochroniarze",
+                    },
+                  ],
+                },
+                {
+                  id: "grymuar",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:czarnoksieznik:5:grymuar",
+                    },
+                  ],
+                },
+                {
+                  id: "potega_samotnosci",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:czarnoksieznik:5:potega_samotnosci",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: "pathOption:czarnoksieznik:lowca_demonow:12:rogi",

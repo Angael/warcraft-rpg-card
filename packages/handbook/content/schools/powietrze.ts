@@ -41,6 +41,15 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_magiczna",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:powietrze:pocisk_blyskawic",
@@ -114,6 +123,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:powietrze:pocisk_blyskawic"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:powietrze:pomniejszy_duch_powietrza",
@@ -498,6 +515,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:powietrze:rozwidlona_blyskawica"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:powietrze:totem_furii_wichru",

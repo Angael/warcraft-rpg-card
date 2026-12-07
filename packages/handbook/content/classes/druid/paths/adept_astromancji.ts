@@ -48,6 +48,11 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_mocy_tajemnych",
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:ksiega_mocy_tajemnych"],
+            },
           ],
         },
         {
@@ -174,6 +179,18 @@ const data: PathFile = {
           text: "zwiększa zasięg wszystkich zdolności z Księgi Równowagi druida oraz Mocy Tajemnych maga o 1/10 PER.",
           classPathId: "classPath:druid:adept_astromancji",
           level: 12,
+          grants: [
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:rownowaga",
+              note: "zwiększa zasięg wszystkich zdolności z Księgi Równowagi druida oraz Mocy Tajemnych maga o 1/10 PER.",
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:ksiega_mocy_tajemnych",
+              note: "zwiększa zasięg wszystkich zdolności z Księgi Równowagi druida oraz Mocy Tajemnych maga o 1/10 PER.",
+            },
+          ],
         },
       ],
     },
@@ -245,6 +262,19 @@ const data: PathFile = {
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_kosmosu",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 5,
+              schoolIds: [
+                "abilitySchool:ksiega_mocy_tajemnych",
+                "abilitySchool:ksiega_kosmosu",
+              ],
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ksiega_kosmosu",
+              circle: 3,
             },
           ],
         },

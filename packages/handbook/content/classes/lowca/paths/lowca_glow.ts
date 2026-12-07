@@ -47,6 +47,7 @@ const data: PathFile = {
             {
               kind: "schoolLoss",
               schoolId: "abilitySchool:strzelectwo",
+              refund: true,
             },
           ],
         },

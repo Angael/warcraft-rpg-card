@@ -341,6 +341,14 @@ const data: TablesFile = {
       requirements: [
         "zdolność „[[Podstawy Kuchni|ability:ksiega_kucharska:podstawy_kuchni]]”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_kucharska:podstawy_kuchni"],
+          },
+        ],
+      ],
     },
     {
       id: "table:przepisy_kucharskie",

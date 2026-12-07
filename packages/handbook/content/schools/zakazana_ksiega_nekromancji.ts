@@ -66,6 +66,7 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [null],
     },
     {
       id: "ability:zakazana_ksiega_nekromancji:ozywienie_zwlok",
@@ -175,6 +176,18 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: ["poziom 5, „Ożywienie zwłok (aktywna)”"],
       minLevel: 5,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 5,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:zakazana_ksiega_nekromancji:ozywienie_zwlok"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:zakazana_ksiega_nekromancji:studnia_dusz",
@@ -388,6 +401,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["„Ożywienie zwłok (aktywna)”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:zakazana_ksiega_nekromancji:ozywienie_zwlok"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:zakazana_ksiega_nekromancji:kosciany_wierzchowiec",

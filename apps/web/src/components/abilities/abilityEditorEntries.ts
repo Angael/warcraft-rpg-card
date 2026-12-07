@@ -41,6 +41,8 @@ export interface EditorEntry {
   ownership?: Ownership;
   /** What grants it, as labels ("Rasa: Orkowie"). */
   grantedBy: string[];
+  /** What took it away, as labels; empty when it is not lost. */
+  lostBy: string[];
   /** The player's own save entry: can be removed (a granted one comes back by itself). */
   removable: boolean;
   /** "Oręż · Krąg I", "Orkowie", "Własne". */
@@ -67,7 +69,10 @@ const CUSTOM_LABEL = "Własne";
 const ownedFields = (
   item: AbilityListItem,
   derived: CharacterDerived,
-): Pick<EditorEntry, "item" | "ownership" | "grantedBy" | "removable"> => {
+): Pick<
+  EditorEntry,
+  "item" | "ownership" | "grantedBy" | "lostBy" | "removable"
+> => {
   const engine = item.ability.abilityId
     ? derived.abilities[item.ability.abilityId]
     : undefined;
@@ -87,6 +92,7 @@ const ownedFields = (
       granted && engine
         ? engine.grantedBy.map((id) => sourceLabel(id, derived.modifierLabels))
         : [],
+    lostBy: item.derived?.lostBy ?? [],
     removable: item.index >= 0 && !item.grantedOnly,
   };
 };
@@ -123,7 +129,13 @@ export const buildEditorGroups = (
           place: `${section.name} · ${title}`,
           ...(item
             ? ownedFields(item, derived)
-            : { grantedBy: [], removable: false }),
+            : {
+                grantedBy: [],
+                lostBy: (derived.lostAbilities[id] ?? []).map((sourceId) =>
+                  sourceLabel(sourceId, derived.modifierLabels),
+                ),
+                removable: false,
+              }),
         };
       });
       return {

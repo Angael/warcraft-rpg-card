@@ -330,3 +330,297 @@ test("ability-or-points must name the ability, state the PU and the 'already own
     /unknown ability/,
   );
 });
+
+test("ability-or-points accepts a refund when the character owns the ability", () => {
+  const grant = {
+    kind: "abilityOrPoints",
+    abilityId: "ability:odnowienie:orzezwienie",
+    pool: "generalPu",
+    amount: 2,
+  };
+  assert.deepEqual(
+    check(
+      option(
+        "Postać zyskuje zdolność „Orzeźwienie” (jeśli ją posiada, refunduje 2 PU).",
+      ),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(
+      option(
+        "Postać zyskuje zdolność „Orzeźwienie” (jeśli jej użyje, refunduje 2 PU).",
+      ),
+      [grant],
+    ).join(),
+    /condition/,
+  );
+});
+
+test("restricted ability points need a stated amount and PU, and valid restrictions", () => {
+  const grant = {
+    kind: "abilityPoints",
+    amount: 2,
+    schoolIds: ["abilitySchool:powietrze"],
+    maxCircle: 1,
+    activeOnly: true,
+  };
+  const entry = option(
+    "Otrzymujesz 2 PU na aktywne zdolności I Kręgu Powietrza.",
+  );
+  assert.deepEqual(check(entry, [grant]), []);
+  assert.deepEqual(check(entry, [{ kind: "abilityPoints", amount: 2 }]), []);
+  assert.match(
+    check(entry, [{ ...grant, amount: 3 }]).join(),
+    /never states 3 PU/,
+  );
+  assert.match(
+    check(option("Otrzymujesz 2 punkty."), [grant]).join(),
+    /never states 2 PU/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, amount: 0 }]).join(),
+    /amount must be positive/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, schoolIds: ["abilitySchool:missing"] }]).join(),
+    /unknown book/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, schoolIds: "abilitySchool:powietrze" }]).join(),
+    /schoolIds must be an array/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, maxCircle: 3 }]).join(),
+    /maxCircle must be 1 or 2/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, activeOnly: false }]).join(),
+    /activeOnly must be true/,
+  );
+});
+
+test("ability loss needs a known ability, its name and loss wording", () => {
+  const grant = {
+    kind: "abilityLoss",
+    abilityId: "ability:odnowienie:orzezwienie",
+  };
+  const entry = option("Tracisz dostęp do zdolności „Orzeźwienie”.");
+  assert.deepEqual(check(entry, [grant]), []);
+  assert.match(
+    check(entry, [{ ...grant, abilityId: "ability:missing" }]).join(),
+    /unknown ability/,
+  );
+  assert.match(
+    check(option("Tracisz dostęp do zdolności „Forma Kota”."), [grant]).join(),
+    /does not name/,
+  );
+  assert.match(
+    check(option("Otrzymujesz „Orzeźwienie”."), [grant]).join(),
+    /never speaks of losing/,
+  );
+});
+
+test("school loss accepts an explicit refund", () => {
+  const entry = option(
+    "Tracisz dostęp do Księgi Równowagi i odzyskujesz wydane PU.",
+  );
+  const grant = {
+    kind: "schoolLoss",
+    schoolId: "abilitySchool:rownowaga",
+    refund: true,
+  };
+  assert.deepEqual(check(entry, [grant]), []);
+  assert.match(
+    check(entry, [{ ...grant, refund: false }]).join(),
+    /refund must be true/,
+  );
+});
+
+test("global ability chance requires a stated amount in a chance clause", () => {
+  const entry = talent("Zwiększa szansę na sukces wszystkich zdolności o 10.");
+  const grant = { kind: "abilityChance", amount: 10 };
+  assert.deepEqual(check(entry, [grant]), []);
+  assert.match(
+    check(entry, [{ ...grant, amount: 1 }]).join(),
+    /no clause speaks of success chance/,
+  );
+  assert.match(
+    check(talent("Otrzymujesz 10 PU."), [grant]).join(),
+    /no clause speaks of success chance/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, amount: 0 }]).join(),
+    /amount must be positive/,
+  );
+});
+
+test("book modifications require a known and named book and a verbatim note", () => {
+  const note = "Zdolności Księgi Powietrza kosztują Gniew zamiast Energii.";
+  const entry = talent(note);
+  const op = { op: "convertCost", from: "energy", to: "rage" };
+  const grant = {
+    kind: "modifySchool",
+    schoolId: "abilitySchool:powietrze",
+    ops: [op],
+  };
+  assert.deepEqual(check(entry, [{ ...grant, note }]), []);
+  assert.deepEqual(check(entry, [{ ...grant, ops: undefined, note }]), []);
+  assert.match(
+    check(entry, [{ ...grant, schoolId: "abilitySchool:missing" }]).join(),
+    /unknown book/,
+  );
+  assert.match(
+    check(talent("Zdolności kosztują Gniew zamiast Energii."), [grant]).join(),
+    /does not name the book/,
+  );
+  assert.match(
+    check(entry, [{ ...grant, note: "Zdolności kosztują Gniew." }]).join(),
+    /note is not verbatim/,
+  );
+  assert.match(check(entry, [{ ...grant, ops: [] }]).join(), /non-empty array/);
+  for (const resource of ["from", "to"])
+    assert.match(
+      check(entry, [{ ...grant, ops: [{ ...op, [resource]: "mana" }] }]).join(),
+      /unknown resource mana/,
+    );
+});
+
+test("school chance accepts a bonus to all abilities of the stated book", () => {
+  const grant = {
+    kind: "schoolChance",
+    schoolId: "abilitySchool:powietrze",
+    amount: 5,
+  };
+  assert.deepEqual(
+    check(
+      option(
+        "Księga Powietrza daje bonus +5 do wszystkich zdolności z tej księgi.",
+      ),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(
+      option(
+        "Księga Powietrza daje bonus +5 do wybranej zdolności z tej księgi.",
+      ),
+      [grant],
+    ).join(),
+    /no clause speaks of success chance with \+5/,
+  );
+});
+
+test("receiving the remaining second circles grants access through circle II", () => {
+  const receive = option("Otrzymujesz II Kręgi pozostałych ksiąg Szamana.");
+  assert.deepEqual(check(receive, [access(2)]), []);
+  assert.match(check(receive, [access(1)]).join(), /never speaks of access/);
+});
+
+test("school success chance accepts an explicit percentage, not critical chance", () => {
+  const grant = {
+    kind: "schoolChance",
+    schoolId: "abilitySchool:powietrze",
+    amount: 5,
+  };
+  assert.deepEqual(
+    check(
+      option("Zwiększa szansę na sukces zdolności z Księgi Powietrza o 5%."),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(
+      option(
+        "Zwiększa szansę na trafienie krytyczne zdolności z Księgi Powietrza o 5%.",
+      ),
+      [grant],
+    ).join(),
+    /no clause speaks of success chance/,
+  );
+});
+
+test("circle III accepts the ordinal after the circle noun", () => {
+  const grant = {
+    kind: "schoolCircle",
+    schoolId: "abilitySchool:rownowaga",
+    circle: 3,
+  };
+  assert.deepEqual(
+    check(option("Zyskujesz dostęp do kręgu trzeciego Księgi Równowagi."), [
+      grant,
+    ]),
+    [],
+  );
+  assert.match(
+    check(option("Zyskujesz dostęp do kręgu drugiego Księgi Równowagi."), [
+      grant,
+    ]).join(),
+    /never names circle III/,
+  );
+});
+
+test("circle III accepts the dotted numeral immediately before the circle noun", () => {
+  const grant = {
+    kind: "schoolCircle",
+    schoolId: "abilitySchool:rownowaga",
+    circle: 3,
+  };
+  assert.deepEqual(
+    check(option("Zyskujesz dostęp do zdolności 3. Kręgu Równowagi."), [grant]),
+    [],
+  );
+  assert.match(
+    check(option("Zyskujesz dostęp do 3. Równowaga daje Krąg II."), [
+      grant,
+    ]).join(),
+    /never names circle III/,
+  );
+});
+
+test("school loss accepts an explicit prohibition on using its abilities", () => {
+  const grant = { kind: "schoolLoss", schoolId: "abilitySchool:rownowaga" };
+  assert.deepEqual(
+    check(
+      option("Uniemożliwia Ci korzystanie ze zdolności Księgi Równowagi."),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(option("Umożliwia Ci korzystanie ze zdolności Księgi Równowagi."), [
+      grant,
+    ]).join(),
+    /never speaks of losing it/,
+  );
+});
+
+test("ability-or-points accepts a refund for an ability the character already has", () => {
+  const grant = {
+    kind: "abilityOrPoints",
+    abilityId: "ability:odnowienie:orzezwienie",
+    pool: "generalPu",
+    amount: 2,
+  };
+  assert.deepEqual(
+    check(
+      option(
+        "Postać zyskuje zdolność „Orzeźwienie” (jeśli ją posiada, refunduje 2 PU).",
+      ),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(
+      option(
+        "Postać zyskuje zdolność „Orzeźwienie” (jeśli jej potrzebuje, refunduje 2 PU).",
+      ),
+      [grant],
+    ).join(),
+    /condition/,
+  );
+});

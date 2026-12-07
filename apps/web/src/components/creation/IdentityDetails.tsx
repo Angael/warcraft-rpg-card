@@ -72,6 +72,8 @@ interface IdentityDetailsProps {
   /** Undefined while the handbook loads. */
   prose: IdentityProse | undefined;
   picks: Readonly<Record<string, string>>;
+  /** Race, origin and class picked so far (conditions on choices); default: this entry. */
+  identityIds?: readonly string[];
   onPick: (key: string, optionId: string) => void;
   /** Rendered after the picks (e.g. the class starter kit). */
   children?: React.ReactNode;
@@ -81,6 +83,7 @@ export function IdentityDetails({
   entryId,
   prose,
   picks,
+  identityIds,
   onPick,
   children,
 }: IdentityDetailsProps) {
@@ -88,7 +91,7 @@ export function IdentityDetails({
   const fields = Object.entries(prose?.fields ?? {}).filter(
     ([name]) => !HIDDEN_FIELDS.has(name),
   );
-  const choices = creationChoicesOf(entryId);
+  const choices = creationChoicesOf(entryId, picks, identityIds);
   return (
     <Card surface="inset" padding="md">
       <Stack gap="md">

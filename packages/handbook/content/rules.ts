@@ -1028,6 +1028,14 @@ const data: RulesFile = {
               },
             ],
           },
+          requirementRules: [
+            [
+              {
+                kind: "owns",
+                entryIds: ["pathOption:lotr:przedsiebiorca:9:dobroczynca"],
+              },
+            ],
+          ],
         },
         {
           id: "ability:suplement_przedsiebiorcy_akcje:nielegalne_pieniadze",
@@ -1048,6 +1056,16 @@ const data: RulesFile = {
               },
             ],
           },
+          requirementRules: [
+            [
+              {
+                kind: "owns",
+                entryIds: [
+                  "pathOption:lotr:przedsiebiorca:9:szemrane_interesy",
+                ],
+              },
+            ],
+          ],
         },
       ],
     },

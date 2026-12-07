@@ -120,6 +120,61 @@ const data: PathFile = {
           text: "wszystkie twoje Cechy spadają o 1. Kiedy awansujesz na poziom 8, otrzymasz jednorazowo dodatkowe 3 PU.",
           classPathId: "classPath:paladyn:rycerz_srebrnej_dloni",
           level: 4,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "WS",
+              amount: -1,
+            },
+            {
+              kind: "characteristic",
+              stat: "BS",
+              amount: -1,
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: -1,
+            },
+            {
+              kind: "characteristic",
+              stat: "AGY",
+              amount: -1,
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: -1,
+            },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: -1,
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: -1,
+            },
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: -1,
+            },
+            {
+              kind: "characteristic",
+              stat: "PER",
+              amount: -1,
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 3,
+              when: {
+                level: 8,
+              },
+            },
+          ],
         },
         {
           id: "pathOption:paladyn:rycerz_srebrnej_dloni:4:wiara_nad_nauka",

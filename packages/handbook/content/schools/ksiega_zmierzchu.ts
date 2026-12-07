@@ -57,6 +57,15 @@ const data: SchoolFile = {
           minutes: 30,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_zmierzchu:nagiecie_woli_zywiolow",
@@ -85,6 +94,15 @@ const data: SchoolFile = {
           unit: "turn",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:zastraszanie_przesluchiwanie",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_zmierzchu:zaklinanie",

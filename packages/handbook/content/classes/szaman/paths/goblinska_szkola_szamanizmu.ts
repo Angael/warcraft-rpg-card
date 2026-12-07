@@ -136,6 +136,16 @@ const data: PathFile = {
                 },
               ],
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:inzynieria_ogolna",
+                "abilitySchool:rozbiorka",
+                "abilitySchool:wsparcie",
+                "abilitySchool:fortyfikacja",
+              ],
+            },
           ],
         },
         {
@@ -211,6 +221,15 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_paktow",
               maxCircle: 1,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:ksiega_paktow"],
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:ksiega_paktow:duchowe_transakcje",
             },
           ],
         },
@@ -380,6 +399,112 @@ const data: PathFile = {
           text: "otrzymujesz II Kręgi pozostałych ksiąg Majstra. Otrzymujesz 2 PU do wydania w ich obrębie.",
           classPathId: "classPath:szaman:goblinska_szkola_szamanizmu",
           level: 21,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:inzynieria_ogolna",
+              maxCircle: 2,
+              when: {
+                notPick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "inzynieria_ogolna",
+                },
+              },
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:rozbiorka",
+              maxCircle: 2,
+              when: {
+                notPick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "rozbiorka",
+                },
+              },
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:wsparcie",
+              maxCircle: 2,
+              when: {
+                notPick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "wsparcie",
+                },
+              },
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:fortyfikacja",
+              maxCircle: 2,
+              when: {
+                notPick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "fortyfikacja",
+                },
+              },
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:rozbiorka",
+                "abilitySchool:wsparcie",
+                "abilitySchool:fortyfikacja",
+              ],
+              when: {
+                pick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "inzynieria_ogolna",
+                },
+              },
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:inzynieria_ogolna",
+                "abilitySchool:wsparcie",
+                "abilitySchool:fortyfikacja",
+              ],
+              when: {
+                pick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "rozbiorka",
+                },
+              },
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:inzynieria_ogolna",
+                "abilitySchool:rozbiorka",
+                "abilitySchool:fortyfikacja",
+              ],
+              when: {
+                pick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "wsparcie",
+                },
+              },
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:inzynieria_ogolna",
+                "abilitySchool:rozbiorka",
+                "abilitySchool:wsparcie",
+              ],
+              when: {
+                pick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "fortyfikacja",
+                },
+              },
+            },
+          ],
         },
         {
           id: "pathOption:szaman:goblinska_szkola_szamanizmu:21:specjalizacja",
@@ -389,6 +514,52 @@ const data: PathFile = {
           text: "otrzymujesz dostęp do zdolności III Kręgu jednej z ksiąg Majstra [uzależnionej od wyboru danego Kręgu I przy „Zywiołowym Techniku”]. Otrzymujesz 1 zdolność z tej Księgi za darmo.",
           classPathId: "classPath:szaman:goblinska_szkola_szamanizmu",
           level: 21,
+          grants: [
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:inzynieria_ogolna",
+              circle: 3,
+              when: {
+                pick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "inzynieria_ogolna",
+                },
+              },
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:rozbiorka",
+              circle: 3,
+              when: {
+                pick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "rozbiorka",
+                },
+              },
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:wsparcie",
+              circle: 3,
+              when: {
+                pick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "wsparcie",
+                },
+              },
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:fortyfikacja",
+              circle: 3,
+              when: {
+                pick: {
+                  key: "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik/krag_ii",
+                  option: "fortyfikacja",
+                },
+              },
+            },
+          ],
         },
       ],
     },

@@ -45,8 +45,24 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:druid:10:druid_pazura"],
+            },
+            {
               kind: "schoolAccess",
               schoolId: "abilitySchool:dzikosc",
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:dzikosc",
+              ops: [
+                {
+                  op: "convertCost",
+                  from: "energy",
+                  to: "rage",
+                },
+              ],
             },
           ],
         },
@@ -215,8 +231,24 @@ const data: PathFile = {
           level: 7,
           grants: [
             {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:lowca:10:wladca_bestii"],
+            },
+            {
               kind: "schoolAccess",
               schoolId: "abilitySchool:wladza_nad_zwierzetami",
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:wladza_nad_zwierzetami",
+              ops: [
+                {
+                  op: "convertCost",
+                  from: "energy",
+                  to: "rage",
+                },
+              ],
             },
           ],
         },

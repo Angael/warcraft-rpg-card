@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "savedAt": "2026-12-07T16:33:19.024Z",
+    "saveHash": "fnv1a-975ea803",
+    "schemaVersion": 7
+  },
+  "character": {
+    "schemaVersion": 7,
+    "name": "Illiari",
+    "raceId": "race:nocne_elfy",
+    "originId": "",
+    "classId": "class:czarnoksieznik",
+    "pathId": "classPath:czarnoksieznik:lowca_demonow",
+    "characterImageUrl": "",
+    "background": "",
+    "faithOrPatron": "",
+    "affiliation": "",
+    "profession": "",
+    "madness": 0,
+    "phobias": "",
+    "manias": "",
+    "physicalAttributes": {
+      "age": 25,
+      "height": "180 cm",
+      "weight": "80 kg",
+      "size": "Średni",
+      "gender": "Mężczyzna",
+      "appearance": ""
+    },
+    "experience": {
+      "level": 12,
+      "currentXP": 0,
+      "sessionRawXP": 0
+    },
+    "isCreated": true,
+    "classCreationChoices": {
+      "chosenStat": "",
+      "chosenAbility": "",
+      "advancedSkillPackage": "",
+      "freePUBasic": 0
+    },
+    "raceCreationChoices": {},
+    "pathOptionIds": ["pathOption:czarnoksieznik:lowca_demonow:8:kopyta"],
+    "talentIds": [],
+    "grantChoices": {
+      "pathOption:czarnoksieznik:lowca_demonow:12:opt_3/characteristic": "sta"
+    },
+    "characteristics": {
+      "WS": {
+        "base": 10,
+        "development": 0
+      },
+      "BS": {
+        "base": 10,
+        "development": 0
+      },
+      "STR": {
+        "base": 10,
+        "development": 0
+      },
+      "AGY": {
+        "base": 10,
+        "development": 0
+      },
+      "STA": {
+        "base": 10,
+        "development": 0
+      },
+      "INT": {
+        "base": 10,
+        "development": 0
+      },
+      "SPT": {
+        "base": 10,
+        "development": 0
+      },
+      "PER": {
+        "base": 10,
+        "development": 0
+      },
+      "CHA": {
+        "base": 10,
+        "development": 0
+      }
+    },
+    "skills": {},
+    "abilities": [],
+    "abilityOrder": [],
+    "permanentBonuses": [],
+    "bumBonusFromEquipment": 0,
+    "alchemy": {
+      "knownRecipeIds": [],
+      "completedQuestIds": [],
+      "ingredientStockById": {},
+      "brewedPotionStockByRecipeId": {},
+      "herbalismPrepSpentTotal": 0,
+      "alchemyPreparationPoints": 0,
+      "unlockedPerkIds": []
+    },
+    "weapons": [],
+    "equipment": {
+      "armor": [],
+      "items": [],
+      "inventoryNotes": "",
+      "currency": {
+        "gold": 0,
+        "silver": 0,
+        "copper": 0
+      },
+      "encumbrance": 0
+    },
+    "resources": {
+      "health": 10,
+      "energy": 0,
+      "stamina": 10,
+      "preparationPoints": 1,
+      "destinyPoints": 3,
+      "energyName": "Gniew",
+      "other": {
+        "name": "",
+        "current": 0,
+        "max": 0
+      }
+    },
+    "combat": {
+      "resistance": 0,
+      "reactions": 1,
+      "initiative": 0
+    },
+    "notes": [],
+    "scratchNotes": "",
+    "modifiers": [],
+    "customSkillRanks": {}
+  }
+}

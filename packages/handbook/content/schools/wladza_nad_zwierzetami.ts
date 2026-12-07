@@ -317,6 +317,14 @@ const data: SchoolFile = {
           unit: "turn",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wladza_nad_zwierzetami:trik"],
+          },
+        ],
+      ],
     },
   ],
 };

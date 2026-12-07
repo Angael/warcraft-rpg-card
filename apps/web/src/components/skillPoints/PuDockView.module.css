@@ -122,6 +122,18 @@
 
 /* Narrow phones: keep clear of the Helpery FAB on the right. */
 @media (max-width: 420px) {
+  .dock {
+    gap: 6px;
+    max-width: calc(100vw - 132px);
+    padding-right: 8px;
+  }
+  .iconWrap {
+    width: 34px;
+    height: 34px;
+  }
+  .link {
+    padding-inline: 7px;
+  }
   .labelLong {
     display: none;
   }
@@ -132,6 +144,7 @@
 
 .values {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
 }

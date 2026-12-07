@@ -396,6 +396,19 @@ const data: SchoolFile = {
           },
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: [
+              "ability:ksiega_mocy_tajemnych:tajemne_pociski",
+              "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
+              "ability:ksiega_mrozu:lodowy_pocisk",
+              "ability:ksiega_ognia:kula_ognia",
+            ],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_mocy_tajemnych:wieksze_tajemne_pociski",
@@ -438,6 +451,14 @@ const data: SchoolFile = {
           unit: "turn",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_mocy_tajemnych:tajemne_pociski"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_mocy_tajemnych:ewokacja",
@@ -505,6 +526,19 @@ const data: SchoolFile = {
           minutes: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_mocy_tajemnych:teleportacja"],
+          },
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_mocy_tajemnych:wrota_miedzywymiarowe",
@@ -523,6 +557,23 @@ const data: SchoolFile = {
           "13 Energii + 3x Kryształ Magiczny (otwarcie) oraz 4 Energii za każdą istotę przechodzącą przez Portal",
         "Modyfikator do testu na Koncentrację": "-30",
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_mocy_tajemnych:portal"],
+          },
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 60,
+          },
+          {
+            kind: "level",
+            min: 20,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_mocy_tajemnych:skupienie_magii",
