@@ -51,9 +51,15 @@
   gap: 6px;
 }
 
-/* No room for the long middle label next to "Próg Obłędu". */
+/* Narrow tile: the full labels would run into each other. */
+.short {
+  display: none;
+}
 @container (max-width: 520px) {
-  .more {
+  .long {
     display: none;
+  }
+  .short {
+    display: inline;
   }
 }

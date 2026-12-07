@@ -12,10 +12,10 @@ import s from "./MadnessInput.module.css";
 const BASE_INSANITY_THRESHOLD = 100;
 
 const MILESTONES = [
-  { value: 33, label: "Mania" },
-  { value: 66, label: "2 Manie", more: " / choroba" },
-  { value: BASE_INSANITY_THRESHOLD, label: "Próg Obłędu" },
-] satisfies { value: number; label: string; more?: string }[];
+  { value: 33, label: "Mania", short: "Mania" },
+  { value: 66, label: "2 Manie / choroba", short: "2 Manie" },
+  { value: BASE_INSANITY_THRESHOLD, label: "Próg Obłędu", short: "Obłęd" },
+] as const;
 
 type MadnessTone = "success" | "warning" | "accent" | "danger";
 
@@ -78,8 +78,8 @@ export function MadnessMeter({ value }: Pick<MadnessProps, "value">) {
             data-end={m.value === BASE_INSANITY_THRESHOLD || undefined}
             style={{ left: `${m.value}%` }}
           >
-            {m.value} · {m.label}
-            {m.more ? <span className={s.more}>{m.more}</span> : null}
+            {m.value} · <span className={s.long}>{m.label}</span>
+            <span className={s.short}>{m.short}</span>
           </Text>
         ))}
       </div>
