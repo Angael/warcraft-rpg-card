@@ -52,6 +52,11 @@ const data: PathFile = {
               kind: "schoolLoss",
               schoolId: "abilitySchool:rownowaga",
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:wielka_ksiega_grzybow"],
+            },
           ],
         },
         {

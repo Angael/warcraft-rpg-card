@@ -72,6 +72,17 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:cierpienie",
             },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:cierpienie"],
+              activeOnly: true,
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:cierpienie",
+              note: "Wszystkie przeliczniki z Inteligencji [INT] zostają zamienione na przeliczniki z Ducha [SPT].",
+            },
           ],
         },
         {
@@ -207,6 +218,16 @@ const data: PathFile = {
               schoolId: "abilitySchool:woda",
               maxCircle: 1,
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:powietrze",
+                "abilitySchool:ogien",
+                "abilitySchool:ziemia",
+                "abilitySchool:woda",
+              ],
+            },
           ],
         },
         {
@@ -231,6 +252,16 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:dzikosc",
               maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:dzikosc"],
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:dzikosc",
+              note: "Przeliczniki ze Zręczności [AGY] dla tych zdolności są zamienione na przeliczniki z Ducha [SPT].",
             },
           ],
         },

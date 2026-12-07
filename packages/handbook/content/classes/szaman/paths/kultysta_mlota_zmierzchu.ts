@@ -255,10 +255,12 @@ const data: PathFile = {
               options: [
                 {
                   id: "powietrze",
+                  label: "Powietrze",
                   grants: [],
                 },
                 {
                   id: "ogien",
+                  label: "Ogień",
                   grants: [],
                 },
                 {
@@ -273,6 +275,7 @@ const data: PathFile = {
                 },
                 {
                   id: "woda",
+                  label: "Woda",
                   grants: [],
                 },
               ],

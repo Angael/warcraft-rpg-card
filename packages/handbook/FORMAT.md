@@ -183,13 +183,16 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   stats in `text`.
   Skipped entries whose text is broken or needs an inner pick the format cannot hold yet:
   `kopyta` ("+0/+1/+/1" typo), `dary_zywiolow` and `wybraniec_wladcy_zywiolow` (choice within a
-  choice), `przedsiebiorca` (PU only at levels 1–2), `gwiazda_przewodnia`, arakkoa
-  `szybka_nauka`, `myrmidon`, `eteryczni`, `swiadek_przeznaczenia`.
+  choice), `przedsiebiorca` (PU only for ranks 1–2), `swiadek_przeznaczenia`.
+  Myrmidon growth, size and skill-rank formulas stay in prose. Eteryczni’s Energy-dependent
+  progression stays in prose. The dragonflight grants use the chosen row’s character blessing.
   TODO(rules): literal readings to confirm: `bukanier` level 13 option grants the "+3 PER" its text states though its name is a skill
   increase; "Otrzymujesz N PU" (`pelne_uswiecenie`, `hold_natury`) and Kolcobestie's "+2 PU (only
   for skills)" are read as `generalPu`; `dziedzictwo_zlodzieja` and `grzybomanta` restricted basic
-  PU as `freeBasicPu`; Torga's PU "for active abilities" as `abilityPu` (the sheet does not check
-  "active"); `cialo_koszmarow` and `ryty_auchenai_ow` preparation points as unconditional.
+  PU as `freeBasicPu`; Furbolgi's `dar_ursola` PU also open circle I of the picked book
+  (PU could not be spent there otherwise); `cialo_koszmarow` and `ryty_auchenai_ow` preparation points as unconditional.
+  `sztuczki` gives the larger restricted pool to characters who start with Magia Uniwersalna
+  from Mag or Czarnoksiężnik Czarnego Żniwa. Its later unqualified PU uses `generalPu`.
 - `ability` grants list a race's or origin's traits: exactly its child abilities (`parentId`), no
   more and no less (the validator checks both ways). On a class ("Zdolności: „Orzeźwienie”"), a
   path option or a talent ("Otrzymujesz zdolność „Pocisk Błyskawic”") they list the abilities the
@@ -199,7 +202,7 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   only through its race or origin, never through other ownership, so a misplaced copy of another
   race's ability gives nothing.
 - `choice` holds "X lub Y" picks: `{ kind: "choice", id, options: [{ id, grants }] }`, ids are slugs,
-  an option's `grants` may be `[]` (its effects are other kinds), no nested choices. The pick is
+  an option's `grants` may be `[]` (its effects are other kinds; it then needs a `label` to show), no nested choices. The pick is
   saved under `<entryId>/<choice id>` (`choiceKey()`).
 - Grants other than the three talent progression kinds can have a `when`
   object. All supplied fields must hold:

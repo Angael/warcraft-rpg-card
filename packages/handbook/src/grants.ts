@@ -80,6 +80,8 @@ export interface ChoiceGrant {
 export interface GrantChoiceOption {
   /** Slug, unique within the choice; what the save stores. */
   id: string;
+  /** Shown name; needed when the option's effects stay text (no grants to describe it). */
+  label?: string;
   /** No nested choices. */
   grants: ChoiceOptionGrant[];
 }

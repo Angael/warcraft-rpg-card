@@ -226,6 +226,48 @@ const data: RaceFile = {
           name: "Chodzące Mięśnie",
           page: 30,
           text: "co piąty poziom otrzymujesz 2 punkty Siły (STR)[poziomy: 5, 10, 15, 20, 25].",
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+              when: {
+                level: 5,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+              when: {
+                level: 10,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+              when: {
+                level: 15,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+              when: {
+                level: 20,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+          ],
         },
         {
           id: "ability:ogry_ogry_wojownicy:potezne_grzmotniecie",

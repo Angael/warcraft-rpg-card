@@ -49,6 +49,153 @@ const data: RaceFile = {
       name: "Moc Aspektów",
       page: 45,
       text: "wybierz Smocze Stado z tabeli, a otrzymasz jego błogosławieństwo postaci. Otrzymujesz tożsame błogosławieństwa na poziomach 8-mym, 15-tym i 23-cim.",
+      grants: [
+        {
+          kind: "choice",
+          id: "stado",
+          options: [
+            {
+              id: "czerwone",
+              grants: [
+                { kind: "characteristic", stat: "STA", amount: 1 },
+                { kind: "characteristic", stat: "CHA", amount: 1 },
+                {
+                  kind: "characteristic",
+                  stat: "STA",
+                  amount: 1,
+                  when: { level: 8 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "CHA",
+                  amount: 1,
+                  when: { level: 8 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "STA",
+                  amount: 1,
+                  when: { level: 15 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "CHA",
+                  amount: 1,
+                  when: { level: 15 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "STA",
+                  amount: 1,
+                  when: { level: 23 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "CHA",
+                  amount: 1,
+                  when: { level: 23 },
+                },
+              ],
+            },
+            {
+              id: "zielone",
+              grants: [
+                { kind: "characteristic", stat: "SPT", amount: 2 },
+                {
+                  kind: "characteristic",
+                  stat: "SPT",
+                  amount: 2,
+                  when: { level: 8 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "SPT",
+                  amount: 2,
+                  when: { level: 15 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "SPT",
+                  amount: 2,
+                  when: { level: 23 },
+                },
+              ],
+            },
+            {
+              id: "brazowe",
+              grants: [
+                { kind: "characteristic", stat: "SPT", amount: 1 },
+                {
+                  kind: "characteristic",
+                  stat: "SPT",
+                  amount: 1,
+                  when: { level: 8 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "SPT",
+                  amount: 1,
+                  when: { level: 15 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "SPT",
+                  amount: 1,
+                  when: { level: 23 },
+                },
+              ],
+            },
+            {
+              id: "niebieskie",
+              grants: [
+                { kind: "characteristic", stat: "INT", amount: 1 },
+                {
+                  kind: "characteristic",
+                  stat: "INT",
+                  amount: 1,
+                  when: { level: 8 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "INT",
+                  amount: 1,
+                  when: { level: 15 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "INT",
+                  amount: 1,
+                  when: { level: 23 },
+                },
+              ],
+            },
+            {
+              id: "czarne",
+              grants: [
+                { kind: "characteristic", stat: "STA", amount: 2 },
+                {
+                  kind: "characteristic",
+                  stat: "STA",
+                  amount: 2,
+                  when: { level: 8 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "STA",
+                  amount: 2,
+                  when: { level: 15 },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "STA",
+                  amount: 2,
+                  when: { level: 23 },
+                },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
       id: "ability:smoczy_sluzebnicy:dziedzictwo_porzadku",

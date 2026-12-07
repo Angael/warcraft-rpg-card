@@ -149,6 +149,13 @@ const data: PathFile = {
           text: "za każdym razem, gdy otrzymujesz punkty [[Szaleństwa|keyword:szalenstwo]], otrzymujesz ich o 1 mniej [nie mniej niż 1]. Uniemożliwia Ci korzystanie ze zdolności Księgi Cienia. Wszystkie PU wykorzystanie na zdolności z tej księgi zostają zwrócone. Możesz wzmocnić swoje zdolności ofensywne. Za nadliczbową jednostkę (1) Energii możesz wzmocnić obrażenia zadawane przez tą zdolność o 1d4 [maksymalnie do 2 jednostek nadliczbowej Energii na użycie]. Decyzja o wzmocnieniu przed rzutem na obrażenia.",
           classPathId: "classPath:kaplan:wyznawca_swietego_swiatla",
           level: 7,
+          grants: [
+            {
+              kind: "schoolLoss",
+              schoolId: "abilitySchool:cien",
+              refund: true,
+            },
+          ],
         },
       ],
     },
@@ -172,6 +179,59 @@ const data: PathFile = {
           text: "łaska Tytana Światłości spływa na Ciebie. Możesz wykupywać zdolności 1-wszego Kręgu Paladyna oraz zdolności jego wybranego 2-giego kręgu. Możesz za darmo wybrać 1 zdolność kręgu 1-wszego Paladyna.",
           classPathId: "classPath:kaplan:wyznawca_swietego_swiatla",
           level: 11,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ochrona",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:swiatlo",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:pomsta",
+              maxCircle: 1,
+            },
+            {
+              kind: "choice",
+              id: "krag_ii",
+              options: [
+                {
+                  id: "ochrona",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:ochrona",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "swiatlo",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:swiatlo",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "pomsta",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:pomsta",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: "pathOption:kaplan:wyznawca_swietego_swiatla:11:swiatlo_naaru",

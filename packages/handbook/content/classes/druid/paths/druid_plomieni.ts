@@ -209,6 +209,10 @@ const data: PathFile = {
               pool: "generalPu",
               amount: 1,
             },
+            {
+              kind: "abilityLoss",
+              abilityId: "ability:odnowienie:orzezwienie",
+            },
           ],
         },
       ],

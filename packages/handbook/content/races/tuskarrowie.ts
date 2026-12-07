@@ -69,6 +69,48 @@ const data: RaceFile = {
       name: "Przetrwanie w Chłodzie",
       page: 34,
       text: "co piąty poziom otrzymuje 2 żywotności (STA) [poziomy: 5, 10, 15, 20, 25].",
+      grants: [
+        {
+          kind: "characteristic",
+          stat: "STA",
+          amount: 2,
+          when: {
+            level: 5,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "STA",
+          amount: 2,
+          when: {
+            level: 10,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "STA",
+          amount: 2,
+          when: {
+            level: 15,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "STA",
+          amount: 2,
+          when: {
+            level: 20,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "STA",
+          amount: 2,
+          when: {
+            level: 25,
+          },
+        },
+      ],
     },
     {
       id: "ability:tuskarrowie:lowy_w_sniezycy",

@@ -115,6 +115,7 @@ const data: RaceFile = {
             },
             {
               id: "bwonsamdi",
+              label: "Bwonsamdi",
               grants: [],
             },
             {
@@ -134,6 +135,7 @@ const data: RaceFile = {
             },
             {
               id: "kragwa",
+              label: "Krag’wa",
               grants: [],
             },
             {
@@ -158,6 +160,7 @@ const data: RaceFile = {
             },
             {
               id: "jani",
+              label: "Jani",
               grants: [],
             },
           ],

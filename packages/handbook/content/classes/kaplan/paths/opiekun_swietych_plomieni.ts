@@ -70,6 +70,11 @@ const data: PathFile = {
               kind: "schoolLoss",
               schoolId: "abilitySchool:cien",
             },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:ksiega_ognia",
+              note: "Modyfikatory obrażeń z Inteligencji (INT) zostają zamienione na Ducha (SPT).",
+            },
           ],
         },
         {

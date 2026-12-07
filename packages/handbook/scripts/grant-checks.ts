@@ -402,11 +402,12 @@ interface InnerGrantContext {
   mentions: SkillMention[];
   byId: Map<string, HandbookEntry>;
   choices: ReadonlyMap<string, readonly string[]>;
+  statSource?: HandbookEntry;
 }
 
 const innerGrantIssues = (
   grant: unknown,
-  { entry, skills, mentions, byId, choices }: InnerGrantContext,
+  { entry, skills, mentions, byId, choices, statSource }: InnerGrantContext,
   allowTierReference = false,
 ): string[] => {
   if (
@@ -421,7 +422,7 @@ const innerGrantIssues = (
     ...conditionIssues(grant, entry, byId, choices),
     ...(unlockGrantIssues(grant, entry, byId, allowTierReference) ??
       (isObject(grant) && isStatKind(grant.kind)
-        ? statGrantIssues(grant, entry)
+        ? statGrantIssues(grant, statSource ?? entry)
         : skillGrantIssues(grant, entry, skills, mentions))),
   ];
 };
@@ -506,6 +507,30 @@ const talentProgressionIssues = (
   return issues;
 };
 
+// Only the two entries that explicitly grant character blessings read this table column.
+const dragonBlessingStatSource = (
+  entry: HandbookEntry,
+  choiceId: unknown,
+  optionId: string,
+  byId: Map<string, HandbookEntry>,
+): HandbookEntry | undefined => {
+  if (
+    choiceId !== "stado" ||
+    (entry.id !== "ability:smoczy_sluzebnicy:moc_aspektow" &&
+      entry.id !== "pathOption:kaplan:zawierzony_smokom:1:stado") ||
+    !/Smocze Stado z tabeli/i.test(entry.text) ||
+    !/błogosławieństw\w* postaci/i.test(entry.text)
+  )
+    return undefined;
+  const table = byId.get("table:tabela_smoczych_blogoslawienstw");
+  if (table?.kind !== "table") return undefined;
+  const row = table.rows.find(
+    ([flight]) => wordsOf(flight ?? "").join("_") === optionId,
+  );
+  const blessing = row?.[table.columns.indexOf("Błogosławieństwo Postaci")];
+  return blessing ? { ...entry, text: blessing } : undefined;
+};
+
 const choiceIssues = (
   grant: Record<string, unknown>,
   entry: HandbookEntry,
@@ -537,10 +562,16 @@ const choiceIssues = (
       );
       continue;
     }
+    const statSource = dragonBlessingStatSource(
+      entry,
+      grant.id,
+      option.id,
+      byId,
+    );
     for (const inner of option.grants) {
       for (const msg of innerGrantIssues(
         inner,
-        { entry, skills, mentions, byId, choices },
+        { entry, skills, mentions, byId, choices, statSource },
         true,
       ))
         issues.push(`choice ${String(grant.id)}/${option.id}: ${msg}`);
@@ -863,6 +894,13 @@ export const statStated = (
         (amount < 0 && ALL_STATS_DECREASE.test(clause)))
     )
       return amountIn(clause, amount);
+    if (grant.kind === "characteristic") {
+      const pair = clause.match(
+        /(\p{L}+\s*\([A-Z]{2,3}\))\s+i\s+(\p{L}+\s*\([A-Z]{2,3}\))\s+rosną o\s+([+−-]?\d+)\s*$/u,
+      );
+      if (pair?.slice(1, 3).some((stat) => names.test(stat!)))
+        return amountIn(pair[3]!, amount);
+    }
     const numbers = new Set(clause.match(/\d+/g) ?? []);
     return numbers.size === 1 && states(clause);
   });

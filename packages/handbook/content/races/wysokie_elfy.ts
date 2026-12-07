@@ -59,6 +59,48 @@ const data: RaceFile = {
       name: "Magiczne Zmysły",
       page: 27,
       text: "co piąty poziom otrzymujesz dodatkowo 2 Percepcji (PER)[poziomy: 5, 10, 15, 20, 25].",
+      grants: [
+        {
+          kind: "characteristic",
+          stat: "PER",
+          amount: 2,
+          when: {
+            level: 5,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "PER",
+          amount: 2,
+          when: {
+            level: 10,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "PER",
+          amount: 2,
+          when: {
+            level: 15,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "PER",
+          amount: 2,
+          when: {
+            level: 20,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "PER",
+          amount: 2,
+          when: {
+            level: 25,
+          },
+        },
+      ],
     },
     {
       id: "ability:wysokie_elfy:magia_w_zylach",

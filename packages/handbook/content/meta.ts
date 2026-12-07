@@ -5661,20 +5661,10 @@ const data: MetaFile = {
   unlockNotGrants: {
     "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16:bezpiecznie_kroczacy_w_mrok":
       "Mentions other creatures' access to a book (damage bonus), not the character's.",
-    "pathOption:druid:druid_koszmaru:6:mroczna_strona_cyklu":
-      'Granted (Cień I–II); the circle III part "Na poziomie 15-tym" is level-gated and stays text. TODO(rules): level-gated grants.',
-    "pathOption:druid:druid_plomieni:7:spalenie_dla_mocy":
-      'Loses one ability ("Orzeźwienie"), not a book. TODO(rules): ability removal is not a grant kind yet.',
-    "pathOption:kaplan:dziedzic_starozytnych:11:kroniki_obelisku_ksiezyca":
-      'Conditional on the "Strażnik Zniszczenia" bonus ("Jeśli posiadasz bonus…").',
-    "pathOption:kaplan:kultysta_przedwiecznych_bogow:7:powierzchnia_swieci_jasno_skrywajac_cienie":
-      "TODO(rules): loss of Światło Kapłana from level 16 with a PU refund; level-gated grants are not modelled yet.",
     "pathOption:kaplan:straznik_umarlych:8:aura_grobu":
       "Mentions other creatures' access to a book (damage bonus), not the character's.",
     "pathOption:kaplan:zawierzony_smokom:12:opt_2":
-      "Depends on the dragonflight (Smocze Stado) and on INT 40; neither is a stored choice yet.",
-    "pathOption:lotr:bukanier:1:zycie_portowe":
-      'Granted (circle I of one picked book); the circle II picks "Na poziomie 10-tym i 20-tym" are level-gated and stay text. TODO(rules): level-gated grants.',
+      "Dragonflight grants are modeled. The blue flight's circle I access to every Mage book still requires INT 40.",
     "pathOption:lotr:przedsiebiorca:17:cwany_osobnik_jesli_twoja_reputacja_jest_na":
       'Conditional on the character\'s reputation ("Jeśli twoja reputacja…"); not a standing grant.',
     "pathOption:lotr:szef_kuchni:5:podstawy_warzenia":

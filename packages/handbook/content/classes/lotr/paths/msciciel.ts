@@ -202,6 +202,18 @@ const data: PathFile = {
           text: "Mściciel otrzymuje dostęp do zdolności 1. i 2. Kręgu z Księgi Magii Chaosu. Otrzymujesz jednorazowo 4 PU do wydania na zdolności z tejże Księgi.",
           classPathId: "classPath:lotr:msciciel",
           level: 21,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ksiega_magii_chaosu",
+              maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 4,
+              schoolIds: ["abilitySchool:ksiega_magii_chaosu"],
+            },
+          ],
         },
       ],
     },

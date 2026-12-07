@@ -113,6 +113,14 @@ const data: PathFile = {
               schoolId: "abilitySchool:cien",
               maxCircle: 2,
             },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:cien",
+              circle: 3,
+              when: {
+                level: 15,
+              },
+            },
           ],
         },
         {

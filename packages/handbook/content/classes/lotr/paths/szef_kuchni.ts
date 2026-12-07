@@ -286,6 +286,11 @@ const data: PathFile = {
               schoolId: "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
               maxCircle: 2,
             },
+            {
+              kind: "points",
+              pool: "alchemyRecipePu",
+              amount: 3,
+            },
           ],
         },
         {

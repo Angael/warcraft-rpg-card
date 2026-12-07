@@ -73,3 +73,14 @@ test("class path tree links levels and options", () => {
     for (const option of level.options)
       assert.equal(ABILITY_TEXT_INDEX.abilities[option]?.kind, "pathOption");
 });
+
+test("a choice option without grants has a label to show", () => {
+  for (const [entryId, grants] of Object.entries(HANDBOOK_GRANTS.grants))
+    for (const grant of grants)
+      if (grant.kind === "choice")
+        for (const option of grant.options)
+          assert.ok(
+            option.grants.length > 0 || option.label,
+            `${entryId}/${grant.id}/${option.id}`,
+          );
+});

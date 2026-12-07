@@ -200,6 +200,11 @@ const data: PathFile = {
               stat: "SPT",
               amount: 3,
             },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:powietrze",
+              maxCircle: 2,
+            },
           ],
         },
         {
@@ -215,6 +220,11 @@ const data: PathFile = {
               kind: "characteristic",
               stat: "INT",
               amount: 4,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ksiega_ognia",
+              maxCircle: 2,
             },
           ],
         },
@@ -246,6 +256,15 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:odnowienie",
               maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:rownowaga",
+                "abilitySchool:dzikosc",
+                "abilitySchool:odnowienie",
+              ],
             },
           ],
         },
