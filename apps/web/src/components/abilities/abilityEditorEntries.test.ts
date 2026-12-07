@@ -1,6 +1,9 @@
 /** The ability editor's list: books joined with what the character owns, and its filters. */
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
-import { buildAbilityBook } from "@/domain/abilities/abilityBook";
+import {
+  abilityBookInputOf,
+  buildAbilityBook,
+} from "@/domain/abilities/abilityBook";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { createMockCharacter } from "@/storybook/mockCharacter";
 import type { Ability } from "@/types/schemas/abilities";
@@ -16,12 +19,7 @@ const groupsFor = (extra: Ability[] = []) => {
   character.abilities.abilities.push(...extra);
   const derived = deriveCharacter(character);
   const items = buildAbilityItems(character.abilities.abilities, derived);
-  const sections = buildAbilityBook({
-    classId: character.classId,
-    level: character.experience.level,
-    derived,
-    remainingPu: 5,
-  });
+  const sections = buildAbilityBook(abilityBookInputOf(character, derived, 5));
   return { groups: buildEditorGroups(sections, items, derived), items };
 };
 const entriesOf = (groups: ReturnType<typeof groupsFor>["groups"]) =>

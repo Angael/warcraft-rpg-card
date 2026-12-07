@@ -22,7 +22,10 @@ import {
   filterEditorGroups,
 } from "@/components/abilities/abilityEditorEntries";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
-import { buildAbilityBook } from "@/domain/abilities/abilityBook";
+import {
+  abilityBookInputOf,
+  buildAbilityBook,
+} from "@/domain/abilities/abilityBook";
 import {
   type AbilityDraft,
   catalogAbility,
@@ -31,10 +34,7 @@ import {
   toStoredCustomAbility,
 } from "@/domain/abilities/editor";
 import { formatPu } from "@/lib/formatPu";
-import {
-  calculateComputedPUSpending,
-  calculatePuPools,
-} from "@/lib/puSpending";
+import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -119,7 +119,6 @@ function AbilityEditor({
       : null;
   });
 
-  const remainingPu = calculatePuPools(character, derived).general.remaining;
   const paidPu = useMemo(
     () =>
       new Map(
@@ -129,25 +128,19 @@ function AbilityEditor({
       ),
     [character, derived],
   );
+  const bookInput = useMemo(
+    () => abilityBookInputOf(character, derived),
+    [character, derived],
+  );
+  const { remainingPu } = bookInput;
   const groups = useMemo(
     () =>
       buildEditorGroups(
-        buildAbilityBook({
-          classId: character.classId,
-          level: character.experience.level,
-          derived,
-          remainingPu,
-        }),
+        buildAbilityBook(bookInput),
         buildAbilityItems(abilities, derived),
         derived,
       ),
-    [
-      character.classId,
-      character.experience.level,
-      derived,
-      remainingPu,
-      abilities,
-    ],
+    [bookInput, derived, abilities],
   );
   const shown = useMemo(
     () => filterEditorGroups(groups, filter, query.trim()),

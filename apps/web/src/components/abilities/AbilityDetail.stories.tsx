@@ -1,5 +1,8 @@
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
-import { buildAbilityBook } from "@/domain/abilities/abilityBook";
+import {
+  abilityBookInputOf,
+  buildAbilityBook,
+} from "@/domain/abilities/abilityBook";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { createMockCharacter } from "@/storybook/mockCharacter";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -16,12 +19,7 @@ const entriesWith = (remainingPu: number) => {
   });
   const derived = deriveCharacter(character);
   return buildEditorGroups(
-    buildAbilityBook({
-      classId: character.classId,
-      level: character.experience.level,
-      derived,
-      remainingPu,
-    }),
+    buildAbilityBook(abilityBookInputOf(character, derived, remainingPu)),
     buildAbilityItems(character.abilities.abilities, derived),
     derived,
   ).flatMap((group) => group.entries);
