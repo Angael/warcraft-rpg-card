@@ -48,6 +48,7 @@ const data: PathFile = {
               kind: "skillRank",
               skillId: "skill:pierwsza_pomoc_medycyna",
               rank: 2,
+              firstRank: 2,
             },
             {
               kind: "skillRank",

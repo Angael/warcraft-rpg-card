@@ -28,6 +28,11 @@ export interface SkillContribution {
   amount: number;
 }
 
+/** A granted rank: levels `firstRank` (default 1) to `amount` come from this source. */
+export interface SkillRankContribution extends SkillContribution {
+  firstRank?: number;
+}
+
 export interface SkillBreakdown {
   total: number;
   parts: SkillContribution[];

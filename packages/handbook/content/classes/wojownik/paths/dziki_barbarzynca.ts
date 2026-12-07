@@ -94,6 +94,7 @@ const data: PathFile = {
               kind: "skillRank",
               skillId: "skill:sztuka_przetrwania",
               rank: 2,
+              firstRank: 2,
             },
           ],
         },

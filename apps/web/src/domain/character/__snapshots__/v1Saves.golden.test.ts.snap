@@ -981,9 +981,9 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
       "total": 12,
     },
     "general": {
-      "remaining": 1,
+      "remaining": 0,
       "spent": 25,
-      "total": 26,
+      "total": 25,
     },
   },
   "puSpending": {

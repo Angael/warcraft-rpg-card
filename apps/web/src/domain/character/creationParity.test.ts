@@ -174,7 +174,7 @@ it("preserves starting duplicate refunds for real v1 saves and new creations", a
     {
       "dalinar": {
         "basic": 0,
-        "general": 1,
+        "general": 0,
       },
       "humanGladiator": {
         "basic": 0,

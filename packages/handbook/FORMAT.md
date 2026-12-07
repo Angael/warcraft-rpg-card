@@ -222,6 +222,11 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   `skillRank` sources don't add up (the highest wins); `skillRankIncrease` levels add up and fill
   the lowest levels that are neither granted nor bought (so they never refund a bought level and
   may pass the purchase cap); `skillChance` amounts add up.
+- Ruling (decided by the owner, 2026-12-07, #78): starting duplicates (p. 15) are refunded between
+  any of race, origin, class and the level 1 path, but only for a level given twice. A level 1 path
+  option that names only a higher level ("Parada (2)", not "(1 i 2)") builds on the level below, so
+  it sets `firstRank: 2` next to `rank: 2` and repeats nothing when the class gives (1). Races and
+  origins come first, so their "Pływanie (3)" covers levels 1-3 and takes no `firstRank`.
 - The validator (`scripts/grant-checks.ts`) requires the entry's `text`/`fields`/`quest` to state
   each `skillRank` ("Name (rank)", inflections and handbook typos allowed) and to name the skill of
   each `skillRankIncrease`, and a clause of the text to name the skill of each `skillChance`
