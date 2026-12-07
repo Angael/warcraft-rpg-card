@@ -328,7 +328,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Potrójny Wielostrzał",
       page: 274,
-      text: "Możesz zwiększyć ilość celów „Wielostrzału” do trzech, dopłacając do jego kosztu 1 punkt Energii. Awanse (4): Trafienie krytyczne może oddziaływać na obrażenia „Wielostrzału”.",
+      text: "Możesz zwiększyć ilość celów „Wielostrzału” do trzech, dopłacając do jego kosztu 1 punkt Energii.\n\n### Awanse (4)\n\nTrafienie krytyczne może oddziaływać na obrażenia „Wielostrzału”.",
       circle: 3,
       activation: "pasywna",
       puCost: 1,

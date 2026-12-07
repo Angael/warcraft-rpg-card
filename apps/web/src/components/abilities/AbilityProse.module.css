@@ -1,0 +1,34 @@
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.paragraph {
+  margin: 0;
+}
+
+.paragraph::first-letter,
+.list > li::first-letter {
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0.3em 0 -0.3em;
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.rowName {
+  font-weight: 600;
+}

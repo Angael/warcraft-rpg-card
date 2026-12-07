@@ -200,8 +200,15 @@ const data: SchoolFile = {
       fields: {
         Typ: "stan, pocisk, reaktywne",
         Obrażenia: "1d6+1/20 INT obrażeń",
-        "Czas rzucania":
-          "1 tura Zasięg (Ognistego Pocisku): 10 Szansa (aktywacji stanu): pewne Szansa (Ognistego Pocisku): UM+10",
+        "Czas rzucania": "1 tura",
+        "Zasięg (Ognistego Pocisku)": "10",
+        "Szansa (aktywacji stanu)": "pewne",
+        "Szansa (Ognistego Pocisku)": "UM+10",
+      },
+      mechanics: {
+        castTime: {
+          turns: 1,
+        },
       },
     },
     {

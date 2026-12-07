@@ -50,7 +50,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Wola Nieumarłego",
       page: 33,
-      text: "kiedy Nieumarły używa Punktu\n\n### Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4\n\nbrakujących punktów [[Życia|keyword:zycie]]. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.",
+      text: "kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących punktów [[Życia|keyword:zycie]]. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.",
     },
     {
       id: "ability:nieumarli:przegnily_umysl",

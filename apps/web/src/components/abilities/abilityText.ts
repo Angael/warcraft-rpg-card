@@ -17,6 +17,8 @@ export interface AbilityTextStat {
   key: string;
   label: string;
   value: string;
+  /** The whole value, when `value` is only its lead (side column). */
+  full?: string;
   /** The rules changed it: the handbook value and the sources. */
   changed?: MechanicStat["changed"];
 }
@@ -47,6 +49,16 @@ const FIELD_BY_LABEL = new Map<string, MechanicField>(
     field as MechanicField,
   ]),
 );
+
+/** The text only repeats the title ("+3 AGY", "„Mobilność”"): nothing to print under it. */
+export const repeatsName = (prose: string, name: string) => {
+  const plain = (text: string) =>
+    text
+      .replace(/[„”".]/g, "")
+      .trim()
+      .toLocaleLowerCase("pl");
+  return plain(prose) === plain(name);
+};
 
 /**
  * Prose and stat lines of a description. A stat block is two or more stat lines in a row, or one

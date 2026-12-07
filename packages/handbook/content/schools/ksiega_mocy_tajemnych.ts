@@ -332,10 +332,17 @@ const data: SchoolFile = {
       fields: {
         Typ: "przywołanie",
         "Czas rzucania": "1 tura",
-        Koszt: "3 Energii Ilość wytwarzanych ciasteczek: 1d4+1",
+        Koszt: "3 Energii",
+        "Ilość wytwarzanych ciasteczek": "1d4+1",
         Szansa: "UM + 10",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
         castTime: {
           turns: 1,
         },
@@ -375,7 +382,8 @@ const data: SchoolFile = {
       ],
       fields: {
         Typ: "przywołanie",
-        "Czas rzucania": "0,5 tury Czas działania (po stworzeniu): 5 tur",
+        "Czas rzucania": "0,5 tury",
+        "Czas działania (po stworzeniu)": "5 tur",
         Koszt: "5 energii",
         Zasięg: "3+1/20 PER",
         Szansa: "UM",
@@ -394,6 +402,9 @@ const data: SchoolFile = {
             add: 1,
             per: 20,
           },
+        },
+        castTime: {
+          turns: 0.5,
         },
       },
       requirementRules: [

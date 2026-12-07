@@ -16,8 +16,3 @@
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
-
-.text {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}

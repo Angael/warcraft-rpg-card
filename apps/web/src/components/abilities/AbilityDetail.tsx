@@ -6,13 +6,20 @@
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
+import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import { AbilityRequirements } from "@/components/abilities/AbilityRequirements";
-import { renderDamageTags } from "@/components/abilities/DamageTagText";
+import {
+  AbilityTypeTags,
+  renderRuleText,
+} from "@/components/abilities/KeywordText";
 import { LostNotice } from "@/components/abilities/LostNotice";
 import { OwnershipBadge } from "@/components/abilities/OwnershipBadge";
 import type { EditorEntry } from "@/components/abilities/abilityEditorEntries";
-import { abilityTextView } from "@/components/abilities/abilityText";
+import {
+  abilityTextView,
+  repeatsName,
+} from "@/components/abilities/abilityText";
 import { FormulaText, useFormulaValues } from "@/components/shared/FormulaText";
 import type { BookOffer } from "@/domain/abilities/abilityBook";
 import { formatPu } from "@/lib/formatPu";
@@ -84,6 +91,8 @@ export function AbilityDetail({
         : abilityTextView(ability.description, derived),
     [ability.description, derived, ownership],
   );
+  const tables = derived?.text ? undefined : ability.tables;
+  const prose = repeatsName(text.prose, ability.name) ? "" : text.prose;
   const hint = actionHint(entry, paidPu);
   const canBuy = !ownership && offer?.state.kind === "open";
   // Unmet requirements only warn: the GM may allow the purchase.
@@ -165,34 +174,41 @@ export function AbilityDetail({
             <div key={stat.key} data-changed={stat.changed ? true : undefined}>
               <dt>{stat.label}</dt>
               <dd>
-                <FormulaText
-                  text={stat.value}
-                  standalone
-                  chance={stat.label.toLowerCase() === "szansa"}
-                  chanceBonuses={derived?.chanceBonuses}
-                  values={values}
-                  renderText={renderDamageTags}
-                />
+                {stat.label === "Typ" ? (
+                  <AbilityTypeTags value={stat.value} />
+                ) : (
+                  <FormulaText
+                    text={stat.value}
+                    standalone
+                    chance={stat.label.toLowerCase() === "szansa"}
+                    chanceBonuses={derived?.chanceBonuses}
+                    values={values}
+                    renderText={renderRuleText}
+                  />
+                )}
+                {stat.changed?.was ? (
+                  <Text as="span" size="xs" color="muted" weight="regular">
+                    {" "}
+                    (w podręczniku: {stat.changed.was})
+                  </Text>
+                ) : null}
               </dd>
             </div>
           ))}
         </dl>
       ) : null}
 
-      {text.prose || !ability.quest ? (
-        <div className={s.prose}>
-          {text.prose ? (
-            <FormulaText
-              text={text.prose}
-              chanceBonuses={derived?.chanceBonuses}
-              values={values}
-              renderText={renderDamageTags}
-            />
-          ) : (
-            "Brak opisu."
-          )}
-        </div>
-      ) : null}
+      {prose || tables ? (
+        <AbilityProse
+          text={prose}
+          tables={tables}
+          chanceBonuses={derived?.chanceBonuses}
+          values={values}
+          className={s.prose}
+        />
+      ) : text.prose || ability.quest ? null : (
+        <p className={s.prose}>Brak opisu.</p>
+      )}
       {ability.quest ? <AbilityQuest quest={ability.quest} /> : null}
       {derived ? (
         <AbilityModifications modifications={derived.modifications} />

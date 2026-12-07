@@ -10,7 +10,10 @@ import {
 } from "@/lib/shortcutText";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
 
-export type FormulaValues = Partial<Record<ShortcutToken, number>>;
+export type FormulaValues = Partial<Record<ShortcutToken, number>> & {
+  /** Success chance of each skill with one tested characteristic, by name ("Ukrycie + 10"). */
+  skillChances?: Readonly<Record<string, number>>;
+};
 
 /** One term of a formula chain, in source order. `sign` is the operator before it. */
 export type FormulaTerm =
@@ -53,9 +56,12 @@ export type FormulaSegment =
 const TOKENS = [...CHARACTERISTICS, "MBB", "MBS", "SM", "UM"].join("|");
 // "1/5 poziomu": the character's level, unless the text says it is the target's ("poziomu celu").
 const LEVEL = "[Pp]oziomu(?!\\s*(?:celu|wroga|przeciwnika|istoty))";
+// "60+poziom": the whole level.
+const WHOLE_LEVEL =
+  "[Pp]oziom(?!\\p{L})(?!\\s*(?:celu|wroga|przeciwnika|istoty))";
 // A plain number must not be the numerator of a fraction the parser doesn't know ("… + 1/10 wagi").
 const NUMBER = "\\d+(?:[.,]\\d+)?(?!\\/\\d+\\s*\\p{L})";
-const TERM = `(?:\\d+\\s*\\/\\s*\\d+\\s*(?:${TOKENS}|${LEVEL})|\\d+d\\d+|${NUMBER}|(?:${TOKENS}))`;
+const TERM = `(?:\\d+\\s*\\/\\s*\\d+\\s*(?:${TOKENS}|${LEVEL})|\\d+d\\d+|${NUMBER}|${WHOLE_LEVEL}|(?:${TOKENS}))`;
 // A chain of terms joined by +/-; refined below to require at least one character-dependent term.
 const CHAIN = new RegExp(
   `(?<![\\p{L}\\d/])${TERM}(?:\\s*[+-]\\s*${TERM})*(?![\\p{L}\\d])`,
@@ -63,7 +69,7 @@ const CHAIN = new RegExp(
 );
 const TERM_SPLIT = new RegExp(`([+-])?\\s*(${TERM})`, "gu");
 const FRACTION = new RegExp(`^(\\d+)\\/(\\d+)(${TOKENS}|[Pp]oziomu)$`);
-const BARE = new RegExp(`^(?:${TOKENS})$`);
+const BARE = new RegExp(`^(?:${TOKENS}|[Pp]oziom)$`);
 const DICE = /^\d+d\d+$/;
 
 export const tokenLabel = (token: ShortcutToken): string =>
@@ -75,11 +81,15 @@ function evalChain(
   raw: string,
   values: FormulaValues,
   standalone: boolean,
-): FormulaSegment | null {
-  let constant = 0;
+  /** A value already known (a skill's chance) the chain adds to. */
+  lead?: { label: string; value: number },
+): Extract<FormulaSegment, { type: "formula" }> | null {
+  let constant = lead?.value ?? 0;
   const dice: string[] = [];
-  const terms: FormulaTerm[] = [];
-  let dependent = false;
+  const terms: FormulaTerm[] = lead
+    ? [{ kind: "bonus", sign: 1, ...lead }]
+    : [];
+  let dependent = Boolean(lead);
   for (const m of raw.matchAll(TERM_SPLIT)) {
     const sign = m[1] === "-" ? -1 : 1;
     const t = m[2]!.replace(/\s/g, "");
@@ -106,7 +116,7 @@ function evalChain(
       });
       dependent = true;
     } else if (BARE.test(t)) {
-      const token = t as ShortcutToken;
+      const token = (/^poziom$/i.test(t) ? "LVL" : t) as ShortcutToken;
       const base = values[token];
       if (base === undefined) return null;
       constant += sign * base;
@@ -152,6 +162,38 @@ function evalChain(
 const CHANCE_LINE = /(?<=^|[\s.;,])([ \t]*Szansa[ \t]*:[ \t]*)(.+)$/gmu;
 const CERTAIN = /^pewn/i;
 
+/** "Ukrycie + 10", "„Sztuki Walki” +10", "Pierwsza Pomoc & Medycyna + 20": a skill, then a chain. */
+const SKILL_CHANCE =
+  /^(?:umiejętność\s+)?[„"”]?(\p{Lu}[\p{L} &]*\p{L})[”"]?\s*(?:([+-].*))?$/u;
+
+const skillNameKey = (name: string) =>
+  name
+    .replace(/\s*&\s*/g, " i ")
+    .trim()
+    .toLocaleLowerCase("pl");
+
+/** A chance based on a skill, when the character's chance in that skill is one number. */
+function skillChanceSegment(
+  value: string,
+  values: FormulaValues,
+): Extract<FormulaSegment, { type: "formula" }> | null {
+  const match = SKILL_CHANCE.exec(value.trim());
+  if (!match || !values.skillChances) return null;
+  const key = skillNameKey(match[1]!);
+  const [label, chance] =
+    Object.entries(values.skillChances).find(
+      ([name]) => skillNameKey(name) === key,
+    ) ?? [];
+  if (label === undefined || chance === undefined) return null;
+  const rest = match[2] ?? "";
+  CHAIN.lastIndex = 0;
+  const readable = CHAIN.exec(`0${rest}`)?.[0] === `0${rest}`;
+  CHAIN.lastIndex = 0;
+  if (!readable) return null;
+  const segment = evalChain(rest, values, true, { label, value: chance });
+  return segment && { ...segment, text: value.trim() };
+}
+
 const signedNumber = (n: number) => (n < 0 ? ` - ${-n}` : ` + ${n}`);
 
 /**
@@ -194,6 +236,17 @@ function chanceSegment(
       };
     }
   }
+  const skill = skillChanceSegment(normalized, values);
+  if (skill)
+    return {
+      segment: {
+        ...skill,
+        text: value.trim(),
+        result: String(roundDown(Number(skill.result) + bonusTotal)),
+        terms: [...skill.terms, ...bonusTerms],
+      },
+      rest: "",
+    };
   const raw = value.trim();
   return {
     segment: {
@@ -216,8 +269,12 @@ export function resolveChance(
   chanceBonuses: readonly ChanceBonus[] = [],
 ): FormulaSegment[] {
   const bonuses = chanceBonuses.filter((bonus) => bonus.amount !== 0);
-  if (!bonuses.length || CERTAIN.test(value.trim()))
-    return resolveFormulas(value, values, true);
+  if (!bonuses.length || CERTAIN.test(value.trim())) {
+    const skill = skillChanceSegment(value.replace(/[–—]/g, "-"), values);
+    return skill
+      ? [{ ...skill, text: value.trim() }]
+      : resolveFormulas(value, values, true);
+  }
   const { segment, rest } = chanceSegment(value, values, bonuses);
   return rest ? [segment, ...resolveFormulas(rest, values)] : [segment];
 }

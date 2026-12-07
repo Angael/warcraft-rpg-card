@@ -62,7 +62,7 @@
 
 .prose {
   max-width: 70ch;
-  white-space: pre-line;
+  margin: 0;
   line-height: 1.6;
   color: var(--text-secondary);
 }

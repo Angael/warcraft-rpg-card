@@ -99,7 +99,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Prowokujący Okrzyk",
       page: 258,
-      text: "Wszyscy wrogowie w zostają sprowokowani.",
+      text: "Wszyscy wrogowie w zasięgu zostają sprowokowani.",
       circle: 1,
       activation: "aktywna",
       fields: {

@@ -79,8 +79,14 @@ const data: SchoolFile = {
       fields: {
         Typ: "[[pułapka|keyword:pulapka]], [[natychmiastowe|keyword:natychmiastowe]]",
         Obrażenia: "1d10+4 [Ogień]",
-        "Czas rzucania": "0,5 tury Czas wykonania: 15 minut",
+        "Czas rzucania": "0,5 tury",
+        "Czas wykonania": "15 minut",
         Szansa: "pewne",
+      },
+      mechanics: {
+        castTime: {
+          turns: 0.5,
+        },
       },
     },
     {
@@ -220,8 +226,14 @@ const data: SchoolFile = {
       fields: {
         Typ: "[[pułapka|keyword:pulapka]], [[natychmiastowe|keyword:natychmiastowe]], [[spętanie|keyword:spetanie]], [[prawdziwe|keyword:prawdziwe]]",
         Obrażenia: "1d4+2 [Lód]",
-        "Czas rzucania": "0,5 tury Czas wykonania: 15 minut",
+        "Czas rzucania": "0,5 tury",
+        "Czas wykonania": "15 minut",
         Szansa: "pewne",
+      },
+      mechanics: {
+        castTime: {
+          turns: 0.5,
+        },
       },
     },
     {
@@ -343,7 +355,8 @@ const data: SchoolFile = {
         Typ: "[[pułapka|keyword:pulapka]], [[natychmiastowe|keyword:natychmiastowe]], obrażenia w czasie (3), [[prawdziwe|keyword:prawdziwe]]",
         "Obrażenia (pierwotne)": "1d6+1/5 poziomu [Natura]",
         "Obrażenia (w czasie)": "1d4+1/5 poziomu [Natura]",
-        "Czas rzucania": "0,5 tury Czas wykonania: 30 minut",
+        "Czas rzucania": "0,5 tury",
+        "Czas wykonania": "30 minut",
         Szansa: "pewne",
       },
       requirementRules: [
@@ -354,6 +367,11 @@ const data: SchoolFile = {
           },
         ],
       ],
+      mechanics: {
+        castTime: {
+          turns: 0.5,
+        },
+      },
     },
     {
       id: "ability:przetrwanie:furia_mangusty",
@@ -380,7 +398,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Mistrz Pułapek Miotanych",
       page: 277,
-      text: "Zwiększa szansę na sukces rzutu pułapką o +10. Jeśli rzut wykonano przynajmniej z 3 stopniami sukcesu, obrażenia pułapki przy trafieniu celu rosną o +1d4 (wzrost obrażeń nie dotyczy obrażeń w czasie). Awanse (3): zwiększa zasięg rzutu pułapką o +2 j. Awanse (6): zwiększa szansę na sukces rzutu pułapką o dodatkowe +5. Rzuty wykonane z przynajmniej 5 stopniami sukcesu zadają dodatkowo +1d4 obrażeń (wzrost obrażeń nie dotyczy obrażeń w czasie).",
+      text: "Zwiększa szansę na sukces rzutu pułapką o +10. Jeśli rzut wykonano przynajmniej z 3 stopniami sukcesu, obrażenia pułapki przy trafieniu celu rosną o +1d4 (wzrost obrażeń nie dotyczy obrażeń w czasie).\n\n### Awanse (3)\n\nzwiększa zasięg rzutu pułapką o +2 j.\n\n### Awanse (6)\n\nzwiększa szansę na sukces rzutu pułapką o dodatkowe +5. Rzuty wykonane z przynajmniej 5 stopniami sukcesu zadają dodatkowo +1d4 obrażeń (wzrost obrażeń nie dotyczy obrażeń w czasie).",
       circle: 3,
       activation: "pasywna",
       puCost: 2,

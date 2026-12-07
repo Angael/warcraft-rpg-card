@@ -35,6 +35,18 @@ export interface SpellStats {
   rest: AbilityTextStat[];
 }
 
+/** Too long for the narrow column even when wrapped. */
+const LONG_SIDE_VALUE = 28;
+
+/**
+ * "6 Energii + 3 Energii za każdą turę" → "6 Energii", "1 tura (aktywacja i …)" → "1 tura".
+ * None when a second cost follows ("1 Energii + 1 Punkt Przygotowania"): the column shows it all.
+ */
+const leadOf = (value: string) =>
+  /^([^,]+?)\s*(?:\((?!.*\), \d+ \p{L}+$)|;|\+\s*\d+\s+(?!Punkt)\p{L}{4,})/u.exec(
+    value,
+  )?.[1];
+
 export const splitSpellStats = (stats: AbilityTextStat[]): SpellStats => {
   const out: SpellStats = { side: {}, rest: [] };
   for (const stat of stats) {
@@ -42,8 +54,15 @@ export const splitSpellStats = (stats: AbilityTextStat[]): SpellStats => {
     const field = FIELD_BY_LABEL[label];
     if (label === "szansa" && !out.chance) out.chance = stat;
     else if (label === "typ" && !out.type) out.type = stat;
-    else if (field && !out.side[field]) out.side[field] = stat;
-    else out.rest.push(stat);
+    else if (field && !out.side[field]) {
+      // A long value shows its lead in the column and its whole wording under the prose.
+      const lead =
+        stat.value.length > LONG_SIDE_VALUE ? leadOf(stat.value) : undefined;
+      out.side[field] = lead
+        ? { ...stat, value: lead, full: stat.value }
+        : stat;
+      if (lead) out.rest.push(stat);
+    } else out.rest.push(stat);
   }
   return out;
 };
@@ -58,6 +77,22 @@ export const withRangeUnit = (value: string) =>
   /\d/.test(value) && /^[\d\s,.+\-/A-Z]+$/.test(value.trim())
     ? `${value.trim()} j.`
     : value;
+
+const COUNT_WORDS: Record<string, string> = {
+  dwie: "2",
+  dwa: "2",
+  trzy: "3",
+  cztery: "4",
+  pięć: "5",
+};
+
+/** "raz na 5 tur" fits the column as "5 tur", "raz na dwie tury" as "2 tury"; the tooltip keeps the wording. */
+export const shortCooldown = (value: string) =>
+  value
+    .replace(/^raz na (\p{L}+)(?= )/u, (whole, word: string) =>
+      COUNT_WORDS[word] ? `raz na ${COUNT_WORDS[word]}` : whole,
+    )
+    .replace(/^raz na (?=\d)/, "");
 
 export const isEmptyValue = (value?: string) =>
   !value || /^(brak|-|—)$/i.test(value.trim());
@@ -94,10 +129,14 @@ const RESOURCE_MATCH: [ResourceKey, RegExp][] = [
 export interface CostPart {
   /** The whole part as printed ("4 Energii"). */
   text: string;
-  /** The amount alone ("4"), when the part names a known resource. */
+  /** The amount alone ("4"), when the part is only an amount of a known resource. */
   amount?: string;
   resource: ResourceKey;
 }
+
+/** Nothing after the resource's name ("1 Punkt Przygotowania"), unlike "3 Energii za turę". */
+const isPlainAmount = (text: string, amount: string) =>
+  /^(?:punkt\p{L}* )?\p{L}+$/iu.test(text.slice(amount.length).trim());
 
 /** "4 Energii, 2 Kondycji, 1 Punkt Przygotowania": one part per resource. */
 export const splitCost = (value: string): CostPart[] =>
@@ -114,7 +153,9 @@ export const splitCost = (value: string): CostPart[] =>
       return {
         text,
         resource,
-        ...(amount && resource !== "other" ? { amount: amount.trim() } : {}),
+        ...(amount && resource !== "other" && isPlainAmount(text, amount)
+          ? { amount: amount.trim() }
+          : {}),
       };
     });
 

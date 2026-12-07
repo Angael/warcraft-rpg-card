@@ -139,19 +139,10 @@
   --fact-tone: var(--tone-magic);
 }
 
-/* More to the cost than the shown amount: the tooltip has the full text. */
-.factMore {
-  margin-left: 2px;
-  color: var(--text-faint);
-  font-weight: 600;
-}
-
-/* One line per row: long values end in an ellipsis, the tooltip has the whole text. */
+/* Long values wrap: a player must read them without opening a tooltip. */
 .factValue {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .srOnly {
@@ -243,7 +234,6 @@
   font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--text-secondary);
-  white-space: pre-wrap;
 }
 
 .battle .prose {
@@ -298,8 +288,12 @@
 
 @media (max-width: 480px) {
   .side {
-    width: 92px;
+    width: 100px;
     padding-inline: 6px;
+  }
+
+  .fact {
+    padding-inline: 0;
   }
 
   .main {

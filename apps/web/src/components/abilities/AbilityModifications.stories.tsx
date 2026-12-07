@@ -52,4 +52,3 @@ export const Unapplied: Story = {
     ],
   },
 };
-export const Compact: Story = { args: { compact: true } };

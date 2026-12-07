@@ -299,9 +299,19 @@ const data: ClassFile = {
           activation: "aktywna",
           fields: {
             Typ: "wzmocnienie strzału",
-            "Czas rzucania": "darmowe; Koszt 4 Energii",
+            "Czas rzucania": "darmowe",
+            Koszt: "4 Energii",
           },
           mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 4,
+              },
+            ],
+            castTime: {
+              free: true,
+            },
             cooldown: {
               every: 4,
               unit: "turn",
