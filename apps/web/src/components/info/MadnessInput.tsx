@@ -6,17 +6,16 @@
  * editable while collapsed, `MadnessMeter` (bar + milestones + penalties) in the body.
  */
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { Badge, IconButton, Text, Tooltip } from "@/ui";
-import { Minus, Plus } from "lucide-react";
+import { Badge, NumberStepper, Text, Tooltip } from "@/ui";
 import s from "./MadnessInput.module.css";
 
 const BASE_INSANITY_THRESHOLD = 100;
 
 const MILESTONES = [
   { value: 33, label: "Mania" },
-  { value: 66, label: "2 Manie / choroba" },
+  { value: 66, label: "2 Manie", more: " / choroba" },
   { value: BASE_INSANITY_THRESHOLD, label: "Próg Obłędu" },
-] as const;
+] satisfies { value: number; label: string; more?: string }[];
 
 type MadnessTone = "success" | "warning" | "accent" | "danger";
 
@@ -27,50 +26,25 @@ function madnessTone(value: number): MadnessTone {
   return "success";
 }
 
-const clampPoints = (next: number) => Math.max(0, Math.floor(next || 0));
-
 interface MadnessProps {
   value: number;
   onChange: (value: number) => void;
 }
 
-/** − [value] + stepper for the tile header. */
+/** − value + stepper for the tile header; the number takes the colour of its milestone. */
 export function MadnessField({ value, onChange }: MadnessProps) {
   return (
-    <div className={s.field} data-tone={madnessTone(value)}>
-      <IconButton
-        variant="subtle"
-        tone="neutral"
-        size="sm"
-        tooltip="−1 Szaleństwa"
-        disabled={value <= 0}
-        onClick={() => onChange(clampPoints(value - 1))}
-      >
-        <Minus size={14} />
-      </IconButton>
-      <Tooltip label={GAME_TOOLTIPS.szalenstwo} width={460}>
-        <input
-          className={s.input}
-          type="number"
-          inputMode="numeric"
+    <Tooltip label={GAME_TOOLTIPS.szalenstwo} width={460}>
+      <span>
+        <NumberStepper
+          label="Szaleństwo"
           min={0}
-          step={1}
-          aria-label="Szaleństwo"
           value={value}
-          onChange={(e) => onChange(clampPoints(Number(e.currentTarget.value)))}
-          onFocus={(e) => e.currentTarget.select()}
+          onChange={onChange}
+          tone={madnessTone(value)}
         />
-      </Tooltip>
-      <IconButton
-        variant="subtle"
-        tone="neutral"
-        size="sm"
-        tooltip="+1 Szaleństwa"
-        onClick={() => onChange(clampPoints(value + 1))}
-      >
-        <Plus size={14} />
-      </IconButton>
-    </div>
+      </span>
+    </Tooltip>
   );
 }
 
@@ -105,6 +79,7 @@ export function MadnessMeter({ value }: Pick<MadnessProps, "value">) {
             style={{ left: `${m.value}%` }}
           >
             {m.value} · {m.label}
+            {m.more ? <span className={s.more}>{m.more}</span> : null}
           </Text>
         ))}
       </div>

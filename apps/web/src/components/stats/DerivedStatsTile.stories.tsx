@@ -2,7 +2,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ReactNode, useLayoutEffect } from "react";
-import { DefenseReactionsTile } from "./DefenseReactionsTile";
+import { DerivedStatsTile } from "./DerivedStatsTile";
 
 function VeteranFixture({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
@@ -25,9 +25,9 @@ function VeteranFixture({ children }: { children: ReactNode }) {
 }
 
 const meta = {
-  title: "Composites/Defense Reactions",
-  component: DefenseReactionsTile,
-} satisfies Meta<typeof DefenseReactionsTile>;
+  title: "Sheet/Derived Stats",
+  component: DerivedStatsTile,
+} satisfies Meta<typeof DerivedStatsTile>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -7,6 +7,8 @@ export * from "./Dialog";
 export * from "./IconMark";
 export * from "./Chip";
 export * from "./Table";
+export * from "./NumberInput";
+export * from "./Popover";
 export * from "./Progress";
 export * from "./Textarea";
 export { TONES, color, cx, spacing } from "./styleProps";

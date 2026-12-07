@@ -1,5 +1,10 @@
+/**
+ * Why: every component of every characteristic in one editable grid (base, development, EQ, temporary).
+ * Use in: the "Edytuj cechy" dialog of CharacteristicsTile. The page itself shows only totals.
+ */
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
@@ -10,7 +15,6 @@ import {
   Stack,
   Text,
 } from "@/ui";
-import { useMediaQuery } from "@mantine/hooks";
 
 const COLUMNS: LegendGridColumn[] = [
   { key: "base", label: "Baza", variant: "numeric" },
@@ -26,7 +30,7 @@ const COLUMNS: LegendGridColumn[] = [
     key: "total",
     label: "Łączna",
     variant: "priority",
-    width: "64px",
+    width: "56px",
   },
 ];
 
@@ -147,8 +151,8 @@ export function CharacteristicsGrid() {
       <LegendInputGrid
         columns={COLUMNS}
         rows={rows}
-        legendColumnWidth="96px"
-        minTableWidth="410px"
+        legendColumnWidth={isMobile ? "44px" : "110px"}
+        minTableWidth={isMobile ? "0px" : "410px"}
       />
       <Text size="xs" color="muted">
         Rozwój cech (progi): {characteristicCostCaption}. Maksymalnie 20.

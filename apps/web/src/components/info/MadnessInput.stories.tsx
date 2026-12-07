@@ -1,4 +1,4 @@
-import { SimpleGrid, Stack, Textarea, UiTile } from "@/ui";
+import { SimpleGrid, Stack, TextPad, UiTile } from "@/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
@@ -15,15 +15,19 @@ function MadnessTile({ initial }: { initial: number }) {
       <Stack gap="md">
         <MadnessMeter value={value} />
         <SimpleGrid minColWidth={240}>
-          <Textarea
+          <TextPad
             label="Fobie"
-            placeholder="Opisz fobie postaci..."
-            minRows={2}
+            placeholder="Brak"
+            minRows={1}
+            value=""
+            onChange={() => {}}
           />
-          <Textarea
+          <TextPad
             label="Manie"
-            placeholder="Opisz manie postaci..."
-            minRows={2}
+            placeholder="Brak"
+            minRows={1}
+            value=""
+            onChange={() => {}}
           />
         </SimpleGrid>
       </Stack>

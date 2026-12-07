@@ -8,8 +8,16 @@ import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { isClassId } from "@/types/enums";
-import { Badge, Chip, Group, Stack, Text, Tooltip, UiTile } from "@/ui";
-import { NumberInput } from "@mantine/core";
+import {
+  Badge,
+  Chip,
+  Group,
+  NumberStepper,
+  Stack,
+  Text,
+  Tooltip,
+  UiTile,
+} from "@/ui";
 import { WandSparkles } from "lucide-react";
 import { memo } from "react";
 
@@ -92,27 +100,18 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
           <Text size="sm" color="muted" style={{ whiteSpace: "nowrap" }}>
             Bonus z ekwipunku
           </Text>
-          <NumberInput
-            value={bumBonusFromEquipment}
+          <NumberStepper
+            label="Bonus UM z ekwipunku"
             min={0}
-            step={1}
-            size="xs"
-            w={72}
-            onChange={(value) =>
-              updateBumBonusFromEquipment(Number(value) || 0)
-            }
-            styles={{
-              input: {
-                textAlign: "center",
-              },
-            }}
+            value={bumBonusFromEquipment}
+            onChange={updateBumBonusFromEquipment}
           />
         </Group>
 
         <div
           style={{
-            borderTop: "1px solid var(--mantine-color-default-border)",
-            paddingTop: "var(--mantine-spacing-xs)",
+            borderTop: "1px solid var(--border)",
+            paddingTop: "var(--sp-xs)",
             marginTop: 2,
           }}
         >

@@ -224,12 +224,17 @@
     --legend-grid-name-font-size: 0.66rem;
   }
 
-  .legend-grid {
-    min-width: max(560px, var(--legend-grid-min-width));
+  .legend-grid thead th {
+    padding-inline: 2px;
   }
 
   .legend-grid__row-legend,
   .legend-grid__corner {
-    width: calc(var(--legend-grid-legend-width) - 24px);
+    padding-inline: 8px;
+  }
+
+  .legend-grid__input,
+  .legend-grid__readonly {
+    padding-inline: 2px;
   }
 }

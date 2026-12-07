@@ -342,9 +342,18 @@ export const SkillsTable = memo(function SkillsTable({
     });
 
   const selectedCategories = new Set<SkillCategory>(categories);
+  // Phones: what fits the width; effects only when asked for (then the table scrolls sideways).
   const skillColumns = isMobile
-    ? SKILL_COLUMNS.filter((column) => column.key !== "bonus")
+    ? SKILL_COLUMNS.filter(
+        ({ key }) =>
+          key === "rank" ||
+          key === "chance" ||
+          (key === "effect" && showUnlearnedEffects),
+      )
     : SKILL_COLUMNS;
+  const minSkillTableWidth =
+    isMobile && !showUnlearnedEffects ? "0px" : "620px";
+  const legendColumnWidth = isMobile ? "150px" : "190px";
   const showBattle = selectedCategories.has("battle");
   const showBasic = selectedCategories.has("basic");
   const showAdvanced = selectedCategories.has("advanced");
@@ -381,8 +390,8 @@ export const SkillsTable = memo(function SkillsTable({
             cornerLabel="Nazwa"
             columns={skillColumns}
             rows={toRows(BATTLE_SKILLS)}
-            minTableWidth="620px"
-            legendColumnWidth="190px"
+            minTableWidth={minSkillTableWidth}
+            legendColumnWidth={legendColumnWidth}
           />
           <Text size="xs" color="muted">
             {formatRankCostsCaption(
@@ -399,8 +408,8 @@ export const SkillsTable = memo(function SkillsTable({
             cornerLabel="Nazwa"
             columns={skillColumns}
             rows={toRows(BASIC_SKILLS)}
-            minTableWidth="620px"
-            legendColumnWidth="190px"
+            minTableWidth={minSkillTableWidth}
+            legendColumnWidth={legendColumnWidth}
           />
           <Text size="xs" color="muted">
             {formatRankCostsCaption(
@@ -420,8 +429,8 @@ export const SkillsTable = memo(function SkillsTable({
             cornerLabel="Nazwa"
             columns={ADVANCED_COLUMNS}
             rows={toAdvancedRows(ADVANCED_SKILLS)}
-            minTableWidth="500px"
-            legendColumnWidth="190px"
+            minTableWidth={isMobile ? "0px" : "500px"}
+            legendColumnWidth={legendColumnWidth}
           />
           <Text size="xs" color="muted">
             {formatRankCostsCaption(
