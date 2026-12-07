@@ -21,7 +21,9 @@ export function AlchemyBrewDialog({
   const alchemy = useCharacterStore((state) => state.character.alchemy);
   const brewRecipe = useCharacterStore((state) => state.brewAlchemyRecipe);
   const [quantity, setQuantity] = useState(1);
-  const [feedback, setFeedback] = useState("");
+  const [result, setResult] = useState<ReturnType<typeof brewRecipe> | null>(
+    null,
+  );
 
   const recipe = useMemo(
     () => (recipeId ? ALCHEMY_RECIPES_BY_ID[recipeId] : null),
@@ -31,7 +33,7 @@ export function AlchemyBrewDialog({
   useEffect(() => {
     if (!opened) return;
     setQuantity(1);
-    setFeedback("");
+    setResult(null);
   }, [opened]);
 
   if (!recipe) return null;
@@ -97,25 +99,17 @@ export function AlchemyBrewDialog({
 
           <Button
             disabled={!hasEnoughIngredients}
-            onClick={() => {
-              const result = brewRecipe(recipe.id, quantity);
-              setFeedback(
-                result.success
-                  ? "Warzenie zakończone powodzeniem."
-                  : (result.error ?? "Nie udało się uwarzyć mikstury."),
-              );
-            }}
+            onClick={() => setResult(brewRecipe(recipe.id, quantity))}
           >
             Uwarz
           </Button>
         </Group>
 
-        {feedback ? (
-          <Text
-            size="sm"
-            color={feedback.includes("powodzeniem") ? "success" : "danger"}
-          >
-            {feedback}
+        {result ? (
+          <Text size="sm" color={result.success ? "success" : "danger"}>
+            {result.success
+              ? "Warzenie zakończone powodzeniem."
+              : (result.error ?? "Nie udało się uwarzyć mikstury.")}
           </Text>
         ) : null}
       </Stack>
