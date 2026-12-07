@@ -45,6 +45,22 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentAlternative",
+              level: 10,
+              grants: [
+                {
+                  kind: "schoolCircle",
+                  schoolId: "abilitySchool:ksiega_pojedynkow",
+                  circle: 3,
+                },
+                {
+                  kind: "schoolChance",
+                  schoolId: "abilitySchool:ksiega_pojedynkow",
+                  amount: 5,
+                },
+              ],
+            },
+            {
               kind: "ability",
               abilityId: "ability:ksiega_pojedynkow:temperament",
             },

@@ -51,6 +51,12 @@ const referencedIds = (grants: readonly Grant[]): string[] =>
       ids.push(
         ...referencedIds(grant.options.flatMap((option) => option.grants)),
       );
+    if (grant.kind === "talentAlternative")
+      ids.push(...referencedIds(grant.grants));
+    if (grant.kind === "talentOption") {
+      ids.push(...grant.talentIds);
+      if (grant.replaces) ids.push(grant.replaces);
+    }
     if (
       grant.kind === "ability" ||
       grant.kind === "abilityOrPoints" ||

@@ -284,6 +284,12 @@ const data: PathFile = {
           text: "otrzymujesz talent „Mechanizm: Stacja Automatycznego Ostrzału”. Stacja ta zadaje obrażenia magiczne [Fel] na obszarze 2x2 j. Nie otrzymujesz kolejnego talentu na poziomie 20-tym.",
           classPathId: "classPath:majster:inzynieria_plonacego_legionu",
           level: 18,
+          grants: [
+            {
+              kind: "talentLoss",
+              levels: [20],
+            },
+          ],
         },
       ],
     },

@@ -9,7 +9,10 @@ import {
   handbookAbility,
   handbookSchool,
 } from "@/domain/abilities/handbookAbilities";
-import { handbookGrantsFor } from "@/domain/engine/handbookGrants";
+import {
+  handbookGrantsFor,
+  talentAlternativeFor,
+} from "@/domain/engine/handbookGrants";
 import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import {
@@ -101,6 +104,28 @@ const summarizeEffect = (
         {
           label: `${abilityName(grant.abilityId)} (jeśli już masz: ${grant.amount} ${POOL_LABEL[grant.pool]})`,
           abilityId: grant.abilityId,
+        },
+      ];
+    case "talentOption":
+      return [
+        {
+          label: `Talent ${grant.level} poz.: możesz wybrać ${grant.talentIds.map(abilityName).join(", ")}`,
+        },
+      ];
+    case "talentAlternative": {
+      const labels = talentAlternativeSummaries(entryId, picks).map(
+        ({ label }) => label,
+      );
+      return [
+        { label: `Zamiast talentu ${grant.level} poz.: ${labels.join(", ")}` },
+      ];
+    }
+    case "talentLoss":
+      return [
+        {
+          label: grant.levels
+            .map((level) => `Bez talentu na poz. ${level}`)
+            .join(", "),
         },
       ];
     case "choice": {
@@ -201,6 +226,15 @@ export const grantSummaries = (
     summarize(entryId, grant, picks),
   );
 
+/** Only the effects gained when this path option is selected in place of a talent. */
+export const talentAlternativeSummaries = (
+  entryId: string,
+  picks: Readonly<Record<string, string>> = {},
+): GrantSummary[] =>
+  talentAlternativeFor(entryId)?.grants.flatMap((grant) =>
+    summarize(entryId, grant, picks),
+  ) ?? [];
+
 export interface PickSlot {
   /** `choiceKey(entryId, choiceId)`: where the pick is saved (`character.grantChoices`). */
   key: string;
@@ -212,8 +246,11 @@ export interface PickSlot {
  * The picks a path option or talent needs once taken: "+N do wybranej Cechy" (any
  * characteristic) and grant choices ("Do wyboru: …").
  */
-export const pickSlotsOf = (entryId: string): PickSlot[] =>
-  handbookGrantsFor(entryId).flatMap((grant): PickSlot[] => {
+export const pickSlotsOf = (entryId: string, alternative = false): PickSlot[] =>
+  (alternative
+    ? (talentAlternativeFor(entryId)?.grants ?? [])
+    : handbookGrantsFor(entryId)
+  ).flatMap((grant): PickSlot[] => {
     if (grant.kind === "characteristicChoice")
       return [
         {

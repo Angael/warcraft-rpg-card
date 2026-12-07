@@ -45,6 +45,11 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:mag:10:specjalizacja_w_magii_ognia"],
+            },
+            {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_ognia",
             },
@@ -157,6 +162,48 @@ const data: PathFile = {
           classPathId: "classPath:druid:druid_plomieni",
           level: 7,
           grants: [
+            {
+              kind: "choice",
+              id: "extra_talent",
+              options: [
+                {
+                  id: "kirys",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:mag:5:kirys",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_w_rozdzkach",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:mag:5:mistrzostwo_w_rozdzkach",
+                    },
+                  ],
+                },
+                {
+                  id: "tajemny_intelekt",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:mag:5:tajemny_intelekt",
+                    },
+                  ],
+                },
+                {
+                  id: "ognisty_pocisk",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:mag:5:ognisty_pocisk",
+                    },
+                  ],
+                },
+              ],
+            },
             {
               kind: "points",
               pool: "generalPu",

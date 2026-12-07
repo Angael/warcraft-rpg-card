@@ -177,6 +177,48 @@ const data: PathFile = {
           grants: [
             {
               kind: "choice",
+              id: "extra_talent",
+              options: [
+                {
+                  id: "energia_z_pustki",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:kaplan:5:energia_z_pustki",
+                    },
+                  ],
+                },
+                {
+                  id: "swiety_pospiech",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:kaplan:5:swiety_pospiech",
+                    },
+                  ],
+                },
+                {
+                  id: "ukoronowanie_wiary",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:kaplan:5:ukoronowanie_wiary",
+                    },
+                  ],
+                },
+                {
+                  id: "wiara_moja_tarcza",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:kaplan:5:wiara_moja_tarcza",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              kind: "choice",
               id: "ksiega",
               options: [
                 {

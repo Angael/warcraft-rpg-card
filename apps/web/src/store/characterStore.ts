@@ -47,7 +47,16 @@ import {
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { pathLevelEntry, talentLevelsOf } from "@/domain/engine/progression";
+import {
+  handbookGrantsFor,
+  talentAlternativeFor,
+} from "@/domain/engine/handbookGrants";
+import {
+  grantedPathOptionIds,
+  pathLevelEntry,
+  pathLevelsOf,
+  talentLevelsOf,
+} from "@/domain/engine/progression";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
@@ -83,6 +92,7 @@ import type {
   Resource,
   Weapon,
 } from "@/types/schemas";
+import { choiceKey } from "@wrpg/handbook";
 import { produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -225,6 +235,19 @@ interface CharacterState {
   ) => Promise<{ success: boolean; error?: string }>;
   resetCharacter: () => void;
 }
+
+/** Talent picks an option contributes, independent of when its path level is reached. */
+const offeredTalentIds = (optionId: string): string[] =>
+  handbookGrantsFor(optionId).flatMap((grant) => {
+    if (grant.kind === "talentOption") return grant.talentIds;
+    if (grant.kind === "talentAlternative") return [optionId];
+    return [];
+  });
+
+const alternativeChoiceKeys = (entryId: string): string[] =>
+  talentAlternativeFor(entryId)?.grants.flatMap((grant) =>
+    grant.kind === "characteristicChoice" ? [choiceKey(entryId, grant.id)] : [],
+  ) ?? [];
 
 export const useCharacterStore = create<CharacterState>()(
   persist(
@@ -605,20 +628,63 @@ export const useCharacterStore = create<CharacterState>()(
           grantChoices: Record<string, string> = {},
         ) =>
           updateDerivedCharacter((character) => {
-            const levelOptions = new Set(
-              pathLevelEntry(pathLevelId)?.options ?? [],
+            const level = pathLevelEntry(pathLevelId);
+            if (!level) return character;
+            const levelOptions = new Set(level.options);
+            const nextPathIds =
+              level.choose === undefined
+                ? character.pathOptionIds
+                : [
+                    ...character.pathOptionIds.filter(
+                      (id) => !levelOptions.has(id),
+                    ),
+                    ...optionIds,
+                  ];
+            const automaticIds = pathLevelsOf(character.pathId)
+              .filter(({ choose }) => choose === undefined)
+              .flatMap(({ options }) => options);
+            const remainingOptions = new Set([...automaticIds, ...nextPathIds]);
+            const removedOffers = new Set(
+              character.pathOptionIds
+                .filter(
+                  (id) => levelOptions.has(id) && !remainingOptions.has(id),
+                )
+                .flatMap(offeredTalentIds),
             );
-            const nextChoices = { ...(character.grantChoices ?? {}) };
-            for (const key of Object.keys(nextChoices))
-              if (levelOptions.has(key.split("/")[0])) delete nextChoices[key];
+            const remainingOffers = new Set([
+              ...talentLevelsOf(
+                character.classId,
+                character.pathId,
+                [],
+              ).flatMap(({ talentIds }) => talentIds),
+              ...[...remainingOptions].flatMap(offeredTalentIds),
+            ]);
+            const removedTalents = new Set(
+              character.talentIds.filter(
+                (id) => removedOffers.has(id) && !remainingOffers.has(id),
+              ),
+            );
+            const retainedAlternativeChoices = new Set(
+              level.options
+                .filter((id) => remainingOptions.has(id))
+                .flatMap(alternativeChoiceKeys),
+            );
+            const nextChoices = { ...character.grantChoices };
+            for (const key of Object.keys(nextChoices)) {
+              const entryId = key.split("/")[0]!;
+              if (
+                removedTalents.has(entryId) ||
+                (levelOptions.has(entryId) &&
+                  !retainedAlternativeChoices.has(key))
+              )
+                delete nextChoices[key];
+            }
             return {
               ...character,
-              pathOptionIds: [
-                ...(character.pathOptionIds ?? []).filter(
-                  (id) => !levelOptions.has(id),
-                ),
-                ...optionIds,
-              ],
+              pathOptionIds: nextPathIds,
+              talentIds: character.talentIds.filter(
+                (id) => !removedTalents.has(id),
+              ),
               grantChoices: { ...nextChoices, ...grantChoices },
             };
           }),
@@ -629,20 +695,35 @@ export const useCharacterStore = create<CharacterState>()(
           grantChoices: Record<string, string> = {},
         ) =>
           updateDerivedCharacter((character) => {
-            const levelTalents = new Set(
-              talentLevelsOf(character.classId, character.pathId).find(
-                (entry) => entry.level === level,
-              )?.talentIds ?? [],
+            const pathOptions = grantedPathOptionIds(character);
+            const offering = talentLevelsOf(
+              character.classId,
+              character.pathId,
+              pathOptions,
+            ).find((entry) => entry.level === level);
+            if (
+              !offering ||
+              (talentId && !offering.talentIds.includes(talentId))
+            )
+              return character;
+            const levelTalents = new Set(offering.talentIds);
+            const pathIds = new Set(pathOptions);
+            const alternativeChoices = new Set(
+              offering.talentIds.flatMap(alternativeChoiceKeys),
             );
-            const nextChoices = { ...(character.grantChoices ?? {}) };
-            for (const key of Object.keys(nextChoices))
-              if (levelTalents.has(key.split("/")[0])) delete nextChoices[key];
+            const nextChoices = { ...character.grantChoices };
+            for (const key of Object.keys(nextChoices)) {
+              const entryId = key.split("/")[0]!;
+              if (
+                alternativeChoices.has(key) ||
+                (levelTalents.has(entryId) && !pathIds.has(entryId))
+              )
+                delete nextChoices[key];
+            }
             return {
               ...character,
               talentIds: [
-                ...(character.talentIds ?? []).filter(
-                  (id) => !levelTalents.has(id),
-                ),
+                ...character.talentIds.filter((id) => !levelTalents.has(id)),
                 ...(talentId ? [talentId] : []),
               ],
               grantChoices: { ...nextChoices, ...grantChoices },

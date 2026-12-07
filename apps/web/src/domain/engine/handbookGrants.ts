@@ -22,6 +22,7 @@ import {
   type GrantResource,
   HANDBOOK_GRANTS,
   type StatGrant,
+  type TalentProgressionGrant,
   choiceKey,
   isStatGrant,
 } from "@wrpg/handbook";
@@ -43,6 +44,12 @@ const ENTRY_GRANTED_ABILITIES: ReadonlySet<string> = new Set(
 /** The handbook grants of one entry ([] when it has none). */
 export const handbookGrantsFor = (entryId: string): readonly Grant[] =>
   GRANTS[entryId] ?? [];
+
+/** The effects of selecting this path option in place of a talent. */
+export const talentAlternativeFor = (entryId: string) =>
+  handbookGrantsFor(entryId).find(
+    (grant) => grant.kind === "talentAlternative",
+  );
 
 /** The options of a choice on an entry, or undefined when the entry has no such choice. */
 export const handbookChoiceOptions = (
@@ -75,6 +82,7 @@ export interface GrantedEntry {
    * last. Unlock and modification grants apply in this order (FORMAT.md › Grants).
    */
   order?: number;
+  alternative?: true;
 }
 
 export interface HandbookSkillGrants {
@@ -114,7 +122,7 @@ export interface ReachedGrant {
   entryId: string;
   /** Order of the source (see `GrantedEntry.order`); ties keep reach order. */
   order: number;
-  grant: Exclude<Grant, { kind: "choice" }>;
+  grant: Exclude<Grant, { kind: "choice" } | TalentProgressionGrant>;
 }
 
 export interface WalkResult {
@@ -169,7 +177,7 @@ export const walkGrants = (
     sourceId: string,
     entryId: string,
     sourceOrder: number,
-    grant: Exclude<Grant, { kind: "choice" }>,
+    grant: Exclude<Grant, { kind: "choice" } | TalentProgressionGrant>,
   ) => {
     if (!matches(grant.when)) {
       if (grant.kind === "characteristicChoice")
@@ -198,6 +206,12 @@ export const walkGrants = (
     if (seen.has(entryId)) return;
     seen.add(entryId);
     for (const grant of handbookGrantsFor(entryId)) {
+      if (
+        grant.kind === "talentOption" ||
+        grant.kind === "talentLoss" ||
+        grant.kind === "talentAlternative"
+      )
+        continue;
       if (grant.kind !== "choice") {
         reach(sourceId, entryId, order, grant);
         continue;
@@ -225,9 +239,34 @@ export const walkGrants = (
         reach(sourceId, entryId, choiceOrder, inner);
     }
   };
-  for (const { sourceId, entryId, order } of entries) {
-    if (!ENTRY_GRANTED_ABILITIES.has(entryId))
+  const alternatives = new Set(
+    entries
+      .filter(({ alternative }) => alternative)
+      .map(({ entryId }) => entryId),
+  );
+  for (const { sourceId, entryId, order, alternative } of entries) {
+    if (alternative) {
+      for (const grant of handbookGrantsFor(entryId)) {
+        if (
+          grant.kind !== "talentAlternative" ||
+          grant.level !== order ||
+          level < grant.level
+        )
+          continue;
+        for (const inner of grant.grants)
+          reach(sourceId, entryId, grant.level, inner);
+      }
+    } else if (!ENTRY_GRANTED_ABILITIES.has(entryId)) {
       visit(sourceId, entryId, order ?? 0);
+      if (!alternatives.has(entryId)) {
+        for (const grant of handbookGrantsFor(entryId)) {
+          if (grant.kind !== "talentAlternative") continue;
+          for (const inner of grant.grants)
+            if (inner.kind === "characteristicChoice")
+              usedPicks.add(choiceKey(entryId, inner.id));
+        }
+      }
+    }
   }
   // Owned when bought, or given by a source gained at the same level or earlier (a talent picked
   // at a lower tier, an `ability` grant, an earlier `abilityOrPoints` that gave it). In source

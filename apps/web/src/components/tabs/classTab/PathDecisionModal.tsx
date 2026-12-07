@@ -20,6 +20,10 @@ export interface PathDecisionModalProps {
   optionIds: readonly string[];
   /** How many options to pick. */
   choose: number;
+  /** All options are granted by the path level. Only their grant choices are editable. */
+  fixedOptions?: boolean;
+  /** Path option ids offered at a talent level represent only their alternative effects. */
+  talentLevel?: boolean;
   initialSelected?: readonly string[];
   /** Current `character.grantChoices`. */
   initialPicks?: Readonly<Record<string, string>>;
@@ -33,6 +37,8 @@ export function PathDecisionModal({
   prompt,
   optionIds,
   choose,
+  fixedOptions,
+  talentLevel,
   initialSelected = [],
   initialPicks = {},
   onSubmit,
@@ -54,7 +60,9 @@ export function PathDecisionModal({
             : current,
     );
 
-  const slots = selected.flatMap(pickSlotsOf);
+  const isAlternative = (id: string) =>
+    Boolean(talentLevel && id.startsWith("pathOption:"));
+  const slots = selected.flatMap((id) => pickSlotsOf(id, isAlternative(id)));
   const canSubmit =
     selected.length === choose &&
     slots.every((slot) => Boolean(picks[slot.key]));
@@ -70,25 +78,31 @@ export function PathDecisionModal({
     );
   };
 
+  const defaultPrompt = fixedOptions
+    ? "Uzupełnij wybory dla tego poziomu."
+    : choose === optionIds.length
+      ? "Otrzymujesz wszystkie poniższe opcje."
+      : `Wybierz ${choose} z ${optionIds.length}.`;
   const body = (
     <Stack gap="md">
       <Text size="sm" weight="semibold">
-        {prompt ??
-          (choose === optionIds.length
-            ? "Otrzymujesz wszystkie poniższe opcje."
-            : `Wybierz ${choose} z ${optionIds.length}.`)}
+        {prompt ?? defaultPrompt}
       </Text>
       <Stack gap="sm">
         {optionIds.map((optionId) => {
           const isSelected = selected.includes(optionId);
-          const optionSlots = isSelected ? pickSlotsOf(optionId) : [];
+          const alternative = isAlternative(optionId);
+          const optionSlots = isSelected
+            ? pickSlotsOf(optionId, alternative)
+            : [];
           return (
             <PathOptionCard
               key={optionId}
               entryId={optionId}
               picks={picks}
-              selected={isSelected}
-              onToggle={() => toggle(optionId)}
+              selected={!fixedOptions && isSelected}
+              alternative={alternative}
+              onToggle={fixedOptions ? undefined : () => toggle(optionId)}
               toggleDisabled={choose > 1 && selected.length >= choose}
               footer={
                 optionSlots.length > 0 ? (

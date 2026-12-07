@@ -150,6 +150,51 @@ const data: PathFile = {
           text: "postać może wybrać dodatkowy talent poziomu 5-tego.",
           classPathId: "classPath:majster:goblinska_inzynieria",
           level: 5,
+          grants: [
+            {
+              kind: "choice",
+              id: "extra_talent",
+              options: [
+                {
+                  id: "fachowiec",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:majster:5:fachowiec",
+                    },
+                  ],
+                },
+                {
+                  id: "milosnik_ruchu_i_zasobow_zuzywalnych",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId:
+                        "talent:majster:5:milosnik_ruchu_i_zasobow_zuzywalnych",
+                    },
+                  ],
+                },
+                {
+                  id: "tragarz",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:majster:5:tragarz",
+                    },
+                  ],
+                },
+                {
+                  id: "zlomiarz",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:majster:5:zlomiarz",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
       ],
     },
