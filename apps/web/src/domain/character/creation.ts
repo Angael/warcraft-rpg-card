@@ -15,6 +15,7 @@ import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { classFreeBasicPu } from "@/domain/character/creationOptions";
 import { handbookChoiceOptions } from "@/domain/engine/handbookGrants";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
+import { ruleText } from "@/lib/handbookRules";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import { type Character, createDefaultCharacter } from "@/types/character";
@@ -30,9 +31,14 @@ import {
 } from "@/types/enums";
 import { choiceKey } from "@wrpg/handbook";
 
-export const BASE_CHARACTERISTIC_POOL = [
-  14, 16, 18, 18, 20, 20, 22, 22, 24,
-] as const;
+/** The values the handbook hands out, one per characteristic: "14, 16, 18…". */
+export const BASE_CHARACTERISTIC_POOL: readonly number[] = ruleText(
+  "rule:tworzenie_postaci:krok_pierwszy_ustalanie_cech",
+)
+  .split("\n")
+  .at(-1)!
+  .split(",")
+  .map(Number);
 
 export type BaseCharacteristics = Record<Characteristic, number>;
 

@@ -16,13 +16,10 @@ import {
   ALCHEMY_RECIPES,
 } from "@/domain/alchemy/handbookAlchemy";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
-import {
-  ABILITY_SCHOOL_ID,
-  CHARACTERISTICS,
-  CHARACTER_IDENTITIES,
-} from "@/types/enums";
+import { CHARACTERISTICS, CHARACTER_IDENTITIES } from "@/types/enums";
 import { ABILITY_TEXT_INDEX, HANDBOOK_GRANTS } from "@wrpg/handbook";
 import { V1_ID_MAP as ID_MAP } from "./v1/idMapData";
+import { V1_SCHOOL_ID } from "./v1/schoolIds";
 
 const SEPARATOR = /([:/,])/;
 /** Game values (ranks, chances, maxima, levels); longer digit runs may be anything. */
@@ -75,7 +72,7 @@ const getVocabulary = (): ReadonlySet<string> => {
   if (vocabulary) return vocabulary;
   const ids = [
     ...Object.keys(CHARACTER_IDENTITIES),
-    ...Object.values(ABILITY_SCHOOL_ID),
+    ...Object.values(V1_SCHOOL_ID),
     ...CHARACTERISTICS,
     ...SKILL_REFERENCES.map((reference) => reference.id),
     ...handbookAbilityIds(),
