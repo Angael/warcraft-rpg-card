@@ -212,11 +212,28 @@ export const flushCloudSaves = (): Promise<boolean> => {
   ]);
 };
 
+/** While others watch the character (a campaign), an edit reaches the cloud this soon, not after the debounce. */
+const LIVE_SAVE_MS = 1_000;
+let liveSync = false;
+let liveSave: ReturnType<typeof setTimeout> | null = null;
+
+export const setLiveCharacterSync = (value: boolean) => {
+  liveSync = value;
+};
+
 export const queueCharacterSync = (character: Character) => {
   if (!cloudUserId || cloudLoadInProgress) {
     return;
   }
   debouncedSaveToCloud(character, currentOwner());
+  if (!liveSync) return;
+  liveSave ??= setTimeout(() => {
+    // One save at a time, so a slow older one cannot land after a newer one.
+    void cloudSaves.then(() => {
+      liveSave = null;
+      debouncedSaveToCloud.flush();
+    });
+  }, LIVE_SAVE_MS);
 };
 
 export const syncCharacterImmediately = (

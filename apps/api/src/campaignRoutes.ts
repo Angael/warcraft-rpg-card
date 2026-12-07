@@ -1,0 +1,307 @@
+/**
+ * Why: the campaign part of the HTTP API: create, invite, join, leave, read, act, and a live "something
+ * changed" stream (server-sent events) that tells every open page to read the campaign again.
+ * The GM is whoever created the campaign; a player is anyone with a character in it. To everybody else the
+ * campaign does not exist (404).
+ * Use in: createApp (app.ts), which calls `characterSaved` / `characterDeleted` when a save changes.
+ * Keep out: SQL (campaignDb.ts) and the turn rules (packages/campaign).
+ */
+import { randomBytes } from "node:crypto";
+import {
+  type CampaignCharacter,
+  type CampaignInvite,
+  type CampaignSummary,
+  type CampaignView,
+  MAX_NAME,
+  applyAction,
+  characterParticipantId,
+  isAllowed,
+  parseAction,
+  stateForPlayers,
+} from "@wrpg/campaign";
+import type { Context, Hono } from "hono";
+import { streamSSE } from "hono/streaming";
+import type { CampaignRow } from "./campaignDb.ts";
+import type { Db, UserRow } from "./db.ts";
+
+const MAX_CAMPAIGNS = 20;
+/** Shorter than the server's idle timeout (server.ts) and those of common proxies. */
+const PING_MS = 25_000;
+
+/** The player's own texts: other people in the campaign, the GM included, never get them. */
+const PRIVATE_TEXTS = {
+  notes: [],
+  scratchNotes: "",
+  background: "",
+  phobias: "",
+  manias: "",
+} as const;
+
+/** A stored save as the others in the campaign may read it. `migration` holds the whole older save. */
+const sharedSave = (data: string) => {
+  const { character } = JSON.parse(data) as {
+    character: Record<string, unknown>;
+  };
+  const { migration: _migration, ...rest } = character;
+  return { character: { ...rest, ...PRIVATE_TEXTS } };
+};
+
+const characterName = (data: string, fallback: string) => {
+  const name = (JSON.parse(data) as { character?: { name?: unknown } })
+    .character?.name;
+  return typeof name === "string" && name ? name : fallback;
+};
+
+const readBody = async (c: Context): Promise<Record<string, unknown>> => {
+  const body: unknown = await c.req.json().catch(() => null);
+  return body && typeof body === "object"
+    ? (body as Record<string, unknown>)
+    : {};
+};
+
+type CampaignEnv = { Variables: { user: UserRow } };
+
+export function addCampaignRoutes(
+  app: Hono<CampaignEnv>,
+  db: Db,
+  sessionUser: (c: Context) => UserRow | null,
+) {
+  const listeners = new Map<string, Set<() => void>>();
+  const notify = (id: string) => {
+    for (const listener of listeners.get(id) ?? []) listener();
+  };
+
+  const ownIds = (id: string, userId: number) =>
+    db
+      .campaignMembers(id)
+      .filter((m) => m.user_id === userId)
+      .map((m) => characterParticipantId(m.user_id, m.slug));
+
+  /** The campaign in the URL if the user belongs to it, else null. */
+  const openCampaign = (c: Context<CampaignEnv>) => {
+    const { id: userId } = c.get("user");
+    const campaign = db.campaign(c.req.param("id") ?? "");
+    if (!campaign) return null;
+    const isGm = campaign.gm_user_id === userId;
+    return isGm || ownIds(campaign.id, userId).length
+      ? { campaign, isGm }
+      : null;
+  };
+
+  const view = (campaign: CampaignRow, userId: number): CampaignView => {
+    const isGm = campaign.gm_user_id === userId;
+    const state = db.campaignState(campaign);
+    return {
+      id: campaign.id,
+      name: campaign.name,
+      role: isGm ? "gm" : "player",
+      gmName: campaign.gm_name ?? "Mistrz gry",
+      ...(isGm ? { inviteCode: campaign.invite_code } : {}),
+      version: campaign.version,
+      state: isGm ? state : stateForPlayers(state),
+      characters: db.campaignCharacters(campaign.id).map(
+        (row): CampaignCharacter => ({
+          participantId: characterParticipantId(row.user_id, row.slug),
+          ownerName: row.user_name ?? "Gracz",
+          isMine: row.user_id === userId,
+          name: characterName(row.data, row.slug),
+          savedAt: row.saved_at,
+        }),
+      ),
+    };
+  };
+  const sendView = (c: Context<CampaignEnv>, id: string) => {
+    const campaign = db.campaign(id);
+    if (!campaign) return c.json({ error: "not found" }, 404);
+    return c.json(view(campaign, c.get("user").id));
+  };
+  const notFound = (c: Context) => c.json({ error: "not found" }, 404);
+  const forbidden = (c: Context) => c.json({ error: "forbidden" }, 403);
+
+  app.use("/api/campaigns/*", async (c, next) => {
+    const user = sessionUser(c);
+    if (!user) return c.json({ error: "unauthorized" }, 401);
+    c.set("user", user);
+    await next();
+  });
+
+  app.get("/api/campaigns", (c) => {
+    const { id: userId } = c.get("user");
+    return c.json(
+      db.listCampaigns(userId).map((campaign): CampaignSummary => {
+        const members = db.campaignMembers(campaign.id);
+        return {
+          id: campaign.id,
+          name: campaign.name,
+          role: campaign.gm_user_id === userId ? "gm" : "player",
+          gmName: campaign.gm_name ?? "Mistrz gry",
+          characterCount: members.length,
+          inCombat: db.campaignState(campaign).combat !== null,
+          mySlugs: members
+            .filter((m) => m.user_id === userId)
+            .map((m) => m.slug),
+        };
+      }),
+    );
+  });
+
+  app.post("/api/campaigns", async (c) => {
+    const { name } = await readBody(c);
+    const trimmed = typeof name === "string" ? name.trim() : "";
+    if (!trimmed || trimmed.length > MAX_NAME)
+      return c.json({ error: "bad name" }, 400);
+    const { id: userId } = c.get("user");
+    const running = db
+      .listCampaigns(userId)
+      .filter((campaign) => campaign.gm_user_id === userId);
+    if (running.length >= MAX_CAMPAIGNS)
+      return c.json({ error: "too many campaigns" }, 409);
+    return sendView(c, db.createCampaign(trimmed, userId));
+  });
+
+  app.get("/api/campaigns/invites/:code", (c) => {
+    const campaign = db.campaignByInvite(c.req.param("code"));
+    if (!campaign) return notFound(c);
+    return c.json({
+      id: campaign.id,
+      name: campaign.name,
+      gmName: campaign.gm_name ?? "Mistrz gry",
+    } satisfies CampaignInvite);
+  });
+
+  app.post("/api/campaigns/invites/:code", async (c) => {
+    const campaign = db.campaignByInvite(c.req.param("code"));
+    const { slug } = await readBody(c);
+    const { id: userId } = c.get("user");
+    if (
+      !campaign ||
+      typeof slug !== "string" ||
+      db.getCharacter(userId, slug) === null
+    )
+      return notFound(c);
+    const current = db.campaignOfCharacter(userId, slug);
+    if (current && current !== campaign.id)
+      return c.json({ error: "character is in another campaign" }, 409);
+    if (!current) {
+      db.addCampaignCharacter(campaign.id, userId, slug);
+      notify(campaign.id);
+    }
+    return sendView(c, campaign.id);
+  });
+
+  app.get("/api/campaigns/:id", (c) => {
+    const open = openCampaign(c);
+    return open ? sendView(c, open.campaign.id) : notFound(c);
+  });
+
+  app.delete("/api/campaigns/:id", (c) => {
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    if (!open.isGm) return forbidden(c);
+    db.deleteCampaign(open.campaign.id);
+    notify(open.campaign.id);
+    return c.body(null, 204);
+  });
+
+  app.post("/api/campaigns/:id/invite", (c) => {
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    if (!open.isGm) return forbidden(c);
+    db.replaceInvite(open.campaign.id);
+    return sendView(c, open.campaign.id);
+  });
+
+  app.post("/api/campaigns/:id/actions", async (c) => {
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    const action = parseAction(await readBody(c));
+    if (!action) return c.json({ error: "bad action" }, 400);
+    const { id } = open.campaign;
+    const actor = { isGm: open.isGm, ownIds: ownIds(id, c.get("user").id) };
+    if (!isAllowed(action, actor)) return forbidden(c);
+    db.updateCampaignState(id, (state) =>
+      applyAction(state, action, () => randomBytes(6).toString("base64url")),
+    );
+    notify(id);
+    return sendView(c, id);
+  });
+
+  const memberInUrl = (c: Context, id: string) =>
+    db
+      .campaignMembers(id)
+      .find(
+        (m) =>
+          characterParticipantId(m.user_id, m.slug) ===
+          c.req.param("participantId"),
+      );
+
+  app.get("/api/campaigns/:id/characters/:participantId", (c) => {
+    const open = openCampaign(c);
+    const member = open && memberInUrl(c, open.campaign.id);
+    const data = member && db.getCharacter(member.user_id, member.slug);
+    return data ? c.json(sharedSave(data)) : notFound(c);
+  });
+
+  app.delete("/api/campaigns/:id/characters/:participantId", (c) => {
+    const open = openCampaign(c);
+    const member = open && memberInUrl(c, open.campaign.id);
+    if (!open || !member) return notFound(c);
+    if (!open.isGm && member.user_id !== c.get("user").id) return forbidden(c);
+    db.removeCampaignCharacter(open.campaign.id, member.user_id, member.slug);
+    notify(open.campaign.id);
+    return c.body(null, 204);
+  });
+
+  // Carries no data, only "read it again": the read checks access each time. The first event is sent at
+  // once, so a page that lost the connection catches up when the browser reconnects.
+  app.get("/api/campaigns/:id/events", (c) => {
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    const { id } = open.campaign;
+    return streamSSE(c, async (stream) => {
+      let changed = true;
+      let wake = () => {};
+      const listener = () => {
+        changed = true;
+        wake();
+      };
+      const set = listeners.get(id) ?? new Set();
+      listeners.set(id, set.add(listener));
+      stream.onAbort(() => {
+        set.delete(listener);
+        if (!set.size && listeners.get(id) === set) listeners.delete(id);
+        wake();
+      });
+      while (!stream.aborted) {
+        const event = changed ? "changed" : "ping";
+        changed = false;
+        await stream.writeSSE({ event, data: "1" });
+        if (changed || stream.aborted) continue;
+        await new Promise<void>((resolve) => {
+          const timer = setTimeout(resolve, PING_MS);
+          wake = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+        });
+      }
+    });
+  });
+
+  return {
+    characterSaved: (userId: number, slug: string) => {
+      const id = db.campaignOfCharacter(userId, slug);
+      if (!id) return;
+      db.touchCampaign(id);
+      notify(id);
+    },
+    /** Deletes the save through `remove` and takes the character out of its campaign. */
+    characterDeleted: (userId: number, slug: string, remove: () => void) => {
+      const id = db.campaignOfCharacter(userId, slug);
+      remove();
+      if (!id) return;
+      db.syncCampaignMembers(id);
+      notify(id);
+    },
+  };
+}

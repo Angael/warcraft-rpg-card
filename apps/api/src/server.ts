@@ -20,5 +20,6 @@ const app = createApp({
   staticDir: process.env.STATIC_DIR || undefined,
 });
 
-Bun.serve({ port, fetch: app.fetch });
+// Longer than the pings of the campaign event stream (campaignRoutes.ts), which Bun would else cut off.
+Bun.serve({ port, fetch: app.fetch, idleTimeout: 60 });
 console.log(`listening on :${port}`);

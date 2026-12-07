@@ -1,7 +1,8 @@
 /**
  * Why: app root: Mantine theme, router and the page frame. Routes: `/` character list + handbook entry,
  * sheet tabs (/info, /battle, /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create`
- * wizard, `/wiki/*` handbook (lazy chunk), `/admin` every player's characters (admins only, lazy). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
+ * wizard, `/wiki/*` handbook (lazy chunk), `/campaigns`, `/campaigns/:id` and `/join/:code` (invite link) campaigns (lazy),
+ * `/admin` every player's characters (admins only, lazy). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
  * every route so they never remount between sections.
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
  */
@@ -57,6 +58,21 @@ if (typeof window !== "undefined") {
 const AdminPage = lazy(() =>
   import("@/pages/admin/AdminPage").then((m) => ({ default: m.AdminPage })),
 );
+const CampaignsPage = lazy(() =>
+  import("@/pages/campaigns/CampaignsPage").then((m) => ({
+    default: m.CampaignsPage,
+  })),
+);
+const CampaignPage = lazy(() =>
+  import("@/pages/campaigns/CampaignPage").then((m) => ({
+    default: m.CampaignPage,
+  })),
+);
+const JoinCampaignPage = lazy(() =>
+  import("@/pages/campaigns/JoinCampaignPage").then((m) => ({
+    default: m.JoinCampaignPage,
+  })),
+);
 const CharacterCreationWizard = lazy(() =>
   import("@/components/CharacterCreationWizard").then((m) => ({
     default: m.CharacterCreationWizard,
@@ -80,6 +96,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/alchemy": "Alchemia",
   "/create": "Kreator postaci",
   "/admin": "Panel admina",
+  "/campaigns": "Kampanie",
 };
 
 function AppFrame() {
@@ -150,6 +167,21 @@ function AppFrame() {
               </Suspense>
             }
           />
+          {[
+            { path: "/campaigns", page: <CampaignsPage /> },
+            { path: "/campaigns/:id", page: <CampaignPage /> },
+            { path: "/join/:code", page: <JoinCampaignPage /> },
+          ].map(({ path, page }) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <Suspense fallback={<EmberwakeLoader label="Wczytywanie…" />}>
+                  {page}
+                </Suspense>
+              }
+            />
+          ))}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 

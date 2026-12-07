@@ -9,6 +9,7 @@
     "typecheck": "tsgo --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@wrpg/campaign": "workspace:*",
     "hono": "^4.10.0",
     "jose": "^6.1.0"
   },

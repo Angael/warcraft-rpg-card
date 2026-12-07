@@ -15,6 +15,8 @@ Web app for creating and managing Warcraft RPG characters (Polish UI).
 - `apps/web` — the app (character sheet, hub at `/`, handbook wiki at `/wiki`, tools at `/narzedzia`).
 - `packages/handbook` — the Warcraft RPG 10.1.0 handbook in domain JSON files (`content/`), entry types and
   validator. Source of truth for the wiki; lazy-loaded by the web app, never in the initial bundle.
+- `packages/campaign` — campaign state and turn rules, shared by the API and the web app.
+- `apps/api` — sign-in, cloud saves and live campaigns (Hono on Bun, SQLite).
 
 ## Run
 

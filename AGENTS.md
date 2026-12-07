@@ -1,6 +1,13 @@
 # Bare-Min Agent Notes
 
-The sheet is derived at runtime by `src/domain/engine`; saves hold only player choices (#35), never derived values. Keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
+## Current major effort: campaigns and live combat (#86)
+Players link their characters in a campaign, everyone sees everyone live, and the game master (GM) runs turns and statuses. Next: using abilities in combat, active effects that count, and handouts (notes, images and files the GM shares; files on the server volume, references in the database). Plan and progress: the checkboxes in #86; tick them when the PR that does the work lands.
+- `packages/campaign` — campaign state, turn rules and actions (pure, shared by API and web). A change of the state is always a `CampaignAction`; add new ones there, with a test.
+- API: `apps/api/src/campaignRoutes.ts` (access, live event stream), `campaignDb.ts` (storage). Web: `src/campaign` (live store, components), `src/pages/campaigns`.
+- GM = the user who created the campaign; there is no separate GM account. A character is in one campaign at a time.
+- Turn order, statuses and NPCs live in the campaign, never in a character's save. A character's own numbers live only in its save; only its owner's sheet writes them.
+- Saves shared with the campaign go through `sharedSave` (private texts removed). A new private text field in the save must be added there.
+- Statuses count down at the end of their holder's turn (handbook p. 11).
 
 ## Layout (pnpm workspace)
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
@@ -12,6 +19,7 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 - Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`.
 
 ## Non-obvious invariants (keep)
+- The sheet is derived at runtime by `src/domain/engine`; saves hold only player choices, never derived values. Keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
 - `Character.isCreated` gates app: `false` wizard, `true` normal tabs.
 - Race/origin/class/path immutable after creation; change requires reset/new character.
 - Existing localStorage chars migrated with `isCreated: true`.
@@ -55,7 +63,7 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`.
 - If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
-- Flows (saves, creation, level-up, buy book, alchemy): `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`).
+- Flows (saves, creation, level-up, buy book, alchemy): `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`, and `E2E_PORT` when another worktree uses port 5197). `campaign.spec.ts` runs several players against the real API (`apps/api/e2e/server.ts`); the others mock it.
 - Changing the save format: bump `SAVE_VERSION`; the API refuses (409) saves whose `character.schemaVersion` is older than the stored one and keeps replaced saves in `character_versions` (`apps/api/src/db.ts`).
 - Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
 

@@ -1,24 +1,27 @@
 /**
  * Why: the one top bar for every route (character list, sheet, wiki, wizard), mounted once in App so it never
  * remounts between sections. Left: Home (`/`, the character list) + the active character. Middle: sheet tabs +
- * handbook link. Right: quick find (icon button; labelled on wide screens). Always a single row, Home always
+ * campaigns + handbook links. Right: quick find (icon button; labelled on wide screens). Always a single row, Home always
  * visible. The character is always a dropdown (CharacterSwitcher): its actions (export, switch, account) are
  * rare, so they stay one tap away and never take over the screen.
  * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), shown on every route once a
  * character exists (wiki, `/` too) so the sheet is always one tap away, like the desktop top-bar tabs. On the
  * sheet itself the bar also gains a second row, the ResourceStrip (health/energy/stamina; tap opens the sidebar bottom sheet in SheetView).
+ * During a campaign's fight the last row is the CombatStrip (turn, own statuses).
  * Also publishes `--app-sticky-top` (bar bottom edge + its margin) so sticky elements sit right under it
  * without shifting when they start sticking.
  * Use in: App only.
  * Keep out: handbook imports (initial bundle) and per-page actions.
  */
+import { CombatStrip } from "@/campaign/components/CombatStrip";
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
+import { useAuthStore } from "@/store/useAuthStore";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import { BookOpen, House } from "lucide-react";
+import { BookOpen, House, Users } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router";
 import classes from "./AppTopBar.module.css";
@@ -69,6 +72,7 @@ export function AppTopBar() {
   const hasAlchemy = useCharacterStore((state) =>
     hasAlchemySchoolAccess(state.character),
   );
+  const cloudEnabled = useAuthStore((state) => state.cloudEnabled);
   const setSheetOpen = useUiStore((state) => state.setSidebarSheetOpen);
   const isMobile = useMediaQuery("(max-width: 992px)");
   const wideSearch = useMediaQuery("(min-width: 1440px)");
@@ -120,6 +124,12 @@ export function AppTopBar() {
           {isCreated && !isMobile ? (
             <span className={classes.navSep} aria-hidden />
           ) : null}
+          {cloudEnabled ? (
+            <NavLink to="/campaigns" className={navClass} aria-label="Kampanie">
+              <Users size={15} />
+              <span className={classes.wikiLabel}>Kampanie</span>
+            </NavLink>
+          ) : null}
           <NavLink to="/wiki" className={navClass} aria-label="Podręcznik">
             <BookOpen size={15} />
             <span className={classes.wikiLabel}>Podręcznik</span>
@@ -144,6 +154,8 @@ export function AppTopBar() {
             </div>
           </div>
         ) : null}
+
+        <CombatStrip />
       </header>
 
       {isMobile && showTabBar ? <SheetTabBar tabs={tabs} /> : null}

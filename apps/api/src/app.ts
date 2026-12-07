@@ -2,12 +2,13 @@
  * Why: the HTTP surface for Google sign-in, cookie sessions, per-user character CRUD,
  * admin access to every user's characters (emails listed in ADMIN_EMAILS), and (in production) the built SPA with an index.html fallback.
  * Use in: src/server.ts (real server) and tests (app.request with an in-memory DB and fake verifier).
- * Keep out: SQL (src/db.ts) and token crypto (src/google.ts).
+ * Keep out: campaigns (src/campaignRoutes.ts), SQL (src/db.ts) and token crypto (src/google.ts).
  */
 import { type Context, Hono } from "hono";
 import { serveStatic } from "hono/bun";
 import { compress } from "hono/compress";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { addCampaignRoutes } from "./campaignRoutes.ts";
 import {
   type Db,
   SESSION_TTL_MS,
@@ -205,6 +206,8 @@ export function createApp(opts: AppOptions) {
     });
   });
 
+  const campaigns = addCampaignRoutes(app, db, sessionUser);
+
   app.use("/api/characters/*", async (c, next) => {
     const user = sessionUser(c);
     if (!user) return c.json({ error: "unauthorized" }, 401);
@@ -224,6 +227,7 @@ export function createApp(opts: AppOptions) {
     if (!check.ok) return c.json({ error: check.error }, check.status);
     if (!db.putCharacter(userId, slug, check.text, check.savedAt))
       return c.json(OUTDATED_SAVE, 409);
+    campaigns.characterSaved(userId, slug);
     return c.body(null, 204);
   };
 
@@ -241,7 +245,9 @@ export function createApp(opts: AppOptions) {
   );
 
   app.delete("/api/characters/:slug", (c) => {
-    db.deleteCharacter(c.get("user").id, c.req.param("slug"));
+    const { id } = c.get("user");
+    const slug = c.req.param("slug");
+    campaigns.characterDeleted(id, slug, () => db.deleteCharacter(id, slug));
     return c.body(null, 204);
   });
 

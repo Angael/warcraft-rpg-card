@@ -7,7 +7,7 @@
  * line only, and listed in its tooltip.
  * Keep out: parsing/maths (`lib/formula`).
  */
-import { calculateClassBUM, calculateUM } from "@/lib/calculations";
+import { formulaValuesOf } from "@/domain/character/formulaValues";
 import {
   type ChanceBonus,
   type FormulaSegment,
@@ -16,14 +16,7 @@ import {
   resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
-import {
-  getSkillBonusForRank,
-  getSkillRankByKey,
-  getSkillReferenceByKey,
-} from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
-import { CHARACTERISTICS, isClassId } from "@/types/enums";
 import { Tooltip } from "@/ui";
 import { Fragment, type ReactNode, memo, useMemo } from "react";
 import s from "./FormulaText.module.css";
@@ -31,38 +24,7 @@ import s from "./FormulaText.module.css";
 /** Character values for formulas, or null when no created character is selected. */
 export function useFormulaValues(): FormulaValues | null {
   const character = useCharacterStore((st) => st.character);
-  const { skillRanks } = useDerivedCharacter();
-  return useMemo(() => {
-    if (!character.isCreated) return null;
-    const get = useCharacterStore.getState().getCharacteristicTotal;
-    const values: FormulaValues = {};
-    for (const c of CHARACTERISTICS) values[c] = get(c);
-    const skill = (id: string) => {
-      const ref = getSkillReferenceByKey(id);
-      return ref
-        ? getSkillBonusForRank(ref, getSkillRankByKey(skillRanks, id))
-        : 0;
-    };
-    values.LVL = character.experience.level;
-    values.MBB = skill("skill:mistrzostwo_broni_bialej");
-    values.MBS = skill("skill:mistrzostwo_broni_strzeleckiej");
-    values.SM = skill("skill:sztuka_magiczna");
-    if (isClassId(character.classId)) {
-      const bum = calculateClassBUM(
-        character.classId,
-        values.SPT!,
-        values.CHA!,
-        values.STA!,
-        values.INT!,
-      );
-      values.UM = calculateUM(
-        bum,
-        getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
-        character.abilities.bumBonusFromEquipment || 0,
-      );
-    }
-    return values;
-  }, [character, skillRanks]);
+  return useMemo(() => formulaValuesOf(character), [character]);
 }
 
 const signText = (term: FormulaTerm, first: boolean) =>

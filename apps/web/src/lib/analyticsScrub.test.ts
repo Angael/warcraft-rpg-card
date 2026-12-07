@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { REDACTED, scrubErrorInfo, scrubErrorText } from "./analyticsScrub";
+import {
+  REDACTED,
+  scrubErrorInfo,
+  scrubErrorText,
+  scrubPath,
+} from "./analyticsScrub";
 
 describe("error text scrubbing", () => {
   it("cuts quoted runtime values from engine messages", () => {
@@ -30,4 +35,11 @@ describe("error text scrubbing", () => {
       stack: `TypeError: x (reading ${REDACTED})\n    at f (https://a.test/i.js:1:2)`,
     });
   });
+});
+
+it("cuts invite codes and campaign ids from paths", () => {
+  expect(scrubPath("/join/FEjJXzEb_D5Yczn0")).toBe("/join/:id");
+  expect(scrubPath("/campaigns/abc")).toBe("/campaigns/:id");
+  expect(scrubPath("/campaigns")).toBe("/campaigns");
+  expect(scrubPath("/wiki/wpis/x")).toBe("/wiki/wpis/x");
 });

@@ -91,6 +91,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    padding-block: 0.15em; /* room for g, j, y: buttons set line-height 1 */
   }
 
   /* ---------- Badge ---------- */

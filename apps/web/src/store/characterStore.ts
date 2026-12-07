@@ -1,3 +1,4 @@
+import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 /**
  * Why: expose active character data and actions to the sheet.
  * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
@@ -5,7 +6,10 @@
  * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
-import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import {
+  characterArmor,
+  characterSpeed,
+} from "@/domain/character/combatSummary";
 import {
   setPathLevelPicks,
   setStartingChoice,
@@ -61,7 +65,6 @@ import {
 } from "@/domain/save/persist";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
-import { calculateSpeed, calculateTotalArmor } from "@/lib/calculations";
 import type { CharacterOwner } from "@/store/characterOwnerStore";
 import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
@@ -93,9 +96,6 @@ import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
 // The rank the sheet shows (engine, handbook grants, #35).
-const getEngineSkillRank = (character: Character, key: SkillKey): number =>
-  deriveCharacter(character).skills[key]?.rank ?? 0;
-
 export interface ImportOptions {
   /** Where the JSON came from (analytics of a v1 migration). */
   source?: "file" | "cloud";
@@ -365,31 +365,9 @@ export const useCharacterStore = create<CharacterState>()(
             combatStats: { ...character.combatStats, ...updates },
           })),
 
-        getTotalArmor: () => {
-          const { character } = get();
-          const equipmentArmor = character.equipment.armor.reduce(
-            (sum, piece) => sum + (piece.armorValue || 0),
-            0,
-          );
-          // The engine's armor bonus holds grants, the typed-in bonus and hand edits.
-          return calculateTotalArmor(
-            equipmentArmor,
-            deriveCharacter(character).armorBonus.total,
-            0,
-            getEngineSkillRank(character, "skill:wytrzymalosc"),
-          );
-        },
+        getTotalArmor: () => characterArmor(get().character),
 
-        getSpeed: () => {
-          const { character } = get();
-          const derived = deriveCharacter(character);
-          return (
-            calculateSpeed(
-              derived.characteristics.AGY.total,
-              getEngineSkillRank(character, "skill:spostrzegawczosc"),
-            ) + derived.speed.total
-          );
-        },
+        getSpeed: () => characterSpeed(get().character),
 
         getInitiative: () =>
           get().getSpeed() + get().character.combatStats.initiative,

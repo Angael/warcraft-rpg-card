@@ -1,6 +1,6 @@
 /**
- * Why: cut quoted runtime values (save text) from error messages and stacks before minalytics sends them.
- * Use in: src/analytics.ts (`errors.beforeSendError`).
+ * Why: cut quoted runtime values (save text) from error messages and stacks, and campaign ids and invite codes from paths, before minalytics sends them.
+ * Use in: src/analytics.ts (`errors.beforeSendError`, `beforeSend`).
  * Keep out: event props; values read from a save go through domain/save/analyticsSafe.ts.
  */
 import type { ErrorInfo } from "minalytics";
@@ -25,3 +25,7 @@ export const scrubErrorInfo = <T extends ErrorInfo>(info: T): T => ({
   message: scrubErrorText(info.message),
   stack: info.stack === undefined ? undefined : scrubErrorText(info.stack),
 });
+
+/** An invite code lets anyone join, so it must not land in pageviews. */
+export const scrubPath = (path: string): string =>
+  path.replace(/^\/(join|campaigns)\/[^/]+/, "/$1/:id");

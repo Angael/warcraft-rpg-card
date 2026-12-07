@@ -1,0 +1,16 @@
+{
+  "name": "@wrpg/campaign",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test 'src/*.test.ts'",
+    "typecheck": "tsgo --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@typescript/native-preview": "^7.0.0-dev.20250906.1"
+  }
+}

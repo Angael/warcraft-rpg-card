@@ -9,7 +9,12 @@ export default defineConfig({
   envDir: path.resolve(import.meta.dirname, "../.."),
   // Cloud saves API (apps/api, `pnpm dev:api`); in production the API server also serves this app.
   server: {
-    proxy: { "/api": { target: "http://localhost:8787", xfwd: true } },
+    proxy: {
+      "/api": {
+        target: process.env.API_URL ?? "http://localhost:8787",
+        xfwd: true,
+      },
+    },
   },
   resolve: {
     alias: {

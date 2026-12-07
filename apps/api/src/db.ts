@@ -3,12 +3,14 @@
  * putCharacter refuses a save in an older format than the stored one (a tab left open across a deploy) and
  * keeps replaced saves in `character_versions`, so an overwritten character can be restored by hand.
  * Use in: the Hono app and API tests.
+ * Campaign tables and queries are in campaignDb.ts.
  * Keep out: HTTP, cookies and Google token checks.
  */
 import { Database } from "bun:sqlite";
 import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { campaignQueries } from "./campaignDb.ts";
 
 export interface UserRow {
   id: number;
@@ -177,6 +179,7 @@ export function openDb(path: string) {
   });
 
   return {
+    ...campaignQueries(db),
     upsertUser: (u: UpsertUser): UserRow =>
       upsertUserStmt.get(
         u.email.trim().toLowerCase(),

@@ -23,6 +23,7 @@ import {
   flushCloudSaves,
   setCloudLoadInProgress,
   setCloudUserId,
+  setLiveCharacterSync,
 } from "./characterSync";
 
 vi.mock("@/store/cloudCharacterRepository", async (importOriginal) => ({
@@ -150,4 +151,42 @@ it("flushCloudSaves sends the pending edit at once and reports whether it was sa
   saveMock.mockResolvedValueOnce("failed");
   updateScratchNotes("bez sieci");
   expect(await flushCloudSaves()).toBe(false);
+});
+
+describe("live sync (the open character is in a campaign)", () => {
+  it("saves within a second, one request at a time, always the latest edit", async () => {
+    vi.useFakeTimers();
+    try {
+      setCloudUserId("user-1");
+      setLiveCharacterSync(true);
+      saveMock.mockClear();
+      let finishFirst: (result: SaveResult) => void = () => {};
+      saveMock.mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            finishFirst = resolve;
+          }),
+      );
+      const edit = (scratchNotes: string) =>
+        useCharacterStore.getState().updateScratchNotes(scratchNotes);
+
+      edit("1");
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(saveMock).toHaveBeenCalledTimes(1);
+
+      edit("2");
+      edit("3");
+      await vi.advanceTimersByTimeAsync(2_000);
+      expect(saveMock).toHaveBeenCalledTimes(1);
+      finishFirst("saved");
+      await vi.advanceTimersByTimeAsync(0);
+      expect(saveMock).toHaveBeenCalledTimes(2);
+      expect(saveMock.mock.calls[1]?.[1]).toMatchObject({
+        character: { scratchNotes: "3" },
+      });
+    } finally {
+      setLiveCharacterSync(false);
+      vi.useRealTimers();
+    }
+  });
 });
