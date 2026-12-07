@@ -32,6 +32,8 @@ import {
 import { stripLinks } from "../src/links.ts";
 import type { HandbookEntry, SkillEntry } from "../src/types.ts";
 import {
+  namesAll,
+  plainText,
   unlockCompletenessIssues,
   unlockGrantIssues,
 } from "./unlock-grant-checks.ts";
@@ -322,7 +324,11 @@ const skillGrantIssues = (
 const choiceOptionsByKey = (grantsById: Record<string, unknown>) => {
   const choices = new Map<string, readonly string[]>();
   const register = (entryId: string, grant: unknown) => {
-    if (!isObject(grant) || typeof grant.id !== "string") return;
+    if (!isObject(grant)) return;
+    if (grant.kind === "talentAlternative" && Array.isArray(grant.grants)) {
+      for (const inner of grant.grants) register(entryId, inner);
+    }
+    if (typeof grant.id !== "string") return;
     const key = choiceKey(entryId, grant.id);
     if (grant.kind === "characteristicChoice")
       choices.set(key, GRANT_CHARACTERISTICS);
@@ -390,6 +396,116 @@ const conditionIssues = (
   return issues;
 };
 
+interface InnerGrantContext {
+  entry: HandbookEntry;
+  skills: SkillIndex;
+  mentions: SkillMention[];
+  byId: Map<string, HandbookEntry>;
+  choices: ReadonlyMap<string, readonly string[]>;
+}
+
+const innerGrantIssues = (
+  grant: unknown,
+  { entry, skills, mentions, byId, choices }: InnerGrantContext,
+  allowTierReference = false,
+): string[] => {
+  if (
+    isObject(grant) &&
+    (grant.kind === "choice" ||
+      grant.kind === "modifyAbility" ||
+      grant.kind === "abilityOrPoints" ||
+      isTalentProgressionKind(grant.kind))
+  )
+    return [`${grant.kind}: not allowed inside another grant`];
+  return [
+    ...conditionIssues(grant, entry, byId, choices),
+    ...(unlockGrantIssues(grant, entry, byId, allowTierReference) ??
+      (isObject(grant) && isStatKind(grant.kind)
+        ? statGrantIssues(grant, entry)
+        : skillGrantIssues(grant, entry, skills, mentions))),
+  ];
+};
+
+const isTalentProgressionKind = (kind: unknown): boolean =>
+  kind === "talentOption" ||
+  kind === "talentAlternative" ||
+  kind === "talentLoss";
+
+// Require a level reference, including a list such as "na poziomie 15, 20 i 25".
+const statedTalentLevels = (entry: HandbookEntry): Set<number> =>
+  new Set(
+    [
+      ...plainText(entry).matchAll(
+        /\bpoziom(?:ie|u|ach)?\s+(\d+(?:-?(?:tym|tego|ego))?(?:\s*(?:,|\bi\b)\s*\d+(?:-?(?:tym|tego|ego))?)*)/gi,
+      ),
+    ].flatMap(([, levels]) => (levels?.match(/\d+/g) ?? []).map(Number)),
+  );
+
+const talentProgressionIssues = (
+  grant: Record<string, unknown>,
+  context: InnerGrantContext,
+): string[] => {
+  const { entry, byId } = context;
+  const kind = String(grant.kind);
+  const issues: string[] = [];
+  if (entry.kind !== "pathOption")
+    issues.push(`${kind}: requires a path option`);
+  if (grant.when !== undefined)
+    issues.push(`${kind}: does not accept a condition`);
+  const stated = statedTalentLevels(entry);
+  const levels = kind === "talentLoss" ? grant.levels : [grant.level];
+  if (!Array.isArray(levels) || levels.length === 0)
+    issues.push(`${kind}: needs at least one level`);
+  else
+    for (const level of levels) {
+      if (![5, 10, 15, 20, 25].includes(level))
+        issues.push(`${kind}: invalid talent level ${String(level)}`);
+      else if (!stated.has(level))
+        issues.push(`${kind}: text never states level ${level}`);
+    }
+  if (kind === "talentOption") {
+    if (!Array.isArray(grant.talentIds) || grant.talentIds.length === 0)
+      issues.push("talentOption: needs at least one talent id");
+    else {
+      const ids =
+        grant.replaces === undefined
+          ? grant.talentIds
+          : [...grant.talentIds, grant.replaces];
+      for (const id of ids) {
+        const talent = typeof id === "string" ? byId.get(id) : undefined;
+        if (talent?.kind !== "talent")
+          issues.push(`talentOption: unknown talent ${String(id)}`);
+        else if (!namesAll(entry, talent.name))
+          issues.push(`talentOption: text does not name "${talent.name}"`);
+      }
+      if (grant.replaces !== undefined && entry.kind === "pathOption") {
+        const replaced = byId.get(String(grant.replaces));
+        const path = byId.get(entry.classPathId);
+        if (
+          replaced?.kind === "talent" &&
+          (path?.kind !== "classPath" ||
+            replaced.classId !== path.classId ||
+            replaced.level !== grant.level ||
+            (replaced.parentId &&
+              byId.get(replaced.parentId)?.parentId !== path.classId))
+        )
+          issues.push(
+            "talentOption: replaces must be a talent from the class tree at this level",
+          );
+      }
+    }
+  }
+  if (kind === "talentAlternative") {
+    if (!Array.isArray(grant.grants) || grant.grants.length === 0)
+      issues.push("talentAlternative: needs at least one grant");
+    else
+      for (const inner of grant.grants)
+        for (const msg of innerGrantIssues(inner, context))
+          issues.push(`talentAlternative: ${msg}`);
+  }
+  return issues;
+};
+
 const choiceIssues = (
   grant: Record<string, unknown>,
   entry: HandbookEntry,
@@ -422,15 +538,11 @@ const choiceIssues = (
       continue;
     }
     for (const inner of option.grants) {
-      const messages =
-        unlockGrantIssues(inner, entry, byId) ??
-        (isObject(inner) && isStatKind(inner.kind)
-          ? statGrantIssues(inner, entry)
-          : skillGrantIssues(inner, entry, skills, mentions));
-      for (const msg of [
-        ...conditionIssues(inner, entry, byId, choices),
-        ...messages,
-      ])
+      for (const msg of innerGrantIssues(
+        inner,
+        { entry, skills, mentions, byId, choices },
+        true,
+      ))
         issues.push(`choice ${String(grant.id)}/${option.id}: ${msg}`);
     }
   }
@@ -472,9 +584,26 @@ export const grantIssues = (
     const { mentions } = skillMentions(entry, skills);
     const choiceIds = new Set<string>();
     const keys = new Set<string>();
+    let hasTalentAlternative = false;
     for (const grant of grants) {
       for (const msg of conditionIssues(grant, entry, byId, choices))
         issues.push(`${at}: ${msg}`);
+      if (isObject(grant) && isTalentProgressionKind(grant.kind)) {
+        if (grant.kind === "talentAlternative") {
+          if (hasTalentAlternative)
+            issues.push(`${at}: duplicate talentAlternative`);
+          hasTalentAlternative = true;
+        }
+        for (const msg of talentProgressionIssues(grant, {
+          entry,
+          skills,
+          mentions,
+          byId,
+          choices,
+        }))
+          issues.push(`${at}: ${msg}`);
+        continue;
+      }
       if (isObject(grant) && grant.kind === "choice") {
         if (choiceIds.has(String(grant.id)))
           issues.push(`${at}: duplicate choice ${String(grant.id)}`);

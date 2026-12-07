@@ -45,6 +45,11 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:lowca:10:strzelec_wyborowy"],
+            },
+            {
               kind: "ability",
               abilityId: "ability:strzelectwo:duchowy_strzal",
             },

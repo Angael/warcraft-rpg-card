@@ -168,6 +168,13 @@ const data: PathFile = {
           text: "postać zyskuje talent „Ognisty Pocisk”. Na poziomie 10-tym może wybrać talent „Specjalizacja w Magii Ognia”. Jeśli postać wybierze talent „Zawierzenie Światłości”, użycie „Ognistego Pocisku” wywołuje również uzdrowienie wybranego rannego sojusznika w zasięgu do 4 j. od celu o 1d4+1. Jeśli postać wybierze talent „Służba Dyscyplinarna”, zyskuje +2 [[Odporności na Magię|keyword:odpornosc_na_magie]].",
           classPathId: "classPath:kaplan:opiekun_swietych_plomieni",
           level: 9,
+          grants: [
+            {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:mag:10:specjalizacja_w_magii_ognia"],
+            },
+          ],
         },
         {
           id: "pathOption:kaplan:opiekun_swietych_plomieni:9:kult_ognia",

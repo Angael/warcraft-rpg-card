@@ -7,6 +7,7 @@
  * - A talent level (5, 10, 15, 20, 25) gives the one talent the player picked from all the tiers
  *   they have at that level: the class's own tree and their path's extra tree (Tarczownik,
  *   Grzybomanta: "Gracz sam wybiera, z którego z Drzewek… talent wybierze").
+ * Granted path options can add picks, replace a talent or remove a level.
  * Nothing pending is stored: a decision is open while the character's level reaches it and the
  * picks are missing.
  * Use in: derive() (granted entries), the class tab and level-up UI, the save migrators.
@@ -74,17 +75,17 @@ export interface TalentLevel {
   level: number;
   /** The tiers at this level the character has (class tree, then the path's tree). */
   tierIds: string[];
-  /** Their talents, tier by tier. */
+  /** The offered talent and alternative ids. */
   talentIds: string[];
 }
 
-/** The talent levels of a class (and its path's extra tree), by level. */
-export const talentLevelsOf = (
+const resolveTalentLevels = (
   handbookClassIdValue: string | undefined,
-  classPathId?: string,
-): TalentLevel[] => {
+  classPathId: string | undefined,
+  pathOptionIds: readonly string[],
+): Array<TalentLevel & { lost?: true }> => {
   if (!handbookClassIdValue) return [];
-  const byLevel = new Map<number, TalentLevel>();
+  const byLevel = new Map<number, TalentLevel & { lost?: true }>();
   const owners = [handbookClassIdValue, classPathId].filter(Boolean);
   for (const owner of owners) {
     for (const [tierId, tier] of Object.entries(INDEX.talentTiers)) {
@@ -99,7 +100,52 @@ export const talentLevelsOf = (
       byLevel.set(tier.level, entry);
     }
   }
+  for (const optionId of pathOptionIds) {
+    for (const grant of handbookGrantsFor(optionId)) {
+      if (grant.kind === "talentLoss") {
+        for (const level of grant.levels) {
+          const entry = byLevel.get(level);
+          if (entry) entry.lost = true;
+        }
+      } else if (
+        grant.kind === "talentOption" ||
+        grant.kind === "talentAlternative"
+      ) {
+        const entry = byLevel.get(grant.level);
+        if (!entry) continue;
+        if (grant.kind === "talentOption") {
+          entry.talentIds = [
+            ...new Set([
+              ...entry.talentIds.filter((id) => id !== grant.replaces),
+              ...grant.talentIds,
+            ]),
+          ];
+        } else {
+          entry.talentIds.push(optionId);
+        }
+      }
+    }
+  }
   return [...byLevel.values()].sort((a, b) => a.level - b.level);
+};
+
+/** The offered talent levels after applying the path options granted at the current level. */
+export const talentLevelsOf = (
+  classId: string | undefined,
+  pathId: string | undefined,
+  pathOptionIds: readonly string[],
+): TalentLevel[] =>
+  resolveTalentLevels(classId, pathId, pathOptionIds).filter(
+    ({ lost }) => !lost,
+  );
+
+/** The last stored pick that is still offered at this level. */
+export const talentPickAt = (level: TalentLevel, picks: readonly string[]) => {
+  for (let index = picks.length - 1; index >= 0; index--) {
+    const id = picks[index]!;
+    if (level.talentIds.includes(id)) return id;
+  }
+  return undefined;
 };
 
 /** A path option or talent the character has, with its breakdown source and order. */
@@ -110,6 +156,7 @@ export interface GrantedPick {
   sourceId: string;
   /** The level it was gained at. */
   order: number;
+  alternative?: true;
 }
 
 export interface ProgressionState {
@@ -142,14 +189,16 @@ export const progressionState = (input: {
   };
   const picks = new Set(input.pathOptionIds);
   const known = new Set<string>();
+  const knownPathOptions: string[] = [];
   const classPathId = input.pathId;
   for (const level of pathLevelsOf(classPathId)) {
     for (const optionId of level.options) known.add(optionId);
-    if (level.level > input.level) continue;
     const chosen =
       level.choose === undefined
         ? level.options
         : level.options.filter((optionId) => picks.has(optionId));
+    knownPathOptions.push(...chosen);
+    if (level.level > input.level) continue;
     for (const optionId of chosen)
       state.granted.push({
         entryId: optionId,
@@ -162,19 +211,32 @@ export const progressionState = (input: {
   for (const optionId of input.pathOptionIds)
     if (!known.has(optionId)) state.unknownPicks.push(optionId);
 
-  const talents = new Set(input.talentIds);
-  const knownTalents = new Set<string>();
-  for (const talentLevel of talentLevelsOf(input.classId, classPathId)) {
-    for (const talentId of talentLevel.talentIds) knownTalents.add(talentId);
-    if (talentLevel.level > input.level) continue;
-    const chosen = talentLevel.talentIds.filter((id) => talents.has(id));
-    for (const talentId of chosen)
-      state.granted.push({
-        entryId: talentId,
-        sourceId: talentTierIdOf(talentId) ?? talentId,
-        order: talentLevel.level,
-      });
-    if (chosen.length === 0) state.pendingTalentLevels.push(talentLevel.level);
+  // Keep dormant picks known when a character drops below the path option that offered them.
+  const knownTalents = new Set(
+    resolveTalentLevels(input.classId, classPathId, knownPathOptions).flatMap(
+      ({ talentIds }) => talentIds,
+    ),
+  );
+  const grantedOptions = state.granted.map(({ entryId }) => entryId);
+  for (const talentLevel of resolveTalentLevels(
+    input.classId,
+    classPathId,
+    grantedOptions,
+  )) {
+    for (const id of talentLevel.talentIds) knownTalents.add(id);
+    if (talentLevel.lost || talentLevel.level > input.level) continue;
+    const talentId = talentPickAt(talentLevel, input.talentIds);
+    if (!talentId) {
+      state.pendingTalentLevels.push(talentLevel.level);
+      continue;
+    }
+    const tierId = talentTierIdOf(talentId);
+    state.granted.push({
+      entryId: talentId,
+      sourceId: tierId ?? talentId,
+      order: talentLevel.level,
+      ...(tierId ? {} : { alternative: true }),
+    });
   }
   for (const talentId of input.talentIds)
     if (!knownTalents.has(talentId)) state.unknownPicks.push(talentId);
@@ -254,5 +316,7 @@ export const grantedPathOptionIds = (
   character: Parameters<typeof progressionOf>[0],
 ): string[] =>
   progressionOf(character)
-    .granted.filter((pick) => pick.entryId.startsWith("pathOption:"))
+    .granted.filter(
+      (pick) => !pick.alternative && pick.entryId.startsWith("pathOption:"),
+    )
     .map((pick) => pick.entryId);

@@ -45,6 +45,11 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:druid:10:druid_pazura"],
+            },
+            {
               kind: "schoolAccess",
               schoolId: "abilitySchool:dzikosc",
             },
@@ -214,6 +219,11 @@ const data: PathFile = {
           classPathId: "classPath:wojownik:dziki_barbarzynca",
           level: 7,
           grants: [
+            {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:lowca:10:wladca_bestii"],
+            },
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:wladza_nad_zwierzetami",

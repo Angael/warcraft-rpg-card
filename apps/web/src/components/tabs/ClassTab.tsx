@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import classes from "./ClassTab.module.css";
+import { pickSlotsOf } from "./classTab/grantSummary";
 
 const startingBonuses = (
   entryId: string,
@@ -93,6 +94,14 @@ export function ClassTab() {
   const pendingLevelIds = new Set(progression.pendingPathLevelIds);
   const pickedOptionIds = new Set(character.pathOptionIds ?? []);
   const grantChoices = character.grantChoices ?? {};
+  const automaticWithChoices = new Set<string>();
+  for (const level of reachedLevels) {
+    if (level.choose !== undefined) continue;
+    const slots = level.options.flatMap((id) => pickSlotsOf(id));
+    if (slots.length > 0) automaticWithChoices.add(level.id);
+    if (slots.some(({ key }) => !grantChoices[key]))
+      pendingLevelIds.add(level.id);
+  }
   const [openLevelId, setOpenLevelId] = useState<string | null>(null);
   const openLevel = reachedLevels.find((level) => level.id === openLevelId);
 
@@ -219,7 +228,7 @@ export function ClassTab() {
                       : level.options
                   }
                   picks={grantChoices}
-                  hasChoice={hasChoice}
+                  hasChoice={hasChoice || automaticWithChoices.has(level.id)}
                   pending={pendingLevelIds.has(level.id)}
                   onPick={() => setOpenLevelId(level.id)}
                   onClear={() => setPathLevelPicks(level.id, [])}
@@ -243,8 +252,9 @@ export function ClassTab() {
           title={`${characterPath} · poziom ${openLevel.level}`}
           optionIds={openLevel.options}
           choose={openLevel.choose ?? openLevel.options.length}
-          initialSelected={openLevel.options.filter((id) =>
-            pickedOptionIds.has(id),
+          fixedOptions={openLevel.choose === undefined}
+          initialSelected={openLevel.options.filter(
+            (id) => openLevel.choose === undefined || pickedOptionIds.has(id),
           )}
           initialPicks={grantChoices}
           onClose={() => setOpenLevelId(null)}

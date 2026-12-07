@@ -240,12 +240,8 @@ const grantedHandbookEntries = (
     talentIds: inputs.talentIds,
   });
   for (const id of progression.unknownPicks) unresolved.push(id);
-  const picked: GrantedEntry[] = progression.granted.map((pick) => ({
-    sourceId: pick.sourceId,
-    entryId: pick.entryId,
-    order: pick.order,
-  }));
-  entries.push(...picked);
+  const picked = progression.granted.filter(({ alternative }) => !alternative);
+  entries.push(...progression.granted);
   for (const id of inputs.completedAlchemyQuestIds) {
     if (ALCHEMY_QUESTS_BY_ID[id]) {
       entries.push({ sourceId: id, entryId: id, order: OWNED_ORDER });

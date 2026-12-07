@@ -45,6 +45,11 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:czarnoksieznik:10:mistrzostwo_cierpienia"],
+            },
+            {
               kind: "schoolAccess",
               schoolId: "abilitySchool:cierpienie",
             },

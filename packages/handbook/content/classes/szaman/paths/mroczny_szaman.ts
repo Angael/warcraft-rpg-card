@@ -170,6 +170,50 @@ const data: PathFile = {
           text: "możesz wybrać 1 dodatkowy talent poziomu 5. Jeśli cel twojego Wstrząsu umarł w ciągu 3 tur od otrzymania od niego obrażeń, zyskujesz na koniec sesji dodatkowo 1 PE (efekt nie kumuluje się).",
           classPathId: "classPath:szaman:mroczny_szaman",
           level: 7,
+          grants: [
+            {
+              kind: "choice",
+              id: "extra_talent",
+              options: [
+                {
+                  id: "wstrzas_lawy",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:5:wstrzas_lawy",
+                    },
+                  ],
+                },
+                {
+                  id: "wstrzas_mrozu",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:5:wstrzas_mrozu",
+                    },
+                  ],
+                },
+                {
+                  id: "wstrzas_ziemi",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:5:wstrzas_ziemi",
+                    },
+                  ],
+                },
+                {
+                  id: "wstrzas_burzy",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:5:wstrzas_burzy",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: "pathOption:szaman:mroczny_szaman:7:ewolucyjny_odrzut",

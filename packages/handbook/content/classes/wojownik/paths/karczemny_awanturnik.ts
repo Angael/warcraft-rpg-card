@@ -45,6 +45,12 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentOption",
+              level: 10,
+              talentIds: ["talent:mnich:10:zawodowy_alkoholik"],
+              replaces: "talent:wojownik:10:specjalizacja_protekcja",
+            },
+            {
               kind: "ability",
               abilityId: "ability:gorzelnik:antalek",
             },

@@ -58,6 +58,12 @@ const data: PathFile = {
           text: "na poziomie 10-tym, Czarownik nie może wybrać żadnego talentu.",
           classPathId: "classPath:czarnoksieznik:czarownik_pustki",
           level: 1,
+          grants: [
+            {
+              kind: "talentLoss",
+              levels: [10],
+            },
+          ],
         },
         {
           id: "pathOption:czarnoksieznik:czarownik_pustki:1:ksiega_cienia",

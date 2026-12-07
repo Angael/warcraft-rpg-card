@@ -45,6 +45,13 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentOption",
+              level: 10,
+              talentIds: [
+                "talent:lotr:10:najwiekszy_szermierz_na_calym_azeroth",
+              ],
+            },
+            {
               kind: "ability",
               abilityId: "ability:walka:szybki_atak",
             },

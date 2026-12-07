@@ -183,6 +183,47 @@ export const chanceClauseStates = (text: string, amount: number): boolean =>
         ),
     );
 
+// Ciemiężyciel uses the shorter wording for the same bonus as Mentalista (FORMAT.md).
+const schoolChanceClauseStates = (text: string, amount: number): boolean =>
+  chanceClauseStates(text, amount) ||
+  new RegExp(
+    `\\bbonus\\s+\\+\\s*${amount}\\s+do wszystkich zdolności z tej(?:że)? księgi(?=[.!?;,\\s]*$|[.!?;,])`,
+    "i",
+  ).test(text);
+
+/** An extra pick can name a whole class tier, whose talents are options of the choice. */
+const namesTalentTier = (
+  entry: HandbookEntry,
+  talent: HandbookEntry,
+  byId: Map<string, HandbookEntry>,
+): boolean => {
+  if (talent.kind !== "talent" || !talent.parentId) return false;
+  const tier = byId.get(talent.parentId);
+  const owner = tier?.parentId ? byId.get(tier.parentId) : undefined;
+  if (owner?.kind !== "class") return false;
+
+  const path =
+    entry.kind === "pathOption" ? byId.get(entry.classPathId) : undefined;
+  const ownClassId =
+    entry.kind === "talent"
+      ? entry.classId
+      : path?.kind === "classPath"
+        ? path.classId
+        : undefined;
+  const match =
+    /(?:\bdodatkowy talent poziomu|\b1 z talentów|\b1 wybrany talent)\s+(\d+)(?:-?(?:tego|ego))?(?:\s+poziomu)?(?:\s+z drzewka (?:talentów )?([\p{L}]+))?(?=[\s.,;!?]|$)/iu.exec(
+      plainText(entry),
+    );
+  if (!match || Number(match[1]) !== talent.level) return false;
+  if (match[2]) {
+    const classWords = wordsOf(match[2]);
+    return wordsOf(owner.name).every((word) =>
+      classWords.some((stated) => sameWord(word, stated)),
+    );
+  }
+  return ownClassId === owner.id && /dodatkowy talent/i.test(match[0]);
+};
+
 const normalizeQuotes = (s: string) =>
   s.replace(/[„”“"]/g, '"').replace(/\s+/g, " ");
 
@@ -213,6 +254,7 @@ export const unlockGrantIssues = (
   grant: unknown,
   entry: HandbookEntry,
   byId: Map<string, HandbookEntry>,
+  allowTierReference = false,
 ): string[] | undefined => {
   if (!isObject(grant)) return undefined;
   const text = plainText(entry);
@@ -326,7 +368,7 @@ export const unlockGrantIssues = (
     const issues: string[] = [];
     if (!namesBook(entry, book, byId))
       issues.push(`schoolChance ${book.id}: text does not name the book`);
-    if (!chanceClauseStates(text, amount as number))
+    if (!schoolChanceClauseStates(text, amount as number))
       issues.push(
         `schoolChance ${book.id}: no clause speaks of success chance with +${String(amount)}`,
       );
@@ -350,7 +392,8 @@ export const unlockGrantIssues = (
   if (kind === "ability") {
     const ability = byId.get(String(grant.abilityId));
     if (!ability) return [`ability: unknown ${String(grant.abilityId)}`];
-    return namesAll(entry, ability.name)
+    return namesAll(entry, ability.name) ||
+      namesTalentTier(entry, ability, byId)
       ? []
       : [`ability ${ability.id}: text does not name "${ability.name}"`];
   }
@@ -426,7 +469,10 @@ const hasUnlockGrant = (grants: readonly Grant[], book: boolean): boolean =>
   grants.some((grant) =>
     grant.kind === "choice"
       ? grant.options.some((option) => hasUnlockGrant(option.grants, book))
-      : SCHOOL_KINDS.has(grant.kind) || (!book && grant.kind === "abilityLoss"),
+      : grant.kind === "talentAlternative"
+        ? Array.isArray(grant.grants) && hasUnlockGrant(grant.grants, book)
+        : SCHOOL_KINDS.has(grant.kind) ||
+          (!book && grant.kind === "abilityLoss"),
   );
 
 /** Entries that speak of book access but are neither granted nor listed (and stale listings). */

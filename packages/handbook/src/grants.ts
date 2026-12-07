@@ -62,10 +62,10 @@ export interface SkillChanceGrant {
   amount: number;
 }
 
-/** A race or origin trait ("Zdolności rasowe"): one of the entry's child abilities. */
+/** An ability or talent given by the entry. On a race or origin it must be a child ability. */
 export interface AbilityGrant {
   kind: "ability";
-  /** Handbook ability id (`ability:<slug path>`). */
+  /** Handbook ability or talent id. */
   abilityId: string;
 }
 
@@ -109,7 +109,20 @@ export type SkillGrant =
 
 export type Grant =
   | ChoiceOptionGrant
-  | Conditional<AbilityOrPointsGrant | ChoiceGrant | ModifyAbilityGrant>;
+  | Conditional<AbilityOrPointsGrant | ChoiceGrant | ModifyAbilityGrant>
+  | TalentProgressionGrant;
+
+/** A path option can change the choices at a talent level. These grants are top-level only. */
+export type TalentProgressionGrant = (
+  | {
+      kind: "talentOption";
+      level: number;
+      talentIds: string[];
+      replaces?: string;
+    }
+  | { kind: "talentAlternative"; level: number; grants: ChoiceOptionGrant[] }
+  | { kind: "talentLoss"; levels: number[] }
+) & { when?: never };
 
 /**
  * "otrzymujesz talent „Częsty Konsument” (jeśli już go posiadasz, otrzymujesz zamiast tego

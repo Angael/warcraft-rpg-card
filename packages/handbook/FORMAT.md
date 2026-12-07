@@ -193,13 +193,15 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
 - `ability` grants list a race's or origin's traits: exactly its child abilities (`parentId`), no
   more and no less (the validator checks both ways). On a class ("Zdolności: „Orzeźwienie”"), a
   path option or a talent ("Otrzymujesz zdolność „Pocisk Błyskawic”") they list the abilities the
-  text gives, and the text must name each one; "X lub Y" is a `choice` of abilities. The engine reaches a race ability's grants
+  text gives, including talents. The text must name each ability or talent, or state the whole
+  class tier for an extra talent pick. Use an ordinary `choice` with `ability` grants for extra
+  talents from a closed list or a class tier. They are saved in `grantChoices`. The engine reaches a race ability's grants
   only through its race or origin, never through other ownership, so a misplaced copy of another
   race's ability gives nothing.
 - `choice` holds "X lub Y" picks: `{ kind: "choice", id, options: [{ id, grants }] }`, ids are slugs,
   an option's `grants` may be `[]` (its effects are other kinds), no nested choices. The pick is
   saved under `<entryId>/<choice id>` (`choiceKey()`).
-- Any grant, including a `choice` or a grant inside one of its options, can have a `when`
+- Grants other than the three talent progression kinds can have a `when`
   object. All supplied fields must hold:
   - `level`: character level is at least this number. The entry text must state the number, and
     the grant's source order is raised to that level when needed.
@@ -233,6 +235,22 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   stays one level below the result (class SM (1), a path option's SM (2) later → SM (3)), and the
   extra level also sits on top of levels bought with PU.
 
+### Talent progression
+A granted path option can change the normal pick at level 5, 10, 15, 20 or 25. These
+three kinds go directly in the path option's `grants` array. The source text must state each
+level and name each referenced talent.
+
+- `talentOption` `{ level, talentIds, replaces? }` adds the named talents to the choices at
+  the level. `replaces` withdraws a named talent from the character's class tree at that level.
+- `talentAlternative` `{ level, grants }` adds the path option as a choice at the talent level.
+  The inner grants follow the same rules as the grants of a `choice` option. An entry can define
+  one alternative. Selecting it stores the path option id in `talentIds`, applies the inner
+  grants in talent-level order, and leaves the path option's normal grants at their own order.
+- `talentLoss` `{ levels }` removes those talent choices. A saved pick at a removed level is
+  retained and inactive.
+
+One stored pick counts per offered level. If several stored ids match, the last one wins.
+
 ### Unlocks and ability modifications
 Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifications"):
 - `schoolAccess` `{ schoolId, maxCircle? }`: "zyskujesz dostęp do Księgi X". `maxCircle: 1` when
@@ -249,6 +267,8 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   bonuses to the named book's abilities ("Zwiększa szansę na sukces wszystkich zdolności typu Oręża
   o 5") or to every ability ("+10 do szansy na sukces wszystkich zdolności"). The bonuses add up
   on the sheet's "Szansa" line. `abilityChance` applies to `ability:` entries only.
+  TODO(rules): Ciemiężyciel's "bonus +5 do wszystkich zdolności z tej księgi" is read as a
+  success-chance bonus because Mentalista explicitly gives that bonus for the same book.
 - `alchemyFreeRecipes` `{ circle, count }`: "2 wybrane mikstury 1-wszego Kręgu". Counts add up.
   Cooking recipes ("przepisy" of Księga Kucharska) are not alchemy and stay text.
 - `modifyAbility` `{ abilityId, ops?, rename?, text?, note? }`: a standing change to one ability.

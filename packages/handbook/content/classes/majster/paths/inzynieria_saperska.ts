@@ -333,6 +333,12 @@ const data: PathFile = {
           text: "otrzymujesz talent „Mistrz Przetrwania z drzewka Łowcy i 3 PU do wydania w obrębie Księgi Przetrwania Łowcy. Nie wybierasz talentu na poziomie 15, 20 i 25.",
           classPathId: "classPath:majster:inzynieria_saperska",
           level: 15,
+          grants: [
+            {
+              kind: "talentLoss",
+              levels: [15, 20, 25],
+            },
+          ],
         },
         {
           id: "pathOption:majster:inzynieria_saperska:15:snajper",

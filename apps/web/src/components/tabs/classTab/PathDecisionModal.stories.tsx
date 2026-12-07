@@ -55,3 +55,23 @@ export const CharacteristicPicks: Story = {
     ],
   },
 };
+
+export const TalentAlternative: Story = {
+  args: {
+    title: "Talent 10 lvl",
+    talentLevel: true,
+    optionIds: [
+      "talent:kaplan:10:zawierzenie_swiatlu",
+      "pathOption:kaplan:mentalista:1:naginanie_woli",
+    ],
+  },
+};
+
+export const AutomaticPathTalentChoice: Story = {
+  args: {
+    title: "Łowca Demonów · poziom 12",
+    fixedOptions: true,
+    optionIds: ["pathOption:czarnoksieznik:lowca_demonow:12:wyrzeczenia"],
+    initialSelected: ["pathOption:czarnoksieznik:lowca_demonow:12:wyrzeczenia"],
+  },
+};

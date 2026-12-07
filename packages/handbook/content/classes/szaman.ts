@@ -371,6 +371,51 @@ const data: ClassFile = {
           classId: "class:szaman",
           level: 15,
           activation: "pasywna",
+          grants: [
+            {
+              kind: "choice",
+              id: "extra_talent",
+              options: [
+                {
+                  id: "mistrzostwo_zywiolow_powietrze",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId:
+                        "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_zywiolow_ogien",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ogien",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_zywiolow_ziemia",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ziemia",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_zywiolow_woda",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:10:mistrzostwo_zywiolow_woda",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: "talent:szaman:15:wzmocnienie_totemow",
@@ -508,6 +553,51 @@ const data: ClassFile = {
           classId: "class:szaman",
           level: 20,
           activation: "pasywna",
+          grants: [
+            {
+              kind: "choice",
+              id: "extra_talent",
+              options: [
+                {
+                  id: "mistrzostwo_zywiolow_powietrze",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId:
+                        "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_zywiolow_ogien",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ogien",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_zywiolow_ziemia",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ziemia",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_zywiolow_woda",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:10:mistrzostwo_zywiolow_woda",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: "talent:szaman:20:ochrona_ziemi",
@@ -578,6 +668,51 @@ const data: ClassFile = {
           classId: "class:szaman",
           level: 25,
           activation: "pasywna",
+          grants: [
+            {
+              kind: "choice",
+              id: "extra_talent",
+              options: [
+                {
+                  id: "mistrzostwo_zywiolow_powietrze",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId:
+                        "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_zywiolow_ogien",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ogien",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_zywiolow_ziemia",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ziemia",
+                    },
+                  ],
+                },
+                {
+                  id: "mistrzostwo_zywiolow_woda",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:szaman:10:mistrzostwo_zywiolow_woda",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: "talent:szaman:25:wybraniec_wladcy_zywiolow",

@@ -14,6 +14,7 @@ export interface PathLevelCardProps {
   subtitle?: string;
   /** Entries shown: the picks, or every option of a level without a choice. */
   entryIds: readonly string[];
+  talentLevel?: boolean;
   /** Grant choice picks for the effect chips. */
   picks?: Readonly<Record<string, string>>;
   /** False for a level without a choice (it gives everything; nothing to pick). */
@@ -28,6 +29,7 @@ export function PathLevelCard({
   title,
   subtitle,
   entryIds,
+  talentLevel,
   picks,
   hasChoice,
   pending,
@@ -86,7 +88,12 @@ export function PathLevelCard({
         ) : (
           <Stack gap="xs">
             {entryIds.map((entryId) => (
-              <PathOptionCard key={entryId} entryId={entryId} picks={picks} />
+              <PathOptionCard
+                key={entryId}
+                entryId={entryId}
+                picks={picks}
+                alternative={talentLevel && entryId.startsWith("pathOption:")}
+              />
             ))}
           </Stack>
         )}

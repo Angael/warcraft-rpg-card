@@ -459,3 +459,29 @@ test("book modifications require a known and named book and a verbatim note", ()
       /unknown resource mana/,
     );
 });
+
+test("school chance accepts a bonus to all abilities of the stated book", () => {
+  const grant = {
+    kind: "schoolChance",
+    schoolId: "abilitySchool:powietrze",
+    amount: 5,
+  };
+  assert.deepEqual(
+    check(
+      option(
+        "Księga Powietrza daje bonus +5 do wszystkich zdolności z tej księgi.",
+      ),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(
+      option(
+        "Księga Powietrza daje bonus +5 do wybranej zdolności z tej księgi.",
+      ),
+      [grant],
+    ).join(),
+    /no clause speaks of success chance with \+5/,
+  );
+});
