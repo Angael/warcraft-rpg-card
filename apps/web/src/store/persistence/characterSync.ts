@@ -31,7 +31,6 @@ import {
   useCharacterOwnerStore,
 } from "@/store/characterOwnerStore";
 import { nameToSlug, saveCharacter } from "@/store/cloudCharacterRepository";
-import { setUiSaveStatus } from "@/store/uiStore";
 import type { Character } from "@/types/character";
 import { notifications } from "@mantine/notifications";
 import debounce from "debounce";
@@ -84,11 +83,6 @@ const saveToStorage = (character: Character) => {
     );
   }
   saveCharacterToStorage(character);
-};
-
-const settleSaveStatus = () => {
-  setUiSaveStatus("saved");
-  setTimeout(() => setUiSaveStatus("idle"), 1500);
 };
 
 /** localStorage key holding the last opened cloud character per user, restored after a page refresh. */
@@ -172,11 +166,9 @@ const saveToCloud = (
     if (result === "saved") {
       // The mirror belongs to the document's account (another player's, for an admin).
       writeCloudMirror(owner?.id ?? userId, slug, envelope);
-      settleSaveStatus();
       return;
     }
 
-    setUiSaveStatus("idle");
     if (result === "outdated") {
       notifications.show({
         id: "outdated-app",
@@ -221,9 +213,7 @@ export const flushCloudSaves = (): Promise<boolean> => {
 };
 
 export const queueCharacterSync = (character: Character) => {
-  setUiSaveStatus("saving");
   if (!cloudUserId || cloudLoadInProgress) {
-    settleSaveStatus();
     return;
   }
   debouncedSaveToCloud(character, currentOwner());
@@ -237,7 +227,6 @@ export const syncCharacterImmediately = (
     owner?: CharacterOwner | null;
   },
 ) => {
-  setUiSaveStatus("saving");
   // A pending edit of the previous character still saves into its own account (owner captured at queue time).
   debouncedSaveToCloud.flush();
   const owner = options?.owner ?? null;
@@ -245,14 +234,12 @@ export const syncCharacterImmediately = (
   trackActiveCloudCharacter(character, owner);
   if (options?.migrated && cloudLoadInProgress) {
     migratedCloudWriteBack = { character, owner };
-    settleSaveStatus();
     return;
   }
   if (options?.syncCloud) {
     saveToCloud(character, owner);
     return;
   }
-  settleSaveStatus();
 };
 
 type PersistedCharacterSlice = { character: Character };

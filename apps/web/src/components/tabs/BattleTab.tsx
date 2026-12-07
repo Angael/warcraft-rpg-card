@@ -104,7 +104,7 @@ export function BattleTab() {
           const value =
             reference.category === "advanced"
               ? String(skill.bonus)
-              : skill.chances.map((chance) => chance.toFixed(1)).join(" / ");
+              : skill.chances.join(" / ");
           const breakdown = (
             <SkillBonusBreakdown
               key={reference.id}

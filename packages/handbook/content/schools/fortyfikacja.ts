@@ -99,7 +99,7 @@ const data: SchoolFile = {
         "Czas działania": "5 tur",
         Efekt:
           "zwiększa wartość Pancerza sojuszników w zasięgu o +1 do początku następnej tury Majstra.",
-        "Szansa na aktywację efektu": "67% Zasięg efektu: 3+1/20 INT",
+        "Szansa na aktywację efektu": "67%",
         "Zasięg efektu": "3+1/20 INT",
       },
       mechanics: {

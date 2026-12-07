@@ -381,7 +381,7 @@ const data: SchoolFile = {
       puCost: 3,
       fields: {
         Typ: "przywołanie",
-        "Czas rzucania": "1 tura Czas przywołania: 5+1/20 SPT tur",
+        "Czas rzucania": "1 tura",
         "Czas przywołania": "5+1/20 SPT tur",
         Koszt: "10 Energii",
         Zasięg: "8+1/20 PER",
@@ -401,6 +401,9 @@ const data: SchoolFile = {
             add: 1,
             per: 20,
           },
+        },
+        castTime: {
+          turns: 1,
         },
       },
     },

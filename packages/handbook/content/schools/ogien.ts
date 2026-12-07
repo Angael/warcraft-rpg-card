@@ -124,7 +124,7 @@ const data: SchoolFile = {
       circle: 1,
       activation: "aktywna",
       fields: {
-        Typ: "[[wzmocnienie|keyword:wzmocnienie]], [[prawdziwe|keyword:prawdziwe]] Wartość obrażeń: 3+1/15 INT [Ogień]",
+        Typ: "[[wzmocnienie|keyword:wzmocnienie]], [[prawdziwe|keyword:prawdziwe]]",
         "Wartość obrażeń": "3+1/15 INT [Ogień]",
         "Czas rzucania": "darmowe",
         Koszt: "2 Energii",
@@ -165,11 +165,10 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tura",
         Koszt: "4 Energii",
         Zasięg: "3 j.",
-        Szansa: "UM Czas działania totemu: 3 tury Zasięg totemu: 6+1/20 PER",
+        Szansa: "UM",
         "Czas działania totemu": "3 tury",
         "Zasięg totemu": "6+1/20 PER",
-        Obrażenia:
-          "1d6+1/10 INT [Ogień, typ: [[pocisk|keyword:pocisk]]] Szansa na trafienie: 55%",
+        Obrażenia: "1d6+1/10 INT [Ogień, typ: [[pocisk|keyword:pocisk]]]",
         "Szansa na trafienie": "55%",
       },
       mechanics: {

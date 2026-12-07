@@ -281,10 +281,7 @@ export const SkillsTable = memo(function SkillsTable({
             readOnly: true,
           },
           chance: {
-            value:
-              skill.chances.length === 0
-                ? "—"
-                : skill.chances.map((value) => value.toFixed(1)).join(" / "),
+            value: skill.chances.length === 0 ? "—" : skill.chances.join(" / "),
             type: "text",
             description:
               skill.chances.length === 0 ? undefined : (

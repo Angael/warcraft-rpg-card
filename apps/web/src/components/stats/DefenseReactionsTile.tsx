@@ -35,14 +35,14 @@ export function DefenseReactionsTile() {
           />
           <Stat
             label="Szybkość"
-            value={Math.floor(getSpeed())}
+            value={getSpeed()}
             icon={<Zap size={16} />}
             tone="warning"
             hint={GAME_TOOLTIPS.szybkosc}
           />
           <Stat
             label="Odwaga"
-            value={Math.floor(courage)}
+            value={courage}
             icon={<Flame size={16} />}
             tone="warning"
             hint={GAME_TOOLTIPS.odwagaRownanie}
@@ -52,28 +52,28 @@ export function DefenseReactionsTile() {
         <SimpleGrid minColWidth={190} spacing="sm">
           <Stat
             label="Parada"
-            value={`${Math.floor(getSkillChance("skill:parada"))}%`}
+            value={`${getSkillChance("skill:parada")}%`}
             icon={<Sword size={16} />}
             tone="warning"
             hint={GAME_TOOLTIPS["skill:parada"]}
           />
           <Stat
             label="Unik"
-            value={`${Math.floor(getSkillChance("skill:unik"))}%`}
+            value={`${getSkillChance("skill:unik")}%`}
             icon={<Wind size={16} />}
             tone="warning"
             hint={GAME_TOOLTIPS["skill:unik"]}
           />
           <Stat
             label="Koncentracja"
-            value={`${Math.floor(getSkillChance("skill:koncentracja"))}%`}
+            value={`${getSkillChance("skill:koncentracja")}%`}
             icon={<Brain size={16} />}
             tone="warning"
             hint={GAME_TOOLTIPS["skill:koncentracja"]}
           />
           <Stat
             label="Wytrzymałość"
-            value={`${Math.floor(getSkillChance("skill:wytrzymalosc"))}%`}
+            value={`${getSkillChance("skill:wytrzymalosc")}%`}
             icon={<Heart size={16} />}
             tone="warning"
             hint={GAME_TOOLTIPS["skill:wytrzymalosc"]}

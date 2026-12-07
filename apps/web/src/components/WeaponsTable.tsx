@@ -178,7 +178,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                           {calculateThrowRange(
                             str,
                             getSkillRankByKey(skills, "skill:atletyka"),
-                          ).toFixed(1)}
+                          )}
                           j
                         </Text>
                       </Group>
@@ -189,7 +189,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                           Zasięg strzału
                         </Text>
                         <Text size="sm" weight="bold">
-                          {calculateShotRange(per).toFixed(1)}j
+                          {calculateShotRange(per)}j
                         </Text>
                       </Group>
                     ) : null}

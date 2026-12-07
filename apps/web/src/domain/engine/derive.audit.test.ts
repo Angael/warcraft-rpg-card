@@ -120,11 +120,11 @@ describe("schoolChance: book-wide ability chance bonus", () => {
     expect(bonus).toBe(5);
     expect(result).toBe("76");
   });
-  it("Zhaara: Gwiazdy Cieni 40.5, Zniknięcie gets +5", async () => {
+  it("Zhaara: Gwiazdy Cieni 40, Zniknięcie gets +5", async () => {
     expect(
       (await chanceOf(zhaaraV2, "ability:mistrzostwo_cieni:gwiazdy_cieni"))
         .result,
-    ).toBe("40.5");
+    ).toBe("40");
     const vanish = await chanceOf(
       zhaaraV2,
       "ability:mistrzostwo_cieni:znikniecie",

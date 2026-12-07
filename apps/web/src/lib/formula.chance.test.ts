@@ -24,10 +24,10 @@ describe("chance bonuses", () => {
       flat(resolveFormulas("PrzedSzansa: UM + 10", { UM: 61 }, false, bonus)),
     ).toBe("PrzedSzansa: 71");
   });
-  it("keeps fractional UM", () => {
+  it("rounds a fractional UM down", () => {
     expect(
       flat(resolveFormulas("Szansa: UM + 5", { UM: 30.5 }, false, bonus)),
-    ).toBe("Szansa: 40.5");
+    ).toBe("Szansa: 40");
   });
   it("appends the bonus to a base it can't evaluate", () => {
     expect(

@@ -360,16 +360,18 @@ const data: CreaturesFile = {
           page: 196,
           text: "przywraca sojusznikowi 1d4+3 [[punktów Życia|keyword:zycie]]. Można użyć raz na 2 tury.",
           fields: {
-            Szansa: "67%, typ: Natychmiastowe",
+            Szansa: "67%",
             Typ: "Natychmiastowe",
-            "Czas rzucania":
-              "1 tura, Koszt: 2 [[punkty Życia|keyword:zycie]] Żywiołaka, Zasięg: 6 j.",
+            "Czas rzucania": "1 tura",
             Koszt: "2 [[punkty Życia|keyword:zycie]] Żywiołaka",
             Zasięg: "6 j.",
           },
           mechanics: {
             range: {
               base: 6,
+            },
+            castTime: {
+              turns: 1,
             },
             cooldown: {
               every: 2,

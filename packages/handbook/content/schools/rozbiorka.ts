@@ -141,7 +141,7 @@ const data: SchoolFile = {
         "Czas działania": "5 tur",
         Efekt:
           "Na koniec tury Majstra, Mechanizm może wzmocnić obrażenia następnej akcji ofensywnej celu (nie Majstra) o +1d4 [typ tożsamy z głównym typem wzmacnianej instancji obrażeń]. Jeśli wzmacniana akcja ofensywna ma typ „obszarowe”, „grad” lub „obrażenia w czasie”, bonus do obrażeń wynosi +1 (zamiast +1d4).",
-        "Szansa na aktywację efektu": "67% Zasięg efektu: 3+1/20 INT",
+        "Szansa na aktywację efektu": "67%",
         "Zasięg efektu": "3+1/20 INT",
       },
       mechanics: {

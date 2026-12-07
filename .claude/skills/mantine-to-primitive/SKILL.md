@@ -42,7 +42,7 @@ add it to this table.
 
 Each entry: what went wrong → why → the rule now.
 
-### 2026-11-29 · Class warning lost contrast in dark mode
+### 2026-11-29 · Class warning lost contrast
 - Mantine's dark `Alert` rendered pale text over a light tinted panel in the wizard.
 - Use the wizard's inset `Card` with semantic `Text` for a static warning, and preserve its alert role.
 

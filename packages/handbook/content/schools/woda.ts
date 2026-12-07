@@ -151,7 +151,7 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Szansa: "UM + 10",
         Efekt:
-          "Na koniec tury Szamana, totem może przywrócić (wybranemu) rannemu celowi 3+1/20 INT punkty Życia. Szansa na uzdrowienie: 67 %",
+          "Na koniec tury Szamana, totem może przywrócić (wybranemu) rannemu celowi 3+1/20 INT punkty Życia.",
         "Szansa na uzdrowienie": "67 %",
         "Czas działania": "3 Tury",
       },
@@ -784,7 +784,7 @@ const data: SchoolFile = {
         "Czas działania": "2 tury (celu)",
         Koszt: "4 Energii",
         Obrażenia:
-          "1d4 + liczba stopni porażki w teście na „Pływanie” [[prawdziwe|keyword:prawdziwe]] Życie Hydrosfery: 5+1/5 SPT",
+          "1d4 + liczba stopni porażki w teście na „Pływanie” [[prawdziwe|keyword:prawdziwe]]",
         "Życie Hydrosfery": "5+1/5 SPT",
         Szansa: "UM\n\nTALENTY SZAMANA",
       },

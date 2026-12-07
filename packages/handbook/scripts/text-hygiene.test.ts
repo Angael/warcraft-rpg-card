@@ -8,6 +8,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { stripLinks } from "../src/links.ts";
 import type { HandbookEntry } from "../src/types.ts";
 
 import { loadContent } from "./load-content.ts";
@@ -47,6 +48,7 @@ type Rule =
   | "page-footer"
   | "duplicated-field"
   | "merged-recipe-fields"
+  | "glued-fields"
   | "inline-race-ability"
   | "empty-race"
   | "stat-block-leak"
@@ -59,6 +61,10 @@ const EXCEPTIONS: Partial<Record<string, Partial<Record<Rule, string>>>> = {
   "recipe:suplement_magicznych_wynalazkow:arkano_amplifikator_m4n4": {
     "merged-recipe-fields":
       "PDF p. 547 lists stats for a separate opposing check inside the active effect.",
+  },
+  "recipe:suplement_szalonego_naukowca_ciag_dalszy:mutagen_zombestia": {
+    "glued-fields":
+      "The effect states its own chance and cast time in parentheses.",
   },
 };
 
@@ -147,6 +153,21 @@ function hasDuplicatedField(
   });
 }
 
+/** "pewne Życie: forma bazowa" next to a Życie field: the following stat rows stuck to this value. */
+function hasGluedField(fields: Record<string, string>): boolean {
+  return Object.entries(fields).some(([key, value]) =>
+    Object.entries(fields).some(
+      ([other, otherValue]) =>
+        other !== key &&
+        stripLinks(value)
+          .toLowerCase()
+          .includes(
+            ` ${other}: ${stripLinks(otherValue).replace(/\.$/, "")}`.toLowerCase(),
+          ),
+    ),
+  );
+}
+
 function violations(e: HandbookEntry): Rule[] {
   const out: Rule[] = [];
   const text = e.text ?? "";
@@ -204,6 +225,7 @@ function violations(e: HandbookEntry): Rule[] {
     Object.values(fields ?? {}).some((value) => RECIPE_FIELD_LABEL.test(value))
   )
     out.push("merged-recipe-fields");
+  if (fields && hasGluedField(fields)) out.push("glued-fields");
   for (const f of fieldMaps) {
     if (!f) continue;
     for (const [k, v] of Object.entries(f)) {
@@ -385,6 +407,20 @@ test("duplicated fields are distinguished from prose and quoted labels", () => {
   );
   assert.equal(
     hasDuplicatedField("Koszt zależy od wagi. Zasięg: 100", fields),
+    false,
+  );
+});
+
+test("a stat row glued to another field is reported", () => {
+  assert.equal(
+    hasGluedField({
+      Szansa: "pewne Życie: forma bazowa",
+      Życie: "forma bazowa",
+    }),
+    true,
+  );
+  assert.equal(
+    hasGluedField({ Szansa: "pewne", Życie: "forma bazowa" }),
     false,
   );
 });
