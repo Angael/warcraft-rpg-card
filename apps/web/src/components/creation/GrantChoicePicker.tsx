@@ -56,6 +56,7 @@ export function GrantChoicePicker({
             active={value === option.value}
             onClick={() => onChange(choice.key, option.value)}
             aria-pressed={value === option.value}
+            style={{ whiteSpace: "normal", textAlign: "left" }}
           >
             {option.label}
           </Chip>
