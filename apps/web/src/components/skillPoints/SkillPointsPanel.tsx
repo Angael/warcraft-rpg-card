@@ -1,12 +1,16 @@
 /**
- * Why: connects the PU settlement view (PuBreakdownView) to the store: pools from calculatePuPools, the paid /
+ * Why: connects the PU settlement view (PuBreakdownView) to the store: pools from calculatePuPools
+ * and calculateAbilityPuPools, the paid /
  * free item lists from calculateComputedPUSpending, and the basic-pool allocation per basic skill.
  * Use in: PuBreakdownDialog only (the "Rozliczenie PU" dialog). Sheet pages don't show PU tiles any more;
  * unspent PU surface in the floating PuDock instead.
  * Keep out: PU maths (src/lib/puSpending.ts), layout (PuBreakdownView).
  */
+import { abilityPoolViews } from "@/lib/abilityPoolViews";
+import { formatPu } from "@/lib/formatPu";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import {
+  calculateAbilityPuPools,
   calculateComputedPUSpending,
   calculatePuPools,
 } from "@/lib/puSpending";
@@ -22,8 +26,9 @@ const skillName = (skillKey: string) =>
 export function SkillPointsPanel() {
   const character = useCharacterStore((state) => state.character);
 
-  const { pools, paid, free } = useMemo(() => {
+  const { pools, abilityPools, paid, free } = useMemo(() => {
     const pools = calculatePuPools(character);
+    const abilityPools = abilityPoolViews(calculateAbilityPuPools(character));
     const { details } = calculateComputedPUSpending(character);
 
     // Basic skills draw from the basic pool first (alphabetical, like the engine), the rest from general PU.
@@ -79,7 +84,17 @@ export function SkillPointsPanel() {
           key: `ability-${entry.abilityKey}`,
           kind: "Zdolność",
           name: entry.name,
-          cost: `${entry.paidCost} PU`,
+          cost: [
+            entry.restrictedCost > 0
+              ? `${formatPu(entry.restrictedCost)} z puli`
+              : null,
+            entry.paidCost > entry.restrictedCost
+              ? `${formatPu(entry.paidCost - entry.restrictedCost)} PU`
+              : null,
+          ]
+            .filter(Boolean)
+            .join(" + "),
+          tone: entry.restrictedCost > 0 ? ("magic" as const) : undefined,
         })),
       ...details.alchemyRecipes
         .filter((entry) => entry.paidCost > 0 || entry.restrictedCost > 0)
@@ -134,13 +149,14 @@ export function SkillPointsPanel() {
         })),
     ];
 
-    return { pools, paid, free };
+    return { pools, abilityPools, paid, free };
   }, [character]);
 
   return (
     <PuBreakdownView
       general={pools.general}
       basic={pools.basic}
+      abilityPools={abilityPools}
       generalHint={GAME_TOOLTIPS.puOgolne}
       basicHint={GAME_TOOLTIPS.puPodstawowe}
       paid={paid}

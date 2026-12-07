@@ -3,6 +3,7 @@
  * Use in: Storybook only, via `seedMockCharacter()` before rendering store-connected components.
  */
 import { schoolAbilities } from "@/domain/abilities/handbookAbilities";
+import { setZandalariLoa } from "@/domain/character/zandalariLoa";
 import { fillDerivedFields } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import { type Character, createDefaultCharacter } from "@/types/character";
@@ -64,6 +65,32 @@ export function createMockCharacter(): Character {
     },
     isCreated: true,
   });
+}
+
+/** A Zandalari druid whose Loa (Torga) gives 3 PU for active abilities only, 2 of them spent. */
+export function createAbilityPoolCharacter(): Character {
+  const c = createMockCharacter();
+  return fillDerivedFields(
+    setZandalariLoa(
+      {
+        ...c,
+        name: "Zen'jala",
+        raceId: "race:trolle_zandalari",
+        classId: "class:druid",
+        abilities: {
+          ...c.abilities,
+          abilities: [
+            { abilityId: "ability:dzikosc:forma_morsa", bought: true },
+            ...schoolAbilities("abilitySchool:odnowienie")
+              .filter((ability) => !ability.isPassive && ability.puCost === 1)
+              .slice(0, 1)
+              .map((ability) => ({ abilityId: ability.id, bought: true })),
+          ],
+        },
+      },
+      "torga",
+    ),
+  );
 }
 
 export function seedMockCharacter() {

@@ -116,6 +116,15 @@ export const Legacy: Story = {
     },
   },
 };
+/** A path took it away: the card says which. */
+export const Lost: Story = {
+  args: {
+    derived: {
+      ...meta.args.derived,
+      lostBy: ["Ścieżka: Druid Kła (poziom 1)"],
+    },
+  },
+};
 /** Two use limits: the shorter period shows in the side column, the tooltip has both. */
 export const TwoUseLimits: Story = {
   args: {

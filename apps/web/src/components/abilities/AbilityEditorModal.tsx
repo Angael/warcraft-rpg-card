@@ -23,6 +23,7 @@ import {
 } from "@/components/abilities/abilityEditorEntries";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
 import {
+  type BookOffer,
   abilityBookInputOf,
   buildAbilityBook,
 } from "@/domain/abilities/abilityBook";
@@ -33,8 +34,12 @@ import {
   toAbilityDraft,
   toStoredCustomAbility,
 } from "@/domain/abilities/editor";
+import { abilityPoolViews } from "@/lib/abilityPoolViews";
 import { formatPu } from "@/lib/formatPu";
-import { calculateComputedPUSpending } from "@/lib/puSpending";
+import {
+  calculateAbilityPuPools,
+  calculateComputedPUSpending,
+} from "@/lib/puSpending";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -53,8 +58,9 @@ import {
   Sheet,
   Stack,
   Title,
+  Tooltip,
 } from "@/ui";
-import { ArrowLeft, Plus } from "lucide-react";
+import { ArrowLeft, Plus, TriangleAlert } from "lucide-react";
 import { type ReactNode, memo, useMemo, useState } from "react";
 import s from "./AbilityEditorModal.module.css";
 
@@ -73,17 +79,46 @@ const FILTERS: { value: EditorFilter; label: string }[] = [
 
 const entryKey = (entry: EditorEntry) => entry.key;
 
-const rowMeta = ({ ability, catalog, ownership, offer }: EditorEntry) =>
+const rowMeta = ({ ability, catalog, ownership, offer, lostBy }: EditorEntry) =>
   [
     catalog?.activation ?? (ability.isPassive ? "pasywna" : "aktywna"),
     ownership
       ? OWNERSHIP[ownership].label.toLocaleLowerCase("pl")
-      : offer?.state.kind === "locked"
+      : offer?.state.kind === "locked" && !lostBy.length
         ? offer.state.reason
         : undefined,
+    lostBy.length ? "utracona" : undefined,
   ]
     .filter(Boolean)
     .join(" · ");
+
+/** Right side of a row that can be bought: warning sign, price, what a pool pays. */
+function OfferPrice({ offer }: { offer: BookOffer }) {
+  const open = offer.state.kind === "open";
+  const warning =
+    open && offer.unmet.length
+      ? `Niespełnione wymagania: ${offer.unmet.map(({ text }) => text).join("; ")}`
+      : undefined;
+  return (
+    <span className={s.price}>
+      {warning ? (
+        <Tooltip label={warning}>
+          <span role="img" aria-label={warning} className={s.warning}>
+            <TriangleAlert size={14} aria-hidden />
+          </span>
+        </Tooltip>
+      ) : null}
+      <span className={s.priceText}>
+        {formatPu(offer.price)} PU
+        {open && offer.generalPrice < offer.price ? (
+          <span className={s.fromPool}>
+            z puli: {formatPu(offer.price - offer.generalPrice)}
+          </span>
+        ) : null}
+      </span>
+    </span>
+  );
+}
 
 export const AbilityEditorModal = memo(function AbilityEditorModal({
   opened,
@@ -133,6 +168,10 @@ function AbilityEditor({
     [character, derived],
   );
   const { remainingPu } = bookInput;
+  const pools = useMemo(
+    () => abilityPoolViews(calculateAbilityPuPools(character, derived)),
+    [character, derived],
+  );
   const groups = useMemo(
     () =>
       buildEditorGroups(
@@ -321,9 +360,9 @@ function AbilityEditor({
           title={entry.ability.name || "Zdolność bez nazwy"}
           meta={rowMeta(entry)}
           trailing={
-            !entry.ownership && entry.offer
-              ? `${formatPu(entry.offer.price)} PU`
-              : undefined
+            !entry.ownership && entry.offer ? (
+              <OfferPrice offer={entry.offer} />
+            ) : undefined
           }
         />
       )}
@@ -331,6 +370,19 @@ function AbilityEditor({
     />
   );
 
+  const poolChips = pools.length ? (
+    <ChipGroup>
+      {pools.map(({ label, remaining, total }) => (
+        <Chip
+          key={label}
+          label={`Pula: ${label}`}
+          tone={remaining > 0 ? "magic" : "neutral"}
+        >
+          {formatPu(remaining)}/{formatPu(total)}
+        </Chip>
+      ))}
+    </ChipGroup>
+  ) : null;
   const overlay = {
     opened: true,
     onClose,
@@ -343,33 +395,46 @@ function AbilityEditor({
   };
   if (wide)
     return (
-      <Dialog {...overlay} size="xl" className={s.dialog}>
+      <Dialog
+        {...overlay}
+        headerAside={
+          <>
+            {poolChips}
+            {overlay.headerAside}
+          </>
+        }
+        size="xl"
+        className={s.dialog}
+      >
         {finder}
       </Dialog>
     );
   return (
     <Sheet {...overlay} className={s.sheet}>
-      <div className={s.stack}>
-        <div className={s.layer} data-covered={detail ? true : undefined}>
-          {finder}
-        </div>
-        {detail ? (
-          <div className={s.layer}>
-            <Stack gap="sm">
-              {form ? null : (
-                <Button
-                  variant="subtle"
-                  leftSection={<ArrowLeft size={15} />}
-                  style={{ alignSelf: "flex-start" }}
-                  onClick={() => setPickedKey(undefined)}
-                >
-                  Wróć do listy
-                </Button>
-              )}
-              {detail}
-            </Stack>
+      <div className={s.sheetBody}>
+        {poolChips}
+        <div className={s.stack}>
+          <div className={s.layer} data-covered={detail ? true : undefined}>
+            {finder}
           </div>
-        ) : null}
+          {detail ? (
+            <div className={s.layer}>
+              <Stack gap="sm">
+                {form ? null : (
+                  <Button
+                    variant="subtle"
+                    leftSection={<ArrowLeft size={15} />}
+                    style={{ alignSelf: "flex-start" }}
+                    onClick={() => setPickedKey(undefined)}
+                  >
+                    Wróć do listy
+                  </Button>
+                )}
+                {detail}
+              </Stack>
+            </div>
+          ) : null}
+        </div>
       </div>
     </Sheet>
   );

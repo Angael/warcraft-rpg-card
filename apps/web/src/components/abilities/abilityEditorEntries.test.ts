@@ -51,6 +51,31 @@ describe("ability editor entries", () => {
     });
   });
 
+  it("says what took an ability away, owned or not", () => {
+    const character = createMockCharacter();
+    const derived = deriveCharacter(character);
+    const boughtId = "ability:orez:heroiczny_cios";
+    const offerId = "ability:furia:kulturystyka";
+    const lost = ["class:wojownik"];
+    const withLosses = {
+      ...derived,
+      abilities: {
+        ...derived.abilities,
+        [boughtId]: { ...derived.abilities[boughtId], bought: true, lost },
+      },
+      lostAbilities: { [boughtId]: lost, [offerId]: lost },
+    };
+    const entries = buildEditorGroups(
+      buildAbilityBook(abilityBookInputOf(character, withLosses, 5)),
+      buildAbilityItems(character.abilities.abilities, withLosses),
+      withLosses,
+    ).flatMap((group) => group.entries);
+    for (const id of [boughtId, offerId])
+      expect(entries.find((e) => e.key === id)?.lostBy).toEqual([
+        "Klasa: Wojownik",
+      ]);
+  });
+
   it("filters by ownership and by what can be bought now", () => {
     const { groups, items } = groupsFor();
     expect(countEntries(groups, "owned")).toBe(items.length);

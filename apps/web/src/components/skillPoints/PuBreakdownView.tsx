@@ -1,9 +1,11 @@
 /**
- * Why: the pure view of the PU settlement ("Rozliczenie PU"): both pools (remaining / total, usage bar) and
+ * Why: the pure view of the PU settlement ("Rozliczenie PU"): the general, basic and ability pools
+ * (remaining / total, usage bar) and
  * the lists of what costs PU and what came free. Props only, so every state (fresh, unspent, overspent, long
  * lists) is reproducible in Storybook.
  * Use in: SkillPointsPanel (connected wrapper), shown inside PuBreakdownDialog. Keep out: store access, PU maths.
  */
+import { formatPu } from "@/lib/formatPu";
 import {
   Badge,
   Progress,
@@ -22,7 +24,7 @@ export type PuLineView = {
   /** Short category label: Cecha, Umiejętność, Zdolność, Receptura. */
   kind: string;
   name: string;
-  /** Badge text, e.g. "2 PU", "1 podst. + 1 PU", "darmowe". */
+  /** Badge text, e.g. "2 PU", "1 podst. + 1 PU", "1 z puli + 1 PU", "darmowe". */
   cost: string;
   tone?: Tone;
 };
@@ -30,6 +32,8 @@ export type PuLineView = {
 export type PuBreakdownViewProps = {
   general: PuPoolView;
   basic: PuPoolView;
+  /** Pools for some abilities only, by what they pay for ("zdolności aktywne"). */
+  abilityPools?: (PuPoolView & { label: string })[];
   generalHint?: string;
   basicHint?: string;
   paid: PuLineView[];
@@ -73,9 +77,9 @@ function Pool({
           labelNode
         )}
         <span className={s.poolValue}>
-          <span className={s.poolRemaining}>{pool.remaining}</span>
+          <span className={s.poolRemaining}>{formatPu(pool.remaining)}</span>
           <span className={s.poolTotal}>
-            {over ? "ponad pulę" : "do rozdania"} · pula {pool.total}
+            {over ? "ponad pulę" : "do rozdania"} · pula {formatPu(pool.total)}
           </span>
         </span>
       </div>
@@ -134,6 +138,7 @@ function Lines({
 export function PuBreakdownView({
   general,
   basic,
+  abilityPools = [],
   generalHint,
   basicHint,
   paid,
@@ -149,6 +154,9 @@ export function PuBreakdownView({
           pool={basic}
           tone="success"
         />
+        {abilityPools.map(({ label, ...pool }) => (
+          <Pool key={label} label={`Pula: ${label}`} pool={pool} tone="magic" />
+        ))}
       </SimpleGrid>
       <SimpleGrid minColWidth={280} spacing="lg">
         <Lines

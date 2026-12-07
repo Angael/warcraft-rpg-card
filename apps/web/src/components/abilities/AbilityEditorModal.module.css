@@ -7,11 +7,20 @@
   height: 88dvh;
 }
 
+/* Phone: the header has no room for the PU pools, so they sit above the list and the ability. */
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  height: 100%;
+}
+
 /* Phone: the ability covers the list, which stays laid out underneath to keep its scroll. */
 .stack {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  height: 100%;
+  flex: 1;
+  min-height: 0;
 }
 
 .layer {
@@ -26,4 +35,25 @@
 
 .locked {
   opacity: 0.6;
+}
+
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.priceText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.fromPool {
+  color: var(--tone-magic);
+}
+
+.warning {
+  display: inline-flex;
+  color: var(--tone-warning);
 }

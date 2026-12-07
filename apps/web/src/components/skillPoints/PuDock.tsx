@@ -8,7 +8,7 @@
  * Use in: SheetView only. Keep out: PU maths (calculatePuPools), the breakdown itself (SkillPointsPanel).
  */
 import { progressionOf } from "@/domain/engine/progression";
-import { calculatePuPools } from "@/lib/puSpending";
+import { calculateAbilityPuPools, calculatePuPools } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
 import { useEffect, useMemo } from "react";
 import s from "./PuDock.module.css";
@@ -19,11 +19,19 @@ export function PuDock() {
   const pools = useMemo(() => calculatePuPools(character), [character]);
   const general = pools.general.remaining;
   const basic = pools.basic.remaining;
+  const abilities = useMemo(
+    () =>
+      calculateAbilityPuPools(character).reduce(
+        (sum, pool) => sum + pool.remaining,
+        0,
+      ),
+    [character],
+  );
   const progression = progressionOf(character);
   const pendingClassChoices =
     progression.pendingPathLevelIds.length +
     progression.pendingTalentLevels.length;
-  const visible = general !== 0 || basic !== 0;
+  const visible = general !== 0 || basic !== 0 || abilities !== 0;
 
   useEffect(() => {
     if (!visible) return;
@@ -40,6 +48,7 @@ export function PuDock() {
       <PuDockView
         general={general}
         basic={basic}
+        abilities={abilities}
         pendingClassChoices={pendingClassChoices}
       />
     </div>
