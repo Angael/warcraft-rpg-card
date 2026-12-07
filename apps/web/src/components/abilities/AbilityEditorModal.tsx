@@ -50,6 +50,7 @@ import {
   type FinderOptionProps,
   FinderRow,
   Group,
+  Select,
   Sheet,
   Stack,
   Title,
@@ -111,6 +112,7 @@ function AbilityEditor({
 
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<EditorFilter>("all");
+  const [bookId, setBookId] = useState("");
   const [pickedKey, setPickedKey] = useState<string>();
   const [form, setForm] = useState<FormState | null>(() => {
     const ability = editingIndex === null ? undefined : abilities[editingIndex];
@@ -149,9 +151,16 @@ function AbilityEditor({
       abilities,
     ],
   );
+  const books = groups.filter((group) => group.schoolId && group.level === 1);
+  // A book lost while the editor is open falls back to all of them.
+  const book = books.some((group) => group.schoolId === bookId) ? bookId : "";
+  const inBook = useMemo(
+    () => (book ? groups.filter((group) => group.schoolId === book) : groups),
+    [groups, book],
+  );
   const shown = useMemo(
-    () => filterEditorGroups(groups, filter, query.trim()),
-    [groups, filter, query],
+    () => filterEditorGroups(inBook, filter, query.trim()),
+    [inBook, filter, query],
   );
   const finderGroups = useMemo(
     () =>
@@ -281,7 +290,26 @@ function AbilityEditor({
         setPickedKey(undefined);
       }}
       searchLabel="Szukaj zdolności"
-      placeholder="Szukaj: nazwa, opis, krąg…"
+      placeholder="Szukaj…"
+      searchAside={
+        <Select
+          aria-label="Księga"
+          className={s.book}
+          value={book}
+          active={Boolean(book)}
+          onChange={(value) => {
+            setBookId(value);
+            setPickedKey(undefined);
+          }}
+          options={[
+            { value: "", label: "Wszystkie księgi" },
+            ...books.map(({ schoolId = "", title }) => ({
+              value: schoolId,
+              label: title,
+            })),
+          ]}
+        />
+      }
       filters={
         <ChipGroup>
           {FILTERS.map(({ value, label }) => (
@@ -292,7 +320,7 @@ function AbilityEditor({
                 setFilter(value);
                 setPickedKey(undefined);
               }}
-              rightSection={countEntries(groups, value)}
+              rightSection={countEntries(inBook, value)}
             >
               {label}
             </Chip>

@@ -32,7 +32,7 @@
     background: var(--finder-well);
   }
   .split .head,
-  .split .search,
+  .split .searchRow,
   .split .filters {
     margin: 0 14px;
   }
@@ -48,17 +48,18 @@
   .split .groupHead {
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 2;
     padding-inline: 14px;
     background: var(--finder-well);
   }
   .split .group + .group .groupHead {
     border-top: 1px solid var(--border);
   }
-  /* Sub-heads stick right under their parent's head (one head row: padding + one xs line + border). */
+  /* Sub-heads stick right under their parent's head (one head row: padding + one xs line + border).
+     Above 0: a faded row (opacity) is its own stacking context and would paint over the head. */
   .split .sub .groupHead {
     top: var(--finder-head-h);
-    z-index: 0;
+    z-index: 1;
   }
   .split .groupNote {
     margin-inline: 14px;
@@ -68,6 +69,9 @@
   }
   .split .slot {
     scroll-margin-top: 2.25rem;
+  }
+  .split .sub .slot {
+    scroll-margin-top: calc(var(--finder-head-h) * 2 + 4px);
   }
   .detail {
     position: sticky;
@@ -96,6 +100,19 @@
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  min-width: 0;
+}
+.search {
+  flex: 1;
+  min-width: 0;
+}
+.searchAside {
+  flex: none;
 }
 .filters {
   display: flex;

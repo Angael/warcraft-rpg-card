@@ -52,6 +52,8 @@ export interface EditorGroup {
   title: string;
   note?: string;
   level: 1 | 2;
+  /** The book the group belongs to; unset for abilities outside the character's books. */
+  schoolId?: BookSection["schoolId"];
   /** Owned / all abilities of the group (its sub-groups included), whatever the filter shows. */
   owned: number;
   total: number;
@@ -129,6 +131,7 @@ export const buildEditorGroups = (
         title,
         ...(note ? { note } : {}),
         level: 2 as const,
+        schoolId: section.schoolId,
         owned: countOwned(entries),
         total: entries.length,
         entries,
@@ -139,6 +142,7 @@ export const buildEditorGroups = (
         key: section.schoolId,
         title: section.name,
         level: 1,
+        schoolId: section.schoolId,
         owned: circles.reduce((sum, circle) => sum + circle.owned, 0),
         total: circles.reduce((sum, circle) => sum + circle.total, 0),
         entries: [],
