@@ -1,9 +1,12 @@
 /**
- * Why: display a recipe and expose the character's learning and stock actions.
+ * Why: display a recipe (effect, ingredients with the owned amounts, throwing rule of a "(T)" potion)
+ * and expose the character's learning and stock actions.
  * Use in: the recipe list in the character sheet's alchemy tab.
  */
+import { FormulaText } from "@/components/shared/FormulaText";
 import { circleLabel } from "@/domain/abilities/abilityBook";
 import { recipeLearningWarning } from "@/lib/alchemy/access";
+import { recipeIngredients } from "@/lib/alchemy/recipeIngredients";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import { Badge, Button, Group, IconButton, Text, Tooltip } from "@/ui";
@@ -121,6 +124,30 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
         className={classes.recipeDescription}
         shortcutAware
       />
+      <dl className={classes.recipeFacts}>
+        <div>
+          <dt>Składniki</dt>
+          <dd>
+            {recipeIngredients(recipe, alchemy).map((ingredient, index) => (
+              <span key={ingredient.id}>
+                {index > 0 ? ", " : null}
+                {ingredient.amount}× {ingredient.name} (masz{" "}
+                {ingredient.available})
+              </span>
+            ))}
+          </dd>
+        </div>
+        {recipe.name.endsWith("(T)") ? (
+          <div>
+            <dt>Rzucana (T)</dt>
+            <dd>
+              szansa <FormulaText text="60+poziom" standalone />, zasięg{" "}
+              <FormulaText text="5+1/20 STR" standalone /> j.; przy porażce
+              trafia o 1 j. bliżej Ciebie za każdy stopień porażki
+            </dd>
+          </div>
+        ) : null}
+      </dl>
     </AlchemyItemCard>
   );
 }

@@ -52,7 +52,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Mistrzowie Ucieczki",
       page: 23,
-      text: "### Gnom może zużyć 2 punkty\n\nEnergii / Gniewu i 1 Kondycji, by w tej turze nie wywoływać ataków okazji.",
+      text: "Gnom może zużyć 2 punkty Energii / Gniewu i 1 Kondycji, by w tej turze nie wywoływać ataków okazji.",
     },
     {
       id: "ability:gnomy:inzynieria_gnomow",

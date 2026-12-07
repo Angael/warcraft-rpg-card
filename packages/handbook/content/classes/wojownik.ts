@@ -445,6 +445,11 @@ const data: ClassFile = {
               kind: "ability",
               abilityId: "ability:protekcja:okrzyk_obronny",
             },
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:orez:triumf",
+              note: "Zwiększa bazową wartość Triumfu o 1.",
+            },
           ],
         },
         {

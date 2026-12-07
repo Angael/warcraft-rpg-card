@@ -71,7 +71,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Lęk przed Ciemnością",
       page: 48,
-      text: "Świecunia Kobolda ma 10 punktów „stabilności”. Jeśli płonie, na początku każdej tury odzyskuje 1 punkt. Kiedy Kobold otrzymuje obrażenia [nie w czasie, nie własne], Świecunia traci 1 punkt. Utrata przytomności powoduje utratę 4 punktów. Kiedy Świecunia zgaśnie, potrzeba 1 tury by ją rozpalić. Rozpalona od nowa Świecunia ma 6 punktów stabilności.\n\n### Kobold otrzymuje modyfikatory, zależne od „stabilności”\n\nŚwiecuni: stabilność od 7 do 10: + 5% szansy na sukces akcji ofensywnych.; stabilność o wartościach od 3 do 6: +1/+1/+2 Ruchu; stabilność od 0 do 2: -10 Odwagi, a na początku każdej tury Kobold musi zdać test na Odwagę – jeśli nie zda, ucieka w panice (efekt „Strach”).",
+      text: "Świecunia Kobolda ma 10 punktów „stabilności”. Jeśli płonie, na początku każdej tury odzyskuje 1 punkt. Kiedy Kobold otrzymuje obrażenia [nie w czasie, nie własne], Świecunia traci 1 punkt. Utrata przytomności powoduje utratę 4 punktów. Kiedy Świecunia zgaśnie, potrzeba 1 tury by ją rozpalić. Rozpalona od nowa Świecunia ma 6 punktów stabilności.\n\nKobold otrzymuje modyfikatory, zależne od „stabilności” Świecuni: stabilność od 7 do 10: + 5% szansy na sukces akcji ofensywnych.; stabilność o wartościach od 3 do 6: +1/+1/+2 Ruchu; stabilność od 0 do 2: -10 Odwagi, a na początku każdej tury Kobold musi zdać test na Odwagę – jeśli nie zda, ucieka w panice (efekt „Strach”).",
     },
   ],
   origins: [],

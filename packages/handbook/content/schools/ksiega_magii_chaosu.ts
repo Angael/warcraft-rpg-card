@@ -316,7 +316,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Wola Łamiąca Przeznaczenie",
       page: 412,
-      text: "Kiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat. Awanse (5): Zyskujesz dodatkowy Punkt Przeznaczenia.",
+      text: "Kiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat.\n\n### Awanse (5)\n\nZyskujesz dodatkowy Punkt Przeznaczenia.",
       circle: 2,
       activation: "pasywna",
       requirements: ["poziom 7"],

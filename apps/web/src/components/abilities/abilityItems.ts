@@ -11,6 +11,7 @@
 import type { AbilityListItem } from "@/components/abilities/AbilityList";
 import { derivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import {
+  type HandbookAbility,
   handbookAbility,
   resolveAbility,
 } from "@/domain/abilities/handbookAbilities";
@@ -19,6 +20,20 @@ import type { DerivedAbility } from "@/domain/engine/derive";
 import type { Ability } from "@/types/schemas/abilities";
 
 export const NOT_STORED_INDEX = -1;
+
+/**
+ * A free ability of a book the character has open needs no purchase, so a save that lists it
+ * without one is in order: it is not marked as kept from an old save.
+ */
+const isFreeFromOpenBook = (
+  catalog: HandbookAbility | undefined,
+  derived: CharacterDerived,
+) =>
+  Boolean(
+    catalog?.schoolId &&
+      catalog.puCost === 0 &&
+      derived.unlockedSchools[catalog.schoolId],
+  );
 
 export const buildAbilityItems = (
   abilities: readonly Ability[],
@@ -43,10 +58,14 @@ export const buildAbilityItems = (
       ? derived.abilities[stored.abilityId]
       : undefined;
     if (engine) shown.add(engine);
-    const view = engine
+    const catalog = handbookAbility(stored.abilityId);
+    const engineView = engine
       ? derivedAbilityView(engine, derived.modifierLabels)
       : undefined;
-    const catalog = handbookAbility(stored.abilityId);
+    const view = engineView && {
+      ...engineView,
+      legacy: engineView.legacy && !isFreeFromOpenBook(catalog, derived),
+    };
     // Granted and not bought: the engine brings it back, so it can't be removed.
     // A legacy ability (kept from a v1 save) counts as the player's own.
     const grantedOnly = Boolean(

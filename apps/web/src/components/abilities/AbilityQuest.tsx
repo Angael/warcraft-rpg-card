@@ -3,9 +3,11 @@
  * reward are what tells the player what it is.
  * Use in: every sheet view of a catalog ability (AbilityCard, AbilityDetail, PathOptionCard).
  */
+import { FormulaText } from "@/components/shared/FormulaText";
 import type { AbilityQuestText } from "@/domain/abilities/handbookAbilities";
 import { cx } from "@/ui";
 import s from "./AbilityQuest.module.css";
+import { renderRuleText } from "./KeywordText";
 
 export function AbilityQuest({
   quest,
@@ -23,7 +25,9 @@ export function AbilityQuest({
           </span>
           Zadanie
         </dt>
-        <dd>{quest.task}</dd>
+        <dd>
+          <FormulaText text={quest.task} renderText={renderRuleText} />
+        </dd>
       </div>
       <div className={s.reward}>
         <dt>
@@ -32,7 +36,9 @@ export function AbilityQuest({
           </span>
           Nagroda
         </dt>
-        <dd>{quest.reward}</dd>
+        <dd>
+          <FormulaText text={quest.reward} renderText={renderRuleText} />
+        </dd>
       </div>
     </dl>
   );

@@ -96,7 +96,8 @@ const data: SchoolFile = {
       circle: 1,
       activation: "aktywna",
       fields: {
-        Typ: "wzmocnienie ataku Wartość Przebicia: 50% pancerza celu",
+        Typ: "wzmocnienie ataku",
+        "Wartość Przebicia": "50% pancerza celu",
         "Czas rzucania": "darmowe",
         Koszt: "2 Energii",
         Szansa: "UM + 10",
@@ -374,7 +375,8 @@ const data: SchoolFile = {
       requirements: ["zdolność „Złowieszczy Cios”"],
       puCost: 0,
       fields: {
-        Typ: "wzmocnienie ataku Wartość Przebicia: 50% pancerza celu",
+        Typ: "wzmocnienie ataku",
+        "Wartość Przebicia": "50% pancerza celu",
         "Czas rzucania": "darmowe",
         Koszt: "3 Energii",
         Szansa: "UM + 10",

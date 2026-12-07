@@ -231,7 +231,7 @@ const data: RaceFile = {
           kind: "ability",
           name: "Ścieżka przez Cienie",
           page: 25,
-          text: "### Złamany ma możliwość\n\nwejścia w magiczne Ukrycie. Szansa na sukces równa „Ukrycie”+20, czas rzucania: darmowe, koszt: 2 Energii. Ukrycie utrzymuje się 10 minut. Można użyć trzy razy dziennie, nie częściej niż raz na godzinę.",
+          text: "Złamany ma możliwość wejścia w magiczne Ukrycie. Szansa na sukces równa „Ukrycie”+20, czas rzucania: darmowe, koszt: 2 Energii. Ukrycie utrzymuje się 10 minut. Można użyć trzy razy dziennie, nie częściej niż raz na godzinę.",
           activation: "aktywna",
           fields: {
             "Czas rzucania": "darmowe",

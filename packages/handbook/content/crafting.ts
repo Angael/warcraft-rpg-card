@@ -593,7 +593,7 @@ const data: CraftingFile = {
         name: "Prosta Trucizna",
         page: 423,
         parentId: "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
-        text: "Po spożyciu pojawiają się efekty zatrucia: 10 minut: Obniża szansę na wszystkie akcje o 15. Po 20 minutach: Wywołuje test na „Wytrzymałość” - jego niezdanie powoduje utratę przytomności na 10 minut. Zdanie testu lub wybudzenie się ze snu wywołuje obniżenie szans na wszystkie akcje o 30 na 10 minut. Po 30 minutach: 5d10 obrażeń [[prawdziwych|keyword:prawdziwe]] Efekt można oczyścić do momentu otrzymania obrażeń.",
+        text: "Po spożyciu pojawiają się efekty zatrucia:\n- 10 minut: Obniża szansę na wszystkie akcje o 15.\n- Po 20 minutach: Wywołuje test na „Wytrzymałość” - jego niezdanie powoduje utratę przytomności na 10 minut. Zdanie testu lub wybudzenie się ze snu wywołuje obniżenie szans na wszystkie akcje o 30 na 10 minut.\n- Po 30 minutach: 5d10 obrażeń [[prawdziwych|keyword:prawdziwe]]\n\nEfekt można oczyścić do momentu otrzymania obrażeń.",
         category: "mikstura",
         ingredients: ["1x Róg wrzośca", "1x Dziki żelazno-kwiat"],
         fields: {
@@ -1369,7 +1369,7 @@ const data: CraftingFile = {
         name: "Silna Trucizna",
         page: 425,
         parentId: "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
-        text: "Działa analogicznie do Prostej Trucizny, zapewniając dodatkowe efekty: 10 minut: Zwiększa karę na wszystkie akcje o -30. 20 minut: Test na pozostanie przytomnym staje się trudniejszy o -20. 30 minut: Zwiększa obrażenia do 10d10 obrażeń [[prawdziwych|keyword:prawdziwe]]. Efekt można oczyścić za pomocą Większego oczyszczenia do 5 minut przed otrzymaniem obrażeń.",
+        text: "Działa analogicznie do Prostej Trucizny, zapewniając dodatkowe efekty:\n- 10 minut: Zwiększa karę na wszystkie akcje o -30.\n- 20 minut: Test na pozostanie przytomnym staje się trudniejszy o -20.\n- 30 minut: Zwiększa obrażenia do 10d10 obrażeń [[prawdziwych|keyword:prawdziwe]].\n\nEfekt można oczyścić za pomocą Większego oczyszczenia do 5 minut przed otrzymaniem obrażeń.",
         category: "mikstura",
         ingredients: ["2x Złoty Kolec"],
         fields: {

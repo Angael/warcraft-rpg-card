@@ -83,7 +83,7 @@ const ownedFields = (
     item,
     ownership: item.isCustom
       ? "custom"
-      : engine?.legacy
+      : item.derived?.legacy
         ? "legacy"
         : granted
           ? "granted"

@@ -34,6 +34,9 @@ describe("ability card text", () => {
     expect(item.ability.name).toBe("Forma Kobry");
     expect(text.prose).toContain("Przemienia Druida w Formę Kobry");
     expect(text.prose).toContain("Strzał Kobry");
+    // It keeps the stats of the form it replaces, not the bear's.
+    expect(text.prose).toContain("podstawowe efekty Formy Kota (statystyki");
+    expect(text.prose).not.toContain("Niedźwiedzia");
     expect(text.prose).not.toContain("drapieżnego Kota");
     expect(stat(text, "Obrażenia")?.value).toBe("1d10+1/15 AGY [fizyczne]");
     expect(text.stats.some((row) => row.changed)).toBe(false);

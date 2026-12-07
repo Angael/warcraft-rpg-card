@@ -17,6 +17,7 @@ import {
   ABILITY_TEXT_INDEX,
   type AbilityParentEntry,
   type AbilitySchoolTextEntry,
+  type AbilityTable,
   type AbilityTextEntry,
   type RequirementRule,
   abilityPuPrice,
@@ -48,6 +49,8 @@ export interface HandbookAbility {
   /** Prose plus "Label: value" stat lines (see the header). */
   description: string;
   isPassive: boolean;
+  /** Tables the text refers to ("z tabeli poniżej"), links stripped. */
+  tables?: readonly AbilityTable[];
   /** A quest ability's task and reward (links stripped); its `description` may be empty. */
   quest?: AbilityQuestText;
   /** The printed activation ("pasywna", "aktywna", "pasywna/aktywna"…). */
@@ -143,6 +146,15 @@ export const handbookAbility = (
     name: entry.name,
     description: handbookCardText(entry),
     isPassive: isPassiveEntry(entry),
+    ...(entry.tables
+      ? {
+          tables: entry.tables.map(({ name, columns, rows }) => ({
+            name,
+            columns: columns.map(stripLinks),
+            rows: rows.map((row) => row.map(stripLinks)),
+          })),
+        }
+      : {}),
     ...(entry.quest
       ? {
           quest: {
@@ -224,6 +236,7 @@ export interface ResolvedAbility {
   name: string;
   description: string;
   isPassive: boolean;
+  tables?: readonly AbilityTable[];
   quest?: AbilityQuestText;
   puCost: number;
   helperNote: string;
@@ -243,6 +256,7 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
     name: entry?.name ?? ability.name ?? "",
     description: entry?.description ?? ability.description ?? "",
     isPassive: entry?.isPassive ?? ability.isPassive ?? false,
+    ...(entry?.tables ? { tables: entry.tables } : {}),
     ...(entry?.quest ? { quest: entry.quest } : {}),
     puCost: granted
       ? 0

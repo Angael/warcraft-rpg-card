@@ -7,6 +7,7 @@ import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import { type FormulaValues, resolveFormulas } from "@/lib/formula";
 import { calculatePuPools } from "@/lib/puSpending";
+import type { ShortcutToken } from "@/lib/shortcutText";
 import { ADVANCED_SHORTCUT_NAMES } from "@/lib/shortcutText";
 import {
   getSkillBonusForRank,
@@ -34,7 +35,7 @@ const formulaValues = (character: Character): FormulaValues => {
   const derived = derive(inputsFromCharacter(character));
   const values: FormulaValues = {};
   for (const [stat, value] of Object.entries(derived.characteristics))
-    values[stat as keyof FormulaValues] = value.total;
+    values[stat as ShortcutToken] = value.total;
   const bonus = (name: string) => {
     const reference = getSkillReferenceByName(name);
     return reference

@@ -217,7 +217,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Miny przeciwpancerne",
       page: 388,
-      text: "„Pole minowe” i „Projekt: Mina Pełzająca” zadają obrażenia [[przebijające|keyword:przebijajace]]. Awanse (5): [[Pole minowe|ability:rozbiorka:pole_minowe]] zadaje obrażenia zwiększone o 2. Zwiększa zasięg zakopywania Miny Pełzającej o 2.",
+      text: "„Pole minowe” i „Projekt: Mina Pełzająca” zadają obrażenia [[przebijające|keyword:przebijajace]].\n\n### Awanse (5)\n\n[[Pole minowe|ability:rozbiorka:pole_minowe]] zadaje obrażenia zwiększone o 2. Zwiększa zasięg zakopywania Miny Pełzającej o 2.",
       circle: 2,
       activation: "pasywna",
       requirements: ["poziom 8; INT + AGY >/= 60"],

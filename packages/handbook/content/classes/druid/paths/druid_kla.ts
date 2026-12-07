@@ -44,17 +44,19 @@ const data: PathFile = {
           classPathId: "classPath:druid:druid_kla",
           level: 1,
           grants: [
+            // "Podstawowe efekty Formy Kota i Niedźwiedzia" is read respectively: each form keeps the
+            // stats of the one it replaces (transformations swap effects, they never add up).
             {
               kind: "modifyAbility",
               abilityId: "ability:dzikosc:forma_kota",
               rename: "Forma Kobry",
-              text: "Przemienia Druida w Formę Kobry. Powrót do postaci bazowej zabiera 0,5 tury.\n\nW tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu).\n\nForma zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5). Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
+              text: "Przemienia Druida w Formę Kobry. Powrót do postaci bazowej zabiera 0,5 tury.\n\nW tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu).\n\nForma zapewnia również podstawowe efekty Formy Kota (statystyki poniżej) i liczy się jako ona przy zdolnościach, które jej wymagają, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5). Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
             },
             {
               kind: "modifyAbility",
               abilityId: "ability:dzikosc:forma_niedzwiedzia",
               rename: "Forma Żmiji",
-              text: "Przemienia Druida w Formę Żmiji. Powrót do postaci bazowej zabiera 0,5 tury.\n\nW tej formie szansa na Unik zwiększa się o 5, a Druid zyskuje Ochronę (10).\n\nForma zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5). Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
+              text: "Przemienia Druida w Formę Żmiji. Powrót do postaci bazowej zabiera 0,5 tury.\n\nW tej formie szansa na Unik zwiększa się o 5, a Druid zyskuje Ochronę (10).\n\nForma zapewnia również podstawowe efekty Formy Niedźwiedzia (statystyki poniżej) i liczy się jako ona przy zdolnościach, które jej wymagają, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5). Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
             },
           ],
         },
@@ -126,6 +128,23 @@ const data: PathFile = {
           text: "zdolności „Żywe Korzenie”, „Oplątujące Korzenie” i „Strefa Korzeni” oplątują wrogów wężami zamiast korzeni, nakładając Jad Węża przy trafieniu. Obrażenia te nie powodują przerwania [[Spętania|keyword:spetanie]].",
           classPathId: "classPath:druid:druid_kla",
           level: 4,
+          grants: [
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:odnowienie:zywe_korzenie",
+              note: "oplątują wrogów wężami zamiast korzeni, nakładając Jad Węża przy trafieniu. Obrażenia te nie powodują przerwania Spętania.",
+            },
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:odnowienie:oplatujace_korzenie",
+              note: "oplątują wrogów wężami zamiast korzeni, nakładając Jad Węża przy trafieniu. Obrażenia te nie powodują przerwania Spętania.",
+            },
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:odnowienie:strefa_korzeni",
+              note: "oplątują wrogów wężami zamiast korzeni, nakładając Jad Węża przy trafieniu. Obrażenia te nie powodują przerwania Spętania.",
+            },
+          ],
         },
         {
           id: "pathOption:druid:druid_kla:4:grom_z_jasnego_nieba",

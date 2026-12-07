@@ -36,15 +36,23 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Trucizny na Bronie",
       page: 282,
-      text: "Łotr zyskuje możliwość wytworzenia i użycia na swoje bronie trucizn, które będą wpływać na ataki podstawowe zadane tą bronią. Na raz możesz mieć 1 truciznę na broni.\n\n### Wytworzenie Trucizny\nWytwarzasz szkodliwą substancję i napełniasz fiolkę lub inne niewielkie naczynie. Przy wytwarzaniu wybierz jedną z trucizn z tabeli poniżej. Każda taka dawka trucizny waży 0,1 jednostki.\n\n### Użycie Trucizny\nZamaczasz wybraną broń w truciźnie, którą przy sobie posiadasz. Trucizna utrzymuje się na broni przez okres 1 minuty lub do czasu zadania obrażeń 6 razy atakami podstawowymi tą bronią (wykonany rzut na obrażenia, niezależnie od przebicia pancerza celu). Cel zostaje objęty efektem trucizny tylko, jeśli atak sprawił, że cel stracił choć jeden punkt życia. [Alternatywnie zanurzyć możesz w truciźnie 6 sztuk amunicji do broni zasięgowej. Wystrzelony strzał podstawowy z trucizną jest tracony w razie niepowodzenia trafienia celu. Inne szczegóły bez zmian]",
+      text: "Łotr zyskuje możliwość wytworzenia i użycia na swoje bronie trucizn, które będą wpływać na ataki podstawowe zadane tą bronią. Na raz możesz mieć 1 truciznę na broni.\n\n### Wytworzenie Trucizny\n\nWytwarzasz szkodliwą substancję i napełniasz fiolkę lub inne niewielkie naczynie. Przy wytwarzaniu wybierz jedną z trucizn z tabeli poniżej. Każda taka dawka trucizny waży 0,1 jednostki.\n\n### Użycie Trucizny\n\nZamaczasz wybraną broń w truciźnie, którą przy sobie posiadasz. Trucizna utrzymuje się na broni przez okres 1 minuty lub do czasu zadania obrażeń 6 razy atakami podstawowymi tą bronią (wykonany rzut na obrażenia, niezależnie od przebicia pancerza celu). Cel zostaje objęty efektem trucizny tylko, jeśli atak sprawił, że cel stracił choć jeden punkt życia. [Alternatywnie zanurzyć możesz w truciźnie 6 sztuk amunicji do broni zasięgowej. Wystrzelony strzał podstawowy z trucizną jest tracony w razie niepowodzenia trafienia celu. Inne szczegóły bez zmian]",
       circle: 1,
       activation: "aktywna",
       fields: {
-        Koszt: "1 Punkt Przygotowania; 1 dawka Trucizny",
-        "Czas rzucania": "15 minut; 0,5 tury",
-        Szansa: "pewne; pewne",
+        Koszt: "1 dawka Trucizny",
+        "Czas rzucania": "0,5 tury",
+        Szansa: "pewne",
+        "Koszt (wytworzenie)": "1 Punkt Przygotowania",
+        "Czas rzucania (wytworzenie)": "15 minut",
+        "Szansa (wytworzenie)": "pewne",
       },
       refs: ["table:trucizny_na_bronie_trucizny"],
+      mechanics: {
+        castTime: {
+          turns: 0.5,
+        },
+      },
     },
     {
       id: "ability:zabojstwo:szczescie_zabojcy",

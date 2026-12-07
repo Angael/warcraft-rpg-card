@@ -235,7 +235,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Tarcza Błyskawic",
       page: 335,
-      text: "Otacza sojusznika tarczą błyskawic. Zadaje ona na początku kolejnej tury Szamana 1d6+1/10 INT obrażeń wszystkim wrogom wokół celu tarczy [[rozbłysk|keyword:rozblysk]], po czym zniknie. Jeśli zada obrażenia co najmniej 3 wrogom, regeneruje rzucającemu 1d4 punktów Energii. Można użyć na sobie.",
+      text: "Otacza sojusznika tarczą błyskawic. Zadaje ona na początku kolejnej tury Szamana 1d6+1/10 INT obrażeń wszystkim wrogom wokół celu tarczy [[[rozbłysk|keyword:rozblysk]]], po czym zniknie. Jeśli zada obrażenia co najmniej 3 wrogom, regeneruje rzucającemu 1d4 punktów Energii. Można użyć na sobie.",
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -556,7 +556,7 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Szansa: "UM – 10",
         Efekt:
-          "Wszyscy pobliscy sojusznicy [[rozbłysk|keyword:rozblysk]] otrzymują efekt zdolności „Furia Wichru”, przez cały okres działania totemu.",
+          "Wszyscy pobliscy sojusznicy [[[rozbłysk|keyword:rozblysk]]] otrzymują efekt zdolności „Furia Wichru”, przez cały okres działania totemu.",
         "Czas działania": "2 Tury",
       },
       mechanics: {
@@ -604,7 +604,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Natarcie Burzy",
       page: 337,
-      text: "Jeśli korzystasz z dwóch broni jednoręcznych, możesz kierować moc żywiołu z subtelnością niemożliwą do osiągnięcia użytkownikom broni dwuręcznej .\n\nZadanie obrażeń wrogowi przy pomocy ataku podstawowego bronią jednoręczną [wykonany był rzut na obrażenia] generuje ładunek „Natarcia Burzy”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy bronią jednoręczną który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą [[przebijające|keyword:przebijajace]] [Błyskawica] zwiększone o 1d4 punktów. Atak, który zużywa zebrane ładunki „Natarcia Burzy”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego bronią jednoręczną.\n\nAwanse (5): Zadanie obrażeń przy użyciu ataku podstawowego bronią jednoręczną [wykonano rzut na obrażenia] skraca o 0,5 tury czas rzucania najbliższej zdolności (rzuconej w tej lub następnej turze) z Księgi Powietrza Szamana o czasie rzucania 1 tury",
+      text: "Jeśli korzystasz z dwóch broni jednoręcznych, możesz kierować moc żywiołu z subtelnością niemożliwą do osiągnięcia użytkownikom broni dwuręcznej .\n\nZadanie obrażeń wrogowi przy pomocy ataku podstawowego bronią jednoręczną [wykonany był rzut na obrażenia] generuje ładunek „Natarcia Burzy”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy bronią jednoręczną który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą [[przebijające|keyword:przebijajace]] [Błyskawica] zwiększone o 1d4 punktów. Atak, który zużywa zebrane ładunki „Natarcia Burzy”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego bronią jednoręczną.\n\n### Awanse (5)\n\nZadanie obrażeń przy użyciu ataku podstawowego bronią jednoręczną [wykonano rzut na obrażenia] skraca o 0,5 tury czas rzucania najbliższej zdolności (rzuconej w tej lub następnej turze) z Księgi Powietrza Szamana o czasie rzucania 1 tury",
       circle: 3,
       activation: "pasywna",
       puCost: 1,
