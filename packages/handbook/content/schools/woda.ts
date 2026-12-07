@@ -42,6 +42,15 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 35,
+          },
+        ],
+      ],
     },
     {
       id: "ability:woda:pocisk_wody",
@@ -259,6 +268,20 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:plywanie",
+            rank: 3,
+          },
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:woda:lawina",
@@ -567,6 +590,23 @@ const data: SchoolFile = {
         "talent „Mistrzostwo Żywiołów: Powietrze”; zdolność „Leczący Deszcz”",
         "talent „Mistrzostwo Żywiołów: Powietrze”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: [
+              "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
+              "ability:woda:leczacy_deszcz",
+            ],
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["talent:szaman:10:mistrzostwo_zywiolow_powietrze"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:woda:totem_uzdrawiajacej_glebi",
@@ -681,6 +721,18 @@ const data: SchoolFile = {
           minutes: 30,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:woda:przyplyw"],
+          },
+          {
+            kind: "level",
+            min: 14,
+          },
+        ],
+      ],
     },
     {
       id: "ability:woda:wodospad",
@@ -747,6 +799,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:woda:banka"],
+          },
+        ],
+      ],
     },
   ],
 };

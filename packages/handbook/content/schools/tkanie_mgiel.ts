@@ -269,6 +269,20 @@ const data: SchoolFile = {
           },
         ],
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:koncentracja",
+            rank: 1,
+          },
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:tkanie_mgiel:nauki_klasztorne",
@@ -425,6 +439,24 @@ const data: SchoolFile = {
       requirements: [
         "umiejętności Jeździectwo (3), Sztuka Magiczna (3), zdolność „Chmurka”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:jezdziectwo",
+            rank: 3,
+          },
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_magiczna",
+            rank: 3,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:tkanie_mgiel:chmurka"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:tkanie_mgiel:odpedzenie_szkody",
@@ -572,6 +604,15 @@ const data: SchoolFile = {
           unit: "turn",
         },
       },
+      requirementRules: [
+        null,
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:tkanie_mgiel:statuetka_jadeitowego_smoka"],
+          },
+        ],
+      ],
     },
   ],
 };

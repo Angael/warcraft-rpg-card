@@ -11,6 +11,7 @@ import { buildGrantsIndex } from "../src/catalog.ts";
 import { flattenContent } from "../src/content.ts";
 import { linkTargets } from "../src/links.ts";
 import { deriveMechanics } from "../src/mechanics.ts";
+import { parseRequirement } from "../src/requirements.ts";
 import {
   CHARACTERISTICS,
   type Characteristic,
@@ -308,6 +309,28 @@ for (const { chunk, e } of allEntries) {
         errors.push(`${at}: mechanicsCurated ${msg}`);
   } else if ("mechanics" in e || "mechanicsCurated" in e)
     errors.push(`${at}: mechanics only on ability/talent/pathOption`);
+  const requirementRules = e.requirements?.map((text) =>
+    parseRequirement(text, { entry: e, entriesById: byId }),
+  );
+  if (JSON.stringify(e.requirementRules) !== JSON.stringify(requirementRules))
+    errors.push(
+      `${at}: requirementRules out of date (run node packages/handbook/scripts/fill-mechanics.ts)`,
+    );
+  for (const rules of e.requirementRules ?? []) {
+    for (const rule of rules ?? []) {
+      const ids =
+        "entryIds" in rule
+          ? rule.entryIds
+          : "skillId" in rule
+            ? [rule.skillId]
+            : "schoolId" in rule
+              ? [rule.schoolId]
+              : [];
+      for (const id of ids)
+        if (!byId.has(id))
+          errors.push(`${at}: requirementRules references unknown id ${id}`);
+    }
+  }
   if ("minLevel" in e) {
     const lvl = (e as { minLevel?: unknown }).minLevel;
     const reqs = (e as { requirements?: string[] }).requirements ?? [];

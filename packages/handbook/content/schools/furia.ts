@@ -64,6 +64,15 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["umiejętność podstawowa Atletyka (3)"],
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:atletyka",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:furia:podwojna_satysfakcja",
@@ -178,6 +187,20 @@ const data: SchoolFile = {
       puCost: 1,
       requirements: ["poziom 15", "„Pragnienie Juchy”"],
       minLevel: 15,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 15,
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:furia:pragnienie_juchy"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:furia:stan_berserkera",
@@ -268,6 +291,14 @@ const data: SchoolFile = {
           unit: "turn",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 15,
+          },
+        ],
+      ],
     },
     {
       id: "ability:furia:szal_zemsty",

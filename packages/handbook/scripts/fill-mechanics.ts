@@ -1,12 +1,13 @@
 /**
- * Refreshes the parsed mechanics in each domain file (everything else is computed at import,
- * src/catalog.ts). Run after editing handbook entries. Pass --dry to skip writes.
+ * Refreshes generated mechanics and purchase rules in the handbook content modules.
+ * Run after editing handbook entries. Pass --dry to skip writes.
  */
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { entriesInFile } from "../src/content.ts";
+import { entriesInFile, flattenContent } from "../src/content.ts";
 import { deriveMechanics } from "../src/mechanics.ts";
+import { parseRequirement } from "../src/requirements.ts";
 import {
   contentDir,
   readContentFiles,
@@ -16,12 +17,25 @@ import {
 const dry = process.argv.includes("--dry");
 const count = { entries: 0, cost: 0, range: 0, castTime: 0, cooldown: 0 };
 const files = readContentFiles();
+const { entries } = flattenContent(files);
+const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
 
 const changedModules: string[] = [];
 
 for (const { path, data } of files) {
   let changed = false;
   entriesInFile(data, (entry) => {
+    const requirementRules = entry.requirements?.map((text) =>
+      parseRequirement(text, { entry: entriesById.get(entry.id), entriesById }),
+    );
+    if (
+      JSON.stringify(entry.requirementRules) !==
+      JSON.stringify(requirementRules)
+    ) {
+      if (requirementRules === undefined) entry.requirementRules = undefined;
+      else entry.requirementRules = requirementRules;
+      changed = true;
+    }
     if (
       entry.kind !== "ability" &&
       entry.kind !== "talent" &&

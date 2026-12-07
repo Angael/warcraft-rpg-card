@@ -56,6 +56,15 @@ const data: SchoolFile = {
       activation: "zadanie",
       puCost: 0,
       requirements: ["umiejętność podstawowa: „Sztuka Przetrwania (2)”"],
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_przetrwania",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_tajemnic_alchemicznych:zielarz_adept",
@@ -139,6 +148,14 @@ const data: SchoolFile = {
           amount: 3,
         },
       ],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 15,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_tajemnic_alchemicznych:specyficzne_wywary",
@@ -193,6 +210,14 @@ const data: SchoolFile = {
         "recipe:mikstura_ekstremalnej_gibkosci",
         "recipe:mikstura_sokolego_oka",
         "recipe:silna_trucizna",
+      ],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 5,
+          },
+        ],
       ],
     },
   ],

@@ -60,6 +60,15 @@ const data: SchoolFile = {
           unit: "minute",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["CHA"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:dyscyplina:krzyz_plomieni",

@@ -2438,6 +2438,7 @@ const data: CraftingFile = {
         },
         ingredients: ["3x Magiczny Kryształ", "1x magiczny pył"],
         requirements: ["„Zaklęcie pancerza: Dalszy Rozwój”"],
+        requirementRules: [null],
       },
       abilities: [],
     },

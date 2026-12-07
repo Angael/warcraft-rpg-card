@@ -36,6 +36,7 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [null],
     },
     {
       id: "ability:magia_uniwersalna:kontrola_wody",
@@ -68,6 +69,7 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [null],
     },
     {
       id: "ability:magia_uniwersalna:kontrola_wiatru",
@@ -100,6 +102,15 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_magiczna",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:magia_uniwersalna:telekineza",
@@ -111,6 +122,20 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["INT >= 30, umiejętność podstawowa Mistycyzm (3)"],
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 30,
+          },
+          {
+            kind: "skill",
+            skillId: "skill:mistycyzm",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:magia_uniwersalna:naprawa",
@@ -122,6 +147,20 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["INT >= 35, umiejętność podstawowa Rękodzielnictwo (2)"],
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 35,
+          },
+          {
+            kind: "skill",
+            skillId: "skill:rekodzielnictwo",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:magia_uniwersalna:lewitacja",
@@ -383,6 +422,19 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["zdolność „Iluzja”, INT >= 50"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:magia_uniwersalna:iluzja"],
+          },
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 50,
+          },
+        ],
+      ],
     },
   ],
 };

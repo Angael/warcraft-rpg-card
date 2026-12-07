@@ -232,6 +232,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:demonologia:przywolanie_impow"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:demonologia:przywolanie_pomniejszego_demona",
@@ -301,6 +309,19 @@ const data: SchoolFile = {
           minutes: 30,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:mistycyzm",
+            rank: 3,
+          },
+          {
+            kind: "level",
+            min: 10,
+          },
+        ],
+      ],
     },
     {
       id: "ability:demonologia:wybuchowa_imp_reza",
@@ -424,6 +445,19 @@ const data: SchoolFile = {
       requirements: [
         "zdolność „Ponury Rumak”, umiejętność podstawowa „Jeździectwo (2)”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:demonologia:ponury_rumak"],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:jezdziectwo",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:demonologia:przywolanie_wiekszego_demona",
@@ -456,6 +490,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 15,
+          },
+        ],
+      ],
     },
     {
       id: "ability:demonologia:imp_onujace_impy",
@@ -469,6 +511,16 @@ const data: SchoolFile = {
       requirements: [
         "nie można wykupić, jeśli wykupiono „Ekspertyza Przywołania Pomniejszego Demona”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:demonologia:ekspertyza_przywolania_pomniejszego_demona",
+            ],
+          },
+        ],
+      ],
     },
     {
       id: "ability:demonologia:ekspertyza_przywolania_pomniejszego_demona",
@@ -480,6 +532,14 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 3,
       requirements: ["nie można wykupić, jeśli wykupiono „Imp-onujące Impy”"],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: ["ability:demonologia:imp_onujace_impy"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:demonologia:mistrzostwo_przywolania_pomniejszego_demona",
@@ -495,6 +555,15 @@ const data: SchoolFile = {
         "poziom: 14",
       ],
       minLevel: 14,
+      requirementRules: [
+        null,
+        [
+          {
+            kind: "level",
+            min: 14,
+          },
+        ],
+      ],
     },
   ],
 };

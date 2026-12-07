@@ -95,6 +95,7 @@ const ABILITY_KEYS = [
   "activation",
   "fields",
   "requirements",
+  "requirementRules",
   "puCost",
   "circle",
   "parentId",

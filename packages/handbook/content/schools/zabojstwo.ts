@@ -21,6 +21,15 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["AGY >= 30"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["AGY"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:zabojstwo:trucizny_na_bronie",
@@ -263,6 +272,14 @@ const data: SchoolFile = {
           free: true,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:mistrzostwo_cieni:zabojcza_kombinacja"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:zabojstwo:rozjatrzenie",
@@ -296,6 +313,14 @@ const data: SchoolFile = {
           free: true,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:mistrzostwo_cieni:zabojcza_kombinacja"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:zabojstwo:vendetta",
@@ -407,6 +432,22 @@ const data: SchoolFile = {
         "zdolności „Wachlarz Ostrzy”, „Trucizny na bronie”, SPT>=35",
       ],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: [
+              "ability:mistrzostwo_cieni:wachlarz_ostrzy",
+              "ability:zabojstwo:trucizny_na_bronie",
+            ],
+          },
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 35,
+          },
+        ],
+      ],
     },
   ],
 };

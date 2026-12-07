@@ -38,6 +38,20 @@ const data: SchoolFile = {
       requirements: [
         "SPT >= 30, umiejętność podstawowa „Sztuka Przetrwania (2)”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 30,
+          },
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_przetrwania",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_magii_chaosu:walka_oburacz",
@@ -177,6 +191,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["poziom 10"],
       minLevel: 10,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 10,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_magii_chaosu:esencja_demona",
@@ -189,6 +211,18 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: ["poziom 22, „Mrok z Wnętrza”"],
       minLevel: 22,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 22,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_magii_chaosu:mrok_z_wnetrza"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_magii_chaosu:promien_zaglady",
@@ -255,6 +289,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["poziom 7"],
       minLevel: 7,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 7,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_magii_chaosu:serce_demona",
@@ -404,6 +446,7 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [null],
     },
   ],
 };

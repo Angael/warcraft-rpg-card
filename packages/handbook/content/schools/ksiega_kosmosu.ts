@@ -40,6 +40,15 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["INT >/= 60"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 60,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej",
@@ -96,6 +105,7 @@ const data: SchoolFile = {
           free: true,
         },
       },
+      requirementRules: [null],
     },
     {
       id: "ability:ksiega_kosmosu:manipulacja_energia_prozni",
@@ -137,6 +147,21 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 2,
       requirements: ["INT >/= 55", "„Błysk (aktywna)”"],
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 55,
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_mocy_tajemnych:blysk"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_kosmosu:supernowa",
@@ -162,6 +187,7 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [null],
     },
   ],
 };
