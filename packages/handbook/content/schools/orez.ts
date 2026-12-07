@@ -342,6 +342,18 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: ["poziom 15, zdolność „Rozpłatanie”"],
       minLevel: 15,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 15,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:furia:rozplatanie"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:orez:wir_ostrzy",

@@ -211,6 +211,16 @@ const data: PathFile = {
           requirements: [
             "podścieżka „[[Potęga Archimonda|pathOption:czarnoksieznik:sluzebnik_legionu:16:potega_archimonda]]”",
           ],
+          requirementRules: [
+            [
+              {
+                kind: "owns",
+                entryIds: [
+                  "pathOption:czarnoksieznik:sluzebnik_legionu:16:potega_archimonda",
+                ],
+              },
+            ],
+          ],
         },
         {
           id: "pathOption:czarnoksieznik:sluzebnik_legionu:21:opt_2",
@@ -222,6 +232,16 @@ const data: PathFile = {
           level: 21,
           requirements: [
             "podścieżka „[[Potęga Archimonda|pathOption:czarnoksieznik:sluzebnik_legionu:16:potega_archimonda]]”",
+          ],
+          requirementRules: [
+            [
+              {
+                kind: "owns",
+                entryIds: [
+                  "pathOption:czarnoksieznik:sluzebnik_legionu:16:potega_archimonda",
+                ],
+              },
+            ],
           ],
         },
         {
@@ -241,6 +261,31 @@ const data: PathFile = {
               pool: "generalPu",
               amount: 3,
             },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:zniszczenie",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:demonologia",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:cierpienie",
+              circle: 3,
+            },
+          ],
+          requirementRules: [
+            [
+              {
+                kind: "owns",
+                entryIds: [
+                  "pathOption:czarnoksieznik:sluzebnik_legionu:16:przewrotnosc_kil_jaedena",
+                ],
+              },
+            ],
           ],
         },
       ],

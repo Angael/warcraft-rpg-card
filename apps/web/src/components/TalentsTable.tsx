@@ -8,7 +8,16 @@
  */
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { PathLevelCard } from "@/components/tabs/classTab/PathLevelCard";
-import { talentLevelsOf } from "@/domain/engine/progression";
+import { pickSlotsOf } from "@/components/tabs/classTab/grantSummary";
+import {
+  setTalentPick as draftTalentPick,
+  walkCharacter,
+} from "@/domain/character/grantPicks";
+import {
+  grantedPathOptionIds,
+  talentLevelsOf,
+  talentPickAt,
+} from "@/domain/engine/progression";
 import { useCharacterStore } from "@/store/characterStore";
 import { SimpleGrid, Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
@@ -20,13 +29,20 @@ export const TalentsTable = memo(function TalentsTable() {
 
   const level = character.experience.level;
   const talentLevels = useMemo(
-    () => talentLevelsOf(character.classId, character.pathId),
-    [character.classId, character.pathId],
+    () =>
+      talentLevelsOf(
+        character.classId,
+        character.pathId,
+        grantedPathOptionIds(character),
+      ),
+    [character],
   );
   const reached = talentLevels.filter((entry) => entry.level <= level);
-  const picked = new Set(character.talentIds ?? []);
+  const picked = character.talentIds;
   const grantChoices = character.grantChoices ?? {};
+  const walked = walkCharacter(character);
   const open = reached.find((entry) => entry.level === openLevel);
+  const openPick = open && talentPickAt(open, picked);
 
   if (talentLevels.length === 0) {
     return (
@@ -48,7 +64,7 @@ export const TalentsTable = memo(function TalentsTable() {
       ) : (
         <SimpleGrid minColWidth={360} spacing="md">
           {reached.map((entry) => {
-            const chosen = entry.talentIds.filter((id) => picked.has(id));
+            const chosen = talentPickAt(entry, picked);
             return (
               <PathLevelCard
                 key={entry.level}
@@ -58,10 +74,18 @@ export const TalentsTable = memo(function TalentsTable() {
                     ? "Drzewko klasy lub ścieżki"
                     : undefined
                 }
-                entryIds={chosen}
+                entryIds={chosen ? [chosen] : []}
+                talentLevel
                 picks={grantChoices}
                 hasChoice
-                pending={chosen.length === 0}
+                pending={
+                  !chosen ||
+                  pickSlotsOf(
+                    walked,
+                    chosen,
+                    chosen.startsWith("pathOption:"),
+                  ).some(({ pick }) => pick === undefined)
+                }
                 onPick={() => setOpenLevel(entry.level)}
                 onClear={() => setTalentPick(entry.level, null)}
               />
@@ -74,8 +98,12 @@ export const TalentsTable = memo(function TalentsTable() {
           title={`Talent ${open.level} lvl`}
           optionIds={open.talentIds}
           choose={1}
-          initialSelected={open.talentIds.filter((id) => picked.has(id))}
+          talentLevel
+          initialSelected={openPick ? [openPick] : []}
           initialPicks={grantChoices}
+          draftCharacter={([talentId], picks) =>
+            draftTalentPick(character, open.level, talentId ?? null, picks)
+          }
           onClose={() => setOpenLevel(null)}
           onSubmit={([talentId], picks) => {
             setTalentPick(open.level, talentId ?? null, picks);

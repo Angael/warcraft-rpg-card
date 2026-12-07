@@ -2,17 +2,19 @@
  * Why: unlocks and ability modifications rebuilt from choices (#35 "Grants rebuilt from choices",
  * unlocks area). From the grants the character's choices reach (./handbookGrants.ts
  * `walkGrants`), works out the abilities they give, book access, losses and circle III, free
- * alchemy recipe slots, book-wide ability chance bonuses (`schoolChance`), and each owned
- * ability's effective mechanics (handbook
- * `effectiveMechanics()` via ENGINE_ABILITY_INDEX, plus `modifyAbility` ops), all with
+ * alchemy recipe slots, restricted ability PU pools, standing chance bonuses, and each owned
+ * ability's effective mechanics (handbook mechanics plus ability and school modifications), with
  * the source of every part. Semantics: packages/handbook/FORMAT.md › Grants.
  * Use in: derive.ts. Keep out: v1 ids and v1 rule data (derive.ts maps ids for the sheet), UI.
  */
 import {
+  ABILITY_TEXT_INDEX,
   type AbilityMechanics,
   type AbilityMechanicsOp,
+  type AbilityPointsGrant,
   ENGINE_ABILITY_INDEX,
   type ModifyAbilityGrant,
+  type ModifySchoolGrant,
 } from "@wrpg/handbook";
 import type { ReachedGrant } from "./handbookGrants";
 
@@ -26,6 +28,19 @@ export const baseMechanicsOf = (
 /** Handbook name of an entry a grant gives or modifies (undefined for other entries). */
 export const handbookNameOf = (handbookId: string): string | undefined =>
   ABILITY_INDEX.names[handbookId];
+
+/** A handbook ability book id (`abilitySchool:<slug>`). */
+export type HandbookSchoolId = `abilitySchool:${string}`;
+
+export interface AbilityPointPool extends Omit<AbilityPointsGrant, "kind"> {
+  sourceId: string;
+}
+
+interface ReachedModification {
+  sourceId: string;
+  ruleId: string;
+  grant: ModifyAbilityGrant | ModifySchoolGrant;
+}
 
 export interface SourcePart {
   sourceId: string;
@@ -56,21 +71,22 @@ export interface AbilityModification {
 export interface HandbookUnlocks {
   /** Abilities given by `ability` grants: handbook id → sources, in reach order. */
   abilities: Map<string, string[]>;
+  lostAbilities: Record<string, string[]>;
+  abilityPointPools: AbilityPointPool[];
+  abilityChances: SourcePart[];
   /** Books the character can use beyond losses: handbook book id → access. */
   schoolAccess: Record<string, SchoolAccess>;
   /** Books lost and not given back: handbook book id → the losing sources. */
   schoolLosses: Record<string, string[]>;
+  refundedSchools: Partial<Record<HandbookSchoolId, string[]>>;
   /** Circle III grants: handbook book id → sources (amount 3). */
   schoolCircles: Record<string, SourcePart[]>;
   /** Book-wide ability chance bonuses (`schoolChance`): handbook book id → parts (they add up). */
   schoolChances: Record<string, SourcePart[]>;
   /** Free alchemy recipes per circle ("0".."3"). */
   alchemyFreeRecipes: Record<string, SourcePart[]>;
-  /** `modifyAbility` grants per target handbook ability id, in apply order. */
-  modifications: Record<
-    string,
-    { sourceId: string; ruleId: string; grant: ModifyAbilityGrant }[]
-  >;
+  /** Ability and book modifications in source order. */
+  modifications: ReachedModification[];
 }
 
 // Stable: grants of one order keep reach order (pick order within a level).
@@ -85,7 +101,10 @@ const pushUnique = (list: string[], value: string) => {
 };
 
 /** The list under `key`, created empty on first use. */
-const listAt = <T>(record: Record<string, T[]>, key: string): T[] => {
+const listAt = <K extends string, T>(
+  record: Partial<Record<K, T[]>>,
+  key: K,
+): T[] => {
   const existing = record[key];
   if (existing) return existing;
   const created: T[] = [];
@@ -98,16 +117,39 @@ export const collectUnlocks = (
 ): HandbookUnlocks => {
   const result: HandbookUnlocks = {
     abilities: new Map(),
+    lostAbilities: {},
+    abilityPointPools: [],
+    abilityChances: [],
     schoolAccess: {},
     schoolLosses: {},
+    refundedSchools: {},
     schoolCircles: {},
     schoolChances: {},
     alchemyFreeRecipes: {},
-    modifications: {},
+    modifications: [],
   };
   for (const { sourceId, entryId, grant } of inOrder(reached)) {
     switch (grant.kind) {
+      case "abilityPoints": {
+        const { amount, schoolIds, maxCircle, activeOnly } = grant;
+        result.abilityPointPools.push({
+          sourceId,
+          amount,
+          ...(schoolIds === undefined ? {} : { schoolIds: [...schoolIds] }),
+          ...(maxCircle === undefined ? {} : { maxCircle }),
+          ...(activeOnly === undefined ? {} : { activeOnly }),
+        });
+        break;
+      }
+      case "abilityLoss":
+        result.abilities.delete(grant.abilityId);
+        pushUnique(listAt(result.lostAbilities, grant.abilityId), sourceId);
+        break;
+      case "abilityChance":
+        result.abilityChances.push({ sourceId, amount: grant.amount });
+        break;
       case "ability": {
+        delete result.lostAbilities[grant.abilityId];
         const sources = result.abilities.get(grant.abilityId) ?? [];
         pushUnique(sources, sourceId);
         result.abilities.set(grant.abilityId, sources);
@@ -115,7 +157,9 @@ export const collectUnlocks = (
       }
       case "schoolAccess": {
         // A later access gives back a lost book ("Cień Mgły").
-        delete result.schoolLosses[grant.schoolId];
+        const schoolId = grant.schoolId as HandbookSchoolId;
+        delete result.schoolLosses[schoolId];
+        delete result.refundedSchools[schoolId];
         const access = result.schoolAccess[grant.schoolId] ?? {
           sources: [],
           maxCircle: 0,
@@ -128,6 +172,11 @@ export const collectUnlocks = (
       case "schoolLoss": {
         delete result.schoolAccess[grant.schoolId];
         pushUnique(listAt(result.schoolLosses, grant.schoolId), sourceId);
+        if (grant.refund)
+          pushUnique(
+            listAt(result.refundedSchools, grant.schoolId as HandbookSchoolId),
+            sourceId,
+          );
         break;
       }
       case "schoolCircle":
@@ -149,7 +198,8 @@ export const collectUnlocks = (
         });
         break;
       case "modifyAbility":
-        listAt(result.modifications, grant.abilityId).push({
+      case "modifySchool":
+        result.modifications.push({
           sourceId,
           ruleId: entryId,
           grant,
@@ -171,6 +221,19 @@ const applyOp = (
   op: AbilityMechanicsOp,
 ): boolean => {
   switch (op.op) {
+    case "convertCost": {
+      if (!mechanics.cost) return false;
+      const from = mechanics.cost.find(({ resource }) => resource === op.from);
+      if (!from || op.from === op.to) return true;
+      const to = mechanics.cost.find(({ resource }) => resource === op.to);
+      mechanics.cost = [
+        ...mechanics.cost.filter(
+          ({ resource }) => resource !== op.from && resource !== op.to,
+        ),
+        { resource: op.to, amount: from.amount + (to?.amount ?? 0) },
+      ];
+      return true;
+    }
     case "setCost":
     case "addCost": {
       if (!mechanics.cost) return false;
@@ -211,13 +274,21 @@ const applyOp = (
   }
 };
 
-/**
- * Handbook book of a handbook ability id ("ability:orez:heroiczny_cios" → "abilitySchool:orez").
- * Undefined for non-ability ids (talents, path options).
- */
-export const handbookSchoolOf = (handbookId: string): string | undefined => {
+/** Handbook book of an ability. Some ids use a shared slug across several books. */
+export const handbookSchoolOf = (
+  handbookId: string,
+): HandbookSchoolId | undefined => {
   const [kind, school] = handbookId.split(":");
-  return kind === "ability" && school ? `abilitySchool:${school}` : undefined;
+  if (kind !== "ability" || !school) return undefined;
+  const id = `abilitySchool:${school}` as const;
+  if (Object.hasOwn(ABILITY_TEXT_INDEX.schools, id)) return id;
+  const parent = ABILITY_TEXT_INDEX.abilities[handbookId]?.parentId;
+  if (
+    parent?.startsWith("abilitySchool:") &&
+    Object.hasOwn(ABILITY_TEXT_INDEX.schools, parent)
+  )
+    return parent as HandbookSchoolId;
+  return undefined;
 };
 
 export interface EffectiveAbility {
@@ -235,26 +306,39 @@ export interface EffectiveAbility {
 
 /**
  * Effective mechanics of one ability: base, then every `set*` op in source order (the later
- * source wins a conflict), then every `add*` op in source order. Renames: the later one wins.
+ * source wins a conflict), then cost conversions, then every `add*` op in source order.
  */
 export const effectiveAbility = (
   handbookId: string,
-  modifications: HandbookUnlocks["modifications"][string] = [],
+  modifications: readonly ReachedModification[] = [],
+  book = handbookSchoolOf(handbookId),
 ): EffectiveAbility => {
   const base = baseMechanicsOf(handbookId);
   const mechanics: AbilityMechanics = structuredClone(base ?? {});
-  const parts: AbilityModification[] = modifications.map(
-    ({ sourceId, ruleId, grant }) => ({
+  const parts: AbilityModification[] = modifications
+    .filter(({ grant }) =>
+      grant.kind === "modifyAbility"
+        ? grant.abilityId === handbookId
+        : grant.schoolId === book,
+    )
+    .map(({ sourceId, ruleId, grant }) => ({
       sourceId,
       ruleId,
       ops: grant.ops ?? [],
-      ...(grant.rename ? { rename: grant.rename } : {}),
-      ...(grant.text ? { text: grant.text } : {}),
+      ...(grant.kind === "modifyAbility" && grant.rename
+        ? { rename: grant.rename }
+        : {}),
+      ...(grant.kind === "modifyAbility" && grant.text
+        ? { text: grant.text }
+        : {}),
       ...(grant.note ? { note: grant.note } : {}),
       unapplied: [],
-    }),
-  );
-  for (const pass of [isSet, (op: AbilityMechanicsOp) => !isSet(op)]) {
+    }));
+  for (const pass of [
+    isSet,
+    (op: AbilityMechanicsOp) => op.op === "convertCost",
+    (op: AbilityMechanicsOp) => op.op.startsWith("add"),
+  ]) {
     for (const part of parts) {
       for (const op of part.ops.filter(pass)) {
         if (!applyOp(mechanics, op)) part.unapplied.push(op);

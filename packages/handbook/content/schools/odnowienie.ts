@@ -24,6 +24,18 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Astrologia”",
         "4 inne zdolności z księgi Odnowienia",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:dzikosc:mowca_zwierzat",
+              "ability:rownowaga:astrologia",
+            ],
+          },
+        ],
+        null,
+      ],
     },
     {
       id: "ability:odnowienie:gwaltowny_wzrost",
@@ -270,6 +282,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:odnowienie:oplatujace_korzenie"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:odnowienie:dar_dzikich_ostepow",
@@ -281,8 +301,7 @@ const data: SchoolFile = {
       activation: "aktywna",
       fields: {
         Typ: "[[wzmocnienie|keyword:wzmocnienie]], [[osłona|keyword:oslona]]",
-        "Czas rzucania":
-          "0,5 tury Wartość [[osłony|keyword:oslona]]: 1d6+1/10 SPT Zwiększenie obrażeń: 1+1/20 STA [fizyczne]",
+        "Czas rzucania": "0,5 tury",
         "Wartość osłony": "1d6+1/10 SPT",
         "Zwiększenie obrażeń": "1+1/20 STA [fizyczne]",
         Koszt: "4 Energii",
@@ -298,6 +317,9 @@ const data: SchoolFile = {
         ],
         range: {
           base: 10,
+        },
+        castTime: {
+          turns: 0.5,
         },
       },
     },
@@ -319,7 +341,7 @@ const data: SchoolFile = {
       circle: 2,
       activation: "aktywna",
       fields: {
-        Typ: "reakcja Wartość [[Pancerza|keyword:pancerz]]: 2+1/20 SPT",
+        Typ: "reakcja",
         "Wartość Pancerza": "2+1/20 SPT",
         Koszt: "4 Energii",
         Zasięg: "10+1/20 SPT",
@@ -418,6 +440,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:odnowienie:nasionka"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:odnowienie:znak_natury",
@@ -467,7 +497,7 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 1,
       fields: {
-        Typ: "[[natychmiastowe|keyword:natychmiastowe]] Ilość Nasionek do rozdzielenia: 4+1/10 SPT",
+        Typ: "[[natychmiastowe|keyword:natychmiastowe]]",
         "Ilość Nasionek do rozdzielenia": "4+1/10 SPT",
         "Czas rzucania": "1 Tura",
         Koszt: "3 Energii",
@@ -597,6 +627,18 @@ const data: SchoolFile = {
       puCost: 1,
       requirements: ["zdolność „Omen Przejrzystości”, poziom: 14"],
       minLevel: 14,
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:odnowienie:omen_przejrzystosci"],
+          },
+          {
+            kind: "level",
+            min: 14,
+          },
+        ],
+      ],
     },
   ],
 };

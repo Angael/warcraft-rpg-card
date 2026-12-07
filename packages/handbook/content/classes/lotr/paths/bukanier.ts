@@ -71,6 +71,11 @@ const data: PathFile = {
                       schoolId: "abilitySchool:powietrze",
                       maxCircle: 1,
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:powietrze"],
+                    },
                   ],
                 },
                 {
@@ -80,6 +85,11 @@ const data: PathFile = {
                       kind: "schoolAccess",
                       schoolId: "abilitySchool:woda",
                       maxCircle: 1,
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:woda"],
                     },
                   ],
                 },
@@ -91,6 +101,11 @@ const data: PathFile = {
                       schoolId: "abilitySchool:gorzelnik",
                       maxCircle: 1,
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:gorzelnik"],
+                    },
                   ],
                 },
                 {
@@ -101,9 +116,108 @@ const data: PathFile = {
                       schoolId: "abilitySchool:ksiega_harpunnika",
                       maxCircle: 1,
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:ksiega_harpunnika"],
+                    },
                   ],
                 },
               ],
+            },
+            {
+              kind: "choice",
+              id: "krag_ii_10",
+              options: [
+                {
+                  id: "powietrze",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:powietrze",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "woda",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:woda",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "gorzelnik",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:gorzelnik",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "ksiega_harpunnika",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:ksiega_harpunnika",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+              ],
+              when: { level: 10 },
+            },
+            {
+              kind: "choice",
+              id: "krag_ii_20",
+              options: [
+                {
+                  id: "powietrze",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:powietrze",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "woda",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:woda",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "gorzelnik",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:gorzelnik",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "ksiega_harpunnika",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:ksiega_harpunnika",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+              ],
+              when: { level: 20 },
             },
           ],
         },

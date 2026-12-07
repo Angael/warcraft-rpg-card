@@ -111,6 +111,11 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_zaklinania",
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:ksiega_zaklinania"],
+            },
           ],
         },
       ],

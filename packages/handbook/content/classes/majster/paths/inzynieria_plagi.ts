@@ -251,6 +251,7 @@ const data: PathFile = {
               kind: "schoolCircle",
               schoolId: "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
               circle: 3,
+              when: { has: "pathOption:majster:inzynieria_plagi:3:aptekarz" },
             },
           ],
         },

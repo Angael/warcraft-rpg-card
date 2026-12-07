@@ -193,6 +193,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       circle: 1,
       requirements: ["zdolność „Agonia”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:cierpienie:agonia"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:cierpienie:zepsuta_dusza",
@@ -265,6 +273,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:cierpienie:agonia"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:cierpienie:studnia_dusz",
@@ -350,6 +366,19 @@ const data: SchoolFile = {
       requirements: [
         "zdolność „Kamień Życia”, umiejętność podstawowa „Mistycyzm (3)”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:cierpienie:kamien_zycia"],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:mistycyzm",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:cierpienie:mistrz_tortur",
@@ -365,6 +394,20 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: [
         "umiejętność podstawowa „Zastraszanie & Przesłuchiwanie (2)”, INT >/= 40",
+      ],
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:zastraszanie_przesluchiwanie",
+            rank: 2,
+          },
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 40,
+          },
+        ],
       ],
     },
     {
@@ -415,6 +458,14 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 1,
       requirements: ["zdolność „Zepsuta Dusza”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:cierpienie:zepsuta_dusza"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:cierpienie:wyssanie_duszy",

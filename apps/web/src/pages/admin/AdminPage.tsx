@@ -14,13 +14,9 @@ import {
   type AdminCharacterMeta,
   fetchAllCharactersAsAdmin,
   fetchCharactersExportAsAdmin,
-  loadCharacter,
   nameToSlug,
 } from "@/store/cloudCharacterRepository";
-import {
-  cloudMirrorFor,
-  setCloudLoadInProgress,
-} from "@/store/persistence/characterSync";
+import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { useAuthStore } from "@/store/useAuthStore";
 import { Badge, Button, EmberwakeLoader, EmptyState, Text } from "@/ui";
 import { Download, ShieldCheck, Users } from "lucide-react";
@@ -37,7 +33,6 @@ export function AdminPage() {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
   const isAuthLoading = useAuthStore((s) => s.isAuthLoading);
-  const importJSON = useCharacterStore((s) => s.importJSON);
   const openOwner = useCharacterOwnerStore((s) => s.owner);
   const openName = useCharacterStore((s) => s.character.name);
   const [chars, setChars] = useState<AdminCharacterMeta[] | null>(null);
@@ -72,30 +67,18 @@ export function AdminPage() {
     if (loadingKey) return;
     setError(null);
     setLoadingKey(key);
-    setCloudLoadInProgress(true);
-    try {
-      const raw = await loadCharacter(meta.slug, meta.owner.id);
-      if (!raw) {
-        setError("Nie znaleziono postaci.");
-        return;
-      }
-      // Own characters open normally; anyone else's keep saving into their account.
-      const result = await importJSON(JSON.stringify(raw), {
-        source: "cloud",
-        owner: meta.owner.id === user.id ? null : meta.owner,
-        mirror: cloudMirrorFor(meta.owner.id, meta.slug),
-      });
-      if (!result.success) {
-        setError(result.error || "Nie udało się wczytać postaci.");
-        return;
-      }
-      navigate("/info");
-    } catch {
-      setError("Nie udało się wczytać postaci. Sprawdź połączenie.");
-    } finally {
-      setCloudLoadInProgress(false);
-      setLoadingKey(null);
-    }
+    // Own characters open normally; anyone else's keep saving into their account.
+    const result = await openCloudCharacter({
+      userId: user.id,
+      slug: meta.slug,
+      owner: meta.owner.id === user.id ? null : meta.owner,
+    });
+    setLoadingKey(null);
+    if (result.status === "opened") navigate("/info");
+    else if (result.status === "missing") setError("Nie znaleziono postaci.");
+    else if (result.status === "invalid")
+      setError(result.error || "Nie udało się wczytać postaci.");
+    else setError("Nie udało się wczytać postaci. Sprawdź połączenie.");
   };
 
   const exportAll = async () => {

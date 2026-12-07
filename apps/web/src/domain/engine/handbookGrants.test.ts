@@ -39,6 +39,7 @@ describe("handbook skill grants", () => {
         },
       ],
       {},
+      20,
     );
     expect(result.ranks["skill:parada"]).toEqual([
       { sourceId: "class", amount: 1 },
@@ -59,6 +60,7 @@ describe("handbook skill grants", () => {
     const viaRace = collectSkillGrants(
       [{ sourceId: "race:murloki", entryId: "race:murloki" }],
       {},
+      20,
     );
     expect(viaRace.ranks["skill:plywanie"]).toEqual([
       { sourceId: "ability:murloki:jak_ryba_w_wodzie", amount: 3 },
@@ -71,28 +73,37 @@ describe("handbook skill grants", () => {
         },
       ],
       {},
+      20,
     );
     expect(owned.ranks).toEqual({});
   });
 
   it("gives a choice's grants only for a known pick and reports the rest", () => {
     const lowca = [{ sourceId: "class:lowca", entryId: "class:lowca" }];
-    expect(collectSkillGrants(lowca, {}).pendingChoices).toEqual([
+    expect(collectSkillGrants(lowca, {}, 1).pendingChoices).toEqual([
       "class:lowca/advanced_skill",
       "class:lowca/starter_ability",
     ]);
-    const picked = collectSkillGrants(lowca, {
-      "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
-    });
+    const picked = collectSkillGrants(
+      lowca,
+      {
+        "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+      },
+      1,
+    );
     expect(picked.ranks["skill:mistrzostwo_broni_strzeleckiej"]).toEqual([
       { sourceId: "class:lowca", amount: 2 },
     ]);
     expect(picked.ranks["skill:mistrzostwo_broni_bialej"]).toBeUndefined();
     expect(picked.unresolved).toEqual([]);
-    const stale = collectSkillGrants(lowca, {
-      "class:lowca/advanced_skill": "removed",
-      "ability:gone/loa": "gonk",
-    });
+    const stale = collectSkillGrants(
+      lowca,
+      {
+        "class:lowca/advanced_skill": "removed",
+        "ability:gone/loa": "gonk",
+      },
+      1,
+    );
     expect(stale.ranks["skill:mistrzostwo_broni_strzeleckiej"]).toBeUndefined();
     expect(stale.unresolved).toEqual([
       "class:lowca/advanced_skill:removed",

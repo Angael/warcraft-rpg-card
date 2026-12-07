@@ -261,6 +261,13 @@ const data: PathFile = {
           text: "Postać zyskuje talent „Druid Pazura” z drzewka talentów Druida. Postać zyskuje 3 PU do wydania na zdolności zawarte w Księdze Dzikości Druida.",
           classPathId: "classPath:szaman:stroz_duchow_dziczy",
           level: 17,
+          grants: [
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:dzikosc"],
+            },
+          ],
         },
         {
           id: "pathOption:szaman:stroz_duchow_dziczy:17:2_agy_2_sta",

@@ -303,6 +303,42 @@ const data: PathFile = {
           text: "możesz wybrać 1 dodatkowy talent poziomu 5-tego. Jeśli posiadasz talent „Władca Śmierci”, zyskujesz zdolności „Cios Krzyżowca”, „Święte Porażenie” i „Konsekracja” z księgi Pomsty Paladyna. Możesz zyskać te bonusy do zdolności Rycerza Śmierci, które pochodzą z wyboru Mocy Nieczystej. Jeśli posiadasz inny talent poziomu 10., a w ciągu tury zużyłeś przynajmniej 2 punkty Mocy Runicznej, na jej koniec możesz jako akcja natychmiastowa (darmowa) zadać celowi w zasięgu 10 j. 1d6+1 punktów obrażeń [[prawdziwych|keyword:prawdziwe]] lub przywrócić dwukrotność tej wartości punktów Życia jednej ze swoich istot przywołanych.",
           classPathId: "classPath:czarnoksieznik:nekrolita",
           level: 13,
+          grants: [
+            {
+              kind: "choice",
+              id: "extra_talent",
+              options: [
+                {
+                  id: "imp_onujacy_ochroniarze",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId:
+                        "talent:czarnoksieznik:5:imp_onujacy_ochroniarze",
+                    },
+                  ],
+                },
+                {
+                  id: "grymuar",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:czarnoksieznik:5:grymuar",
+                    },
+                  ],
+                },
+                {
+                  id: "potega_samotnosci",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:czarnoksieznik:5:potega_samotnosci",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
       ],
     },

@@ -345,6 +345,9 @@ const data: PathFile = {
               kind: "schoolCircle",
               schoolId: "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
               circle: 3,
+              when: {
+                has: "pathOption:wojownik:kowal_wojenny:17:oleje_na_bronie",
+              },
             },
           ],
         },

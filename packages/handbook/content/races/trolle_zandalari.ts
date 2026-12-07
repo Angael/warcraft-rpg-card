@@ -115,6 +115,7 @@ const data: RaceFile = {
             },
             {
               id: "bwonsamdi",
+              label: "Bwonsamdi",
               grants: [],
             },
             {
@@ -126,14 +127,15 @@ const data: RaceFile = {
                   rank: 1,
                 },
                 {
-                  kind: "points",
-                  pool: "abilityPu",
+                  kind: "abilityPoints",
                   amount: 3,
+                  activeOnly: true,
                 },
               ],
             },
             {
               id: "kragwa",
+              label: "Krag’wa",
               grants: [],
             },
             {
@@ -158,6 +160,7 @@ const data: RaceFile = {
             },
             {
               id: "jani",
+              label: "Jani",
               grants: [],
             },
           ],

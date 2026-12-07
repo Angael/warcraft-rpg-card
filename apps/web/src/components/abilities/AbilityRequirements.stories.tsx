@@ -24,6 +24,15 @@ type Story = StoryObj<typeof meta>;
 
 /** An exclusion (red, italic) and a need, as the ability book shows them before buying. */
 export const ExclusionAndNeed: Story = {};
+/** One is not met; "poziom 5" comes from the ability's level, not its requirement texts. */
+export const Unmet: Story = {
+  args: {
+    unmet: [
+      { text: "wykupione przynajmniej 2 różne zwierzęce formy" },
+      { text: "poziom 5" },
+    ],
+  },
+};
 /** One plain requirement. */
 export const Single: Story = {
   args: { requirements: ["zdolność „Oplątujące korzenie”"] },

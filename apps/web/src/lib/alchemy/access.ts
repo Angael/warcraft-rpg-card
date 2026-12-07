@@ -1,48 +1,44 @@
 /**
- * Why: answer whether a character has access to alchemy features and may learn a recipe circle (Circle III gating); book access and circle III come from the engine (#35, rebuilt from the handbook).
- * Use in: tab gating, alchemy UI, and the recipe-learning mutation.
+ * Why: check access to alchemy features and flag recipes above the circle granted by the handbook.
+ * Use in: tab gating and recipe tooltips.
  * Keep out: recipe calculations and inventory mutations.
  */
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
-import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import type { Character } from "@/types/character";
 
 /** The alchemy book (handbook id) and its abilities' id prefix. */
 const ALCHEMY_SCHOOL_ID = "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i";
 const ALCHEMY_ABILITY_PREFIX = "ability:ksiega_tajemnic_alchemicznych:";
 
-export const hasAlchemyCircleAccess = (
-  character: Character,
-  circle: AlchemyRecipeDefinition["circle"],
-): boolean => {
-  if (circle <= 2) return true;
-  if (
-    character.pathId !== "classPath:lotr:truciciel" &&
-    character.classPathId !== "classPath:lotr:truciciel"
-  )
-    return true;
-  const circles = deriveCharacter(character).schoolCircles[ALCHEMY_SCHOOL_ID];
-  return (circles?.parts.length ? 3 : 2) >= circle;
-};
+const ROMAN_CIRCLES = ["", "I", "II", "III"];
 
-/**
- * Whether the character may newly learn this recipe. Without circle access a
- * recipe is still learnable while a granted free slot of that circle is
- * unused (Truciciel level 16 grants one Circle III recipe regardless).
- */
-export const canLearnAlchemyRecipe = (
+export const recipeLearningWarning = (
   character: Character,
   recipeId: string,
-): boolean => {
+): string | undefined => {
   const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
-  if (!recipe) return false;
-  if (hasAlchemyCircleAccess(character, recipe.circle)) return true;
-  const knownInCircle = character.alchemy.knownRecipeIds.filter(
+  const known = character.alchemy.knownRecipeIds;
+  if (!recipe || recipe.circle === 0 || known.includes(recipeId)) return;
+
+  const derived = deriveCharacter(character);
+  const maxCircle = derived.schoolCircles[ALCHEMY_SCHOOL_ID]
+    ? 3
+    : (derived.schoolMaxCircle[ALCHEMY_SCHOOL_ID] ?? 0);
+  if (recipe.circle <= maxCircle) return;
+
+  const knownInCircle = known.filter(
     (id) => ALCHEMY_RECIPES_BY_ID[id]?.circle === recipe.circle,
   ).length;
-  return knownInCircle < getAlchemyFreeRecipeSlots(character)[recipe.circle];
+  if (
+    knownInCircle < getAlchemyFreeRecipeSlots(character, derived)[recipe.circle]
+  )
+    return;
+
+  return maxCircle === 0
+    ? "Brak dostępu do Księgi Tajemnic Alchemicznych."
+    : `Brak dostępu do Kręgu ${ROMAN_CIRCLES[recipe.circle]} Księgi Tajemnic Alchemicznych.`;
 };
 
 const FIELD_EXPERIENCE_ABILITY_ID = `${ALCHEMY_ABILITY_PREFIX}doswiadczenie_polowe`;

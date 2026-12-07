@@ -43,6 +43,7 @@ export function useFormulaValues(): FormulaValues | null {
         ? getSkillBonusForRank(ref, getSkillRankByKey(skillRanks, id))
         : 0;
     };
+    values.LVL = character.experience.level;
     values.MBB = skill("skill:mistrzostwo_broni_bialej");
     values.MBS = skill("skill:mistrzostwo_broni_strzeleckiej");
     values.SM = skill("skill:sztuka_magiczna");
@@ -54,14 +55,11 @@ export function useFormulaValues(): FormulaValues | null {
         values.STA!,
         values.INT!,
       );
-      values.UM =
-        Math.round(
-          calculateUM(
-            bum,
-            getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
-            character.abilities.bumBonusFromEquipment || 0,
-          ) * 10,
-        ) / 10;
+      values.UM = calculateUM(
+        bum,
+        getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
+        character.abilities.bumBonusFromEquipment || 0,
+      );
     }
     return values;
   }, [character, skillRanks]);
@@ -126,8 +124,11 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
  */
 export function FormulaBreakdown({
   segment,
+  note,
 }: {
   segment: Extract<FormulaSegment, { type: "formula" }>;
+  /** The rule behind the number, under the calculation. */
+  note?: ReactNode;
 }) {
   return (
     <div className={s.breakdown}>
@@ -140,6 +141,7 @@ export function FormulaBreakdown({
         <span className={s.sign}>=</span>
         <span className={s.total}>{segment.result}</span>
       </div>
+      {note ? <div className={s.note}>{note}</div> : null}
     </div>
   );
 }

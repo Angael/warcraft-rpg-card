@@ -33,8 +33,6 @@ export interface CharacterAlchemyState {
   brewedPotionStockByRecipeId: Record<string, number>;
   herbalismPrepSpentTotal: number;
   alchemyPreparationPoints: number;
-  /** Historical save field. Quest rewards are derived from completedQuestIds. */
-  unlockedPerkIds: string[];
 }
 
 export const createDefaultCharacterAlchemyState =
@@ -45,5 +43,4 @@ export const createDefaultCharacterAlchemyState =
     brewedPotionStockByRecipeId: {},
     herbalismPrepSpentTotal: 0,
     alchemyPreparationPoints: 0,
-    unlockedPerkIds: [],
   });

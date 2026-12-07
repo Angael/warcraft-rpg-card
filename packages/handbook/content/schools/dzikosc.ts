@@ -23,7 +23,7 @@ const data: SchoolFile = {
         Typ: "[[transformacja|keyword:transformacja]]",
         "Czas rzucania": "1 tura",
         Koszt: "brak",
-        Szansa: "pewne Życie: forma bazowa",
+        Szansa: "pewne",
         Życie: "forma bazowa",
         Obrażenia: "1d10+1/15 AGY [fizyczne]",
         "Zasięg ruchów": "+0/+0/+1",
@@ -47,8 +47,7 @@ const data: SchoolFile = {
         Typ: "[[transformacja|keyword:transformacja]]",
         "Czas rzucania": "1 tura",
         Koszt: "brak",
-        Szansa:
-          "pewne Życie: forma bazowa + 2 Dodatkowy [[pancerz|keyword:pancerz]]: +2",
+        Szansa: "pewne",
         Życie: "forma bazowa + 2",
         "Dodatkowy pancerz": "+2",
         Obrażenia: "1d6+1/15 STR [fizyczne]",
@@ -73,7 +72,7 @@ const data: SchoolFile = {
         Typ: "[[transformacja|keyword:transformacja]]",
         "Czas rzucania": "1 tura",
         Koszt: "brak",
-        Szansa: "pewne Życie: forma bazowa",
+        Szansa: "pewne",
         Życie: "forma bazowa",
         Obrażenia: "1d4+1/20 AGY",
         "Zasięg ruchów": "-/-/+1 (w powietrzu) / -1/-/- (na lądzie)",
@@ -107,6 +106,18 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Astrologia” i „Zielone usta”",
         "wykupione przynajmniej 2 różne zwierzęce formy",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:rownowaga:astrologia",
+              "ability:odnowienie:zielone_usta",
+            ],
+          },
+        ],
+        null,
+      ],
     },
     {
       id: "ability:dzikosc:forma_jelenia",
@@ -139,6 +150,20 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:jezdziectwo",
+            rank: 1,
+          },
+          {
+            kind: "stat",
+            stats: ["STA"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:dzikosc:dzikosc",
@@ -180,7 +205,7 @@ const data: SchoolFile = {
       circle: 1,
       activation: "aktywna",
       fields: {
-        Typ: "[[wzmocnienie|keyword:wzmocnienie]], wzmocnienie ataku Dodatkowe obrażenia: 1+1/20 AGY [fizyczne] Dodatkowy [[pancerz|keyword:pancerz]]: 1+1/20 STA",
+        Typ: "[[wzmocnienie|keyword:wzmocnienie]], wzmocnienie ataku",
         "Dodatkowe obrażenia": "1+1/20 AGY [fizyczne]",
         "Dodatkowy pancerz": "1+1/20 STA",
         Koszt: "2 Energii",
@@ -211,8 +236,7 @@ const data: SchoolFile = {
         Typ: "[[transformacja|keyword:transformacja]]",
         "Czas rzucania": "1 tura",
         Koszt: "brak",
-        Szansa:
-          "pewne Życie: forma bazowa Dodatkowy [[pancerz|keyword:pancerz]]: +1",
+        Szansa: "pewne",
         Życie: "forma bazowa",
         "Dodatkowy pancerz": "+1",
         Obrażenia: "brak",
@@ -234,7 +258,7 @@ const data: SchoolFile = {
       circle: 2,
       activation: "aktywna",
       fields: {
-        Typ: "[[natychmiastowe|keyword:natychmiastowe]], [[okrzyk|keyword:okrzyk]] Bonus: 1+1/20 AGY",
+        Typ: "[[natychmiastowe|keyword:natychmiastowe]], [[okrzyk|keyword:okrzyk]]",
         Bonus: "1+1/20 AGY",
         Zasięg: "5+1/20 CHA",
         "Czas rzucania": "darmowe",
@@ -384,12 +408,18 @@ const data: SchoolFile = {
       fields: {
         Typ: "uderzenie, [[ogłuszenie|keyword:ogluszenie_x]] [1]",
         Obrażenia: "atak podstawowy + 1/15 STA [fizyczne]",
-        Koszt: "5 Energii Zasięg doskoku: 2+1/10 AGY",
+        Koszt: "5 Energii",
         "Zasięg doskoku": "2+1/10 AGY",
         "Czas rzucania": "0,5 tury",
         Szansa: "WS + MBB - 10",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 5,
+          },
+        ],
         castTime: {
           turns: 0.5,
         },
@@ -421,14 +451,19 @@ const data: SchoolFile = {
       fields: {
         Typ: "uderzenie, [[translokacja|keyword:translokacja]]",
         Obrażenia: "atak podstawowy [fizyczne]",
-        Koszt:
-          "5 Energii Zasięg skoku: 2+1/10 AGY (Forma Kota) lub 2+1/15 AGY (Forma Niedźwiedzia)",
+        Koszt: "5 Energii",
         "Zasięg skoku":
           "2+1/10 AGY (Forma Kota) lub 2+1/15 AGY (Forma Niedźwiedzia)",
         "Czas rzucania": "1 tura",
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 5,
+          },
+        ],
         castTime: {
           turns: 1,
         },

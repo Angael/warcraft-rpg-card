@@ -48,3 +48,20 @@
   font-style: italic;
   color: var(--tone-danger);
 }
+
+.list li[data-unmet] {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.unmet {
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--tone-danger);
+}
+
+.unmet svg {
+  margin-right: 2px;
+  vertical-align: -2px;
+}

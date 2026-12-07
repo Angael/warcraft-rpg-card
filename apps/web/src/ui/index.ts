@@ -10,7 +10,6 @@ export * from "./composites/ActionCard";
 export * from "./composites/EmberwakeLoader";
 export * from "./composites/EmptyState";
 export * from "./composites/Finder";
-export * from "./composites/LegendInputGrid";
 export * from "./composites/Breakdown";
 export * from "./composites/Pips";
 export * from "./composites/Stat";

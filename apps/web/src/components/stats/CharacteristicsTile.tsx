@@ -1,12 +1,11 @@
 /**
  * Why: the nine characteristics as totals only ("WS 41"). How a total is made (base, bonus, development, EQ,
  * temporary) matters a few times per campaign, so it lives one click away: a plate opens an editor for that
- * one characteristic, the pencil opens the full grid. Neither moves the page.
+ * one characteristic, without moving the page.
  * Under each total: development upgrades as pips, or the temporary change while one is active, because that is
  * the part a player must not forget to take off.
  * Use in: StatsTab, BattleTab.
  */
-import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
 import { sourceLabel } from "@/domain/engine/characterDerived";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
@@ -17,18 +16,8 @@ import {
   CHARACTERISTIC_NAMES,
   type Characteristic,
 } from "@/types/enums";
-import {
-  Dialog,
-  IconButton,
-  NumberStepper,
-  Pips,
-  PlainButton,
-  Popover,
-  Text,
-  UiTile,
-} from "@/ui";
-import { Pencil, Target } from "lucide-react";
-import { useState } from "react";
+import { NumberStepper, Pips, PlainButton, Popover, Text, UiTile } from "@/ui";
+import { Target } from "lucide-react";
 import s from "./CharacteristicsTile.module.css";
 
 const UPGRADE_STEP = 5;
@@ -58,7 +47,7 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
   );
   const derived = useDerivedCharacter();
   const { total, grants } = derived.characteristics[stat];
-  // Same definition as the full grid's "Bonus" column, so both always add up to the total.
+  // Grants plus any hand-edited part of an old save's bonus, so the lines always add up to the total.
   const bonus =
     total -
     values.base -
@@ -150,7 +139,6 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
 }
 
 export function CharacteristicsTile() {
-  const [editingAll, setEditingAll] = useState(false);
   const characteristics = useCharacterStore(
     (state) => state.character.characteristics,
   );
@@ -162,14 +150,6 @@ export function CharacteristicsTile() {
       titleIcon={<Target size={18} />}
       collapsible={false}
       className={s.tile}
-      rightSection={
-        <IconButton
-          tooltip="Edytuj wszystkie cechy"
-          onClick={() => setEditingAll(true)}
-        >
-          <Pencil size={16} />
-        </IconButton>
-      }
     >
       <div className={s.plates}>
         {CHARACTERISTICS.map((stat) => {
@@ -211,15 +191,6 @@ export function CharacteristicsTile() {
           );
         })}
       </div>
-
-      <Dialog
-        opened={editingAll}
-        onClose={() => setEditingAll(false)}
-        title="Edytuj cechy"
-        size="md"
-      >
-        <CharacteristicsGrid />
-      </Dialog>
     </UiTile>
   );
 }

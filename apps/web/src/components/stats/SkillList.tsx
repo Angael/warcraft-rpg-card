@@ -1,8 +1,8 @@
 /**
  * Why: skills as something to read during play: name, tested characteristic, rank pips and the chance to roll
- * against. Trained skills stand out, untrained ones step back. A row opens the skill itself: its ladder of ranks
+ * against. Every row looks the same; only the pips tell how far a skill is trained. A row opens the skill itself: its ladder of ranks
  * (what each gives and costs; pressing one buys or returns it) and how the chance adds up.
- * Use in: SkillsTile (StatsTab), BattleTab. The every-skill-at-once table is SkillsTable in a dialog.
+ * Use in: StatsTab, BattleTab (`showEffects`: rank effects under the name, as reminders in a fight).
  * Keep out: skill maths (domain/engine/skills.ts).
  */
 import { SkillBonusBreakdown } from "@/components/shared/skillBreakdown";
@@ -44,22 +44,11 @@ const levelRequiredFor = (category: SkillCategory, rank: number) => {
   return level;
 };
 
-/** 50.5 → "50" with a quiet ".5"; whole numbers carry no ".0". */
-function Chance({ values }: { values: number[] }) {
-  return (
-    <>
-      {values.map((value, index) => {
-        const [whole, fraction] = value.toFixed(1).split(".");
-        return (
-          <span key={index} className={s.chancePart}>
-            {whole}
-            {fraction !== "0" ? <small>.{fraction}</small> : null}
-          </span>
-        );
-      })}
-    </>
-  );
-}
+const REFUND_REASON: Record<DerivedSkill["refunds"][number]["reason"], string> =
+  {
+    covered: "ranga już darmowa",
+    stranded: "luka poniżej",
+  };
 
 function SkillEditor({
   reference,
@@ -144,6 +133,13 @@ function SkillEditor({
         })}
       </div>
 
+      {skill.refunds.map((refund) => (
+        <Text key={refund.level} size="xs" color="muted">
+          Zwrot {refund.pu} PU za rangę {refund.level} (
+          {REFUND_REASON[refund.reason]}).
+        </Text>
+      ))}
+
       <div className={s.sum}>
         <SkillBonusBreakdown
           title={undefined}
@@ -169,8 +165,10 @@ function SkillEditor({
 
 export const SkillList = memo(function SkillList({
   category,
+  showEffects = false,
 }: {
   category: SkillCategory;
+  showEffects?: boolean;
 }) {
   const derived = useDerivedCharacter();
 
@@ -180,12 +178,10 @@ export const SkillList = memo(function SkillList({
         (reference) => {
           const skill = derived.skills[reference.id] as DerivedSkill;
           const tested = skill.chances.length > 0;
-          const value = tested ? (
-            <Chance values={skill.chances} />
-          ) : (
-            `+${skill.bonus}`
-          );
-          const effects = getUnlockedSkillEffects(reference, skill.rank);
+          const value = tested ? skill.chances.join(" / ") : `+${skill.bonus}`;
+          const effects = showEffects
+            ? getUnlockedSkillEffects(reference, skill.rank)
+            : [];
           return (
             <Popover
               key={reference.id}
@@ -194,10 +190,7 @@ export const SkillList = memo(function SkillList({
               title={reference.name}
               aside={<span className={s.chance}>{value}</span>}
               trigger={
-                <PlainButton
-                  className={s.row}
-                  data-trained={skill.bonus > 0 || undefined}
-                >
+                <PlainButton className={s.row}>
                   <span className={s.main}>
                     <span className={s.name}>{reference.name}</span>
                     <span className={s.meta}>

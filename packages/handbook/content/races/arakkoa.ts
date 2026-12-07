@@ -53,6 +53,40 @@ const data: RaceFile = {
       name: "Szybka nauka",
       page: 37,
       text: "przy awansie na poziomy: 2, 4, 6 i 8 otrzymujesz dodatkowy Punkt Umiejętności.",
+      grants: [
+        {
+          kind: "points",
+          pool: "generalPu",
+          amount: 1,
+          when: {
+            level: 2,
+          },
+        },
+        {
+          kind: "points",
+          pool: "generalPu",
+          amount: 1,
+          when: {
+            level: 4,
+          },
+        },
+        {
+          kind: "points",
+          pool: "generalPu",
+          amount: 1,
+          when: {
+            level: 6,
+          },
+        },
+        {
+          kind: "points",
+          pool: "generalPu",
+          amount: 1,
+          when: {
+            level: 8,
+          },
+        },
+      ],
     },
     {
       id: "ability:arakkoa:poliglota",

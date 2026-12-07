@@ -126,6 +126,18 @@
   margin-left: 4px;
 }
 
+/* Unknown recipes are dimmed, so only the icon is toned and the text keeps full contrast. */
+.accessWarning {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.accessWarning svg {
+  flex: none;
+  color: var(--tone-warning);
+}
+
 .commonnessPill {
   display: flex;
   align-items: center;
@@ -243,6 +255,6 @@
   }
 
   .searchInput {
-    width: 100%;
+    flex: 1 1 260px;
   }
 }

@@ -141,7 +141,7 @@ const data: SchoolFile = {
         "Czas działania": "5 tur",
         Efekt:
           "Na koniec tury Majstra, Mechanizm może wzmocnić obrażenia następnej akcji ofensywnej celu (nie Majstra) o +1d4 [typ tożsamy z głównym typem wzmacnianej instancji obrażeń]. Jeśli wzmacniana akcja ofensywna ma typ „obszarowe”, „grad” lub „obrażenia w czasie”, bonus do obrażeń wynosi +1 (zamiast +1d4).",
-        "Szansa na aktywację efektu": "67% Zasięg efektu: 3+1/20 INT",
+        "Szansa na aktywację efektu": "67%",
         "Zasięg efektu": "3+1/20 INT",
       },
       mechanics: {
@@ -222,6 +222,19 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["poziom 8; INT + AGY >/= 60"],
       minLevel: 8,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 8,
+          },
+          {
+            kind: "stat",
+            stats: ["INT", "AGY"],
+            min: 60,
+          },
+        ],
+      ],
     },
     {
       id: "ability:rozbiorka:miny_sterowane",
@@ -253,6 +266,7 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [null],
     },
     {
       id: "ability:rozbiorka:obszarowa_rozbiorka",
@@ -348,6 +362,19 @@ const data: SchoolFile = {
           unit: "turn",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:rozbiorka:smykalka_do_materialow_wybuchowych"],
+          },
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 50,
+          },
+        ],
+      ],
     },
     {
       id: "ability:rozbiorka:ladunek_krytyczny",
@@ -359,6 +386,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Niszczycielskie Eksplozje”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:rozbiorka:niszczycielskie_eksplozje"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:rozbiorka:satysfakcja_ze_zniszczenia",
@@ -380,6 +415,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Genialny Strzał”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:rozbiorka:genialny_strzal"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:rozbiorka:arsenal",
@@ -392,6 +435,19 @@ const data: SchoolFile = {
       puCost: 2,
       requirements: [
         "INT + BS >/= 70; zdolność „Mechanizm: Stacja z uzbrojeniem”",
+      ],
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["INT", "BS"],
+            min: 70,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:rozbiorka:mechanizm_stacja_z_uzbrojeniem"],
+          },
+        ],
       ],
     },
     {
@@ -406,6 +462,16 @@ const data: SchoolFile = {
       requirements: [
         "nie można wykupić, jeśli wykupiono „Specyfikacja broni: karabin maszynowy”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:rozbiorka:specyfikacja_broni_karabin_maszynowy",
+            ],
+          },
+        ],
+      ],
     },
     {
       id: "ability:rozbiorka:specyfikacja_broni_karabin_maszynowy",
@@ -418,6 +484,16 @@ const data: SchoolFile = {
       puCost: 2,
       requirements: [
         "nie można wykupić, jeśli wykupiono „Specyfikacja broni: karabin snajperski”",
+      ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:rozbiorka:specyfikacja_broni_karabin_snajperski",
+            ],
+          },
+        ],
       ],
     },
     {
@@ -465,6 +541,7 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["zdolność „Projekt: Mina Pełzająca”"],
       puCost: 0,
+      requirementRules: [null],
     },
   ],
 };

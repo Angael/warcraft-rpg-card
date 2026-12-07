@@ -20,6 +20,14 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Cios i Strzał”"],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: ["ability:walka:cios_i_strzal"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:walka:cios_i_strzal",
@@ -30,6 +38,14 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Szybki Atak”"],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: ["ability:walka:szybki_atak"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:walka:nieczyste_zagrywki",
@@ -80,6 +96,15 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["umiejętność „Mistrzostwo Broni Strzeleckiej (3)”"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:mistrzostwo_broni_strzeleckiej",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:walka:postawa_defensywna",
@@ -231,6 +256,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:mistrzostwo_cieni:zabojcza_kombinacja"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:walka:zabojczy_wir",
@@ -262,6 +295,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:mistrzostwo_cieni:zabojcza_kombinacja"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:walka:smialy_atak",
@@ -369,6 +410,22 @@ const data: SchoolFile = {
       puCost: 1,
       requirements: [
         "umiejętność „Spostrzegawczość (2)”, zdolności „Krytyczne Podejście”, „Kontratak”",
+      ],
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:spostrzegawczosc",
+            rank: 2,
+          },
+          {
+            kind: "owns",
+            entryIds: [
+              "ability:zabojstwo:krytyczne_podejscie",
+              "ability:walka:kontratak",
+            ],
+          },
+        ],
       ],
     },
   ],

@@ -15,7 +15,6 @@ import {
 import { handbookNameOf } from "./handbookUnlocks";
 import { inputsFromCharacter } from "./inputs";
 import { classPathEntry, pathLevelEntry, talentTierEntry } from "./progression";
-import type { SkillContribution } from "./skills";
 
 export interface CharacterDerived extends DerivedCharacter {
   /** Labels of the modifiers by breakdown source id ("modifier:<id>"). */
@@ -100,15 +99,3 @@ export const sourceLabel = (
   if (!kindLabel) return sourceId;
   return `${kindLabel}: ${handbookName ?? (tail.split(":").pop() || tail).replaceAll("_", " ")}`;
 };
-
-const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));
-
-/** "+2 Klasa: Wojownik, +1 Ręczna zmiana" style lines for tooltips. */
-export const formatParts = (
-  parts: SkillContribution[],
-  modifierLabels: Record<string, string>,
-): string[] =>
-  parts.map(
-    (part) =>
-      `${signed(part.amount)} ${sourceLabel(part.sourceId, modifierLabels)}`,
-  );

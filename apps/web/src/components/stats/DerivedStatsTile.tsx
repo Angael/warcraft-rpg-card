@@ -1,9 +1,10 @@
 /**
  * Why: every number the rules compute from characteristics, skills and armour (defence, reactions, movement,
  * range) in one dense reference block. Nothing here is editable, so nothing here looks like a field: label,
- * value, hairline. Hover or tap a label for its rule.
+ * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
  * Use in: StatsTab, BattleTab.
  */
+import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
   calculateCourage,
   calculateShotRange,
@@ -11,9 +12,10 @@ import {
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
+import { type StatBreakdown, statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
-import { Text, Tooltip, UiTile } from "@/ui";
+import { Tooltip, UiTile } from "@/ui";
 import { Crosshair, Footprints, Shield, Swords, Zap } from "lucide-react";
 import type { ReactNode } from "react";
 import s from "./DerivedStatsTile.module.css";
@@ -22,16 +24,19 @@ type StatLine = {
   label: string;
   value: ReactNode;
   unit?: string;
-  hint: string;
+  breakdown: StatBreakdown;
+  hint?: string;
 };
 
 export function DerivedStatsTile() {
-  const level = useCharacterStore((state) => state.character.experience.level);
+  const character = useCharacterStore((state) => state.character);
   const getTotalArmor = useCharacterStore((state) => state.getTotalArmor);
   const getSpeed = useCharacterStore((state) => state.getSpeed);
   const getSkillChance = useCharacterStore((state) => state.getSkillChance);
   // Subscribes to every character change; the getters above read the same snapshot.
-  const { characteristics, movement, skillRanks } = useDerivedCharacter();
+  const derived = useDerivedCharacter();
+  const { characteristics, movement, skillRanks } = derived;
+  const explained = statBreakdowns(character, derived);
   const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
 
   const groups: { title: string; icon: ReactNode; lines: StatLine[] }[] = [
@@ -42,17 +47,23 @@ export function DerivedStatsTile() {
         {
           label: "Pancerz",
           value: getTotalArmor(),
+          breakdown: explained.armor,
           hint: GAME_TOOLTIPS.pancerz,
         },
         {
           label: "Szybkość",
-          value: Math.floor(getSpeed()),
+          value: getSpeed(),
+          breakdown: explained.speed,
           hint: GAME_TOOLTIPS.szybkosc,
         },
         {
           label: "Odwaga",
-          value: Math.floor(calculateCourage(level, characteristics.SPT.total)),
-          hint: GAME_TOOLTIPS.odwagaRownanie,
+          value: calculateCourage(
+            character.experience.level,
+            characteristics.SPT.total,
+          ),
+          breakdown: explained.courage,
+          hint: GAME_TOOLTIPS.odwaga,
         },
       ],
     },
@@ -61,15 +72,16 @@ export function DerivedStatsTile() {
       icon: <Zap size={15} />,
       lines: (
         [
-          ["Parada", "skill:parada"],
-          ["Unik", "skill:unik"],
-          ["Koncentracja", "skill:koncentracja"],
-          ["Wytrzymałość", "skill:wytrzymalosc"],
+          ["Parada", "skill:parada", "parry"],
+          ["Unik", "skill:unik", "dodge"],
+          ["Koncentracja", "skill:koncentracja", "focus"],
+          ["Wytrzymałość", "skill:wytrzymalosc", "endurance"],
         ] as const
-      ).map(([label, key]) => ({
+      ).map(([label, key, stat]) => ({
         label,
-        value: Math.floor(getSkillChance(key)),
+        value: getSkillChance(key),
         unit: "%",
+        breakdown: explained[stat],
         hint: GAME_TOOLTIPS[key],
       })),
     },
@@ -79,20 +91,23 @@ export function DerivedStatsTile() {
       lines: [
         {
           label: "Ruch",
-          value: movement.movement.toFixed(1),
+          value: movement.movement,
           unit: "j",
+          breakdown: explained.movement,
           hint: GAME_TOOLTIPS.ruch,
         },
         {
           label: "Szarża",
-          value: movement.charge.toFixed(1),
+          value: movement.charge,
           unit: "j",
+          breakdown: explained.charge,
           hint: GAME_TOOLTIPS.szarza,
         },
         {
           label: "Bieg",
-          value: movement.run.toFixed(1),
+          value: movement.run,
           unit: "j",
+          breakdown: explained.run,
           hint: GAME_TOOLTIPS.bieg,
         },
       ],
@@ -103,17 +118,16 @@ export function DerivedStatsTile() {
       lines: [
         {
           label: "Strzał",
-          value: calculateShotRange(characteristics.PER.total).toFixed(1),
+          value: calculateShotRange(characteristics.PER.total),
           unit: "j",
+          breakdown: explained.shotRange,
           hint: GAME_TOOLTIPS.zasiegStrzalu,
         },
         {
           label: "Rzut",
-          value: calculateThrowRange(
-            characteristics.STR.total,
-            athleticsRank,
-          ).toFixed(1),
+          value: calculateThrowRange(characteristics.STR.total, athleticsRank),
           unit: "j",
+          breakdown: explained.throwRange,
           hint: GAME_TOOLTIPS.zasiegRzutu,
         },
       ],
@@ -136,19 +150,24 @@ export function DerivedStatsTile() {
             </h4>
             <dl className={s.lines}>
               {group.lines.map((line) => (
-                <div key={line.label} className={s.line}>
-                  <dt>
-                    <Tooltip label={line.hint} width={420}>
-                      <Text as="span" tabIndex={0} className={s.label}>
-                        {line.label}
-                      </Text>
-                    </Tooltip>
-                  </dt>
-                  <dd>
-                    {line.value}
-                    {line.unit ? <small>{line.unit}</small> : null}
-                  </dd>
-                </div>
+                <Tooltip
+                  key={line.label}
+                  content={
+                    <FormulaBreakdown
+                      segment={line.breakdown}
+                      note={line.hint}
+                    />
+                  }
+                >
+                  {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard */}
+                  <div className={s.line} tabIndex={0}>
+                    <dt>{line.label}</dt>
+                    <dd>
+                      {line.value}
+                      {line.unit ? <small>{line.unit}</small> : null}
+                    </dd>
+                  </div>
+                </Tooltip>
               ))}
             </dl>
           </section>

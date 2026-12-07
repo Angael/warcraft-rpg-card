@@ -2,11 +2,12 @@
  * Why: display a recipe and expose the character's learning and stock actions.
  * Use in: the recipe list in the character sheet's alchemy tab.
  */
-import { canLearnAlchemyRecipe } from "@/lib/alchemy/access";
+import { circleLabel } from "@/domain/abilities/abilityBook";
+import { recipeLearningWarning } from "@/lib/alchemy/access";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
-import { Badge, Button, Group, IconButton, Tooltip } from "@/ui";
-import { BookCheck, BookX, Minus, Plus } from "lucide-react";
+import { Badge, Button, Group, IconButton, Text, Tooltip } from "@/ui";
+import { BookCheck, BookX, Minus, Plus, TriangleAlert } from "lucide-react";
 import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
 import { AlchemyItemCard } from "./AlchemyItemCard";
 import classes from "./HerbalismHelperPanel.module.css";
@@ -28,8 +29,8 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
   const hasPotionStock = craftedCount > 0;
   const isKnown = alchemy.knownRecipeIds.includes(recipe.id);
   const isAlwaysKnown = recipe.puCost === 0;
-  const isLocked = useCharacterStore(
-    (state) => !isKnown && !canLearnAlchemyRecipe(state.character, recipe.id),
+  const learningWarning = useCharacterStore((state) =>
+    recipeLearningWarning(state.character, recipe.id),
   );
 
   return (
@@ -49,6 +50,14 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
           </Badge>
         ) : null
       }
+      commonness={
+        learningWarning ? (
+          <Text size="xs" weight="bold" className={classes.accessWarning}>
+            <TriangleAlert size={12} aria-hidden />
+            {circleLabel(recipe.circle)} niedostępny
+          </Text>
+        ) : null
+      }
       headerAction={
         !isAlwaysKnown ? (
           <Group gap={6} align="end">
@@ -58,11 +67,10 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
               aria-label={
                 isKnown ? "Oznacz jako nieznaną" : "Oznacz jako znaną"
               }
-              disabled={isLocked}
               onClick={() => setRecipeKnown(recipe.id, !isKnown)}
               tooltip={
-                isLocked
-                  ? `Brak dostępu do ${recipe.circle}. Kręgu Księgi Tajemnic Alchemicznych.`
+                learningWarning
+                  ? `${learningWarning} Możesz oznaczyć ją mimo to.`
                   : isKnown
                     ? "Kliknij, aby oznaczyć jako nieznaną."
                     : "Kliknij, aby oznaczyć jako znaną."

@@ -99,7 +99,7 @@ const data: SchoolFile = {
         "Czas działania": "5 tur",
         Efekt:
           "zwiększa wartość Pancerza sojuszników w zasięgu o +1 do początku następnej tury Majstra.",
-        "Szansa na aktywację efektu": "67% Zasięg efektu: 3+1/20 INT",
+        "Szansa na aktywację efektu": "67%",
         "Zasięg efektu": "3+1/20 INT",
       },
       mechanics: {
@@ -139,6 +139,14 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["zdolność „Podstawy obrony”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:fortyfikacja:podstawy_obrony"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:fortyfikacja:ufortyfikowane_stacje",
@@ -186,6 +194,20 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["STR + STA >/= 50; umiejętność „Wytrzymałość (2)”"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["STR", "STA"],
+            min: 50,
+          },
+          {
+            kind: "skill",
+            skillId: "skill:wytrzymalosc",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:fortyfikacja:przelamanie_defensywy",
@@ -197,6 +219,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Cios Techniczny”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:fortyfikacja:cios_techniczny"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:fortyfikacja:projekt_mech_plecak",
@@ -208,6 +238,15 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 3,
       requirements: ["STR + STA >/= 65"],
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["STR", "STA"],
+            min: 65,
+          },
+        ],
+      ],
     },
     {
       id: "ability:fortyfikacja:energia_w_defensywie",

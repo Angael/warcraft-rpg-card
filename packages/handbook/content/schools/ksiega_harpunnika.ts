@@ -78,6 +78,21 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Duch Zakazanych Mórz”",
         "umiejętność podstawowa Żegluga & Nawigacja (3)",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: ["ability:ksiega_harpunnika:duch_zakazanych_morz"],
+          },
+        ],
+        [
+          {
+            kind: "skill",
+            skillId: "skill:zegluga_nawigacja",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_harpunnika:duch_zakazanych_morz",
@@ -90,6 +105,37 @@ const data: SchoolFile = {
       requirements: [
         "nie można wykupić, jeśli wykupiono „Duch Wielkiego Morza”",
         "umiejętność podstawowa Żegluga & Nawigacja (3)",
+      ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: ["ability:ksiega_harpunnika:duch_wielkiego_morza"],
+          },
+        ],
+        [
+          {
+            kind: "skill",
+            skillId: "skill:zegluga_nawigacja",
+            rank: 3,
+          },
+        ],
+      ],
+      grants: [
+        {
+          kind: "schoolAccess",
+          schoolId: "abilitySchool:magia_uniwersalna",
+        },
+        {
+          kind: "abilityPoints",
+          amount: 2,
+          schoolIds: ["abilitySchool:magia_uniwersalna"],
+        },
+        {
+          kind: "schoolChance",
+          schoolId: "abilitySchool:magia_uniwersalna",
+          amount: 20,
+        },
       ],
     },
     {
@@ -126,6 +172,21 @@ const data: SchoolFile = {
           free: true,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:orez:heroiczny_rzut"],
+          },
+        ],
+        [
+          {
+            kind: "stat",
+            stats: ["STR", "AGY"],
+            min: 60,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_harpunnika:harpun_i_tarcza",
@@ -136,6 +197,7 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"],
+      requirementRules: [null],
     },
     {
       id: "ability:ksiega_harpunnika:mistrzowski_rzut",
@@ -164,6 +226,16 @@ const data: SchoolFile = {
           free: true,
         },
       },
+      requirementRules: [
+        null,
+        [
+          {
+            kind: "stat",
+            stats: ["STR", "AGY"],
+            min: 60,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_harpunnika:utrzymanie_stopy_na_pokladzie",

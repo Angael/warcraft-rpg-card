@@ -158,6 +158,11 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_technologii",
             },
+            {
+              kind: "abilityPoints",
+              amount: 4,
+              schoolIds: ["abilitySchool:ksiega_technologii"],
+            },
           ],
         },
       ],
@@ -187,6 +192,16 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_ognia",
               maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:ksiega_ognia"],
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:ksiega_ognia",
+              note: "Modyfikatory obrażeń dla zdolności z tej księgi zmieniają się na przeliczniki z Charyzmy [zamiast Inteligencji].",
             },
           ],
         },

@@ -2,7 +2,7 @@ import { sourceLabel } from "@/domain/engine/characterDerived";
 /**
  * Why: builds the calculation tooltips for skills (where the rank comes from, what adds to the bonus)
  * as Breakdown rows with readable source names ("Klasa: Druid"), so no screen shows raw engine terms.
- * Use in: SkillsTable (rank/bonus/chance cells), BattleTab skill summary.
+ * Use in: the skill popover (SkillList).
  */
 import type { DerivedSkill } from "@/domain/engine/derive";
 import { Breakdown, type BreakdownRow } from "@/ui";
@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));
 
 /** Indented rows explaining how the skill reached its rank. */
-export const rankSourceRows = (
+const rankSourceRows = (
   skill: DerivedSkill,
   labels: Record<string, string>,
 ): BreakdownRow[] => [
@@ -94,7 +94,7 @@ export function SkillBonusBreakdown({
         (chanceFrom
           ? {
               label: "Szansa",
-              value: `${skill.chances.map((c) => c.toFixed(1)).join(" / ")}%`,
+              value: `${skill.chances.join(" / ")}%`,
             }
           : { label: "Premia", value: signed(skill.bonus) })
       }

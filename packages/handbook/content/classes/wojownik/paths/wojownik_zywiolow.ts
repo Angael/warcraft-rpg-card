@@ -43,6 +43,58 @@ const data: PathFile = {
           text: "obok Gniewu, zyskujesz również zasoby [[Energii|keyword:energia]]. Twoja Energia jest równa 5+1/5 poziomu. Możesz wykupywać zdolności 1-wszego Kręgu Szamana z Ksiąg: Powietrza, Ognia, Ziemi i Wody. Przeliczniki do obrażeń z Inteligencji obecne w tych Księgach zostają zamienione na przeliczniki z Ducha (SPT). Zyskujesz 3 PU do wydania na zdolności z tych Ksiąg.",
           classPathId: "classPath:wojownik:wojownik_zywiolow",
           level: 1,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:powietrze",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ogien",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ziemia",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:woda",
+              maxCircle: 1,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: [
+                "abilitySchool:powietrze",
+                "abilitySchool:ogien",
+                "abilitySchool:ziemia",
+                "abilitySchool:woda",
+              ],
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:powietrze",
+              note: "Przeliczniki do obrażeń z Inteligencji obecne w tych Księgach zostają zamienione na przeliczniki z Ducha (SPT).",
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:ogien",
+              note: "Przeliczniki do obrażeń z Inteligencji obecne w tych Księgach zostają zamienione na przeliczniki z Ducha (SPT).",
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:ziemia",
+              note: "Przeliczniki do obrażeń z Inteligencji obecne w tych Księgach zostają zamienione na przeliczniki z Ducha (SPT).",
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:woda",
+              note: "Przeliczniki do obrażeń z Inteligencji obecne w tych Księgach zostają zamienione na przeliczniki z Ducha (SPT).",
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:wojownik_zywiolow:1:opt_2",
@@ -156,6 +208,11 @@ const data: PathFile = {
                       schoolId: "abilitySchool:powietrze",
                       maxCircle: 2,
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 3,
+                      schoolIds: ["abilitySchool:powietrze"],
+                    },
                   ],
                 },
                 {
@@ -165,6 +222,11 @@ const data: PathFile = {
                       kind: "schoolAccess",
                       schoolId: "abilitySchool:ogien",
                       maxCircle: 2,
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 3,
+                      schoolIds: ["abilitySchool:ogien"],
                     },
                   ],
                 },
@@ -176,6 +238,11 @@ const data: PathFile = {
                       schoolId: "abilitySchool:ziemia",
                       maxCircle: 2,
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 3,
+                      schoolIds: ["abilitySchool:ziemia"],
+                    },
                   ],
                 },
                 {
@@ -185,6 +252,11 @@ const data: PathFile = {
                       kind: "schoolAccess",
                       schoolId: "abilitySchool:woda",
                       maxCircle: 2,
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 3,
+                      schoolIds: ["abilitySchool:woda"],
                     },
                   ],
                 },

@@ -10,18 +10,18 @@ import type {
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
 import {
-  characteristicsSchema,
-  combatStatsSchema,
   createDefaultAbilities,
   createDefaultCharacteristic,
   createDefaultCombatStats,
   createDefaultEquipment,
   createDefaultResources,
-  resourcesSchema,
 } from "@/types/schemas";
 import type {
   Abilities,
+  Characteristics,
+  CombatStats,
   Equipment,
+  Resources,
   SkillsByKey,
   Weapon,
 } from "@/types/schemas";
@@ -29,28 +29,23 @@ import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
-import { type } from "arktype";
 
 // Experience tracking
-export const experienceSchema = type({
-  level: "number>=1",
-  currentXP: "number>=0", // XP accumulated toward next level
-  sessionRawXP: "number>=0", // Raw XP from current session (before coefficient)
-});
-
-export type Experience = typeof experienceSchema.infer;
+export interface Experience {
+  level: number;
+  currentXP: number; // XP accumulated toward next level
+  sessionRawXP: number; // Raw XP from current session (before coefficient)
+}
 
 // Physical attributes
-export const physicalAttributesSchema = type({
-  age: "number>=0",
-  height: "string",
-  weight: "string",
-  size: "string", // Size category
-  gender: "string",
-  appearance: "string",
-});
-
-export type PhysicalAttributes = typeof physicalAttributesSchema.infer;
+export interface PhysicalAttributes {
+  age: number;
+  height: string;
+  weight: string;
+  size: string; // Size category
+  gender: string;
+  appearance: string;
+}
 
 export interface CharacterNote {
   id: string;
@@ -155,13 +150,13 @@ export interface Character {
   experience: Experience;
 
   // Core stats
-  characteristics: typeof characteristicsSchema.infer;
+  characteristics: Characteristics;
 
   // Resources (health, energy, etc.)
-  resources: typeof resourcesSchema.infer;
+  resources: Resources;
 
   // Combat
-  combatStats: typeof combatStatsSchema.infer;
+  combatStats: CombatStats;
   weapons: Weapon[];
 
   // Skills & talents
@@ -266,14 +261,6 @@ export const validateCharacter = (data: unknown): data is Character => {
   } catch {
     return false;
   }
-};
-
-// For backward compatibility - just returns data or throws
-export const characterSchema = (data: unknown): Character => {
-  if (validateCharacter(data)) {
-    return data as Character;
-  }
-  throw new Error("Invalid character data");
 };
 
 // Helper to create a default character

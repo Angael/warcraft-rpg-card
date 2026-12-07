@@ -42,6 +42,15 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 35,
+          },
+        ],
+      ],
     },
     {
       id: "ability:woda:pocisk_wody",
@@ -142,7 +151,7 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Szansa: "UM + 10",
         Efekt:
-          "Na koniec tury Szamana, totem może przywrócić (wybranemu) rannemu celowi 3+1/20 INT punkty Życia. Szansa na uzdrowienie: 67 %",
+          "Na koniec tury Szamana, totem może przywrócić (wybranemu) rannemu celowi 3+1/20 INT punkty Życia.",
         "Szansa na uzdrowienie": "67 %",
         "Czas działania": "3 Tury",
       },
@@ -259,6 +268,20 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:plywanie",
+            rank: 3,
+          },
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 30,
+          },
+        ],
+      ],
     },
     {
       id: "ability:woda:lawina",
@@ -567,6 +590,23 @@ const data: SchoolFile = {
         "talent „Mistrzostwo Żywiołów: Powietrze”; zdolność „Leczący Deszcz”",
         "talent „Mistrzostwo Żywiołów: Powietrze”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: [
+              "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
+              "ability:woda:leczacy_deszcz",
+            ],
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["talent:szaman:10:mistrzostwo_zywiolow_powietrze"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:woda:totem_uzdrawiajacej_glebi",
@@ -681,6 +721,18 @@ const data: SchoolFile = {
           minutes: 30,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:woda:przyplyw"],
+          },
+          {
+            kind: "level",
+            min: 14,
+          },
+        ],
+      ],
     },
     {
       id: "ability:woda:wodospad",
@@ -732,7 +784,7 @@ const data: SchoolFile = {
         "Czas działania": "2 tury (celu)",
         Koszt: "4 Energii",
         Obrażenia:
-          "1d4 + liczba stopni porażki w teście na „Pływanie” [[prawdziwe|keyword:prawdziwe]] Życie Hydrosfery: 5+1/5 SPT",
+          "1d4 + liczba stopni porażki w teście na „Pływanie” [[prawdziwe|keyword:prawdziwe]]",
         "Życie Hydrosfery": "5+1/5 SPT",
         Szansa: "UM\n\nTALENTY SZAMANA",
       },
@@ -747,6 +799,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:woda:banka"],
+          },
+        ],
+      ],
     },
   ],
 };

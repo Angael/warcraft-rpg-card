@@ -2438,6 +2438,7 @@ const data: CraftingFile = {
         },
         ingredients: ["3x Magiczny Kryształ", "1x magiczny pył"],
         requirements: ["„Zaklęcie pancerza: Dalszy Rozwój”"],
+        requirementRules: [null],
       },
       abilities: [],
     },
@@ -3157,7 +3158,7 @@ const data: CraftingFile = {
         page: 537,
         parentId:
           "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-        text: "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu miotacz. Miotacz nakłada natychmiastowo na wszystkie istoty na obszarze stożka [[klątwę|keyword:klatwa_x]], która zadaje istotom na początku ich 2 kolejnych tur 1d4+1/20 INT obrażeń [[prawdziwych|keyword:prawdziwe]]. Można użyć raz na godzinę.",
+        text: "Łowca może użyć swoje 0,5 tury (typ „Inne”), by aktywować zamontowany na Towarzyszu miotacz. Miotacz nakłada natychmiastowo na wszystkie istoty na obszarze stożka [[klątwę|keyword:klatwa_x]], która zadaje istotom na początku ich 2 kolejnych tur 1d4+1/20 INT obrażeń [[prawdziwych|keyword:prawdziwe]]. Można użyć raz na godzinę.",
         category: "ulepszenie",
         fields: {
           Wytworzenie:
@@ -3200,7 +3201,7 @@ const data: CraftingFile = {
         page: 537,
         parentId:
           "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-        text: "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator elektryczny. Generator wywołuje natychmiastowo na obszarze rozbłysku wokół Towarzysza wyładowanie elektryczne, które zadaje wszystkim istotom 2d4+4 obrażeń prawdziwych, jednak prąd rani też Towarzysza, zadając mu 1d4+2 [[obrażenia prawdziwe|keyword:prawdziwe]]. Można użyć raz na godzinę.",
+        text: "Łowca może użyć swoje 0,5 tury (typ „Inne”), by aktywować zamontowany na Towarzyszu generator elektryczny. Generator wywołuje natychmiastowo na obszarze rozbłysku wokół Towarzysza wyładowanie elektryczne, które zadaje wszystkim istotom 2d4+4 obrażeń prawdziwych, jednak prąd rani też Towarzysza, zadając mu 1d4+2 [[obrażenia prawdziwe|keyword:prawdziwe]]. Można użyć raz na godzinę.",
         category: "ulepszenie",
         fields: {
           Wytworzenie:
@@ -3222,7 +3223,7 @@ const data: CraftingFile = {
         page: 537,
         parentId:
           "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-        text: "Łowca może użyć swoje 0,5 tury , by aktywować zamontowaną w Towarzyszu bombę. Bomba eksploduje, zadając Towarzyszowi 4d6+6 obrażeń [[prawdziwych|keyword:prawdziwe]] i 3d6+4 obrażeń natychmiastowych wszystkim celom na obszarze (5) ze środkiem w punkcie Towarzysza. Po aktywacji Ulepszenie znika i trzeba je wykonać od nowa.",
+        text: "Łowca może użyć swoje 0,5 tury (typ „Inne”), by aktywować zamontowaną w Towarzyszu bombę. Bomba eksploduje, zadając Towarzyszowi 4d6+6 obrażeń [[prawdziwych|keyword:prawdziwe]] i 3d6+4 obrażeń natychmiastowych wszystkim celom na obszarze (5) ze środkiem w punkcie Towarzysza. Po aktywacji Ulepszenie znika i trzeba je wykonać od nowa.",
         category: "ulepszenie",
         fields: {
           Wytworzenie:
@@ -3243,7 +3244,7 @@ const data: CraftingFile = {
         page: 537,
         parentId:
           "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-        text: "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator osłony. Towarzysz zyskuje osłonę o wartości 2d6+1/10 INT Życia, która utrzymuje się przez 3 tury Łowcy. (licząc od kolejnej tury łowcy, do końca ostatniej tury). Można użyć raz na godzinę.",
+        text: "Łowca może użyć swoje 0,5 tury (typ „Inne”), by aktywować zamontowany na Towarzyszu generator osłony. Towarzysz zyskuje osłonę o wartości 2d6+1/10 INT Życia, która utrzymuje się przez 3 tury Łowcy. (licząc od kolejnej tury łowcy, do końca ostatniej tury). Można użyć raz na godzinę.",
         category: "ulepszenie",
         fields: {
           Wytworzenie:
@@ -3264,7 +3265,7 @@ const data: CraftingFile = {
         page: 537,
         parentId:
           "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-        text: "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu silnik. W tej turze, Towarzysz może użyć jako akcji darmowej 1 akcji „Bieg” lub „Szarża”. Akcja „Bieg” zapewniana przez to Ulepszenie nie generuje ataków okazji, a akcja „Szarża” zapewnia dodatkowo +1d4 bonusu do obrażeń przy trafieniu. Można użyć raz na godzinę.",
+        text: "Łowca może użyć swoje 0,5 tury (typ „Inne”), by aktywować zamontowany na Towarzyszu silnik. W tej turze, Towarzysz może użyć jako akcji darmowej 1 akcji „Bieg” lub „Szarża”. Akcja „Bieg” zapewniana przez to Ulepszenie nie generuje ataków okazji, a akcja „Szarża” zapewnia dodatkowo +1d4 bonusu do obrażeń przy trafieniu. Można użyć raz na godzinę.",
         category: "ulepszenie",
         fields: {
           Wytworzenie:
@@ -3306,7 +3307,7 @@ const data: CraftingFile = {
         page: 537,
         parentId:
           "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-        text: "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu dozownik. Towarzysz może w tej turze powtarzać akcje jednego typu i otrzymuje +10% szansy na trafienie krytyczne. Towarzysz otrzymuje na [[klątwę|keyword:klatwa_x]], która zadaje mu na koniec tej i kolejnej tury 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]].",
+        text: "Łowca może użyć swoje 0,5 tury (typ „Inne”), by aktywować zamontowany na Towarzyszu dozownik. Towarzysz może w tej turze powtarzać akcje jednego typu i otrzymuje +10% szansy na trafienie krytyczne. Towarzysz otrzymuje na [[klątwę|keyword:klatwa_x]], która zadaje mu na koniec tej i kolejnej tury 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]].",
         category: "ulepszenie",
         fields: {
           Wytworzenie:
@@ -3458,7 +3459,7 @@ const data: CraftingFile = {
         page: 539,
         parentId:
           "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-        text: "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu system specjalnych pocisków. Zasięg systemu (względem Towarzysza) wynosi 10+1/10 INT j., a maksymalny zasięg między Towarzyszem na Łowcą nie może być większy niż 10 j. Wykonaj 3 rzuty na sukces wystrzelenia każdego z pocisków – szansa na sukces równa 60+poziom (Łowcy). Pociski mogą być wystrzelone w jeden lub w różne cele w zasięgu. Każdy pocisk zadaje 1d8+1/15 INT punktów obrażeń magicznych [Ogień]. Można użyć raz na godzinę.",
+        text: "Łowca może użyć swoje 0,5 tury (typ „Inne”), by aktywować zamontowany na Towarzyszu system specjalnych pocisków. Zasięg systemu (względem Towarzysza) wynosi 10+1/10 INT j., a maksymalny zasięg między Towarzyszem na Łowcą nie może być większy niż 10 j. Wykonaj 3 rzuty na sukces wystrzelenia każdego z pocisków – szansa na sukces równa 60+poziom (Łowcy). Pociski mogą być wystrzelone w jeden lub w różne cele w zasięgu. Każdy pocisk zadaje 1d8+1/15 INT punktów obrażeń magicznych [Ogień]. Można użyć raz na godzinę.",
         category: "ulepszenie",
         fields: {
           Wytworzenie:
@@ -3501,7 +3502,7 @@ const data: CraftingFile = {
         page: 539,
         parentId:
           "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-        text: "Łowca może użyć swoje 0,5 tury , by włączyć specjalny generator zamontowany na Towarzyszy. Wszystkie przyjazne Łowcy istoty (poza Towarzyszem, jednak Łowca się wlicza) w zasięgu 10 j. od Towarzysza otrzymują bonus od szansy na sukces akcji ofensywnych o wartości +10. Dodatkowo, rzuty w zakresie krytycznych porażek sojuszników dalej pozostają porażką, jednak nie niosą za sobą dodatkowych negatywnych efektów z tabeli. Efekt utrzymuje się do końca kolejnej tury Łowcy.",
+        text: "Łowca może użyć swoje 0,5 tury (typ „Inne”), by włączyć specjalny generator zamontowany na Towarzyszy. Wszystkie przyjazne Łowcy istoty (poza Towarzyszem, jednak Łowca się wlicza) w zasięgu 10 j. od Towarzysza otrzymują bonus od szansy na sukces akcji ofensywnych o wartości +10. Dodatkowo, rzuty w zakresie krytycznych porażek sojuszników dalej pozostają porażką, jednak nie niosą za sobą dodatkowych negatywnych efektów z tabeli. Efekt utrzymuje się do końca kolejnej tury Łowcy.",
         category: "ulepszenie",
         fields: {
           Wytworzenie:

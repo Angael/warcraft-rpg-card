@@ -14,11 +14,12 @@ export interface PathLevelCardProps {
   subtitle?: string;
   /** Entries shown: the picks, or every option of a level without a choice. */
   entryIds: readonly string[];
+  talentLevel?: boolean;
   /** Grant choice picks for the effect chips. */
   picks?: Readonly<Record<string, string>>;
-  /** False for a level without a choice (it gives everything; nothing to pick). */
+  /** False when there is nothing to pick: no choice of options and no open pick inside them. */
   hasChoice: boolean;
-  /** A choice level with missing picks. */
+  /** Options or picks inside them are missing. */
   pending: boolean;
   onPick?: () => void;
   onClear?: () => void;
@@ -28,6 +29,7 @@ export function PathLevelCard({
   title,
   subtitle,
   entryIds,
+  talentLevel,
   picks,
   hasChoice,
   pending,
@@ -73,7 +75,11 @@ export function PathLevelCard({
                   variant={pending ? "filled" : "default"}
                   onClick={onPick}
                 >
-                  {pending && entryIds.length === 0 ? "Wybierz" : "Zmień"}
+                  {!pending
+                    ? "Zmień"
+                    : entryIds.length === 0
+                      ? "Wybierz"
+                      : "Uzupełnij"}
                 </Button>
               ) : null}
             </Group>
@@ -86,7 +92,12 @@ export function PathLevelCard({
         ) : (
           <Stack gap="xs">
             {entryIds.map((entryId) => (
-              <PathOptionCard key={entryId} entryId={entryId} picks={picks} />
+              <PathOptionCard
+                key={entryId}
+                entryId={entryId}
+                picks={picks}
+                alternative={talentLevel && entryId.startsWith("pathOption:")}
+              />
             ))}
           </Stack>
         )}

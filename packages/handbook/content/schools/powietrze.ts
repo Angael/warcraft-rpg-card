@@ -41,6 +41,15 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_magiczna",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:powietrze:pocisk_blyskawic",
@@ -114,6 +123,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:powietrze:pocisk_blyskawic"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:powietrze:pomniejszy_duch_powietrza",
@@ -153,7 +170,7 @@ const data: SchoolFile = {
         Typ: "[[natychmiastowe|keyword:natychmiastowe]]",
         "Czas rzucania": "darmowe",
         Koszt: "1 Energii",
-        Zasięg: "6+1/20 INT Obszar: 1x4 j. [metrów]",
+        Zasięg: "6+1/20 INT",
         Obszar: "1x4 j. [metrów]",
         "Czas działania": "5+1/20 PER",
         Szansa: "UM + 10",
@@ -165,6 +182,14 @@ const data: SchoolFile = {
             amount: 1,
           },
         ],
+        range: {
+          base: 6,
+          scale: {
+            characteristic: "INT",
+            add: 1,
+            per: 20,
+          },
+        },
         castTime: {
           free: true,
         },
@@ -483,7 +508,7 @@ const data: SchoolFile = {
         Obrażenia: "1d8+1/10 INT [Błyskawica]",
         "Czas rzucania": "1 Tura",
         Koszt: "4 Energii",
-        Zasięg: "10+1/20 PER Zasięg odbicia: 5+1/20 PER",
+        Zasięg: "10+1/20 PER",
         "Zasięg odbicia": "5+1/20 PER",
         Szansa: "UM + 10",
       },
@@ -494,10 +519,26 @@ const data: SchoolFile = {
             amount: 4,
           },
         ],
+        range: {
+          base: 10,
+          scale: {
+            characteristic: "PER",
+            add: 1,
+            per: 20,
+          },
+        },
         castTime: {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:powietrze:rozwidlona_blyskawica"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:powietrze:totem_furii_wichru",

@@ -6,12 +6,7 @@ import {
 } from "@/domain/character/zandalariLoaIds";
 import type { Character } from "@/types/character";
 
-export {
-  ZANDALARI_LOA_CHOICE_KEY,
-  ZANDALARI_LOA_IDS,
-  type ZandalariLoaId,
-  isZandalariLoaId,
-} from "@/domain/character/zandalariLoaIds";
+export type { ZandalariLoaId } from "@/domain/character/zandalariLoaIds";
 
 export interface ZandalariLoaInfo {
   id: ZandalariLoaId;

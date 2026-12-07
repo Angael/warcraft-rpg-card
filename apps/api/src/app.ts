@@ -193,41 +193,52 @@ export function createApp(opts: AppOptions) {
     return c.body(null, 204);
   });
 
-  app.get("/api/auth/me", (c) => {
+  const sessionUser = (c: Context) => {
     const sid = getCookie(c, COOKIE);
-    const user = sid ? db.sessionUser(sid) : null;
+    return sid ? db.sessionUser(sid) : null;
+  };
+
+  app.get("/api/auth/me", (c) => {
+    const user = sessionUser(c);
     return c.json({
       user: user ? { ...publicUser(user), isAdmin: isAdmin(user) } : null,
     });
   });
 
   app.use("/api/characters/*", async (c, next) => {
-    const sid = getCookie(c, COOKIE);
-    const user = sid ? db.sessionUser(sid) : null;
+    const user = sessionUser(c);
     if (!user) return c.json({ error: "unauthorized" }, 401);
     c.set("user", user);
     await next();
   });
+
+  // Players and admins read and save under the same rules; only whose character it is differs.
+  const sendCharacter = (c: Context, userId: number, slug: string) => {
+    const data = db.getCharacter(userId, slug);
+    if (data === null) return c.json({ error: "not found" }, 404);
+    return c.body(data, 200, { "Content-Type": "application/json" });
+  };
+
+  const storeCharacter = async (c: Context, userId: number, slug: string) => {
+    const check = checkEnvelope(slug, await c.req.text());
+    if (!check.ok) return c.json({ error: check.error }, check.status);
+    if (!db.putCharacter(userId, slug, check.text, check.savedAt))
+      return c.json(OUTDATED_SAVE, 409);
+    return c.body(null, 204);
+  };
 
   app.get("/api/characters", (c) => {
     const rows = db.listCharacters(c.get("user").id);
     return c.json(rows.map(characterMeta));
   });
 
-  app.get("/api/characters/:slug", (c) => {
-    const data = db.getCharacter(c.get("user").id, c.req.param("slug"));
-    if (data === null) return c.json({ error: "not found" }, 404);
-    return c.body(data, 200, { "Content-Type": "application/json" });
-  });
+  app.get("/api/characters/:slug", (c) =>
+    sendCharacter(c, c.get("user").id, c.req.param("slug")),
+  );
 
-  app.put("/api/characters/:slug", async (c) => {
-    const slug = c.req.param("slug");
-    const check = checkEnvelope(slug, await c.req.text());
-    if (!check.ok) return c.json({ error: check.error }, check.status);
-    if (!db.putCharacter(c.get("user").id, slug, check.text, check.savedAt))
-      return c.json(OUTDATED_SAVE, 409);
-    return c.body(null, 204);
-  });
+  app.put("/api/characters/:slug", (c) =>
+    storeCharacter(c, c.get("user").id, c.req.param("slug")),
+  );
 
   app.delete("/api/characters/:slug", (c) => {
     db.deleteCharacter(c.get("user").id, c.req.param("slug"));
@@ -236,8 +247,7 @@ export function createApp(opts: AppOptions) {
 
   // Admin: open and save any user's character (to check other players' sheets still work).
   app.use("/api/admin/*", async (c, next) => {
-    const sid = getCookie(c, COOKIE);
-    const user = sid ? db.sessionUser(sid) : null;
+    const user = sessionUser(c);
     if (!user) return c.json({ error: "unauthorized" }, 401);
     if (!isAdmin(user)) return c.json({ error: "forbidden" }, 403);
     c.set("user", user);
@@ -277,20 +287,14 @@ export function createApp(opts: AppOptions) {
 
   app.get("/api/admin/users/:userId/characters/:slug", (c) => {
     const id = ownerId(c);
-    const data = id === null ? null : db.getCharacter(id, c.req.param("slug"));
-    if (data === null) return c.json({ error: "not found" }, 404);
-    return c.body(data, 200, { "Content-Type": "application/json" });
+    if (id === null) return c.json({ error: "not found" }, 404);
+    return sendCharacter(c, id, c.req.param("slug"));
   });
 
-  app.put("/api/admin/users/:userId/characters/:slug", async (c) => {
+  app.put("/api/admin/users/:userId/characters/:slug", (c) => {
     const id = ownerId(c);
     if (id === null) return c.json({ error: "user not found" }, 404);
-    const slug = c.req.param("slug");
-    const check = checkEnvelope(slug, await c.req.text());
-    if (!check.ok) return c.json({ error: check.error }, check.status);
-    if (!db.putCharacter(id, slug, check.text, check.savedAt))
-      return c.json(OUTDATED_SAVE, 409);
-    return c.body(null, 204);
+    return storeCharacter(c, id, c.req.param("slug"));
   });
 
   app.all("/api/*", (c) => c.json({ error: "not found" }, 404));

@@ -43,6 +43,44 @@ const data: PathFile = {
           text: "otrzymujesz dostęp do 1. Kręgu Ksiąg Równowagi i Odnowienia Druida oraz zdolności 2. Kręgu jednej z powyższych ksiąg. Możesz za darmo otrzymać 2 zdolności Kręgu 1. z tych ksiąg.",
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 1,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:rownowaga",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:odnowienie",
+              maxCircle: 1,
+            },
+            {
+              kind: "choice",
+              id: "krag_ii",
+              options: [
+                {
+                  id: "rownowaga",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:rownowaga",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "odnowienie",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:odnowienie",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: "pathOption:lowca:wybraniec_dzikich_ostepow:1:opt_2",
@@ -128,6 +166,72 @@ const data: PathFile = {
           text: "zwiększa współczynnik doświadczenia o 6+1/10 SPT %. Przy awansie na poziomy: 6, 11, 16 i 21 otrzymujesz dodatkowo +1 Punkt Umiejętności i +1 SPT.",
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 3,
+          grants: [
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 6,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 1,
+              when: {
+                level: 6,
+              },
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 11,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 1,
+              when: {
+                level: 11,
+              },
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 16,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 1,
+              when: {
+                level: 16,
+              },
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 21,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 1,
+              when: {
+                level: 21,
+              },
+            },
+          ],
         },
         {
           id: "pathOption:lowca:wybraniec_dzikich_ostepow:3:opt_2",
@@ -176,6 +280,10 @@ const data: PathFile = {
               kind: "resourceMax",
               resource: "energy",
               amount: 4,
+            },
+            {
+              kind: "abilityChance",
+              amount: 10,
             },
           ],
         },
@@ -260,6 +368,14 @@ const data: PathFile = {
           text: "postać zyskuje zdolność „Spadające Gwiazdy” (jeśli ją posiada, refunduje 2 PU). Zdolność zyskuje słowo kluczowe „efekt powtórny (2)” [zamiast „ efekt powtóny (1)”], a jej obrażenia rosną o +1/20 PER. Jeśli twój Zwierzęcy Towarzysz znajduje się w obszarze „Spadających Gwiazd”, zyskuje bonus +1 do zadawanych obrażeń i regeneruje na koniec swojej tury 3+1/10 SPT punktów [[Życia|keyword:zycie]].",
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 16,
+          grants: [
+            {
+              kind: "abilityOrPoints",
+              abilityId: "ability:rownowaga:spadajace_gwiazdy",
+              pool: "generalPu",
+              amount: 2,
+            },
+          ],
         },
         {
           id: "pathOption:lowca:wybraniec_dzikich_ostepow:16:skapane_w_swietle_gwiazd_ostepy",
@@ -269,6 +385,14 @@ const data: PathFile = {
           text: "postać zyskuje zdolność „Dar Dzikich Ostępów” (jeśli ją posiada, refunduje 2 PU). Efekt zdolności wzmacnia również obrażenia od strzałów podstwowych, a czas działania na celu jest zwiększony do 3 tur [zamioast 2 tury]. Jeśli zdolność ta zostanie użyta na twojego Zwierzęcego Towrzysza, wartość bonusu do obrażeń wzrasta dodatkowo o +1/20 SPT, a wartość osłony o +1d6.",
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 16,
+          grants: [
+            {
+              kind: "abilityOrPoints",
+              abilityId: "ability:odnowienie:dar_dzikich_ostepow",
+              pool: "generalPu",
+              amount: 2,
+            },
+          ],
         },
       ],
     },
@@ -306,6 +430,28 @@ const data: PathFile = {
               kind: "points",
               pool: "generalPu",
               amount: 4,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:rownowaga",
+              circle: 3,
+              when: {
+                pick: {
+                  key: "pathOption:lowca:wybraniec_dzikich_ostepow:1:dar_niebios/krag_ii",
+                  option: "rownowaga",
+                },
+              },
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:odnowienie",
+              circle: 3,
+              when: {
+                pick: {
+                  key: "pathOption:lowca:wybraniec_dzikich_ostepow:1:dar_niebios/krag_ii",
+                  option: "odnowienie",
+                },
+              },
             },
           ],
         },

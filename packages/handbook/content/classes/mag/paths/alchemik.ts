@@ -172,6 +172,50 @@ const data: PathFile = {
           text: "zyskujesz dostęp do zaklęć pierwszego poziomu z ksiąg „Równowagi” Druida, „Ognia”, „Ziemi”, „Powietrza” i „Wody” Szamana oraz „Cieni” Kapłana. Zyskujesz 3 PU do wydania w ramach zdolności tych ksiąg.",
           classPathId: "classPath:mag:alchemik",
           level: 4,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:rownowaga",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:powietrze",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ogien",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ziemia",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:woda",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:cien",
+              maxCircle: 1,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: [
+                "abilitySchool:rownowaga",
+                "abilitySchool:powietrze",
+                "abilitySchool:ogien",
+                "abilitySchool:ziemia",
+                "abilitySchool:woda",
+                "abilitySchool:cien",
+              ],
+            },
+          ],
         },
         {
           id: "pathOption:mag:alchemik:4:magiczne_przedawkowanie",
@@ -209,6 +253,29 @@ const data: PathFile = {
           text: "„Księgi Tajemnic Alchemicznych”. Otrzymuje kolejne +1 PU na poziomach 12-tym i 18-tym.",
           classPathId: "classPath:mag:alchemik",
           level: 6,
+          grants: [
+            {
+              kind: "points",
+              pool: "alchemyRecipePu",
+              amount: 2,
+            },
+            {
+              kind: "points",
+              pool: "alchemyRecipePu",
+              amount: 1,
+              when: {
+                level: 12,
+              },
+            },
+            {
+              kind: "points",
+              pool: "alchemyRecipePu",
+              amount: 1,
+              when: {
+                level: 18,
+              },
+            },
+          ],
         },
       ],
     },
@@ -268,6 +335,136 @@ const data: PathFile = {
               kind: "schoolCircle",
               schoolId: "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
               circle: 3,
+            },
+            {
+              kind: "points",
+              pool: "alchemyRecipePu",
+              amount: 4,
+            },
+            {
+              kind: "characteristic",
+              stat: "WS",
+              amount: 2,
+            },
+            {
+              kind: "characteristic",
+              stat: "BS",
+              amount: 2,
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+            },
+            {
+              kind: "characteristic",
+              stat: "AGY",
+              amount: 2,
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 2,
+            },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 2,
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+            },
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 2,
+            },
+            {
+              kind: "characteristic",
+              stat: "PER",
+              amount: 2,
+            },
+            {
+              kind: "points",
+              pool: "alchemyRecipePu",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "WS",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "BS",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "AGY",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 2,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "PER",
+              amount: 2,
+              when: {
+                level: 25,
+              },
             },
           ],
         },

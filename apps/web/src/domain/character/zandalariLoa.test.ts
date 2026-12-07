@@ -6,11 +6,8 @@ import {
 import { createDefaultCharacter } from "@/types/character";
 import { choiceKey } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
-import {
-  ZANDALARI_LOA_CHOICE_KEY,
-  getZandalariLoa,
-  setZandalariLoa,
-} from "./zandalariLoa";
+import { getZandalariLoa, setZandalariLoa } from "./zandalariLoa";
+import { ZANDALARI_LOA_CHOICE_KEY } from "./zandalariLoaIds";
 
 const zandalari = () => ({
   ...createDefaultCharacter(),

@@ -4,8 +4,6 @@ import { describe, expect, it } from "vitest";
 import {
   catalogAbility,
   createEmptyAbilityDraft,
-  getAbilityIdentityKey,
-  isCustomAbility,
   toAbilityDraft,
   toStoredCustomAbility,
   withAbilityNote,
@@ -14,21 +12,12 @@ import {
 const CIOS = "school:orez:heroiczny_cios";
 
 describe("ability editor helpers", () => {
-  it("prefers ability id for identity keys", () => {
-    expect(getAbilityIdentityKey(CIOS, "X")).toBe(`id:${CIOS}`);
-  });
-
-  it("normalizes identity keys for custom ability names", () => {
-    expect(getAbilityIdentityKey(undefined, '  "Cios"  ')).toBe("name:cios");
-  });
-
   it("adds a book ability as its id only (never overridden)", () => {
     expect(catalogAbility(CIOS)).toEqual({
       abilityId: CIOS,
       bought: true,
       grantedBySourceIds: [],
     });
-    expect(isCustomAbility(catalogAbility(CIOS))).toBe(false);
   });
 
   it("round-trips a custom ability and keeps its note on edit", () => {
@@ -37,7 +26,6 @@ describe("ability editor helpers", () => {
     draft.description = "Raz na sesję przerzut.";
     draft.puCost = 2;
     const stored = toStoredCustomAbility(draft);
-    expect(isCustomAbility(stored)).toBe(true);
     expect(toAbilityDraft(stored)).toMatchObject({ name: "Dar MG", puCost: 2 });
 
     const edited = toStoredCustomAbility(

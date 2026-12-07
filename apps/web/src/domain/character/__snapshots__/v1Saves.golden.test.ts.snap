@@ -292,7 +292,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
         "recipe:mikstura_wewnetrznego_ciepla",
         "recipe:chlodnik",
       ],
-      "unlockedPerkIds": [],
     },
     "background": "Nieumarli / Nekromanci zabili mi rodzinę, od tego czas zajmuję się jako awanturnik zabijaniem nieczystych sił jako najemnik.",
     "characterImageUrl": "https://i.imgur.com/UNJJpXP.jpeg",
@@ -372,12 +371,12 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
     "combatStats": {
       "armorBonus": 0,
       "armorBonusFromTalents": 0,
-      "charge": 6.2,
+      "charge": 6,
       "initiative": 0,
-      "movement": 4.2,
+      "movement": 4,
       "reactions": 1,
       "resistance": 0,
-      "run": 10.4,
+      "run": 10,
     },
     "equipment": {
       "armor": [
@@ -1198,14 +1197,14 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
     "atletyka": {
       "bonus": 30,
       "chances": [
-        61.5,
+        61,
       ],
       "rank": 3,
     },
     "blefowanie": {
       "bonus": 0,
       "chances": [
-        26.5,
+        26,
       ],
       "rank": 0,
     },
@@ -1219,7 +1218,7 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
     "koncentracja": {
       "bonus": 0,
       "chances": [
-        20.5,
+        20,
       ],
       "rank": 0,
     },
@@ -1257,7 +1256,7 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
     "odgrywanie": {
       "bonus": 0,
       "chances": [
-        26.5,
+        26,
       ],
       "rank": 0,
     },
@@ -1271,7 +1270,7 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
     "parada": {
       "bonus": 20,
       "chances": [
-        50.5,
+        50,
       ],
       "rank": 2,
     },
@@ -1293,7 +1292,7 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
       "bonus": 0,
       "chances": [
         22,
-        26.5,
+        26,
       ],
       "rank": 0,
     },
@@ -1333,14 +1332,14 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
     "sztuki-walki": {
       "bonus": 10,
       "chances": [
-        40.5,
+        40,
       ],
       "rank": 1,
     },
     "targowanie": {
       "bonus": 10,
       "chances": [
-        36.5,
+        36,
       ],
       "rank": 1,
     },
@@ -1368,7 +1367,7 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
     "wyczucie-aury": {
       "bonus": 0,
       "chances": [
-        20.5,
+        20,
       ],
       "rank": 0,
     },
@@ -1382,15 +1381,15 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
     "zastraszanie": {
       "bonus": 30,
       "chances": [
-        56.5,
-        61.5,
+        56,
+        61,
       ],
       "rank": 3,
     },
     "zbieranie-informacji": {
       "bonus": 0,
       "chances": [
-        26.5,
+        26,
         22,
       ],
       "rank": 0,
@@ -1659,7 +1658,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
         "recipe:mikstura_wewnetrznego_ciepla",
         "recipe:chlodnik",
       ],
-      "unlockedPerkIds": [],
     },
     "background": "",
     "characterImageUrl": "https://i.imgur.com/H4e9Vxh.jpeg",
@@ -1739,12 +1737,12 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
     "combatStats": {
       "armorBonus": 0,
       "armorBonusFromTalents": 0,
-      "charge": 6.1,
+      "charge": 6,
       "initiative": 0,
-      "movement": 4.1,
+      "movement": 4,
       "reactions": 1,
       "resistance": 0,
-      "run": 10.2,
+      "run": 10,
     },
     "equipment": {
       "armor": [
@@ -2512,7 +2510,7 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
     "akrobatyka": {
       "bonus": 0,
       "chances": [
-        30.5,
+        30,
       ],
       "rank": 0,
     },
@@ -2533,28 +2531,28 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
     "jezdziectwo": {
       "bonus": 0,
       "chances": [
-        30.5,
+        30,
       ],
       "rank": 0,
     },
     "koncentracja": {
       "bonus": 0,
       "chances": [
-        23.5,
+        23,
       ],
       "rank": 0,
     },
     "kuglarstwo": {
       "bonus": 0,
       "chances": [
-        30.5,
+        30,
       ],
       "rank": 0,
     },
     "majsterkowanie": {
       "bonus": 0,
       "chances": [
-        30.5,
+        30,
       ],
       "rank": 0,
     },
@@ -2592,7 +2590,7 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
     "parada": {
       "bonus": 0,
       "chances": [
-        25.5,
+        25,
       ],
       "rank": 0,
     },
@@ -2606,7 +2604,7 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
     "plywanie": {
       "bonus": 0,
       "chances": [
-        27.5,
+        27,
       ],
       "rank": 0,
     },
@@ -2647,14 +2645,14 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
     "sztuka-przetrwania": {
       "bonus": 10,
       "chances": [
-        37.5,
+        37,
       ],
       "rank": 1,
     },
     "sztuki-walki": {
       "bonus": 0,
       "chances": [
-        25.5,
+        25,
       ],
       "rank": 0,
     },
@@ -2668,14 +2666,14 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
     "ukrycie": {
       "bonus": 10,
       "chances": [
-        35.5,
+        35,
       ],
       "rank": 1,
     },
     "unik": {
       "bonus": 10,
       "chances": [
-        35.5,
+        35,
       ],
       "rank": 1,
     },
@@ -2689,14 +2687,14 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
     "wyczucie-aury": {
       "bonus": 0,
       "chances": [
-        23.5,
+        23,
       ],
       "rank": 0,
     },
     "wytrzymalosc": {
       "bonus": 10,
       "chances": [
-        32.5,
+        32,
       ],
       "rank": 1,
     },
@@ -2983,9 +2981,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
         "recipe:mikstura_mgly_t",
         "recipe:srodek_usypiajacy",
         "recipe:butelka_feromonow_t",
-      ],
-      "unlockedPerkIds": [
-        "alchemy:perk:herbalism_commonness_minus_5",
       ],
     },
     "background": "",
@@ -4085,14 +4080,14 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
     "atletyka": {
       "bonus": 10,
       "chances": [
-        35.5,
+        35,
       ],
       "rank": 1,
     },
     "blefowanie": {
       "bonus": 10,
       "chances": [
-        37.5,
+        37,
       ],
       "rank": 1,
     },
@@ -4137,35 +4132,35 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
     "mistycyzm": {
       "bonus": 10,
       "chances": [
-        44.5,
+        44,
       ],
       "rank": 1,
     },
     "odgrywanie": {
       "bonus": 0,
       "chances": [
-        27.5,
+        27,
       ],
       "rank": 0,
     },
     "otwieranie-zamkow": {
       "bonus": 20,
       "chances": [
-        51.5,
+        51,
       ],
       "rank": 2,
     },
     "parada": {
       "bonus": 10,
       "chances": [
-        29.5,
+        29,
       ],
       "rank": 1,
     },
     "pierwsza-pomoc": {
       "bonus": 10,
       "chances": [
-        44.5,
+        44,
       ],
       "rank": 1,
     },
@@ -4179,22 +4174,22 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
     "przekonywanie": {
       "bonus": 10,
       "chances": [
-        44.5,
-        37.5,
+        44,
+        37,
       ],
       "rank": 1,
     },
     "przeszukiwanie": {
       "bonus": 20,
       "chances": [
-        51.5,
+        51,
       ],
       "rank": 2,
     },
     "rekodzielnictwo": {
       "bonus": 0,
       "chances": [
-        34.5,
+        34,
       ],
       "rank": 0,
     },
@@ -4206,7 +4201,7 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
     "spostrzegawczosc": {
       "bonus": 15,
       "chances": [
-        41.5,
+        41,
       ],
       "rank": 1,
     },
@@ -4220,14 +4215,14 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
     "sztuki-walki": {
       "bonus": 0,
       "chances": [
-        19.5,
+        19,
       ],
       "rank": 0,
     },
     "targowanie": {
       "bonus": 0,
       "chances": [
-        27.5,
+        27,
       ],
       "rank": 0,
     },
@@ -4248,7 +4243,7 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
     "wiedza-o-swiecie": {
       "bonus": 10,
       "chances": [
-        44.5,
+        44,
       ],
       "rank": 1,
     },
@@ -4269,23 +4264,23 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
     "zastraszanie": {
       "bonus": 10,
       "chances": [
-        37.5,
-        35.5,
+        37,
+        35,
       ],
       "rank": 1,
     },
     "zbieranie-informacji": {
       "bonus": 10,
       "chances": [
-        37.5,
-        44.5,
+        37,
+        44,
       ],
       "rank": 1,
     },
     "zegluga": {
       "bonus": 0,
       "chances": [
-        31.5,
+        31,
       ],
       "rank": 0,
     },

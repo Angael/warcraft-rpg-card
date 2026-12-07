@@ -1,18 +1,25 @@
 import { useCharacterStore } from "@/store/characterStore";
-import { createMockCharacter } from "@/storybook/mockCharacter";
+import {
+  createAbilityPoolCharacter,
+  createMockCharacter,
+} from "@/storybook/mockCharacter";
+import type { Character } from "@/types/character";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ReactNode, useLayoutEffect } from "react";
 import { AbilityEditorModal } from "./AbilityEditorModal";
 
-/** Puts a level-5 warrior in the store for the modal to read. */
-function MockCharacter({ children }: { children: ReactNode }) {
+/** Puts a character in the store for the modal to read. */
+function MockCharacter({
+  create,
+  children,
+}: { create: () => Character; children: ReactNode }) {
   useLayoutEffect(() => {
     const previous = useCharacterStore.getState().character;
-    useCharacterStore.setState({ character: createMockCharacter() });
+    useCharacterStore.setState({ character: create() });
     return () => {
       useCharacterStore.setState({ character: previous });
     };
-  }, []);
+  }, [create]);
   return <>{children}</>;
 }
 
@@ -21,8 +28,8 @@ const meta = {
   component: AbilityEditorModal,
   args: { opened: true, editingIndex: null, onClose: () => {} },
   decorators: [
-    (Story) => (
-      <MockCharacter>
+    (Story, { parameters }) => (
+      <MockCharacter create={parameters.character ?? createMockCharacter}>
         <Story />
       </MockCharacter>
     ),
@@ -33,3 +40,7 @@ type Story = StoryObj<typeof meta>;
 
 /** Bought abilities marked in the list, the first one open beside it. */
 export const Default: Story = {};
+/** A pool for active abilities: in the header and at the prices; warning signs on unmet requirements. */
+export const AbilityPool: Story = {
+  parameters: { character: createAbilityPoolCharacter },
+};

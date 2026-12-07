@@ -23,6 +23,21 @@ const data: SchoolFile = {
       text: "Postać zyskuje dostęp do „Księgi Technologii”. Zyskuje zdolność „Majster” z tej księgi, jak również pulę 3 PU do wydania na inne zdolności z tej księgi.\n\nPostać może użyć 1 Punktu Przygotowania, by w ciągu 1 godziny czasu móc wykonać przedmioty z Księgi Technologii, których standardowe wytworzenie zajęłoby do 90+INT minut.\n- Awanse (3): postać zyskuje +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].\n- Awanse (6): koszt „części” potrzebnych do wytworzenia przedmiotów z Księgi Technologii jest zredukowany o 20+1/2 INT %.\n- Awanse (9): postać zyskuje +1 dodatkowy Punkt Przygotowania.\n- Awanse (12): użycie Punktu Przygotowania w celu szybszego wykonania przedmiotów w ramach tej zdolności wymaga jedynie 45 minut (zamiast 1 godziny).",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        {
+          kind: "schoolAccess",
+          schoolId: "abilitySchool:ksiega_technologii",
+        },
+        {
+          kind: "ability",
+          abilityId: "ability:ksiega_technologii:majster",
+        },
+        {
+          kind: "abilityPoints",
+          amount: 3,
+          schoolIds: ["abilitySchool:ksiega_technologii"],
+        },
+      ],
     },
     {
       id: "ability:inzynieria_ogolna:zlom",
@@ -54,6 +69,15 @@ const data: SchoolFile = {
       requirements: ["umiejętność Mistycyzm (3)"],
       pageEnd: 385,
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:mistycyzm",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:inzynieria_ogolna:naprawa_metalu",
@@ -95,6 +119,20 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["umiejętność Przeszukiwanie (3); INT>/= 40"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:przeszukiwanie",
+            rank: 3,
+          },
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:inzynieria_ogolna:mecha_zwierzak",
@@ -121,6 +159,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Złom”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:inzynieria_ogolna:zlom"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:inzynieria_ogolna:natychmiastowa_generacja_czesci",
@@ -149,6 +195,20 @@ const data: SchoolFile = {
           minutes: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:majsterkowanie",
+            rank: 4,
+          },
+          {
+            kind: "stat",
+            stats: ["AGY"],
+            min: 35,
+          },
+        ],
+      ],
     },
     {
       id: "ability:inzynieria_ogolna:ekspercka_naprawa_metalu",
@@ -160,6 +220,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Naprawa metalu”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:inzynieria_ogolna:naprawa_metalu"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:inzynieria_ogolna:zaawansowana_robotyka",
@@ -173,6 +241,19 @@ const data: SchoolFile = {
         "zdolność „Mecha-zwierzak”, umiejętność Majsterkowanie (5)",
       ],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:inzynieria_ogolna:mecha_zwierzak"],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:majsterkowanie",
+            rank: 5,
+          },
+        ],
+      ],
     },
     {
       id: "ability:inzynieria_ogolna:podkrecenie_stacji",

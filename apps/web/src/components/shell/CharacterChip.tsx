@@ -6,14 +6,10 @@ import { SHEET_PATHS } from "@/components/shell/sheetPaths";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
-  loadCharacter,
   nameToSlug,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
-import {
-  cloudMirrorFor,
-  setCloudLoadInProgress,
-} from "@/store/persistence/characterSync";
+import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { useAuthStore } from "@/store/useAuthStore";
 /**
  * Why: the active character control in the top bar: `CharacterSwitcher`, a flat bar item (avatar + name +
@@ -59,7 +55,6 @@ function useCharacterMenu(onNavigate?: () => void) {
     (state) => state.character.characterImageUrl,
   );
   const exportJSON = useCharacterStore((state) => state.exportJSON);
-  const importJSON = useCharacterStore((state) => state.importJSON);
   const user = useAuthStore((state) => state.user);
   const signIn = useAuthStore((state) => state.signInWithGoogle);
   const signOut = useAuthStore((state) => state.signOut);
@@ -81,27 +76,15 @@ function useCharacterMenu(onNavigate?: () => void) {
   const switchTo = async (meta: CharacterMeta) => {
     if (!user || loadingSlug) return;
     setLoadingSlug(meta.slug);
-    setCloudLoadInProgress(true);
-    try {
-      const raw = await loadCharacter(meta.slug);
-      if (
-        !raw ||
-        !(
-          await importJSON(JSON.stringify(raw), {
-            source: "cloud",
-            mirror: cloudMirrorFor(user.id, meta.slug),
-          })
-        ).success
-      )
-        return;
-      analytics.track("character_loaded", { source: "cloud" });
-      go("/info");
-    } catch {
-      // Network failure: stay on the current character; the `/` page shows detailed errors.
-    } finally {
-      setCloudLoadInProgress(false);
-      setLoadingSlug(null);
-    }
+    const result = await openCloudCharacter({
+      userId: user.id,
+      slug: meta.slug,
+    });
+    setLoadingSlug(null);
+    // On failure stay on the current character; the `/` page shows detailed errors.
+    if (result.status !== "opened") return;
+    analytics.track("character_loaded", { source: "cloud" });
+    go("/info");
   };
 
   const actions: MenuAction[] = [];

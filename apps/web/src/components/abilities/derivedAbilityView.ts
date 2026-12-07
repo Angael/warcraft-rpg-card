@@ -107,6 +107,7 @@ export const formatMechanic = (
 const OP_FIELD: Record<AbilityMechanicsOp["op"], MechanicField> = {
   setCost: "cost",
   addCost: "cost",
+  convertCost: "cost",
   setCooldown: "cooldown",
   addCooldown: "cooldown",
   setRange: "range",
@@ -123,6 +124,8 @@ const opText = (op: AbilityMechanicsOp): string => {
       return op.amount === 0
         ? `bez kosztu ${RESOURCE_GENITIVE[op.resource]}`
         : `koszt ${op.amount} ${RESOURCE_GENITIVE[op.resource]}`;
+    case "convertCost":
+      return `zamiana kosztu ${RESOURCE_GENITIVE[op.from]} na koszt ${RESOURCE_GENITIVE[op.to]}`;
     case "addCost":
       return `koszt ${signed(op.amount)} ${RESOURCE_GENITIVE[op.resource]}`;
     case "setCooldown":
@@ -174,6 +177,8 @@ export interface DerivedAbilityView {
   modifications: AbilityModificationLine[];
   /** Owned only because v1 had it; no handbook grant gives it (#35 legacy source). */
   legacy: boolean;
+  /** Labels of the sources that took it away or refunded its book. */
+  lostBy?: string[];
   /** Book-wide chance bonuses for the card's "Szansa:" line, labelled by source. */
   chanceBonuses: ChanceBonus[];
 }
@@ -249,6 +254,7 @@ export const derivedAbilityView = (
       };
     }),
     legacy: ability.legacy,
+    ...(ability.lost?.length ? { lostBy: ability.lost.map(label) } : {}),
     chanceBonuses: ability.chanceBonus.parts.map((part) => ({
       label: label(part.sourceId),
       amount: part.amount,

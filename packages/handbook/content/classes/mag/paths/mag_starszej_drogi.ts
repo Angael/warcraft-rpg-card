@@ -126,6 +126,18 @@ const data: PathFile = {
           text: "daje Magowi dostęp do zdolności 1. i 2. Kręgu z księgi Powietrza Szamana. Otrzymujesz 4 PU do wydania na zdolności z tej księgi.",
           classPathId: "classPath:mag:mag_starszej_drogi",
           level: 5,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:powietrze",
+              maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 4,
+              schoolIds: ["abilitySchool:powietrze"],
+            },
+          ],
         },
       ],
     },

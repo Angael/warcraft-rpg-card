@@ -63,6 +63,32 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+/** PU for some abilities only: their own pools, and what they paid for. */
+export const AbilityPools: Story = {
+  args: {
+    abilityPools: [
+      { label: "zdolności aktywne", total: 3, spent: 3, remaining: 0 },
+      { label: "Oręż do Kręgu II", total: 2, spent: 0, remaining: 2 },
+    ],
+    paid: [
+      ...meta.args.paid.filter((line) => line.key !== "a1"),
+      {
+        key: "a1",
+        kind: "Zdolność",
+        name: "Szarża",
+        cost: "2 z puli",
+        tone: "magic",
+      },
+      {
+        key: "a2",
+        kind: "Zdolność",
+        name: "Heroiczny Cios",
+        cost: "1 z puli + 1 PU",
+        tone: "magic",
+      },
+    ],
+  },
+};
 export const Overspent: Story = {
   args: { general: { total: 24, spent: 27, remaining: -3 } },
 };

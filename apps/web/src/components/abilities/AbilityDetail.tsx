@@ -9,14 +9,16 @@ import { AbilityNote } from "@/components/abilities/AbilityNote";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import { AbilityRequirements } from "@/components/abilities/AbilityRequirements";
 import { renderDamageTags } from "@/components/abilities/DamageTagText";
+import { LostNotice } from "@/components/abilities/LostNotice";
 import { OwnershipBadge } from "@/components/abilities/OwnershipBadge";
 import type { EditorEntry } from "@/components/abilities/abilityEditorEntries";
 import { abilityTextView } from "@/components/abilities/abilityText";
 import { FormulaText, useFormulaValues } from "@/components/shared/FormulaText";
+import type { BookOffer } from "@/domain/abilities/abilityBook";
 import { formatPu } from "@/lib/formatPu";
 import type { FormulaValues } from "@/lib/formula";
 import { Badge, Button, Card, Group, Text, Title } from "@/ui";
-import { Pencil, Plus, StickyNote, Trash2 } from "lucide-react";
+import { Pencil, Plus, StickyNote, Trash2, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import s from "./AbilityDetail.module.css";
 
@@ -31,6 +33,12 @@ export interface AbilityDetailProps {
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
 }
+
+/** "3 PU", or "3 PU, z puli: 1" when a restricted pool pays a part. */
+const priceLabel = ({ price, generalPrice }: BookOffer) =>
+  generalPrice < price
+    ? `${formatPu(price)} PU, z puli: ${formatPu(price - generalPrice)}`
+    : `${formatPu(price)} PU`;
 
 /** What the action next to the title means: PU returned, why it can't be removed, missing PU. */
 const actionHint = (
@@ -78,6 +86,8 @@ export function AbilityDetail({
   );
   const hint = actionHint(entry, paidPu);
   const canBuy = !ownership && offer?.state.kind === "open";
+  // Unmet requirements only warn: the GM may allow the purchase.
+  const buyAnyway = canBuy && offer.unmet.length > 0;
 
   return (
     <Card padding="lg" className={s.root}>
@@ -92,32 +102,45 @@ export function AbilityDetail({
           // One button for both, so the focus stays on it after buying; the second click of a
           // double-click must not undo the first.
           <Button
-            tone={canBuy ? "accent" : "danger"}
+            tone={buyAnyway ? "warning" : canBuy ? "accent" : "danger"}
             variant={canBuy ? "filled" : "light"}
-            leftSection={canBuy ? <Plus size={15} /> : <Trash2 size={15} />}
+            leftSection={
+              buyAnyway ? (
+                <TriangleAlert size={15} />
+              ) : canBuy ? (
+                <Plus size={15} />
+              ) : (
+                <Trash2 size={15} />
+              )
+            }
             onClick={(event) => {
               if (event.detail > 1) return;
               if (canBuy) onBuy();
               else onRemove();
             }}
           >
-            {canBuy
-              ? `Wykup za ${formatPu(offer.price)} PU`
-              : ownership === "granted"
-                ? "Usuń wykup"
-                : "Usuń"}
+            {buyAnyway
+              ? "Kup mimo to"
+              : canBuy
+                ? `Wykup za ${priceLabel(offer)}`
+                : ownership === "granted"
+                  ? "Usuń wykup"
+                  : "Usuń"}
           </Button>
         ) : null}
       </header>
 
       <div className={s.badges}>
-        <OwnershipBadge entry={entry} />
+        {ownership || !entry.lostBy.length ? (
+          <OwnershipBadge entry={entry} />
+        ) : null}
         <Badge variant="outline" tone="neutral">
           {catalog?.activation ?? (ability.isPassive ? "pasywna" : "aktywna")}
         </Badge>
-        {offer && !canBuy ? (
-          <Badge variant="outline" tone="neutral">
-            {formatPu(offer.price)} PU
+        {offer && (!canBuy || buyAnyway) ? (
+          // generalPrice means something only while it can be bought.
+          <Badge variant="outline" tone="neutral" uppercase={false}>
+            {canBuy ? priceLabel(offer) : `${formatPu(offer.price)} PU`}
           </Badge>
         ) : null}
         {hint ? (
@@ -127,8 +150,13 @@ export function AbilityDetail({
         ) : null}
       </div>
 
+      <LostNotice sources={entry.lostBy} />
+
       {ownership ? null : (
-        <AbilityRequirements requirements={catalog?.requirements} />
+        <AbilityRequirements
+          requirements={catalog?.requirements}
+          unmet={offer?.unmet}
+        />
       )}
 
       {text.stats.length ? (

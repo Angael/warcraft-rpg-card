@@ -176,6 +176,15 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["SPT + AGY >= 70"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT", "AGY"],
+            min: 70,
+          },
+        ],
+      ],
     },
     {
       id: "ability:chodzacy_po_wietrze:grad_piesci",
@@ -266,7 +275,7 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Obrażenia: "równe atakowi podstawowemu – 2 [fizyczne]",
         Koszt: "4 Energii",
-        Zasięg: "10 j. Zasięg (efektu): 5j.",
+        Zasięg: "10 j.",
         "Zasięg (efektu)": "5j.",
         "Czas działania": "2 tury",
         Szansa: "pewne",
@@ -278,6 +287,9 @@ const data: SchoolFile = {
             amount: 4,
           },
         ],
+        range: {
+          base: 10,
+        },
         castTime: {
           turns: 0.5,
         },

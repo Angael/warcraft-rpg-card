@@ -25,6 +25,16 @@ const data: SchoolFile = {
       fields: {
         Składniki: "arkusz, 3x pył magiczny",
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: [
+              "ability:ksiega_inskrypcji:zwoj_zapisania_pomniejszego_zaklecia",
+            ],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_inskrypcji:zwoj_zapisania_ulepszenia",
@@ -73,6 +83,16 @@ const data: SchoolFile = {
       fields: {
         Składniki: "arkusz, kryształ magiczny, 1 pył magiczny",
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: [
+              "ability:ksiega_inskrypcji:zwoj_zapisania_wiekszego_zaklecia",
+            ],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_inskrypcji:zwoj_ochrony_lokacji",
@@ -117,6 +137,18 @@ const data: SchoolFile = {
       requirements: ["zdolność „Zwój teleportacji”, poziom >=20"],
       minLevel: 20,
       refs: ["ability:ksiega_inskrypcji:zwoj_teleportacji"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_inskrypcji:zwoj_teleportacji"],
+          },
+          {
+            kind: "level",
+            min: 20,
+          },
+        ],
+      ],
     },
   ],
 };

@@ -225,6 +225,129 @@ const data: RaceFile = {
           name: "Siła Nazjatar",
           page: 41,
           text: "wraz z biegiem lat Myrmidoni stają się potężniejsi. Na poziomach 5, 10, 15, 20 i 25 zyskują +1 STR i +1 STA, jak również rosną o 0,25 m długości. Na poziomie 10-tym wybierz jeden z poniższych efektów:\n- Czempion – zapewnia +2% szansy na trafienie krytyczne, kiedy postać posługuje się bronią dwuręczną do walki w zwarciu. Trafienie krytyczne zapewnia 1 bonusu do obrażeń kolejnemu atakowi podstawowemu;\n- Zwiadowca – zapewnia 2 PU na umiejętności podstawowe. Każdy poziom „Sztuki Przetrwania” zapewnia +1 BS, i +1 PER;\n- Naga Anomalia – postać zyskuje 1 wybraną Mutację, jak również +2 do wybranej Cechy. Na poziomie 20-tym istota staje się duża.",
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 1,
+              when: {
+                level: 5,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 1,
+              when: {
+                level: 5,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 1,
+              when: {
+                level: 10,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 1,
+              when: {
+                level: 10,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 1,
+              when: {
+                level: 15,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 1,
+              when: {
+                level: 15,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 1,
+              when: {
+                level: 20,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 1,
+              when: {
+                level: 20,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 1,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 1,
+              when: {
+                level: 25,
+              },
+            },
+            {
+              kind: "choice",
+              id: "specjalizacja",
+              options: [
+                {
+                  id: "czempion",
+                  label: "Czempion",
+                  grants: [],
+                },
+                {
+                  id: "zwiadowca",
+                  grants: [
+                    {
+                      kind: "points",
+                      pool: "freeBasicPu",
+                      amount: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "naga_anomalia",
+                  label: "Naga Anomalia",
+                  grants: [],
+                },
+              ],
+              when: {
+                level: 10,
+              },
+            },
+            {
+              kind: "characteristicChoice",
+              id: "cecha_anomalii",
+              amount: 2,
+              when: {
+                level: 10,
+                pick: {
+                  key: "ability:nagi_myrmidon:sila_nazjatar/specjalizacja",
+                  option: "naga_anomalia",
+                },
+              },
+            },
+          ],
         },
       ],
     },

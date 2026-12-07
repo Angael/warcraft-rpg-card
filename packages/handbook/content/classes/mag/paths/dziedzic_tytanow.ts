@@ -43,6 +43,18 @@ const data: PathFile = {
           text: "Mag zyskuje 4 PU do wykorzystania na zdolności z księgi Mocy Tajemnych. Zwiększa szansę na sukces zdolności z Księgi Mocy Tajemnych o 5%.",
           classPathId: "classPath:mag:dziedzic_tytanow",
           level: 1,
+          grants: [
+            {
+              kind: "abilityPoints",
+              amount: 4,
+              schoolIds: ["abilitySchool:ksiega_mocy_tajemnych"],
+            },
+            {
+              kind: "schoolChance",
+              schoolId: "abilitySchool:ksiega_mocy_tajemnych",
+              amount: 5,
+            },
+          ],
         },
         {
           id: "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
@@ -174,6 +186,11 @@ const data: PathFile = {
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_kosmosu",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 5,
+              schoolIds: ["abilitySchool:ksiega_kosmosu"],
             },
           ],
         },

@@ -9,3 +9,9 @@ export const withAlwaysKnownAlchemyRecipeIds = (
   recipeIds: string[],
 ): string[] =>
   Array.from(new Set([...recipeIds, ...ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS]));
+
+/** What a save stores: only the recipes the player learned. */
+export const withoutAlwaysKnownAlchemyRecipeIds = (
+  recipeIds: string[],
+): string[] =>
+  recipeIds.filter((id) => !ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS.includes(id));

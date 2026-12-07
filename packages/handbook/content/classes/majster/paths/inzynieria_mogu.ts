@@ -269,6 +269,13 @@ const data: PathFile = {
           text: "znosi ograniczenia wykupywania zdolności z księgi Wsparcia Majstra, wynikające z wykupienia innej zdolności. Otrzymujesz 2 PU do wydania w obrębie tej księgi.",
           classPathId: "classPath:majster:inzynieria_mogu",
           level: 17,
+          grants: [
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:wsparcie"],
+            },
+          ],
         },
       ],
     },

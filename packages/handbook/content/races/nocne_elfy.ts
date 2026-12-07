@@ -43,6 +43,48 @@ const data: RaceFile = {
       name: "Dzieci Gwiazd",
       page: 26,
       text: "co piąty poziom otrzymujesz dodatkowo 2 Ducha (SPT)[poziomy: 5, 10, 15, 20, 25].",
+      grants: [
+        {
+          kind: "characteristic",
+          stat: "SPT",
+          amount: 2,
+          when: {
+            level: 5,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "SPT",
+          amount: 2,
+          when: {
+            level: 10,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "SPT",
+          amount: 2,
+          when: {
+            level: 15,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "SPT",
+          amount: 2,
+          when: {
+            level: 20,
+          },
+        },
+        {
+          kind: "characteristic",
+          stat: "SPT",
+          amount: 2,
+          when: {
+            level: 25,
+          },
+        },
+      ],
     },
     {
       id: "ability:nocne_elfy:pamiec_wojny_starozytnych",
@@ -171,6 +213,73 @@ const data: RaceFile = {
           name: "Sztuczki",
           page: 26,
           text: "otrzymujesz dostęp do Księgi Magii Uniwersalnej Maga i otrzymujesz 2 PU do wydania na zdolności z tejże księgi. Jeśli posiadałeś już do niej dostęp, zamiast tego zyskujesz 3 PU do wydania na zdolności z tejże księgi. Otrzymujesz dodatkowe 1 PU na poziomie 5, 10, 15, 20 i 25.",
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:magia_uniwersalna",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:magia_uniwersalna"],
+            },
+            {
+              kind: "abilityPoints",
+              amount: 1,
+              schoolIds: ["abilitySchool:magia_uniwersalna"],
+              when: {
+                has: "class:mag",
+              },
+            },
+            {
+              kind: "abilityPoints",
+              amount: 1,
+              schoolIds: ["abilitySchool:magia_uniwersalna"],
+              when: {
+                has: "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:1:chciwy_mag_na_sciezce_upadku",
+              },
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 5,
+              },
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 10,
+              },
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 15,
+              },
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 20,
+              },
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 25,
+              },
+            },
+          ],
         },
         {
           id: "ability:nocne_elfy_wysoko_urodzeni:magia_w_zylach",

@@ -4,6 +4,7 @@
  * Use in: wikiIndex.ts (the summary index) and search/listing code needing the same projections.
  * Keep out: React, data imports.
  */
+import { foldText } from "@/lib/fuzzy";
 import {
   type EntryKind,
   type HandbookEntry,
@@ -63,16 +64,6 @@ export const RETIRED_ENTRY_IDS: Readonly<Record<string, string>> = {
   "origin:plemiona_trolli:trolle_zandalari": "race:trolle_zandalari",
 };
 
-export function foldWikiText(text: string): string {
-  return text
-    .toLocaleLowerCase("pl")
-    .replace(/ł/g, "l")
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[„”"'’]/g, "")
-    .trim();
-}
-
 export function wikiSearchText(entry: HandbookEntry): string {
   const fields =
     entry.kind === "ability" && entry.parentId?.startsWith("abilitySchool:")
@@ -81,7 +72,7 @@ export function wikiSearchText(entry: HandbookEntry): string {
   const stats = Object.entries(fields ?? {}).map(
     ([label, value]) => `${label}: ${value}`,
   );
-  return foldWikiText(stripLinks([entry.text, ...stats].join(" ")));
+  return foldText(stripLinks([entry.text, ...stats].join(" ")));
 }
 
 export function wikiDuplicateKey(
@@ -90,7 +81,7 @@ export function wikiDuplicateKey(
 ): string {
   return text.length >= 40
     ? `t|${entry.kind}|${text}`
-    : `${foldWikiText(entry.name)}|${text}`;
+    : `${foldText(entry.name)}|${text}`;
 }
 
 export function stripWikiMarkup(text: string): string {
@@ -143,9 +134,9 @@ function ingredientTeaser(entry: Extract<HandbookEntry, { kind: "recipe" }>) {
 export function wikiSummary(
   entry: HandbookEntry,
   extraAliases: readonly string[] = [],
-  snippetText = wikiSnippetText(entry),
 ): WikiSummary {
   const aliases = [...new Set([...(entry.aliases ?? []), ...extraAliases])];
+  const snippetText = wikiSnippetText(entry);
   const snippetLength =
     entry.kind === "classPath" || entry.kind === "abilitySchool"
       ? 160

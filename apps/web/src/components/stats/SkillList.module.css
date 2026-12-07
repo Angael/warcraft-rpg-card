@@ -18,7 +18,7 @@
   /* A straight hairline under the text; a border would curl with the hover box's corners. */
   background: linear-gradient(var(--border), var(--border)) bottom /
     calc(100% - 16px) 1px no-repeat;
-  color: var(--text-muted);
+  color: var(--text);
   transition: background-color var(--dur-fast);
 }
 .row:hover,
@@ -32,8 +32,8 @@
   min-width: 0;
 }
 .name {
-  font-size: var(--fs-sm);
-  font-weight: 500;
+  font-size: var(--fs-md);
+  font-weight: 600;
   line-height: 1.2;
 }
 .meta {
@@ -50,36 +50,12 @@
   color: var(--text-muted);
 }
 .chance {
-  display: flex;
-  gap: 6px;
-  align-items: baseline;
   font-size: var(--fs-lg);
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.chancePart + .chancePart::before {
-  content: "/";
-  margin-right: 6px;
-  font-weight: 400;
-  opacity: 0.5;
-}
-.chance small {
-  font-size: 0.68em;
-  font-weight: 500;
-  opacity: 0.75;
-}
-
-.row[data-trained] .name {
-  font-weight: 700;
-  color: var(--text);
-}
-.row[data-trained] .chance {
-  font-weight: 800;
-  color: var(--text-link);
-}
-
 .effects {
   grid-column: 1 / -1;
   display: -webkit-box;

@@ -2,67 +2,30 @@
  * Why: the character list on `/`: every character the player has (the active local one plus cloud saves)
  * shown at once. Clicking a row makes it the active character and opens its sheet; the same panel creates,
  * imports and deletes characters and offers Google sign-in for cloud saves.
- * Use in: HomePage. Cards are CharacterCard; confirms are Dialog (desktop) / Sheet (touch).
+ * Use in: HomePage. Cards are CharacterCard; confirms are ResponsiveDialog.
  * Keep out: the sheet chrome (top bar character menu lives in components/shell).
  */
 import { analytics } from "@/analytics";
+import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { useResetCharacter } from "@/components/shell/useResetCharacter";
-import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
   deleteCharacter,
-  loadCharacter,
   nameToSlug,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
-import {
-  cloudMirrorFor,
-  setCloudLoadInProgress,
-} from "@/store/persistence/characterSync";
+import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { useAuthStore } from "@/store/useAuthStore";
-import {
-  Button,
-  Dialog,
-  EmptyState,
-  Group,
-  PlainButton,
-  Sheet,
-  Stack,
-  Text,
-} from "@/ui";
+import { Button, EmptyState, Group, PlainButton, Stack, Text } from "@/ui";
 import { Plus, ShieldCheck, Upload, UserRound } from "lucide-react";
-import { type ChangeEvent, type ReactNode, useRef, useState } from "react";
+import { type ChangeEvent, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AccountBanner } from "./AccountBanner";
 import { CharacterCard } from "./CharacterCard";
 import classes from "./CharacterRoster.module.css";
 import { peekCharacterName, readTextFile } from "./characterFile";
-
-/** Small confirm dialog: centered on desktop, bottom sheet on touch layouts. */
-function ConfirmDialog({
-  opened,
-  onClose,
-  title,
-  children,
-}: {
-  opened: boolean;
-  onClose: () => void;
-  title: string;
-  children: ReactNode;
-}) {
-  const isMobile = useMediaQuery("(max-width: 992px)");
-  return isMobile ? (
-    <Sheet opened={opened} onClose={onClose} title={title}>
-      {children}
-    </Sheet>
-  ) : (
-    <Dialog opened={opened} onClose={onClose} title={title} size="sm">
-      {children}
-    </Dialog>
-  );
-}
 
 export function CharacterRoster() {
   const navigate = useNavigate();
@@ -112,29 +75,21 @@ export function CharacterRoster() {
     if (!user || isBusy) return;
     setError(null);
     setLoadingSlug(meta.slug);
-    setCloudLoadInProgress(true);
-    try {
-      const raw = await loadCharacter(meta.slug);
-      if (!raw) {
-        setError("Nie znaleziono postaci w chmurze.");
-        return;
-      }
-      const result = await importJSON(JSON.stringify(raw), {
-        source: "cloud",
-        mirror: cloudMirrorFor(user.id, meta.slug),
-      });
-      if (!result.success) {
-        setError(result.error || "Nie udało się wczytać postaci z chmury.");
-        return;
-      }
+    const result = await openCloudCharacter({
+      userId: user.id,
+      slug: meta.slug,
+    });
+    setLoadingSlug(null);
+    if (result.status === "opened") {
       analytics.track("character_loaded", { source: "cloud" });
       // Choosing makes it the active character (hero banner); the sheet opens from there.
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } catch {
+    } else if (result.status === "missing") {
+      setError("Nie znaleziono postaci w chmurze.");
+    } else if (result.status === "invalid") {
+      setError(result.error || "Nie udało się wczytać postaci z chmury.");
+    } else {
       setError("Nie udało się wczytać postaci z chmury. Sprawdź połączenie.");
-    } finally {
-      setCloudLoadInProgress(false);
-      setLoadingSlug(null);
     }
   };
 
@@ -307,7 +262,8 @@ export function CharacterRoster() {
         onChange={(e) => void handleImportChange(e)}
       />
 
-      <ConfirmDialog
+      <ResponsiveDialog
+        size="sm"
         opened={pendingImport !== null}
         onClose={() => setPendingImport(null)}
         title="Nadpisać postać w chmurze?"
@@ -336,9 +292,10 @@ export function CharacterRoster() {
             </Button>
           </Group>
         </Stack>
-      </ConfirmDialog>
+      </ResponsiveDialog>
 
-      <ConfirmDialog
+      <ResponsiveDialog
+        size="sm"
         opened={deleteConfirm !== null}
         onClose={() => setDeleteConfirm(null)}
         title="Usuń postać z chmury"
@@ -364,9 +321,10 @@ export function CharacterRoster() {
             </Button>
           </Group>
         </Stack>
-      </ConfirmDialog>
+      </ResponsiveDialog>
 
-      <ConfirmDialog
+      <ResponsiveDialog
+        size="sm"
         opened={resetConfirm}
         onClose={() => setResetConfirm(false)}
         title="Zastąpić obecną postać?"
@@ -412,7 +370,7 @@ export function CharacterRoster() {
             </Button>
           </Group>
         </Stack>
-      </ConfirmDialog>
+      </ResponsiveDialog>
     </section>
   );
 }

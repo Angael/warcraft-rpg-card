@@ -146,6 +146,11 @@ const data: PathFile = {
               schoolId: "abilitySchool:zabojstwo",
               maxCircle: 1,
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:zabojstwo"],
+            },
           ],
         },
       ],

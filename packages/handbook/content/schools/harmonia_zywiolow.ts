@@ -51,6 +51,15 @@ const data: SchoolFile = {
           minutes: 30,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 25,
+          },
+        ],
+      ],
     },
     {
       id: "ability:harmonia_zywiolow:blaganie_do_zywiolow",
@@ -80,6 +89,19 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 5,
+          },
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:harmonia_zywiolow:zaklinanie",
@@ -357,6 +379,16 @@ const data: SchoolFile = {
           minutes: 10,
         },
       },
+      requirementRules: [
+        null,
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:harmonia_zywiolow:pocisk_zywiolow",

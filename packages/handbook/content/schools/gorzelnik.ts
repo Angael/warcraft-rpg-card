@@ -20,7 +20,7 @@ const data: SchoolFile = {
       activation: "pasywna/aktywna",
       circle: 1,
       fields: {
-        Typ: "inne, [[osłona|keyword:oslona]] Wartość osłony: 2d4 + 1/15 STA",
+        Typ: "inne, [[osłona|keyword:oslona]]",
         "Wartość osłony": "2d4 + 1/15 STA",
         Koszt: "1 Energii, 0,25 litra gorzałki",
         "Czas rzucania": "0,5 tury",
@@ -87,6 +87,15 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["STA >= 40"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["STA"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:nie_odplywamy",
@@ -119,6 +128,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:oplucie_gorzalka",
@@ -144,6 +161,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:czysty_umysl_brak_zmartwien",
@@ -166,6 +191,24 @@ const data: SchoolFile = {
         "SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”",
       ],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 30,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:koncentracja",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:obrot_na_druga_nozke",
@@ -224,7 +267,7 @@ const data: SchoolFile = {
         Typ: "[[przywołanie|keyword:przywolanie]]",
         "Czas rzucania": "0,5 tury",
         Koszt: "4 Energii",
-        Zasięg: "10 j. Zasięg (efektu): 5 j.",
+        Zasięg: "10 j.",
         "Zasięg (efektu)": "5 j.",
         "Czas działania": "2 tury",
         Szansa: "pewne",
@@ -236,6 +279,9 @@ const data: SchoolFile = {
             amount: 4,
           },
         ],
+        range: {
+          base: 10,
+        },
         castTime: {
           turns: 0.5,
         },
@@ -261,7 +307,7 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["zdolność „Antałek”"],
       fields: {
-        Typ: "wzmocnienie, [[osłona|keyword:oslona]] Wartość osłony: 1d4 + 1/20 STA",
+        Typ: "wzmocnienie, [[osłona|keyword:oslona]]",
         "Wartość osłony": "1d4 + 1/20 STA",
         Koszt: "1 Energii, 0,1 litra gorzałki, 1 kondycji",
         "Czas rzucania": "darmowe",
@@ -272,6 +318,14 @@ const data: SchoolFile = {
           free: true,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:trzep_przez_leb",
@@ -294,6 +348,14 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:dar_byka",
@@ -317,6 +379,24 @@ const data: SchoolFile = {
         "STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”",
       ],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["STA"],
+            min: 40,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+          {
+            kind: "skill",
+            skillId: "skill:wytrzymalosc",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:napojenie",
@@ -339,6 +419,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:uzdrawiajacy_eliksir",
@@ -350,6 +438,14 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 2,
       requirements: ["zdolność „Antałek”"],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:zlamanie_limitu_alkoholizm",
@@ -390,6 +486,15 @@ const data: SchoolFile = {
           unit: "turn",
         },
       },
+      requirementRules: [
+        null,
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:gorzelnik:antalek"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:gorzelnik:zlamanie_limitu_odleglosc",

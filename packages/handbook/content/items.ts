@@ -2468,6 +2468,15 @@ const data: ItemsFile = {
         "Czas wykonania": "-",
       },
       requirements: ["INT >= 20"],
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["INT"],
+            min: 20,
+          },
+        ],
+      ],
     },
     {
       id: "item:dzialo_wbudowane",
@@ -2481,6 +2490,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "mechaniczna ręka",
       },
       requirements: ["dostęp do Księgi Technologii"],
+      requirementRules: [
+        [
+          {
+            kind: "schoolAccess",
+            schoolId: "abilitySchool:ksiega_technologii",
+          },
+        ],
+      ],
     },
     {
       id: "item:ostrze_reczne",
@@ -2494,6 +2511,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "mechaniczna ręka",
       },
       requirements: ["dostęp do Księgi Technologii"],
+      requirementRules: [
+        [
+          {
+            kind: "schoolAccess",
+            schoolId: "abilitySchool:ksiega_technologii",
+          },
+        ],
+      ],
     },
     {
       id: "item:przewodnik_blyskawic",
@@ -2507,6 +2532,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "dowolna broń",
       },
       requirements: ["poziom 4"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 4,
+          },
+        ],
+      ],
     },
     {
       id: "item:runa_konwersji",
@@ -2520,6 +2553,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "rękawice",
       },
       requirements: ["poziom 4"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 4,
+          },
+        ],
+      ],
     },
     {
       id: "item:bron_powracajaca",
@@ -2533,6 +2574,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "broń miotana",
       },
       requirements: ["poziom 4"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 4,
+          },
+        ],
+      ],
     },
     {
       id: "item:odpychajaca_tarcza",
@@ -2546,6 +2595,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "tarcza",
       },
       requirements: ["poziom 7"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 7,
+          },
+        ],
+      ],
     },
     {
       id: "item:roz_zarzone_kroki",
@@ -2559,6 +2616,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "buty [pancerz lekki lub płytowy]",
       },
       requirements: ["poziom 7"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 7,
+          },
+        ],
+      ],
     },
     {
       id: "item:modyfikacja_celownik",
@@ -2572,6 +2637,20 @@ const data: ItemsFile = {
         "Typ przedmiotu": "łuk, kusza, broń palna",
       },
       requirements: ["poziom 7", "„Magiczne strzały”"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 7,
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["item:magiczne_strzaly"],
+          },
+        ],
+      ],
     },
     {
       id: "item:modyfikacja_topienie",
@@ -2585,6 +2664,20 @@ const data: ItemsFile = {
         "Typ przedmiotu": "kusza, broń palna",
       },
       requirements: ["poziom 7", "„Magiczne strzały”"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 7,
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["item:magiczne_strzaly"],
+          },
+        ],
+      ],
     },
     {
       id: "item:naczynie_blyskawic",
@@ -2598,6 +2691,20 @@ const data: ItemsFile = {
         "Typ przedmiotu": "dowolna broń",
       },
       requirements: ["poziom 7", "„Przewodnik Błyskawic”"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 7,
+          },
+        ],
+        [
+          {
+            kind: "owns",
+            entryIds: ["item:przewodnik_blyskawic"],
+          },
+        ],
+      ],
     },
     {
       id: "item:utwardzona_tarcza",
@@ -2611,6 +2718,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "tarcza",
       },
       requirements: ["poziom 13"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 13,
+          },
+        ],
+      ],
     },
     {
       id: "item:akumulator_magiczny",
@@ -2624,6 +2739,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "napierśnik",
       },
       requirements: ["poziom 13"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 13,
+          },
+        ],
+      ],
     },
     {
       id: "item:modyfikacja_mozdzierz",
@@ -2637,6 +2760,14 @@ const data: ItemsFile = {
         "Typ przedmiotu": "broń palna",
       },
       requirements: ["poziom 13"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 13,
+          },
+        ],
+      ],
     },
     {
       id: "item:pancerz_wykuty_swiatlem",
@@ -2650,6 +2781,14 @@ const data: ItemsFile = {
         Typ: "napierśnik [pancerz lekki lub płytowy]",
       },
       requirements: ["poziom 16"],
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 16,
+          },
+        ],
+      ],
     },
   ],
 };

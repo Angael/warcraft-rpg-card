@@ -176,6 +176,18 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["zdolność „Grzybica Stóp”, poziom 12"],
       minLevel: 12,
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wielka_ksiega_grzybow:grzybica_stop"],
+          },
+          {
+            kind: "level",
+            min: 12,
+          },
+        ],
+      ],
     },
     {
       id: "ability:wielka_ksiega_grzybow:talent_do_grzybow",
@@ -196,6 +208,20 @@ const data: SchoolFile = {
       circle: 2,
       requirements: ["zdolność „Grzybobranie”", "poziom 8"],
       minLevel: 8,
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wielka_ksiega_grzybow:grzybobranie"],
+          },
+        ],
+        [
+          {
+            kind: "level",
+            min: 8,
+          },
+        ],
+      ],
     },
     {
       id: "ability:wielka_ksiega_grzybow:grzybowa_nova",
@@ -271,6 +297,14 @@ const data: SchoolFile = {
       requirements: ["poziom 10"],
       minLevel: 10,
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 10,
+          },
+        ],
+      ],
     },
     {
       id: "ability:wielka_ksiega_grzybow:dobre_grzyby",
@@ -285,6 +319,14 @@ const data: SchoolFile = {
       fields: {
         "Lista grzybów": "",
       },
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wielka_ksiega_grzybow:grzybobranie"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:wielka_ksiega_grzybow:niedobre_grzyby",
@@ -319,6 +361,14 @@ const data: SchoolFile = {
       circle: 3,
       requirements: ["zdolność „Grzybiczy Los”"],
       puCost: 0,
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:wielka_ksiega_grzybow:grzybiczy_los"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:wielka_ksiega_grzybow:przywolanie_grzybowego_olbrzyma",
@@ -331,7 +381,7 @@ const data: SchoolFile = {
       puCost: 3,
       fields: {
         Typ: "przywołanie",
-        "Czas rzucania": "1 tura Czas przywołania: 5+1/20 SPT tur",
+        "Czas rzucania": "1 tura",
         "Czas przywołania": "5+1/20 SPT tur",
         Koszt: "10 Energii",
         Zasięg: "8+1/20 PER",
@@ -351,6 +401,9 @@ const data: SchoolFile = {
             add: 1,
             per: 20,
           },
+        },
+        castTime: {
+          turns: 1,
         },
       },
     },

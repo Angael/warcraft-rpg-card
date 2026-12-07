@@ -5,7 +5,7 @@
  * - `data-align="end"` on th/td: right-aligned, no wrap (numbers).
  * - with `stackOnNarrow`: each <td data-label="Column"> becomes a labelled line of a per-row card when the
  *   table's container is narrower than 560px; `data-primary` marks the cell used as the card's heading.
- * Use in: sheet tables (armour, weapons…) and wiki data tables. Editable grids with legends are LegendInputGrid.
+ * Use in: sheet tables (armour, weapons…) and wiki data tables.
  */
 import type { CSSProperties, ReactNode, TableHTMLAttributes } from "react";
 import s from "./Table.module.css";

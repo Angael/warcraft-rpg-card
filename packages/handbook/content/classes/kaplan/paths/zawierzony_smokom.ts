@@ -44,6 +44,153 @@ const data: PathFile = {
           classPathId: "classPath:kaplan:zawierzony_smokom",
           level: 1,
           refs: ["table:tabela_smoczych_blogoslawienstw"],
+          grants: [
+            {
+              kind: "choice",
+              id: "stado",
+              options: [
+                {
+                  id: "czerwone",
+                  grants: [
+                    { kind: "characteristic", stat: "STA", amount: 1 },
+                    { kind: "characteristic", stat: "CHA", amount: 1 },
+                    {
+                      kind: "characteristic",
+                      stat: "STA",
+                      amount: 1,
+                      when: { level: 4 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "CHA",
+                      amount: 1,
+                      when: { level: 4 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "STA",
+                      amount: 1,
+                      when: { level: 12 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "CHA",
+                      amount: 1,
+                      when: { level: 12 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "STA",
+                      amount: 1,
+                      when: { level: 16 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "CHA",
+                      amount: 1,
+                      when: { level: 16 },
+                    },
+                  ],
+                },
+                {
+                  id: "zielone",
+                  grants: [
+                    { kind: "characteristic", stat: "SPT", amount: 2 },
+                    {
+                      kind: "characteristic",
+                      stat: "SPT",
+                      amount: 2,
+                      when: { level: 4 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "SPT",
+                      amount: 2,
+                      when: { level: 12 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "SPT",
+                      amount: 2,
+                      when: { level: 16 },
+                    },
+                  ],
+                },
+                {
+                  id: "brazowe",
+                  grants: [
+                    { kind: "characteristic", stat: "SPT", amount: 1 },
+                    {
+                      kind: "characteristic",
+                      stat: "SPT",
+                      amount: 1,
+                      when: { level: 4 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "SPT",
+                      amount: 1,
+                      when: { level: 12 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "SPT",
+                      amount: 1,
+                      when: { level: 16 },
+                    },
+                  ],
+                },
+                {
+                  id: "niebieskie",
+                  grants: [
+                    { kind: "characteristic", stat: "INT", amount: 1 },
+                    {
+                      kind: "characteristic",
+                      stat: "INT",
+                      amount: 1,
+                      when: { level: 4 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "INT",
+                      amount: 1,
+                      when: { level: 12 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "INT",
+                      amount: 1,
+                      when: { level: 16 },
+                    },
+                  ],
+                },
+                {
+                  id: "czarne",
+                  grants: [
+                    { kind: "characteristic", stat: "STA", amount: 2 },
+                    {
+                      kind: "characteristic",
+                      stat: "STA",
+                      amount: 2,
+                      when: { level: 4 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "STA",
+                      amount: 2,
+                      when: { level: 12 },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "STA",
+                      amount: 2,
+                      when: { level: 16 },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: "pathOption:kaplan:zawierzony_smokom:1:smocze_skrzydla",
@@ -192,6 +339,70 @@ const data: PathFile = {
           text: "Otrzymujesz bonus zależny od posiadanego Smoczego Stada:\n- Czerwone – użycie zdolności leczącej lub zapewniającej [[osłonę|keyword:oslona]], zwiększa obrażenia następnej zdolności wzmocnionej Smoczym Błogosławieństwem o 1 [nie kumuluje się]\n- Zielone – otrzymujesz dostęp do Księgi Odnowienia Druida oraz zdolność „Orzeźwienie” z tej księgi. Po użyciu „Orzeźwienia”, kolejna zdolność ze Smoczym Błogosławieństwem może chwilowo uśpić przeciwnika – wywołać test na Uśpienie (-10).\n- Brązowe – otrzymujesz +4 PU oraz „Zaklęcie Spowalniające” (z księgi Mocy Tajemnej Maga) objęte Smoczym Błogosławieństwem zdolności.\n- Niebieskie – otrzymujesz dostęp do Księgi Magii Uniwersalnej Maga oraz 4 PU do wydania na zdolności z tejże księgi. Jeśli posiadasz przynajmniej 40 INT, otrzymujesz dostęp do Kręgu 1. wszystkich Ksiąg Maga.\n- Czarne – otrzymujesz dostęp do pancerzy skórzanych i lekkich. Użycie na sobie zdolności leczącej lub zapewniającej osłonę aktywuje efekt Smoczego Błogosławieństwa na obszarze rozbłysku.",
           classPathId: "classPath:kaplan:zawierzony_smokom",
           level: 12,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:odnowienie",
+              when: {
+                pick: {
+                  key: "pathOption:kaplan:zawierzony_smokom:1:stado/stado",
+                  option: "zielone",
+                },
+              },
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:odnowienie:orzezwienie",
+              when: {
+                pick: {
+                  key: "pathOption:kaplan:zawierzony_smokom:1:stado/stado",
+                  option: "zielone",
+                },
+              },
+            },
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 4,
+              when: {
+                pick: {
+                  key: "pathOption:kaplan:zawierzony_smokom:1:stado/stado",
+                  option: "brazowe",
+                },
+              },
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:zaklecie_spowalniajace",
+              when: {
+                pick: {
+                  key: "pathOption:kaplan:zawierzony_smokom:1:stado/stado",
+                  option: "brazowe",
+                },
+              },
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:magia_uniwersalna",
+              when: {
+                pick: {
+                  key: "pathOption:kaplan:zawierzony_smokom:1:stado/stado",
+                  option: "niebieskie",
+                },
+              },
+            },
+            {
+              kind: "abilityPoints",
+              amount: 4,
+              schoolIds: ["abilitySchool:magia_uniwersalna"],
+              when: {
+                pick: {
+                  key: "pathOption:kaplan:zawierzony_smokom:1:stado/stado",
+                  option: "niebieskie",
+                },
+              },
+            },
+          ],
         },
       ],
     },

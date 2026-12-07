@@ -11,6 +11,7 @@ import { AbilityModifications } from "@/components/abilities/AbilityModification
 import { AbilityNote } from "@/components/abilities/AbilityNote";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import { renderDamageTags } from "@/components/abilities/DamageTagText";
+import { LostNotice } from "@/components/abilities/LostNotice";
 import {
   type CostPart,
   RESOURCE_TONE,
@@ -406,6 +407,7 @@ export function AbilityCard({
         </div>
         {actions.length ? <Group gap={2}>{actions}</Group> : null}
       </header>
+      {derived?.lostBy ? <LostNotice sources={derived.lostBy} /> : null}
 
       {text.prose || !ability.quest ? (
         <p className={s.prose}>

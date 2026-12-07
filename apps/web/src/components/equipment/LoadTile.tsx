@@ -3,6 +3,7 @@
  * notes, alchemy). All computed; the formula and the overload rule are in the tooltip.
  * Use in: EquipmentTab.
  */
+import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import { calculateAlchemyStockWeight } from "@/lib/alchemy/engine";
 import {
   calculateEncumbrance,
@@ -10,6 +11,7 @@ import {
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
+import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { Text, Tooltip, UiTile } from "@/ui";
@@ -27,7 +29,9 @@ export function LoadTile() {
   const size = useCharacterStore(
     (state) => state.character.physicalAttributes.size,
   );
-  const { characteristics, skillRanks } = useDerivedCharacter();
+  const character = useCharacterStore((state) => state.character);
+  const derived = useDerivedCharacter();
+  const { characteristics, skillRanks } = derived;
 
   const limit = calculateEncumbrance(
     characteristics.STR.total,
@@ -65,14 +69,16 @@ export function LoadTile() {
       collapsible={false}
       rightSection={
         <Tooltip
-          title="Obciążenie"
-          label={GAME_TOOLTIPS.obciazenie}
-          footer="Limit: 1/5 STR + 1/10 STA + 1 (mały) / 3 (średni) / 5 (duży)"
-          width={460}
+          content={
+            <FormulaBreakdown
+              segment={statBreakdowns(character, derived).load}
+              note={GAME_TOOLTIPS.obciazenie}
+            />
+          }
         >
           <Text as="span" tabIndex={0} className={s.total}>
-            <b data-over={over > 0 || undefined}>{load.toFixed(1)}</b> /{" "}
-            {limit.toFixed(1)} j
+            <b data-over={over > 0 || undefined}>{load.toFixed(1)}</b> / {limit}{" "}
+            j
           </Text>
         </Tooltip>
       }

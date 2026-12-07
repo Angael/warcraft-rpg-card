@@ -37,6 +37,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 5px 0;
+  cursor: help;
   border-bottom: 1px solid var(--border);
 }
 .line:last-child {
@@ -47,8 +48,8 @@
   font-size: var(--fs-sm);
   color: var(--text-secondary);
 }
-.label {
-  cursor: help;
+.line:hover dt {
+  color: var(--text);
 }
 .line dd {
   margin: 0;

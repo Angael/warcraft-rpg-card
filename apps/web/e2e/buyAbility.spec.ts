@@ -1,4 +1,5 @@
-// Covers the ability editor: buying, persistence, removing with a PU refund, and a custom ability.
+// Covers the ability editor: buying, persistence, removing with a PU refund,
+// buying despite an unmet requirement, and a custom ability.
 import sali from "../src/domain/character/__fixtures__/v1-saves/sali.json" with {
   type: "json",
 };
@@ -46,6 +47,33 @@ test("Sali can buy and remove an ability from Dzikość", async ({ page }) => {
   await expectFreePu(before);
   await editor.getByRole("button", { name: "Zamknij" }).click();
   await expect(purchased).toHaveCount(0);
+});
+
+test("an unmet requirement warns but does not block the purchase", async ({
+  page,
+}) => {
+  const editor = page.getByRole("dialog", { name: "Edycja zdolności" });
+  const row = editor
+    .getByRole("option")
+    .filter({ hasText: "Cierniste Pociski" });
+  await page.getByRole("button", { name: "Edytuj", exact: true }).click();
+  await expect(
+    row.getByRole("img", { name: /^Niespełnione wymagania: .*Nasionka/ }),
+  ).toBeVisible();
+  await row.click();
+  await expect(
+    editor
+      .getByRole("complementary", { name: "Wymagania przy wykupie" })
+      .getByRole("listitem")
+      .filter({ hasText: "Nasionka" }),
+  ).toContainText("niespełnione");
+
+  await editor.getByRole("button", { name: "Kup mimo to" }).click();
+  await expect(editor.getByText("Wykupiona", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: "Cierniste Pociski", exact: true }),
+  ).toBeVisible();
 });
 
 test("the book select narrows the list to one book", async ({ page }) => {

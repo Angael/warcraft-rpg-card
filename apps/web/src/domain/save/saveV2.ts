@@ -17,11 +17,15 @@
  * which re-hydrates after every change (`refreshDerivedFields`).
  * Keep out: the migrations (./migrateV1.ts, ./migrations/) and storage access.
  */
-import { withAlwaysKnownAlchemyRecipeIds } from "@/domain/character/alchemyRecipes";
+import {
+  withAlwaysKnownAlchemyRecipeIds,
+  withoutAlwaysKnownAlchemyRecipeIds,
+} from "@/domain/character/alchemyRecipes";
 import {
   normalizeHealthCurrentValue,
   normalizeResourceValue,
 } from "@/domain/character/characterValues";
+import { CLASS_RESOURCE_RULES } from "@/domain/engine/classResources";
 import {
   type DerivedCharacter,
   type HandbookSchoolId,
@@ -139,8 +143,8 @@ export interface SaveV7 {
     preparationPoints: number;
     destinyPoints: number;
     energyName: string;
-    /** User-defined extra resource (name, current and its own maximum). */
-    other: NamedResource;
+    /** User-defined extra resource; no `max` when it holds the class resource (Triumf), which derive() computes. */
+    other: Omit<NamedResource, "max"> & Partial<Pick<NamedResource, "max">>;
   };
   combat: { resistance: number; reactions: number; initiative: number };
   // Notes
@@ -255,6 +259,22 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
+/** The extra resource as stored: the class resource's maximum is derived, a player's own one is not. */
+const savedOtherResource = (
+  character: Character,
+): SaveV7["resources"]["other"] => {
+  const { max, ...rest } = character.resources.other;
+  const name = rest.name.trim().toLocaleLowerCase("pl-PL");
+  const isClassResource = CLASS_RESOURCE_RULES.some(
+    (rule) =>
+      rule.name.toLocaleLowerCase("pl-PL") === name &&
+      character.abilities.abilities.some(
+        (ability) => ability.abilityId === rule.abilityId,
+      ),
+  );
+  return isClassResource ? rest : { ...rest, max };
+};
+
 export const toSave = (character: Character): SaveV7 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
@@ -318,7 +338,12 @@ export const toSave = (character: Character): SaveV7 => {
     abilityOrder: abilityOrderKeys(character.abilities.abilities),
     permanentBonuses: structuredClone(character.abilities.permanentBonuses),
     bumBonusFromEquipment: character.abilities.bumBonusFromEquipment,
-    alchemy: structuredClone(character.alchemy),
+    alchemy: {
+      ...structuredClone(character.alchemy),
+      knownRecipeIds: withoutAlwaysKnownAlchemyRecipeIds(
+        character.alchemy.knownRecipeIds,
+      ),
+    },
     weapons: structuredClone(character.weapons),
     equipment: structuredClone(character.equipment),
     resources: {
@@ -328,7 +353,7 @@ export const toSave = (character: Character): SaveV7 => {
       preparationPoints: resources.preparationPoints,
       destinyPoints: resources.destinyPoints,
       energyName: resources.energyName,
-      other: { ...resources.other },
+      other: savedOtherResource(character),
     },
     combat: {
       resistance: combatStats.resistance,
@@ -546,7 +571,10 @@ export const fillDerivedFields = (character: Character): Character => {
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
 export const characterFromSave = (save: SaveV7): Character => {
   const defaults = createDefaultCharacter();
-  const alchemy = structuredClone(save.alchemy ?? defaults.alchemy);
+  // Saves written before 2026-12-07 also hold `unlockedPerkIds`; quest rewards come from completedQuestIds.
+  const { unlockedPerkIds: _unused, ...alchemy } = structuredClone(
+    save.alchemy ?? defaults.alchemy,
+  ) as SaveV7["alchemy"] & { unlockedPerkIds?: string[] };
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
     const saved = save.characteristics?.[stat];

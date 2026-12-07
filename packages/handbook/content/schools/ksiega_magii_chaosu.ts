@@ -38,6 +38,20 @@ const data: SchoolFile = {
       requirements: [
         "SPT >= 30, umiejętność podstawowa „Sztuka Przetrwania (2)”",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 30,
+          },
+          {
+            kind: "skill",
+            skillId: "skill:sztuka_przetrwania",
+            rank: 2,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_magii_chaosu:walka_oburacz",
@@ -175,8 +189,48 @@ const data: SchoolFile = {
       text: "Łowca Demonów zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego: \n- [[Mistrzostwo Zniszczenia|talent:czarnoksieznik:10:mistrzostwo_zniszczenia]] – zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] postaci o 3%, a jej Inteligencję (INT) o +4. Kiedy użyjesz z sukcesem zdolność typu „Pocisk” lub „Natychmiastowe” możesz dopłacić 2 punkty Energii i 1 Kondycji, by zwiększyć jej obrażenia o 1d4. \n- [[Mistrzostwo Cierpienia|talent:czarnoksieznik:10:mistrzostwo_cierpienia]] – zwiększa maksymalne Życie postaci o 10. Cele objęte twoją „Agonią” lub\n\n„Zepsuciem” zadają Ci obrażenia zmniejszone o 1 punkt (ze wszystkich źródeł) [jeśli cel jest objęty obydwoma efektami, wartość otrzymywanych obrażeń jest zmniejszona o 2]. \n- [[Postrach Wirującej Otchłani|talent:lowca_demonow:10:postrach_wirujacej_otchlani]] – zwiększa Walkę Wręcz (WS) postaci o +3, a jej [[Umiejętności Magiczne (UM)|keyword:umiejetnosci_magiczne]] o +5. Na początku walki możesz wydać 3 punkty Energii, by zwiększyć swoją [[Szybkość|keyword:szybkosc]] na czas jej trwania o +4. \n- [[Strzelec wyborowy|talent:lowca:10:strzelec_wyborowy]] – zwiększa Strzelectwo (BS) postaci o 4. Trafienie krytyczne strzału podstawowego skraca czas użycia kolejnej akcji „Celowanie” o 0,5 tury [skrócenie czasu użycia kumuluje się]. \n- [[Mistrz Przetrwania|talent:lowca:10:mistrz_przetrwania]] – zwiększa Zręczność (AGY) postaci o 3. [[Utrata przytomności|rule:utrata_przytomnosci]] lub śmierć celu twojego [[ataku podstawowego|keyword:atak_podstawowy]] w twojej turze pozwala wykonać natychmiastową, darmową akcję „Szarża” w cel w zasięgu, o koszcie Kondycji zwiększonym o 3. \n- [[Władca Bestii|talent:lowca:10:wladca_bestii]] – zwiększa maksymalne Życie zwierzęcego towarzysza o 5. Po akcji „Szarża” lub „Bieg”, towarzysz otrzymuje dodatkową reakcję do wykorzystania do swojej następnej tury.",
       circle: 2,
       activation: "pasywna",
+      grants: [
+        {
+          kind: "characteristic",
+          stat: "INT",
+          amount: 4,
+          when: { has: "talent:czarnoksieznik:10:mistrzostwo_zniszczenia" },
+        },
+        {
+          kind: "resourceMax",
+          resource: "health",
+          amount: 10,
+          when: { has: "talent:czarnoksieznik:10:mistrzostwo_cierpienia" },
+        },
+        {
+          kind: "characteristic",
+          stat: "WS",
+          amount: 3,
+          when: { has: "talent:lowca_demonow:10:postrach_wirujacej_otchlani" },
+        },
+        {
+          kind: "characteristic",
+          stat: "BS",
+          amount: 4,
+          when: { has: "talent:lowca:10:strzelec_wyborowy" },
+        },
+        {
+          kind: "characteristic",
+          stat: "AGY",
+          amount: 3,
+          when: { has: "talent:lowca:10:mistrz_przetrwania" },
+        },
+      ],
       requirements: ["poziom 10"],
       minLevel: 10,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 10,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_magii_chaosu:esencja_demona",
@@ -189,6 +243,18 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: ["poziom 22, „Mrok z Wnętrza”"],
       minLevel: 22,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 22,
+          },
+          {
+            kind: "owns",
+            entryIds: ["ability:ksiega_magii_chaosu:mrok_z_wnetrza"],
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_magii_chaosu:promien_zaglady",
@@ -255,6 +321,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["poziom 7"],
       minLevel: 7,
+      requirementRules: [
+        [
+          {
+            kind: "level",
+            min: 7,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_magii_chaosu:serce_demona",
@@ -404,6 +478,7 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      requirementRules: [null],
     },
   ],
 };

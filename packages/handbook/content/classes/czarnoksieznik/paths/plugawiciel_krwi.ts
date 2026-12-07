@@ -48,6 +48,11 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_krwi",
             },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:ksiega_krwi",
+              note: "Przeliczniki z SPT z księgi zamienione są na INT.",
+            },
           ],
         },
         {

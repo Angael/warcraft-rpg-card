@@ -4,8 +4,8 @@
  */
 import { CharacteristicsTile } from "@/components/stats/CharacteristicsTile";
 import { DerivedStatsTile } from "@/components/stats/DerivedStatsTile";
-import { SkillsTile } from "@/components/stats/SkillsTile";
-import { Stack } from "@/ui";
+import { SkillList } from "@/components/stats/SkillList";
+import { Stack, UiTile } from "@/ui";
 import { ScrollText, Sword, WandSparkles } from "lucide-react";
 import s from "./StatsTab.module.css";
 
@@ -16,22 +16,28 @@ export function StatsTab() {
       <DerivedStatsTile />
       <div className={s.skills}>
         <Stack gap="md">
-          <SkillsTile
-            category="battle"
+          <UiTile
             title="Umiejętności bitewne"
-            icon={<Sword size={18} />}
-          />
-          <SkillsTile
-            category="advanced"
+            titleIcon={<Sword size={18} />}
+            collapsible={false}
+          >
+            <SkillList category="battle" />
+          </UiTile>
+          <UiTile
             title="Zaawansowane"
-            icon={<WandSparkles size={18} />}
-          />
+            titleIcon={<WandSparkles size={18} />}
+            collapsible={false}
+          >
+            <SkillList category="advanced" />
+          </UiTile>
         </Stack>
-        <SkillsTile
-          category="basic"
+        <UiTile
           title="Umiejętności podstawowe"
-          icon={<ScrollText size={18} />}
-        />
+          titleIcon={<ScrollText size={18} />}
+          collapsible={false}
+        >
+          <SkillList category="basic" />
+        </UiTile>
       </div>
     </Stack>
   );

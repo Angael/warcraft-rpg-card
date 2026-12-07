@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 /**
  * Every real v1 save migrated to v5 (#35 "New save format and migrator"): the
  * 3 PR1 fixtures plus the full cloud export of 2026-12-04 (every character
@@ -12,8 +14,7 @@
  * identity IDs, checked separately for v5. No v1 ability
  * school or circle may be lost.
  */
-import { readFile } from "node:fs/promises";
-import { resolveAbility } from "@/domain/abilities/handbookAbilities";
+import { ALCHEMY_RECIPES } from "@/domain/alchemy/handbookAlchemy";
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
 import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
@@ -59,6 +60,7 @@ import {
   SAVE_V5_VERSION,
   SAVE_V6_VERSION,
   type SaveV4,
+  type SaveV7,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -273,6 +275,27 @@ const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
   },
 };
 
+/** What toSave leaves out and older saves still hold: free recipes, the perk marker, Triumf's maximum. */
+const withoutDerived = (save: SaveV7) => {
+  const { unlockedPerkIds: _perks, ...alchemy } =
+    save.alchemy as SaveV7["alchemy"] & { unlockedPerkIds?: string[] };
+  const { max, ...other } = save.resources.other;
+  return {
+    ...save,
+    alchemy: {
+      ...alchemy,
+      knownRecipeIds: alchemy.knownRecipeIds.filter(
+        (id) =>
+          ALCHEMY_RECIPES.find((recipe) => recipe.id === id)?.puCost !== 0,
+      ),
+    },
+    resources: {
+      ...save.resources,
+      other: other.name === "Triumf" ? other : { ...other, max },
+    },
+  };
+};
+
 describe("v1 migration of the real saves (#35)", () => {
   it("replaces Expert's v1 ledger STA bonus with maximum Kondycja", async () => {
     const baseline = await migrate(zhaara);
@@ -348,7 +371,7 @@ describe("v1 migration of the real saves (#35)", () => {
         },
         MIGRATED_AT,
       ).save;
-      const expected = migrateV6ToV7(v6, MIGRATED_AT).save;
+      const expected = withoutDerived(migrateV6ToV7(v6, MIGRATED_AT).save);
       expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual(
         expected,
       );

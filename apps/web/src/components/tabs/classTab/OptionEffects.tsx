@@ -10,7 +10,7 @@ import { AbilityCard } from "@/components/abilities/AbilityCard";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
 import { Chip, ChipGroup, Text, Tooltip } from "@/ui";
-import { grantSummaries } from "./grantSummary";
+import { grantSummaries, talentAlternativeSummaries } from "./grantSummary";
 
 export const statLabel = (stat: string, bonus: number): string => {
   const sign = bonus >= 0 ? "+" : "";
@@ -68,11 +68,15 @@ export const AbilityHoverCard = ({
 export const OptionEffects = ({
   entryId,
   picks,
+  alternative,
 }: {
   entryId: string;
+  alternative?: boolean;
   picks?: Readonly<Record<string, string>>;
 }) => {
-  const summaries = grantSummaries(entryId, picks);
+  const summaries = alternative
+    ? talentAlternativeSummaries(entryId, picks)
+    : grantSummaries(entryId, picks);
   if (summaries.length === 0) return null;
   return (
     <ChipGroup>
@@ -84,7 +88,11 @@ export const OptionEffects = ({
             </Chip>
           </AbilityTooltip>
         ) : (
-          <Chip key={index} size="sm">
+          <Chip
+            key={index}
+            size="sm"
+            style={{ whiteSpace: "normal", overflowWrap: "anywhere" }}
+          >
             {summary.label}
           </Chip>
         ),

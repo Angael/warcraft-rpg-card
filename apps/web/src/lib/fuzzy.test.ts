@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  editDistance,
-  fuzzyComboboxFilter,
-  fuzzySearch,
-  typoMatch,
-} from "./fuzzy";
+import { editDistance, fuzzySearch, typoMatch } from "./fuzzy";
 
 const items = [
   { name: "Kula Ognia", text: "Zadaje obrażenia od ognia." },
@@ -46,18 +41,5 @@ describe("fuzzy", () => {
 
   it("does not match typos in body text", () => {
     expect(find("ciosamy")).toEqual([]);
-  });
-
-  it("filters Mantine options and groups", () => {
-    const out = fuzzyComboboxFilter({
-      search: "czlowek",
-      options: [
-        { value: "orc", label: "Ork" },
-        { group: "Sojusz", items: [{ value: "human", label: "Człowiek" }] },
-      ],
-    });
-    expect(out).toEqual([
-      { group: "Sojusz", items: [{ value: "human", label: "Człowiek" }] },
-    ]);
   });
 });

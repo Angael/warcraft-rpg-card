@@ -1,6 +1,9 @@
 /** The ability editor's list: books joined with what the character owns, and its filters. */
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
-import { buildAbilityBook } from "@/domain/abilities/abilityBook";
+import {
+  abilityBookInputOf,
+  buildAbilityBook,
+} from "@/domain/abilities/abilityBook";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { createMockCharacter } from "@/storybook/mockCharacter";
 import type { Ability } from "@/types/schemas/abilities";
@@ -16,12 +19,7 @@ const groupsFor = (extra: Ability[] = []) => {
   character.abilities.abilities.push(...extra);
   const derived = deriveCharacter(character);
   const items = buildAbilityItems(character.abilities.abilities, derived);
-  const sections = buildAbilityBook({
-    classId: character.classId,
-    level: character.experience.level,
-    derived,
-    remainingPu: 5,
-  });
+  const sections = buildAbilityBook(abilityBookInputOf(character, derived, 5));
   return { groups: buildEditorGroups(sections, items, derived), items };
 };
 const entriesOf = (groups: ReturnType<typeof groupsFor>["groups"]) =>
@@ -51,6 +49,31 @@ describe("ability editor entries", () => {
       removable: true,
       place: "Własne",
     });
+  });
+
+  it("says what took an ability away, owned or not", () => {
+    const character = createMockCharacter();
+    const derived = deriveCharacter(character);
+    const boughtId = "ability:orez:heroiczny_cios";
+    const offerId = "ability:furia:kulturystyka";
+    const lost = ["class:wojownik"];
+    const withLosses = {
+      ...derived,
+      abilities: {
+        ...derived.abilities,
+        [boughtId]: { ...derived.abilities[boughtId], bought: true, lost },
+      },
+      lostAbilities: { [boughtId]: lost, [offerId]: lost },
+    };
+    const entries = buildEditorGroups(
+      buildAbilityBook(abilityBookInputOf(character, withLosses, 5)),
+      buildAbilityItems(character.abilities.abilities, withLosses),
+      withLosses,
+    ).flatMap((group) => group.entries);
+    for (const id of [boughtId, offerId])
+      expect(entries.find((e) => e.key === id)?.lostBy).toEqual([
+        "Klasa: Wojownik",
+      ]);
   });
 
   it("filters by ownership and by what can be bought now", () => {

@@ -1,30 +1,24 @@
-import { type } from "arktype";
-
 // Individual characteristic breakdown
-export const characteristicValueSchema = type({
-  base: "number", // Base value
-  bonus: "number", // Racial/class bonus
-  development: "number", // Points from leveling
-  equipment: "number", // Equipment modifiers
-  temporary: "number", // Temporary buffs/debuffs
-});
-
-export type CharacteristicValue = typeof characteristicValueSchema.infer;
+export interface CharacteristicValue {
+  base: number; // Base value
+  bonus: number; // Racial/class bonus
+  development: number; // Points from leveling
+  equipment: number; // Equipment modifiers
+  temporary: number; // Temporary buffs/debuffs
+}
 
 // All 9 characteristics
-export const characteristicsSchema = type({
-  WS: characteristicValueSchema,
-  BS: characteristicValueSchema,
-  STR: characteristicValueSchema,
-  AGY: characteristicValueSchema,
-  STA: characteristicValueSchema,
-  INT: characteristicValueSchema,
-  SPT: characteristicValueSchema,
-  PER: characteristicValueSchema,
-  CHA: characteristicValueSchema,
-});
-
-export type Characteristics = typeof characteristicsSchema.infer;
+export interface Characteristics {
+  WS: CharacteristicValue;
+  BS: CharacteristicValue;
+  STR: CharacteristicValue;
+  AGY: CharacteristicValue;
+  STA: CharacteristicValue;
+  INT: CharacteristicValue;
+  SPT: CharacteristicValue;
+  PER: CharacteristicValue;
+  CHA: CharacteristicValue;
+}
 
 // Helper function to create default characteristic value
 export const createDefaultCharacteristic = (): CharacteristicValue => ({
@@ -34,12 +28,3 @@ export const createDefaultCharacteristic = (): CharacteristicValue => ({
   equipment: 0,
   temporary: 0,
 });
-
-// Helper function to calculate total characteristic value
-export const calculateCharacteristicTotal = (
-  char: CharacteristicValue,
-): number => {
-  return (
-    char.base + char.bonus + char.development + char.equipment + char.temporary
-  );
-};

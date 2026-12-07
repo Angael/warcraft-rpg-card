@@ -43,6 +43,35 @@ const data: PathFile = {
           text: "otrzymujesz dostęp do ksiąg Powietrza, Ziemi i Ognia Szamana. Otrzymujesz po 2 PU (sumarycznie 6) do wydania na zdolności z każdej z tych Ksiąg.",
           classPathId: "classPath:mnich:droga_burzy_ziemi_i_ognia",
           level: 1,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:powietrze",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:powietrze"],
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ziemia",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:ziemia"],
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ogien",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:ogien"],
+            },
+          ],
         },
         {
           id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:1:burza_ziemia_i_ogien",

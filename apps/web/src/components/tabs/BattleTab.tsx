@@ -137,7 +137,7 @@ export function BattleTab() {
               {SKILL_GROUPS.map(([category, title]) => (
                 <Stack key={category} gap="xs">
                   <Text className={classes.skillGroupTitle}>{title}</Text>
-                  <SkillList category={category} />
+                  <SkillList category={category} showEffects />
                 </Stack>
               ))}
             </Stack>

@@ -35,6 +35,22 @@ describe("resolveFormulas", () => {
     expect(res("1d6+1/10 SPT-10", true)).toBe("[1d6 - 6]");
     expect(res("1/10 CHA")).toBe("1/10 CHA");
   });
+  it("resolves the character's level and rounds down the whole sum", () => {
+    const values = { CHA: 23, LVL: 9 };
+    const text = (t: string) =>
+      resolveFormulas(t, values)
+        .map((x) => (x.type === "formula" ? `[${x.result}]` : x.text))
+        .join("");
+    // 4.6 - 2 + 0.9 = 3.5; rounding each term would give 2.
+    expect(text("wynosi 1/5 CHA - 2 + 1/10 poziomu.")).toBe("wynosi [3].");
+    expect(text("2+1/5 Poziomu do Cech")).toBe("[3] do Cech");
+    expect(text("(1+1/10 Poziomu celu) razy")).toBe(
+      "(1+1/10 Poziomu celu) razy",
+    );
+  });
+  it("never cuts an unknown fraction in half", () => {
+    expect(res("1/10 INT + 1/10 wagi")).toBe("[3] + 1/10 wagi");
+  });
   it("explains each term", () => {
     expect(only("1d8 + 1/20 SPT + 2", true).terms).toEqual([
       { kind: "dice", sign: 1, dice: "1d8" },
@@ -45,7 +61,7 @@ describe("resolveFormulas", () => {
         label: "Duch",
         base: 45,
         fraction: { numerator: 1, denominator: 20 },
-        value: 2,
+        value: 2.25,
       },
       { kind: "constant", sign: 1, value: 2 },
     ]);

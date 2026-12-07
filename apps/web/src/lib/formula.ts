@@ -3,6 +3,7 @@
  * Use in: `components/shared/FormulaText` (the only renderer). Pure — values come from the caller.
  * Keep out: character-store access and React.
  */
+import { roundDown } from "@/lib/calculations";
 import {
   ADVANCED_SHORTCUT_NAMES,
   type ShortcutToken,
@@ -24,7 +25,7 @@ export type FormulaTerm =
       base: number;
       /** Present for fractions ("1/20 STR"). */
       fraction?: { numerator: number; denominator: number };
-      /** Contribution after the fraction (floored). */
+      /** Contribution after the fraction (2 decimals for display; only the whole sum is rounded down). */
       value: number;
     }
   /** A named flat bonus added by the caller (ability chance bonuses). */
@@ -50,14 +51,18 @@ export type FormulaSegment =
     };
 
 const TOKENS = [...CHARACTERISTICS, "MBB", "MBS", "SM", "UM"].join("|");
-const TERM = `(?:\\d+\\s*\\/\\s*\\d+\\s*(?:${TOKENS})|\\d+d\\d+|\\d+(?:[.,]\\d+)?|(?:${TOKENS}))`;
+// "1/5 poziomu": the character's level, unless the text says it is the target's ("poziomu celu").
+const LEVEL = "[Pp]oziomu(?!\\s*(?:celu|wroga|przeciwnika|istoty))";
+// A plain number must not be the numerator of a fraction the parser doesn't know ("… + 1/10 wagi").
+const NUMBER = "\\d+(?:[.,]\\d+)?(?!\\/\\d+\\s*\\p{L})";
+const TERM = `(?:\\d+\\s*\\/\\s*\\d+\\s*(?:${TOKENS}|${LEVEL})|\\d+d\\d+|${NUMBER}|(?:${TOKENS}))`;
 // A chain of terms joined by +/-; refined below to require at least one character-dependent term.
 const CHAIN = new RegExp(
   `(?<![\\p{L}\\d/])${TERM}(?:\\s*[+-]\\s*${TERM})*(?![\\p{L}\\d])`,
   "gu",
 );
 const TERM_SPLIT = new RegExp(`([+-])?\\s*(${TERM})`, "gu");
-const FRACTION = new RegExp(`^(\\d+)\\/(\\d+)(${TOKENS})$`);
+const FRACTION = new RegExp(`^(\\d+)\\/(\\d+)(${TOKENS}|[Pp]oziomu)$`);
 const BARE = new RegExp(`^(?:${TOKENS})$`);
 const DICE = /^\d+d\d+$/;
 
@@ -65,8 +70,6 @@ export const tokenLabel = (token: ShortcutToken): string =>
   token in CHARACTERISTIC_NAMES
     ? CHARACTERISTIC_NAMES[token as keyof typeof CHARACTERISTIC_NAMES]
     : ADVANCED_SHORTCUT_NAMES[token as keyof typeof ADVANCED_SHORTCUT_NAMES];
-
-const round1 = (n: number) => Math.round(n * 10) / 10;
 
 function evalChain(
   raw: string,
@@ -82,15 +85,16 @@ function evalChain(
     const t = m[2]!.replace(/\s/g, "");
     const frac = FRACTION.exec(t);
     if (frac) {
-      const token = frac[3] as ShortcutToken;
+      const token = (
+        /^poziomu$/i.test(frac[3]!) ? "LVL" : frac[3]
+      ) as ShortcutToken;
       const base = values[token];
       if (base === undefined) return null;
       const numerator = Number(frac[1]);
       const denominator = Number(frac[2]);
-      const value = denominator
-        ? Math.floor((numerator / denominator) * base)
-        : 0;
-      constant += sign * value;
+      const exact = denominator ? (numerator * base) / denominator : 0;
+      const value = Math.round(exact * 100) / 100;
+      constant += sign * exact;
       terms.push({
         kind: "stat",
         sign,
@@ -134,7 +138,7 @@ function evalChain(
       !terms[0]!.fraction)
   )
     return null;
-  const num = round1(constant);
+  const num = roundDown(constant);
   const result = dice.length
     ? `${dice.join(" + ")}${num ? (num > 0 ? ` + ${num}` : ` - ${-num}`) : ""}`
     : String(num);
@@ -178,7 +182,7 @@ function chanceSegment(
       resolved?.type === "formula" &&
       !resolved.terms.some((term) => term.kind === "dice")
     ) {
-      const total = round1(Number(resolved.result) + bonusTotal);
+      const total = roundDown(Number(resolved.result) + bonusTotal);
       return {
         segment: {
           type: "formula",

@@ -57,6 +57,15 @@ const data: SchoolFile = {
           minutes: 30,
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 40,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_zmierzchu:nagiecie_woli_zywiolow",
@@ -85,6 +94,15 @@ const data: SchoolFile = {
           unit: "turn",
         },
       },
+      requirementRules: [
+        [
+          {
+            kind: "skill",
+            skillId: "skill:zastraszanie_przesluchiwanie",
+            rank: 3,
+          },
+        ],
+      ],
     },
     {
       id: "ability:ksiega_zmierzchu:zaklinanie",
@@ -219,7 +237,7 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 2,
       fields: {
-        Typ: "uderzenie, pocisk, spowolnienie (2,1), natychmiastowe Obrażenia (pierwotne): 2d8+1/20 STR + 1/20 SPT (fizyczne)",
+        Typ: "uderzenie, pocisk, spowolnienie (2,1), natychmiastowe",
         "Obrażenia (pierwotne)": "2d8+1/20 STR + 1/20 SPT (fizyczne)",
         Koszt: "10 Energii",
         "Czas rzucania": "0,5 tury",

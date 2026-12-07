@@ -178,6 +178,14 @@ const data: PathFile = {
               schoolId: "abilitySchool:ksiega_mocy_tajemnych",
               maxCircle: 1,
             },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: [
+                "abilitySchool:ksiega_ognia",
+                "abilitySchool:ksiega_mocy_tajemnych",
+              ],
+            },
           ],
         },
         {

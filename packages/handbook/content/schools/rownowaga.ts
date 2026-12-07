@@ -86,6 +86,24 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Zielone usta”",
         "SPT + INT >= 50",
       ],
+      requirementRules: [
+        [
+          {
+            kind: "excludes",
+            entryIds: [
+              "ability:dzikosc:mowca_zwierzat",
+              "ability:odnowienie:zielone_usta",
+            ],
+          },
+        ],
+        [
+          {
+            kind: "stat",
+            stats: ["SPT", "INT"],
+            min: 50,
+          },
+        ],
+      ],
     },
     {
       id: "ability:rownowaga:rownowaga_to_zycie",

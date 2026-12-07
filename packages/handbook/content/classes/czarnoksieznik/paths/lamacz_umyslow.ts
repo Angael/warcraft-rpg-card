@@ -51,12 +51,33 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "talentAlternative",
+              level: 10,
+              grants: [
+                {
+                  kind: "schoolCircle",
+                  schoolId: "abilitySchool:ksiega_dominacji",
+                  circle: 3,
+                },
+                {
+                  kind: "schoolChance",
+                  schoolId: "abilitySchool:ksiega_dominacji",
+                  amount: 5,
+                },
+              ],
+            },
+            {
               kind: "schoolLoss",
               schoolId: "abilitySchool:demonologia",
             },
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_dominacji",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:ksiega_dominacji"],
             },
           ],
         },
