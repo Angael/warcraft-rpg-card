@@ -1,25 +1,17 @@
 /**
  * Why: in-memory handbook index (by id, children, kind, name) plus display helpers (titles, context lines,
- * breadcrumbs, back-references) shared by every wiki view.
+ * breadcrumbs) shared by every wiki view.
  * Use in: wiki pages, quick find and linkify with either summary rows or full entries.
  * Keep out: data imports (keeps this testable) and rules logic.
  */
 import type { EntryKind, HandbookEntry, HandbookImage } from "@wrpg/handbook";
 
-import {
-  buildBackrefs,
-  buildEntryLookups,
-  normalizeName,
-} from "./entryLookups";
+import { buildEntryLookups, normalizeName } from "./entryLookups";
 import { RETIRED_ENTRY_IDS, type WikiSummary } from "./wikiSummary";
 
-export { RETIRED_ENTRY_IDS, normalizeName };
+export { normalizeName };
 
-export {
-  BROWSE_KINDS,
-  KIND_LABELS,
-  KIND_SINGULAR,
-} from "./kinds";
+export { KIND_SINGULAR } from "./kinds";
 
 export interface HandbookIndex {
   entries: HandbookEntry[];
@@ -137,16 +129,6 @@ export function groupLabel(group: string): { title: string; note?: string } {
     : group;
   const m = /^(.+?)\s*\(([^()]+)\)$/.exec(text);
   return m ? { title: m[1]!, note: m[2]! } : { title: text };
-}
-
-/** Entries whose `refs` mention this id ("linked here"). Computed lazily and cached. */
-let backrefCache:
-  | { index: HandbookIndex; map: Map<string, HandbookEntry[]> }
-  | undefined;
-export function backrefs(index: HandbookIndex, id: string): HandbookEntry[] {
-  if (backrefCache?.index !== index)
-    backrefCache = { index, map: buildBackrefs(index.entries) };
-  return backrefCache.map.get(id) ?? [];
 }
 
 // ---- display context ------------------------------------------------------

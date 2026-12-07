@@ -8,7 +8,6 @@ import {
   V1_ID_MAP as GENERATED,
   type V1IdMapCategory,
 } from "@/domain/save/v1/idMapData";
-import { UNMAPPED } from "./curated";
 
 export type IdMapCategory = V1IdMapCategory;
 
@@ -16,7 +15,7 @@ const MAPS: Record<IdMapCategory, Readonly<Record<string, string>>> = GENERATED;
 const PATH_OPTIONS: Readonly<Record<string, readonly string[]>> =
   GENERATED.pathOptions;
 
-/** Handbook id for a v1 id, or undefined (see `unmappedReason`). */
+/** Handbook id for a v1 id, or undefined when it has none. */
 export const mapV1Id = (
   category: IdMapCategory,
   v1Id: string,
@@ -28,9 +27,3 @@ export const mapV1PathOption = (
   v1PathId: string,
   optionId: string,
 ): readonly string[] | undefined => PATH_OPTIONS[`${v1PathId}/${optionId}`];
-
-/** Why a v1 id deliberately has no handbook counterpart, if it is known. */
-export const unmappedReason = (
-  category: IdMapCategory,
-  v1Id: string,
-): string | undefined => UNMAPPED[`${category}:${v1Id}`];

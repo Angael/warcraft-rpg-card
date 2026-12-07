@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  isVocabularyToken,
-  toKnownId,
-  toSafeCount,
-  toSafeValue,
-} from "./analyticsSafe";
+import { toKnownId, toSafeCount } from "./analyticsSafe";
 
 describe("analytics vocabulary gate", () => {
   it("keeps ids the app defines", () => {
@@ -20,7 +15,6 @@ describe("analytics vocabulary gate", () => {
   });
 
   it("drops anything the app does not define, whatever its shape", () => {
-    expect(isVocabularyToken("Kowalski")).toBe(false);
     for (const value of [
       "Kowalski",
       "notes",
@@ -32,14 +26,8 @@ describe("analytics vocabulary gate", () => {
       { name: "Jan" },
       undefined,
     ]) {
-      expect(toSafeValue(value)).toBeUndefined();
+      expect(toKnownId(value)).toBeUndefined();
     }
-  });
-
-  it("sends plain numbers as numbers", () => {
-    expect(toSafeValue(42)).toBe(42);
-    expect(toSafeValue("-12.5")).toBe(-12.5);
-    expect(toSafeValue(Number.NaN)).toBeUndefined();
   });
 
   it("sends save numbers only when they are small whole numbers", () => {

@@ -1,7 +1,6 @@
 /**
  * Hand-curated mappings and exceptions for the frozen v1 → handbook ID map.
- * The runtime uses UNMAPPED for migration reports, and idMap.test.ts checks
- * the documented mappings against the frozen map.
+ * Use in: idMap.test.ts only, which checks the frozen map against them.
  */
 import type { IdMapCategory } from "./idMap";
 

@@ -87,10 +87,6 @@ const getVocabulary = (): ReadonlySet<string> => {
   return vocabulary;
 };
 
-/** Whether the app itself defines this exact token (tests and diagnostics). */
-export const isVocabularyToken = (token: string): boolean =>
-  getVocabulary().has(token);
-
 /** The value when it is wholly an id the app defines; otherwise dropped. */
 export const toKnownId = (value: unknown): string | undefined => {
   if (typeof value !== "string" || value === "") return undefined;
@@ -105,15 +101,6 @@ export const toKnownId = (value: unknown): string | undefined => {
   )
     ? value
     : undefined;
-};
-
-/** A mismatch value: a plain finite number or a known id; anything else dropped. */
-export const toSafeValue = (value: unknown): number | string | undefined => {
-  if (typeof value === "number")
-    return Number.isFinite(value) ? value : undefined;
-  if (typeof value === "string" && SMALL_NUMBER.test(value))
-    return Number(value);
-  return toKnownId(value);
 };
 
 /** A save number (schema version, level) when it is a small whole number; otherwise dropped. */

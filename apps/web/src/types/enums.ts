@@ -4,45 +4,7 @@ import { ABILITY_TEXT_INDEX, type AbilityTextIndex } from "@wrpg/handbook";
 export const CHARACTER_IDENTITIES: AbilityTextIndex["identities"] =
   ABILITY_TEXT_INDEX.identities;
 
-// Races from WoW RPG
-export const RACES = [
-  "Człowiek", // Human
-  "Krasnolud", // Dwarf
-  "Gnom", // Gnome
-  "Nocny Elf", // Night Elf
-  "Draenei",
-  "Worgen",
-  "Ork", // Orc
-  "Goblin",
-  "Tauren",
-  "Troll",
-  "Nieumarły", // Undead
-  "Elf Krwi", // Blood Elf
-  "Pandaren",
-] as const;
-
-export type Race = (typeof RACES)[number];
-
 export type RaceId = `race:${string}`;
-
-// Classes
-export const CLASSES = [
-  "Wojownik", // Warrior
-  "Paladyn", // Paladin
-  "Łowca", // Hunter
-  "Łotrzyk", // Rogue
-  "Kapłan", // Priest
-  "Szaman", // Shaman
-  "Mag", // Mage
-  "Czarnoksiężnik", // Warlock
-  "Mnich", // Monk
-  "Druid",
-  "Łowca Demonów", // Demon Hunter
-  "Rycerz Śmierci", // Death Knight
-  "Majster", // Tinker
-] as const;
-
-export type Class = (typeof CLASSES)[number];
 
 export type ClassId = `class:${string}`;
 
@@ -113,8 +75,6 @@ export const ABILITY_SCHOOL_ID = {
 export type AbilitySchoolId =
   (typeof ABILITY_SCHOOL_ID)[keyof typeof ABILITY_SCHOOL_ID];
 
-const ABILITY_SCHOOL_ID_SET = new Set<string>(Object.values(ABILITY_SCHOOL_ID));
-
 export const isRaceId = (value: string): value is RaceId =>
   value.startsWith("race:") && CHARACTER_IDENTITIES[value]?.kind === "race";
 
@@ -127,9 +87,6 @@ export const isClassPathId = (value: string): value is ClassPathId =>
 
 export const isOriginId = (value: string): value is OriginId =>
   value.startsWith("origin:") && CHARACTER_IDENTITIES[value]?.kind === "origin";
-
-export const isAbilitySchoolId = (value: string): value is AbilitySchoolId =>
-  ABILITY_SCHOOL_ID_SET.has(value);
 
 // Size categories
 export const SIZES = [

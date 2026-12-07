@@ -20,7 +20,6 @@ import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import { type Character, createDefaultCharacter } from "@/types/character";
 import {
   CHARACTERISTICS,
-  CHARACTERISTIC_NAMES,
   type Characteristic,
   type ClassId,
   type ClassPathId,
@@ -34,12 +33,6 @@ import { choiceKey } from "@wrpg/handbook";
 export const BASE_CHARACTERISTIC_POOL = [
   14, 16, 18, 18, 20, 20, 22, 22, 24,
 ] as const;
-
-export const statLabel = (stat: string, bonus: number): string => {
-  const name = CHARACTERISTIC_NAMES[stat as Characteristic] ?? stat;
-  const sign = bonus >= 0 ? "+" : "";
-  return `${stat} (${name}) ${sign}${bonus}`;
-};
 
 export type BaseCharacteristics = Record<Characteristic, number>;
 

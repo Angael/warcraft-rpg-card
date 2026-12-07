@@ -2,7 +2,7 @@
  * Why: a character on the `/` roster as a small banner card: class art strip, portrait (own picture, else the
  * race portrait, else the initial), class crest, name, race · class and last save. Clicking it opens / loads
  * the character; cloud saves can be deleted from the corner.
- * Use in: CharacterRoster. The plain row for pickers (wizard import panels) stays CharacterRow.
+ * Use in: CharacterRoster.
  * Keep out: loading/import logic; callers pass `onSelect` / `onDelete`.
  */
 import {
