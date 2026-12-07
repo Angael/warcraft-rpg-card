@@ -32,6 +32,7 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 
 ## Canonical sources
 - Rules (races, origins, classes, paths, talents, abilities, grants): `packages/handbook` only. There is no v1 rule data in the app any more.
+- Rule text, stat formulas and rule tables on the sheet (tooltips, BUM, skill prices, starter weapon stats): read them with `src/lib/handbookRules.ts`, never retype them. A number the handbook only gives in prose may be typed in code, with its sentence checked in `handbookRules.test.ts`.
 - Runtime engine: `src/domain/engine/derive.ts` (inputs in `inputs.ts`); path levels/talent tiers: `src/domain/engine/progression.ts`.
 - Ability text/price/requirements: `src/domain/abilities/handbookAbilities.ts`; buy book access: `src/domain/abilities/abilityBook.ts`.
 - Creation options (races/origins/classes/paths): `src/domain/character/creationOptions.ts`; starter kits (app data, the handbook only has prose): `src/data/starterKits.ts`.
@@ -39,7 +40,7 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 - v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/`. Migrator-only; never import them from sheet code, never regenerate them.
 
 ## ID-first rules (strict)
-- Use ID types from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`, `AbilitySchoolId`); they are handbook entry ids (`race:…`, `class:…`, `abilitySchool:…`).
+- Use ID types from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`) and `HandbookSchoolId` from `src/domain/engine/derive.ts`; they are handbook entry ids (`race:…`, `class:…`, `abilitySchool:…`).
 - Persist/use IDs, not labels; no name-keyed fallbacks unless explicitly requested.
 - Never rename an existing persisted ID/key (handbook entry ids, `grantChoices` keys, `skillKey`). Changing labels is safe; changing persisted IDs corrupts save compatibility.
 - Avoid `Record<string, ...>` for race/origin/class/school maps; use typed records.
