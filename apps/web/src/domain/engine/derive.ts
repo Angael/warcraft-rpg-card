@@ -316,9 +316,35 @@ const withCustomSkillRanks = (
   return result;
 };
 
-export const derive = (inputs: EngineInputs): DerivedCharacter => {
-  const unresolvedChoices: string[] = [];
+/** The grant walk of a character's choices, without deriving the sheet (choice slots, pending picks). */
+export const walkInputs = (inputs: EngineInputs) => {
+  const unresolved: string[] = [];
   const bought = new Set(inputs.boughtAbilityIds);
+  // Owned outside the handbook grants: bought and v1 legacy ownership. They
+  // join the walk under their own id (their own grants, e.g. a bought
+  // ability's skill rank).
+  const owned = [...new Set([...bought, ...(inputs.customAbilityIds ?? [])])];
+  // Path options and talents reach the walk only through their pick, so that
+  // removing the pick removes their grants even while a save still lists them.
+  const ownedHandbookIds = owned.filter((id) => !PICKED_ENTRY.test(id));
+  const { entries, picked } = grantedHandbookEntries(
+    inputs,
+    ownedHandbookIds,
+    unresolved,
+  );
+  const walked = walkGrants(entries, inputs.grantChoices, inputs.level, bought);
+  return { bought, picked, unresolved, walked };
+};
+
+export const derive = (inputs: EngineInputs): DerivedCharacter => {
+  // Handbook grants (skills, numeric bonuses, abilities, unlocks) come from one
+  // walk of the character's choices; modifiers go on top afterwards.
+  const {
+    bought,
+    picked,
+    unresolved: unresolvedChoices,
+    walked,
+  } = walkInputs(inputs);
 
   const statGrants = Object.fromEntries(
     CHARACTERISTICS.map((stat) => [stat, emptyBreakdown()]),
@@ -345,26 +371,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     }
     return breakdown;
   };
-  // Handbook grants (skills, numeric bonuses, abilities, unlocks) come from one
-  // walk of the character's choices; modifiers go on top afterwards.
-  // Owned outside the handbook grants: bought and v1 legacy ownership. They
-  // join the walk under their own id (their own grants, e.g. a bought
-  // ability's skill rank).
-  const owned = [...new Set([...bought, ...(inputs.customAbilityIds ?? [])])];
-  // Path options and talents reach the walk only through their pick, so that
-  // removing the pick removes their grants even while a save still lists them.
-  const ownedHandbookIds = owned.filter((id) => !PICKED_ENTRY.test(id));
-  const { entries: handbookEntries, picked } = grantedHandbookEntries(
-    inputs,
-    ownedHandbookIds,
-    unresolvedChoices,
-  );
-  const walked = walkGrants(
-    handbookEntries,
-    inputs.grantChoices,
-    inputs.level,
-    bought,
-  );
   const unlocks = collectUnlocks(walked.grants);
 
   const abilities: Record<string, DerivedAbility> = {};

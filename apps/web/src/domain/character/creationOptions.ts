@@ -1,12 +1,16 @@
 /**
  * Why: what the creation wizard offers, read from the handbook only: race, origin, class and path
- * lists (eager identity index), the picks their grants ask for (HANDBOOK_GRANTS `choice` grants on the
+ * lists (eager identity index), the picks their grants ask for at level 1 (choices on the
  * entry and on the abilities it gives, e.g. the class "+2 STA lub +2 CHA" or the Zandalari Loa),
  * and the starting size from the entries' "Rozmiar" field.
  * Use in: the creation wizard and creation.ts.
  * Keep out: grant effects (derive() applies them) and rendering.
  */
-import { handbookGrantsFor } from "@/domain/engine/handbookGrants";
+import {
+  type ActiveChoice,
+  handbookGrantsFor,
+  walkGrants,
+} from "@/domain/engine/handbookGrants";
 import {
   classPathIdsForClass,
   classPathName,
@@ -23,7 +27,7 @@ import {
   isOriginId,
   isRaceId,
 } from "@/types/enums";
-import { type Grant, type LabeledFields, choiceKey } from "@wrpg/handbook";
+import type { LabeledFields } from "@wrpg/handbook";
 
 export interface IdentityOption<Id extends string = string> {
   id: Id;
@@ -65,48 +69,54 @@ export const pathOptionsOf = (classId: string): IdentityOption<ClassPathId>[] =>
 export const identityName = (id: string): string =>
   CHARACTER_IDENTITIES[id]?.name ?? "";
 
-/** A pick a creation entry's grants ask for, saved as `grantChoices[key] = optionId`. */
-export interface CreationChoice {
-  /** `choiceKey(ownerId, choiceId)`. */
-  key: string;
-  /** The race/origin/class, or the ability it gives, that holds the choice. */
-  ownerId: string;
-  choiceId: string;
-  optionIds: string[];
-}
+/**
+ * The picks the given race, origin and class ask for at creation (level 1): their own choices and
+ * those of the abilities they give. Only picks of choices that are open themselves count for `when`,
+ * so a later-level pick or one of another race never opens a choice here.
+ */
+export const creationChoices = (
+  entryIds: readonly string[],
+  picks: Readonly<Record<string, string>> = {},
+): ActiveChoice[] => {
+  const entries = entryIds
+    .filter(Boolean)
+    .map((id) => ({ sourceId: id, entryId: id, order: 0 }));
+  let counted: Record<string, string> = {};
+  for (;;) {
+    const { choices } = walkGrants(entries, counted, 1);
+    const next = Object.fromEntries(
+      choices.flatMap(({ key }) => (picks[key] ? [[key, picks[key]]] : [])),
+    );
+    if (Object.keys(next).length <= Object.keys(counted).length) return choices;
+    counted = next;
+  }
+};
 
-const choicesOn = (ownerId: string): CreationChoice[] =>
-  handbookGrantsFor(ownerId).flatMap((grant: Grant) =>
-    grant.kind === "choice"
-      ? [
-          {
-            key: choiceKey(ownerId, grant.id),
-            ownerId,
-            choiceId: grant.id,
-            optionIds: grant.options.map((option) => option.id),
-          },
-        ]
-      : [],
+/** The creation picks shown with one entry; `entryIds` are all the identities picked so far. */
+export const creationChoicesOf = (
+  entryId: string,
+  picks: Readonly<Record<string, string>> = {},
+  entryIds: readonly string[] = [entryId],
+): ActiveChoice[] =>
+  creationChoices(entryIds, picks).filter(
+    ({ root }) => root.entryId === entryId,
   );
-
-/** The picks a race, origin or class needs at creation: its own choices and those of its abilities. */
-export const creationChoicesOf = (entryId: string): CreationChoice[] =>
-  entryId
-    ? [
-        ...choicesOn(entryId),
-        ...handbookGrantsFor(entryId).flatMap((grant) =>
-          grant.kind === "ability" ? choicesOn(grant.abilityId) : [],
-        ),
-      ]
-    : [];
 
 /** Default picks for a class: the first option of each choice (race choices stay open). */
-export const defaultClassChoices = (classId: string): Record<string, string> =>
-  Object.fromEntries(
-    creationChoicesOf(classId).flatMap((choice) =>
-      choice.optionIds[0] ? [[choice.key, choice.optionIds[0]]] : [],
-    ),
-  );
+export const defaultClassChoices = (
+  classId: string,
+): Record<string, string> => {
+  const picks: Record<string, string> = {};
+  for (;;) {
+    const open = creationChoices([classId], picks).flatMap(({ key, grant }) =>
+      grant.kind === "choice" && !picks[key] && grant.options[0]
+        ? [[key, grant.options[0].id] as const]
+        : [],
+    );
+    if (open.length === 0) return picks;
+    for (const [key, optionId] of open) picks[key] = optionId;
+  }
+};
 
 /** Free PU on basic skills a class starts with (HANDBOOK_GRANTS `points`/`freeBasicPu`). */
 export const classFreeBasicPu = (classId: string): number =>

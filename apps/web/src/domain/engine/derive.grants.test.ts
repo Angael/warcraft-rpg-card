@@ -81,8 +81,9 @@ describe("conditional grants", () => {
     ];
     const picks = { [key]: "one" };
 
-    expect(walkGrants(entries, picks, 4)).toEqual({
+    expect(walkGrants(entries, picks, 4)).toMatchObject({
       grants: [],
+      choices: [],
       pendingChoices: [],
       unresolvedPicks: [],
     });

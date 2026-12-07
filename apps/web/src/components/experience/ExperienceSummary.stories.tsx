@@ -70,7 +70,11 @@ export const OverspentPu: Story = {
 
 export const PendingDecisions: Story = {
   decorators: column,
-  args: { pendingPathDecisions: 2, pendingTalentDecisions: 5 },
+  args: {
+    pendingPathDecisions: 2,
+    pendingTalentDecisions: 5,
+    pendingStartingDecisions: 1,
+  },
 };
 
 /** Every to-do at once (wrapping check). */

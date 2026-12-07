@@ -20,6 +20,7 @@ import {
   recommendedCharacteristics,
 } from "@/domain/character/creation";
 import {
+  creationChoices,
   creationChoicesOf,
   defaultClassChoices,
   pathOptionsOf,
@@ -35,11 +36,6 @@ import type { IdentityProse } from "./creation/IdentityDetails";
 interface CharacterCreationWizardProps {
   onComplete: () => void;
 }
-
-const hasOpenPick = (
-  entryId: string,
-  picks: Readonly<Record<string, string>>,
-) => creationChoicesOf(entryId).some((choice) => !picks[choice.key]);
 
 export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   onComplete,
@@ -98,22 +94,27 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   // Only picks of the current race, origin and class are saved.
   const grantChoices = useMemo(() => {
-    const keys = [raceId, originId, classId].flatMap((id) =>
-      creationChoicesOf(id).map((choice) => choice.key),
+    const keys = creationChoices([raceId, originId, classId], picks).map(
+      (choice) => choice.key,
     );
     return Object.fromEntries(
       keys.flatMap((key) => (picks[key] ? [[key, picks[key]]] : [])),
     );
   }, [raceId, originId, classId, picks]);
 
+  const hasOpenPick = (entryId: string) =>
+    creationChoicesOf(entryId, picks, [raceId, originId, classId]).some(
+      (choice) => !picks[choice.key],
+    );
+
   const canGoNext = (step: number): boolean => {
     switch (step) {
       case 0:
-        return raceId !== "" && !hasOpenPick(raceId, picks);
+        return raceId !== "" && !hasOpenPick(raceId);
       case 1:
-        return !originId || !hasOpenPick(originId, picks);
+        return !originId || !hasOpenPick(originId);
       case 2:
-        return classId !== "" && !hasOpenPick(classId, picks);
+        return classId !== "" && !hasOpenPick(classId);
       case 3:
         return pathOptionsOf(classId).length === 0 || pathId !== "";
       case 4:

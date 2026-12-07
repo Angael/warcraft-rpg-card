@@ -125,8 +125,47 @@ export interface ReachedGrant {
   grant: Exclude<Grant, { kind: "choice" } | TalentProgressionGrant>;
 }
 
+/** What a grant's `when` is judged against. */
+export interface GrantContext {
+  level: number;
+  /** Entries the character has, and bought ability ids. */
+  ownedIds: ReadonlySet<string>;
+  picks: Readonly<Record<string, string>>;
+}
+
+/** Whether a grant's `when` holds (the only implementation; the UI reads it through the walk). */
+export const grantApplies = (
+  when: GrantCondition | undefined,
+  { level, ownedIds, picks }: GrantContext,
+): boolean =>
+  !when ||
+  ((when.level === undefined || level >= when.level) &&
+    (when.has === undefined || ownedIds.has(when.has)) &&
+    (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
+    (when.notPick === undefined ||
+      (picks[when.notPick.key] !== undefined &&
+        picks[when.notPick.key] !== when.notPick.option)));
+
+/** A choice the character has now (its `when` holds), picked or not. */
+export interface ActiveChoice {
+  /** `choiceKey(entryId, grant.id)`. */
+  key: string;
+  /** The entry whose grants hold the choice. */
+  entryId: string;
+  /** The character's own entry that leads to it (a race for a race ability's choice). */
+  root: GrantedEntry;
+  grant: Extract<Grant, { kind: "choice" | "characteristicChoice" }>;
+  /** The stored pick. */
+  pick: string | undefined;
+}
+
 export interface WalkResult {
   grants: ReachedGrant[];
+  /** Every active choice, once, in reach order. */
+  choices: ActiveChoice[];
+  /** Every entry whose own grants count. */
+  reachedIds: ReadonlySet<string>;
+  context: GrantContext;
   /** Choices with no pick yet (`<entryId>/<choiceId>`). */
   pendingChoices: string[];
   /** Picks for no granted choice or no option ("<choiceKey>:<pick>"). */
@@ -147,33 +186,33 @@ export const walkGrants = (
   /** Abilities the character owns outside grants (bought): an `abilityOrPoints` gives PU. */
   boughtIds: ReadonlySet<string> = new Set(),
 ): WalkResult => {
-  const result: WalkResult = {
-    grants: [],
-    pendingChoices: [],
-    unresolvedPicks: [],
-  };
   const seen = new Set<string>();
   const usedPicks = new Set<string>();
   const ownedIds = new Set([
     ...entries.map(({ entryId }) => entryId),
     ...boughtIds,
   ]);
-  const matches = (when: GrantCondition | undefined): boolean =>
-    !when ||
-    ((when.level === undefined || level >= when.level) &&
-      (when.has === undefined || ownedIds.has(when.has)) &&
-      (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
-      (when.notPick === undefined ||
-        (picks[when.notPick.key] !== undefined &&
-          picks[when.notPick.key] !== when.notPick.option)));
+  const context: GrantContext = { level, ownedIds, picks };
+  const result: WalkResult = {
+    grants: [],
+    choices: [],
+    reachedIds: seen,
+    context,
+    pendingChoices: [],
+    unresolvedPicks: [],
+  };
+  const matches = (when: GrantCondition | undefined) =>
+    grantApplies(when, context);
   // "The ability, or PU if you already own it": judged after the walk (see below).
   const deferred: Array<{
+    root: GrantedEntry;
     sourceId: string;
     entryId: string;
     order: number;
     grant: Extract<Grant, { kind: "abilityOrPoints" }>;
   }> = [];
   const reach = (
+    root: GrantedEntry,
     sourceId: string,
     entryId: string,
     sourceOrder: number,
@@ -186,12 +225,19 @@ export const walkGrants = (
     }
     const order = Math.max(sourceOrder, grant.when?.level ?? sourceOrder);
     if (grant.kind === "abilityOrPoints") {
-      deferred.push({ sourceId, entryId, order, grant });
+      deferred.push({ root, sourceId, entryId, order, grant });
       return;
     }
     // "+N do wybranej Cechy": its pick is stored like a choice's; no pick, no bonus.
     if (grant.kind === "characteristicChoice") {
       const pickKey = choiceKey(entryId, grant.id);
+      result.choices.push({
+        key: pickKey,
+        entryId,
+        root,
+        grant,
+        pick: picks[pickKey],
+      });
       if (picks[pickKey] === undefined) {
         result.pendingChoices.push(pickKey);
         return;
@@ -200,9 +246,14 @@ export const walkGrants = (
     }
     result.grants.push({ sourceId, entryId, order, grant });
     if (grant.kind === "ability")
-      visit(grant.abilityId, grant.abilityId, order);
+      visit(root, grant.abilityId, grant.abilityId, order);
   };
-  const visit = (sourceId: string, entryId: string, order: number) => {
+  const visit = (
+    root: GrantedEntry,
+    sourceId: string,
+    entryId: string,
+    order: number,
+  ) => {
     if (seen.has(entryId)) return;
     seen.add(entryId);
     for (const grant of handbookGrantsFor(entryId)) {
@@ -213,20 +264,20 @@ export const walkGrants = (
       )
         continue;
       if (grant.kind !== "choice") {
-        reach(sourceId, entryId, order, grant);
+        reach(root, sourceId, entryId, order, grant);
         continue;
       }
       const pickKey = choiceKey(entryId, grant.id);
       const pick = picks[pickKey];
+      // Picks inside an inactive choice or another option stay saved for when it comes back.
+      for (const inner of grant.options.flatMap((option) => option.grants))
+        if (inner.kind === "characteristicChoice")
+          usedPicks.add(choiceKey(entryId, inner.id));
       if (!matches(grant.when)) {
         usedPicks.add(pickKey);
-        for (const inner of grant.options.find(({ id }) => id === pick)
-          ?.grants ?? []) {
-          if (inner.kind === "characteristicChoice")
-            usedPicks.add(choiceKey(entryId, inner.id));
-        }
         continue;
       }
+      result.choices.push({ key: pickKey, entryId, root, grant, pick });
       if (pick === undefined) {
         result.pendingChoices.push(pickKey);
         continue;
@@ -236,7 +287,7 @@ export const walkGrants = (
       usedPicks.add(pickKey);
       const choiceOrder = Math.max(order, grant.when?.level ?? order);
       for (const inner of option.grants)
-        reach(sourceId, entryId, choiceOrder, inner);
+        reach(root, sourceId, entryId, choiceOrder, inner);
     }
   };
   const alternatives = new Set(
@@ -244,7 +295,8 @@ export const walkGrants = (
       .filter(({ alternative }) => alternative)
       .map(({ entryId }) => entryId),
   );
-  for (const { sourceId, entryId, order, alternative } of entries) {
+  for (const root of entries) {
+    const { sourceId, entryId, order, alternative } = root;
     if (alternative) {
       for (const grant of handbookGrantsFor(entryId)) {
         if (
@@ -254,10 +306,10 @@ export const walkGrants = (
         )
           continue;
         for (const inner of grant.grants)
-          reach(sourceId, entryId, grant.level, inner);
+          reach(root, sourceId, entryId, grant.level, inner);
       }
     } else if (!ENTRY_GRANTED_ABILITIES.has(entryId)) {
-      visit(sourceId, entryId, order ?? 0);
+      visit(root, sourceId, entryId, order ?? 0);
       if (!alternatives.has(entryId)) {
         for (const grant of handbookGrantsFor(entryId)) {
           if (grant.kind !== "talentAlternative") continue;
@@ -284,7 +336,7 @@ export const walkGrants = (
         reached.order <= order,
     );
   deferred.sort((a, b) => a.order - b.order);
-  for (const { sourceId, entryId, order, grant } of deferred) {
+  for (const { root, sourceId, entryId, order, grant } of deferred) {
     if (ownedAt(grant.abilityId, order, entryId))
       result.grants.push({
         sourceId,
@@ -299,7 +351,7 @@ export const walkGrants = (
         order,
         grant: { kind: "ability", abilityId: grant.abilityId },
       });
-      visit(grant.abilityId, grant.abilityId, order);
+      visit(root, grant.abilityId, grant.abilityId, order);
     }
   }
   // A pick for an option or a choice the character doesn't have (rule data

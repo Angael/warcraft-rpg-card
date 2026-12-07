@@ -7,7 +7,7 @@
  * While shown it publishes `--pu-dock-space` on <html> so the sticky sidebar can keep its last item clear.
  * Use in: SheetView only. Keep out: PU maths (calculatePuPools), the breakdown itself (SkillPointsPanel).
  */
-import { progressionOf } from "@/domain/engine/progression";
+import { openDecisions } from "@/domain/character/grantPicks";
 import { calculateAbilityPuPools, calculatePuPools } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
 import { useEffect, useMemo } from "react";
@@ -27,10 +27,8 @@ export function PuDock() {
       ),
     [character],
   );
-  const progression = progressionOf(character);
-  const pendingClassChoices =
-    progression.pendingPathLevelIds.length +
-    progression.pendingTalentLevels.length;
+  const open = useMemo(() => openDecisions(character), [character]);
+  const pendingClassChoices = open.path + open.talent + open.starting;
   const visible = general !== 0 || basic !== 0 || abilities !== 0;
 
   useEffect(() => {
