@@ -48,6 +48,7 @@ const data: PathFile = {
               kind: "skillRank",
               skillId: "skill:wyczucie_aury",
               rank: 2,
+              firstRank: 2,
             },
           ],
         },

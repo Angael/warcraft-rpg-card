@@ -55,6 +55,7 @@ const data: PathFile = {
               kind: "skillRank",
               skillId: "skill:parada",
               rank: 2,
+              firstRank: 2,
             },
             {
               kind: "characteristic",
@@ -76,6 +77,7 @@ const data: PathFile = {
               kind: "skillRank",
               skillId: "skill:wytrzymalosc",
               rank: 2,
+              firstRank: 2,
             },
             {
               kind: "characteristic",
@@ -97,6 +99,7 @@ const data: PathFile = {
               kind: "skillRank",
               skillId: "skill:sztuki_walki",
               rank: 2,
+              firstRank: 2,
             },
             {
               kind: "characteristic",
