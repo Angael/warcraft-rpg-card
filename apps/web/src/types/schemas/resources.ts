@@ -1,38 +1,30 @@
-import { type } from "arktype";
-
 // Resource with current/max values
-export const resourceSchema = type({
-  current: "number>=0",
-  max: "number>=0",
-});
+export interface Resource {
+  current: number;
+  max: number;
+}
 
-export type Resource = typeof resourceSchema.infer;
-
-export const namedResourceSchema = type({
-  name: "string",
-  current: "number>=0",
-  max: "number>=0",
-});
-
-export type NamedResource = typeof namedResourceSchema.infer;
+export interface NamedResource {
+  name: string;
+  current: number;
+  max: number;
+}
 
 // All character resources
-export const resourcesSchema = type({
-  health: resourceSchema, // Zdrowie (Health Points)
-  energy: resourceSchema, // Energia (Energy Points)
-  energyName: "string", // Energia / Gniew (manual override allowed)
-  stamina: resourceSchema, // Kondycja (Stamina Points)
-  maxHealthBonus: "number", // Stały bonus do maksymalnego Życia
-  maxEnergyBonus: "number", // Stały bonus do maksymalnej Energii
-  maxStaminaBonus: "number", // Stały bonus do maksymalnej Kondycji
-  preparationPoints: "number>=0", // Punkty Przygotowania
-  destinyPoints: "number>=0", // Punkty Przeznaczenia
-  maxPreparationPoints: "number>=0", // Maksymalna liczba Punktów Przygotowania
-  maxDestinyPoints: "number>=0", // Maksymalna liczba Punktów Przeznaczenia
-  other: namedResourceSchema, // Inny zasób użytkownika
-});
-
-export type Resources = typeof resourcesSchema.infer;
+export interface Resources {
+  health: Resource; // Zdrowie (Health Points)
+  energy: Resource; // Energia (Energy Points)
+  energyName: string; // Energia / Gniew (manual override allowed)
+  stamina: Resource; // Kondycja (Stamina Points)
+  maxHealthBonus: number; // Stały bonus do maksymalnego Życia
+  maxEnergyBonus: number; // Stały bonus do maksymalnej Energii
+  maxStaminaBonus: number; // Stały bonus do maksymalnej Kondycji
+  preparationPoints: number; // Punkty Przygotowania
+  destinyPoints: number; // Punkty Przeznaczenia
+  maxPreparationPoints: number; // Maksymalna liczba Punktów Przygotowania
+  maxDestinyPoints: number; // Maksymalna liczba Punktów Przeznaczenia
+  other: NamedResource; // Inny zasób użytkownika
+}
 
 // Helper to create default resources
 export const createDefaultResources = (): Resources => ({

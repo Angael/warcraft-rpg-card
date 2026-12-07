@@ -1,34 +1,26 @@
-import { type } from "arktype";
-
 // Armor piece
-export const armorPieceSchema = type({
-  slot: "string", // e.g., "Głowa", "Tors", "Ręce"
-  name: "string",
-  armorValue: "number>=0",
-  weight: "number>=0",
-  notes: "string",
-});
-
-export type ArmorPiece = typeof armorPieceSchema.infer;
+export interface ArmorPiece {
+  slot: string; // e.g., "Głowa", "Tors", "Ręce"
+  name: string;
+  armorValue: number;
+  weight: number;
+  notes: string;
+}
 
 // General item
-export const itemSchema = type({
-  name: "string",
-  quantity: "number>=0",
-  weight: "number>=0",
-  description: "string",
-});
-
-export type Item = typeof itemSchema.infer;
+export interface Item {
+  name: string;
+  quantity: number;
+  weight: number;
+  description: string;
+}
 
 // Currency
-export const currencySchema = type({
-  gold: "number>=0",
-  silver: "number>=0",
-  copper: "number>=0",
-});
-
-export type Currency = typeof currencySchema.infer;
+export interface Currency {
+  gold: number;
+  silver: number;
+  copper: number;
+}
 
 // Equipment type
 export interface Equipment {
