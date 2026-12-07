@@ -110,6 +110,16 @@ const data: PathFile = {
           text: "jeśli masz przynajmniej 50 punktów [[Szaleństwa|keyword:szalenstwo]], twoje zdolności leczące wyprowadzone w zakresie trafienia krytycznego przywrócą 150% Życia. Po osiągnięciu poziomu 16-tego tracisz dostęp do zdolności z księgi Światła Kapłana. PU użyte do wykupienia zdolności z tejże Księgi zostaną zrefundowane. „Uderzenie Umysłu” i „Pocisk Pustki” wyrzucone w zakresie trafienia krytycznego wywołają test na „Ogłuszenie (0)”.",
           classPathId: "classPath:kaplan:kultysta_przedwiecznych_bogow",
           level: 7,
+          grants: [
+            {
+              kind: "schoolLoss",
+              schoolId: "abilitySchool:swiatlo_kaplana",
+              refund: true,
+              when: {
+                level: 16,
+              },
+            },
+          ],
         },
         {
           id: "pathOption:kaplan:kultysta_przedwiecznych_bogow:7:szepty_cieni",

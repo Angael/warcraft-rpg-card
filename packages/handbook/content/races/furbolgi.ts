@@ -68,6 +68,47 @@ const data: RaceFile = {
       name: "Dar Ursola",
       page: 44,
       text: "zyskujesz 2 PU do wydania na zdolności 1-wszego Kręgu z jednej z poniższych Ksiąg: „Ziemi” Szamana, „Odnowienia” Druida lub „Cienia” Kapłana. Na poziomie 10-tym, możesz otrzymać jedną zdolność aktywną 2-giego Kręgu z tej samej Księgi. Jeśli nie masz dostępu do zasobów Energii, twoja Energia równa jest 6+1/5 poziomu.",
+      grants: [
+        {
+          kind: "choice",
+          id: "ksiega",
+          options: [
+            {
+              id: "ziemia",
+              grants: [
+                {
+                  kind: "abilityPoints",
+                  amount: 2,
+                  schoolIds: ["abilitySchool:ziemia"],
+                  maxCircle: 1,
+                },
+              ],
+            },
+            {
+              id: "odnowienie",
+              grants: [
+                {
+                  kind: "abilityPoints",
+                  amount: 2,
+                  schoolIds: ["abilitySchool:odnowienie"],
+                  maxCircle: 1,
+                },
+              ],
+            },
+            {
+              id: "cien",
+              grants: [
+                {
+                  kind: "abilityPoints",
+                  amount: 2,
+                  schoolIds: ["abilitySchool:cien"],
+                  maxCircle: 1,
+                },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
       id: "ability:furbolgi:dar_ursoca",

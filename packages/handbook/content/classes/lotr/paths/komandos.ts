@@ -57,6 +57,11 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:strzelectwo",
             },
+            {
+              kind: "abilityPoints",
+              amount: 1,
+              schoolIds: ["abilitySchool:strzelectwo"],
+            },
           ],
         },
         {
@@ -109,6 +114,11 @@ const data: PathFile = {
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:magia_uniwersalna",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:magia_uniwersalna"],
             },
           ],
         },

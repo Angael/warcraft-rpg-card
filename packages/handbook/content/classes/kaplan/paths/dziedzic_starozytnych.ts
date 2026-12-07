@@ -71,6 +71,11 @@ const data: PathFile = {
               schoolId: "abilitySchool:odnowienie",
               maxCircle: 1,
             },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:odnowienie"],
+            },
           ],
         },
         {
@@ -161,6 +166,11 @@ const data: PathFile = {
               schoolId: "abilitySchool:cierpienie",
               maxCircle: 1,
             },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:cierpienie",
+              note: "Współczynniki z Inteligencji (INT) tej księgi zostają zamienione na wartości Ducha (SPT).",
+            },
           ],
         },
         {
@@ -243,6 +253,14 @@ const data: PathFile = {
               stat: "STA",
               amount: 4,
             },
+            {
+              kind: "resourceMax",
+              resource: "preparationPoints",
+              amount: 1,
+              when: {
+                has: "pathOption:kaplan:dziedzic_starozytnych:1:opiekun_kolebki",
+              },
+            },
           ],
         },
         {
@@ -263,6 +281,30 @@ const data: PathFile = {
               kind: "characteristic",
               stat: "SPT",
               amount: 3,
+            },
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 10,
+              when: {
+                has: "pathOption:kaplan:dziedzic_starozytnych:1:akolita_starozytnych",
+              },
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:zniszczenie",
+              maxCircle: 1,
+              when: {
+                has: "pathOption:kaplan:dziedzic_starozytnych:1:straznik_zniszczenia",
+              },
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:zniszczenie",
+              note: "jednak typ obrażeń zdolności w niej zawartych zmienia się na „Cień”.",
+              when: {
+                has: "pathOption:kaplan:dziedzic_starozytnych:1:straznik_zniszczenia",
+              },
             },
           ],
         },

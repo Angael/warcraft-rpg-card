@@ -52,6 +52,16 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:demonologia",
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:demonologia"],
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:odnowienie",
+              note: "Zdolności leczące z Księgi Odnowienia zamiast uzdrawiać, zadają obrażenia, a użycia niebitewne zdolności z tej księgi przynoszą odwrotny skutek.",
+            },
           ],
         },
         {
@@ -189,6 +199,14 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:cierpienie",
             },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: [
+                "abilitySchool:zniszczenie",
+                "abilitySchool:cierpienie",
+              ],
+            },
           ],
         },
         {
@@ -208,6 +226,11 @@ const data: PathFile = {
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:cien",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:cien"],
             },
           ],
         },

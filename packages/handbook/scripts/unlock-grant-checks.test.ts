@@ -485,3 +485,85 @@ test("school chance accepts a bonus to all abilities of the stated book", () => 
     /no clause speaks of success chance with \+5/,
   );
 });
+
+test("circle III accepts the ordinal after the circle noun", () => {
+  const grant = {
+    kind: "schoolCircle",
+    schoolId: "abilitySchool:rownowaga",
+    circle: 3,
+  };
+  assert.deepEqual(
+    check(option("Zyskujesz dostęp do kręgu trzeciego Księgi Równowagi."), [
+      grant,
+    ]),
+    [],
+  );
+  assert.match(
+    check(option("Zyskujesz dostęp do kręgu drugiego Księgi Równowagi."), [
+      grant,
+    ]).join(),
+    /never names circle III/,
+  );
+});
+
+test("circle III accepts the dotted numeral immediately before the circle noun", () => {
+  const grant = {
+    kind: "schoolCircle",
+    schoolId: "abilitySchool:rownowaga",
+    circle: 3,
+  };
+  assert.deepEqual(
+    check(option("Zyskujesz dostęp do zdolności 3. Kręgu Równowagi."), [grant]),
+    [],
+  );
+  assert.match(
+    check(option("Zyskujesz dostęp do 3. Równowaga daje Krąg II."), [
+      grant,
+    ]).join(),
+    /never names circle III/,
+  );
+});
+
+test("school loss accepts an explicit prohibition on using its abilities", () => {
+  const grant = { kind: "schoolLoss", schoolId: "abilitySchool:rownowaga" };
+  assert.deepEqual(
+    check(
+      option("Uniemożliwia Ci korzystanie ze zdolności Księgi Równowagi."),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(option("Umożliwia Ci korzystanie ze zdolności Księgi Równowagi."), [
+      grant,
+    ]).join(),
+    /never speaks of losing it/,
+  );
+});
+
+test("ability-or-points accepts a refund for an ability the character already has", () => {
+  const grant = {
+    kind: "abilityOrPoints",
+    abilityId: "ability:odnowienie:orzezwienie",
+    pool: "generalPu",
+    amount: 2,
+  };
+  assert.deepEqual(
+    check(
+      option(
+        "Postać zyskuje zdolność „Orzeźwienie” (jeśli ją posiada, refunduje 2 PU).",
+      ),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(
+      option(
+        "Postać zyskuje zdolność „Orzeźwienie” (jeśli jej potrzebuje, refunduje 2 PU).",
+      ),
+      [grant],
+    ).join(),
+    /condition/,
+  );
+});

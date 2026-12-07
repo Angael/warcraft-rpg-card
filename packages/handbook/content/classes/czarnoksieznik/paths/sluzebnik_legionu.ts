@@ -261,6 +261,21 @@ const data: PathFile = {
               pool: "generalPu",
               amount: 3,
             },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:zniszczenie",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:demonologia",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:cierpienie",
+              circle: 3,
+            },
           ],
           requirementRules: [
             [

@@ -52,6 +52,11 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:zakazana_ksiega_nekromancji",
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:zakazana_ksiega_nekromancji"],
+            },
           ],
         },
         {

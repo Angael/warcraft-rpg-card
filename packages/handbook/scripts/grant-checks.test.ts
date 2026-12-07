@@ -486,3 +486,79 @@ test("grant conditions check stated levels and existing entries, keys and option
     /choice reward\/a: when.level/,
   );
 });
+
+test("statStated: two named characteristics can share a single increase", () => {
+  const entry = stat(
+    "Spełniony Geniusz",
+    "Po osiągnięciu poziomu 20-tego, Gnom otrzymuje 1 dodatkowy PU, a jego Inteligencja (INT) i Charyzma (CHA) rosną o 2.",
+  );
+  assert.ok(
+    statStated(entry, { kind: "characteristic", stat: "INT", amount: 2 }),
+  );
+  assert.ok(
+    statStated(entry, { kind: "characteristic", stat: "CHA", amount: 2 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "characteristic", stat: "INT", amount: 1 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "characteristic", stat: "SPT", amount: 2 }),
+  );
+});
+
+test("dragon flight grants use only the selected flight's character blessing", () => {
+  const entry = E({
+    id: "ability:smoczy_sluzebnicy:moc_aspektow",
+    kind: "ability",
+    name: "Moc Aspektów",
+    text: "Wybierz Smocze Stado z tabeli, a otrzymasz jego błogosławieństwo postaci.",
+  });
+  const table = E({
+    id: "table:tabela_smoczych_blogoslawienstw",
+    kind: "table",
+    columns: [
+      "Stado",
+      "Błogosławieństwo Postaci",
+      "Błogosławieństwo Zdolności Kapłana",
+    ],
+    rows: [
+      ["Brązowe", "+1 SPT", "+2 INT"],
+      ["Zielone", "+2 SPT", ""],
+    ],
+  });
+  const byId = new Map([
+    [entry.id, entry],
+    [table.id, table],
+  ]);
+  const checkBlessing = (stat: string, amount: number) =>
+    grantIssues(
+      {
+        notGrants: {},
+        grants: {
+          [entry.id]: [
+            {
+              kind: "choice",
+              id: "stado",
+              options: [
+                {
+                  id: "brazowe",
+                  grants: [{ kind: "characteristic", stat, amount }],
+                },
+                { id: "zielone", grants: [] },
+              ],
+            },
+          ],
+        },
+      },
+      byId,
+    );
+  assert.deepEqual(checkBlessing("SPT", 1), []);
+  assert.match(
+    checkBlessing("SPT", 2).join(),
+    /no clause in the text states it/,
+  );
+  assert.match(
+    checkBlessing("INT", 2).join(),
+    /no clause in the text states it/,
+  );
+});

@@ -166,6 +166,131 @@ const data: RaceFile = {
           name: "Metamorfoza",
           page: 38,
           text: "na poziomie 8-mym możesz wybrać jedną metamorfozę z tabeli. Możesz wybrać dodatkową metamorfozę na poziomach 16-tym i 24-tym.",
+          grants: [
+            {
+              kind: "choice",
+              id: "metamorfoza_8",
+              options: [
+                {
+                  id: "skrzydla",
+                  grants: [],
+                },
+                {
+                  id: "gruczoly_adrenaliny",
+                  grants: [],
+                },
+                {
+                  id: "odnoza_skoczne",
+                  grants: [],
+                },
+                {
+                  id: "przedluzone_konczyny_chwytne",
+                  grants: [],
+                },
+                {
+                  id: "oczy_mozaikowe",
+                  grants: [],
+                },
+                {
+                  id: "naturalny_kamuflaz",
+                  grants: [],
+                },
+                {
+                  id: "termowizja",
+                  grants: [],
+                },
+                {
+                  id: "gruczol_jadowy",
+                  grants: [],
+                },
+              ],
+              when: {
+                level: 8,
+              },
+            },
+            {
+              kind: "choice",
+              id: "metamorfoza_16",
+              options: [
+                {
+                  id: "skrzydla",
+                  grants: [],
+                },
+                {
+                  id: "gruczoly_adrenaliny",
+                  grants: [],
+                },
+                {
+                  id: "odnoza_skoczne",
+                  grants: [],
+                },
+                {
+                  id: "przedluzone_konczyny_chwytne",
+                  grants: [],
+                },
+                {
+                  id: "oczy_mozaikowe",
+                  grants: [],
+                },
+                {
+                  id: "naturalny_kamuflaz",
+                  grants: [],
+                },
+                {
+                  id: "termowizja",
+                  grants: [],
+                },
+                {
+                  id: "gruczol_jadowy",
+                  grants: [],
+                },
+              ],
+              when: {
+                level: 16,
+              },
+            },
+            {
+              kind: "choice",
+              id: "metamorfoza_24",
+              options: [
+                {
+                  id: "skrzydla",
+                  grants: [],
+                },
+                {
+                  id: "gruczoly_adrenaliny",
+                  grants: [],
+                },
+                {
+                  id: "odnoza_skoczne",
+                  grants: [],
+                },
+                {
+                  id: "przedluzone_konczyny_chwytne",
+                  grants: [],
+                },
+                {
+                  id: "oczy_mozaikowe",
+                  grants: [],
+                },
+                {
+                  id: "naturalny_kamuflaz",
+                  grants: [],
+                },
+                {
+                  id: "termowizja",
+                  grants: [],
+                },
+                {
+                  id: "gruczol_jadowy",
+                  grants: [],
+                },
+              ],
+              when: {
+                level: 24,
+              },
+            },
+          ],
         },
       ],
     },

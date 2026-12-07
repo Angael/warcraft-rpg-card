@@ -82,7 +82,7 @@ export const namesBook = (
 const ACCESS_WORDING = /dostęp|wykupi|wykupyw|odblok/i;
 const LOSS_WORDING = /trac|utrat/i;
 const CIRCLE_III =
-  /(\bIII\b|\b3\b|3-ciego|trzeci)[^.]{0,20}kręg|kręg\w*\s+(III|3)\b/i;
+  /(\bIII\b|\b3\b|3-ciego|trzeci)[^.]{0,20}kręg|\b3\.\s*kręg|kręg\w*\s+(?:(?:III|3)\b|trzeci\w*)/i;
 const CIRCLE_WORDS: Record<number, RegExp> = {
   0: /\b0\b|zerow/i,
   1: /\b1\b|1-wsz|pierwsz|\bI\b/i,
@@ -285,7 +285,10 @@ export const unlockGrantIssues = (
         );
     }
     if (kind === "schoolLoss") {
-      if (!LOSS_WORDING.test(text))
+      if (
+        !LOSS_WORDING.test(text) &&
+        !/uniemożliwia (?:ci )?korzystanie ze zdolności/i.test(text)
+      )
         issues.push(`schoolLoss ${book.id}: text never speaks of losing it`);
       if (grant.refund !== undefined && grant.refund !== true)
         issues.push(`schoolLoss ${book.id}: refund must be true`);
@@ -412,7 +415,11 @@ export const unlockGrantIssues = (
       issues.push(`${at}: amount must be positive`);
     else if (!new RegExp(`\\b${amount}\\s*PU\\b`).test(text))
       issues.push(`${at}: text never states ${amount} PU`);
-    if (!/jeśli już (go|ją) posiadasz/i.test(text))
+    if (
+      !/(?:jeśli już (?:go|ją) posiadasz|jeśli ją posiada, refunduje \d+ PU)/i.test(
+        text,
+      )
+    )
       issues.push(`${at}: text has no "jeśli już go posiadasz" condition`);
     return issues;
   }

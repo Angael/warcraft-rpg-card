@@ -60,6 +60,21 @@ const data: RaceFile = {
       name: "Inżynieria Gnomów",
       page: 23,
       text: "zyskujesz dostęp do Księgi Technologii. Otrzymujesz za darmo zdolność „Majster” oraz 3 PU do wydania na projekty z tejże Księgi.",
+      grants: [
+        {
+          kind: "schoolAccess",
+          schoolId: "abilitySchool:ksiega_technologii",
+        },
+        {
+          kind: "ability",
+          abilityId: "ability:ksiega_technologii:majster",
+        },
+        {
+          kind: "abilityPoints",
+          amount: 3,
+          schoolIds: ["abilitySchool:ksiega_technologii"],
+        },
+      ],
     },
   ],
   origins: [
@@ -117,6 +132,32 @@ const data: RaceFile = {
           name: "Spełniony Geniusz",
           page: 23,
           text: "po osiągnięciu poziomu 20-tego, Gnom otrzymuje 1 dodatkowy PU, a jego Inteligencja (INT) i Charyzma (CHA) rosną o 2.",
+          grants: [
+            {
+              kind: "points",
+              pool: "generalPu",
+              amount: 1,
+              when: {
+                level: 20,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 2,
+              when: {
+                level: 20,
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 2,
+              when: {
+                level: 20,
+              },
+            },
+          ],
         },
       ],
     },
