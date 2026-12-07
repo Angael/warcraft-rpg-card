@@ -31,20 +31,18 @@ test("completing Zielarz: Adept adds 3 PER", async ({ page }) => {
   await adept.getByRole("button", { name: "Ukończone", exact: true }).click();
   await expect(adept.getByText("Perk aktywny")).toBeHidden();
   await page.goto("/stats");
-  const bonus = page
-    .getByRole("row")
-    .filter({
-      has: page.getByRole("rowheader", { name: /^PER\b/ }),
-    })
-    .getByRole("cell")
-    .last();
-  await expect(bonus).toBeVisible();
-  const before = Number(await bonus.innerText());
+  const perception = page.getByRole("button", { name: /^Percepcja \(PER\): / });
+  await expect(perception).toBeVisible();
+  const before = Number(
+    (await perception.getAttribute("aria-label"))?.split(": ")[1],
+  );
 
   await page.goto("/alchemy");
   await questsTab.click();
   await adept.getByRole("button", { name: "Oznacz jako ukończone" }).click();
   await expect(adept.getByText("Perk aktywny")).toBeVisible();
   await page.goto("/stats");
-  await expect(bonus).toHaveText(String(before + 3));
+  await expect(perception).toHaveAccessibleName(
+    `Percepcja (PER): ${before + 3}`,
+  );
 });

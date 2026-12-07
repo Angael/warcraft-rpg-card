@@ -52,7 +52,7 @@ export const GAME_TOOLTIPS = {
     ruleText("keyword:wspolczynnik_doswiadczenia"),
     "Współczynnik Doświadczenia",
   ),
-  szybkosc: withFormula(ruleText("keyword:szybkosc"), "Szybkość"),
+  szybkosc: ruleText("keyword:szybkosc"),
   ruch: ruleExcerpt(MOVES, "Akcja „Ruch”", "Akcja „Szarża”"),
   szarza: ruleExcerpt(MOVES, "Akcja „Szarża”", "Akcja „Bieg”"),
   bieg: ruleExcerpt(MOVES, "Akcja „Bieg”", "Akcja „Skok”"),
@@ -61,17 +61,13 @@ export const GAME_TOOLTIPS = {
   kondycja: ruleText("keyword:kondycja"),
   obciazenie: ruleText("keyword:obciazenie"),
   odwaga: ruleText("keyword:odwaga"),
-  odwagaRownanie: withFormula(ruleText("keyword:odwaga"), "Odwaga"),
 
   "skill:parada": ruleText("skill:parada"),
   "skill:unik": ruleText("skill:unik"),
   "skill:koncentracja": ruleText("skill:koncentracja"),
   "skill:wytrzymalosc": ruleText("skill:wytrzymalosc"),
 
-  trafienieKrytyczne: withFormula(
-    ruleText("keyword:trafienie_krytyczne"),
-    "Trafienie Krytyczne",
-  ),
+  trafienieKrytyczne: ruleText("keyword:trafienie_krytyczne"),
   obrazeniaKrytyczne: `Obrażenia Krytyczne: ${statFormula("Obrażenia Krytyczne")}`,
   karaZaStrzalWZwarciu: ruleExcerpt(
     "keyword:strzal_podstawowy",

@@ -85,3 +85,13 @@
   color: var(--accent-8);
   white-space: nowrap;
 }
+
+.note {
+  max-width: 48ch;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  white-space: pre-line;
+  color: var(--text-muted);
+}

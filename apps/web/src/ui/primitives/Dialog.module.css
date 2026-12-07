@@ -2,6 +2,8 @@
 .overlay {
   z-index: var(--z-sheet);
   display: grid;
+  /* Wide content (tables) scrolls inside the dialog instead of widening it past the screen. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: var(--sp-lg);
   background: var(--bg-backdrop);
@@ -61,6 +63,18 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--sp-lg);
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 12px;
+  }
+  .header {
+    padding-left: var(--sp-md);
+  }
+  .body {
+    padding: var(--sp-md);
+  }
 }
 
 @keyframes dialogIn {

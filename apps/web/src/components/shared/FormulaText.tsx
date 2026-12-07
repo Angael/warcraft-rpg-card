@@ -98,7 +98,7 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
       <>
         {sign}
         <span className={s.what}>{term.label}</span>
-        <span className={s.value}>{term.value}</span>
+        <span className={s.value}>{String(term.value).replace(".", ",")}</span>
       </>
     );
   if (term.kind === "constant")
@@ -131,8 +131,11 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
  */
 export function FormulaBreakdown({
   segment,
+  note,
 }: {
   segment: Extract<FormulaSegment, { type: "formula" }>;
+  /** The rule behind the number, under the calculation. */
+  note?: ReactNode;
 }) {
   return (
     <div className={s.breakdown}>
@@ -145,6 +148,7 @@ export function FormulaBreakdown({
         <span className={s.sign}>=</span>
         <span className={s.total}>{segment.result}</span>
       </div>
+      {note ? <div className={s.note}>{note}</div> : null}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import {
   type WeaponHitCalculation,
@@ -6,12 +7,12 @@ import {
   calculateShotRange,
   calculateThrownWeaponRange,
   calculateWeaponHitCalculation,
-  getAthleticsBonuses,
   getCriticalDamageMultiplier,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { ruleList } from "@/lib/handbookRules";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
+import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 /**
@@ -128,7 +129,10 @@ export function AttackTile() {
   const str = getCharacteristicTotal("STR");
   const agy = getCharacteristicTotal("AGY");
   const per = getCharacteristicTotal("PER");
-  const { skillRanks } = useDerivedCharacter();
+  const character = useCharacterStore((state) => state.character);
+  const derived = useDerivedCharacter();
+  const { skillRanks } = derived;
+  const explained = statBreakdowns(character, derived);
   const mbbRank = getSkillRankByKey(
     skillRanks,
     "skill:mistrzostwo_broni_bialej",
@@ -174,7 +178,6 @@ export function AttackTile() {
   const improvisedHitChance = Math.floor(ws + mbbRank * 10 - 10);
   const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
   const chargeDamageBonus = calculateChargeDamageBonus(agy, athleticsRank);
-  const chargeDivisor = getAthleticsBonuses(athleticsRank).chargeDamageDivisor;
   const shotRange = calculateShotRange(per);
   const throwRange = calculateThrownWeaponRange(str);
   const criticalHitChance = calculateCriticalHitChance(per);
@@ -204,21 +207,7 @@ export function AttackTile() {
               {
                 label: "Bonus obrażeń",
                 value: `+${formatMetric(chargeDamageBonus)} dmg`,
-                tooltip: (
-                  <Breakdown
-                    title="Bonus obrażeń z szarży"
-                    rows={[
-                      {
-                        label: `AGY ${agy} / ${chargeDivisor}`,
-                        value: `+${formatMetric(chargeDamageBonus)}`,
-                      },
-                    ]}
-                    total={{
-                      label: "Razem",
-                      value: `+${formatMetric(chargeDamageBonus)} dmg`,
-                    }}
-                  />
-                ),
+                tooltip: <FormulaBreakdown segment={explained.chargeDamage} />,
               },
               { label: "Czas", value: "1 tura" },
               { label: "Koszt", value: "1 Kondycji" },
@@ -238,7 +227,12 @@ export function AttackTile() {
                 {
                   label: "Zasięg",
                   value: `${formatMetric(shotRange)} j`,
-                  tooltip: GAME_TOOLTIPS.zasiegStrzalu,
+                  tooltip: (
+                    <FormulaBreakdown
+                      segment={explained.shotRange}
+                      note={GAME_TOOLTIPS.zasiegStrzalu}
+                    />
+                  ),
                 },
                 {
                   label: "W zwarciu",
@@ -281,8 +275,12 @@ export function AttackTile() {
                   {
                     label: "Zasięg",
                     value: `${formatMetric(throwRange)} j`,
-                    tooltip:
-                      "Strzał podstawowy bronią miotaną. Równanie: 5 + 1/15 STR",
+                    tooltip: (
+                      <FormulaBreakdown
+                        segment={explained.thrownWeaponRange}
+                        note="Strzał podstawowy bronią miotaną."
+                      />
+                    ),
                   },
                   {
                     label: "W zwarciu",
@@ -310,9 +308,31 @@ export function AttackTile() {
               {
                 title: "Obrażenia",
                 rows: [
-                  { label: "Goła pięść", value: "1 + 1/20 STR" },
-                  { label: "Jednoręczna", value: "1d6-1 + 1/20 STR" },
-                  { label: "Dwuręczna", value: "1d10-2 + 1/10 STR" },
+                  {
+                    label: "Goła pięść",
+                    value: explained.fistDamage.result,
+                    tooltip: (
+                      <FormulaBreakdown segment={explained.fistDamage} />
+                    ),
+                  },
+                  {
+                    label: "Jednoręczna",
+                    value: explained.improvisedOneHanded.result,
+                    tooltip: (
+                      <FormulaBreakdown
+                        segment={explained.improvisedOneHanded}
+                      />
+                    ),
+                  },
+                  {
+                    label: "Dwuręczna",
+                    value: explained.improvisedTwoHanded.result,
+                    tooltip: (
+                      <FormulaBreakdown
+                        segment={explained.improvisedTwoHanded}
+                      />
+                    ),
+                  },
                 ],
               },
             ];
@@ -347,7 +367,12 @@ export function AttackTile() {
               {
                 label: "Szansa",
                 value: `${formatMetric(criticalHitChance)}%`,
-                tooltip: GAME_TOOLTIPS.trafienieKrytyczne,
+                tooltip: (
+                  <FormulaBreakdown
+                    segment={explained.criticalChance}
+                    note={GAME_TOOLTIPS.trafienieKrytyczne}
+                  />
+                ),
               },
               {
                 label: "Obrażenia",

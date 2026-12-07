@@ -33,10 +33,11 @@ primitive expresses differently, or not at all.
 | `Tooltip`, `HoverCard`, native `title=` | `Tooltip` from `@/ui` | |
 | `Progress` | `Progress` | Pass `aria-label`. |
 | `Modal centered` | `Dialog` (desktop) / `Sheet` (touch) | Same API (`opened`, `onClose`, `title`); `Dialog` `size` sm/md/lg. Switch by `useMediaQuery("(max-width: 992px)")` from `@/lib/useMediaQuery`, see `PuBreakdownDialog`. |
+| `NumberInput` | `NumberInput` / `NumberStepper` | `onChange` always gets a clamped number; `decimals` for fractions. `variant="inline"` for a value edited in place, `NumberStepper` when it can go below zero (phone pads have no minus). |
+| `Popover` with a form | `Popover` | Focus the first field with `focusField`, never `autoFocus` (it scrolls the page before the panel is placed). |
 | `w`, `maw`, `p`, `m`, `c`, `fw`… shorthands | `style` / CSS-module class / parent `gap` / `Text` props | Primitives have no style shorthands by design. |
 
-Not yet migrated (no primitive yet): `NumberInput` (and `Modal`s that need it). When you build one,
-add it to this table.
+When you build a new primitive, add it to this table.
 
 ## Lessons learned
 
@@ -54,9 +55,7 @@ Each entry: what went wrong → why → the rule now.
 - **Now:** `SimpleGrid` stretches (`auto-fit`) by default; galleries that want fixed card widths opt in
   with `keepEmptyColumns`. Always render the result at wide width with the *real* item count.
 
-### 2026-12-06 · No NumberInput, and a Chip toggle inside a card
-- `NumberInput` has no primitive yet: for plain integer fields `TextInput type="number" inputMode="numeric"`
-  (parse `event.target.value`) is enough (ExperiencePanel). Build a real primitive when steppers matter.
+### 2026-12-06 · A Chip toggle inside a card
 - `Chip` is polymorphic through `component`, not `as`: `component="button"` (or any `onClick`) makes it a
   toggle with `aria-pressed` from `active`. Don't wrap a whole card in `PlainButton` when the card holds
   tooltips or chips of its own; put the toggle chip in the card header (PathOptionCard).

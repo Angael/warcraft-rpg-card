@@ -1,0 +1,15 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(340px, 1fr);
+  align-items: start;
+  gap: var(--sp-md);
+}
+@media (max-width: 1140px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* One column: the short tiles first, so money is not under a long backpack. */
+  .worn {
+    order: -1;
+  }
+}

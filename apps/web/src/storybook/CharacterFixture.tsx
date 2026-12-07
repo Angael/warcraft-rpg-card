@@ -1,10 +1,14 @@
+/**
+ * Why: shows store-connected sheet components with a real character (Dalinar, a migrated v1 save: grants, bought
+ * ranks, armour, weapons) in stories, and puts the previous store state back afterwards.
+ * Use in: stories only, via `loaders: [loadDalinar]` + `decorators: [withCharacter]`.
+ */
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import { useCharacterStore } from "@/store/characterStore";
 import { type Character, createDefaultCharacter } from "@/types/character";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Decorator } from "@storybook/react-vite";
 import { type ReactNode, useLayoutEffect } from "react";
-import { SkillsTable } from "./SkillsTable";
 
 function CharacterFixture({
   character,
@@ -23,27 +27,13 @@ function CharacterFixture({
   return children;
 }
 
-const meta = {
-  title: "Composites/Skills Table",
-  component: SkillsTable,
-} satisfies Meta<typeof SkillsTable>;
+export const loadDalinar = async () => ({
+  character:
+    (await parseStoredCharacterAsync(dalinar)) ?? createDefaultCharacter(),
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-/** A real v1 save (Dalinar): grants, bought levels and chance bonuses. */
-export const Dalinar: Story = {
-  loaders: [
-    async () => ({
-      character:
-        (await parseStoredCharacterAsync(dalinar)) ?? createDefaultCharacter(),
-    }),
-  ],
-  decorators: [
-    (Story, { loaded }) => (
-      <CharacterFixture character={loaded.character}>
-        <Story />
-      </CharacterFixture>
-    ),
-  ],
-};
+export const withCharacter: Decorator = (Story, { loaded }) => (
+  <CharacterFixture character={loaded.character}>
+    <Story />
+  </CharacterFixture>
+);

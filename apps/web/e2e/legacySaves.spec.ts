@@ -79,12 +79,12 @@ for (const [group, path] of groups) {
         });
       expect(migrationRequests).not.toHaveLength(0);
 
-      const wsRow = page.getByRole("row").filter({
-        has: page.getByRole("rowheader", { name: /^WS\b/ }),
-      });
-      await expect(wsRow.getByRole("cell").last()).toHaveText(
-        String(golden.ws),
-      );
+      await expect(
+        page.getByRole("button", {
+          name: `Walka wręcz (WS): ${golden.ws}`,
+          exact: true,
+        }),
+      ).toBeVisible();
 
       const resourceSheet = page.getByRole("dialog", {
         name: "Zasoby i notatki",

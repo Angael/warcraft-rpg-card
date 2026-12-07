@@ -188,6 +188,15 @@ export const getSkillEffectAtRank = (
 /** Some ranks (MBB, MBS, SM) only state their purchase price and required level. */
 const PURCHASE_TERMS = /^\d+ PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI:/u;
 
+/** What a single rank adds, "" when its text is only purchase terms. */
+export const getSkillRuleTextAtRank = (
+  reference: SkillReference,
+  rank: number,
+): string => {
+  const effect = getSkillEffectAtRank(reference, rank);
+  return PURCHASE_TERMS.test(effect) ? "" : effect;
+};
+
 /** Effects of the owned ranks, without ranks whose text is only purchase terms. */
 export const getUnlockedSkillEffects = (
   reference: SkillReference,
