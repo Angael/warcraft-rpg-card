@@ -81,8 +81,9 @@ describe("conditional grants", () => {
     ];
     const picks = { [key]: "one" };
 
-    expect(walkGrants(entries, picks, 4)).toEqual({
+    expect(walkGrants(entries, picks, 4)).toMatchObject({
       grants: [],
+      choices: [],
       pendingChoices: [],
       unresolvedPicks: [],
     });
@@ -154,11 +155,13 @@ describe("derived unlocks", () => {
     expect(bought.abilities[ability]).toMatchObject({
       bought: true,
       grantedBy: [],
+      lost: [source],
     });
     expect(bought.lostAbilities).toEqual({ [ability]: [source] });
     const regained = derive(inputs({ level: 6 }));
     expect(regained.abilities[ability]?.grantedBy).toEqual([source]);
     expect(regained.lostAbilities).toEqual({});
+    expect(regained.abilities[ability]?.lost).toBeUndefined();
   });
 
   it("records the refund only while the book is lost", () => {
@@ -168,7 +171,8 @@ describe("derived unlocks", () => {
       { kind: "schoolAccess", schoolId: book, when: { level: 6 } },
     ];
 
-    const lost = derive(inputs({ level: 5 }));
+    const lost = derive(inputs({ level: 5, boughtAbilityIds: [ability] }));
+    expect(lost.abilities[ability]?.lost).toEqual([source]);
     expect(lost.unlockedSchools).toEqual({});
     expect(lost.lostSchools).toEqual({ [book]: [source] });
     expect(lost.refundedSchools).toEqual({ [book]: [source] });
@@ -176,6 +180,17 @@ describe("derived unlocks", () => {
     expect(regained.unlockedSchools).toEqual({ [book]: [source] });
     expect(regained.lostSchools).toEqual({});
     expect(regained.refundedSchools).toEqual({});
+  });
+
+  it("keeps a granted ability usable when its book is refunded", () => {
+    grants[source] = [
+      { kind: "ability", abilityId: ability },
+      { kind: "schoolLoss", schoolId: book, refund: true },
+    ];
+
+    const derived = derive(inputs({ boughtAbilityIds: [ability] }));
+    expect(derived.abilities[ability]?.grantedBy).toEqual([source]);
+    expect(derived.abilities[ability]?.lost).toBeUndefined();
   });
 
   it("derives one restricted pool per reached grant, separate from ordinary PU", () => {

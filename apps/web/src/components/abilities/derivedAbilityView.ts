@@ -177,6 +177,8 @@ export interface DerivedAbilityView {
   modifications: AbilityModificationLine[];
   /** Owned only because v1 had it; no handbook grant gives it (#35 legacy source). */
   legacy: boolean;
+  /** Labels of the sources that took it away or refunded its book. */
+  lostBy?: string[];
   /** Book-wide chance bonuses for the card's "Szansa:" line, labelled by source. */
   chanceBonuses: ChanceBonus[];
 }
@@ -252,6 +254,7 @@ export const derivedAbilityView = (
       };
     }),
     legacy: ability.legacy,
+    ...(ability.lost?.length ? { lostBy: ability.lost.map(label) } : {}),
     chanceBonuses: ability.chanceBonus.parts.map((part) => ({
       label: label(part.sourceId),
       amount: part.amount,

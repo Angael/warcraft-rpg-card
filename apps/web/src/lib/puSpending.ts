@@ -3,9 +3,17 @@
  * Use in: skill point and progression summary UI.
  * Keep out: component rendering and store mutation logic.
  */
-import { resolveAbility } from "@/domain/abilities/handbookAbilities";
+import {
+  type HandbookAbility,
+  handbookAbility,
+} from "@/domain/abilities/handbookAbilities";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { DerivedCharacter } from "@/domain/engine/derive";
+import {
+  type AbilityPuItem,
+  abilityPuPoolMatches,
+  assignAbilityPuPools,
+} from "@/lib/abilityPuPools";
 import {
   type AlchemyRecipePuEntry,
   calculateAlchemyRecipePuSpending,
@@ -62,12 +70,133 @@ export interface ComputedPUSpending {
       abilityId: string | undefined;
       name: string;
       paidCost: number;
+      restrictedCost: number;
       granted: boolean;
       bought: boolean;
     }>;
     alchemyRecipes: AlchemyRecipePuEntry[];
   };
 }
+
+const handbookPuItem = (
+  ability: HandbookAbility | undefined,
+  key: string,
+  cost: number,
+): AbilityPuItem => ({
+  key,
+  schoolId: ability?.schoolId,
+  circle: ability?.circle,
+  active: ability !== undefined && !ability.isPassive,
+  cost,
+});
+
+const isBookRefunded = (
+  ability: HandbookAbility | undefined,
+  derived: DerivedCharacter,
+) =>
+  ability?.schoolId !== undefined &&
+  Object.hasOwn(derived.refundedSchools, ability.schoolId);
+
+const totalCovered = (spentByPool: readonly number[]) =>
+  spentByPool.reduce((total, spent) => total + spent, 0);
+
+const abilitySpending = (character: Character, derived: DerivedCharacter) => {
+  const lines = (character.abilities?.abilities ?? []).map((ability, index) => {
+    const catalog = handbookAbility(ability.abilityId);
+    const owned = ability.abilityId
+      ? derived.abilities[ability.abilityId]
+      : undefined;
+    // Keep legacy-held abilities free as in v1. A purchase can take effect again
+    // when the grant covering it or the refund for its book goes away.
+    const granted = owned?.legacy
+      ? !ability.bought
+      : (owned?.grantedBy.length ?? 0) > 0;
+    const bought = Boolean(ability.bought);
+    const paidCost =
+      granted || (bought && isBookRefunded(catalog, derived))
+        ? 0
+        : Math.max(0, catalog?.puCost ?? ability.puCost ?? 0);
+
+    return {
+      abilityKey: ability.abilityId ?? `custom:${index}`,
+      abilityId: ability.abilityId,
+      name: catalog?.name ?? ability.name ?? "",
+      granted,
+      bought,
+      paidCost,
+      item: handbookPuItem(catalog, String(index), paidCost),
+    };
+  });
+
+  const pools = [...derived.abilityPointPools];
+  const legacyAmount = derived.points.abilityPu.total;
+  if (legacyAmount > 0)
+    pools.push({ sourceId: "abilityPu", amount: legacyAmount });
+
+  const items = lines.map(({ item }) => item).filter(({ cost }) => cost > 0);
+  return {
+    lines,
+    items,
+    pools,
+    allocation: assignAbilityPuPools(items, pools),
+  };
+};
+
+/** Inspect each dedicated ability pool, including the combined legacy pool. */
+export const calculateAbilityPuPools = (
+  character: Character,
+  derived: DerivedCharacter = deriveCharacter(character),
+) => {
+  const { pools, allocation } = abilitySpending(character, derived);
+  return pools.map(({ amount, ...pool }, index) => {
+    const total = Math.max(0, amount);
+    const spent = allocation.spentByPool[index];
+    return { ...pool, total, spent, remaining: total - spent };
+  });
+};
+
+/** Prepare marginal general PU prices for a character's buy book. */
+export const generalPuCostOf = (
+  character: Character,
+  derived: DerivedCharacter,
+) => {
+  const { items, pools, allocation } = abilitySpending(character, derived);
+  const coveredBefore = totalCovered(allocation.spentByPool);
+  const totalCapacity = pools.reduce(
+    (total, pool) => total + Math.max(0, pool.amount),
+    0,
+  );
+  const extraCoverage = new Map<string, number>();
+
+  return (ability: HandbookAbility): number => {
+    if (
+      Object.hasOwn(derived.abilities, ability.id) ||
+      isBookRefunded(ability, derived)
+    )
+      return 0;
+    if (ability.puCost === 0 || totalCapacity <= coveredBefore)
+      return ability.puCost;
+
+    const item = handbookPuItem(
+      ability,
+      "offer",
+      totalCapacity - coveredBefore,
+    );
+    const eligible = pools.map((pool) => abilityPuPoolMatches(pool, item));
+    if (!eligible.some(Boolean)) return ability.puCost;
+
+    // Offers eligible for the same pools share the same marginal coverage
+    // limit, even if they have different costs.
+    const key = eligible.map(Number).join("");
+    let coverage = extraCoverage.get(key);
+    if (coverage === undefined) {
+      const after = assignAbilityPuPools([...items, item], pools);
+      coverage = totalCovered(after.spentByPool) - coveredBefore;
+      extraCoverage.set(key, coverage);
+    }
+    return Math.max(0, ability.puCost - coverage);
+  };
+};
 
 export const calculateComputedPUSpending = (
   character: Character,
@@ -113,43 +242,13 @@ export const calculateComputedPUSpending = (
       paidCost,
     });
   }
-  const abilityDetails: ComputedPUSpending["details"]["abilities"] = [];
-  // Granted = some choice reaches it in the engine (#35), not the v1 stored
-  // sources; a legacy-held ability (v1 only) keeps its old free status.
-  // A grant covering a bought ability refunds its purchase by removing its
-  // cost from spending. The bought flag can then take effect if the grant goes away.
-  const engineGranted = new Set<string>();
-  const legacyHeld = new Set<string>();
-  for (const derivedAbility of Object.values(derived.abilities)) {
-    const target = derivedAbility.legacy
-      ? legacyHeld
-      : derivedAbility.grantedBy.length > 0
-        ? engineGranted
-        : undefined;
-    target?.add(derivedAbility.handbookId);
-  }
-  const abilities = (character.abilities?.abilities ?? []).reduce(
-    (total, ability, index) => {
-      const resolved = resolveAbility({
-        ...ability,
-        grantedBySourceIds: [],
-      });
-      const id = ability.abilityId ?? "";
-      // A legacy-held ability counts as granted (free) as v1 had it, and is
-      // labelled legacy in the sheet.
-      const granted =
-        engineGranted.has(id) || (legacyHeld.has(id) && !ability.bought);
-      const paidCost = granted ? 0 : resolved.puCost;
-      abilityDetails.push({
-        abilityKey: ability.abilityId ?? `custom:${index}`,
-        abilityId: ability.abilityId,
-        name: resolved.name,
-        paidCost,
-        granted,
-        bought: Boolean(ability.bought),
-      });
-      return total + paidCost;
-    },
+  const { lines, allocation } = abilitySpending(character, derived);
+  const abilityDetails = lines.map(({ item, ...line }) => ({
+    ...line,
+    restrictedCost: allocation.coveredByItem.get(item.key) ?? 0,
+  }));
+  const abilities = abilityDetails.reduce(
+    (total, line) => total + line.paidCost,
     0,
   );
 
@@ -171,14 +270,13 @@ export const calculateComputedPUSpending = (
   const overflowBasicToPU = Math.max(0, basicSkills - totalBasicPU);
   // Restricted PU grants (handbook `points` pools) pay for their own category
   // first; only the rest is paid from general PU, like the basic pool.
-  // TODO(rules): Torga's PU is for active abilities only; not enforced.
   const fromPool = (spent: number, pool: number) =>
     Math.max(0, spent - Math.max(0, pool));
   const totalSpentPU =
     characteristics +
     fromPool(battleSkills, derivedPoints.battleSkillPu.total) +
     fromPool(advancedSkills, derivedPoints.advancedSkillPu.total) +
-    fromPool(abilities, derivedPoints.abilityPu.total) +
+    (abilities - totalCovered(allocation.spentByPool)) +
     alchemyRecipeSpending.totalSpentPU +
     overflowBasicToPU;
 

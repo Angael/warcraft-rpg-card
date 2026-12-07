@@ -1,16 +1,16 @@
 /**
- * Why: one pick inside a race, origin or class grant (HANDBOOK_GRANTS `choice`): the class "+2 STA lub
+ * Why: one pick inside a race, origin or class grant (`choice`, `characteristicChoice`): the class "+2 STA lub
  * +2 CHA", the starter ability "X lub Y", the advanced skill package, the Zandalari Loa. Saved as
  * `grantChoices[choice.key] = optionId`.
- * Use in: the creation wizard (IdentityDetails).
+ * Use in: the creation wizard (IdentityDetails) and the class tab (StartingChoices).
  */
 import { ZandalariLoaPicker } from "@/components/shared/ZandalariLoaPicker/ZandalariLoaPicker";
-import { pickSlotsOf } from "@/components/tabs/classTab/grantSummary";
-import type { CreationChoice } from "@/domain/character/creationOptions";
+import { pickSlot } from "@/components/tabs/classTab/grantSummary";
 import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
+import type { ActiveChoice } from "@/domain/engine/handbookGrants";
 import { Chip, ChipGroup, Stack, Text } from "@/ui";
 
 const CHOICE_LABEL: Partial<Record<string, string>> = {
@@ -20,7 +20,7 @@ const CHOICE_LABEL: Partial<Record<string, string>> = {
 };
 
 interface GrantChoicePickerProps {
-  choice: CreationChoice;
+  choice: ActiveChoice;
   value: string | undefined;
   onChange: (key: string, optionId: string) => void;
 }
@@ -37,26 +37,27 @@ export function GrantChoicePicker({
         onChange={(loa) => onChange(choice.key, loa)}
       />
     );
-  const labels = new Map(
-    pickSlotsOf(choice.ownerId)
-      .find((slot) => slot.key === choice.key)
-      ?.options.map((option) => [option.value, option.label]),
-  );
+  const slot = pickSlot(choice);
+  const ownLabel =
+    choice.entryId === choice.root.entryId && !choice.grant.when
+      ? CHOICE_LABEL[choice.grant.id]
+      : undefined;
   return (
     <Stack gap="xs">
       <Text size="sm" weight="medium">
-        {CHOICE_LABEL[choice.choiceId] ?? "Do wyboru"}
+        {ownLabel ?? slot.label}
       </Text>
       <ChipGroup>
-        {choice.optionIds.map((optionId) => (
+        {slot.options.map((option) => (
           <Chip
-            key={optionId}
+            key={option.value}
             component="button"
             type="button"
-            active={value === optionId}
-            onClick={() => onChange(choice.key, optionId)}
+            active={value === option.value}
+            onClick={() => onChange(choice.key, option.value)}
+            aria-pressed={value === option.value}
           >
-            {labels.get(optionId) || optionId}
+            {option.label}
           </Chip>
         ))}
       </ChipGroup>

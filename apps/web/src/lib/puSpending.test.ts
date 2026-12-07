@@ -1,6 +1,13 @@
+import { handbookAbility } from "@/domain/abilities/handbookAbilities";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import type { DerivedCharacter } from "@/domain/engine/derive";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
-import { calculateComputedPUSpending } from "./puSpending";
+import {
+  calculateAbilityPuPools,
+  calculateComputedPUSpending,
+  generalPuCostOf,
+} from "./puSpending";
 
 describe("calculateComputedPUSpending", () => {
   it("calculates characteristic, skill and ability spending breakdown", () => {
@@ -137,5 +144,114 @@ describe("calculateComputedPUSpending", () => {
     const spending = calculateComputedPUSpending(character);
     expect(spending.breakdown.alchemyRecipes).toBe(0.5);
     expect(spending.totalSpentPU).toBe(0.5);
+  });
+});
+
+describe("ability PU spending", () => {
+  const active = "ability:orez:heroiczny_rzut";
+  const passive = "ability:orez:lamacz_mieczy";
+  const loa = "ability:plemiona_trolli_trolle_zandalari:kraina_bogow";
+
+  it("spends Torga's pool on active handbook abilities only", () => {
+    const character = createDefaultCharacter();
+    character.raceId = "race:trolle_zandalari";
+    character.grantChoices = { [`${loa}/loa`]: "torga" };
+    character.abilities.abilities = [
+      { abilityId: active, bought: true },
+      { abilityId: passive, bought: true },
+      { name: "Custom", isPassive: false, puCost: 1, bought: true },
+    ];
+
+    const spending = calculateComputedPUSpending(character);
+    const details = spending.details.abilities;
+    expect(details.find((line) => line.abilityId === active)).toMatchObject({
+      paidCost: 1,
+      restrictedCost: 1,
+    });
+    expect(details.find((line) => line.abilityId === passive)).toMatchObject({
+      paidCost: 1,
+      restrictedCost: 0,
+    });
+    expect(details.find((line) => line.name === "Custom")?.restrictedCost).toBe(
+      0,
+    );
+    expect(spending.totalSpentPU).toBe(2);
+    expect(calculateAbilityPuPools(character)).toEqual([
+      { sourceId: loa, activeOnly: true, total: 3, spent: 1, remaining: 2 },
+    ]);
+  });
+
+  it("keeps the legacy unrestricted pool available for custom abilities", () => {
+    const character = createDefaultCharacter();
+    character.abilities.abilities = [
+      { name: "Custom", puCost: 3, bought: true },
+    ];
+    character.modifiers = [
+      {
+        id: "ability-pu",
+        label: "Ability PU",
+        target: { kind: "points", pool: "abilityPu" },
+        amount: 2,
+        source: "gm",
+        temporary: false,
+        freeFromGm: true,
+      },
+    ];
+
+    const spending = calculateComputedPUSpending(character);
+    expect(spending.details.abilities).toMatchObject([
+      { paidCost: 3, restrictedCost: 2 },
+    ]);
+    expect(spending.totalSpentPU).toBe(1);
+    expect(calculateAbilityPuPools(character)).toEqual([
+      { sourceId: "abilityPu", total: 2, spent: 2, remaining: 0 },
+    ]);
+  });
+
+  it("charges zero for a bought ability from a refunded book", () => {
+    const character = createDefaultCharacter();
+    character.abilities.abilities = [{ abilityId: active, bought: true }];
+    const derived: DerivedCharacter = {
+      ...deriveCharacter(character),
+      refundedSchools: { "abilitySchool:orez": ["test"] },
+    };
+
+    const { breakdown, details } = calculateComputedPUSpending(
+      character,
+      derived,
+    );
+    expect(breakdown.abilities).toBe(0);
+    expect(details.abilities).toMatchObject([
+      {
+        abilityId: active,
+        granted: false,
+        bought: true,
+        paidCost: 0,
+        restrictedCost: 0,
+      },
+    ]);
+  });
+
+  it("counts pool reassignment when pricing a purchase", () => {
+    const character = createDefaultCharacter();
+    character.abilities.abilities = [{ abilityId: active, bought: true }];
+    const derived: DerivedCharacter = {
+      ...deriveCharacter(character),
+      abilityPointPools: [
+        {
+          sourceId: "orez",
+          amount: 1,
+          schoolIds: ["abilitySchool:orez"],
+        },
+        { sourceId: "active", amount: 1, activeOnly: true },
+      ],
+    };
+    const offer = handbookAbility(passive);
+    if (!offer) throw new Error("Missing passive test ability");
+
+    expect(
+      calculateAbilityPuPools(character, derived).map(({ spent }) => spent),
+    ).toEqual([1, 0]);
+    expect(generalPuCostOf(character, derived)(offer)).toBe(0);
   });
 });

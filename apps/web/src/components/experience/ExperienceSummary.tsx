@@ -29,6 +29,8 @@ export type ExperienceSummaryProps = {
   basicPu: number;
   pendingPathDecisions?: number;
   pendingTalentDecisions?: number;
+  /** Open picks of the race, origin, class and their abilities. */
+  pendingStartingDecisions?: number;
   className?: string;
   onSetExperience: () => void;
   onAddExperience: () => void;
@@ -54,6 +56,7 @@ export function ExperienceSummary({
   basicPu,
   pendingPathDecisions = 0,
   pendingTalentDecisions = 0,
+  pendingStartingDecisions = 0,
   className,
   onSetExperience,
   onAddExperience,
@@ -98,6 +101,16 @@ export function ExperienceSummary({
       key: "talent",
       count: pendingTalentDecisions,
       text: plural(pendingTalentDecisions, "talent", "talenty", "talentów"),
+    },
+    {
+      key: "starting",
+      count: pendingStartingDecisions,
+      text: plural(
+        pendingStartingDecisions,
+        "wybór rasy lub klasy",
+        "wybory rasy lub klasy",
+        "wyborów rasy lub klasy",
+      ),
     },
   ].filter((item) => item.count > 0);
 

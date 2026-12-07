@@ -10,6 +10,8 @@ import {
   handbookSchool,
 } from "@/domain/abilities/handbookAbilities";
 import {
+  type ActiveChoice,
+  type WalkResult,
   handbookGrantsFor,
   talentAlternativeFor,
 } from "@/domain/engine/handbookGrants";
@@ -240,41 +242,58 @@ export interface PickSlot {
   key: string;
   label: string;
   options: Array<{ value: string; label: string }>;
+  /** The stored pick. */
+  pick: string | undefined;
 }
 
+/** One choice as a picker: "+N do Cechy" (any characteristic) or "Do wyboru". */
+export const pickSlot = ({
+  key,
+  entryId,
+  root,
+  grant,
+  pick,
+}: ActiveChoice): PickSlot => {
+  // A choice of an ability the entry gives names that ability.
+  const owner = entryId === root.entryId ? "" : `${abilityName(entryId)}: `;
+  const suffix = conditionSuffix(grant.when);
+  if (grant.kind === "characteristicChoice")
+    return {
+      key,
+      pick,
+      label: `${owner}${signed(grant.amount)} do Cechy${suffix}`,
+      options: GRANT_CHARACTERISTICS.map((stat) => ({
+        value: stat,
+        label: stat,
+      })),
+    };
+  return {
+    key,
+    pick,
+    label: `${owner}${owner ? "do wyboru" : "Do wyboru"}${suffix}`,
+    options: grant.options.map((option) => ({
+      value: option.id,
+      label:
+        option.grants
+          .flatMap((inner) => summarize(entryId, inner, {}))
+          .map((summary) => summary.label)
+          .join(", ") || option.id,
+    })),
+  };
+};
+
 /**
- * The picks a path option or talent needs once taken: "+N do wybranej Cechy" (any
- * characteristic) and grant choices ("Do wyboru: …").
+ * The picks one of the character's entries asks for now: its active choices and those of the
+ * abilities it gives. `walked` is the character's grant walk (level, owned entries, picks).
  */
-export const pickSlotsOf = (entryId: string, alternative = false): PickSlot[] =>
-  (alternative
-    ? (talentAlternativeFor(entryId)?.grants ?? [])
-    : handbookGrantsFor(entryId)
-  ).flatMap((grant): PickSlot[] => {
-    if (grant.kind === "characteristicChoice")
-      return [
-        {
-          key: choiceKey(entryId, grant.id),
-          label: `${signed(grant.amount)} do Cechy${conditionSuffix(grant.when)}`,
-          options: GRANT_CHARACTERISTICS.map((stat) => ({
-            value: stat,
-            label: stat,
-          })),
-        },
-      ];
-    if (grant.kind === "choice")
-      return [
-        {
-          key: choiceKey(entryId, grant.id),
-          label: `Do wyboru${conditionSuffix(grant.when)}`,
-          options: grant.options.map((option) => ({
-            value: option.id,
-            label: option.grants
-              .flatMap((inner) => summarize(entryId, inner, {}))
-              .map((summary) => summary.label)
-              .join(", "),
-          })),
-        },
-      ];
-    return [];
-  });
+export const pickSlotsOf = (
+  walked: Pick<WalkResult, "choices">,
+  entryId: string,
+  alternative = false,
+): PickSlot[] =>
+  walked.choices
+    .filter(
+      ({ root }) =>
+        root.entryId === entryId && Boolean(root.alternative) === alternative,
+    )
+    .map(pickSlot);

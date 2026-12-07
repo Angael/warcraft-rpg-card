@@ -8,6 +8,11 @@
  */
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { PathLevelCard } from "@/components/tabs/classTab/PathLevelCard";
+import { pickSlotsOf } from "@/components/tabs/classTab/grantSummary";
+import {
+  setTalentPick as draftTalentPick,
+  walkCharacter,
+} from "@/domain/character/grantPicks";
 import {
   grantedPathOptionIds,
   talentLevelsOf,
@@ -35,6 +40,7 @@ export const TalentsTable = memo(function TalentsTable() {
   const reached = talentLevels.filter((entry) => entry.level <= level);
   const picked = character.talentIds;
   const grantChoices = character.grantChoices ?? {};
+  const walked = walkCharacter(character);
   const open = reached.find((entry) => entry.level === openLevel);
   const openPick = open && talentPickAt(open, picked);
 
@@ -72,7 +78,14 @@ export const TalentsTable = memo(function TalentsTable() {
                 talentLevel
                 picks={grantChoices}
                 hasChoice
-                pending={!chosen}
+                pending={
+                  !chosen ||
+                  pickSlotsOf(
+                    walked,
+                    chosen,
+                    chosen.startsWith("pathOption:"),
+                  ).some(({ pick }) => pick === undefined)
+                }
                 onPick={() => setOpenLevel(entry.level)}
                 onClear={() => setTalentPick(entry.level, null)}
               />
@@ -88,6 +101,9 @@ export const TalentsTable = memo(function TalentsTable() {
           talentLevel
           initialSelected={openPick ? [openPick] : []}
           initialPicks={grantChoices}
+          draftCharacter={([talentId], picks) =>
+            draftTalentPick(character, open.level, talentId ?? null, picks)
+          }
           onClose={() => setOpenLevel(null)}
           onSubmit={([talentId], picks) => {
             setTalentPick(open.level, talentId ?? null, picks);

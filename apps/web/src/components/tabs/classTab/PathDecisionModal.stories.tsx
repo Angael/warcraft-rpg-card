@@ -1,5 +1,26 @@
+import { createMockCharacter } from "@/storybook/mockCharacter";
+import type { ClassId } from "@/types/enums";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PathDecisionModal } from "./PathDecisionModal";
+import {
+  PathDecisionModal,
+  type PathDecisionModalProps,
+} from "./PathDecisionModal";
+
+/** A level 20 character of the path with the dialog's picks; talents count when selected. */
+const draft =
+  (pathId: string): PathDecisionModalProps["draftCharacter"] =>
+  (selected, picks) => {
+    const character = createMockCharacter();
+    return {
+      ...character,
+      classId: `class:${pathId.split(":")[1]}` as ClassId,
+      pathId,
+      experience: { ...character.experience, level: 20 },
+      pathOptionIds: selected.filter((id) => id.startsWith("pathOption:")),
+      talentIds: selected.filter((id) => id.startsWith("talent:")),
+      grantChoices: { ...picks },
+    };
+  };
 
 const meta = {
   title: "Overlays/PathDecisionModal",
@@ -11,6 +32,7 @@ const meta = {
       "pathOption:wojownik:gladiator:4:specjalizacja_miecze",
     ],
     choose: 1,
+    draftCharacter: draft("classPath:wojownik:gladiator"),
     onClose: () => {},
     onSubmit: () => {},
   },
@@ -49,6 +71,7 @@ export const OtherClassTalents: Story = {
 export const CharacteristicPicks: Story = {
   args: {
     title: "Truciciel · poziom 16",
+    draftCharacter: draft("classPath:lotr:truciciel"),
     optionIds: ["pathOption:lotr:truciciel:16:2_do_trzech_wybranych_cech"],
     initialSelected: [
       "pathOption:lotr:truciciel:16:2_do_trzech_wybranych_cech",
@@ -70,6 +93,7 @@ export const TalentAlternative: Story = {
 export const AutomaticPathTalentChoice: Story = {
   args: {
     title: "Łowca Demonów · poziom 12",
+    draftCharacter: draft("classPath:czarnoksieznik:lowca_demonow"),
     fixedOptions: true,
     optionIds: ["pathOption:czarnoksieznik:lowca_demonow:12:wyrzeczenia"],
     initialSelected: ["pathOption:czarnoksieznik:lowca_demonow:12:wyrzeczenia"],

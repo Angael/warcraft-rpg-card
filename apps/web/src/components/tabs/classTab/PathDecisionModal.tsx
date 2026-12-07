@@ -6,7 +6,9 @@
  * Use in: the class tab (path levels, talents).
  * Keep out: saving (the caller gets the picks in `onSubmit`) and rules.
  */
+import { walkCharacter } from "@/domain/character/grantPicks";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import type { Character } from "@/types/character";
 import { Button, Dialog, Group, Select, Sheet, Stack, Text } from "@/ui";
 import { useState } from "react";
 import { PathOptionCard } from "./PathOptionCard";
@@ -27,6 +29,11 @@ export interface PathDecisionModalProps {
   initialSelected?: readonly string[];
   /** Current `character.grantChoices`. */
   initialPicks?: Readonly<Record<string, string>>;
+  /** The character as saving these picks would leave it: decides which grant choices are open. */
+  draftCharacter: (
+    selected: readonly string[],
+    picks: Readonly<Record<string, string>>,
+  ) => Character;
   onSubmit: (selected: string[], picks: Record<string, string>) => void;
 }
 
@@ -41,6 +48,7 @@ export function PathDecisionModal({
   talentLevel,
   initialSelected = [],
   initialPicks = {},
+  draftCharacter,
   onSubmit,
 }: PathDecisionModalProps) {
   const isMobile = useMediaQuery("(max-width: 992px)");
@@ -62,7 +70,17 @@ export function PathDecisionModal({
 
   const isAlternative = (id: string) =>
     Boolean(talentLevel && id.startsWith("pathOption:"));
-  const slots = selected.flatMap((id) => pickSlotsOf(id, isAlternative(id)));
+  // Options and picks made here count at once, so a choice that depends on them shows live.
+  const draftPicks = Object.fromEntries(
+    Object.entries(picks).filter(([key]) => {
+      const entryId = key.split("/")[0]!;
+      return selected.includes(entryId) || !optionIds.includes(entryId);
+    }),
+  );
+  const draft = walkCharacter(draftCharacter(selected, draftPicks));
+  const slots = selected.flatMap((id) =>
+    pickSlotsOf(draft, id, isAlternative(id)),
+  );
   const canSubmit =
     selected.length === choose &&
     slots.every((slot) => Boolean(picks[slot.key]));
@@ -93,7 +111,7 @@ export function PathDecisionModal({
           const isSelected = selected.includes(optionId);
           const alternative = isAlternative(optionId);
           const optionSlots = isSelected
-            ? pickSlotsOf(optionId, alternative)
+            ? pickSlotsOf(draft, optionId, alternative)
             : [];
           return (
             <PathOptionCard

@@ -5,7 +5,7 @@
  */
 import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
 import { PuBreakdownDialog } from "@/components/skillPoints/PuBreakdownDialog";
-import { progressionOf } from "@/domain/engine/progression";
+import { openDecisions } from "@/domain/character/grantPicks";
 import {
   applyExperienceCoefficient,
   calculateExperienceCoefficient,
@@ -25,7 +25,7 @@ import {
   TextInput,
   Tooltip,
 } from "@/ui";
-import { memo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 
 export const ExperiencePanel = memo(function ExperiencePanel() {
   const experience = useCharacterStore((state) => state.character.experience);
@@ -115,7 +115,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
   const addModalLevelsGained = addModalProjected.newLevel - experience.level;
 
   const puPools = calculatePuPools(character);
-  const progression = progressionOf(character);
+  const open = useMemo(() => openDecisions(character), [character]);
 
   return (
     <>
@@ -125,8 +125,9 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
         nextLevelXP={nextLevelXP}
         generalPu={puPools.general.remaining}
         basicPu={puPools.basic.remaining}
-        pendingPathDecisions={progression.pendingPathLevelIds.length}
-        pendingTalentDecisions={progression.pendingTalentLevels.length}
+        pendingPathDecisions={open.path}
+        pendingTalentDecisions={open.talent}
+        pendingStartingDecisions={open.starting}
         onSetExperience={openSetModal}
         onAddExperience={openAddModal}
         onOpenPuDetails={() => setIsSkillDetailsOpen(true)}

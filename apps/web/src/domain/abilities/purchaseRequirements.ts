@@ -5,13 +5,13 @@
 import type { DerivedCharacter } from "@/domain/engine/derive";
 import type { SkillKey } from "@/types/grants/unified";
 import type { RequirementRule } from "@wrpg/handbook";
-import { bookSchoolIds } from "./abilityBook";
-import type { HandbookAbility } from "./handbookAbilities";
+import { bookSchoolIds } from "./bookAccess";
+import type { HandbookAbility, HandbookSchoolId } from "./handbookAbilities";
 
 export interface PurchaseRequirementContext {
   level: number;
   derived: DerivedCharacter;
-  boughtPuBySchool: Record<string, number>;
+  boughtPuBySchool: Partial<Record<HandbookSchoolId, number>>;
   pickedEntryIds?: ReadonlySet<string>;
 }
 
@@ -55,7 +55,10 @@ export function unmetRequirements(
           ({ schoolId }) => schoolId === rule.schoolId,
         );
       case "puInSchool":
-        return (boughtPuBySchool[rule.schoolId] ?? 0) >= rule.amount;
+        return (
+          (boughtPuBySchool[rule.schoolId as HandbookSchoolId] ?? 0) >=
+          rule.amount
+        );
     }
   };
 
