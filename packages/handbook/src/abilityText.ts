@@ -12,6 +12,7 @@ import type {
   AlchemyRecipeData,
   LabeledFields,
   SkillEntry,
+  TableEntry,
 } from "./types.ts";
 
 export interface AbilityTextEntry {
@@ -28,7 +29,11 @@ export interface AbilityTextEntry {
   parentId?: string;
   quest?: { task: string; reward: string };
   minLevel?: number;
+  /** Tables printed inside the ability ("z tabeli poniżej"), cells verbatim. */
+  tables?: AbilityTable[];
 }
+
+export type AbilityTable = Pick<TableEntry, "name" | "columns" | "rows">;
 
 export interface AbilitySchoolTextEntry {
   name: string;

@@ -17,6 +17,7 @@ import {
   resolveFormulas,
 } from "@/lib/formula";
 import {
+  SKILL_REFERENCES,
   getSkillBonusForRank,
   getSkillRankByKey,
   getSkillReferenceByKey,
@@ -31,7 +32,7 @@ import s from "./FormulaText.module.css";
 /** Character values for formulas, or null when no created character is selected. */
 export function useFormulaValues(): FormulaValues | null {
   const character = useCharacterStore((st) => st.character);
-  const { skillRanks } = useDerivedCharacter();
+  const { skillRanks, skills } = useDerivedCharacter();
   return useMemo(() => {
     if (!character.isCreated) return null;
     const get = useCharacterStore.getState().getCharacteristicTotal;
@@ -61,8 +62,14 @@ export function useFormulaValues(): FormulaValues | null {
         character.abilities.bumBonusFromEquipment || 0,
       );
     }
+    values.skillChances = Object.fromEntries(
+      SKILL_REFERENCES.flatMap(({ id, name }) => {
+        const [chance, ...others] = skills[id]?.chances ?? [];
+        return chance === undefined || others.length ? [] : [[name, chance]];
+      }),
+    );
     return values;
-  }, [character, skillRanks]);
+  }, [character, skillRanks, skills]);
 }
 
 const signText = (term: FormulaTerm, first: boolean) =>
@@ -91,7 +98,7 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
       <>
         {sign}
         <span className={s.what}>{term.label}</span>
-        <span className={s.value}>{term.value}</span>
+        <span className={s.value}>{String(term.value).replace(".", ",")}</span>
       </>
     );
   if (term.kind === "constant")
@@ -113,7 +120,7 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
         )}
         {term.label} <span className={s.base}>{term.base}</span>
       </span>
-      <span className={s.value}>{term.value}</span>
+      <span className={s.value}>{String(term.value).replace(".", ",")}</span>
     </>
   );
 }

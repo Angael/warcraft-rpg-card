@@ -271,9 +271,15 @@ const data: SchoolFile = {
       puCost: 2,
       fields: {
         Typ: "wzmocnienie",
-        "Czas rzucania": "darmowe Czas trwania 3 tury",
+        "Czas rzucania": "darmowe",
+        "Czas trwania": "3 tury",
         Koszt: "4 Energii i 4 Gniewu",
         Szansa: "pewne",
+      },
+      mechanics: {
+        castTime: {
+          free: true,
+        },
       },
     },
     {
@@ -288,7 +294,9 @@ const data: SchoolFile = {
       fields: {
         Typ: "uderzenie",
         Obrażenia: "1d12 + 1/15 AGY",
-        "Czas rzucania": "0,5 tury Koszt 3 Gniewu Szansa WS + MBB + 5",
+        "Czas rzucania": "0,5 tury",
+        Koszt: "3 Gniewu",
+        Szansa: "WS + MBB + 5",
       },
       requirementRules: [
         [
@@ -299,6 +307,17 @@ const data: SchoolFile = {
           },
         ],
       ],
+      mechanics: {
+        cost: [
+          {
+            resource: "rage",
+            amount: 3,
+          },
+        ],
+        castTime: {
+          turns: 0.5,
+        },
+      },
     },
     {
       id: "ability:ksiega_pojedynkow:finta",

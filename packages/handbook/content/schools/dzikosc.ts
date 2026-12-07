@@ -65,7 +65,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Forma Wrony",
       page: 321,
-      text: "Przemienia Druida w postać skrzydlatej wrony, który jest w stanie latać. Zasięg lotu na turę jest równy zasięgowi Biegu+1. Za każdą turę zakończoną w locie Druid zużywa 1 punkt Kondycji. Powrót do postaci bazowej zabiera 0,5 tury.\n\nNie można wykonywać zdolności i rozmawiać. Można używać umiejętności nie wymagających mowy. Nie można używać broni ani innych przedmiotów z ekwipunku. Rozmiar Wrony to 1/2 rozmiaru pierwotnego Druida. Można przenosić przedmioty o masie do 1+1/20 STR jednostek. Awanse (3): Postać przywykła do lotów na większe odległości. W sytuacjach poza walką, koszt Kondycji utrzymania się w locie spada do 1 na minutę. Awanse (6): W sytuacjach poza walką koszt Kondycji utrzymania się w locie spada do 1 na godzinę.",
+      text: "Przemienia Druida w postać skrzydlatej wrony, który jest w stanie latać. Zasięg lotu na turę jest równy zasięgowi Biegu+1. Za każdą turę zakończoną w locie Druid zużywa 1 punkt Kondycji. Powrót do postaci bazowej zabiera 0,5 tury.\n\nNie można wykonywać zdolności i rozmawiać. Można używać umiejętności nie wymagających mowy. Nie można używać broni ani innych przedmiotów z ekwipunku. Rozmiar Wrony to 1/2 rozmiaru pierwotnego Druida. Można przenosić przedmioty o masie do 1+1/20 STR jednostek.\n\n### Awanse (3)\n\nPostać przywykła do lotów na większe odległości. W sytuacjach poza walką, koszt Kondycji utrzymania się w locie spada do 1 na minutę.\n\n### Awanse (6)\n\nW sytuacjach poza walką koszt Kondycji utrzymania się w locie spada do 1 na godzinę.",
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -391,7 +391,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Jedność z naturą",
       page: 323,
-      text: "Zapewnia 1 punkt [[Odporności na Magię|keyword:odpornosc_na_magie]]. Ataki podstawowe pod postacią Kota zadają teraz: obrażenia broni [bazowe] +1d4+1/10 AGY. Zwiększa bonus za [[pancerz|keyword:pancerz]] z postaci Niedźwiedzia z 2 do 3, oraz bonus Życia do +5, a także obrażenia od ataku podstawowego do 1d10+1/10 STR. Awanse (3): postać może użyć zdolności „Zamaszysty Cios” jako akcji darmowej, jednak z kosztem zwiększonym do 2 punktów Energii i 1 punktu Kondycji.",
+      text: "Zapewnia 1 punkt [[Odporności na Magię|keyword:odpornosc_na_magie]]. Ataki podstawowe pod postacią Kota zadają teraz: obrażenia broni [bazowe] +1d4+1/10 AGY. Zwiększa bonus za [[pancerz|keyword:pancerz]] z postaci Niedźwiedzia z 2 do 3, oraz bonus Życia do +5, a także obrażenia od ataku podstawowego do 1d10+1/10 STR.\n\n### Awanse (3)\n\npostać może użyć zdolności „Zamaszysty Cios” jako akcji darmowej, jednak z kosztem zwiększonym do 2 punktów Energii i 1 punktu Kondycji.",
       circle: 3,
       activation: "pasywna",
       puCost: 3,

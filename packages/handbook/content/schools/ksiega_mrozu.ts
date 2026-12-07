@@ -121,7 +121,8 @@ const data: SchoolFile = {
       circle: 1,
       activation: "aktywna",
       fields: {
-        Typ: "natychmiastowe, spętanie (1), spowolnienie (1,2) Zasięg efektu: 3 j.",
+        Typ: "natychmiastowe, spętanie (1), spowolnienie (1,2)",
+        "Zasięg efektu": "3 j.",
         "Czas rzucania": "0,5 tury",
         Koszt: "1 Energii",
         Szansa: "UM + 20",
@@ -461,7 +462,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Lodowe Włócznie",
       page: 378,
-      text: "Jeśli wróg zostanie trafiony przez przynajmniej 3 pociski wystrzelone przez „Lodowe Sople” w przeciągu jednej tury, generujesz automatycznie 2 ładunki „Lodowych Sopli”, a w kolejnej turze twoje zdolności zadadzą obrażenia zwiększone o 1/20 INT. Awanse (5): podnosi wartość obrażeń „Lodowych Sopli” do 1d6+1/10 INT (zamiast 1d4+1/10 INT).",
+      text: "Jeśli wróg zostanie trafiony przez przynajmniej 3 pociski wystrzelone przez „Lodowe Sople” w przeciągu jednej tury, generujesz automatycznie 2 ładunki „Lodowych Sopli”, a w kolejnej turze twoje zdolności zadadzą obrażenia zwiększone o 1/20 INT.\n\n### Awanse (5)\n\npodnosi wartość obrażeń „Lodowych Sopli” do 1d6+1/10 INT (zamiast 1d4+1/10 INT).",
       circle: 3,
       activation: "pasywna",
       puCost: 2,

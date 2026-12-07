@@ -285,7 +285,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Wyczarowanie Napoju",
       page: 371,
-      text: "Skupiasz otaczającą cię magię na pustym naczyniu (do 10 litrów), by wypełniło się czystą wodą pitną.\n\nAwanse (5): Możesz stworzyć bardziej wytworne napoje jak np. leżakowane wino czy orzeźwiający sok. Wypicie wytwornego napoju zapewnia +5 do szans na [[umiejętności podstawowe|rule:umiejetnosci:basic]] na kolejne 20 minut.",
+      text: "Skupiasz otaczającą cię magię na pustym naczyniu (do 10 litrów), by wypełniło się czystą wodą pitną.\n\n### Awanse (5)\n\nMożesz stworzyć bardziej wytworne napoje jak np. leżakowane wino czy orzeźwiający sok. Wypicie wytwornego napoju zapewnia +5 do szans na [[umiejętności podstawowe|rule:umiejetnosci:basic]] na kolejne 20 minut.",
       circle: 1,
       activation: "aktywna",
       fields: {

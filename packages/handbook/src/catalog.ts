@@ -190,6 +190,15 @@ export const buildAbilityTextIndex = (
       if (source[key] !== undefined) target[key] = source[key];
     abilities[entry.id] = out;
   }
+  for (const entry of sorted) {
+    const owner =
+      entry.kind === "table" && entry.parentId
+        ? abilities[entry.parentId]
+        : undefined;
+    if (entry.kind !== "table" || !owner) continue;
+    const { name, columns, rows } = entry;
+    owner.tables = [...(owner.tables ?? []), { name, columns, rows }];
+  }
   const byId = new Map(sorted.map((entry) => [entry.id, entry]));
   const parents: Record<string, AbilityParentEntry> = {};
   const parentIds = new Set(

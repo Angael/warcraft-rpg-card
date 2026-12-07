@@ -11,13 +11,10 @@ import s from "./AbilityModifications.module.css";
 
 interface AbilityModificationsProps {
   modifications: AbilityModificationLine[];
-  /** Battle view: no note lines. */
-  compact?: boolean;
 }
 
 export function AbilityModifications({
   modifications,
-  compact = false,
 }: AbilityModificationsProps) {
   if (modifications.length === 0) return null;
   return (
@@ -39,9 +36,7 @@ export function AbilityModifications({
           {line.fields.length ? (
             <span className={s.fields}>zmienia {line.fields.join(", ")}</span>
           ) : null}
-          {line.note && !compact ? (
-            <span className={s.note}>{line.note}</span>
-          ) : null}
+          {line.note ? <span className={s.note}>{line.note}</span> : null}
           {line.unapplied.length > 0 ? (
             <span className={s.unapplied}>
               Nie zastosowano (brak wartości bazowej):{" "}

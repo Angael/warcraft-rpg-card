@@ -9,8 +9,12 @@
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
+import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
-import { renderDamageTags } from "@/components/abilities/DamageTagText";
+import {
+  AbilityTypeTags,
+  renderRuleText,
+} from "@/components/abilities/KeywordText";
 import { LostNotice } from "@/components/abilities/LostNotice";
 import {
   type CostPart,
@@ -20,6 +24,7 @@ import {
   type SideField,
   hasSpellStats,
   isEmptyValue,
+  shortCooldown,
   splitCost,
   splitSpellStats,
   withRangeUnit,
@@ -27,6 +32,7 @@ import {
 import {
   type AbilityTextStat,
   abilityTextView,
+  repeatsName,
 } from "@/components/abilities/abilityText";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import {
@@ -149,16 +155,18 @@ function SpellChance({
   );
 }
 
-/** Side-column fact hint: what the stat is (Zasięg, Odnowienie…) above its full value. */
+/** Side-column fact hint: what the stat is, its full value and, when a rule changed it, from what. */
 function FactTooltip({
   label,
   value,
   formulas,
+  changed,
   children,
 }: {
   label: string;
   value: string;
   formulas: Formula[];
+  changed?: AbilityTextStat["changed"];
   children: ReactNode;
 }) {
   return (
@@ -170,6 +178,12 @@ function FactTooltip({
           {formulas.map((formula, i) => (
             <FormulaBreakdown key={i} segment={formula} />
           ))}
+          {changed ? (
+            <span>
+              {changed.was ? `W podręczniku: ${changed.was}. ` : null}
+              Zmienia: {changed.sources.join(", ")}.
+            </span>
+          ) : null}
         </div>
       }
     >
@@ -180,33 +194,33 @@ function FactTooltip({
 
 function CostRow({
   part,
+  whole,
+  changed,
   values,
 }: {
   part: CostPart;
+  /** The whole cost, when the part is only its lead. */
+  whole?: string;
+  changed?: AbilityTextStat["changed"];
   values: FormulaValues | null;
 }) {
   const Icon = RESOURCE_ICONS[part.resource];
-  const full = resolvePlain(part.text, values);
+  const full = resolvePlain(whole ?? part.text, values);
+  // The amount alone when the icon says the rest; "3 Energii + 3 Energii za turę" is shown whole.
   const shown = part.amount
     ? resolvePlain(part.amount, values).text
-    : full.text;
+    : resolvePlain(part.text, values).text;
   return (
     <FactTooltip
       label="Koszt zdolności"
       value={full.text}
       formulas={full.formulas}
+      changed={changed}
     >
       <div className={s.fact} data-tone={RESOURCE_TONE[part.resource]}>
         <Icon size={13} aria-hidden />
         <span className={s.factValue}>
           {shown}
-          {/* More than "<amount> <resource>" (e.g. "+ 3 Energii za turę"): flag the rest. */}
-          {part.amount &&
-          /\s\S+\s+\S/u.test(part.text.slice(part.amount.length).trim()) ? (
-            <span className={s.factMore} aria-hidden>
-              +…
-            </span>
-          ) : null}
           <span className={s.srOnly}> ({full.text})</span>
         </span>
       </div>
@@ -228,7 +242,13 @@ function SideFacts({
         const empty = isEmptyValue(stat?.value);
         if (field === "cost" && stat && !empty)
           return splitCost(stat.value).map((part, i) => (
-            <CostRow key={`cost-${i}`} part={part} values={values} />
+            <CostRow
+              key={`cost-${i}`}
+              part={part}
+              whole={stat.full}
+              changed={stat.changed}
+              values={values}
+            />
           ));
         const Icon = field === "cost" ? Droplet : FIELD_ICONS[field];
         const raw = stat
@@ -237,15 +257,14 @@ function SideFacts({
             : stat.value
           : "";
         const { text, formulas } = resolvePlain(raw, values);
-        // "raz na 5 tur" fits the column as "5 tur"; the tooltip keeps the full wording.
-        const shown =
-          field === "cooldown" ? text.replace(/^raz na (?=\d)/, "") : text;
+        const shown = field === "cooldown" ? shortCooldown(text) : text;
         return [
           <FactTooltip
             key={field}
             label={label}
-            value={empty ? "brak" : text}
+            value={empty ? "brak" : (stat?.full ?? text)}
             formulas={formulas}
+            changed={stat?.changed}
           >
             <div className={s.fact} data-empty={empty || undefined}>
               <Icon size={13} aria-hidden />
@@ -284,7 +303,7 @@ function ExtraStats({
               chance={stat.label.toLowerCase() === "szansa"}
               chanceBonuses={chanceBonuses}
               values={values}
-              renderText={renderDamageTags}
+              renderText={renderRuleText}
             />
           </dd>
         </div>
@@ -376,12 +395,16 @@ export function AbilityCard({
       </IconButton>,
     );
 
-  const subtitle = [
-    stats.type?.value ?? (ability.isPassive ? undefined : "aktywna"),
-    ability.quest ? "zadanie" : ability.isPassive ? "pasywna" : undefined,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const kind = ability.quest
+    ? "zadanie"
+    : ability.isPassive
+      ? "pasywna"
+      : stats.type
+        ? undefined
+        : "aktywna";
+  const tables = derived?.text ? undefined : ability.tables;
+  // "+2 wybrane mikstury pierwszego poziomu": the name is the whole rule, so it is printed once.
+  const prose = repeatsName(text.prose, ability.name) ? "" : text.prose;
 
   const body = (
     <>
@@ -397,7 +420,9 @@ export function AbilityCard({
             ) : null}
           </h4>
           <span className={s.sub}>
-            {subtitle}
+            {stats.type ? <AbilityTypeTags value={stats.type.value} /> : null}
+            {stats.type && kind ? " · " : null}
+            {kind}
             {derived?.legacy ? (
               <Tooltip label="Zdolność z dawnego zapisu: podręcznik jej nie przyznaje, a nie została wykupiona.">
                 <span className={s.legacy}> · z dawnego zapisu</span>
@@ -405,24 +430,25 @@ export function AbilityCard({
             ) : null}
           </span>
         </div>
-        {actions.length ? <Group gap={2}>{actions}</Group> : null}
+        {actions.length ? (
+          <Group gap={2} wrap="nowrap">
+            {actions}
+          </Group>
+        ) : null}
       </header>
       {derived?.lostBy ? <LostNotice sources={derived.lostBy} /> : null}
 
-      {text.prose || !ability.quest ? (
-        <p className={s.prose}>
-          {text.prose ? (
-            <FormulaText
-              text={text.prose}
-              chanceBonuses={derived?.chanceBonuses}
-              values={values}
-              renderText={renderDamageTags}
-            />
-          ) : (
-            "Brak opisu."
-          )}
-        </p>
-      ) : null}
+      {prose || tables ? (
+        <AbilityProse
+          text={prose}
+          tables={tables}
+          chanceBonuses={derived?.chanceBonuses}
+          values={values}
+          className={s.prose}
+        />
+      ) : text.prose || ability.quest ? null : (
+        <p className={s.prose}>Brak opisu.</p>
+      )}
 
       {ability.quest ? (
         <AbilityQuest quest={ability.quest} compact={isBattle} />
@@ -435,10 +461,7 @@ export function AbilityCard({
       />
 
       {derived ? (
-        <AbilityModifications
-          modifications={derived.modifications}
-          compact={isBattle}
-        />
+        <AbilityModifications modifications={derived.modifications} />
       ) : null}
 
       <AbilityNote

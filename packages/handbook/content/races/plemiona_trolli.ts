@@ -141,7 +141,7 @@ const data: RaceFile = {
           kind: "ability",
           name: "Pomścić Zul’Jina!",
           page: 31,
-          text: "### Ty i sojusznicy w\n\npromieniu 10 j. możecie wykonać w obecnej / najbliższej turze 1 akcję „Ruch” jako akcję darmową. Dodatkowo po wykonaniu tego ruchu, szansa na sukces kolejnej reakcji rośnie o 10. Można użyć raz na godzinę.",
+          text: "Ty i sojusznicy w promieniu 10 j. możecie wykonać w obecnej / najbliższej turze 1 akcję „Ruch” jako akcję darmową. Dodatkowo po wykonaniu tego ruchu, szansa na sukces kolejnej reakcji rośnie o 10. Można użyć raz na godzinę.",
           activation: "aktywna",
           mechanics: {
             cooldown: {

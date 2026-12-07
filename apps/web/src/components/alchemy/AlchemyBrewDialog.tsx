@@ -1,7 +1,5 @@
-import {
-  ALCHEMY_INGREDIENTS_BY_ID,
-  ALCHEMY_RECIPES_BY_ID,
-} from "@/domain/alchemy/handbookAlchemy";
+import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import { recipeIngredients } from "@/lib/alchemy/recipeIngredients";
 import { useCharacterStore } from "@/store/characterStore";
 import { Button, Group, Stack, Text } from "@/ui";
 import { Modal, NumberInput } from "@mantine/core";
@@ -38,14 +36,10 @@ export function AlchemyBrewDialog({
 
   if (!recipe) return null;
 
-  const hasEnoughIngredients = recipe.ingredients.every((ingredient) => {
-    const available =
-      alchemy.ingredientStockById[ingredient.ingredientId] ??
-      alchemy.brewedPotionStockByRecipeId[ingredient.ingredientId] ??
-      0;
-    const required = ingredient.amount * quantity;
-    return available >= required;
-  });
+  const ingredients = recipeIngredients(recipe, alchemy);
+  const hasEnoughIngredients = ingredients.every(
+    ({ available, amount }) => available >= amount * quantity,
+  );
 
   return (
     <Modal
@@ -64,25 +58,13 @@ export function AlchemyBrewDialog({
           <Text size="xs" weight="bold" uppercase color="muted">
             Wymagane składniki
           </Text>
-          {recipe.ingredients.map((ingredient) => {
-            const ingredientLabel =
-              ALCHEMY_INGREDIENTS_BY_ID[ingredient.ingredientId]?.name ??
-              ALCHEMY_RECIPES_BY_ID[ingredient.ingredientId]?.name ??
-              ingredient.ingredientId;
-            const available =
-              alchemy.ingredientStockById[ingredient.ingredientId] ??
-              alchemy.brewedPotionStockByRecipeId[ingredient.ingredientId] ??
-              0;
-            const required = ingredient.amount * quantity;
+          {ingredients.map(({ id, name, amount, available }) => {
+            const required = amount * quantity;
             const isEnough = available >= required;
 
             return (
-              <Text
-                key={`${recipe.id}-${ingredient.ingredientId}`}
-                size="sm"
-                color={isEnough ? "success" : "danger"}
-              >
-                {required}x {ingredientLabel} (masz: {available})
+              <Text key={id} size="sm" color={isEnough ? "success" : "danger"}>
+                {required}x {name} (masz: {available})
               </Text>
             );
           })}
