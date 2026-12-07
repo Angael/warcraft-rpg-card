@@ -136,6 +136,7 @@
 }
 
 .ruleCard {
+  align-content: start;
   position: relative;
   border-radius: 14px;
   border: 1px solid rgba(112, 74, 37, 0.18);

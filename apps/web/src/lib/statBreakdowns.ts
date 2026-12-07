@@ -14,6 +14,7 @@ import {
   type FormulaValues,
   resolveChance,
 } from "@/lib/formula";
+import { statFormula } from "@/lib/handbookRules";
 import {
   getSkillBonusForRank,
   getSkillRankByKey,
@@ -30,8 +31,6 @@ const REACTIONS = {
   focus: "skill:koncentracja",
   endurance: "skill:wytrzymalosc",
 } as const;
-
-const SIZE_LOAD = { Mały: 1, Średni: 3, Duży: 5 } as const;
 
 export const statBreakdowns = (
   character: Character,
@@ -62,13 +61,57 @@ export const statBreakdowns = (
     return { ...segment, text };
   };
 
+  const { size } = character.physicalAttributes;
+  const loadSize = size === "Mały" || size === "Duży" ? size : "Średni";
+
+  /** A formula the handbook prints; the terms the parser doesn't read (level, size) become named bonuses. */
+  const explainStat = (
+    stat: string,
+    bonuses: ChanceBonus[] = [],
+    characteristic = "",
+  ): StatBreakdown => {
+    const named: ChanceBonus[] = [];
+    const chain: string[] = [];
+    const quoted: string[] = [];
+    const formula = statFormula(stat)
+      .replace(/\s*%$/, "")
+      .replace("Cechy", characteristic);
+    for (const term of formula.split("+").map((part) => part.trim())) {
+      const sizes = new Map(
+        [...term.matchAll(/(\d+) \((\p{L}+)\*\)/gu)].map(([, amount, name]) => [
+          name,
+          Number(amount),
+        ]),
+      );
+      if (sizes.size) {
+        const amount = sizes.get(loadSize.toLocaleLowerCase("pl"));
+        if (amount === undefined) throw new Error(`No ${loadSize} in: ${term}`);
+        named.push({ label: `Rozmiar: ${loadSize}`, amount });
+        quoted.push("rozmiar");
+      } else if (term === "poziom") {
+        named.push({ label: "Poziom", amount: character.experience.level });
+        quoted.push(term);
+      } else if (term === "odpowiedni modyfikator") {
+        quoted.push("ranga");
+      } else {
+        chain.push(term);
+        quoted.push(term);
+      }
+    }
+    return explain(
+      quoted.join(" + "),
+      [...named, ...bonuses],
+      chain.join(" + "),
+    );
+  };
+
   const reaction = (key: (typeof REACTIONS)[keyof typeof REACTIONS]) => {
     const reference = getSkillReferenceByKey(key);
     const skill = derived.skills[key];
     const stat = reference?.characteristics[0];
     if (!reference || !skill || !stat) throw new Error(`Unknown skill: ${key}`);
-    return explain(
-      `1/2 ${stat} + 10 + ranga`,
+    return explainStat(
+      "Szansa na Umiejętności Bitewne",
       [
         {
           label: `Ranga ${skill.rank}`,
@@ -76,7 +119,7 @@ export const statBreakdowns = (
         },
         ...sources(skill.chanceBonus),
       ],
-      `1/2 ${stat} + 10`,
+      stat,
     );
   };
 
@@ -111,45 +154,33 @@ export const statBreakdowns = (
     label: `Atletyka, ranga ${athletics}`,
     amount,
   });
-  const { size } = character.physicalAttributes;
-  const loadSize = size === "Mały" || size === "Duży" ? size : "Średni";
 
   return {
     armor,
-    speed: explain("1/5 AGY", [
+    speed: explainStat("Szybkość", [
       {
         label: "Spostrzegawczość, ranga 3",
         amount: rankOf("skill:spostrzegawczosc") >= 3 ? 3 : 0,
       },
       ...sources(derived.speed),
     ]),
-    courage: explain(
-      "20 + poziom + 1/2 SPT",
-      [{ label: "Poziom", amount: character.experience.level }],
-      "20 + 1/2 SPT",
-    ),
+    courage: explainStat("Odwaga"),
     parry: reaction(REACTIONS.parry),
     dodge: reaction(REACTIONS.dodge),
     focus: reaction(REACTIONS.focus),
     endurance: reaction(REACTIONS.endurance),
-    movement: explain("1 + 1/10 AGY", sources(derived.movement.bonus.movement)),
-    charge: explain("3 + 1/10 AGY", sources(derived.movement.bonus.charge)),
-    run: explain("4 + 1/5 AGY", sources(derived.movement.bonus.run)),
-    shotRange: explain("6 + 1/10 PER"),
-    throwRange: explain("5 + 1/20 STR", [
+    movement: explainStat("Ruch", sources(derived.movement.bonus.movement)),
+    charge: explainStat("Szarża", sources(derived.movement.bonus.charge)),
+    run: explainStat("Bieg", sources(derived.movement.bonus.run)),
+    shotRange: explainStat("Zasięg Strzału"),
+    throwRange: explainStat("Zasięg Rzutu", [
       fromAthletics(athleticsBonus.throwRange),
     ]),
+    // Given only in prose: the sentences are checked in handbookRules.test.ts.
     thrownWeaponRange: explain("5 + 1/15 STR"),
     chargeDamage: explain(`1/${athleticsBonus.chargeDamageDivisor} AGY`),
-    criticalChance: explain("10 + 1/5 PER"),
-    load: explain(
-      "1/5 STR + 1/10 STA + rozmiar",
-      [
-        { label: `Rozmiar: ${loadSize}`, amount: SIZE_LOAD[loadSize] },
-        fromAthletics(athleticsBonus.maxLoad),
-      ],
-      "1/5 STR + 1/10 STA",
-    ),
+    criticalChance: explainStat("Trafienie Krytyczne"),
+    load: explainStat("Obciążenie", [fromAthletics(athleticsBonus.maxLoad)]),
     fistDamage: explain("1 + 1/20 STR"),
     improvisedOneHanded: explain("1d6 - 1 + 1/20 STR"),
     improvisedTwoHanded: explain("1d10 - 2 + 1/10 STR"),

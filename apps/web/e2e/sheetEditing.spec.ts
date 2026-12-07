@@ -18,11 +18,11 @@ test("a characteristic and a skill rank are edited from their popovers", async (
   await seedSave(page, dalinar);
   await page.goto("/stats");
 
-  const plate = page.getByRole("button", { name: /^Walka Wręcz \(WS\)/ });
+  const plate = page.getByRole("button", { name: /^Walka wręcz \(WS\)/ });
   await expect(plate).toContainText("41");
   const before = await pageGeometry(page);
   await plate.click();
-  const editor = page.getByRole("dialog", { name: "Walka Wręcz" });
+  const editor = page.getByRole("dialog", { name: "Walka wręcz" });
   await expect(editor).toBeVisible();
   expect(await pageGeometry(page)).toEqual(before);
 

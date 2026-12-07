@@ -19,12 +19,15 @@ import {
   calculateAlchemyRecipePuSpending,
 } from "@/lib/alchemy/freeRecipes";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
+import { ruleNumber, tableRows } from "@/lib/handbookRules";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 
 // Why: keep PU spending derived from canonical character state so refunds from
 // grant ownership changes are automatic and cannot drift from manual input.
-export const CHARACTERISTIC_UPGRADE_COSTS = [1, 2, 3, 4] as const;
+export const CHARACTERISTIC_UPGRADE_COSTS: readonly number[] = tableRows(
+  "table:koszt_rozwoju_cech",
+).map(([, cost]) => ruleNumber(cost));
 // Skill rank prices live with the engine's skills calculation (no import cycle).
 export {
   ADVANCED_SKILL_RANK_COSTS,

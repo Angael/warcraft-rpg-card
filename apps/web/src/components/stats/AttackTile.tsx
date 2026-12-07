@@ -10,6 +10,7 @@ import {
   getCriticalDamageMultiplier,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { ruleList } from "@/lib/handbookRules";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
@@ -44,13 +45,17 @@ const ATTACK_MODE_OPTIONS: Array<{ label: string; value: AttackMode }> = [
   { label: "Atak improwizowany", value: "improvised" },
 ];
 
-const TARGET_SIZE_MODIFIERS = [
-  { label: "Bardzo mały", value: "-10" },
-  { label: "Mały", value: "-5" },
-  { label: "Średni", value: "0" },
-  { label: "Duży", value: "+5" },
-  { label: "Bardzo duży", value: "+10" },
-] as const;
+/** "Rozmiar" in the handbook: "mają 10 mniej szansy na trafienie"; a size without such a line has no modifier. */
+const TARGET_SIZE_MODIFIERS = ruleList("keyword:rozmiar").map(
+  ({ name, text }) => {
+    const [, amount, direction] =
+      /(\d+) (mniej|więcej) szansy na trafienie/u.exec(text) ?? [];
+    return {
+      label: name.charAt(0) + name.slice(1).toLocaleLowerCase("pl"),
+      value: amount ? `${direction === "mniej" ? "-" : "+"}${amount}` : "0",
+    };
+  },
+);
 
 const formatMetric = (value: number): string =>
   Number.isInteger(value) ? String(value) : value.toFixed(1);
@@ -363,7 +368,10 @@ export function AttackTile() {
                 label: "Szansa",
                 value: `${formatMetric(criticalHitChance)}%`,
                 tooltip: (
-                  <FormulaBreakdown segment={explained.criticalChance} />
+                  <FormulaBreakdown
+                    segment={explained.criticalChance}
+                    note={GAME_TOOLTIPS.trafienieKrytyczne}
+                  />
                 ),
               },
               {

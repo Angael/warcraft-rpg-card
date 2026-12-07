@@ -46,6 +46,12 @@ export interface SkillRankGrant {
   /** Handbook skill id (`skill:<slug>`). */
   skillId: string;
   rank: number;
+  /**
+   * First level the grant itself gives (default 1). A path's "Parada (2)" builds on the level 1
+   * the class gives: `rank: 2, firstRank: 2`. Only starting duplicate refunds read it; the
+   * resulting rank is `rank` either way.
+   */
+  firstRank?: number;
 }
 
 /** "+1 poziom umiejętności „Majsterkowanie”", "rośnie na poziom wyżej" → levels 1. */

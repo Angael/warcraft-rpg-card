@@ -42,6 +42,8 @@ export interface SkillMention {
   skillId: string;
   /** Rank stated next to the name; undefined for a "+N poziom" / "poziom wyżej" increase. */
   rank?: number;
+  /** Lowest rank stated next to the name: 1 for "(1 i 2)", 2 for "(2)". */
+  firstRank?: number;
 }
 
 export interface SkillIndex {
@@ -144,10 +146,12 @@ const SKILL_LINK_WITH_RANK =
 const INCREASE_SENTENCE = /poziom wyżej|\+\s*\d+\s+poziom/i;
 const NAME_DELIMITERS = /[„“"()\[\].:;,\n]/;
 
-const maxNumber = (...groups: (string | undefined)[]) =>
-  Math.max(
-    ...groups.flatMap((group) => (group?.match(/\d+/g) ?? []).map(Number)),
+const statedRanks = (...groups: (string | undefined)[]) => {
+  const ranks = groups.flatMap((group) =>
+    (group?.match(/\d+/g) ?? []).map(Number),
   );
+  return { rank: Math.max(...ranks), firstRank: Math.min(...ranks) };
+};
 
 /** Entry text a grant can be stated in (requirements never grant). */
 const grantText = (entry: HandbookEntry): string[] => {
@@ -179,14 +183,14 @@ export const skillMentions = (
       SKILL_LINK_WITH_RANK,
       (_match, skillId: string, ranks: string, extra?: string) => {
         if (skills.maxRank.has(skillId)) {
-          mentions.push({ skillId, rank: maxNumber(ranks, extra) });
+          mentions.push({ skillId, ...statedRanks(ranks, extra) });
         }
         return " ";
       },
     );
     const text = stripLinks(unlinked);
     for (const match of text.matchAll(RANK_GROUP)) {
-      const rank = maxNumber(match[1], match[2]);
+      const { rank, firstRank } = statedRanks(match[1], match[2]);
       if (!(rank > 0)) continue;
       let before = text.slice(Math.max(0, match.index - 80), match.index);
       before = before.trimEnd().replace(/”$/, "");
@@ -194,7 +198,7 @@ export const skillMentions = (
       const name = before.slice(cut + 1).trim();
       if (!name) continue;
       const skillId = matchSkillName(name, skills);
-      if (skillId) mentions.push({ skillId, rank });
+      if (skillId) mentions.push({ skillId, rank, firstRank });
       else if (skillId === null) ambiguous.push(`${name} (${rank})`);
     }
     for (const sentence of text.split(/(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])|\n+/)) {
@@ -310,6 +314,18 @@ const skillGrantIssues = (
     )
       return [
         `skillRank ${skillId} ${grant.rank}: text has no "${skillId} (${grant.rank})" mention`,
+      ];
+    if (
+      grant.firstRank !== undefined &&
+      !mentions.some(
+        (mention) =>
+          mention.skillId === skillId &&
+          mention.rank === grant.rank &&
+          mention.firstRank === grant.firstRank,
+      )
+    )
+      return [
+        `skillRank ${skillId} ${grant.rank}: text does not start at firstRank ${String(grant.firstRank)}`,
       ];
     return [];
   }

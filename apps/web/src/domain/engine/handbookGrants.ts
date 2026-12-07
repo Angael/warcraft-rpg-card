@@ -26,7 +26,7 @@ import {
   choiceKey,
   isStatGrant,
 } from "@wrpg/handbook";
-import type { SkillContribution } from "./skills";
+import type { SkillContribution, SkillRankContribution } from "./skills";
 
 const GRANTS = HANDBOOK_GRANTS.grants;
 
@@ -87,7 +87,7 @@ export interface GrantedEntry {
 
 export interface HandbookSkillGrants {
   /** `skillRank` grants: per source, the highest rank it gives. */
-  ranks: Record<SkillKey, SkillContribution[]>;
+  ranks: Record<SkillKey, SkillRankContribution[]>;
   /** `skillRankIncrease` grants: per source, the free levels it adds. */
   increases: Record<SkillKey, SkillContribution[]>;
   /** `skillChance` grants: per source, the chance bonus it adds. */
@@ -100,17 +100,38 @@ export interface HandbookSkillGrants {
   unresolved: string[];
 }
 
-const addRank = (
-  target: Record<SkillKey, SkillContribution[]>,
+/** Adds a `skillRank` grant: one source's grants combine to the widest span of levels. */
+const addRankSpan = (
+  target: Record<SkillKey, SkillRankContribution[]>,
   skillKey: SkillKey,
   sourceId: string,
-  amount: number,
-  combine: (a: number, b: number) => number,
+  { rank, firstRank = 1 }: Extract<Grant, { kind: "skillRank" }>,
 ) => {
   target[skillKey] ??= [];
   const parts = target[skillKey];
   const existing = parts.find((part) => part.sourceId === sourceId);
-  if (existing) existing.amount = combine(existing.amount, amount);
+  const first = existing
+    ? Math.min(existing.firstRank ?? 1, firstRank)
+    : firstRank;
+  const part: SkillRankContribution = {
+    sourceId,
+    amount: Math.max(existing?.amount ?? 0, rank),
+    ...(first > 1 ? { firstRank: first } : {}),
+  };
+  if (existing) parts[parts.indexOf(existing)] = part;
+  else parts.push(part);
+};
+
+const addAmount = (
+  target: Record<SkillKey, SkillContribution[]>,
+  skillKey: SkillKey,
+  sourceId: string,
+  amount: number,
+) => {
+  target[skillKey] ??= [];
+  const parts = target[skillKey];
+  const existing = parts.find((part) => part.sourceId === sourceId);
+  if (existing) existing.amount += amount;
   else parts.push({ sourceId, amount });
 };
 
@@ -417,23 +438,11 @@ export const collectWalkedSkillGrants = (
       continue;
     }
     if (grant.kind === "skillRank") {
-      addRank(result.ranks, skillKey, sourceId, grant.rank, Math.max);
+      addRankSpan(result.ranks, skillKey, sourceId, grant);
     } else if (grant.kind === "skillChance") {
-      addRank(
-        result.chances,
-        skillKey,
-        sourceId,
-        grant.amount,
-        (a, b) => a + b,
-      );
+      addAmount(result.chances, skillKey, sourceId, grant.amount);
     } else {
-      addRank(
-        result.increases,
-        skillKey,
-        sourceId,
-        grant.levels,
-        (a, b) => a + b,
-      );
+      addAmount(result.increases, skillKey, sourceId, grant.levels);
     }
   }
   return result;

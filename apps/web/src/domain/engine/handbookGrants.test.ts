@@ -43,7 +43,7 @@ describe("handbook skill grants", () => {
     );
     expect(result.ranks["skill:parada"]).toEqual([
       { sourceId: "class", amount: 1 },
-      { sourceId: "path", amount: 2 },
+      { sourceId: "path", amount: 2, firstRank: 2 },
     ]);
     // A talent reached again as an owned ability counts once, as the talent.
     expect(result.increases["skill:atletyka"]).toEqual([

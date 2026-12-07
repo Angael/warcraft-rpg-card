@@ -1,9 +1,11 @@
 /**
- * Why: centralize deterministic gameplay stat calculations.
+ * Why: centralize deterministic gameplay stat calculations; printed formulas come from lib/handbookRules, numbers from prose are typed here and checked in handbookRules.test.ts.
  * Use in: store derivations, stat panels, and validation logic.
  * Keep out: persistence concerns and UI state.
  */
-import { type ClassId, SIZE_HEALTH_MODIFIERS, type Size } from "@/types/enums";
+import { compileFormula, compileStat, tableRow } from "@/lib/handbookRules";
+import { WOW_CLASS_NAMES_BY_ID } from "@/lib/wowReferenceData";
+import type { ClassId, Size } from "@/types/enums";
 import type { Weapon } from "@/types/schemas";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
 
@@ -21,19 +23,39 @@ const ZESTAW_MALEGO_ALCHEMIKA =
 const PRZYGOTOWANY_TRUCICIEL =
   "pathOption:lotr:truciciel:21:przygotowany_truciciel";
 
-export const CLASS_BUM_FORMULA_BY_CLASS_ID: Record<ClassId, string> = {
-  "class:wojownik": "1/2 x (SPT + CHA)",
-  "class:paladyn": "1/2 x (SPT + CHA)",
-  "class:lowca": "1/2 x (SPT + STA)",
-  "class:lotr": "1/2 x (SPT + INT)",
-  "class:kaplan": "1/2 x (SPT + CHA)",
-  "class:mnich": "1/2 x (SPT + STA)",
-  "class:druid": "1/2 x (SPT + STA)",
-  "class:szaman": "1/2 x (SPT + INT)",
-  "class:czarnoksieznik": "1/2 x (SPT + INT)",
-  "class:mag": "1/2 x (SPT + INT)",
-  "class:majster": "1/2 x (SPT + INT)",
-};
+const maxHealth = compileStat("Życie");
+const maxEnergy = compileStat("Energia");
+const maxStamina = compileStat("Kondycja");
+const speed = compileStat("Szybkość");
+const movement = compileStat("Ruch");
+const charge = compileStat("Szarża");
+const run = compileStat("Bieg");
+const criticalHitChance = compileStat("Trafienie Krytyczne");
+const shotRange = compileStat("Zasięg Strzału");
+const throwRange = compileStat("Zasięg Rzutu");
+const encumbrance = compileStat("Obciążenie");
+const courage = compileStat("Odwaga");
+const experienceCoefficient = compileStat("Współczynnik Doświadczenia");
+const preparationPoints = compileStat("Punkty Przygotowania");
+const basicSkillChance = compileStat("Szansa na Umiejętności Podstawowe");
+const battleSkillChance = compileStat("Szansa na Umiejętności Bitewne");
+
+/** Handbook table "Tabela Bazowych Umiejętności Magicznych (BUM)". */
+export const CLASS_BUM_FORMULA_BY_CLASS_ID = Object.fromEntries(
+  Object.entries(WOW_CLASS_NAMES_BY_ID).map(([id, name]) => [
+    id,
+    tableRow("table:tabela_bazowych_umiejetnosci_magicznych_bum", name)[
+      "Bazowe UM (BUM)"
+    ]!,
+  ]),
+) as Record<ClassId, string>;
+
+const CLASS_BUM = new Map(
+  Object.entries(CLASS_BUM_FORMULA_BY_CLASS_ID).map(([id, formula]) => [
+    id,
+    compileFormula(formula),
+  ]),
+);
 
 export const calculateClassBUM = (
   classId: ClassId,
@@ -41,25 +63,10 @@ export const calculateClassBUM = (
   cha: number,
   sta: number,
   int: number,
-): number => {
-  if (
-    classId === "class:wojownik" ||
-    classId === "class:paladyn" ||
-    classId === "class:kaplan"
-  ) {
-    return roundDown((spt + cha) / 2);
-  }
-
-  if (
-    classId === "class:lowca" ||
-    classId === "class:mnich" ||
-    classId === "class:druid"
-  ) {
-    return roundDown((spt + sta) / 2);
-  }
-
-  return roundDown((spt + int) / 2);
-};
+): number =>
+  roundDown(
+    CLASS_BUM.get(classId)?.({ SPT: spt, CHA: cha, STA: sta, INT: int }) ?? 0,
+  );
 
 /**
  * Calculate total value of a characteristic
@@ -81,11 +88,7 @@ export const calculateMaxHealth = (
   level: number,
   size: Size,
 ): number => {
-  const baseSta = sta / 5;
-  const levelSta = (level * sta) / 20;
-  const sizeModifier = SIZE_HEALTH_MODIFIERS[size];
-
-  return Math.floor(baseSta + levelSta + sizeModifier);
+  return roundDown(maxHealth({ STA: sta, poziom: level }, size));
 };
 
 /**
@@ -93,10 +96,7 @@ export const calculateMaxHealth = (
  * Formula: 1/5 SPT + (Level * SPT) / 50 + 4
  */
 export const calculateMaxEnergy = (spt: number, level: number): number => {
-  const baseSpt = spt / 5;
-  const levelSpt = (level * spt) / 50;
-
-  return Math.floor(baseSpt + levelSpt + 4);
+  return roundDown(maxEnergy({ SPT: spt, poziom: level }));
 };
 
 /**
@@ -117,7 +117,8 @@ export const getAthleticsBonuses = (rank: number) => ({
  */
 export const calculateMaxStamina = (sta: number, athleticsRank = 0): number => {
   return (
-    Math.floor(2 + sta / 5) + getAthleticsBonuses(athleticsRank).maxStamina
+    roundDown(maxStamina({ STA: sta })) +
+    getAthleticsBonuses(athleticsRank).maxStamina
   );
 };
 
@@ -138,7 +139,7 @@ export const calculateChargeDamageBonus = (
  * Formula: 1/5 AGY, plus 3 at Spostrzegawczość rank 3 (PDF p. 189)
  */
 export const calculateSpeed = (agy: number, awarenessRank = 0): number => {
-  return roundDown(agy / 5 + (awarenessRank >= 3 ? 3 : 0));
+  return roundDown(speed({ AGY: agy }) + (awarenessRank >= 3 ? 3 : 0));
 };
 
 /**
@@ -146,7 +147,7 @@ export const calculateSpeed = (agy: number, awarenessRank = 0): number => {
  * Formula: 1 + 1/10 AGY
  */
 export const calculateMovement = (agy: number): number => {
-  return roundDown(1 + agy / 10);
+  return roundDown(movement({ AGY: agy }));
 };
 
 /**
@@ -154,7 +155,7 @@ export const calculateMovement = (agy: number): number => {
  * Formula: 3 + 1/10 AGY
  */
 export const calculateCharge = (agy: number): number => {
-  return roundDown(3 + agy / 10);
+  return roundDown(charge({ AGY: agy }));
 };
 
 /**
@@ -162,7 +163,7 @@ export const calculateCharge = (agy: number): number => {
  * Formula: 4 + 1/5 AGY
  */
 export const calculateRun = (agy: number): number => {
-  return roundDown(4 + agy / 5);
+  return roundDown(run({ AGY: agy }));
 };
 
 /**
@@ -176,10 +177,8 @@ export const calculateSkillChance = (
   isBattleSkill: boolean,
   skillModifier: number,
 ): number => {
-  if (isBattleSkill) {
-    return roundDown(characteristicValue / 2 + 10 + skillModifier);
-  }
-  return roundDown(characteristicValue / 2 + 15 + skillModifier);
+  const base = isBattleSkill ? battleSkillChance : basicSkillChance;
+  return roundDown(base({ cechy: characteristicValue }) + skillModifier);
 };
 
 /**
@@ -205,7 +204,7 @@ export const calculateTotalArmor = (
  * Formula: 10 + 1/5 PER
  */
 export const calculateCriticalHitChance = (per: number): number => {
-  return roundDown(10 + per / 5);
+  return roundDown(criticalHitChance({ PER: per }));
 };
 
 /**
@@ -221,7 +220,7 @@ export const getCriticalDamageMultiplier = (): number => {
  * Formula: 6 + 1/10 PER
  */
 export const calculateShotRange = (per: number): number => {
-  return roundDown(6 + per / 10);
+  return roundDown(shotRange({ PER: per }));
 };
 
 /**
@@ -230,7 +229,7 @@ export const calculateShotRange = (per: number): number => {
  */
 export const calculateThrowRange = (str: number, athleticsRank = 0): number => {
   return roundDown(
-    5 + str / 20 + getAthleticsBonuses(athleticsRank).throwRange,
+    throwRange({ STR: str }) + getAthleticsBonuses(athleticsRank).throwRange,
   );
 };
 
@@ -364,9 +363,9 @@ export const calculateEncumbrance = (
   size: Size,
   athleticsRank = 0,
 ): number => {
-  const sizeBonus = size === "Mały" ? 1 : size === "Średni" ? 3 : 5;
   return roundDown(
-    str / 5 + sta / 10 + sizeBonus + getAthleticsBonuses(athleticsRank).maxLoad,
+    encumbrance({ STR: str, STA: sta }, size) +
+      getAthleticsBonuses(athleticsRank).maxLoad,
   );
 };
 
@@ -415,7 +414,7 @@ export const calculateAttributeModifier = (value: number): number => {
  * Returns a percentage multiplier (e.g. 104 means 104%)
  */
 export const calculateExperienceCoefficient = (int: number): number => {
-  return floor1(100 + int / 5);
+  return floor1(experienceCoefficient({ INT: int }));
 };
 
 /**
@@ -423,7 +422,7 @@ export const calculateExperienceCoefficient = (int: number): number => {
  * Formula: 20 + Poziom + 1/2 SPT
  */
 export const calculateCourage = (level: number, spt: number): number => {
-  return roundDown(20 + level + spt / 2);
+  return roundDown(courage({ poziom: level, SPT: spt }));
 };
 
 /**
@@ -431,7 +430,7 @@ export const calculateCourage = (level: number, spt: number): number => {
  * Formula: 1 + 1/20 CHA
  */
 export const calculatePreparationPoints = (cha: number): number => {
-  return Math.floor(1 + cha / 20);
+  return roundDown(preparationPoints({ CHA: cha }));
 };
 
 /**

@@ -81,7 +81,7 @@ for (const [group, path] of groups) {
 
       await expect(
         page.getByRole("button", {
-          name: `Walka Wręcz (WS): ${golden.ws}`,
+          name: `Walka wręcz (WS): ${golden.ws}`,
           exact: true,
         }),
       ).toBeVisible();

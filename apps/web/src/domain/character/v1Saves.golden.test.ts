@@ -59,6 +59,8 @@ const PREVIOUS_RANKS =
 //   (handbook p.183 "Majsterkowanie [AGY]", wiki skill:majsterkowanie). The old
 //   reference listed AGY and INT, so the INT chance (Dalinar 22, Sali 35,
 //   Zhaara 44.5) is gone; the AGY chance is unchanged.
+// - 2026-12-07 Dalinar's general PU 26 -> 25 (#78): Wojownik's Parada (1) and Gladiator's
+//   Parada (2) are different levels, so there is no duplicate to refund.
 // Save v3 (abilities by handbook id): the sheet's PU code reads the handbook
 // catalog by handbook id, so PU values are computed on the character with its
 // ability ids mapped (withHandbookAbilityIds), and the per-ability PU rows

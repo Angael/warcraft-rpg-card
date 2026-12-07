@@ -49,7 +49,7 @@ export function ZandalariLoaPicker({
               {selected.name}, {selected.title}
             </Text>
             <Text size="sm" color="muted">
-              {selected.summary}
+              {selected.text}
             </Text>
           </Stack>
         </Card>

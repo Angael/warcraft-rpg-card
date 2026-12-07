@@ -77,20 +77,20 @@ test("skill names match through inflection and handbook typos, not shared prefix
 
 test("mentions read every rank form, links and increase sentences", () => {
   assert.deepEqual(mentionsOf("Otrzymujesz „Jeździectwo (1 i 2)”.").mentions, [
-    { skillId: "skill:jezdziectwo", rank: 2 },
+    { skillId: "skill:jezdziectwo", rank: 2, firstRank: 1 },
   ]);
   assert.deepEqual(
     mentionsOf("umiejętność „Jeździectwo” (1) i (2).").mentions,
-    [{ skillId: "skill:jezdziectwo", rank: 2 }],
+    [{ skillId: "skill:jezdziectwo", rank: 2, firstRank: 1 }],
   );
   assert.deepEqual(mentionsOf("zyskuje „Koncentracja (2, 3)”").mentions, [
-    { skillId: "skill:koncentracja", rank: 3 },
+    { skillId: "skill:koncentracja", rank: 3, firstRank: 2 },
   ]);
   assert.deepEqual(
     mentionsOf(
       "Otrzymujesz umiejętność „[[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1)”.",
     ).mentions,
-    [{ skillId: "skill:sztuka_przetrwania", rank: 1 }],
+    [{ skillId: "skill:sztuka_przetrwania", rank: 1, firstRank: 1 }],
   );
   assert.deepEqual(
     mentionsOf("+1 poziom umiejętności podst. „Majsterkowanie”").mentions,
@@ -98,7 +98,7 @@ test("mentions read every rank form, links and increase sentences", () => {
   );
   assert.deepEqual(
     mentionsOf("x", { fields: { Otrzymuje: "„Przeszukiwanie (1)”" } }).mentions,
-    [{ skillId: "skill:przeszukiwanie", rank: 1 }],
+    [{ skillId: "skill:przeszukiwanie", rank: 1, firstRank: 1 }],
   );
   // Requirements never grant, and "(0)" is never a rank.
   assert.deepEqual(
@@ -566,5 +566,29 @@ test("dragon flight grants use only the selected flight's character blessing", (
   assert.match(
     checkBlessing("INT", 2).join(),
     /no clause in the text states it/,
+  );
+});
+
+test("firstRank must be the lowest rank the text names", () => {
+  const issuesFor = (text: string) => {
+    const entry = E({ id: "pathOption:x", kind: "pathOption", text });
+    return grantIssues(
+      file({
+        "pathOption:x": [
+          {
+            kind: "skillRank",
+            skillId: "skill:koncentracja",
+            rank: 2,
+            firstRank: 2,
+          },
+        ],
+      }),
+      byId(entry),
+    );
+  };
+  assert.deepEqual(issuesFor("Otrzymujesz „Koncentracja (2)”."), []);
+  assert.match(
+    issuesFor("Otrzymujesz „Koncentracja (1 i 2)”.").join(),
+    /does not start at firstRank 2/,
   );
 });

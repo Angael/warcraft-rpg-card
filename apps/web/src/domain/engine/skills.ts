@@ -13,6 +13,7 @@
  */
 import { calculateSkillChance } from "@/lib/calculations";
 import {
+  SKILL_RANK_PURCHASES,
   SKILL_REFERENCES,
   type SkillCategory,
   type SkillReference,
@@ -26,6 +27,11 @@ import type { EngineModifier } from "./inputs";
 export interface SkillContribution {
   sourceId: string;
   amount: number;
+}
+
+/** A granted rank: levels `firstRank` (default 1) to `amount` come from this source. */
+export interface SkillRankContribution extends SkillContribution {
+  firstRank?: number;
 }
 
 export interface SkillBreakdown {
@@ -87,9 +93,12 @@ export interface SkillsInputs {
   characteristicTotal: (stat: Characteristic) => number;
 }
 
-export const BATTLE_SKILL_RANK_COSTS = [1, 2, 3] as const;
-export const BASIC_SKILL_RANK_COSTS = [1, 1, 1, 1, 1] as const;
-export const ADVANCED_SKILL_RANK_COSTS = [2, 2, 2] as const;
+const rankCosts = (category: SkillCategory): readonly number[] =>
+  SKILL_RANK_PURCHASES[category].map(({ cost }) => cost);
+
+export const BATTLE_SKILL_RANK_COSTS = rankCosts("battle");
+export const BASIC_SKILL_RANK_COSTS = rankCosts("basic");
+export const ADVANCED_SKILL_RANK_COSTS = rankCosts("advanced");
 
 export const SKILL_RANK_COSTS: Record<SkillCategory, readonly number[]> = {
   battle: BATTLE_SKILL_RANK_COSTS,

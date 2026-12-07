@@ -10,8 +10,9 @@ import {
   toPersistedCharacter,
 } from "@/domain/save/persist";
 import { calculatePuPools } from "@/lib/puSpending";
-import { createDefaultCharacter } from "@/types/character";
+import { type Character, createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
+import { startingDuplicateRefunds } from "./startingDuplicateRefunds";
 
 const createSethrakRogue = () =>
   createCharacterFromWizardInput({
@@ -62,25 +63,74 @@ describe("starting duplicate skill refunds", () => {
     });
   });
 
-  it("refunds the shared rank with a starting path and rolls it back", () => {
-    const classId = "class:wojownik";
-    const pathId = "classPath:wojownik:gladiator";
-    const base = { ...createDefaultCharacter(), classId, pathId };
+  const refundsOf = (identity: Partial<Character>) =>
+    deriveCharacter({ ...createDefaultCharacter(), ...identity })
+      .startingDuplicateRefunds;
 
-    const granted = {
-      ...base,
+  it("refunds nothing when the path gives the level above the class (#78)", () => {
+    const gladiator: Partial<Character> = {
+      classId: "class:wojownik",
+      pathId: "classPath:wojownik:gladiator",
       pathOptionIds: ["pathOption:wojownik:gladiator:1:zawodowiec"],
     };
-    // Ranks are derived (#35): read them from the engine, not the stored cache.
-    const rank = (character: typeof granted) =>
-      deriveCharacter(character).skills["skill:parada"]?.rank;
-    expect(rank(granted)).toBe(2);
-    expect(deriveCharacter(granted).startingDuplicateRefunds.general).toBe(1);
+    const derived = deriveCharacter({
+      ...createDefaultCharacter(),
+      ...gladiator,
+    });
+    expect(derived.skills["skill:parada"]?.rank).toBe(2);
+    expect(derived.startingDuplicateRefunds).toEqual({ basic: 0, general: 0 });
+  });
 
-    const rolledBack = { ...granted, pathOptionIds: [] };
-    expect(rank(rolledBack)).toBe(1);
-    expect(deriveCharacter(rolledBack).startingDuplicateRefunds.general).toBe(
-      0,
-    );
+  it("refunds a level the class and the path both give", () => {
+    // Mnich and Droga Równowagi's "Zakonnik" both give "Koncentracja (1)".
+    expect(
+      refundsOf({
+        classId: "class:mnich",
+        pathId: "classPath:mnich:droga_rownowagi",
+      }),
+    ).toEqual({ basic: 0, general: 1 });
+  });
+
+  it("keeps rank 2 and refunds only against a race that already gives level 2", () => {
+    const barbarian: Partial<Character> = {
+      classId: "class:wojownik",
+      pathId: "classPath:wojownik:dziki_barbarzynca",
+      pathOptionIds: ["pathOption:wojownik:dziki_barbarzynca:1:opt_3"],
+    };
+    const derived = deriveCharacter({
+      ...createDefaultCharacter(),
+      ...barbarian,
+    });
+    expect(derived.skills["skill:sztuka_przetrwania"]?.rank).toBe(2);
+    expect(derived.startingDuplicateRefunds.basic).toBe(0);
+    // Ankoanie: "Sztuka Przetrwania (1 i 2)".
+    expect(
+      refundsOf({
+        ...barbarian,
+        raceId: "race:jinyu",
+        originId: "origin:jinyu:ankoanie",
+      }).basic,
+    ).toBe(1);
+  });
+
+  it("counts each repeated level once across three sources", () => {
+    const ranks = {
+      "skill:parada": [
+        { sourceId: "race:x", amount: 1 },
+        { sourceId: "class:wojownik", amount: 1 },
+        {
+          sourceId: "pathLevel:wojownik:gladiator:1",
+          amount: 2,
+          firstRank: 2,
+        },
+      ],
+    };
+    expect(
+      startingDuplicateRefunds(ranks, {
+        raceId: "race:x",
+        classId: "class:wojownik",
+        pathId: "classPath:wojownik:gladiator",
+      }),
+    ).toEqual({ basic: 0, general: 1 });
   });
 });

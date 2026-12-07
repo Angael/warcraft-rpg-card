@@ -87,7 +87,7 @@
 }
 
 .note {
-  max-width: 34ch;
+  max-width: 48ch;
   padding-top: 8px;
   border-top: 1px solid var(--border);
   font-size: var(--fs-xs);

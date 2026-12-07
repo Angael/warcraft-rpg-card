@@ -1,7 +1,8 @@
 /** Parsed v1 save shape and its source ledger, used only while reading old saves. */
 import type { Character } from "@/types/character";
-import type { AbilitySchoolId, Characteristic } from "@/types/enums";
+import type { Characteristic } from "@/types/enums";
 import type { UnifiedAlchemyRecipeCircle } from "@/types/grants/unified";
+import type { V1SchoolId } from "./schoolIds";
 
 export interface V1CharacterRecord extends Character {
   grantLedger: GrantLedger;
@@ -54,11 +55,9 @@ export interface GrantLedger {
   abilityOwnershipById: Record<AbilityId, AbilityOwnershipLedgerEntry>;
   // Why: school unlocks/circles overlap between sources; keeping source sets
   // makes rollback deterministic.
-  abilitySchoolUnlocksBySchool: Partial<
-    Record<AbilitySchoolId, GrantSourceId[]>
-  >;
+  abilitySchoolUnlocksBySchool: Partial<Record<V1SchoolId, GrantSourceId[]>>;
   abilitySchoolCircleUnlocksBySchool: Partial<
-    Record<AbilitySchoolId, SourceValueMap>
+    Record<V1SchoolId, SourceValueMap>
   >;
   alchemyFreeRecipeSlotsByCircle: Partial<
     Record<UnifiedAlchemyRecipeCircle, SourceValueMap>
