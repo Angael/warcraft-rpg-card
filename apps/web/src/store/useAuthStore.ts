@@ -11,14 +11,12 @@ import {
 } from "@/store/characterStore";
 import {
   fetchCharactersForUser,
-  loadCharacter,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
+import { openCloudCharacter } from "@/store/openCloudCharacter";
 import {
-  cloudMirrorFor,
   forgetLastCloudCharacter,
   readLastCloudCharacter,
-  setCloudLoadInProgress,
   setCloudUserId,
 } from "@/store/persistence/characterSync";
 import { create } from "zustand";
@@ -109,24 +107,11 @@ void resolveSession();
 async function restoreLastCloudCharacter(userId: string): Promise<void> {
   const last = readLastCloudCharacter(userId);
   if (!last) return;
-  const { slug, owner } = last;
-  setCloudLoadInProgress(true);
-  try {
-    const raw = await loadCharacter(slug, owner?.id);
-    if (useAuthStore.getState().user?.id !== userId) return;
-    const ok =
-      raw !== null &&
-      (
-        await useCharacterStore.getState().importJSON(JSON.stringify(raw), {
-          source: "cloud",
-          mirror: cloudMirrorFor(owner?.id ?? userId, slug),
-          owner,
-        })
-      ).success;
-    if (!ok) forgetLastCloudCharacter();
-  } catch {
-    forgetLastCloudCharacter();
-  } finally {
-    setCloudLoadInProgress(false);
-  }
+  const { status } = await openCloudCharacter({
+    userId,
+    slug: last.slug,
+    owner: last.owner,
+    shouldApply: () => useAuthStore.getState().user?.id === userId,
+  });
+  if (status !== "opened" && status !== "cancelled") forgetLastCloudCharacter();
 }

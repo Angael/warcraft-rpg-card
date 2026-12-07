@@ -13,14 +13,10 @@ import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
   deleteCharacter,
-  loadCharacter,
   nameToSlug,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
-import {
-  cloudMirrorFor,
-  setCloudLoadInProgress,
-} from "@/store/persistence/characterSync";
+import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
   Button,
@@ -112,29 +108,21 @@ export function CharacterRoster() {
     if (!user || isBusy) return;
     setError(null);
     setLoadingSlug(meta.slug);
-    setCloudLoadInProgress(true);
-    try {
-      const raw = await loadCharacter(meta.slug);
-      if (!raw) {
-        setError("Nie znaleziono postaci w chmurze.");
-        return;
-      }
-      const result = await importJSON(JSON.stringify(raw), {
-        source: "cloud",
-        mirror: cloudMirrorFor(user.id, meta.slug),
-      });
-      if (!result.success) {
-        setError(result.error || "Nie udało się wczytać postaci z chmury.");
-        return;
-      }
+    const result = await openCloudCharacter({
+      userId: user.id,
+      slug: meta.slug,
+    });
+    setLoadingSlug(null);
+    if (result.status === "opened") {
       analytics.track("character_loaded", { source: "cloud" });
       // Choosing makes it the active character (hero banner); the sheet opens from there.
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } catch {
+    } else if (result.status === "missing") {
+      setError("Nie znaleziono postaci w chmurze.");
+    } else if (result.status === "invalid") {
+      setError(result.error || "Nie udało się wczytać postaci z chmury.");
+    } else {
       setError("Nie udało się wczytać postaci z chmury. Sprawdź połączenie.");
-    } finally {
-      setCloudLoadInProgress(false);
-      setLoadingSlug(null);
     }
   };
 
