@@ -23,6 +23,11 @@ export type TextareaProps = Omit<
   minRows?: number;
   /** Lines after which it stops growing and scrolls (default: unbounded). */
   maxRows?: number;
+  /**
+   * `plain`: no frame or padding, type inherited from the parent, for editing text in place. The
+   * surrounding block must show the focus.
+   */
+  variant?: "default" | "plain";
 };
 
 export function Textarea({
@@ -30,6 +35,7 @@ export function Textarea({
   description,
   minRows = 3,
   maxRows,
+  variant = "default",
   id,
   className,
   style,
@@ -55,7 +61,7 @@ export function Textarea({
         id={fieldId}
         aria-describedby={descId}
         rows={minRows}
-        className={s.field}
+        className={cx(s.field, variant === "plain" && s.plain)}
         style={
           {
             "--ta-min-rows": minRows,

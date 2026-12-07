@@ -1,21 +1,29 @@
-.root {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-xs);
-  margin-top: var(--sp-sm);
-}
-
-/* The player's own text: a tinted block, so it never reads as rule text. */
+/* The player's own text: a tinted block, so it never reads as rule text. Same box while editing. */
 .note {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  margin-top: var(--sp-sm);
   padding: var(--sp-xs) var(--sp-sm);
   border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--tone-info) 8%, var(--bg-inset));
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.note[data-editing] {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--tone-info) 55%, transparent);
 }
 
 .label {
   color: var(--tone-info);
   min-height: 22px;
+}
+
+.text {
+  white-space: pre-wrap;
+}
+
+.note[data-editable] .text {
+  cursor: text;
 }

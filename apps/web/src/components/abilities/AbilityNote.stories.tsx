@@ -38,5 +38,6 @@ type Story = StoryObj<typeof meta>;
 
 export const View: Story = {};
 export const Editing: Story = { args: { editing: true } };
+export const EditingEmpty: Story = { args: { note: "", editing: true } };
 export const ReadOnly: Story = { args: { onSave: undefined } };
 export const Compact: Story = { args: { compact: true } };

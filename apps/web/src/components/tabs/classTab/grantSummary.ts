@@ -133,15 +133,23 @@ const summarizeEffect = (
     case "choice": {
       const pick = picks[choiceKey(entryId, grant.id)];
       const picked = grant.options.find((option) => option.id === pick);
-      if (picked)
-        return picked.grants.flatMap((inner) =>
+      if (picked) {
+        const summaries = picked.grants.flatMap((inner) =>
           summarize(entryId, inner, picks),
         );
-      const labels = grant.options.map((option) =>
-        option.grants
-          .flatMap((inner) => summarize(entryId, inner, picks))
-          .map((summary) => summary.label)
-          .join(", "),
+        // An option whose effects stay in the text has only its name.
+        return summaries.length || !picked.label
+          ? summaries
+          : [{ label: picked.label }];
+      }
+      const labels = grant.options.map(
+        (option) =>
+          option.grants
+            .flatMap((inner) => summarize(entryId, inner, picks))
+            .map((summary) => summary.label)
+            .join(", ") ||
+          option.label ||
+          option.id,
       );
       return [{ label: `Do wyboru: ${labels.join(" / ")}` }];
     }
@@ -277,7 +285,9 @@ export const pickSlot = ({
         option.grants
           .flatMap((inner) => summarize(entryId, inner, {}))
           .map((summary) => summary.label)
-          .join(", ") || option.id,
+          .join(", ") ||
+        option.label ||
+        option.id,
     })),
   };
 };
