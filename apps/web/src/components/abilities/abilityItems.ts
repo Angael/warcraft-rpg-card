@@ -25,6 +25,17 @@ export const buildAbilityItems = (
   derived: CharacterDerived,
 ): AbilityListItem[] => {
   const shown = new Set<DerivedAbility>();
+  const usedKeys = new Set<string>();
+  // The handbook id, so a row keeps its key (and the note being typed in it) when the first
+  // letter of a note adds a granted ability to the save; a duplicate falls back to its index.
+  const rowKey = (abilityId: string | undefined, index: number) => {
+    const key =
+      abilityId && !usedKeys.has(abilityId)
+        ? abilityId
+        : `${abilityId ?? "custom"}-${index}`;
+    usedKeys.add(key);
+    return key;
+  };
 
   const stored = abilities.map((stored, index): AbilityListItem => {
     const resolved = resolveAbility(stored);
@@ -36,20 +47,22 @@ export const buildAbilityItems = (
       ? derivedAbilityView(engine, derived.modifierLabels)
       : undefined;
     const catalog = handbookAbility(stored.abilityId);
+    // Granted and not bought: the engine brings it back, so it can't be removed.
+    // A legacy ability (kept from a v1 save) counts as the player's own.
+    const grantedOnly = Boolean(
+      engine && !engine.bought && !engine.legacy && engine.grantedBy.length,
+    );
     return {
-      key: `${stored.abilityId ?? "custom"}-${index}`,
+      key: rowKey(stored.abilityId, index),
       index,
       ability: {
         ...resolved,
         // Catalog abilities: the rule text, renamed by the engine (path changes).
         name: view?.rename ?? resolved.name,
+        ...(grantedOnly ? { puCost: 0 } : {}),
       },
       ...(catalog ? {} : { isCustom: true }),
-      // Granted and not bought: the engine brings it back, so it can't be removed.
-      // A legacy ability (kept from a v1 save) counts as the player's own.
-      ...(engine && !engine.bought && !engine.legacy && engine.grantedBy.length
-        ? { grantedOnly: true }
-        : {}),
+      ...(grantedOnly ? { grantedOnly: true } : {}),
       ...(view ? { derived: view } : {}),
     };
   });
@@ -73,12 +86,25 @@ export const buildAbilityItems = (
         grantedBySourceIds: ability.grantedBy,
       });
       return {
-        key: `granted-${ability.handbookId}`,
+        key: rowKey(ability.handbookId, NOT_STORED_INDEX),
         index: NOT_STORED_INDEX,
         ability: { ...resolved, name: ability.name ?? resolved.name },
         derived: derivedAbilityView(ability, derived.modifierLabels),
       };
     });
 
-  return [...stored, ...missing];
+  // Granted rows last, in the engine's order, whether or not the save holds them: adding one to
+  // the save must not move it.
+  const engineOrder = new Map(
+    Object.keys(derived.abilities).map((id, order) => [id, order]),
+  );
+  const isGranted = (item: AbilityListItem) =>
+    item.grantedOnly || item.index === NOT_STORED_INDEX;
+  const order = (item: AbilityListItem) =>
+    engineOrder.get(item.ability.abilityId ?? "") ?? 0;
+  const all = [...stored, ...missing];
+  return [
+    ...all.filter((item) => !isGranted(item)),
+    ...all.filter(isGranted).sort((a, b) => order(a) - order(b)),
+  ];
 };

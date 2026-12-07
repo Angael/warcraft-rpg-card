@@ -181,8 +181,7 @@ export function AbilityDetail({
         />
       ) : null}
       {item &&
-      !editingNote &&
-      (ownership === "custom" || !ability.helperNote) ? (
+      (ownership === "custom" || !(editingNote || ability.helperNote)) ? (
         <Group gap="xs">
           {ownership === "custom" ? (
             <Button
@@ -194,7 +193,7 @@ export function AbilityDetail({
               Edytuj
             </Button>
           ) : null}
-          {ability.helperNote ? null : (
+          {editingNote || ability.helperNote ? null : (
             <Button
               size="xs"
               variant="subtle"
