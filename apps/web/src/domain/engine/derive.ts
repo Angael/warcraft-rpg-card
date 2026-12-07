@@ -127,6 +127,8 @@ export interface DerivedAbility {
   handbookId: string;
   /** Sources that give it ([`LEGACY_ABILITY_SOURCE`] for a legacy one). */
   grantedBy: string[];
+  /** Sources that remove this ability or refund its book. */
+  lost?: string[];
   bought: boolean;
   /** Owned only because the v1 save says so: no handbook grant and not bought. */
   legacy: boolean;
@@ -403,6 +405,12 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   }
   for (const ability of Object.values(abilities)) {
     const book = handbookSchoolOf(ability.handbookId);
+    if (ability.grantedBy.length === 0 || ability.legacy) {
+      const losses = unlocks.lostAbilities[ability.handbookId] ?? [];
+      const refunds = book ? (unlocks.refundedSchools[book] ?? []) : [];
+      if (losses.length || refunds.length)
+        ability.lost = [...new Set([...losses, ...refunds])];
+    }
     const effective = effectiveAbility(
       ability.handbookId,
       unlocks.modifications,
