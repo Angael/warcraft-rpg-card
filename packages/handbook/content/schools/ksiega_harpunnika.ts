@@ -121,6 +121,22 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [
+        {
+          kind: "schoolAccess",
+          schoolId: "abilitySchool:magia_uniwersalna",
+        },
+        {
+          kind: "abilityPoints",
+          amount: 2,
+          schoolIds: ["abilitySchool:magia_uniwersalna"],
+        },
+        {
+          kind: "schoolChance",
+          schoolId: "abilitySchool:magia_uniwersalna",
+          amount: 20,
+        },
+      ],
     },
     {
       id: "ability:ksiega_harpunnika:furia_pogromcy",

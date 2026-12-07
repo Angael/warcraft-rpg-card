@@ -56,6 +56,14 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:fortyfikacja",
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:inzynieria_ogolna",
+                "abilitySchool:fortyfikacja",
+              ],
+            },
           ],
         },
         {

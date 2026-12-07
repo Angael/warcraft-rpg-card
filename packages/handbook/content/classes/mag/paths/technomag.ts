@@ -66,6 +66,14 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:rozbiorka",
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:inzynieria_ogolna",
+                "abilitySchool:rozbiorka",
+              ],
+            },
           ],
         },
         {
@@ -144,6 +152,9 @@ const data: PathFile = {
             {
               kind: "ability",
               abilityId: "ability:rozbiorka:niszczycielskie_eksplozje",
+              when: {
+                has: "talent:mag:10:specjalizacja_w_magii_ognia",
+              },
             },
           ],
         },
@@ -218,6 +229,16 @@ const data: PathFile = {
           text: "",
           classPathId: "classPath:mag:technomag",
           level: 16,
+          grants: [
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:ksiega_technologii",
+                "abilitySchool:inzynieria_ogolna",
+              ],
+            },
+          ],
         },
       ],
     },

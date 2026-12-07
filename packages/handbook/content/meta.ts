@@ -5679,10 +5679,6 @@ const data: MetaFile = {
       'Conditional on the character\'s reputation ("Jeśli twoja reputacja…"); not a standing grant.',
     "pathOption:lotr:szef_kuchni:5:podstawy_warzenia":
       'States that the character does NOT get access to the book ("nie otrzymujesz dostępu"); its abilities are given one by one.',
-    "pathOption:majster:inzynieria_plonacego_legionu:9:demoniczny_rozwoj":
-      'Circle II of the books not picked earlier at "Demoniczna Technologia"; cross-option choices are not modelled. TODO(rules).',
-    "pathOption:szaman:goblinska_szkola_szamanizmu:21:specjalizacja":
-      'Circle III of the book picked earlier at "Żywiołowy Technik"; cross-option choices are not modelled. TODO(rules).',
     "pathOption:szaman:kultysta_mlota_zmierzchu:22:zywiolowe_wywyzszenie":
       'A requirement ("wymaga dostępu do … 3-ciego Kręgu"), not a grant.',
   },

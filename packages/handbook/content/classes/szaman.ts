@@ -384,6 +384,11 @@ const data: ClassFile = {
                       abilityId:
                         "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 1,
+                      schoolIds: ["abilitySchool:powietrze"],
+                    },
                   ],
                 },
                 {
@@ -392,6 +397,11 @@ const data: ClassFile = {
                     {
                       kind: "ability",
                       abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ogien",
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 1,
+                      schoolIds: ["abilitySchool:ogien"],
                     },
                   ],
                 },
@@ -402,6 +412,11 @@ const data: ClassFile = {
                       kind: "ability",
                       abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ziemia",
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 1,
+                      schoolIds: ["abilitySchool:ziemia"],
+                    },
                   ],
                 },
                 {
@@ -410,6 +425,11 @@ const data: ClassFile = {
                     {
                       kind: "ability",
                       abilityId: "talent:szaman:10:mistrzostwo_zywiolow_woda",
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 1,
+                      schoolIds: ["abilitySchool:woda"],
                     },
                   ],
                 },
@@ -566,6 +586,11 @@ const data: ClassFile = {
                       abilityId:
                         "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 1,
+                      schoolIds: ["abilitySchool:powietrze"],
+                    },
                   ],
                 },
                 {
@@ -574,6 +599,11 @@ const data: ClassFile = {
                     {
                       kind: "ability",
                       abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ogien",
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 1,
+                      schoolIds: ["abilitySchool:ogien"],
                     },
                   ],
                 },
@@ -584,6 +614,11 @@ const data: ClassFile = {
                       kind: "ability",
                       abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ziemia",
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 1,
+                      schoolIds: ["abilitySchool:ziemia"],
+                    },
                   ],
                 },
                 {
@@ -592,6 +627,11 @@ const data: ClassFile = {
                     {
                       kind: "ability",
                       abilityId: "talent:szaman:10:mistrzostwo_zywiolow_woda",
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 1,
+                      schoolIds: ["abilitySchool:woda"],
                     },
                   ],
                 },
@@ -681,6 +721,11 @@ const data: ClassFile = {
                       abilityId:
                         "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:powietrze"],
+                    },
                   ],
                 },
                 {
@@ -689,6 +734,11 @@ const data: ClassFile = {
                     {
                       kind: "ability",
                       abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ogien",
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:ogien"],
                     },
                   ],
                 },
@@ -699,6 +749,11 @@ const data: ClassFile = {
                       kind: "ability",
                       abilityId: "talent:szaman:10:mistrzostwo_zywiolow_ziemia",
                     },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:ziemia"],
+                    },
                   ],
                 },
                 {
@@ -707,6 +762,11 @@ const data: ClassFile = {
                     {
                       kind: "ability",
                       abilityId: "talent:szaman:10:mistrzostwo_zywiolow_woda",
+                    },
+                    {
+                      kind: "abilityPoints",
+                      amount: 2,
+                      schoolIds: ["abilitySchool:woda"],
                     },
                   ],
                 },

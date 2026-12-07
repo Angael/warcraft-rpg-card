@@ -59,6 +59,28 @@ const data: PathFile = {
           text: "obrażenia zadawane zdolnościami z ksiąg Majstra oraz „Projektami” z Księgi Technologii są zmniejszone o 1. Jednocześnie zwiększa ich szansę na sukces i aktywację o 10. Ignorujesz negatywne efekty przy rzutach 99 i 100.",
           classPathId: "classPath:majster:krasnoludzka_inzynieria",
           level: 1,
+          grants: [
+            {
+              kind: "schoolChance",
+              schoolId: "abilitySchool:inzynieria_ogolna",
+              amount: 10,
+            },
+            {
+              kind: "schoolChance",
+              schoolId: "abilitySchool:rozbiorka",
+              amount: 10,
+            },
+            {
+              kind: "schoolChance",
+              schoolId: "abilitySchool:wsparcie",
+              amount: 10,
+            },
+            {
+              kind: "schoolChance",
+              schoolId: "abilitySchool:fortyfikacja",
+              amount: 10,
+            },
+          ],
         },
         {
           id: "pathOption:majster:krasnoludzka_inzynieria:1:opt_3",

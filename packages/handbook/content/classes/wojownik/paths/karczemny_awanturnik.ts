@@ -62,6 +62,15 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:gorzelnik",
             },
+            {
+              kind: "ability",
+              abilityId: "ability:gorzelnik:cios_gasimy_swiatlo",
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:gorzelnik",
+              note: "Szansa na sukces zdolności z tej księgi liczone z UM są zastępowane „Wytrzymałością” postaci.",
+            },
           ],
         },
         {

@@ -338,6 +338,11 @@ const data: PathFile = {
               kind: "talentLoss",
               levels: [15, 20, 25],
             },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:przetrwanie"],
+            },
           ],
         },
         {
@@ -352,6 +357,11 @@ const data: PathFile = {
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:strzelectwo",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:strzelectwo"],
             },
           ],
         },

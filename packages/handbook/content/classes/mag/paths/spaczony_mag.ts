@@ -57,6 +57,11 @@ const data: PathFile = {
               kind: "schoolLoss",
               schoolId: "abilitySchool:ksiega_mrozu",
             },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:cierpienie"],
+            },
           ],
         },
         {
@@ -177,6 +182,11 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:demonologia",
               maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:demonologia"],
             },
           ],
         },

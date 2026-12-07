@@ -131,6 +131,22 @@ const data: PathFile = {
               kind: "ability",
               abilityId: "ability:ksiega_tajemnic_alchemicznych:herbalizm",
             },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+              maxCircle: 2,
+              when: {
+                level: 15,
+              },
+            },
+            {
+              kind: "points",
+              pool: "alchemyRecipePu",
+              amount: 2,
+              when: {
+                level: 15,
+              },
+            },
           ],
         },
         {
@@ -222,6 +238,7 @@ const data: PathFile = {
             {
               kind: "ability",
               abilityId: "ability:rozbiorka:ladunek_improwizowany",
+              when: { has: "talent:majster:10:specjalizacja_rozbiorka" },
             },
           ],
         },
@@ -233,6 +250,15 @@ const data: PathFile = {
           text: "[„Specjalizacja: Wsparcie”] – postać zyskuje zdolność „Doczepy Rakietowe” (jeśli ją posiada, refunduje 2 PU). Kiedy postać używa tej zdolności może wybrać, by za koszt 2 dodatkowych punktów Energii użyć mocniejszych rakiet – cel może natychmiastowo za darmową reakcję użyć akcji „Bieg” lub „Szarża” (zamiast „Ruch”), a bonus do zasięgów ruchu wzrasta do +2/+3/+4. Mocniejsze rakiety są mniej stabilne – po upływie 2 tury wybuchają, zadając celowi zdolności obrażenia [[prawdziwe|keyword:prawdziwe]] o wartości 2d4+4 [Ogień].",
           classPathId: "classPath:majster:goblinska_inzynieria",
           level: 10,
+          grants: [
+            {
+              kind: "abilityOrPoints",
+              abilityId: "ability:wsparcie:doczepy_rakietowe",
+              pool: "generalPu",
+              amount: 2,
+              when: { has: "talent:majster:10:specjalizacja_wsparcie" },
+            },
+          ],
         },
         {
           id: "pathOption:majster:goblinska_inzynieria:10:zlomowa_zbroja",
@@ -242,6 +268,13 @@ const data: PathFile = {
           text: "[„Specjalizacja: Fortyfikacja”] – postać otrzymuje zdolność „Projekt: Mech-Plecak”. Koszt wytworzenia tego projektu spada do 2 j. Złomu, a czas budowy o 1 godzinę (kumuluje się z innymi efektami). Począwszy od poziomu 14-tego, kiedy Mech-Plecak zostaje zniszczony, Majster może wystrzelić w 1+1/20 INT wrogów w zasięgu do 3+1/10 INT j. pociski (szansa na trafienie pewne), które zadadzą 1d6+1/20 INT obrażeń [[przebijających|keyword:przebijajace]].",
           classPathId: "classPath:majster:goblinska_inzynieria",
           level: 10,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:fortyfikacja:projekt_mech_plecak",
+              when: { has: "talent:majster:10:specjalizacja_fortyfikacja" },
+            },
+          ],
         },
       ],
     },

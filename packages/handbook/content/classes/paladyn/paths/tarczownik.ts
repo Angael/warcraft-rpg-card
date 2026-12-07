@@ -98,6 +98,20 @@ const data: PathFile = {
           text: "zasięg wszystkich zdolności z Księgi Światła zmniejsza się do „dotyk”, a ich koszt spada o 1 punkt [[Energii|keyword:energia]].",
           classPathId: "classPath:paladyn:tarczownik",
           level: 1,
+          grants: [
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:swiatlo",
+              ops: [
+                {
+                  op: "addCost",
+                  resource: "energy",
+                  amount: -1,
+                },
+              ],
+              note: "zasięg wszystkich zdolności z Księgi Światła zmniejsza się do „dotyk”",
+            },
+          ],
         },
         {
           id: "pathOption:paladyn:tarczownik:1:postawa_defensywna",

@@ -209,7 +209,10 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     path option or talent) or a bought ability. Abilities reached by following grants do not
     qualify on that basis alone.
   - `pick: { key, option }`: the saved pick at `choiceKey(entryId, choiceId)` equals the option.
-  - `notPick: { key, option }`: the saved pick exists and differs from the option.
+  - `notPick: { key, option }`: the saved pick exists and differs from the option. Demoniczny
+    Rozwój and Poszerzenie Kompetencji use this to unlock the remaining second circles.
+    Specjalizacja uses `pick` on Żywiołowy Technik's `krag_ii` because that option opens all
+    first circles and asks the player to choose one second circle.
   A choice whose condition fails is inactive. Its saved pick is retained without becoming
   pending or unresolved.
 - Combining: grants are derived from the choices the character has now, never applied or undone.

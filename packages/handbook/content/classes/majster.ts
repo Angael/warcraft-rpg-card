@@ -132,6 +132,11 @@ const data: ClassFile = {
               pool: "freeBasicPu",
               amount: 2,
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:inzynieria_ogolna"],
+            },
           ],
         },
         {

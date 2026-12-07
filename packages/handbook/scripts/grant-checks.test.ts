@@ -486,3 +486,9 @@ test("grant conditions check stated levels and existing entries, keys and option
     /choice reward\/a: when.level/,
   );
 });
+
+test("statStated: a decrease can apply to all characteristics", () => {
+  const grant = { kind: "characteristic", stat: "WS", amount: -1 };
+  assert.ok(statStated(stat("Wszystkie twoje Cechy spadają o 1."), grant));
+  assert.ok(!statStated(stat("Wszystkie twoje Cechy rosną o 1."), grant));
+});

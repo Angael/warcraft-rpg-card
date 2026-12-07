@@ -763,6 +763,7 @@ const STAT_WORDS: Record<string, RegExp> = {
   CHA: /\bCHA\b|Charyzm\w*/,
   PER: /\bPER\b|Percepcj\w*/,
 };
+const ALL_STATS_DECREASE = /wszystkie twoje Cechy spadają o /i;
 const ALL_STATS = /wszystki\w* Cech/i;
 
 const RESOURCE_WORDS: Record<string, RegExp> = {
@@ -856,7 +857,11 @@ export const statStated = (
       (allowOneWord && amount === 1 && ONE_WORD.test(text)));
   return clausesOf(entry).some((clause) => {
     if (atomsOf(clause).some(states)) return true;
-    if (grant.kind === "characteristic" && ALL_STATS.test(clause))
+    if (
+      grant.kind === "characteristic" &&
+      (ALL_STATS.test(clause) ||
+        (amount < 0 && ALL_STATS_DECREASE.test(clause)))
+    )
       return amountIn(clause, amount);
     const numbers = new Set(clause.match(/\d+/g) ?? []);
     return numbers.size === 1 && states(clause);

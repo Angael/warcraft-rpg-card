@@ -76,6 +76,16 @@ const data: PathFile = {
               schoolId: "abilitySchool:woda",
               maxCircle: 1,
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: [
+                "abilitySchool:powietrze",
+                "abilitySchool:ogien",
+                "abilitySchool:ziemia",
+                "abilitySchool:woda",
+              ],
+            },
           ],
         },
         {
@@ -223,6 +233,12 @@ const data: PathFile = {
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:odnowienie",
+              maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:odnowienie"],
               maxCircle: 2,
             },
           ],

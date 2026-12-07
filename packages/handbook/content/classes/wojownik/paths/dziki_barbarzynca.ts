@@ -53,6 +53,17 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:dzikosc",
             },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:dzikosc",
+              ops: [
+                {
+                  op: "convertCost",
+                  from: "energy",
+                  to: "rage",
+                },
+              ],
+            },
           ],
         },
         {
@@ -227,6 +238,17 @@ const data: PathFile = {
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:wladza_nad_zwierzetami",
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:wladza_nad_zwierzetami",
+              ops: [
+                {
+                  op: "convertCost",
+                  from: "energy",
+                  to: "rage",
+                },
+              ],
             },
           ],
         },

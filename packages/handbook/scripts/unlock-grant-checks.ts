@@ -80,6 +80,7 @@ export const namesBook = (
 };
 
 const ACCESS_WORDING = /dostęp|wykupi|wykupyw|odblok/i;
+const RECEIVES_CIRCLE_II = /otrzymujesz II Kręgi pozostałych ksiąg\b/i;
 const LOSS_WORDING = /trac|utrat/i;
 const CIRCLE_III =
   /(\bIII\b|\b3\b|3-ciego|trzeci)[^.]{0,20}kręg|kręg\w*\s+(III|3)\b/i;
@@ -187,6 +188,10 @@ export const chanceClauseStates = (text: string, amount: number): boolean =>
 const schoolChanceClauseStates = (text: string, amount: number): boolean =>
   chanceClauseStates(text, amount) ||
   new RegExp(
+    `zwiększa szansę na sukces zdolności z Księgi [^.!?;,]+ o ${amount}%(?=[.!?;,\\s]*$|[.!?;,])`,
+    "i",
+  ).test(text) ||
+  new RegExp(
     `\\bbonus\\s+\\+\\s*${amount}\\s+do wszystkich zdolności z tej(?:że)? księgi(?=[.!?;,\\s]*$|[.!?;,])`,
     "i",
   ).test(text);
@@ -272,7 +277,10 @@ export const unlockGrantIssues = (
     if (!namesBook(entry, book, byId))
       issues.push(`${kind} ${book.id}: text does not name the book`);
     if (kind === "schoolAccess") {
-      if (!ACCESS_WORDING.test(text))
+      if (
+        !ACCESS_WORDING.test(text) &&
+        !(grant.maxCircle === 2 && RECEIVES_CIRCLE_II.test(text))
+      )
         issues.push(`schoolAccess ${book.id}: text never speaks of access`);
       if (
         grant.maxCircle !== undefined &&
@@ -412,7 +420,10 @@ export const unlockGrantIssues = (
       issues.push(`${at}: amount must be positive`);
     else if (!new RegExp(`\\b${amount}\\s*PU\\b`).test(text))
       issues.push(`${at}: text never states ${amount} PU`);
-    if (!/jeśli już (go|ją) posiadasz/i.test(text))
+    if (
+      !/jeśli już (go|ją) posiadasz/i.test(text) &&
+      !/jeśli (go|ją) posiada, refunduje \d+ PU\b/i.test(text)
+    )
       issues.push(`${at}: text has no "jeśli już go posiadasz" condition`);
     return issues;
   }

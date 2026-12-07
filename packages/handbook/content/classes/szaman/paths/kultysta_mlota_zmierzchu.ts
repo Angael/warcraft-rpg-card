@@ -100,6 +100,10 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_zmierzchu",
             },
+            {
+              kind: "abilityLoss",
+              abilityId: "ability:harmonia_zywiolow:moc_duchow",
+            },
           ],
         },
         {
@@ -213,6 +217,18 @@ const data: PathFile = {
           text: "postać zyskuje 1 wybraną Mutację. Jeśli przy rzucie na sukces zdolności wyrzucisz 11, 22, 33, 44, 55 ,66, 77, 88 lub 99, rzucasz na efekt z tabeli. Postać zyskuje dostęp do 1. i 2. Kręgu Księgi Cienia Kapłana i 8 PU do wykupienia na zdolności z tej Księgi.",
           classPathId: "classPath:szaman:kultysta_mlota_zmierzchu",
           level: 22,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:cien",
+              maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 8,
+              schoolIds: ["abilitySchool:cien"],
+            },
+          ],
         },
         {
           id: "pathOption:szaman:kultysta_mlota_zmierzchu:22:zywiolowe_wywyzszenie",

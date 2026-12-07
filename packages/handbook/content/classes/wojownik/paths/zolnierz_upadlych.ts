@@ -176,6 +176,29 @@ const data: PathFile = {
           text: "jeśli posiadasz talent „Władca Śmierci”, zyskujesz zdolności „Cios Krzyżowca”, „Konsekracja” z Księgi Pomsty Paladyna oraz „Unicestwienie” z Czarnej Księgi Śmierci. Możesz zyskać te bonusy do zdolności Rycerza Śmierci, które pochodzą z wyboru Mocy Krwi. Jeśli posiadasz inny talent poziomu 10, „Krwawienie” trwa o jedną turę dłużej.",
           classPathId: "classPath:wojownik:zolnierz_upadlych",
           level: 14,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:pomsta:cios_krzyzowca",
+              when: {
+                has: "talent:rycerz_smierci:10:wladca_smierci",
+              },
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:ochrona:konsekracja",
+              when: {
+                has: "talent:rycerz_smierci:10:wladca_smierci",
+              },
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:czarna_ksiega_smierci:unicestwienie",
+              when: {
+                has: "talent:rycerz_smierci:10:wladca_smierci",
+              },
+            },
+          ],
         },
       ],
     },
@@ -269,6 +292,44 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_krwi",
               maxCircle: 2,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              schoolIds: ["abilitySchool:ksiega_krwi"],
+            },
+            {
+              kind: "choice",
+              id: "talent_krwi",
+              options: [
+                {
+                  id: "pole_krwi",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:krwowego_kultysty:5:pole_krwi",
+                    },
+                  ],
+                },
+                {
+                  id: "lepka_krew",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:krwowego_kultysty:15:lepka_krew",
+                    },
+                  ],
+                },
+                {
+                  id: "krwawa_globulka",
+                  grants: [
+                    {
+                      kind: "ability",
+                      abilityId: "talent:krwowego_kultysty:20:krwawa_globulka",
+                    },
+                  ],
+                },
+              ],
             },
           ],
         },

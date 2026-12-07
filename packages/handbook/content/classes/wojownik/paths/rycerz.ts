@@ -49,6 +49,59 @@ const data: PathFile = {
           text: "obok Gniewu, zyskujesz również zasoby [[Energii|keyword:energia]]. Twoja Energia jest równa 5+1/5 poziomu. Możesz wykupywać zdolności 1-wszego Kręgu Paladyna oraz zdolności jego wybranego 2-giego kręgu. Możesz za darmo wybrać 2 zdolności kręgu 1-wszego Paladyna.",
           classPathId: "classPath:wojownik:rycerz",
           level: 1,
+          grants: [
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:swiatlo",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:ochrona",
+              maxCircle: 1,
+            },
+            {
+              kind: "schoolAccess",
+              schoolId: "abilitySchool:pomsta",
+              maxCircle: 1,
+            },
+            {
+              kind: "choice",
+              id: "krag_ii",
+              options: [
+                {
+                  id: "swiatlo",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:swiatlo",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "ochrona",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:ochrona",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+                {
+                  id: "pomsta",
+                  grants: [
+                    {
+                      kind: "schoolAccess",
+                      schoolId: "abilitySchool:pomsta",
+                      maxCircle: 2,
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:rycerz:1:giermek",
@@ -237,6 +290,39 @@ const data: PathFile = {
               kind: "points",
               pool: "generalPu",
               amount: 2,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:swiatlo",
+              circle: 3,
+              when: {
+                pick: {
+                  key: "pathOption:wojownik:rycerz:1:swiety_wojownik/krag_ii",
+                  option: "swiatlo",
+                },
+              },
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ochrona",
+              circle: 3,
+              when: {
+                pick: {
+                  key: "pathOption:wojownik:rycerz:1:swiety_wojownik/krag_ii",
+                  option: "ochrona",
+                },
+              },
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:pomsta",
+              circle: 3,
+              when: {
+                pick: {
+                  key: "pathOption:wojownik:rycerz:1:swiety_wojownik/krag_ii",
+                  option: "pomsta",
+                },
+              },
             },
           ],
         },

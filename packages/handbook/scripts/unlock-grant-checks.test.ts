@@ -331,6 +331,33 @@ test("ability-or-points must name the ability, state the PU and the 'already own
   );
 });
 
+test("ability-or-points accepts a refund when the character owns the ability", () => {
+  const grant = {
+    kind: "abilityOrPoints",
+    abilityId: "ability:odnowienie:orzezwienie",
+    pool: "generalPu",
+    amount: 2,
+  };
+  assert.deepEqual(
+    check(
+      option(
+        "Postać zyskuje zdolność „Orzeźwienie” (jeśli ją posiada, refunduje 2 PU).",
+      ),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(
+      option(
+        "Postać zyskuje zdolność „Orzeźwienie” (jeśli jej użyje, refunduje 2 PU).",
+      ),
+      [grant],
+    ).join(),
+    /condition/,
+  );
+});
+
 test("restricted ability points need a stated amount and PU, and valid restrictions", () => {
   const grant = {
     kind: "abilityPoints",
@@ -483,5 +510,35 @@ test("school chance accepts a bonus to all abilities of the stated book", () => 
       [grant],
     ).join(),
     /no clause speaks of success chance with \+5/,
+  );
+});
+
+test("receiving the remaining second circles grants access through circle II", () => {
+  const receive = option("Otrzymujesz II Kręgi pozostałych ksiąg Szamana.");
+  assert.deepEqual(check(receive, [access(2)]), []);
+  assert.match(check(receive, [access(1)]).join(), /never speaks of access/);
+});
+
+test("school success chance accepts an explicit percentage, not critical chance", () => {
+  const grant = {
+    kind: "schoolChance",
+    schoolId: "abilitySchool:powietrze",
+    amount: 5,
+  };
+  assert.deepEqual(
+    check(
+      option("Zwiększa szansę na sukces zdolności z Księgi Powietrza o 5%."),
+      [grant],
+    ),
+    [],
+  );
+  assert.match(
+    check(
+      option(
+        "Zwiększa szansę na trafienie krytyczne zdolności z Księgi Powietrza o 5%.",
+      ),
+      [grant],
+    ).join(),
+    /no clause speaks of success chance/,
   );
 });

@@ -23,6 +23,21 @@ const data: SchoolFile = {
       text: "Postać zyskuje dostęp do „Księgi Technologii”. Zyskuje zdolność „Majster” z tej księgi, jak również pulę 3 PU do wydania na inne zdolności z tej księgi.\n\nPostać może użyć 1 Punktu Przygotowania, by w ciągu 1 godziny czasu móc wykonać przedmioty z Księgi Technologii, których standardowe wytworzenie zajęłoby do 90+INT minut.\n- Awanse (3): postać zyskuje +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].\n- Awanse (6): koszt „części” potrzebnych do wytworzenia przedmiotów z Księgi Technologii jest zredukowany o 20+1/2 INT %.\n- Awanse (9): postać zyskuje +1 dodatkowy Punkt Przygotowania.\n- Awanse (12): użycie Punktu Przygotowania w celu szybszego wykonania przedmiotów w ramach tej zdolności wymaga jedynie 45 minut (zamiast 1 godziny).",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        {
+          kind: "schoolAccess",
+          schoolId: "abilitySchool:ksiega_technologii",
+        },
+        {
+          kind: "ability",
+          abilityId: "ability:ksiega_technologii:majster",
+        },
+        {
+          kind: "abilityPoints",
+          amount: 3,
+          schoolIds: ["abilitySchool:ksiega_technologii"],
+        },
+      ],
     },
     {
       id: "ability:inzynieria_ogolna:zlom",
