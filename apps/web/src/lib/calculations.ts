@@ -7,6 +7,13 @@ import { type ClassId, SIZE_HEALTH_MODIFIERS, type Size } from "@/types/enums";
 import type { Weapon } from "@/types/schemas";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
 
+/**
+ * Rounding rule: every derived stat is rounded down to a whole number, once, after adding everything
+ * up. The handbook has no general rule, but it rounds down wherever it says anything (pp. 10, 255…)
+ * and marks the few exceptions ("zaokrąglane w górę"). Kept fractional: item weights and XP.
+ * The epsilon absorbs float noise (a sum of fractions that should be exactly whole).
+ */
+export const roundDown = (value: number): number => Math.floor(value + 1e-9);
 const floor1 = (value: number): number => Math.floor(value * 10) / 10;
 // Handbook path options (Truciciel).
 const ZESTAW_MALEGO_ALCHEMIKA =
@@ -40,7 +47,7 @@ export const calculateClassBUM = (
     classId === "class:paladyn" ||
     classId === "class:kaplan"
   ) {
-    return floor1((spt + cha) / 2);
+    return roundDown((spt + cha) / 2);
   }
 
   if (
@@ -48,10 +55,10 @@ export const calculateClassBUM = (
     classId === "class:mnich" ||
     classId === "class:druid"
   ) {
-    return floor1((spt + sta) / 2);
+    return roundDown((spt + sta) / 2);
   }
 
-  return floor1((spt + int) / 2);
+  return roundDown((spt + int) / 2);
 };
 
 /**
@@ -93,8 +100,8 @@ export const calculateMaxEnergy = (spt: number, level: number): number => {
 };
 
 /**
- * Derived-stat bonuses from the Atletyka skill (PDF p. 182). Ranks are
- * cumulative: rank 4 gives +1 load / +1 throw range, rank 5 adds +2 load,
+ * Derived-stat bonuses from the Atletyka skill (PDF p. 182). Ranks add up, like the
+ * "+ szansy na sukces" lines of the same table, so rank 5 totals +3 load: rank 4 gives +1 load / +1 throw range, rank 5 adds +2 load,
  * +1 Kondycja and changes the charge damage bonus to 1/10 AGY.
  */
 export const getAthleticsBonuses = (rank: number) => ({
@@ -121,7 +128,9 @@ export const calculateChargeDamageBonus = (
   agy: number,
   athleticsRank = 0,
 ): number => {
-  return floor1(agy / getAthleticsBonuses(athleticsRank).chargeDamageDivisor);
+  return roundDown(
+    agy / getAthleticsBonuses(athleticsRank).chargeDamageDivisor,
+  );
 };
 
 /**
@@ -129,7 +138,7 @@ export const calculateChargeDamageBonus = (
  * Formula: 1/5 AGY, plus 3 at Spostrzegawczość rank 3 (PDF p. 189)
  */
 export const calculateSpeed = (agy: number, awarenessRank = 0): number => {
-  return floor1(agy / 5 + (awarenessRank >= 3 ? 3 : 0));
+  return roundDown(agy / 5 + (awarenessRank >= 3 ? 3 : 0));
 };
 
 /**
@@ -137,7 +146,7 @@ export const calculateSpeed = (agy: number, awarenessRank = 0): number => {
  * Formula: 1 + 1/10 AGY
  */
 export const calculateMovement = (agy: number): number => {
-  return floor1(1 + agy / 10);
+  return roundDown(1 + agy / 10);
 };
 
 /**
@@ -145,7 +154,7 @@ export const calculateMovement = (agy: number): number => {
  * Formula: 3 + 1/10 AGY
  */
 export const calculateCharge = (agy: number): number => {
-  return floor1(3 + agy / 10);
+  return roundDown(3 + agy / 10);
 };
 
 /**
@@ -153,7 +162,7 @@ export const calculateCharge = (agy: number): number => {
  * Formula: 4 + 1/5 AGY
  */
 export const calculateRun = (agy: number): number => {
-  return floor1(4 + agy / 5);
+  return roundDown(4 + agy / 5);
 };
 
 /**
@@ -168,9 +177,9 @@ export const calculateSkillChance = (
   skillModifier: number,
 ): number => {
   if (isBattleSkill) {
-    return floor1(characteristicValue / 2 + 10 + skillModifier);
+    return roundDown(characteristicValue / 2 + 10 + skillModifier);
   }
-  return floor1(characteristicValue / 2 + 15 + skillModifier);
+  return roundDown(characteristicValue / 2 + 15 + skillModifier);
 };
 
 /**
@@ -196,7 +205,7 @@ export const calculateTotalArmor = (
  * Formula: 10 + 1/5 PER
  */
 export const calculateCriticalHitChance = (per: number): number => {
-  return floor1(10 + per / 5);
+  return roundDown(10 + per / 5);
 };
 
 /**
@@ -212,7 +221,7 @@ export const getCriticalDamageMultiplier = (): number => {
  * Formula: 6 + 1/10 PER
  */
 export const calculateShotRange = (per: number): number => {
-  return floor1(6 + per / 10);
+  return roundDown(6 + per / 10);
 };
 
 /**
@@ -220,7 +229,9 @@ export const calculateShotRange = (per: number): number => {
  * Formula: 5 + 1/20 STR (+1 at Atletyka rank 4+)
  */
 export const calculateThrowRange = (str: number, athleticsRank = 0): number => {
-  return floor1(5 + str / 20 + getAthleticsBonuses(athleticsRank).throwRange);
+  return roundDown(
+    5 + str / 20 + getAthleticsBonuses(athleticsRank).throwRange,
+  );
 };
 
 /**
@@ -228,7 +239,7 @@ export const calculateThrowRange = (str: number, athleticsRank = 0): number => {
  * Formula: 5 + 1/15 STR
  */
 export const calculateThrownWeaponRange = (str: number): number => {
-  return floor1(5 + str / 15);
+  return roundDown(5 + str / 15);
 };
 
 export interface WeaponHitCalculation {
@@ -354,7 +365,7 @@ export const calculateEncumbrance = (
   athleticsRank = 0,
 ): number => {
   const sizeBonus = size === "Mały" ? 1 : size === "Średni" ? 3 : 5;
-  return floor1(
+  return roundDown(
     str / 5 + sta / 10 + sizeBonus + getAthleticsBonuses(athleticsRank).maxLoad,
   );
 };
@@ -385,7 +396,7 @@ export const calculateUM = (
   smRank: number,
   bumBonusFromEquipment: number,
 ): number => {
-  return floor1(
+  return roundDown(
     baseBUM + smRank * 10 + Math.max(0, bumBonusFromEquipment || 0),
   );
 };
@@ -395,7 +406,7 @@ export const calculateUM = (
  * Used for various checks
  */
 export const calculateAttributeModifier = (value: number): number => {
-  return floor1((value - 10) / 2);
+  return roundDown((value - 10) / 2);
 };
 
 /**
@@ -412,7 +423,7 @@ export const calculateExperienceCoefficient = (int: number): number => {
  * Formula: 20 + Poziom + 1/2 SPT
  */
 export const calculateCourage = (level: number, spt: number): number => {
-  return floor1(20 + level + spt / 2);
+  return roundDown(20 + level + spt / 2);
 };
 
 /**

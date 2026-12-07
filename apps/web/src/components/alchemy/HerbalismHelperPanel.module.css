@@ -255,6 +255,6 @@
   }
 
   .searchInput {
-    width: 100%;
+    flex: 1 1 260px;
   }
 }

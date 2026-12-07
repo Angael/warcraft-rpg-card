@@ -49,7 +49,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
       defaultExpanded={false}
       rightSection={
         <Chip size="lg" label="UM">
-          {`${umValue.toFixed(1)}%`}
+          {`${umValue}%`}
         </Chip>
       }
     >
@@ -64,7 +64,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
             size="lg"
             style={{ minWidth: 72 }}
           >
-            {baseBUM.toFixed(1)}%
+            {baseBUM}%
           </Badge>
         </Group>
 
@@ -127,7 +127,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
               </Text>
             </Tooltip>
             <Text weight="black" style={{ minWidth: 80 }}>
-              {umValue.toFixed(1)}%
+              {umValue}%
             </Text>
           </Group>
         </div>

@@ -28,14 +28,14 @@ export function RangeStatsTile() {
         <SimpleGrid minColWidth={190} spacing="sm">
           <Stat
             label="Strzał"
-            value={`${calculateShotRange(per).toFixed(1)} j`}
+            value={`${calculateShotRange(per)} j`}
             icon={<Target size={16} />}
             tone="info"
             hint={GAME_TOOLTIPS.zasiegStrzalu}
           />
           <Stat
             label="Rzut"
-            value={`${calculateThrowRange(str, athleticsRank).toFixed(1)} j`}
+            value={`${calculateThrowRange(str, athleticsRank)} j`}
             icon={<Hand size={16} />}
             tone="info"
             hint={GAME_TOOLTIPS.zasiegRzutu}

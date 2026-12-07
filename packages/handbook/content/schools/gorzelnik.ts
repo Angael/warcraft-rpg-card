@@ -20,7 +20,7 @@ const data: SchoolFile = {
       activation: "pasywna/aktywna",
       circle: 1,
       fields: {
-        Typ: "inne, [[osłona|keyword:oslona]] Wartość osłony: 2d4 + 1/15 STA",
+        Typ: "inne, [[osłona|keyword:oslona]]",
         "Wartość osłony": "2d4 + 1/15 STA",
         Koszt: "1 Energii, 0,25 litra gorzałki",
         "Czas rzucania": "0,5 tury",
@@ -267,7 +267,7 @@ const data: SchoolFile = {
         Typ: "[[przywołanie|keyword:przywolanie]]",
         "Czas rzucania": "0,5 tury",
         Koszt: "4 Energii",
-        Zasięg: "10 j. Zasięg (efektu): 5 j.",
+        Zasięg: "10 j.",
         "Zasięg (efektu)": "5 j.",
         "Czas działania": "2 tury",
         Szansa: "pewne",
@@ -279,6 +279,9 @@ const data: SchoolFile = {
             amount: 4,
           },
         ],
+        range: {
+          base: 10,
+        },
         castTime: {
           turns: 0.5,
         },
@@ -304,7 +307,7 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["zdolność „Antałek”"],
       fields: {
-        Typ: "wzmocnienie, [[osłona|keyword:oslona]] Wartość osłony: 1d4 + 1/20 STA",
+        Typ: "wzmocnienie, [[osłona|keyword:oslona]]",
         "Wartość osłony": "1d4 + 1/20 STA",
         Koszt: "1 Energii, 0,1 litra gorzałki, 1 kondycji",
         "Czas rzucania": "darmowe",

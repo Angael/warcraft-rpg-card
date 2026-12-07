@@ -16,13 +16,13 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Chmurka",
       page: 309,
-      text: "Przywołujesz Chmurkę, na której możesz przemieszczać się równolegle do podłoża lub powoli opadać. Niweluje ona obrażenia od upadku, jeśli jest użyta na czas. Można próbować użyć raz na turę. Można użyć będąc powalonym.",
+      text: "Przywołujesz Chmurkę, na której możesz przemieszczać się równolegle do podłoża lub powoli opadać. Niweluje ona obrażenia od upadku, jeśli jest użyta na czas. Można próbować użyć raz na turę. Można użyć będąc powalonym.\n\nPodręcznik podaje przy tej zdolności dwie szanse: UM + 10 oraz 91%.",
       activation: "aktywna",
       fields: {
         Typ: "[[przywołanie|keyword:przywolanie]], [[translokacja|keyword:translokacja]]",
         "Czas rzucania": "darmowe",
         Koszt: "1 Energii na turę użytkowania",
-        Szansa: "91%",
+        Szansa: "UM + 10",
         Odnowienie: "raz na turę",
       },
       circle: 1,
@@ -255,7 +255,7 @@ const data: SchoolFile = {
       requirements: ["umiejętność bitewna „Koncentracja (1)”, SPT ≥ 30"],
       fields: {
         Typ: "wzmocnienie",
-        "Czas rzucania": "15 minut / 1 godzina Redukcja Szaleństwa: 1d4",
+        "Czas rzucania": "15 minut / 1 godzina",
         "Redukcja Szaleństwa": "1d4",
         Koszt: "2 Punkty Przygotowania",
         Szansa: "„Koncentracja” + 30 / pewne",
@@ -340,7 +340,7 @@ const data: SchoolFile = {
         Typ: "[[przywołanie|keyword:przywolanie]]",
         "Czas rzucania": "0,5 tury",
         Koszt: "4 Energii",
-        Zasięg: "10 j. Zasięg leczenia (efekt): 5",
+        Zasięg: "10 j.",
         "Zasięg leczenia (efekt)": "5",
         "Czas działania": "2 tury (od kolejnej tury Mnicha)",
         Szansa: "pewne",
@@ -352,6 +352,9 @@ const data: SchoolFile = {
             amount: 4,
           },
         ],
+        range: {
+          base: 10,
+        },
         castTime: {
           turns: 0.5,
         },

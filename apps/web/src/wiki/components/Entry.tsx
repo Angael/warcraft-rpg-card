@@ -290,9 +290,24 @@ export function KindBadge({ entry }: { entry: HandbookEntry }) {
 
 const DICE = /\d+d\d+(?:\s*[+-]\s*\d+(?:\/\d+\s*[A-Z]{2,3})?)?/g;
 
-/** Value text with character formulas resolved and dice expressions emphasized. */
-function StatValue({ text }: { text: string }) {
-  return <FormulaText text={text} standalone renderText={diceText} />;
+/**
+ * Value text with character formulas resolved and dice expressions emphasized. Manual links
+ * ("[[osłona|keyword:oslona]]") become entry links, or their plain text when `links` is off.
+ */
+function StatValue({ text, links }: { text: string; links?: boolean }) {
+  if (!links || !text.includes("[["))
+    return (
+      <FormulaText text={stripLinks(text)} standalone renderText={diceText} />
+    );
+  return linkify(wikiIndex, text).map((seg, i) =>
+    seg.id ? (
+      <EntryLink key={i} id={seg.id}>
+        {seg.text}
+      </EntryLink>
+    ) : (
+      <FormulaText key={i} text={seg.text} renderText={diceText} />
+    ),
+  );
 }
 
 function diceText(text: string): ReactNode {
@@ -587,10 +602,13 @@ const ACCENT_STATS = new Set(["Obrażenia", "Leczenie"]);
 export function StatList({
   fields,
   inline,
+  links = !inline,
   className,
 }: {
   fields: LabeledFields | Array<[string, string]>;
   inline?: boolean;
+  /** Render manual links in values (off in cards and previews, which are links themselves). */
+  links?: boolean;
   className?: string;
 }) {
   const all = (Array.isArray(fields) ? fields : orderedFields(fields)).filter(
@@ -608,7 +626,7 @@ export function StatList({
           >
             <dt>{k}</dt>
             <dd>
-              <StatValue text={v} />
+              <StatValue text={v} links={links} />
             </dd>
           </div>
         ))}
@@ -1039,7 +1057,9 @@ export function EntryContent({
   return (
     <>
       <Requirements entry={entry} compact={compact} links={links} />
-      {fields ? <StatList fields={fields} inline={compact} /> : null}
+      {fields ? (
+        <StatList fields={fields} inline={compact} links={links && !compact} />
+      ) : null}
       {entry.kind === "item" ? (
         <ItemStats entry={entry} compact={compact} />
       ) : null}

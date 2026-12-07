@@ -240,7 +240,7 @@ const data: SchoolFile = {
       circle: 1,
       fields: {
         Typ: "[[pocisk|keyword:pocisk]], [[przebijające|keyword:przebijajace]]",
-        Obrażenia: "1d6+1/20 CHA[Moc Święta] Uzdrowienie: 2d4+1/20 CHA",
+        Obrażenia: "1d6+1/20 CHA[Moc Święta]",
         Uzdrowienie: "2d4+1/20 CHA",
         "Czas rzucania": "1 tura",
         Koszt: "2 Energii, 1 Punkt Przygotowania",
@@ -523,13 +523,18 @@ const data: SchoolFile = {
         Typ: "wzmocnienie",
         "Wartość leczenia": "2d4+1/20 CHA",
         "Czas rzucania": "0,5 tury",
-        Koszt:
-          "6 Energii Zasięg (użycia zdolności): 8+1/20 PER Zasięg (przeniesienia efektu): 1+1/20 SPT",
+        Koszt: "6 Energii",
         "Zasięg (użycia zdolności)": "8+1/20 PER",
         "Zasięg (przeniesienia efektu)": "1+1/20 SPT",
         Szansa: "UM - 10",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 6,
+          },
+        ],
         castTime: {
           turns: 0.5,
         },
@@ -637,13 +642,18 @@ const data: SchoolFile = {
         Typ: "[[przywołanie|keyword:przywolanie]]",
         "Czas rzucania": "0,5 tury",
         "Czas przywołania": "3+1/20 SPT tur",
-        Koszt:
-          "7 Energii Zasięg (użycia zdolności): 5 Zasięg (uzdrowienia): 8+1/20 PER",
+        Koszt: "7 Energii",
         "Zasięg (użycia zdolności)": "5",
         "Zasięg (uzdrowienia)": "8+1/20 PER",
         Szansa: "UM + 10",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 7,
+          },
+        ],
         castTime: {
           turns: 0.5,
         },

@@ -190,7 +190,7 @@ const data: SchoolFile = {
       circle: 1,
       activation: "aktywna",
       fields: {
-        Typ: "[[wzmocnienie|keyword:wzmocnienie]], [[osłona|keyword:oslona]] Wartość Osłony: 2d4+1/20 SPT",
+        Typ: "[[wzmocnienie|keyword:wzmocnienie]], [[osłona|keyword:oslona]]",
         "Wartość Osłony": "2d4+1/20 SPT",
         "Czas rzucania": "0,5 tury",
         Zasięg: "5+1/20 PER",
@@ -304,7 +304,7 @@ const data: SchoolFile = {
       circle: 2,
       activation: "aktywna",
       fields: {
-        Typ: "[[wzmocnienie|keyword:wzmocnienie]], [[osłona|keyword:oslona]] Wartość Osłony: 2d4+1/20 SPT",
+        Typ: "[[wzmocnienie|keyword:wzmocnienie]], [[osłona|keyword:oslona]]",
         "Wartość Osłony": "2d4+1/20 SPT",
         "Czas rzucania": "1 tura",
         Zasięg: "8+1/20 PER",

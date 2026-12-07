@@ -140,7 +140,6 @@ const normalizeAlchemyState = (value: unknown): CharacterAlchemyState => {
       0,
       Math.floor(candidate.alchemyPreparationPoints ?? 0),
     ),
-    unlockedPerkIds: normalizeStringArray(candidate.unlockedPerkIds),
   };
 };
 

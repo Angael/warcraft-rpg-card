@@ -149,7 +149,7 @@ export function EquipmentTab() {
                   : 1/5 STR + 1/10 STA + 1 (mały) / 3 (średni) / 5 (duży)
                 </Text>
                 <Badge size="lg" variant="light" tone="info">
-                  {currentLoad.toFixed(1)} / {maxLoad.toFixed(1)} j
+                  {currentLoad.toFixed(1)} / {maxLoad} j
                 </Badge>
                 <Text size="xs" color="muted">
                   Z notatek: {notesLoad.toFixed(1)}j, z broni:{" "}

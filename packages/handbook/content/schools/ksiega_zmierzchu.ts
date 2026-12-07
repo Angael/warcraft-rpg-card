@@ -237,7 +237,7 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 2,
       fields: {
-        Typ: "uderzenie, pocisk, spowolnienie (2,1), natychmiastowe Obrażenia (pierwotne): 2d8+1/20 STR + 1/20 SPT (fizyczne)",
+        Typ: "uderzenie, pocisk, spowolnienie (2,1), natychmiastowe",
         "Obrażenia (pierwotne)": "2d8+1/20 STR + 1/20 SPT (fizyczne)",
         Koszt: "10 Energii",
         "Czas rzucania": "0,5 tury",

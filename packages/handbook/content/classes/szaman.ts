@@ -188,7 +188,7 @@ const data: ClassFile = {
           level: 5,
           activation: "aktywna",
           fields: {
-            Typ: "[[natychmiastowe|keyword:natychmiastowe]]. Czas rzucania: darmowa. Koszt: brak. Zasięg: 10+1/20 PER. Szansa: pewna.",
+            Typ: "[[natychmiastowe|keyword:natychmiastowe]]",
             "Czas rzucania": "darmowa.",
             Koszt: "brak.",
             Zasięg: "10+1/20 PER.",
@@ -223,7 +223,7 @@ const data: ClassFile = {
           level: 5,
           activation: "aktywna",
           fields: {
-            Typ: "[[natychmiastowe|keyword:natychmiastowe]]. Czas rzucania: darmowa. Koszt: brak. Zasięg: 10+1/20 PER. Szansa: pewna.",
+            Typ: "[[natychmiastowe|keyword:natychmiastowe]]",
             "Czas rzucania": "darmowa.",
             Koszt: "brak.",
             Zasięg: "10+1/20 PER.",

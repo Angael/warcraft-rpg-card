@@ -33,8 +33,8 @@ describe("class BUM calculations", () => {
 
 describe("battle skill effects (PDF pp. 189–190)", () => {
   it("adds +3 to Speed at Spostrzegawczość rank 3", () => {
-    expect(calculateSpeed(21, 2)).toBe(4.2);
-    expect(calculateSpeed(21, 3)).toBe(7.2);
+    expect(calculateSpeed(21, 2)).toBe(4);
+    expect(calculateSpeed(21, 3)).toBe(7);
   });
 
   it("adds +1 to Armor at Wytrzymałość rank 3", () => {
@@ -46,12 +46,12 @@ describe("battle skill effects (PDF pp. 189–190)", () => {
 describe("skill chance (PDF p.15)", () => {
   it("battle skills use 10 + 1/2 characteristic + modifier", () => {
     expect(calculateSkillChance(40, true, 0)).toBe(30);
-    expect(calculateSkillChance(45, true, 3)).toBe(35.5);
+    expect(calculateSkillChance(45, true, 3)).toBe(35);
   });
 
   it("basic skills use 15 + 1/2 characteristic + modifier", () => {
     expect(calculateSkillChance(40, false, 0)).toBe(35);
-    expect(calculateSkillChance(45, false, 2)).toBe(39.5);
+    expect(calculateSkillChance(45, false, 2)).toBe(39);
   });
 });
 
@@ -63,9 +63,9 @@ describe("Atletyka derived bonuses (PDF p. 182)", () => {
   });
 
   it("adds +1 throw range from rank 4", () => {
-    expect(calculateThrowRange(30, 3)).toBe(6.5);
-    expect(calculateThrowRange(30, 4)).toBe(7.5);
-    expect(calculateThrowRange(30, 5)).toBe(7.5);
+    expect(calculateThrowRange(30, 3)).toBe(6);
+    expect(calculateThrowRange(30, 4)).toBe(7);
+    expect(calculateThrowRange(30, 5)).toBe(7);
   });
 
   it("adds +1 max Kondycja at rank 5", () => {

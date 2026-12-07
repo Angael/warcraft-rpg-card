@@ -43,6 +43,7 @@ export function useFormulaValues(): FormulaValues | null {
         ? getSkillBonusForRank(ref, getSkillRankByKey(skillRanks, id))
         : 0;
     };
+    values.LVL = character.experience.level;
     values.MBB = skill("skill:mistrzostwo_broni_bialej");
     values.MBS = skill("skill:mistrzostwo_broni_strzeleckiej");
     values.SM = skill("skill:sztuka_magiczna");
@@ -54,14 +55,11 @@ export function useFormulaValues(): FormulaValues | null {
         values.STA!,
         values.INT!,
       );
-      values.UM =
-        Math.round(
-          calculateUM(
-            bum,
-            getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
-            character.abilities.bumBonusFromEquipment || 0,
-          ) * 10,
-        ) / 10;
+      values.UM = calculateUM(
+        bum,
+        getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
+        character.abilities.bumBonusFromEquipment || 0,
+      );
     }
     return values;
   }, [character, skillRanks]);

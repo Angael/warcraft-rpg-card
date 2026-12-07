@@ -17,21 +17,21 @@ export function MovementStatsTile() {
         <SimpleGrid minColWidth={190} spacing="sm">
           <Stat
             label="Ruch"
-            value={`${movement.movement.toFixed(1)} j`}
+            value={`${movement.movement} j`}
             icon={<Move size={16} />}
             tone="success"
             hint={GAME_TOOLTIPS.ruch}
           />
           <Stat
             label="Szarża"
-            value={`${movement.charge.toFixed(1)} j`}
+            value={`${movement.charge} j`}
             icon={<ArrowRight size={16} />}
             tone="success"
             hint={GAME_TOOLTIPS.szarza}
           />
           <Stat
             label="Bieg"
-            value={`${movement.run.toFixed(1)} j`}
+            value={`${movement.run} j`}
             icon={<Activity size={16} />}
             tone="success"
             hint={GAME_TOOLTIPS.bieg}

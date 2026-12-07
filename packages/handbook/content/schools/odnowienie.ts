@@ -301,8 +301,7 @@ const data: SchoolFile = {
       activation: "aktywna",
       fields: {
         Typ: "[[wzmocnienie|keyword:wzmocnienie]], [[osłona|keyword:oslona]]",
-        "Czas rzucania":
-          "0,5 tury Wartość [[osłony|keyword:oslona]]: 1d6+1/10 SPT Zwiększenie obrażeń: 1+1/20 STA [fizyczne]",
+        "Czas rzucania": "0,5 tury",
         "Wartość osłony": "1d6+1/10 SPT",
         "Zwiększenie obrażeń": "1+1/20 STA [fizyczne]",
         Koszt: "4 Energii",
@@ -318,6 +317,9 @@ const data: SchoolFile = {
         ],
         range: {
           base: 10,
+        },
+        castTime: {
+          turns: 0.5,
         },
       },
     },
@@ -339,7 +341,7 @@ const data: SchoolFile = {
       circle: 2,
       activation: "aktywna",
       fields: {
-        Typ: "reakcja Wartość [[Pancerza|keyword:pancerz]]: 2+1/20 SPT",
+        Typ: "reakcja",
         "Wartość Pancerza": "2+1/20 SPT",
         Koszt: "4 Energii",
         Zasięg: "10+1/20 SPT",
@@ -495,7 +497,7 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 1,
       fields: {
-        Typ: "[[natychmiastowe|keyword:natychmiastowe]] Ilość Nasionek do rozdzielenia: 4+1/10 SPT",
+        Typ: "[[natychmiastowe|keyword:natychmiastowe]]",
         "Ilość Nasionek do rozdzielenia": "4+1/10 SPT",
         "Czas rzucania": "1 Tura",
         Koszt: "3 Energii",

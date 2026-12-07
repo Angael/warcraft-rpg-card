@@ -94,7 +94,7 @@ export function SkillBonusBreakdown({
         (chanceFrom
           ? {
               label: "Szansa",
-              value: `${skill.chances.map((c) => c.toFixed(1)).join(" / ")}%`,
+              value: `${skill.chances.join(" / ")}%`,
             }
           : { label: "Premia", value: signed(skill.bonus) })
       }
