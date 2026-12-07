@@ -37,8 +37,6 @@ export const STAT_ORDER = [
   "Odnowienie",
 ];
 const STAT_LABELS = new Set(STAT_ORDER);
-/** Fields whose value is a key number the player rolls/pays (highlighted). */
-export const KEY_STATS = new Set(["Koszt", "Szansa", "Obrażenia", "Leczenie"]);
 
 /** "(aktywna)" / "Aktywna" / "aktywna" → "aktywna". */
 export function normActivation(a: string | undefined): string | undefined {

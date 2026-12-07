@@ -1,6 +1,6 @@
 /** Checks the summary index mirrors the full-entry index, so listings and pages agree. */
 import { expect, it } from "vitest";
-import { backrefs } from "./handbook";
+import { buildBackrefs } from "./entryLookups";
 import { handbook as full } from "./handbookIndex";
 import { linkify, resolveName } from "./linkify";
 import { buildSearchDocs } from "./search";
@@ -19,10 +19,11 @@ it("preserves every full index lookup, including retired IDs", () => {
   expect(listMap(wikiIndex.byName)).toEqual(listMap(full.byName));
 
   const refs = new Set(full.entries.flatMap((entry) => entry.refs ?? []));
+  const fullBackrefs = buildBackrefs(full.entries);
   expect([...wikiIndex.backrefs.keys()]).toEqual([...refs]);
   for (const id of new Set([...full.byId.keys(), ...refs]))
     expect(ids(wikiIndex.backrefs.get(id) ?? []), id).toEqual(
-      ids(backrefs(full, id)),
+      ids(fullBackrefs.get(id) ?? []),
     );
 });
 

@@ -67,7 +67,6 @@
   text-align: center;
 }
 
-.certain,
 .noRoll {
   align-self: center;
   padding-block: 7px;
@@ -75,14 +74,6 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.certain {
-  color: var(--tone-success);
-  cursor: help;
-}
-
-.noRoll {
   color: var(--text-faint);
 }
 

@@ -22,16 +22,13 @@ const countReportKinds = (
   return counts;
 };
 
-type Track = typeof analytics.track;
-
 export const trackSaveMigration = async (
   character: Character,
   source: "local" | "cloud" | "file",
-  track: Track = analytics.track,
 ) => {
   const { toKnownId, toSafeCount } = await import("./analyticsSafe");
   const counts = countReportKinds(character.migration?.report ?? []);
-  track("save_migrated", {
+  analytics.track("save_migrated", {
     from_version: 1,
     to_version: 2,
     source,

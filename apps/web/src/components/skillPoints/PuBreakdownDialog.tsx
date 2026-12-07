@@ -3,8 +3,7 @@
  * A bottom Sheet on tablets/phones, a centered Dialog on desktop.
  * Use in: ExperiencePanel, PuDock. Keep out: PU maths and list building (SkillPointsPanel).
  */
-import { useMediaQuery } from "@/lib/useMediaQuery";
-import { Dialog, Sheet } from "@/ui";
+import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { SkillPointsPanel } from "./SkillPointsPanel";
 
 export function PuBreakdownDialog({
@@ -14,15 +13,14 @@ export function PuBreakdownDialog({
   opened: boolean;
   onClose: () => void;
 }) {
-  const isMobile = useMediaQuery("(max-width: 992px)");
-  if (!opened) return null;
-  return isMobile ? (
-    <Sheet opened onClose={onClose} title="Rozliczenie PU">
+  return (
+    <ResponsiveDialog
+      opened={opened}
+      onClose={onClose}
+      title="Rozliczenie PU"
+      size="lg"
+    >
       <SkillPointsPanel />
-    </Sheet>
-  ) : (
-    <Dialog opened onClose={onClose} title="Rozliczenie PU" size="lg">
-      <SkillPointsPanel />
-    </Dialog>
+    </ResponsiveDialog>
   );
 }

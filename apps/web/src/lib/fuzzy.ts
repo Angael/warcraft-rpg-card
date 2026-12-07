@@ -1,6 +1,6 @@
 /**
  * Why: one fuzzy matcher for every search box, forgiving case, Polish diacritics, word order, partial words, initials ("ko" → "Kula Ognia") and small typos in names ("fierbal", "kual ognai"); descriptions/notes match literally only, or long texts would match anything.
- * Use in: list filters (`fuzzySearch`), Mantine `searchable` Selects (`filter={fuzzyComboboxFilter}`), and the typo/initials tiers of the handbook ranking (wiki/lib/search).
+ * Use in: list filters (`fuzzySearch`) and the typo/initials tiers of the handbook ranking (wiki/lib/search).
  * Keep out: React, domain data, per-feature ranking tweaks (those belong to the caller).
  */
 
@@ -157,27 +157,4 @@ export function fuzzySearch<T>(
   });
   if (!opts.keepOrder) hits.sort((a, b) => b.score - a.score || a.i - b.i);
   return hits.map((h) => h.item);
-}
-
-type ComboItem = { value: string; label: string; disabled?: boolean };
-type ComboEntry = ComboItem | { group: string; items: ComboItem[] };
-
-/** Mantine `Select` `filter` prop: fuzzy over option labels, best first (groups kept, empty groups dropped). */
-export function fuzzyComboboxFilter({
-  options,
-  search,
-}: {
-  options: ComboEntry[];
-  search: string;
-}): ComboEntry[] {
-  const byLabel = (x: ComboItem): [string] => [x.label];
-  const flat: ComboItem[] = [];
-  const groups: ComboEntry[] = [];
-  for (const o of options) {
-    if ("group" in o) {
-      const items = fuzzySearch(o.items, search, byLabel);
-      if (items.length) groups.push({ ...o, items });
-    } else flat.push(o);
-  }
-  return [...fuzzySearch(flat, search, byLabel), ...groups];
 }

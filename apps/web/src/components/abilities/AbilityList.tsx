@@ -30,8 +30,6 @@ interface AbilityListProps {
   mode?: "manage" | "battle";
   /** Manage view: cards flow down the columns without row gaps (one long list). */
   packed?: boolean;
-  emptyMessage?: string;
-  scrollAreaHeight?: number;
   onEdit?: (index: number) => void;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
@@ -94,14 +92,13 @@ function AbilityGroupItems({
   );
 }
 
-const AbilityListInner = memo(function AbilityListInner({
+export const AbilityList = memo(function AbilityList({
   groups,
   mode = "manage",
   packed = false,
-  emptyMessage = "Brak zdolności.",
   onEdit,
   values,
-}: Omit<AbilityListProps, "scrollAreaHeight">) {
+}: AbilityListProps) {
   const isBattleMode = mode === "battle";
 
   if (groups.every((group) => group.items.length === 0)) {
@@ -112,7 +109,7 @@ const AbilityListInner = memo(function AbilityListInner({
         align="center"
         style={{ paddingBlock: "var(--sp-md)" }}
       >
-        {emptyMessage}
+        Brak zdolności.
       </Text>
     );
   }
@@ -151,19 +148,4 @@ const AbilityListInner = memo(function AbilityListInner({
       })}
     </Stack>
   );
-});
-
-export const AbilityList = memo(function AbilityList({
-  scrollAreaHeight,
-  ...props
-}: AbilityListProps) {
-  if (scrollAreaHeight) {
-    return (
-      <div className={s.scroll} style={{ height: scrollAreaHeight }}>
-        <AbilityListInner {...props} />
-      </div>
-    );
-  }
-
-  return <AbilityListInner {...props} />;
 });

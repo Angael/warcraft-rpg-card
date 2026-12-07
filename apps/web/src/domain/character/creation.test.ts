@@ -11,7 +11,6 @@ import {
   BASE_CHARACTERISTIC_POOL,
   createCharacterFromWizardInput,
   recommendedCharacteristics,
-  statLabel,
   swapCharacteristics,
 } from "./creation";
 import { classOptions } from "./creationOptions";
@@ -35,10 +34,6 @@ describe("character creation helpers", () => {
       WS: 14,
       BS: 24,
     });
-  });
-
-  it("formats stat labels consistently", () => {
-    expect(statLabel("STR", 2)).toBe("STR (Siła) +2");
   });
 
   it("builds a created character with grants and pending decisions", () => {

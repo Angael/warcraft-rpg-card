@@ -24,24 +24,6 @@ export const createEmptyAbilityDraft = (): AbilityDraft => ({
   puCost: 0,
 });
 
-const normalizeAbilityName = (name: string): string =>
-  name.trim().toLocaleLowerCase("pl-PL");
-
-const normalizeAbilityLookup = (name: string): string =>
-  normalizeAbilityName(name).replace(/[„”"'`]/g, "");
-
-export const getAbilityIdentityKey = (
-  abilityId: string | undefined,
-  name: string,
-): string => {
-  if (abilityId?.trim()) return `id:${abilityId}`;
-  return `name:${normalizeAbilityLookup(name)}`;
-};
-
-/** A custom ability can be edited; a catalog one only gets a note. */
-export const isCustomAbility = (ability: Ability): boolean =>
-  !ability.abilityId;
-
 export const toAbilityDraft = (ability: Ability): AbilityDraft => {
   const resolved = resolveAbility(ability);
   return {

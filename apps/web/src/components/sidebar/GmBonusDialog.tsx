@@ -4,25 +4,16 @@
  * Use in: SidebarResourcesPanel. Mount it only while open: drafts start from the character.
  * Keep out: typed-in maxima, modifier bookkeeping (domain/character/mutations/modifiers.ts).
  */
+import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import {
   type GmBonusResource,
   resourceMaxBonus,
   setResourceMaxBonus,
 } from "@/domain/character/mutations";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
-import {
-  Button,
-  Dialog,
-  Group,
-  Sheet,
-  Stack,
-  Switch,
-  Text,
-  TextInput,
-} from "@/ui";
+import { Button, Group, Stack, Switch, Text, TextInput } from "@/ui";
 import { useState } from "react";
 import classes from "./GmBonusDialog.module.css";
 
@@ -46,7 +37,6 @@ const sameName = (a: string, b: string) =>
   a.trim().toLocaleLowerCase("pl-PL") === b.trim().toLocaleLowerCase("pl-PL");
 
 export function GmBonusDialog({ onClose }: { onClose: () => void }) {
-  const isMobile = useMediaQuery("(max-width: 992px)");
   const character = useCharacterStore((state) => state.character);
   const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
 
@@ -182,13 +172,9 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
     </Stack>
   );
 
-  return isMobile ? (
-    <Sheet opened onClose={onClose} title="Bonusy od MG">
+  return (
+    <ResponsiveDialog opened onClose={onClose} title="Bonusy od MG" size="sm">
       {body}
-    </Sheet>
-  ) : (
-    <Dialog opened onClose={onClose} title="Bonusy od MG" size="sm">
-      {body}
-    </Dialog>
+    </ResponsiveDialog>
   );
 }

@@ -1,5 +1,3 @@
-import { type } from "arktype";
-
 /**
  * An owned ability. A catalog ability (`abilityId`) is never overridden: its
  * name, text and cost come from the rules (and the engine's path changes).
@@ -7,28 +5,24 @@ import { type } from "arktype";
  * rule text. Only a custom ability (no `abilityId`) stores its own name,
  * description, type and cost.
  */
-export const abilitySchema = type({
-  abilityId: "string?",
-  name: "string?",
-  description: "string?",
-  isPassive: "boolean?",
-  puCost: "number>=0?",
-  bought: "boolean?",
-  grantedBySourceIds: "string[]?",
+export interface Ability {
+  abilityId?: string;
+  name?: string;
+  description?: string;
+  isPassive?: boolean;
+  puCost?: number;
+  bought?: boolean;
+  grantedBySourceIds?: string[];
   /** The player's note on this ability (GM changes, reminders). Persisted key. */
-  helperNote: "string?",
-});
-
-export type Ability = typeof abilitySchema.infer;
+  helperNote?: string;
+}
 
 // Permanent bonus (from items, blessings, etc.)
-export const permanentBonusSchema = type({
-  name: "string",
-  description: "string",
-  effect: "string",
-});
-
-export type PermanentBonus = typeof permanentBonusSchema.infer;
+export interface PermanentBonus {
+  name: string;
+  description: string;
+  effect: string;
+}
 
 // Abilities container
 export interface Abilities {
