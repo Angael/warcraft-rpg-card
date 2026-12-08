@@ -1,12 +1,11 @@
-import { Button, Group, Text } from "@/ui";
 /**
  * Why: keep quick arithmetic parsing and display local to the sum helper.
- * Use from: FloatingHelpers accordion content.
+ * Use from: FloatingHelpers.
  * Keep out: parentheses, decimals, multiplication, division, percentages, and panel shell behavior.
  */
-import { Textarea } from "@mantine/core";
+import { Button, Text, Textarea } from "@/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
-import classes from "./FloatingHelpers.module.css";
+import s from "./Helpers.module.css";
 
 type SumOutcome = {
   total: number;
@@ -82,10 +81,11 @@ export function QuickSumHelper() {
   }, [updateSelectionRange]);
 
   return (
-    <div className={classes.sectionStack}>
-      <Group align="flex-start" gap="sm" wrap="nowrap">
+    <div className={s.stack}>
+      <div className={s.sumRow}>
         <Textarea
           ref={textareaRef}
+          className={s.sumField}
           label="Liczby"
           value={sumExpression}
           onChange={(event) => {
@@ -94,25 +94,25 @@ export function QuickSumHelper() {
           }}
           onSelect={(event) => updateSelectionRange(event.currentTarget)}
           placeholder="70 + 5 - 10"
-          error={sumError ? "Wpisz liczby rozdzielone + albo -." : undefined}
+          aria-invalid={sumError || undefined}
           inputMode="tel"
-          autosize
           minRows={1}
           maxRows={3}
-          style={{ flex: 1 }}
         />
+        <Text as="span" weight="black" className={s.sumResult}>
+          = {sumOutcome ? Math.round(sumOutcome.total) : "-"}
+        </Text>
+      </div>
+      {sumError ? (
+        <Text size="xs" color="danger">
+          Wpisz liczby rozdzielone + albo -.
+        </Text>
+      ) : null}
 
-        <div className={classes.quickSumResult}>
-          <Text weight="black" className={classes.quickSumResultValue}>
-            = {sumOutcome ? Math.round(sumOutcome.total) : "-"}
-          </Text>
-        </div>
-      </Group>
-
-      <Group gap="xs" wrap="nowrap">
+      <div className={s.operators}>
         <Button
           aria-label="Dodaj plus do szybkiego sumowania"
-          className={classes.quickSumOperatorButton}
+          className={s.operator}
           onClick={() => insertOperator("+")}
           onPointerDown={(event) => event.preventDefault()}
           tabIndex={-1}
@@ -123,7 +123,7 @@ export function QuickSumHelper() {
         </Button>
         <Button
           aria-label="Dodaj minus do szybkiego sumowania"
-          className={classes.quickSumOperatorButton}
+          className={s.operator}
           onClick={() => insertOperator("-")}
           onPointerDown={(event) => event.preventDefault()}
           tabIndex={-1}
@@ -132,7 +132,7 @@ export function QuickSumHelper() {
         >
           −
         </Button>
-      </Group>
+      </div>
     </div>
   );
 }

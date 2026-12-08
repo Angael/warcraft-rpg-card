@@ -606,11 +606,13 @@
 
 /* Formula resolved for the selected character. */
 
-/* Item facts (damage, price, weight) as a ruled ledger row. */
-.itemFacts {
-  padding: 10px 0;
-  border-block: 1px solid var(--wk-line);
+/* Item stat label with its icon. */
+.itemLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
-.statListInline .itemFacts {
-  padding: 6px 0;
+.itemLabel svg {
+  flex: none;
+  opacity: 0.7;
 }

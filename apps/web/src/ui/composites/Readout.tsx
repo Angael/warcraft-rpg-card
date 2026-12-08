@@ -26,6 +26,8 @@ export type ReadoutProps = {
   hint?: ReactNode;
   size?: "sm" | "md" | "lg";
   align?: "start" | "end";
+  /** Label and figure on one line, without the meter (dialog headers). */
+  inline?: boolean;
   className?: string;
   style?: CSSProperties;
 };
@@ -41,6 +43,7 @@ export function Readout({
   hint,
   size = "md",
   align = "start",
+  inline = false,
   className,
   style,
 }: ReadoutProps) {
@@ -64,6 +67,7 @@ export function Readout({
         s.readout,
         s[`size-${size}`],
         s[`align-${align}`],
+        inline && s.inline,
         className,
       )}
       style={
@@ -87,7 +91,7 @@ export function Readout({
           <span className={s.max}>/{maxLabel ?? max}</span>
         ) : null}
       </span>
-      {ratio !== undefined ? (
+      {ratio !== undefined && !inline ? (
         <span className={s.meter} aria-hidden="true">
           <span style={{ width: `${ratio * 100}%` }} />
         </span>

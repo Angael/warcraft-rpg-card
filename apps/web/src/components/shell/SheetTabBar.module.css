@@ -1,4 +1,4 @@
-/* Height is mirrored in App.module.css (page bottom padding) and FloatingHelpers.module.css (FAB offset)
+/* Height is mirrored in App.module.css (page bottom padding) and Helpers.module.css (FAB offset)
  * via --sheet-tabbar-h, set here on :root so all three agree. */
 :root {
   --sheet-tabbar-h: 60px;

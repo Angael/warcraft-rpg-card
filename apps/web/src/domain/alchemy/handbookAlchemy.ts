@@ -47,6 +47,14 @@ export const ALCHEMY_QUESTS: readonly AlchemyQuestDefinition[] = Object.entries(
   rewardText: stripLinks(quest.reward),
 }));
 
+/** The "Zielarz" quests: how many Preparation Points spent on Herbalizm (in total) each one asks for. */
+export const HERBALISM_QUESTS = ALCHEMY_QUESTS.flatMap((quest) => {
+  const target = quest.requirementText.match(
+    /Zużyj (\d+) Punktów Przygotowania w ramach „Herbalizmu”/,
+  )?.[1];
+  return target ? [{ ...quest, target: Number(target) }] : [];
+}).sort((a, b) => a.target - b.target);
+
 const indexById = <T extends { id: string }>(
   entries: readonly T[],
 ): Readonly<Partial<Record<string, T>>> =>

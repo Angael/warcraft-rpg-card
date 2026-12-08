@@ -1,0 +1,102 @@
+/* ---------- Floating button and its panel ---------- */
+.root {
+  position: fixed;
+  right: max(16px, calc(env(safe-area-inset-right) + 12px));
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+  z-index: 120;
+}
+
+/* The bottom padding bridges the gap to the button, so moving the mouse across it keeps the panel open. */
+.panelWrap {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: min(360px, calc(100vw - 24px));
+  padding-bottom: 8px;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity var(--dur-med) ease, transform var(--dur-med) ease;
+}
+
+.panelWrap[data-open="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.panel {
+  display: grid;
+  gap: var(--sp-sm);
+  max-height: min(400px, 50dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.fab {
+  box-shadow: var(--shadow-float);
+}
+
+/* Tablets/phones on the sheet: sit above the bottom tab bar (SheetTabBar). */
+@media (max-width: 992px) {
+  .root {
+    right: max(12px, calc(env(safe-area-inset-right) + 8px));
+    bottom: calc(
+      var(--sheet-tabbar-h, 60px) +
+      env(safe-area-inset-bottom) +
+      8px
+    );
+  }
+}
+
+/* ---------- Tools ---------- */
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-sm);
+}
+
+.sumRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-sm);
+}
+
+.sumField {
+  flex: 1;
+  min-width: 0;
+}
+
+.sumResult {
+  min-width: 76px;
+  padding-bottom: 6px;
+  text-align: right;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.operators {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-xs);
+}
+
+.operator {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--sp-xs);
+}

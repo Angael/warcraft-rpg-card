@@ -74,3 +74,15 @@ Each entry: what went wrong → why → the rule now.
 - Rows of pills read as lazy design; `Chip` is gone. Counters/facts → `Readout`/`FactStrip`; filters →
   `Segmented`; picks → `ChoiceList`; tag clouds → `MarkerList`; link runs → `InlineList`; inline damage
   tags → small-caps tone text (DamageTagText).
+
+### 2026-12-08 · Narrow-card layouts and the helpers panel
+- A `@container x (…)` rule never restyles the element that *is* container `x`, only its descendants. Twice a
+  card set `container:` on itself and then tried `flex-direction: column` on itself inside the query: nothing
+  happened. Put the layout on an inner wrapper (ProfileTile `.layout`).
+- Cards in one list must not each pick a layout by their own width: at some widths neighbours differ. Let the
+  view decide (battle) or the viewport (AbilityCard `data-layout`).
+- Mantine `Accordion` used as a tool switcher → `Segmented` above the active panel (FloatingHelpers).
+- A tool that unmounts when hidden (popover, tab, switcher): anything with a debounced save must `flush()` on
+  unmount, never `clear()` (ScratchNotesHelper lost the last 1.5 s of typing).
+- Mantine `Textarea error=` → `aria-invalid` + a `Text size="xs" color="danger"` line under it. The `@/ui`
+  `Textarea` takes `ref` for the native `<textarea>` (selection, focus).

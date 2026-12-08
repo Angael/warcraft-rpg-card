@@ -1,14 +1,17 @@
 /**
  * Why: one reached handbook path level (or talent level) on the class tab: its picks, or all its
- * options when the level has no choice, with the actions to pick, change or clear them.
+ * options when the level has no choice, with the actions to pick, change or clear them. A settled level reads as
+ * a result: no "chosen" badge (the tile header says the path is complete), a quiet "Zmień" and clearing behind
+ * an icon; an open level is loud (warning badge, filled button).
  * Use in: the class tab's "Decyzje ścieżki" and "Talenty" tiles.
  * Keep out: the dialog (./PathDecisionModal.tsx) and store writes (the caller's callbacks).
  */
-import { Badge, Button, Card, Group, Stack, Text } from "@/ui";
+import { Badge, Button, Card, Group, IconButton, Stack, Text } from "@/ui";
+import { Eraser, Pencil } from "lucide-react";
 import { PathOptionCard } from "./PathOptionCard";
 
 export interface PathLevelCardProps {
-  /** "Poziom 4" / "Talent 10 lvl". */
+  /** "Poziom 4" / "Talent · poziom 10". */
   title: string;
   /** Path name or talent tree(s). */
   subtitle?: string;
@@ -47,32 +50,34 @@ export function PathLevelCard({
                 {subtitle}
               </Badge>
             ) : null}
-            {hasChoice ? (
-              <Badge variant="light" tone={pending ? "warning" : "success"}>
-                {pending ? "Do wyboru" : "Wybrano"}
-              </Badge>
-            ) : (
+            {!hasChoice ? (
               <Badge variant="light" tone="neutral">
                 Automatycznie
               </Badge>
-            )}
+            ) : pending ? (
+              <Badge variant="light" tone="warning">
+                Do wyboru
+              </Badge>
+            ) : null}
           </Group>
           {hasChoice ? (
-            <Group gap="xs">
+            <Group gap={4}>
               {!pending && onClear ? (
-                <Button
-                  size="xs"
+                <IconButton
+                  size="sm"
+                  variant="subtle"
                   tone="danger"
-                  variant="light"
+                  tooltip="Wyczyść wybór"
                   onClick={onClear}
                 >
-                  Wyczyść
-                </Button>
+                  <Eraser size={15} />
+                </IconButton>
               ) : null}
               {onPick ? (
                 <Button
                   size="xs"
-                  variant={pending ? "filled" : "default"}
+                  variant={pending ? "filled" : "subtle"}
+                  leftSection={pending ? undefined : <Pencil size={13} />}
                   onClick={onPick}
                 >
                   {!pending

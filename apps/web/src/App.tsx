@@ -7,7 +7,7 @@
  */
 import "@mantine/core/styles.layer.css";
 import "@mantine/notifications/styles.layer.css";
-import { FloatingHelpers } from "@/components/FloatingHelpers";
+import { FloatingHelpers } from "@/components/helpers/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { OwnerBanner } from "@/components/shell/OwnerBanner";

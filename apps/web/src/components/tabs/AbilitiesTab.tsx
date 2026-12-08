@@ -1,5 +1,5 @@
 import { AbilitiesTable } from "@/components/AbilitiesTable";
-import { MagicSkillsPanel } from "@/components/MagicSkillsPanel";
+import { MagicSkillStat } from "@/components/stats/MagicSkillStat";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import { useCharacterStore } from "@/store/characterStore";
 import { Readout, Stack, UiTile } from "@/ui";
@@ -21,7 +21,7 @@ export function AbilitiesTab() {
   );
   return (
     <Stack gap="lg">
-      <MagicSkillsPanel />
+      <MagicSkillStat />
 
       <UiTile
         title="Zdolności"

@@ -64,3 +64,20 @@ export const Untitled: Story = {
     </UiTile>
   ),
 };
+
+/** Phone width: the counter wraps under a title that can't share its line, and the description keeps the full width. */
+export const NarrowWithCounterAndDescription: Story = {
+  args: {
+    title: "Umiejętności Magiczne",
+    titleIcon: <WandSparkles size={18} />,
+    description: "Zarządzaj aktywnymi i pasywnymi zdolnościami postaci.",
+    rightSection: <Readout label="Wykorzystane PU" value={12} align="end" />,
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 360 }}>
+        <Story />
+      </div>
+    ),
+  ],
+};

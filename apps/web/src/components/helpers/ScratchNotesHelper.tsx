@@ -1,10 +1,10 @@
 /**
  * Why: keep short-lived note editing and debounced persistence in one helper.
- * Use from: FloatingHelpers accordion content.
- * Keep out: floating panel visibility and other helper calculators.
+ * Use from: FloatingHelpers.
+ * Keep out: panel visibility and other helper calculators.
  */
 import { useCharacterStore } from "@/store/characterStore";
-import { Textarea } from "@mantine/core";
+import { Textarea } from "@/ui";
 import debounce from "debounce";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -34,9 +34,10 @@ export function ScratchNotesHelper() {
     [updateScratchNotes],
   );
 
+  // The panel unmounts when it closes: save what was typed instead of dropping it.
   useEffect(() => {
     return () => {
-      queueScratchNotesSave.clear();
+      queueScratchNotesSave.flush();
     };
   }, [queueScratchNotesSave]);
 
@@ -50,7 +51,7 @@ export function ScratchNotesHelper() {
       }}
       onBlur={() => queueScratchNotesSave.flush()}
       placeholder="Szybkie notatki na teraz..."
-      autosize
+      aria-label="Krótkotrwałe notatki"
       minRows={7}
       maxRows={14}
     />

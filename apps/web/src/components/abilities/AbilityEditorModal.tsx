@@ -406,6 +406,7 @@ function AbilityEditor({
   const poolReadouts = pools.map(({ label, remaining, total }) => (
     <Readout
       key={label}
+      inline
       size="sm"
       label={`Pula: ${label}`}
       value={formatPu(remaining)}
@@ -417,13 +418,14 @@ function AbilityEditor({
   ));
   const freeReadout = (
     <Readout
+      inline
       size="sm"
       label="Wolne PU"
       value={formatPu(remainingPu)}
       tone={remainingPu > 0 ? "accent" : "neutral"}
     />
   );
-  const poolChips = pools.length ? <FactStrip>{poolReadouts}</FactStrip> : null;
+  const poolStrip = pools.length ? <FactStrip>{poolReadouts}</FactStrip> : null;
   const overlay = {
     opened: true,
     onClose,
@@ -449,7 +451,7 @@ function AbilityEditor({
   return (
     <Sheet {...overlay} className={s.sheet}>
       <div className={s.sheetBody}>
-        {poolChips}
+        {poolStrip}
         <div className={s.stack}>
           <div className={s.layer} data-covered={detail ? true : undefined}>
             {finder}

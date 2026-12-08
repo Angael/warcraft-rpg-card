@@ -10,6 +10,12 @@
     align-items: flex-end;
     text-align: right;
   }
+  .readout.inline {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 7px;
+    white-space: nowrap;
+  }
 
   .label {
     display: inline-flex;
@@ -96,5 +102,8 @@
   .strip > :first-child {
     padding-left: 0;
     border-left: 0;
+  }
+  .strip > :last-child {
+    padding-right: 0;
   }
 }

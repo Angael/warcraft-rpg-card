@@ -442,6 +442,9 @@
   padding-top: 0;
   border-top: 0;
 }
+.infoMeta:empty {
+  display: none;
+}
 .infoMeta dt {
   color: var(--wk-muted);
   font-size: 0.8rem;
@@ -933,20 +936,6 @@
 .asideList li {
   padding: 2px 0;
 }
-.itemCategory {
-  padding: 1px 9px;
-  border-radius: 999px;
-  background: rgba(18, 184, 134, 0.13);
-  color: var(--mantine-color-teal-9);
-  font-weight: 600;
-  text-decoration: none;
-}
-.itemCategory:hover {
-  background: rgba(18, 184, 134, 0.22);
-}
-.itemTable {
-  font-size: 0.85rem;
-}
 /* A class's schools as an underlined tab strip; the open one carries the accent rule. */
 .schoolSiblings {
   display: flex;
@@ -1025,7 +1014,4 @@ a.schoolTab:hover {
   flex: none;
   font-size: var(--fs-xs);
   color: var(--text-muted);
-}
-.itemTable svg {
-  vertical-align: -1px;
 }

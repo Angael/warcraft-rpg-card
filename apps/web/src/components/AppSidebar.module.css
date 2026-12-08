@@ -51,10 +51,6 @@
   background: rgba(145, 83, 28, 0.4);
 }
 
-.sidebarActions {
-  margin-top: auto;
-}
-
 .battleButton {
   width: 100%;
   border: 1px solid rgba(145, 83, 28, 0.34);
@@ -162,10 +158,6 @@
     padding-left: 0;
     padding-right: 0;
     padding-bottom: 0;
-  }
-
-  .sidebarActions {
-    margin-top: 0;
   }
 
   .hideOnCompact {

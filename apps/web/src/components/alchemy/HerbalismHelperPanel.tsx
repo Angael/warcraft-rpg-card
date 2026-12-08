@@ -1,55 +1,25 @@
+/**
+ * Why: the body of the alchemy tab: the Herbalizm counter, then ingredients, recipes and the book's quests as tabs.
+ * Use in: AlchemyTab.
+ */
+import { HerbalismProgress } from "@/components/alchemy/HerbalismProgress";
 import { IngredientsTab } from "@/components/alchemy/IngredientsTab";
 import { QuestsTab } from "@/components/alchemy/QuestsTab";
 import { RecipesTab } from "@/components/alchemy/RecipesTab";
 import { hasFieldExperience } from "@/lib/alchemy/access";
-import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Stack, Text, Tooltip } from "@/ui";
-import { NumberInput, Tabs } from "@mantine/core";
-import { FlaskConical, Info, Leaf, ScrollText } from "lucide-react";
+import { Stack } from "@/ui";
+import { Tabs } from "@mantine/core";
+import { FlaskConical, Leaf, ScrollText } from "lucide-react";
 import classes from "./HerbalismHelperPanel.module.css";
 
 export function HerbalismHelperPanel() {
   const character = useCharacterStore((state) => state.character);
-  const alchemy = character.alchemy;
   const canUseQuestTab = hasFieldExperience(character);
-  const setPrepSpentTotal = useCharacterStore(
-    (state) => state.setAlchemyHerbalismPrepSpentTotal,
-  );
 
   return (
     <Stack gap="md" className={classes.root}>
-      <div className={classes.hero}>
-        <Stack gap={4}>
-          <Text weight="black" className={classes.heroTitle}>
-            Alchemia
-          </Text>
-          <Text size="sm" className={classes.heroSubtitle}>
-            Ten panel śledzi składniki, znane receptury, warzenie mikstur i
-            zadania alchemiczne.
-          </Text>
-        </Stack>
-
-        <div className={classes.prepInputWrap}>
-          <Group gap={6} align="center" wrap="nowrap">
-            <Text size="xs" weight="bold" uppercase color="muted">
-              Punkty Przygotowania zużyte na Herbalizm
-            </Text>
-            <Tooltip
-              width={420}
-              label={GAME_TOOLTIPS.herbalizmWydanePunktyPrzygotowania}
-            >
-              <Info size={14} className={classes.infoIcon} />
-            </Tooltip>
-          </Group>
-          <NumberInput
-            min={0}
-            value={alchemy.herbalismPrepSpentTotal}
-            onChange={(value) => setPrepSpentTotal(Number(value) || 0)}
-            className={classes.prepInput}
-          />
-        </div>
-      </div>
+      <HerbalismProgress />
 
       <Tabs defaultValue="ingredients">
         <Tabs.List>

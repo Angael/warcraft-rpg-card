@@ -16,7 +16,7 @@ import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { ActionCard, Badge, Card, InlineList, Title, cx } from "@/ui";
 import type { HandbookEntry } from "@wrpg/handbook";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router";
 import { AREA_SHAPE_IDS, AreaShapeViz } from "../components/AreaShapeViz";
@@ -641,7 +641,7 @@ function RecipeBacklinks({
   );
 }
 
-/** Right-column facts: image, chips, requirements, stat list, item stats, meta. */
+/** Right-column facts: image, badges, requirements, stat list, item stats, meta. The parent and category are in the page header. */
 function Infobox({
   hb,
   entry,
@@ -649,20 +649,14 @@ function Infobox({
 }: {
   hb: WikiIndex;
   entry: HandbookEntry;
-  /** The pane header already links the parent. */
+  /** The pane header already shows the image and the page. */
   inPane?: boolean;
 }) {
   const fields =
     entry.kind === "creature" || entry.kind === "item"
       ? undefined
       : fieldsOf(entry);
-  const parent =
-    entry.parentId && !inPane ? hb.byId.get(entry.parentId) : undefined;
   const image = inPane ? undefined : entryImage(entry);
-  const category =
-    entry.kind === "recipe" || entry.kind === "item"
-      ? entry.category
-      : undefined;
   const hasFacts =
     Boolean(activationOf(entry)) ||
     (entry.kind === "ability" && entry.circle) ||
@@ -676,14 +670,9 @@ function Infobox({
           <EntryThumb entry={entry} size={72} />
         </div>
       ) : null}
-      {hasFacts || category || entry.kind === "skill" ? (
+      {hasFacts || entry.kind === "skill" ? (
         <div className={s.infoChips}>
           <EntryFacts entry={entry} />
-          {category ? (
-            <Badge uppercase={false} size="sm" variant="light" tone="magic">
-              {category}
-            </Badge>
-          ) : null}
           {entry.kind === "skill"
             ? entry.characteristics.map((c) => (
                 <Badge
@@ -703,14 +692,6 @@ function Infobox({
       {fields ? <StatList fields={fields} /> : null}
       {entry.kind === "item" ? <ItemStats entry={entry} /> : null}
       <dl className={s.infoMeta}>
-        {parent ? (
-          <>
-            <dt>Należy do</dt>
-            <dd>
-              <EntryLink id={parent.id}>{entryTitle(hb, parent)}</EntryLink>
-            </dd>
-          </>
-        ) : null}
         {levels.length ? (
           <>
             <dt>Poziomy</dt>
@@ -957,10 +938,6 @@ function EntryArticle({ hb, entry }: { hb: WikiIndex; entry: HandbookEntry }) {
   const quest = questOf(entry);
   // Tables keep their art in the side column.
   const portrait = entry.kind === "table" ? undefined : headPortrait(hb, entry);
-  const itemTable =
-    entry.kind === "item" && entry.parentId
-      ? hb.byId.get(entry.parentId)
-      : undefined;
 
   return (
     <article
@@ -998,17 +975,7 @@ function EntryArticle({ hb, entry }: { hb: WikiIndex; entry: HandbookEntry }) {
           <div className={s.grow}>
             <div className={s.titleKind}>
               {KIND_SINGULAR[entry.kind]}
-              {entry.kind === "item" && entry.category ? (
-                <>
-                  {" · "}
-                  <Link
-                    className={s.itemCategory}
-                    to={`${kindHref("item")}?q=${encodeURIComponent(entry.category)}`}
-                  >
-                    {entry.category}
-                  </Link>
-                </>
-              ) : context ? (
+              {context ? (
                 <span className={s.titleContext}> · {context}</span>
               ) : null}
             </div>
@@ -1016,11 +983,6 @@ function EntryArticle({ hb, entry }: { hb: WikiIndex; entry: HandbookEntry }) {
               {entryTitle(hb, entry)}
             </Title>
             <SchoolSiblings hb={hb} entry={entry} />
-            {itemTable ? (
-              <EntryLink id={itemTable.id} className={s.itemTable}>
-                <ArrowLeft size={12} aria-hidden /> {entryTitle(hb, itemTable)}
-              </EntryLink>
-            ) : null}
             {entry.kind === "table" ? (
               <div className={s.headMeta}>
                 <PageRef entry={entry} />

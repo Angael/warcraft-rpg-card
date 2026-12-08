@@ -7,6 +7,7 @@
 import {
   type CSSProperties,
   type ReactNode,
+  type Ref,
   type TextareaHTMLAttributes,
   useId,
 } from "react";
@@ -28,6 +29,8 @@ export type TextareaProps = Omit<
    * surrounding block must show the focus.
    */
   variant?: "default" | "plain";
+  /** The <textarea> itself (selection, focus). */
+  ref?: Ref<HTMLTextAreaElement>;
 };
 
 export function Textarea({

@@ -19,6 +19,7 @@ import {
 import { NumberStepper, Pips, PlainButton, Popover, Text, UiTile } from "@/ui";
 import { Target } from "lucide-react";
 import s from "./CharacteristicsTile.module.css";
+import ed from "./statEditor.module.css";
 
 const UPGRADE_STEP = 5;
 const UPGRADES = CHARACTERISTIC_UPGRADE_COSTS.length;
@@ -60,8 +61,8 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
   );
 
   return (
-    <div className={s.editor}>
-      <div className={s.line}>
+    <div className={ed.editor}>
+      <div className={ed.line}>
         <span>Baza</span>
         <NumberStepper
           label={`${stat} baza`}
@@ -70,7 +71,7 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
         />
       </div>
 
-      <div className={s.line}>
+      <div className={ed.line}>
         <span>
           Bonus
           {grants.parts.map((part, index) => (
@@ -80,10 +81,10 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
             </small>
           ))}
         </span>
-        <b className={s.fixed}>{signed(bonus)}</b>
+        <b className={ed.fixed}>{signed(bonus)}</b>
       </div>
 
-      <div className={s.line}>
+      <div className={ed.line}>
         <span>Rozwój</span>
         <div className={s.upgrades}>
           {CHARACTERISTIC_UPGRADE_COSTS.map((cost, index) => {
@@ -112,7 +113,7 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
         </div>
       </div>
 
-      <div className={s.line}>
+      <div className={ed.line}>
         <span>Ekwipunek</span>
         <NumberStepper
           label={`${stat} ekwipunek`}
@@ -121,7 +122,7 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
         />
       </div>
 
-      <div className={s.line}>
+      <div className={ed.line}>
         <span>Tymczasowo</span>
         <NumberStepper
           label={`${stat} tymczasowe`}
@@ -131,7 +132,7 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
         />
       </div>
 
-      <Text size="xs" color="muted" className={s.rule}>
+      <Text size="xs" color="muted" className={ed.rule}>
         {TOOLTIPS[stat]}
       </Text>
     </div>
@@ -161,7 +162,7 @@ export function CharacteristicsTile() {
               width={330}
               placement="bottom-start"
               title={CHARACTERISTIC_NAMES[stat]}
-              aside={<span className={s.headTotal}>{total}</span>}
+              aside={<span className={ed.headTotal}>{total}</span>}
               trigger={
                 <PlainButton
                   className={s.plate}
