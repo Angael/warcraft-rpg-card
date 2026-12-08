@@ -1,10 +1,10 @@
 /**
- * Why: shows the handbook's damage-type tags ("[Ogień]") as small chips inside ability text.
+ * Why: shows the handbook's damage-type tags ("[Ogień]") inside ability text as typeset small caps in
+ * the damage type's colour, led by a diamond, so they read as part of the line rather than as pills.
  * Use in: FormulaText's `renderText` for ability prose and stat values (renderDamageTags).
  */
 import { splitDamageTags } from "@/components/abilities/damageTags";
-import { Chip } from "@/ui";
-import { Fragment, type ReactNode } from "react";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
 import s from "./DamageTagText.module.css";
 
 export const renderDamageTags = (text: string): ReactNode => {
@@ -16,9 +16,13 @@ export const renderDamageTags = (text: string): ReactNode => {
     ) : (
       <span key={i} className={s.tags}>
         {part.map((tag) => (
-          <Chip key={tag.label} size="sm" tone={tag.tone} className={s.tag}>
+          <span
+            key={tag.label}
+            className={s.tag}
+            style={{ "--tag-tone": `var(--tone-${tag.tone})` } as CSSProperties}
+          >
             {tag.label}
-          </Chip>
+          </span>
         ))}
       </span>
     ),

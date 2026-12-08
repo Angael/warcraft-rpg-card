@@ -4,7 +4,7 @@
  * Use in: WikiRoutes (`/wiki`).
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { ActionCard, Card, Chip, Title } from "@/ui";
+import { ActionCard, Card, Text, Title } from "@/ui";
 import { Link } from "react-router";
 import { EntryLink } from "../components/Entry";
 import { KindIcon } from "../components/KindMarker";
@@ -39,7 +39,11 @@ export function WikiHomePage() {
             to={kindHref(k)}
             leading={<KindIcon kind={k} size={15} />}
             title={KIND_LABELS[k]}
-            trailing={<Chip size="sm">{hb.byKind.get(k)?.length ?? 0}</Chip>}
+            trailing={
+              <Text as="span" size="sm" weight="bold" color="faint">
+                {hb.byKind.get(k)?.length ?? 0}
+              </Text>
+            }
           />
         ))}
       </section>

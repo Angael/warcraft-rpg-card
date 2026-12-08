@@ -605,3 +605,14 @@
 }
 
 /* Formula resolved for the selected character. */
+
+/* Item stat label with its icon. */
+.itemLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.itemLabel svg {
+  flex: none;
+  opacity: 0.7;
+}

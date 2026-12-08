@@ -3,7 +3,7 @@
  * as a styled <a>/<button> on every screen. Renders as any element: a button by default, or a router link
  * via `component`.
  * Use in: navigation grids (wiki sections, related entries), pick-one lists. Static framed content is Card;
- * small inline links are Chip.
+ * small inline links are plain links (InlineList for a run of them).
  */
 import type { CSSProperties, ElementType, ReactNode } from "react";
 import { type PolymorphicProps, cx } from "../primitives";

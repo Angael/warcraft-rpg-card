@@ -1,12 +1,13 @@
 /**
  * Why: keep short-lived note editing and debounced persistence in one helper.
- * Use from: FloatingHelpers accordion content.
- * Keep out: floating panel visibility and other helper calculators.
+ * Use from: FloatingHelpers.
+ * Keep out: panel visibility and other helper calculators.
  */
 import { useCharacterStore } from "@/store/characterStore";
-import { Textarea } from "@mantine/core";
+import { Textarea } from "@/ui";
 import debounce from "debounce";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { HelperSection } from "./HelperSection";
 
 const SCRATCH_NOTES_SAVE_DEBOUNCE_MS = 1_500;
 
@@ -34,25 +35,28 @@ export function ScratchNotesHelper() {
     [updateScratchNotes],
   );
 
+  // The panel unmounts when the sheet is left: save what was typed instead of dropping it.
   useEffect(() => {
     return () => {
-      queueScratchNotesSave.clear();
+      queueScratchNotesSave.flush();
     };
   }, [queueScratchNotesSave]);
 
   return (
-    <Textarea
-      value={scratchNoteDraft}
-      onChange={(event) => {
-        const nextValue = event.currentTarget.value;
-        setScratchNoteDraft(nextValue);
-        queueScratchNotesSave(nextValue);
-      }}
-      onBlur={() => queueScratchNotesSave.flush()}
-      placeholder="Szybkie notatki na teraz..."
-      autosize
-      minRows={7}
-      maxRows={14}
-    />
+    <HelperSection title="Notatki">
+      <Textarea
+        value={scratchNoteDraft}
+        onChange={(event) => {
+          const nextValue = event.currentTarget.value;
+          setScratchNoteDraft(nextValue);
+          queueScratchNotesSave(nextValue);
+        }}
+        onBlur={() => queueScratchNotesSave.flush()}
+        placeholder="Szybkie notatki na teraz..."
+        aria-label="Krótkotrwałe notatki"
+        minRows={5}
+        maxRows={5}
+      />
+    </HelperSection>
   );
 }

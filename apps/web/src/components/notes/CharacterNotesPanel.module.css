@@ -1,5 +1,6 @@
+/* Cards in a row share its height; the date sits on the bottom edge of each. */
 .notesGrid {
-  align-items: start;
+  align-items: stretch;
 }
 
 .noteCard {
@@ -7,7 +8,6 @@
   overflow: hidden;
   padding: 0;
   cursor: pointer;
-  align-self: start;
   border-color: rgba(149, 91, 42, 0.25);
   background: radial-gradient(
       circle at 100% -30%,
@@ -40,6 +40,7 @@
 }
 
 .noteSurface {
+  height: 100%;
   width: 100%;
   text-align: left;
   padding: 0.85rem 0.9rem 0.7rem;
@@ -66,7 +67,7 @@
 }
 
 .noteDate {
-  margin-top: 0.25rem;
+  margin-top: auto;
   text-align: right;
 }
 

@@ -8,6 +8,7 @@ import { AttackTile } from "@/components/stats/AttackTile";
 import { InventoryTile } from "@/components/equipment/InventoryTile";
 import { CharacteristicsTile } from "@/components/stats/CharacteristicsTile";
 import { DerivedStatsTile } from "@/components/stats/DerivedStatsTile";
+import { MagicSkillStat } from "@/components/stats/MagicSkillStat";
 import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
 import { SkillList } from "@/components/stats/SkillList";
 import { WeaponsTile } from "@/components/weapons/WeaponsTile";
@@ -17,7 +18,6 @@ import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { IconButton, Stack, Text, TextInput, UiTile } from "@/ui";
 import { BookOpenText, WandSparkles, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { MagicSkillsPanel } from "../MagicSkillsPanel";
 import classes from "./BattleTab.module.css";
 
 const SKILL_GROUPS = [
@@ -84,7 +84,7 @@ export function BattleTab() {
         </Stack>
 
         <Stack gap="md">
-          <MagicSkillsPanel />
+          <MagicSkillStat />
 
           <UiTile
             title="Zdolności"

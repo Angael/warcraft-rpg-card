@@ -8,7 +8,8 @@ import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
 import { createCharacterNote } from "@/types/character";
 /**
- * Why: the sheet's left column (drawer on phones): battle mode toggle, resources, latest notes, PDF link.
+ * Why: the sheet's left column (drawer on phones): battle mode toggle, resources, latest notes. The handbook PDF
+ * lives on `/` and in the wiki, not here.
  * Character identity, switching and account actions live in the top bar chip and on `/`.
  * Use in: SheetView.
  */
@@ -163,19 +164,6 @@ export function AppSidebar({
                   ))}
                 </Stack>
               )}
-            </UiTile>
-
-            <UiTile collapsible={false} className={classes.sidebarActions}>
-              <Stack gap="xs">
-                <Button
-                  component="a"
-                  href="/Warcraft-RPG-10.1.0.pdf"
-                  download="Warcraft-RPG-10.1.0.pdf"
-                  variant="light"
-                >
-                  Podręcznik PDF
-                </Button>
-              </Stack>
             </UiTile>
           </Stack>
         </div>

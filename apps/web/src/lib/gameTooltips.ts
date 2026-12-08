@@ -96,8 +96,6 @@ export const GAME_TOOLTIPS = {
   )}`,
   pospolitosc: ruleExcerpt(HERBALISM, "Rodzaj roślin", "Spis roślin"),
   // Help for the sheet's own counter, not a rule quote.
-  herbalizmWydanePunktyPrzygotowania:
-    "Wpisz łączną liczbę Punktów Przygotowania wydanych na poszukiwania Herbalizmu. Każde użycie Herbalizmu kosztuje 1 Punkt Przygotowania i trwa 1 godzinę. Ten licznik służy do odblokowywania zadań Zielarza (10/20/40/80).",
   szalenstwo: ruleText("keyword:szalenstwo"),
 
   ws: characteristic("WS"),

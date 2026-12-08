@@ -1,9 +1,9 @@
 /**
- * Why: one owned ability on the sheet. An ability with a roll or core stats is a spell card: a side
- * column with the success chance (orange percentage, its calculation on hover) and the core stats
- * in a fixed order (one row per cost resource, cast time, cooldown, range); the rule text (a
+ * Why: one owned ability on the sheet. An ability with a roll or core stats is a spell card: a stats block
+ * (a side column; a strip above the text in battle and on phones, where the column would squeeze the text) with the success chance (orange percentage, its calculation on hover) and the core stats
+ * in a fixed order (one row per cost resource, cast time, cooldown, range); then the rule text (a
  * transformation's own text when a path replaced it), the other stats, one line per changing
- * source and the player's note on the right. A passive without stats is a frameless inscription.
+ * source and the player's note. A passive without stats is a frameless inscription.
  * A catalog ability is never edited, only annotated; a custom one has an editor.
  * Use in: AbilityList (manage and battle views).
  */
@@ -48,6 +48,7 @@ import {
   resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { Group, IconButton, Tooltip, cx } from "@/ui";
 import {
@@ -341,6 +342,7 @@ export function AbilityCard({
   const stats = useMemo(() => splitSpellStats(text.stats), [text.stats]);
   const note = ability.helperNote ?? "";
   const isBattle = variant === "battle";
+  const isPhone = useMediaQuery("(max-width: 640px)");
   const isSpell = !ability.isPassive || hasSpellStats(stats);
   const handleEdit = useCallback(() => {
     onEdit?.(abilityIndex);
@@ -484,7 +486,10 @@ export function AbilityCard({
     );
 
   return (
-    <article className={cx(s.card, isBattle && s.battle)}>
+    <article
+      className={cx(s.card, isBattle && s.battle)}
+      data-layout={isBattle || isPhone ? "strip" : "side"}
+    >
       <aside className={s.side}>
         <SpellChance
           stat={stats.chance}

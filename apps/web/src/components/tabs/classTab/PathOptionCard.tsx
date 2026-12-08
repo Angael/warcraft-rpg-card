@@ -1,5 +1,5 @@
 /**
- * Why: one handbook path option or talent as a card: name, effect chips (HANDBOOK_GRANTS) and what
+ * Why: one handbook path option or talent as a card: name, its effects (HANDBOOK_GRANTS) and what
  * it does (its prose, its quest's task and reward). One that is itself an ability with stats shows
  * them in the ability card on hovering its name. With `onToggle` it is a selectable choice in the
  * pick dialog.
@@ -14,7 +14,8 @@ import {
 } from "@/components/abilities/abilityText";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { handbookGrantsFor } from "@/domain/engine/handbookGrants";
-import { Card, Chip, Group, Stack, Text, cx } from "@/ui";
+import { Card, Group, PlainButton, Stack, Text, cx } from "@/ui";
+import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { AbilityTooltip, OptionEffects } from "./OptionEffects";
 import s from "./PathOptionCard.module.css";
@@ -22,7 +23,7 @@ import s from "./PathOptionCard.module.css";
 export interface PathOptionCardProps {
   entryId: string;
   alternative?: boolean;
-  /** Grant choice picks (`character.grantChoices`) for the effect chips. */
+  /** Grant choice picks (`character.grantChoices`) for the effect list. */
   picks?: Readonly<Record<string, string>>;
   /** Selectable mode: the dialog's toggle. */
   selected?: boolean;
@@ -86,17 +87,18 @@ export function PathOptionCard({
             title
           )}
           {onToggle ? (
-            <Chip
-              component="button"
-              size="sm"
-              tone="accent"
-              active={Boolean(selected)}
+            <PlainButton
+              className={s.pick}
+              aria-pressed={Boolean(selected)}
               disabled={toggleDisabled && !selected}
               onClick={onToggle}
               aria-label={`${selected ? "Odznacz" : "Wybierz"}: ${name}`}
             >
+              <span className={s.pickBox} aria-hidden="true">
+                {selected ? <Check size={12} strokeWidth={3} /> : null}
+              </span>
               {selected ? "Wybrano" : "Wybierz"}
-            </Chip>
+            </PlainButton>
           ) : null}
         </Group>
         <OptionEffects

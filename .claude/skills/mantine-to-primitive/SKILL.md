@@ -55,10 +55,9 @@ Each entry: what went wrong → why → the rule now.
 - **Now:** `SimpleGrid` stretches (`auto-fit`) by default; galleries that want fixed card widths opt in
   with `keepEmptyColumns`. Always render the result at wide width with the *real* item count.
 
-### 2026-12-06 · A Chip toggle inside a card
-- `Chip` is polymorphic through `component`, not `as`: `component="button"` (or any `onClick`) makes it a
-  toggle with `aria-pressed` from `active`. Don't wrap a whole card in `PlainButton` when the card holds
-  tooltips or chips of its own; put the toggle chip in the card header (PathOptionCard).
+### 2026-12-06 · A toggle inside a card
+- Don't wrap a whole card in `PlainButton` when the card holds tooltips of its own; put a checkbox-style
+  `PlainButton` (`aria-pressed`) in the card header (PathOptionCard).
 - `Select` has no `placeholder`: add a first `{ value: "", label: "Wybierz…", disabled: true }` option.
 - `pnpm lint:fix` reformats byte-compared JSON fixtures: list each fixture dir in biome.json ignore.
 
@@ -66,8 +65,24 @@ Each entry: what went wrong → why → the rule now.
 - Mantine `Select searchable` has no primitive (the `@/ui` `Select` is a native `<select>`, no filtering).
   For a closed list of ~40 (races) the native select is fine (phones get the OS picker); for short pick-one
   lists (origins, classes, paths) use an `ActionCard` grid with `role="radio"`/`aria-checked` instead.
-- `Radio.Group` → a row of `Chip component="button"` toggles (`active` = picked). Labels stay short; long
-  option text belongs in the card above, not in the chip.
+- `Radio.Group` → `Segmented` (2–4 short options) or `ChoiceList` (longer labels, more options); both are
+  native radios, so arrow keys work. Mantine `SegmentedControl` → `Segmented`.
 - Native `Select` has no clear button: add a `{ value: "", label: "—" }` option and map `""` back to null.
-- `Chip` doesn't wrap its text: long "label: value" facts overflow at 400px. Render them as `Text` lines
-  (bold `Text as="span"` label + value) instead.
+- Long "label: value" facts: `Readout`s in a `FactStrip` (wraps at 400px), or `Text` lines.
+
+### 2026-12-08 · Chip removed
+- Rows of pills read as lazy design; `Chip` is gone. Counters/facts → `Readout`/`FactStrip`; filters →
+  `Segmented`; picks → `ChoiceList`; tag clouds → `MarkerList`; link runs → `InlineList`; inline damage
+  tags → small-caps tone text (DamageTagText).
+
+### 2026-12-08 · Narrow-card layouts and the helpers panel
+- A `@container x (…)` rule never restyles the element that *is* container `x`, only its descendants. Twice a
+  card set `container:` on itself and then tried `flex-direction: column` on itself inside the query: nothing
+  happened. Put the layout on an inner wrapper (ProfileTile `.layout`).
+- Cards in one list must not each pick a layout by their own width: at some widths neighbours differ. Let the
+  view decide (battle) or the viewport (AbilityCard `data-layout`).
+- Mantine `Accordion` used as a tool switcher → `Segmented` above the active panel (FloatingHelpers).
+- A tool that unmounts when hidden (popover, tab, switcher): anything with a debounced save must `flush()` on
+  unmount, never `clear()` (ScratchNotesHelper lost the last 1.5 s of typing).
+- Mantine `Textarea error=` → `aria-invalid` + a `Text size="xs" color="danger"` line under it. The `@/ui`
+  `Textarea` takes `ref` for the native `<textarea>` (selection, focus).

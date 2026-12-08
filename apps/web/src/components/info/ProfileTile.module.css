@@ -1,8 +1,12 @@
 .tile {
   container: profile / inline-size;
-  display: flex;
   height: 100%;
   overflow: hidden;
+}
+
+.layout {
+  display: flex;
+  height: 100%;
 }
 
 .portrait {
@@ -137,10 +141,19 @@
   white-space: pre-wrap;
 }
 
-@container profile (max-width: 430px) {
+/* Phones: the portrait beside the facts left them two cramped columns; it becomes a banner on top instead. */
+@container profile (max-width: 480px) {
+  .layout {
+    flex-direction: column;
+  }
   .portrait {
-    flex-basis: 34%;
-    min-height: 180px;
+    flex: none;
+    max-width: none;
+    min-height: 0;
+    height: 220px;
+  }
+  .image {
+    object-position: center 25%;
   }
   .body {
     padding: var(--sp-sm);

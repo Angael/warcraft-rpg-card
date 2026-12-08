@@ -1,5 +1,6 @@
 /* Spell card: a side column (chance + four fixed stats) and the rule text. A passive has no side
-   column: a magic-tone rule on the left marks "always on". */
+   column: a magic-tone rule on the left marks "always on". `data-layout="strip"` (battle, phones) lays the
+   stats in a strip above the text, so the rule text keeps the card's full width. */
 .card {
   display: flex;
   min-width: 0;
@@ -273,30 +274,52 @@
   color: var(--tone-accent);
 }
 
-.battle .side {
-  width: 96px;
-  padding: 10px 6px;
+/* ---------- Strip layout ---------- */
+.card[data-layout="strip"] {
+  flex-direction: column;
 }
 
-.battle .chance {
-  font-size: 24px;
+[data-layout="strip"] .side {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  width: auto;
+  padding: 8px 12px;
+  border-right: 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.battle .main {
-  padding: 10px 12px;
+[data-layout="strip"] .chance {
+  font-size: 22px;
 }
 
-@media (max-width: 480px) {
-  .side {
-    width: 100px;
-    padding-inline: 6px;
-  }
+[data-layout="strip"] .noRoll {
+  padding-block: 0;
+}
 
-  .fact {
-    padding-inline: 0;
-  }
+[data-layout="strip"] .facts {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
 
-  .main {
-    padding: 10px 12px 12px;
-  }
+[data-layout="strip"] .facts:not(:first-child) {
+  padding-top: 0;
+  padding-left: 12px;
+  border-top: 0;
+  border-left: 1px solid var(--border);
+}
+
+/* "—" stats say nothing on a strip; the side column still lists all four. */
+[data-layout="strip"] .fact[data-empty] {
+  display: none;
+}
+
+[data-layout="strip"] .fact {
+  padding-inline: 2px;
+}
+
+[data-layout="strip"] .main {
+  padding: 10px 12px 12px;
 }

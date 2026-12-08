@@ -1,6 +1,11 @@
-import { Button, Card, Group, Switch, TextInput } from "@/ui";
-import { Search } from "lucide-react";
+/**
+ * Why: the Abilities tile's controls: search, group-by-circle switch and the button that opens the ability editor.
+ * Use in: AbilitiesTab, above the ability list.
+ */
+import { Button, Switch, TextInput } from "@/ui";
+import { Pencil, Search } from "lucide-react";
 import { memo } from "react";
+import s from "./AbilitiesToolbar.module.css";
 
 interface AbilitiesToolbarProps {
   query: string;
@@ -18,10 +23,10 @@ export const AbilitiesToolbar = memo(function AbilitiesToolbar({
   onOpenEditor,
 }: AbilitiesToolbarProps) {
   return (
-    <Card surface="inset" padding="sm">
-      <Group gap="sm" wrap="wrap">
+    <div className={s.toolbar}>
+      <div className={s.row}>
         <TextInput
-          style={{ flex: 1, minWidth: 260 }}
+          className={s.search}
           placeholder="Szukaj w nazwie lub opisie..."
           autoComplete="one-time-code"
           name="ability-search-toolbar"
@@ -31,15 +36,19 @@ export const AbilitiesToolbar = memo(function AbilitiesToolbar({
           aria-label="Szukaj zdolności"
           leftSection={<Search size={14} />}
         />
-        <Switch
-          label="Grupuj zdolności"
-          checked={groupByCircle}
-          onChange={(event) =>
-            onGroupByCircleChange(event.currentTarget.checked)
-          }
-        />
-        <Button onClick={onOpenEditor}>Edytuj</Button>
-      </Group>
-    </Card>
+        <div className={s.actions}>
+          <Switch
+            label="Grupuj zdolności"
+            checked={groupByCircle}
+            onChange={(event) =>
+              onGroupByCircleChange(event.currentTarget.checked)
+            }
+          />
+          <Button onClick={onOpenEditor} leftSection={<Pencil size={14} />}>
+            Edytuj
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 });
