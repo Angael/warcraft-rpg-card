@@ -13,8 +13,7 @@ import type { Character } from "@/types/character";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
 import {
   Card,
-  Chip,
-  ChipGroup,
+  MarkerList,
   SimpleGrid,
   Stack,
   Stat,
@@ -100,23 +99,19 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
           <Text size="sm" weight="semibold">
             Umiejętności
           </Text>
-          <ChipGroup>
+          <MarkerList tone="success" minColumnWidth={200}>
             {skills.map((label) => (
-              <Chip key={label} size="sm" tone="success">
-                {label}
-              </Chip>
+              <span key={label}>{label}</span>
             ))}
-          </ChipGroup>
+          </MarkerList>
           <Text size="sm" weight="semibold">
             Zdolności
           </Text>
-          <ChipGroup>
+          <MarkerList tone="magic" minColumnWidth={200}>
             {abilities.map((name) => (
-              <Chip key={name} size="sm" tone="magic">
-                {name}
-              </Chip>
+              <span key={name}>{name}</span>
             ))}
-          </ChipGroup>
+          </MarkerList>
         </Stack>
       </Card>
     </Stack>

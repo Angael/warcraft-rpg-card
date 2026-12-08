@@ -46,15 +46,16 @@ import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import {
   Button,
   Card,
-  Chip,
-  ChipGroup,
   Dialog,
   EmptyState,
+  FactStrip,
   Finder,
   type FinderGroup,
   type FinderOptionProps,
   FinderRow,
   Group,
+  Readout,
+  Segmented,
   Select,
   Sheet,
   Stack,
@@ -343,30 +344,34 @@ function AbilityEditor({
         />
       }
       filters={
-        <ChipGroup>
-          {FILTERS.map(({ value, label }) => (
-            <Chip
-              key={value}
-              active={filter === value}
-              onClick={() => {
-                setFilter(value);
-                setPickedKey(undefined);
-              }}
-              rightSection={countEntries(inBook, value)}
-            >
-              {label}
-            </Chip>
-          ))}
-          <Chip
-            tone="accent"
-            leftSection={<Plus size={13} />}
+        <Stack gap="xs">
+          <Segmented
+            aria-label="Pokaż zdolności"
+            size="sm"
+            fullWidth
+            value={filter}
+            onChange={(value) => {
+              setFilter(value);
+              setPickedKey(undefined);
+            }}
+            options={FILTERS.map(({ value, label }) => ({
+              value,
+              label,
+              count: countEntries(inBook, value),
+            }))}
+          />
+          <Button
+            variant="subtle"
+            size="compact-sm"
+            leftSection={<Plus size={14} />}
+            style={{ alignSelf: "flex-start" }}
             onClick={() =>
               setForm({ index: null, draft: createEmptyAbilityDraft() })
             }
           >
             Dodaj własną
-          </Chip>
-        </ChipGroup>
+          </Button>
+        </Stack>
       }
       groups={finderGroups}
       getKey={entryKey}
@@ -398,38 +403,42 @@ function AbilityEditor({
     />
   );
 
-  const poolChips = pools.length ? (
-    <ChipGroup>
-      {pools.map(({ label, remaining, total }) => (
-        <Chip
-          key={label}
-          label={`Pula: ${label}`}
-          tone={remaining > 0 ? "magic" : "neutral"}
-        >
-          {formatPu(remaining)}/{formatPu(total)}
-        </Chip>
-      ))}
-    </ChipGroup>
-  ) : null;
+  const poolReadouts = pools.map(({ label, remaining, total }) => (
+    <Readout
+      key={label}
+      size="sm"
+      label={`Pula: ${label}`}
+      value={formatPu(remaining)}
+      amount={remaining}
+      max={total}
+      maxLabel={formatPu(total)}
+      tone={remaining > 0 ? "magic" : "neutral"}
+    />
+  ));
+  const freeReadout = (
+    <Readout
+      size="sm"
+      label="Wolne PU"
+      value={formatPu(remainingPu)}
+      tone={remainingPu > 0 ? "accent" : "neutral"}
+    />
+  );
+  const poolChips = pools.length ? <FactStrip>{poolReadouts}</FactStrip> : null;
   const overlay = {
     opened: true,
     onClose,
     title: "Edycja zdolności",
-    headerAside: (
-      <Chip label="Wolne PU" tone={remainingPu > 0 ? "accent" : "neutral"}>
-        {formatPu(remainingPu)}
-      </Chip>
-    ),
+    headerAside: freeReadout,
   };
   if (wide)
     return (
       <Dialog
         {...overlay}
         headerAside={
-          <>
-            {poolChips}
-            {overlay.headerAside}
-          </>
+          <FactStrip>
+            {poolReadouts}
+            {freeReadout}
+          </FactStrip>
         }
         size="xl"
         className={s.dialog}

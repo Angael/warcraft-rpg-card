@@ -1,15 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ListTree, Package, Shield, Sword, Users } from "lucide-react";
 import { useMemo, useState } from "react";
-import {
-  Card,
-  Chip,
-  ChipGroup,
-  Select,
-  Stack,
-  Text,
-  Title,
-} from "../primitives";
+import { Card, Select, Stack, Text, Title } from "../primitives";
 import { EmptyState } from "./EmptyState";
 import { Finder, type FinderGroup, FinderRow } from "./Finder";
 
@@ -148,11 +140,9 @@ export const MasterDetail: Story = {
           selected ? (
             <Card padding="lg">
               <Stack gap="sm">
-                <ChipGroup>
-                  <Chip tone="success" size="sm">
-                    {selected.category}
-                  </Chip>
-                </ChipGroup>
+                <Text size="xs" weight="bold" uppercase color="success">
+                  {selected.category}
+                </Text>
                 <Title order={2}>{selected.name}</Title>
                 <Text color="muted">{selected.meta}</Text>
               </Stack>

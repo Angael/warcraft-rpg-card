@@ -2,7 +2,7 @@ import { AbilitiesTable } from "@/components/AbilitiesTable";
 import { MagicSkillsPanel } from "@/components/MagicSkillsPanel";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import { useCharacterStore } from "@/store/characterStore";
-import { Chip, Stack, UiTile } from "@/ui";
+import { Readout, Stack, UiTile } from "@/ui";
 import { Sparkles } from "lucide-react";
 import { useMemo } from "react";
 
@@ -28,9 +28,7 @@ export function AbilitiesTab() {
         titleIcon={<Sparkles size={18} />}
         description="Zarządzaj aktywnymi i pasywnymi zdolnościami postaci."
         rightSection={
-          <Chip size="lg" label="Wykorzystane PU">
-            {totalPuUsed}
-          </Chip>
+          <Readout label="Wykorzystane PU" value={totalPuUsed} align="end" />
         }
       >
         <AbilitiesTable />

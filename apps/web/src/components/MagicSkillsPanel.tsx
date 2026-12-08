@@ -10,9 +10,9 @@ import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { isClassId } from "@/types/enums";
 import {
   Badge,
-  Chip,
   Group,
   NumberStepper,
+  Readout,
   Stack,
   Text,
   Tooltip,
@@ -56,9 +56,12 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
       titleIcon={<WandSparkles size={18} />}
       defaultExpanded={false}
       rightSection={
-        <Chip size="lg" label="UM">
-          {`${umValue}%`}
-        </Chip>
+        <Readout
+          label="Umiejętności magiczne"
+          value={`${umValue}%`}
+          tone="magic"
+          align="end"
+        />
       }
     >
       <Stack gap="xs">

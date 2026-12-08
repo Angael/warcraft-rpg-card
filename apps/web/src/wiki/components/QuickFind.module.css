@@ -82,13 +82,35 @@
   border-bottom-color: var(--mantine-color-orange-5);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 14px;
+/* Jump links: an even row of icon-over-label cells, split by hairlines, like a tab bar. */
+.jumps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-bottom: 1px solid var(--wk-line);
-  background: rgba(255, 255, 255, 0.35);
+}
+.jump {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.jump + .jump {
+  border-left: 1px solid var(--wk-line);
+}
+.jump:hover {
+  background: var(--bg-hover);
+  color: var(--text-link);
+}
+.jump:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .glyph {

@@ -8,7 +8,7 @@
  * Summary lookups supply links and metadata. Inline sections load only the full entries they render.
  */
 import { FormulaText } from "@/components/shared/FormulaText";
-import { Badge, Chip, ChipGroup, Table, type Tone } from "@/ui";
+import { Badge, FactStrip, Readout, Table, type Tone } from "@/ui";
 import {
   type HandbookEntry,
   type LabeledFields,
@@ -979,13 +979,13 @@ export function ItemStats({
   return (
     <div className={cx(s.statList, compact && s.statListInline)}>
       {chips.length ? (
-        <ChipGroup>
+        <FactStrip className={s.itemFacts}>
           {chips.map(([k, v]) => {
             const key = normalizeName(k);
             return (
-              <Chip
+              <Readout
                 key={k}
-                size={compact ? "md" : "lg"}
+                size={compact ? "sm" : "md"}
                 tone={
                   key === "cena"
                     ? "warning"
@@ -993,18 +993,13 @@ export function ItemStats({
                       ? "accent"
                       : undefined
                 }
-                label={
-                  <>
-                    {ITEM_ICONS[key] ?? null}
-                    {k}
-                  </>
-                }
-              >
-                <StatValue text={v} />
-              </Chip>
+                icon={ITEM_ICONS[key]}
+                label={k}
+                value={<StatValue text={v} />}
+              />
             );
           })}
-        </ChipGroup>
+        </FactStrip>
       ) : null}
       {long.length ? (
         <dl className={s.statRows}>

@@ -30,19 +30,17 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Badge,
-  Chip,
-  ChipGroup,
+  FactStrip,
   IconMark,
+  Readout,
   SimpleGrid,
   Stack,
   Text,
-  Tooltip,
   UiTile,
 } from "@/ui";
 import { type Grant, choiceKey } from "@wrpg/handbook";
 import {
   ArrowBigRightDash,
-  CircleHelp,
   GitBranchPlus,
   Sparkles,
   Sword,
@@ -174,26 +172,26 @@ export function ClassTab() {
             </h2>
           </div>
         </div>
-        <ChipGroup>
-          {characterRace ? <Chip label="Rasa">{characterRace}</Chip> : null}
-          {characterOrigin ? (
-            <Chip label="Pochodzenie">{characterOrigin}</Chip>
+        <FactStrip className={classes.heroFacts}>
+          {characterRace ? (
+            <Readout label="Rasa" value={characterRace} size="sm" />
           ) : null}
-          <Chip label="Poziom">{character.experience.level}</Chip>
-          <Tooltip
+          {characterOrigin ? (
+            <Readout label="Pochodzenie" value={characterOrigin} size="sm" />
+          ) : null}
+          <Readout
+            label="Poziom"
+            value={character.experience.level}
             size="sm"
-            label="Dodatkowe Punkty Umiejętności (PU) od klasy, które można wydać wyłącznie na umiejętności podstawowe. Rozdysponujesz je w zakładce Umiejętności."
-          >
-            <Chip
-              label="Darmowe PU"
-              tabIndex={0}
-              style={{ cursor: "help" }}
-              rightSection={<CircleHelp size={12} />}
-            >
-              {classChoices.freePUBasic}
-            </Chip>
-          </Tooltip>
-        </ChipGroup>
+          />
+          <Readout
+            label="Darmowe PU"
+            value={classChoices.freePUBasic}
+            size="sm"
+            tone="accent"
+            hint="Dodatkowe Punkty Umiejętności (PU) od klasy, które można wydać wyłącznie na umiejętności podstawowe. Rozdysponujesz je w zakładce Umiejętności."
+          />
+        </FactStrip>
       </header>
 
       <ZandalariLoaTile />

@@ -5,7 +5,7 @@
  * - `split`: label left, value right (compact key/value cards like characteristics).
  * - `center`: value over label, centred (scale/legend cells).
  * `hint` puts a Tooltip on the label (help cursor), for rules explanations.
- * Use in: read-only numbers. Editable values use inputs; inline facts in a sentence/row use Chip label=…
+ * Use in: read-only numbers. Editable values use inputs; a header counter or a ruled row of facts is Readout / FactStrip.
  */
 import type { CSSProperties, ReactNode } from "react";
 import { IconMark, Text, type Tone, Tooltip, cx } from "../primitives";

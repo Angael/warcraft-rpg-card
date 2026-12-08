@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Shield, WandSparkles } from "lucide-react";
-import { Chip, IconButton, SimpleGrid, Text } from "../primitives";
+import { IconButton, SimpleGrid, Text } from "../primitives";
+import { Readout } from "./Readout";
 import { Stat } from "./Stat";
 import { UiTile } from "./UiTile";
 
@@ -35,9 +36,12 @@ export const WithCounter: Story = {
     titleIcon: <WandSparkles size={18} />,
     description: undefined,
     rightSection: (
-      <Chip size="lg" label="UM">
-        34.0%
-      </Chip>
+      <Readout
+        label="Umiejętności magiczne"
+        value="34%"
+        tone="magic"
+        align="end"
+      />
     ),
   },
 };

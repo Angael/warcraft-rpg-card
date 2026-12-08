@@ -11,7 +11,7 @@ import {
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
 import type { ActiveChoice } from "@/domain/engine/handbookGrants";
-import { Chip, ChipGroup, Stack, Text } from "@/ui";
+import { ChoiceList, Stack, Text } from "@/ui";
 
 const CHOICE_LABEL: Partial<Record<string, string>> = {
   characteristic: "Wybierz cechę",
@@ -47,21 +47,16 @@ export function GrantChoicePicker({
       <Text size="sm" weight="medium">
         {ownLabel ?? slot.label}
       </Text>
-      <ChipGroup>
-        {slot.options.map((option) => (
-          <Chip
-            key={option.value}
-            component="button"
-            type="button"
-            active={value === option.value}
-            onClick={() => onChange(choice.key, option.value)}
-            aria-pressed={value === option.value}
-            style={{ whiteSpace: "normal", textAlign: "left" }}
-          >
-            {option.label}
-          </Chip>
-        ))}
-      </ChipGroup>
+      <ChoiceList
+        aria-label={String(ownLabel ?? slot.label)}
+        minColumnWidth={200}
+        value={value ?? undefined}
+        onChange={(optionId) => onChange(choice.key, optionId)}
+        options={slot.options.map((option) => ({
+          value: option.value,
+          label: option.label,
+        }))}
+      />
     </Stack>
   );
 }

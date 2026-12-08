@@ -5,7 +5,7 @@
 import { HerbalismHelperPanel } from "@/components/alchemy/HerbalismHelperPanel";
 import { calculateAlchemyRecipePuSpending } from "@/lib/alchemy/freeRecipes";
 import { useCharacterStore } from "@/store/characterStore";
-import { Chip, Group, Stack, UiTile } from "@/ui";
+import { Readout, Stack, UiTile } from "@/ui";
 import { FlaskConical } from "lucide-react";
 import { useMemo } from "react";
 
@@ -25,18 +25,18 @@ export function AlchemyTab() {
         defaultExpanded
         collapsible={false}
         rightSection={
-          <Chip size="lg" label="Wykorzystane PU">
-            {totalSpentPU}
-          </Chip>
+          <Readout label="Wykorzystane PU" value={totalSpentPU} align="end" />
         }
       >
         <Stack gap="md">
           {restrictedPU.total > 0 ? (
-            <Group>
-              <Chip size="lg" label="PU alchemii">
-                {restrictedPU.spent}/{restrictedPU.total}
-              </Chip>
-            </Group>
+            <Readout
+              label="PU alchemii"
+              value={restrictedPU.spent}
+              max={restrictedPU.total}
+              tone="magic"
+              style={{ width: "min(220px, 100%)" }}
+            />
           ) : null}
           <HerbalismHelperPanel />
         </Stack>

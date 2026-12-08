@@ -1,0 +1,75 @@
+@layer ui {
+  .markers {
+    display: grid;
+    gap: 4px 20px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-secondary);
+  }
+  .columns {
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(var(--marker-col), 100%), 1fr)
+      );
+  }
+  .size-xs {
+    font-size: var(--fs-xs);
+  }
+  .size-sm {
+    font-size: var(--fs-sm);
+  }
+  .size-md {
+    font-size: var(--fs-md);
+  }
+  .markers > li {
+    position: relative;
+    min-width: 0;
+    padding-left: 16px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .markers > li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    background: var(--marker-tone);
+    transform: rotate(45deg);
+    border-radius: 1px;
+  }
+
+  .inlineWrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    min-width: 0;
+  }
+  .inlineLabel {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .inline {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+  }
+  .inline > li {
+    display: inline;
+  }
+  .inline > li + li::before {
+    content: "·";
+    margin: 0 0.5em;
+    color: var(--text-faint);
+  }
+}

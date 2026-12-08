@@ -605,3 +605,12 @@
 }
 
 /* Formula resolved for the selected character. */
+
+/* Item facts (damage, price, weight) as a ruled ledger row. */
+.itemFacts {
+  padding: 10px 0;
+  border-block: 1px solid var(--wk-line);
+}
+.statListInline .itemFacts {
+  padding: 6px 0;
+}

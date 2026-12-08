@@ -18,3 +18,5 @@ export * from "./composites/UiTile";
 export * from "./composites/ImageMosaic";
 export * from "./composites/Lightbox";
 export * from "./composites/NudgeSlider";
+export * from "./composites/Readout";
+export * from "./composites/TextLists";

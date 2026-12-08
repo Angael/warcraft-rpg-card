@@ -14,7 +14,7 @@
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import { ActionCard, Badge, Card, Chip, ChipGroup, Title } from "@/ui";
+import { ActionCard, Badge, Card, InlineList, Title, cx } from "@/ui";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useMemo } from "react";
@@ -126,17 +126,16 @@ function EntryCard({
         <RecipeIngredients recipe={entry} compact />
       ) : null}
       {refs.length ? (
-        <div className={s.cardRefs}>
-          <span className={s.cardRefsLabel}>Powiązane</span>
+        <InlineList label="Powiązane" className={s.cardRefs}>
           {refs.slice(0, 6).map((r) => (
-            <Chip key={r} component={EntryLink} id={r} size="sm" />
+            <EntryLink key={r} id={r} />
           ))}
           {refs.length > 6 ? (
-            <Chip component={EntryLink} id={entry.id} size="sm" noPreview>
-              +{refs.length - 6}
-            </Chip>
+            <EntryLink id={entry.id} noPreview className={s.cardRefsMore}>
+              i {refs.length - 6} więcej
+            </EntryLink>
           ) : null}
-        </div>
+        </InlineList>
       ) : null}
     </div>
   );
@@ -327,17 +326,19 @@ function SchoolSiblings({
   if (schools.length < 2) return null;
   return (
     <nav className={s.schoolSiblings} aria-label="Szkoły tej klasy">
-      <ChipGroup>
-        {schools.map((c) =>
-          c.id === entry.id ? (
-            <Chip key={c.id} size="sm" active aria-current="page">
-              {c.name}
-            </Chip>
-          ) : (
-            <Chip key={c.id} component={EntryLink} id={c.id} size="sm" />
-          ),
-        )}
-      </ChipGroup>
+      {schools.map((c) =>
+        c.id === entry.id ? (
+          <span
+            key={c.id}
+            className={cx(s.schoolTab, s.schoolTabCurrent)}
+            aria-current="page"
+          >
+            {c.name}
+          </span>
+        ) : (
+          <EntryLink key={c.id} id={c.id} className={s.schoolTab} />
+        ),
+      )}
     </nav>
   );
 }
@@ -361,11 +362,11 @@ function TierRow({ hb, tier }: { hb: WikiIndex; tier: WikiSummary }) {
         <span>Poziom</span>
         <strong>{level}</strong>
       </Link>
-      <ChipGroup>
+      <InlineList>
         {talents.map((t) => (
-          <Chip key={t.id} component={EntryLink} id={t.id} size="sm" />
+          <EntryLink key={t.id} id={t.id} />
         ))}
-      </ChipGroup>
+      </InlineList>
     </div>
   );
 }

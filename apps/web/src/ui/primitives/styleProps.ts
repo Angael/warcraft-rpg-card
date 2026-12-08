@@ -63,7 +63,7 @@ export const cx = (...names: (string | false | null | undefined)[]) =>
 
 /**
  * Props of a component that renders as `component` (default element given by the caller): its own props win,
- * the rest are the target element's/component's props. Lets `<Chip component={Link} to="…">` typecheck.
+ * the rest are the target element's/component's props. Lets `<ActionCard component={Link} to="…">` typecheck.
  */
 export type PolymorphicProps<C extends ElementType, Own> = Own &
   Omit<ComponentPropsWithoutRef<C>, keyof Own | "component"> & {

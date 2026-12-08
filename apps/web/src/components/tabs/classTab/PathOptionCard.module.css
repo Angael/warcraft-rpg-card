@@ -16,3 +16,45 @@
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
+
+/* Selectable mode: a checkbox-style toggle, the card's accent frame shows the pick. */
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  padding: 2px 4px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.pick:hover:not(:disabled) {
+  color: var(--text);
+}
+.pick[aria-pressed="true"] {
+  color: var(--tone-accent);
+}
+.pick:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pickBox {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-xs);
+  background: var(--bg-field);
+  color: var(--text-on-tone);
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.pick:hover:not(:disabled) .pickBox {
+  border-color: var(--tone-accent);
+}
+.pick[aria-pressed="true"] .pickBox {
+  border-color: var(--tone-accent);
+  background: var(--tone-accent);
+}
