@@ -302,10 +302,13 @@ test("the GM drags creatures between the table and under it", async ({
   await expect(
     announcements.filter({ hasText: "Podniesiono. Ork: pod stołem" }),
   ).toHaveCount(1);
-  await gm.keyboard.press("ArrowUp");
-  await expect(
-    announcements.filter({ hasText: "Ork: na stole, miejsce 2 z 2" }),
-  ).toHaveCount(1);
+  // dnd-kit ignores arrows for the few milliseconds it measures the rows after the pickup.
+  await expect(async () => {
+    await gm.keyboard.press("ArrowUp");
+    await expect(
+      announcements.filter({ hasText: "Ork: na stole, miejsce 2 z 2" }),
+    ).toHaveCount(1, { timeout: 1_500 });
+  }).toPass();
   await gm.keyboard.press("Space");
   await expectOrder(table(gm), [sali, "Ork"]);
   await expectOrder(table(player), [sali, "Ork"]);
