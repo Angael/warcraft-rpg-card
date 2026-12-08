@@ -443,3 +443,22 @@ test("PUT keeps the original bytes for a save outside campaigns", async () => {
   ).toBe(204);
   expect(await (await app.request(url, { headers })).text()).toBe(data);
 });
+
+test("an invite shows the table before signing in, and nothing private", async () => {
+  const { app, gm, ala, id, join } = await table();
+  await ala.save("sali", { raceId: "race:elfy", notes: ["tajne"] });
+  const res = await app.request(`/api/${join}`);
+  expect(res.status).toBe(200);
+  expect(await res.json()).toEqual({
+    id,
+    name: "Wyprawa",
+    gmName: "gm",
+    characters: [{ name: "sali", raceId: "race:elfy" }, { name: "dalinar" }],
+  });
+  // Joining still needs an account, and a replaced link shows nothing.
+  expect((await app.request(`/api/${join}`, { method: "POST" })).status).toBe(
+    401,
+  );
+  await gm.request(`campaigns/${id}/invite`, "POST");
+  expect((await app.request(`/api/${join}`)).status).toBe(404);
+});

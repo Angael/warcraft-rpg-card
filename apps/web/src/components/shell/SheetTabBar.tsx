@@ -12,6 +12,7 @@ import {
   ScrollText,
   Shield,
   Sparkles,
+  Users,
 } from "lucide-react";
 import { NavLink } from "react-router";
 import classes from "./SheetTabBar.module.css";
@@ -34,7 +35,8 @@ export function SheetTabBar({
   return (
     <nav className={classes.bar} aria-label="Zakładki karty">
       {tabs.map((tab) => {
-        const Icon = ICONS[tab.path] ?? ScrollText;
+        // The only tab outside the sheet's own paths is the party.
+        const Icon = ICONS[tab.path] ?? Users;
         return (
           <NavLink
             key={tab.path}

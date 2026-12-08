@@ -2,7 +2,7 @@
  * Why: a character on the `/` roster as a small banner card: class art strip, portrait (own picture, else the
  * race portrait, else the initial), class crest, name, race · class and last save. Clicking it opens / loads
  * the character; cloud saves can be deleted from the corner.
- * Use in: CharacterRoster.
+ * Use in: CharacterRoster and JoinCampaignPage.
  * Keep out: loading/import logic; callers pass `onSelect` / `onDelete`.
  */
 import {
@@ -12,7 +12,7 @@ import {
 } from "@/components/shared/handbookArt";
 import { isClassId, isRaceId } from "@/types/enums";
 import { Badge, IconButton, PlainButton } from "@/ui";
-import { Loader2, Trash2 } from "lucide-react";
+import { Loader2, Trash2, Users } from "lucide-react";
 import s from "./CharacterCard.module.css";
 import { type CharacterRowProps, characterSubtitle } from "./CharacterRow";
 
@@ -36,6 +36,7 @@ export function CharacterCard({
   classId,
   imageUrl,
   savedAt,
+  campaign,
   isCurrent,
   isLoading,
   disabled,
@@ -96,6 +97,11 @@ export function CharacterCard({
           <span className={s.sub}>
             {characterSubtitle(raceId, classId) || "—"}
           </span>
+          {campaign ? (
+            <span className={s.campaign}>
+              <Users size={13} aria-hidden /> {campaign}
+            </span>
+          ) : null}
           {savedAt ? (
             <span className={s.date}>Zapis: {formatSaved(savedAt)}</span>
           ) : null}

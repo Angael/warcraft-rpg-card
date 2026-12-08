@@ -5,6 +5,7 @@
  * Use in: HomePage. `HomeHeroView` is the store-free view (stories); `HomeHero` wires the active character.
  * Keep out: character list / import logic (CharacterRoster) and handbook data imports.
  */
+import { useOwnPlace } from "@/campaign/ownCampaign";
 import {
   HERO_ART,
   RACE_ART,
@@ -20,7 +21,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import { isClassId, isRaceId } from "@/types/enums";
 import { Button } from "@/ui";
 import { entryHref } from "@/wiki/lib/kinds";
-import { ArrowRight, BookOpen, Plus, ScrollText } from "lucide-react";
+import { ArrowRight, BookOpen, Plus, ScrollText, Users } from "lucide-react";
 import { type CSSProperties, useState } from "react";
 import { Link } from "react-router";
 import s from "./HomeHero.module.css";
@@ -32,6 +33,7 @@ export interface HeroCharacter {
   pathId?: string;
   level?: number;
   imageUrl?: string;
+  campaign?: { id: string; name: string };
 }
 
 /** Path art when the character has a path, else class art, else none. */
@@ -134,6 +136,18 @@ function CharacterBanner({ character }: { character: HeroCharacter }) {
           >
             Otwórz kartę
           </Button>
+          {character.campaign ? (
+            <Button
+              component={Link}
+              to={`/campaigns/${character.campaign.id}`}
+              variant="default"
+              size="md"
+              className={s.onArt}
+              leftSection={<Users size={16} />}
+            >
+              {character.campaign.name}
+            </Button>
+          ) : null}
           {classId ? (
             <Button
               component={Link}
@@ -225,6 +239,7 @@ export function HomeHeroView({
 
 export function HomeHero({ onCreate }: { onCreate: () => void }) {
   const character = useCharacterStore((state) => state.character);
+  const { summary } = useOwnPlace();
   return (
     <HomeHeroView
       onCreate={onCreate}
@@ -237,6 +252,7 @@ export function HomeHero({ onCreate }: { onCreate: () => void }) {
               pathId: character.pathId || undefined,
               level: character.experience?.level,
               imageUrl: character.characterImageUrl,
+              campaign: summary ?? undefined,
             }
           : undefined
       }

@@ -39,10 +39,19 @@ export interface CampaignView {
   characters: CampaignCharacter[];
 }
 
+/** Who already sits at the table, as the invite shows them. */
+export interface InviteCharacter {
+  name: string;
+  raceId?: string;
+  classId?: string;
+  characterImageUrl?: string;
+}
+
 export interface CampaignInvite {
   id: string;
   name: string;
   gmName: string;
+  characters: InviteCharacter[];
 }
 
 /** Shows the campaign as a player who owns no characters. */

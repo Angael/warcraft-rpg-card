@@ -1,7 +1,8 @@
 /**
  * Why: the one top bar for every route, mounted once in App so it never remounts between sections. It shows the
  * place you are in and nothing of the others: on the sheet its tabs, in the handbook and in campaigns only their
- * name. The app's icon leads to `/`, the portrait on the right opens the menu with every other place (AppMenu).
+ * name. A player's campaign is a tab of their sheet ("Drużyna"), so there is never a campaign to pick; its GM sees the
+ * campaign's name instead. The app's icon leads to `/`, the portrait on the right opens the menu with every other place (AppMenu).
  * Away from the sheet a player with a character gets one link back to it; during a fight it says when their turn
  * comes and leads to battle mode. A GM in their campaign has no use for it and does not get it.
  * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), the character's name takes their place and the bar gains a second row, the
@@ -16,6 +17,7 @@ import {
   OwnCampaignSync,
   turnStateOf,
   useOwnCampaign,
+  useOwnPlace,
 } from "@/campaign/ownCampaign";
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
@@ -34,9 +36,9 @@ import { SheetTabBar } from "./SheetTabBar";
 
 const SHEET_TABS = [
   { path: TAB_TO_PATH.info, label: "Informacje", short: "Info" },
-  { path: TAB_TO_PATH.combat, label: "Statystyki" },
+  { path: TAB_TO_PATH.combat, label: "Statystyki", short: "Staty" },
   { path: TAB_TO_PATH.class, label: "Klasa" },
-  { path: TAB_TO_PATH.equipment, label: "Ekwipunek" },
+  { path: TAB_TO_PATH.equipment, label: "Ekwipunek", short: "Ekw." },
   { path: TAB_TO_PATH.abilities, label: "Zdolności" },
 ] as const;
 
@@ -102,6 +104,7 @@ export function AppTopBar() {
     hasAlchemySchoolAccess(state.character),
   );
   const { list } = useCampaignList();
+  const { summary: ownCampaign } = useOwnPlace();
   const setSheetOpen = useUiStore((state) => state.setSidebarSheetOpen);
   const isMobile = useMediaQuery("(max-width: 992px)");
   const wideSearch = useMediaQuery("(min-width: 1200px)");
@@ -115,17 +118,23 @@ export function AppTopBar() {
   }, [pathname, isMobile, setSheetOpen]);
 
   const onSheet = isCreated && SHEET_PATHS.includes(pathname);
-  const place = PLACES.find(
-    ({ path }) => pathname === path || pathname.startsWith(`${path}/`),
-  );
-  const runsThis = list?.some(
-    ({ id, role }) =>
-      role === "gm" &&
-      pathname.split("/").slice(0, 3).join("/") === `/campaigns/${id}`,
-  );
-  const tabs = hasAlchemy
-    ? [...SHEET_TABS, { path: TAB_TO_PATH.alchemy, label: "Alchemia" }]
-    : SHEET_TABS;
+  const shownCampaign = list?.find(({ id }) => pathname.split("/")[2] === id);
+  // To a player the party is one more page of their sheet. A GM comes to the same address to run the game.
+  const partyPath =
+    ownCampaign?.role === "player" ? `/campaigns/${ownCampaign.id}` : null;
+  const onParty = partyPath !== null && shownCampaign?.id === ownCampaign?.id;
+  const hasTabs = onSheet || onParty;
+  const runsThis = shownCampaign?.role === "gm";
+  const place = shownCampaign
+    ? { path: `/campaigns/${shownCampaign.id}`, label: shownCampaign.name }
+    : PLACES.find(
+        ({ path }) => pathname === path || pathname.startsWith(`${path}/`),
+      );
+  const tabs = [
+    ...SHEET_TABS,
+    ...(hasAlchemy ? [{ path: TAB_TO_PATH.alchemy, label: "Alchemia" }] : []),
+    ...(partyPath ? [{ path: partyPath, label: "Drużyna" }] : []),
+  ];
 
   return (
     <>
@@ -138,7 +147,7 @@ export function AppTopBar() {
         </Tooltip>
 
         <nav className={classes.nav} aria-label="Nawigacja">
-          {onSheet && !isMobile
+          {hasTabs && !isMobile
             ? tabs.map((tab) => (
                 <NavLink
                   key={tab.path}
@@ -151,12 +160,12 @@ export function AppTopBar() {
                 </NavLink>
               ))
             : null}
-          {onSheet && isMobile ? (
+          {hasTabs && isMobile ? (
             <Link to={TAB_TO_PATH.info} className={classes.place}>
               {characterName || "Nowy Bohater"}
             </Link>
           ) : null}
-          {place ? (
+          {place && !hasTabs ? (
             <Link to={place.path} className={classes.place}>
               {place.label}
             </Link>
@@ -164,7 +173,7 @@ export function AppTopBar() {
         </nav>
 
         <div className={classes.tools}>
-          {isCreated && !onSheet && !runsThis && pathname !== "/create" ? (
+          {isCreated && !hasTabs && !runsThis && pathname !== "/create" ? (
             <SheetLink />
           ) : null}
           <QuickFindTrigger
@@ -189,7 +198,7 @@ export function AppTopBar() {
         ) : null}
       </header>
 
-      {isMobile && onSheet ? <SheetTabBar tabs={tabs} /> : null}
+      {isMobile && hasTabs ? <SheetTabBar tabs={tabs} /> : null}
     </>
   );
 }

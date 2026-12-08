@@ -9,6 +9,8 @@
  */
 import "@mantine/core/styles.layer.css";
 import "@mantine/notifications/styles.layer.css";
+import { useOwnPlace } from "@/campaign/ownCampaign";
+import { readPendingInvite } from "@/campaign/pendingInvite";
 import { FloatingHelpers } from "@/components/helpers/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
@@ -87,7 +89,20 @@ const CharacterCreationWizard = lazy(() =>
 
 function WizardRoute() {
   const navigate = useNavigate();
-  return <CharacterCreationWizard onComplete={() => navigate("/info")} />;
+  const invite = readPendingInvite();
+  return (
+    <>
+      {invite ? (
+        <output className={classes.invite}>
+          Tworzysz postać do kampanii <strong>{invite.campaign}</strong>. Po
+          zakończeniu wrócisz do zaproszenia.
+        </output>
+      ) : null}
+      <CharacterCreationWizard
+        onComplete={() => navigate(invite ? `/join/${invite.code}` : "/info")}
+      />
+    </>
+  );
 }
 
 /** Tab titles for non-wiki routes (wiki pages set their own). */
@@ -110,6 +125,10 @@ function AppFrame() {
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const isSheetRoute = SHEET_PATHS.includes(location.pathname);
   const showHelpers = isSheetRoute && isCreated;
+  const { summary } = useOwnPlace();
+  const isPartyRoute =
+    summary?.role === "player" &&
+    location.pathname.startsWith(`/campaigns/${summary.id}`);
   const isWikiRoute = location.pathname.startsWith("/wiki");
   useDocumentTitle(ROUTE_TITLES[location.pathname], !isWikiRoute);
 
@@ -117,7 +136,7 @@ function AppFrame() {
     <div
       className={classes.pageBg}
       data-has-helpers={showHelpers}
-      data-has-tabbar={showHelpers}
+      data-has-tabbar={showHelpers || isPartyRoute}
     >
       <div className={classes.rootShell}>
         <AppTopBar />

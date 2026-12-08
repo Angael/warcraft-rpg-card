@@ -19,7 +19,16 @@ import {
 } from "@/campaign/components/CopyInviteButton";
 import { CharacterPortrait } from "@/campaign/components/Portrait";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
-import { Button, Group, Stack, Switch, Text, TextInput, Title } from "@/ui";
+import {
+  Button,
+  Group,
+  IconButton,
+  Stack,
+  Switch,
+  Text,
+  TextInput,
+  Title,
+} from "@/ui";
 import {
   type CampaignCharacter,
   type CampaignView,
@@ -214,17 +223,16 @@ function SettingsContent({
 
   return (
     <main className={`${s.page} ${s.settings}`}>
-      <header>
-        <Button
+      <header className={s.head}>
+        <IconButton
           className={s.back}
-          size="compact-md"
-          variant="subtle"
-          leftSection={<ArrowLeft size={16} />}
+          size={40}
+          tooltip="Wróć do kampanii"
           component={Link}
           to={`/campaigns/${view.id}`}
         >
-          {view.name}
-        </Button>
+          <ArrowLeft size={18} />
+        </IconButton>
         <h1 className={s.title}>Ustawienia kampanii</h1>
       </header>
 

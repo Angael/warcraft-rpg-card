@@ -152,6 +152,15 @@
   font-weight: 500;
 }
 
+.campaign {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-link);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
 .date {
   color: var(--text-faint);
   font-size: var(--fs-xs);

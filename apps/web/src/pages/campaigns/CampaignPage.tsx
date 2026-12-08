@@ -19,9 +19,10 @@ import { NumberField } from "@/campaign/components/InlineField";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
 import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
 import { StatusDialog } from "@/campaign/components/StatusDialog";
+import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
 import { useCreatureTemplate } from "@/campaign/useCreatureTemplate";
-import { Button, EmptyState, Group, IconButton, Text } from "@/ui";
+import { Button, EmptyState, Group, IconButton, Text, cx } from "@/ui";
 import {
   type CampaignAction,
   type CampaignStatus,
@@ -216,7 +217,8 @@ function CampaignContent({
   return (
     <>
       <header className={s.head}>
-        <h1 className={s.title}>{view.name}</h1>
+        {/* The GM has the name in the top bar. */}
+        <h1 className={cx(s.title, isGm && s.srOnly)}>{view.name}</h1>
         <div className={s.combat}>
           <CombatControls view={view} send={send} />
         </div>
@@ -323,6 +325,7 @@ function CampaignScreen({
   campaign,
 }: { view: CampaignView; campaign: LiveCampaign }) {
   const [preview, setPreview] = useState(false);
+  useOpenMemberCharacter(view);
   return (
     <main className={s.page}>
       {preview ? <PreviewBar onLeave={() => setPreview(false)} /> : null}

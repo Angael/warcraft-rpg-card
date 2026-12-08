@@ -6,6 +6,7 @@
  * Keep out: the sheet chrome (top bar character menu lives in components/shell).
  */
 import { analytics } from "@/analytics";
+import { useCampaignList } from "@/campaign/campaignStore";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { useResetCharacter } from "@/components/shell/useResetCharacter";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
@@ -56,6 +57,10 @@ export function CharacterRoster() {
   const importInputRef = useRef<HTMLInputElement>(null);
   const [resetConfirm, setResetConfirm] = useState(false);
   const resetCharacter = useResetCharacter(() => navigate("/create"));
+
+  const { list: campaigns } = useCampaignList();
+  const campaignOf = (slug: string) =>
+    campaigns?.find(({ mySlugs }) => mySlugs.includes(slug))?.name;
 
   const isLoggedIn = Boolean(user);
   const currentSlug = nameToSlug(character.name || "unnamed");
@@ -201,6 +206,7 @@ export function CharacterRoster() {
               classId={character.classId}
               imageUrl={character.characterImageUrl}
               savedAt={currentMeta?.savedAt}
+              campaign={campaignOf(currentSlug)}
               isCurrent
               disabled={isBusy}
               onSelect={openSheet}
@@ -214,6 +220,7 @@ export function CharacterRoster() {
               classId={meta.classId}
               imageUrl={meta.characterImageUrl}
               savedAt={meta.savedAt}
+              campaign={campaignOf(meta.slug)}
               isLoading={loadingSlug === meta.slug}
               disabled={isBusy}
               onSelect={() => void handleSelectCloud(meta)}

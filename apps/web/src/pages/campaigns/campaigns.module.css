@@ -26,11 +26,23 @@
   flex: 1 1 0;
 }
 
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .combat,
 .headIcons {
   display: flex;
   align-items: center;
   gap: 4px;
+}
+.headIcons {
+  margin-left: auto;
 }
 .combat:empty {
   display: none;
@@ -113,6 +125,16 @@
 
 .grow {
   flex: 1 1 200px;
+}
+
+.choose {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.onArtError {
+  color: var(--accent-3);
+  font-weight: 700;
 }
 
 .characters {

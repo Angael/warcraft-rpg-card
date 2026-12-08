@@ -12,6 +12,7 @@ import {
   type CampaignInvite,
   type CampaignSummary,
   type CampaignView,
+  type InviteCharacter,
   MAX_NAME,
   applyAction,
   characterParticipantId,
@@ -51,6 +52,18 @@ const characterName = (data: string, fallback: string) => {
   const name = (JSON.parse(data) as { character?: { name?: unknown } })
     .character?.name;
   return typeof name === "string" && name ? name : fallback;
+};
+
+const inviteCharacter = (data: string, slug: string): InviteCharacter => {
+  const { raceId, classId, characterImageUrl } = (
+    JSON.parse(data) as { character: InviteCharacter }
+  ).character;
+  return {
+    name: characterName(data, slug),
+    raceId,
+    classId,
+    characterImageUrl,
+  };
 };
 
 const readBody = async (c: Context): Promise<Record<string, unknown>> => {
@@ -139,6 +152,20 @@ export function addCampaignRoutes(
   const notFound = (c: Context) => c.json({ error: "not found" }, 404);
   const forbidden = (c: Context) => c.json({ error: "forbidden" }, 403);
 
+  // Before the sign-in check: an invited player should see what they are signing in for. The code is the secret.
+  app.get("/api/campaigns/invites/:code", (c) => {
+    const campaign = db.campaignByInvite(c.req.param("code"));
+    if (!campaign) return notFound(c);
+    return c.json({
+      id: campaign.id,
+      name: campaign.name,
+      gmName: campaign.gm_name ?? "Mistrz gry",
+      characters: db
+        .campaignCharacters(campaign.id)
+        .map(({ data, slug }) => inviteCharacter(data, slug)),
+    } satisfies CampaignInvite);
+  });
+
   app.use("/api/campaigns/*", async (c, next) => {
     const user = sessionUser(c);
     if (!user) return c.json({ error: "unauthorized" }, 401);
@@ -176,16 +203,6 @@ export function addCampaignRoutes(
     if (running.length >= MAX_CAMPAIGNS)
       return c.json({ error: "too many campaigns" }, 409);
     return sendView(c, db.createCampaign(name, userId));
-  });
-
-  app.get("/api/campaigns/invites/:code", (c) => {
-    const campaign = db.campaignByInvite(c.req.param("code"));
-    if (!campaign) return notFound(c);
-    return c.json({
-      id: campaign.id,
-      name: campaign.name,
-      gmName: campaign.gm_name ?? "Mistrz gry",
-    } satisfies CampaignInvite);
   });
 
   app.post("/api/campaigns/invites/:code", async (c) => {

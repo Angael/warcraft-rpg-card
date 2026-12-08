@@ -190,10 +190,12 @@ export function AppMenu() {
             </MenuItem>
           ))}
           <MenuItem
-            leftSection={campaigns.length ? null : <Users size={16} />}
+            leftSection={<Plus size={16} />}
             onSelect={() => navigate("/campaigns")}
           >
-            {campaigns.length ? "Wszystkie kampanie" : "Kampanie"}
+            {campaigns.length > MAX_CAMPAIGNS
+              ? "Wszystkie kampanie"
+              : "Nowa kampania"}
           </MenuItem>
         </>
       ) : null}

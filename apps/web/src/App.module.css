@@ -63,3 +63,11 @@
     --page-pad: 8px;
   }
 }
+
+/* The wizard was opened from a campaign's invite. */
+.invite {
+  display: block;
+  margin: 0 auto var(--page-pad);
+  text-align: center;
+  color: var(--text-secondary);
+}

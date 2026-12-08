@@ -55,7 +55,7 @@ const settings = (page: Page) =>
 
 async function joinCampaign(page: Page, link: string, character: string) {
   await page.goto(link);
-  await button(page, `${character}: wybierz`).click();
+  await button(page, `Dołącz jako ${character}`).click();
   await expect(page).toHaveURL(/\/campaigns\/[^/]+$/);
 }
 
@@ -99,7 +99,7 @@ const test = base.extend<{
     const invite = await gm
       .getByRole("textbox", { name: "Link z zaproszeniem" })
       .inputValue();
-    await gm.getByRole("link", { name: campaignName, exact: true }).click();
+    await gm.getByRole("link", { name: "Wróć do kampanii" }).click();
 
     await joinCampaign(player, invite, sali);
     await expect(row(table(gm), sali)).toBeVisible();
@@ -154,12 +154,6 @@ async function openResources(page: Page, phone: boolean) {
   if (phone) await button(page, "Zasoby i notatki: otwórz panel").click();
 }
 
-async function selectSali(page: Page) {
-  await page.goto("/");
-  await button(page, `${sali}: wybierz`).click();
-  await expect(button(page, `${sali} (aktywna): otwórz kartę`)).toBeVisible();
-}
-
 test("a GM runs a fight for two players", async ({
   campaign: { gm, player, invite },
   signIn,
@@ -210,7 +204,7 @@ test("a GM runs a fight for two players", async ({
   await expect(row(seen, sali).getByRole("meter").first()).toBeVisible();
 
   // Away from the fight the shell still says whose turn it is and leads to it.
-  await selectSali(player);
+  await player.goto("/wiki");
   await player.getByRole("link", { name: "Tura: Ork" }).click();
   await expect(player).toHaveURL(/\/battle$/);
   // Battle mode has the whole fight: the order with the active one first, the player's statuses, their turn.
@@ -369,7 +363,6 @@ test("the GM changes a player's resources while the sheet is open", async ({
   campaign: { gm, player },
 }, testInfo) => {
   const phone = testInfo.project.name === "phone";
-  await selectSali(player);
   await openBattle(player, phone);
 
   const health = bar(player, "Zdrowie");
@@ -563,4 +556,75 @@ test("campaign settings", async ({ campaign: { gm, player } }) => {
     gm.getByText("Nie masz jeszcze kampanii", { exact: true }),
   ).toBeVisible();
   await expect(gm.getByRole("link", { name: renamed })).toHaveCount(0);
+});
+
+test("a signed-out player joins with the character from their browser", async ({
+  campaign: { gm, invite },
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({ baseURL });
+  await context.route("https://**", (route) => route.abort());
+  await context.addInitScript(
+    (save) => {
+      if (!localStorage.getItem("wow-rpg-character"))
+        localStorage.setItem("wow-rpg-character", save);
+    },
+    JSON.stringify({ character: { ...zhaaraSave, name: zhaara }, meta: {} }),
+  );
+  const page = await context.newPage();
+  await page.goto(invite);
+  // The game is there before signing in, with the party and the player's own character at the table.
+  await expect(page.getByRole("heading", { name: campaignName })).toBeVisible();
+  await expect(page.getByText(sali, { exact: true })).toBeVisible();
+  await expect(page.getByText(zhaara, { exact: true }).last()).toBeVisible();
+  await expect(button(page, "Zaloguj się i dołącz")).toBeVisible();
+
+  await context.request.post("/api/test/login", {
+    data: { email: `olek-${crypto.randomUUID()}@example.test`, name: "Olek" },
+  });
+  await joinCampaign(page, invite, zhaara);
+  await expectOrder(table(gm), [sali, zhaara]);
+  // The character stays open: their party is a tab of their sheet.
+  await page.goto("/info");
+  await page.getByRole("link", { name: "Drużyna", exact: true }).click();
+  await expectOrder(table(page), [sali, zhaara]);
+  await context.close();
+});
+
+test("a player without a character creates one and comes back to the invitation", async ({
+  campaign: { gm, invite },
+  signIn,
+}) => {
+  const page = await signIn("Ewa");
+  await page.goto(invite);
+  await button(page, "Stwórz postać").click();
+  await expect(page).toHaveURL(/\/create$/);
+  await expect(page.getByText(/Tworzysz postać do kampanii/)).toBeVisible();
+
+  const next = button(page, "Dalej");
+  await page
+    .getByRole("combobox", { name: "Rasa", exact: true })
+    .selectOption({ label: "Ludzie" });
+  await next.click();
+  await next.click();
+  await page
+    .getByRole("radiogroup", { name: "Klasa", exact: true })
+    .getByRole("radio", { name: /^Wojownik\b/ })
+    .click();
+  await page.getByRole("radio", { name: "+2 STA", exact: true }).check();
+  await next.click();
+  await page
+    .getByRole("radiogroup", { name: "Ścieżka klasy" })
+    .getByRole("radio", { name: /^Gladiator(?: |$)/ })
+    .click();
+  await next.click();
+  await next.click();
+  await page.getByRole("textbox", { name: "Imię postaci" }).fill("Ewka");
+  await button(page, "Utwórz postać").click();
+
+  await expect(page).toHaveURL(/\/join\//);
+  await button(page, "Dołącz jako Ewka").click();
+  await expectOrder(table(gm), [sali, "Ewka"]);
+  await expectOrder(table(page), [sali, "Ewka"]);
 });

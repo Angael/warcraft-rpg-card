@@ -7,7 +7,11 @@
  */
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
-import { nameToSlug } from "@/store/cloudCharacterRepository";
+import {
+  nameToSlug,
+  useCloudCharacterListStore,
+} from "@/store/cloudCharacterRepository";
+import { openCloudCharacter } from "@/store/openCloudCharacter";
 import {
   isCloudLoadInProgress,
   setLiveCharacterSync,
@@ -35,21 +39,25 @@ export interface OwnCampaign {
   me: Participant;
 }
 
-/** Campaign id and the open character's participant id, or nulls when it plays in none (or is someone else's). */
-const useOwnPlace = () => {
+/** The open character's campaign and its participant id, or nulls when it plays in none (or is someone else's). */
+export const useOwnPlace = () => {
   const userId = useAuthStore((state) => state.user?.id);
   const isForeign = useCharacterOwnerStore((state) => state.owner !== null);
   const slug = useCharacterStore(({ character }) =>
     character.isCreated ? nameToSlug(character.name || "unnamed") : null,
   );
   const { list } = useCampaignList();
-  const campaignId =
+  const summary =
     userId && slug !== null && !isForeign
-      ? list?.find((campaign) => campaign.mySlugs.includes(slug))?.id
+      ? list?.find((campaign) => campaign.mySlugs.includes(slug))
       : undefined;
-  return campaignId && userId && slug !== null
-    ? { campaignId, participantId: characterParticipantId(userId, slug) }
-    : { campaignId: null, participantId: null };
+  return summary && userId && slug !== null
+    ? {
+        summary,
+        campaignId: summary.id,
+        participantId: characterParticipantId(userId, slug),
+      }
+    : { summary: null, campaignId: null, participantId: null };
 };
 
 export const useOwnCampaign = (): OwnCampaign | null => {
@@ -114,4 +122,32 @@ export function OwnCampaignSync() {
       useCharacterStore.getState().applyGmResourceEdits(edits);
   }, [view, participantId, loadingCloud]);
   return null;
+}
+
+/**
+ * A player who opens a campaign wants to play in it: makes their character of that campaign the open one, so the sheet
+ * and the party belong together. Leaves an open character alone when it would be lost (not in the cloud) or is
+ * another player's.
+ */
+export function useOpenMemberCharacter(view: CampaignView) {
+  const userId = useAuthStore((state) => state.user?.id);
+  const { list } = useCampaignList();
+  const { campaignId } = useOwnPlace();
+  const slug =
+    view.role === "player" && campaignId !== view.id
+      ? list?.find(({ id }) => id === view.id)?.mySlugs[0]
+      : undefined;
+  const cloudReady = useCloudCharacterListStore(
+    (state) => state.lastFetchedUserId === userId,
+  );
+  useEffect(() => {
+    if (!userId || !slug || !cloudReady) return;
+    const { character } = useCharacterStore.getState();
+    const isSaved = useCloudCharacterListStore
+      .getState()
+      .characters.some((meta) => meta.slug === nameToSlug(character.name));
+    if (useCharacterOwnerStore.getState().owner) return;
+    if (character.isCreated && !isSaved) return;
+    void openCloudCharacter({ userId, slug });
+  }, [userId, slug, cloudReady]);
 }

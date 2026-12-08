@@ -1,6 +1,6 @@
 /**
  * Why: the "race · class" line of a character summary and the props a character list item takes.
- * Use in: CharacterCard (the `/` roster) and CharacterChip.
+ * Use in: CharacterCard (the `/` roster) and AppMenu.
  * Keep out: rendering and loading/import logic.
  */
 import {
@@ -21,6 +21,8 @@ export interface CharacterRowProps {
   classId?: string;
   imageUrl?: string;
   savedAt?: string;
+  /** Name of the campaign it plays in. */
+  campaign?: string;
   isCurrent?: boolean;
   isLoading?: boolean;
   disabled?: boolean;
