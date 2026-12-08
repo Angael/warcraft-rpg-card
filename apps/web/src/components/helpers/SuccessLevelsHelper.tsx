@@ -3,8 +3,9 @@
  * Use from: FloatingHelpers.
  * Keep out: panel visibility and unrelated helper utilities.
  */
-import { Card, NumberInput, Text } from "@/ui";
+import { NumberInput, Text } from "@/ui";
 import { useState } from "react";
+import { HelperSection } from "./HelperSection";
 import s from "./Helpers.module.css";
 
 type TestOutcome = {
@@ -32,7 +33,18 @@ export function SuccessLevelsHelper() {
   const outcome = calculateOutcome(roll, target);
 
   return (
-    <div className={s.stack}>
+    <HelperSection
+      title="Poziomy sukcesu"
+      result={
+        <Text
+          as="span"
+          weight="black"
+          color={outcome.label === "Sukces" ? "success" : "danger"}
+        >
+          {outcome.label}: {outcome.degrees}
+        </Text>
+      }
+    >
       <div className={s.pair}>
         <NumberInput
           label="Wynik rzutu"
@@ -49,21 +61,6 @@ export function SuccessLevelsHelper() {
           onChange={setTarget}
         />
       </div>
-
-      <Card surface="inset" padding="sm">
-        <div className={s.result}>
-          <Text size="sm" color="muted">
-            Wynik
-          </Text>
-          <Text
-            weight="black"
-            size="sm"
-            color={outcome.label === "Sukces" ? "success" : "danger"}
-          >
-            {outcome.label}: {outcome.degrees}
-          </Text>
-        </div>
-      </Card>
-    </div>
+    </HelperSection>
   );
 }

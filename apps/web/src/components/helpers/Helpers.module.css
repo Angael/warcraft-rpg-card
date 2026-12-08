@@ -28,8 +28,9 @@
 
 .panel {
   display: grid;
-  gap: var(--sp-sm);
-  max-height: min(400px, 50dvh);
+  gap: var(--sp-md);
+  /* Only very short screens (a phone on its side) scroll; the rest is the button, tab bar and top bar. */
+  max-height: calc(100dvh - 180px);
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -51,9 +52,33 @@
 }
 
 /* ---------- Tools ---------- */
-.stack {
+.section {
   display: grid;
-  gap: 10px;
+  gap: 6px;
+  min-width: 0;
+}
+
+.section + .section {
+  padding-top: var(--sp-sm);
+  border-top: 1px solid var(--border);
+}
+
+/* Fixed height: a result, an error or nothing at all take the same room. */
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  height: 1.75rem;
+}
+
+.result {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .pair {
@@ -64,39 +89,18 @@
 
 .sumRow {
   display: flex;
-  align-items: flex-end;
-  gap: var(--sp-sm);
+  align-items: stretch;
+  gap: var(--sp-xs);
 }
 
 .sumField {
   flex: 1;
-  min-width: 0;
-}
-
-.sumResult {
-  min-width: 76px;
-  padding-bottom: 6px;
-  text-align: right;
-  font-size: 1.75rem;
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
-}
-
-.operators {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--sp-xs);
 }
 
 .operator {
+  width: 44px;
+  height: auto;
+  padding: 0;
   font-size: 1.2rem;
   font-weight: 800;
-}
-
-.result {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px var(--sp-xs);
 }

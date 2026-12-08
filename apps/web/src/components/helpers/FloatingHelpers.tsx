@@ -2,28 +2,20 @@
  * Why: the table-side tools (success levels, quick sum, scratch notes) one tap away on every sheet tab, behind the
  * floating "Helpery" button in the bottom-right corner. Hover previews the panel; a click on the button or
  * anywhere in the panel keeps it open until a press outside, Esc, or the button again.
+ * All tools show at once and the panel keeps one height: nothing to switch, nothing moves under the pointer.
  * Use in: App, on sheet routes of a created character.
  * Keep out: the tools' own logic (each lives in its own file next to this one).
  */
-import { Button, Card, Segmented } from "@/ui";
+import { Button, Card } from "@/ui";
 import { useEffect, useRef, useState } from "react";
 import s from "./Helpers.module.css";
 import { QuickSumHelper } from "./QuickSumHelper";
 import { ScratchNotesHelper } from "./ScratchNotesHelper";
 import { SuccessLevelsHelper } from "./SuccessLevelsHelper";
 
-const TOOLS = [
-  { value: "success", label: "Poziomy sukcesu" },
-  { value: "sum", label: "Sumowanie" },
-  { value: "notes", label: "Notatki" },
-] as const;
-
-type ToolId = (typeof TOOLS)[number]["value"];
-
 const HOVER_CLOSE_MS = 120;
 
 export function FloatingHelpers() {
-  const [tool, setTool] = useState<ToolId>("success");
   const [pinned, setPinned] = useState(false);
   const [hovered, setHovered] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -80,17 +72,9 @@ export function FloatingHelpers() {
         onPointerDown={() => setPinned(true)}
       >
         <Card surface="float" padding="md" className={s.panel}>
-          <Segmented
-            aria-label="Helper"
-            size="sm"
-            fullWidth
-            value={tool}
-            onChange={setTool}
-            options={TOOLS}
-          />
-          {tool === "success" ? <SuccessLevelsHelper /> : null}
-          {tool === "sum" ? <QuickSumHelper /> : null}
-          {tool === "notes" ? <ScratchNotesHelper /> : null}
+          <SuccessLevelsHelper />
+          <QuickSumHelper />
+          <ScratchNotesHelper />
         </Card>
       </div>
 

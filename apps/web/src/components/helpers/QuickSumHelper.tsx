@@ -5,6 +5,7 @@
  */
 import { Button, Text, Textarea } from "@/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { HelperSection } from "./HelperSection";
 import s from "./Helpers.module.css";
 
 type SumOutcome = {
@@ -81,12 +82,25 @@ export function QuickSumHelper() {
   }, [updateSelectionRange]);
 
   return (
-    <div className={s.stack}>
+    <HelperSection
+      title="Sumowanie"
+      result={
+        sumError ? (
+          <Text as="span" size="xs" color="danger">
+            Tylko liczby, + i −
+          </Text>
+        ) : (
+          <Text as="span" weight="black">
+            = {sumOutcome ? sumOutcome.total : "–"}
+          </Text>
+        )
+      }
+    >
       <div className={s.sumRow}>
         <Textarea
           ref={textareaRef}
           className={s.sumField}
-          label="Liczby"
+          aria-label="Liczby do zsumowania"
           value={sumExpression}
           onChange={(event) => {
             setSumExpression(event.currentTarget.value);
@@ -96,20 +110,9 @@ export function QuickSumHelper() {
           placeholder="70 + 5 - 10"
           aria-invalid={sumError || undefined}
           inputMode="tel"
-          minRows={1}
-          maxRows={3}
+          minRows={2}
+          maxRows={2}
         />
-        <Text as="span" weight="black" className={s.sumResult}>
-          = {sumOutcome ? Math.round(sumOutcome.total) : "-"}
-        </Text>
-      </div>
-      {sumError ? (
-        <Text size="xs" color="danger">
-          Wpisz liczby rozdzielone + albo -.
-        </Text>
-      ) : null}
-
-      <div className={s.operators}>
         <Button
           aria-label="Dodaj plus do szybkiego sumowania"
           className={s.operator}
@@ -133,6 +136,6 @@ export function QuickSumHelper() {
           −
         </Button>
       </div>
-    </div>
+    </HelperSection>
   );
 }

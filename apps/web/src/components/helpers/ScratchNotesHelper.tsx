@@ -7,6 +7,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import { Textarea } from "@/ui";
 import debounce from "debounce";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { HelperSection } from "./HelperSection";
 
 const SCRATCH_NOTES_SAVE_DEBOUNCE_MS = 1_500;
 
@@ -34,7 +35,7 @@ export function ScratchNotesHelper() {
     [updateScratchNotes],
   );
 
-  // The panel unmounts when it closes: save what was typed instead of dropping it.
+  // The panel unmounts when the sheet is left: save what was typed instead of dropping it.
   useEffect(() => {
     return () => {
       queueScratchNotesSave.flush();
@@ -42,18 +43,20 @@ export function ScratchNotesHelper() {
   }, [queueScratchNotesSave]);
 
   return (
-    <Textarea
-      value={scratchNoteDraft}
-      onChange={(event) => {
-        const nextValue = event.currentTarget.value;
-        setScratchNoteDraft(nextValue);
-        queueScratchNotesSave(nextValue);
-      }}
-      onBlur={() => queueScratchNotesSave.flush()}
-      placeholder="Szybkie notatki na teraz..."
-      aria-label="Krótkotrwałe notatki"
-      minRows={7}
-      maxRows={14}
-    />
+    <HelperSection title="Notatki">
+      <Textarea
+        value={scratchNoteDraft}
+        onChange={(event) => {
+          const nextValue = event.currentTarget.value;
+          setScratchNoteDraft(nextValue);
+          queueScratchNotesSave(nextValue);
+        }}
+        onBlur={() => queueScratchNotesSave.flush()}
+        placeholder="Szybkie notatki na teraz..."
+        aria-label="Krótkotrwałe notatki"
+        minRows={5}
+        maxRows={5}
+      />
+    </HelperSection>
   );
 }
