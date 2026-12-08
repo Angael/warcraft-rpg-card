@@ -9,7 +9,8 @@
     "typecheck": "tsgo --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "hono": "^4.10.0",
+    "@hono/bun": "^1.0.1",
+    "hono": "^5.0.0",
     "jose": "^6.1.0"
   },
   "devDependencies": {
