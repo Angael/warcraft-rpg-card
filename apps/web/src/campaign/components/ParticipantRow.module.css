@@ -1,6 +1,6 @@
 /* One line on a wide list; narrower: statuses, then resources, under the name.
  * Columns have fixed or shared widths, so numbers line up between rows.
- * The list (CampaignPage .order) is the size container. */
+ * The list (CampaignPage .order, GmBoard .board) is the size container. */
 .row {
   display: grid;
   grid-template-areas: "initiative identity resources defence statuses turn";
@@ -15,9 +15,24 @@
   background: var(--bg-inset-2);
 }
 
-/* The left edge is kept free for a drag handle. */
+/* The left edge is for the drag handle (GmBoard), the end for a creature's two buttons. */
 .row[data-gm] {
-  padding-left: 30px;
+  position: relative;
+  grid-template-columns:
+    58px minmax(150px, 1fr) minmax(330px, 1.7fr) 92px minmax(140px, 1.1fr)
+    80px;
+  padding-left: 34px;
+}
+
+/* Hidden from players. */
+.row[data-benched] {
+  opacity: 0.75;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.row[data-benched]:hover,
+.row[data-benched]:focus-within,
+.row[data-benched]:has([data-open]) {
+  opacity: 1;
 }
 
 /* An even ring and a tint on the whole row. */
@@ -104,8 +119,17 @@ button.identity:hover:enabled .name,
   margin-inline: -10px;
 }
 
-.giveTurn {
+.actions {
   grid-area: turn;
+  display: flex;
+  justify-content: flex-end;
+}
+.actions:empty {
+  display: none;
+}
+
+.noTurn {
+  visibility: hidden;
 }
 
 /* Only the first line is a template: the lines below exist only when the row has something for them. */
@@ -115,24 +139,30 @@ button.identity:hover:enabled .name,
 }
 
 @container order (max-width: 1080px) {
-  .row {
+  .row,
+  .row[data-gm] {
     grid-template-areas: "initiative identity resources defence turn";
     grid-template-columns: 58px minmax(140px, 1fr) minmax(310px, 1.7fr) 92px 40px;
   }
   .statuses {
     grid-area: 2 / 2 / auto / -1;
   }
+  /* A creature has no armor and speed: the first of its buttons stands there. */
+  .row[data-creature] .actions {
+    grid-column: defence-start / turn-end;
+  }
 }
 
 @container order (max-width: 800px) {
-  .row {
+  .row,
+  .row[data-gm] {
     grid-template-areas: "initiative identity defence turn";
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     gap: 8px 12px;
     padding: 10px 12px;
   }
   .row[data-gm] {
-    padding-left: 26px;
+    padding-left: 34px;
   }
   .initiative {
     min-width: 46px;

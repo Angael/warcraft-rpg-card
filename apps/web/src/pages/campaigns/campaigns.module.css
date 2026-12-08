@@ -78,18 +78,12 @@
   list-style: none;
 }
 
-.bench {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
-}
-
 .addCreature {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   max-width: 640px;
+  margin-top: 8px;
 }
 @media (max-width: 520px) {
   .addCreature .grow {

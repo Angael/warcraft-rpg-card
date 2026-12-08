@@ -2,7 +2,7 @@
  * Why: one character or creature of a campaign, in the order of play: initiative, portrait, name, resources,
  * armor and speed, statuses. Everyone sees the same row. The GM edits on it what changes during play, a
  * player only the initiative of their own character.
- * Use in: CampaignPage. Keep out: sending actions and dialogs (callers pass handlers), rare changes such as
+ * Use in: CampaignPage, where GmBoard adds the handle and makes it movable. Keep out: dragging, sending actions and dialogs (callers pass handlers), rare changes such as
  * removing a player (CampaignSettingsPage).
  */
 import {
@@ -19,6 +19,7 @@ import {
   Stack,
   Text,
   TextInput,
+  cx,
 } from "@/ui";
 import {
   type CampaignAction,
@@ -27,13 +28,22 @@ import {
   type Participant,
   type ResourceValues,
 } from "@wrpg/campaign";
-import { Gauge, ListOrdered, Play, Plus, Shield } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Gauge,
+  ListOrdered,
+  Play,
+  Plus,
+  Shield,
+} from "lucide-react";
 import { useState } from "react";
 import {
   type ResourceNumbers,
   combatResources,
   resourceEdit,
 } from "../characterResources";
+import type { BoardRowProps } from "./GmBoard";
 import { IconFact } from "./IconFact";
 import { NumberField } from "./NumberField";
 import s from "./ParticipantRow.module.css";
@@ -90,7 +100,11 @@ function CreatureEditor({
   );
 }
 
-export interface ParticipantRowProps {
+/** The button that shows or hides a creature, found again after its row moved to the other list. */
+export const placeButtonId = (participantId: string) =>
+  `place-${participantId}`;
+
+export interface ParticipantRowProps extends Partial<BoardRowProps> {
   participant: Participant;
   name: string;
   isMine?: boolean;
@@ -99,7 +113,6 @@ export interface ParticipantRowProps {
   isGm: boolean;
   combat: boolean;
   isActive: boolean;
-  isBenched?: boolean;
   onSend: (action: CampaignAction) => void;
   /** New numbers of a character's resource. */
   onEditResources: (values: ResourceValues) => void;
@@ -120,6 +133,11 @@ export function ParticipantRow({
   combat,
   isActive,
   isBenched = false,
+  handle,
+  onTogglePlace,
+  ref,
+  className,
+  style,
   onSend,
   onEditResources,
   onOpen,
@@ -148,7 +166,10 @@ export function ParticipantRow({
 
   return (
     <li
-      className={s.row}
+      ref={ref}
+      className={cx(s.row, className)}
+      style={style}
+      data-benched={isBenched || undefined}
       data-gm={isGm || undefined}
       data-creature={kind !== "character" || undefined}
       data-active={isActive || undefined}
@@ -156,6 +177,7 @@ export function ParticipantRow({
       aria-current={isActive ? "step" : undefined}
       aria-label={name}
     >
+      {handle}
       <IconFact
         icon={ListOrdered}
         label="Inicjatywa"
@@ -304,17 +326,33 @@ export function ParticipantRow({
         ) : null}
       </div>
 
-      {isGm && combat && !isBenched ? (
-        <IconButton
-          className={s.giveTurn}
-          size={40}
-          tooltip="Daj turę"
-          aria-label={`Daj turę: ${name}`}
-          disabled={isActive || !inCombat}
-          onClick={() => onSend({ type: "setTurn", participantId: id })}
-        >
-          <Play size={16} />
-        </IconButton>
+      {isGm ? (
+        <div className={s.actions}>
+          {onTogglePlace ? (
+            <IconButton
+              id={placeButtonId(id)}
+              size={40}
+              tooltip={isBenched ? "Pokaż graczom" : "Schowaj pod stół"}
+              aria-label={`${isBenched ? "Pokaż graczom" : "Schowaj pod stół"}: ${name}`}
+              onClick={onTogglePlace}
+            >
+              {isBenched ? <Eye size={16} /> : <EyeOff size={16} />}
+            </IconButton>
+          ) : null}
+          {combat ? (
+            <IconButton
+              // Keeps its place under the table, so the row has the same columns in both lists.
+              className={isBenched ? s.noTurn : undefined}
+              size={40}
+              tooltip="Daj turę"
+              aria-label={`Daj turę: ${name}`}
+              disabled={isActive || !inCombat || isBenched}
+              onClick={() => onSend({ type: "setTurn", participantId: id })}
+            >
+              <Play size={16} />
+            </IconButton>
+          ) : null}
+        </div>
       ) : null}
     </li>
   );

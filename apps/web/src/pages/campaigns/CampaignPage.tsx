@@ -14,6 +14,7 @@ import {
 } from "@/campaign/campaignStore";
 import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
 import { CopyInviteButton } from "@/campaign/components/CopyInviteButton";
+import { type BoardRowProps, GmBoard } from "@/campaign/components/GmBoard";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
 import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
 import { StatusDialog } from "@/campaign/components/StatusDialog";
@@ -29,7 +30,7 @@ import {
   viewForPlayer,
 } from "@wrpg/campaign";
 import { Eye, Heart, ListOrdered, Settings, Swords, Users } from "lucide-react";
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
 import s from "./campaigns.module.css";
@@ -101,8 +102,12 @@ function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
 function AddCreature({ send }: { send: Send }) {
   const empty = { name: "", initiative: "", health: "" };
   const [draft, setDraft] = useState(empty);
+  const name = useRef<HTMLInputElement>(null);
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    // Ready for the next one at once.
+    setDraft(empty);
+    name.current?.focus();
     const health = wholeNumber(draft.health);
     const added = await send({
       type: "addNpc",
@@ -111,11 +116,12 @@ function AddCreature({ send }: { send: Send }) {
       initiative: wholeNumber(draft.initiative),
       maxHealth: health && health > 0 ? health : null,
     });
-    if (added) setDraft(empty);
+    if (!added) setDraft((next) => (next.name ? next : draft));
   };
   return (
     <form className={s.addCreature} onSubmit={submit}>
       <TextInput
+        ref={name}
         className={s.grow}
         aria-label="Nazwa"
         placeholder="Nowy wróg lub NPC"
@@ -220,7 +226,7 @@ function CampaignContent({
   const targetName = target ? participantName(view, target) : "";
   const openCharacter = target && campaign.characters[target.id]?.character;
 
-  const renderParticipant = (participant: Participant, isBenched = false) => {
+  const renderParticipant = (participant: Participant, row?: BoardRowProps) => {
     const { id } = participant;
     const character = campaign.characters[id]?.character;
     return (
@@ -233,7 +239,7 @@ function CampaignContent({
         isGm={isGm}
         combat={combat !== null}
         isActive={combat?.activeId === id}
-        isBenched={isBenched}
+        {...row}
         onSend={(action) => void send(action)}
         onEditResources={(values) => editResources(id, values)}
         onOpen={character ? () => setDialog({ kind: "sheet", id }) : undefined}
@@ -270,13 +276,6 @@ function CampaignContent({
 
       <CampaignProblems offline={campaign.offline} failed={failed} />
 
-      {participants.length ? (
-        <div className={s.order}>
-          <ol className={s.orderList} aria-label="Kolejność">
-            {participants.map((participant) => renderParticipant(participant))}
-          </ol>
-        </div>
-      ) : null}
       {view.characters.length ? null : (
         <EmptyState
           framed
@@ -303,21 +302,24 @@ function CampaignContent({
       )}
 
       {isGm ? (
-        <section className={s.bench}>
-          {bench.length ? (
-            <>
-              <Text color="secondary">Pod stołem</Text>
-              <div className={s.order}>
-                <ol className={s.orderList} aria-label="Pod stołem">
-                  {bench.map((participant) =>
-                    renderParticipant(participant, true),
-                  )}
-                </ol>
-              </div>
-            </>
-          ) : null}
+        <GmBoard
+          table={participants}
+          bench={bench}
+          inCombat={combat !== null}
+          nameOf={(participant) => participantName(view, participant)}
+          renderRow={renderParticipant}
+          onPlace={(participantId, to, beforeId) =>
+            void send({ type: "place", participantId, to, beforeId })
+          }
+        >
           <AddCreature send={send} />
-        </section>
+        </GmBoard>
+      ) : participants.length ? (
+        <div className={s.order}>
+          <ol className={s.orderList} aria-label="Kolejność">
+            {participants.map((participant) => renderParticipant(participant))}
+          </ol>
+        </div>
       ) : null}
 
       {dialog?.kind === "sheet" && openCharacter ? (

@@ -1,0 +1,167 @@
+/* The table, the title of the bench and the bench are one column of items with the same gap everywhere, also
+ * around an empty list: the drag counts on it. So the gap is a margin of the item, not of the lists. */
+.board {
+  --gap: 8px;
+  container: order / inline-size;
+  margin-top: calc(-1 * var(--gap));
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  margin-top: var(--gap);
+}
+/* Sliding rows pass over the slot, not under it. */
+.list > .item {
+  position: relative;
+  z-index: 1;
+}
+
+.handle {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  border-radius: 14px 0 0 14px;
+  color: var(--text-faint);
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.handle:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+/* The dragged row's own element: the place where it lands, with the row's true height. */
+.list > .slot.slot.slot {
+  z-index: 0;
+  border: 1px dashed var(--tone-accent);
+  box-shadow: none;
+  background: color-mix(in srgb, var(--tone-accent) 8%, transparent);
+  opacity: 1;
+}
+.slot.slot.slot > * {
+  opacity: 0;
+}
+
+/* The edge of the table. */
+.edge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 24px 2px 2px;
+  color: var(--text-muted);
+}
+.title {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.note {
+  font-size: var(--fs-sm);
+}
+.edge::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-left: 4px;
+  background: var(--border-strong);
+}
+.edge[data-target],
+.edge[data-target] .title {
+  color: var(--text);
+}
+
+/* Gives its room to the first row that comes here. */
+.empty {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  border-radius: 14px;
+  color: var(--text-muted);
+  transition: 220ms var(--ease-out);
+  transition-property: grid-template-rows, opacity, margin;
+}
+.empty[data-open] {
+  grid-template-rows: 1fr;
+  margin-top: var(--gap);
+  opacity: 1;
+}
+.empty > p {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  line-height: 60px;
+  text-align: center;
+}
+.empty[data-target] {
+  background: var(--bg-inset);
+}
+
+.overlay {
+  cursor: grabbing;
+}
+
+.lifted {
+  position: relative;
+  container: order / inline-size;
+  border-radius: 14px;
+  background: var(--bg-solid);
+  box-shadow: var(--shadow-float);
+  transform: scale(1.008);
+  transition: 160ms var(--ease-out);
+  transition-property: transform, background-color, box-shadow;
+  animation: lift 160ms var(--ease-out);
+}
+@keyframes lift {
+  from {
+    box-shadow: none;
+    transform: none;
+  }
+}
+/* See-through, but what is under it must not mix with its text. */
+.lifted[data-hidden] {
+  background: color-mix(in srgb, var(--bg-solid) 45%, transparent);
+  backdrop-filter: blur(5px);
+}
+
+.hint {
+  position: absolute;
+  top: -20px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-sm);
+  background: var(--text);
+  color: var(--bg-solid);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.landing .lifted {
+  box-shadow: none;
+  transform: none;
+}
+.landing .hint {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty,
+  .lifted,
+  .hint {
+    animation: none;
+    transition: none;
+  }
+}
