@@ -18,8 +18,6 @@ import {
 import { LostNotice } from "@/components/abilities/LostNotice";
 import {
   type CostPart,
-  RESOURCE_TONE,
-  type ResourceKey,
   SIDE_FIELDS,
   type SideField,
   hasSpellStats,
@@ -40,6 +38,7 @@ import {
   FormulaText,
   useFormulaValues,
 } from "@/components/shared/FormulaText";
+import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import {
   type ChanceBonus,
@@ -53,13 +52,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import { Group, IconButton, Tooltip, cx } from "@/ui";
 import {
   Crosshair,
-  Droplet,
   Edit3,
-  Flame,
-  Footprints,
-  Gem,
-  Hand,
-  Heart,
   Hourglass,
   Leaf,
   type LucideIcon,
@@ -67,7 +60,6 @@ import {
   RotateCcw,
   StickyNote,
   Trash2,
-  Trophy,
 } from "lucide-react";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
 import s from "./AbilityCard.module.css";
@@ -95,16 +87,6 @@ const FIELD_ICONS: Record<Exclude<SideField, "cost">, LucideIcon> = {
   castTime: Hourglass,
   cooldown: RotateCcw,
   range: Crosshair,
-};
-
-const RESOURCE_ICONS: Record<ResourceKey, LucideIcon> = {
-  energy: Droplet,
-  stamina: Footprints,
-  preparation: Hand,
-  rage: Flame,
-  health: Heart,
-  triumph: Trophy,
-  other: Gem,
 };
 
 type Formula = Extract<FormulaSegment, { type: "formula" }>;
@@ -205,7 +187,7 @@ function CostRow({
   changed?: AbilityTextStat["changed"];
   values: FormulaValues | null;
 }) {
-  const Icon = RESOURCE_ICONS[part.resource];
+  const { icon: Icon, tone } = RESOURCE_VISUALS[part.resource];
   const full = resolvePlain(whole ?? part.text, values);
   // The amount alone when the icon says the rest; "3 Energii + 3 Energii za turę" is shown whole.
   const shown = part.amount
@@ -218,8 +200,8 @@ function CostRow({
       formulas={full.formulas}
       changed={changed}
     >
-      <div className={s.fact} data-tone={RESOURCE_TONE[part.resource]}>
-        <Icon size={13} aria-hidden />
+      <div className={s.fact} data-tone={tone}>
+        <Icon size={15} aria-hidden />
         <span className={s.factValue}>
           {shown}
           <span className={s.srOnly}> ({full.text})</span>
@@ -251,7 +233,8 @@ function SideFacts({
               values={values}
             />
           ));
-        const Icon = field === "cost" ? Droplet : FIELD_ICONS[field];
+        const Icon =
+          field === "cost" ? RESOURCE_VISUALS.other.icon : FIELD_ICONS[field];
         const raw = stat
           ? field === "range"
             ? withRangeUnit(stat.value)

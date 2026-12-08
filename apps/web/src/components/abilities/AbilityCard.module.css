@@ -92,7 +92,8 @@
 .fact {
   --fact-tone: var(--text-secondary);
   display: grid;
-  grid-template-columns: 14px minmax(0, 1fr);
+  grid-template-columns: 15px minmax(0, 1fr);
+  justify-items: start;
   align-items: center;
   gap: 5px;
   padding: 3px 4px;
@@ -118,6 +119,14 @@
 
 .fact[data-tone] {
   font-weight: 600;
+}
+
+.fact[data-tone] svg {
+  opacity: 1;
+}
+
+.fact[data-tone="accent"] {
+  --fact-tone: var(--tone-accent);
 }
 
 .fact[data-tone="info"] {

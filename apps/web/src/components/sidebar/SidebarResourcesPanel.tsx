@@ -1,3 +1,9 @@
+import {
+  RESOURCE_VISUALS,
+  type ResourceKey,
+  mainPoolKey,
+  resourceKeyOf,
+} from "@/components/shared/resourceVisuals";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { classResourceAsOther } from "@/domain/save/saveV2";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
@@ -11,7 +17,6 @@ import {
   NudgeSlider,
   Stack,
   Text,
-  type Tone,
   Tooltip,
 } from "@/ui";
 import { Grid, NumberInput } from "@mantine/core";
@@ -20,12 +25,15 @@ import { memo, useState } from "react";
 import { GmBonusDialog } from "./GmBonusDialog";
 import classes from "./SidebarResourcesPanel.module.css";
 
+const { icon: PreparationIcon, tone: preparationTone } =
+  RESOURCE_VISUALS.preparation;
+
 interface SidebarResourceSliderProps {
   label: string;
   tooltip?: string;
   value: number;
   max: number;
-  tone: Tone;
+  resource: ResourceKey;
   onChange: (value: number) => void;
 }
 
@@ -34,9 +42,10 @@ function SidebarResourceSlider({
   tooltip,
   value,
   max,
-  tone,
+  resource,
   onChange,
 }: SidebarResourceSliderProps) {
+  const { icon: Icon, tone } = RESOURCE_VISUALS[resource];
   const heading = (
     <Text
       size="xs"
@@ -63,6 +72,7 @@ function SidebarResourceSlider({
       value={value}
       max={max}
       tone={tone}
+      icon={<Icon size={16} strokeWidth={2.25} />}
       onChange={onChange}
     />
   );
@@ -177,7 +187,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           tooltip={GAME_TOOLTIPS.zycie}
           value={health.current}
           max={health.max}
-          tone="danger"
+          resource="health"
           onChange={(value) => updateResource("health", { current: value })}
         />
         {health.current <= 0 ? (
@@ -202,7 +212,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           tooltip={energyTooltip}
           value={energy.current}
           max={energy.max}
-          tone="info"
+          resource={mainPoolKey(energyName)}
           onChange={(value) => updateResource("energy", { current: value })}
         />
 
@@ -211,7 +221,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           tooltip={GAME_TOOLTIPS.kondycja}
           value={stamina.current}
           max={stamina.max}
-          tone="warning"
+          resource="stamina"
           onChange={(value) => updateResource("stamina", { current: value })}
         />
 
@@ -220,7 +230,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             label={other.name}
             value={other.current}
             max={other.max}
-            tone="magic"
+            resource={resourceKeyOf(other.name)}
             onChange={(value) => updateOtherResource({ current: value })}
           />
         ) : null}
@@ -239,6 +249,12 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                     color="muted"
                     style={{ cursor: "help" }}
                   >
+                    <PreparationIcon
+                      size={13}
+                      className={classes.pointsIcon}
+                      color={`var(--tone-${preparationTone})`}
+                      aria-hidden
+                    />
                     Przygotowanie
                   </Text>
                 </Tooltip>

@@ -37,6 +37,8 @@ export type NudgeSliderProps = {
   tone?: Tone;
   /** Header label (any node, e.g. a tooltip-wrapped Text). */
   label?: ReactNode;
+  /** Decorative icon at the left end of the bar (about 16px). */
+  icon?: ReactNode;
   /** Plain-text name for the slider, the buttons and the dialog title. */
   name: string;
   onChange: (value: number) => void;
@@ -77,6 +79,7 @@ export function NudgeSlider({
   min = 0,
   tone = "accent",
   label,
+  icon,
   name,
   onChange,
   className,
@@ -290,7 +293,7 @@ export function NudgeSlider({
           onPointerCancel={(event) => finishDrag(event, false)}
           onKeyDown={onKeyDown}
         >
-          <Gauge lo={lo} hi={hi} base={base} shown={shown} />
+          <Gauge lo={lo} hi={hi} base={base} shown={shown} icon={icon} />
           {active ? (
             <span
               key={base}
@@ -332,18 +335,21 @@ function Gauge({
   hi,
   base,
   shown,
+  icon,
 }: {
   lo: number;
   hi: number;
   /** Value before the change in progress; null = no change shown. */
   base: number | null;
   shown: number;
+  icon?: ReactNode;
 }) {
   const pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
   const from = base === null ? shown : Math.min(base, shown);
   const to = base === null ? shown : Math.max(base, shown);
   const text = (
     <>
+      {icon ? <span className={s.icon}>{icon}</span> : null}
       {shown}
       <span className={s.max}>
         {"\u2009/\u2009"}
@@ -363,7 +369,7 @@ function Gauge({
       <span className={s.value} aria-hidden>
         {text}
       </span>
-      {/* Same text in light ink, clipped to the solid fill so it reads on both sides of the edge. */}
+      {/* Same icon and text in light ink, clipped to the solid fill so it reads on both sides of the edge. */}
       <span
         className={cx(s.value, s.valueOnFill)}
         style={{ clipPath: `inset(0 ${100 - pct(from)}% 0 0)` }}
