@@ -1,7 +1,8 @@
 /**
  * Why: the one top bar for every route (character list, sheet, wiki, wizard), mounted once in App so it never
  * remounts between sections. Left: Home (`/`, the character list) + the active character. Middle: sheet tabs +
- * handbook link. Right: quick find (icon button; labelled on wide screens). Always a single row, Home always
+ * handbook link. Right: on the sheet, the helpers (calculators, scratch notes); then quick find (icon button;
+ * labelled on wide screens). Always a single row, Home always
  * visible. The character is always a dropdown (CharacterSwitcher): its actions (export, switch, account) are
  * rare, so they stay one tap away and never take over the screen.
  * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), shown on every route once a
@@ -12,6 +13,7 @@
  * Use in: App only.
  * Keep out: handbook imports (initial bundle) and per-page actions.
  */
+import { HelpersMenu } from "@/components/helpers/HelpersMenu";
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useMediaQuery } from "@/lib/useMediaQuery";
@@ -126,11 +128,14 @@ export function AppTopBar() {
           </NavLink>
         </nav>
 
-        <QuickFindTrigger
-          compact={!wideSearch}
-          label="Szukaj…"
-          className={wideSearch ? classes.search : classes.searchIcon}
-        />
+        <div className={classes.tools}>
+          {onSheet ? <HelpersMenu className={classes.helpers} /> : null}
+          <QuickFindTrigger
+            compact={!wideSearch}
+            label="Szukaj…"
+            className={wideSearch ? classes.search : classes.searchIcon}
+          />
+        </div>
 
         {isMobile ? (
           <div

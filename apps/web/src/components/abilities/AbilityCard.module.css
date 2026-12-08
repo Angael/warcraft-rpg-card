@@ -1,7 +1,11 @@
 /* Spell card: a side column (chance + four fixed stats) and the rule text. A passive has no side
-   column: a magic-tone rule on the left marks "always on". */
+   column: a magic-tone rule on the left marks "always on". On a narrow card (phones, the battle column)
+   the side column turns into a strip above the text, so the rule text keeps the card's full width. */
 .card {
+  container: ability-card / inline-size;
   display: flex;
+  /* Lets the side column take a full row of its own on narrow cards (a container can't restyle itself). */
+  flex-wrap: wrap;
   min-width: 0;
   border-radius: 14px;
   overflow: hidden;
@@ -286,17 +290,52 @@
   padding: 10px 12px;
 }
 
-@media (max-width: 480px) {
-  .side {
-    width: 100px;
-    padding-inline: 6px;
+@container ability-card (max-width: 460px) {
+  .side,
+  .battle .side {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    width: 100%;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chance,
+  .battle .chance {
+    font-size: 22px;
+  }
+
+  .noRoll {
+    padding-block: 0;
+  }
+
+  .facts {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+
+  .facts:not(:first-child) {
+    padding-top: 0;
+    padding-left: 12px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  /* "—" stats say nothing on a strip; the full card (wider screens) still lists all four. */
+  .fact[data-empty] {
+    display: none;
   }
 
   .fact {
-    padding-inline: 0;
+    padding-inline: 2px;
   }
 
-  .main {
+  .main,
+  .battle .main {
     padding: 10px 12px 12px;
   }
 }

@@ -7,7 +7,6 @@
  */
 import "@mantine/core/styles.layer.css";
 import "@mantine/notifications/styles.layer.css";
-import { FloatingHelpers } from "@/components/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { OwnerBanner } from "@/components/shell/OwnerBanner";
@@ -85,15 +84,12 @@ const ROUTE_TITLES: Record<string, string> = {
 function AppFrame() {
   const location = useLocation();
   const isCreated = useCharacterStore((state) => state.character.isCreated);
-  const isSheetRoute = SHEET_PATHS.includes(location.pathname);
-  const showHelpers = isSheetRoute && isCreated;
   const isWikiRoute = location.pathname.startsWith("/wiki");
   useDocumentTitle(ROUTE_TITLES[location.pathname], !isWikiRoute);
 
   return (
     <div
       className={classes.pageBg}
-      data-has-helpers={showHelpers}
       data-has-tabbar={isCreated && location.pathname !== "/create"}
     >
       <div className={classes.rootShell}>
@@ -154,7 +150,6 @@ function AppFrame() {
         </Routes>
 
         <NoteEditorModal />
-        {showHelpers ? <FloatingHelpers /> : null}
         <QuickFindHost />
         <UpdateBanner />
       </div>

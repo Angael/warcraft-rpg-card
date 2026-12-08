@@ -1,7 +1,9 @@
 /**
  * Why: the standard sheet section: a parchment Card with an optional icon + title + description header,
  * a right-side action slot, and an optional collapse (CSS grid-rows animation, no JS measuring).
- * Narrow-aware: give the tile `container: tile / inline-size` (via className) to hide the title icon under 380px.
+ * Narrow-aware: the description always spans the header's full width (never squeezed beside the actions),
+ * and the right-side slot wraps under the title when both don't fit on one line, so titles aren't cut.
+ * Give the tile `container: tile / inline-size` (via className) to also hide the title icon under 380px.
  * Use in: top-level sections of sheet tabs and the sidebar. Nested blocks inside a tile use Card surface="inset".
  */
 import { ChevronDown } from "lucide-react";
@@ -54,11 +56,6 @@ export function UiTile({
         </Title>
         {titleAddon}
       </div>
-      {description ? (
-        <Text size="sm" color="muted">
-          {description}
-        </Text>
-      ) : null}
     </div>
   ) : null;
 
@@ -84,6 +81,16 @@ export function UiTile({
       )}
       {rightSection ? (
         <div className={classes.rightSection}>{rightSection}</div>
+      ) : null}
+      {description ? (
+        <Text
+          size="sm"
+          color="muted"
+          className={classes.description}
+          data-indented={canCollapse || undefined}
+        >
+          {description}
+        </Text>
       ) : null}
     </div>
   ) : null;

@@ -40,7 +40,10 @@ test("Dalinar saves his level 11 Gladiator picks", async ({ page }) => {
   }
   await picks.getByRole("button", { name: "Zapisz wybór" }).click();
   await expect(picks).toBeHidden();
-  await expect(level.getByText("Wybrano", { exact: true })).toBeVisible();
+  await expect(
+    level.getByRole("button", { name: "Zmień", exact: true }),
+  ).toBeVisible();
+  await expect(level.getByText("Do wyboru", { exact: true })).toBeHidden();
   await expect
     .poll(() => readSave(page))
     .toMatchObject({
@@ -53,7 +56,10 @@ test("Dalinar saves his level 11 Gladiator picks", async ({ page }) => {
       },
     });
   await page.reload();
-  await expect(level.getByText("Wybrano", { exact: true })).toBeVisible();
+  await expect(
+    level.getByRole("button", { name: "Zmień", exact: true }),
+  ).toBeVisible();
+  await expect(level.getByText("Do wyboru", { exact: true })).toBeHidden();
   for (const option of selected) {
     await expect(
       level.getByText(option, { exact: true }).first(),
@@ -80,7 +86,10 @@ test("a path option owned before it got its extra talent asks for the pick", asy
   await picks.getByRole("combobox").first().selectOption("grymuar");
   await save.click();
   await expect(picks).toBeHidden();
-  await expect(level.getByText("Wybrano", { exact: true })).toBeVisible();
+  await expect(
+    level.getByRole("button", { name: "Zmień", exact: true }),
+  ).toBeVisible();
+  await expect(level.getByText("Do wyboru", { exact: true })).toBeHidden();
   await expect
     .poll(() => readSave(page))
     .toMatchObject({
@@ -92,5 +101,8 @@ test("a path option owned before it got its extra talent asks for the pick", asy
       },
     });
   await page.reload();
-  await expect(level.getByText("Wybrano", { exact: true })).toBeVisible();
+  await expect(
+    level.getByRole("button", { name: "Zmień", exact: true }),
+  ).toBeVisible();
+  await expect(level.getByText("Do wyboru", { exact: true })).toBeHidden();
 });

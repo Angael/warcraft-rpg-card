@@ -2,10 +2,8 @@
   --page-pad: 16px;
   min-height: 100vh;
   padding: var(--page-pad);
-}
-
-.pageBg[data-has-helpers="true"] {
-  padding-bottom: max(120px, calc(env(safe-area-inset-bottom) + 120px));
+  /* Room to scroll the last item clear of the floating PU card (PuDock) while it is shown. */
+  padding-bottom: calc(var(--page-pad) + var(--pu-dock-space, 0px));
 }
 
 .rootShell {
@@ -40,16 +38,8 @@
     padding-bottom: calc(
       var(--sheet-tabbar-h, 60px) +
       env(safe-area-inset-bottom) +
-      16px
-    );
-  }
-
-  /* sheet: bottom tab bar + helpers FAB above it */
-  .pageBg[data-has-helpers="true"] {
-    padding-bottom: calc(
-      var(--sheet-tabbar-h, 60px) +
-      env(safe-area-inset-bottom) +
-      72px
+      16px +
+      var(--pu-dock-space, 0px)
     );
   }
 

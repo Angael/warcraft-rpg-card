@@ -2,9 +2,9 @@
  * Why: unspent (or overspent) PU are only relevant right after a level-up, so instead of a PU tile on every
  * sheet tab there is one small floating card, visible on every sheet tab only while there is something to
  * settle. It links straight to the tabs where PU are spent (Statystyki, Zdolności, and Klasa while a class
- * choice is open). Desktop: bottom-left corner (under the sidebar column, mirroring the Helpery FAB on the
- * right). Tablets/phones: bottom-left above the bottom tab bar.
- * While shown it publishes `--pu-dock-space` on <html> so the sticky sidebar can keep its last item clear.
+ * choice is open). Desktop: bottom-left corner (under the sidebar column). Tablets/phones: bottom-left above
+ * the bottom tab bar.
+ * While shown it publishes `--pu-dock-space` on <html> so the sticky sidebar and the page bottom keep clear of it.
  * Use in: SheetView only. Keep out: PU maths (calculatePuPools), the breakdown itself (SkillPointsPanel).
  */
 import { openDecisions } from "@/domain/character/grantPicks";

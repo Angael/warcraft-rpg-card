@@ -71,3 +71,14 @@ Each entry: what went wrong → why → the rule now.
 - Native `Select` has no clear button: add a `{ value: "", label: "—" }` option and map `""` back to null.
 - `Chip` doesn't wrap its text: long "label: value" facts overflow at 400px. Render them as `Text` lines
   (bold `Text as="span"` label + value) instead.
+
+### 2026-12-08 · Narrow-card layouts and the helpers panel
+- A `@container x (…)` rule never restyles the element that *is* container `x`, only its descendants. Twice a
+  card set `container:` on itself and then tried `flex-direction: column` on itself inside the query: nothing
+  happened. Put the layout on an inner wrapper (ProfileTile `.layout`) or make the container `flex-wrap: wrap`
+  and give a child `width: 100%` inside the query (AbilityCard side strip).
+- Mantine `Accordion` used as a tool switcher → a `ChipGroup` of toggle `Chip`s above the active panel.
+- Moving content into `Popover` unmounts it on close: anything with a debounced save must `flush()` on
+  unmount, never `clear()` (ScratchNotesHelper lost the last 1.5 s of typing).
+- Mantine `Textarea error=` → `aria-invalid` + a `Text size="xs" color="danger"` line under it. The `@/ui`
+  `Textarea` takes `ref` for the native `<textarea>` (selection, focus).

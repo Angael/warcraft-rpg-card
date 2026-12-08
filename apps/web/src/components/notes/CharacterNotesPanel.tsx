@@ -71,12 +71,15 @@ export function CharacterNotesPanel() {
             }}
             leftSection={<Search size={16} />}
             placeholder="Szukaj po tytule lub treści notatki..."
-            label="Szukaj notatek"
+            aria-label="Szukaj notatek"
+            type="search"
           />
 
-          <Badge variant="light">
-            {filteredNotes.length} / {notes.length} notatek
-          </Badge>
+          {searchQuery.trim() ? (
+            <Badge variant="light">
+              {filteredNotes.length} / {notes.length} notatek
+            </Badge>
+          ) : null}
 
           {filteredNotes.length === 0 ? (
             <Text size="sm" color="muted">
@@ -115,6 +118,7 @@ export function CharacterNotesPanel() {
                     <Text
                       size="sm"
                       color="muted"
+                      lineClamp={5}
                       className={classes.noteContent}
                     >
                       {getNoteExcerpt(note.content, 230) ||

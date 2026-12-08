@@ -7,7 +7,7 @@
   bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
 }
 
-/* Tablets/phones: above the bottom tab bar, level with the Helpery FAB (FloatingHelpers.module.css). */
+/* Tablets/phones: above the bottom tab bar. */
 @media (max-width: 992px) {
   .anchor {
     left: max(12px, calc(env(safe-area-inset-left) + 8px));

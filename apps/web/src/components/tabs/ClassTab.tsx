@@ -259,7 +259,6 @@ export function ClassTab() {
                 <PathLevelCard
                   key={level.id}
                   title={`Poziom ${level.level}`}
-                  subtitle={characterPath}
                   entryIds={
                     hasChoice
                       ? level.options.filter((id) => pickedOptionIds.has(id))

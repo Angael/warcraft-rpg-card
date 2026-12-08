@@ -68,7 +68,7 @@ export const TalentsTable = memo(function TalentsTable() {
             return (
               <PathLevelCard
                 key={entry.level}
-                title={`Talent ${entry.level} lvl`}
+                title={`Talent · poziom ${entry.level}`}
                 subtitle={
                   entry.tierIds.length > 1
                     ? "Drzewko klasy lub ścieżki"
@@ -95,7 +95,7 @@ export const TalentsTable = memo(function TalentsTable() {
       )}
       {open ? (
         <PathDecisionModal
-          title={`Talent ${open.level} lvl`}
+          title={`Talent · poziom ${open.level}`}
           optionIds={open.talentIds}
           choose={1}
           talentLevel
