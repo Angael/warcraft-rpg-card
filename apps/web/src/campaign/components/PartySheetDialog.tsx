@@ -2,7 +2,8 @@
  * Why: another player's character to read: characteristics, defence, skills, weapons and abilities, with
  * the numbers computed by the same engine as the owner's sheet.
  * Use in: CampaignPage (any member opens any character).
- * Keep out: editing. The owner changes it on their own sheet.
+ * The GM changes resources here too, destiny points among them, which the row has no room for (`onEdit`).
+ * Keep out: editing anything else. The owner changes it on their own sheet.
  */
 import { AbilityList } from "@/components/abilities/AbilityList";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
@@ -15,8 +16,16 @@ import { WeaponRack } from "@/components/weapons/WeaponsTile";
 import { formulaValuesOf } from "@/domain/character/formulaValues";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { Character } from "@/types/character";
-import { FactStrip, Readout, Segmented, Stack, Text, Title } from "@/ui";
+import { Segmented, Stack, Text, Title } from "@/ui";
+import type { ResourceValues } from "@wrpg/campaign";
 import { type ReactNode, useMemo, useState } from "react";
+import {
+  combatResources,
+  destinyResource,
+  resourceEdit,
+} from "../characterResources";
+import s from "./PartySheetDialog.module.css";
+import { ResourceValue } from "./ResourceValue";
 
 const TABS = [
   { value: "stats", label: "Statystyki" },
@@ -40,39 +49,40 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function StatsView({ character }: { character: Character }) {
-  const { resources } = deriveCharacter(character);
-  const own = character.resources;
-  const points = [
-    ["Zdrowie", own.health.current, resources.health.max, "danger"],
-    [
-      own.energyName.trim() || "Energia",
-      own.energy.current,
-      resources.energy.max,
-      "info",
-    ],
-    ["Kondycja", own.stamina.current, resources.stamina.max, "warning"],
-    ["Przeznaczenie", own.destinyPoints, resources.destinyPoints.max, "magic"],
-    [
-      "Przygotowanie",
-      own.preparationPoints,
-      resources.preparationPoints.max,
-      "success",
-    ],
-  ] as const;
+type OnEdit = (values: ResourceValues) => void;
+
+function StatsView({
+  character,
+  onEdit,
+}: { character: Character; onEdit?: OnEdit }) {
   return (
     <Stack gap="lg">
-      <FactStrip>
-        {points.map(([label, value, max, tone]) => (
-          <Readout
-            key={label}
-            label={label}
-            value={Math.floor(value)}
-            max={Math.floor(max)}
-            tone={tone}
-          />
-        ))}
-      </FactStrip>
+      <div className={s.resources}>
+        {[...combatResources(character), destinyResource(character)].map(
+          (resource) => (
+            <ResourceValue
+              {...resource}
+              key={resource.key}
+              resource={resource.key}
+              owner={character.name}
+              named
+              onEdit={
+                onEdit &&
+                ((next) => onEdit(resourceEdit(character, resource, next)))
+              }
+            />
+          ),
+        )}
+        <ResourceValue
+          resource="preparationPoints"
+          label="Przygotowanie"
+          tone="success"
+          current={character.resources.preparationPoints}
+          max={character.resources.maxPreparationPoints}
+          owner={character.name}
+          named
+        />
+      </div>
       <Section title="Cechy">
         <CharacteristicPlates character={character} />
       </Section>
@@ -135,9 +145,12 @@ function AbilitiesView({ character }: { character: Character }) {
 
 export function PartySheetDialog({
   character,
+  onEdit,
   onClose,
 }: {
   character: Character;
+  /** GM only. */
+  onEdit?: OnEdit;
   onClose: () => void;
 }) {
   const [tab, setTab] = useState<Tab>("stats");
@@ -160,7 +173,9 @@ export function PartySheetDialog({
           options={TABS}
           onChange={setTab}
         />
-        {tab === "stats" ? <StatsView character={character} /> : null}
+        {tab === "stats" ? (
+          <StatsView character={character} onEdit={onEdit} />
+        ) : null}
         {tab === "skills" ? <SkillsView character={character} /> : null}
         {tab === "abilities" ? <AbilitiesView character={character} /> : null}
       </Stack>

@@ -11,8 +11,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
+  gap: 8px;
 }
 
 .title {
@@ -23,17 +22,45 @@
   overflow-wrap: anywhere;
 }
 
-.gm {
+.head .title {
+  flex: 1 1 0;
+}
+
+.combat,
+.headIcons {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+}
+.combat:empty {
+  display: none;
+}
+
+/* Title and icons on the first line, the fight under them. */
+@media (max-width: 700px) {
+  .combat {
+    order: 1;
+    flex-basis: 100%;
+  }
 }
 
 .round {
+  margin-right: 12px;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* The GM looks at the players' version of the page. */
+.preview {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 4px 6px 4px 14px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--tone-info) 14%, var(--bg-solid));
   color: var(--text);
 }
 
@@ -51,11 +78,62 @@
   list-style: none;
 }
 
-.tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  align-items: start;
-  gap: 16px;
+.bench {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.addCreature {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 640px;
+}
+@media (max-width: 520px) {
+  .addCreature .grow {
+    flex-basis: 100%;
+  }
+  .addCreature .short {
+    flex: 1 1 0;
+  }
+  .addCreature .short + .short {
+    flex-grow: 1.15;
+  }
+}
+
+.settings {
+  width: min(100%, 760px);
+  gap: 24px;
+}
+
+.back {
+  margin-left: -11px;
+}
+
+.members {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.member {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding-block: 10px;
+  border-top: 1px solid var(--border);
+}
+.member:first-child {
+  border-top: 0;
+}
+.memberIdentity {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
 .grow {
@@ -63,7 +141,7 @@
 }
 
 .short {
-  width: 96px;
+  width: 142px;
 }
 
 .characters {

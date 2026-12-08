@@ -1,7 +1,8 @@
 /**
  * Why: app root: Mantine theme, router and the page frame. Routes: `/` character list + handbook entry,
  * sheet tabs (/info, /battle, /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create`
- * wizard, `/wiki/*` handbook (lazy chunk), `/campaigns`, `/campaigns/:id` and `/join/:code` (invite link) campaigns (lazy),
+ * wizard, `/wiki/*` handbook (lazy chunk), `/campaigns`, `/campaigns/:id`, `/campaigns/:id/settings` and `/join/:code`
+ * (invite link) campaigns (lazy),
  * `/admin` every player's characters (admins only, lazy). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
  * every route so they never remount between sections.
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
@@ -66,6 +67,11 @@ const CampaignsPage = lazy(() =>
 const CampaignPage = lazy(() =>
   import("@/pages/campaigns/CampaignPage").then((m) => ({
     default: m.CampaignPage,
+  })),
+);
+const CampaignSettingsPage = lazy(() =>
+  import("@/pages/campaigns/CampaignSettingsPage").then((m) => ({
+    default: m.CampaignSettingsPage,
   })),
 );
 const JoinCampaignPage = lazy(() =>
@@ -170,6 +176,10 @@ function AppFrame() {
           {[
             { path: "/campaigns", page: <CampaignsPage /> },
             { path: "/campaigns/:id", page: <CampaignPage /> },
+            {
+              path: "/campaigns/:id/settings",
+              page: <CampaignSettingsPage />,
+            },
             { path: "/join/:code", page: <JoinCampaignPage /> },
           ].map(({ path, page }) => (
             <Route

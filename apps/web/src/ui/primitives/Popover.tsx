@@ -115,7 +115,15 @@ export function Popover({
             <div
               ref={refs.setFloating}
               aria-labelledby={titleId}
-              {...getFloatingProps({ className: cx(s.panel, className) })}
+              {...getFloatingProps({
+                className: cx(s.panel, className),
+                onKeyDown: (event) => {
+                  if (event.key !== "Escape") return;
+                  // A dialog around the trigger stays open.
+                  event.stopPropagation();
+                  setOpen(false);
+                },
+              })}
               style={{ ...floatingStyles, width }}
             >
               <header className={s.header}>

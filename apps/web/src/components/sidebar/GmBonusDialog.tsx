@@ -7,6 +7,7 @@
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import {
   type GmBonusResource,
+  isCustomOtherResource,
   resourceMaxBonus,
   setResourceMaxBonus,
 } from "@/domain/character/mutations";
@@ -33,9 +34,6 @@ const withBonuses = (
     character,
   );
 
-const sameName = (a: string, b: string) =>
-  a.trim().toLocaleLowerCase("pl-PL") === b.trim().toLocaleLowerCase("pl-PL");
-
 export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const character = useCharacterStore((state) => state.character);
   const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
@@ -50,14 +48,8 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
       ) as Record<GmBonusResource, string>,
   );
 
-  // The class resource (Triumf) sits in the same slot but belongs to the rules, so it's not a custom one.
   const { other } = character.resources;
-  const classResourceName =
-    deriveCharacter(character).resources.classResource.name;
-  const otherIsCustom =
-    other.name.trim().length > 0 &&
-    other.max > 0 &&
-    !(classResourceName && sameName(other.name, classResourceName));
+  const otherIsCustom = isCustomOtherResource(character);
   const [customEnabled, setCustomEnabled] = useState(otherIsCustom);
   const [customName, setCustomName] = useState(otherIsCustom ? other.name : "");
   const [customMax, setCustomMax] = useState(

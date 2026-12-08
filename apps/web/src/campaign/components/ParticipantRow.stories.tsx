@@ -15,12 +15,12 @@ const meta = {
   args: {
     participant: MOCK_CHARACTER_PARTICIPANT,
     name: "Grommash Krwawy Kieł",
-    ownerName: "Ala",
     character: createMockCharacter(),
-    isGm: false,
+    isGm: true,
     combat: true,
     isActive: false,
     onSend: noop,
+    onEditResources: noop,
     onOpen: noop,
     onAddStatus: noop,
     onEditStatus: noop,
@@ -45,21 +45,26 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const SeenByPlayer: Story = {};
-export const OwnTurn: Story = { args: { isMine: true, isActive: true } };
-export const SeenByGm: Story = { args: { isGm: true, isActive: true } };
-export const Npc: Story = {
+export const GmCharacter: Story = {};
+export const GmActive: Story = { args: { isActive: true } };
+export const GmEnemy: Story = {
   args: {
     participant: MOCK_NPC,
     name: "Ogr strażnik",
     character: undefined,
     onOpen: undefined,
-    isGm: true,
+  },
+};
+export const GmNpcWithoutHealth: Story = {
+  args: {
+    ...GmEnemy.args,
+    participant: { ...MOCK_BENCHED_NPC, health: undefined },
+    name: "Wartownik",
+    isBenched: true,
   },
 };
 export const OutOfCombat: Story = {
   args: {
-    isGm: true,
     participant: {
       ...MOCK_CHARACTER_PARTICIPANT,
       inCombat: false,
@@ -68,12 +73,7 @@ export const OutOfCombat: Story = {
     },
   },
 };
-
-export const Benched: Story = {
-  args: {
-    ...Npc.args,
-    participant: MOCK_BENCHED_NPC,
-    name: MOCK_BENCHED_NPC.name,
-    isBenched: true,
-  },
+export const SeenByPlayer: Story = { args: { isGm: false } };
+export const OwnTurn: Story = {
+  args: { isGm: false, isMine: true, isActive: true },
 };

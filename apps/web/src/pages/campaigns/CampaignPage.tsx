@@ -1,55 +1,37 @@
 /**
  * Why: the page at `/campaigns/:id`: everyone's characters in the order of play, live. The same list is
- * the party view between fights and the turn order during one.
- * The GM starts and ends combat, passes turns, prepares creatures, gives statuses and manages the
- * invite link; a player ends their own turn, sets their own initiative and can leave.
- * Use in: App route. Keep out: turn rules (packages/campaign) and the live connection (campaignStore).
+ * the party view between fights and the turn order during one. It holds only what is needed every minute at
+ * the table.
+ * The GM starts and ends combat, passes turns, edits resources, prepares creatures, gives statuses and can
+ * look at the page as players see it; a player ends their own turn and sets their own initiative.
+ * Use in: App route. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
+ * is done once in a while: invites, removing, leaving (CampaignSettingsPage).
  */
-import { campaignApi } from "@/campaign/campaignApi";
 import {
   type LiveCampaign,
-  refreshCampaignList,
-  replaceCampaignInvite,
+  editCampaignResources,
   sendCampaignAction,
-  useCampaign,
 } from "@/campaign/campaignStore";
 import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
+import { CopyInviteButton } from "@/campaign/components/CopyInviteButton";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
 import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
 import { StatusDialog } from "@/campaign/components/StatusDialog";
 import { participantName } from "@/campaign/participantName";
-import {
-  Button,
-  EmberwakeLoader,
-  EmptyState,
-  FactStrip,
-  Group,
-  Readout,
-  Text,
-  TextInput,
-  UiTile,
-} from "@/ui";
+import { Button, EmptyState, Group, IconButton, Text, TextInput } from "@/ui";
 import {
   type CampaignAction,
   type CampaignStatus,
   type CampaignView,
   MAX_NAME,
   type Participant,
+  type ResourceValues,
+  viewForPlayer,
 } from "@wrpg/campaign";
-import {
-  Check,
-  Copy,
-  Crown,
-  Link2,
-  RefreshCw,
-  Skull,
-  Swords,
-  Trash2,
-  Users,
-} from "lucide-react";
-import { type FormEvent, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
-import { CampaignGate } from "./CampaignGate";
+import { Eye, Heart, ListOrdered, Settings, Swords, Users } from "lucide-react";
+import { type FormEvent, useEffect, useState } from "react";
+import { Link } from "react-router";
+import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
 import s from "./campaigns.module.css";
 
 type Send = (action: CampaignAction) => Promise<boolean>;
@@ -62,11 +44,11 @@ function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
   const [ending, setEnding] = useState(false);
   const { combat, participants } = view.state;
   const isGm = view.role === "gm";
-  const active = participants.find((p) => p.id === combat?.activeId);
-  const activeName = active && participantName(view, active);
   const canEndTurn =
     isGm ||
-    view.characters.some((c) => c.isMine && c.participantId === active?.id);
+    view.characters.some(
+      (c) => c.isMine && c.participantId === combat?.activeId,
+    );
 
   const run = async (action: CampaignAction) => {
     setSending(true);
@@ -74,17 +56,21 @@ function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
     setSending(false);
   };
 
+  if (!combat)
+    return isGm ? (
+      <Button
+        leftSection={<Swords size={16} />}
+        loading={sending}
+        disabled={!participants.some((p) => p.inCombat)}
+        onClick={() => void run({ type: "startCombat" })}
+      >
+        Rozpocznij walkę
+      </Button>
+    ) : null;
   return (
-    <Group gap="sm" align="center">
-      {combat ? (
-        <output className={s.round}>
-          <FactStrip>
-            <Readout label="Runda" value={combat.round} />
-            <Readout label="Tura" value={activeName} />
-          </FactStrip>
-        </output>
-      ) : null}
-      {combat && canEndTurn ? (
+    <>
+      <output className={s.round}>Runda {combat.round}</output>
+      {canEndTurn ? (
         <Button
           loading={sending}
           onClick={() => void run({ type: "endTurn", ...combat })}
@@ -93,27 +79,9 @@ function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
         </Button>
       ) : null}
       {isGm ? (
-        <>
-          {combat ? null : (
-            <Button
-              leftSection={<Swords size={16} />}
-              loading={sending}
-              disabled={!participants.some((p) => p.inCombat)}
-              onClick={() => void run({ type: "startCombat" })}
-            >
-              Rozpocznij walkę
-            </Button>
-          )}
-          {combat ? (
-            <Button
-              variant="subtle"
-              tone="danger"
-              onClick={() => setEnding(true)}
-            >
-              Zakończ walkę
-            </Button>
-          ) : null}
-        </>
+        <Button variant="subtle" tone="neutral" onClick={() => setEnding(true)}>
+          Zakończ walkę
+        </Button>
       ) : null}
       {ending ? (
         <ConfirmDialog
@@ -126,11 +94,11 @@ function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
           mistrza gry zostają na liście.
         </ConfirmDialog>
       ) : null}
-    </Group>
+    </>
   );
 }
 
-function AddNpc({ send }: { send: Send }) {
+function AddCreature({ send }: { send: Send }) {
   const empty = { name: "", initiative: "", health: "" };
   const [draft, setDraft] = useState(empty);
   const submit = async (event: FormEvent) => {
@@ -146,186 +114,128 @@ function AddNpc({ send }: { send: Send }) {
     if (added) setDraft(empty);
   };
   return (
-    <UiTile
-      title="Dodaj przeciwnika"
-      titleIcon={<Skull size={18} />}
-      description="Albo inną postać, którą prowadzisz. Jej zdrowie widzisz tylko ty."
-      collapsible={false}
-    >
-      <form onSubmit={submit}>
-        <Group gap="sm" align="flex-end">
-          <TextInput
-            className={s.grow}
-            label="Nazwa"
-            maxLength={MAX_NAME}
-            value={draft.name}
-            onChange={(event) =>
-              setDraft({ ...draft, name: event.currentTarget.value })
-            }
-          />
-          <TextInput
-            className={s.short}
-            label="Inicjatywa"
-            type="number"
-            min={-99}
-            max={999}
-            value={draft.initiative}
-            onChange={(event) =>
-              setDraft({ ...draft, initiative: event.currentTarget.value })
-            }
-          />
-          <TextInput
-            className={s.short}
-            label="Zdrowie"
-            type="number"
-            min={1}
-            max={99999}
-            value={draft.health}
-            onChange={(event) =>
-              setDraft({ ...draft, health: event.currentTarget.value })
-            }
-          />
-          <Button type="submit" variant="light" disabled={!draft.name.trim()}>
-            Dodaj
-          </Button>
-        </Group>
-      </form>
-    </UiTile>
+    <form className={s.addCreature} onSubmit={submit}>
+      <TextInput
+        className={s.grow}
+        aria-label="Nazwa"
+        placeholder="Nowy wróg lub NPC"
+        maxLength={MAX_NAME}
+        value={draft.name}
+        onChange={(event) =>
+          setDraft({ ...draft, name: event.currentTarget.value })
+        }
+      />
+      <TextInput
+        className={s.short}
+        aria-label="Zdrowie"
+        placeholder="Zdrowie"
+        leftSection={<Heart size={14} />}
+        type="number"
+        min={1}
+        max={99999}
+        value={draft.health}
+        onChange={(event) =>
+          setDraft({ ...draft, health: event.currentTarget.value })
+        }
+      />
+      <TextInput
+        className={s.short}
+        aria-label="Inicjatywa"
+        placeholder="Inicjatywa"
+        leftSection={<ListOrdered size={14} />}
+        type="number"
+        min={-99}
+        max={999}
+        value={draft.initiative}
+        onChange={(event) =>
+          setDraft({ ...draft, initiative: event.currentTarget.value })
+        }
+      />
+      <Button
+        type="submit"
+        size="md"
+        variant="light"
+        disabled={!draft.name.trim()}
+      >
+        Dodaj
+      </Button>
+    </form>
   );
 }
 
-function InviteTile({
-  view,
-  onError,
-}: { view: CampaignView; onError: () => void }) {
-  const [copied, setCopied] = useState(false);
-  const [replacing, setReplacing] = useState(false);
-  const link = `${location.origin}/join/${view.inviteCode}`;
+/** Shown while the GM looks at the page as a player. Escape leaves too, unless it closes something open. */
+function PreviewBar({ onLeave }: { onLeave: () => void }) {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !document.querySelector("[role=dialog]"))
+        onLeave();
+    };
+    // Capture: before the open dialog closes itself.
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [onLeave]);
   return (
-    <UiTile
-      title="Zaproś graczy"
-      titleIcon={<Link2 size={18} />}
-      description="Wyślij ten link. Każdy, kto go ma, może dołączyć ze swoją postacią."
-      collapsible={false}
-    >
-      <Group gap="sm" align="flex-end">
-        <TextInput
-          className={s.grow}
-          aria-label="Link z zaproszeniem"
-          readOnly
-          value={link}
-          onFocus={(event) => event.currentTarget.select()}
-        />
-        <Button
-          variant="light"
-          leftSection={copied ? <Check size={16} /> : <Copy size={16} />}
-          onClick={() =>
-            navigator.clipboard
-              .writeText(link)
-              .then(() => setCopied(true))
-              .catch(onError)
-          }
-        >
-          {copied ? "Skopiowano" : "Kopiuj"}
-        </Button>
-        <Button
-          variant="subtle"
-          leftSection={<RefreshCw size={16} />}
-          onClick={() => setReplacing(true)}
-        >
-          Nowy link
-        </Button>
-      </Group>
-      {replacing ? (
-        <ConfirmDialog
-          title="Utworzyć nowy link?"
-          confirm="Utwórz nowy link"
-          onConfirm={() => {
-            setCopied(false);
-            replaceCampaignInvite(view.id).catch(onError);
-          }}
-          onClose={() => setReplacing(false)}
-        >
-          Dotychczasowy link przestanie działać. Gracze, którzy już dołączyli,
-          zostają.
-        </ConfirmDialog>
-      ) : null}
-    </UiTile>
+    <output className={s.preview}>
+      <Text as="span" weight="semibold">
+        Widzisz kampanię jak gracz
+      </Text>
+      <Button size="compact-md" variant="subtle" tone="info" onClick={onLeave}>
+        Wróć do widoku mistrza
+      </Button>
+    </output>
   );
 }
 
 type OpenDialog =
   | { kind: "sheet" | "addStatus" | "remove"; id: string }
-  | { kind: "editStatus"; id: string; status: CampaignStatus }
-  | { kind: "deleteCampaign" };
+  | { kind: "editStatus"; id: string; status: CampaignStatus };
 
 function CampaignContent({
   view,
   campaign,
-}: { view: CampaignView; campaign: LiveCampaign }) {
-  const navigate = useNavigate();
+  onPreview,
+}: {
+  view: CampaignView;
+  campaign: LiveCampaign;
+  /** GM only. */
+  onPreview: () => void;
+}) {
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [failed, setFailed] = useState(false);
   const { combat, participants, bench } = view.state;
   const isGm = view.role === "gm";
+  const settingsUrl = `/campaigns/${view.id}/settings`;
   const closeDialog = () => setDialog(null);
 
-  const send: Send = async (action) => {
-    const ok = await sendCampaignAction(view.id, action);
+  const report = async (request: Promise<boolean>) => {
+    const ok = await request;
     setFailed(!ok);
     return ok;
   };
+  const send: Send = (action) => report(sendCampaignAction(view.id, action));
+  const editResources = (id: string, values: ResourceValues) =>
+    void report(editCampaignResources(view.id, id, values));
 
-  const target =
-    dialog && "id" in dialog
-      ? [...participants, ...bench].find((p) => p.id === dialog.id)
-      : undefined;
+  const target = [...participants, ...bench].find((p) => p.id === dialog?.id);
   const targetName = target ? participantName(view, target) : "";
-  const targetCharacter = view.characters.find(
-    (c) => c.participantId === target?.id,
-  );
   const openCharacter = target && campaign.characters[target.id]?.character;
-
-  const remove = async (id: string) => {
-    if (target && target.kind !== "character") {
-      await send({ type: "removeNpc", participantId: id });
-      return;
-    }
-    try {
-      await campaignApi.removeCharacter(view.id, id);
-      setFailed(false);
-      await refreshCampaignList();
-    } catch {
-      setFailed(true);
-    }
-  };
-  const deleteCampaign = async () => {
-    try {
-      await campaignApi.remove(view.id);
-      await refreshCampaignList();
-      navigate("/campaigns");
-    } catch {
-      setFailed(true);
-    }
-  };
 
   const renderParticipant = (participant: Participant, isBenched = false) => {
     const { id } = participant;
-    const meta = view.characters.find((c) => c.participantId === id);
     const character = campaign.characters[id]?.character;
     return (
       <ParticipantRow
         key={id}
         participant={participant}
         name={participantName(view, participant)}
-        ownerName={meta?.ownerName}
-        isMine={meta?.isMine}
+        isMine={view.characters.some((c) => c.participantId === id && c.isMine)}
         character={character}
         isGm={isGm}
         combat={combat !== null}
         isActive={combat?.activeId === id}
         isBenched={isBenched}
         onSend={(action) => void send(action)}
+        onEditResources={(values) => editResources(id, values)}
         onOpen={character ? () => setDialog({ kind: "sheet", id }) : undefined}
         onAddStatus={() => setDialog({ kind: "addStatus", id })}
         onEditStatus={(status) => setDialog({ kind: "editStatus", id, status })}
@@ -335,28 +245,30 @@ function CampaignContent({
   };
 
   return (
-    <main className={s.page}>
+    <>
       <header className={s.head}>
-        <div>
-          <h1 className={s.title}>{view.name}</h1>
-          <Text color="secondary" size="sm" className={s.gm}>
-            <Crown size={14} aria-hidden />
-            {isGm ? "Prowadzisz tę kampanię" : `Prowadzi ${view.gmName}`}
-          </Text>
+        <h1 className={s.title}>{view.name}</h1>
+        <div className={s.combat}>
+          <CombatControls view={view} send={send} />
         </div>
-        <CombatControls view={view} send={send} />
+        <div className={s.headIcons}>
+          {isGm ? (
+            <IconButton size={40} tooltip="Widok gracza" onClick={onPreview}>
+              <Eye size={18} />
+            </IconButton>
+          ) : null}
+          <IconButton
+            size={40}
+            tooltip="Ustawienia kampanii"
+            component={Link}
+            to={settingsUrl}
+          >
+            <Settings size={18} />
+          </IconButton>
+        </div>
       </header>
 
-      {campaign.offline ? (
-        <Text color="danger" size="sm">
-          Brak połączenia. Widzisz ostatni znany stan.
-        </Text>
-      ) : null}
-      {failed ? (
-        <Text color="danger" size="sm" role="alert">
-          Nie udało się zapisać zmiany. Spróbuj ponownie.
-        </Text>
-      ) : null}
+      <CampaignProblems offline={campaign.offline} failed={failed} />
 
       {participants.length ? (
         <div className={s.order}>
@@ -364,59 +276,58 @@ function CampaignContent({
             {participants.map((participant) => renderParticipant(participant))}
           </ol>
         </div>
-      ) : (
+      ) : null}
+      {view.characters.length ? null : (
         <EmptyState
           framed
           icon={<Users size={30} />}
           title="W kampanii nie ma jeszcze postaci"
+          action={
+            view.inviteCode ? (
+              <Group gap="sm" justify="center">
+                <CopyInviteButton
+                  key={view.inviteCode}
+                  code={view.inviteCode}
+                />
+                <Button variant="subtle" component={Link} to={settingsUrl}>
+                  Ustawienia kampanii
+                </Button>
+              </Group>
+            ) : null
+          }
         >
-          Wyślij graczom link z zaproszeniem. Ich postacie pojawią się tutaj.
+          {isGm
+            ? "Wyślij graczom link z zaproszeniem. Ich postacie pojawią się tutaj."
+            : "Postacie graczy pojawią się tutaj."}
         </EmptyState>
       )}
 
-      {isGm && bench.length ? (
-        <ol className={s.order} aria-label="Pod stołem">
-          {bench.map((participant) => renderParticipant(participant, true))}
-        </ol>
-      ) : null}
-
       {isGm ? (
-        <div className={s.tools}>
-          <AddNpc send={send} />
-          <InviteTile view={view} onError={() => setFailed(true)} />
-        </div>
+        <section className={s.bench}>
+          {bench.length ? (
+            <>
+              <Text color="secondary">Pod stołem</Text>
+              <div className={s.order}>
+                <ol className={s.orderList} aria-label="Pod stołem">
+                  {bench.map((participant) =>
+                    renderParticipant(participant, true),
+                  )}
+                </ol>
+              </div>
+            </>
+          ) : null}
+          <AddCreature send={send} />
+        </section>
       ) : null}
-
-      <Group gap="sm">
-        {isGm ? (
-          <Button
-            variant="subtle"
-            tone="danger"
-            leftSection={<Trash2 size={16} />}
-            onClick={() => setDialog({ kind: "deleteCampaign" })}
-          >
-            Usuń kampanię
-          </Button>
-        ) : (
-          view.characters
-            .filter((c) => c.isMine)
-            .map((c) => (
-              <Button
-                key={c.participantId}
-                variant="subtle"
-                tone="danger"
-                onClick={() =>
-                  setDialog({ kind: "remove", id: c.participantId })
-                }
-              >
-                Opuść kampanię: {c.name}
-              </Button>
-            ))
-        )}
-      </Group>
 
       {dialog?.kind === "sheet" && openCharacter ? (
-        <PartySheetDialog character={openCharacter} onClose={closeDialog} />
+        <PartySheetDialog
+          character={openCharacter}
+          onEdit={
+            isGm ? (values) => editResources(dialog.id, values) : undefined
+          }
+          onClose={closeDialog}
+        />
       ) : null}
       {(dialog?.kind === "addStatus" || dialog?.kind === "editStatus") &&
       target ? (
@@ -429,65 +340,43 @@ function CampaignContent({
       ) : null}
       {dialog?.kind === "remove" && target ? (
         <ConfirmDialog
-          title={`${targetCharacter?.isMine ? "Opuścić kampanię" : "Usunąć"}: ${targetName}?`}
-          confirm={targetCharacter?.isMine ? "Opuść kampanię" : "Usuń"}
-          onConfirm={() => void remove(target.id)}
+          title={`Usunąć: ${targetName}?`}
+          confirm="Usuń"
+          onConfirm={() =>
+            void send({ type: "removeNpc", participantId: target.id })
+          }
           onClose={closeDialog}
         >
-          {target.kind !== "character"
-            ? "Zniknie z listy razem ze swoimi statusami."
-            : "Postać zniknie z kampanii razem ze statusami. Jej karta zostaje na koncie gracza."}
+          Zniknie z listy razem ze swoimi statusami.
         </ConfirmDialog>
       ) : null}
-      {dialog?.kind === "deleteCampaign" ? (
-        <ConfirmDialog
-          title={`Usunąć kampanię ${view.name}?`}
-          confirm="Usuń kampanię"
-          onConfirm={() => void deleteCampaign()}
-          onClose={closeDialog}
-        >
-          Nie da się tego cofnąć. Karty postaci zostają na kontach graczy.
-        </ConfirmDialog>
-      ) : null}
+    </>
+  );
+}
+
+function CampaignScreen({
+  view,
+  campaign,
+}: { view: CampaignView; campaign: LiveCampaign }) {
+  const [preview, setPreview] = useState(false);
+  return (
+    <main className={s.page}>
+      {preview ? <PreviewBar onLeave={() => setPreview(false)} /> : null}
+      <CampaignContent
+        // Open dialogs of one view do not carry over to the other.
+        key={preview ? "player" : "own"}
+        view={preview ? viewForPlayer(view) : view}
+        campaign={campaign}
+        onPreview={() => setPreview(true)}
+      />
     </main>
   );
 }
 
-function LiveCampaignPage({ id }: { id: string }) {
-  const campaign = useCampaign(id);
-  if (campaign?.view)
-    return <CampaignContent view={campaign.view} campaign={campaign} />;
-  if (campaign?.status === "missing")
-    return (
-      <main className={s.page}>
-        <EmptyState
-          framed
-          icon={<Users size={30} />}
-          title="Nie ma takiej kampanii"
-          action={
-            <Button variant="light" component={Link} to="/campaigns">
-              Twoje kampanie
-            </Button>
-          }
-        >
-          Została usunięta albo twojej postaci już w niej nie ma.
-        </EmptyState>
-      </main>
-    );
-  return (
-    <EmberwakeLoader
-      label={
-        campaign?.offline
-          ? "Brak połączenia, próbuję ponownie…"
-          : "Wczytywanie kampanii…"
-      }
-    />
-  );
-}
-
 export function CampaignPage() {
-  const { id = "" } = useParams();
   return (
-    <CampaignGate>{() => <LiveCampaignPage key={id} id={id} />}</CampaignGate>
+    <LiveCampaignGate>
+      {(view, campaign) => <CampaignScreen view={view} campaign={campaign} />}
+    </LiveCampaignGate>
   );
 }

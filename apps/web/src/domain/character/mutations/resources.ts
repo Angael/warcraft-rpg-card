@@ -100,6 +100,20 @@ export const updateOtherResource = (
   });
 
 /**
+ * Whether the extra resource is the player's own one. The class resource (Triumf) sits in the same slot,
+ * but its maximum comes from the rules.
+ */
+export const isCustomOtherResource = (character: Character): boolean => {
+  const { name, max } = character.resources.other;
+  const key = (text = "") => text.trim().toLocaleLowerCase("pl-PL");
+  return (
+    key(name) !== "" &&
+    max > 0 &&
+    key(name) !== key(deriveCharacter(character).resources.classResource.name)
+  );
+};
+
+/**
  * Sets a skill's PU-bought rank. The engine decides which levels that buys or
  * sells (#35 decision 2) and the entry stores them as `boughtLevels`; `rank`
  * keeps the resulting rank for code that still reads the v1 value (stamina

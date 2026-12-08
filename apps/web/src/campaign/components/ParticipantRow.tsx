@@ -1,115 +1,119 @@
 /**
- * Why: one character or NPC of a campaign, in the order of play: initiative, portrait, health, energy and
- * stamina, armor and speed, statuses. Everyone sees the same row; the GM gets the controls on it, a player
- * only the initiative of their own character.
- * Use in: CampaignPage. Keep out: sending actions and dialogs (callers pass handlers).
+ * Why: one character or creature of a campaign, in the order of play: initiative, portrait, name, resources,
+ * armor and speed, statuses. Everyone sees the same row. The GM edits on it what changes during play, a
+ * player only the initiative of their own character.
+ * Use in: CampaignPage. Keep out: sending actions and dialogs (callers pass handlers), rare changes such as
+ * removing a player (CampaignSettingsPage).
  */
-import { characterSubtitle } from "@/components/characters/CharacterRow";
-import { RACE_ART } from "@/components/shared/handbookArt";
 import {
   characterArmor,
   characterSpeed,
 } from "@/domain/character/combatSummary";
 import type { Character } from "@/types/character";
-import { isRaceId } from "@/types/enums";
 import {
   Button,
-  FactStrip,
+  Group,
   IconButton,
   PlainButton,
-  Readout,
+  Popover,
+  Stack,
   Text,
-  type Tone,
+  TextInput,
 } from "@/ui";
-import type {
-  CampaignAction,
-  CampaignStatus,
-  Participant,
-} from "@wrpg/campaign";
 import {
-  Dices,
-  Play,
-  Plus,
-  Skull,
-  Trash2,
-  UserCheck,
-  UserMinus,
-} from "lucide-react";
-import type { ReactNode } from "react";
+  type CampaignAction,
+  type CampaignStatus,
+  MAX_NAME,
+  type Participant,
+  type ResourceValues,
+} from "@wrpg/campaign";
+import { Gauge, ListOrdered, Play, Plus, Shield } from "lucide-react";
+import { useState } from "react";
+import {
+  type ResourceNumbers,
+  combatResources,
+  resourceEdit,
+} from "../characterResources";
+import { IconFact } from "./IconFact";
 import { NumberField } from "./NumberField";
 import s from "./ParticipantRow.module.css";
+import { CharacterPortrait, CreaturePortrait } from "./Portrait";
+import { AddHealth, ResourceValue } from "./ResourceValue";
 import { ConditionMark, EndedStatuses, StatusMark } from "./StatusMark";
 
-function Meter({
-  label,
-  current,
-  max,
-  tone,
-  value = Math.floor(current),
+function CreatureEditor({
+  name,
+  onRename,
+  onRemove,
+  close,
 }: {
-  label: string;
-  current: number;
-  max: number;
-  tone: Tone;
-  /** Instead of the plain number (a field). */
-  value?: ReactNode;
+  name: string;
+  onRename: (name: string) => void;
+  onRemove: () => void;
+  close: () => void;
 }) {
+  const [draft, setDraft] = useState(name);
+  const next = draft.trim();
   return (
-    <Readout
-      className={s.meter}
-      size="sm"
-      label={label}
-      value={value}
-      amount={current}
-      max={Math.floor(max)}
-      tone={tone}
-    />
-  );
-}
-
-function CharacterMeters({ character }: { character: Character }) {
-  const { health, energy, energyName, stamina, other } = character.resources;
-  return (
-    <>
-      <Meter label="Zdrowie" {...health} tone="danger" />
-      <Meter label={energyName.trim() || "Energia"} {...energy} tone="info" />
-      <Meter label="Kondycja" {...stamina} tone="warning" />
-      {other.name.trim() && other.max > 0 ? (
-        <Meter
-          label={other.name}
-          current={other.current}
-          max={other.max}
-          tone="magic"
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (!next) return;
+        if (next !== name) onRename(next);
+        close();
+      }}
+    >
+      <Stack gap="sm">
+        <TextInput
+          label="Nazwa"
+          maxLength={MAX_NAME}
+          value={draft}
+          onChange={(event) => setDraft(event.currentTarget.value)}
         />
-      ) : null}
-    </>
+        <Group justify="space-between" gap="sm">
+          <Button
+            variant="subtle"
+            tone="danger"
+            onClick={() => {
+              close();
+              onRemove();
+            }}
+          >
+            Usuń
+          </Button>
+          <Button type="submit" disabled={!next}>
+            Zapisz
+          </Button>
+        </Group>
+      </Stack>
+    </form>
   );
 }
 
 export interface ParticipantRowProps {
   participant: Participant;
   name: string;
-  /** Who plays it. */
-  ownerName?: string;
   isMine?: boolean;
-  /** Absent for NPCs and until the save is downloaded. */
+  /** Absent for creatures and until the save is downloaded. */
   character?: Character;
   isGm: boolean;
   combat: boolean;
   isActive: boolean;
   isBenched?: boolean;
   onSend: (action: CampaignAction) => void;
+  /** New numbers of a character's resource. */
+  onEditResources: (values: ResourceValues) => void;
   /** Opens the character's sheet. */
   onOpen?: () => void;
   onAddStatus: () => void;
   onEditStatus: (status: CampaignStatus) => void;
+  /** Creatures only. */
   onRemove: () => void;
 }
 
 export function ParticipantRow({
   participant,
   name,
-  ownerName,
   isMine = false,
   character,
   isGm,
@@ -117,135 +121,161 @@ export function ParticipantRow({
   isActive,
   isBenched = false,
   onSend,
+  onEditResources,
   onOpen,
   onAddStatus,
   onEditStatus,
   onRemove,
 }: ParticipantRowProps) {
-  const { id, initiative, inCombat, statuses, ended, health } = participant;
-  const isNpc = participant.kind !== "character";
-  const raceId = character?.raceId;
-  const portrait =
-    character?.characterImageUrl ||
-    (raceId && isRaceId(raceId) ? RACE_ART[raceId].src : "");
+  const { id, kind, initiative, inCombat, statuses, ended, health } =
+    participant;
   const unconscious =
     (character?.resources.health.current ?? health?.current ?? 1) <= 0;
-  const speed = character ? characterSpeed(character) : null;
-  const canRoll = isGm || isMine;
+  const canSetInitiative = isGm || isMine;
+  const setHealth = (next: ResourceNumbers) =>
+    onSend({ type: "updateNpc", participantId: id, health: next });
 
-  const setInitiative = (value: number | null) =>
-    onSend({ type: "setInitiative", participantId: id, initiative: value });
-
-  const identity = (
-    <>
-      <span className={s.portrait} aria-hidden>
-        {portrait ? (
-          <img src={portrait} alt="" loading="lazy" />
-        ) : isNpc ? (
-          <Skull size={22} />
-        ) : (
-          name.charAt(0).toUpperCase()
-        )}
-      </span>
-      <span className={s.identityText}>
-        {isActive ? <span className={s.turn}>Tura</span> : null}
-        <span className={s.name}>{name}</span>
-        <Text as="span" size="xs" color="muted" className={s.sub}>
-          {[
-            character &&
-              `${characterSubtitle(raceId, character.classId)} · poziom ${character.experience.level}`,
-            isNpc ? "Postać mistrza gry" : isMine ? "Twoja postać" : ownerName,
-            inCombat ? null : "poza walką",
-          ]
-            .filter(Boolean)
-            .join(" · ")}
+  const nameText = (
+    <span className={s.nameText}>
+      <span className={s.name}>{name}</span>
+      {inCombat ? null : (
+        <Text as="span" size="sm" color="muted">
+          poza walką
         </Text>
-      </span>
-    </>
+      )}
+    </span>
   );
 
   return (
     <li
       className={s.row}
+      data-gm={isGm || undefined}
+      data-creature={kind !== "character" || undefined}
       data-active={isActive || undefined}
       data-out={!inCombat || undefined}
       aria-current={isActive ? "step" : undefined}
       aria-label={name}
     >
-      <div className={s.initiative}>
-        <Readout
-          label="Inic."
-          value={
-            canRoll ? (
-              <NumberField
-                aria-label={`Inicjatywa: ${name}`}
-                value={initiative}
-                onCommit={setInitiative}
-              />
-            ) : (
-              (initiative ?? "–")
-            )
-          }
-        />
-        {canRoll && speed !== null && initiative === null ? (
-          <IconButton
-            size="sm"
-            tooltip={`Rzuć inicjatywę: 1d20 + ${speed} (Szybkość)`}
-            onClick={() =>
-              setInitiative(1 + Math.floor(Math.random() * 20) + speed)
+      <IconFact
+        icon={ListOrdered}
+        label="Inicjatywa"
+        className={s.initiative}
+        focusable={!canSetInitiative}
+      >
+        {canSetInitiative ? (
+          <NumberField
+            aria-label={`Inicjatywa: ${name}`}
+            value={initiative}
+            onCommit={(value) =>
+              onSend({
+                type: "setInitiative",
+                participantId: id,
+                initiative: value,
+              })
             }
-          >
-            <Dices size={16} />
-          </IconButton>
-        ) : null}
-      </div>
+          />
+        ) : (
+          (initiative ?? "–")
+        )}
+      </IconFact>
 
-      {onOpen ? (
+      {kind === "character" ? (
         <PlainButton
           className={s.identity}
+          disabled={!onOpen}
           onClick={onOpen}
           aria-label={`${name}: pokaż kartę`}
         >
-          {identity}
+          <CharacterPortrait name={name} character={character} />
+          {nameText}
         </PlainButton>
       ) : (
-        <div className={s.identity}>{identity}</div>
-      )}
-
-      <div className={s.meters}>
-        {character ? <CharacterMeters character={character} /> : null}
-        {health ? (
-          <Meter
-            label="Zdrowie"
-            {...health}
-            tone="danger"
-            value={
-              <NumberField
-                aria-label={`Zdrowie: ${name}`}
-                value={health.current}
-                onCommit={(current) => {
-                  if (current !== null)
+        <div className={s.identity}>
+          <CreaturePortrait
+            name={name}
+            kind={kind}
+            onToggleKind={
+              isGm
+                ? () =>
                     onSend({
                       type: "updateNpc",
                       participantId: id,
-                      health: { current, max: health.max },
-                    });
-                }}
-              />
+                      kind: kind === "enemy" ? "npc" : "enemy",
+                    })
+                : undefined
             }
           />
+          {isGm ? (
+            <Popover
+              title={name}
+              placement="bottom-start"
+              focusField
+              trigger={
+                <PlainButton
+                  className={s.rename}
+                  aria-label={`${name}: zmień nazwę lub usuń`}
+                >
+                  {nameText}
+                </PlainButton>
+              }
+            >
+              {(close) => (
+                <CreatureEditor
+                  name={name}
+                  onRename={(next) =>
+                    onSend({ type: "updateNpc", participantId: id, name: next })
+                  }
+                  onRemove={onRemove}
+                  close={close}
+                />
+              )}
+            </Popover>
+          ) : (
+            nameText
+          )}
+        </div>
+      )}
+
+      <div className={s.resources}>
+        {character
+          ? combatResources(character).map((resource) => (
+              <ResourceValue
+                {...resource}
+                key={resource.key}
+                resource={resource.key}
+                owner={name}
+                onEdit={
+                  isGm
+                    ? (next) =>
+                        onEditResources(resourceEdit(character, resource, next))
+                    : undefined
+                }
+              />
+            ))
+          : null}
+        {health ? (
+          <ResourceValue
+            {...health}
+            resource="health"
+            label="Zdrowie"
+            tone="danger"
+            owner={name}
+            onEdit={isGm ? setHealth : undefined}
+          />
+        ) : isGm && kind !== "character" ? (
+          <AddHealth owner={name} onAdd={setHealth} />
         ) : null}
       </div>
 
-      {character && speed !== null ? (
-        <FactStrip className={s.defence}>
-          <Readout
-            size="sm"
-            label="Pancerz"
-            value={characterArmor(character)}
-          />
-          <Readout size="sm" label="Szybkość" value={speed} />
-        </FactStrip>
+      {character ? (
+        <div className={s.defence}>
+          <IconFact icon={Shield} label="Pancerz">
+            {characterArmor(character)}
+          </IconFact>
+          <IconFact icon={Gauge} label="Szybkość">
+            {characterSpeed(character)}
+          </IconFact>
+        </div>
       ) : null}
 
       <div className={s.statuses}>
@@ -274,44 +304,17 @@ export function ParticipantRow({
         ) : null}
       </div>
 
-      {isGm ? (
-        <div className={s.actions}>
-          {combat && !isBenched ? (
-            <IconButton
-              size="sm"
-              tooltip="Daj turę"
-              aria-label={`Daj turę: ${name}`}
-              disabled={isActive || !inCombat}
-              onClick={() => onSend({ type: "setTurn", participantId: id })}
-            >
-              <Play size={16} />
-            </IconButton>
-          ) : null}
-          {isBenched ? null : (
-            <IconButton
-              size="sm"
-              tooltip={inCombat ? "Pomijaj w kolejce" : "Wraca do kolejki"}
-              onClick={() =>
-                onSend({
-                  type: "setInCombat",
-                  participantId: id,
-                  inCombat: !inCombat,
-                })
-              }
-            >
-              {inCombat ? <UserMinus size={16} /> : <UserCheck size={16} />}
-            </IconButton>
-          )}
-          <IconButton
-            size="sm"
-            tone="danger"
-            tooltip={isNpc ? "Usuń" : "Usuń z kampanii"}
-            aria-label={`Usuń: ${name}`}
-            onClick={onRemove}
-          >
-            <Trash2 size={16} />
-          </IconButton>
-        </div>
+      {isGm && combat && !isBenched ? (
+        <IconButton
+          className={s.giveTurn}
+          size={40}
+          tooltip="Daj turę"
+          aria-label={`Daj turę: ${name}`}
+          disabled={isActive || !inCombat}
+          onClick={() => onSend({ type: "setTurn", participantId: id })}
+        >
+          <Play size={16} />
+        </IconButton>
       ) : null}
     </li>
   );
