@@ -66,7 +66,13 @@ const fight: CampaignState = {
   ],
   bench: [
     MOCK_BENCHED_NPC,
-    { ...MOCK_NPC, id: "npc:4", name: "Wilk", initiative: 10 },
+    {
+      ...MOCK_NPC,
+      id: "npc:4",
+      name: "Wilk",
+      initiative: 10,
+      statuses: MOCK_CHARACTER_PARTICIPANT.statuses,
+    },
   ],
 };
 

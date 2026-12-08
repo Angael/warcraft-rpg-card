@@ -24,15 +24,47 @@
   padding-left: 34px;
 }
 
-/* Hidden from players. */
-.row[data-benched] {
-  opacity: 0.75;
-  transition: opacity var(--dur-fast) var(--ease-out);
+/* Registered as colours, so a row under the table can fade them; otherwise they would switch at once. */
+@property --text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: black;
 }
-.row[data-benched]:hover,
-.row[data-benched]:focus-within,
-.row[data-benched]:has([data-open]) {
-  opacity: 1;
+@property --text-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: black;
+}
+
+/* Hidden from players: no surface, less colour, quieter text. Never opacity on text: it must keep a contrast
+ * of 4.5:1. The row in use, also the one in the air (inert), looks normal. */
+.row[data-benched] {
+  transition: 220ms var(--ease-out);
+  transition-property: filter, background-color, --text, --text-muted;
+}
+.row[data-benched] .identity [data-kind],
+.row[data-benched] .statuses > * {
+  transition: 220ms var(--ease-out);
+  transition-property: color, background-color;
+}
+.row[data-benched]:not(:hover, :focus-within, :has([data-open]), [inert] *) {
+  /* A little darker than the usual muted text: here it lies on the page itself. */
+  --text-muted: color-mix(in srgb, var(--text-secondary) 82%, var(--bg-solid));
+  --text: var(--text-muted);
+  background: none;
+  filter: grayscale(0.45);
+
+  /* Their own colours are too light for the page: darkened with the text's. */
+  .identity [data-kind] {
+    color: color-mix(in srgb, var(--kind-tone) 60%, var(--text));
+  }
+  .statuses > * {
+    color: color-mix(
+      in srgb,
+      var(--mark-tone, var(--text)) 35%,
+      var(--text-secondary)
+    );
+  }
 }
 
 /* An even ring and a tint on the whole row. */
@@ -43,7 +75,7 @@
   background: color-mix(in srgb, var(--tone-accent) 16%, var(--bg-solid));
 }
 
-.row[data-out] > :not(.statuses) {
+.row[data-out]:not([data-benched]) > :not(.statuses) {
   opacity: 0.55;
 }
 
@@ -181,5 +213,13 @@ button.identity:hover:enabled .name,
   .row[data-gm][data-creature] .statuses {
     grid-area: 2 / 1 / auto / -1;
     margin-left: calc(25% + 14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row[data-benched],
+  .row[data-benched] .identity [data-kind],
+  .row[data-benched] .statuses > * {
+    transition: none;
   }
 }

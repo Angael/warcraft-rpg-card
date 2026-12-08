@@ -33,7 +33,9 @@
   touch-action: none;
   -webkit-touch-callout: none;
 }
-.handle:hover {
+/* The row in the air is inert, so it has no :hover: its handle looks held until the row lands. */
+.handle:hover,
+.lifted .handle {
   color: var(--text);
   background: var(--bg-hover);
 }
@@ -44,7 +46,7 @@
   border: 1px dashed var(--tone-accent);
   box-shadow: none;
   background: color-mix(in srgb, var(--tone-accent) 8%, transparent);
-  opacity: 1;
+  filter: none;
 }
 .slot.slot.slot > * {
   opacity: 0;
@@ -110,27 +112,33 @@
   cursor: grabbing;
 }
 
+/* No transform here: dnd-kit measures this box to find where the row lands, and would miss by the difference. */
 .lifted {
   position: relative;
   container: order / inline-size;
   border-radius: 14px;
-  background: var(--bg-solid);
   box-shadow: var(--shadow-float);
-  transform: scale(1.008);
-  transition: 160ms var(--ease-out);
-  transition-property: transform, background-color, box-shadow;
+  transition: box-shadow 160ms var(--ease-out);
   animation: lift 160ms var(--ease-out);
 }
 @keyframes lift {
   from {
     box-shadow: none;
-    transform: none;
   }
 }
-/* See-through, but what is under it must not mix with its text. */
-.lifted[data-hidden] {
-  background: color-mix(in srgb, var(--bg-solid) 45%, transparent);
-  backdrop-filter: blur(5px);
+/* Only the surface is see-through, the row's own text stays solid. On landing the surface fills up again. */
+.liftedRow {
+  transition: background-color 160ms var(--ease-out);
+}
+.overlay:not(.landing) .liftedRow.liftedRow {
+  background: color-mix(in srgb, var(--bg-solid) 55%, transparent);
+}
+.overlay:not(.landing) .liftedRow.liftedRow[data-active] {
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--tone-accent) 16%, var(--bg-solid)) 55%,
+    transparent
+  );
 }
 
 .hint {
@@ -151,7 +159,6 @@
 
 .landing .lifted {
   box-shadow: none;
-  transform: none;
 }
 .landing .hint {
   opacity: 0;
@@ -160,6 +167,7 @@
 @media (prefers-reduced-motion: reduce) {
   .empty,
   .lifted,
+  .liftedRow,
   .hint {
     animation: none;
     transition: none;

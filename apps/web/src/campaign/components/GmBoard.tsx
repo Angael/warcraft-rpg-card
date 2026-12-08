@@ -394,14 +394,11 @@ export function GmBoard({
         dropAnimation={lessMotion() ? null : DROP}
       >
         {dragged && place ? (
-          <div
-            className={s.lifted}
-            data-hidden={place.to === "bench" || undefined}
-            inert
-          >
+          <div className={s.lifted} inert>
             <ol className={s.list}>
               {renderRow(dragged, {
                 isBenched: place.to === "bench",
+                className: s.liftedRow,
                 handle: <Handle name="" />,
                 onTogglePlace:
                   dragged.kind === "character" ? undefined : () => {},
