@@ -1,3 +1,4 @@
+import { serveStatic } from "@hono/bun";
 /**
  * Why: the HTTP surface for Google sign-in, cookie sessions, per-user character CRUD,
  * admin access to every user's characters (emails listed in ADMIN_EMAILS), and (in production) the built SPA with an index.html fallback.
@@ -5,7 +6,6 @@
  * Keep out: SQL (src/db.ts) and token crypto (src/google.ts).
  */
 import { type Context, Hono } from "hono";
-import { serveStatic } from "hono/bun";
 import { compress } from "hono/compress";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import {
