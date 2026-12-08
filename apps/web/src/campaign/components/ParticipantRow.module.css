@@ -129,26 +129,29 @@ button.identity:hover .name {
   gap: 2px;
 }
 
+/* Only the first line is a template: the lines below exist only when the row has something for them. */
+.statuses:empty,
+.meters:empty {
+  display: none;
+}
+
 @container order (max-width: 1180px) {
   .row {
-    grid-template-areas:
-      "initiative identity meters defence"
-      ". statuses statuses actions";
+    grid-template-areas: "initiative identity meters defence";
     grid-template-columns: auto minmax(160px, 1fr) minmax(240px, 1.3fr) auto;
   }
+  .statuses {
+    grid-area: 2 / 2 / auto / 4;
+  }
   .actions {
+    grid-area: 2 / 4;
     justify-content: flex-end;
   }
 }
 
 @container order (max-width: 760px) {
   .row {
-    grid-template-areas:
-      "initiative identity"
-      "meters meters"
-      "defence defence"
-      "statuses statuses"
-      "actions actions";
+    grid-template-areas: "initiative identity";
     grid-template-columns: auto minmax(0, 1fr);
     gap: 12px;
     padding: 12px;
@@ -156,9 +159,11 @@ button.identity:hover .name {
   .initiative {
     width: auto;
   }
-  .meters:empty,
-  .statuses:empty {
-    display: none;
+  .meters,
+  .defence,
+  .statuses,
+  .actions {
+    grid-area: auto / 1 / auto / -1;
   }
   .actions {
     justify-content: space-between;
