@@ -1,4 +1,3 @@
-import { PlainButton, type PlainButtonProps, cx } from "@/ui";
 /**
  * Why: the GM's campaign board: the table (order of play, seen by everyone) and under it the bench ("Pod
  * stołem": creatures the players do not see yet), with rows dragged by a handle inside and between them.
@@ -7,6 +6,7 @@ import { PlainButton, type PlainButtonProps, cx } from "@/ui";
  * Use in: CampaignPage for the GM. Players get a plain list, without any of this.
  * Keep out: what a row shows (ParticipantRow) and sending the action (callers pass `onPlace`).
  */
+import { PlainButton, type PlainButtonProps, cx } from "@/ui";
 import {
   type Announcements,
   type CollisionDetection,
