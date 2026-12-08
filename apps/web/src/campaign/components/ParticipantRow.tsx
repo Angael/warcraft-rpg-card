@@ -266,6 +266,7 @@ export function ParticipantRow({
         <EndedStatuses names={ended} />
         {isGm ? (
           <Button
+            className={s.addStatus}
             size="compact-sm"
             variant="subtle"
             leftSection={<Plus size={13} />}

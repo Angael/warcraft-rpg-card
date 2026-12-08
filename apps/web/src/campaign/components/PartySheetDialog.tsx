@@ -155,6 +155,7 @@ export function PartySheetDialog({
         </Text>
         <Segmented
           aria-label="Część karty"
+          style={{ alignSelf: "flex-start" }}
           value={tab}
           options={TABS}
           onChange={setTab}

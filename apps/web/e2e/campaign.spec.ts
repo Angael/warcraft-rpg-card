@@ -89,7 +89,10 @@ test("a GM runs a fight for two players", async ({
 
   await gm.getByRole("button", { name: `Dodaj status: ${sali}` }).click();
   await gm.getByRole("radio", { name: "Ogłuszenie", exact: true }).check();
-  await gm.screenshot({ path: testInfo.outputPath("status.png") });
+  await gm.screenshot({
+    animations: "disabled",
+    path: testInfo.outputPath("status.png"),
+  });
   await gm.getByRole("button", { name: "Nadaj status" }).click();
 
   // The other player sees the enemy and the status, but not the enemy's health.
@@ -113,7 +116,10 @@ test("a GM runs a fight for two players", async ({
   await expect(strip).toContainText("Ogłuszenie");
   await gm.getByRole("button", { name: "Zakończ turę" }).click();
   await expect(strip).toContainText("Twoja tura!");
-  await player.screenshot({ path: testInfo.outputPath("strip.png") });
+  await player.screenshot({
+    animations: "disabled",
+    path: testInfo.outputPath("strip.png"),
+  });
   await strip.getByRole("button", { name: "Zakończ turę" }).click();
   await expect(strip).toContainText("Minęło: Ogłuszenie");
   await expect(
@@ -132,25 +138,42 @@ test("a GM runs a fight for two players", async ({
   await expect(row).toContainText(`${before}/`);
   await player.getByRole("button", { name: "Zdrowie −1" }).click();
   await expect(row).toContainText(`${before - 1}/`);
-  await player.screenshot({ path: testInfo.outputPath("sheet.png") });
+  await player.screenshot({
+    animations: "disabled",
+    path: testInfo.outputPath("sheet.png"),
+  });
 
   // A player opens another's character: abilities yes, private notes no.
   await other.getByRole("button", { name: `${sali}: pokaż kartę` }).click();
   const sheet = other.getByRole("dialog", { name: sali });
   await expect(sheet.getByText("Cechy")).toBeVisible();
-  await other.screenshot({ path: testInfo.outputPath("party-stats.png") });
+  await other.screenshot({
+    animations: "disabled",
+    path: testInfo.outputPath("party-stats.png"),
+  });
   await sheet.getByRole("radio", { name: "Umiejętności" }).check();
-  await other.screenshot({ path: testInfo.outputPath("party-skills.png") });
+  await other.screenshot({
+    animations: "disabled",
+    path: testInfo.outputPath("party-skills.png"),
+  });
   await sheet.getByRole("radio", { name: "Zdolności" }).check();
   await expect(sheet.getByRole("article").first()).toBeVisible();
   await expect(
     sheet.getByRole("button", { name: "Dodaj notatkę" }),
   ).toHaveCount(0);
-  await other.screenshot({ path: testInfo.outputPath("party-sheet.png") });
+  await other.screenshot({
+    animations: "disabled",
+    path: testInfo.outputPath("party-sheet.png"),
+  });
   await other.keyboard.press("Escape");
 
-  await gm.screenshot({ path: testInfo.outputPath("gm.png"), fullPage: true });
+  await gm.screenshot({
+    animations: "disabled",
+    path: testInfo.outputPath("gm.png"),
+    fullPage: true,
+  });
   await other.screenshot({
+    animations: "disabled",
     path: testInfo.outputPath("player.png"),
     fullPage: true,
   });

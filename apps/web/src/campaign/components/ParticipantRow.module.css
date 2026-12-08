@@ -44,16 +44,7 @@
   text-align: left;
 }
 
-button.identity:hover .turn {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--text-link);
-}
-
-.name {
+button.identity:hover .name {
   text-decoration: underline;
 }
 
@@ -81,6 +72,15 @@ button.identity:hover .turn {
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+.turn {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text-link);
 }
 
 .name {
@@ -116,6 +116,11 @@ button.identity:hover .turn {
   align-items: center;
   gap: 4px 16px;
   min-width: 0;
+}
+
+/* Lines its label up with the statuses; the padding is only for the hover box. */
+.addStatus {
+  margin-inline: -10px;
 }
 
 .actions {
