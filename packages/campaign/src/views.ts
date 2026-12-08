@@ -1,5 +1,5 @@
-/** What the campaign API answers with. */
-import type { CampaignState } from "./state.ts";
+/** Campaign API response types and the player preview used by the web app. */
+import { type CampaignState, stateForPlayers } from "./state.ts";
 
 export type CampaignRole = "gm" | "player";
 
@@ -41,3 +41,17 @@ export interface CampaignInvite {
   name: string;
   gmName: string;
 }
+
+/** Shows the campaign as a player who owns no characters. */
+export const viewForPlayer = ({
+  inviteCode: _inviteCode,
+  ...view
+}: CampaignView): CampaignView => ({
+  ...view,
+  role: "player",
+  state: stateForPlayers(view.state),
+  characters: view.characters.map((character) => ({
+    ...character,
+    isMine: false,
+  })),
+});

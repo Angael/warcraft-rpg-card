@@ -48,6 +48,8 @@ const characterUrl = (id: string, participantId: string) =>
 export const campaignApi = {
   list: () => json<CampaignSummary[]>(""),
   create: (name: string) => json<CampaignView>("", "POST", { name }),
+  rename: (id: string, name: string) =>
+    json<CampaignView>(url(id), "PATCH", { name }),
   get: (id: string) => json<CampaignView>(url(id)),
   remove: (id: string) => request(url(id), "DELETE"),
   act: (id: string, action: CampaignAction) =>

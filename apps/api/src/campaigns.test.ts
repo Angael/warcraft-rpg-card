@@ -163,10 +163,32 @@ test("the GM runs the fight; a player ends only their own turn; enemy health is 
   const { gm, ala, olek, id, sali, dalinar } = await table();
   await gm.act(id, {
     type: "addNpc",
+    kind: "enemy",
     name: "Ork",
     initiative: null,
     maxHealth: 20,
   });
+  const gmState = (await gm.campaign(id)).state;
+  expect(gmState.bench).toHaveLength(1);
+  const enemy = gmState.bench[0]!;
+  expect(enemy.name).toBe("Ork");
+  const playerState = (await ala.campaign(id)).state;
+  expect(playerState.bench).toEqual([]);
+  expect(playerState.participants.map((p) => p.id)).toEqual([sali, dalinar]);
+  expect(
+    (
+      await gm.act(id, {
+        type: "place",
+        participantId: enemy.id,
+        to: "table",
+        beforeId: null,
+      })
+    ).status,
+  ).toBe(200);
+  const visible = (await ala.campaign(id)).state.participants[2];
+  expect(visible?.name).toBe("Ork");
+  expect(visible).not.toHaveProperty("health");
+
   expect((await ala.act(id, { type: "startCombat" })).status).toBe(403);
   expect((await gm.act(id, { type: "startCombat" })).status).toBe(200);
   const turn = { type: "endTurn", round: 1, activeId: sali } as const;
@@ -215,4 +237,38 @@ test("deleting a campaign is the GM's and leaves the characters", async () => {
   expect((await gm.request(`campaigns/${id}`, "DELETE")).status).toBe(204);
   expect((await ala.request(`campaigns/${id}`)).status).toBe(404);
   expect((await ala.request("characters/sali")).status).toBe(200);
+});
+
+test("only the GM can rename the campaign, using the same name rules as create", async () => {
+  const { gm, ala, stranger, id } = await table();
+  const path = `campaigns/${id}`;
+  expect((await ala.request(path, "PATCH", { name: "Zmiana" })).status).toBe(
+    403,
+  );
+  expect(
+    (await stranger.request(path, "PATCH", { name: "Zmiana" })).status,
+  ).toBe(404);
+  const bad = await gm.request(path, "PATCH", { name: " " });
+  expect(bad.status).toBe(400);
+  expect(await bad.json()).toEqual({ error: "bad name" });
+
+  const before = await gm.campaign(id);
+  const stream = await ala.request(`${path}/events`);
+  const reader = stream.body!.getReader();
+  try {
+    await reader.read();
+    const res = await gm.request(path, "PATCH", { name: "  Nowa wyprawa  " });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      ...before,
+      name: "Nowa wyprawa",
+      version: before.version + 1,
+    });
+    expect(new TextDecoder().decode((await reader.read()).value)).toContain(
+      "event: changed",
+    );
+    expect((await ala.campaign(id)).name).toBe("Nowa wyprawa");
+  } finally {
+    await reader.cancel();
+  }
 });

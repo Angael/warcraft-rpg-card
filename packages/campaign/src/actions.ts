@@ -1,9 +1,6 @@
 /**
- * Why: every change of a campaign's state goes through one action: parsed from untrusted JSON, checked
- * against who asks, then applied by a pure function.
- * The GM may do everything; a player may end their own character's turn and set its initiative.
- * Use in: the API's action route. The web app uses only the types.
- * Keep out: membership (joining, leaving) and the campaign's name or invite, which are not state.
+ * Parses campaign actions, checks permissions and applies turn and bench changes.
+ * Use in the API action route and the web app's optimistic updates.
  */
 import {
   type CampaignState,
@@ -15,6 +12,8 @@ import {
   withParticipants,
 } from "./state.ts";
 
+type NpcKind = Exclude<Participant["kind"], "character">;
+
 export type CampaignAction =
   | { type: "startCombat" }
   | { type: "endCombat" }
@@ -22,8 +21,12 @@ export type CampaignAction =
   | { type: "endTurn"; round: number; activeId: string }
   | { type: "setTurn"; participantId: string }
   | { type: "setInitiative"; participantId: string; initiative: number | null }
-  | { type: "sortByInitiative" }
-  | { type: "move"; participantId: string; by: -1 | 1 }
+  | {
+      type: "place";
+      participantId: string;
+      to: "table" | "bench";
+      beforeId: string | null;
+    }
   | { type: "setInCombat"; participantId: string; inCombat: boolean }
   | {
       type: "addStatus";
@@ -43,11 +46,18 @@ export type CampaignAction =
   | { type: "removeStatus"; participantId: string; statusId: string }
   | {
       type: "addNpc";
+      kind: NpcKind;
       name: string;
       initiative: number | null;
       maxHealth: number | null;
     }
-  | { type: "setNpcHealth"; participantId: string; current: number }
+  | {
+      type: "updateNpc";
+      participantId: string;
+      name?: string;
+      kind?: NpcKind;
+      health?: NonNullable<Participant["health"]> | null;
+    }
   | { type: "removeNpc"; participantId: string };
 
 export const MAX_NAME = 60;
@@ -65,6 +75,19 @@ const text = (value: unknown, max: number): value is string =>
   typeof value === "string" && value.length <= max;
 const isName = (value: unknown): value is string =>
   text(value, MAX_NAME) && value.trim() !== "";
+const npcName = (value: unknown) => {
+  const name = typeof value === "string" ? value.trim() : "";
+  return isName(name) ? name : null;
+};
+const isNpcKind = (value: unknown): value is NpcKind =>
+  value === "npc" || value === "enemy";
+const isHealth = (
+  value: unknown,
+): value is NonNullable<Participant["health"]> =>
+  !!value &&
+  typeof value === "object" &&
+  int((value as Json).max, 1, 99_999) &&
+  int((value as Json).current, -99_999, 99_999);
 const isTurns = (value: unknown): value is number | null =>
   value === null || int(value, 1, MAX_TURNS);
 const isInitiative = (value: unknown): value is number | null =>
@@ -78,23 +101,26 @@ export const parseAction = (body: unknown): CampaignAction | null => {
   switch (type) {
     case "startCombat":
     case "endCombat":
-    case "sortByInitiative":
       return { type };
     case "endTurn":
       return int(a.round, 1, Number.MAX_SAFE_INTEGER) && text(a.activeId, 200)
         ? { type, round: a.round, activeId: a.activeId }
         : null;
-    case "addNpc":
-      return isName(a.name) &&
+    case "addNpc": {
+      const name = npcName(a.name);
+      return name &&
+        isNpcKind(a.kind) &&
         isInitiative(a.initiative) &&
         (a.maxHealth === null || int(a.maxHealth, 1, 99_999))
         ? {
             type,
-            name: a.name.trim(),
+            name,
+            kind: a.kind,
             initiative: a.initiative,
             maxHealth: a.maxHealth,
           }
         : null;
+    }
   }
   const { participantId } = a;
   if (!text(participantId, 200)) return null;
@@ -106,18 +132,35 @@ export const parseAction = (body: unknown): CampaignAction | null => {
       return isInitiative(a.initiative)
         ? { type, participantId, initiative: a.initiative }
         : null;
-    case "move":
-      return a.by === 1 || a.by === -1
-        ? { type, participantId, by: a.by }
+    case "place":
+      return (a.to === "table" || a.to === "bench") &&
+        (a.beforeId === null || text(a.beforeId, 200))
+        ? { type, participantId, to: a.to, beforeId: a.beforeId }
         : null;
     case "setInCombat":
       return typeof a.inCombat === "boolean"
         ? { type, participantId, inCombat: a.inCombat }
         : null;
-    case "setNpcHealth":
-      return int(a.current, -99_999, 99_999)
-        ? { type, participantId, current: a.current }
-        : null;
+    case "updateNpc": {
+      const { kind, health } = a;
+      const name = a.name === undefined ? undefined : npcName(a.name);
+      if (
+        (name === undefined && kind === undefined && health === undefined) ||
+        name === null ||
+        (kind !== undefined && !isNpcKind(kind)) ||
+        (health !== undefined && health !== null && !isHealth(health))
+      )
+        return null;
+      return {
+        type,
+        participantId,
+        ...(name === undefined ? {} : { name }),
+        ...(kind === undefined ? {} : { kind }),
+        ...(health === undefined
+          ? {}
+          : { health: health && { current: health.current, max: health.max } }),
+      };
+    }
     case "removeStatus":
       return text(a.statusId, 100)
         ? { type, participantId, statusId: a.statusId }
@@ -168,40 +211,48 @@ export const applyAction = (
   action: CampaignAction,
   newId: () => string,
 ): CampaignState => {
-  const { combat, participants } = state;
+  const { combat, participants, bench } = state;
   const update = (
     id: string,
     change: (participant: Participant) => Participant,
+    tableOnly = false,
   ): CampaignState => {
-    const target = participants.find((p) => p.id === id);
+    const onTable = participants.some((p) => p.id === id);
+    if (!onTable && tableOnly) return state;
+    const list = onTable ? participants : bench;
+    const target = list.find((p) => p.id === id);
     const changed = target && change(target);
     if (!changed || changed === target) return state;
-    return withParticipants(
-      state,
-      participants.map((p) => (p === target ? changed : p)),
-    );
+    const next = list.map((p) => (p === target ? changed : p));
+    return onTable ? withParticipants(state, next) : { ...state, bench: next };
   };
 
   switch (action.type) {
     case "startCombat": {
-      const first = participants.find((p) => p.inCombat);
-      if (combat || !first) return state;
+      if (combat) return state;
+      const sorted = [...participants].sort(byInitiative);
+      const first = sorted.find((p) => p.inCombat);
+      if (!first) return state;
       return {
-        participants: participants.map((p) => ({ ...p, ended: [] })),
+        ...state,
+        participants: sorted.map((p) => ({ ...p, ended: [] })),
         combat: { round: 1, activeId: first.id },
       };
     }
-    case "endCombat":
+    case "endCombat": {
       if (!combat) return state;
+      // Initiative is rolled again for every fight.
+      const reset = (p: Participant): Participant => ({
+        ...p,
+        initiative: null,
+        ended: [],
+      });
       return {
         combat: null,
-        // Initiative is rolled again for every fight.
-        participants: participants.map((p) => ({
-          ...p,
-          initiative: null,
-          ended: [],
-        })),
+        participants: participants.map(reset),
+        bench: bench.map(reset),
       };
+    }
     case "endTurn":
       return combat?.round === action.round &&
         combat.activeId === action.activeId
@@ -217,23 +268,46 @@ export const applyAction = (
         ...p,
         initiative: action.initiative,
       }));
-    case "sortByInitiative":
-      return { ...state, participants: [...participants].sort(byInitiative) };
-    case "move": {
-      const from = participants.findIndex((p) => p.id === action.participantId);
-      const other = participants[from + action.by];
-      const moved = participants[from];
-      if (!moved || !other) return state;
-      const next = [...participants];
-      next[from] = other;
-      next[from + action.by] = moved;
-      return { ...state, participants: next };
+    case "place": {
+      const { participantId, to, beforeId } = action;
+      if (beforeId === participantId) return state;
+      const onTable = participants.find((p) => p.id === participantId);
+      const moved = onTable ?? bench.find((p) => p.id === participantId);
+      if (!moved || (to === "bench" && moved.kind === "character"))
+        return state;
+
+      const target = to === "table" ? participants : bench;
+      const next = target.filter((p) => p !== moved);
+      const before = next.findIndex((p) => p.id === beforeId);
+      next.splice(before < 0 ? next.length : before, 0, moved);
+      if (
+        next.length === target.length &&
+        next.every((p, i) => p === target[i])
+      )
+        return state;
+
+      if (to === "table") {
+        const updated = withParticipants(state, next);
+        return onTable
+          ? updated
+          : { ...updated, bench: bench.filter((p) => p !== moved) };
+      }
+      const updated = onTable
+        ? withParticipants(
+            state,
+            participants.filter((p) => p !== moved),
+          )
+        : state;
+      return { ...updated, bench: next };
     }
     case "setInCombat":
-      return update(action.participantId, (p) =>
-        p.inCombat === action.inCombat
-          ? p
-          : { ...p, inCombat: action.inCombat },
+      return update(
+        action.participantId,
+        (p) =>
+          p.inCombat === action.inCombat
+            ? p
+            : { ...p, inCombat: action.inCombat },
+        true,
       );
     case "addStatus": {
       const { type: _type, participantId, ...status } = action;
@@ -266,15 +340,19 @@ export const applyAction = (
         statuses: p.statuses.filter(({ id }) => id !== action.statusId),
       }));
     case "addNpc":
-      if (participants.filter((p) => p.kind === "npc").length >= MAX_NPCS)
+      if (
+        bench.length +
+          participants.filter((p) => p.kind !== "character").length >=
+        MAX_NPCS
+      )
         return state;
       return {
         ...state,
-        participants: [
-          ...participants,
+        bench: [
+          ...bench,
           {
             id: `npc:${newId()}`,
-            kind: "npc",
+            kind: action.kind,
             name: action.name,
             initiative: action.initiative,
             inCombat: true,
@@ -288,24 +366,35 @@ export const applyAction = (
           },
         ],
       };
-    case "setNpcHealth":
-      return update(action.participantId, (p) =>
-        p.health
-          ? {
-              ...p,
-              health: {
-                ...p.health,
-                current: Math.min(action.current, p.health.max),
-              },
-            }
-          : p,
-      );
-    case "removeNpc":
-      return withParticipants(
-        state,
-        participants.filter(
-          (p) => p.kind !== "npc" || p.id !== action.participantId,
-        ),
-      );
+    case "updateNpc":
+      return update(action.participantId, (p) => {
+        if (p.kind === "character") return p;
+        const { name, kind, health } = action;
+        const { health: previousHealth, ...rest } = p;
+        const nextHealth =
+          health === undefined
+            ? previousHealth
+            : health && {
+                ...health,
+                current: Math.min(health.current, health.max),
+              };
+        return {
+          ...rest,
+          ...(name === undefined ? {} : { name }),
+          ...(kind === undefined ? {} : { kind }),
+          ...(nextHealth ? { health: nextHealth } : {}),
+        };
+      });
+    case "removeNpc": {
+      const keep = (p: Participant) =>
+        p.id !== action.participantId || p.kind === "character";
+      const table = participants.filter(keep);
+      if (table.length !== participants.length)
+        return withParticipants(state, table);
+      const nextBench = bench.filter(keep);
+      return nextBench.length === bench.length
+        ? state
+        : { ...state, bench: nextBench };
+    }
   }
 };

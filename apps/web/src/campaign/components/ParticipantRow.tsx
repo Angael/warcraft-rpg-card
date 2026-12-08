@@ -27,8 +27,6 @@ import type {
   Participant,
 } from "@wrpg/campaign";
 import {
-  ArrowDown,
-  ArrowUp,
   Dices,
   Play,
   Plus,
@@ -99,8 +97,7 @@ export interface ParticipantRowProps {
   isGm: boolean;
   combat: boolean;
   isActive: boolean;
-  isFirst: boolean;
-  isLast: boolean;
+  isBenched?: boolean;
   onSend: (action: CampaignAction) => void;
   /** Opens the character's sheet. */
   onOpen?: () => void;
@@ -118,8 +115,7 @@ export function ParticipantRow({
   isGm,
   combat,
   isActive,
-  isFirst,
-  isLast,
+  isBenched = false,
   onSend,
   onOpen,
   onAddStatus,
@@ -127,7 +123,7 @@ export function ParticipantRow({
   onRemove,
 }: ParticipantRowProps) {
   const { id, initiative, inCombat, statuses, ended, health } = participant;
-  const isNpc = participant.kind === "npc";
+  const isNpc = participant.kind !== "character";
   const raceId = character?.raceId;
   const portrait =
     character?.characterImageUrl ||
@@ -230,9 +226,9 @@ export function ParticipantRow({
                 onCommit={(current) => {
                   if (current !== null)
                     onSend({
-                      type: "setNpcHealth",
+                      type: "updateNpc",
                       participantId: id,
-                      current,
+                      health: { current, max: health.max },
                     });
                 }}
               />
@@ -280,7 +276,7 @@ export function ParticipantRow({
 
       {isGm ? (
         <div className={s.actions}>
-          {combat ? (
+          {combat && !isBenched ? (
             <IconButton
               size="sm"
               tooltip="Daj turę"
@@ -291,37 +287,21 @@ export function ParticipantRow({
               <Play size={16} />
             </IconButton>
           ) : null}
-          <IconButton
-            size="sm"
-            tooltip="Wyżej w kolejce"
-            aria-label={`Wyżej: ${name}`}
-            disabled={isFirst}
-            onClick={() => onSend({ type: "move", participantId: id, by: -1 })}
-          >
-            <ArrowUp size={16} />
-          </IconButton>
-          <IconButton
-            size="sm"
-            tooltip="Niżej w kolejce"
-            aria-label={`Niżej: ${name}`}
-            disabled={isLast}
-            onClick={() => onSend({ type: "move", participantId: id, by: 1 })}
-          >
-            <ArrowDown size={16} />
-          </IconButton>
-          <IconButton
-            size="sm"
-            tooltip={inCombat ? "Pomijaj w kolejce" : "Wraca do kolejki"}
-            onClick={() =>
-              onSend({
-                type: "setInCombat",
-                participantId: id,
-                inCombat: !inCombat,
-              })
-            }
-          >
-            {inCombat ? <UserMinus size={16} /> : <UserCheck size={16} />}
-          </IconButton>
+          {isBenched ? null : (
+            <IconButton
+              size="sm"
+              tooltip={inCombat ? "Pomijaj w kolejce" : "Wraca do kolejki"}
+              onClick={() =>
+                onSend({
+                  type: "setInCombat",
+                  participantId: id,
+                  inCombat: !inCombat,
+                })
+              }
+            >
+              {inCombat ? <UserMinus size={16} /> : <UserCheck size={16} />}
+            </IconButton>
+          )}
           <IconButton
             size="sm"
             tone="danger"

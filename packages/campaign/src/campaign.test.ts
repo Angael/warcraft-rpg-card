@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   type CampaignAction,
   type CampaignState,
+  type CampaignView,
   EMPTY_CAMPAIGN_STATE,
   applyAction,
   isAllowed,
@@ -10,6 +11,7 @@ import {
   stateForPlayers,
   syncCharacters,
   turnsUntil,
+  viewForPlayer,
 } from "./index.ts";
 
 let ids = 0;
@@ -84,23 +86,201 @@ test("the turn passes on when the one on turn leaves, also around the end of the
   assert.equal(syncCharacters(started, []).combat, null);
 });
 
-test("initiative sorts high to low, characters before NPCs on a tie, unrolled last", () => {
+const addNpc = (
+  name: string,
+  kind: "npc" | "enemy" = "enemy",
+): CampaignAction => ({
+  type: "addNpc",
+  kind,
+  name,
+  initiative: 15,
+  maxHealth: 20,
+});
+const place = (
+  participantId: string,
+  to: "table" | "bench",
+  beforeId: string | null = null,
+): CampaignAction => ({ type: "place", participantId, to, beforeId });
+const updateNpc = (
+  participantId: string,
+  fields: Omit<
+    Extract<CampaignAction, { type: "updateNpc" }>,
+    "type" | "participantId"
+  >,
+): CampaignAction => ({ type: "updateNpc", participantId, ...fields });
+const order = (state: CampaignState) => state.participants.map((p) => p.id);
+
+test("combat starts in initiative order, with tied characters first and unrolled participants last", () => {
+  const prepared = run(party, addNpc("Ork"), addNpc("Zwiadowca", "npc"));
+  const [enemy, npc] = prepared.bench;
+  assert.ok(enemy && npc);
   const state = run(
-    party,
-    { type: "addNpc", name: "Ork", initiative: 15, maxHealth: 20 },
+    prepared,
+    place(enemy.id, "table", "a"),
+    place(npc.id, "table", "a"),
     { type: "setInitiative", participantId: "b", initiative: 15 },
     { type: "setInitiative", participantId: "c", initiative: 20 },
-    { type: "sortByInitiative" },
+    { type: "setInCombat", participantId: "c", inCombat: false },
+    { type: "startCombat" },
   );
-  assert.deepEqual(
-    state.participants.map((p) => p.name ?? p.id),
-    ["c", "b", "Ork", "a"],
+  assert.deepEqual(order(state), ["c", "b", enemy.id, npc.id, "a"]);
+  assert.deepEqual(state.combat, { round: 1, activeId: "b" });
+});
+
+test("place reorders the table and keeps the current turn and initiative", () => {
+  const state = run(started, {
+    type: "setInitiative",
+    participantId: "c",
+    initiative: 15,
+  });
+  const first = run(state, place("c", "table", "a"));
+  assert.deepEqual(order(first), ["c", "a", "b"]);
+  assert.equal(first.combat, state.combat);
+  assert.equal(of(first, "c").initiative, 15);
+  assert.equal(run(first, place("c", "table", "a")), first);
+  assert.equal(run(first, place("c", "table", "c")), first);
+  assert.equal(run(first, place("c", "bench")), first);
+  assert.equal(run(first, place("missing", "table")), first);
+  assert.deepEqual(order(run(first, place("c", "table"))), ["a", "b", "c"]);
+  assert.deepEqual(order(run(first, place("c", "table", "missing"))), [
+    "a",
+    "b",
+    "c",
+  ]);
+});
+
+test("place moves creatures between lists and passes the turn when the active creature leaves", () => {
+  const prepared = run(started, addNpc("Ork"));
+  const [enemy] = prepared.bench;
+  assert.ok(enemy);
+  assert.equal(prepared.participants, started.participants);
+  const seated = run(prepared, place(enemy.id, "table", "b"));
+  assert.deepEqual(order(seated), ["a", enemy.id, "b", "c"]);
+  assert.deepEqual(seated.bench, []);
+  const onTurn = endTurn(seated);
+  assert.equal(onTurn.combat?.activeId, enemy.id);
+  const moved = run(onTurn, place(enemy.id, "bench"));
+  assert.deepEqual(order(moved), ["a", "b", "c"]);
+  assert.deepEqual(moved.bench, [enemy]);
+  assert.deepEqual(moved.combat, { round: 1, activeId: "b" });
+  assert.equal(
+    run(syncCharacters(onTurn, []), place(enemy.id, "bench")).combat,
+    null,
+  );
+});
+
+test("the GM can edit a creature's name, kind and health on either list", () => {
+  const prepared = run(party, addNpc("Ork"));
+  const [enemy] = prepared.bench;
+  assert.ok(enemy);
+  const changed = run(
+    prepared,
+    updateNpc(enemy.id, {
+      name: "Wódz",
+      kind: "npc",
+      health: { current: 30, max: 25 },
+    }),
+  );
+  assert.deepEqual(changed.bench[0], {
+    ...enemy,
+    name: "Wódz",
+    kind: "npc",
+    health: { current: 25, max: 25 },
+  });
+  const noHealth = run(
+    changed,
+    place(enemy.id, "table"),
+    updateNpc(enemy.id, { health: null }),
+  );
+  assert.equal("health" in of(noHealth, enemy.id), false);
+  assert.equal(of(noHealth, enemy.id).name, "Wódz");
+  assert.equal(run(changed, updateNpc("a", { kind: "enemy" })), changed);
+});
+
+test("the bench accepts statuses and initiative but takes no turns", () => {
+  const prepared = run(started, addNpc("Ork"));
+  const [enemy] = prepared.bench;
+  assert.ok(enemy);
+  const marked = run(prepared, stun(enemy.id, 2), {
+    type: "setInitiative",
+    participantId: enemy.id,
+    initiative: 20,
+  });
+  const status = marked.bench[0]?.statuses[0];
+  assert.ok(status);
+  assert.equal(marked.bench[0]?.initiative, 20);
+  assert.equal(
+    run(marked, { type: "setTurn", participantId: enemy.id }),
+    marked,
   );
   assert.equal(
-    stateForPlayers(state).participants.some((p) => "health" in p),
-    false,
+    run(marked, {
+      type: "setInCombat",
+      participantId: enemy.id,
+      inCombat: false,
+    }),
+    marked,
   );
-  assert.equal(of(state, state.participants[2]!.id).health?.current, 20);
+  assert.equal(endTurn(marked).bench, marked.bench);
+  const edited = run(marked, {
+    type: "setStatusTurns",
+    participantId: enemy.id,
+    statusId: status.id,
+    turns: 1,
+  });
+  assert.equal(edited.bench[0]?.statuses[0]?.turns, 1);
+  const cleared = run(
+    edited,
+    {
+      type: "removeStatus",
+      participantId: enemy.id,
+      statusId: status.id,
+    },
+    { type: "endCombat" },
+  );
+  assert.deepEqual(cleared.bench[0], { ...enemy, initiative: null });
+  assert.deepEqual(
+    run(cleared, { type: "removeNpc", participantId: enemy.id }).bench,
+    [],
+  );
+});
+
+test("player state and preview hide the bench and creature health", () => {
+  const prepared = run(party, addNpc("Ork"), addNpc("Zwiadowca", "npc"));
+  const [enemy] = prepared.bench;
+  assert.ok(enemy);
+  const state = run(prepared, place(enemy.id, "table"));
+  const publicState = stateForPlayers(state);
+  assert.deepEqual(publicState.bench, []);
+  assert.equal(of(publicState, enemy.id).name, enemy.name);
+  assert.equal("health" in of(publicState, enemy.id), false);
+
+  const view: CampaignView = {
+    id: "campaign",
+    name: "Wyprawa",
+    role: "gm",
+    gmName: "Ala",
+    version: 3,
+    inviteCode: "secret",
+    state,
+    characters: [
+      {
+        participantId: "a",
+        name: "Grom",
+        ownerName: "Ala",
+        isMine: true,
+        savedAt: "today",
+      },
+    ],
+  };
+  const preview = viewForPlayer(view);
+  assert.equal(preview.role, "player");
+  assert.equal("inviteCode" in preview, false);
+  assert.deepEqual(preview.state, publicState);
+  assert.deepEqual(preview.characters, [
+    { ...view.characters[0], isMine: false },
+  ]);
+  assert.equal(view.characters[0]?.isMine, true);
 });
 
 test("players may only end their own turn and roll their own initiative", () => {
@@ -117,6 +297,11 @@ test("players may only end their own turn and roll their own initiative", () => 
 test("rejects malformed actions", () => {
   const valid = stun("a", 2);
   assert.deepEqual(parseAction(valid), valid);
+  assert.deepEqual(parseAction(place("a", "bench")), place("a", "bench"));
+  assert.deepEqual(
+    parseAction(updateNpc("a", { name: "  Wódz ", kind: "npc", health: null })),
+    updateNpc("a", { name: "Wódz", kind: "npc", health: null }),
+  );
   for (const bad of [
     null,
     {},
@@ -126,8 +311,18 @@ test("rejects malformed actions", () => {
     { ...valid, name: "  " },
     { ...valid, tone: "red" },
     { ...valid, keywordId: "ability:x" },
-    { type: "move", participantId: "a", by: 5 },
-    { type: "setNpcHealth", participantId: "a", current: "3" },
+    { ...place("a", "table"), to: "floor" },
+    { ...place("a", "table"), beforeId: 2 },
+    { ...place("a", "table"), beforeId: undefined },
+    updateNpc("a", {}),
+    updateNpc("a", { name: " " }),
+    updateNpc("a", { name: "x".repeat(61) }),
+    updateNpc("a", { health: { current: 1, max: 0 } }),
+    updateNpc("a", { health: { current: -100_000, max: 1 } }),
+    updateNpc("a", { health: { current: 1.5, max: 2 } }),
+    { ...updateNpc("a", { name: "Ork" }), kind: "character" },
+    { ...addNpc("Ork"), kind: "character" },
+    { ...addNpc("Ork"), kind: undefined },
   ])
     assert.equal(parseAction(bad), null, JSON.stringify(bad));
 });

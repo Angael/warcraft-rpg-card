@@ -1,5 +1,5 @@
 /**
- * Why: the campaign part of the HTTP API: create, invite, join, leave, read, act, and a live "something
+ * Why: the campaign part of the HTTP API: create, rename, invite, join, leave, read, act, and a live "something
  * changed" stream (server-sent events) that tells every open page to read the campaign again.
  * The GM is whoever created the campaign; a player is anyone with a character in it. To everybody else the
  * campaign does not exist (404).
@@ -57,6 +57,12 @@ const readBody = async (c: Context): Promise<Record<string, unknown>> => {
   return body && typeof body === "object"
     ? (body as Record<string, unknown>)
     : {};
+};
+
+const readName = async (c: Context) => {
+  const { name } = await readBody(c);
+  const trimmed = typeof name === "string" ? name.trim() : "";
+  return trimmed && trimmed.length <= MAX_NAME ? trimmed : null;
 };
 
 type CampaignEnv = { Variables: { user: UserRow } };
@@ -146,17 +152,15 @@ export function addCampaignRoutes(
   });
 
   app.post("/api/campaigns", async (c) => {
-    const { name } = await readBody(c);
-    const trimmed = typeof name === "string" ? name.trim() : "";
-    if (!trimmed || trimmed.length > MAX_NAME)
-      return c.json({ error: "bad name" }, 400);
+    const name = await readName(c);
+    if (!name) return c.json({ error: "bad name" }, 400);
     const { id: userId } = c.get("user");
     const running = db
       .listCampaigns(userId)
       .filter((campaign) => campaign.gm_user_id === userId);
     if (running.length >= MAX_CAMPAIGNS)
       return c.json({ error: "too many campaigns" }, 409);
-    return sendView(c, db.createCampaign(trimmed, userId));
+    return sendView(c, db.createCampaign(name, userId));
   });
 
   app.get("/api/campaigns/invites/:code", (c) => {
@@ -192,6 +196,18 @@ export function addCampaignRoutes(
   app.get("/api/campaigns/:id", (c) => {
     const open = openCampaign(c);
     return open ? sendView(c, open.campaign.id) : notFound(c);
+  });
+
+  app.patch("/api/campaigns/:id", async (c) => {
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    if (!open.isGm) return forbidden(c);
+    const name = await readName(c);
+    if (!name) return c.json({ error: "bad name" }, 400);
+    const { id } = open.campaign;
+    db.renameCampaign(id, name);
+    notify(id);
+    return sendView(c, id);
   });
 
   app.delete("/api/campaigns/:id", (c) => {

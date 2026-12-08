@@ -1,6 +1,7 @@
 /**
  * Why: campaigns on this device: the signed-in user's list, and one live copy of every campaign a screen
  * is showing (its view plus the members' characters), kept fresh by the API's event stream.
+ * Pending actions update the displayed view while the API processes them in order.
  * A character is downloaded again only when its save changed.
  * Use in: the campaign pages and the combat strip (`useCampaign`, `useCampaignList`).
  * Keep out: HTTP details (campaignApi) and the open character (store/characterStore).
@@ -8,10 +9,11 @@
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { Character } from "@/types/character";
-import type {
-  CampaignAction,
-  CampaignSummary,
-  CampaignView,
+import {
+  type CampaignAction,
+  type CampaignSummary,
+  type CampaignView,
+  applyAction,
 } from "@wrpg/campaign";
 import { useEffect } from "react";
 import { create } from "zustand";
@@ -29,11 +31,16 @@ export interface LiveCampaign {
   characters: Record<string, { savedAt: string; character: Character }>;
 }
 
+interface LiveCampaignState extends LiveCampaign {
+  serverView?: CampaignView;
+  pending: CampaignAction[];
+}
+
 interface CampaignStore {
   /** Null until the first answer for the signed-in user. */
   list: CampaignSummary[] | null;
   listFailed: boolean;
-  live: Record<string, LiveCampaign>;
+  live: Record<string, LiveCampaignState>;
 }
 
 const useCampaignStore = create<CampaignStore>(() => ({
@@ -42,21 +49,50 @@ const useCampaignStore = create<CampaignStore>(() => ({
   live: {},
 }));
 
-const NEW_CAMPAIGN: LiveCampaign = {
+const NEW_CAMPAIGN: LiveCampaignState = {
   status: "loading",
   offline: false,
   characters: {},
+  pending: [],
 };
-const update = (id: string, change: Partial<LiveCampaign>) =>
-  useCampaignStore.setState(({ live }) => ({
-    live: { ...live, [id]: { ...(live[id] ?? NEW_CAMPAIGN), ...change } },
-  }));
 
-const applyView = (view: CampaignView) => {
-  const current = useCampaignStore.getState().live[view.id]?.view;
-  if (current && current.version > view.version) return;
-  update(view.id, { status: "ready", offline: false, view });
+const noOptimisticId = () => {
+  throw new Error("Actions that create IDs must wait for the server");
 };
+
+const update = (
+  id: string,
+  change:
+    | Partial<LiveCampaignState>
+    | ((current: LiveCampaignState) => Partial<LiveCampaignState> | null),
+) =>
+  useCampaignStore.setState((store) => {
+    const { live } = store;
+    const current = live[id] ?? NEW_CAMPAIGN;
+    const patch = typeof change === "function" ? change(current) : change;
+    if (!patch) return store;
+    const next = { ...current, ...patch };
+    const { serverView, pending } = next;
+    if (serverView !== current.serverView || pending !== current.pending) {
+      next.view = serverView;
+      if (serverView && pending.length) {
+        const state = pending.reduce(
+          (state, action) => applyAction(state, action, noOptimisticId),
+          serverView.state,
+        );
+        if (state !== serverView.state) next.view = { ...serverView, state };
+      }
+    }
+    return { live: { ...live, [id]: next } };
+  });
+
+const viewUpdate = (current: LiveCampaignState, view: CampaignView) =>
+  current.serverView && current.serverView.version > view.version
+    ? null
+    : { status: "ready" as const, offline: false, serverView: view };
+
+const applyView = (view: CampaignView) =>
+  update(view.id, (current) => viewUpdate(current, view));
 
 /** Downloads the saves that changed and forgets the characters that left. */
 const loadCharacters = async (view: CampaignView) => {
@@ -109,7 +145,12 @@ const read = async (id: string, connection: Connection) => {
         error instanceof CampaignApiError &&
         [401, 404].includes(error.status)
       )
-        update(id, { ...NEW_CAMPAIGN, status: "missing", view: undefined });
+        update(id, {
+          status: "missing",
+          offline: false,
+          characters: {},
+          serverView: undefined,
+        });
       else update(id, { offline: true });
     }
   } while (connection.again);
@@ -137,7 +178,12 @@ const open = (id: string) => {
   if (!connection) {
     connection = { users: 0, source: null, reading: false, again: false };
     connections.set(id, connection);
-    update(id, NEW_CAMPAIGN);
+    update(id, {
+      status: "loading",
+      offline: false,
+      characters: {},
+      serverView: undefined,
+    });
     void read(id, connection);
     connect(id, connection);
   }
@@ -177,18 +223,46 @@ export const useCampaignList = () => {
   return { list, failed };
 };
 
-/** Sends an action; false when it did not go through. The answer updates the screen at once. */
-export const sendCampaignAction = async (
+const actionQueues = new Map<string, Promise<boolean>>();
+
+/** Shows the edit immediately and sends actions in order. Returns false if the API call fails. */
+export const sendCampaignAction = (
   id: string,
   action: CampaignAction,
 ): Promise<boolean> => {
-  try {
-    applyView(await campaignApi.act(id, action));
-    return true;
-  } catch {
-    return false;
-  }
+  const optimistic = action.type !== "addNpc" && action.type !== "addStatus";
+  const previous = actionQueues.get(id) ?? Promise.resolve();
+  const send = async () => {
+    let view: CampaignView | null = null;
+    try {
+      view = await campaignApi.act(id, action);
+    } catch {
+      // Removing the pending action below rolls back a failed edit.
+    }
+    update(id, (current) => {
+      const patch = view && viewUpdate(current, view);
+      if (!optimistic) return patch || null;
+      const index = current.pending.indexOf(action);
+      return {
+        ...patch,
+        pending: current.pending.filter((_, i) => i !== index),
+      };
+    });
+    return view !== null;
+  };
+  const request = previous.then(send, send);
+  actionQueues.set(id, request);
+  if (optimistic)
+    update(id, ({ pending }) => ({ pending: [...pending, action] }));
+  const clearQueue = () => {
+    if (actionQueues.get(id) === request) actionQueues.delete(id);
+  };
+  void request.then(clearQueue, clearQueue);
+  return request;
 };
 
 export const replaceCampaignInvite = async (id: string) =>
   applyView(await campaignApi.replaceInvite(id));
+
+export const renameCampaign = async (id: string, name: string) =>
+  applyView(await campaignApi.rename(id, name));

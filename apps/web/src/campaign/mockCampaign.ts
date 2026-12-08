@@ -30,7 +30,7 @@ export const MOCK_CHARACTER_PARTICIPANT: Participant = {
 
 export const MOCK_NPC: Participant = {
   id: "npc:1",
-  kind: "npc",
+  kind: "enemy",
   name: "Ogr strażnik",
   initiative: 12,
   inCombat: true,
@@ -39,15 +39,27 @@ export const MOCK_NPC: Participant = {
   health: { current: 14, max: 40 },
 };
 
-export const mockCampaign = (activeId: string): CampaignView => ({
+export const MOCK_BENCHED_NPC: Participant = {
+  ...MOCK_NPC,
+  id: "npc:2",
+  kind: "npc",
+  name: "Wartownik",
+  initiative: null,
+};
+
+export const mockCampaign = (
+  activeId: string,
+  role: CampaignView["role"] = "player",
+): CampaignView => ({
   id: "mock",
   name: "Mroczny Portal",
-  role: "player",
+  role,
   gmName: "Marek",
   version: 1,
   state: {
     combat: { round: 3, activeId },
     participants: [MOCK_CHARACTER_PARTICIPANT, MOCK_NPC],
+    bench: role === "gm" ? [MOCK_BENCHED_NPC] : [],
   },
   characters: [
     {

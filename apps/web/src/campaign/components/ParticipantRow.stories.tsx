@@ -1,6 +1,10 @@
 import { createMockCharacter } from "@/storybook/mockCharacter";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MOCK_CHARACTER_PARTICIPANT, MOCK_NPC } from "../mockCampaign";
+import {
+  MOCK_BENCHED_NPC,
+  MOCK_CHARACTER_PARTICIPANT,
+  MOCK_NPC,
+} from "../mockCampaign";
 import { ParticipantRow } from "./ParticipantRow";
 
 const noop = () => {};
@@ -16,8 +20,6 @@ const meta = {
     isGm: false,
     combat: true,
     isActive: false,
-    isFirst: false,
-    isLast: false,
     onSend: noop,
     onOpen: noop,
     onAddStatus: noop,
@@ -64,5 +66,14 @@ export const OutOfCombat: Story = {
       statuses: [],
       ended: [],
     },
+  },
+};
+
+export const Benched: Story = {
+  args: {
+    ...Npc.args,
+    participant: MOCK_BENCHED_NPC,
+    name: MOCK_BENCHED_NPC.name,
+    isBenched: true,
   },
 };

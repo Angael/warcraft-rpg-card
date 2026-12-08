@@ -1,7 +1,7 @@
 /**
  * Why: the page at `/campaigns/:id`: everyone's characters in the order of play, live. The same list is
  * the party view between fights and the turn order during one.
- * The GM starts and ends combat, passes turns, orders the list, adds NPCs, gives statuses and manages the
+ * The GM starts and ends combat, passes turns, prepares creatures, gives statuses and manages the
  * invite link; a player ends their own turn, sets their own initiative and can leave.
  * Use in: App route. Keep out: turn rules (packages/campaign) and the live connection (campaignStore).
  */
@@ -34,9 +34,9 @@ import {
   type CampaignStatus,
   type CampaignView,
   MAX_NAME,
+  type Participant,
 } from "@wrpg/campaign";
 import {
-  ArrowDownWideNarrow,
   Check,
   Copy,
   Crown,
@@ -104,14 +104,6 @@ function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
               Rozpocznij walkę
             </Button>
           )}
-          <Button
-            variant="default"
-            leftSection={<ArrowDownWideNarrow size={16} />}
-            disabled={participants.every((p) => p.initiative === null)}
-            onClick={() => void run({ type: "sortByInitiative" })}
-          >
-            Ułóż wg inicjatywy
-          </Button>
           {combat ? (
             <Button
               variant="subtle"
@@ -146,6 +138,7 @@ function AddNpc({ send }: { send: Send }) {
     const health = wholeNumber(draft.health);
     const added = await send({
       type: "addNpc",
+      kind: "enemy",
       name: draft.name,
       initiative: wholeNumber(draft.initiative),
       maxHealth: health && health > 0 ? health : null,
@@ -273,7 +266,7 @@ function CampaignContent({
   const navigate = useNavigate();
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [failed, setFailed] = useState(false);
-  const { combat, participants } = view.state;
+  const { combat, participants, bench } = view.state;
   const isGm = view.role === "gm";
   const closeDialog = () => setDialog(null);
 
@@ -285,7 +278,7 @@ function CampaignContent({
 
   const target =
     dialog && "id" in dialog
-      ? participants.find((p) => p.id === dialog.id)
+      ? [...participants, ...bench].find((p) => p.id === dialog.id)
       : undefined;
   const targetName = target ? participantName(view, target) : "";
   const targetCharacter = view.characters.find(
@@ -294,7 +287,7 @@ function CampaignContent({
   const openCharacter = target && campaign.characters[target.id]?.character;
 
   const remove = async (id: string) => {
-    if (target?.kind === "npc") {
+    if (target && target.kind !== "character") {
       await send({ type: "removeNpc", participantId: id });
       return;
     }
@@ -314,6 +307,31 @@ function CampaignContent({
     } catch {
       setFailed(true);
     }
+  };
+
+  const renderParticipant = (participant: Participant, isBenched = false) => {
+    const { id } = participant;
+    const meta = view.characters.find((c) => c.participantId === id);
+    const character = campaign.characters[id]?.character;
+    return (
+      <ParticipantRow
+        key={id}
+        participant={participant}
+        name={participantName(view, participant)}
+        ownerName={meta?.ownerName}
+        isMine={meta?.isMine}
+        character={character}
+        isGm={isGm}
+        combat={combat !== null}
+        isActive={combat?.activeId === id}
+        isBenched={isBenched}
+        onSend={(action) => void send(action)}
+        onOpen={character ? () => setDialog({ kind: "sheet", id }) : undefined}
+        onAddStatus={() => setDialog({ kind: "addStatus", id })}
+        onEditStatus={(status) => setDialog({ kind: "editStatus", id, status })}
+        onRemove={() => setDialog({ kind: "remove", id })}
+      />
+    );
   };
 
   return (
@@ -343,37 +361,7 @@ function CampaignContent({
       {participants.length ? (
         <div className={s.order}>
           <ol className={s.orderList} aria-label="Kolejność">
-            {participants.map((participant, index) => {
-              const { id } = participant;
-              const meta = view.characters.find((c) => c.participantId === id);
-              const character = campaign.characters[id]?.character;
-              return (
-                <ParticipantRow
-                  key={id}
-                  participant={participant}
-                  name={participantName(view, participant)}
-                  ownerName={meta?.ownerName}
-                  isMine={meta?.isMine}
-                  character={character}
-                  isGm={isGm}
-                  combat={combat !== null}
-                  isActive={combat?.activeId === id}
-                  isFirst={index === 0}
-                  isLast={index === participants.length - 1}
-                  onSend={(action) => void send(action)}
-                  onOpen={
-                    character
-                      ? () => setDialog({ kind: "sheet", id })
-                      : undefined
-                  }
-                  onAddStatus={() => setDialog({ kind: "addStatus", id })}
-                  onEditStatus={(status) =>
-                    setDialog({ kind: "editStatus", id, status })
-                  }
-                  onRemove={() => setDialog({ kind: "remove", id })}
-                />
-              );
-            })}
+            {participants.map((participant) => renderParticipant(participant))}
           </ol>
         </div>
       ) : (
@@ -385,6 +373,12 @@ function CampaignContent({
           Wyślij graczom link z zaproszeniem. Ich postacie pojawią się tutaj.
         </EmptyState>
       )}
+
+      {isGm && bench.length ? (
+        <ol className={s.order} aria-label="Pod stołem">
+          {bench.map((participant) => renderParticipant(participant, true))}
+        </ol>
+      ) : null}
 
       {isGm ? (
         <div className={s.tools}>
@@ -440,7 +434,7 @@ function CampaignContent({
           onConfirm={() => void remove(target.id)}
           onClose={closeDialog}
         >
-          {target.kind === "npc"
+          {target.kind !== "character"
             ? "Zniknie z listy razem ze swoimi statusami."
             : "Postać zniknie z kampanii razem ze statusami. Jej karta zostaje na koncie gracza."}
         </ConfirmDialog>

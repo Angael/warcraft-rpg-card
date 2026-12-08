@@ -30,7 +30,7 @@ export interface CampaignStatus {
 export interface Participant {
   /** `characterParticipantId(...)` or `npc:<random>`. */
   id: string;
-  kind: "character" | "npc";
+  kind: "character" | "npc" | "enemy";
   /** Enemies and other NPCs only; a character's name comes from its save. */
   name?: string;
   initiative: number | null;
@@ -51,11 +51,14 @@ export interface Combat {
 export interface CampaignState {
   combat: Combat | null;
   participants: Participant[];
+  /** Creatures prepared by the GM. Hidden from players and outside turn order. No characters. */
+  bench: Participant[];
 }
 
 export const EMPTY_CAMPAIGN_STATE: CampaignState = {
   combat: null,
   participants: [],
+  bench: [],
 };
 
 export const characterParticipantId = (userId: number | string, slug: string) =>
@@ -110,6 +113,7 @@ export const advanceTurn = (state: CampaignState): CampaignState => {
   if (!combat) return state;
   const next = nextInOrder(state.participants, combat.activeId);
   return {
+    ...state,
     participants: state.participants.map((p) =>
       p.id === combat.activeId ? endTurnOf(p) : p,
     ),
@@ -133,7 +137,7 @@ export const withParticipants = (
     !combat ||
     participants.some((p) => p.id === combat.activeId && p.inCombat)
   )
-    return { combat, participants };
+    return { ...state, participants };
   const staying = new Set(
     participants.filter((p) => p.inCombat).map((p) => p.id),
   );
@@ -142,6 +146,7 @@ export const withParticipants = (
     combat.activeId,
   );
   return {
+    ...state,
     participants,
     combat: next && {
       activeId: next.participant.id,
@@ -156,7 +161,7 @@ export const byInitiative = (a: Participant, b: Participant): number => {
     return Number(a.initiative === null) - Number(b.initiative === null);
   return (
     b.initiative - a.initiative ||
-    Number(a.kind === "npc") - Number(b.kind === "npc")
+    Number(a.kind !== "character") - Number(b.kind !== "character")
   );
 };
 
@@ -169,7 +174,7 @@ export const syncCharacters = (
   const known = new Set(state.participants.map((p) => p.id));
   const joined = characterIds.filter((id) => !known.has(id));
   const kept = state.participants.filter(
-    (p) => p.kind === "npc" || present.has(p.id),
+    (p) => p.kind !== "character" || present.has(p.id),
   );
   if (!joined.length && kept.length === state.participants.length) return state;
   return withParticipants(state, [
@@ -187,8 +192,9 @@ export const syncCharacters = (
   ]);
 };
 
-/** What a player may see: no health of NPCs. */
+/** Hides the bench and creature health from players. */
 export const stateForPlayers = (state: CampaignState): CampaignState => ({
   ...state,
   participants: state.participants.map(({ health: _health, ...p }) => p),
+  bench: [],
 });

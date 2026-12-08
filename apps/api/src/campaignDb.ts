@@ -75,6 +75,9 @@ export function campaignQueries(db: Database) {
   const deleteStmt = db.query<unknown, [string]>(
     "DELETE FROM campaigns WHERE id = ?",
   );
+  const renameStmt = db.query<unknown, [string, string]>(
+    "UPDATE campaigns SET name = ?, version = version + 1 WHERE id = ?",
+  );
   const inviteStmt = db.query<unknown, [string, string]>(
     "UPDATE campaigns SET invite_code = ?, version = version + 1 WHERE id = ?",
   );
@@ -105,8 +108,10 @@ export function campaignQueries(db: Database) {
   );
 
   const members = (id: string) => membersStmt.all(id);
-  const readState = (row: CampaignRow): CampaignState =>
-    JSON.parse(row.state) as CampaignState;
+  const readState = (row: CampaignRow): CampaignState => ({
+    ...EMPTY_CAMPAIGN_STATE,
+    ...(JSON.parse(row.state) as Partial<CampaignState>),
+  });
 
   /** Rewrites the state through `change`; the version grows only when something changed. */
   const updateState = db.transaction(
@@ -153,6 +158,9 @@ export function campaignQueries(db: Database) {
     },
     deleteCampaign: (id: string) => {
       deleteStmt.run(id);
+    },
+    renameCampaign: (id: string, name: string) => {
+      renameStmt.run(name, id);
     },
     replaceInvite: (id: string) => {
       inviteStmt.run(newKey(), id);
