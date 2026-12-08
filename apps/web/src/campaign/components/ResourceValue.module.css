@@ -1,115 +1,51 @@
-/* The number over its meter. Reading and clicking take the same box; a GM's one only gets a hover tint. */
-.resource {
-  --resource-tone: var(--text);
-  position: relative;
+/* The bar of a resource nobody has set yet. */
+.unset {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 2px;
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  padding-bottom: 12px;
-  white-space: nowrap;
-}
-.resource::before,
-.resource::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  left: 0;
-  height: 4px;
-  border-radius: 2px;
-}
-.resource::before {
-  width: 100%;
-  background: color-mix(in srgb, var(--resource-tone) 18%, transparent);
-}
-.resource::after {
-  width: var(--resource-fill);
-  background: var(--resource-tone);
-  transition: width var(--dur-med) var(--ease-out);
-}
-
-button.resource {
-  border-radius: var(--r-sm);
-}
-button.resource:hover,
-button.resource[data-open] {
-  background: color-mix(in srgb, var(--resource-tone) 9%, transparent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--resource-tone) 9%, transparent);
-}
-
-.value,
-.fact {
-  display: flex;
-  align-items: center;
   gap: 5px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-  color: var(--resource-tone);
-}
-.icon,
-.fact > svg {
-  flex: none;
-  color: inherit;
-}
-
-.max {
-  font-size: 0.75em;
-  font-weight: 600;
+  width: 100%;
+  height: 30px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
   color: var(--text-muted);
 }
-
-.name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: var(--fs-sm);
-  color: var(--text-secondary);
-}
-
-.add {
-  display: inline-flex;
-  align-items: center;
-  align-self: center;
-  gap: 2px;
-  justify-self: start;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: var(--r-sm);
-  color: var(--text-muted);
-}
-.add:hover {
+.unset:hover {
+  border-color: var(--tone-danger);
   color: var(--tone-danger);
 }
-
-.amount {
-  flex: 1 1 0;
-  min-width: 0;
+@media (pointer: coarse) {
+  .unset {
+    height: 36px;
+  }
 }
 
-.change {
-  flex: none;
-  height: 2.5rem;
-  padding-inline: 14px;
+.dialog.dialog {
+  max-width: 320px;
 }
 
-.numbers {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
-.current {
-  min-width: 3ch;
-  font-size: 1.5rem;
+
+.dialog input {
+  font-size: 1.25rem;
   font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
 }
-.maximum {
-  margin-left: auto;
-  font-size: var(--fs-md);
-  color: var(--text-secondary);
+.dialog input::-webkit-inner-spin-button,
+.dialog input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.single input {
+  padding-right: 4.5rem;
+}
+.suffix {
+  padding-right: 12px;
+  white-space: nowrap;
 }

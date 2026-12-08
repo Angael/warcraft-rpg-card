@@ -5,8 +5,8 @@
   display: grid;
   grid-template-areas: "initiative identity resources defence statuses turn";
   grid-template-columns:
-    58px minmax(150px, 1fr) minmax(330px, 1.7fr) 92px minmax(140px, 1.1fr)
-    40px;
+    40px minmax(150px, 1fr) minmax(330px, 1.7fr) 92px minmax(140px, 1.1fr)
+    34px;
   align-items: center;
   gap: 8px 20px;
   padding: 8px 14px;
@@ -15,12 +15,12 @@
   background: var(--bg-inset-2);
 }
 
-/* The left edge is for the drag handle (GmBoard), the end for a creature's two buttons. */
+/* The left edge is for the drag handle (GmBoard), the end for a creature's four buttons. */
 .row[data-gm] {
   position: relative;
   grid-template-columns:
-    58px minmax(150px, 1fr) minmax(330px, 1.7fr) 92px minmax(140px, 1.1fr)
-    80px;
+    40px minmax(150px, 1fr) minmax(330px, 1.7fr) 92px minmax(120px, 1.1fr)
+    136px;
   padding-left: 34px;
 }
 
@@ -79,9 +79,30 @@
   opacity: 0.55;
 }
 
+.row[data-template] {
+  border-style: dashed;
+}
+
 .initiative {
   grid-area: initiative;
-  min-height: 34px;
+  justify-self: center;
+  border-radius: var(--r-sm);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.initiative:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .identity {
@@ -96,19 +117,13 @@ button.identity:disabled {
   cursor: default;
 }
 
-.rename {
-  min-width: 0;
-  min-height: 44px;
-  border-radius: var(--r-sm);
-}
-
-button.identity:hover:enabled .name,
-.rename:hover .name {
+button.identity:hover:enabled .name {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .nameText {
+  flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -126,7 +141,7 @@ button.identity:hover:enabled .name,
   grid-area: resources;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -156,8 +171,9 @@ button.identity:hover:enabled .name,
   display: flex;
   justify-content: flex-end;
 }
-.actions:empty {
-  display: none;
+.manage,
+.play {
+  display: flex;
 }
 
 .noTurn {
@@ -174,12 +190,12 @@ button.identity:hover:enabled .name,
   .row,
   .row[data-gm] {
     grid-template-areas: "initiative identity resources defence turn";
-    grid-template-columns: 58px minmax(140px, 1fr) minmax(310px, 1.7fr) 92px 40px;
+    grid-template-columns: 40px minmax(140px, 1fr) minmax(310px, 1.7fr) 92px 34px;
   }
   .statuses {
     grid-area: 2 / 2 / auto / -1;
   }
-  /* A creature has no armor and speed: the first of its buttons stands there. */
+  /* A creature has no armor and speed: its buttons start there. */
   .row[data-creature] .actions {
     grid-column: defence-start / turn-end;
   }
@@ -197,11 +213,12 @@ button.identity:hover:enabled .name,
     padding-left: 34px;
   }
   .initiative {
-    min-width: 46px;
+    min-width: 26px;
+    text-align: center;
   }
   .resources {
     grid-area: 2 / 1 / auto / -1;
-    gap: 12px;
+    gap: 8px;
   }
   .statuses {
     grid-area: auto / 1 / auto / -1;
@@ -212,7 +229,17 @@ button.identity:hover:enabled .name,
   /* A creature has only health: its statuses take the free places next to it. */
   .row[data-gm][data-creature] .statuses {
     grid-area: 2 / 1 / auto / -1;
-    margin-left: calc(25% + 14px);
+    margin-inline: calc(25% + 14px) 76px;
+  }
+  .actions {
+    display: contents;
+  }
+  .play {
+    grid-area: turn;
+  }
+  .manage {
+    grid-area: 2 / 1 / auto / -1;
+    justify-self: end;
   }
 }
 

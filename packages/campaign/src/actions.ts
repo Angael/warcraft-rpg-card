@@ -19,6 +19,8 @@ export type CampaignAction =
   | { type: "endCombat" }
   /** `round` and `activeId` say which turn ends, so two people clicking at once end it only once. */
   | { type: "endTurn"; round: number; activeId: string }
+  /** Corrects the counter alone: statuses and resources stay as they are. */
+  | { type: "setRound"; round: number }
   | { type: "setTurn"; participantId: string }
   | { type: "setInitiative"; participantId: string; initiative: number | null }
   | {
@@ -46,11 +48,15 @@ export type CampaignAction =
   | { type: "removeStatus"; participantId: string; statusId: string }
   | {
       type: "addNpc";
+      /** Made by the sender (`newNpcId`), so the creature can be edited before the API answers. */
+      id: string;
       kind: NpcKind;
       name: string;
       initiative: number | null;
-      maxHealth: number | null;
+      health: NonNullable<Participant["health"]> | null;
     }
+  /** A copy right after the original; `id` is the copy's. */
+  | { type: "cloneNpc"; participantId: string; id: string }
   | {
       type: "updateNpc";
       participantId: string;
@@ -64,7 +70,14 @@ export const MAX_NAME = 60;
 export const MAX_NOTE = 300;
 export const MAX_TURNS = 99;
 const MAX_STATUSES = 20;
-const MAX_NPCS = 40;
+export const MAX_NPCS = 40;
+export const MAX_ROUND = 999;
+export const MIN_INITIATIVE = -99;
+export const MAX_INITIATIVE = 999;
+
+export const newNpcId = () => `npc:${crypto.randomUUID()}`;
+export const countNpcs = ({ participants, bench }: CampaignState) =>
+  bench.length + participants.filter((p) => p.kind !== "character").length;
 
 type Json = Record<string, unknown>;
 const int = (value: unknown, min: number, max: number): value is number =>
@@ -88,10 +101,12 @@ const isHealth = (
   typeof value === "object" &&
   int((value as Json).max, 1, 99_999) &&
   int((value as Json).current, -99_999, 99_999);
+const isNpcId = (value: unknown): value is string =>
+  typeof value === "string" && /^npc:[\w-]{8,64}$/.test(value);
 const isTurns = (value: unknown): value is number | null =>
   value === null || int(value, 1, MAX_TURNS);
 const isInitiative = (value: unknown): value is number | null =>
-  value === null || int(value, -99, 999);
+  value === null || int(value, MIN_INITIATIVE, MAX_INITIATIVE);
 
 /** The action in an untrusted request body, or null when it is not a valid one. */
 export const parseAction = (body: unknown): CampaignAction | null => {
@@ -106,18 +121,23 @@ export const parseAction = (body: unknown): CampaignAction | null => {
       return int(a.round, 1, Number.MAX_SAFE_INTEGER) && text(a.activeId, 200)
         ? { type, round: a.round, activeId: a.activeId }
         : null;
+    case "setRound":
+      return int(a.round, 1, MAX_ROUND) ? { type, round: a.round } : null;
     case "addNpc": {
       const name = npcName(a.name);
+      const { health } = a;
       return name &&
+        isNpcId(a.id) &&
         isNpcKind(a.kind) &&
         isInitiative(a.initiative) &&
-        (a.maxHealth === null || int(a.maxHealth, 1, 99_999))
+        (health === null || isHealth(health))
         ? {
             type,
+            id: a.id,
             name,
             kind: a.kind,
             initiative: a.initiative,
-            maxHealth: a.maxHealth,
+            health: health && { current: health.current, max: health.max },
           }
         : null;
     }
@@ -128,6 +148,8 @@ export const parseAction = (body: unknown): CampaignAction | null => {
     case "setTurn":
     case "removeNpc":
       return { type, participantId };
+    case "cloneNpc":
+      return isNpcId(a.id) ? { type, participantId, id: a.id } : null;
     case "setInitiative":
       return isInitiative(a.initiative)
         ? { type, participantId, initiative: a.initiative }
@@ -190,6 +212,21 @@ export const parseAction = (body: unknown): CampaignAction | null => {
   return null;
 };
 
+const capped = (health: NonNullable<Participant["health"]>) => ({
+  ...health,
+  current: Math.min(health.current, health.max),
+});
+
+/** "Ork" → "Ork 2", "Ork 2" → "Ork 3": the first number after the original's that nobody has. */
+const cloneName = (original: string, taken: ReadonlySet<string>): string => {
+  const [, base, number] = /^(.*?)(?: (\d{1,3}))?$/s.exec(original) ?? [];
+  for (let next = Number(number ?? 1) + 1; ; next++) {
+    const suffix = ` ${next}`;
+    const name = `${(base ?? "").slice(0, MAX_NAME - suffix.length).trimEnd()}${suffix}`;
+    if (!taken.has(name)) return name;
+  }
+};
+
 /** `ownIds`: the participants that are this player's own characters. */
 export const isAllowed = (
   action: CampaignAction,
@@ -227,6 +264,10 @@ export const applyAction = (
     return onTable ? withParticipants(state, next) : { ...state, bench: next };
   };
 
+  const canAddNpc = (id: string) =>
+    countNpcs(state) < MAX_NPCS &&
+    ![...participants, ...bench].some((p) => p.id === id);
+
   switch (action.type) {
     case "startCombat": {
       if (combat) return state;
@@ -257,6 +298,10 @@ export const applyAction = (
       return combat?.round === action.round &&
         combat.activeId === action.activeId
         ? advanceTurn(state)
+        : state;
+    case "setRound":
+      return combat && combat.round !== action.round
+        ? { ...state, combat: { ...combat, round: action.round } }
         : state;
     case "setTurn":
       return combat &&
@@ -340,44 +385,49 @@ export const applyAction = (
         statuses: p.statuses.filter(({ id }) => id !== action.statusId),
       }));
     case "addNpc":
-      if (
-        bench.length +
-          participants.filter((p) => p.kind !== "character").length >=
-        MAX_NPCS
-      )
-        return state;
+      if (!canAddNpc(action.id)) return state;
       return {
         ...state,
         bench: [
           ...bench,
           {
-            id: `npc:${newId()}`,
+            id: action.id,
             kind: action.kind,
             name: action.name,
             initiative: action.initiative,
             inCombat: true,
             statuses: [],
             ended: [],
-            ...(action.maxHealth === null
-              ? {}
-              : {
-                  health: { current: action.maxHealth, max: action.maxHealth },
-                }),
+            ...(action.health ? { health: capped(action.health) } : {}),
           },
         ],
       };
+    case "cloneNpc": {
+      if (!canAddNpc(action.id)) return state;
+      const onTable = participants.some((p) => p.id === action.participantId);
+      const list = onTable ? participants : bench;
+      const index = list.findIndex((p) => p.id === action.participantId);
+      const original = list[index];
+      if (!original || original.kind === "character") return state;
+      const names = [...participants, ...bench].map((p) => p.name ?? "");
+      const next = [...list];
+      next.splice(index + 1, 0, {
+        ...original,
+        id: action.id,
+        name: cloneName(original.name ?? "", new Set(names)),
+        ended: [],
+      });
+      return onTable
+        ? withParticipants(state, next)
+        : { ...state, bench: next };
+    }
     case "updateNpc":
       return update(action.participantId, (p) => {
         if (p.kind === "character") return p;
         const { name, kind, health } = action;
         const { health: previousHealth, ...rest } = p;
         const nextHealth =
-          health === undefined
-            ? previousHealth
-            : health && {
-                ...health,
-                current: Math.min(health.current, health.max),
-              };
+          health === undefined ? previousHealth : health && capped(health);
         return {
           ...rest,
           ...(name === undefined ? {} : { name }),

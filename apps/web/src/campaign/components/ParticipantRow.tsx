@@ -2,103 +2,46 @@
  * Why: one character or creature of a campaign, in the order of play: initiative, portrait, name, resources,
  * armor and speed, statuses. Everyone sees the same row. The GM edits on it what changes during play, a
  * player only the initiative of their own character.
- * Use in: CampaignPage, where GmBoard adds the handle and makes it movable. Keep out: dragging, sending actions and dialogs (callers pass handlers), rare changes such as
- * removing a player (CampaignSettingsPage).
+ * `isTemplate` is the empty creature at the end of the GM's list: the same row, only with nothing in it yet.
+ * Use in: CampaignPage, where GmBoard adds the handle and makes it movable.
+ * Keep out: dragging, sending actions and dialogs (callers pass handlers), rare changes such as removing a
+ * player (CampaignSettingsPage).
  */
 import {
   characterArmor,
   characterSpeed,
 } from "@/domain/character/combatSummary";
 import type { Character } from "@/types/character";
-import {
-  Button,
-  Group,
-  IconButton,
-  PlainButton,
-  Popover,
-  Stack,
-  Text,
-  TextInput,
-  cx,
-} from "@/ui";
+import { Button, IconButton, PlainButton, Text, Tooltip, cx } from "@/ui";
 import {
   type CampaignAction,
   type CampaignStatus,
+  MAX_INITIATIVE,
   MAX_NAME,
+  MIN_INITIATIVE,
   type Participant,
   type ResourceValues,
 } from "@wrpg/campaign";
 import {
+  Copy,
   Eye,
   EyeOff,
   Gauge,
-  ListOrdered,
   Play,
   Plus,
   Shield,
+  Trash2,
 } from "lucide-react";
-import { useState } from "react";
-import {
-  type ResourceNumbers,
-  combatResources,
-  resourceEdit,
-} from "../characterResources";
+import { HEALTH, combatResources } from "../characterResources";
 import type { BoardRowProps } from "./GmBoard";
 import { IconFact } from "./IconFact";
-import { NumberField } from "./NumberField";
+import { NameField, NumberField } from "./InlineField";
 import s from "./ParticipantRow.module.css";
 import { CharacterPortrait, CreaturePortrait } from "./Portrait";
-import { AddHealth, ResourceValue } from "./ResourceValue";
+import { ResourceValue } from "./ResourceValue";
 import { ConditionMark, EndedStatuses, StatusMark } from "./StatusMark";
 
-function CreatureEditor({
-  name,
-  onRename,
-  onRemove,
-  close,
-}: {
-  name: string;
-  onRename: (name: string) => void;
-  onRemove: () => void;
-  close: () => void;
-}) {
-  const [draft, setDraft] = useState(name);
-  const next = draft.trim();
-  return (
-    <form
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (!next) return;
-        if (next !== name) onRename(next);
-        close();
-      }}
-    >
-      <Stack gap="sm">
-        <TextInput
-          label="Nazwa"
-          maxLength={MAX_NAME}
-          value={draft}
-          onChange={(event) => setDraft(event.currentTarget.value)}
-        />
-        <Group justify="space-between" gap="sm">
-          <Button
-            variant="subtle"
-            tone="danger"
-            onClick={() => {
-              close();
-              onRemove();
-            }}
-          >
-            Usuń
-          </Button>
-          <Button type="submit" disabled={!next}>
-            Zapisz
-          </Button>
-        </Group>
-      </Stack>
-    </form>
-  );
-}
+const TEMPLATE_NAME = "Nowy wróg lub NPC";
 
 /** The button that shows or hides a creature, found again after its row moved to the other list. */
 export const placeButtonId = (participantId: string) =>
@@ -114,7 +57,7 @@ export interface ParticipantRowProps extends Partial<BoardRowProps> {
   combat: boolean;
   isActive: boolean;
   onSend: (action: CampaignAction) => void;
-  /** New numbers of a character's resource. */
+  /** New current value of a character's resource. */
   onEditResources: (values: ResourceValues) => void;
   /** Opens the character's sheet. */
   onOpen?: () => void;
@@ -122,6 +65,8 @@ export interface ParticipantRowProps extends Partial<BoardRowProps> {
   onEditStatus: (status: CampaignStatus) => void;
   /** Creatures only. */
   onRemove: () => void;
+  /** Creatures only. Absent when the campaign has no room for another one. */
+  onClone?: () => void;
 }
 
 export function ParticipantRow({
@@ -133,6 +78,7 @@ export function ParticipantRow({
   combat,
   isActive,
   isBenched = false,
+  isTemplate = false,
   handle,
   onTogglePlace,
   ref,
@@ -144,18 +90,33 @@ export function ParticipantRow({
   onAddStatus,
   onEditStatus,
   onRemove,
+  onClone,
 }: ParticipantRowProps) {
   const { id, kind, initiative, inCombat, statuses, ended, health } =
     participant;
   const unconscious =
     (character?.resources.health.current ?? health?.current ?? 1) <= 0;
   const canSetInitiative = isGm || isMine;
-  const setHealth = (next: ResourceNumbers) =>
-    onSend({ type: "updateNpc", participantId: id, health: next });
+  const isEditable = isGm && kind !== "character";
+  const label = isTemplate ? TEMPLATE_NAME : name;
 
   const nameText = (
     <span className={s.nameText}>
-      <span className={s.name}>{name}</span>
+      {isEditable ? (
+        <span className={s.name}>
+          <NameField
+            aria-label={`Nazwa: ${label}`}
+            placeholder={TEMPLATE_NAME}
+            value={name}
+            maxLength={MAX_NAME}
+            onCommit={(next) =>
+              onSend({ type: "updateNpc", participantId: id, name: next })
+            }
+          />
+        </span>
+      ) : (
+        <span className={s.name}>{name}</span>
+      )}
       {inCombat ? null : (
         <Text as="span" size="sm" color="muted">
           poza walką
@@ -171,35 +132,41 @@ export function ParticipantRow({
       style={style}
       data-benched={isBenched || undefined}
       data-gm={isGm || undefined}
+      data-template={isTemplate || undefined}
       data-creature={kind !== "character" || undefined}
       data-active={isActive || undefined}
       data-out={!inCombat || undefined}
       aria-current={isActive ? "step" : undefined}
-      aria-label={name}
+      aria-label={label}
     >
       {handle}
-      <IconFact
-        icon={ListOrdered}
-        label="Inicjatywa"
-        className={s.initiative}
-        focusable={!canSetInitiative}
-      >
-        {canSetInitiative ? (
-          <NumberField
-            aria-label={`Inicjatywa: ${name}`}
-            value={initiative}
-            onCommit={(value) =>
-              onSend({
-                type: "setInitiative",
-                participantId: id,
-                initiative: value,
-              })
-            }
-          />
-        ) : (
-          (initiative ?? "–")
-        )}
-      </IconFact>
+      <Tooltip label="Inicjatywa">
+        <span
+          className={s.initiative}
+          tabIndex={canSetInitiative ? undefined : 0}
+        >
+          {canSetInitiative ? (
+            <NumberField
+              aria-label={`Inicjatywa: ${label}`}
+              value={initiative}
+              min={MIN_INITIATIVE}
+              max={MAX_INITIATIVE}
+              onCommit={(value) =>
+                onSend({
+                  type: "setInitiative",
+                  participantId: id,
+                  initiative: value,
+                })
+              }
+            />
+          ) : (
+            <>
+              <span className={s.srOnly}>Inicjatywa: </span>
+              {initiative ?? "–"}
+            </>
+          )}
+        </span>
+      </Tooltip>
 
       {kind === "character" ? (
         <PlainButton
@@ -214,7 +181,7 @@ export function ParticipantRow({
       ) : (
         <div className={s.identity}>
           <CreaturePortrait
-            name={name}
+            name={label}
             kind={kind}
             onToggleKind={
               isGm
@@ -227,34 +194,7 @@ export function ParticipantRow({
                 : undefined
             }
           />
-          {isGm ? (
-            <Popover
-              title={name}
-              placement="bottom-start"
-              focusField
-              trigger={
-                <PlainButton
-                  className={s.rename}
-                  aria-label={`${name}: zmień nazwę lub usuń`}
-                >
-                  {nameText}
-                </PlainButton>
-              }
-            >
-              {(close) => (
-                <CreatureEditor
-                  name={name}
-                  onRename={(next) =>
-                    onSend({ type: "updateNpc", participantId: id, name: next })
-                  }
-                  onRemove={onRemove}
-                  close={close}
-                />
-              )}
-            </Popover>
-          ) : (
-            nameText
-          )}
+          {nameText}
         </div>
       )}
 
@@ -262,30 +202,30 @@ export function ParticipantRow({
         {character
           ? combatResources(character).map((resource) => (
               <ResourceValue
-                {...resource}
                 key={resource.key}
-                resource={resource.key}
+                face={resource}
+                numbers={resource}
                 owner={name}
                 onEdit={
                   isGm
                     ? (next) =>
-                        onEditResources(resourceEdit(character, resource, next))
+                        next &&
+                        onEditResources({ [resource.key]: next.current })
                     : undefined
                 }
               />
             ))
           : null}
-        {health ? (
+        {isEditable ? (
           <ResourceValue
-            {...health}
-            resource="health"
-            label="Zdrowie"
-            tone="danger"
-            owner={name}
-            onEdit={isGm ? setHealth : undefined}
+            face={HEALTH}
+            numbers={health ?? null}
+            owner={label}
+            editableMax
+            onEdit={(next) =>
+              onSend({ type: "updateNpc", participantId: id, health: next })
+            }
           />
-        ) : isGm && kind !== "character" ? (
-          <AddHealth owner={name} onAdd={setHealth} />
         ) : null}
       </div>
 
@@ -312,7 +252,7 @@ export function ParticipantRow({
           />
         ))}
         <EndedStatuses names={ended} />
-        {isGm ? (
+        {isGm && !isTemplate ? (
           <Button
             className={s.addStatus}
             size="compact-sm"
@@ -326,32 +266,55 @@ export function ParticipantRow({
         ) : null}
       </div>
 
-      {isGm ? (
+      {isGm && !isTemplate ? (
         <div className={s.actions}>
-          {onTogglePlace ? (
-            <IconButton
-              id={placeButtonId(id)}
-              size={40}
-              tooltip={isBenched ? "Pokaż graczom" : "Schowaj pod stół"}
-              aria-label={`${isBenched ? "Pokaż graczom" : "Schowaj pod stół"}: ${name}`}
-              onClick={onTogglePlace}
-            >
-              {isBenched ? <Eye size={16} /> : <EyeOff size={16} />}
-            </IconButton>
+          {isEditable ? (
+            <div className={s.manage}>
+              <IconButton
+                size={34}
+                tooltip="Klonuj"
+                aria-label={`Klonuj: ${name}`}
+                disabled={!onClone}
+                onClick={onClone}
+              >
+                <Copy size={16} />
+              </IconButton>
+              <IconButton
+                size={34}
+                tooltip="Usuń"
+                aria-label={`Usuń: ${name}`}
+                onClick={onRemove}
+              >
+                <Trash2 size={16} />
+              </IconButton>
+            </div>
           ) : null}
-          {combat ? (
-            <IconButton
-              // Keeps its place under the table, so the row has the same columns in both lists.
-              className={isBenched ? s.noTurn : undefined}
-              size={40}
-              tooltip="Daj turę"
-              aria-label={`Daj turę: ${name}`}
-              disabled={isActive || !inCombat || isBenched}
-              onClick={() => onSend({ type: "setTurn", participantId: id })}
-            >
-              <Play size={16} />
-            </IconButton>
-          ) : null}
+          <div className={s.play}>
+            {onTogglePlace ? (
+              <IconButton
+                id={placeButtonId(id)}
+                size={34}
+                tooltip={isBenched ? "Pokaż graczom" : "Schowaj pod stół"}
+                aria-label={`${isBenched ? "Pokaż graczom" : "Schowaj pod stół"}: ${name}`}
+                onClick={onTogglePlace}
+              >
+                {isBenched ? <Eye size={16} /> : <EyeOff size={16} />}
+              </IconButton>
+            ) : null}
+            {combat ? (
+              <IconButton
+                // Keeps its place under the table, so the row has the same columns in both lists.
+                className={isBenched ? s.noTurn : undefined}
+                size={34}
+                tooltip="Daj turę"
+                aria-label={`Daj turę: ${name}`}
+                disabled={isActive || !inCombat || isBenched}
+                onClick={() => onSend({ type: "setTurn", participantId: id })}
+              >
+                <Play size={16} />
+              </IconButton>
+            ) : null}
+          </div>
         </div>
       ) : null}
     </li>

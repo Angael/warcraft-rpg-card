@@ -1,0 +1,62 @@
+.field {
+  min-width: 2ch;
+  max-width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+.field::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+.field:hover {
+  background: var(--bg-hover);
+}
+.field:focus {
+  outline: none;
+  cursor: text;
+  background: var(--bg-field);
+  box-shadow: 0 0 0 1.5px var(--focus-ring);
+}
+
+.number {
+  width: 4ch;
+  padding: 0 2px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-decoration: underline dotted var(--text-faint);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.number:focus {
+  text-decoration-color: transparent;
+}
+
+/* The padding is only for the hover box: the text stays lined up with the other names. */
+.name {
+  width: 100%;
+  min-height: 34px;
+  margin-left: -6px;
+  padding: 0 6px;
+  text-overflow: ellipsis;
+}
+.name::placeholder {
+  font-weight: 400;
+}
+
+@supports (field-sizing: content) {
+  .number,
+  .name {
+    width: auto;
+    field-sizing: content;
+  }
+  .name {
+    min-width: min(100%, 12ch);
+    max-width: calc(100% + 6px);
+  }
+}

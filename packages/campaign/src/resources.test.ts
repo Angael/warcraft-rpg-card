@@ -15,11 +15,6 @@ describe("GM resource values", () => {
       stamina: 0,
       other: 2,
       destinyPoints: 1,
-      healthMaxBonus: -1,
-      energyMaxBonus: 0,
-      staminaMaxBonus: 99_999,
-      destinyPointsMaxBonus: 2,
-      otherMax: 1,
     };
     assert.deepEqual(parseResourceValues(values), values);
   });
@@ -32,7 +27,8 @@ describe("GM resource values", () => {
       { health: -100_000 },
       { other: 100_000 },
       { destinyPoints: -1 },
-      { otherMax: 0 },
+      { otherMax: 4 },
+      { healthMaxBonus: 1 },
       { stamina: "2" },
       null,
       [],
@@ -40,8 +36,7 @@ describe("GM resource values", () => {
       assert.equal(parseResourceValues(body), null, JSON.stringify(body));
   });
 
-  it("applies every field while preserving unrelated saved inputs", () => {
-    const armor = { id: "armor", target: { kind: "armor" }, amount: 4 };
+  it("applies the current values and leaves the rest of the save alone", () => {
     const previous = {
       name: "Sali",
       resources: {
@@ -51,85 +46,27 @@ describe("GM resource values", () => {
         destinyPoints: 0,
         other: { name: "Charges", max: 4, current: 1 },
       },
-      modifiers: [
-        armor,
-        {
-          id: "old-health-1",
-          target: { kind: "resourceMax", resource: "health" },
-          amount: 2,
-        },
-        {
-          id: "old-health-2",
-          target: { kind: "resourceMax", resource: "health" },
-          amount: 3,
-        },
-        {
-          id: "old-stamina",
-          target: { kind: "resourceMax", resource: "stamina" },
-          amount: 3,
-        },
-      ],
+      modifiers: [{ id: "armor", target: { kind: "armor" }, amount: 4 }],
     };
     assert.equal(canEditResources(previous), true);
     assert.equal(
       canEditResources({ resources: { health: { current: 4 } } }),
       false,
     );
-    const changed = applyResourceValues(previous, {
-      health: -10,
-      energy: 5,
-      stamina: 0,
-      destinyPoints: 2,
-      other: 3,
-      otherMax: 7,
-      healthMaxBonus: 4,
-      energyMaxBonus: -3,
-      staminaMaxBonus: 0,
-      destinyPointsMaxBonus: 5,
-    });
-    assert.deepEqual(changed, {
-      name: previous.name,
-      resources: {
-        health: -10,
-        energy: 5,
-        stamina: 0,
-        destinyPoints: 2,
-        other: { name: "Charges", max: 7, current: 3 },
-      },
-      modifiers: [
-        armor,
-        ...(
-          [
-            ["health", 4],
-            ["energy", -3],
-            ["destinyPoints", 5],
-          ] as const
-        ).map(([resource, amount]) => ({
-          id: `gm:resourceMax:${resource}`,
-          target: { kind: "resourceMax", resource },
-          source: "gm",
-          label: "Bonus od MG",
-          temporary: false,
-          freeFromGm: true,
-          amount,
-        })),
-      ],
-    });
-    assert.equal(previous.resources.health, 4);
-    assert.equal(
-      applyResourceValues(previous, { healthMaxBonus: 5 }).modifiers,
-      previous.modifiers,
-    );
-  });
-
-  it("leaves a class resource's maximum to the engine", () => {
-    const character = {
-      resources: { health: 4, other: { name: "Triumf", current: 1 } },
-    };
     assert.deepEqual(
-      applyResourceValues(character, { otherMax: 9, other: 2 }).resources.other,
-      { name: "Triumf", current: 2 },
+      applyResourceValues(previous, { health: -10, stamina: 0, other: 3 }),
+      {
+        ...previous,
+        resources: {
+          health: -10,
+          energy: 2,
+          stamina: 0,
+          destinyPoints: 0,
+          other: { name: "Charges", max: 4, current: 3 },
+        },
+      },
     );
+    assert.equal(previous.resources.health, 4);
   });
 });
 

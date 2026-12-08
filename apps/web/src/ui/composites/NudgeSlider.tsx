@@ -7,6 +7,7 @@
  * for a moment so a burst of taps adds up visibly.
  * Direction: right = more, on touch and mouse alike. The fill grows left→right, so its edge moves with the
  * finger; "natural scrolling" inversion is about moving content, which this is not.
+ * `compact` is the bar alone, for rows of many pools. Without `onChange` the bar is only read.
  * Use in: current/max pools (health, energy, stamina, custom resources).
  * Keep out: settings-style ranges where the absolute position is the point (use a native range input).
  */
@@ -26,13 +27,14 @@ import { Group, Stack } from "../primitives/Layout";
 import { Button, IconButton } from "../primitives/Surface";
 import { Text } from "../primitives/Text";
 import { TextInput } from "../primitives/TextInput";
+import { Tooltip, type TooltipBodyProps } from "../primitives/Tooltip";
 import { type Tone, cx, toneVar } from "../primitives/styleProps";
 import s from "./NudgeSlider.module.css";
 
 export type NudgeSliderProps = {
   value: number;
   max: number;
-  /** Lowest value the bar can reach (default 0). */
+  /** Lowest value the bar can reach (default 0). Below zero the bar is empty. */
   min?: number;
   tone?: Tone;
   /** Header label (any node, e.g. a tooltip-wrapped Text). */
@@ -41,7 +43,14 @@ export type NudgeSliderProps = {
   icon?: ReactNode;
   /** Plain-text name for the slider, the buttons and the dialog title. */
   name: string;
-  onChange: (value: number) => void;
+  /** Absent = a meter to read. */
+  onChange?: (value: number) => void;
+  /** A click or Enter on the bar, instead of the built-in dialog. */
+  onTap?: () => void;
+  /** No −/+ buttons, and the icon stands next to the number. */
+  compact?: boolean;
+  /** What the pool is, shown on hover and keyboard focus. Out of the way while the value changes. */
+  hint?: TooltipBodyProps;
   className?: string;
   style?: CSSProperties;
 };
@@ -82,6 +91,9 @@ export function NudgeSlider({
   icon,
   name,
   onChange,
+  onTap,
+  compact = false,
+  hint,
   className,
   style,
 }: NudgeSliderProps) {
@@ -94,6 +106,9 @@ export function NudgeSlider({
   /** Uncommitted value while dragging. */
   const [preview, setPreview] = useState<number | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [hintOpen, setHintOpen] = useState(false);
+  /** The focus that comes back from a dialog must not show the hint. */
+  const skipHint = useRef(false);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
@@ -114,7 +129,20 @@ export function NudgeSlider({
 
   const shown = preview ?? current;
   const delta = base === null ? 0 : shown - base;
-  const pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
+
+  const tap = () => {
+    skipHint.current = true;
+    setHintOpen(false);
+    if (onTap) onTap();
+    else setDialogOpen(true);
+  };
+  const changeHint = (open: boolean) => {
+    if (open && (drag.current || base !== null || skipHint.current)) {
+      skipHint.current = false;
+      return;
+    }
+    setHintOpen(open);
+  };
 
   const startBurst = () => {
     window.clearTimeout(lingerTimer.current);
@@ -130,9 +158,10 @@ export function NudgeSlider({
   const step = (by: number) => {
     const next = clamp(currentRef.current + by, lo, hi);
     startBurst();
+    setHintOpen(false);
     if (next !== currentRef.current) {
       currentRef.current = next;
-      onChange(next);
+      onChange?.(next);
     }
     endBurstSoon();
   };
@@ -143,6 +172,7 @@ export function NudgeSlider({
     if (event.button !== 0 || drag.current) return;
     const width = trackRef.current?.getBoundingClientRect().width ?? 200;
     const touch = event.pointerType !== "mouse";
+    setHintOpen(false);
     drag.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -150,7 +180,7 @@ export function NudgeSlider({
       units: 0,
       pxPerUnit: Math.max(
         touch ? MIN_PX_PER_UNIT.touch : MIN_PX_PER_UNIT.mouse,
-        width / (hi - lo),
+        width / (hi - Math.max(lo, 0)),
       ),
       dragging: false,
       touch,
@@ -189,12 +219,12 @@ export function NudgeSlider({
     if (!d || d.pointerId !== event.pointerId) return;
     drag.current = null;
     if (!d.dragging) {
-      if (commit) setDialogOpen(true);
+      if (commit) tap();
       return;
     }
     const next = current + Math.round(d.units);
     setPreview(null);
-    if (commit && next !== current) onChange(next);
+    if (commit && next !== current) onChange?.(next);
     if (commit) endBurstSoon();
     else setBase(null);
   };
@@ -222,7 +252,7 @@ export function NudgeSlider({
       step(steps[event.key]);
     } else if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      setDialogOpen(true);
+      tap();
     }
   };
 
@@ -267,45 +297,82 @@ export function NudgeSlider({
 
   const active = base !== null;
   const dragging = preview !== null;
+  const face = (
+    <>
+      <Gauge lo={lo} hi={hi} base={base} shown={shown} icon={icon} />
+      {active ? (
+        <span
+          key={base}
+          className={cx(s.chip, delta > 0 && s.up, delta < 0 && s.down)}
+          style={
+            { "--edge": `${fillPercent(shown, lo, hi)}%` } as CSSProperties
+          }
+          aria-live="polite"
+        >
+          {signed(delta)}
+        </span>
+      ) : null}
+    </>
+  );
+  const track = onChange ? (
+    <div
+      ref={trackRef}
+      role="slider"
+      tabIndex={0}
+      aria-label={name}
+      aria-valuemin={lo}
+      aria-valuemax={hi}
+      aria-valuenow={shown}
+      aria-valuetext={`${shown} z ${hi}`}
+      className={s.track}
+      data-dragging={dragging || undefined}
+      onPointerEnter={() => {
+        skipHint.current = false;
+      }}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={(event) => finishDrag(event, true)}
+      onPointerCancel={(event) => finishDrag(event, false)}
+      onKeyDown={onKeyDown}
+    >
+      {face}
+    </div>
+  ) : (
+    <div
+      role="meter"
+      tabIndex={hint ? 0 : undefined}
+      aria-label={name}
+      aria-valuemin={lo}
+      aria-valuemax={hi}
+      aria-valuenow={shown}
+      aria-valuetext={`${shown} z ${hi}`}
+      className={cx(s.track, s.readOnly)}
+    >
+      {face}
+    </div>
+  );
 
   return (
     <div
-      className={cx(s.root, className)}
+      className={cx(s.root, compact && s.compact, className)}
       style={{ "--nudge-tone": toneVar(tone), ...style } as CSSProperties}
     >
       {label ? <div className={s.label}>{label}</div> : null}
       <div className={s.row}>
-        {nudgeButton(-1)}
-        <div
-          ref={trackRef}
-          role="slider"
-          tabIndex={0}
-          aria-label={name}
-          aria-valuemin={lo}
-          aria-valuemax={hi}
-          aria-valuenow={shown}
-          aria-valuetext={`${shown} z ${hi}`}
-          className={s.track}
-          data-dragging={dragging || undefined}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={(event) => finishDrag(event, true)}
-          onPointerCancel={(event) => finishDrag(event, false)}
-          onKeyDown={onKeyDown}
-        >
-          <Gauge lo={lo} hi={hi} base={base} shown={shown} icon={icon} />
-          {active ? (
-            <span
-              key={base}
-              className={cx(s.chip, delta > 0 && s.up, delta < 0 && s.down)}
-              style={{ "--edge": `${pct(shown)}%` } as CSSProperties}
-              aria-live="polite"
-            >
-              {signed(delta)}
-            </span>
-          ) : null}
-        </div>
-        {nudgeButton(1)}
+        {onChange && !compact ? nudgeButton(-1) : null}
+        {hint ? (
+          <Tooltip
+            {...hint}
+            interactive={false}
+            open={hintOpen}
+            onOpenChange={changeHint}
+          >
+            {track}
+          </Tooltip>
+        ) : (
+          track
+        )}
+        {onChange && !compact ? nudgeButton(1) : null}
       </div>
 
       <ValueDialog
@@ -320,7 +387,7 @@ export function NudgeSlider({
           setDialogOpen(false);
           if (next === current) return;
           startBurst();
-          onChange(next);
+          onChange?.(next);
           endBurstSoon();
         }}
       />
@@ -329,6 +396,12 @@ export function NudgeSlider({
 }
 
 /* ---------- the bar's face: fill, change ghost, value ---------- */
+
+/** How much of the bar is filled, counted from zero also when the value goes below it. */
+const fillPercent = (value: number, lo: number, hi: number) => {
+  const zero = Math.max(lo, 0);
+  return (Math.max(0, value - zero) / Math.max(1, hi - zero)) * 100;
+};
 
 function Gauge({
   lo,
@@ -344,7 +417,7 @@ function Gauge({
   shown: number;
   icon?: ReactNode;
 }) {
-  const pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
+  const pct = (v: number) => fillPercent(v, lo, hi);
   const from = base === null ? shown : Math.min(base, shown);
   const to = base === null ? shown : Math.max(base, shown);
   const text = (

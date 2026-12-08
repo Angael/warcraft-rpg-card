@@ -1,58 +1,84 @@
 /**
- * Why: a character's resources as the campaign screens show them (name, colour, numbers), and the GM's new
- * numbers as the edit the API takes: a maximum is saved as a bonus on top of the rules.
+ * Why: the resources of a character or creature as the campaign screens show them: the same icons, colours
+ * and rules text as the bars on the owner's sheet.
  * Use in: ParticipantRow and PartySheetDialog, with ResourceValue.
  * Keep out: applying an edit to a save (resourceValues, packages/campaign).
  */
-import { isCustomOtherResource } from "@/domain/character/mutations";
+import {
+  RESOURCE_VISUALS,
+  mainPoolKey,
+  resourceKeyOf,
+} from "@/components/shared/resourceVisuals";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import type { Character } from "@/types/character";
 import type { Tone } from "@/ui";
-import type { ResourceValues } from "@wrpg/campaign";
-import { maxBonusFor } from "./resourceValues";
-
-export type ResourceKey =
-  | "health"
-  | "energy"
-  | "stamina"
-  | "other"
-  | "destinyPoints";
+import type { ResourceField } from "@wrpg/campaign";
+import { Clover, type LucideIcon } from "lucide-react";
 
 export interface ResourceNumbers {
   current: number;
   max: number;
 }
 
-export interface CharacterResource extends ResourceNumbers {
-  key: ResourceKey;
+/** How a resource looks, whatever its numbers. */
+export interface ResourceFace {
   label: string;
+  icon: LucideIcon;
   tone: Tone;
-  /** The maximum comes from the rules alone. */
-  fixedMax?: boolean;
+  /** What it is, from the handbook. A resource the player named has none. */
+  hint?: string;
+  /** Only health goes below zero. */
+  canBeNegative?: boolean;
 }
 
+export interface CharacterResource extends ResourceFace, ResourceNumbers {
+  key: ResourceField;
+}
+
+export const HEALTH: ResourceFace = {
+  ...RESOURCE_VISUALS.health,
+  label: "Zdrowie",
+  hint: GAME_TOOLTIPS.zycie,
+  canBeNegative: true,
+};
+
 /** What a fight needs, always in this order; the extra resource only when the character has one. */
-export const combatResources = (character: Character): CharacterResource[] => {
-  const { health, energy, energyName, stamina, other } = character.resources;
-  const resources: CharacterResource[] = [
-    { key: "health", label: "Zdrowie", tone: "danger", ...health },
+export const combatResources = ({
+  resources,
+}: Character): CharacterResource[] => {
+  const { health, energy, energyName, stamina, other } = resources;
+  const pool = mainPoolKey(energyName);
+  return [
+    { key: "health", ...HEALTH, ...health },
     {
       key: "energy",
+      ...RESOURCE_VISUALS[pool],
       label: energyName.trim() || "Energia",
-      tone: "info",
+      hint:
+        pool === "rage"
+          ? `${GAME_TOOLTIPS.energia}\n\n${GAME_TOOLTIPS.gniew}`
+          : GAME_TOOLTIPS.energia,
       ...energy,
     },
-    { key: "stamina", label: "Kondycja", tone: "warning", ...stamina },
+    {
+      key: "stamina",
+      ...RESOURCE_VISUALS.stamina,
+      label: "Kondycja",
+      hint: GAME_TOOLTIPS.kondycja,
+      ...stamina,
+    },
+    ...(other.name.trim() && other.max > 0
+      ? [
+          {
+            key: "other" as const,
+            ...RESOURCE_VISUALS[resourceKeyOf(other.name)],
+            label: other.name,
+            current: other.current,
+            max: other.max,
+          },
+        ]
+      : []),
   ];
-  if (other.name.trim() && other.max > 0)
-    resources.push({
-      key: "other",
-      label: other.name,
-      tone: "magic",
-      current: other.current,
-      max: other.max,
-      fixedMax: !isCustomOtherResource(character),
-    });
-  return resources;
 };
 
 export const destinyResource = ({
@@ -60,20 +86,20 @@ export const destinyResource = ({
 }: Character): CharacterResource => ({
   key: "destinyPoints",
   label: "Przeznaczenie",
+  icon: Clover,
   tone: "accent",
+  hint: GAME_TOOLTIPS.punktyPrzeznaczenia,
   current: resources.destinyPoints,
   max: resources.maxDestinyPoints,
 });
 
-export const resourceEdit = (
-  character: Character,
-  { key, max: oldMax }: CharacterResource,
-  { current, max }: ResourceNumbers,
-): ResourceValues => ({
-  [key]: current,
-  ...(max === oldMax
-    ? {}
-    : key === "other"
-      ? { otherMax: max }
-      : { [`${key}MaxBonus`]: maxBonusFor(character, key, max) }),
+/** Only shown: the GM has no edit for it. */
+export const preparationResource = ({
+  resources,
+}: Character): ResourceFace & ResourceNumbers => ({
+  ...RESOURCE_VISUALS.preparation,
+  label: "Przygotowanie",
+  hint: GAME_TOOLTIPS.punktyPrzygotowania,
+  current: resources.preparationPoints,
+  max: resources.maxPreparationPoints,
 });

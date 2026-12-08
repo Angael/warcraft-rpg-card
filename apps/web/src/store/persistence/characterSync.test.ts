@@ -247,24 +247,6 @@ describe("GM resource edits on the open cloud sheet", () => {
     });
   });
 
-  it("keeps the explicit destiny value when a GM edit raises the maximum", async () => {
-    const { applyGmResourceEdits, character } = useCharacterStore.getState();
-    applyGmResourceEdits([
-      { field: "destinyPoints", value: 1, rev: 42 },
-      { field: "destinyPointsMaxBonus", value: 10, rev: 42 },
-    ]);
-    const { resources } = useCharacterStore.getState().character;
-    expect(resources.maxDestinyPoints).toBeGreaterThan(
-      character.resources.maxDestinyPoints,
-    );
-    expect(resources.destinyPoints).toBe(1);
-    await flushCloudSaves();
-    expect(saveMock.mock.calls[0]?.[1]).toMatchObject({
-      meta: { gmRev: 42 },
-      character: { resources: { destinyPoints: 1 } },
-    });
-  });
-
   it("flushes the previous character's revision and resets it for the next one", async () => {
     const { applyGmResourceEdits, character } = useCharacterStore.getState();
     applyGmResourceEdits([{ field: "health", value: 3, rev: 42 }]);

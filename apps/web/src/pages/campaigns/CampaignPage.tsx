@@ -15,30 +15,32 @@ import {
 import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
 import { CopyInviteButton } from "@/campaign/components/CopyInviteButton";
 import { type BoardRowProps, GmBoard } from "@/campaign/components/GmBoard";
+import { NumberField } from "@/campaign/components/InlineField";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
 import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
 import { StatusDialog } from "@/campaign/components/StatusDialog";
 import { participantName } from "@/campaign/participantName";
-import { Button, EmptyState, Group, IconButton, Text, TextInput } from "@/ui";
+import { useCreatureTemplate } from "@/campaign/useCreatureTemplate";
+import { Button, EmptyState, Group, IconButton, Text } from "@/ui";
 import {
   type CampaignAction,
   type CampaignStatus,
   type CampaignView,
-  MAX_NAME,
+  MAX_NPCS,
+  MAX_ROUND,
   type Participant,
   type ResourceValues,
+  countNpcs,
+  newNpcId,
   viewForPlayer,
 } from "@wrpg/campaign";
-import { Eye, Heart, ListOrdered, Settings, Swords, Users } from "lucide-react";
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { Eye, Settings, Swords, Users } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
 import s from "./campaigns.module.css";
 
 type Send = (action: CampaignAction) => Promise<boolean>;
-
-const wholeNumber = (text: string) =>
-  text.trim() === "" ? null : Math.trunc(Number(text));
 
 function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
   const [sending, setSending] = useState(false);
@@ -70,7 +72,22 @@ function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
     ) : null;
   return (
     <>
-      <output className={s.round}>Runda {combat.round}</output>
+      {isGm ? (
+        <span className={s.round}>
+          Runda{" "}
+          <NumberField
+            aria-label="Runda"
+            value={combat.round}
+            min={1}
+            max={MAX_ROUND}
+            onCommit={(round) => {
+              if (round !== null) void send({ type: "setRound", round });
+            }}
+          />
+        </span>
+      ) : (
+        <output className={s.round}>Runda {combat.round}</output>
+      )}
       {canEndTurn ? (
         <Button
           loading={sending}
@@ -96,76 +113,6 @@ function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
         </ConfirmDialog>
       ) : null}
     </>
-  );
-}
-
-function AddCreature({ send }: { send: Send }) {
-  const empty = { name: "", initiative: "", health: "" };
-  const [draft, setDraft] = useState(empty);
-  const name = useRef<HTMLInputElement>(null);
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    // Ready for the next one at once.
-    setDraft(empty);
-    name.current?.focus();
-    const health = wholeNumber(draft.health);
-    const added = await send({
-      type: "addNpc",
-      kind: "enemy",
-      name: draft.name,
-      initiative: wholeNumber(draft.initiative),
-      maxHealth: health && health > 0 ? health : null,
-    });
-    if (!added) setDraft((next) => (next.name ? next : draft));
-  };
-  return (
-    <form className={s.addCreature} onSubmit={submit}>
-      <TextInput
-        ref={name}
-        className={s.grow}
-        aria-label="Nazwa"
-        placeholder="Nowy wróg lub NPC"
-        maxLength={MAX_NAME}
-        value={draft.name}
-        onChange={(event) =>
-          setDraft({ ...draft, name: event.currentTarget.value })
-        }
-      />
-      <TextInput
-        className={s.short}
-        aria-label="Zdrowie"
-        placeholder="Zdrowie"
-        leftSection={<Heart size={14} />}
-        type="number"
-        min={1}
-        max={99999}
-        value={draft.health}
-        onChange={(event) =>
-          setDraft({ ...draft, health: event.currentTarget.value })
-        }
-      />
-      <TextInput
-        className={s.short}
-        aria-label="Inicjatywa"
-        placeholder="Inicjatywa"
-        leftSection={<ListOrdered size={14} />}
-        type="number"
-        min={-99}
-        max={999}
-        value={draft.initiative}
-        onChange={(event) =>
-          setDraft({ ...draft, initiative: event.currentTarget.value })
-        }
-      />
-      <Button
-        type="submit"
-        size="md"
-        variant="light"
-        disabled={!draft.name.trim()}
-      >
-        Dodaj
-      </Button>
-    </form>
   );
 }
 
@@ -222,6 +169,12 @@ function CampaignContent({
   const editResources = (id: string, values: ResourceValues) =>
     void report(editCampaignResources(view.id, id, values));
 
+  const { template, fill } = useCreatureTemplate(
+    view.state,
+    (action) => void send(action),
+  );
+  const hasRoom = countNpcs(view.state) < MAX_NPCS;
+
   const target = [...participants, ...bench].find((p) => p.id === dialog?.id);
   const targetName = target ? participantName(view, target) : "";
   const openCharacter = target && campaign.characters[target.id]?.character;
@@ -233,19 +186,29 @@ function CampaignContent({
       <ParticipantRow
         key={id}
         participant={participant}
-        name={participantName(view, participant)}
+        name={row?.isTemplate ? "" : participantName(view, participant)}
         isMine={view.characters.some((c) => c.participantId === id && c.isMine)}
         character={character}
         isGm={isGm}
         combat={combat !== null}
         isActive={combat?.activeId === id}
         {...row}
-        onSend={(action) => void send(action)}
+        onSend={row?.isTemplate ? fill : (action) => void send(action)}
         onEditResources={(values) => editResources(id, values)}
         onOpen={character ? () => setDialog({ kind: "sheet", id }) : undefined}
         onAddStatus={() => setDialog({ kind: "addStatus", id })}
         onEditStatus={(status) => setDialog({ kind: "editStatus", id, status })}
         onRemove={() => setDialog({ kind: "remove", id })}
+        onClone={
+          hasRoom
+            ? () =>
+                void send({
+                  type: "cloneNpc",
+                  participantId: id,
+                  id: newNpcId(),
+                })
+            : undefined
+        }
       />
     );
   };
@@ -311,9 +274,8 @@ function CampaignContent({
           onPlace={(participantId, to, beforeId) =>
             void send({ type: "place", participantId, to, beforeId })
           }
-        >
-          <AddCreature send={send} />
-        </GmBoard>
+          template={template}
+        />
       ) : participants.length ? (
         <div className={s.order}>
           <ol className={s.orderList} aria-label="Kolejność">

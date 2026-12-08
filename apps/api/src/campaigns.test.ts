@@ -164,10 +164,11 @@ test("the GM runs the fight; a player ends only their own turn; enemy health is 
   const { gm, ala, olek, id, sali, dalinar } = await table();
   await gm.act(id, {
     type: "addNpc",
+    id: "npc:test-ork",
     kind: "enemy",
     name: "Ork",
     initiative: null,
-    maxHealth: 20,
+    health: { current: 20, max: 20 },
   });
   const gmState = (await gm.campaign(id)).state;
   expect(gmState.bench).toHaveLength(1);

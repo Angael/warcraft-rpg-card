@@ -108,14 +108,31 @@ const test = base.extend<{
   },
 });
 
+const TEMPLATE = "Nowy wróg lub NPC";
+const bar = (scope: Page | Locator, name: string) =>
+  scope.getByRole("slider", { name, exact: true });
+
+/** Fills in the empty row: first the name, then the health of the creature it became. */
 async function addCreature(gm: Page, name: string, health?: number) {
-  await gm.getByRole("textbox", { name: "Nazwa", exact: true }).fill(name);
-  if (health !== undefined)
-    await gm
-      .getByRole("spinbutton", { name: "Zdrowie", exact: true })
-      .fill(String(health));
-  await button(gm, "Dodaj").click();
-  await expect(row(bench(gm), name)).toBeVisible();
+  const field = row(bench(gm), TEMPLATE).getByRole("textbox", {
+    name: `Nazwa: ${TEMPLATE}`,
+  });
+  await field.click();
+  await gm.keyboard.type(name);
+  await gm.keyboard.press("Enter");
+  const creature = row(bench(gm), name);
+  await expect(creature).toBeVisible();
+  // The next empty one is already there.
+  await expect(row(bench(gm), TEMPLATE)).toHaveCount(1);
+  if (health === undefined) return;
+  await button(creature, `Zdrowie: ${name}, ustaw`).click();
+  const dialog = gm.getByRole("dialog", { name, exact: true });
+  await dialog.getByLabel("Zdrowie").fill(String(health));
+  await dialog.getByLabel("Zdrowie").press("Enter");
+  await expect(bar(creature, `Zdrowie: ${name}`)).toHaveAttribute(
+    "aria-valuetext",
+    `${health} z ${health}`,
+  );
 }
 
 async function expectOrder(list: Locator, names: string[]) {
@@ -124,6 +141,9 @@ async function expectOrder(list: Locator, names: string[]) {
   for (const [index, name] of names.entries())
     await expect(rows.nth(index)).toHaveAccessibleName(name);
 }
+
+const expectBench = (gm: Page, names: string[]) =>
+  expectOrder(bench(gm), [...names, TEMPLATE]);
 
 async function openBattle(page: Page, phone: boolean) {
   await page.goto("/battle");
@@ -151,9 +171,6 @@ test("a GM runs a fight for two players", async ({
   await expectOrder(table(player), [sali, zhaara]);
 
   await addCreature(gm, "Ork", 20);
-  await expect(
-    button(row(bench(gm), "Ork"), "Zdrowie: Ork (20/20)"),
-  ).toBeVisible();
   await expect(table(player).getByRole("listitem")).toHaveCount(2);
   await expect(
     player.getByRole("listitem", { name: "Ork", exact: true }),
@@ -189,9 +206,8 @@ test("a GM runs a fight for two players", async ({
   await expect(seen.getByRole("listitem", { name: sali })).toContainText(
     "Ogłuszenie",
   );
-  await expect(seen.getByRole("listitem", { name: "Ork" })).not.toContainText(
-    "20/20",
-  );
+  await expect(row(seen, "Ork").getByRole("meter")).toHaveCount(0);
+  await expect(row(seen, sali).getByRole("meter").first()).toBeVisible();
 
   // On their own sheet the player is reminded of the turn and the status, and ends the turn there.
   await selectSali(player);
@@ -213,12 +229,10 @@ test("a GM runs a fight for two players", async ({
   await openBattle(player, testInfo.project.name === "phone");
   const health = player.getByRole("slider", { name: "Zdrowie" });
   const before = Number(await health.getAttribute("aria-valuenow"));
-  const healthButton = button(row(table(gm), sali), /^Zdrowie: Sali /);
-  await expect(healthButton).toHaveAccessibleName(new RegExp(`\\(${before}/`));
+  const gmHealth = bar(row(table(gm), sali), `Zdrowie: ${sali}`);
+  await expect(gmHealth).toHaveAttribute("aria-valuenow", String(before));
   await player.getByRole("button", { name: "Zdrowie −1" }).click();
-  await expect(healthButton).toHaveAccessibleName(
-    new RegExp(`\\(${before - 1}/`),
-  );
+  await expect(gmHealth).toHaveAttribute("aria-valuenow", String(before - 1));
   await player.screenshot({
     animations: "disabled",
     path: testInfo.outputPath("sheet.png"),
@@ -312,7 +326,7 @@ test("the GM drags creatures between the table and under it", async ({
   await gm.keyboard.press("Space");
   await expectOrder(table(gm), [sali, "Ork"]);
   await expectOrder(table(player), [sali, "Ork"]);
-  await expectOrder(bench(gm), ["Troll"]);
+  await expectBench(gm, ["Troll"]);
 
   if (testInfo.project.name === "desktop") {
     await button(row(bench(gm), "Troll"), "Pokaż graczom: Troll").click();
@@ -332,7 +346,7 @@ test("the GM drags creatures between the table and under it", async ({
       "below",
     );
     await expectOrder(table(gm), [sali, "Troll"]);
-    await expectOrder(bench(gm), ["Ork"]);
+    await expectBench(gm, ["Ork"]);
     await expectOrder(table(player), [sali, "Troll"]);
     await expect(
       player.getByRole("listitem", { name: "Ork", exact: true }),
@@ -341,7 +355,7 @@ test("the GM drags creatures between the table and under it", async ({
     await Promise.all([gm.reload(), player.reload()]);
     await expectOrder(table(gm), [sali, "Ork"]);
     await expectOrder(table(player), [sali, "Ork"]);
-    await expectOrder(bench(gm), ["Troll"]);
+    await expectBench(gm, ["Troll"]);
   }
 });
 
@@ -352,56 +366,76 @@ test("the GM changes a player's resources while the sheet is open", async ({
   await selectSali(player);
   await openBattle(player, phone);
 
-  const health = player.getByRole("slider", { name: "Zdrowie", exact: true });
-  const stamina = player.getByRole("slider", { name: "Kondycja", exact: true });
+  const health = bar(player, "Zdrowie");
+  const stamina = bar(player, "Kondycja");
   await expect(health).toBeVisible();
-  await expect(stamina).toBeVisible();
   const current = Number(await health.getAttribute("aria-valuenow"));
   const max = Number(await health.getAttribute("aria-valuemax"));
   const staminaCurrent = Number(await stamina.getAttribute("aria-valuenow"));
-  const staminaMax = Number(await stamina.getAttribute("aria-valuemax"));
-  const damaged = current - 3;
-  const raisedMax = max + 5;
   const playerRow = row(table(gm), sali);
-  const gmHealth = (value: number, maximum: number) =>
-    button(playerRow, `Zdrowie: ${sali} (${value}/${maximum})`);
+  const gmHealth = bar(playerRow, `Zdrowie: ${sali}`);
 
-  await gmHealth(current, max).click();
-  const editor = gm.getByRole("dialog", { name: "Zdrowie", exact: true });
-  await editor.getByRole("textbox", { name: "O ile" }).fill("3");
-  await button(editor, "Obrażenia").click();
-  await expect(health).toHaveAttribute("aria-valuenow", String(damaged));
+  // A click opens a dialog with the current value alone: the maximum is the sheet's.
+  await gmHealth.click();
+  const dialog = gm.getByRole("dialog", { name: sali, exact: true });
+  await expect(dialog.getByRole("spinbutton")).toHaveCount(1);
+  await gm.screenshot({
+    animations: "disabled",
+    path: testInfo.outputPath("player-health.png"),
+  });
+  await dialog.getByLabel("Zdrowie").fill(String(current - 3));
+  await dialog.getByLabel("Zdrowie").press("Enter");
+  await expect(health).toHaveAttribute("aria-valuenow", String(current - 3));
+  await expect(health).toHaveAttribute("aria-valuemax", String(max));
 
-  await gmHealth(damaged, max).click();
-  const maximum = editor.getByRole("textbox", { name: "Maksimum" });
-  await maximum.fill(String(raisedMax));
-  await maximum.press("Enter");
-  await expect(health).toHaveAttribute("aria-valuemax", String(raisedMax));
-  await expect(health).toHaveAttribute("aria-valuenow", String(damaged));
+  // Dragging the bar works like on the sheet: to the left = a loss.
+  const box = await gmHealth.boundingBox();
+  if (!box) throw new Error("Cannot find the health bar");
+  const y = box.y + box.height / 2;
+  await gm.mouse.move(box.x + box.width - 5, y);
+  const hint = gm.getByRole("tooltip");
+  await expect(hint).toContainText("Zdrowie");
+  await gm.mouse.down();
+  await gm.mouse.move(box.x + box.width - 35, y, { steps: 10 });
+  await expect(hint).toHaveCount(0);
+  await gm.mouse.up();
+  await expect(gmHealth).not.toHaveAttribute(
+    "aria-valuenow",
+    String(current - 3),
+  );
+  const dragged = Number(await gmHealth.getAttribute("aria-valuenow"));
+  expect(dragged).toBeLessThan(current - 3);
+  await expect(health).toHaveAttribute("aria-valuenow", String(dragged));
 
   await button(player, "Kondycja −1").click();
-  await expect(
-    button(
-      playerRow,
-      `Kondycja: ${sali} (${staminaCurrent - 1}/${staminaMax})`,
-    ),
-  ).toBeVisible();
-  await expect(gmHealth(damaged, raisedMax)).toBeVisible();
-
+  await expect(bar(playerRow, `Kondycja: ${sali}`)).toHaveAttribute(
+    "aria-valuenow",
+    String(staminaCurrent - 1),
+  );
   await button(player, "Zdrowie −1").click();
-  await expect(gmHealth(damaged - 1, raisedMax)).toBeVisible();
+  await expect(gmHealth).toHaveAttribute("aria-valuenow", String(dragged - 1));
 
   await player.reload();
   await openResources(player, phone);
-  await expect(health).toHaveAttribute("aria-valuenow", String(damaged - 1));
-  await expect(health).toHaveAttribute("aria-valuemax", String(raisedMax));
+  await expect(health).toHaveAttribute("aria-valuenow", String(dragged - 1));
   await expect(stamina).toHaveAttribute(
     "aria-valuenow",
     String(staminaCurrent - 1),
   );
+
+  // The same bars, with destiny points, are in the character's dialog.
+  await button(playerRow, `${sali}: pokaż kartę`).click();
+  await bar(gm, `Przeznaczenie: ${sali}`).click();
+  const destiny = gm.getByRole("spinbutton", { name: "Przeznaczenie" });
+  await destiny.fill("0");
+  await destiny.press("Enter");
+  await expect(bar(gm, `Przeznaczenie: ${sali}`)).toHaveAttribute(
+    "aria-valuenow",
+    "0",
+  );
 });
 
-test("the GM renames, toggles and previews", async ({
+test("the GM edits, clones, removes and previews creatures", async ({
   campaign: { gm, player },
 }) => {
   await addCreature(gm, "Ork", 20);
@@ -415,14 +449,35 @@ test("the GM renames, toggles and previews", async ({
   await npcPortrait.click();
   await expect(enemyPortrait).toBeVisible();
 
-  await button(ork, "Ork: zmień nazwę lub usuń").click();
-  const nameEditor = gm.getByRole("dialog", { name: "Ork", exact: true });
-  await nameEditor.getByRole("textbox", { name: "Nazwa" }).fill("Strażnik");
-  await button(nameEditor, "Zapisz").click();
+  // A click selects the whole name, so typing replaces it.
+  await ork.getByRole("textbox", { name: "Nazwa: Ork" }).click();
+  await gm.keyboard.type("Strażnik");
+  await gm.keyboard.press("Enter");
   await expectOrder(table(player), [sali, "Strażnik"]);
   const guard = row(table(gm), "Strażnik");
-  const guardHealth = button(guard, "Zdrowie: Strażnik (20/20)");
-  await expect(guardHealth).toBeVisible();
+  const guardHealth = bar(guard, "Zdrowie: Strażnik");
+
+  // A creature's maximum is the GM's.
+  await guardHealth.click();
+  const dialog = gm.getByRole("dialog", { name: "Strażnik", exact: true });
+  await dialog.getByLabel("Zdrowie").fill("12");
+  await dialog.getByLabel("Maksimum").fill("30");
+  await dialog.getByLabel("Maksimum").press("Enter");
+  await expect(guardHealth).toHaveAttribute("aria-valuetext", "12 z 30");
+
+  await button(guard, "Klonuj: Strażnik").click();
+  await expectOrder(table(player), [sali, "Strażnik", "Strażnik 2"]);
+  const clone = row(table(gm), "Strażnik 2");
+  await expect(bar(clone, "Zdrowie: Strażnik 2")).toHaveAttribute(
+    "aria-valuetext",
+    "12 z 30",
+  );
+  await button(clone, "Usuń: Strażnik 2").click();
+  await button(
+    gm.getByRole("dialog", { name: "Usunąć: Strażnik 2?" }),
+    "Usuń",
+  ).click();
+  await expectOrder(table(player), [sali, "Strażnik"]);
 
   await button(gm, "Widok gracza").click();
   await expect(button(gm, "Wróć do widoku mistrza")).toBeVisible();
@@ -431,13 +486,49 @@ test("the GM renames, toggles and previews", async ({
   await expect(
     gm.getByRole("listitem", { name: "Troll", exact: true }),
   ).toHaveCount(0);
-  await expect(guard).not.toContainText("20/20");
+  await expect(guard.getByRole("meter")).toHaveCount(0);
+  await expect(guardHealth).toHaveCount(0);
+  await expect(gm.getByRole("textbox")).toHaveCount(0);
   await expect(button(gm, /^Przenieś:/)).toHaveCount(0);
 
   await button(gm, "Wróć do widoku mistrza").click();
   await expect(row(bench(gm), "Troll")).toBeVisible();
   await expect(guardHealth).toBeVisible();
   await expect(button(guard, "Przenieś: Strażnik")).toBeVisible();
+});
+
+test("any field of the empty row adds a creature and keeps the focus in it", async ({
+  campaign: { gm },
+}) => {
+  const empty = row(bench(gm), TEMPLATE);
+  await button(empty, `${TEMPLATE}: Wróg, zmień na NPC`).click();
+  await expectBench(gm, []);
+  await empty.getByLabel(`Inicjatywa: ${TEMPLATE}`).click();
+  await gm.keyboard.type("7");
+  await gm.keyboard.press("Tab");
+  await expectBench(gm, ["NPC"]);
+  const npc = row(bench(gm), "NPC");
+  await expect(npc.getByLabel("Inicjatywa: NPC")).toHaveValue("7");
+  expect(
+    await npc.evaluate((item) => item.contains(document.activeElement)),
+  ).toBe(true);
+});
+
+test("the GM corrects the round without touching statuses", async ({
+  campaign: { gm, player },
+}) => {
+  await button(gm, "Rozpocznij walkę").click();
+  await button(gm, `Dodaj status: ${sali}`).click();
+  await gm.getByRole("radio", { name: "Ogłuszenie", exact: true }).check();
+  await button(gm, "Nadaj status").click();
+  const status = row(table(player), sali);
+  await expect(status).toContainText("Ogłuszenie");
+  const before = await status.textContent();
+  await gm.getByRole("textbox", { name: "Runda" }).click();
+  await gm.keyboard.type("5");
+  await gm.keyboard.press("Enter");
+  await expect(player.getByText("Runda 5", { exact: true })).toBeVisible();
+  await expect(status).toHaveText(before ?? "");
 });
 
 test("campaign settings", async ({ campaign: { gm, player } }) => {

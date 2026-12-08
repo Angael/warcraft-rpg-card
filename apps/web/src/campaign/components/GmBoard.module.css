@@ -82,32 +82,6 @@
   color: var(--text);
 }
 
-/* Gives its room to the first row that comes here. */
-.empty {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  border-radius: 14px;
-  color: var(--text-muted);
-  transition: 220ms var(--ease-out);
-  transition-property: grid-template-rows, opacity, margin;
-}
-.empty[data-open] {
-  grid-template-rows: 1fr;
-  margin-top: var(--gap);
-  opacity: 1;
-}
-.empty > p {
-  overflow: hidden;
-  min-height: 0;
-  margin: 0;
-  line-height: 60px;
-  text-align: center;
-}
-.empty[data-target] {
-  background: var(--bg-inset);
-}
-
 .overlay {
   cursor: grabbing;
 }
@@ -165,7 +139,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .empty,
   .lifted,
   .liftedRow,
   .hint {

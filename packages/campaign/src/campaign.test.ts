@@ -5,8 +5,10 @@ import {
   type CampaignState,
   type CampaignView,
   EMPTY_CAMPAIGN_STATE,
+  MAX_NPCS,
   applyAction,
   isAllowed,
+  newNpcId,
   parseAction,
   stateForPlayers,
   syncCharacters,
@@ -91,10 +93,11 @@ const addNpc = (
   kind: "npc" | "enemy" = "enemy",
 ): CampaignAction => ({
   type: "addNpc",
+  id: newNpcId(),
   kind,
   name,
   initiative: 15,
-  maxHealth: 20,
+  health: { current: 20, max: 20 },
 });
 const place = (
   participantId: string,
@@ -195,6 +198,59 @@ test("the GM can edit a creature's name, kind and health on either list", () => 
   assert.equal("health" in of(noHealth, enemy.id), false);
   assert.equal(of(noHealth, enemy.id).name, "Wódz");
   assert.equal(run(changed, updateNpc("a", { kind: "enemy" })), changed);
+});
+
+test("changing the round keeps the turn and every status", () => {
+  const state = run(started, stun("a", 1), { type: "setRound", round: 5 });
+  assert.deepEqual(state.combat, { round: 5, activeId: "a" });
+  assert.equal(of(state, "a").statuses[0]?.turns, 1);
+  assert.equal(run(party, { type: "setRound", round: 5 }), party);
+});
+
+test("a creature is added once per id and never above the limit", () => {
+  const ork = addNpc("Ork");
+  const once = run(party, ork);
+  assert.equal(run(once, ork), once);
+  const full = run(
+    party,
+    ...Array.from({ length: MAX_NPCS }, () => addNpc("Ork")),
+  );
+  assert.equal(run(full, addNpc("Ork")), full);
+});
+
+test("a clone copies the creature next to it under the next free name", () => {
+  const prepared = run(started, addNpc("Ork"), addNpc("Goblin"));
+  const [enemy, goblin] = prepared.bench;
+  assert.ok(enemy && goblin);
+  const clone = (participantId: string): CampaignAction => ({
+    type: "cloneNpc",
+    participantId,
+    id: newNpcId(),
+  });
+  const hurt = run(
+    prepared,
+    stun(enemy.id, 2),
+    updateNpc(enemy.id, { health: { current: 7, max: 20 } }),
+  );
+  const cloned = run(hurt, clone(enemy.id));
+  assert.deepEqual(
+    cloned.bench.map((p) => p.name),
+    ["Ork", "Ork 2", "Goblin"],
+  );
+  assert.deepEqual(
+    { ...cloned.bench[1], id: enemy.id, name: "Ork" },
+    hurt.bench[0],
+  );
+  const onTable = run(cloned, place(enemy.id, "table", "b"), clone(enemy.id));
+  assert.deepEqual(
+    onTable.participants.map((p) => p.name),
+    [undefined, "Ork", "Ork 3", undefined, undefined],
+  );
+  assert.equal(onTable.combat, cloned.combat);
+  const long = run(party, addNpc("x".repeat(60)));
+  const copy = run(long, clone(long.bench[0]?.id ?? "")).bench[1];
+  assert.equal(copy?.name, `${"x".repeat(58)} 2`);
+  assert.equal(run(started, clone("a")), started);
 });
 
 test("the bench accepts statuses and initiative but takes no turns", () => {
@@ -298,6 +354,12 @@ test("rejects malformed actions", () => {
   const valid = stun("a", 2);
   assert.deepEqual(parseAction(valid), valid);
   assert.deepEqual(parseAction(place("a", "bench")), place("a", "bench"));
+  for (const action of [
+    addNpc("Ork"),
+    { type: "cloneNpc", participantId: "npc:1", id: newNpcId() },
+    { type: "setRound", round: 2 },
+  ])
+    assert.deepEqual(parseAction(action), action);
   assert.deepEqual(
     parseAction(updateNpc("a", { name: "  Wódz ", kind: "npc", health: null })),
     updateNpc("a", { name: "Wódz", kind: "npc", health: null }),
@@ -323,6 +385,11 @@ test("rejects malformed actions", () => {
     { ...updateNpc("a", { name: "Ork" }), kind: "character" },
     { ...addNpc("Ork"), kind: "character" },
     { ...addNpc("Ork"), kind: undefined },
+    { ...addNpc("Ork"), id: "a" },
+    { ...addNpc("Ork"), health: { current: 1, max: 0 } },
+    { type: "cloneNpc", participantId: "npc:1", id: "a" },
+    { type: "setRound", round: 0 },
+    { type: "setRound", round: 1.5 },
   ])
     assert.equal(parseAction(bad), null, JSON.stringify(bad));
 });

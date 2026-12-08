@@ -235,15 +235,13 @@ test("shows a bounded edit before the request and rolls back a failure", async (
   let result!: Promise<boolean>;
   await act(async () => {
     result = editCampaignResources(initial.id, MOCK_CHARACTER_ID, {
-      otherMax: 7,
       other: 999,
       energy: 999,
       stamina: 999,
     });
   });
   const expected = {
-    otherMax: 7,
-    other: 7,
+    other: downloaded.resources.other.max,
     energy: downloaded.resources.energy.max,
     stamina: downloaded.resources.stamina.max,
   };
@@ -252,11 +250,7 @@ test("shows a bounded edit before the request and rolls back a failure", async (
     MOCK_CHARACTER_ID,
     expected,
   );
-  expect(currentResources()?.other).toEqual({
-    name: "Charges",
-    current: 7,
-    max: 7,
-  });
+  expect(currentResources()?.other.current).toBe(expected.other);
   expect(currentResources()?.energy.current).toBe(expected.energy);
   expect(currentResources()?.stamina.current).toBe(expected.stamina);
 

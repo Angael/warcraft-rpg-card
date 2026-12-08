@@ -4,6 +4,7 @@ import {
   type CampaignAction,
   type CampaignState,
   applyAction,
+  newNpcId,
 } from "@wrpg/campaign";
 import { useState } from "react";
 import {
@@ -12,21 +13,24 @@ import {
   MOCK_CHARACTER_PARTICIPANT,
   MOCK_NPC,
 } from "../mockCampaign";
+import { useCreatureTemplate } from "../useCreatureTemplate";
 import { GmBoard } from "./GmBoard";
 import { ParticipantRow } from "./ParticipantRow";
 
 const noop = () => {};
 const character = createMockCharacter();
 
-/** Drag by the handle or use the eye: the rows really move. */
+/** Drag by the handle, use the eye, clone, or fill in the empty row: it all really happens. */
 function Board({ initial }: { initial: CampaignState }) {
   const [state, setState] = useState(initial);
   const send = (action: CampaignAction) =>
     setState((current) =>
       applyAction(current, action, () => crypto.randomUUID()),
     );
+  const { template, fill } = useCreatureTemplate(state, send);
   return (
     <GmBoard
+      template={template}
       table={state.participants}
       bench={state.bench}
       inCombat={state.combat !== null}
@@ -39,12 +43,23 @@ function Board({ initial }: { initial: CampaignState }) {
           key={participant.id}
           {...row}
           participant={participant}
-          name={participant.name ?? "Grommash"}
+          name={
+            participant.kind === "character"
+              ? "Grommash"
+              : (participant.name ?? "")
+          }
           character={participant.kind === "character" ? character : undefined}
           isGm
           combat={state.combat !== null}
           isActive={state.combat?.activeId === participant.id}
-          onSend={send}
+          onSend={row.isTemplate ? fill : send}
+          onClone={() =>
+            send({
+              type: "cloneNpc",
+              participantId: participant.id,
+              id: newNpcId(),
+            })
+          }
           onEditResources={noop}
           onAddStatus={noop}
           onEditStatus={noop}

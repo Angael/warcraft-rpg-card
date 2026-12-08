@@ -78,25 +78,6 @@
   list-style: none;
 }
 
-.addCreature {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  max-width: 640px;
-  margin-top: 8px;
-}
-@media (max-width: 520px) {
-  .addCreature .grow {
-    flex-basis: 100%;
-  }
-  .addCreature .short {
-    flex: 1 1 0;
-  }
-  .addCreature .short + .short {
-    flex-grow: 1.15;
-  }
-}
-
 .settings {
   width: min(100%, 760px);
   gap: 24px;
@@ -132,10 +113,6 @@
 
 .grow {
   flex: 1 1 200px;
-}
-
-.short {
-  width: 142px;
 }
 
 .characters {

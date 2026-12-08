@@ -5,6 +5,7 @@ import {
   MOCK_CHARACTER_PARTICIPANT,
   MOCK_NPC,
 } from "../mockCampaign";
+import { emptyCreature } from "../useCreatureTemplate";
 import { ParticipantRow } from "./ParticipantRow";
 
 const noop = () => {};
@@ -25,6 +26,7 @@ const meta = {
     onAddStatus: noop,
     onEditStatus: noop,
     onRemove: noop,
+    onClone: noop,
   },
   // The row lays itself out by the width of its list.
   decorators: [
@@ -61,6 +63,15 @@ export const GmNpcWithoutHealth: Story = {
     participant: { ...MOCK_BENCHED_NPC, health: undefined },
     name: "Wartownik",
     isBenched: true,
+  },
+};
+export const GmTemplate: Story = {
+  args: {
+    ...GmEnemy.args,
+    participant: emptyCreature("npc:template", "enemy"),
+    name: "",
+    isBenched: true,
+    isTemplate: true,
   },
 };
 export const OutOfCombat: Story = {

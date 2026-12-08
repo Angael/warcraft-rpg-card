@@ -309,7 +309,7 @@ export const sendCampaignAction = (
   id: string,
   action: CampaignAction,
 ): Promise<boolean> => {
-  const optimistic = action.type !== "addNpc" && action.type !== "addStatus";
+  const optimistic = action.type !== "addStatus";
   const send = async () => {
     let view: CampaignView | null = null;
     try {

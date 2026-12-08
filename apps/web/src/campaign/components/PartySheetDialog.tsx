@@ -22,7 +22,7 @@ import { type ReactNode, useMemo, useState } from "react";
 import {
   combatResources,
   destinyResource,
-  resourceEdit,
+  preparationResource,
 } from "../characterResources";
 import s from "./PartySheetDialog.module.css";
 import { ResourceValue } from "./ResourceValue";
@@ -61,24 +61,21 @@ function StatsView({
         {[...combatResources(character), destinyResource(character)].map(
           (resource) => (
             <ResourceValue
-              {...resource}
               key={resource.key}
-              resource={resource.key}
+              face={resource}
+              numbers={resource}
               owner={character.name}
               named
               onEdit={
                 onEdit &&
-                ((next) => onEdit(resourceEdit(character, resource, next)))
+                ((next) => next && onEdit({ [resource.key]: next.current }))
               }
             />
           ),
         )}
         <ResourceValue
-          resource="preparationPoints"
-          label="Przygotowanie"
-          tone="success"
-          current={character.resources.preparationPoints}
-          max={character.resources.maxPreparationPoints}
+          face={preparationResource(character)}
+          numbers={preparationResource(character)}
           owner={character.name}
           named
         />

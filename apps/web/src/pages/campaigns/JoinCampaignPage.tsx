@@ -106,7 +106,10 @@ function JoinContent({ user, code }: { user: AuthUser; code: string }) {
                   classId={meta.classId}
                   imageUrl={meta.characterImageUrl}
                   isLoading={joining === meta.slug}
-                  disabled={joining !== null}
+                  disabled={
+                    joining !== null ||
+                    (other !== undefined && other.id !== invite.id)
+                  }
                   onSelect={() => void join(meta)}
                 />
                 {other ? (

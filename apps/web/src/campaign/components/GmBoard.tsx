@@ -3,6 +3,8 @@
  * stołem": creatures the players do not see yet), with rows dragged by a handle inside and between them.
  * Both lists are one sortable column (see boardOrder). Nothing changes in the DOM until the drop: the other
  * rows only slide, and the dragged row's own <li> is the slot that shows where it lands.
+ * The bench always ends with the template: an empty creature that becomes a real one when the GM fills
+ * something in. It is not in the column: nothing can be dragged below it.
  * Use in: CampaignPage for the GM. Players get a plain list, without any of this.
  * Keep out: what a row shows (ParticipantRow) and sending the action (callers pass `onPlace`).
  */
@@ -54,6 +56,7 @@ import { placeButtonId } from "./ParticipantRow";
 /** What the board adds to a row; spread it on ParticipantRow. */
 export interface BoardRowProps {
   isBenched: boolean;
+  isTemplate?: boolean;
   handle: ReactNode;
   /** Creatures only: shows it to the players or hides it, without dragging. */
   onTogglePlace?: () => void;
@@ -90,10 +93,13 @@ function Handle({ name, ...props }: PlainButtonProps & { name: string }) {
   );
 }
 
-const useBoardItem = (id: string, isRow = true) => {
+const useBoardItem = (
+  id: string,
+  disabled?: { draggable: boolean; droppable: boolean },
+) => {
   const sortable = useSortable({
     id,
-    disabled: { draggable: !isRow },
+    disabled,
     attributes: { roleDescription: "uchwyt do przenoszenia" },
     transition: lessMotion() ? null : SLIDE,
     // The slide after a drop is `useSlide`.
@@ -116,15 +122,20 @@ function BoardRow({
   name: string;
   renderRow: RenderRow;
   isBenched: boolean;
+  isTemplate?: boolean;
   onTogglePlace?: () => void;
 }) {
-  const item = useBoardItem(participant.id);
+  const isTemplate = row.isTemplate ?? false;
+  const item = useBoardItem(participant.id, {
+    draggable: isTemplate,
+    droppable: isTemplate,
+  });
   return renderRow(participant, {
     ...row,
     ref: item.setNodeRef,
     style: item.style,
     className: cx(s.item, item.isDragging && s.slot),
-    handle: (
+    handle: isTemplate ? null : (
       <Handle
         name={name}
         ref={item.setActivatorNodeRef}
@@ -137,7 +148,10 @@ function BoardRow({
 
 /** The title of the bench is an item of the column: rows that change their list pass it, and it slides. */
 function BenchEdge({ isTarget }: { isTarget: boolean }) {
-  const { setNodeRef, style } = useBoardItem(BENCH_EDGE, false);
+  const { setNodeRef, style } = useBoardItem(BENCH_EDGE, {
+    draggable: true,
+    droppable: false,
+  });
   return (
     <div
       ref={setNodeRef}
@@ -160,11 +174,16 @@ function BenchEdge({ isTarget }: { isTarget: boolean }) {
 const useSlide = (column: readonly string[]) => {
   const board = useRef<HTMLDivElement>(null);
   const seen = useRef<Map<string, number> | null>(null);
-  // The items are in the DOM in the order of the column.
+  // The items are in the DOM in the order of the column, and the template after them.
   const tops = () =>
     Array.from(
       board.current?.querySelectorAll<HTMLElement>(`.${s.item}`) ?? [],
-      (item, i) => [column[i], item, item.getBoundingClientRect().top] as const,
+      (item, i) =>
+        [
+          column[i] ?? "template",
+          item,
+          item.getBoundingClientRect().top,
+        ] as const,
     );
   useLayoutEffect(() => {
     const before = seen.current;
@@ -202,7 +221,7 @@ export function GmBoard({
   nameOf,
   renderRow,
   onPlace,
-  children,
+  template,
 }: {
   table: Participant[];
   bench: Participant[];
@@ -215,8 +234,8 @@ export function GmBoard({
     to: Place["to"],
     beforeId: string | null,
   ) => void;
-  /** Below the bench: the form that adds a creature to it. */
-  children?: ReactNode;
+  /** The empty creature. When filled in, it must come back in `bench` with the same id. */
+  template: Participant | null;
 }) {
   const [drag, setDrag] = useState<{ id: string; overId: string } | null>(null);
   const order = [
@@ -242,8 +261,6 @@ export function GmBoard({
     place &&
     place.to !== (bench.includes(dragged) ? "bench" : "table");
   const joining = changesList ? place.to : null;
-  const benchIsEmpty =
-    joining !== "bench" && bench.length === (joining === "table" ? 1 : 0);
 
   const detect: CollisionDetection = ({
     active,
@@ -337,6 +354,20 @@ export function GmBoard({
       />
     ));
 
+  const benchRows = rows(bench, true);
+  // In the same array as the real rows, so React keeps its element, and the GM's focus in it, when it joins them.
+  if (template)
+    benchRows.push(
+      <BoardRow
+        key={template.id}
+        participant={template}
+        name=""
+        renderRow={renderRow}
+        isBenched
+        isTemplate
+      />,
+    );
+
   return (
     <DndContext
       sensors={sensors}
@@ -375,18 +406,9 @@ export function GmBoard({
           </ol>
           <BenchEdge isTarget={joining === "bench"} />
           <ol className={s.list} aria-label="Pod stołem">
-            {rows(bench, true)}
+            {benchRows}
           </ol>
         </SortableContext>
-        <div
-          className={s.empty}
-          data-open={benchIsEmpty || undefined}
-          data-target={(dragged && dragged.kind !== "character") || undefined}
-          aria-hidden={!benchIsEmpty}
-        >
-          <p>Dodaj wroga lub NPC albo przeciągnij go tu ze stołu</p>
-        </div>
-        {children}
       </div>
       {/* Outside the board: its size container would capture `position: fixed`. */}
       <DragOverlay
