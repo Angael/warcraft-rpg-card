@@ -1,0 +1,125 @@
+// @vitest-environment happy-dom
+/**
+ * Drives handbook race, class and path selections through the creation wizard to the saved character.
+ * Dragging a characteristic value needs layout, so it stays in `e2e/creation.spec.ts`.
+ */
+import { openApp, readSave } from "@/test/renderApp";
+import { screen, waitFor, within } from "@testing-library/react";
+import { expect, it } from "vitest";
+
+const characters = [
+  {
+    race: "Ludzie",
+    characterClass: "Wojownik",
+    path: "Gladiator",
+    classPick: "+2 STA",
+    choices: { "class:wojownik/characteristic": "sta" },
+    abilities: ["Gniew", "Heroiczny cios", "Triumf"],
+  },
+  {
+    race: "Trolle Zandalari",
+    characterClass: "Wojownik",
+    path: "Gladiator",
+    loa: "Gonk",
+    classPick: "+2 STA",
+    choices: {
+      "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa": "gonk",
+      "class:wojownik/characteristic": "sta",
+    },
+    abilities: ["Kraina Bogów"],
+  },
+  {
+    race: "Gnomy",
+    characterClass: "Mnich",
+    path: "Droga Pięści",
+    classPick: "Detoks",
+    choices: { "class:mnich/starter_ability": "detoks" },
+    abilities: ["Detoks", "Pokora"],
+    size: "Mały",
+  },
+];
+
+const inGroup = async (name: string) =>
+  within(await screen.findByRole("radiogroup", { name }));
+const value = (stat: string) =>
+  screen.getByLabelText(new RegExp(`^${stat} \\(`), { selector: "button" });
+
+it.each(characters)(
+  "creates $race · $characterClass · $path",
+  async (character) => {
+    const user = await openApp("/create");
+    const next = () =>
+      user.click(screen.getByText("Dalej", { selector: "button, button *" }));
+
+    await user.selectOptions(
+      await screen.findByRole("combobox", { name: "Rasa" }),
+      character.race,
+    );
+    if (character.loa) {
+      const loa = await inGroup("Loa");
+      await user.click(loa.getByRole("radio", { name: /^Gonk\b/ }));
+    }
+    await next();
+    await next();
+    const classes = await inGroup("Klasa");
+    await user.click(
+      classes.getByRole("radio", {
+        name: new RegExp(`^${character.characterClass}\\b`),
+      }),
+    );
+    const pick = screen.getByRole<HTMLInputElement>("radio", {
+      name: character.classPick,
+    });
+    await user.click(pick);
+    expect(pick.checked).toBe(true);
+    await next();
+    const paths = await inGroup("Ścieżka klasy");
+    await user.click(
+      paths.getByRole("radio", {
+        name: new RegExp(`^${character.path}(?: |$)`),
+      }),
+    );
+    await next();
+
+    // The class's recommended split is there from the start; clicking two values swaps them.
+    expect(value("WS").textContent).toBe("24");
+    expect(value("BS").textContent).toBe("14");
+    expect(screen.queryByRole("combobox")).toBeNull();
+    await user.click(value("WS"));
+    await user.click(value("BS"));
+    expect(value("WS").textContent).toBe("14");
+    expect(value("BS").textContent).toBe("24");
+    await user.click(value("WS"));
+    await user.click(value("STR"));
+    expect(value("STR").textContent).toBe("14");
+    await user.click(
+      screen.getByRole("button", { name: /^Przywróć zalecane/ }),
+    );
+    expect(value("WS").textContent).toBe("24");
+    await user.click(value("WS"));
+    await user.click(value("BS"));
+    await next();
+
+    const summary = within(screen.getByRole("main"));
+    await user.click(summary.getByRole("textbox", { name: "Imię postaci" }));
+    await user.paste("Postać testowa");
+    for (const text of [...character.abilities, character.size ?? []].flat())
+      expect(summary.getByText(text)).toBeTruthy();
+
+    await user.click(summary.getByRole("button", { name: "Utwórz postać" }));
+    const menu = within(await screen.findByLabelText("Menu postaci"));
+    expect(
+      menu.getByText(`${character.race} · ${character.characterClass}`),
+    ).toBeTruthy();
+    await waitFor(() =>
+      expect(readSave()).toMatchObject({
+        character: {
+          name: "Postać testowa",
+          schemaVersion: 7,
+          grantChoices: character.choices,
+          characteristics: { WS: { base: 14 }, BS: { base: 24 } },
+        },
+      }),
+    );
+  },
+);
