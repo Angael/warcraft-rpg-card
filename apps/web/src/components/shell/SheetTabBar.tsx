@@ -1,9 +1,8 @@
 /**
  * Why: on tablets/phones the sheet tabs don't fit the top bar (they used to scroll sideways, hiding half of
  * them). A fixed bottom tab bar keeps every tab visible and in thumb reach, the standard mobile pattern.
- * Use in: AppTopBar, ≤992px, every route once a character exists (not the wizard), so the sheet stays one tap
- * away from the wiki and the character list. Desktop keeps the tabs in the top bar.
- * Keep out: non-sheet destinations (handbook, character list stay in the top bar).
+ * Use in: AppTopBar, ≤992px, on the sheet only. Desktop keeps the tabs in the top bar.
+ * Keep out: non-sheet destinations (AppMenu).
  */
 import {
   Backpack,

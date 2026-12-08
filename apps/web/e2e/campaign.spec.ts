@@ -209,20 +209,26 @@ test("a GM runs a fight for two players", async ({
   await expect(row(seen, "Ork").getByRole("meter")).toHaveCount(0);
   await expect(row(seen, sali).getByRole("meter").first()).toBeVisible();
 
-  // On their own sheet the player is reminded of the turn and the status, and ends the turn there.
+  // Away from the fight the shell still says whose turn it is and leads to it.
   await selectSali(player);
-  const strip = player.getByRole("region", { name: "Walka" });
-  await expect(strip).toContainText("Tura: Ork");
-  await expect(strip).toContainText("potem ty");
-  await expect(strip).toContainText("Ogłuszenie");
+  await player.getByRole("link", { name: "Tura: Ork" }).click();
+  await expect(player).toHaveURL(/\/battle$/);
+  // Battle mode has the whole fight: the order with the active one first, the player's statuses, their turn.
+  const fight = player.getByRole("region", { name: "Walka" });
+  await expectOrder(table(player), ["Ork", sali, zhaara]);
+  await expect(fight).toContainText("Runda 1, potem ty");
+  await expect(fight).toContainText("Ogłuszenie");
   await gm.getByRole("button", { name: "Zakończ turę" }).click();
-  await expect(strip).toContainText("Twoja tura!");
+  await expect(fight).toContainText("Twoja tura");
   await player.screenshot({
     animations: "disabled",
-    path: testInfo.outputPath("strip.png"),
+    path: testInfo.outputPath("fight.png"),
   });
-  await strip.getByRole("button", { name: "Zakończ turę" }).click();
-  await expect(strip).toContainText("Minęło: Ogłuszenie");
+  await fight.getByRole("button", { name: "Zakończ turę" }).click();
+  await expect(fight).toContainText("Minęło: Ogłuszenie");
+  await button(player, `${zhaara}: pokaż kartę`).click();
+  await expect(player.getByRole("dialog", { name: zhaara })).toBeVisible();
+  await player.keyboard.press("Escape");
   await expect(row(table(gm), zhaara)).toHaveAttribute("aria-current", "step");
 
   // The player loses health on their sheet and the GM sees it without a reload.

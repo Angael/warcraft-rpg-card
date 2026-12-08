@@ -1,3 +1,4 @@
+import { OwnStatuses, useTurnLabel } from "@/campaign/components/OwnTurn";
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
 import {
   NOTES_PANEL_ANCHOR_ID,
@@ -66,9 +67,11 @@ export function AppSidebar({
     openNoteEditor(note.id);
   };
 
+  const turn = useTurnLabel();
+  const inBattle = activeTab === "battle";
   const battleButtonClass = [
     classes.battleButton,
-    activeTab === "battle" ? classes.battleButtonActive : "",
+    inBattle || turn?.isMine ? classes.battleButtonActive : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -90,18 +93,23 @@ export function AppSidebar({
                 variant="default"
                 onClick={onOpenBattle}
                 leftSection={
-                  activeTab === "battle" ? (
-                    <Flame size={16} />
-                  ) : (
-                    <Swords size={16} />
-                  )
+                  inBattle ? <Flame size={16} /> : <Swords size={16} />
                 }
                 fullWidth
               >
-                {activeTab === "battle"
-                  ? "Tryb Walki Aktywny"
-                  : "Przejdź do Trybu Walki"}
+                {inBattle ? (
+                  "Tryb Walki Aktywny"
+                ) : turn ? (
+                  <span className={classes.turn}>
+                    {turn.title}
+                    <span className={classes.turnDetail}>{turn.detail}</span>
+                  </span>
+                ) : (
+                  "Przejdź do Trybu Walki"
+                )}
               </Button>
+              {/* Battle mode spells them out itself. */}
+              {inBattle ? null : <OwnStatuses />}
             </div>
 
             <UiTile collapsible={false} className={classes.hideOnCompact}>

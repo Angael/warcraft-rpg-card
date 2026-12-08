@@ -35,7 +35,7 @@
     --page-pad: 12px;
   }
 
-  /* mobile bottom tab bar (SheetTabBar, any route with a character) */
+  /* mobile bottom tab bar (SheetTabBar, the sheet's routes) */
   .pageBg[data-has-tabbar="true"] {
     padding-bottom: calc(
       var(--sheet-tabbar-h, 60px) +

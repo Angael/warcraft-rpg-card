@@ -53,6 +53,8 @@
 
 .battleButton {
   width: 100%;
+  height: auto;
+  min-height: 36px;
   border: 1px solid rgba(145, 83, 28, 0.34);
   background: linear-gradient(
     135deg,
@@ -65,6 +67,17 @@
     ease, background-position 220ms ease;
   background-size: 170% 170%;
   padding: 0.52rem 0.9rem;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  white-space: normal;
+}
+.turnDetail {
+  font-size: var(--fs-xs);
+  font-weight: 500;
 }
 
 .battleButton:hover {

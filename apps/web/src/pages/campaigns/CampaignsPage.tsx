@@ -4,9 +4,8 @@
  */
 import { campaignApi } from "@/campaign/campaignApi";
 import { refreshCampaignList, useCampaignList } from "@/campaign/campaignStore";
+import { CampaignCard } from "@/campaign/components/CampaignCard";
 import {
-  ActionCard,
-  Badge,
   Button,
   EmberwakeLoader,
   EmptyState,
@@ -16,40 +15,12 @@ import {
   TextInput,
   UiTile,
 } from "@/ui";
-import { type CampaignSummary, MAX_NAME } from "@wrpg/campaign";
-import { Crown, Plus, Swords, Users } from "lucide-react";
+import { MAX_NAME } from "@wrpg/campaign";
+import { Crown, Plus, Users } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { CampaignGate } from "./CampaignGate";
 import s from "./campaigns.module.css";
-
-const charactersLabel = (count: number) =>
-  count === 1 ? "1 postać" : `Postacie: ${count}`;
-
-function CampaignCard({ campaign }: { campaign: CampaignSummary }) {
-  const isGm = campaign.role === "gm";
-  return (
-    <ActionCard
-      component={Link}
-      to={`/campaigns/${campaign.id}`}
-      leading={isGm ? <Crown size={20} /> : <Users size={20} />}
-      title={campaign.name}
-      description={
-        <>
-          {isGm ? "Prowadzisz" : `Prowadzi ${campaign.gmName}`} ·{" "}
-          {charactersLabel(campaign.characterCount)}
-        </>
-      }
-      trailing={
-        campaign.inCombat ? (
-          <Badge tone="danger" leftSection={<Swords size={12} />}>
-            Walka
-          </Badge>
-        ) : undefined
-      }
-    />
-  );
-}
 
 function CampaignsContent() {
   const navigate = useNavigate();

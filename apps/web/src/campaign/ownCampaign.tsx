@@ -1,0 +1,117 @@
+/**
+ * Why: the campaign the open character plays in, so the sheet can show the fight without visiting `/campaigns`.
+ * `useOwnCampaign` gives the live campaign and the character's place in it; `turnStateOf` says in one value whose
+ * turn it is, for every button that mentions it. `OwnCampaignSync` is the single place with the side effects.
+ * Use in: the shell, the sheet sidebar and battle mode. `OwnCampaignSync` is mounted once, in AppTopBar.
+ * Keep out: GM controls (CampaignPage) and the live connection itself (campaignStore).
+ */
+import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
+import { useCharacterStore } from "@/store/characterStore";
+import { nameToSlug } from "@/store/cloudCharacterRepository";
+import {
+  isCloudLoadInProgress,
+  setLiveCharacterSync,
+  subscribeCloudLoad,
+} from "@/store/persistence/characterSync";
+import { useAuthStore } from "@/store/useAuthStore";
+import {
+  type CampaignView,
+  type Participant,
+  characterParticipantId,
+  turnsUntil,
+} from "@wrpg/campaign";
+import { useEffect, useSyncExternalStore } from "react";
+import {
+  type LiveCampaign,
+  refreshCampaignList,
+  useCampaign,
+  useCampaignList,
+} from "./campaignStore";
+import { participantName } from "./participantName";
+
+export interface OwnCampaign {
+  view: CampaignView;
+  campaign: LiveCampaign;
+  me: Participant;
+}
+
+/** Campaign id and the open character's participant id, or nulls when it plays in none (or is someone else's). */
+const useOwnPlace = () => {
+  const userId = useAuthStore((state) => state.user?.id);
+  const isForeign = useCharacterOwnerStore((state) => state.owner !== null);
+  const slug = useCharacterStore(({ character }) =>
+    character.isCreated ? nameToSlug(character.name || "unnamed") : null,
+  );
+  const { list } = useCampaignList();
+  const campaignId =
+    userId && slug !== null && !isForeign
+      ? list?.find((campaign) => campaign.mySlugs.includes(slug))?.id
+      : undefined;
+  return campaignId && userId && slug !== null
+    ? { campaignId, participantId: characterParticipantId(userId, slug) }
+    : { campaignId: null, participantId: null };
+};
+
+export const useOwnCampaign = (): OwnCampaign | null => {
+  const { campaignId, participantId } = useOwnPlace();
+  const campaign = useCampaign(campaignId);
+  const view = campaign?.view;
+  const me = view?.state.participants.find((p) => p.id === participantId);
+  return campaign && view && me ? { view, campaign, me } : null;
+};
+
+export interface TurnState {
+  round: number;
+  isMine: boolean;
+  /** Whose turn it is. */
+  activeName: string;
+  /** Turns until the character plays: 0 = now, null = it sits this fight out. */
+  wait: number | null;
+}
+
+/** Null between fights. */
+export const turnStateOf = (
+  view: CampaignView,
+  participantId: string,
+): TurnState | null => {
+  const { combat, participants } = view.state;
+  const active = participants.find((p) => p.id === combat?.activeId);
+  if (!combat || !active) return null;
+  const wait = turnsUntil(view.state, participantId);
+  return {
+    round: combat.round,
+    isMine: wait === 0,
+    activeName: participantName(view, active),
+    wait,
+  };
+};
+
+/** Loads the campaign list, makes edits of a character in a campaign reach the others within a second, and
+ * brings the GM's edits of its resources into the open sheet. Renders nothing. */
+export function OwnCampaignSync() {
+  const userId = useAuthStore((state) => state.user?.id);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another user means another list
+  useEffect(() => {
+    void refreshCampaignList();
+  }, [userId]);
+
+  const { campaignId, participantId } = useOwnPlace();
+  useEffect(() => {
+    setLiveCharacterSync(campaignId !== null);
+    return () => setLiveCharacterSync(false);
+  }, [campaignId]);
+
+  const view = useCampaign(campaignId)?.view;
+  const loadingCloud = useSyncExternalStore(
+    subscribeCloudLoad,
+    isCloudLoadInProgress,
+  );
+  useEffect(() => {
+    const edits = view?.characters.find(
+      (entry) => entry.isMine && entry.participantId === participantId,
+    )?.resourceEdits;
+    if (!loadingCloud && edits)
+      useCharacterStore.getState().applyGmResourceEdits(edits);
+  }, [view, participantId, loadingCloud]);
+  return null;
+}

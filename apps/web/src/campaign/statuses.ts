@@ -1,7 +1,7 @@
 /**
  * Why: the statuses a GM gives most often, taken from the handbook's keywords, and how a status is written
  * out in Polish.
- * Use in: StatusDialog (quick picks), StatusMark and CombatStrip.
+ * Use in: StatusDialog (quick picks), StatusMark and FightPanel.
  * Keep out: counting turns (packages/campaign).
  */
 import type { CampaignStatus, StatusTone } from "@wrpg/campaign";

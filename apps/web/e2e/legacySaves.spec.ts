@@ -68,9 +68,7 @@ for (const [group, path] of groups) {
       await page.goto("/stats");
 
       const characterMenu = page.getByRole("button", { name: "Menu postaci" });
-      await expect(
-        characterMenu.getByText(name, { exact: true }),
-      ).toBeVisible();
+      await expect(characterMenu).toContainText(name);
       await expect
         .poll(() => readSave(page))
         .toMatchObject({

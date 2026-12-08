@@ -1,31 +1,34 @@
 /**
- * Why: the one top bar for every route (character list, sheet, wiki, wizard), mounted once in App so it never
- * remounts between sections. Left: Home (`/`, the character list) + the active character. Middle: sheet tabs +
- * campaigns + handbook links. Right: quick find (icon button; labelled on wide screens). Always a single row, Home always
- * visible. The character is always a dropdown (CharacterSwitcher): its actions (export, switch, account) are
- * rare, so they stay one tap away and never take over the screen.
- * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), shown on every route once a
- * character exists (wiki, `/` too) so the sheet is always one tap away, like the desktop top-bar tabs. On the
- * sheet itself the bar also gains a second row, the ResourceStrip (health/energy/stamina; tap opens the sidebar bottom sheet in SheetView).
- * During a campaign's fight the last row is the CombatStrip (turn, own statuses).
+ * Why: the one top bar for every route, mounted once in App so it never remounts between sections. It shows the
+ * place you are in and nothing of the others: on the sheet its tabs, in the handbook and in campaigns only their
+ * name. The app's icon leads to `/`, the portrait on the right opens the menu with every other place (AppMenu).
+ * Away from the sheet a player with a character gets one link back to it; during a fight it says when their turn
+ * comes and leads to battle mode. A GM in their campaign has no use for it and does not get it.
+ * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), the character's name takes their place and the bar gains a second row, the
+ * ResourceStrip (health/energy/stamina; tap opens the sidebar bottom sheet in SheetView).
  * Also publishes `--app-sticky-top` (bar bottom edge + its margin) so sticky elements sit right under it
  * without shifting when they start sticking.
  * Use in: App only.
  * Keep out: handbook imports (initial bundle) and per-page actions.
  */
-import { CombatStrip } from "@/campaign/components/CombatStrip";
+import { useCampaignList } from "@/campaign/campaignStore";
+import {
+  OwnCampaignSync,
+  turnStateOf,
+  useOwnCampaign,
+} from "@/campaign/ownCampaign";
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
-import { useAuthStore } from "@/store/useAuthStore";
+import { Tooltip, cx } from "@/ui";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import { BookOpen, House, Users } from "lucide-react";
+import { ScrollText, Swords } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { NavLink, useLocation } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
+import { AppMenu } from "./AppMenu";
 import classes from "./AppTopBar.module.css";
-import { CharacterSwitcher } from "./CharacterChip";
 import { ResourceStrip } from "./ResourceStrip";
 import { SheetTabBar } from "./SheetTabBar";
 
@@ -37,8 +40,11 @@ const SHEET_TABS = [
   { path: TAB_TO_PATH.abilities, label: "Zdolności" },
 ] as const;
 
-const navClass = ({ isActive }: { isActive: boolean }) =>
-  [classes.navLink, isActive ? classes.navLinkActive : ""].join(" ");
+/** Places with a name instead of tabs. */
+const PLACES = [
+  { path: "/wiki", label: "Podręcznik" },
+  { path: "/campaigns", label: "Kampanie" },
+] as const;
 
 /** Keeps `--app-sticky-top` on <html> equal to the bar's sticky bottom edge plus its margin, i.e. exactly where
  * the content below it starts, so sticky siblings never jump when they engage. */
@@ -66,81 +72,108 @@ function useStickyOffset(ref: React.RefObject<HTMLElement | null>) {
   }, [ref]);
 }
 
+/** The way back to the sheet, or straight into the fight when there is one. */
+function SheetLink() {
+  const own = useOwnCampaign();
+  const turn = own && turnStateOf(own.view, own.me.id);
+  const label = turn
+    ? turn.isMine
+      ? "Twoja tura"
+      : `Tura: ${turn.activeName}`
+    : "Karta postaci";
+  return (
+    <Link
+      to={turn ? TAB_TO_PATH.battle : TAB_TO_PATH.info}
+      className={classes.sheetLink}
+      data-my-turn={turn?.isMine || undefined}
+      aria-label={label}
+    >
+      {turn ? <Swords size={17} /> : <ScrollText size={17} />}
+      <span className={classes.sheetLinkLabel}>{label}</span>
+    </Link>
+  );
+}
+
 export function AppTopBar() {
-  const location = useLocation();
+  const { pathname } = useLocation();
   const isCreated = useCharacterStore((state) => state.character.isCreated);
+  const characterName = useCharacterStore((state) => state.character.name);
   const hasAlchemy = useCharacterStore((state) =>
     hasAlchemySchoolAccess(state.character),
   );
-  const cloudEnabled = useAuthStore((state) => state.cloudEnabled);
+  const { list } = useCampaignList();
   const setSheetOpen = useUiStore((state) => state.setSidebarSheetOpen);
   const isMobile = useMediaQuery("(max-width: 992px)");
-  const wideSearch = useMediaQuery("(min-width: 1440px)");
+  const wideSearch = useMediaQuery("(min-width: 1200px)");
   const ref = useRef<HTMLElement>(null);
   useStickyOffset(ref);
 
-  // Any navigation (tab link, chip menu, search result) or growing past tablet width closes the bottom sheet.
+  // Any navigation (tab link, menu, search result) or growing past tablet width closes the bottom sheet.
   // biome-ignore lint/correctness/useExhaustiveDependencies: location/viewport change is the trigger
   useEffect(() => {
     setSheetOpen(false);
-  }, [location.pathname, isMobile, setSheetOpen]);
+  }, [pathname, isMobile, setSheetOpen]);
 
-  const onSheet = isCreated && SHEET_PATHS.includes(location.pathname);
-  const showTabBar = isCreated && location.pathname !== "/create";
+  const onSheet = isCreated && SHEET_PATHS.includes(pathname);
+  const place = PLACES.find(
+    ({ path }) => pathname === path || pathname.startsWith(`${path}/`),
+  );
+  const runsThis = list?.some(
+    ({ id, role }) =>
+      role === "gm" &&
+      pathname.split("/").slice(0, 3).join("/") === `/campaigns/${id}`,
+  );
   const tabs = hasAlchemy
     ? [...SHEET_TABS, { path: TAB_TO_PATH.alchemy, label: "Alchemia" }]
     : SHEET_TABS;
 
   return (
     <>
+      <OwnCampaignSync />
       <header ref={ref} className={classes.bar}>
-        <div className={classes.lead}>
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              [
-                classes.navLink,
-                classes.homeLink,
-                isActive ? classes.navLinkActive : "",
-              ].join(" ")
-            }
-            aria-label="Postacie"
-            title="Postacie"
-          >
-            <House size={17} />
-          </NavLink>
-          <CharacterSwitcher />
-        </div>
+        <Tooltip label="Strona główna">
+          <Link to="/" className={classes.home} aria-label="Strona główna">
+            <img src="/warcraft-favicon.png" alt="" width={34} height={34} />
+          </Link>
+        </Tooltip>
 
         <nav className={classes.nav} aria-label="Nawigacja">
-          {isCreated && !isMobile
+          {onSheet && !isMobile
             ? tabs.map((tab) => (
-                <NavLink key={tab.path} to={tab.path} className={navClass}>
+                <NavLink
+                  key={tab.path}
+                  to={tab.path}
+                  className={({ isActive }) =>
+                    cx(classes.tab, isActive && classes.tabActive)
+                  }
+                >
                   {tab.label}
                 </NavLink>
               ))
             : null}
-          {isCreated && !isMobile ? (
-            <span className={classes.navSep} aria-hidden />
+          {onSheet && isMobile ? (
+            <Link to={TAB_TO_PATH.info} className={classes.place}>
+              {characterName || "Nowy Bohater"}
+            </Link>
           ) : null}
-          {cloudEnabled ? (
-            <NavLink to="/campaigns" className={navClass} aria-label="Kampanie">
-              <Users size={15} />
-              <span className={classes.wikiLabel}>Kampanie</span>
-            </NavLink>
+          {place ? (
+            <Link to={place.path} className={classes.place}>
+              {place.label}
+            </Link>
           ) : null}
-          <NavLink to="/wiki" className={navClass} aria-label="Podręcznik">
-            <BookOpen size={15} />
-            <span className={classes.wikiLabel}>Podręcznik</span>
-          </NavLink>
         </nav>
 
-        <QuickFindTrigger
-          compact={!wideSearch}
-          label="Szukaj…"
-          className={wideSearch ? classes.search : classes.searchIcon}
-        />
+        <div className={classes.tools}>
+          {isCreated && !onSheet && !runsThis && pathname !== "/create" ? (
+            <SheetLink />
+          ) : null}
+          <QuickFindTrigger
+            compact={!wideSearch}
+            label="Szukaj…"
+            className={wideSearch ? classes.search : classes.searchIcon}
+          />
+          <AppMenu />
+        </div>
 
         {isMobile ? (
           <div
@@ -154,11 +187,9 @@ export function AppTopBar() {
             </div>
           </div>
         ) : null}
-
-        <CombatStrip />
       </header>
 
-      {isMobile && showTabBar ? <SheetTabBar tabs={tabs} /> : null}
+      {isMobile && onSheet ? <SheetTabBar tabs={tabs} /> : null}
     </>
   );
 }

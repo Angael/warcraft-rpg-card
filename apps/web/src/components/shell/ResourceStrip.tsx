@@ -1,8 +1,9 @@
+import { useTurnLabel } from "@/campaign/components/OwnTurn";
 /**
  * Why: on tablets/phones the sheet sidebar is not on screen, but health/energy/stamina are what a player checks
  * every turn. This strip (second row of the top bar, so it stays sticky) shows them as mini meters; tapping it
  * opens the sidebar bottom sheet (full resource editing, notes) and the swords button enters battle mode.
- * Use in: AppTopBar, sheet routes, ≤992px only.
+ * Use in: AppTopBar, sheet routes, ≤992px only. The swords pulse while a fight is on and fill when it is your turn.
  * Keep out: editing controls (they live in SidebarResourcesPanel inside the sheet).
  */
 import {
@@ -66,6 +67,7 @@ export function ResourceStrip() {
   const navigate = useNavigate();
   const inBattle = location.pathname === TAB_TO_PATH.battle;
 
+  const turn = useTurnLabel();
   const derived = useDerivedCharacter();
   const { energyName } = resources;
   // The class resource (Triumf) takes its maximum from the engine and clamps the current value.
@@ -115,8 +117,13 @@ export function ResourceStrip() {
       </PlainButton>
       <IconButton
         tone="accent"
-        variant={inBattle ? "filled" : "light"}
-        tooltip={inBattle ? "Tryb walki aktywny" : "Przejdź do trybu walki"}
+        variant={inBattle || turn?.isMine ? "filled" : "light"}
+        tooltip={
+          inBattle
+            ? "Tryb walki aktywny"
+            : (turn?.title ?? "Przejdź do trybu walki")
+        }
+        className={turn && !inBattle ? classes.fight : undefined}
         aria-pressed={inBattle}
         onClick={() => navigate(TAB_TO_PATH.battle)}
       >

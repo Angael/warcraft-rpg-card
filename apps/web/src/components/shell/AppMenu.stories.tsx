@@ -2,7 +2,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ReactNode, useLayoutEffect } from "react";
-import { CharacterSwitcher } from "./CharacterChip";
+import { AppMenu } from "./AppMenu";
 
 function Fixture({
   signedIn,
@@ -27,20 +27,21 @@ function Fixture({
         ? { id: "1", email: "gracz@example.com", name: "Gracz", picture: null }
         : null,
       isAuthLoading: false,
+      cloudEnabled: true,
     });
     return () => {
       useCharacterStore.setState({ character: previous });
-      useAuthStore.setState({ user: null });
+      useAuthStore.setState({ user: null, cloudEnabled: false });
     };
   }, [signedIn]);
   return children;
 }
 
 const meta = {
-  title: "Composites/CharacterSwitcher",
+  title: "Composites/AppMenu",
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 320 }}>
+      <div style={{ display: "flex", justifyContent: "flex-end", padding: 12 }}>
         <Story />
       </div>
     ),
@@ -53,7 +54,7 @@ type Story = StoryObj;
 export const SignedIn: Story = {
   render: () => (
     <Fixture signedIn>
-      <CharacterSwitcher />
+      <AppMenu />
     </Fixture>
   ),
 };
@@ -61,7 +62,7 @@ export const SignedIn: Story = {
 export const SignedOut: Story = {
   render: () => (
     <Fixture signedIn={false}>
-      <CharacterSwitcher />
+      <AppMenu />
     </Fixture>
   ),
 };

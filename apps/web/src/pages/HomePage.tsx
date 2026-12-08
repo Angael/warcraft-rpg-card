@@ -1,6 +1,6 @@
 /**
  * Why: the page at `/`. Top to bottom: a hero (the active character's banner, or an invitation to create
- * one), the character roster beside a handbook companion (search, recently opened, PDF), the handbook's
+ * one), your campaigns, the character roster beside a handbook companion (search, recently opened, PDF), the handbook's
  * section tiles, then classes and races together as one "who can you play" chapter.
  * Searching is the top bar's quick find; the companion only opens it.
  * Use in: App route `/`.
@@ -20,6 +20,7 @@ import { Link, useNavigate } from "react-router";
 import classes from "./HomePage.module.css";
 import { ClassRibbon } from "./home/ClassRibbon";
 import { HandbookBento } from "./home/HandbookBento";
+import { HomeCampaigns } from "./home/HomeCampaigns";
 import { HomeHero } from "./home/HomeHero";
 import { RaceRail } from "./home/RaceRail";
 
@@ -92,6 +93,7 @@ export function HomePage() {
   return (
     <main className={classes.page}>
       <HomeHero onCreate={() => navigate("/create")} />
+      <HomeCampaigns />
       <div className={classes.duo}>
         <Card padding="lg" className={classes.panel}>
           <CharacterRoster />

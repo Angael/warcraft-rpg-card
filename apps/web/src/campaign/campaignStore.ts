@@ -3,7 +3,7 @@
  * is showing (its view plus the members' characters), kept fresh by the API's event stream.
  * Pending actions and resource edits update the display while the API processes them in order.
  * A character is downloaded again only when its save changed.
- * Use in: the campaign pages and the combat strip (`useCampaign`, `useCampaignList`).
+ * Use in: the campaign pages and the sheet (`useCampaign`, `useCampaignList`).
  * Keep out: HTTP details (campaignApi) and the open character (store/characterStore).
  */
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
@@ -281,7 +281,7 @@ export const refreshCampaignList = async () => {
   );
 };
 
-/** The signed-in user's campaigns. Loaded by CombatStrip, which is mounted on every page. */
+/** The signed-in user's campaigns. Loaded by OwnCampaignSync, which is mounted on every page. */
 export const useCampaignList = () => {
   const list = useCampaignStore((s) => s.list);
   const failed = useCampaignStore((s) => s.listFailed);

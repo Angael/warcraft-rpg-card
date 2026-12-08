@@ -117,7 +117,7 @@ function AppFrame() {
     <div
       className={classes.pageBg}
       data-has-helpers={showHelpers}
-      data-has-tabbar={isCreated && location.pathname !== "/create"}
+      data-has-tabbar={showHelpers}
     >
       <div className={classes.rootShell}>
         <AppTopBar />

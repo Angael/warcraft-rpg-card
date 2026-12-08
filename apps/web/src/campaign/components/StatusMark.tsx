@@ -1,7 +1,7 @@
 /**
  * Why: one status on a participant, the same everywhere: a diamond in its colour, the name and the turns
  * left, with the GM's note and the handbook rule on hover, so nobody has to look up what a stun does.
- * Use in: ParticipantRow and CombatStrip. `onClick` (GM) opens its editor.
+ * Use in: ParticipantRow and FightPanel. `onClick` (GM) opens its editor.
  */
 import { PlainButton, type Tone, Tooltip, toneVar } from "@/ui";
 import type { CampaignStatus } from "@wrpg/campaign";

@@ -112,12 +112,13 @@ for (const character of characters) {
 
     await summary.getByRole("button", { name: "Utwórz postać" }).click();
     const characterMenu = page.getByRole("button", { name: "Menu postaci" });
+    await characterMenu.click();
     await expect(
-      characterMenu.getByText(
-        `${character.race} · ${character.characterClass}`,
-        { exact: true },
-      ),
+      page.getByText(`${character.race} · ${character.characterClass}`, {
+        exact: true,
+      }),
     ).toBeVisible();
+    await page.keyboard.press("Escape");
     await expect
       .poll(() => readSave(page))
       .toMatchObject({

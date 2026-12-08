@@ -82,3 +82,20 @@
   flex-shrink: 0;
   color: var(--text-muted);
 }
+
+/* A fight is on and the player looks at another tab. */
+.fight {
+  animation: fight 1.6s ease-in-out infinite;
+}
+@keyframes fight {
+  50% {
+    box-shadow: 0 0 0 4px
+      color-mix(in srgb, var(--tone-accent) 28%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fight {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--tone-accent);
+  }
+}

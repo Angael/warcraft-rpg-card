@@ -1,0 +1,86 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 3px;
+  border-radius: 11px;
+  color: var(--text);
+}
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  background: var(--bg-hover);
+}
+
+.name {
+  max-width: 180px;
+  padding-left: 10px;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portrait {
+  position: relative;
+  display: inline-flex;
+}
+.nobody {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bg-inset);
+  color: var(--text-muted);
+}
+
+.badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--bg-field);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.badge[data-off] > svg {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+/* Diagonal strike over the greyed "G": signed out. */
+.badge[data-off]::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--text-secondary);
+  transform: rotate(-45deg);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.lines > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sub {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1199px) {
+  .name {
+    display: none;
+  }
+}

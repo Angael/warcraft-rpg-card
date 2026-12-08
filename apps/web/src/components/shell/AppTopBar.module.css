@@ -1,220 +1,38 @@
 /*
- * Desktop: one row [home + character | nav | search]. At ≤992px the sheet tabs leave for the bottom tab bar, so the
- * row becomes [home + character (fills) | handbook | search] and, on the sheet, a second row holds the
- * ResourceStrip. The first desktop column matches the sheet sidebar width so the nav pills line up with
- * the sheet's main column (bar padding 8px + 322px + 16px gap = 330px sidebar + 16px grid gap).
+ * One row on every width: [icon | tabs of this place, or its name | back to the sheet, search, menu]. At ≤992px the sheet
+ * tabs leave for the bottom tab bar and, on the sheet, a second row holds the ResourceStrip.
  * `top` equals the page padding (`--page-pad`, set on .pageBg) so the bar never moves when it starts sticking.
  */
 .bar {
-  --bar-lead: 322px;
   position: sticky;
   top: var(--page-pad, 16px);
   z-index: 30;
   display: grid;
-  grid-template-columns: var(--bar-lead) minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 16px;
+  column-gap: 12px;
   margin-bottom: var(--page-pad, 16px);
-  padding: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  border: 1px solid rgba(73, 61, 41, 0.18);
-  background: rgba(255, 253, 247, 0.92);
+  background: color-mix(in srgb, var(--bg-solid) 92%, transparent);
   backdrop-filter: blur(10px);
   box-shadow: 0 14px 40px rgba(70, 53, 20, 0.12);
 }
 
-.lead {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  height: 100%;
-  padding-right: 8px;
-  border-right: 1px solid rgba(111, 79, 52, 0.14);
-}
-
-.homeLink {
+.home {
+  display: grid;
+  place-items: center;
   width: 40px;
   height: 40px;
-  padding: 0;
-  justify-content: center;
-}
-
-/* ---------- character switcher (desktop) ---------- */
-
-.switcher {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 10px 0 6px;
-  border-radius: 10px;
-  color: #2d2418;
-  transition: background-color 120ms ease;
-}
-
-.switcher:hover,
-.switcher[aria-expanded="true"] {
-  background: rgba(255, 146, 43, 0.1);
-}
-
-.switcherChevron {
-  flex-shrink: 0;
-  margin-left: auto;
-  color: rgba(120, 66, 26, 0.7);
-  transition: transform 150ms ease;
-}
-
-.switcher[aria-expanded="true"] .switcherChevron {
-  transform: rotate(180deg);
-}
-
-/* ---------- shared identity bits ---------- */
-
-.avatarWrap {
-  position: relative;
-  flex-shrink: 0;
-  display: inline-flex;
-}
-
-.avatarEmpty {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  border: 1px dashed rgba(145, 83, 28, 0.35);
-  background: rgba(255, 146, 43, 0.08);
-  color: var(--mantine-color-orange-7);
-}
-
-.identityText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.2;
-  text-align: left;
-}
-
-.identityName {
-  font-weight: 700;
-  font-size: 0.92rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.identitySub {
-  font-size: 0.75rem;
-  color: var(--wk-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cloudBadge {
-  position: absolute;
-  right: -4px;
-  bottom: -4px;
-  width: 16px;
-  height: 16px;
-  display: grid;
-  place-items: center;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(73, 61, 41, 0.18);
 }
-
-.cloudBadgeOff > svg {
-  filter: grayscale(1);
-  opacity: 0.45;
+.home img {
+  transition: transform var(--dur-med) var(--ease-out);
 }
-
-/* Diagonal strike over the greyed "G": signed out. */
-.cloudBadgeOff::after {
-  content: "";
-  position: absolute;
-  width: 15px;
-  height: 1.5px;
-  border-radius: 1px;
-  background: var(--text-secondary);
-  transform: rotate(-45deg);
+.home:hover img {
+  transform: scale(1.08);
 }
-
-/* ---------- dropdown: same surface as the bar, drops just under its edge ---------- */
-
-.menuDropdown {
-  --mantine-color-text: #4a3b29;
-  min-width: 260px;
-  padding: 6px;
-  border-radius: 14px;
-  border: 1px solid rgba(73, 61, 41, 0.18);
-  background: rgba(255, 253, 247, 0.97);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 14px 40px rgba(70, 53, 20, 0.16);
-}
-
-.menuItem {
-  min-height: 38px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.88rem;
-}
-
-.menuItemLabel {
-  min-width: 0;
-  overflow: hidden;
-}
-
-.menuItem[data-hovered] {
-  background: rgba(255, 146, 43, 0.1);
-}
-
-.menuLabel {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--wk-muted);
-}
-
-.menuDivider {
-  border-color: rgba(111, 79, 52, 0.14);
-}
-
-.menuAccount {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.menuCharLabel {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.menuCharName,
-.menuCharSub {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.menuCharSub {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--wk-muted);
-}
-
-/* ---------- nav ---------- */
 
 .nav {
   display: flex;
@@ -224,54 +42,86 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
-
 .nav::-webkit-scrollbar {
   display: none;
 }
 
-.navLink {
+.tab {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   height: 36px;
   padding: 0 12px;
   border-radius: 10px;
-  color: #4a3b29;
-  font-weight: 600;
+  color: var(--text-secondary);
   font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  flex-shrink: 0;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.tab:hover {
+  background: var(--bg-hover);
+}
+.tabActive,
+.tabActive:hover {
+  background: var(--tone-accent);
+  color: var(--text-on-tone);
 }
 
-.navLink:hover {
-  background: rgba(255, 146, 43, 0.1);
+.place {
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place:hover {
+  color: var(--text-link);
 }
 
-.navLinkActive,
-.navLinkActive:hover {
-  background: var(--mantine-color-orange-6);
-  color: #fff;
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
-.navSep {
-  flex-shrink: 0;
-  width: 1px;
-  height: 20px;
-  /* auto pushes separator + handbook link to the right edge when the row has room; collapses to 0 when the tabs fill it. */
-  margin: 0 6px 0 auto;
-  background: rgba(111, 79, 52, 0.22);
+.sheetLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
 }
-
-.nav > .navLink:only-child {
-  margin-left: auto;
+.sheetLink > svg {
+  flex: none;
+}
+.sheetLinkLabel {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sheetLink:hover {
+  background: var(--bg-hover);
+}
+.sheetLink[data-my-turn] {
+  background: var(--tone-accent);
+  color: var(--text-on-tone);
 }
 
 .search {
-  width: 240px;
+  width: 220px;
 }
-
 .searchIcon {
   width: 40px;
   height: 40px;
@@ -279,65 +129,26 @@
   justify-content: center;
 }
 
-@media (max-width: 1280px) {
-  .navLink {
-    padding: 0 10px;
-  }
-}
-
-@media (max-width: 1200px) {
-  .bar {
-    --bar-lead: 282px;
-  }
-}
-
 @media (max-width: 992px) {
   .bar {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    column-gap: 4px;
-    padding: 6px;
+    column-gap: 8px;
+    padding: 5px 6px;
     border-radius: 14px;
   }
-
-  .lead {
-    gap: 2px;
-    padding-right: 0;
-    border-right: 0;
-  }
-
-  .switcher {
-    flex: 0 1 auto;
-    height: 40px;
-    max-width: 100%;
-  }
-
-  .navLink {
-    height: 34px;
-    padding: 0 10px;
-    font-size: 0.86rem;
-  }
-
-  .homeLink {
-    width: 38px;
-    height: 38px;
-    padding: 0;
-  }
-
-  .searchIcon {
-    width: 38px;
-    height: 38px;
+  .tools {
+    gap: 4px;
   }
 }
 
-@media (max-width: 640px) {
-  .wikiLabel {
-    display: none;
-  }
-
-  .nav .navLink {
-    width: 38px;
+@media (max-width: 560px) {
+  /* The icon is enough, except when it is time to play. */
+  .sheetLink:not([data-my-turn]) {
+    width: 40px;
     padding: 0;
     justify-content: center;
+  }
+  .sheetLink:not([data-my-turn]) .sheetLinkLabel {
+    display: none;
   }
 }
 
