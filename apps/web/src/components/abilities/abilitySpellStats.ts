@@ -9,6 +9,10 @@ import {
   abilityTextView,
 } from "@/components/abilities/abilityText";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
+import {
+  type ResourceKey,
+  resourceKeyOf,
+} from "@/components/shared/resourceVisuals";
 
 export type SideField = "cost" | "castTime" | "cooldown" | "range";
 
@@ -97,35 +101,6 @@ export const shortCooldown = (value: string) =>
 export const isEmptyValue = (value?: string) =>
   !value || /^(brak|-|—)$/i.test(value.trim());
 
-export type ResourceKey =
-  | "energy"
-  | "stamina"
-  | "preparation"
-  | "rage"
-  | "health"
-  | "triumph"
-  | "other";
-
-/** Colour per resource, matching the resource meters (Energia blue, Kondycja yellow…). */
-export const RESOURCE_TONE: Record<ResourceKey, string> = {
-  energy: "info",
-  stamina: "warning",
-  preparation: "success",
-  rage: "danger",
-  health: "danger",
-  triumph: "magic",
-  other: "magic",
-};
-
-const RESOURCE_MATCH: [ResourceKey, RegExp][] = [
-  ["energy", /energi/i],
-  ["stamina", /kondycj/i],
-  ["preparation", /przygotowa/i],
-  ["rage", /gniew/i],
-  ["health", /życi|zdrow/i],
-  ["triumph", /triumf/i],
-];
-
 export interface CostPart {
   /** The whole part as printed ("4 Energii"). */
   text: string;
@@ -145,8 +120,7 @@ export const splitCost = (value: string): CostPart[] =>
     .map((text) => text.trim())
     .filter(Boolean)
     .map((text) => {
-      const resource =
-        RESOURCE_MATCH.find(([, re]) => re.test(text))?.[0] ?? "other";
+      const resource = resourceKeyOf(text);
       const amount = /^([\d\s,.+\-/A-Z]*\d[\d\s,.+\-/A-Z]*?)\s+\p{L}/u.exec(
         text,
       )?.[1];

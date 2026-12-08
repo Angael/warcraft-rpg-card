@@ -22,6 +22,19 @@ describe("side column stats", () => {
     expect(splitCost("3 Energii za turę")[0]?.amount).toBeUndefined();
   });
 
+  it("gives each cost its resource, and unknown ones the catch-all", () => {
+    expect(
+      splitCost("2 Gniewu, 1 Kondycji i 1 Triumfu").map((part) => [
+        part.resource,
+        part.amount,
+      ]),
+    ).toEqual([
+      ["rage", "2"],
+      ["stamina", "1"],
+      ["other", undefined],
+    ]);
+  });
+
   it("keeps a long value whole under the prose", () => {
     const cost = "6 Energii + 3 Energii za każdą turę podtrzymania";
     const { side, rest } = splitSpellStats([

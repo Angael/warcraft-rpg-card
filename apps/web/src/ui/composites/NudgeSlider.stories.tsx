@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { Cross, HandFist, Star, Zap } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { Card, Stack, TONES, Text, type Tone } from "../primitives";
 import { NudgeSlider } from "./NudgeSlider";
 
@@ -32,11 +33,13 @@ function Live({
   initial,
   max,
   tone,
+  icon,
 }: {
   name: string;
   initial: number;
   max: number;
   tone: Tone;
+  icon?: ReactNode;
 }) {
   const [value, setValue] = useState(initial);
   return (
@@ -50,6 +53,7 @@ function Live({
       value={value}
       max={max}
       tone={tone}
+      icon={icon}
       onChange={setValue}
     />
   );
@@ -72,10 +76,34 @@ export const ResourcePanel: Story = {
   render: () => (
     <Card padding="md">
       <Stack gap="md">
-        <Live name="Zdrowie" initial={23} max={40} tone="danger" />
-        <Live name="Mana" initial={12} max={12} tone="info" />
-        <Live name="Kondycja" initial={2} max={8} tone="warning" />
-        <Live name="Szał" initial={0} max={120} tone="magic" />
+        <Live
+          name="Zdrowie"
+          initial={23}
+          max={40}
+          tone="danger"
+          icon={<Cross size={16} />}
+        />
+        <Live
+          name="Mana"
+          initial={12}
+          max={12}
+          tone="info"
+          icon={<Zap size={16} />}
+        />
+        <Live
+          name="Gniew"
+          initial={2}
+          max={8}
+          tone="accent"
+          icon={<HandFist size={16} />}
+        />
+        <Live
+          name="Triumf"
+          initial={0}
+          max={120}
+          tone="magic"
+          icon={<Star size={16} />}
+        />
       </Stack>
     </Card>
   ),

@@ -143,6 +143,12 @@
   text-shadow: 0 1px 1px color-mix(in srgb, var(--nudge-tone) 70%, #000);
 }
 
+.icon {
+  position: absolute;
+  left: 8px;
+  display: flex;
+}
+
 .max {
   font-weight: 600;
   opacity: 0.72;
