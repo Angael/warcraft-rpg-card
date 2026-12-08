@@ -57,7 +57,8 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`.
 - If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
-- Flows (saves, creation, level-up, buy book, alchemy): `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`).
+- Flows (saves, creation, level-up, buy book, alchemy, cloud): `*.flow.test.tsx` in vitest, run by `pnpm test`. They mount the whole app in happy-dom with `src/test/renderApp.tsx` (`openApp` again = reload). New flow tests go here.
+- `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`) is only for what needs a real browser: layout, scrolling, drag, hover, chunk loading.
 - Changing the save format: bump `SAVE_VERSION`; the API refuses (409) saves whose `character.schemaVersion` is older than the stored one and keeps replaced saves in `character_versions` (`apps/api/src/db.ts`).
 - Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
 

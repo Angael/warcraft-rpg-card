@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 /** Mounts wiki routes on the eager handbook data and checks what each page shows. */
+import { within } from "@testing-library/react";
 import { act } from "react";
 import { type Root, createRoot } from "react-dom/client";
 import {
@@ -15,12 +16,15 @@ import WikiRoutes from "./WikiRoutes";
 let root: Root;
 let container: HTMLDivElement;
 let navigate: NavigateFunction;
+/** Desktop layout (finder with the entry pane); phone by default. */
+let wide: boolean;
 
 beforeEach(() => {
+  wide = false;
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const matchMedia = window.matchMedia.bind(window);
   vi.spyOn(window, "matchMedia").mockImplementation((query) =>
-    Object.defineProperty(matchMedia(query), "matches", { value: false }),
+    Object.defineProperty(matchMedia(query), "matches", { value: wide }),
   );
   container = document.createElement("div");
   document.body.append(container);
@@ -91,4 +95,88 @@ it("swaps the entry on navigation", async () => {
 it("shows not found for an unknown entry", async () => {
   await open("/wpis/race%3Anieznana");
   expect(container.textContent).toContain("Nie znaleziono");
+});
+
+const openEntry = (id: string) => open(`/wpis/${encodeURIComponent(id)}`);
+const page = () => within(container);
+const heading = (name: string) => page().queryByRole("heading", { name });
+
+it("home links the handbook entries and lists the ability schools", async () => {
+  await open("/");
+  expect(heading("Szkoły i księgi zdolności")).not.toBeNull();
+  expect(page().getByRole("link", { name: "Gnomy" })).toBeTruthy();
+});
+
+it("a race shows its abilities and links its origins", async () => {
+  await openEntry("race:gnomy");
+  expect(heading("Dzieci Tytanów")).not.toBeNull();
+  expect(page().getByRole("link", { name: "Gnomy Gnomereganu" })).toBeTruthy();
+  expect(
+    page().getByText(/Zwiększa Współczynnik Doświadczenia o 10%/i),
+  ).toBeTruthy();
+});
+
+it("an ability links its school", async () => {
+  await openEntry("ability:ksiega_ognia:kula_ognia");
+  expect(
+    page().getAllByRole("link", { name: "Księga Ognia" }).length,
+  ).toBeGreaterThan(0);
+});
+
+it("path levels are listed as links", async () => {
+  await open("/poziomy-sciezek");
+  expect(page().getByRole("link", { name: "Rycerz · Poziom 1" })).toBeTruthy();
+});
+
+it("a rule shows its inline table under a heading", async () => {
+  await openEntry("rule:rozwoj_postaci:poziom_postaci");
+  expect(heading("Doświadczenie wymagane do awansu")).not.toBeNull();
+});
+
+it.each([
+  ["desktop", true],
+  ["phone", false],
+])("race finder on %s: entry pane is %s", async (_, isWide) => {
+  wide = isWide;
+  await open("/rasy");
+  expect(heading("Rasy")).not.toBeNull();
+  expect(page().getByRole("option", { name: /^Aqir/ })).toBeTruthy();
+  expect(heading("Aqir") !== null).toBe(isWide);
+  expect(
+    page().queryByText(/Aqir to zdecydowanie jedna z najstarszych ras/) !==
+      null,
+  ).toBe(isWide);
+});
+
+it.each([
+  ["desktop", true],
+  ["phone", false],
+])("?q= filters races by full text on %s", async (_, isWide) => {
+  wide = isWide;
+  await open(`/rasy?q=${encodeURIComponent("placówkami")}`);
+  expect(page().queryByRole("option", { name: /^Aqir/ })).toBeNull();
+  expect(page().getByRole("option", { name: /^Gnomy\b/ })).toBeTruthy();
+  expect(heading("Gnomy") !== null).toBe(isWide);
+});
+
+it("a table links its items", async () => {
+  await openEntry("table:bronie_jednoreczne");
+  expect(heading("Bronie Jednoręczne")).not.toBeNull();
+  expect(
+    page()
+      .getByRole("link", { name: "Miecz Jednoręczny" })
+      .getAttribute("href"),
+  ).toMatch(/\/wpis\/item%3A/);
+});
+
+it("a school shows recipe cards from crafting", async () => {
+  await openEntry("abilitySchool:ksiega_tajemnic_alchemicznych_krag_i");
+  expect(heading("Księga Tajemnic Alchemicznych — Krąg I")).not.toBeNull();
+  const card = container.querySelector<HTMLElement>(
+    '[id="recipe:mikstura_prawdziwego_spokoju"]',
+  );
+  if (!card) throw new Error("Recipe card missing");
+  expect(
+    within(card).getByRole("link", { name: "Mikstura Prawdziwego Spokoju" }),
+  ).toBeTruthy();
 });
