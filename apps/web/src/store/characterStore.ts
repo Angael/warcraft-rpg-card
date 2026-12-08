@@ -103,7 +103,16 @@ export interface ImportOptions {
   mirror?: unknown;
   /** Owner of a cloud save opened by an admin. */
   owner?: CharacterOwner | null;
+  /** Asked right before the import replaces the character; false refuses it (`refused`). */
+  canApply?: () => boolean;
 }
+
+/** `refused`: the character changed while the save was read, or `canApply` said no; nothing was replaced. */
+export type ImportResult = {
+  success: boolean;
+  error?: string;
+  refused?: boolean;
+};
 
 interface CharacterState {
   character: Character;
@@ -225,10 +234,7 @@ interface CharacterState {
   /** Saves a race, origin or class pick that waits on the sheet (later-level ones can change). */
   setStartingChoice: (key: string, optionId: string) => void;
   exportJSON: () => string;
-  importJSON: (
-    json: string,
-    options?: ImportOptions,
-  ) => Promise<{ success: boolean; error?: string }>;
+  importJSON: (json: string, options?: ImportOptions) => Promise<ImportResult>;
   resetCharacter: () => void;
 }
 
@@ -599,7 +605,10 @@ export const useCharacterStore = create<CharacterState>()(
               },
             },
           };
-          setCharacterImmediately(refreshDerivedFields(createdCharacter));
+          // Saved to the cloud at once: a refresh before the first edit must not lose it (#82).
+          setCharacterImmediately(refreshDerivedFields(createdCharacter), {
+            syncCloud: true,
+          });
         },
 
         replaceCharacter: (character: Character) =>
@@ -633,7 +642,10 @@ export const useCharacterStore = create<CharacterState>()(
           return serializeCharacterForExport(character);
         },
 
-        importJSON: async (json: string, options: ImportOptions = {}) => {
+        importJSON: async (
+          json: string,
+          options: ImportOptions = {},
+        ): Promise<ImportResult> => {
           try {
             const previous = get().character;
             const source = options.source ?? "file";
@@ -648,9 +660,13 @@ export const useCharacterStore = create<CharacterState>()(
             if (!importedCharacter) {
               return { success: false, error: "Invalid character data" };
             }
-            if (get().character !== previous) {
+            if (
+              get().character !== previous ||
+              (options.canApply && !options.canApply())
+            ) {
               return {
                 success: false,
+                refused: true,
                 error: "Postać zmieniła się podczas wczytywania.",
               };
             }

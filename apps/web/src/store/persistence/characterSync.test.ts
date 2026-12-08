@@ -63,7 +63,7 @@ describe("cloud load write-back (#35)", () => {
     expect(saveMock).not.toHaveBeenCalled();
 
     setCloudLoadInProgress(false);
-    expect(saveMock).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() => expect(saveMock).toHaveBeenCalledTimes(1));
     const [slug, envelope] = saveMock.mock.calls[0] ?? [];
     expect(slug).toBe("dalinar_kholin");
     expect(envelope).toMatchObject({ meta: { schemaVersion: SAVE_VERSION } });
@@ -73,6 +73,7 @@ describe("cloud load write-back (#35)", () => {
     const save = toPersistedCharacter(useCharacterStore.getState().character);
     saveMock.mockClear();
     expect((await openFromCloud(save)).success).toBe(true);
+    await flushCloudSaves();
     expect(saveMock).not.toHaveBeenCalled();
   });
 
@@ -83,6 +84,7 @@ describe("cloud load write-back (#35)", () => {
       .importJSON(JSON.stringify(dalinar), { source: "cloud" });
     setCloudLoadInProgress(true); // another character opened before the first ended
     setCloudLoadInProgress(false);
+    await flushCloudSaves();
     expect(saveMock).not.toHaveBeenCalled();
   });
 });

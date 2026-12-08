@@ -28,12 +28,15 @@ interface WizardSummaryStepProps {
   setCharacterName: (value: string) => void;
   /** The character creation would make now; null off the last step. */
   preview: Character | null;
+  /** A cloud character already has this name: creating saves over it at once (#82). */
+  nameTaken?: boolean;
 }
 
 export const WizardSummaryStep = memo(function WizardSummaryStep({
   characterName,
   setCharacterName,
   preview,
+  nameTaken = false,
 }: WizardSummaryStepProps) {
   const derived = useMemo(
     () => (preview ? deriveCharacter(preview) : null),
@@ -67,6 +70,14 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
         placeholder="Nowy Bohater"
         value={characterName}
         onChange={(event) => setCharacterName(event.currentTarget.value)}
+        description={
+          nameTaken ? (
+            <Text as="span" color="warning">
+              Masz już w chmurze postać o tym imieniu. Utworzenie nowej ją
+              nadpisze.
+            </Text>
+          ) : undefined
+        }
       />
       <SimpleGrid minColWidth={140} spacing="xs">
         {identity.map((row) => (

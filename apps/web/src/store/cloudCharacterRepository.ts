@@ -27,25 +27,30 @@ export interface CharacterMeta {
   schemaVersion?: number;
 }
 
+/**
+ * `failed`: the listing could not be read, so `characters` says nothing about the account
+ * (it is not an empty account: show an error with a retry, and assume any name may be taken).
+ */
+export type CloudListStatus = "idle" | "loading" | "ready" | "failed";
+
 interface CloudCharacterListState {
   characters: CharacterMeta[];
-  isFetching: boolean;
+  status: CloudListStatus;
+  /** The user `status` and `characters` belong to. */
   lastFetchedUserId: string | null;
   setCharacters: (characters: CharacterMeta[], userId: string | null) => void;
-  setFetching: (isFetching: boolean) => void;
   clearCharacters: () => void;
 }
 
 export const useCloudCharacterListStore = create<CloudCharacterListState>(
   (set) => ({
     characters: [],
-    isFetching: false,
+    status: "idle",
     lastFetchedUserId: null,
     setCharacters: (characters, userId) =>
       set({ characters, lastFetchedUserId: userId }),
-    setFetching: (isFetching) => set({ isFetching }),
     clearCharacters: () =>
-      set({ characters: [], isFetching: false, lastFetchedUserId: null }),
+      set({ characters: [], status: "idle", lastFetchedUserId: null }),
   }),
 );
 
@@ -80,23 +85,28 @@ export const fetchCharactersExportAsAdmin = async (): Promise<string> => {
 /** List the signed-in user's characters (metadata), newest first, and cache them for `userId`. */
 export const fetchCharactersForUser = async (
   userId: string,
-): Promise<CharacterMeta[]> => {
-  const { setCharacters, setFetching } = useCloudCharacterListStore.getState();
-  setFetching(true);
+): Promise<CharacterMeta[] | null> => {
+  const store = useCloudCharacterListStore;
+  // A retry keeps the characters already shown; another user's are dropped.
+  store.setState((state) => ({
+    status: "loading",
+    characters: state.lastFetchedUserId === userId ? state.characters : [],
+    lastFetchedUserId: userId,
+  }));
+  /** False once the user signed out or switched: the answer is not theirs any more. */
+  const stillWanted = () => store.getState().lastFetchedUserId === userId;
   try {
     const res = await fetch("/api/characters", { credentials: "include" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rows = (await res.json()) as CharacterMeta[];
     const metas = await Promise.all(rows.map(normalizeStoredCharacterIdentity));
     metas.sort((a, b) => b.savedAt.localeCompare(a.savedAt));
-    setCharacters(metas, userId);
+    if (stillWanted()) store.setState({ characters: metas, status: "ready" });
     return metas;
   } catch (err) {
     console.error("[cloudCharacterRepository] Failed to list characters:", err);
-    setCharacters([], userId);
-    return [];
-  } finally {
-    setFetching(false);
+    if (stillWanted()) store.setState({ status: "failed" });
+    return null;
   }
 };
 
@@ -115,6 +125,9 @@ export const loadCharacter = async (
 export type SaveResult = "saved" | "outdated" | "failed";
 
 /** Save a character envelope under `slug` in the signed-in user's account, or in `ownerId`'s (admin only). */
+/** A save that hangs longer counts as failed, so the saves queued after it are not held up for good. */
+const SAVE_TIMEOUT_MS = 15_000;
+
 export const saveCharacter = async (
   slug: string,
   envelope: Record<string, unknown>,
@@ -124,6 +137,7 @@ export const saveCharacter = async (
     const res = await fetch(charUrl(slug, ownerId), {
       method: "PUT",
       credentials: "include",
+      signal: AbortSignal.timeout(SAVE_TIMEOUT_MS),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(envelope),
     });
@@ -135,8 +149,8 @@ export const saveCharacter = async (
   }
 };
 
-/** Delete a character by slug (optimistic; restores the list on failure). */
-export const deleteCharacter = async (slug: string): Promise<void> => {
+/** Delete a character by slug (optimistic; restores the list on failure). True when it was deleted. */
+export const deleteCharacter = async (slug: string): Promise<boolean> => {
   const store = useCloudCharacterListStore.getState();
   const previous = store.characters;
   const userId = store.lastFetchedUserId;
@@ -150,11 +164,13 @@ export const deleteCharacter = async (slug: string): Promise<void> => {
       credentials: "include",
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return true;
   } catch (err) {
     useCloudCharacterListStore.getState().setCharacters(previous, userId);
     console.error(
       "[cloudCharacterRepository] Failed to delete character:",
       err,
     );
+    return false;
   }
 };

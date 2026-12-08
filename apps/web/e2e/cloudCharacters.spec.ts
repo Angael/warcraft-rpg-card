@@ -84,3 +84,107 @@ test("the delete confirmation closes without deleting", async ({
     page.getByRole("button", { name: "zhaara: wybierz" }),
   ).toBeVisible();
 });
+
+test.describe("when the cloud does not answer (#82)", () => {
+  test.use({
+    allowedErrors:
+      /status of 500|Failed to list characters|Failed to delete character/,
+  });
+
+  test("a character list that failed says so and can be read again", async ({
+    page,
+  }, testInfo) => {
+    let listFails = true;
+    await page.route("**/api/characters", (route) =>
+      listFails ? route.fulfill({ status: 500 }) : route.fallback(),
+    );
+    await page.goto("/");
+    const failure = page.getByText(
+      "Nie udało się wczytać listy postaci z chmury.",
+      { exact: false },
+    );
+    await expect(failure).toBeVisible();
+    await expect(page.getByText("Twoja drużyna jest pusta")).toBeHidden();
+    await page.screenshot({
+      path: testInfo.outputPath("list-failed.png"),
+      animations: "disabled",
+    });
+
+    listFails = false;
+    await page.getByRole("button", { name: "Spróbuj ponownie" }).click();
+    await expect(
+      page.getByRole("button", { name: "sali: wybierz" }),
+    ).toBeVisible();
+    await expect(failure).toBeHidden();
+  });
+
+  test("a failed delete keeps the character and says so", async ({ page }) => {
+    await page.route("**/api/characters/zhaara", (route) =>
+      route.request().method() === "DELETE"
+        ? route.fulfill({ status: 500 })
+        : route.fallback(),
+    );
+    await page.goto("/");
+    await page.getByRole("button", { name: "Usuń zhaara" }).click();
+    const dialog = page.getByRole("dialog", { name: "Usuń postać z chmury" });
+    await dialog.getByRole("button", { name: "Usuń" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.getByText("Nie udało się usunąć postaci. Sprawdź połączenie."),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "zhaara: wybierz" }),
+    ).toBeVisible();
+  });
+
+  test("signing out sends the last save first and asks when it fails", async ({
+    page,
+  }, testInfo) => {
+    let savesFail = true;
+    const saved: string[] = [];
+    await page.route("**/api/characters/*", (route) => {
+      if (route.request().method() !== "PUT") return route.fallback();
+      if (savesFail) return route.fulfill({ status: 500 });
+      saved.push(route.request().postDataJSON().character?.name);
+      return route.fulfill({ status: 204 });
+    });
+    await page.route("**/api/auth/logout", (route) =>
+      route.fulfill({ status: 204 }),
+    );
+    await page.goto("/");
+    await expect(
+      page.getByRole("button", { name: "sali: wybierz" }),
+    ).toBeVisible();
+
+    // Importing a file saves it to the cloud at once; the save fails.
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "z-pliku.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({ ...sali, name: "Z pliku" })),
+    });
+    await expect(page).toHaveURL(/\/info$/);
+    await page.goBack(); // in the app, not a reload: the failed save is held in memory
+
+    const signOut = page.getByRole("button", { name: "Wyloguj" });
+    const dialog = page.getByRole("dialog", {
+      name: "Ostatnie zmiany nie są zapisane",
+    });
+    await signOut.click();
+    await expect(dialog).toBeVisible();
+    await page.screenshot({
+      path: testInfo.outputPath("sign-out-unsaved.png"),
+      animations: "disabled",
+    });
+    await dialog.getByRole("button", { name: "Anuluj" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(signOut).toBeVisible();
+
+    await signOut.click();
+    await expect(dialog).toBeVisible();
+    savesFail = false;
+    await dialog.getByRole("button", { name: "Spróbuj ponownie" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText("Nie jesteś zalogowany")).toBeVisible();
+    expect(saved).toEqual(["Z pliku"]);
+  });
+});

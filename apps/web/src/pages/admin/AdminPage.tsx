@@ -78,7 +78,12 @@ export function AdminPage() {
     else if (result.status === "missing") setError("Nie znaleziono postaci.");
     else if (result.status === "invalid")
       setError(result.error || "Nie udało się wczytać postaci.");
-    else setError("Nie udało się wczytać postaci. Sprawdź połączenie.");
+    else if (result.status === "changed")
+      setError(
+        "Obecna postać zmieniła się podczas wczytywania, więc jej nie zastąpiono. Wybierz postać ponownie.",
+      );
+    else if (result.status === "unreachable")
+      setError("Nie udało się wczytać postaci. Sprawdź połączenie.");
   };
 
   const exportAll = async () => {

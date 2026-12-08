@@ -27,6 +27,11 @@ import {
   startingSize,
 } from "@/domain/character/creationOptions";
 import { useCharacterStore } from "@/store/characterStore";
+import {
+  nameToSlug,
+  useCloudCharacterListStore,
+} from "@/store/cloudCharacterRepository";
+import { useAuthStore } from "@/store/useAuthStore";
 import { isClassId, isClassPathId, isOriginId, isRaceId } from "@/types/enums";
 import { Stack, UiTile } from "@/ui";
 import { handbook } from "@/wiki/lib/handbookIndex";
@@ -155,6 +160,12 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     starterKitSelections,
   ]);
 
+  const signedIn = useAuthStore((state) => state.user !== null);
+  const cloudChars = useCloudCharacterListStore((state) => state.characters);
+  const previewSlug = preview ? nameToSlug(preview.name || "unnamed") : null;
+  const nameTaken =
+    signedIn && cloudChars.some((meta) => meta.slug === previewSlug);
+
   const handleCreate = () => {
     if (!preview) return;
     useCharacterStore.getState().setCharacterFromCreation(preview);
@@ -190,6 +201,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           baseCharacteristics={baseCharacteristics}
           setBaseCharacteristics={setBaseCharacteristics}
           characterName={characterName}
+          nameTaken={nameTaken}
           setCharacterName={setCharacterName}
           preview={preview}
           canGoNext={canGoNext}

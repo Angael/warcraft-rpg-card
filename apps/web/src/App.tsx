@@ -11,6 +11,7 @@ import { FloatingHelpers } from "@/components/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { OwnerBanner } from "@/components/shell/OwnerBanner";
+import { SignOutUnsavedDialog } from "@/components/shell/SignOutUnsavedDialog";
 import { UpdateBanner } from "@/components/shell/UpdateBanner";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
@@ -157,6 +158,7 @@ function AppFrame() {
         {showHelpers ? <FloatingHelpers /> : null}
         <QuickFindHost />
         <UpdateBanner />
+        <SignOutUnsavedDialog />
       </div>
     </div>
   );

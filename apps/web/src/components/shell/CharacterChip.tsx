@@ -58,6 +58,7 @@ function useCharacterMenu(onNavigate?: () => void) {
   const user = useAuthStore((state) => state.user);
   const signIn = useAuthStore((state) => state.signInWithGoogle);
   const signOut = useAuthStore((state) => state.signOut);
+  const signingOut = useAuthStore((state) => state.signOutState !== "idle");
   const cloudChars = useCloudCharacterListStore((state) => state.characters);
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
 
@@ -138,6 +139,7 @@ function useCharacterMenu(onNavigate?: () => void) {
     user,
     signIn,
     signOut,
+    signingOut,
   };
 }
 
@@ -302,9 +304,12 @@ export function CharacterSwitcher() {
                 <Menu.Item
                   color="red"
                   leftSection={<LogOut size={15} />}
-                  onClick={model.signOut}
+                  // Stays open while the pending save is sent, so the wait shows.
+                  closeMenuOnClick={false}
+                  disabled={model.signingOut}
+                  onClick={() => void model.signOut()}
                 >
-                  Wyloguj się
+                  {model.signingOut ? "Zapisywanie…" : "Wyloguj się"}
                 </Menu.Item>
               </>
             ) : (

@@ -15,6 +15,8 @@ type Props =
       email: string;
       picture: string | null;
       onSignOut: () => void;
+      /** The pending cloud save is sent before signing out. */
+      signingOut?: boolean;
     };
 
 export function AccountBanner(props: Props) {
@@ -66,10 +68,12 @@ export function AccountBanner(props: Props) {
         type="button"
         className={classes.signOut}
         aria-label="Wyloguj"
+        aria-busy={props.signingOut || undefined}
+        disabled={props.signingOut}
         onClick={props.onSignOut}
       >
         <LogOut size={14} />
-        <span>Wyloguj</span>
+        <span>{props.signingOut ? "Zapisywanie…" : "Wyloguj"}</span>
       </button>
     </div>
   );

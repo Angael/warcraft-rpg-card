@@ -13,6 +13,10 @@
  * recoverable. `meta.savedAt` orders the writes.
  * In the cloud the API also refuses (409) a save older in format than the
  * stored one; the player is then told to refresh the tab.
+ * Cloud saves go one at a time (a slow older save cannot land after a newer
+ * one); flushCloudSaves sends the pending edit, or retries a failed latest
+ * save, and says whether it reached the cloud (sign-out, reload, opening
+ * another character: #82).
  * Keep out: HTTP details (cloudCharacterRepository) and character mutation logic.
  */
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
@@ -21,7 +25,6 @@ import {
   V2_MIRROR_KEY,
   createDefaultLoadedCharacter,
   loadCharacterFromStorage,
-  readCloudMirror,
   saveCharacterToStorage,
   toPersistedCharacter,
   writeCloudMirror,
@@ -39,17 +42,37 @@ import type { PersistStorage, StorageValue } from "zustand/middleware";
 const IS_DEV_MODE = import.meta.env.DEV;
 
 /**
- * Prevent cloud autosave from overwriting a character while a cloud load
- * is still in flight.
+ * True while a cloud load is in flight: the character it imports is not
+ * uploaded straight back (it is already in the cloud). Edits made meanwhile
+ * still queue normally, each with the owner it had when queued.
  */
 let cloudLoadInProgress = false;
+
+/** Settles when every cloud save started so far has; true when the latest one succeeded. */
+let cloudSaves: Promise<boolean> = Promise.resolve(true);
+
+/** The latest save started, and whether it failed: flushCloudSaves sends a failed one again. */
+let latestSave: {
+  character: Character;
+  owner: CharacterOwner | null;
+  failed: boolean;
+} | null = null;
 
 /** Id of the signed-in user (set by useAuthStore before it swaps the character); null = local saves. */
 let cloudUserId: string | null = null;
 
 export const setCloudUserId = (userId: string | null) => {
+  // A failed save belongs to the previous user's account: never retry it in another one.
+  if (userId !== cloudUserId) {
+    latestSave = null;
+    // Still in order behind the saves in flight, but their result is not the new user's.
+    cloudSaves = cloudSaves.then(() => true);
+  }
   cloudUserId = userId;
 };
+
+/** The signed-in user whose account cloud saves go to; null = local saves. */
+export const getCloudUserId = () => cloudUserId;
 
 const currentOwner = () => useCharacterOwnerStore.getState().owner;
 
@@ -139,9 +162,6 @@ export const forgetLastCloudCharacter = () => {
   }
 };
 
-/** Settles when every cloud save started so far has; true when the latest one succeeded. */
-let cloudSaves: Promise<boolean> = Promise.resolve(true);
-
 /** `owner` is captured when the save is queued, so a debounced save never lands in a different account. */
 const saveToCloud = (
   character: Character,
@@ -150,19 +170,21 @@ const saveToCloud = (
   const userId = cloudUserId;
   if (!userId) return;
   trackActiveCloudCharacter(character, owner);
-  if (cloudLoadInProgress) return;
   const slug = nameToSlug(character.name || "unnamed");
   const envelope = toPersistedCharacter(character);
-  const previousSaves = cloudSaves;
-  const save = saveCharacter(
-    slug,
-    envelope as unknown as Record<string, unknown>,
-    owner?.id,
+  const attempt = { character, owner, failed: false };
+  latestSave = attempt;
+  // One save at a time, so a slow older save cannot land after a newer one.
+  const save = cloudSaves.then(() =>
+    saveCharacter(
+      slug,
+      envelope as unknown as Record<string, unknown>,
+      owner?.id,
+    ),
   );
-  cloudSaves = Promise.all([save, previousSaves]).then(
-    ([result]) => result === "saved",
-  );
+  cloudSaves = save.then((result) => result === "saved");
   void save.then((result) => {
+    attempt.failed = result !== "saved";
     if (result === "saved") {
       // The mirror belongs to the document's account (another player's, for an admin).
       writeCloudMirror(owner?.id ?? userId, slug, envelope);
@@ -181,6 +203,8 @@ const saveToCloud = (
       return;
     }
     notifications.show({
+      // One message for repeated failures (a retry, the next edit), not a stack of them.
+      id: "cloud-save-failed",
       color: "red",
       title: "Błąd zapisu w chmurze",
       message: "Nie udało się zapisać postaci w chmurze. Sprawdź połączenie.",
@@ -199,11 +223,16 @@ const debouncedSaveToCloud = debounce(
 const FLUSH_TIMEOUT_MS = 10_000;
 
 /**
- * Send the pending cloud edit now and wait for it, e.g. before a page reload.
+ * Send the pending cloud edit now and wait for it, e.g. before a page reload or sign-out.
+ * With nothing pending, a latest save that failed is sent again (a retry after a lost connection).
  * False when the latest save failed or takes too long, so unsaved edits may be lost.
  */
 export const flushCloudSaves = (): Promise<boolean> => {
+  const before = latestSave;
   debouncedSaveToCloud.flush();
+  if (before?.failed && latestSave === before) {
+    saveToCloud(before.character, before.owner);
+  }
   return Promise.race([
     cloudSaves,
     new Promise<boolean>((resolve) =>
@@ -213,9 +242,7 @@ export const flushCloudSaves = (): Promise<boolean> => {
 };
 
 export const queueCharacterSync = (character: Character) => {
-  if (!cloudUserId || cloudLoadInProgress) {
-    return;
-  }
+  if (!cloudUserId) return;
   debouncedSaveToCloud(character, currentOwner());
 };
 
@@ -236,10 +263,8 @@ export const syncCharacterImmediately = (
     migratedCloudWriteBack = { character, owner };
     return;
   }
-  if (options?.syncCloud) {
-    saveToCloud(character, owner);
-    return;
-  }
+  // A character a cloud load just imported is already in the cloud.
+  if (options?.syncCloud && !cloudLoadInProgress) saveToCloud(character, owner);
 };
 
 type PersistedCharacterSlice = { character: Character };
@@ -271,7 +296,3 @@ export const characterStorePersistStorage: PersistStorage<PersistedCharacterSlic
       globalThis.localStorage?.removeItem(V2_MIRROR_KEY);
     },
   };
-
-/** The cloud mirror of a document, for importJSON (see the header). */
-export const cloudMirrorFor = (uid: string, slug: string): unknown =>
-  readCloudMirror(uid, slug);

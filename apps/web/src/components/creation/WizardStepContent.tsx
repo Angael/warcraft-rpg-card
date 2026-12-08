@@ -86,6 +86,8 @@ export interface WizardStepContentProps {
   baseCharacteristics: BaseCharacteristics;
   setBaseCharacteristics: (values: BaseCharacteristics) => void;
   characterName: string;
+  /** A cloud character already has the chosen name. */
+  nameTaken: boolean;
   setCharacterName: (value: string) => void;
   /** The character "Utwórz" would create; null until the handbook has loaded. */
   preview: Character | null;
@@ -239,6 +241,7 @@ export const WizardStepContent = memo(function WizardStepContent(
           characterName={props.characterName}
           setCharacterName={props.setCharacterName}
           preview={props.preview}
+          nameTaken={props.nameTaken}
         />
       ) : null}
 

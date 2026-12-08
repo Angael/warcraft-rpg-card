@@ -98,9 +98,14 @@
   cursor: pointer;
 }
 
-.signOut:hover {
+.signOut:hover:not(:disabled) {
   background: var(--bg-hover);
   color: var(--text-primary);
+}
+
+.signOut:disabled {
+  cursor: progress;
+  opacity: 0.7;
 }
 
 .avatar {

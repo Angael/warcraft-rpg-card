@@ -13,13 +13,22 @@ import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
   deleteCharacter,
+  fetchCharactersForUser,
   nameToSlug,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Button, EmptyState, Group, PlainButton, Stack, Text } from "@/ui";
-import { Plus, ShieldCheck, Upload, UserRound } from "lucide-react";
+import {
+  Button,
+  Card,
+  EmptyState,
+  Group,
+  PlainButton,
+  Stack,
+  Text,
+} from "@/ui";
+import { Plus, RotateCw, ShieldCheck, Upload, UserRound } from "lucide-react";
 import { type ChangeEvent, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AccountBanner } from "./AccountBanner";
@@ -36,10 +45,14 @@ export function CharacterRoster() {
   const cloudEnabled = useAuthStore((state) => state.cloudEnabled);
   const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
   const signOut = useAuthStore((state) => state.signOut);
+  const signingOut = useAuthStore((state) => state.signOutState !== "idle");
   const cloudChars = useCloudCharacterListStore((state) => state.characters);
   const lastFetchedUserId = useCloudCharacterListStore(
     (state) => state.lastFetchedUserId,
   );
+  const listStatus = useCloudCharacterListStore((state) => state.status);
+  // The listing failed: the cloud may hold characters this page cannot show (#82).
+  const listFailed = Boolean(user) && listStatus === "failed";
   // Admin has another player's character open: it isn't one of "your" characters (OwnerBanner says whose).
   const isForeign = useCharacterOwnerStore((state) => state.owner !== null);
 
@@ -52,6 +65,8 @@ export function CharacterRoster() {
   const [pendingImport, setPendingImport] = useState<{
     json: string;
     name: string;
+    /** The cloud listing failed, so it is unknown whether the name is taken. */
+    unknown: boolean;
   } | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
   const [resetConfirm, setResetConfirm] = useState(false);
@@ -88,9 +103,14 @@ export function CharacterRoster() {
       setError("Nie znaleziono postaci w chmurze.");
     } else if (result.status === "invalid") {
       setError(result.error || "Nie udało się wczytać postaci z chmury.");
-    } else {
+    } else if (result.status === "changed") {
+      setError(
+        "Obecna postać zmieniła się podczas wczytywania, więc jej nie zastąpiono. Wybierz postać ponownie.",
+      );
+    } else if (result.status === "unreachable") {
       setError("Nie udało się wczytać postaci z chmury. Sprawdź połączenie.");
     }
+    // busy, cancelled: another load or a sign-out took over; nothing to say.
   };
 
   const applyImport = async (json: string) => {
@@ -116,8 +136,12 @@ export function CharacterRoster() {
       return;
     }
     const name = peekCharacterName(json);
+    if (name && listFailed) {
+      setPendingImport({ json, name, unknown: true });
+      return;
+    }
     if (name && cloudChars.some((meta) => meta.slug === nameToSlug(name))) {
-      setPendingImport({ json, name });
+      setPendingImport({ json, name, unknown: false });
       return;
     }
     await applyImport(json);
@@ -133,20 +157,30 @@ export function CharacterRoster() {
     else setResetConfirm(true);
   };
 
+  // The dialog stays open (and cannot be dismissed) until the delete answers, so it always closes its own confirm.
   const handleDelete = async () => {
-    if (!user || !deleteConfirm) return;
+    if (!user || !deleteConfirm || deleting) return;
+    setError(null);
     setDeleting(true);
-    await deleteCharacter(deleteConfirm.slug);
-    analytics.track("character_deleted");
+    const deleted = await deleteCharacter(deleteConfirm.slug);
     setDeleting(false);
     setDeleteConfirm(null);
+    if (deleted) analytics.track("character_deleted");
+    else setError("Nie udało się usunąć postaci. Sprawdź połączenie.");
+  };
+  const closeDeleteConfirm = () => {
+    if (!deleting) setDeleteConfirm(null);
   };
 
   const hasAny = showCurrent || others.length > 0;
   // One settled state instead of empty → cloud loader → list: hold a skeleton until auth resolves and,
   // when signed in, the first cloud listing for this user has landed.
   const isResolving =
-    isAuthLoading || (Boolean(user) && lastFetchedUserId !== user?.id);
+    isAuthLoading ||
+    (Boolean(user) &&
+      (lastFetchedUserId !== user?.id ||
+        listStatus === "idle" ||
+        listStatus === "loading"));
 
   return (
     <section className={classes.roster} aria-labelledby="roster-title">
@@ -159,6 +193,7 @@ export function CharacterRoster() {
               email={user.email}
               picture={user.picture}
               onSignOut={() => void signOut()}
+              signingOut={signingOut}
             />
           ) : (
             <AccountBanner status="signedOut" onSignIn={signInWithGoogle} />
@@ -187,12 +222,31 @@ export function CharacterRoster() {
         </Group>
       </header>
 
+      {listFailed && !isResolving ? (
+        <Card surface="inset" padding="sm" className={classes.listError}>
+          <Group gap="sm" justify="space-between">
+            <Text color="danger" size="sm">
+              Nie udało się wczytać listy postaci z chmury. Mogą tam być
+              postacie, których tu nie widać.
+            </Text>
+            <Button
+              variant="default"
+              size="compact-md"
+              leftSection={<RotateCw size={14} />}
+              onClick={() => user && void fetchCharactersForUser(user.id)}
+            >
+              Spróbuj ponownie
+            </Button>
+          </Group>
+        </Card>
+      ) : null}
+
       {isResolving ? (
         <div className={classes.grid} aria-busy="true">
           <div className={classes.skeleton} />
           <div className={classes.skeleton} />
         </div>
-      ) : hasAny ? (
+      ) : hasAny || listFailed ? (
         <div className={`${classes.grid} ${classes.reveal}`}>
           {showCurrent ? (
             <CharacterCard
@@ -270,11 +324,15 @@ export function CharacterRoster() {
       >
         <Stack gap="md">
           <Text size="sm">
-            W chmurze istnieje już postać o nazwie{" "}
+            {pendingImport?.unknown
+              ? "Nie udało się sprawdzić, czy w chmurze jest już postać o nazwie "
+              : "W chmurze istnieje już postać o nazwie "}
             <Text as="span" weight="bold">
               {pendingImport?.name}
             </Text>
-            . Import może ją nadpisać po automatycznym zapisie. Kontynuować?
+            {pendingImport?.unknown
+              ? ". Jeśli jest, import może ją nadpisać po automatycznym zapisie. Kontynuować?"
+              : ". Import może ją nadpisać po automatycznym zapisie. Kontynuować?"}
           </Text>
           <Group justify="flex-end" gap="sm">
             <Button variant="subtle" onClick={() => setPendingImport(null)}>
@@ -297,7 +355,7 @@ export function CharacterRoster() {
       <ResponsiveDialog
         size="sm"
         opened={deleteConfirm !== null}
-        onClose={() => setDeleteConfirm(null)}
+        onClose={closeDeleteConfirm}
         title="Usuń postać z chmury"
       >
         <Stack gap="md">
@@ -309,7 +367,11 @@ export function CharacterRoster() {
             z chmury? Tej operacji nie można cofnąć.
           </Text>
           <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" onClick={() => setDeleteConfirm(null)}>
+            <Button
+              variant="subtle"
+              disabled={deleting}
+              onClick={closeDeleteConfirm}
+            >
               Anuluj
             </Button>
             <Button

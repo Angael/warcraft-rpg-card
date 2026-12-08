@@ -21,6 +21,11 @@
   color: var(--text);
 }
 
+/* The cloud listing failed: says so above the cards, with a retry. */
+.listError {
+  border: 1px solid var(--tone-danger);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));

@@ -17,13 +17,14 @@ const preview = createCharacterFromWizardInput({
   size: "Średni",
 });
 
-function Demo({ loaded }: { loaded: boolean }) {
+function Demo({ loaded, nameTaken }: { loaded: boolean; nameTaken?: boolean }) {
   const [name, setName] = useState("Varian");
   return (
     <WizardSummaryStep
       characterName={name}
       setCharacterName={setName}
       preview={loaded ? preview : null}
+      nameTaken={nameTaken}
     />
   );
 }
@@ -39,3 +40,5 @@ type Story = StoryObj<typeof meta>;
 
 export const HumanGladiator: Story = {};
 export const Loading: Story = { args: { loaded: false } };
+/** Signed in, and a cloud character already has this name. */
+export const NameTaken: Story = { args: { nameTaken: true } };

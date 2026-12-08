@@ -1,12 +1,20 @@
-// Keeps sheet tests signed out and offline, seeds browser saves once, and fails on browser errors.
+// Keeps sheet tests signed out and offline, seeds browser saves once, and fails on browser errors
+// (a test that makes requests fail on purpose matches the errors it expects with `allowedErrors`).
 import { type Page, test as base, expect } from "@playwright/test";
 
-export const test = base.extend<{ browserChecks: undefined }>({
+export const test = base.extend<{
+  browserChecks: undefined;
+  allowedErrors: RegExp | null;
+}>({
+  allowedErrors: [null, { option: true }],
   browserChecks: [
-    async ({ page }, use) => {
+    async ({ page, allowedErrors }, use) => {
       const errors: string[] = [];
       page.on("console", (message) => {
-        if (message.type() === "error") errors.push(message.text());
+        const text = message.text();
+        if (message.type() !== "error") return;
+        if (allowedErrors?.test(text)) return;
+        errors.push(text);
       });
       page.on("pageerror", (error) => errors.push(error.message));
 
