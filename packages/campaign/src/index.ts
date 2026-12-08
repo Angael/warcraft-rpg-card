@@ -5,5 +5,6 @@
  * Keep out: storage, HTTP, React, and anything computed from a character (the web app derives that from the save).
  */
 export * from "./actions.ts";
+export * from "./resources.ts";
 export * from "./state.ts";
 export * from "./views.ts";

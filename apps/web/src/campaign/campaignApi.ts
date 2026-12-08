@@ -9,6 +9,7 @@ import type {
   CampaignInvite,
   CampaignSummary,
   CampaignView,
+  ResourceValues,
 } from "@wrpg/campaign";
 
 export class CampaignApiError extends Error {
@@ -65,6 +66,12 @@ export const campaignApi = {
   /** A member's save without their private texts. */
   characterSave: (id: string, participantId: string) =>
     json<unknown>(characterUrl(id, participantId)),
+  editResources: (id: string, participantId: string, values: ResourceValues) =>
+    json<CampaignView>(
+      `${characterUrl(id, participantId)}/resources`,
+      "PATCH",
+      values,
+    ),
   removeCharacter: (id: string, participantId: string) =>
     request(characterUrl(id, participantId), "DELETE"),
   eventsUrl: (id: string) => `/api/campaigns${url(id)}/events`,

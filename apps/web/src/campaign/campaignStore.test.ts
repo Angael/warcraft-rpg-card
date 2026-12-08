@@ -1,11 +1,18 @@
 // @vitest-environment happy-dom
 /** Exercises the live campaign hook with delayed action responses and event-stream reads. */
+import { parseStoredCharacterAsync } from "@/domain/save/persist";
+import { refreshDerivedFields } from "@/domain/save/saveV2";
+import { createDefaultCharacter } from "@/types/character";
 import type { CampaignAction, CampaignView } from "@wrpg/campaign";
 import { act, createElement } from "react";
 import { type Root, createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { campaignApi } from "./campaignApi";
-import { sendCampaignAction, useCampaign } from "./campaignStore";
+import {
+  editCampaignResources,
+  sendCampaignAction,
+  useCampaign,
+} from "./campaignStore";
 import { MOCK_CHARACTER_ID, MOCK_NPC, mockCampaign } from "./mockCampaign";
 
 vi.mock("@/store/useAuthStore", () => ({ useAuthStore: {} }));
@@ -14,7 +21,13 @@ vi.mock("@/domain/save/persist", () => ({
 }));
 vi.mock("./campaignApi", () => ({
   CampaignApiError: class extends Error {},
-  campaignApi: { get: vi.fn(), act: vi.fn(), eventsUrl: vi.fn() },
+  campaignApi: {
+    get: vi.fn(),
+    act: vi.fn(),
+    eventsUrl: vi.fn(),
+    editResources: vi.fn(),
+    characterSave: vi.fn(),
+  },
 }));
 
 const initial: CampaignView = {
@@ -183,4 +196,127 @@ test("sends actions in call order even when the first request fails", async () =
     expect(await secondResult).toBe(true);
   });
   expect(live?.view).toBe(reordered);
+});
+
+const member = {
+  participantId: MOCK_CHARACTER_ID,
+  ownerName: "Player",
+  isMine: false,
+  name: "Sali",
+  savedAt: "first",
+};
+const currentResources = () =>
+  live?.characters[MOCK_CHARACTER_ID]?.character.resources;
+
+async function downloadMember() {
+  const view = { ...initial, version: 3, characters: [member] };
+  const character = createDefaultCharacter();
+  character.resources.other = { name: "Charges", current: 1, max: 2 };
+  character.resources.health.current = 1;
+  const downloaded = refreshDerivedFields(character);
+  vi.mocked(campaignApi.get).mockResolvedValue(view);
+  vi.mocked(campaignApi.characterSave).mockResolvedValue({});
+  vi.mocked(parseStoredCharacterAsync).mockResolvedValue(downloaded);
+  await act(async () => source.dispatchEvent(new Event("changed")));
+  return { view, downloaded };
+}
+
+test("a resource edit waits for the character download", async () => {
+  expect(
+    await editCampaignResources(initial.id, MOCK_CHARACTER_ID, { health: 4 }),
+  ).toBe(false);
+  expect(campaignApi.editResources).not.toHaveBeenCalled();
+});
+
+test("shows a bounded edit before the request and rolls back a failure", async () => {
+  const { downloaded } = await downloadMember();
+  const response = delayedView();
+  vi.mocked(campaignApi.editResources).mockReturnValueOnce(response.promise);
+  let result!: Promise<boolean>;
+  await act(async () => {
+    result = editCampaignResources(initial.id, MOCK_CHARACTER_ID, {
+      otherMax: 7,
+      other: 999,
+      energy: 999,
+      stamina: 999,
+    });
+  });
+  const expected = {
+    otherMax: 7,
+    other: 7,
+    energy: downloaded.resources.energy.max,
+    stamina: downloaded.resources.stamina.max,
+  };
+  expect(campaignApi.editResources).toHaveBeenCalledWith(
+    initial.id,
+    MOCK_CHARACTER_ID,
+    expected,
+  );
+  expect(currentResources()?.other).toEqual({
+    name: "Charges",
+    current: 7,
+    max: 7,
+  });
+  expect(currentResources()?.energy.current).toBe(expected.energy);
+  expect(currentResources()?.stamina.current).toBe(expected.stamina);
+
+  await act(async () => {
+    response.reject(new Error("offline"));
+    expect(await result).toBe(false);
+  });
+  expect(currentResources()).toBe(downloaded.resources);
+});
+
+test("shares the action queue and keeps a successful resource edit until the new save arrives", async () => {
+  const { view, downloaded } = await downloadMember();
+  const actionResponse = delayedView();
+  const resourceResponse = delayedView();
+  vi.mocked(campaignApi.act).mockReturnValueOnce(actionResponse.promise);
+  vi.mocked(campaignApi.editResources).mockReturnValueOnce(
+    resourceResponse.promise,
+  );
+  let resolveSave!: (value: unknown) => void;
+  vi.mocked(campaignApi.characterSave).mockReturnValueOnce(
+    new Promise((resolve) => {
+      resolveSave = resolve;
+    }),
+  );
+  let result!: Promise<boolean>;
+  await act(async () => {
+    void sendCampaignAction(initial.id, edit);
+    result = editCampaignResources(initial.id, MOCK_CHARACTER_ID, { other: 2 });
+  });
+  expect(currentResources()?.other.current).toBe(2);
+  expect(campaignApi.editResources).not.toHaveBeenCalled();
+
+  await act(async () =>
+    actionResponse.resolve({ ...view, state: answer.state, version: 4 }),
+  );
+  expect(campaignApi.editResources).toHaveBeenCalledTimes(1);
+  await act(async () => {
+    resourceResponse.resolve({
+      ...view,
+      version: 5,
+      characters: [{ ...member, savedAt: "second" }],
+    });
+    expect(await result).toBe(true);
+  });
+  expect(live?.view?.version).toBe(5);
+  expect(currentResources()?.other.current).toBe(2);
+  expect(live?.characters[MOCK_CHARACTER_ID]?.savedAt).toBe("first");
+
+  const saved = {
+    ...downloaded,
+    resources: {
+      ...downloaded.resources,
+      other: { ...downloaded.resources.other, current: 2 },
+      health: { ...downloaded.resources.health, current: 0 },
+    },
+  };
+  vi.mocked(parseStoredCharacterAsync).mockResolvedValueOnce(saved);
+  await act(async () => resolveSave({}));
+  expect(live?.characters[MOCK_CHARACTER_ID]).toEqual({
+    savedAt: "second",
+    character: saved,
+  });
 });

@@ -1,7 +1,7 @@
 /**
  * Why: campaigns on this device: the signed-in user's list, and one live copy of every campaign a screen
  * is showing (its view plus the members' characters), kept fresh by the API's event stream.
- * Pending actions update the displayed view while the API processes them in order.
+ * Pending actions and resource edits update the display while the API processes them in order.
  * A character is downloaded again only when its save changed.
  * Use in: the campaign pages and the combat strip (`useCampaign`, `useCampaignList`).
  * Keep out: HTTP details (campaignApi) and the open character (store/characterStore).
@@ -13,11 +13,13 @@ import {
   type CampaignAction,
   type CampaignSummary,
   type CampaignView,
+  type ResourceValues,
   applyAction,
 } from "@wrpg/campaign";
 import { useEffect } from "react";
 import { create } from "zustand";
 import { CampaignApiError, campaignApi } from "./campaignApi";
+import { appliedResourceValues, withResourceValues } from "./resourceValues";
 
 const RETRY_MS = 4_000;
 
@@ -31,9 +33,18 @@ export interface LiveCampaign {
   characters: Record<string, { savedAt: string; character: Character }>;
 }
 
+interface PendingResourceEdit {
+  participantId: string;
+  values: ResourceValues;
+  /** Present once the write succeeds. Keep showing it until this view's save is downloaded. */
+  savedVersion?: number;
+}
+
 interface LiveCampaignState extends LiveCampaign {
   serverView?: CampaignView;
   pending: CampaignAction[];
+  downloaded: LiveCampaign["characters"];
+  resourceEdits: PendingResourceEdit[];
 }
 
 interface CampaignStore {
@@ -54,10 +65,34 @@ const NEW_CAMPAIGN: LiveCampaignState = {
   offline: false,
   characters: {},
   pending: [],
+  downloaded: {},
+  resourceEdits: [],
 };
 
 const noOptimisticId = () => {
   throw new Error("Actions that create IDs must wait for the server");
+};
+
+const displayCharacters = (
+  downloaded: LiveCampaign["characters"],
+  edits: PendingResourceEdit[],
+) => {
+  if (!edits.length) return downloaded;
+  const characters = { ...downloaded };
+  for (const { participantId, values } of edits) {
+    const entry = characters[participantId];
+    if (entry) {
+      const preview = withResourceValues(entry.character, values);
+      characters[participantId] = {
+        ...entry,
+        character: withResourceValues(
+          preview,
+          appliedResourceValues(preview, values),
+        ),
+      };
+    }
+  }
+  return characters;
 };
 
 const update = (
@@ -83,6 +118,12 @@ const update = (
         if (state !== serverView.state) next.view = { ...serverView, state };
       }
     }
+    if (
+      next.downloaded !== current.downloaded ||
+      next.resourceEdits !== current.resourceEdits
+    ) {
+      next.characters = displayCharacters(next.downloaded, next.resourceEdits);
+    }
     return { live: { ...live, [id]: next } };
   });
 
@@ -96,22 +137,46 @@ const applyView = (view: CampaignView) =>
 
 /** Downloads the saves that changed and forgets the characters that left. */
 const loadCharacters = async (view: CampaignView) => {
-  const known = useCampaignStore.getState().live[view.id]?.characters ?? {};
+  const live = useCampaignStore.getState().live[view.id];
+  if (live?.serverView?.version !== view.version) return;
+  const pendingDownloads = new Set(
+    live.resourceEdits
+      .filter(
+        ({ savedVersion }) =>
+          savedVersion !== undefined && savedVersion <= view.version,
+      )
+      .map(({ participantId }) => participantId),
+  );
+  const loaded = new Set<string>();
   const entries = await Promise.all(
     view.characters.map(async ({ participantId, savedAt }) => {
-      const old = known[participantId];
-      if (old?.savedAt === savedAt) return [participantId, old] as const;
+      const old = live.downloaded[participantId];
+      if (old?.savedAt === savedAt && !pendingDownloads.has(participantId))
+        return [participantId, old] as const;
       const character = await campaignApi
         .characterSave(view.id, participantId)
         .then((save) => parseStoredCharacterAsync(save))
         .catch(() => null);
+      if (character) loaded.add(participantId);
       return [participantId, character ? { savedAt, character } : old] as const;
     }),
   );
-  update(view.id, {
-    characters: Object.fromEntries(
-      entries.flatMap(([id, entry]) => (entry ? [[id, entry]] : [])),
-    ),
+  const members = new Set(
+    view.characters.map(({ participantId }) => participantId),
+  );
+  update(view.id, (current) => {
+    if (current.serverView?.version !== view.version) return null;
+    return {
+      downloaded: Object.fromEntries(
+        entries.flatMap(([id, entry]) => (entry ? [[id, entry]] : [])),
+      ),
+      resourceEdits: current.resourceEdits.filter(
+        ({ participantId, savedVersion }) =>
+          savedVersion === undefined ||
+          savedVersion > view.version ||
+          (members.has(participantId) && !loaded.has(participantId)),
+      ),
+    };
   });
 };
 
@@ -148,7 +213,7 @@ const read = async (id: string, connection: Connection) => {
         update(id, {
           status: "missing",
           offline: false,
-          characters: {},
+          downloaded: {},
           serverView: undefined,
         });
       else update(id, { offline: true });
@@ -181,7 +246,7 @@ const open = (id: string) => {
     update(id, {
       status: "loading",
       offline: false,
-      characters: {},
+      downloaded: {},
       serverView: undefined,
     });
     void read(id, connection);
@@ -225,13 +290,26 @@ export const useCampaignList = () => {
 
 const actionQueues = new Map<string, Promise<boolean>>();
 
+const enqueue = (
+  id: string,
+  send: () => Promise<boolean>,
+): Promise<boolean> => {
+  const previous = actionQueues.get(id) ?? Promise.resolve();
+  const request = previous.then(send, send);
+  actionQueues.set(id, request);
+  const clearQueue = () => {
+    if (actionQueues.get(id) === request) actionQueues.delete(id);
+  };
+  void request.then(clearQueue, clearQueue);
+  return request;
+};
+
 /** Shows the edit immediately and sends actions in order. Returns false if the API call fails. */
 export const sendCampaignAction = (
   id: string,
   action: CampaignAction,
 ): Promise<boolean> => {
   const optimistic = action.type !== "addNpc" && action.type !== "addStatus";
-  const previous = actionQueues.get(id) ?? Promise.resolve();
   const send = async () => {
     let view: CampaignView | null = null;
     try {
@@ -250,16 +328,65 @@ export const sendCampaignAction = (
     });
     return view !== null;
   };
-  const request = previous.then(send, send);
-  actionQueues.set(id, request);
   if (optimistic)
     update(id, ({ pending }) => ({ pending: [...pending, action] }));
-  const clearQueue = () => {
-    if (actionQueues.get(id) === request) actionQueues.delete(id);
-  };
-  void request.then(clearQueue, clearQueue);
-  return request;
+  return enqueue(id, send);
 };
+
+export function editCampaignResources(
+  id: string,
+  participantId: string,
+  values: ResourceValues,
+): Promise<boolean> {
+  const live = useCampaignStore.getState().live[id];
+  if (!live?.downloaded[participantId]) return Promise.resolve(false);
+
+  const edit: PendingResourceEdit = { participantId, values };
+  update(id, ({ resourceEdits }) => ({
+    resourceEdits: [...resourceEdits, edit],
+  }));
+  return enqueue(id, async () => {
+    let view: CampaignView | null = null;
+    let sent = values;
+    try {
+      const current = useCampaignStore.getState().live[id];
+      if (current) {
+        const earlier = current.resourceEdits.slice(
+          0,
+          current.resourceEdits.indexOf(edit),
+        );
+        const entry = displayCharacters(current.downloaded, earlier)[
+          participantId
+        ];
+        if (entry) {
+          sent = appliedResourceValues(
+            withResourceValues(entry.character, values),
+            values,
+          );
+          view = await campaignApi.editResources(id, participantId, sent);
+        }
+      }
+    } catch {
+      // Removing this edit restores the latest downloaded values.
+    }
+    const saved = view;
+    update(id, (current) => ({
+      ...(saved && viewUpdate(current, saved)),
+      resourceEdits: current.resourceEdits.flatMap((pending) =>
+        pending !== edit
+          ? [pending]
+          : saved
+            ? [{ ...edit, values: sent, savedVersion: saved.version }]
+            : [],
+      ),
+    }));
+    if (saved) {
+      const latest = useCampaignStore.getState().live[id]?.serverView;
+      if (latest) void loadCharacters(latest);
+    }
+    return saved !== null;
+  });
+}
 
 export const replaceCampaignInvite = async (id: string) =>
   applyView(await campaignApi.replaceInvite(id));

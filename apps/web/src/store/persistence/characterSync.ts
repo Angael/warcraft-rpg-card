@@ -43,6 +43,20 @@ const IS_DEV_MODE = import.meta.env.DEV;
  * is still in flight.
  */
 let cloudLoadInProgress = false;
+let gmRev = 0;
+const cloudLoadListeners = new Set<() => void>();
+
+export const isCloudLoadInProgress = () => cloudLoadInProgress;
+export const subscribeCloudLoad = (listener: () => void) => {
+  cloudLoadListeners.add(listener);
+  return () => {
+    cloudLoadListeners.delete(listener);
+  };
+};
+export const getGmRevision = () => gmRev;
+export const setGmRevision = (rev: number) => {
+  gmRev = rev;
+};
 
 /** Id of the signed-in user (set by useAuthStore before it swaps the character); null = local saves. */
 let cloudUserId: string | null = null;
@@ -62,15 +76,19 @@ const shouldUseLocalStorage = (): boolean => cloudUserId === null;
 let migratedCloudWriteBack: {
   character: Character;
   owner: CharacterOwner | null;
+  gmRev: number;
 } | null = null;
 
 export const setCloudLoadInProgress = (value: boolean) => {
   // Save the pending edit of the character being replaced first (into its own owner's account).
   if (value) debouncedSaveToCloud.flush();
+  const changed = cloudLoadInProgress !== value;
   cloudLoadInProgress = value;
   const pending = migratedCloudWriteBack;
   migratedCloudWriteBack = null;
-  if (!value && pending) saveToCloud(pending.character, pending.owner);
+  if (!value && pending)
+    saveToCloud(pending.character, pending.owner, pending.gmRev);
+  if (changed) for (const listener of cloudLoadListeners) listener();
 };
 
 const saveToStorage = (character: Character) => {
@@ -141,11 +159,13 @@ export const forgetLastCloudCharacter = () => {
 
 /** Settles when every cloud save started so far has; true when the latest one succeeded. */
 let cloudSaves: Promise<boolean> = Promise.resolve(true);
+let cloudSavePending = false;
 
 /** `owner` is captured when the save is queued, so a debounced save never lands in a different account. */
 const saveToCloud = (
   character: Character,
   owner: CharacterOwner | null,
+  revision: number,
 ): void => {
   const userId = cloudUserId;
   if (!userId) return;
@@ -153,16 +173,25 @@ const saveToCloud = (
   if (cloudLoadInProgress) return;
   const slug = nameToSlug(character.name || "unnamed");
   const envelope = toPersistedCharacter(character);
-  const previousSaves = cloudSaves;
-  const save = saveCharacter(
-    slug,
-    envelope as unknown as Record<string, unknown>,
-    owner?.id,
-  );
-  cloudSaves = Promise.all([save, previousSaves]).then(
-    ([result]) => result === "saved",
-  );
+  const send = () =>
+    saveCharacter(
+      slug,
+      {
+        ...envelope,
+        meta: {
+          ...envelope.meta,
+          ...(revision > 0 ? { gmRev: revision } : {}),
+        },
+      },
+      owner?.id,
+    );
+  // Send older snapshots first, even when a load or an explicit flush starts a save.
+  const save = cloudSavePending ? cloudSaves.then(send) : send();
+  cloudSavePending = true;
+  const settled = save.then((result) => result === "saved");
+  cloudSaves = settled;
   void save.then((result) => {
+    if (cloudSaves === settled) cloudSavePending = false;
     if (result === "saved") {
       // The mirror belongs to the document's account (another player's, for an admin).
       writeCloudMirror(owner?.id ?? userId, slug, envelope);
@@ -190,8 +219,8 @@ const saveToCloud = (
 };
 
 const debouncedSaveToCloud = debounce(
-  (character: Character, owner: CharacterOwner | null) => {
-    saveToCloud(character, owner);
+  (character: Character, owner: CharacterOwner | null, revision: number) => {
+    saveToCloud(character, owner, revision);
   },
   6_000,
 );
@@ -225,7 +254,7 @@ export const queueCharacterSync = (character: Character) => {
   if (!cloudUserId || cloudLoadInProgress) {
     return;
   }
-  debouncedSaveToCloud(character, currentOwner());
+  debouncedSaveToCloud(character, currentOwner(), gmRev);
   if (!liveSync) return;
   liveSave ??= setTimeout(() => {
     // One save at a time, so a slow older one cannot land after a newer one.
@@ -241,20 +270,22 @@ export const syncCharacterImmediately = (
   options?: {
     syncCloud?: boolean;
     migrated?: boolean;
+    gmRev?: number;
     owner?: CharacterOwner | null;
   },
 ) => {
   // A pending edit of the previous character still saves into its own account (owner captured at queue time).
   debouncedSaveToCloud.flush();
+  gmRev = options?.gmRev ?? 0;
   const owner = options?.owner ?? null;
   useCharacterOwnerStore.setState({ owner });
   trackActiveCloudCharacter(character, owner);
   if (options?.migrated && cloudLoadInProgress) {
-    migratedCloudWriteBack = { character, owner };
+    migratedCloudWriteBack = { character, owner, gmRev };
     return;
   }
   if (options?.syncCloud) {
-    saveToCloud(character, owner);
+    saveToCloud(character, owner, gmRev);
     return;
   }
 };

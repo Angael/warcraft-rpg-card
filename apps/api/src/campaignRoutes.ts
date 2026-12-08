@@ -17,6 +17,7 @@ import {
   characterParticipantId,
   isAllowed,
   parseAction,
+  parseResourceValues,
   stateForPlayers,
 } from "@wrpg/campaign";
 import type { Context, Hono } from "hono";
@@ -77,6 +78,13 @@ export function addCampaignRoutes(
     for (const listener of listeners.get(id) ?? []) listener();
   };
 
+  const characterSaved = (userId: number, slug: string) => {
+    const id = db.campaignOfCharacter(userId, slug);
+    if (!id) return;
+    db.touchCampaign(id);
+    notify(id);
+  };
+
   const ownIds = (id: string, userId: number) =>
     db
       .campaignMembers(id)
@@ -105,15 +113,22 @@ export function addCampaignRoutes(
       ...(isGm ? { inviteCode: campaign.invite_code } : {}),
       version: campaign.version,
       state: isGm ? state : stateForPlayers(state),
-      characters: db.campaignCharacters(campaign.id).map(
-        (row): CampaignCharacter => ({
-          participantId: characterParticipantId(row.user_id, row.slug),
-          ownerName: row.user_name ?? "Gracz",
-          isMine: row.user_id === userId,
-          name: characterName(row.data, row.slug),
-          savedAt: row.saved_at,
+      characters: db
+        .campaignCharacters(campaign.id)
+        .map((row): CampaignCharacter => {
+          const isMine = row.user_id === userId;
+          const resourceEdits = isMine
+            ? db.resourceEdits(row.user_id, row.slug)
+            : [];
+          return {
+            participantId: characterParticipantId(row.user_id, row.slug),
+            ownerName: row.user_name ?? "Gracz",
+            isMine,
+            name: characterName(row.data, row.slug),
+            savedAt: row.saved_at,
+            ...(resourceEdits.length ? { resourceEdits } : {}),
+          };
         }),
-      ),
     };
   };
   const sendView = (c: Context<CampaignEnv>, id: string) => {
@@ -258,6 +273,22 @@ export function addCampaignRoutes(
     return data ? c.json(sharedSave(data)) : notFound(c);
   });
 
+  app.patch(
+    "/api/campaigns/:id/characters/:participantId/resources",
+    async (c) => {
+      const values = parseResourceValues(await readBody(c));
+      const open = openCampaign(c);
+      const member = open && memberInUrl(c, open.campaign.id);
+      if (!open || !member) return notFound(c);
+      if (!open.isGm) return forbidden(c);
+      if (!values) return c.json({ error: "bad resources" }, 400);
+      if (!db.editResources(member.user_id, member.slug, values))
+        return c.json({ error: "old save format" }, 409);
+      characterSaved(member.user_id, member.slug);
+      return sendView(c, open.campaign.id);
+    },
+  );
+
   app.delete("/api/campaigns/:id/characters/:participantId", (c) => {
     const open = openCampaign(c);
     const member = open && memberInUrl(c, open.campaign.id);
@@ -305,12 +336,7 @@ export function addCampaignRoutes(
   });
 
   return {
-    characterSaved: (userId: number, slug: string) => {
-      const id = db.campaignOfCharacter(userId, slug);
-      if (!id) return;
-      db.touchCampaign(id);
-      notify(id);
-    },
+    characterSaved,
     /** Deletes the save through `remove` and takes the character out of its campaign. */
     characterDeleted: (userId: number, slug: string, remove: () => void) => {
       const id = db.campaignOfCharacter(userId, slug);

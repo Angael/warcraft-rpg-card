@@ -9,7 +9,11 @@
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import { nameToSlug } from "@/store/cloudCharacterRepository";
-import { setLiveCharacterSync } from "@/store/persistence/characterSync";
+import {
+  isCloudLoadInProgress,
+  setLiveCharacterSync,
+  subscribeCloudLoad,
+} from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import { Button } from "@/ui";
 import {
@@ -19,7 +23,7 @@ import {
   turnsUntil,
 } from "@wrpg/campaign";
 import { Swords } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link, useLocation } from "react-router";
 import {
   refreshCampaignList,
@@ -127,13 +131,29 @@ export function CombatStrip() {
   }, [campaignId]);
 
   const view = useCampaign(campaignId)?.view;
+  const participantId =
+    userId && slug !== null && !isForeign
+      ? characterParticipantId(userId, slug)
+      : null;
+  const loadingCloud = useSyncExternalStore(
+    subscribeCloudLoad,
+    isCloudLoadInProgress,
+  );
+  useEffect(() => {
+    const edits = view?.characters.find(
+      (entry) => entry.isMine && entry.participantId === participantId,
+    )?.resourceEdits;
+    if (!loadingCloud && edits)
+      useCharacterStore.getState().applyGmResourceEdits(edits);
+  }, [view, participantId, loadingCloud]);
+
   // The campaign's own page shows all of this already.
-  if (!view || !userId || slug === null || pathname === `/campaigns/${view.id}`)
+  if (!view || !participantId || pathname === `/campaigns/${view.id}`)
     return null;
   return (
     <CombatStripView
       view={view}
-      participantId={characterParticipantId(userId, slug)}
+      participantId={participantId}
       onSend={(action) => sendCampaignAction(view.id, action)}
     />
   );

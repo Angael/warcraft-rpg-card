@@ -1,4 +1,3 @@
-import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 /**
  * Why: expose active character data and actions to the sheet.
  * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
@@ -6,6 +5,8 @@ import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
  * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
+import { withResourceValues } from "@/campaign/resourceValues";
+import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   characterArmor,
   characterSpeed,
@@ -69,7 +70,10 @@ import type { CharacterOwner } from "@/store/characterOwnerStore";
 import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
   characterStorePersistStorage,
+  getGmRevision,
+  isCloudLoadInProgress,
   queueCharacterSync,
+  setGmRevision,
   syncCharacterImmediately,
 } from "@/store/persistence/characterSync";
 import type {
@@ -90,6 +94,7 @@ import type {
   Resource,
   Weapon,
 } from "@/types/schemas";
+import type { ResourceEdit, ResourceValues } from "@wrpg/campaign";
 import { produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -103,10 +108,12 @@ export interface ImportOptions {
   mirror?: unknown;
   /** Owner of a cloud save opened by an admin. */
   owner?: CharacterOwner | null;
+  gmRev?: number;
 }
 
 interface CharacterState {
   character: Character;
+  applyGmResourceEdits: (edits: ResourceEdit[]) => void;
 
   // Basic updates
   updateBasicInfo: (
@@ -319,6 +326,30 @@ export const useCharacterStore = create<CharacterState>()(
       };
 
       const resourceAndCombatActions = {
+        applyGmResourceEdits: (edits: ResourceEdit[]) => {
+          if (isCloudLoadInProgress()) return;
+          const seen = getGmRevision();
+          const values: ResourceValues = {};
+          let newest = seen;
+          for (const { field, value, rev } of edits) {
+            if (rev <= seen) continue;
+            values[field] = value;
+            newest = Math.max(newest, rev);
+          }
+          if (newest === seen) return;
+          set((state) => {
+            const character = get().character;
+            const updated = withResourceValues(character, values);
+            const next =
+              values.destinyPoints === undefined
+                ? refillRaisedDestiny(character, updated)
+                : updated;
+            setGmRevision(newest);
+            queueCharacterSync(next);
+            state.character = next;
+          });
+        },
+
         // Engine values (#35): grants come from the handbook, not the stored bonus.
         getCharacteristicTotal: (char: Characteristic) =>
           deriveCharacter(get().character).characteristics[char].total,
@@ -642,6 +673,7 @@ export const useCharacterStore = create<CharacterState>()(
               syncCloud: true,
               migrated: migratedV1,
               owner: options.owner,
+              gmRev: options.gmRev,
             });
             return { success: true };
           } catch (error) {

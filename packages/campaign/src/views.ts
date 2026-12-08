@@ -1,4 +1,5 @@
 /** Campaign API response types and the player preview used by the web app. */
+import type { ResourceEdit } from "./resources.ts";
 import { type CampaignState, stateForPlayers } from "./state.ts";
 
 export type CampaignRole = "gm" | "player";
@@ -21,6 +22,8 @@ export interface CampaignCharacter {
   name: string;
   /** Changes with every save: refetch the save when it does. */
   savedAt: string;
+  /** Edits to this save, visible only to its owner. */
+  resourceEdits?: ResourceEdit[];
 }
 
 export interface CampaignView {
@@ -50,8 +53,10 @@ export const viewForPlayer = ({
   ...view,
   role: "player",
   state: stateForPlayers(view.state),
-  characters: view.characters.map((character) => ({
-    ...character,
-    isMine: false,
-  })),
+  characters: view.characters.map(
+    ({ resourceEdits: _resourceEdits, ...character }) => ({
+      ...character,
+      isMine: false,
+    }),
+  ),
 });

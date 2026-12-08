@@ -37,12 +37,12 @@ vi.mock("@/domain/save/migrationAnalytics", () => ({
 const saveMock = vi.mocked(saveCharacter);
 
 /** What CharacterRoster / CharacterChip / useAuthStore do on a cloud open. */
-const openFromCloud = async (raw: unknown) => {
+const openFromCloud = async (raw: unknown, gmRev?: number) => {
   setCloudLoadInProgress(true);
   try {
     return await useCharacterStore
       .getState()
-      .importJSON(JSON.stringify(raw), { source: "cloud" });
+      .importJSON(JSON.stringify(raw), { source: "cloud", gmRev });
   } finally {
     setCloudLoadInProgress(false);
   }
@@ -58,7 +58,7 @@ describe("cloud load write-back (#35)", () => {
     setCloudLoadInProgress(true);
     const result = await useCharacterStore
       .getState()
-      .importJSON(JSON.stringify(dalinar), { source: "cloud" });
+      .importJSON(JSON.stringify(dalinar), { source: "cloud", gmRev: 123 });
     expect(result.success).toBe(true);
     // Held back while the load is in flight.
     expect(saveMock).not.toHaveBeenCalled();
@@ -67,7 +67,9 @@ describe("cloud load write-back (#35)", () => {
     expect(saveMock).toHaveBeenCalledTimes(1);
     const [slug, envelope] = saveMock.mock.calls[0] ?? [];
     expect(slug).toBe("dalinar_kholin");
-    expect(envelope).toMatchObject({ meta: { schemaVersion: SAVE_VERSION } });
+    expect(envelope).toMatchObject({
+      meta: { schemaVersion: SAVE_VERSION, gmRev: 123 },
+    });
   });
 
   it("does not rewrite a current save opened from the cloud", async () => {
@@ -188,5 +190,137 @@ describe("live sync (the open character is in a campaign)", () => {
       setLiveCharacterSync(false);
       vi.useRealTimers();
     }
+  });
+});
+
+describe("GM resource edits on the open cloud sheet", () => {
+  beforeEach(async () => {
+    setCloudUserId("user-1");
+    expect((await openFromCloud(sali)).success).toBe(true);
+    await flushCloudSaves();
+    saveMock.mockClear();
+  });
+
+  it("saves newer GM fields and the unsaved player edit together", async () => {
+    const { updateScratchNotes, applyGmResourceEdits, exportJSON } =
+      useCharacterStore.getState();
+    updateScratchNotes("unsaved player edit");
+    const subscriber = vi.fn();
+    const unsubscribe = useCharacterStore.subscribe(subscriber);
+    try {
+      applyGmResourceEdits([
+        { field: "health", value: 3, rev: 42 },
+        { field: "energy", value: 1, rev: 43 },
+      ]);
+      expect(subscriber).toHaveBeenCalledTimes(1);
+      expect(
+        useCharacterStore.getState().character.resources.health.current,
+      ).toBe(3);
+      expect(JSON.parse(exportJSON()).meta.gmRev).toBeUndefined();
+      expect(await flushCloudSaves()).toBe(true);
+      expect(saveMock).toHaveBeenCalledTimes(1);
+      expect(saveMock.mock.calls[0]?.[1]).toMatchObject({
+        meta: { gmRev: 43 },
+        character: {
+          scratchNotes: "unsaved player edit",
+          resources: { health: 3, energy: 1 },
+        },
+      });
+    } finally {
+      unsubscribe();
+    }
+  });
+
+  it("does not apply an edit the loaded save already contains", async () => {
+    expect((await openFromCloud(sali, 40)).success).toBe(true);
+    const { updateResource, applyGmResourceEdits } =
+      useCharacterStore.getState();
+    updateResource("health", { current: 2 });
+    applyGmResourceEdits([{ field: "health", value: 3, rev: 40 }]);
+    expect(
+      useCharacterStore.getState().character.resources.health.current,
+    ).toBe(2);
+    await flushCloudSaves();
+    expect(saveMock.mock.calls[0]?.[1]).toMatchObject({
+      meta: { gmRev: 40 },
+      character: { resources: { health: 2 } },
+    });
+  });
+
+  it("keeps the explicit destiny value when a GM edit raises the maximum", async () => {
+    const { applyGmResourceEdits, character } = useCharacterStore.getState();
+    applyGmResourceEdits([
+      { field: "destinyPoints", value: 1, rev: 42 },
+      { field: "destinyPointsMaxBonus", value: 10, rev: 42 },
+    ]);
+    const { resources } = useCharacterStore.getState().character;
+    expect(resources.maxDestinyPoints).toBeGreaterThan(
+      character.resources.maxDestinyPoints,
+    );
+    expect(resources.destinyPoints).toBe(1);
+    await flushCloudSaves();
+    expect(saveMock.mock.calls[0]?.[1]).toMatchObject({
+      meta: { gmRev: 42 },
+      character: { resources: { destinyPoints: 1 } },
+    });
+  });
+
+  it("flushes the previous character's revision and resets it for the next one", async () => {
+    const { applyGmResourceEdits, character } = useCharacterStore.getState();
+    applyGmResourceEdits([{ field: "health", value: 3, rev: 42 }]);
+    const next = toPersistedCharacter({
+      ...character,
+      name: "Another character",
+    });
+    expect((await openFromCloud(next)).success).toBe(true);
+    const { updateScratchNotes } = useCharacterStore.getState();
+    updateScratchNotes("another player's own edit");
+    await flushCloudSaves();
+    expect(saveMock.mock.calls[0]?.[1]).toMatchObject({ meta: { gmRev: 42 } });
+    expect(saveMock.mock.calls[1]?.[0]).toBe("another_character");
+    expect(saveMock.mock.calls[1]?.[1].meta).not.toHaveProperty("gmRev");
+  });
+
+  it("waits until a cloud load finishes before applying a live edit", async () => {
+    const { applyGmResourceEdits, character } = useCharacterStore.getState();
+    const edits = [{ field: "health" as const, value: 3, rev: 42 }];
+    setCloudLoadInProgress(true);
+    try {
+      applyGmResourceEdits(edits);
+      expect(useCharacterStore.getState().character).toBe(character);
+    } finally {
+      setCloudLoadInProgress(false);
+    }
+    applyGmResourceEdits(edits);
+    await flushCloudSaves();
+    expect(saveMock.mock.calls[0]?.[1]).toMatchObject({ meta: { gmRev: 42 } });
+  });
+});
+
+it("sends a flushed GM revision after the older player save finishes", async () => {
+  setCloudUserId("user-1");
+  expect((await openFromCloud(sali)).success).toBe(true);
+  await flushCloudSaves();
+  saveMock.mockClear();
+  let finishFirst!: (result: SaveResult) => void;
+  saveMock.mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        finishFirst = resolve;
+      }),
+  );
+  const { updateScratchNotes, applyGmResourceEdits } =
+    useCharacterStore.getState();
+  updateScratchNotes("in the older save");
+  const first = flushCloudSaves();
+  applyGmResourceEdits([{ field: "health", value: 3, rev: 42 }]);
+  const second = flushCloudSaves();
+  expect(saveMock).toHaveBeenCalledTimes(1);
+  finishFirst("saved");
+  expect(await first).toBe(true);
+  expect(await second).toBe(true);
+  expect(saveMock.mock.calls[1]?.[1]).toMatchObject({
+    meta: { gmRev: 42 },
+    character: { scratchNotes: "in the older save", resources: { health: 3 } },
   });
 });

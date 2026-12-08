@@ -12,6 +12,8 @@ import {
   setCloudLoadInProgress,
 } from "@/store/persistence/characterSync";
 
+import { readGmRevision } from "@wrpg/campaign";
+
 export type OpenCloudResult =
   | { status: "opened" | "missing" | "cancelled" | "unreachable" }
   | { status: "invalid"; error?: string };
@@ -35,11 +37,13 @@ export async function openCloudCharacter({
     const raw = await loadCharacter(slug, owner?.id);
     if (shouldApply && !shouldApply()) return { status: "cancelled" };
     if (!raw) return { status: "missing" };
+    const gmRev = readGmRevision(raw);
     const result = await useCharacterStore
       .getState()
       .importJSON(JSON.stringify(raw), {
         source: "cloud",
         owner,
+        ...(gmRev > 0 ? { gmRev } : {}),
         mirror: cloudMirrorFor(owner?.id ?? userId, slug),
       });
     return result.success

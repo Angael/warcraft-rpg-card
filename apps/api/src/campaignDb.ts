@@ -10,6 +10,7 @@ import { randomBytes } from "node:crypto";
 import {
   type CampaignState,
   EMPTY_CAMPAIGN_STATE,
+  type ResourceEdit,
   characterParticipantId,
   syncCharacters,
 } from "@wrpg/campaign";
@@ -54,6 +55,26 @@ export function campaignQueries(db: Database) {
   db.run(
     "CREATE INDEX IF NOT EXISTS campaign_characters_campaign ON campaign_characters (campaign_id)",
   );
+
+  db.run(`CREATE TABLE IF NOT EXISTS campaign_resource_edits (
+    user_id INTEGER NOT NULL,
+    slug TEXT NOT NULL,
+    field TEXT NOT NULL,
+    value INTEGER NOT NULL,
+    rev INTEGER NOT NULL,
+    PRIMARY KEY (user_id, slug, field),
+    FOREIGN KEY (user_id, slug) REFERENCES campaign_characters(user_id, slug) ON DELETE CASCADE
+  )`);
+  const resourceEditsStmt = db.query<ResourceEdit, [number, string]>(
+    "SELECT field, value, rev FROM campaign_resource_edits WHERE user_id = ? AND slug = ?",
+  );
+  const upsertResourceEditStmt = db.query<
+    unknown,
+    [number, string, string, number, number]
+  >(`
+    INSERT INTO campaign_resource_edits (user_id, slug, field, value, rev) VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(user_id, slug, field) DO UPDATE SET value = excluded.value, rev = excluded.rev
+  `);
 
   const SELECT = `SELECT c.id, c.name, c.gm_user_id, u.name AS gm_name, c.invite_code, c.state, c.version
     FROM campaigns c JOIN users u ON u.id = c.gm_user_id`;
@@ -133,6 +154,15 @@ export function campaignQueries(db: Database) {
     );
 
   return {
+    resourceEdits: (userId: number, slug: string) =>
+      resourceEditsStmt.all(userId, slug),
+    rememberResourceEdit: (
+      userId: number,
+      slug: string,
+      { field, value, rev }: ResourceEdit,
+    ) => {
+      upsertResourceEditStmt.run(userId, slug, field, value, rev);
+    },
     campaign: (id: string): CampaignRow | null => byIdStmt.get(id) ?? null,
     campaignByInvite: (code: string): CampaignRow | null =>
       byInviteStmt.get(code) ?? null,

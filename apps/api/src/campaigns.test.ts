@@ -16,6 +16,7 @@ function make() {
       throw new Error("unused");
     },
     secureCookies: false,
+    adminEmails: ["admin@x.com"],
   });
   /** A signed-in user with one saved character per slug. */
   const user = async (name: string, ...slugs: string[]) => {
@@ -37,9 +38,9 @@ function make() {
       (await (await request(`campaigns/${id}`)).json()) as CampaignView;
     const act = (id: string, action: CampaignAction) =>
       request(`campaigns/${id}/actions`, "POST", action);
-    return { id, request, save, campaign, act };
+    return { id, headers, request, save, campaign, act };
   };
-  return { app, user };
+  return { app, db, user };
 }
 
 async function table() {
@@ -271,4 +272,173 @@ test("only the GM can rename the campaign, using the same name rules as create",
   } finally {
     await reader.cancel();
   }
+});
+
+interface ResourceSaveResponse {
+  character: { resources: Record<string, number> };
+  meta: { gmRev: number; savedAt: string; saveHash?: string };
+}
+
+test("the GM edits a stored resource and only the owner receives its revisions", async () => {
+  const { db, gm, ala, olek, id, sali } = await table();
+  const slot = "characters/sali";
+  const member = `campaigns/${id}/characters/${sali}`;
+  const savedAt = "2024-01-01T00:00:00.000Z";
+  const before = {
+    character: {
+      name: "Sali",
+      schemaVersion: 7,
+      resources: { health: 9, energy: 7 },
+    },
+    meta: { savedAt, saveHash: "old" },
+  };
+  expect((await ala.request(slot, "PUT", before)).status).toBe(204);
+  const oldVersion = (await ala.campaign(id)).version;
+  const patched = await gm.request(`${member}/resources`, "PATCH", {
+    health: -5,
+    stamina: 3,
+  });
+  expect(patched.status).toBe(200);
+  const gmView = (await patched.json()) as CampaignView;
+  expect(gmView.version).toBeGreaterThan(oldVersion);
+  const shared = (await (await olek.request(member)).json()) as Pick<
+    ResourceSaveResponse,
+    "character"
+  >;
+  expect(shared.character.resources).toEqual({
+    health: -5,
+    energy: 7,
+    stamina: 3,
+  });
+
+  const stored = (await (
+    await ala.request(slot)
+  ).json()) as ResourceSaveResponse;
+  expect(stored.character.resources).toEqual(shared.character.resources);
+  expect(stored.meta.savedAt).not.toBe(savedAt);
+  expect(stored.meta.saveHash).toBeUndefined();
+  const { gmRev } = stored.meta;
+  expect(gmRev).toBeGreaterThan(0);
+  const ownerEntry = (await ala.campaign(id)).characters.find(
+    (entry) => entry.participantId === sali,
+  );
+  expect(ownerEntry?.savedAt).toBe(stored.meta.savedAt);
+  expect(ownerEntry?.resourceEdits).toEqual([
+    { field: "health", value: -5, rev: gmRev },
+    { field: "stamina", value: 3, rev: gmRev },
+  ]);
+  for (const view of [gmView, await olek.campaign(id)]) {
+    expect(
+      view.characters.find((entry) => entry.participantId === sali)
+        ?.resourceEdits,
+    ).toBeUndefined();
+  }
+  expect(db.listCharacterVersions(ala.id, "sali")).toHaveLength(1);
+});
+
+test("resource edits require the GM, a campaign member, valid values and a current-format save", async () => {
+  const { gm, ala, stranger, id, sali, join } = await table();
+  const url = `campaigns/${id}/characters/${sali}/resources`;
+  expect((await ala.request(url, "PATCH", { health: 1 })).status).toBe(403);
+  expect((await stranger.request(url, "PATCH", { health: 1 })).status).toBe(
+    404,
+  );
+  expect(
+    (
+      await gm.request(
+        `campaigns/${id}/characters/missing/resources`,
+        "PATCH",
+        { health: 1 },
+      )
+    ).status,
+  ).toBe(404);
+  expect((await gm.request(url, "PATCH", { health: 1.5 })).status).toBe(400);
+  const legacy = {
+    character: { name: "Old", resources: { health: { current: 9, max: 10 } } },
+  };
+  expect((await ala.request("characters/old", "PUT", legacy)).status).toBe(204);
+  expect((await ala.request(join, "POST", { slug: "old" })).status).toBe(200);
+  const refused = await gm.request(
+    `campaigns/${id}/characters/character:${ala.id}:old/resources`,
+    "PATCH",
+    { health: 1 },
+  );
+  expect(refused.status).toBe(409);
+  expect(await refused.json()).toEqual({ error: "old save format" });
+});
+
+test("player and admin saves only lose fields changed by newer GM revisions", async () => {
+  const { user, gm, ala, id, sali, join } = await table();
+  const admin = await user("admin");
+  const member = `campaigns/${id}/characters/${sali}`;
+  const slot = "characters/sali";
+  const save = (health: number, stamina: number, gmRev?: number) => ({
+    character: {
+      schemaVersion: 7,
+      name: "Sali",
+      scratchNotes: "player edit",
+      resources: { health, energy: 15, stamina },
+    },
+    meta: { savedAt: "2025-01-01T00:00:00.000Z", gmRev },
+  });
+  const put = async (data: ReturnType<typeof save>) =>
+    expect((await ala.request(slot, "PUT", data)).status).toBe(204);
+  const read = async () =>
+    (await (await ala.request(slot)).json()) as ResourceSaveResponse;
+  await put(save(8, 3));
+  expect(
+    (await gm.request(`${member}/resources`, "PATCH", { health: 5 })).status,
+  ).toBe(200);
+  const firstRev: number = (await read()).meta.gmRev;
+  await put(save(2, 4));
+  expect(await read()).toMatchObject({
+    character: {
+      scratchNotes: "player edit",
+      resources: { health: 5, stamina: 4, energy: 15 },
+    },
+    meta: { gmRev: firstRev },
+  });
+
+  expect(
+    (await gm.request(`${member}/resources`, "PATCH", { stamina: 9 })).status,
+  ).toBe(200);
+  const secondRev: number = (await read()).meta.gmRev;
+  expect(secondRev).toBeGreaterThan(firstRev);
+  const adminUrl = `admin/users/${ala.id}/characters/sali`;
+  expect(
+    (await admin.request(adminUrl, "PUT", save(2, 4, firstRev))).status,
+  ).toBe(204);
+  expect(await read()).toMatchObject({
+    character: { resources: { health: 2, stamina: 9 } },
+    meta: { gmRev: secondRev },
+  });
+  await put(save(1, 4, secondRev));
+  expect(await read()).toMatchObject({
+    character: { resources: { health: 1, stamina: 4 } },
+    meta: { gmRev: secondRev },
+  });
+
+  expect((await ala.request(member, "DELETE")).status).toBe(204);
+  expect((await ala.request(join, "POST", { slug: "sali" })).status).toBe(200);
+  expect(
+    (await ala.campaign(id)).characters.find(
+      (entry) => entry.participantId === sali,
+    )?.resourceEdits,
+  ).toBeUndefined();
+  expect(
+    (await gm.request(`${member}/resources`, "PATCH", { health: 4 })).status,
+  ).toBe(200);
+  expect((await read()).meta.gmRev).toBeGreaterThan(secondRev);
+});
+
+test("PUT keeps the original bytes for a save outside campaigns", async () => {
+  const { app, user } = make();
+  const { headers } = await user("ala", "solo");
+  const url = "/api/characters/solo";
+  const data =
+    '{ "character": { "schemaVersion": 7, "resources": { "health": 10 } }, "meta": { "saveHash": "as sent" } }\n';
+  expect(
+    (await app.request(url, { method: "PUT", headers, body: data })).status,
+  ).toBe(204);
+  expect(await (await app.request(url, { headers })).text()).toBe(data);
 });

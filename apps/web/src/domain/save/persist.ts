@@ -58,6 +58,7 @@ export interface PersistedCharacterEnvelope {
   meta: {
     savedAt: string;
     saveHash: string;
+    gmRev?: number;
     schemaVersion: typeof SAVE_VERSION;
   };
   character: SaveV7;
