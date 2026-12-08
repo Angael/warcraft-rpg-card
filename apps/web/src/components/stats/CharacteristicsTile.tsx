@@ -4,13 +4,15 @@
  * one characteristic, without moving the page.
  * Under each total: development upgrades as pips, or the temporary change while one is active, because that is
  * the part a player must not forget to take off.
- * Use in: StatsTab, BattleTab.
+ * Use in: StatsTab, BattleTab. `CharacteristicPlates` is the same block to read only, for any character
+ * (PartySheetDialog).
  */
-import { sourceLabel } from "@/domain/engine/characterDerived";
+import { deriveCharacter, sourceLabel } from "@/domain/engine/characterDerived";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import type { Character } from "@/types/character";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
@@ -139,6 +141,57 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
   );
 }
 
+function PlateBody({
+  stat,
+  total,
+  development,
+  temporary,
+}: {
+  stat: Characteristic;
+  total: number;
+  development: number;
+  temporary: number;
+}) {
+  return (
+    <>
+      <span className={s.code}>{stat}</span>
+      <span className={s.total}>{total}</span>
+      <span className={s.name}>{CHARACTERISTIC_NAMES[stat]}</span>
+      <span className={s.foot}>
+        {temporary !== 0 ? (
+          <span className={s.temporary}>{signed(temporary)} tymcz.</span>
+        ) : (
+          <Pips
+            label="Rozwój"
+            value={Math.floor(development / UPGRADE_STEP)}
+            max={UPGRADES}
+          />
+        )}
+      </span>
+    </>
+  );
+}
+
+export function CharacteristicPlates({ character }: { character: Character }) {
+  const { characteristics } = deriveCharacter(character);
+  return (
+    <div className={s.tile}>
+      <div className={s.plates}>
+        {CHARACTERISTICS.map((stat) => (
+          <div key={stat} className={s.plate}>
+            <PlateBody
+              stat={stat}
+              total={Math.round(characteristics[stat].total)}
+              development={character.characteristics[stat].development}
+              temporary={character.characteristics[stat].temporary}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function CharacteristicsTile() {
   const characteristics = useCharacterStore(
     (state) => state.character.characteristics,
@@ -168,22 +221,12 @@ export function CharacteristicsTile() {
                   className={s.plate}
                   aria-label={`${CHARACTERISTIC_NAMES[stat]} (${stat}): ${total}`}
                 >
-                  <span className={s.code}>{stat}</span>
-                  <span className={s.total}>{total}</span>
-                  <span className={s.name}>{CHARACTERISTIC_NAMES[stat]}</span>
-                  <span className={s.foot}>
-                    {temporary !== 0 ? (
-                      <span className={s.temporary}>
-                        {signed(temporary)} tymcz.
-                      </span>
-                    ) : (
-                      <Pips
-                        label="Rozwój"
-                        value={Math.floor(development / UPGRADE_STEP)}
-                        max={UPGRADES}
-                      />
-                    )}
-                  </span>
+                  <PlateBody
+                    stat={stat}
+                    total={total}
+                    development={development}
+                    temporary={temporary}
+                  />
                 </PlainButton>
               }
             >

@@ -1,9 +1,11 @@
 /**
  * Why: every weapon at once, readable without clicking through tabs: name, damage and its special rules. The
  * pencil on a weapon opens its form.
- * Use in: EquipmentTab, BattleTab (`readOnly`: no adding or editing in a fight).
+ * Use in: EquipmentTab, BattleTab (`readOnly`: no adding or editing in a fight). `WeaponRack` is the
+ * list alone, for any character (PartySheetDialog).
  */
 import { FormulaText } from "@/components/shared/FormulaText";
+import type { FormulaValues } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
 import { Button, IconButton, Text, UiTile } from "@/ui";
@@ -40,6 +42,67 @@ function WeaponIcon({ weapon }: { weapon: Weapon }) {
   return <Package2 size={18} />;
 }
 
+export function WeaponRack({
+  weapons,
+  values,
+  onEdit,
+}: {
+  weapons: readonly Weapon[];
+  /** Numbers for the formulas; unset = the open character's. */
+  values?: FormulaValues | null;
+  onEdit?: (index: number) => void;
+}) {
+  return (
+    <ul className={s.rack}>
+      {weapons.map((weapon, index) => {
+        const name = weapon.name.trim() || `Broń ${index + 1}`;
+        const damage = weapon.damage.trim();
+        const notes = weapon.notes.trim();
+        return (
+          <li key={index} className={s.weapon}>
+            <span className={s.icon} aria-hidden>
+              <WeaponIcon weapon={weapon} />
+            </span>
+            <div className={s.head}>
+              <span className={s.name}>
+                {name}
+                {weapon.count !== 1 ? <small> ×{weapon.count}</small> : null}
+              </span>
+              <span className={s.kind}>
+                {WEAPON_TYPE_LABELS[weapon.type]}
+                {weapon.weight > 0 ? ` · ${weapon.weight.toFixed(1)} j` : ""}
+              </span>
+            </div>
+            {damage ? (
+              <span className={s.damage}>
+                <small>Obrażenia</small>
+                <span>
+                  <FormulaText text={damage} standalone values={values} />
+                </span>
+              </span>
+            ) : null}
+            {onEdit ? (
+              <IconButton
+                className={s.edit}
+                tooltip="Edytuj broń"
+                aria-label={`Edytuj: ${name}`}
+                onClick={() => onEdit(index)}
+              >
+                <Pencil size={15} />
+              </IconButton>
+            ) : null}
+            {notes ? (
+              <Text as="div" size="sm" color="secondary" className={s.notes}>
+                <FormulaText text={notes} values={values} />
+              </Text>
+            ) : null}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function WeaponsTile({ readOnly = false }: { readOnly?: boolean }) {
   const weapons = useCharacterStore((state) => state.character.weapons);
   const addWeapon = useCharacterStore((state) => state.addWeapon);
@@ -72,62 +135,10 @@ export function WeaponsTile({ readOnly = false }: { readOnly?: boolean }) {
           Nie masz dodanej broni.
         </Text>
       ) : (
-        <ul className={s.rack}>
-          {weapons.map((weapon, index) => {
-            const name = weapon.name.trim() || `Broń ${index + 1}`;
-            const damage = weapon.damage.trim();
-            const notes = weapon.notes.trim();
-            return (
-              <li key={index} className={s.weapon}>
-                <span className={s.icon} aria-hidden>
-                  <WeaponIcon weapon={weapon} />
-                </span>
-                <div className={s.head}>
-                  <span className={s.name}>
-                    {name}
-                    {weapon.count !== 1 ? (
-                      <small> ×{weapon.count}</small>
-                    ) : null}
-                  </span>
-                  <span className={s.kind}>
-                    {WEAPON_TYPE_LABELS[weapon.type]}
-                    {weapon.weight > 0
-                      ? ` · ${weapon.weight.toFixed(1)} j`
-                      : ""}
-                  </span>
-                </div>
-                {damage ? (
-                  <span className={s.damage}>
-                    <small>Obrażenia</small>
-                    <span>
-                      <FormulaText text={damage} standalone />
-                    </span>
-                  </span>
-                ) : null}
-                {readOnly ? null : (
-                  <IconButton
-                    className={s.edit}
-                    tooltip="Edytuj broń"
-                    aria-label={`Edytuj: ${name}`}
-                    onClick={() => setEdited(index)}
-                  >
-                    <Pencil size={15} />
-                  </IconButton>
-                )}
-                {notes ? (
-                  <Text
-                    as="div"
-                    size="sm"
-                    color="secondary"
-                    className={s.notes}
-                  >
-                    <FormulaText text={notes} />
-                  </Text>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
+        <WeaponRack
+          weapons={weapons}
+          onEdit={readOnly ? undefined : setEdited}
+        />
       )}
 
       {edited === "new" ? (

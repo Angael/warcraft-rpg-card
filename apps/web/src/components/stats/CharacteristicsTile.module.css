@@ -27,7 +27,7 @@
   background: var(--bg-inset-2);
   transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
-.plate:hover,
+button.plate:hover,
 .plate[data-open] {
   border-color: color-mix(in srgb, var(--tone-accent) 55%, transparent);
   box-shadow: var(--shadow-sm);

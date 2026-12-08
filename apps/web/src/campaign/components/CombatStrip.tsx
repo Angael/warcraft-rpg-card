@@ -11,7 +11,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import { nameToSlug } from "@/store/cloudCharacterRepository";
 import { setLiveCharacterSync } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Button, Chip } from "@/ui";
+import { Button } from "@/ui";
 import {
   type CampaignAction,
   type CampaignView,
@@ -30,7 +30,7 @@ import {
 import { participantName } from "../participantName";
 import { turnsLabel } from "../statuses";
 import s from "./CombatStrip.module.css";
-import { EndedStatuses, StatusChip } from "./StatusChip";
+import { EndedStatuses, StatusMark } from "./StatusMark";
 
 export function CombatStripView({
   view,
@@ -71,7 +71,7 @@ export function CombatStripView({
         </output>
       ) : null}
       {me.statuses.map((status) => (
-        <StatusChip key={status.id} status={status} />
+        <StatusMark key={status.id} status={status} />
       ))}
       <EndedStatuses names={me.ended} />
       <span className={s.actions}>
@@ -88,9 +88,14 @@ export function CombatStripView({
             Zakończ turę
           </Button>
         ) : null}
-        <Chip component={Link} to={`/campaigns/${view.id}`}>
+        <Button
+          size="compact-sm"
+          variant="subtle"
+          component={Link}
+          to={`/campaigns/${view.id}`}
+        >
           Drużyna
-        </Chip>
+        </Button>
       </span>
     </section>
   );

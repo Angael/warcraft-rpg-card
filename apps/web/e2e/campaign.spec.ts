@@ -88,7 +88,7 @@ test("a GM runs a fight for two players", async ({
   await gm.getByRole("button", { name: "Rozpocznij walkę" }).click();
 
   await gm.getByRole("button", { name: `Dodaj status: ${sali}` }).click();
-  await gm.getByRole("button", { name: "Ogłuszenie", exact: true }).click();
+  await gm.getByRole("radio", { name: "Ogłuszenie", exact: true }).check();
   await gm.screenshot({ path: testInfo.outputPath("status.png") });
   await gm.getByRole("button", { name: "Nadaj status" }).click();
 
@@ -138,7 +138,10 @@ test("a GM runs a fight for two players", async ({
   await other.getByRole("button", { name: `${sali}: pokaż kartę` }).click();
   const sheet = other.getByRole("dialog", { name: sali });
   await expect(sheet.getByText("Cechy")).toBeVisible();
-  await sheet.getByRole("button", { name: "Zdolności" }).click();
+  await other.screenshot({ path: testInfo.outputPath("party-stats.png") });
+  await sheet.getByRole("radio", { name: "Umiejętności" }).check();
+  await other.screenshot({ path: testInfo.outputPath("party-skills.png") });
+  await sheet.getByRole("radio", { name: "Zdolności" }).check();
   await expect(sheet.getByRole("article").first()).toBeVisible();
   await expect(
     sheet.getByRole("button", { name: "Dodaj notatkę" }),

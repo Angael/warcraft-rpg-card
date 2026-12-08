@@ -6,9 +6,10 @@
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import {
   Button,
-  Chip,
-  ChipGroup,
+  ChoiceList,
   Group,
+  NumberStepper,
+  Segmented,
   Stack,
   Switch,
   Text,
@@ -24,12 +25,13 @@ import {
 } from "@wrpg/campaign";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
-import { STATUS_PRESETS, statusRule } from "../statuses";
+import { STATUS_PRESETS, statusRule, turnsLabel } from "../statuses";
+import s from "./StatusDialog.module.css";
 
-const TONES: { tone: StatusTone; label: string }[] = [
-  { tone: "danger", label: "Szkodzi" },
-  { tone: "success", label: "Pomaga" },
-  { tone: "info", label: "Neutralny" },
+const TONES: { value: StatusTone; label: string }[] = [
+  { value: "danger", label: "Szkodzi" },
+  { value: "success", label: "Pomaga" },
+  { value: "info", label: "Neutralny" },
 ];
 
 type Draft = Pick<CampaignStatus, "name" | "note" | "tone" | "keywordId">;
@@ -49,15 +51,9 @@ export function StatusDialog({
 }) {
   const [draft, setDraft] = useState<Draft>(status ?? EMPTY);
   const [limited, setLimited] = useState(status ? status.turns !== null : true);
-  const [turnsText, setTurnsText] = useState(String(status?.turns ?? 1));
-  const parsedTurns = Number(turnsText);
-  const turns = limited ? parsedTurns : null;
-  const turnsValid =
-    !limited ||
-    (Number.isInteger(parsedTurns) &&
-      parsedTurns >= 1 &&
-      parsedTurns <= MAX_TURNS);
-  const valid = draft.name.trim() !== "" && turnsValid;
+  const [turnCount, setTurnCount] = useState(status?.turns ?? 1);
+  const turns = limited ? turnCount : null;
+  const valid = draft.name.trim() !== "";
   const rule = statusRule(draft);
 
   const send = (action: CampaignAction) => {
@@ -107,23 +103,24 @@ export function StatusDialog({
         <Stack gap="md">
           {status ? null : (
             <>
-              <ChipGroup>
-                {STATUS_PRESETS.map((preset) => (
-                  <Chip
-                    key={preset.keywordId}
-                    tone={preset.tone}
-                    active={draft.keywordId === preset.keywordId}
-                    onClick={() => {
-                      const { turns: usual, ...picked } = preset;
-                      setDraft({ ...picked, note: draft.note });
-                      setLimited(usual !== null);
-                      setTurnsText(String(usual ?? 1));
-                    }}
-                  >
-                    {preset.name}
-                  </Chip>
-                ))}
-              </ChipGroup>
+              <ChoiceList
+                aria-label="Status z podręcznika"
+                minColumnWidth={150}
+                className={s.presets}
+                value={draft.keywordId}
+                options={STATUS_PRESETS.map(({ keywordId, name }) => ({
+                  value: keywordId,
+                  label: name,
+                }))}
+                onChange={(id) => {
+                  const preset = STATUS_PRESETS.find((p) => p.keywordId === id);
+                  if (!preset) return;
+                  const { turns: usual, ...picked } = preset;
+                  setDraft({ ...picked, note: draft.note });
+                  setLimited(usual !== null);
+                  setTurnCount(usual ?? 1);
+                }}
+              />
               <TextInput
                 label="Nazwa"
                 placeholder="Wybierz powyżej albo wpisz własną"
@@ -139,18 +136,13 @@ export function StatusDialog({
                 }
               />
               {draft.keywordId ? null : (
-                <ChipGroup>
-                  {TONES.map(({ tone, label }) => (
-                    <Chip
-                      key={tone}
-                      tone={tone}
-                      active={draft.tone === tone}
-                      onClick={() => setDraft({ ...draft, tone })}
-                    >
-                      {label}
-                    </Chip>
-                  ))}
-                </ChipGroup>
+                <Segmented
+                  aria-label="Rodzaj statusu"
+                  fullWidth
+                  value={draft.tone}
+                  options={TONES}
+                  onChange={(tone) => setDraft({ ...draft, tone })}
+                />
               )}
               <TextInput
                 label="Notatka"
@@ -171,17 +163,18 @@ export function StatusDialog({
               onChange={(event) => setLimited(event.currentTarget.checked)}
             />
             {limited ? (
-              <TextInput
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={MAX_TURNS}
-                aria-label="Liczba tur"
-                style={{ width: 130 }}
-                rightSection="tur"
-                value={turnsText}
-                onChange={(event) => setTurnsText(event.currentTarget.value)}
-              />
+              <Group gap="xs">
+                <NumberStepper
+                  label="Liczba tur"
+                  min={1}
+                  max={MAX_TURNS}
+                  value={turnCount}
+                  onChange={setTurnCount}
+                />
+                <Text as="span" size="sm" color="muted">
+                  {turnsLabel(turnCount).split(" ")[1]}
+                </Text>
+              </Group>
             ) : null}
           </Group>
           <Text size="sm" color="muted">

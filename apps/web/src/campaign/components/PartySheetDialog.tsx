@@ -8,25 +8,22 @@ import { AbilityList } from "@/components/abilities/AbilityList";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
-import {
-  characterArmor,
-  characterSpeed,
-} from "@/domain/character/combatSummary";
+import { CharacteristicPlates } from "@/components/stats/CharacteristicsTile";
+import { DerivedStats } from "@/components/stats/DerivedStatsTile";
+import { SkillRows } from "@/components/stats/SkillList";
+import { WeaponRack } from "@/components/weapons/WeaponsTile";
 import { formulaValuesOf } from "@/domain/character/formulaValues";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { calculateCourage } from "@/lib/calculations";
-import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
-import { CHARACTERISTICS } from "@/types/enums";
-import { Chip, ChipGroup, SimpleGrid, Stack, Stat, Text, Title } from "@/ui";
+import { FactStrip, Readout, Segmented, Stack, Text, Title } from "@/ui";
 import { type ReactNode, useMemo, useState } from "react";
 
 const TABS = [
-  { key: "stats", label: "Statystyki" },
-  { key: "skills", label: "Umiejętności" },
-  { key: "abilities", label: "Zdolności" },
+  { value: "stats", label: "Statystyki" },
+  { value: "skills", label: "Umiejętności" },
+  { value: "abilities", label: "Zdolności" },
 ] as const;
-type Tab = (typeof TABS)[number]["key"];
+type Tab = (typeof TABS)[number]["value"];
 
 const SKILL_GROUPS = [
   { category: "battle", label: "Bitewne" },
@@ -44,60 +41,50 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function StatsView({ character }: { character: Character }) {
-  const { characteristics, movement, resources } = deriveCharacter(character);
+  const { resources } = deriveCharacter(character);
   const own = character.resources;
-  const facts: [string, ReactNode][] = [
-    ["Zdrowie", `${own.health.current}/${resources.health.max}`],
+  const points = [
+    ["Zdrowie", own.health.current, resources.health.max, "danger"],
     [
       own.energyName.trim() || "Energia",
-      `${own.energy.current}/${resources.energy.max}`,
+      own.energy.current,
+      resources.energy.max,
+      "info",
     ],
-    ["Kondycja", `${own.stamina.current}/${resources.stamina.max}`],
-    ["Przeznaczenie", `${own.destinyPoints}/${resources.destinyPoints.max}`],
+    ["Kondycja", own.stamina.current, resources.stamina.max, "warning"],
+    ["Przeznaczenie", own.destinyPoints, resources.destinyPoints.max, "magic"],
     [
       "Przygotowanie",
-      `${own.preparationPoints}/${resources.preparationPoints.max}`,
+      own.preparationPoints,
+      resources.preparationPoints.max,
+      "success",
     ],
-    ["Pancerz", characterArmor(character)],
-    ["Szybkość", characterSpeed(character)],
-    [
-      "Odwaga",
-      calculateCourage(character.experience.level, characteristics.SPT.total),
-    ],
-    ["Ruch", movement.movement],
-    ["Szarża", movement.charge],
-    ["Bieg", movement.run],
-  ];
+  ] as const;
   return (
     <Stack gap="lg">
+      <FactStrip>
+        {points.map(([label, value, max, tone]) => (
+          <Readout
+            key={label}
+            label={label}
+            value={Math.floor(value)}
+            max={Math.floor(max)}
+            tone={tone}
+          />
+        ))}
+      </FactStrip>
       <Section title="Cechy">
-        <SimpleGrid minColWidth={74} spacing="xs">
-          {CHARACTERISTICS.map((key) => (
-            <Stat
-              key={key}
-              layout="center"
-              label={key}
-              value={Math.round(characteristics[key].total)}
-            />
-          ))}
-        </SimpleGrid>
+        <CharacteristicPlates character={character} />
       </Section>
-      <Section title="Walka">
-        <SimpleGrid minColWidth={185} spacing="xs">
-          {facts.map(([label, value]) => (
-            <Stat key={label} layout="split" label={label} value={value} />
-          ))}
-        </SimpleGrid>
+      <Section title="Obrona i ruch">
+        <DerivedStats character={character} />
       </Section>
       {character.weapons.length ? (
         <Section title="Uzbrojenie">
-          <ChipGroup>
-            {character.weapons.map((weapon, index) => (
-              <Chip key={`${weapon.name}-${index}`} label={weapon.name}>
-                {weapon.damage}
-              </Chip>
-            ))}
-          </ChipGroup>
+          <WeaponRack
+            weapons={character.weapons}
+            values={formulaValuesOf(character)}
+          />
         </Section>
       ) : null}
     </Stack>
@@ -105,32 +92,11 @@ function StatsView({ character }: { character: Character }) {
 }
 
 function SkillsView({ character }: { character: Character }) {
-  const { skills } = deriveCharacter(character);
   return (
     <Stack gap="lg">
       {SKILL_GROUPS.map(({ category, label }) => (
         <Section key={category} title={label}>
-          <SimpleGrid minColWidth={220} spacing="xs">
-            {SKILL_REFERENCES.filter((ref) => ref.category === category).map(
-              (ref) => {
-                const skill = skills[ref.id];
-                if (!skill) return null;
-                return (
-                  <Stat
-                    key={ref.id}
-                    layout="split"
-                    size="sm"
-                    label={ref.name}
-                    value={
-                      category === "advanced"
-                        ? `+${skill.bonus}`
-                        : `${skill.chances.join(" / ")}%`
-                    }
-                  />
-                );
-              },
-            )}
-          </SimpleGrid>
+          <SkillRows category={category} character={character} />
         </Section>
       ))}
     </Stack>
@@ -187,18 +153,12 @@ export function PartySheetDialog({
           {characterSubtitle(character.raceId, character.classId)} · poziom{" "}
           {character.experience.level}
         </Text>
-        <ChipGroup>
-          {TABS.map(({ key, label }) => (
-            <Chip
-              key={key}
-              size="lg"
-              active={tab === key}
-              onClick={() => setTab(key)}
-            >
-              {label}
-            </Chip>
-          ))}
-        </ChipGroup>
+        <Segmented
+          aria-label="Część karty"
+          value={tab}
+          options={TABS}
+          onChange={setTab}
+        />
         {tab === "stats" ? <StatsView character={character} /> : null}
         {tab === "skills" ? <SkillsView character={character} /> : null}
         {tab === "abilities" ? <AbilitiesView character={character} /> : null}

@@ -13,12 +13,11 @@ import {
 import type { Character } from "@/types/character";
 import { isRaceId } from "@/types/enums";
 import {
-  Badge,
-  Chip,
-  ChipGroup,
+  Button,
+  FactStrip,
   IconButton,
   PlainButton,
-  Progress,
+  Readout,
   Text,
   type Tone,
 } from "@/ui";
@@ -31,44 +30,42 @@ import {
   ArrowDown,
   ArrowUp,
   Dices,
-  Footprints,
   Play,
   Plus,
-  Shield,
   Skull,
   Trash2,
   UserCheck,
   UserMinus,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import { NumberField } from "./NumberField";
 import s from "./ParticipantRow.module.css";
-import { EndedStatuses, StatusChip } from "./StatusChip";
+import { ConditionMark, EndedStatuses, StatusMark } from "./StatusMark";
 
 function Meter({
   label,
   current,
   max,
   tone,
+  value = Math.floor(current),
 }: {
   label: string;
   current: number;
   max: number;
   tone: Tone;
+  /** Instead of the plain number (a field). */
+  value?: ReactNode;
 }) {
   return (
-    <div className={s.meter}>
-      <span className={s.meterHead}>
-        <span className={s.meterLabel}>{label}</span>
-        <strong>
-          {Math.floor(current)}/{Math.floor(max)}
-        </strong>
-      </span>
-      <Progress
-        value={max > 0 ? (current / max) * 100 : 0}
-        tone={tone}
-        aria-label={label}
-      />
-    </div>
+    <Readout
+      className={s.meter}
+      size="sm"
+      label={label}
+      value={value}
+      amount={current}
+      max={Math.floor(max)}
+      tone={tone}
+    />
   );
 }
 
@@ -155,17 +152,17 @@ export function ParticipantRow({
         )}
       </span>
       <span className={s.identityText}>
+        {isActive ? <span className={s.turn}>Tura</span> : null}
         <span className={s.name}>{name}</span>
         <Text as="span" size="xs" color="muted" className={s.sub}>
-          {isNpc
-            ? "Postać mistrza gry"
-            : [
-                character &&
-                  `${characterSubtitle(raceId, character.classId)} · poziom ${character.experience.level}`,
-                isMine ? "Twoja postać" : ownerName,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
+          {[
+            character &&
+              `${characterSubtitle(raceId, character.classId)} · poziom ${character.experience.level}`,
+            isNpc ? "Postać mistrza gry" : isMine ? "Twoja postać" : ownerName,
+            inCombat ? null : "poza walką",
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </Text>
       </span>
     </>
@@ -180,31 +177,31 @@ export function ParticipantRow({
       aria-label={name}
     >
       <div className={s.initiative}>
-        {canRoll ? (
-          <>
-            <NumberField
-              size="sm"
-              aria-label={`Inicjatywa: ${name}`}
-              placeholder="Inic."
-              value={initiative}
-              onCommit={setInitiative}
-              className={s.initiativeField}
-            />
-            {speed !== null && initiative === null ? (
-              <IconButton
-                size="sm"
-                tooltip={`Rzuć inicjatywę: 1d20 + ${speed} (Szybkość)`}
-                onClick={() =>
-                  setInitiative(1 + Math.floor(Math.random() * 20) + speed)
-                }
-              >
-                <Dices size={16} />
-              </IconButton>
-            ) : null}
-          </>
-        ) : (
-          <strong className={s.initiativeValue}>{initiative ?? "–"}</strong>
-        )}
+        <Readout
+          label="Inic."
+          value={
+            canRoll ? (
+              <NumberField
+                aria-label={`Inicjatywa: ${name}`}
+                value={initiative}
+                onCommit={setInitiative}
+              />
+            ) : (
+              (initiative ?? "–")
+            )
+          }
+        />
+        {canRoll && speed !== null && initiative === null ? (
+          <IconButton
+            size="sm"
+            tooltip={`Rzuć inicjatywę: 1d20 + ${speed} (Szybkość)`}
+            onClick={() =>
+              setInitiative(1 + Math.floor(Math.random() * 20) + speed)
+            }
+          >
+            <Dices size={16} />
+          </IconButton>
+        ) : null}
       </div>
 
       {onOpen ? (
@@ -222,33 +219,45 @@ export function ParticipantRow({
       <div className={s.meters}>
         {character ? <CharacterMeters character={character} /> : null}
         {health ? (
-          <div className={s.npcHealth}>
-            <Meter label="Zdrowie" {...health} tone="danger" />
-            <NumberField
-              size="sm"
-              aria-label={`Zdrowie: ${name}`}
-              value={health.current}
-              onCommit={(current) =>
-                current === null
-                  ? undefined
-                  : onSend({ type: "setNpcHealth", participantId: id, current })
-              }
-              className={s.healthField}
-            />
-          </div>
+          <Meter
+            label="Zdrowie"
+            {...health}
+            tone="danger"
+            value={
+              <NumberField
+                aria-label={`Zdrowie: ${name}`}
+                value={health.current}
+                onCommit={(current) => {
+                  if (current !== null)
+                    onSend({
+                      type: "setNpcHealth",
+                      participantId: id,
+                      current,
+                    });
+                }}
+              />
+            }
+          />
         ) : null}
       </div>
 
-      <ChipGroup className={s.tags}>
-        {isActive ? (
-          <Badge tone="accent" variant="filled">
-            Tura
-          </Badge>
+      {character && speed !== null ? (
+        <FactStrip className={s.defence}>
+          <Readout
+            size="sm"
+            label="Pancerz"
+            value={characterArmor(character)}
+          />
+          <Readout size="sm" label="Szybkość" value={speed} />
+        </FactStrip>
+      ) : null}
+
+      <div className={s.statuses}>
+        {unconscious ? (
+          <ConditionMark tone="danger">Nieprzytomność</ConditionMark>
         ) : null}
-        {unconscious ? <Chip tone="danger">Nieprzytomność</Chip> : null}
-        {inCombat ? null : <Chip>Poza walką</Chip>}
         {statuses.map((status) => (
-          <StatusChip
+          <StatusMark
             key={status.id}
             status={status}
             onClick={isGm ? () => onEditStatus(status) : undefined}
@@ -256,25 +265,17 @@ export function ParticipantRow({
         ))}
         <EndedStatuses names={ended} />
         {isGm ? (
-          <Chip
+          <Button
+            size="compact-sm"
+            variant="subtle"
             leftSection={<Plus size={13} />}
             onClick={onAddStatus}
             aria-label={`Dodaj status: ${name}`}
           >
             Status
-          </Chip>
+          </Button>
         ) : null}
-        {character && speed !== null ? (
-          <>
-            <Chip leftSection={<Shield size={13} />} label="Pancerz">
-              {characterArmor(character)}
-            </Chip>
-            <Chip leftSection={<Footprints size={13} />} label="Szybkość">
-              {speed}
-            </Chip>
-          </>
-        ) : null}
-      </ChipGroup>
+      </div>
 
       {isGm ? (
         <div className={s.actions}>

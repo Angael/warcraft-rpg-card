@@ -10,7 +10,7 @@ export * from "./NumberInput";
 export * from "./Popover";
 export * from "./Progress";
 export * from "./Textarea";
-export { TONES, color, cx, spacing } from "./styleProps";
+export { TONES, color, cx, spacing, toneVar } from "./styleProps";
 export type {
   PolymorphicProps,
   Spacing,

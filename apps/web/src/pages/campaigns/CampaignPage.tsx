@@ -19,11 +19,12 @@ import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
 import { StatusDialog } from "@/campaign/components/StatusDialog";
 import { participantName } from "@/campaign/participantName";
 import {
-  Badge,
   Button,
   EmberwakeLoader,
   EmptyState,
+  FactStrip,
   Group,
+  Readout,
   Text,
   TextInput,
   UiTile,
@@ -74,15 +75,13 @@ function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
   };
 
   return (
-    <Group gap="sm" align="center" className={s.controls}>
+    <Group gap="sm" align="center">
       {combat ? (
         <output className={s.round}>
-          <Badge size="lg" tone="danger" leftSection={<Swords size={14} />}>
-            Runda {combat.round}
-          </Badge>
-          <span>
-            Tura: <strong>{activeName}</strong>
-          </span>
+          <FactStrip>
+            <Readout label="Runda" value={combat.round} />
+            <Readout label="Tura" value={activeName} />
+          </FactStrip>
         </output>
       ) : null}
       {combat && canEndTurn ? (

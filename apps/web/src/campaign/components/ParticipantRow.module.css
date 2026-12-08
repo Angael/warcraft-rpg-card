@@ -2,12 +2,13 @@
  * The list (CampaignPage .order) is the size container. */
 .row {
   display: grid;
-  grid-template-columns: auto minmax(180px, 1.1fr) minmax(240px, 1.7fr) minmax(
-      200px,
-      1.4fr
+  grid-template-areas: "initiative identity meters defence statuses actions";
+  grid-template-columns: auto minmax(190px, 1.1fr) minmax(250px, 1.4fr) 170px minmax(
+      150px,
+      1fr
     ) auto;
   align-items: center;
-  gap: 10px 16px;
+  gap: 10px 20px;
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -26,23 +27,15 @@
 }
 
 .initiative {
+  grid-area: initiative;
   display: flex;
   align-items: center;
   gap: 4px;
-  width: 92px;
-}
-
-.initiativeField {
-  width: 60px;
-}
-
-.initiativeValue {
-  width: 60px;
-  text-align: center;
-  font-size: 1.2rem;
+  width: 72px;
 }
 
 .identity {
+  grid-area: identity;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -51,7 +44,16 @@
   text-align: left;
 }
 
-button.identity:hover .name {
+button.identity:hover .turn {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text-link);
+}
+
+.name {
   text-decoration: underline;
 }
 
@@ -92,78 +94,65 @@ button.identity:hover .name {
 }
 
 .meters {
+  grid-area: meters;
   display: flex;
-  gap: 10px;
+  gap: 16px;
   min-width: 0;
 }
 
 .meter {
   flex: 1 1 0;
-  min-width: 0;
-}
-
-.meterHead {
-  display: flex;
-  justify-content: space-between;
-  column-gap: 4px;
-  margin-bottom: 3px;
-  font-size: var(--fs-xs);
-  font-variant-numeric: tabular-nums;
-}
-
-.meterLabel {
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-muted);
 }
 
-.npcHealth {
+.defence {
+  grid-area: defence;
+}
+
+.statuses {
+  grid-area: statuses;
   display: flex;
-  flex: 1;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.healthField {
-  width: 76px;
-}
-
-.tags {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
   min-width: 0;
 }
 
 .actions {
+  grid-area: actions;
   display: flex;
   gap: 2px;
 }
 
 @container order (max-width: 1180px) {
   .row {
+    grid-template-areas:
+      "initiative identity meters defence"
+      ". statuses statuses actions";
     grid-template-columns: auto minmax(160px, 1fr) minmax(240px, 1.3fr) auto;
   }
-  .tags {
-    grid-column: 2 / -1;
-    grid-row: 2;
+  .actions {
+    justify-content: flex-end;
   }
 }
 
 @container order (max-width: 760px) {
   .row {
+    grid-template-areas:
+      "initiative identity"
+      "meters meters"
+      "defence defence"
+      "statuses statuses"
+      "actions actions";
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 10px;
+    gap: 12px;
     padding: 12px;
   }
   .initiative {
     width: auto;
   }
-  .meters,
-  .tags,
-  .actions {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
-  .meters:empty {
+  .meters:empty,
+  .statuses:empty {
     display: none;
   }
   .actions {
