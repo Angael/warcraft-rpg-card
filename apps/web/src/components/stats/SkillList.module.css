@@ -1,0 +1,169 @@
+/* As many columns as fit, filled top to bottom so the alphabet reads down. */
+.list {
+  columns: 215px 3;
+  column-gap: var(--sp-lg);
+  margin-block: -4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 8px;
+  break-inside: avoid;
+  border-radius: var(--r-md);
+  /* A straight hairline under the text; a border would curl with the hover box's corners. */
+  background: linear-gradient(var(--border), var(--border)) bottom /
+    calc(100% - 16px) 1px no-repeat;
+  color: var(--text);
+  transition: background-color var(--dur-fast);
+}
+.row:hover,
+.row[data-open] {
+  background-color: color-mix(in srgb, var(--accent-5) 10%, transparent);
+}
+
+.main {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.name {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stat {
+  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--text-muted);
+}
+.chance {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.effects {
+  grid-column: 1 / -1;
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+/* ---------- Editor ---------- */
+.editor {
+  display: grid;
+  gap: 8px;
+}
+.ladderHead {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.ladder {
+  display: grid;
+  gap: 4px;
+}
+.rung {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 10px 6px 8px;
+  border-radius: var(--r-md);
+  background: var(--bg-field);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.rung:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px var(--tone-accent);
+}
+.rungRank {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 3px;
+  border-radius: 3px;
+  rotate: 45deg;
+  font-size: 0.7rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+/* The diamond is the pip from the list, big enough to hold its number (kept upright). */
+.rungRank > span {
+  rotate: -45deg;
+  line-height: 1;
+}
+.rungText {
+  display: grid;
+  line-height: 1.3;
+}
+.rungText b {
+  font-weight: 600;
+}
+.rungText small {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.rungPrice {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.rung[data-state="open"] .rungPrice {
+  color: var(--text-link);
+}
+.rung[data-state="owned"] {
+  background: color-mix(in srgb, var(--tone-accent) 10%, var(--bg-field));
+}
+.rung[data-state="owned"] .rungRank {
+  color: var(--text-on-tone);
+  background: var(--tone-accent);
+  box-shadow: none;
+}
+.rung[data-state="free"] {
+  cursor: default;
+  background: color-mix(in srgb, var(--tone-success) 8%, var(--bg-field));
+}
+.rung[data-state="free"] .rungRank {
+  color: var(--text-on-tone);
+  background: var(--tone-success);
+  box-shadow: none;
+}
+.rung[data-state="locked"] {
+  background: none;
+}
+.rung[data-state="locked"] .rungRank,
+.rung[data-state="locked"] .rungText {
+  opacity: 0.6;
+}
+.sum {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}

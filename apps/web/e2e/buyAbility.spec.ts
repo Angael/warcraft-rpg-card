@@ -28,7 +28,7 @@ test("Sali can buy and remove an ability from Dzikość", async ({ page }) => {
   await open.click();
   await expect(freePu).toHaveText(/Wolne PU\s*\d+/);
   const before = Number(
-    (await freePu.innerText()).replace("Wolne PU", "").trim(),
+    (await freePu.textContent())?.replace("Wolne PU", "").trim(),
   );
   await row.click();
   await buy.click();

@@ -1,14 +1,14 @@
 /**
  * Why: handbook entry rendering shared by wiki pages and quick-find previews: EntryLink (router link that the
  * HoverPreviewLayer picks up), RichText (FORMAT.md markup: paragraphs, lists, sub-headings, **bold**, with
- * auto-linked names), StatList (calm label/value stat block with key-stat pills), ItemStats (price/weight/damage pills), EntryFacts
+ * auto-linked names), StatList (calm label/value stat block), ItemStats (price/weight/damage rows), EntryFacts
  * (activation / Krąg / PU badges), Requirements, QuestCard, alchemy thumbnails and ingredient lists,
  * CreatureBlock, TableView (+ notes callout, child tables) and EntryPreview.
  * Use in: wiki pages, QuickFindDialog, HoverPreviewLayer.
  * Summary lookups supply links and metadata. Inline sections load only the full entries they render.
  */
 import { FormulaText } from "@/components/shared/FormulaText";
-import { Badge, Chip, ChipGroup, Table, type Tone } from "@/ui";
+import { Badge, Table, type Tone } from "@/ui";
 import {
   type HandbookEntry,
   type LabeledFields,
@@ -946,12 +946,12 @@ const ITEM_ICONS: Record<string, ReactNode> = {
 };
 const SHORT_FIELD = 40;
 
-/** Item fields split into short stat chips (price, weight, damage…) and long labeled texts (effects). */
+/** Item fields split into short stat rows (price, weight, damage…) and long labeled texts (effects). */
 export function itemFacts(entry: ItemEntry): {
-  chips: Array<[string, string]>;
+  short: Array<[string, string]>;
   long: Array<[string, string]>;
 } {
-  const chips: Array<[string, string]> = [];
+  const short: Array<[string, string]> = [];
   const long: Array<[string, string]> = [];
   // Compare against the visible text: `[[ataku podstawowego|ability:x]]` → "ataku podstawowego".
   const text = normalizeName(
@@ -960,11 +960,11 @@ export function itemFacts(entry: ItemEntry): {
   for (const [k, v] of Object.entries(entry.fields ?? {})) {
     const value = v.trim();
     if (!value || k === "Nazwa") continue;
-    if (value.length <= SHORT_FIELD) chips.push([k, value]);
+    if (value.length <= SHORT_FIELD) short.push([k, value]);
     // Effects usually equal the entry text (rendered as the body) — don't show them twice.
     else if (!text.includes(normalizeName(value))) long.push([k, value]);
   }
-  return { chips, long };
+  return { short, long };
 }
 
 export function ItemStats({
@@ -974,55 +974,42 @@ export function ItemStats({
   entry: ItemEntry;
   compact?: boolean;
 }) {
-  const { chips, long } = itemFacts(entry);
-  if (!chips.length && !long.length) return null;
+  const { short, long } = itemFacts(entry);
+  if (!short.length && !long.length) return null;
   return (
     <div className={cx(s.statList, compact && s.statListInline)}>
-      {chips.length ? (
-        <ChipGroup>
-          {chips.map(([k, v]) => {
-            const key = normalizeName(k);
-            return (
-              <Chip
-                key={k}
-                size={compact ? "md" : "lg"}
-                tone={
-                  key === "cena"
-                    ? "warning"
-                    : key === "obrazenia"
-                      ? "accent"
-                      : undefined
-                }
-                label={
-                  <>
-                    {ITEM_ICONS[key] ?? null}
-                    {k}
-                  </>
-                }
-              >
-                <StatValue text={v} />
-              </Chip>
-            );
-          })}
-        </ChipGroup>
-      ) : null}
-      {long.length ? (
-        <dl className={s.statRows}>
-          {long.map(([k, v]) => (
-            <div key={k} className={s.statRow} data-long>
-              <dt>{k}</dt>
-              <dd>
-                <RichText
-                  text={v}
-                  selfId={entry.id}
-                  links={!compact}
-                  previews={!compact}
-                />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
+      <dl className={s.statRows}>
+        {short.map(([k, v]) => (
+          <div
+            key={k}
+            className={s.statRow}
+            data-tone={ACCENT_STATS.has(k) ? "accent" : undefined}
+          >
+            <dt>
+              <span className={s.itemLabel}>
+                {ITEM_ICONS[normalizeName(k)]}
+                {k}
+              </span>
+            </dt>
+            <dd>
+              <StatValue text={v} />
+            </dd>
+          </div>
+        ))}
+        {long.map(([k, v]) => (
+          <div key={k} className={s.statRow} data-long>
+            <dt>{k}</dt>
+            <dd>
+              <RichText
+                text={v}
+                selfId={entry.id}
+                links={!compact}
+                previews={!compact}
+              />
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -1095,7 +1082,7 @@ export function hasOwnContent(entry: HandbookEntry): boolean {
   if (entry.kind === "creature") return true;
   if (entry.kind === "recipe" && recipeIngredientLists(entry).length)
     return true;
-  if (entry.kind === "item" && itemFacts(entry).chips.length) return true;
+  if (entry.kind === "item" && itemFacts(entry).short.length) return true;
   return Boolean(fieldsOf(entry) || questOf(entry) || bodyText(entry));
 }
 

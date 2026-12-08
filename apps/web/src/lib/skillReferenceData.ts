@@ -3,6 +3,7 @@
  * Use in: skill tables, chance calculations, and creation/progression logic.
  * Keep out: UI state and persisted character mutations.
  */
+import { ruleNumber, tableRows } from "@/lib/handbookRules";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
 import type { SkillsByKey } from "@/types/schemas/skills";
@@ -99,32 +100,32 @@ export const clampSkillRank = (
   return Math.min(maxRank, Math.max(0, Math.floor(rank)));
 };
 
-/**
- * Returns the max rank a character can reach at the given level.
- * - Battle: 3 ranks max. Rank 3 requires level 8.
- * - Basic: 5 ranks max. Rank 3 requires level 8, rank 4 requires level 12, rank 5 requires level 16.
- * - Advanced: 3 ranks max. Rank 3 requires level 5.
- */
+const RANK_TABLES: Record<SkillCategory, string> = {
+  battle: "table:wykupienie_umiejetnosci_bitewnej",
+  basic: "table:wykupienie_umiejetnosci_podstawowej",
+  advanced: "table:wykupienie_umiejetnosci_zaawansowanej",
+};
+
+const rankPurchases = (category: SkillCategory) =>
+  tableRows(RANK_TABLES[category]).map(([, cost, level]) => ({
+    cost: ruleNumber(cost),
+    minLevel: level === "Brak" ? 0 : ruleNumber(level),
+  }));
+
+/** Price and required character level of each rank, from the handbook's purchase tables. */
+export const SKILL_RANK_PURCHASES = {
+  battle: rankPurchases("battle"),
+  basic: rankPurchases("basic"),
+  advanced: rankPurchases("advanced"),
+} as const;
+
+/** The highest rank PU can buy at the given character level. */
 export const getMaxRankForLevel = (
   category: SkillCategory,
   level: number,
-): number => {
-  if (category === "battle") {
-    // Ranks 1-2 always available, rank 3 at level 8
-    return level >= 8 ? 3 : 2;
-  }
-
-  if (category === "basic") {
-    // Ranks 1-2 always, rank 3 at lvl 8, rank 4 at lvl 12, rank 5 at lvl 16
-    if (level >= 16) return 5;
-    if (level >= 12) return 4;
-    if (level >= 8) return 3;
-    return 2;
-  }
-
-  // Ranks 1-2 always, rank 3 at level 5
-  return level >= 5 ? 3 : 2;
-};
+): number =>
+  SKILL_RANK_PURCHASES[category].filter(({ minLevel }) => level >= minLevel)
+    .length;
 
 export const getSkillBonusForRank = (
   reference: SkillReference,
@@ -186,6 +187,15 @@ export const getSkillEffectAtRank = (
 
 /** Some ranks (MBB, MBS, SM) only state their purchase price and required level. */
 const PURCHASE_TERMS = /^\d+ PUNKTY UMIEJĘTNOŚCI; WYMAGANY POZIOM POSTACI:/u;
+
+/** What a single rank adds, "" when its text is only purchase terms. */
+export const getSkillRuleTextAtRank = (
+  reference: SkillReference,
+  rank: number,
+): string => {
+  const effect = getSkillEffectAtRank(reference, rank);
+  return PURCHASE_TERMS.test(effect) ? "" : effect;
+};
 
 /** Effects of the owned ranks, without ranks whose text is only purchase terms. */
 export const getUnlockedSkillEffects = (

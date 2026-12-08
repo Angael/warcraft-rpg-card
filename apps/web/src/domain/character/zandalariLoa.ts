@@ -1,9 +1,14 @@
-/** Stores the Kraina Bogów pick from the wizard or sheet for handbook derivation. */
+/**
+ * Why: the Kraina Bogów pick: its options with their handbook text, and storing the pick for derivation.
+ * Use in: the creation wizard and the sheet. Keep out: the blessings' effects (handbook grants).
+ */
 import {
   ZANDALARI_LOA_CHOICE_KEY,
+  ZANDALARI_LOA_IDS,
   type ZandalariLoaId,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
+import { ruleList } from "@/lib/handbookRules";
 import type { Character } from "@/types/character";
 
 export type { ZandalariLoaId } from "@/domain/character/zandalariLoaIds";
@@ -12,65 +17,25 @@ export interface ZandalariLoaInfo {
   id: ZandalariLoaId;
   name: string;
   title: string;
-  /** Short summary of the blessing (full text: handbook, "Kraina Bogów"). */
-  summary: string;
+  /** The blessing, as the handbook prints it. */
+  text: string;
 }
 
-export const ZANDALARI_LOA: readonly ZandalariLoaInfo[] = [
-  {
-    id: "rezan",
-    name: "Rezan",
-    title: "Loa Królów",
-    summary:
-      "+1 Punkt Przeznaczenia; przerzut Punktem Przeznaczenia: rzucasz 2 razy i wybierasz wynik.",
+/** The blessings listed by "Kraina Bogów": "- Pa’ku, Mistrzyni Wiatrów – …". */
+const BLESSINGS = ruleList(
+  "ability:plemiona_trolli_trolle_zandalari:kraina_bogow",
+).map(({ name: heading, text }) => {
+  const [name = "", title = ""] = heading.split(", ");
+  return { id: name.toLowerCase().replace("’", ""), name, title, text };
+});
+
+export const ZANDALARI_LOA: readonly ZandalariLoaInfo[] = ZANDALARI_LOA_IDS.map(
+  (id) => {
+    const blessing = BLESSINGS.find((candidate) => candidate.id === id);
+    if (!blessing) throw new Error(`No handbook blessing for Loa ${id}`);
+    return { ...blessing, id };
   },
-  {
-    id: "gonk",
-    name: "Gonk",
-    title: "Władca Łowów",
-    summary: "Ruch +1/+1/+2. „Sztuka Przetrwania (1)”.",
-  },
-  {
-    id: "paku",
-    name: "Pa’ku",
-    title: "Mistrzyni Wiatrów",
-    summary: "+5 do szansy na „Unik” i „Paradę”.",
-  },
-  {
-    id: "bwonsamdi",
-    name: "Bwonsamdi",
-    title: "Loa Śmierci",
-    summary:
-      "Przy utracie przytomności od obrażeń: dodatkowa 1 tura (raz na godzinę).",
-  },
-  {
-    id: "torga",
-    name: "Torga",
-    title: "Mądry Loa Żółwi",
-    summary: "3 PU na zdolności aktywne. „Koncentracja (1)”.",
-  },
-  {
-    id: "kragwa",
-    name: "Krag’wa",
-    title: "Pan Żab",
-    summary:
-      "Energia poniżej 1/3: przywracasz 1/3 maks. Energii (raz na godzinę, akcja darmowa).",
-  },
-  {
-    id: "akunda",
-    name: "Akunda",
-    title: "Loa Nowego Początku",
-    summary:
-      "2 PU na um. podstawowe, 2 na bitewne i 2 na zaawansowane. Nowe imię: „Akunda”.",
-  },
-  {
-    id: "jani",
-    name: "Jani",
-    title: "Władca Śmieci",
-    summary:
-      "99–100 to krytyczny sukces. Raz na dzień możesz znaleźć tani przedmiot (SPT+10−wartość).",
-  },
-];
+);
 
 export const ZANDALARI_LOA_BY_ID = Object.fromEntries(
   ZANDALARI_LOA.map((loa) => [loa.id, loa]),

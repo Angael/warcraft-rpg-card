@@ -1,14 +1,19 @@
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sp-md);
+  column-gap: var(--sp-md);
+  row-gap: 6px;
 }
 
+/* Sized to the title's own width, so when the title and the actions don't fit on one line the actions
+ * wrap below instead of the title being cut. A title longer than the whole row still ends with an ellipsis. */
 .toggle,
 .headerStatic {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: var(--sp-xs);
@@ -73,10 +78,20 @@
 }
 
 .rightSection {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
   min-height: 34px;
+}
+
+.description {
+  flex: 1 0 100%;
+  margin-top: -4px;
+}
+/* Lines up with the title icon, past the collapse chevron. */
+.description[data-indented] {
+  padding-left: calc(16px + var(--sp-xs));
 }
 
 .collapse {

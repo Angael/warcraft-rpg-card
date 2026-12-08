@@ -1,15 +1,26 @@
 .tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  margin-inline-start: 5px;
-  vertical-align: 1px;
+  margin-inline-start: 6px;
+  white-space: nowrap;
 }
 
 .tag {
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  padding-block: 0;
-  white-space: nowrap;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tag-tone) 85%, var(--text));
+}
+.tag::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.4em;
+  vertical-align: 0.12em;
+  background: var(--tag-tone);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+.tag + .tag {
+  margin-inline-start: 0.6em;
 }

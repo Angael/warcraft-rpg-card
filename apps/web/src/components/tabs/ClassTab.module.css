@@ -32,3 +32,7 @@
 .heroPath {
   color: var(--text-link);
 }
+
+.heroFacts {
+  min-width: 0;
+}

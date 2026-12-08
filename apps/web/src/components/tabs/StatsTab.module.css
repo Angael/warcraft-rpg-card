@@ -1,0 +1,12 @@
+/* 8 battle + 3 advanced skills stand next to two columns of 10 basic ones. */
+.skills {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--sp-md);
+}
+@media (max-width: 1240px) {
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

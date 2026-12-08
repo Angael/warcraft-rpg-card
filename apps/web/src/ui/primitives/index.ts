@@ -5,8 +5,9 @@ export * from "./Tooltip";
 export * from "./Sheet";
 export * from "./Dialog";
 export * from "./IconMark";
-export * from "./Chip";
 export * from "./Table";
+export * from "./NumberInput";
+export * from "./Popover";
 export * from "./Progress";
 export * from "./Textarea";
 export { TONES, color, cx, spacing } from "./styleProps";
@@ -19,3 +20,5 @@ export type {
 export * from "./TextInput";
 export * from "./Select";
 export * from "./Switch";
+export * from "./Segmented";
+export * from "./ChoiceList";

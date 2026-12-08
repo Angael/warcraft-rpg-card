@@ -189,7 +189,8 @@ const data: SchoolFile = {
       circle: 2,
       activation: "aktywna",
       fields: {
-        Typ: "wzmocnienie ataku, przeszycie (1) Obrażenia dodatkowe: 1+1/20 AGY",
+        Typ: "wzmocnienie ataku, przeszycie (1)",
+        "Obrażenia dodatkowe": "1+1/20 AGY",
         "Czas rzucania": "darmowe",
         Koszt: "2 Energii [broń jednoręczna] | 3 Energii [broń dwuręczna]",
         Szansa: "pewna",

@@ -408,9 +408,20 @@ const data: PathFile = {
           activation: "pasywna/aktywna",
           fields: {
             Typ: "wzmocnienie",
-            "Czas rzucania": "darmowe;",
-            Koszt: "brak;",
-            Szansa: "pewne. Efektu można użyć nie częściej niż raz na minutę",
+            "Czas rzucania": "darmowe",
+            Koszt: "brak",
+            Szansa: "pewne",
+            Odnowienie: "raz na minutę",
+          },
+          mechanics: {
+            cost: [],
+            castTime: {
+              free: true,
+            },
+            cooldown: {
+              every: 1,
+              unit: "minute",
+            },
           },
         },
       ],

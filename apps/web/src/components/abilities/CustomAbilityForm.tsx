@@ -4,7 +4,7 @@
  * Use in: AbilityEditorModal. Keep out: store access (the modal saves).
  */
 import type { AbilityDraft } from "@/domain/abilities/editor";
-import { Chip, Group, Stack, Text, TextInput, Textarea } from "@/ui";
+import { Group, Segmented, Stack, Text, TextInput, Textarea } from "@/ui";
 
 export interface CustomAbilityFormProps {
   draft: AbilityDraft;
@@ -53,20 +53,15 @@ export function CustomAbilityForm({ draft, onChange }: CustomAbilityFormProps) {
             })
           }
         />
-        <Group gap="xs">
-          <Chip
-            active={!draft.isPassive}
-            onClick={() => onChange({ ...draft, isPassive: false })}
-          >
-            Aktywna
-          </Chip>
-          <Chip
-            active={draft.isPassive}
-            onClick={() => onChange({ ...draft, isPassive: true })}
-          >
-            Pasywna
-          </Chip>
-        </Group>
+        <Segmented
+          aria-label="Rodzaj zdolności"
+          value={draft.isPassive ? "passive" : "active"}
+          onChange={(v) => onChange({ ...draft, isPassive: v === "passive" })}
+          options={[
+            { value: "active", label: "Aktywna" },
+            { value: "passive", label: "Pasywna" },
+          ]}
+        />
       </Group>
     </Stack>
   );

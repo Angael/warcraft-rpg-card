@@ -1,13 +1,14 @@
 /**
  * Why: class starting equipment ("Ekwipunek początkowy") as app data. The handbook prints each kit
- * only as prose in its class entry ("miecz dwuręczny lub topór jednoręczny + tarcza"), with no item
- * stats, so the weapons, armour and weights the sheet needs live here, keyed by handbook class id.
+ * only as prose in its class entry ("miecz dwuręczny lub topór jednoręczny + tarcza"), so the lists
+ * live here, keyed by handbook class id. Weapon and armour stats come from the handbook's equipment tables.
  * Source: 10.1.0 class descriptions (pp. 50–56) and equipment tables (pp. 487–492).
  * Use in: the wizard preview and creation's equipment initializer.
  * Unspecified weight stays unset in the equipment notes.
  * The handbook allows the kit to be adjusted for the campaign, so creation
  * treats the whole kit as optional.
  */
+import { ruleNumber, tableRow } from "@/lib/handbookRules";
 import type { ClassId } from "@/types/enums";
 import type { ArmorPiece, Item, Weapon } from "@/types/schemas";
 
@@ -57,22 +58,64 @@ const weapon = (
   weapon: { name, type, damage, hitModifier: 0, count, weight, notes },
 });
 
+const WEAPON_TABLES = {
+  oneHanded: { id: "table:bronie_jednoreczne", type: "melee" },
+  twoHanded: { id: "table:bronie_dwureczna", type: "melee" },
+  thrown: { id: "table:bronie_miotane_1", type: "thrown" },
+  rangedOneHanded: {
+    id: "table:bronie_zasiegowa_jednoreczna_2",
+    type: "ranged",
+  },
+  rangedTwoHanded: { id: "table:bronie_zasiegowa_dwureczna_2", type: "ranged" },
+} as const;
+
+/** A weapon with the damage and weight of its handbook row (`row`: the row's name when the kit's differs). */
+const tableWeapon = (
+  table: keyof typeof WEAPON_TABLES,
+  name: string,
+  { count = 1, notes = "", row = name } = {},
+): StarterKitItem => {
+  const { id, type } = WEAPON_TABLES[table];
+  const stats = tableRow(id, row);
+  return weapon(
+    name,
+    type,
+    // The tables print "d6+1/20 STR"; the sheet's dice have a count.
+    stats.Obrażenia!.replace(/^d/, "1d"),
+    ruleNumber(stats.Waga),
+    count,
+    notes,
+  );
+};
+
+const ARMOR_TABLES = {
+  "lekki pancerz": "table:pancerz_lekki",
+  skóra: "table:pancerz_skorzany",
+  tkanina: "table:pancerz_z_tkaniny",
+} as const;
+
+/** Ordinary armour with the value and weight the handbook gives its material and slot. */
 const armor = (
   name: string,
   slot: string,
-  armorValue: number,
-  weight: number,
-  notes: string,
-): StarterKitItem => ({
-  ...item(name, 1, notes, weight),
-  armor: { name, slot, armorValue, weight, notes },
-});
+  material: keyof typeof ARMOR_TABLES,
+): StarterKitItem => {
+  const table = ARMOR_TABLES[material];
+  const weight = ruleNumber(tableRow(table, slot).Waga);
+  const armorValue = ruleNumber(
+    tableRow(`${table}_wartosci_na_element_ekwipunku`, slot).Zwyczajny,
+  );
+  return {
+    ...item(name, 1, material, weight),
+    armor: { name, slot, armorValue, weight, notes: material },
+  };
+};
 
-const twoHandedSword = weapon("Miecz dwuręczny", "melee", "1d10+1/10 STR", 2);
-const oneHandedAxe = weapon("Topór jednoręczny", "melee", "1d6+1/20 STR", 1);
+const twoHandedSword = tableWeapon("twoHanded", "Miecz dwuręczny");
+const oneHandedAxe = tableWeapon("oneHanded", "Topór jednoręczny");
 const shield = weapon("Tarcza", "other", "", 0.4, 1, "15% na Blok");
-const staff = weapon("Kostur", "melee", "1d8+1/10 STR", 1.5, 1, "+5 UM");
-const chainmail = armor("Kolczuga", "Tułów", 1.25, 2, "lekki pancerz");
+const staff = tableWeapon("twoHanded", "Kostur", { notes: "+5 UM" });
+const chainmail = armor("Kolczuga", "Tułów", "lekki pancerz");
 const rope = item("Lina (20 metrów)", 1, "", 1);
 const flint = item("Krzesiwo", 1, "", 0.5);
 
@@ -103,10 +146,13 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
         label: "Broń miotana",
         options: [
           weaponOption("oszczepy", "3x Oszczep", [
-            weapon("Oszczep", "thrown", "1d8+1/20 STR", 1, 3),
+            tableWeapon("thrown", "Oszczep", { count: 3 }),
           ]),
           weaponOption("topory_do_rzucania", "5x Topór do rzucania", [
-            weapon("Topór do rzucania", "thrown", "1d6+1/20 STR", 0.4, 5),
+            tableWeapon("thrown", "Topór do rzucania", {
+              count: 5,
+              row: "Topór do miotania",
+            }),
           ]),
         ],
       },
@@ -118,7 +164,7 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
       weaponChoice([
         weaponOption("miecz_dwureczny", "Miecz dwuręczny", [twoHandedSword]),
         weaponOption("maczuga_tarcza", "Maczuga jednoręczna + tarcza", [
-          weapon("Maczuga jednoręczna", "melee", "1d6+1/20 STR", 1.5),
+          tableWeapon("oneHanded", "Maczuga jednoręczna"),
           shield,
         ]),
       ]),
@@ -129,10 +175,12 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
     choices: [
       weaponChoice([
         weaponOption("dzida_dwureczna", "Dzida dwuręczna", [
-          weapon("Dzida dwuręczna", "melee", "1d10+1/10 STR", 2.5),
+          tableWeapon("twoHanded", "Dzida dwuręczna", {
+            row: "Broń drzewcowa dwuręczna",
+          }),
         ]),
         weaponOption("luk_strzaly", "Łuk + 40 strzał", [
-          weapon("Łuk", "ranged", "1d8+1/10 PER", 1.5),
+          tableWeapon("rangedTwoHanded", "Łuk"),
           item("Strzała", 40, "", 0.02),
         ]),
       ]),
@@ -143,15 +191,15 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
     choices: [
       weaponChoice([
         weaponOption("dwa_sztylety", "2x sztylet", [
-          weapon("Sztylet", "melee", "1d6+1/20 PER", 0.5, 2),
+          tableWeapon("oneHanded", "Sztylet", { count: 2 }),
         ]),
         weaponOption("miecz_dwureczny", "Miecz dwuręczny", [twoHandedSword]),
         weaponOption(
           "sztylet_kusza",
           "Sztylet + kusza jednoręczna + 30 bełtów",
           [
-            weapon("Sztylet", "melee", "1d6+1/20 PER", 0.5),
-            weapon("Kusza jednoręczna", "ranged", "1d6+1/20 PER", 1),
+            tableWeapon("oneHanded", "Sztylet"),
+            tableWeapon("rangedOneHanded", "Kusza jednoręczna"),
             item("Bełt", 30, "", 0.02),
           ],
         ),
@@ -171,9 +219,9 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
   "class:mnich": {
     choices: [],
     items: [
-      weapon("Broń drzewcowa dwuręczna", "melee", "1d10+1/10 STR", 2.5),
-      armor("Napierśnik", "Tułów", 1, 1.2, "skóra"),
-      armor("Nogawice", "Nogi", 0.5, 0.6, "skóra"),
+      tableWeapon("twoHanded", "Broń drzewcowa dwuręczna"),
+      armor("Napierśnik", "Tułów", "skóra"),
+      armor("Nogawice", "Nogi", "skóra"),
       flint,
       rations(5),
     ],
@@ -196,7 +244,7 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
     choices: [
       weaponChoice([
         weaponOption("maczuga_dwureczna", "Maczuga dwuręczna", [
-          weapon("Maczuga dwuręczna", "melee", "1d10+1/10 STR", 3),
+          tableWeapon("twoHanded", "Maczuga dwuręczna"),
         ]),
         weaponOption("topor_talizman", "Topór jednoręczny + Talizman wody", [
           oneHandedAxe,
@@ -204,7 +252,7 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
         ]),
       ]),
     ],
-    items: [armor("Napierśnik", "Tułów", 1.25, 2, "lekki pancerz"), rations(5)],
+    items: [armor("Napierśnik", "Tułów", "lekki pancerz"), rations(5)],
   },
   "class:czarnoksieznik": {
     choices: [],
@@ -225,7 +273,7 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
     items: [
       staff,
       item("Mniejsza Mikstura Energii", 1, "", 0.25),
-      armor("Szata", "Tułów", 0.75, 0.4, "tkanina"),
+      armor("Szata", "Tułów", "tkanina"),
       rations(4),
     ],
   },
@@ -233,20 +281,20 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
     choices: [
       weaponChoice([
         weaponOption("mlot_dwureczny", "Młot dwuręczny", [
-          weapon("Młot dwuręczny", "melee", "1d10+1/10 STR", 3),
+          tableWeapon("twoHanded", "Młot dwuręczny"),
         ]),
         weaponOption(
           "bron_palna_dwureczna",
           "Broń palna dwuręczna + 30 pocisków",
           [
-            weapon("Broń palna dwuręczna", "ranged", "1d8+1/10 PER", 2),
+            tableWeapon("rangedTwoHanded", "Broń palna dwuręczna"),
             item("Pocisk + Proch na 1 strzał", 30, "", 0.02),
           ],
         ),
       ]),
     ],
     items: [
-      armor("Skórzana Kurtka", "Tułów", 1, 1.2, "skóra"),
+      armor("Skórzana Kurtka", "Tułów", "skóra"),
       item("Żółty Proch", 8),
       item("Części", 1, "o wartości 50 srebra"),
       rations(4),

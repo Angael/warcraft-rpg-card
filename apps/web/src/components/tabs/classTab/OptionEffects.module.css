@@ -1,0 +1,18 @@
+.effect {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* An ability effect: its sheet card opens on hover/focus. */
+.ability {
+  font-weight: 600;
+  color: var(--tone-info);
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.ability:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}

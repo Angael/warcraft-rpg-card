@@ -1,0 +1,57 @@
+@layer ui {
+  .panel {
+    z-index: var(--z-float);
+    display: flex;
+    flex-direction: column;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
+    overflow: hidden;
+    color: var(--text);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-sm);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-lg);
+    background: var(--bg-float);
+    box-shadow: var(--shadow-float);
+    outline: none;
+    /* Opacity only: floating-ui positions the panel with `transform`. */
+    animation: popoverIn var(--dur-fast) var(--ease-out);
+  }
+  .header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 8px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .aside {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  .body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 14px 14px;
+  }
+  @keyframes popoverIn {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel {
+      animation: none;
+    }
+  }
+}

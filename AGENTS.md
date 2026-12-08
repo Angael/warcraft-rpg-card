@@ -26,20 +26,22 @@ Players link their characters in a campaign, everyone sees everyone live, and th
 
 ## UI (design system, Mantine phase-out)
 - No new code can use Mantine; it's being phased out. Touching a file that uses Mantine: prefer migrating what you touch.
-- Reusable UI lives in `src/ui` and is imported from `@/ui`: `ui/primitives` (Box/Stack/Group/Text/Button/IconButton/Badge/Card/Chip/IconMark/Table/Tooltip…), `ui/composites` (UiTile, Stat, ActionCard, EmptyState, LegendInputGrid…), `ui/tokens.css`. `src/ui` stays domain-free (no `@/store`, `@/lib`, `@/data`, `@/wiki`, `@/components`, Mantine); domain-aware shared pieces go in `src/components/shared`. Enforced by `src/ui/uiBoundary.test.ts`.
+- Reusable UI lives in `src/ui` and is imported from `@/ui`: `ui/primitives` (Box/Stack/Group/Text/Button/IconButton/Badge/Card/IconMark/Segmented/ChoiceList/Table/Tooltip…), `ui/composites` (UiTile, Stat, Readout/FactStrip, MarkerList/InlineList, ActionCard, EmptyState…), `ui/tokens.css`. `src/ui` stays domain-free (no `@/store`, `@/lib`, `@/data`, `@/wiki`, `@/components`, Mantine); domain-aware shared pieces go in `src/components/shared`. Enforced by `src/ui/uiBoundary.test.ts`.
 - Colours are semantic only: `--text-*`, `--bg-*`, `--border*`, `--tone-{accent,neutral,success,warning,danger,info,magic}`. Never `--palette-*` or hex in components; the accent is `--accent-0..9` (future user theme). Showcase: Storybook › Foundations/Tokens.
 - Primitives are not a Mantine clone: no style shorthand props at all (no `w`/`maw`/`pos`/`m`/`p`/`c`/`fw`…). Space with a parent `gap` or Card `padding`; size/position with `style` or a CSS-module class (a className always beats primitive defaults: primitive CSS is zero-specificity `:where()`). Colour via semantic `tone` (actions, badges) or `color` (Text).
 - `Text` inherits everything you leave out (size, weight, colour) and cascades what you set, like CSS. Props: `as` (`p` default, `span` for inline runs), `size`, `weight` (regular/medium/semibold/bold/black), `color`, `align`, `uppercase`, `truncate`, `lineClamp`.
 - `IconButton` requires `tooltip` (a string also becomes its aria-label); pass `tooltip={null}` + `aria-label` only when the icon is self-evident.
 - Tooltips: only `Tooltip` from `@/ui` (no Mantine Tooltip/HoverCard, no native `title=` hints).
 - Custom clickable areas (rows, avatar triggers): `PlainButton` (reset native button), not Mantine `UnstyledButton`.
-- Before hand-rolling a styled block, use the existing piece: label+value → `Stat`; pill/tag/fact/filter toggle → `Chip`; icon in a tinted square → `IconMark`; clickable link/button card → `ActionCard`; "nothing here" → `EmptyState`; data table → `Table`.
+- Before hand-rolling a styled block, use the existing piece: label+value card → `Stat`; header counter or row of facts → `Readout`/`FactStrip`; 2–4 short pick-one options or a filter → `Segmented`; pick one of a longer list → `ChoiceList`; a list of names → `MarkerList` (column) or `InlineList` (sentence with middots); icon in a tinted square → `IconMark`; clickable link/button card → `ActionCard`; "nothing here" → `EmptyState`; data table → `Table`. No pills: there is no Chip; set facts and lists as type (rules, small caps, markers), not as rows of rounded boxes.
+- Sheet values are read first, edited second: show the result (total, rank pips, text), never a wall of inputs. Edit one thing in a `Popover` on the value itself, a whole section in a `Dialog` behind a header pencil, a lone number with `NumberInput variant="inline"`, free text with `TextPad`. One way to edit a value: no table or dialog repeating what its popovers already edit. Computed numbers show the result for this character, with the formula in a `FormulaBreakdown` tooltip (`lib/statBreakdowns.ts`). Opening an editor must not move the page.
 - Every new, reworked or redesigned component gets a story (`*.stories.tsx` next to it; `pnpm storybook`). Groups: `Foundations`, `Primitives`, `Overlays`, `Composites`.
 - Migrating off Mantine: load the `mantine-to-primitive` skill (`.claude/skills/mantine-to-primitive/SKILL.md`) first, and add any new lesson to it.
 - Visual changes are done only after you have looked at them. Typecheck/lint/tests can't catch layout bugs. Run the app (`pnpm dev`) or the story (`pnpm storybook`), screenshot at desktop width (~1400px) and phone width (~400px), and check width use, alignment, overflow. Say in your report what you looked at; if you couldn't render it, say so plainly instead of implying it's done.
 
 ## Canonical sources
 - Rules (races, origins, classes, paths, talents, abilities, grants): `packages/handbook` only. There is no v1 rule data in the app any more.
+- Rule text, stat formulas and rule tables on the sheet (tooltips, BUM, skill prices, starter weapon stats): read them with `src/lib/handbookRules.ts`, never retype them. A number the handbook only gives in prose may be typed in code, with its sentence checked in `handbookRules.test.ts`.
 - Runtime engine: `src/domain/engine/derive.ts` (inputs in `inputs.ts`); path levels/talent tiers: `src/domain/engine/progression.ts`.
 - Ability text/price/requirements: `src/domain/abilities/handbookAbilities.ts`; buy book access: `src/domain/abilities/abilityBook.ts`.
 - Creation options (races/origins/classes/paths): `src/domain/character/creationOptions.ts`; starter kits (app data, the handbook only has prose): `src/data/starterKits.ts`.
@@ -47,7 +49,7 @@ Players link their characters in a campaign, everyone sees everyone live, and th
 - v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/`. Migrator-only; never import them from sheet code, never regenerate them.
 
 ## ID-first rules (strict)
-- Use ID types from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`, `AbilitySchoolId`); they are handbook entry ids (`race:…`, `class:…`, `abilitySchool:…`).
+- Use ID types from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`) and `HandbookSchoolId` from `src/domain/engine/derive.ts`; they are handbook entry ids (`race:…`, `class:…`, `abilitySchool:…`).
 - Persist/use IDs, not labels; no name-keyed fallbacks unless explicitly requested.
 - Never rename an existing persisted ID/key (handbook entry ids, `grantChoices` keys, `skillKey`). Changing labels is safe; changing persisted IDs corrupts save compatibility.
 - Avoid `Record<string, ...>` for race/origin/class/school maps; use typed records.

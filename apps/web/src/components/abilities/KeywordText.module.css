@@ -1,0 +1,5 @@
+.keyword {
+  text-decoration: underline dotted var(--text-faint);
+  text-underline-offset: 3px;
+  cursor: help;
+}

@@ -1,0 +1,68 @@
+.rack {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.weapon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-inset-2);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--tone-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--tone-accent) 10%, transparent);
+  color: color-mix(in srgb, var(--accent-9) 55%, #2a1200);
+}
+.head {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.name small,
+.kind {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.damage {
+  grid-column: 3;
+  display: grid;
+  justify-items: end;
+  max-width: 180px;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: right;
+}
+.damage > small {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.edit {
+  grid-column: 4;
+  margin-right: -4px;
+}
+.notes {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  white-space: pre-wrap;
+}

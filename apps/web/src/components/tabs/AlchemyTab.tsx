@@ -5,7 +5,7 @@
 import { HerbalismHelperPanel } from "@/components/alchemy/HerbalismHelperPanel";
 import { calculateAlchemyRecipePuSpending } from "@/lib/alchemy/freeRecipes";
 import { useCharacterStore } from "@/store/characterStore";
-import { Chip, Group, Stack, UiTile } from "@/ui";
+import { FactStrip, Readout, UiTile } from "@/ui";
 import { FlaskConical } from "lucide-react";
 import { useMemo } from "react";
 
@@ -17,30 +17,25 @@ export function AlchemyTab() {
   );
 
   return (
-    <Stack gap="lg">
-      <UiTile
-        title="Alchemia"
-        titleIcon={<FlaskConical size={18} />}
-        description="Składniki, receptury, warzenie oraz zadania Księgi Tajemnic Alchemicznych."
-        defaultExpanded
-        collapsible={false}
-        rightSection={
-          <Chip size="lg" label="Wykorzystane PU">
-            {totalSpentPU}
-          </Chip>
-        }
-      >
-        <Stack gap="md">
+    <UiTile
+      title="Alchemia"
+      titleIcon={<FlaskConical size={18} />}
+      collapsible={false}
+      rightSection={
+        <FactStrip>
           {restrictedPU.total > 0 ? (
-            <Group>
-              <Chip size="lg" label="PU alchemii">
-                {restrictedPU.spent}/{restrictedPU.total}
-              </Chip>
-            </Group>
+            <Readout
+              label="PU alchemii"
+              value={restrictedPU.spent}
+              max={restrictedPU.total}
+              tone="magic"
+            />
           ) : null}
-          <HerbalismHelperPanel />
-        </Stack>
-      </UiTile>
-    </Stack>
+          <Readout label="Wykorzystane PU" value={totalSpentPU} />
+        </FactStrip>
+      }
+    >
+      <HerbalismHelperPanel />
+    </UiTile>
   );
 }

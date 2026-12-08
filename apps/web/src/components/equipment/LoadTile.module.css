@@ -1,0 +1,49 @@
+.total {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+.total b {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.total b[data-over] {
+  color: var(--tone-danger);
+}
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--border);
+}
+[data-part] {
+  background: var(--tone-accent);
+}
+[data-part="notes"] {
+  background: color-mix(in srgb, var(--accent-9) 55%, #2a1200);
+}
+[data-part="alchemy"] {
+  background: var(--tone-success);
+}
+.bar > i {
+  transition: width var(--dur-med) var(--ease-out);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 8px;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 2px;
+}

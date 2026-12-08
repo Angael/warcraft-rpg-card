@@ -1,5 +1,9 @@
-import { FormulaText } from "@/components/shared/FormulaText";
-import { Stack, Text } from "@/ui";
+/**
+ * Why: a potion's or ingredient's handbook text, as blocks, with or without the character's numbers.
+ * Use in: RecipeCard, IngredientCard.
+ */
+import { AbilityProse } from "@/components/abilities/AbilityProse";
+import { Text } from "@/ui";
 
 interface AlchemyDescriptionTextProps {
   text: string;
@@ -12,15 +16,9 @@ export function AlchemyDescriptionText({
   className,
   shortcutAware = false,
 }: AlchemyDescriptionTextProps) {
-  const lines = text.split("\n").filter((line) => line.trim());
-
   return (
-    <Stack gap={6}>
-      {lines.map((line, index) => (
-        <Text key={`${index}-${line}`} size="sm" className={className}>
-          {shortcutAware ? <FormulaText text={line} /> : line}
-        </Text>
-      ))}
-    </Stack>
+    <Text as="div" size="sm" className={className}>
+      <AbilityProse text={text} values={shortcutAware ? undefined : null} />
+    </Text>
   );
 }

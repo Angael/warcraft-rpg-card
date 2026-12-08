@@ -442,6 +442,9 @@
   padding-top: 0;
   border-top: 0;
 }
+.infoMeta:empty {
+  display: none;
+}
 .infoMeta dt {
   color: var(--wk-muted);
   font-size: 0.8rem;
@@ -586,19 +589,12 @@
   font-size: 0.9rem;
 }
 .cardRefs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
   margin-top: 10px;
   padding-top: 8px;
   border-top: 1px dashed var(--wk-line);
 }
-.cardRefsLabel {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--wk-muted);
-  margin-right: 4px;
+.cardRefsMore {
+  font-style: italic;
 }
 .linkGrid {
   display: grid;
@@ -940,22 +936,31 @@
 .asideList li {
   padding: 2px 0;
 }
-.itemCategory {
-  padding: 1px 9px;
-  border-radius: 999px;
-  background: rgba(18, 184, 134, 0.13);
-  color: var(--mantine-color-teal-9);
+/* A class's schools as an underlined tab strip; the open one carries the accent rule. */
+.schoolSiblings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--wk-line);
+}
+.schoolTab,
+a.schoolTab {
+  margin-bottom: -1px;
+  padding: 4px 0 6px;
+  border-bottom: 2px solid transparent;
+  font-size: var(--fs-sm);
   font-weight: 600;
+  color: var(--text-muted);
   text-decoration: none;
 }
-.itemCategory:hover {
-  background: rgba(18, 184, 134, 0.22);
+a.schoolTab:hover {
+  color: var(--text);
+  border-bottom-color: var(--border-strong);
 }
-.itemTable {
-  font-size: 0.85rem;
-}
-.schoolSiblings {
-  margin-top: 8px;
+.schoolTabCurrent {
+  color: var(--text);
+  border-bottom-color: var(--tone-accent);
 }
 
 /* Entry as the finder's detail pane: one raised sheet; inner cards flatten into its sections. */
@@ -1009,7 +1014,4 @@
   flex: none;
   font-size: var(--fs-xs);
   color: var(--text-muted);
-}
-.itemTable svg {
-  vertical-align: -1px;
 }

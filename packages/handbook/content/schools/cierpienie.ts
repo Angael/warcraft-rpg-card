@@ -359,7 +359,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Dusze zamknięte w kamieniu",
       page: 360,
-      text: "Użycie „Kamienia Życia” przywraca teraz 2d4+1/10 SPT życia, jak również 2 Energii. Awanse (5): Użycie „Kamienia Życia” przywraca teraz 3d4+1/10 SPT Życia, jak również 3 Energii.",
+      text: "Użycie „Kamienia Życia” przywraca teraz 2d4+1/10 SPT życia, jak również 2 Energii.\n\n### Awanse (5)\n\nUżycie „Kamienia Życia” przywraca teraz 3d4+1/10 SPT Życia, jak również 3 Energii.",
       activation: "pasywna",
       circle: 3,
       puCost: 0,

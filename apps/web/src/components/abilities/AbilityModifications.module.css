@@ -52,6 +52,10 @@
   color: var(--text-muted);
 }
 
+.note::first-letter {
+  text-transform: uppercase;
+}
+
 .unapplied {
   flex-basis: 100%;
   color: var(--tone-warning);

@@ -1,0 +1,40 @@
+/* Popover editor of one stat: how the total adds up, one line per part. CharacteristicsTile, MagicSkillStat. */
+.headTotal {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--text-link);
+}
+.editor {
+  display: grid;
+}
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding-block: 5px;
+  border-bottom: 1px solid var(--border);
+}
+.line > span {
+  display: grid;
+  font-weight: 600;
+}
+.line > span small {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.fixed {
+  width: 88px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--tone-success);
+}
+.rule {
+  margin-top: 10px;
+  white-space: pre-line;
+}

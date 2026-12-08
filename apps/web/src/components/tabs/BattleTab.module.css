@@ -1,3 +1,15 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--sp-md);
+}
+@media (max-width: 1199px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .attackScaleGrid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -124,6 +136,7 @@
 }
 
 .ruleCard {
+  align-content: start;
   position: relative;
   border-radius: 14px;
   border: 1px solid rgba(112, 74, 37, 0.18);
@@ -172,10 +185,6 @@
   color: rgba(152, 94, 47, 0.7);
 }
 
-.arsenalCard {
-  border-style: dashed;
-}
-
 /* The list sets the tile height, so it always fills the tile. */
 .abilitiesScroll {
   height: 632px;
@@ -191,29 +200,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(92, 56, 33, 0.82);
-}
-
-.skillCard {
-  border-radius: 14px;
-  border: 1px solid rgba(112, 74, 37, 0.2);
-  background: radial-gradient(
-      circle at 15% 14%,
-      rgba(255, 255, 255, 0.72),
-      transparent 42%
-    ),
-    linear-gradient(
-      155deg,
-      rgba(255, 247, 234, 0.92),
-      rgba(255, 238, 210, 0.86)
-    );
-  padding: 10px 12px;
-  display: grid;
-  gap: 6px;
-  box-shadow: 0 8px 24px rgba(92, 48, 20, 0.08);
-}
-
-.skillChance {
-  color: rgba(102, 52, 24, 0.95);
 }
 
 @media (max-width: 640px) {

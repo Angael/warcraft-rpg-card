@@ -7,6 +7,7 @@ import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import type { FormulaValues } from "@/lib/formula";
 import {
+  SKILL_REFERENCES,
   getSkillBonusForRank,
   getSkillRankByKey,
   getSkillReferenceByKey,
@@ -17,7 +18,7 @@ import { CHARACTERISTICS, isClassId } from "@/types/enums";
 /** Null for a character that is still being created. */
 export const formulaValuesOf = (character: Character): FormulaValues | null => {
   if (!character.isCreated) return null;
-  const { characteristics, skillRanks } = deriveCharacter(character);
+  const { characteristics, skillRanks, skills } = deriveCharacter(character);
   const values: FormulaValues = {};
   for (const c of CHARACTERISTICS) values[c] = characteristics[c].total;
   const skill = (id: string) => {
@@ -44,5 +45,11 @@ export const formulaValuesOf = (character: Character): FormulaValues | null => {
       character.abilities.bumBonusFromEquipment || 0,
     );
   }
+  values.skillChances = Object.fromEntries(
+    SKILL_REFERENCES.flatMap(({ id, name }) => {
+      const [chance, ...others] = skills[id]?.chances ?? [];
+      return chance === undefined || others.length ? [] : [[name, chance]];
+    }),
+  );
   return values;
 };

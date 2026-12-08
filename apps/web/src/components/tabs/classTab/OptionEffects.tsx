@@ -1,5 +1,5 @@
 /**
- * Why: the class tab's small pieces for a handbook path option or talent: its effect chips (from
+ * Why: the class tab's small pieces for a handbook path option or talent: its effect list (from
  * HANDBOOK_GRANTS, see ./grantSummary.ts), an ability name with its sheet card on hover (the same
  * AbilityCard the abilities tab shows, never a second hand-made card), and the starting-bonus stat
  * label.
@@ -9,7 +9,8 @@
 import { AbilityCard } from "@/components/abilities/AbilityCard";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
-import { Chip, ChipGroup, Text, Tooltip } from "@/ui";
+import { MarkerList, Text, Tooltip } from "@/ui";
+import s from "./OptionEffects.module.css";
 import { grantSummaries, talentAlternativeSummaries } from "./grantSummary";
 
 export const statLabel = (stat: string, bonus: number): string => {
@@ -64,7 +65,7 @@ export const AbilityHoverCard = ({
   </AbilityTooltip>
 );
 
-/** Effect chips of a path option or talent; nothing when it has no grant data. */
+/** Effects of a path option or talent as a marker list; nothing when it has no grant data. */
 export const OptionEffects = ({
   entryId,
   picks,
@@ -79,24 +80,18 @@ export const OptionEffects = ({
     : grantSummaries(entryId, picks);
   if (summaries.length === 0) return null;
   return (
-    <ChipGroup>
+    <MarkerList size="sm">
       {summaries.map((summary, index) =>
         summary.abilityId ? (
           <AbilityTooltip key={index} abilityId={summary.abilityId}>
-            <Chip size="sm" tone="info" tabIndex={0} style={{ cursor: "help" }}>
-              {summary.label}
-            </Chip>
+            <span className={s.ability}>{summary.label}</span>
           </AbilityTooltip>
         ) : (
-          <Chip
-            key={index}
-            size="sm"
-            style={{ whiteSpace: "normal", overflowWrap: "anywhere" }}
-          >
+          <span key={index} className={s.effect}>
             {summary.label}
-          </Chip>
+          </span>
         ),
       )}
-    </ChipGroup>
+    </MarkerList>
   );
 };

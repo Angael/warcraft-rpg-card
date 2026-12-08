@@ -6,7 +6,7 @@ import {
   Leaf,
   Sparkles,
 } from "lucide-react";
-import { Chip, IconMark, SimpleGrid, type Tone } from "../primitives";
+import { IconMark, SimpleGrid, Text, type Tone } from "../primitives";
 import { ActionCard } from "./ActionCard";
 
 const NAV: { name: string; Icon: typeof Crown; tone: Tone; count: number }[] = [
@@ -27,7 +27,11 @@ const meta = {
         <Sparkles size={15} />
       </IconMark>
     ),
-    trailing: <Chip size="sm">214</Chip>,
+    trailing: (
+      <Text as="span" size="sm" weight="bold" color="faint">
+        214
+      </Text>
+    ),
     size: "md",
     active: false,
   },
@@ -52,7 +56,11 @@ export const NavigationGrid: Story = {
             </IconMark>
           }
           title={name}
-          trailing={<Chip size="sm">{count}</Chip>}
+          trailing={
+            <Text as="span" size="sm" weight="bold" color="faint">
+              {count}
+            </Text>
+          }
         />
       ))}
     </SimpleGrid>

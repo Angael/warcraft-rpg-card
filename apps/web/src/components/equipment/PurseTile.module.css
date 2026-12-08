@@ -1,0 +1,53 @@
+.purse {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.coin {
+  --metal: var(--metal-gold);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  padding: 2px 0 2px 14px;
+  border-left: 1px solid var(--border);
+  cursor: pointer;
+}
+.coin:first-child {
+  padding-left: 2px;
+  border-left: 0;
+}
+.coin[data-metal="silver"] {
+  --metal: var(--metal-silver);
+}
+.coin[data-metal="copper"] {
+  --metal: var(--metal-copper);
+}
+/* A struck coin: bevelled edge, inner ring. */
+.coin > i {
+  grid-row: 1 / 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 28%,
+    color-mix(in srgb, var(--metal) 35%, #fff),
+    var(--metal) 55%,
+    color-mix(in srgb, var(--metal) 72%, #000)
+  );
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--metal) 80%, #000), inset
+    0 0 0 3px color-mix(in srgb, var(--metal) 50%, #fff), var(--shadow-sm);
+}
+.amount {
+  margin-left: -2px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.amount input {
+  text-align: left;
+}
+.metal {
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  color: var(--text-muted);
+}

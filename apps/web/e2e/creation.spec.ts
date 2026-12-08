@@ -64,8 +64,8 @@ for (const character of characters) {
       })
       .click();
     await page
-      .getByRole("button", { name: character.classPick, exact: true })
-      .click();
+      .getByRole("radio", { name: character.classPick, exact: true })
+      .check();
     await next.click();
     await page
       .getByRole("radiogroup", { name: "Ścieżka klasy" })
