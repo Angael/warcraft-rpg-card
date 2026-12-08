@@ -1,12 +1,8 @@
-/* Bottom sheet. z-index sits under Mantine modals (200) so dialogs opened from inside the sheet (note
- * editor, resource maxima) still stack on top until they are migrated. */
+/* Bottom sheet. */
 .overlay {
-  z-index: var(--z-sheet);
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: var(--bg-backdrop);
-  animation: sheetFade var(--dur-med) var(--ease-out);
 }
 
 .sheet {
@@ -20,7 +16,6 @@
   background: var(--bg-float);
   box-shadow: var(--shadow-float);
   animation: sheetUp var(--dur-med) var(--ease-out);
-  outline: none;
 }
 
 .handle {
@@ -69,14 +64,7 @@
   }
 }
 
-@keyframes sheetFade {
-  from {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .overlay,
   .sheet {
     animation: none;
   }

@@ -17,7 +17,7 @@ import {
   type SaveResult,
   saveCharacter,
 } from "@/store/cloudCharacterRepository";
-import { notifications } from "@mantine/notifications";
+import { getToasts } from "@/ui";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   flushCloudSaves,
@@ -118,19 +118,16 @@ it("autosaves a note on a path-modified ability through the character store", as
 });
 
 it("tells the player to refresh when the cloud refuses an outdated save", async () => {
-  const show = vi.spyOn(notifications, "show").mockReturnValue("");
   setCloudUserId("user-1");
   saveMock.mockResolvedValueOnce("outdated");
   try {
     await openFromCloud(dalinar);
     await vi.waitFor(() =>
-      expect(show).toHaveBeenCalledWith(
+      expect(getToasts()).toEqual([
         expect.objectContaining({ id: "outdated-app", autoClose: false }),
-      ),
+      ]),
     );
-    expect(show).toHaveBeenCalledTimes(1);
   } finally {
-    show.mockRestore();
     setCloudUserId(null);
   }
 });

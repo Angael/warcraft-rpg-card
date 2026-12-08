@@ -32,7 +32,7 @@ import {
 } from "@/store/characterOwnerStore";
 import { nameToSlug, saveCharacter } from "@/store/cloudCharacterRepository";
 import type { Character } from "@/types/character";
-import { notifications } from "@mantine/notifications";
+import { showToast } from "@/ui";
 import debounce from "debounce";
 import type { PersistStorage, StorageValue } from "zustand/middleware";
 
@@ -170,9 +170,9 @@ const saveToCloud = (
     }
 
     if (result === "outdated") {
-      notifications.show({
+      showToast({
         id: "outdated-app",
-        color: "red",
+        tone: "danger",
         title: "Odśwież stronę",
         message:
           "Ta karta działa na starej wersji aplikacji, a postać w chmurze ma już nowszy format. Ostatnie zmiany nie zostały zapisane: zanotuj je, odśwież stronę i wprowadź ponownie.",
@@ -180,11 +180,10 @@ const saveToCloud = (
       });
       return;
     }
-    notifications.show({
-      color: "red",
+    showToast({
+      tone: "danger",
       title: "Błąd zapisu w chmurze",
       message: "Nie udało się zapisać postaci w chmurze. Sprawdź połączenie.",
-      autoClose: 5000,
     });
   });
 };

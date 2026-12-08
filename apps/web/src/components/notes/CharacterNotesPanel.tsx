@@ -15,9 +15,9 @@ import {
   SimpleGrid,
   Stack,
   Text,
+  TextInput,
   UiTile,
 } from "@/ui";
-import { TextInput } from "@mantine/core";
 import { Plus, ScrollText, Search, Trash2 } from "lucide-react";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./CharacterNotesPanel.module.css";

@@ -1,8 +1,12 @@
+/**
+ * Why: brew one known recipe: what it takes against what the character has, how many, and the result.
+ * Use in: RecipesTab.
+ */
+import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import { recipeIngredients } from "@/lib/alchemy/recipeIngredients";
 import { useCharacterStore } from "@/store/characterStore";
-import { Button, Group, Stack, Text } from "@/ui";
-import { Modal, NumberInput } from "@mantine/core";
+import { Button, Group, NumberStepper, Stack, Text } from "@/ui";
 import { useEffect, useMemo, useState } from "react";
 
 interface AlchemyBrewDialogProps {
@@ -42,16 +46,11 @@ export function AlchemyBrewDialog({
   );
 
   return (
-    <Modal
+    <ResponsiveDialog
       opened={opened}
       onClose={onClose}
-      centered
-      size="lg"
-      title={
-        <Group gap="xs">
-          <Text weight="black">{recipe.name}</Text>
-        </Group>
-      }
+      size="sm"
+      title={recipe.name}
     >
       <Stack gap="sm">
         <Stack gap={6}>
@@ -70,14 +69,18 @@ export function AlchemyBrewDialog({
           })}
         </Stack>
 
-        <Group align="end" gap="xs" wrap="wrap">
-          <NumberInput
-            label="Ilość do warzenia"
-            min={1}
-            value={quantity}
-            onChange={(value) => setQuantity(Math.max(1, Number(value) || 1))}
-            w={180}
-          />
+        <Group justify="space-between" gap="sm">
+          <Group gap="xs">
+            <Text as="span" size="sm" weight="semibold">
+              Ilość
+            </Text>
+            <NumberStepper
+              label="Ilość do warzenia"
+              min={1}
+              value={quantity}
+              onChange={setQuantity}
+            />
+          </Group>
 
           <Button
             disabled={!hasEnoughIngredients}
@@ -95,6 +98,6 @@ export function AlchemyBrewDialog({
           </Text>
         ) : null}
       </Stack>
-    </Modal>
+    </ResponsiveDialog>
   );
 }

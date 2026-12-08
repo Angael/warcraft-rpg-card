@@ -1,6 +1,4 @@
 .marker {
-  --km: var(--mantine-color-gray-7);
-  --km-bg: rgba(120, 110, 100, 0.12);
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -9,31 +7,7 @@
   width: 58px;
   flex: 0 0 58px;
   min-width: 0;
-  color: var(--km);
-}
-.marker[data-group="character"] {
-  --km: var(--mantine-color-orange-8);
-  --km-bg: rgba(255, 146, 43, 0.16);
-}
-.marker[data-group="power"] {
-  --km: var(--mantine-color-blue-7);
-  --km-bg: rgba(34, 139, 230, 0.13);
-}
-.marker[data-group="rule"] {
-  --km: var(--mantine-color-yellow-9);
-  --km-bg: rgba(250, 176, 5, 0.16);
-}
-.marker[data-group="equipment"] {
-  --km: var(--mantine-color-teal-8);
-  --km-bg: rgba(18, 184, 134, 0.14);
-}
-.marker[data-group="crafting"] {
-  --km: var(--mantine-color-grape-7);
-  --km-bg: rgba(190, 75, 219, 0.12);
-}
-.marker[data-group="creature"] {
-  --km: var(--mantine-color-red-8);
-  --km-bg: rgba(250, 82, 82, 0.13);
+  color: var(--ka);
 }
 .icon {
   display: grid;
@@ -41,7 +15,7 @@
   width: 24px;
   height: 22px;
   border-radius: 7px;
-  background: var(--km-bg);
+  background: var(--ka-bg);
 }
 .label {
   max-width: 100%;

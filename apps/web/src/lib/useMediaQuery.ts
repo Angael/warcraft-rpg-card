@@ -1,5 +1,5 @@
 /**
- * Why: Mantine's useMediaQuery is wrong on first render, so viewport-driven layout flickers; this reads matchMedia synchronously via useSyncExternalStore.
+ * Why: layout that depends on the viewport; matchMedia is read synchronously, so the first render is already right and nothing flickers.
  * Use in: any component choosing layout by viewport. Prefer CSS media queries when markup can stay the same.
  */
 import { useCallback, useSyncExternalStore } from "react";

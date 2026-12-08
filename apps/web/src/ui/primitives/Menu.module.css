@@ -1,0 +1,102 @@
+@layer ui {
+  .menu {
+    z-index: var(--z-float);
+    box-sizing: border-box;
+    max-width: calc(100vw - 16px);
+    padding: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-sm);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-lg);
+    background: var(--bg-float);
+    box-shadow: var(--shadow-float);
+    outline: none;
+    /* Opacity only: floating-ui positions the menu with `transform`. */
+    animation: menuIn var(--dur-fast) var(--ease-out);
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+  }
+  .item:hover,
+  .item:focus {
+    background: color-mix(in srgb, var(--tone-accent) 10%, transparent);
+  }
+  .item:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--focus-ring);
+  }
+  .item[aria-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .danger {
+    color: var(--tone-danger);
+  }
+  .danger:hover,
+  .danger:focus {
+    background: color-mix(in srgb, var(--tone-danger) 9%, transparent);
+  }
+  .section {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  .itemLabel {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .uppercase {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .labelText {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .divider {
+    height: 1px;
+    margin: 5px -6px;
+    border: 0;
+    background: var(--border);
+  }
+  @keyframes menuIn {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu {
+      animation: none;
+    }
+  }
+}

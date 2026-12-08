@@ -5,7 +5,6 @@
 
 import { calculateLevelUps } from "@/lib/calculations";
 import { createDefaultCharacter } from "@/types/character";
-import { MantineProvider } from "@mantine/core";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ExperiencePanel } from "./ExperiencePanel";
@@ -25,11 +24,7 @@ vi.mock("@/components/skillPoints/PuBreakdownDialog", () => ({
 }));
 
 function renderPanel() {
-  return renderToStaticMarkup(
-    <MantineProvider>
-      <ExperiencePanel />
-    </MantineProvider>,
-  );
+  return renderToStaticMarkup(<ExperiencePanel />);
 }
 
 describe("current XP display", () => {

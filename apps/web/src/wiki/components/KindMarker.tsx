@@ -97,7 +97,7 @@ export function KindMarker({ kind }: { kind: EntryKind }) {
   return (
     <span
       className={s.marker}
-      data-group={meta?.group ?? "misc"}
+      data-kind-group={kindGroup(kind)}
       title={KIND_SINGULAR[kind]}
       aria-label={KIND_SINGULAR[kind]}
     >
@@ -116,7 +116,7 @@ export function PageMarker() {
   return (
     <span
       className={s.marker}
-      data-group="misc"
+      data-kind-group="misc"
       title="Strona"
       aria-label="Strona"
     >

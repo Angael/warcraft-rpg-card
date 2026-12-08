@@ -2,8 +2,8 @@ import { IngredientCard } from "@/components/alchemy/IngredientCard";
 import { ALCHEMY_INGREDIENTS } from "@/domain/alchemy/handbookAlchemy";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Stack } from "@/ui";
-import { SegmentedControl, TextInput } from "@mantine/core";
+import { Group, Segmented, Stack, TextInput } from "@/ui";
+import { Search } from "lucide-react";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 
@@ -35,9 +35,12 @@ export function IngredientsTab() {
 
   return (
     <Stack gap="sm">
-      <Group justify="space-between" align="end" wrap="wrap">
+      <Group justify="space-between" gap="sm" wrap="wrap">
         <TextInput
           className={classes.searchInput}
+          type="search"
+          aria-label="Szukaj składnika"
+          leftSection={<Search size={16} />}
           placeholder="Szukaj składnika, biomu, opisu..."
           value={ingredientInput}
           onChange={(event) => {
@@ -48,12 +51,11 @@ export function IngredientsTab() {
             });
           }}
         />
-        <SegmentedControl
+        <Segmented
+          aria-label="Stan składników"
           value={ingredientVisibility}
-          onChange={(value) =>
-            setIngredientVisibility((value as "owned" | "all") ?? "all")
-          }
-          data={[
+          onChange={setIngredientVisibility}
+          options={[
             { label: "Posiadane", value: "owned" },
             { label: "Wszystkie", value: "all" },
           ]}

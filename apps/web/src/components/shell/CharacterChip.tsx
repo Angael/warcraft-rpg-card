@@ -21,8 +21,15 @@ import { useAuthStore } from "@/store/useAuthStore";
  * Use in: AppTopBar only.
  * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
  */
-import { PlainButton } from "@/ui";
-import { Avatar, Loader, Menu } from "@mantine/core";
+import {
+  Avatar,
+  Menu,
+  MenuDivider,
+  MenuItem,
+  MenuLabel,
+  PlainButton,
+  Spinner,
+} from "@/ui";
 import {
   ChevronDown,
   Download,
@@ -40,7 +47,6 @@ type MenuAction = {
   label: string;
   icon: ReactNode;
   onSelect: () => void;
-  danger?: boolean;
 };
 
 /** Everything the dropdown needs; `onNavigate` closes it. */
@@ -129,7 +135,6 @@ function useCharacterMenu(onNavigate?: () => void) {
       : inWizard
         ? "Kreator w toku"
         : "Wybierz lub stwórz",
-    initial: (displayName.trim().charAt(0) || "?").toUpperCase(),
     imageUrl,
     actions,
     otherChars,
@@ -162,14 +167,7 @@ function CharacterAvatar({
   }
   return (
     <span className={classes.avatarWrap}>
-      <Avatar
-        src={model.imageUrl || undefined}
-        size={size}
-        radius="md"
-        color="orange"
-      >
-        {model.initial}
-      </Avatar>
+      <Avatar src={model.imageUrl} name={model.title} size={size} />
       <span
         className={`${classes.cloudBadge} ${model.user ? "" : classes.cloudBadgeOff}`}
         role="img"
@@ -200,16 +198,9 @@ function OtherCharLeading({
   loading: boolean;
 }) {
   return loading ? (
-    <Loader size={14} />
+    <Spinner size={22} />
   ) : (
-    <Avatar
-      src={meta.characterImageUrl || undefined}
-      size={22}
-      radius="sm"
-      color="orange"
-    >
-      {(meta.name.trim().charAt(0) || "?").toUpperCase()}
-    </Avatar>
+    <Avatar src={meta.characterImageUrl} name={meta.name} size={22} />
   );
 }
 
@@ -236,88 +227,78 @@ export function CharacterSwitcher() {
     <Menu
       opened={opened}
       onChange={setOpened}
-      position="bottom-start"
-      width="target"
+      width={260}
       offset={14}
-      radius="md"
-      classNames={{
-        dropdown: classes.menuDropdown,
-        item: classes.menuItem,
-        itemLabel: classes.menuItemLabel,
-        label: classes.menuLabel,
-        divider: classes.menuDivider,
-      }}
-    >
-      <Menu.Target>
+      trigger={
         <PlainButton className={classes.switcher} aria-label="Menu postaci">
           <CharacterAvatar model={model} size={32} />
           <CharacterIdentity model={model} />
           <ChevronDown size={16} className={classes.switcherChevron} />
         </PlainButton>
-      </Menu.Target>
-      <Menu.Dropdown>
-        {model.actions.map((action) => (
-          <Menu.Item
-            key={action.key}
-            leftSection={action.icon}
-            onClick={action.onSelect}
-          >
-            {action.label}
-          </Menu.Item>
-        ))}
-        {model.otherChars.length > 0 ? (
-          <>
-            {model.actions.length > 0 ? <Menu.Divider /> : null}
-            <Menu.Label>Zmień postać</Menu.Label>
-            {model.otherChars.map((meta) => (
-              <Menu.Item
-                key={meta.slug}
-                closeMenuOnClick={false}
-                title={meta.name}
-                disabled={model.loadingSlug !== null}
-                leftSection={
-                  <OtherCharLeading
-                    meta={meta}
-                    loading={model.loadingSlug === meta.slug}
-                  />
-                }
-                onClick={() => void model.switchTo(meta)}
+      }
+    >
+      {model.actions.map((action) => (
+        <MenuItem
+          key={action.key}
+          leftSection={action.icon}
+          onSelect={action.onSelect}
+        >
+          {action.label}
+        </MenuItem>
+      ))}
+      {model.otherChars.length > 0 ? (
+        <>
+          {model.actions.length > 0 ? <MenuDivider /> : null}
+          <MenuLabel>Zmień postać</MenuLabel>
+          {model.otherChars.map((meta) => (
+            <MenuItem
+              key={meta.slug}
+              keepOpen
+              disabled={model.loadingSlug !== null}
+              leftSection={
+                <OtherCharLeading
+                  meta={meta}
+                  loading={model.loadingSlug === meta.slug}
+                />
+              }
+              onSelect={() => void model.switchTo(meta)}
+            >
+              <OtherCharLabel meta={meta} />
+            </MenuItem>
+          ))}
+        </>
+      ) : null}
+      {hasAccount ? (
+        <>
+          {model.actions.length > 0 || model.otherChars.length > 0 ? (
+            <MenuDivider />
+          ) : null}
+          {model.user ? (
+            <>
+              <MenuLabel
+                uppercase={false}
+                leftSection={<GoogleIcon size={12} />}
               >
-                <OtherCharLabel meta={meta} />
-              </Menu.Item>
-            ))}
-          </>
-        ) : null}
-        {hasAccount ? (
-          <>
-            {model.actions.length > 0 || model.otherChars.length > 0 ? (
-              <Menu.Divider />
-            ) : null}
-            {model.user ? (
-              <>
-                <Menu.Label className={classes.menuAccount}>
-                  <GoogleIcon size={12} />
-                  <span>{model.user.email}</span>
-                </Menu.Label>
-                <Menu.Item
-                  color="red"
-                  leftSection={<LogOut size={15} />}
-                  onClick={model.signOut}
-                >
-                  Wyloguj się
-                </Menu.Item>
-              </>
-            ) : (
-              <Menu.Item
-                leftSection={<GoogleIcon size={15} />}
-                onClick={model.signIn}
+                {model.user.email}
+              </MenuLabel>
+              <MenuItem
+                tone="danger"
+                leftSection={<LogOut size={15} />}
+                onSelect={model.signOut}
               >
-                Zaloguj przez Google
-              </Menu.Item>
-            )}
-          </>
-        ) : null}
-      </Menu.Dropdown>
+                Wyloguj się
+              </MenuItem>
+            </>
+          ) : (
+            <MenuItem
+              leftSection={<GoogleIcon size={15} />}
+              onSelect={model.signIn}
+            >
+              Zaloguj przez Google
+            </MenuItem>
+          )}
+        </>
+      ) : null}
     </Menu>
   );
 }

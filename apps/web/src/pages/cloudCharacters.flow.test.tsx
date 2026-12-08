@@ -3,7 +3,7 @@
 import sali from "@/domain/save/__fixtures__/v2-saves/sali.json";
 import zhaara from "@/domain/save/__fixtures__/v2-saves/zhaara.json";
 import { mockApi, openApp } from "@/test/renderApp";
-import { screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it } from "vitest";
 
 const saves: Record<string, unknown> = {
@@ -62,11 +62,7 @@ it("opens, restores and switches cloud characters", async () => {
   const menu = await findMenu("sali");
   await user.click(menu);
   expect(menu.getAttribute("aria-expanded")).toBe("true");
-  // Without layout Mantine takes the trigger for scrolled away and hides the open dropdown.
-  const list = await screen.findByRole("menu", { hidden: true });
-  await user.click(
-    within(list).getByRole("menuitem", { name: /zhaara/, hidden: true }),
-  );
+  await user.click(await screen.findByRole("menuitem", { name: /zhaara/ }));
   await waitFor(() => expect(window.location.pathname).toBe("/info"));
   await findMenu("zhaara");
 });

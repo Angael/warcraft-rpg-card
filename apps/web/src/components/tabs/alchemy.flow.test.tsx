@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/** Zhaara's migrated recipe collection and the Adept quest's live PER reward. */
+/** Zhaara's migrated recipe collection, the Adept quest's live PER reward, and tabs that keep their search. */
 import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
 import { openApp, seedSave } from "@/test/renderApp";
 import { screen, waitFor, within } from "@testing-library/react";
@@ -50,4 +50,20 @@ it("completing Zielarz: Adept adds 3 PER", async () => {
   );
   expect(await adept.findByText("Perk aktywny")).toBeTruthy();
   expect(await readPerception()).toBe(before + 3);
+});
+
+it("tabs keep their search and move with the arrows", async () => {
+  seedSave(zhaara);
+  const user = await openApp("/alchemy");
+  const search =
+    await screen.findByLabelText<HTMLInputElement>("Szukaj składnika");
+  await user.type(search, "korzeń");
+  await user.click(screen.getByRole("tab", { name: "Składniki" }));
+  await user.keyboard("{ArrowRight}");
+  const recipes = screen.getByRole("tab", { name: "Mikstury", selected: true });
+  expect(document.activeElement).toBe(recipes);
+  await user.keyboard("{ArrowLeft}");
+  expect(screen.getByRole("tab", { name: "Składniki", selected: true }));
+  expect(search.isConnected).toBe(true);
+  expect(search.value).toBe("korzeń");
 });
