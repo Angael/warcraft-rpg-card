@@ -1,0 +1,34 @@
+/* Search fills the row; the grouping switch and the editor button sit at its end. On a narrow tile the
+   search takes its own line and the switch and button share the next one, pushed to opposite edges. */
+.toolbar {
+  container: abilities-toolbar / inline-size;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+.search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+@container abilities-toolbar (max-width: 520px) {
+  .search,
+  .actions {
+    flex-basis: 100%;
+  }
+
+  .actions {
+    justify-content: space-between;
+  }
+}

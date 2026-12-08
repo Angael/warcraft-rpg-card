@@ -1,0 +1,54 @@
+.menu {
+  display: grid;
+  gap: var(--sp-sm);
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-sm);
+}
+
+.sumRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-sm);
+}
+
+.sumField {
+  flex: 1;
+  min-width: 0;
+}
+
+.sumResult {
+  min-width: 76px;
+  padding-bottom: 6px;
+  text-align: right;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.operators {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-xs);
+}
+
+.operator {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--sp-xs);
+}
