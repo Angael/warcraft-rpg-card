@@ -1,0 +1,98 @@
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.stage:active {
+  cursor: grabbing;
+}
+/* A whole picture has nowhere to go: a finger scrolls the page, two fingers zoom. */
+.stage[data-whole] {
+  touch-action: pan-y;
+  cursor: default;
+}
+
+.picture {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  animation: appear 280ms var(--ease-out);
+}
+.picture[data-motion="quick"] {
+  transition: transform 160ms var(--ease-out);
+}
+.picture[data-motion="glide"] {
+  transition: transform 420ms var(--ease-out);
+}
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  -webkit-user-drag: none;
+}
+
+.controls,
+.scale {
+  display: flex;
+  align-items: center;
+}
+.controls {
+  gap: 2px;
+  color: var(--text-on-art);
+}
+.button,
+.percent {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  height: 40px;
+  min-width: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease;
+}
+.percent {
+  min-width: 54px;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.button:hover,
+.percent:hover {
+  background: color-mix(in srgb, var(--text-on-art) 14%, transparent);
+}
+.button[aria-disabled] {
+  background: none;
+  opacity: 0.35;
+  cursor: default;
+}
+.button[aria-pressed="true"] {
+  color: var(--accent-4);
+}
+.button:focus-visible,
+.percent:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picture {
+    animation: none;
+    transition: none !important;
+  }
+}

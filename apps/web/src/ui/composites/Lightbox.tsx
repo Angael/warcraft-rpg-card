@@ -1,8 +1,9 @@
 /**
- * Why: a full-screen, dark viewer for pictures: one image as large as the viewport allows, arrows /
- * keyboard / swipe to page through a set, a filmstrip to jump. Same dismissal rules as `Dialog` (Esc,
- * backdrop click, ✕), page scroll locked, focus moved in and back.
- * Use in: enlarging artwork (paired with `ImageMosaic`). Controlled: the caller owns `index`.
+ * Why: a full-screen, dark viewer for pictures: one image as large as the viewport allows, to zoom, drag and turn
+ * (useZoom), arrows / keyboard / swipe to page through a set, a filmstrip to jump. Keys: + − 0 1 R F, and arrows that
+ * move a zoomed picture or else page. Same dismissal rules as `Dialog` (Esc, click beside the picture, ✕), page
+ * scroll locked, focus moved in and back.
+ * Use in: enlarging artwork (paired with `ImageMosaic`), maps and portraits. Controlled: the caller owns `index`.
  * Keep out: anything that is not a picture (use `Dialog`).
  */
 import {
@@ -13,13 +14,17 @@ import {
   useInteractions,
   useRole,
 } from "@floating-ui/react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { type ReactNode, useEffect, useId, useRef } from "react";
+import { ChevronLeft, ChevronRight, Maximize, Minimize, X } from "lucide-react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../primitives";
 import s from "./Lightbox.module.css";
+import { ZoomButton, ZoomControls, ZoomStage } from "./ZoomStage";
+import { useZoom } from "./useZoom";
 
 export type LightboxImage = {
   src: string;
+  /** A small version for the filmstrip, also shown until the picture arrives. */
+  previewSrc?: string;
   width: number;
   height: number;
   alt: string;
@@ -27,14 +32,26 @@ export type LightboxImage = {
   caption?: ReactNode;
 };
 
-export function Lightbox({
-  images,
-  index,
-  onIndexChange,
-  opened,
-  onClose,
-  title,
-}: {
+const toggleFullscreen = () =>
+  // The whole page, not the viewer: tooltips and toasts live outside of it.
+  void (
+    document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen()
+  ).catch(() => {});
+
+function useIsFullscreen() {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  useEffect(() => {
+    const read = () => setIsFullscreen(document.fullscreenElement !== null);
+    read();
+    document.addEventListener("fullscreenchange", read);
+    return () => document.removeEventListener("fullscreenchange", read);
+  }, []);
+  return isFullscreen;
+}
+
+type LightboxProps = {
   images: readonly LightboxImage[];
   index: number;
   onIndexChange: (index: number) => void;
@@ -42,10 +59,28 @@ export function Lightbox({
   onClose: () => void;
   /** Shown top-left; the dialog's accessible name. */
   title: ReactNode;
-}) {
+  /** What can be done with the picture on screen: `ZoomButton`s beside the zoom controls. */
+  actions?: ReactNode;
+};
+
+export function Lightbox({ opened, ...props }: LightboxProps) {
+  const current =
+    props.images[Math.min(Math.max(props.index, 0), props.images.length - 1)];
+  return opened && current ? <Viewer {...props} current={current} /> : null;
+}
+
+function Viewer({
+  images,
+  index,
+  onIndexChange,
+  onClose,
+  title,
+  actions,
+  current,
+}: Omit<LightboxProps, "opened"> & { current: LightboxImage }) {
   const titleId = useId();
   const { refs, context } = useFloating({
-    open: opened,
+    open: true,
     onOpenChange: (next) => {
       if (!next) onClose();
     },
@@ -54,38 +89,50 @@ export function Lightbox({
   const { getFloatingProps } = useInteractions([role]);
   const count = images.length;
   const many = count > 1;
-  const current = images[Math.min(Math.max(index, 0), count - 1)];
   const go = (d: number) => onIndexChange((index + d + count) % count);
-  const goRef = useRef(go);
-  goRef.current = go;
+  const zoom = useZoom({
+    pictureKey: current.src,
+    picture: current,
+    onSwipe: many ? go : undefined,
+    onClickBeside: onClose,
+  });
 
-  // Arrow keys page anywhere while open (focus may sit on a filmstrip button).
+  const isFullscreen = useIsFullscreen();
+  useEffect(
+    () => () => {
+      if (document.fullscreenElement) void document.exitFullscreen();
+    },
+    [],
+  );
+
+  // Keys work anywhere while open (focus may sit on a filmstrip button).
+  const onKey = useRef<(event: KeyboardEvent) => boolean>(() => false);
+  onKey.current = (event) => {
+    if (zoom.onKey(event)) return true;
+    if (event.ctrlKey || event.metaKey || event.altKey) return false;
+    if (many && event.key === "ArrowLeft") go(-1);
+    else if (many && event.key === "ArrowRight") go(1);
+    else if (event.key.toLowerCase() === "f" && document.fullscreenEnabled)
+      toggleFullscreen();
+    else return false;
+    return true;
+  };
   useEffect(() => {
-    if (!opened || !many) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") goRef.current(-1);
-      else if (e.key === "ArrowRight") goRef.current(1);
-      else return;
-      e.preventDefault();
+    const listen = (event: KeyboardEvent) => {
+      if (onKey.current(event)) event.preventDefault();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [opened, many]);
+    window.addEventListener("keydown", listen);
+    return () => window.removeEventListener("keydown", listen);
+  }, []);
 
   // Keep the active filmstrip thumb in view.
   const stripRef = useRef<HTMLDivElement>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: index change is the trigger
   useEffect(() => {
-    if (!opened) return;
     stripRef.current
       ?.querySelector<HTMLElement>('[aria-current="true"]')
       ?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [opened, index]);
-
-  // Horizontal swipe pages on touch; a tap (no travel) on the backdrop still closes.
-  const swipe = useRef<{ x: number; y: number } | null>(null);
-
-  if (!opened || !current) return null;
+  }, [index]);
 
   return (
     <FloatingPortal>
@@ -116,6 +163,21 @@ export function Lightbox({
                   </span>
                 ) : null}
               </div>
+              <ZoomControls zoom={zoom} className={s.controls}>
+                {document.fullscreenEnabled ? (
+                  <ZoomButton
+                    label={isFullscreen ? "Zamknij pełny ekran" : "Pełny ekran"}
+                    onClick={toggleFullscreen}
+                  >
+                    {isFullscreen ? (
+                      <Minimize size={17} />
+                    ) : (
+                      <Maximize size={17} />
+                    )}
+                  </ZoomButton>
+                ) : null}
+                {actions}
+              </ZoomControls>
               <button
                 type="button"
                 className={s.round}
@@ -126,41 +188,12 @@ export function Lightbox({
               </button>
             </header>
 
-            <div
-              className={s.stage}
-              onPointerDown={(e) => {
-                swipe.current = { x: e.clientX, y: e.clientY };
-              }}
-              onPointerUp={(e) => {
-                const start = swipe.current;
-                swipe.current = null;
-                if (!start) return;
-                const dx = e.clientX - start.x;
-                const dy = e.clientY - start.y;
-                if (many && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy))
-                  go(dx < 0 ? 1 : -1);
-                else if (
-                  Math.abs(dx) < 6 &&
-                  Math.abs(dy) < 6 &&
-                  e.target === e.currentTarget
-                )
-                  onClose();
-              }}
+            <ZoomStage
+              zoom={zoom}
+              src={current.src}
+              previewSrc={current.previewSrc}
+              alt={current.alt}
             >
-              <img
-                key={current.src}
-                src={current.src}
-                width={current.width}
-                height={current.height}
-                alt={current.alt}
-                className={s.image}
-                // Fill the screen, but upscale small handbook art at most 2× before it turns to mush.
-                style={{
-                  maxWidth: current.width * 2,
-                  maxHeight: current.height * 2,
-                }}
-                draggable={false}
-              />
               {many ? (
                 <>
                   <button
@@ -181,7 +214,7 @@ export function Lightbox({
                   </button>
                 </>
               ) : null}
-            </div>
+            </ZoomStage>
 
             <footer className={s.foot}>
               {current.caption ? (
@@ -198,7 +231,11 @@ export function Lightbox({
                       aria-label={img.alt}
                       onClick={() => onIndexChange(i)}
                     >
-                      <img src={img.src} alt="" decoding="async" />
+                      <img
+                        src={img.previewSrc ?? img.src}
+                        alt=""
+                        decoding="async"
+                      />
                     </button>
                   ))}
                 </div>
