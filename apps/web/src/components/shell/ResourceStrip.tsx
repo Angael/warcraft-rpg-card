@@ -5,22 +5,19 @@
  * Use in: AppTopBar, sheet routes, ≤992px only.
  * Keep out: editing controls (they live in SidebarResourcesPanel inside the sheet).
  */
+import {
+  RESOURCE_VISUALS,
+  type ResourceKey,
+  mainPoolKey,
+  resourceKeyOf,
+} from "@/components/shared/resourceVisuals";
 import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { classResourceAsOther } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
-import { IconButton, PlainButton, type Tone } from "@/ui";
-import {
-  ChevronUp,
-  Flame,
-  Heart,
-  type LucideIcon,
-  Sparkles,
-  Swords,
-  Wind,
-  Zap,
-} from "lucide-react";
+import { IconButton, PlainButton } from "@/ui";
+import { ChevronUp, Flame, Swords } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useLocation, useNavigate } from "react-router";
 import classes from "./ResourceStrip.module.css";
@@ -28,23 +25,28 @@ import classes from "./ResourceStrip.module.css";
 type Meter = {
   key: string;
   label: string;
-  icon: LucideIcon;
+  resource: ResourceKey;
   current: number;
   max: number;
-  tone: Tone;
 };
 
 function MeterView({ meter }: { meter: Meter }) {
+  const { icon: Icon, tone } = RESOURCE_VISUALS[meter.resource];
   const max = Math.max(1, Math.floor(meter.max));
   const current = Math.floor(meter.current);
   const pct = Math.min(100, Math.max(0, (current / max) * 100));
   return (
     <span
       className={classes.meter}
-      style={{ "--meter-tone": `var(--tone-${meter.tone})` } as CSSProperties}
+      style={{ "--meter-tone": `var(--tone-${tone})` } as CSSProperties}
     >
       <span className={classes.meterHead}>
-        <meter.icon size={13} className={classes.meterIcon} aria-hidden />
+        <Icon
+          size={14}
+          strokeWidth={2.25}
+          className={classes.meterIcon}
+          aria-hidden
+        />
         <span className={classes.srOnly}>{meter.label}</span>
         <span className={classes.meterValue}>
           {current}/{max}
@@ -76,29 +78,26 @@ export function ResourceStrip() {
   const energy = { ...resources.energy, max: derived.resources.energy.max };
   const stamina = { ...resources.stamina, max: derived.resources.stamina.max };
   const meters: Meter[] = [
-    { key: "health", label: "Zdrowie", icon: Heart, ...health, tone: "danger" },
+    { key: "health", label: "Zdrowie", resource: "health", ...health },
     {
       key: "energy",
       label: energyName.trim() || "Energia",
-      icon: Zap,
+      resource: mainPoolKey(energyName),
       ...energy,
-      tone: "info",
     },
     {
       key: "stamina",
       label: "Kondycja",
-      icon: Wind,
+      resource: "stamina",
       ...stamina,
-      tone: "warning",
     },
   ];
   if (other.name.trim() && other.max > 0) {
     meters.push({
       key: "other",
       label: other.name,
-      icon: Sparkles,
+      resource: resourceKeyOf(other.name),
       ...other,
-      tone: "magic",
     });
   }
 

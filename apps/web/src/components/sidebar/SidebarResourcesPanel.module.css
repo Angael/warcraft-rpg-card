@@ -5,3 +5,8 @@
 .pointsGrid {
   margin-top: 2px;
 }
+
+.pointsIcon {
+  margin-right: 4px;
+  vertical-align: -2px;
+}
