@@ -440,6 +440,28 @@ test("the GM corrects the round without touching statuses", async ({
   await expect(status).toHaveText(before ?? "");
 });
 
+test("a player who renames their character keeps their seat", async ({
+  campaign: { gm, player },
+}) => {
+  const renamed = "Sali Nowa";
+  await player.goto("/info");
+  await button(player, "Edytuj postać").click();
+  const editor = player.getByRole("dialog", { name: "Edytuj postać" });
+  await editor.getByLabel("Imię postaci").fill(renamed);
+  await button(editor, "Zapisz").click();
+  // The same seat gets the new name: no second character, at the table or in the cloud.
+  await expectOrder(table(gm), [renamed]);
+  await player.reload();
+  await expect(player.getByRole("heading", { name: renamed })).toBeVisible();
+  await button(gm, "Rozpocznij walkę").click();
+  // Their app still knows the seat is theirs: the only one at the table, so it is their turn.
+  await expect(
+    player.getByRole("button", { name: /^Twoja tura/ }).first(),
+  ).toBeVisible();
+  const saves = await (await player.request.get("/api/characters")).json();
+  expect(saves).toHaveLength(1);
+});
+
 test("campaign settings", async ({ campaign: { gm, player } }) => {
   const renamed = "Nowy Portal";
   await settings(gm).click();

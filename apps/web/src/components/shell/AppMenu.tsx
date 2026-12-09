@@ -12,10 +12,10 @@ import { useCampaignList } from "@/campaign/campaignStore";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
 import { downloadCharacterJson } from "@/components/characters/characterFile";
 import { GoogleIcon } from "@/components/shared/GoogleIcon";
+import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
-  nameToSlug,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
@@ -73,7 +73,7 @@ export function AppMenu() {
   );
   const campaigns = useCampaignList().list ?? [];
 
-  const currentSlug = nameToSlug(name || "unnamed");
+  const currentSlug = useCharacterOwnerStore((state) => state.slug);
   const others = user
     ? cloudCharacters.filter((meta) => !isCreated || meta.slug !== currentSlug)
     : [];

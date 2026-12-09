@@ -24,13 +24,16 @@ import {
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  createCharacter,
   fetchCharactersForUser,
-  loadCharacter,
   nameToSlug,
-  saveCharacter,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
+import {
+  openCloudSlug,
+  saveOpenCharacterNow,
+} from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { Character } from "@/types/character";
 import { Button, EmberwakeLoader, EmptyState, Text, Title } from "@/ui";
@@ -40,7 +43,14 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import s from "./campaigns.module.css";
 
-const slugOf = (character: Character) =>
+/** Key of the open character in the list: its cloud slug, or a placeholder until its first save picks one. */
+const NEW_OPEN = "new:open";
+
+/**
+ * Key of the character kept in this browser: it was never saved under a slug, so the slug its name would get.
+ * Only to hide it behind a cloud character it was most likely uploaded as; it is saved under a fresh slug.
+ */
+const browserKey = (character: Character) =>
   nameToSlug(character.name || "unnamed");
 
 /** The character kept in this browser from before signing in. */
@@ -62,9 +72,10 @@ function useBrowserCharacter(isSignedIn: boolean): Character | null {
 const asCandidate = (
   character: Character | null,
   source: JoinCandidate["source"],
+  slug: string,
 ): JoinCandidate | null =>
   character && {
-    slug: slugOf(character),
+    slug,
     name: character.name || "Nowy Bohater",
     raceId: character.raceId,
     classId: character.classId,
@@ -72,14 +83,20 @@ const asCandidate = (
     source,
   };
 
-/** First save of a character that is not in the cloud. Never over an existing one: the list may be out of date. */
-const saveToCloud = async (character: Character) => {
-  const slug = slugOf(character);
-  if (await loadCharacter(slug)) throw new Error("already in the cloud");
-  const result = await saveCharacter(slug, {
+/** First save of the browser's character: a new slug, never over an existing character. */
+const saveBrowserCharacter = async (character: Character): Promise<string> => {
+  const { slug } = await createCharacter(character.name, {
     ...toPersistedCharacter(character),
   });
-  if (result !== "saved") throw new Error("not saved");
+  if (!slug) throw new Error("not saved");
+  return slug;
+};
+
+/** First save of the open character through autosave, so it keeps the slug picked here. */
+const saveOpenCharacter = async (character: Character): Promise<string> => {
+  const slug = await saveOpenCharacterNow(character);
+  if (!slug) throw new Error("not saved");
+  return slug;
 };
 
 function JoinContent({
@@ -90,25 +107,30 @@ function JoinContent({
   const { user, cloudEnabled, signInWithGoogle } = useAuthStore();
   const cloud = useCloudCharacterListStore((state) => state.characters);
   const isForeign = useCharacterOwnerStore((state) => state.owner !== null);
+  const openSlug = useCharacterOwnerStore((state) => state.slug);
   const opened = useCharacterStore((state) => state.character);
   const open = opened.isCreated && !isForeign ? opened : null;
+  const openKey = open && (openSlug ?? NEW_OPEN);
   const inBrowser = useBrowserCharacter(user !== null);
   const campaigns = useCampaignList().list ?? [];
   // Back from the wizard: the new character takes the seat, whoever else could.
   const [pickedSlug, setPickedSlug] = useState(() =>
-    open && readPendingInvite()?.code === code ? slugOf(open) : null,
+    open && readPendingInvite()?.code === code ? openKey : null,
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const candidates = joinCandidates(
     user ? cloud : [],
-    [asCandidate(open, "open"), asCandidate(inBrowser, "browser")],
+    [
+      asCandidate(open, "open", openKey ?? NEW_OPEN),
+      inBrowser && asCandidate(inBrowser, "browser", browserKey(inBrowser)),
+    ],
     campaigns,
   );
   const picked =
     candidates.find((c) => c.slug === pickedSlug) ??
-    defaultCandidate(candidates, invite.id, open && slugOf(open));
+    defaultCandidate(candidates, invite.id, openKey);
   const isMember = picked?.campaign?.id === invite.id;
 
   const join = async () => {
@@ -116,16 +138,17 @@ function JoinContent({
     setBusy(true);
     setError(null);
     try {
-      const unsaved = picked.source === "open" ? open : inBrowser;
-      if (picked.source !== "cloud" && unsaved) {
-        await saveToCloud(unsaved);
-        await fetchCharactersForUser(user.id);
-      }
-      if (!isMember) await campaignApi.join(code, picked.slug);
+      let slug = picked.slug;
+      if (picked.source === "open" && open)
+        slug = await saveOpenCharacter(open);
+      if (picked.source === "browser" && inBrowser)
+        slug = await saveBrowserCharacter(inBrowser);
+      if (picked.source !== "cloud") await fetchCharactersForUser(user.id);
+      if (!isMember) await campaignApi.join(code, slug);
       rememberInvite(null);
       await refreshCampaignList();
-      if (!open || slugOf(open) !== picked.slug)
-        await openCloudCharacter({ userId: user.id, slug: picked.slug });
+      if (slug !== openCloudSlug())
+        await openCloudCharacter({ userId: user.id, slug });
       navigate(`/campaigns/${invite.id}`);
     } catch (reason) {
       setBusy(false);
@@ -142,8 +165,7 @@ function JoinContent({
     setError(null);
     try {
       // The wizard replaces the open character, so one that lives only here is saved first.
-      if (open && !cloud.some((meta) => meta.slug === slugOf(open)))
-        await saveToCloud(open);
+      if (open && !openSlug) await saveOpenCharacter(open);
     } catch {
       setBusy(false);
       setError(
@@ -157,7 +179,8 @@ function JoinContent({
   };
 
   const others = invite.characters.filter(
-    ({ name }) => !isMember || name !== picked?.name,
+    ({ mySlug }) =>
+      !isMember || mySlug === undefined || mySlug !== picked?.slug,
   );
   return (
     <main className={s.page}>

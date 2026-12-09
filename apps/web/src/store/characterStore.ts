@@ -108,6 +108,8 @@ export interface ImportOptions {
   mirror?: unknown;
   /** Owner of a cloud save opened by an admin. */
   owner?: CharacterOwner | null;
+  /** The cloud save it comes from: renaming the character keeps saving there. None = a new character. */
+  slug?: string;
   gmRev?: number;
 }
 
@@ -673,6 +675,7 @@ export const useCharacterStore = create<CharacterState>()(
               syncCloud: true,
               migrated: migratedV1,
               owner: options.owner,
+              slug: options.slug,
               gmRev: options.gmRev,
             });
             return { success: true };

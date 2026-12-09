@@ -27,7 +27,8 @@ export const joinCandidates = (
     ...unsaved.filter((candidate) => candidate !== null),
     ...cloud.map((meta) => ({ ...meta, source: "cloud" as const })),
   ];
-  // The cloud copy wins over an unsaved one with the same name: saving that would overwrite it.
+  // The cloud copy wins over an unsaved one with the same key (the open character once saved, or a browser copy
+  // with the same name, most likely already uploaded).
   const bySlug = new Map(all.map((candidate) => [candidate.slug, candidate]));
   return [...bySlug.values()].map((candidate) => ({
     ...candidate,

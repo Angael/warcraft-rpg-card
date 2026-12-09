@@ -14,7 +14,6 @@ import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
   deleteCharacter,
-  nameToSlug,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
@@ -26,7 +25,7 @@ import { Link, useNavigate } from "react-router";
 import { AccountBanner } from "./AccountBanner";
 import { CharacterCard } from "./CharacterCard";
 import classes from "./CharacterRoster.module.css";
-import { peekCharacterName, readTextFile } from "./characterFile";
+import { readTextFile } from "./characterFile";
 
 export function CharacterRoster() {
   const navigate = useNavigate();
@@ -50,10 +49,6 @@ export function CharacterRoster() {
     null,
   );
   const [deleting, setDeleting] = useState(false);
-  const [pendingImport, setPendingImport] = useState<{
-    json: string;
-    name: string;
-  } | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
   const [resetConfirm, setResetConfirm] = useState(false);
   const resetCharacter = useResetCharacter(() => navigate("/create"));
@@ -63,7 +58,7 @@ export function CharacterRoster() {
     campaigns?.find(({ mySlugs }) => mySlugs.includes(slug))?.name;
 
   const isLoggedIn = Boolean(user);
-  const currentSlug = nameToSlug(character.name || "unnamed");
+  const currentSlug = useCharacterOwnerStore((state) => state.slug);
   const currentInCloud =
     isForeign ||
     (isLoggedIn && cloudChars.some((meta) => meta.slug === currentSlug));
@@ -120,11 +115,7 @@ export function CharacterRoster() {
       setError("Nie udało się odczytać pliku postaci");
       return;
     }
-    const name = peekCharacterName(json);
-    if (name && cloudChars.some((meta) => meta.slug === nameToSlug(name))) {
-      setPendingImport({ json, name });
-      return;
-    }
+    // An imported file is a new character: its first save gets its own slug, never another character's.
     await applyImport(json);
   };
 
@@ -206,7 +197,7 @@ export function CharacterRoster() {
               classId={character.classId}
               imageUrl={character.characterImageUrl}
               savedAt={currentMeta?.savedAt}
-              campaign={campaignOf(currentSlug)}
+              campaign={currentSlug ? campaignOf(currentSlug) : undefined}
               isCurrent
               disabled={isBusy}
               onSelect={openSheet}
@@ -268,38 +259,6 @@ export function CharacterRoster() {
         hidden
         onChange={(e) => void handleImportChange(e)}
       />
-
-      <ResponsiveDialog
-        size="sm"
-        opened={pendingImport !== null}
-        onClose={() => setPendingImport(null)}
-        title="Nadpisać postać w chmurze?"
-      >
-        <Stack gap="md">
-          <Text size="sm">
-            W chmurze istnieje już postać o nazwie{" "}
-            <Text as="span" weight="bold">
-              {pendingImport?.name}
-            </Text>
-            . Import może ją nadpisać po automatycznym zapisie. Kontynuować?
-          </Text>
-          <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" onClick={() => setPendingImport(null)}>
-              Anuluj
-            </Button>
-            <Button
-              tone="danger"
-              onClick={() => {
-                const json = pendingImport?.json;
-                setPendingImport(null);
-                if (json) void applyImport(json);
-              }}
-            >
-              Importuj mimo to
-            </Button>
-          </Group>
-        </Stack>
-      </ResponsiveDialog>
 
       <ResponsiveDialog
         size="sm"

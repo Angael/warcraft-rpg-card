@@ -7,10 +7,7 @@
  */
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
-import {
-  nameToSlug,
-  useCloudCharacterListStore,
-} from "@/store/cloudCharacterRepository";
+import { useCloudCharacterListStore } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
 import {
   isCloudLoadInProgress,
@@ -43,9 +40,9 @@ export interface OwnCampaign {
 export const useOwnPlace = () => {
   const userId = useAuthStore((state) => state.user?.id);
   const isForeign = useCharacterOwnerStore((state) => state.owner !== null);
-  const slug = useCharacterStore(({ character }) =>
-    character.isCreated ? nameToSlug(character.name || "unnamed") : null,
-  );
+  const isCreated = useCharacterStore(({ character }) => character.isCreated);
+  const cloudSlug = useCharacterOwnerStore((state) => state.slug);
+  const slug = isCreated ? cloudSlug : null;
   const { list } = useCampaignList();
   const summary =
     userId && slug !== null && !isForeign
@@ -143,10 +140,11 @@ export function useOpenMemberCharacter(view: CampaignView) {
   useEffect(() => {
     if (!userId || !slug || !cloudReady) return;
     const { character } = useCharacterStore.getState();
+    const { owner, slug: openSlug } = useCharacterOwnerStore.getState();
     const isSaved = useCloudCharacterListStore
       .getState()
-      .characters.some((meta) => meta.slug === nameToSlug(character.name));
-    if (useCharacterOwnerStore.getState().owner) return;
+      .characters.some((meta) => meta.slug === openSlug);
+    if (owner) return;
     if (character.isCreated && !isSaved) return;
     void openCloudCharacter({ userId, slug });
   }, [userId, slug, cloudReady]);

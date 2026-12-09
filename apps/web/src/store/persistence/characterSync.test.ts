@@ -12,12 +12,16 @@ import {
   toPersistedCharacter,
 } from "@/domain/save/persist";
 import { SAVE_VERSION } from "@/domain/save/saveV2";
+import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type SaveResult,
+  createCharacter,
+  nameToSlug,
   saveCharacter,
 } from "@/store/cloudCharacterRepository";
 import { notifications } from "@mantine/notifications";
+import { characterParticipantId } from "@wrpg/campaign";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   flushCloudSaves,
@@ -29,20 +33,26 @@ import {
 vi.mock("@/store/cloudCharacterRepository", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   saveCharacter: vi.fn(async (): Promise<SaveResult> => "saved"),
+  createCharacter: vi.fn(async (name: string) => ({
+    result: "saved" as const,
+    slug: nameToSlug(name),
+  })),
+  fetchCharactersForUser: vi.fn(async () => []),
 }));
 vi.mock("@/domain/save/migrationAnalytics", () => ({
   trackSaveMigration: vi.fn(async () => {}),
 }));
 
 const saveMock = vi.mocked(saveCharacter);
+const createMock = vi.mocked(createCharacter);
 
 /** What CharacterRoster / CharacterChip / useAuthStore do on a cloud open. */
-const openFromCloud = async (raw: unknown, gmRev?: number) => {
+const openFromCloud = async (raw: unknown, gmRev?: number, slug = "saved") => {
   setCloudLoadInProgress(true);
   try {
     return await useCharacterStore
       .getState()
-      .importJSON(JSON.stringify(raw), { source: "cloud", gmRev });
+      .importJSON(JSON.stringify(raw), { source: "cloud", gmRev, slug });
   } finally {
     setCloudLoadInProgress(false);
   }
@@ -58,7 +68,11 @@ describe("cloud load write-back (#35)", () => {
     setCloudLoadInProgress(true);
     const result = await useCharacterStore
       .getState()
-      .importJSON(JSON.stringify(dalinar), { source: "cloud", gmRev: 123 });
+      .importJSON(JSON.stringify(dalinar), {
+        source: "cloud",
+        gmRev: 123,
+        slug: "dalinar_kholin",
+      });
     expect(result.success).toBe(true);
     // Held back while the load is in flight.
     expect(saveMock).not.toHaveBeenCalled();
@@ -83,7 +97,7 @@ describe("cloud load write-back (#35)", () => {
     setCloudLoadInProgress(true);
     await useCharacterStore
       .getState()
-      .importJSON(JSON.stringify(dalinar), { source: "cloud" });
+      .importJSON(JSON.stringify(dalinar), { source: "cloud", slug: "d" });
     setCloudLoadInProgress(true); // another character opened before the first ended
     setCloudLoadInProgress(false);
     expect(saveMock).not.toHaveBeenCalled();
@@ -254,7 +268,9 @@ describe("GM resource edits on the open cloud sheet", () => {
       ...character,
       name: "Another character",
     });
-    expect((await openFromCloud(next)).success).toBe(true);
+    expect(
+      (await openFromCloud(next, undefined, "another_character")).success,
+    ).toBe(true);
     const { updateScratchNotes } = useCharacterStore.getState();
     updateScratchNotes("another player's own edit");
     await flushCloudSaves();
@@ -304,5 +320,76 @@ it("sends a flushed GM revision after the older player save finishes", async () 
   expect(saveMock.mock.calls[1]?.[1]).toMatchObject({
     meta: { gmRev: 42 },
     character: { scratchNotes: "in the older save", resources: { health: 3 } },
+  });
+});
+
+describe("a character's cloud slug is its id, not its name", () => {
+  beforeEach(() => {
+    saveMock.mockClear();
+    createMock.mockClear();
+    setCloudUserId("user-1");
+  });
+
+  it("a renamed character keeps saving to its slug and keeps its campaign seat", async () => {
+    expect((await openFromCloud(sali, undefined, "sali")).success).toBe(true);
+    const seat = characterParticipantId(
+      "user-1",
+      useCharacterOwnerStore.getState().slug ?? "",
+    );
+    useCharacterStore.getState().updateBasicInfo({ name: "Sali Nowa" });
+    await flushCloudSaves();
+    expect(saveMock.mock.calls.map(([slug]) => slug)).toEqual(["sali"]);
+    expect(createMock).not.toHaveBeenCalled();
+    expect(useCharacterOwnerStore.getState().slug).toBe("sali");
+    expect(characterParticipantId("user-1", "sali")).toBe(seat);
+  });
+
+  it("a new character gets its slug at the first save, once, and keeps it", async () => {
+    const { resetCharacter, replaceCharacter } = useCharacterStore.getState();
+    resetCharacter();
+    expect(useCharacterOwnerStore.getState().slug).toBeNull();
+    // Still in the wizard: nothing goes to the cloud.
+    useCharacterStore.getState().updateBasicInfo({ name: "Szkic" });
+    await flushCloudSaves();
+    expect(createMock).not.toHaveBeenCalled();
+
+    let finish!: () => void;
+    createMock.mockImplementationOnce(
+      (name) =>
+        new Promise((resolve) => {
+          finish = () => resolve({ result: "saved", slug: nameToSlug(name) });
+        }),
+    );
+    const { character } = useCharacterStore.getState();
+    replaceCharacter({ ...character, isCreated: true, name: "Thrall" });
+    const first = flushCloudSaves();
+    // A second edit while the first save is still picking the slug must not create another character.
+    useCharacterStore.getState().updateBasicInfo({ name: "Go'el" });
+    const second = flushCloudSaves();
+    finish();
+    await first;
+    await second;
+    expect(createMock).toHaveBeenCalledTimes(1);
+    expect(createMock.mock.calls[0]?.[0]).toBe("Thrall");
+    expect(saveMock.mock.calls.map(([slug]) => slug)).toEqual(["thrall"]);
+    expect(useCharacterOwnerStore.getState().slug).toBe("thrall");
+    expect(saveMock.mock.calls[0]?.[1]).toMatchObject({
+      character: { name: "Go'el" },
+    });
+  });
+
+  it("a debounced edit of the previous character never goes to the next one's slug", async () => {
+    expect((await openFromCloud(sali, undefined, "sali")).success).toBe(true);
+    useCharacterStore.getState().updateScratchNotes("sali's edit");
+    expect((await openFromCloud(dalinar, undefined, "dalinar")).success).toBe(
+      true,
+    );
+    await flushCloudSaves();
+    const sent = saveMock.mock.calls.map(([slug, envelope]) => [
+      slug,
+      (envelope.character as { scratchNotes?: string }).scratchNotes,
+    ]);
+    expect(sent[0]).toEqual(["sali", "sali's edit"]);
+    expect(useCharacterOwnerStore.getState().slug).toBe("dalinar");
   });
 });

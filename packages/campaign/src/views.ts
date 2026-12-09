@@ -47,6 +47,8 @@ export interface InviteCharacter {
   raceId?: string;
   classId?: string;
   characterImageUrl?: string;
+  /** Its cloud slug, only when it is the signed-in viewer's own: says which seat is theirs (names repeat). */
+  mySlug?: string;
 }
 
 export interface CampaignInvite {

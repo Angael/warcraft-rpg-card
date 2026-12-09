@@ -4,7 +4,6 @@
  * Keep out: character HTTP calls (cloudCharacterRepository).
  */
 import { createDefaultLoadedCharacter } from "@/domain/save/persist";
-import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import {
   useCharacterStore,
   waitForCharacterHydration,
@@ -18,6 +17,7 @@ import { openCloudCharacter } from "@/store/openCloudCharacter";
 import {
   forgetLastCloudCharacter,
   readLastCloudCharacter,
+  resetCloudIdentity,
   setCloudUserId,
 } from "@/store/persistence/characterSync";
 import { create } from "zustand";
@@ -68,7 +68,7 @@ export const useAuthStore = create<AuthState>(() => ({
 /** Sole place that switches the signed-in user and the character source with it. */
 async function applyUser(user: AuthUser | null) {
   setCloudUserId(user?.id ?? null);
-  useCharacterOwnerStore.setState({ owner: null });
+  resetCloudIdentity();
   if (!user) {
     useCloudCharacterListStore.getState().clearCharacters();
     useAuthStore.setState({ user: null, isAuthLoading: true });

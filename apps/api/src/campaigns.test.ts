@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import type {
   CampaignAction,
+  CampaignInvite,
   CampaignSummary,
   CampaignView,
 } from "@wrpg/campaign";
@@ -391,6 +392,9 @@ test("an invite shows the table before signing in, and nothing private", async (
     gmName: "gm",
     characters: [{ name: "sali", raceId: "race:elfy" }, { name: "dalinar" }],
   });
+  // A signed-in viewer learns which seat is theirs (by slug: names repeat), and only theirs.
+  const seen = (await (await ala.request(join)).json()) as CampaignInvite;
+  expect(seen.characters.map((c) => c.mySlug)).toEqual(["sali", undefined]);
   // Joining still needs an account, and a replaced link shows nothing.
   expect((await app.request(`/api/${join}`, { method: "POST" })).status).toBe(
     401,

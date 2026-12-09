@@ -56,7 +56,11 @@ const characterName = (data: string, fallback: string) => {
   return typeof name === "string" && name ? name : fallback;
 };
 
-const inviteCharacter = (data: string, slug: string): InviteCharacter => {
+const inviteCharacter = (
+  data: string,
+  slug: string,
+  isViewers: boolean,
+): InviteCharacter => {
   const { raceId, classId, characterImageUrl } = (
     JSON.parse(data) as { character: InviteCharacter }
   ).character;
@@ -65,6 +69,7 @@ const inviteCharacter = (data: string, slug: string): InviteCharacter => {
     raceId,
     classId,
     characterImageUrl,
+    ...(isViewers ? { mySlug: slug } : {}),
   };
 };
 
@@ -162,13 +167,16 @@ export function addCampaignRoutes(
   app.get("/api/campaigns/invites/:code", (c) => {
     const campaign = db.campaignByInvite(c.req.param("code"));
     if (!campaign) return notFound(c);
+    const viewer = sessionUser(c)?.id;
     return c.json({
       id: campaign.id,
       name: campaign.name,
       gmName: campaign.gm_name ?? "Mistrz gry",
       characters: db
         .campaignCharacters(campaign.id)
-        .map(({ data, slug }) => inviteCharacter(data, slug)),
+        .map(({ data, slug, user_id }) =>
+          inviteCharacter(data, slug, user_id === viewer),
+        ),
     } satisfies CampaignInvite);
   });
 

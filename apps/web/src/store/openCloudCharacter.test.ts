@@ -44,6 +44,7 @@ it("opens the user's own character", async () => {
   expect(importMock).toHaveBeenCalledWith('{"character":{}}', {
     source: "cloud",
     owner: null,
+    slug: "sali",
     mirror: "1/sali",
   });
 });

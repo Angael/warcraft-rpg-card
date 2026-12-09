@@ -43,6 +43,7 @@ export async function openCloudCharacter({
       .importJSON(JSON.stringify(raw), {
         source: "cloud",
         owner,
+        slug,
         ...(gmRev > 0 ? { gmRev } : {}),
         mirror: cloudMirrorFor(owner?.id ?? userId, slug),
       });

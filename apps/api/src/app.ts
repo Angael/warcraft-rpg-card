@@ -233,6 +233,12 @@ export function createApp(opts: AppOptions) {
   const storeCharacter = async (c: Context, userId: number, slug: string) => {
     const check = checkEnvelope(slug, await c.req.text());
     if (!check.ok) return c.json({ error: check.error }, check.status);
+    // `If-None-Match: *` = the first save of a new character: never over another one with the same slug.
+    if (
+      c.req.header("If-None-Match") === "*" &&
+      db.getCharacter(userId, slug) !== null
+    )
+      return c.json({ error: "slug taken" }, 412);
     if (!db.putCharacter(userId, slug, check.text, check.savedAt))
       return c.json(OUTDATED_SAVE, 409);
     campaigns.characterSaved(userId, slug);
