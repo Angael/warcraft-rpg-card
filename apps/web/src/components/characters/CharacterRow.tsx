@@ -23,6 +23,8 @@ export interface CharacterRowProps {
   savedAt?: string;
   /** Name of the campaign it plays in. */
   campaign?: string;
+  /** The campaign is fighting right now. */
+  campaignInCombat?: boolean;
   isCurrent?: boolean;
   isLoading?: boolean;
   disabled?: boolean;

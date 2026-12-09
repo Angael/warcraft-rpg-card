@@ -42,3 +42,6 @@ export const LongName: Story = {
 export const NoArt: Story = {
   args: { name: "Bezimienny", raceId: "?", classId: "?" },
 };
+export const InCampaign: Story = {
+  args: { campaign: "Testwood", campaignInCombat: true, isCurrent: true },
+};

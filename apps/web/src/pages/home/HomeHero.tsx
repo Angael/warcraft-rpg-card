@@ -1,6 +1,7 @@
 /**
  * Why: the first thing on `/`. With an active character it is that character's banner (their class-path art,
- * portrait, crest, level) and a one-click way back into the sheet; without one it is an invitation, slowly
+ * portrait, crest, level) and one click back into the sheet (and its campaign); picking another character is
+ * "Twoje gry" below, so the banner does not repeat it; without one it is an invitation, slowly
  * cycling the handbook's chapter art behind a "create a character" call to action.
  * Use in: HomePage. `HomeHeroView` is the store-free view (stories); `HomeHero` wires the active character.
  * Keep out: character list / import logic (CharacterRoster) and handbook data imports.
@@ -20,8 +21,7 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import { isClassId, isRaceId } from "@/types/enums";
 import { Button } from "@/ui";
-import { entryHref } from "@/wiki/lib/kinds";
-import { ArrowRight, BookOpen, Plus, ScrollText, Users } from "lucide-react";
+import { ArrowRight, Plus, ScrollText, Users } from "lucide-react";
 import { type CSSProperties, useState } from "react";
 import { Link } from "react-router";
 import s from "./HomeHero.module.css";
@@ -146,18 +146,6 @@ function CharacterBanner({ character }: { character: HeroCharacter }) {
               leftSection={<Users size={16} />}
             >
               {character.campaign.name}
-            </Button>
-          ) : null}
-          {classId ? (
-            <Button
-              component={Link}
-              to={entryHref(classId)}
-              variant="default"
-              size="md"
-              className={s.onArt}
-              leftSection={<BookOpen size={16} />}
-            >
-              {WOW_CLASS_NAMES_BY_ID[classId]} w podręczniku
             </Button>
           ) : null}
         </div>

@@ -2,7 +2,7 @@ import { INGREDIENT_ICONS, SECTION_ART } from "@/components/shared/handbookArt";
 /**
  * Why: the handbook's sections on `/` as a picture-led grid: the big sections get a tile with their best
  * illustration, the rest a table-of-contents strip, so the home page shows what the book holds instead of a list of
- * words. Counts are left out on purpose: they need the 3 MB handbook, which this page must not load.
+ * words; the head links the PDF. Counts are left out on purpose: they need the 3 MB handbook, which this page must not load.
  * Use in: HomePage.
  * Keep out: handbook data imports.
  */
@@ -10,7 +10,7 @@ import { cx } from "@/ui";
 import { KindIcon, kindGroup } from "@/wiki/components/KindMarker";
 import { KIND_LABELS, kindHref } from "@/wiki/lib/kinds";
 import type { EntryKind } from "@wrpg/handbook";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import s from "./HandbookBento.module.css";
@@ -62,6 +62,16 @@ export function HandbookBento() {
         id="home-handbook"
         title="Odkryj podręcznik"
         subtitle="Cały podręcznik Warcraft RPG w przeglądarce, z podglądem każdego odnośnika."
+        action={
+          <a
+            className={s.pdf}
+            href="/Warcraft-RPG-10.1.0.pdf"
+            download="Warcraft-RPG-10.1.0.pdf"
+          >
+            <Download size={14} /> Podręcznik w PDF
+            <span className={s.pdfSize}>41 MB</span>
+          </a>
+        }
       />
       <div className={s.grid}>
         {TILES.map(({ kind, area, blurb }, i) => (

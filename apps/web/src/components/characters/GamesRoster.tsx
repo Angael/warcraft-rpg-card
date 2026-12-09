@@ -1,12 +1,14 @@
 /**
- * Why: the character list on `/`: every character the player has (the active local one plus cloud saves)
- * shown at once. Clicking a row makes it the active character and opens its sheet; the same panel creates,
- * imports and deletes characters and offers Google sign-in for cloud saves.
- * Use in: HomePage. Cards are CharacterCard; confirms are ResponsiveDialog.
+ * Why: "Twoje gry" on `/`: the one place to pick what to play. Every character (the active local one plus cloud
+ * saves, each with the campaign it plays in) and every campaign the user runs as game master, side by side;
+ * plus creating a character, importing one and creating a campaign. Signed out it offers Google sign-in;
+ * right after signing in it briefly confirms who is signed in (sign-out lives in AppMenu).
+ * Use in: HomePage. Cards are CharacterCard / GmCampaignTile; confirms are ResponsiveDialog.
  * Keep out: the sheet chrome (top bar character menu lives in components/shell).
  */
 import { analytics } from "@/analytics";
 import { useCampaignList } from "@/campaign/campaignStore";
+import { GmCampaignTile } from "@/campaign/components/GmCampaignTile";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { useResetCharacter } from "@/components/shell/useResetCharacter";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
@@ -17,20 +19,22 @@ import {
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
-import { useAuthStore } from "@/store/useAuthStore";
+import { takeJustSignedIn, useAuthStore } from "@/store/useAuthStore";
 import { Button, EmptyState, Group, PlainButton, Stack, Text } from "@/ui";
-import { Plus, ShieldCheck, Upload, UserRound } from "lucide-react";
-import { type ChangeEvent, useRef, useState } from "react";
+import { Crown, Plus, ShieldCheck, Upload, UserRound } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AccountBanner } from "./AccountBanner";
 import { CharacterCard } from "./CharacterCard";
-import classes from "./CharacterRoster.module.css";
-import { readTextFile } from "./characterFile";
+import classes from "./GamesRoster.module.css";
+import { useCharacterImport } from "./useCharacterImport";
 
-export function CharacterRoster() {
+/** How long the "signed in as" confirmation stays after coming back from Google. */
+const WELCOME_MS = 6000;
+
+export function GamesRoster() {
   const navigate = useNavigate();
   const character = useCharacterStore((state) => state.character);
-  const importJSON = useCharacterStore((state) => state.importJSON);
   const user = useAuthStore((state) => state.user);
   const isAuthLoading = useAuthStore((state) => state.isAuthLoading);
   const cloudEnabled = useAuthStore((state) => state.cloudEnabled);
@@ -49,13 +53,16 @@ export function CharacterRoster() {
     null,
   );
   const [deleting, setDeleting] = useState(false);
-  const importInputRef = useRef<HTMLInputElement>(null);
+  const characterImport = useCharacterImport();
+  const campaigns = useCampaignList().list;
+  const [welcome, setWelcome] = useState(takeJustSignedIn);
+  useEffect(() => {
+    if (!welcome) return;
+    const timer = window.setTimeout(() => setWelcome(false), WELCOME_MS);
+    return () => window.clearTimeout(timer);
+  }, [welcome]);
   const [resetConfirm, setResetConfirm] = useState(false);
   const resetCharacter = useResetCharacter(() => navigate("/create"));
-
-  const { list: campaigns } = useCampaignList();
-  const campaignOf = (slug: string) =>
-    campaigns?.find(({ mySlugs }) => mySlugs.includes(slug))?.name;
 
   const isLoggedIn = Boolean(user);
   const currentSlug = useCharacterOwnerStore((state) => state.slug);
@@ -93,31 +100,15 @@ export function CharacterRoster() {
     }
   };
 
-  const applyImport = async (json: string) => {
-    const result = await importJSON(json);
-    if (!result.success) {
-      setError(result.error || "Nieprawidłowy plik postaci");
-      return;
-    }
-    analytics.track("character_loaded", { source: "file" });
-    openSheet();
-  };
-
-  const handleImportChange = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.currentTarget.files?.[0];
-    event.currentTarget.value = "";
-    if (!file) return;
-    setError(null);
-    let json: string;
-    try {
-      json = await readTextFile(file);
-    } catch {
-      setError("Nie udało się odczytać pliku postaci");
-      return;
-    }
-    // An imported file is a new character: its first save gets its own slug, never another character's.
-    await applyImport(json);
-  };
+  /** The campaign a character of yours plays in (as a player). */
+  const campaignOf = (slug: string) =>
+    campaigns?.find(
+      (campaign) =>
+        campaign.role === "player" && campaign.mySlugs.includes(slug),
+    );
+  const gmCampaigns =
+    (user && campaigns?.filter(({ role }) => role === "gm")) || [];
+  const currentCampaign = currentSlug ? campaignOf(currentSlug) : undefined;
 
   const handleNew = () => {
     if (!character.isCreated) {
@@ -138,7 +129,7 @@ export function CharacterRoster() {
     setDeleteConfirm(null);
   };
 
-  const hasAny = showCurrent || others.length > 0;
+  const hasAny = showCurrent || others.length > 0 || gmCampaigns.length > 0;
   // One settled state instead of empty → cloud loader → list: hold a skeleton until auth resolves and,
   // when signed in, the first cloud listing for this user has landed.
   const isResolving =
@@ -146,42 +137,56 @@ export function CharacterRoster() {
 
   return (
     <section className={classes.roster} aria-labelledby="roster-title">
-      {cloudEnabled && !isAuthLoading ? (
-        <div className={classes.reveal}>
-          {user ? (
-            <AccountBanner
-              status="signedIn"
-              name={user.name}
-              email={user.email}
-              picture={user.picture}
-              onSignOut={() => void signOut()}
-            />
-          ) : (
-            <AccountBanner status="signedOut" onSignIn={signInWithGoogle} />
-          )}
-        </div>
-      ) : null}
-
       <header className={classes.head}>
         <h2 id="roster-title" className={classes.title}>
-          Twoje postacie
+          Twoje gry
         </h2>
-        <Group gap="xs">
+        <Group gap="xs" wrap="nowrap">
           {user?.isAdmin ? (
             <Link to="/admin" className={classes.adminLink}>
               <ShieldCheck size={14} /> Panel admina
             </Link>
           ) : null}
           <Button
-            variant="default"
+            variant="subtle"
             size="compact-md"
             leftSection={<Upload size={14} />}
-            onClick={() => importInputRef.current?.click()}
+            onClick={characterImport.pick}
           >
-            Import
+            Importuj postać
           </Button>
+          {user ? (
+            <Button
+              variant="subtle"
+              size="compact-md"
+              leftSection={<Crown size={14} />}
+              onClick={() => navigate("/campaigns")}
+            >
+              Nowa kampania
+            </Button>
+          ) : null}
         </Group>
       </header>
+
+      {cloudEnabled && !isAuthLoading ? (
+        user ? (
+          welcome ? (
+            <output className={`${classes.welcome} ${classes.reveal}`}>
+              <AccountBanner
+                status="signedIn"
+                name={user.name}
+                email={user.email}
+                picture={user.picture}
+                onSignOut={() => void signOut()}
+              />
+            </output>
+          ) : null
+        ) : (
+          <div className={classes.reveal}>
+            <AccountBanner status="signedOut" onSignIn={signInWithGoogle} />
+          </div>
+        )
+      ) : null}
 
       {isResolving ? (
         <div className={classes.grid} aria-busy="true">
@@ -190,6 +195,13 @@ export function CharacterRoster() {
         </div>
       ) : hasAny ? (
         <div className={`${classes.grid} ${classes.reveal}`}>
+          {gmCampaigns.map((campaign) => (
+            <GmCampaignTile
+              key={campaign.id}
+              campaign={campaign}
+              onOpen={() => navigate(`/campaigns/${campaign.id}`)}
+            />
+          ))}
           {showCurrent ? (
             <CharacterCard
               name={character.name}
@@ -197,7 +209,8 @@ export function CharacterRoster() {
               classId={character.classId}
               imageUrl={character.characterImageUrl}
               savedAt={currentMeta?.savedAt}
-              campaign={currentSlug ? campaignOf(currentSlug) : undefined}
+              campaign={currentCampaign?.name}
+              campaignInCombat={currentCampaign?.inCombat}
               isCurrent
               disabled={isBusy}
               onSelect={openSheet}
@@ -211,7 +224,8 @@ export function CharacterRoster() {
               classId={meta.classId}
               imageUrl={meta.characterImageUrl}
               savedAt={meta.savedAt}
-              campaign={campaignOf(meta.slug)}
+              campaign={campaignOf(meta.slug)?.name}
+              campaignInCombat={campaignOf(meta.slug)?.inCombat}
               isLoading={loadingSlug === meta.slug}
               disabled={isBusy}
               onSelect={() => void handleSelectCloud(meta)}
@@ -242,23 +256,17 @@ export function CharacterRoster() {
             </Button>
           }
         >
-          Stwórz bohatera w kreatorze albo zaimportuj plik JSON.
+          Stwórz bohatera w kreatorze albo zaimportuj plik postaci.
         </EmptyState>
       )}
 
-      {error ? (
+      {error || characterImport.error ? (
         <Text color="danger" size="sm">
-          {error}
+          {error ?? characterImport.error}
         </Text>
       ) : null}
 
-      <input
-        ref={importInputRef}
-        type="file"
-        accept="application/json,.json"
-        hidden
-        onChange={(e) => void handleImportChange(e)}
-      />
+      {characterImport.element}
 
       <ResponsiveDialog
         size="sm"

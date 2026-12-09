@@ -1,8 +1,8 @@
 /**
  * Why: a character on the `/` roster as a small banner card: class art strip, portrait (own picture, else the
- * race portrait, else the initial), class crest, name, race · class and last save. Clicking it opens / loads
+ * race portrait, else the initial), class crest, name, race · class and the campaign it plays in. Clicking it opens / loads
  * the character; cloud saves can be deleted from the corner.
- * Use in: CharacterRoster and JoinCampaignPage.
+ * Use in: GamesRoster (home) and JoinCampaignPage.
  * Keep out: loading/import logic; callers pass `onSelect` / `onDelete`.
  */
 import {
@@ -12,31 +12,17 @@ import {
 } from "@/components/shared/handbookArt";
 import { isClassId, isRaceId } from "@/types/enums";
 import { Badge, IconButton, PlainButton } from "@/ui";
-import { Loader2, Trash2, Users } from "lucide-react";
+import { Loader2, Swords, Trash2, Users } from "lucide-react";
 import s from "./CharacterCard.module.css";
 import { type CharacterRowProps, characterSubtitle } from "./CharacterRow";
-
-const formatSaved = (iso: string) => {
-  try {
-    return new Date(iso).toLocaleString("pl-PL", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return iso;
-  }
-};
 
 export function CharacterCard({
   name,
   raceId,
   classId,
   imageUrl,
-  savedAt,
   campaign,
+  campaignInCombat,
   isCurrent,
   isLoading,
   disabled,
@@ -99,11 +85,18 @@ export function CharacterCard({
           </span>
           {campaign ? (
             <span className={s.campaign}>
-              <Users size={13} aria-hidden /> {campaign}
+              <Users size={13} aria-hidden />
+              <span className={s.campaignName}>Gracz · {campaign}</span>
+              {campaignInCombat ? (
+                <Badge
+                  size="xs"
+                  tone="danger"
+                  leftSection={<Swords size={11} />}
+                >
+                  Walka
+                </Badge>
+              ) : null}
             </span>
-          ) : null}
-          {savedAt ? (
-            <span className={s.date}>Zapis: {formatSaved(savedAt)}</span>
           ) : null}
         </span>
         {isLoading ? (

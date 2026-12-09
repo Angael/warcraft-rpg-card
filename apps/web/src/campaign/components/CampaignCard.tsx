@@ -20,7 +20,7 @@ export function CampaignCard({ campaign }: { campaign: CampaignSummary }) {
       title={campaign.name}
       description={
         <>
-          {isGm ? "Prowadzisz" : `Prowadzi ${campaign.gmName}`} ·{" "}
+          {isGm ? "Mistrz gry (Ty)" : `Gracz · prowadzi ${campaign.gmName}`} ·{" "}
           {charactersLabel(campaign.characterCount)}
         </>
       }

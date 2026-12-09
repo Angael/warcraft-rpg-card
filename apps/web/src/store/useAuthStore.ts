@@ -44,6 +44,23 @@ interface AuthState {
   signOut: () => Promise<void>;
 }
 
+const JUST_SIGNED_IN = "wrpg:justSignedIn";
+const markSigningIn = () => {
+  try {
+    sessionStorage.setItem(JUST_SIGNED_IN, "1");
+  } catch {}
+};
+/** True once after coming back from Google sign-in, for a brief "signed in" confirmation. */
+export const takeJustSignedIn = (): boolean => {
+  try {
+    const value = sessionStorage.getItem(JUST_SIGNED_IN);
+    sessionStorage.removeItem(JUST_SIGNED_IN);
+    return value === "1";
+  } catch {
+    return false;
+  }
+};
+
 export const useAuthStore = create<AuthState>(() => ({
   user: null,
   isAuthLoading: true,
@@ -51,6 +68,7 @@ export const useAuthStore = create<AuthState>(() => ({
   signInWithGoogle: async () => {
     // The page leaves for Google and comes back signed in; local state is already in localStorage.
     const back = location.pathname + location.search;
+    markSigningIn();
     location.assign(
       `/api/auth/google/start?return=${encodeURIComponent(back)}`,
     );

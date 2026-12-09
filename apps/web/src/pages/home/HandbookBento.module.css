@@ -377,3 +377,23 @@
     display: none;
   }
 }
+
+.pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-link);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pdf:hover {
+  text-decoration: underline;
+}
+
+.pdfSize {
+  color: var(--text-faint);
+  font-weight: 500;
+}
