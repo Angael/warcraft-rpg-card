@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   type TreePlace,
   dropPart,
+  formatBytes,
+  moveTargets,
   pathOf,
   placeAt,
   placeByKey,
@@ -115,5 +117,32 @@ describe("noteTree", () => {
       "wątek",
     ]);
     expect(pathOf(NOTES, NOTES[1]).map((n) => n.id)).toEqual(["miasto"]);
+  });
+
+  it("drops into a folder like into a note, never into a picture", () => {
+    expect(dropPart("folder", 0.5)).toBe("inside");
+    expect(dropPart("image", 0.5)).toBe("after");
+  });
+
+  it("moves only to places outside the moved branch", () => {
+    const notes = [...NOTES, note("teczka", null, { kind: "folder" })];
+    expect(moveTargets(notes, "miasto").map((t) => t.id)).toEqual([
+      null,
+      "wątek",
+      "teczka",
+    ]);
+    expect(moveTargets(notes, "mapa").map((t) => [t.id, t.path])).toEqual([
+      [null, ""],
+      ["miasto", ""],
+      ["karczma", "miasto"],
+      ["wątek", ""],
+      ["teczka", ""],
+    ]);
+  });
+
+  it("writes sizes the Polish way", () => {
+    expect(formatBytes(132 * 1024 * 1024)).toBe("132 MB");
+    expect(formatBytes(4.5 * 1024 * 1024)).toBe("4,5 MB");
+    expect(formatBytes(0)).toBe("0 B");
   });
 });

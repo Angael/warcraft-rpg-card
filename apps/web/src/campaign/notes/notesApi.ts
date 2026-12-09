@@ -51,20 +51,30 @@ export const notesApi = {
     upload: NoteUpload,
     onProgress: (share: number) => void,
   ): Promise<number> => {
-    const form = new FormData();
-    form.set("id", upload.id);
-    form.set("title", upload.title);
-    if (upload.parentId) form.set("parentId", upload.parentId);
-    form.set("file", upload.file, "file");
+    // A picture goes as a form with its size and small version; a PDF or a video as the bare file, which the API
+    // writes to disk as it comes.
+    let body: Blob | FormData = upload.file;
+    let method = "PUT";
+    const query = new URLSearchParams({ title: upload.title });
+    if (upload.parentId) query.set("parentId", upload.parentId);
+    let url = `${notesUrl(campaignId)}/files/${upload.id}?${query}`;
     if (upload.picture) {
+      const form = new FormData();
+      form.set("id", upload.id);
+      form.set("title", upload.title);
+      if (upload.parentId) form.set("parentId", upload.parentId);
+      form.set("file", upload.file, "file");
       const { width, height, thumb } = upload.picture;
       form.set("width", String(width));
       form.set("height", String(height));
       if (thumb) form.set("thumb", thumb, "thumb");
+      body = form;
+      method = "POST";
+      url = `${notesUrl(campaignId)}/files`;
     }
     return new Promise((resolve, reject) => {
       const request = new XMLHttpRequest();
-      request.open("POST", `${notesUrl(campaignId)}/files`);
+      request.open(method, url);
       request.withCredentials = true;
       request.upload.onprogress = ({ loaded, total }) =>
         onProgress(total ? loaded / total : 0);
@@ -75,7 +85,7 @@ export const notesApi = {
             )
           : reject(new CampaignApiError(request.status));
       request.onerror = () => reject(new TypeError("unreachable"));
-      request.send(form);
+      request.send(body);
     });
   },
 };

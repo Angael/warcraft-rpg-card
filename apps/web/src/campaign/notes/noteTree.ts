@@ -3,7 +3,12 @@
  * moved with the keyboard. Pure, so the moves can be tested without dragging.
  * Use in: NotesTree. Keep out: changing the notes (packages/campaign `applyNoteEdit`).
  */
-import { type CampaignNote, childrenOf } from "@wrpg/campaign";
+import {
+  type CampaignNote,
+  branchIds,
+  canHold,
+  childrenOf,
+} from "@wrpg/campaign";
 
 export interface TreeRow {
   note: CampaignNote;
@@ -77,12 +82,12 @@ export const pathOf = (
 
 export type DropPart = "before" | "inside" | "after";
 
-/** `share` = how far down the row the pointer is, 0 to 1. Only notes have an inside. */
+/** `share` = how far down the row the pointer is, 0 to 1. Only folders and notes have an inside. */
 export const dropPart = (
   kind: CampaignNote["kind"],
   share: number,
 ): DropPart =>
-  kind === "note"
+  canHold(kind)
     ? share < 0.25
       ? "before"
       : share > 0.75
@@ -138,7 +143,7 @@ export const placeByKey = (
         ? { parentId, beforeId: siblings[index + 2]?.id ?? null }
         : null;
     case "ArrowRight":
-      return above?.kind === "note"
+      return canHold(above?.kind)
         ? { parentId: above.id, beforeId: null }
         : null;
     case "ArrowLeft": {
@@ -153,4 +158,44 @@ export const placeByKey = (
     default:
       return null;
   }
+};
+
+export interface MoveTarget {
+  /** null = the top level. */
+  id: string | null;
+  title: string;
+  /** The folders and notes above it, from the top. */
+  path: string;
+}
+
+/** Where "Przenieś do…" can put a note: the top level and every folder or note outside its own branch, in tree order. */
+export const moveTargets = (
+  notes: readonly CampaignNote[],
+  id: string,
+): MoveTarget[] => {
+  const own = branchIds(notes, id);
+  const holders = treeRows(notes, new Set())
+    .map(({ note }) => note)
+    .filter((note) => canHold(note.kind) && !own.has(note.id))
+    .map((note) => ({
+      id: note.id,
+      title: note.title || "Bez tytułu",
+      path: pathOf(notes, note)
+        .map((above) => above.title || "Bez tytułu")
+        .join(" / "),
+    }));
+  return [{ id: null, title: "Najwyższy poziom", path: "" }, ...holders];
+};
+
+/** "132 MB", "4,5 MB", "820 kB", in Polish. */
+export const formatBytes = (bytes: number): string => {
+  const units = ["B", "kB", "MB", "GB"];
+  let value = bytes;
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  const digits = value < 10 && unit > 0 ? 1 : 0;
+  return `${value.toLocaleString("pl-PL", { maximumFractionDigits: digits })} ${units[unit]}`;
 };

@@ -42,7 +42,10 @@ export const copyNoteLink = (campaignId: string, noteId: string) =>
   );
 
 export const downloadName = ({ title, file }: CampaignNote) => {
-  const extension = file?.type.split("/")[1]?.replace("jpeg", "jpg");
+  const extension = file?.type
+    .split("/")[1]
+    ?.replace("jpeg", "jpg")
+    .replace("quicktime", "mov");
   return `${title.replace(/[\\/:*?"<>|]/g, " ").trim() || "plik"}.${extension}`;
 };
 

@@ -1,15 +1,18 @@
 /**
  * Why: turns whatever the GM drops, pastes or picks into something the API takes: a text becomes a note, a picture
- * gets its size and a small version, and one that is too big or in a format the API does not store (a phone's HEIC, a BMP)
+ * gets its size and a small version, a PDF or a video goes as it is, and a picture that is too big or in a format the API does not store (a phone's HEIC, a BMP)
  * is redrawn as WebP when this browser can read it.
  * Use in: notesStore. Keep out: sending (notesApi).
  */
 import {
+  FILE_HEAD_BYTES,
   IMAGE_TYPES,
   MAX_FILE_BYTES,
   MAX_NOTE_TEXT,
   MAX_NOTE_TITLE,
   fileTypeOf,
+  isVideoType,
+  maxBytesOf,
 } from "@wrpg/campaign";
 
 const THUMB_SIDE = 480;
@@ -26,7 +29,9 @@ export type PreparedFile =
   /** Why not, for the GM. */
   | { kind: "refused"; reason: string };
 
-const TOO_BIG = `Plik jest większy niż ${MAX_FILE_BYTES / 1024 / 1024} MB.`;
+const tooBig = (max: number) =>
+  `Plik jest większy niż ${max / 1024 / 1024} MB.`;
+const TOO_BIG = tooBig(MAX_FILE_BYTES);
 
 /** "mapa_portu-v2.png" reads as "mapa portu v2"; a pasted picture has no name worth keeping. */
 export const titleFromFileName = (name: string): string => {
@@ -66,18 +71,18 @@ export const prepareFile = async (file: File): Promise<PreparedFile> => {
       : { kind: "text", text };
   }
   const type = fileTypeOf(
-    new Uint8Array(await file.slice(0, 16).arrayBuffer()),
+    new Uint8Array(await file.slice(0, FILE_HEAD_BYTES).arrayBuffer()),
   );
-  if (type === "application/pdf")
-    return file.size > MAX_FILE_BYTES
-      ? { kind: "refused", reason: TOO_BIG }
+  if (type === "application/pdf" || isVideoType(type ?? undefined))
+    return type && file.size > maxBytesOf(type)
+      ? { kind: "refused", reason: tooBig(maxBytesOf(type)) }
       : { kind: "file", file };
 
   const picture = await createImageBitmap(file).catch(() => null);
   if (!picture)
     return {
       kind: "refused",
-      reason: "Można dodać obrazy, pliki PDF i tekst.",
+      reason: "Można dodać obrazy, filmy (MP4, WebM), pliki PDF i tekst.",
     };
   try {
     const thumb = await draw(picture, THUMB_SIDE, 0.8);

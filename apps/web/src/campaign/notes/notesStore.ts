@@ -13,6 +13,7 @@ import {
   type NoteEdit,
   applyNoteEdit,
   newNoteId,
+  usedBytesOf,
 } from "@wrpg/campaign";
 import { useEffect } from "react";
 import { create } from "zustand";
@@ -163,6 +164,13 @@ const pause = (sender: Sender, ms: number) =>
     };
   });
 
+/** The API's answer, worked out here: a copy or a removal changes how much the files take. */
+const withNotes = (version: number, notes: CampaignNote[]): CampaignNotes => ({
+  version,
+  notes,
+  usedBytes: usedBytesOf(notes),
+});
+
 const sendAll = async (campaignId: string, sender: Sender) => {
   const key = gmKey(campaignId);
   for (;;) {
@@ -182,14 +190,10 @@ const sendAll = async (campaignId: string, sender: Sender) => {
         refused: false,
         server:
           server && version === server.version + 1
-            ? {
+            ? withNotes(
                 version,
-                notes: applyNoteEdit(
-                  server.notes,
-                  edit,
-                  new Date().toISOString(),
-                ),
-              }
+                applyNoteEdit(server.notes, edit, new Date().toISOString()),
+              )
             : server,
       }));
       // Somebody else (another tab) changed something in between.
