@@ -131,7 +131,7 @@ export function TableBoard({
       <div className={cx(s.board, compact && s.compact)}>
         <DropZone
           zone="on"
-          title="Na stole"
+          title={compact ? "Materiały na stole" : "Na stole"}
           hint={
             onTable.length
               ? "Gracze to widzą"
@@ -157,7 +157,7 @@ export function TableBoard({
         {under.length || compact ? (
           <DropZone
             zone="under"
-            title="Pod stołem"
+            title={compact ? "Materiały pod stołem" : "Pod stołem"}
             hint={
               under.length
                 ? "Gracze tego nie widzą. Przeciągnij na stół albo kliknij oko"
