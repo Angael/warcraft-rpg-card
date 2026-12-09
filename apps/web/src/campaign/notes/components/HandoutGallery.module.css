@@ -134,3 +134,46 @@
     gap: 8px;
   }
 }
+
+/* The strip under the table: small tiles in one row that scrolls sideways. */
+.small {
+  --row: 96px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.small::after {
+  content: none;
+}
+.small .tile {
+  flex: none;
+  width: calc(var(--shape) * var(--row));
+  max-width: none;
+  height: var(--row);
+}
+.small .paper {
+  padding: 10px;
+}
+.small .paperTitle {
+  font-size: var(--fs-sm);
+}
+.small .paperText {
+  display: none;
+}
+.small .eye {
+  top: 4px;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+}
+.grab {
+  cursor: grab;
+}
+.dragging {
+  opacity: 0.35;
+}
+/* A sheet of paper needs room for its title beside the eye. */
+.small .tile:has(.paper) {
+  width: 132px;
+}

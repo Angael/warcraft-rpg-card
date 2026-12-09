@@ -11,10 +11,10 @@ import {
   type AddFileKind,
   AddMenu,
 } from "@/campaign/notes/components/AddMenu";
-import { HandoutGallery } from "@/campaign/notes/components/HandoutGallery";
 import { MoveDialog } from "@/campaign/notes/components/MoveDialog";
 import { NotePane } from "@/campaign/notes/components/NotePane";
 import { NotesTree } from "@/campaign/notes/components/NotesTree";
+import { TableBoard } from "@/campaign/notes/components/TableBoard";
 import { notePath } from "@/campaign/notes/noteActions";
 import { formatBytes } from "@/campaign/notes/noteTree";
 import {
@@ -25,7 +25,7 @@ import {
   useCampaignNotes,
 } from "@/campaign/notes/notesStore";
 import { useFileIntake } from "@/campaign/notes/useFileIntake";
-import { EmberwakeLoader, Text, Title } from "@/ui";
+import { EmberwakeLoader, Text } from "@/ui";
 import {
   type CampaignNote,
   type CampaignView,
@@ -35,10 +35,9 @@ import {
   canHold,
   duplicateIds,
   newNoteId,
-  notesForPlayers,
   usedBytesOf,
 } from "@wrpg/campaign";
-import { Eye, EyeOff, ImagePlus } from "lucide-react";
+import { ImagePlus } from "lucide-react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useNavigate } from "react-router";
@@ -179,11 +178,6 @@ export function GmNotes({
   const usedBytes = server?.usedBytes ?? usedBytesOf(notes);
   // The menu adds into the open folder; with anything else open, at the top, as before folders.
   const folder = selected?.kind === "folder" ? selected : null;
-  const onTable = notesForPlayers(notes);
-  const under = notes.filter(
-    (note) =>
-      (note.kind === "image" || note.kind === "file") && note.sharedAt === null,
-  );
   const target = holderOf(overId ?? noteId);
   const targetTitle = notes.find(({ id }) => id === target)?.title;
   const removedCount = removing ? branchIds(notes, removing.id).size - 1 : 0;
@@ -285,43 +279,12 @@ export function GmNotes({
             onDuplicate={() => duplicate(selected)}
           />
         ) : notes.length ? (
-          <div className={s.overview}>
-            {[
-              {
-                title: "Na stole",
-                hint: onTable.length
-                  ? "Gracze to widzą"
-                  : "Nic jeszcze nie leży przed graczami",
-                icon: <Eye size={18} />,
-                list: onTable,
-              },
-              {
-                title: "Pod stołem",
-                hint: "Obrazy i pliki, których gracze nie widzą",
-                icon: <EyeOff size={18} />,
-                list: under,
-              },
-            ].map(({ title, hint, icon, list }) =>
-              title === "Na stole" || list.length ? (
-                <section key={title}>
-                  <header className={s.sectionHead}>
-                    {icon}
-                    <Title order={2}>{title}</Title>
-                    <Text as="span" color="muted" size="sm">
-                      {hint}
-                    </Text>
-                  </header>
-                  <HandoutGallery
-                    campaignId={campaignId}
-                    notes={list}
-                    label={title}
-                    onOpen={({ id }) => open(id)}
-                    onShare={share}
-                  />
-                </section>
-              ) : null,
-            )}
-          </div>
+          <TableBoard
+            campaignId={campaignId}
+            notes={notes}
+            onOpen={({ id }) => open(id)}
+            onShare={share}
+          />
         ) : (
           <button type="button" className={s.empty} onClick={() => pickFiles()}>
             <ImagePlus size={44} strokeWidth={1.4} />

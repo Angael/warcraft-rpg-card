@@ -26,6 +26,14 @@ const loaded = (picture: Locator) =>
     )
     .toBeGreaterThan(0);
 
+/** The text is read rendered; a click opens the raw Markdown. */
+async function writeText(gm: Page, text: string) {
+  const field = gm.getByRole("textbox", { name: "Treść" });
+  if (!(await field.isVisible())) await gm.getByLabel("Treść").click();
+  await field.fill(text);
+}
+const textOf = (gm: Page) => gm.getByLabel("Treść");
+
 async function openNotes(gm: Page) {
   await gm.getByRole("link", { name: "Notatki", exact: true }).click();
   await expect(gm.getByText("Upuść tu mapy i portrety")).toBeVisible();
@@ -90,7 +98,7 @@ test("the GM shows a map and a text, and players get them where they are", async
   const letter = player.getByRole("dialog", { name: "List" });
   await expect(letter).toContainText("Spotkajmy się o północy");
   // What the GM corrects, the player sees.
-  await gm.getByRole("textbox", { name: "Treść" }).fill("O świcie");
+  await writeText(gm, "O świcie");
   await expect(letter).toContainText("O świcie");
   // The address opens the same thing again; the GM's own text stays theirs.
   await player.reload();
@@ -111,7 +119,7 @@ test("the GM shows a map and a text, and players get them where they are", async
   if (phone) await gm.getByRole("link", { name: "Wróć do notatek" }).click();
   await gm.goto(`${gm.url().split("/notes")[0]}/notes`);
   await expect(
-    gm.getByRole("list", { name: "Na stole" }).getByRole("listitem"),
+    gm.getByRole("list", { name: "Materiały na stole" }).getByRole("listitem"),
   ).toHaveCount(2);
 });
 
@@ -256,7 +264,8 @@ test("files are dropped on a note and pasted anywhere", async ({
 
   // A screenshot pasted while writing lands in the same note; a text pasted outside of a field is a new one.
   await item(gm, "Wątki").click();
-  await gm.getByRole("textbox", { name: "Treść" }).focus();
+  await gm.getByLabel("Treść").focus();
+  await expect(gm.getByRole("textbox", { name: "Treść" })).toBeFocused();
   const paste = (kind: "picture" | "text") =>
     gm.evaluate(
       async ([kind, url]) => {
@@ -284,9 +293,7 @@ test("files are dropped on a note and pasted anywhere", async ({
   );
   await gm.evaluate(() => (document.activeElement as HTMLElement).blur());
   await paste("text");
-  await expect(gm.getByRole("textbox", { name: "Treść" })).toHaveValue(
-    "Wklejony plan",
-  );
+  await expect(textOf(gm)).toContainText("Wklejony plan");
 });
 
 test("writing goes on without a connection", async ({
@@ -297,7 +304,7 @@ test("writing goes on without a connection", async ({
   await button(gm, "Pokaż graczom").click();
   await expect(player.getByText("Marek pokazuje")).toBeVisible();
   await gm.context().setOffline(true);
-  await gm.getByRole("textbox", { name: "Treść" }).fill("Nowe mury");
+  await writeText(gm, "Nowe mury");
   await gm.waitForTimeout(1_000);
   await expect(gm.getByRole("textbox", { name: "Treść" })).toHaveValue(
     "Nowe mury",
@@ -309,4 +316,70 @@ test("writing goes on without a connection", async ({
     { timeout: 15_000 },
   );
   await expect(player.getByText(sali).first()).toBeAttached();
+});
+
+test("the GM drags things onto the table and off it, and players read Markdown", async ({
+  campaign: { gm, player },
+}) => {
+  await openNotes(gm);
+  await addNote(gm, "Pułapka", "");
+  // Tab from the title goes straight to the text, not to the buttons beside it.
+  await gm.getByRole("textbox", { name: "Tytuł" }).focus();
+  await gm.keyboard.press("Tab");
+  const field = gm.getByRole("textbox", { name: "Treść" });
+  await expect(field).toBeFocused();
+  await field.fill(
+    "## Uwaga\n**Podłoga** się zapada\n\n> [!warning] Nie wchodź\n> Kolce\n\n<b>html</b>",
+  );
+  // Left, the text is shown as it will look.
+  await gm.getByRole("textbox", { name: "Tytuł" }).focus();
+  await expect(
+    textOf(gm).getByRole("heading", { name: "Uwaga" }),
+  ).toBeVisible();
+  await gm.locator("input[type=file]").setInputFiles(MAP);
+  await expect(gm.getByRole("textbox", { name: "Tytuł" })).toHaveValue(
+    MAP_TITLE,
+  );
+
+  // The table page: both lie under the table; the map is dragged onto it.
+  await gm.goto(gm.url().split("/notes")[0]);
+  const under = gm.getByRole("list", { name: "Materiały pod stołem" });
+  const onTable = gm.getByRole("region", { name: "Materiały na stole" });
+  await expect(under.getByRole("listitem")).toHaveCount(2);
+  const map = under.getByRole("listitem").filter({
+    has: gm.getByRole("button", { name: MAP_TITLE, exact: true }),
+  });
+  await map.scrollIntoViewIfNeeded();
+  const from = await map.boundingBox();
+  const to = await onTable.boundingBox();
+  if (!from || !to) throw new Error("not laid out");
+  await gm.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await gm.mouse.down();
+  await gm.mouse.move(from.x + from.width / 2 + 10, from.y + 10, { steps: 3 });
+  await gm.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
+  await gm.mouse.up();
+  await expect(
+    gm.getByRole("list", { name: "Materiały na stole" }).getByRole("listitem"),
+  ).toHaveCount(1);
+  await expect(player.getByText("Marek pokazuje")).toBeVisible();
+
+  // The eye does the same without dragging.
+  await button(gm, "Pokaż graczom: Pułapka").click();
+  await player.getByRole("link", { name: "Drużyna", exact: true }).click();
+  const handouts = player.getByRole("list", {
+    name: "Materiały od mistrza gry",
+  });
+  await expect(handouts.getByRole("listitem")).toHaveCount(2);
+  await button(player, "Zamknij").click();
+  await button(handouts, "Pułapka").click();
+  const letter = player.getByRole("dialog", { name: "Pułapka" });
+  await expect(letter.getByRole("heading", { name: "Uwaga" })).toBeVisible();
+  await expect(letter.locator("strong")).toHaveText("Podłoga");
+  await expect(letter.locator("[data-callout=warning]")).toContainText("Kolce");
+  await expect(letter.locator("b")).toHaveCount(0);
+  await player.keyboard.press("Escape");
+
+  // Off the table again: hidden from the players.
+  await button(gm, `Schowaj przed graczami: ${MAP_TITLE}`).click();
+  await expect(handouts.getByRole("listitem")).toHaveCount(1);
 });

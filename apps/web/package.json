@@ -31,12 +31,16 @@
     "minalytics": "github:Angael/analytics#main&path:client",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-markdown": "10.1.0",
     "react-router": "^7.18.7",
+    "remark-breaks": "4.0.0",
+    "remark-gfm": "4.0.1",
     "zustand": "^5.0.11"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1",
     "@storybook/react-vite": "11.0.0-rc.1",
+    "@types/mdast": "4.0.4",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
