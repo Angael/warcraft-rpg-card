@@ -39,4 +39,15 @@ export const MOCK_NOTES: CampaignNote[] = [
     file: { type: "application/pdf", size: 400_000 },
   }),
   note("later", ""),
+  note("act2", "Akt II: Mroczne Wybrzeże", { kind: "folder" }),
+  note("intro", "Wstęp do aktu", {
+    parentId: "act2",
+    kind: "file",
+    file: { type: "video/mp4", size: 48_000_000 },
+  }),
+  note("npcs", "Postacie", { parentId: "act2", kind: "folder" }),
+  note("hermit", "Pustelnik", {
+    parentId: "npcs",
+    text: "Wie, gdzie leży wrak.",
+  }),
 ];

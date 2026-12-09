@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { applyNoteEdit } from "@wrpg/campaign";
+import { applyNoteEdit, duplicateIds } from "@wrpg/campaign";
 import { useState } from "react";
 import { MOCK_NOTES } from "../mockNotes";
 import { NotesTree, type NotesTreeProps } from "./NotesTree";
@@ -30,6 +30,16 @@ function Demo({ uploads }: Pick<NotesTreeProps, "uploads">) {
         onRemove={({ id }) =>
           setNotes(applyNoteEdit(notes, { type: "remove", id }, now))
         }
+        onDuplicate={({ id }) =>
+          setNotes(
+            applyNoteEdit(
+              notes,
+              { type: "duplicate", id, ids: duplicateIds(notes, id) },
+              now,
+            ),
+          )
+        }
+        onMove={() => {}}
         onRetryUpload={() => {}}
         onDismissUpload={() => {}}
       />
@@ -63,7 +73,7 @@ export const Uploading: Story = {
         parentId: null,
         title: "Nagranie",
         progress: 0,
-        error: "Można dodać obrazy, pliki PDF i tekst.",
+        error: "Można dodać obrazy, filmy (MP4, WebM), pliki PDF i tekst.",
         canRetry: false,
       },
       {

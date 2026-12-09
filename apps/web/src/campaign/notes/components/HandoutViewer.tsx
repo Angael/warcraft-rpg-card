@@ -1,14 +1,15 @@
 /**
  * Why: opens one thing the GM shares (or prepares): a picture full screen, with the other pictures one swipe away; a text
- * as a page to read; a PDF in the browser's own reader.
+ * as a page to read; a PDF in the browser's own reader, a video in its own player.
  * Use in: the party page, battle mode, the card about something new, and the GM's notes.
  * Keep out: which note is open (callers keep it) and the list itself (HandoutGallery).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
-import { Button, Lightbox, Stack } from "@/ui";
-import type { CampaignNote } from "@wrpg/campaign";
-import { ExternalLink } from "lucide-react";
+import { Button, Group, Lightbox, Stack } from "@/ui";
+import { type CampaignNote, isVideoType } from "@wrpg/campaign";
+import { Download, ExternalLink } from "lucide-react";
 import { useEffect } from "react";
+import { downloadName } from "../noteActions";
 import { noteFileUrl, noteThumbUrl } from "../notesApi";
 import s from "./HandoutViewer.module.css";
 import { NoteText } from "./NoteText";
@@ -75,7 +76,7 @@ export function HandoutViewer({
     >
       {note.kind === "file" ? (
         <Stack gap="md">
-          <PdfFrame campaignId={campaignId} note={note} />
+          <FileView campaignId={campaignId} note={note} />
           {note.text ? <NoteText text={note.text} /> : null}
         </Stack>
       ) : (
@@ -87,7 +88,51 @@ export function HandoutViewer({
   );
 }
 
-/** The browser's own reader in place; phones have none, so there the button is all. */
+/** A PDF or a video, whichever the file is. */
+export function FileView({
+  campaignId,
+  note,
+}: { campaignId: string; note: CampaignNote }) {
+  return isVideoType(note.file?.type) ? (
+    <VideoPlayer campaignId={campaignId} note={note} />
+  ) : (
+    <PdfFrame campaignId={campaignId} note={note} />
+  );
+}
+
+/** The browser's own player; the API serves parts of the file, so it can be wound. */
+export function VideoPlayer({
+  campaignId,
+  note,
+}: { campaignId: string; note: CampaignNote }) {
+  const url = noteFileUrl(campaignId, note.id);
+  return (
+    <Stack gap="sm">
+      {/* biome-ignore lint/a11y/useMediaCaption: the GM's own recordings have no captions */}
+      <video
+        className={s.video}
+        src={url}
+        controls
+        preload="metadata"
+        playsInline
+        aria-label={note.title || "Film"}
+      />
+      <Group gap="sm">
+        <Button
+          component="a"
+          href={url}
+          download={downloadName(note)}
+          variant="light"
+          leftSection={<Download size={16} />}
+        >
+          Pobierz film
+        </Button>
+      </Group>
+    </Stack>
+  );
+}
+
+/** The browser's own reader in place; phones have none, so there the buttons are all. */
 export function PdfFrame({
   campaignId,
   note,
@@ -96,16 +141,26 @@ export function PdfFrame({
   return (
     <Stack gap="sm">
       <iframe className={s.pdf} src={url} title={note.title || "PDF"} />
-      <Button
-        component="a"
-        href={url}
-        target="_blank"
-        variant="light"
-        leftSection={<ExternalLink size={16} />}
-        style={{ alignSelf: "flex-start" }}
-      >
-        Otwórz PDF w nowej karcie
-      </Button>
+      <Group gap="sm">
+        <Button
+          component="a"
+          href={url}
+          target="_blank"
+          variant="light"
+          leftSection={<ExternalLink size={16} />}
+        >
+          Otwórz w nowej karcie
+        </Button>
+        <Button
+          component="a"
+          href={url}
+          download={downloadName(note)}
+          variant="subtle"
+          leftSection={<Download size={16} />}
+        >
+          Pobierz
+        </Button>
+      </Group>
     </Stack>
   );
 }

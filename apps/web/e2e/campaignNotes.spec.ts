@@ -34,9 +34,10 @@ async function openNotes(gm: Page) {
 /** Typing starts right after the click: the title must already be there for it. */
 async function addNote(gm: Page, title: string, text = "") {
   const isPhone = (gm.viewportSize()?.width ?? 0) < 992;
-  if (isPhone && !(await button(gm, "Nowa notatka").isVisible()))
+  if (isPhone && !(await button(gm, "Dodaj").isVisible()))
     await gm.getByRole("link", { name: "Wróć do notatek" }).click();
-  await button(gm, "Nowa notatka").click();
+  await button(gm, "Dodaj").click();
+  await gm.getByRole("menuitem", { name: "Notatka" }).click();
   await gm.keyboard.type(title);
   await gm.keyboard.press("Enter");
   if (text) await gm.keyboard.type(text);
@@ -175,6 +176,45 @@ test("notes are arranged by dragging and with the keyboard, and survive a reload
     "Usuń",
   ).click();
   await expect.poll(() => treeShape(gm)).toEqual(["1 Miasto"]);
+});
+
+test("folders hold notes, and anything is duplicated and moved from its menu", async ({
+  campaign: { gm },
+}, testInfo) => {
+  test.skip(testInfo.project.name === "phone", "the tree beside the note");
+  await openNotes(gm);
+  await button(gm, "Dodaj").click();
+  await gm.getByRole("menuitem", { name: "Folder" }).click();
+  await gm.keyboard.type("Akt I");
+  // With the folder open, a new note goes into it.
+  await button(gm, "Dodaj").click();
+  await gm.getByRole("menuitem", { name: "Notatka" }).click();
+  await gm.keyboard.type("Port");
+  await addNote(gm, "Wątki");
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Akt I", "2 Port", "1 Wątki"]);
+
+  const menu = async (name: string, action: string) => {
+    await item(gm, name).first().hover();
+    await button(gm, `Więcej: ${name}`).first().click();
+    await gm.getByRole("menuitem", { name: action }).click();
+  };
+  await menu("Akt I", "Duplikuj");
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Akt I", "2 Port", "1 Akt I (kopia)", "2 Port", "1 Wątki"]);
+
+  await menu("Wątki", "Przenieś do…");
+  const dialog = gm.getByRole("dialog", { name: "Przenieś: Wątki" });
+  await dialog
+    .getByRole("radio", { name: "Akt I (kopia)", exact: true })
+    .check();
+  await button(dialog, "Przenieś").click();
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Akt I", "2 Port", "1 Akt I (kopia)", "2 Port", "2 Wątki"]);
+  await expect(gm.getByText(/^Pliki: 0 B z 500 MB$/)).toBeVisible();
 });
 
 test("files are dropped on a note and pasted anywhere", async ({

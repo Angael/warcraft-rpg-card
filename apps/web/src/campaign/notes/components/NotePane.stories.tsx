@@ -25,6 +25,7 @@ function Demo({ noteId }: { noteId: string }) {
         onRemove={() => {}}
         onAddNote={() => {}}
         onAddFiles={() => {}}
+        onDuplicate={() => {}}
       />
     </MemoryRouter>
   );
@@ -39,3 +40,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Note: Story = { args: { noteId: "port" } };
 export const Picture: Story = { args: { noteId: "map" } };
+export const Folder: Story = { args: { noteId: "act2" } };
+export const Video: Story = { args: { noteId: "intro" } };
+export const Pdf: Story = { args: { noteId: "rules" } };

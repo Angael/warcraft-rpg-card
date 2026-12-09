@@ -17,10 +17,12 @@ import {
   type CampaignNote,
   MAX_NOTE_TEXT,
   MAX_NOTE_TITLE,
+  canHold,
   childrenOf,
 } from "@wrpg/campaign";
 import {
   ArrowLeft,
+  Copy,
   Expand,
   Eye,
   EyeOff,
@@ -34,7 +36,7 @@ import { notePath } from "../noteActions";
 import { pathOf } from "../noteTree";
 import { noteFileUrl, noteThumbUrl } from "../notesApi";
 import { HandoutGallery } from "./HandoutGallery";
-import { HandoutViewer, PdfFrame } from "./HandoutViewer";
+import { FileView, HandoutViewer } from "./HandoutViewer";
 import s from "./NotePane.module.css";
 import { PictureActions } from "./PictureActions";
 
@@ -105,6 +107,7 @@ export function NotePane({
   onRemove,
   onAddNote,
   onAddFiles,
+  onDuplicate,
 }: {
   campaignId: string;
   notes: readonly CampaignNote[];
@@ -118,12 +121,14 @@ export function NotePane({
   /** Into this note. */
   onAddNote: () => void;
   onAddFiles: () => void;
+  onDuplicate: () => void;
 }) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const isShared = note.sharedAt !== null;
   const above = pathOf(notes, note);
   const children = childrenOf(notes, note.id);
   const siblings = childrenOf(notes, note.parentId);
+  const isFolder = note.kind === "folder";
   return (
     <article
       className={s.pane}
@@ -176,10 +181,15 @@ export function NotePane({
               <Eye size={16} /> Gracze to widzą
             </span>
           ) : null}
-          <ShareButton
-            isShared={isShared}
-            onShare={(shared) => onShare(note, shared)}
-          />
+          {isFolder ? null : (
+            <ShareButton
+              isShared={isShared}
+              onShare={(shared) => onShare(note, shared)}
+            />
+          )}
+          <IconButton size={36} tooltip="Duplikuj" onClick={onDuplicate}>
+            <Copy size={17} />
+          </IconButton>
           <IconButton size={36} tooltip="Usuń" onClick={onRemove}>
             <Trash2 size={17} />
           </IconButton>
@@ -194,33 +204,37 @@ export function NotePane({
         />
       ) : null}
       {note.kind === "file" ? (
-        <PdfFrame campaignId={campaignId} note={note} />
+        <FileView campaignId={campaignId} note={note} />
       ) : null}
 
-      <Textarea
-        variant="plain"
-        className={s.text}
-        aria-label={note.kind === "note" ? "Treść" : "Podpis"}
-        placeholder={
-          note.kind === "note" ? "Pisz tutaj…" : "Podpis, gracze też go zobaczą"
-        }
-        minRows={note.kind === "note" ? 6 : 1}
-        maxLength={MAX_NOTE_TEXT}
-        value={note.text}
-        onChange={(event) => onEdit({ text: event.currentTarget.value })}
-      />
+      {isFolder ? null : (
+        <Textarea
+          variant="plain"
+          className={s.text}
+          aria-label={note.kind === "note" ? "Treść" : "Podpis"}
+          placeholder={
+            note.kind === "note"
+              ? "Pisz tutaj…"
+              : "Podpis, gracze też go zobaczą"
+          }
+          minRows={note.kind === "note" ? 6 : 1}
+          maxLength={MAX_NOTE_TEXT}
+          value={note.text}
+          onChange={(event) => onEdit({ text: event.currentTarget.value })}
+        />
+      )}
 
-      {note.kind === "note" ? (
+      {canHold(note.kind) ? (
         <HandoutGallery
           campaignId={campaignId}
           notes={children}
-          label="W tej notatce"
+          label={isFolder ? "W tym folderze" : "W tej notatce"}
           onOpen={({ id }) => onOpen(id)}
           onShare={onShare}
         >
           <li className={s.add}>
             <PlainButton onClick={onAddFiles}>
-              <ImagePlus size={20} /> Dodaj obrazy
+              <ImagePlus size={20} /> Dodaj pliki
             </PlainButton>
             <PlainButton onClick={onAddNote}>
               <FilePlus2 size={20} /> Dodaj notatkę

@@ -1,10 +1,10 @@
 /**
- * Why: the GM's notes as a tree, like files in an editor: a click opens, dragging moves a row before, after or into another,
- * the eye shows it to the players. With the keyboard: arrows walk and fold, Alt + arrows move the row, Delete removes it.
- * Files still being sent are rows too.
+ * Why: the GM's notes as a tree, like files in an editor: a click opens, dragging moves a row before, after or into a
+ * folder or a note, the eye shows it to the players, the "…" menu duplicates, moves (for touch and keyboards) or removes.
+ * With the keyboard: arrows walk and fold, Alt + arrows move the row, Delete removes it. Files still being sent are rows too.
  * Use in: the notes page. Keep out: where a row lands (noteTree) and sending the change (callers).
  */
-import { PlainButton, TextInput, cx } from "@/ui";
+import { Menu, MenuDivider, MenuItem, PlainButton, TextInput, cx } from "@/ui";
 import {
   type Announcements,
   DndContext,
@@ -18,12 +18,14 @@ import {
 import { type CampaignNote, branchIds } from "@wrpg/campaign";
 import {
   ChevronRight,
+  Copy,
   Eye,
   EyeOff,
-  FileText,
-  NotebookText,
+  FolderInput,
+  MoreHorizontal,
   RotateCcw,
   Search,
+  Trash2,
   X,
 } from "lucide-react";
 import {
@@ -46,6 +48,7 @@ import {
 } from "../noteTree";
 import { noteThumbUrl } from "../notesApi";
 import type { PendingUpload } from "../notesStore";
+import { NoteKindIcon } from "./NoteKindIcon";
 import s from "./NotesTree.module.css";
 
 const HOVER_OPEN_MS = 600;
@@ -59,7 +62,8 @@ const SILENT: Announcements = {
 function NoteIcon({
   campaignId,
   note,
-}: { campaignId: string; note: CampaignNote }) {
+  isOpen,
+}: { campaignId: string; note: CampaignNote; isOpen?: boolean }) {
   if (note.kind === "image")
     return (
       <img
@@ -71,12 +75,8 @@ function NoteIcon({
       />
     );
   return (
-    <span className={s.icon}>
-      {note.kind === "file" ? (
-        <FileText size={16} />
-      ) : (
-        <NotebookText size={16} />
-      )}
+    <span className={s.icon} data-kind={note.kind}>
+      <NoteKindIcon note={note} isOpen={isOpen} size={16} />
     </span>
   );
 }
@@ -91,6 +91,9 @@ type RowProps = {
   onOpen: () => void;
   onToggle: () => void;
   onShare: () => void;
+  onDuplicate: () => void;
+  onMove: () => void;
+  onRemove: () => void;
   onKeyDown: (event: KeyboardEvent) => void;
   /** Where a found note lies. */
   path?: string;
@@ -106,15 +109,20 @@ function Row({
   onOpen,
   onToggle,
   onShare,
+  onDuplicate,
+  onMove,
+  onRemove,
   onKeyDown,
   path,
 }: RowProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { setNodeRef, listeners } = useDraggable({
     id: note.id,
     disabled: path !== undefined,
   });
   const title = note.title || "Bez tytułu";
   const isShared = note.sharedAt !== null;
+  const isFolder = note.kind === "folder";
   return (
     <div
       ref={setNodeRef}
@@ -128,6 +136,7 @@ function Row({
       data-note-id={note.id}
       data-drop={drop ?? undefined}
       data-dragged={isDragged || undefined}
+      data-menu={isMenuOpen || undefined}
       className={s.row}
       style={{ "--depth": depth } as CSSProperties}
       onClick={onOpen}
@@ -149,23 +158,73 @@ function Row({
       ) : (
         <span className={s.fold} />
       )}
-      <NoteIcon campaignId={campaignId} note={note} />
+      <NoteIcon campaignId={campaignId} note={note} isOpen={isOpen} />
       <span className={cx(s.title, !note.title && s.untitled)}>
         {title}
         {path ? <small>{path}</small> : null}
       </span>
-      <PlainButton
-        className={s.eye}
-        tabIndex={-1}
-        aria-pressed={isShared}
-        aria-label={`${isShared ? "Schowaj przed graczami" : "Pokaż graczom"}: ${title}`}
-        onClick={(event) => {
-          event.stopPropagation();
-          onShare();
-        }}
+      {isFolder ? null : (
+        <PlainButton
+          className={s.eye}
+          tabIndex={-1}
+          aria-pressed={isShared}
+          aria-label={`${isShared ? "Schowaj przed graczami" : "Pokaż graczom"}: ${title}`}
+          onClick={(event) => {
+            event.stopPropagation();
+            onShare();
+          }}
+        >
+          {isShared ? <Eye size={16} /> : <EyeOff size={16} />}
+        </PlainButton>
+      )}
+      {/* The menu lives in a portal, but its events still pass through the row: they stop here. */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: only stops events from reaching the row */}
+      <span
+        className={s.menuHolder}
+        onClick={(event) => event.stopPropagation()}
+        onPointerDown={(event) => event.stopPropagation()}
+        onMouseDown={(event) => event.stopPropagation()}
+        onTouchStart={(event) => event.stopPropagation()}
       >
-        {isShared ? <Eye size={16} /> : <EyeOff size={16} />}
-      </PlainButton>
+        <Menu
+          opened={isMenuOpen}
+          onChange={setIsMenuOpen}
+          placement="bottom-end"
+          width={200}
+          trigger={
+            <PlainButton
+              className={s.more}
+              tabIndex={-1}
+              aria-label={`Więcej: ${title}`}
+            >
+              <MoreHorizontal size={16} />
+            </PlainButton>
+          }
+        >
+          <MenuItem leftSection={<Copy size={15} />} onSelect={onDuplicate}>
+            Duplikuj
+          </MenuItem>
+          <MenuItem leftSection={<FolderInput size={15} />} onSelect={onMove}>
+            Przenieś do…
+          </MenuItem>
+          {isFolder ? null : (
+            <MenuItem
+              leftSection={isShared ? <EyeOff size={15} /> : <Eye size={15} />}
+              onSelect={onShare}
+            >
+              {isShared ? "Schowaj przed graczami" : "Pokaż graczom"}
+            </MenuItem>
+          )}
+          <MenuDivider />
+          <MenuItem
+            tone="danger"
+            leftSection={<Trash2 size={15} />}
+            onSelect={onRemove}
+          >
+            Usuń
+          </MenuItem>
+        </Menu>
+      </span>
     </div>
   );
 }
@@ -183,6 +242,9 @@ export interface NotesTreeProps {
   onPlace: (id: string, place: TreePlace) => void;
   onShare: (note: CampaignNote, shared: boolean) => void;
   onRemove: (note: CampaignNote) => void;
+  onDuplicate: (note: CampaignNote) => void;
+  /** Asks where to: for touch and keyboards, where dragging is clumsy. */
+  onMove: (note: CampaignNote) => void;
   onRetryUpload: (id: string) => void;
   onDismissUpload: (id: string) => void;
 }
@@ -199,6 +261,8 @@ export function NotesTree({
   onPlace,
   onShare,
   onRemove,
+  onDuplicate,
+  onMove,
   onRetryUpload,
   onDismissUpload,
 }: NotesTreeProps) {
@@ -412,6 +476,9 @@ export function NotesTree({
                 }}
                 onToggle={() => setOpen(note.id, !row.isOpen)}
                 onShare={() => onShare(note, note.sharedAt === null)}
+                onDuplicate={() => onDuplicate(note)}
+                onMove={() => onMove(note)}
+                onRemove={() => onRemove(note)}
                 onKeyDown={(event) => onKeyDown(event, row)}
               />
             );

@@ -136,12 +136,40 @@
 .eye[aria-pressed="true"] {
   color: var(--tone-accent);
 }
+.icon[data-kind="folder"] {
+  color: var(--tone-accent);
+}
+
+.menuHolder {
+  display: contents;
+}
+.more {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 34px;
+  margin-left: -6px;
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+}
+.more:hover {
+  color: var(--text);
+}
+/* A folder has no eye: its menu takes the eye's place at the end of the row. */
+.row:not(:has(.eye)) .more {
+  margin-left: 34px;
+}
 @media (hover: hover) {
-  .eye[aria-pressed="false"] {
+  .eye[aria-pressed="false"],
+  .more {
     opacity: 0;
   }
   .row:hover .eye,
-  .row:focus-visible .eye {
+  .row:focus-visible .eye,
+  .row:hover .more,
+  .row:focus-visible .more,
+  .row[data-menu] .more {
     opacity: 1;
   }
 }
@@ -220,6 +248,13 @@
   }
   .fold {
     width: 30px;
+  }
+  .more {
+    width: 36px;
+    height: 46px;
+  }
+  .row:not(:has(.eye)) .more {
+    margin-left: 40px;
   }
   .icon,
   .thumb {

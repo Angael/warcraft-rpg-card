@@ -7,12 +7,13 @@
 import { useCampaign } from "@/campaign/campaignStore";
 import { PlainButton } from "@/ui";
 import type { CampaignNote } from "@wrpg/campaign";
-import { FileText, NotebookText, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { noteThumbUrl } from "../notesApi";
 import { useCampaignNotes } from "../notesStore";
 import { HandoutViewer } from "./HandoutViewer";
 import s from "./NewHandout.module.css";
+import { NoteKindIcon } from "./NoteKindIcon";
 
 const storageKey = (campaignId: string) => `wrpg-handouts-seen:${campaignId}`;
 /** Null = this browser has never shown this campaign. */
@@ -47,10 +48,8 @@ export function NewHandoutCard({
         <span className={s.face}>
           {note.kind === "image" ? (
             <img src={noteThumbUrl(campaignId, note.id)} alt="" />
-          ) : note.kind === "file" ? (
-            <FileText size={30} />
           ) : (
-            <NotebookText size={30} />
+            <NoteKindIcon note={note} size={30} />
           )}
         </span>
         <span className={s.words}>

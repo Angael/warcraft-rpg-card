@@ -4,11 +4,11 @@
  */
 import { PlainButton, Tooltip } from "@/ui";
 import type { CampaignView } from "@wrpg/campaign";
-import { FileText, NotebookText } from "lucide-react";
 import { useState } from "react";
 import { noteThumbUrl } from "../notesApi";
 import { useCampaignNotes } from "../notesStore";
 import { HandoutViewer } from "./HandoutViewer";
+import { NoteKindIcon } from "./NoteKindIcon";
 import s from "./OwnHandouts.module.css";
 
 const SHOWN = 6;
@@ -33,10 +33,8 @@ export function OwnHandouts({ view }: { view: CampaignView }) {
                   >
                     {note.kind === "image" ? (
                       <img src={noteThumbUrl(view.id, note.id)} alt="" />
-                    ) : note.kind === "file" ? (
-                      <FileText size={20} />
                     ) : (
-                      <NotebookText size={20} />
+                      <NoteKindIcon note={note} size={20} />
                     )}
                   </PlainButton>
                 </Tooltip>

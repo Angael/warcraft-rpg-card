@@ -14,3 +14,10 @@
     display: none;
   }
 }
+.video {
+  display: block;
+  width: 100%;
+  max-height: min(72dvh, 900px);
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+}

@@ -117,3 +117,8 @@
     display: none;
   }
 }
+.storage {
+  margin-top: auto;
+  padding: 6px 6px 0;
+  font-variant-numeric: tabular-nums;
+}

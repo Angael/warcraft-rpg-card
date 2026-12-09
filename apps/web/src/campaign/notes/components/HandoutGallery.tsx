@@ -5,10 +5,11 @@
  */
 import { PlainButton, Tooltip, cx } from "@/ui";
 import type { CampaignNote } from "@wrpg/campaign";
-import { Eye, EyeOff, FileText } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { noteThumbUrl } from "../notesApi";
 import s from "./HandoutGallery.module.css";
+import { NoteKindIcon, kindLabel } from "./NoteKindIcon";
 
 /** Width by height; extreme shapes are cropped, so a banner does not become a thread. */
 const shapeOf = ({ file }: CampaignNote) =>
@@ -63,9 +64,9 @@ export function HandoutGallery({
               ) : (
                 <>
                   <span className={s.paperTitle}>{title}</span>
-                  {note.kind === "file" ? (
+                  {note.kind === "file" || note.kind === "folder" ? (
                     <span className={s.file}>
-                      <FileText size={26} /> PDF
+                      <NoteKindIcon note={note} size={26} /> {kindLabel(note)}
                     </span>
                   ) : (
                     <span className={s.paperText}>{note.text}</span>
@@ -73,7 +74,7 @@ export function HandoutGallery({
                 </>
               )}
             </PlainButton>
-            {onShare ? (
+            {onShare && note.kind !== "folder" ? (
               <Tooltip
                 label={isShared ? "Schowaj przed graczami" : "Pokaż graczom"}
               >
