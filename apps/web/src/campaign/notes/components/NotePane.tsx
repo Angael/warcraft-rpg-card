@@ -6,7 +6,10 @@
 import {
   Button,
   IconButton,
+  Menu,
+  MenuItem,
   PlainButton,
+  Switch,
   Textarea,
   ZoomButton,
   ZoomControls,
@@ -17,21 +20,35 @@ import {
   type CampaignNote,
   MAX_NOTE_TEXT,
   MAX_NOTE_TITLE,
+  type NoteMap,
+  type Shape,
   canHold,
   childrenOf,
 } from "@wrpg/campaign";
 import {
   ArrowLeft,
+  ChevronDown,
   Copy,
   Expand,
   Eye,
   EyeOff,
   FilePlus2,
+  Image as ImageIcon,
   ImagePlus,
+  PenLine,
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
+import {
+  DrawToolbar,
+  ModeSwitch,
+  ScalePrompt,
+  TextPrompt,
+} from "../drawing/DrawToolbar";
+import { DrawingLayer } from "../drawing/DrawingLayer";
+import { MapSettings } from "../drawing/MapSettings";
+import { useDrawingEditor } from "../drawing/useDrawingEditor";
 import { notePath } from "../noteActions";
 import { pathOf } from "../noteTree";
 import { noteFileUrl, noteThumbUrl } from "../notesApi";
@@ -40,11 +57,68 @@ import { FileView, HandoutViewer } from "./HandoutViewer";
 import s from "./NotePane.module.css";
 import { PictureActions } from "./PictureActions";
 
-/** The one button that matters at the table. */
+/**
+ * The one button that matters at the table. A drawn-on picture asks whether the players get the drawing too, and
+ * while shown the GM can change that.
+ */
 export function ShareButton({
   isShared,
+  drawing,
   onShare,
-}: { isShared: boolean; onShare: (shared: boolean) => void }) {
+}: {
+  isShared: boolean;
+  /** A picture with a drawing: whether the players get it. */
+  drawing?: { isShown: boolean };
+  onShare: (shared: boolean, drawing?: boolean) => void;
+}) {
+  const [opened, setOpened] = useState(false);
+  if (drawing && isShared)
+    return (
+      <>
+        <Switch
+          label="Z rysunkami"
+          checked={drawing.isShown}
+          onChange={(event) => onShare(true, event.currentTarget.checked)}
+        />
+        <Button
+          variant="light"
+          leftSection={<EyeOff size={16} />}
+          onClick={() => onShare(false)}
+        >
+          Schowaj
+        </Button>
+      </>
+    );
+  if (drawing)
+    return (
+      <Menu
+        opened={opened}
+        onChange={setOpened}
+        width={230}
+        placement="bottom-end"
+        trigger={
+          <Button
+            leftSection={<Eye size={16} />}
+            rightSection={<ChevronDown size={15} />}
+          >
+            Pokaż graczom
+          </Button>
+        }
+      >
+        <MenuItem
+          leftSection={<PenLine size={16} />}
+          onSelect={() => onShare(true, true)}
+        >
+          Z rysunkami
+        </MenuItem>
+        <MenuItem
+          leftSection={<ImageIcon size={16} />}
+          onSelect={() => onShare(true, false)}
+        >
+          Bez rysunków
+        </MenuItem>
+      </Menu>
+    );
   return (
     <Button
       variant={isShared ? "light" : "filled"}
@@ -56,15 +130,27 @@ export function ShareButton({
   );
 }
 
+const NO_SHAPES: Shape[] = [];
+
 function Picture({
   campaignId,
   note,
   onExpand,
-}: { campaignId: string; note: CampaignNote; onExpand: () => void }) {
-  const zoom = useZoom({
-    pictureKey: note.id,
-    picture: { width: note.file?.width ?? 1, height: note.file?.height ?? 1 },
-  });
+  onDraw,
+  onMap,
+}: {
+  campaignId: string;
+  note: CampaignNote;
+  onExpand: () => void;
+  onDraw: (drawing: Shape[]) => void;
+  onMap: (map: NoteMap | null) => void;
+}) {
+  const width = note.file?.width ?? 1;
+  const height = note.file?.height ?? 1;
+  const zoom = useZoom({ pictureKey: note.id, picture: { width, height } });
+  const shapes = note.drawing ?? NO_SHAPES;
+  const session = useDrawingEditor({ noteId: note.id, shapes, onDraw });
+  const isDrawing = session.mode === "draw";
   return (
     <section
       className={s.picture}
@@ -72,16 +158,60 @@ function Picture({
       tabIndex={0}
       aria-label={`Obraz: ${note.title || "bez tytułu"}`}
       onKeyDown={(event) => {
-        if (event.target === event.currentTarget && zoom.onKey(event))
-          event.preventDefault();
+        if (event.target !== event.currentTarget) return;
+        const isUndo =
+          (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z";
+        if (isDrawing && isUndo) session.undo();
+        else if (
+          isDrawing &&
+          (event.key === "Delete" || event.key === "Backspace")
+        )
+          session.removeSelected();
+        else if (!zoom.onKey(event)) return;
+        event.preventDefault();
       }}
     >
-      <ZoomStage
-        zoom={zoom}
-        src={noteFileUrl(campaignId, note.id)}
-        previewSrc={noteThumbUrl(campaignId, note.id)}
-        alt={note.title || "Obraz"}
-      />
+      <div className={s.stageBox}>
+        <ZoomStage
+          zoom={zoom}
+          className={s.stage}
+          src={noteFileUrl(campaignId, note.id)}
+          previewSrc={noteThumbUrl(campaignId, note.id)}
+          alt={note.title || "Obraz"}
+          overlay={(scale) => (
+            <DrawingLayer
+              width={width}
+              height={height}
+              scale={scale}
+              shapes={shapes}
+              map={note.map}
+              editor={session.editor}
+            />
+          )}
+        />
+        {session.textAt ? (
+          <TextPrompt
+            key={session.textAt.join()}
+            onAdd={session.addText}
+            onCancel={session.cancelText}
+          />
+        ) : null}
+        {session.scaleSegment && note.map ? (
+          <ScalePrompt
+            key={session.scaleSegment.join()}
+            segment={session.scaleSegment}
+            map={note.map}
+            onScale={(map) => {
+              onMap(map);
+              session.doneScale();
+            }}
+            onCancel={session.doneScale}
+          />
+        ) : null}
+      </div>
+      {isDrawing ? (
+        <DrawToolbar session={session} isMap={Boolean(note.map)} />
+      ) : null}
       <div className={s.bar}>
         <ZoomControls zoom={zoom}>
           <ZoomButton label="Pełny ekran" onClick={onExpand}>
@@ -89,6 +219,15 @@ function Picture({
           </ZoomButton>
         </ZoomControls>
         <div className={s.barEnd}>
+          <ModeSwitch mode={session.mode} onChange={session.setMode} />
+          <MapSettings
+            map={note.map}
+            onChange={onMap}
+            onMeasure={() => {
+              session.setMode("draw");
+              session.setTool("scale");
+            }}
+          />
           <PictureActions key={note.id} campaignId={campaignId} note={note} />
         </div>
       </div>
@@ -103,6 +242,8 @@ export function NotePane({
   isNew,
   onEdit,
   onShare,
+  onDraw,
+  onMap,
   onOpen,
   onRemove,
   onAddNote,
@@ -115,7 +256,10 @@ export function NotePane({
   /** Just made: the GM names it first. */
   isNew: boolean;
   onEdit: (change: { title?: string; text?: string }) => void;
-  onShare: (note: CampaignNote, shared: boolean) => void;
+  onShare: (note: CampaignNote, shared: boolean, drawing?: boolean) => void;
+  /** Pictures: the whole new drawing, or what makes it a map. */
+  onDraw: (drawing: Shape[]) => void;
+  onMap: (map: NoteMap | null) => void;
   onOpen: (id: string) => void;
   onRemove: () => void;
   /** Into this note. */
@@ -184,7 +328,12 @@ export function NotePane({
           {isFolder ? null : (
             <ShareButton
               isShared={isShared}
-              onShare={(shared) => onShare(note, shared)}
+              drawing={
+                note.drawing?.length
+                  ? { isShown: !note.drawingHidden }
+                  : undefined
+              }
+              onShare={(shared, drawing) => onShare(note, shared, drawing)}
             />
           )}
           <IconButton size={36} tooltip="Duplikuj" onClick={onDuplicate}>
@@ -201,6 +350,8 @@ export function NotePane({
           campaignId={campaignId}
           note={note}
           onExpand={() => setExpandedId(note.id)}
+          onDraw={onDraw}
+          onMap={onMap}
         />
       ) : null}
       {note.kind === "file" ? (

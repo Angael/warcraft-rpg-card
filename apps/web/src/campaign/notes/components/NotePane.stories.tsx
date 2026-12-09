@@ -18,9 +18,14 @@ function Demo({ noteId }: { noteId: string }) {
         note={note}
         isNew={false}
         onEdit={change}
-        onShare={(_, shared) =>
-          change({ sharedAt: shared ? "2026-01-04T00:00:00Z" : null })
+        onShare={(_, shared, drawing) =>
+          change({
+            sharedAt: shared ? "2026-01-04T00:00:00Z" : null,
+            ...(drawing === undefined ? {} : { drawingHidden: !drawing }),
+          })
         }
+        onDraw={(drawing) => change({ drawing })}
+        onMap={(map) => change({ map: map ?? undefined })}
         onOpen={() => {}}
         onRemove={() => {}}
         onAddNote={() => {}}

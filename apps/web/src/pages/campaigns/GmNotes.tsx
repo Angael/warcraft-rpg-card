@@ -138,8 +138,13 @@ export function GmNotes({
     // One picture is there to be looked at, unless the GM has moved on meanwhile.
     if (files.length === 1 && added[0] && here.current === from) open(added[0]);
   };
-  const share = (note: CampaignNote, shared: boolean) =>
-    editNotes(campaignId, { type: "share", id: note.id, shared });
+  const share = (note: CampaignNote, shared: boolean, drawing?: boolean) =>
+    editNotes(campaignId, {
+      type: "share",
+      id: note.id,
+      shared,
+      ...(drawing === undefined ? {} : { drawing }),
+    });
   /** A copy takes as much space as the files in it; the API refuses what does not fit, so it is said here first. */
   const duplicate = (note: CampaignNote) => {
     if (!notes) return;
@@ -267,6 +272,12 @@ export function GmNotes({
               })
             }
             onShare={share}
+            onDraw={(drawing) =>
+              editNotes(campaignId, { type: "draw", id: selected.id, drawing })
+            }
+            onMap={(map) =>
+              editNotes(campaignId, { type: "map", id: selected.id, map })
+            }
             onOpen={(id) => open(id)}
             onRemove={() => setRemoving(selected)}
             onAddNote={() => addNote(selected.id)}

@@ -1,0 +1,55 @@
+.layer {
+  pointer-events: none;
+}
+.layer[data-editing] {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+.layer[data-editing="select"] {
+  cursor: default;
+}
+.layer[data-editing="select"] .shape {
+  cursor: move;
+}
+.layer[data-editing="text"] {
+  cursor: text;
+}
+
+.stroke {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.halo {
+  stroke: color-mix(in srgb, var(--bg-art) 70%, transparent);
+  stroke-width: var(--halo);
+}
+.hit {
+  fill: none;
+  stroke: transparent;
+  stroke-linecap: round;
+  pointer-events: stroke;
+}
+.selection {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-on-art) 55%, transparent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.label {
+  font-family: inherit;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--bg-art) 85%, transparent);
+  stroke-linejoin: round;
+  user-select: none;
+}
+.layer[data-editing] .shape text {
+  pointer-events: auto;
+}
+.scale {
+  fill: none;
+  stroke: var(--text-on-art);
+  stroke-linecap: round;
+}

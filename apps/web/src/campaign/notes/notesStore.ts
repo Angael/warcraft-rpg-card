@@ -171,13 +171,17 @@ const withNotes = (version: number, notes: CampaignNote[]): CampaignNotes => ({
   usedBytes: usedBytesOf(notes),
 });
 
+/** Edits that come one after another while the GM works; sent after a pause, joined. */
+const isTyping = (edit: NoteEdit) =>
+  edit.type === "update" || edit.type === "draw";
+
 const sendAll = async (campaignId: string, sender: Sender) => {
   const key = gmKey(campaignId);
   for (;;) {
     const [edit, ...rest] = stateOf(key).pending;
     if (!edit) return;
     const quiet = Date.now() - sender.lastChange;
-    if (edit.type === "update" && !rest.length && quiet < TYPING_PAUSE_MS) {
+    if (isTyping(edit) && !rest.length && quiet < TYPING_PAUSE_MS) {
       await pause(sender, TYPING_PAUSE_MS - quiet);
       continue;
     }
@@ -232,19 +236,19 @@ export const editNotes = (campaignId: string, edit: NoteEdit) => {
   sender.lastChange = Date.now();
   update(gmKey(campaignId), ({ pending }) => {
     const last = pending.at(-1);
-    // Typing goes on in the same note: one edit with the latest text.
+    // Typing or drawing goes on in the same note: one edit with the latest text or drawing.
     const canJoin =
-      edit.type === "update" &&
-      last?.type === "update" &&
+      isTyping(edit) &&
+      last?.type === edit.type &&
       last.id === edit.id &&
       !(sender.sending && pending.length === 1);
     return {
       pending: canJoin
-        ? [...pending.slice(0, -1), { ...last, ...edit }]
+        ? [...pending.slice(0, -1), { ...last, ...edit } as NoteEdit]
         : [...pending, edit],
     };
   });
-  if (edit.type !== "update") sender.wake();
+  if (!isTyping(edit)) sender.wake();
   void send(campaignId);
 };
 

@@ -9,6 +9,7 @@ import { Button, Group, Lightbox, Stack } from "@/ui";
 import { type CampaignNote, isVideoType } from "@wrpg/campaign";
 import { Download, ExternalLink } from "lucide-react";
 import { useEffect } from "react";
+import { DrawingLayer } from "../drawing/DrawingLayer";
 import { downloadName } from "../noteActions";
 import { noteFileUrl, noteThumbUrl } from "../notesApi";
 import s from "./HandoutViewer.module.css";
@@ -56,6 +57,19 @@ export function HandoutViewer({
           alt: title || "Obraz",
           caption: text ? <NoteText text={text} /> : undefined,
         }))}
+        overlay={
+          note.drawing?.length
+            ? (scale) => (
+                <DrawingLayer
+                  width={note.file?.width ?? 1}
+                  height={note.file?.height ?? 1}
+                  scale={scale}
+                  shapes={note.drawing ?? []}
+                  map={note.map}
+                />
+              )
+            : undefined
+        }
         actions={
           <PictureActions
             key={note.id}
