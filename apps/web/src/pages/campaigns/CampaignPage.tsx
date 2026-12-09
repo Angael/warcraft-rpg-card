@@ -4,7 +4,9 @@
  * the table.
  * The GM starts and ends combat, passes turns, edits resources, prepares creatures, gives statuses and can
  * look at the page as players see it; a player ends their own turn and sets their own initiative.
- * Players also get everything the GM has shown them; `/campaigns/:id/notes/:noteId` is the same page with that thing open.
+ * Players also get everything the GM has shown them ("Na stole"), with or without a fight: above the order between
+ * fights, under it during one; `/campaigns/:id/notes/:noteId` is the same page with that thing open. The GM gets the
+ * table and a strip of what lies under it, and drags things between the two (TableBoard).
  * To the GM that address is their notes (GmNotes).
  * Use in: App routes. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
  * is done once in a while: invites, removing, leaving (CampaignSettingsPage).
@@ -23,8 +25,9 @@ import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
 import { StatusDialog } from "@/campaign/components/StatusDialog";
 import { HandoutGallery } from "@/campaign/notes/components/HandoutGallery";
 import { HandoutViewer } from "@/campaign/notes/components/HandoutViewer";
+import { TableBoard } from "@/campaign/notes/components/TableBoard";
 import { notePath } from "@/campaign/notes/noteActions";
-import { useCampaignNotes } from "@/campaign/notes/notesStore";
+import { editNotes, useCampaignNotes } from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
 import { useCreatureTemplate } from "@/campaign/useCreatureTemplate";
@@ -44,7 +47,7 @@ import {
   viewForPlayer,
 } from "@wrpg/campaign";
 import { Eye, Settings, Swords, Users } from "lucide-react";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
 import { GmNotes } from "./GmNotes";
@@ -157,11 +160,14 @@ function CampaignContent({
   view,
   campaign,
   onPreview,
+  table,
 }: {
   view: CampaignView;
   campaign: LiveCampaign;
   /** GM only. */
   onPreview: () => void;
+  /** What lies on the table: above the order between fights, under it during one. */
+  table?: ReactNode;
 }) {
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [failed, setFailed] = useState(false);
@@ -275,6 +281,8 @@ function CampaignContent({
         </EmptyState>
       )}
 
+      {combat ? null : table}
+
       {isGm ? (
         <GmBoard
           table={participants}
@@ -294,6 +302,8 @@ function CampaignContent({
           </ol>
         </div>
       ) : null}
+
+      {combat ? table : null}
 
       {dialog?.kind === "sheet" && openCharacter ? (
         <PartySheetDialog
@@ -345,7 +355,7 @@ function Handouts({
     <>
       {notes.length ? (
         <section className={s.handouts}>
-          <Title order={2}>Materiały</Title>
+          <Title order={2}>Na stole</Title>
           <HandoutGallery
             campaignId={campaignId}
             notes={notes}
@@ -361,6 +371,45 @@ function Handouts({
         onOpen={onOpen}
       />
     </>
+  );
+}
+
+/** The GM's materials: on the table and, in a strip, under it; dragged between the two to show or hide them. */
+function GmTable({
+  campaignId,
+  notes,
+  openId,
+  onOpen,
+}: {
+  campaignId: string;
+  notes: CampaignNote[];
+  openId: string | null;
+  onOpen: (id: string | null) => void;
+}) {
+  const share = (note: CampaignNote, shared: boolean, drawing?: boolean) =>
+    editNotes(campaignId, {
+      type: "share",
+      id: note.id,
+      shared,
+      ...(drawing === undefined ? {} : { drawing }),
+    });
+  return (
+    <section className={s.handouts}>
+      <TableBoard
+        campaignId={campaignId}
+        notes={notes}
+        compact
+        onOpen={({ id }) => onOpen(id)}
+        onShare={share}
+      />
+      <HandoutViewer
+        campaignId={campaignId}
+        notes={notes.filter(({ kind }) => kind !== "folder")}
+        openId={openId}
+        onOpen={onOpen}
+        onShare={(note, shared) => share(note, shared)}
+      />
+    </section>
   );
 }
 
@@ -387,24 +436,33 @@ function CampaignScreen({
         view={preview ? viewForPlayer(view) : view}
         campaign={campaign}
         onPreview={() => setPreview(true)}
+        table={
+          !notes ? null : isGm && !preview ? (
+            <GmTable
+              campaignId={view.id}
+              notes={notes}
+              openId={previewNoteId}
+              onOpen={setPreviewNoteId}
+            />
+          ) : (
+            <Handouts
+              campaignId={view.id}
+              notes={isGm ? notesForPlayers(notes) : notes}
+              openId={isGm ? previewNoteId : noteId}
+              onOpen={
+                isGm
+                  ? setPreviewNoteId
+                  : (id) =>
+                      // Paging and closing replace the address, so Back leaves the viewer once.
+                      navigate(
+                        id ? notePath(view.id, id) : `/campaigns/${view.id}`,
+                        { replace: noteId !== null, preventScrollReset: true },
+                      )
+              }
+            />
+          )
+        }
       />
-      {!notes || (isGm && !preview) ? null : (
-        <Handouts
-          campaignId={view.id}
-          notes={isGm ? notesForPlayers(notes) : notes}
-          openId={isGm ? previewNoteId : noteId}
-          onOpen={
-            isGm
-              ? setPreviewNoteId
-              : (id) =>
-                  // Paging and closing replace the address, so Back leaves the viewer once.
-                  navigate(
-                    id ? notePath(view.id, id) : `/campaigns/${view.id}`,
-                    { replace: noteId !== null, preventScrollReset: true },
-                  )
-          }
-        />
-      )}
     </main>
   );
 }

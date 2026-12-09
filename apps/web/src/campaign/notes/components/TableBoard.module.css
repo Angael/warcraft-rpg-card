@@ -1,0 +1,76 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.compact {
+  gap: 14px;
+}
+
+.zone {
+  min-width: 0;
+  border-radius: var(--r-card);
+  outline: 2px dashed transparent;
+  outline-offset: 6px;
+  transition: outline-color var(--dur-med) ease, background var(--dur-med) ease;
+}
+/* Where the dragged tile may go. */
+.target {
+  outline-color: var(--border-strong);
+}
+.over {
+  outline-color: var(--tone-accent);
+  background: var(--bg-hover);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 12px;
+}
+.compact .head {
+  margin-bottom: 8px;
+}
+.compact .title {
+  font-size: var(--fs-lg);
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.ghost {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 260px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--r-md);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: grabbing;
+}
+.ghost img {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+}
+.ghost span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
