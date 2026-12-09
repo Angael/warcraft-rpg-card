@@ -9,6 +9,23 @@ const picture = (page: Page) =>
 const widthOf = async (page: Page) =>
   (await picture(page).boundingBox())?.width ?? 0;
 
+/** Where the picture is once it has stopped moving. */
+async function restingBox(page: Page) {
+  await expect
+    .poll(() =>
+      picture(page).evaluate((image) =>
+        document.getAnimations().every(({ effect }) => {
+          const target = (effect as KeyframeEffect | null)?.target;
+          return !target?.contains(image);
+        }),
+      ),
+    )
+    .toBe(true);
+  const box = await picture(page).boundingBox();
+  if (!box) throw new Error("No picture");
+  return box;
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto("/wiki/wpis/classPath:paladyn:rycerz_srebrnej_dloni");
   await page.getByRole("button", { name: /^Powiększ: .*ilustracja 1/ }).click();
@@ -19,25 +36,27 @@ test("zooms to the cursor, drags, turns and pages", async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name === "phone", "a mouse and a keyboard");
-  await page.waitForTimeout(400);
-  const whole = await picture(page).boundingBox();
-  if (!whole) throw new Error("No picture");
+  const whole = await restingBox(page);
   const at = { x: whole.x + whole.width * 0.25, y: whole.y + 60 };
   await page.mouse.move(at.x, at.y);
-  for (let i = 0; i < 4; i++) await page.mouse.wheel(0, -200);
-  await expect.poll(() => widthOf(page)).toBeGreaterThan(whole.width * 2);
+  // `wheel` does not wait for the page, so each turn is waited for.
+  let width = whole.width;
+  for (let i = 0; i < 3; i++) {
+    await page.mouse.wheel(0, -200);
+    await expect.poll(() => widthOf(page)).toBeGreaterThan(width + 1);
+    width = (await restingBox(page)).width;
+  }
+  expect(width).toBeGreaterThan(whole.width * 2);
   // What was under the cursor is still there.
-  await page.waitForTimeout(250);
-  const close = await picture(page).boundingBox();
-  if (!close) throw new Error("No picture");
+  const close = await restingBox(page);
   expect((at.x - close.x) / close.width).toBeCloseTo(0.25, 1);
 
   await page.mouse.down();
   await page.mouse.move(at.x + 120, at.y + 40, { steps: 6 });
   await page.waitForTimeout(100);
   await page.mouse.up();
-  const dragged = await picture(page).boundingBox();
-  expect(Math.round((dragged?.x ?? 0) - close.x)).toBeGreaterThan(90);
+  const dragged = await restingBox(page);
+  expect(Math.round(dragged.x - close.x)).toBeGreaterThan(90);
   await page.screenshot({ path: testInfo.outputPath("zoomed.png") });
 
   // Arrows move a zoomed picture and page a whole one.
