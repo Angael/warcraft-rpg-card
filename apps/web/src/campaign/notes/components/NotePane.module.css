@@ -1,15 +1,29 @@
+/* The actions come last in the page's order (Tab: title, then text) but stand beside the title. */
 .pane {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
   gap: 16px;
   min-width: 0;
+}
+.pane > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.pane > .head {
+  grid-row: 1;
+  grid-column: 1;
+}
+.pane > .actions {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: end;
 }
 
 .head {
   display: flex;
-  flex-wrap: wrap;
   align-items: flex-end;
-  gap: 8px 16px;
+  gap: 8px;
 }
 .back {
   display: none;
@@ -141,10 +155,15 @@
   }
   .head {
     align-items: center;
-    gap: 8px 4px;
+    gap: 4px;
   }
-  .titles {
-    flex: 1 1 calc(100% - 60px);
+  .pane > .head {
+    grid-column: 1 / -1;
+  }
+  .pane > .actions {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
   }
   .title {
     font-size: 1.45rem;

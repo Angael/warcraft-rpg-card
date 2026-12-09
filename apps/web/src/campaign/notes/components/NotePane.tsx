@@ -10,7 +10,6 @@ import {
   MenuItem,
   PlainButton,
   Switch,
-  Textarea,
   ZoomButton,
   ZoomControls,
   ZoomStage,
@@ -18,7 +17,6 @@ import {
 } from "@/ui";
 import {
   type CampaignNote,
-  MAX_NOTE_TEXT,
   MAX_NOTE_TITLE,
   type NoteMap,
   type Shape,
@@ -54,6 +52,7 @@ import { pathOf } from "../noteTree";
 import { noteFileUrl, noteThumbUrl } from "../notesApi";
 import { HandoutGallery } from "./HandoutGallery";
 import { FileView, HandoutViewer } from "./HandoutViewer";
+import { NoteBody } from "./NoteBody";
 import s from "./NotePane.module.css";
 import { PictureActions } from "./PictureActions";
 
@@ -314,34 +313,10 @@ export function NotePane({
               event.preventDefault();
               event.currentTarget
                 .closest("article")
-                ?.querySelector("textarea")
+                ?.querySelector<HTMLElement>("[data-note-body], section")
                 ?.focus();
             }}
           />
-        </div>
-        <div className={s.actions}>
-          {isShared ? (
-            <span className={s.shared}>
-              <Eye size={16} /> Gracze to widzą
-            </span>
-          ) : null}
-          {isFolder ? null : (
-            <ShareButton
-              isShared={isShared}
-              drawing={
-                note.drawing?.length
-                  ? { isShown: !note.drawingHidden }
-                  : undefined
-              }
-              onShare={(shared, drawing) => onShare(note, shared, drawing)}
-            />
-          )}
-          <IconButton size={36} tooltip="Duplikuj" onClick={onDuplicate}>
-            <Copy size={17} />
-          </IconButton>
-          <IconButton size={36} tooltip="Usuń" onClick={onRemove}>
-            <Trash2 size={17} />
-          </IconButton>
         </div>
       </header>
 
@@ -359,21 +334,46 @@ export function NotePane({
       ) : null}
 
       {isFolder ? null : (
-        <Textarea
-          variant="plain"
+        <NoteBody
+          key={note.id}
           className={s.text}
-          aria-label={note.kind === "note" ? "Treść" : "Podpis"}
+          text={note.text}
+          label={note.kind === "note" ? "Treść" : "Podpis"}
           placeholder={
             note.kind === "note"
               ? "Pisz tutaj…"
               : "Podpis, gracze też go zobaczą"
           }
           minRows={note.kind === "note" ? 6 : 1}
-          maxLength={MAX_NOTE_TEXT}
-          value={note.text}
-          onChange={(event) => onEdit({ text: event.currentTarget.value })}
+          onChange={(text) => onEdit({ text })}
         />
       )}
+
+      {/* After the content, so Tab goes from the title straight into the text; the grid shows it beside the title. */}
+      <div className={s.actions}>
+        {isShared ? (
+          <span className={s.shared}>
+            <Eye size={16} /> Gracze to widzą
+          </span>
+        ) : null}
+        {isFolder ? null : (
+          <ShareButton
+            isShared={isShared}
+            drawing={
+              note.drawing?.length
+                ? { isShown: !note.drawingHidden }
+                : undefined
+            }
+            onShare={(shared, drawing) => onShare(note, shared, drawing)}
+          />
+        )}
+        <IconButton size={36} tooltip="Duplikuj" onClick={onDuplicate}>
+          <Copy size={17} />
+        </IconButton>
+        <IconButton size={36} tooltip="Usuń" onClick={onRemove}>
+          <Trash2 size={17} />
+        </IconButton>
+      </div>
 
       {canHold(note.kind) ? (
         <HandoutGallery
