@@ -46,6 +46,8 @@ export type CampaignAction =
       turns: number | null;
     }
   | { type: "removeStatus"; participantId: string; statusId: string }
+  /** GM only; an empty note removes it. */
+  | { type: "setGmNote"; participantId: string; note: string }
   | {
       type: "addNpc";
       /** Made by the sender (`newNpcId`), so the creature can be edited before the API answers. */
@@ -69,6 +71,7 @@ export type CampaignAction =
 export const MAX_NAME = 60;
 export const MAX_NOTE = 300;
 export const MAX_TURNS = 99;
+export const MAX_GM_NOTE = 2000;
 const MAX_STATUSES = 20;
 export const MAX_NPCS = 40;
 export const MAX_ROUND = 999;
@@ -183,6 +186,10 @@ export const parseAction = (body: unknown): CampaignAction | null => {
           : { health: health && { current: health.current, max: health.max } }),
       };
     }
+    case "setGmNote":
+      return text(a.note, MAX_GM_NOTE)
+        ? { type, participantId, note: a.note.trim() }
+        : null;
     case "removeStatus":
       return text(a.statusId, 100)
         ? { type, participantId, statusId: a.statusId }
@@ -384,6 +391,12 @@ export const applyAction = (
         ...p,
         statuses: p.statuses.filter(({ id }) => id !== action.statusId),
       }));
+    case "setGmNote":
+      return update(action.participantId, (p) => {
+        const { gmNote, ...rest } = p;
+        if ((gmNote ?? "") === action.note) return p;
+        return action.note ? { ...rest, gmNote: action.note } : rest;
+      });
     case "addNpc":
       if (!canAddNpc(action.id)) return state;
       return {

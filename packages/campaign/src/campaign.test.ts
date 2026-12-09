@@ -394,3 +394,52 @@ test("rejects malformed actions", () => {
   ])
     assert.equal(parseAction(bad), null, JSON.stringify(bad));
 });
+
+test("the GM's notes on participants are kept by id, limited and never reach players", () => {
+  const note = (participantId: string, text: string): CampaignAction => ({
+    type: "setGmNote",
+    participantId,
+    note: text,
+  });
+  const prepared = run(party, addNpc("Ork"));
+  const [enemy] = prepared.bench;
+  assert.ok(enemy);
+  let state = run(
+    prepared,
+    note("a", "Boi się ognia"),
+    note(enemy.id, "Kłamie"),
+  );
+  assert.equal(of(state, "a").gmNote, "Boi się ognia");
+  assert.equal(state.bench[0]?.gmNote, "Kłamie");
+  state = run(state, place(enemy.id, "table"));
+  assert.equal(of(state, enemy.id).gmNote, "Kłamie");
+
+  const players = JSON.stringify(stateForPlayers(state));
+  assert.equal(players.includes("Kłamie"), false);
+  assert.equal(players.includes("ognia"), false);
+  const preview = viewForPlayer({
+    id: "c",
+    name: "W",
+    role: "gm",
+    gmName: "Ala",
+    version: 1,
+    notesVersion: 0,
+    state,
+    characters: [],
+  });
+  assert.equal(JSON.stringify(preview).includes("ognia"), false);
+
+  assert.equal("gmNote" in of(run(state, note("a", "")), "a"), false);
+  assert.equal(
+    parseAction({ type: "setGmNote", participantId: "a", note: "x".repeat(2001) }),
+    null,
+  );
+  assert.deepEqual(
+    parseAction({ type: "setGmNote", participantId: "a", note: " x " }),
+    { type: "setGmNote", participantId: "a", note: "x" },
+  );
+  assert.equal(
+    isAllowed(note("a", "x"), { isGm: false, ownIds: ["a"] }),
+    false,
+  );
+});

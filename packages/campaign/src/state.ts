@@ -41,6 +41,8 @@ export interface Participant {
   ended: string[];
   /** NPCs only. The API sends it to the GM alone. */
   health?: { current: number; max: number };
+  /** The GM's own note on it. Never sent to players (`stateForPlayers`). Absent when empty. */
+  gmNote?: string;
 }
 
 export interface Combat {
@@ -192,9 +194,11 @@ export const syncCharacters = (
   ]);
 };
 
-/** Hides the bench and creature health from players. */
+/** Hides the bench, creature health and the GM's notes from players. */
 export const stateForPlayers = (state: CampaignState): CampaignState => ({
   ...state,
-  participants: state.participants.map(({ health: _health, ...p }) => p),
+  participants: state.participants.map(
+    ({ health: _health, gmNote: _gmNote, ...p }) => p,
+  ),
   bench: [],
 });
