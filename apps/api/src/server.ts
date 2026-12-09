@@ -3,6 +3,7 @@
  * Use in: `pnpm dev:api`, and compiled into the single binary of the Docker image.
  */
 import { dirname, join } from "node:path";
+import { MAX_VIDEO_BYTES } from "@wrpg/campaign";
 import { createApp } from "./app.ts";
 import { openDb } from "./db.ts";
 import { googleVerifier } from "./google.ts";
@@ -26,5 +27,11 @@ const app = createApp({
 });
 
 // Longer than the pings of the campaign event stream (campaignRoutes.ts), which Bun would else cut off.
-Bun.serve({ port, fetch: app.fetch, idleTimeout: 60 });
+// Bodies up to the largest video of the notes (campaignNotesRoutes.ts), which Bun would else cut at 128 MB.
+Bun.serve({
+  port,
+  fetch: app.fetch,
+  idleTimeout: 60,
+  maxRequestBodySize: MAX_VIDEO_BYTES + 1024 * 1024,
+});
 console.log(`listening on :${port}`);

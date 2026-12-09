@@ -1,13 +1,15 @@
 /**
- * Why: the GM's notes: a tree of texts, pictures and files, and which of them the players can see. One flat list in the
- * order of the tree's siblings; a note can hold anything, a picture or a file holds nothing.
+ * Why: the GM's notes: a tree of folders, texts, pictures, PDFs and videos, and which of them the players can see. One flat
+ * list in the order of the tree's siblings; a folder or a note can hold anything, a picture or a file holds nothing.
  * An edit is applied by the same function in the API and, before its answer, in the browser.
  * Use in: the API's notes routes and the web app's notes store. Keep out: file contents and storage.
  */
 export const MAX_NOTES = 1000;
 export const MAX_NOTE_TITLE = 120;
 export const MAX_NOTE_TEXT = 50_000;
+/** Pictures and PDFs. */
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
+export const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
 export const MAX_CAMPAIGN_FILE_BYTES = 500 * 1024 * 1024;
 
 export const IMAGE_TYPES = [
@@ -17,8 +19,23 @@ export const IMAGE_TYPES = [
   "image/gif",
   "image/avif",
 ] as const;
-export const FILE_TYPES = [...IMAGE_TYPES, "application/pdf"] as const;
+export const VIDEO_TYPES = [
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+] as const;
+export const FILE_TYPES = [
+  ...IMAGE_TYPES,
+  "application/pdf",
+  ...VIDEO_TYPES,
+] as const;
 export type NoteFileType = (typeof FILE_TYPES)[number];
+
+export const isVideoType = (type: string | undefined) =>
+  (VIDEO_TYPES as readonly (string | undefined)[]).includes(type);
+/** The largest file of this type the API keeps. */
+export const maxBytesOf = (type: NoteFileType) =>
+  isVideoType(type) ? MAX_VIDEO_BYTES : MAX_FILE_BYTES;
 
 export interface NoteFile {
   type: NoteFileType;
@@ -28,12 +45,18 @@ export interface NoteFile {
   height?: number;
 }
 
+export type NoteKind = "note" | "folder" | "image" | "file";
+
+/** A folder or a note can have things inside it. */
+export const canHold = (kind: NoteKind | undefined) =>
+  kind === "note" || kind === "folder";
+
 export interface CampaignNote {
   id: string;
   parentId: string | null;
-  kind: "note" | "image" | "file";
+  kind: NoteKind;
   title: string;
-  /** A note's content, or what is written under a picture. */
+  /** A note's content, or what is written under a picture. A folder has none. */
   text: string;
   /** When the players got it; null = only the GM sees it. */
   sharedAt: string | null;
@@ -49,18 +72,35 @@ interface NotePlace {
 
 /** Ids are made by the sender (`newNoteId`), so a note can be edited before the API answers. */
 export type NoteEdit =
-  | ({ type: "add"; id: string; title: string; text: string } & NotePlace)
+  /** `kind` left out = a note. A folder's text is always empty. */
+  | ({
+      type: "add";
+      id: string;
+      kind?: "note" | "folder";
+      title: string;
+      text: string;
+    } & NotePlace)
   | { type: "update"; id: string; title?: string; text?: string }
   | ({ type: "place"; id: string } & NotePlace)
   | { type: "share"; id: string; shared: boolean }
   /** With everything in it. */
-  | { type: "remove"; id: string };
+  | { type: "remove"; id: string }
+  /**
+   * A copy of the note and everything in it, right after it and hidden from the players. `ids` gives each copied id its
+   * new one, made by the sender; it must name exactly the branch, or nothing happens.
+   */
+  | { type: "duplicate"; id: string; ids: Record<string, string> };
 
 export interface CampaignNotes {
   /** Grows with every change the asker can see; the same number is in `CampaignView.notesVersion`. */
   version: number;
   notes: CampaignNote[];
+  /** GM only: how many bytes the campaign's files take, out of `MAX_CAMPAIGN_FILE_BYTES`. */
+  usedBytes?: number;
 }
+
+export const usedBytesOf = (notes: readonly CampaignNote[]) =>
+  notes.reduce((sum, { file }) => sum + (file?.size ?? 0), 0);
 
 const ID = /^[\w-]{8,40}$/;
 export const isNoteId = (id: unknown): id is string =>
@@ -75,16 +115,35 @@ const isPlaceId = (id: unknown): id is string | null =>
 export const parseNoteEdit = (
   input: Record<string, unknown>,
 ): NoteEdit | null => {
-  const { type, id, title, text, parentId, beforeId, shared } = input;
+  const { type, id, kind, title, text, parentId, beforeId, shared, ids } =
+    input;
   if (!isNoteId(id)) return null;
   switch (type) {
     case "add":
       return isText(title, MAX_NOTE_TITLE) &&
         isText(text, MAX_NOTE_TEXT) &&
         isPlaceId(parentId) &&
-        isPlaceId(beforeId)
-        ? { type, id, title, text, parentId, beforeId }
+        isPlaceId(beforeId) &&
+        (kind === undefined || kind === "note" || kind === "folder")
+        ? {
+            type,
+            id,
+            ...(kind === "folder" ? { kind } : {}),
+            title,
+            text: kind === "folder" ? "" : text,
+            parentId,
+            beforeId,
+          }
         : null;
+    case "duplicate": {
+      if (!ids || typeof ids !== "object" || Array.isArray(ids)) return null;
+      const entries = Object.entries(ids);
+      return entries.length > 0 &&
+        entries.length <= MAX_NOTES &&
+        entries.every(([from, to]) => isNoteId(from) && isNoteId(to))
+        ? { type, id, ids: Object.fromEntries(entries) }
+        : null;
+    }
     case "update":
       return (title === undefined || isText(title, MAX_NOTE_TITLE)) &&
         (text === undefined || isText(text, MAX_NOTE_TEXT))
@@ -134,7 +193,7 @@ export const insertNote = (
   const parent = notes.find(({ id }) => id === parentId);
   const placed = {
     ...note,
-    parentId: parent?.kind === "note" ? parent.id : null,
+    parentId: canHold(parent?.kind) ? (parent?.id ?? null) : null,
   };
   const before = notes.findIndex(
     ({ id, parentId }) => id === beforeId && parentId === placed.parentId,
@@ -153,10 +212,11 @@ export const applyNoteEdit = (
   const note = notes.find(({ id }) => id === edit.id);
   if (edit.type === "add") {
     if (note || notes.length >= MAX_NOTES) return notes;
-    const { id, title, text } = edit;
+    const { id, title, kind = "note" } = edit;
+    const text = kind === "folder" ? "" : edit.text;
     return insertNote(
       notes,
-      { id, title, text, kind: "note", parentId: null, sharedAt: null },
+      { id, title, text, kind, parentId: null, sharedAt: null },
       edit,
     );
   }
@@ -165,13 +225,15 @@ export const applyNoteEdit = (
     notes.map((other) => (other === note ? next : other));
   switch (edit.type) {
     case "update": {
-      const { title = note.title, text = note.text } = edit;
+      const { title = note.title } = edit;
+      const text = note.kind === "folder" ? "" : (edit.text ?? note.text);
       return title === note.title && text === note.text
         ? notes
         : replace({ ...note, title, text });
     }
     case "share":
-      return edit.shared === (note.sharedAt !== null)
+      // A folder has nothing of its own to show.
+      return note.kind === "folder" || edit.shared === (note.sharedAt !== null)
         ? notes
         : replace({ ...note, sharedAt: edit.shared ? now : null });
     case "place": {
@@ -197,8 +259,69 @@ export const applyNoteEdit = (
       const gone = branchIds(notes, note.id);
       return notes.filter(({ id }) => !gone.has(id));
     }
+    case "duplicate":
+      return duplicateNote(notes, note, edit.ids);
   }
 };
+
+/** The copies a `duplicate` edit would make, in the order they go into the list; null when the edit does not fit. */
+export const copiesOf = (
+  notes: readonly CampaignNote[],
+  id: string,
+  ids: Readonly<Record<string, string>>,
+): CampaignNote[] | null => {
+  const branch = branchIds(notes, id);
+  const targets = new Set(Object.values(ids));
+  const taken = new Set(notes.map((note) => note.id));
+  if (
+    Object.keys(ids).length !== branch.size ||
+    targets.size !== branch.size ||
+    [...branch].some((old) => !ids[old]) ||
+    [...targets].some((target) => taken.has(target)) ||
+    notes.length + branch.size > MAX_NOTES
+  )
+    return null;
+  return notes
+    .filter((note) => branch.has(note.id))
+    .map((note) => ({
+      ...note,
+      id: ids[note.id] as string,
+      parentId:
+        note.id === id ? note.parentId : (ids[note.parentId ?? ""] ?? null),
+      title:
+        note.id === id
+          ? `${note.title} (kopia)`.slice(0, MAX_NOTE_TITLE)
+          : note.title,
+      sharedAt: null,
+    }));
+};
+
+const duplicateNote = (
+  notes: CampaignNote[],
+  note: CampaignNote,
+  ids: Readonly<Record<string, string>>,
+): CampaignNote[] => {
+  const copies = copiesOf(notes, note.id, ids);
+  const top = copies?.find(({ id }) => id === ids[note.id]);
+  if (!copies || !top) return notes;
+  // Siblings are ordered by the list: right after the original in the list is right after it in the tree.
+  const at = notes.indexOf(note) + 1;
+  return [
+    ...notes.slice(0, at),
+    top,
+    ...notes.slice(at),
+    ...copies.filter((copy) => copy !== top),
+  ];
+};
+
+/** New ids for everything a `duplicate` of this note copies. */
+export const duplicateIds = (
+  notes: readonly CampaignNote[],
+  id: string,
+): Record<string, string> =>
+  Object.fromEntries(
+    [...branchIds(notes, id)].map((old) => [old, newNoteId()]),
+  );
 
 /** What the GM shows, the newest first. Where it lies in the GM's notes is not the players' business. */
 export const notesForPlayers = (
@@ -212,7 +335,27 @@ export const notesForPlayers = (
 const startsWith = (bytes: Uint8Array, text: string, at = 0) =>
   [...text].every((char, i) => bytes[at + i] === char.charCodeAt(0));
 
-/** What the file really is, by its first bytes: names and declared types can lie. */
+/** How many first bytes `fileTypeOf` needs. */
+export const FILE_HEAD_BYTES = 64;
+
+/** ISO base media brands (after "ftyp") of MP4 files browsers play. */
+const MP4_BRANDS = [
+  "isom",
+  "iso2",
+  "iso4",
+  "iso5",
+  "iso6",
+  "mp41",
+  "mp42",
+  "avc1",
+  "M4V ",
+  "M4VP",
+  "dash",
+  "MSNV",
+  "f4v ",
+];
+
+/** What the file really is, by its first bytes (`FILE_HEAD_BYTES`): names and declared types can lie. */
 export const fileTypeOf = (bytes: Uint8Array): NoteFileType | null => {
   if (startsWith(bytes, "\x89PNG\r\n\x1a\n")) return "image/png";
   if (startsWith(bytes, "\xff\xd8\xff")) return "image/jpeg";
@@ -222,5 +365,16 @@ export const fileTypeOf = (bytes: Uint8Array): NoteFileType | null => {
   if (startsWith(bytes, "ftypavif", 4) || startsWith(bytes, "ftypavis", 4))
     return "image/avif";
   if (startsWith(bytes, "%PDF-")) return "application/pdf";
+  if (startsWith(bytes, "ftyp", 4)) {
+    if (MP4_BRANDS.some((brand) => startsWith(bytes, brand, 8)))
+      return "video/mp4";
+    if (startsWith(bytes, "qt  ", 8)) return "video/quicktime";
+    return null;
+  }
+  // Matroska's header names its kind: only "webm" is taken, not any MKV.
+  if (startsWith(bytes, "\x1a\x45\xdf\xa3")) {
+    const head = String.fromCharCode(...bytes.slice(4, FILE_HEAD_BYTES));
+    return head.includes("webm") ? "video/webm" : null;
+  }
   return null;
 };

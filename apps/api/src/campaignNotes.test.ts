@@ -171,6 +171,77 @@ test("files go away with their note, with the note above it and with the campaig
   expect(stored()).toEqual([]);
 });
 
+const MP4 = Buffer.from("\0\0\0\x20ftypisom0000 a short film", "latin1");
+
+test("a video streams in as a bare body and is served in parts", async () => {
+  const { app, gm, ala, path, read, edit, stored } = await notesTable();
+  const put = (id: string, body: Uint8Array, user = gm, query = "") =>
+    app.request(`/api/${path}/files/${id}?title=Film${query}`, {
+      method: "PUT",
+      headers: user.headers,
+      body,
+    });
+  const folder = newNoteId();
+  await edit({
+    type: "add",
+    id: folder,
+    kind: "folder",
+    title: "Filmy",
+    text: "",
+    parentId: null,
+    beforeId: null,
+  });
+  const id = newNoteId();
+  expect((await put(id, MP4, ala)).status).toBe(403);
+  expect((await put(id, PNG)).status).toBe(415);
+  expect((await put(id, Buffer.from("<html>"))).status).toBe(415);
+  expect(stored()).toEqual([]);
+  expect((await put(id, MP4, gm, `&parentId=${folder}`)).status).toBe(200);
+  const { notes, usedBytes } = await read(gm);
+  expect(notes.map((n) => [n.kind, n.title, n.parentId, n.file])).toEqual([
+    ["folder", "Filmy", null, undefined],
+    ["file", "Film", folder, { type: "video/mp4", size: MP4.length }],
+  ]);
+  expect(usedBytes).toBe(MP4.length);
+  expect(stored()).toEqual([id]);
+
+  const file = `${path}/${id}/file`;
+  const ranged = (range: string) =>
+    app.request(`/api/${file}`, { headers: { ...gm.headers, Range: range } });
+  const part = await ranged("bytes=4-7");
+  expect(part.status).toBe(206);
+  expect(part.headers.get("content-range")).toBe(`bytes 4-7/${MP4.length}`);
+  expect(await part.text()).toBe("ftyp");
+  const whole = await gm.request(file);
+  expect(whole.headers.get("accept-ranges")).toBe("bytes");
+  expect(whole.headers.get("content-type")).toBe("video/mp4");
+  const bad = await ranged("bytes=999-");
+  expect(bad.status).toBe(416);
+  expect((await ala.request(file)).status).toBe(404);
+});
+
+test("a duplicate copies the files and counts them toward the limit", async () => {
+  const { gm, path, read, edit, add, upload, stored } = await notesTable();
+  const city = await add("Miasto");
+  const { id: map } = await upload(PNG, { parentId: city });
+  const ids = { [city]: newNoteId(), [map]: newNoteId() };
+  expect((await edit({ type: "duplicate", id: city, ids })).status).toBe(200);
+  const { notes, usedBytes } = await read(gm);
+  expect(notes.map((n) => n.title)).toEqual([
+    "Miasto",
+    "Miasto (kopia)",
+    "Mapa",
+    "Mapa",
+  ]);
+  expect(usedBytes).toBe(PNG.length * 2);
+  expect(stored()).toHaveLength(4);
+  const copy = await gm.request(`${path}/${ids[map]}/file`);
+  expect(Buffer.from(await copy.arrayBuffer())).toEqual(PNG);
+  // The same edit again changes nothing and copies nothing.
+  expect((await edit({ type: "duplicate", id: city, ids })).status).toBe(200);
+  expect(stored()).toHaveLength(4);
+});
+
 test("players are woken only by what they can see", async () => {
   const { app, gm, ala, id, edit, add } = await notesTable();
   const listen = async (headers: Record<string, string>) => {

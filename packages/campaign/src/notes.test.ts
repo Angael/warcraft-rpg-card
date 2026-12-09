@@ -119,3 +119,91 @@ test("a file is what its bytes say", () => {
   assert.equal(fileTypeOf(bytes("<svg onload=alert(1)>")), null);
   assert.equal(fileTypeOf(bytes("<html>")), null);
 });
+
+test("a folder holds anything, has no text and is never shown on its own", () => {
+  const add: NoteEdit = {
+    type: "add",
+    id: id("box"),
+    kind: "folder",
+    title: "box",
+    text: "ignored",
+    parentId: null,
+    beforeId: null,
+  };
+  let notes = applyNoteEdit(city, add, NOW);
+  const box = notes.find((n) => n.id === id("box"));
+  assert.equal(box?.kind, "folder");
+  assert.equal(box?.text, "");
+  notes = applyNoteEdit(notes, place("plot", "box"), NOW);
+  assert.deepEqual(names(notes, "box"), ["plot"]);
+  assert.equal(
+    applyNoteEdit(notes, { type: "update", id: id("box"), text: "x" }, NOW),
+    notes,
+  );
+  assert.equal(
+    applyNoteEdit(notes, { type: "share", id: id("box"), shared: true }, NOW),
+    notes,
+  );
+  assert.equal(parseNoteEdit({ ...add, kind: "image" }), null);
+  assert.deepEqual(parseNoteEdit({ ...add }), { ...add, text: "" });
+});
+
+test("a duplicate copies the whole branch right after the original, hidden", () => {
+  const shared = applyNoteEdit(
+    city,
+    { type: "share", id: id("map"), shared: true },
+    NOW,
+  );
+  const edit: NoteEdit = {
+    type: "duplicate",
+    id: id("city"),
+    ids: {
+      [id("city")]: id("city2"),
+      [id("inn")]: id("inn2"),
+      [id("owner")]: id("owner2"),
+      [id("map")]: id("map2"),
+    },
+  };
+  const notes = applyNoteEdit(shared, edit, NOW);
+  assert.deepEqual(names(notes), ["city", "city (kopia)", "plot"]);
+  assert.deepEqual(names(notes, "city2"), ["inn", "map"]);
+  assert.deepEqual(names(notes, "inn2"), ["owner"]);
+  assert.equal(notes.find((n) => n.id === id("map2"))?.sharedAt, null);
+  assert.equal(notes.find((n) => n.id === id("map"))?.sharedAt, NOW);
+  // Twice = once.
+  assert.equal(applyNoteEdit(notes, edit, NOW), notes);
+  // Ids that miss a part of the branch, or that are taken, do nothing.
+  const partial: NoteEdit = {
+    type: "duplicate",
+    id: id("inn"),
+    ids: { [id("inn")]: id("inn3") },
+  };
+  assert.equal(applyNoteEdit(city, partial, NOW), city);
+  const taken: NoteEdit = {
+    type: "duplicate",
+    id: id("plot"),
+    ids: { [id("plot")]: id("city") },
+  };
+  assert.equal(applyNoteEdit(city, taken, NOW), city);
+  assert.equal(
+    parseNoteEdit({ type: "duplicate", id: id("a"), ids: { x: "../" } }),
+    null,
+  );
+});
+
+test("videos are told by their bytes too", () => {
+  const bytes = (text: string) =>
+    Uint8Array.from(text, (char) => char.charCodeAt(0));
+  assert.equal(fileTypeOf(bytes("\0\0\0\x20ftypisom0000")), "video/mp4");
+  assert.equal(fileTypeOf(bytes("\0\0\0\x20ftypmp420000")), "video/mp4");
+  assert.equal(fileTypeOf(bytes("\0\0\0\x14ftypqt  0000")), "video/quicktime");
+  assert.equal(fileTypeOf(bytes("\0\0\0\x20ftypheic0000")), null);
+  assert.equal(
+    fileTypeOf(bytes("\x1a\x45\xdf\xa3\x9f\x42\x86\x81\x01\x42\x82\x84webm")),
+    "video/webm",
+  );
+  assert.equal(
+    fileTypeOf(bytes("\x1a\x45\xdf\xa3\x9f\x42\x82\x88matroska")),
+    null,
+  );
+});
