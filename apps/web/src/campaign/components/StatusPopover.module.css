@@ -7,17 +7,23 @@
 
 .fields {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 152px;
+  grid-template-columns: minmax(0, 1fr) 120px;
   gap: 8px;
 }
 .name,
 .turns {
   min-width: 0;
 }
-.turnsLabel {
-  padding-inline-start: 4px;
+.unit {
   font-size: var(--fs-xs);
   color: var(--text-muted);
+}
+/* A long name stays on one line: the popover is about the status, the name only says whose. */
+.title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* One column, alphabetical: read top to bottom like a list. */

@@ -101,7 +101,7 @@ export function AppSidebar({
                   "Tryb Walki Aktywny"
                 ) : turn ? (
                   <span className={classes.turn}>
-                    {turn.title}
+                    <span className={classes.turnTitle}>{turn.title}</span>
                     <span className={classes.turnDetail}>{turn.detail}</span>
                   </span>
                 ) : (

@@ -22,6 +22,8 @@ export interface CampaignStatus {
   note: string;
   /** Turns of the holder left, the current one included; null = until removed. */
   turns: number | null;
+  /** The turns it was given (or last set to), for "1/2 tur". Absent in statuses older than it. */
+  total?: number;
   tone: StatusTone;
   /** Handbook keyword (`keyword:…`) whose rule text explains it. */
   keywordId?: string;
@@ -30,7 +32,8 @@ export interface CampaignStatus {
 export interface Participant {
   /** `characterParticipantId(...)` or `npc:<random>`. */
   id: string;
-  kind: "character" | "npc" | "enemy";
+  /** An ally fights on the players' side: they see its health. */
+  kind: "character" | "ally" | "npc" | "enemy";
   /** Enemies and other NPCs only; a character's name comes from its save. */
   name?: string;
   initiative: number | null;
@@ -194,11 +197,11 @@ export const syncCharacters = (
   ]);
 };
 
-/** Hides the bench, creature health and the GM's notes from players. */
+/** Hides the bench, the health of creatures other than allies and the GM's notes from players. */
 export const stateForPlayers = (state: CampaignState): CampaignState => ({
   ...state,
-  participants: state.participants.map(
-    ({ health: _health, gmNote: _gmNote, ...p }) => p,
+  participants: state.participants.map(({ health, gmNote: _gmNote, ...p }) =>
+    p.kind === "ally" && health ? { ...p, health } : p,
   ),
   bench: [],
 });

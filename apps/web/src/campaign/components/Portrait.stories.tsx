@@ -2,7 +2,7 @@ import { createMockCharacter } from "@/storybook/mockCharacter";
 import { Group } from "@/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { CharacterPortrait, CreaturePortrait } from "./Portrait";
+import { CharacterPortrait, CreaturePortrait, nextKind } from "./Portrait";
 
 const meta = {
   title: "Composites/Campaign/Portrait",
@@ -19,6 +19,7 @@ export const All: Story = {
       <CharacterPortrait name="Grommash" />
       <CreaturePortrait name={name} kind="enemy" />
       <CreaturePortrait name={name} kind="npc" />
+      <CreaturePortrait name={name} kind="ally" />
     </Group>
   ),
 };
@@ -31,7 +32,7 @@ export const Switchable: Story = {
       <CreaturePortrait
         {...args}
         kind={kind}
-        onToggleKind={() => setKind(kind === "enemy" ? "npc" : "enemy")}
+        onToggleKind={() => setKind(nextKind(kind))}
       />
     );
   },

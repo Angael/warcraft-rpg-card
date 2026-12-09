@@ -447,3 +447,46 @@ test("the GM's notes on participants are kept by id, limited and never reach pla
     false,
   );
 });
+
+test("players see an ally's health, not other creatures'", () => {
+  const prepared = run(party, {
+    type: "addNpc",
+    id: "npc:ally-0001",
+    kind: "ally",
+    name: "Strażnik",
+    initiative: null,
+    health: { current: 5, max: 8 },
+  });
+  const state = run(prepared, {
+    type: "place",
+    participantId: "npc:ally-0001",
+    to: "table",
+    beforeId: null,
+  });
+  assert.deepEqual(of(stateForPlayers(state), "npc:ally-0001").health, {
+    current: 5,
+    max: 8,
+  });
+});
+
+test("a status remembers the turns it was given, and setting them starts the count again", () => {
+  const given = run(started, {
+    type: "addStatus",
+    participantId: "a",
+    name: "Ogłuszenie",
+    note: "",
+    turns: 2,
+    tone: "warning",
+  });
+  const [status] = of(endTurn(given), "a").statuses;
+  assert.equal(status?.turns, 1);
+  assert.equal(status?.total, 2);
+  assert.ok(status);
+  const reset = run(endTurn(given), {
+    type: "setStatusTurns",
+    participantId: "a",
+    statusId: status.id,
+    turns: null,
+  });
+  assert.equal("total" in (of(reset, "a").statuses[0] ?? {}), false);
+});

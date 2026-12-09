@@ -46,6 +46,7 @@ function TurnsInput({
       autoComplete="off"
       enterKeyHint="done"
       placeholder={UNTIL_REMOVED}
+      rightSection={value ? <span className={s.unit}>tur</span> : undefined}
       value={value}
       onChange={(event) => {
         const text = event.currentTarget.value;
@@ -56,7 +57,6 @@ function TurnsInput({
         event.preventDefault();
         onEnter();
       }}
-      leftSection={<span className={s.turnsLabel}>Tury</span>}
     />
   );
 }
@@ -262,7 +262,11 @@ export function StatusPopover({
   return (
     <Popover
       trigger={trigger}
-      title={status ? status.name : participant.name}
+      title={
+        <span className={s.title}>
+          {status ? status.name : participant.name}
+        </span>
+      }
       width={status ? 260 : 300}
       placement="bottom-start"
       focusField

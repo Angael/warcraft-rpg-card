@@ -27,6 +27,9 @@
   --kind-tone: var(--tone-danger);
 }
 .portrait[data-kind="npc"] {
+  --kind-tone: var(--tone-info);
+}
+.portrait[data-kind="ally"] {
   --kind-tone: var(--tone-success);
 }
 button.portrait:hover {

@@ -1,7 +1,8 @@
 /**
  * Why: the empty creature that always waits at the end of the GM's list, instead of a form. It has its final
  * id from the start, so when the GM fills in its name, health or initiative the same row becomes a real
- * creature, and the next empty one appears under it. Changing only its kind does not add it.
+ * creature, and the next empty one appears under it. Changing only its kind does not add it. Dragging it adds it
+ * too (`materialize`), with the default name of its kind.
  * Use in: CampaignPage and the GmBoard stories, with GmBoard's `template`.
  */
 import {
@@ -17,8 +18,9 @@ import { useState } from "react";
 type CreatureKind = Exclude<Participant["kind"], "character">;
 
 const DEFAULT_NAMES: Record<CreatureKind, string> = {
-  enemy: "Wróg",
+  ally: "Sojusznik",
   npc: "NPC",
+  enemy: "Wróg",
 };
 
 export const emptyCreature = (
@@ -69,7 +71,21 @@ export const useCreatureTemplate = (
     if (action.health) add({ health: action.health });
   };
 
+  /** Called when the GM starts dragging the empty creature: it becomes real with the default name. */
+  const materialize = () => {
+    send({
+      type: "addNpc",
+      id,
+      kind,
+      name: DEFAULT_NAMES[kind],
+      initiative: null,
+      health: null,
+    });
+    setNext({ id: newNpcId(), kind });
+  };
+
   return {
+    materialize,
     template: countNpcs(state) < MAX_NPCS ? emptyCreature(id, kind) : null,
     fill,
   };

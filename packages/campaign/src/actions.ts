@@ -4,6 +4,7 @@
  */
 import {
   type CampaignState,
+  type CampaignStatus,
   type Participant,
   STATUS_TONES,
   type StatusTone,
@@ -96,7 +97,7 @@ const npcName = (value: unknown) => {
   return isName(name) ? name : null;
 };
 const isNpcKind = (value: unknown): value is NpcKind =>
-  value === "npc" || value === "enemy";
+  value === "ally" || value === "npc" || value === "enemy";
 const isHealth = (
   value: unknown,
 ): value is NonNullable<Participant["health"]> =>
@@ -218,6 +219,13 @@ export const parseAction = (body: unknown): CampaignAction | null => {
   }
   return null;
 };
+
+/** Setting the turns starts the count again: "0/2 tur" until the holder's turn ends. */
+const withTurns = (
+  { total: _total, ...status }: CampaignStatus,
+  turns: number | null,
+): CampaignStatus =>
+  turns === null ? { ...status, turns } : { ...status, turns, total: turns };
 
 const capped = (health: NonNullable<Participant["health"]>) => ({
   ...health,
@@ -372,7 +380,10 @@ export const applyAction = (
           ? p
           : {
               ...p,
-              statuses: [...others, { id: newId(), ...status }],
+              statuses: [
+                ...others,
+                withTurns({ id: newId(), ...status }, status.turns),
+              ],
               ended: p.ended.filter((name) => !sameName(name)),
             };
       });
@@ -382,7 +393,7 @@ export const applyAction = (
         ...p,
         statuses: p.statuses.map((status) =>
           status.id === action.statusId
-            ? { ...status, turns: action.turns }
+            ? withTurns(status, action.turns)
             : status,
         ),
       }));

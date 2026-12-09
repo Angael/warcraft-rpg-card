@@ -1,12 +1,16 @@
 /**
- * Why: the GM's campaign board: the table (order of play, seen by everyone) and under it the bench ("Pod
- * stołem": creatures the players do not see yet), with rows dragged by a handle inside and between them.
- * Both lists are one sortable column (see boardOrder). Nothing changes in the DOM until the drop: the other
- * rows only slide, and the dragged row's own <li> is the slot that shows where it lands.
+ * Why: the GM's campaign board: the table (order of play, seen by everyone) and the bench ("Pod stołem":
+ * creatures the players do not see yet), with rows dragged by a handle inside and between them.
+ * For the drag both lists are one column (see boardOrder), but each is drawn on its own: while a row is held,
+ * its own <li> (the slot) is moved in the DOM to where it lands, and the other rows slide there (`useSlide`).
+ * Where it lands comes from the pointer and the rows' layout places (transforms ignored), so it cannot swing.
+ * The bench is a drawer fixed to the bottom of the screen (portalled to <body>, lined up with the board), with
+ * its title as the handle: a click opens or closes it (remembered in this browser), its body scrolls on its own.
+ * A row held over the drawer goes to the bench; a closed drawer takes it at its end.
  * The bench always ends with the template: an empty creature that becomes a real one when the GM fills
- * something in. It is not in the column: nothing can be dragged below it.
- * The bench is a panel with the edge as its heading: `tableEndRef` is a place at the end of the table (above the panel)
- * and `benchEndRef` one at the end of the panel, for what else lies there (TableBoard portals the GM's materials in).
+ * something in or starts dragging it (`onTemplateDrag`). Nothing else can be dragged below it.
+ * `tableEndRef` is a place at the end of the table and `benchEndRef` one at the end of the drawer, for what else
+ * lies there (TableBoard portals the GM's materials in).
  * Use in: CampaignPage for the GM. Players get a plain list, without any of this.
  * Keep out: what a row shows (ParticipantRow) and sending the action (callers pass `onPlace`).
  */
@@ -26,34 +30,28 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import {
-  SortableContext,
-  useSortable,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
+import { SortableContext, useSortable } from "@dnd-kit/sortable";
 import type { Participant } from "@wrpg/campaign";
-import { Eye, EyeOff, GripVertical } from "lucide-react";
+import { ChevronDown, Eye, EyeOff, GripVertical } from "lucide-react";
 import {
   type CSSProperties,
   type ReactNode,
   type Ref,
+  type RefObject,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import { flushSync } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import {
   BENCH_EDGE,
   type Place,
   beforeByInitiative,
-  nearestSlot,
   placeOver,
-  slotTop,
 } from "../boardOrder";
 import s from "./GmBoard.module.css";
-import { placeButtonId } from "./ParticipantRow";
+import { TEMPLATE_NAME, placeButtonId } from "./ParticipantRow";
 
 /** What the board adds to a row; spread it on ParticipantRow. */
 export interface BoardRowProps {
@@ -68,6 +66,7 @@ export interface BoardRowProps {
 }
 
 type RenderRow = (participant: Participant, row: BoardRowProps) => ReactNode;
+type Elements = Map<string, HTMLElement>;
 
 const SLIDE = { duration: 220, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" };
 const lessMotion = () =>
@@ -82,6 +81,8 @@ const DROP: DropAnimation = {
 };
 
 const verticalOnly: Modifier = ({ transform }) => ({ ...transform, x: 0 });
+/** The rows are moved in the DOM, never by dnd-kit's transforms. */
+const noShift = () => null;
 
 function Handle({ name, ...props }: PlainButtonProps & { name: string }) {
   return (
@@ -95,49 +96,48 @@ function Handle({ name, ...props }: PlainButtonProps & { name: string }) {
   );
 }
 
+/** A sortable item whose element is also kept in `elements`, for the slide and the layout places. */
 const useBoardItem = (
   id: string,
+  elements: Elements,
   disabled?: { draggable: boolean; droppable: boolean },
 ) => {
   const sortable = useSortable({
     id,
     disabled,
     attributes: { roleDescription: "uchwyt do przenoszenia" },
-    transition: lessMotion() ? null : SLIDE,
-    // The slide after a drop is `useSlide`.
     animateLayoutChanges: () => false,
   });
-  const style: CSSProperties = {
-    transform: CSS.Translate.toString(sortable.transform),
-    transition: sortable.transition,
+  const ref = (element: HTMLElement | null) => {
+    sortable.setNodeRef(element);
+    if (element) elements.set(id, element);
+    else if (elements.get(id) && !elements.get(id)?.isConnected)
+      elements.delete(id);
   };
-  return { ...sortable, style };
+  return { ...sortable, ref };
 };
 
 function BoardRow({
   participant,
   name,
   renderRow,
+  elements,
   ...row
 }: {
   participant: Participant;
   name: string;
   renderRow: RenderRow;
+  elements: Elements;
   isBenched: boolean;
   isTemplate?: boolean;
   onTogglePlace?: () => void;
 }) {
-  const isTemplate = row.isTemplate ?? false;
-  const item = useBoardItem(participant.id, {
-    draggable: isTemplate,
-    droppable: isTemplate,
-  });
+  const item = useBoardItem(participant.id, elements);
   return renderRow(participant, {
     ...row,
-    ref: item.setNodeRef,
-    style: item.style,
+    ref: item.ref,
     className: cx(s.item, item.isDragging && s.slot),
-    handle: isTemplate ? null : (
+    handle: (
       <Handle
         name={name}
         ref={item.setActivatorNodeRef}
@@ -148,56 +148,111 @@ function BoardRow({
   });
 }
 
-/** The title of the bench is an item of the column: rows that change their list pass it, and it slides. */
+/** The title of the bench: the drawer's handle, and the column's border between the lists. */
 function BenchEdge({
+  elements,
   isTarget,
-  tableEndRef,
-}: { isTarget: boolean; tableEndRef?: Ref<HTMLDivElement> }) {
-  const { setNodeRef, style } = useBoardItem(BENCH_EDGE, {
+  open,
+  count,
+  onToggle,
+}: {
+  elements: Elements;
+  isTarget: boolean;
+  open: boolean;
+  count: number;
+  onToggle: () => void;
+}) {
+  const { ref } = useBoardItem(BENCH_EDGE, elements, {
     draggable: true,
     droppable: false,
   });
   return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      className={cx(s.item, s.edge)}
-      data-target={isTarget || undefined}
-    >
-      {tableEndRef ? <div ref={tableEndRef} className={s.tableEnd} /> : null}
-      <div className={s.edgeHead}>
+    <h2 ref={ref} className={s.heading} data-target={isTarget || undefined}>
+      <PlainButton
+        className={s.edgeHead}
+        aria-expanded={open}
+        onClick={onToggle}
+      >
         <EyeOff size={18} aria-hidden />
-        <h2 className={s.title}>Pod stołem</h2>
-        <span className={s.note}>Gracze tego nie widzą</span>
-      </div>
-    </div>
+        <span className={s.title}>Pod stołem</span>
+        <span className={s.note}>
+          {count ? `${count} · ` : ""}Gracze tego nie widzą
+        </span>
+        <ChevronDown size={18} className={s.chevron} aria-hidden />
+      </PlainButton>
+    </h2>
   );
 }
 
+const OPEN_KEY = "wrpg:gm-bench-open";
+const readOpen = () => {
+  try {
+    return localStorage.getItem(OPEN_KEY) !== "0";
+  } catch {
+    return true;
+  }
+};
+const useDrawerOpen = () => {
+  const [open, setOpen] = useState(readOpen);
+  const toggle = () => {
+    setOpen(!open);
+    try {
+      localStorage.setItem(OPEN_KEY, open ? "0" : "1");
+    } catch {
+      // Not remembered: it still opens and closes.
+    }
+  };
+  return [open, toggle] as const;
+};
+
+/** Lines the fixed drawer up with the board (and above a bottom tab bar), and keeps room under the board for it, so nothing stays hidden. */
+const useDrawerFrame = (
+  board: RefObject<HTMLDivElement | null>,
+  drawer: RefObject<HTMLDivElement | null>,
+) => {
+  useLayoutEffect(() => {
+    const fit = () => {
+      const area = board.current;
+      const panel = drawer.current;
+      if (!area || !panel) return;
+      const { left, width } = area.getBoundingClientRect();
+      // Above the phone's tab bar, when there is one.
+      const bar = document.querySelector("[data-bottom-bar]");
+      panel.style.left = `${left}px`;
+      panel.style.width = `${width}px`;
+      panel.style.bottom = `${bar ? bar.getBoundingClientRect().height : 0}px`;
+      area.style.paddingBottom = `${panel.offsetHeight + 24}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    if (board.current) observer.observe(board.current);
+    if (drawer.current) observer.observe(drawer.current);
+    window.addEventListener("resize", fit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, [board, drawer]);
+};
+
 /**
  * Moves the rows to their new places visibly. Call `remember` just before a change of the order: after it
- * every item slides from where it was seen. dnd-kit only does this while a row is held; when the drag ends it
- * removes the transforms at once, also of rows that were still on their way.
+ * every item slides from where it was seen, also into the other list.
  */
-const useSlide = (column: readonly string[]) => {
-  const board = useRef<HTMLDivElement>(null);
+const useSlide = (elements: Elements) => {
   const seen = useRef<Map<string, number> | null>(null);
-  // The items are in the DOM in the order of the column, and the template after them.
   const tops = () =>
-    Array.from(
-      board.current?.querySelectorAll<HTMLElement>(`.${s.item}`) ?? [],
-      (item, i) =>
-        [
-          column[i] ?? "template",
-          item,
-          item.getBoundingClientRect().top,
-        ] as const,
-    );
+    Array.from(elements)
+      .filter(([, item]) => item.isConnected)
+      .map(
+        ([id, item]) => [id, item, item.getBoundingClientRect().top] as const,
+      );
   useLayoutEffect(() => {
     const before = seen.current;
     seen.current = null;
     if (!before || lessMotion()) return;
     for (const [id, item, top] of tops()) {
+      if (id === BENCH_EDGE) continue;
       const from = (before.get(id) ?? top) - top;
       if (Math.abs(from) > 1)
         item.animate(
@@ -206,12 +261,28 @@ const useSlide = (column: readonly string[]) => {
         );
     }
   });
-  const remember = (exceptId?: string) => {
+  return (exceptId?: string) => {
     seen.current = new Map(
       tops().flatMap(([id, , top]) => (id === exceptId ? [] : [[id, top]])),
     );
   };
-  return { board, remember };
+};
+
+/** How many of a list's rows, the held one left out, lie above `y`, by their layout places (no transforms). */
+const rowsAbove = (
+  list: HTMLElement | null,
+  held: Element | undefined,
+  y: number,
+) => {
+  if (!list) return { above: 0, count: 0 };
+  const listTop = list.getBoundingClientRect().top;
+  const rows = Array.from(list.children).filter(
+    (row): row is HTMLElement => row !== held && row instanceof HTMLElement,
+  );
+  const above = rows.filter(
+    (row) => listTop + row.offsetTop + row.offsetHeight / 2 < y,
+  ).length;
+  return { above, count: rows.length };
 };
 
 const describePlace = ({ to, position, count }: Place) =>
@@ -230,6 +301,7 @@ export function GmBoard({
   renderRow,
   onPlace,
   template,
+  onTemplateDrag,
   tableEndRef,
   benchEndRef,
 }: {
@@ -248,62 +320,102 @@ export function GmBoard({
   ) => void;
   /** The empty creature. When filled in, it must come back in `bench` with the same id. */
   template: Participant | null;
+  /** The GM started dragging the template: it must come back in `bench` with the same id. */
+  onTemplateDrag?: () => void;
 }) {
   const [drag, setDrag] = useState<{ id: string; overId: string } | null>(null);
+  const [open, toggleOpen] = useDrawerOpen();
+  const [elements] = useState<Elements>(() => new Map());
+  const board = useRef<HTMLDivElement>(null);
+  const drawer = useRef<HTMLDivElement>(null);
+  const tableList = useRef<HTMLOListElement>(null);
+  const benchList = useRef<HTMLOListElement>(null);
+  /** Where the keyboard put the row: an index of the column. */
+  const keyed = useRef<number | null>(null);
+  useDrawerFrame(board, drawer);
+  const remember = useSlide(elements);
+
+  const benchAll = open && template ? [...bench, template] : open ? bench : [];
   const order = [
     ...table.map((p) => p.id),
     BENCH_EDGE,
-    ...bench.map((p) => p.id),
+    ...benchAll.map((p) => p.id),
   ].join("\n");
-  // The same array until the order changes: dnd-kit does not slide the rows when it gets a new one.
+  // The same array until the order changes.
   const column = useMemo(() => order.split("\n"), [order]);
-  const { board, remember } = useSlide(column);
 
   const find = (id: UniqueIdentifier) =>
-    [...table, ...bench].find((p) => p.id === id);
-  /** How many items of the column the row may take the place of: a player's character stays on the table. */
+    [...table, ...bench, ...(template ? [template] : [])].find(
+      (p) => p.id === id,
+    );
+  /** How many items of the column the row may take the place of: a player's character stays on the table, and
+   * only the template itself may take the template's place. */
   const allowedFor = (id: UniqueIdentifier) =>
-    find(id)?.kind === "character" ? table.length : column.length;
+    find(id)?.kind === "character"
+      ? table.length
+      : column.length - (template && id !== template.id && open ? 1 : 0);
 
-  // Undefined also when somebody removed the dragged creature: the rows close the gap, the drop does nothing.
+  // Undefined also when somebody removed the dragged creature: the drop does nothing.
   const dragged = drag ? find(drag.id) : undefined;
   const place = drag && placeOver(column, drag.id, drag.overId);
+  const fromBench =
+    !!dragged && (bench.includes(dragged) || dragged === template);
   const changesList =
-    dragged &&
-    place &&
-    place.to !== (bench.includes(dragged) ? "bench" : "table");
+    dragged && place && place.to !== (fromBench ? "bench" : "table");
   const joining = changesList ? place.to : null;
 
-  const detect: CollisionDetection = ({
-    active,
-    collisionRect,
-    droppableRects,
-  }) => {
-    const from = column.indexOf(String(active.id));
-    const boxes = column.flatMap((id) => droppableRects.get(id) ?? []);
-    // A row that has just arrived is not measured yet.
-    if (from < 0 || boxes.length < column.length) return [];
-    const to = nearestSlot(
-      boxes,
-      from,
-      collisionRect.top,
-      allowedFor(active.id),
-    );
-    return [{ id: column[to] }];
+  /** The column index the held row takes, from where the pointer is. */
+  const indexAt = (id: string, y: number) => {
+    const held = elements.get(id);
+    const othersOnTable = table.filter((p) => p.id !== id).length;
+    const panel = drawer.current?.getBoundingClientRect();
+    const overDrawer =
+      find(id)?.kind !== "character" && !!panel && y >= panel.top;
+    if (!overDrawer)
+      return Math.min(
+        rowsAbove(tableList.current, held, y).above,
+        othersOnTable,
+      );
+    const { above, count } = rowsAbove(benchList.current, held, y);
+    const last = template && open && id !== template.id ? count - 1 : count;
+    return othersOnTable + 1 + Math.max(0, Math.min(above, last));
+  };
+
+  const detect: CollisionDetection = ({ active, pointerCoordinates }) => {
+    const id = String(active.id);
+    if (!column.includes(id)) return [];
+    const to =
+      keyed.current ??
+      (pointerCoordinates
+        ? indexAt(id, pointerCoordinates.y)
+        : column.indexOf(id));
+    return column[to] ? [{ id: column[to] }] : [];
   };
 
   const nextSlot: KeyboardCoordinateGetter = (
     event,
-    { context: { active, over, collisionRect, droppableRects } },
+    { active, context: { collisionRect }, currentCoordinates },
   ) => {
     const step = { ArrowUp: -1, ArrowDown: 1 }[event.code];
-    if (!step || !active || !over || !collisionRect) return;
+    if (!step || !active || !collisionRect) return;
     event.preventDefault();
-    const from = column.indexOf(String(active.id));
-    const to = column.indexOf(String(over.id)) + step;
-    const boxes = column.flatMap((id) => droppableRects.get(id) ?? []);
-    if (from < 0 || to < 0 || to >= allowedFor(active.id) || !boxes[to]) return;
-    return { x: collisionRect.left, y: slotTop(boxes, from, to) };
+    const id = String(active);
+    const now = keyed.current ?? column.indexOf(id);
+    const to = now + step;
+    if (now < 0 || to < 0 || to >= allowedFor(id)) return;
+    keyed.current = to;
+    // The row in the air follows its slot: the top of the item it passes, or so its bottom meets that item's.
+    const passed = elements.get(column[to === column.indexOf(id) ? now : to]);
+    const box = passed?.getBoundingClientRect();
+    const top = box
+      ? step < 0
+        ? box.top
+        : box.bottom - collisionRect.height
+      : collisionRect.top + step * collisionRect.height;
+    return {
+      x: currentCoordinates.x,
+      y: currentCoordinates.y + top - collisionRect.top,
+    };
   };
 
   const sensors = useSensors(
@@ -350,35 +462,41 @@ export function GmBoard({
       ?.focus({ preventScroll: true });
   };
 
+  // The lists as they look now: while a row is held, its slot stands where it lands.
+  const shownTable = table.filter((p) => p !== dragged);
+  const shownBench = benchAll.filter((p) => p !== dragged);
+  if (dragged && place && (place.to === "table" || open))
+    (place.to === "table" ? shownTable : shownBench).splice(
+      place.position - 1,
+      0,
+      dragged,
+    );
+  else if (dragged && !place)
+    (fromBench ? shownBench : shownTable).push(dragged);
+
   const rows = (list: Participant[], isBenched: boolean) =>
     list.map((participant) => (
       <BoardRow
         key={participant.id}
         participant={participant}
-        name={nameOf(participant)}
+        elements={elements}
+        name={participant === template ? TEMPLATE_NAME : nameOf(participant)}
         renderRow={renderRow}
         isBenched={isBenched}
+        isTemplate={participant === template || undefined}
         onTogglePlace={
-          participant.kind === "character"
+          participant.kind === "character" || participant === template
             ? undefined
             : () => togglePlace(participant, isBenched)
         }
       />
     ));
 
-  const benchRows = rows(bench, true);
-  // In the same array as the real rows, so React keeps its element, and the GM's focus in it, when it joins them.
-  if (template)
-    benchRows.push(
-      <BoardRow
-        key={template.id}
-        participant={template}
-        name=""
-        renderRow={renderRow}
-        isBenched
-        isTemplate
-      />,
-    );
+  const endDrag = (id: string) => {
+    keyed.current = null;
+    remember(id);
+    setDrag(null);
+  };
 
   return (
     <DndContext
@@ -390,44 +508,62 @@ export function GmBoard({
         announcements,
         screenReaderInstructions: { draggable: INSTRUCTIONS },
       }}
-      onDragStart={({ active }) =>
-        setDrag({ id: String(active.id), overId: String(active.id) })
-      }
-      onDragOver={({ active, over }) =>
-        setDrag({
-          id: String(active.id),
-          overId: String(over?.id ?? active.id),
-        })
-      }
-      onDragCancel={({ active }) => {
-        remember(String(active.id));
-        setDrag(null);
+      onDragStart={({ active }) => {
+        keyed.current = null;
+        if (active.id === template?.id) onTemplateDrag?.();
+        setDrag({ id: String(active.id), overId: String(active.id) });
       }}
+      onDragOver={({ active, over }) => {
+        const overId = String(over?.id ?? active.id);
+        if (overId === drag?.overId) return;
+        remember();
+        setDrag({ id: String(active.id), overId });
+      }}
+      onDragCancel={({ active }) => endDrag(String(active.id))}
       onDragEnd={({ active, over }) => {
         const id = String(active.id);
-        remember(id);
-        setDrag(null);
         const to = over && placeOver(column, id, String(over.id));
-        if (to && over.id !== id) onPlace(id, to.to, to.beforeId);
+        // The slot already stands where the row lands: only the row in the air moves.
+        flushSync(() => {
+          keyed.current = null;
+          setDrag(null);
+          if (to && over.id !== id) onPlace(id, to.to, to.beforeId);
+        });
       }}
     >
-      <div ref={board} className={s.board}>
-        <SortableContext items={column} strategy={verticalListSortingStrategy}>
-          <ol className={s.list} aria-label="Kolejność">
-            {rows(table, false)}
+      <SortableContext items={column} strategy={noShift}>
+        <div ref={board} className={s.board} data-gm-board>
+          <ol ref={tableList} className={s.list} aria-label="Kolejność">
+            {rows(shownTable, false)}
           </ol>
-          <BenchEdge isTarget={joining === "bench"} tableEndRef={tableEndRef} />
-          <div className={s.underBody}>
-            <ol className={s.list} aria-label="Pod stołem">
-              {benchRows}
-            </ol>
-            {benchEndRef ? (
-              <div ref={benchEndRef} className={s.benchEnd} />
-            ) : null}
-          </div>
-        </SortableContext>
-      </div>
-      {/* Outside the board: its size container would capture `position: fixed`. */}
+          {tableEndRef ? (
+            <div ref={tableEndRef} className={s.tableEnd} />
+          ) : null}
+        </div>
+        {createPortal(
+          <div ref={drawer} className={s.drawer} data-open={open || undefined}>
+            <BenchEdge
+              elements={elements}
+              isTarget={joining === "bench"}
+              open={open}
+              count={bench.length}
+              onToggle={toggleOpen}
+            />
+            <div className={s.bodyFrame}>
+              {/* Rendered also when closed: TableBoard keeps its portal in it. */}
+              <div className={s.underBody} inert={!open}>
+                <ol ref={benchList} className={s.list} aria-label="Pod stołem">
+                  {rows(shownBench, true)}
+                </ol>
+                {benchEndRef ? (
+                  <div ref={benchEndRef} className={s.benchEnd} />
+                ) : null}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+      </SortableContext>
       <DragOverlay
         className={s.overlay}
         dropAnimation={lessMotion() ? null : DROP}

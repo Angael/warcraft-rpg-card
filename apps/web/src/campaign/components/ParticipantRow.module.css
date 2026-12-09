@@ -19,7 +19,7 @@
 }
 
 /* The left edge is for the drag handle (GmBoard), the end for a creature's four buttons. */
-.row[data-gm] {
+.row:is([data-gm], [data-gm-layout]) {
   position: relative;
   grid-template-columns:
     var(--initiative-w) minmax(150px, 1fr) minmax(330px, 1.7fr) 92px
@@ -134,10 +134,13 @@ button.identity:hover:enabled .name {
   line-height: 1.25;
 }
 
+/* A long name ends with "…": the row keeps one line for it, the full name is on the sheet and in the label. */
 .name {
+  overflow: hidden;
   font-weight: 700;
   color: var(--text);
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Always four places, so health is under health even in a creature's row. */
@@ -205,7 +208,7 @@ button.identity:hover:enabled .name {
 
 @container order (max-width: 1080px) {
   .row,
-  .row[data-gm] {
+  .row:is([data-gm], [data-gm-layout]) {
     grid-template-areas: "initiative identity resources defence turn";
     grid-template-columns:
       var(--initiative-w) minmax(140px, 1fr) minmax(310px, 1.7fr) 92px
@@ -222,14 +225,14 @@ button.identity:hover:enabled .name {
 
 @container order (max-width: 800px) {
   .row,
-  .row[data-gm] {
+  .row:is([data-gm], [data-gm-layout]) {
     grid-template-areas: "initiative identity defence turn";
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     --col-gap: 12px;
     gap: 8px var(--col-gap);
     padding: 10px 12px;
   }
-  .row[data-gm] {
+  .row:is([data-gm], [data-gm-layout]) {
     padding-left: 34px;
   }
   .initiative {
@@ -247,7 +250,7 @@ button.identity:hover:enabled .name {
     height: 36px;
   }
   /* A creature has only health: its statuses take the free places next to it. */
-  .row[data-gm][data-creature] .statuses {
+  .row:is([data-gm], [data-gm-layout])[data-creature] .statuses {
     grid-area: 2 / 1 / auto / -1;
     margin-inline: calc(25% + 14px) 76px;
   }

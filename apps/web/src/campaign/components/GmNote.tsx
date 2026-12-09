@@ -1,6 +1,7 @@
 /**
- * Why: the GM's own note on a participant, written under its row while playing. It grows with the text,
- * opens and closes smoothly and saves itself a moment after typing stops (and on leaving the field).
+ * Why: the GM's own note on a participant, written under its row while playing. It grows with the text, opens
+ * smoothly and saves itself a moment after typing stops (and on leaving the field or closing it). A closed note
+ * is not rendered at all, so the row's grid has no line (and no gap) for it.
  * The note is GM only: `stateForPlayers` drops it before anything reaches a player.
  * Use in: ParticipantRow (GM rows). Keep out: sending (callers pass `onSave`).
  */
@@ -13,12 +14,10 @@ const SAVE_AFTER_MS = 700;
 
 export function GmNote({
   note,
-  open,
   owner,
   onSave,
 }: {
   note: string;
-  open: boolean;
   owner: string;
   onSave: (note: string) => void;
 }) {
@@ -41,9 +40,13 @@ export function GmNote({
     const timer = setTimeout(() => save(draft), SAVE_AFTER_MS);
     return () => clearTimeout(timer);
   });
+  // Closed before the timer ran: what was typed is still saved.
+  const latest = useRef(() => {});
+  latest.current = () => save(draft);
+  useEffect(() => () => latest.current(), []);
 
   return (
-    <div className={s.note} data-open={open || undefined} inert={!open}>
+    <div className={s.note}>
       <div className={s.inner}>
         <Textarea
           aria-label={`Notatka: ${owner}`}

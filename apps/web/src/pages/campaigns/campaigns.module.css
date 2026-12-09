@@ -7,6 +7,11 @@
   padding-bottom: 32px;
 }
 
+/* The GM's board reaches the bottom of the screen, where its drawer lies. */
+.page:has([data-gm-board]) {
+  padding-bottom: 0;
+}
+
 .head {
   display: flex;
   flex-wrap: wrap;
@@ -63,8 +68,16 @@
   color: var(--text);
 }
 
-/* The GM looks at the players' version of the page. */
+/* The GM looks at the players' version of the page. It floats at the bottom, so nothing on the page moves. */
 .preview {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  z-index: var(--z-float);
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  box-shadow: var(--shadow-float);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

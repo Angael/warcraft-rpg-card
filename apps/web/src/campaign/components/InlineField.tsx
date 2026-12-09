@@ -3,20 +3,25 @@
  * Every save here goes to the server and to everybody's screen, so the `@/ui` inputs, which report each
  * keystroke, do not fit. A click selects the whole value, so typing replaces it. Escape drops what was typed.
  * Numbers are underlined at rest: in a list of read-only numbers these are the ones you can change.
+ * With `commitAfter` it also saves a moment after typing stops, with the cursor still in it (the GM's empty
+ * creature: typing its name makes it real, so it can be dragged up before leaving the field).
  * Use in: campaign screens (initiative, round, names of creatures).
  */
 import { cx } from "@/ui";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import s from "./InlineField.module.css";
 
 function InlineField({
   value,
   accepts,
+  commitAfter,
   onCommit,
   ...input
 }: {
   value: string;
   accepts?: RegExp;
+  /** Ms after the last key; absent = only on Enter or leaving. */
+  commitAfter?: number;
   /** Only when the text changed. */
   onCommit: (text: string) => void;
   className?: string;
@@ -27,6 +32,11 @@ function InlineField({
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const cancelled = useRef(false);
+  useEffect(() => {
+    if (commitAfter === undefined || draft === null || draft === value) return;
+    const timer = setTimeout(() => onCommit(draft), commitAfter);
+    return () => clearTimeout(timer);
+  });
   return (
     <input
       {...input}
@@ -90,12 +100,14 @@ export function NameField({
   value,
   placeholder,
   maxLength,
+  commitAfter,
   onCommit,
   "aria-label": label,
 }: {
   value: string;
   placeholder?: string;
   maxLength: number;
+  commitAfter?: number;
   onCommit: (name: string) => void;
   "aria-label": string;
 }) {
@@ -105,6 +117,7 @@ export function NameField({
       aria-label={label}
       placeholder={placeholder}
       maxLength={maxLength}
+      commitAfter={commitAfter}
       value={value}
       onCommit={(text) => {
         const name = text.trim();

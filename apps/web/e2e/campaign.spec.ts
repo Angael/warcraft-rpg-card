@@ -16,7 +16,7 @@ import {
   zhaara,
 } from "./campaignTable";
 
-const TEMPLATE = "Nowy wróg lub NPC";
+const TEMPLATE = "Nowy sojusznik, NPC lub wróg";
 const bar = (scope: Page | Locator, name: string) =>
   scope.getByRole("slider", { name, exact: true });
 
@@ -201,8 +201,9 @@ async function mouseDrag(
   name: string,
   target: Locator,
   placement: "above" | "below",
+  from = table(gm),
 ) {
-  const item = row(table(gm), name);
+  const item = row(from, name);
   const handle = button(item, `Przenieś: ${name}`);
   await target.scrollIntoViewIfNeeded();
   await handle.scrollIntoViewIfNeeded();
@@ -219,7 +220,8 @@ async function mouseDrag(
   await gm.mouse.down();
   const distance = targetTop - source.y;
   await gm.mouse.move(x, y + Math.sign(distance) * 8, { steps: 4 });
-  await expect(handle).toHaveAttribute("aria-pressed", "true");
+  // The handle held, also when the row it is in got a new name (the empty one becomes a creature).
+  await expect(gm.locator("[aria-pressed=true]")).toHaveCount(1);
   await gm.mouse.move(x, y + distance, { steps: 12 });
   await gm.mouse.up();
 }
@@ -264,7 +266,7 @@ test("the GM drags creatures between the table and under it", async ({
     await mouseDrag(
       gm,
       "Ork",
-      gm.getByRole("heading", { name: "Pod stołem", exact: true }),
+      gm.getByRole("heading", { name: /^Pod stołem/ }),
       "below",
     );
     await expectOrder(table(gm), [sali, "Troll"]);
@@ -363,10 +365,20 @@ test("the GM edits, clones, removes and previews creatures", async ({
   await addCreature(gm, "Troll");
   await button(row(bench(gm), "Ork"), "Pokaż graczom: Ork").click();
   const ork = row(table(gm), "Ork");
-  const enemyPortrait = button(ork, "Ork: Wróg, zmień na NPC");
+  const enemyPortrait = button(ork, "Ork: Wróg, zmień na sojusznika");
+  const allyPortrait = button(ork, "Ork: Sojusznik, zmień na NPC");
   const npcPortrait = button(ork, "Ork: NPC, zmień na wroga");
+  const orkForPlayer = row(table(player), "Ork");
+  await expect(orkForPlayer.getByRole("meter")).toHaveCount(0);
   await enemyPortrait.click();
+  await expect(allyPortrait).toBeVisible();
+  // Players see an ally's health.
+  await expect(
+    orkForPlayer.getByRole("meter", { name: "Zdrowie: Ork" }),
+  ).toBeVisible();
+  await allyPortrait.click();
   await expect(npcPortrait).toBeVisible();
+  await expect(orkForPlayer.getByRole("meter")).toHaveCount(0);
   await npcPortrait.click();
   await expect(enemyPortrait).toBeVisible();
 
@@ -422,17 +434,37 @@ test("any field of the empty row adds a creature and keeps the focus in it", asy
   campaign: { gm },
 }) => {
   const empty = row(bench(gm), TEMPLATE);
-  await button(empty, `${TEMPLATE}: Wróg, zmień na NPC`).click();
+  await button(empty, `${TEMPLATE}: Wróg, zmień na sojusznika`).click();
   await expectBench(gm, []);
   await empty.getByLabel(`Inicjatywa: ${TEMPLATE}`).click();
   await gm.keyboard.type("7");
   await gm.keyboard.press("Tab");
-  await expectBench(gm, ["NPC"]);
-  const npc = row(bench(gm), "NPC");
-  await expect(npc.getByLabel("Inicjatywa: NPC")).toHaveValue("7");
+  await expectBench(gm, ["Sojusznik"]);
+  const ally = row(bench(gm), "Sojusznik");
+  await expect(ally.getByLabel("Inicjatywa: Sojusznik")).toHaveValue("7");
   expect(
-    await npc.evaluate((item) => item.contains(document.activeElement)),
+    await ally.evaluate((item) => item.contains(document.activeElement)),
   ).toBe(true);
+
+  // A name becomes a creature a moment after typing stops, with the cursor still in it.
+  await row(bench(gm), TEMPLATE)
+    .getByRole("textbox", { name: `Nazwa: ${TEMPLATE}` })
+    .click();
+  await gm.keyboard.type("Ogr");
+  await expectBench(gm, ["Sojusznik", "Ogr"]);
+  await expect(
+    row(bench(gm), "Ogr").getByRole("textbox", { name: "Nazwa: Ogr" }),
+  ).toBeFocused();
+});
+
+test("the empty row can be dragged onto the table at once", async ({
+  campaign: { gm, player },
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "mouse drag");
+  await mouseDrag(gm, TEMPLATE, row(table(gm), sali), "above", bench(gm));
+  await expectOrder(table(gm), ["Wróg", sali]);
+  await expectOrder(table(player), ["Wróg", sali]);
+  await expect(row(bench(gm), TEMPLATE)).toHaveCount(1);
 });
 
 test("the GM corrects the round without touching statuses", async ({

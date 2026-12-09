@@ -29,7 +29,7 @@ import { type LiveCampaign, sendCampaignAction } from "../campaignStore";
 import { OwnHandouts } from "../notes/components/OwnHandouts";
 import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import { participantName } from "../participantName";
-import { turnsLabel } from "../statuses";
+import { statusProgress, turnsLabel } from "../statuses";
 import { turnQueue } from "../turnQueue";
 import s from "./FightPanel.module.css";
 import { NumberField } from "./InlineField";
@@ -82,7 +82,8 @@ function QueueItem({
   onOpen: () => void;
 }) {
   const { id, kind, statuses } = participant;
-  const health = character && combatResources(character)[0];
+  // Players get a creature's health only for an ally.
+  const health = character ? combatResources(character)[0] : participant.health;
   const share = health
     ? Math.min(1, Math.max(0, health.current / Math.max(1, health.max)))
     : 0;
@@ -137,7 +138,7 @@ function QueueItem({
           label={statuses
             .map(
               (status) =>
-                `${status.name}${status.turns === null ? "" : `, ${turnsLabel(status.turns)}`}`,
+                `${status.name}${status.turns === null ? "" : `, ${statusProgress(status)}`}`,
             )
             .join("\n")}
         >

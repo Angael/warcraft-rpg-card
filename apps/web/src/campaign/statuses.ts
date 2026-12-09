@@ -97,3 +97,16 @@ export const turnsLabel = (turns: number) => {
     ? `${turns} tury`
     : `${turns} tur`;
 };
+
+/**
+ * How far a timed status has gone: "0/2 tur" when given, "1/2 tur" after the holder's turn, so the GM sees
+ * when it ends. A status from before `total` existed shows only what is left. Null = until removed.
+ */
+export const statusProgress = (
+  status: Pick<CampaignStatus, "turns" | "total">,
+) =>
+  status.turns === null
+    ? null
+    : status.total
+      ? `${status.total - status.turns}/${status.total} tur`
+      : turnsLabel(status.turns);

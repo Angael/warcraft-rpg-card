@@ -40,12 +40,14 @@ import { GmNote } from "./GmNote";
 import { IconFact } from "./IconFact";
 import { NameField, NumberField } from "./InlineField";
 import s from "./ParticipantRow.module.css";
-import { CharacterPortrait, CreaturePortrait } from "./Portrait";
+import { CharacterPortrait, CreaturePortrait, nextKind } from "./Portrait";
 import { ResourceValue } from "./ResourceValue";
 import { ConditionMark, EndedStatuses, StatusMark } from "./StatusMark";
 import { StatusPopover } from "./StatusPopover";
 
-const TEMPLATE_NAME = "Nowy wróg lub NPC";
+export const TEMPLATE_NAME = "Nowy sojusznik, NPC lub wróg";
+/** The empty creature becomes real this long after the GM stops typing its name. */
+const TEMPLATE_COMMIT_MS = 500;
 
 /** The button that shows or hides a creature, found again after its row moved to the other list. */
 export const placeButtonId = (participantId: string) =>
@@ -55,6 +57,8 @@ export interface ParticipantRowProps extends Partial<BoardRowProps> {
   participant: Participant;
   name: string;
   isMine?: boolean;
+  /** A player's row in the GM's columns: the GM looking as a player sees the rows where they were. */
+  gmLayout?: boolean;
   /** Absent for creatures and until the save is downloaded. */
   character?: Character;
   isGm: boolean;
@@ -77,6 +81,7 @@ export function ParticipantRow({
   isMine = false,
   character,
   isGm,
+  gmLayout = false,
   combat,
   isActive,
   isBenched = false,
@@ -111,6 +116,7 @@ export function ParticipantRow({
             placeholder={TEMPLATE_NAME}
             value={name}
             maxLength={MAX_NAME}
+            commitAfter={isTemplate ? TEMPLATE_COMMIT_MS : undefined}
             onCommit={(next) =>
               onSend({ type: "updateNpc", participantId: id, name: next })
             }
@@ -134,6 +140,7 @@ export function ParticipantRow({
       style={style}
       data-benched={isBenched || undefined}
       data-gm={isGm || undefined}
+      data-gm-layout={gmLayout || undefined}
       data-template={isTemplate || undefined}
       data-creature={kind !== "character" || undefined}
       data-active={isActive || undefined}
@@ -194,7 +201,7 @@ export function ParticipantRow({
                     onSend({
                       type: "updateNpc",
                       participantId: id,
-                      kind: kind === "enemy" ? "npc" : "enemy",
+                      kind: nextKind(kind),
                     })
                 : undefined
             }
@@ -231,6 +238,9 @@ export function ParticipantRow({
               onSend({ type: "updateNpc", participantId: id, health: next })
             }
           />
+        ) : health ? (
+          // An ally's health, which players see too.
+          <ResourceValue face={HEALTH} numbers={health} owner={label} />
         ) : null}
       </div>
 
@@ -290,7 +300,18 @@ export function ParticipantRow({
       {isGm && !isTemplate ? (
         <div className={s.actions}>
           {isEditable ? (
+            // Rarely used, so away from the play buttons, which stay in the same place in every row. Removing is
+            // red and the farthest from them.
             <div className={s.manage}>
+              <IconButton
+                size={34}
+                tone="danger"
+                tooltip="Usuń"
+                aria-label={`Usuń: ${name}`}
+                onClick={onRemove}
+              >
+                <Trash2 size={16} />
+              </IconButton>
               <IconButton
                 size={34}
                 tooltip="Klonuj"
@@ -299,14 +320,6 @@ export function ParticipantRow({
                 onClick={onClone}
               >
                 <Copy size={16} />
-              </IconButton>
-              <IconButton
-                size={34}
-                tooltip="Usuń"
-                aria-label={`Usuń: ${name}`}
-                onClick={onRemove}
-              >
-                <Trash2 size={16} />
               </IconButton>
             </div>
           ) : null}
@@ -326,6 +339,7 @@ export function ParticipantRow({
               <IconButton
                 id={placeButtonId(id)}
                 size={34}
+                tone={isBenched ? "info" : "neutral"}
                 tooltip={isBenched ? "Pokaż graczom" : "Schowaj pod stół"}
                 aria-label={`${isBenched ? "Pokaż graczom" : "Schowaj pod stół"}: ${name}`}
                 onClick={onTogglePlace}
@@ -338,6 +352,7 @@ export function ParticipantRow({
                 // Keeps its place under the table, so the row has the same columns in both lists.
                 className={isBenched ? s.noTurn : undefined}
                 size={34}
+                tone="success"
                 tooltip="Daj turę"
                 aria-label={`Daj turę: ${name}`}
                 disabled={isActive || !inCombat || isBenched}
@@ -350,10 +365,9 @@ export function ParticipantRow({
         </div>
       ) : null}
 
-      {hasNotes ? (
+      {hasNotes && noteOpen ? (
         <GmNote
           note={gmNote ?? ""}
-          open={noteOpen}
           owner={name}
           onSave={(note) =>
             onSend({ type: "setGmNote", participantId: id, note })

@@ -3,6 +3,7 @@ import {
   STATUS_PRESETS,
   isPresetName,
   matchPresets,
+  statusProgress,
   statusRule,
   turnsLabel,
 } from "./statuses";
@@ -39,4 +40,11 @@ it("filters quick picks by letters in order, ignoring case and diacritics", () =
   expect(names("s")[0]?.toLowerCase().startsWith("s")).toBe(true);
   expect(isPresetName(" ogłuszenie")).toBe(true);
   expect(isPresetName("Ogień")).toBe(false);
+});
+
+it("a timed status shows how many of its turns have passed", () => {
+  expect(statusProgress({ turns: 2, total: 2 })).toBe("0/2 tur");
+  expect(statusProgress({ turns: 1, total: 2 })).toBe("1/2 tur");
+  expect(statusProgress({ turns: 3 })).toBe("3 tury");
+  expect(statusProgress({ turns: null })).toBeNull();
 });

@@ -16,7 +16,11 @@ const isTyping = (target: EventTarget | null) =>
 
 export function useFileIntake(handlers: {
   /** `overId`: the note under the pointer. */
-  onFiles: (files: File[], overId: string | null) => void;
+  onFiles: (
+    files: File[],
+    overId: string | null,
+    how: "drop" | "paste",
+  ) => void;
   /** Text pasted outside of any field. */
   onText: (text: string) => void;
 }): { isOver: boolean; overId: string | null } {
@@ -43,7 +47,8 @@ export function useFileIntake(handlers: {
       event.preventDefault();
       setOver(null);
       const files = [...(event.dataTransfer?.files ?? [])];
-      if (files.length) latest.current.onFiles(files, noteUnder(event.target));
+      if (files.length)
+        latest.current.onFiles(files, noteUnder(event.target), "drop");
     };
     const onPaste = (event: ClipboardEvent) => {
       const files = [...(event.clipboardData?.files ?? [])];
@@ -51,7 +56,7 @@ export function useFileIntake(handlers: {
       // Office programs put a picture of the text beside the text itself.
       if (isTyping(event.target) && (text || !files.length)) return;
       if (document.querySelector("[role=dialog]")) return;
-      if (files.length) latest.current.onFiles(files, null);
+      if (files.length) latest.current.onFiles(files, null, "paste");
       else if (text) latest.current.onText(text);
       else return;
       event.preventDefault();

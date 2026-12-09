@@ -6,7 +6,7 @@
 import { PlainButton, type Tone, Tooltip, toneVar } from "@/ui";
 import type { CampaignStatus } from "@wrpg/campaign";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
-import { statusRule, turnsLabel } from "../statuses";
+import { statusProgress, statusRule, turnsLabel } from "../statuses";
 import s from "./StatusMark.module.css";
 
 const toneStyle = (tone: Tone) =>
@@ -33,11 +33,13 @@ export function StatusMark({
   editor?: (button: ReactElement) => ReactNode;
 }) {
   const rule = statusRule(status);
-  const left = status.turns === null ? undefined : turnsLabel(status.turns);
+  const progress = statusProgress(status);
+  const left =
+    status.turns === null ? undefined : `zostało: ${turnsLabel(status.turns)}`;
   const body = (
     <>
       {status.name}
-      {left ? <span className={s.left}>{left}</span> : null}
+      {progress ? <span className={s.left}>{progress}</span> : null}
     </>
   );
   return (

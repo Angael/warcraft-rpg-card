@@ -131,11 +131,13 @@ export function GmNotes({
   };
   const here = useRef(noteId);
   here.current = noteId;
-  const add = async (files: File[], parentId: string | null) => {
+  const add = async (files: File[], parentId: string | null, openIt = true) => {
     const from = noteId;
     const added = await addFiles(campaignId, files, parentId);
-    // One picture is there to be looked at, unless the GM has moved on meanwhile.
-    if (files.length === 1 && added[0] && here.current === from) open(added[0]);
+    // One picked or pasted picture is there to be looked at, unless the GM has moved on meanwhile. Dropped files
+    // only land in the tree: the GM is often dropping several in a row, or into a folder, and keeps what is open.
+    if (openIt && files.length === 1 && added[0] && here.current === from)
+      open(added[0]);
   };
   const share = (note: CampaignNote, shared: boolean, drawing?: boolean) =>
     editNotes(campaignId, {
@@ -161,7 +163,8 @@ export function GmNotes({
     });
   };
   const { isOver, overId } = useFileIntake({
-    onFiles: (files, over) => void add(files, holderOf(over ?? noteId)),
+    onFiles: (files, over, how) =>
+      void add(files, holderOf(over ?? noteId), how !== "drop"),
     onText: (text) =>
       addNote(holderOf(noteId), "", text.slice(0, MAX_NOTE_TEXT)),
   });

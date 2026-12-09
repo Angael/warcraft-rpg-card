@@ -1,14 +1,14 @@
 /**
  * Why: the square picture of a participant: the character's own image or its race art, and for the GM's
- * creatures an icon that tells an enemy (skull) from an NPC (person). With `onToggleKind` (GM) the creature's
- * picture is the button that switches between the two.
+ * creatures an icon that tells an ally (handshake), an NPC (person) and an enemy (skull) apart. With `onToggleKind`
+ * (GM) the creature's picture is the button that goes to the next kind, in the order of KIND_ORDER.
  * Use in: ParticipantRow and the campaign settings.
  */
 import { RACE_ART } from "@/components/shared/handbookArt";
 import type { Character } from "@/types/character";
 import { isRaceId } from "@/types/enums";
 import { PlainButton, Tooltip } from "@/ui";
-import { Skull, UserRound } from "lucide-react";
+import { Handshake, Skull, UserRound } from "lucide-react";
 import s from "./Portrait.module.css";
 
 export function CharacterPortrait({
@@ -35,9 +35,16 @@ export function CharacterPortrait({
 }
 
 const KINDS = {
-  enemy: { label: "Wróg", icon: Skull, other: "NPC" },
+  ally: { label: "Sojusznik", icon: Handshake, other: "NPC" },
   npc: { label: "NPC", icon: UserRound, other: "wroga" },
+  enemy: { label: "Wróg", icon: Skull, other: "sojusznika" },
 } as const;
+
+export type CreatureKind = keyof typeof KINDS;
+
+/** Sojusznik → NPC → wróg → sojusznik: what a click on the picture makes of a creature. */
+export const nextKind = (kind: CreatureKind): CreatureKind =>
+  kind === "ally" ? "npc" : kind === "npc" ? "enemy" : "ally";
 
 export function CreaturePortrait({
   name,
@@ -45,7 +52,7 @@ export function CreaturePortrait({
   onToggleKind,
 }: {
   name: string;
-  kind: keyof typeof KINDS;
+  kind: CreatureKind;
   onToggleKind?: () => void;
 }) {
   const { label, icon: Icon, other } = KINDS[kind];

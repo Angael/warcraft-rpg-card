@@ -45,7 +45,7 @@ import {
   notesForPlayers,
   viewForPlayer,
 } from "@wrpg/campaign";
-import { Eye, Settings, Swords, Users } from "lucide-react";
+import { Eye, EyeOff, Settings, Swords, Users } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
@@ -158,12 +158,15 @@ type OpenDialog = { kind: "sheet" | "remove"; id: string };
 function CampaignContent({
   view,
   campaign,
+  preview = false,
   onPreview,
   table,
 }: {
   view: CampaignView;
   campaign: LiveCampaign;
-  /** GM only. */
+  /** The GM looks as a player: everything players see stays where it was in the GM's view. */
+  preview?: boolean;
+  /** GM only: starts or leaves the preview. */
   onPreview: () => void;
   /** What lies on the table: above the order for players between fights, otherwise under it. The GM's goes into the
    * board's places (on the table, in the panel under it). */
@@ -177,7 +180,7 @@ function CampaignContent({
   const isGm = view.role === "gm";
   const settingsUrl = `/campaigns/${view.id}/settings`;
   // A player looks at the table first between fights; during one, and for the GM running the board, it comes after.
-  const tableFirst = !combat && !isGm;
+  const tableFirst = !combat && !isGm && !preview;
   const closeDialog = () => setDialog(null);
 
   const report = async (request: Promise<boolean>) => {
@@ -189,7 +192,7 @@ function CampaignContent({
   const editResources = (id: string, values: ResourceValues) =>
     void report(editCampaignResources(view.id, id, values));
 
-  const { template, fill } = useCreatureTemplate(
+  const { template, fill, materialize } = useCreatureTemplate(
     view.state,
     (action) => void send(action),
   );
@@ -212,6 +215,7 @@ function CampaignContent({
         isGm={isGm}
         combat={combat !== null}
         isActive={combat?.activeId === id}
+        gmLayout={preview}
         {...row}
         onSend={row?.isTemplate ? fill : (action) => void send(action)}
         onEditResources={(values) => editResources(id, values)}
@@ -235,18 +239,27 @@ function CampaignContent({
     <>
       <header className={s.head}>
         {/* The GM has the name in the top bar. */}
-        <h1 className={cx(s.title, isGm && s.srOnly)}>{view.name}</h1>
+        <h1 className={cx(s.title, (isGm || preview) && s.srOnly)}>
+          {view.name}
+        </h1>
         <div className={s.combat}>
           <CombatControls view={view} send={send} />
         </div>
         <div className={s.headIcons}>
-          {isGm ? (
-            <IconButton size={40} tooltip="Widok gracza" onClick={onPreview}>
-              <Eye size={18} />
+          {/* The same button leaves the preview: it stays where it was. */}
+          {isGm || preview ? (
+            <IconButton
+              size={40}
+              tone={preview ? "info" : "neutral"}
+              variant={preview ? "light" : "subtle"}
+              tooltip={preview ? "Zakończ podgląd" : "Widok gracza"}
+              onClick={onPreview}
+            >
+              {preview ? <EyeOff size={18} /> : <Eye size={18} />}
             </IconButton>
           ) : null}
           {/* The GM has Ustawienia as a tab in the top bar. */}
-          {isGm ? null : (
+          {isGm || preview ? null : (
             <IconButton
               size={40}
               tooltip="Ustawienia kampanii"
@@ -299,6 +312,7 @@ function CampaignContent({
             void send({ type: "place", participantId, to, beforeId })
           }
           template={template}
+          onTemplateDrag={materialize}
           tableEndRef={typeof table === "function" ? setOnSlot : undefined}
           benchEndRef={typeof table === "function" ? setUnderSlot : undefined}
         />
@@ -438,9 +452,10 @@ function CampaignScreen({
       <CampaignContent
         // Open dialogs of one view do not carry over to the other.
         key={preview ? "player" : "own"}
+        preview={preview}
         view={preview ? viewForPlayer(view) : view}
         campaign={campaign}
-        onPreview={() => setPreview(true)}
+        onPreview={() => setPreview(!preview)}
         table={
           !notes ? null : isGm && !preview ? (
             (slots: TableSlots) => (

@@ -35,7 +35,10 @@
   font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
 }
 .hint,
 .round {
@@ -151,16 +154,14 @@ button.open:hover .name {
 }
 
 .name {
-  display: -webkit-box;
   max-width: 100%;
   overflow: hidden;
   font-size: var(--fs-xs);
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .item[data-active] .name {
   font-weight: 800;

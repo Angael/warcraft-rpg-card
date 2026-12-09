@@ -42,7 +42,7 @@ export function SheetTabBar({
   label,
 }: { tabs: readonly SheetTab[]; label: string }) {
   return (
-    <nav className={classes.bar} aria-label={label}>
+    <nav className={classes.bar} data-bottom-bar aria-label={label}>
       {tabs.map((tab) => {
         // The party, to a player and to their GM.
         const Icon = tab.icon ?? ICONS[tab.path] ?? Users;

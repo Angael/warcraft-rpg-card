@@ -1,15 +1,14 @@
-/* Spans the whole row; 0fr → 1fr opens it to the height of its text. */
+/* Spans the whole row and opens to the height of its text (0fr → 1fr). */
 .note {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-rows: 0fr;
-  margin-top: -8px;
-  transition: grid-template-rows 200ms var(--ease-out), margin-top 200ms
-    var(--ease-out);
-}
-.note[data-open] {
   grid-template-rows: 1fr;
-  margin-top: 0;
+  animation: open 200ms var(--ease-out);
+}
+@keyframes open {
+  from {
+    grid-template-rows: 0fr;
+  }
 }
 .inner {
   min-height: 0;
@@ -21,6 +20,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .note {
-    transition: none;
+    animation: none;
   }
 }
