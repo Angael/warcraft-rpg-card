@@ -19,7 +19,7 @@ export const All: Story = {
     <Group gap="md">
       <StatusMark status={slow!} />
       <StatusMark status={blessing!} />
-      <StatusMark status={slow!} onClick={() => {}} />
+      <StatusMark status={slow!} editor={(button) => button} />
       <ConditionMark tone="danger">Nieprzytomność</ConditionMark>
       <EndedStatuses names={["Ogłuszenie"]} />
     </Group>

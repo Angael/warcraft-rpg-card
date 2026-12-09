@@ -73,7 +73,7 @@ export function NumberField({
       className={cx(s.field, s.number)}
       aria-label={label}
       inputMode="numeric"
-      placeholder="–"
+      placeholder=""
       accepts={/^-?\d*$/}
       value={String(value ?? "")}
       onCommit={(text) => {

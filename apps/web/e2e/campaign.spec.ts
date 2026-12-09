@@ -97,13 +97,22 @@ test("a GM runs a fight for two players", async ({
     "step",
   );
 
+  // The name field has the focus at once and filters the list; Enter gives the top status.
   await gm.getByRole("button", { name: `Dodaj status: ${sali}` }).click();
-  await gm.getByRole("radio", { name: "Ogłuszenie", exact: true }).check();
+  await expect(gm.getByLabel("Nazwa statusu")).toBeFocused();
+  await gm.keyboard.type("oglu");
   await gm.screenshot({
     animations: "disabled",
     path: testInfo.outputPath("status.png"),
   });
-  await gm.getByRole("button", { name: "Nadaj status" }).click();
+  await gm.keyboard.press("Enter");
+  await expect(row(table(gm), sali)).toContainText("Ogłuszenie");
+
+  // The GM's note stays with the GM.
+  const note = gm.getByRole("textbox", { name: `Notatka: ${sali}` });
+  await gm.getByRole("button", { name: `Notatka: ${sali}` }).click();
+  await note.fill("Zdrajca");
+  await note.blur();
 
   // The other player sees the enemy and the status, but not the enemy's health.
   const seen = table(other);
@@ -112,6 +121,9 @@ test("a GM runs a fight for two players", async ({
   );
   await expect(row(seen, "Ork").getByRole("meter")).toHaveCount(0);
   await expect(row(seen, sali).getByRole("meter").first()).toBeVisible();
+  await expect(seen).not.toContainText("Zdrajca");
+  await gm.reload();
+  await expect(note).toHaveValue("Zdrajca");
 
   // Away from the fight the shell still says whose turn it is and leads to it.
   await player.goto("/wiki");
@@ -428,8 +440,8 @@ test("the GM corrects the round without touching statuses", async ({
 }) => {
   await button(gm, "Rozpocznij walkę").click();
   await button(gm, `Dodaj status: ${sali}`).click();
-  await gm.getByRole("radio", { name: "Ogłuszenie", exact: true }).check();
-  await button(gm, "Nadaj status").click();
+  await gm.keyboard.type("Ogłuszenie");
+  await gm.keyboard.press("Enter");
   const status = row(table(player), sali);
   await expect(status).toContainText("Ogłuszenie");
   const before = await status.textContent();

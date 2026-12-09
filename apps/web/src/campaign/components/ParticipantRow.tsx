@@ -1,6 +1,7 @@
 /**
  * Why: one character or creature of a campaign, in the order of play: initiative, portrait, name, resources,
- * armor and speed, statuses. Everyone sees the same row. The GM edits on it what changes during play, a
+ * armor and speed, statuses (one under another). Initiative shows only outside combat, where it sorts the
+ * order; in combat the order itself says it. The GM also has a note under each row. Everyone sees the same row. The GM edits on it what changes during play, a
  * player only the initiative of their own character.
  * `isTemplate` is the empty creature at the end of the GM's list: the same row, only with nothing in it yet.
  * Use in: CampaignPage, where GmBoard adds the handle and makes it movable.
@@ -15,7 +16,6 @@ import type { Character } from "@/types/character";
 import { Button, IconButton, PlainButton, Text, Tooltip, cx } from "@/ui";
 import {
   type CampaignAction,
-  type CampaignStatus,
   MAX_INITIATIVE,
   MAX_NAME,
   MIN_INITIATIVE,
@@ -27,19 +27,23 @@ import {
   Eye,
   EyeOff,
   Gauge,
+  NotebookPen,
   Play,
   Plus,
   Shield,
   Trash2,
 } from "lucide-react";
+import { useState } from "react";
 import { HEALTH, combatResources } from "../characterResources";
 import type { BoardRowProps } from "./GmBoard";
+import { GmNote } from "./GmNote";
 import { IconFact } from "./IconFact";
 import { NameField, NumberField } from "./InlineField";
 import s from "./ParticipantRow.module.css";
 import { CharacterPortrait, CreaturePortrait } from "./Portrait";
 import { ResourceValue } from "./ResourceValue";
 import { ConditionMark, EndedStatuses, StatusMark } from "./StatusMark";
+import { StatusPopover } from "./StatusPopover";
 
 const TEMPLATE_NAME = "Nowy wróg lub NPC";
 
@@ -61,8 +65,6 @@ export interface ParticipantRowProps extends Partial<BoardRowProps> {
   onEditResources: (values: ResourceValues) => void;
   /** Opens the character's sheet. */
   onOpen?: () => void;
-  onAddStatus: () => void;
-  onEditStatus: (status: CampaignStatus) => void;
   /** Creatures only. */
   onRemove: () => void;
   /** Creatures only. Absent when the campaign has no room for another one. */
@@ -87,13 +89,13 @@ export function ParticipantRow({
   onSend,
   onEditResources,
   onOpen,
-  onAddStatus,
-  onEditStatus,
   onRemove,
   onClone,
 }: ParticipantRowProps) {
-  const { id, kind, initiative, inCombat, statuses, ended, health } =
+  const { id, kind, initiative, inCombat, statuses, ended, health, gmNote } =
     participant;
+  const [noteOpen, setNoteOpen] = useState(Boolean(gmNote));
+  const hasNotes = isGm && !isTemplate;
   const unconscious =
     (character?.resources.health.current ?? health?.current ?? 1) <= 0;
   const canSetInitiative = isGm || isMine;
@@ -136,37 +138,40 @@ export function ParticipantRow({
       data-creature={kind !== "character" || undefined}
       data-active={isActive || undefined}
       data-out={!inCombat || undefined}
+      data-combat={combat || undefined}
       aria-current={isActive ? "step" : undefined}
       aria-label={label}
     >
       {handle}
-      <Tooltip label="Inicjatywa">
-        <span
-          className={s.initiative}
-          tabIndex={canSetInitiative ? undefined : 0}
-        >
-          {canSetInitiative ? (
-            <NumberField
-              aria-label={`Inicjatywa: ${label}`}
-              value={initiative}
-              min={MIN_INITIATIVE}
-              max={MAX_INITIATIVE}
-              onCommit={(value) =>
-                onSend({
-                  type: "setInitiative",
-                  participantId: id,
-                  initiative: value,
-                })
-              }
-            />
-          ) : (
-            <>
-              <span className={s.srOnly}>Inicjatywa: </span>
-              {initiative ?? "–"}
-            </>
-          )}
-        </span>
-      </Tooltip>
+      {combat ? null : (
+        <Tooltip label="Inicjatywa">
+          <span
+            className={s.initiative}
+            tabIndex={canSetInitiative ? undefined : 0}
+          >
+            {canSetInitiative ? (
+              <NumberField
+                aria-label={`Inicjatywa: ${label}`}
+                value={initiative}
+                min={MIN_INITIATIVE}
+                max={MAX_INITIATIVE}
+                onCommit={(value) =>
+                  onSend({
+                    type: "setInitiative",
+                    participantId: id,
+                    initiative: value,
+                  })
+                }
+              />
+            ) : (
+              <>
+                <span className={s.srOnly}>Inicjatywa: </span>
+                {initiative ?? ""}
+              </>
+            )}
+          </span>
+        </Tooltip>
+      )}
 
       {kind === "character" ? (
         <PlainButton
@@ -248,21 +253,37 @@ export function ParticipantRow({
           <StatusMark
             key={status.id}
             status={status}
-            onClick={isGm ? () => onEditStatus(status) : undefined}
+            editor={
+              isGm
+                ? (button) => (
+                    <StatusPopover
+                      participant={{ id, name }}
+                      status={status}
+                      trigger={button}
+                      onSend={onSend}
+                    />
+                  )
+                : undefined
+            }
           />
         ))}
         <EndedStatuses names={ended} />
         {isGm && !isTemplate ? (
-          <Button
-            className={s.addStatus}
-            size="compact-sm"
-            variant="subtle"
-            leftSection={<Plus size={13} />}
-            onClick={onAddStatus}
-            aria-label={`Dodaj status: ${name}`}
-          >
-            Status
-          </Button>
+          <StatusPopover
+            participant={{ id, name }}
+            onSend={onSend}
+            trigger={
+              <Button
+                className={s.addStatus}
+                size="compact-sm"
+                variant="subtle"
+                leftSection={<Plus size={13} />}
+                aria-label={`Dodaj status: ${name}`}
+              >
+                Status
+              </Button>
+            }
+          />
         ) : null}
       </div>
 
@@ -290,6 +311,17 @@ export function ParticipantRow({
             </div>
           ) : null}
           <div className={s.play}>
+            <IconButton
+              size={34}
+              tone={gmNote ? "accent" : "neutral"}
+              className={gmNote ? undefined : s.quiet}
+              tooltip={noteOpen ? "Zwiń notatkę" : "Notatka"}
+              aria-label={`Notatka: ${name}`}
+              aria-expanded={noteOpen}
+              onClick={() => setNoteOpen(!noteOpen)}
+            >
+              <NotebookPen size={16} />
+            </IconButton>
             {onTogglePlace ? (
               <IconButton
                 id={placeButtonId(id)}
@@ -316,6 +348,17 @@ export function ParticipantRow({
             ) : null}
           </div>
         </div>
+      ) : null}
+
+      {hasNotes ? (
+        <GmNote
+          note={gmNote ?? ""}
+          open={noteOpen}
+          owner={name}
+          onSave={(note) =>
+            onSend({ type: "setGmNote", participantId: id, note })
+          }
+        />
       ) : null}
     </li>
   );

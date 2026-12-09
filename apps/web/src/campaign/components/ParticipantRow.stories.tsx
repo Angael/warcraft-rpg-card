@@ -23,8 +23,6 @@ const meta = {
     onSend: noop,
     onEditResources: noop,
     onOpen: noop,
-    onAddStatus: noop,
-    onEditStatus: noop,
     onRemove: noop,
     onClone: noop,
   },
@@ -82,6 +80,20 @@ export const OutOfCombat: Story = {
       statuses: [],
       ended: [],
     },
+  },
+};
+export const GmWithNote: Story = {
+  args: {
+    participant: {
+      ...MOCK_CHARACTER_PARTICIPANT,
+      gmNote: "Boi się ognia. Ma list od Thralla, nie wie, co w nim jest.",
+    },
+  },
+};
+export const BeforeCombat: Story = {
+  args: {
+    combat: false,
+    participant: { ...MOCK_CHARACTER_PARTICIPANT, initiative: null },
   },
 };
 export const SeenByPlayer: Story = { args: { isGm: false } };

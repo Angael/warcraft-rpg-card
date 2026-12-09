@@ -1,9 +1,0 @@
-/* Short names in even columns, so twelve of them scan like a list. */
-.presets {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px 8px;
-}
-.presets > * {
-  min-width: 0;
-}

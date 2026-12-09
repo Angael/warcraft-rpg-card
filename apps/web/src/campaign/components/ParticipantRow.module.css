@@ -2,13 +2,16 @@
  * Columns have fixed or shared widths, so numbers line up between rows.
  * The list (CampaignPage .order, GmBoard .board) is the size container. */
 .row {
+  --initiative-w: 40px;
+  --col-gap: 20px;
   display: grid;
   grid-template-areas: "initiative identity resources defence statuses turn";
   grid-template-columns:
-    40px minmax(150px, 1fr) minmax(330px, 1.7fr) 92px minmax(140px, 1.1fr)
+    var(--initiative-w) minmax(150px, 1fr) minmax(330px, 1.7fr) 92px
+    minmax(140px, 1.1fr)
     34px;
   align-items: center;
-  gap: 8px 20px;
+  gap: 8px var(--col-gap);
   padding: 8px 14px;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -19,7 +22,8 @@
 .row[data-gm] {
   position: relative;
   grid-template-columns:
-    40px minmax(150px, 1fr) minmax(330px, 1.7fr) 92px minmax(120px, 1.1fr)
+    var(--initiative-w) minmax(150px, 1fr) minmax(330px, 1.7fr) 92px
+    minmax(120px, 1.1fr)
     136px;
   padding-left: 34px;
 }
@@ -152,12 +156,13 @@ button.identity:hover:enabled .name {
   gap: 12px;
 }
 
+/* One under another, never side by side: each status is read on its own line. */
 .statuses {
   grid-area: statuses;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -176,6 +181,18 @@ button.identity:hover:enabled .name {
   display: flex;
 }
 
+.quiet {
+  color: var(--text-faint);
+}
+
+/* In combat the order shows who plays when: the initiative column closes, its gap too. */
+.row[data-combat] {
+  --initiative-w: 0px;
+}
+.row[data-combat] .identity {
+  margin-inline-start: calc(-1 * var(--col-gap));
+}
+
 .noTurn {
   visibility: hidden;
 }
@@ -190,7 +207,9 @@ button.identity:hover:enabled .name {
   .row,
   .row[data-gm] {
     grid-template-areas: "initiative identity resources defence turn";
-    grid-template-columns: 40px minmax(140px, 1fr) minmax(310px, 1.7fr) 92px 34px;
+    grid-template-columns:
+      var(--initiative-w) minmax(140px, 1fr) minmax(310px, 1.7fr) 92px
+      34px;
   }
   .statuses {
     grid-area: 2 / 2 / auto / -1;
@@ -206,7 +225,8 @@ button.identity:hover:enabled .name {
   .row[data-gm] {
     grid-template-areas: "initiative identity defence turn";
     grid-template-columns: auto minmax(0, 1fr) auto auto;
-    gap: 8px 12px;
+    --col-gap: 12px;
+    gap: 8px var(--col-gap);
     padding: 10px 12px;
   }
   .row[data-gm] {

@@ -61,8 +61,6 @@ function Board({ initial }: { initial: CampaignState }) {
             })
           }
           onEditResources={noop}
-          onAddStatus={noop}
-          onEditStatus={noop}
           onRemove={() =>
             send({ type: "removeNpc", participantId: participant.id })
           }

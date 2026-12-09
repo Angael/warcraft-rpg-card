@@ -1,0 +1,57 @@
+.add,
+.edit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: 8px;
+}
+.name,
+.turns {
+  min-width: 0;
+}
+.turnsLabel {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* One column, alphabetical: read top to bottom like a list. */
+.list {
+  display: flex;
+  flex-direction: column;
+  margin-inline: -6px;
+}
+.option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 6px;
+  border-radius: var(--r-sm);
+  text-align: left;
+}
+.current {
+  background: var(--bg-inset-2);
+}
+.usual {
+  flex: none;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+}

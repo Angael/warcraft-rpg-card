@@ -1,7 +1,7 @@
 /**
  * Why: the statuses a GM gives most often, taken from the handbook's keywords, and how a status is written
  * out in Polish.
- * Use in: StatusDialog (quick picks), StatusMark and FightPanel.
+ * Use in: StatusPopover (quick picks and their filter), StatusMark and FightPanel.
  * Keep out: counting turns (packages/campaign).
  */
 import type { CampaignStatus, StatusTone } from "@wrpg/campaign";
@@ -39,6 +39,49 @@ export const STATUS_PRESETS: StatusPreset[] = (
   const entry = keyword(keywordId);
   return entry ? [{ keywordId, name: bareName(entry.name), turns, tone }] : [];
 });
+
+/** Lower case, no diacritics ("Ł" counts as "l"), so "oglu" finds "Ogłuszenie". */
+const fold = (text: string) =>
+  text
+    .toLocaleLowerCase("pl")
+    .replaceAll("ł", "l")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "");
+
+/** 0: starts with the query, 1: contains it, 2 + gaps: its letters in order; null: no match. */
+const matchScore = (name: string, query: string): number | null => {
+  const at = name.indexOf(query);
+  if (at === 0) return 0;
+  if (at > 0) return 1;
+  let from = 0;
+  let gaps = 0;
+  for (const letter of query) {
+    const found = name.indexOf(letter, from);
+    if (found < 0) return null;
+    gaps += found - from;
+    from = found + 1;
+  }
+  return 2 + gaps;
+};
+
+const byName = (a: StatusPreset, b: StatusPreset) =>
+  a.name.localeCompare(b.name, "pl");
+
+/** The quick picks that fit what the GM typed, best first; all of them, alphabetically, for nothing typed. */
+export const matchPresets = (query: string): StatusPreset[] => {
+  const folded = fold(query.trim());
+  if (!folded) return [...STATUS_PRESETS].sort(byName);
+  return STATUS_PRESETS.flatMap((preset) => {
+    const score = matchScore(fold(preset.name), folded);
+    return score === null ? [] : [{ preset, score }];
+  })
+    .sort((a, b) => a.score - b.score || byName(a.preset, b.preset))
+    .map(({ preset }) => preset);
+};
+
+/** Same name as a quick pick, whatever the case and diacritics. */
+export const isPresetName = (name: string) =>
+  STATUS_PRESETS.some((preset) => fold(preset.name) === fold(name.trim()));
 
 /** The handbook rule behind a status, as plain text. */
 export const statusRule = (status: Pick<CampaignStatus, "keywordId">) => {

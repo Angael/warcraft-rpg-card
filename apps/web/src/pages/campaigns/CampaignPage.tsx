@@ -20,7 +20,6 @@ import { type BoardRowProps, GmBoard } from "@/campaign/components/GmBoard";
 import { NumberField } from "@/campaign/components/InlineField";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
 import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
-import { StatusDialog } from "@/campaign/components/StatusDialog";
 import { HandoutGallery } from "@/campaign/notes/components/HandoutGallery";
 import { HandoutViewer } from "@/campaign/notes/components/HandoutViewer";
 import { notePath } from "@/campaign/notes/noteActions";
@@ -32,7 +31,6 @@ import { Button, EmptyState, Group, IconButton, Text, Title, cx } from "@/ui";
 import {
   type CampaignAction,
   type CampaignNote,
-  type CampaignStatus,
   type CampaignView,
   MAX_NPCS,
   MAX_ROUND,
@@ -149,9 +147,7 @@ function PreviewBar({ onLeave }: { onLeave: () => void }) {
   );
 }
 
-type OpenDialog =
-  | { kind: "sheet" | "addStatus" | "remove"; id: string }
-  | { kind: "editStatus"; id: string; status: CampaignStatus };
+type OpenDialog = { kind: "sheet" | "remove"; id: string };
 
 function CampaignContent({
   view,
@@ -206,8 +202,6 @@ function CampaignContent({
         onSend={row?.isTemplate ? fill : (action) => void send(action)}
         onEditResources={(values) => editResources(id, values)}
         onOpen={character ? () => setDialog({ kind: "sheet", id }) : undefined}
-        onAddStatus={() => setDialog({ kind: "addStatus", id })}
-        onEditStatus={(status) => setDialog({ kind: "editStatus", id, status })}
         onRemove={() => setDialog({ kind: "remove", id })}
         onClone={
           hasRoom
@@ -301,15 +295,6 @@ function CampaignContent({
           onEdit={
             isGm ? (values) => editResources(dialog.id, values) : undefined
           }
-          onClose={closeDialog}
-        />
-      ) : null}
-      {(dialog?.kind === "addStatus" || dialog?.kind === "editStatus") &&
-      target ? (
-        <StatusDialog
-          participant={{ id: target.id, name: targetName }}
-          status={dialog.kind === "editStatus" ? dialog.status : undefined}
-          onSend={(action) => void send(action)}
           onClose={closeDialog}
         />
       ) : null}

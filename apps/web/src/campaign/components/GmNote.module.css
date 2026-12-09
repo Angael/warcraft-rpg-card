@@ -1,0 +1,26 @@
+/* Spans the whole row; 0fr → 1fr opens it to the height of its text. */
+.note {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -8px;
+  transition: grid-template-rows 200ms var(--ease-out), margin-top 200ms
+    var(--ease-out);
+}
+.note[data-open] {
+  grid-template-rows: 1fr;
+  margin-top: 0;
+}
+.inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.field {
+  padding: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    transition: none;
+  }
+}
