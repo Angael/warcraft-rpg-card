@@ -222,6 +222,7 @@ test("several rows are picked and dragged into a folder; a right click renames",
 
   await item(gm, "Wątki").click({ button: "right" });
   await gm.getByRole("menuitem", { name: "Zmień nazwę" }).click();
+  await expect(gm.getByRole("textbox", { name: "Nowa nazwa" })).toBeFocused();
   await gm.keyboard.type("Plotki");
   await gm.keyboard.press("Enter");
   await expect

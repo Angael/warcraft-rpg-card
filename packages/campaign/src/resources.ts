@@ -1,6 +1,9 @@
 /**
  * Validates GM resource edits and applies them to saved inputs without deriving character rules.
  * Only current values: a character's maxima come from its sheet, never from the GM.
+ * `pendingXp` is the session XP the GM awarded and the player has not taken yet (`experience.sessionRawXP`, raw,
+ * before the INT coefficient). The GM never sets it: the API adds an award to it (`parseXpAward`), and the player's
+ * sheet turns it into experience.
  */
 export const RESOURCE_FIELDS = [
   "health",
@@ -10,7 +13,10 @@ export const RESOURCE_FIELDS = [
   "destinyPoints",
 ] as const;
 
-export type ResourceField = (typeof RESOURCE_FIELDS)[number];
+/** Every field an edit of the GM can carry; `RESOURCE_FIELDS` are those the GM may set directly. */
+export const EDIT_FIELDS = [...RESOURCE_FIELDS, "pendingXp"] as const;
+
+export type ResourceField = (typeof EDIT_FIELDS)[number];
 export interface ResourceEdit {
   field: ResourceField;
   value: number;
@@ -19,6 +25,38 @@ export interface ResourceEdit {
 export type ResourceValues = Partial<Record<ResourceField, number>>;
 
 const fields: ReadonlySet<string> = new Set(RESOURCE_FIELDS);
+
+export const MAX_XP_AWARD = 9_999;
+
+export interface XpAward {
+  /** Raw session XP, before each character's INT coefficient. */
+  xp: number;
+  participantIds: string[];
+}
+
+export function parseXpAward(body: unknown): XpAward | null {
+  const { xp, participantIds } = (body ?? {}) as Partial<
+    Record<keyof XpAward, unknown>
+  >;
+  if (
+    typeof xp !== "number" ||
+    !Number.isInteger(xp) ||
+    xp < 1 ||
+    xp > MAX_XP_AWARD ||
+    !Array.isArray(participantIds) ||
+    !participantIds.length ||
+    participantIds.length > 50 ||
+    !participantIds.every((id) => typeof id === "string")
+  )
+    return null;
+  return { xp, participantIds: [...new Set(participantIds as string[])] };
+}
+
+/** XP the GM awarded that waits in the save. */
+export function pendingXpOf(character: unknown): number {
+  const xp = (character as SavedCharacter | null)?.experience?.sessionRawXP;
+  return typeof xp === "number" && Number.isFinite(xp) && xp > 0 ? xp : 0;
+}
 
 export function parseResourceValues(body: unknown): ResourceValues | null {
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
@@ -51,8 +89,9 @@ export function readGmRevision(envelope: unknown): number {
 
 interface SavedCharacter {
   resources: { health: number } & Partial<
-    Record<Exclude<ResourceField, "other">, number>
+    Record<Exclude<ResourceField, "other" | "pendingXp">, number>
   > & { other?: { current?: number } };
+  experience?: { sessionRawXP?: number };
 }
 
 export function canEditResources(
@@ -66,10 +105,15 @@ export function canEditResources(
 
 export function applyResourceValues(
   character: SavedCharacter,
-  { other, ...values }: ResourceValues,
+  { other, pendingXp, ...values }: ResourceValues,
 ): SavedCharacter {
   return {
     ...character,
+    ...(pendingXp === undefined
+      ? {}
+      : {
+          experience: { ...character.experience, sessionRawXP: pendingXp },
+        }),
     resources: {
       ...character.resources,
       ...values,

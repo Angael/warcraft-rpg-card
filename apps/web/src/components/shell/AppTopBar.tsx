@@ -13,6 +13,7 @@
  * Keep out: handbook imports (initial bundle) and per-page actions.
  */
 import { useCampaignList } from "@/campaign/campaignStore";
+import { XpAward } from "@/campaign/components/XpAward";
 import {
   OwnCampaignSync,
   turnStateOf,
@@ -156,6 +157,7 @@ export function AppTopBar() {
   return (
     <>
       <OwnCampaignSync />
+      <XpAward />
       <header ref={ref} className={classes.bar}>
         <Tooltip label="Strona główna">
           <Link to="/" className={classes.home} aria-label="Strona główna">

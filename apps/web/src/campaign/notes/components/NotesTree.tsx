@@ -6,6 +6,7 @@
  * clears the selection. Files still being sent are rows too.
  * Use in: the notes page. Keep out: where a row lands (noteTree) and sending the change (callers).
  */
+import { ghostAtPointer } from "@/lib/dragGhost";
 import { Menu, MenuDivider, MenuItem, PlainButton, TextInput, cx } from "@/ui";
 import {
   type Announcements,
@@ -39,6 +40,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import {
   type DropPart,
   type TreePlace,
@@ -56,6 +58,8 @@ import { NoteKindIcon } from "./NoteKindIcon";
 import s from "./NotesTree.module.css";
 
 const HOVER_OPEN_MS = 600;
+/** The ghost is held by its icon, wherever the row was grabbed. */
+const HOLD = [ghostAtPointer({ x: 22, y: 18 })];
 const SILENT: Announcements = {
   onDragStart: () => undefined,
   onDragOver: () => undefined,
@@ -691,19 +695,22 @@ export function NotesTree({
         {isSearching && !rows.length ? (
           <p className={s.none}>Nic takiego tu nie ma.</p>
         ) : null}
-        <DragOverlay dropAnimation={null}>
-          {dragged ? (
-            <div className={s.inAir}>
-              <NoteIcon campaignId={campaignId} note={dragged} />
-              <span className={s.title}>{dragged.title || "Bez tytułu"}</span>
-              {carried(dragged.id).length > 1 ? (
-                <span className={s.count}>
-                  +{carried(dragged.id).length - 1}
-                </span>
-              ) : null}
-            </div>
-          ) : null}
-        </DragOverlay>
+        {createPortal(
+          <DragOverlay dropAnimation={null} modifiers={HOLD}>
+            {dragged ? (
+              <div className={s.inAir}>
+                <NoteIcon campaignId={campaignId} note={dragged} />
+                <span className={s.title}>{dragged.title || "Bez tytułu"}</span>
+                {carried(dragged.id).length > 1 ? (
+                  <span className={s.count}>
+                    +{carried(dragged.id).length - 1}
+                  </span>
+                ) : null}
+              </div>
+            ) : null}
+          </DragOverlay>,
+          document.body,
+        )}
       </DndContext>
       {context ? (
         <Menu

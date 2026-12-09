@@ -10,6 +10,7 @@ import type {
   CampaignSummary,
   CampaignView,
   ResourceValues,
+  XpAward,
 } from "@wrpg/campaign";
 
 export class CampaignApiError extends Error {
@@ -83,6 +84,9 @@ export const campaignApi = {
       "PATCH",
       values,
     ),
+  /** Raw session XP for each of the characters; it waits in their saves until their players take it. */
+  awardXp: (id: string, award: XpAward) =>
+    json<CampaignView>(`${url(id)}/xp`, "POST", award),
   removeCharacter: (id: string, participantId: string) =>
     request(characterUrl(id, participantId), "DELETE"),
   eventsUrl: (id: string) => `/api/campaigns${url(id)}/events`,

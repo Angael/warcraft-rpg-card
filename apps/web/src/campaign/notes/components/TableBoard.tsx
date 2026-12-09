@@ -1,3 +1,4 @@
+import { ghostAtPointer } from "@/lib/dragGhost";
 /**
  * Why: the GM's table of materials: what lies on the table (the players see it) and what waits under it. A tile dragged
  * from under the table onto it is shown to the players (a picture with its drawing), dragged back it is hidden again. The
@@ -14,6 +15,7 @@ import {
   DragOverlay,
   MouseSensor,
   TouchSensor,
+  pointerWithin,
   useDroppable,
   useSensor,
   useSensors,
@@ -28,6 +30,9 @@ import { NoteKindIcon } from "./NoteKindIcon";
 import s from "./TableBoard.module.css";
 
 type Zone = "on" | "under";
+
+/** The thumbnail of the ghost is held where the tile was grabbed. */
+const HOLD = [ghostAtPointer({ x: 30, y: 30 })];
 
 /** Pictures, files and notes the players do not see; folders are only places. */
 export const underTheTable = (notes: readonly CampaignNote[]) =>
@@ -196,6 +201,8 @@ export function TableBoard({
   return (
     <DndContext
       sensors={sensors}
+      // The zone under the pointer, not the one the ghost's box overlaps most.
+      collisionDetection={pointerWithin}
       onDragStart={({ active }) => setDraggedId(String(active.id))}
       onDragCancel={() => setDraggedId(null)}
       onDragEnd={onDragEnd}
@@ -211,18 +218,21 @@ export function TableBoard({
           {under.length || compact ? underZone : null}
         </div>
       )}
-      <DragOverlay dropAnimation={null}>
-        {dragged ? (
-          <div className={s.ghost}>
-            {dragged.kind === "image" ? (
-              <img src={noteThumbUrl(campaignId, dragged.id)} alt="" />
-            ) : (
-              <NoteKindIcon note={dragged} size={26} />
-            )}
-            <span>{dragged.title || "Bez tytułu"}</span>
-          </div>
-        ) : null}
-      </DragOverlay>
+      {createPortal(
+        <DragOverlay dropAnimation={null} modifiers={HOLD}>
+          {dragged ? (
+            <div className={s.ghost}>
+              {dragged.kind === "image" ? (
+                <img src={noteThumbUrl(campaignId, dragged.id)} alt="" />
+              ) : (
+                <NoteKindIcon note={dragged} size={26} />
+              )}
+              <span>{dragged.title || "Bez tytułu"}</span>
+            </div>
+          ) : null}
+        </DragOverlay>,
+        document.body,
+      )}
     </DndContext>
   );
 }

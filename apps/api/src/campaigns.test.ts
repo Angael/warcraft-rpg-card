@@ -326,6 +326,54 @@ test("resource edits require the GM, a campaign member, valid values and a curre
   expect(await refused.json()).toEqual({ error: "old save format" });
 });
 
+test("the GM awards XP: it adds to what waits in the save, and only the GM may", async () => {
+  const { gm, ala, olek, id, sali } = await table();
+  const slot = "characters/sali";
+  const url = `campaigns/${id}/xp`;
+  const save = {
+    character: {
+      name: "Sali",
+      schemaVersion: 7,
+      resources: { health: 9 },
+      experience: { level: 2, currentXP: 10, sessionRawXP: 0 },
+    },
+    meta: { savedAt: "2024-01-01T00:00:00.000Z" },
+  };
+  expect((await ala.request(slot, "PUT", save)).status).toBe(204);
+  const award = { xp: 30, participantIds: [sali] };
+  expect((await ala.request(url, "POST", award)).status).toBe(403);
+  expect(
+    (await gm.request(url, "POST", { xp: 0, participantIds: [sali] })).status,
+  ).toBe(400);
+  expect(
+    (await gm.request(url, "POST", { xp: 5, participantIds: ["nobody"] }))
+      .status,
+  ).toBe(404);
+  expect((await gm.request(url, "POST", award)).status).toBe(200);
+  expect((await gm.request(url, "POST", { ...award, xp: 12 })).status).toBe(
+    200,
+  );
+  const stored = (await (await ala.request(slot)).json()) as {
+    character: { experience: Record<string, number> };
+    meta: { gmRev: number };
+  };
+  expect(stored.character.experience).toEqual({
+    level: 2,
+    currentXP: 10,
+    sessionRawXP: 42,
+  });
+  const entry = (await ala.campaign(id)).characters.find(
+    (character) => character.participantId === sali,
+  );
+  expect(entry?.resourceEdits).toEqual([
+    { field: "pendingXp", value: 42, rev: stored.meta.gmRev },
+  ]);
+  expect(
+    (await olek.campaign(id)).characters.find((c) => c.participantId === sali)
+      ?.resourceEdits,
+  ).toBeUndefined();
+});
+
 test("player and admin saves only lose fields changed by newer GM revisions", async () => {
   const { user, gm, ala, id, sali, join } = await table();
   const admin = await user("admin");

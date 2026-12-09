@@ -506,6 +506,42 @@ test("a player who renames their character keeps their seat", async ({
   expect(saves).toHaveLength(1);
 });
 
+test("the GM awards XP and the player takes it in the award moment", async ({
+  campaign: { gm, player },
+}) => {
+  await button(gm, "Przyznaj doświadczenie").click();
+  const form = gm.getByRole("dialog", { name: "Przyznaj doświadczenie" });
+  await form.getByLabel("Surowe PD z sesji").fill("100");
+  // Sali is level 10 with 252.2 of 300: the preview says it reaches 11.
+  await expect(
+    form.getByRole("button", { name: new RegExp(sali) }),
+  ).toContainText("poziom 11");
+  await button(form, "Przyznaj 100 PD").click();
+  await expect(form).toBeHidden();
+
+  const moment = player.locator("dialog[open]");
+  await expect(moment).toBeVisible();
+  await expect(
+    moment.getByRole("heading", { name: "Nowy poziom" }),
+  ).toBeVisible();
+  await button(moment, "Przyjmij").click();
+  await expect(moment).toBeHidden();
+  const experience = async () =>
+    (await (await player.request.get("/api/characters/sali")).json()).character
+      .experience;
+  await expect
+    .poll(async () => {
+      const { level, sessionRawXP } = await experience();
+      return { level, sessionRawXP };
+    })
+    .toEqual({ level: 11, sessionRawXP: 0 });
+  // Taken once: it does not come back.
+  await player.reload();
+  await expect(row(table(player), sali)).toBeVisible();
+  await player.waitForTimeout(1000);
+  await expect(player.locator("dialog[open]")).toHaveCount(0);
+});
+
 test("campaign settings", async ({ campaign: { gm, player } }) => {
   const renamed = "Nowy Portal";
   await settings(gm).click();

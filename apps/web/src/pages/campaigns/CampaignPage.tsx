@@ -17,6 +17,7 @@ import {
   editCampaignResources,
   sendCampaignAction,
 } from "@/campaign/campaignStore";
+import { AwardXpDialog } from "@/campaign/components/AwardXpDialog";
 import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
 import { CopyInviteButton } from "@/campaign/components/CopyInviteButton";
 import { type BoardRowProps, GmBoard } from "@/campaign/components/GmBoard";
@@ -45,7 +46,7 @@ import {
   notesForPlayers,
   viewForPlayer,
 } from "@wrpg/campaign";
-import { Eye, EyeOff, Settings, Swords, Users } from "lucide-react";
+import { Eye, EyeOff, Settings, Sparkles, Swords, Users } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
@@ -175,6 +176,7 @@ function CampaignContent({
   const [onSlot, setOnSlot] = useState<HTMLDivElement | null>(null);
   const [underSlot, setUnderSlot] = useState<HTMLDivElement | null>(null);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
+  const [awarding, setAwarding] = useState(false);
   const [failed, setFailed] = useState(false);
   const { combat, participants, bench } = view.state;
   const isGm = view.role === "gm";
@@ -246,6 +248,15 @@ function CampaignContent({
           <CombatControls view={view} send={send} />
         </div>
         <div className={s.headIcons}>
+          {isGm && !preview && view.characters.length ? (
+            <IconButton
+              size={40}
+              tooltip="Przyznaj doświadczenie"
+              onClick={() => setAwarding(true)}
+            >
+              <Sparkles size={18} />
+            </IconButton>
+          ) : null}
           {/* The same button leaves the preview: it stays where it was. */}
           {isGm || preview ? (
             <IconButton
@@ -273,6 +284,20 @@ function CampaignContent({
       </header>
 
       <CampaignProblems offline={campaign.offline} failed={failed} />
+      {isGm ? (
+        <AwardXpDialog
+          campaignId={view.id}
+          opened={awarding}
+          onClose={() => setAwarding(false)}
+          heroes={participants
+            .filter(({ kind }) => kind === "character")
+            .map((participant) => ({
+              participantId: participant.id,
+              name: participantName(view, participant),
+              character: campaign.characters[participant.id]?.character,
+            }))}
+        />
+      ) : null}
 
       {view.characters.length ? null : (
         <EmptyState

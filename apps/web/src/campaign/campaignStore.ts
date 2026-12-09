@@ -14,6 +14,7 @@ import {
   type CampaignSummary,
   type CampaignView,
   type ResourceValues,
+  type XpAward,
   applyAction,
 } from "@wrpg/campaign";
 import { useEffect } from "react";
@@ -387,6 +388,13 @@ export function editCampaignResources(
     return saved !== null;
   });
 }
+
+/** Throws when the API refuses it; the players' sheets show it when their saves come back. */
+export const awardCampaignXp = async (id: string, award: XpAward) => {
+  const view = await campaignApi.awardXp(id, award);
+  applyView(view);
+  void loadCharacters(view);
+};
 
 export const replaceCampaignInvite = async (id: string) =>
   applyView(await campaignApi.replaceInvite(id));

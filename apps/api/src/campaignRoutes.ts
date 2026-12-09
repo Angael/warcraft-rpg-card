@@ -23,6 +23,7 @@ import {
   isAllowed,
   parseAction,
   parseResourceValues,
+  parseXpAward,
   stateForPlayers,
 } from "@wrpg/campaign";
 import type { Context, Hono } from "hono";
@@ -398,6 +399,27 @@ export function addCampaignRoutes(
       return sendView(c, open.campaign.id);
     },
   );
+
+  // The GM awards session XP to some of the characters. It waits in each save until its player takes it.
+  app.post("/api/campaigns/:id/xp", async (c) => {
+    const award = parseXpAward(await readBody(c));
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    if (!open.isGm) return forbidden(c);
+    if (!award) return c.json({ error: "bad award" }, 400);
+    const members = db
+      .campaignMembers(open.campaign.id)
+      .filter((m) =>
+        award.participantIds.includes(
+          characterParticipantId(m.user_id, m.slug),
+        ),
+      );
+    if (members.length !== award.participantIds.length) return notFound(c);
+    for (const member of members)
+      if (db.awardXp(member.user_id, member.slug, award.xp))
+        characterSaved(member.user_id, member.slug);
+    return sendView(c, open.campaign.id);
+  });
 
   app.delete("/api/campaigns/:id/characters/:participantId", (c) => {
     const open = openCampaign(c);

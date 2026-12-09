@@ -11,10 +11,11 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {
-  RESOURCE_FIELDS,
+  EDIT_FIELDS,
   type ResourceValues,
   applyResourceValues,
   canEditResources,
+  pendingXpOf,
   readGmRevision,
 } from "@wrpg/campaign";
 import { campaignQueries } from "./campaignDb.ts";
@@ -215,12 +216,19 @@ export function openDb(path: string) {
       return true;
     },
   );
+  /** `edit` gets the stored character, so an award can add to what the save holds. */
   const editResources = db.transaction(
-    (userId: number, slug: string, values: ResourceValues): boolean => {
+    (
+      userId: number,
+      slug: string,
+      edit: ResourceValues | ((character: unknown) => ResourceValues),
+    ): boolean => {
       const data = getStmt.get(userId, slug)?.data;
       if (!data) return false;
       const envelope = JSON.parse(data) as SaveEnvelope;
       if (!canEditResources(envelope.character)) return false;
+      const values =
+        typeof edit === "function" ? edit(envelope.character) : edit;
 
       const now = Date.now();
       const savedAt = new Date(now).toISOString();
@@ -231,7 +239,7 @@ export function openDb(path: string) {
           readGmRevision(envelope),
           ...previous.map((edit) => edit.rev),
         ) + 1;
-      for (const field of RESOURCE_FIELDS) {
+      for (const field of EDIT_FIELDS) {
         const value = values[field];
         if (value !== undefined)
           campaign.rememberResourceEdit(userId, slug, { field, value, rev });
@@ -256,6 +264,11 @@ export function openDb(path: string) {
     ...campaign,
     ...campaignNotes,
     editResources: editResources.immediate,
+    /** Adds raw session XP to what waits in the save; false for a missing or old-format save. */
+    awardXp: (userId: number, slug: string, xp: number) =>
+      editResources.immediate(userId, slug, (character) => ({
+        pendingXp: pendingXpOf(character) + xp,
+      })),
     upsertUser: (u: UpsertUser): UserRow =>
       upsertUserStmt.get(
         u.email.trim().toLowerCase(),

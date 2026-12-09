@@ -5,6 +5,8 @@ import {
   applyResourceValues,
   canEditResources,
   parseResourceValues,
+  parseXpAward,
+  pendingXpOf,
 } from "./resources.ts";
 
 describe("GM resource values", () => {
@@ -91,4 +93,39 @@ it("strips owner-only resource edits from the player preview", () => {
     ],
   });
   assert.equal(view.characters[0]?.resourceEdits, undefined);
+});
+
+describe("GM XP awards", () => {
+  it("accepts a positive whole award for some characters, without repeats", () => {
+    assert.deepEqual(
+      parseXpAward({ xp: 40, participantIds: ["a", "a", "b"] }),
+      {
+        xp: 40,
+        participantIds: ["a", "b"],
+      },
+    );
+    for (const body of [
+      { xp: 0, participantIds: ["a"] },
+      { xp: 2.5, participantIds: ["a"] },
+      { xp: 10_000, participantIds: ["a"] },
+      { xp: 5, participantIds: [] },
+      { xp: 5, participantIds: [3] },
+      { xp: 5 },
+      null,
+    ])
+      assert.equal(parseXpAward(body), null, JSON.stringify(body));
+  });
+
+  it("keeps the waiting XP in the save's session XP", () => {
+    const character = {
+      resources: { health: 3 },
+      experience: { level: 4, sessionRawXP: 5 },
+    };
+    assert.equal(pendingXpOf(character), 5);
+    assert.equal(pendingXpOf({ resources: { health: 3 } }), 0);
+    assert.deepEqual(applyResourceValues(character, { pendingXp: 25 }), {
+      resources: { health: 3 },
+      experience: { level: 4, sessionRawXP: 25 },
+    });
+  });
 });

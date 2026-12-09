@@ -6,7 +6,7 @@ import {
 } from "@/domain/character/mutations/resources";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import type { Character } from "@/types/character";
-import { RESOURCE_FIELDS, type ResourceValues } from "@wrpg/campaign";
+import { EDIT_FIELDS, type ResourceValues } from "@wrpg/campaign";
 
 const tracked = ["health", "energy", "stamina"] as const;
 
@@ -24,6 +24,11 @@ export function withResourceValues(
     next = updateDestinyPoints(next, values.destinyPoints);
   if (values.other !== undefined)
     next = updateOtherResource(next, { current: values.other });
+  if (values.pendingXp !== undefined)
+    next = {
+      ...next,
+      experience: { ...next.experience, sessionRawXP: values.pendingXp },
+    };
   return refreshDerivedFields(next);
 }
 
@@ -39,9 +44,10 @@ export function appliedResourceValues(
     stamina: Math.min(resources.stamina.current, resources.stamina.max),
     other: Math.min(resources.other.current, resources.other.max),
     destinyPoints: resources.destinyPoints,
+    pendingXp: character.experience.sessionRawXP,
   };
   const result: ResourceValues = {};
-  for (const field of RESOURCE_FIELDS) {
+  for (const field of EDIT_FIELDS) {
     if (values[field] !== undefined) result[field] = applied[field];
   }
   return result;
