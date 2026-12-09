@@ -6,7 +6,6 @@
  * Keep out: who may do what (campaignRoutes.ts) and the turn rules (packages/campaign).
  */
 import type { Database } from "bun:sqlite";
-import { randomBytes } from "node:crypto";
 import {
   type CampaignState,
   EMPTY_CAMPAIGN_STATE,
@@ -14,6 +13,7 @@ import {
   characterParticipantId,
   syncCharacters,
 } from "@wrpg/campaign";
+import { uniqueFriendlyId } from "./friendlyId.ts";
 
 export interface CampaignRow {
   id: string;
@@ -33,7 +33,9 @@ export interface CampaignCharacterRow {
   user_name: string | null;
 }
 
-const newKey = () => randomBytes(12).toString("base64url");
+/** Campaign ids are in every campaign URL; invite codes are secrets, so longer. */
+const CAMPAIGN_ID_LENGTH = 10;
+const INVITE_CODE_LENGTH = 12;
 
 export function campaignQueries(db: Database) {
   db.run(`CREATE TABLE IF NOT EXISTS campaigns (
@@ -102,6 +104,8 @@ export function campaignQueries(db: Database) {
   const inviteStmt = db.query<unknown, [string, string]>(
     "UPDATE campaigns SET invite_code = ?, version = version + 1 WHERE id = ?",
   );
+  const newInviteCode = () =>
+    uniqueFriendlyId(INVITE_CODE_LENGTH, (code) => !!byInviteStmt.get(code));
   const stateStmt = db.query<unknown, [string, string]>(
     "UPDATE campaigns SET state = ?, version = version + 1 WHERE id = ?",
   );
@@ -176,12 +180,15 @@ export function campaignQueries(db: Database) {
     campaignOfCharacter: (userId: number, slug: string): string | null =>
       campaignOfStmt.get(userId, slug)?.campaign_id ?? null,
     createCampaign: (name: string, gmUserId: number): string => {
-      const id = newKey();
+      const id = uniqueFriendlyId(
+        CAMPAIGN_ID_LENGTH,
+        (key) => !!byIdStmt.get(key),
+      );
       insertStmt.run(
         id,
         name,
         gmUserId,
-        newKey(),
+        newInviteCode(),
         JSON.stringify(EMPTY_CAMPAIGN_STATE),
       );
       return id;
@@ -193,7 +200,7 @@ export function campaignQueries(db: Database) {
       renameStmt.run(name, id);
     },
     replaceInvite: (id: string) => {
-      inviteStmt.run(newKey(), id);
+      inviteStmt.run(newInviteCode(), id);
     },
     updateCampaignState: (
       id: string,
