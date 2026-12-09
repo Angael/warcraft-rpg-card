@@ -1,8 +1,9 @@
 /**
  * Why: the one menu of the app, behind a small portrait in the corner of the top bar. It holds what is needed now
- * and then rather than all the time: the other places (handbook, campaigns), another character, export, the
- * account. Most players have one character and never switch during play, so the bar gives it only a portrait.
- * Without a character (a GM) the portrait is the account's.
+ * and then rather than all the time, in groups: "Postacie" (the open character and the others, each with a "⋯" for
+ * its rare actions such as the JSON export), "Mistrz gry" (campaigns the user runs, only when there are any), the
+ * handbook and the account. Most players have one character and never switch during play, so the bar gives it only
+ * a portrait. Without a character (a GM) the portrait is the account's. Creating a campaign lives on `/`.
  * A Google badge shows the sign-in state: full colour when signed in, greyed and struck through when signed out.
  * Use in: AppTopBar only.
  * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
@@ -10,12 +11,16 @@
 import { analytics } from "@/analytics";
 import { useCampaignList } from "@/campaign/campaignStore";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
-import { downloadCharacterJson } from "@/components/characters/characterFile";
+import {
+  downloadCharacterJson,
+  downloadJson,
+} from "@/components/characters/characterFile";
 import { GoogleIcon } from "@/components/shared/GoogleIcon";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
+  loadCharacter,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
@@ -25,7 +30,10 @@ import {
   Menu,
   MenuDivider,
   MenuItem,
+  MenuItemMore,
   MenuLabel,
+  MenuRow,
+  MenuSub,
   PlainButton,
   Spinner,
 } from "@/ui";
@@ -35,11 +43,9 @@ import {
   Download,
   LogOut,
   Plus,
-  ScrollText,
   UserRound,
-  Users,
 } from "lucide-react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { useNavigate } from "react-router";
 import classes from "./AppMenu.module.css";
 
@@ -55,10 +61,48 @@ function TwoLines({ title, sub }: { title: string; sub: string }) {
   );
 }
 
+/** A character's row with its "⋯", and the export it opens. */
+function CharacterRow({
+  name,
+  expanded,
+  onToggle,
+  onExport,
+  children,
+}: {
+  name: string;
+  expanded: boolean;
+  onToggle: () => void;
+  onExport: () => void;
+  /** The row's MenuItem. */
+  children: ReactNode;
+}) {
+  return (
+    <>
+      <MenuRow>
+        {children}
+        <MenuItemMore
+          label={`Więcej: ${name}`}
+          expanded={expanded}
+          onToggle={onToggle}
+        />
+      </MenuRow>
+      {expanded ? (
+        <MenuSub>
+          <MenuItem leftSection={<Download size={16} />} onSelect={onExport}>
+            Eksportuj do JSON
+          </MenuItem>
+        </MenuSub>
+      ) : null}
+    </>
+  );
+}
+
 export function AppMenu() {
   const navigate = useNavigate();
   const [opened, setOpened] = useState(false);
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
+  /** The character whose "⋯" is open: its slug, or "open" for the open one. */
+  const [moreOf, setMoreOf] = useState<string | null>(null);
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const name = useCharacterStore((state) => state.character.name);
   const raceId = useCharacterStore((state) => state.character.raceId);
@@ -72,12 +116,36 @@ export function AppMenu() {
     (state) => state.characters,
   );
   const campaigns = useCampaignList().list ?? [];
+  const gmCampaigns = user
+    ? campaigns.filter((campaign) => campaign.role === "gm")
+    : [];
+  /** "Gracz · <campaign>" for a character playing in one. */
+  const subOf = (slug: string | null, race?: string, cls?: string) => {
+    const campaign =
+      slug &&
+      campaigns.find((c) => c.role === "player" && c.mySlugs.includes(slug));
+    const subtitle = characterSubtitle(race, cls);
+    return campaign ? `${subtitle} · ${campaign.name}` : subtitle;
+  };
 
   const currentSlug = useCharacterOwnerStore((state) => state.slug);
   const others = user
     ? cloudCharacters.filter((meta) => !isCreated || meta.slug !== currentSlug)
     : [];
   const displayName = name || "Nowy Bohater";
+
+  const toggleMore = (key: string) =>
+    setMoreOf((current) => (current === key ? null : key));
+
+  const exportCloud = async (meta: CharacterMeta) => {
+    const envelope = await loadCharacter(meta.slug).catch(() => null);
+    if (!envelope) return;
+    analytics.track("character_exported");
+    downloadJson(
+      JSON.stringify(envelope, null, 2),
+      `${meta.name || "character"}-character.json`,
+    );
+  };
 
   const switchTo = async (meta: CharacterMeta) => {
     if (!user || loadingSlug) return;
@@ -141,17 +209,60 @@ export function AppMenu() {
         </PlainButton>
       }
     >
+      <MenuLabel>Postacie</MenuLabel>
       {isCreated ? (
-        <MenuItem
-          leftSection={<ScrollText size={16} />}
-          onSelect={() => navigate("/info")}
+        <CharacterRow
+          name={displayName}
+          expanded={moreOf === "open"}
+          onToggle={() => toggleMore("open")}
+          onExport={() => {
+            analytics.track("character_exported");
+            downloadCharacterJson(exportJSON(), name);
+          }}
         >
-          <TwoLines
-            title={displayName}
-            sub={characterSubtitle(raceId, classId)}
-          />
-        </MenuItem>
-      ) : (
+          <MenuItem
+            leftSection={<Avatar name={displayName} src={imageUrl} size={22} />}
+            onSelect={() => navigate("/info")}
+          >
+            <TwoLines
+              title={displayName}
+              sub={subOf(currentSlug, raceId, classId)}
+            />
+          </MenuItem>
+        </CharacterRow>
+      ) : null}
+      {others.map((meta) => (
+        <CharacterRow
+          key={meta.slug}
+          name={meta.name || "Nowy Bohater"}
+          expanded={moreOf === meta.slug}
+          onToggle={() => toggleMore(meta.slug)}
+          onExport={() => void exportCloud(meta)}
+        >
+          <MenuItem
+            keepOpen
+            disabled={loadingSlug !== null}
+            leftSection={
+              loadingSlug === meta.slug ? (
+                <Spinner size={22} />
+              ) : (
+                <Avatar
+                  name={meta.name}
+                  src={meta.characterImageUrl}
+                  size={22}
+                />
+              )
+            }
+            onSelect={() => void switchTo(meta)}
+          >
+            <TwoLines
+              title={meta.name || "Nowy Bohater"}
+              sub={subOf(meta.slug, meta.raceId, meta.classId)}
+            />
+          </MenuItem>
+        </CharacterRow>
+      ))}
+      {isCreated ? null : (
         <MenuItem
           leftSection={<Plus size={16} />}
           onSelect={() => navigate("/create")}
@@ -159,90 +270,38 @@ export function AppMenu() {
           Stwórz postać
         </MenuItem>
       )}
+
+      {gmCampaigns.length ? (
+        <>
+          <MenuDivider />
+          <MenuLabel>Mistrz gry</MenuLabel>
+          {gmCampaigns.slice(0, MAX_CAMPAIGNS).map((campaign) => (
+            <MenuItem
+              key={campaign.id}
+              leftSection={<Crown size={16} />}
+              onSelect={() => navigate(`/campaigns/${campaign.id}`)}
+            >
+              {campaign.name}
+            </MenuItem>
+          ))}
+          {gmCampaigns.length > MAX_CAMPAIGNS ? (
+            <MenuItem
+              leftSection={<Crown size={16} />}
+              onSelect={() => navigate("/campaigns")}
+            >
+              Wszystkie kampanie
+            </MenuItem>
+          ) : null}
+        </>
+      ) : null}
+
+      <MenuDivider />
       <MenuItem
         leftSection={<BookOpen size={16} />}
         onSelect={() => navigate("/wiki")}
       >
         Podręcznik
       </MenuItem>
-      {cloudEnabled ? (
-        <>
-          {campaigns.slice(0, MAX_CAMPAIGNS).map((campaign) => (
-            <MenuItem
-              key={campaign.id}
-              leftSection={
-                campaign.role === "gm" ? (
-                  <Crown size={16} />
-                ) : (
-                  <Users size={16} />
-                )
-              }
-              onSelect={() => navigate(`/campaigns/${campaign.id}`)}
-            >
-              <TwoLines
-                title={campaign.name}
-                sub={
-                  campaign.role === "gm"
-                    ? "Prowadzisz"
-                    : `Prowadzi ${campaign.gmName}`
-                }
-              />
-            </MenuItem>
-          ))}
-          <MenuItem
-            leftSection={<Plus size={16} />}
-            onSelect={() => navigate("/campaigns")}
-          >
-            {campaigns.length > MAX_CAMPAIGNS
-              ? "Wszystkie kampanie"
-              : "Nowa kampania"}
-          </MenuItem>
-        </>
-      ) : null}
-
-      {others.length ? (
-        <>
-          <MenuDivider />
-          <MenuLabel>Zmień postać</MenuLabel>
-          {others.map((meta) => (
-            <MenuItem
-              key={meta.slug}
-              keepOpen
-              disabled={loadingSlug !== null}
-              leftSection={
-                loadingSlug === meta.slug ? (
-                  <Spinner size={22} />
-                ) : (
-                  <Avatar
-                    name={meta.name}
-                    src={meta.characterImageUrl}
-                    size={22}
-                  />
-                )
-              }
-              onSelect={() => void switchTo(meta)}
-            >
-              <TwoLines
-                title={meta.name || "Nowy Bohater"}
-                sub={characterSubtitle(meta.raceId, meta.classId)}
-              />
-            </MenuItem>
-          ))}
-        </>
-      ) : null}
-
-      {isCreated || cloudEnabled ? <MenuDivider /> : null}
-      {isCreated ? (
-        <MenuItem
-          leftSection={<Download size={16} />}
-          onSelect={() => {
-            analytics.track("character_exported");
-            downloadCharacterJson(exportJSON(), name);
-          }}
-        >
-          Eksportuj do JSON
-        </MenuItem>
-      ) : null}
       {cloudEnabled ? (
         user ? (
           <MenuItem

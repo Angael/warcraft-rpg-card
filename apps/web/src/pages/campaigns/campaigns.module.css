@@ -135,18 +135,7 @@
   flex: 1 1 200px;
 }
 
-.choose {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
 .onArtError {
   color: var(--accent-3);
   font-weight: 700;
-}
-
-.characters {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 12px;
 }

@@ -49,8 +49,9 @@ export const row = (list: Locator, name: string) =>
   list.getByRole("listitem", { name, exact: true });
 export const button = (scope: Page | Locator, name: string | RegExp) =>
   scope.getByRole("button", { name, exact: true });
+/** The GM's "Ustawienia" tab, or a player's gear (and the empty state's link). */
 export const settings = (page: Page) =>
-  page.getByRole("link", { name: "Ustawienia kampanii", exact: true });
+  page.getByRole("link", { name: /^Ustawienia( kampanii)?$/ }).first();
 
 export async function joinCampaign(
   page: Page,
@@ -91,18 +92,23 @@ export const test = base.extend<{
     ]);
 
     await gm.goto("/campaigns");
+    await gm.getByRole("button", { name: /Nowa kampania/ }).click();
     await gm
-      .getByRole("textbox", { name: "Nazwa", exact: true })
+      .getByRole("textbox", { name: "Nazwa kampanii", exact: true })
       .fill(campaignName);
     await button(gm, "Załóż kampanię").click();
+    // Right after creating, the invite link is the next step; "Później" goes on to the campaign.
+    await expect(gm).toHaveURL(/\/campaigns\/[^/]+\/start$/);
+    await expect(gm.getByText(/\/join\//)).toBeVisible();
+    await button(gm, "Później").click();
     await expect(gm.getByRole("heading", { name: campaignName })).toBeVisible();
-    // The header gear and the empty state's settings link lead to the same page.
-    await settings(gm).first().click();
+    // The GM's tab and the empty state's settings link lead to the same page.
+    await settings(gm).click();
     await expect(gm).toHaveURL(/\/campaigns\/[^/]+\/settings$/);
     const invite = await gm
       .getByRole("textbox", { name: "Link z zaproszeniem" })
       .inputValue();
-    await gm.getByRole("link", { name: "Wróć do kampanii" }).click();
+    await gm.getByRole("link", { name: "Stół", exact: true }).click();
 
     await joinCampaign(player, invite, sali);
     await expect(row(table(gm), sali)).toBeVisible();

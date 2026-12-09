@@ -224,15 +224,18 @@ function SettingsContent({
   return (
     <main className={`${s.page} ${s.settings}`}>
       <header className={s.head}>
-        <IconButton
-          className={s.back}
-          size={40}
-          tooltip="Wróć do kampanii"
-          component={Link}
-          to={`/campaigns/${view.id}`}
-        >
-          <ArrowLeft size={18} />
-        </IconButton>
+        {/* The GM has the campaign's tabs (Stół, Materiały, Ustawienia) in the top bar. */}
+        {isGm ? null : (
+          <IconButton
+            className={s.back}
+            size={40}
+            tooltip="Wróć do kampanii"
+            component={Link}
+            to={`/campaigns/${view.id}`}
+          >
+            <ArrowLeft size={18} />
+          </IconButton>
+        )}
         <h1 className={s.title}>Ustawienia kampanii</h1>
       </header>
 

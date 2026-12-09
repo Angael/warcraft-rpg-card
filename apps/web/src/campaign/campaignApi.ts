@@ -53,6 +53,17 @@ export const campaignApi = {
     json<CampaignView>(url(id), "PATCH", { name }),
   get: (id: string) => json<CampaignView>(url(id)),
   remove: (id: string) => request(url(id), "DELETE"),
+  /** The campaign's picture, as image bytes (see prepareCover). */
+  setCover: async (id: string, picture: Blob): Promise<CampaignView> => {
+    const res = await fetch(`/api/campaigns${url(id)}/cover`, {
+      method: "PUT",
+      credentials: "include",
+      body: picture,
+    });
+    if (!res.ok) throw new CampaignApiError(res.status);
+    return res.json() as Promise<CampaignView>;
+  },
+  removeCover: (id: string) => json<CampaignView>(`${url(id)}/cover`, "DELETE"),
   act: (id: string, action: CampaignAction) =>
     json<CampaignView>(`${url(id)}/actions`, "POST", action),
   replaceInvite: (id: string) =>

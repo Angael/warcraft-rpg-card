@@ -113,7 +113,7 @@ export function CharacterCard({
           className={s.delete}
           onClick={onDelete}
           aria-label={`Usuń ${displayName}`}
-          tooltip="Usuń z chmury"
+          tooltip="Usuń postać"
         >
           <Trash2 size={14} />
         </IconButton>

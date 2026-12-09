@@ -138,6 +138,10 @@
   box-shadow: none;
 }
 
+.picker {
+  width: min(100%, 760px);
+}
+
 .action {
   display: flex;
   flex-direction: column;

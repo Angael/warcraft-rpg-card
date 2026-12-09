@@ -1,5 +1,5 @@
 /**
- * Why: the GM's notes at `/campaigns/:id/notes/:noteId?`: the tree of folders, notes, pictures, PDFs and videos on the left,
+ * Why: the GM's materials ("Materiały") at `/campaigns/:id/materials/:noteId?`: the tree of folders, notes, pictures, PDFs and videos on the left,
  * the open one beside it. With nothing open, everything lies on the table or under it, as on the board. Files can be dropped
  * or pasted anywhere on the page; they go into the open folder or note, and "Dodaj" adds into the open folder. Under the tree: how much space files take.
  * On a phone the tree is the page and a note opens over it.
@@ -15,7 +15,7 @@ import { MoveDialog } from "@/campaign/notes/components/MoveDialog";
 import { NotePane } from "@/campaign/notes/components/NotePane";
 import { NotesTree } from "@/campaign/notes/components/NotesTree";
 import { TableBoard } from "@/campaign/notes/components/TableBoard";
-import { notePath } from "@/campaign/notes/noteActions";
+import { materialsPath, notePath } from "@/campaign/notes/noteActions";
 import { formatBytes } from "@/campaign/notes/noteTree";
 import {
   addFiles,
@@ -99,7 +99,7 @@ export function GmNotes({
   const selected = notes?.find(({ id }) => id === noteId) ?? null;
 
   const open = (id: string | null) =>
-    navigate(id ? notePath(campaignId, id) : `/campaigns/${campaignId}/notes`);
+    navigate(id ? notePath(campaignId, id) : materialsPath(campaignId));
   /** New things go into the folder or note, or beside the picture, that is meant. */
   const holderOf = (id: string | null | undefined) => {
     const note = notes?.find((other) => other.id === id);
@@ -166,7 +166,7 @@ export function GmNotes({
       addNote(holderOf(noteId), "", text.slice(0, MAX_NOTE_TEXT)),
   });
 
-  if (!notes) return <EmberwakeLoader label="Wczytywanie notatek…" />;
+  if (!notes) return <EmberwakeLoader label="Wczytywanie materiałów…" />;
 
   const pickFiles = (kind?: AddFileKind, into?: string | null) => {
     const input = inputRef.current;
@@ -184,7 +184,7 @@ export function GmNotes({
 
   return (
     <main className={s.page} data-open={selected ? true : undefined}>
-      <h1 className={s.srOnly}>Notatki: {view.name}</h1>
+      <h1 className={s.srOnly}>Materiały: {view.name}</h1>
       <input
         ref={inputRef}
         type="file"
@@ -241,6 +241,9 @@ export function GmNotes({
           onRemove={setRemoving}
           onDuplicate={duplicate}
           onMove={setMoving}
+          onRename={(note, title) =>
+            editNotes(campaignId, { type: "update", id: note.id, title })
+          }
           onRetryUpload={(id) => retryUpload(campaignId, id)}
           onDismissUpload={(id) => dismissUpload(campaignId, id)}
         />
@@ -304,7 +307,7 @@ export function GmNotes({
               Upuść, żeby dodać do: <strong>{targetTitle}</strong>
             </>
           ) : (
-            "Upuść, żeby dodać do notatek"
+            "Upuść, żeby dodać do materiałów"
           )}
         </div>
       ) : null}

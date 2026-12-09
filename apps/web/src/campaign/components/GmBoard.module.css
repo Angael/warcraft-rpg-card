@@ -52,34 +52,49 @@
   opacity: 0;
 }
 
-/* The edge of the table. */
-.edge {
+/* The edge of the table: what else lies on it, then the heading of the panel under it. */
+.tableEnd:not(:empty) {
+  padding-top: 40px;
+}
+.edgeHead {
+  margin-top: 40px;
+}
+.edgeHead {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px 8px;
-  padding: 24px 2px 2px;
+  gap: 2px 10px;
+  padding: 16px 16px 4px;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: var(--bg-inset);
   color: var(--text-muted);
 }
 .title {
   margin: 0;
-  font-size: var(--fs-md);
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--text);
 }
 .note {
   font-size: var(--fs-sm);
 }
-.edge::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  margin-left: 4px;
-  background: var(--border-strong);
-}
-.edge[data-target],
-.edge[data-target] .title {
+.edge[data-target] .edgeHead {
+  border-color: var(--tone-accent);
   color: var(--text);
+}
+/* flow-root: the first row's gap stays inside the panel. Nothing here changes where rows are measured. */
+.underBody {
+  display: flow-root;
+  padding: 0 12px 14px;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 var(--r-card) var(--r-card);
+  background: var(--bg-inset);
+}
+.benchEnd:not(:empty) {
+  margin-top: 28px;
 }
 
 .overlay {

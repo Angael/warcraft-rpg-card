@@ -423,3 +423,41 @@ test("an invite shows the table before signing in, and nothing private", async (
   await gm.request(`campaigns/${id}/invite`, "POST");
   expect((await app.request(`/api/${join}`)).status).toBe(404);
 });
+
+test("the GM sets the campaign's picture; members and invitees see it, nobody else", async () => {
+  const { app, gm, ala, stranger, id } = await table();
+  const png = Buffer.from("\x89PNG\r\n\x1a\n0000 cover", "latin1");
+  const put = (who: { headers: Record<string, string> }, body: Uint8Array) =>
+    app.request(`/api/campaigns/${id}/cover`, {
+      method: "PUT",
+      headers: who.headers,
+      body,
+    });
+  expect((await put(ala, png)).status).toBe(403);
+  expect((await put(gm, Buffer.from("<svg></svg>"))).status).toBe(415);
+  const view = (await (await put(gm, png)).json()) as CampaignView;
+  expect(view.coverUrl).toMatch(new RegExp(`^/api/campaigns/${id}/cover\\?v=`));
+
+  const asAla = await app.request(view.coverUrl ?? "", {
+    headers: ala.headers,
+  });
+  expect(asAla.headers.get("content-type")).toBe("image/png");
+  expect(Buffer.from(await asAla.arrayBuffer())).toEqual(png);
+  expect((await stranger.request(`campaigns/${id}/cover`)).status).toBe(404);
+
+  const list = (await (
+    await ala.request("campaigns")
+  ).json()) as CampaignSummary[];
+  expect(list[0]?.coverUrl).toBe(view.coverUrl);
+  const invite = (await (
+    await app.request(`/api/campaigns/invites/${view.inviteCode}`)
+  ).json()) as CampaignInvite;
+  expect(invite.coverUrl).toMatch(/^\/api\/campaigns\/invites\/.+\/cover\?v=/);
+  expect((await app.request(invite.coverUrl ?? "")).status).toBe(200);
+
+  const removed = (await (
+    await gm.request(`campaigns/${id}/cover`, "DELETE")
+  ).json()) as CampaignView;
+  expect(removed.coverUrl).toBeUndefined();
+  expect((await ala.request(`campaigns/${id}/cover`)).status).toBe(404);
+});

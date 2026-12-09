@@ -5,8 +5,9 @@
  * The GM starts and ends combat, passes turns, edits resources, prepares creatures, gives statuses and can
  * look at the page as players see it; a player ends their own turn and sets their own initiative.
  * Players also get everything the GM has shown them ("Na stole"), with or without a fight: above the order between
- * fights, under it during one; `/campaigns/:id/notes/:noteId` is the same page with that thing open. The GM gets the
- * table and a strip of what lies under it, and drags things between the two (TableBoard).
+ * fights, under it during one; `/campaigns/:id/materials/:noteId` is the same page with that thing open. The GM gets the
+ * board in two parts: "na stole" (the order of play, then the materials the players see) and one "Pod stołem" panel
+ * (hidden creatures, then hidden materials); materials are dragged between the two (TableBoard, portaled into GmBoard).
  * To the GM that address is their notes (GmNotes).
  * Use in: App routes. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
  * is done once in a while: invites, removing, leaving (CampaignSettingsPage).
@@ -50,6 +51,8 @@ import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
 import { GmNotes } from "./GmNotes";
 import s from "./campaigns.module.css";
+
+type TableSlots = { on: HTMLElement | null; under: HTMLElement | null };
 
 type Send = (action: CampaignAction) => Promise<boolean>;
 
@@ -162,9 +165,12 @@ function CampaignContent({
   campaign: LiveCampaign;
   /** GM only. */
   onPreview: () => void;
-  /** What lies on the table: above the order for players between fights, otherwise under it. */
-  table?: ReactNode;
+  /** What lies on the table: above the order for players between fights, otherwise under it. The GM's goes into the
+   * board's places (on the table, in the panel under it). */
+  table?: ReactNode | ((slots: TableSlots) => ReactNode);
 }) {
+  const [onSlot, setOnSlot] = useState<HTMLDivElement | null>(null);
+  const [underSlot, setUnderSlot] = useState<HTMLDivElement | null>(null);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [failed, setFailed] = useState(false);
   const { combat, participants, bench } = view.state;
@@ -239,14 +245,17 @@ function CampaignContent({
               <Eye size={18} />
             </IconButton>
           ) : null}
-          <IconButton
-            size={40}
-            tooltip="Ustawienia kampanii"
-            component={Link}
-            to={settingsUrl}
-          >
-            <Settings size={18} />
-          </IconButton>
+          {/* The GM has Ustawienia as a tab in the top bar. */}
+          {isGm ? null : (
+            <IconButton
+              size={40}
+              tooltip="Ustawienia kampanii"
+              component={Link}
+              to={settingsUrl}
+            >
+              <Settings size={18} />
+            </IconButton>
+          )}
         </div>
       </header>
 
@@ -277,7 +286,7 @@ function CampaignContent({
         </EmptyState>
       )}
 
-      {tableFirst ? table : null}
+      {tableFirst && typeof table !== "function" ? table : null}
 
       {isGm ? (
         <GmBoard
@@ -290,6 +299,8 @@ function CampaignContent({
             void send({ type: "place", participantId, to, beforeId })
           }
           template={template}
+          tableEndRef={typeof table === "function" ? setOnSlot : undefined}
+          benchEndRef={typeof table === "function" ? setUnderSlot : undefined}
         />
       ) : participants.length ? (
         <div className={s.order}>
@@ -299,7 +310,11 @@ function CampaignContent({
         </div>
       ) : null}
 
-      {tableFirst ? null : table}
+      {tableFirst
+        ? null
+        : typeof table === "function"
+          ? table({ on: onSlot, under: underSlot })
+          : table}
 
       {dialog?.kind === "sheet" && openCharacter ? (
         <PartySheetDialog
@@ -365,9 +380,11 @@ function Handouts({
 function GmTable({
   campaignId,
   notes,
+  slots,
   openId,
   onOpen,
 }: {
+  slots: TableSlots;
   campaignId: string;
   notes: CampaignNote[];
   openId: string | null;
@@ -381,10 +398,11 @@ function GmTable({
       ...(drawing === undefined ? {} : { drawing }),
     });
   return (
-    <section className={s.handouts}>
+    <>
       <TableBoard
         campaignId={campaignId}
         notes={notes}
+        slots={slots}
         compact
         onOpen={({ id }) => onOpen(id)}
         onShare={share}
@@ -396,7 +414,7 @@ function GmTable({
         onOpen={onOpen}
         onShare={(note, shared) => share(note, shared)}
       />
-    </section>
+    </>
   );
 }
 
@@ -412,7 +430,7 @@ function CampaignScreen({
   useOpenMemberCharacter(view);
   const { notes } = useCampaignNotes(view);
   const isGm = view.role === "gm";
-  if (isGm && pathname.startsWith(`/campaigns/${view.id}/notes`))
+  if (isGm && pathname.startsWith(`/campaigns/${view.id}/materials`))
     return <GmNotes view={view} noteId={noteId} />;
   return (
     <main className={s.page}>
@@ -425,12 +443,15 @@ function CampaignScreen({
         onPreview={() => setPreview(true)}
         table={
           !notes ? null : isGm && !preview ? (
-            <GmTable
-              campaignId={view.id}
-              notes={notes}
-              openId={previewNoteId}
-              onOpen={setPreviewNoteId}
-            />
+            (slots: TableSlots) => (
+              <GmTable
+                slots={slots}
+                campaignId={view.id}
+                notes={notes}
+                openId={previewNoteId}
+                onOpen={setPreviewNoteId}
+              />
+            )
           ) : (
             <Handouts
               campaignId={view.id}

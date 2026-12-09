@@ -2,6 +2,8 @@
  * Why: the GM's table of materials: what lies on the table (the players see it) and what waits under it. A tile dragged
  * from under the table onto it is shown to the players (a picture with its drawing), dragged back it is hidden again. The
  * eye on every tile does the same by click or keyboard.
+ * With `slots` the two zones are portaled into places on the GM's board (on the table / in the "Pod stołem" panel): the
+ * DOM is there, the drag context stays this one, apart from the board's own.
  * Use in: the GM's table page (`compact`: a strip under the table) and the GM's notes overview. Keep out: what an edit
  * does (callers pass `onShare`, which sends a `share` NoteEdit) and what players get (`notesForPlayers`).
  */
@@ -19,6 +21,7 @@ import {
 import { type CampaignNote, notesForPlayers } from "@wrpg/campaign";
 import { Eye, EyeOff } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import { createPortal } from "react-dom";
 import { noteThumbUrl } from "../notesApi";
 import { HandoutGallery } from "./HandoutGallery";
 import { NoteKindIcon } from "./NoteKindIcon";
@@ -36,8 +39,10 @@ function DropZone({
   hint,
   icon,
   from,
+  className,
   children,
 }: {
+  className?: string;
   zone: Zone;
   /** Where the tile being dragged lies now. */
   from: Zone | null;
@@ -51,7 +56,12 @@ function DropZone({
   return (
     <section
       ref={setNodeRef}
-      className={cx(s.zone, isTarget && s.target, isTarget && isOver && s.over)}
+      className={cx(
+        s.zone,
+        className,
+        isTarget && s.target,
+        isTarget && isOver && s.over,
+      )}
       aria-label={title}
     >
       <header className={s.head}>
@@ -72,9 +82,12 @@ export function TableBoard({
   campaignId,
   notes,
   compact = false,
+  slots,
   onOpen,
   onShare,
 }: {
+  /** Where each zone goes instead of one column here. */
+  slots?: { on: HTMLElement | null; under: HTMLElement | null };
   campaignId: string;
   /** All the GM's notes. */
   notes: readonly CampaignNote[];
@@ -121,6 +134,65 @@ export function TableBoard({
     if (over.id === "under" && isShared) share(note, false);
   };
 
+  const onZone = (
+    <DropZone
+      className={slots ? s.onBoard : undefined}
+      zone="on"
+      title={compact ? "Materiały na stole" : "Na stole"}
+      hint={
+        onTable.length
+          ? "Gracze to widzą"
+          : "Przeciągnij tu coś spod stołu, a gracze to zobaczą"
+      }
+      icon={<Eye size={18} />}
+      from={from}
+    >
+      {onTable.length ? (
+        <HandoutGallery
+          campaignId={campaignId}
+          notes={onTable}
+          label="Materiały na stole"
+          onOpen={onOpen}
+          onShare={share}
+          isDraggable
+          size={compact ? "small" : "normal"}
+        />
+      ) : (
+        <div className={s.empty}>Stół jest pusty</div>
+      )}
+    </DropZone>
+  );
+  const underZone = (
+    <DropZone
+      className={slots ? s.inPanel : undefined}
+      zone="under"
+      title={
+        slots ? "Materiały" : compact ? "Materiały pod stołem" : "Pod stołem"
+      }
+      hint={
+        under.length
+          ? slots
+            ? "Przeciągnij na stół albo kliknij oko"
+            : "Gracze tego nie widzą. Przeciągnij na stół albo kliknij oko"
+          : "Wszystko leży na stole"
+      }
+      icon={slots ? null : <EyeOff size={18} />}
+      from={from}
+    >
+      {under.length ? (
+        <HandoutGallery
+          campaignId={campaignId}
+          notes={under}
+          label="Materiały pod stołem"
+          onOpen={onOpen}
+          onShare={share}
+          isDraggable
+          size={compact ? "small" : "normal"}
+        />
+      ) : null}
+    </DropZone>
+  );
+
   return (
     <DndContext
       sensors={sensors}
@@ -128,58 +200,17 @@ export function TableBoard({
       onDragCancel={() => setDraggedId(null)}
       onDragEnd={onDragEnd}
     >
-      <div className={cx(s.board, compact && s.compact)}>
-        <DropZone
-          zone="on"
-          title={compact ? "Materiały na stole" : "Na stole"}
-          hint={
-            onTable.length
-              ? "Gracze to widzą"
-              : "Przeciągnij tu coś spod stołu, a gracze to zobaczą"
-          }
-          icon={<Eye size={18} />}
-          from={from}
-        >
-          {onTable.length ? (
-            <HandoutGallery
-              campaignId={campaignId}
-              notes={onTable}
-              label="Materiały na stole"
-              onOpen={onOpen}
-              onShare={share}
-              isDraggable
-              size={compact ? "small" : "normal"}
-            />
-          ) : (
-            <div className={s.empty}>Stół jest pusty</div>
-          )}
-        </DropZone>
-        {under.length || compact ? (
-          <DropZone
-            zone="under"
-            title={compact ? "Materiały pod stołem" : "Pod stołem"}
-            hint={
-              under.length
-                ? "Gracze tego nie widzą. Przeciągnij na stół albo kliknij oko"
-                : "Wszystko leży na stole"
-            }
-            icon={<EyeOff size={18} />}
-            from={from}
-          >
-            {under.length ? (
-              <HandoutGallery
-                campaignId={campaignId}
-                notes={under}
-                label="Materiały pod stołem"
-                onOpen={onOpen}
-                onShare={share}
-                isDraggable
-                size={compact ? "small" : "normal"}
-              />
-            ) : null}
-          </DropZone>
-        ) : null}
-      </div>
+      {slots ? (
+        <>
+          {slots.on ? createPortal(onZone, slots.on) : null}
+          {slots.under ? createPortal(underZone, slots.under) : null}
+        </>
+      ) : (
+        <div className={cx(s.board, compact && s.compact)}>
+          {onZone}
+          {under.length || compact ? underZone : null}
+        </div>
+      )}
       <DragOverlay dropAnimation={null}>
         {dragged ? (
           <div className={s.ghost}>

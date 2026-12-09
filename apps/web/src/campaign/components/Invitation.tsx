@@ -1,7 +1,7 @@
 /**
  * Why: what an invited player sees first: the game's name and the table itself. The party already sits there and the
- * last seat is theirs, with their character in it before they click anything. Choosing another one below moves it
- * into the seat.
+ * last seat is theirs, with their character in it before they click anything. The campaign's picture, if it has one,
+ * is the background. Choosing another character in the picker moves it into the seat.
  * Use in: JoinCampaignPage. Keep out: sign-in, saving, joining (the page passes the action).
  */
 import { HERO_ART, RACE_ART } from "@/components/shared/handbookArt";
@@ -31,17 +31,24 @@ function Face({ name, raceId, characterImageUrl }: InviteCharacter) {
 export function Invitation({
   invite,
   seated,
+  picker,
   children,
 }: {
   invite: CampaignInvite;
   /** The player's character; none = an empty chair. */
   seated?: InviteCharacter;
+  /** Choosing who sits in the player's seat (JoinCharacterPicker), above the button. */
+  picker?: ReactNode;
   /** The button and what to know before pressing it. */
   children: ReactNode;
 }) {
   return (
     <section className={s.invitation} aria-labelledby="invite-title">
-      <img className={s.art} src={artOf(invite.name)} alt="" />
+      <img
+        className={s.art}
+        src={invite.coverUrl ?? artOf(invite.name)}
+        alt=""
+      />
       <div className={s.scrim} />
       <div className={s.content}>
         <header className={s.head}>
@@ -67,6 +74,7 @@ export function Invitation({
             <span className={s.name}>{seated?.name ?? "Twoje miejsce"}</span>
           </li>
         </ul>
+        {picker ? <div className={s.picker}>{picker}</div> : null}
         <div className={s.action}>{children}</div>
       </div>
     </section>

@@ -1,7 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Copy, Download, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { Button, Menu, MenuDivider, MenuItem, MenuLabel } from "../index";
+import {
+  Button,
+  Menu,
+  MenuDivider,
+  MenuItem,
+  MenuItemMore,
+  MenuLabel,
+  MenuRow,
+  MenuSub,
+} from "../index";
 
 const meta = { title: "Overlays/Menu" } satisfies Meta;
 export default meta;
@@ -9,6 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 function Demo({ loading }: { loading?: boolean }) {
   const [opened, setOpened] = useState(true);
+  const [more, setMore] = useState(false);
   return (
     <Menu
       opened={opened}
@@ -18,6 +28,21 @@ function Demo({ loading }: { loading?: boolean }) {
       <MenuItem leftSection={<Download size={15} />} onSelect={() => {}}>
         Eksportuj
       </MenuItem>
+      <MenuRow>
+        <MenuItem onSelect={() => {}}>Thrall</MenuItem>
+        <MenuItemMore
+          label="Więcej: Thrall"
+          expanded={more}
+          onToggle={() => setMore(!more)}
+        />
+      </MenuRow>
+      {more ? (
+        <MenuSub>
+          <MenuItem leftSection={<Download size={15} />} onSelect={() => {}}>
+            Eksportuj do JSON
+          </MenuItem>
+        </MenuSub>
+      ) : null}
       <MenuDivider />
       <MenuLabel>Więcej</MenuLabel>
       <MenuItem

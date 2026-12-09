@@ -44,7 +44,7 @@ export default defineConfig({
     {
       command: ci
         ? `pnpm exec vite build && pnpm exec vite preview --port ${port} --strictPort`
-        : `pnpm exec vite --port ${port} --strictPort`,
+        : `pnpm exec vite --port ${port} --strictPort --bypass-lock`,
       env: { API_URL: apiURL },
       url: baseURL,
       timeout: 240_000,

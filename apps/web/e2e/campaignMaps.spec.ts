@@ -40,7 +40,7 @@ test("the GM draws a route on a map and shares it with or without the drawing", 
           path: `${SHOTS}/${testInfo.project.name}-${name}.png`,
         })
       : null;
-  await gm.getByRole("link", { name: "Notatki", exact: true }).click();
+  await gm.getByRole("link", { name: "Materiały", exact: true }).click();
   await gm.locator("input[type=file]").setInputFiles(MAP);
   const picture = gm.getByRole("img", { name: MAP_TITLE });
   await loaded(picture);
@@ -71,9 +71,8 @@ test("the GM draws a route on a map and shares it with or without the drawing", 
 
   // Shown with the drawing: the player sees the arrow, and what the GM adds, live.
   await player.goto("/info");
+  // A drawn-on picture is shown with its drawing.
   await button(gm, "Pokaż graczom").click();
-  await shot(gm, "share-menu");
-  await gm.getByRole("menuitem", { name: "Z rysunkami" }).click();
   await player.getByRole("button", { name: /Marek pokazuje/ }).click();
   const viewer = player.getByRole("dialog", { name: MAP_TITLE });
   await loaded(viewer.getByRole("img", { name: MAP_TITLE }));
@@ -88,9 +87,11 @@ test("the GM draws a route on a map and shares it with or without the drawing", 
   await shot(gm, "gm-shared");
 
   // Without it: the same picture, nothing drawn on it.
-  await gm.getByRole("switch", { name: "Z rysunkami" }).uncheck();
+  await button(gm, "Więcej").click();
+  await gm.getByRole("menuitem", { name: "Pokazuj bez rysunków" }).click();
   await expect(seen).toHaveCount(0);
   await expect(viewer.getByRole("img", { name: MAP_TITLE })).toBeVisible();
-  await gm.getByRole("switch", { name: "Z rysunkami" }).check();
+  await button(gm, "Więcej").click();
+  await gm.getByRole("menuitem", { name: "Pokazuj z rysunkami" }).click();
   await expect(seen).toHaveCount(3);
 });

@@ -1,14 +1,18 @@
 /**
  * Why: "Twoje gry" on `/`: the one place to pick what to play. Every character (the active local one plus cloud
  * saves, each with the campaign it plays in) and every campaign the user runs as game master, side by side;
- * plus creating a character, importing one and creating a campaign. Signed out it offers Google sign-in;
+ * the grid ends with two dashed cards, one per role: "Nowa postać" (as a player) and "Nowa kampania" (as a GM, in a
+ * dialog). Characters and campaigns are deleted from their cards. Signed out it offers Google sign-in;
  * right after signing in it briefly confirms who is signed in (sign-out lives in AppMenu).
- * Use in: HomePage. Cards are CharacterCard / GmCampaignTile; confirms are ResponsiveDialog.
+ * Use in: HomePage. Cards are CharacterCard / GmCampaignTile; deletes ask in ConfirmDialog.
  * Keep out: the sheet chrome (top bar character menu lives in components/shell).
  */
 import { analytics } from "@/analytics";
-import { useCampaignList } from "@/campaign/campaignStore";
+import { campaignApi } from "@/campaign/campaignApi";
+import { refreshCampaignList, useCampaignList } from "@/campaign/campaignStore";
+import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
 import { GmCampaignTile } from "@/campaign/components/GmCampaignTile";
+import { NewCampaignDialog } from "@/campaign/components/NewCampaignDialog";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { useResetCharacter } from "@/components/shell/useResetCharacter";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
@@ -20,8 +24,9 @@ import {
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { takeJustSignedIn, useAuthStore } from "@/store/useAuthStore";
-import { Button, EmptyState, Group, PlainButton, Stack, Text } from "@/ui";
-import { Crown, Plus, ShieldCheck, Upload, UserRound } from "lucide-react";
+import { AddCard, Button, Group, Stack, Text } from "@/ui";
+import type { CampaignSummary } from "@wrpg/campaign";
+import { Crown, Plus, ShieldCheck, Upload } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AccountBanner } from "./AccountBanner";
@@ -49,10 +54,15 @@ export function GamesRoster() {
 
   const [error, setError] = useState<string | null>(null);
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
-  const [deleteConfirm, setDeleteConfirm] = useState<CharacterMeta | null>(
-    null,
-  );
-  const [deleting, setDeleting] = useState(false);
+  /** The character to delete: a cloud save, or the open one (`current`). */
+  const [deleteConfirm, setDeleteConfirm] = useState<{
+    name: string;
+    slug: string | null;
+    current: boolean;
+  } | null>(null);
+  const [campaignToDelete, setCampaignToDelete] =
+    useState<CampaignSummary | null>(null);
+  const [newCampaign, setNewCampaign] = useState(false);
   const characterImport = useCharacterImport();
   const campaigns = useCampaignList().list;
   const [welcome, setWelcome] = useState(takeJustSignedIn);
@@ -120,16 +130,26 @@ export function GamesRoster() {
     else setResetConfirm(true);
   };
 
-  const handleDelete = async () => {
-    if (!user || !deleteConfirm) return;
-    setDeleting(true);
-    await deleteCharacter(deleteConfirm.slug);
+  const handleDelete = async ({
+    slug,
+    current,
+  }: { slug: string | null; current: boolean }) => {
+    if (slug && user) await deleteCharacter(slug);
+    // The open character goes from this browser too, so it is not saved again.
+    if (current) useCharacterStore.getState().resetCharacter();
     analytics.track("character_deleted");
-    setDeleting(false);
-    setDeleteConfirm(null);
   };
 
-  const hasAny = showCurrent || others.length > 0 || gmCampaigns.length > 0;
+  const handleDeleteCampaign = async (campaign: CampaignSummary) => {
+    setError(null);
+    try {
+      await campaignApi.remove(campaign.id);
+    } catch {
+      setError(`Nie udało się usunąć kampanii ${campaign.name}.`);
+    }
+    await refreshCampaignList();
+  };
+
   // One settled state instead of empty → cloud loader → list: hold a skeleton until auth resolves and,
   // when signed in, the first cloud listing for this user has landed.
   const isResolving =
@@ -155,16 +175,6 @@ export function GamesRoster() {
           >
             Importuj postać
           </Button>
-          {user ? (
-            <Button
-              variant="subtle"
-              size="compact-md"
-              leftSection={<Crown size={14} />}
-              onClick={() => navigate("/campaigns")}
-            >
-              Nowa kampania
-            </Button>
-          ) : null}
         </Group>
       </header>
 
@@ -193,13 +203,14 @@ export function GamesRoster() {
           <div className={classes.skeleton} />
           <div className={classes.skeleton} />
         </div>
-      ) : hasAny ? (
+      ) : (
         <div className={`${classes.grid} ${classes.reveal}`}>
           {gmCampaigns.map((campaign) => (
             <GmCampaignTile
               key={campaign.id}
               campaign={campaign}
               onOpen={() => navigate(`/campaigns/${campaign.id}`)}
+              onDelete={() => setCampaignToDelete(campaign)}
             />
           ))}
           {showCurrent ? (
@@ -214,6 +225,13 @@ export function GamesRoster() {
               isCurrent
               disabled={isBusy}
               onSelect={openSheet}
+              onDelete={() =>
+                setDeleteConfirm({
+                  name: character.name,
+                  slug: currentMeta ? currentMeta.slug : null,
+                  current: true,
+                })
+              }
             />
           ) : null}
           {others.map((meta) => (
@@ -229,35 +247,44 @@ export function GamesRoster() {
               isLoading={loadingSlug === meta.slug}
               disabled={isBusy}
               onSelect={() => void handleSelectCloud(meta)}
-              onDelete={() => setDeleteConfirm(meta)}
+              onDelete={() =>
+                setDeleteConfirm({
+                  name: meta.name,
+                  slug: meta.slug,
+                  current: false,
+                })
+              }
             />
           ))}
-          <PlainButton
-            className={classes.newCard}
-            onClick={handleNew}
-            disabled={isBusy}
-          >
-            <span className={classes.newIcon} aria-hidden="true">
-              <Plus size={22} />
-            </span>
-            <span className={classes.newLabel}>Nowa postać</span>
-            <span className={classes.newHint}>Otwórz kreator postaci</span>
-          </PlainButton>
+          <div className={classes.addRow}>
+            <AddCard
+              compact
+              audience="Jako gracz"
+              label="Nowa postać"
+              hint="Otwórz kreator postaci"
+              icon={<Plus size={22} />}
+              onClick={handleNew}
+              disabled={isBusy}
+            />
+            {cloudEnabled ? (
+              <AddCard
+                compact
+                audience="Jako mistrz gry"
+                label="Nowa kampania"
+                hint={
+                  user
+                    ? "Zaproś graczy i poprowadź walkę"
+                    : "Wymaga logowania przez Google"
+                }
+                icon={<Crown size={22} />}
+                onClick={() =>
+                  user ? setNewCampaign(true) : void signInWithGoogle()
+                }
+                disabled={isBusy}
+              />
+            ) : null}
+          </div>
         </div>
-      ) : (
-        <EmptyState
-          framed
-          className={classes.reveal}
-          icon={<UserRound size={28} />}
-          title="Twoja drużyna jest pusta"
-          action={
-            <Button leftSection={<Plus size={16} />} onClick={handleNew}>
-              Stwórz postać
-            </Button>
-          }
-        >
-          Stwórz bohatera w kreatorze albo zaimportuj plik postaci.
-        </EmptyState>
       )}
 
       {error || characterImport.error ? (
@@ -268,34 +295,42 @@ export function GamesRoster() {
 
       {characterImport.element}
 
-      <ResponsiveDialog
-        size="sm"
-        opened={deleteConfirm !== null}
-        onClose={() => setDeleteConfirm(null)}
-        title="Usuń postać z chmury"
-      >
-        <Stack gap="md">
-          <Text size="sm">
-            Czy na pewno chcesz usunąć postać{" "}
-            <Text as="span" weight="bold">
-              {deleteConfirm?.name}
-            </Text>{" "}
-            z chmury? Tej operacji nie można cofnąć.
+      {deleteConfirm ? (
+        <ConfirmDialog
+          title="Usuń postać"
+          confirm="Usuń"
+          onConfirm={() => void handleDelete(deleteConfirm)}
+          onClose={() => setDeleteConfirm(null)}
+        >
+          Czy na pewno chcesz usunąć postać{" "}
+          <Text as="span" weight="bold">
+            {deleteConfirm.name || "bez imienia"}
           </Text>
-          <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" onClick={() => setDeleteConfirm(null)}>
-              Anuluj
-            </Button>
-            <Button
-              tone="danger"
-              loading={deleting}
-              onClick={() => void handleDelete()}
-            >
-              Usuń
-            </Button>
-          </Group>
-        </Stack>
-      </ResponsiveDialog>
+          {deleteConfirm.slug ? " z chmury" : " z tej przeglądarki"}? Tej
+          operacji nie można cofnąć.
+        </ConfirmDialog>
+      ) : null}
+
+      {campaignToDelete ? (
+        <ConfirmDialog
+          title="Usuń kampanię"
+          confirm="Usuń kampanię"
+          onConfirm={() => void handleDeleteCampaign(campaignToDelete)}
+          onClose={() => setCampaignToDelete(null)}
+        >
+          Kampania{" "}
+          <Text as="span" weight="bold">
+            {campaignToDelete.name}
+          </Text>{" "}
+          zniknie razem z notatkami i plikami. Postacie graczy zostaną, ale
+          wyjdą z kampanii. Tej operacji nie można cofnąć.
+        </ConfirmDialog>
+      ) : null}
+
+      <NewCampaignDialog
+        opened={newCampaign}
+        onClose={() => setNewCampaign(false)}
+      />
 
       <ResponsiveDialog
         size="sm"

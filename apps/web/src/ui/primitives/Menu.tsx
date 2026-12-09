@@ -2,6 +2,7 @@
  * Why: a dropdown of actions under a button. Click, Enter or ↓ opens it; arrows, Home/End and the first letters move
  * between items; Esc, Tab or a press outside closes it and gives focus back to the trigger.
  * Use in: a handful of rare actions behind one trigger (character switcher). Group them with MenuLabel/MenuDivider.
+ * A row's own rare actions fold behind a "⋯" (MenuRow + MenuItemMore) and open under it, indented (MenuSub).
  * Keep out: forms and editors (Popover), picking a value (Select), hints (Tooltip).
  */
 import {
@@ -24,6 +25,7 @@ import {
   useRole,
   useTypeahead,
 } from "@floating-ui/react";
+import { MoreHorizontal } from "lucide-react";
 import {
   type ReactElement,
   type ReactNode,
@@ -189,6 +191,48 @@ export function MenuItem({
       <span className={s.itemLabel}>{children}</span>
     </button>
   );
+}
+
+/** An item and its "⋯" side by side (MenuItem first, MenuItemMore second). */
+export function MenuRow({ children }: { children: ReactNode }) {
+  return <div className={s.row}>{children}</div>;
+}
+
+/** The "⋯" of a MenuRow: shows or hides that row's MenuSub. The menu stays open. */
+export function MenuItemMore({
+  label,
+  expanded,
+  onToggle,
+}: {
+  /** Accessible name, e.g. "Więcej: Thrall". */
+  label: string;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  const menu = useContext(MenuContext);
+  const { ref, index } = useListItem({ label: null });
+  if (!menu) throw new Error("MenuItemMore must be inside Menu");
+  return (
+    <button
+      ref={ref}
+      type="button"
+      role="menuitem"
+      aria-label={label}
+      aria-expanded={expanded}
+      tabIndex={menu.activeIndex === index ? 0 : -1}
+      {...menu.getItemProps({
+        className: cx(s.item, s.more),
+        onClick: onToggle,
+      })}
+    >
+      <MoreHorizontal size={16} aria-hidden />
+    </button>
+  );
+}
+
+/** The actions a MenuItemMore opens, indented under their row. */
+export function MenuSub({ children }: { children: ReactNode }) {
+  return <div className={s.sub}>{children}</div>;
 }
 
 /** Names the items below it, or states a fact about them (the signed-in account). */

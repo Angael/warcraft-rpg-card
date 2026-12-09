@@ -63,6 +63,31 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .row {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+  }
+  .row > .item:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+  .more {
+    flex: none;
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+    color: var(--text-muted);
+  }
+  .more[aria-expanded="true"] {
+    color: var(--text);
+    background: var(--bg-inset);
+  }
+  .sub {
+    margin: 0 0 4px 22px;
+    padding-left: 8px;
+    border-left: 1px solid var(--border);
+  }
   .label {
     display: flex;
     align-items: center;

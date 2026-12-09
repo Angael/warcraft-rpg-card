@@ -23,6 +23,8 @@ export interface CampaignRow {
   invite_code: string;
   state: string;
   version: number;
+  /** Token of the campaign's picture (changes with each new one); null = none. */
+  cover: string | null;
 }
 
 export interface CampaignCharacterRow {
@@ -47,6 +49,11 @@ export function campaignQueries(db: Database) {
     version INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
   )`);
+  const campaignColumns = db
+    .query<{ name: string }, []>("PRAGMA table_info(campaigns)")
+    .all();
+  if (!campaignColumns.some(({ name }) => name === "cover"))
+    db.run("ALTER TABLE campaigns ADD COLUMN cover TEXT");
   db.run(`CREATE TABLE IF NOT EXISTS campaign_characters (
     user_id INTEGER NOT NULL,
     slug TEXT NOT NULL,
@@ -78,7 +85,7 @@ export function campaignQueries(db: Database) {
     ON CONFLICT(user_id, slug, field) DO UPDATE SET value = excluded.value, rev = excluded.rev
   `);
 
-  const SELECT = `SELECT c.id, c.name, c.gm_user_id, u.name AS gm_name, c.invite_code, c.state, c.version
+  const SELECT = `SELECT c.id, c.name, c.gm_user_id, u.name AS gm_name, c.invite_code, c.state, c.version, c.cover
     FROM campaigns c JOIN users u ON u.id = c.gm_user_id`;
   const byIdStmt = db.query<CampaignRow, [string]>(`${SELECT} WHERE c.id = ?`);
   const byInviteStmt = db.query<CampaignRow, [string]>(
@@ -100,6 +107,9 @@ export function campaignQueries(db: Database) {
   );
   const renameStmt = db.query<unknown, [string, string]>(
     "UPDATE campaigns SET name = ?, version = version + 1 WHERE id = ?",
+  );
+  const coverStmt = db.query<unknown, [string | null, string]>(
+    "UPDATE campaigns SET cover = ?, version = version + 1 WHERE id = ?",
   );
   const inviteStmt = db.query<unknown, [string, string]>(
     "UPDATE campaigns SET invite_code = ?, version = version + 1 WHERE id = ?",
@@ -198,6 +208,10 @@ export function campaignQueries(db: Database) {
     },
     renameCampaign: (id: string, name: string) => {
       renameStmt.run(name, id);
+    },
+    /** `token` names the new picture (null: no picture). */
+    setCampaignCover: (id: string, token: string | null) => {
+      coverStmt.run(token, id);
     },
     replaceInvite: (id: string) => {
       inviteStmt.run(newInviteCode(), id);

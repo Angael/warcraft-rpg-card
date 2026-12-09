@@ -1,8 +1,8 @@
 /**
  * Why: app root: Mantine theme, router and the page frame. Routes: `/` character list + handbook entry,
  * sheet tabs (/info, /battle, /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create`
- * wizard, `/wiki/*` handbook (lazy chunk), `/campaigns`, `/campaigns/:id`, `/campaigns/:id/notes/:noteId?`,
- * `/campaigns/:id/settings` and `/join/:code`
+ * wizard, `/wiki/*` handbook (lazy chunk), `/campaigns`, `/campaigns/:id`, `/campaigns/:id/materials/:noteId?` (old `/notes/` addresses redirect),
+ * `/campaigns/:id/start` (invite link after creating), `/campaigns/:id/settings` and `/join/:code`
  * (invite link) campaigns (lazy),
  * `/admin` every player's characters (admins only, lazy). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
  * every route so they never remount between sections.
@@ -35,8 +35,20 @@ import {
   Routes,
   useLocation,
   useNavigate,
+  useParams,
 } from "react-router";
 import classes from "./App.module.css";
+
+/** The GM's notes became "Materiały": links to the old address still work. */
+function OldNotesRedirect() {
+  const { id = "", noteId } = useParams();
+  return (
+    <Navigate
+      to={`/campaigns/${id}/materials${noteId ? `/${noteId}` : ""}`}
+      replace
+    />
+  );
+}
 
 const loadWikiRoutes = () => import("@/wiki/WikiRoutes");
 const loadSheetView = () => import("@/components/shell/SheetView");
@@ -71,6 +83,11 @@ const CampaignsPage = lazy(() =>
 const CampaignPage = lazy(() =>
   import("@/pages/campaigns/CampaignPage").then((m) => ({
     default: m.CampaignPage,
+  })),
+);
+const CampaignStartPage = lazy(() =>
+  import("@/pages/campaigns/CampaignStartPage").then((m) => ({
+    default: m.CampaignStartPage,
   })),
 );
 const CampaignSettingsPage = lazy(() =>
@@ -207,9 +224,14 @@ function AppFrame() {
             { path: "/campaigns", page: <CampaignsPage /> },
             { path: "/campaigns/:id", page: <CampaignPage /> },
             {
-              path: "/campaigns/:id/notes/:noteId?",
+              path: "/campaigns/:id/materials/:noteId?",
               page: <CampaignPage />,
             },
+            {
+              path: "/campaigns/:id/notes/:noteId?",
+              page: <OldNotesRedirect />,
+            },
+            { path: "/campaigns/:id/start", page: <CampaignStartPage /> },
             {
               path: "/campaigns/:id/settings",
               page: <CampaignSettingsPage />,

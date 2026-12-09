@@ -40,6 +40,9 @@ function Demo({ uploads }: Pick<NotesTreeProps, "uploads">) {
           )
         }
         onMove={() => {}}
+        onRename={({ id }, title) =>
+          setNotes(applyNoteEdit(notes, { type: "update", id, title }, now))
+        }
         onRetryUpload={() => {}}
         onDismissUpload={() => {}}
       />

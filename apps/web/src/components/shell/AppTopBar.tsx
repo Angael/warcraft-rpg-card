@@ -2,7 +2,7 @@
  * Why: the one top bar for every route, mounted once in App so it never remounts between sections. It shows the
  * place you are in and nothing of the others: on the sheet its tabs, in the handbook and in campaigns only their
  * name. A player's campaign is a tab of their sheet ("Drużyna"), so there is never a campaign to pick; its GM sees the
- * campaign's name with its own tabs instead (the table, the notes). The app's icon leads to `/`, the portrait on the right opens the menu with every other place (AppMenu).
+ * campaign's name with its own tabs instead (the table, the materials, the settings). The app's icon leads to `/`, the portrait on the right opens the menu with every other place (AppMenu).
  * Away from the sheet a player with a character gets one link back to it; during a fight it says when their turn
  * comes and leads to battle mode. A GM in their campaign has no use for it and does not get it.
  * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), the character's name takes their place and the bar gains a second row, the
@@ -26,7 +26,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
 import { Tooltip, cx } from "@/ui";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import { NotebookText, ScrollText, Swords } from "lucide-react";
+import { NotebookText, ScrollText, Settings, Swords } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { AppMenu } from "./AppMenu";
@@ -141,9 +141,14 @@ export function AppTopBar() {
       ? [
           { path: `/campaigns/${shownCampaign.id}`, label: "Stół", end: true },
           {
-            path: `/campaigns/${shownCampaign.id}/notes`,
-            label: "Notatki",
+            path: `/campaigns/${shownCampaign.id}/materials`,
+            label: "Materiały",
             icon: NotebookText,
+          },
+          {
+            path: `/campaigns/${shownCampaign.id}/settings`,
+            label: "Ustawienia",
+            icon: Settings,
           },
         ]
       : [];

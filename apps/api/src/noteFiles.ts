@@ -1,6 +1,6 @@
 /**
  * Why: the pictures and files of the GM's notes on disk, beside the database and in the same volume: one folder per
- * campaign, `<note id>` for the file and `<note id>.thumb` for its small version. Big files (videos) are written as they
+ * campaign, `<note id>` for the file and `<note id>.thumb` for its small version, and `cover` for the campaign's picture. Big files (videos) are written as they
  * arrive, never held whole in memory.
  * Use in: campaignNotesRoutes.ts. Keep out: who may read them, and what is known about them (campaignNotesDb.ts).
  */
@@ -27,8 +27,18 @@ export function noteFiles(root: string) {
       variant === "thumb" ? `${noteId}.thumb` : noteId,
     );
   };
+  const coverPath = (campaignId: string) => join(folder(campaignId), "cover");
   return {
     path,
+    coverPath,
+    saveCover: async (campaignId: string, bytes: Uint8Array<ArrayBuffer>) => {
+      await mkdir(folder(campaignId), { recursive: true });
+      const target = coverPath(campaignId);
+      await Bun.write(`${target}.part`, bytes);
+      await rename(`${target}.part`, target);
+    },
+    removeCover: (campaignId: string) =>
+      rm(coverPath(campaignId), { force: true }),
     save: async (
       campaignId: string,
       noteId: string,

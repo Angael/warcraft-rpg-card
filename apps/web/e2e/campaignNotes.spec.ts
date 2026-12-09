@@ -7,7 +7,7 @@ const MAP = `${ART}paladyn_rycerz_srebrnej_dloni_06.avif`;
 const PORTRAIT = `${ART}paladyn_rycerz_srebrnej_dloni_05.avif`;
 const MAP_TITLE = "paladyn rycerz srebrnej dloni 06";
 
-const tree = (page: Page) => page.getByRole("tree", { name: "Notatki" });
+const tree = (page: Page) => page.getByRole("tree", { name: "Materiały" });
 const item = (page: Page, name: string) =>
   tree(page).getByRole("treeitem", { name, exact: true });
 const treeShape = (page: Page) =>
@@ -35,17 +35,16 @@ async function writeText(gm: Page, text: string) {
 const textOf = (gm: Page) => gm.getByLabel("Treść");
 
 async function openNotes(gm: Page) {
-  await gm.getByRole("link", { name: "Notatki", exact: true }).click();
+  await gm.getByRole("link", { name: "Materiały", exact: true }).click();
   await expect(gm.getByText("Upuść tu mapy i portrety")).toBeVisible();
 }
 
 /** Typing starts right after the click: the title must already be there for it. */
 async function addNote(gm: Page, title: string, text = "") {
   const isPhone = (gm.viewportSize()?.width ?? 0) < 992;
-  if (isPhone && !(await button(gm, "Dodaj").isVisible()))
-    await gm.getByRole("link", { name: "Wróć do notatek" }).click();
-  await button(gm, "Dodaj").click();
-  await gm.getByRole("menuitem", { name: "Notatka" }).click();
+  if (isPhone && !(await button(gm, "Nowa notatka").isVisible()))
+    await gm.getByRole("link", { name: "Wróć do materiałów" }).click();
+  await button(gm, "Nowa notatka").click();
   await gm.keyboard.type(title);
   await gm.keyboard.press("Enter");
   if (text) await gm.keyboard.type(text);
@@ -78,7 +77,7 @@ test("the GM shows a map and a text, and players get them where they are", async
   await expect(button(viewer, "Kopiuj obraz")).toBeVisible();
   await expect(button(viewer, "Schowaj przed graczami")).toHaveCount(0);
   // Hidden again: gone from under the player's eyes.
-  await button(gm, "Schowaj").click();
+  await button(gm, "Schowaj przed graczami").click();
   await expect(viewer).toHaveCount(0);
   await button(gm, "Pokaż graczom").click();
   await button(player, "Zamknij").click();
@@ -94,7 +93,7 @@ test("the GM shows a map and a text, and players get them where they are", async
   await expect(handouts.getByRole("listitem")).toHaveCount(2);
   await button(player, "Zamknij").click();
   await button(handouts, "List").click();
-  await expect(player).toHaveURL(/\/notes\//);
+  await expect(player).toHaveURL(/\/materials\//);
   const letter = player.getByRole("dialog", { name: "List" });
   await expect(letter).toContainText("Spotkajmy się o północy");
   // What the GM corrects, the player sees.
@@ -116,8 +115,10 @@ test("the GM shows a map and a text, and players get them where they are", async
   await expect(viewer).toBeVisible();
   await player.keyboard.press("Escape");
 
-  if (phone) await gm.getByRole("link", { name: "Wróć do notatek" }).click();
-  await gm.goto(`${gm.url().split("/notes")[0]}/notes`);
+  if (phone) await gm.getByRole("link", { name: "Wróć do materiałów" }).click();
+  // The old address still leads there.
+  await gm.goto(`${gm.url().split("/materials")[0]}/notes`);
+  await expect(gm).toHaveURL(/\/materials$/);
   await expect(
     gm.getByRole("list", { name: "Materiały na stole" }).getByRole("listitem"),
   ).toHaveCount(2);
@@ -186,17 +187,57 @@ test("notes are arranged by dragging and with the keyboard, and survive a reload
   await expect.poll(() => treeShape(gm)).toEqual(["1 Miasto"]);
 });
 
+test("several rows are picked and dragged into a folder; a right click renames", async ({
+  campaign: { gm },
+}, testInfo) => {
+  test.skip(testInfo.project.name === "phone", "a mouse and a keyboard");
+  await openNotes(gm);
+  for (const title of ["Miasto", "Karczma", "Wątki"]) await addNote(gm, title);
+  await button(gm, "Nowy folder").click();
+  await gm.keyboard.type("Akt");
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Miasto", "1 Karczma", "1 Wątki", "1 Akt"]);
+
+  // Click, Shift-click a range, Ctrl-click in and out again.
+  await item(gm, "Miasto").click();
+  await item(gm, "Karczma").click({ modifiers: ["Shift"] });
+  await item(gm, "Wątki").click({ modifiers: ["ControlOrMeta"] });
+  await item(gm, "Wątki").click({ modifiers: ["ControlOrMeta"] });
+  await expect(item(gm, "Karczma")).toHaveAttribute("aria-selected", "true");
+  await expect(item(gm, "Wątki")).toHaveAttribute("aria-selected", "false");
+  const from = await item(gm, "Karczma").boundingBox();
+  const to = await item(gm, "Akt").boundingBox();
+  if (!from || !to) throw new Error("No row");
+  await gm.mouse.move(from.x + 90, from.y + from.height / 2);
+  await gm.mouse.down();
+  await gm.mouse.move(from.x + 96, from.y + from.height / 2 + 10, {
+    steps: 3,
+  });
+  await gm.mouse.move(to.x + 90, to.y + to.height / 2, { steps: 8 });
+  await gm.mouse.up();
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Wątki", "1 Akt", "2 Miasto", "2 Karczma"]);
+
+  await item(gm, "Wątki").click({ button: "right" });
+  await gm.getByRole("menuitem", { name: "Zmień nazwę" }).click();
+  await gm.keyboard.type("Plotki");
+  await gm.keyboard.press("Enter");
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Plotki", "1 Akt", "2 Miasto", "2 Karczma"]);
+});
+
 test("folders hold notes, and anything is duplicated and moved from its menu", async ({
   campaign: { gm },
 }, testInfo) => {
   test.skip(testInfo.project.name === "phone", "the tree beside the note");
   await openNotes(gm);
-  await button(gm, "Dodaj").click();
-  await gm.getByRole("menuitem", { name: "Folder" }).click();
+  await button(gm, "Nowy folder").click();
   await gm.keyboard.type("Akt I");
   // With the folder open, a new note goes into it.
-  await button(gm, "Dodaj").click();
-  await gm.getByRole("menuitem", { name: "Notatka" }).click();
+  await button(gm, "Nowa notatka").click();
   await gm.keyboard.type("Port");
   await addNote(gm, "Wątki");
   await expect
@@ -342,14 +383,15 @@ test("the GM drags things onto the table and off it, and players read Markdown",
   );
 
   // The table page: both lie under the table; the map is dragged onto it.
-  await gm.goto(gm.url().split("/notes")[0]);
+  await gm.goto(gm.url().split("/materials")[0]);
   const under = gm.getByRole("list", { name: "Materiały pod stołem" });
   const onTable = gm.getByRole("region", { name: "Materiały na stole" });
   await expect(under.getByRole("listitem")).toHaveCount(2);
   const map = under.getByRole("listitem").filter({
     has: gm.getByRole("button", { name: MAP_TITLE, exact: true }),
   });
-  await map.scrollIntoViewIfNeeded();
+  // Both in sight: the table's strip lies above the "Pod stołem" panel.
+  await onTable.evaluate((zone) => zone.scrollIntoView({ block: "start" }));
   const from = await map.boundingBox();
   const to = await onTable.boundingBox();
   if (!from || !to) throw new Error("not laid out");

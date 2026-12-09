@@ -496,9 +496,7 @@ test("campaign settings", async ({ campaign: { gm, player } }) => {
     "Usuń kampanię",
   ).click();
   await expect(gm).toHaveURL(/\/campaigns$/);
-  await expect(
-    gm.getByText("Nie masz jeszcze kampanii", { exact: true }),
-  ).toBeVisible();
+  await expect(gm.getByRole("button", { name: /Nowa kampania/ })).toBeVisible();
   await expect(gm.getByRole("link", { name: renamed })).toHaveCount(0);
 });
 

@@ -7,9 +7,9 @@ import {
   Button,
   IconButton,
   Menu,
+  MenuDivider,
   MenuItem,
   PlainButton,
-  Switch,
   ZoomButton,
   ZoomControls,
   ZoomStage,
@@ -25,7 +25,6 @@ import {
 } from "@wrpg/campaign";
 import {
   ArrowLeft,
-  ChevronDown,
   Copy,
   Expand,
   Eye,
@@ -33,6 +32,7 @@ import {
   FilePlus2,
   Image as ImageIcon,
   ImagePlus,
+  MoreHorizontal,
   PenLine,
   Trash2,
 } from "lucide-react";
@@ -47,7 +47,7 @@ import {
 import { DrawingLayer } from "../drawing/DrawingLayer";
 import { MapSettings } from "../drawing/MapSettings";
 import { useDrawingEditor } from "../drawing/useDrawingEditor";
-import { notePath } from "../noteActions";
+import { materialsPath, notePath } from "../noteActions";
 import { pathOf } from "../noteTree";
 import { noteFileUrl, noteThumbUrl } from "../notesApi";
 import { HandoutGallery } from "./HandoutGallery";
@@ -57,75 +57,91 @@ import s from "./NotePane.module.css";
 import { PictureActions } from "./PictureActions";
 
 /**
- * The one button that matters at the table. A drawn-on picture asks whether the players get the drawing too, and
- * while shown the GM can change that.
+ * The one button that matters at the table: shown to the players or not, as one compact toggle. A drawn-on picture is
+ * shown with its drawing; whether the players keep getting the drawing is in the "⋯" menu (NoteMenu).
  */
 export function ShareButton({
   isShared,
-  drawing,
+  hasDrawing,
   onShare,
 }: {
   isShared: boolean;
-  /** A picture with a drawing: whether the players get it. */
-  drawing?: { isShown: boolean };
+  hasDrawing: boolean;
   onShare: (shared: boolean, drawing?: boolean) => void;
 }) {
-  const [opened, setOpened] = useState(false);
-  if (drawing && isShared)
+  if (isShared)
     return (
-      <>
-        <Switch
-          label="Z rysunkami"
-          checked={drawing.isShown}
-          onChange={(event) => onShare(true, event.currentTarget.checked)}
-        />
-        <Button
-          variant="light"
-          leftSection={<EyeOff size={16} />}
-          onClick={() => onShare(false)}
-        >
-          Schowaj
-        </Button>
-      </>
-    );
-  if (drawing)
-    return (
-      <Menu
-        opened={opened}
-        onChange={setOpened}
-        width={230}
-        placement="bottom-end"
-        trigger={
-          <Button
-            leftSection={<Eye size={16} />}
-            rightSection={<ChevronDown size={15} />}
-          >
-            Pokaż graczom
-          </Button>
-        }
+      <Button
+        size="compact-md"
+        variant="light"
+        aria-pressed
+        aria-label="Schowaj przed graczami"
+        leftSection={<Eye size={15} />}
+        onClick={() => onShare(false)}
       >
-        <MenuItem
-          leftSection={<PenLine size={16} />}
-          onSelect={() => onShare(true, true)}
-        >
-          Z rysunkami
-        </MenuItem>
-        <MenuItem
-          leftSection={<ImageIcon size={16} />}
-          onSelect={() => onShare(true, false)}
-        >
-          Bez rysunków
-        </MenuItem>
-      </Menu>
+        Widoczne
+      </Button>
     );
   return (
     <Button
-      variant={isShared ? "light" : "filled"}
-      leftSection={isShared ? <EyeOff size={16} /> : <Eye size={16} />}
-      onClick={() => onShare(!isShared)}
+      size="compact-md"
+      aria-pressed={false}
+      leftSection={<EyeOff size={15} />}
+      onClick={() => onShare(true, hasDrawing ? true : undefined)}
     >
-      {isShared ? "Schowaj" : "Pokaż graczom"}
+      Pokaż graczom
     </Button>
+  );
+}
+
+/** The rarer actions of the open item. */
+function NoteMenu({
+  drawing,
+  onDrawing,
+  onDuplicate,
+  onRemove,
+}: {
+  /** A shared picture with a drawing: whether the players get it. */
+  drawing?: { isShown: boolean };
+  onDrawing: (shown: boolean) => void;
+  onDuplicate: () => void;
+  onRemove: () => void;
+}) {
+  const [opened, setOpened] = useState(false);
+  return (
+    <Menu
+      opened={opened}
+      onChange={setOpened}
+      width={240}
+      placement="bottom-end"
+      trigger={
+        <IconButton size={32} tooltip="Więcej">
+          <MoreHorizontal size={17} />
+        </IconButton>
+      }
+    >
+      {drawing ? (
+        <MenuItem
+          leftSection={
+            drawing.isShown ? <ImageIcon size={16} /> : <PenLine size={16} />
+          }
+          onSelect={() => onDrawing(!drawing.isShown)}
+        >
+          {drawing.isShown ? "Pokazuj bez rysunków" : "Pokazuj z rysunkami"}
+        </MenuItem>
+      ) : null}
+      <MenuItem leftSection={<Copy size={16} />} onSelect={onDuplicate}>
+        Duplikuj
+      </MenuItem>
+      <MenuDivider />
+      <MenuItem
+        tone="danger"
+        leftSection={<Trash2 size={16} />}
+        onSelect={onRemove}
+      >
+        Usuń
+      </MenuItem>
+    </Menu>
   );
 }
 
@@ -283,9 +299,9 @@ export function NotePane({
         <IconButton
           className={s.back}
           size={40}
-          tooltip="Wróć do notatek"
+          tooltip="Wróć do materiałów"
           component={Link}
-          to={`/campaigns/${campaignId}/notes`}
+          to={materialsPath(campaignId)}
         >
           <ArrowLeft size={18} />
         </IconButton>
@@ -351,28 +367,23 @@ export function NotePane({
 
       {/* After the content, so Tab goes from the title straight into the text; the grid shows it beside the title. */}
       <div className={s.actions}>
-        {isShared ? (
-          <span className={s.shared}>
-            <Eye size={16} /> Gracze to widzą
-          </span>
-        ) : null}
         {isFolder ? null : (
           <ShareButton
             isShared={isShared}
-            drawing={
-              note.drawing?.length
-                ? { isShown: !note.drawingHidden }
-                : undefined
-            }
+            hasDrawing={Boolean(note.drawing?.length)}
             onShare={(shared, drawing) => onShare(note, shared, drawing)}
           />
         )}
-        <IconButton size={36} tooltip="Duplikuj" onClick={onDuplicate}>
-          <Copy size={17} />
-        </IconButton>
-        <IconButton size={36} tooltip="Usuń" onClick={onRemove}>
-          <Trash2 size={17} />
-        </IconButton>
+        <NoteMenu
+          drawing={
+            isShared && note.drawing?.length
+              ? { isShown: !note.drawingHidden }
+              : undefined
+          }
+          onDrawing={(shown) => onShare(note, true, shown)}
+          onDuplicate={onDuplicate}
+          onRemove={onRemove}
+        />
       </div>
 
       {canHold(note.kind) ? (

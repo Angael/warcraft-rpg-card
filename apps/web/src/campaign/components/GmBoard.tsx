@@ -5,6 +5,8 @@
  * rows only slide, and the dragged row's own <li> is the slot that shows where it lands.
  * The bench always ends with the template: an empty creature that becomes a real one when the GM fills
  * something in. It is not in the column: nothing can be dragged below it.
+ * The bench is a panel with the edge as its heading: `tableEndRef` is a place at the end of the table (above the panel)
+ * and `benchEndRef` one at the end of the panel, for what else lies there (TableBoard portals the GM's materials in).
  * Use in: CampaignPage for the GM. Players get a plain list, without any of this.
  * Keep out: what a row shows (ParticipantRow) and sending the action (callers pass `onPlace`).
  */
@@ -147,7 +149,10 @@ function BoardRow({
 }
 
 /** The title of the bench is an item of the column: rows that change their list pass it, and it slides. */
-function BenchEdge({ isTarget }: { isTarget: boolean }) {
+function BenchEdge({
+  isTarget,
+  tableEndRef,
+}: { isTarget: boolean; tableEndRef?: Ref<HTMLDivElement> }) {
   const { setNodeRef, style } = useBoardItem(BENCH_EDGE, {
     draggable: true,
     droppable: false,
@@ -159,9 +164,12 @@ function BenchEdge({ isTarget }: { isTarget: boolean }) {
       className={cx(s.item, s.edge)}
       data-target={isTarget || undefined}
     >
-      <EyeOff size={16} aria-hidden />
-      <h2 className={s.title}>Pod stołem</h2>
-      <span className={s.note}>Gracze tego nie widzą</span>
+      {tableEndRef ? <div ref={tableEndRef} className={s.tableEnd} /> : null}
+      <div className={s.edgeHead}>
+        <EyeOff size={18} aria-hidden />
+        <h2 className={s.title}>Pod stołem</h2>
+        <span className={s.note}>Gracze tego nie widzą</span>
+      </div>
     </div>
   );
 }
@@ -222,7 +230,11 @@ export function GmBoard({
   renderRow,
   onPlace,
   template,
+  tableEndRef,
+  benchEndRef,
 }: {
+  tableEndRef?: Ref<HTMLDivElement>;
+  benchEndRef?: Ref<HTMLDivElement>;
   table: Participant[];
   bench: Participant[];
   inCombat: boolean;
@@ -404,10 +416,15 @@ export function GmBoard({
           <ol className={s.list} aria-label="Kolejność">
             {rows(table, false)}
           </ol>
-          <BenchEdge isTarget={joining === "bench"} />
-          <ol className={s.list} aria-label="Pod stołem">
-            {benchRows}
-          </ol>
+          <BenchEdge isTarget={joining === "bench"} tableEndRef={tableEndRef} />
+          <div className={s.underBody}>
+            <ol className={s.list} aria-label="Pod stołem">
+              {benchRows}
+            </ol>
+            {benchEndRef ? (
+              <div ref={benchEndRef} className={s.benchEnd} />
+            ) : null}
+          </div>
         </SortableContext>
       </div>
       {/* Outside the board: its size container would capture `position: fixed`. */}

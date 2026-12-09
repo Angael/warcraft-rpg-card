@@ -4,11 +4,16 @@ import { type CampaignState, stateForPlayers } from "./state.ts";
 
 export type CampaignRole = "gm" | "player";
 
+/** The campaign's picture (its background) may be this big; the web app shrinks bigger ones first. */
+export const MAX_COVER_BYTES = 8 * 1024 * 1024;
+
 export interface CampaignSummary {
   id: string;
   name: string;
   role: CampaignRole;
   gmName: string;
+  /** Its picture, the background of its cards and invite; absent = none. */
+  coverUrl?: string;
   characterCount: number;
   inCombat: boolean;
   /** Cloud save slugs of the asking player's own characters in it. */
@@ -31,6 +36,8 @@ export interface CampaignView {
   name: string;
   role: CampaignRole;
   gmName: string;
+  /** Its picture, the background of its cards and invite; absent = none. */
+  coverUrl?: string;
   /** GM only. */
   inviteCode?: string;
   /** Grows with every change, so an older answer that arrives late can be dropped. */
@@ -55,6 +62,8 @@ export interface CampaignInvite {
   id: string;
   name: string;
   gmName: string;
+  /** Its picture, the background of its cards and invite; absent = none. */
+  coverUrl?: string;
   characters: InviteCharacter[];
 }
 

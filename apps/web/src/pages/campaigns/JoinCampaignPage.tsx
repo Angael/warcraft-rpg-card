@@ -1,13 +1,15 @@
 /**
  * Why: the page behind an invite link, `/join/:code`, made so that a player gets from the link to the table in one
  * click: they see the game before signing in, a character is already chosen (also one that is only in this
- * browser or was never saved), and after joining it is open with the party on screen. Without a character the
+ * browser or was never saved) in a grid on the invitation itself, and after joining it is open with the party on
+ * screen. Without a character the
  * wizard takes over and comes back here (pendingInvite).
  * Use in: App route. Keep out: the campaign itself (CampaignPage) and the look of the table (Invitation).
  */
 import { CampaignApiError, campaignApi } from "@/campaign/campaignApi";
 import { refreshCampaignList, useCampaignList } from "@/campaign/campaignStore";
 import { Invitation } from "@/campaign/components/Invitation";
+import { JoinCharacterPicker } from "@/campaign/components/JoinCharacterPicker";
 import {
   type JoinCandidate,
   canSit,
@@ -15,7 +17,6 @@ import {
   joinCandidates,
 } from "@/campaign/joinCandidates";
 import { readPendingInvite, rememberInvite } from "@/campaign/pendingInvite";
-import { CharacterCard } from "@/components/characters/CharacterCard";
 import { GoogleIcon } from "@/components/shared/GoogleIcon";
 import {
   loadCharacterFromStorage,
@@ -36,7 +37,7 @@ import {
 } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { Character } from "@/types/character";
-import { Button, EmberwakeLoader, EmptyState, Text, Title } from "@/ui";
+import { Button, EmberwakeLoader, EmptyState, Text } from "@/ui";
 import type { CampaignInvite } from "@wrpg/campaign";
 import { Link2Off, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -184,7 +185,25 @@ function JoinContent({
   );
   return (
     <main className={s.page}>
-      <Invitation invite={{ ...invite, characters: others }} seated={picked}>
+      <Invitation
+        invite={{ ...invite, characters: others }}
+        seated={picked}
+        picker={
+          user && candidates.length ? (
+            <JoinCharacterPicker
+              candidates={candidates}
+              pickedSlug={picked?.slug}
+              canPick={(candidate) => canSit(candidate, invite.id)}
+              disabled={busy}
+              onPick={(candidate) => {
+                setPickedSlug(candidate.slug);
+                setError(null);
+              }}
+              onCreate={() => void createCharacter()}
+            />
+          ) : null
+        }
+      >
         {!user ? (
           <>
             <Button
@@ -240,43 +259,6 @@ function JoinContent({
           </p>
         ) : null}
       </Invitation>
-
-      {user && picked ? (
-        <section className={s.choose} aria-label="Inna postać">
-          {candidates.length > 1 ? (
-            <Title order={2}>Zagraj kimś innym</Title>
-          ) : null}
-          <div className={s.characters}>
-            {candidates
-              .filter((candidate) => candidate !== picked)
-              .map((candidate) => (
-                <CharacterCard
-                  key={candidate.slug}
-                  name={candidate.name}
-                  raceId={candidate.raceId}
-                  classId={candidate.classId}
-                  imageUrl={candidate.characterImageUrl}
-                  campaign={candidate.campaign?.name}
-                  disabled={busy || !canSit(candidate, invite.id)}
-                  onSelect={() => {
-                    setPickedSlug(candidate.slug);
-                    setError(null);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                />
-              ))}
-          </div>
-          <Button
-            variant="light"
-            leftSection={<Plus size={16} />}
-            disabled={busy}
-            style={{ alignSelf: "flex-start" }}
-            onClick={() => void createCharacter()}
-          >
-            Stwórz nową postać
-          </Button>
-        </section>
-      ) : null}
     </main>
   );
 }

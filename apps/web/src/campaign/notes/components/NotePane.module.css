@@ -26,7 +26,8 @@
   gap: 8px;
 }
 .back {
-  display: none;
+  flex: none;
+  margin-left: -8px;
 }
 .titles {
   flex: 1 1 260px;
@@ -71,15 +72,8 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-.shared {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-link);
-  font-size: var(--fs-sm);
-  font-weight: 700;
+  gap: 4px;
+  padding-bottom: 4px;
 }
 
 .text {
@@ -149,10 +143,6 @@
 }
 
 @media (max-width: 992px) {
-  .back {
-    display: inline-flex;
-    margin-left: -8px;
-  }
   .head {
     align-items: center;
     gap: 4px;

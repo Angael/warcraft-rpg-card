@@ -33,8 +33,12 @@ export const copyPicture = (campaignId: string, noteId: string) =>
     new ClipboardItem({ "image/png": pngOf(noteFileUrl(campaignId, noteId)) }),
   ]);
 
+/** The GM's materials page (no note open). */
+export const materialsPath = (campaignId: string) =>
+  `/campaigns/${campaignId}/materials`;
+
 export const notePath = (campaignId: string, noteId: string) =>
-  `/campaigns/${campaignId}/notes/${noteId}`;
+  `/campaigns/${campaignId}/materials/${noteId}`;
 
 export const copyNoteLink = (campaignId: string, noteId: string) =>
   navigator.clipboard.writeText(

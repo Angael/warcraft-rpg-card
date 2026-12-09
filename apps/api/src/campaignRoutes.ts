@@ -12,10 +12,14 @@ import {
   type CampaignInvite,
   type CampaignSummary,
   type CampaignView,
+  FILE_HEAD_BYTES,
+  IMAGE_TYPES,
   type InviteCharacter,
+  MAX_COVER_BYTES,
   MAX_NAME,
   applyAction,
   characterParticipantId,
+  fileTypeOf,
   isAllowed,
   parseAction,
   parseResourceValues,
@@ -88,6 +92,16 @@ const readName = async (c: Context) => {
 
 type CampaignEnv = { Variables: { user: UserRow } };
 
+/** The picture's address; the token in it changes with every new picture, so browsers may keep it for long. */
+const coverUrlOf = (campaign: CampaignRow, viaInvite = false) =>
+  campaign.cover
+    ? {
+        coverUrl: `/api/campaigns/${
+          viaInvite ? `invites/${campaign.invite_code}` : campaign.id
+        }/cover?v=${campaign.cover}`,
+      }
+    : {};
+
 export function addCampaignRoutes(
   app: Hono<CampaignEnv>,
   db: Db,
@@ -133,6 +147,7 @@ export function addCampaignRoutes(
       name: campaign.name,
       role: isGm ? "gm" : "player",
       gmName: campaign.gm_name ?? "Mistrz gry",
+      ...coverUrlOf(campaign),
       ...(isGm ? { inviteCode: campaign.invite_code } : {}),
       version: campaign.version,
       notesVersion: isGm ? notes.version : notes.shared_version,
@@ -172,6 +187,7 @@ export function addCampaignRoutes(
       id: campaign.id,
       name: campaign.name,
       gmName: campaign.gm_name ?? "Mistrz gry",
+      ...coverUrlOf(campaign, true),
       characters: db
         .campaignCharacters(campaign.id)
         .map(({ data, slug, user_id }) =>
@@ -179,6 +195,31 @@ export function addCampaignRoutes(
         ),
     } satisfies CampaignInvite);
   });
+
+  const sendCover = async (campaign: CampaignRow | null) => {
+    if (!campaign?.cover) return null;
+    const file = Bun.file(files.coverPath(campaign.id));
+    if (!(await file.exists())) return null;
+    const type =
+      fileTypeOf(
+        new Uint8Array(await file.slice(0, FILE_HEAD_BYTES).arrayBuffer()),
+      ) ?? "application/octet-stream";
+    return new Response(file, {
+      headers: {
+        "Content-Type": type,
+        "X-Content-Type-Options": "nosniff",
+        // The URL carries the picture's token: a new picture is a new URL.
+        "Cache-Control": "private, max-age=604800, immutable",
+      },
+    });
+  };
+
+  app.get(
+    "/api/campaigns/invites/:code/cover",
+    async (c) =>
+      (await sendCover(db.campaignByInvite(c.req.param("code")))) ??
+      notFound(c),
+  );
 
   app.use("/api/campaigns/*", async (c, next) => {
     const user = sessionUser(c);
@@ -197,6 +238,7 @@ export function addCampaignRoutes(
           name: campaign.name,
           role: campaign.gm_user_id === userId ? "gm" : "player",
           gmName: campaign.gm_name ?? "Mistrz gry",
+          ...coverUrlOf(campaign),
           characterCount: members.length,
           inCombat: db.campaignState(campaign).combat !== null,
           mySlugs: members
@@ -264,6 +306,42 @@ export function addCampaignRoutes(
     await files.removeCampaign(open.campaign.id);
     notify(open.campaign.id);
     return c.body(null, 204);
+  });
+
+  app.get("/api/campaigns/:id/cover", async (c) => {
+    const open = openCampaign(c);
+    return (open && (await sendCover(open.campaign))) ?? notFound(c);
+  });
+
+  /** The campaign's picture: the bare image as the body. Only pictures, checked by their bytes (never SVG). */
+  app.put("/api/campaigns/:id/cover", async (c) => {
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    if (!open.isGm) return forbidden(c);
+    if (Number(c.req.header("content-length")) > MAX_COVER_BYTES)
+      return c.json({ error: "too large" }, 413);
+    const bytes = new Uint8Array(await c.req.arrayBuffer());
+    if (bytes.length > MAX_COVER_BYTES)
+      return c.json({ error: "too large" }, 413);
+    const type = bytes.length ? fileTypeOf(bytes) : null;
+    if (!type || !(IMAGE_TYPES as readonly string[]).includes(type))
+      return c.json({ error: "unsupported type" }, 415);
+    const { id } = open.campaign;
+    await files.saveCover(id, bytes);
+    db.setCampaignCover(id, randomBytes(6).toString("base64url"));
+    notify(id);
+    return sendView(c, id);
+  });
+
+  app.delete("/api/campaigns/:id/cover", async (c) => {
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    if (!open.isGm) return forbidden(c);
+    const { id } = open.campaign;
+    await files.removeCover(id);
+    db.setCampaignCover(id, null);
+    notify(id);
+    return sendView(c, id);
   });
 
   app.post("/api/campaigns/:id/invite", (c) => {

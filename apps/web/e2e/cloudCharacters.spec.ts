@@ -62,7 +62,7 @@ test("opens, restores and switches cloud characters", async ({ page }) => {
   await expect(menu).toContainText("sali");
 
   await menu.click();
-  await page.getByRole("menuitem", { name: /zhaara/ }).click();
+  await page.getByRole("menuitem", { name: /^zhaara/ }).click();
   await expect(page).toHaveURL(/\/info$/);
   await expect(menu).toContainText("zhaara");
 });
@@ -72,7 +72,7 @@ test("the delete confirmation closes without deleting", async ({
 }, testInfo) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Usuń zhaara" }).click();
-  const dialog = page.getByRole("dialog", { name: "Usuń postać z chmury" });
+  const dialog = page.getByRole("dialog", { name: "Usuń postać" });
   await expect(dialog).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath("delete.png"),

@@ -1,7 +1,9 @@
 /**
- * Why: the GM's notes as a tree, like files in an editor: a click opens, dragging moves a row before, after or into a
- * folder or a note, the eye shows it to the players, the "…" menu duplicates, moves (for touch and keyboards) or removes.
- * With the keyboard: arrows walk and fold, Alt + arrows move the row, Delete removes it. Files still being sent are rows too.
+ * Why: the GM's materials as a tree, like files in an editor: a click opens, Ctrl/Cmd-click adds or takes a row from the
+ * selection, Shift-click selects a range; dragging moves the row (or the whole selection) before, after or into a folder or
+ * a note. The eye shows it to the players; the "…" menu and a right click rename, duplicate, move (for touch and keyboards)
+ * or remove. With the keyboard: arrows walk and fold, Alt + arrows move the row, F2 renames, Delete removes, Escape
+ * clears the selection. Files still being sent are rows too.
  * Use in: the notes page. Keep out: where a row lands (noteTree) and sending the change (callers).
  */
 import { Menu, MenuDivider, MenuItem, PlainButton, TextInput, cx } from "@/ui";
@@ -23,6 +25,7 @@ import {
   EyeOff,
   FolderInput,
   MoreHorizontal,
+  Pencil,
   RotateCcw,
   Search,
   Trash2,
@@ -31,6 +34,7 @@ import {
 import {
   type CSSProperties,
   type KeyboardEvent,
+  type MouseEvent,
   useEffect,
   useRef,
   useState,
@@ -81,6 +85,97 @@ function NoteIcon({
   );
 }
 
+/** What can be done to one row: the same in its "…" menu and on a right click. */
+function RowActions({
+  note,
+  onRename,
+  onShare,
+  onDuplicate,
+  onMove,
+  onRemove,
+}: {
+  note: CampaignNote;
+  onRename: () => void;
+  onShare: () => void;
+  onDuplicate: () => void;
+  onMove: () => void;
+  onRemove: () => void;
+}) {
+  const isShared = note.sharedAt !== null;
+  return (
+    <>
+      <MenuItem leftSection={<Pencil size={15} />} onSelect={onRename}>
+        Zmień nazwę
+      </MenuItem>
+      <MenuItem leftSection={<Copy size={15} />} onSelect={onDuplicate}>
+        Duplikuj
+      </MenuItem>
+      <MenuItem leftSection={<FolderInput size={15} />} onSelect={onMove}>
+        Przenieś do…
+      </MenuItem>
+      {note.kind === "folder" ? null : (
+        <MenuItem
+          leftSection={isShared ? <EyeOff size={15} /> : <Eye size={15} />}
+          onSelect={onShare}
+        >
+          {isShared ? "Schowaj przed graczami" : "Pokaż graczom"}
+        </MenuItem>
+      )}
+      <MenuDivider />
+      <MenuItem
+        tone="danger"
+        leftSection={<Trash2 size={15} />}
+        onSelect={onRemove}
+      >
+        Usuń
+      </MenuItem>
+    </>
+  );
+}
+
+/** The title written in place; Enter or leaving keeps it, Escape drops it. */
+function RenameField({
+  title,
+  onDone,
+}: { title: string; onDone: (title: string | null) => void }) {
+  const done = useRef(false);
+  const hasFocus = useRef(false);
+  const ref = useRef<HTMLInputElement>(null);
+  // After the menu that asked for it has closed and given the focus back to its trigger.
+  useEffect(() => {
+    const timer = setTimeout(() => ref.current?.focus(), 0);
+    return () => clearTimeout(timer);
+  }, []);
+  const finish = (value: string | null) => {
+    if (done.current) return;
+    done.current = true;
+    onDone(value);
+  };
+  return (
+    <input
+      ref={ref}
+      className={s.rename}
+      aria-label="Nowa nazwa"
+      defaultValue={title}
+      onFocus={(event) => {
+        hasFocus.current = true;
+        event.currentTarget.select();
+      }}
+      onClick={(event) => event.stopPropagation()}
+      onPointerDown={(event) => event.stopPropagation()}
+      onMouseDown={(event) => event.stopPropagation()}
+      onKeyDown={(event) => {
+        event.stopPropagation();
+        if (event.key === "Enter") finish(event.currentTarget.value);
+        if (event.key === "Escape") finish(null);
+      }}
+      onBlur={(event) => {
+        if (hasFocus.current) finish(event.currentTarget.value);
+      }}
+    />
+  );
+}
+
 type RowProps = {
   campaignId: string;
   row: TreeRow;
@@ -88,7 +183,11 @@ type RowProps = {
   isFocusTarget: boolean;
   drop: DropPart | null;
   isDragged: boolean;
-  onOpen: () => void;
+  isRenaming: boolean;
+  onClick: (event: MouseEvent) => void;
+  onContextMenu: (event: MouseEvent) => void;
+  onRename: () => void;
+  onRenamed: (title: string | null) => void;
   onToggle: () => void;
   onShare: () => void;
   onDuplicate: () => void;
@@ -106,7 +205,11 @@ function Row({
   isFocusTarget,
   drop,
   isDragged,
-  onOpen,
+  isRenaming,
+  onClick,
+  onContextMenu,
+  onRename,
+  onRenamed,
   onToggle,
   onShare,
   onDuplicate,
@@ -118,7 +221,7 @@ function Row({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { setNodeRef, listeners } = useDraggable({
     id: note.id,
-    disabled: path !== undefined,
+    disabled: path !== undefined || isRenaming,
   });
   const title = note.title || "Bez tytułu";
   const isShared = note.sharedAt !== null;
@@ -139,7 +242,8 @@ function Row({
       data-menu={isMenuOpen || undefined}
       className={s.row}
       style={{ "--depth": depth } as CSSProperties}
-      onClick={onOpen}
+      onClick={onClick}
+      onContextMenu={onContextMenu}
       onKeyDown={onKeyDown}
     >
       {hasChildren && path === undefined ? (
@@ -159,10 +263,14 @@ function Row({
         <span className={s.fold} />
       )}
       <NoteIcon campaignId={campaignId} note={note} isOpen={isOpen} />
-      <span className={cx(s.title, !note.title && s.untitled)}>
-        {title}
-        {path ? <small>{path}</small> : null}
-      </span>
+      {isRenaming ? (
+        <RenameField title={note.title} onDone={onRenamed} />
+      ) : (
+        <span className={cx(s.title, !note.title && s.untitled)}>
+          {title}
+          {path ? <small>{path}</small> : null}
+        </span>
+      )}
       {isFolder ? null : (
         <PlainButton
           className={s.eye}
@@ -201,28 +309,14 @@ function Row({
             </PlainButton>
           }
         >
-          <MenuItem leftSection={<Copy size={15} />} onSelect={onDuplicate}>
-            Duplikuj
-          </MenuItem>
-          <MenuItem leftSection={<FolderInput size={15} />} onSelect={onMove}>
-            Przenieś do…
-          </MenuItem>
-          {isFolder ? null : (
-            <MenuItem
-              leftSection={isShared ? <EyeOff size={15} /> : <Eye size={15} />}
-              onSelect={onShare}
-            >
-              {isShared ? "Schowaj przed graczami" : "Pokaż graczom"}
-            </MenuItem>
-          )}
-          <MenuDivider />
-          <MenuItem
-            tone="danger"
-            leftSection={<Trash2 size={15} />}
-            onSelect={onRemove}
-          >
-            Usuń
-          </MenuItem>
+          <RowActions
+            note={note}
+            onRename={onRename}
+            onShare={onShare}
+            onDuplicate={onDuplicate}
+            onMove={onMove}
+            onRemove={onRemove}
+          />
         </Menu>
       </span>
     </div>
@@ -245,6 +339,7 @@ export interface NotesTreeProps {
   onDuplicate: (note: CampaignNote) => void;
   /** Asks where to: for touch and keyboards, where dragging is clumsy. */
   onMove: (note: CampaignNote) => void;
+  onRename: (note: CampaignNote, title: string) => void;
   onRetryUpload: (id: string) => void;
   onDismissUpload: (id: string) => void;
 }
@@ -263,10 +358,29 @@ export function NotesTree({
   onRemove,
   onDuplicate,
   onMove,
+  onRename,
   onRetryUpload,
   onDismissUpload,
 }: NotesTreeProps) {
   const [query, setQuery] = useState("");
+  // The rows picked with Ctrl/Cmd or Shift; a plain click picks only the one it opens.
+  const [picked, setPicked] = useState<ReadonlySet<string>>(
+    () => new Set(selectedId ? [selectedId] : []),
+  );
+  const [anchorId, setAnchorId] = useState<string | null>(selectedId);
+  const [seenSelected, setSeenSelected] = useState(selectedId);
+  if (seenSelected !== selectedId) {
+    setSeenSelected(selectedId);
+    setPicked(new Set(selectedId ? [selectedId] : []));
+    setAnchorId(selectedId);
+  }
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [context, setContext] = useState<{
+    note: CampaignNote;
+    x: number;
+    y: number;
+  } | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [drop, setDrop] = useState<{ id: string; part: DropPart } | null>(null);
@@ -306,12 +420,17 @@ export function NotesTree({
       ?.focus();
   };
 
+  const carriedRef = useRef((id: string): string[] => [id]);
   // Where the pointer is while a row is in the air: the row under it decides, not the dragged one's box.
   const latest = useRef({ notes, rows });
   latest.current = { notes, rows };
   useEffect(() => {
     if (!draggedId) return;
-    const own = branchIds(latest.current.notes, draggedId);
+    const own = new Set(
+      carriedRef
+        .current(draggedId)
+        .flatMap((id) => [...branchIds(latest.current.notes, id)]),
+    );
     const onMove = (event: PointerEvent | TouchEvent) => {
       const point = "touches" in event ? event.touches[0] : event;
       if (!point) return;
@@ -359,11 +478,33 @@ export function NotesTree({
     return () => clearTimeout(timer);
   }, [hovered]);
 
+  /** What a drag carries: the picked rows when it starts on one of them, without those inside another picked one. */
+  const carried = (id: string): string[] => {
+    if (!picked.has(id) || picked.size < 2) return [id];
+    const inside = new Set(
+      [...picked].flatMap((other) =>
+        [...branchIds(notes, other)].filter((child) => child !== other),
+      ),
+    );
+    return treeRows(notes, new Set())
+      .map(({ note }) => note.id)
+      .filter((other) => picked.has(other) && !inside.has(other));
+  };
+  carriedRef.current = carried;
   const finishDrag = () => {
     const row = rows.find(({ note }) => note.id === drop?.id);
     if (draggedId && drop && row) {
-      onPlace(draggedId, placeAt(notes, row, drop.part));
-      if (drop.part === "inside") setOpen(drop.id, true);
+      const moving = carried(draggedId);
+      const target = row.note.id;
+      // Nothing lands inside itself.
+      if (
+        !moving.some((id) => branchIds(notes, id).has(target)) ||
+        moving.length === 1
+      ) {
+        const place = placeAt(notes, row, drop.part);
+        for (const id of moving) onPlace(id, place);
+        if (drop.part === "inside") setOpen(drop.id, true);
+      }
     }
     setDraggedId(null);
     setDrop(null);
@@ -409,11 +550,49 @@ export function NotesTree({
       case "Delete":
         onRemove(note);
         break;
+      case "F2":
+        setRenamingId(note.id);
+        break;
+      case "Escape":
+        if (picked.size < 2) return;
+        setPicked(new Set(selectedId ? [selectedId] : []));
+        break;
       default:
         return;
     }
     event.preventDefault();
   };
+
+  const onRowClick = (event: MouseEvent, id: string) => {
+    if (event.metaKey || event.ctrlKey) {
+      const next = new Set(picked);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      setPicked(next);
+      setAnchorId(id);
+      setFocusedId(id);
+      return;
+    }
+    if (event.shiftKey && anchorId && ids.includes(anchorId)) {
+      const [from, to] = [ids.indexOf(anchorId), ids.indexOf(id)].sort(
+        (a, b) => a - b,
+      );
+      setPicked(new Set(ids.slice(from, to + 1)));
+      setFocusedId(id);
+      return;
+    }
+    setPicked(new Set([id]));
+    setAnchorId(id);
+    setFocusedId(id);
+    onOpen(id);
+  };
+  const actionsFor = (note: CampaignNote) => ({
+    onRename: () => setRenamingId(note.id),
+    onShare: () => onShare(note, note.sharedAt === null),
+    onDuplicate: () => onDuplicate(note),
+    onMove: () => onMove(note),
+    onRemove: () => onRemove(note),
+  });
 
   return (
     <div className={s.tree}>
@@ -421,10 +600,27 @@ export function NotesTree({
         <TextInput
           size="sm"
           type="search"
-          aria-label="Szukaj w notatkach"
-          placeholder="Szukaj w notatkach"
+          aria-label="Szukaj w materiałach"
+          placeholder="Szukaj w materiałach"
+          ref={searchRef}
           leftSection={<Search size={15} />}
+          rightSection={
+            query ? (
+              <PlainButton
+                className={s.clear}
+                aria-label="Wyczyść wyszukiwanie"
+                onClick={() => {
+                  setQuery("");
+                  searchRef.current?.focus();
+                }}
+              >
+                <X size={14} />
+              </PlainButton>
+            ) : null
+          }
           value={query}
+          onFocus={(event) => event.currentTarget.select()}
+          onClick={(event) => event.currentTarget.select()}
           onChange={(event) => setQuery(event.currentTarget.value)}
         />
       ) : null}
@@ -442,7 +638,8 @@ export function NotesTree({
         <div
           ref={listRef}
           role="tree"
-          aria-label="Notatki"
+          aria-label="Materiały"
+          aria-multiselectable
           className={s.list}
           data-dragging={draggedId ? true : undefined}
         >
@@ -453,7 +650,8 @@ export function NotesTree({
                 key={note.id}
                 campaignId={campaignId}
                 row={row}
-                isSelected={note.id === selectedId}
+                isSelected={note.id === selectedId || picked.has(note.id)}
+                isRenaming={note.id === renamingId}
                 isFocusTarget={note.id === focusTarget}
                 isDragged={note.id === draggedId}
                 drop={
@@ -470,15 +668,20 @@ export function NotesTree({
                         .join(" / ")
                     : undefined
                 }
-                onOpen={() => {
-                  setFocusedId(note.id);
-                  onOpen(note.id);
+                onClick={(event) => onRowClick(event, note.id)}
+                onContextMenu={(event) => {
+                  event.preventDefault();
+                  if (!picked.has(note.id)) setPicked(new Set([note.id]));
+                  setContext({ note, x: event.clientX, y: event.clientY });
+                }}
+                onRenamed={(title) => {
+                  setRenamingId(null);
+                  if (title !== null && title.trim() !== note.title)
+                    onRename(note, title.trim());
+                  requestAnimationFrame(() => focusRow(note.id));
                 }}
                 onToggle={() => setOpen(note.id, !row.isOpen)}
-                onShare={() => onShare(note, note.sharedAt === null)}
-                onDuplicate={() => onDuplicate(note)}
-                onMove={() => onMove(note)}
-                onRemove={() => onRemove(note)}
+                {...actionsFor(note)}
                 onKeyDown={(event) => onKeyDown(event, row)}
               />
             );
@@ -493,10 +696,35 @@ export function NotesTree({
             <div className={s.inAir}>
               <NoteIcon campaignId={campaignId} note={dragged} />
               <span className={s.title}>{dragged.title || "Bez tytułu"}</span>
+              {carried(dragged.id).length > 1 ? (
+                <span className={s.count}>
+                  +{carried(dragged.id).length - 1}
+                </span>
+              ) : null}
             </div>
           ) : null}
         </DragOverlay>
       </DndContext>
+      {context ? (
+        <Menu
+          opened
+          onChange={(opened) => {
+            if (!opened) setContext(null);
+          }}
+          placement="bottom-start"
+          offset={2}
+          width={210}
+          trigger={
+            <span
+              aria-hidden
+              className={s.contextAnchor}
+              style={{ left: context.x, top: context.y }}
+            />
+          }
+        >
+          <RowActions note={context.note} {...actionsFor(context.note)} />
+        </Menu>
+      ) : null}
       {uploads.length ? (
         <ul className={s.uploads} aria-label="Wysyłane pliki">
           {uploads.map((upload) => (
