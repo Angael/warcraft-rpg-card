@@ -5,7 +5,7 @@ Web app for creating and managing Warcraft RPG characters (Polish UI).
 ## Stack
 
 - Vite + React + TypeScript
-- Mantine UI
+- Own design system in `apps/web/src/ui` (CSS modules, Floating UI), shown in Storybook
 - Zustand (state)
 - Vitest (tests)
 - Biome (lint/format)

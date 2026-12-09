@@ -21,6 +21,16 @@
   color: var(--wk-ink);
 }
 
+.param {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--wk-ink-soft);
+}
+
 .note {
   font-size: 0.82rem;
   color: var(--wk-muted);

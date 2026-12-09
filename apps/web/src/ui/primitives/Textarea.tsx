@@ -1,5 +1,5 @@
 /**
- * Why: the app's multi-line text field, replacing Mantine Textarea. Grows with its content via CSS
+ * Why: the app's multi-line text field. Grows with its content via CSS
  * `field-sizing: content` (no JS measuring); `minRows`/`maxRows` bound the height, after which it scrolls.
  * Browsers without `field-sizing` fall back to a fixed `minRows` height with manual vertical resize.
  * Use in: notes, descriptions, any free-text field. Pass `label` (rendered as a real <label>).

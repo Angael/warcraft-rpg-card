@@ -195,7 +195,7 @@
 
 .notesTitleLink:hover,
 .notesTitleLink:focus-visible {
-  color: var(--mantine-color-orange-8);
+  color: var(--accent-8);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

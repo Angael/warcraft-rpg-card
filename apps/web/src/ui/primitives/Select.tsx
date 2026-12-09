@@ -1,6 +1,5 @@
 /**
- * Why: the app's dropdown picker, replacing Mantine Select / NativeSelect and filter chip rows that outgrew
- * a line. A styled native <select>: free keyboard and screen-reader support and the OS picker on phones.
+ * Why: the app's dropdown picker, also for filters that outgrew a Segmented. A styled native <select>: free keyboard and screen-reader support and the OS picker on phones.
  * Options may carry a `group` (rendered as <optgroup>) and a `count` (shown after the label).
  * Use in: list filters ("Kategoria", "Grupuj"), form fields with a closed set of values.
  * Keep out: searchable/async pickers (that needs a combobox, not a native select).

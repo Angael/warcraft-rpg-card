@@ -1,4 +1,4 @@
-/* In @layer ui (order declared in index.css: mantine < ui < unlayered app CSS): any app className beats these. */
+/* In @layer ui (order declared in index.css: base < ui < unlayered app CSS): any app className beats these. */
 @layer ui {
   .text {
     margin: 0;

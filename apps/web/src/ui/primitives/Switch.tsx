@@ -1,5 +1,5 @@
 /**
- * Why: the app's on/off switch with its label, replacing Mantine Switch. A native checkbox with
+ * Why: the app's on/off switch with its label. A native checkbox with
  * role="switch", so keyboard, forms and screen readers work without extra code.
  * Use in: settings and view options that apply at once. Pick-one filters are Segmented.
  */

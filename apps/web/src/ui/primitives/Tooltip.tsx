@@ -1,7 +1,5 @@
 /**
- * Why: the one tooltip for the whole app, replacing BetterTooltip (Mantine Tooltip), AbilityHoverCard
- * (Mantine HoverCard), the wiki HoverPreviewLayer card and stray native `title=` hints. One surface and
- * one behaviour model, scaled by content:
+ * Why: the one tooltip for the whole app, instead of native `title=` hints. One surface and one behaviour model, scaled by content:
  *   - `label` only            → compact hint ("Usuń z chmury"), quick open, not hoverable.
  *   - `title`/`aside`/`label` → structured card (rules text, ability summary), hoverable.
  *   - `content`               → fully custom body (wiki entry preview), hoverable, scrolls past maxHeight.

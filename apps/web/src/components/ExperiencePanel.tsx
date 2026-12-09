@@ -20,9 +20,9 @@ import {
   Button,
   Dialog,
   Group,
+  NumberInput,
   Stack,
   Text,
-  TextInput,
   Tooltip,
 } from "@/ui";
 import { memo, useMemo, useState } from "react";
@@ -150,26 +150,18 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
         size="sm"
       >
         <Stack gap="md">
-          <TextInput
+          <NumberInput
             label="Poziom"
-            type="number"
-            inputMode="numeric"
             min={1}
             max={25}
-            value={String(setLevelDraft)}
-            onChange={(event) =>
-              setSetLevelDraft(Math.floor(Number(event.target.value) || 1))
-            }
+            value={setLevelDraft}
+            onChange={setSetLevelDraft}
           />
-          <TextInput
+          <NumberInput
             label="Punkty doświadczenia"
-            type="number"
-            inputMode="numeric"
             min={0}
-            value={String(setCurrentXPDraft)}
-            onChange={(event) =>
-              setSetCurrentXPDraft(Math.floor(Number(event.target.value) || 0))
-            }
+            value={setCurrentXPDraft}
+            onChange={setSetCurrentXPDraft}
           />
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setIsSetModalOpen(false)}>
@@ -187,15 +179,11 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
         size="sm"
       >
         <Stack gap="md">
-          <TextInput
+          <NumberInput
             label="Surowe PD z sesji"
-            type="number"
-            inputMode="numeric"
             min={0}
-            value={String(addRawXPDraft)}
-            onChange={(event) =>
-              setAddRawXPDraft(Math.floor(Number(event.target.value) || 0))
-            }
+            value={addRawXPDraft}
+            onChange={setAddRawXPDraft}
           />
           <Group justify="space-between">
             <Text size="sm" color="muted">

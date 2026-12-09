@@ -1,10 +1,15 @@
+/**
+ * Why: the note editor; saves while typing and once more on close. The fields are uncontrolled and mount with the
+ * dialog, so they never remount (and lose focus) when a new note gets its id.
+ * Use in: App, once; open it with useNoteEditorModalStore.
+ */
 import { analytics } from "@/analytics";
+import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { sortNotesByCreatedDate } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
 import { createCharacterNote } from "@/types/character";
-import { Button, Group, Stack } from "@/ui";
-import { Modal, TextInput, Textarea } from "@mantine/core";
+import { Button, Group, Stack, TextInput, Textarea } from "@/ui";
 import debounce from "debounce";
 import { memo, useMemo, useRef } from "react";
 
@@ -27,8 +32,6 @@ export const NoteEditorModal = memo(function NoteEditorModal() {
 
   const titleInputRef = useRef<HTMLInputElement>(null);
   const contentTextareaRef = useRef<HTMLTextAreaElement>(null);
-
-  const noteFieldKey = `${isOpen ? "open" : "closed"}:${editingNote?.id ?? "new"}`;
 
   const commitDraft = useMemo(
     () => () => {
@@ -97,28 +100,25 @@ export const NoteEditorModal = memo(function NoteEditorModal() {
   };
 
   return (
-    <Modal
+    <ResponsiveDialog
       opened={isOpen}
       onClose={handleClose}
       title={editingNote ? "Edytuj notatkę" : "Nowa notatka"}
-      centered
-      size="lg"
+      size="md"
     >
       <Stack gap="sm">
         <TextInput
-          key={`title:${noteFieldKey}`}
           ref={titleInputRef}
           label="Tytuł"
+          autoFocus={!editingNote}
           defaultValue={editingNote?.title ?? ""}
           onChange={() => queueSave()}
           placeholder="Nazwa notatki"
         />
         <Textarea
-          key={`content:${noteFieldKey}`}
           ref={contentTextareaRef}
           label="Treść"
           minRows={8}
-          autosize
           defaultValue={editingNote?.content ?? ""}
           onChange={() => queueSave()}
           placeholder="Wpisz szczegóły notatki..."
@@ -129,6 +129,6 @@ export const NoteEditorModal = memo(function NoteEditorModal() {
           </Button>
         </Group>
       </Stack>
-    </Modal>
+    </ResponsiveDialog>
   );
 });

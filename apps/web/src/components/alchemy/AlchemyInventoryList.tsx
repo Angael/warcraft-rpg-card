@@ -8,7 +8,6 @@ import type {
   AlchemyRecipeDefinition,
 } from "@/types/alchemy";
 import { Group, IconButton, Stack, Text } from "@/ui";
-import { Image } from "@mantine/core";
 import { Minus, Plus } from "lucide-react";
 import { memo, useMemo, useState } from "react";
 import classes from "./AlchemyInventoryList.module.css";
@@ -55,7 +54,7 @@ const InventoryIcon = memo(function InventoryIcon({
   return (
     <div className={classes.imageWrap}>
       {imageSrc && !imageMissing ? (
-        <Image
+        <img
           src={imageSrc}
           alt={name}
           className={classes.image}

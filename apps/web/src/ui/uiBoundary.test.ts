@@ -1,6 +1,6 @@
 /// <reference types="node" />
 /**
- * Why: keeps src/ui a real design system: domain-free, Mantine-free and colouring only through
+ * Why: keeps src/ui a real design system: domain-free and colouring only through
  * semantic tokens, so it can be themed (accent swap) and lifted out without dragging the app along.
  * Use in: CI (vitest). Exceptions: tokens.css and the
  * Foundations/Tokens story (they are where the palette is defined and shown).
@@ -27,14 +27,14 @@ const files = walk(UI_DIR)
   }));
 
 const FORBIDDEN_IMPORT =
-  /from\s+"(@mantine\/[^"]+|@\/(?:store|lib|data|wiki|components|pages|hooks)(?:\/[^"]*)?)"/;
+  /from\s+"(@\/(?:store|lib|data|wiki|components|pages|hooks)(?:\/[^"]*)?)"/;
 const PALETTE_ALLOWED = new Set([
   "src/ui/tokens.css",
   "src/ui/Tokens.stories.tsx",
 ]);
 
 describe("src/ui boundary", () => {
-  it("imports nothing from Mantine or app/domain code", () => {
+  it("imports nothing from app/domain code", () => {
     const bad = files
       .map((f) => [f.path, FORBIDDEN_IMPORT.exec(f.src)?.[1]] as const)
       .filter(([, hit]) => hit)
@@ -42,10 +42,10 @@ describe("src/ui boundary", () => {
     expect(bad).toEqual([]);
   });
 
-  it("colours only through semantic tokens (no --palette-*, no --mantine-*)", () => {
+  it("colours only through semantic tokens (no --palette-*)", () => {
     const bad = files
       .filter((f) => !PALETTE_ALLOWED.has(f.path))
-      .filter((f) => /var\(--(palette|mantine)-/.test(f.src))
+      .filter((f) => /var\(--palette-/.test(f.src))
       .map((f) => `${f.path}: use --text-*/--bg-*/--border*/--tone-* instead`);
     expect(bad).toEqual([]);
   });

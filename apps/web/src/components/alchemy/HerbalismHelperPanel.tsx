@@ -8,8 +8,7 @@ import { QuestsTab } from "@/components/alchemy/QuestsTab";
 import { RecipesTab } from "@/components/alchemy/RecipesTab";
 import { hasFieldExperience } from "@/lib/alchemy/access";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack } from "@/ui";
-import { Tabs } from "@mantine/core";
+import { Stack, Tabs } from "@/ui";
 import { FlaskConical, Leaf, ScrollText } from "lucide-react";
 import classes from "./HerbalismHelperPanel.module.css";
 
@@ -21,35 +20,33 @@ export function HerbalismHelperPanel() {
     <Stack gap="md" className={classes.root}>
       <HerbalismProgress />
 
-      <Tabs defaultValue="ingredients">
-        <Tabs.List>
-          <Tabs.Tab value="ingredients" leftSection={<Leaf size={14} />}>
-            Składniki do zdobycia
-          </Tabs.Tab>
-          <Tabs.Tab value="recipes" leftSection={<FlaskConical size={14} />}>
-            Mikstury
-          </Tabs.Tab>
-          {canUseQuestTab ? (
-            <Tabs.Tab value="quests" leftSection={<ScrollText size={14} />}>
-              Zadania księgi
-            </Tabs.Tab>
-          ) : null}
-        </Tabs.List>
-
-        <Tabs.Panel value="ingredients" pt="md">
-          <IngredientsTab />
-        </Tabs.Panel>
-
-        <Tabs.Panel value="recipes" pt="md">
-          <RecipesTab />
-        </Tabs.Panel>
-
-        {canUseQuestTab ? (
-          <Tabs.Panel value="quests" pt="md">
-            <QuestsTab />
-          </Tabs.Panel>
-        ) : null}
-      </Tabs>
+      <Tabs
+        aria-label="Alchemia"
+        tabs={[
+          {
+            value: "ingredients",
+            label: "Składniki",
+            icon: <Leaf size={14} />,
+            content: <IngredientsTab />,
+          },
+          {
+            value: "recipes",
+            label: "Mikstury",
+            icon: <FlaskConical size={14} />,
+            content: <RecipesTab />,
+          },
+          ...(canUseQuestTab
+            ? [
+                {
+                  value: "quests",
+                  label: "Zadania księgi",
+                  icon: <ScrollText size={14} />,
+                  content: <QuestsTab />,
+                },
+              ]
+            : []),
+        ]}
+      />
     </Stack>
   );
 }

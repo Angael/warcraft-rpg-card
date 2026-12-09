@@ -1,5 +1,5 @@
 /**
- * Why: the app's number field, replacing Mantine NumberInput. The typed text is kept while the field has focus,
+ * Why: the app's number field. The typed text is kept while the field has focus,
  * so an empty field, "1," or a lone "-" don't jump to 0 mid-typing; `onChange` always gets a number inside
  * min/max. Accepts a decimal comma. Arrow up/down step. Focus selects the value. No wheel changes.
  * Variants:

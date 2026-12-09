@@ -4,7 +4,7 @@
  * Use in: WikiEntryPage main card for the matching `keyword:*` entries (see AREA_SHAPE_IDS).
  * Keep out: combat logic / targeting rules for the sheet — this is a wiki illustration only.
  */
-import { NumberInput, SegmentedControl } from "@mantine/core";
+import { NumberStepper, Segmented } from "@/ui";
 import { useState } from "react";
 import s from "./AreaShapeViz.module.css";
 
@@ -112,26 +112,29 @@ export function AreaShapeViz({ entryId }: { entryId: string }) {
       <div className={s.controls}>
         <div className={s.title}>Wizualizacja obszaru</div>
         {input ? (
-          <NumberInput
-            label={input.label}
-            value={n}
-            min={input.min}
-            max={input.max}
-            step={shape === "shout" ? 0.5 : 1}
-            decimalScale={1}
-            clampBehavior="strict"
-            onChange={(v) => setN(typeof v === "number" ? v : input.def)}
-            size="sm"
-          />
+          <div className={s.param}>
+            <span>{input.label}</span>
+            <NumberStepper
+              label={input.label}
+              value={n}
+              min={input.min}
+              max={input.max}
+              step={shape === "shout" ? 0.5 : 1}
+              decimals={shape === "shout" ? 1 : 0}
+              onChange={setN}
+            />
+          </div>
         ) : (
           <div className={s.note}>Kształt stały — bez parametru.</div>
         )}
         {hasDir ? (
-          <SegmentedControl
-            size="xs"
+          <Segmented
+            fullWidth
+            size="sm"
+            aria-label="Kierunek"
             value={dir}
-            onChange={(v) => setDir(v as Dir)}
-            data={[
+            onChange={setDir}
+            options={[
               { value: "straight", label: "Prosto" },
               { value: "diagonal", label: "Po skosie" },
             ]}

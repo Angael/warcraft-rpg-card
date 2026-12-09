@@ -20,8 +20,7 @@ import { useDerivedCharacter } from "@/store/useDerivedCharacter";
  * Use in: battle tab quick-reference where attack mode rules should stay visible even without a weapon selected.
  * Keep out: per-weapon descriptions, inventory editing, and equipment management.
  */
-import { Breakdown, Stack, Stat, Text, Tooltip, UiTile } from "@/ui";
-import { SegmentedControl } from "@mantine/core";
+import { Breakdown, Segmented, Stack, Stat, Text, Tooltip, UiTile } from "@/ui";
 import { Sword } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
@@ -42,7 +41,7 @@ const ATTACK_MODE_OPTIONS: Array<{ label: string; value: AttackMode }> = [
   { label: "Walka Wręcz", value: "melee" },
   { label: "Strzał", value: "shot" },
   { label: "Rzut", value: "throw" },
-  { label: "Atak improwizowany", value: "improvised" },
+  { label: "Improwizowany", value: "improvised" },
 ];
 
 /** "Rozmiar" in the handbook: "mają 10 mniej szansy na trafienie"; a size without such a line has no modifier. */
@@ -340,14 +339,13 @@ export function AttackTile() {
   return (
     <UiTile title="Atak" titleIcon={<Sword size={18} />} collapsible={false}>
       <Stack gap="md">
-        <SegmentedControl
+        <Segmented
           fullWidth
-          radius="xl"
-          size="sm"
+          aria-label="Rodzaj ataku"
           className={battleClasses.modeTabs}
           value={mode}
-          onChange={(value) => setMode((value as AttackMode) ?? "melee")}
-          data={ATTACK_MODE_OPTIONS}
+          onChange={setMode}
+          options={ATTACK_MODE_OPTIONS}
         />
 
         <div className={battleClasses.attackModeGrid}>

@@ -237,10 +237,10 @@
   font-size: 0.85rem;
   letter-spacing: 0;
   color: #fff;
-  background: var(--mantine-color-orange-6);
+  background: var(--accent-6);
 }
 .questReward .questMark {
-  background: var(--mantine-color-teal-6);
+  background: var(--tone-success);
 }
 .questText {
   font-size: 0.95rem;

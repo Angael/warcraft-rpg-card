@@ -15,13 +15,13 @@ import {
   Group,
   IconButton,
   NudgeSlider,
+  NumberStepper,
   Stack,
   Text,
   Tooltip,
 } from "@/ui";
-import { Grid, NumberInput } from "@mantine/core";
 import { Pencil, RotateCcw } from "lucide-react";
-import { memo, useState } from "react";
+import { type ReactNode, memo, useState } from "react";
 import { GmBonusDialog } from "./GmBonusDialog";
 import classes from "./SidebarResourcesPanel.module.css";
 
@@ -75,6 +75,65 @@ function SidebarResourceSlider({
       icon={<Icon size={16} strokeWidth={2.25} />}
       onChange={onChange}
     />
+  );
+}
+
+/** A small counter: its name on the left, − value + on the right. */
+function PointsRow({
+  label,
+  icon,
+  description,
+  tooltip,
+  value,
+  min = 0,
+  max,
+  onChange,
+}: {
+  label: string;
+  icon?: ReactNode;
+  description?: string;
+  tooltip?: string;
+  value: number;
+  min?: number;
+  max: number;
+  onChange: (value: number) => void;
+}) {
+  const name = (
+    <Text
+      size="xs"
+      weight="bold"
+      uppercase
+      color="muted"
+      style={tooltip ? { cursor: "help" } : undefined}
+    >
+      {icon}
+      {label}
+    </Text>
+  );
+  return (
+    <Group justify="space-between" gap="xs" wrap="nowrap">
+      <div>
+        {tooltip ? (
+          <Tooltip label={tooltip} width={460}>
+            {name}
+          </Tooltip>
+        ) : (
+          name
+        )}
+        {description ? (
+          <Text size="xs" color="muted">
+            {description}
+          </Text>
+        ) : null}
+      </div>
+      <NumberStepper
+        label={label}
+        value={value}
+        min={min}
+        max={max}
+        onChange={onChange}
+      />
+    </Group>
   );
 }
 
@@ -191,19 +250,13 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           onChange={(value) => updateResource("health", { current: value })}
         />
         {health.current <= 0 ? (
-          <NumberInput
-            size="xs"
+          <PointsRow
             label="Ujemne Zdrowie"
-            description={`Próg śmierci: -${deathThreshold}`}
+            description={`Próg śmierci: −${deathThreshold}`}
             value={Math.min(0, Math.floor(health.current))}
             min={-deathThreshold}
             max={0}
-            step={1}
-            onChange={(value) =>
-              updateResource("health", {
-                current: Math.min(0, Number(value) || 0),
-              })
-            }
+            onChange={(value) => updateResource("health", { current: value })}
           />
         ) : null}
 
@@ -235,105 +288,39 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           />
         ) : null}
 
-        <Grid gutter="xs" className={classes.pointsGrid}>
-          <Grid.Col span={6}>
-            <NumberInput
-              size="xs"
-              label={
-                <Tooltip label={GAME_TOOLTIPS.punktyPrzygotowania} width={460}>
-                  <Text
-                    as="span"
-                    size="xs"
-                    weight="bold"
-                    uppercase
-                    color="muted"
-                    style={{ cursor: "help" }}
-                  >
-                    <PreparationIcon
-                      size={13}
-                      className={classes.pointsIcon}
-                      color={`var(--tone-${preparationTone})`}
-                      aria-hidden
-                    />
-                    Przygotowanie
-                  </Text>
-                </Tooltip>
-              }
-              value={preparationPoints}
-              min={0}
-              max={maxPreparationPoints}
-              step={1}
-              allowDecimal={false}
-              styles={{ input: { textAlign: "center" } }}
-              onChange={(value) =>
-                updatePreparationPoints(Math.max(0, Number(value) || 0))
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={6}>
-            <NumberInput
-              size="xs"
-              label={
-                <Tooltip label={GAME_TOOLTIPS.punktyPrzeznaczenia} width={460}>
-                  <Text
-                    as="span"
-                    size="xs"
-                    weight="bold"
-                    uppercase
-                    color="muted"
-                    style={{ cursor: "help" }}
-                  >
-                    Przeznaczenie
-                  </Text>
-                </Tooltip>
-              }
-              value={destinyPoints}
-              min={0}
-              max={maxDestinyPoints}
-              step={1}
-              allowDecimal={false}
-              styles={{ input: { textAlign: "center" } }}
-              onChange={(value) =>
-                updateDestinyPoints(Math.max(0, Number(value) || 0))
-              }
-            />
-          </Grid.Col>
-          {alchemyPreparationMax > 0 ? (
-            <Grid.Col span={12}>
-              <NumberInput
-                size="xs"
-                label={
-                  <Tooltip
-                    label={GAME_TOOLTIPS.punktyPrzygotowaniaAlchemia}
-                    width={460}
-                  >
-                    <Text
-                      as="span"
-                      size="xs"
-                      weight="bold"
-                      uppercase
-                      color="muted"
-                      style={{ cursor: "help" }}
-                    >
-                      Przygotowanie (Alchemia)
-                    </Text>
-                  </Tooltip>
-                }
-                value={alchemyPreparationPoints}
-                min={0}
-                max={alchemyPreparationMax}
-                step={1}
-                allowDecimal={false}
-                styles={{ input: { textAlign: "center" } }}
-                onChange={(value) =>
-                  updateAlchemyPreparationPoints(
-                    Math.max(0, Number(value) || 0),
-                  )
-                }
+        <Stack gap={6} className={classes.points}>
+          <PointsRow
+            label="Przygotowanie"
+            icon={
+              <PreparationIcon
+                size={13}
+                className={classes.pointsIcon}
+                color={`var(--tone-${preparationTone})`}
+                aria-hidden
               />
-            </Grid.Col>
+            }
+            tooltip={GAME_TOOLTIPS.punktyPrzygotowania}
+            value={preparationPoints}
+            max={maxPreparationPoints}
+            onChange={updatePreparationPoints}
+          />
+          <PointsRow
+            label="Przeznaczenie"
+            tooltip={GAME_TOOLTIPS.punktyPrzeznaczenia}
+            value={destinyPoints}
+            max={maxDestinyPoints}
+            onChange={updateDestinyPoints}
+          />
+          {alchemyPreparationMax > 0 ? (
+            <PointsRow
+              label="Przygotowanie (Alchemia)"
+              tooltip={GAME_TOOLTIPS.punktyPrzygotowaniaAlchemia}
+              value={alchemyPreparationPoints}
+              max={alchemyPreparationMax}
+              onChange={updateAlchemyPreparationPoints}
+            />
           ) : null}
-        </Grid>
+        </Stack>
       </Stack>
 
       {isEditOpen ? (

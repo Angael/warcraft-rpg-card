@@ -1,5 +1,5 @@
 /**
- * Why: app root: Mantine theme, router and the page frame. Routes: `/` character list + handbook entry,
+ * Why: app root: router and the page frame. Routes: `/` character list + handbook entry,
  * sheet tabs (/info, /battle, /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create`
  * wizard, `/wiki/*` handbook (lazy chunk), `/campaigns`, `/campaigns/:id`, `/campaigns/:id/materials/:noteId?` (old `/notes/` addresses redirect),
  * `/campaigns/:id/start` (invite link after creating), `/campaigns/:id/settings` and `/join/:code`
@@ -8,8 +8,6 @@
  * every route so they never remount between sections.
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
  */
-import "@mantine/core/styles.layer.css";
-import "@mantine/notifications/styles.layer.css";
 import { useCampaignList } from "@/campaign/campaignStore";
 import { useOwnPlace } from "@/campaign/ownCampaign";
 import { readPendingInvite } from "@/campaign/pendingInvite";
@@ -22,11 +20,8 @@ import { SHEET_PATHS } from "@/components/shell/sheetPaths";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { HomePage } from "@/pages/HomePage";
 import { useCharacterStore } from "@/store/characterStore";
-import { theme } from "@/theme/mantineTheme";
-import { EmberwakeLoader } from "@/ui";
+import { EmberwakeLoader, Toaster } from "@/ui";
 import { QuickFindHost } from "@/wiki/components/QuickFind";
-import { MantineProvider } from "@mantine/core";
-import { Notifications } from "@mantine/notifications";
 import { Suspense, lazy, useSyncExternalStore } from "react";
 import {
   BrowserRouter,
@@ -281,8 +276,8 @@ function App() {
     useCharacterStore.persist.hasHydrated,
   );
   return (
-    <MantineProvider theme={theme}>
-      <Notifications position="top-right" zIndex={1000} />
+    <>
+      <Toaster />
       <BrowserRouter>
         {isCharacterHydrated ? (
           <AppFrame />
@@ -290,7 +285,7 @@ function App() {
           <EmberwakeLoader label="Wczytywanie postaci…" />
         )}
       </BrowserRouter>
-    </MantineProvider>
+    </>
   );
 }
 

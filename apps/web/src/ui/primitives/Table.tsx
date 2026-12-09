@@ -1,6 +1,6 @@
 /**
  * Why: one data table look (framed scroll box, sticky header, zebra rows, hover) instead of per-screen table
- * CSS or Mantine Table. Children are plain <thead>/<tbody>/<tr>/<th>/<td>, so any cell content works.
+ * CSS. Children are plain <thead>/<tbody>/<tr>/<th>/<td>, so any cell content works.
  * Cell hints (data attributes, no extra components):
  * - `data-align="end"` on th/td: right-aligned, no wrap (numbers).
  * - with `stackOnNarrow`: each <td data-label="Column"> becomes a labelled line of a per-row card when the
