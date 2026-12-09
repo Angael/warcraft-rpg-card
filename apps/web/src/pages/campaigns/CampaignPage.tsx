@@ -166,7 +166,7 @@ function CampaignContent({
   campaign: LiveCampaign;
   /** GM only. */
   onPreview: () => void;
-  /** What lies on the table: above the order between fights, under it during one. */
+  /** What lies on the table: above the order for players between fights, otherwise under it. */
   table?: ReactNode;
 }) {
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
@@ -174,6 +174,8 @@ function CampaignContent({
   const { combat, participants, bench } = view.state;
   const isGm = view.role === "gm";
   const settingsUrl = `/campaigns/${view.id}/settings`;
+  // A player looks at the table first between fights; during one, and for the GM running the board, it comes after.
+  const tableFirst = !combat && !isGm;
   const closeDialog = () => setDialog(null);
 
   const report = async (request: Promise<boolean>) => {
@@ -281,7 +283,7 @@ function CampaignContent({
         </EmptyState>
       )}
 
-      {combat ? null : table}
+      {tableFirst ? table : null}
 
       {isGm ? (
         <GmBoard
@@ -303,7 +305,7 @@ function CampaignContent({
         </div>
       ) : null}
 
-      {combat ? table : null}
+      {tableFirst ? null : table}
 
       {dialog?.kind === "sheet" && openCharacter ? (
         <PartySheetDialog

@@ -173,3 +173,7 @@
 .dragging {
   opacity: 0.35;
 }
+/* A sheet of paper needs room for its title beside the eye. */
+.small .tile:has(.paper) {
+  width: 132px;
+}

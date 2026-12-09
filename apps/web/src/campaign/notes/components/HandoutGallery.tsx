@@ -10,6 +10,7 @@ import { useDraggable } from "@dnd-kit/core";
 import type { CampaignNote } from "@wrpg/campaign";
 import { Eye, EyeOff } from "lucide-react";
 import type { CSSProperties, ReactNode, Ref } from "react";
+import { plainText } from "../markdown/plainText";
 import { noteThumbUrl } from "../notesApi";
 import s from "./HandoutGallery.module.css";
 import { NoteKindIcon, kindLabel } from "./NoteKindIcon";
@@ -129,7 +130,7 @@ function Tile({
                 <NoteKindIcon note={note} size={26} /> {kindLabel(note)}
               </span>
             ) : (
-              <span className={s.paperText}>{note.text}</span>
+              <span className={s.paperText}>{plainText(note.text)}</span>
             )}
           </>
         )}
