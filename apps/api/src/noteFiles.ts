@@ -54,12 +54,18 @@ export function noteFiles(root: string) {
       await mkdir(folder(campaignId), { recursive: true });
       const part = `${path(campaignId, noteId, "file")}.part`;
       const writer = Bun.file(part).writer();
+      const reader = body.getReader();
       let size = 0;
       try {
-        for await (const chunk of body) {
-          size += chunk.length;
-          if (size > maxBytes) break;
-          writer.write(chunk);
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          size += value.length;
+          if (size > maxBytes) {
+            await reader.cancel();
+            break;
+          }
+          writer.write(value);
           await writer.flush();
         }
       } finally {
