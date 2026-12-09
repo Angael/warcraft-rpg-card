@@ -28,9 +28,11 @@ import {
 } from "@/domain/character/creationOptions";
 import { useCharacterStore } from "@/store/characterStore";
 import { isClassId, isClassPathId, isOriginId, isRaceId } from "@/types/enums";
-import { Stack, UiTile } from "@/ui";
+import { Button, Group, Stack, Text, UiTile } from "@/ui";
 import { handbook } from "@/wiki/lib/handbookIndex";
+import { Upload } from "lucide-react";
 import { memo, useCallback, useMemo, useState } from "react";
+import { useCharacterImport } from "./characters/useCharacterImport";
 import type { IdentityProse } from "./creation/IdentityDetails";
 
 interface CharacterCreationWizardProps {
@@ -167,6 +169,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   return (
     <Stack gap="lg" style={{ maxWidth: 960, marginInline: "auto" }}>
+      {active === 0 ? <ImportInstead /> : null}
       <UiTile collapsible={false}>
         <WizardStepContent
           active={active}
@@ -203,3 +206,31 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     </Stack>
   );
 });
+
+/** At the start of the wizard: bring an existing character from a file instead (the home page's import flow). */
+function ImportInstead() {
+  const characterImport = useCharacterImport();
+  return (
+    <Stack gap="xs">
+      <Group justify="space-between" align="center" gap="sm">
+        <Text size="sm" color="muted">
+          Masz już postać zapisaną w pliku?
+        </Text>
+        <Button
+          variant="default"
+          size="compact-md"
+          leftSection={<Upload size={14} />}
+          onClick={characterImport.pick}
+        >
+          Importuj postać
+        </Button>
+      </Group>
+      {characterImport.error ? (
+        <Text color="danger" size="sm">
+          {characterImport.error}
+        </Text>
+      ) : null}
+      {characterImport.element}
+    </Stack>
+  );
+}
