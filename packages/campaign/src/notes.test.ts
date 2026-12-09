@@ -207,3 +207,87 @@ test("videos are told by their bytes too", () => {
     null,
   );
 });
+
+const drawing = [
+  {
+    id: "a1",
+    kind: "arrow" as const,
+    tone: "danger" as const,
+    points: [0, 0, 10, 10],
+  },
+];
+const picture = (notes: CampaignNote[]) =>
+  notes.find((n) => n.id === id("map"));
+
+test("a picture becomes a map and gets a drawing; a note gets neither", () => {
+  const map = { perPx: 0.1, unit: "km" as const, perDay: 30 };
+  let notes = applyNoteEdit(city, { type: "map", id: id("map"), map }, NOW);
+  notes = applyNoteEdit(notes, { type: "draw", id: id("map"), drawing }, NOW);
+  assert.deepEqual(picture(notes)?.map, map);
+  assert.deepEqual(picture(notes)?.drawing, drawing);
+  const again = { type: "draw", id: id("map"), drawing } as const;
+  assert.equal(applyNoteEdit(notes, again, NOW), notes);
+  const onNote = { type: "draw", id: id("inn"), drawing } as const;
+  assert.equal(applyNoteEdit(notes, onNote, NOW), notes);
+  const cleared = applyNoteEdit(
+    notes,
+    { type: "draw", id: id("map"), drawing: [] },
+    NOW,
+  );
+  assert.equal("drawing" in (picture(cleared) ?? {}), false);
+  const unmapped = applyNoteEdit(
+    notes,
+    { type: "map", id: id("map"), map: null },
+    NOW,
+  );
+  assert.equal(picture(unmapped)?.map, undefined);
+});
+
+test("players get the drawing only when the picture is shared with it", () => {
+  const share = (shared: boolean, drawing?: boolean): NoteEdit => ({
+    type: "share",
+    id: id("map"),
+    shared,
+    ...(drawing === undefined ? {} : { drawing }),
+  });
+  const drawn = applyNoteEdit(
+    city,
+    { type: "draw", id: id("map"), drawing },
+    NOW,
+  );
+  const withIt = applyNoteEdit(drawn, share(true, true), NOW);
+  assert.deepEqual(notesForPlayers(withIt)[0]?.drawing, drawing);
+  const without = applyNoteEdit(withIt, share(true, false), NOW);
+  assert.notEqual(without, withIt);
+  assert.equal(notesForPlayers(without)[0]?.drawing, undefined);
+  assert.equal("drawingHidden" in (notesForPlayers(without)[0] ?? {}), false);
+  assert.equal(applyNoteEdit(without, share(true, false), NOW), without);
+  // Shown again later without saying how: the choice stays.
+  const again = applyNoteEdit(
+    applyNoteEdit(without, share(false), NOW),
+    share(true),
+    NOW,
+  );
+  assert.equal(notesForPlayers(again)[0]?.drawing, undefined);
+});
+
+test("map and draw edits are checked on the way in", () => {
+  const map = id("map");
+  assert.equal(
+    parseNoteEdit({ type: "draw", id: map, drawing: [{ id: "x" }] }),
+    null,
+  );
+  assert.equal(
+    parseNoteEdit({ type: "map", id: map, map: { perPx: 0 } }),
+    null,
+  );
+  assert.deepEqual(parseNoteEdit({ type: "map", id: map, map: null }), {
+    type: "map",
+    id: map,
+    map: null,
+  });
+  assert.deepEqual(
+    parseNoteEdit({ type: "share", id: map, shared: true, drawing: false }),
+    { type: "share", id: map, shared: true, drawing: false },
+  );
+});

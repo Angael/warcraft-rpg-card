@@ -1,7 +1,12 @@
 import { expect, test } from "bun:test";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { type CampaignNotes, type NoteEdit, newNoteId } from "@wrpg/campaign";
+import {
+  type CampaignNotes,
+  type NoteEdit,
+  type Shape,
+  newNoteId,
+} from "@wrpg/campaign";
 import { table } from "./testTable.ts";
 
 const PNG = Buffer.from("\x89PNG\r\n\x1a\n0000 a map", "latin1");
@@ -270,4 +275,32 @@ test("players are woken only by what they can see", async () => {
   await Bun.sleep(20);
   expect([atGm.count(), atAla.count()]).toEqual([2, 1]);
   await Promise.all([atGm.stop(), atAla.stop()]);
+});
+
+test("a map keeps its scale and drawing, and players get the drawing only with it", async () => {
+  const { gm, ala, read, edit, upload } = await notesTable();
+  const { id: map } = await upload();
+  const drawing: Shape[] = [
+    { id: "a1", kind: "arrow", tone: "danger", points: [10, 10, 400, 300] },
+  ];
+  const scale = { perPx: 0.05, unit: "km", perDay: 30 } as const;
+  expect((await edit({ type: "map", id: map, map: scale })).status).toBe(200);
+  expect((await edit({ type: "draw", id: map, drawing: drawing })).status).toBe(
+    200,
+  );
+  const bad = { id: "b", kind: "text", tone: "info", points: [0, 0] };
+  expect(
+    (await edit({ type: "draw", id: map, drawing: [bad] } as never)).status,
+  ).toBe(400);
+  const atGm = (await read(gm)).notes[0];
+  expect(atGm?.map).toEqual(scale);
+  expect(atGm?.drawing).toEqual(drawing);
+
+  await edit({ type: "share", id: map, shared: true, drawing: true });
+  expect((await read(ala)).notes[0]?.drawing).toEqual(drawing);
+  await edit({ type: "share", id: map, shared: true, drawing: false });
+  const seen = (await read(ala)).notes[0];
+  expect(seen?.drawing).toBeUndefined();
+  expect(seen?.map).toEqual(scale);
+  expect((await read(gm)).notes[0]?.drawing).toEqual(drawing);
 });

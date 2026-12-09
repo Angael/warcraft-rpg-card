@@ -4,6 +4,8 @@
  * An edit is applied by the same function in the API and, before its answer, in the browser.
  * Use in: the API's notes routes and the web app's notes store. Keep out: file contents and storage.
  */
+import { type NoteMap, type Shape, parseDrawing, parseMap } from "./drawing.ts";
+
 export const MAX_NOTES = 1000;
 export const MAX_NOTE_TITLE = 120;
 export const MAX_NOTE_TEXT = 50_000;
@@ -62,6 +64,12 @@ export interface CampaignNote {
   sharedAt: string | null;
   /** Of a picture or a file. */
   file?: NoteFile;
+  /** Pictures only: it is a map. */
+  map?: NoteMap;
+  /** Pictures only: what the GM drew over it; never empty. */
+  drawing?: Shape[];
+  /** Pictures only: shown to the players without the drawing. */
+  drawingHidden?: boolean;
 }
 
 /** `beforeId` null = last. */
@@ -82,7 +90,12 @@ export type NoteEdit =
     } & NotePlace)
   | { type: "update"; id: string; title?: string; text?: string }
   | ({ type: "place"; id: string } & NotePlace)
-  | { type: "share"; id: string; shared: boolean }
+  /** `drawing` (pictures): shown with the drawing or without it; left out = as it was. */
+  | { type: "share"; id: string; shared: boolean; drawing?: boolean }
+  /** Pictures only; null = not a map any more. */
+  | { type: "map"; id: string; map: NoteMap | null }
+  /** Pictures only: the whole drawing, so sending it twice is the same as once. */
+  | { type: "draw"; id: string; drawing: Shape[] }
   /** With everything in it. */
   | { type: "remove"; id: string }
   /**
@@ -115,8 +128,19 @@ const isPlaceId = (id: unknown): id is string | null =>
 export const parseNoteEdit = (
   input: Record<string, unknown>,
 ): NoteEdit | null => {
-  const { type, id, kind, title, text, parentId, beforeId, shared, ids } =
-    input;
+  const {
+    type,
+    id,
+    kind,
+    title,
+    text,
+    parentId,
+    beforeId,
+    shared,
+    ids,
+    drawing,
+    map,
+  } = input;
   if (!isNoteId(id)) return null;
   switch (type) {
     case "add":
@@ -159,7 +183,19 @@ export const parseNoteEdit = (
         ? { type, id, parentId, beforeId }
         : null;
     case "share":
-      return typeof shared === "boolean" ? { type, id, shared } : null;
+      return typeof shared === "boolean" &&
+        (drawing === undefined || typeof drawing === "boolean")
+        ? { type, id, shared, ...(drawing === undefined ? {} : { drawing }) }
+        : null;
+    case "map": {
+      if (map === null) return { type, id, map };
+      const parsed = parseMap(map);
+      return parsed ? { type, id, map: parsed } : null;
+    }
+    case "draw": {
+      const parsed = parseDrawing(drawing);
+      return parsed ? { type, id, drawing: parsed } : null;
+    }
     case "remove":
       return { type, id };
     default:
@@ -231,11 +267,46 @@ export const applyNoteEdit = (
         ? notes
         : replace({ ...note, title, text });
     }
-    case "share":
+    case "share": {
       // A folder has nothing of its own to show.
-      return note.kind === "folder" || edit.shared === (note.sharedAt !== null)
-        ? notes
-        : replace({ ...note, sharedAt: edit.shared ? now : null });
+      if (note.kind === "folder") return notes;
+      const hidden =
+        note.kind === "image" && edit.drawing !== undefined
+          ? !edit.drawing
+          : (note.drawingHidden ?? false);
+      if (
+        edit.shared === (note.sharedAt !== null) &&
+        hidden === (note.drawingHidden ?? false)
+      )
+        return notes;
+      const { drawingHidden: _, ...rest } = note;
+      return replace({
+        ...rest,
+        sharedAt:
+          edit.shared === (note.sharedAt !== null)
+            ? note.sharedAt
+            : edit.shared
+              ? now
+              : null,
+        ...(hidden ? { drawingHidden: true } : {}),
+      });
+    }
+    case "map": {
+      if (note.kind !== "image") return notes;
+      if (JSON.stringify(edit.map) === JSON.stringify(note.map ?? null))
+        return notes;
+      const { map: _, ...rest } = note;
+      return replace(edit.map ? { ...rest, map: edit.map } : rest);
+    }
+    case "draw": {
+      if (note.kind !== "image") return notes;
+      if (JSON.stringify(edit.drawing) === JSON.stringify(note.drawing ?? []))
+        return notes;
+      const { drawing: _, ...rest } = note;
+      return replace(
+        edit.drawing.length ? { ...rest, drawing: edit.drawing } : rest,
+      );
+    }
     case "place": {
       // Into itself = nowhere.
       if (edit.beforeId === note.id) return notes;
@@ -329,7 +400,11 @@ export const notesForPlayers = (
 ): CampaignNote[] =>
   notes
     .filter((note) => note.sharedAt !== null)
-    .map((note) => ({ ...note, parentId: null }))
+    .map(({ drawing, drawingHidden, ...note }) => ({
+      ...note,
+      parentId: null,
+      ...(drawing && !drawingHidden ? { drawing } : {}),
+    }))
     .sort((a, b) => (b.sharedAt ?? "").localeCompare(a.sharedAt ?? ""));
 
 const startsWith = (bytes: Uint8Array, text: string, at = 0) =>

@@ -18,7 +18,15 @@ interface NoteRow {
   file_size: number | null;
   width: number | null;
   height: number | null;
+  /** JSON: a picture's map, drawing and whether the players get the drawing. */
+  extra: string | null;
 }
+
+type Extra = Pick<CampaignNote, "map" | "drawing" | "drawingHidden">;
+const extraOf = ({ map, drawing, drawingHidden }: CampaignNote) =>
+  map || drawing || drawingHidden
+    ? JSON.stringify({ map, drawing, drawingHidden } satisfies Extra)
+    : null;
 
 const fromRow = (row: NoteRow): CampaignNote => ({
   id: row.id,
@@ -38,6 +46,7 @@ const fromRow = (row: NoteRow): CampaignNote => ({
         },
       }
     : {}),
+  ...(row.extra ? (JSON.parse(row.extra) as Extra) : {}),
 });
 
 export interface NotesChange {
@@ -65,6 +74,12 @@ export function campaignNotesQueries(db: Database) {
     height INTEGER,
     PRIMARY KEY (campaign_id, id)
   )`);
+  // Added after the table: older databases get the column here.
+  const columns = db
+    .query<{ name: string }, []>("PRAGMA table_info(campaign_notes)")
+    .all();
+  if (!columns.some(({ name }) => name === "extra"))
+    db.run("ALTER TABLE campaign_notes ADD COLUMN extra TEXT");
   db.run(`CREATE TABLE IF NOT EXISTS campaign_notes_versions (
     campaign_id TEXT PRIMARY KEY REFERENCES campaigns(id) ON DELETE CASCADE,
     version INTEGER NOT NULL,
@@ -72,7 +87,7 @@ export function campaignNotesQueries(db: Database) {
   )`);
 
   const allStmt = db.query<NoteRow, [string]>(
-    `SELECT id, parent_id, kind, title, text, shared_at, file_type, file_size, width, height
+    `SELECT id, parent_id, kind, title, text, shared_at, file_type, file_size, width, height, extra
     FROM campaign_notes WHERE campaign_id = ? ORDER BY position`,
   );
   const upsertStmt = db.query<
@@ -90,9 +105,10 @@ export function campaignNotesQueries(db: Database) {
       number | null,
       number | null,
       number | null,
+      string | null,
     ]
   >(`INSERT OR REPLACE INTO campaign_notes (campaign_id, id, parent_id, position, kind, title, text, shared_at,
-      file_type, file_size, width, height) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+      file_type, file_size, width, height, extra) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
   const moveStmt = db.query<unknown, [number, string, string]>(
     "UPDATE campaign_notes SET position = ? WHERE campaign_id = ? AND id = ?",
   );
@@ -154,6 +170,7 @@ export function campaignNotesQueries(db: Database) {
             note.file?.size ?? null,
             note.file?.width ?? null,
             note.file?.height ?? null,
+            extraOf(note),
           );
         }
         const removed = [...old.values()].map(({ note }) => note);
