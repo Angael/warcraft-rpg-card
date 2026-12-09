@@ -133,6 +133,8 @@ async function addCreature(gm: Page, name: string, health?: number) {
     "aria-valuetext",
     `${health} z ${health}`,
   );
+  // The bar appeared under the resting mouse: its tooltip would open and cover the next button.
+  await gm.mouse.move(0, 0);
 }
 
 async function expectOrder(list: Locator, names: string[]) {
