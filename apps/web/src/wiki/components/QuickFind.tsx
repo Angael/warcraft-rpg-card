@@ -8,9 +8,8 @@
  * Use in: App (QuickFindHost once), chrome components (QuickFindTrigger).
  * Keep out: handbook imports. This file ships in the initial bundle.
  */
-import { EmberwakeLoader, Kbd, PlainButton } from "@/ui";
-import { Modal } from "@mantine/core";
-import { useMediaQuery } from "@mantine/hooks";
+import { useMediaQuery } from "@/lib/useMediaQuery";
+import { EmberwakeLoader, Kbd, ModalLayer, PlainButton } from "@/ui";
 import { BookOpen, Home, Search, UserRound, X } from "lucide-react";
 import {
   Suspense,
@@ -97,27 +96,19 @@ export function QuickFindHost() {
   }, [location.key, close]);
 
   return (
-    <Modal
+    <ModalLayer
       opened={opened}
       onClose={close}
-      withCloseButton={false}
-      padding={0}
-      radius="lg"
-      size="56rem"
-      fullScreen={Boolean(isMobile)}
-      yOffset="8vh"
-      classNames={{ content: s.content, body: s.modalBody }}
-      overlayProps={{ backgroundOpacity: 0.35, blur: 3 }}
       aria-label="Szukaj w podręczniku"
+      overlayClassName={s.overlay}
+      className={s.content}
     >
-      {opened ? (
-        <QuickFindPanel
-          initialQuery={initialQuery}
-          onClose={close}
-          touch={Boolean(isMobile)}
-        />
-      ) : null}
-    </Modal>
+      <QuickFindPanel
+        initialQuery={initialQuery}
+        onClose={close}
+        touch={isMobile}
+      />
+    </ModalLayer>
   );
 }
 
@@ -149,7 +140,6 @@ function QuickFindPanel({
         <Search size={20} className={s.glyph} aria-hidden="true" />
         <input
           ref={inputRef}
-          data-autofocus
           className={s.input}
           role="combobox"
           aria-expanded="true"

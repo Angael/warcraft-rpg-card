@@ -1,5 +1,5 @@
 /**
- * Why: the app's single-line text field (search boxes, filters, short values), replacing Mantine TextInput.
+ * Why: the app's single-line text field (search boxes, filters, short values).
  * Optional left/right sections (icons, clear buttons) sit inside the field; `label`/`description` render as a
  * real <label> and helper text. Forwards every native input prop, so it also works as a combobox input
  * (role, aria-activedescendant, onKeyDown).

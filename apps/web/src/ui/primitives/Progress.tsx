@@ -1,5 +1,5 @@
 /**
- * Why: the one horizontal meter (XP to next level, pool usage), replacing Mantine Progress.
+ * Why: the one horizontal meter (XP to next level, pool usage).
  * A track + tone-coloured fill; `value` is a percentage, clamped to 0–100.
  * Use in: any "how far along" bar. Pass `aria-label` (or `aria-labelledby`) so the bar is announced.
  */

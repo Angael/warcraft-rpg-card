@@ -86,7 +86,7 @@
   border-radius: 10px;
   border: 1px dashed rgba(145, 83, 28, 0.35);
   background: rgba(255, 146, 43, 0.08);
-  color: var(--mantine-color-orange-7);
+  color: var(--accent-7);
 }
 
 .identityText {
@@ -142,57 +142,7 @@
   transform: rotate(-45deg);
 }
 
-/* ---------- dropdown: same surface as the bar, drops just under its edge ---------- */
-
-.menuDropdown {
-  --mantine-color-text: #4a3b29;
-  min-width: 260px;
-  padding: 6px;
-  border-radius: 14px;
-  border: 1px solid rgba(73, 61, 41, 0.18);
-  background: rgba(255, 253, 247, 0.97);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 14px 40px rgba(70, 53, 20, 0.16);
-}
-
-.menuItem {
-  min-height: 38px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.88rem;
-}
-
-.menuItemLabel {
-  min-width: 0;
-  overflow: hidden;
-}
-
-.menuItem[data-hovered] {
-  background: rgba(255, 146, 43, 0.1);
-}
-
-.menuLabel {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--wk-muted);
-}
-
-.menuDivider {
-  border-color: rgba(111, 79, 52, 0.14);
-}
-
-.menuAccount {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-transform: none;
-  letter-spacing: 0;
-}
+/* ---------- other characters in the dropdown ---------- */
 
 .menuCharLabel {
   display: block;
@@ -251,7 +201,7 @@
 
 .navLinkActive,
 .navLinkActive:hover {
-  background: var(--mantine-color-orange-6);
+  background: var(--accent-6);
   color: #fff;
 }
 

@@ -16,19 +16,22 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 - Race/origin/class/path immutable after creation; change requires reset/new character.
 - Existing localStorage chars migrated with `isCreated: true`.
 
-## UI (design system, Mantine phase-out)
-- No new code can use Mantine; it's being phased out. Touching a file that uses Mantine: prefer migrating what you touch.
-- Reusable UI lives in `src/ui` and is imported from `@/ui`: `ui/primitives` (Box/Stack/Group/Text/Button/IconButton/Badge/Card/IconMark/Segmented/ChoiceList/Table/Tooltip…), `ui/composites` (UiTile, Stat, Readout/FactStrip, MarkerList/InlineList, ActionCard, EmptyState…), `ui/tokens.css`. `src/ui` stays domain-free (no `@/store`, `@/lib`, `@/data`, `@/wiki`, `@/components`, Mantine); domain-aware shared pieces go in `src/components/shared`. Enforced by `src/ui/uiBoundary.test.ts`.
+## UI (design system)
+- No component library: build on `@/ui`. If a primitive is missing, add it there (tokens only, story required) instead of hand-rolling it in the feature.
+- Reusable UI lives in `src/ui` and is imported from `@/ui`: `ui/primitives` (Box/Stack/Group/Text/Button/IconButton/Badge/Card/IconMark/Segmented/ChoiceList/Tabs/Table/Tooltip/Popover/Menu/Dialog/Sheet…), `ui/composites` (UiTile, Stat, Readout/FactStrip, MarkerList/InlineList, ActionCard, EmptyState…), `ui/tokens.css`. `src/ui` stays domain-free (no `@/store`, `@/lib`, `@/data`, `@/wiki`, `@/components`); domain-aware shared pieces go in `src/components/shared`. Enforced by `src/ui/uiBoundary.test.ts`.
 - Colours are semantic only: `--text-*`, `--bg-*`, `--border*`, `--tone-{accent,neutral,success,warning,danger,info,magic}`. Never `--palette-*` or hex in components; the accent is `--accent-0..9` (future user theme). Showcase: Storybook › Foundations/Tokens.
-- Primitives are not a Mantine clone: no style shorthand props at all (no `w`/`maw`/`pos`/`m`/`p`/`c`/`fw`…). Space with a parent `gap` or Card `padding`; size/position with `style` or a CSS-module class (a className always beats primitive defaults: primitive CSS is zero-specificity `:where()`). Colour via semantic `tone` (actions, badges) or `color` (Text).
+- Primitives take no style shorthand props at all (no `w`/`maw`/`pos`/`m`/`p`/`c`/`fw`…). Space with a parent `gap` or Card `padding`; size/position with `style` or a CSS-module class (a className always beats primitive defaults: primitive CSS is zero-specificity `:where()`). Colour via semantic `tone` (actions, badges) or `color` (Text).
 - `Text` inherits everything you leave out (size, weight, colour) and cascades what you set, like CSS. Props: `as` (`p` default, `span` for inline runs), `size`, `weight` (regular/medium/semibold/bold/black), `color`, `align`, `uppercase`, `truncate`, `lineClamp`.
 - `IconButton` requires `tooltip` (a string also becomes its aria-label); pass `tooltip={null}` + `aria-label` only when the icon is self-evident.
-- Tooltips: only `Tooltip` from `@/ui` (no Mantine Tooltip/HoverCard, no native `title=` hints).
-- Custom clickable areas (rows, avatar triggers): `PlainButton` (reset native button), not Mantine `UnstyledButton`.
+- Tooltips: only `Tooltip` from `@/ui` (no native `title=` hints).
+- Custom clickable areas (rows, avatar triggers): `PlainButton` (reset native button). A card with tooltips or buttons of its own is not wrapped in one: put the toggle (`aria-pressed`) in its header.
 - Before hand-rolling a styled block, use the existing piece: label+value card → `Stat`; header counter or row of facts → `Readout`/`FactStrip`; 2–4 short pick-one options or a filter → `Segmented`; pick one of a longer list → `ChoiceList`; a list of names → `MarkerList` (column) or `InlineList` (sentence with middots); icon in a tinted square → `IconMark`; clickable link/button card → `ActionCard`; "nothing here" → `EmptyState`; data table → `Table`. No pills: there is no Chip; set facts and lists as type (rules, small caps, markers), not as rows of rounded boxes.
 - Sheet values are read first, edited second: show the result (total, rank pips, text), never a wall of inputs. Edit one thing in a `Popover` on the value itself, a whole section in a `Dialog` behind a header pencil, a lone number with `NumberInput variant="inline"`, free text with `TextPad`. One way to edit a value: no table or dialog repeating what its popovers already edit. Computed numbers show the result for this character, with the formula in a `FormulaBreakdown` tooltip (`lib/statBreakdowns.ts`). Opening an editor must not move the page.
 - Every new, reworked or redesigned component gets a story (`*.stories.tsx` next to it; `pnpm storybook`). Groups: `Foundations`, `Primitives`, `Overlays`, `Composites`.
-- Migrating off Mantine: load the `mantine-to-primitive` skill (`.claude/skills/mantine-to-primitive/SKILL.md`) first, and add any new lesson to it.
+- Modals: `ResponsiveDialog` (`components/shared`) is a `Dialog` on desktop and a bottom `Sheet` on tablets/phones; `ModalLayer` only for a modal that draws its own frame (quick find). Dropdown of actions → `Menu`; sibling sections of a panel → `Tabs`; a message from anywhere, also outside React → `showToast`.
+- `SimpleGrid minColWidth` stretches items over the row; open-ended card galleries add `keepEmptyColumns`.
+- A `@container x` rule never restyles the element that is container `x`: put the layout on an inner wrapper. Cards of one list must not each pick a layout by their own width; let the view or viewport decide.
+- An editor with a debounced save must `flush()` on unmount, never `clear()`.
 - Visual changes are done only after you have looked at them. Typecheck/lint/tests can't catch layout bugs. Run the app (`pnpm dev`) or the story (`pnpm storybook`), screenshot at desktop width (~1400px) and phone width (~400px), and check width use, alignment, overflow. Say in your report what you looked at; if you couldn't render it, say so plainly instead of implying it's done.
 
 ## Canonical sources
@@ -55,7 +58,7 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 
 ## Validation commands
 - Package manager: `pnpm`.
-- Default post-change validation: `pnpm lint:fix`.
+- Default post-change validation: `pnpm lint:fix`. It reformats JSON: list byte-compared fixture dirs in `biome.json` › `files.ignore`.
 - If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
 - Flows (saves, creation, level-up, buy book, alchemy, cloud): `*.flow.test.tsx` in vitest, run by `pnpm test`. They mount the whole app in happy-dom with `src/test/renderApp.tsx` (`openApp` again = reload). New flow tests go here.
 - `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`) is only for what needs a real browser: layout, scrolling, drag, hover, chunk loading.

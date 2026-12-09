@@ -1,13 +1,10 @@
-/* Centered dialog. Shares --z-sheet with Sheet so Mantine modals opened from inside still stack on top. */
+/* Centered dialog. */
 .overlay {
-  z-index: var(--z-sheet);
   display: grid;
   /* Wide content (tables) scrolls inside the dialog instead of widening it past the screen. */
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: var(--sp-lg);
-  background: var(--bg-backdrop);
-  animation: dialogFade var(--dur-med) var(--ease-out);
 }
 
 .dialog {
@@ -20,7 +17,6 @@
   background: var(--bg-float);
   box-shadow: var(--shadow-float);
   animation: dialogIn var(--dur-med) var(--ease-out);
-  outline: none;
 }
 
 .size-sm {
@@ -84,14 +80,7 @@
   }
 }
 
-@keyframes dialogFade {
-  from {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .overlay,
   .dialog {
     animation: none;
   }

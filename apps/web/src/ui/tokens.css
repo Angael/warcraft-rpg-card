@@ -14,7 +14,7 @@
  * Soft/strong variants are derived in component CSS with color-mix(), so a tone is a single value.
  */
 :root {
-  /* ---------- 1. Palette (Mantine-compatible open-color scales) ---------- */
+  /* ---------- 1. Palette (open-color scales) ---------- */
   --palette-gray-0: #f8f9fa;
   --palette-gray-1: #f1f3f5;
   --palette-gray-2: #e9ecef;
@@ -214,9 +214,10 @@
   --dur-med: 200ms;
 
   /* Layers */
-  --z-sheet: 190; /* bottom sheets: under Mantine modals (200) until those are migrated */
-  --z-float: 300;
+  --z-modal: 200; /* dialogs, sheets, quick find: the last opened is on top */
+  --z-float: 300; /* tooltips, popovers, menus: also inside modals */
   --z-overlay: 400;
+  --z-toast: 500;
 }
 
 /* Accent-derived semantic tokens. Declared on every [data-accent] element too, because a custom property

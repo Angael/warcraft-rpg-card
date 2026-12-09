@@ -16,6 +16,7 @@ import type {
   Ref,
 } from "react";
 import { Box, type BoxProps } from "./Layout";
+import { Spinner } from "./Spinner";
 import s from "./Surface.module.css";
 import { Tooltip, type TooltipProps } from "./Tooltip";
 import { type Tone, cx, spacing, toneVar } from "./styleProps";
@@ -168,7 +169,7 @@ export function Button({
       {leftSection ? <span className={s.section}>{leftSection}</span> : null}
       <span className={s.label}>{children}</span>
       {rightSection ? <span className={s.section}>{rightSection}</span> : null}
-      {loading ? <span className={s.spinner} aria-hidden /> : null}
+      {loading ? <Spinner className={s.spinner} /> : null}
     </C>
   );
 }

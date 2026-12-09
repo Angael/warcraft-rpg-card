@@ -6,7 +6,7 @@ import { sourceLabel } from "@/domain/engine/characterDerived";
  * Text comes from the handbook data, never from v1 `replaceText`-style writes.
  * Use in: AbilitiesTable and BattleTab (via abilityItems → AbilityList/AbilityCard); the card puts
  * the changed values into its stat rows (./abilityText.ts).
- * Keep out: store writes, Mantine, rule data.
+ * Keep out: store writes, UI, rule data.
  */
 import type { DerivedAbility } from "@/domain/engine/derive";
 import { handbookNameOf } from "@/domain/engine/handbookUnlocks";

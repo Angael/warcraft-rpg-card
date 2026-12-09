@@ -1,5 +1,4 @@
 import { Group, Stack, Text } from "@/ui";
-import { Image } from "@mantine/core";
 import { type ReactNode, useState } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 
@@ -50,7 +49,7 @@ export function AlchemyItemCard({
             data-scale-image={scaleImage ? "yes" : "no"}
           >
             {imageSrc && !imageMissing ? (
-              <Image
+              <img
                 src={imageSrc}
                 alt={name}
                 className={classes.alchemyItemImage}

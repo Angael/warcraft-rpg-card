@@ -1,0 +1,21 @@
+@layer ui {
+  .overlay {
+    z-index: var(--z-modal);
+    background: var(--bg-backdrop);
+    animation: modalFade var(--dur-med) var(--ease-out);
+  }
+  .box {
+    color: var(--text);
+    outline: none;
+  }
+  @keyframes modalFade {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .overlay {
+      animation: none;
+    }
+  }
+}

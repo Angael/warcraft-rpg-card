@@ -4,8 +4,8 @@ import { ALCHEMY_RECIPES_BY_CIRCLE } from "@/domain/alchemy/handbookAlchemy";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Stack, Text } from "@/ui";
-import { SegmentedControl, TextInput } from "@mantine/core";
+import { Group, Segmented, Stack, Text, TextInput } from "@/ui";
+import { Search } from "lucide-react";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 
@@ -68,9 +68,12 @@ export function RecipesTab() {
 
   return (
     <Stack gap="sm">
-      <Group justify="space-between" align="end" wrap="wrap">
+      <Group justify="space-between" gap="sm" wrap="wrap">
         <TextInput
           className={classes.searchInput}
+          type="search"
+          aria-label="Szukaj mikstury"
+          leftSection={<Search size={16} />}
           placeholder="Szukaj mikstury po nazwie lub efekcie..."
           value={recipeInput}
           onChange={(event) => {
@@ -81,12 +84,11 @@ export function RecipesTab() {
             });
           }}
         />
-        <SegmentedControl
+        <Segmented
+          aria-label="Które mikstury"
           value={recipeVisibility}
-          onChange={(value) =>
-            setRecipeVisibility((value as "known" | "owned" | "all") ?? "known")
-          }
-          data={[
+          onChange={setRecipeVisibility}
+          options={[
             { label: "Tylko znane", value: "known" },
             { label: "Posiadane", value: "owned" },
             { label: "Wszystkie", value: "all" },

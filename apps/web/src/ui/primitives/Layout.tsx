@@ -1,5 +1,5 @@
 /**
- * Why: layout primitives (Box, Stack, Group, SimpleGrid, Divider) replacing Mantine's. Each takes only its layout
+ * Why: layout primitives (Box, Stack, Group, SimpleGrid, Divider). Each takes only its layout
  * props (gap, align, justify, wrap, grow, cols) on the token spacing scale, plus normal HTML attributes. No style
  * shorthands: width, position, max-width… go in `style` or a CSS-module class.
  * Use in: any component that needs vertical/horizontal flow. Visual styling belongs in Card/Text/CSS modules.
@@ -12,7 +12,7 @@ export type BoxProps = Omit<HTMLAttributes<HTMLElement>, "color"> & {
   component?: ElementType;
   ref?: Ref<HTMLElement>;
   // Element-specific attributes for when `component` changes the tag. No open index signature on
-  // purpose: unknown props (e.g. leftover Mantine `mt`) must fail typecheck, not leak into the DOM.
+  // purpose: unknown props (e.g. `mt`) must fail typecheck, not leak into the DOM.
   htmlFor?: string;
   href?: string;
   to?: string;
@@ -61,7 +61,7 @@ export type GroupProps = BoxProps & {
   align?: Align;
   justify?: Justify;
   wrap?: CSSProperties["flexWrap"];
-  /** Children share the row width equally (Mantine `grow`). */
+  /** Children share the row width equally. */
   grow?: boolean;
 };
 
