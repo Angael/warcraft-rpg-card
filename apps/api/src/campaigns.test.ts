@@ -71,7 +71,11 @@ test("shared saves leave out the player's private texts", async () => {
 
 test("the GM's notes on participants never reach a player", async () => {
   const { gm, ala, id, sali } = await table();
-  const note = { type: "setGmNote", participantId: sali, note: "sekret" } as const;
+  const note = {
+    type: "setGmNote",
+    participantId: sali,
+    note: "sekret",
+  } as const;
   expect((await ala.act(id, note)).status).toBe(403);
   expect((await gm.act(id, note)).status).toBe(200);
   expect((await gm.campaign(id)).state.participants[0]?.gmNote).toBe("sekret");

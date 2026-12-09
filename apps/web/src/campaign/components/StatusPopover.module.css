@@ -7,7 +7,7 @@
 
 .fields {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 128px;
+  grid-template-columns: minmax(0, 1fr) 152px;
   gap: 8px;
 }
 .name,
@@ -15,6 +15,7 @@
   min-width: 0;
 }
 .turnsLabel {
+  padding-inline-start: 4px;
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
@@ -35,7 +36,7 @@
   text-align: left;
 }
 .current {
-  background: var(--bg-inset-2);
+  background: color-mix(in srgb, var(--tone-accent) 14%, transparent);
 }
 .usual {
   flex: none;

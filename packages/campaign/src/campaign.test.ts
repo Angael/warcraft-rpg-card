@@ -431,7 +431,11 @@ test("the GM's notes on participants are kept by id, limited and never reach pla
 
   assert.equal("gmNote" in of(run(state, note("a", "")), "a"), false);
   assert.equal(
-    parseAction({ type: "setGmNote", participantId: "a", note: "x".repeat(2001) }),
+    parseAction({
+      type: "setGmNote",
+      participantId: "a",
+      note: "x".repeat(2001),
+    }),
     null,
   );
   assert.deepEqual(
