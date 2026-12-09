@@ -4,7 +4,7 @@
  * The GM is whoever created the campaign; a player is anyone with a character in it. To everybody else the
  * campaign does not exist (404).
  * Use in: createApp (app.ts), which calls `characterSaved` / `characterDeleted` when a save changes.
- * Keep out: SQL (campaignDb.ts) and the turn rules (packages/campaign).
+ * Keep out: the GM's notes (campaignNotesRoutes.ts), SQL (campaignDb.ts) and the turn rules (packages/campaign).
  */
 import { randomBytes } from "node:crypto";
 import {
@@ -24,7 +24,9 @@ import {
 import type { Context, Hono } from "hono";
 import { streamSSE } from "hono/streaming";
 import type { CampaignRow } from "./campaignDb.ts";
+import { addCampaignNotesRoutes } from "./campaignNotesRoutes.ts";
 import type { Db, UserRow } from "./db.ts";
+import type { NoteFiles } from "./noteFiles.ts";
 
 const MAX_CAMPAIGNS = 20;
 /** Shorter than the server's idle timeout (server.ts) and those of common proxies. */
@@ -84,11 +86,13 @@ type CampaignEnv = { Variables: { user: UserRow } };
 export function addCampaignRoutes(
   app: Hono<CampaignEnv>,
   db: Db,
+  files: NoteFiles,
   sessionUser: (c: Context) => UserRow | null,
 ) {
-  const listeners = new Map<string, Set<() => void>>();
-  const notify = (id: string) => {
-    for (const listener of listeners.get(id) ?? []) listener();
+  const listeners = new Map<string, Set<{ isGm: boolean; wake: () => void }>>();
+  const notify = (id: string, forWhom: "all" | "gm" = "all") => {
+    for (const { isGm, wake } of listeners.get(id) ?? [])
+      if (isGm || forWhom === "all") wake();
   };
 
   const characterSaved = (userId: number, slug: string) => {
@@ -118,6 +122,7 @@ export function addCampaignRoutes(
   const view = (campaign: CampaignRow, userId: number): CampaignView => {
     const isGm = campaign.gm_user_id === userId;
     const state = db.campaignState(campaign);
+    const notes = db.notesVersions(campaign.id);
     return {
       id: campaign.id,
       name: campaign.name,
@@ -125,6 +130,7 @@ export function addCampaignRoutes(
       gmName: campaign.gm_name ?? "Mistrz gry",
       ...(isGm ? { inviteCode: campaign.invite_code } : {}),
       version: campaign.version,
+      notesVersion: isGm ? notes.version : notes.shared_version,
       state: isGm ? state : stateForPlayers(state),
       characters: db
         .campaignCharacters(campaign.id)
@@ -242,11 +248,12 @@ export function addCampaignRoutes(
     return sendView(c, id);
   });
 
-  app.delete("/api/campaigns/:id", (c) => {
+  app.delete("/api/campaigns/:id", async (c) => {
     const open = openCampaign(c);
     if (!open) return notFound(c);
     if (!open.isGm) return forbidden(c);
     db.deleteCampaign(open.campaign.id);
+    await files.removeCampaign(open.campaign.id);
     notify(open.campaign.id);
     return c.body(null, 204);
   });
@@ -316,6 +323,14 @@ export function addCampaignRoutes(
     return c.body(null, 204);
   });
 
+  addCampaignNotesRoutes(app, db, files, {
+    open: openCampaign,
+    changed: (id, forWhom) => {
+      db.touchCampaign(id);
+      notify(id, forWhom);
+    },
+  });
+
   // Carries no data, only "read it again": the read checks access each time. The first event is sent at
   // once, so a page that lost the connection catches up when the browser reconnects.
   app.get("/api/campaigns/:id/events", (c) => {
@@ -325,9 +340,12 @@ export function addCampaignRoutes(
     return streamSSE(c, async (stream) => {
       let changed = true;
       let wake = () => {};
-      const listener = () => {
-        changed = true;
-        wake();
+      const listener = {
+        isGm: open.isGm,
+        wake: () => {
+          changed = true;
+          wake();
+        },
       };
       const set = listeners.get(id) ?? new Set();
       listeners.set(id, set.add(listener));

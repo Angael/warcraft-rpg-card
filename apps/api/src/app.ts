@@ -22,6 +22,7 @@ import {
   googleAuthUrl,
   readState,
 } from "./google.ts";
+import { noteFiles } from "./noteFiles.ts";
 
 const COOKIE = "wrpg_session";
 const GOOGLE_ATTEMPT_COOKIE = "__Host-wrpg_google_attempt";
@@ -37,6 +38,8 @@ const CALLBACK_PATH = "/api/auth/google/callback";
 
 export interface AppOptions {
   db: Db;
+  /** Folder of the pictures and files in campaign notes. */
+  filesDir: string;
   googleClientId: string;
   verifyGoogleToken: VerifyGoogleToken;
   secureCookies: boolean;
@@ -206,7 +209,12 @@ export function createApp(opts: AppOptions) {
     });
   });
 
-  const campaigns = addCampaignRoutes(app, db, sessionUser);
+  const campaigns = addCampaignRoutes(
+    app,
+    db,
+    noteFiles(opts.filesDir),
+    sessionUser,
+  );
 
   app.use("/api/characters/*", async (c, next) => {
     const user = sessionUser(c);

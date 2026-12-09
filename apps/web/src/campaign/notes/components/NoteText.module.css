@@ -1,0 +1,9 @@
+.text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

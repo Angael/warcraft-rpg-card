@@ -317,6 +317,7 @@ test("player state and preview hide the bench and creature health", () => {
     role: "gm",
     gmName: "Ala",
     version: 3,
+    notesVersion: 0,
     inviteCode: "secret",
     state,
     characters: [

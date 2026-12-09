@@ -26,6 +26,7 @@ import {
   useState,
 } from "react";
 import { type LiveCampaign, sendCampaignAction } from "../campaignStore";
+import { OwnHandouts } from "../notes/components/OwnHandouts";
 import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import { participantName } from "../participantName";
 import { turnsLabel } from "../statuses";
@@ -167,12 +168,15 @@ export function FightPanelView({
   me,
   characters,
   onSend,
+  children,
 }: {
   view: CampaignView;
   /** The player's own character. */
   me: Participant;
   characters: LiveCampaign["characters"];
   onSend: (action: CampaignAction) => Promise<boolean>;
+  /** Under the fight. */
+  children?: ReactNode;
 }) {
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -279,6 +283,7 @@ export function FightPanelView({
           </div>
         ) : null}
       </div>
+      {children}
 
       {openCharacter ? (
         <PartySheetDialog
@@ -300,6 +305,8 @@ export function FightPanel() {
       me={me}
       characters={campaign.characters}
       onSend={(action) => sendCampaignAction(view.id, action)}
-    />
+    >
+      <OwnHandouts view={view} />
+    </FightPanelView>
   );
 }

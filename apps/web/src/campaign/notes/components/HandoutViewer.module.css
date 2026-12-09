@@ -1,0 +1,16 @@
+.text {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+}
+.pdf {
+  width: 100%;
+  height: min(72dvh, 900px);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+}
+@media (pointer: coarse) {
+  .pdf {
+    display: none;
+  }
+}

@@ -3,6 +3,9 @@
  * `POST /api/test/login` instead of Google. Never part of the production image (which compiles src/server.ts).
  * Use in: apps/web/playwright.config.ts.
  */
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { Hono } from "hono";
 import { setCookie } from "hono/cookie";
 import { createApp } from "../src/app.ts";
@@ -22,6 +25,7 @@ server.route(
   "/",
   createApp({
     db,
+    filesDir: mkdtempSync(join(tmpdir(), "wrpg-e2e-")),
     googleClientId: "test",
     verifyGoogleToken: () => Promise.reject(new Error("no Google in tests")),
     secureCookies: false,

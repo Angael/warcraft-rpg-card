@@ -79,6 +79,9 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.place + .tab {
+  margin-left: 14px;
+}
 .place:hover {
   color: var(--text-link);
 }

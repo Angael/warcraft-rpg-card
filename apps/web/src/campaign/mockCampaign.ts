@@ -56,6 +56,7 @@ export const mockCampaign = (
   role,
   gmName: "Marek",
   version: 1,
+  notesVersion: 0,
   state: {
     combat: { round: 3, activeId },
     participants: [MOCK_CHARACTER_PARTICIPANT, MOCK_NPC],

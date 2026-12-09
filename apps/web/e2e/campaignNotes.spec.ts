@@ -1,0 +1,272 @@
+// The GM's notes and what players get from them, live, in separate signed-in browsers against the real API.
+import { type Locator, type Page, expect } from "@playwright/test";
+import { button, sali, test } from "./campaignTable";
+
+const ART = "public/wiki/images/classPath/";
+const MAP = `${ART}paladyn_rycerz_srebrnej_dloni_06.avif`;
+const PORTRAIT = `${ART}paladyn_rycerz_srebrnej_dloni_05.avif`;
+const MAP_TITLE = "paladyn rycerz srebrnej dloni 06";
+
+const tree = (page: Page) => page.getByRole("tree", { name: "Notatki" });
+const item = (page: Page, name: string) =>
+  tree(page).getByRole("treeitem", { name, exact: true });
+const treeShape = (page: Page) =>
+  tree(page)
+    .getByRole("treeitem")
+    .evaluateAll((rows) =>
+      rows.map(
+        (row) =>
+          `${row.getAttribute("aria-level")} ${row.getAttribute("aria-label")}`,
+      ),
+    );
+const loaded = (picture: Locator) =>
+  expect
+    .poll(() =>
+      picture.evaluate((image) => (image as HTMLImageElement).naturalWidth),
+    )
+    .toBeGreaterThan(0);
+
+async function openNotes(gm: Page) {
+  await gm.getByRole("link", { name: "Notatki", exact: true }).click();
+  await expect(gm.getByText("Upuść tu mapy i portrety")).toBeVisible();
+}
+
+/** Typing starts right after the click: the title must already be there for it. */
+async function addNote(gm: Page, title: string, text = "") {
+  const isPhone = (gm.viewportSize()?.width ?? 0) < 992;
+  if (isPhone && !(await button(gm, "Nowa notatka").isVisible()))
+    await gm.getByRole("link", { name: "Wróć do notatek" }).click();
+  await button(gm, "Nowa notatka").click();
+  await gm.keyboard.type(title);
+  await gm.keyboard.press("Enter");
+  if (text) await gm.keyboard.type(text);
+}
+
+test("the GM shows a map and a text, and players get them where they are", async ({
+  campaign: { gm, player },
+}) => {
+  const phone = (gm.viewportSize()?.width ?? 0) < 992;
+  await openNotes(gm);
+  await addNote(gm, "Port", "Strażnicy biorą łapówki");
+  await gm.locator("input[type=file]").setInputFiles(MAP);
+  // One picture opens by itself, in the note it was added to.
+  await expect(gm.getByRole("textbox", { name: "Tytuł" })).toHaveValue(
+    MAP_TITLE,
+  );
+  await expect(gm.getByRole("navigation", { name: "Leży w" })).toHaveText(
+    "Port",
+  );
+  await loaded(gm.getByRole("img", { name: MAP_TITLE }));
+  await gm.getByRole("textbox", { name: "Tytuł" }).fill("Mapa portu");
+
+  // The player reads their sheet and knows nothing yet.
+  await player.goto("/info");
+  await expect(player.getByText("Marek pokazuje")).toHaveCount(0);
+  await button(gm, "Pokaż graczom").click();
+  await player.getByRole("button", { name: /Marek pokazuje/ }).click();
+  const viewer = player.getByRole("dialog", { name: "Mapa portu" });
+  await loaded(viewer.getByRole("img", { name: "Mapa portu" }));
+  await expect(button(viewer, "Kopiuj obraz")).toBeVisible();
+  await expect(button(viewer, "Schowaj przed graczami")).toHaveCount(0);
+  // Hidden again: gone from under the player's eyes.
+  await button(gm, "Schowaj").click();
+  await expect(viewer).toHaveCount(0);
+  await button(gm, "Pokaż graczom").click();
+  await button(player, "Zamknij").click();
+  await expect(player.getByText("Marek pokazuje")).toHaveCount(0);
+
+  await addNote(gm, "List", "Spotkajmy się o północy");
+  await button(gm, "Pokaż graczom").click();
+  await expect(player.getByText("Marek pokazuje")).toBeVisible();
+  await player.getByRole("link", { name: "Drużyna", exact: true }).click();
+  const handouts = player.getByRole("list", {
+    name: "Materiały od mistrza gry",
+  });
+  await expect(handouts.getByRole("listitem")).toHaveCount(2);
+  await button(player, "Zamknij").click();
+  await button(handouts, "List").click();
+  await expect(player).toHaveURL(/\/notes\//);
+  const letter = player.getByRole("dialog", { name: "List" });
+  await expect(letter).toContainText("Spotkajmy się o północy");
+  // What the GM corrects, the player sees.
+  await gm.getByRole("textbox", { name: "Treść" }).fill("O świcie");
+  await expect(letter).toContainText("O świcie");
+  // The address opens the same thing again; the GM's own text stays theirs.
+  await player.reload();
+  await expect(letter).toBeVisible();
+  await player.keyboard.press("Escape");
+  await expect(letter).toHaveCount(0);
+  await expect(player.getByText("Strażnicy")).toHaveCount(0);
+
+  // In battle mode the map is one tap away.
+  await player.goto("/battle");
+  await button(
+    player.getByRole("region", { name: "Przy stole" }),
+    "Mapa portu",
+  ).click();
+  await expect(viewer).toBeVisible();
+  await player.keyboard.press("Escape");
+
+  if (phone) await gm.getByRole("link", { name: "Wróć do notatek" }).click();
+  await gm.goto(`${gm.url().split("/notes")[0]}/notes`);
+  await expect(
+    gm.getByRole("list", { name: "Na stole" }).getByRole("listitem"),
+  ).toHaveCount(2);
+});
+
+test("notes are arranged by dragging and with the keyboard, and survive a reload", async ({
+  campaign: { gm },
+}, testInfo) => {
+  test.skip(testInfo.project.name === "phone", "a mouse and a keyboard");
+  await openNotes(gm);
+  for (const title of ["Miasto", "Karczma", "Wątki"]) await addNote(gm, title);
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Miasto", "1 Karczma", "1 Wątki"]);
+
+  const drag = async (name: string, target: string, share: number) => {
+    const from = await item(gm, name).boundingBox();
+    const to = await item(gm, target).boundingBox();
+    if (!from || !to) throw new Error("No row");
+    await gm.mouse.move(from.x + 90, from.y + from.height / 2);
+    await gm.mouse.down();
+    await gm.mouse.move(from.x + 96, from.y + from.height / 2 + 10, {
+      steps: 3,
+    });
+    await gm.mouse.move(to.x + 90, to.y + to.height * share, { steps: 8 });
+    await gm.mouse.up();
+  };
+  await drag("Karczma", "Miasto", 0.5);
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Miasto", "2 Karczma", "1 Wątki"]);
+  await drag("Wątki", "Miasto", 0.1);
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Wątki", "1 Miasto", "2 Karczma"]);
+  // Not into itself.
+  await drag("Miasto", "Karczma", 0.5);
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Wątki", "1 Miasto", "2 Karczma"]);
+
+  await item(gm, "Karczma").focus();
+  await gm.keyboard.press("Alt+ArrowLeft");
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Wątki", "1 Miasto", "1 Karczma"]);
+  await expect(item(gm, "Karczma")).toBeFocused();
+  await gm.keyboard.press("Alt+ArrowUp");
+  await gm.keyboard.press("Alt+ArrowRight");
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Wątki", "2 Karczma", "1 Miasto"]);
+  // The last move has been sent.
+  await gm.waitForTimeout(500);
+  await gm.reload();
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual(["1 Wątki", "2 Karczma", "1 Miasto"]);
+
+  await item(gm, "Wątki").focus();
+  await gm.keyboard.press("Delete");
+  await button(
+    gm.getByRole("dialog", { name: "Usunąć: Wątki?" }),
+    "Usuń",
+  ).click();
+  await expect.poll(() => treeShape(gm)).toEqual(["1 Miasto"]);
+});
+
+test("files are dropped on a note and pasted anywhere", async ({
+  campaign: { gm },
+}, testInfo) => {
+  test.skip(testInfo.project.name === "phone", "a mouse and a keyboard");
+  await openNotes(gm);
+  await addNote(gm, "Miasto");
+  await addNote(gm, "Wątki");
+  const files = await gm.evaluateHandle(
+    async (urls) => {
+      const transfer = new DataTransfer();
+      for (const url of urls) {
+        const blob = await (await fetch(url)).blob();
+        transfer.items.add(new File([blob], url.split("/").pop() ?? ""));
+      }
+      transfer.items.add(new File(["Plan napadu"], "plan.txt"));
+      transfer.items.add(new File(["<svg/>"], "zle.bin"));
+      return transfer;
+    },
+    [MAP, PORTRAIT].map((path) => path.replace("public", "")),
+  );
+  await item(gm, "Miasto").dispatchEvent("dragover", { dataTransfer: files });
+  await expect(gm.getByText("Upuść, żeby dodać do: Miasto")).toBeVisible();
+  await item(gm, "Miasto").dispatchEvent("drop", { dataTransfer: files });
+  await expect
+    .poll(() => treeShape(gm))
+    .toEqual([
+      "1 Miasto",
+      `2 ${MAP_TITLE}`,
+      "2 paladyn rycerz srebrnej dloni 05",
+      "2 plan",
+      "1 Wątki",
+    ]);
+  // What cannot be added says why and can be put away.
+  await expect(gm.getByRole("alert")).toContainText("Można dodać obrazy");
+  await button(gm, "Porzuć: zle").click();
+  await expect(gm.getByRole("alert")).toHaveCount(0);
+
+  // A screenshot pasted while writing lands in the same note; a text pasted outside of a field is a new one.
+  await item(gm, "Wątki").click();
+  await gm.getByRole("textbox", { name: "Treść" }).focus();
+  const paste = (kind: "picture" | "text") =>
+    gm.evaluate(
+      async ([kind, url]) => {
+        const transfer = new DataTransfer();
+        if (kind === "picture") {
+          const blob = await (await fetch(url)).blob();
+          transfer.items.add(new File([blob], "image.png"));
+        } else transfer.setData("text/plain", "Wklejony plan");
+        (document.activeElement ?? document.body).dispatchEvent(
+          new ClipboardEvent("paste", {
+            clipboardData: transfer,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      },
+      [kind, MAP.replace("public", "")] as const,
+    );
+  await paste("picture");
+  await expect(gm.getByRole("textbox", { name: "Tytuł" })).toHaveValue(
+    "Wklejony obraz",
+  );
+  await expect(gm.getByRole("navigation", { name: "Leży w" })).toHaveText(
+    "Wątki",
+  );
+  await gm.evaluate(() => (document.activeElement as HTMLElement).blur());
+  await paste("text");
+  await expect(gm.getByRole("textbox", { name: "Treść" })).toHaveValue(
+    "Wklejony plan",
+  );
+});
+
+test("writing goes on without a connection", async ({
+  campaign: { gm, player },
+}) => {
+  await openNotes(gm);
+  await addNote(gm, "Miasto", "Stare");
+  await button(gm, "Pokaż graczom").click();
+  await expect(player.getByText("Marek pokazuje")).toBeVisible();
+  await gm.context().setOffline(true);
+  await gm.getByRole("textbox", { name: "Treść" }).fill("Nowe mury");
+  await gm.waitForTimeout(1_000);
+  await expect(gm.getByRole("textbox", { name: "Treść" })).toHaveValue(
+    "Nowe mury",
+  );
+  await gm.context().setOffline(false);
+  await player.getByRole("button", { name: /Marek pokazuje/ }).click();
+  await expect(player.getByRole("dialog", { name: "Miasto" })).toContainText(
+    "Nowe mury",
+    { timeout: 15_000 },
+  );
+  await expect(player.getByText(sali).first()).toBeAttached();
+});

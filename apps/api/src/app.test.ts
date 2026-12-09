@@ -8,6 +8,7 @@ import { MAX_VERSIONS, VERSION_INTERVAL_MS, openDb } from "./db.ts";
 const make = (extra: { staticDir?: string } = {}) => {
   let lastNonce = "";
   const app = createApp({
+    filesDir: "unused",
     db: openDb(":memory:"),
     googleClientId: "client",
     adminEmails: ["Boss@x.com"],

@@ -4,7 +4,9 @@
  * the table.
  * The GM starts and ends combat, passes turns, edits resources, prepares creatures, gives statuses and can
  * look at the page as players see it; a player ends their own turn and sets their own initiative.
- * Use in: App route. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
+ * Players also get everything the GM has shown them; `/campaigns/:id/notes/:noteId` is the same page with that thing open.
+ * To the GM that address is their notes (GmNotes).
+ * Use in: App routes. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
  * is done once in a while: invites, removing, leaving (CampaignSettingsPage).
  */
 import {
@@ -19,12 +21,17 @@ import { NumberField } from "@/campaign/components/InlineField";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
 import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
 import { StatusDialog } from "@/campaign/components/StatusDialog";
+import { HandoutGallery } from "@/campaign/notes/components/HandoutGallery";
+import { HandoutViewer } from "@/campaign/notes/components/HandoutViewer";
+import { notePath } from "@/campaign/notes/noteActions";
+import { useCampaignNotes } from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
 import { useCreatureTemplate } from "@/campaign/useCreatureTemplate";
-import { Button, EmptyState, Group, IconButton, Text, cx } from "@/ui";
+import { Button, EmptyState, Group, IconButton, Text, Title, cx } from "@/ui";
 import {
   type CampaignAction,
+  type CampaignNote,
   type CampaignStatus,
   type CampaignView,
   MAX_NPCS,
@@ -33,12 +40,14 @@ import {
   type ResourceValues,
   countNpcs,
   newNpcId,
+  notesForPlayers,
   viewForPlayer,
 } from "@wrpg/campaign";
 import { Eye, Settings, Swords, Users } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
+import { GmNotes } from "./GmNotes";
 import s from "./campaigns.module.css";
 
 type Send = (action: CampaignAction) => Promise<boolean>;
@@ -320,12 +329,55 @@ function CampaignContent({
   );
 }
 
+/** Everything the GM has shown, newest first. */
+function Handouts({
+  campaignId,
+  notes,
+  openId,
+  onOpen,
+}: {
+  campaignId: string;
+  notes: CampaignNote[];
+  openId: string | null;
+  onOpen: (id: string | null) => void;
+}) {
+  return (
+    <>
+      {notes.length ? (
+        <section className={s.handouts}>
+          <Title order={2}>Materiały</Title>
+          <HandoutGallery
+            campaignId={campaignId}
+            notes={notes}
+            label="Materiały od mistrza gry"
+            onOpen={({ id }) => onOpen(id)}
+          />
+        </section>
+      ) : null}
+      <HandoutViewer
+        campaignId={campaignId}
+        notes={notes}
+        openId={openId}
+        onOpen={onOpen}
+      />
+    </>
+  );
+}
+
 function CampaignScreen({
   view,
   campaign,
 }: { view: CampaignView; campaign: LiveCampaign }) {
+  const { noteId = null } = useParams();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [preview, setPreview] = useState(false);
+  const [previewNoteId, setPreviewNoteId] = useState<string | null>(null);
   useOpenMemberCharacter(view);
+  const { notes } = useCampaignNotes(view);
+  const isGm = view.role === "gm";
+  if (isGm && pathname.startsWith(`/campaigns/${view.id}/notes`))
+    return <GmNotes view={view} noteId={noteId} />;
   return (
     <main className={s.page}>
       {preview ? <PreviewBar onLeave={() => setPreview(false)} /> : null}
@@ -336,6 +388,23 @@ function CampaignScreen({
         campaign={campaign}
         onPreview={() => setPreview(true)}
       />
+      {!notes || (isGm && !preview) ? null : (
+        <Handouts
+          campaignId={view.id}
+          notes={isGm ? notesForPlayers(notes) : notes}
+          openId={isGm ? previewNoteId : noteId}
+          onOpen={
+            isGm
+              ? setPreviewNoteId
+              : (id) =>
+                  // Paging and closing replace the address, so Back leaves the viewer once.
+                  navigate(
+                    id ? notePath(view.id, id) : `/campaigns/${view.id}`,
+                    { replace: noteId !== null, preventScrollReset: true },
+                  )
+          }
+        />
+      )}
     </main>
   );
 }

@@ -77,6 +77,7 @@ it("strips owner-only resource edits from the player preview", () => {
     role: "gm",
     gmName: "Ala",
     version: 3,
+    notesVersion: 0,
     state: EMPTY_CAMPAIGN_STATE,
     characters: [
       {

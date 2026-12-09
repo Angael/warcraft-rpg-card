@@ -35,6 +35,8 @@ export interface CampaignView {
   inviteCode?: string;
   /** Grows with every change, so an older answer that arrives late can be dropped. */
   version: number;
+  /** Read the notes again when it differs from theirs (`CampaignNotes.version`). */
+  notesVersion: number;
   state: CampaignState;
   characters: CampaignCharacter[];
 }

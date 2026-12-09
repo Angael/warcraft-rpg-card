@@ -1,7 +1,8 @@
 /**
  * Why: app root: Mantine theme, router and the page frame. Routes: `/` character list + handbook entry,
  * sheet tabs (/info, /battle, /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create`
- * wizard, `/wiki/*` handbook (lazy chunk), `/campaigns`, `/campaigns/:id`, `/campaigns/:id/settings` and `/join/:code`
+ * wizard, `/wiki/*` handbook (lazy chunk), `/campaigns`, `/campaigns/:id`, `/campaigns/:id/notes/:noteId?`,
+ * `/campaigns/:id/settings` and `/join/:code`
  * (invite link) campaigns (lazy),
  * `/admin` every player's characters (admins only, lazy). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
  * every route so they never remount between sections.
@@ -9,6 +10,7 @@
  */
 import "@mantine/core/styles.layer.css";
 import "@mantine/notifications/styles.layer.css";
+import { useCampaignList } from "@/campaign/campaignStore";
 import { useOwnPlace } from "@/campaign/ownCampaign";
 import { readPendingInvite } from "@/campaign/pendingInvite";
 import { FloatingHelpers } from "@/components/helpers/FloatingHelpers";
@@ -76,6 +78,11 @@ const CampaignSettingsPage = lazy(() =>
     default: m.CampaignSettingsPage,
   })),
 );
+const NewHandout = lazy(() =>
+  import("@/campaign/notes/components/NewHandout").then((m) => ({
+    default: m.NewHandout,
+  })),
+);
 const JoinCampaignPage = lazy(() =>
   import("@/pages/campaigns/JoinCampaignPage").then((m) => ({
     default: m.JoinCampaignPage,
@@ -126,9 +133,13 @@ function AppFrame() {
   const isSheetRoute = SHEET_PATHS.includes(location.pathname);
   const showHelpers = isSheetRoute && isCreated;
   const { summary } = useOwnPlace();
-  const isPartyRoute =
-    summary?.role === "player" &&
-    location.pathname.startsWith(`/campaigns/${summary.id}`);
+  const { list } = useCampaignList();
+  // A player's party is a tab of the sheet, and a GM's campaign has tabs of its own.
+  const hasCampaignTabs = list?.some(
+    ({ id, role }) =>
+      location.pathname.startsWith(`/campaigns/${id}`) &&
+      (role === "gm" || id === summary?.id),
+  );
   const isWikiRoute = location.pathname.startsWith("/wiki");
   useDocumentTitle(ROUTE_TITLES[location.pathname], !isWikiRoute);
 
@@ -136,7 +147,7 @@ function AppFrame() {
     <div
       className={classes.pageBg}
       data-has-helpers={showHelpers}
-      data-has-tabbar={showHelpers || isPartyRoute}
+      data-has-tabbar={showHelpers || hasCampaignTabs || false}
     >
       <div className={classes.rootShell}>
         <AppTopBar />
@@ -196,6 +207,10 @@ function AppFrame() {
             { path: "/campaigns", page: <CampaignsPage /> },
             { path: "/campaigns/:id", page: <CampaignPage /> },
             {
+              path: "/campaigns/:id/notes/:noteId?",
+              page: <CampaignPage />,
+            },
+            {
               path: "/campaigns/:id/settings",
               page: <CampaignSettingsPage />,
             },
@@ -217,6 +232,11 @@ function AppFrame() {
         <NoteEditorModal />
         {showHelpers ? <FloatingHelpers /> : null}
         <QuickFindHost />
+        {summary?.role === "player" ? (
+          <Suspense fallback={null}>
+            <NewHandout key={summary.id} campaignId={summary.id} />
+          </Suspense>
+        ) : null}
         <UpdateBanner />
       </div>
     </div>

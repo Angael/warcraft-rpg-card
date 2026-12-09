@@ -1,9 +1,10 @@
 # Bare-Min Agent Notes
 
 ## Current major effort: campaigns and live combat (#86)
-Players link their characters in a campaign, everyone sees everyone live, and the game master (GM) runs turns and statuses. Next: using abilities in combat, active effects that count, and handouts (notes, images and files the GM shares; files on the server volume, references in the database). Plan and progress: the checkboxes in #86; tick them when the PR that does the work lands.
+Players link their characters in a campaign, everyone sees everyone live, and the game master (GM) runs turns and statuses. The GM keeps a tree of notes, pictures and PDFs and shows them to the players. Next: using abilities in combat and active effects that count. Plan and progress: the checkboxes in #86; tick them when the PR that does the work lands.
 - `packages/campaign` — campaign state, turn rules and actions (pure, shared by API and web). A change of the state is always a `CampaignAction`; add new ones there, with a test.
 - API: `apps/api/src/campaignRoutes.ts` (access, live event stream), `campaignDb.ts` (storage). Web: `src/campaign` (live store, components), `src/pages/campaigns`.
+- Notes: `packages/campaign/src/notes.ts` (tree, `NoteEdit`, what players get), `apps/api/src/campaignNotes*.ts`, `noteFiles.ts` (files in `campaign-files` beside the SQLite file, type checked by bytes, never SVG/HTML), web `src/campaign/notes`. A change is always a `NoteEdit`; players only ever get `notesForPlayers`, and a hidden file is a 404 to them.
 - GM = the user who created the campaign; there is no separate GM account. A character is in one campaign at a time.
 - Turn order, statuses and NPCs live in the campaign, never in a character's save. A character's numbers live in its save. The GM edits only current values (maxima come from the sheet), through the API's `editResources`, which reapplies them to saves with an older `meta.gmRev`.
 - Saves shared with the campaign go through `sharedSave` (private texts removed). A new private text field in the save must be added there.
