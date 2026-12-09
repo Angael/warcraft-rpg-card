@@ -61,6 +61,8 @@ type LightboxProps = {
   title: ReactNode;
   /** What can be done with the picture on screen: `ZoomButton`s beside the zoom controls. */
   actions?: ReactNode;
+  /** Drawn over the picture on screen, in its pixels (ZoomStage `overlay`). */
+  overlay?: (scale: number) => ReactNode;
 };
 
 export function Lightbox({ opened, ...props }: LightboxProps) {
@@ -76,6 +78,7 @@ function Viewer({
   onClose,
   title,
   actions,
+  overlay,
   current,
 }: Omit<LightboxProps, "opened"> & { current: LightboxImage }) {
   const titleId = useId();
@@ -193,6 +196,7 @@ function Viewer({
               src={current.src}
               previewSrc={current.previewSrc}
               alt={current.alt}
+              overlay={overlay}
             >
               {many ? (
                 <>

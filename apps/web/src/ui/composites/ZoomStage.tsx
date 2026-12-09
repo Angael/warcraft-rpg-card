@@ -17,6 +17,7 @@ export function ZoomStage({
   alt,
   onError,
   className,
+  overlay,
   children,
 }: {
   zoom: Zoom;
@@ -26,6 +27,12 @@ export function ZoomStage({
   alt: string;
   onError?: () => void;
   className?: string;
+  /**
+   * Drawn on the picture in its own pixels (an SVG with viewBox 0 0 width height fills it), so it zooms and turns with
+   * it; gets the zoom to keep strokes and text one size on screen. Elements marked `data-zoom-skip` take their own
+   * pointer input instead of moving the picture.
+   */
+  overlay?: (scale: number) => ReactNode;
   /** Things lying over the picture; buttons and links in it keep their clicks. */
   children?: ReactNode;
 }) {
@@ -58,6 +65,9 @@ export function ZoomStage({
           onLoad={() => setLoadedSrc(src)}
           onError={onError}
         />
+        {overlay ? (
+          <div className={s.overlay}>{overlay(view.scale)}</div>
+        ) : null}
       </div>
       {children}
     </div>

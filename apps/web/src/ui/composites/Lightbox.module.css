@@ -9,6 +9,8 @@
 .viewer {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
+  /* A long title shortens instead of widening the viewer past the screen. */
+  grid-template-columns: minmax(0, 1fr);
   height: 100%;
   color: var(--text-on-tone);
   outline: none;

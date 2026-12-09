@@ -36,6 +36,16 @@
   max-width: none;
   -webkit-user-drag: none;
 }
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+.overlay > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
 
 .controls,
 .scale {

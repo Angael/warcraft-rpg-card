@@ -229,7 +229,10 @@ export function useZoom(options: ZoomOptions) {
     let lastTap: (Point & { time: number }) | null = null;
 
     const onPointerDown = (event: PointerEvent) => {
-      if (event.button !== 0 || (event.target as Element).closest("button, a"))
+      if (
+        event.button !== 0 ||
+        (event.target as Element).closest("button, a, [data-zoom-skip]")
+      )
         return;
       element.setPointerCapture(event.pointerId);
       const at = fromMiddle(event);
