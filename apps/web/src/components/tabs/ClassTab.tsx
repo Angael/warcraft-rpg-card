@@ -37,10 +37,10 @@ import { isClassId } from "@/types/enums";
 import {
   FactStrip,
   IconMark,
+  LevelTabs,
   PlainButton,
   Readout,
   Stack,
-  Stepper,
   Text,
   UiTile,
 } from "@/ui";
@@ -298,11 +298,10 @@ export function ClassTab() {
               Postać nie ma wybranej ścieżki.
             </Text>
           ) : (
-            <Stepper
+            <LevelTabs
               aria-label="Decyzje ścieżki"
               unit="lvl"
               current={character.experience.level}
-              progressKey={`${character.name}|${character.pathId}:path`}
               steps={allLevels.map((level) => {
                 const hasChoice = level.choose !== undefined;
                 return pathLevelStep({

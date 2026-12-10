@@ -144,7 +144,7 @@ const warrior = [
 ];
 
 const meta = {
-  title: "Composites/AbilityList",
+  title: "Sheet/Abilities/AbilityList",
   component: AbilityList,
   args: {
     groups: [

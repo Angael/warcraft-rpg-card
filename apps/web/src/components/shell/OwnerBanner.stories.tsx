@@ -30,7 +30,7 @@ function OwnerFixture({
 }
 
 const meta = {
-  title: "Composites/OwnerBanner",
+  title: "App shell/OwnerBanner",
   component: OwnerBanner,
 } satisfies Meta<typeof OwnerBanner>;
 export default meta;

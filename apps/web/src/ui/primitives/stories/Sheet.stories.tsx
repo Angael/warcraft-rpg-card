@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button, Sheet, Stack, Text } from "../index";
 
 const meta = {
-  title: "Overlays/Sheet",
+  title: "Shared/Overlays/Sheet",
   component: Sheet,
   args: {
     opened: false,

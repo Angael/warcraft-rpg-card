@@ -4,7 +4,7 @@ import { Button, Card } from "../primitives";
 import { EmptyState } from "./EmptyState";
 
 const meta = {
-  title: "Composites/EmptyState",
+  title: "Shared/Composites/EmptyState",
   component: EmptyState,
   args: {
     icon: <UserRound size={28} />,

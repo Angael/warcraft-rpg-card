@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router";
 import { WikiNotFound } from "./WikiNotFound";
 
 const meta = {
-  title: "Composites/Wiki Not Found",
+  title: "Wiki/Wiki Not Found",
   component: WikiNotFound,
   decorators: [
     (Story) => (

@@ -5,7 +5,7 @@ import { Card, Stack, TONES, Text, type Tone } from "../primitives";
 import { NudgeSlider } from "./NudgeSlider";
 
 const meta = {
-  title: "Composites/NudgeSlider",
+  title: "Shared/Composites/NudgeSlider",
   component: NudgeSlider,
   args: {
     name: "Zdrowie",

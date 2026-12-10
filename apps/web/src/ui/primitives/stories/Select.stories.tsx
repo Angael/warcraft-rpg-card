@@ -13,7 +13,7 @@ const CATEGORIES: SelectOption[] = [
 ];
 
 const meta = {
-  title: "Primitives/Select",
+  title: "Shared/Primitives/Select",
   component: Select,
 } satisfies Meta<typeof Select>;
 export default meta;

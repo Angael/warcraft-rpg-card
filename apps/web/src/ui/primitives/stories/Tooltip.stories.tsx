@@ -3,7 +3,7 @@ import { Info, Trash2 } from "lucide-react";
 import { Badge, Group, IconButton, Stack, Text, Tooltip } from "../index";
 
 const meta = {
-  title: "Overlays/Tooltip",
+  title: "Shared/Overlays/Tooltip",
   component: Tooltip,
   args: {
     label: "Usuń z chmury",

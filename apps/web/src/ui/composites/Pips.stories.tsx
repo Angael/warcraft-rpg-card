@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Pips } from "./Pips";
 
 const meta = {
-  title: "Composites/Pips",
+  title: "Shared/Composites/Pips",
   component: Pips,
   args: { label: "Ranga", value: 2, max: 5 },
 } satisfies Meta<typeof Pips>;

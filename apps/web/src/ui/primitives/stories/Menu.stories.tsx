@@ -3,7 +3,7 @@ import { Copy, Download, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Button, Menu, MenuDivider, MenuItem, MenuLabel } from "../index";
 
-const meta = { title: "Overlays/Menu" } satisfies Meta;
+const meta = { title: "Shared/Overlays/Menu" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

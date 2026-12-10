@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Progress, Stack, TONES, Text } from "../index";
 
 const meta = {
-  title: "Primitives/Progress",
+  title: "Shared/Primitives/Progress",
   component: Progress,
   args: { value: 45, tone: "accent", size: "sm", "aria-label": "Postęp" },
   argTypes: {

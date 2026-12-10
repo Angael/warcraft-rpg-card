@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { UpdateBannerView } from "./UpdateBanner";
 
 const meta = {
-  title: "Composites/UpdateBanner",
+  title: "App shell/UpdateBanner",
   component: UpdateBannerView,
   args: { status: "ready", onReload: () => {}, onDismiss: () => {} },
 } satisfies Meta<typeof UpdateBannerView>;

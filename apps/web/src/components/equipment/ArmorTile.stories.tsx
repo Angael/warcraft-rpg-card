@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArmorTile } from "./ArmorTile";
 
 const meta = {
-  title: "Sheet/Armor",
+  title: "Sheet/Equipment/Armor",
   component: ArmorTile,
   loaders: [loadDalinar],
   decorators: [withCharacter],

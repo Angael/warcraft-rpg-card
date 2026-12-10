@@ -37,7 +37,7 @@ function Fixture({
 }
 
 const meta = {
-  title: "Composites/CharacterSwitcher",
+  title: "App shell/CharacterSwitcher",
   decorators: [
     (Story) => (
       <div style={{ maxWidth: 320 }}>

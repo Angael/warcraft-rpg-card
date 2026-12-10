@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge, Card, Group, SimpleGrid, Stack, Text, Title } from "../index";
 
-const meta = { title: "Primitives/Card", component: Card } satisfies Meta<
-  typeof Card
->;
+const meta = {
+  title: "Shared/Primitives/Card",
+  component: Card,
+} satisfies Meta<typeof Card>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

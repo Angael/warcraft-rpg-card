@@ -3,7 +3,7 @@ import { Stack, Text } from "../primitives";
 import { InlineList, MarkerList } from "./TextLists";
 
 const meta = {
-  title: "Composites/TextLists",
+  title: "Shared/Composites/TextLists",
   component: MarkerList,
   args: { children: null },
 } satisfies Meta<typeof MarkerList>;

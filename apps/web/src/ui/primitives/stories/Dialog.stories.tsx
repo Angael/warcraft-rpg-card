@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button, Dialog, Stack, Text } from "../index";
 
 const meta = {
-  title: "Overlays/Dialog",
+  title: "Shared/Overlays/Dialog",
   component: Dialog,
   args: {
     opened: false,

@@ -2,27 +2,31 @@
 /** Path progression: newly unlocked picks are asked for, saved and still there after a reload. */
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import { openApp, readSave, seedSave } from "@/test/renderApp";
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 // A current save from before „Wyrzeczenia” had its talent choice.
 import lowcaDemonow from "./__fixtures__/lowcaDemonow.save.json";
 
+/** Opens a reached path level's tab; its page is the tab panel. */
 const findLevel = async (level: number) => {
-  const cards = await screen.findAllByTestId("path-level-card");
-  const matching = cards.filter((card) =>
-    within(card).queryByRole("button", {
-      name: new RegExp(`^Poziom ${level}:`),
-    }),
+  const tabs = await screen.findAllByTestId("path-level-card");
+  const matching = tabs.filter((tab) =>
+    tab.getAttribute("aria-label")?.startsWith(`${level} lvl:`),
   );
   expect(matching).toHaveLength(1);
-  return { card: matching[0], ...within(matching[0]) };
+  const tab = matching[0]!;
+  fireEvent.click(tab);
+  const page = await screen.findByRole("tabpanel", {
+    name: new RegExp(`^${level} lvl:`),
+  });
+  return { tab, ...within(page) };
 };
 
 const expectPicked = async (level: number) => {
-  const card = await findLevel(level);
-  await card.findByRole("button", { name: `Poziom ${level}: zmień` });
-  expect(card.card.dataset.state).toBe("done");
-  return card;
+  const page = await findLevel(level);
+  await page.findByRole("button", { name: `Poziom ${level}: zmień` });
+  expect(page.tab.dataset.state).toBe("done");
+  return page;
 };
 
 it("Dalinar saves his level 11 Gladiator picks", async () => {
@@ -55,7 +59,7 @@ it("Dalinar saves his level 11 Gladiator picks", async () => {
   });
   await user.click(within(points).getByRole("link", { name: /^Klasa/ }));
   const level = await findLevel(11);
-  expect(level.card.dataset.state).toBe("pending");
+  expect(level.tab.dataset.state).toBe("pending");
   await user.click(level.getByRole("button", { name: "Poziom 11: wybierz" }));
 
   const dialogName = "Gladiator · poziom 11";
@@ -99,7 +103,7 @@ it("a path option owned before it got its extra talent asks for the pick", async
     await screen.findByRole("button", { name: /^\d+\s*bonus.* ścieżki$/ }),
   );
   const level = await findLevel(12);
-  expect(level.card.dataset.state).toBe("pending");
+  expect(level.tab.dataset.state).toBe("pending");
   await user.click(level.getByRole("button", { name: "Poziom 12: uzupełnij" }));
 
   const dialogName = "Łowca Demonów · poziom 12";

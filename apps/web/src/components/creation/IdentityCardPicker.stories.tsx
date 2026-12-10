@@ -19,7 +19,7 @@ function Demo({ options }: { options: { id: string; name: string }[] }) {
 }
 
 const meta = {
-  title: "Composites/IdentityCardPicker",
+  title: "Creation/Steps/IdentityCardPicker",
   component: Demo,
   args: { options: classOptions() },
 } satisfies Meta<typeof Demo>;

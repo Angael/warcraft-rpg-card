@@ -20,7 +20,7 @@ const seed =
   };
 
 const meta = {
-  title: "Composites/ClassTab",
+  title: "Sheet/Class/ClassTab",
   component: ClassTab,
   beforeEach: seed("classPath:wojownik:gladiator", 5),
 } satisfies Meta<typeof ClassTab>;

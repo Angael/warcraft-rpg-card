@@ -3,7 +3,7 @@ import { FlaskConical, Leaf, ScrollText } from "lucide-react";
 import { Tabs, Text, TextInput } from "../index";
 
 const meta = {
-  title: "Primitives/Tabs",
+  title: "Shared/Primitives/Tabs",
   component: Tabs,
   args: {
     "aria-label": "Alchemia",

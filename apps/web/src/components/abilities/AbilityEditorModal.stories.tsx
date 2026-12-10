@@ -24,7 +24,7 @@ function MockCharacter({
 }
 
 const meta = {
-  title: "Overlays/AbilityEditorModal",
+  title: "Sheet/Abilities/AbilityEditorModal",
   component: AbilityEditorModal,
   args: { opened: true, editingIndex: null, onClose: () => {} },
   decorators: [

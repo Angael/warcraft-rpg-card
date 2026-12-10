@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { StartingBonusCard } from "./StartingBonusCard";
 
 const meta = {
-  title: "Composites/StartingBonusCard",
+  title: "Sheet/Class/StartingBonusCard",
   component: StartingBonusCard,
   args: {
     kicker: "Rasa",

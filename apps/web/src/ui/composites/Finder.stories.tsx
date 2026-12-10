@@ -97,7 +97,7 @@ function useDemo() {
 }
 
 const meta = {
-  title: "Composites/Finder",
+  title: "Shared/Composites/Finder",
   component: Finder,
   parameters: { layout: "padded" },
 } satisfies Meta<typeof Finder>;

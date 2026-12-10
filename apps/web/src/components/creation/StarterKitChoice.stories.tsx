@@ -27,7 +27,7 @@ function Demo({ classId }: { classId: ClassId }) {
 }
 
 const meta = {
-  title: "Composites/StarterKitChoice",
+  title: "Creation/Steps/StarterKitChoice",
   component: Demo,
   args: { classId: "class:wojownik" },
 } satisfies Meta<typeof Demo>;

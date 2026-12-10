@@ -5,7 +5,7 @@ import { AbilityProse } from "./AbilityProse";
 const poisons = handbookAbility("ability:zabojstwo:trucizny_na_bronie");
 
 const meta = {
-  title: "Composites/AbilityProse",
+  title: "Sheet/Abilities/Parts/AbilityProse",
   component: AbilityProse,
   args: { text: "", values: null },
   decorators: [

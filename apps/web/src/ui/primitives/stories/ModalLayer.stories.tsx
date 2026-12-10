@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Button, Card, ModalLayer, TextInput } from "../index";
 
-const meta = { title: "Overlays/ModalLayer" } satisfies Meta;
+const meta = { title: "Shared/Overlays/ModalLayer" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

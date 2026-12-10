@@ -3,7 +3,7 @@
  * Why: keeps src/ui a real design system: domain-free and colouring only through
  * semantic tokens, so it can be themed (accent swap) and lifted out without dragging the app along.
  * Use in: CI (vitest). Exceptions: tokens.css and the
- * Foundations/Tokens story (they are where the palette is defined and shown).
+ * Shared/Foundations/Tokens story (they are where the palette is defined and shown).
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";

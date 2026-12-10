@@ -3,7 +3,7 @@ import { Text, Tooltip, TooltipSurface } from "../primitives";
 import { Breakdown } from "./Breakdown";
 
 const meta = {
-  title: "Composites/Breakdown",
+  title: "Shared/Composites/Breakdown",
   component: Breakdown,
   args: {
     title: "Trafienie",

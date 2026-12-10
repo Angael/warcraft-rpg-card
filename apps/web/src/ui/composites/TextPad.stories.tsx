@@ -3,7 +3,7 @@ import { useState } from "react";
 import { TextPad } from "./TextPad";
 
 const meta = {
-  title: "Composites/TextPad",
+  title: "Shared/Composites/TextPad",
   component: TextPad,
   args: {
     label: "Fobie",

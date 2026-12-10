@@ -6,7 +6,7 @@ import { Stat } from "./Stat";
 import { UiTile } from "./UiTile";
 
 const meta = {
-  title: "Composites/UiTile",
+  title: "Shared/Composites/UiTile",
   component: UiTile,
   args: {
     title: "Obrona i Reakcje",

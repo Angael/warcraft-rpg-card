@@ -36,7 +36,7 @@ function MadnessTile({ initial }: { initial: number }) {
 }
 
 const meta = {
-  title: "Sheet/Madness",
+  title: "Sheet/Info/Madness",
   component: MadnessTile,
   args: { initial: 12 },
 } satisfies Meta<typeof MadnessTile>;

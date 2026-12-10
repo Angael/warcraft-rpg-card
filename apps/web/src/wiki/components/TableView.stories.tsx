@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TableView } from "./Entry";
 
 const meta = {
-  title: "Composites/Handbook Table",
+  title: "Wiki/Handbook Table",
   component: TableView,
 } satisfies Meta<typeof TableView>;
 

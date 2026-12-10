@@ -1,4 +1,4 @@
-/* The tabbed edge of a book: level tabs down the left, the selected tab's page beside them. */
+/* The tabbed edge of a book: level tabs across the top (narrow) or down the left, the page beside them. */
 .book {
   container-type: inline-size;
 }
@@ -8,13 +8,9 @@
 }
 
 .tabs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   gap: 4px;
   overflow-x: auto;
-  padding-bottom: 0;
   border-bottom: 2px solid var(--border);
 }
 
@@ -23,12 +19,11 @@
   justify-items: center;
   min-width: 46px;
   padding: 7px 6px 5px;
+  margin-bottom: -2px;
   border-radius: var(--r-sm) var(--r-sm) 0 0;
-  background: transparent;
   border-top: 3px solid var(--edge, transparent);
   color: var(--text-secondary);
   line-height: 1;
-  margin-bottom: -2px;
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast);
 }
 
@@ -67,25 +62,29 @@
 }
 
 .tab[data-state="locked"] {
-  background: transparent;
   color: var(--text-faint);
 }
 
-.tab[data-selected] {
+.tab[aria-selected="true"] {
   background: var(--bg-solid);
   border-inline: 2px solid var(--border);
   border-bottom: 2px solid var(--bg-solid);
   box-shadow: var(--shadow-sm);
 }
 
-.tab[data-selected] .tabAt {
+.tab[aria-selected="true"] .tabAt {
   font-size: 1.45rem;
 }
 
 .page {
+  min-width: 0;
   padding: 14px 2px 2px;
   display: grid;
   gap: 12px;
+}
+
+/* The page turns only when the player switches tabs. */
+.page[data-turned] {
   animation: turn var(--dur-med) var(--ease-out);
 }
 
@@ -128,6 +127,9 @@
 
 .action {
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-link);
@@ -135,6 +137,11 @@
 
 .action:hover {
   text-decoration: underline;
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 /* Wide enough: the tabs run down the left edge, the page beside them. */
@@ -160,7 +167,7 @@
     border-left: 3px solid var(--edge, transparent);
   }
 
-  .tab[data-selected] {
+  .tab[aria-selected="true"] {
     border-block: 2px solid var(--border);
     border-right: 2px solid var(--bg-solid);
     border-left: 3px solid var(--edge, var(--border));
@@ -172,7 +179,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page {
+  .page[data-turned] {
     animation: none;
   }
 }

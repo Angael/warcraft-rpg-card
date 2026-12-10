@@ -17,7 +17,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Composites/AbilitiesToolbar",
+  title: "Sheet/Abilities/AbilitiesToolbar",
   component: Demo,
 } satisfies Meta<typeof Demo>;
 

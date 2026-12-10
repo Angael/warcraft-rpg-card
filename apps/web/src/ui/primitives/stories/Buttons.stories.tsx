@@ -14,7 +14,7 @@ import {
 const VARIANTS = ["filled", "light", "outline", "subtle", "default"] as const;
 
 const meta = {
-  title: "Primitives/Button",
+  title: "Shared/Primitives/Button",
   component: Button,
   args: {
     children: "Dodaj broń",

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ProfileTile } from "./ProfileTile";
 
 const meta = {
-  title: "Sheet/Profile",
+  title: "Sheet/Info/Profile",
   component: ProfileTile,
   loaders: [loadDalinar],
   decorators: [withCharacter],

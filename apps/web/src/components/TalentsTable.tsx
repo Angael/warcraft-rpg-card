@@ -1,7 +1,7 @@
 /**
  * Why: the class tab's talent levels (5, 10, 15, 20, 25) from the handbook: per reached level the
- * picked talent (one from the class tree or, for Tarczownik/Grzybomanta, the path's tree) as a
- * stepper (later levels locked), with a dialog to pick or change it. Saved as handbook talent ids (`character.talentIds`); open levels
+ * picked talent (one from the class tree or, for Tarczownik/Grzybomanta, the path's tree) as level
+ * tabs (later levels previewed), with a dialog to pick or change it. Saved as handbook talent ids (`character.talentIds`); open levels
  * are derived from the level (domain/engine/progression.ts).
  * Use in: components/tabs/ClassTab.tsx.
  * Keep out: talent rules (derive) and the option card (tabs/classTab/PathOptionCard.tsx).
@@ -19,7 +19,7 @@ import {
   talentPickAt,
 } from "@/domain/engine/progression";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, Stepper, Text } from "@/ui";
+import { LevelTabs, Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
 
 export const TalentsTable = memo(function TalentsTable() {
@@ -55,11 +55,10 @@ export const TalentsTable = memo(function TalentsTable() {
 
   return (
     <Stack gap="sm">
-      <Stepper
+      <LevelTabs
         aria-label="Talenty"
         unit="lvl"
         current={level}
-        progressKey={`${character.name}|${character.classId}:talents`}
         steps={talentLevels.map((entry) => {
           const chosen = talentPickAt(entry, picked);
           return pathLevelStep({

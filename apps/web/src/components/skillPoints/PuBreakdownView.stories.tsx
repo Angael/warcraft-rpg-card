@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PuBreakdownView } from "./PuBreakdownView";
 
 const meta = {
-  title: "Composites/PuBreakdown",
+  title: "App shell/Skill points/PuBreakdown",
   component: PuBreakdownView,
   args: {
     general: { total: 24, spent: 20, remaining: 4 },
