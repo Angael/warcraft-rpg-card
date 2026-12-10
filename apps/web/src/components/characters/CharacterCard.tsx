@@ -52,7 +52,7 @@ export function CharacterCard({
               className={s.bannerImg}
               src={classArt(cls)}
               alt=""
-              loading="lazy"
+              loading="eager"
             />
           ) : null}
           {isCurrent ? (
@@ -65,13 +65,13 @@ export function CharacterCard({
               className={s.crest}
               src={classEmblem(cls)}
               alt=""
-              loading="lazy"
+              loading="eager"
             />
           ) : null}
         </span>
         <span className={s.portrait} aria-hidden="true">
           {portrait ? (
-            <img src={portrait} alt="" loading="lazy" />
+            <img src={portrait} alt="" loading="eager" />
           ) : (
             <span className={s.initial}>
               {(displayName.trim().charAt(0) || "?").toUpperCase()}

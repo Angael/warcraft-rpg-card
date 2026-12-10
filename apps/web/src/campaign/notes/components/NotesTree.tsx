@@ -78,7 +78,7 @@ function NoteIcon({
         className={s.thumb}
         src={noteThumbUrl(campaignId, note.id)}
         alt=""
-        loading="lazy"
+        loading="eager"
         draggable={false}
       />
     );

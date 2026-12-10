@@ -117,7 +117,7 @@ function Tile({
             <img
               src={noteThumbUrl(campaignId, note.id)}
               alt=""
-              loading="lazy"
+              loading="eager"
               draggable={false}
             />
             <span className={s.name}>{title}</span>

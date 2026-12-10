@@ -1,10 +1,10 @@
 /**
  * Why: app root: router and the page frame. Routes: `/` character list + handbook entry,
  * sheet tabs (/info, /battle, /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create`
- * wizard, `/wiki/*` handbook (lazy chunk), `/campaigns`, `/campaigns/:id`, `/campaigns/:id/materials/:noteId?` (old `/notes/` addresses redirect),
+ * wizard, `/wiki/*` handbook , `/campaigns`, `/campaigns/:id`, `/campaigns/:id/materials/:noteId?` (old `/notes/` addresses redirect),
  * `/campaigns/:id/start` (invite link after creating), `/campaigns/:id/settings` and `/join/:code`
- * (invite link) campaigns (lazy),
- * `/admin` every player's characters (admins only, lazy). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
+ * (invite link) campaigns ,
+ * `/admin` every player's characters (admins only). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
  * every route so they never remount between sections.
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
  */
@@ -22,7 +22,7 @@ import { HomePage } from "@/pages/HomePage";
 import { useCharacterStore } from "@/store/characterStore";
 import { EmberwakeLoader, Toaster } from "@/ui";
 import { QuickFindHost } from "@/wiki/components/QuickFind";
-import { Suspense, lazy, useSyncExternalStore } from "react";
+import { Suspense, useSyncExternalStore } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -45,66 +45,16 @@ function OldNotesRedirect() {
   );
 }
 
-const loadWikiRoutes = () => import("@/wiki/WikiRoutes");
-const loadSheetView = () => import("@/components/shell/SheetView");
-const WikiRoutes = lazy(loadWikiRoutes);
-// Route-level code splitting: the hub must not wait for the sheet/wizard graph (ability catalogs, class
-// paths, starting data…), and the wizard/sheet show a loader instead of a blank page while their chunk loads.
-const SheetView = lazy(() =>
-  loadSheetView().then((m) => ({
-    default: m.SheetView,
-  })),
-);
-
-// Warm the two big route chunks once the first page is idle, so switching between "Karta postaci" and
-// "Podręcznik" does not flash the route loader (the module promise is cached by the bundler).
-if (typeof window !== "undefined") {
-  const idle =
-    window.requestIdleCallback ??
-    ((cb: () => void) => window.setTimeout(cb, 1500));
-  idle(() => {
-    loadSheetView().catch(() => {});
-    loadWikiRoutes().catch(() => {});
-  });
-}
-const AdminPage = lazy(() =>
-  import("@/pages/admin/AdminPage").then((m) => ({ default: m.AdminPage })),
-);
-const CampaignsPage = lazy(() =>
-  import("@/pages/campaigns/CampaignsPage").then((m) => ({
-    default: m.CampaignsPage,
-  })),
-);
-const CampaignPage = lazy(() =>
-  import("@/pages/campaigns/CampaignPage").then((m) => ({
-    default: m.CampaignPage,
-  })),
-);
-const CampaignStartPage = lazy(() =>
-  import("@/pages/campaigns/CampaignStartPage").then((m) => ({
-    default: m.CampaignStartPage,
-  })),
-);
-const CampaignSettingsPage = lazy(() =>
-  import("@/pages/campaigns/CampaignSettingsPage").then((m) => ({
-    default: m.CampaignSettingsPage,
-  })),
-);
-const NewHandout = lazy(() =>
-  import("@/campaign/notes/components/NewHandout").then((m) => ({
-    default: m.NewHandout,
-  })),
-);
-const JoinCampaignPage = lazy(() =>
-  import("@/pages/campaigns/JoinCampaignPage").then((m) => ({
-    default: m.JoinCampaignPage,
-  })),
-);
-const CharacterCreationWizard = lazy(() =>
-  import("@/components/CharacterCreationWizard").then((m) => ({
-    default: m.CharacterCreationWizard,
-  })),
-);
+import { NewHandout } from "@/campaign/notes/components/NewHandout";
+import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
+import { SheetView } from "@/components/shell/SheetView";
+import { AdminPage } from "@/pages/admin/AdminPage";
+import { CampaignPage } from "@/pages/campaigns/CampaignPage";
+import { CampaignSettingsPage } from "@/pages/campaigns/CampaignSettingsPage";
+import { CampaignStartPage } from "@/pages/campaigns/CampaignStartPage";
+import { CampaignsPage } from "@/pages/campaigns/CampaignsPage";
+import { JoinCampaignPage } from "@/pages/campaigns/JoinCampaignPage";
+import WikiRoutes from "@/wiki/WikiRoutes";
 
 function WizardRoute() {
   const navigate = useNavigate();

@@ -89,7 +89,7 @@ export function HandbookBento() {
               className={s.img}
               src={SECTION_ART[kind]}
               alt=""
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
             <span className={s.label}>
@@ -110,7 +110,7 @@ export function HandbookBento() {
                 key={src}
                 src={src}
                 alt=""
-                loading="lazy"
+                loading="eager"
                 style={
                   {
                     "--n": i - (INGREDIENT_ICONS.length - 1) / 2,

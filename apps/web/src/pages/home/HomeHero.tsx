@@ -168,7 +168,7 @@ function IntroBanner({ onCreate }: { onCreate: () => void }) {
             className={s.slide}
             src={src}
             alt=""
-            loading={i === 0 ? "eager" : "lazy"}
+            loading="eager"
             style={{ "--i": i } as CSSProperties}
           />
         ))}

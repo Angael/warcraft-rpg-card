@@ -1,7 +1,7 @@
 /**
  * Why: global quick find shell: Ctrl/Cmd+K (and "/") hotkey, the modal frame, and trigger buttons for the
  * sheet header / hub / wiki bar. The search input lives here (eager, outside Suspense) so keystrokes typed right
- * after Ctrl+K are never lost; the results body (search + handbook data) is lazy-loaded on first open.
+ * after Ctrl+K are never lost; the results body (search + handbook data) is loaded with the app.
  * On phones the dialog is full screen and behaves like a route: it pushes a history entry, so the browser back
  * button closes it, and shows an X instead of the Esc hint. With an empty query, page nav chips sit under the input
  * (they are never search results).
@@ -11,16 +11,9 @@
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { EmberwakeLoader, Kbd, ModalLayer, PlainButton } from "@/ui";
 import { BookOpen, Home, Search, UserRound, X } from "lucide-react";
-import {
-  Suspense,
-  lazy,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { prefetchQuickFind, useQuickFindStore } from "../lib/quickFindStore";
+import { useQuickFindStore } from "../lib/quickFindStore";
 import s from "./QuickFind.module.css";
 
 const NAV_LINKS = [
@@ -29,9 +22,9 @@ const NAV_LINKS = [
   { label: "Podręcznik", href: "/wiki", icon: BookOpen },
 ];
 
-const QuickFindDialog = lazy(() => import("./QuickFindDialog"));
+import QuickFindDialog from "./QuickFindDialog";
 
-/** Keyboard handler the lazy results body registers for ↑/↓/Enter on the eager input. */
+/** Keyboard handler the results body registers for ↑/↓/Enter on the eager input. */
 export type QuickFindKeyHandler = (
   event: React.KeyboardEvent<HTMLInputElement>,
 ) => void;
@@ -210,8 +203,6 @@ export function QuickFindTrigger({
         .filter(Boolean)
         .join(" ")}
       onClick={() => open()}
-      onPointerEnter={prefetchQuickFind}
-      onFocus={prefetchQuickFind}
       aria-label="Szukaj w podręczniku (Ctrl+K)"
     >
       <Search size={16} className={s.triggerIcon} />

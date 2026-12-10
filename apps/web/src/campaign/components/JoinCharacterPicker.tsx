@@ -48,7 +48,7 @@ export function JoinCharacterPicker({
             >
               <span className={s.face} aria-hidden="true">
                 {portrait ? (
-                  <img src={portrait} alt="" loading="lazy" />
+                  <img src={portrait} alt="" loading="eager" />
                 ) : (
                   <span className={s.initial}>
                     {candidate.name.trim().charAt(0).toUpperCase() || "?"}

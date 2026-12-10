@@ -42,7 +42,7 @@ export function GmCampaignTile({
               className={s.bannerImg}
               src={campaign.coverUrl}
               alt=""
-              loading="lazy"
+              loading="eager"
             />
           ) : null}
         </span>

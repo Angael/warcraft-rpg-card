@@ -26,7 +26,7 @@ export function CharacterPortrait({
   return (
     <span className={s.portrait} aria-hidden>
       {src ? (
-        <img src={src} alt="" loading="lazy" />
+        <img src={src} alt="" loading="eager" />
       ) : (
         name.charAt(0).toUpperCase()
       )}

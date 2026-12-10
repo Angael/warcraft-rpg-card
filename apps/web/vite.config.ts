@@ -2,9 +2,12 @@ import path from "path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// https://vite.dev/config/
+// App build and dev-server configuration; ship all JavaScript eagerly in one bundle.
 export default defineConfig({
   plugins: [react()],
+  build: {
+    rolldownOptions: { output: { inlineDynamicImports: true } },
+  },
   // Keep reading .env / .env.local from the repo root (where they lived before the monorepo move).
   envDir: path.resolve(import.meta.dirname, "../.."),
   // Cloud saves API (apps/api, `pnpm dev:api`); in production the API server also serves this app.
