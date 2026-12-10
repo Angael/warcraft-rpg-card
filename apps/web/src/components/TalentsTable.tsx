@@ -57,7 +57,9 @@ export const TalentsTable = memo(function TalentsTable() {
     <Stack gap="sm">
       <Stepper
         aria-label="Talenty"
+        unit="lvl"
         current={level}
+        progressKey={`${character.name}|${character.classId}:talents`}
         steps={talentLevels.map((entry) => {
           const chosen = talentPickAt(entry, picked);
           return pathLevelStep({
@@ -68,6 +70,7 @@ export const TalentsTable = memo(function TalentsTable() {
                 ? "Drzewko klasy lub ścieżki"
                 : undefined,
             entryIds: chosen ? [chosen] : [],
+            optionIds: entry.talentIds,
             reached: entry.level <= level,
             talentLevel: true,
             picks: grantChoices,

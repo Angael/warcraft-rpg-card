@@ -10,16 +10,18 @@ import lowcaDemonow from "./__fixtures__/lowcaDemonow.save.json";
 const findLevel = async (level: number) => {
   const cards = await screen.findAllByTestId("path-level-card");
   const matching = cards.filter((card) =>
-    within(card).queryByText(`Poziom ${level}`),
+    within(card).queryByRole("button", {
+      name: new RegExp(`^Poziom ${level}:`),
+    }),
   );
   expect(matching).toHaveLength(1);
-  return within(matching[0]);
+  return { card: matching[0], ...within(matching[0]) };
 };
 
 const expectPicked = async (level: number) => {
   const card = await findLevel(level);
   await card.findByRole("button", { name: `Poziom ${level}: zmień` });
-  expect(card.queryByText("Do wyboru")).toBeNull();
+  expect(card.card.dataset.state).toBe("done");
   return card;
 };
 
@@ -53,7 +55,7 @@ it("Dalinar saves his level 11 Gladiator picks", async () => {
   });
   await user.click(within(points).getByRole("link", { name: /^Klasa/ }));
   const level = await findLevel(11);
-  level.getByText("Do wyboru");
+  expect(level.card.dataset.state).toBe("pending");
   await user.click(level.getByRole("button", { name: "Poziom 11: wybierz" }));
 
   const dialogName = "Gladiator · poziom 11";
@@ -97,7 +99,7 @@ it("a path option owned before it got its extra talent asks for the pick", async
     await screen.findByRole("button", { name: /^\d+\s*bonus.* ścieżki$/ }),
   );
   const level = await findLevel(12);
-  level.getByText("Do wyboru");
+  expect(level.card.dataset.state).toBe("pending");
   await user.click(level.getByRole("button", { name: "Poziom 12: uzupełnij" }));
 
   const dialogName = "Łowca Demonów · poziom 12";

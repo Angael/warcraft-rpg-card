@@ -1,24 +1,30 @@
-/* Geometry: every row is one pitch tall with its medallion in the middle, so the start knob (top of the
- * first row) is half a pitch (--lead) above the first medallion and each later one is a pitch further.
- * The fill covers the lead for progress 0..1, then a pitch per milestone. */
+/* A vertical tree: the rail is the trunk down the middle, each milestone a medallion on a short branch,
+ * alternating left and right so rows can sit closer than a medallion is tall.
+ * Geometry: rows are --pitch tall with the branch at their middle; the list is padded by --pad so the
+ * first and last medallions fit. The trunk starts at the top (the start knob), --lead above the first
+ * branch; the fill covers the lead for progress 0..1, then a pitch per milestone. */
 .root {
-  --pitch: 76px;
-  --medal: 46px;
-  --lead: calc(var(--pitch) / 2);
+  --big: 120px;
+  --small: 78px;
+  --pitch: 92px;
+  --reach: 84px;
+  --pad: calc((var(--big) - var(--pitch)) / 2 + 6px);
+  --lead: calc(var(--pad) + var(--pitch) / 2);
   position: relative;
 }
 
 .rail {
   position: absolute;
-  left: calc(var(--medal) / 2 - 2px);
   top: 0;
-  height: calc(var(--lead) + (var(--n) - 1) * var(--pitch));
+  left: 50%;
   width: 4px;
+  height: calc(var(--lead) + (var(--n) - 1) * var(--pitch));
+  translate: -50% 0;
   border-radius: 2px;
   background: repeating-linear-gradient(
     to bottom,
     var(--border-strong) 0 6px,
-    transparent 6px 11px
+    transparent 6px 12px
   );
 }
 
@@ -32,305 +38,248 @@
     var(--pitch)
   );
   border-radius: 2px;
-  background: linear-gradient(to bottom, var(--accent-3), var(--tone-accent));
-  box-shadow: 0 0 10px color-mix(in srgb, var(--tone-accent) 45%, transparent);
-  animation: grow calc(var(--progress) * var(--step-ms)) linear both;
-  animation-delay: 200ms;
-  transition: height 600ms var(--ease-out);
+  background: var(--tone-accent);
+  transition: height var(--fill-ms) linear;
 }
 
-/* The character on the road: a glowing bead at the tip of the fill. */
+/* The character on the trunk: a ring at the tip of the fill. */
 .bead {
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--bg-panel);
+  background: var(--bg-solid);
   border: 3px solid var(--tone-accent);
-  transform: translate(-50%, 50%);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone-accent) 22%, transparent);
-  animation: breathe 2.4s ease-in-out infinite;
+  translate: -50% 50%;
 }
 
 .start {
   position: absolute;
-  top: -5px;
-  left: calc(var(--medal) / 2 - 5px);
-  width: 10px;
-  height: 10px;
+  top: 0;
+  left: 50%;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--accent-3);
+  background: var(--tone-accent);
+  translate: -50% -4px;
 }
 
 .list {
+  position: relative;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: var(--pad) 0;
 }
 
 .step {
-  display: grid;
-  grid-template-columns: var(--medal) minmax(0, 1fr);
-  align-items: center;
-  column-gap: 14px;
+  --side: -1;
+  position: relative;
   height: var(--pitch);
+}
+
+.step:nth-child(even) {
+  --side: 1;
+}
+
+/* The branch from the trunk to the medallion. */
+.step::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--reach);
+  height: 4px;
+  translate: calc((var(--side) - 1) * 50%) -50%;
+  border-radius: 2px;
+  background: var(--tone-accent);
+  transition: background var(--dur-med);
+}
+
+.step[data-state="pending"]::before {
+  background: var(--tone-warning);
+}
+
+.step[data-state="locked"]::before {
+  background: repeating-linear-gradient(
+    to right,
+    var(--border-strong) 0 6px,
+    transparent 6px 12px
+  );
 }
 
 /* ----- medallion ----- */
 
 .medal {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  width: var(--medal);
-  height: var(--medal);
+  top: 50%;
+  left: calc(50% + var(--side) * var(--reach));
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: var(--big);
+  height: var(--big);
+  padding: 8px;
+  box-sizing: border-box;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 1.05rem;
-  font-weight: 800;
-  font-variant-numeric: lining-nums tabular-nums;
-  color: var(--text-faint);
-  background: var(--bg-panel);
-  border: 2px solid var(--border-strong);
-  transition: background var(--dur-med) var(--ease-out), color var(--dur-med)
-    var(--ease-out), border-color var(--dur-med) var(--ease-out);
+  text-align: center;
+  color: var(--text);
+  background: var(--bg-solid);
+  border: 3px solid var(--tone-accent);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow
+    var(--dur-fast), border-color var(--dur-med), background var(--dur-med);
 }
 
-.step:not([data-state="locked"]) .medal {
-  animation: ignite 420ms var(--ease-out) backwards;
-  animation-delay: calc(200ms + (var(--i) + 1) * var(--step-ms));
+button.medal {
+  cursor: pointer;
+}
+
+button.medal:hover,
+button.medal[data-open] {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+button.medal:focus-visible {
+  outline: 2px solid var(--tone-accent);
+  outline-offset: 3px;
+}
+
+.at {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--tone-accent);
+  white-space: nowrap;
+}
+
+.at small {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.value {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: break-word;
 }
 
 .step:is([data-state="done"], [data-state="auto"]) .medal {
-  color: var(--text-on-tone);
-  background: radial-gradient(
-    circle at 35% 30%,
-    var(--accent-4),
-    var(--tone-accent) 70%
-  );
-  border-color: var(--accent-7);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, white 35%, transparent), 0 2px
-    8px color-mix(in srgb, var(--tone-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--tone-accent) 7%, var(--bg-solid));
 }
 
 .step[data-state="pending"] .medal {
-  color: var(--tone-warning);
-  background: var(--bg-panel);
   border-color: var(--tone-warning);
+  background: color-mix(in srgb, var(--tone-warning) 9%, var(--bg-solid));
+}
+
+.step[data-state="pending"] .at {
+  color: var(--tone-warning);
 }
 
 .step[data-state="pending"] .medal::after {
   content: "";
   position: absolute;
-  inset: -4px;
+  inset: -3px;
   border-radius: 50%;
   border: 2px solid var(--tone-warning);
-  animation: ripple 1.8s var(--ease-out) infinite;
-  animation-delay: calc(200ms + (var(--i) + 1) * var(--step-ms));
+  animation: ripple 2.4s var(--ease-out) infinite;
+  pointer-events: none;
 }
 
-/* ----- plate ----- */
-
-.plate {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
-  min-width: 0;
-  height: calc(var(--pitch) - 12px);
-  padding: 0 40px 0 16px;
-  border-radius: var(--r-lg);
-  border: 1px solid var(--border);
-  background: var(--bg-panel);
-  text-align: left;
-  color: var(--text);
-  animation: rise 380ms var(--ease-out) backwards;
-  animation-delay: calc(var(--i) * 45ms);
-  transition: border-color var(--dur-fast), background var(--dur-fast),
-    transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
+.step[data-state="locked"] .medal {
+  width: var(--small);
+  height: var(--small);
+  border: 2px dashed var(--border-strong);
+  box-shadow: none;
 }
 
-/* The plate points at its medallion. */
-.plate::before {
-  content: "";
-  position: absolute;
-  left: -7px;
-  top: 50%;
-  width: 12px;
-  height: 12px;
-  background: inherit;
-  border-left: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  transform: translateY(-50%) rotate(45deg);
-  transition: border-color var(--dur-fast);
-}
-
-button.plate {
-  cursor: pointer;
-}
-
-button.plate:hover {
-  border-color: var(--border-strong);
-  transform: translateX(3px);
-  box-shadow: var(--shadow-sm);
-}
-
-button.plate:hover::before {
-  border-color: var(--border-strong);
-}
-
-.step:is([data-state="done"], [data-state="auto"]) .plate {
-  background: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--accent-1) 70%, var(--bg-panel)),
-    var(--bg-panel) 65%
-  );
-}
-
-.step[data-state="pending"] .plate {
-  border-color: color-mix(in srgb, var(--tone-warning) 55%, var(--border));
-  background: color-mix(in srgb, var(--tone-warning) 7%, var(--bg-panel));
-}
-
-.step[data-state="pending"] .plate::before {
-  border-color: color-mix(in srgb, var(--tone-warning) 55%, var(--border));
-}
-
-.step[data-state="locked"] .plate {
-  background: transparent;
-  border-color: transparent;
-  padding-left: 4px;
-}
-
-.step[data-state="locked"] .plate::before {
-  display: none;
-}
-
-.head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
-}
-
-.label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.step[data-state="locked"] .at {
+  font-size: var(--fs-md);
   color: var(--text-muted);
 }
 
-.step[data-state="locked"] .label {
-  color: var(--text-faint);
+.step[data-state="locked"] button.medal:hover,
+.step[data-state="locked"] button.medal[data-open] {
+  border-color: var(--text-muted);
 }
 
-.status {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-faint);
-  white-space: nowrap;
+/* Reached since the last visit: lights up as the fill gets there. */
+.step[data-fresh] .medal {
+  animation: ignite 560ms var(--ease-out) backwards;
+  animation-delay: var(--delay);
 }
 
-.step[data-state="pending"] .status {
-  color: var(--tone-warning);
-}
-
-.value {
-  font-size: var(--fs-md);
-  font-weight: 650;
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.chevron {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  translate: 0 -50%;
-  color: var(--text-faint);
-  transition: color var(--dur-fast), transform var(--dur-fast) var(--ease-out);
-}
-
-button.plate:hover .chevron {
-  color: var(--tone-accent);
-  transform: translateX(2px);
-}
-
-.step[data-state="pending"] .chevron {
-  color: var(--tone-warning);
-}
-
-@keyframes grow {
-  from {
-    height: 0;
-  }
+.step[data-fresh]::before {
+  animation: sprout 300ms var(--ease-out) backwards;
+  animation-delay: calc(var(--delay) - 120ms);
 }
 
 @keyframes ignite {
   0% {
-    color: var(--text-faint);
-    background: var(--bg-panel);
     border-color: var(--border-strong);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone-accent) 60%, transparent);
-    transform: scale(1);
+    background: var(--bg-solid);
+    transform: scale(0.72);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone-accent) 50%, transparent);
   }
-  45% {
-    transform: scale(1.14);
+  55% {
+    transform: scale(1.06);
   }
   100% {
-    box-shadow: 0 0 0 12px transparent;
     transform: scale(1);
+    box-shadow: 0 0 0 16px transparent;
   }
 }
 
-@keyframes rise {
+@keyframes sprout {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    width: 0;
   }
 }
 
 @keyframes ripple {
-  from {
+  0% {
     transform: scale(1);
-    opacity: 0.7;
+    opacity: 0.6;
   }
-  to {
-    transform: scale(1.45);
+  70%,
+  100% {
+    transform: scale(1.16);
     opacity: 0;
-  }
-}
-
-@keyframes breathe {
-  50% {
-    box-shadow: 0 0 0 7px
-      color-mix(in srgb, var(--tone-accent) 10%, transparent);
   }
 }
 
 @media (max-width: 480px) {
   .root {
-    --pitch: 70px;
-    --medal: 40px;
-  }
-  .plate {
-    padding-left: 12px;
+    --big: 112px;
+    --small: 72px;
+    --pitch: 86px;
+    --reach: 66px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fill,
-  .bead,
-  .medal,
-  .plate,
-  .medal::after {
+  .fill {
+    transition: none;
+  }
+  .step .medal,
+  .step .medal::after,
+  .step::before {
     animation: none !important;
   }
 }

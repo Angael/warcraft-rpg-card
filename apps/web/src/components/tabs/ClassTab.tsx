@@ -35,7 +35,6 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import { isClassId } from "@/types/enums";
 import {
-  Badge,
   FactStrip,
   IconMark,
   PlainButton,
@@ -217,17 +216,33 @@ export function ClassTab() {
           aria-controls={drawerId}
           onClick={() => setBonusesOpen((open) => !open)}
         >
-          <span className={classes.drawerRule} aria-hidden />
-          <span className={classes.drawerLabel}>
-            Bonusy startowe
-            {startingOpen > 0 ? (
-              <Badge tone="warning" variant="light">
-                Do wyboru: {startingOpen}
-              </Badge>
-            ) : null}
+          <span className={classes.drawerArt} aria-hidden>
+            {startingBonusSections.map((section) =>
+              section.art ? (
+                <img key={section.key} src={section.art} alt="" />
+              ) : null,
+            )}
+          </span>
+          <span className={classes.drawerText}>
+            <span className={classes.drawerLabel}>Bonusy startowe</span>
+            <span className={classes.drawerSummary}>
+              {startingOpen > 0 ? (
+                <span className={classes.drawerPending}>
+                  {startingOpen === 1
+                    ? "1 wybór czeka"
+                    : startingOpen < 5
+                      ? `${startingOpen} wybory czekają`
+                      : `${startingOpen} wyborów czeka`}
+                </span>
+              ) : (
+                startingBonusSections.map(({ name }) => name).join(" · ")
+              )}
+            </span>
+          </span>
+          <span className={classes.drawerAction}>
+            {bonusesOpen ? "Zwiń" : "Pokaż"}
             <ChevronDown size={16} className={classes.drawerChevron} />
           </span>
-          <span className={classes.drawerRule} aria-hidden />
         </PlainButton>
         <div id={drawerId} className={classes.drawer} inert={!bonusesOpen}>
           <div className={classes.drawerInner}>
@@ -276,13 +291,6 @@ export function ClassTab() {
         <UiTile
           title="Decyzje ścieżki"
           titleIcon={<GitBranchPlus size={18} />}
-          rightSection={
-            openDecisionCount.path > 0 ? (
-              <Badge tone="warning" variant="light">
-                Do wyboru: {openDecisionCount.path}
-              </Badge>
-            ) : null
-          }
           collapsible={false}
         >
           {allLevels.length === 0 ? (
@@ -292,7 +300,9 @@ export function ClassTab() {
           ) : (
             <Stepper
               aria-label="Decyzje ścieżki"
+              unit="lvl"
               current={character.experience.level}
+              progressKey={`${character.name}|${character.pathId}:path`}
               steps={allLevels.map((level) => {
                 const hasChoice = level.choose !== undefined;
                 return pathLevelStep({
@@ -301,6 +311,7 @@ export function ClassTab() {
                   entryIds: hasChoice
                     ? level.options.filter((id) => pickedOptionIds.has(id))
                     : level.options,
+                  optionIds: level.options,
                   reached: level.level <= character.experience.level,
                   picks: grantChoices,
                   hasChoice: hasChoice || automaticWithChoices.has(level.id),
@@ -316,13 +327,6 @@ export function ClassTab() {
         <UiTile
           title="Talenty"
           titleIcon={<Sparkles size={18} />}
-          rightSection={
-            openDecisionCount.talent > 0 ? (
-              <Badge tone="warning" variant="light">
-                Do wyboru: {openDecisionCount.talent}
-              </Badge>
-            ) : null
-          }
           collapsible={false}
         >
           <TalentsTable />
