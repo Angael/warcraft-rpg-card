@@ -1,0 +1,141 @@
+/* A typeset ledger: hairline rules, a display numeral gutter, no boxes. */
+.ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.item {
+  border-bottom: 1px solid var(--border);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 8px 12px 0;
+  text-align: left;
+  border-radius: var(--r-sm);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+button.row:hover {
+  background: var(--bg-hover);
+}
+
+button.row:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.num {
+  display: grid;
+  justify-items: end;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--tone-accent);
+}
+
+.num small {
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.arrow {
+  color: var(--text-faint);
+  transition: translate var(--dur-fast) var(--ease-out), color var(--dur-fast);
+}
+
+button.row:hover .arrow {
+  translate: 3px 0;
+  color: var(--text-link);
+}
+
+.row[data-state="pending"] .num,
+.row[data-state="pending"] .kicker,
+.row[data-state="pending"] .name {
+  color: var(--tone-warning);
+}
+
+.row[data-state="locked"] {
+  padding-block: 8px;
+}
+
+.row[data-state="locked"] .num {
+  font-size: 1.35rem;
+  grid-auto-flow: column;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--text-faint);
+}
+
+.row[data-state="locked"] .kicker {
+  color: var(--text-faint);
+}
+
+/* Where the character stands: a hairline between the milestones, filling toward the next one. */
+.now {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.nowLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tone-accent);
+  min-width: 3.25rem;
+}
+
+.nowTrack {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.nowFill {
+  display: block;
+  height: 100%;
+  width: calc(var(--f) * 100%);
+  background: var(--tone-accent);
+  transition: width var(--dur-med) var(--ease-out);
+}

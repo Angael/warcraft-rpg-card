@@ -1,0 +1,157 @@
+/* A gauge: a 270° arc, studs on the ring, names outside, the level in the middle.
+ * Geometry in % of the square dial: the ring radius is 25% (SVG r=25 of 100). */
+.wrap {
+  container-type: inline-size;
+}
+
+.dial {
+  position: relative;
+  width: min(100%, 440px);
+  margin-inline: auto;
+  aspect-ratio: 1 / 0.9;
+  margin-top: 8px;
+}
+
+.svg {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.groove,
+.arc {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.groove {
+  stroke: color-mix(in srgb, var(--text-muted) 22%, transparent);
+}
+
+.arc {
+  stroke: var(--tone-accent);
+  transition: stroke-dasharray var(--dur-med) var(--ease-out);
+}
+
+.center {
+  position: absolute;
+  left: 50%;
+  top: calc(50% / 0.9);
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  width: 44%;
+}
+
+.level {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 12cqi, 3.4rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.unit {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.next {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.nodes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Each node sits on the ring; its label stands outward along the same direction. */
+.node {
+  position: absolute;
+  left: calc(50% + var(--x) * 25%);
+  top: calc((50% + var(--y) * 25%) / 0.9);
+  width: 0;
+  height: 0;
+}
+
+.stud {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-solid);
+  border: 2.5px solid var(--tone-accent);
+  color: var(--tone-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: scale var(--dur-fast) var(--ease-out);
+}
+
+.stud[data-state="done"],
+.stud[data-state="auto"] {
+  background: var(--tone-accent);
+  color: var(--text-on-tone);
+}
+
+.stud[data-state="pending"] {
+  border-color: var(--tone-warning);
+  color: var(--tone-warning);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone-warning) 22%, transparent);
+}
+
+.stud[data-state="locked"] {
+  width: 28px;
+  height: 28px;
+  border: 2px dashed var(--border-strong);
+  color: var(--text-muted);
+}
+
+button.stud:hover {
+  scale: 1.12;
+}
+
+button.stud:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.label {
+  position: absolute;
+  left: calc(var(--x) * 28px);
+  top: calc(var(--y) * 28px);
+  translate: calc((var(--ax) - 1) * 50%) calc((var(--y) - 1) * 50%);
+  width: max-content;
+  max-width: 23cqi;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  text-align: var(--align, center);
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+
+.label[data-state="pending"] {
+  color: var(--tone-warning);
+}
+
+.label[data-state="locked"] {
+  color: var(--text-faint);
+  font-weight: 500;
+}
