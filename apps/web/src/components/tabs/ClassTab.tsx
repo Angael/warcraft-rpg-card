@@ -1,11 +1,13 @@
 /**
- * Why: the class tab: path decisions and talents as level steppers side by side, the starting
- * bonuses (race, origin, class) folded away below since they rarely matter after creation.
+ * Why: the class tab: the class hero with the starting bonuses (race, origin, class cards with their
+ * art) in a drawer under it, since they rarely matter after creation, then path decisions and talents
+ * as level roads side by side.
  */
 import { TalentsTable } from "@/components/TalentsTable";
 import { ZandalariLoaTile } from "@/components/shared/ZandalariLoaPicker/ZandalariLoaTile";
-import { BonusSection } from "@/components/tabs/classTab/BonusSection";
+import { classEmblem, identityArt } from "@/components/shared/handbookArt";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
+import { StartingBonusCard } from "@/components/tabs/classTab/StartingBonusCard";
 import { StartingChoices } from "@/components/tabs/classTab/StartingChoices";
 import { pathLevelStep } from "@/components/tabs/classTab/pathLevelStep";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
@@ -31,25 +33,21 @@ import {
   progressionOf,
 } from "@/domain/engine/progression";
 import { useCharacterStore } from "@/store/characterStore";
+import { isClassId } from "@/types/enums";
 import {
   Badge,
   FactStrip,
   IconMark,
+  PlainButton,
   Readout,
-  SimpleGrid,
   Stack,
   Stepper,
   Text,
   UiTile,
 } from "@/ui";
 import { type Grant, choiceKey } from "@wrpg/handbook";
-import {
-  ArrowBigRightDash,
-  GitBranchPlus,
-  Sparkles,
-  Sword,
-} from "lucide-react";
-import { useMemo, useState } from "react";
+import { ChevronDown, GitBranchPlus, Sparkles, Sword } from "lucide-react";
+import { useId, useMemo, useState } from "react";
 import classes from "./ClassTab.module.css";
 import { pickSlotsOf } from "./classTab/grantSummary";
 
@@ -127,80 +125,154 @@ export function ClassTab() {
     ({ key }) => key !== ZANDALARI_LOA_CHOICE_KEY, // has its own tile
   );
   const [openLevelId, setOpenLevelId] = useState<string | null>(null);
+  const drawerId = useId();
   const openLevel = reachedLevels.find((level) => level.id === openLevelId);
 
+  const art = identityArt(
+    character.raceId,
+    character.originId || undefined,
+    character.classId,
+  );
   const startingBonusSections = [
     {
       key: "race",
+      kicker: "Rasa",
       id: character.raceId,
-      label: `Bonusy rasowe (${characterRace})`,
       name: characterRace,
+      art: art.race,
     },
     {
       key: "origin",
+      kicker: "Pochodzenie",
       id: character.originId,
-      label: `Bonusy z pochodzenia (${characterOrigin})`,
       name: characterOrigin,
+      art: art.origin,
     },
     {
       key: "class",
+      kicker: "Klasa",
       id: character.classId,
-      label: `Bonusy klasowe (${characterClass})`,
       name: characterClass,
+      art: art.class,
     },
   ].filter((section) => section.name);
   // Choices of abilities owned outside the race, origin and class (bought, kept from old saves).
   const otherChoices = startingChoices.filter(
     ({ root }) => !startingBonusSections.some(({ id }) => id === root.entryId),
   );
+  const startingOpen = openDecisionCount.starting;
+  const [bonusesOpen, setBonusesOpen] = useState(startingOpen > 0);
 
   return (
     <Stack gap="lg">
-      <header className={classes.hero}>
-        <div className={classes.heroMain}>
-          <IconMark tone="accent" variant="filled" size="xl">
-            <Sword size={24} />
-          </IconMark>
-          <div>
-            <Text size="xs" weight="bold" uppercase color="muted">
-              Klasa i ścieżka
-            </Text>
-            <h2 className={classes.heroTitle}>
-              {characterClass || "Klasa"}
-              {characterPath ? (
-                <>
-                  {" · "}
-                  <span className={classes.heroPath}>{characterPath}</span>
-                </>
-              ) : null}
-            </h2>
+      <section
+        className={classes.identity}
+        data-open={bonusesOpen || undefined}
+      >
+        <header className={classes.hero}>
+          <div className={classes.heroMain}>
+            {isClassId(character.classId) ? (
+              <img
+                src={classEmblem(character.classId)}
+                alt=""
+                className={classes.heroEmblem}
+              />
+            ) : (
+              <IconMark tone="accent" variant="filled" size="xl">
+                <Sword size={24} />
+              </IconMark>
+            )}
+            <div>
+              <Text size="xs" weight="bold" uppercase color="muted">
+                Klasa i ścieżka
+              </Text>
+              <h2 className={classes.heroTitle}>
+                {characterClass || "Klasa"}
+                {characterPath ? (
+                  <>
+                    {" · "}
+                    <span className={classes.heroPath}>{characterPath}</span>
+                  </>
+                ) : null}
+              </h2>
+            </div>
+          </div>
+          <FactStrip className={classes.heroFacts}>
+            {characterRace ? (
+              <Readout label="Rasa" value={characterRace} size="sm" />
+            ) : null}
+            {characterOrigin ? (
+              <Readout label="Pochodzenie" value={characterOrigin} size="sm" />
+            ) : null}
+            <Readout
+              label="Poziom"
+              value={character.experience.level}
+              size="sm"
+            />
+          </FactStrip>
+        </header>
+        <PlainButton
+          className={classes.drawerToggle}
+          aria-expanded={bonusesOpen}
+          aria-controls={drawerId}
+          onClick={() => setBonusesOpen((open) => !open)}
+        >
+          <span className={classes.drawerRule} aria-hidden />
+          <span className={classes.drawerLabel}>
+            Bonusy startowe
+            {startingOpen > 0 ? (
+              <Badge tone="warning" variant="light">
+                Do wyboru: {startingOpen}
+              </Badge>
+            ) : null}
+            <ChevronDown size={16} className={classes.drawerChevron} />
+          </span>
+          <span className={classes.drawerRule} aria-hidden />
+        </PlainButton>
+        <div id={drawerId} className={classes.drawer} inert={!bonusesOpen}>
+          <div className={classes.drawerInner}>
+            <div className={classes.drawerPad}>
+              <div className={classes.bonusGrid}>
+                {startingBonusSections.map((section) => (
+                  <StartingBonusCard
+                    key={section.key}
+                    kicker={section.kicker}
+                    name={section.name}
+                    art={section.art}
+                    {...startingBonuses(section.id, walked.context)}
+                  >
+                    {section.key === "class" && classChoices.freePUBasic > 0 ? (
+                      <Readout
+                        label="Darmowe PU"
+                        value={classChoices.freePUBasic}
+                        size="sm"
+                        tone="accent"
+                        hint="Dodatkowe Punkty Umiejętności (PU) od klasy, które można wydać wyłącznie na umiejętności podstawowe. Rozdysponujesz je w zakładce Umiejętności."
+                      />
+                    ) : null}
+                    <StartingChoices
+                      title="Wybory"
+                      choices={startingChoices.filter(
+                        ({ root }) => root.entryId === section.id,
+                      )}
+                      onSave={setStartingChoice}
+                    />
+                  </StartingBonusCard>
+                ))}
+              </div>
+              <StartingChoices
+                title="Wybory: zdolności"
+                choices={otherChoices}
+                onSave={setStartingChoice}
+              />
+            </div>
           </div>
         </div>
-        <FactStrip className={classes.heroFacts}>
-          {characterRace ? (
-            <Readout label="Rasa" value={characterRace} size="sm" />
-          ) : null}
-          {characterOrigin ? (
-            <Readout label="Pochodzenie" value={characterOrigin} size="sm" />
-          ) : null}
-          <Readout
-            label="Poziom"
-            value={character.experience.level}
-            size="sm"
-          />
-          <Readout
-            label="Darmowe PU"
-            value={classChoices.freePUBasic}
-            size="sm"
-            tone="accent"
-            hint="Dodatkowe Punkty Umiejętności (PU) od klasy, które można wydać wyłącznie na umiejętności podstawowe. Rozdysponujesz je w zakładce Umiejętności."
-          />
-        </FactStrip>
-      </header>
+      </section>
 
       <ZandalariLoaTile />
 
-      <SimpleGrid minColWidth={340} spacing="lg">
+      <div className={classes.roads}>
         <UiTile
           title="Decyzje ścieżki"
           titleIcon={<GitBranchPlus size={18} />}
@@ -209,11 +281,7 @@ export function ClassTab() {
               <Badge tone="warning" variant="light">
                 Do wyboru: {openDecisionCount.path}
               </Badge>
-            ) : (
-              <Badge tone="success" variant="light">
-                Uzupełnione
-              </Badge>
-            )
+            ) : null
           }
           collapsible={false}
         >
@@ -224,6 +292,7 @@ export function ClassTab() {
           ) : (
             <Stepper
               aria-label="Decyzje ścieżki"
+              current={character.experience.level}
               steps={allLevels.map((level) => {
                 const hasChoice = level.choose !== undefined;
                 return pathLevelStep({
@@ -232,14 +301,12 @@ export function ClassTab() {
                   entryIds: hasChoice
                     ? level.options.filter((id) => pickedOptionIds.has(id))
                     : level.options,
-                  optionIds: level.options,
                   reached: level.level <= character.experience.level,
                   picks: grantChoices,
                   hasChoice: hasChoice || automaticWithChoices.has(level.id),
                   pending: pendingLevelIds.has(level.id),
                   testId: "path-level-card",
                   onPick: () => setOpenLevelId(level.id),
-                  onClear: () => setPathLevelPicks(level.id, []),
                 });
               })}
             />
@@ -249,50 +316,18 @@ export function ClassTab() {
         <UiTile
           title="Talenty"
           titleIcon={<Sparkles size={18} />}
+          rightSection={
+            openDecisionCount.talent > 0 ? (
+              <Badge tone="warning" variant="light">
+                Do wyboru: {openDecisionCount.talent}
+              </Badge>
+            ) : null
+          }
           collapsible={false}
         >
           <TalentsTable />
         </UiTile>
-      </SimpleGrid>
-
-      <UiTile
-        title="Statystyki startowe"
-        titleIcon={<ArrowBigRightDash size={18} />}
-        description="Bonusy rasy, pochodzenia i klasy z tworzenia postaci."
-        defaultExpanded={openDecisionCount.starting > 0}
-        rightSection={
-          openDecisionCount.starting > 0 ? (
-            <Badge tone="warning" variant="light">
-              Do wyboru: {openDecisionCount.starting}
-            </Badge>
-          ) : null
-        }
-      >
-        <Stack gap="sm">
-          <SimpleGrid minColWidth={260} spacing="sm">
-            {startingBonusSections.map((section) => (
-              <Stack key={section.key} gap="xs">
-                <BonusSection
-                  label={section.label}
-                  {...startingBonuses(section.id, walked.context)}
-                />
-                <StartingChoices
-                  title={`Wybory: ${section.name}`}
-                  choices={startingChoices.filter(
-                    ({ root }) => root.entryId === section.id,
-                  )}
-                  onSave={setStartingChoice}
-                />
-              </Stack>
-            ))}
-            <StartingChoices
-              title="Wybory: zdolności"
-              choices={otherChoices}
-              onSave={setStartingChoice}
-            />
-          </SimpleGrid>
-        </Stack>
-      </UiTile>
+      </div>
 
       {openLevel ? (
         <PathDecisionModal
@@ -308,6 +343,15 @@ export function ClassTab() {
             draftPathLevelPicks(character, openLevel.id, selected, picks)
           }
           onClose={() => setOpenLevelId(null)}
+          onClear={
+            openLevel.choose !== undefined &&
+            openLevel.options.some((id) => pickedOptionIds.has(id))
+              ? () => {
+                  setPathLevelPicks(openLevel.id, []);
+                  setOpenLevelId(null);
+                }
+              : undefined
+          }
           onSubmit={(selected, picks) => {
             setPathLevelPicks(openLevel.id, selected, picks);
             setOpenLevelId(null);

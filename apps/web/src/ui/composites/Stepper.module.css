@@ -1,227 +1,336 @@
+/* Geometry: every row is one pitch tall with its medallion in the middle, so the start knob (top of the
+ * first row) is half a pitch (--lead) above the first medallion and each later one is a pitch further.
+ * The fill covers the lead for progress 0..1, then a pitch per milestone. */
 .root {
-  --dot: 24px;
+  --pitch: 76px;
+  --medal: 46px;
+  --lead: calc(var(--pitch) / 2);
+  position: relative;
+}
+
+.rail {
+  position: absolute;
+  left: calc(var(--medal) / 2 - 2px);
+  top: 0;
+  height: calc(var(--lead) + (var(--n) - 1) * var(--pitch));
+  width: 4px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--border-strong) 0 6px,
+    transparent 6px 11px
+  );
+}
+
+.fill {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(
+    min(var(--progress), 1) *
+    var(--lead) +
+    max(var(--progress) - 1, 0) *
+    var(--pitch)
+  );
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--accent-3), var(--tone-accent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tone-accent) 45%, transparent);
+  animation: grow calc(var(--progress) * var(--step-ms)) linear both;
+  animation-delay: 200ms;
+  transition: height 600ms var(--ease-out);
+}
+
+/* The character on the road: a glowing bead at the tip of the fill. */
+.bead {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 3px solid var(--tone-accent);
+  transform: translate(-50%, 50%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone-accent) 22%, transparent);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+.start {
+  position: absolute;
+  top: -5px;
+  left: calc(var(--medal) / 2 - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-3);
+}
+
+.list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
 }
 
 .step {
-  position: relative;
   display: grid;
-  grid-template-columns: var(--dot) minmax(0, 1fr) auto;
-  align-items: start;
-  column-gap: 12px;
-  padding-bottom: 18px;
-  animation: stepIn 360ms var(--ease-out) both;
-  animation-delay: calc(var(--i) * 55ms);
+  grid-template-columns: var(--medal) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  height: var(--pitch);
 }
 
-.step:last-child {
-  padding-bottom: 0;
-}
+/* ----- medallion ----- */
 
-/* The rail to the next step: a muted track with a fill that grows once this step is settled. */
-.rail {
-  position: absolute;
-  left: calc(var(--dot) / 2 - 1px);
-  top: var(--dot);
-  bottom: 0;
-  width: 2px;
-  background: var(--border);
-  border-radius: 1px;
-  overflow: hidden;
-}
-
-.rail::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--tone-accent), var(--accent-4));
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 420ms var(--ease-out);
-  transition-delay: calc(var(--i) * 55ms + 120ms);
-}
-
-.step:last-child .rail {
-  display: none;
-}
-
-.step:is([data-state="done"], [data-state="auto"]) .rail::after {
-  transform: scaleY(1);
-}
-
-.dot {
+.medal {
   position: relative;
   z-index: 1;
-  width: var(--dot);
-  height: var(--dot);
+  width: var(--medal);
+  height: var(--medal);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 2px solid var(--border-strong);
-  background: var(--bg-panel);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--text-faint);
-  transition: background var(--dur-med) var(--ease-out), border-color
-    var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out),
-    transform var(--dur-med) var(--ease-out);
+  background: var(--bg-panel);
+  border: 2px solid var(--border-strong);
+  transition: background var(--dur-med) var(--ease-out), color var(--dur-med)
+    var(--ease-out), border-color var(--dur-med) var(--ease-out);
 }
 
-.step[data-state="done"] .dot {
-  border-color: var(--tone-accent);
-  background: var(--tone-accent);
+.step:not([data-state="locked"]) .medal {
+  animation: ignite 420ms var(--ease-out) backwards;
+  animation-delay: calc(200ms + (var(--i) + 1) * var(--step-ms));
+}
+
+.step:is([data-state="done"], [data-state="auto"]) .medal {
   color: var(--text-on-tone);
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--accent-4),
+    var(--tone-accent) 70%
+  );
+  border-color: var(--accent-7);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 35%, transparent), 0 2px
+    8px color-mix(in srgb, var(--tone-accent) 35%, transparent);
 }
 
-.step[data-state="auto"] .dot {
-  border-color: var(--tone-accent);
-  background: color-mix(in srgb, var(--tone-accent) 18%, var(--bg-panel));
-  color: var(--tone-accent);
-}
-
-.step[data-state="pending"] .dot {
+.step[data-state="pending"] .medal {
+  color: var(--tone-warning);
+  background: var(--bg-panel);
   border-color: var(--tone-warning);
-  background: color-mix(in srgb, var(--tone-warning) 14%, var(--bg-panel));
 }
 
-.step[data-state="pending"] .dot::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--tone-warning);
-}
-
-.step[data-state="pending"] .dot::after {
+.step[data-state="pending"] .medal::after {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: -4px;
   border-radius: 50%;
   border: 2px solid var(--tone-warning);
-  animation: pulse 1.8s var(--ease-out) infinite;
+  animation: ripple 1.8s var(--ease-out) infinite;
+  animation-delay: calc(200ms + (var(--i) + 1) * var(--step-ms));
 }
 
-.check {
-  animation: pop 320ms var(--ease-out) both;
-  animation-delay: calc(var(--i) * 55ms + 160ms);
-}
+/* ----- plate ----- */
 
-.body {
-  min-width: 0;
+.plate {
+  position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 2px;
-  padding-top: 2px;
+  min-width: 0;
+  height: calc(var(--pitch) - 12px);
+  padding: 0 40px 0 16px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  text-align: left;
+  color: var(--text);
+  animation: rise 380ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 45ms);
+  transition: border-color var(--dur-fast), background var(--dur-fast),
+    transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
+}
+
+/* The plate points at its medallion. */
+.plate::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-50%) rotate(45deg);
+  transition: border-color var(--dur-fast);
+}
+
+button.plate {
+  cursor: pointer;
+}
+
+button.plate:hover {
+  border-color: var(--border-strong);
+  transform: translateX(3px);
+  box-shadow: var(--shadow-sm);
+}
+
+button.plate:hover::before {
+  border-color: var(--border-strong);
+}
+
+.step:is([data-state="done"], [data-state="auto"]) .plate {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--accent-1) 70%, var(--bg-panel)),
+    var(--bg-panel) 65%
+  );
+}
+
+.step[data-state="pending"] .plate {
+  border-color: color-mix(in srgb, var(--tone-warning) 55%, var(--border));
+  background: color-mix(in srgb, var(--tone-warning) 7%, var(--bg-panel));
+}
+
+.step[data-state="pending"] .plate::before {
+  border-color: color-mix(in srgb, var(--tone-warning) 55%, var(--border));
+}
+
+.step[data-state="locked"] .plate {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 4px;
+}
+
+.step[data-state="locked"] .plate::before {
+  display: none;
 }
 
 .head {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .label {
   font-size: var(--fs-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
+}
+
+.step[data-state="locked"] .label {
+  color: var(--text-faint);
 }
 
 .status {
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--text-faint);
+  white-space: nowrap;
 }
 
 .step[data-state="pending"] .status {
   color: var(--tone-warning);
 }
 
-.trigger {
-  align-self: flex-start;
-  max-width: 100%;
-  border-radius: var(--r-xs);
-  cursor: help;
-  outline: none;
-}
-
-.trigger:focus-visible {
-  box-shadow: var(--focus-ring);
-}
-
 .value {
-  display: block;
   font-size: var(--fs-md);
-  font-weight: 600;
-  line-height: var(--lh-sm);
-  color: var(--text);
-  text-decoration: underline dotted transparent;
-  text-underline-offset: 3px;
-  transition: text-decoration-color var(--dur-fast);
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.trigger:hover .value {
-  text-decoration-color: var(--text-faint);
-}
-
-.value[data-empty] {
-  font-weight: 400;
-  font-style: italic;
+.chevron {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  translate: 0 -50%;
   color: var(--text-faint);
+  transition: color var(--dur-fast), transform var(--dur-fast) var(--ease-out);
 }
 
-.step[data-state="locked"] .value {
-  color: var(--text-faint);
-  font-weight: 500;
+button.plate:hover .chevron {
+  color: var(--tone-accent);
+  transform: translateX(2px);
 }
 
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.step[data-state="pending"] .chevron {
+  color: var(--tone-warning);
 }
 
-@keyframes stepIn {
+@keyframes grow {
+  from {
+    height: 0;
+  }
+}
+
+@keyframes ignite {
+  0% {
+    color: var(--text-faint);
+    background: var(--bg-panel);
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone-accent) 60%, transparent);
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.14);
+  }
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+    transform: scale(1);
+  }
+}
+
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
 }
 
-@keyframes pop {
-  0% {
-    transform: scale(0);
-  }
-  70% {
-    transform: scale(1.25);
-  }
-  100% {
+@keyframes ripple {
+  from {
     transform: scale(1);
+    opacity: 0.7;
   }
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.7);
+  to {
+    transform: scale(1.45);
     opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    box-shadow: 0 0 0 7px
+      color-mix(in srgb, var(--tone-accent) 10%, transparent);
+  }
+}
+
+@media (max-width: 480px) {
+  .root {
+    --pitch: 70px;
+    --medal: 40px;
+  }
+  .plate {
+    padding-left: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .step,
-  .check,
-  .step[data-state="pending"] .dot::after {
-    animation: none;
-  }
-  .rail::after {
-    transition: none;
+  .fill,
+  .bead,
+  .medal,
+  .plate,
+  .medal::after {
+    animation: none !important;
   }
 }

@@ -57,6 +57,7 @@ export const TalentsTable = memo(function TalentsTable() {
     <Stack gap="sm">
       <Stepper
         aria-label="Talenty"
+        current={level}
         steps={talentLevels.map((entry) => {
           const chosen = talentPickAt(entry, picked);
           return pathLevelStep({
@@ -67,7 +68,6 @@ export const TalentsTable = memo(function TalentsTable() {
                 ? "Drzewko klasy lub ścieżki"
                 : undefined,
             entryIds: chosen ? [chosen] : [],
-            optionIds: entry.talentIds,
             reached: entry.level <= level,
             talentLevel: true,
             picks: grantChoices,
@@ -81,7 +81,6 @@ export const TalentsTable = memo(function TalentsTable() {
               ).some(({ pick }) => pick === undefined),
             testId: "talent-level-step",
             onPick: () => setOpenLevel(entry.level),
-            onClear: () => setTalentPick(entry.level, null),
           });
         })}
       />
@@ -97,6 +96,14 @@ export const TalentsTable = memo(function TalentsTable() {
             draftTalentPick(character, open.level, talentId ?? null, picks)
           }
           onClose={() => setOpenLevel(null)}
+          onClear={
+            openPick
+              ? () => {
+                  setTalentPick(open.level, null);
+                  setOpenLevel(null);
+                }
+              : undefined
+          }
           onSubmit={([talentId], picks) => {
             setTalentPick(open.level, talentId ?? null, picks);
             setOpenLevel(null);

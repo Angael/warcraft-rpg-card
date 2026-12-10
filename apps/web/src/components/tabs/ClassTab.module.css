@@ -36,3 +36,111 @@
 .heroFacts {
   min-width: 0;
 }
+
+/* The hero and its starting-bonus drawer read as one card. */
+.identity {
+  border-radius: var(--r-card);
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.identity .hero {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.drawerToggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0 20px 12px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.drawerRule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.drawerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color var(--dur-fast);
+}
+
+.drawerToggle:hover .drawerLabel {
+  color: var(--tone-accent);
+}
+
+.drawerChevron {
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.identity[data-open] .drawerChevron {
+  transform: rotate(180deg);
+}
+
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms var(--ease-out);
+}
+
+.identity[data-open] .drawer {
+  grid-template-rows: 1fr;
+}
+
+.drawerInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.drawerPad {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 20px 20px;
+}
+
+/* Fixed-width columns: two cards (no origin) don't stretch their pictures over the row. */
+.bonusGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.roads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--sp-lg);
+  align-items: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawerChevron {
+    transition: none;
+  }
+}
+
+.heroEmblem {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(
+    0 2px 6px color-mix(in srgb, var(--text) 25%, transparent)
+  );
+}

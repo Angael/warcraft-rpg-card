@@ -18,7 +18,7 @@ const findLevel = async (level: number) => {
 
 const expectPicked = async (level: number) => {
   const card = await findLevel(level);
-  await card.findByRole("button", { name: "Zmień" });
+  await card.findByRole("button", { name: `Poziom ${level}: zmień` });
   expect(card.queryByText("Do wyboru")).toBeNull();
   return card;
 };
@@ -54,7 +54,7 @@ it("Dalinar saves his level 11 Gladiator picks", async () => {
   await user.click(within(points).getByRole("link", { name: /^Klasa/ }));
   const level = await findLevel(11);
   level.getByText("Do wyboru");
-  await user.click(level.getByRole("button", { name: "Wybierz" }));
+  await user.click(level.getByRole("button", { name: "Poziom 11: wybierz" }));
 
   const dialogName = "Gladiator · poziom 11";
   const picks = within(await screen.findByRole("dialog", { name: dialogName }));
@@ -98,7 +98,7 @@ it("a path option owned before it got its extra talent asks for the pick", async
   );
   const level = await findLevel(12);
   level.getByText("Do wyboru");
-  await user.click(level.getByRole("button", { name: "Uzupełnij" }));
+  await user.click(level.getByRole("button", { name: "Poziom 12: uzupełnij" }));
 
   const dialogName = "Łowca Demonów · poziom 12";
   const picks = within(await screen.findByRole("dialog", { name: dialogName }));

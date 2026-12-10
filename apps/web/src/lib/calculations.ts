@@ -370,23 +370,6 @@ export const calculateEncumbrance = (
 };
 
 /**
- * Parse item weights from freeform inventory notes.
- * Matches formats like: 2j, 1.5j, 0,4j
- */
-export const sumInventoryWeightsFromNotes = (notes: string): number => {
-  const regex = /(\d+(?:[.,]\d+)?)\s*j\b/gi;
-  let total = 0;
-  for (const match of notes.matchAll(regex)) {
-    const raw = match[1]?.replace(",", ".");
-    const parsed = Number(raw);
-    if (Number.isFinite(parsed)) {
-      total += parsed;
-    }
-  }
-  return floor1(total);
-};
-
-/**
  * Calculate total Umiejętności Magiczne (UM)
  * Formula: BUM + SM_rank * 10 + equipment_bonus
  */
