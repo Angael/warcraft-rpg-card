@@ -12,13 +12,7 @@
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import {
-  EmberwakeLoader,
-  EmptyState,
-  Finder,
-  type FinderGroup,
-  FinderRow,
-} from "@/ui";
+import { EmptyState, Finder, type FinderGroup, FinderRow } from "@/ui";
 import type { EntryKind } from "@wrpg/handbook";
 import {
   startTransition,
@@ -204,7 +198,7 @@ export function WikiFinderPage({
     picked ?? (wide ? groups.find((g) => g.items.length)?.items[0] : undefined);
   const wanted = wide ? selected : undefined;
   const deferred = useDeferredValue(wanted);
-  const shown = deferred?.id === wanted?.id ? deferred : undefined;
+  const shown = deferred;
   const label = KIND_LABELS[kind];
   const view = config.view ?? "list";
   useDocumentTitle(wide && picked && shown ? shown.name : label);
@@ -289,8 +283,6 @@ export function WikiFinderPage({
           wide ? (
             shown ? (
               <EntryPane key={shown.id} id={shown.id} anchor={anchor} />
-            ) : wanted ? (
-              <EmberwakeLoader label="Wczytywanie wpisu…" />
             ) : (
               <EmptyState>Wybierz wpis z listy.</EmptyState>
             )

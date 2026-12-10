@@ -22,7 +22,7 @@ import { HomePage } from "@/pages/HomePage";
 import { useCharacterStore } from "@/store/characterStore";
 import { EmberwakeLoader, Toaster } from "@/ui";
 import { QuickFindHost } from "@/wiki/components/QuickFind";
-import { Suspense, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -117,29 +117,13 @@ function AppFrame() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           {SHEET_PATHS.map((path) => (
-            <Route
-              key={path}
-              path={path}
-              element={
-                <Suspense
-                  fallback={<EmberwakeLoader label="Wczytywanie karty…" />}
-                >
-                  <SheetView />
-                </Suspense>
-              }
-            />
+            <Route key={path} path={path} element={<SheetView />} />
           ))}
           <Route
             path="/create"
             element={
               <main>
-                <Suspense
-                  fallback={
-                    <EmberwakeLoader label="Wczytywanie kreatora postaci…" />
-                  }
-                >
-                  <WizardRoute />
-                </Suspense>
+                <WizardRoute />
               </main>
             }
           />
@@ -147,24 +131,11 @@ function AppFrame() {
             path="/wiki/*"
             element={
               <main>
-                <Suspense
-                  fallback={
-                    <EmberwakeLoader label="Wczytywanie podręcznika…" />
-                  }
-                >
-                  <WikiRoutes />
-                </Suspense>
+                <WikiRoutes />
               </main>
             }
           />
-          <Route
-            path="/admin"
-            element={
-              <Suspense fallback={<EmberwakeLoader label="Wczytywanie…" />}>
-                <AdminPage />
-              </Suspense>
-            }
-          />
+          <Route path="/admin" element={<AdminPage />} />
           {[
             { path: "/campaigns", page: <CampaignsPage /> },
             { path: "/campaigns/:id", page: <CampaignPage /> },
@@ -183,15 +154,7 @@ function AppFrame() {
             },
             { path: "/join/:code", page: <JoinCampaignPage /> },
           ].map(({ path, page }) => (
-            <Route
-              key={path}
-              path={path}
-              element={
-                <Suspense fallback={<EmberwakeLoader label="Wczytywanie…" />}>
-                  {page}
-                </Suspense>
-              }
-            />
+            <Route key={path} path={path} element={page} />
           ))}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -200,9 +163,7 @@ function AppFrame() {
         {showHelpers ? <FloatingHelpers /> : null}
         <QuickFindHost />
         {summary?.role === "player" ? (
-          <Suspense fallback={null}>
-            <NewHandout key={summary.id} campaignId={summary.id} />
-          </Suspense>
+          <NewHandout key={summary.id} campaignId={summary.id} />
         ) : null}
         <UpdateBanner />
       </div>

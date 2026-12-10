@@ -1,6 +1,6 @@
 /**
  * Why: global quick find shell: Ctrl/Cmd+K (and "/") hotkey, the modal frame, and trigger buttons for the
- * sheet header / hub / wiki bar. The search input lives here (eager, outside Suspense) so keystrokes typed right
+ * sheet header / hub / wiki bar. The search input lives here (always mounted) so keystrokes typed right
  * after Ctrl+K are never lost; the results body (search + handbook data) is loaded with the app.
  * On phones the dialog is full screen and behaves like a route: it pushes a history entry, so the browser back
  * button closes it, and shows an X instead of the Esc hint. With an empty query, page nav chips sit under the input
@@ -9,9 +9,9 @@
  * Keep out: handbook imports. This file ships in the initial bundle.
  */
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import { EmberwakeLoader, Kbd, ModalLayer, PlainButton } from "@/ui";
+import { Kbd, ModalLayer, PlainButton } from "@/ui";
 import { BookOpen, Home, Search, UserRound, X } from "lucide-react";
-import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { useQuickFindStore } from "../lib/quickFindStore";
 import s from "./QuickFind.module.css";
@@ -168,16 +168,13 @@ function QuickFindPanel({
           ))}
         </nav>
       )}
-      <Suspense
-        fallback={<EmberwakeLoader label="Wczytywanie wyszukiwarki…" compact />}
-      >
-        <QuickFindDialog
-          query={query}
-          inputRef={inputRef}
-          keyHandlerRef={keyHandlerRef}
-          onClose={onClose}
-        />
-      </Suspense>
+
+      <QuickFindDialog
+        query={query}
+        inputRef={inputRef}
+        keyHandlerRef={keyHandlerRef}
+        onClose={onClose}
+      />
     </div>
   );
 }
