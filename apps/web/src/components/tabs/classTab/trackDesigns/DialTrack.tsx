@@ -1,6 +1,6 @@
 /**
  * Why: level-track design D, "Tarcza": the track bent into a gauge. The arc runs from level 0 (bottom
- * left) to the last milestone (bottom right) and fills up to the character's level; milestones sit on the
+ * left) to the last milestone (bottom right), one segment per level, filled up to the character's level; milestones sit on the
  * ring with their name outside it, the level and the way to the next unlock in the middle.
  * Use in: the class tab's path and talent tracks (design exploration).
  */
@@ -13,6 +13,8 @@ import { StepTrigger, levelsAway, nextStep } from "./StepTrigger";
 const START = 135;
 const SWEEP = 270;
 const R = 25;
+/** Gap between level segments, in degrees. */
+const GAP = 1.8;
 
 export function DialTrack({
   steps,
@@ -21,31 +23,27 @@ export function DialTrack({
   "aria-label": ariaLabel,
 }: StepperProps) {
   const top = Math.max(steps.at(-1)?.at ?? 1, 1);
-  const filled = Math.min(current / top, 1) * SWEEP;
+  const segment = SWEEP / top;
   const next = nextStep(steps, current);
   return (
     <div className={s.wrap}>
       <div className={s.dial}>
         <svg className={s.svg} viewBox="0 0 100 100" aria-hidden="true">
           <title>Postęp</title>
-          <circle
-            className={s.groove}
-            cx="50"
-            cy="50"
-            r={R}
-            pathLength={360}
-            strokeDasharray={`${SWEEP} 360`}
-            transform={`rotate(${START} 50 50)`}
-          />
-          <circle
-            className={s.arc}
-            cx="50"
-            cy="50"
-            r={R}
-            pathLength={360}
-            style={{ strokeDasharray: `${filled} 360` }}
-            transform={`rotate(${START} 50 50)`}
-          />
+          {Array.from({ length: top }, (_, index) => (
+            <circle
+              key={index}
+              className={s.seg}
+              data-filled={index < current || undefined}
+              style={{ "--i": index } as CSSProperties}
+              cx="50"
+              cy="50"
+              r={R}
+              pathLength={360}
+              strokeDasharray={`${Math.max(segment - GAP, 0.5)} 360`}
+              transform={`rotate(${START + index * segment} 50 50)`}
+            />
+          ))}
         </svg>
         <div className={s.center}>
           <span className={s.level}>{current}</span>

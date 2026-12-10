@@ -1,0 +1,196 @@
+/* A constellation: stars in a zigzag, lines between them, names alternately above and below. */
+.sky {
+  position: relative;
+  height: 300px;
+  margin-top: 36px;
+  container-type: inline-size;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lines line {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+.lit {
+  stroke: var(--tone-accent);
+  stroke-width: 2.5;
+}
+
+.dim {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
+}
+
+.stars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.star {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 0;
+  height: 0;
+}
+
+/* A four-pointed star, the level in its heart. */
+.point {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  transition: scale var(--dur-fast) var(--ease-out);
+}
+
+.point::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    50% 0%,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0% 50%,
+    39% 39%
+  );
+  background: var(--fill, var(--border-strong));
+}
+
+.point::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: var(--core, var(--bg-solid));
+  box-shadow: 0 0 0 2px var(--fill, var(--border-strong));
+}
+
+.at {
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink, var(--text-muted));
+}
+
+.point[data-state="done"],
+.point[data-state="auto"] {
+  --fill: var(--tone-accent);
+  --core: var(--tone-accent);
+  --ink: var(--text-on-tone);
+}
+
+.point[data-state="pending"] {
+  --fill: var(--tone-warning);
+  --ink: var(--tone-warning);
+}
+
+.point[data-state="pending"]::before {
+  animation: twinkle 2.2s ease-in-out infinite;
+}
+
+.point[data-state="locked"] {
+  --fill: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  --ink: var(--text-faint);
+  scale: 0.85;
+}
+
+@keyframes twinkle {
+  50% {
+    rotate: 45deg;
+    scale: 1.12;
+  }
+}
+
+button.point:hover {
+  scale: 1.15;
+}
+
+button.point:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  translate: var(--shift) 0;
+  width: calc(160cqi / var(--n));
+  max-width: 180px;
+  display: grid;
+  gap: 1px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.star[data-side="below"] .label {
+  top: 26px;
+}
+
+.star[data-side="above"] .label {
+  bottom: 26px;
+}
+
+.labelAt {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.label[data-state="pending"] .name,
+.label[data-state="pending"] .labelAt {
+  color: var(--tone-warning);
+}
+
+.label[data-state="locked"] .name {
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.label[data-state="locked"] .labelAt {
+  color: var(--text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point[data-state="pending"]::before {
+    animation: none;
+  }
+}
+
+/* A phone: names wrap to more lines, so the sky starts lower. */
+@media (max-width: 480px) {
+  .sky {
+    margin-top: 84px;
+  }
+}

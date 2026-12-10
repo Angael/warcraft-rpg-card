@@ -77,5 +77,7 @@ export const levelsAway = (n: number) =>
   `za ${n} ${n === 1 ? "poziom" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "poziomy" : "poziomów"}`;
 
 /** The first milestone not reached yet. */
-export const nextStep = (steps: readonly StepperStep[], current: number) =>
-  steps.find((step) => step.at > current);
+export const nextStep = <T extends StepperStep>(
+  steps: readonly T[],
+  current: number,
+) => steps.find((step) => step.at > current);

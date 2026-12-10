@@ -1,7 +1,8 @@
-/* One experience bar: a segment per level, pins above the milestones, the selected one opens below. */
+/* One experience bar: a segment per level, a pin per milestone whose look is its state, the selected
+ * pin standing up from the bar and its milestone open below. */
 .root {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .head {
@@ -34,7 +35,7 @@
 /* Pins sit at the right end of their level's segment: (at - 0.5) / top of the width. */
 .bar {
   position: relative;
-  padding-top: 40px;
+  padding-top: 48px;
 }
 
 .segments {
@@ -44,9 +45,11 @@
   height: 12px;
 }
 
+/* Reached levels fill one after another when the level changes. */
 .segment {
-  background: color-mix(in srgb, var(--text-muted) 22%, transparent);
-  transition: background var(--dur-med) var(--ease-out);
+  background: color-mix(in srgb, var(--text-muted) 18%, transparent);
+  transition: background 260ms var(--ease-out);
+  transition-delay: calc(var(--i) * 18ms);
 }
 
 .segment:first-child {
@@ -61,81 +64,207 @@
   background: var(--tone-accent);
 }
 
+.segment[data-filled][data-milestone="pending"] {
+  background: var(--tone-warning);
+}
+
 .pin {
   position: absolute;
   top: 0;
   left: calc((var(--at) - 0.5) / var(--top) * 100%);
   translate: -50% 0;
-  display: grid;
-  justify-items: center;
-  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 58px;
+  z-index: 1;
 }
 
 .pinHead {
+  position: relative;
   display: grid;
   place-items: center;
-  min-width: 28px;
-  height: 28px;
+  min-width: 30px;
+  height: 30px;
   padding: 0 4px;
-  border-radius: 14px;
-  font-size: 0.78rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: var(--bg-solid);
-  border: 2px solid var(--tone-accent);
-  color: var(--tone-accent);
-  transition: background var(--dur-fast), color var(--dur-fast), scale
-    var(--dur-fast) var(--ease-out);
+  transition: translate var(--dur-med) var(--ease-out), scale var(--dur-med)
+    var(--ease-out), box-shadow var(--dur-med) var(--ease-out);
 }
 
 .pinStem {
   width: 2px;
   flex: 1;
-  height: 24px;
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+/* The state corner mark: tick, "!", lock. */
+.mark {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+  border: 1.5px solid var(--bg-solid);
+}
+
+.mark:empty {
+  display: none;
+}
+
+/* Reached and picked: solid. */
+.pin[data-state="done"] .pinHead {
+  background: var(--tone-accent);
+  color: var(--text-on-tone);
+}
+
+.pin[data-state="done"] .mark {
+  background: var(--tone-success);
+  color: var(--text-on-tone);
+}
+
+.pin[data-state="done"] .pinStem {
   background: var(--tone-accent);
 }
 
+/* Reached, nothing to pick: a soft fill. */
+.pin[data-state="auto"] .pinHead {
+  background: color-mix(in srgb, var(--tone-accent) 16%, var(--bg-solid));
+  border: 2px solid var(--tone-accent);
+  color: var(--tone-accent);
+}
+
+.pin[data-state="auto"] .pinStem {
+  background: var(--tone-accent);
+}
+
+/* Reached, waiting for a pick: a warning ring that breathes. */
 .pin[data-state="pending"] .pinHead {
-  border-color: var(--tone-warning);
+  background: var(--bg-solid);
+  border: 2px solid var(--tone-warning);
   color: var(--tone-warning);
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+.pin[data-state="pending"] .mark {
+  background: var(--tone-warning);
+  color: var(--text-on-tone);
 }
 
 .pin[data-state="pending"] .pinStem {
   background: var(--tone-warning);
 }
 
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone-warning) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px
+      color-mix(in srgb, var(--tone-warning) 0%, transparent);
+  }
+}
+
+/* Not reached: dashed and quiet, a lock in the corner. */
 .pin[data-state="locked"] .pinHead {
+  background: var(--bg-solid);
   border: 2px dashed var(--border-strong);
+  color: var(--text-faint);
+}
+
+.pin[data-state="locked"] .mark {
+  background: var(--bg-inset-2);
   color: var(--text-muted);
 }
 
 .pin[data-state="locked"] .pinStem {
-  background: var(--border-strong);
+  background: repeating-linear-gradient(
+    var(--border-strong) 0 3px,
+    transparent 3px 6px
+  );
 }
 
 .pin:hover .pinHead {
-  scale: 1.1;
+  scale: 1.08;
 }
 
+/* Selected: stands up from the bar, bigger, with a ring in its own colour. */
 .pin[data-selected] .pinHead {
-  background: var(--tone-accent);
-  border-style: solid;
-  border-color: var(--tone-accent);
-  color: var(--text-on-tone);
+  translate: 0 -8px;
+  scale: 1.18;
+  box-shadow: 0 0 0 3px var(--bg-solid), 0 0 0 5px
+    var(--sel, var(--tone-accent)), var(--shadow-sm);
+  animation: none;
 }
 
-.pin[data-selected][data-state="pending"] .pinHead {
-  background: var(--tone-warning);
-  border-color: var(--tone-warning);
+.pin[data-selected] .pinStem {
+  width: 3px;
+}
+
+.pin[data-selected][data-state="pending"] {
+  --sel: var(--tone-warning);
+}
+
+.pin[data-selected][data-state="locked"] {
+  --sel: var(--text-muted);
+}
+
+.pin[data-selected][data-state="locked"] .pinHead {
+  color: var(--text-secondary);
+  border-style: solid;
 }
 
 .pin:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-  border-radius: 14px;
+  border-radius: 15px;
 }
 
-/* The selected milestone, with a notch pointing up at its pin. */
+/* A legend in type: what the three pin looks mean. */
+.legend {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+.legend [data-state="done"]::before {
+  background: var(--tone-accent);
+}
+
+.legend [data-state="pending"]::before {
+  border: 2px solid var(--tone-warning);
+  box-sizing: border-box;
+}
+
+.legend [data-state="locked"]::before {
+  border: 1.5px dashed var(--border-strong);
+  box-sizing: border-box;
+}
+
+/* The selected milestone, with a notch pointing up at its pin; it rises in on every change. */
 .detail {
   position: relative;
   display: grid;
@@ -144,32 +273,62 @@
   border-radius: var(--r-md);
   background: var(--bg-inset);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--sel, var(--tone-accent));
+  animation: rise var(--dur-med) var(--ease-out);
+}
+
+.detail[data-state="pending"] {
+  --sel: var(--tone-warning);
+}
+
+.detail[data-state="locked"] {
+  --sel: var(--border-strong);
 }
 
 .detail::before {
   content: "";
   position: absolute;
-  top: -7px;
+  top: -9px;
   left: clamp(
     12px,
     calc((var(--at) - 0.5) / var(--top) * 100%),
     calc(100% - 12px)
   );
-  width: 12px;
-  height: 12px;
   translate: -50% 0;
-  rotate: 45deg;
-  background: var(--bg-inset);
-  border-left: 1px solid var(--border);
-  border-top: 1px solid var(--border);
-  transition: left var(--dur-med) var(--ease-out);
+  border: 6px solid transparent;
+  border-bottom-color: var(--sel, var(--tone-accent));
+  border-top: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
 }
 
 .detailHead {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.detailAt {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sel, var(--tone-accent));
+}
+
+.detail[data-state="locked"] .detailAt {
+  color: var(--text-muted);
+}
+
+.detailAt small {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
 }
 
 .kicker {
@@ -185,6 +344,7 @@
 }
 
 .action {
+  margin-left: auto;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-link);
@@ -194,8 +354,19 @@
   text-decoration: underline;
 }
 
-.empty {
+.lead {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin[data-state="pending"] .pinHead,
+  .detail {
+    animation: none;
+  }
+
+  .segment {
+    transition: none;
+  }
 }

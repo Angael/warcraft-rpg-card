@@ -1,15 +1,16 @@
 /**
  * Why: level-track design A, "Kodeks": the track as a typeset ledger. Each milestone is a line with a big
- * display numeral, a small-caps state and the chosen name; where the character stands, a hairline "now" row
- * sits between the milestones and fills toward the next one.
+ * display numeral, a small-caps state and the chosen name; later levels recede. Progress shows one of two
+ * ways (`progress`): "spine", a segmented column on the left with one segment per level, or "next", the
+ * next milestone's row saying what it unlocks and how far it is, with its own fill.
  * Use in: the class tab's path and talent tracks (design exploration).
  */
-import type { StepperProps, StepperStep } from "@/ui";
-import { type CSSProperties, Fragment } from "react";
+import type { CSSProperties } from "react";
 import s from "./LedgerTrack.module.css";
 import { StepTrigger, levelsAway, nextStep } from "./StepTrigger";
+import type { TrackProps, TrackStep } from "./gladiatorTracks";
 
-const kicker = (step: StepperStep, current: number) => {
+const kicker = (step: TrackStep, current: number, isNext: boolean) => {
   switch (step.state) {
     case "done":
       return "wybrane";
@@ -18,7 +19,9 @@ const kicker = (step: StepperStep, current: number) => {
     case "auto":
       return "ze ścieżki";
     default:
-      return levelsAway(step.at - current);
+      return isNext
+        ? `${levelsAway(step.at - current)} odblokujesz`
+        : levelsAway(step.at - current);
   }
 };
 
@@ -26,54 +29,72 @@ export function LedgerTrack({
   steps,
   current,
   unit = "lvl",
+  progress = "spine",
   "aria-label": ariaLabel,
-}: StepperProps) {
+}: TrackProps & { progress?: "spine" | "next" }) {
   const next = nextStep(steps, current);
-  const previousAt = next ? (steps[steps.indexOf(next) - 1]?.at ?? 0) : current;
-  const fraction = next ? (current - previousAt) / (next.at - previousAt) : 1;
-  const now = (
-    <li
-      className={s.now}
-      aria-label={`Teraz ${current} ${unit}`}
-      style={{ "--f": fraction } as CSSProperties}
-    >
-      <span className={s.nowLabel}>
-        teraz {current} {unit}
-      </span>
-      <span className={s.nowTrack}>
-        <span className={s.nowFill} />
-      </span>
-    </li>
-  );
   return (
-    <ol className={s.ledger} aria-label={ariaLabel}>
-      {steps.map((step) => (
-        <Fragment key={step.key}>
-          {step === next ? now : null}
-          <li className={s.item}>
+    <ol className={s.ledger} data-progress={progress} aria-label={ariaLabel}>
+      {steps.map((step, index) => {
+        const from = steps[index - 1]?.at ?? 0;
+        const isNext = step === next;
+        const showNext = isNext && progress === "next";
+        return (
+          <li
+            key={step.key}
+            className={s.item}
+            data-next={showNext || undefined}
+          >
+            {progress === "spine" ? (
+              <span className={s.spine} aria-hidden>
+                {Array.from({ length: step.at - from }, (_, k) => (
+                  <span
+                    key={from + k + 1}
+                    className={s.seg}
+                    data-filled={from + k + 1 <= current || undefined}
+                    data-state={step.state}
+                  />
+                ))}
+              </span>
+            ) : null}
             <StepTrigger step={step} className={s.row}>
               <span className={s.num}>
                 {step.at}
                 <small>{unit}</small>
               </span>
               <span className={s.body}>
-                <span className={s.kicker}>{kicker(step, current)}</span>
-                {step.state === "locked" ? null : (
+                <span className={s.kicker}>
+                  {kicker(step, current, showNext)}
+                </span>
+                {step.state !== "locked" ? (
                   <span className={s.name}>
                     {step.state === "pending" ? "Wybierz zdolność" : step.value}
                   </span>
-                )}
+                ) : showNext ? (
+                  <span className={s.name}>{step.teaser}</span>
+                ) : null}
+                {showNext ? (
+                  <span
+                    className={s.nextTrack}
+                    style={
+                      {
+                        "--f": (current - from) / (step.at - from),
+                      } as CSSProperties
+                    }
+                  >
+                    <span className={s.nextFill} />
+                  </span>
+                ) : null}
               </span>
-              {step.state === "locked" ? null : (
+              {step.state === "locked" && !showNext ? null : (
                 <span className={s.arrow} aria-hidden>
                   →
                 </span>
               )}
             </StepTrigger>
           </li>
-        </Fragment>
-      ))}
-      {next ? null : now}
+        );
+      })}
     </ol>
   );
 }

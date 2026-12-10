@@ -4,27 +4,28 @@
   margin: 0;
   padding: 4px 0 6px;
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 12px 10px;
 }
 
-/* Face-up cards get the room for their names; face-down ones only show a seal. */
+/* Face-up cards get the room for their names (and wrap to a new row before squeezing them);
+ * face-down ones only show a seal. Cards of one row share its height. */
 .slot {
   display: flex;
-  flex: 3 1 0;
+  flex: 1 1 168px;
   min-width: 0;
-  max-width: 150px;
+  max-width: 240px;
 }
 
 .slot[data-back] {
-  flex: 2 1 0;
-  max-width: 104px;
+  flex: 0 0 92px;
 }
 
 .card {
   position: relative;
   display: block;
   width: 100%;
-  height: 172px;
+  min-height: 196px;
   border-radius: 10px;
   background: var(--bg-solid);
   border: 1px solid var(--border-strong);
@@ -47,13 +48,16 @@ button.card:focus-visible {
 
 /* Face: an inner frame, index corners, the name in the middle. */
 .face {
-  position: absolute;
-  inset: 5px;
+  position: relative;
+  margin: 5px;
+  min-height: calc(100% - 10px);
+  box-sizing: border-box;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  gap: 6px;
   border: 1px solid color-mix(in srgb, var(--tone-accent) 55%, transparent);
   border-radius: 6px;
-  padding: 5px 4px;
+  padding: 8px 10px 10px;
 }
 
 .card[data-state="auto"] .face {
@@ -64,7 +68,7 @@ button.card:focus-visible {
   justify-self: start;
   display: grid;
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.45rem;
   font-weight: 700;
   line-height: 1;
   color: var(--tone-accent);
@@ -72,7 +76,7 @@ button.card:focus-visible {
 
 .index small {
   font-family: var(--font-sans);
-  font-size: 0.55rem;
+  font-size: 0.6rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -94,16 +98,12 @@ button.card:focus-visible {
 
 .name {
   align-self: center;
-  font-size: 0.76rem;
-  font-weight: 650;
-  line-height: 1.2;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--text);
-  hyphens: auto;
+  text-wrap: balance;
   overflow-wrap: break-word;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  overflow: hidden;
 }
 
 .card[data-state="pending"] {
@@ -185,20 +185,18 @@ button.card:focus-visible {
   border-radius: var(--r-xs);
 }
 
-/* A phone shows three across, a little shorter. */
+/* A phone: two faces across, a little shorter. */
 @media (max-width: 480px) {
-  .hand {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .slot,
-  .slot[data-back] {
+  .slot {
+    flex-basis: 140px;
     max-width: none;
   }
 
+  .slot[data-back] {
+    flex-basis: 76px;
+  }
+
   .card {
-    height: auto;
-    aspect-ratio: 3 / 4;
+    min-height: 170px;
   }
 }

@@ -1,0 +1,195 @@
+/* One milestone at a time: a snapping strip of big cards, a scrubber of the whole track below. */
+.carousel {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 6px 8% 10px;
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.card {
+  flex: 0 0 84%;
+  scroll-snap-align: center;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border-radius: var(--r-md);
+  background: var(--bg-solid);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--edge, var(--tone-accent));
+  box-shadow: var(--shadow-sm);
+  opacity: 0.45;
+  scale: 0.96;
+  transition: opacity var(--dur-med) var(--ease-out), scale var(--dur-med)
+    var(--ease-out);
+}
+
+.card[data-active] {
+  opacity: 1;
+  scale: 1;
+}
+
+.card[data-state="pending"] {
+  --edge: var(--tone-warning);
+}
+
+.card[data-state="locked"] {
+  --edge: var(--border-strong);
+  background: var(--bg-inset);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.at {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--edge, var(--tone-accent));
+}
+
+.card[data-state="locked"] .at {
+  color: var(--text-muted);
+}
+
+.at small {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+}
+
+.kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.card[data-state="pending"] .kicker {
+  color: var(--tone-warning);
+}
+
+.name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.action {
+  justify-self: start;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-link);
+}
+
+.action:hover {
+  text-decoration: underline;
+}
+
+.body {
+  margin-top: 4px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The whole track: a segment per level, a numbered mark per milestone. */
+.scrubber {
+  position: relative;
+  height: 34px;
+}
+
+.segments {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(var(--top), 1fr);
+  gap: 2px;
+  height: 6px;
+}
+
+.segment {
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--text-muted) 18%, transparent);
+}
+
+.segment[data-filled] {
+  background: var(--tone-accent);
+}
+
+.mark {
+  position: absolute;
+  bottom: 10px;
+  left: calc((var(--at) - 0.5) / var(--top) * 100%);
+  translate: -50% 0;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border-radius: 11px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  background: var(--bg-solid);
+  border: 1.5px solid var(--tone-accent);
+  color: var(--tone-accent);
+  transition: scale var(--dur-fast) var(--ease-out), translate var(--dur-fast)
+    var(--ease-out);
+}
+
+.mark[data-state="done"],
+.mark[data-state="auto"] {
+  background: var(--tone-accent);
+  color: var(--text-on-tone);
+}
+
+.mark[data-state="pending"] {
+  border-color: var(--tone-warning);
+  color: var(--tone-warning);
+}
+
+.mark[data-state="locked"] {
+  border: 1.5px dashed var(--border-strong);
+  color: var(--text-faint);
+}
+
+.mark[data-active] {
+  scale: 1.2;
+  translate: -50% -3px;
+  box-shadow: 0 0 0 2px var(--bg-solid), 0 0 0 3.5px var(--text-secondary);
+}
+
+.mark:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .mark {
+    transition: none;
+  }
+}

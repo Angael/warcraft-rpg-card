@@ -6,10 +6,10 @@
 
 .dial {
   position: relative;
-  width: min(100%, 440px);
+  width: min(100%, 520px);
   margin-inline: auto;
   aspect-ratio: 1 / 0.9;
-  margin-top: 8px;
+  margin-top: max(8px, calc(70px - 10cqi));
 }
 
 .svg {
@@ -20,20 +20,23 @@
   overflow: visible;
 }
 
-.groove,
-.arc {
+/* One arc segment per level; reached ones fill one after another when the level changes. */
+.seg {
   fill: none;
-  stroke-width: 2.4;
-  stroke-linecap: round;
+  stroke-width: 3;
+  stroke: color-mix(in srgb, var(--text-muted) 20%, transparent);
+  transition: stroke 260ms var(--ease-out);
+  transition-delay: calc(var(--i) * 18ms);
 }
 
-.groove {
-  stroke: color-mix(in srgb, var(--text-muted) 22%, transparent);
-}
-
-.arc {
+.seg[data-filled] {
   stroke: var(--tone-accent);
-  transition: stroke-dasharray var(--dur-med) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg {
+    transition: none;
+  }
 }
 
 .center {
@@ -137,8 +140,8 @@ button.stud:focus-visible {
   top: calc(var(--y) * 28px);
   translate: calc((var(--ax) - 1) * 50%) calc((var(--y) - 1) * 50%);
   width: max-content;
-  max-width: 23cqi;
-  font-size: 0.74rem;
+  max-width: 25cqi;
+  font-size: 0.82rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--text);

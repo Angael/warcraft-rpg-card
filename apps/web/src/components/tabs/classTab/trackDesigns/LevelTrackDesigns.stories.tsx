@@ -1,20 +1,28 @@
-import { type StepperProps, UiTile } from "@/ui";
+import { UiTile } from "@/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GitBranchPlus, Sparkles } from "lucide-react";
 import type { ComponentType } from "react";
-import { BannerTrack } from "./BannerTrack";
 import { CardHandTrack } from "./CardHandTrack";
+import { CarouselTrack } from "./CarouselTrack";
+import { ChronicleTrack } from "./ChronicleTrack";
+import { ConstellationTrack } from "./ConstellationTrack";
 import { DialTrack } from "./DialTrack";
 import { LedgerTrack } from "./LedgerTrack";
+import { TabsTrack } from "./TabsTrack";
+import { TowerTrack } from "./TowerTrack";
 import { XpBarTrack } from "./XpBarTrack";
-import { gladiatorTracks } from "./gladiatorTracks";
+import { type TrackProps, gladiatorTracks } from "./gladiatorTracks";
+
+const LedgerNext = (props: TrackProps) => (
+  <LedgerTrack {...props} progress="next" />
+);
 
 /** The class tab's two tracks side by side (stacked on a phone), as on the sheet. */
 function Board({
   design: Design,
   level,
 }: {
-  design: ComponentType<StepperProps>;
+  design: ComponentType<TrackProps>;
   level: number;
 }) {
   const { path, talents } = gladiatorTracks(level, (what) =>
@@ -70,13 +78,23 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A · Kodeks: a typeset ledger, a "now" hairline between the milestones. */
+/** A · Kodeks: a typeset ledger; progress as a segmented spine on the left, one segment per level. */
 export const A_Kodeks: Story = { args: { design: LedgerTrack } };
+/** A2 · Kodeks: the same ledger; progress on the next milestone's row ("za 4 poziomy odblokujesz…"). */
+export const A2_Kodeks_nastepny: Story = { args: { design: LedgerNext } };
 /** B · Talia: playing cards, face up when reached, face down with a filling seal later. */
 export const B_Talia: Story = { args: { design: CardHandTrack } };
-/** C · Pasek: one segmented experience bar with pins; the selected level opens below, cards inline. */
+/** C · Pasek: one segmented bar, a pin per milestone shaped by its state; the selected one opens below. */
 export const C_Pasek: Story = { args: { design: XpBarTrack } };
-/** D · Tarcza: a gauge dial, the arc filling by level, names around the ring. */
+/** D · Tarcza: a gauge dial, a segment per level, names around the ring. */
 export const D_Tarcza: Story = { args: { design: DialTrack } };
-/** E · Sztandary: banners on a pole, names written down the cloth, later levels furled. */
-export const E_Sztandary: Story = { args: { design: BannerTrack } };
+/** F · Zakładki: level tabs down a book's edge, the selected tab's page beside them. */
+export const F_Zakladki: Story = { args: { design: TabsTrack } };
+/** G · Gwiazdozbiór: stars in a zigzag joined by lines, lit up to the character's level. */
+export const G_Gwiazdozbior: Story = { args: { design: ConstellationTrack } };
+/** H · Kronika: the track told in prose, names as links, a waiting pick set apart. */
+export const H_Kronika: Story = { args: { design: ChronicleTrack } };
+/** I · Wieża: a ruler of levels rising from the ground, milestones at their true height. */
+export const I_Wieza: Story = { args: { design: TowerTrack } };
+/** J · Karuzela: one big milestone card at a time, a scrubber of the whole track below. */
+export const J_Karuzela: Story = { args: { design: CarouselTrack } };

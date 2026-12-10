@@ -1,0 +1,186 @@
+/* A tower: a ruler of levels rising from the ground, milestones hanging off it at their true height. */
+.tower {
+  --u: 22px;
+  position: relative;
+  height: calc(var(--top) * var(--u));
+  margin-block: 14px 4px;
+}
+
+/* One notch per level, level 1 at the bottom. */
+.ruler {
+  position: absolute;
+  left: 48px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.notch {
+  flex: 1;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text-muted) 16%, transparent);
+  transition: background 260ms var(--ease-out);
+  transition-delay: calc(var(--i) * 18ms);
+}
+
+.notch[data-filled] {
+  background: color-mix(in srgb, var(--tone-accent) 55%, transparent);
+}
+
+/* Milestone notches stick out of the ruler. */
+.notch[data-milestone] {
+  margin-right: -8px;
+  background: color-mix(in srgb, var(--text-muted) 30%, transparent);
+}
+
+.notch[data-milestone][data-filled] {
+  background: var(--tone-accent);
+}
+
+.notch[data-milestone="pending"][data-filled] {
+  background: var(--tone-warning);
+}
+
+/* "You are here": a flag on the ruler at the character's level. */
+.here {
+  position: absolute;
+  left: 0;
+  width: 42px;
+  box-sizing: border-box;
+  bottom: calc((var(--at) - 0.5) * var(--u));
+  translate: 0 50%;
+  padding: 2px 8px 2px 4px;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-on-tone);
+  background: var(--tone-accent);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 6px) 0,
+    100% 50%,
+    calc(100% - 6px) 100%,
+    0 100%
+  );
+  z-index: 1;
+  transition: bottom var(--dur-med) var(--ease-out);
+}
+
+.floors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* A milestone sits with its centre on its level's notch, a leader running back to the ruler. */
+.floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc((var(--at) - 0.5) * var(--u));
+  translate: 0 50%;
+  padding-left: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.floor::before {
+  content: "";
+  width: 10px;
+  margin-right: 4px;
+  border-top: 1px dotted var(--border-strong);
+}
+
+.row {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 4px 4px;
+  text-align: left;
+  border-radius: var(--r-sm);
+  background: var(--bg-solid);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+button.row:hover {
+  background: var(--bg-hover);
+}
+
+button.row:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.at {
+  display: grid;
+  justify-items: end;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tone-accent);
+}
+
+.at small {
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.body {
+  display: grid;
+  min-width: 0;
+}
+
+.kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.row[data-state="pending"] .at,
+.row[data-state="pending"] .kicker,
+.row[data-state="pending"] .name {
+  color: var(--tone-warning);
+}
+
+.row[data-state="locked"] {
+  opacity: 0.55;
+}
+
+.row[data-state="locked"] .at {
+  color: var(--text-muted);
+}
+
+.row[data-state="locked"] .name {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notch,
+  .here {
+    transition: none;
+  }
+}

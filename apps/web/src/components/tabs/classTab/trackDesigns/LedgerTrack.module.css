@@ -1,4 +1,4 @@
-/* A typeset ledger: hairline rules, a display numeral gutter, no boxes. */
+/* A typeset ledger: hairline rules, a display numeral gutter, no boxes. Later levels recede. */
 .ledger {
   list-style: none;
   margin: 0;
@@ -7,7 +7,38 @@
 }
 
 .item {
+  display: grid;
+  grid-template-columns: 1fr;
   border-bottom: 1px solid var(--border);
+}
+
+.ledger[data-progress="spine"] .item {
+  grid-template-columns: 8px 1fr;
+  column-gap: 12px;
+}
+
+/* One segment per level, stacked down the row; filled up to the character's level. */
+.spine {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 3px;
+}
+
+.seg {
+  flex: 1;
+  min-height: 5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text-muted) 16%, transparent);
+  transition: background var(--dur-med) var(--ease-out);
+}
+
+.seg[data-filled] {
+  background: var(--tone-accent);
+}
+
+.seg[data-filled][data-state="pending"] {
+  background: var(--tone-warning);
 }
 
 .row {
@@ -90,49 +121,67 @@ button.row:hover .arrow {
   color: var(--tone-warning);
 }
 
+/* Later levels: one quiet line, the numeral inline and small. */
 .row[data-state="locked"] {
-  padding-block: 8px;
+  padding-block: 7px;
+  opacity: 0.5;
+  transition: opacity var(--dur-fast) var(--ease-out), background
+    var(--dur-fast) var(--ease-out);
+}
+
+.row[data-state="locked"]:hover {
+  opacity: 0.85;
 }
 
 .row[data-state="locked"] .num {
-  font-size: 1.35rem;
+  font-size: 1.1rem;
   grid-auto-flow: column;
   align-items: baseline;
   gap: 3px;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .row[data-state="locked"] .kicker {
-  color: var(--text-faint);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.8rem;
 }
 
-/* Where the character stands: a hairline between the milestones, filling toward the next one. */
-.now {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
+/* "next": the coming milestone says what it unlocks and fills toward it. */
+.item[data-next] .row {
+  opacity: 1;
+  padding-block: 12px;
 }
 
-.nowLabel {
+.item[data-next] .num {
+  grid-auto-flow: row;
+  font-size: 1.8rem;
+  color: color-mix(in srgb, var(--tone-accent) 60%, var(--text-muted));
+}
+
+.item[data-next] .kicker {
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--tone-accent);
-  min-width: 3.25rem;
 }
 
-.nowTrack {
-  height: 3px;
+.item[data-next] .name {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.nextTrack {
+  margin-top: 6px;
+  height: 4px;
   border-radius: 2px;
-  background: var(--border);
+  background: color-mix(in srgb, var(--text-muted) 18%, transparent);
   overflow: hidden;
 }
 
-.nowFill {
+.nextFill {
   display: block;
   height: 100%;
   width: calc(var(--f) * 100%);
