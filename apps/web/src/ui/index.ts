@@ -13,6 +13,7 @@ export * from "./composites/Finder";
 export * from "./composites/Breakdown";
 export * from "./composites/Pips";
 export * from "./composites/Stat";
+export * from "./composites/Stepper";
 export * from "./composites/TextPad";
 export * from "./composites/UiTile";
 export * from "./composites/ImageMosaic";

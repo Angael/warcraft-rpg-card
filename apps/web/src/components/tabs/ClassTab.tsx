@@ -1,10 +1,13 @@
-/** Shows handbook progression and the character’s race, origin and class starting bonuses. */
+/**
+ * Why: the class tab: path decisions and talents as level steppers side by side, the starting
+ * bonuses (race, origin, class) folded away below since they rarely matter after creation.
+ */
 import { TalentsTable } from "@/components/TalentsTable";
 import { ZandalariLoaTile } from "@/components/shared/ZandalariLoaPicker/ZandalariLoaTile";
 import { BonusSection } from "@/components/tabs/classTab/BonusSection";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
-import { PathLevelCard } from "@/components/tabs/classTab/PathLevelCard";
 import { StartingChoices } from "@/components/tabs/classTab/StartingChoices";
+import { pathLevelStep } from "@/components/tabs/classTab/pathLevelStep";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import {
   identityName,
@@ -35,6 +38,7 @@ import {
   Readout,
   SimpleGrid,
   Stack,
+  Stepper,
   Text,
   UiTile,
 } from "@/ui";
@@ -98,12 +102,12 @@ export function ClassTab() {
     )?.name ?? "";
 
   // Handbook path levels reached so far (#35 PR B: from the ability-text index).
-  const reachedLevels = useMemo(
-    () =>
-      pathLevelsOf(character.pathId).filter(
-        (level) => level.level <= character.experience.level,
-      ),
-    [character.pathId, character.experience.level],
+  const allLevels = useMemo(
+    () => pathLevelsOf(character.pathId),
+    [character.pathId],
+  );
+  const reachedLevels = allLevels.filter(
+    (level) => level.level <= character.experience.level,
   );
   const progression = progressionOf(character);
   const walked = walkCharacter(character);
@@ -196,10 +200,73 @@ export function ClassTab() {
 
       <ZandalariLoaTile />
 
+      <SimpleGrid minColWidth={340} spacing="lg">
+        <UiTile
+          title="Decyzje ścieżki"
+          titleIcon={<GitBranchPlus size={18} />}
+          rightSection={
+            openDecisionCount.path > 0 ? (
+              <Badge tone="warning" variant="light">
+                Do wyboru: {openDecisionCount.path}
+              </Badge>
+            ) : (
+              <Badge tone="success" variant="light">
+                Uzupełnione
+              </Badge>
+            )
+          }
+          collapsible={false}
+        >
+          {allLevels.length === 0 ? (
+            <Text size="sm" color="muted">
+              Postać nie ma wybranej ścieżki.
+            </Text>
+          ) : (
+            <Stepper
+              aria-label="Decyzje ścieżki"
+              steps={allLevels.map((level) => {
+                const hasChoice = level.choose !== undefined;
+                return pathLevelStep({
+                  key: level.id,
+                  level: level.level,
+                  entryIds: hasChoice
+                    ? level.options.filter((id) => pickedOptionIds.has(id))
+                    : level.options,
+                  optionIds: level.options,
+                  reached: level.level <= character.experience.level,
+                  picks: grantChoices,
+                  hasChoice: hasChoice || automaticWithChoices.has(level.id),
+                  pending: pendingLevelIds.has(level.id),
+                  testId: "path-level-card",
+                  onPick: () => setOpenLevelId(level.id),
+                  onClear: () => setPathLevelPicks(level.id, []),
+                });
+              })}
+            />
+          )}
+        </UiTile>
+
+        <UiTile
+          title="Talenty"
+          titleIcon={<Sparkles size={18} />}
+          collapsible={false}
+        >
+          <TalentsTable />
+        </UiTile>
+      </SimpleGrid>
+
       <UiTile
         title="Statystyki startowe"
         titleIcon={<ArrowBigRightDash size={18} />}
-        collapsible={false}
+        description="Bonusy rasy, pochodzenia i klasy z tworzenia postaci."
+        defaultExpanded={openDecisionCount.starting > 0}
+        rightSection={
+          openDecisionCount.starting > 0 ? (
+            <Badge tone="warning" variant="light">
+              Do wyboru: {openDecisionCount.starting}
+            </Badge>
+          ) : null
+        }
       >
         <Stack gap="sm">
           <SimpleGrid minColWidth={260} spacing="sm">
@@ -225,61 +292,6 @@ export function ClassTab() {
             />
           </SimpleGrid>
         </Stack>
-      </UiTile>
-
-      <UiTile
-        title="Decyzje ścieżki"
-        titleIcon={<GitBranchPlus size={18} />}
-        rightSection={
-          openDecisionCount.path > 0 ? (
-            <Badge tone="warning" variant="light">
-              Do wyboru: {openDecisionCount.path}
-            </Badge>
-          ) : (
-            <Badge tone="success" variant="light">
-              Uzupełnione
-            </Badge>
-          )
-        }
-        collapsible={false}
-      >
-        <Stack gap="sm">
-          {reachedLevels.length === 0 ? (
-            <Text size="sm" color="muted">
-              {characterPath
-                ? "Na obecnym poziomie nie ma jeszcze decyzji ścieżki."
-                : "Postać nie ma wybranej ścieżki."}
-            </Text>
-          ) : (
-            reachedLevels.map((level) => {
-              const hasChoice = level.choose !== undefined;
-              return (
-                <PathLevelCard
-                  key={level.id}
-                  title={`Poziom ${level.level}`}
-                  entryIds={
-                    hasChoice
-                      ? level.options.filter((id) => pickedOptionIds.has(id))
-                      : level.options
-                  }
-                  picks={grantChoices}
-                  hasChoice={hasChoice || automaticWithChoices.has(level.id)}
-                  pending={pendingLevelIds.has(level.id)}
-                  onPick={() => setOpenLevelId(level.id)}
-                  onClear={() => setPathLevelPicks(level.id, [])}
-                />
-              );
-            })
-          )}
-        </Stack>
-      </UiTile>
-
-      <UiTile
-        title="Talenty"
-        titleIcon={<Sparkles size={18} />}
-        collapsible={false}
-      >
-        <TalentsTable />
       </UiTile>
 
       {openLevel ? (

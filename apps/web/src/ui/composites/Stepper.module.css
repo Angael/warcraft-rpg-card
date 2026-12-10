@@ -1,0 +1,227 @@
+.root {
+  --dot: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--dot) minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 12px;
+  padding-bottom: 18px;
+  animation: stepIn 360ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+/* The rail to the next step: a muted track with a fill that grows once this step is settled. */
+.rail {
+  position: absolute;
+  left: calc(var(--dot) / 2 - 1px);
+  top: var(--dot);
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--tone-accent), var(--accent-4));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 420ms var(--ease-out);
+  transition-delay: calc(var(--i) * 55ms + 120ms);
+}
+
+.step:last-child .rail {
+  display: none;
+}
+
+.step:is([data-state="done"], [data-state="auto"]) .rail::after {
+  transform: scaleY(1);
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-panel);
+  color: var(--text-faint);
+  transition: background var(--dur-med) var(--ease-out), border-color
+    var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out);
+}
+
+.step[data-state="done"] .dot {
+  border-color: var(--tone-accent);
+  background: var(--tone-accent);
+  color: var(--text-on-tone);
+}
+
+.step[data-state="auto"] .dot {
+  border-color: var(--tone-accent);
+  background: color-mix(in srgb, var(--tone-accent) 18%, var(--bg-panel));
+  color: var(--tone-accent);
+}
+
+.step[data-state="pending"] .dot {
+  border-color: var(--tone-warning);
+  background: color-mix(in srgb, var(--tone-warning) 14%, var(--bg-panel));
+}
+
+.step[data-state="pending"] .dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone-warning);
+}
+
+.step[data-state="pending"] .dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--tone-warning);
+  animation: pulse 1.8s var(--ease-out) infinite;
+}
+
+.check {
+  animation: pop 320ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 55ms + 160ms);
+}
+
+.body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.status {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+.step[data-state="pending"] .status {
+  color: var(--tone-warning);
+}
+
+.trigger {
+  align-self: flex-start;
+  max-width: 100%;
+  border-radius: var(--r-xs);
+  cursor: help;
+  outline: none;
+}
+
+.trigger:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.value {
+  display: block;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: var(--lh-sm);
+  color: var(--text);
+  text-decoration: underline dotted transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-fast);
+}
+
+.trigger:hover .value {
+  text-decoration-color: var(--text-faint);
+}
+
+.value[data-empty] {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.step[data-state="locked"] .value {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .check,
+  .step[data-state="pending"] .dot::after {
+    animation: none;
+  }
+  .rail::after {
+    transition: none;
+  }
+}
