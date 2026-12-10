@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ChoiceList } from "../index";
 
 const meta = {
-  title: "Primitives/ChoiceList",
+  title: "Shared/Primitives/ChoiceList",
   component: ChoiceList,
   args: {
     "aria-label": "Zdolność startowa",

@@ -34,7 +34,7 @@ function Demo({
 }
 
 const meta = {
-  title: "Composites/IdentityDetails",
+  title: "Creation/Steps/IdentityDetails",
   component: Demo,
   args: { entryId: "race:trolle_zandalari", prose: ZANDALARI },
 } satisfies Meta<typeof Demo>;

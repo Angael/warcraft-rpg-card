@@ -3,7 +3,7 @@ import { useState } from "react";
 import { AbilityNote } from "./AbilityNote";
 
 const meta = {
-  title: "Composites/AbilityNote",
+  title: "Sheet/Abilities/Parts/AbilityNote",
   component: AbilityNote,
   args: {
     note: "MG: +1 do obrażeń po 5. poziomie.\nSzansa: UM + 10",

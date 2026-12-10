@@ -4,7 +4,7 @@ import { Button, Group, Toaster, showToast } from "../index";
 import { closeToast, getToasts } from "../toastStore";
 
 const meta = {
-  title: "Overlays/Toaster",
+  title: "Shared/Overlays/Toaster",
   component: Toaster,
 } satisfies Meta<typeof Toaster>;
 export default meta;

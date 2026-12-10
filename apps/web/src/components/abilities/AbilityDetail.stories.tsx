@@ -41,7 +41,7 @@ const isOpen = (entry: EditorEntry) =>
   !entry.ownership && entry.offer?.state.kind === "open";
 
 const meta = {
-  title: "Composites/AbilityDetail",
+  title: "Sheet/Abilities/AbilityDetail",
   component: AbilityDetail,
   args: {
     entry: find(isOpen),

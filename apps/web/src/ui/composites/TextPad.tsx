@@ -2,11 +2,40 @@
  * Why: free text that is read far more often than written (backpack, phobias). It looks like a ruled page, not
  * like a form field; click anywhere on it and type in the same spot, in the same type. The page grows only
  * with its text, so switching between reading and writing moves nothing.
+ * `marks` highlight parts of the text the app understands. While editing they are tinted in place (a mirror
+ * under the transparent textarea text, so the caret and selection stay native); while reading a mark may
+ * show its `display` instead (a computed number) with a tooltip. A click on the read view puts the caret
+ * where the click was in the source text.
  * Use in: always-visible notes saved on every keystroke. Fields in a dialog are Textarea.
  */
-import type { ReactNode } from "react";
-import { Textarea } from "../primitives";
+import {
+  type MouseEvent,
+  type ReactNode,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { Textarea, Tooltip } from "../primitives";
 import s from "./TextPad.module.css";
+
+export type TextPadMarkTone =
+  | "accent"
+  | "info"
+  | "magic"
+  | "success"
+  | "warning"
+  | "danger";
+
+/** A highlighted range of the source text, `[start, end)`. Marks must not overlap. */
+export type TextPadMark = {
+  start: number;
+  end: number;
+  tone: TextPadMarkTone;
+  /** Shown instead of the source text while not editing (a computed value). */
+  display?: ReactNode;
+  /** Hover hint while not editing. */
+  tooltip?: ReactNode;
+};
 
 export type TextPadProps = {
   value: string;
@@ -17,7 +46,81 @@ export type TextPadProps = {
   placeholder?: string;
   minRows?: number;
   footer?: ReactNode;
+  /** Ranges of the text to highlight (see the header). */
+  marks?: (value: string) => readonly TextPadMark[];
 };
+
+type Piece =
+  | { type: "text"; start: number; text: string }
+  | { type: "mark"; start: number; text: string; mark: TextPadMark };
+
+function splitPieces(value: string, marks: readonly TextPadMark[]): Piece[] {
+  const out: Piece[] = [];
+  let pos = 0;
+  for (const mark of marks) {
+    if (mark.start < pos || mark.end <= mark.start || mark.end > value.length)
+      continue;
+    if (mark.start > pos)
+      out.push({
+        type: "text",
+        start: pos,
+        text: value.slice(pos, mark.start),
+      });
+    out.push({
+      type: "mark",
+      start: mark.start,
+      text: value.slice(mark.start, mark.end),
+      mark,
+    });
+    pos = mark.end;
+  }
+  if (pos < value.length)
+    out.push({ type: "text", start: pos, text: value.slice(pos) });
+  return out;
+}
+
+/** The source offset under a click on the read view, from the piece spans' `data-start`. */
+function offsetAtPoint(x: number, y: number, fallback: number): number {
+  const doc = document as Document & {
+    caretPositionFromPoint?: (
+      x: number,
+      y: number,
+    ) => { offsetNode: Node; offset: number } | null;
+  };
+  let node: Node | null = null;
+  let offset = 0;
+  const position = doc.caretPositionFromPoint?.(x, y);
+  if (position) {
+    node = position.offsetNode;
+    offset = position.offset;
+  } else {
+    const range = document.caretRangeFromPoint?.(x, y);
+    if (range) {
+      node = range.startContainer;
+      offset = range.startOffset;
+    }
+  }
+  const el = (
+    node?.nodeType === Node.TEXT_NODE ? node.parentElement : node
+  ) as HTMLElement | null;
+  const piece = el?.closest<HTMLElement>("[data-start]");
+  if (!piece) {
+    // Past the end of a line: the caret sits between the view's children; take the end of the one before.
+    const before = el?.childNodes[offset - 1];
+    if (before instanceof HTMLElement && before.dataset.start !== undefined)
+      return Number(before.dataset.start) + Number(before.dataset.length);
+    return fallback;
+  }
+  const start = Number(piece.dataset.start);
+  const length = Number(piece.dataset.length);
+  if (piece.dataset.display === undefined)
+    return (
+      start + Math.min(node?.nodeType === Node.TEXT_NODE ? offset : 0, length)
+    );
+  // A computed value stands for the whole source range: snap to its nearer end.
+  const shown = piece.textContent?.length ?? 0;
+  return offset * 2 < shown ? start : start + length;
+}
 
 export function TextPad({
   value,
@@ -27,21 +130,98 @@ export function TextPad({
   placeholder,
   minRows = 2,
   footer,
+  marks,
 }: TextPadProps) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  const [editing, setEditing] = useState(false);
+  const pieces = useMemo(
+    () => (marks ? splitPieces(value, marks(value)) : null),
+    [value, marks],
+  );
+
+  const field = (
+    <Textarea
+      ref={ref}
+      variant="plain"
+      aria-label={label}
+      className={pieces ? undefined : s.lines}
+      placeholder={placeholder}
+      minRows={minRows}
+      value={value}
+      onChange={(event) => onChange(event.currentTarget.value)}
+      onFocus={() => setEditing(true)}
+      onBlur={() => setEditing(false)}
+    />
+  );
+
+  const startEditing = (event: MouseEvent) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const at = offsetAtPoint(event.clientX, event.clientY, value.length);
+    const textarea = ref.current;
+    if (!textarea) return;
+    textarea.focus();
+    textarea.setSelectionRange(at, at);
+  };
+
   return (
     <div className={s.pad}>
       {/* The whole page is the field's click target. */}
       <label className={s.page}>
         {hideLabel ? null : <span className={s.label}>{label}</span>}
-        <Textarea
-          variant="plain"
-          aria-label={label}
-          className={s.lines}
-          placeholder={placeholder}
-          minRows={minRows}
-          value={value}
-          onChange={(event) => onChange(event.currentTarget.value)}
-        />
+        {pieces ? (
+          <div
+            className={`${s.lines} ${s.stack}`}
+            data-editing={editing || undefined}
+          >
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents: a pointer stand-in for the textarea, which keyboard users reach directly */}
+            <div
+              className={s.mirror}
+              aria-hidden
+              onMouseDown={editing ? undefined : startEditing}
+              // Keep the label from re-focusing the field and moving the caret.
+              onClick={(event) => event.preventDefault()}
+            >
+              {pieces.map((piece) => {
+                if (piece.type === "text")
+                  return (
+                    <span
+                      key={piece.start}
+                      data-start={piece.start}
+                      data-length={piece.text.length}
+                    >
+                      {piece.text}
+                    </span>
+                  );
+                const shown = !editing && piece.mark.display !== undefined;
+                const span = (
+                  <span
+                    key={piece.start}
+                    className={s.mark}
+                    data-tone={piece.mark.tone}
+                    data-start={piece.start}
+                    data-length={piece.text.length}
+                    data-display={shown ? "" : undefined}
+                  >
+                    {shown ? piece.mark.display : piece.text}
+                  </span>
+                );
+                return !editing && piece.mark.tooltip ? (
+                  <Tooltip key={piece.start} content={piece.mark.tooltip}>
+                    {span}
+                  </Tooltip>
+                ) : (
+                  span
+                );
+              })}
+              {/* A trailing newline needs a line of its own, like in the textarea. */}
+              {value.endsWith("\n") ? "​" : null}
+            </div>
+            {field}
+          </div>
+        ) : (
+          field
+        )}
       </label>
       {footer}
     </div>

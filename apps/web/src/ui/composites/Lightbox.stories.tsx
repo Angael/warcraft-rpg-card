@@ -46,7 +46,7 @@ function Demo({ images }: { images: LightboxImage[] }) {
 }
 
 const meta = {
-  title: "Overlays/Lightbox",
+  title: "Shared/Overlays/Lightbox",
   component: Demo,
   args: { images: IMAGES },
 } satisfies Meta<typeof Demo>;

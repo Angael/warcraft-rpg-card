@@ -4,7 +4,7 @@ import { SimpleGrid, Stack, TONES, Text } from "../primitives";
 import { Stat } from "./Stat";
 
 const meta = {
-  title: "Composites/Stat",
+  title: "Shared/Composites/Stat",
   component: Stat,
   args: {
     label: "Pancerz",

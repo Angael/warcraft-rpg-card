@@ -48,6 +48,10 @@ const describedBy = (entryId: string): string => {
     : entryId;
 };
 
+/** The name the option card shows for an entry (see `describedBy`). */
+export const pathOptionName = (entryId: string): string =>
+  handbookAbility(describedBy(entryId))?.name ?? entryId;
+
 export function PathOptionCard({
   entryId,
   alternative,

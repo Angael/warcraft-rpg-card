@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PuDockView } from "./PuDockView";
 
 const meta = {
-  title: "Composites/PuDock",
+  title: "App shell/Skill points/PuDock",
   component: PuDockView,
   args: { general: 4, basic: 2 },
 } satisfies Meta<typeof PuDockView>;

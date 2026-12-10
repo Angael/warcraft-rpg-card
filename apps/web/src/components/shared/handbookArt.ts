@@ -189,3 +189,79 @@ export const INGREDIENT_ICONS: string[] = [
   `${IMG}/ingredient/ognik_kwiecisty.avif`,
   `${IMG}/ingredient/platki_marzen.avif`,
 ];
+
+/** Origin pictures in public/, named `<race slug>_<origin slug>`. */
+const ORIGIN_SLUGS = new Set([
+  "aqir_mantydzi",
+  "aqir_nerubianie",
+  "arakkoa_wysocy_arakkoa",
+  "draenei_armia_swiatlosci",
+  "draenei_draenei_z_exodaru",
+  "draenei_zlamani",
+  "gnomy_gnomy_mechagon",
+  "jinyu_ankoanie",
+  "jinyu_jinyu_z_pearlfin",
+  "krasnoludy_klan_czarnorytnych",
+  "krasnoludy_klan_dzikiego_mlota",
+  "krasnoludy_klan_miedziobrodych",
+  "krolestwo_gilneas_ludzie_z_gilneas",
+  "krolestwo_gilneas_worgeni",
+  "ludzie_krolestwo_stormwind",
+  "nagi_myrmidon",
+  "nagi_syrena",
+  "nieumarli_porzuceni_mieszkancy_lordaeronu",
+  "nieumarli_porzuceni_umarle_elfy",
+  "nieumarli_san_layn",
+  "nocne_elfy_wysoko_urodzeni",
+  "ogry_mok_nathal",
+  "ogry_ogry_wojownicy",
+  "ogry_ogrzy_magowie",
+  "orkowie_orkowie_hordy",
+  "orkowie_orkowie_maghar",
+  "orkowie_spaczeni_orkowie",
+  "plemiona_trolli_trolle_amani",
+  "plemiona_trolli_trolle_drakkari",
+  "plemiona_trolli_trolle_farraki",
+  "smoczy_sluzebnicy_dracthyr",
+  "smoczy_sluzebnicy_drakonidzi",
+  "smoczy_sluzebnicy_smocze_pomioty",
+  "taureni_klan_krwawego_kopyta",
+  "taureni_taunka",
+  "taureni_taureni_wysokogorscy",
+  "vrykule_klany_burzowych_szczytow",
+  "vrykule_nadmorskie_klany",
+  "vrykule_ymirjar",
+  "wysokie_elfy_krwawe_elfy_laska_slonca",
+  "wysokie_elfy_krwawe_elfy_pakt_upadku",
+  "wysokie_elfy_wysokie_elfy_srebrne_przymierze",
+]);
+
+/** Pictures of a race other than its portrait: its origins first, then its plain race picture. */
+const raceAlternates = (raceId: string): string[] => {
+  const race = raceId.slice("race:".length);
+  return [...ORIGIN_SLUGS]
+    .filter((slug) => slug.startsWith(`${race}_`))
+    .map((slug) => `${IMG}/origin/${slug}.avif`);
+};
+
+/**
+ * Headings for the race, origin and class cards of a character. The origin uses its own picture,
+ * else another picture of the race than the race card's, else the race portrait again.
+ */
+export const identityArt = (
+  raceId: string,
+  originId: string | undefined,
+  classId: string,
+) => {
+  const race = isRaceId(raceId) ? RACE_ART[raceId].src : undefined;
+  const originSlug = originId?.slice("origin:".length).replace(":", "_");
+  const origin =
+    originSlug && ORIGIN_SLUGS.has(originSlug)
+      ? `${IMG}/origin/${originSlug}.avif`
+      : (raceAlternates(raceId).find((src) => src !== race) ?? race);
+  return {
+    race,
+    origin: originId ? origin : undefined,
+    class: isClassId(classId) ? classArt(classId) : undefined,
+  };
+};

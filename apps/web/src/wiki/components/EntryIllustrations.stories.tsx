@@ -48,7 +48,7 @@ const width = (maxWidth: number) => (Story: () => React.ReactNode) => (
 );
 
 const meta = {
-  title: "Composites/Handbook Illustrations",
+  title: "Wiki/Handbook Illustrations",
   component: EntryIllustrations,
 } satisfies Meta<typeof EntryIllustrations>;
 

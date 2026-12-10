@@ -6,7 +6,24 @@ const preview: Preview = {
     layout: "padded",
     options: {
       storySort: {
-        order: ["Foundations", "Primitives", "Overlays", "Composites"],
+        order: [
+          "Home",
+          "Creation",
+          "Sheet",
+          [
+            "Info",
+            "Battle",
+            "Stats",
+            "Class",
+            "Equipment",
+            "Abilities",
+            "Alchemy",
+          ],
+          "Wiki",
+          "App shell",
+          "Shared",
+          ["Foundations", "Primitives", "Overlays", "Composites", "Domain"],
+        ],
       },
     },
   },

@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TalentsTable } from "./TalentsTable";
 
 const meta = {
-  title: "Composites/TalentsTable",
+  title: "Sheet/Class/TalentsTable",
   component: TalentsTable,
   beforeEach: seedMockCharacter,
 } satisfies Meta<typeof TalentsTable>;

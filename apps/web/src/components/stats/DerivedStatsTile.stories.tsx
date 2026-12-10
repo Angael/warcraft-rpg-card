@@ -25,7 +25,7 @@ function VeteranFixture({ children }: { children: ReactNode }) {
 }
 
 const meta = {
-  title: "Sheet/Derived Stats",
+  title: "Sheet/Stats/Derived Stats",
   component: DerivedStatsTile,
 } satisfies Meta<typeof DerivedStatsTile>;
 

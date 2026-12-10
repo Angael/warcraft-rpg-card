@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CharacterCreationWizard } from "./CharacterCreationWizard";
 
 const meta = {
-  title: "Composites/CharacterCreationWizard",
+  title: "Creation/CharacterCreationWizard",
   component: CharacterCreationWizard,
   args: { onComplete: () => {} },
   parameters: { layout: "fullscreen" },

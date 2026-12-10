@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, Popover, Stack, Text, TextInput } from "../index";
 
 const meta = {
-  title: "Overlays/Popover",
+  title: "Shared/Overlays/Popover",
   component: Popover,
   args: {
     title: "Walka Wręcz",

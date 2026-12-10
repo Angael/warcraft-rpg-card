@@ -61,7 +61,7 @@ function Demo({ initial }: { initial: Record<string, string> }) {
 }
 
 const meta = {
-  title: "Composites/StartingChoices",
+  title: "Sheet/Class/StartingChoices",
   component: Demo,
   args: { initial: {} },
   decorators: [

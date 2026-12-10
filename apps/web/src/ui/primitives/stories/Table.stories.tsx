@@ -46,7 +46,7 @@ function Rows({ count = ROWS.length }: { count?: number }) {
 }
 
 const meta = {
-  title: "Primitives/Table",
+  title: "Shared/Primitives/Table",
   component: Table,
   args: {
     striped: true,

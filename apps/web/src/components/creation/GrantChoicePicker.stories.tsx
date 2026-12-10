@@ -17,7 +17,7 @@ function Demo({ entryId, index }: { entryId: string; index: number }) {
 }
 
 const meta = {
-  title: "Composites/GrantChoicePicker",
+  title: "Creation/Steps/GrantChoicePicker",
   component: Demo,
   args: { entryId: "class:wojownik", index: 0 },
 } satisfies Meta<typeof Demo>;

@@ -3,7 +3,7 @@ import { EmberwakeLoader } from "./EmberwakeLoader";
 import styles from "./EmberwakeLoader.stories.module.css";
 
 const meta = {
-  title: "Composites/EmberwakeLoader",
+  title: "Shared/Composites/EmberwakeLoader",
   component: EmberwakeLoader,
   args: { label: "Wczytywanie…" },
   parameters: { layout: "fullscreen" },

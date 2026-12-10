@@ -17,7 +17,7 @@ const NAV: { name: string; Icon: typeof Crown; tone: Tone; count: number }[] = [
 ];
 
 const meta = {
-  title: "Composites/ActionCard",
+  title: "Shared/Composites/ActionCard",
   component: ActionCard,
   args: {
     title: "Zdolności",

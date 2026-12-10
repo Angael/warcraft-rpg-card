@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AbilityRequirements } from "./AbilityRequirements";
 
 const meta = {
-  title: "Composites/AbilityRequirements",
+  title: "Sheet/Abilities/Parts/AbilityRequirements",
   component: AbilityRequirements,
   args: {
     requirements: [

@@ -16,7 +16,7 @@ function Stateful({ initial }: { initial: AbilityDraft }) {
 }
 
 const meta = {
-  title: "Composites/CustomAbilityForm",
+  title: "Sheet/Abilities/CustomAbilityForm",
   component: Stateful,
   args: { initial: createEmptyAbilityDraft() },
 } satisfies Meta<typeof Stateful>;

@@ -14,7 +14,7 @@ const handlers = {
 };
 
 const meta = {
-  title: "Sheet/ExperienceSummary",
+  title: "Sheet/Info/ExperienceSummary",
   component: ExperienceSummary,
   args: {
     level: 8,

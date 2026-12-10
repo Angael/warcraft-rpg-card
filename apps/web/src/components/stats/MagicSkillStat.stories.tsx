@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MagicSkillStat } from "./MagicSkillStat";
 
 const meta = {
-  title: "Sheet/MagicSkillStat",
+  title: "Sheet/Abilities/MagicSkillStat",
   component: MagicSkillStat,
   beforeEach: seedMockCharacter,
   parameters: { layout: "padded" },

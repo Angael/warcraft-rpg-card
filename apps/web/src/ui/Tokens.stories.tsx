@@ -12,7 +12,7 @@ import {
 } from "./primitives";
 
 const meta = {
-  title: "Foundations/Tokens",
+  title: "Shared/Foundations/Tokens",
   parameters: { layout: "padded" },
 } satisfies Meta;
 export default meta;

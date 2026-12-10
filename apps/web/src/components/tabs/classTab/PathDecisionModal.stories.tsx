@@ -23,7 +23,7 @@ const draft =
   };
 
 const meta = {
-  title: "Overlays/PathDecisionModal",
+  title: "Sheet/Class/PathDecisionModal",
   component: PathDecisionModal,
   args: {
     title: "Gladiator · poziom 4",

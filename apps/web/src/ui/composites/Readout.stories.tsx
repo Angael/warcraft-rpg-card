@@ -4,7 +4,7 @@ import { Stack, TONES, Text } from "../primitives";
 import { FactStrip, Readout } from "./Readout";
 
 const meta = {
-  title: "Composites/Readout",
+  title: "Shared/Composites/Readout",
   component: Readout,
   args: { label: "Wykorzystane PU", value: 12, size: "md", align: "start" },
   argTypes: {

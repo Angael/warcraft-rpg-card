@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FloatingHelpers } from "./FloatingHelpers";
 
 const meta = {
-  title: "Overlays/FloatingHelpers",
+  title: "App shell/FloatingHelpers",
   component: FloatingHelpers,
   beforeEach: seedMockCharacter,
   parameters: { layout: "fullscreen" },

@@ -10,7 +10,7 @@ import {
 } from "../index";
 
 const meta = {
-  title: "Primitives/Text",
+  title: "Shared/Primitives/Text",
   component: Text,
   args: { children: "Atak bronią dystansową" },
   argTypes: {

@@ -1,6 +1,6 @@
 /*
  * Design tokens, in three layers. Components read ONLY layer 3 (semantic) plus the scales
- * (type, spacing, radius, elevation, motion, layers). Showcase: Storybook › Foundations/Tokens.
+ * (type, spacing, radius, elevation, motion, layers). Showcase: Storybook › Shared/Foundations/Tokens.
  *
  *   1. Palette  (--palette-<hue>-<0..9>)   raw colours. Never referenced by components.
  *   2. Accent   (--accent-<0..9>)          the theme hue, pointed at one palette scale. A future user theme

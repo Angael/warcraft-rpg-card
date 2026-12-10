@@ -1,14 +1,14 @@
 /**
  * Why: the class tab's talent levels (5, 10, 15, 20, 25) from the handbook: per reached level the
- * picked talent (one from the class tree or, for Tarczownik/Grzybomanta, the path's tree), with a
- * dialog to pick or change it. Saved as handbook talent ids (`character.talentIds`); open levels
+ * picked talent (one from the class tree or, for Tarczownik/Grzybomanta, the path's tree) as level
+ * tabs (later levels previewed), with a dialog to pick or change it. Saved as handbook talent ids (`character.talentIds`); open levels
  * are derived from the level (domain/engine/progression.ts).
  * Use in: components/tabs/ClassTab.tsx.
  * Keep out: talent rules (derive) and the option card (tabs/classTab/PathOptionCard.tsx).
  */
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
-import { PathLevelCard } from "@/components/tabs/classTab/PathLevelCard";
 import { pickSlotsOf } from "@/components/tabs/classTab/grantSummary";
+import { pathLevelStep } from "@/components/tabs/classTab/pathLevelStep";
 import {
   setTalentPick as draftTalentPick,
   walkCharacter,
@@ -19,7 +19,7 @@ import {
   talentPickAt,
 } from "@/domain/engine/progression";
 import { useCharacterStore } from "@/store/characterStore";
-import { SimpleGrid, Stack, Text } from "@/ui";
+import { LevelTabs, Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
 
 export const TalentsTable = memo(function TalentsTable() {
@@ -37,11 +37,12 @@ export const TalentsTable = memo(function TalentsTable() {
       ),
     [character],
   );
-  const reached = talentLevels.filter((entry) => entry.level <= level);
   const picked = character.talentIds;
   const grantChoices = character.grantChoices ?? {};
   const walked = walkCharacter(character);
-  const open = reached.find((entry) => entry.level === openLevel);
+  const open = talentLevels.find(
+    (entry) => entry.level === openLevel && entry.level <= level,
+  );
   const openPick = open && talentPickAt(open, picked);
 
   if (talentLevels.length === 0) {
@@ -54,45 +55,37 @@ export const TalentsTable = memo(function TalentsTable() {
 
   return (
     <Stack gap="sm">
-      <Text size="sm" color="muted">
-        Talenty: 1 wybór na każdy próg 5 poziomów (od poziomu 5 do 25).
-      </Text>
-      {reached.length === 0 ? (
-        <Text size="sm" color="muted">
-          Na obecnym poziomie brak dostępnych talentów.
-        </Text>
-      ) : (
-        <SimpleGrid minColWidth={360} spacing="md">
-          {reached.map((entry) => {
-            const chosen = talentPickAt(entry, picked);
-            return (
-              <PathLevelCard
-                key={entry.level}
-                title={`Talent · poziom ${entry.level}`}
-                subtitle={
-                  entry.tierIds.length > 1
-                    ? "Drzewko klasy lub ścieżki"
-                    : undefined
-                }
-                entryIds={chosen ? [chosen] : []}
-                talentLevel
-                picks={grantChoices}
-                hasChoice
-                pending={
-                  !chosen ||
-                  pickSlotsOf(
-                    walked,
-                    chosen,
-                    chosen.startsWith("pathOption:"),
-                  ).some(({ pick }) => pick === undefined)
-                }
-                onPick={() => setOpenLevel(entry.level)}
-                onClear={() => setTalentPick(entry.level, null)}
-              />
-            );
-          })}
-        </SimpleGrid>
-      )}
+      <LevelTabs
+        aria-label="Talenty"
+        unit="lvl"
+        current={level}
+        steps={talentLevels.map((entry) => {
+          const chosen = talentPickAt(entry, picked);
+          return pathLevelStep({
+            key: String(entry.level),
+            level: entry.level,
+            subtitle:
+              entry.tierIds.length > 1
+                ? "Drzewko klasy lub ścieżki"
+                : undefined,
+            entryIds: chosen ? [chosen] : [],
+            optionIds: entry.talentIds,
+            reached: entry.level <= level,
+            talentLevel: true,
+            picks: grantChoices,
+            hasChoice: true,
+            pending:
+              !chosen ||
+              pickSlotsOf(
+                walked,
+                chosen,
+                chosen.startsWith("pathOption:"),
+              ).some(({ pick }) => pick === undefined),
+            testId: "talent-level-step",
+            onPick: () => setOpenLevel(entry.level),
+          });
+        })}
+      />
       {open ? (
         <PathDecisionModal
           title={`Talent · poziom ${open.level}`}
@@ -105,6 +98,14 @@ export const TalentsTable = memo(function TalentsTable() {
             draftTalentPick(character, open.level, talentId ?? null, picks)
           }
           onClose={() => setOpenLevel(null)}
+          onClear={
+            openPick
+              ? () => {
+                  setTalentPick(open.level, null);
+                  setOpenLevel(null);
+                }
+              : undefined
+          }
           onSubmit={([talentId], picks) => {
             setTalentPick(open.level, talentId ?? null, picks);
             setOpenLevel(null);

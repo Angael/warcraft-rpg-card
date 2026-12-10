@@ -1,0 +1,185 @@
+/* The tabbed edge of a book: level tabs across the top (narrow) or down the left, the page beside them. */
+.book {
+  container-type: inline-size;
+}
+
+.inner {
+  display: grid;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 2px solid var(--border);
+}
+
+.tab {
+  display: grid;
+  justify-items: center;
+  min-width: 46px;
+  padding: 7px 6px 5px;
+  margin-bottom: -2px;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  border-top: 3px solid var(--edge, transparent);
+  color: var(--text-secondary);
+  line-height: 1;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast);
+}
+
+.tab:hover {
+  background: var(--bg-hover);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.tabAt {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.tabUnit {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.tab[data-state="done"],
+.tab[data-state="auto"] {
+  --edge: var(--tone-accent);
+  color: var(--tone-accent);
+}
+
+.tab[data-state="pending"] {
+  --edge: var(--tone-warning);
+  color: var(--tone-warning);
+}
+
+.tab[data-state="locked"] {
+  color: var(--text-faint);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--bg-solid);
+  border-inline: 2px solid var(--border);
+  border-bottom: 2px solid var(--bg-solid);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab[aria-selected="true"] .tabAt {
+  font-size: 1.45rem;
+}
+
+.page {
+  min-width: 0;
+  padding: 14px 2px 2px;
+  display: grid;
+  gap: 12px;
+}
+
+/* The page turns only when the player switches tabs. */
+.page[data-turned] {
+  animation: turn var(--dur-med) var(--ease-out);
+}
+
+@keyframes turn {
+  from {
+    opacity: 0;
+    translate: 6px 0;
+  }
+}
+
+.pageHead {
+  display: grid;
+  gap: 4px;
+}
+
+.kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.page[data-state="pending"] .kicker {
+  color: var(--tone-warning);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.page[data-state="locked"] .title {
+  color: var(--text-secondary);
+}
+
+.action {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-link);
+}
+
+.action:hover {
+  text-decoration: underline;
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Wide enough: the tabs run down the left edge, the page beside them. */
+@container (min-width: 520px) {
+  .inner {
+    grid-template-columns: 66px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .tabs {
+    flex-direction: column;
+    overflow: visible;
+    border-bottom: 0;
+    border-right: 2px solid var(--border);
+    min-height: 100%;
+  }
+
+  .tab {
+    width: calc(100% + 2px);
+    margin: 0 -2px 0 0;
+    border-radius: var(--r-sm) 0 0 var(--r-sm);
+    border-top: 0;
+    border-left: 3px solid var(--edge, transparent);
+  }
+
+  .tab[aria-selected="true"] {
+    border-block: 2px solid var(--border);
+    border-right: 2px solid var(--bg-solid);
+    border-left: 3px solid var(--edge, var(--border));
+  }
+
+  .page {
+    padding: 2px 0 2px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page[data-turned] {
+    animation: none;
+  }
+}

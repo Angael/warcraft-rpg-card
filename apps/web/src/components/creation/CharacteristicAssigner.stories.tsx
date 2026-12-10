@@ -17,7 +17,7 @@ function Demo({ classId, className }: { classId: string; className: string }) {
 }
 
 const meta = {
-  title: "Composites/CharacteristicAssigner",
+  title: "Creation/Steps/CharacteristicAssigner",
   component: Demo,
   args: { classId: "class:wojownik", className: "Wojownik" },
 } satisfies Meta<typeof Demo>;

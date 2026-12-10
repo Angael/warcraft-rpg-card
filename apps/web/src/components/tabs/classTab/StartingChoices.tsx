@@ -7,7 +7,7 @@
  */
 import { GrantChoicePicker } from "@/components/creation/GrantChoicePicker";
 import type { ActiveChoice } from "@/domain/engine/handbookGrants";
-import { Badge, Button, Card, Group, Stack, Text } from "@/ui";
+import { Button, Card, Group, Stack, Text } from "@/ui";
 import { useState } from "react";
 
 export interface StartingChoicesProps {
@@ -35,9 +35,11 @@ export function StartingChoices({
           <Text size="sm" weight="semibold">
             {title}
           </Text>
-          <Badge variant="light" tone={pending ? "warning" : "success"}>
-            {pending ? "Do wyboru" : "Wybrano"}
-          </Badge>
+          {pending ? (
+            <Text size="xs" weight="semibold" color="warning">
+              czeka na wybór
+            </Text>
+          ) : null}
         </Group>
         {choices.map((choice) => (
           <GrantChoicePicker

@@ -11,7 +11,7 @@ const NAMES: Record<ResourceKey, string> = {
   other: "Triumf i inne",
 };
 
-const meta = { title: "Foundations/Resource icons" } satisfies Meta;
+const meta = { title: "Shared/Domain/Resource icons" } satisfies Meta;
 export default meta;
 
 /** Each resource at the sizes used on ability cards (15px), in bars (16px), and enlarged. */
