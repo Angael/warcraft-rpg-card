@@ -27,14 +27,6 @@
   gap: 12px;
 }
 
-/* Both "new" cards together, one per role, under the cards. */
-.addRow {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 12px;
-}
-
 /* Placeholder cards while auth + cloud list resolve; sized like a CharacterCard. */
 .skeleton {
   height: 178px;

@@ -1,7 +1,7 @@
 /**
  * Why: "Twoje gry" on `/`: the one place to pick what to play. Every character (the active local one plus cloud
  * saves, each with the campaign it plays in) and every campaign the user runs as game master, side by side;
- * the grid ends with two dashed cards, one per role: "Nowa postać" (as a player) and "Nowa kampania" (as a GM, in a
+ * the grid ends with two dashed ghost cards, one per role: "Nowa postać" (as a player, with import from a file) and "Nowa kampania" (as a GM, in a
  * dialog). Characters and campaigns are deleted from their cards. Signed out it offers Google sign-in;
  * right after signing in it briefly confirms who is signed in (sign-out lives in AppMenu).
  * Use in: HomePage. Cards are CharacterCard / GmCampaignTile; deletes ask in ConfirmDialog.
@@ -167,14 +167,6 @@ export function GamesRoster() {
               <ShieldCheck size={14} /> Panel admina
             </Link>
           ) : null}
-          <Button
-            variant="subtle"
-            size="compact-md"
-            leftSection={<Upload size={14} />}
-            onClick={characterImport.pick}
-          >
-            Importuj postać
-          </Button>
         </Group>
       </header>
 
@@ -221,6 +213,7 @@ export function GamesRoster() {
               imageUrl={character.characterImageUrl}
               savedAt={currentMeta?.savedAt}
               campaign={currentCampaign?.name}
+              campaignCoverUrl={currentCampaign?.coverUrl}
               campaignInCombat={currentCampaign?.inCombat}
               isCurrent
               disabled={isBusy}
@@ -243,6 +236,7 @@ export function GamesRoster() {
               imageUrl={meta.characterImageUrl}
               savedAt={meta.savedAt}
               campaign={campaignOf(meta.slug)?.name}
+              campaignCoverUrl={campaignOf(meta.slug)?.coverUrl}
               campaignInCombat={campaignOf(meta.slug)?.inCombat}
               isLoading={loadingSlug === meta.slug}
               disabled={isBusy}
@@ -256,34 +250,35 @@ export function GamesRoster() {
               }
             />
           ))}
-          <div className={classes.addRow}>
+          <AddCard
+            audience="Jako gracz"
+            label="Nowa postać"
+            hint="Otwórz kreator postaci"
+            icon={<Plus size={22} />}
+            onClick={handleNew}
+            secondary={{
+              label: "Importuj z pliku",
+              icon: <Upload size={14} />,
+              onClick: characterImport.pick,
+            }}
+            disabled={isBusy}
+          />
+          {cloudEnabled ? (
             <AddCard
-              compact
-              audience="Jako gracz"
-              label="Nowa postać"
-              hint="Otwórz kreator postaci"
-              icon={<Plus size={22} />}
-              onClick={handleNew}
+              audience="Jako mistrz gry"
+              label="Nowa kampania"
+              hint={
+                user
+                  ? "Zaproś graczy i poprowadź walkę"
+                  : "Wymaga logowania przez Google"
+              }
+              icon={<Crown size={22} />}
+              onClick={() =>
+                user ? setNewCampaign(true) : void signInWithGoogle()
+              }
               disabled={isBusy}
             />
-            {cloudEnabled ? (
-              <AddCard
-                compact
-                audience="Jako mistrz gry"
-                label="Nowa kampania"
-                hint={
-                  user
-                    ? "Zaproś graczy i poprowadź walkę"
-                    : "Wymaga logowania przez Google"
-                }
-                icon={<Crown size={22} />}
-                onClick={() =>
-                  user ? setNewCampaign(true) : void signInWithGoogle()
-                }
-                disabled={isBusy}
-              />
-            ) : null}
-          </div>
+          ) : null}
         </div>
       )}
 

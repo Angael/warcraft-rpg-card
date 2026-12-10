@@ -161,9 +161,10 @@
   align-items: center;
   min-width: 0;
   gap: 5px;
-  color: var(--text-link);
-  font-size: var(--fs-sm);
-  font-weight: 600;
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  font-weight: 500;
 }
 
 .campaignName {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Crown, Plus } from "lucide-react";
+import { Crown, Plus, Upload } from "lucide-react";
 import { AddCard } from "./AddCard";
 
 const meta = {
@@ -34,3 +34,12 @@ export const GameMaster: Story = {
 };
 export const Disabled: Story = { args: { disabled: true } };
 export const Compact: Story = { args: { compact: true } };
+export const WithSecondary: Story = {
+  args: {
+    secondary: {
+      label: "Importuj z pliku",
+      icon: <Upload size={14} />,
+      onClick: () => {},
+    },
+  },
+};

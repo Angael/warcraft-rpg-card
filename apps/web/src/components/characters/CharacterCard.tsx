@@ -1,5 +1,5 @@
 /**
- * Why: a character on the `/` roster as a small banner card: class art strip, portrait (own picture, else the
+ * Why: a character on the `/` roster as a small banner card: art strip (the cover of its campaign, else the class art), portrait (own picture, else the
  * race portrait, else the initial), class crest, name, race · class and the campaign it plays in. Clicking it opens / loads
  * the character; cloud saves can be deleted from the corner.
  * Use in: GamesRoster (home) and JoinCampaignPage.
@@ -12,7 +12,7 @@ import {
 } from "@/components/shared/handbookArt";
 import { isClassId, isRaceId } from "@/types/enums";
 import { Badge, IconButton, PlainButton } from "@/ui";
-import { Loader2, Swords, Trash2, Users } from "lucide-react";
+import { Loader2, ScrollText, Swords, Trash2 } from "lucide-react";
 import s from "./CharacterCard.module.css";
 import { type CharacterRowProps, characterSubtitle } from "./CharacterRow";
 
@@ -22,6 +22,7 @@ export function CharacterCard({
   classId,
   imageUrl,
   campaign,
+  campaignCoverUrl,
   campaignInCombat,
   isCurrent,
   isLoading,
@@ -33,6 +34,7 @@ export function CharacterCard({
   const race = raceId && isRaceId(raceId) ? raceId : undefined;
   const portrait = imageUrl || (race ? RACE_ART[race].src : "");
   const displayName = name || "Nowy Bohater";
+  const bannerSrc = campaignCoverUrl || (cls ? classArt(cls) : "");
 
   return (
     <div className={s.card} data-current={isCurrent || undefined}>
@@ -47,10 +49,10 @@ export function CharacterCard({
         }
       >
         <span className={s.banner} aria-hidden="true">
-          {cls ? (
+          {bannerSrc ? (
             <img
               className={s.bannerImg}
-              src={classArt(cls)}
+              src={bannerSrc}
               alt=""
               loading="eager"
             />
@@ -85,8 +87,8 @@ export function CharacterCard({
           </span>
           {campaign ? (
             <span className={s.campaign}>
-              <Users size={13} aria-hidden />
-              <span className={s.campaignName}>Gracz · {campaign}</span>
+              <ScrollText size={12} aria-hidden />
+              <span className={s.campaignName}>Kampania: {campaign}</span>
               {campaignInCombat ? (
                 <Badge
                   size="xs"

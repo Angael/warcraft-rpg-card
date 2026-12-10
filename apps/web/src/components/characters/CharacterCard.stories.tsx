@@ -1,3 +1,4 @@
+import { classArt } from "@/components/shared/handbookArt";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CharacterCard } from "./CharacterCard";
 
@@ -44,4 +45,10 @@ export const NoArt: Story = {
 };
 export const InCampaign: Story = {
   args: { campaign: "Testwood", campaignInCombat: true, isCurrent: true },
+};
+export const InCampaignWithCover: Story = {
+  args: {
+    campaign: "Cienie Northrend",
+    campaignCoverUrl: classArt("class:mag"),
+  },
 };
