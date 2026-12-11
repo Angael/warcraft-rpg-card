@@ -73,7 +73,7 @@ export const Variants: Story = {
       <Text size="sm" color="muted">
         Muted sm — helper text
       </Text>
-      <Text size="xs" uppercase weight="bold" color="secondary">
+      <Text size="xs" weight="bold" color="secondary">
         Uppercase label
       </Text>
       <Text size="sm" color="danger" weight="semibold">

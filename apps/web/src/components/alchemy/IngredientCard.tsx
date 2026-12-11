@@ -70,7 +70,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
 
         {ingredient.whereToFind && (
           <div className={classes.ingredientMetaBox}>
-            <Text size="xs" weight="bold" uppercase color="muted">
+            <Text size="xs" weight="semibold" color="muted">
               Gdzie szukać
             </Text>
             <Text size="sm" className={classes.metaValue}>
@@ -81,7 +81,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
 
         {ingredient.harvestChecks?.length ? (
           <div className={classes.ingredientMetaBox}>
-            <Text size="xs" weight="bold" uppercase color="muted">
+            <Text size="xs" weight="semibold" color="muted">
               Wymagania
             </Text>
             <Text size="sm" className={classes.metaValueAlert}>

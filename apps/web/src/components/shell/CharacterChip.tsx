@@ -275,10 +275,7 @@ export function CharacterSwitcher() {
           ) : null}
           {model.user ? (
             <>
-              <MenuLabel
-                uppercase={false}
-                leftSection={<GoogleIcon size={12} />}
-              >
+              <MenuLabel leftSection={<GoogleIcon size={12} />}>
                 {model.user.email}
               </MenuLabel>
               <MenuItem

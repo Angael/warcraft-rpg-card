@@ -277,7 +277,6 @@ const KIND_COLOR: Partial<Record<HandbookEntry["kind"], Tone>> = {
 export function KindBadge({ entry }: { entry: HandbookEntry }) {
   return (
     <Badge
-      uppercase={false}
       size="sm"
       variant="light"
       tone={KIND_COLOR[entry.kind] ?? "neutral"}
@@ -336,7 +335,6 @@ export function ActivationBadge({ value }: { value: string }) {
       tone={
         active ? "accent" : value.startsWith("pasyw") ? "success" : "neutral"
       }
-      uppercase={false}
     >
       {value}
     </Badge>
@@ -369,12 +367,12 @@ export function EntryFacts({
         <ActivationBadge key={a} value={a} />
       ))}
       {circle ? (
-        <Badge size="sm" variant="outline" tone="neutral" uppercase={false}>
+        <Badge size="sm" variant="outline" tone="neutral">
           Krąg {roman(circle)}
         </Badge>
       ) : null}
       {pu !== undefined ? (
-        <Badge size="sm" variant="light" tone="warning" uppercase={false}>
+        <Badge size="sm" variant="light" tone="warning">
           {puLabel(pu)}
         </Badge>
       ) : null}

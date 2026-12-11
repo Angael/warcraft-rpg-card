@@ -182,7 +182,7 @@ export function ClassTab() {
               </IconMark>
             )}
             <div>
-              <Text size="xs" weight="bold" uppercase color="muted">
+              <Text size="xs" weight="semibold" color="muted">
                 Klasa i ścieżka
               </Text>
               <h2 className={classes.heroTitle}>

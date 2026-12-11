@@ -46,7 +46,7 @@ function Live({
     <NudgeSlider
       name={name}
       label={
-        <Text size="xs" weight="bold" uppercase color="muted">
+        <Text size="xs" weight="semibold" color="muted">
           {name}
         </Text>
       }

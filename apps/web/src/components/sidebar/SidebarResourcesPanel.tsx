@@ -49,8 +49,7 @@ function SidebarResourceSlider({
   const heading = (
     <Text
       size="xs"
-      weight="bold"
-      uppercase
+      weight="semibold"
       color="muted"
       style={tooltip ? { cursor: "help" } : undefined}
     >
@@ -101,8 +100,7 @@ function PointsRow({
   const name = (
     <Text
       size="xs"
-      weight="bold"
-      uppercase
+      weight="semibold"
       color="muted"
       style={tooltip ? { cursor: "help" } : undefined}
     >
@@ -213,13 +211,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
       <Stack gap="sm">
         <Group justify="space-between" align="center">
           <Group gap={6} align="center">
-            <Text
-              weight="black"
-              size="sm"
-              uppercase
-              color="muted"
-              className={classes.headerTitle}
-            >
+            <Text weight="bold" size="md">
               Zasoby
             </Text>
             <IconButton

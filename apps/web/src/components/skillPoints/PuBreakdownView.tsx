@@ -58,7 +58,6 @@ function Pool({
       as="span"
       size="xs"
       weight="bold"
-      uppercase
       color="muted"
       className={hint ? s.hinted : undefined}
       tabIndex={hint ? 0 : undefined}
@@ -119,12 +118,7 @@ function Lines({
                 <span className={s.kind}>{line.kind}</span>
                 <span className={s.name}>{line.name}</span>
               </span>
-              <Badge
-                size="sm"
-                variant="light"
-                tone={line.tone ?? "info"}
-                uppercase={false}
-              >
+              <Badge size="sm" variant="light" tone={line.tone ?? "info"}>
                 {line.cost}
               </Badge>
             </li>
