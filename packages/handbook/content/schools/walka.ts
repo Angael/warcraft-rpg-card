@@ -20,6 +20,18 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Cios i Strzał”"],
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Po 2 trafieniach atakiem podstawowym jedną jednoręczną bronią do walki wręcz: 1 darmowy atak podstawowy, który sam nie liczy się do warunku.",
+          },
+          {
+            need: "scopedBonus",
+            note: "Ataki podstawowe bronią jednoręczną: opcjonalnie 1/20 AGY zamiast 1/20 STR. Jedna broń do walki wręcz i pusta druga dłoń: 1d8 zamiast 1d6 i +1/15 AGY.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -38,6 +50,50 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Szybki Atak”"],
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: { kind: "basicShot", weapon: "oneHanded" },
+            amount: 10,
+            when: [
+              {
+                kind: "judged",
+                note: "Następny strzał podstawowy w tej lub następnej turze po trafieniu wroga jedną jednoręczną bronią do walki wręcz.",
+              },
+            ],
+          },
+          {
+            kind: "damage",
+            scope: { kind: "basicShot", weapon: "oneHanded" },
+            amount: 1,
+            when: [
+              {
+                kind: "judged",
+                note: "Następny strzał podstawowy w tej lub następnej turze po trafieniu wroga jedną jednoręczną bronią do walki wręcz.",
+              },
+            ],
+          },
+          {
+            kind: "critRange",
+            scope: { kind: "basicAttack", weapon: "oneHanded" },
+            amount: 10,
+            when: [
+              { kind: "weapon", weapon: "melee" },
+              {
+                kind: "judged",
+                note: "Następny atak podstawowy w tej lub następnej turze po trafieniu wroga jedną jednoręczną bronią zasięgową.",
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "Zapamiętanie trafienia odpowiednią bronią, zużycie bonusu na najbliższym właściwym ataku lub strzale i wygaśnięcie z końcem następnej tury.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -53,6 +109,14 @@ const data: SchoolFile = {
       name: "Nieczyste zagrywki",
       page: 288,
       text: "Umożliwia wykonanie w jednej turze więcej niż jednej akcji danego typu. Każda kolejna akcja tego samego typu ma swoją szansę na sukces zmniejszoną o 10 (kumulujące się). Nie dotyczy akcji darmowych.",
+      combat: {
+        pending: [
+          {
+            need: "scopedBonus",
+            note: "Można powtarzać akcje tego samego typu w turze; każda kolejna dostaje kumulatywne −10 do sukcesu. Akcje darmowe są wyłączone.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -62,6 +126,24 @@ const data: SchoolFile = {
       name: "Sprint",
       page: 288,
       text: "Kolejna akcja „Bieg” (w tej turze) wymaga jedynie 0,5 tury. Można użyć raz na turę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Następny Bieg w tej turze zajmuje 0,5 tury.",
+            },
+          ],
+          duration: { turns: 1 },
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Czas następnego Biegu w obecnej turze: 0,5 tury.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -95,6 +177,11 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["umiejętność „Mistrzostwo Broni Strzeleckiej (3)”"],
+      combat: {
+        pending: [
+          { need: "conditionalBonus", note: "Znosi karę za strzał w zwarciu." },
+        ],
+      },
       puCost: 0,
       requirementRules: [
         [
@@ -112,6 +199,27 @@ const data: SchoolFile = {
       name: "Postawa defensywna",
       page: 288,
       text: "Zwiększa szansę na sukces umiejętności [[reakcji|keyword:reakcja_2]] o 5 na jedną turę. Daje na ten okres dodatkową akcję reakcji. Można użyć raz na turę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "chance",
+              scope: { kind: "reaction" },
+              amount: 5,
+              when: [{ kind: "judged", note: "Reakcja inna niż Blok." }],
+            },
+            { kind: "reactionsPerTurn", amount: 1 },
+          ],
+          duration: { turns: 1 },
+        },
+        pending: [
+          {
+            need: "scopedBonus",
+            note: "+5 do sukcesu reakcji przez 1 turę z wyłączeniem Bloku.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -142,6 +250,26 @@ const data: SchoolFile = {
       name: "Między oczy",
       page: 288,
       text: "Wykonujesz dokładny strzał ze swojej broni zasięgowej, zadając dotkliwe obrażenia. Może zadawać obrażenia krytyczne, a ich szansa na zadanie obrażeń krytycznych rośnie o 7. Zasięg równy zasięgowy broni zasięgowej Łotra. Można użyć raz na turę. Dla innych zdolności i efektów liczy się jako strzał podstawowy.",
+      combat: {
+        ways: [
+          {
+            id: "jednoreczna",
+            label: "Bronią jednoręczną",
+            mechanics: { cost: [{ resource: "energy", amount: 2 }] },
+          },
+          {
+            id: "dwureczna",
+            label: "Bronią dwuręczną",
+            mechanics: { cost: [{ resource: "energy", amount: 4 }] },
+          },
+        ],
+        pending: [
+          {
+            need: "custom",
+            note: "Dla innych zdolności i efektów liczy się jako strzał podstawowy. Zasięg równy zasięgowi używanej broni.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -176,6 +304,14 @@ const data: SchoolFile = {
       name: "Łamacz Mieczy",
       page: 288,
       text: "Zwiększa szansę na sukces akcji „Rozbrojenie” o 10. Od teraz zajmuje 0,5 tury zamiast całej tury.",
+      combat: {
+        pending: [
+          {
+            need: "scopedBonus",
+            note: "+10 do szansy Rozbrojenia i skrócenie akcji z 1 tury do 0,5 tury.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -185,6 +321,27 @@ const data: SchoolFile = {
       name: "Większa Parada",
       page: 288,
       text: "Sukces akcji Parada zwiększa obrażenia od kolejnego ataku podstawowego o +2.",
+      combat: {
+        passive: [
+          {
+            kind: "damage",
+            scope: { kind: "basicAttack" },
+            amount: 2,
+            when: [
+              {
+                kind: "judged",
+                note: "Następny atak podstawowy po udanej Paradzie.",
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "Udana Parada daje +2 obrażeń tylko do następnego ataku podstawowego.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -194,6 +351,39 @@ const data: SchoolFile = {
       name: "Pchnięcie",
       page: 289,
       text: "Twój kolejny atak podstawowy przebije cel, mogąc zadać obrażenia przeciwnikowi znajdującemu się za nim. Atak zada dodatkowe obrażenia. Można użyć raz na turę.",
+      combat: {
+        ways: [
+          {
+            id: "jednoreczna",
+            label: "Bronią jednoręczną",
+            mechanics: { cost: [{ resource: "energy", amount: 2 }] },
+          },
+          {
+            id: "dwureczna",
+            label: "Bronią dwuręczną",
+            mechanics: { cost: [{ resource: "energy", amount: 3 }] },
+          },
+        ],
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Następny atak podstawowy zadaje dodatkowo 1+1/20 AGY obrażeń i może przebić cel.",
+            },
+          ],
+          duration: { turns: 2 },
+          triggers: [
+            { on: "hit", scope: { kind: "basicAttack" }, endsEffect: true },
+          ],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Dodatkowe obrażenia następnego ataku podstawowego: 1+1/20 AGY.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -227,6 +417,14 @@ const data: SchoolFile = {
       name: "Kontratak",
       page: 289,
       text: "Po sukcesie umiejętności „Parada” możesz natychmiast wyprowadzić darmowy atak podstawowy w istotę, której akcję parujesz (za koszt 1 Kondycji). Szansa na trafienie tego ataku jest zmniejszona o 15. Atak nie może być zniweczony przy użyciu bloku ani innych [[reakcji|keyword:reakcja_2]], oraz nie może zadać on obrażeń krytycznych.",
+      combat: {
+        pending: [
+          {
+            need: "reaction",
+            note: "Po udanej Paradzie opcjonalny darmowy atak podstawowy w parowany cel za 1 Kondycji: −15 do trafienia, bez reakcji celu i bez trafienia krytycznego.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -239,6 +437,14 @@ const data: SchoolFile = {
       circle: 3,
       activation: "aktywna",
       requirements: ["zdolność „Zabójcza Kombinacja”"],
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Każdy cel trafiony rozbłyskiem liczy się jako 1 atak dla Skrytobójcy i Szybkiego Ataku.",
+          },
+        ],
+      },
       puCost: 0,
       fields: {
         Typ: "uderzenie, [[translokacja|keyword:translokacja]], [[rozbłysk|keyword:rozblysk]], [[natychmiastowe|keyword:natychmiastowe]]",
@@ -291,6 +497,7 @@ const data: SchoolFile = {
       circle: 3,
       activation: "aktywna",
       requirements: ["zdolność „Zabójcza Kombinacja”"],
+      combat: {},
       puCost: 0,
       fields: {
         Typ: "uderzenie, strzał",
@@ -327,6 +534,53 @@ const data: SchoolFile = {
       name: "Śmiały atak",
       page: 289,
       text: "Pasywna: Twoje trafienie krytyczne we wroga (wykonany był rzut na obrażenia) powoduje, że możesz wykonać w niego w tej turze darmowy atak podstawowy. Nie może aktywować się więcej niż 1 raz w przeciągu tury. Aktywna: postać może podnieść skuteczność swoich ataków do początku kolejnej tury. Po aktywacji tej zdolności, szansa na sukces ataków i strzałów podstawowych rośnie o +5, a ich obrażenia o +1, Odwaga postaci rośnie o +10, ale szansa na sukces „Uniku” i „Parady spadają o -10.",
+      combat: {
+        ways: [
+          {
+            id: "energia",
+            label: "Za Energię",
+            mechanics: { cost: [{ resource: "energy", amount: 1 }] },
+          },
+          {
+            id: "kondycja",
+            label: "Za Kondycję",
+            mechanics: { cost: [{ resource: "stamina", amount: 1 }] },
+          },
+        ],
+        effect: {
+          kind: "buff",
+          bonuses: [
+            { kind: "chance", scope: { kind: "basicAttack" }, amount: 5 },
+            { kind: "chance", scope: { kind: "basicShot" }, amount: 5 },
+            { kind: "damage", scope: { kind: "basicAttack" }, amount: 1 },
+            { kind: "damage", scope: { kind: "basicShot" }, amount: 1 },
+            {
+              kind: "stat",
+              grant: {
+                kind: "skillChance",
+                skillId: "skill:unik",
+                amount: -10,
+              },
+            },
+            {
+              kind: "stat",
+              grant: {
+                kind: "skillChance",
+                skillId: "skill:parada",
+                amount: -10,
+              },
+            },
+          ],
+          triggers: [{ on: "turnStart", endsEffect: true }],
+        },
+        pending: [
+          {
+            need: "trigger",
+            note: "Krytyk z rzutem na obrażenia pozwala na 1 darmowy atak podstawowy w ten sam cel w tej turze, maks. raz na turę.",
+          },
+          { need: "buff", note: "+10 do Odwagi do początku kolejnej tury." },
+        ],
+      },
       circle: 3,
       activation: "pasywna/aktywna",
       puCost: 3,
@@ -348,6 +602,14 @@ const data: SchoolFile = {
       name: "Śmiała Inicjacja",
       page: 289,
       text: "Kiedy wykonujesz we wroga akcję „Szarża”, możesz oddać w niego 1 darmowy strzał podstawowy przy użyciu swojej zasięgowej broni jednoręcznej.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Szarża na wroga pozwala na 1 darmowy strzał podstawowy w ten cel jednoręczną bronią zasięgową.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -358,6 +620,14 @@ const data: SchoolFile = {
       name: "Rzut kości",
       page: 289,
       text: "Na początku tury losujesz 1 losowy efekt, który utrzymuje się do początku następnej tury (rzut 1d4). 1. Generuje 2 punkty Energii 2. Podnosi szansę na trafienie krytyczne o 5% 3. Otrzymujesz dodatkową akcję [[reakcji|keyword:reakcja_2]] 4. Na koniec tury możesz wykonać dodatkową akcję Ruch (pojedyncza)",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Na początku tury rzut 1d4: 1 — 2 Energii; 2 — +5% do krytyka; 3 — dodatkowa reakcja; 4 — dodatkowy pojedynczy Ruch na koniec tury. Efekt do początku następnej tury.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -368,6 +638,14 @@ const data: SchoolFile = {
       name: "Taniec Miecza",
       page: 290,
       text: "Przemieszczasz się 2 jednostki do przodu i wyprowadzasz atak we wszystkich pobliskich wrogów. Możesz w ten sposób ominąć 1 wroga (nie generując ataku okazji) i przeniknąć sprytnymi ruchami na pole za nim. Każdy zraniony cel liczy się jako 1 atak na poczet zdolności pasywnej „Szybki Atak”.",
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Każdy zraniony cel liczy się jako 1 atak dla Szybkiego Ataku.",
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 3,
@@ -396,6 +674,25 @@ const data: SchoolFile = {
       name: "Napływ Adrenaliny",
       page: 290,
       text: "Na początku 3 kolejnych tur, zregenerujesz dodatkowo 2 punkt Energii. Można użyć tylko, jeśli znajdujesz się poniżej 50% maksymalnych punktów Życia. Można użyć raz na godzinę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [],
+          duration: { turns: 4 },
+          triggers: [
+            {
+              on: "turnStart",
+              gain: [{ pool: { resource: "energy" }, amount: 2 }],
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "conditionalBonus",
+            note: "Aktywacja tylko poniżej 50% maksymalnego Życia.",
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 1,
@@ -428,6 +725,18 @@ const data: SchoolFile = {
       requirements: [
         "umiejętność „Spostrzegawczość (2)”, zdolności „Krytyczne Podejście”, „Kontratak”",
       ],
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Usuwa koszt 1 Kondycji z reaktywnego Kontrataku.",
+          },
+          {
+            need: "reaction",
+            note: "Kontratak bronią jednoręczną w zakresie krytycznym zadaje 150% obrażeń; Krytyczne Podejście na niego nie wpływa.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {

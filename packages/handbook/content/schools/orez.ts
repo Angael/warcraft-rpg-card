@@ -16,6 +16,15 @@ const data: SchoolFile = {
       name: "Heroiczny cios",
       page: 255,
       text: "Wyprowadza potężny cios. Akcję możesz powtarzać dowolną ilość razy w turze, dopóki masz wymagany zapas Gniewu, ale niepowodzenie tej akcji pochłania taką samą ilość Gniewu co sukces.",
+      combat: {
+        onFail: "fullCost",
+        pending: [
+          {
+            need: "custom",
+            note: "Dowolna liczba Heroicznych Ciosów w turze, dopóki wystarcza Gniewu.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -43,6 +52,14 @@ const data: SchoolFile = {
       name: "Heroiczny rzut",
       page: 255,
       text: "Wykonujesz rzut przy użyciu jednej z broni z ekwipunku. Musisz być w stanie używać tej broni w jednej ręce. Podniesienie rzuconej broni zajmuje 0,5 tury. Możesz wykonać maksymalnie 1 rzut na turę.",
+      combat: {
+        pending: [
+          {
+            need: "custom",
+            note: "Wymaga broni, której można używać jedną ręką; maksymalnie 1 rzut na turę.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -79,6 +96,7 @@ const data: SchoolFile = {
       name: "Heroiczny Skok",
       page: 255,
       text: "Postać skacze wysoko, po czym spada na ziemię w innym miejscu, zadając wszystkim celom na sąsiednich polach obrażenia (można uniknąć).",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -115,6 +133,14 @@ const data: SchoolFile = {
       name: "Kontratak",
       page: 255,
       text: "Po sukcesie umiejętności „Parada” możesz natychmiast wyprowadzić darmowy atak podstawowy w istotę, której akcję parujesz (za koszt 1 Kondycji). Szansa na trafienie tego ataku jest zmniejszona o 15. Atak nie może być zniweczony przy użyciu bloku ani innych reakcji, oraz nie może zadać on obrażeń krytycznych.",
+      combat: {
+        pending: [
+          {
+            need: "reaction",
+            note: "Po udanej Paradzie opcjonalny darmowy atak podstawowy w parowany cel za 1 Kondycji: −15 do trafienia, bez reakcji celu i bez trafienia krytycznego.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -124,6 +150,14 @@ const data: SchoolFile = {
       name: "Łamacz Mieczy",
       page: 255,
       text: "Zwiększa szansę na sukces akcji „Rozbrojenie” o 10. Od teraz zajmuje 0,5 tury zamiast całej tury.",
+      combat: {
+        pending: [
+          {
+            need: "scopedBonus",
+            note: "+10 do szansy Rozbrojenia i skrócenie akcji z 1 tury do 0,5 tury.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -133,6 +167,20 @@ const data: SchoolFile = {
       name: "Okrzyk bitewny",
       page: 255,
       text: "Zwiększasz szansę na sukces pierwszej akcji twojej [w obecnej turze] i twoich sojuszników [w ich kolejnej turze] o 10.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [{ kind: "chance", scope: { kind: "all" }, amount: 10 }],
+          duration: { turns: 1 },
+          triggers: [{ on: "use", scope: { kind: "all" }, endsEffect: true }],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Działa też na sojusznika: +10 do sukcesu jego pierwszej akcji w następnej turze.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -168,6 +216,28 @@ const data: SchoolFile = {
       name: "Prawdziwa Szarża",
       page: 255,
       text: "Szarża zadaje obrażenia zwiększone o 1. Udany atak podstawowy z szarży generuje dodatkowo 1 punkt Gniewu.",
+      combat: {
+        passive: [
+          {
+            kind: "damage",
+            scope: { kind: "basicAttack" },
+            amount: 1,
+            when: [
+              { kind: "judged", note: "Atak podstawowy w ramach Szarży." },
+            ],
+          },
+        ],
+        triggers: [
+          {
+            on: "success",
+            scope: { kind: "basicAttack" },
+            when: [
+              { kind: "judged", note: "Atak podstawowy w ramach Szarży." },
+            ],
+            gain: [{ pool: { resource: "rage" }, amount: 1 }],
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -177,6 +247,18 @@ const data: SchoolFile = {
       name: "Triumf",
       page: 255,
       text: "Wojownik zyskuje dostęp do specjalnego zasobu – Triumfu. Jego wartość to 1/5 CHA - 2 + 1/10 poziomu. Generujesz 1 punkt „Triumfu” za każde 30 minut poza walką. Triumf jest wykorzystywany do rzucania okrzyków bojowych. Okrzyki wojownika są akcjami darmowymi, ale możliwym jest użycie maksymalnie 1 okrzyku na turę.",
+      combat: {
+        pending: [
+          {
+            need: "renewal",
+            note: "1 punkt Triumfu za każde 30 minut poza walką.",
+          },
+          {
+            need: "custom",
+            note: "Wspólny limit okrzyków Wojownika: maksymalnie 1 na turę.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -186,6 +268,14 @@ const data: SchoolFile = {
       name: "Zwycięski Zryw",
       page: 255,
       text: "Po pokonaniu przeciwnika, twój kolejny atak podstawowy przywraca Ci 1d4 punktów Życia (jeśli wykonany był rzut na jego obrażenia). Jeśli atak ten chybi, efekt jest tracony.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Po pokonaniu przeciwnika następny atak podstawowy leczy o 1d4 Życia po zadaniu obrażeń; chybienie zużywa efekt.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -195,6 +285,14 @@ const data: SchoolFile = {
       name: "Egzekucja",
       page: 256,
       text: "Podstępny cios, który wykorzystuje słabość wroga. Zadaje 200% obrażeń wobec wrogów poniżej 1/3 maksymalnej wartości swojego Życia. Można użyć raz na turę. Można użyć tylko przy pomocy broni dwuręcznej do walki w zwarciu.",
+      combat: {
+        pending: [
+          {
+            need: "custom",
+            note: "Użycie wymaga broni dwuręcznej do walki w zwarciu.",
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 1,
@@ -227,6 +325,66 @@ const data: SchoolFile = {
       name: "Mistrz pojedynków",
       page: 256,
       text: "Jeśli korzystasz z broni dwuręcznej, szansa na obrażenia krytyczne twoich ataków rośnie o 4. Kiedy walczysz z jednym przeciwnikiem [brak dodatkowych wrogów w promieniu do 5 j.], twoja szansa na sukces zdolności z ksiąg wojownika oraz ataku podstawowego wzrasta o 10.",
+      combat: {
+        passive: [
+          {
+            kind: "critRange",
+            scope: { kind: "basicAttack" },
+            amount: 4,
+            when: [{ kind: "weapon", weapon: "twoHanded" }],
+          },
+          {
+            kind: "chance",
+            scope: { kind: "basicAttack" },
+            amount: 10,
+            when: [
+              {
+                kind: "judged",
+                note: "Tylko jeden przeciwnik, bez innych wrogów w promieniu do 5 j.",
+              },
+            ],
+          },
+          {
+            kind: "chance",
+            scope: { kind: "school", schoolId: "abilitySchool:orez" },
+            amount: 10,
+            when: [
+              {
+                kind: "judged",
+                note: "Tylko jeden przeciwnik, bez innych wrogów w promieniu do 5 j.",
+              },
+            ],
+          },
+          {
+            kind: "chance",
+            scope: { kind: "school", schoolId: "abilitySchool:furia" },
+            amount: 10,
+            when: [
+              {
+                kind: "judged",
+                note: "Tylko jeden przeciwnik, bez innych wrogów w promieniu do 5 j.",
+              },
+            ],
+          },
+          {
+            kind: "chance",
+            scope: { kind: "school", schoolId: "abilitySchool:protekcja" },
+            amount: 10,
+            when: [
+              {
+                kind: "judged",
+                note: "Tylko jeden przeciwnik, bez innych wrogów w promieniu do 5 j.",
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "scopedBonus",
+            note: "+4 do krytyka dotyczy także innych ataków wykonywanych bronią dwuręczną.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -237,6 +395,14 @@ const data: SchoolFile = {
       name: "Nagła Śmierć",
       page: 256,
       text: "Trafienie krytyczne twojego ataku podstawowego sprawia, że możesz wykonać w ten sam cel zdolność „Egzekucja” bez kosztu Gniewu. Egzekucja ta zada 200% obrażeń niezależnie od zdrowia celu (efekt może aktywować się maksymalnie raz na turę).",
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Krytyk ataku podstawowego daje Egzekucję w ten sam cel bez kosztu Gniewu i z 200% obrażeń niezależnie od Życia celu; maks. raz na turę.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -247,6 +413,24 @@ const data: SchoolFile = {
       name: "Pokonanie",
       page: 256,
       text: "Wojownik skupia się na wyszukiwaniu słabiej chronionych punktów w obronie przeciwników, które mógłby obrać za cel w razie niweczenia jego ataków na witalne pozycje. W razie zniweczenia przez wroga twoich ataków podstawowych i uderzeń, zadają one i tak 50% standardowych obrażeń. Efekt utrzymuje się 2 tury (licząc od kolejnej tury Wojownika, do końca ostatniej tury).",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Przez 2 tury od następnej tury: zniweczone ataki podstawowe i uderzenia zadają 50% standardowych obrażeń.",
+            },
+          ],
+          duration: { turns: 3 },
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "50% obrażeń mimo zniweczenia ataku podstawowego lub uderzenia; efekt działa dopiero od następnej tury przez 2 tury.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -346,6 +530,14 @@ const data: SchoolFile = {
       name: "Wykorzystanie Słabości",
       page: 256,
       text: "Zadajesz obrażenia zwiększone o 1/20 WS (1+1/20 WS w przypadku używania jednej broni dwuręcznej) przeciwko rannym celom.",
+      combat: {
+        pending: [
+          {
+            need: "conditionalBonus",
+            note: "Przeciw rannym celom +1/20 WS do obrażeń, a jedną bronią dwuręczną +1+1/20 WS.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -355,6 +547,31 @@ const data: SchoolFile = {
       name: "Zabójczy Cios",
       page: 256,
       text: "Ostateczny cios, który jest w stanie się przebić przez nawet najtwardszy pancerz. Twój kolejny atak podstawowy całkowicie pominie pancerz przeciwnika (zada obrażenia [[prawdziwe|keyword:prawdziwe]]) oraz zada podwójne obrażenia osłonom. Zadanie przeciwnikowi obrażeń za pomocą zdolności „Heroiczny Cios” zmniejsza koszt użycia następnego „Zabójczego Ciosu” o 1 punkt Gniewu.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Następny atak podstawowy zadaje obrażenia prawdziwe i podwójne obrażenia osłonom.",
+            },
+          ],
+          duration: { turns: 2 },
+          triggers: [
+            { on: "hit", scope: { kind: "basicAttack" }, endsEffect: true },
+          ],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Pomijanie pancerza i podwójne obrażenia osłon następnego ataku podstawowego.",
+          },
+          {
+            need: "conditionalBonus",
+            note: "Zadanie obrażeń Heroicznym Ciosem obniża koszt następnego Zabójczego Ciosu o 1 Gniewu.",
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -388,6 +605,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["poziom 15, zdolność „Rozpłatanie”"],
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Usuwa kary do trafienia i krytyka Rozpłatania; wariant bronią dwuręczną kosztuje 3 Gniewu.",
+          },
+        ],
+      },
       minLevel: 15,
       requirementRules: [
         [
@@ -408,6 +633,24 @@ const data: SchoolFile = {
       name: "Wir Ostrzy",
       page: 257,
       text: "Postać obraca się wraz ze swoją bronią, stając się śmiercionośnym wirem. Wir Ostrzy generuje 1 punkt Gniewu za każdego trafionego wroga (maksymalnie 3 na turę). Na początku każdej tury wykonujesz rzut na podtrzymanie (maksymalnie 2x), lecz jeśli go nie zdajesz, tracisz jedynie 0,5 tury. Zdolności można użyć raz na 5 tur.",
+      combat: {
+        effect: {
+          kind: "sustained",
+          duration: { turns: 3 },
+          upkeep: { cost: [{ resource: "rage", amount: 4 }], at: "turnStart" },
+          bonuses: [],
+        },
+        pending: [
+          {
+            need: "trigger",
+            note: "1 Gniewu za każdego trafionego wroga, maks. 3 na turę.",
+          },
+          {
+            need: "upkeep",
+            note: "Na początku tury rzut na podtrzymanie (maks. 2 razy); porażka oznacza stratę tylko 0,5 tury.",
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 3,
