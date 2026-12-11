@@ -60,12 +60,6 @@ const data: SchoolFile = {
             gain: [{ pool: { resource: "rage" }, amount: 1 }],
           },
         ],
-        pending: [
-          {
-            need: "trigger",
-            note: "1 punkt Gniewu przyznaje zadanie obrażeń atakiem podstawowym w walce wręcz. Wyzwalacz trafienia nie sprawdza zadanych obrażeń.",
-          },
-        ],
       },
       circle: 1,
       activation: "pasywna",

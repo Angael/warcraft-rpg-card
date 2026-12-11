@@ -114,7 +114,10 @@ export type CombatBonus = (
   | { kind: "reminder"; note: string }
 ) & { when?: Condition[] };
 
-/** What a trigger reacts to. The player reports hit/crit/kill/fail; the rest the app sees. */
+/**
+ * What a trigger reacts to. The player reports hit/crit/kill/fail; the rest the app sees.
+ * `hit`: the action hit and dealt damage ("zadaje obrażenia", "trafienie"); `crit` is also a hit.
+ */
 export type TriggerEvent =
   | "use"
   | "success"
