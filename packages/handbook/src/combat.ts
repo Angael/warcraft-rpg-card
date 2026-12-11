@@ -45,8 +45,13 @@ export type WeaponFilter =
 export type ActionScope =
   /** Every success test of the character ("do wszystkich szans"). */
   | { kind: "all" }
-  /** Reaction actions (Unik, Parada, Blok…). */
-  | { kind: "reaction" }
+  /**
+   * Reaction actions (Unik, Parada, Blok…). `skillIds` limits it to those reaction skills,
+   * `exceptSkillIds` excludes some ("z wyłączeniem Bloku"); handbook skill ids (`skill:<slug>`).
+   */
+  | { kind: "reaction"; skillIds?: string[]; exceptSkillIds?: string[] }
+  /** One basic action by its sheet key: `action:ruch`, `action:szarza`, `action:bieg`, `action:skok`, `action:atak`, `action:strzal`. */
+  | { kind: "basicAction"; actionId: string }
   /** Basic attack ("atak podstawowy"), optionally with one weapon kind. */
   | { kind: "basicAttack"; weapon?: WeaponFilter }
   /** Basic shot ("strzał podstawowy"). */
@@ -84,19 +89,26 @@ export type Condition =
    */
   | { kind: "judged"; note: string };
 
+/**
+ * A flat number, or a formula in the handbook's notation that the sheet computes for the
+ * character: "1/20 AGY", "2+1/10 SPT", dice "1d4-1" (dice stay dice and are shown, not summed).
+ */
+export type Amount = number | string;
+
 /** A number a fight changes. Amounts are flat unless stated. */
 export type CombatBonus = (
-  | { kind: "chance"; scope: ActionScope; amount: number }
-  /** Flat number or dice ("1d4-1"). */
-  | { kind: "damage"; scope: ActionScope; amount: number | string }
+  | { kind: "chance"; scope: ActionScope; amount: Amount }
+  | { kind: "damage"; scope: ActionScope; amount: Amount }
   /** Crit range in points of the d100 ("+3% szansy na krytyk" → 3). */
-  | { kind: "critRange"; scope: ActionScope; amount: number }
+  | { kind: "critRange"; scope: ActionScope; amount: Amount }
   /** "200% obrażeń zamiast 150%" → 200. */
   | { kind: "critMultiplier"; scope: ActionScope; percent: number }
   /** "+1 akcja reakcji na turę". */
   | { kind: "reactionsPerTurn"; amount: number }
   /** "-1 Energii kosztu własnych zdolności": changes the cost paid when using a scoped action. */
-  | { kind: "cost"; scope: ActionScope; resource: ResourceId; amount: number }
+  | { kind: "cost"; scope: ActionScope; resource: ResourceId; amount: Amount }
+  /** "Kolejny Bieg wymaga jedynie 0,5 tury": the cast time of the scoped actions. */
+  | { kind: "castTime"; scope: ActionScope; castTime: CastTime }
   /** Resource renewal: `stop` ends the turn-start renewal of that pool; `amount` adds to it. */
   | { kind: "renewal"; resource: ResourceId; stop?: true; amount?: number }
   /** A standing-kind bonus that holds only while this applies (effect on, condition met). */
@@ -147,6 +159,11 @@ export interface Trigger {
   gain?: { pool: CombatPool; amount: number }[];
   /** Ends this entry's effect ("kończy się, gdy…"). */
   endsEffect?: true;
+  /**
+   * Starts (or restarts) this entry's effect: a bonus primed by an event ("po trafieniu wroga
+   * następny strzał podstawowy…"), usually with `consumedBy` and a duration on the effect.
+   */
+  startsEffect?: true;
   /** At most this many times per turn. */
   perTurn?: number;
 }
@@ -192,6 +209,16 @@ export interface ActiveEffectDef {
   duration?: { turns: number } | { minutes: number } | { fight: true };
   /** Paid at that moment while on; when it cannot be paid the effect ends. */
   upkeep?: { cost: ResourceCost[]; at: "turnStart" | "turnEnd" };
+  /**
+   * The effect ends after the next action of this scope is used ("następny atak podstawowy",
+   * "kolejny Bieg w tej turze"): a primed, one-shot bonus.
+   */
+  consumedBy?: ActionScope;
+  /**
+   * Who may receive it. "self" (default): the caster. "ally"/"any": cast on someone else; until the
+   * app hands effects to other characters it applies to the caster only when cast on self.
+   */
+  target?: "self" | "ally" | "any";
   /** Leaving costs time ("wyjście z formy zajmuje 1 turę"). Absent = free. */
   exitCastTime?: CastTime;
   /** Leaving is not the player's choice (it only expires or ends on an event). */
@@ -251,6 +278,10 @@ export interface ActionFacts {
   types?: readonly string[];
   schoolId?: string;
   abilityId?: string;
+  /** Basic action key (`action:bieg`…) when the action is a basic action. */
+  actionId?: string;
+  /** Reaction skill (`skill:unik`…) when the action is a reaction. */
+  skillId?: string;
 }
 
 /**
@@ -262,7 +293,15 @@ export function scopeMatches(scope: ActionScope, facts: ActionFacts): boolean {
     case "all":
       return true;
     case "reaction":
-      return facts.kind === "reaction";
+      return (
+        facts.kind === "reaction" &&
+        (!scope.skillIds ||
+          (facts.skillId !== undefined &&
+            scope.skillIds.includes(facts.skillId))) &&
+        !(facts.skillId && scope.exceptSkillIds?.includes(facts.skillId))
+      );
+    case "basicAction":
+      return facts.actionId === scope.actionId;
     case "basicAttack":
     case "basicShot":
       return (
