@@ -3,7 +3,7 @@
  * time spent beyond the turn shows as extra segments in the warning tone). Read first: the segments and
  * "0,5 / 1"; a click opens a small editor to correct it in 0,5 steps (an "extra half turn" effect lowers it).
  * The rules reset it when the turn starts.
- * Use in: FightPanel's header on the player's own turn.
+ * Use in: TurnDock on the player's own turn (`compact`: no visible label, smaller segments).
  * Keep out: what spends the time (useAbilityUse dispatches `useAbility`).
  */
 import { turnsText } from "@/components/abilities/abilityUse";
@@ -18,10 +18,13 @@ const toHalf = (value: number) =>
 export function TurnTimeMeter({
   spent,
   onChange,
+  compact = false,
 }: {
   /** Turns spent this turn. */
   spent: number;
   onChange: (spent: number) => void;
+  /** No visible label and smaller segments, for the dock. */
+  compact?: boolean;
 }) {
   const halves = Math.round(spent * 2);
   const segments = Math.max(2, halves);
@@ -36,8 +39,9 @@ export function TurnTimeMeter({
           className={s.meter}
           aria-label={`Czas tury: zużyto ${turnsText(spent)} z 1. Zmień`}
           data-over={over || undefined}
+          data-compact={compact || undefined}
         >
-          <span className={s.label}>Czas tury</span>
+          {compact ? null : <span className={s.label}>Czas tury</span>}
           <span className={s.segments} aria-hidden>
             {Array.from({ length: segments }, (_, index) => (
               <i
