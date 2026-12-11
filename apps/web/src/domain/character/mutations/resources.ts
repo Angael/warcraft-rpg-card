@@ -2,6 +2,7 @@
  * Why: character mutations for resources (current/max values, energy name,
  * other resource) and the sheet's skill rank purchase (#35: bought levels
  * chosen by the engine).
+ * `adjustResources` pays or refunds an ability's cost (components/abilities/abilityUse.ts).
  * Use in: the character store actions (re-exported from ../mutations.ts).
  * Keep out: rank and resource maths (domain/engine, lib/calculations).
  */
@@ -45,6 +46,44 @@ export const updateTrackedResource = (
     Object.assign(draft.resources[resource], normalizedUpdates);
   });
 };
+
+/** Where an ability cost is paid from: the main pool (Energia or Gniew), Kondycja, Życie, Przygotowanie or the extra resource. */
+export type ResourcePool =
+  | "energy"
+  | "stamina"
+  | "health"
+  | "preparation"
+  | "other";
+
+/**
+ * Adds each delta to the current value of its pool (negative pays). The usual limits apply: 0 at the bottom
+ * (health may go below, down to death), the maximum for health and preparation.
+ */
+export const adjustResources = (
+  character: Character,
+  deltas: readonly { pool: ResourcePool; delta: number }[],
+): Character =>
+  deltas.reduce((next, { pool, delta }) => {
+    if (!delta) return next;
+    const { resources } = next;
+    switch (pool) {
+      case "energy":
+      case "stamina":
+      case "health":
+        return updateTrackedResource(next, pool, {
+          current: resources[pool].current + delta,
+        });
+      case "preparation":
+        return updatePreparationPoints(
+          next,
+          resources.preparationPoints + delta,
+        );
+      case "other":
+        return updateOtherResource(next, {
+          current: Math.max(0, resources.other.current + delta),
+        });
+    }
+  }, character);
 
 export const updatePreparationPoints = (
   character: Character,

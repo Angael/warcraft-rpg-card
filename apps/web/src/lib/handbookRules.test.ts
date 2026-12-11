@@ -131,6 +131,23 @@ describe("numbers typed in code", () => {
     ["pathOption:lotr:truciciel:21:przygotowany_truciciel", "podwaja pulę"],
     // classResources.ts
     ["ability:orez:triumf", "1/5 CHA - 2 + 1/10 poziomu"],
+    // basicActions.ts: turn time and cost of each basic action
+    ["keyword:atak_podstawowy", "Akcja „Atak podstawowy” zajmuje 0,5 tury"],
+    [
+      "keyword:strzal_podstawowy",
+      "Akcja „Strzał podstawowy” zajmuje 0,5 tury.",
+    ],
+    ["keyword:ruch", "Akcja „Ruch” zajmuje 0,5 tury."],
+    ["keyword:ruch", "Akcja „Szarża” zajmuję 1 turę."],
+    [
+      "keyword:ruch",
+      "Nie można użyć przeciwko przeciwnikowi, który na początku szarży znajduje się w zwarciu z postacią. Zużywa 1 Kondycji.",
+    ],
+    [
+      "keyword:ruch",
+      "Akcja „Bieg” zajmuję 1 turę. W jej wyniku postać przemieszcza się o 4+1/5 AGY j. Zużywa 1 Kondycji.",
+    ],
+    ["keyword:ruch", "Akcja „Skok” zajmuje 0,5 tury i zużywa 2 Kondycji."],
   ])("%s still says: %s", (id, sentence) => {
     expect(ruleText(id)).toContain(sentence);
   });

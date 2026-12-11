@@ -205,6 +205,20 @@ button.open:hover .name {
   .turn {
     flex-direction: column;
   }
+  /* The turn time meter and "Zakończ turę" get their own row under the heading. */
+  .head {
+    flex-wrap: wrap;
+  }
+  .turn {
+    flex: 1 1 100%;
+  }
+  .side {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .side:empty {
+    display: none;
+  }
 }
 @media (max-width: 480px) {
   .queue {

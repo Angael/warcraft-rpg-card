@@ -23,6 +23,7 @@ import {
   addItem as addItemMutation,
   addPermanentBonus as addPermanentBonusMutation,
   addWeapon as addWeaponMutation,
+  adjustResources as adjustResourcesMutation,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
   refillRaisedDestiny,
   removeAbility as removeAbilityMutation,
@@ -52,6 +53,7 @@ import {
   updateTrackedResource,
   updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
+import type { ResourcePool } from "@/domain/character/mutations/resources";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
@@ -151,6 +153,10 @@ interface CharacterState {
     updates: Partial<Resource>,
   ) => void;
   updatePreparationPoints: (points: number) => void;
+  /** Pays (negative) or refunds an ability's cost, pool by pool. */
+  adjustResources: (
+    deltas: readonly { pool: ResourcePool; delta: number }[],
+  ) => void;
   updateDestinyPoints: (points: number) => void;
   updateOtherResource: (
     updates: Partial<{ name: string; current: number; max: number }>,
@@ -367,6 +373,13 @@ export const useCharacterStore = create<CharacterState>()(
         updatePreparationPoints: (points: number) =>
           updateCharacter((character) =>
             updatePreparationPointsMutation(character, points),
+          ),
+
+        adjustResources: (
+          deltas: readonly { pool: ResourcePool; delta: number }[],
+        ) =>
+          updateCharacter((character) =>
+            adjustResourcesMutation(character, deltas),
           ),
 
         updateDestinyPoints: (points: number) =>

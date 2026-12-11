@@ -42,6 +42,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const OwnTurn: Story = {};
+/** The own turn after a 0,5-turn action: the "Czas tury" meter in the header. */
+export const OwnTurnTimeSpent: Story = {
+  args: { me: { ...MOCK_CHARACTER_PARTICIPANT, turnSpent: 0.5 } },
+};
 export const Waiting: Story = { args: { view: withCrowd("npc:crowd-1") } };
 /** The party, and the player's initiative for the next fight. */
 export const BetweenFights: Story = {

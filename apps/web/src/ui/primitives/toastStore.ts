@@ -13,10 +13,12 @@ export type ToastOptions = {
   tone?: Tone;
   /** Milliseconds on screen; `false` stays until the player closes it. */
   autoClose?: number | false;
+  /** One button on the toast ("Cofnij"); pressing it runs `onClick` and closes the toast. */
+  action?: { label: string; onClick: () => void };
 };
 
 export type Toast = Required<Pick<ToastOptions, "id" | "autoClose" | "tone">> &
-  Pick<ToastOptions, "title" | "message">;
+  Pick<ToastOptions, "title" | "message" | "action">;
 
 let toasts: readonly Toast[] = [];
 let nextId = 0;

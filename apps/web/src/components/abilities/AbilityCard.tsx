@@ -4,13 +4,15 @@
  * in a fixed order (one row per cost resource, cast time, cooldown, range); then the rule text (a
  * transformation's own text when a path replaced it), the other stats, one line per changing
  * source and the player's note. A passive without stats is a frameless inscription.
- * A catalog ability is never edited, only annotated; a custom one has an editor.
+ * A catalog ability is never edited, only annotated; a custom one has an editor. An owned active ability has
+ * a "Użyj" button in its header (`usable`), with the campaign cooldown beside it.
  * Use in: AbilityList (manage and battle views).
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
 import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
+import { AbilityUse } from "@/components/abilities/AbilityUseButton";
 import {
   AbilityTypeTags,
   renderRuleText,
@@ -32,6 +34,7 @@ import {
   abilityTextView,
   repeatsName,
 } from "@/components/abilities/abilityText";
+import { abilityUseSpec } from "@/components/abilities/abilityUse";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import {
   FormulaBreakdown,
@@ -81,6 +84,8 @@ interface AbilityCardProps {
   noteEditable?: boolean;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
+  /** The open character owns it: an active one gets a "Użyj" button (pays the cost, campaign cooldown). */
+  usable?: boolean;
 }
 
 const FIELD_ICONS: Record<Exclude<SideField, "cost">, LucideIcon> = {
@@ -307,6 +312,7 @@ export function AbilityCard({
   readOnly = false,
   noteEditable = false,
   values: valuesOverride,
+  usable = false,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
@@ -327,6 +333,10 @@ export function AbilityCard({
   const isBattle = variant === "battle";
   const isPhone = useMediaQuery("(max-width: 640px)");
   const isSpell = !ability.isPassive || hasSpellStats(stats);
+  const useSpec = useMemo(
+    () => (usable ? abilityUseSpec(ability, derived?.mechanics) : null),
+    [usable, ability, derived?.mechanics],
+  );
   const handleEdit = useCallback(() => {
     onEdit?.(abilityIndex);
   }, [abilityIndex, onEdit]);
@@ -415,9 +425,10 @@ export function AbilityCard({
             ) : null}
           </span>
         </div>
-        {actions.length ? (
-          <Group gap={2} wrap="nowrap">
+        {actions.length || useSpec ? (
+          <Group gap={2} wrap="nowrap" className={s.actions}>
             {actions}
+            {useSpec ? <AbilityUse spec={useSpec} className={s.use} /> : null}
           </Group>
         ) : null}
       </header>
