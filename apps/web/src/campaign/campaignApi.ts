@@ -87,6 +87,8 @@ export const campaignApi = {
   /** Raw session XP for each of the characters; it waits in their saves until their players take it. */
   awardXp: (id: string, award: XpAward) =>
     json<CampaignView>(`${url(id)}/xp`, "POST", award),
+  passTime: (id: string, elapsed: { minutes: number; newDay: boolean }) =>
+    json<CampaignView>(`${url(id)}/time`, "POST", elapsed),
   removeCharacter: (id: string, participantId: string) =>
     request(characterUrl(id, participantId), "DELETE"),
   eventsUrl: (id: string) => `/api/campaigns${url(id)}/events`,

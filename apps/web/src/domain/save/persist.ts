@@ -1,11 +1,13 @@
-import { type Character, createDefaultCharacter } from "@/types/character";
 /**
  * Reads and writes character saves in localStorage, the cloud and JSON files.
+ * The envelope carries resource limits for campaign renewal.
  * parseStoredCharacter reads v7 synchronously. needsStoredCharacterMigration
  * identifies older records, which parseStoredCharacterAsync upgrades on demand.
  * loadCharacterFromStorage returns a promise only when a migration is needed.
  * Mirrors preserve the previous save when an older tab overwrites it with v1.
  */
+import { type Character, createDefaultCharacter } from "@/types/character";
+import type { ResourceLimits } from "@wrpg/campaign";
 import { migrateLegacySave } from "./migrateLegacySave";
 import { storedIdentityId } from "./migrations/identityId";
 import {
@@ -60,6 +62,7 @@ export interface PersistedCharacterEnvelope {
     savedAt: string;
     saveHash: string;
     gmRev?: number;
+    limits?: ResourceLimits;
     schemaVersion: typeof SAVE_VERSION;
   };
   character: SaveV7;
@@ -98,11 +101,18 @@ export const toPersistedCharacter = (
   savedAt: string = new Date().toISOString(),
 ): PersistedCharacterEnvelope => {
   const save = toSave(character);
+  const { health, energy, stamina, maxPreparationPoints } = character.resources;
   return {
     meta: {
       savedAt,
       saveHash: hashPersistedSave(stableStringify({ savedAt, save })),
       schemaVersion: SAVE_VERSION,
+      limits: {
+        health: health.max,
+        energy: energy.max,
+        stamina: stamina.max,
+        preparationPoints: maxPreparationPoints,
+      },
     },
     character: save,
   };

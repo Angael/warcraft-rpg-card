@@ -1,4 +1,4 @@
-/** Verifies the lazy save reader against the committed Dalinar migration fixture. */
+/** Verifies save writing and the lazy save reader using the committed Dalinar migration fixture. */
 import { describe, expect, it, vi } from "vitest";
 import dalinarV1 from "./__fixtures__/v1-exports/dalinar.json";
 import dalinarV2 from "./__fixtures__/v2-saves/export-dalinar.json";
@@ -12,6 +12,7 @@ import {
   needsStoredCharacterMigration,
   parseStoredCharacter,
   parseStoredCharacterAsync,
+  toPersistedCharacter,
 } from "./persist";
 import { characterFromSave, isSaveV4 } from "./saveV2";
 
@@ -38,6 +39,18 @@ if (!isSaveV4(dalinarV4)) throw new Error("Expected a v4 Dalinar fixture");
 const v5 = migrateV4ToV5(dalinarV4, now).save;
 const v6 = migrateV5ToV6(v5, now).save;
 const goldenV7 = migrateV6ToV7(v6, now).save;
+
+it("writes derived resource maxima to the envelope metadata", () => {
+  const character = characterFromSave(goldenV7);
+  const { health, energy, stamina, maxPreparationPoints } = character.resources;
+  const envelope = toPersistedCharacter(character, now);
+  expect(envelope.meta.limits).toEqual({
+    health: health.max,
+    energy: energy.max,
+    stamina: stamina.max,
+    preparationPoints: maxPreparationPoints,
+  });
+});
 
 describe("save reader chunk boundary", () => {
   it("hydrates v7 synchronously without loading migration code", async () => {

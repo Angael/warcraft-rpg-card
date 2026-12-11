@@ -1,5 +1,5 @@
 /**
- * Why: the campaign part of the HTTP API: create, rename, invite, join, leave, read, act, and a live "something
+ * Why: the campaign part of the HTTP API: manage the table, run combat and resource renewal, and provide a live "something
  * changed" stream (server-sent events) that tells every open page to read the campaign again.
  * The GM is whoever created the campaign; a player is anyone with a character in it. To everybody else the
  * campaign does not exist (404).
@@ -10,6 +10,7 @@ import { randomBytes } from "node:crypto";
 import {
   type CampaignCharacter,
   type CampaignInvite,
+  type CampaignState,
   type CampaignSummary,
   type CampaignView,
   FILE_HEAD_BYTES,
@@ -19,12 +20,18 @@ import {
   MAX_NAME,
   applyAction,
   characterParticipantId,
+  fightEndValues,
   fileTypeOf,
   isAllowed,
   parseAction,
   parseResourceValues,
+  parseTimePassed,
   parseXpAward,
+  readResourceLimits,
   stateForPlayers,
+  timePassedValues,
+  turnStartValues,
+  turnStartedBy,
 } from "@wrpg/campaign";
 import type { Context, Hono } from "hono";
 import { streamSSE } from "hono/streaming";
@@ -120,6 +127,14 @@ export function addCampaignRoutes(
     if (!id) return;
     db.touchCampaign(id);
     notify(id);
+  };
+
+  const renewResources = (
+    { user_id, slug }: { user_id: number; slug: string },
+    edit: Parameters<Db["editResources"]>[2],
+  ) => {
+    if (db.editResources(user_id, slug, edit) === true)
+      characterSaved(user_id, slug);
   };
 
   const ownIds = (id: string, userId: number) =>
@@ -361,9 +376,33 @@ export function addCampaignRoutes(
     const { id } = open.campaign;
     const actor = { isGm: open.isGm, ownIds: ownIds(id, c.get("user").id) };
     if (!isAllowed(action, actor)) return forbidden(c);
-    db.updateCampaignState(id, (state) =>
-      applyAction(state, action, () => randomBytes(6).toString("base64url")),
-    );
+    const transition: {
+      states?: { before: CampaignState; after: CampaignState };
+    } = {};
+    db.updateCampaignState(id, (before) => {
+      const after = applyAction(before, action, () =>
+        randomBytes(6).toString("base64url"),
+      );
+      transition.states = { before, after };
+      return after;
+    });
+    if (transition.states) {
+      const { before, after } = transition.states;
+      const startedId = turnStartedBy(before, action, after);
+      if (startedId !== null) {
+        const member = db
+          .campaignMembers(id)
+          .find((m) => characterParticipantId(m.user_id, m.slug) === startedId);
+        if (member)
+          renewResources(member, (character, envelope) =>
+            turnStartValues(character, readResourceLimits(envelope)),
+          );
+      }
+      if (action.type === "endCombat" && before.combat !== null) {
+        for (const member of db.campaignMembers(id))
+          renewResources(member, fightEndValues);
+      }
+    }
     notify(id);
     return sendView(c, id);
   });
@@ -393,9 +432,9 @@ export function addCampaignRoutes(
       if (!open || !member) return notFound(c);
       if (!open.isGm) return forbidden(c);
       if (!values) return c.json({ error: "bad resources" }, 400);
-      if (!db.editResources(member.user_id, member.slug, values))
-        return c.json({ error: "old save format" }, 409);
-      characterSaved(member.user_id, member.slug);
+      const result = db.editResources(member.user_id, member.slug, values);
+      if (result === false) return c.json({ error: "old save format" }, 409);
+      if (result === true) characterSaved(member.user_id, member.slug);
       return sendView(c, open.campaign.id);
     },
   );
@@ -419,6 +458,21 @@ export function addCampaignRoutes(
       if (db.awardXp(member.user_id, member.slug, award.xp))
         characterSaved(member.user_id, member.slug);
     return sendView(c, open.campaign.id);
+  });
+
+  app.post("/api/campaigns/:id/time", async (c) => {
+    const elapsed = parseTimePassed(await readBody(c));
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    if (!open.isGm) return forbidden(c);
+    if (!elapsed) return c.json({ error: "bad elapsed time" }, 400);
+    const { id } = open.campaign;
+    for (const member of db.campaignMembers(id))
+      renewResources(member, (character, envelope) =>
+        timePassedValues(character, readResourceLimits(envelope), elapsed),
+      );
+    notify(id);
+    return sendView(c, id);
   });
 
   app.delete("/api/campaigns/:id/characters/:participantId", (c) => {
