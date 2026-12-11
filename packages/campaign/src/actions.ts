@@ -1,5 +1,5 @@
 /**
- * Parses campaign actions, checks permissions and applies turn and bench changes.
+ * Parses campaign actions, checks permissions and applies combat, turn and bench changes.
  * Use in the API action route and the web app's optimistic updates.
  */
 import {
@@ -10,6 +10,7 @@ import {
   type StatusTone,
   advanceTurn,
   byInitiative,
+  startedTurn,
   withParticipants,
 } from "./state.ts";
 
@@ -20,9 +21,20 @@ export type CampaignAction =
   | { type: "endCombat" }
   /** `round` and `activeId` say which turn ends, so two people clicking at once end it only once. */
   | { type: "endTurn"; round: number; activeId: string }
-  /** Corrects the counter alone: statuses and resources stay as they are. */
+  /** Changes the round without ending the active participant's turn. */
   | { type: "setRound"; round: number }
   | { type: "setTurn"; participantId: string }
+  | {
+      type: "useAbility";
+      participantId: string;
+      key: string;
+      name: string;
+      time: number;
+      /** 0 means no cooldown. */
+      cooldown: number | "fight";
+      undo?: true;
+    }
+  | { type: "setTurnSpent"; participantId: string; spent: number }
   | { type: "setInitiative"; participantId: string; initiative: number | null }
   | {
       type: "place";
@@ -109,6 +121,8 @@ const isNpcId = (value: unknown): value is string =>
   typeof value === "string" && /^npc:[\w-]{8,64}$/.test(value);
 const isTurns = (value: unknown): value is number | null =>
   value === null || int(value, 1, MAX_TURNS);
+const isTurnTime = (value: unknown): value is number =>
+  typeof value === "number" && int(value * 2, 0, MAX_TURNS * 2);
 const isInitiative = (value: unknown): value is number | null =>
   value === null || int(value, MIN_INITIATIVE, MAX_INITIATIVE);
 
@@ -152,6 +166,29 @@ export const parseAction = (body: unknown): CampaignAction | null => {
     case "setTurn":
     case "removeNpc":
       return { type, participantId };
+    case "useAbility": {
+      const { key, name, time, cooldown, undo } = a;
+      return text(key, 200) &&
+        key.trim() !== "" &&
+        isName(name) &&
+        isTurnTime(time) &&
+        (cooldown === "fight" || int(cooldown, 0, MAX_TURNS)) &&
+        (undo === undefined || undo === true)
+        ? {
+            type,
+            participantId,
+            key,
+            name: name.trim(),
+            time,
+            cooldown,
+            ...(undo === true ? { undo } : {}),
+          }
+        : null;
+    }
+    case "setTurnSpent":
+      return isTurnTime(a.spent)
+        ? { type, participantId, spent: a.spent }
+        : null;
     case "cloneNpc":
       return isNpcId(a.id) ? { type, participantId, id: a.id } : null;
     case "setInitiative":
@@ -249,9 +286,22 @@ export const isAllowed = (
 ): boolean => {
   if (actor.isGm) return true;
   if (action.type === "endTurn") return actor.ownIds.includes(action.activeId);
-  if (action.type === "setInitiative")
+  if (
+    action.type === "setInitiative" ||
+    action.type === "useAbility" ||
+    action.type === "setTurnSpent"
+  )
     return actor.ownIds.includes(action.participantId);
   return false;
+};
+
+const withTurnSpent = (
+  participant: Participant,
+  spent: number,
+): Participant => {
+  if (participant.turnSpent === (spent || undefined)) return participant;
+  const { turnSpent: _turnSpent, ...rest } = participant;
+  return spent ? { ...rest, turnSpent: spent } : rest;
 };
 
 /**
@@ -259,6 +309,26 @@ export const isAllowed = (
  * has left) returns the state unchanged, because two people may act on the same old screen.
  */
 export const applyAction = (
+  state: CampaignState,
+  action: CampaignAction,
+  newId: () => string,
+): CampaignState => {
+  const next = reduceAction(state, action, newId);
+  const id = startedTurn(state, next);
+  if (
+    id === null ||
+    !next.participants.some((p) => p.id === id && p.turnSpent !== undefined)
+  )
+    return next;
+  return {
+    ...next,
+    participants: next.participants.map((p) =>
+      p.id === id ? withTurnSpent(p, 0) : p,
+    ),
+  };
+};
+
+const reduceAction = (
   state: CampaignState,
   action: CampaignAction,
   newId: () => string,
@@ -298,7 +368,11 @@ export const applyAction = (
     case "endCombat": {
       if (!combat) return state;
       // Initiative is rolled again for every fight.
-      const reset = (p: Participant): Participant => ({
+      const reset = ({
+        cooldowns: _cooldowns,
+        turnSpent: _turnSpent,
+        ...p
+      }: Participant): Participant => ({
         ...p,
         initiative: null,
         ended: [],
@@ -322,6 +396,31 @@ export const applyAction = (
       return combat &&
         participants.some((p) => p.id === action.participantId && p.inCombat)
         ? { ...state, combat: { ...combat, activeId: action.participantId } }
+        : state;
+    case "useAbility": {
+      if (!combat) return state;
+      const { participantId, key, name, time, cooldown, undo } = action;
+      return update(participantId, (p) => {
+        const spent = p.turnSpent ?? 0;
+        const changed = withTurnSpent(
+          p,
+          undo ? Math.max(0, spent - time) : spent + time,
+        );
+        if (!undo && cooldown === 0) return changed;
+        const { cooldowns, ...rest } = changed;
+        const remaining = cooldowns?.filter((entry) => entry.key !== key) ?? [];
+        if (!undo)
+          remaining.push({
+            key,
+            name,
+            turns: cooldown === "fight" ? null : cooldown,
+          });
+        return remaining.length ? { ...rest, cooldowns: remaining } : rest;
+      });
+    }
+    case "setTurnSpent":
+      return combat
+        ? update(action.participantId, (p) => withTurnSpent(p, action.spent))
         : state;
     case "setInitiative":
       return update(action.participantId, (p) => ({

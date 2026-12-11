@@ -2,6 +2,7 @@
 import {
   updateDestinyPoints,
   updateOtherResource,
+  updatePreparationPoints,
   updateTrackedResource,
 } from "@/domain/character/mutations/resources";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
@@ -24,6 +25,8 @@ export function withResourceValues(
     next = updateDestinyPoints(next, values.destinyPoints);
   if (values.other !== undefined)
     next = updateOtherResource(next, { current: values.other });
+  if (values.preparationPoints !== undefined)
+    next = updatePreparationPoints(next, values.preparationPoints);
   if (values.pendingXp !== undefined)
     next = {
       ...next,
@@ -44,6 +47,10 @@ export function appliedResourceValues(
     stamina: Math.min(resources.stamina.current, resources.stamina.max),
     other: Math.min(resources.other.current, resources.other.max),
     destinyPoints: resources.destinyPoints,
+    preparationPoints: Math.min(
+      resources.preparationPoints,
+      resources.maxPreparationPoints,
+    ),
     pendingXp: character.experience.sessionRawXP,
   };
   const result: ResourceValues = {};
