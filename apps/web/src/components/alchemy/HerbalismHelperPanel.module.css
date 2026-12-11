@@ -100,9 +100,7 @@
   align-items: center;
   width: fit-content;
   font-size: 0.875rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 600;
   color: #7a3e05;
   border: 1px solid #d89c62;
   background: linear-gradient(180deg, #ffe4c7 0%, #f8c998 100%);
@@ -140,9 +138,7 @@
 
 .groupTitle {
   font-size: 0.86rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.11em;
+  font-weight: 600;
   color: #6c4a24;
   border-top: 1px solid #d8c4a6;
   border-bottom: 1px solid #d8c4a6;

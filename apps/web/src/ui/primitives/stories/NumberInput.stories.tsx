@@ -3,7 +3,7 @@ import { useState } from "react";
 import { NumberInput, NumberStepper, Stack, Text } from "../index";
 
 const meta = {
-  title: "Primitives/NumberInput",
+  title: "Shared/Primitives/NumberInput",
   component: NumberInput,
   args: { value: 12, onChange: () => {}, label: "Ilość", min: 0 },
   render: (args) => {

@@ -102,30 +102,24 @@
     gap: 4px;
     max-width: 100%;
     border-radius: var(--r-pill);
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    font-weight: 600;
     line-height: 1;
     white-space: nowrap;
-  }
-  .normalCase {
-    text-transform: none;
-    letter-spacing: 0;
   }
   .badge-xs {
     height: 16px;
     padding: 0 6px;
-    font-size: 9px;
+    font-size: 10.5px;
   }
   .badge-sm {
     height: 18px;
     padding: 0 8px;
-    font-size: 10px;
+    font-size: 11.5px;
   }
   .badge-md {
     height: 20px;
     padding: 0 10px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .badge-lg {
     height: 26px;

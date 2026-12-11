@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { LoadTile } from "./LoadTile";
 
 const meta = {
-  title: "Sheet/Load",
+  title: "Sheet/Equipment/Load",
   component: LoadTile,
   loaders: [loadDalinar],
   decorators: [withCharacter],

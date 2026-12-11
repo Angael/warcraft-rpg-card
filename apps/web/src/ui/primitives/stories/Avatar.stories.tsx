@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Avatar, Group } from "../index";
 
 const meta = {
-  title: "Primitives/Avatar",
+  title: "Shared/Primitives/Avatar",
   component: Avatar,
   args: { name: "Zhaara" },
 } satisfies Meta<typeof Avatar>;

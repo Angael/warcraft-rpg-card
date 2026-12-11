@@ -1,8 +1,6 @@
 .stepLabel {
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 700;
+  font-size: var(--fs-xs);
+  font-weight: 600;
   color: rgba(124, 87, 38, 0.72);
   margin-bottom: 4px;
 }

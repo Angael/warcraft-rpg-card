@@ -29,7 +29,7 @@ function Alchemist({
 }
 
 const meta = {
-  title: "Composites/RecipeCard",
+  title: "Sheet/Alchemy/RecipeCard",
   component: RecipeCard,
   args: { recipe, onOpenBrew: () => {} },
   decorators: [

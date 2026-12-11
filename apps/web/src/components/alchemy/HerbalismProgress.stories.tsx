@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HerbalismProgress } from "./HerbalismProgress";
 
 const meta = {
-  title: "Sheet/HerbalismProgress",
+  title: "Sheet/Alchemy/HerbalismProgress",
   component: HerbalismProgress,
   parameters: { layout: "padded" },
 } satisfies Meta<typeof HerbalismProgress>;

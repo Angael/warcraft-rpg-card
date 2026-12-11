@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SkillList } from "./SkillList";
 
 const meta = {
-  title: "Sheet/Skill List",
+  title: "Sheet/Stats/Skill List",
   component: SkillList,
   loaders: [loadDalinar],
   decorators: [withCharacter],

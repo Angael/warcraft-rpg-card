@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Segmented, Stack, Text } from "../index";
 
 const meta = {
-  title: "Primitives/Segmented",
+  title: "Shared/Primitives/Segmented",
   component: Segmented,
   args: {
     "aria-label": "Rodzaj",

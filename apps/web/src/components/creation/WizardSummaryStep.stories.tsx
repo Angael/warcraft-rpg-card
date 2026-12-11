@@ -29,7 +29,7 @@ function Demo({ loaded }: { loaded: boolean }) {
 }
 
 const meta = {
-  title: "Composites/WizardSummaryStep",
+  title: "Creation/Steps/WizardSummaryStep",
   component: Demo,
   args: { loaded: true },
 } satisfies Meta<typeof Demo>;

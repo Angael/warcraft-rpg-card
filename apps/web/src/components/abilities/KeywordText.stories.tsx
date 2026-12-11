@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AbilityTypeTags } from "./KeywordText";
 
 const meta = {
-  title: "Composites/AbilityTypeTags",
+  title: "Sheet/Abilities/Parts/AbilityTypeTags",
   component: AbilityTypeTags,
   args: { value: "pocisk, grad (3), spowolnienie (2, 4)" },
 } satisfies Meta<typeof AbilityTypeTags>;

@@ -1,6 +1,6 @@
 /*
  * Design tokens, in three layers. Components read ONLY layer 3 (semantic) plus the scales
- * (type, spacing, radius, elevation, motion, layers). Showcase: Storybook › Foundations/Tokens.
+ * (type, spacing, radius, elevation, motion, layers). Showcase: Storybook › Shared/Foundations/Tokens.
  *
  *   1. Palette  (--palette-<hue>-<0..9>)   raw colours. Never referenced by components.
  *   2. Accent   (--accent-<0..9>)          the theme hue, pointed at one palette scale. A future user theme
@@ -167,8 +167,10 @@
   /* Type */
   --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  /* Display serif for big moments only (home hero, section headings); never body text. */
-  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  /* Display serif for big moments only (headings, names, big numbers); never body text. It has a real
+   * lowercase: headings are set in sentence case, never all caps (Cinzel, the old face, was caps-only). Its
+   * figures are old-style by default; big numbers add `font-variant-numeric: lining-nums tabular-nums`. */
+  --font-display: "Alegreya", Georgia, serif;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;

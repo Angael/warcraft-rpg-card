@@ -20,9 +20,7 @@
   display: block;
   margin-bottom: 2px;
   font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--text-muted);
 }
 .lines {
@@ -33,4 +31,61 @@
     transparent 0 25px,
     var(--border) 25px 26px
   );
+}
+
+/* With marks: the read view (mirror) and the textarea share one grid cell, so the page is as tall as
+   the taller of the two and focusing moves nothing. */
+.stack {
+  display: grid;
+}
+.stack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+/* Same box and wrapping as the plain textarea, so source text lines up glyph for glyph. */
+.mirror {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+.stack:not([data-editing]) .mirror {
+  z-index: 1;
+  pointer-events: auto;
+}
+/* The textarea keeps the caret and selection; its ink is drawn by the mirror. */
+.stack textarea {
+  position: relative;
+  color: transparent;
+  caret-color: var(--text);
+}
+
+.mark {
+  --mark: var(--tone-accent);
+  border-radius: 3px;
+  color: var(--mark);
+  background: color-mix(in srgb, var(--mark) 13%, transparent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.mark[data-tone="info"] {
+  --mark: var(--tone-info);
+}
+.mark[data-tone="magic"] {
+  --mark: var(--tone-magic);
+}
+.mark[data-tone="success"] {
+  --mark: var(--tone-success);
+}
+.mark[data-tone="warning"] {
+  --mark: var(--tone-warning);
+}
+.mark[data-tone="danger"] {
+  --mark: var(--tone-danger);
+}
+/* A computed value while reading: bold like formula numbers elsewhere; hover explains it. */
+.mark[data-display] {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
 }

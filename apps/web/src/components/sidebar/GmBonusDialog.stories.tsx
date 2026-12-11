@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GmBonusDialog } from "./GmBonusDialog";
 
 const meta = {
-  title: "Overlays/GmBonusDialog",
+  title: "App shell/Sidebar/GmBonusDialog",
   component: GmBonusDialog,
   beforeEach: seedMockCharacter,
   args: { onClose: () => {} },

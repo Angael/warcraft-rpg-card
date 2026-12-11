@@ -102,11 +102,9 @@
 
 .attackPanelLabel {
   color: rgba(106, 71, 44, 0.8);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
   line-height: 1.2;
-  text-transform: uppercase;
 }
 
 .attackPanelLabelHinted {
@@ -155,11 +153,9 @@
 
 .ruleCardEyebrow {
   color: rgba(141, 93, 46, 0.82);
-  font-size: 0.66rem;
+  font-size: var(--fs-xs);
   line-height: 1.1;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .ruleCardTitle {
@@ -193,9 +189,7 @@
 
 .skillGroupTitle {
   font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: rgba(92, 56, 33, 0.82);
 }
 

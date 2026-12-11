@@ -3,7 +3,7 @@ import { Crown, Shield, Sparkles } from "lucide-react";
 import { Group, IconMark, Stack, TONES, Text } from "../index";
 
 const meta = {
-  title: "Primitives/IconMark",
+  title: "Shared/Primitives/IconMark",
   component: IconMark,
   args: {
     children: <Shield size={16} />,

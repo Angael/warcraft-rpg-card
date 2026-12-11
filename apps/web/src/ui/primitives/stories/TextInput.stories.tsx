@@ -4,7 +4,7 @@ import { useState } from "react";
 import { SimpleGrid, TextInput } from "../index";
 
 const meta = {
-  title: "Primitives/TextInput",
+  title: "Shared/Primitives/TextInput",
   component: TextInput,
   args: { placeholder: "Szukaj…", size: "md" },
   argTypes: { size: { control: "inline-radio", options: ["sm", "md"] } },

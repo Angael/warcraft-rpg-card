@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ExperiencePanel } from "./ExperiencePanel";
 
 const meta = {
-  title: "Composites/ExperiencePanel",
+  title: "Sheet/Info/ExperiencePanel",
   component: ExperiencePanel,
   beforeEach: seedMockCharacter,
 } satisfies Meta<typeof ExperiencePanel>;

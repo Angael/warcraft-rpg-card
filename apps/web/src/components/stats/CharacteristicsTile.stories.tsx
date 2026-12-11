@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CharacteristicsTile } from "./CharacteristicsTile";
 
 const meta = {
-  title: "Sheet/Characteristics",
+  title: "Sheet/Stats/Characteristics",
   component: CharacteristicsTile,
   loaders: [loadDalinar],
   decorators: [withCharacter],

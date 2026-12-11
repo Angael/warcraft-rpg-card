@@ -11,6 +11,7 @@ import {
   SECTION_ART,
   classArt,
   classEmblem,
+  identityArt,
   pathArt,
 } from "./handbookArt";
 
@@ -30,6 +31,12 @@ describe("home page art", () => {
         ...HERO_ART,
         ...Object.values(SECTION_ART),
         ...INGREDIENT_ICONS,
+        ...Object.keys(CHARACTER_IDENTITIES)
+          .filter((id) => id.startsWith("origin:"))
+          .map((id) => {
+            const race = `race:${id.split(":")[1]}`;
+            return identityArt(race, id, "class:mag").origin ?? id;
+          }),
       ]),
     ).toEqual([]);
   });

@@ -5,7 +5,7 @@ import { Card, Stack, TONES, Text, type Tone } from "../primitives";
 import { NudgeSlider } from "./NudgeSlider";
 
 const meta = {
-  title: "Composites/NudgeSlider",
+  title: "Shared/Composites/NudgeSlider",
   component: NudgeSlider,
   args: {
     name: "Zdrowie",
@@ -49,7 +49,7 @@ function Live({
       name={name}
       label={
         compact ? null : (
-          <Text size="xs" weight="bold" uppercase color="muted">
+          <Text size="xs" weight="semibold" color="muted">
             {name}
           </Text>
         )

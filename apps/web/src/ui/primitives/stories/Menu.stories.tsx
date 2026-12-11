@@ -12,7 +12,7 @@ import {
   MenuSub,
 } from "../index";
 
-const meta = { title: "Overlays/Menu" } satisfies Meta;
+const meta = { title: "Shared/Overlays/Menu" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -87,8 +87,6 @@ export type BadgeProps = {
   variant?: Variant | "dot";
   size?: Size;
   leftSection?: ReactNode;
-  /** Small caps label by default; `false` for sentence-case content (names, numbers with units). */
-  uppercase?: boolean;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -99,20 +97,13 @@ export function Badge({
   variant = "light",
   size = "md",
   leftSection,
-  uppercase = true,
   className,
   style,
   children,
 }: BadgeProps) {
   return (
     <span
-      className={cx(
-        s.badge,
-        s[`v-${variant}`],
-        s[`badge-${size}`],
-        !uppercase && s.normalCase,
-        className,
-      )}
+      className={cx(s.badge, s[`v-${variant}`], s[`badge-${size}`], className)}
       style={toneStyle(tone, style)}
     >
       {leftSection ? <span className={s.section}>{leftSection}</span> : null}

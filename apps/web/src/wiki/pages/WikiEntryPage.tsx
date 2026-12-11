@@ -385,21 +385,11 @@ function PathLevels({ hb, path }: { hb: WikiIndex; path: HandbookEntry }) {
               <span className={s.levelNum}>{lvl.level}</span>
               <h3>{lvl.name}</h3>
               {lvl.choose ? (
-                <Badge
-                  uppercase={false}
-                  size="sm"
-                  tone="accent"
-                  variant="filled"
-                >
+                <Badge size="sm" tone="accent" variant="filled">
                   Wybierz {lvl.choose}
                 </Badge>
               ) : (
-                <Badge
-                  uppercase={false}
-                  size="sm"
-                  variant="light"
-                  tone="success"
-                >
+                <Badge size="sm" variant="light" tone="success">
                   Otrzymujesz
                 </Badge>
               )}
@@ -675,13 +665,7 @@ function Infobox({
           <EntryFacts entry={entry} />
           {entry.kind === "skill"
             ? entry.characteristics.map((c) => (
-                <Badge
-                  uppercase={false}
-                  key={c}
-                  size="sm"
-                  variant="outline"
-                  tone="neutral"
-                >
+                <Badge key={c} size="sm" variant="outline" tone="neutral">
                   {c}
                 </Badge>
               ))
@@ -722,13 +706,7 @@ function Infobox({
       {entry.tags?.length ? (
         <div className={s.chips}>
           {entry.tags.map((t) => (
-            <Badge
-              uppercase={false}
-              key={t}
-              size="xs"
-              variant="light"
-              tone="neutral"
-            >
+            <Badge key={t} size="xs" variant="light" tone="neutral">
               #{t}
             </Badge>
           ))}
@@ -1232,7 +1210,6 @@ function EntryMainCard({
           {entry.ranks.map((r) => (
             <div key={r.rank} className={s.rank}>
               <Badge
-                uppercase={false}
                 size="sm"
                 tone="warning"
                 variant="light"

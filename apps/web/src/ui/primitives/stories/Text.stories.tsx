@@ -10,7 +10,7 @@ import {
 } from "../index";
 
 const meta = {
-  title: "Primitives/Text",
+  title: "Shared/Primitives/Text",
   component: Text,
   args: { children: "Atak bronią dystansową" },
   argTypes: {
@@ -73,7 +73,7 @@ export const Variants: Story = {
       <Text size="sm" color="muted">
         Muted sm — helper text
       </Text>
-      <Text size="xs" uppercase weight="bold" color="secondary">
+      <Text size="xs" weight="bold" color="secondary">
         Uppercase label
       </Text>
       <Text size="sm" color="danger" weight="semibold">

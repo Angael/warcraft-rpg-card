@@ -97,11 +97,6 @@
     font-weight: 700;
     color: var(--text-muted);
   }
-  .uppercase {
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
   .labelText {
     min-width: 0;
     overflow: hidden;

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PathOptionCard } from "./PathOptionCard";
 
 const meta = {
-  title: "Composites/PathOptionCard",
+  title: "Sheet/Class/PathOptionCard",
   component: PathOptionCard,
   args: { entryId: "pathOption:wojownik:gladiator:1:zawodowiec" },
   decorators: [

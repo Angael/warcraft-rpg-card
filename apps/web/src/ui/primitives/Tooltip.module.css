@@ -47,10 +47,8 @@
     min-width: 0;
   }
   .kicker {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: var(--fs-xs);
+    font-weight: 600;
     color: var(--text-faint);
   }
   .title {

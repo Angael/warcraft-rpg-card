@@ -53,7 +53,7 @@ export function AddMenu({
         menuLabel="Dodaj plik"
         menu={
           <>
-            {into ? <MenuLabel uppercase={false}>Do: {into}</MenuLabel> : null}
+            {into ? <MenuLabel>Do: {into}</MenuLabel> : null}
             <MenuItem
               leftSection={<ImagePlus size={16} />}
               onSelect={() => onAddFiles("image")}

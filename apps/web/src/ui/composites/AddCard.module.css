@@ -119,9 +119,7 @@
   .audience {
     color: var(--tone-accent);
     font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-weight: 600;
   }
   .label {
     font-family: var(--font-display);

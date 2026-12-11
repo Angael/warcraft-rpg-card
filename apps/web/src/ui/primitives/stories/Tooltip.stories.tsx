@@ -3,7 +3,7 @@ import { Info, Trash2 } from "lucide-react";
 import { Badge, Group, IconButton, Stack, Text, Tooltip } from "../index";
 
 const meta = {
-  title: "Overlays/Tooltip",
+  title: "Shared/Overlays/Tooltip",
   component: Tooltip,
   args: {
     label: "Usuń z chmury",
@@ -79,7 +79,7 @@ export const RichPreview: Story = {
     maxHeight: 280,
     content: (
       <Stack gap="xs">
-        <Text size="xs" uppercase weight="bold" color="muted">
+        <Text size="xs" weight="semibold" color="muted">
           Rasa
         </Text>
         <Text weight="bold" size="lg">

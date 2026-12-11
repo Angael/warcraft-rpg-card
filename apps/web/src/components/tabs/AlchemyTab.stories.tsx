@@ -44,7 +44,7 @@ function TrucicielFixture({
 }
 
 const meta = {
-  title: "Sheet/AlchemyTab",
+  title: "Sheet/Alchemy/AlchemyTab",
   component: AlchemyTab,
 } satisfies Meta<typeof AlchemyTab>;
 export default meta;

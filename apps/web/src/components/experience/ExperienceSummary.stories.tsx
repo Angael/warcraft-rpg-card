@@ -14,7 +14,7 @@ const handlers = {
 };
 
 const meta = {
-  title: "Sheet/ExperienceSummary",
+  title: "Sheet/Info/ExperienceSummary",
   component: ExperienceSummary,
   args: {
     level: 8,
@@ -166,7 +166,7 @@ export const Widths: Story = {
     <Stack gap="xl" style={{ padding: 24 }}>
       {[300, 380, 520, 820].map((width) => (
         <Stack key={width} gap="xs">
-          <Text size="xs" color="muted" weight="bold" uppercase>
+          <Text size="xs" color="muted" weight="semibold">
             {width}px
           </Text>
           <div

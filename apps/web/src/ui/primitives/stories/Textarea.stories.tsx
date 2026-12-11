@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Card, SimpleGrid, Textarea } from "../index";
 
 const meta = {
-  title: "Primitives/Textarea",
+  title: "Shared/Primitives/Textarea",
   component: Textarea,
 } satisfies Meta<typeof Textarea>;
 export default meta;

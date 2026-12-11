@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ZandalariLoaPicker } from "./ZandalariLoaPicker";
 
 const meta: Meta<typeof ZandalariLoaPicker> = {
-  title: "Composites/ZandalariLoaPicker",
+  title: "Shared/Domain/ZandalariLoaPicker",
   component: ZandalariLoaPicker,
 };
 export default meta;

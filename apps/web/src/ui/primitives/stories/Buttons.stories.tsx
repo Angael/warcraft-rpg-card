@@ -14,7 +14,7 @@ import {
 const VARIANTS = ["filled", "light", "outline", "subtle", "default"] as const;
 
 const meta = {
-  title: "Primitives/Button",
+  title: "Shared/Primitives/Button",
   component: Button,
   args: {
     children: "Dodaj broń",
@@ -144,10 +144,8 @@ export const Badges: Story = {
         ))}
       </Group>
       <Group gap="xs">
-        <Badge uppercase={false} tone="info">
-          Zdolność
-        </Badge>
-        <Badge uppercase={false} variant="outline" tone="neutral">
+        <Badge tone="info">Zdolność</Badge>
+        <Badge variant="outline" tone="neutral">
           2k6+3
         </Badge>
       </Group>

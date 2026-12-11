@@ -16,6 +16,8 @@ import { pickSlotsOf } from "./grantSummary";
 
 export interface PathDecisionModalProps {
   onClose: () => void;
+  /** Removes the saved pick; shown only when there is one to remove. */
+  onClear?: () => void;
   title: string;
   /** "Wybierz 1 z 4" etc.; defaults from `choose`. */
   prompt?: string;
@@ -40,6 +42,7 @@ export interface PathDecisionModalProps {
 /** Mount it only while open (state starts from the current picks). */
 export function PathDecisionModal({
   onClose,
+  onClear,
   title,
   prompt,
   optionIds,
@@ -151,6 +154,16 @@ export function PathDecisionModal({
         })}
       </Stack>
       <Group justify="flex-end" gap="sm">
+        {onClear ? (
+          <Button
+            variant="subtle"
+            tone="danger"
+            onClick={onClear}
+            style={{ marginRight: "auto" }}
+          >
+            Wyczyść wybór
+          </Button>
+        ) : null}
         <Button variant="default" onClick={onClose}>
           Anuluj
         </Button>

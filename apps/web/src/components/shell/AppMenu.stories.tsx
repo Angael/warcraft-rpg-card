@@ -38,7 +38,7 @@ function Fixture({
 }
 
 const meta = {
-  title: "Composites/AppMenu",
+  title: "App shell/AppMenu",
   decorators: [
     (Story) => (
       <div style={{ display: "flex", justifyContent: "flex-end", padding: 12 }}>

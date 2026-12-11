@@ -5,10 +5,8 @@
  */
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import { calculateAlchemyStockWeight } from "@/lib/alchemy/engine";
-import {
-  calculateEncumbrance,
-  sumInventoryWeightsFromNotes,
-} from "@/lib/calculations";
+import { sumInventoryWeightsFromNotes } from "@/lib/backpackNotes";
+import { calculateEncumbrance } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { statBreakdowns } from "@/lib/statBreakdowns";

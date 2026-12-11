@@ -38,7 +38,7 @@ const IMAGES: MosaicImage[] = [
 ];
 
 const meta = {
-  title: "Composites/ImageMosaic",
+  title: "Shared/Composites/ImageMosaic",
   component: ImageMosaic,
   args: { images: IMAGES },
   decorators: [

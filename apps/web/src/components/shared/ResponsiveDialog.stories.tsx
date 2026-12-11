@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ResponsiveDialog } from "./ResponsiveDialog";
 
 const meta = {
-  title: "Overlays/ResponsiveDialog",
+  title: "Shared/Domain/ResponsiveDialog",
   component: ResponsiveDialog,
   args: {
     opened: true,

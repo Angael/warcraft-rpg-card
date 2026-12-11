@@ -15,7 +15,7 @@ const values = {
 };
 
 const meta = {
-  title: "Composites/FormulaText",
+  title: "Shared/Domain/FormulaText",
   component: FormulaText,
   args: {
     text: "Zadaje 1d8+1/20 SPT obrażeń [Moc Święta]. Zasięg: 5+1/20 SPT m. Wartość pancerza: 1/20 CHA.",

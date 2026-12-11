@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Stack, Switch } from "../index";
 
 const meta = {
-  title: "Primitives/Switch",
+  title: "Shared/Primitives/Switch",
   component: Switch,
   args: { label: "Grupuj zdolności" },
 } satisfies Meta<typeof Switch>;
