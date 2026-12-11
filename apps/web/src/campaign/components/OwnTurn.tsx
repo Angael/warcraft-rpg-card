@@ -1,7 +1,7 @@
 /**
  * Why: the fight on the sheet outside battle mode, in as little as possible: the battle button says whose turn it
  * is, and the character's own statuses stand under it.
- * Use in: AppSidebar. The whole fight is FightPanel, inside battle mode.
+ * Use in: AppSidebar. The whole fight is in the TurnDock, on every page.
  */
 import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import { turnsLabel } from "../statuses";

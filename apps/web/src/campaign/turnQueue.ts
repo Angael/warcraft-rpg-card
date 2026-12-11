@@ -1,7 +1,7 @@
 /**
  * Why: the order of play as a player asks about it, "who is next?": the one on turn first, then everybody after
  * them, with the place where the next round begins.
- * Use in: FightPanel. Keep out: moving the turn (packages/campaign).
+ * Use in: TurnDock. Keep out: moving the turn (packages/campaign).
  */
 import type { CampaignState, Participant } from "@wrpg/campaign";
 
