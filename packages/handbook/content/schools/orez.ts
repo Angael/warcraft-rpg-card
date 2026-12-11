@@ -273,6 +273,20 @@ const data: SchoolFile = {
       name: "Stan bitewny",
       page: 256,
       text: "Zwiększa szansę na sukces akcji reakcji o 5. Zwiększa szanse na sukces ataku podstawowego oraz zdolności typu „uderzenie” o 5.",
+      combat: {
+        effect: {
+          kind: "stance",
+          bonuses: [
+            { kind: "chance", scope: { kind: "reaction" }, amount: 5 },
+            { kind: "chance", scope: { kind: "basicAttack" }, amount: 5 },
+            {
+              kind: "chance",
+              scope: { kind: "abilityType", type: "uderzenie" },
+              amount: 5,
+            },
+          ],
+        },
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -294,6 +308,34 @@ const data: SchoolFile = {
       name: "Ulepszony Stan Bitewny",
       page: 256,
       text: "Zwiększa obrażenia ataku podstawowego bronią trzymaną dwuręcznie o 1d4-1. Kiedy jesteś w Stanie Bitewnym, trafienie krytyczne działa na „Heroiczny Cios”, a ataki podstawowe i „Heroiczne Ciosy” w zakresie równym lub mniejszym niż połowa wartości trafienia krytycznego (zaokrąglone w dół) zadają 200% obrażeń (zamiast 150%).",
+      combat: {
+        passive: [
+          {
+            kind: "damage",
+            scope: { kind: "basicAttack", weapon: "twoHanded" },
+            amount: "1d4-1",
+          },
+          {
+            kind: "critMultiplier",
+            scope: { kind: "basicAttack" },
+            percent: 200,
+            when: [
+              { kind: "effectActive", entryId: "ability:orez:stan_bitewny" },
+              {
+                kind: "judged",
+                note: "w zakresie równym lub mniejszym niż połowa wartości trafienia krytycznego (zaokrąglone w dół)",
+              },
+            ],
+          },
+          {
+            kind: "reminder",
+            note: "W Stanie Bitewnym trafienie krytyczne działa na „Heroiczny Cios”. „Heroiczne Ciosy” w zakresie do połowy wartości trafienia krytycznego (zaokrąglonej w dół) zadają 200% obrażeń (zamiast 150%).",
+            when: [
+              { kind: "effectActive", entryId: "ability:orez:stan_bitewny" },
+            ],
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 3,

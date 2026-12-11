@@ -51,6 +51,22 @@ const data: SchoolFile = {
       name: "Gniew",
       page: 252,
       text: "Energia wojownika zamienia się w Gniew. Poza walką Gniew zawsze wynosi 0. Maksymalna ilość Energii to maksymalna ilość Gniewu. Wojownik generuje 1 punkt Gniewu za każdym razem, gdy zadaje obrażenia w walce wręcz przy użyciu ataków podstawowych, a także na początku każdej tury walki.",
+      combat: {
+        // Campaign renewal already grants 1 Rage at fight turn start and resets Rage to 0 at fight end.
+        triggers: [
+          {
+            on: "hit",
+            scope: { kind: "basicAttack", weapon: "melee" },
+            gain: [{ pool: { resource: "rage" }, amount: 1 }],
+          },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "1 punkt Gniewu przyznaje zadanie obrażeń atakiem podstawowym w walce wręcz. Wyzwalacz trafienia nie sprawdza zadanych obrażeń.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -208,6 +224,18 @@ const data: SchoolFile = {
       name: "Stan Berserkera",
       page: 253,
       text: "Za każdym razem, gdy otrzymujesz obrażenia, generujesz 1 punkt Gniewu. Na raz może być aktywny 1 stan.",
+      combat: {
+        effect: {
+          kind: "stance",
+          bonuses: [],
+          triggers: [
+            {
+              on: "damageTaken",
+              gain: [{ pool: { resource: "rage" }, amount: 1 }],
+            },
+          ],
+        },
+      },
       circle: 2,
       activation: "aktywna",
       fields: {

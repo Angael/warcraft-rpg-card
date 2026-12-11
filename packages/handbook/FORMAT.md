@@ -135,6 +135,25 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
 - Tiers/sections of a path or advanced book hang under that path, not next to the class's own
   same-named ones (`struct-sibling-duplicate`).
 
+## Combat data (`combat`)
+
+Write fight mechanics by hand in `combat` on abilities, talents and path options. Keep the
+handbook prose verbatim. Consumers read the data by entry id from `HANDBOOK_COMBAT`.
+See [`src/combat.ts`](src/combat.ts) for the field types and semantics.
+
+- `effect` defines a stance, buff, form or sustained effect that switches on with use.
+- `passive` defines scoped or conditional bonuses from owning the entry. Standing bonuses
+  belong in `grants`.
+- `counters` define charges or stacks. `triggers` react to outcomes or fight events and may
+  add to or spend counters or standard resources. Effects can have their own triggers.
+- `ways` defines two or more ways to use an entry, each with its own costs or bonuses.
+- `onFail` overrides the default failure cost when the entry says so.
+
+An entry is **classified** once it has `combat`. Use `{}` when there is nothing to model.
+It is **handled** when `pending` is absent. List each mechanic awaiting support in `pending`
+with a need and a short note. Use `textOnly` for rules deliberately left to the table,
+such as enemy debuffs or positioning. Those rules do not reduce handled coverage.
+
 ## Skills
 - Skill `ranks[]` can carry an incremental chance bonus as `bonus` (non-negative number, omit when unspecified).
 - `bonus` is the chance (or UM for Sztuka Magiczna) a rank adds; MBB/MBS/SM use 10 per rank (PDF p.15: rank × 10; SM's scale is not printed, kept at 10 like MBB/MBS).

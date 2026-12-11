@@ -1,5 +1,5 @@
 /**
- * Validates domain handbook entries, their inline grants and the generated
+ * Validates domain handbook entries, their inline grants and combat data, and the generated
  * indexes. Source coverage and alignment use the PDF page ranges in meta.ts.
  * Usage: node packages/handbook/scripts/validate.ts [chunkId ...]
  * HANDBOOK_SOURCE and HANDBOOK_CONTENT override the source text and content
@@ -19,6 +19,7 @@ import {
   type ResourceId,
 } from "../src/types.ts";
 import type { HandbookEntry, HandbookImage } from "../src/types.ts";
+import { combatIssues } from "./combat-checks.ts";
 import { contentIssues } from "./content-checks.ts";
 import { selfDescriptionIssues } from "./describes-itself.ts";
 import {
@@ -411,6 +412,10 @@ for (const msg of siblingDuplicates(allEntries.map(({ e }) => e)))
 if (!only.size)
   for (const msg of grantIssues(buildGrantsIndex(content), byId))
     errors.push(`inline grants: ${msg}`);
+
+const combat = combatIssues(content.combat, byId);
+for (const msg of combat.errors) errors.push(`inline combat: ${msg}`);
+for (const msg of combat.warnings) warnings.push(`inline combat: ${msg}`);
 
 // Granularity: catch "page dump" extractions that pass coverage but don't split entries.
 const childCount = new Map<string, number>();
