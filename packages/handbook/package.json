@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./combat": "./src/combat.ts"
   },
   "scripts": {
     "pages": "node scripts/pages.ts",
