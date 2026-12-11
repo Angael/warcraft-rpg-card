@@ -241,3 +241,107 @@ export interface CombatData {
 }
 
 export type HandbookCombat = Record<string, CombatData>;
+
+/** What the app knows about one action being taken, to match an `ActionScope`. */
+export interface ActionFacts {
+  kind: "basicAttack" | "basicShot" | "ability" | "reaction" | "other";
+  /** Weapon kinds of the weapon in use; empty when unknown. */
+  weapons?: readonly WeaponFilter[];
+  /** Type keywords of the ability (lowercase, links stripped): "uderzenie", "stan"… */
+  types?: readonly string[];
+  schoolId?: string;
+  abilityId?: string;
+}
+
+/**
+ * Whether a scope covers an action. A weapon filter never matches an action whose weapon is
+ * unknown: the caller shows such a bonus per weapon instead.
+ */
+export function scopeMatches(scope: ActionScope, facts: ActionFacts): boolean {
+  switch (scope.kind) {
+    case "all":
+      return true;
+    case "reaction":
+      return facts.kind === "reaction";
+    case "basicAttack":
+    case "basicShot":
+      return (
+        facts.kind === scope.kind &&
+        (!scope.weapon || (facts.weapons ?? []).includes(scope.weapon))
+      );
+    case "abilityType":
+      return (
+        facts.kind === "ability" &&
+        (facts.types ?? []).includes(scope.type.toLowerCase())
+      );
+    case "school":
+      return facts.kind === "ability" && facts.schoolId === scope.schoolId;
+    case "ability":
+      return facts.abilityId === scope.abilityId;
+    case "abilities":
+      return facts.kind === "ability";
+  }
+}
+
+/** What a condition is checked against. */
+export interface ConditionEnv {
+  /** Entry ids whose effect is on. */
+  activeEffects: ReadonlySet<string>;
+  inFight: boolean;
+  /** Current value of a pool, undefined when unknown. Counter ids are `${entryId}#${id}`. */
+  poolValue: (pool: CombatPool, ownerEntryId: string) => number | undefined;
+  /** Current health as a percent of its maximum, undefined when unknown. */
+  healthPercent?: number;
+  /** Weapon kinds in use, when an action is being matched. */
+  weapons?: readonly WeaponFilter[];
+}
+
+/**
+ * true / false, or "judged" when the app cannot tell (a `judged` condition, an unknown value):
+ * a judged bonus is shown with the "not counted" mark and never added to a number.
+ * `ownerEntryId` is the entry the condition is written on (default counter owner).
+ */
+export function conditionsHold(
+  conditions: readonly Condition[] | undefined,
+  env: ConditionEnv,
+  ownerEntryId: string,
+): boolean | "judged" {
+  let judged = false;
+  for (const condition of conditions ?? []) {
+    const result = conditionHolds(condition, env, ownerEntryId);
+    if (result === false) return false;
+    if (result === "judged") judged = true;
+  }
+  return judged ? "judged" : true;
+}
+
+function conditionHolds(
+  condition: Condition,
+  env: ConditionEnv,
+  ownerEntryId: string,
+): boolean | "judged" {
+  switch (condition.kind) {
+    case "effectActive":
+      return env.activeEffects.has(condition.entryId);
+    case "inFight":
+      return env.inFight;
+    case "poolAtLeast": {
+      const value = env.poolValue(condition.pool, ownerEntryId);
+      return value === undefined ? "judged" : value >= condition.amount;
+    }
+    case "healthBelowPercent":
+      return env.healthPercent === undefined
+        ? "judged"
+        : env.healthPercent < condition.percent;
+    case "weapon":
+      return env.weapons === undefined
+        ? "judged"
+        : env.weapons.includes(condition.weapon);
+    case "judged":
+      return "judged";
+  }
+}
+
+/** Storage key of an entry's counter. */
+export const counterKey = (entryId: string, counterId: string): string =>
+  `${entryId}#${counterId}`;
