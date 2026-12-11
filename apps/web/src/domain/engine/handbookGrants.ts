@@ -5,6 +5,7 @@
  * abilities) and returns the grants per source: skill grants (ranks, rank increases, chance
  * bonuses) and numeric bonuses (characteristics, resource maxima, destiny points, movement,
  * speed, PU pools, armor), so derive() can rebuild them from handbook entries.
+ * Active combat stat bonuses use the same collector, with their own temporary characteristic parts.
  * `walkGrants` is the one traversal (choices, followed abilities) that these and unlocks
  * (./handbookUnlocks.ts) all read.
  * Race and origin abilities are reached through their handbook parent.
@@ -13,6 +14,7 @@
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
 import {
+  type CombatBonus,
   GRANT_CHARACTERISTICS,
   type Grant,
   type GrantCharacteristic,
@@ -94,6 +96,7 @@ export interface HandbookSkillGrants {
   chances: Record<SkillKey, SkillContribution[]>;
   /** Numeric bonuses (characteristics, resources, destiny, movement, speed, PU, armor). */
   stats: HandbookStatGrants;
+  temporaryCharacteristics: HandbookStatGrants["characteristics"];
   /** Choices with no pick yet (`<entryId>/<choiceId>`). */
   pendingChoices: string[];
   /** Picks for no granted choice or no option, and unknown skills ("<what>:<id>"). */
@@ -404,23 +407,33 @@ export const collectSkillGrants = (
 export const collectWalkedSkillGrants = (
   walked: WalkResult,
   picks: Readonly<Record<string, string>>,
+  combatGrants: readonly {
+    sourceId: string;
+    grant: Extract<CombatBonus, { kind: "stat" }>["grant"];
+  }[] = [],
 ): HandbookSkillGrants => {
   const result: HandbookSkillGrants = {
     ranks: {},
     increases: {},
     chances: {},
     stats: emptyStatGrants(),
+    temporaryCharacteristics: {},
     pendingChoices: walked.pendingChoices,
     unresolved: [...walked.unresolvedPicks],
   };
-  for (const { sourceId, entryId, grant } of walked.grants) {
+  const temporaryStats = {
+    ...result.stats,
+    characteristics: result.temporaryCharacteristics,
+  };
+  for (const reached of [...walked.grants, ...combatGrants]) {
+    const { sourceId, grant } = reached;
     if (isStatGrant(grant)) {
       const problem = addStatGrant(
-        result.stats,
+        "entryId" in reached ? result.stats : temporaryStats,
         sourceId,
         grant,
-        grant.kind === "characteristicChoice"
-          ? picks[choiceKey(entryId, grant.id)]
+        grant.kind === "characteristicChoice" && "entryId" in reached
+          ? picks[choiceKey(reached.entryId, grant.id)]
           : undefined,
       );
       if (problem) result.unresolved.push(problem);
