@@ -1,0 +1,240 @@
+import type {
+  ArmorGrant,
+  CharacteristicGrant,
+  MovementGrant,
+  ResourceMaxGrant,
+  SkillChanceGrant,
+  SpeedGrant,
+} from "./grants.ts";
+/**
+ * Why: what an ability, talent or path option does in a fight beyond its cost, as data (#86 › 4):
+ * states and timed buffs that are switched on, bonuses that apply only to some actions or only under
+ * a condition, several ways of use, the entry's own counters (charges, stacks) and what an outcome
+ * (fail, hit, crit, damage taken, turn end…) gives. Hand-curated inline on content entries as
+ * `combat`, exposed as HANDBOOK_COMBAT (src/catalog.ts, keyed by entry id).
+ * Use in: the sheet engine (bonuses), the campaign rules in packages/campaign (effects, counters,
+ * triggers, outcomes) and the coverage test (scripts/combat-coverage.test.ts).
+ * Keep out: standing bonuses that hold all the time and everywhere (armour, characteristics, skill
+ * chance, movement, a cost op on one ability): those are `grants` (src/grants.ts). A `combat` bonus
+ * is one that is scoped to some actions, conditional, or lives only while an effect is on.
+ *
+ * Coverage: an entry is classified once it has `combat` (`{}` = nothing to model). `pending` lists
+ * what it does that the app does not count yet; an entry is handled when `pending` is absent.
+ * `textOnly` explains what is deliberately left to the table (enemy debuffs, positions, summons'
+ * own actions): the card shows it with the "not counted" mark.
+ */
+import type {
+  CastTime,
+  CuratedMechanics,
+  ResourceCost,
+  ResourceId,
+} from "./types.ts";
+
+/** Weapon a bonus or way of use asks for ("bronią trzymaną dwuręcznie", "dwiema broniami"). */
+export type WeaponFilter =
+  | "melee"
+  | "ranged"
+  | "thrown"
+  | "oneHanded"
+  | "twoHanded"
+  | "dualWield"
+  | "shield"
+  | "unarmed";
+
+/** Which tests or actions a bonus applies to. */
+export type ActionScope =
+  /** Every success test of the character ("do wszystkich szans"). */
+  | { kind: "all" }
+  /** Reaction actions (Unik, Parada, Blok…). */
+  | { kind: "reaction" }
+  /** Basic attack ("atak podstawowy"), optionally with one weapon kind. */
+  | { kind: "basicAttack"; weapon?: WeaponFilter }
+  /** Basic shot ("strzał podstawowy"). */
+  | { kind: "basicShot"; weapon?: WeaponFilter }
+  /** Abilities of one type keyword ("uderzenie", "strzał", "pocisk", "wzmocnienie"…), lowercase. */
+  | { kind: "abilityType"; type: string }
+  /** Every ability of one book (`abilitySchool:<slug>`). */
+  | { kind: "school"; schoolId: string }
+  /** One ability (`ability:<school>:<slug>` or any entry id with mechanics). */
+  | { kind: "ability"; abilityId: string }
+  /** Every active ability the character uses. */
+  | { kind: "abilities" };
+
+/** A pool a trigger, upkeep or condition reads: a standard resource or an entry's own counter. */
+export type CombatPool =
+  | { resource: ResourceId }
+  /** `entryId` defaults to the entry the data is on. */
+  | { counter: string; entryId?: string };
+
+/** When a bonus or trigger holds. All conditions of a list must hold. */
+export type Condition =
+  /** "Kiedy jesteś w Stanie Bitewnym": that entry's effect is on. */
+  | { kind: "effectActive"; entryId: string }
+  /** The character is in a fight (campaign fight or the player's own turn counter). */
+  | { kind: "inFight" }
+  /** "mając co najmniej 6 Gniewu". */
+  | { kind: "poolAtLeast"; pool: CombatPool; amount: number }
+  /** "poniżej połowy Życia" → 50. */
+  | { kind: "healthBelowPercent"; percent: number }
+  /** The weapon in use is of this kind. */
+  | { kind: "weapon"; weapon: WeaponFilter }
+  /**
+   * Anything the app cannot know (distance, target size, terrain): the bonus is shown with the
+   * "not counted" mark and this note, never added to a number.
+   */
+  | { kind: "judged"; note: string };
+
+/** A number a fight changes. Amounts are flat unless stated. */
+export type CombatBonus = (
+  | { kind: "chance"; scope: ActionScope; amount: number }
+  /** Flat number or dice ("1d4-1"). */
+  | { kind: "damage"; scope: ActionScope; amount: number | string }
+  /** Crit range in points of the d100 ("+3% szansy na krytyk" → 3). */
+  | { kind: "critRange"; scope: ActionScope; amount: number }
+  /** "200% obrażeń zamiast 150%" → 200. */
+  | { kind: "critMultiplier"; scope: ActionScope; percent: number }
+  /** "+1 akcja reakcji na turę". */
+  | { kind: "reactionsPerTurn"; amount: number }
+  /** "-1 Energii kosztu własnych zdolności": changes the cost paid when using a scoped action. */
+  | { kind: "cost"; scope: ActionScope; resource: ResourceId; amount: number }
+  /** Resource renewal: `stop` ends the turn-start renewal of that pool; `amount` adds to it. */
+  | { kind: "renewal"; resource: ResourceId; stop?: true; amount?: number }
+  /** A standing-kind bonus that holds only while this applies (effect on, condition met). */
+  | {
+      kind: "stat";
+      grant:
+        | ArmorGrant
+        | CharacteristicGrant
+        | MovementGrant
+        | SpeedGrant
+        | ResourceMaxGrant
+        | SkillChanceGrant;
+    }
+  /** Something the player must remember: shown with the "not counted" mark, never added. */
+  | { kind: "reminder"; note: string }
+) & { when?: Condition[] };
+
+/** What a trigger reacts to. The player reports hit/crit/kill/fail; the rest the app sees. */
+export type TriggerEvent =
+  | "use"
+  | "success"
+  | "fail"
+  | "hit"
+  | "crit"
+  | "kill"
+  | "damageTaken"
+  | "turnStart"
+  | "turnEnd"
+  | "fightStart"
+  | "fightEnd";
+
+export interface Trigger {
+  on: TriggerEvent;
+  /** For use/success/fail/hit/crit/kill: which action it must be. Absent = any. */
+  scope?: ActionScope;
+  when?: (
+    | Condition
+    /**
+     * "jeśli w przeciągu tury zużyłeś 3 punkty Energii / Gniewu lub więcej": what the character
+     * has net spent this turn (refunds of a failed use count back), summed over `resources`.
+     */
+    | { kind: "spentThisTurn"; resources: ResourceId[]; atLeast: number }
+  )[];
+  /** Positive gains, negative spends. Pools stop at their maximum and at 0. */
+  gain?: { pool: CombatPool; amount: number }[];
+  /** Ends this entry's effect ("kończy się, gdy…"). */
+  endsEffect?: true;
+  /** At most this many times per turn. */
+  perTurn?: number;
+}
+
+/** The entry's own counter ("ładunki Napięcia", "stosy"). */
+export interface CounterDef {
+  /** Slug, unique within the entry. Stored as `${entryId}#${id}`. */
+  id: string;
+  /** As the handbook names it ("Napięcie"). */
+  name: string;
+  max?: number;
+  /** "Ładunki nie są przenoszone między walkami" → fightEnd. Absent = kept. */
+  resetOn?: "fightEnd" | "dayStart";
+  /** Value a fight starts with. */
+  fightStart?: number;
+}
+
+/** A way to use an ability with its own cost or effect (one-handed vs two-handed weapon). */
+export interface WayOfUse {
+  /** Slug, unique within the entry; persisted in use records. */
+  id: string;
+  /** Polish label on the button ("Bronią dwuręczną"). */
+  label: string;
+  /** Overlays the entry's effective mechanics for this way. */
+  mechanics?: CuratedMechanics;
+  /** Spends the entry's own counters ("zużyj 3 ładunki"), on top of `mechanics.cost`. */
+  counterCost?: { counter: string; amount: number }[];
+  /** Extra bonuses while this way is used (applied to this use only). */
+  bonuses?: CombatBonus[];
+}
+
+/** An effect switched on by using the entry: a state, a timed buff, a form, a sustained spell. */
+export interface ActiveEffectDef {
+  /**
+   * stance: keyword „Stan” — one at a time, entering one ends the other; no duration.
+   * buff: a timed or until-ended buff. form: a transformation, one at a time. sustained:
+   * „podtrzymywane”, paid every turn, ends on stun/silence/fear/sleep/unconsciousness.
+   */
+  kind: "stance" | "buff" | "form" | "sustained";
+  /** Effects of one group end each other. Defaults: stance → "stance", form → "form". */
+  exclusive?: string;
+  /** Absent = until ended. Turns count the cast turn and end at the holder's turn end. */
+  duration?: { turns: number } | { minutes: number } | { fight: true };
+  /** Paid at that moment while on; when it cannot be paid the effect ends. */
+  upkeep?: { cost: ResourceCost[]; at: "turnStart" | "turnEnd" };
+  /** Leaving costs time ("wyjście z formy zajmuje 1 turę"). Absent = free. */
+  exitCastTime?: CastTime;
+  /** Leaving is not the player's choice (it only expires or ends on an event). */
+  noManualExit?: true;
+  /** Applies to the holder; `allies`/`target` effects are shown on the holder only as a reminder. */
+  bonuses: CombatBonus[];
+  triggers?: Trigger[];
+}
+
+/** Mechanics the census found that the app does not count yet. */
+export type CombatNeed =
+  | "stance"
+  | "buff"
+  | "passive"
+  | "scopedBonus"
+  | "conditionalBonus"
+  | "waysOfUse"
+  | "scaledCost"
+  | "missingCost"
+  | "counter"
+  | "trigger"
+  | "upkeep"
+  | "renewal"
+  | "modifiesOther"
+  | "transformation"
+  | "summon"
+  | "reaction"
+  | "usesPerDay"
+  | "custom";
+
+export interface CombatData {
+  /** Two or more ways of use; the use button offers each. */
+  ways?: WayOfUse[];
+  /** Using the entry switches this on. */
+  effect?: ActiveEffectDef;
+  /** Bonuses that hold while the entry is owned (scoped or conditional; standing ones are grants). */
+  passive?: CombatBonus[];
+  counters?: CounterDef[];
+  /** Triggers that hold while the entry is owned (class resource rules, race traits). */
+  triggers?: Trigger[];
+  /** Failure rule when the roll fails. Default "halfCost" (handbook p. 5): half of Energy/Health, rounded down. */
+  onFail?: "halfCost" | "fullCost" | "noCost";
+  /** What the entry does that the app does not count yet, with a short note each. */
+  pending?: { need: CombatNeed; note: string }[];
+  /** What is deliberately left to the table (enemy debuffs, positions…), shown as not counted. */
+  textOnly?: string;
+}
+
+export type HandbookCombat = Record<string, CombatData>;
