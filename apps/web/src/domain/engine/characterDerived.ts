@@ -5,6 +5,7 @@
 import type { Character } from "@/types/character";
 import { CHARACTER_IDENTITIES } from "@/types/enums";
 import type { SkillsByKey } from "@/types/schemas/skills";
+import { ABILITY_TEXT_INDEX, HANDBOOK_COMBAT } from "@wrpg/handbook";
 import { current, isDraft } from "immer";
 import {
   type DerivedCharacter,
@@ -86,6 +87,11 @@ export const sourceLabel = (
   }
   if (sourceId === LEGACY_ABILITY_SOURCE) {
     return "Dawna zdolność (podręcznik jej nie daje)";
+  }
+  const combat = HANDBOOK_COMBAT[sourceId];
+  if (combat?.passive?.length || combat?.effect) {
+    const name = ABILITY_TEXT_INDEX.abilities[sourceId]?.name;
+    if (name) return name;
   }
   const handbookName =
     CHARACTER_IDENTITIES[sourceId]?.name ?? handbookNameOf(sourceId);
