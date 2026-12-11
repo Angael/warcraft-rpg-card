@@ -467,6 +467,14 @@ export function addCampaignRoutes(
     if (!open.isGm) return forbidden(c);
     if (!elapsed) return c.json({ error: "bad elapsed time" }, 400);
     const { id } = open.campaign;
+    // Recorded first, so a sheet that sees its renewed save already knows why.
+    db.updateCampaignState(id, (state) =>
+      applyAction(
+        state,
+        { type: "timePassed", ...elapsed, at: Date.now() },
+        () => "",
+      ),
+    );
     for (const member of db.campaignMembers(id))
       renewResources(member, (character, envelope) =>
         timePassedValues(character, readResourceLimits(envelope), elapsed),

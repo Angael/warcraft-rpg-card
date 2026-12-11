@@ -1,9 +1,16 @@
 import { useTurnLabel } from "@/campaign/components/OwnTurn";
+import {
+  RenewalCaption,
+  RenewalDelta,
+  renewalPoolProps,
+} from "@/campaign/renewal/RenewalMarks";
+import type { Pool } from "@/campaign/renewal/renewal";
 /**
  * Why: on tablets/phones the sheet sidebar is not on screen, but health/energy/stamina are what a player checks
  * every turn. This strip (second row of the top bar, so it stays sticky) shows them as mini meters; tapping it
  * opens the sidebar bottom sheet (full resource editing, notes) and the swords button enters battle mode.
  * Use in: AppTopBar, sheet routes, ≤992px only. The swords pulse while a fight is on and fill when it is your turn.
+ * A renewal (RenewalMarks) shows its change next to each icon and its reason hung under the strip.
  * Keep out: editing controls (they live in SidebarResourcesPanel inside the sheet).
  */
 import {
@@ -24,7 +31,7 @@ import { useLocation, useNavigate } from "react-router";
 import classes from "./ResourceStrip.module.css";
 
 type Meter = {
-  key: string;
+  key: Pool;
   label: string;
   resource: ResourceKey;
   current: number;
@@ -40,6 +47,7 @@ function MeterView({ meter }: { meter: Meter }) {
     <span
       className={classes.meter}
       style={{ "--meter-tone": `var(--tone-${tone})` } as CSSProperties}
+      {...renewalPoolProps(meter.key, tone)}
     >
       <span className={classes.meterHead}>
         <Icon
@@ -49,11 +57,16 @@ function MeterView({ meter }: { meter: Meter }) {
           aria-hidden
         />
         <span className={classes.srOnly}>{meter.label}</span>
+        <RenewalDelta
+          pool={meter.key}
+          tone={tone}
+          className={classes.meterDelta}
+        />
         <span className={classes.meterValue}>
           {current}/{max}
         </span>
       </span>
-      <span className={classes.meterTrack}>
+      <span className={classes.meterTrack} data-renewal-bar>
         <span className={classes.meterFill} style={{ width: `${pct}%` }} />
       </span>
     </span>
@@ -115,6 +128,7 @@ export function ResourceStrip() {
         ))}
         <ChevronUp size={16} className={classes.chevron} aria-hidden />
       </PlainButton>
+      <RenewalCaption />
       <IconButton
         tone="accent"
         variant={inBattle || turn?.isMine ? "filled" : "light"}

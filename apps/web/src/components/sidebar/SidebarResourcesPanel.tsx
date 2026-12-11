@@ -1,4 +1,11 @@
 import {
+  RenewalDelta,
+  renewalPoolProps,
+} from "@/campaign/renewal/RenewalMarks";
+import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
+import { passTimeOnSheet } from "@/campaign/renewal/localTime";
+import type { Pool } from "@/campaign/renewal/renewal";
+import {
   RESOURCE_VISUALS,
   type ResourceKey,
   mainPoolKey,
@@ -18,9 +25,11 @@ import {
   NumberStepper,
   Stack,
   Text,
+  type Tone,
   Tooltip,
+  showToast,
 } from "@/ui";
-import { Pencil, RotateCcw } from "lucide-react";
+import { Hourglass, Pencil, RotateCcw } from "lucide-react";
 import { type ReactNode, memo, useState } from "react";
 import { GmBonusDialog } from "./GmBonusDialog";
 import classes from "./SidebarResourcesPanel.module.css";
@@ -34,6 +43,8 @@ interface SidebarResourceSliderProps {
   value: number;
   max: number;
   resource: ResourceKey;
+  /** Which pool of the save it shows, for the renewal moment. */
+  pool: Pool;
   onChange: (value: number) => void;
 }
 
@@ -43,6 +54,7 @@ function SidebarResourceSlider({
   value,
   max,
   resource,
+  pool,
   onChange,
 }: SidebarResourceSliderProps) {
   const { icon: Icon, tone } = RESOURCE_VISUALS[resource];
@@ -57,23 +69,28 @@ function SidebarResourceSlider({
     </Text>
   );
   return (
-    <NudgeSlider
-      name={label}
-      label={
-        tooltip ? (
-          <Tooltip label={tooltip} width={460}>
-            {heading}
-          </Tooltip>
-        ) : (
-          heading
-        )
-      }
-      value={value}
-      max={max}
-      tone={tone}
-      icon={<Icon size={16} strokeWidth={2.25} />}
-      onChange={onChange}
-    />
+    <div {...renewalPoolProps(pool, tone)}>
+      <NudgeSlider
+        name={label}
+        label={
+          <span className={classes.labelLine}>
+            {tooltip ? (
+              <Tooltip label={tooltip} width={460}>
+                {heading}
+              </Tooltip>
+            ) : (
+              heading
+            )}
+            <RenewalDelta pool={pool} tone={tone} withReason />
+          </span>
+        }
+        value={value}
+        max={max}
+        tone={tone}
+        icon={<Icon size={16} strokeWidth={2.25} />}
+        onChange={onChange}
+      />
+    </div>
   );
 }
 
@@ -86,8 +103,11 @@ function PointsRow({
   value,
   min = 0,
   max,
+  pool,
   onChange,
 }: {
+  /** Which pool of the save it shows, for the renewal moment. */
+  pool?: { pool: Pool; tone: Tone };
   label: string;
   icon?: ReactNode;
   description?: string;
@@ -110,27 +130,37 @@ function PointsRow({
   );
   return (
     <Group justify="space-between" gap="xs" wrap="nowrap">
-      <div>
-        {tooltip ? (
-          <Tooltip label={tooltip} width={460}>
-            {name}
-          </Tooltip>
-        ) : (
-          name
-        )}
+      <div className={classes.pointsName}>
+        <span className={classes.labelLine}>
+          {tooltip ? (
+            <Tooltip label={tooltip} width={460}>
+              {name}
+            </Tooltip>
+          ) : (
+            name
+          )}
+          {pool ? (
+            <RenewalDelta pool={pool.pool} tone={pool.tone} withReason />
+          ) : null}
+        </span>
         {description ? (
           <Text size="xs" color="muted">
             {description}
           </Text>
         ) : null}
       </div>
-      <NumberStepper
-        label={label}
-        value={value}
-        min={min}
-        max={max}
-        onChange={onChange}
-      />
+      <span
+        className={classes.stepper}
+        {...(pool ? renewalPoolProps(pool.pool, pool.tone, "points") : {})}
+      >
+        <NumberStepper
+          label={label}
+          value={value}
+          min={min}
+          max={max}
+          onChange={onChange}
+        />
+      </span>
     </Group>
   );
 }
@@ -209,8 +239,8 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   return (
     <>
       <Stack gap="sm">
-        <Group justify="space-between" align="center">
-          <Group gap={6} align="center">
+        <Group justify="space-between" align="center" wrap="nowrap">
+          <Group gap={6} align="center" wrap="nowrap">
             <Text weight="bold" size="md">
               Zasoby
             </Text>
@@ -222,6 +252,26 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             >
               <Pencil size={14} />
             </IconButton>
+            <TimePassedPopover
+              placement="right-start"
+              onPass={(elapsed) => {
+                if (!passTimeOnSheet(elapsed))
+                  showToast({
+                    title: "Nic do odnowienia",
+                    message: "Zasoby, które odnawia czas, są już pełne.",
+                  });
+                return true;
+              }}
+              trigger={
+                <IconButton
+                  size="sm"
+                  variant="subtle"
+                  tooltip="Upływ czasu: odnów zasoby"
+                >
+                  <Hourglass size={14} />
+                </IconButton>
+              }
+            />
           </Group>
           <Button
             size="compact-xs"
@@ -236,6 +286,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         <SidebarResourceSlider
           label="Zdrowie"
           tooltip={GAME_TOOLTIPS.zycie}
+          pool="health"
           value={health.current}
           max={health.max}
           resource="health"
@@ -254,6 +305,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
 
         <SidebarResourceSlider
           label={energyName.trim() || "Energia"}
+          pool="energy"
           tooltip={energyTooltip}
           value={energy.current}
           max={energy.max}
@@ -264,6 +316,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         <SidebarResourceSlider
           label="Kondycja"
           tooltip={GAME_TOOLTIPS.kondycja}
+          pool="stamina"
           value={stamina.current}
           max={stamina.max}
           resource="stamina"
@@ -274,6 +327,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           <SidebarResourceSlider
             label={other.name}
             value={other.current}
+            pool="other"
             max={other.max}
             resource={resourceKeyOf(other.name)}
             onChange={(value) => updateOtherResource({ current: value })}
@@ -292,6 +346,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               />
             }
             tooltip={GAME_TOOLTIPS.punktyPrzygotowania}
+            pool={{ pool: "preparationPoints", tone: preparationTone }}
             value={preparationPoints}
             max={maxPreparationPoints}
             onChange={updatePreparationPoints}
@@ -299,6 +354,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           <PointsRow
             label="Przeznaczenie"
             tooltip={GAME_TOOLTIPS.punktyPrzeznaczenia}
+            pool={{ pool: "destinyPoints", tone: "accent" }}
             value={destinyPoints}
             max={maxDestinyPoints}
             onChange={updateDestinyPoints}

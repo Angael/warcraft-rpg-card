@@ -654,3 +654,12 @@ test("players can use abilities and edit spent time for their own participants",
   assert.equal(isAllowed({ ...charge, participantId: "b" }, player), false);
   assert.equal(isAllowed(setSpent("b", 0.5), player), false);
 });
+
+test("passing time is remembered past a fight's end, and never comes from a request", () => {
+  const passed = { minutes: 60, newDay: false, at: 1_000 };
+  const state = run(started, { type: "timePassed", ...passed });
+  assert.deepEqual(state.lastTimePassed, passed);
+  assert.equal(state.combat, started.combat);
+  assert.deepEqual(run(state, { type: "endCombat" }).lastTimePassed, passed);
+  assert.equal(parseAction({ type: "timePassed", ...passed }), null);
+});

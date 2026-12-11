@@ -8,6 +8,7 @@ import {
   type Participant,
   STATUS_TONES,
   type StatusTone,
+  type TimePassed,
   advanceTurn,
   byInitiative,
   startedTurn,
@@ -79,7 +80,9 @@ export type CampaignAction =
       kind?: NpcKind;
       health?: NonNullable<Participant["health"]> | null;
     }
-  | { type: "removeNpc"; participantId: string };
+  | { type: "removeNpc"; participantId: string }
+  /** Only the API's `/time` route makes it, after renewing the saves: `parseAction` never accepts it. */
+  | ({ type: "timePassed" } & TimePassed);
 
 export const MAX_NAME = 60;
 export const MAX_NOTE = 300;
@@ -365,6 +368,10 @@ const reduceAction = (
     ![...participants, ...bench].some((p) => p.id === id);
 
   switch (action.type) {
+    case "timePassed": {
+      const { minutes, newDay, at } = action;
+      return { ...state, lastTimePassed: { minutes, newDay, at } };
+    }
     case "startCombat": {
       if (combat) return state;
       const sorted = [...participants].sort(byInitiative);
@@ -389,6 +396,7 @@ const reduceAction = (
         ended: [],
       });
       return {
+        ...state,
         combat: null,
         participants: participants.map(reset),
         bench: bench.map(reset),

@@ -20,6 +20,7 @@ import {
   useOwnCampaign,
   useOwnPlace,
 } from "@/campaign/ownCampaign";
+import { RenewalOverlay } from "@/campaign/renewal/RenewalOverlay";
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useMediaQuery } from "@/lib/useMediaQuery";
@@ -158,6 +159,7 @@ export function AppTopBar() {
     <>
       <OwnCampaignSync />
       <XpAward />
+      <RenewalOverlay />
       <header ref={ref} className={classes.bar}>
         <Tooltip label="Strona główna">
           <Link to="/" className={classes.home} aria-label="Strona główna">

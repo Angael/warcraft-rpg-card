@@ -402,7 +402,12 @@ test("the GM passes time to renew resources with limits, reset rage and refill d
     (await gm.request(url, "POST", { minutes: 60, newDay: "yes" })).status,
   ).toBe(400);
 
+  expect((await ala.campaign(id)).state.lastTimePassed).toBeUndefined();
+  const before = Date.now();
   expect((await gm.request(url, "POST", { minutes: 60 })).status).toBe(200);
+  const { lastTimePassed } = (await ala.campaign(id)).state;
+  expect(lastTimePassed).toMatchObject({ minutes: 60, newDay: false });
+  expect(lastTimePassed?.at).toBeGreaterThanOrEqual(before);
   expect(await (await ala.request(slot)).json()).toMatchObject({
     character: { resources: { ...resources, energy: 4, stamina: 80 } },
   });
@@ -413,6 +418,10 @@ test("the GM passes time to renew resources with limits, reset rage and refill d
   expect(
     (await gm.request(url, "POST", { minutes: 480, newDay: true })).status,
   ).toBe(200);
+  expect((await gm.campaign(id)).state.lastTimePassed).toMatchObject({
+    minutes: 480,
+    newDay: true,
+  });
   expect(await (await ala.request(slot)).json()).toMatchObject({
     character: {
       resources: { health: 10, energy: 4, stamina: 100, preparationPoints: 3 },

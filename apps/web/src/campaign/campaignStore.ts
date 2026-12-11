@@ -396,6 +396,16 @@ export const awardCampaignXp = async (id: string, award: XpAward) => {
   void loadCharacters(view);
 };
 
+/** The GM passes time: the API renews every character's save and remembers it (`lastTimePassed`). */
+export const passCampaignTime = async (
+  id: string,
+  elapsed: { minutes: number; newDay: boolean },
+) => {
+  const view = await campaignApi.passTime(id, elapsed);
+  applyView(view);
+  void loadCharacters(view);
+};
+
 export const replaceCampaignInvite = async (id: string) =>
   applyView(await campaignApi.replaceInvite(id));
 

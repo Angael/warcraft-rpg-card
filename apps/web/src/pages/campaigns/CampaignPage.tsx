@@ -15,6 +15,7 @@
 import {
   type LiveCampaign,
   editCampaignResources,
+  passCampaignTime,
   sendCampaignAction,
 } from "@/campaign/campaignStore";
 import { AwardXpDialog } from "@/campaign/components/AwardXpDialog";
@@ -31,8 +32,19 @@ import { notePath } from "@/campaign/notes/noteActions";
 import { editNotes, useCampaignNotes } from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
+import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
+import { formatTimePassed, timePassedRules } from "@/campaign/renewal/renewal";
 import { useCreatureTemplate } from "@/campaign/useCreatureTemplate";
-import { Button, EmptyState, Group, IconButton, Text, Title, cx } from "@/ui";
+import {
+  Button,
+  EmptyState,
+  Group,
+  IconButton,
+  Text,
+  Title,
+  cx,
+  showToast,
+} from "@/ui";
 import {
   type CampaignAction,
   type CampaignNote,
@@ -46,12 +58,38 @@ import {
   notesForPlayers,
   viewForPlayer,
 } from "@wrpg/campaign";
-import { Eye, EyeOff, Settings, Sparkles, Swords, Users } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Hourglass,
+  Settings,
+  Sparkles,
+  Swords,
+  Users,
+} from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
 import { GmNotes } from "./GmNotes";
 import s from "./campaigns.module.css";
+
+/** The GM passes time for the whole party; a toast sums up what that renewed. */
+const passTime = async (
+  id: string,
+  elapsed: { minutes: number; newDay: boolean },
+): Promise<boolean> => {
+  try {
+    await passCampaignTime(id, elapsed);
+  } catch {
+    return false;
+  }
+  showToast({
+    tone: "success",
+    title: `${formatTimePassed(elapsed)}${elapsed.newDay ? " · nowy dzień" : ""}`,
+    message: `Zasoby postaci odnowione: ${timePassedRules(elapsed).join(", ")}.`,
+  });
+  return true;
+};
 
 type TableSlots = { on: HTMLElement | null; under: HTMLElement | null };
 
@@ -249,13 +287,24 @@ function CampaignContent({
         </div>
         <div className={s.headIcons}>
           {isGm && !preview && view.characters.length ? (
-            <IconButton
-              size={40}
-              tooltip="Przyznaj doświadczenie"
-              onClick={() => setAwarding(true)}
-            >
-              <Sparkles size={18} />
-            </IconButton>
+            <>
+              <TimePassedPopover
+                forParty
+                onPass={(elapsed) => passTime(view.id, elapsed)}
+                trigger={
+                  <IconButton size={40} tooltip="Upływ czasu">
+                    <Hourglass size={18} />
+                  </IconButton>
+                }
+              />
+              <IconButton
+                size={40}
+                tooltip="Przyznaj doświadczenie"
+                onClick={() => setAwarding(true)}
+              >
+                <Sparkles size={18} />
+              </IconButton>
+            </>
           ) : null}
           {/* The same button leaves the preview: it stays where it was. */}
           {isGm || preview ? (

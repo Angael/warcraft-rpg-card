@@ -63,11 +63,21 @@ export interface Combat {
   activeId: string;
 }
 
+/** The GM's last "time passes": the players' sheets name it as the reason their resources came back. */
+export interface TimePassed {
+  minutes: number;
+  newDay: boolean;
+  /** When the GM passed it (ms since the epoch): tells one passing from the next with the same length. */
+  at: number;
+}
+
 export interface CampaignState {
   combat: Combat | null;
   participants: Participant[];
   /** Creatures prepared by the GM. Hidden from players and outside turn order. No characters. */
   bench: Participant[];
+  /** Absent until the GM first passes time. */
+  lastTimePassed?: TimePassed;
 }
 
 /** The participant whose turn began, including a new round with the same active participant. */
