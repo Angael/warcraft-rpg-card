@@ -73,7 +73,7 @@ Players link their characters in a campaign, everyone sees everyone live, and th
 - Flows (saves, creation, level-up, buy book, alchemy, cloud): `*.flow.test.tsx` in vitest, run by `pnpm test`. They mount the whole app in happy-dom with `src/test/renderApp.tsx` (`openApp` again = reload). New flow tests go here.
 - `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`) is only for what needs a real browser: layout, scrolling, drag, hover, chunk loading. `campaign.spec.ts` runs several players against the real API (`apps/api/e2e/server.ts`); set `E2E_PORT` when another worktree uses port 5197.
 - Changing the save format: bump `SAVE_VERSION`; the API refuses (409) saves whose `character.schemaVersion` is older than the stored one and keeps replaced saves in `character_versions` (`apps/api/src/db.ts`).
-- Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
+- Save migration: `domain/save/migrateLegacySave.ts` upgrades saves older than the current version. The app ships as one bundle (no lazy chunks, `vite.config.ts`); don't reintroduce dynamic imports.
 
 ## Deployment
 - `main` auto-deploys to production (Dokploy): whatever lands there goes live.

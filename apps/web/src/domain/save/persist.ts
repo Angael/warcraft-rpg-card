@@ -8,6 +8,8 @@
  */
 import { type Character, createDefaultCharacter } from "@/types/character";
 import type { ResourceLimits } from "@wrpg/campaign";
+import { migrateLegacySave } from "./migrateLegacySave";
+import { storedIdentityId } from "./migrations/identityId";
 import {
   SAVE_VERSION,
   type SaveV8,
@@ -39,7 +41,6 @@ export const normalizeStoredCharacterIdentity = async <
   if (!hasLegacyId || (summary.schemaVersion ?? 1) >= SAVE_VERSION) {
     return { ...summary, raceId, classId };
   }
-  const { storedIdentityId } = await import("./migrations/identityId");
   return {
     ...summary,
     raceId:
@@ -148,7 +149,6 @@ export const parseStoredCharacterAsync = async (
   options: ParseOptions = {},
 ): Promise<Character | null> => {
   if (!needsStoredCharacterMigration(value)) return parseStoredCharacter(value);
-  const { migrateLegacySave } = await import("./migrateLegacySave");
   const result = migrateLegacySave(value, options);
   if (result?.migratedV1) options.onMigrated?.(result.character);
   return result?.character ?? null;

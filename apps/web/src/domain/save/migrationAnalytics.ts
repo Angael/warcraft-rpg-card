@@ -12,6 +12,7 @@ import type {
  * Keep out: save text. Only counts, schema versions, level, class and path
  * (known ids only, through ./analyticsSafe.ts) are sent.
  */
+import { toKnownId, toSafeCount } from "./analyticsSafe";
 
 /** Report item counts per kind (analytics and the notice). */
 const countReportKinds = (
@@ -26,7 +27,6 @@ export const trackSaveMigration = async (
   character: Character,
   source: "local" | "cloud" | "file",
 ) => {
-  const { toKnownId, toSafeCount } = await import("./analyticsSafe");
   const counts = countReportKinds(character.migration?.report ?? []);
   analytics.track("save_migrated", {
     from_version: 1,
