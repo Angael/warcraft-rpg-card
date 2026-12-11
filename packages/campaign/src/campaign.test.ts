@@ -13,6 +13,7 @@ import {
   startedTurn,
   stateForPlayers,
   syncCharacters,
+  turnStartedBy,
   turnsUntil,
   viewForPlayer,
 } from "./index.ts";
@@ -576,7 +577,8 @@ test("starting a turn clears only the incoming participant's spent time", () => 
     type: "setRound",
     round: 2,
   });
-  assert.equal("turnSpent" in of(corrected, "c"), false);
+  // Correcting the round counter starts nobody's turn.
+  assert.equal(of(corrected, "c").turnSpent, 2);
   assert.equal(of(corrected, "b").turnSpent, 1);
 });
 
@@ -611,6 +613,10 @@ test("startedTurn detects combat start, a new active participant and a new round
     "a",
   );
   assert.equal(startedTurn(started, run(started, { type: "endCombat" })), null);
+  const setRound = { type: "setRound", round: 2 } as const;
+  assert.equal(turnStartedBy(started, setRound, run(started, setRound)), null);
+  const next = { type: "endTurn", round: 1, activeId: "a" } as const;
+  assert.equal(turnStartedBy(started, next, run(started, next)), "b");
 });
 
 test("parses ability use and spent time in half turns", () => {

@@ -21,7 +21,7 @@ export type CampaignAction =
   | { type: "endCombat" }
   /** `round` and `activeId` say which turn ends, so two people clicking at once end it only once. */
   | { type: "endTurn"; round: number; activeId: string }
-  /** Changes the round without ending the active participant's turn. */
+  /** Corrects the counter alone: statuses, cooldowns, turn time and resources stay as they are. */
   | { type: "setRound"; round: number }
   | { type: "setTurn"; participantId: string }
   | {
@@ -295,6 +295,17 @@ export const isAllowed = (
   return false;
 };
 
+/**
+ * Whose turn the action began: the fight started, the turn passed on, or a new round came back to the
+ * same participant. A GM correcting the round counter starts nobody's turn.
+ */
+export const turnStartedBy = (
+  state: CampaignState,
+  action: CampaignAction,
+  next: CampaignState,
+): string | null =>
+  action.type === "setRound" ? null : startedTurn(state, next);
+
 const withTurnSpent = (
   participant: Participant,
   spent: number,
@@ -314,7 +325,7 @@ export const applyAction = (
   newId: () => string,
 ): CampaignState => {
   const next = reduceAction(state, action, newId);
-  const id = startedTurn(state, next);
+  const id = turnStartedBy(state, action, next);
   if (
     id === null ||
     !next.participants.some((p) => p.id === id && p.turnSpent !== undefined)
