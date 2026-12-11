@@ -264,6 +264,14 @@ const data: ClassFile = {
             Zasięg: "6",
             Szansa: "pewne",
           },
+          mechanicsCurated: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 5,
+              },
+            ],
+          },
           mechanics: {
             range: {
               base: 6,

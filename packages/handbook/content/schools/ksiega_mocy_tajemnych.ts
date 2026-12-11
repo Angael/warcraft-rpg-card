@@ -169,6 +169,14 @@ const data: SchoolFile = {
         Szansa: "UM + 5",
         Zasięg: "8+1/20 INT",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
+      },
       mechanics: {
         range: {
           base: 8,
@@ -274,6 +282,11 @@ const data: SchoolFile = {
         Koszt: "3 Energii",
         Szansa: "UM + 10 (x2) / pewne",
       },
+      mechanicsCurated: {
+        castTime: {
+          turns: 2,
+        },
+      },
       mechanics: {
         cost: [
           {
@@ -300,6 +313,17 @@ const data: SchoolFile = {
           "do początku tury celu tarczy / do początku tury maga",
         Zasięg: "10+1/10 INT",
         Szansa: "UM",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 2,
+          },
+        ],
+        castTime: {
+          free: true,
+        },
       },
       mechanics: {
         range: {
@@ -486,6 +510,12 @@ const data: SchoolFile = {
         Koszt: "brak",
         Szansa: "UM",
       },
+      mechanicsCurated: {
+        cooldown: {
+          every: 1,
+          unit: "hour",
+        },
+      },
       mechanics: {
         cost: [],
         castTime: {
@@ -523,6 +553,14 @@ const data: SchoolFile = {
         "Koszt (Stopień 3)":
           "10 Energii + 1 Kryształ Magiczny (otwarcie) oraz 3 Energii za każdą istotę przechodzącą przez Portal",
         "Modyfikator do testu na Koncentrację (Stopień 3)": "-15",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 4,
+          },
+        ],
       },
       mechanics: {
         range: {

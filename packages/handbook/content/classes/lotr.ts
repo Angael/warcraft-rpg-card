@@ -364,6 +364,9 @@ const data: ClassFile = {
           classId: "class:lotr",
           level: 15,
           activation: "aktywna",
+          mechanicsCurated: {
+            cost: [],
+          },
         },
         {
           id: "talent:lotr:15:grupowe_ukrycie",

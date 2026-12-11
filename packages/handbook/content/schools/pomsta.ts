@@ -401,6 +401,14 @@ const data: SchoolFile = {
         Koszt: "4 Energii + 1 Energii w początku kolejnych tur podtrzymania",
         Szansa: "UM + 10",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 4,
+          },
+        ],
+      },
       mechanics: {
         castTime: {
           turns: 0.5,
@@ -442,6 +450,25 @@ const data: SchoolFile = {
         "Koszt (Etap 2)": "brak",
         "Szansa (Etap 2)":
           "UM [4 rzuty – każdy osobny na trafienie dla poszczególnych pocisków]",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "vengeance",
+            amount: 3,
+          },
+          {
+            resource: "energy",
+            amount: 6,
+          },
+          {
+            resource: "stamina",
+            amount: 2,
+          },
+        ],
+        castTime: {
+          turns: 0.5,
+        },
       },
       mechanics: {
         cooldown: {

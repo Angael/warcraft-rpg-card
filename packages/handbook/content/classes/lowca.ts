@@ -384,6 +384,14 @@ const data: ClassFile = {
             Koszt: "2 Energii lub 1 Kondycji",
             Szansa: "pewne",
           },
+          mechanicsCurated: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 2,
+              },
+            ],
+          },
           mechanics: {
             castTime: {
               free: true,

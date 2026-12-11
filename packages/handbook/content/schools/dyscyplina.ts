@@ -54,6 +54,9 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["CHA >= 30"],
       puCost: 0,
+      mechanicsCurated: {
+        cost: [],
+      },
       mechanics: {
         cooldown: {
           every: 1,
@@ -290,6 +293,14 @@ const data: SchoolFile = {
         "Czas rzucania": "darmowe",
         Koszt: "4 Energii (Pokuta) / 2 Energii (Porażenie)",
         Szansa: "UM + 10",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 4,
+          },
+        ],
       },
       mechanics: {
         castTime: {

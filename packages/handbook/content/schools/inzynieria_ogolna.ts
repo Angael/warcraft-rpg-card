@@ -148,6 +148,17 @@ const data: SchoolFile = {
         Koszt: "wstrzymuje bazową regenerację energii, 1 Złom",
         Szansa: "Majsterkowanie + 20",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "scrap",
+            amount: 1,
+          },
+        ],
+        castTime: {
+          minutes: 60,
+        },
+      },
     },
     {
       id: "ability:inzynieria_ogolna:wiekszy_zlom",

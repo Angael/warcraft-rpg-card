@@ -257,6 +257,14 @@ const data: SchoolFile = {
         Koszt: "5 Gniewu (broń dwuręczna)/ 3 Gniewu (broń jednoręczna)",
         Szansa: "pewne",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "rage",
+            amount: 5,
+          },
+        ],
+      },
       mechanics: {
         castTime: {
           turns: 0.5,

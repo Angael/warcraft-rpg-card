@@ -58,6 +58,7 @@ const UNIT_FORMS: Record<TimeUnit, [string, string, string]> = {
   minute: ["minutę", "minuty", "minut"],
   hour: ["godzinę", "godziny", "godzin"],
   day: ["dzień", "dni", "dni"],
+  fight: ["walkę", "walki", "walk"],
 };
 
 /** One mechanic as the handbook would print it ("1 Energii", "raz na 5 tur", "0,5 tury"). */

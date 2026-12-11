@@ -26,6 +26,14 @@ const data: SchoolFile = {
         Odnowienie: "raz na turę",
       },
       circle: 1,
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 1,
+          },
+        ],
+      },
       mechanics: {
         castTime: {
           free: true,
@@ -261,6 +269,11 @@ const data: SchoolFile = {
         Szansa: "„Koncentracja” + 30 / pewne",
       },
       puCost: 0,
+      mechanicsCurated: {
+        castTime: {
+          minutes: 15,
+        },
+      },
       mechanics: {
         cost: [
           {

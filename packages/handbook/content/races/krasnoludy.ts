@@ -216,6 +216,9 @@ const data: RaceFile = {
             "Czas rzucania": "darmowe",
             Odnowienie: "raz na godzinę",
           },
+          mechanicsCurated: {
+            cost: [],
+          },
           mechanics: {
             castTime: {
               free: true,

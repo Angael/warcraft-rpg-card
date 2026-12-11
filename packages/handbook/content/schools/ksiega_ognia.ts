@@ -205,6 +205,9 @@ const data: SchoolFile = {
         "Szansa (aktywacji stanu)": "pewne",
         "Szansa (Ognistego Pocisku)": "UM+10",
       },
+      mechanicsCurated: {
+        cost: [],
+      },
       mechanics: {
         castTime: {
           turns: 1,
@@ -337,6 +340,18 @@ const data: SchoolFile = {
         Koszt:
           "6 Energii, 1 Punkt Przygotowania (aktywacja) / 3 Energii (podtrzymywanie)",
         Szansa: "UM-15",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 6,
+          },
+          {
+            resource: "preparation",
+            amount: 1,
+          },
+        ],
       },
       mechanics: {
         castTime: {

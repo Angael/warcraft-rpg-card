@@ -161,6 +161,14 @@ const data: SchoolFile = {
         Zasięg: "6+1/20 SPT",
         Szansa: "UM + 10",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "health",
+            amount: 2,
+          },
+        ],
+      },
       mechanics: {
         range: {
           base: 6,
@@ -300,6 +308,11 @@ const data: SchoolFile = {
         Koszt: "8 Energii",
         Szansa: "pewne / 3x rzut na UM",
       },
+      mechanicsCurated: {
+        castTime: {
+          minutes: 10,
+        },
+      },
       mechanics: {
         cost: [
           {
@@ -335,6 +348,12 @@ const data: SchoolFile = {
         Koszt: "8 Energii",
         Zasięg: "6+1/20 SPT",
         Szansa: "UM",
+      },
+      mechanicsCurated: {
+        cooldown: {
+          every: 1,
+          unit: "hour",
+        },
       },
       mechanics: {
         cost: [
@@ -448,6 +467,12 @@ const data: SchoolFile = {
         "Czas rzucania": "darmowe",
         Koszt: "4 Energii",
         Szansa: "UM",
+      },
+      mechanicsCurated: {
+        cooldown: {
+          every: 1,
+          unit: "hour",
+        },
       },
       mechanics: {
         cost: [

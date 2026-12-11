@@ -62,6 +62,11 @@ const data: SchoolFile = {
         Zasięg: "10+1/10 INT",
         Szansa: "UM+10",
       },
+      mechanicsCurated: {
+        castTime: {
+          free: true,
+        },
+      },
       mechanics: {
         cost: [
           {
@@ -240,6 +245,14 @@ const data: SchoolFile = {
         Koszt: "2 Energii (za każdy cel)",
         Zasięg: "7+1/10 INT",
         Szansa: "UM+5",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 2,
+          },
+        ],
       },
       mechanics: {
         range: {

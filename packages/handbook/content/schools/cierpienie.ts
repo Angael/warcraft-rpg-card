@@ -183,6 +183,12 @@ const data: SchoolFile = {
         "Czas rzucania (Użycie)": "0,5 tury",
         "Szansa (Użycie)": "pewne",
       },
+      mechanicsCurated: {
+        cost: [],
+        castTime: {
+          minutes: 60,
+        },
+      },
     },
     {
       id: "ability:cierpienie:niestabilne_cierpienie",

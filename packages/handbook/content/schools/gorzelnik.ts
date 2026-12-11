@@ -123,6 +123,14 @@ const data: SchoolFile = {
         Koszt: "3 Energii, 0,15 litra gorzałki",
         Szansa: "UM + 10",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
+      },
       mechanics: {
         castTime: {
           turns: 0.5,
@@ -152,6 +160,14 @@ const data: SchoolFile = {
         Zasięg: "6",
         Koszt: "1 Energii, 0,2 litra gorzałki",
         Szansa: "UM + 15",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 1,
+          },
+        ],
       },
       mechanics: {
         range: {
@@ -313,6 +329,18 @@ const data: SchoolFile = {
         "Czas rzucania": "darmowe",
         Szansa: "pewne",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 1,
+          },
+          {
+            resource: "stamina",
+            amount: 1,
+          },
+        ],
+      },
       mechanics: {
         castTime: {
           free: true,
@@ -342,6 +370,14 @@ const data: SchoolFile = {
         Koszt: "2 Energii, 0,15 litra gorzałki",
         "Czas rzucania": "0,5 tury",
         Szansa: "WS + MBB + 10",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 2,
+          },
+        ],
       },
       mechanics: {
         castTime: {
@@ -413,6 +449,14 @@ const data: SchoolFile = {
         "Czas rzucania": "1 tura",
         Koszt: "2 Energii, 0,4 litra gorzałki",
         Szansa: "Sztuki Walki + 10",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 2,
+          },
+        ],
       },
       mechanics: {
         castTime: {

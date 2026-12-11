@@ -145,7 +145,7 @@ export const CHARACTERISTICS = [
   "PER",
 ] as const;
 export type Characteristic = (typeof CHARACTERISTICS)[number];
-export type TimeUnit = "turn" | "minute" | "hour" | "day";
+export type TimeUnit = "turn" | "minute" | "hour" | "day" | "fight";
 
 export interface ResourceCost {
   resource: ResourceId;

@@ -417,6 +417,11 @@ const data: PathFile = {
             "Czas rzucania": "darmowa/reakcja",
             Szansa: "pewne",
           },
+          mechanicsCurated: {
+            castTime: {
+              free: true,
+            },
+          },
           mechanics: {
             cost: [
               {

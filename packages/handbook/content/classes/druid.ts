@@ -380,6 +380,9 @@ const data: ClassFile = {
             Szansa: "pewne",
             Odnowienie: "raz na minutę",
           },
+          mechanicsCurated: {
+            cost: [],
+          },
           mechanics: {
             castTime: {
               free: true,

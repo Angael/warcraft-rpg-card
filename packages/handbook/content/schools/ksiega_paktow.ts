@@ -351,6 +351,11 @@ const data: SchoolFile = {
         Zasięg: "10+1/20 INT",
         Szansa: "91%",
       },
+      mechanicsCurated: {
+        castTime: {
+          turns: 1,
+        },
+      },
       mechanics: {
         cost: [
           {

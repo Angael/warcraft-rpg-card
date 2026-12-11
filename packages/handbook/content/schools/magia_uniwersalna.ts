@@ -176,6 +176,14 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Szansa: "UM + 10",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 1,
+          },
+        ],
+      },
       mechanics: {
         castTime: {
           turns: 0.5,
@@ -232,6 +240,14 @@ const data: SchoolFile = {
         Zasięg: "8+1/20 INT",
         Szansa: "UM + 10",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 2,
+          },
+        ],
+      },
       mechanics: {
         range: {
           base: 8,
@@ -271,6 +287,14 @@ const data: SchoolFile = {
         Zasięg: "5 j.",
         Szansa: "pewne",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "preparation",
+            amount: 1,
+          },
+        ],
+      },
       mechanics: {
         range: {
           base: 5,
@@ -295,6 +319,9 @@ const data: SchoolFile = {
           "wstrzymuje bazową regenerację energii na czas rzucania zdolności",
         Zasięg: "5 j.",
         Szansa: "pewne",
+      },
+      mechanicsCurated: {
+        cost: [],
       },
       mechanics: {
         range: {
@@ -393,6 +420,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
         Koszt: "2 kryształy magiczne, wstrzymuje regenerację Energii.",
       },
+      mechanicsCurated: {
+        cost: [],
+        castTime: {
+          minutes: 120,
+        },
+      },
     },
     {
       id: "ability:magia_uniwersalna:utworzenie_krysztalu_many",
@@ -406,6 +439,9 @@ const data: SchoolFile = {
         "Czas rzucania": "5 minut",
         Szansa: "pewne",
         Koszt: "wstrzymuje regenerację Energii.",
+      },
+      mechanicsCurated: {
+        cost: [],
       },
       mechanics: {
         castTime: {

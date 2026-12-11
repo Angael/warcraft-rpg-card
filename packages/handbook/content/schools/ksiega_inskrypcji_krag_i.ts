@@ -37,6 +37,9 @@ const data: SchoolFile = {
       fields: {
         Składniki: "Arkusz, 1 pył magiczny",
       },
+      mechanicsCurated: {
+        cost: [],
+      },
     },
     {
       id: "ability:ksiega_inskrypcji:zwoj_zakletej_energii_magicznej",
@@ -49,6 +52,12 @@ const data: SchoolFile = {
       fields: {
         Składniki: "Arkusz, 1 pył magiczny",
       },
+      mechanicsCurated: {
+        cost: [],
+        castTime: {
+          turns: 0.5,
+        },
+      },
     },
     {
       id: "ability:ksiega_inskrypcji:zwoj_magicznego_swiatla",
@@ -60,6 +69,12 @@ const data: SchoolFile = {
       puCost: 1,
       fields: {
         Składniki: "Arkusz, 1 pył magiczny",
+      },
+      mechanicsCurated: {
+        cost: [],
+        castTime: {
+          turns: 0.5,
+        },
       },
     },
   ],

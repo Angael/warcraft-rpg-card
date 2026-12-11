@@ -322,6 +322,11 @@ const data: SchoolFile = {
         Koszt: "8 Gniewu",
         Szansa: "pewne",
       },
+      mechanicsCurated: {
+        castTime: {
+          turns: 0.5,
+        },
+      },
       mechanics: {
         cost: [
           {
@@ -370,6 +375,14 @@ const data: SchoolFile = {
         "Czas rzucania": "1 tura",
         Koszt: "4 Gniewu (za każdą turę)",
         Szansa: "WS + MBB (wstęp i za każdą turę podtrzymania)",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "rage",
+            amount: 4,
+          },
+        ],
       },
       mechanics: {
         castTime: {

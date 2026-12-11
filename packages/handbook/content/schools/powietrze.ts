@@ -318,6 +318,17 @@ const data: SchoolFile = {
         Zasięg: "10+1/10 PER",
         Szansa: "UM + 10",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 6,
+          },
+        ],
+        castTime: {
+          turns: 1,
+        },
+      },
       mechanics: {
         range: {
           base: 10,
@@ -374,6 +385,14 @@ const data: SchoolFile = {
           "ustawia Energię na 0 na cały czas rzucania zdolności, 2 Punkty Przygotowania",
         Zasięg: "10 km",
         Szansa: "pewne",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "preparation",
+            amount: 2,
+          },
+        ],
       },
       mechanics: {
         castTime: {
@@ -592,6 +611,9 @@ const data: SchoolFile = {
         Typ: "stan",
         "Czas rzucania": "0,5 tury",
         Szansa: "pewne",
+      },
+      mechanicsCurated: {
+        cost: [],
       },
       mechanics: {
         castTime: {

@@ -94,6 +94,13 @@ const data: RaceFile = {
             Szansa: "pewne",
             Odnowienie: "raz na 2 tury, 3 razy na dzień",
           },
+          mechanicsCurated: {
+            cost: [],
+            cooldown: {
+              every: 2,
+              unit: "turn",
+            },
+          },
           mechanics: {
             range: {
               base: 10,
@@ -167,6 +174,13 @@ const data: RaceFile = {
             Szansa: "pewne",
             Odnowienie: "raz na 2 tury, 3 razy na dzień",
           },
+          mechanicsCurated: {
+            cost: [],
+            cooldown: {
+              every: 2,
+              unit: "turn",
+            },
+          },
           mechanics: {
             range: {
               base: 10,
@@ -238,6 +252,12 @@ const data: RaceFile = {
             Koszt: "2 Energii",
             Szansa: "„Ukrycie”+20",
             Odnowienie: "raz na godzinę, 3 razy dziennie",
+          },
+          mechanicsCurated: {
+            cooldown: {
+              every: 1,
+              unit: "hour",
+            },
           },
           mechanics: {
             cost: [
