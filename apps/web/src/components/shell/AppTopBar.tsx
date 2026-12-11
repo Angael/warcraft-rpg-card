@@ -9,6 +9,7 @@
  * ResourceStrip (health/energy/stamina; tap opens the sidebar bottom sheet in SheetView).
  * Also publishes `--app-sticky-top` (bar bottom edge + its margin) so sticky elements sit right under it
  * without shifting when they start sticking.
+ * On the sheet the right side also holds the "Helpery" button (HelpersButton), on every width.
  * Use in: App only.
  * Keep out: handbook imports (initial bundle) and per-page actions.
  */
@@ -21,6 +22,7 @@ import {
   useOwnPlace,
 } from "@/campaign/ownCampaign";
 import { RenewalOverlay } from "@/campaign/renewal/RenewalOverlay";
+import { HelpersButton } from "@/components/helpers/HelpersButton";
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useMediaQuery } from "@/lib/useMediaQuery";
@@ -198,6 +200,7 @@ export function AppTopBar() {
           {isCreated && !hasTabs && !runsThis && pathname !== "/create" ? (
             <SheetLink />
           ) : null}
+          {onSheet ? <HelpersButton /> : null}
           <QuickFindTrigger
             compact={!wideSearch}
             label="Szukaj…"

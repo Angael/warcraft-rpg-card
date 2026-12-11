@@ -2,10 +2,8 @@
   --page-pad: 16px;
   min-height: 100vh;
   padding: var(--page-pad);
-}
-
-.pageBg[data-has-helpers="true"] {
-  padding-bottom: max(120px, calc(env(safe-area-inset-bottom) + 120px));
+  /* The fight's TurnDock (bottom right) never hides the last row of the page: it publishes --turn-dock-space. */
+  padding-bottom: calc(var(--page-pad) + var(--turn-dock-space, 0px));
 }
 
 .rootShell {
@@ -35,21 +33,19 @@
     --page-pad: 12px;
   }
 
-  /* mobile bottom tab bar (SheetTabBar, the sheet's routes) */
+  /* mobile bottom tab bar (SheetTabBar, the sheet's routes), with the PU card and the TurnDock stacked above it */
   .pageBg[data-has-tabbar="true"] {
-    padding-bottom: calc(
+    /* Room the bar takes, for things pinned above it (TurnDock). */
+    --tabbar-space: calc(
       var(--sheet-tabbar-h, 60px) +
-      env(safe-area-inset-bottom) +
-      16px
+      env(safe-area-inset-bottom)
     );
-  }
-
-  /* sheet: bottom tab bar + helpers FAB above it */
-  .pageBg[data-has-helpers="true"] {
     padding-bottom: calc(
       var(--sheet-tabbar-h, 60px) +
       env(safe-area-inset-bottom) +
-      72px
+      16px +
+      var(--turn-dock-space, 0px) +
+      var(--pu-dock-space, 0px)
     );
   }
 

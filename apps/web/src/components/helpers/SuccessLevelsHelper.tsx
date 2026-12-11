@@ -1,6 +1,6 @@
 /**
  * Why: keep the success-level calculator isolated from the helpers panel shell.
- * Use from: FloatingHelpers.
+ * Use from: HelpersButton.
  * Keep out: panel visibility and unrelated helper utilities.
  */
 import { NumberInput, Text } from "@/ui";

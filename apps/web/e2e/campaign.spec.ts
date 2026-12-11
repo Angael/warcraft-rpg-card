@@ -7,6 +7,8 @@ import {
   bench,
   button,
   campaignName,
+  dock,
+  dockQueue,
   joinCampaign,
   row,
   sali,
@@ -129,11 +131,14 @@ test("a GM runs a fight for two players", async ({
   await player.goto("/wiki");
   await player.getByRole("link", { name: "Tura: Ork" }).click();
   await expect(player).toHaveURL(/\/battle$/);
-  // Battle mode has the whole fight: the order with the active one first, the player's statuses, their turn.
-  const fight = player.getByRole("region", { name: "Walka" });
-  await expectOrder(table(player), ["Ork", sali, zhaara]);
+  // The dock has the fight: whose turn, the round, the order with the active one first (unfolded), their turn.
+  // Battle mode keeps the player's own statuses.
+  const fight = dock(player);
+  const mine = player.getByRole("region", { name: "Twoje statusy" });
+  await button(fight, "Pokaż kolejność").click();
+  await expectOrder(dockQueue(player), ["Ork", sali, zhaara]);
   await expect(fight).toContainText("Runda 1, potem ty");
-  await expect(fight).toContainText("Ogłuszenie");
+  await expect(mine).toContainText("Ogłuszenie");
   await gm.getByRole("button", { name: "Zakończ turę" }).click();
   await expect(fight).toContainText("Twoja tura");
   await player.screenshot({
@@ -141,7 +146,7 @@ test("a GM runs a fight for two players", async ({
     path: testInfo.outputPath("fight.png"),
   });
   await fight.getByRole("button", { name: "Zakończ turę" }).click();
-  await expect(fight).toContainText("Minęło: Ogłuszenie");
+  await expect(mine).toContainText("Minęło: Ogłuszenie");
   await button(player, `${zhaara}: pokaż kartę`).click();
   await expect(player.getByRole("dialog", { name: zhaara })).toBeVisible();
   await player.keyboard.press("Escape");
@@ -480,7 +485,10 @@ test("the GM corrects the round without touching statuses", async ({
   await gm.getByRole("textbox", { name: "Runda" }).click();
   await gm.keyboard.type("5");
   await gm.keyboard.press("Enter");
-  await expect(player.getByText("Runda 5", { exact: true })).toBeVisible();
+  await expect(
+    player.getByRole("main").getByText("Runda 5", { exact: true }),
+  ).toBeVisible();
+  await expect(dock(player)).toContainText("Runda 5");
   await expect(status).toHaveText(before ?? "");
 });
 
