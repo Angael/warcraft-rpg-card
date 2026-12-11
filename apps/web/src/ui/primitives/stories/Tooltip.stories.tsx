@@ -79,7 +79,7 @@ export const RichPreview: Story = {
     maxHeight: 280,
     content: (
       <Stack gap="xs">
-        <Text size="xs" uppercase weight="bold" color="muted">
+        <Text size="xs" weight="semibold" color="muted">
           Rasa
         </Text>
         <Text weight="bold" size="lg">

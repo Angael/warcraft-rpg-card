@@ -144,10 +144,8 @@ export const Badges: Story = {
         ))}
       </Group>
       <Group gap="xs">
-        <Badge uppercase={false} tone="info">
-          Zdolność
-        </Badge>
-        <Badge uppercase={false} variant="outline" tone="neutral">
+        <Badge tone="info">Zdolność</Badge>
+        <Badge variant="outline" tone="neutral">
           2k6+3
         </Badge>
       </Group>

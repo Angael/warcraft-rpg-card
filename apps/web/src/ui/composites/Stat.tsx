@@ -43,8 +43,7 @@ export function Stat({
     <Text
       as="span"
       size="xs"
-      weight="bold"
-      uppercase
+      weight="semibold"
       className={cx(s.label, hint ? s.hinted : undefined)}
       tabIndex={hint ? 0 : undefined}
     >

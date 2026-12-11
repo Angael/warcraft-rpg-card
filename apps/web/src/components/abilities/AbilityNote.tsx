@@ -59,7 +59,7 @@ export function AbilityNote({
       <Group gap={6} justify="space-between" wrap="nowrap">
         <Group gap={6} wrap="nowrap" className={s.label}>
           <StickyNote size={13} aria-hidden />
-          <Text as="span" size="xs" weight="semibold" uppercase>
+          <Text as="span" size="xs" weight="semibold">
             Notatka
           </Text>
         </Group>

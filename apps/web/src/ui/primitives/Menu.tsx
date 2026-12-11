@@ -194,15 +194,13 @@ export function MenuItem({
 /** Names the items below it, or states a fact about them (the signed-in account). */
 export function MenuLabel({
   leftSection,
-  uppercase = true,
   children,
 }: {
   leftSection?: ReactNode;
-  uppercase?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className={cx(s.label, uppercase && s.uppercase)}>
+    <div className={s.label}>
       {leftSection ? <span className={s.section}>{leftSection}</span> : null}
       <span className={s.labelText}>{children}</span>
     </div>

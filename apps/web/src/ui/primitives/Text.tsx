@@ -3,7 +3,7 @@
  * parent (size, weight, colour, line height), and every prop you set cascades to its children. So a bare
  * `<Text as="span">` inside a sentence matches the sentence, and `<Text size="sm" color="muted">` around a
  * block styles everything inside it.
- * Props are the plain names you'd guess: as, size, weight, color, align, uppercase, truncate, lineClamp.
+ * Props are the plain names you'd guess: as, size, weight, color, align, truncate, lineClamp.
  * Anything else (width, letter-spacing, line-height tweaks…) goes in `style` or a CSS-module class; a
  * className always wins over the props (zero-specificity CSS).
  * Use in: all copy. Headings: Title order={1..6}. Keyboard keys: Kbd.
@@ -25,7 +25,6 @@ export type TextProps = Omit<HTMLAttributes<HTMLElement>, "color"> & {
   /** Semantic colour (ink level or tone). Unset: inherited. */
   color?: TextColor;
   align?: "left" | "center" | "right";
-  uppercase?: boolean;
   /** One line, cut with an ellipsis. */
   truncate?: boolean;
   /** Cut after N lines with an ellipsis. */
@@ -41,7 +40,6 @@ export function Text({
   weight,
   color,
   align,
-  uppercase,
   truncate,
   lineClamp,
   className,
@@ -58,7 +56,6 @@ export function Text({
         weight && s[`weight-${weight}`],
         color && s[`color-${color}`],
         align && s[`align-${align}`],
-        uppercase && s.uppercase,
         truncate && s.truncate,
         lineClamp ? s.clamp : null,
         className,

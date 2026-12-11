@@ -148,7 +148,7 @@ export function AbilityDetail({
         </Badge>
         {offer && (!canBuy || buyAnyway) ? (
           // generalPrice means something only while it can be bought.
-          <Badge variant="outline" tone="neutral" uppercase={false}>
+          <Badge variant="outline" tone="neutral">
             {canBuy ? priceLabel(offer) : `${formatPu(offer.price)} PU`}
           </Badge>
         ) : null}

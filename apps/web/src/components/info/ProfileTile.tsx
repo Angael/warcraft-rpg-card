@@ -146,7 +146,7 @@ export function ProfileTile() {
               <Stack gap="md">
                 {stories.map(([label, text]) => (
                   <div key={label}>
-                    <Text size="xs" weight="bold" uppercase color="muted">
+                    <Text size="xs" weight="semibold" color="muted">
                       {label}
                     </Text>
                     <Text size="sm" className={s.storyText}>

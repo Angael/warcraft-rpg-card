@@ -140,7 +140,7 @@ export const MasterDetail: Story = {
           selected ? (
             <Card padding="lg">
               <Stack gap="sm">
-                <Text size="xs" weight="bold" uppercase color="success">
+                <Text size="xs" weight="bold" color="success">
                   {selected.category}
                 </Text>
                 <Title order={2}>{selected.name}</Title>

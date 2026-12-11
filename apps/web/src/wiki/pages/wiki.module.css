@@ -187,9 +187,7 @@
   gap: 0 8px;
   margin: 12px 0 2px;
   font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--wk-muted);
 }
 .groupTitle + .subgroupTitle {

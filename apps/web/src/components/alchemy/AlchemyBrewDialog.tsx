@@ -54,7 +54,7 @@ export function AlchemyBrewDialog({
     >
       <Stack gap="sm">
         <Stack gap={6}>
-          <Text size="xs" weight="bold" uppercase color="muted">
+          <Text size="xs" weight="semibold" color="muted">
             Wymagane składniki
           </Text>
           {ingredients.map(({ id, name, amount, available }) => {

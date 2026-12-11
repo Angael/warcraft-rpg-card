@@ -126,7 +126,6 @@ export const AbilityList = memo(function AbilityList({
                 size={isBattleMode ? "sm" : "lg"}
                 color="muted"
                 align={isBattleMode ? "left" : "center"}
-                uppercase
                 style={{
                   marginTop: isBattleMode ? 0 : "var(--sp-md)",
                   letterSpacing: "0.05em",

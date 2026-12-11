@@ -51,7 +51,7 @@ const WIDTH: Record<TooltipSize, number | undefined> = {
 };
 
 export interface TooltipBodyProps {
-  /** Small uppercase line above the title (kind, category). */
+  /** Small muted line above the title (kind, category). */
   kicker?: ReactNode;
   title?: ReactNode;
   /** Right side of the header: a badge, cost, value. */
