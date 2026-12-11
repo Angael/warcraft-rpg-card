@@ -7,14 +7,15 @@
   bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
 }
 
-/* Tablets/phones: above the bottom tab bar, level with the Helpery FAB (Helpers.module.css). */
+/* Tablets/phones: above the bottom tab bar, and above the fight's TurnDock (--turn-dock-space) when there is one. */
 @media (max-width: 992px) {
   .anchor {
     left: max(12px, calc(env(safe-area-inset-left) + 8px));
     bottom: calc(
       var(--sheet-tabbar-h, 60px) +
       env(safe-area-inset-bottom) +
-      10px
+      10px +
+      var(--turn-dock-space, 0px)
     );
   }
 }
@@ -25,7 +26,8 @@
     bottom: calc(
       var(--sheet-tabbar-h, 60px) +
       env(safe-area-inset-bottom) +
-      8px
+      8px +
+      var(--turn-dock-space, 0px)
     );
   }
 }

@@ -1,6 +1,6 @@
 /**
  * Why: keep quick arithmetic parsing and display local to the sum helper.
- * Use from: FloatingHelpers.
+ * Use from: HelpersButton.
  * Keep out: parentheses, decimals, multiplication, division, percentages, and panel shell behavior.
  */
 import { Button, Text, Textarea } from "@/ui";

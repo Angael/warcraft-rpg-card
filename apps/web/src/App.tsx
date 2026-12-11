@@ -9,9 +9,9 @@
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
  */
 import { useCampaignList } from "@/campaign/campaignStore";
+import { TurnDock } from "@/campaign/components/TurnDock";
 import { useOwnPlace } from "@/campaign/ownCampaign";
 import { readPendingInvite } from "@/campaign/pendingInvite";
-import { FloatingHelpers } from "@/components/helpers/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { OwnerBanner } from "@/components/shell/OwnerBanner";
@@ -93,7 +93,7 @@ function AppFrame() {
   const location = useLocation();
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const isSheetRoute = SHEET_PATHS.includes(location.pathname);
-  const showHelpers = isSheetRoute && isCreated;
+  const onSheet = isSheetRoute && isCreated;
   const { summary } = useOwnPlace();
   const { list } = useCampaignList();
   // A player's party is a tab of the sheet, and a GM's campaign has tabs of its own.
@@ -108,8 +108,7 @@ function AppFrame() {
   return (
     <div
       className={classes.pageBg}
-      data-has-helpers={showHelpers}
-      data-has-tabbar={showHelpers || hasCampaignTabs || false}
+      data-has-tabbar={onSheet || hasCampaignTabs || false}
     >
       <div className={classes.rootShell}>
         <AppTopBar />
@@ -160,7 +159,7 @@ function AppFrame() {
         </Routes>
 
         <NoteEditorModal />
-        {showHelpers ? <FloatingHelpers /> : null}
+        <TurnDock />
         <QuickFindHost />
         {summary?.role === "player" ? (
           <NewHandout key={summary.id} campaignId={summary.id} />

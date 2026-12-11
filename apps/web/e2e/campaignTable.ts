@@ -43,6 +43,12 @@ async function join(
 
 export const table = (page: Page) =>
   page.getByRole("list", { name: "Kolejność" });
+/** The fight's dock (TurnDock), on every page of a player in a fight. */
+export const dock = (page: Page) =>
+  page.getByRole("complementary", { name: "Walka" });
+/** The dock's order of play; it unfolds with its toggle. */
+export const dockQueue = (page: Page) =>
+  page.getByRole("list", { name: "Kolejka" });
 export const bench = (page: Page) =>
   page.getByRole("list", { name: "Pod stołem" });
 export const row = (list: Locator, name: string) =>

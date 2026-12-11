@@ -1,6 +1,6 @@
 /**
  * Why: keep short-lived note editing and debounced persistence in one helper.
- * Use from: FloatingHelpers.
+ * Use from: HelpersButton.
  * Keep out: panel visibility and other helper calculators.
  */
 import { useCharacterStore } from "@/store/characterStore";
@@ -35,7 +35,7 @@ export function ScratchNotesHelper() {
     [updateScratchNotes],
   );
 
-  // The panel unmounts when the sheet is left: save what was typed instead of dropping it.
+  // The popover unmounts when it closes or the sheet is left: save what was typed instead of dropping it.
   useEffect(() => {
     return () => {
       queueScratchNotesSave.flush();
