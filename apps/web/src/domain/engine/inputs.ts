@@ -145,6 +145,7 @@ export const LEGACY_ABILITY_SOURCE = "v1:legacy-ability";
  */
 export const inputsFromCharacter = (character: Character): EngineInputs => {
   const inputs = characterChoiceInputs(character);
+  inputs.activeEffects = character.battle.active.map(({ entryId }) => entryId);
   const bought: Record<string, number[]> = {};
   for (const [key, progress] of Object.entries(character.skills)) {
     if (progress?.boughtLevels?.length)

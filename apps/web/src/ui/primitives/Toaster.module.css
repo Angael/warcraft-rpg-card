@@ -38,6 +38,12 @@
     flex: none;
     align-self: center;
   }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
   .message {
     margin-top: 2px;
     color: var(--text-muted);

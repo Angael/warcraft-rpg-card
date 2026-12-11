@@ -5,6 +5,8 @@
 import type { ReactNode } from "react";
 import type { Tone } from "./styleProps";
 
+type ToastAction = { label: string; onClick: () => void };
+
 export type ToastOptions = {
   /** Showing a toast with an id already on screen replaces it. */
   id?: string;
@@ -14,11 +16,13 @@ export type ToastOptions = {
   /** Milliseconds on screen; `false` stays until the player closes it. */
   autoClose?: number | false;
   /** One button on the toast ("Cofnij"); pressing it runs `onClick` and closes the toast. */
-  action?: { label: string; onClick: () => void };
+  action?: ToastAction;
+  /** Buttons grouped under the message. Each runs its callback and closes the toast. */
+  actions?: readonly ToastAction[];
 };
 
 export type Toast = Required<Pick<ToastOptions, "id" | "autoClose" | "tone">> &
-  Pick<ToastOptions, "title" | "message" | "action">;
+  Pick<ToastOptions, "title" | "message" | "action" | "actions">;
 
 let toasts: readonly Toast[] = [];
 let nextId = 0;

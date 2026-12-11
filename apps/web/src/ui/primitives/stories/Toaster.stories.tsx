@@ -60,19 +60,30 @@ function Demo() {
 
 export const Playground: Story = { render: () => <Demo /> };
 
-function WithActionDemo() {
+function WithActionDemo({ multiple = false }: { multiple?: boolean }) {
   useEffect(() => {
     showToast({
       id: "used",
       title: "Użyto „Kula Ognia”",
       message: "−3 Energii · 0,5 tury",
       autoClose: false,
-      action: { label: "Cofnij", onClick: () => {} },
+      ...(multiple
+        ? {
+            actions: ["Cofnij", "Nieudane", "Trafienie"].map((label) => ({
+              label,
+              onClick: () => {},
+            })),
+          }
+        : {
+            action: { label: "Cofnij", onClick: () => {} },
+          }),
     });
     return () => closeToast("used");
-  }, []);
+  }, [multiple]);
   return <Toaster />;
 }
 
 /** One action button between the text and ✕; pressing it also closes the toast. */
 export const WithAction: Story = { render: () => <WithActionDemo /> };
+
+export const WithActions: Story = { render: () => <WithActionDemo multiple /> };

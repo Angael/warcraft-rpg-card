@@ -11,7 +11,7 @@ import { EDIT_FIELDS, type ResourceValues } from "@wrpg/campaign";
 
 const tracked = ["health", "energy", "stamina"] as const;
 
-export function withResourceValues(
+export function updateResourceValues(
   character: Character,
   values: ResourceValues,
 ): Character {
@@ -32,7 +32,14 @@ export function withResourceValues(
       ...next,
       experience: { ...next.experience, sessionRawXP: values.pendingXp },
     };
-  return refreshDerivedFields(next);
+  return next;
+}
+
+export function withResourceValues(
+  character: Character,
+  values: ResourceValues,
+): Character {
+  return refreshDerivedFields(updateResourceValues(character, values));
 }
 
 /** Reads the edited fields and caps currents that can exceed the maximum on the sheet. */

@@ -1,6 +1,6 @@
 /**
  * Why: draws the toasts from `showToast` in the top right corner, above everything else. The timer stops while the
- * pointer or focus is on a toast, so it can be read to the end. A toast may carry one action ("Cofnij").
+ * pointer or focus is on a toast, so it can be read to the end. A toast may carry actions such as "Cofnij".
  * Use in: mounted once in App. To report something call `showToast`.
  */
 import { X } from "lucide-react";
@@ -42,6 +42,23 @@ function ToastCard({ toast }: { toast: Toast }) {
         <strong className={s.title}>{toast.title}</strong>
         {toast.message ? (
           <div className={s.message}>{toast.message}</div>
+        ) : null}
+        {toast.actions?.length ? (
+          <div className={s.actions}>
+            {toast.actions.map(({ label, onClick }) => (
+              <Button
+                key={label}
+                variant="light"
+                size="xs"
+                onClick={() => {
+                  closeToast(toast.id);
+                  onClick();
+                }}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
         ) : null}
       </div>
       {toast.action ? (

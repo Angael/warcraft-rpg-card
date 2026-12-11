@@ -5,7 +5,10 @@
  * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
-import { withResourceValues } from "@/campaign/resourceValues";
+import {
+  updateResourceValues,
+  withResourceValues,
+} from "@/campaign/resourceValues";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   characterArmor,
@@ -96,8 +99,12 @@ import type {
   Resource,
   Weapon,
 } from "@/types/schemas";
-import type { ResourceEdit, ResourceValues } from "@wrpg/campaign";
-import { produce } from "immer";
+import type {
+  CombatResult,
+  ResourceEdit,
+  ResourceValues,
+} from "@wrpg/campaign";
+import { castDraft, produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
@@ -165,6 +172,7 @@ interface CharacterState {
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
+  applyCombatResult: (result: CombatResult) => void;
   updateCombatStats: (updates: Partial<CombatStats>) => void;
   addWeapon: (weapon: Weapon) => void;
   updateWeapon: (index: number, weapon: Weapon) => void;
@@ -255,7 +263,7 @@ export const useCharacterStore = create<CharacterState>()(
         options?: Parameters<typeof syncCharacterImmediately>[1],
       ) => {
         set((state) => {
-          state.character = nextCharacter;
+          state.character = castDraft(nextCharacter);
         });
         syncCharacterImmediately(nextCharacter, options);
       };
@@ -273,7 +281,7 @@ export const useCharacterStore = create<CharacterState>()(
             refreshDerivedFields(changed),
           );
           queueCharacterSync(nextCharacter);
-          state.character = nextCharacter;
+          state.character = castDraft(nextCharacter);
         });
       // Every update re-derives; kept as a name for the call sites.
       const updateDerivedCharacter = updateCharacter;
@@ -354,7 +362,7 @@ export const useCharacterStore = create<CharacterState>()(
                 : updated;
             setGmRevision(newest);
             queueCharacterSync(next);
-            state.character = next;
+            state.character = castDraft(next);
           });
         },
 
@@ -380,6 +388,11 @@ export const useCharacterStore = create<CharacterState>()(
         ) =>
           updateCharacter((character) =>
             adjustResourcesMutation(character, deltas),
+          ),
+
+        applyCombatResult: ({ state: battle, values }: CombatResult) =>
+          updateCharacter((character) =>
+            updateResourceValues({ ...character, battle }, values),
           ),
 
         updateDestinyPoints: (points: number) =>
@@ -683,7 +696,7 @@ export const useCharacterStore = create<CharacterState>()(
                 console.error,
               );
             }
-            // A migrated cloud save is written back as v7 once its load ends.
+            // A migrated cloud save is written back as v8 once its load ends.
             setCharacterImmediately(importedCharacter, {
               syncCloud: true,
               migrated: migratedV1,

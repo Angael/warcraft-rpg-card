@@ -35,7 +35,7 @@ export function make() {
       });
     const save = (slug: string, extra: object = {}) =>
       request(`characters/${slug}`, "PUT", {
-        character: { name: slug, schemaVersion: 7, ...extra },
+        character: { name: slug, schemaVersion: 8, ...extra },
         meta: { savedAt: new Date().toISOString() },
       });
     for (const slug of slugs) await save(slug);

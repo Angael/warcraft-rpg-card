@@ -1,7 +1,7 @@
 /**
  * Why: keep the zustand character store aligned with the chosen persistence backend.
  * Use in: store hydration and autosave so auth state cleanly switches between local and cloud storage.
- * Save format (#35): every write is a v7 save (domain/save/persist.ts); a v1
+ * Save format (#35): every write is a v8 save (domain/save/persist.ts); a v1
  * save found in localStorage or a cloud document is migrated on load.
  * Older open tabs: a tab opened before the v2 deploy never re-reads storage
  * and keeps writing v1 to the same key / document. This file mirrors every
@@ -98,7 +98,7 @@ const shouldUseLocalStorage = (): boolean => cloudUserId === null;
 
 /**
  * A v1 cloud save migrated while its load was in flight (saves are held
- * back then): written back as v7 once the load ends.
+ * back then): written back as v8 once the load ends.
  */
 let migratedCloudWriteBack: {
   character: Character;

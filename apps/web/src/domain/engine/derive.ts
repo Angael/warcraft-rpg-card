@@ -150,6 +150,8 @@ export interface DerivedCharacter {
   /** Class identity used by rules that check access to class books. */
   classId?: EngineInputs["classId"];
   combat: DerivedCombat;
+  /** Handbook entries whose combat rules count, from the grant walk. */
+  ownedCombatEntryIds: readonly string[];
   characteristics: Record<Characteristic, DerivedCharacteristic>;
   skills: Record<SkillKey, DerivedSkill>;
   resources: {
@@ -590,6 +592,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   return {
     classId: inputs.classId,
     combat,
+    ownedCombatEntryIds: [...walked.reachedIds],
     characteristics,
     skills,
     resources: {

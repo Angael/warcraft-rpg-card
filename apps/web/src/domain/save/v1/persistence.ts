@@ -46,6 +46,7 @@ import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
+import { EMPTY_COMBAT } from "@wrpg/campaign";
 import { identityFromV1 } from "./engineInputs";
 
 const normalizeSize = (size: string): Size => {
@@ -179,6 +180,7 @@ const migrateLegacyCharacterRecord = (
     // v1 has no explicit modifiers or custom grants: the migrator makes them.
     modifiers: [],
     customSkillRanks: {},
+    battle: structuredClone(EMPTY_COMBAT),
     // Why: saves from before versioning have no schemaVersion; they are v1.
     schemaVersion:
       typeof record.schemaVersion === "number"

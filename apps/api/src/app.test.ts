@@ -279,16 +279,16 @@ test("a stale tab cannot replace a save with an older format", async () => {
       }),
     });
   expect((await put(own, undefined)).status).toBe(204);
-  expect((await put(own, 7, "new")).status).toBe(204);
+  expect((await put(own, 8, "new")).status).toBe(204);
   for (const url of [own, `/api/admin/users/${me.user.id}/characters/sali`]) {
-    expect((await put(url, 6, "stale")).status).toBe(409);
+    expect((await put(url, 7, "stale")).status).toBe(409);
     expect((await put(url, undefined, "stale")).status).toBe(409);
   }
   const stored = (await (await t.app.request(own, { headers })).json()) as {
     character: { notes: string };
   };
   expect(stored.character.notes).toBe("new");
-  expect((await put(own, 7, "newer")).status).toBe(204);
+  expect((await put(own, 8, "newer")).status).toBe(204);
 });
 
 test("replaced saves are kept: spaced out, on format changes, capped, per character", () => {

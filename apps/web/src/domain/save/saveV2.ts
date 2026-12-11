@@ -1,5 +1,5 @@
 /**
- * Why: the save format (#35; v7 uses handbook alchemy IDs, v6 uses handbook skills,
+ * Why: the save format (#35; v8 stores live battle state, v7 uses handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
  * handbook abilities). The save holds only the player's
  * inputs, and everything the engine derives is filled back in on load.
@@ -61,6 +61,8 @@ import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
+import type { CombatState } from "@wrpg/campaign";
+import { normalizeBattle } from "./savedBattle";
 import type { UnmappedV1Decision } from "./v1Decisions";
 
 /** v2 saves name abilities by v1 id; ./migrations/v2ToV3.ts maps them. */
@@ -73,15 +75,17 @@ export const SAVE_V4_VERSION = 4 as const;
 export const SAVE_V5_VERSION = 5 as const;
 /** v6 saves use v1 alchemy IDs. */
 export const SAVE_V6_VERSION = 6 as const;
+/** A v7 save does not have live battle state. */
+export const SAVE_V7_VERSION = 7 as const;
 /** Latest save version written by persist. */
-export const SAVE_VERSION = 7 as const;
+export const SAVE_VERSION = 8 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
 /** The v7 save: player inputs only, with handbook IDs. */
 export interface SaveV7 {
-  schemaVersion: typeof SAVE_VERSION;
+  schemaVersion: typeof SAVE_V7_VERSION;
   // Identity and description
   name: string;
   raceId: string;
@@ -157,6 +161,11 @@ export interface SaveV7 {
   /** Set once, when the save was migrated from v1 (v2→v3 items appended). */
   migration?: SaveMigrationInfo;
 }
+
+export type SaveV8 = Omit<SaveV7, "schemaVersion"> & {
+  schemaVersion: typeof SAVE_VERSION;
+  battle: CombatState;
+};
 
 /** A v6 save: alchemy still uses v1 IDs. */
 export type SaveV6 = Omit<SaveV7, "schemaVersion"> & {
@@ -275,7 +284,7 @@ const savedOtherResource = (
   return isClassResource ? rest : { ...rest, max };
 };
 
-export const toSave = (character: Character): SaveV7 => {
+export const toSave = (character: Character): SaveV8 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -295,7 +304,7 @@ export const toSave = (character: Character): SaveV7 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV7 = {
+  const save: SaveV8 = {
     schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
@@ -355,6 +364,7 @@ export const toSave = (character: Character): SaveV7 => {
       energyName: resources.energyName,
       other: savedOtherResource(character),
     },
+    battle: structuredClone(character.battle),
     combat: {
       resistance: combatStats.resistance,
       reactions: combatStats.reactions,
@@ -568,8 +578,10 @@ export const fillDerivedFields = (character: Character): Character => {
   };
 };
 
+type HydratableSave = Omit<SaveV8, "battle"> & { battle?: unknown };
+
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV7): Character => {
+export const characterFromSave = (save: HydratableSave): Character => {
   const defaults = createDefaultCharacter();
   // Saves written before 2026-12-07 also hold `unlockedPerkIds`; quest rewards come from completedQuestIds.
   const { unlockedPerkIds: _unused, ...alchemy } = structuredClone(
@@ -651,6 +663,7 @@ export const characterFromSave = (save: SaveV7): Character => {
       energyName: resources?.energyName ?? defaults.resources.energyName,
       other: { ...defaults.resources.other, ...resources?.other },
     },
+    battle: normalizeBattle(save.battle),
     combatStats: {
       ...defaults.combatStats,
       resistance: save.combat?.resistance ?? 0,
@@ -712,6 +725,10 @@ export const isSaveV5 = (value: unknown): value is SaveV5 =>
 export const isSaveV6 = (value: unknown): value is SaveV6 =>
   isSaveShape(value, SAVE_V6_VERSION);
 
-/** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV7 =>
+/** True for a v7 save (before battle state). */
+export const isSaveV7 = (value: unknown): value is SaveV7 =>
+  isSaveShape(value, SAVE_V7_VERSION);
+
+/** Recognizes v8; hydration normalizes its battle state alongside the other inputs. */
+export const isSave = (value: unknown): value is HydratableSave =>
   isSaveShape(value, SAVE_VERSION);

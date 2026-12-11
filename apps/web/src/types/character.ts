@@ -30,6 +30,8 @@ import type {
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
 
+import { type CombatState, EMPTY_COMBAT } from "@wrpg/campaign";
+
 // Experience tracking
 export interface Experience {
   level: number;
@@ -157,6 +159,7 @@ export interface Character {
 
   // Combat
   combatStats: CombatStats;
+  battle: CombatState;
   weapons: Weapon[];
 
   // Skills & talents
@@ -315,6 +318,7 @@ export const createDefaultCharacter = (): Character => ({
   },
 
   combatStats: createDefaultCombatStats(),
+  battle: structuredClone(EMPTY_COMBAT),
 
   weapons: [],
 

@@ -16,7 +16,7 @@ import {
   V1_SCHEMA_VERSION,
   createDefaultCharacter,
 } from "@/types/character";
-import { produce } from "immer";
+import { castDraft, produce } from "immer";
 import { describe, expect, it } from "vitest";
 import { deriveCharacter, sourceLabel } from "./characterDerived";
 import { LEGACY_SKILL_GRANT_SOURCE } from "./derive";
@@ -153,10 +153,8 @@ describe("handbook skill grants on the sheet path", () => {
       c.originId = "";
     });
     const next = produce({ character: elf }, (state) => {
-      state.character = setSkillRank(
-        state.character,
-        "skill:sztuka_magiczna",
-        2,
+      state.character = castDraft(
+        setSkillRank(state.character, "skill:sztuka_magiczna", 2),
       );
     });
     expect(next.character.skills["skill:sztuka_magiczna"]).toEqual({
