@@ -137,7 +137,8 @@ export function combatIssues(
     for (const way of data.ways ?? []) {
       for (const { counter } of way.counterCost ?? []) checkPool({ counter });
     }
-    for (const { counter } of data.counterCost ?? []) checkPool({ counter });
+    for (const { counter, entryId } of data.counterCost ?? [])
+      checkPool(entryId ? { counter, entryId } : { counter });
     if (data.counterCost && data.ways)
       error("counterCost with ways: put it on each way");
   }

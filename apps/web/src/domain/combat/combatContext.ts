@@ -55,7 +55,24 @@ export function combatContext(
     inFight,
     names,
     amount: (amount) => amountValue(derived, amount),
-    roll: (dice) => rollDice(dice),
+    // Plain dice roll directly; "1d4+1/20 SPT" rolls its dice, then counts the rest as a formula.
+    roll: (dice) => {
+      // "(1+1/5 poziomu)d4": the dice count is a formula of the character.
+      const counted = /^\((.+)\)\s*[dk](\d+)$/i.exec(dice.trim());
+      if (counted) {
+        const count = amountValue(derived, counted[1]);
+        return count === undefined
+          ? undefined
+          : rollDice(`${Math.max(0, count)}d${counted[2]}`);
+      }
+      return (
+        rollDice(dice) ??
+        amountValue(
+          derived,
+          dice.replace(/\d*[dk]\d+/gi, (term) => String(rollDice(term) ?? 0)),
+        )
+      );
+    },
   };
 }
 

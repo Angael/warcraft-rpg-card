@@ -21,6 +21,7 @@ import type {
   ResourceCost,
   ResourceId,
 } from "@wrpg/handbook";
+import { HANDBOOK_COMBAT } from "@wrpg/handbook";
 import {
   type ActiveEffectDef,
   type CombatData,
@@ -71,11 +72,14 @@ export interface UseWay {
 export const counterCostOf = (
   entryId: string,
   combat: CombatData | undefined,
-  cost: readonly { counter: string; amount: number }[] = [],
+  cost: readonly { counter: string; amount: number; entryId?: string }[] = [],
 ): CounterCost[] =>
-  cost.map(({ counter, amount }) => ({
-    key: counterKey(entryId, counter),
-    name: combat?.counters?.find(({ id }) => id === counter)?.name ?? counter,
+  cost.map(({ counter, amount, entryId: owner = entryId }) => ({
+    key: counterKey(owner, counter),
+    name:
+      (owner === entryId ? combat : HANDBOOK_COMBAT[owner])?.counters?.find(
+        ({ id }) => id === counter,
+      )?.name ?? counter,
     amount,
   }));
 

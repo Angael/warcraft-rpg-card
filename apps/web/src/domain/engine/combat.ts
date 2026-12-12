@@ -48,7 +48,10 @@ export const amountValue = (
 ): number | undefined => {
   if (typeof amount === "number") return amount;
   if (isDiceAmount(amount)) return undefined;
-  const input: Record<string, number> = { poziom: derived.combat.level };
+  const input: Record<string, number> = {
+    poziom: derived.combat.level,
+    poziomu: derived.combat.level,
+  };
   for (const stat of CHARACTERISTICS)
     input[stat] = derived.characteristics[stat].total;
   return roundDown(compileFormula(amount)(input));

@@ -289,8 +289,9 @@ export interface CombatData {
   /**
    * "Koszt 2 Kosmicznej Mocy oraz 4 Energii" on an entry with one way of use: its own counters
    * spent by the use button, on top of the mechanics' cost (with `ways`, each way has its own).
+   * `entryId`: the counter is another entry's ("Kosmiczna Moc" of Ucieleśnienie Magii Tajemnej).
    */
-  counterCost?: { counter: string; amount: number }[];
+  counterCost?: { counter: string; amount: number; entryId?: string }[];
   /** Two or more ways of use; the use button offers each. */
   ways?: WayOfUse[];
   /** Using the entry switches this on. */

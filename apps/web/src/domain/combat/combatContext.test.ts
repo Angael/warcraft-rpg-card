@@ -44,3 +44,22 @@ it("uses the sheet's ownership, current values, derived maxima and payment pools
   expect(ctx.poolOf("preparation")).toBe("preparationPoints");
   expect(ctx.poolOf("triumph")).toBeNull();
 });
+
+it("rolls dice and counts a formula beside them", () => {
+  const character = createDefaultCharacter();
+  const derived = deriveCharacter(character);
+  const ctx = combatContext(character, derived, { inFight: false });
+  const flat = Math.floor(derived.characteristics.SPT.total / 20);
+  for (let i = 0; i < 20; i++) {
+    const value = ctx.roll?.("1d4+1/20 SPT") ?? -1;
+    expect(value).toBeGreaterThanOrEqual(1 + flat);
+    expect(value).toBeLessThanOrEqual(4 + flat);
+    const plain = ctx.roll?.("1d4-1") ?? -1;
+    expect(plain).toBeGreaterThanOrEqual(0);
+    expect(plain).toBeLessThanOrEqual(3);
+    // Level 1: (1+1/5 poziomu) = 1 die.
+    const counted = ctx.roll?.("(1+1/5 poziomu)d4") ?? -1;
+    expect(counted).toBeGreaterThanOrEqual(1);
+    expect(counted).toBeLessThanOrEqual(4);
+  }
+});
