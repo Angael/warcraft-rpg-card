@@ -161,6 +161,20 @@ See [`src/combat.ts`](src/combat.ts) for the field types and semantics.
   następny strzał podstawowy…" → trigger `{ on: "hit", scope: { kind: "basicShot" }, startsEffect:
   true }` plus a primed effect). Undo and changed outcomes reverse both.
 
+- `trigger.on: "manual"` with a `label` is an event the app can't see ("Udana Parada"): the card (and
+  Twoje statusy while the trigger's `when` holds or the entry's effect is on) shows a button that fires
+  it through the same rules (gains, `startsEffect`, `endsEffect`, `perTurn`, undo). `label` only on
+  manual triggers.
+- `gain[].amount` may be a formula ("1/10 SPT") or dice ("1d4+1"): the app rolls and the toast lets the
+  player type the real roll. `gain[].or` lists alternative pools ("Energii / Gniewu"): the first the
+  character tracks, or the player's pick on a manual trigger.
+- `uses.per` may also be `"turn"` ("najwyżej raz na turę"), reset at the turn's start.
+- `counterCost` on the combat data spends the entry's own counters on an entry with one way of use;
+  with `ways`, put it on each way.
+- Passive `{ kind: "abilityNote", abilityIds, note, when? }`: a change to other abilities that no grant
+  op expresses, shown on each target ability's card as "Zmienia: <source> — <note>" (only while the
+  source is owned). An exact cost/cooldown change stays a `modifyAbility` grant.
+
 An entry is **classified** once it has `combat`. Use `{}` when there is nothing to model.
 It is **handled** when `pending` is absent. List each mechanic awaiting support in `pending`
 with a need and a short note. Use `textOnly` for rules deliberately left to the table,

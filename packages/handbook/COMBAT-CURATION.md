@@ -44,9 +44,24 @@ furia.ts, protekcja.ts, classes/wojownik.ts, races/sethrakowie.ts (Dzieci Loa B�
    `startsEffect` (an event primes the entry's effect; the app starts it, and `consumedBy` ends it on the matching use);
    `uses: {per: "day"|"fight", count}` for "N razy dziennie"/"raz na walkę" limits of the entry's own use (count may be
    a formula "1+1/10 SPT"; an hourly limit beside it → a `reminder` bonus). Not for rerolls or passive effects.
-10. What the types cannot express (summons and their stats, random tables, rerolls, damage redirection, a change to
-    another ability that is not a grant op, a use limit on something other than the entry's own use) → `pending: [{need, note}]`, short Polish note quoting the
-    numbers. Never invent a value.
+   These are handled too (no `pending`):
+   - Events the app can't see ("Udana Parada…", "Śmierć sojusznika daje 3 Gniewu", "Zdana Koncentracja daje…",
+     "Trafienie co najmniej 2 pociskami…") → trigger `{ on: "manual", label: "Udana Parada", gain?, startsEffect?,
+     perTurn? }`; the card and Twoje statusy show a button. "raz na godzinę" beside it → a `reminder`.
+   - Dice or formula gains ("odzyskujesz 1d4+1 Energii") → `gain: [{ pool, amount: "1d4+1" }]`; the app rolls, the
+     player can correct. "1d6+2 Energii / Gniewu" → `{ pool: {resource:"energy"}, or: [{resource:"rage"}], amount }`.
+   - "Następny atak / reakcja / zdolność typu X dostaje…" → effect with `consumedBy` (scope `reaction` with
+     `skillIds`, `abilityType`…) and its bonuses; a bonus the app can't count is a `reminder` inside the effect.
+   - A change to another ability no grant op expresses ("kość Uderzenia Umysłu rośnie do d8", "Blok Tarczą trwa o
+     1 turę dłużej") → passive `{ kind: "abilityNote", abilityIds, note, when? }`, shown on the target's card. A cost /
+     cooldown / cast time / range change that an `AbilityMechanicsOp` fits exactly → `modifyAbility` grant instead.
+   - "najwyżej raz na turę", "maksymalnie 3 użycia na turę" (of the entry's own use) → `uses: { per: "turn", count }`.
+   - A counter cost on an entry with one way ("Koszt 2 Kosmicznej Mocy oraz 4 Energii") → `counterCost` on the
+     combat data (the resource part stays in `mechanics.cost`).
+10. `pending` only when not even a manual button or a reminder at the right place can express it: summons and
+    their stat blocks, random tables, rerolls, damage redirection, a cost scaling without a list, a use limit on
+    something other than the entry's own use → `pending: [{need, note}]`, short Polish note quoting the numbers.
+    Never invent a value.
 11. `textOnly` only for an important effect on the holder's own numbers deliberately left to the table.
 
 ## Rules
