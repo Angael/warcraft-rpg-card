@@ -92,6 +92,9 @@
 /* Size container of ParticipantRow. */
 .order {
   container: order / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
 }
 
 .orderList {
@@ -104,13 +107,6 @@
 }
 
 /* What the GM has shown lies under the party. */
-.handouts {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 16px;
-}
-
 .settings {
   width: min(100%, 760px);
   gap: 24px;

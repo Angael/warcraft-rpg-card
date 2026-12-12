@@ -9,6 +9,8 @@
 
 /* A label with room on its right for the change of a renewal, so it never needs a line of its own. */
 .labelLine {
+  /* The renewal's marks (RenewalDelta) lie over its end. */
+  position: relative;
   flex: 1;
   min-width: 0;
   display: flex;

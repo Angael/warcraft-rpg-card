@@ -1,7 +1,8 @@
 /**
  * Why: the words of the renewal moment, set in the panels that show the resources: how much each pool changed
  * (on its bar's label line, where there is room) and why (in the panel's header). They come and go with the
- * renewal on show and never take space of their own, so nothing on the page moves.
+ * renewal on show and never take space of their own, so nothing on the page moves: `RenewalDelta` lies over the
+ * end of its label line, which must be `position: relative`; the caption hangs under its parent.
  * Use in: SidebarResourcesPanel and ResourceStrip, next to the bars marked with `renewalPoolProps`.
  * Keep out: the light itself (RenewalOverlay) and deciding what changed (renewal.ts).
  */
@@ -23,7 +24,7 @@ import {
   renewalLabel,
   signedDelta,
 } from "./renewal";
-import { useRenewal } from "./renewalStore";
+import { RENEWAL_FADE_MS, useRenewal } from "./renewalStore";
 
 /** Marks an element as showing a pool, for the light of the moment. A counter passes `kind: "points"`. */
 export const renewalPoolProps = (
@@ -63,7 +64,13 @@ export function RenewalDelta({
       className={cx(s.delta, className)}
       data-dir={change.to > change.from ? "up" : "down"}
       data-still={shown.still || undefined}
-      style={{ "--renewal-tone": toneVar(tone) } as CSSProperties}
+      data-leaving={shown.leaving || undefined}
+      style={
+        {
+          "--renewal-tone": toneVar(tone),
+          "--renewal-fade": `${RENEWAL_FADE_MS}ms`,
+        } as CSSProperties
+      }
       aria-hidden
     >
       {leads ? (
@@ -103,6 +110,8 @@ export function RenewalCaption({ className }: { className?: string }) {
       className={cx(s.caption, className)}
       data-dir={renewalDirection(renewal)}
       data-still={shown.still || undefined}
+      data-leaving={shown.leaving || undefined}
+      style={{ "--renewal-fade": `${RENEWAL_FADE_MS}ms` } as CSSProperties}
       aria-hidden
     >
       <Icon size={13} strokeWidth={2.25} className={s.captionIcon} />

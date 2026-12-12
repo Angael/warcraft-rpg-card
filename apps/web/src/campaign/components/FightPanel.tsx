@@ -1,6 +1,6 @@
 /**
- * Why: the player's own part of the fight in battle mode: their statuses, spelled out, and the things the GM has
- * shown (children). Whose turn it is, the order of play, the round, the turn time and "Zakończ turę" are in the
+ * Why: the player's own part of the fight in battle mode: their statuses, spelled out. What the GM has shown is on
+ * the Kampania page (CampaignPage), not here. Whose turn it is, the order of play, the round, the turn time and "Zakończ turę" are in the
  * TurnDock, on every page, so they are not repeated here. Between fights the same block takes the player's
  * initiative for the next one.
  * Use in: BattleTab (`FightPanel`, wired to the open character's campaign); `FightPanelView` is the store-free view.
@@ -14,9 +14,8 @@ import {
   MIN_INITIATIVE,
   type Participant,
 } from "@wrpg/campaign";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { sendCampaignAction } from "../campaignStore";
-import { OwnHandouts } from "../notes/components/OwnHandouts";
 import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import s from "./FightPanel.module.css";
 import { NumberField } from "./InlineField";
@@ -26,14 +25,11 @@ export function FightPanelView({
   view,
   me,
   onSend,
-  children,
 }: {
   view: CampaignView;
   /** The player's own character. */
   me: Participant;
   onSend: (action: CampaignAction) => Promise<boolean>;
-  /** Under the statuses. */
-  children?: ReactNode;
 }) {
   const [failed, setFailed] = useState(false);
   const inFight = turnStateOf(view, me.id) !== null;
@@ -88,7 +84,6 @@ export function FightPanelView({
           Brak statusów.
         </Text>
       ) : null}
-      {children}
     </section>
   );
 }
@@ -102,8 +97,6 @@ export function FightPanel() {
       view={view}
       me={me}
       onSend={(action) => sendCampaignAction(view.id, action)}
-    >
-      <OwnHandouts view={view} />
-    </FightPanelView>
+    />
   );
 }
