@@ -6,6 +6,10 @@
   height: 100vh;
   z-index: calc(var(--z-modal) + 1);
   pointer-events: none;
+  transition: opacity var(--renewal-fade, 500ms) ease;
+}
+.canvas[data-leaving] {
+  opacity: 0;
 }
 
 .srOnly {
@@ -19,15 +23,22 @@
 
 /* ---------- the change on a bar ---------- */
 
+/* Over the end of its label line (the parent is `position: relative`), never in the line's flow: the line keeps
+   its height and every box on the page stays where it was. */
 .delta {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 5px;
   min-width: 0;
+  max-width: 78%;
   line-height: 1;
   white-space: nowrap;
   color: color-mix(in srgb, var(--renewal-tone) 82%, var(--text));
-  animation: deltaUp 2600ms var(--ease-out) both;
+  pointer-events: none;
+  animation: deltaUp 360ms var(--ease-out) both;
 }
 
 .amount {
@@ -52,9 +63,11 @@
   color: var(--text-faint);
 }
 
+.delta[data-dir="down"]:not([data-leaving]) {
+  animation-name: deltaDown;
+}
 .delta[data-dir="down"] {
   color: var(--text-muted);
-  animation-name: deltaDown;
 }
 .delta[data-dir="down"] .amount {
   font-weight: 600;
@@ -66,38 +79,30 @@
   background: none;
 }
 
+/* They come in and stay; when the moment goes (`data-leaving`) they fade with it. */
 @keyframes deltaUp {
-  0% {
+  from {
     opacity: 0;
     transform: translateY(4px);
-  }
-  12% {
-    opacity: 1;
-    transform: none;
-  }
-  82% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
   }
 }
 
 @keyframes deltaDown {
-  0% {
+  from {
     opacity: 0;
     transform: translateY(-2px);
   }
-  15% {
-    opacity: 0.9;
-    transform: none;
-  }
-  80% {
-    opacity: 0.9;
-  }
-  100% {
+}
+
+@keyframes markOut {
+  to {
     opacity: 0;
   }
+}
+
+.delta[data-leaving],
+.caption[data-leaving] {
+  animation: markOut var(--renewal-fade, 500ms) ease both;
 }
 
 /* ---------- why, hung under the phone's strip ---------- */
@@ -124,7 +129,7 @@
   color: color-mix(in srgb, var(--tone-accent) 70%, var(--text));
   pointer-events: none;
   transform-origin: top;
-  animation: captionIn 2600ms var(--ease-out) both;
+  animation: captionIn 320ms var(--ease-out) both;
 }
 
 .captionIcon {
@@ -154,19 +159,9 @@
 }
 
 @keyframes captionIn {
-  0% {
+  from {
     opacity: 0;
     transform: scaleY(0.4);
-  }
-  10% {
-    opacity: 1;
-    transform: none;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
   }
 }
 
@@ -176,9 +171,9 @@
   }
 }
 
-/* Still (`data-still`, set from prefers-reduced-motion): there at once, gone with the renewal. */
-.delta[data-still],
-.caption[data-still] {
+/* Still (`data-still`, set from prefers-reduced-motion): there at once, nothing moves; it only fades when it goes. */
+.delta[data-still]:not([data-leaving]),
+.caption[data-still]:not([data-leaving]) {
   animation: none;
 }
 .delta[data-still] .captionText,
