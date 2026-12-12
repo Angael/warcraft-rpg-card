@@ -412,7 +412,11 @@ export function addCampaignRoutes(
         if (pid === endedId) events.push({ type: "turnEnd" });
         if (fightStarted && isFighting(after, pid))
           events.push({ type: "fightStart" });
-        if (pid === startedId) events.push({ type: "turnStart" });
+        if (pid === startedId)
+          events.push({
+            type: "turnStart",
+            amount: after.participants.find((p) => p.id === pid)?.turnRenewal,
+          });
         if (fightEnded) events.push({ type: "fightEnd" });
         if (events.length)
           runCombat(

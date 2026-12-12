@@ -36,6 +36,7 @@ export type CampaignAction =
       undo?: true;
     }
   | { type: "setTurnSpent"; participantId: string; spent: number }
+  | { type: "setTurnRenewal"; participantId: string; amount: number }
   | { type: "setInitiative"; participantId: string; initiative: number | null }
   | {
       type: "place";
@@ -194,6 +195,10 @@ export const parseAction = (body: unknown): CampaignAction | null => {
         : null;
     case "cloneNpc":
       return isNpcId(a.id) ? { type, participantId, id: a.id } : null;
+    case "setTurnRenewal":
+      return int(a.amount, 0, 99)
+        ? { type, participantId, amount: a.amount }
+        : null;
     case "setInitiative":
       return isInitiative(a.initiative)
         ? { type, participantId, initiative: a.initiative }
@@ -290,6 +295,7 @@ export const isAllowed = (
   if (actor.isGm) return true;
   if (action.type === "endTurn") return actor.ownIds.includes(action.activeId);
   if (
+    action.type === "setTurnRenewal" ||
     action.type === "setInitiative" ||
     action.type === "useAbility" ||
     action.type === "setTurnSpent"
@@ -388,6 +394,7 @@ const reduceAction = (
       // Initiative is rolled again for every fight.
       const reset = ({
         cooldowns: _cooldowns,
+        turnRenewal: _renewal,
         turnSpent: _turnSpent,
         ...p
       }: Participant): Participant => ({
@@ -441,6 +448,15 @@ const reduceAction = (
       return combat
         ? update(action.participantId, (p) => withTurnSpent(p, action.spent))
         : state;
+    case "setTurnRenewal":
+      return update(action.participantId, (p) => {
+        if (p.kind !== "character" || (p.turnRenewal ?? 1) === action.amount)
+          return p;
+        const { turnRenewal: _renewal, ...rest } = p;
+        return action.amount === 1
+          ? rest
+          : { ...rest, turnRenewal: action.amount };
+      });
     case "setInitiative":
       return update(action.participantId, (p) => ({
         ...p,

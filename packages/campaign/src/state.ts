@@ -46,6 +46,8 @@ export interface Participant {
   initiative: number | null;
   /** False: stays on the list, but the turn order skips it. */
   inCombat: boolean;
+  /** Base Energy or Rage gained at turn start. Absent means one. Cleared after combat. */
+  turnRenewal?: number;
   statuses: CampaignStatus[];
   cooldowns?: AbilityCooldown[];
   /** Action time spent on this turn, measured in turns. */

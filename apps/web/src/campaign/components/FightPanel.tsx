@@ -1,6 +1,6 @@
 /**
  * Why: the player's own part of the fight in battle mode: their statuses, spelled out. What the GM has shown is on
- * the Kampania page (CampaignPage), not here. Whose turn it is, the order of play, the round, the turn time and "Zakończ turę" are in the
+ * the Kampania page (CampaignPage), not here. Whose turn it is, the order of play, the round and "Zakończ turę" are in the
  * TurnDock, on every page, so they are not repeated here. Between fights the same block takes the player's
  * initiative for the next one.
  * The character's own effects (states, buffs it switched on) and counters ("Napięcie 2/3") are listed with the
@@ -156,6 +156,34 @@ export function FightPanelView({
           </span>
         )}
       </header>
+      {me ? (
+        <div className={s.renewal}>
+          <label>
+            Energia / Gniew na początku tury{" "}
+            <NumberField
+              aria-label="Regeneracja na turę"
+              min={0}
+              max={99}
+              value={me.turnRenewal ?? 1}
+              onCommit={(value) =>
+                void send({
+                  type: "setTurnRenewal",
+                  participantId: me.id,
+                  amount: value ?? 1,
+                })
+              }
+            />
+          </label>
+          <span>
+            {me.turnRenewal === 0
+              ? "Wstrzymana"
+              : me.turnRenewal
+                ? "Zmieniona"
+                : "0 wstrzymuje regenerację"}{" "}
+            · po walce wraca +1
+          </span>
+        </div>
+      ) : null}
 
       {hasStatuses ? (
         <div className={s.mine}>

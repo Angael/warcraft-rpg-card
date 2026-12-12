@@ -101,3 +101,6 @@ export const WithEventButtons: Story = {
 export const EventButtonsOnly: Story = {
   args: { view: null, me: null, triggers: TRIGGERS },
 };
+export const RenewalPaused: Story = {
+  args: { me: { ...MOCK_CHARACTER_PARTICIPANT, turnRenewal: 0 } },
+};

@@ -169,7 +169,8 @@ export function serverCombatContext(
 
 /** Events that can coincide for one member (including consecutive turns in a solo fight). */
 export type CombatEvent =
-  | { type: "turnStart" | "turnEnd" | "fightStart" | "fightEnd" }
+  | { type: "turnStart"; amount?: number }
+  | { type: "turnEnd" | "fightStart" | "fightEnd" }
   | { type: "timePassed"; minutes: number; newDay: boolean }
   | { type: "resources"; values: ResourceValues };
 
@@ -207,7 +208,11 @@ export function combatChange(
         break;
       case "turnStart": {
         const stopped = new Set(renewalStopped(state, ctx).map(ctx.poolOf));
-        const values = turnStartValues(current(), readResourceLimits(envelope));
+        const values = turnStartValues(
+          current(),
+          readResourceLimits(envelope),
+          event.amount,
+        );
         for (const field of stopped) if (field) delete values[field];
         renew(values);
         apply(turnStart(state, ctx));
