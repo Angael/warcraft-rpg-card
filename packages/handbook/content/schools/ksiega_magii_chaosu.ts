@@ -23,8 +23,17 @@ const data: SchoolFile = {
       name: "Wypalone Oczy",
       page: 410,
       text: "[[Wizje Legionu|talent:czarnoksieznik:20:wizje_legionu]] otworzyły Ci umysł, lecz pozbawiły wzroku. Nauczyłeś się jednak kontrolować Energię Fel, by móc spoglądać na świat za pomocą magii. Twoja bazowa Percepcja (PER) spada o 15. Za każdy wykupiony poziom umiejętności „Wyczucie Aury”, twoja Percepcja rośnie o 10. Zyskujesz widzenie w Całkowitej Ciemności na 20 j., ale nie rozpoznajesz kolorów – cały świat postrzegasz w odcieniach zieleni.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Percepcja +10 za każdy wykupiony poziom umiejętności „Wyczucie Aury”.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
+      grants: [{ kind: "characteristic", stat: "PER", amount: -15 }],
     },
     {
       id: "ability:ksiega_magii_chaosu:slad_duszy",
@@ -38,6 +47,14 @@ const data: SchoolFile = {
       requirements: [
         "SPT >= 30, umiejętność podstawowa „Sztuka Przetrwania (2)”",
       ],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Tropienie celu zranionego przez Ciebie w ciągu 7 dni: +1/2 SPT do szansy (SPT, jeśli cel był demonem).",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -59,6 +76,15 @@ const data: SchoolFile = {
       name: "Walka oburącz",
       page: 410,
       text: "Postać może korzystać podczas walki z broni trzymanych w obu rękach. Po zaatakowaniu celu w walce wręcz korzystając z broni jednoręcznej, może wykonać dodatkowy atak bronią trzymaną w drugiej ręce (jako akcja darmowa, do końca tury). Dodatkowy atak może wystąpić maksymalnie raz na turę.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po ataku wręcz bronią jednoręczną: dodatkowy atak bronią z drugiej ręki jako akcja darmowa, raz na turę.",
+            when: [{ kind: "weapon", weapon: "dualWield" }],
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -68,6 +94,22 @@ const data: SchoolFile = {
       name: "Aura Płomieni",
       page: 410,
       text: "Otaczasz się Aurą Płomieni, która na koniec tury zadaje obrażenia [[prawdziwe|keyword:prawdziwe]] wszystkim istotom wokół Ciebie.",
+      combat: {
+        effect: {
+          kind: "sustained",
+          duration: { turns: 6 },
+          upkeep: {
+            cost: [{ resource: "energy", amount: 1 }],
+            at: "turnStart",
+          },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Podtrzymanie: na początku każdej tury rzut UM + 20 (akcja darmowa).",
+            },
+          ],
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -97,6 +139,20 @@ const data: SchoolFile = {
       name: "Wzmocnienie Postrzegania",
       page: 410,
       text: "Wypuszczasz w otaczające Cię środowisko Falę Fel, polepszając twój „wzrok” wobec wszystkich obiektów i istot w zasięgu jej wpływu. Do końca tury, twoja szansa na trafienie wrogów przy pomocy [[ataku podstawowego|keyword:atak_podstawowy]] jest większa o 10+1/10 INT. Niepowodzenie na rzucie pochłania cały koszt Energii. Można używać by wykryć Ukryte cele w zasięgu. Można użyć raz na turę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 1 },
+          bonuses: [
+            {
+              kind: "chance",
+              scope: { kind: "basicAttack" },
+              amount: "10+1/10 INT",
+            },
+          ],
+        },
+        onFail: "fullCost",
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -136,6 +192,14 @@ const data: SchoolFile = {
       name: "Wieczne Łowy",
       page: 410,
       text: "Daje dostęp do Drzewka talentów Łowcy Demonów. Gracz sam wybiera, z którego z Drzewek (swojego czy Łowcy Demonów) talent wybierze na danym poziomie.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Na każdym progu wybór talentu z własnego drzewka lub drzewka Łowcy Demonów.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -145,6 +209,31 @@ const data: SchoolFile = {
       name: "Ostrza Wyrzeczeń",
       page: 411,
       text: "Bonus ataku do broni dwuręcznych zmienia się na 1/10 STA, a jednoręcznych na 1/20 AGY (zamiast poprzedniego modyfikatora do obrażeń z cechy). Rzucenie zdolności sprawia, że twój kolejny skuteczny [[atak podstawowy|keyword:atak_podstawowy]] (zadano obrażenia) zada dodatkowo 1d4-1+1/20 INT obrażeń [nie kumuluje się].",
+      combat: {
+        effect: {
+          kind: "buff",
+          noManualExit: true,
+          bonuses: [
+            {
+              kind: "damage",
+              scope: { kind: "basicAttack" },
+              amount: "1d4-1+1/20 INT",
+            },
+          ],
+          triggers: [
+            { on: "hit", scope: { kind: "basicAttack" }, endsEffect: true },
+          ],
+        },
+        triggers: [
+          { on: "use", scope: { kind: "abilities" }, startsEffect: true },
+        ],
+        pending: [
+          {
+            need: "scopedBonus",
+            note: "Bonus do obrażeń z cechy: broń dwuręczna 1/10 STA, jednoręczna 1/20 AGY (zamiast poprzedniego).",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -154,6 +243,14 @@ const data: SchoolFile = {
       name: "Szarża Nienawiści",
       page: 411,
       text: "Podczas wykonywania „Szarży”, masz możliwość użyć jednej zdolności (o czasie rzucania 0,5 tury) jako akcji darmowej z podwojonym kosztem Energii. Szansa na sukces tej zdolności, spada o 20.",
+      combat: {
+        pending: [
+          {
+            need: "custom",
+            note: "Podczas Szarży jedna zdolność o czasie rzucania 0,5 tury jako akcja darmowa, za podwojony koszt Energii i z −20 do szansy.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -163,6 +260,14 @@ const data: SchoolFile = {
       name: "Klątwa Słabości",
       page: 411,
       text: "Osłabiasz wroga swoją magią. W najbliższej turze, wszystkie jego obrażenia będą zmniejszone o 1+1/5 poziomu. Można objąć jeden cel nie częściej niż raz na 4 tury.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Ten sam cel możesz objąć Klątwą Słabości najwyżej raz na 4 tury.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -233,6 +338,40 @@ const data: SchoolFile = {
         },
       ],
       requirements: ["poziom 10"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Z Mistrzostwem Cierpienia: cele objęte Twoją „Agonią” lub „Zepsuciem” zadają Ci obrażenia mniejsze o 1 (o 2, gdy oba efekty).",
+          },
+          {
+            kind: "reminder",
+            note: "Z Mistrzem Przetrwania: utrata przytomności lub śmierć celu ataku podstawowego w Twojej turze pozwala na darmową Szarżę za +3 Kondycji.",
+          },
+          {
+            kind: "reminder",
+            note: "Z Władcą Bestii: towarzysz ma +5 maksymalnego Życia, a po Szarży lub Biegu dostaje dodatkową reakcję do swojej następnej tury.",
+          },
+        ],
+        pending: [
+          {
+            need: "conditionalBonus",
+            note: "Z Mistrzostwem Zniszczenia: +3% szansy na trafienie krytyczne. Z Postrachem Wirującej Otchłani +5 UM.",
+          },
+          {
+            need: "custom",
+            note: "Z Mistrzostwem Zniszczenia: po udanej zdolności typu „Pocisk” lub „Natychmiastowe” można dopłacić 2 Energii i 1 Kondycji za +1d4 obrażeń.",
+          },
+          {
+            need: "buff",
+            note: "Z Postrachem Wirującej Otchłani: na początku walki za 3 Energii +4 Szybkości na czas walki.",
+          },
+          {
+            need: "trigger",
+            note: "Ze Strzelcem wyborowym: krytyk strzału podstawowego skraca kolejne Celowanie o 0,5 tury (kumuluje się).",
+          },
+        ],
+      },
       minLevel: 10,
       requirementRules: [
         [
@@ -253,6 +392,35 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["poziom 22, „Mrok z Wnętrza”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Z Mistrzem Przetrwania, w Formie Demona: Cios Mangusty z dwiema broniami jednoręcznymi wzmacnia obie; z bronią dwuręczną jego bonus do obrażeń to +1/8 AGY.",
+            when: [
+              {
+                kind: "effectActive",
+                entryId:
+                  "pathOption:czarnoksieznik:lowca_demonow:22:forma_demona",
+              },
+            ],
+          },
+          {
+            kind: "reminder",
+            note: "Z Władcą Bestii: towarzysz w Zwierzęcej Formie Demona ma +2 Pancerza i ruchy +1/+2/+2.",
+          },
+        ],
+        pending: [
+          {
+            need: "conditionalBonus",
+            note: "W Formie Demona, zależnie od talentu 10. poziomu: Mistrzostwo Zniszczenia +2 obrażeń zdolności i +2% krytyka; Mistrzostwo Cierpienia +1d4 Pancerza zamiast +1 i bez kosztu Kondycji wejścia; Strzelec wyborowy +2 zasięgu i obrażeń strzału podstawowego.",
+          },
+          {
+            need: "trigger",
+            note: "Z Postrachem Wirującej Otchłani, w Formie Demona: Ruch, Szarża lub Bieg dają dodatkową reakcję do początku następnej tury.",
+          },
+        ],
+      },
       minLevel: 22,
       requirementRules: [
         [
@@ -273,6 +441,28 @@ const data: SchoolFile = {
       name: "Promień Zagłady",
       page: 412,
       text: "Wystrzeliwujesz promień Fel, który zadaje obrażenia wszystkim w linii. W pierwszej turze zbierasz w sobie Energię, natomiast w kolejnych turach zadajesz wszystkim celom w ustalonej przez Ciebie wcześniej linii dotkliwe obrażenia. Istoty duże i większe, przez które promień przechodzi na wylot otrzymują 150% obrażeń. Przemieszczenie się przerywa efekt podtrzymania.",
+      combat: {
+        effect: {
+          kind: "sustained",
+          duration: { turns: 3 },
+          upkeep: {
+            cost: [{ resource: "energy", amount: 3 }],
+            at: "turnStart",
+          },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Podtrzymanie: 1 tura, szansa UM + 10. Przemieszczenie się przerywa podtrzymanie.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "custom",
+            note: "Pierwsza tura to przygotowanie (0,5 tury), obrażenia dopiero w kolejnych turach (aktywacja i podtrzymanie po 1 turze).",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -312,6 +502,14 @@ const data: SchoolFile = {
       name: "Nova Spaczenia",
       page: 412,
       text: "Zbierasz wokół siebie Energię Fel, która zwiększa twój Pancerz o 1 do początku następnej tury. Na początku twojej następnej tury Upadła Magia uwalnia się i zadaje obrażenia wszystkim istotom wokół ciebie.",
+      combat: {
+        effect: {
+          kind: "buff",
+          noManualExit: true,
+          bonuses: [{ kind: "stat", grant: { kind: "armor", amount: 1 } }],
+          triggers: [{ on: "turnStart", endsEffect: true }],
+        },
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -342,6 +540,18 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["poziom 7"],
+      combat: {
+        pending: [
+          {
+            need: "reaction",
+            note: "Użycie Punktu Przeznaczenia: 2 rzuty na nowy wynik, wybierasz korzystniejszy.",
+          },
+          {
+            need: "passive",
+            note: "Awans (5): +1 Punkt Przeznaczenia; brak warunku grantu opartego na wykupionym awansie.",
+          },
+        ],
+      },
       minLevel: 7,
       requirementRules: [
         [
@@ -358,6 +568,14 @@ const data: SchoolFile = {
       name: "Serce Demona",
       page: 412,
       text: "W twojej Piersi płonie ogień Fel. Za każdym razem, kiedy otrzymujesz obrażenia, żywi się on twoim Życiem. Jeśli w ciągu walki utraciłeś 20 punktów Życia, wyzwalasz wokół siebie wybuch, który zadaje 1d6 [[prawdziwych|keyword:prawdziwe]] obrażeń wszystkim sąsiadom ([[rozbłysk|keyword:rozblysk]]) i regenerujesz 1d4-1 punktów Energii. Efekt może aktywować się wielokrotnie w ciągu walki.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Co 20 utraconych w walce punktów Życia: wybuch 1d6 obrażeń prawdziwych sąsiadom i odzysk 1d4-1 Energii; wielokrotnie w walce.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -368,6 +586,29 @@ const data: SchoolFile = {
       name: "Demoniczny Pęd",
       page: 412,
       text: "Kolejna akcja „Bieg” (w tej turze) wymaga jedynie 0,5 tury. Można użyć raz na turę. Kolejny [[atak podstawowy|keyword:atak_podstawowy]] po wykonaniu tej akcji „Bieg” zyskuje bonusy jednakowe, jak te zapewniane przez Szarżę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 1 },
+          consumedBy: { kind: "basicAction", actionId: "action:bieg" },
+          bonuses: [
+            {
+              kind: "castTime",
+              scope: { kind: "basicAction", actionId: "action:bieg" },
+              castTime: { turns: 0.5 },
+            },
+          ],
+        },
+        passive: [
+          {
+            kind: "reminder",
+            note: "Kolejny atak podstawowy po Biegu z Demonicznego Pędu ma bonusy jak po Szarży.",
+            when: [
+              { kind: "judged", note: "Po Biegu skróconym Demonicznym Pędem." },
+            ],
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 1,
@@ -403,6 +644,28 @@ const data: SchoolFile = {
       name: "Ostrzał Spaczonej Magii",
       page: 412,
       text: "Wystrzeliwujesz w cel serię pocisków z energii Fel. Jeśli co najmniej 3 z nich zadadzą obrażenia celowi (wykonano rzut na obrażenia), możesz wyprowadzić w ten cel darmowy atak podstawowy (w tej lub następnej turze). Za każdym razem, kiedy zadajesz obrażenia [[atakiem podstawowym|keyword:atak_podstawowy]] (wykonano rzut na obrażenia), zmniejsza koszt Energii kolejnego „Ostrzału Spaczonej Magii” o 1 (efekt resetuje się po minucie poza walką).",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Co najmniej 3 pociski z rzutem na obrażenia w jeden cel: darmowy atak podstawowy w ten cel w tej lub następnej turze.",
+          },
+        ],
+        pending: [
+          {
+            need: "counter",
+            note: "Każde trafienie obniża koszt następnego Ostrzału o 1 Energii. Wyzeruj licznik po użyciu Ostrzału lub po minucie poza walką.",
+          },
+        ],
+        counters: [{ id: "trafienia", name: "Trafienia atakiem podstawowym" }],
+        triggers: [
+          {
+            on: "hit",
+            scope: { kind: "basicAttack" },
+            gain: [{ pool: { counter: "trafienia" }, amount: 1 }],
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -440,6 +703,20 @@ const data: SchoolFile = {
       name: "Cięcia Chaosu",
       page: 413,
       text: "Skaczesz pomiędzy celami będącymi w zasięgu, wykonując w każdego z nich ataki podstawowe (osobny rzut na trafienie za każdy atak). Można zaatakować w ten sposób maksymalnie 1+1/10 AGY celów. Nie można skoczyć ponownie do tego samego celu podczas jednego użycia. Skoki nie generują ataków okazji. Zasięg skoku liczy się do celu najbliższego ataku (pierwszy atak od siebie, kolejne od poprzedniego celu). Można doskakiwać do celów obok których nie ma wolnego pola, o ile pozostaje nad nim przestrzeń, zdolna pomieścić użytkownika. Ostatni cel zdolności musi mieć obok siebie wolne pole.",
+      combat: {
+        ways: [
+          {
+            id: "dwureczna",
+            label: "Bronią dwuręczną",
+            mechanics: { cost: [{ resource: "energy", amount: 7 }] },
+          },
+          {
+            id: "jednoreczna",
+            label: "Bronią jednoręczną",
+            mechanics: { cost: [{ resource: "energy", amount: 4 }] },
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -477,6 +754,14 @@ const data: SchoolFile = {
       requirements: [
         "AGY >= 30, umiejętność podstawowa „Akrobatyka (3)” lub „Atletyka (3)”",
       ],
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Zasięg „Skoku w dal” +1/15 AGY, „Skoku wzwyż” +1/20 AGY.",
+          },
+        ],
+      },
       fields: {
         Typ: "Translokacja, rozbłysk",
         Obrażenia: "1d8+1/20 INT [fizyczne]",

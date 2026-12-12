@@ -22,6 +22,14 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 2,
       requirements: ["Zwój zapisania pomniejszego zaklęcia"],
+      combat: {
+        pending: [
+          {
+            need: "scaledCost",
+            note: "Zwój Kręgu II kosztuje połowę Energii zapisanego zaklęcia, czas użycia to jego czas +0,5 tury.",
+          },
+        ],
+      },
       fields: {
         Składniki: "arkusz, 3x pył magiczny",
       },
@@ -48,6 +56,7 @@ const data: SchoolFile = {
       name: "Zwój zapisania ulepszenia",
       page: 430,
       text: "Umożliwia naniesienie ulepszenia z Zaklinania na zwój. Jeśli ulepszenie powoduje wygenerowanie losowych statystyk, odkryją się one na zwoju. Przeniesienie ulepszenia ze zwoju na fragment ekwipunku zajmuje 30 minut i jest akcją pewną. Ulepszenie można przenieść jedynie na przedmiot zwykły lub magiczny.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       puCost: 1,
@@ -67,6 +76,20 @@ const data: SchoolFile = {
       name: "Zwój osłony magicznej",
       page: 430,
       text: "Po użyciu zwój zaczyna unosić się w pobliżu posiadacza, tworząc Osłonę. Zwój działa przez 10 tur lub do wyczerpania wartości [[osłony|keyword:oslona]]. Każdą osobę może chronić jednocześnie tylko 1 zwój osłony magicznej.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 10 },
+          bonuses: [],
+          noManualExit: true,
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Osłona 2d6+3 wygasa po wyczerpaniu, maks. 1 zwój na osobę.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       puCost: 1,
@@ -95,6 +118,14 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 1,
       requirements: ["zdolność „Zwój zapisania większego zaklęcia”"],
+      combat: {
+        pending: [
+          {
+            need: "scaledCost",
+            note: "Zwój Kręgu III kosztuje połowę Energii zapisanego zaklęcia, min. 1; czas użycia to jego czas +1 tura.",
+          },
+        ],
+      },
       fields: {
         Składniki: "arkusz, kryształ magiczny, 1 pył magiczny",
       },
@@ -126,6 +157,7 @@ const data: SchoolFile = {
       name: "Zwój ochrony lokacji",
       page: 430,
       text: 'Zwój można zakląć dowolnym zaklęciem pierwszego kręgu, typu natychmiastowe lub pocisk. Zaklęty zwój ochrony lokacji można przyłożyć do płaskiej powierzchni i aktywować. Jest to pewna akcja typu "inne" zajmująca 2 tury. Po aktywacji zwój zamienia się w Aktywny zaklęty zwój.',
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -145,6 +177,7 @@ const data: SchoolFile = {
       name: "Zwój teleportacji",
       page: 430,
       text: "Sporządzony zwój pozwala przeprowadzić uproszczoną wersję umiejętności otwierania portalu, poprawne aktywowanie zwoju wymaga Sztuki magicznej (1). Użycie trwa 60 sekund po których aktywuje się umiejętność „Portal” z Księgi Mocy Tajemnych maga. Aby aktywować portal drugiego lub wyższego stopnia, zwój musi zostać dodatkowo doładowany materiałami magicznymi, zgodnymi z opisem zaklęcia. Otwarty portal zawsze posiada 20 energii.",
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -173,6 +206,7 @@ const data: SchoolFile = {
           "Możesz tworzyć zwoje teleportacji na zasadach zdolności „Wrota Międzywymiarowe” z Księgi Mocy Tajemnych maga. Portale otwarte za pomocą twoich zwojów teleportacji posiadają od teraz 30 energii.",
       },
       requirements: ["zdolność „Zwój teleportacji”, poziom >=20"],
+      combat: {},
       minLevel: 20,
       refs: ["ability:ksiega_inskrypcji:zwoj_teleportacji"],
       requirementRules: [

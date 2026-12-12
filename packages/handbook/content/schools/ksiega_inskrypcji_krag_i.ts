@@ -23,6 +23,7 @@ const data: SchoolFile = {
       name: "Odczarowanie",
       page: 429,
       text: "Umożliwia niszczenie przedmiotów przenikniętych Energią magiczną. W wyniku odczarowania powstaje: z Przedmiotu magicznego – 1d3 Magicznego Pyłu; z Artefaktu – 1d3 Magicznych Kryształów; z Relikwii – 1 Serce Magii, 1d3 Magicznych Kryształów. Odczarowanie 1 przedmiotu zajmuje pół godziny.",
+      combat: {},
       activation: "pasywna",
       puCost: 1,
     },
@@ -32,6 +33,14 @@ const data: SchoolFile = {
       name: "Zwój zapisania pomniejszego zaklęcia",
       page: 429,
       text: 'Umożliwia zapisanie na zwoju zdolności Kręgu 1 (typu Wzmocnienie, Pocisk, Natychmiastowe, Translokacja). Z jego użyciem, każdy może użyć zdolności za połowę jej kosztu Energii. Sukces zdolności determinuje się za pomocą Umiejętności Magicznych osoby używającej zwoju. Rzucenie zaklęcia ze zwoju zajmuje ilość tur równą czasowi rzucania zaklęcia oraz liczy się jako typ akcji "użycie przedmiotu".',
+      combat: {
+        pending: [
+          {
+            need: "scaledCost",
+            note: "Zwój Kręgu I kosztuje połowę Energii zapisanego zaklęcia; dziedziczy jego czas rzucania.",
+          },
+        ],
+      },
       activation: "aktywna",
       puCost: 1,
       fields: {
@@ -47,6 +56,20 @@ const data: SchoolFile = {
       name: "Zwój zaklętej energii magicznej",
       page: 429,
       text: "Użycie zwoju wyzwala energię magiczną. Osoba używająca zwoju zaczyna regenerować dodatkowo 2 energii na turę, przez 3 kolejne tury. Użycie zwoju jest akcją pewną zajmującą 0,5 tury. Jedna osoba może być objęta efektem maksymalnie 1 raz na godzinę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 4 },
+          bonuses: [
+            { kind: "renewal", resource: "energy", amount: 2 },
+            {
+              kind: "reminder",
+              note: "Jedna osoba może skorzystać ze zwoju najwyżej raz na godzinę.",
+            },
+          ],
+          noManualExit: true,
+        },
+      },
       activation: "aktywna",
       puCost: 1,
       fields: {
@@ -65,6 +88,14 @@ const data: SchoolFile = {
       name: "Zwój magicznego światła",
       page: 429,
       text: "Użycie zwoju sprawia, że zaczyna on świecić światłem jaśniejszym od pochodni na 2 godziny. Arkusz można użyć do 4 razy przed wyczerpaniem jego Energii. Użycie zwoju jest akcją pewną zajmującą 0,5 tury.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Zwój świeci przez 2 godziny. Jeden arkusz wystarcza na 4 użycia.",
+          },
+        ],
+      },
       activation: "aktywna",
       puCost: 1,
       fields: {

@@ -27,6 +27,14 @@ const data: SchoolFile = {
       name: "Jeździecka koordynacja",
       page: 479,
       text: "Jeździec dopasowuje swoje ruchy tak, aby mniej męczyć wierzchowca w trakcie ruchu. Maksymalna Kondycja dosiadanego wierzchowca zwiększa się o 1/10 AGY jeźdźca.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Maksymalna Kondycja dosiadanego wierzchowca +1/10 AGY jeźdźca.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -36,6 +44,15 @@ const data: SchoolFile = {
       name: "Kłus",
       page: 479,
       text: "Jeździec poświęca całą turę na wydawanie poleceń wierzchowcowi (zamiast połowy), aby zwiększyć zasięg jego ruchów o +1/+1/+3.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 1 },
+          bonuses: [
+            { kind: "reminder", note: "Wierzchowiec: zasięg ruchów +1/+1/+3." },
+          ],
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -58,6 +75,14 @@ const data: SchoolFile = {
       name: "Skok przez gnoma",
       page: 479,
       text: "Wierzchowiec w trakcie swojej akcji biegu, może przeskoczyć nad istotą mniejszą od siebie, z którą nie sąsiaduje w momencie rozpoczynania ruchu. Nie generuje przy tym ataków okazji. Jeździec w trakcie skoku musi wykonać test na „Jeździectwo”+10. Niepowodzenie spowoduje upadek jeźdźca (nie wierzchowca) w miejscu skoku, oraz pozwoli wrogowi wyprowadzić ataki okazji. Skok można wykonać maksymalnie 1 raz na turę.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Raz na turę podczas Biegu wierzchowca test Jeździectwa +10. Porażka oznacza upadek jeźdźca i umożliwia ataki okazji.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
       fields: {
@@ -77,6 +102,18 @@ const data: SchoolFile = {
       name: "Swoboda w siodle",
       page: 479,
       text: "Zmniejsza karę na wykonywanie „Uników” na koniu o 10.",
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: { kind: "reaction", skillIds: ["skill:unik"] },
+            amount: 10,
+            when: [
+              { kind: "judged", note: "Unik na koniu (zmniejsza karę o 10)." },
+            ],
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -86,6 +123,15 @@ const data: SchoolFile = {
       name: "Zaufanie",
       page: 479,
       text: "Kiedy dosiadasz wierzchowca, jego szansa na „Odwagę” wzrasta o 15.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Wierzchowiec: +15 do „Odwagi”.",
+            when: [{ kind: "judged", note: "Dosiadając wierzchowca." }],
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -99,6 +145,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Galop”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Galop kumuluje się do 3 razy (można nie przyspieszać ponad zwykły); Bieg wierzchowca kosztuje +1 Kondycji za każdy poziom kumulacji powyżej 1.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -117,6 +171,20 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["„Kłus”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Na końcu tury z Kłusem: ruchy wierzchowca dodatkowo +1/+1/+2, szansa na trafienie wierzchowca lub jeźdźca −7. Kończy się na początku tury bez ponownego Kłusu.",
+            when: [
+              {
+                kind: "effectActive",
+                entryId: "ability:ksiega_manewrow_jezdzieckich:klus",
+              },
+            ],
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -136,6 +204,15 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Swoboda w siodle”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Gdy jesteś celem akcji, której da się uniknąć, reakcję może wykonać wierzchowiec; przy sukcesie oboje przesuwacie się na sąsiednie pole, a Ty masz efekty udanego uniku.",
+            when: [{ kind: "judged", note: "Dosiadając wierzchowca." }],
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -155,6 +232,15 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Wierność”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Wierność daje dodatkowe +5 do „Odwagi”; panikujący wierzchowiec nie zrzuca jeźdźca.",
+            when: [{ kind: "judged", note: "Dosiadając wierzchowca." }],
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -173,6 +259,15 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["zdolność „Zaufanie”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "„Odwaga” wierzchowca +10 ponad Zaufanie; jeździec też dostaje cały bonus.",
+            when: [{ kind: "judged", note: "Dosiadając wierzchowca." }],
+          },
+        ],
+      },
       requirementRules: [
         [
           {

@@ -16,6 +16,7 @@ const data: SchoolFile = {
       name: "Tajemny Wybuch",
       page: 379,
       text: "Mag wywołuje wybuch czystej Mocy Tajemnej.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -52,6 +53,7 @@ const data: SchoolFile = {
       name: "Błysk",
       page: 379,
       text: "Czarodziej używa swojej tajemnej sztuki, by przenieść się w mgnieniu oka w niedalekie miejsce, nie bliżej niż 5j. od miejsca użycia. Nie generuje ataków okazji. Można użyć będąc Powalonym.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -87,6 +89,14 @@ const data: SchoolFile = {
       name: "Tajemne pociski",
       page: 379,
       text: "Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 1 punkt Energii.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Co najmniej 2 trafione pociski z rzutem na obrażenia przywracają 1 Energii.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -123,6 +133,7 @@ const data: SchoolFile = {
       name: "Tajemna Eksplozja",
       page: 379,
       text: "Wyzwalasz z siebie magiczną energię i zadajesz obrażenia wszystkim wrogom dookoła Ciebie.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -150,6 +161,19 @@ const data: SchoolFile = {
       name: "Podstawy korzystania z różdżek i kosturów",
       page: 379,
       text: "Umożliwia postaci prawidłowe korzystanie z różdżek. Używanie Kostura zwiększa szansę na sukces „Uniku” i „Parady” o 5.",
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: {
+              kind: "reaction",
+              skillIds: ["skill:unik", "skill:parada"],
+            },
+            amount: 5,
+            when: [{ kind: "judged", note: "Podczas używania kostura." }],
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -159,6 +183,34 @@ const data: SchoolFile = {
       name: "Zebranie Magii",
       page: 379,
       text: "Wzmacniasz zmysły istoty Magią Tajemną. Zyskuje ona na czas działania efektu +5% szansy na „Spostrzegawczość” i +2% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]]. Można objąć na raz maksymalnie 1 cel. Można użyć na sobie. Zdolność przestanie działać w momencie, gdy Energia użytkownika się skończy, lub jeśli użyto na sojuszniku, w momencie gdy dzieli was więcej niż wynosi maksymalny zasięg zdolności.",
+      combat: {
+        effect: {
+          kind: "sustained",
+          bonuses: [
+            {
+              kind: "stat",
+              grant: {
+                kind: "skillChance",
+                skillId: "skill:spostrzegawczosc",
+                amount: 5,
+              },
+            },
+            { kind: "critRange", scope: { kind: "all" }, amount: 2 },
+            {
+              kind: "reminder",
+              note: "Tylko 1 cel. Efekt kończy się po wyczerpaniu Energii lub gdy sojusznik znajdzie się poza zasięgiem.",
+            },
+          ],
+          target: "ally",
+          upkeep: { at: "turnEnd", cost: [{ resource: "energy", amount: 1 }] },
+        },
+        pending: [
+          {
+            need: "upkeep",
+            note: "Po koszcie początkowym 3 Energii dopłacaj po 1 Energii za każdą kolejną turę, bez dopłaty w turze rzucenia.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -197,6 +249,7 @@ const data: SchoolFile = {
       name: "Zaklęcie spowalniające",
       page: 380,
       text: "Mag zaburza upływ czasu celu. Cel straci 0,5 tury w swojej najbliższej turze. Można użyć nie częściej niż raz na 4 tury.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -236,6 +289,7 @@ const data: SchoolFile = {
       name: "Polimorfia",
       page: 380,
       text: "Zamienia cel w owcę (będącą wielkości oryginalnego celu). Cel musi być istotą organiczną. Otrzymanie obrażeń przez cel lub próba zmiany lokalizacji celu przez osoby inne niż sam cel znosi efekt. Efekt utrzymuje się przez 1d10+1/10 INT minut. Będąc w formie owcy, istota może jedynie wykonywać ruchy 3/-/-.\n\nW momencie rzucenia zdolności i na koniec każdej swojej tury, cel wykonuje rzut na „Koncentrację”. Jeśli powiedzie, efekty zaklęcia zostają zniesione.\n\nZaklęcie to działa dużo skutecznej na prostaczków (brana jest pod uwagę różnica INT rzucającego i celu, jak również poziom celu). Poniższa tabelka przedstawia zmienne i ich wpływ:\n\nINT (celu) / INT (rzucającego):\n- ≥ 2 – Brak modyfikatorów do rzutu na „Koncentrację”\n- > 0,5 i < 2 – Cel zyskuje karę do rzutu na „Koncentrację” o wartości -10\n- ≤ 0,5 – Cel zyskuje karę do rzutu na „Koncentrację” o wartości -20\n\nMaksymalne Życie (celu) / poziom (rzucającego):\n- ≥ 15 – Cel rzuca na „Koncentrację” 2 razy i wybiera lepszy wynik\n- > 3 i < 15 – Cel wykonuje pojedynczy rzut na „Koncentrację”\n- ≤ 3 – Cel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik\n\nJeśli zdolność użyta została poza walką na celu niespodziewającym się tego, cel wykonuje jedynie rzut wstępny na „Koncentrację”, a następnie powtarza rzut jedynie co minutę (zamiast co turę). Przez cel niespodziewający się rozumiemy taki, który nie ma obecnie powodów do niepokoju o swój dobrostan –przykładowo będzie to strażnik stojący spokojnie na nocnej warcie, ale nie gwardzista wyczekujący intruzów w czasie ataku na jego twierdzę.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -272,6 +326,28 @@ const data: SchoolFile = {
       name: "Teleportacja",
       page: 380,
       text: "Potężniejsza wersja błyśnięcia. Pozwala Magowi na przeniesienie się na dużo większy dystans. Czas rzucania można wydłużyć się do 5 tur, by szansa na zdolność stała się pewna.",
+      combat: {
+        ways: [
+          {
+            id: "szybka",
+            label: "Rzucanie przez 2 tury",
+            mechanics: {
+              cost: [{ resource: "energy", amount: 3 }],
+              castTime: { turns: 2 },
+            },
+            bonuses: [{ kind: "reminder", note: "Szansa UM + 10 (x2)." }],
+          },
+          {
+            id: "pewna",
+            label: "Rzucanie przez 5 tur",
+            mechanics: {
+              cost: [{ resource: "energy", amount: 3 }],
+              castTime: { turns: 5 },
+            },
+            bonuses: [{ kind: "reminder", note: "Pewny sukces." }],
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -302,6 +378,38 @@ const data: SchoolFile = {
       name: "Osłona Mocy Tajemnych",
       page: 380,
       text: "Mag otacza wybrany cel (nie siebie) magiczną osłoną. Tarcza ta całkowicie chroni przed obrażeniami na okres 1 tury. Za każde 3 punkty obrażeń, jakie przyjęła na siebie tarcza (przed redukcją przez pancerz), rzucający Mag traci 1 punkt Energii.",
+      combat: {
+        ways: [
+          {
+            id: "reakcja",
+            label: "Reakcja",
+            mechanics: {
+              cost: [{ resource: "energy", amount: 2 }],
+              castTime: null,
+            },
+            bonuses: [
+              { kind: "reminder", note: "Trwa do początku tury celu tarczy." },
+            ],
+          },
+          {
+            id: "pol_tury",
+            label: "Rzucanie przez 0,5 tury",
+            mechanics: {
+              cost: [{ resource: "energy", amount: 2 }],
+              castTime: { turns: 0.5 },
+            },
+            bonuses: [
+              { kind: "reminder", note: "Trwa do początku tury Maga." },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "scaledCost",
+            note: "Po 1 Energii za każde 3 obrażenia przyjęte przez tarczę przed Pancerzem.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -342,6 +450,11 @@ const data: SchoolFile = {
       name: "Tajemne Mistrzostwo",
       page: 381,
       text: "Pasywnie zwiększa twoją maksymalną Energię o 2. Ponadto zwiększa ono szansę na sukces umiejętności „Wyczucie Aury” o 10.",
+      combat: {},
+      grants: [
+        { kind: "resourceMax", resource: "energy", amount: 2 },
+        { kind: "skillChance", skillId: "skill:wyczucie_aury", amount: 10 },
+      ],
       circle: 2,
       activation: "pasywna",
     },
@@ -351,6 +464,14 @@ const data: SchoolFile = {
       name: "Ciasteczka Magiczne",
       page: 381,
       text: "Wytwarza magiczne ciastka, które kiedy spożyte, zwiększają Maksymalną Energię o 1+1/20 INT Energii przez 30 minut. Ciastka znikają po godzinie. Przy zjedzeniu więcej niż 1 ciastka, efekty nie kumulują się.",
+      combat: {
+        pending: [
+          {
+            need: "buff",
+            note: "Wytwarza 1d4+1 ciastek na 1 godzinę; zjedzenie daje +1+1/20 INT maksymalnej Energii na 30 minut, bez kumulacji.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -378,6 +499,103 @@ const data: SchoolFile = {
       name: "Mistrzostwo Energii",
       page: 381,
       text: "Za każdym razem, kiedy udaje Ci się rzucić zdolność „Tajemny Wybuch”, otrzymujesz poziom kumulacji „Przeładowania”, maksymalnie do 4 ładunków. Każdy ładunek „Przeładowania” zwiększa obrażenia zadawane przez kolejny „Tajemny Wybuch” o 1d8, lecz podwaja także koszt Energii tej zdolności. Użycie Tajemnych Pocisków usuwa wszystkie ładunki „Przeładowania” i przywraca 2d(obecna ilość ładunków) Energii. Niepowodzenie w rzucie na „Tajemny Wybuch” usuwa wszystkie obecne ładunki.",
+      combat: {
+        counters: [{ id: "przeladowanie", name: "Przeładowanie", max: 4 }],
+        triggers: [
+          {
+            on: "success",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
+            },
+            gain: [{ pool: { counter: "przeladowanie" }, amount: 1 }],
+          },
+          {
+            on: "fail",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
+            },
+            gain: [{ pool: { counter: "przeladowanie" }, amount: -4 }],
+          },
+          {
+            on: "use",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:tajemne_pociski",
+            },
+            gain: [{ pool: { counter: "przeladowanie" }, amount: -4 }],
+          },
+        ],
+        pending: [
+          {
+            need: "counter",
+            note: "Każdy ładunek Przeładowania podwaja koszt Energii Tajemnego Wybuchu. Tajemne Pociski przywracają 2d(liczba ładunków) Energii.",
+          },
+        ],
+        passive: [
+          {
+            kind: "damage",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
+            },
+            amount: "1d8",
+            when: [
+              {
+                kind: "poolAtLeast",
+                pool: { counter: "przeladowanie" },
+                amount: 1,
+              },
+            ],
+          },
+          {
+            kind: "damage",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
+            },
+            amount: "1d8",
+            when: [
+              {
+                kind: "poolAtLeast",
+                pool: { counter: "przeladowanie" },
+                amount: 2,
+              },
+            ],
+          },
+          {
+            kind: "damage",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
+            },
+            amount: "1d8",
+            when: [
+              {
+                kind: "poolAtLeast",
+                pool: { counter: "przeladowanie" },
+                amount: 3,
+              },
+            ],
+          },
+          {
+            kind: "damage",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
+            },
+            amount: "1d8",
+            when: [
+              {
+                kind: "poolAtLeast",
+                pool: { counter: "przeladowanie" },
+                amount: 4,
+              },
+            ],
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 3,
@@ -388,6 +606,38 @@ const data: SchoolFile = {
       name: "Przyspieszenie Fazowe",
       page: 381,
       text: "Zwiększa Zręczność (AGY) Maga o 3. Kiedy rzucisz „Tajemny Wybuch” lub „Tajemne Pociski”, masz możliwość wykonania jednej akcji „Ruch” jako akcji darmowej.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "castTime",
+              scope: { kind: "basicAction", actionId: "action:ruch" },
+              castTime: { free: true },
+            },
+          ],
+          consumedBy: { kind: "basicAction", actionId: "action:ruch" },
+        },
+        triggers: [
+          {
+            on: "use",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
+            },
+            startsEffect: true,
+          },
+          {
+            on: "use",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:tajemne_pociski",
+            },
+            startsEffect: true,
+          },
+        ],
+      },
+      grants: [{ kind: "characteristic", stat: "AGY", amount: 3 }],
       circle: 3,
       activation: "pasywna",
       puCost: 1,
@@ -404,6 +654,14 @@ const data: SchoolFile = {
       requirements: [
         "zdolności „Tajemne Pociski”, „Tajemny Wybuch”, „Lodowy Pocisk”, „Kula Ognia”",
       ],
+      combat: {
+        pending: [
+          {
+            need: "summon",
+            note: "Pryzmat działa 5 tur, ma 12 Życia i 3 Odporności na Magię. Maks. 1/20 INT pryzmatów; trafienia Tajemnych Pocisków wyzwalają kolejne zaklęcia z pryzmatu.",
+          },
+        ],
+      },
       fields: {
         Typ: "przywołanie",
         "Czas rzucania": "0,5 tury",
@@ -455,6 +713,20 @@ const data: SchoolFile = {
       activation: "pasywna/aktywna",
       puCost: 3,
       requirements: ["zdolność „Tajemne pociski”"],
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Każdy trafiony z 3 pocisków przywraca 2 Energii.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Tajemne Pociski i Większe Tajemne Pociski liczą Pancerz celu co najmniej 4 jako 3.",
+          },
+        ],
+      },
       fields: {
         Typ: "pocisk, grad (3)",
         Obrażenia: "2d6+1/15 INT [Magia Tajemna]",
@@ -501,6 +773,11 @@ const data: SchoolFile = {
       name: "Ewokacja",
       page: 381,
       text: "Dzięki mistrzostwu w swojej dziedzinie, Czarodziej potrafi wyczuć subtelny [[przepływ Mocy|ability:ksiega_tarczownika:przeplyw_mocy]] Tajemnej przez otaczający go świat. Raz na godzinę, Mag może wykonać rytuał, który przywraca mu wartość zasobów energii równą jego INT.",
+      combat: {
+        pending: [
+          { need: "trigger", note: "Sukces przywraca Energię równą INT." },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -533,6 +810,73 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 1,
       requirements: ["zdolność „Teleportacja”, >/= 40 INT"],
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 1 },
+          bonuses: [{ kind: "renewal", resource: "energy", stop: true }],
+        },
+        ways: [
+          {
+            id: "stopien_1",
+            label: "Stopień 1",
+            mechanics: { cost: [{ resource: "energy", amount: 4 }] },
+            bonuses: [
+              {
+                kind: "reminder",
+                note: "Do 2 + 1/5 INT km; test przechodzącego +15.",
+              },
+            ],
+          },
+          {
+            id: "stopien_2",
+            label: "Stopień 2",
+            mechanics: { cost: [{ resource: "energy", amount: 7 }] },
+            bonuses: [
+              {
+                kind: "reminder",
+                note: "Zużywa 1 Pył Magiczny. Do 10 + 3 x INT km; test przechodzącego +0.",
+              },
+            ],
+          },
+          {
+            id: "stopien_3",
+            label: "Stopień 3",
+            mechanics: { cost: [{ resource: "energy", amount: 10 }] },
+            bonuses: [
+              {
+                kind: "reminder",
+                note: "Zużywa 1 Kryształ Magiczny. Zasięg globalny; test przechodzącego −15.",
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "scaledCost",
+            note: "Za każdą istotę przechodzącą przez Portal: 1/2/3 Energii zależnie od stopnia.",
+          },
+          {
+            need: "renewal",
+            note: "Gdy Portal jest otwarty, także inne źródła nie mogą przywracać Energii.",
+          },
+          {
+            need: "usesPerDay",
+            note: "Licz wyłącznie użycia z ostatniego dnia. Po zamknięciu wynik 1d12 ≤ liczba tych użyć blokuje Portal na 4+1d4 godzin.",
+          },
+        ],
+        counters: [{ id: "uzycia", name: "Użycia Portalu" }],
+        triggers: [
+          {
+            on: "use",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:portal",
+            },
+            gain: [{ pool: { counter: "uzycia" }, amount: 1 }],
+          },
+        ],
+      },
       fields: {
         Typ: "portal",
         Dystans:
@@ -599,6 +943,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["zdolność „Portal”, >/= 60 INT, poziom >/= 20"],
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Portal Stopnia 4: otwarcie za 13 Energii i 3 Kryształy Magiczne, potem 4 Energii za istotę; zasięg międzyplanetarny lub międzywymiarowy, test −30.",
+          },
+        ],
+      },
       minLevel: 20,
       fields: {
         Zasięg: "inna planeta bądź inny wymiar",
@@ -630,6 +982,29 @@ const data: SchoolFile = {
       name: "Skupienie Magii",
       page: 382,
       text: "Pasywna: Zapewnia dodatkowo 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]]. Aktywna: Mag skupia magię tajemną zwiększając swoją szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] o 1+1/10 INT %. Trafienie krytyczne wpływa na zdolności Maga – zamiast jednak zwiększać wartość obrażeń do 150%, zapewnia w przypadku rzucenia zdolności w ich zakresie bonus do obrażeń (tej zdolności) o wartości +3, a w przypadku zdolności typu „grad”, zwiększa ilość instancji o 1.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 10 },
+          bonuses: [
+            { kind: "critRange", scope: { kind: "all" }, amount: "1+1/10 INT" },
+            {
+              kind: "critMultiplier",
+              scope: { kind: "abilities" },
+              percent: 100,
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "trigger",
+            note: "Krytyk zdolności daje jej +3 obrażeń zamiast 150%, a zdolności typu Grad zwiększa liczbę instancji o 1.",
+          },
+        ],
+      },
+      grants: [
+        { kind: "resourceMax", resource: "preparationPoints", amount: 1 },
+      ],
       circle: 3,
       activation: "pasywna/aktywna",
       puCost: 2,
