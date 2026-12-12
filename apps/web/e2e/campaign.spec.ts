@@ -129,6 +129,14 @@ test("a GM runs a fight for two players", async ({
   await player.goto("/wiki");
   await player.getByRole("link", { name: "Tura: Ork" }).click();
   await expect(player).toHaveURL(/\/battle$/);
+  const rate = player.getByLabel("Regeneracja na turę");
+  await expect(rate).toHaveValue("1");
+  await rate.fill("0");
+  await rate.press("Enter");
+  await expect(player.getByText(/Wstrzymana · po walce/)).toBeVisible();
+  await rate
+    .locator("../..")
+    .screenshot({ path: testInfo.outputPath("renewal.png") });
   // Battle mode has the whole fight: the order with the active one first, the player's statuses, their turn.
   const fight = player.getByRole("region", { name: "Walka" });
   await expectOrder(table(player), ["Ork", sali, zhaara]);

@@ -704,3 +704,31 @@ test("the GM sets the campaign's picture; members and invitees see it, nobody el
   expect(removed.coverUrl).toBeUndefined();
   expect((await ala.request(`campaigns/${id}/cover`)).status).toBe(404);
 });
+
+test("a player can pause renewal, then change the next gain without changing current energy", async () => {
+  const { gm, ala, olek, sali, id } = await table();
+  const change = {
+    type: "setTurnRenewal",
+    participantId: sali,
+    amount: 0,
+  } as const;
+  const energy = async () =>
+    (
+      (await (
+        await ala.request("characters/sali")
+      ).json()) as ResourceSaveResponse
+    ).character.resources.energy;
+  await ala.save("sali", { resources: { health: 9, energy: 2 } });
+  expect((await olek.act(id, change)).status).toBe(403);
+  expect((await ala.act(id, change)).status).toBe(200);
+  await gm.act(id, { type: "startCombat" });
+  expect(await energy()).toBe(2);
+  await ala.act(id, { ...change, amount: 3 });
+  expect(await energy()).toBe(2);
+  await gm.act(id, { type: "endTurn", activeId: sali, round: 1 });
+  await gm.act(id, { type: "setTurn", participantId: sali });
+  expect(await energy()).toBe(5);
+  await gm.act(id, { type: "endCombat" });
+  await gm.act(id, { type: "startCombat" });
+  expect(await energy()).toBe(6);
+});

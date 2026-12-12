@@ -52,3 +52,7 @@ export const BetweenFights: Story = {
     },
   },
 };
+
+export const RenewalPaused: Story = {
+  args: { me: { ...MOCK_CHARACTER_PARTICIPANT, turnRenewal: 0 } },
+};

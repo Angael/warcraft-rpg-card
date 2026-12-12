@@ -253,6 +253,32 @@ export function FightPanelView({
           ) : null}
         </div>
       </header>
+      <div className={s.renewal}>
+        <label>
+          Energia / Gniew na początku tury{" "}
+          <NumberField
+            aria-label="Regeneracja na turę"
+            min={0}
+            max={99}
+            value={me.turnRenewal ?? 1}
+            onCommit={(value) =>
+              void send({
+                type: "setTurnRenewal",
+                participantId: me.id,
+                amount: value ?? 1,
+              })
+            }
+          />
+        </label>
+        <span>
+          {me.turnRenewal === 0
+            ? "Wstrzymana"
+            : me.turnRenewal
+              ? "Zmieniona"
+              : "0 wstrzymuje regenerację"}{" "}
+          · po walce wraca +1
+        </span>
+      </div>
 
       <div className={s.body}>
         <ol ref={listRef} className={s.queue} aria-label="Kolejność">

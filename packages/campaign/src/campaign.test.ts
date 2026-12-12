@@ -516,3 +516,23 @@ test("passing time is remembered past a fight's end, and never comes from a requ
   assert.deepEqual(run(state, { type: "endCombat" }).lastTimePassed, passed);
   assert.equal(parseAction({ type: "timePassed", ...passed }), null);
 });
+
+test("turn renewal belongs to one character and expires after combat", () => {
+  const change = {
+    type: "setTurnRenewal",
+    participantId: "a",
+    amount: 0,
+  } as const;
+  assert.deepEqual(parseAction(change), change);
+  for (const amount of [-1, 0.5, 100, "0"])
+    assert.equal(parseAction({ ...change, amount }), null);
+  assert.ok(isAllowed(change, { isGm: false, ownIds: ["a"] }));
+  assert.ok(!isAllowed(change, { isGm: false, ownIds: ["b"] }));
+  const paused = run(party, change, { type: "startCombat" });
+  assert.equal(of(paused, "a").turnRenewal, 0);
+  assert.equal(of(paused, "b").turnRenewal, undefined);
+  assert.equal(
+    of(run(paused, { type: "endCombat" }), "a").turnRenewal,
+    undefined,
+  );
+});

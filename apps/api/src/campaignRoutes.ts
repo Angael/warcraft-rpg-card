@@ -395,7 +395,11 @@ export function addCampaignRoutes(
           .find((m) => characterParticipantId(m.user_id, m.slug) === startedId);
         if (member)
           renewResources(member, (character, envelope) =>
-            turnStartValues(character, readResourceLimits(envelope)),
+            turnStartValues(
+              character,
+              readResourceLimits(envelope),
+              after.participants.find((p) => p.id === startedId)?.turnRenewal,
+            ),
           );
       }
       if (action.type === "endCombat" && before.combat !== null) {

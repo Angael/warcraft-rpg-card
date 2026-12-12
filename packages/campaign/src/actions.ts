@@ -25,6 +25,7 @@ export type CampaignAction =
   /** Corrects the counter alone: statuses and resources stay as they are. */
   | { type: "setRound"; round: number }
   | { type: "setTurn"; participantId: string }
+  | { type: "setTurnRenewal"; participantId: string; amount: number }
   | { type: "setInitiative"; participantId: string; initiative: number | null }
   | {
       type: "place";
@@ -158,6 +159,10 @@ export const parseAction = (body: unknown): CampaignAction | null => {
       return { type, participantId };
     case "cloneNpc":
       return isNpcId(a.id) ? { type, participantId, id: a.id } : null;
+    case "setTurnRenewal":
+      return int(a.amount, 0, 99)
+        ? { type, participantId, amount: a.amount }
+        : null;
     case "setInitiative":
       return isInitiative(a.initiative)
         ? { type, participantId, initiative: a.initiative }
@@ -253,7 +258,7 @@ export const isAllowed = (
 ): boolean => {
   if (actor.isGm) return true;
   if (action.type === "endTurn") return actor.ownIds.includes(action.activeId);
-  if (action.type === "setInitiative")
+  if (action.type === "setInitiative" || action.type === "setTurnRenewal")
     return actor.ownIds.includes(action.participantId);
   return false;
 };
@@ -317,7 +322,10 @@ export const applyAction = (
     case "endCombat": {
       if (!combat) return state;
       // Initiative is rolled again for every fight.
-      const reset = (p: Participant): Participant => ({
+      const reset = ({
+        turnRenewal: _renewal,
+        ...p
+      }: Participant): Participant => ({
         ...p,
         initiative: null,
         ended: [],
@@ -343,6 +351,15 @@ export const applyAction = (
         participants.some((p) => p.id === action.participantId && p.inCombat)
         ? { ...state, combat: { ...combat, activeId: action.participantId } }
         : state;
+    case "setTurnRenewal":
+      return update(action.participantId, (p) => {
+        if (p.kind !== "character" || (p.turnRenewal ?? 1) === action.amount)
+          return p;
+        const { turnRenewal: _renewal, ...rest } = p;
+        return action.amount === 1
+          ? rest
+          : { ...rest, turnRenewal: action.amount };
+      });
     case "setInitiative":
       return update(action.participantId, (p) => ({
         ...p,
