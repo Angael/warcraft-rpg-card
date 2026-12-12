@@ -350,3 +350,23 @@ export const ActiveStance: Story = {
     staged({ fight: null, values: POOLS }),
   ],
 };
+
+/** A combat state adds to the chance: the number is in the info tone, its tooltip names the stance; the mark
+ *  beside it lists what the app leaves to the table. */
+export const CombatChance: Story = {
+  args: {
+    derived: {
+      ...meta.args.derived,
+      chanceBonuses: [{ label: "Stan bitewny", amount: 5, combat: true }],
+      notCounted: [
+        {
+          source: "Ulepszony stan bitewny",
+          note: "Tylko gdy cel stoi w zasięgu ataku. Prowadzący ocenia.",
+        },
+      ],
+    },
+  },
+};
+export const CombatChanceBattle: Story = {
+  args: { ...CombatChance.args, variant: "battle" },
+};

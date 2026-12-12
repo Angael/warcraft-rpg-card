@@ -76,6 +76,32 @@
   color: var(--tone-warning);
 }
 
+.fact[data-tone="accent"] {
+  font-weight: 700;
+  color: var(--tone-accent);
+}
+
+/* A combat state or scoped passive is in the chance. */
+.fact[data-tone="info"] {
+  font-weight: 700;
+  color: var(--tone-info);
+}
+
+.chance {
+  font-size: var(--fs-sm);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.combat {
+  color: var(--tone-info);
+}
+
+.weapon {
+  max-width: 12rem;
+}
+
 .fact[data-tone] svg {
   opacity: 1;
 }

@@ -32,7 +32,14 @@ export type FormulaTerm =
       value: number;
     }
   /** A named flat bonus added by the caller (ability chance bonuses). */
-  | { kind: "bonus"; sign: 1 | -1; label: string; value: number }
+  | {
+      kind: "bonus";
+      sign: 1 | -1;
+      label: string;
+      value: number;
+      /** From a combat state or a scoped passive (shown in the info tone). */
+      combat?: true;
+    }
   /** A base the parser can't evaluate ("Ukrycie + 10"), kept verbatim. */
   | { kind: "raw"; sign: 1; text: string };
 
@@ -40,7 +47,13 @@ export type FormulaTerm =
 export interface ChanceBonus {
   label: string;
   amount: number;
+  /** From a combat state or a scoped passive, not the number's own formula. */
+  combat?: true;
 }
+
+/** Whether a resolved formula holds a combat bonus (an active state, a scoped passive). */
+export const hasCombatTerm = (segment: { terms: readonly FormulaTerm[] }) =>
+  segment.terms.some((term) => term.kind === "bonus" && term.combat);
 
 export type FormulaSegment =
   | { type: "text"; text: string }
@@ -212,6 +225,7 @@ function chanceSegment(
     sign: bonus.amount < 0 ? -1 : 1,
     label: bonus.label,
     value: Math.abs(bonus.amount),
+    ...(bonus.combat ? { combat: true as const } : {}),
   }));
   const bonusTotal = bonuses.reduce((sum, bonus) => sum + bonus.amount, 0);
   // CHAIN is global and shared with matchAll (which copies lastIndex): reset after use.

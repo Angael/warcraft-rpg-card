@@ -1,7 +1,12 @@
 /**
  * Collects owned handbook combat bonuses for sheet derivation and matches them to actions.
  * Use the breakdown and reminder helpers when presenting an action or a character's combat rules.
+ * Amounts are numbers, handbook formulas ("2+1/20 SPT", read with the sheet's own formula
+ * compiler) or dice ("1d4-1", never added to a number: shown beside it).
  */
+import { roundDown } from "@/lib/calculations";
+import { compileFormula } from "@/lib/handbookRules";
+import { CHARACTERISTICS } from "@/types/enums";
 import {
   type ActionFacts,
   type CombatBonus,
@@ -25,7 +30,31 @@ export interface DerivedCombat {
   bonuses: SourcedCombatBonus[];
   active: string[];
   reactionsPerTurn: Breakdown;
+  /** Character level, for formula amounts ("poziom"). */
+  level: number;
 }
+
+const DICE = /\d*k\d+|\d*d\d+/i;
+
+/** Whether an amount is dice ("1d4-1"): rolled at the table, never added to a number. */
+export const isDiceAmount = (amount: string | number): amount is string =>
+  typeof amount === "string" && DICE.test(amount);
+
+/**
+ * A number or handbook formula amount for this character, rounded down like the sheet's
+ * stats; `undefined` for dice.
+ */
+export const amountValue = (
+  derived: Pick<DerivedCharacter, "characteristics" | "combat">,
+  amount: string | number,
+): number | undefined => {
+  if (typeof amount === "number") return amount;
+  if (isDiceAmount(amount)) return undefined;
+  const input: Record<string, number> = { poziom: derived.combat.level };
+  for (const stat of CHARACTERISTICS)
+    input[stat] = derived.characteristics[stat].total;
+  return roundDown(compileFormula(amount)(input));
+};
 
 export const deriveCombat = (
   inputs: EngineInputs,
@@ -56,7 +85,7 @@ export const deriveCombat = (
   };
   for (const id of ownedIds) collect(id, "passive", data[id]?.passive);
   for (const id of active) collect(id, "effect", data[id]?.effect?.bonuses);
-  return { bonuses, active, reactionsPerTurn };
+  return { bonuses, active, reactionsPerTurn, level: inputs.level };
 };
 
 const judgedNote = (bonus: CombatBonus): string | undefined =>
@@ -88,9 +117,10 @@ export const combatBreakdown = (
         note === undefined ? { sourceId } : { sourceId, note },
       );
     if (holds !== true) continue;
-    if (typeof bonus.amount === "string")
-      result.dice.push({ sourceId, amount: bonus.amount });
-    else addPart(result, sourceId, bonus.amount);
+    const value = amountValue(derived, bonus.amount);
+    if (value === undefined)
+      result.dice.push({ sourceId, amount: String(bonus.amount) });
+    else addPart(result, sourceId, value);
   }
   return result;
 };

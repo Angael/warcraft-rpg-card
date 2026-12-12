@@ -1,3 +1,4 @@
+import type { NotCountedNote } from "@/domain/combat/combatChance";
 import { sourceLabel } from "@/domain/engine/characterDerived";
 /**
  * Why: turns an engine ability (#35, `DerivedAbility` from deriveCharacter) into what an ability card
@@ -182,8 +183,10 @@ export interface DerivedAbilityView {
   legacy: boolean;
   /** Labels of the sources that took it away or refunded its book. */
   lostBy?: string[];
-  /** Book-wide chance bonuses for the card's "Szansa:" line, labelled by source. */
+  /** Book-wide and combat chance bonuses for the card's "Szansa:" line, labelled by source. */
   chanceBonuses: ChanceBonus[];
+  /** What the app can't count about the chance (judged conditions, dice), shown beside it. */
+  notCounted?: NotCountedNote[];
 }
 
 export const derivedAbilityView = (

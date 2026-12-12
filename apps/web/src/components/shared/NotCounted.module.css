@@ -1,0 +1,23 @@
+/* A quiet inline icon: it sits after a number and never moves it. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  color: var(--text-muted);
+  cursor: help;
+}
+
+.mark:hover,
+.mark:focus-visible {
+  color: var(--tone-info);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}

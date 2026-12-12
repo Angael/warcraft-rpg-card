@@ -45,12 +45,15 @@ import {
   FormulaText,
   useFormulaValues,
 } from "@/components/shared/FormulaText";
+import { NotCounted } from "@/components/shared/NotCounted";
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
+import type { NotCountedNote } from "@/domain/combat/combatChance";
 import {
   type ChanceBonus,
   type FormulaSegment,
   type FormulaValues,
+  hasCombatTerm,
   resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
@@ -112,14 +115,16 @@ const resolvePlain = (value: string, values: FormulaValues | null) => {
   };
 };
 
-/** Success chance as an orange percentage; hover shows how it is built. "Pewne" shows nothing. */
+/** Success chance as an accent percentage (info tone when a combat bonus is in it); hover shows how it is built. "Pewne" shows nothing. */
 function SpellChance({
   stat,
   chanceBonuses,
+  notCounted = [],
   values,
 }: {
   stat?: AbilityTextStat;
   chanceBonuses?: readonly ChanceBonus[];
+  notCounted?: readonly NotCountedNote[];
   values: FormulaValues | null;
 }) {
   if (!stat) return <span className={s.noRoll}>bez rzutu</span>;
@@ -133,17 +138,23 @@ function SpellChance({
   const number = seg ? seg.result : raw;
   const isNumber = /^-?\d+([,.]\d+)?$/.test(number);
   return (
-    <Tooltip
-      kicker="Szansa na sukces"
-      {...(seg
-        ? { content: <FormulaBreakdown segment={seg} /> }
-        : { title: raw })}
-    >
-      <span className={cx(s.chance, !isNumber && s.chanceText)}>
-        {number}
-        {isNumber ? <small>%</small> : null}
-      </span>
-    </Tooltip>
+    <span className={s.chanceLine}>
+      <Tooltip
+        kicker="Szansa na sukces"
+        {...(seg
+          ? { content: <FormulaBreakdown segment={seg} /> }
+          : { title: raw })}
+      >
+        <span
+          className={cx(s.chance, !isNumber && s.chanceText)}
+          data-combat={(seg && hasCombatTerm(seg)) || undefined}
+        >
+          {number}
+          {isNumber ? <small>%</small> : null}
+        </span>
+      </Tooltip>
+      <NotCounted notes={notCounted} />
+    </span>
   );
 }
 
@@ -511,6 +522,7 @@ export function AbilityCard({
         <SpellChance
           stat={stats.chance}
           chanceBonuses={derived?.chanceBonuses}
+          notCounted={derived?.notCounted}
           values={values}
         />
         <SideFacts side={stats.side} values={values} />
