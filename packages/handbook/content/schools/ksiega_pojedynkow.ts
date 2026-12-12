@@ -200,14 +200,6 @@ const data: SchoolFile = {
         Koszt: "3 Energii/Gniewu",
         Szansa: "pewne",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 3,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           turns: 0.5,
@@ -283,18 +275,6 @@ const data: SchoolFile = {
         "Czas trwania": "3 tury",
         Koszt: "4 Energii i 4 Gniewu",
         Szansa: "pewne",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 4,
-          },
-          {
-            resource: "rage",
-            amount: 4,
-          },
-        ],
       },
       mechanics: {
         castTime: {

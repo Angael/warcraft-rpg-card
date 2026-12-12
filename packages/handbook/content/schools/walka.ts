@@ -152,14 +152,6 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Szansa: "BS + MBS",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 2,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           turns: 0.5,
@@ -202,14 +194,6 @@ const data: SchoolFile = {
         "Czas rzucania": "darmowe",
         Koszt: "2 Energii [broń jednoręczna] | 3 Energii [broń dwuręczna]",
         Szansa: "pewna",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 2,
-          },
-        ],
       },
       mechanics: {
         castTime: {

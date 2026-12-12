@@ -79,17 +79,6 @@ const data: SchoolFile = {
         Szansa:
           "UM + 10 (aktywacja), UM + 20 (na początku każdej tury – podtrzymanie)",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 2,
-          },
-        ],
-        castTime: {
-          turns: 0.5,
-        },
-      },
     },
     {
       id: "ability:ksiega_magii_chaosu:wzmocnienie_postrzegania",
@@ -284,17 +273,6 @@ const data: SchoolFile = {
         Koszt: "4 Energii (aktywacja) / 3 Energii (podtrzymywanie)",
         Szansa: "UM (aktywacja), UM+10 (podtrzymywanie)",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 4,
-          },
-        ],
-        castTime: {
-          turns: 1,
-        },
-      },
       mechanics: {
         range: {
           base: 5,
@@ -450,14 +428,6 @@ const data: SchoolFile = {
         "Zasięg skoku": "2+1/10 AGY",
         "Czas rzucania": "1 tura",
         Szansa: "pewne",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 7,
-          },
-        ],
       },
       mechanics: {
         castTime: {

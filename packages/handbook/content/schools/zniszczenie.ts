@@ -406,14 +406,6 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 2,
       requirements: ["„Niestabilna Teleportacja”, INT >/= 55"],
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 10,
-          },
-        ],
-      },
       mechanics: {
         range: {
           base: 4,

@@ -31,7 +31,6 @@ export {
   updateWeapon,
 } from "@/domain/character/mutations/equipment";
 export {
-  adjustResources,
   isCustomOtherResource,
   refillRaisedDestiny,
   setSkillRank,

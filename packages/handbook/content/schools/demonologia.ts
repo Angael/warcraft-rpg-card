@@ -97,14 +97,6 @@ const data: SchoolFile = {
         "Czas rzucania": "1 tura",
         Szansa: "UM + 10",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 2,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           turns: 1,
@@ -266,12 +258,6 @@ const data: SchoolFile = {
         Zasięg: "3",
         Szansa: "UM + 15",
       },
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          turns: 1,
-        },
-      },
       mechanics: {
         range: {
           base: 3,
@@ -293,9 +279,6 @@ const data: SchoolFile = {
           "do odwołania (1 tura [Akcja typu „Inne”]) lub do snu / utraty przytomności",
         "Czas rzucania": "1 minuta",
         Szansa: "pewne",
-      },
-      mechanicsCurated: {
-        cost: [],
       },
       mechanics: {
         castTime: {
@@ -321,18 +304,6 @@ const data: SchoolFile = {
       },
       requirements: ["umiejętność podstawowa Mistycyzm (3), poziom 10"],
       minLevel: 10,
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "preparation",
-            amount: 2,
-          },
-          {
-            resource: "energy",
-            amount: 15,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           minutes: 30,
@@ -506,14 +477,6 @@ const data: SchoolFile = {
       },
       requirements: ["poziom 15"],
       minLevel: 15,
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 15,
-          },
-        ],
-      },
       mechanics: {
         range: {
           base: 3,

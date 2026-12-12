@@ -135,6 +135,11 @@ test("a GM runs a fight for two players", async ({
   // Battle mode keeps the player's own statuses.
   const fight = dock(player);
   const mine = player.getByRole("region", { name: "Twoje statusy" });
+  await expect(player.getByRole("button", { name: /^Użyj/ })).toHaveCount(0);
+  await button(fight, "Pokaż kolejność").click();
+  await expect(dockQueue(player)).toBeVisible();
+  await button(fight, "Zwiń kolejność").click();
+  await expect(dockQueue(player)).toHaveCount(0);
   await button(fight, "Pokaż kolejność").click();
   await expectOrder(dockQueue(player), ["Ork", sali, zhaara]);
   await expect(fight).toContainText("Runda 1, potem ty");
@@ -494,7 +499,7 @@ test("the GM corrects the round without touching statuses", async ({
 
 test("a player who renames their character keeps their seat", async ({
   campaign: { gm, player },
-}) => {
+}, testInfo) => {
   const renamed = "Sali Nowa";
   await player.goto("/info");
   await button(player, "Edytuj postać").click();
@@ -507,9 +512,9 @@ test("a player who renames their character keeps their seat", async ({
   await expect(player.getByRole("heading", { name: renamed })).toBeVisible();
   await button(gm, "Rozpocznij walkę").click();
   // Their app still knows the seat is theirs: the only one at the table, so it is their turn.
-  await expect(
-    player.getByRole("button", { name: /^Twoja tura/ }).first(),
-  ).toBeVisible();
+  await expect(dock(player)).toContainText("Twoja tura");
+  if (testInfo.project.name === "desktop")
+    await expect(button(player, "Przejdź do Trybu Walki")).toBeVisible();
   const saves = await (await player.request.get("/api/characters")).json();
   expect(saves).toHaveLength(1);
 });

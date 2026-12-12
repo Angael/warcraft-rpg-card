@@ -50,7 +50,7 @@ const meta = {
   parameters: { layout: "fullscreen" },
   args: {
     view: withCrowd(MOCK_CHARACTER_ID),
-    me: { ...MOCK_CHARACTER_PARTICIPANT, turnSpent: 0.5 },
+    me: MOCK_CHARACTER_PARTICIPANT,
     characters: {},
     onSend: async () => true,
     open: false,
@@ -72,7 +72,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The player's turn: accent glow, the turn time and "Zakończ turę". */
+/** The player's turn: accent glow and "Zakończ turę". */
 export const MyTurn: Story = {};
 /** The player's turn with the order of play unfolded above the bar. */
 export const MyTurnExpanded: Story = { args: { open: true } };

@@ -434,9 +434,6 @@ const data: ClassFile = {
             Zasięg: "100 j.",
             Odnowienie: "raz na dzień",
           },
-          mechanicsCurated: {
-            cost: [],
-          },
           mechanics: {
             range: {
               base: 100,

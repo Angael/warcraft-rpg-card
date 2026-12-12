@@ -315,9 +315,6 @@ const data: ClassFile = {
             Odnowienie: "raz na godzinę",
           },
           text: "możesz sprawić, by twój następny okrzyk, przywrócił Ci ilość punktów Triumfu równą ilości celów (nie więcej niż 4), jakie obejmie. Można użyć jako darmowej akcji pewnej raz na godzinę.",
-          mechanicsCurated: {
-            cost: [],
-          },
           mechanics: {
             castTime: {
               free: true,
@@ -393,13 +390,6 @@ const data: ClassFile = {
           level: 25,
           activation: "aktywna",
           text: "możesz sprawić, by twoja kolejna akcja „szarża” była akcją darmową. Efekt odnawia się po 1 godzinie lub kiedy cel twojej ostatniej „szarży” stracił przytomność bądź umarł. Można aktywować raz na 2 tury.",
-          mechanicsCurated: {
-            cost: [],
-            cooldown: {
-              every: 2,
-              unit: "turn",
-            },
-          },
         },
       ],
     },
@@ -475,12 +465,6 @@ const data: ClassFile = {
             Odnowienie: "raz na 4 tury na cel",
           },
           text: "wojownik wywołuje test na [[Strach|keyword:strach_x]] (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
-          mechanicsCurated: {
-            cost: [],
-            castTime: {
-              turns: 1,
-            },
-          },
         },
         {
           id: "talent:wojownik:5:tratujaca_szarza",

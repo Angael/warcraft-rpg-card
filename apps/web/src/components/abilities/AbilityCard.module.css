@@ -202,16 +202,6 @@
   gap: 8px;
 }
 
-.actions {
-  flex: none;
-  align-items: center;
-}
-
-/* The Use button stands apart from the small icon actions before it. */
-.use {
-  margin-left: 6px;
-}
-
 .titleBlock {
   display: flex;
   flex-direction: column;

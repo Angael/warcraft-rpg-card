@@ -1,7 +1,7 @@
 /**
  * Why: the fight follows the player everywhere. While the open character's campaign is in a fight, a small dock in
  * the bottom-right corner says whose turn it is (their portrait, "Twoja tura" with an accent glow) and the round;
- * on the player's own turn it holds the turn time (`TurnTimeMeter`) and "Zakończ turę". Its toggle unfolds, over
+ * on the player's own turn it holds "Zakończ turę". Its toggle unfolds, over
  * the page and upward, the order of play with statuses and the health players may see, and how many enemies
  * fight. Open or closed is remembered in localStorage. On tablets/phones it sits above the bottom tab bar.
  * Use in: App, once, on every route (`TurnDock`); `TurnDockView` is the store-free view for stories.
@@ -29,7 +29,6 @@ import { turnQueue } from "../turnQueue";
 import { PartySheetDialog } from "./PartySheetDialog";
 import { CharacterPortrait, CreaturePortrait } from "./Portrait";
 import s from "./TurnDock.module.css";
-import { TurnTimeMeter } from "./TurnTimeMeter";
 
 const OPEN_KEY = "wrpg.turnDock.open";
 
@@ -218,8 +217,8 @@ export function TurnDockView({
       data-open={open || undefined}
     >
       <div className={s.card}>
-        {open ? (
-          <div id={moreId} className={s.more}>
+        <div className={s.reveal} id={moreId} inert={!open} aria-hidden={!open}>
+          <div className={s.more}>
             <div className={s.moreHead}>
               <span className={s.moreTitle}>Kolejność</span>
               <span className={s.enemies}>
@@ -245,7 +244,7 @@ export function TurnDockView({
               ))}
             </ol>
           </div>
-        ) : null}
+        </div>
 
         <div ref={barRef} className={s.bar}>
           <span className={s.face}>
@@ -265,17 +264,6 @@ export function TurnDockView({
           </output>
           {turn.isMine ? (
             <div className={s.actions}>
-              <TurnTimeMeter
-                compact
-                spent={me.turnSpent ?? 0}
-                onChange={(spent) =>
-                  void send({
-                    type: "setTurnSpent",
-                    participantId: me.id,
-                    spent,
-                  })
-                }
-              />
               <Button
                 loading={sending}
                 onClick={() => void send({ type: "endTurn", ...combat })}
@@ -288,7 +276,7 @@ export function TurnDockView({
             className={s.toggle}
             tooltip={open ? "Zwiń kolejność" : "Pokaż kolejność"}
             aria-expanded={open}
-            aria-controls={open ? moreId : undefined}
+            aria-controls={moreId}
             onClick={onToggle}
           >
             {open ? <ChevronDown size={18} /> : <ChevronUp size={18} />}

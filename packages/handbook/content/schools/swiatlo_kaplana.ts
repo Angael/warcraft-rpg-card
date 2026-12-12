@@ -282,11 +282,6 @@ const data: SchoolFile = {
         Szansa: "UM + 10",
       },
       puCost: 0,
-      mechanicsCurated: {
-        castTime: {
-          free: true,
-        },
-      },
       mechanics: {
         cost: [
           {
@@ -679,11 +674,6 @@ const data: SchoolFile = {
         Koszt: "8 Energii",
         Szansa: "pewne / 3x rzut na UM",
       },
-      mechanicsCurated: {
-        castTime: {
-          minutes: 10,
-        },
-      },
       mechanics: {
         cost: [
           {
@@ -714,9 +704,6 @@ const data: SchoolFile = {
         Szansa: "UM – 10",
       },
       puCost: 0,
-      mechanicsCurated: {
-        cost: [],
-      },
       mechanics: {
         castTime: {
           minutes: 10,

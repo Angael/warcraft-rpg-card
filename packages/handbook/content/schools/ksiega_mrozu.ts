@@ -303,9 +303,6 @@ const data: SchoolFile = {
         "Czas rzucania": "1 tura",
         Szansa: "pewne",
       },
-      mechanicsCurated: {
-        cost: [],
-      },
       mechanics: {
         castTime: {
           turns: 1,
@@ -413,11 +410,6 @@ const data: SchoolFile = {
         Typ: "reakcja / wzmocnienie, osłona Osłona: 15+INT",
         Koszt: "3 Energii",
         Szansa: "UM",
-      },
-      mechanicsCurated: {
-        castTime: {
-          free: true,
-        },
       },
       mechanics: {
         cost: [

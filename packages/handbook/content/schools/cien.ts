@@ -61,9 +61,6 @@ const data: SchoolFile = {
         Koszt: "wstrzymuje bazową regenerację Energii na okres kontroli",
         Szansa: "UM + 20",
       },
-      mechanicsCurated: {
-        cost: [],
-      },
       mechanics: {
         range: {
           base: 12,
@@ -168,14 +165,6 @@ const data: SchoolFile = {
         Szansa: "UM + 15",
       },
       puCost: 0,
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 1,
-          },
-        ],
-      },
       mechanics: {
         range: {
           base: 15,
@@ -308,9 +297,6 @@ const data: SchoolFile = {
         Koszt: "wstrzymuje regenerację Energii na okres rzucania",
         "Czas rzucania": "30 minut",
         Szansa: "UM",
-      },
-      mechanicsCurated: {
-        cost: [],
       },
       mechanics: {
         castTime: {
@@ -660,12 +646,6 @@ const data: SchoolFile = {
       activation: "aktywna",
       circle: 3,
       puCost: 4,
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          turns: 0.5,
-        },
-      },
     },
     {
       id: "ability:cien:slowo_cienia_widmo_spoza_czasu",

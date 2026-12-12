@@ -253,11 +253,6 @@ const data: SchoolFile = {
         Zasięg: "1,5 j.",
         Szansa: "UM+5",
       },
-      mechanicsCurated: {
-        castTime: {
-          free: true,
-        },
-      },
       mechanics: {
         cost: [
           {
@@ -330,14 +325,6 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Koszt: "3 Energii na turę",
         Szansa: "UM+10",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 3,
-          },
-        ],
       },
       mechanics: {
         castTime: {

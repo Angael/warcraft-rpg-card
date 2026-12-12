@@ -84,12 +84,6 @@ const data: SchoolFile = {
         Koszt: "3 Energii",
         Szansa: "UM + 10",
       },
-      mechanicsCurated: {
-        cooldown: {
-          every: 1,
-          unit: "turn",
-        },
-      },
       mechanics: {
         cost: [
           {
@@ -161,14 +155,6 @@ const data: SchoolFile = {
         Zasięg: "5+1/20 SPT",
         Koszt: "2 Energii (wymaga posiadania tarczy na wyposażeniu)",
         Szansa: "UM + 10",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 2,
-          },
-        ],
       },
       mechanics: {
         range: {

@@ -32,14 +32,6 @@ const data: SchoolFile = {
         Koszt: "3 Energii (Wojownik)/4 Energii (inna klasa)",
         Szansa: "pewne",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 3,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           free: true,
@@ -72,17 +64,6 @@ const data: SchoolFile = {
         "Czas rzucania (akcja przyciągnięcia)": "0,5 tury",
         "Koszt przyciągnięcia (akcja przyciągnięcia)": "brak",
         "Szansa (akcja przyciągnięcia)": "pewne",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "stamina",
-            amount: 1,
-          },
-        ],
-        castTime: {
-          turns: 0.5,
-        },
       },
     },
     {

@@ -3,7 +3,7 @@
  * Participants are kept in turn order: the list order is the order of play. Round and turn exist only
  * during combat; statuses also exist outside it, they just do not count down.
  * Handbook p. 11: an effect lasts until the end of its last turn, so statuses count down at the end of
- * their holder's turn. Ability cooldowns count down at the same time.
+ * their holder's turn.
  * Use in: actions.ts and the API's storage. Everything here is pure: a change returns a new state.
  */
 export type StatusTone = "danger" | "warning" | "success" | "info" | "magic";
@@ -29,13 +29,6 @@ export interface CampaignStatus {
   keywordId?: string;
 }
 
-export interface AbilityCooldown {
-  key: string;
-  name: string;
-  /** Turns of the holder left, the current one included; null = until combat ends. */
-  turns: number | null;
-}
-
 export interface Participant {
   /** `characterParticipantId(...)` or `npc:<random>`. */
   id: string;
@@ -47,9 +40,6 @@ export interface Participant {
   /** False: stays on the list, but the turn order skips it. */
   inCombat: boolean;
   statuses: CampaignStatus[];
-  cooldowns?: AbilityCooldown[];
-  /** Action time spent on this turn, measured in turns. */
-  turnSpent?: number;
   /** Names of the statuses that ran out at the end of its last turn, shown until its next one ends. */
   ended: string[];
   /** NPCs only. The API sends it to the GM alone. */
@@ -132,24 +122,15 @@ export const turnsUntil = (state: CampaignState, id: string): number | null => {
   return null;
 };
 
-/** The holder's turn ends: timed statuses and cooldowns lose a turn. */
+/** The holder's turn ends: its timed statuses lose a turn and those at 0 are gone. */
 const endTurnOf = (participant: Participant): Participant => {
-  const { cooldowns, ...rest } = participant;
-  const counted = rest.statuses.map((status) =>
+  const counted = participant.statuses.map((status) =>
     status.turns === null ? status : { ...status, turns: status.turns - 1 },
   );
-  const isOver = ({ turns }: { turns: number | null }) =>
-    turns !== null && turns <= 0;
-  const remaining = cooldowns
-    ?.map((cooldown) =>
-      cooldown.turns === null
-        ? cooldown
-        : { ...cooldown, turns: cooldown.turns - 1 },
-    )
-    .filter((cooldown) => !isOver(cooldown));
+  const isOver = (status: CampaignStatus) =>
+    status.turns !== null && status.turns <= 0;
   return {
-    ...rest,
-    ...(remaining?.length ? { cooldowns: remaining } : {}),
+    ...participant,
     statuses: counted.filter((status) => !isOver(status)),
     ended: counted.filter(isOver).map((status) => status.name),
   };

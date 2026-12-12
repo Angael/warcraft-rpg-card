@@ -493,121 +493,10 @@ test("a status remembers the turns it was given, and setting them starts the cou
   assert.equal("total" in (of(reset, "a").statuses[0] ?? {}), false);
 });
 
-const charge = {
-  type: "useAbility",
-  participantId: "a",
-  key: "action:szarza",
-  name: "Szarża",
-  time: 0.5,
-  cooldown: 2,
-} satisfies CampaignAction;
-const setSpent = (participantId: string, spent: number): CampaignAction => ({
-  type: "setTurnSpent",
-  participantId,
-  spent,
-});
-
-test("cooldowns tick only on their holder's turn, and fight cooldowns stay", () => {
-  const fight = { ...charge, key: "ability:fight", cooldown: "fight" } as const;
-  const used = run(started, charge, { ...fight, participantId: "b" });
-  const first = endTurn(used);
-  assert.deepEqual(of(first, "a").cooldowns, [
-    { key: charge.key, name: charge.name, turns: 1 },
-  ]);
-  const backToA = endTurn(endTurn(first));
-  assert.equal(of(backToA, "a").cooldowns?.[0]?.turns, 1);
-  const second = endTurn(backToA);
-  assert.equal("cooldowns" in of(second, "a"), false);
-  assert.deepEqual(of(endTurn(second), "b").cooldowns, [
-    { key: fight.key, name: fight.name, turns: null },
-  ]);
-});
-
-test("using abilities adds time, replaces cooldowns by key, and supports undo in combat", () => {
-  assert.equal(run(party, charge, setSpent("a", 1)), party);
-  const used = run(started, charge);
-  assert.equal(of(used, "a").turnSpent, 0.5);
-  assert.deepEqual(of(used, "a").cooldowns, [
-    { key: charge.key, name: charge.name, turns: 2 },
-  ]);
-  const replaced = run(used, {
-    ...charge,
-    name: "Nowa szarża",
-    time: 1,
-    cooldown: "fight",
-  });
-  assert.equal(of(replaced, "a").turnSpent, 1.5);
-  assert.deepEqual(of(replaced, "a").cooldowns, [
-    { key: charge.key, name: "Nowa szarża", turns: null },
-  ]);
-  const free = run(replaced, { ...charge, key: "action:free", cooldown: 0 });
-  assert.equal(of(free, "a").turnSpent, 2);
-  assert.deepEqual(of(free, "a").cooldowns, of(replaced, "a").cooldowns);
-  const undone = run(free, { ...charge, undo: true });
-  assert.equal(of(undone, "a").turnSpent, 1.5);
-  assert.equal("cooldowns" in of(undone, "a"), false);
-  const overUndone = run(undone, { ...charge, time: 2, undo: true });
-  assert.equal("turnSpent" in of(overUndone, "a"), false);
-});
-
-test("starting a turn clears only the incoming participant's spent time", () => {
-  const prepared = {
-    ...party,
-    participants: party.participants.map((p) => ({ ...p, turnSpent: 0.5 })),
-  };
-  const first = run(prepared, { type: "startCombat" });
-  assert.equal("turnSpent" in of(first, "a"), false);
-  assert.equal(of(first, "b").turnSpent, 0.5);
-  assert.equal(of(first, "c").turnSpent, 0.5);
-
-  const second = endTurn(run(first, setSpent("a", 1.5)));
-  assert.equal(of(second, "a").turnSpent, 1.5);
-  assert.equal("turnSpent" in of(second, "b"), false);
-  assert.equal(of(second, "c").turnSpent, 0.5);
-
-  const third = run(second, setSpent("b", 1), {
-    type: "setTurn",
-    participantId: "c",
-  });
-  assert.equal("turnSpent" in of(third, "c"), false);
-  assert.equal(of(third, "a").turnSpent, 1.5);
-  assert.equal(of(third, "b").turnSpent, 1);
-
-  const corrected = run(third, setSpent("c", 2), {
-    type: "setRound",
-    round: 2,
-  });
-  // Correcting the round counter starts nobody's turn.
-  assert.equal(of(corrected, "c").turnSpent, 2);
-  assert.equal(of(corrected, "b").turnSpent, 1);
-});
-
-test("ending combat clears spent time and all cooldowns on the table and bench", () => {
-  const npc = addNpc("Ork");
-  assert.equal(npc.type, "addNpc");
-  const used = run(
-    started,
-    npc,
-    place(npc.id, "table"),
-    charge,
-    { ...charge, participantId: npc.id, cooldown: "fight" },
-    place(npc.id, "bench"),
-  );
-  assert.equal(used.bench[0]?.cooldowns?.[0]?.turns, null);
-  assert.equal(used.bench[0]?.turnSpent, 0.5);
-  const ended = run(used, { type: "endCombat" });
-  assert.equal(ended.combat, null);
-  for (const p of [...ended.participants, ...ended.bench]) {
-    assert.equal("cooldowns" in p, false);
-    assert.equal("turnSpent" in p, false);
-  }
-});
-
 test("startedTurn detects combat start, a new active participant and a new round", () => {
   assert.equal(startedTurn(party, started), "a");
   assert.equal(startedTurn(started, endTurn(started)), "b");
   assert.equal(startedTurn(started, started), null);
-  assert.equal(startedTurn(started, run(started, charge)), null);
   assert.equal(
     startedTurn(started, run(started, { type: "setRound", round: 2 })),
     "a",
@@ -617,42 +506,6 @@ test("startedTurn detects combat start, a new active participant and a new round
   assert.equal(turnStartedBy(started, setRound, run(started, setRound)), null);
   const next = { type: "endTurn", round: 1, activeId: "a" } as const;
   assert.equal(turnStartedBy(started, next, run(started, next)), "b");
-});
-
-test("parses ability use and spent time in half turns", () => {
-  for (const action of [
-    charge,
-    { ...charge, time: 0, cooldown: 0 },
-    { ...charge, time: 99, cooldown: "fight", undo: true },
-    setSpent("a", 0),
-    setSpent("a", 1.5),
-    setSpent("a", 99),
-  ])
-    assert.deepEqual(parseAction(action), action);
-  for (const body of [
-    { ...charge, time: 0.3 },
-    { ...charge, time: 99.5 },
-    { ...charge, cooldown: -1 },
-    { ...charge, cooldown: 100 },
-    { ...charge, cooldown: null },
-    { ...charge, key: undefined },
-    { ...charge, key: " " },
-    { ...charge, key: "x".repeat(201) },
-    { ...charge, name: "" },
-    { ...charge, undo: false },
-    setSpent("a", 0.3),
-    setSpent("a", -0.5),
-    setSpent("a", 99.5),
-  ])
-    assert.equal(parseAction(body), null, JSON.stringify(body));
-});
-
-test("players can use abilities and edit spent time for their own participants", () => {
-  const player = { isGm: false, ownIds: ["a"] };
-  assert.equal(isAllowed(charge, player), true);
-  assert.equal(isAllowed(setSpent("a", 0.5), player), true);
-  assert.equal(isAllowed({ ...charge, participantId: "b" }, player), false);
-  assert.equal(isAllowed(setSpent("b", 0.5), player), false);
 });
 
 test("passing time is remembered past a fight's end, and never comes from a request", () => {

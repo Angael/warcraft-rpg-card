@@ -396,10 +396,10 @@ function mechanicsShapeErrors(m: unknown): string[] {
     if (
       !(
         isNum(c?.every) &&
-        ["turn", "minute", "hour", "day", "fight"].includes(c?.unit as string)
+        ["turn", "minute", "hour", "day"].includes(c?.unit as string)
       )
     )
-      out.push("cooldown must be { every, unit: turn|minute|hour|day|fight }");
+      out.push("cooldown must be { every, unit: turn|minute|hour|day }");
   }
   return out;
 }

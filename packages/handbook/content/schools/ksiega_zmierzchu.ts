@@ -85,14 +85,6 @@ const data: SchoolFile = {
       requirements: [
         "umiejętność podstawowa „Zastraszanie & Przesłuchiwanie (3)”",
       ],
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 1,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           free: true,
@@ -152,14 +144,6 @@ const data: SchoolFile = {
         "Czas rzucania": "darmowe",
         Koszt: "1 Punkt Przygotowania, +2 Szaleństwa",
         Szansa: "pewne",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "preparation",
-            amount: 1,
-          },
-        ],
       },
       mechanics: {
         castTime: {
@@ -226,14 +210,6 @@ const data: SchoolFile = {
         Koszt:
           "ustawia Energię na 50% wartości maksymalnej na cały czas rzucania, 2 Punkty Przygotowania",
         Szansa: "pewne",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "preparation",
-            amount: 2,
-          },
-        ],
       },
       mechanics: {
         castTime: {

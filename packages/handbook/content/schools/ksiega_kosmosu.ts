@@ -75,14 +75,6 @@ const data: SchoolFile = {
         Koszt: "2 KM, 4 Energii",
         Szansa: "pewne",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 4,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           turns: 1,
@@ -108,9 +100,6 @@ const data: SchoolFile = {
         Koszt: "1 KM",
         Szansa: "pewne",
       },
-      mechanicsCurated: {
-        cost: [],
-      },
       mechanics: {
         castTime: {
           free: true,
@@ -133,14 +122,6 @@ const data: SchoolFile = {
         "Czas działania": "1 minuta",
         Koszt: "2 KM, 6 Energii",
         Szansa: "UM",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 6,
-          },
-        ],
       },
       mechanics: {
         castTime: {
@@ -201,14 +182,6 @@ const data: SchoolFile = {
       requirements: [
         "jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU",
       ],
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 4,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           turns: 1,

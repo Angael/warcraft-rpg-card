@@ -34,10 +34,6 @@
     display: block;
     font-weight: 700;
   }
-  .action {
-    flex: none;
-    align-self: center;
-  }
   .message {
     margin-top: 2px;
     color: var(--text-muted);

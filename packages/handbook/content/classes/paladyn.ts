@@ -264,9 +264,6 @@ const data: ClassFile = {
             Odnowienie: "raz na godzinę",
           },
           text: "kiedy któryś członek drużyny w promieniu do 10 jednostek ma otrzymać obrażenia większe, niż jego aktualna wartość życia, zamiast tego może otrzymać je Paladyn (po redukcji przez pancerz) [można użyć raz na godzinę].",
-          mechanicsCurated: {
-            cost: [],
-          },
           mechanics: {
             range: {
               base: 10,
@@ -329,16 +326,6 @@ const data: ClassFile = {
           level: 20,
           activation: "aktywna",
           text: "kiedy wartość Życia Paladyna znajduje się poniżej 1/3 wartości maksymalnej, może on jako darmową akcję lub reakcję przywołać do swojej pomocy szlachetnego Strażnika Królów. Duch Światłości zstępuje na pole bitwy, zajmując wybraną wolną przestrzeń w zasięgu do 6 j. od Paladyna.\n\nSwoją turę wykonuje on po turach Paladyna, pierwszą z nich po jego najbliższej turze (jeśli Strażnik Królów został przywołany w trakcie tury Paladyna, będzie on mógł wykonać swoją turę dopiero po zakończeniu kolejnej tury Paladyna). Strażnik Królów utrzymuje się przez 1+1/20 SPT tur (Paladyna, do końca ostatniej tury). Może on zostać przywołany maksymalnie 1 raz na dzień.",
-          mechanicsCurated: {
-            cost: [],
-            castTime: {
-              free: true,
-            },
-            cooldown: {
-              every: 1,
-              unit: "day",
-            },
-          },
         },
       ],
     },
@@ -386,9 +373,6 @@ const data: ClassFile = {
             Zasięg: "10 j.",
           },
           text: "obrażenia zadane przez Ciebie w tej turze leczą wszystkich sojuszników w zasięgu do 10 j. (wartość przed redukcją przez pancerz). Jest to darmowa akcja. Można użyć raz na dzień.",
-          mechanicsCurated: {
-            cost: [],
-          },
           mechanics: {
             range: {
               base: 10,

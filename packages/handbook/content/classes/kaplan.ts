@@ -266,11 +266,6 @@ const data: ClassFile = {
             Koszt: "4 Energii.",
             Szansa: "UM-20",
           },
-          mechanicsCurated: {
-            castTime: {
-              free: true,
-            },
-          },
           mechanics: {
             cost: [
               {
