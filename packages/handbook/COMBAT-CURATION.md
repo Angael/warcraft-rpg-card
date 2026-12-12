@@ -12,8 +12,11 @@ furia.ts, protekcja.ts, classes/wojownik.ts, races/sethrakowie.ts (Dzieci Loa B�
 1. The ability's own direct effect on its targets (damage, a test it forces, a heal amount) needs no modelling: the
    player reads the card. If that is all → `combat: {}`.
 2. Standing bonuses that always hold while owned (armour, characteristics, skill chance, movement, speed, max resource,
-   a cost/cooldown change of one ability or a book) are `grants` (src/grants.ts). Missing and an existing grant kind
-   fits exactly → add the grant (grant checks must pass); otherwise `pending` {need:"passive"}.
+   Odporność na Magię, Próg Obłędu, Odwaga, maximum Obciążenie, jump ranges, Współczynnik Doświadczenia — kind
+   `derivedStat` —, a cost/cooldown change of one ability or a book) are `grants` (src/grants.ts). Amounts may be
+   formulas quoted from the text ("3+1/5 poziomu", "1+1/15 STA", "1/5 INT"); a characteristic formula may read only
+   the level. Missing and an existing grant kind fits exactly → add the grant (grant checks must pass); otherwise
+   `pending` {need:"passive"}.
 3. Scoped or conditional bonuses (basic attack, reactions, type „uderzenie”, a weapon kind, "kiedy jesteś w Stanie X",
    "mając 6 Gniewu", "poniżej połowy Życia") → `passive: CombatBonus[]` with `scope`/`when`. What the app cannot know
    (distance, target size, terrain, "ten cel") → `{kind:"judged", note}`.
@@ -38,9 +41,11 @@ furia.ts, protekcja.ts, classes/wojownik.ts, races/sethrakowie.ts (Dzieci Loa B�
    `skillIds`/`exceptSkillIds` (real ids from content/skills.ts); formula amounts as strings ("1/20 AGY",
    "2+1/10 SPT", dice "1d4-1"); bonus `castTime`; effect `consumedBy` (primed one-shot: "następny atak podstawowy w tej
    lub następnej turze" → effect {kind:"buff", duration:{turns:2}, consumedBy:{kind:"basicAttack"}, bonuses}); trigger
-   `startsEffect` (an event primes the entry's effect).
+   `startsEffect` (an event primes the entry's effect; the app starts it, and `consumedBy` ends it on the matching use);
+   `uses: {per: "day"|"fight", count}` for "N razy dziennie"/"raz na walkę" limits of the entry's own use (count may be
+   a formula "1+1/10 SPT"; an hourly limit beside it → a `reminder` bonus). Not for rerolls or passive effects.
 10. What the types cannot express (summons and their stats, random tables, rerolls, damage redirection, a change to
-    another ability that is not a grant op, uses per day) → `pending: [{need, note}]`, short Polish note quoting the
+    another ability that is not a grant op, a use limit on something other than the entry's own use) → `pending: [{need, note}]`, short Polish note quoting the
     numbers. Never invent a value.
 11. `textOnly` only for an important effect on the holder's own numbers deliberately left to the table.
 

@@ -148,6 +148,18 @@ See [`src/combat.ts`](src/combat.ts) for the field types and semantics.
   add to or spend counters or standard resources. Effects can have their own triggers.
 - `ways` defines two or more ways to use an entry, each with its own costs or bonuses.
 - `onFail` overrides the default failure cost when the entry says so.
+- `uses: { per: "day" | "fight", count }` limits how often the entry is used ("Maksymalnie 3 użycia
+  na dzień", "1+1/10 SPT razy dziennie": `count` may be a formula). The app counts uses, resets them
+  at the day's start (per day) or the fight's end (per fight), and shows "Użyj · 1/3 dziś" on the
+  use button; past the limit it only warns. A limit on something that is not the entry's own use
+  (a reroll, an effect of a passive) stays a `reminder` or `pending`. The counter id `uses` is
+  reserved.
+- `effect.consumedBy` (an `ActionScope`) makes a primed one-shot: the effect ends after the first
+  use its scope matches ("następny atak podstawowy w tej lub następnej turze" → buff
+  `{ turns: 2 }` with `consumedBy: { kind: "basicAttack" }`).
+- `trigger.startsEffect` starts the entry's `effect` when the trigger fires ("po trafieniu wroga
+  następny strzał podstawowy…" → trigger `{ on: "hit", scope: { kind: "basicShot" }, startsEffect:
+  true }` plus a primed effect). Undo and changed outcomes reverse both.
 
 An entry is **classified** once it has `combat`. Use `{}` when there is nothing to model.
 It is **handled** when `pending` is absent. List each mechanic awaiting support in `pending`
@@ -197,6 +209,16 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     otrzymujesz zamiast tego +2 PU)": the ability or talent, or the PU when the character already
     owns it (bought, or given by a source gained at the same level or earlier).
   - `armor` `{ amount }`: "zwiększa Pancerz o 1".
+  - `derivedStat` `{ stat, amount }`: the sheet's other derived numbers: `magicResistance`
+    (Odporność na Magię), `insanityThreshold` (Próg Obłędu), `courage` (Odwaga), `carryCapacity`
+    (maximum Obciążenie, j.), `longJump` / `highJump` (Skok w dal / wzwyż, j.; "Zasięgi skoków
+    rosną o 2" is both) and `experienceRate` (Współczynnik Doświadczenia in percent points: "+10%"
+    → 10). The sheet adds them to the stat with the source in its tooltip.
+  - Formula amounts: `characteristic`, `resourceMax` and `derivedStat` take a handbook formula
+    string instead of a number ("3+1/5 poziomu", "1+1/15 STA", "1/5 INT"): terms joined by `+`,
+    each a number or `a/b TOKEN` (a characteristic or `poziom`/`poziomu`); the text must contain
+    the formula. Characteristic formulas may read only the level ("Wszystkie Cechy rosną o
+    2+1/5 poziomu"); one that reads a characteristic ("Charyzma +1+1/10 INT") stays `pending`.
   Standing numeric bonuses can appear inside `choice` options. Keep situational effects (forms,
   stances, worn armor, per item or per ally), formulas of other stats, and bonuses to unmodelled
   stats in `text`.
