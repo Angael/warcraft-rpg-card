@@ -139,6 +139,7 @@ const data: ClassFile = {
           name: "Medycyna południa",
           page: 316,
           text: "„Medycyna południa” (pasywna) – pozwala na wykupienie zdolności Kręgu III typu „Tkanie Mgieł”. Zwiększa szansę na sukces wszystkich zdolności tego typu o 5.",
+          combat: {},
           classId: "class:mnich",
           level: 10,
           activation: "pasywna",
@@ -161,6 +162,7 @@ const data: ClassFile = {
           name: "Wiatr jak podłoga",
           page: 316,
           text: "„Wiatr jak podłoga” (pasywna) – pozwala na wykupienie zdolności Kręgu III typu „Chodzący po wietrze”. Zwiększa szansę na sukces wszystkich zdolności tego typu o 5.",
+          combat: {},
           classId: "class:mnich",
           level: 10,
           activation: "pasywna",
@@ -183,6 +185,7 @@ const data: ClassFile = {
           name: "Zawodowy alkoholik",
           page: 316,
           text: "„Zawodowy alkoholik” (pasywna) – pozwala na wykupienie zdolności Kręgu III typu „Gorzelnik”. Zwiększa szansę na sukces wszystkich zdolności tego typu o 5.",
+          combat: {},
           classId: "class:mnich",
           level: 10,
           activation: "pasywna",
@@ -218,6 +221,14 @@ const data: ClassFile = {
           name: "Aura Wytrwałości",
           page: 316,
           text: "„Aura Wytrwałości” (pasywna) – wszyscy sojusznicy w promieniu do 3 j. [poza Mnichem] regenerują na koniec tury Mnicha 1 punkt Kondycji.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Na koniec twojej tury sojusznicy do 3 j. poza tobą odzyskują po 1 Kondycji.",
+              },
+            ],
+          },
           classId: "class:mnich",
           level: 15,
           activation: "pasywna",
@@ -228,6 +239,7 @@ const data: ClassFile = {
           name: "Potężny Podmuch",
           page: 316,
           text: "„Potężny Podmuch” (aktywna) – wprawiasz powietrze w wybranym kierunku w [[stożku|keyword:stozek]] w ruch. Mnich wykonuje przeciwstawny rzut: UM+10 (mnicha) przeciwko Wytrzymałości (celów). Istoty zostają odepchnięte o 1 j. za każdy stopień przewagi Mnicha w teście.",
+          combat: {},
           classId: "class:mnich",
           level: 15,
           activation: "aktywna",
@@ -255,6 +267,7 @@ const data: ClassFile = {
           name: "Transfer Chi",
           page: 316,
           text: "„Transfer Chi” (aktywna) – pozwala przekazać sojusznikowi 5 punktów swojej Energii",
+          combat: {},
           classId: "class:mnich",
           level: 15,
           activation: "aktywna",
@@ -300,6 +313,29 @@ const data: ClassFile = {
           name: "Pośpiech do sukcesu",
           page: 316,
           text: "„Pośpiech do sukcesu” (pasywna) – przez pierwsze 3 tury walki, zyskujesz +5% szansy na sukces akcji ofensywnych, +2% szansy na trafienie krytyczne i +1 Odporności na Magię.",
+          combat: {
+            effect: {
+              kind: "buff",
+              duration: { turns: 3 },
+              noManualExit: true,
+              bonuses: [
+                {
+                  kind: "chance",
+                  scope: { kind: "all" },
+                  amount: 5,
+                  when: [{ kind: "judged", note: "Akcja ofensywna." }],
+                },
+                { kind: "critRange", scope: { kind: "all" }, amount: 2 },
+              ],
+            },
+            triggers: [{ on: "fightStart", startsEffect: true }],
+            pending: [
+              {
+                need: "passive",
+                note: "Przez pierwsze 3 tury walki Odporność na Magię rośnie o 1.",
+              },
+            ],
+          },
           classId: "class:mnich",
           level: 20,
           activation: "pasywna",
@@ -310,6 +346,14 @@ const data: ClassFile = {
           name: "Torpeda",
           page: 316,
           text: "„Torpeda” (pasywna) – zwiększa maksymalny zasięg zdolności „Turlanie się” o 1. Dzięki tej zdolności można przenikać przez wrogów, zadając im przy tym 1d6 punktów [[prawdziwych|keyword:prawdziwe]] obrażeń. Wrogowie zranieni przez „Turlanie się” zostają sprowokowani (1) (o ile ten ciągle będzie znajdował się z w ich zasięgu). Wróg może uniknąć „Turlania się”. Jeśli zadałeś wrogowi obrażenia „Turlaniem”, nie możesz użyć ponownie tej zdolności w tej turze.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Możesz przetoczyć się przez wrogów za 1d6 obrażeń prawdziwych i sprowokować ich (1) w zasięgu. Wrogowie mogą wykonać Unik. Po zadaniu obrażeń Turlaniem nie używaj go ponownie w tej turze.",
+              },
+            ],
+          },
           classId: "class:mnich",
           level: 20,
           activation: "pasywna",
@@ -332,6 +376,14 @@ const data: ClassFile = {
           name: "Znaki i Kadzidła Ochronne",
           page: 316,
           text: "„Znaki i Kadzidła Ochronne” (pasywna) – jeśli otrzymasz [[osłonę|keyword:oslona]] będąc poniżej 1/3 Maksymalnej wartości Życia, jej wartość zostanie powiększona o 4d4+1/15 SPT. Jeśli na początku kolejnej tury nadal jesteś objęty osłoną, zostaje ona zużyta, a ty regenerujesz Życie i Energię równe połowie wartości osłony. Efekt może aktywować się raz na godzinę.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Otrzymana poniżej 1/3 Życia Osłona rośnie o 4d4+1/15 SPT. Na początku kolejnej tury zużyj pozostałą Osłonę i odzyskaj połowę jej wartości w Życiu i Energii, raz na godzinę.",
+              },
+            ],
+          },
           classId: "class:mnich",
           level: 20,
           activation: "pasywna",
@@ -355,6 +407,29 @@ const data: ClassFile = {
           name: "Oddech Niebian",
           page: 316,
           text: 'Oddech Niebian (aktywna) – postać wyprowadza w [[stożku|keyword:stozek]] podmuch energii Chi, która obejmie określone cele w swoim zasięgu wybranym z poniższych efektów:\n- Chi-Ji - rzucający i sojusznicy w stożku zostają uzdrowieni o 2d4+1/20 CHA, jak również otrzymują dodatkową akcję [[reakcji|keyword:reakcja_2]] do końca następnej tury Mnicha;\n- Yu\'lon - wrogowie w zasięgu otrzymują 2d4+1/20 SPT obrażeń [[przebijających|keyword:przebijajace]] [Magia Tajemna]. Istoty, które otrzymały obrażenia od zdolności otrzymują karę o wartości -2 do Odporności na Magię do końca następnej tury Mnicha;\n- Niuzao - rzucający i sojusznicy w stożku otrzymują [[Osłonę|keyword:oslona]] o wartości 4d4+1/15 STA, jak również bonus do obrażeń od następnej akcji „szarża” (wykonanej w czasie działania osłony) o wartości +1/20 STA (Mnicha) obrażeń [fizyczne] – tak wzmocniona akcja „szarża” może (przy woli szarżującego) odrzucić cel (duży lub mniejszy) o 1 j. Osłona i dodatkowe efekty utrzymują się 2 tury.\n- Xuen - sojusznicy w stożku zdolności mogą jako darmową reakcję wykonać akcję "Ruch", która nie generuje ataków okazji. Do końca następnej tury Mnicha sojusznicy Ci zyskują +30 do Odwagi, jak również +5% szansy na trafienie krytyczne. „Oddechu Niebian" można użyć jako akcji darmowej typu [[natychmiastowe|keyword:natychmiastowe]] o szansie na sukces 91% i koszcie 4 Energii. Zdolności można użyć nie częściej niż raz na 4 tury.',
+          combat: {
+            ways: [
+              {
+                id: "chi_ji",
+                label: "Chi-Ji",
+                bonuses: [
+                  {
+                    kind: "reminder",
+                    note: "Rzucający i sojusznicy odzyskują 2d4+1/20 CHA Życia.",
+                  },
+                ],
+              },
+              { id: "yulon", label: "Yu’lon" },
+              { id: "niuzao", label: "Niuzao" },
+              { id: "xuen", label: "Xuen" },
+            ],
+            pending: [
+              {
+                need: "waysOfUse",
+                note: "Chi-Ji daje też dodatkową reakcję do końca następnej tury Mnicha. Niuzao daje rzucającemu i sojusznikom na 2 tury Osłonę 4d4+1/15 STA i +1/20 STA Mnicha do następnej Szarży podczas Osłony.",
+              },
+            ],
+          },
           classId: "class:mnich",
           level: 25,
           activation: "aktywna",
@@ -387,6 +462,28 @@ const data: ClassFile = {
           name: "Podmuch wiatru",
           page: 316,
           text: "„Podmuch wiatru” (pasywna) – Po wykonaniu ruchu, szansa na trafienie krytyczne ataku podstawowego w tej turze rośnie o 3% oraz otrzymujesz + 1 punkt Pancerza do początku swojej następnej tury [Nie kumuluje się].",
+          combat: {
+            passive: [
+              {
+                kind: "critRange",
+                scope: { kind: "basicAttack" },
+                amount: 3,
+                when: [
+                  { kind: "judged", note: "Po wykonaniu ruchu w tej turze." },
+                ],
+              },
+              {
+                kind: "stat",
+                grant: { kind: "armor", amount: 1 },
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Po wykonaniu ruchu, do początku następnej tury; nie kumuluje się.",
+                  },
+                ],
+              },
+            ],
+          },
           classId: "class:mnich",
           level: 25,
           activation: "pasywna",
@@ -397,6 +494,24 @@ const data: ClassFile = {
           name: "Pijak",
           page: 317,
           text: "„Pijak” (pasywna) – Zdolność „Antałek” przywraca przy użyciu 1d6 brakujących punktów Życia i 1 punkt Kondycji. Usuwa koszt energii „Antałka”.",
+          combat: {
+            triggers: [
+              {
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:gorzelnik:antalek",
+                },
+                gain: [{ pool: { resource: "stamina" }, amount: 1 }],
+              },
+            ],
+            pending: [
+              {
+                need: "trigger",
+                note: "Użycie Antałka przywraca 1d6 brakującego Życia.",
+              },
+            ],
+          },
           classId: "class:mnich",
           level: 25,
           activation: "pasywna",
@@ -420,6 +535,14 @@ const data: ClassFile = {
           name: "Tajemna Technika Trójek",
           page: 317,
           text: "„Tajemna Technika Trójek” (pasywna) – jeśli w ciągu 3 kolejnych tur wykonałeś (trafiłeś) po 1 ataku podstawowym lub zdolności typu uderzenie w ten sam cel, możesz zadać mu 1 atak podstawowy jako darmową akcję. Atak ten nie może być zablokowany przy użyciu „Bloku” lub zniweczony [[reakcją|keyword:reakcja_2]], ale nie ma możliwości zadania obrażeń krytycznych.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Po trafianiu tego samego celu przez 3 kolejne tury atakiem podstawowym lub uderzeniem możesz wykonać w niego darmowy atak podstawowy, bez reakcji celu i bez trafienia krytycznego.",
+              },
+            ],
+          },
           classId: "class:mnich",
           level: 25,
           activation: "pasywna",
@@ -443,6 +566,14 @@ const data: ClassFile = {
           name: "Łaska Żurawia",
           page: 316,
           text: "„Łaska Żurawia” (pasywna) – zdolności leczące Mnicha przywracają o 1 punkt Życia więcej.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Twoje zdolności leczące przywracają o 1 Życia więcej.",
+              },
+            ],
+          },
           classId: "class:mnich",
           level: 5,
           activation: "pasywna",
@@ -453,6 +584,7 @@ const data: ClassFile = {
           name: "Mądrość Węża",
           page: 316,
           text: "„Mądrość Węża” (pasywna) – zwiększa maksymalną Energię o 2 i Kondycję o 1.",
+          combat: {},
           classId: "class:mnich",
           level: 5,
           activation: "pasywna",
@@ -475,6 +607,7 @@ const data: ClassFile = {
           name: "Niezłomność Wołu",
           page: 316,
           text: "„Niezłomność Wołu” (pasywna) – zwiększa maksymalne Życie o 4.",
+          combat: {},
           classId: "class:mnich",
           level: 5,
           activation: "pasywna",
@@ -492,6 +625,9 @@ const data: ClassFile = {
           name: "Odwaga Tygrysa",
           page: 316,
           text: "„Odwaga Tygrysa” (pasywna) – zwiększa Odwagę o 15, a także zasięg ruchu o +1/+1/+2.",
+          combat: {
+            pending: [{ need: "passive", note: "Odwaga rośnie o 15." }],
+          },
           classId: "class:mnich",
           level: 5,
           activation: "pasywna",

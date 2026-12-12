@@ -54,6 +54,16 @@ const data: RaceFile = {
       name: "Wysłannik Przedwiecznych Bogów",
       page: 38,
       text: "zwiększa Odporność na Magię o 1. Jeśli masz przynajmniej 33 Szaleństwa, uzyskujesz dodatkowo 4 Szybkości.",
+      combat: {
+        passive: [
+          {
+            kind: "stat",
+            grant: { kind: "speed", amount: 4 },
+            when: [{ kind: "judged", note: "Masz co najmniej 33 Szaleństwa." }],
+          },
+        ],
+        pending: [{ need: "passive", note: "Odporność na Magię rośnie o 1." }],
+      },
     },
     {
       id: "ability:aqir:dzieci_pustki",
@@ -61,6 +71,9 @@ const data: RaceFile = {
       name: "Dzieci Pustki",
       page: 38,
       text: "podnosi wartość Progu Obłędu o 25.",
+      combat: {
+        pending: [{ need: "passive", note: "Próg Obłędu rośnie o 25." }],
+      },
     },
   ],
   origins: [
@@ -113,6 +126,7 @@ const data: RaceFile = {
           name: "Pajęczyna Śmierci",
           page: 38,
           text: "będąc w odległości 2 j., możesz owinąć cel w lepki kokon. Otrzymuje on 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i zostaje [[Spętany|keyword:spetanie]] na 1 turę. Otrzymanie obrażeń przez cel przerwie Spętanie. Po skończeniu efektu Spętania, cel zostaje [[spowolniony|keyword:spowolnienie_x_y]] (1,3). Można użyć raz na godzinę.",
+          combat: {},
           mechanics: {
             cooldown: {
               every: 1,
@@ -166,6 +180,88 @@ const data: RaceFile = {
           name: "Metamorfoza",
           page: 38,
           text: "na poziomie 8-mym możesz wybrać jedną metamorfozę z tabeli. Możesz wybrać dodatkową metamorfozę na poziomach 16-tym i 24-tym.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Lot 4/-/-, bez skomplikowanych akcji, w tym ofensywnych. Po obrażeniach innych niż obrażenia w czasie zdaj test Wytrzymałości albo w kolejnej turze leć z połową prędkości. Po utracie przytomności spadasz.",
+                when: [{ kind: "judged", note: "Wybrano Skrzydła." }],
+              },
+              {
+                kind: "stat",
+                grant: {
+                  kind: "skillChance",
+                  skillId: "skill:ukrycie",
+                  amount: 5,
+                },
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Wybrano Naturalny Kamuflaż i jesteś w wybranym środowisku.",
+                  },
+                ],
+              },
+              {
+                kind: "reminder",
+                note: "W wybranym środowisku możesz wejść w Ukrycie również na otwartym terenie.",
+                when: [{ kind: "judged", note: "Wybrano Naturalny Kamuflaż." }],
+              },
+              {
+                kind: "stat",
+                grant: {
+                  kind: "skillChance",
+                  skillId: "skill:sztuka_przetrwania",
+                  amount: 10,
+                },
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Wybrano Termowizję i tropisz cel po śladach ciepła sprzed najwyżej godziny.",
+                  },
+                ],
+              },
+              {
+                kind: "reminder",
+                note: "Żuwaczki zadają 1d8+1/15 STR i po zranieniu celu 2 obrażenia prawdziwe przez 3 kolejne tury.",
+                when: [{ kind: "judged", note: "Wybrano Gruczoł Jadowy." }],
+              },
+              {
+                kind: "stat",
+                grant: {
+                  kind: "skillChance",
+                  skillId: "skill:spostrzegawczosc",
+                  amount: 5,
+                },
+                when: [{ kind: "judged", note: "Wybrano Oczy Mozaikowe." }],
+              },
+              {
+                kind: "critRange",
+                scope: { kind: "all" },
+                amount: 1,
+                when: [{ kind: "judged", note: "Wybrano Oczy Mozaikowe." }],
+              },
+              {
+                kind: "reminder",
+                note: "Zasięg ataku wręcz i strefa kontroli rosną o 1 j. Istota lub przeszkoda uniemożliwiająca kontakt blokuje atak.",
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Wybrano Przedłużone kończyny chwytne.",
+                  },
+                ],
+              },
+            ],
+            pending: [
+              {
+                need: "conditionalBonus",
+                note: "Gruczoły Adrenaliny dają +0,5 tury teraz i −0,5 w kolejnej, raz na 4 tury. Odnóża pozwalają wybrać Bieg +3 j., 0,5 tury, za +2 Kondycji.",
+              },
+              {
+                need: "usesPerDay",
+                note: "Wybrane metamorfozy pozwalają na dzienny przerzut Spostrzegawczości, Ukrycia lub testu tropienia.",
+              },
+            ],
+          },
           grants: [
             {
               kind: "choice",
