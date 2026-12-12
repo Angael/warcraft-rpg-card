@@ -2,8 +2,10 @@
  * Why: the canvas half of the renewal moment (RenewalOverlay). Light pours into each renewed bar from the old
  * edge to the new one: a bright meniscus rides the fill's edge, the poured part glows behind it, and motes of
  * the pool's own colour lift off and fade. When it lands, a glint runs across the bar and its frame breathes out
- * once. A drop (Gniew going out) is the
- * quiet opposite: no light, the edge sheds a few cooling flecks that sink.
+ * once, and the bar keeps a quiet settled light (the poured part lit, its frame drawn) for as long as the moment
+ * is on show: the scene has no end of its own, RenewalOverlay stops it (and fades the canvas) when the moment goes.
+ * A drop (Gniew going out) is the quiet opposite: no light, the edge sheds a few cooling flecks that sink.
+ * Reduced motion draws only the settled light, at once.
  * The bars stay real DOM (their fill moves by CSS, `--nudge-fill-dur`); the scene finds them each frame, so it
  * follows scrolling and drawers, and draws over them on a fixed, click-through canvas.
  * Use in: RenewalOverlay only. Keep out: what changed and why (renewal.ts) and React.
@@ -29,6 +31,9 @@ export interface RenewalScene {
   aim: (targets: SceneTarget[]) => void;
   stop: () => void;
 }
+
+/** How long the settled light takes to come in after a pour lands. */
+const SETTLE_MS = 500;
 
 /** How long a bar's fill takes to move; RenewalOverlay sets the same on the bars' CSS. */
 export const FILL_MS = 1_100;
@@ -127,11 +132,7 @@ interface Mote {
 
 export function startRenewalScene(
   canvas: HTMLCanvasElement,
-  {
-    targets,
-    reduced,
-    onDone,
-  }: { targets: SceneTarget[]; reduced: boolean; onDone: () => void },
+  { targets, reduced }: { targets: SceneTarget[]; reduced: boolean },
 ): RenewalScene {
   const ctx = canvas.getContext("2d");
   const colours = colourReader();
@@ -149,10 +150,13 @@ export function startRenewalScene(
   const page = colours.read("--text");
   const onDark = page[0] + page[1] + page[2] > 3 * 160;
 
+  /** Where the bars were when the settled state was last drawn: a still page needs no redraw. */
+  let drawnAt = "";
   let dpr = 1;
   let width = 0;
   let height = 0;
   const fit = () => {
+    drawnAt = "";
     dpr = Math.min(2, window.devicePixelRatio || 1);
     width = window.innerWidth;
     height = window.innerHeight;
@@ -218,6 +222,39 @@ export function startRenewalScene(
     ctx.roundRect(x, y, w, h, Math.min(r, h / 2));
   };
 
+  /** What stays after the pour: the poured part lit, a hairline on the new edge, the frame drawn. */
+  const drawSettled = (
+    run: Run,
+    box: DOMRect,
+    radius: number,
+    alpha: number,
+  ) => {
+    if (!ctx) return;
+    const { target } = run;
+    const colour = colours.read(target.toneVar);
+    const bright = mix(colour, WHITE, 0.82);
+    const origin = box.left + box.width * target.from;
+    const to = box.left + box.width * target.to;
+    ctx.save();
+    roundRect(box.left, box.top, box.width, box.height, radius);
+    ctx.clip();
+    ctx.fillStyle = rgba(bright, 0.42 * alpha);
+    ctx.fillRect(origin, box.top, to - origin, box.height);
+    ctx.fillStyle = rgba(WHITE, 0.95 * alpha);
+    ctx.fillRect(to - 1.5, box.top, 2, box.height);
+    ctx.restore();
+    ctx.strokeStyle = rgba(colour, 0.7 * alpha);
+    ctx.lineWidth = 1.5;
+    roundRect(
+      box.left - 2,
+      box.top - 2,
+      box.width + 4,
+      box.height + 4,
+      radius + 2,
+    );
+    ctx.stroke();
+  };
+
   const drawBar = (run: Run, box: DOMRect, t: number, dt: number) => {
     if (!ctx) return;
     const { target } = run;
@@ -231,30 +268,13 @@ export function startRenewalScene(
     const radius =
       Number.parseFloat(getComputedStyle(target.element).borderRadius) || 8;
 
-    if (reduced) {
-      // A still mark of what came: the poured part outlined, nothing moving.
-      if (!rising) return;
-      const to = box.left + box.width * target.to;
-      ctx.save();
-      roundRect(box.left, box.top, box.width, box.height, radius);
-      ctx.clip();
-      ctx.fillStyle = rgba(bright, 0.42);
-      ctx.fillRect(origin, box.top, to - origin, box.height);
-      ctx.fillStyle = rgba(WHITE, 0.95);
-      ctx.fillRect(to - 1.5, box.top, 2, box.height);
-      ctx.restore();
-      ctx.strokeStyle = rgba(colour, 0.7);
-      ctx.lineWidth = 1.5;
-      roundRect(
-        box.left - 2,
-        box.top - 2,
-        box.width + 4,
-        box.height + 4,
-        radius + 2,
-      );
-      ctx.stroke();
-      return;
+    if (rising) {
+      const settle = reduced
+        ? 1
+        : clamp01((t - run.start - FILL_MS) / SETTLE_MS);
+      if (settle > 0) drawSettled(run, box, radius, settle);
     }
+    if (reduced) return;
     if (t < run.start) return;
 
     if (!rising) {
@@ -364,13 +384,14 @@ export function startRenewalScene(
     const colour = colours.read(run.target.toneVar);
     const x = box.left + box.width / 2;
     const y = box.top + box.height / 2;
-    if (reduced) {
-      ctx.strokeStyle = rgba(colour, 0.7);
+    const settle = reduced ? 1 : clamp01((t - run.start - FILL_MS) / SETTLE_MS);
+    if (settle > 0) {
+      ctx.strokeStyle = rgba(colour, 0.7 * settle);
       ctx.lineWidth = 1.5;
       roundRect(box.left - 3, box.top - 3, box.width + 6, box.height + 6, 8);
       ctx.stroke();
-      return;
     }
+    if (reduced) return;
     const k = clamp01((t - run.start) / (FILL_MS + 300));
     if (k <= 0 || k >= 1) return;
     const swell = Math.sin(Math.PI * k);
@@ -401,6 +422,16 @@ export function startRenewalScene(
     const t = now();
     const dt = Math.min(0.05, (t - last) / 1000);
     last = t;
+    if ((reduced || t > endsAt() + SETTLE_MS) && !motes.length) {
+      const at = [...runs.values()]
+        .map((run) => {
+          const box = run.target.element.getBoundingClientRect();
+          return `${box.left},${box.top},${box.width},${box.height}`;
+        })
+        .join("|");
+      if (at === drawnAt) return;
+      drawnAt = at;
+    } else drawnAt = "";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
@@ -439,11 +470,6 @@ export function startRenewalScene(
         ctx.drawImage(m.sprite, m.x - s / 2, m.y - s / 2, s, s);
       }
       ctx.restore();
-    }
-
-    if (!reduced && t > endsAt() && !motes.length) {
-      stop();
-      onDone();
     }
   };
 
