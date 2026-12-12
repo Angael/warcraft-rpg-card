@@ -197,7 +197,8 @@ export function conditionEnv(
   };
 }
 
-function effectGroup(def: ActiveEffectDef | undefined) {
+/** The group whose effects end each other (`exclusive`, or the stance/form kind); exported for the use button. */
+export function effectGroup(def: ActiveEffectDef | undefined) {
   return (
     def?.exclusive ??
     (def?.kind === "stance" || def?.kind === "form" ? def.kind : undefined)

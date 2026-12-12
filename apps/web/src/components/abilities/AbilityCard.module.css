@@ -336,3 +336,22 @@
 [data-layout="strip"] .main {
   padding: 10px 12px 12px;
 }
+
+/* A state or buff that is on: a quiet accent word with a dot, before the type. */
+.activeMark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tone-accent);
+  cursor: help;
+}
+.activeMark::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone-accent);
+  transform: translateY(-1px);
+}

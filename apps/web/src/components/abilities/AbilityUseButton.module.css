@@ -6,31 +6,6 @@
   flex: none;
 }
 
-.button {
-  min-width: 84px;
-  padding-inline: 14px;
-  gap: 6px;
-}
-
-/* Muted, never disabled: a quiet outline, the warning sign says "read the tooltip". */
-.muted {
-  color: var(--text-muted);
-  border: 1px dashed var(--border-strong);
-  background: transparent;
-}
-
-.alert {
-  color: var(--tone-warning);
-}
-
-/* Phones: a thumb-sized target. */
-@media (pointer: coarse) {
-  .button {
-    height: 42px;
-    min-width: 92px;
-  }
-}
-
 .cooldown {
   display: inline-flex;
   align-items: center;

@@ -29,12 +29,17 @@ import {
   undoUse,
   useEntry,
 } from "@wrpg/campaign";
+import { HANDBOOK_COMBAT } from "@wrpg/handbook";
 import { createContext, useContext } from "react";
 import {
+  type EffectState,
   type PoolValues,
   type UseCheck,
   type UseSpec,
+  type UseWay,
   checkUse,
+  effectState,
+  useWays,
   usedSummary,
 } from "./abilityUse";
 
@@ -82,27 +87,45 @@ const sideOf = (fight: FightLink | null, key: string) =>
     cooldown: fight.me.cooldowns?.find((entry) => entry.key === key),
   };
 
+/** One way of use (`combat.ways`) with its own check and use. */
+export interface WayUse extends UseWay {
+  check: UseCheck;
+  use: () => void;
+}
+
 export interface AbilityUse {
+  /** The main use (the first way when there are several). */
   check: UseCheck;
   /** The campaign cooldown running for it, shown on the card. */
   cooldown: { turns: number | null } | undefined;
   use: () => void;
+  /** Two or more ways; empty when there is no choice. */
+  ways: WayUse[];
+  /** The effect using it switches on (a state, a buff), null when none. */
+  effect: EffectState | null;
   active: boolean;
   leave: () => void;
 }
 
-export function useAbilityUse(spec: UseSpec): AbilityUse {
+export function useAbilityUse(baseSpec: UseSpec): AbilityUse {
   const stage = useContext(AbilityUseStage);
   const resources = useCharacterStore((state) => state.character.resources);
-  const facts = actionFacts(spec);
+  const battle = useCharacterStore((state) => state.character.battle);
+  const facts = actionFacts(baseSpec);
   const entryId = facts.abilityId;
-  const active = useCharacterStore((state) =>
-    state.character.battle.active.some((effect) => effect.entryId === entryId),
+  const combat = entryId ? HANDBOOK_COMBAT[entryId] : undefined;
+  const wayList = useWays(baseSpec, entryId, combat);
+  const spec = wayList[0]?.spec ?? baseSpec;
+  const effect = effectState(
+    entryId,
+    (id) => HANDBOOK_COMBAT[id],
+    battle.active,
   );
+  const active = Boolean(effect?.active);
   const fight = useFightLink();
   const values = stage?.values ?? poolValues(resources);
   const side = sideOf(fight, spec.key);
-  const check = checkUse(spec, values, side);
+  const check = checkUse(spec, values, side, battle.counters);
 
   const context = (character: Character) =>
     combatContext(character, deriveCharacter(character), {
@@ -121,12 +144,13 @@ export function useAbilityUse(spec: UseSpec): AbilityUse {
     );
   };
 
-  const use = () => {
+  const useWith = (spec: UseSpec) => {
     const { character, adjustResources } = useCharacterStore.getState();
     const now = checkUse(
       spec,
       stage?.values ?? poolValues(character.resources),
       side,
+      character.battle.counters,
     );
     const { payments, time, cooldown } = now;
     adjustResources(
@@ -142,16 +166,29 @@ export function useAbilityUse(spec: UseSpec): AbilityUse {
       const amount = (before[field] ?? 0) - (after[field] ?? 0);
       if (amount > 0) paid.values[field] = amount;
     }
+    // The entry's own counters are paid here too: useEntry takes what the caller already deducted.
+    const counters = { ...paidCharacter.battle.counters };
+    for (const { key, amount } of now.counterPayments) {
+      const left = (counters[key] ?? 0) - amount;
+      if (left > 0) counters[key] = left;
+      else delete counters[key];
+      paid.counters[key] = amount;
+    }
     const id =
       globalThis.crypto?.randomUUID?.() ??
       `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    const result = useEntry(paidCharacter.battle, context(paidCharacter), {
-      id,
-      key: spec.key,
-      entryId,
-      facts,
-      paid,
-    });
+    const result = useEntry(
+      { ...paidCharacter.battle, counters },
+      context(paidCharacter),
+      {
+        id,
+        key: spec.key,
+        entryId,
+        ...(spec.wayId ? { wayId: spec.wayId } : {}),
+        facts,
+        paid,
+      },
+    );
     applyCombatResult(result);
 
     const action: CampaignAction | null =
@@ -176,7 +213,7 @@ export function useAbilityUse(spec: UseSpec): AbilityUse {
     };
     if (action && fight) void fight.send(action).then(report);
 
-    const summary = usedSummary(payments, time);
+    const summary = usedSummary(payments, time, now.counterPayments);
     const extra = [...now.reasons, ...now.notes, ...result.notes];
     const attackLike =
       facts.kind === "basicAttack" ||
@@ -209,7 +246,7 @@ export function useAbilityUse(spec: UseSpec): AbilityUse {
       ].filter(Boolean);
       showToast({
         id,
-        title: `Użyto „${spec.name}”`,
+        title: `Użyto „${spec.name}”${wayLabel(spec)}`,
         tone: now.reasons.length ? "warning" : "neutral",
         message: lines.length ? (
           <>
@@ -234,5 +271,23 @@ export function useAbilityUse(spec: UseSpec): AbilityUse {
     showUse();
   };
 
-  return { check, cooldown: side?.cooldown, use, active, leave };
+  const wayLabel = (used: UseSpec) => {
+    const label = wayList.find((way) => way.id === used.wayId)?.label;
+    return label ? ` (${label.toLowerCase()})` : "";
+  };
+  const ways = wayList.map((way) => ({
+    ...way,
+    check: checkUse(way.spec, values, side, battle.counters),
+    use: () => useWith(way.spec),
+  }));
+
+  return {
+    check,
+    cooldown: side?.cooldown,
+    use: () => useWith(spec),
+    ways,
+    effect,
+    active,
+    leave,
+  };
 }

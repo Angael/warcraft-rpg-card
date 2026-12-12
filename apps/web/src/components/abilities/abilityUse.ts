@@ -8,7 +8,12 @@
  */
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import type { ResourcePool } from "@/domain/character/mutations/resources";
-import { type AbilityCooldown, poolOfName } from "@wrpg/campaign";
+import {
+  type AbilityCooldown,
+  type ActiveEffect,
+  effectGroup,
+  poolOfName,
+} from "@wrpg/campaign";
 import type {
   AbilityMechanics,
   CastTime,
@@ -16,6 +21,11 @@ import type {
   ResourceCost,
   ResourceId,
 } from "@wrpg/handbook";
+import {
+  type ActiveEffectDef,
+  type CombatData,
+  counterKey,
+} from "@wrpg/handbook/combat";
 import { RESOURCE_GENITIVE, decimal, plural } from "./derivedAbilityView";
 
 /** What the character has right now in each pool, plus the name of the extra (class) resource. */
@@ -37,7 +47,65 @@ export interface UseSpec {
   cost: readonly ResourceCost[] | null;
   castTime?: CastTime;
   cooldown?: Cooldown;
+  /** The way of use (`combat.ways`), recorded with the use. */
+  wayId?: string;
+  /** The entry's own counters it spends (`${entryId}#${counterId}` keys). */
+  counterCost?: readonly CounterCost[];
 }
+
+/** Part of a way's cost paid from the entry's own counter ("zużyj 3 ładunki Napięcia"). */
+export interface CounterCost {
+  key: string;
+  name: string;
+  amount: number;
+}
+
+/** One way of use with the spec it pays. */
+export interface UseWay {
+  id: string;
+  label: string;
+  spec: UseSpec;
+}
+
+/**
+ * The ways an entry offers (two or more `combat.ways`), each a spec with the way's mechanics laid over the
+ * entry's effective ones (`null` in the overlay drops the value). Empty when there is no choice.
+ */
+export const useWays = (
+  spec: UseSpec,
+  entryId: string | undefined,
+  combat: CombatData | undefined,
+): UseWay[] => {
+  const ways = combat?.ways ?? [];
+  if (!entryId || ways.length < 2) return [];
+  const overlay = <T>(base: T | undefined, value: T | null | undefined) =>
+    value === undefined ? base : (value ?? undefined);
+  return ways.map((way) => {
+    const m = way.mechanics ?? {};
+    const cost =
+      m.cost === undefined ? spec.cost : m.cost === null ? [] : m.cost;
+    const castTime = overlay(spec.castTime, m.castTime);
+    const cooldown = overlay(spec.cooldown, m.cooldown);
+    const counterCost = (way.counterCost ?? []).map(({ counter, amount }) => ({
+      key: counterKey(entryId, counter),
+      name: combat?.counters?.find(({ id }) => id === counter)?.name ?? counter,
+      amount,
+    }));
+    return {
+      id: way.id,
+      label: way.label,
+      spec: {
+        key: spec.key,
+        name: spec.name,
+        cost,
+        ...(castTime ? { castTime } : {}),
+        ...(cooldown ? { cooldown } : {}),
+        wayId: way.id,
+        ...(counterCost.length ? { counterCost } : {}),
+      },
+    };
+  });
+};
 
 /** One part of a cost, already paid. `amount` is what really left the pool. */
 export interface Payment {
@@ -125,6 +193,8 @@ export interface UseCheck {
   /** What the sheet does not do for you: shown, does not mute. */
   notes: string[];
   payments: Payment[];
+  /** What leaves the entry's counters (clamped at what is there). */
+  counterPayments: { key: string; name: string; amount: number }[];
   /** Turn time it takes (0 outside a fight). */
   time: number;
   /** The `useAbility` cooldown value (0 outside a fight). */
@@ -135,12 +205,25 @@ export const checkUse = (
   spec: UseSpec,
   values: PoolValues,
   fight: FightSide | null,
+  counters: Readonly<Record<string, number>> = {},
 ): UseCheck => {
   const { payments, uncounted, missing } = planPayments(
     spec.cost ?? [],
     values,
   );
   const reasons = [...missing];
+  const counterPayments: UseCheck["counterPayments"] = [];
+  for (const { key, name, amount } of spec.counterCost ?? []) {
+    const have = Math.max(0, counters[key] ?? 0);
+    if (have < amount) {
+      const short = amount - have;
+      reasons.push(
+        `Brakuje ${decimal(short)} ${plural(short, "ładunku", "ładunków", "ładunków")} ${genitiveName(name)}`,
+      );
+    }
+    const paid = Math.min(have, amount);
+    if (paid > 0) counterPayments.push({ key, name, amount: paid });
+  }
   const notes: string[] = [];
   if (spec.cost === null) notes.push("Koszt nie liczony — odejmij ręcznie");
   for (const resource of uncounted)
@@ -170,17 +253,32 @@ export const checkUse = (
     reasons,
     notes,
     payments,
+    counterPayments,
     time,
     cooldown: fight ? campaignCooldown(spec.cooldown) : 0,
   };
 };
 
-/** "−3 Energii · 0,5 tury" for the toast; empty when nothing was paid or spent. */
-export const usedSummary = (payments: readonly Payment[], time: number) =>
+/** Counter names are nominative ("Napięcie"); a few common endings turn genitive, others stay as written. */
+const genitiveName = (name: string) =>
+  name.replace(
+    /(ie|a|zm)$/,
+    (end) => ({ ie: "ia", a: "y", zm: "zmu" })[end] ?? end,
+  );
+
+/** "−3 Energii · −2 Napięcia · 0,5 tury" for the toast; empty when nothing was paid or spent. */
+export const usedSummary = (
+  payments: readonly Payment[],
+  time: number,
+  counterPayments: UseCheck["counterPayments"] = [],
+) =>
   [
     ...payments.map(
       ({ resource, amount }) =>
         `−${decimal(amount)} ${RESOURCE_GENITIVE[resource]}`,
+    ),
+    ...counterPayments.map(
+      ({ name, amount }) => `−${decimal(amount)} ${genitiveName(name)}`,
     ),
     ...(time > 0 ? [turnsText(time)] : []),
   ].join(" · ");
@@ -201,4 +299,48 @@ export const abilityUseSpec = (
     ...(mechanics?.castTime ? { castTime: mechanics.castTime } : {}),
     ...(mechanics?.cooldown ? { cooldown: mechanics.cooldown } : {}),
   };
+};
+
+/** A switched-on effect as the use button shows it. */
+export interface EffectState {
+  kind: ActiveEffectDef["kind"];
+  /** The running effect of this entry, if on. */
+  active: ActiveEffect | undefined;
+  /** Entries whose effect entering this one would end (same exclusive group). */
+  ends: string[];
+  noManualExit: boolean;
+}
+
+export const effectState = (
+  entryId: string | undefined,
+  defs: (id: string) => CombatData | undefined,
+  active: readonly ActiveEffect[],
+): EffectState | null => {
+  const def = entryId ? defs(entryId)?.effect : undefined;
+  if (!entryId || !def) return null;
+  const group = effectGroup(def);
+  return {
+    kind: def.kind,
+    active: active.find((effect) => effect.entryId === entryId),
+    ends:
+      group === undefined
+        ? []
+        : active
+            .filter(
+              (effect) =>
+                effect.entryId !== entryId &&
+                effectGroup(defs(effect.entryId)?.effect) === group,
+            )
+            .map((effect) => effect.entryId),
+    noManualExit: Boolean(def.noManualExit),
+  };
+};
+
+/** How long an effect still runs: "2 tury", "do końca walki", "5 min", or undefined (until ended). */
+export const effectLeftText = (effect: ActiveEffect): string | undefined => {
+  if (effect.turnsLeft !== undefined) return turnsText(effect.turnsLeft);
+  if (effect.minutesLeft !== undefined)
+    return `${decimal(effect.minutesLeft)} min`;
+  if (effect.untilFightEnd) return "do końca walki";
+  return undefined;
 };

@@ -34,3 +34,25 @@ export const BetweenFights: Story = {
     },
   },
 };
+
+const EFFECTS = [
+  {
+    entryId: "ability:orez:stan_bitewny",
+    name: "Stan bitewny",
+    canLeave: true,
+  },
+  { entryId: "ability:x:szal", name: "Szał", left: "2 tury", canLeave: false },
+];
+const COUNTERS = [
+  { key: "a#napiecie", name: "Napięcie", value: 2, max: 3 },
+  { key: "b#jucha", name: "Jucha", value: 4 },
+];
+
+/** The character's own states and counters next to the GM's statuses. */
+export const WithEffects: Story = {
+  args: { effects: EFFECTS, counters: COUNTERS },
+};
+/** Outside a campaign: only the character's own effects, shown because something is on. */
+export const EffectsWithoutCampaign: Story = {
+  args: { view: null, me: null, effects: EFFECTS, counters: COUNTERS },
+};

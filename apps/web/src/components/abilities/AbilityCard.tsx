@@ -5,7 +5,8 @@
  * transformation's own text when a path replaced it), the other stats, one line per changing
  * source and the player's note. A passive without stats is a frameless inscription.
  * A catalog ability is never edited, only annotated; a custom one has an editor. An owned active ability has
- * a "Użyj" button in its header (`usable`), with the campaign cooldown beside it.
+ * a "Użyj" button in its header (`usable`), with the campaign cooldown beside it; a state or buff that is on is
+ * marked "aktywna" before its type.
  * Use in: AbilityList (manage and battle views).
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
@@ -34,7 +35,10 @@ import {
   abilityTextView,
   repeatsName,
 } from "@/components/abilities/abilityText";
-import { abilityUseSpec } from "@/components/abilities/abilityUse";
+import {
+  abilityUseSpec,
+  effectLeftText,
+} from "@/components/abilities/abilityUse";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import {
   FormulaBreakdown,
@@ -333,6 +337,14 @@ export function AbilityCard({
   const isBattle = variant === "battle";
   const isPhone = useMediaQuery("(max-width: 640px)");
   const isSpell = !ability.isPassive || hasSpellStats(stats);
+  const activeEffect = useCharacterStore((state) =>
+    ability.abilityId
+      ? state.character.battle.active.find(
+          (effect) => effect.entryId === ability.abilityId,
+        )
+      : undefined,
+  );
+  const activeLeft = activeEffect ? effectLeftText(activeEffect) : undefined;
   const useSpec = useMemo(
     () => (usable ? abilityUseSpec(ability, derived?.mechanics) : null),
     [usable, ability, derived?.mechanics],
@@ -415,6 +427,17 @@ export function AbilityCard({
             ) : null}
           </h4>
           <span className={s.sub}>
+            {activeEffect ? (
+              <Tooltip
+                label={`Działa${activeLeft ? `: jeszcze ${activeLeft}` : " do zakończenia"}`}
+              >
+                {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard */}
+                <span className={s.activeMark} tabIndex={0}>
+                  aktywna
+                </span>
+              </Tooltip>
+            ) : null}
+            {activeEffect && (stats.type || kind) ? " · " : null}
             {stats.type ? <AbilityTypeTags value={stats.type.value} /> : null}
             {stats.type && kind ? " · " : null}
             {kind}

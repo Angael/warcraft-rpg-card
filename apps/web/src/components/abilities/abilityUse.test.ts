@@ -1,3 +1,4 @@
+import type { CombatData } from "@wrpg/handbook/combat";
 import { describe, expect, it } from "vitest";
 import {
   type PoolValues,
@@ -6,8 +7,11 @@ import {
   campaignCooldown,
   castTurns,
   checkUse,
+  effectLeftText,
+  effectState,
   planPayments,
   poolOf,
+  useWays,
   usedSummary,
 } from "./abilityUse";
 
@@ -179,5 +183,110 @@ describe("abilityUseSpec", () => {
       cost: [{ resource: "energy", amount: 2 }],
       castTime: { turns: 0.5 },
     });
+  });
+});
+
+describe("ways of use", () => {
+  const base: UseSpec = {
+    key: "ability:x:cios",
+    name: "Cios",
+    cost: [{ resource: "energy", amount: 2 }],
+    castTime: { turns: 0.5 },
+  };
+  const combat: CombatData = {
+    counters: [{ id: "napiecie", name: "Napięcie", max: 3 }],
+    ways: [
+      { id: "lekki", label: "Lekko" },
+      {
+        id: "ciezki",
+        label: "Mocno",
+        mechanics: {
+          cost: [{ resource: "energy", amount: 4 }],
+          castTime: { turns: 1 },
+        },
+        counterCost: [{ counter: "napiecie", amount: 3 }],
+      },
+    ],
+  };
+
+  it("offers nothing with fewer than two ways", () => {
+    expect(
+      useWays(base, "ability:x:cios", { ways: [{ id: "a", label: "A" }] }),
+    ).toEqual([]);
+    expect(useWays(base, undefined, combat)).toEqual([]);
+  });
+
+  it("pays the chosen way's cost and cast time over the ability's", () => {
+    const [light, heavy] = useWays(base, "ability:x:cios", combat);
+    expect(light.spec.cost).toEqual(base.cost);
+    expect(light.spec.wayId).toBe("lekki");
+    const check = checkUse(
+      heavy.spec,
+      VALUES,
+      { isMine: true, spent: 0 },
+      {
+        "ability:x:cios#napiecie": 3,
+      },
+    );
+    expect(check.payments).toEqual([
+      { resource: "energy", pool: "energy", amount: 4 },
+    ]);
+    expect(check.time).toBe(1);
+    expect(check.counterPayments).toEqual([
+      { key: "ability:x:cios#napiecie", name: "Napięcie", amount: 3 },
+    ]);
+    expect(check.reasons).toEqual([]);
+    expect(usedSummary(check.payments, check.time, check.counterPayments)).toBe(
+      "−4 Energii · −3 Napięcia · 1 tura",
+    );
+  });
+
+  it("mutes a way when its counter is short", () => {
+    const heavy = useWays(base, "ability:x:cios", combat)[1];
+    const check = checkUse(heavy.spec, VALUES, null, {
+      "ability:x:cios#napiecie": 1,
+    });
+    expect(check.reasons).toEqual(["Brakuje 2 ładunków Napięcia"]);
+    expect(check.counterPayments).toEqual([
+      { key: "ability:x:cios#napiecie", name: "Napięcie", amount: 1 },
+    ]);
+  });
+});
+
+describe("states", () => {
+  const defs = (id: string): CombatData | undefined =>
+    ({
+      "a:stan1": { effect: { kind: "stance", bonuses: [] } },
+      "a:stan2": {
+        effect: { kind: "stance", bonuses: [], noManualExit: true },
+      },
+      "a:buff": {
+        effect: { kind: "buff", bonuses: [], duration: { turns: 2 } },
+      },
+    })[id] as CombatData | undefined;
+
+  it("knows what is on and what entering would end", () => {
+    const off = effectState("a:stan2", defs, [{ entryId: "a:stan1" }]);
+    expect(off).toMatchObject({
+      kind: "stance",
+      active: undefined,
+      ends: ["a:stan1"],
+      noManualExit: true,
+    });
+    const on = effectState("a:buff", defs, [
+      { entryId: "a:stan1" },
+      { entryId: "a:buff", turnsLeft: 2 },
+    ]);
+    expect(on?.active?.turnsLeft).toBe(2);
+    expect(on?.ends).toEqual([]);
+    expect(effectState("a:none", defs, [])).toBeNull();
+  });
+
+  it("says how long an effect runs", () => {
+    expect(effectLeftText({ entryId: "x", turnsLeft: 2 })).toBe("2 tury");
+    expect(effectLeftText({ entryId: "x", untilFightEnd: true })).toBe(
+      "do końca walki",
+    );
+    expect(effectLeftText({ entryId: "x" })).toBeUndefined();
   });
 });

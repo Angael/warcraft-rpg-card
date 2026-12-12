@@ -1,8 +1,15 @@
 import { MOCK_CHARACTER_PARTICIPANT } from "@/campaign/mockCampaign";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
+import { useCharacterStore } from "@/store/characterStore";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { Participant } from "@wrpg/campaign";
-import type { ComponentProps, ReactElement } from "react";
+import type { CombatState } from "@wrpg/campaign";
+import {
+  type ComponentProps,
+  type ReactElement,
+  type ReactNode,
+  useLayoutEffect,
+} from "react";
 import { AbilityCard } from "./AbilityCard";
 import { AbilityUseStage, type FightLink } from "./useAbilityUse";
 
@@ -295,4 +302,51 @@ export const UseOnCooldown: Story = {
 export const UseManage: Story = {
   args: { usable: true, ability: USE_ABILITY, derived: USE_DERIVED },
   decorators: [staged({ fight: null, values: POOLS })],
+};
+
+/** Puts a fight state on the store's character for the card to read. */
+function WithBattle({
+  battle,
+  children,
+}: { battle: CombatState; children: ReactNode }) {
+  useLayoutEffect(() => {
+    const previous = useCharacterStore.getState().character;
+    useCharacterStore.setState({ character: { ...previous, battle } });
+    return () => {
+      useCharacterStore.setState({ character: previous });
+    };
+  }, [battle]);
+  return <>{children}</>;
+}
+
+const STANCE = "ability:orez:stan_bitewny";
+const STANCE_BATTLE: CombatState = {
+  active: [{ entryId: STANCE }],
+  counters: {},
+  turn: [],
+  fired: {},
+};
+
+/** A state that is on: "aktywna" in the header, the use button pressed; pressing it again leaves the state. */
+export const ActiveStance: Story = {
+  args: {
+    usable: true,
+    variant: "battle",
+    ability: resolveAbility({ abilityId: STANCE, bought: true }),
+    derived: {
+      legacy: false,
+      chanceBonuses: [],
+      modifications: [],
+      stats: [{ field: "castTime", label: "Czas rzucania", value: "1 tura" }],
+      mechanics: { cost: [], castTime: { turns: 1 } },
+    },
+  },
+  decorators: [
+    (Story) => (
+      <WithBattle battle={STANCE_BATTLE}>
+        <Story />
+      </WithBattle>
+    ),
+    staged({ fight: null, values: POOLS }),
+  ],
 };

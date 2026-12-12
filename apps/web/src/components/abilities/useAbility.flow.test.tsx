@@ -21,7 +21,7 @@ const useButton = async (name = NAME) =>
     (await screen.findByText(name, { selector: "article h4" })).closest(
       "article",
     ) as HTMLElement,
-  ).getByRole("button", { name: new RegExp(`^Użyj: ${name}`) });
+  ).getByRole("button", { name: new RegExp(`^(Użyj|Wejdź): ${name}`) });
 
 it("using an ability pays its Energy and Cofnij gives it back", async () => {
   seedSave(sali);
@@ -84,7 +84,7 @@ it("Stan bitewny adds 5 to basic attacks and Cofnij removes the effect", async (
 
   await user.click(await useButton("Stan bitewny"));
   await openApp("/abilities");
-  await useButton("Stan bitewny");
+  await screen.findByRole("button", { name: /^Stan bitewny: aktywny/ });
   const { useCharacterStore: reloaded } = await import(
     "@/store/characterStore"
   );
