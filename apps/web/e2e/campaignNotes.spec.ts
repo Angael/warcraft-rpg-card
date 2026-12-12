@@ -106,6 +106,7 @@ test("the GM shows a map and a text, and players get them where they are", async
   // The address opens the same thing again; the GM's own text stays theirs.
   await player.reload();
   await expect(letter).toBeVisible();
+  await expect(letter).toContainText("O świcie");
   await player.keyboard.press("Escape");
   await expect(letter).toHaveCount(0);
   await expect(player.getByText("Strażnicy")).toHaveCount(0);

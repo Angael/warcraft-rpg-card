@@ -1,4 +1,3 @@
-import { useTurnLabel } from "@/campaign/components/OwnTurn";
 import {
   RenewalCaption,
   RenewalDelta,
@@ -9,7 +8,7 @@ import type { Pool } from "@/campaign/renewal/renewal";
  * Why: on tablets/phones the sheet sidebar is not on screen, but health/energy/stamina are what a player checks
  * every turn. This strip (second row of the top bar, so it stays sticky) shows them as mini meters; tapping it
  * opens the sidebar bottom sheet (full resource editing, notes) and the swords button enters battle mode.
- * Use in: AppTopBar, sheet routes, ≤992px only. The swords pulse while a fight is on and fill when it is your turn.
+ * Use in: AppTopBar, sheet routes, ≤992px only.
  * A renewal (RenewalMarks) shows its change next to each icon and its reason hung under the strip.
  * Keep out: editing controls (they live in SidebarResourcesPanel inside the sheet).
  */
@@ -80,7 +79,6 @@ export function ResourceStrip() {
   const navigate = useNavigate();
   const inBattle = location.pathname === TAB_TO_PATH.battle;
 
-  const turn = useTurnLabel();
   const derived = useDerivedCharacter();
   const { energyName } = resources;
   // The class resource (Triumf) takes its maximum from the engine and clamps the current value.
@@ -131,13 +129,8 @@ export function ResourceStrip() {
       <RenewalCaption />
       <IconButton
         tone="accent"
-        variant={inBattle || turn?.isMine ? "filled" : "light"}
-        tooltip={
-          inBattle
-            ? "Tryb walki aktywny"
-            : (turn?.title ?? "Przejdź do trybu walki")
-        }
-        className={turn && !inBattle ? classes.fight : undefined}
+        variant={inBattle ? "filled" : "light"}
+        tooltip={inBattle ? "Tryb walki aktywny" : "Przejdź do trybu walki"}
         aria-pressed={inBattle}
         onClick={() => navigate(TAB_TO_PATH.battle)}
       >

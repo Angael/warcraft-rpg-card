@@ -226,8 +226,8 @@ export function TurnDockView({
       data-open={open || undefined}
     >
       <div className={s.card}>
-        {open ? (
-          <div id={moreId} className={s.more}>
+        <div className={s.reveal} id={moreId} inert={!open} aria-hidden={!open}>
+          <div className={s.more}>
             <div className={s.moreHead}>
               <span className={s.moreTitle}>Kolejność</span>
               <span className={s.enemies}>
@@ -253,7 +253,7 @@ export function TurnDockView({
               ))}
             </ol>
           </div>
-        ) : null}
+        </div>
 
         <div ref={barRef} className={s.bar}>
           <span className={s.face}>
@@ -296,7 +296,7 @@ export function TurnDockView({
             className={s.toggle}
             tooltip={open ? "Zwiń kolejność" : "Pokaż kolejność"}
             aria-expanded={open}
-            aria-controls={open ? moreId : undefined}
+            aria-controls={moreId}
             onClick={onToggle}
           >
             {open ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
