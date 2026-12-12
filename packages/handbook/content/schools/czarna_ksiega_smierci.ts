@@ -23,6 +23,32 @@ const data: SchoolFile = {
       name: "Moc Runiczna",
       page: 400,
       text: "Rycerz Śmierci zyskuje dodatkowy zasób w postaci Mocy Runicznej [MR]. Postać może mieć maksymalnie 6 punktów tego zasobu. Każdą walkę zaczynasz z połową maksymalnej Mocy Runicznej. Na koniec każdej tury walki generujesz 1 punkt Mocy Runicznej.",
+      combat: {
+        triggers: [
+          {
+            on: "turnEnd",
+            when: [
+              {
+                kind: "inFight",
+              },
+            ],
+            gain: [
+              {
+                pool: {
+                  resource: "runicPower",
+                },
+                amount: 1,
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "passive",
+            note: "Odblokuj Moc Runiczną z bazowym maksimum 6. Każdą walkę zacznij z połową aktualnego maksimum.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -32,6 +58,20 @@ const data: SchoolFile = {
       name: "Głód Ostrza",
       page: 400,
       text: "Kiedy trafiasz wroga krytycznie, możesz dopłacić 2 punkty Mocy Runicznej, by zadać mu dodatkowo 1d8+1/20 SPT obrażeń [[przebijających|keyword:przebijajace]] [Śmierć] (obrażenia liczą się jako osobny efekt natychmiastowy). Zadaje 3-krotnie więcej obrażeń, jeśli cel traci przytomność, a jeśli cel umrze od tego ciosu, przywracasz sobie 2 punkty Mocy Runicznej.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po krytyku możesz zadać dodatkowo 1d8+1/20 SPT obrażeń przebijających Śmiercią jako osobny efekt natychmiastowy. Potrójne obrażenia przy utracie przytomności celu.",
+          },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "Po krytyku opcjonalny wydatek 2 Mocy Runicznej. Jeśli dodatkowy cios zabije cel, odzyskaj 2 Mocy Runicznej.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -41,6 +81,14 @@ const data: SchoolFile = {
       name: "Studnia Dusz",
       page: 400,
       text: "Rycerz Śmierci uczy się kontrolować Energię dusz zmarłych. Może przywołać je i próbować zmusić do udzielenia informacji (rzut na UM +/- modyfikator w zależności od mocy ducha). W przypadku pojedynczej duszy można próbować nie częściej niż raz na dzień.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Próba wymuszenia informacji od danej duszy raz dziennie, test UM z modyfikatorem zależnym od mocy ducha.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -50,6 +98,14 @@ const data: SchoolFile = {
       name: "Krwawy Pakt",
       page: 400,
       text: "Rycerz Śmierci może rzucać swoje zdolności za koszt punktów Życia (zamiast Energii). Koszt jest w tym przypadku zwiększony o jedną (1) jednostkę.",
+      combat: {
+        pending: [
+          {
+            need: "waysOfUse",
+            note: "Przy rzucaniu własnej zdolności możesz zapłacić Życiem zamiast Energii; koszt wówczas większy o 1 jednostkę.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -63,6 +119,25 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 0,
       requirements: ["poziom 7"],
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: {
+            minutes: 10,
+          },
+          bonuses: [
+            {
+              kind: "renewal",
+              resource: "energy",
+              stop: true,
+            },
+            {
+              kind: "reminder",
+              note: "Widzisz przez 10 minut w absolutnej ciemności jak za dnia. Możesz darmowo odwołać efekt.",
+            },
+          ],
+        },
+      },
       minLevel: 7,
       fields: {
         Typ: "wzmocnienie",
@@ -98,6 +173,21 @@ const data: SchoolFile = {
       name: "Ożywienie zwłok",
       page: 400,
       text: "Przelewasz w pobliskie zwłoki zebraną Moc Runiczną, powołując je do służby jako [[Ożywione Zwłoki|creature:ozywione_zwloki]]. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Do 2+1/20 SPT zwłok naraz, −5 do sukcesu za każde dodatkowe zwłoki.",
+          },
+        ],
+        pending: [
+          {
+            need: "scaledCost",
+            note: "Za każde ożywione zwłoki zapłać 2 Energii i 2 Mocy Runicznej.",
+          },
+          { need: "summon", note: "Ożywione Zwłoki służą przez 10 minut." },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -140,6 +230,14 @@ const data: SchoolFile = {
       name: "Sekrety zza Grobu",
       page: 401,
       text: "Daje dostęp do Drzewka talentów Rycerza Śmierci. Gracz sam wybiera, z którego z Drzewek (swojego czy Rycerza Śmierci) talent wybierze na danym poziomie. Możliwa jest zmiana do 2 wcześniej wybranych talentów w przypadku, jeśli wybór Ścieżki Rycerza Śmierci wystąpił po poziomie 5.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Dostęp do drzewka talentów Rycerza Śmierci. Po 5. poziomie można przy wyborze ścieżki zmienić do 2 wcześniejszych talentów.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -153,6 +251,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["poziom 5, zdolność „Ożywienie zwłok (aktywna)”"],
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Ożywienie Zwłok może być trwałe do utraty przytomności: maksymalna Energia −2 za każde zwłoki, najwyżej 1+1/5 poziomu zwłok. Zniszczenie zwłok przywraca maksimum bez zmiany obecnej Energii.",
+          },
+        ],
+      },
       minLevel: 5,
       requirementRules: [
         [
@@ -173,6 +279,14 @@ const data: SchoolFile = {
       name: "Walka oburącz",
       page: 401,
       text: "Postać może korzystać podczas walki z broni trzymanych w obu rękach. Po zaatakowaniu celu w walce wręcz korzystając z broni jednoręcznej, może wykonać dodatkowy atak bronią trzymaną w drugiej ręce. Dodatkowy atak może wystąpić raz na turę.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po ataku w zwarciu jednoręczną bronią możesz raz na turę wyprowadzić dodatkowy atak bronią z drugiej ręki.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -182,6 +296,14 @@ const data: SchoolFile = {
       name: "Wstęga Śmierci",
       page: 401,
       text: "Wysyłasz we wroga pocisk Energii, która zadaje mu obrażenia [[prawdziwe|keyword:prawdziwe]] i przywraca Ci ilość punktów Życia równą zadanym obrażeniom.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przywróć sobie Życie równe zadanym obrażeniom.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -222,6 +344,52 @@ const data: SchoolFile = {
       name: "Cios Śmierci",
       page: 401,
       text: "Wzmacniasz swój kolejny [[atak podstawowy|keyword:atak_podstawowy]] mrocznymi mocami. Trafienie tym ciosem sprawia, że przywracasz sobie 2 punkty Życia i Energii. Szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] tego ciosu jest zwiększona o 15%. Jeśli cios trafi krytycznie, otrzymasz dodatkowo Osłonę o wartości 1/15 SPT + 1/15 STA do początku swojej następnej tury (jeśli objęty już jesteś osłoną, zwiększy się ona o tę wartość). Można użyć maksymalnie raz na turę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          consumedBy: {
+            kind: "basicAttack",
+          },
+          noManualExit: true,
+          bonuses: [
+            {
+              kind: "critRange",
+              scope: {
+                kind: "basicAttack",
+              },
+              amount: 15,
+            },
+          ],
+          triggers: [
+            {
+              on: "hit",
+              scope: {
+                kind: "basicAttack",
+              },
+              gain: [
+                {
+                  pool: {
+                    resource: "health",
+                  },
+                  amount: 2,
+                },
+                {
+                  pool: {
+                    resource: "energy",
+                  },
+                  amount: 2,
+                },
+              ],
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Krytyk wzmocnionego ataku dodaje Osłonę 1/15 SPT + 1/15 STA do początku kolejnej tury, również jeśli Osłona już działa.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -252,6 +420,7 @@ const data: SchoolFile = {
       name: "Ręka Cieni",
       page: 401,
       text: "Próbujesz przyciągnąć do siebie cel (duży lub mniejszy) wbrew jego woli. Wykonujesz przeciwstawny rzut na szansę zdolności przeciw „Wytrzymałości” celu. Za każdy stopień przewagi w teście, przyciągasz przeciwnika o 1j. w twoją stronę.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -291,6 +460,43 @@ const data: SchoolFile = {
       name: "Zamarznięte Pustkowia",
       page: 401,
       text: "Otaczasz się lodowatą wichurą. Wszystkie istoty na sąsiednich polach otrzymują na początku swojej tury obrażenia [[przebijające|keyword:przebijajace]]. Jeśli otrzyma jednorazowo 4 lub więcej obrażeń od tej zdolności, jego szansa na sukces kolejnej akcji spada o 10. Utrzymuje się maksymalnie 3 tury (licząc od kolejnej tury rycerza, do końca ostatniej tury).",
+      combat: {
+        effect: {
+          kind: "sustained",
+          duration: {
+            turns: 4,
+          },
+          upkeep: {
+            at: "turnStart",
+            cost: [
+              {
+                resource: "runicPower",
+                amount: 1,
+              },
+            ],
+          },
+          bonuses: [
+            {
+              kind: "chance",
+              scope: {
+                kind: "reaction",
+                skillIds: ["skill:unik", "skill:parada"],
+              },
+              amount: -10,
+            },
+            {
+              kind: "reminder",
+              note: "Sąsiednie istoty otrzymują obrażenia na początku swojej tury. Od 4 obrażeń w jednej instancji: −10 do sukcesu ich kolejnej akcji.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "upkeep",
+            note: "Po aktywacji maksymalnie 3 kolejne tury podtrzymania, każda zaczyna się testem UM+25.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -326,6 +532,14 @@ const data: SchoolFile = {
       name: "Unicestwienie",
       page: 402,
       text: "Postać wyprowadza bezwzględny cios w walce wręcz, który jest niemożliwy do zniweczenia blokiem czy reakcją. Każdy trafiony atak podstawowy (wykonano rzut na obrażenia) zwiększa szansę na sukces najbliższego użycia tej zdolności o +5, jak również zmniejsza koszt jej Energii o 1 (bonusy mijają po 1 minucie bez wyprowadzenia [[ataku podstawowego|keyword:atak_podstawowy]]).",
+      combat: {
+        pending: [
+          {
+            need: "counter",
+            note: "Każdy trafiony atak podstawowy kumuluje +5 do sukcesu i −1 Energii dla najbliższego Unicestwienia. Reset po 1 minucie bez ataku podstawowego.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -361,6 +575,14 @@ const data: SchoolFile = {
       name: "Tarcza Antymagiczna",
       page: 402,
       text: "Kiedy twoje życie spadnie poniżej 25% wartości maksymalnej, otrzymujesz Tarczę Antymagiczna. Tarcza może pochłonąć wszystkie obrażenia magiczne (łącznie z [[prawdziwymi|keyword:prawdziwe]]) do wartości 10+1/5 SPT, jak również chroni przed efektami kontroli tłumu. Utrzymuje się do początku następnej tury Rycerza Śmierci. Może aktywować się raz na godzinę.",
+      combat: {
+        pending: [
+          {
+            need: "buff",
+            note: "Po spadku Życia poniżej 25%, raz na godzinę do początku następnej tury: pochłoń do 10+1/5 SPT obrażeń magicznych, także prawdziwych, i chroń przed kontrolą tłumu.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -374,6 +596,18 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Walka oburącz”; STR >= 35"],
+      combat: {
+        pending: [
+          {
+            need: "scopedBonus",
+            note: "Dla jednoręcznej broni do walki wręcz korzystającej z Siły modyfikator obrażeń 1/15 STR zastępuje 1/20 STR.",
+          },
+          {
+            need: "waysOfUse",
+            note: "Z dwiema broniami jednoręcznymi możesz dopłacić 2 Energii do Ciosu Krzyżowca, by wzmocnić ataki obu broni.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -394,6 +628,55 @@ const data: SchoolFile = {
       name: "Cios Rycerza Śmierci",
       page: 402,
       text: "Twój „Cios Krzyżowca” otrzymuje jeden z bonusów [zależny od bonusu ze ścieżki poziomu 11-tego]:\n- Moc Krwi – „Cios w Serce”: Jeśli atak wzmocniony „Ciosem Krzyżowca” trafi cel [nie zostanie sparowany lub zablokowany], Rycerz Śmierci regeneruje 1 punkt Życia (2 punkty Życia w przypadku broni dwuręcznej). [[Trafienie krytyczne|keyword:trafienie_krytyczne]] [[atakiem podstawowym|keyword:atak_podstawowy]] wzmocnionym „Ciosem Krzyżowca” przywraca dodatkowo 1 punkt Życia.\n- Moc Mrozu – „Mroźny Cios”: Usuwa koszt Energii „Ciosu Krzyżowca”. Jeśli cel trafiony „Ciosem Krzyżowca” opuści twoją strefę kontroli, możesz wyprowadzić w niego atak okazji bez kosztu reakcji. Jeśli cel zostanie trafiony tym atakiem okazji, zatrzyma się, a jego prędkość ruchów do początku jego następnej tury zostanie ustawiona na 0 (o ile jest duży lub mniejszy).\n- Moc Nieczysta – „Cios Plagi”: [[Cios Krzyżowca|ability:pomsta:cios_krzyzowca]] staje się akcją darmową, której użycia można podjąć jedynie raz na turę, a szansa na sukces zdolności jest mniejsza o 10. Zmniejsza bonus do obrażeń zapewniany przez „Cios Krzyżowca” o 1. Trafiony atak wzmocniony „Ciosem Krzyżowca” przywraca Rycerzowi Śmierci 1 punkt Energii.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Moc Mrozu: jeśli cel trafiony Ciosem Krzyżowca opuści strefę kontroli, wykonaj atak okazji bez wydawania reakcji. Trafienie zatrzymuje cel duży lub mniejszy i zeruje ruch do początku jego kolejnej tury.",
+          },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "Moc Krwi: po trafieniu wzmocnionym atakiem odzyskaj 1 Życia, lub 2 bronią dwuręczną, i dodatkowo 1 przy krytyku. Moc Nieczysta: po trafieniu wzmocnionym atakiem odzyskaj 1 Energii.",
+          },
+          {
+            need: "modifiesOther",
+            note: "Moc Nieczysta: Cios Krzyżowca najwyżej raz na turę, −10 do sukcesu i bonus do obrażeń mniejszy o 1.",
+          },
+        ],
+      },
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:pomsta:cios_krzyzowca",
+          ops: [
+            {
+              op: "setCost",
+              resource: "energy",
+              amount: 0,
+            },
+          ],
+          when: {
+            has: "pathOption:paladyn:rycerz_smierci:11:moc_mrozu",
+          },
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:pomsta:cios_krzyzowca",
+          ops: [
+            {
+              op: "setCastTime",
+              castTime: {
+                free: true,
+              },
+            },
+          ],
+          when: {
+            has: "pathOption:paladyn:rycerz_smierci:11:moc_nieczysta",
+          },
+        },
+      ],
       circle: 3,
       activation: "pasywna",
       puCost: 1,
@@ -404,6 +687,20 @@ const data: SchoolFile = {
       name: "Runy Śmierci",
       page: 402,
       text: "Pasywna: Zwiększa maksymalną ilość Mocy Runicznej o 4. Za każdym razem, kiedy w promieniu 10 j. ginie istota (posiadająca duszę), generujesz dodatkowy punkt (1) Energii Runicznej. Aktywna: Chwytasz duszę wroga który stracił przytomność jednak nadal żyje, zadając jej dotkliwe obrażenia [[przebijające|keyword:przebijajace]]. Można użyć 1 raz na cel na dzień.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Odzyskaj 1 Mocy Runicznej za śmierć istoty z duszą w promieniu 10 j. Aktywnej zdolności użyj najwyżej 1 raz dziennie na konkretnym celu.",
+          },
+        ],
+        pending: [
+          {
+            need: "passive",
+            note: "Maksymalna Moc Runiczna +4.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna/aktywna",
       fields: {
@@ -437,6 +734,55 @@ const data: SchoolFile = {
       name: "Zbeszczeszczające Objęcia",
       page: 402,
       text: "Zdolność „Konsekracja” otrzymuje jeden z bonusów [zależny od bonusu ze ścieżki poziomu 11-tego]:\n- Moc Krwi – „Zagotowanie Krwi”: zdolność „Konsekracja” nie jest już zdolnością działającą na obszar (4), a zamiast tego jest zdolnością typu [[rozbłysk|keyword:rozblysk]] (która działa jednak jedynie na wybrane przez Rycerza Śmierci cele). Czas rzucania „Konsekracji” zostaje skrócony do 0,5 tury, a jej koszt zmniejszony o 1 Energii za każdy trafiony cel. Każda istota trafiona „Konsekracją” zwiększa obrażenia kolejnego trafionego [[ataku podstawowego|keyword:atak_podstawowy]] o +1 (efekt kumuluje się do maksymalnie +5 i utrzymuje się do 1 minuty).\n- Moc Nieczysta – „Śmierć i Rozkład”: zwiększa obszar „Konsekracji” do obszarowe (7). Wszystkie cele, które otrzymały obrażenia od zdolności otrzymują na początku 3 swoich kolejnych tur 1/15 SPT punktów obrażeń [[prawdziwych|keyword:prawdziwe]] (kolejne nałożenia efektu odświeżają czas działania, wartość obrażeń natomiast nie kumuluje się). Zmniejsza koszt Energii „Konsekracji” o 2 punkty.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Moc Krwi: Konsekracja to rozbłysk na wybrane cele zamiast obszaru (4). Moc Nieczysta: obszar (7); trafieni otrzymują po 1/15 SPT prawdziwych obrażeń przez 3 tury, ponowne trafienie tylko odświeża efekt.",
+          },
+        ],
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Moc Krwi: −1 Energii kosztu Konsekracji za każdy trafiony cel.",
+          },
+          {
+            need: "counter",
+            note: "Moc Krwi: +1 obrażeń kolejnego trafionego ataku podstawowego za każde trafienie Konsekracją, do +5 przez 1 minutę.",
+          },
+        ],
+      },
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ochrona:konsekracja",
+          ops: [
+            {
+              op: "setCastTime",
+              castTime: {
+                turns: 0.5,
+              },
+            },
+          ],
+          when: {
+            has: "pathOption:paladyn:rycerz_smierci:11:moc_krwi",
+          },
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ochrona:konsekracja",
+          ops: [
+            {
+              op: "addCost",
+              resource: "energy",
+              amount: -2,
+            },
+          ],
+          when: {
+            has: "pathOption:paladyn:rycerz_smierci:11:moc_nieczysta",
+          },
+        },
+      ],
       circle: 3,
       activation: "pasywna",
       puCost: 1,
@@ -453,6 +799,14 @@ const data: SchoolFile = {
       requirements: [
         "zdolności „Walka oburącz”, „Moc Mrozu”; umiejętność zaawansowana Sztuka Magiczna (2)",
       ],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Jeśli trafisz tego samego wroga 2 razy atakiem podstawowym w jednej turze, dodaj 1 ładunek Lodowych Sopli.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -476,6 +830,14 @@ const data: SchoolFile = {
       name: "Nieczysta Aura",
       page: 403,
       text: "Wrogowie, którzy sąsiadują z Rycerzem Śmierci, mają swój Pancerz zredukowany o 1. Sojusznicy, którzy sąsiadują z Rycerzem Śmierci, regenerują pasywnie 1 punkt Życia na początku swojej tury. Efekt działa dopóki Rycerz Śmierci jest przytomny.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Dopóki Rycerz Śmierci jest przytomny, sąsiadujący wrogowie mają −1 Pancerza, a sąsiadujący sojusznicy odzyskują 1 Życia na początku własnej tury.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -486,6 +848,36 @@ const data: SchoolFile = {
       name: "Mroczne Porażenie",
       page: 404,
       text: "Zdolność „Święte [[Porażenie|ability:swiatlo_kaplana:porazenie]]” otrzymuje jeden z bonusów [zależny od bonusu ze ścieżki poziomu 11-tego]:\n- Moc Mrozu – „Ugryzienie Zimy”: zdolność „Święte Porażenie” zadaje obrażenia zwiększone o 1/15 INT, ale koszt jej użycia wzrasta o 1 Energii. Jeśli cel zdolności jest [[spowolniony|keyword:spowolnienie_x_y]], zdolność ma 40% szansy na zadanie 150% obrażeń i wygenerowanie dodatkowego ładunku „Lodowych Sopli” (rzut na sukces zdolności w zakresie od 01 do 40). Zdolności można użyć z sukcesem nie częściej niż raz na 3 tury.\n- Moc Nieczysta – „Fala Zarazy”: wartość Pancerza celu trafionego przez „Święte Porażenie” (wykonany rzut na obrażenia) zostaje zmniejszona o 1 do początku kolejnej tury Rycerza Śmierci [redukcja Pancerza nalicza się po otrzymaniu obrażeń, więc nie obejmuje jeszcze obrażeń od tej zdolności). Na początku swojej kolejnej tury cel trafiony przez „Święte Porażenie” otrzyma 1d4+1/10 poziomu obrażeń [[prawdziwych|keyword:prawdziwe]]. Zdolności można użyć z sukcesem nie częściej niż raz na 3 tury.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Moc Mrozu: przy spowolnionym celu rzut 01–40 zadaje 150% obrażeń i dodaje 1 Lodowy Sopel. Moc Nieczysta: trafiony cel ma −1 Pancerza do początku następnej tury Rycerza i otrzymuje 1d4+1/10 poziomu prawdziwych obrażeń na początku swojej kolejnej tury.",
+          },
+        ],
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Moc Mrozu: Porażenie zadaje dodatkowo 1/15 INT obrażeń. Moc Mrozu i Moc Nieczysta: najwyżej 1 sukces Porażenia na 3 tury.",
+          },
+        ],
+      },
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:pomsta:swiete_porazenie",
+          ops: [
+            {
+              op: "addCost",
+              resource: "energy",
+              amount: 1,
+            },
+          ],
+          when: {
+            has: "pathOption:paladyn:rycerz_smierci:11:moc_mrozu",
+          },
+        },
+      ],
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -496,6 +888,24 @@ const data: SchoolFile = {
       name: "Ostateczne Unicestwienie",
       page: 404,
       text: "Zdolność „Unicestwienie” otrzymuje jeden z bonusów [zależny od bonusu ze ścieżki poziomu 11-tego]: Moc Krwi – „Rzeźnia”: jeśli cel został trafiony „Unicestwieniem” (wykonano rzut na obrażenia), Rycerz Śmierci odzyskuje 1d6 punktów Życia (wartość z kości z rzutu na obrażenia zdolności). Moc Mrozu – „Okrutny Mróz”: „Unicestwienie” może zostać jako akcja darmowa wzmocnione zdolnością „Cios Krzyżowca” . Cel trafiony „Unicestwieniem” (wykonano rzut na obrażenia) zostaje [[spowolniony|keyword:spowolnienie_x_y]] (2,1).",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Moc Mrozu: trafiony cel zostaje spowolniony (2,1).",
+          },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "Moc Krwi: po trafieniu Unicestwieniem odzyskaj 1d6 Życia z tej samej kości co w rzucie na obrażenia.",
+          },
+          {
+            need: "modifiesOther",
+            note: "Moc Mrozu: Cios Krzyżowca może darmowo wzmocnić Unicestwienie.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 1,
@@ -506,6 +916,33 @@ const data: SchoolFile = {
       name: "Ścieżka Mrozu",
       page: 404,
       text: "Otacza Cię przeraźliwe Zimno. Na okres działania zdolności zamrażasz całą wodę w promieniu 3 jednostek od siebie. W przypadku zamrażania powierzchni większych akwenów, grubość pokrywy lodowej wynosi 1 metr.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 10 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Zamrażasz wodę w promieniu 3 j. Grubość lodu na większych akwenach: 1 m.",
+            },
+          ],
+        },
+        ways: [
+          {
+            id: "rzucenie",
+            label: "Rzuć",
+            mechanics: {
+              cost: [{ resource: "energy", amount: 5 }],
+              castTime: { turns: 0.5 },
+            },
+          },
+          {
+            id: "przedluzenie",
+            label: "Przedłuż bez rzutu",
+            mechanics: { cost: [], castTime: { free: true } },
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 1,
