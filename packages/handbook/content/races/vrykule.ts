@@ -201,9 +201,10 @@ const data: RaceFile = {
           name: "Przegniły Umysł",
           page: 46,
           text: "podnosi wartość Progu Obłędu o 25.",
-          combat: {
-            pending: [{ need: "passive", note: "+25 do Progu Obłędu." }],
-          },
+          combat: {},
+          grants: [
+            { kind: "derivedStat", stat: "insanityThreshold", amount: 25 },
+          ],
         },
       ],
     },

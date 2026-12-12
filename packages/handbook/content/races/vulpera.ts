@@ -82,10 +82,8 @@ const data: RaceFile = {
             note: "Możesz przystosować wierzchowca, zwiększając jego Udźwig Sprzętu o 25%.",
           },
         ],
-        pending: [
-          { need: "passive", note: "Maksymalne Obciążenie rośnie o 4 j." },
-        ],
       },
+      grants: [{ kind: "derivedStat", stat: "carryCapacity", amount: 4 }],
     },
     {
       id: "ability:vulpera_voldunai:mistrzowie_przetrwania",

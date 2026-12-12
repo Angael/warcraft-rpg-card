@@ -659,9 +659,7 @@ const data: ClassFile = {
           name: "Demoniczne Wywyższenie",
           page: 367,
           text: "dusza Czarnoksiężnika jest przesiąknięta Magią Fel dostatecznie, by wykrzywić jego formę i związać go z Otchłanią na wieki. Przestaje się ona starzeć, jak i nie czuje potrzeby snu. Maksymalne Życie postaci rośnie o +10. Odwaga postaci rośnie o +30, a szansa na [[Koncentrację|skill:koncentracja]] i [[Wytrzymałość|skill:wytrzymalosc]] rosną o +10. .Postać liczy się od teraz jako Demon dla innych zdolności i efektów. Po śmierci ciała esencja postaci wraca do Wirującej Otchłani, gdzie reformuje się i może zostać ponownie sprowadzona, jednak postać nie może przez to zostać wskrzeszona (zarówno jako istota żywa, jak i nieumarła).",
-          combat: {
-            pending: [{ need: "passive", note: "Odwaga rośnie o 30." }],
-          },
+          combat: {},
           classId: "class:czarnoksieznik",
           level: 25,
           activation: "pasywna",
@@ -673,6 +671,7 @@ const data: ClassFile = {
               resource: "health",
               amount: 10,
             },
+            { kind: "derivedStat", stat: "courage", amount: 30 },
           ],
         },
         {

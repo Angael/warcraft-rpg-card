@@ -625,9 +625,7 @@ const data: ClassFile = {
           name: "Odwaga Tygrysa",
           page: 316,
           text: "„Odwaga Tygrysa” (pasywna) – zwiększa Odwagę o 15, a także zasięg ruchu o +1/+1/+2.",
-          combat: {
-            pending: [{ need: "passive", note: "Odwaga rośnie o 15." }],
-          },
+          combat: {},
           classId: "class:mnich",
           level: 5,
           activation: "pasywna",
@@ -638,6 +636,7 @@ const data: ClassFile = {
               charge: 1,
               run: 2,
             },
+            { kind: "derivedStat", stat: "courage", amount: 15 },
           ],
         },
       ],

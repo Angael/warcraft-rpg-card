@@ -754,14 +754,7 @@ const data: SchoolFile = {
       requirements: [
         "AGY >= 30, umiejętność podstawowa „Akrobatyka (3)” lub „Atletyka (3)”",
       ],
-      combat: {
-        pending: [
-          {
-            need: "passive",
-            note: "Zasięg „Skoku w dal” +1/15 AGY, „Skoku wzwyż” +1/20 AGY.",
-          },
-        ],
-      },
+      combat: {},
       fields: {
         Typ: "Translokacja, rozbłysk",
         Obrażenia: "1d8+1/20 INT [fizyczne]",
@@ -794,6 +787,10 @@ const data: SchoolFile = {
         },
       },
       requirementRules: [null],
+      grants: [
+        { kind: "derivedStat", stat: "longJump", amount: "1/15 AGY" },
+        { kind: "derivedStat", stat: "highJump", amount: "1/20 AGY" },
+      ],
     },
   ],
 };

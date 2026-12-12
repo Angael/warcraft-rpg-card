@@ -9,6 +9,9 @@ import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import { NotCounted } from "@/components/shared/NotCounted";
 import {
   characterArmor,
+  characterCourage,
+  characterJumps,
+  characterMagicResistance,
   characterSpeed,
 } from "@/domain/character/combatSummary";
 import {
@@ -16,11 +19,7 @@ import {
   reactionChance,
 } from "@/domain/combat/combatChance";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import {
-  calculateCourage,
-  calculateShotRange,
-  calculateThrowRange,
-} from "@/lib/calculations";
+import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { type StatBreakdown, statBreakdowns } from "@/lib/statBreakdowns";
@@ -47,6 +46,7 @@ export function DerivedStats({ character }: { character: Character }) {
   const { characteristics, movement, skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
+  const jumps = characterJumps(character);
 
   const groups: { title: string; icon: ReactNode; lines: StatLine[] }[] = [
     {
@@ -67,12 +67,15 @@ export function DerivedStats({ character }: { character: Character }) {
         },
         {
           label: "Odwaga",
-          value: calculateCourage(
-            character.experience.level,
-            characteristics.SPT.total,
-          ),
+          value: characterCourage(character),
           breakdown: explained.courage,
           hint: GAME_TOOLTIPS.odwaga,
+        },
+        {
+          label: "Odporność na Magię",
+          value: characterMagicResistance(character),
+          breakdown: explained.magicResistance,
+          hint: GAME_TOOLTIPS.odpornoscNaMagie,
         },
       ],
     },
@@ -123,6 +126,20 @@ export function DerivedStats({ character }: { character: Character }) {
           unit: "j",
           breakdown: explained.run,
           hint: GAME_TOOLTIPS.bieg,
+        },
+        {
+          label: "Skok w dal",
+          value: jumps.long,
+          unit: "j",
+          breakdown: explained.longJump,
+          hint: "Z rozbiegiem co najmniej 3 j.; bez niego połowa, w dół.",
+        },
+        {
+          label: "Skok wzwyż",
+          value: jumps.high,
+          unit: "j",
+          breakdown: explained.highJump,
+          hint: "Z rozpędem co najmniej 2 j.; bez niego połowa, w dół.",
         },
       ],
     },

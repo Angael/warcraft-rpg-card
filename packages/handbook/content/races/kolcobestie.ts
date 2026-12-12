@@ -89,15 +89,12 @@ const data: RaceFile = {
       combat: {
         pending: [
           {
-            need: "passive",
-            note: "+1 Odporności na Magię.",
-          },
-          {
             need: "conditionalBonus",
             note: "Poniżej 1/3 Życia +5 do szansy powodzenia akcji ofensywnych.",
           },
         ],
       },
+      grants: [{ kind: "derivedStat", stat: "magicResistance", amount: 1 }],
     },
     {
       id: "ability:kolcobestie:kolce",

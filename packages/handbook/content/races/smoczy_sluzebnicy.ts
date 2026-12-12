@@ -261,7 +261,7 @@ const data: RaceFile = {
             pending: [
               {
                 need: "passive",
-                note: "+10 Odwagi i 15/+5 szansy na Blok, w tym 15 nawet przy ogłuszeniu i nieprzytomności.",
+                note: "15/+5 szansy na Blok, w tym 15 nawet przy ogłuszeniu i nieprzytomności.",
               },
               {
                 need: "trigger",
@@ -285,6 +285,7 @@ const data: RaceFile = {
               stat: "AGY",
               amount: -2,
             },
+            { kind: "derivedStat", stat: "courage", amount: 10 },
           ],
         },
       ],

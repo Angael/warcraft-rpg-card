@@ -56,11 +56,12 @@ const data: SchoolFile = {
       name: "Bycze Życie",
       page: 313,
       text: "Zwiększa maksymalną Energię o 1+1/15 STA.",
-      combat: {
-        pending: [{ need: "passive", note: "Maksymalna Energia +1+1/15 STA." }],
-      },
+      combat: {},
       activation: "pasywna",
       circle: 1,
+      grants: [
+        { kind: "resourceMax", resource: "energy", amount: "1+1/15 STA" },
+      ],
     },
     {
       id: "ability:gorzelnik:cios_gasimy_swiatlo",

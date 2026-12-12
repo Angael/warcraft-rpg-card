@@ -181,11 +181,11 @@ const data: ClassFile = {
                 note: "Po utracie twojej przytomności Towarzysz pomija test Odwagi i dostaje darmową turę po sprawcy.",
               },
             ],
-            pending: [{ need: "passive", note: "Odwaga Łowcy rośnie o 15." }],
           },
           classId: "class:lowca",
           level: 5,
           activation: "pasywna",
+          grants: [{ kind: "derivedStat", stat: "courage", amount: 15 }],
         },
         {
           id: "talent:lowca:5:dzika_bestia",

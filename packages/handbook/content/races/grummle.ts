@@ -96,16 +96,15 @@ const data: RaceFile = {
       combat: {
         pending: [
           {
-            need: "passive",
-            note: "Maksymalne Obciążenie zwiększa się o 3+1/5 poziomu.",
-          },
-          {
             need: "usesPerDay",
             note: "Każdy posiadany Farcik pozwala raz dziennie wydać 1 Kondycji, by skrócić Użycie Przedmiotu o 0,5 tury.",
           },
         ],
       },
       mechanicsCurated: { cost: [{ resource: "stamina", amount: 1 }] },
+      grants: [
+        { kind: "derivedStat", stat: "carryCapacity", amount: "3+1/5 poziomu" },
+      ],
     },
     {
       id: "ability:grummle:nomadyczny_lud_gor",

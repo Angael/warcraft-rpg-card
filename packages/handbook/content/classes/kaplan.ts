@@ -569,11 +569,7 @@ const data: ClassFile = {
           name: "Ukoronowanie wiary",
           page: 304,
           text: "„Ukoronowanie wiary” (pasywna)– Zwiększa Życie, Energię, Maksymalne Obciążenie, Kondycję i Szybkość o 1.",
-          combat: {
-            pending: [
-              { need: "passive", note: "Maksymalne Obciążenie rośnie o 1." },
-            ],
-          },
+          combat: {},
           classId: "class:kaplan",
           level: 5,
           activation: "pasywna",
@@ -597,6 +593,7 @@ const data: ClassFile = {
               kind: "speed",
               amount: 1,
             },
+            { kind: "derivedStat", stat: "carryCapacity", amount: 1 },
           ],
         },
         {
@@ -609,13 +606,14 @@ const data: ClassFile = {
             pending: [
               {
                 need: "passive",
-                note: "Pancerz spada o 0,5, a Odporność na Magię rośnie o 2.",
+                note: "Pancerz spada o 0,5 (ułamek, poza grantami Pancerza).",
               },
             ],
           },
           classId: "class:kaplan",
           level: 5,
           activation: "pasywna",
+          grants: [{ kind: "derivedStat", stat: "magicResistance", amount: 2 }],
         },
       ],
     },

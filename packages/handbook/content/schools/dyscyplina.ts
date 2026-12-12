@@ -228,10 +228,6 @@ const data: SchoolFile = {
       combat: {
         pending: [
           {
-            need: "passive",
-            note: "+10 Odwagi.",
-          },
-          {
             need: "trigger",
             note: "Udany test Odwagi przywraca 1d4 Energii.",
           },
@@ -239,6 +235,7 @@ const data: SchoolFile = {
       },
       activation: "pasywna",
       circle: 1,
+      grants: [{ kind: "derivedStat", stat: "courage", amount: 10 }],
     },
     {
       id: "ability:dyscyplina:slowo_mocy_tarcza",

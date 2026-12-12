@@ -9,9 +9,12 @@ const STANCE = "ability:orez:stan_bitewny";
 function VeteranFixture({
   children,
   stance = false,
+  grants = false,
 }: {
   children: ReactNode;
   stance?: boolean;
+  /** Owns abilities with derivedStat grants (Odwaga, Odporność na Magię, jumps). */
+  grants?: boolean;
 }) {
   useLayoutEffect(() => {
     const previous = useCharacterStore.getState().character;
@@ -28,11 +31,23 @@ function VeteranFixture({
       character.abilities.abilities = [{ abilityId: STANCE, bought: true }];
       character.battle = { ...character.battle, active: [{ entryId: STANCE }] };
     }
+    if (grants) {
+      character.isCreated = true;
+      character.combatStats.resistance = 2;
+      character.abilities.abilities = [
+        { abilityId: "ability:dyscyplina:samodyscyplina", bought: true },
+        { abilityId: "ability:dzikosc:jednosc_z_natura", bought: true },
+        {
+          abilityId: "ability:ksiega_magii_chaosu:demoniczny_skok",
+          bought: true,
+        },
+      ];
+    }
     useCharacterStore.setState({ character });
     return () => {
       useCharacterStore.setState({ character: previous });
     };
-  }, [stance]);
+  }, [stance, grants]);
 
   return children;
 }
@@ -60,6 +75,17 @@ export const VeteranInStance: Story = {
   decorators: [
     (Story) => (
       <VeteranFixture stance>
+        <Story />
+      </VeteranFixture>
+    ),
+  ],
+};
+
+/** Grants raise Odwaga (+10), Odporność na Magię (+1 over the typed 2) and both jumps (1/15, 1/20 AGY). */
+export const VeteranWithGrants: Story = {
+  decorators: [
+    (Story) => (
+      <VeteranFixture grants>
         <Story />
       </VeteranFixture>
     ),

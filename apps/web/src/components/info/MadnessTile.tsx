@@ -4,6 +4,7 @@
  * Use in: InfoTab.
  */
 import { MadnessField, MadnessMeter } from "@/components/info/MadnessInput";
+import { characterInsanityThreshold } from "@/domain/character/combatSummary";
 import { useCharacterStore } from "@/store/characterStore";
 import { SimpleGrid, Stack, TextPad, UiTile } from "@/ui";
 import { Sparkles } from "lucide-react";
@@ -13,6 +14,9 @@ export function MadnessTile() {
   const phobias = useCharacterStore((state) => state.character.phobias);
   const manias = useCharacterStore((state) => state.character.manias);
   const updateBasicInfo = useCharacterStore((state) => state.updateBasicInfo);
+  const threshold = useCharacterStore((state) =>
+    characterInsanityThreshold(state.character),
+  );
 
   return (
     <UiTile
@@ -22,12 +26,13 @@ export function MadnessTile() {
       rightSection={
         <MadnessField
           value={madness}
+          threshold={threshold}
           onChange={(next) => updateBasicInfo({ madness: next })}
         />
       }
     >
       <Stack gap="sm">
-        <MadnessMeter value={madness} />
+        <MadnessMeter value={madness} threshold={threshold} />
         <SimpleGrid minColWidth={160} spacing="xs">
           <TextPad
             label="Fobie"

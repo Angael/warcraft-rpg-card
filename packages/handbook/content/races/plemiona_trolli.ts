@@ -346,14 +346,7 @@ const data: RaceFile = {
           name: "Eraka no Kimbul",
           page: 31,
           text: "zwiększa Odwagę o 20. Raz na 5 tur możesz wywołać u wybranego wroga w promieniu 3 j. test na Strach (0). Jest to darmowa akcja „Inna”.",
-          combat: {
-            pending: [
-              {
-                need: "passive",
-                note: "+20 Odwagi.",
-              },
-            ],
-          },
+          combat: {},
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",
@@ -372,6 +365,7 @@ const data: RaceFile = {
               unit: "turn",
             },
           },
+          grants: [{ kind: "derivedStat", stat: "courage", amount: 20 }],
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:elortha_no_shadra",

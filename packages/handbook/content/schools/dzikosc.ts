@@ -860,10 +860,6 @@ const data: SchoolFile = {
         ],
         pending: [
           {
-            need: "passive",
-            note: "+1 do Odporności na Magię.",
-          },
-          {
             need: "transformation",
             note: "W Formie Kota obrażenia ataku podstawowego: bazowe broni +1d4+1/10 AGY. W Formie Niedźwiedzia: 1d10+1/10 STR.",
           },
@@ -876,6 +872,7 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 3,
+      grants: [{ kind: "derivedStat", stat: "magicResistance", amount: 1 }],
     },
     {
       id: "ability:dzikosc:mocarne_uderzenie",

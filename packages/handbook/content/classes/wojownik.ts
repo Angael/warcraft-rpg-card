@@ -575,13 +575,18 @@ const data: ClassFile = {
                 ],
               },
             ],
-            pending: [
-              {
-                need: "passive",
-                note: "Wszystkie Cechy rosną o 2+1/5 poziomu.",
-              },
-            ],
           },
+          grants: [
+            { kind: "characteristic", stat: "WS", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "BS", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "STR", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "AGY", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "STA", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "INT", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "SPT", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "CHA", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "PER", amount: "2+1/5 poziomu" },
+          ],
         },
         {
           id: "talent:wojownik:5:krzykacz",

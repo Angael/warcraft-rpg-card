@@ -148,6 +148,8 @@ describe("numbers typed in code", () => {
       "Akcja „Bieg” zajmuję 1 turę. W jej wyniku postać przemieszcza się o 4+1/5 AGY j. Zużywa 1 Kondycji.",
     ],
     ["keyword:ruch", "Akcja „Skok” zajmuje 0,5 tury i zużywa 2 Kondycji."],
+    ["keyword:ruch", "„Skok w dal” ma zasięg 2+1/15 STR j."],
+    ["keyword:ruch", "„Skok wzwyż” ma zasięg 1+1/20 STR j."],
   ])("%s still says: %s", (id, sentence) => {
     expect(ruleText(id)).toContain(sentence);
   });

@@ -164,11 +164,7 @@ const data: ClassFile = {
           name: "Tragarz",
           page: 398,
           text: "zwiększa Siłę (STR) postaci o +4, jak również jej Maksymalne [[Obciążenie|keyword:obciazenie]] o +2 j.",
-          combat: {
-            pending: [
-              { need: "passive", note: "Maksymalne Obciążenie rośnie o 2 j." },
-            ],
-          },
+          combat: {},
           classId: "class:majster",
           level: 5,
           activation: "pasywna",
@@ -178,6 +174,7 @@ const data: ClassFile = {
               stat: "STR",
               amount: 4,
             },
+            { kind: "derivedStat", stat: "carryCapacity", amount: 2 },
           ],
         },
         {

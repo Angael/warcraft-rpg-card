@@ -62,8 +62,8 @@ const data: RaceFile = {
             when: [{ kind: "judged", note: "Masz co najmniej 33 Szaleństwa." }],
           },
         ],
-        pending: [{ need: "passive", note: "Odporność na Magię rośnie o 1." }],
       },
+      grants: [{ kind: "derivedStat", stat: "magicResistance", amount: 1 }],
     },
     {
       id: "ability:aqir:dzieci_pustki",
@@ -71,9 +71,8 @@ const data: RaceFile = {
       name: "Dzieci Pustki",
       page: 38,
       text: "podnosi wartość Progu Obłędu o 25.",
-      combat: {
-        pending: [{ need: "passive", note: "Próg Obłędu rośnie o 25." }],
-      },
+      combat: {},
+      grants: [{ kind: "derivedStat", stat: "insanityThreshold", amount: 25 }],
     },
   ],
   origins: [

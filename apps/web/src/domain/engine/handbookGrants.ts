@@ -20,6 +20,7 @@ import {
   type GrantCharacteristic,
   type GrantChoiceOption,
   type GrantCondition,
+  type GrantDerivedStat,
   type GrantPointPool,
   type GrantResource,
   HANDBOOK_GRANTS,
@@ -484,6 +485,20 @@ export interface HandbookStatGrants {
   speed: SkillContribution[];
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
   armor: SkillContribution[];
+  /** Flat `derivedStat` bonuses (magic resistance, courage, carry capacity…). */
+  derived: Partial<Record<GrantDerivedStat, SkillContribution[]>>;
+  /** Formula amounts ("3+1/5 poziomu"), computed by derive() for the character. */
+  formulas: FormulaStatGrant[];
+}
+
+/** A grant whose amount is a handbook formula; `target` says what it raises. */
+export interface FormulaStatGrant {
+  sourceId: string;
+  target:
+    | { kind: "characteristic"; stat: GrantCharacteristic }
+    | { kind: "resourceMax"; resource: GrantResource }
+    | { kind: "derivedStat"; stat: GrantDerivedStat };
+  formula: string;
 }
 
 export const emptyStatGrants = (): HandbookStatGrants => ({
@@ -494,6 +509,8 @@ export const emptyStatGrants = (): HandbookStatGrants => ({
   speed: [],
   points: {},
   armor: [],
+  derived: {},
+  formulas: [],
 });
 
 /** Adds `amount` to the source's part (several grants of one source add up). */
@@ -523,10 +540,32 @@ const addStatGrant = (
   grant: StatGrant,
   pick: string | undefined,
 ): string | undefined => {
+  if (
+    (grant.kind === "characteristic" ||
+      grant.kind === "resourceMax" ||
+      grant.kind === "derivedStat") &&
+    typeof grant.amount === "string"
+  ) {
+    stats.formulas.push({
+      sourceId,
+      target:
+        grant.kind === "resourceMax"
+          ? { kind: grant.kind, resource: grant.resource }
+          : grant.kind === "characteristic"
+            ? { kind: grant.kind, stat: grant.stat }
+            : { kind: grant.kind, stat: grant.stat },
+      formula: grant.amount,
+    });
+    return undefined;
+  }
   switch (grant.kind) {
     case "characteristic":
       stats.characteristics[grant.stat] ??= [];
-      addPart(stats.characteristics[grant.stat] ?? [], sourceId, grant.amount);
+      addPart(
+        stats.characteristics[grant.stat] ?? [],
+        sourceId,
+        Number(grant.amount),
+      );
       return undefined;
     case "characteristicChoice": {
       if (!isGrantCharacteristic(pick)) return `characteristic:${pick}`;
@@ -536,7 +575,11 @@ const addStatGrant = (
     }
     case "resourceMax":
       stats.resourceMax[grant.resource] ??= [];
-      addPart(stats.resourceMax[grant.resource] ?? [], sourceId, grant.amount);
+      addPart(
+        stats.resourceMax[grant.resource] ?? [],
+        sourceId,
+        Number(grant.amount),
+      );
       return undefined;
     case "destinyPoints":
       addPart(stats.destinyPoints, sourceId, grant.amount);
@@ -555,6 +598,10 @@ const addStatGrant = (
       return undefined;
     case "armor":
       addPart(stats.armor, sourceId, grant.amount);
+      return undefined;
+    case "derivedStat":
+      stats.derived[grant.stat] ??= [];
+      addPart(stats.derived[grant.stat] ?? [], sourceId, Number(grant.amount));
       return undefined;
   }
 };

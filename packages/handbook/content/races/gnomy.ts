@@ -166,20 +166,14 @@ const data: RaceFile = {
           name: "Błyskotliwość",
           page: 23,
           text: "zwiększa Współczynnik Doświadczenia o 10%. Gnom rozpoczyna z dodatkowym Punktem Umiejętności.",
-          combat: {
-            pending: [
-              {
-                need: "passive",
-                note: "+10% do Współczynnika Doświadczenia.",
-              },
-            ],
-          },
+          combat: {},
           grants: [
             {
               kind: "points",
               pool: "generalPu",
               amount: 1,
             },
+            { kind: "derivedStat", stat: "experienceRate", amount: 10 },
           ],
         },
         {

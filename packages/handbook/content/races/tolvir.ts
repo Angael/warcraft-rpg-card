@@ -73,9 +73,12 @@ const data: RaceFile = {
             need: "passive",
             note: "Suplement istoty czworonożnej daje +3 do maksymalnego Obciążenia i +2 Kondycji.",
           },
-          { need: "passive", note: "Zasięgi skoków rosną o 2." },
         ],
       },
+      grants: [
+        { kind: "derivedStat", stat: "longJump", amount: 2 },
+        { kind: "derivedStat", stat: "highJump", amount: 2 },
+      ],
     },
     {
       id: "ability:tolvir:kraina_stworcow",

@@ -20,7 +20,9 @@
 import {
   ABILITY_GRANT_ENTRY_KINDS,
   GRANT_CHARACTERISTICS,
+  GRANT_DERIVED_STATS,
   GRANT_ENTRY_KINDS,
+  GRANT_FORMULA,
   GRANT_POINT_POOLS,
   GRANT_RESOURCES,
   type Grant,
@@ -821,6 +823,21 @@ const RESOURCE_WORDS: Record<string, RegExp> = {
   classResource: /Triumf|Gniew|Furi|Ekscytacj/i,
 };
 
+/** Names of the derived stats (`derivedStat`) as the handbook writes them. */
+const DERIVED_STAT_WORDS: Record<string, RegExp> = {
+  magicResistance: /Odporno\p{L}* na Magi/iu,
+  insanityThreshold: /Prog\p{L}* Obłęd|Próg\p{L}* Obłęd/iu,
+  courage: /Odwag/i,
+  carryCapacity: /Obciążeni/i,
+  longJump: /Skok\p{L}* w dal|skoków/iu,
+  highJump: /Skok\p{L}* wzwyż|skoków/iu,
+  experienceRate: /Współczynnik\p{L}* Doświadczeni/iu,
+};
+
+/** Formula text without spaces, "poziomu" read as "poziom": what a formula amount is matched by. */
+const formulaKey = (text: string): string =>
+  text.replace(/\s+/g, "").replace(/poziomu/g, "poziom");
+
 const DECREASE = /zmniejsz|spada|traci/i;
 const ONE_WORD = /dodatkow|jednorazowo|jeden|jedn[ąa]/i;
 
@@ -860,6 +877,7 @@ export const statStated = (
   grant: Record<string, unknown>,
 ): boolean => {
   const amount = Number(grant.amount);
+  const formula = typeof grant.amount === "string" ? grant.amount : undefined;
   let names: RegExp;
   let allowOneWord = false;
   switch (grant.kind) {
@@ -889,6 +907,10 @@ export const statStated = (
     case "armor":
       names = /Pancerz/i;
       break;
+    case "derivedStat":
+      names = DERIVED_STAT_WORDS[String(grant.stat)] ?? /$^/;
+      allowOneWord = true;
+      break;
     case "movement": {
       const m = `\\+?${grant.movement}\\s*/\\s*\\+?${grant.charge}\\s*/\\s*\\+?${grant.run}(?![0-9])`;
       return clausesOf(entry).some(
@@ -898,10 +920,26 @@ export const statStated = (
     default:
       return false;
   }
-  const states = (text: string) =>
-    names.test(text) &&
-    (amountIn(text, amount) ||
-      (allowOneWord && amount === 1 && ONE_WORD.test(text)));
+  if (formula !== undefined) {
+    const key = formulaKey(formula);
+    return clausesOf(entry).some(
+      (clause) =>
+        (names.test(clause) ||
+          (grant.kind === "characteristic" && ALL_STATS.test(clause))) &&
+        formulaKey(clause).includes(key),
+    );
+  }
+  // "+10% do Współczynnika Doświadczenia": the rate is in percent points.
+  const plain = (text: string) =>
+    grant.stat === "experienceRate" ? text.replace(/%/g, "") : text;
+  const states = (raw: string) => {
+    const text = plain(raw);
+    return (
+      names.test(text) &&
+      (amountIn(text, amount) ||
+        (allowOneWord && amount === 1 && ONE_WORD.test(text)))
+    );
+  };
   return clausesOf(entry).some((clause) => {
     if (atomsOf(clause).some(states)) return true;
     if (
@@ -923,6 +961,12 @@ export const statStated = (
 };
 
 const MAX_STAT_AMOUNT = 50;
+/** A formula amount (`GrantAmount`); characteristic formulas may only read the level. */
+const formulaAmount = (value: unknown, levelOnly = false): boolean =>
+  typeof value === "string" &&
+  GRANT_FORMULA.test(value) &&
+  /\//.test(value) &&
+  (!levelOnly || !/[A-Z]{2,3}/.test(value));
 const nonZeroInt = (value: unknown): value is number =>
   Number.isInteger(value) &&
   value !== 0 &&
@@ -944,9 +988,9 @@ export const statGrantIssues = (
           )
         )
           return "unknown characteristic";
-        return nonZeroInt(grant.amount)
+        return nonZeroInt(grant.amount) || formulaAmount(grant.amount, true)
           ? undefined
-          : "amount must be a non-zero integer";
+          : "amount must be a non-zero integer or a level formula";
       case "characteristicChoice":
         if (typeof grant.id !== "string" || !SLUG.test(grant.id))
           return "id must be a slug";
@@ -960,9 +1004,19 @@ export const statGrantIssues = (
           )
         )
           return "unknown resource";
-        return nonZeroInt(grant.amount)
+        return nonZeroInt(grant.amount) || formulaAmount(grant.amount)
           ? undefined
-          : "amount must be a non-zero integer";
+          : "amount must be a non-zero integer or a formula";
+      case "derivedStat":
+        if (
+          !(GRANT_DERIVED_STATS as readonly string[]).includes(
+            String(grant.stat),
+          )
+        )
+          return "unknown derived stat";
+        return nonZeroInt(grant.amount) || formulaAmount(grant.amount)
+          ? undefined
+          : "amount must be a non-zero integer or a formula";
       case "points":
         if (
           !(GRANT_POINT_POOLS as readonly string[]).includes(String(grant.pool))

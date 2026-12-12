@@ -3,6 +3,7 @@
  * Use in: FormulaBreakdown tooltips of DerivedStatsTile, AttackTile and LoadTile.
  * Keep out: the numbers shown on the sheet (lib/calculations, engine); statBreakdowns.test.ts keeps both equal.
  */
+import { characterMagicResistance } from "@/domain/character/combatSummary";
 import { reactionChance } from "@/domain/combat/combatChance";
 import {
   type CharacterDerived,
@@ -166,7 +167,25 @@ export const statBreakdowns = (
       },
       ...sources(derived.speed),
     ]),
-    courage: explainStat("Odwaga"),
+    courage: explainStat("Odwaga", sources(derived.derivedStats.courage)),
+    magicResistance: {
+      type: "formula",
+      text: "Wpisana + premie",
+      result: String(characterMagicResistance(character)),
+      terms: [
+        { label: "Wpisana", amount: character.combatStats.resistance ?? 0 },
+        ...sources(derived.derivedStats.magicResistance),
+      ]
+        .filter((part) => part.amount !== 0)
+        .map(({ label, amount }) => ({
+          kind: "bonus" as const,
+          sign: amount < 0 ? (-1 as const) : (1 as const),
+          label,
+          value: Math.abs(amount),
+        })),
+    } satisfies StatBreakdown,
+    longJump: explain("2 + 1/15 STR", sources(derived.derivedStats.longJump)),
+    highJump: explain("1 + 1/20 STR", sources(derived.derivedStats.highJump)),
     parry: reaction(REACTIONS.parry),
     dodge: reaction(REACTIONS.dodge),
     focus: reaction(REACTIONS.focus),
@@ -182,7 +201,10 @@ export const statBreakdowns = (
     thrownWeaponRange: explain("5 + 1/15 STR"),
     chargeDamage: explain(`1/${athleticsBonus.chargeDamageDivisor} AGY`),
     criticalChance: explainStat("Trafienie Krytyczne"),
-    load: explainStat("Obciążenie", [fromAthletics(athleticsBonus.maxLoad)]),
+    load: explainStat("Obciążenie", [
+      fromAthletics(athleticsBonus.maxLoad),
+      ...sources(derived.derivedStats.carryCapacity),
+    ]),
     fistDamage: explain("1 + 1/20 STR"),
     improvisedOneHanded: explain("1d6 - 1 + 1/20 STR"),
     improvisedTwoHanded: explain("1d10 - 2 + 1/10 STR"),

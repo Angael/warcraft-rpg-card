@@ -396,9 +396,19 @@ export const calculateAttributeModifier = (value: number): number => {
  * Formula: 100 + 1/5 INT %
  * Returns a percentage multiplier (e.g. 104 means 104%)
  */
-export const calculateExperienceCoefficient = (int: number): number => {
-  return floor1(experienceCoefficient({ INT: int }));
+export const calculateExperienceCoefficient = (
+  int: number,
+  /** Grant bonus in percent points ("+10% do Współczynnika Doświadczenia"). */
+  bonus = 0,
+): number => {
+  return floor1(experienceCoefficient({ INT: int }) + bonus);
 };
+
+// Given only in prose (keyword:ruch); the sentences are checked in handbookRules.test.ts.
+/** „Skok w dal” with a run-up: 2+1/15 STR j. Unrounded (the caller adds grants, then rounds). */
+export const calculateLongJump = (str: number): number => 2 + str / 15;
+/** „Skok wzwyż” with a run-up: 1+1/20 STR j. Unrounded. */
+export const calculateHighJump = (str: number): number => 1 + str / 20;
 
 /**
  * Calculate courage (Odwaga)
@@ -441,8 +451,9 @@ export const calculateAlchemyPreparationPoints = (
 export const applyExperienceCoefficient = (
   rawXP: number,
   int: number,
+  bonus = 0,
 ): number => {
-  const coefficient = calculateExperienceCoefficient(int);
+  const coefficient = calculateExperienceCoefficient(int, bonus);
   return floor1((rawXP * coefficient) / 100);
 };
 

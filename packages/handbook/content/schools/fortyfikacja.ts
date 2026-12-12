@@ -320,7 +320,6 @@ const data: SchoolFile = {
       activation: "pasywna",
       requirements: ["STR + STA >/= 50; umiejętność „Wytrzymałość (2)”"],
       combat: {
-        pending: [{ need: "passive", note: "Maksymalne Życie +1/5 INT." }],
         passive: [
           { kind: "reminder", note: "Możesz korzystać z pancerzy lekkich." },
         ],
@@ -340,6 +339,7 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [{ kind: "resourceMax", resource: "health", amount: "1/5 INT" }],
     },
     {
       id: "ability:fortyfikacja:przelamanie_defensywy",

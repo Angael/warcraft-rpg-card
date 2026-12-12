@@ -20,7 +20,8 @@
  * - `choice` gives the grants of the one option the player picked; no pick, no grants (the
  *   engine reports it as pending).
  * - Numeric bonuses (`characteristic`, `characteristicChoice`, `resourceMax`, `destinyPoints`,
- *   `movement`, `speed`, `points`, `armor`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
+ *   `movement`, `speed`, `points`, `armor`, `derivedStat`): standing bonuses only. `characteristic`,
+ *   `resourceMax` and `derivedStat` amounts may be formulas (`GrantAmount`). Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
  *   stored under `choiceKey(entryId, id)` like a choice; no pick, no bonus (pending).
  * - `abilityOrPoints`: the ability, or PU when the character already owns it (see the type).
  * - `ability`: the entry gives that ability, so the ability's own grants reach the character
@@ -381,12 +382,25 @@ export const GRANT_CHARACTERISTICS = [
 ] as const;
 export type GrantCharacteristic = (typeof GRANT_CHARACTERISTICS)[number];
 
-/** "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4". */
+/**
+ * A grant amount: a whole number, or a handbook formula the engine computes for the character
+ * ("3+1/5 poziomu", "1+1/10 INT", "1/5 INT"): terms joined by "+", each a number or
+ * "a/b TOKEN" with TOKEN a characteristic or "poziom"/"poziomu". Characteristic amounts are
+ * computed from characteristics without formula bonuses (no cycles). Rounded down once, after
+ * adding up, like every derived stat. See GRANT_FORMULA.
+ */
+export type GrantAmount = number | string;
+
+/** Shape of a formula grant amount (checked by the validator). */
+export const GRANT_FORMULA =
+  /^\d+(?:\/\d+ (?:WS|BS|STR|AGY|STA|INT|SPT|CHA|PER|poziomu?))?(?: ?\+ ?\d+(?:\/\d+ (?:WS|BS|STR|AGY|STA|INT|SPT|CHA|PER|poziomu?))?)*$/;
+
+/** "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4", "Wszystkie Cechy rosną o 2+1/5 poziomu". */
 export interface CharacteristicGrant {
   kind: "characteristic";
   stat: GrantCharacteristic;
-  /** Negative for a penalty. */
-  amount: number;
+  /** Negative for a penalty; a formula string may name only `poziom` (no characteristics). */
+  amount: GrantAmount;
 }
 
 /** "+2 do wybranej Cechy": the player picks the characteristic (stored as its id). */
@@ -414,8 +428,32 @@ export type GrantResource = (typeof GRANT_RESOURCES)[number];
 export interface ResourceMaxGrant {
   kind: "resourceMax";
   resource: GrantResource;
-  /** Negative for a penalty ("-1 Życia", "Zmniejsza maksymalną Energię o 4"). */
-  amount: number;
+  /** Negative for a penalty ("-1 Życia", "Zmniejsza maksymalną Energię o 4"); or a formula ("1+1/15 STA"). */
+  amount: GrantAmount;
+}
+
+/**
+ * Derived numbers of the sheet beside the resources: Odporność na Magię, Próg Obłędu, Odwaga,
+ * maximum Obciążenie (carry capacity, j.), the two jump ranges (Skok w dal / Skok wzwyż, j.) and
+ * the experience rate (Współczynnik Doświadczenia, in percent points: "+10%" → 10).
+ */
+export const GRANT_DERIVED_STATS = [
+  "magicResistance",
+  "insanityThreshold",
+  "courage",
+  "carryCapacity",
+  "longJump",
+  "highJump",
+  "experienceRate",
+] as const;
+export type GrantDerivedStat = (typeof GRANT_DERIVED_STATS)[number];
+
+/** "Odporność na Magię rośnie o 1", "+25 do Progu Obłędu", "+20 Odwagi", "Maksymalne Obciążenie +2". */
+export interface DerivedStatGrant {
+  kind: "derivedStat";
+  stat: GrantDerivedStat;
+  /** Negative for a penalty; or a formula ("3+1/5 poziomu", "1/15 AGY"). */
+  amount: GrantAmount;
 }
 
 /** "+1 Punkt Przeznaczenia", "otrzymujesz 1 dodatkowy Punkt Przeznaczenia". */
@@ -476,7 +514,8 @@ export type StatGrant =
   | MovementGrant
   | SpeedGrant
   | PointsGrant
-  | ArmorGrant;
+  | ArmorGrant
+  | DerivedStatGrant;
 
 export const STAT_GRANT_KINDS: readonly StatGrant["kind"][] = [
   "characteristic",
@@ -487,6 +526,7 @@ export const STAT_GRANT_KINDS: readonly StatGrant["kind"][] = [
   "speed",
   "points",
   "armor",
+  "derivedStat",
 ];
 
 export const isStatGrant = (grant: { kind: string }): grant is StatGrant =>

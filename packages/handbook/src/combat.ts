@@ -1,6 +1,7 @@
 import type {
   ArmorGrant,
   CharacteristicGrant,
+  DerivedStatGrant,
   MovementGrant,
   ResourceMaxGrant,
   SkillChanceGrant,
@@ -120,7 +121,8 @@ export type CombatBonus = (
         | MovementGrant
         | SpeedGrant
         | ResourceMaxGrant
-        | SkillChanceGrant;
+        | SkillChanceGrant
+        | DerivedStatGrant;
     }
   /** Something the player must remember: shown with the "not counted" mark, never added. */
   | { kind: "reminder"; note: string }
