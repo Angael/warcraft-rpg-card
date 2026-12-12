@@ -323,6 +323,7 @@ export const applyAction = (
         ended: [],
       });
       return {
+        ...state,
         combat: null,
         participants: participants.map(reset),
         bench: bench.map(reset),
