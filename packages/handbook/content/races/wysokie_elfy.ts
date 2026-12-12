@@ -59,6 +59,7 @@ const data: RaceFile = {
       name: "Magiczne Zmysły",
       page: 27,
       text: "co piąty poziom otrzymujesz dodatkowo 2 Percepcji (PER)[poziomy: 5, 10, 15, 20, 25].",
+      combat: {},
       grants: [
         {
           kind: "characteristic",
@@ -108,6 +109,7 @@ const data: RaceFile = {
       name: "Magia w Żyłach",
       page: 27,
       text: "rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz [z klasy], zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.",
+      combat: {},
       grants: [
         {
           kind: "skillRankIncrease",
@@ -167,6 +169,14 @@ const data: RaceFile = {
           name: "Pakt Upadku",
           page: 27,
           text: "Krwawy elf kradnie celowi część siły życiowej. Zadaje celowi 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i przywraca sobie Energię o tej samej wartości. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 j.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Odzyskujesz tyle Energii, ile wyniosły obrażenia prawdziwe (1d6+2).",
+              },
+            ],
+          },
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",
@@ -237,6 +247,14 @@ const data: RaceFile = {
           name: "Światło Studni",
           page: 27,
           text: "przywracasz sobie i wybranemu celowi 1d4+1 [[Życia|keyword:zycie]]. Regenerujesz tyle samo Energii. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Odzyskujesz 1d4+1 Życia i tyle samo Energii z tego samego rzutu.",
+              },
+            ],
+          },
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",
@@ -297,6 +315,15 @@ const data: RaceFile = {
           name: "Tajemna Czystość",
           page: 27,
           text: "trafienie krytyczne lub rzucenie zdolności w zakresie trafienia krytycznego regeneruje 1 punkt Energii. Może przywrócić maksymalnie 1 punkt Energii na turę.",
+          combat: {
+            triggers: [
+              {
+                on: "crit",
+                perTurn: 1,
+                gain: [{ pool: { resource: "energy" }, amount: 1 }],
+              },
+            ],
+          },
         },
       ],
     },

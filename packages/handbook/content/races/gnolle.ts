@@ -53,6 +53,36 @@ const data: RaceFile = {
       name: "Drapieżność",
       page: 48,
       text: "kiedy Gnoll zadaje obrażenia wrogowi [nie w czasie], zyskuje +3% szansy na trafienie krytyczne do końca kolejnej tury [nie kumuluje się]. Po zabiciu wroga, który składał się z ciała, możesz poświęcić 5 minut, by pozyskać z pozostałości określoną liczbę dziennych porcji jedzenia [cel mały: 1 porcja, średni: 2 porcje, duży: 4 porcje].",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: {
+            turns: 2,
+          },
+          bonuses: [
+            {
+              kind: "critRange",
+              scope: {
+                kind: "all",
+              },
+              amount: 3,
+            },
+          ],
+          noManualExit: true,
+        },
+        triggers: [
+          {
+            on: "hit",
+            when: [
+              {
+                kind: "judged",
+                note: "Gdy zadasz wrogowi obrażenia inne niż w czasie, zyskujesz +3% szansy na krytyk do końca kolejnej tury (bez kumulacji).",
+              },
+            ],
+            startsEffect: true,
+          },
+        ],
+      },
     },
     {
       id: "ability:gnolle:taktyka_stadna",
@@ -60,6 +90,37 @@ const data: RaceFile = {
       name: "Taktyka stadna",
       page: 48,
       text: "jeśli w promieniu 4 j., jest co najmniej 2 innych sojuszników [nie istoty przywołane], Gnoll zyskuje 1 Pancerza, a szansa na sukces akcji „Unik” zwiększa się o 4.",
+      combat: {
+        passive: [
+          {
+            kind: "stat",
+            grant: {
+              kind: "armor",
+              amount: 1,
+            },
+            when: [
+              {
+                kind: "judged",
+                note: "Co najmniej 2 innych sojuszników w promieniu 4 j., bez istot przywołanych.",
+              },
+            ],
+          },
+          {
+            kind: "chance",
+            scope: {
+              kind: "reaction",
+              skillIds: ["skill:unik"],
+            },
+            amount: 4,
+            when: [
+              {
+                kind: "judged",
+                note: "Co najmniej 2 innych sojuszników w promieniu 4 j., bez istot przywołanych.",
+              },
+            ],
+          },
+        ],
+      },
     },
     {
       id: "ability:gnolle:lupiezca",
@@ -67,6 +128,20 @@ const data: RaceFile = {
       name: "Łupieżca",
       page: 48,
       text: "Rozpoczyna z umiejętnością „Przeszukiwanie (1)”. Kiedy wykonujesz rzut na Przeszukiwanie w celu znalezienia cennych przedmiotów w cudzej własności, rzucasz 1 dodatkową kością i wybierasz korzystniejszy wynik.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy Przeszukiwaniu rzuć 1 dodatkową kością i wybierz korzystniejszy wynik.",
+            when: [
+              {
+                kind: "judged",
+                note: "Gdy szukasz cennych przedmiotów w cudzej własności.",
+              },
+            ],
+          },
+        ],
+      },
       grants: [
         {
           kind: "skillRank",

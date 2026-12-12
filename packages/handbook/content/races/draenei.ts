@@ -39,6 +39,28 @@ const data: RaceFile = {
       name: "Męczeński Żywot",
       page: 25,
       text: "otrzymanie obrażeń (z rąk wroga) generuje Ci 1 punkt Energii (lub Gniewu). Może zadziałać maksymalnie 2 razy na turę.",
+      combat: {
+        triggers: [
+          {
+            on: "damageTaken",
+            perTurn: 2,
+            when: [
+              {
+                kind: "judged",
+                note: "Jeśli obrażenia zadał wróg, zyskujesz 1 Energii lub Gniewu, maksymalnie 2 razy na turę.",
+              },
+            ],
+            gain: [
+              {
+                pool: {
+                  resource: "energy",
+                },
+                amount: 1,
+              },
+            ],
+          },
+        ],
+      },
     },
   ],
   origins: [
@@ -86,6 +108,14 @@ const data: RaceFile = {
           name: "Dar Naaru",
           page: 25,
           text: "przywraca celowi w zasięgu 10 j. 1d6+2 [[Życia|keyword:zycie]]. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
+          combat: {
+            pending: [
+              {
+                need: "usesPerDay",
+                note: "Maksymalnie 3 użycia na dzień.",
+              },
+            ],
+          },
           activation: "aktywna",
           fields: {
             Typ: "Inne",
@@ -166,6 +196,14 @@ const data: RaceFile = {
           name: "Gniew Naaru",
           page: 25,
           text: "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych obrażeń [[przebijających|keyword:przebijajace]]. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
+          combat: {
+            pending: [
+              {
+                need: "usesPerDay",
+                note: "Maksymalnie 3 użycia na dzień.",
+              },
+            ],
+          },
           activation: "aktywna",
           fields: {
             Typ: "Inne",
@@ -246,6 +284,26 @@ const data: RaceFile = {
           name: "Ścieżka przez Cienie",
           page: 25,
           text: "Złamany ma możliwość wejścia w magiczne Ukrycie. Szansa na sukces równa „Ukrycie”+20, czas rzucania: darmowe, koszt: 2 Energii. Ukrycie utrzymuje się 10 minut. Można użyć trzy razy dziennie, nie częściej niż raz na godzinę.",
+          combat: {
+            effect: {
+              kind: "buff",
+              duration: {
+                minutes: 10,
+              },
+              bonuses: [
+                {
+                  kind: "reminder",
+                  note: "Jesteś w magicznym Ukryciu.",
+                },
+              ],
+            },
+            pending: [
+              {
+                need: "usesPerDay",
+                note: "Maksymalnie 3 użycia na dzień.",
+              },
+            ],
+          },
           activation: "aktywna",
           fields: {
             "Czas rzucania": "darmowe",

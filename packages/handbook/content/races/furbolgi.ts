@@ -68,6 +68,18 @@ const data: RaceFile = {
       name: "Dar Ursola",
       page: 44,
       text: "zyskujesz 2 PU do wydania na zdolności 1-wszego Kręgu z jednej z poniższych Ksiąg: „Ziemi” Szamana, „Odnowienia” Druida lub „Cienia” Kapłana. Na poziomie 10-tym, możesz otrzymać jedną zdolność aktywną 2-giego Kręgu z tej samej Księgi. Jeśli nie masz dostępu do zasobów Energii, twoja Energia równa jest 6+1/5 poziomu.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Bez dostępu do Energii jej wartość wynosi 6+1/5 poziomu.",
+          },
+          {
+            need: "passive",
+            note: "Na poziomie 10 wybór 1 zdolności aktywnej Kręgu II z wybranej Księgi.",
+          },
+        ],
+      },
       grants: [
         {
           kind: "choice",
@@ -131,6 +143,33 @@ const data: RaceFile = {
       name: "Dar Ursoca",
       page: 44,
       text: "jeśli w ciągu tury zużyłeś przynajmniej 3 Energii / Gniewu, zyskujesz na jej koniec 1 Odporności na Magię do końca swojej następnej tury. Raz na dzień, może wyzwolić z siebie okrzyk, który zwiększy [[Pancerz|keyword:pancerz]] wszystkich twoich sojuszników [nie twój] o +1 do początku twojej kolejnej tury.",
+      combat: {
+        pending: [
+          {
+            need: "buff",
+            note: "Podczas działania efektu +1 Odporności na Magię.",
+          },
+        ],
+        effect: {
+          kind: "buff",
+          bonuses: [],
+          noManualExit: true,
+          duration: { turns: 2 },
+        },
+        triggers: [
+          {
+            on: "turnEnd",
+            when: [
+              {
+                kind: "spentThisTurn",
+                resources: ["energy", "rage"],
+                atLeast: 3,
+              },
+            ],
+            startsEffect: true,
+          },
+        ],
+      },
       fields: {
         Odnowienie: "raz na dzień",
       },
@@ -147,6 +186,26 @@ const data: RaceFile = {
       name: "Lud Lasów",
       page: 44,
       text: "rozpoczyna z umiejętnością „Sztuka Przetrwania (1)” Jeśli znajdujesz się na terenach leśnych [nie dżungla tropikalna], zyskujesz możliwość przerzucenia rzutu na tę umiejętność podstawową bez zużycia punktu przeznaczenia. Efekt można wykorzystać 3 razy na dzień.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Możesz przerzucić Sztukę Przetrwania bez Punktu Przeznaczenia.",
+            when: [
+              {
+                kind: "judged",
+                note: "W lesie, z wyjątkiem tropikalnej dżungli.",
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "usesPerDay",
+            note: "Maksymalnie 3 przerzuty na dzień.",
+          },
+        ],
+      },
       fields: {
         Odnowienie: "3 razy na dzień",
       },

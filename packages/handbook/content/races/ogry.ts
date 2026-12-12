@@ -50,6 +50,7 @@ const data: RaceFile = {
       name: "Maczuga od kołyski",
       page: 30,
       text: "rozpoczyna z umiejętnością zaawansowaną „Mistrzostwo Broni Białej (1)”. Jeśli już posiadasz [z klasy], zamiast tego „MBB (2)”. Jeśli również posiadasz, zyskujesz umiejętność „MBB (3)”.",
+      combat: {},
       grants: [
         {
           kind: "skillRankIncrease",
@@ -113,6 +114,7 @@ const data: RaceFile = {
           name: "Głowa do Magii",
           page: 30,
           text: "rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz [z klasy], zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.",
+          combat: {},
           grants: [
             {
               kind: "skillRankIncrease",
@@ -166,6 +168,47 @@ const data: RaceFile = {
           name: "Szał bitewny",
           page: 30,
           text: "otrzymanie obrażeń zwiększa szansę na trafienie krytyczne do końca twojej najbliższej tury o 5% (może się kumulować do 3 ładunków).",
+          combat: {
+            counters: [
+              { id: "szal", name: "Szał bitewny", max: 3, resetOn: "fightEnd" },
+            ],
+            triggers: [
+              {
+                on: "damageTaken",
+                gain: [{ pool: { counter: "szal" }, amount: 1 }],
+              },
+              {
+                on: "turnEnd",
+                gain: [{ pool: { counter: "szal" }, amount: -3 }],
+              },
+            ],
+            passive: [
+              {
+                kind: "critRange",
+                scope: { kind: "all" },
+                amount: 5,
+                when: [
+                  { kind: "poolAtLeast", pool: { counter: "szal" }, amount: 1 },
+                ],
+              },
+              {
+                kind: "critRange",
+                scope: { kind: "all" },
+                amount: 5,
+                when: [
+                  { kind: "poolAtLeast", pool: { counter: "szal" }, amount: 2 },
+                ],
+              },
+              {
+                kind: "critRange",
+                scope: { kind: "all" },
+                amount: 5,
+                when: [
+                  { kind: "poolAtLeast", pool: { counter: "szal" }, amount: 3 },
+                ],
+              },
+            ],
+          },
         },
       ],
     },
@@ -226,6 +269,7 @@ const data: RaceFile = {
           name: "Chodzące Mięśnie",
           page: 30,
           text: "co piąty poziom otrzymujesz 2 punkty Siły (STR)[poziomy: 5, 10, 15, 20, 25].",
+          combat: {},
           grants: [
             {
               kind: "characteristic",
@@ -275,6 +319,31 @@ const data: RaceFile = {
           name: "Potężne Grzmotnięcie",
           page: 30,
           text: "raz na 4 tury masz możliwość wzmocnić swój kolejny atak podstawowy w tej turze. Jeśli trafi cel, zada mu dodatkowo 1d4 obrażeń i odrzuci cel o 1d4 j. do tyłu [o ile jest duży lub mniejszy]. Jest to darmowa, pewna akcja „Inne” .",
+          combat: {
+            effect: {
+              kind: "buff",
+              duration: {
+                turns: 1,
+              },
+              bonuses: [
+                {
+                  kind: "damage",
+                  scope: {
+                    kind: "basicAttack",
+                  },
+                  amount: "1d4",
+                },
+                {
+                  kind: "reminder",
+                  note: "Jeśli następny atak podstawowy trafi, odrzuć cel duży lub mniejszy o 1d4 j.",
+                },
+              ],
+              consumedBy: {
+                kind: "basicAttack",
+              },
+              noManualExit: true,
+            },
+          },
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",

@@ -43,6 +43,14 @@ const data: RaceFile = {
       name: "Czarodzieła",
       page: 41,
       text: "istota otrzymuje dostęp do Czarodzieła. Na początku walki wybierz jedno z nich, a aktywuje się w jej trakcie.",
+      combat: {
+        pending: [
+          {
+            need: "custom",
+            note: "Wybór Czarodzieła na początku walki; zależnie od wyboru efekt w turze 1, 2, 3, 4 albo 5 według tabeli Czarodzieł.",
+          },
+        ],
+      },
     },
     {
       id: "ability:nagi:postrach_wod",
@@ -50,6 +58,25 @@ const data: RaceFile = {
       name: "Postrach Wód",
       page: 41,
       text: "Naga rozpoczyna grę z umiejętnością podstawową „Pływanie (4)”. Zwiększa zasięg ruchu w wodzie o +0/+1/+2. Postać może swobodnie oddychać pod wodą, tak samo jak na lądzie.",
+      combat: {
+        passive: [
+          {
+            kind: "stat",
+            grant: {
+              kind: "movement",
+              movement: 0,
+              charge: 1,
+              run: 2,
+            },
+            when: [
+              {
+                kind: "judged",
+                note: "Podczas ruchu w wodzie.",
+              },
+            ],
+          },
+        ],
+      },
       grants: [
         {
           kind: "skillRank",
@@ -117,6 +144,38 @@ const data: RaceFile = {
           name: "Wężowe ciało",
           page: 41,
           text: "istota nie posiada nóg. Zyskuje efekty z suplementu istoty pełzającej.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Przy Spętaniu sprawdź odporność istoty pełzającej i wyjątki Mistrza Gry.",
+              },
+              {
+                kind: "stat",
+                grant: {
+                  kind: "skillChance",
+                  skillId: "skill:ukrycie",
+                  amount: 10,
+                },
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Tylko testy Ukrycia w celu skradania się.",
+                  },
+                ],
+              },
+              {
+                kind: "reminder",
+                note: "Siła nałożonego na ciebie Spowolnienia zmniejsza się o 1 (X-1,Y).",
+              },
+            ],
+            pending: [
+              {
+                need: "passive",
+                note: "Suplement istoty pełzającej: napierśnik daje też Pancerz odpowiedniego elementu na nogi, -1 zasięgu skoku i -2 maksymalnego Obciążenia.",
+              },
+            ],
+          },
         },
         {
           id: "ability:nagi_syrena:magia_w_zylach",
@@ -124,6 +183,7 @@ const data: RaceFile = {
           name: "Magia w Żyłach",
           page: 41,
           text: "rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz [z klasy], zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.",
+          combat: {},
           grants: [
             {
               kind: "skillRankIncrease",
@@ -138,6 +198,14 @@ const data: RaceFile = {
           name: "Blask Azshary",
           page: 41,
           text: "Charyzma postaci rośnie o 1+1/10 INT. Raz na minutę możesz przywrócić celowi w zasięgu do 5+1/10 INT j. Energię o wartości 1d4+1/20 CHA (akcja pewna typu „Inne” o czasie rzucania 0,5 tury).",
+          combat: {
+            pending: [
+              {
+                need: "passive",
+                note: "Charyzma wzrasta o 1+1/10 INT.",
+              },
+            ],
+          },
           fields: {
             Typ: "Inne",
             "Czas rzucania": "0,5 tury",
@@ -218,6 +286,38 @@ const data: RaceFile = {
           name: "Wężowe ciało",
           page: 41,
           text: "istota nie posiada nóg. Zyskuje efekty z suplementu istoty pełzającej.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Przy Spętaniu sprawdź odporność istoty pełzającej i wyjątki Mistrza Gry.",
+              },
+              {
+                kind: "stat",
+                grant: {
+                  kind: "skillChance",
+                  skillId: "skill:ukrycie",
+                  amount: 10,
+                },
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Tylko testy Ukrycia w celu skradania się.",
+                  },
+                ],
+              },
+              {
+                kind: "reminder",
+                note: "Siła nałożonego na ciebie Spowolnienia zmniejsza się o 1 (X-1,Y).",
+              },
+            ],
+            pending: [
+              {
+                need: "passive",
+                note: "Suplement istoty pełzającej: napierśnik daje też Pancerz odpowiedniego elementu na nogi, -1 zasięgu skoku i -2 maksymalnego Obciążenia.",
+              },
+            ],
+          },
         },
         {
           id: "ability:nagi_myrmidon:sila_nazjatar",
@@ -225,6 +325,47 @@ const data: RaceFile = {
           name: "Siła Nazjatar",
           page: 41,
           text: "wraz z biegiem lat Myrmidoni stają się potężniejsi. Na poziomach 5, 10, 15, 20 i 25 zyskują +1 STR i +1 STA, jak również rosną o 0,25 m długości. Na poziomie 10-tym wybierz jeden z poniższych efektów:\n- Czempion – zapewnia +2% szansy na trafienie krytyczne, kiedy postać posługuje się bronią dwuręczną do walki w zwarciu. Trafienie krytyczne zapewnia 1 bonusu do obrażeń kolejnemu atakowi podstawowemu;\n- Zwiadowca – zapewnia 2 PU na umiejętności podstawowe. Każdy poziom „Sztuki Przetrwania” zapewnia +1 BS, i +1 PER;\n- Naga Anomalia – postać zyskuje 1 wybraną Mutację, jak również +2 do wybranej Cechy. Na poziomie 20-tym istota staje się duża.",
+          combat: {
+            passive: [
+              {
+                kind: "critRange",
+                scope: { kind: "all" },
+                amount: 2,
+                when: [
+                  { kind: "weapon", weapon: "twoHanded" },
+                  { kind: "weapon", weapon: "melee" },
+                  { kind: "judged", note: "Czempion, wybrany na poziomie 10." },
+                ],
+              },
+            ],
+            pending: [
+              {
+                need: "passive",
+                note: "Zwiadowca: +1 BS i +1 PER za każdy poziom Sztuki Przetrwania.",
+              },
+              {
+                need: "passive",
+                note: "Naga Anomalia: wybór 1 Mutacji i zmiana rozmiaru na duży na poziomie 20.",
+              },
+            ],
+            effect: {
+              kind: "buff",
+              bonuses: [
+                { kind: "damage", scope: { kind: "basicAttack" }, amount: 1 },
+              ],
+              noManualExit: true,
+              consumedBy: { kind: "basicAttack" },
+            },
+            triggers: [
+              {
+                on: "crit",
+                when: [
+                  { kind: "judged", note: "Wybrano Czempiona na poziomie 10." },
+                ],
+                startsEffect: true,
+              },
+            ],
+          },
           grants: [
             {
               kind: "characteristic",

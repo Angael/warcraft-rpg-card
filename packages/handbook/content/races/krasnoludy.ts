@@ -49,6 +49,14 @@ const data: RaceFile = {
       name: "Pragnienie odkryć",
       page: 22,
       text: "za każdy przedmiot magiczny, z którego w danej chwili korzysta Krasnolud, jego Duch (SPT) i Żywotność (STA) wzrastają o 1.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "+1 SPT i +1 STA za każdy używany przedmiot magiczny.",
+          },
+        ],
+      },
     },
     {
       id: "ability:krasnoludy:mocarna_glowa",
@@ -56,6 +64,20 @@ const data: RaceFile = {
       name: "Mocarna Głowa",
       page: 22,
       text: "przy wykonywaniu testów na wpływ alkoholu, rzucasz 2 razy i wybierasz wynik.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Rzuć 2 razy i wybierz wynik.",
+            when: [
+              {
+                kind: "judged",
+                note: "Test na wpływ alkoholu.",
+              },
+            ],
+          },
+        ],
+      },
     },
   ],
   origins: [
@@ -102,6 +124,38 @@ const data: RaceFile = {
           name: "Tatuaże Burzy",
           page: 22,
           text: "kiedy posiadasz mniej niż 1/3 swojego maksymalnego [[Życia|keyword:zycie]], twoja szansa na trafienie krytyczne rośnie o 4%, a zasięg ruchu o +1/+1/+2.",
+          combat: {
+            passive: [
+              {
+                kind: "critRange",
+                scope: {
+                  kind: "all",
+                },
+                amount: 4,
+                when: [
+                  {
+                    kind: "healthBelowPercent",
+                    percent: 33.333333333333336,
+                  },
+                ],
+              },
+              {
+                kind: "stat",
+                grant: {
+                  kind: "movement",
+                  movement: 1,
+                  charge: 1,
+                  run: 2,
+                },
+                when: [
+                  {
+                    kind: "healthBelowPercent",
+                    percent: 33.333333333333336,
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },
@@ -148,6 +202,39 @@ const data: RaceFile = {
           name: "Ognista Krew",
           page: 22,
           text: "zyskujesz możliwość oczyszczenia jednego z negatywnych efektów magicznych, którym jesteś objęty. Jeśli Ci się to uda, regenerujesz 3 punkty [[Życia|keyword:zycie]]. Jest to pewna akcja darmowa „Inne” o koszcie 3 punktów Energii / Gniewu. Można użyć raz na turę.",
+          combat: {
+            triggers: [
+              {
+                on: "success",
+                scope: {
+                  kind: "ability",
+                  abilityId:
+                    "ability:krasnoludy_klan_czarnorytnych:ognista_krew",
+                },
+                gain: [{ pool: { resource: "health" }, amount: 3 }],
+              },
+            ],
+            ways: [
+              {
+                id: "energia",
+                label: "Energia",
+                mechanics: { cost: [{ resource: "energy", amount: 3 }] },
+              },
+              {
+                id: "gniew",
+                label: "Gniew",
+                mechanics: { cost: [{ resource: "rage", amount: 3 }] },
+              },
+            ],
+          },
+          mechanicsCurated: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 3,
+              },
+            ],
+          },
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",
@@ -210,6 +297,20 @@ const data: RaceFile = {
           name: "Forma z kamienia",
           page: 22,
           text: "zwiększa [[Pancerz|keyword:pancerz]] krasnoluda o 5. Działa do początku następnej tury krasnoluda. Aktywacja „Formy z kamienia” usuwa z krasnoluda 1 negatywny (wybrany) efekt. Można użyć raz na godzinę, jako darmowej akcji „Inne”.",
+          combat: {
+            effect: {
+              kind: "buff",
+              bonuses: [
+                { kind: "stat", grant: { kind: "armor", amount: 5 } },
+                {
+                  kind: "reminder",
+                  note: "Przy aktywacji usuń 1 wybrany negatywny efekt.",
+                },
+              ],
+              noManualExit: true,
+              triggers: [{ on: "turnStart", endsEffect: true }],
+            },
+          },
           activation: "aktywna",
           fields: {
             Typ: "Inne",

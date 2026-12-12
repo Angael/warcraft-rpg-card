@@ -59,6 +59,7 @@ const data: RaceFile = {
       name: "Lis Pustyni",
       page: 49,
       text: "zwiększa zasięg ruchów o +1/+1/+3.",
+      combat: {},
       grants: [
         {
           kind: "movement",
@@ -74,6 +75,17 @@ const data: RaceFile = {
       name: "Wszystko się upchnie",
       page: 49,
       text: "zwiększa Maksymalne Obciążenie o 4 j. Może przystosować swojego wierzchowca, by zwiększyć jego Udźwig Sprzętu o 25%.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Możesz przystosować wierzchowca, zwiększając jego Udźwig Sprzętu o 25%.",
+          },
+        ],
+        pending: [
+          { need: "passive", note: "Maksymalne Obciążenie rośnie o 4 j." },
+        ],
+      },
     },
     {
       id: "ability:vulpera_voldunai:mistrzowie_przetrwania",
@@ -81,6 +93,26 @@ const data: RaceFile = {
       name: "Mistrzowie Przetrwania",
       page: 49,
       text: "rozpoczyna z umiejętnością „Sztuka Przetrwania (3)”. Rzuty na „Sztukę Przetrwania” mogą się odbywać przy korzystaniu ze Zręczności albo Percepcji (zamiast Żywotności) Jeśli istota poświęci na odpoczynek przynajmniej 10 minut, otrzymuje dodatkowe maksymalne punkty [[Życia|keyword:zycie]] o wartości 1 + 1/5 poziomu + 1/20 AGY [nie kumulują się]. Zanikają one po 3 godzinach bez odpoczynku.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Sztukę Przetrwania możesz testować na AGY albo PER zamiast STA.",
+          },
+        ],
+        effect: {
+          kind: "buff",
+          bonuses: [],
+          noManualExit: true,
+          duration: { minutes: 180 },
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Po co najmniej 10 minutach odpoczynku +1+1/5 poziomu+1/20 AGY do maksymalnego Życia, bez kumulacji.",
+          },
+        ],
+      },
       grants: [
         {
           kind: "skillRank",
