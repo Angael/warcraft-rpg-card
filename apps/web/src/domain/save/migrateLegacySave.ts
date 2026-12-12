@@ -1,6 +1,6 @@
 /**
- * Upgrades v1–v7 character saves to the current format. Loaded on demand by
- * persist.ts after it identifies an older record.
+ * Upgrades v1–v7 character saves to the current format. Called by persist.ts
+ * when it identifies an older record.
  */
 import type { Character } from "@/types/character";
 import type { MigrationReportItem } from "@/types/saveMigration";
