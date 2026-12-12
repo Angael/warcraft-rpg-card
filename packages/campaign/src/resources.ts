@@ -130,12 +130,13 @@ export function isRagePool(character: unknown): boolean {
 export function turnStartValues(
   character: unknown,
   limits: ResourceLimits | null,
+  amount = 1,
 ): ResourceValues {
   const resources = (character as SavedCharacter | null)?.resources;
   if (!resources) return {};
   const current = resources.energy ?? 0;
   const energy = Math.min(
-    current + 1,
+    current + amount,
     limits?.energy ?? Number.POSITIVE_INFINITY,
   );
   return energy > current ? { energy } : {};

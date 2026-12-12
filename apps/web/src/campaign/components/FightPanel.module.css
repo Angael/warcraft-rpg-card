@@ -36,3 +36,14 @@
   flex-wrap: wrap;
   gap: 4px 18px;
 }
+.renewal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: var(--fs-sm);
+}
+.renewal span {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
