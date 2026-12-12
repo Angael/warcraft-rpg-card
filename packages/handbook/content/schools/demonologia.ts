@@ -17,6 +17,7 @@ const data: SchoolFile = {
       name: "Demoniczny Pocisk",
       page: 362,
       text: "[[Pocisk|keyword:pocisk]] Demonicznej Energii, który zadaje dodatkowo 1d4 punkty obrażeń, za każde 2 demony, przez Ciebie kontrolowane.",
+      combat: {},
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -53,6 +54,15 @@ const data: SchoolFile = {
       name: "Przywołanie Impów",
       page: 362,
       text: "Otwierasz [[portal|keyword:portal]] do Wirującej Pustki i przywołujesz 1d4 Impów. Impy utrzymują się przez 2 tury. Po rzuceniu szansy na sukces możesz dopłacić 2 Energii i zużyć dodatkowe 0,5 tury, by przywołać o 2 Impów więcej.",
+      combat: {
+        pending: [
+          {
+            need: "waysOfUse",
+            note: "Po rzucie na sukces można dopłacić 2 Energii i 0,5 tury za 2 dodatkowe Impy.",
+          },
+          { need: "summon", note: "Przywołanie 1d4 Impów na 2 tury." },
+        ],
+      },
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -88,6 +98,23 @@ const data: SchoolFile = {
       name: "Oko Kilrogga",
       page: 362,
       text: "Przywołujesz Oko Kilrogga, które jest twoim zwiadowcą. Jego wzrok jest twoim wzrokiem. Możesz kontrolować na raz maksymalnie 1 Oko. Kontrola Oka to akcja darmowa. Odwołanie Oka przed czasem zajmuje 0,5 tury (akcja Inna).",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 60 },
+          upkeep: {
+            at: "turnStart",
+            cost: [{ resource: "energy", amount: 1 }],
+          },
+          exitCastTime: { turns: 0.5 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Widzisz oczami zwiadowcy; kontrolujesz maksymalnie 1 Oko jako akcję darmową.",
+            },
+          ],
+        },
+      },
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -117,6 +144,25 @@ const data: SchoolFile = {
       name: "Ponury Pakt",
       page: 362,
       text: "Odsyłasz przyjaznego Demona z powrotem do Wirującej Pustki. Otrzymujesz [[osłonę|keyword:oslona]] o wartości aktualnego życia Demona. Osłona utrzymuje się przez okres 5 tur (licząc od kolejnej tury czarnoksiężnika, do końca ostatniej tury). Demon nie mógł wykonać akcji w tej turze.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 6 },
+          noManualExit: true,
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Odeślij przyjaznego demona, który nie działał w tej turze.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Wartość Osłony równa aktualnemu Życiu odesłanego demona. Trwa do końca 5. kolejnej tury.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -152,6 +198,14 @@ const data: SchoolFile = {
       name: "Demoniczne Przejście",
       page: 362,
       text: "Czarnoksiężnik otwiera [[portal|keyword:portal]] do pobliskiego punktu. Przez owe przejście może przejść każdy (działa w obie strony). Użycie portalu w celu przejścia przez niego zajmuje 0,5 tury. Osoba przechodząca przez portal musi wykonać rzut na [[Koncentrację|skill:koncentracja]]. Jeśli go nie zda, zostaje otumaniona od nadmiaru Energii Fel zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. Przez najbliższe 3 tury (począwszy od tej) jej szansa na sukces wszystkich akcji zostanie zmniejszona o 5. [[Portal|keyword:portal]] utrzymuje się do końca walki. Może być otwarte na raz maksymalnie jedno Demoniczne Przejście.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Jeden portal jednocześnie do końca walki. Przejście kosztuje 0,5 tury; nieudana Koncentracja oznacza −5 do sukcesu wszystkich akcji przez 3 tury od obecnej.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -180,6 +234,7 @@ const data: SchoolFile = {
       name: "Demoniczna Siła",
       page: 363,
       text: "Wzmacnia przywołane przez Ciebie demony, zwiększając ich szanse na sukces w tej turze o 10. Można użyć raz na turę.",
+      combat: {},
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -221,6 +276,20 @@ const data: SchoolFile = {
         Szansa: "UM",
       },
       requirements: ["zdolność „Przywołanie Impów”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy Uniku celu wykonaj rzut na samo przywołanie na maksymalnym zasięgu.",
+          },
+        ],
+        pending: [
+          {
+            need: "summon",
+            note: "Liczba Impów równa zadanym obrażeniom, maksymalnie 4 na 2 tury.",
+          },
+        ],
+      },
       mechanics: {
         cost: [
           {
@@ -255,6 +324,50 @@ const data: SchoolFile = {
       name: "Przywołanie Pomniejszego Demona",
       page: 363,
       text: "Przywołujesz Pomniejszego Demona, który będzie Ci towarzyszył, aż do odwołania lub do uśnięcia / utraty przytomności przez Czarnoksiężnika. Można kontrolować jednego Pomniejszego Demona na raz. Demon jest losowy, zależny od rzutu (1d6). Rzut w zakresie 01-15 przy próbie przywołania pozwala na wybór Demona. Możesz rzucać tę zdolność przez 1 minutę – po tym czasie możesz wybrać, jaki Demon się ukaże. Po zniknięciu Demona, Maksymalna Energia wraca do normy, jednak obecna Energia nie zmienia się.\n- 1. Szef Impów\n- 2. Sukkub\n- 3. Strażnik Gniewu\n- 4. Strażnik Spaczenia\n- 5. Ogar Spaczenia\n- 6. Wędrowiec Pustki",
+      combat: {
+        ways: [
+          {
+            id: "losowy",
+            label: "Szybkie przywołanie",
+            mechanics: { castTime: { turns: 1 } },
+            bonuses: [
+              {
+                kind: "reminder",
+                note: "Losuj 1d6, a przy rzucie na sukces 01–15 wybierz demona.",
+              },
+            ],
+          },
+          {
+            id: "wybor",
+            label: "Wybór demona",
+            mechanics: { castTime: { minutes: 1 } },
+          },
+        ],
+        effect: {
+          kind: "buff",
+          exitCastTime: { turns: 1 },
+          bonuses: [
+            {
+              kind: "stat",
+              grant: { kind: "resourceMax", resource: "energy", amount: -3 },
+            },
+            {
+              kind: "reminder",
+              note: "Możesz kontrolować 1 Pomniejszego Demona naraz.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Efekt kończy się przy śnie lub utracie przytomności. Przy zwrocie 3 maksymalnej Energii zachowaj obecną wartość.",
+          },
+          {
+            need: "summon",
+            note: "Tabela 6 Pomniejszych Demonów, losowanie 1d6 lub wybór.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -284,6 +397,34 @@ const data: SchoolFile = {
       name: "Ponury Rumak",
       page: 363,
       text: "Przywołujesz Ponurego Rumaka, które może być twoim Wierzchowcem. Jego wzrok jest twoim wzrokiem. Demon nie pozwala innym istotom, by go ujeżdżały, chyba, że Czarnoksiężnik wydał mu inne polecenie. Po zniknięciu Demona, Maksymalna Energia wraca do normy, jednak obecna Energia nie zmienia się.",
+      combat: {
+        effect: {
+          kind: "buff",
+          exitCastTime: {
+            turns: 1,
+          },
+          bonuses: [
+            {
+              kind: "stat",
+              grant: {
+                kind: "resourceMax",
+                resource: "energy",
+                amount: -3,
+              },
+            },
+            {
+              kind: "reminder",
+              note: "Widzisz oczami Rumaka, który służy Ci jako wierzchowiec. Innym pozwala się dosiadać na Twój rozkaz.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Przywołanie kończy się przy śnie lub utracie przytomności. Przy zwrocie 3 maksymalnej Energii zachowaj obecną wartość.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -320,6 +461,22 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       requirements: ["umiejętność podstawowa Mistycyzm (3), poziom 10"],
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "renewal",
+              resource: "energy",
+              stop: true,
+            },
+            {
+              kind: "reminder",
+              note: "Bazowa regeneracja Energii jest wstrzymana przez okres komunikacji po 30 minutach przygotowania.",
+            },
+          ],
+        },
+      },
       minLevel: 10,
       mechanicsCurated: {
         cost: [
@@ -358,6 +515,14 @@ const data: SchoolFile = {
       name: "Wybuchowa Imp-reza",
       page: 364,
       text: "Wysyłasz jednego z przywołanych przez siebie Impów, by wysadził się w cel, zadając mu obrażenia. Można użyć raz na turę. Powoduje zniknięcie użytego Impa w przypadku powodzenia zdolności. Imp nie mógł wykonać innej akcji w tej turze.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Zużyj Impa przy powodzeniu zdolności. Imp wykorzystany do ataku nie mógł wykonać innej akcji w tej turze.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 3,
       puCost: 2,
@@ -391,6 +556,14 @@ const data: SchoolFile = {
       name: "Przyzwanie Potężnego Infernala",
       page: 364,
       text: "Na wybrany punkt spada z Niebios Potężny Infernal, zadając obrażenia obszarowe i mając szansę na [[ogłuszenie|keyword:ogluszenie_x]]. Przywołuje Potężnego Infernala na okres 1d4+1/20 INT tur. Jest on pod twoją kontrolą. Można kontrolować jedynie jednego Potężnego Infernala na raz. Potem będzie ci towarzyszył, aż do powrotu do Wirującej Pustki.",
+      combat: {
+        pending: [
+          {
+            need: "summon",
+            note: "Maksymalnie 1 Potężny Infernal przez 1d4+1/20 INT tur.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 3,
       puCost: 3,
@@ -428,6 +601,24 @@ const data: SchoolFile = {
       name: "Przywołanie Impa Kawalerzysty",
       page: 364,
       text: "Przywołujesz Impa Kawalerzystę, który w momencie przywołania wykona w dowolny cel w swoim zasięgu ruchów akcję „Szarża”. Za każdym razem, gdy któryś z twoich Impów trafia cel, obniża to koszt użycia następnego „Przywołania Impa Kawalerzysty” o 1. Imp utrzymuje się 2 tury (licząc od kolejnej tury czarnoksiężnika, do końca ostatniej tury). Można użyć maksymalnie raz na 3 tury.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po przywołaniu Imp szarżuje na wybrany cel w zasięgu ruchów.",
+          },
+        ],
+        pending: [
+          {
+            need: "summon",
+            note: "Imp Kawalerzysta do końca 2. kolejnej tury Czarnoksiężnika.",
+          },
+          {
+            need: "counter",
+            note: "Każde trafienie Impa obniża koszt następnego Przywołania Impa Kawalerzysty o 1 Energii.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 3,
       puCost: 2,
@@ -474,6 +665,20 @@ const data: SchoolFile = {
       requirements: [
         "zdolność „Ponury Rumak”, umiejętność podstawowa „Jeździectwo (2)”",
       ],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Powóz z 2 Ponurymi Rumakami ma wnętrze 3 × 4 j., ścianę z 3 Pancerza i 15 Życia. Pewny rozkaz mentalny do Rumaków zajmuje 1 turę.",
+          },
+        ],
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Opcjonalne przywołanie Powozu zamiast Ponurego Rumaka: −8 maksymalnej Energii na czas przywołania.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -505,6 +710,15 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       requirements: ["poziom 15"],
+      combat: {
+        pending: [
+          { need: "counter", note: "Oprócz 15 Energii zużyj 1 Kamień Życia." },
+          {
+            need: "summon",
+            note: "Na 10 minut wybierz 1 z 5 Większych Demonów.",
+          },
+        ],
+      },
       minLevel: 15,
       mechanicsCurated: {
         cost: [
@@ -548,6 +762,14 @@ const data: SchoolFile = {
       requirements: [
         "nie można wykupić, jeśli wykupiono „Ekspertyza Przywołania Pomniejszego Demona”",
       ],
+      combat: {
+        pending: [
+          {
+            need: "summon",
+            note: "Żałosne Impy: +5 do sukcesu strzału podstawowego, obrażenia strzału 1d8+3 zamiast 1d6+2 i +2 Życia.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -569,6 +791,20 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 3,
       requirements: ["nie można wykupić, jeśli wykupiono „Imp-onujące Impy”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Możesz naraz kontrolować 2 różne Pomniejsze Demony. Po uśnięciu lub utracie przytomności wykonują ostatni rozkaz.",
+          },
+        ],
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Naliczaj osobno −3 maksymalnej Energii za każdego aktywnego Pomniejszego Demona, także podczas snu i nieprzytomności.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -591,6 +827,14 @@ const data: SchoolFile = {
         "zdolność „Ekspertyza Przywołania Pomniejszego Demona",
         "poziom: 14",
       ],
+      combat: {
+        pending: [
+          {
+            need: "summon",
+            note: "Premie do statystyk 6 Pomniejszych Demonów i rozszerzenie tabeli losowania do 1d10.",
+          },
+        ],
+      },
       minLevel: 14,
       requirementRules: [
         null,
