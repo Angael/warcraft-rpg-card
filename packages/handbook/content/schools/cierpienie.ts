@@ -569,10 +569,11 @@ const data: SchoolFile = {
         "zdolność „Kamień Życia”, umiejętność podstawowa „Mistycyzm (3)”",
       ],
       combat: {
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Kamień Życia przywraca 2d4+1/10 SPT Życia i 2 Energii; od 5 Awansów 3d4+1/10 SPT Życia i 3 Energii.",
+            kind: "abilityNote",
+            abilityIds: ["ability:cierpienie:kamien_zycia"],
+            note: "przywraca 2d4+1/10 SPT Życia i 2 Energii; od Awansów (5) 3d4+1/10 SPT Życia i 3 Energii",
           },
         ],
       },
@@ -678,11 +679,9 @@ const data: SchoolFile = {
             amount: 1,
             when: [{ kind: "judged", note: "Cel jest objęty Agonią." }],
           },
-        ],
-        pending: [
           {
-            need: "custom",
-            note: "Po próbie strzału z jednego oka można strzelić z drugiego. Każde oko najwyżej raz na turę, oba strzały typu „Inne”.",
+            kind: "reminder",
+            note: "Po strzale z jednego oka możesz strzelić z drugiego; każde oko najwyżej raz na turę, oba strzały typu „Inne”.",
           },
         ],
         ways: [
@@ -855,10 +854,14 @@ const data: SchoolFile = {
             when: [{ kind: "judged", note: "Cel objęty Agonią." }],
           },
         ],
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Zabicie lub pozbawienie wroga przytomności Wyssaniem Życia przywraca 1d4 Energii.",
+            on: "kill",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:cierpienie:wyssanie_zycia",
+            },
+            gain: [{ pool: { resource: "energy" }, amount: "1d4" }],
           },
         ],
       },

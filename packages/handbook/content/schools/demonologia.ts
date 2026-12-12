@@ -359,12 +359,14 @@ const data: SchoolFile = {
         },
         pending: [
           {
-            need: "buff",
-            note: "Efekt kończy się przy śnie lub utracie przytomności. Przy zwrocie 3 maksymalnej Energii zachowaj obecną wartość.",
-          },
-          {
             need: "summon",
             note: "Tabela 6 Pomniejszych Demonów, losowanie 1d6 lub wybór.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Kończy się, gdy śpisz lub tracisz przytomność; przy zwrocie 3 maksymalnej Energii obecna wartość zostaje.",
           },
         ],
       },
@@ -400,17 +402,11 @@ const data: SchoolFile = {
       combat: {
         effect: {
           kind: "buff",
-          exitCastTime: {
-            turns: 1,
-          },
+          exitCastTime: { turns: 1 },
           bonuses: [
             {
               kind: "stat",
-              grant: {
-                kind: "resourceMax",
-                resource: "energy",
-                amount: -3,
-              },
+              grant: { kind: "resourceMax", resource: "energy", amount: -3 },
             },
             {
               kind: "reminder",
@@ -418,10 +414,10 @@ const data: SchoolFile = {
             },
           ],
         },
-        pending: [
+        passive: [
           {
-            need: "buff",
-            note: "Przywołanie kończy się przy śnie lub utracie przytomności. Przy zwrocie 3 maksymalnej Energii zachowaj obecną wartość.",
+            kind: "reminder",
+            note: "Kończy się, gdy śpisz lub tracisz przytomność; przy zwrocie 3 maksymalnej Energii obecna wartość zostaje.",
           },
         ],
       },
@@ -671,11 +667,10 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Powóz z 2 Ponurymi Rumakami ma wnętrze 3 × 4 j., ścianę z 3 Pancerza i 15 Życia. Pewny rozkaz mentalny do Rumaków zajmuje 1 turę.",
           },
-        ],
-        pending: [
           {
-            need: "modifiesOther",
-            note: "Opcjonalne przywołanie Powozu zamiast Ponurego Rumaka: −8 maksymalnej Energii na czas przywołania.",
+            kind: "abilityNote",
+            abilityIds: ["ability:demonologia:ponury_rumak"],
+            note: "możesz przywołać Powóz Otchłani zamiast Rumaka: maksymalna Energia −8 na czas przywołania",
           },
         ],
       },
@@ -797,11 +792,10 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Możesz naraz kontrolować 2 różne Pomniejsze Demony. Po uśnięciu lub utracie przytomności wykonują ostatni rozkaz.",
           },
-        ],
-        pending: [
           {
-            need: "modifiesOther",
-            note: "Naliczaj osobno −3 maksymalnej Energii za każdego aktywnego Pomniejszego Demona, także podczas snu i nieprzytomności.",
+            kind: "abilityNote",
+            abilityIds: ["ability:demonologia:przywolanie_pomniejszego_demona"],
+            note: "−3 maksymalnej Energii za każdego aktywnego Pomniejszego Demona, także gdy śpisz lub jesteś nieprzytomny",
           },
         ],
       },

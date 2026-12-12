@@ -208,10 +208,11 @@ const data: SchoolFile = {
             ],
           },
         ],
-        pending: [
+        counterCost: [{ counter: "sople", amount: 5 }],
+        passive: [
           {
-            need: "counter",
-            note: "Wystrzelenie wymaga pełnych 5 sopli. Niewykorzystane sople znikają po 1 minucie poza walką.",
+            kind: "reminder",
+            note: "Niewykorzystane Sople znikają po minucie poza walką.",
           },
         ],
       },
@@ -555,9 +556,20 @@ const data: SchoolFile = {
             need: "summon",
             note: "Lodowa Kula: mała, 3 tury, od następnej tury ruch 3 j. bez przechodzenia przez przeszkody lub istoty.",
           },
+        ],
+        triggers: [
           {
-            need: "trigger",
-            note: "Każdy cel zraniony Kulą daje Magowi 1 Lodowy Sopel.",
+            on: "manual",
+            label: "Kula zraniła cel",
+            gain: [
+              {
+                pool: {
+                  counter: "sople",
+                  entryId: "ability:ksiega_mrozu:lodowe_sople",
+                },
+                amount: 1,
+              },
+            ],
           },
         ],
       },
@@ -692,9 +704,20 @@ const data: SchoolFile = {
             need: "scaledCost",
             note: "Trafienie Lodowym Soplem bez aktywnego Żywiołaka obniża koszt następnego przywołania o 1 Energii.",
           },
+        ],
+        triggers: [
           {
-            need: "trigger",
-            note: "Trafienie Kulą Lodu lub atakiem podstawowym Żywiołaka daje 1 Lodowy Sopel.",
+            on: "manual",
+            label: "Żywiołak zranił wroga",
+            gain: [
+              {
+                pool: {
+                  counter: "sople",
+                  entryId: "ability:ksiega_mrozu:lodowe_sople",
+                },
+                amount: 1,
+              },
+            ],
           },
         ],
       },
@@ -736,14 +759,31 @@ const data: SchoolFile = {
       page: 378,
       text: "Jeśli wróg zostanie trafiony przez przynajmniej 3 pociski wystrzelone przez „Lodowe Sople” w przeciągu jednej tury, generujesz automatycznie 2 ładunki „Lodowych Sopli”, a w kolejnej turze twoje zdolności zadadzą obrażenia zwiększone o 1/20 INT.\n\n### Awanse (5)\n\npodnosi wartość obrażeń „Lodowych Sopli” do 1d6+1/10 INT (zamiast 1d4+1/10 INT).",
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Co najmniej 3 trafienia Lodowymi Soplami w jednego wroga w jednej turze dają +2 sople i +1/20 INT do obrażeń zdolności w kolejnej turze.",
+            on: "manual",
+            label: "3 Sople w jednym wrogu",
+            perTurn: 1,
+            gain: [
+              {
+                pool: {
+                  counter: "sople",
+                  entryId: "ability:ksiega_mrozu:lodowe_sople",
+                },
+                amount: 2,
+              },
+            ],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po 3 trafieniach Soplami jednego wroga w turze twoje zdolności zadają w kolejnej turze +1/20 INT obrażeń.",
           },
           {
-            need: "modifiesOther",
-            note: "Awans (5) zmienia obrażenia Sopli z 1d4+1/10 INT na 1d6+1/10 INT.",
+            kind: "abilityNote",
+            abilityIds: ["ability:ksiega_mrozu:lodowe_sople"],
+            note: "Awanse (5): obrażenia Sopli 1d6+1/10 INT zamiast 1d4+1/10 INT",
           },
         ],
       },
@@ -764,10 +804,25 @@ const data: SchoolFile = {
         "jeśli wykupiono „Tajemne pociski (aktywna)”, koszt wykupienia zdolności jest obniżony o 1 PU",
       ],
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Trafienie co najmniej 2 pociskami daje 2 Energii, a wszystkimi 3 dodatkowo 1 Lodowy Sopel.",
+            on: "manual",
+            label: "Trafiły 2 pociski",
+            gain: [{ pool: { resource: "energy" }, amount: 2 }],
+          },
+          {
+            on: "manual",
+            label: "Trafiły 3 pociski",
+            gain: [
+              { pool: { resource: "energy" }, amount: 2 },
+              {
+                pool: {
+                  counter: "sople",
+                  entryId: "ability:ksiega_mrozu:lodowe_sople",
+                },
+                amount: 1,
+              },
+            ],
           },
         ],
       },

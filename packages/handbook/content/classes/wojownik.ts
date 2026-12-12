@@ -215,10 +215,10 @@ const data: ClassFile = {
           activation: "pasywna",
           text: "pierwsza szarża wykonana w ciągu walki, ma zasięg zwiększony o 3 j., jak również jest o -15 trudniejsza do zniweczenia reakcją (nie darmowe reakcje).",
           combat: {
-            pending: [
+            passive: [
               {
-                need: "conditionalBonus",
-                note: "Pierwsza Szarża w walce ma +3 j. zasięgu i jest o 15 trudniejsza do zniweczenia reakcją inną niż darmowa.",
+                kind: "reminder",
+                note: "Pierwsza Szarża w walce: +3 j. zasięgu i o 15 trudniej ją zniweczyć reakcją inną niż darmowa.",
               },
             ],
           },
@@ -233,10 +233,10 @@ const data: ClassFile = {
           activation: "pasywna",
           text: "okrzyki bojowe Wojownika powodują Rozbłysk, który zadaje wszystkim wrogom na polach przyległych do Wojownika 1d4+1/20 CHA obrażeń [[prawdziwych|keyword:prawdziwe]].",
           combat: {
-            pending: [
+            passive: [
               {
-                need: "modifiesOther",
-                note: "Okrzyki bojowe zadają wrogom na polach przyległych 1d4+1/20 CHA obrażeń prawdziwych.",
+                kind: "reminder",
+                note: "Twoje okrzyki bojowe zadają wrogom na polach przyległych 1d4+1/20 CHA obrażeń prawdziwych.",
               },
             ],
           },
@@ -251,10 +251,10 @@ const data: ClassFile = {
           activation: "pasywna",
           text: "jeśli nie poruszyłeś się w przeciągu tury, zyskujesz do końca kolejnej swojej tury Ochronę (7).",
           combat: {
-            pending: [
+            passive: [
               {
-                need: "conditionalBonus",
-                note: "Brak ruchu przez turę daje Ochronę (7) do końca kolejnej własnej tury.",
+                kind: "reminder",
+                note: "Tura bez ruchu daje Ochronę (7) do końca twojej kolejnej tury.",
               },
             ],
           },
@@ -300,14 +300,21 @@ const data: ClassFile = {
           activation: "pasywna",
           text: "kiedy jeden z twoich sojuszników umiera bądź traci przytomność, generujesz 3 Gniewu. Efekt może wystąpić maksymalnie raz za sojusznika na godzinę. Możesz użyć 1 punkt Gniewu, by najbliższa (w tej turze) umiejętność Zabezpieczenie Rany („Pierwsza Pomoc & Medycyna”) użyta wobec nieprzytomnego celu była akcją darmową o pewnym sukcesie.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Śmierć lub utrata przytomności sojusznika daje 3 Gniewu, maksymalnie raz na sojusznika na godzinę.",
+                on: "manual",
+                label: "Sojusznik padł",
+                gain: [{ pool: { resource: "rage" }, amount: 3 }],
+              },
+            ],
+            passive: [
+              {
+                kind: "reminder",
+                note: "Najwyżej raz za sojusznika na godzinę.",
               },
               {
-                need: "modifiesOther",
-                note: "Za 1 Gniewu najbliższe Zabezpieczenie Rany w tej turze na nieprzytomnym celu jest darmowe i pewne.",
+                kind: "reminder",
+                note: "Za 1 Gniewu najbliższe w tej turze Zabezpieczenie Rany na nieprzytomnym celu jest darmową akcją o pewnym sukcesie.",
               },
             ],
           },
@@ -322,10 +329,11 @@ const data: ClassFile = {
           activation: "pasywna",
           text: "sukces akcji „Szarża” pozwala Ci na zadanie jednego „Heroicznego Ciosu” bez kosztu Gniewu.",
           combat: {
-            pending: [
+            passive: [
               {
-                need: "modifiesOther",
-                note: "Udana Szarża pozwala na 1 Heroiczny Cios bez kosztu Gniewu.",
+                kind: "abilityNote",
+                abilityIds: ["ability:orez:heroiczny_cios"],
+                note: "po udanej Szarży 1 Heroiczny Cios bez kosztu Gniewu",
               },
             ],
           },
@@ -426,14 +434,17 @@ const data: ClassFile = {
           activation: "pasywna",
           text: "jeśli nie otrzymałeś obrażeń od końca swojej ostatniej tury, na początku tury przywracasz sobie 2+1/10 STA punktów Życia. Dodatkowo w turze, w której efekt ten przywrócił Ci punkty Życia, zasięg twoich okrzyków jest zwiększony o 2. Nie działa kiedy jesteś nieprzytomny.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Na początku tury leczy o 2+1/10 STA Życia, jeśli od końca poprzedniej tury nie było obrażeń i Wojownik jest przytomny.",
+                on: "manual",
+                label: "Początek tury bez obrażeń",
+                gain: [{ pool: { resource: "health" }, amount: "2+1/10 STA" }],
               },
+            ],
+            passive: [
               {
-                need: "conditionalBonus",
-                note: "+2 do zasięgu okrzyków w turze, w której Drugi Oddech przywrócił Życie.",
+                kind: "reminder",
+                note: "Tylko jeśli od końca ostatniej tury nie otrzymałeś obrażeń i jesteś przytomny. W tej turze zasięg okrzyków +2.",
               },
             ],
           },
@@ -460,14 +471,27 @@ const data: ClassFile = {
                 gain: [{ pool: { resource: "rage" }, amount: 1 }],
               },
             ],
-            pending: [
+            passive: [
               {
-                need: "scopedBonus",
-                note: "+1/20 STR obrażeń ataku podstawowego w Stanie Berserkera.",
+                kind: "damage",
+                scope: { kind: "basicAttack" },
+                amount: "1/20 STR",
+                when: [
+                  {
+                    kind: "effectActive",
+                    entryId: "ability:furia:stan_berserkera",
+                  },
+                ],
               },
               {
-                need: "reaction",
-                note: "Próba reakcji w Stanie Berserkera obniża o 20 szansę sukcesu wszystkich akcji w kolejnej turze.",
+                kind: "reminder",
+                note: "Próba reakcji w Stanie Berserkera: −20 do szansy sukcesu wszystkich akcji w kolejnej turze.",
+                when: [
+                  {
+                    kind: "effectActive",
+                    entryId: "ability:furia:stan_berserkera",
+                  },
+                ],
               },
             ],
           },
@@ -501,9 +525,12 @@ const data: ClassFile = {
                 need: "buff",
                 note: "Koszt Gniewu wszystkich zdolności równy 0 w obecnej turze.",
               },
+            ],
+            passive: [
               {
-                need: "modifiesOther",
-                note: "W obecnej turze Heroiczny Cios najwyżej raz.",
+                kind: "abilityNote",
+                abilityIds: ["ability:orez:heroiczny_cios"],
+                note: "w turze Śmiertelnie Spokojnego najwyżej raz",
               },
             ],
           },
@@ -527,11 +554,28 @@ const data: ClassFile = {
           activation: "aktywna",
           text: "możesz sprawić, by twoja kolejna akcja „szarża” była akcją darmową. Efekt odnawia się po 1 godzinie lub kiedy cel twojej ostatniej „szarży” stracił przytomność bądź umarł. Można aktywować raz na 2 tury.",
           combat: {
-            pending: [
-              { need: "buff", note: "Następna Szarża jest akcją darmową." },
+            triggers: [
               {
-                need: "trigger",
-                note: "Efekt odnawia się po 1 godzinie lub po utracie przytomności albo śmierci celu ostatniej Szarży. Aktywacja maks. raz na 2 tury.",
+                on: "manual",
+                label: "Następna Szarża darmowa",
+                startsEffect: true,
+              },
+            ],
+            effect: {
+              kind: "buff",
+              consumedBy: { kind: "basicAction", actionId: "action:szarza" },
+              bonuses: [
+                {
+                  kind: "castTime",
+                  scope: { kind: "basicAction", actionId: "action:szarza" },
+                  castTime: { free: true },
+                },
+              ],
+            },
+            passive: [
+              {
+                kind: "reminder",
+                note: "Odnawia się po 1 godzinie albo gdy cel ostatniej Szarży stracił przytomność lub zginął. Aktywacja najwyżej raz na 2 tury.",
               },
             ],
           },
@@ -641,10 +685,10 @@ const data: ClassFile = {
           },
           text: "wojownik wywołuje test na [[Strach|keyword:strach_x]] (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
           combat: {
-            pending: [
+            passive: [
               {
-                need: "custom",
-                note: "Odnowienie raz na 4 tury osobno dla każdego celu.",
+                kind: "reminder",
+                note: "Odnowienie (raz na 4 tury) liczy się osobno dla każdego celu.",
               },
             ],
           },
@@ -665,10 +709,10 @@ const data: ClassFile = {
           activation: "pasywna",
           text: "kiedy wykonujesz akcję „Szarża” w prostej linii do przeciwnika, możesz stratować dzielące was jednostki, zadając im przy tym 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] (efekt liczy się jako pewne, darmowe uderzenie, które może być zniweczone reakcją, jednak nie można wyprowadzić wobec niego kontrataków i zdolności pokrewnych). Obrażenia efektu rosną o +1d4 na poziomach 10-tym, 15-tym i 20-tym.",
           combat: {
-            pending: [
+            passive: [
               {
-                need: "modifiesOther",
-                note: "Szarża w linii prostej pozwala wykonać pewne, darmowe uderzenie w mijane jednostki; 1d4 obrażeń prawdziwych, po +1d4 na poziomach 10, 15 i 20, bez kontrataków.",
+                kind: "reminder",
+                note: "Szarża w linii prostej: pewne, darmowe uderzenie w mijane jednostki, 1d4 obrażeń prawdziwych (+1d4 na poziomach 10, 15 i 20), bez kontrataków.",
               },
             ],
           },

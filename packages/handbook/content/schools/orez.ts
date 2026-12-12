@@ -18,10 +18,10 @@ const data: SchoolFile = {
       text: "Wyprowadza potężny cios. Akcję możesz powtarzać dowolną ilość razy w turze, dopóki masz wymagany zapas Gniewu, ale niepowodzenie tej akcji pochłania taką samą ilość Gniewu co sukces.",
       combat: {
         onFail: "fullCost",
-        pending: [
+        passive: [
           {
-            need: "custom",
-            note: "Dowolna liczba Heroicznych Ciosów w turze, dopóki wystarcza Gniewu.",
+            kind: "reminder",
+            note: "Dowolna liczba Heroicznych Ciosów w turze, dopóki starcza Gniewu.",
           },
         ],
       },
@@ -53,10 +53,11 @@ const data: SchoolFile = {
       page: 255,
       text: "Wykonujesz rzut przy użyciu jednej z broni z ekwipunku. Musisz być w stanie używać tej broni w jednej ręce. Podniesienie rzuconej broni zajmuje 0,5 tury. Możesz wykonać maksymalnie 1 rzut na turę.",
       combat: {
-        pending: [
+        uses: { per: "turn", count: 1 },
+        passive: [
           {
-            need: "custom",
-            note: "Wymaga broni, której można używać jedną ręką; maksymalnie 1 rzut na turę.",
+            kind: "reminder",
+            note: "Broń musi dać się używać jedną ręką; podniesienie rzuconej broni zajmuje 0,5 tury.",
           },
         ],
       },
@@ -134,10 +135,17 @@ const data: SchoolFile = {
       page: 255,
       text: "Po sukcesie umiejętności „Parada” możesz natychmiast wyprowadzić darmowy atak podstawowy w istotę, której akcję parujesz (za koszt 1 Kondycji). Szansa na trafienie tego ataku jest zmniejszona o 15. Atak nie może być zniweczony przy użyciu bloku ani innych reakcji, oraz nie może zadać on obrażeń krytycznych.",
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "reaction",
-            note: "Po udanej Paradzie opcjonalny darmowy atak podstawowy w parowany cel za 1 Kondycji: −15 do trafienia, bez reakcji celu i bez trafienia krytycznego.",
+            on: "manual",
+            label: "Kontratak po Paradzie",
+            gain: [{ pool: { resource: "stamina" }, amount: -1 }],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Darmowy atak podstawowy w parowaną istotę: −15 do trafienia, nie można go zniweczyć reakcją, bez obrażeń krytycznych.",
           },
         ],
       },
@@ -151,10 +159,10 @@ const data: SchoolFile = {
       page: 255,
       text: "Zwiększa szansę na sukces akcji „Rozbrojenie” o 10. Od teraz zajmuje 0,5 tury zamiast całej tury.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "scopedBonus",
-            note: "+10 do szansy Rozbrojenia i skrócenie akcji z 1 tury do 0,5 tury.",
+            kind: "reminder",
+            note: "Rozbrojenie: +10 do szansy, zajmuje 0,5 tury zamiast 1.",
           },
         ],
       },
@@ -174,10 +182,10 @@ const data: SchoolFile = {
           duration: { turns: 1 },
           triggers: [{ on: "use", scope: { kind: "all" }, endsEffect: true }],
         },
-        pending: [
+        passive: [
           {
-            need: "buff",
-            note: "Działa też na sojusznika: +10 do sukcesu jego pierwszej akcji w następnej turze.",
+            kind: "reminder",
+            note: "Sojusznicy też dostają +10 do sukcesu pierwszej akcji w ich następnej turze.",
           },
         ],
       },
@@ -253,9 +261,11 @@ const data: SchoolFile = {
             need: "renewal",
             note: "1 punkt Triumfu za każde 30 minut poza walką.",
           },
+        ],
+        passive: [
           {
-            need: "custom",
-            note: "Wspólny limit okrzyków Wojownika: maksymalnie 1 na turę.",
+            kind: "reminder",
+            note: "Wspólny limit okrzyków Wojownika: najwyżej 1 na turę.",
           },
         ],
       },
@@ -269,12 +279,17 @@ const data: SchoolFile = {
       page: 255,
       text: "Po pokonaniu przeciwnika, twój kolejny atak podstawowy przywraca Ci 1d4 punktów Życia (jeśli wykonany był rzut na jego obrażenia). Jeśli atak ten chybi, efekt jest tracony.",
       combat: {
-        pending: [
-          {
-            need: "trigger",
-            note: "Po pokonaniu przeciwnika następny atak podstawowy leczy o 1d4 Życia po zadaniu obrażeń; chybienie zużywa efekt.",
-          },
-        ],
+        triggers: [{ on: "kill", startsEffect: true }],
+        effect: {
+          kind: "buff",
+          consumedBy: { kind: "basicAttack" },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Następny atak podstawowy, jeśli zada obrażenia, przywraca 1d4 Życia; chybienie traci efekt.",
+            },
+          ],
+        },
       },
       circle: 1,
       activation: "pasywna",
@@ -286,10 +301,10 @@ const data: SchoolFile = {
       page: 256,
       text: "Podstępny cios, który wykorzystuje słabość wroga. Zadaje 200% obrażeń wobec wrogów poniżej 1/3 maksymalnej wartości swojego Życia. Można użyć raz na turę. Można użyć tylko przy pomocy broni dwuręcznej do walki w zwarciu.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "custom",
-            note: "Użycie wymaga broni dwuręcznej do walki w zwarciu.",
+            kind: "reminder",
+            note: "Wymaga broni dwuręcznej do walki w zwarciu.",
           },
         ],
       },
@@ -377,11 +392,14 @@ const data: SchoolFile = {
               },
             ],
           },
-        ],
-        pending: [
           {
-            need: "scopedBonus",
-            note: "+4 do krytyka dotyczy także innych ataków wykonywanych bronią dwuręczną.",
+            kind: "critRange",
+            scope: { kind: "abilities" },
+            amount: 4,
+            when: [
+              { kind: "weapon", weapon: "twoHanded" },
+              { kind: "judged", note: "Atak wykonany bronią dwuręczną." },
+            ],
           },
         ],
       },
@@ -396,10 +414,11 @@ const data: SchoolFile = {
       page: 256,
       text: "Trafienie krytyczne twojego ataku podstawowego sprawia, że możesz wykonać w ten sam cel zdolność „Egzekucja” bez kosztu Gniewu. Egzekucja ta zada 200% obrażeń niezależnie od zdrowia celu (efekt może aktywować się maksymalnie raz na turę).",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Krytyk ataku podstawowego daje Egzekucję w ten sam cel bez kosztu Gniewu i z 200% obrażeń niezależnie od Życia celu; maks. raz na turę.",
+            kind: "abilityNote",
+            abilityIds: ["ability:orez:egzekucja"],
+            note: "krytyk ataku podstawowego pozwala na Egzekucję w ten sam cel bez kosztu Gniewu, z 200% obrażeń niezależnie od Życia celu; najwyżej raz na turę",
           },
         ],
       },
@@ -424,12 +443,6 @@ const data: SchoolFile = {
           ],
           duration: { turns: 3 },
         },
-        pending: [
-          {
-            need: "buff",
-            note: "50% obrażeń mimo zniweczenia ataku podstawowego lub uderzenia; efekt działa dopiero od następnej tury przez 2 tury.",
-          },
-        ],
       },
       circle: 2,
       activation: "aktywna",
@@ -531,10 +544,17 @@ const data: SchoolFile = {
       page: 256,
       text: "Zadajesz obrażenia zwiększone o 1/20 WS (1+1/20 WS w przypadku używania jednej broni dwuręcznej) przeciwko rannym celom.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "conditionalBonus",
-            note: "Przeciw rannym celom +1/20 WS do obrażeń, a jedną bronią dwuręczną +1+1/20 WS.",
+            kind: "damage",
+            scope: { kind: "all" },
+            amount: "1/20 WS",
+            when: [{ kind: "judged", note: "Cel jest ranny." }],
+          },
+          {
+            kind: "reminder",
+            note: "Jedną bronią dwuręczną zamiast tego +1+1/20 WS.",
+            when: [{ kind: "judged", note: "Cel jest ranny." }],
           },
         ],
       },
@@ -561,13 +581,9 @@ const data: SchoolFile = {
             { on: "hit", scope: { kind: "basicAttack" }, endsEffect: true },
           ],
         },
-        pending: [
+        passive: [
           {
-            need: "buff",
-            note: "Pomijanie pancerza i podwójne obrażenia osłon następnego ataku podstawowego.",
-          },
-          {
-            need: "conditionalBonus",
+            kind: "reminder",
             note: "Zadanie obrażeń Heroicznym Ciosem obniża koszt następnego Zabójczego Ciosu o 1 Gniewu.",
           },
         ],
@@ -606,10 +622,11 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: ["poziom 15, zdolność „Rozpłatanie”"],
       combat: {
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Usuwa kary do trafienia i krytyka Rozpłatania; wariant bronią dwuręczną kosztuje 3 Gniewu.",
+            kind: "abilityNote",
+            abilityIds: ["ability:furia:rozplatanie"],
+            note: "bez kar do trafienia i krytyka; wariant bronią dwuręczną kosztuje 3 Gniewu",
           },
         ],
       },
@@ -639,12 +656,16 @@ const data: SchoolFile = {
           duration: { turns: 3 },
           upkeep: { cost: [{ resource: "rage", amount: 4 }], at: "turnStart" },
           bonuses: [],
+          triggers: [
+            {
+              on: "manual",
+              label: "Trafiony wróg",
+              perTurn: 3,
+              gain: [{ pool: { resource: "rage" }, amount: 1 }],
+            },
+          ],
         },
         pending: [
-          {
-            need: "trigger",
-            note: "1 Gniewu za każdego trafionego wroga, maks. 3 na turę.",
-          },
           {
             need: "upkeep",
             note: "Na początku tury rzut na podtrzymanie (maks. 2 razy); porażka oznacza stratę tylko 0,5 tury.",

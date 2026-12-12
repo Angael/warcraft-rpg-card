@@ -263,11 +263,27 @@ const data: RaceFile = {
                 need: "passive",
                 note: "15/+5 szansy na Blok, w tym 15 nawet przy ogłuszeniu i nieprzytomności.",
               },
-              {
-                need: "trigger",
-                note: "Po udanym Bloku +2 do kolejnego rzutu na obrażenia (+1 dla gradu lub obrażeń obszarowych).",
-              },
             ],
+            triggers: [
+              { on: "manual", label: "Udany Blok", startsEffect: true },
+            ],
+            effect: {
+              kind: "buff",
+              consumedBy: { kind: "all" },
+              bonuses: [
+                {
+                  kind: "damage",
+                  scope: { kind: "all" },
+                  amount: 2,
+                  when: [
+                    {
+                      kind: "judged",
+                      note: "Kolejne obrażenia z rzutem; grad lub obszarowe tylko +1.",
+                    },
+                  ],
+                },
+              ],
+            },
           },
           grants: [
             {

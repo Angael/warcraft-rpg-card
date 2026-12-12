@@ -359,16 +359,15 @@ const data: SchoolFile = {
       puCost: 2,
       requirements: ["zdolność „Naprawa metalu”"],
       combat: {
-        pending: [
-          {
-            need: "modifiesOther",
-            note: "Pierwsza Naprawa Metalu w ciągu minuty jest darmowa czasowo.",
-          },
-        ],
         passive: [
           {
             kind: "reminder",
             note: "Naprawa Metalu leczy cel o +1 za każde 2 nadliczbowe stopnie sukcesu.",
+          },
+          {
+            kind: "abilityNote",
+            abilityIds: ["ability:inzynieria_ogolna:naprawa_metalu"],
+            note: "pierwsze użycie w ciągu minuty nie zajmuje czasu",
           },
         ],
       },

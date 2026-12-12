@@ -449,11 +449,9 @@ const data: ClassFile = {
                 kind: "reminder",
                 note: "Poniżej 1/3 maksymalnego Życia możesz przywołać Strażnika do 6 j. na 1+1/20 SPT tur.",
               },
-            ],
-            pending: [
               {
-                need: "reaction",
-                note: "Wariant reakcji powinien zużywać akcję reakcji.",
+                kind: "reminder",
+                note: "Wariant reakcji zużywa akcję reakcji.",
               },
             ],
           },
@@ -515,11 +513,10 @@ const data: ClassFile = {
                 kind: "reminder",
                 note: "Święta Ochrona obejmuje również wszystkich sojuszników do 5 j.",
               },
-            ],
-            pending: [
               {
-                need: "modifiesOther",
-                note: "Świętej Ochrony można użyć tylko raz na dzień.",
+                kind: "abilityNote",
+                abilityIds: ["ability:swiatlo:swieta_ochrona"],
+                note: "można użyć tylko raz na dzień",
               },
             ],
           },
@@ -746,10 +743,11 @@ const data: ClassFile = {
           activation: "pasywna",
           text: "Zmniejsza koszt „Pięści Sprawiedliwości” o 50%. Zmniejsza czas odnowienia „Pięści Sprawiedliwości” do 4 tur (zamiast 5 tur).",
           combat: {
-            pending: [
+            passive: [
               {
-                need: "modifiesOther",
-                note: "Koszt Pięści Sprawiedliwości spada o 50%.",
+                kind: "abilityNote",
+                abilityIds: ["ability:pomsta:piesc_sprawiedliwosci"],
+                note: "koszt spada o 50%",
               },
             ],
           },

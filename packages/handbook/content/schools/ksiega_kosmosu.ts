@@ -69,16 +69,18 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["INT >/= 60"],
       combat: {
-        pending: [
-          {
-            need: "modifiesOther",
-            note: "Portal zawsze kosztuje jak Stopień 1; Portal i Teleportacja rzucane na inną planetę lub wymiar trwają o 1 minutę dłużej.",
-          },
-        ],
         passive: [
           {
             kind: "reminder",
             note: "Teleportacja i Portal prowadzą do dowolnego znanego miejsca w Stworzeniu; Portal stosuje test jak dla Stopnia 1.",
+          },
+          {
+            kind: "abilityNote",
+            abilityIds: [
+              "ability:ksiega_mocy_tajemnych:portal",
+              "ability:ksiega_mocy_tajemnych:teleportacja",
+            ],
+            note: "Portal zawsze kosztuje jak Stopień 1; rzucone na inną planetę lub wymiar trwają o 1 minutę dłużej",
           },
         ],
       },
@@ -128,7 +130,13 @@ const data: SchoolFile = {
             need: "buff",
             note: "Przez 1 godzinę: 15% bazowej szansy na Blok albo +7%, jeśli masz już szansę na Blok.",
           },
-          { need: "counter", note: "Koszt 2 Kosmicznej Mocy oraz 4 Energii." },
+        ],
+        counterCost: [
+          {
+            counter: "kosmiczna_moc",
+            amount: 2,
+            entryId: "ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej",
+          },
         ],
       },
       activation: "aktywna",
@@ -211,7 +219,13 @@ const data: SchoolFile = {
             },
           ],
         },
-        pending: [{ need: "counter", note: "Koszt 1 Kosmicznej Mocy." }],
+        counterCost: [
+          {
+            counter: "kosmiczna_moc",
+            amount: 1,
+            entryId: "ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej",
+          },
+        ],
       },
       fields: {
         Typ: "wzmocnienie, przebijające",
@@ -247,8 +261,12 @@ const data: SchoolFile = {
             },
           ],
         },
-        pending: [
-          { need: "counter", note: "Koszt 2 Kosmicznej Mocy oraz 6 Energii." },
+        counterCost: [
+          {
+            counter: "kosmiczna_moc",
+            amount: 2,
+            entryId: "ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej",
+          },
         ],
       },
       activation: "aktywna",
@@ -362,8 +380,14 @@ const data: SchoolFile = {
           triggers: [{ on: "turnStart", endsEffect: true }],
         },
         pending: [
-          { need: "counter", note: "Koszt 1 Kosmicznej Mocy oraz 4 Energii." },
           { need: "buff", note: "Ochrona (10) do początku następnej tury." },
+        ],
+        counterCost: [
+          {
+            counter: "kosmiczna_moc",
+            amount: 1,
+            entryId: "ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej",
+          },
         ],
       },
       mechanicsCurated: {

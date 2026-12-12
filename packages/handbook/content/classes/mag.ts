@@ -478,11 +478,9 @@ const data: ClassFile = {
                 scope: { kind: "abilities" },
                 percent: 100,
               },
-            ],
-            pending: [
               {
-                need: "scopedBonus",
-                note: "Zdolności mogą trafiać krytycznie.",
+                kind: "reminder",
+                note: "Twoje zdolności mogą trafiać krytycznie.",
               },
             ],
           },

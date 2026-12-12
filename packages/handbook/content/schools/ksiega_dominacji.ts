@@ -169,10 +169,10 @@ const data: SchoolFile = {
       page: 482,
       text: "Wyrzucenie wartości w zakresie trafienia krytycznego na sukces zdolności którą obierasz siebie na cel, umożliwia użycie dowolnej zdolności ofensywnej o czasie rzucania 0,5 tury natychmiast po wykonaniu pierwotnej zdolności, z podwojonym kosztem Energii [jako akcja darmowa].",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "trigger",
-            note: "Po krytyku zdolności użytej na sobie możesz użyć ofensywnej zdolności o czasie 0,5 tury jako darmowej akcji za podwójną Energię.",
+            kind: "reminder",
+            note: "Po krytyku zdolności użytej na sobie: ofensywna zdolność o czasie 0,5 tury jako darmowa akcja za podwójną Energię.",
           },
         ],
       },

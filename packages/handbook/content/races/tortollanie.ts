@@ -71,6 +71,19 @@ const data: RaceFile = {
             ],
             gain: [{ pool: { counter: "utwardzenie" }, amount: 1 }],
           },
+          {
+            on: "manual",
+            label: "Zużyj 6 Utwardzenia",
+            when: [
+              {
+                kind: "poolAtLeast",
+                pool: { counter: "utwardzenie" },
+                amount: 6,
+              },
+            ],
+            gain: [{ pool: { counter: "utwardzenie" }, amount: -6 }],
+            startsEffect: true,
+          },
         ],
         effect: {
           kind: "buff",
@@ -78,10 +91,10 @@ const data: RaceFile = {
           noManualExit: true,
           triggers: [{ on: "turnStart", endsEffect: true }],
         },
-        pending: [
+        passive: [
           {
-            need: "counter",
-            note: "Wydajesz 6 ładunków Utwardzenia. Po 10 minutach bez walki ładunki się zerują.",
+            kind: "reminder",
+            note: "Ładunki Utwardzenia zerują się po 10 minutach bez walki.",
           },
         ],
       },

@@ -180,10 +180,13 @@ const data: RaceFile = {
                 note: "Nieudany przerzut testu Koncentracji liczy się jako 1 stopień sukcesu.",
               },
             ],
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Użycie Punktu Przeznaczenia przywraca (1+1/5 poziomu) d4 Życia.",
+                on: "manual",
+                label: "Użyty Punkt Przeznaczenia",
+                gain: [
+                  { pool: { resource: "health" }, amount: "(1+1/5 poziomu)d4" },
+                ],
               },
             ],
           },
@@ -264,6 +267,18 @@ const data: RaceFile = {
                 ],
                 gain: [{ pool: { counter: "lupienie" }, amount: 1 }],
               },
+              {
+                on: "manual",
+                label: "Wzmocnij atak (5 Łupienia)",
+                when: [
+                  {
+                    kind: "poolAtLeast",
+                    pool: { counter: "lupienie" },
+                    amount: 5,
+                  },
+                ],
+                gain: [{ pool: { counter: "lupienie" }, amount: -5 }],
+              },
             ],
             passive: [
               {
@@ -284,11 +299,9 @@ const data: RaceFile = {
                   },
                 ],
               },
-            ],
-            pending: [
               {
-                need: "counter",
-                note: "Wydaj 5 ładunków Łupienia, by dodać 1d4 do obrażeń jednej akcji ofensywnej (bez gradu i akcji obszarowych).",
+                kind: "reminder",
+                note: "Wzmocniona akcja ofensywna (nie obszarowa, nie grad) zadaje +1d4 obrażeń.",
               },
             ],
           },

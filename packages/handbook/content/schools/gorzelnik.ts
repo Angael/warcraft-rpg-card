@@ -118,16 +118,15 @@ const data: SchoolFile = {
       circle: 1,
       requirements: ["STA >= 40"],
       combat: {
-        pending: [
-          {
-            need: "modifiesOther",
-            note: "Antałek: co 4. użycie w 10 minut zamiast co 3. wywołuje test na Mocną Głowę.",
-          },
-        ],
         passive: [
           {
             kind: "reminder",
             note: "Zwykła ilość trunku nie szkodzi; przy mocnych trunkach lub nadmiarze wynik rzutu na skutek jest niższy o 20.",
+          },
+          {
+            kind: "abilityNote",
+            abilityIds: ["ability:gorzelnik:antalek"],
+            note: "test na Mocną Głowę co 4. użycie w 10 minut zamiast co 3.",
           },
         ],
       },
@@ -674,10 +673,17 @@ const data: SchoolFile = {
       puCost: 2,
       requirements: ["zdolność „Antałek”"],
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Użycie Antałka leczy 1d4 Życia i daje +10 do kolejnej akcji ofensywnej, bez kumulacji.",
+            on: "use",
+            scope: { kind: "ability", abilityId: "ability:gorzelnik:antalek" },
+            gain: [{ pool: { resource: "health" }, amount: "1d4" }],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po Antałku +10 do sukcesu kolejnej akcji ofensywnej (bez kumulacji).",
           },
         ],
       },
@@ -725,10 +731,11 @@ const data: SchoolFile = {
             },
           ],
         },
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Przez 3 tury Antałek raz na turę, Osłona +150%; po użyciu odporność na kontrolę tłumu do początku następnej tury.",
+            kind: "abilityNote",
+            abilityIds: ["ability:gorzelnik:antalek"],
+            note: "przez 3 tury raz na turę, Osłona +150%; po użyciu odporność na kontrolę tłumu do początku następnej tury",
           },
         ],
       },

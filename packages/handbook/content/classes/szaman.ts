@@ -223,10 +223,14 @@ const data: ClassFile = {
           page: 352,
           text: "zadajesz celowi 1d6+1/20 INT obrażeń. [Natura] Dodatkowo przywracasz sobie 1d4-1 punktów Energii. Można użyć raz na 10 tur.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Wstrząs Burzy przywraca rzucającemu 1d4-1 Energii.",
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId: "talent:szaman:5:wstrzas_burzy",
+                },
+                gain: [{ pool: { resource: "energy" }, amount: "1d4-1" }],
               },
             ],
           },
@@ -460,10 +464,10 @@ const data: ClassFile = {
           page: 352,
           text: "wydłuża czas działania wszystkich aktywnych obecnie totemów o 2 tury.",
           combat: {
-            pending: [
+            passive: [
               {
-                need: "modifiesOther",
-                note: "Wszystkie aktywne totemy działają o 2 tury dłużej.",
+                kind: "reminder",
+                note: "Wszystkie twoje aktywne totemy działają o 2 tury dłużej.",
               },
             ],
           },
@@ -736,10 +740,10 @@ const data: ClassFile = {
               { id: "akcja", label: "Darmowa akcja" },
               { id: "reakcja", label: "Reakcja" },
             ],
-            pending: [
+            passive: [
               {
-                need: "reaction",
-                note: "Użycie Ochrony Ziemi jako reakcji zużywa akcję reakcji.",
+                kind: "reminder",
+                note: "Ochrona Ziemi użyta jako reakcja zużywa akcję reakcji.",
               },
             ],
           },

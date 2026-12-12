@@ -73,13 +73,8 @@ const data: RaceFile = {
             gain: [{ pool: { counter: "napiecie" }, amount: 1 }],
           },
         ],
-        pending: [
-          {
-            need: "counter",
-            note: "Użycie zużywa 3 ładunki Napięcia (koszt w licznikach, nie w zasobach)",
-          },
-        ],
         textOnly: "Test na Ogłuszenie (0) u istot na obszarze (4)",
+        counterCost: [{ counter: "napiecie", amount: 3 }],
       },
       fields: {
         Typ: "Inne",

@@ -323,10 +323,10 @@ const data: SchoolFile = {
       page: 331,
       text: "Wystrzeliwujesz moc samej esencji żywiołów w wybranego wroga. Zdolność ta liczy się jako zdolność każdej księgi Żywiołu. Otrzymuje również dodatkowe efekty, w zależności od twojej bliskości z danym żywiołem [posiadasz odpowiedni talent poziomu 10-tego]:\n\n- Mistrzostwo Żywiołów: Ogień – zwiększa kostkę obrażeń do 1d12.\n\n- Mistrzostwo Żywiołów: Powietrze – zwiększa zasięg zdolności o 5 j.\n\n- Mistrzostwo Żywiołów: Ziemia – zdolność obejmuje teraz obszar 2x2 [obszarowe (2)]\n\n- Mistrzostwo Żywiołów: Woda – zdolność nakłada Spowolnienie [1,1] oraz leczy za 1d4+1 sojuszników w odległości 3 j. od celu/obszaru",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "custom",
-            note: "Zdolność należy do wszystkich Ksiąg Żywiołów. Z Mistrzostwem Ognia kość obrażeń rośnie do 1d12.",
+            kind: "reminder",
+            note: "Należy do wszystkich Ksiąg Żywiołów; z Mistrzostwem Ognia kość obrażeń rośnie do 1d12.",
           },
         ],
       },
@@ -500,10 +500,15 @@ const data: SchoolFile = {
       page: 332,
       text: "Podwaja czas działania „Kruszyskalnego Oręża”, „Oręża Ognistego Języka” i „Oręż Fal Oceanów”.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Dwukrotnie dłuższe działanie Kruszyskalnego Oręża, Oręża Ognistego Języka i Oręża Fal Oceanów.",
+            kind: "abilityNote",
+            abilityIds: [
+              "ability:ziemia:kruszyskalny_orez",
+              "ability:ogien:orez_ognistego_jezyka",
+              "ability:woda:orez_fal_oceanow",
+            ],
+            note: "działa dwa razy dłużej",
           },
         ],
       },

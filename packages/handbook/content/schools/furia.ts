@@ -110,21 +110,9 @@ const data: SchoolFile = {
       combat: {
         triggers: [
           {
-            on: "hit",
-            scope: { kind: "basicAttack" },
-            when: [
-              {
-                kind: "judged",
-                note: "Drugie trafienie tego samego wroga atakiem podstawowym w tej turze.",
-              },
-            ],
+            on: "manual",
+            label: "Drugie trafienie tego wroga",
             gain: [{ pool: { resource: "rage" }, amount: 1 }],
-          },
-        ],
-        pending: [
-          {
-            need: "trigger",
-            note: "2 trafienia tego samego wroga atakiem podstawowym w jednej turze dają dodatkowo 1 Gniewu.",
           },
         ],
       },
@@ -150,10 +138,10 @@ const data: SchoolFile = {
             mechanics: { cost: [{ resource: "rage", amount: 4 }] },
           },
         ],
-        pending: [
+        passive: [
           {
-            need: "trigger",
-            note: "Po trafieniu atakiem podstawowym z 4 stopniami sukcesu: darmowy atak w sąsiedniego wroga, z połową szansy trafienia i krytyka; maks. raz na turę.",
+            kind: "reminder",
+            note: "Trafienie atakiem podstawowym z 4 stopniami sukcesu: darmowy atak w sąsiedniego wroga, z połową szansy na trafienie i krytyk; najwyżej raz na turę.",
           },
         ],
       },
@@ -167,10 +155,10 @@ const data: SchoolFile = {
       page: 252,
       text: "Postać może korzystać podczas walki z broni trzymanych w obu rękach. Po zaatakowaniu celu w walce wręcz korzystając z broni jednoręcznej, może wykonać dodatkowy atak bronią trzymaną w drugiej ręce. Dodatkowy atak może wystąpić raz na turę.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "trigger",
-            note: "Pozwala używać obu broni; po ataku jednoręczną bronią w zwarciu można wykonać dodatkowy atak drugą bronią raz na turę.",
+            kind: "reminder",
+            note: "Po ataku jednoręczną bronią w zwarciu możesz raz na turę zaatakować drugą bronią.",
           },
         ],
       },
@@ -247,7 +235,14 @@ const data: SchoolFile = {
       text: "Zadajesz sobie [[prawdziwe|keyword:prawdziwe]] obrażenia. Generujesz 1d4 + 1/20 STR punktów Gniewu. Można użyć raz na turę.",
       combat: {
         onFail: "fullCost",
-        pending: [{ need: "trigger", note: "Generuje 1d4 + 1/20 STR Gniewu." }],
+        triggers: [
+          {
+            on: "use",
+            scope: { kind: "ability", abilityId: "ability:furia:krwawy_szal" },
+            gain: [{ pool: { resource: "rage" }, amount: "1d4+1/20 STR" }],
+          },
+        ],
+        uses: { per: "turn", count: 1 },
       },
       circle: 2,
       activation: "aktywna",
@@ -302,15 +297,23 @@ const data: SchoolFile = {
             ],
             gain: [{ pool: { counter: "jucha" }, amount: 1 }],
           },
-        ],
-        pending: [
           {
-            need: "counter",
-            note: "Opcjonalne wydanie 7 ładunków Juchy daje 2 Gniewu i 5 Życia.",
+            on: "manual",
+            label: "Zużyj 7 Juchy",
+            when: [
+              { kind: "poolAtLeast", pool: { counter: "jucha" }, amount: 7 },
+            ],
+            gain: [
+              { pool: { counter: "jucha" }, amount: -7 },
+              { pool: { resource: "rage" }, amount: 2 },
+              { pool: { resource: "health" }, amount: 5 },
+            ],
           },
+        ],
+        passive: [
           {
-            need: "trigger",
-            note: "Wybór jednego celu Furii na początku walki; przeniesienie celu po śmierci lub utracie przytomności.",
+            kind: "reminder",
+            note: "Na początku walki wybierz cel Furii; gdy padnie nieprzytomny lub zginie, możesz przenieść efekt na innego wroga.",
           },
         ],
       },
@@ -329,10 +332,11 @@ const data: SchoolFile = {
       puCost: 1,
       requirements: ["poziom 15", "„Pragnienie Juchy”"],
       combat: {
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Wydanie 7 ładunków Juchy: zamiast zyskać 2 Gniewu, dla 4 kolejnych akcji zadających obrażenia temu celowi licz jego Pancerz najwyżej jako 3.",
+            kind: "abilityNote",
+            abilityIds: ["ability:furia:pragnienie_juchy"],
+            note: "zamiast 2 Gniewu za 7 Juchy: przez 4 kolejne akcje zadające obrażenia temu celowi licz jego Pancerz najwyżej jako 3",
           },
         ],
       },
@@ -514,9 +518,9 @@ const data: SchoolFile = {
             gain: [{ pool: { resource: "rage" }, amount: 4 }],
           },
         ],
-        pending: [
+        passive: [
           {
-            need: "custom",
+            kind: "reminder",
             note: "Można użyć w tej samej turze co atak podstawowy.",
           },
         ],
@@ -555,10 +559,10 @@ const data: SchoolFile = {
       page: 254,
       text: "Kiedy ktoś zada ci obrażenia w zwarciu, możesz wykonać w ten cel darmowy atak podstawowy w swojej najbliższej turze. Atak ten zadaje dodatkowo +1/5 poziomu obrażeń, jednak szansa na jego sukces jest mniejsza o 25. Może się aktywować 1 raz na kolejkę inicjatywy.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "trigger",
-            note: "Po otrzymaniu obrażeń w zwarciu: darmowy atak podstawowy w sprawcę w najbliższej turze, +1/5 poziomu obrażeń, −25 do sukcesu; maks. 1 raz na kolejkę inicjatywy.",
+            kind: "reminder",
+            note: "Po obrażeniach w zwarciu: darmowy atak podstawowy w sprawcę w najbliższej turze, +1/5 poziomu obrażeń, −25 do sukcesu; najwyżej raz na kolejkę inicjatywy.",
           },
         ],
       },

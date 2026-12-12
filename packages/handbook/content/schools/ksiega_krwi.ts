@@ -450,12 +450,6 @@ const data: SchoolFile = {
       page: 417,
       text: "Jeśli nosisz pełen ekwipunek pancerza lekkiego, twoje ataki podstawowe zadają obrażenia z modyfikatora z Ducha (SPT zamiast STR czy PER). Dodatkowo w zależności od rodzaju broni, zyskujesz określone bonusy:\n- Sztylet – trafione ataki podstawowe nakładają na swój cel klątwę, która zadaje celowi na początku jego tury 2 punkty [[prawdziwych|keyword:prawdziwe]] obrażeń [efekt nie kumuluje się].\n- Maczuga – jeśli trafisz atakiem z 4 stopniami sukcesu, atak zada obrażenia magiczne [[przebijające|keyword:przebijajace]].\n- Miecz – sukces akcji „Parada” regeneruje Ci 1 punkt Życia.\n- Topór – możesz zużyć 2 punkty Życia [w kiedy cel został trafiony i nie zniweczył ataku reakcją czy blokiem], by zwiększyć obrażenia ataku o 1d6.",
       combat: {
-        pending: [
-          {
-            need: "scopedBonus",
-            note: "W pełnym lekkim pancerzu ataki podstawowe skalują obrażenia z SPT zamiast STR lub PER.",
-          },
-        ],
         triggers: [
           {
             on: "success",
@@ -473,6 +467,10 @@ const data: SchoolFile = {
           {
             kind: "reminder",
             note: "W pełnym lekkim pancerzu: sztylet nakłada klątwę za 2 prawdziwe obrażenia; maczuga przy 4 stopniach sukcesu przebija; po trafieniu toporem można wydać 2 Życia na +1d6 obrażeń.",
+          },
+          {
+            kind: "reminder",
+            note: "W pełnym lekkim pancerzu ataki podstawowe skalują obrażenia z SPT zamiast STR lub PER.",
           },
         ],
       },
@@ -594,11 +592,9 @@ const data: SchoolFile = {
             need: "transformation",
             note: "Opcjonalne wejście po otrzymaniu obrażeń; zmniejsza o 50% cios aktywujący po Pancerzu i obrażenia obszarowe w formie. Koniec na początku 3. tury od wejścia.",
           },
-          {
-            need: "usesPerDay",
-            note: "Najwyżej raz na godzinę i 3 razy dziennie.",
-          },
         ],
+        uses: { per: "day", count: 3 },
+        passive: [{ kind: "reminder", note: "Najwyżej raz na godzinę." }],
       },
       circle: 3,
       activation: "pasywna",

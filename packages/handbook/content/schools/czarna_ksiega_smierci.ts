@@ -65,10 +65,16 @@ const data: SchoolFile = {
             note: "Po krytyku możesz zadać dodatkowo 1d8+1/20 SPT obrażeń przebijających Śmiercią jako osobny efekt natychmiastowy. Potrójne obrażenia przy utracie przytomności celu.",
           },
         ],
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Po krytyku opcjonalny wydatek 2 Mocy Runicznej. Jeśli dodatkowy cios zabije cel, odzyskaj 2 Mocy Runicznej.",
+            on: "manual",
+            label: "Dodatkowy cios (2 Mocy Runicznej)",
+            gain: [{ pool: { resource: "runicPower" }, amount: -2 }],
+          },
+          {
+            on: "manual",
+            label: "Dodatkowy cios zabił",
+            gain: [{ pool: { resource: "runicPower" }, amount: 2 }],
           },
         ],
       },
@@ -252,10 +258,11 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: ["poziom 5, zdolność „Ożywienie zwłok (aktywna)”"],
       combat: {
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Ożywienie Zwłok może być trwałe do utraty przytomności: maksymalna Energia −2 za każde zwłoki, najwyżej 1+1/5 poziomu zwłok. Zniszczenie zwłok przywraca maksimum bez zmiany obecnej Energii.",
+            kind: "abilityNote",
+            abilityIds: ["ability:czarna_ksiega_smierci:ozywienie_zwlok"],
+            note: "może być trwałe do utraty przytomności: maksymalna Energia −2 za każde zwłoki, najwyżej 1+1/5 poziomu zwłok; zniszczenie zwłok przywraca maksimum bez zmiany obecnej Energii",
           },
         ],
       },
@@ -599,12 +606,14 @@ const data: SchoolFile = {
       combat: {
         pending: [
           {
-            need: "scopedBonus",
-            note: "Dla jednoręcznej broni do walki wręcz korzystającej z Siły modyfikator obrażeń 1/15 STR zastępuje 1/20 STR.",
-          },
-          {
             need: "waysOfUse",
             note: "Z dwiema broniami jednoręcznymi możesz dopłacić 2 Energii do Ciosu Krzyżowca, by wzmocnić ataki obu broni.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Jednoręczna broń do walki wręcz korzystająca z Siły: modyfikator obrażeń 1/15 STR zamiast 1/20 STR.",
           },
         ],
       },
@@ -634,15 +643,16 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Moc Mrozu: jeśli cel trafiony Ciosem Krzyżowca opuści strefę kontroli, wykonaj atak okazji bez wydawania reakcji. Trafienie zatrzymuje cel duży lub mniejszy i zeruje ruch do początku jego kolejnej tury.",
           },
+          {
+            kind: "abilityNote",
+            abilityIds: ["ability:pomsta:cios_krzyzowca"],
+            note: "Moc Nieczysta: najwyżej raz na turę, −10 do sukcesu, bonus do obrażeń mniejszy o 1",
+          },
         ],
         pending: [
           {
             need: "trigger",
             note: "Moc Krwi: po trafieniu wzmocnionym atakiem odzyskaj 1 Życia, lub 2 bronią dwuręczną, i dodatkowo 1 przy krytyku. Moc Nieczysta: po trafieniu wzmocnionym atakiem odzyskaj 1 Energii.",
-          },
-          {
-            need: "modifiesOther",
-            note: "Moc Nieczysta: Cios Krzyżowca najwyżej raz na turę, −10 do sukcesu i bonus do obrażeń mniejszy o 1.",
           },
         ],
       },
@@ -740,12 +750,13 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Moc Krwi: Konsekracja to rozbłysk na wybrane cele zamiast obszaru (4). Moc Nieczysta: obszar (7); trafieni otrzymują po 1/15 SPT prawdziwych obrażeń przez 3 tury, ponowne trafienie tylko odświeża efekt.",
           },
+          {
+            kind: "abilityNote",
+            abilityIds: ["ability:ochrona:konsekracja"],
+            note: "Moc Krwi: czas rzucania 0,5 tury, koszt −1 Energii za każdy trafiony cel",
+          },
         ],
         pending: [
-          {
-            need: "modifiesOther",
-            note: "Moc Krwi: −1 Energii kosztu Konsekracji za każdy trafiony cel.",
-          },
           {
             need: "counter",
             note: "Moc Krwi: +1 obrażeń kolejnego trafionego ataku podstawowego za każde trafienie Konsekracją, do +5 przez 1 minutę.",
@@ -854,11 +865,10 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Moc Mrozu: przy spowolnionym celu rzut 01–40 zadaje 150% obrażeń i dodaje 1 Lodowy Sopel. Moc Nieczysta: trafiony cel ma −1 Pancerza do początku następnej tury Rycerza i otrzymuje 1d4+1/10 poziomu prawdziwych obrażeń na początku swojej kolejnej tury.",
           },
-        ],
-        pending: [
           {
-            need: "modifiesOther",
-            note: "Moc Mrozu: Porażenie zadaje dodatkowo 1/15 INT obrażeń. Moc Mrozu i Moc Nieczysta: najwyżej 1 sukces Porażenia na 3 tury.",
+            kind: "abilityNote",
+            abilityIds: ["ability:swiatlo_kaplana:porazenie"],
+            note: "Moc Mrozu: +1/15 INT obrażeń i +1 Energii kosztu; Moc Mrozu i Moc Nieczysta: sukces najwyżej raz na 3 tury",
           },
         ],
       },
@@ -894,15 +904,21 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Moc Mrozu: trafiony cel zostaje spowolniony (2,1).",
           },
-        ],
-        pending: [
           {
-            need: "trigger",
-            note: "Moc Krwi: po trafieniu Unicestwieniem odzyskaj 1d6 Życia z tej samej kości co w rzucie na obrażenia.",
+            kind: "reminder",
+            note: "Moc Krwi: odzyskujesz tyle Życia, ile wyrzuciła kość 1d6 w rzucie na obrażenia (popraw w powiadomieniu).",
           },
           {
-            need: "modifiesOther",
-            note: "Moc Mrozu: Cios Krzyżowca może darmowo wzmocnić Unicestwienie.",
+            kind: "abilityNote",
+            abilityIds: ["ability:czarna_ksiega_smierci:unicestwienie"],
+            note: "Moc Mrozu: Cios Krzyżowca może wzmocnić Unicestwienie jako akcja darmowa",
+          },
+        ],
+        triggers: [
+          {
+            on: "manual",
+            label: "Moc Krwi: trafienie Unicestwieniem",
+            gain: [{ pool: { resource: "health" }, amount: "1d6" }],
           },
         ],
       },

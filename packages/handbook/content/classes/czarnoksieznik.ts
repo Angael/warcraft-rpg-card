@@ -334,10 +334,14 @@ const data: ClassFile = {
                 note: "Odzyskaj 1d4-1 Energii po obezwładnieniu lub zabiciu rozumnego wroga z duszą, raz na cel na dzień.",
               },
             ],
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Użycie Kamienia Życia własnej roboty przywraca 1d4+1 Energii.",
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:cierpienie:kamien_zycia",
+                },
+                gain: [{ pool: { resource: "energy" }, amount: "1d4+1" }],
               },
             ],
           },

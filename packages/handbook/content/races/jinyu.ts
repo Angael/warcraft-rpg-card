@@ -45,10 +45,23 @@ const data: RaceFile = {
       page: 42,
       text: "otrzymuje „Koncentracja (1)”. Po zdaniu testu na Koncentrację, generujesz 1d4-1 Energii / Gniewu i redukujesz Szaleństwo o 1.",
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Zdana Koncentracja daje 1d4-1 Energii / Gniewu i zmniejsza Szaleństwo o 1.",
+            on: "manual",
+            label: "Zdana Koncentracja",
+            gain: [
+              {
+                pool: { resource: "energy" },
+                amount: "1d4-1",
+                or: [{ resource: "rage" }],
+              },
+            ],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Zdana Koncentracja zmniejsza też Szaleństwo o 1.",
           },
         ],
       },

@@ -315,10 +315,14 @@ const data: ClassFile = {
           page: 398,
           text: "kiedy postać kończy swoją tury z niewykorzystanym co najmniej 0,5 tury, przywraca sobie 1d4 punktów Energii i 1 punkt Kondycji.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Na koniec tury z co najmniej 0,5 niewykorzystanej tury odzyskujesz 1d4 Energii i 1 Kondycji.",
+                on: "manual",
+                label: "Koniec tury z 0,5 tury zapasu",
+                gain: [
+                  { pool: { resource: "energy" }, amount: "1d4" },
+                  { pool: { resource: "stamina" }, amount: 1 },
+                ],
               },
             ],
           },
@@ -452,10 +456,16 @@ const data: ClassFile = {
                 },
               ],
             },
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Przy użyciu natychmiast odzyskujesz 1d4+1/20 INT Energii.",
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId: "talent:majster:20:zasilanie_awaryjne",
+                },
+                gain: [
+                  { pool: { resource: "energy" }, amount: "1d4+1/20 INT" },
+                ],
               },
             ],
           },

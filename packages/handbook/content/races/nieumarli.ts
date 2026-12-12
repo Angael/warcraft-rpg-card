@@ -58,10 +58,13 @@ const data: RaceFile = {
             note: "Nieudany przerzut testu Koncentracji liczy się jako 1 stopień sukcesu.",
           },
         ],
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Użycie Punktu Przeznaczenia przywraca (1+1/5 poziomu) d4 Życia.",
+            on: "manual",
+            label: "Użyty Punkt Przeznaczenia",
+            gain: [
+              { pool: { resource: "health" }, amount: "(1+1/5 poziomu)d4" },
+            ],
           },
         ],
       },
@@ -186,12 +189,31 @@ const data: RaceFile = {
           page: 33,
           text: "kiedy wartość [[Życia|keyword:zycie]] istoty spadnie poniżej 1/3 maksymalnej wartości, na początku czterech kolejnych tur przywróci sobie 1d4 punktów Życia. Może się aktywować raz na godzinę.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Po spadku poniżej 1/3 Życia przywracasz sobie po 1d4 Życia na początku 4 kolejnych tur, raz na godzinę.",
+                on: "damageTaken",
+                when: [
+                  { kind: "healthBelowPercent", percent: 33.333333333333336 },
+                  {
+                    kind: "judged",
+                    note: "Życie właśnie spadło poniżej 1/3 maksymalnej wartości, raz na godzinę.",
+                  },
+                ],
+                startsEffect: true,
               },
             ],
+            effect: {
+              kind: "buff",
+              duration: { turns: 4 },
+              noManualExit: true,
+              bonuses: [],
+              triggers: [
+                {
+                  on: "turnStart",
+                  gain: [{ pool: { resource: "health" }, amount: "1d4" }],
+                },
+              ],
+            },
           },
         },
       ],

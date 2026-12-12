@@ -183,11 +183,19 @@ const data: SchoolFile = {
             scope: { kind: "basicAttack" },
             gain: [{ pool: { resource: "energy" }, amount: 1 }],
           },
-        ],
-        pending: [
           {
-            need: "trigger",
-            note: "Krytyk Rzutu Harpunem lub Wyrwania przywraca 1 Energii. Przy pełnej Energii kwalifikujący się krytyk zamiast tego daje +5 do następnego ataku podstawowego.",
+            on: "crit",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_harpunnika:rzut_harpunem",
+            },
+            gain: [{ pool: { resource: "energy" }, amount: 1 }],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy pełnej Energii taki krytyk zamiast tego daje +5 do kolejnego ataku podstawowego.",
           },
         ],
       },
@@ -364,6 +372,10 @@ const data: SchoolFile = {
             },
             percent: 100,
           },
+          {
+            kind: "reminder",
+            note: "Krytyk Grzmotnięcia Tarczą: +1 Pancerza do początku kolejnej tury.",
+          },
         ],
         triggers: [
           { on: "success", scope: { kind: "basicAttack" }, startsEffect: true },
@@ -374,12 +386,6 @@ const data: SchoolFile = {
               abilityId: "ability:protekcja:grzmotniecie_tarcza",
             },
             gain: [{ pool: { resource: "energy" }, amount: 1 }],
-          },
-        ],
-        pending: [
-          {
-            need: "trigger",
-            note: "Krytyk Grzmotnięcia Tarczą dodatkowo daje +1 Pancerza do początku następnej tury.",
           },
         ],
       },

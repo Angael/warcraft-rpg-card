@@ -611,10 +611,17 @@ const data: ClassFile = {
           page: 281,
           text: "zadanie obrażeń przynajmniej 4 razy w przeciągu tury [Łowca razem z Towarzyszem], powoduje wzrost wszystkich obrażeń zadawanych przez Łowcę i Towarzysza w kolejnej turze o +1, jak również sprawia, że Łowca regeneruje 2 punkty Energii.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Po 4 zadaniach obrażeń w turze przez Łowcę i Towarzysza odzyskujesz 2 Energii, a obaj zyskujecie +1 obrażeń w kolejnej turze.",
+                on: "manual",
+                label: "4 trafienia w turze",
+                gain: [{ pool: { resource: "energy" }, amount: 2 }],
+              },
+            ],
+            passive: [
+              {
+                kind: "reminder",
+                note: "Po 4 zadaniach obrażeń w turze (Łowca z Towarzyszem) obaj zadajecie w kolejnej turze +1 obrażeń.",
               },
             ],
           },

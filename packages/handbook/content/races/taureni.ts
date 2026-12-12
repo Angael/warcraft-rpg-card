@@ -268,16 +268,19 @@ const data: RaceFile = {
             ],
             effect: {
               kind: "buff",
-              bonuses: [],
+              bonuses: [
+                {
+                  kind: "stat",
+                  grant: {
+                    kind: "derivedStat",
+                    stat: "magicResistance",
+                    amount: 1,
+                  },
+                },
+              ],
               noManualExit: true,
               triggers: [{ on: "turnStart", endsEffect: true }],
             },
-            pending: [
-              {
-                need: "buff",
-                note: "Po wydaniu co najmniej 3 Energii / Gniewu w turze +1 Odporności na Magię do początku kolejnej tury.",
-              },
-            ],
           },
         },
       ],

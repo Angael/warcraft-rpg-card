@@ -17,10 +17,10 @@ const data: SchoolFile = {
       page: 258,
       text: "Uderzasz przeciwnika swoją tarczą, zadając mu druzgocące obrażenia. Można wyprowadzić w jednej turze wraz z inną akcją typu „Atak”. Można użyć tylko gdy trzymasz tarczę. Można użyć raz na dwie tury.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "custom",
-            note: "Wymaga trzymania tarczy i może być użyte razem z inną akcją typu Atak w jednej turze.",
+            kind: "reminder",
+            note: "Wymaga tarczy; można użyć razem z inną akcją typu Atak w tej samej turze.",
           },
         ],
       },
@@ -61,28 +61,20 @@ const data: SchoolFile = {
           bonuses: [
             {
               kind: "chance",
-              scope: { kind: "reaction" },
+              scope: { kind: "reaction", exceptSkillIds: ["skill:blok"] },
               amount: 15,
               when: [
-                {
-                  kind: "judged",
-                  note: "Kolejna reakcja inna niż Blok; tylko przez 2 tury, licząc od następnej tury Wojownika.",
-                },
+                { kind: "judged", note: "Tylko od kolejnej tury Wojownika." },
               ],
+            },
+            {
+              kind: "reminder",
+              note: "Sojusznicy też dostają +15 do kolejnej reakcji (bez Bloku), przez 2 tury od twojej kolejnej tury.",
             },
           ],
           duration: { turns: 3 },
+          consumedBy: { kind: "reaction", exceptSkillIds: ["skill:blok"] },
         },
-        pending: [
-          {
-            need: "buff",
-            note: "+15 do następnej reakcji z wyłączeniem Bloku; bonus trwa 2 tury od następnej tury Wojownika.",
-          },
-          {
-            need: "buff",
-            note: "Działa też na sojusznika: +15 do kolejnej reakcji z wyłączeniem Bloku, przez 2 tury od następnej tury Wojownika.",
-          },
-        ],
       },
       circle: 1,
       activation: "aktywna",
@@ -144,8 +136,8 @@ const data: SchoolFile = {
       page: 258,
       text: "Umożliwia postaci prawidłowe korzystanie z tarczy.",
       combat: {
-        pending: [
-          { need: "passive", note: "Pozwala prawidłowo korzystać z tarczy." },
+        passive: [
+          { kind: "reminder", note: "Pozwala prawidłowo korzystać z tarczy." },
         ],
       },
       circle: 1,
@@ -194,7 +186,13 @@ const data: SchoolFile = {
       page: 258,
       text: "Wojownik uderza w ziemię, wyzwalając czystą siłę, co zadaje obrażenia wszystkim istotom dookoła siebie. Generujesz 1 Gniew za każdy trafiony cel.",
       combat: {
-        pending: [{ need: "trigger", note: "1 Gniewu za każdy trafiony cel." }],
+        triggers: [
+          {
+            on: "manual",
+            label: "Trafiony cel",
+            gain: [{ pool: { resource: "rage" }, amount: 1 }],
+          },
+        ],
       },
       circle: 2,
       activation: "aktywna",
@@ -255,10 +253,10 @@ const data: SchoolFile = {
       page: 258,
       text: "Wojownik może zastąpić swoją Żywotnością (STA) wartość Ducha (SPT) we wzorze na Odwagę. Zwiększa szansę na zdanie testów na Odwagę o +5.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "passive",
-            note: "Można użyć STA zamiast SPT we wzorze na Odwagę; +5 do testów Odwagi.",
+            kind: "reminder",
+            note: "We wzorze na Odwagę możesz użyć STA zamiast SPT; +5 do testów Odwagi.",
           },
         ],
       },
@@ -277,24 +275,14 @@ const data: SchoolFile = {
           bonuses: [
             {
               kind: "chance",
-              scope: { kind: "reaction" },
+              scope: { kind: "reaction", skillIds: ["skill:blok"] },
               amount: 10,
-              when: [
-                {
-                  kind: "judged",
-                  note: "Tylko akcja Blok przy użyciu tarczy.",
-                },
-              ],
+              when: [{ kind: "judged", note: "Wymaga tarczy." }],
             },
           ],
           triggers: [{ on: "turnStart", endsEffect: true }],
         },
-        pending: [
-          {
-            need: "scopedBonus",
-            note: "Tylko Blok otrzymuje +10 do sukcesu, do początku następnej tury.",
-          },
-        ],
+        uses: { per: "turn", count: 1 },
       },
       circle: 2,
       activation: "aktywna",
@@ -327,10 +315,16 @@ const data: SchoolFile = {
       page: 259,
       text: "Wydłuża czas działania zdolności „Blok tarczą” o 1 turę. Użycie zdolności „Grzmotnięcie Tarczą” wydłuża czas działania aktywnego „Bloku tarczą” o 1 turę.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Blok Tarczą trwa o 1 turę dłużej; Grzmotnięcie Tarczą wydłuża aktywny efekt o dalszą 1 turę.",
+            kind: "abilityNote",
+            abilityIds: ["ability:protekcja:blok_tarcza"],
+            note: "trwa o 1 turę dłużej",
+          },
+          {
+            kind: "abilityNote",
+            abilityIds: ["ability:protekcja:grzmotniecie_tarcza"],
+            note: "wydłuża aktywny Blok tarczą o 1 turę",
           },
         ],
       },
@@ -400,12 +394,6 @@ const data: SchoolFile = {
           ],
           triggers: [{ on: "turnStart", endsEffect: true }],
         },
-        pending: [
-          {
-            need: "buff",
-            note: "Redukcja o 50% po pancerzu lub odporności na magię, do początku następnej tury.",
-          },
-        ],
       },
       circle: 3,
       activation: "aktywna",
@@ -439,14 +427,19 @@ const data: SchoolFile = {
       page: 259,
       text: "Zwiększa obrażenia „Uderzenia Grzmotu” o +1/5 poziomu. W momencie sukcesu rzutu na sukces zdolności (jednak przed rzutem na obrażenia) możesz dopłacić 1 punkt Gniewu i 1 Kondycji, by zdolność zadała obrażenia [[przebijające|keyword:przebijajace]].",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "scopedBonus",
-            note: "Uderzenie Grzmotu zadaje dodatkowo +1/5 poziomu obrażeń.",
+            kind: "damage",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:protekcja:uderzenie_grzmotu",
+            },
+            amount: "1/5 poziomu",
           },
           {
-            need: "modifiesOther",
-            note: "Po sukcesie Uderzenia Grzmotu można przed rzutem na obrażenia dopłacić 1 Gniewu i 1 Kondycji za obrażenia przebijające.",
+            kind: "abilityNote",
+            abilityIds: ["ability:protekcja:uderzenie_grzmotu"],
+            note: "po sukcesie, przed rzutem na obrażenia, możesz dopłacić 1 Gniewu i 1 Kondycji, by zadało obrażenia przebijające",
           },
         ],
       },
@@ -471,12 +464,6 @@ const data: SchoolFile = {
           ],
           duration: { turns: 2 },
         },
-        pending: [
-          {
-            need: "buff",
-            note: "Chroni przed utratą przytomności przy Życiu równym 0 lub ujemnym do końca następnej tury.",
-          },
-        ],
       },
       circle: 2,
       activation: "aktywna",
@@ -505,10 +492,11 @@ const data: SchoolFile = {
       page: 259,
       text: "Akcja „Szarża” zadaje dodatkowo 1/20 STA obrażeń.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "scopedBonus",
-            note: "Szarża zadaje dodatkowo 1/20 STA obrażeń.",
+            kind: "damage",
+            scope: { kind: "basicAction", actionId: "action:szarza" },
+            amount: "1/20 STA",
           },
         ],
       },
@@ -523,10 +511,11 @@ const data: SchoolFile = {
       page: 259,
       text: "Obrażenia zadawane przez zdolność „Grzmotnięcie tarczą” są zwiększone o wartość pancerza.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "scopedBonus",
-            note: "Grzmotnięcie Tarczą zadaje dodatkowe obrażenia równe wartości Pancerza.",
+            kind: "abilityNote",
+            abilityIds: ["ability:protekcja:grzmotniecie_tarcza"],
+            note: "obrażenia zwiększone o wartość twojego Pancerza",
           },
         ],
       },

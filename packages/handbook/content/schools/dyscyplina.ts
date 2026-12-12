@@ -20,21 +20,16 @@ const data: SchoolFile = {
       combat: {
         effect: {
           kind: "buff",
-          duration: {
-            turns: 1,
-          },
-          consumedBy: {
-            kind: "abilities",
-          },
+          duration: { turns: 1 },
+          consumedBy: { kind: "abilities" },
           noManualExit: true,
-          bonuses: [],
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Następna zdolność w tej turze: czas rzucania krótszy o 0,5 tury, zasięg +3 j. (poza zasięgiem Uderzeń).",
+            },
+          ],
         },
-        pending: [
-          {
-            need: "buff",
-            note: "Następna zdolność w tej turze: czas rzucania krótszy o 0,5 tury i zasięg większy o 3 j. z wyłączeniem zasięgu Uderzeń.",
-          },
-        ],
       },
       activation: "aktywna",
       circle: 2,
@@ -226,10 +221,11 @@ const data: SchoolFile = {
       page: 297,
       text: "Zwiększa Odwagę o 10. Zdanie testu na odwagę przywraca 1d4 punkty Energii.",
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Udany test Odwagi przywraca 1d4 Energii.",
+            on: "manual",
+            label: "Zdany test Odwagi",
+            gain: [{ pool: { resource: "energy" }, amount: "1d4" }],
           },
         ],
       },
@@ -330,11 +326,9 @@ const data: SchoolFile = {
               },
             ],
           },
-        ],
-        pending: [
           {
-            need: "scopedBonus",
-            note: "Możesz powtórzyć jeden typ akcji w turze. Wykonanie akcji daje −10 do sukcesu temu typowi do początku następnej tury, z wyłączeniem akcji darmowych.",
+            kind: "reminder",
+            note: "Możesz powtórzyć jeden typ akcji w turze; potem ten typ ma −10 do sukcesu do początku następnej tury (bez akcji darmowych).",
           },
         ],
       },
@@ -513,10 +507,11 @@ const data: SchoolFile = {
       page: 298,
       text: "Obrażenia zdolności „Pokuta” rosną do 1d8+1/20 SPT.\n\n### Awanse (6)\n\nObrażenie zdolności „Pokuta” rosną do 1d10+1/20 SPT.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Pokuta zadaje 1d8+1/20 SPT obrażeń, a od 6 Awansów 1d10+1/20 SPT.",
+            kind: "abilityNote",
+            abilityIds: ["ability:dyscyplina:pokuta"],
+            note: "obrażenia rosną do 1d8+1/20 SPT, od Awansów (6) do 1d10+1/20 SPT",
           },
         ],
       },
@@ -567,21 +562,20 @@ const data: SchoolFile = {
       page: 299,
       text: "Gdy zniszczona zostanie [[osłona|keyword:oslona]] zapewniona przez „Słowo Mocy: Tarcza” lub „Słowo Mocy: Bariera”, Kapłan odzyskuje ładunek „Kontroli” (maksymalnie 5). Kiedy Kapłan posiądzie 5 ładunków „Kontroli”, będzie mógł je zużyć, by przerzucić swój dowolny rzut.",
       combat: {
-        counters: [
+        counters: [{ id: "kontrola", name: "Kontrola", max: 5 }],
+        triggers: [
           {
-            id: "kontrola",
-            name: "Kontrola",
-            max: 5,
-          },
-        ],
-        pending: [
-          {
-            need: "trigger",
-            note: "Po zniszczeniu Osłony z Tarczy lub Bariery dodaj 1 Kontrolę.",
+            on: "manual",
+            label: "Zniszczona Osłona Tarczy lub Bariery",
+            gain: [{ pool: { counter: "kontrola" }, amount: 1 }],
           },
           {
-            need: "counter",
-            note: "Wydaj 5 Kontroli na dowolny własny przerzut.",
+            on: "manual",
+            label: "Przerzut za 5 Kontroli",
+            when: [
+              { kind: "poolAtLeast", pool: { counter: "kontrola" }, amount: 5 },
+            ],
+            gain: [{ pool: { counter: "kontrola" }, amount: -5 }],
           },
         ],
       },

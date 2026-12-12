@@ -170,10 +170,21 @@ const data: RaceFile = {
           page: 27,
           text: "Krwawy elf kradnie celowi część siły życiowej. Zadaje celowi 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i przywraca sobie Energię o tej samej wartości. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 j.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Odzyskujesz tyle Energii, ile wyniosły obrażenia prawdziwe (1d6+2).",
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId:
+                    "ability:wysokie_elfy_krwawe_elfy_pakt_upadku:pakt_upadku",
+                },
+                gain: [{ pool: { resource: "energy" }, amount: "1d6+2" }],
+              },
+            ],
+            passive: [
+              {
+                kind: "reminder",
+                note: "Energii odzyskujesz tyle, ile zadałeś obrażeń prawdziwych: popraw rzut w powiadomieniu. Raz na godzinę.",
               },
             ],
           },
@@ -248,10 +259,21 @@ const data: RaceFile = {
           page: 27,
           text: "przywracasz sobie i wybranemu celowi 1d4+1 [[Życia|keyword:zycie]]. Regenerujesz tyle samo Energii. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Odzyskujesz 1d4+1 Życia i tyle samo Energii z tego samego rzutu.",
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId:
+                    "ability:wysokie_elfy_krwawe_elfy_laska_slonca:swiatlo_studni",
+                },
+                gain: [{ pool: { resource: "health" }, amount: "1d4+1" }],
+              },
+            ],
+            passive: [
+              {
+                kind: "reminder",
+                note: "Energii odzyskujesz tyle samo, ile Życia (ten sam rzut): dodaj ją sam. Raz na godzinę.",
               },
             ],
           },

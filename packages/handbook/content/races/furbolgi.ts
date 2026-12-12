@@ -144,15 +144,18 @@ const data: RaceFile = {
       page: 44,
       text: "jeśli w ciągu tury zużyłeś przynajmniej 3 Energii / Gniewu, zyskujesz na jej koniec 1 Odporności na Magię do końca swojej następnej tury. Raz na dzień, może wyzwolić z siebie okrzyk, który zwiększy [[Pancerz|keyword:pancerz]] wszystkich twoich sojuszników [nie twój] o +1 do początku twojej kolejnej tury.",
       combat: {
-        pending: [
-          {
-            need: "buff",
-            note: "Podczas działania efektu +1 Odporności na Magię.",
-          },
-        ],
         effect: {
           kind: "buff",
-          bonuses: [],
+          bonuses: [
+            {
+              kind: "stat",
+              grant: {
+                kind: "derivedStat",
+                stat: "magicResistance",
+                amount: 1,
+              },
+            },
+          ],
           noManualExit: true,
           duration: { turns: 2 },
         },

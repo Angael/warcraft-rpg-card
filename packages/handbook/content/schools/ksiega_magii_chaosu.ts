@@ -227,9 +227,9 @@ const data: SchoolFile = {
         triggers: [
           { on: "use", scope: { kind: "abilities" }, startsEffect: true },
         ],
-        pending: [
+        passive: [
           {
-            need: "scopedBonus",
+            kind: "reminder",
             note: "Bonus do obrażeń z cechy: broń dwuręczna 1/10 STA, jednoręczna 1/20 AGY (zamiast poprzedniego).",
           },
         ],
@@ -244,10 +244,10 @@ const data: SchoolFile = {
       page: 411,
       text: "Podczas wykonywania „Szarży”, masz możliwość użyć jednej zdolności (o czasie rzucania 0,5 tury) jako akcji darmowej z podwojonym kosztem Energii. Szansa na sukces tej zdolności, spada o 20.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "custom",
-            note: "Podczas Szarży jedna zdolność o czasie rzucania 0,5 tury jako akcja darmowa, za podwojony koszt Energii i z −20 do szansy.",
+            kind: "reminder",
+            note: "Podczas Szarży jedna zdolność o czasie rzucania 0,5 tury jako akcja darmowa, za podwójny koszt Energii i z −20 do szansy.",
           },
         ],
       },
@@ -352,6 +352,10 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Z Władcą Bestii: towarzysz ma +5 maksymalnego Życia, a po Szarży lub Biegu dostaje dodatkową reakcję do swojej następnej tury.",
           },
+          {
+            kind: "reminder",
+            note: "Ze Strzelcem wyborowym: krytyk strzału podstawowego skraca kolejne Celowanie o 0,5 tury (kumuluje się).",
+          },
         ],
         pending: [
           {
@@ -365,10 +369,6 @@ const data: SchoolFile = {
           {
             need: "buff",
             note: "Z Postrachem Wirującej Otchłani: na początku walki za 3 Energii +4 Szybkości na czas walki.",
-          },
-          {
-            need: "trigger",
-            note: "Ze Strzelcem wyborowym: krytyk strzału podstawowego skraca kolejne Celowanie o 0,5 tury (kumuluje się).",
           },
         ],
       },
@@ -409,15 +409,15 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Z Władcą Bestii: towarzysz w Zwierzęcej Formie Demona ma +2 Pancerza i ruchy +1/+2/+2.",
           },
+          {
+            kind: "reminder",
+            note: "Z Postrachem Wirującej Otchłani, w Formie Demona: Ruch, Szarża lub Bieg dają dodatkową reakcję do początku następnej tury.",
+          },
         ],
         pending: [
           {
             need: "conditionalBonus",
             note: "W Formie Demona, zależnie od talentu 10. poziomu: Mistrzostwo Zniszczenia +2 obrażeń zdolności i +2% krytyka; Mistrzostwo Cierpienia +1d4 Pancerza zamiast +1 i bez kosztu Kondycji wejścia; Strzelec wyborowy +2 zasięgu i obrażeń strzału podstawowego.",
-          },
-          {
-            need: "trigger",
-            note: "Z Postrachem Wirującej Otchłani, w Formie Demona: Ruch, Szarża lub Bieg dają dodatkową reakcję do początku następnej tury.",
           },
         ],
       },
@@ -456,10 +456,10 @@ const data: SchoolFile = {
             },
           ],
         },
-        pending: [
+        passive: [
           {
-            need: "custom",
-            note: "Pierwsza tura to przygotowanie (0,5 tury), obrażenia dopiero w kolejnych turach (aktywacja i podtrzymanie po 1 turze).",
+            kind: "reminder",
+            note: "Pierwsza tura to przygotowanie (0,5 tury); obrażenia dopiero w kolejnych turach.",
           },
         ],
       },
@@ -569,10 +569,17 @@ const data: SchoolFile = {
       page: 412,
       text: "W twojej Piersi płonie ogień Fel. Za każdym razem, kiedy otrzymujesz obrażenia, żywi się on twoim Życiem. Jeśli w ciągu walki utraciłeś 20 punktów Życia, wyzwalasz wokół siebie wybuch, który zadaje 1d6 [[prawdziwych|keyword:prawdziwe]] obrażeń wszystkim sąsiadom ([[rozbłysk|keyword:rozblysk]]) i regenerujesz 1d4-1 punktów Energii. Efekt może aktywować się wielokrotnie w ciągu walki.",
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Co 20 utraconych w walce punktów Życia: wybuch 1d6 obrażeń prawdziwych sąsiadom i odzysk 1d4-1 Energii; wielokrotnie w walce.",
+            on: "manual",
+            label: "Utracone kolejne 20 Życia",
+            gain: [{ pool: { resource: "energy" }, amount: "1d4-1" }],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Co 20 utraconych w walce punktów Życia: wybuch 1d6 obrażeń prawdziwych w sąsiadów.",
           },
         ],
       },

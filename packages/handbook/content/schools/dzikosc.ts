@@ -694,16 +694,15 @@ const data: SchoolFile = {
       text: "Otaczasz się [[osłoną|keyword:oslona]] z żywej kory. Otrzymujesz [[osłonę|keyword:oslona]] utrzymującą się przez maksymalnie 2 kolejne tury. Zdolności tej można użyć w turze obok innej zdolności. Można użyć tylko w zwierzęcej formie.",
       combat: {
         passive: [
+          { kind: "reminder", note: "Wymaga przebywania w zwierzęcej formie." },
           {
             kind: "reminder",
-            note: "Wymaga przebywania w zwierzęcej formie.",
+            note: "Można użyć obok innej zdolności w tej samej turze.",
           },
         ],
         effect: {
           kind: "buff",
-          duration: {
-            turns: 3,
-          },
+          duration: { turns: 3 },
           noManualExit: true,
           bonuses: [],
         },
@@ -711,10 +710,6 @@ const data: SchoolFile = {
           {
             need: "buff",
             note: "Osłona 1d6+1/20 SPT utrzymuje się przez najwyżej 2 kolejne tury.",
-          },
-          {
-            need: "custom",
-            note: "Tarczę Żywej Kory można użyć obok innej zdolności w tej samej turze.",
           },
         ],
       },

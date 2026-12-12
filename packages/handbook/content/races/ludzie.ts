@@ -152,17 +152,15 @@ const data: RaceFile = {
                   kind: "reminder",
                   note: "Działa na sojuszników: +10 do sukcesu kolejnej akcji w ich najbliższej turze, +2 do pierwszych obrażeń.",
                 },
+                {
+                  kind: "reminder",
+                  note: "+2 do pierwszych zadanych obrażeń, także gdy nie zada ich kolejna akcja.",
+                },
               ],
               consumedBy: { kind: "all" },
               noManualExit: true,
               target: "ally",
             },
-            pending: [
-              {
-                need: "buff",
-                note: "+2 do pierwszych zadanych własnych obrażeń niezależnie od tego, czy zada je kolejna akcja.",
-              },
-            ],
           },
           activation: "aktywna",
           fields: {
@@ -276,13 +274,18 @@ const data: RaceFile = {
           page: 21,
           text: "kiedy twoje [[Życie|keyword:zycie]] spadnie poniżej 1/3 wartości maksymalnej, otrzymujesz 1d6+2 Energii/ Gniewu, oraz +1 Odporności na Magię do końca walki. Może się aktywować raz na godzinę.",
           combat: {
-            pending: [
-              { need: "trigger", note: "Odzyskujesz 1d6+2 Energii / Gniewu." },
-              { need: "buff", note: "Do końca walki +1 Odporności na Magię." },
-            ],
             effect: {
               kind: "buff",
-              bonuses: [],
+              bonuses: [
+                {
+                  kind: "stat",
+                  grant: {
+                    kind: "derivedStat",
+                    stat: "magicResistance",
+                    amount: 1,
+                  },
+                },
+              ],
               noManualExit: true,
               duration: { fight: true },
             },
@@ -297,6 +300,13 @@ const data: RaceFile = {
                   },
                 ],
                 startsEffect: true,
+                gain: [
+                  {
+                    pool: { resource: "energy" },
+                    amount: "1d6+2",
+                    or: [{ resource: "rage" }],
+                  },
+                ],
               },
             ],
           },

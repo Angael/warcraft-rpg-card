@@ -326,15 +326,17 @@ const data: ClassFile = {
                   when: [{ kind: "judged", note: "Akcja ofensywna." }],
                 },
                 { kind: "critRange", scope: { kind: "all" }, amount: 2 },
+                {
+                  kind: "stat",
+                  grant: {
+                    kind: "derivedStat",
+                    stat: "magicResistance",
+                    amount: 1,
+                  },
+                },
               ],
             },
             triggers: [{ on: "fightStart", startsEffect: true }],
-            pending: [
-              {
-                need: "passive",
-                note: "Przez pierwsze 3 tury walki Odporność na Magię rośnie o 1.",
-              },
-            ],
           },
           classId: "class:mnich",
           level: 20,
@@ -502,13 +504,10 @@ const data: ClassFile = {
                   kind: "ability",
                   abilityId: "ability:gorzelnik:antalek",
                 },
-                gain: [{ pool: { resource: "stamina" }, amount: 1 }],
-              },
-            ],
-            pending: [
-              {
-                need: "trigger",
-                note: "Użycie Antałka przywraca 1d6 brakującego Życia.",
+                gain: [
+                  { pool: { resource: "stamina" }, amount: 1 },
+                  { pool: { resource: "health" }, amount: "1d6" },
+                ],
               },
             ],
           },

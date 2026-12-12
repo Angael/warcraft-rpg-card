@@ -145,10 +145,20 @@ const data: ClassFile = {
           page: 329,
           text: "Orzeźwienia można teraz użyć raz na 5 tur, ale przywraca Energię zarówno sojusznikowi, jak i rzucającemu Druidowi. Usuwa koszt Energii tej zdolności.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Orzeźwienie przywraca rzucającemu tyle Energii co sojusznikowi (1d4 przed innymi modyfikacjami).",
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:odnowienie:orzezwienie",
+                },
+                gain: [{ pool: { resource: "energy" }, amount: "1d4" }],
+              },
+            ],
+            passive: [
+              {
+                kind: "reminder",
+                note: "Odzyskujesz tyle Energii, ile przywróciłeś sojusznikowi: popraw rzut w powiadomieniu.",
               },
             ],
           },
@@ -432,10 +442,16 @@ const data: ClassFile = {
           page: 329,
           text: "–Księżycowy Ogień przywraca rzucającemu 1d4+1/20 SPT punkty Życia.",
           combat: {
-            pending: [
+            triggers: [
               {
-                need: "trigger",
-                note: "Księżycowy Ogień przywraca rzucającemu 1d4+1/20 SPT Życia.",
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:rownowaga:ksiezycowy_ogien",
+                },
+                gain: [
+                  { pool: { resource: "health" }, amount: "1d4+1/20 SPT" },
+                ],
               },
             ],
           },
@@ -592,10 +608,11 @@ const data: ClassFile = {
           page: 329,
           text: "„Dzika Regeneracja” staje się typem „stan”, trwającym do momentu utraty przytomności lub wyjścia z formy zwierzęcej. Usuwa koszt Energii zdolności.",
           combat: {
-            pending: [
+            passive: [
               {
-                need: "modifiesOther",
-                note: "Dzika Regeneracja staje się stanem do utraty przytomności lub wyjścia z formy zwierzęcej.",
+                kind: "abilityNote",
+                abilityIds: ["ability:dzikosc:dzika_regeneracja"],
+                note: "staje się stanem trwającym do utraty przytomności lub wyjścia z formy zwierzęcej",
               },
             ],
           },

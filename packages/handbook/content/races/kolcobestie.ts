@@ -87,10 +87,15 @@ const data: RaceFile = {
       page: 47,
       text: "zwiększa Odporność na Magię o 1. Kiedy istota ma poniżej 1/3 maksymalnego [[Życia|keyword:zycie]], jej szansa na sukces akcji ofensywnych rośnie o 5.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "conditionalBonus",
-            note: "Poniżej 1/3 Życia +5 do szansy powodzenia akcji ofensywnych.",
+            kind: "chance",
+            scope: { kind: "all" },
+            amount: 5,
+            when: [
+              { kind: "healthBelowPercent", percent: 33.333333333333336 },
+              { kind: "judged", note: "Tylko akcje ofensywne." },
+            ],
           },
         ],
       },

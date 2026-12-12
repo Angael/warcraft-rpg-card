@@ -591,11 +591,9 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Pozostałe akcje ofensywne rzucającego zadają przeklętemu celowi +1 obrażeń.",
           },
-        ],
-        pending: [
           {
-            need: "custom",
-            note: "Słowo Cienia: Ból można użyć obok innej akcji typu „Zdolność” w turze.",
+            kind: "reminder",
+            note: "Można użyć obok innej akcji typu „Zdolność” w turze.",
           },
         ],
       },
@@ -835,23 +833,19 @@ const data: SchoolFile = {
       combat: {
         effect: {
           kind: "buff",
-          duration: {
-            turns: 3,
-          },
+          duration: { turns: 3 },
           noManualExit: true,
           bonuses: [
             {
               kind: "reminder",
               note: "Nie blokujesz przejścia przez pole i możesz przechodzić przez przestrzenie 2 razy mniejsze.",
             },
+            {
+              kind: "reminder",
+              note: "Otrzymujesz 25% obrażeń; nie możesz używać zdolności ani wykonywać akcji ofensywnych.",
+            },
           ],
         },
-        pending: [
-          {
-            need: "buff",
-            note: "Przez tę i 2 kolejne tury otrzymujesz 25% obrażeń i nie możesz używać zdolności ani wykonywać akcji ofensywnych.",
-          },
-        ],
       },
       activation: "aktywna",
       circle: 3,
@@ -895,10 +889,6 @@ const data: SchoolFile = {
             note: "W Formie Cienia Ochrona (15). Od 9 Awansów wejście darmowe, wyjście 0,5 tury.",
           },
           {
-            need: "modifiesOther",
-            note: "Od 3 Awansów podtrzymuj Zanikanie za zwykły koszt Energii bez wychodzenia z Ukrycia.",
-          },
-          {
             need: "trigger",
             note: "Od 6 Awansów zadanie obrażeń w formie przywraca 1d4-1+1/25 Szaleństwa punktów Życia, maksymalnie raz na turę.",
           },
@@ -921,6 +911,11 @@ const data: SchoolFile = {
             when: [
               { kind: "effectActive", entryId: "ability:cien:forma_cienia" },
             ],
+          },
+          {
+            kind: "abilityNote",
+            abilityIds: ["ability:cien:zanikanie"],
+            note: "Awanse (3): w Formie Cienia podtrzymujesz je za zwykły koszt Energii bez wychodzenia z Ukrycia",
           },
         ],
       },
@@ -998,11 +993,10 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Przy Uderzeniu Umysłu można wybrać efekt po nieudanej Koncentracji celu z karą −10 i pominąć zadawanie obrażeń.",
           },
-        ],
-        pending: [
           {
-            need: "modifiesOther",
-            note: "Kość obrażeń Uderzenia Umysłu rośnie z d6 do d8.",
+            kind: "abilityNote",
+            abilityIds: ["ability:cien:uderzenie_umyslu"],
+            note: "kość obrażeń rośnie z d6 do d8",
           },
         ],
       },

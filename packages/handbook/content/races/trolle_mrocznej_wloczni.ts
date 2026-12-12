@@ -61,10 +61,17 @@ const data: RaceFile = {
       page: 32,
       text: "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punkty [[Życia|keyword:zycie]] (1d2-1 jeśli troll jest nieprzytomny).",
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Na końcu tury, jeśli jesteś ranny i bez obrażeń w tej oraz poprzedniej turze, odzyskujesz 1d4-1 Życia (1d2-1 bez przytomności).",
+            on: "manual",
+            label: "Koniec tury bez obrażeń",
+            gain: [{ pool: { resource: "health" }, amount: "1d4-1" }],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Tylko gdy jesteś ranny i nie otrzymałeś obrażeń w tej ani ostatniej turze, na końcu tury. Nieprzytomny: 1d2-1 zamiast 1d4-1.",
           },
         ],
       },

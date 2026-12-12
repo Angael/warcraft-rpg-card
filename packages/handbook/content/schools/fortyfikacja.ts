@@ -246,14 +246,21 @@ const data: SchoolFile = {
       page: 396,
       text: "Ataki podstawowe wyprowadzone przy użyciu broni dwuręcznej do walki w zwarciu zadają od teraz obrażenia równe 1d12+1/10 STR. Kiedy postać trafia [[atakiem podstawowym|keyword:atak_podstawowy]] lub „Ciosem Technicznym” z wykorzystaniem broni dwuręcznej (wykonano rzut na obrażenia), może wydać 2 punkty Energii, by skrócić czas rzucania kolejnej zdolności typu pocisk lub [[natychmiastowe|keyword:natychmiastowe]] o 0,5 tury.",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "scopedBonus",
+            kind: "reminder",
             note: "Atak podstawowy bronią dwuręczną do zwarcia zadaje 1d12+1/10 STR zamiast obrażeń broni.",
           },
           {
-            need: "trigger",
-            note: "Po trafieniu bronią dwuręczną atakiem podstawowym lub Ciosem Technicznym można wydać 2 Energii, by skrócić kolejny pocisk lub zdolność natychmiastową o 0,5 tury.",
+            kind: "reminder",
+            note: "Po trafieniu bronią dwuręczną atakiem podstawowym lub Ciosem Technicznym: za 2 Energii kolejny pocisk lub zdolność natychmiastowa krótsze o 0,5 tury.",
+          },
+        ],
+        triggers: [
+          {
+            on: "manual",
+            label: "Skróć kolejny pocisk (2 Energii)",
+            gain: [{ pool: { resource: "energy" }, amount: -2 }],
           },
         ],
       },
@@ -416,10 +423,17 @@ const data: SchoolFile = {
       page: 397,
       text: "Po sukcesie akcji „blok” postać może wybrać, by zregenerować 1 punkt Energii lub 1 punkt Kondycji.",
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Po udanym Bloku odzyskaj według wyboru 1 Energii albo 1 Kondycji.",
+            on: "manual",
+            label: "Udany Blok",
+            gain: [
+              {
+                pool: { resource: "energy" },
+                amount: 1,
+                or: [{ resource: "stamina" }],
+              },
+            ],
           },
         ],
       },
@@ -439,9 +453,12 @@ const data: SchoolFile = {
             need: "conditionalBonus",
             note: "Progi Energii 100%, ≥67%, >33% i <67%, ≤33% zmieniają ruch, obrażenia, osłonę, zasięg, szanse i koszty, w tym −1 Energii do Genialnego Strzału i Ciosu Technicznego w środkowym trybie.",
           },
+        ],
+        triggers: [
           {
-            need: "renewal",
-            note: "Przy Energii ≤33% odzyskaj 1d4+1 Energii na koniec tury.",
+            on: "manual",
+            label: "Koniec tury przy ≤33% Energii",
+            gain: [{ pool: { resource: "energy" }, amount: "1d4+1" }],
           },
         ],
       },

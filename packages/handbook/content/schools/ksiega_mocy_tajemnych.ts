@@ -90,10 +90,11 @@ const data: SchoolFile = {
       page: 379,
       text: "Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 1 punkt Energii.",
       combat: {
-        pending: [
+        triggers: [
           {
-            need: "trigger",
-            note: "Co najmniej 2 trafione pociski z rzutem na obrażenia przywracają 1 Energii.",
+            on: "manual",
+            label: "Trafiły 2 pociski",
+            gain: [{ pool: { resource: "energy" }, amount: 1 }],
           },
         ],
       },
@@ -714,16 +715,17 @@ const data: SchoolFile = {
       puCost: 3,
       requirements: ["zdolność „Tajemne pociski”"],
       combat: {
-        pending: [
-          {
-            need: "trigger",
-            note: "Każdy trafiony z 3 pocisków przywraca 2 Energii.",
-          },
-        ],
         passive: [
           {
             kind: "reminder",
             note: "Tajemne Pociski i Większe Tajemne Pociski liczą Pancerz celu co najmniej 4 jako 3.",
+          },
+        ],
+        triggers: [
+          {
+            on: "manual",
+            label: "Trafiony pocisk",
+            gain: [{ pool: { resource: "energy" }, amount: 2 }],
           },
         ],
       },
@@ -944,10 +946,11 @@ const data: SchoolFile = {
       puCost: 0,
       requirements: ["zdolność „Portal”, >/= 60 INT, poziom >/= 20"],
       combat: {
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "Portal Stopnia 4: otwarcie za 13 Energii i 3 Kryształy Magiczne, potem 4 Energii za istotę; zasięg międzyplanetarny lub międzywymiarowy, test −30.",
+            kind: "abilityNote",
+            abilityIds: ["ability:ksiega_mocy_tajemnych:portal"],
+            note: "Stopień 4: otwarcie za 13 Energii i 3 Kryształy Magiczne, potem 4 Energii za istotę; zasięg międzyplanetarny lub międzywymiarowy, test −30",
           },
         ],
       },

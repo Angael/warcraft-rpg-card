@@ -105,20 +105,17 @@ const data: SchoolFile = {
       text: "Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury. Trafienie wroga atakiem podstawowym [jeśli wykonano rzut na obrażenia] skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji [[reakcji|keyword:reakcja_2]] celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje.",
       combat: {
         passive: [
-          {
-            kind: "reminder",
-            note: "Wymaga co najmniej jednej wolnej ręki.",
-          },
+          { kind: "reminder", note: "Wymaga co najmniej jednej wolnej ręki." },
           {
             kind: "reminder",
             note: "Jeżeli cel zniweczy atak blokiem lub reakcją, nieudany atak liczy się jako „Inne” i nie podlega limitowi użycia.",
           },
+          {
+            kind: "reminder",
+            note: "Trafienie atakiem podstawowym skraca odnowienie Ognistej Pięści o 1 turę (z bazowych 4).",
+          },
         ],
         pending: [
-          {
-            need: "modifiesOther",
-            note: "Po trafieniu atakiem podstawowym skróć odnowienie Ognistej Pięści o 1 turę z bazowych 4.",
-          },
           {
             need: "custom",
             note: "Po niepowodzeniu rzutu akcja liczy się jako „Inne” i nie podlega limitowi użycia.",
@@ -163,12 +160,7 @@ const data: SchoolFile = {
             note: "Turlanie generuje ataki okazji. Przy Powaleniu stosuj połowę zasięgu.",
           },
         ],
-        pending: [
-          {
-            need: "custom",
-            note: "Maksymalnie 3 użycia na turę.",
-          },
-        ],
+        uses: { per: "turn", count: 3 },
       },
       activation: "aktywna",
       fields: {
@@ -226,13 +218,8 @@ const data: SchoolFile = {
               note: "Krytyk wzmocnionego ataku pozwala wyprowadzić 2 szybkie ataki podstawowe w ten sam cel, każdy z karą −30, nawet jeśli cel zniweczył krytyk.",
             },
           ],
+          consumedBy: { kind: "basicAttack" },
         },
-        pending: [
-          {
-            need: "buff",
-            note: "Zużyj wzmocnienie tylko przy ataku podstawowym mieczem, toporem lub bronią drzewcową.",
-          },
-        ],
       },
       activation: "aktywna",
       circle: 1,
@@ -620,6 +607,10 @@ const data: SchoolFile = {
             kind: "reminder",
             note: "Światło: atak podstawowy oznacza cel; akcje ofensywne sojuszników przeciw niemu mają +10 do sukcesu. Obrażenia od innej istoty detonują znacznik za d4 prawdziwych obrażeń.",
           },
+          {
+            kind: "reminder",
+            note: "Esencja Wody: krytyk ataku podstawowego przywraca 2 Energii (dodaj sam albo przyciskiem, jeśli wybrałeś Wodę).",
+          },
         ],
         pending: [
           {
@@ -627,12 +618,15 @@ const data: SchoolFile = {
             note: "Esencja Cienia: +5 do ataku podstawowego połączoną bronią lub bez broni. Ogień: +d4 obrażeń przy pierwszym trafieniu atakiem podstawowym w turze.",
           },
           {
-            need: "trigger",
-            note: "Esencja Wody: +2 Energii przy krytyku ataku podstawowego.",
-          },
-          {
             need: "custom",
             note: "Esencja Wiatru: Celowanie darmowe raz na turę. Esencja Ziemi: 96–100 bez Pecha, nadal porażka.",
+          },
+        ],
+        triggers: [
+          {
+            on: "manual",
+            label: "Woda: krytyk ataku",
+            gain: [{ pool: { resource: "energy" }, amount: 2 }],
           },
         ],
       },
@@ -647,10 +641,10 @@ const data: SchoolFile = {
       page: 307,
       text: "Wszystkie zdolności, które zadają obrażenia, mogą wywołać trafienie krytyczne [nie działa w przypadku zdolności zapewnianych przez przedmioty]. Zdolności typu „grad” nie zadają 150% obrażeń w przypadku trafienia krytycznego, a zamiast tego powodują wyprowadzenie jednego dodatkowego ciosu z serii – może być nadliczbowy [np. zdolność „grad (4)” może wyprowadzić 5 instancji obrażeń].",
       combat: {
-        pending: [
+        passive: [
           {
-            need: "scopedBonus",
-            note: "Zdolności zadające obrażenia mogą trafić krytycznie z wyłączeniem zdolności z przedmiotów. Grad daje 1 dodatkowy cios zamiast 150% obrażeń.",
+            kind: "reminder",
+            note: "Zdolności zadające obrażenia mogą trafić krytycznie (poza zdolnościami z przedmiotów); Grad zamiast 150% obrażeń daje 1 dodatkowy cios.",
           },
         ],
       },
@@ -678,10 +672,10 @@ const data: SchoolFile = {
             },
           ],
         },
-        pending: [
+        passive: [
           {
-            need: "buff",
-            note: "Przez 2 tury włącznie z obecną można powtarzać akcje tego samego typu.",
+            kind: "reminder",
+            note: "Przez 2 tury (z obecną) możesz powtarzać akcje tego samego typu.",
           },
         ],
       },
@@ -723,9 +717,7 @@ const data: SchoolFile = {
       combat: {
         effect: {
           kind: "buff",
-          duration: {
-            turns: 3,
-          },
+          duration: { turns: 3 },
           noManualExit: true,
           bonuses: [
             {
@@ -734,10 +726,11 @@ const data: SchoolFile = {
             },
           ],
         },
-        pending: [
+        passive: [
           {
-            need: "modifiesOther",
-            note: "W trakcie 3 tur działania krytyk ofensywny skraca odnowienie Ognistej Pięści o dodatkową 1 turę.",
+            kind: "abilityNote",
+            abilityIds: ["ability:chodzacy_po_wietrze:ognista_piesc"],
+            note: "przez 3 tury Złamania Limitu krytyk ofensywny skraca odnowienie o dodatkową 1 turę",
           },
         ],
       },

@@ -157,14 +157,36 @@ const data: RaceFile = {
           combat: {
             effect: {
               kind: "buff",
-              bonuses: [],
+              bonuses: [
+                {
+                  kind: "stat",
+                  grant: {
+                    kind: "derivedStat",
+                    stat: "magicResistance",
+                    amount: 5,
+                  },
+                },
+              ],
               noManualExit: true,
               triggers: [{ on: "turnStart", endsEffect: true }],
             },
-            pending: [
-              { need: "trigger", note: "Użycie daje 1d6+2 Energii / Gniewu." },
-              { need: "buff", note: "+5 Odporności na Magię." },
+            triggers: [
+              {
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:orkowie_orkowie_maghar:ochrona_przodkow",
+                },
+                gain: [
+                  {
+                    pool: { resource: "energy" },
+                    amount: "1d6+2",
+                    or: [{ resource: "rage" }],
+                  },
+                ],
+              },
             ],
+            passive: [{ kind: "reminder", note: "Można użyć raz na godzinę." }],
           },
           fields: {
             Typ: "Inne",
