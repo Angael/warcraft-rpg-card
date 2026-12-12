@@ -27,6 +27,14 @@ const data: SchoolFile = {
       },
       puCost: 0,
       requirements: ["INT >= 30 + zdolność „Kula Ognia” lub INT >= 40"],
+      combat: {
+        ways: [
+          { id: "gaszenie", label: "Przygaszenie lub zgaszenie" },
+          { id: "rozprzestrzenienie", label: "Rozprzestrzenienie o 1 j." },
+          { id: "rozblysk", label: "Rozbłysk" },
+          { id: "zaplon", label: "Zapalenie paliwa" },
+        ],
+      },
       mechanics: {
         cost: [],
         range: {
@@ -48,6 +56,13 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 0,
       requirements: ["INT >= 30 + zdolność „Lodowy Pocisk” lub INT >=40"],
+      combat: {
+        ways: [
+          { id: "temperatura", label: "Zmiana temperatury o 10 stopni" },
+          { id: "rozstapienie", label: "Rozstąpienie wody" },
+          { id: "skraplanie", label: "Skraplanie" },
+        ],
+      },
       fields: {
         Typ: "natychmiastowe",
         "Czas rzucania": "1 tura",
@@ -88,6 +103,13 @@ const data: SchoolFile = {
       },
       puCost: 0,
       requirements: ["umiejętność zaawansowana Sztuka Magiczna (3)"],
+      combat: {
+        ways: [
+          { id: "podmuch", label: "Podmuch" },
+          { id: "wicher", label: "Odepchnięcie o 1 j." },
+          { id: "zmiana", label: "Osłabienie lub zmiana kierunku wiatru" },
+        ],
+      },
       mechanics: {
         cost: [
           {
@@ -122,6 +144,7 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["INT >= 30, umiejętność podstawowa Mistycyzm (3)"],
+      combat: {},
       requirementRules: [
         [
           {
@@ -147,6 +170,7 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["INT >= 35, umiejętność podstawowa Rękodzielnictwo (2)"],
+      combat: {},
       requirementRules: [
         [
           {
@@ -168,6 +192,25 @@ const data: SchoolFile = {
       name: "Lewitacja",
       page: 370,
       text: "Dotykasz chętną istotę (lub obiekt nieożywiony o masie do 2xINT) sprawiając, że będzie ona unosiła się do 2 metrów nad powierzchnią ziemi przez okres do 2 minut [Mag może wcześniej zakończyć ten efekt]. W razie upadku z wysokości, powoduje wyhamowanie i brak otrzymania obrażeń (musi być czas na rzucenie zaklęcia w trakcie upadku). Można użyć na sobie. Mag może poświęcić 0,5 tury, aby poruszyć osobą/obiektem z prędkością 1/20 INT j. na turę. Można kontrolować na raz 1/10 INT zaklęć „Lewitacji”. Postać unosząca się nad ziemią, nie może wykonywać akcji ofensywnych.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 2 },
+          bonuses: [
+            { kind: "renewal", resource: "energy", stop: true },
+            {
+              kind: "reminder",
+              note: "Unosząca się postać nie może atakować. Przemieszczenie celu o 1/20 INT j. zajmuje 0,5 tury.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Jednocześnie do 1/10 INT Lewitacji z osobnymi czasami trwania i wspólną blokadą regeneracji Maga.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -196,6 +239,14 @@ const data: SchoolFile = {
       name: "Rozproszenie",
       page: 370,
       text: "Mag skupia się na mocy otaczającej daną istotę i próbuje ją rozproszyć. Wysyła magiczny pocisk, który nie zadaje obrażeń, ale niszczy czary otaczające cel. Pocisk może usunąć w ten sposób pozytywny efekt magiczny wzmacniający cel lub negatywny efekt z sojusznika. Można użyć w 1 turze obok innego zaklęcia.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Możesz użyć w tej samej turze co inne zaklęcie.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -231,6 +282,19 @@ const data: SchoolFile = {
       name: "Iluzja",
       page: 371,
       text: "Wytwarzasz iluzoryczny obiekt o rozmiarach do 1/20 INT metra3. Iluzja nie może się przemieszczać ani wydawać dźwięków. Iluzja utrzymuje się do 1/10 INT godzin lub do momentu wyłączenia Iluzji przez Maga, jego zaśnięcia, utraty przytomności bądź śmierci. Przez ten czas zatrzymana jest regeneracja Energii maga.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            { kind: "renewal", resource: "energy", stop: true },
+            {
+              kind: "reminder",
+              note: "Iluzja znika przy zaśnięciu, utracie przytomności lub śmierci Maga.",
+            },
+          ],
+        },
+        pending: [{ need: "buff", note: "Iluzja trwa do 1/10 INT godzin." }],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -268,6 +332,14 @@ const data: SchoolFile = {
       name: "Zaklinanie",
       page: 371,
       text: "Otrzymujesz dostęp do Księgi Zaklinania. Otrzymujesz zdolność pasywną „Odczarowanie” z tejże księgi.",
+      combat: {},
+      grants: [
+        { kind: "schoolAccess", schoolId: "abilitySchool:ksiega_zaklinania" },
+        {
+          kind: "ability",
+          abilityId: "ability:ksiega_zaklinania:odczarowanie",
+        },
+      ],
       circle: 1,
       activation: "pasywna",
     },
@@ -277,6 +349,13 @@ const data: SchoolFile = {
       name: "Wyczarowanie Jedzenia",
       page: 371,
       text: "Skupiasz otaczającą cię magię, by wytworzyć 1/15 INT jednodniowych porcji prowiantu. Może przyjąć dowolną formę wysnutą przez wyobraźnię Maga. Najczęściej nie jest to wykwintne danie, jednak jest pożywne. By ocenić jakość wytworzonego prowiantu, możesz wykonać test UM+10 i ocenić stopnie sukcesu bądź porażki.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 10 },
+          bonuses: [{ kind: "renewal", resource: "energy", stop: true }],
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -310,6 +389,19 @@ const data: SchoolFile = {
       name: "Wyczarowanie Napoju",
       page: 371,
       text: "Skupiasz otaczającą cię magię na pustym naczyniu (do 10 litrów), by wypełniło się czystą wodą pitną.\n\n### Awanse (5)\n\nMożesz stworzyć bardziej wytworne napoje jak np. leżakowane wino czy orzeźwiający sok. Wypicie wytwornego napoju zapewnia +5 do szans na [[umiejętności podstawowe|rule:umiejetnosci:basic]] na kolejne 20 minut.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 10 },
+          bonuses: [
+            { kind: "renewal", resource: "energy", stop: true },
+            {
+              kind: "reminder",
+              note: "Po 5 awansach wytworny napój daje pijącemu +5 do umiejętności podstawowych na 20 minut.",
+            },
+          ],
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -338,6 +430,14 @@ const data: SchoolFile = {
       name: "Plecak bez dna",
       page: 371,
       text: "Możesz chować przedmioty w swoim ekwipunku w ponadwymiarowej, magicznej przestrzeni, o ile zmieszczą się w twoim plecaku. Możesz w ten sposób unieść przedmioty nie licząc ich do swojego maksymalnego obciążenia, kosztem maksymalnej energii. Każda uniesiona tym sposobem 1 j. obciążenia zmniejsza maksymalną energię maga o 3.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Za każdą 1 j. pominiętego Obciążenia zmniejsz maksymalną Energię o 3.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -347,6 +447,14 @@ const data: SchoolFile = {
       name: "Świetlik",
       page: 371,
       text: "Tworzysz kulę Światła, która oświetla obszar w zasięgu 3 j. od źródła. Świetlik zajmuje 1 j. , jest rozmiaru małego i może być przemieszczany przez maga (jednokrotnie w turze jako darmowa akcja).",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Raz na turę możesz przemieścić Świetlik za darmo.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -382,6 +490,7 @@ const data: SchoolFile = {
       name: "Ukazanie Myśli",
       page: 371,
       text: "Zyskujesz możliwość ukazania swoich myśli w formie hologramu z energii magicznej [ma barwę odpowiednią dla typu energii używanej przez rzucającego]. Obraz znika, kiedy rzucający przestanie się na nim skupiać.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -412,6 +521,16 @@ const data: SchoolFile = {
       name: "Utworzenie Kryształów Komunikacji",
       page: 372,
       text: "Umożliwia utworzenie pary związanych ze sobą kryształów. Kryształ pozwala na przesyłanie myślą wiadomości, które będą możliwe do odczytu przy użyciu drugiego z kryształów. Wiadomości wysłane przez kryształ będą możliwe do odczytu przez dobę, po czym z niego znikną. Przesył wiadomości jest natychmiastowy. Do odczytu wiadomości wymagana jest [[Sztuka Magiczna|skill:sztuka_magiczna]] (1), ale do wysłania potrzebna jest Sztuka Magiczna (2).",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 120 },
+          bonuses: [{ kind: "renewal", resource: "energy", stop: true }],
+        },
+        pending: [
+          { need: "missingCost", note: "Potrzebne 2 kryształy magiczne." },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -433,6 +552,19 @@ const data: SchoolFile = {
       name: "Utworzenie Kryształu Many",
       page: 372,
       text: "Możesz przemienić Pył Magiczny na specjalny kryształ. Użycie Kryształu zużywa go i przywraca istocie używającej 1d4+2 Energii. Użycie kryształu zajmuje 0,5 tury i może być wykonane przez każdą istotę ze Sztuką Magiczną na poziomie 1 lub wyższym. Przerwanie wytwarzania w trakcie powoduje utratę Magicznego Pyłu.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 5 },
+          bonuses: [
+            { kind: "renewal", resource: "energy", stop: true },
+            {
+              kind: "reminder",
+              note: "Przerwanie tworzenia niszczy Pył Magiczny. Użycie kryształu zajmuje 0,5 tury i przywraca 1d4+2 Energii.",
+            },
+          ],
+        },
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -458,6 +590,20 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["zdolność „Iluzja”, INT >= 50"],
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Iluzja zyskuje 4 zastosowania. Lustrzane Odbicia kosztują o 2 Energii więcej i trwają do 2+1/20 INT tur.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "MG ocenia premię do Odgrywania i Występów przy przebraniu lub Ukrycia przy kamuflażu (do 1/3 INT). Zmiana większej iluzji zajmuje 0,5 tury.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {

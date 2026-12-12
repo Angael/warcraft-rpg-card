@@ -20,6 +20,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["CHA >= 30"],
+      combat: {
+        pending: [
+          {
+            need: "custom",
+            note: "Raz na godzinę możesz przerzucić nieudany test Blefowania bez Punktu Przeznaczenia.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -36,6 +44,14 @@ const data: SchoolFile = {
       name: "Doskok",
       page: 264,
       text: "Możesz wykonać akcję „Szarża” do sprzymierzeńca. Zamiast atakować go, dajesz mu dodatkową akcję reakcji do początku jego kolejnej tury. Akcja ma 91% szansy na sukces. Istnieje 50% szansy na refundację 0,5 tury.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Szarża do sojusznika ma 91% szansy sukcesu. Zamiast ataku daje mu reakcję do początku jego tury. 50% szansy na zwrot 0,5 tury.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -45,6 +61,20 @@ const data: SchoolFile = {
       name: "Modlitwa Obrońcy",
       page: 264,
       text: "Nakłada na ciebie efekt „Wiernego Obrońcy”. Kiedy następnym razem otrzymasz obrażenia, efekt ten zniknie i uleczy Cię. Zdolność można użyć tylko na sobie. Efekt nie kumuluje się. Można użyć raz na turę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          triggers: [{ on: "damageTaken", endsEffect: true }],
+          bonuses: [],
+          noManualExit: true,
+        },
+        pending: [
+          {
+            need: "trigger",
+            note: "Przy następnych obrażeniach Wierny Obrońca przywraca 1d6+1/15 STA Życia.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -76,6 +106,7 @@ const data: SchoolFile = {
       name: "Obrońca Uciśnionych",
       page: 264,
       text: "Paladyn otacza się blaskiem sprawiedliwości i męczeństwa. Wszyscy wrogowie zostają sprowokowani na 3 tury (z karą do testu o wartości -10) lub do momentu opuszczenia przez którąś ze stron zwarcia. Można podjąć próbę użycia zdolności maksymalnie 1 raz na turę.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -108,6 +139,7 @@ const data: SchoolFile = {
       name: "Podstawy obrony",
       page: 264,
       text: "Umożliwia postaci prawidłowe korzystanie z tarczy.",
+      combat: {},
       circle: 1,
       activation: "pasywna",
     },
@@ -117,6 +149,20 @@ const data: SchoolFile = {
       name: "Przełamanie Ochrony",
       page: 264,
       text: "Wzmacniasz swój kolejny atak podstawowy. Będzie on o 10+1/5 SPT trudniejszy do zablokowania (blok, unik, parada i inne akcje reakcji). Porażka w rzucie na sukces zabiera cały koszt Energii.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 2 },
+          consumedBy: { kind: "basicAttack" },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Kolejny atak podstawowy jest o 10+1/5 SPT trudniejszy do zatrzymania reakcją.",
+            },
+          ],
+        },
+        onFail: "fullCost",
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -143,6 +189,9 @@ const data: SchoolFile = {
       name: "„Światło Mnie Broni!”",
       page: 264,
       text: "Zapewnia +1 odporności na magię.",
+      combat: {
+        pending: [{ need: "passive", note: "+1 do Odporności na Magię." }],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -152,6 +201,9 @@ const data: SchoolFile = {
       name: "Tarcza Światłości",
       page: 264,
       text: "Rzucasz swoją tarczą w wybranego wroga. Tarcza wiedziona mocą Światłości powraca po chwili do twojej ręki.",
+      combat: {
+        passive: [{ kind: "reminder", note: "Wymaga tarczy na wyposażeniu." }],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -190,6 +242,14 @@ const data: SchoolFile = {
       name: "Ustąpienie przed Prawdą",
       page: 264,
       text: "Akcja „Szarży” zakończona sukcesem, powoduje odepchnięcie wroga do tyłu o 1d3 j. (cel musi być duży albo mniejszy).",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Udana Szarża odpycha dużego lub mniejszego wroga o 1d3 j.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -199,6 +259,7 @@ const data: SchoolFile = {
       name: "Błogosławieństwo Wolności",
       page: 265,
       text: "Znosisz z wybranego celu [nie siebie] większość efektów kontroli tłumu [[[ogłuszenie|keyword:ogluszenie_x]], [[spowolnienie|keyword:spowolnienie_x_y]], [[strach|keyword:strach_x]], [[wyciszenie|keyword:wyciszenie_x]], [[spętanie|keyword:spetanie]]]. Dodatkowo cel ten otrzymuje odporność na te efekty do końca kolejnej tury Paladyna. Jeśli zdjęto z powodzeniem choć jeden negatywny efekt, cel otrzymuje również +10 bonusu szansy na reakcje na ów okres, jak również zostaje uzdrowiony o 1d4+1/20 CHA punktów Życia.",
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 1,
@@ -226,6 +287,14 @@ const data: SchoolFile = {
       name: "Dar Królów",
       page: 265,
       text: "Na początku walki wybierasz jednego ze swoich sprzymierzeńców (nie siebie). Zapewniasz mu bonus +5 do wszystkich cech. Utrata przytomności przez Paladyna przerywa efekt. Po odzyskaniu przytomności, Paladyn może (jako akcję darmową) ponownie wybrać cel tej zdolności.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Na początku walki wybierz sojusznika z premią +5 do wszystkich cech. Po utracie i odzyskaniu przytomności możesz wybrać ponownie za darmo.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -235,6 +304,7 @@ const data: SchoolFile = {
       name: "Konsekracja",
       page: 265,
       text: "Zadajesz [[prawdziwe|keyword:prawdziwe]] obrażenia wszystkim wrogom na obszarze.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -271,6 +341,7 @@ const data: SchoolFile = {
       name: "Młot Prawości",
       page: 265,
       text: "Wyprowadzasz we wroga uderzenie swoją bronią wzmocnioną Światłem. Zadaje celowi obrażenia. Jeśli cel otrzymał w przeciągu 2 ostatnich tur Paladyna obrażenia od Konsekracji, uderzenie to wyzwala dodatkową falę, która zadaje obrażenia [[prawdziwe|keyword:prawdziwe]] [natychmiastowe] wszystkim celom w stożku (obejmującym cel uderzenia) i sprawia, że muszą zdać test na „Koncentrację” albo zostaną wyciszeni. Dla określenia typu wykonywanej akcji jest to „uderzenie”. Można użyć nie częściej niż raz na 3 tury.",
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -305,6 +376,12 @@ const data: SchoolFile = {
       name: "Niezachwiana Wiara",
       page: 265,
       text: "Umacniasz swój pancerz przy pomocy Świętego Światła. Twój pancerz rośnie na okres 2+1/15 SPT tur.",
+      combat: {
+        effect: { kind: "buff", bonuses: [] },
+        pending: [
+          { need: "buff", note: "+1/20 CHA do Pancerza przez 2+1/15 SPT tur." },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -332,6 +409,38 @@ const data: SchoolFile = {
       name: "Niezachwiany obrońca",
       page: 265,
       text: "Jeżeli nie wykonałeś w turze żadnej akcji typu „ruch”, „szarża”, „bieg” lub zdolności typu „translokacja”, otrzymujesz ładunek „Niezachwianego obrońcy”. Kiedy zbierzesz 3 ładunki możesz je zużyć, by sprawić, że do początku kolejnej tury ty i sojusznicy przebywający w promieniu do 1,5 j. wokół Ciebie otrzymali +2 Pancerza. Jeśli sojusznik przestanie być z tobą w zwarciu, traci ten efekt.",
+      combat: {
+        counters: [{ id: "obronca", name: "Niezachwiany obrońca" }],
+        triggers: [
+          {
+            on: "turnEnd",
+            when: [
+              {
+                kind: "judged",
+                note: "W tej turze bez Ruchu, Szarży, Biegu i translokacji.",
+              },
+            ],
+            gain: [{ pool: { counter: "obronca" }, amount: 1 }],
+          },
+        ],
+        effect: {
+          kind: "buff",
+          duration: { turns: 1 },
+          bonuses: [
+            { kind: "stat", grant: { kind: "armor", amount: 2 } },
+            {
+              kind: "reminder",
+              note: "Sojusznicy do 1,5 j. także zyskują +2 Pancerza, dopóki pozostają w zwarciu z tobą.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "counter",
+            note: "Aktywacja premii do Pancerza kosztuje 3 ładunki Niezachwianego obrońcy.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 1,
@@ -346,6 +455,13 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Dar Królów”"],
+      combat: {
+        ways: [
+          { id: "ocalenie", label: "Dar Ocalenia" },
+          { id: "madrosc", label: "Dar Mądrości" },
+          { id: "moc", label: "Dar Mocy" },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -361,6 +477,17 @@ const data: SchoolFile = {
       name: "Niezłamany Duch",
       page: 266,
       text: "Święty wojownik całkowicie powierza swój los Światłości. Nie boi się już niczego. Automatycznie zdaje wszystkie testy na [[Strach|keyword:strach_x]]. Dodatkowo kiedy twoje Życie ma spaść do 0 lub poniżej, przytomność tracisz dopiero na koniec twojej następnej tury (o ile nie zostałeś uzdrowiony). Efekt może się aktywować raz na godzinę.",
+      combat: {
+        passive: [
+          { kind: "reminder", note: "Automatycznie zdajesz testy na Strach." },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "Raz na godzinę przy spadku Życia do 0 lub niżej tracisz przytomność dopiero na koniec następnej tury, o ile nie nastąpi leczenie.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -379,6 +506,30 @@ const data: SchoolFile = {
         "„Dar Królów”",
         "STA + CHA >= 75",
       ],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Cel Daru Królów zyskuje +1 Odporności na Magię.",
+          },
+        ],
+        effect: {
+          kind: "buff",
+          duration: { turns: 2 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Premia obejmuje też wybrane cele w obszarze.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "Aktywacja zwiększa Odporność na Magię o 10+1/2 CHA.",
+          },
+        ],
+      },
       fields: {
         Typ: "natychmiastowe, obszarowe (4)",
         "Czas rzucania": "0,5 tury",
@@ -443,6 +594,19 @@ const data: SchoolFile = {
       requirements: [
         "„Nauki Miłosierdzia”, umiejętność podstawowa „Mistycyzm (3)”",
       ],
+      combat: {
+        counters: [{ id: "obronca_niewinnych", name: "Obrońca Niewinnych" }],
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Dodaj 1 ładunek, gdy wybrany sojusznik otrzyma obrażenia. Gdy zada obrażenia, usuń wszystkie ładunki.",
+            },
+          ],
+        },
+        pending: [{ need: "buff", note: "Święty Cel Tyra trwa 1/5 CHA tur." }],
+      },
       fields: {
         Typ: "natychmiastowe, wzmocnienie",
         "Czas rzucania": "0,5 tury",
@@ -494,6 +658,22 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["„Konsekracja”, „Światło Mnie Broni!”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Na Uświęconym Gruncie przez 2 kolejne tury masz +1 Odporności na Magię i z tarczą +3% do Bloku. Dla Demonów, Nieumarłych i Istot Pustki to trudny teren.",
+          },
+          {
+            kind: "reminder",
+            note: "Od 3 awansów raz na turę po Bloku w strefie skróć o 0,5 tury następne użycie Niezachwianej Wiary, Ciosu Krzyżowca lub Świętego Światła w tej lub następnej turze.",
+          },
+          {
+            kind: "reminder",
+            note: "Od 5 awansów obszar (5), przejście 1 j. kosztuje te istoty 3 j. ruchu. Od 7 awansów na początku tury w strefie możesz wywołać 2 impulsy po 1d4+1 obrażeń prawdziwych lub leczenia.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -519,6 +699,21 @@ const data: SchoolFile = {
         "„Modlitwa Obrońcy”",
         "„[[Koncentracja|skill:koncentracja]] (2)",
       ],
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Modlitwa Obrońcy leczy po 4 awansach 1d8+1/15 STA, po 8 awansach 1d10+1/15 STA.",
+          },
+        ],
+      },
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ochrona:modlitwa_obroncy",
+          ops: [{ op: "setCost", resource: "energy", amount: 4 }],
+        },
+      ],
       requirementRules: [
         [
           {
@@ -535,6 +730,28 @@ const data: SchoolFile = {
       name: "Ulepszona Tarcza Światłości",
       page: 267,
       text: "Zwiększa obrażenia „Tarczy Światłości” o +1/20 CHA. „Tarcza Światłości” może odbić się w dodatkowy cel za każde 2 nadliczbowe stopnie sukcesu. Może się odbić się maksymalnie do dwóch dodatkowych celów. Tarcza nie może wielokrotnie uderzyć w ten sam cel.\n\n### Awanse (4)\n\nraz na 8 tur możesz użyć „Tarczy Światłości” jako akcji darmowej. Każda wykonana z sukcesem w obszarze „Uświęconego Gruntu” reakcja „Parada”, „Wytrzymałość” lub „Blok” skraca ten czas o 1 turę.",
+      combat: {
+        passive: [
+          {
+            kind: "damage",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ochrona:tarcza_swiatlosci",
+            },
+            amount: "1/20 CHA",
+          },
+          {
+            kind: "reminder",
+            note: "Tarcza Światłości odbija się w dodatkowy cel za każde 2 nadliczbowe stopnie sukcesu, maksymalnie w 2 różne cele.",
+          },
+        ],
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Po 4 awansach darmowa Tarcza Światłości raz na 8 tur. Udana Parada, Wytrzymałość lub Blok na Uświęconym Gruncie skraca odnowienie o 1 turę.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 1,

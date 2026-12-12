@@ -26,6 +26,18 @@ const data: SchoolFile = {
       requirements: [
         "umiejętność zaawansowana Sztuka Magiczna (2), SPT + INT >= 40",
       ],
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 0.5 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Wyciągnij dłoń z portalu przed ruchem lub inną czynnością.",
+            },
+          ],
+        },
+      },
       puCost: 0,
       mechanics: {
         range: {
@@ -60,6 +72,27 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Kafar”"],
+      combat: {
+        passive: [
+          {
+            kind: "critRange",
+            scope: { kind: "all" },
+            amount: 2,
+            when: [
+              { kind: "weapon", weapon: "twoHanded" },
+              { kind: "weapon", weapon: "melee" },
+            ],
+          },
+          {
+            kind: "reminder",
+            note: "Krytyczne ataki podstawowe są o 15 trudniejsze do uniknięcia lub sparowania.",
+            when: [
+              { kind: "weapon", weapon: "twoHanded" },
+              { kind: "weapon", weapon: "melee" },
+            ],
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -78,6 +111,19 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Szpon Ciemności”"],
+      combat: {
+        passive: [
+          {
+            kind: "damage",
+            scope: { kind: "basicAttack" },
+            amount: 1,
+            when: [
+              { kind: "weapon", weapon: "twoHanded" },
+              { kind: "weapon", weapon: "melee" },
+            ],
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -93,6 +139,20 @@ const data: SchoolFile = {
       name: "Złowieszczy cios",
       page: 285,
       text: "Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 2 },
+          consumedBy: { kind: "basicAttack" },
+          exclusive: "cios_cienia",
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Kolejny atak podstawowy przebija 50% Pancerza celu.",
+            },
+          ],
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -120,6 +180,14 @@ const data: SchoolFile = {
       name: "Gwiazdy Cieni",
       page: 285,
       text: "Rzucasz we wroga trzema shurikenami. Możesz się przemieszczać w czasie rzucania o 2+1/10 AGY j. (generuje Ataki Okazji).",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Podczas rzucania możesz przemieścić się o 2+1/10 AGY j. Ruch generuje ataki okazji.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -156,6 +224,21 @@ const data: SchoolFile = {
       name: "Cios w plecy",
       page: 285,
       text: "Pierwszy atak podstawowy po wyjściu z Ukrycia, zadaje dodatkowo 1+1/20 WS obrażeń. Efektu można użyć przez maksymalnie 2 tury od wyjścia z Ukrycia.",
+      combat: {
+        passive: [
+          {
+            kind: "damage",
+            scope: { kind: "basicAttack" },
+            amount: "1+1/20 WS",
+            when: [
+              {
+                kind: "judged",
+                note: "Pierwszy atak podstawowy w ciągu 2 tur od wyjścia z Ukrycia.",
+              },
+            ],
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -165,6 +248,18 @@ const data: SchoolFile = {
       name: "Zniknięcie",
       page: 285,
       text: "Znikasz wśród Cieni. Wchodzisz w Ukrycie magiczne. Musisz znajdować się przynajmniej 2 j. od wroga. Ukrycie to utrzymuje się maksymalnie przez 30 minut.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 30 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Ukrycie magiczne wymaga przy aktywacji co najmniej 2 j. od wroga.",
+            },
+          ],
+        },
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -191,6 +286,16 @@ const data: SchoolFile = {
       name: "Mroczne Serce",
       page: 285,
       text: "Zwiększa szansę na sukces akcji „Ukrycie” o 5. Kiedy postać rozpoczyna turę w Ukryciu, regeneruje 1 punkt Energii.",
+      combat: {
+        triggers: [
+          {
+            on: "turnStart",
+            when: [{ kind: "judged", note: "Rozpoczynasz turę w Ukryciu." }],
+            gain: [{ pool: { resource: "energy" }, amount: 1 }],
+          },
+        ],
+      },
+      grants: [{ kind: "skillChance", skillId: "skill:ukrycie", amount: 5 }],
       circle: 2,
       activation: "pasywna",
     },
@@ -205,6 +310,14 @@ const data: SchoolFile = {
       requirements: [
         "nie można wykupić, jeśli wykupiono „Zabójcza Kombinacja”",
       ],
+      combat: {
+        pending: [
+          {
+            need: "conditionalBonus",
+            note: "Co trzecia zdolność z kosztem Energii w ciągu maksymalnie minuty kosztuje o 3 Energii mniej.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -223,6 +336,38 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["nie można wykupić, jeśli wykupiono „Kombinacja”"],
+      combat: {
+        effect: {
+          kind: "buff",
+          consumedBy: { kind: "abilities" },
+          bonuses: [
+            {
+              kind: "cost",
+              scope: { kind: "abilities" },
+              amount: -4,
+              resource: "energy",
+            },
+          ],
+        },
+        triggers: [
+          {
+            on: "turnEnd",
+            when: [
+              {
+                kind: "judged",
+                note: "W tej turze użyto z sukcesem zdolności aktywnej i zadano obrażenia.",
+              },
+            ],
+            gain: [{ pool: { resource: "comboPoints" }, amount: 1 }],
+          },
+        ],
+        pending: [
+          {
+            need: "counter",
+            note: "Limit 4 ładunków Zabójczej Kombinacji. Aktywacja zniżki kosztuje 2 ładunki.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -238,6 +383,16 @@ const data: SchoolFile = {
       name: "Szybki i Ciemny",
       page: 286,
       text: "Zwiększa Szybkość Łotra o 3. Zwiększa zasięg ruchów podczas przebywania w Ukryciu o +1/+1/+2.",
+      combat: {
+        passive: [
+          {
+            kind: "stat",
+            grant: { kind: "movement", movement: 1, charge: 1, run: 2 },
+            when: [{ kind: "judged", note: "W Ukryciu." }],
+          },
+        ],
+      },
+      grants: [{ kind: "speed", amount: 3 }],
       circle: 2,
       activation: "pasywna",
     },
@@ -247,6 +402,24 @@ const data: SchoolFile = {
       name: "Wachlarz Ostrzy",
       page: 286,
       text: "Ciskasz ostrzami zrodzonymi z Cieni w obszar 1x3 j., z centrum na polu przyległym do łotra, zadając obrażenia wszystkim obecnym tam celom. Zadanie obrażeń co najmniej dwóm wrogom refunduje koszt Energii tej zdolności.",
+      combat: {
+        triggers: [
+          {
+            on: "success",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:mistrzostwo_cieni:wachlarz_ostrzy",
+            },
+            gain: [{ pool: { resource: "energy" }, amount: 4 }],
+            when: [
+              {
+                kind: "judged",
+                note: "Wachlarz Ostrzy zadał obrażenia co najmniej 2 wrogom.",
+              },
+            ],
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -281,6 +454,14 @@ const data: SchoolFile = {
       circle: 3,
       activation: "aktywna",
       requirements: ["zdolność „Zabójcza Kombinacja”"],
+      combat: {
+        pending: [
+          {
+            need: "buff",
+            note: "Po skutecznym ataku 1d8+1/20 SPT Osłony, jeśli przeciwnik straci przytomność, inaczej tyle samo obrażeń prawdziwych dla Łotra.",
+          },
+        ],
+      },
       puCost: 0,
       fields: {
         Typ: "uderzenie, [[osłona|keyword:oslona]], [[prawdziwe|keyword:prawdziwe]]",
@@ -323,6 +504,23 @@ const data: SchoolFile = {
       circle: 3,
       activation: "aktywna",
       requirements: ["zdolność „Zabójcza Kombinacja”"],
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 1 },
+          noManualExit: true,
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Tylko z Ukrycia. Pozostajesz w Ukryciu, nie wykonujesz akcji i możesz otrzymać jedynie obrażenia obszarowe.",
+            },
+            {
+              kind: "reminder",
+              note: "Na początku następnej tury wyskocz obok celu i wykonaj pewny krytyczny atak podstawowy (150%).",
+            },
+          ],
+        },
+      },
       puCost: 0,
       fields: {
         Typ: "[[translokacja|keyword:translokacja]], uderzenie, [[klątwa|keyword:klatwa_x]] (1)",
@@ -373,6 +571,20 @@ const data: SchoolFile = {
       circle: 3,
       activation: "aktywna",
       requirements: ["zdolność „Złowieszczy Cios”"],
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 2 },
+          consumedBy: { kind: "basicAttack" },
+          exclusive: "cios_cienia",
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Przebijasz 50% Pancerza celu. Klątwa pochłania 4+1/10 SPT leczenia do początku następnej tury Łotra.",
+            },
+          ],
+        },
+      },
       puCost: 0,
       fields: {
         Typ: "wzmocnienie ataku",
@@ -407,6 +619,19 @@ const data: SchoolFile = {
       name: "Oczy Ciemności",
       page: 287,
       text: "Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 10 },
+          bonuses: [
+            { kind: "renewal", resource: "energy", stop: true },
+            {
+              kind: "reminder",
+              note: "W absolutnej ciemności widzisz jak za dnia.",
+            },
+          ],
+        },
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 0,
@@ -436,6 +661,7 @@ const data: SchoolFile = {
       name: "Przejście przez Cienie",
       page: 287,
       text: "Przemieszczasz się wśród Cieni. Możesz przenikać przez istoty na swojej drodze. Otrzymują one [[prawdziwe|keyword:prawdziwe]] obrażenia niemożliwe do uniknięcia. Opuszczenie strefy kontroli wroga nie generuje ataków okazji.",
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -473,6 +699,32 @@ const data: SchoolFile = {
       name: "Taniec Cieni",
       page: 287,
       text: "Otaczasz się cieniami, które rozmywają twój obraz. Zyskujesz 15% szansy na blok nadchodzących obrażeń, a wszystkie twoje akcje ofensywne są o 15 trudniejsze do uniknięcia. Ciosy wzmocnione „Ostrzem Nocy” zadają w tym okresie +1/10 SPT obrażeń. Można użyć raz na godzinę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 3 },
+          bonuses: [
+            {
+              kind: "damage",
+              scope: { kind: "basicAttack" },
+              amount: "1/10 SPT",
+              when: [
+                {
+                  kind: "effectActive",
+                  entryId: "ability:mistrzostwo_cieni:ostrze_nocy",
+                },
+              ],
+            },
+            {
+              kind: "reminder",
+              note: "Akcje ofensywne są o 15 trudniejsze do uniknięcia.",
+            },
+          ],
+        },
+        pending: [
+          { need: "buff", note: "15% szansy na Blok nadchodzących obrażeń." },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 3,
@@ -509,6 +761,14 @@ const data: SchoolFile = {
       name: "Kolekcjoner Kości",
       page: 287,
       text: "Mistrz Cieni kolekcjonuje kości swoich wrogów. Czerpie on siłę z pozostałości duszy ofiary. Otrzymuje on 1/10 najwyższej statystyki zmarłej ofiary. Może czerpać siłę jednocześnie z maksymalnie 5 kości. Do oceny statystyki potrzebny jest Mistycyzm (2). Łotr musiał brać udział w zabójstwie.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Do 5 kości jednocześnie, każda daje 1/10 najwyższej statystyki ofiary.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 3,
@@ -519,6 +779,18 @@ const data: SchoolFile = {
       name: "Znak Żniwiarza",
       page: 287,
       text: "Oznaczasz cel upiornym piętnem Mrocznej Energii. Obrażenia od kolejnego ataku podstawowego lub strzału podstawowego Łotra są zwiększone do 150% [całość liczy się jako obrażenia od Cienia]. Można użyć z ukrycia bez jego przerwania. Nie inicjalizuje walki. Znak utrzymuje się na celu przez 2 tury (licząc od kolejnej tury Łotra, do końca ostatniej tury).",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 3 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Kolejny atak lub strzał podstawowy w oznaczony cel zadaje 150% obrażeń jako Cień.",
+            },
+          ],
+        },
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 2,
