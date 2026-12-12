@@ -24,6 +24,7 @@ export {
   removeArmor,
   removeItem,
   removeWeapon,
+  setAttackWeapon,
   updateArmor,
   updateCurrency,
   updateInventoryNotes,

@@ -35,6 +35,7 @@ import {
 import { inputsFromCharacter } from "@/domain/engine/inputs";
 import type { CharacterAlchemyState } from "@/types/alchemy";
 import {
+  type AttackWeapons,
   CHARACTER_SCHEMA_VERSION,
   type Character,
   type CharacterNote,
@@ -165,6 +166,8 @@ export interface SaveV7 {
 export type SaveV8 = Omit<SaveV7, "schemaVersion"> & {
   schemaVersion: typeof SAVE_VERSION;
   battle: CombatState;
+  /** Weapon picks of the basic attack/shot (indexes into `weapons`); added within v8, may be missing. */
+  attackWeapons?: AttackWeapons;
 };
 
 /** A v6 save: alchemy still uses v1 IDs. */
@@ -365,6 +368,9 @@ export const toSave = (character: Character): SaveV8 => {
       other: savedOtherResource(character),
     },
     battle: structuredClone(character.battle),
+    ...(Object.keys(character.attackWeapons ?? {}).length
+      ? { attackWeapons: { ...character.attackWeapons } }
+      : {}),
     combat: {
       resistance: combatStats.resistance,
       reactions: combatStats.reactions,
@@ -578,6 +584,17 @@ export const fillDerivedFields = (character: Character): Character => {
   };
 };
 
+const normalizeAttackWeapons = (value: unknown): AttackWeapons => {
+  const picks: AttackWeapons = {};
+  if (!value || typeof value !== "object") return picks;
+  for (const kind of ["basicAttack", "basicShot"] as const) {
+    const index = (value as Record<string, unknown>)[kind];
+    if (Number.isInteger(index) && (index as number) >= 0)
+      picks[kind] = index as number;
+  }
+  return picks;
+};
+
 type HydratableSave = Omit<SaveV8, "battle"> & { battle?: unknown };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
@@ -664,6 +681,7 @@ export const characterFromSave = (save: HydratableSave): Character => {
       other: { ...defaults.resources.other, ...resources?.other },
     },
     battle: normalizeBattle(save.battle),
+    attackWeapons: normalizeAttackWeapons(save.attackWeapons),
     combatStats: {
       ...defaults.combatStats,
       resistance: save.combat?.resistance ?? 0,

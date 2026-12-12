@@ -1,3 +1,4 @@
+import type { CharacterDerived } from "@/domain/engine/characterDerived";
 /** Formula amounts, weapon kinds and scope matching behind the combat chances on the sheet. */
 import {
   amountValue,
@@ -10,7 +11,7 @@ import { createDefaultCharacter } from "@/types/character";
 import type { Weapon } from "@/types/schemas/combat";
 import { HANDBOOK_COMBAT, scopeMatches } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
-import { weaponFilters } from "./combatChance";
+import { reactionChance, weaponFilters } from "./combatChance";
 
 const STANCE = "ability:orez:stan_bitewny";
 
@@ -115,5 +116,48 @@ describe("weapon kinds and scopes", () => {
       false,
     );
     expect(scopeMatches({ kind: "all" }, { kind: "ability" })).toBe(true);
+  });
+});
+
+describe("reaction chances", () => {
+  const passive = (scope: Record<string, unknown>, amount: number) => ({
+    kind: "chance" as const,
+    scope,
+    amount,
+  });
+  const derivedWith = (bonuses: ReturnType<typeof passive>[]) =>
+    ({
+      ...derive({
+        ...inputsFromCharacter(character()),
+        boughtAbilityIds: [STANCE],
+        combatData: {
+          ...HANDBOOK_COMBAT,
+          // biome-ignore lint/suspicious/noExplicitAny: test data with loose scopes
+          [STANCE]: { passive: bonuses as any },
+        },
+      }),
+      modifierLabels: {},
+    }) as unknown as CharacterDerived;
+
+  it("adds reaction, listed-skill and all-scoped bonuses to the matching reactions", () => {
+    const derived = derivedWith([
+      passive({ kind: "reaction" }, 5),
+      passive({ kind: "reaction", skillIds: ["skill:unik"] }, 3),
+      passive({ kind: "reaction", exceptSkillIds: ["skill:parada"] }, 2),
+      passive({ kind: "all" }, 1),
+      passive({ kind: "basicAttack" }, 50),
+    ]);
+    const base = (id: `skill:${string}`) => derived.skills[id]?.chances[0] ?? 0;
+    const dodge = reactionChance(derived, "skill:unik");
+    expect(dodge.bonus).toBe(11);
+    expect(dodge.chances[0]).toBe(base("skill:unik") + 11);
+    expect(dodge.bonuses.every((part) => part.combat)).toBe(true);
+    expect(reactionChance(derived, "skill:parada").bonus).toBe(6);
+    expect(reactionChance(derived, "skill:koncentracja").bonus).toBe(8);
+  });
+
+  it("gives a skill that isn't a reaction no combat bonus", () => {
+    const derived = derivedWith([passive({ kind: "all" }, 4)]);
+    expect(reactionChance(derived, "skill:ukrycie").bonus).toBe(0);
   });
 });

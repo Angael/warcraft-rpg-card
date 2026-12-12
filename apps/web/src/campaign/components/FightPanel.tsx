@@ -8,63 +8,26 @@
  * Use in: BattleTab (`FightPanel`, wired to the open character and its campaign); `FightPanelView` is the store-free view.
  * Keep out: what the TurnDock shows, GM controls (CampaignPage) and the player's own resources (sidebar).
  */
-import { effectLeftText } from "@/components/abilities/abilityUse";
 import { combatContext } from "@/domain/combat/combatContext";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import { useCharacterStore } from "@/store/characterStore";
 import { IconButton, Text } from "@/ui";
 import {
   type CampaignAction,
   type CampaignView,
-  type CombatState,
   MAX_INITIATIVE,
   MIN_INITIATIVE,
   type Participant,
   leaveEffect,
 } from "@wrpg/campaign";
-import { HANDBOOK_COMBAT } from "@wrpg/handbook";
 import { X } from "lucide-react";
 import { useState } from "react";
 import { sendCampaignAction } from "../campaignStore";
+import { type OwnCounter, type OwnEffect, ownCombat } from "../combatEffects";
 import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import s from "./FightPanel.module.css";
 import { NumberField } from "./InlineField";
 import { ConditionMark, EndedStatuses, StatusMark } from "./StatusMark";
-
-/** An effect the character has on, as the panel lists it. */
-export interface OwnEffect {
-  entryId: string;
-  name: string;
-  /** "2 tury", "do końca walki"; undefined = until ended. */
-  left?: string;
-  canLeave: boolean;
-}
-export interface OwnCounter {
-  key: string;
-  name: string;
-  value: number;
-  max?: number;
-}
-
-/** The character's effects and counters from its fight state, named from the handbook. */
-export const ownCombat = (
-  battle: CombatState,
-): { effects: OwnEffect[]; counters: OwnCounter[] } => ({
-  effects: battle.active.map((effect) => ({
-    entryId: effect.entryId,
-    name: handbookNameOf(effect.entryId) ?? effect.entryId,
-    left: effectLeftText(effect),
-    canLeave: !HANDBOOK_COMBAT[effect.entryId]?.effect?.noManualExit,
-  })),
-  counters: Object.entries(battle.counters).map(([key, value]) => {
-    const cut = key.lastIndexOf("#");
-    const def = HANDBOOK_COMBAT[key.slice(0, cut)]?.counters?.find(
-      ({ id }) => id === key.slice(cut + 1),
-    );
-    return { key, name: def?.name ?? key.slice(cut + 1), value, max: def?.max };
-  }),
-});
 
 function OwnCombat({
   effects,

@@ -2,7 +2,8 @@
  * Why: the fight follows the player everywhere. While the open character's campaign is in a fight, a small dock in
  * the bottom-right corner says whose turn it is (their portrait, "Twoja tura" with an accent glow) and the round;
  * on the player's own turn it holds the turn time (`TurnTimeMeter`) and "Zakończ turę". Its toggle unfolds, over
- * the page and upward, the order of play with statuses and the health players may see, and how many enemies
+ * the page and upward, the order of play with statuses, each character's own effects and counters (one line),
+ * the health players may see, and how many enemies
  * fight. Open or closed is remembered in localStorage. On tablets/phones it sits above the bottom tab bar.
  * Use in: App, once, on every route (`TurnDock`); `TurnDockView` is the store-free view for stories.
  * Keep out: the player's own statuses (FightPanel in battle mode), GM controls (CampaignPage), turn rules
@@ -22,6 +23,7 @@ import {
   useState,
 } from "react";
 import { type LiveCampaign, sendCampaignAction } from "../campaignStore";
+import { combatEffectsText } from "../combatEffects";
 import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import { participantName } from "../participantName";
 import { statusProgress, turnsLabel } from "../statuses";
@@ -113,6 +115,7 @@ function QueueRow({
         `${status.name}${status.turns === null ? "" : ` ${statusProgress(status)}`}`,
     )
     .join(" · ");
+  const effects = character ? combatEffectsText(character.battle) : "";
   const body = (
     <>
       <span className={s.rowFace}>
@@ -121,6 +124,11 @@ function QueueRow({
       <span className={s.rowText}>
         <span className={s.rowName}>{isMine ? `${name} (ty)` : name}</span>
         {statuses ? <span className={s.rowStatuses}>{statuses}</span> : null}
+        {effects ? (
+          <span className={s.rowEffects} aria-label={`Efekty: ${effects}`}>
+            {effects}
+          </span>
+        ) : null}
       </span>
       {health ? (
         <span className={s.rowHealth}>

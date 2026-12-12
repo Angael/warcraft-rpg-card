@@ -5,7 +5,7 @@
  * Use in: BattleTab. `BasicActions` is the list without the tile (stories pass `distances`).
  * Attack and shot rows also show the hit chance with the combat bonuses that match (info tone when one
  * counts, the not-counted notes beside it); with more than one fitting weapon the player picks which
- * one the attack uses, so weapon-scoped bonuses match.
+ * one the attack uses (saved, shared with the attack tile: `useAttackWeapon`), so weapon-scoped bonuses match.
  * Keep out: the "Inne" actions and reactions (OtherActionsTile), numbers (lib/basicActions,
  * domain/combat/combatChance).
  */
@@ -13,18 +13,13 @@ import { AbilityUse } from "@/components/abilities/AbilityUseButton";
 import { turnsText } from "@/components/abilities/abilityUse";
 import { NotCounted } from "@/components/shared/NotCounted";
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
-import {
-  attackWeapons,
-  basicAttackChance,
-  weaponFilters,
-} from "@/domain/combat/combatChance";
+import { basicAttackChance } from "@/domain/combat/combatChance";
 import { BASIC_ACTIONS, type BasicAction } from "@/lib/basicActions";
 import { ruleExcerpt } from "@/lib/handbookRules";
-import { useCharacterStore } from "@/store/characterStore";
+import { useAttackWeapon } from "@/store/useAttackWeapon";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { Breakdown, Select, Tooltip, UiTile } from "@/ui";
 import { Crosshair, Footprints, Hourglass, Swords } from "lucide-react";
-import { useState } from "react";
 import s from "./BasicActionsTile.module.css";
 
 export type Distances = Partial<
@@ -48,13 +43,7 @@ const ATTACK_KIND = {
 /** Hit chance of a basic attack or shot, and the weapon pick when more than one weapon fits. */
 function AttackChance({ kind }: { kind: "basicAttack" | "basicShot" }) {
   const derived = useDerivedCharacter();
-  const allWeapons = useCharacterStore((st) => st.character.weapons);
-  const weapons = attackWeapons(allWeapons, kind);
-  const [picked, setPicked] = useState(0);
-  const weapon = weapons[Math.min(picked, weapons.length - 1)];
-  const withShield = allWeapons.some((item) =>
-    weaponFilters(item).includes("shield"),
-  );
+  const { weapons, weapon, withShield, pick } = useAttackWeapon(kind);
   const chance = basicAttackChance(derived, kind, weapon, withShield);
   return (
     <>
@@ -93,7 +82,10 @@ function AttackChance({ kind }: { kind: "basicAttack" | "basicShot" }) {
           aria-label="Broń"
           className={s.weapon}
           value={String(weapons.indexOf(weapon!))}
-          onChange={(value) => setPicked(Number(value))}
+          onChange={(value) => {
+            const next = weapons[Number(value)];
+            if (next) pick(next);
+          }}
           options={weapons.map((item, index) => ({
             value: String(index),
             label: item.name || "Broń bez nazwy",

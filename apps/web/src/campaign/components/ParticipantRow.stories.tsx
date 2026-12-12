@@ -100,3 +100,18 @@ export const SeenByPlayer: Story = { args: { isGm: false } };
 export const OwnTurn: Story = {
   args: { isGm: false, isMine: true, isActive: true },
 };
+
+const inStance = createMockCharacter();
+inStance.battle = {
+  ...inStance.battle,
+  active: [
+    { entryId: "ability:orez:stan_bitewny" },
+    { entryId: "ability:cien:slowo_cienia_pustka", turnsLeft: 2 },
+  ],
+  counters: { "ability:cien:slowo_cienia_pustka#pustka": 1 },
+};
+/** The character's own effects and counters after the statuses, as the GM and the other players see them. */
+export const CharacterWithEffects: Story = { args: { character: inStance } };
+export const PlayerSeesEffects: Story = {
+  args: { character: inStance, isGm: false },
+};

@@ -52,8 +52,8 @@ test("players join by invite, see each other and nobody else gets in", async () 
   expect((await stranger.request(join)).status).toBe(404);
 });
 
-test("shared saves leave out the player's private texts", async () => {
-  const { ala, olek, id, sali } = await table();
+test("shared saves carry the fight state and leave out the player's private texts", async () => {
+  const { gm, ala, olek, id, sali } = await table();
   const battle = {
     active: [{ entryId: "ability:orez:stan_bitewny" }],
     counters: {},
@@ -75,6 +75,11 @@ test("shared saves leave out the player's private texts", async () => {
   expect(text).toContain('"health":7');
   expect(JSON.parse(text).character.battle).toEqual(battle);
   expect(text).not.toContain("sekret");
+  // The GM sees the same effects and counters.
+  const forGm = (await (
+    await gm.request(`campaigns/${id}/characters/${sali}`)
+  ).json()) as { character: { battle: unknown } };
+  expect(forGm.character.battle).toEqual(battle);
 });
 
 test("the GM's notes on participants never reach a player", async () => {

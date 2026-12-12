@@ -301,3 +301,11 @@ button.rowInner:focus-visible {
     animation: none;
   }
 }
+/* A character's own effects and counters (states, buffs, "Napięcie 2/3"). */
+.rowEffects {
+  overflow: hidden;
+  color: var(--tone-accent);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

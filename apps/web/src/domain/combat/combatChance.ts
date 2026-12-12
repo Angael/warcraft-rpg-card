@@ -15,6 +15,7 @@ import type { DerivedCharacter } from "@/domain/engine/derive";
 import { calculateWeaponHitCalculation } from "@/lib/calculations";
 import type { ChanceBonus } from "@/lib/formula";
 import { tableRows } from "@/lib/handbookRules";
+import type { Character } from "@/types/character";
 import type { Weapon } from "@/types/schemas/combat";
 import type { ActionFacts, WeaponFilter } from "@wrpg/handbook";
 
@@ -167,5 +168,79 @@ export const basicAttackChance = (
     ],
     combat: combat.bonuses.length > 0,
     notCounted: combat.notCounted,
+  };
+};
+
+/** The reaction skills (the "Reakcje" block): their chance takes `reaction`-scoped bonuses. */
+export const REACTION_SKILL_IDS = [
+  "skill:parada",
+  "skill:unik",
+  "skill:koncentracja",
+  "skill:wytrzymalosc",
+] as const;
+
+export const isReactionSkill = (skillId: string): boolean =>
+  (REACTION_SKILL_IDS as readonly string[]).includes(skillId);
+
+export interface ReactionChance extends CombatChance {
+  /** The skill's chances with the counted combat bonuses added. */
+  chances: number[];
+  /** Sum of the counted combat bonuses. */
+  bonus: number;
+}
+
+/**
+ * Chance of a reaction skill with the combat bonuses whose scope covers it (`reaction`, with its
+ * `skillIds`/`exceptSkillIds`). A skill that isn't a reaction gets no combat bonus.
+ */
+export const reactionChance = (
+  derived: CharacterDerived,
+  skillId: string,
+): ReactionChance => {
+  const chances = derived.skills[skillId as `skill:${string}`]?.chances ?? [];
+  if (!isReactionSkill(skillId))
+    return { bonuses: [], notCounted: [], chances, bonus: 0 };
+  const combat = combatChance(
+    derived,
+    { kind: "reaction", skillId },
+    derived.modifierLabels,
+  );
+  const bonus = combat.bonuses.reduce((sum, part) => sum + part.amount, 0);
+  return {
+    ...combat,
+    bonus,
+    chances: chances.map((chance) => chance + bonus),
+  };
+};
+
+export interface AttackWeaponPick {
+  /** Weapons that fit the action. */
+  weapons: Weapon[];
+  /** The picked one (or the first that fits), if any fits. */
+  weapon?: Weapon;
+  /** The character carries a shield ("z tarczą" bonuses). */
+  withShield: boolean;
+}
+
+/**
+ * The weapon a basic attack or shot uses: the player's saved pick (`attackWeapons`, an index into
+ * all weapons) when it still fits the action, else the first weapon that fits.
+ */
+export const attackWeaponPick = (
+  character: Pick<Character, "weapons" | "attackWeapons">,
+  kind: "basicAttack" | "basicShot",
+): AttackWeaponPick => {
+  const weapons = attackWeapons(character.weapons, kind);
+  const saved = character.attackWeapons[kind];
+  const pickedWeapon =
+    saved === undefined ? undefined : character.weapons[saved];
+  const weapon =
+    pickedWeapon && weapons.includes(pickedWeapon) ? pickedWeapon : weapons[0];
+  return {
+    weapons,
+    ...(weapon ? { weapon } : {}),
+    withShield: character.weapons.some((item) =>
+      weaponFilters(item).includes("shield"),
+    ),
   };
 };

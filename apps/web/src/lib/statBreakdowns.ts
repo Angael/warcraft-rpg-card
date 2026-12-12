@@ -3,6 +3,7 @@
  * Use in: FormulaBreakdown tooltips of DerivedStatsTile, AttackTile and LoadTile.
  * Keep out: the numbers shown on the sheet (lib/calculations, engine); statBreakdowns.test.ts keeps both equal.
  */
+import { reactionChance } from "@/domain/combat/combatChance";
 import {
   type CharacterDerived,
   sourceLabel,
@@ -118,6 +119,7 @@ export const statBreakdowns = (
           amount: getSkillBonusForRank(reference, skill.rank),
         },
         ...sources(skill.chanceBonus),
+        ...reactionChance(derived, key).bonuses,
       ],
       stat,
     );

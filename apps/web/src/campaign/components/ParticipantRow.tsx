@@ -1,6 +1,6 @@
 /**
  * Why: one character or creature of a campaign, in the order of play: initiative, portrait, name, resources,
- * armor and speed, statuses (one under another). Initiative shows only outside combat, where it sorts the
+ * armor and speed, statuses (one under another), then a character's own effects and counters (CombatEffectMarks). Initiative shows only outside combat, where it sorts the
  * order; in combat the order itself says it. The GM also has a note under each row. Everyone sees the same row. The GM edits on it what changes during play, a
  * player only the initiative of their own character.
  * `isTemplate` is the empty creature at the end of the GM's list: the same row, only with nothing in it yet.
@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { HEALTH, combatResources } from "../characterResources";
+import { CombatEffectMarks } from "./CombatEffectMarks";
 import type { BoardRowProps } from "./GmBoard";
 import { GmNote } from "./GmNote";
 import { IconFact } from "./IconFact";
@@ -277,6 +278,7 @@ export function ParticipantRow({
             }
           />
         ))}
+        {character ? <CombatEffectMarks battle={character.battle} /> : null}
         <EndedStatuses names={ended} />
         {isGm && !isTemplate ? (
           <StatusPopover

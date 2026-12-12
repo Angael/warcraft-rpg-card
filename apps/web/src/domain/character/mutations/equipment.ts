@@ -19,6 +19,23 @@ export const updateWeapon = (
 export const removeWeapon = (character: Character, index: number): Character =>
   produce(character, (draft) => {
     draft.weapons.splice(index, 1);
+    // Keep the attack picks on the same weapons; a removed pick falls back to the first fitting one.
+    for (const kind of ["basicAttack", "basicShot"] as const) {
+      const picked = draft.attackWeapons[kind];
+      if (picked === undefined) continue;
+      if (picked === index) delete draft.attackWeapons[kind];
+      else if (picked > index) draft.attackWeapons[kind] = picked - 1;
+    }
+  });
+
+/** Picks the weapon (index in `weapons`) a basic attack or shot uses. */
+export const setAttackWeapon = (
+  character: Character,
+  kind: "basicAttack" | "basicShot",
+  index: number,
+): Character =>
+  produce(character, (draft) => {
+    draft.attackWeapons[kind] = index;
   });
 
 export const addArmor = (character: Character, armor: ArmorPiece): Character =>

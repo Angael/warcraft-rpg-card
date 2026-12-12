@@ -20,6 +20,7 @@ import { ruleList } from "@/lib/handbookRules";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
+import { useAttackWeapon } from "@/store/useAttackWeapon";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 /**
  * Why: centralize battle attack math and universal attack reminders outside the weapon loadout tile.
@@ -68,7 +69,7 @@ const TARGET_SIZE_MODIFIERS = ruleList("keyword:rozmiar").map(
 const formatMetric = (value: number): string =>
   Number.isInteger(value) ? String(value) : value.toFixed(1);
 
-/** The basic attack/shot hit row with this character's combat bonuses (no weapon picked here). */
+/** The basic attack/shot hit row with this character's combat bonuses, for the weapon picked in the basic actions. */
 const combatHitRow = (chance: BasicAttackChance): AttackPanelRow => ({
   label: "Trafienie",
   value: `${chance.total}%`,
@@ -185,6 +186,8 @@ export function AttackTile() {
   const per = getCharacteristicTotal("PER");
   const character = useCharacterStore((state) => state.character);
   const derived = useDerivedCharacter();
+  const attackPick = useAttackWeapon("basicAttack");
+  const shotPick = useAttackWeapon("basicShot");
   const { skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const mbbRank = getSkillRankByKey(
@@ -234,7 +237,16 @@ export function AttackTile() {
       ? [
           {
             title: "Atak podstawowy",
-            rows: [combatHitRow(basicAttackChance(derived, "basicAttack"))],
+            rows: [
+              combatHitRow(
+                basicAttackChance(
+                  derived,
+                  "basicAttack",
+                  attackPick.weapon,
+                  attackPick.withShield,
+                ),
+              ),
+            ],
           },
           {
             title: "Szarża",
@@ -259,7 +271,14 @@ export function AttackTile() {
             {
               title: "Strzał podstawowy",
               rows: [
-                combatHitRow(basicAttackChance(derived, "basicShot")),
+                combatHitRow(
+                  basicAttackChance(
+                    derived,
+                    "basicShot",
+                    shotPick.weapon,
+                    shotPick.withShield,
+                  ),
+                ),
                 {
                   label: "Zasięg",
                   value: `${formatMetric(shotRange)} j`,

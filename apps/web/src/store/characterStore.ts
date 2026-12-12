@@ -39,6 +39,7 @@ import {
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
   setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
   setAlchemyRecipeKnown as setAlchemyRecipeKnownMutation,
+  setAttackWeapon as setAttackWeaponMutation,
   setCharacteristicColumn,
   setSkillRank as setSkillRankMutation,
   updateAbility as updateAbilityMutation,
@@ -177,6 +178,7 @@ interface CharacterState {
   addWeapon: (weapon: Weapon) => void;
   updateWeapon: (index: number, weapon: Weapon) => void;
   removeWeapon: (index: number) => void;
+  setAttackWeapon: (kind: "basicAttack" | "basicShot", index: number) => void;
   getTotalArmor: () => number;
   getSpeed: () => number;
   getInitiative: () => number;
@@ -460,6 +462,11 @@ export const useCharacterStore = create<CharacterState>()(
         removeWeapon: (index: number) =>
           updateCharacter((character) =>
             removeWeaponMutation(character, index),
+          ),
+
+        setAttackWeapon: (kind: "basicAttack" | "basicShot", index: number) =>
+          updateCharacter((character) =>
+            setAttackWeaponMutation(character, kind, index),
           ),
 
         addArmor: (armor: ArmorPiece) =>

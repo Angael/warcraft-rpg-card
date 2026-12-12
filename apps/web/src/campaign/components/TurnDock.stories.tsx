@@ -1,3 +1,4 @@
+import { createMockCharacter } from "@/storybook/mockCharacter";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CampaignView } from "@wrpg/campaign";
 import { useState } from "react";
@@ -44,6 +45,33 @@ const withCrowd = (activeId: string): CampaignView => {
   };
 };
 
+const FRIEND_ID = "character:2:jaina";
+
+/** Another player's character with a stance on, a timed buff and a counter, so its queue row shows them. */
+const withEffects = (): CampaignView => {
+  const view = withCrowd(MOCK_NPC.id);
+  return {
+    ...view,
+    state: {
+      ...view.state,
+      participants: [
+        ...view.state.participants,
+        { ...MOCK_CHARACTER_PARTICIPANT, id: FRIEND_ID, statuses: [] },
+      ],
+    },
+  };
+};
+const friend = createMockCharacter();
+friend.name = "Jaina";
+friend.battle = {
+  ...friend.battle,
+  active: [
+    { entryId: "ability:orez:stan_bitewny" },
+    { entryId: "ability:cien:slowo_cienia_pustka", turnsLeft: 2 },
+  ],
+  counters: { "ability:cien:slowo_cienia_pustka#pustka": 1 },
+};
+
 const meta = {
   title: "Composites/Campaign/TurnDock",
   component: TurnDockView,
@@ -87,5 +115,19 @@ export const Phone: Story = {
 };
 export const PhoneExpanded: Story = {
   args: { open: true },
+  parameters: { viewport: { defaultViewport: "mobile1" } },
+};
+/** Another player's own effects and counters in their queue row, under the statuses. */
+export const OthersEffects: Story = {
+  args: {
+    view: withEffects(),
+    open: true,
+    characters: {
+      [FRIEND_ID]: { savedAt: "2026-12-12T08:00:00Z", character: friend },
+    },
+  },
+};
+export const OthersEffectsPhone: Story = {
+  args: OthersEffects.args,
   parameters: { viewport: { defaultViewport: "mobile1" } },
 };
