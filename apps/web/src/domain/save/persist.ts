@@ -1,19 +1,23 @@
 /**
  * Reads and writes character saves in localStorage, the cloud and JSON files.
- * The envelope carries resource limits for campaign renewal.
+ * The envelope carries resource limits and owned combat entries (`meta.combat`) so the campaign API can renew
+ * resources and run the combat rules on the stored save.
  * parseStoredCharacter reads v8 synchronously. needsStoredCharacterMigration
  * identifies older records, which parseStoredCharacterAsync upgrades on demand.
  * loadCharacterFromStorage returns a promise only when a migration is needed.
  * Mirrors preserve the previous save when an older tab overwrites it with v1.
  */
 import { type Character, createDefaultCharacter } from "@/types/character";
-import type { ResourceLimits } from "@wrpg/campaign";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import type { CombatMeta, ResourceLimits } from "@wrpg/campaign";
+import { HANDBOOK_COMBAT } from "@wrpg/handbook";
 import { migrateLegacySave } from "./migrateLegacySave";
 import { storedIdentityId } from "./migrations/identityId";
 import {
   SAVE_VERSION,
   type SaveV8,
   characterFromSave,
+  classResourceAsOther,
   isSave,
   toSave,
 } from "./saveV2";
@@ -63,6 +67,7 @@ export interface PersistedCharacterEnvelope {
     saveHash: string;
     gmRev?: number;
     limits?: ResourceLimits;
+    combat?: CombatMeta;
     schemaVersion: typeof SAVE_VERSION;
   };
   character: SaveV8;
@@ -102,6 +107,11 @@ export const toPersistedCharacter = (
 ): PersistedCharacterEnvelope => {
   const save = toSave(character);
   const { health, energy, stamina, maxPreparationPoints } = character.resources;
+  const derived = deriveCharacter(character);
+  const other = classResourceAsOther(
+    character.resources.other,
+    derived.resources.classResource,
+  );
   return {
     meta: {
       savedAt,
@@ -112,6 +122,12 @@ export const toPersistedCharacter = (
         energy: energy.max,
         stamina: stamina.max,
         preparationPoints: maxPreparationPoints,
+      },
+      combat: {
+        owned: derived.ownedCombatEntryIds.filter((id) => HANDBOOK_COMBAT[id]),
+        ...(Number.isSafeInteger(other.max) && other.max >= 0
+          ? { otherMax: other.max }
+          : {}),
       },
     },
     character: save,

@@ -11,10 +11,13 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {
+  type CombatChange,
+  type CombatState,
   EDIT_FIELDS,
   type ResourceValues,
   applyResourceValues,
   canEditResources,
+  normalizeBattle,
   pendingXpOf,
   readGmRevision,
 } from "@wrpg/campaign";
@@ -196,9 +199,12 @@ export function openDb(path: string) {
           const edits = campaign
             .resourceEdits(userId, slug)
             .filter(({ rev }) => rev > seen);
-          if (edits.length) {
+          const battleEdit = campaign.battleEdit(userId, slug);
+          const battle =
+            battleEdit && battleEdit.rev > seen ? battleEdit : undefined;
+          if (edits.length || battle) {
             const values: ResourceValues = {};
-            let gmRev = seen;
+            let gmRev = Math.max(seen, battle?.rev ?? 0);
             for (const { field, value, rev } of edits) {
               values[field] = value;
               gmRev = Math.max(gmRev, rev);
@@ -208,6 +214,8 @@ export function openDb(path: string) {
               incoming.character,
               values,
               gmRev,
+              undefined,
+              battle?.battle,
             );
           }
         }
@@ -216,22 +224,28 @@ export function openDb(path: string) {
       return true;
     },
   );
-  /** Computes edits from the stored save. Only a write returns true, so callers can notify its owner. */
+  /**
+   * Computes edits from the stored save. Only a write returns true, so callers can notify its owner.
+   * An edit may carry the whole new `battle` state; it is remembered and reapplied like the values.
+   */
   const editResources = db.transaction(
     (
       userId: number,
       slug: string,
       edit:
-        | ResourceValues
-        | ((character: unknown, envelope: SaveEnvelope) => ResourceValues),
+        | CombatChange
+        | ((character: unknown, envelope: SaveEnvelope) => CombatChange),
     ): boolean | "unchanged" => {
       const data = getStmt.get(userId, slug)?.data;
       if (!data) return false;
       const envelope = JSON.parse(data) as SaveEnvelope;
       if (!canEditResources(envelope.character)) return false;
-      const values =
+      const { battle, ...values } =
         typeof edit === "function" ? edit(envelope.character, envelope) : edit;
-      if (!EDIT_FIELDS.some((field) => values[field] !== undefined))
+      if (
+        battle === undefined &&
+        !EDIT_FIELDS.some((field) => values[field] !== undefined)
+      )
         return "unchanged";
 
       const now = Date.now();
@@ -242,17 +256,29 @@ export function openDb(path: string) {
           now - 1,
           readGmRevision(envelope),
           ...previous.map((edit) => edit.rev),
+          campaign.battleEdit(userId, slug)?.rev ?? 0,
         ) + 1;
       for (const field of EDIT_FIELDS) {
         const value = values[field];
         if (value !== undefined)
           campaign.rememberResourceEdit(userId, slug, { field, value, rev });
       }
+      const cleanBattle =
+        battle === undefined ? undefined : normalizeBattle(battle);
+      if (cleanBattle !== undefined)
+        campaign.rememberBattleEdit(userId, slug, cleanBattle, rev);
       keepReplacedSave(userId, slug, now);
       putStmt.run(
         userId,
         slug,
-        patchResourceSave(envelope, envelope.character, values, rev, savedAt),
+        patchResourceSave(
+          envelope,
+          envelope.character,
+          values,
+          rev,
+          savedAt,
+          cleanBattle,
+        ),
         savedAt,
       );
       return true;
@@ -328,11 +354,13 @@ function patchResourceSave(
   values: ResourceValues,
   gmRev: number,
   savedAt?: string,
+  battle?: CombatState,
 ): string {
   const { saveHash: _saveHash, ...meta } = envelope.meta ?? {};
+  const patched = applyResourceValues(character, values);
   return JSON.stringify({
     ...envelope,
-    character: applyResourceValues(character, values),
+    character: battle === undefined ? patched : { ...patched, battle },
     meta: { ...meta, gmRev, ...(savedAt === undefined ? {} : { savedAt }) },
   });
 }

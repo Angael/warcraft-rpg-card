@@ -8,7 +8,7 @@ import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
  * Keep out: store writes, React, rule data (costs come from the engine's mechanics or `lib/basicActions`).
  */
 import type { ResourcePool } from "@/domain/character/mutations/resources";
-import type { AbilityCooldown } from "@wrpg/campaign";
+import { type AbilityCooldown, poolOfName } from "@wrpg/campaign";
 import type {
   AbilityMechanics,
   CastTime,
@@ -46,32 +46,16 @@ export interface Payment {
   amount: number;
 }
 
-/** Name stems of class resources kept in `resources.other` ("Triumf", "Moc Runiczna"…). */
-const OTHER_NAME: Partial<Record<ResourceId, RegExp>> = {
-  triumph: /triumf/i,
-  runicPower: /runiczn/i,
-  vengeance: /pomst/i,
-  scrap: /złom/i,
-  soulShard: /dusz/i,
-  comboPoints: /kombinacj|ładunk/i,
-};
-
-const FIXED_POOL: Partial<Record<ResourceId, ResourcePool>> = {
-  energy: "energy",
-  rage: "energy",
-  stamina: "stamina",
-  health: "health",
-  preparation: "preparation",
-};
-
 /** The pool a resource is paid from, or null when the sheet does not track it (pay it by hand). */
 export const poolOf = (
   resource: ResourceId,
   otherName: string,
 ): ResourcePool | null => {
-  const fixed = FIXED_POOL[resource];
-  if (fixed) return fixed;
-  return OTHER_NAME[resource]?.test(otherName) ? "other" : null;
+  const field = poolOfName(resource, otherName);
+  if (field === "preparationPoints") return "preparation";
+  return field === null || field === "destinyPoints" || field === "pendingXp"
+    ? null
+    : field;
 };
 
 /** The costs split into what is paid now (clamped) and what the sheet cannot count. */

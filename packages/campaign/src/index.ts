@@ -11,3 +11,5 @@ export * from "./notes.ts";
 export * from "./resources.ts";
 export * from "./state.ts";
 export * from "./views.ts";
+export * from "./savedBattle.ts";
+export * from "./serverCombat.ts";

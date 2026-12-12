@@ -1,11 +1,15 @@
 /** Adapts the open sheet and its handbook entries to the shared combat transitions. */
-import { type UseSpec, poolOf } from "@/components/abilities/abilityUse";
+import type { UseSpec } from "@/components/abilities/abilityUse";
 import type { ResourcePool } from "@/domain/character/mutations/resources";
 import type { DerivedCharacter } from "@/domain/engine/derive";
 import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import { classResourceAsOther } from "@/domain/save/saveV2";
 import type { Character } from "@/types/character";
-import type { CombatContext, ResourceValues } from "@wrpg/campaign";
+import {
+  type CombatContext,
+  type ResourceValues,
+  poolOfName,
+} from "@wrpg/campaign";
 import {
   ABILITY_TEXT_INDEX,
   HANDBOOK_COMBAT,
@@ -45,10 +49,7 @@ export function combatContext(
       if (field === "other") return other.max;
       if (field !== "pendingXp") return resources[field].max;
     },
-    poolOf: (resource) => {
-      const pool = poolOf(resource, other.name);
-      return pool === null ? null : combatPoolField(pool);
-    },
+    poolOf: (resource) => poolOfName(resource, other.name),
     inFight,
     names,
   };

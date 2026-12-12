@@ -20,6 +20,9 @@ importers:
       '@wrpg/campaign':
         specifier: workspace:*
         version: link:../../packages/campaign
+      '@wrpg/handbook':
+        specifier: workspace:*
+        version: link:../../packages/handbook
       hono:
         specifier: ^5.0.0
         version: 5.0.0

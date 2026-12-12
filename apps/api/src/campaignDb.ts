@@ -8,9 +8,11 @@
 import type { Database } from "bun:sqlite";
 import {
   type CampaignState,
+  type CombatState,
   EMPTY_CAMPAIGN_STATE,
   type ResourceEdit,
   characterParticipantId,
+  normalizeBattle,
   syncCharacters,
 } from "@wrpg/campaign";
 import { uniqueFriendlyId } from "./friendlyId.ts";
@@ -77,6 +79,26 @@ export function campaignQueries(db: Database) {
   const resourceEditsStmt = db.query<ResourceEdit, [number, string]>(
     "SELECT field, value, rev FROM campaign_resource_edits WHERE user_id = ? AND slug = ?",
   );
+  // The server's last write of a character's live battle state, reapplied like the resource edits above.
+  db.run(`CREATE TABLE IF NOT EXISTS campaign_battle_edits (
+    user_id INTEGER NOT NULL,
+    slug TEXT NOT NULL,
+    battle TEXT NOT NULL,
+    rev INTEGER NOT NULL,
+    PRIMARY KEY (user_id, slug),
+    FOREIGN KEY (user_id, slug) REFERENCES campaign_characters(user_id, slug) ON DELETE CASCADE
+  )`);
+  const battleEditStmt = db.query<
+    { battle: string; rev: number },
+    [number, string]
+  >("SELECT battle, rev FROM campaign_battle_edits WHERE user_id = ? AND slug = ?");
+  const upsertBattleEditStmt = db.query<
+    unknown,
+    [number, string, string, number]
+  >(`
+    INSERT INTO campaign_battle_edits (user_id, slug, battle, rev) VALUES (?, ?, ?, ?)
+    ON CONFLICT(user_id, slug) DO UPDATE SET battle = excluded.battle, rev = excluded.rev
+  `);
   const upsertResourceEditStmt = db.query<
     unknown,
     [number, string, string, number, number]
@@ -176,6 +198,29 @@ export function campaignQueries(db: Database) {
       { field, value, rev }: ResourceEdit,
     ) => {
       upsertResourceEditStmt.run(userId, slug, field, value, rev);
+    },
+    /** The server's last battle state for the character, cleaned; null when it never wrote one. */
+    battleEdit: (
+      userId: number,
+      slug: string,
+    ): { battle: CombatState; rev: number } | null => {
+      const row = battleEditStmt.get(userId, slug);
+      if (!row) return null;
+      let stored: unknown;
+      try {
+        stored = JSON.parse(row.battle);
+      } catch {
+        return null;
+      }
+      return { battle: normalizeBattle(stored), rev: row.rev };
+    },
+    rememberBattleEdit: (
+      userId: number,
+      slug: string,
+      battle: CombatState,
+      rev: number,
+    ) => {
+      upsertBattleEditStmt.run(userId, slug, JSON.stringify(battle), rev);
     },
     campaign: (id: string): CampaignRow | null => byIdStmt.get(id) ?? null,
     campaignByInvite: (code: string): CampaignRow | null =>

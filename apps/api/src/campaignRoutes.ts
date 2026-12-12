@@ -18,21 +18,26 @@ import {
   type InviteCharacter,
   MAX_COVER_BYTES,
   MAX_NAME,
+  type CombatStep,
   applyAction,
   characterParticipantId,
-  fightEndValues,
+  combatChange,
+  damageTakenSteps,
+  fightEndSteps,
+  fightStartSteps,
   fileTypeOf,
   isAllowed,
   parseAction,
   parseResourceValues,
   parseTimePassed,
   parseXpAward,
-  readResourceLimits,
   stateForPlayers,
-  timePassedValues,
-  turnStartValues,
+  timePassedSteps,
+  turnEndSteps,
+  turnStartSteps,
   turnStartedBy,
 } from "@wrpg/campaign";
+import { HANDBOOK_COMBAT } from "@wrpg/handbook";
 import type { Context, Hono } from "hono";
 import { streamSSE } from "hono/streaming";
 import type { CampaignRow } from "./campaignDb.ts";
@@ -100,6 +105,17 @@ const readName = async (c: Context) => {
 
 type CampaignEnv = { Variables: { user: UserRow } };
 
+type Member = { user_id: number; slug: string };
+/** The combat steps of one event for a member, built from its stored save. */
+type MemberSteps = (character: unknown, envelope: unknown) => CombatStep[];
+
+const combatDefs = (entryId: string) => HANDBOOK_COMBAT[entryId];
+
+/** The participant is in the campaign's running fight. */
+const inFightIn = (state: CampaignState, participantId: string) =>
+  state.combat !== null &&
+  state.participants.some((p) => p.id === participantId && p.inCombat);
+
 /** The picture's address; the token in it changes with every new picture, so browsers may keep it for long. */
 const coverUrlOf = (campaign: CampaignRow, viaInvite = false) =>
   campaign.cover
@@ -130,11 +146,29 @@ export function addCampaignRoutes(
   };
 
   const renewResources = (
-    { user_id, slug }: { user_id: number; slug: string },
+    { user_id, slug }: Member,
     edit: Parameters<Db["editResources"]>[2],
   ) => {
     if (db.editResources(user_id, slug, edit) === true)
       characterSaved(user_id, slug);
+  };
+
+  /** Runs combat events on a member's stored save as one edit (pools + `battle`). */
+  const runCombat = (
+    member: Member,
+    inFight: boolean,
+    events: readonly MemberSteps[],
+  ) => {
+    if (!events.length) return;
+    renewResources(member, (character, envelope) =>
+      combatChange(
+        character,
+        envelope,
+        { inFight },
+        combatDefs,
+        events.flatMap((steps) => steps(character, envelope)),
+      ),
+    );
   };
 
   const ownIds = (id: string, userId: number) =>
@@ -389,23 +423,37 @@ export function addCampaignRoutes(
     if (transition.states) {
       const { before, after } = transition.states;
       const startedId = turnStartedBy(before, action, after);
-      if (startedId !== null) {
-        const member = db
-          .campaignMembers(id)
-          .find((m) => characterParticipantId(m.user_id, m.slug) === startedId);
-        if (member)
-          renewResources(member, (character, envelope) =>
-            turnStartValues(character, readResourceLimits(envelope)),
-          );
-      }
-      if (action.type === "endCombat" && before.combat !== null) {
-        for (const member of db.campaignMembers(id))
-          renewResources(member, fightEndValues);
+      // The turn that was running ends when another one starts (a round correction starts none).
+      const endedId =
+        startedId !== null && before.combat ? before.combat.activeId : null;
+      const fightStarted = before.combat === null && after.combat !== null;
+      const fightEnded = before.combat !== null && after.combat === null;
+      for (const member of db.campaignMembers(id)) {
+        const pid = characterParticipantId(member.user_id, member.slug);
+        const events: MemberSteps[] = [];
+        if (pid === endedId) events.push(turnEndSteps);
+        if (fightStarted && inFightIn(after, pid)) events.push(fightStartSteps);
+        if (pid === startedId) events.push(turnStartSteps);
+        if (fightEnded) events.push(fightEndSteps);
+        runCombat(
+          member,
+          inFightIn(after, pid) || inFightIn(before, pid),
+          events,
+        );
       }
     }
     notify(id);
     return sendView(c, id);
   });
+
+  const storedHealth = ({ user_id, slug }: Member): number | null => {
+    const data = db.getCharacter(user_id, slug);
+    const health = data
+      ? (JSON.parse(data) as { character?: { resources?: { health?: unknown } } })
+          .character?.resources?.health
+      : undefined;
+    return typeof health === "number" ? health : null;
+  };
 
   const memberInUrl = (c: Context, id: string) =>
     db
@@ -432,9 +480,21 @@ export function addCampaignRoutes(
       if (!open || !member) return notFound(c);
       if (!open.isGm) return forbidden(c);
       if (!values) return c.json({ error: "bad resources" }, 400);
+      const healthBefore = storedHealth(member);
       const result = db.editResources(member.user_id, member.slug, values);
       if (result === false) return c.json({ error: "old save format" }, 409);
       if (result === true) characterSaved(member.user_id, member.slug);
+      // Damage the GM deals during the fight fires "when you take damage" rules.
+      const damage =
+        healthBefore !== null && values.health !== undefined
+          ? healthBefore - values.health
+          : 0;
+      const pid = characterParticipantId(member.user_id, member.slug);
+      if (
+        damage > 0 &&
+        inFightIn(db.campaignState(open.campaign), pid)
+      )
+        runCombat(member, true, [() => damageTakenSteps(damage)]);
       return sendView(c, open.campaign.id);
     },
   );
@@ -475,9 +535,14 @@ export function addCampaignRoutes(
         () => "",
       ),
     );
+    const campaign = db.campaign(id);
+    const state = campaign ? db.campaignState(campaign) : null;
     for (const member of db.campaignMembers(id))
-      renewResources(member, (character, envelope) =>
-        timePassedValues(character, readResourceLimits(envelope), elapsed),
+      runCombat(
+        member,
+        state !== null &&
+          inFightIn(state, characterParticipantId(member.user_id, member.slug)),
+        [(character, envelope) => timePassedSteps(character, envelope, elapsed)],
       );
     notify(id);
     return sendView(c, id);

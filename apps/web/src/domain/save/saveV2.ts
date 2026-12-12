@@ -62,7 +62,7 @@ import type {
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
 import type { CombatState } from "@wrpg/campaign";
-import { normalizeBattle } from "./savedBattle";
+import { normalizeBattle } from "@wrpg/campaign";
 import type { UnmappedV1Decision } from "./v1Decisions";
 
 /** v2 saves name abilities by v1 id; ./migrations/v2ToV3.ts maps them. */
