@@ -1,6 +1,7 @@
 /** Adapts the open sheet and its handbook entries to the shared combat transitions. */
 import type { UseSpec } from "@/components/abilities/abilityUse";
 import type { ResourcePool } from "@/domain/character/mutations/resources";
+import { amountValue } from "@/domain/engine/combat";
 import type { DerivedCharacter } from "@/domain/engine/derive";
 import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import { classResourceAsOther } from "@/domain/save/saveV2";
@@ -13,6 +14,7 @@ import {
 import {
   ABILITY_TEXT_INDEX,
   HANDBOOK_COMBAT,
+  rollDice,
   stripLinks,
 } from "@wrpg/handbook";
 import type { ActionFacts } from "@wrpg/handbook/combat";
@@ -52,6 +54,8 @@ export function combatContext(
     poolOf: (resource) => poolOfName(resource, other.name),
     inFight,
     names,
+    amount: (amount) => amountValue(derived, amount),
+    roll: (dice) => rollDice(dice),
   };
 }
 

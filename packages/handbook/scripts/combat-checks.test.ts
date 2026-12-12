@@ -248,3 +248,49 @@ test("uses need a positive count or a formula, and the uses counter id is reserv
   assertError({ uses: { per: "day", count: 0 } }, /uses\.count/);
   assertError({ counters: [{ id: "uses", name: "X" }] }, /reserved/);
 });
+
+test("a manual trigger needs a label; other triggers take none", () => {
+  assertError({ triggers: [{ on: "manual" }] }, /manual trigger needs a label/);
+  assertError(
+    { triggers: [{ on: "hit", label: "Trafienie" }] },
+    /label is only for manual triggers/,
+  );
+  assert.deepEqual(
+    check({
+      triggers: [
+        {
+          on: "manual",
+          label: "Udana Parada",
+          gain: [
+            {
+              pool: { resource: "energy" },
+              or: [{ resource: "rage" }],
+              amount: "1d4+1",
+            },
+          ],
+        },
+      ],
+    }),
+    { errors: [], warnings: [] },
+  );
+});
+
+test("abilityNote references combat entries; counterCost needs a local counter and no ways", () => {
+  assertError(
+    { passive: [{ kind: "abilityNote", abilityIds: [missingId], note: "x" }] },
+    /abilityNote\.abilityIds/,
+  );
+  assertError(
+    { counterCost: [{ counter: charge.id, amount: 1 }] },
+    /unknown counter charge/,
+  );
+  assert.deepEqual(
+    check({
+      counters: [charge],
+      counterCost: [{ counter: charge.id, amount: 2 }],
+      uses: { per: "turn", count: 1 },
+      passive: [{ kind: "abilityNote", abilityIds: [target.id], note: "d8" }],
+    }),
+    { errors: [], warnings: [] },
+  );
+});

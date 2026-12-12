@@ -8,10 +8,13 @@ import {
   type CombatState,
   EMPTY_COMBAT,
   type Outcome,
+  correctRoll,
   damageTaken,
   fightEnd,
   fightStart,
+  fireManual,
   leaveEffect,
+  manualTriggers,
   renewalStopped,
   setOutcome,
   timePassed,
@@ -713,4 +716,233 @@ test("a trigger with startsEffect primes the entry's effect, reversed with the o
   // The next basic shot after a hit spends it.
   const next = use(state, ctx, "s2", undefined, {}, shot);
   assert.deepEqual(next.ended, ["hunter"]);
+});
+
+test("a manual trigger primes a one-shot effect that the next basic attack consumes; undo reverses it", () => {
+  const defs: Record<string, CombatData> = {
+    parada: {
+      triggers: [{ on: "manual", label: "Udana Parada", startsEffect: true }],
+      effect: {
+        kind: "buff",
+        duration: { turns: 2 },
+        consumedBy: { kind: "basicAttack" },
+        noManualExit: true,
+        bonuses: [
+          { kind: "damage", scope: { kind: "basicAttack" }, amount: 2 },
+        ],
+      },
+    },
+  };
+  const ctx = context({}, defs);
+  const [manual] = manualTriggers(defs.parada, "parada");
+  assert.equal(manual.key, "parada:0");
+  let fired = fireManual(EMPTY_COMBAT, ctx, { id: "m1", key: manual.key });
+  assert.deepEqual(fired.state.active, [{ entryId: "parada", turnsLeft: 2 }]);
+  const undone = undoUse(fired.state, ctx, "m1");
+  assert.deepEqual(undone.state.active, []);
+  assert.deepEqual(undone.state.turn, []);
+
+  fired = fireManual(EMPTY_COMBAT, ctx, { id: "m1", key: manual.key });
+  const attacked = use(fired.state, ctx, "u1", undefined, {}, attack);
+  assert.deepEqual(attacked.state.active, []);
+  assert.deepEqual(attacked.ended, ["parada"]);
+});
+
+test("a manual trigger respects when and perTurn, and only fires the asked key", () => {
+  const defs: Record<string, CombatData> = {
+    gniew: {
+      triggers: [
+        {
+          on: "manual",
+          label: "Śmierć sojusznika",
+          perTurn: 1,
+          gain: [{ pool: { resource: "rage" }, amount: 3 }],
+        },
+        {
+          on: "manual",
+          label: "Inne",
+          when: [{ kind: "inFight" }],
+          gain: [{ pool: { resource: "energy" }, amount: 1 }],
+        },
+      ],
+    },
+  };
+  const ctx = context({ other: 0, energy: 0 }, defs, { inFight: false });
+  const first = fireManual(EMPTY_COMBAT, ctx, { id: "m1", key: "gniew:0" });
+  assert.equal(first.values.other, 3);
+  assert.equal(first.values.energy, 0);
+  const second = fireManual(
+    first.state,
+    { ...ctx, values: first.values },
+    { id: "m2", key: "gniew:0" },
+  );
+  assert.equal(second.state.turn.length, 1, "perTurn blocks the second");
+  const outside = fireManual(EMPTY_COMBAT, ctx, { id: "m3", key: "gniew:1" });
+  assert.equal(outside.values.energy, 0, "when: inFight does not hold");
+});
+
+test("dice gains are rolled, reported, picked among alternative pools and corrected", () => {
+  const defs: Record<string, CombatData> = {
+    duch: {
+      triggers: [
+        {
+          on: "manual",
+          label: "Zdana Koncentracja",
+          gain: [
+            {
+              pool: { resource: "energy" },
+              or: [{ resource: "rage" }],
+              amount: "1d4+1",
+            },
+          ],
+        },
+      ],
+    },
+  };
+  const ctx = context({ energy: 2, other: 0 }, defs, { roll: () => 4 });
+  const fired = fireManual(EMPTY_COMBAT, ctx, { id: "m1", key: "duch:0" });
+  assert.equal(fired.values.energy, 6);
+  assert.equal(fired.rolls.length, 1);
+  assert.equal(fired.rolls[0].dice, "1d4+1");
+  assert.equal(fired.rolls[0].rolled, 4);
+  assert.ok(fired.notes[0].startsWith("1d4+1: wypadło 4, +4 Energia"));
+
+  const corrected = correctRoll(
+    fired.state,
+    { ...ctx, values: fired.values },
+    fired.rolls[0],
+    2,
+  );
+  assert.equal(corrected.values.energy, 4);
+  assert.equal(corrected.roll.applied, 2);
+  const undone = undoUse(
+    corrected.state,
+    { ...ctx, values: corrected.values },
+    "m1",
+  );
+  assert.equal(undone.values.energy, 2);
+
+  const picked = fireManual(EMPTY_COMBAT, ctx, {
+    id: "m2",
+    key: "duch:0",
+    choices: { picks: { 0: 1 }, rolled: { 0: 3 } },
+  });
+  assert.equal(picked.values.other, 3, "the player picked Gniew, rolled 3");
+  assert.equal(picked.values.energy, 2);
+
+  const noEnergy = context({ other: 0 }, defs, {
+    roll: () => 5,
+    poolOf: (resource) => (resource === "rage" ? "other" : null),
+  });
+  const fallback = fireManual(EMPTY_COMBAT, noEnergy, {
+    id: "m3",
+    key: "duch:0",
+  });
+  assert.equal(
+    fallback.values.other,
+    3,
+    "first tracked pool, clamped at max 3",
+  );
+  assert.equal(fallback.rolls[0].applied, 3);
+});
+
+test("a dice gain without a roller asks the player to roll; formulas use ctx.amount", () => {
+  const defs: Record<string, CombatData> = {
+    x: {
+      triggers: [
+        {
+          on: "turnEnd",
+          gain: [
+            { pool: { resource: "energy" }, amount: "1d6" },
+            { pool: { resource: "stamina" }, amount: "1/10 SPT" },
+          ],
+        },
+      ],
+    },
+  };
+  const ctx = context({ energy: 0, stamina: 0 }, defs, {
+    amount: (amount) => (amount === "1/10 SPT" ? 2 : undefined),
+  });
+  const ended = turnEnd(EMPTY_COMBAT, ctx);
+  assert.equal(ended.values.energy, 0);
+  assert.equal(ended.values.stamina, 2);
+  assert.ok(ended.notes.includes("Rzuć 1d6 (x)"));
+});
+
+test("uses per turn reset at the turn's start", () => {
+  const defs: Record<string, CombatData> = {
+    raz: { uses: { per: "turn", count: 1 } },
+  };
+  const ctx = context({}, defs);
+  const used = use(EMPTY_COMBAT, ctx, "u1", "raz");
+  assert.equal(usesSoFar(used.state, "raz"), 1);
+  assert.equal(usesSoFar(turnStart(used.state, ctx).state, "raz"), 0);
+});
+
+test("a primed effect is consumed by a matching reaction or ability type", () => {
+  const defs: Record<string, CombatData> = {
+    unik: {
+      effect: {
+        kind: "buff",
+        consumedBy: { kind: "reaction", skillIds: ["skill:unik"] },
+        bonuses: [{ kind: "reminder", note: "+10 do następnego Uniku" }],
+      },
+    },
+    uderzenie: {
+      effect: {
+        kind: "buff",
+        consumedBy: { kind: "abilityType", type: "uderzenie" },
+        bonuses: [
+          {
+            kind: "damage",
+            scope: { kind: "abilityType", type: "uderzenie" },
+            amount: 2,
+          },
+        ],
+      },
+    },
+  };
+  const ctx = context({}, defs);
+  let state = use(EMPTY_COMBAT, ctx, "a", "unik").state;
+  state = use(state, ctx, "b", "uderzenie").state;
+  const parry = use(
+    state,
+    ctx,
+    "c",
+    undefined,
+    {},
+    {
+      kind: "reaction",
+      skillId: "skill:parada",
+    },
+  );
+  assert.equal(
+    parry.state.active.length,
+    2,
+    "Parada does not consume a Unik bonus",
+  );
+  const dodge = use(
+    state,
+    ctx,
+    "d",
+    undefined,
+    {},
+    {
+      kind: "reaction",
+      skillId: "skill:unik",
+    },
+  );
+  assert.deepEqual(dodge.ended, ["unik"]);
+  const strike = use(
+    state,
+    ctx,
+    "e",
+    undefined,
+    {},
+    {
+      kind: "ability",
+      types: ["uderzenie"],
+    },
+  );
+  assert.deepEqual(strike.ended, ["uderzenie"]);
 });

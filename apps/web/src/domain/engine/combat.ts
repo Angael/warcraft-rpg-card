@@ -13,6 +13,7 @@ import {
   type ConditionEnv,
   HANDBOOK_COMBAT,
   conditionsHold,
+  isDiceAmount,
   scopeMatches,
 } from "@wrpg/handbook";
 import { type Breakdown, addPart, emptyBreakdown } from "./breakdowns";
@@ -34,11 +35,8 @@ export interface DerivedCombat {
   level: number;
 }
 
-const DICE = /\d*k\d+|\d*d\d+/i;
-
 /** Whether an amount is dice ("1d4-1"): rolled at the table, never added to a number. */
-export const isDiceAmount = (amount: string | number): amount is string =>
-  typeof amount === "string" && DICE.test(amount);
+export { isDiceAmount };
 
 /**
  * A number or handbook formula amount for this character, rounded down like the sheet's
@@ -129,10 +127,25 @@ export const combatReminders = (
   derived: DerivedCharacter,
 ): { sourceId: string; note: string | undefined }[] =>
   derived.combat.bonuses.flatMap(({ sourceId, bonus, holds }) => {
+    // A change to another ability is shown on that ability's card (`abilityNotes`).
+    if (bonus.kind === "abilityNote") return [];
     if (bonus.kind === "reminder" && holds !== false)
       return [{ sourceId, note: bonus.note }];
     return holds === "judged" ? [{ sourceId, note: judgedNote(bonus) }] : [];
   });
+
+/** Changes other owned entries make to one ability ("Zmienia: Mistrz Parady — kość rośnie do d8"). */
+export const abilityNotes = (
+  derived: DerivedCharacter,
+  abilityId: string,
+): { sourceId: string; note: string }[] =>
+  derived.combat.bonuses.flatMap(({ sourceId, bonus, holds }) =>
+    bonus.kind === "abilityNote" &&
+    holds !== false &&
+    bonus.abilityIds.includes(abilityId)
+      ? [{ sourceId, note: bonus.note }]
+      : [],
+  );
 
 export const isCombatSource = (
   derived: DerivedCharacter,

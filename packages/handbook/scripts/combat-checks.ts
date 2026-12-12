@@ -8,6 +8,7 @@ import {
   type HandbookCombat,
   type Trigger,
   USES_COUNTER,
+  isDiceAmount,
 } from "../src/combat.ts";
 import { isCombatEntry } from "../src/content.ts";
 import { stripLinks } from "../src/links.ts";
@@ -73,8 +74,8 @@ export function combatIssues(
       error(`counter id "${USES_COUNTER}" is reserved for uses`);
     if (data.uses) {
       const { count, per } = data.uses;
-      if (per !== "day" && per !== "fight")
-        error(`uses.per must be "day" or "fight"`);
+      if (per !== "turn" && per !== "day" && per !== "fight")
+        error(`uses.per must be "turn", "day" or "fight"`);
       if (
         typeof count === "number"
           ? !Number.isInteger(count) || count < 1
@@ -103,6 +104,12 @@ export function combatIssues(
     ];
     for (const bonus of bonuses) {
       if ("scope" in bonus) checkScope(bonus.scope);
+      if (bonus.kind === "abilityNote") {
+        if (!bonus.abilityIds.length) error("abilityNote needs abilityIds");
+        for (const target of bonus.abilityIds)
+          checkCombatReference("abilityNote.abilityIds", target);
+        if (!bonus.note.trim()) error("abilityNote needs a note");
+      }
       checkConditions(bonus.when);
     }
     for (const trigger of [
@@ -111,11 +118,28 @@ export function combatIssues(
     ]) {
       if (trigger.scope) checkScope(trigger.scope);
       checkConditions(trigger.when);
-      for (const { pool } of trigger.gain ?? []) checkPool(pool);
+      if (trigger.on === "manual" && !trigger.label?.trim())
+        error("a manual trigger needs a label");
+      if (trigger.on !== "manual" && trigger.label !== undefined)
+        error("label is only for manual triggers");
+      for (const gain of trigger.gain ?? []) {
+        for (const pool of [gain.pool, ...(gain.or ?? [])]) checkPool(pool);
+        if (
+          typeof gain.amount === "string" &&
+          !isDiceAmount(gain.amount) &&
+          !/\d/.test(gain.amount)
+        )
+          error(
+            `gain amount must be a number, dice or a formula: ${gain.amount}`,
+          );
+      }
     }
     for (const way of data.ways ?? []) {
       for (const { counter } of way.counterCost ?? []) checkPool({ counter });
     }
+    for (const { counter } of data.counterCost ?? []) checkPool({ counter });
+    if (data.counterCost && data.ways)
+      error("counterCost with ways: put it on each way");
   }
 
   return { errors, warnings };

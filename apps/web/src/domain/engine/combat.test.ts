@@ -3,7 +3,12 @@ import { createDefaultCharacter } from "@/types/character";
 import { type CombatBonus, HANDBOOK_COMBAT } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
 import { sourceLabel } from "./characterDerived";
-import { combatBreakdown, combatReminders, isCombatSource } from "./combat";
+import {
+  abilityNotes,
+  combatBreakdown,
+  combatReminders,
+  isCombatSource,
+} from "./combat";
 import { derive } from "./derive";
 import { inputsFromCharacter } from "./inputs";
 
@@ -183,5 +188,36 @@ describe("handbook combat bonuses", () => {
       dice: [],
       judged: [{ sourceId: STANCE }, { sourceId: STANCE, note: "Bliski cel" }],
     });
+  });
+});
+
+describe("abilityNote", () => {
+  it("is listed on the target ability while the source is owned, not as a reminder", () => {
+    const combatData = {
+      ...HANDBOOK_COMBAT,
+      [IMPROVED]: {
+        passive: [
+          {
+            kind: "abilityNote" as const,
+            abilityIds: [STANCE],
+            note: "kość rośnie do d8",
+          },
+        ],
+      },
+    };
+    const owned = derive({ ...stanceInputs(), combatData });
+    expect(abilityNotes(owned, STANCE)).toEqual([
+      { sourceId: IMPROVED, note: "kość rośnie do d8" },
+    ]);
+    expect(abilityNotes(owned, IMPROVED)).toEqual([]);
+    expect(
+      combatReminders(owned).some(({ note }) => note === "kość rośnie do d8"),
+    ).toBe(false);
+    const notOwned = derive({
+      ...stanceInputs(),
+      boughtAbilityIds: [STANCE],
+      combatData,
+    });
+    expect(abilityNotes(notOwned, STANCE)).toEqual([]);
   });
 });

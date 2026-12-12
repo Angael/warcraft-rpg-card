@@ -103,11 +103,19 @@ export function normalizeBattle(value: unknown): CombatState {
     list(value)
       .map(effectOf)
       .filter((effect) => effect !== undefined);
-  const journal = (part: Record<string, unknown>) => ({
-    gained: delta(part.gained),
-    fired: numbers(part.fired),
-    ended: effectList(part.ended),
-  });
+  const journal = (part: Record<string, unknown>) => {
+    const started = list(part.started).flatMap((value) => {
+      const item = object(value);
+      const effect = effectOf(item?.effect);
+      return effect ? [{ effect, replaced: effectList(item?.replaced) }] : [];
+    });
+    return {
+      gained: delta(part.gained),
+      fired: numbers(part.fired),
+      ended: effectList(part.ended),
+      ...(started.length ? { started } : {}),
+    };
+  };
 
   const state = object(value);
   const active = effectList(state?.active);
@@ -139,6 +147,10 @@ export function normalizeBattle(value: unknown): CombatState {
         gained: delta(part.gained),
         ...(started ? { started } : {}),
         replaced: effectList(part.replaced),
+        ...(list(part.consumed).length
+          ? { consumed: effectList(part.consumed) }
+          : {}),
+        ...(part.counted === true ? { counted: true as const } : {}),
         ...(useTriggers ? { useTriggers: journal(useTriggers) } : {}),
         ...(outcomeTriggers
           ? { outcomeTriggers: journal(outcomeTriggers) }

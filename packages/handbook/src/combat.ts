@@ -126,6 +126,13 @@ export type CombatBonus = (
     }
   /** Something the player must remember: shown with the "not counted" mark, never added. */
   | { kind: "reminder"; note: string }
+  /**
+   * A change to other abilities that no grant op expresses ("kość Uderzenia Umysłu rośnie do d8",
+   * "Blok Tarczą trwa o 1 turę dłużej"): shown on each target ability's card, with the "not
+   * counted" mark, as "Zmienia: <this entry> — <note>". Only while the holder owns this entry.
+   * A cost/cooldown change an `AbilityMechanicsOp` fits exactly is a `modifyAbility` grant instead.
+   */
+  | { kind: "abilityNote"; abilityIds: string[]; note: string }
 ) & { when?: Condition[] };
 
 /**
@@ -143,10 +150,30 @@ export type TriggerEvent =
   | "turnStart"
   | "turnEnd"
   | "fightStart"
-  | "fightEnd";
+  | "fightEnd"
+  /**
+   * An event the app can't see ("Udana Parada", "Śmierć sojusznika", "Zdana Koncentracja"): the
+   * card (and Twoje statusy while it applies) shows a button with the trigger's `label` that
+   * fires it.
+   */
+  | "manual";
+
+/**
+ * A pool change of a trigger. `amount` may be a formula ("1/10 SPT") or dice ("1d4+1", rolled by
+ * the app when the trigger fires, the player may correct the roll); negative spends. `or` lists
+ * alternative pools ("1d6+2 Energii / Gniewu"): the first pool the character tracks is used, a
+ * manual trigger lets the player pick when more than one is tracked.
+ */
+export interface TriggerGain {
+  pool: CombatPool;
+  or?: CombatPool[];
+  amount: Amount;
+}
 
 export interface Trigger {
   on: TriggerEvent;
+  /** The button text of a `manual` trigger ("Udana Parada"); required for it. */
+  label?: string;
   /** For use/success/fail/hit/crit/kill: which action it must be. Absent = any. */
   scope?: ActionScope;
   when?: (
@@ -158,7 +185,7 @@ export interface Trigger {
     | { kind: "spentThisTurn"; resources: ResourceId[]; atLeast: number }
   )[];
   /** Positive gains, negative spends. Pools stop at their maximum and at 0. */
-  gain?: { pool: CombatPool; amount: number }[];
+  gain?: TriggerGain[];
   /** Ends this entry's effect ("kończy się, gdy…"). */
   endsEffect?: true;
   /**
@@ -254,11 +281,16 @@ export type CombatNeed =
 export interface CombatData {
   /**
    * "Maksymalnie 3 użycia na dzień", "raz na walkę": how often the entry may be used. The app
-   * counts uses (counter `usesKey(entryId)`), resets them at the day's start or the fight's end
-   * and shows "1/3 dziś" on the use button; it only warns, never blocks. `count` may be a formula
-   * ("1+1/10 SPT"), computed by the sheet.
+   * counts uses (counter `usesKey(entryId)`), resets them at the turn's start, the day's start or
+   * the fight's end and shows "1/3 dziś" on the use button; it only warns, never blocks. `count`
+   * may be a formula ("1+1/10 SPT"), computed by the sheet. "Najwyżej raz na turę" → per "turn".
    */
-  uses?: { per: "day" | "fight"; count: Amount };
+  uses?: { per: "turn" | "day" | "fight"; count: Amount };
+  /**
+   * "Koszt 2 Kosmicznej Mocy oraz 4 Energii" on an entry with one way of use: its own counters
+   * spent by the use button, on top of the mechanics' cost (with `ways`, each way has its own).
+   */
+  counterCost?: { counter: string; amount: number }[];
   /** Two or more ways of use; the use button offers each. */
   ways?: WayOfUse[];
   /** Using the entry switches this on. */
@@ -388,6 +420,39 @@ function conditionHolds(
     case "judged":
       return "judged";
   }
+}
+
+const DICE = /\d*[dk]\d+/i;
+
+/** Whether an amount is dice ("1d4-1", "2k6"): rolled, never computed. */
+export const isDiceAmount = (amount: Amount): amount is string =>
+  typeof amount === "string" && DICE.test(amount);
+
+/**
+ * Rolls a dice amount ("1d4+1", "2d6-1", "1k8", "-1d4") with `random` (0 ≤ x < 1); undefined
+ * when the text is not plain dice with flat terms.
+ */
+export function rollDice(
+  amount: string,
+  random: () => number = Math.random,
+): number | undefined {
+  const text = amount.replace(/\s+/g, "").toLowerCase();
+  if (!/^[+-]?(\d*[dk]\d+|\d+)([+-](\d*[dk]\d+|\d+))*$/.test(text))
+    return undefined;
+  let total = 0;
+  for (const [, sign, term] of text.matchAll(/([+-]?)(\d*[dk]\d+|\d+)/g)) {
+    const factor = sign === "-" ? -1 : 1;
+    const dice = /^(\d*)[dk](\d+)$/.exec(term);
+    if (!dice) {
+      total += factor * Number(term);
+      continue;
+    }
+    const count = dice[1] ? Number(dice[1]) : 1;
+    const sides = Number(dice[2]);
+    for (let i = 0; i < count; i++)
+      total += factor * (1 + Math.floor(random() * sides));
+  }
+  return total;
 }
 
 /** Storage key of an entry's counter. */

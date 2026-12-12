@@ -4,6 +4,9 @@
  * Also counts uses of entries with `uses` (per day / per fight, counter `usesKey`), ends primed
  * effects (`consumedBy`) on the next matching use and starts an entry's effect from a trigger
  * (`startsEffect`); each is journaled on the use so undo and outcome changes reverse it.
+ * Manual triggers (`on: "manual"`, events the app can't see) fire through `fireManual`, journaled as
+ * a turn record so they undo like a use. Dice gains are rolled by `ctx.roll` (the caller's dice) and
+ * reported in `rolls`; `correctRoll` sets a rolled gain to the number really rolled at the table.
  */
 import type { ResourceId } from "@wrpg/handbook";
 import {
@@ -15,9 +18,11 @@ import {
   type ConditionEnv,
   type Trigger,
   type TriggerEvent,
+  type TriggerGain,
   type WeaponFilter,
   conditionsHold,
   counterKey,
+  isDiceAmount,
   scopeMatches,
   usesKey,
 } from "@wrpg/handbook/combat";
@@ -88,6 +93,29 @@ export interface CombatContext {
   poolOf: (resource: ResourceId) => ResourceField | null;
   inFight: boolean;
   names?: (entryId: string) => string;
+  /** A formula amount ("1/10 SPT") for this character; undefined when unknown (the gain is skipped). */
+  amount?: (amount: string, entryId: string) => number | undefined;
+  /** Rolls a dice amount ("1d4+1"); without it a dice gain is skipped with a note. */
+  roll?: (dice: string) => number | undefined;
+}
+
+/** A dice gain that was rolled, so the player can see and correct it. */
+export interface RolledGain {
+  /** The trigger (`${entryId}:${index}` / `${entryId}:effect:${index}`) and its gain index. */
+  trigger: string;
+  gainIndex: number;
+  entryId: string;
+  dice: string;
+  /** The number the dice gave (before the pool's limits). */
+  rolled: number;
+  /** What really changed the pool (limits applied). */
+  applied: number;
+  /** Pool name ("Energia", "Napięcie"). */
+  label: string;
+  target: { field: ResourceField } | { counter: string };
+  /** The turn record whose journal holds the gain, when there is one. */
+  useId?: string;
+  journal?: "use" | "outcome";
 }
 
 export interface CombatResult {
@@ -96,6 +124,8 @@ export interface CombatResult {
   ended: string[];
   started: string[];
   notes: string[];
+  /** Dice gains rolled by this change. */
+  rolls: RolledGain[];
 }
 
 const emptyDelta = (): PoolDelta => ({ values: {}, counters: {} });
@@ -117,6 +147,7 @@ function begin(state: CombatState, ctx: CombatContext): CombatResult {
     ended: [],
     started: [],
     notes: [],
+    rolls: [],
   };
 }
 
@@ -370,33 +401,108 @@ const RESOURCE_NAMES: Record<ResourceId, string> = {
   comboPoints: "Ładunki Zabójczej Kombinacji",
 };
 
+/** Which pool of a gain the character uses: the picked alternative, else the first it tracks. */
+function gainPool(
+  ctx: CombatContext,
+  gain: TriggerGain,
+  pick?: number,
+): CombatPool | undefined {
+  const pools = [gain.pool, ...(gain.or ?? [])];
+  const tracked = (pool: CombatPool) =>
+    "counter" in pool || ctx.poolOf(pool.resource) !== null;
+  if (pick !== undefined && pools[pick] && tracked(pools[pick]))
+    return pools[pick];
+  return pools.find(tracked);
+}
+
+/** The pools of a gain the character tracks (the player's choices for a manual trigger). */
+export function gainChoices(
+  ctx: CombatContext,
+  gain: TriggerGain,
+): { index: number; label: string }[] {
+  return [gain.pool, ...(gain.or ?? [])].flatMap((pool, index) => {
+    if ("counter" in pool) return [{ index, label: pool.counter }];
+    return ctx.poolOf(pool.resource) === null
+      ? []
+      : [{ index, label: RESOURCE_NAMES[pool.resource] }];
+  });
+}
+
+const decimalText = (value: number) => String(value).replace(".", ",");
+
 function gain(
   result: CombatResult,
   ctx: CombatContext,
   id: string,
   pool: CombatPool,
   amount: number,
-): PoolDelta {
+  dice?: string,
+): { applied: PoolDelta; roll?: Omit<RolledGain, "trigger" | "gainIndex"> } {
   const delta = emptyDelta();
   let label: string;
+  let target: RolledGain["target"];
   if ("resource" in pool) {
     const field = ctx.poolOf(pool.resource);
-    if (field === null) return delta;
+    if (field === null) return { applied: delta };
     delta.values[field] = amount;
     label = RESOURCE_NAMES[pool.resource];
+    target = { field };
   } else {
     const key = counterKey(pool.entryId ?? id, pool.counter);
     delta.counters[key] = amount;
     label = counterDef(ctx, key)?.name ?? pool.counter;
+    target = { counter: key };
   }
   const applied = changePools(result, ctx, delta, "gain");
   const actual =
-    Object.values(applied.values)[0] ?? Object.values(applied.counters)[0];
-  if (actual)
+    Object.values(applied.values)[0] ?? Object.values(applied.counters)[0] ?? 0;
+  const rolled = dice ? `${dice}: wypadło ${decimalText(amount)}, ` : "";
+  if (actual || dice)
     result.notes.push(
-      `${actual > 0 ? "+" : "−"}${String(Math.abs(actual)).replace(".", ",")} ${label} (${nameOf(ctx, id)})`,
+      `${rolled}${actual >= 0 ? "+" : "−"}${decimalText(Math.abs(actual))} ${label} (${nameOf(ctx, id)})`,
     );
-  return applied;
+  return {
+    applied,
+    ...(dice
+      ? {
+          roll: {
+            entryId: id,
+            dice,
+            rolled: amount,
+            applied: actual,
+            label,
+            target,
+          },
+        }
+      : {}),
+  };
+}
+
+/** The number a gain gives now: flat, a formula of the character, or dice (rolled or given). */
+function gainAmount(
+  result: CombatResult,
+  ctx: CombatContext,
+  entryId: string,
+  amount: TriggerGain["amount"],
+  rolled?: number,
+): { value?: number; dice?: string } {
+  if (typeof amount === "number") return { value: amount };
+  if (isDiceAmount(amount)) {
+    const value = rolled ?? ctx.roll?.(amount);
+    if (value === undefined)
+      result.notes.push(`Rzuć ${amount} (${nameOf(ctx, entryId)})`);
+    return { value, dice: amount };
+  }
+  const value = ctx.amount?.(amount, entryId);
+  if (value === undefined)
+    result.notes.push(`Policz ${amount} (${nameOf(ctx, entryId)})`);
+  return { value };
+}
+
+/** What a caller decided for a fired trigger: the pool picked per gain index, dice already rolled. */
+export interface TriggerChoices {
+  picks?: Record<number, number>;
+  rolled?: Record<number, number>;
 }
 
 function runTriggers(
@@ -404,6 +510,8 @@ function runTriggers(
   ctx: CombatContext,
   events: readonly TriggerEvent[],
   facts?: ActionFacts,
+  /** Fire only this trigger key (a manual trigger), with the caller's choices. */
+  only?: { key: string; choices?: TriggerChoices },
 ): TriggerChanges {
   const { state } = result;
   const changes: TriggerChanges = {
@@ -412,6 +520,7 @@ function runTriggers(
     ended: [],
   };
   function fire(trigger: Trigger, entryId: string, key: string) {
+    if (only && only.key !== key) return;
     if (trigger.scope && (!facts || !scopeMatches(trigger.scope, facts)))
       return;
     if (
@@ -449,8 +558,22 @@ function runTriggers(
       state.fired[key] = (state.fired[key] ?? 0) + 1;
       changes.fired[key] = (changes.fired[key] ?? 0) + 1;
     }
-    for (const { pool, amount } of trigger.gain ?? [])
-      addDelta(changes.gained, gain(result, ctx, entryId, pool, amount));
+    (trigger.gain ?? []).forEach((rule, index) => {
+      const pool = gainPool(ctx, rule, only?.choices?.picks?.[index]);
+      if (!pool) return;
+      const { value, dice } = gainAmount(
+        result,
+        ctx,
+        entryId,
+        rule.amount,
+        only?.choices?.rolled?.[index],
+      );
+      if (value === undefined) return;
+      const done = gain(result, ctx, entryId, pool, value, dice);
+      addDelta(changes.gained, done.applied);
+      if (done.roll)
+        result.rolls.push({ ...done.roll, trigger: key, gainIndex: index });
+    });
     if (trigger.endsEffect) {
       const active = state.active.find((effect) => effect.entryId === entryId);
       if (active) {
@@ -559,7 +682,113 @@ export function useEntry(
   use.gained = changes.gained;
   const recorded = journal(changes);
   if (recorded) use.useTriggers = recorded;
+  tagRolls(result, input.id, "use");
   return result;
+}
+
+function tagRolls(
+  result: CombatResult,
+  useId: string,
+  journal: "use" | "outcome",
+) {
+  result.rolls = result.rolls.map((roll) => ({ ...roll, useId, journal }));
+}
+
+/** The manual triggers (`on: "manual"`) an entry has, with their keys for `fireManual`. */
+export function manualTriggers(
+  data: CombatData | undefined,
+  entryId: string,
+): { key: string; trigger: Trigger; fromEffect: boolean }[] {
+  const own = (data?.triggers ?? []).flatMap((trigger, index) =>
+    trigger.on === "manual"
+      ? [{ key: `${entryId}:${index}`, trigger, fromEffect: false }]
+      : [],
+  );
+  const effect = (data?.effect?.triggers ?? []).flatMap((trigger, index) =>
+    trigger.on === "manual"
+      ? [{ key: `${entryId}:effect:${index}`, trigger, fromEffect: true }]
+      : [],
+  );
+  return [...own, ...effect];
+}
+
+/**
+ * Fires one manual trigger (a button for an event the app can't see) through the trigger rules:
+ * gains (dice rolled by `ctx.roll` unless `choices.rolled` gives them), `startsEffect`,
+ * `endsEffect`, `perTurn`, `when`. Journaled as a turn record (`id`), so `undoUse` reverses it.
+ * An entry's own trigger needs the entry owned; an effect's trigger needs the effect on.
+ */
+export function fireManual(
+  state: CombatState,
+  ctx: CombatContext,
+  input: { id: string; key: string; choices?: TriggerChoices },
+): CombatResult {
+  const result = begin(state, ctx);
+  if (state.turn.some(({ id }) => id === input.id)) return result;
+  const record: UseRecord = {
+    id: input.id,
+    key: `manual:${input.key}`,
+    facts: { kind: "other" },
+    paid: emptyDelta(),
+    outcome: [],
+    refunded: emptyDelta(),
+    gained: emptyDelta(),
+    replaced: [],
+  };
+  const changes = runTriggers(result, ctx, ["manual"], undefined, {
+    key: input.key,
+    ...(input.choices ? { choices: input.choices } : {}),
+  });
+  const recorded = journal(changes);
+  if (!recorded && !result.rolls.length) return result;
+  record.gained = changes.gained;
+  if (recorded) record.useTriggers = recorded;
+  result.state.turn.push(record);
+  tagRolls(result, input.id, "use");
+  return result;
+}
+
+/**
+ * Sets a rolled dice gain to `value` (what the dice really showed): the pool changes by the
+ * difference (within its limits) and the record's journal follows, so undo still reverses it all.
+ */
+export function correctRoll(
+  state: CombatState,
+  ctx: CombatContext,
+  roll: RolledGain,
+  value: number,
+): CombatResult & { roll: RolledGain } {
+  const result = begin(state, ctx);
+  const delta = emptyDelta();
+  // Measured from what really changed the pool, so a roll the maximum cut off corrects right.
+  const change = value - roll.applied;
+  if ("field" in roll.target) delta.values[roll.target.field] = change;
+  else delta.counters[roll.target.counter] = change;
+  const applied = changePools(result, ctx, delta, "gain");
+  const index = result.state.turn.findIndex(({ id }) => id === roll.useId);
+  if (index !== -1) {
+    const use = result.state.turn[index];
+    const key = roll.journal === "outcome" ? "outcomeTriggers" : "useTriggers";
+    const changes = use[key] ?? {
+      gained: emptyDelta(),
+      fired: {},
+      ended: [],
+    };
+    result.state.turn[index] = {
+      ...use,
+      gained: addDelta(addDelta(emptyDelta(), use.gained), applied),
+      [key]: {
+        ...changes,
+        gained: addDelta(addDelta(emptyDelta(), changes.gained), applied),
+      },
+    };
+  }
+  const actual =
+    Object.values(applied.values)[0] ?? Object.values(applied.counters)[0] ?? 0;
+  return {
+    ...result,
+    roll: { ...roll, rolled: value, applied: roll.applied + actual },
+  };
 }
 
 function refundFor(ctx: CombatContext, use: UseRecord): PoolDelta {
@@ -615,6 +844,7 @@ export function setOutcome(
   if (use.useTriggers) addDelta(use.gained, use.useTriggers.gained);
   const recorded = journal(changes);
   if (recorded) use.outcomeTriggers = recorded;
+  tagRolls(result, useId, "outcome");
   return result;
 }
 
@@ -727,6 +957,7 @@ export function turnStart(
   const result = begin(state, ctx);
   result.state.turn = [];
   result.state.fired = {};
+  resetUses(result, ctx, "turn");
   upkeep(result, ctx, "turnStart");
   runTriggers(result, ctx, ["turnStart"]);
   return result;
@@ -828,17 +1059,22 @@ export function timePassed(
   return result;
 }
 
-/** Clears the use counts of entries limited per `per` (a per-fight limit also resets on a new day). */
+/** Clears the use counts of entries limited per `per` (a shorter limit also resets with a longer one). */
 function resetUses(
   result: CombatResult,
   ctx: CombatContext,
-  per: "day" | "fight",
+  per: "turn" | "day" | "fight",
 ) {
+  const RESETS = {
+    turn: ["turn"],
+    fight: ["turn", "fight"],
+    day: ["turn", "fight", "day"],
+  };
   for (const key of Object.keys(result.state.counters)) {
     const entryId = key.slice(0, key.lastIndexOf("#"));
     if (key !== usesKey(entryId)) continue;
     const limit = ctx.defs(entryId)?.uses;
-    if (limit && (per === "day" || limit.per === "fight"))
+    if (limit && RESETS[per].includes(limit.per))
       delete result.state.counters[key];
   }
 }
