@@ -41,7 +41,13 @@ const EFFECTS = [
     name: "Stan bitewny",
     canLeave: true,
   },
-  { entryId: "ability:x:szal", name: "Szał", left: "2 tury", canLeave: false },
+  {
+    entryId: "ability:x:szal",
+    name: "Szał",
+    left: "2 tury",
+    turns: 2,
+    canLeave: false,
+  },
 ];
 const COUNTERS = [
   { key: "a#napiecie", name: "Napięcie", value: 2, max: 3 },
@@ -55,4 +61,14 @@ export const WithEffects: Story = {
 /** Outside a campaign: only the character's own effects, shown because something is on. */
 export const EffectsWithoutCampaign: Story = {
   args: { view: null, me: null, effects: EFFECTS, counters: COUNTERS },
+};
+/** No campaign fight, an effect counts turns: "Koniec tury" ends the player's own turn locally. */
+export const LocalTurnEnd: Story = {
+  args: {
+    view: null,
+    me: null,
+    effects: EFFECTS,
+    counters: COUNTERS,
+    onEndTurn: () => {},
+  },
 };

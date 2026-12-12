@@ -4,14 +4,16 @@
  * TurnDock, on every page, so they are not repeated here. Between fights the same block takes the player's
  * initiative for the next one.
  * The character's own effects (states, buffs it switched on) and counters ("Napięcie 2/3") are listed with the
- * statuses; they work without a campaign, so the block also shows outside a fight when something is on.
+ * statuses; they work without a campaign, so the block also shows outside a fight when something is on. Without a
+ * campaign fight a small "Koniec tury" ends the player's own turn locally (`turnEnd`, then the next `turnStart`), so
+ * effects with turns count down.
  * Use in: BattleTab (`FightPanel`, wired to the open character and its campaign); `FightPanelView` is the store-free view.
  * Keep out: what the TurnDock shows, GM controls (CampaignPage) and the player's own resources (sidebar).
  */
 import { combatContext } from "@/domain/combat/combatContext";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
-import { IconButton, Text } from "@/ui";
+import { Button, IconButton, Text } from "@/ui";
 import {
   type CampaignAction,
   type CampaignView,
@@ -19,6 +21,8 @@ import {
   MIN_INITIATIVE,
   type Participant,
   leaveEffect,
+  turnEnd,
+  turnStart,
 } from "@wrpg/campaign";
 import { X } from "lucide-react";
 import { useState } from "react";
@@ -78,6 +82,7 @@ export function FightPanelView({
   effects = [],
   counters = [],
   onLeave = () => {},
+  onEndTurn,
 }: {
   /** null: the character is in no campaign; only its own effects show. */
   view: CampaignView | null;
@@ -87,6 +92,8 @@ export function FightPanelView({
   effects?: readonly OwnEffect[];
   counters?: readonly OwnCounter[];
   onLeave?: (entryId: string) => void;
+  /** Ends the player's own turn without a campaign fight (shown only then, while an effect counts turns). */
+  onEndTurn?: () => void;
 }) {
   const [failed, setFailed] = useState(false);
   const inFight = Boolean(view && me && turnStateOf(view, me.id) !== null);
@@ -108,6 +115,11 @@ export function FightPanelView({
         <Text as="span" size="sm" weight="semibold" color="muted">
           {titled ? "Twoje statusy" : "Przed walką"}
         </Text>
+        {onEndTurn && !inFight && effects.some((effect) => effect.turns) ? (
+          <Button size="compact-xs" variant="default" onClick={onEndTurn}>
+            Koniec tury
+          </Button>
+        ) : null}
         {failed ? (
           <span className={s.failed} role="alert">
             Nie udało się. Spróbuj ponownie.
@@ -161,6 +173,20 @@ export function FightPanel() {
     });
     applyCombatResult(leaveEffect(character.battle, context, entryId));
   };
+  const endTurn = () => {
+    const { character, applyCombatResult } = useCharacterStore.getState();
+    const context = combatContext(character, deriveCharacter(character), {
+      inFight: false,
+    });
+    const ended = turnEnd(character.battle, context);
+    const next = turnStart(ended.state, { ...context, values: ended.values });
+    applyCombatResult({
+      ...next,
+      ended: [...ended.ended, ...next.ended],
+      notes: [...ended.notes, ...next.notes],
+    });
+  };
+  const inFight = Boolean(own && turnStateOf(own.view, own.me.id));
   return (
     <FightPanelView
       view={own?.view ?? null}
@@ -171,6 +197,7 @@ export function FightPanel() {
       effects={effects}
       counters={counters}
       onLeave={leave}
+      {...(inFight ? {} : { onEndTurn: endTurn })}
     />
   );
 }

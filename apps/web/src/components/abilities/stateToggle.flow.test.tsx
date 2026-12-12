@@ -66,3 +66,27 @@ it("Między oczy: the second way in the menu pays its own cost", async () => {
   expect(readSave().character.resources.energy).toBe(1);
   expect(readSave().character.battle.turn[0].wayId).toBe("dwureczna");
 });
+
+it("Without a campaign, Koniec tury in Twoje statusy counts a buff's turns down", async () => {
+  const BUFF = "ability:ludzie_krolestwo_stormwind:za_przymierze";
+  const character = createDefaultCharacter();
+  character.isCreated = true;
+  character.battle = {
+    ...character.battle,
+    active: [{ entryId: BUFF, turnsLeft: 2 }],
+  };
+  seedSave({ character: toSave(character) });
+  const user = await openApp("/battle");
+  const statuses = await screen.findByRole("region", { name: "Twoje statusy" });
+  await user.click(
+    within(statuses).getByRole("button", { name: "Koniec tury" }),
+  );
+  expect(readSave().character.battle.active).toEqual([
+    { entryId: BUFF, turnsLeft: 1 },
+  ]);
+  await user.click(
+    within(statuses).getByRole("button", { name: "Koniec tury" }),
+  );
+  expect(readSave().character.battle.active).toEqual([]);
+  expect(screen.queryByRole("region", { name: "Twoje statusy" })).toBeNull();
+});

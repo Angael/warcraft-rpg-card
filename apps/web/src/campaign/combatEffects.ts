@@ -20,6 +20,8 @@ export interface OwnEffect {
   name: string;
   /** "2 tury", "do końca walki"; undefined = until ended. */
   left?: string;
+  /** Turns left, when it counts turns (a local "Koniec tury" counts them down). */
+  turns?: number;
   canLeave: boolean;
 }
 export interface OwnCounter {
@@ -37,6 +39,7 @@ export const ownCombat = (
     entryId: effect.entryId,
     name: nameOf(effect.entryId),
     left: effectLeftText(effect),
+    ...(effect.turnsLeft === undefined ? {} : { turns: effect.turnsLeft }),
     canLeave: !HANDBOOK_COMBAT[effect.entryId]?.effect?.noManualExit,
   })),
   // Use counts (`combat.uses`) are shown on the use button, not as counters.
