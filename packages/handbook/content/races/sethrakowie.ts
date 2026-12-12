@@ -99,6 +99,14 @@ const data: RaceFile = {
       name: "Toksyna",
       page: 35,
       text: "trafienia krytyczne zatruwają wroga. Będzie on otrzymywał na początku swojej tury 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń przez okres 4 tur. Kolejne trafienia krytyczne odświeżają ten efekt.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Trafienie krytyczne zatruwa wroga na 4 tury: na początku swojej tury otrzymuje 1 punkt prawdziwych obrażeń. Kolejny krytyk odświeża efekt.",
+          },
+        ],
+      },
     },
   ],
   origins: [],

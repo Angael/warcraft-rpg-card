@@ -39,6 +39,74 @@ const data: RaceFile = {
       name: "Szał bitewny",
       page: 28,
       text: "otrzymanie obrażeń zwiększa szansę na trafienie krytyczne do najbliższego końca twojej tury o 5% (może się kumulować do 2 ładunków).",
+      combat: {
+        counters: [
+          {
+            id: "szal",
+            name: "Szał bitewny",
+            max: 2,
+            resetOn: "fightEnd",
+          },
+        ],
+        triggers: [
+          {
+            on: "damageTaken",
+            gain: [
+              {
+                pool: {
+                  counter: "szal",
+                },
+                amount: 1,
+              },
+            ],
+          },
+          {
+            on: "turnEnd",
+            gain: [
+              {
+                pool: {
+                  counter: "szal",
+                },
+                amount: -2,
+              },
+            ],
+          },
+        ],
+        passive: [
+          {
+            kind: "critRange",
+            scope: {
+              kind: "all",
+            },
+            amount: 5,
+            when: [
+              {
+                kind: "poolAtLeast",
+                pool: {
+                  counter: "szal",
+                },
+                amount: 1,
+              },
+            ],
+          },
+          {
+            kind: "critRange",
+            scope: {
+              kind: "all",
+            },
+            amount: 5,
+            when: [
+              {
+                kind: "poolAtLeast",
+                pool: {
+                  counter: "szal",
+                },
+                amount: 2,
+              },
+            ],
+          },
+        ],
+      },
     },
   ],
   origins: [
@@ -86,6 +154,18 @@ const data: RaceFile = {
           name: "Ochrona Przodków",
           page: 28,
           text: "prosisz przodków o pomoc. Generujesz 1d6+2 punktów Energii / Gniewu i zwiększasz swoją Odporność na Magię o 5 do początku swojej kolejnej tury. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne”.",
+          combat: {
+            effect: {
+              kind: "buff",
+              bonuses: [],
+              noManualExit: true,
+              triggers: [{ on: "turnStart", endsEffect: true }],
+            },
+            pending: [
+              { need: "trigger", note: "Użycie daje 1d6+2 Energii / Gniewu." },
+              { need: "buff", note: "+5 Odporności na Magię." },
+            ],
+          },
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",
@@ -162,6 +242,22 @@ const data: RaceFile = {
           name: "Buzująca Krew",
           page: 28,
           text: "kiedy otrzymujesz obrażenia, generujesz 1 punkt Energii / Gniewu. Może zadziałać maksymalnie raz na turę.",
+          combat: {
+            triggers: [
+              {
+                on: "damageTaken",
+                perTurn: 1,
+                gain: [
+                  {
+                    pool: {
+                      resource: "energy",
+                    },
+                    amount: 1,
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },
@@ -209,6 +305,37 @@ const data: RaceFile = {
           name: "Lok’tar Ogar!",
           page: 28,
           text: "zwiększasz szansę na sukces kolejnej akcji swojej i sojuszników o 10. Do końca swoich kolejnych tur otrzymujecie odporność na efekty kontroli tłumu. Jest to darmowa, pewna akcja „Inne”. Można użyć raz na godzinę. Można użyć jako reakcji.",
+          combat: {
+            effect: {
+              kind: "buff",
+              bonuses: [
+                { kind: "chance", scope: { kind: "all" }, amount: 10 },
+                {
+                  kind: "reminder",
+                  note: "Działa na sojuszników: +10 do sukcesu kolejnej akcji i odporność na kontrolę tłumu do końca ich kolejnych tur.",
+                },
+                {
+                  kind: "reminder",
+                  note: "Odporność na kontrolę tłumu trwa do końca twojej kolejnej tury, także po wykorzystaniu premii do sukcesu.",
+                },
+              ],
+              consumedBy: { kind: "all" },
+              noManualExit: true,
+              target: "ally",
+            },
+            ways: [
+              {
+                id: "akcja",
+                label: "Akcja darmowa",
+                mechanics: { castTime: { free: true } },
+              },
+              {
+                id: "reakcja",
+                label: "Reakcja",
+                mechanics: { castTime: { free: true } },
+              },
+            ],
+          },
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",

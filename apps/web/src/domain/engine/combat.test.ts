@@ -79,10 +79,12 @@ describe("handbook combat bonuses", () => {
       derived.combat.bonuses.find(
         ({ bonus }) => bonus.kind === "critMultiplier",
       );
+    const improvedReminders = (derived: typeof on) =>
+      combatReminders(derived).filter(({ sourceId }) => sourceId === IMPROVED);
     expect(multiplier(off)?.holds).toBe(false);
     expect(multiplier(on)?.holds).toBe("judged");
-    expect(combatReminders(off)).toEqual([]);
-    expect(combatReminders(on)).toEqual([
+    expect(improvedReminders(off)).toEqual([]);
+    expect(improvedReminders(on)).toEqual([
       { sourceId: IMPROVED, note: expect.stringContaining("połowa wartości") },
       { sourceId: IMPROVED, note: expect.stringContaining("Heroiczny Cios") },
     ]);

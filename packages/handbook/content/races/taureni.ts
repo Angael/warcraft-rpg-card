@@ -60,6 +60,7 @@ const data: RaceFile = {
       name: "Długa Wędrówka",
       page: 29,
       text: "co piąty poziom otrzymujesz 2 Żywotności (STA)[poziomy: 5, 10, 15, 20, 25].",
+      combat: {},
       grants: [
         {
           kind: "characteristic",
@@ -147,6 +148,20 @@ const data: RaceFile = {
           name: "Dar Cenariusa",
           page: 29,
           text: "zwiększa bonus do szansy na sukces „Szarży” do 15 [zamiast 10]. Zwiększa obrażenia akcji „Szarża” o 1/20 STA.",
+          combat: {
+            passive: [
+              {
+                kind: "chance",
+                scope: { kind: "basicAction", actionId: "action:szarza" },
+                amount: 5,
+              },
+              {
+                kind: "damage",
+                scope: { kind: "basicAction", actionId: "action:szarza" },
+                amount: "1/20 STA",
+              },
+            ],
+          },
         },
         {
           id: "ability:taureni_taureni_wysokogorscy:duch_eche_ro",
@@ -154,6 +169,25 @@ const data: RaceFile = {
           name: "Duch Eche’ro",
           page: 29,
           text: "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3 i otrzymać dodatkowo Osłonę o wartości 3 punkty [[Życia|keyword:zycie]] do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”.",
+          combat: {
+            effect: {
+              kind: "buff",
+              bonuses: [
+                {
+                  kind: "stat",
+                  grant: { kind: "movement", movement: 1, charge: 2, run: 3 },
+                },
+              ],
+              noManualExit: true,
+              duration: { turns: 1 },
+            },
+            pending: [
+              {
+                need: "buff",
+                note: "Osłona o wartości 3 punktów Życia trwa do końca kolejnej tury.",
+              },
+            ],
+          },
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",
@@ -216,6 +250,35 @@ const data: RaceFile = {
           name: "Rozgrzanie",
           page: 29,
           text: "jeśli w przeciągu tury wydałeś przynajmniej 3 punkty Energii / Gniewu, zyskujesz 1 Odporności na Magię do początku kolejnej tury i regenerujesz 1 punkt [[Życia|keyword:zycie]]. Może wystąpić raz na turę.",
+          combat: {
+            triggers: [
+              {
+                on: "use",
+                when: [
+                  {
+                    kind: "spentThisTurn",
+                    resources: ["energy", "rage"],
+                    atLeast: 3,
+                  },
+                ],
+                perTurn: 1,
+                gain: [{ pool: { resource: "health" }, amount: 1 }],
+                startsEffect: true,
+              },
+            ],
+            effect: {
+              kind: "buff",
+              bonuses: [],
+              noManualExit: true,
+              triggers: [{ on: "turnStart", endsEffect: true }],
+            },
+            pending: [
+              {
+                need: "buff",
+                note: "Po wydaniu co najmniej 3 Energii / Gniewu w turze +1 Odporności na Magię do początku kolejnej tury.",
+              },
+            ],
+          },
         },
       ],
     },
@@ -257,6 +320,14 @@ const data: RaceFile = {
           name: "Krzepa",
           page: 29,
           text: "obrażenia krytyczne zadawane przez postać zostają zwiększone o 1+1/20 STR [nie mnożące się]. Zdolności leczące w zakresie wartości krytycznych przywracają dodatkowo 1+1/20 SPT [[Życia|keyword:zycie]] swojemu celowi.",
+          combat: {
+            pending: [
+              {
+                need: "scopedBonus",
+                note: "Krytyk: +1+1/20 STR do obrażeń bez mnożenia albo +1+1/20 SPT do przywracanego Życia przy leczeniu.",
+              },
+            ],
+          },
         },
       ],
     },

@@ -44,6 +44,34 @@ const data: RaceFile = {
       name: "Determinacja",
       page: 21,
       text: "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu.",
+      combat: {
+        counters: [
+          {
+            id: "determinacja",
+            name: "Determinacja",
+            max: 7,
+          },
+        ],
+        triggers: [
+          {
+            on: "fail",
+            gain: [
+              {
+                pool: {
+                  counter: "determinacja",
+                },
+                amount: 1,
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "counter",
+            note: "Wydaj wszystkie ładunki jako darmową akcję, aby obniżyć wynik wybranego nieudanego testu o 2 za ładunek, bez uzyskania sukcesu krytycznego.",
+          },
+        ],
+      },
     },
     {
       id: "ability:ludzie:wzajemna_nienawisc",
@@ -51,6 +79,23 @@ const data: RaceFile = {
       name: "Wzajemna nienawiść",
       page: 21,
       text: "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych przeciwko Orkom.",
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: {
+              kind: "all",
+            },
+            amount: 5,
+            when: [
+              {
+                kind: "judged",
+                note: "Tylko akcje ofensywne przeciwko Orkom.",
+              },
+            ],
+          },
+        ],
+      },
     },
   ],
   origins: [
@@ -97,6 +142,28 @@ const data: RaceFile = {
           name: "Za Przymierze!",
           page: 21,
           text: "zwiększasz szansę na sukces kolejnej akcji swojej i sojuszników w ich najbliższej turze o 10 oraz wartość pierwszych zadanych przez nich i siebie obrażeń o 2. Można użyć raz na godzinę, jako akcji darmowej „Inne”.",
+          combat: {
+            effect: {
+              kind: "buff",
+              duration: { turns: 2 },
+              bonuses: [
+                { kind: "chance", scope: { kind: "all" }, amount: 10 },
+                {
+                  kind: "reminder",
+                  note: "Działa na sojuszników: +10 do sukcesu kolejnej akcji w ich najbliższej turze, +2 do pierwszych obrażeń.",
+                },
+              ],
+              consumedBy: { kind: "all" },
+              noManualExit: true,
+              target: "ally",
+            },
+            pending: [
+              {
+                need: "buff",
+                note: "+2 do pierwszych zadanych własnych obrażeń niezależnie od tego, czy zada je kolejna akcja.",
+              },
+            ],
+          },
           activation: "aktywna",
           fields: {
             Typ: "Inne",
@@ -153,6 +220,19 @@ const data: RaceFile = {
           name: "Walka w Sztormach",
           page: 21,
           text: "na początku tury masz 25% szansy na zignorowanie wybranego efektu [[spowolnienia|keyword:spowolnienie_x_y]], [[spętania|keyword:spetanie]], [[wyciszenia|keyword:wyciszenie_x]] i [[ogłuszenia|keyword:ogluszenie_x]] jakim jesteś objęty.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Na początku tury masz 25% szansy na zignorowanie wybranego Spowolnienia, Spętania, Wyciszenia lub Ogłuszenia, jakim jesteś objęty.",
+                when: [
+                  {
+                    kind: "inFight",
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },
@@ -195,6 +275,31 @@ const data: RaceFile = {
           name: "Silni Duchem",
           page: 21,
           text: "kiedy twoje [[Życie|keyword:zycie]] spadnie poniżej 1/3 wartości maksymalnej, otrzymujesz 1d6+2 Energii/ Gniewu, oraz +1 Odporności na Magię do końca walki. Może się aktywować raz na godzinę.",
+          combat: {
+            pending: [
+              { need: "trigger", note: "Odzyskujesz 1d6+2 Energii / Gniewu." },
+              { need: "buff", note: "Do końca walki +1 Odporności na Magię." },
+            ],
+            effect: {
+              kind: "buff",
+              bonuses: [],
+              noManualExit: true,
+              duration: { fight: true },
+            },
+            triggers: [
+              {
+                on: "damageTaken",
+                when: [
+                  { kind: "healthBelowPercent", percent: 33.333333333333336 },
+                  {
+                    kind: "judged",
+                    note: "Życie właśnie spadło poniżej 1/3 maksymalnej wartości, raz na godzinę.",
+                  },
+                ],
+                startsEffect: true,
+              },
+            ],
+          },
         },
         {
           id: "ability:ludzie_upadle_krolestwa:zemsta",
@@ -202,6 +307,23 @@ const data: RaceFile = {
           name: "Zemsta",
           page: 21,
           text: "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych przeciwko Nieumarłym.",
+          combat: {
+            passive: [
+              {
+                kind: "chance",
+                scope: {
+                  kind: "all",
+                },
+                amount: 5,
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Tylko akcje ofensywne przeciwko Nieumarłym.",
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },

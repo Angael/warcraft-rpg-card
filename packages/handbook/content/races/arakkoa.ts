@@ -53,6 +53,7 @@ const data: RaceFile = {
       name: "Szybka nauka",
       page: 37,
       text: "przy awansie na poziomy: 2, 4, 6 i 8 otrzymujesz dodatkowy Punkt Umiejętności.",
+      combat: {},
       grants: [
         {
           kind: "points",
@@ -94,6 +95,7 @@ const data: RaceFile = {
       name: "Poliglota",
       page: 37,
       text: "kiedy jesteś świadkiem rozmowy w języku, którego nie znasz, możesz wykonać rzut na INT+20. Jeśli go zdasz, rozumiesz ogólny przekaz konwersacji.",
+      combat: {},
     },
   ],
   origins: [
@@ -141,6 +143,14 @@ const data: RaceFile = {
           name: "Dzieci Niebios",
           page: 37,
           text: "Arakkoa ma zdolność lotu. W czasie lotu nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych].",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "W locie nie wykonujesz skomplikowanych akcji, w tym bitewnych.",
+              },
+            ],
+          },
         },
       ],
     },
@@ -180,6 +190,20 @@ const data: RaceFile = {
           name: "Życie w cieniach",
           page: 37,
           text: "Arakkoa rozpoczynają grę z umiejętnością „Ukrycie (2)”. Po wyjściu z Ukrycia, Arakkoa zyskuje 1 dodatkową akcję reakcji do początku swojej kolejnej tury.",
+          combat: {
+            passive: [
+              {
+                kind: "reactionsPerTurn",
+                amount: 1,
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Po wyjściu z Ukrycia, do początku kolejnej własnej tury.",
+                  },
+                ],
+              },
+            ],
+          },
           grants: [
             {
               kind: "skillRank",

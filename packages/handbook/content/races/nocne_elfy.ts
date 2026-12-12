@@ -43,6 +43,7 @@ const data: RaceFile = {
       name: "Dzieci Gwiazd",
       page: 26,
       text: "co piąty poziom otrzymujesz dodatkowo 2 Ducha (SPT)[poziomy: 5, 10, 15, 20, 25].",
+      combat: {},
       grants: [
         {
           kind: "characteristic",
@@ -92,6 +93,23 @@ const data: RaceFile = {
       name: "Pamięć Wojny Starożytnych",
       page: 26,
       text: "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko Demonom.",
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: {
+              kind: "all",
+            },
+            amount: 5,
+            when: [
+              {
+                kind: "judged",
+                note: "Tylko akcje ofensywne przeciwko Demonom.",
+              },
+            ],
+          },
+        ],
+      },
     },
   ],
   origins: [
@@ -145,6 +163,33 @@ const data: RaceFile = {
           name: "Nocni łowcy",
           page: 26,
           text: "zwiększa szansę na trafienie krytyczne Nocnego Elfa o 2% (4% podczas starć odbywających się po zachodzie Słońca).",
+          combat: {
+            passive: [
+              {
+                kind: "critRange",
+                scope: {
+                  kind: "all",
+                },
+                amount: 2,
+              },
+              {
+                kind: "critRange",
+                scope: {
+                  kind: "all",
+                },
+                amount: 2,
+                when: [
+                  {
+                    kind: "inFight",
+                  },
+                  {
+                    kind: "judged",
+                    note: "W starciu po zachodzie słońca łączny bonus wynosi +4%.",
+                  },
+                ],
+              },
+            ],
+          },
         },
         {
           id: "ability:nocne_elfy_kaldorei:nocne_istoty",
@@ -152,6 +197,38 @@ const data: RaceFile = {
           name: "Nocne Istoty",
           page: 26,
           text: "po zachodzie Słońca, szansa na sukces akcji „Unik”, „Parada” i „Ukrycie” rośnie o 5.",
+          combat: {
+            passive: [
+              {
+                kind: "chance",
+                scope: {
+                  kind: "reaction",
+                  skillIds: ["skill:unik", "skill:parada"],
+                },
+                amount: 5,
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Po zachodzie słońca.",
+                  },
+                ],
+              },
+              {
+                kind: "stat",
+                grant: {
+                  kind: "skillChance",
+                  skillId: "skill:ukrycie",
+                  amount: 5,
+                },
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Po zachodzie słońca.",
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },
@@ -213,6 +290,7 @@ const data: RaceFile = {
           name: "Sztuczki",
           page: 26,
           text: "otrzymujesz dostęp do Księgi Magii Uniwersalnej Maga i otrzymujesz 2 PU do wydania na zdolności z tejże księgi. Jeśli posiadałeś już do niej dostęp, zamiast tego zyskujesz 3 PU do wydania na zdolności z tejże księgi. Otrzymujesz dodatkowe 1 PU na poziomie 5, 10, 15, 20 i 25.",
+          combat: {},
           grants: [
             {
               kind: "schoolAccess",
@@ -287,6 +365,7 @@ const data: RaceFile = {
           name: "Magia w Żyłach",
           page: 26,
           text: "rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz [z klasy], zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.",
+          combat: {},
           grants: [
             {
               kind: "skillRankIncrease",

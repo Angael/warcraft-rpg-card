@@ -69,6 +69,27 @@ const data: RaceFile = {
       name: "Ślepe jak krety",
       page: 50,
       text: "istota otrzymuje karę -15 do wszystkich testów opartych wyłacznie na zmyśle wzroku. Istota staje się odporna na wszystkie efekty oślepienia (np. „Oślepiające Światło” Paladyna czy „Święte Słowo: Blask” Kapłana).",
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: {
+              kind: "all",
+            },
+            amount: -15,
+            when: [
+              {
+                kind: "judged",
+                note: "Test opiera się wyłącznie na wzroku.",
+              },
+            ],
+          },
+          {
+            kind: "reminder",
+            note: "Jesteś odporny na efekty oślepienia.",
+          },
+        ],
+      },
     },
     {
       id: "ability:niffeni:tworca_tuneli",
@@ -76,6 +97,7 @@ const data: RaceFile = {
       name: "Twórca tuneli",
       page: 50,
       text: "istota jest w stanie wykonywać stabilne tunele przy pomocy silnych łap. Czas wykonania tunelu zależy od kilku czynników (według tabeli).",
+      combat: {},
     },
     {
       id: "ability:niffeni:rzut_smrodkiem",
@@ -83,6 +105,74 @@ const data: RaceFile = {
       name: "Rzut smrodkiem",
       page: 50,
       text: "istota może wykonać w cel rzut posiadanym w ekwipunku wyjątkowo śmierdzącym obiektem  – akcja może się liczyć jako akcja „strzał” lub „inne”. Trafiony staje się wyjątkowo śmierdzący, otrzymując na 2+1/20 poziomu (Niffena) tury karę do sukcesu akcji o wartości -10+1/5 poziomu (Niffena). Efekt nie może być oczyszczony. Dodatkowo, ślad zapachu utrzymuje się na celu, zapewniając Niffenowi bonus +20 do testów na „Sztukę Przetrwania” i „Spostrzegawczość” w celu tropienia i wykrycia celu na okres 1 dnia (lub krócej, jeśli cel się umyje – ocenia Mistrz Gry).",
+      combat: {
+        ways: [
+          {
+            id: "strzal",
+            label: "Strzał",
+            mechanics: {
+              castTime: {
+                turns: 0.5,
+              },
+              range: {
+                base: 6,
+                scale: {
+                  characteristic: "STR",
+                  add: 1,
+                  per: 20,
+                },
+              },
+            },
+          },
+          {
+            id: "inne",
+            label: "Inne",
+            mechanics: {
+              castTime: {
+                turns: 0.5,
+              },
+              range: {
+                base: 6,
+                scale: {
+                  characteristic: "STR",
+                  add: 1,
+                  per: 20,
+                },
+              },
+            },
+          },
+        ],
+        passive: [
+          {
+            kind: "stat",
+            grant: {
+              kind: "skillChance",
+              skillId: "skill:sztuka_przetrwania",
+              amount: 20,
+            },
+            when: [
+              {
+                kind: "judged",
+                note: "Tropienie lub wykrywanie trafionego celu przez 1 dzień lub do umycia się, według Mistrza Gry.",
+              },
+            ],
+          },
+          {
+            kind: "stat",
+            grant: {
+              kind: "skillChance",
+              skillId: "skill:spostrzegawczosc",
+              amount: 20,
+            },
+            when: [
+              {
+                kind: "judged",
+                note: "Tropienie lub wykrywanie trafionego celu przez 1 dzień lub do umycia się, według Mistrza Gry.",
+              },
+            ],
+          },
+        ],
+      },
       fields: {
         Typ: "strzał",
         "Czas rzucania": "0,5 tury, zasięg: 6+1/20 STR",

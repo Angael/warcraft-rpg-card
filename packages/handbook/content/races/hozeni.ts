@@ -63,6 +63,20 @@ const data: RaceFile = {
       name: "Życie na drzewach",
       page: 43,
       text: "kiedy istota wspina się, jej prędkość jest jednakowa z prędkością ruchu. Kiedy wykonujesz test na „Akrobatykę”, wykonujesz 2 rzuty i wybierasz korzystniejszy,",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Podczas wspinaczki poruszasz się z normalną prędkością ruchu.",
+          },
+        ],
+        pending: [
+          {
+            need: "custom",
+            note: "W teście Akrobatyki wybierasz korzystniejszy z 2 rzutów.",
+          },
+        ],
+      },
     },
     {
       id: "ability:hozeni:malpia_ucieczka",
@@ -70,6 +84,20 @@ const data: RaceFile = {
       name: "Małpia Ucieczka",
       page: 43,
       text: "możesz wykonać specjalną akcję „Bieg” za 0,5 tury mniej. Jeśli wykorzystasz tą akcję, nie wywołasz ataków okazji, a wszystkie istoty na obszarze rozbłysku wokół punktu początkowego zostają spowolnione (2,1). Małpią Ucieczkę możesz wykonać jedynie jednokrotnie – potem, musisz zjeść 1 porcję dziennego prowiantu, by efektu można było użyć ponownie.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Specjalny Bieg skraca akcję o 0,5 tury, nie wywołuje ataków okazji i spowalnia (2,1) istoty w rozbłysku wokół punktu startu.",
+          },
+        ],
+        pending: [
+          {
+            need: "counter",
+            note: "Po 1 użyciu trzeba zjeść 1 porcję dziennego prowiantu, aby odnowić efekt.",
+          },
+        ],
+      },
     },
     {
       id: "ability:hozeni:gibka_malpa",
@@ -77,11 +105,17 @@ const data: RaceFile = {
       name: "Gibka Małpa",
       page: 43,
       text: "rozpoczyna z umiejętnością „Unik (1)”. Zwiększa szansę na sukces „Uniku” o 3.",
+      combat: {},
       grants: [
         {
           kind: "skillRank",
           skillId: "skill:unik",
           rank: 1,
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:unik",
+          amount: 3,
         },
       ],
     },
