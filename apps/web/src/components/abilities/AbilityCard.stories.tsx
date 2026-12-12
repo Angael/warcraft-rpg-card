@@ -423,3 +423,42 @@ export const UsesSpent: Story = {
     staged({ fight: null, values: POOLS }),
   ],
 };
+
+const WIEKSZA_PARADA = "ability:walka:wieksza_parada";
+/** A passive with a manual trigger: "Udana Parada" is a button the player presses when the parry succeeds. */
+export const ManualTrigger: Story = {
+  args: {
+    usable: true,
+    variant: "battle",
+    ability: resolveAbility({ abilityId: WIEKSZA_PARADA, bought: true }),
+    derived: {
+      legacy: false,
+      chanceBonuses: [],
+      modifications: [],
+      stats: [],
+    },
+  },
+  decorators: [
+    (Story) => (
+      <WithBattle battle={{ active: [], counters: {}, turn: [], fired: {} }}>
+        <Story />
+      </WithBattle>
+    ),
+    staged({ fight: null, values: POOLS }),
+  ],
+};
+
+/** Another owned entry changes this ability in a way no grant op expresses: "Zmienia: …" beside the chance. */
+export const ChangedByAnother: Story = {
+  args: {
+    derived: {
+      ...meta.args.derived,
+      notCounted: [
+        {
+          source: "Zmienia: Mistrz Parady",
+          note: "— kość obrażeń rośnie do d8",
+        },
+      ],
+    },
+  },
+};
