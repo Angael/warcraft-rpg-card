@@ -125,9 +125,6 @@ const data: LeftoversFile = {
         "Czas rzucania": "darmowe",
         Odnowienie: "3 razy na dzień",
       },
-      mechanicsCurated: {
-        cost: [],
-      },
       mechanics: {
         castTime: {
           free: true,

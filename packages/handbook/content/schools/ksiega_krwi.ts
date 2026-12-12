@@ -198,17 +198,6 @@ const data: SchoolFile = {
           "do 6+1/20 SPT jednostek od jednego z wytworzonych Krwawych Zwierciadeł",
         "Szansa (aktywacja zwierciadeł)": "UM +20",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "health",
-            amount: 1,
-          },
-        ],
-        castTime: {
-          turns: 1,
-        },
-      },
     },
     {
       id: "ability:ksiega_krwi:slowo_krwi_karmazynowa_zaraza",
@@ -264,11 +253,6 @@ const data: SchoolFile = {
         "Czas rzucania": "10 tur (1 minuta)",
         Koszt: "10 Energii",
         Szansa: "UM",
-      },
-      mechanicsCurated: {
-        castTime: {
-          turns: 10,
-        },
       },
       mechanics: {
         cost: [
@@ -494,12 +478,6 @@ const data: SchoolFile = {
         "Koszt (aktywacja fetysza)": "brak",
         "Czas rzucania (aktywacja fetysza)": "reakcja",
         "Szansa (aktywacja fetysza)": "pewne",
-      },
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          minutes: 10,
-        },
       },
     },
   ],

@@ -2,8 +2,7 @@
  * Why: the fight on the player's own battle screen, so nobody needs `/campaigns` to follow it. The order of play
  * is a queue: whoever is on turn stands first and the rest wait behind them, with a line where the next round
  * begins. Under it are the player's own statuses, spelled out. Between fights the same place shows the party
- * and takes the player's initiative. On the player's turn the header shows how much of it their actions took
- * (`TurnTimeMeter`).
+ * and takes the player's initiative.
  * Use in: BattleTab (`FightPanel`, wired to the open character's campaign); `FightPanelView` is the store-free view.
  * Keep out: GM controls (CampaignPage) and the player's own resources (sidebar).
  */
@@ -37,7 +36,6 @@ import { NumberField } from "./InlineField";
 import { PartySheetDialog } from "./PartySheetDialog";
 import { CharacterPortrait, CreaturePortrait } from "./Portrait";
 import { EndedStatuses, StatusMark } from "./StatusMark";
-import { TurnTimeMeter } from "./TurnTimeMeter";
 
 /** Slides the items of a list to their new places when the order changes. */
 function useSlide(order: string) {
@@ -245,14 +243,6 @@ export function FightPanelView({
               />
             </span>
           )}
-          {combat && turn?.isMine ? (
-            <TurnTimeMeter
-              spent={me.turnSpent ?? 0}
-              onChange={(spent) =>
-                void send({ type: "setTurnSpent", participantId: me.id, spent })
-              }
-            />
-          ) : null}
           {combat && turn?.isMine ? (
             <Button
               loading={sending}

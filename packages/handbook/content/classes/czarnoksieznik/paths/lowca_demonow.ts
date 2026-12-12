@@ -573,17 +573,6 @@ const data: PathFile = {
           classId: "class:lowca_demonow",
           level: 25,
           activation: "aktywna",
-          mechanicsCurated: {
-            cost: [
-              {
-                resource: "preparation",
-                amount: 1,
-              },
-            ],
-            castTime: {
-              minutes: 10,
-            },
-          },
         },
       ],
     },

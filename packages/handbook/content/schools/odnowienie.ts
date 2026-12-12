@@ -24,16 +24,6 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Astrologia”",
         "4 inne zdolności z księgi Odnowienia",
       ],
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          minutes: 1,
-        },
-        cooldown: {
-          every: 1,
-          unit: "hour",
-        },
-      },
       requirementRules: [
         [
           {
@@ -357,11 +347,6 @@ const data: SchoolFile = {
         Zasięg: "10+1/20 SPT",
         Szansa: "UM",
       },
-      mechanicsCurated: {
-        castTime: {
-          free: true,
-        },
-      },
       mechanics: {
         cost: [
           {
@@ -621,11 +606,6 @@ const data: SchoolFile = {
         "Czas rzucania": "10 minut / 3 tury",
         Koszt: "8 Energii",
         Szansa: "pewne / 3x rzut na UM",
-      },
-      mechanicsCurated: {
-        castTime: {
-          minutes: 10,
-        },
       },
       mechanics: {
         cost: [

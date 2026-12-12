@@ -25,12 +25,6 @@ const data: SchoolFile = {
       fields: {
         Składniki: "arkusz, 3x pył magiczny",
       },
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          turns: 0.5,
-        },
-      },
       requirementRules: [
         [
           {
@@ -54,12 +48,6 @@ const data: SchoolFile = {
       fields: {
         Składniki: "arkusz, 2 pyłu magicznego",
       },
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          minutes: 30,
-        },
-      },
     },
     {
       id: "ability:ksiega_inskrypcji:zwoj_oslony_magicznej",
@@ -75,9 +63,6 @@ const data: SchoolFile = {
         "Wartość osłony": "2d6+3",
         "Czas rzucania": "1 tura",
         Składniki: "Arkusz, 2x pył magiczny",
-      },
-      mechanicsCurated: {
-        cost: [],
       },
       mechanics: {
         castTime: {
@@ -97,17 +82,6 @@ const data: SchoolFile = {
       requirements: ["zdolność „Zwój zapisania większego zaklęcia”"],
       fields: {
         Składniki: "arkusz, kryształ magiczny, 1 pył magiczny",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 1,
-          },
-        ],
-        castTime: {
-          turns: 1,
-        },
       },
       requirementRules: [
         [
@@ -132,12 +106,6 @@ const data: SchoolFile = {
       fields: {
         Składniki: "Arkusz, 1x kryształ magiczny, 2x pył magiczny",
       },
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          turns: 2,
-        },
-      },
     },
     {
       id: "ability:ksiega_inskrypcji:zwoj_teleportacji",
@@ -150,12 +118,6 @@ const data: SchoolFile = {
       puCost: 2,
       fields: {
         Składniki: "Arkusz, 3x pył magiczny",
-      },
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          minutes: 1,
-        },
       },
     },
     {

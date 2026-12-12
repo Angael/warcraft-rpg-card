@@ -43,9 +43,6 @@ const data: SchoolFile = {
         "Czas rzucania": "1 tura",
         Szansa: "Pewne",
       },
-      mechanicsCurated: {
-        cost: [],
-      },
       mechanics: {
         castTime: {
           turns: 1,

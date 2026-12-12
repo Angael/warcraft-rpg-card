@@ -35,8 +35,6 @@ interface AbilityListProps {
   values?: FormulaValues | null;
   /** Off for another player's abilities: notes are then only shown. */
   notesEditable?: boolean;
-  /** The open character's own abilities: active ones get a "Użyj" button. */
-  usable?: boolean;
 }
 
 /** Spell cards in a grid, then the passive inscriptions under them. */
@@ -47,7 +45,6 @@ function AbilityGroupItems({
   onEdit,
   values,
   notesEditable,
-  usable,
 }: {
   items: AbilityListItem[];
   battle: boolean;
@@ -55,7 +52,6 @@ function AbilityGroupItems({
   onEdit?: (index: number) => void;
   values?: FormulaValues | null;
   notesEditable: boolean;
-  usable: boolean;
 }) {
   const [spells, passives] = useMemo(() => {
     const spell = (item: AbilityListItem) =>
@@ -80,7 +76,6 @@ function AbilityGroupItems({
       onEdit={onEdit}
       variant={battle ? "battle" : "default"}
       values={values}
-      usable={usable}
     />
   );
   return (
@@ -108,7 +103,6 @@ export const AbilityList = memo(function AbilityList({
   onEdit,
   values,
   notesEditable = true,
-  usable = false,
 }: AbilityListProps) {
   const isBattleMode = mode === "battle";
 
@@ -153,7 +147,6 @@ export const AbilityList = memo(function AbilityList({
               onEdit={onEdit}
               values={values}
               notesEditable={notesEditable}
-              usable={usable}
             />
           </Stack>
         );

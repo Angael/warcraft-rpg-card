@@ -31,12 +31,6 @@ const data: SchoolFile = {
         Efekty:
           "Sprawiasz, że 1 wybrane danie o typie „Konserwowanie” staje się zdatne do spożycia bezterminowo.",
       },
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          minutes: 30,
-        },
-      },
     },
     {
       id: "ability:ksiega_kucharska:podstawy_kuchni",

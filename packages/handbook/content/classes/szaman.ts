@@ -652,13 +652,6 @@ const data: ClassFile = {
             "Czas rzucania": "darmowe",
             Odnowienie: "raz na walkę",
           },
-          mechanicsCurated: {
-            cost: [],
-            cooldown: {
-              every: 1,
-              unit: "fight",
-            },
-          },
           mechanics: {
             castTime: {
               free: true,
@@ -806,9 +799,6 @@ const data: ClassFile = {
             "Czas rzucania": "0,5 tury",
             Zasięg: "6 j.",
             Szansa: "pewne",
-          },
-          mechanicsCurated: {
-            cost: [],
           },
           mechanics: {
             range: {

@@ -70,14 +70,6 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Szansa: "pewne",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 1,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           turns: 0.5,
@@ -107,18 +99,6 @@ const data: SchoolFile = {
         Koszt: "2 Energii, 2 Mocy Runicznej (za 1 ożywione zwłoki)",
         Zasięg: "5+1/20 SPT",
         Szansa: "UM+10 (-5 za każde dodatkowe zwłoki)",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 2,
-          },
-          {
-            resource: "runicPower",
-            amount: 2,
-          },
-        ],
       },
       mechanics: {
         range: {
@@ -301,18 +281,6 @@ const data: SchoolFile = {
           "4 Energii, 1 Mocy Runicznej (aktywacja) / 1 Mocy Runicznej (podtrzymywanie)",
         Szansa:
           "UM+15 (aktywacja), UM+25 (na początku każdej tury podtrzymania)",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 4,
-          },
-          {
-            resource: "runicPower",
-            amount: 1,
-          },
-        ],
       },
       mechanics: {
         castTime: {

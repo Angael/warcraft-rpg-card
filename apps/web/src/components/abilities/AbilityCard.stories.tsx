@@ -1,12 +1,6 @@
-import { MOCK_CHARACTER_PARTICIPANT } from "@/campaign/mockCampaign";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { Participant } from "@wrpg/campaign";
-import type { ComponentProps, ReactElement } from "react";
 import { AbilityCard } from "./AbilityCard";
-import { AbilityUseStage, type FightLink } from "./useAbilityUse";
-
-type AbilityCardProps = ComponentProps<typeof AbilityCard>;
 
 const ORZEZWIENIE =
   "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury.\n\nTyp: natychmiastowe\nCzas rzucania: darmowe\nWartość: 1d4 Energii\nKoszt: 1 Energii\nZasięg: 10\nSzansa: UM + 10";
@@ -204,95 +198,4 @@ export const Quest: Story = {
     }),
     derived: undefined,
   },
-};
-
-const USE_ABILITY = {
-  ...meta.args.ability,
-  description: ORZEZWIENIE.replace("Koszt: 1 Energii", "Koszt: 3 Energii")
-    .replace("Czas rzucania: darmowe", "Czas rzucania: 1 tura")
-    .replace(" Można użyć w jednej turze obok innej zdolności.", ""),
-};
-
-const USE_DERIVED = {
-  legacy: false,
-  chanceBonuses: [],
-  modifications: [],
-  stats: [
-    { field: "cost", label: "Koszt", value: "3 Energii" },
-    { field: "castTime", label: "Czas rzucania", value: "1 tura" },
-    { field: "cooldown", label: "Odnowienie", value: "raz na 4 tury" },
-    { field: "range", label: "Zasięg", value: "10 j." },
-  ],
-  mechanics: {
-    cost: [{ resource: "energy", amount: 3 }],
-    castTime: { turns: 1 },
-    cooldown: { every: 4, unit: "turn" },
-  },
-} satisfies NonNullable<AbilityCardProps["derived"]>;
-
-const POOLS = {
-  energy: 12,
-  stamina: 6,
-  health: 30,
-  preparation: 1,
-  other: 0,
-  otherName: "",
-};
-
-const fightWith = (me: Partial<Participant>, isMine = true) => ({
-  me: { ...MOCK_CHARACTER_PARTICIPANT, ...me },
-  isMine,
-  send: async () => true,
-});
-
-const staged =
-  (stage: { fight: FightLink | null; values: typeof POOLS }) =>
-  (Story: () => ReactElement) => (
-    <AbilityUseStage.Provider value={stage}>
-      <Story />
-    </AbilityUseStage.Provider>
-  );
-
-/** The owner's active ability: "Użyj" in the header pays the cost (and in a fight, turn time and cooldown). */
-export const UseReady: Story = {
-  args: {
-    usable: true,
-    variant: "battle",
-    ability: USE_ABILITY,
-    derived: USE_DERIVED,
-  },
-  decorators: [staged({ fight: fightWith({}), values: POOLS })],
-};
-/** Never blocked: too little Energy and no turn time left mute the button; the tooltip lists why. */
-export const UseMuted: Story = {
-  args: UseReady.args,
-  decorators: [
-    staged({
-      fight: fightWith({ turnSpent: 0.5 }),
-      values: { ...POOLS, energy: 1 },
-    }),
-  ],
-};
-/** A cooldown from the campaign fight sits quietly beside the button. */
-export const UseOnCooldown: Story = {
-  args: UseReady.args,
-  decorators: [
-    staged({
-      fight: fightWith({
-        cooldowns: [
-          {
-            key: meta.args.ability.abilityId,
-            name: "Orzeźwienie",
-            turns: 2,
-          },
-        ],
-      }),
-      values: POOLS,
-    }),
-  ],
-};
-/** Wide card on the abilities tab, outside a fight: only the cost counts. */
-export const UseManage: Story = {
-  args: { usable: true, ability: USE_ABILITY, derived: USE_DERIVED },
-  decorators: [staged({ fight: null, values: POOLS })],
 };

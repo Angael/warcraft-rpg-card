@@ -110,12 +110,6 @@ const data: CreaturesFile = {
             Szansa: "CHA+30",
             "Czas rzucania": "1 tura Towarzysza",
           },
-          mechanicsCurated: {
-            cost: [],
-            castTime: {
-              turns: 1,
-            },
-          },
         },
       ],
     },
@@ -269,9 +263,6 @@ const data: CreaturesFile = {
             Typ: "uderzenie",
             "Czas rzucania": "1 tura",
             Szansa: "pewne",
-          },
-          mechanicsCurated: {
-            cost: [],
           },
           mechanics: {
             castTime: {

@@ -317,17 +317,6 @@ const data: ClassFile = {
           classId: "class:czarnoksieznik",
           level: 15,
           activation: "aktywna",
-          mechanicsCurated: {
-            cost: [
-              {
-                resource: "energy",
-                amount: 4,
-              },
-            ],
-            castTime: {
-              turns: 0.5,
-            },
-          },
           mechanics: {
             cooldown: {
               every: 1,
@@ -344,12 +333,6 @@ const data: ClassFile = {
           classId: "class:czarnoksieznik",
           level: 15,
           activation: "aktywna",
-          mechanicsCurated: {
-            cost: [],
-            castTime: {
-              minutes: 10,
-            },
-          },
         },
       ],
     },
@@ -408,14 +391,6 @@ const data: ClassFile = {
             "Obrażenia własne": "1d8+1 Życia.",
             "Czas rzucania": "1 tura.",
             Szansa: "UM – 10.",
-          },
-          mechanicsCurated: {
-            cost: [
-              {
-                resource: "health",
-                amount: 1,
-              },
-            ],
           },
           mechanics: {
             castTime: {
@@ -491,12 +466,6 @@ const data: ClassFile = {
           level: 25,
           activation: "aktywna",
           refs: ["table:moc_inwazji"],
-          mechanicsCurated: {
-            cost: [],
-            castTime: {
-              minutes: 60,
-            },
-          },
         },
       ],
     },

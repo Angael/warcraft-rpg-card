@@ -48,9 +48,6 @@ const data: SchoolFile = {
         "Szansa (wytworzenie)": "pewne",
       },
       refs: ["table:trucizny_na_bronie_trucizny"],
-      mechanicsCurated: {
-        cost: [],
-      },
       mechanics: {
         castTime: {
           turns: 0.5,
@@ -277,18 +274,6 @@ const data: SchoolFile = {
           "2 Energii (broń dwuręczna)/6 Energii (broń jednoręczna), 4 ładunki Zabójczej Kombinacji",
         Szansa: "BS+MBS+10",
         Zasięg: "równy strzałowi podstawowemu",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 2,
-          },
-          {
-            resource: "comboPoints",
-            amount: 4,
-          },
-        ],
       },
       mechanics: {
         castTime: {

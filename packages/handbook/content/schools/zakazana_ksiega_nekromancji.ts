@@ -53,14 +53,6 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Szansa: "UM + 15",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 1,
-          },
-        ],
-      },
       mechanics: {
         range: {
           base: 15,
@@ -92,14 +84,6 @@ const data: SchoolFile = {
         Zasięg: "5+1/20 SPT",
         Szansa: "UM + 10 (-5 za każde dodatkowe zwłoki)",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 4,
-          },
-        ],
-      },
       mechanics: {
         range: {
           base: 5,
@@ -130,14 +114,6 @@ const data: SchoolFile = {
         "Czas działania": "2 tury (celu)",
         Zasięg: "10+1/20 PER",
         Szansa: "UM + 10",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "soulShard",
-            amount: 2,
-          },
-        ],
       },
       mechanics: {
         range: {
@@ -244,12 +220,6 @@ const data: SchoolFile = {
         "Czas rzucania (użycie)": "0,5 tury",
         "Szansa (użycie)": "pewne",
       },
-      mechanicsCurated: {
-        cost: [],
-        castTime: {
-          minutes: 60,
-        },
-      },
     },
     {
       id: "ability:zakazana_ksiega_nekromancji:pocisk_smierci",
@@ -310,17 +280,6 @@ const data: SchoolFile = {
         Zasięg: "3 j.",
         Szansa: "UM + 10 [rzut co turę]",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 1,
-          },
-        ],
-        castTime: {
-          turns: 1,
-        },
-      },
       mechanics: {
         range: {
           base: 3,
@@ -361,12 +320,6 @@ const data: SchoolFile = {
         Zasięg: "10 j.",
         Szansa: "UM",
         Odnowienie: "raz na 4 tury [2 tury w razie porażki]",
-      },
-      mechanicsCurated: {
-        cooldown: {
-          every: 4,
-          unit: "turn",
-        },
       },
       mechanics: {
         cost: [
@@ -422,14 +375,6 @@ const data: SchoolFile = {
         Koszt: "8 Energii, 1 Kryształ Magiczny",
         Szansa: "pewne",
       },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "energy",
-            amount: 8,
-          },
-        ],
-      },
       mechanics: {
         castTime: {
           minutes: 10,
@@ -481,9 +426,6 @@ const data: SchoolFile = {
           "do odwołania (1 tura [Akcja typu „Inne”]) lub utraty przytomności/śmierci użytkownika",
         "Czas rzucania": "1 minuta",
         Szansa: "pewne",
-      },
-      mechanicsCurated: {
-        cost: [],
       },
       mechanics: {
         castTime: {

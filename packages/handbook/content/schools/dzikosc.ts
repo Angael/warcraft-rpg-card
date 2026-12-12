@@ -106,9 +106,6 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Astrologia” i „Zielone usta”",
         "wykupione przynajmniej 2 różne zwierzęce formy",
       ],
-      mechanicsCurated: {
-        cost: [],
-      },
       requirementRules: [
         [
           {

@@ -3599,12 +3599,6 @@ const data: CraftingFile = {
           text: "Możesz uruchomić Tryb Subzero i zużyć do 6 ładunków „Lodowych Sopli”, by za każdy zużyty ładunek, zamrozić wybrane przez Ciebie pole w zasięgu do 10j., aby sprawić, że przez kolejne 10 tur przejście przez nie wywoływać będzie darmowy test na „Akrobatykę”. W przypadku porażki, istota natychmiast zostaje powalona i kończy ruch. Jeśli postać zaczyna turę na oblodzonym polu, wyjście z niego nie powoduje testu (postać nie przechodzi przez pole, na którym już się znajdowała). Jeśli podczas użycia na danym polu znajduje się istota, musi zdać test na „Wytrzymałość”, albo zostanie spętana.",
           activation: "aktywna",
           fields: {},
-          mechanicsCurated: {
-            cost: [],
-            castTime: {
-              turns: 1,
-            },
-          },
         },
       ],
     },
@@ -3723,14 +3717,6 @@ const data: CraftingFile = {
             Koszt: "2 energii za każdą zamienioną miejscami parę istot",
             Zasięg: "6 j.",
             Szansa: "pewne",
-          },
-          mechanicsCurated: {
-            cost: [
-              {
-                resource: "energy",
-                amount: 2,
-              },
-            ],
           },
           mechanics: {
             range: {

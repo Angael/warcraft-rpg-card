@@ -199,12 +199,6 @@ const data: SchoolFile = {
         Odnowienie: "raz na godzinę [więcej od poziomu 10]",
       },
       circle: 2,
-      mechanicsCurated: {
-        cooldown: {
-          every: 1,
-          unit: "hour",
-        },
-      },
       mechanics: {
         cost: [],
         castTime: {

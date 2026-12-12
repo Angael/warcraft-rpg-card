@@ -45,9 +45,6 @@ const data: SchoolFile = {
         "Czas rzucania": "1 tura",
         Szansa: "CHA+30+/-modyfikator za trudność Triku",
       },
-      mechanicsCurated: {
-        cost: [],
-      },
       mechanics: {
         castTime: {
           turns: 1,
@@ -98,9 +95,6 @@ const data: SchoolFile = {
         Koszt: "wstrzymuje bazową regenerację Energii",
         Szansa: "pewne",
       },
-      mechanicsCurated: {
-        cost: [],
-      },
       mechanics: {
         castTime: {
           minutes: 10,
@@ -120,14 +114,6 @@ const data: SchoolFile = {
         "Czas rzucania": "darmowe",
         Koszt: "1 Punkt Przygotowania + porcja pokarmu dla Towarzysza",
         Szansa: "pewne",
-      },
-      mechanicsCurated: {
-        cost: [
-          {
-            resource: "preparation",
-            amount: 1,
-          },
-        ],
       },
       mechanics: {
         castTime: {
@@ -185,11 +171,6 @@ const data: SchoolFile = {
         "Czas rzucania": "1 tura (Zwierzęcy Towarzysz), 0,5 tury (Łowca)",
         Koszt: "4 Energii",
         Szansa: "0,5 x (WS + MBB lub BS + MBS) + CHA + 10",
-      },
-      mechanicsCurated: {
-        castTime: {
-          turns: 0.5,
-        },
       },
       mechanics: {
         cost: [
@@ -249,11 +230,6 @@ const data: SchoolFile = {
         Zasięg: "3+1/20 AGY",
         Koszt: "5 Energii",
         Szansa: "CHA+15",
-      },
-      mechanicsCurated: {
-        castTime: {
-          turns: 0.5,
-        },
       },
       mechanics: {
         cost: [
