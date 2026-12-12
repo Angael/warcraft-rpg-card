@@ -1,7 +1,7 @@
 /**
  * Why: the one top bar for every route, mounted once in App so it never remounts between sections. It shows the
  * place you are in and nothing of the others: on the sheet its tabs, in the handbook and in campaigns only their
- * name. A player's campaign is a tab of their sheet ("Drużyna"), so there is never a campaign to pick; its GM sees the
+ * name. A player's campaign is a tab of their sheet ("Kampania"), so there is never a campaign to pick; its GM sees the
  * campaign's name with its own tabs instead (the table, the materials, the settings). The app's icon leads to `/`, the portrait on the right opens the menu with every other place (AppMenu).
  * Away from the sheet a player with a character gets one link back to it; during a fight it says when their turn
  * comes and leads to battle mode. A GM in their campaign has no use for it and does not get it.
@@ -123,7 +123,7 @@ export function AppTopBar() {
 
   const onSheet = isCreated && SHEET_PATHS.includes(pathname);
   const shownCampaign = list?.find(({ id }) => pathname.split("/")[2] === id);
-  // To a player the party is one more page of their sheet. A GM comes to the same address to run the game.
+  // To a player their campaign is one more page of their sheet. A GM comes to the same address to run the game.
   const partyPath =
     ownCampaign?.role === "player" ? `/campaigns/${ownCampaign.id}` : null;
   const onParty = partyPath !== null && shownCampaign?.id === ownCampaign?.id;
@@ -137,7 +137,7 @@ export function AppTopBar() {
   const sheetTabs = [
     ...SHEET_TABS,
     ...(hasAlchemy ? [{ path: TAB_TO_PATH.alchemy, label: "Alchemia" }] : []),
-    ...(partyPath ? [{ path: partyPath, label: "Drużyna" }] : []),
+    ...(partyPath ? [{ path: partyPath, label: "Kampania" }] : []),
   ];
   const tabs: SheetTab[] = hasTabs
     ? sheetTabs

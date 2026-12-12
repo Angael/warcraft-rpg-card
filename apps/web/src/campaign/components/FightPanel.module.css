@@ -1,4 +1,4 @@
-/* A small block: a label row, the player's own statuses, the GM's handouts. */
+/* A small block: a label row and the player's own statuses. */
 .panel {
   display: flex;
   flex-direction: column;
