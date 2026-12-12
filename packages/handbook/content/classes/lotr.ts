@@ -137,6 +137,7 @@ const data: ClassFile = {
           name: "Treningi sprawnościowe",
           page: 291,
           text: "zwiększa maksymalne Życie o 2, a maksymalną Kondycję o 1. Umiejętności „Atletyka” i „Akrobatyka” rośnie na poziom wyżej (może osiągnąć poziom 3 lub wyższy, mimo ograniczenia minimalnego poziomu).",
+          combat: {},
           classId: "class:lotr",
           level: 5,
           activation: "pasywna",
@@ -177,6 +178,15 @@ const data: ClassFile = {
             reward:
               "Wypicie Mikstury przywraca Ci o 50% więcej Życia i Energii.",
           },
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Wypicie Mikstury przywraca ci o 50% więcej Życia i Energii.",
+                when: [{ kind: "judged", note: "Ukończono zadanie." }],
+              },
+            ],
+          },
         },
         {
           id: "talent:lotr:5:dziedzictwo_zlodzieja",
@@ -184,6 +194,14 @@ const data: ClassFile = {
           name: "Dziedzictwo Złodzieja",
           page: 291,
           text: "zwiększa szansę na „Spostrzegawczość” o 5. Otrzymujesz 4 PU do wydania na umiejętności podstawowe, których cechą bazową jest (lub może być) Zręczność, Percepcja lub Żywotność.",
+          combat: {
+            pending: [
+              {
+                need: "passive",
+                note: "4 PU na umiejętności podstawowe ogranicza się do umiejętności opartych na AGY, PER lub STA.",
+              },
+            ],
+          },
           classId: "class:lotr",
           level: 5,
           activation: "pasywna",
@@ -206,6 +224,14 @@ const data: ClassFile = {
           name: "Patroszący Strzał",
           page: 291,
           text: "szybki strzał, który zadaje dotkliwe obrażenia fizyczne (nie wpływa na niego odporność na magię). Dzieli limit 2 użyć na turę ze zdolnością „Wypatroszenie”.",
+          combat: {
+            pending: [
+              {
+                need: "counter",
+                note: "Patroszący Strzał i Wypatroszenie mają wspólny limit 2 użyć na turę.",
+              },
+            ],
+          },
           classId: "class:lotr",
           level: 5,
           activation: "aktywna",
@@ -248,6 +274,7 @@ const data: ClassFile = {
           name: "Cichy, ale zabójczy",
           page: 291,
           text: "umożliwia wykupienie zdolności Kręgu 3 typu „Zabójstwo”. Daje + 5 bonusu szansy na sukces umiejętności typu „Zabójstwo”.",
+          combat: {},
           classId: "class:lotr",
           level: 10,
           activation: "pasywna",
@@ -270,6 +297,7 @@ const data: ClassFile = {
           name: "Zabójca Cieni",
           page: 291,
           text: "umożliwia wykupienie zdolności Kręgu 3 typu „Mistrzostwo Cieni”. Daje + 5 bonusu szansy na sukces umiejętności typu „Mistrzostwo Cieni”.",
+          combat: {},
           classId: "class:lotr",
           level: 10,
           activation: "pasywna",
@@ -292,6 +320,7 @@ const data: ClassFile = {
           name: "Największy Szermierz na całym Azeroth",
           page: 291,
           text: "umożliwia wykupienie zdolności Kręgu 3 typu „Walka”. Daje + 5 bonusu szansy na sukces umiejętności typu „Walka”.",
+          combat: {},
           classId: "class:lotr",
           level: 10,
           activation: "pasywna",
@@ -327,6 +356,14 @@ const data: ClassFile = {
           name: "Mistrz zasadzki",
           page: 291,
           text: "na początku każdej walki automatycznie wchodzisz w Ukrycie magiczne. Zwiększa szansę na sukces akcji Ukrycie o 5.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Zaczynasz każdą walkę w Ukryciu magicznym.",
+              },
+            ],
+          },
           classId: "class:lotr",
           level: 15,
           activation: "pasywna",
@@ -344,6 +381,14 @@ const data: ClassFile = {
           name: "Szybka Trutka",
           page: 291,
           text: "możesz użyć zatrucia broni zapewnianego przez „Trucizny na Bronie” jako akcji darmowej. Efektu tego możesz użyć nie częściej niż 3 razy na minutę. Zyskujesz dodatkowo 1 Punkt Przygotowania.",
+          combat: {
+            pending: [
+              {
+                need: "conditionalBonus",
+                note: "Zatrucie broni z Trucizn na Bronie może być akcją darmową do 3 razy na minutę.",
+              },
+            ],
+          },
           classId: "class:lotr",
           level: 15,
           activation: "pasywna",
@@ -361,6 +406,7 @@ const data: ClassFile = {
           name: "Popychadło",
           page: 291,
           text: "jeśli atak podstawowy wzmocniony pchnięciem trafi wroga [dużego lub mniejszego], odrzuca go o 1d3 jednostki w tył. Może wywołać to u Ciebie i twoich sojuszników atak okazji. Jeśli wróg trafi w inną istotę lub przeszkodę, otrzyma dodatkowo d4 [[prawdziwych|keyword:prawdziwe]] obrażeń.",
+          combat: {},
           classId: "class:lotr",
           level: 15,
           activation: "aktywna",
@@ -374,6 +420,14 @@ const data: ClassFile = {
           name: "Grupowe Ukrycie",
           page: 291,
           text: "Ukrycie Łotra może zadziałać też na wszystkich jego sojuszników w zasięgu 3 jednostek. Grupę łatwiej jest wykryć za każdego dodatkowego członka [o 5].",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Ukrycie obejmuje sojuszników do 3 j.; wykrycie jest łatwiejsze o 5 za każdego dodatkowego członka.",
+              },
+            ],
+          },
           classId: "class:lotr",
           level: 15,
           activation: "pasywna",
@@ -397,6 +451,11 @@ const data: ClassFile = {
           name: "Nadbieg",
           page: 291,
           text: "daje dodatkowe 0,5 tury w tej turze. Można użyć jako darmowej akcji, raz na turę.",
+          combat: {
+            pending: [
+              { need: "custom", note: "Daje dodatkowe 0,5 tury w tej turze." },
+            ],
+          },
           classId: "class:lotr",
           level: 20,
           activation: "aktywna",
@@ -428,6 +487,29 @@ const data: ClassFile = {
           name: "Przewaga",
           page: 291,
           text: "zwiększa zasięg akcji „Szarża” o 1. W czasie wykonywania Szarży można rzucić we wroga zdolność „Gwiazdy Cieni”, jednak z modyfikatorem szansy na sukces -10.",
+          combat: {
+            passive: [
+              {
+                kind: "chance",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:mistrzostwo_cieni:gwiazdy_cieni",
+                },
+                amount: -10,
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Rzucasz Gwiazdy Cieni w czasie Szarży.",
+                  },
+                ],
+              },
+              {
+                kind: "reminder",
+                note: "W czasie Szarży możesz rzucić Gwiazdy Cieni.",
+              },
+            ],
+            pending: [{ need: "passive", note: "Zasięg Szarży rośnie o 1." }],
+          },
           classId: "class:lotr",
           level: 20,
           activation: "pasywna",
@@ -438,6 +520,14 @@ const data: ClassFile = {
           name: "Pewny krok i ręka na spluwie",
           page: 291,
           text: "jeśli w przeciągu tury wykonałeś przynajmniej 1 akcję „Ruch”, na jej koniec możesz wyprowadzić pojedynczy strzał podstawowy we wroga w zasięgu.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Jeśli wykonałeś Ruch, na koniec tej tury możesz strzelić raz do wroga w zasięgu.",
+              },
+            ],
+          },
           classId: "class:lotr",
           level: 20,
           activation: "pasywna",
@@ -461,6 +551,24 @@ const data: ClassFile = {
           name: "Skupienie Cieni",
           page: 291,
           text: "wejście w „Ukrycie” zmniejsza koszt następnego użycia dowolnej Zdolności o połowę. Zniknięcie staje się akcją darmową, ale jego koszt rośnie do 4 Energii.",
+          combat: {
+            pending: [
+              {
+                need: "conditionalBonus",
+                note: "Wejście w Ukrycie obniża koszt następnej zdolności o połowę.",
+              },
+            ],
+          },
+          grants: [
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:mistrzostwo_cieni:znikniecie",
+              ops: [
+                { op: "setCastTime", castTime: { free: true } },
+                { op: "setCost", resource: "energy", amount: 4 },
+              ],
+            },
+          ],
           classId: "class:lotr",
           level: 25,
           activation: "pasywna",
@@ -471,6 +579,14 @@ const data: ClassFile = {
           name: "Brudne Sztuczki",
           page: 291,
           text: 'usuwa koszt Energii „Garoty” i „Ciosu poniżej pasa". Od teraz te zdolności zadają obrażenia [[prawdziwe|keyword:prawdziwe]].',
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Garota i Cios poniżej pasa zadają obrażenia prawdziwe.",
+              },
+            ],
+          },
           classId: "class:lotr",
           level: 25,
           activation: "pasywna",
@@ -507,6 +623,21 @@ const data: ClassFile = {
           name: "Mistrz Uderzenia",
           page: 291,
           text: "kiedy wyprowadzasz akcje ofensywne przeciwko celowi, który nie wykonał jeszcze żadnych akcji w tej turze, szansa na trafienie krytyczne tych akcji jest większa o 7%.",
+          combat: {
+            passive: [
+              {
+                kind: "critRange",
+                scope: { kind: "all" },
+                amount: 7,
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Akcja ofensywna przeciw celowi, który nie wykonał jeszcze żadnej akcji w tej turze.",
+                  },
+                ],
+              },
+            ],
+          },
           classId: "class:lotr",
           level: 25,
           activation: "pasywna",
@@ -517,6 +648,14 @@ const data: ClassFile = {
           name: "Komfort przede wszystkim",
           page: 291,
           text: "jeśli w promieniu 8 jednostek nie znajduje się żaden przeciwnik, na koniec tury otrzymujesz dodatkowy ładunek na rzecz zdolności „Kombinacja” lub „Zabójcza Kombinacja”. Ładunki nie generują się, jeżeli w ciągu ostatnich 6 tur nie zadałeś żadnych obrażeń. Ładunki zanikają w tempie 1 na minutę poza walką.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Na koniec tury dodaj 1 ładunek Kombinacji lub Zabójczej Kombinacji, jeśli w promieniu 8 j. nie ma przeciwnika, a ty zadałeś obrażenia w ostatnich 6 turach. Poza walką ubywa 1 ładunek na minutę.",
+              },
+            ],
+          },
           classId: "class:lotr",
           level: 25,
           activation: "pasywna",

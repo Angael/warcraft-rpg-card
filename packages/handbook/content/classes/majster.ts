@@ -123,6 +123,7 @@ const data: ClassFile = {
           name: "Fachowiec",
           page: 398,
           text: "postać zyskuje dodatkowo 2 PU do wydania w ramach Księgi Inżynierii, jak również 2 PU do wydania na [[umiejętności podstawowe|rule:umiejetnosci:basic]].",
+          combat: {},
           classId: "class:majster",
           level: 5,
           activation: "pasywna",
@@ -145,6 +146,14 @@ const data: ClassFile = {
           name: "Miłośnik ruchu i zasobów zużywalnych",
           page: 398,
           text: "ilekroć postać używa przedmiotu zużywalnego z Księgi Technologii lub Mikstury leczniczej, ma możliwość wykonania akcji „Ruch” jako akcji darmowej, jednak z kosztem 1 punktu Kondycji.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Po użyciu przedmiotu zużywalnego z Księgi Technologii lub Mikstury leczniczej możesz wykonać darmowy Ruch za 1 Kondycji.",
+              },
+            ],
+          },
           classId: "class:majster",
           level: 5,
           activation: "pasywna",
@@ -155,6 +164,11 @@ const data: ClassFile = {
           name: "Tragarz",
           page: 398,
           text: "zwiększa Siłę (STR) postaci o +4, jak również jej Maksymalne [[Obciążenie|keyword:obciazenie]] o +2 j.",
+          combat: {
+            pending: [
+              { need: "passive", note: "Maksymalne Obciążenie rośnie o 2 j." },
+            ],
+          },
           classId: "class:majster",
           level: 5,
           activation: "pasywna",
@@ -172,6 +186,14 @@ const data: ClassFile = {
           name: "Złomiarz",
           page: 398,
           text: "postać generuje na początku dnia dodatkowy 1 punkt „Złomu”. Począwszy od poziomu 15-tego ma na początku każdego dnia 25% szansy na wygenerowanie dodatkowo 1 j. „Lepszego Złomu”.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Na początku dnia generujesz dodatkowo 1 Złomu, a od poziomu 15 masz też 25% szansy na 1 Lepszego Złomu.",
+              },
+            ],
+          },
           classId: "class:majster",
           level: 5,
           activation: "pasywna",
@@ -195,6 +217,7 @@ const data: ClassFile = {
           name: "Specjalizacja: Rozbiórka",
           page: 398,
           text: "pozwala na [[wykupienie zdolności|rule:wydawanie_punktow_umiejetnosci:zdolnosci]] III Kręgu księgi Rozbiórki. Zwiększa szansę na sukces wszystkich zdolności typu Rozbiórki o +5.",
+          combat: {},
           classId: "class:majster",
           level: 10,
           activation: "pasywna",
@@ -217,6 +240,7 @@ const data: ClassFile = {
           name: "Specjalizacja: Wsparcie",
           page: 398,
           text: "pozwala na [[wykupienie zdolności|rule:wydawanie_punktow_umiejetnosci:zdolnosci]] III Kręgu księgi Wsparcia. Zwiększa szansę na sukces wszystkich zdolności typu Wsparcia o +5.",
+          combat: {},
           classId: "class:majster",
           level: 10,
           activation: "pasywna",
@@ -239,6 +263,7 @@ const data: ClassFile = {
           name: "Specjalizacja: Fortyfikacja",
           page: 398,
           text: "pozwala na [[wykupienie zdolności|rule:wydawanie_punktow_umiejetnosci:zdolnosci]] III Kręgu księgi Fortyfikacji. Zwiększa szansę na sukces wszystkich zdolności typu Fortyfikacji o +5.",
+          combat: {},
           classId: "class:majster",
           level: 10,
           activation: "pasywna",
@@ -274,6 +299,14 @@ const data: ClassFile = {
           name: "Ekspert od stacji",
           page: 398,
           text: "zwiększa szansę na sukces aktywacji Mechanizmów z Ksiąg Majstra o +8%, jak również zwiększa zasięg aktywacji ich efektów o +1 j..",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Aktywacja Mechanizmów z Ksiąg Majstra ma +8% szansy na sukces i +1 j. zasięgu efektu.",
+              },
+            ],
+          },
           classId: "class:majster",
           level: 15,
           activation: "pasywna",
@@ -284,6 +317,14 @@ const data: ClassFile = {
           name: "Generator na korbkę",
           page: 398,
           text: "kiedy postać kończy swoją tury z niewykorzystanym co najmniej 0,5 tury, przywraca sobie 1d4 punktów Energii i 1 punkt Kondycji.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Na koniec tury z co najmniej 0,5 niewykorzystanej tury odzyskujesz 1d4 Energii i 1 Kondycji.",
+              },
+            ],
+          },
           classId: "class:majster",
           level: 15,
           activation: "pasywna",
@@ -294,6 +335,18 @@ const data: ClassFile = {
           name: "Eksplozja ogłuszająca",
           page: 398,
           text: "Majster wzmacnia kolejne użycie granatu lub bomby w tej lub kolejnej turze. Wszystkie cele, które otrzymały obrażenia od granatu lub bomby muszą wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (0). Jeśli granat lub bomba miałyby wywołać test na ogłuszenie standardowo, szansa na sukces wywołanego testu jest mniejsza o -20. Można użyć raz na 4 tury.",
+          combat: {
+            effect: {
+              kind: "buff",
+              duration: { turns: 2 },
+              bonuses: [
+                {
+                  kind: "reminder",
+                  note: "Kolejny granat lub bomba wymusza na zranionych celach Ogłuszenie (0) albo nakłada karę 20 do istniejącego testu. Zakończ efekt po użyciu.",
+                },
+              ],
+            },
+          },
           classId: "class:majster",
           level: 15,
           activation: "aktywna",
@@ -337,6 +390,18 @@ const data: ClassFile = {
           name: "Mechanizm: Stacja Automatycznego Ostrzału",
           page: 398,
           text: "postać rozstawia mechaniczną wieżyczkę obronną, która ostrzeliwuje pobliskich wrogów. Mechanizm ma 20 Życia, 4 Pancerza i rozmiar „średni”. Po upływie czasu działania Mechanizmu kończy się zasilanie efektu stacji (mechanizm przestaje działać), jednak samo urządzenie pozostaje na polu bitwy. Jeśli w ciągu walki mechanizm nie został zniszczony, Majster odzyskuje 1 punkt Złomu.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Stacja działa 5 tur, ma 20 Życia i 4 Pancerza; na koniec twojej tury strzela z szansą 67%, zasięgiem 6+1/20 INT i obrażeniami 1d8+1/10 INT.",
+              },
+              {
+                kind: "reminder",
+                note: "Jeśli wieżyczka przetrwa walkę, odzyskujesz 1 Złomu.",
+              },
+            ],
+          },
           classId: "class:majster",
           level: 20,
           activation: "aktywna",
@@ -377,6 +442,26 @@ const data: ClassFile = {
           name: "Zasilanie awaryjne",
           page: 398,
           text: "postać przywraca sobie 1d4+1/20 INT punktów Energii. Przez kolejne 4 tury postać generuje na początku tury +1 Energii. Można użyć nie częściej niż raz na minutę.",
+          combat: {
+            effect: {
+              kind: "buff",
+              duration: { turns: 5 },
+              bonuses: [],
+              noManualExit: true,
+              triggers: [
+                {
+                  on: "turnStart",
+                  gain: [{ pool: { resource: "energy" }, amount: 1 }],
+                },
+              ],
+            },
+            pending: [
+              {
+                need: "trigger",
+                note: "Przy użyciu natychmiast odzyskujesz 1d4+1/20 INT Energii.",
+              },
+            ],
+          },
           classId: "class:majster",
           level: 20,
           activation: "aktywna",
@@ -408,6 +493,14 @@ const data: ClassFile = {
           name: "Mechaniczna wszczepka",
           page: 398,
           text: "„Zabezpieczenie Ran” (z umiejętności podstawowej „[[Pierwsza Pomoc & Medycyna|skill:pierwsza_pomoc_medycyna]]) może zostać użyta na celu raz na 4 tury. Podczas takiego użycia tej umiejętności, możesz zużyć 1 Złomu by zapewnić celowi +0,5 tury w jego kolejnej turze.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Zabezpieczenie Ran działa na cel raz na 4 tury; możesz wydać 1 Złomu, by dać mu +0,5 tury w jego kolejnej turze.",
+              },
+            ],
+          },
           classId: "class:majster",
           level: 20,
           activation: "pasywna",
@@ -431,6 +524,14 @@ const data: ClassFile = {
           name: "Nagrzane Silniki",
           page: 398,
           text: "kiedy postać zużyje w ciągu tury sumarycznie 10 punktów Energii i Kondycji, zyskuje +0,5 tury w swojej następnej turze. Efekt może aktywować się nie częściej niż raz na 3 tury.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Wydanie łącznie 10 Energii i Kondycji w turze daje +0,5 tury w następnej turze, najwyżej raz na 3 tury.",
+              },
+            ],
+          },
           classId: "class:majster",
           level: 25,
           activation: "pasywna",
@@ -441,6 +542,14 @@ const data: ClassFile = {
           name: "Optymalizacja Stacji",
           page: 398,
           text: "wydłuża czas działania Mechanizmów z Ksiąg Majstra o +1 turę. W ostatniej turze działania Mechanizmy mają szansę aktywować się dodatkowy raz, jednak szansa na sukces dodatkowej aktywacji jest zmniejszona o -15.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Mechanizmy z Ksiąg Majstra działają o 1 turę dłużej; w ostatniej turze mogą aktywować się drugi raz z karą 15 do szansy.",
+              },
+            ],
+          },
           classId: "class:majster",
           level: 25,
           activation: "pasywna",
@@ -451,6 +560,17 @@ const data: ClassFile = {
           name: "Strzał laserowy",
           page: 398,
           text: "wzmacniasz swój kolejny strzał potężną wiązką, by obrał za cele również wszystkie cele znajdujące się po drodze strzału (zyskuje słowo kluczowe „przeszycie”).",
+          combat: {
+            effect: {
+              kind: "buff",
+              bonuses: [
+                {
+                  kind: "reminder",
+                  note: "Kolejny strzał zyskuje przeszycie i obejmuje wszystkie cele na jego drodze. Zakończ efekt po strzale.",
+                },
+              ],
+            },
+          },
           classId: "class:majster",
           level: 25,
           activation: "aktywna",

@@ -110,6 +110,14 @@ const data: ClassFile = {
           name: "Większe Orzeźwienie",
           page: 329,
           text: "Orzeźwienia można teraz użyć raz na 3 tury. Przywraca dodatkowo 2 punkty Energii celowi.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Większe Orzeźwienie przywraca celowi dodatkowo 2 Energii.",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 5,
           activation: "pasywna",
@@ -136,6 +144,14 @@ const data: ClassFile = {
           name: "Symbioza",
           page: 329,
           text: "Orzeźwienia można teraz użyć raz na 5 tur, ale przywraca Energię zarówno sojusznikowi, jak i rzucającemu Druidowi. Usuwa koszt Energii tej zdolności.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Orzeźwienie przywraca rzucającemu tyle Energii co sojusznikowi (1d4 przed innymi modyfikacjami).",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 5,
           activation: "pasywna",
@@ -167,6 +183,36 @@ const data: ClassFile = {
           name: "Naturalna korelacja",
           page: 329,
           text: "Orzeźwienia można użyć w formie zwierzęcej. Po rzuceniu Orzeźwienia szansa na sukces kolejnego ataku podstawowego jest zwiększona o +10, a jego obrażenia o +1/20 SPT.",
+          combat: {
+            effect: {
+              kind: "buff",
+              bonuses: [
+                { kind: "chance", scope: { kind: "basicAttack" }, amount: 10 },
+                {
+                  kind: "damage",
+                  scope: { kind: "basicAttack" },
+                  amount: "1/20 SPT",
+                },
+              ],
+              consumedBy: { kind: "basicAttack" },
+            },
+            triggers: [
+              {
+                on: "use",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:odnowienie:orzezwienie",
+                },
+                startsEffect: true,
+              },
+            ],
+            passive: [
+              {
+                kind: "reminder",
+                note: "Orzeźwienia możesz użyć w formie zwierzęcej.",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 5,
           activation: "pasywna",
@@ -177,6 +223,14 @@ const data: ClassFile = {
           name: "Oczyszczające Wody",
           page: 329,
           text: "Orzeźwienie powoduje na celu efekt [[oczyszczenie|keyword:oczyszczenie]] i przywrócenie mu 1d4 punktów Życia.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Orzeźwienie oczyszcza cel i przywraca mu 1d4 Życia.",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 5,
           activation: "pasywna",
@@ -200,6 +254,7 @@ const data: ClassFile = {
           name: "Strażnik Równowagi",
           page: 329,
           text: "pozwala na wykupienie zdolności Kręgu III typu Równowagi. Zwiększa szansę na sukces wszystkich zdolności typu Równowagi o 5.",
+          combat: {},
           classId: "class:druid",
           level: 10,
           activation: "pasywna",
@@ -222,6 +277,7 @@ const data: ClassFile = {
           name: "Druid Pazura",
           page: 329,
           text: "pozwala na wykupienie zdolności Kręgu III typu Dzikość. Zwiększa szansę na sukces wszystkich zdolności typu Dzikość o 5.",
+          combat: {},
           classId: "class:druid",
           level: 10,
           activation: "pasywna",
@@ -244,6 +300,7 @@ const data: ClassFile = {
           name: "Wielki Uzdrowiciel",
           page: 329,
           text: "pozwala na wykupienie zdolności Kręgu III typu Odnowienie. Zwiększa szansę na sukces wszystkich zdolności typu Odnowienie o 5.",
+          combat: {},
           classId: "class:druid",
           level: 10,
           activation: "pasywna",
@@ -279,6 +336,15 @@ const data: ClassFile = {
           name: "Kompost",
           page: 329,
           text: "zadanie obrażeń wrogowi zwiększa skuteczność kolejnej zdolności leczącej o +3 lub +1 w przypadku efektów: obszarowe, pierścień, stożek, [[rozbłysk|keyword:rozblysk]] (efekt nie kumuluje się).",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Kolejna zdolność lecząca leczy o +3, a obszarowa, pierścień, stożek lub rozbłysk o +1; nie kumuluje się.",
+                when: [{ kind: "judged", note: "Zadałeś obrażenia wrogowi." }],
+              },
+            ],
+          },
           classId: "class:druid",
           level: 15,
           activation: "pasywna",
@@ -289,6 +355,21 @@ const data: ClassFile = {
           name: "Oczy Ziemi",
           page: 329,
           text: "kiedy na niebie świeci Księżyc, twoja szansa na obrażenia krytyczne rośnie o 4%, a kiedy świeci Słońce, twoje maksymalne Życie rośnie o 4.",
+          combat: {
+            passive: [
+              {
+                kind: "critRange",
+                scope: { kind: "all" },
+                amount: 4,
+                when: [{ kind: "judged", note: "Na niebie świeci Księżyc." }],
+              },
+              {
+                kind: "stat",
+                grant: { kind: "resourceMax", resource: "health", amount: 4 },
+                when: [{ kind: "judged", note: "Na niebie świeci Słońce." }],
+              },
+            ],
+          },
           classId: "class:druid",
           level: 15,
           activation: "pasywna",
@@ -299,6 +380,14 @@ const data: ClassFile = {
           name: "Drzewiec",
           page: 329,
           text: "na okres 4+1/20 SPT tur powołujesz do życia pobliskie drzewo. Staje ono do walki po twojej stronie jako Drzewiec.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Pobliskie drzewo walczy jako Drzewiec przez 4+1/20 SPT tur.",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 15,
           activation: "aktywna",
@@ -342,6 +431,14 @@ const data: ClassFile = {
           name: "Niebieskie Dziecko",
           page: 329,
           text: "–Księżycowy Ogień przywraca rzucającemu 1d4+1/20 SPT punkty Życia.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Księżycowy Ogień przywraca rzucającemu 1d4+1/20 SPT Życia.",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 20,
           activation: "pasywna",
@@ -352,6 +449,14 @@ const data: ClassFile = {
           name: "Zwierzęca Dusza",
           page: 329,
           text: "kiedy używasz zdolności typu [[transformacja|keyword:transformacja]], możesz użyć jej jako akcji darmowej – efekt ten może aktywować się nie częściej niż raz na 2 tury.",
+          combat: {
+            pending: [
+              {
+                need: "conditionalBonus",
+                note: "Możesz użyć transformacji jako darmowej akcji, najwyżej raz na 2 tury.",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 20,
           activation: "pasywna",
@@ -362,6 +467,14 @@ const data: ClassFile = {
           name: "Osłona Dziczy",
           page: 329,
           text: "kiedy życie Druida spada poniżej 1/3 maksymalnej wartości, otrzymuje 4d4+4 punktów Osłony. Na początku twojej kolejnej tury, jeśli nie zostanie ona zniszczona, Druid regeneruje punkty Życia o jej pozostałej wartości. Może aktywować się raz na godzinę.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Spadek poniżej 1/3 Życia daje 4d4+4 Osłony; na początku kolejnej tury odzyskujesz Życie równe pozostałej Osłonie, raz na godzinę.",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 20,
           activation: "pasywna",
@@ -372,6 +485,14 @@ const data: ClassFile = {
           name: "Odnowienie",
           page: 329,
           text: "przywracasz sobie 1d8+1/10 STA Energii. Jest to akcja darmowa, której można użyć raz na minutę. Sukces tej akcji jest pewny. Użyte w formie Zwierzęcej przywraca zamiast tego 1d8+1/10 SPT punktów Życia.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Odzyskaj 1d8+1/10 STA Energii, a w formie zwierzęcej zamiast tego 1d8+1/10 SPT Życia.",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 20,
           activation: "aktywna",
@@ -412,6 +533,11 @@ const data: ClassFile = {
           name: "Potęga Znaków",
           page: 329,
           text: "działaniem Znaku można teraz objąć 2 sojuszników.",
+          combat: {
+            passive: [
+              { kind: "reminder", note: "Znakiem można objąć 2 sojuszników." },
+            ],
+          },
           classId: "class:druid",
           level: 25,
           activation: "pasywna",
@@ -422,6 +548,14 @@ const data: ClassFile = {
           name: "Bardzo Gwałtowny Wzrost",
           page: 329,
           text: "możesz sprawić, by twój następny „Gwałtowny Wzrost” przywrócił dodatkowo 2d8+4 punktów Życia, ale posiadał koszt zwiększony o 3 Energii. Po użyciu „Gwałtownego Wzrostu” w taki sposób, nie możesz użyć go ponownie przez 3 tury.",
+          combat: {
+            pending: [
+              {
+                need: "waysOfUse",
+                note: "Wzmocniony Gwałtowny Wzrost przywraca dodatkowo 2d8+4 Życia, kosztuje o 3 Energii więcej i odnawia się przez 3 tury.",
+              },
+            ],
+          },
           classId: "class:druid",
           level: 25,
           activation: "pasywna",
@@ -432,6 +566,21 @@ const data: ClassFile = {
           name: "Konstelacja",
           page: 329,
           text: "kiedy masz więcej niż 2/3 maksymalnych zasobów Energii, twoje zdolności zadające obrażenia zadają dodatkowo 2+1/20 SPT obrażeń.",
+          combat: {
+            passive: [
+              {
+                kind: "damage",
+                scope: { kind: "abilities" },
+                amount: "2+1/20 SPT",
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Masz więcej niż 2/3 maksymalnej Energii, a zdolność zadaje obrażenia.",
+                  },
+                ],
+              },
+            ],
+          },
           classId: "class:druid",
           level: 25,
           activation: "pasywna",
@@ -442,6 +591,21 @@ const data: ClassFile = {
           name: "Dzikie Odnowienie",
           page: 329,
           text: "„Dzika Regeneracja” staje się typem „stan”, trwającym do momentu utraty przytomności lub wyjścia z formy zwierzęcej. Usuwa koszt Energii zdolności.",
+          combat: {
+            pending: [
+              {
+                need: "modifiesOther",
+                note: "Dzika Regeneracja staje się stanem do utraty przytomności lub wyjścia z formy zwierzęcej.",
+              },
+            ],
+          },
+          grants: [
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:dzikosc:dzika_regeneracja",
+              ops: [{ op: "setCost", resource: "energy", amount: 0 }],
+            },
+          ],
           classId: "class:druid",
           level: 25,
           activation: "pasywna",
