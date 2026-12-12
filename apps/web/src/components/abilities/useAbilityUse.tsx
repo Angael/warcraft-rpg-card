@@ -26,6 +26,7 @@ import {
   type Outcome,
   type Participant,
   type PoolDelta,
+  type RolledGain,
   leaveEffect,
   setOutcome,
   undoUse,
@@ -43,9 +44,11 @@ import {
   type UseWay,
   checkUse,
   effectState,
+  singleUseSpec,
   useWays,
   usedSummary,
 } from "./abilityUse";
+import { RolledLines } from "./manualTriggers";
 
 /** The character's side of a campaign fight it takes part in. */
 export interface FightLink {
@@ -133,7 +136,7 @@ export function useAbilityUse(baseSpec: UseSpec): AbilityUse {
   const entryId = facts.abilityId;
   const combat = entryId ? HANDBOOK_COMBAT[entryId] : undefined;
   const wayList = useWays(baseSpec, entryId, combat);
-  const spec = wayList[0]?.spec ?? baseSpec;
+  const spec = wayList[0]?.spec ?? singleUseSpec(baseSpec, entryId, combat);
   const effect = effectState(
     entryId,
     (id) => HANDBOOK_COMBAT[id],
@@ -248,7 +251,11 @@ export function useAbilityUse(baseSpec: UseSpec): AbilityUse {
       if (action && fight)
         void fight.send({ ...action, undo: true }).then(report);
     };
-    const showUse = (outcome?: Outcome, notes: string[] = []) => {
+    const showUse = (
+      outcome?: Outcome,
+      notes: string[] = [],
+      rolls: readonly RolledGain[] = result.rolls,
+    ) => {
       const resolve = (next: Outcome) => {
         const { character, applyCombatResult } = useCharacterStore.getState();
         if (!character.battle.turn.some((record) => record.id === id)) return;
@@ -256,7 +263,7 @@ export function useAbilityUse(baseSpec: UseSpec): AbilityUse {
           next,
         ]);
         applyCombatResult(result);
-        showUse(next, result.notes);
+        showUse(next, result.notes, result.rolls);
       };
       const lines = [
         summary,
@@ -268,15 +275,10 @@ export function useAbilityUse(baseSpec: UseSpec): AbilityUse {
         id,
         title: `Użyto „${spec.name}”${wayLabel(spec)}`,
         tone: now.reasons.length ? "warning" : "neutral",
-        message: lines.length ? (
-          <>
-            {lines.map((line, index) => (
-              <span key={`${index}:${line}`} style={{ display: "block" }}>
-                {line}
-              </span>
-            ))}
-          </>
-        ) : undefined,
+        message:
+          lines.length || rolls.length ? (
+            <RolledLines lines={lines} rolls={rolls} inFight={Boolean(fight)} />
+          ) : undefined,
         actions: [
           { label: "Cofnij", onClick: undo },
           ...(outcome === "fail"

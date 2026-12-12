@@ -41,6 +41,12 @@ import {
 } from "@/components/abilities/abilityUse";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import {
+  ManualTriggerButtons,
+  fireManualTrigger,
+  useManualTriggers,
+} from "@/components/abilities/manualTriggers";
+import { useFightLink } from "@/components/abilities/useAbilityUse";
+import {
   FormulaBreakdown,
   FormulaText,
   useFormulaValues,
@@ -127,14 +133,21 @@ function SpellChance({
   notCounted?: readonly NotCountedNote[];
   values: FormulaValues | null;
 }) {
-  if (!stat) return <span className={s.noRoll}>bez rzutu</span>;
+  if (!stat)
+    return (
+      <span className={s.chanceLine}>
+        <span className={s.noRoll}>bez rzutu</span>
+        <NotCounted notes={notCounted} />
+      </span>
+    );
   const raw = stat.value.trim();
   const seg = values
     ? resolveChance(raw, values, chanceBonuses).find(
         (part): part is Formula => part.type === "formula",
       )
     : undefined;
-  if (!seg && /^pewn/i.test(raw)) return null;
+  if (!seg && /^pewn/i.test(raw))
+    return notCounted.length ? <NotCounted notes={notCounted} /> : null;
   const number = seg ? seg.result : raw;
   const isNumber = /^-?\d+([,.]\d+)?$/.test(number);
   return (
@@ -360,6 +373,12 @@ export function AbilityCard({
     () => (usable ? abilityUseSpec(ability, derived?.mechanics) : null),
     [usable, ability, derived?.mechanics],
   );
+  const fight = useFightLink();
+  const manual = useManualTriggers(
+    usable && ability.abilityId ? [ability.abilityId] : [],
+    "card",
+    Boolean(fight),
+  );
   const handleEdit = useCallback(() => {
     onEdit?.(abilityIndex);
   }, [abilityIndex, onEdit]);
@@ -452,6 +471,7 @@ export function AbilityCard({
             {stats.type ? <AbilityTypeTags value={stats.type.value} /> : null}
             {stats.type && kind ? " · " : null}
             {kind}
+            {isSpell ? null : <NotCounted notes={derived?.notCounted ?? []} />}
             {derived?.legacy ? (
               <Tooltip label="Zdolność z dawnego zapisu: podręcznik jej nie przyznaje, a nie została wykupiona.">
                 <span className={s.legacy}> · z dawnego zapisu</span>
@@ -467,6 +487,10 @@ export function AbilityCard({
         ) : null}
       </header>
       {derived?.lostBy ? <LostNotice sources={derived.lostBy} /> : null}
+      <ManualTriggerButtons
+        views={manual}
+        onFire={(view, pick) => fireManualTrigger(view, Boolean(fight), pick)}
+      />
 
       {prose || tables ? (
         <AbilityProse

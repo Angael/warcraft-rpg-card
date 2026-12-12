@@ -322,25 +322,14 @@ const data: SchoolFile = {
       page: 288,
       text: "Sukces akcji Parada zwiększa obrażenia od kolejnego ataku podstawowego o +2.",
       combat: {
-        passive: [
-          {
-            kind: "damage",
-            scope: { kind: "basicAttack" },
-            amount: 2,
-            when: [
-              {
-                kind: "judged",
-                note: "Następny atak podstawowy po udanej Paradzie.",
-              },
-            ],
-          },
-        ],
-        pending: [
-          {
-            need: "trigger",
-            note: "Udana Parada daje +2 obrażeń tylko do następnego ataku podstawowego.",
-          },
-        ],
+        triggers: [{ on: "manual", label: "Udana Parada", startsEffect: true }],
+        effect: {
+          kind: "buff",
+          consumedBy: { kind: "basicAttack" },
+          bonuses: [
+            { kind: "damage", scope: { kind: "basicAttack" }, amount: 2 },
+          ],
+        },
       },
       circle: 2,
       activation: "pasywna",

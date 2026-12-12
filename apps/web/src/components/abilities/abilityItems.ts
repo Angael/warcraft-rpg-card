@@ -17,7 +17,9 @@ import {
 } from "@/domain/abilities/handbookAbilities";
 import { combatChance } from "@/domain/combat/combatChance";
 import { actionFacts } from "@/domain/combat/combatContext";
+import { sourceLabel } from "@/domain/engine/characterDerived";
 import type { CharacterDerived } from "@/domain/engine/characterDerived";
+import { abilityNotes } from "@/domain/engine/combat";
 import type { DerivedAbility } from "@/domain/engine/derive";
 import type { Ability } from "@/types/schemas/abilities";
 
@@ -31,10 +33,18 @@ const withCombat = (ability: DerivedAbility, derived: CharacterDerived) => {
     actionFacts({ key: ability.handbookId }),
     derived.modifierLabels,
   );
+  // Changes other owned entries make to this ability (`abilityNote`), as "not counted" notes.
+  const changes = abilityNotes(derived, ability.handbookId).map(
+    ({ sourceId, note }) => ({
+      source: `Zmienia: ${sourceLabel(sourceId, derived.modifierLabels)}`,
+      note: `— ${note}`,
+    }),
+  );
+  const notCounted = [...changes, ...combat.notCounted];
   return {
     ...view,
     chanceBonuses: [...view.chanceBonuses, ...combat.bonuses],
-    ...(combat.notCounted.length ? { notCounted: combat.notCounted } : {}),
+    ...(notCounted.length ? { notCounted } : {}),
   };
 };
 

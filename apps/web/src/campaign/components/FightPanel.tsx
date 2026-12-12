@@ -10,9 +10,16 @@
  * Use in: BattleTab (`FightPanel`, wired to the open character and its campaign); `FightPanelView` is the store-free view.
  * Keep out: what the TurnDock shows, GM controls (CampaignPage) and the player's own resources (sidebar).
  */
+import {
+  ManualTriggerButtons,
+  type ManualTriggerView,
+  fireManualTrigger,
+  useManualTriggers,
+} from "@/components/abilities/manualTriggers";
 import { combatContext } from "@/domain/combat/combatContext";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { Button, IconButton, Text } from "@/ui";
 import {
   type CampaignAction,
@@ -83,6 +90,8 @@ export function FightPanelView({
   counters = [],
   onLeave = () => {},
   onEndTurn,
+  triggers = [],
+  onFire = () => {},
 }: {
   /** null: the character is in no campaign; only its own effects show. */
   view: CampaignView | null;
@@ -94,10 +103,13 @@ export function FightPanelView({
   onLeave?: (entryId: string) => void;
   /** Ends the player's own turn without a campaign fight (shown only then, while an effect counts turns). */
   onEndTurn?: () => void;
+  /** Buttons for events the app can't see that apply now ("Udana Parada"). */
+  triggers?: readonly ManualTriggerView[];
+  onFire?: (view: ManualTriggerView, pick?: number) => void;
 }) {
   const [failed, setFailed] = useState(false);
   const inFight = Boolean(view && me && turnStateOf(view, me.id) !== null);
-  const own = effects.length > 0 || counters.length > 0;
+  const own = effects.length > 0 || counters.length > 0 || triggers.length > 0;
   const hasStatuses =
     own || (me ? me.statuses.length > 0 || me.ended.length > 0 : false);
   if (!me && !own) return null;
@@ -152,6 +164,7 @@ export function FightPanelView({
           ))}
           <OwnCombat effects={effects} counters={counters} onLeave={onLeave} />
           {me ? <EndedStatuses names={me.ended} /> : null}
+          <ManualTriggerButtons views={triggers} onFire={onFire} />
         </div>
       ) : inFight ? (
         <Text size="sm" color="muted">
@@ -187,6 +200,15 @@ export function FightPanel() {
     });
   };
   const inFight = Boolean(own && turnStateOf(own.view, own.me.id));
+  const derived = useDerivedCharacter();
+  const triggers = useManualTriggers(
+    [
+      ...derived.ownedCombatEntryIds,
+      ...battle.active.map(({ entryId }) => entryId),
+    ],
+    "statuses",
+    inFight,
+  );
   return (
     <FightPanelView
       view={own?.view ?? null}
@@ -198,6 +220,8 @@ export function FightPanel() {
       counters={counters}
       onLeave={leave}
       {...(inFight ? {} : { onEndTurn: endTurn })}
+      triggers={triggers}
+      onFire={(view, pick) => fireManualTrigger(view, inFight, pick)}
     />
   );
 }

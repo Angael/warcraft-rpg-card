@@ -67,6 +67,34 @@ export interface UseWay {
   spec: UseSpec;
 }
 
+/** An entry's own counters as a use's counter cost (`${entryId}#${counter}` keys, handbook names). */
+export const counterCostOf = (
+  entryId: string,
+  combat: CombatData | undefined,
+  cost: readonly { counter: string; amount: number }[] = [],
+): CounterCost[] =>
+  cost.map(({ counter, amount }) => ({
+    key: counterKey(entryId, counter),
+    name: combat?.counters?.find(({ id }) => id === counter)?.name ?? counter,
+    amount,
+  }));
+
+/**
+ * The spec of an entry used without a choice of ways: its own `combat.counterCost` ("Koszt 2
+ * Kosmicznej Mocy oraz 4 Energii") added to the base spec.
+ */
+export const singleUseSpec = (
+  spec: UseSpec,
+  entryId: string | undefined,
+  combat: CombatData | undefined,
+): UseSpec => {
+  if (!entryId || !combat?.counterCost?.length) return spec;
+  return {
+    ...spec,
+    counterCost: counterCostOf(entryId, combat, combat.counterCost),
+  };
+};
+
 /**
  * The ways an entry offers (two or more `combat.ways`), each a spec with the way's mechanics laid over the
  * entry's effective ones (`null` in the overlay drops the value). Empty when there is no choice.
@@ -86,11 +114,7 @@ export const useWays = (
       m.cost === undefined ? spec.cost : m.cost === null ? [] : m.cost;
     const castTime = overlay(spec.castTime, m.castTime);
     const cooldown = overlay(spec.cooldown, m.cooldown);
-    const counterCost = (way.counterCost ?? []).map(({ counter, amount }) => ({
-      key: counterKey(entryId, counter),
-      name: combat?.counters?.find(({ id }) => id === counter)?.name ?? counter,
-      amount,
-    }));
+    const counterCost = counterCostOf(entryId, combat, way.counterCost);
     return {
       id: way.id,
       label: way.label,
@@ -207,12 +231,19 @@ export interface UseCheck {
 export interface UseLimit {
   used: number;
   max: number;
-  per: "day" | "fight";
+  per: "turn" | "day" | "fight";
 }
 
-/** "1/3 dziś", "0/1 w walce" for the use button. */
+const PER_TEXT = { turn: "w turze", day: "dziś", fight: "w walce" } as const;
+const PER_REASON = {
+  turn: "użyć w tej turze",
+  day: "użyć dziś",
+  fight: "użyć w tej walce",
+} as const;
+
+/** "1/3 dziś", "0/1 w walce", "1/1 w turze" for the use button. */
 export const usesText = ({ used, max, per }: UseLimit) =>
-  `${used}/${max} ${per === "day" ? "dziś" : "w walce"}`;
+  `${used}/${max} ${PER_TEXT[per]}`;
 
 export const checkUse = (
   spec: UseSpec,
@@ -240,7 +271,7 @@ export const checkUse = (
   }
   if (uses && uses.used >= uses.max)
     reasons.push(
-      `Wykorzystane: ${uses.used}/${uses.max} ${uses.per === "day" ? "użyć dziś" : "użyć w tej walce"}`,
+      `Wykorzystane: ${uses.used}/${uses.max} ${PER_REASON[uses.per]}`,
     );
   const notes: string[] = [];
   if (spec.cost === null) notes.push("Koszt nie liczony — odejmij ręcznie");
