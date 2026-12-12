@@ -19,6 +19,7 @@ import {
   turnStart,
   undoUse,
   useEntry,
+  usesSoFar,
 } from "./index.ts";
 import type { ResourceValues } from "./resources.ts";
 
@@ -628,4 +629,88 @@ test("undoing a failed use cannot revive an effect ended by its own use trigger"
   assert.deepEqual(undoUse(failed.state, ctx, "2").state.active, [
     { entryId: "a" },
   ]);
+});
+
+test("uses per day and per fight are counted, undone and reset", () => {
+  const defs: Record<string, CombatData> = {
+    day: { uses: { per: "day", count: 3 } },
+    fight: { uses: { per: "fight", count: 1 } },
+  };
+  const ctx = context({}, defs);
+  let state = use(EMPTY_COMBAT, ctx, "1", "day").state;
+  state = use(state, ctx, "2", "day").state;
+  state = use(state, ctx, "3", "fight").state;
+  assert.equal(usesSoFar(state, "day"), 2);
+  assert.equal(usesSoFar(state, "fight"), 1);
+  state = undoUse(state, ctx, "2").state;
+  assert.equal(usesSoFar(state, "day"), 1);
+  state = fightEnd(state, ctx).state;
+  assert.equal(usesSoFar(state, "day"), 1);
+  assert.equal(usesSoFar(state, "fight"), 0);
+  state = use(state, ctx, "4", "fight").state;
+  state = timePassed(state, ctx, 60, false).state;
+  assert.equal(usesSoFar(state, "day"), 1);
+  state = timePassed(state, ctx, 60, true).state;
+  assert.equal(usesSoFar(state, "day"), 0);
+  assert.equal(usesSoFar(state, "fight"), 0);
+});
+
+test("a primed effect ends on the first matching use and comes back on undo", () => {
+  const defs: Record<string, CombatData> = {
+    primed: {
+      effect: {
+        kind: "buff",
+        duration: { turns: 2 },
+        consumedBy: { kind: "basicAttack" },
+        bonuses: [],
+      },
+    },
+  };
+  const ctx = context({}, defs);
+  let state = use(EMPTY_COMBAT, ctx, "p", "primed").state;
+  assert.deepEqual(
+    state.active.map(({ entryId }) => entryId),
+    ["primed"],
+  );
+  // An ability is not a basic attack: still primed.
+  state = use(state, ctx, "x", undefined, {}, ability).state;
+  assert.equal(state.active.length, 1);
+  const attacked = use(state, ctx, "atk", undefined, {}, attack);
+  assert.deepEqual(attacked.ended, ["primed"]);
+  assert.equal(attacked.state.active.length, 0);
+  const undone = undoUse(attacked.state, ctx, "atk");
+  assert.deepEqual(
+    undone.state.active.map(({ entryId }) => entryId),
+    ["primed"],
+  );
+});
+
+test("a trigger with startsEffect primes the entry's effect, reversed with the outcome", () => {
+  const defs: Record<string, CombatData> = {
+    hunter: {
+      triggers: [
+        { on: "hit", scope: { kind: "basicShot" }, startsEffect: true },
+      ],
+      effect: {
+        kind: "buff",
+        duration: { turns: 2 },
+        consumedBy: { kind: "basicShot" },
+        bonuses: [],
+      },
+    },
+  };
+  const ctx = context({}, defs);
+  const shot: ActionFacts = { kind: "basicShot", weapons: ["ranged"] };
+  let state = use(EMPTY_COMBAT, ctx, "s1", undefined, {}, shot).state;
+  assert.equal(state.active.length, 0);
+  const hit = setOutcome(state, ctx, "s1", ["hit"]);
+  assert.deepEqual(hit.started, ["hunter"]);
+  state = hit.state;
+  assert.equal(state.active[0]?.turnsLeft, 2);
+  // Changing the outcome takes the primed effect back.
+  const missed = setOutcome(state, ctx, "s1", ["success"]);
+  assert.equal(missed.state.active.length, 0);
+  // The next basic shot after a hit spends it.
+  const next = use(state, ctx, "s2", undefined, {}, shot);
+  assert.deepEqual(next.ended, ["hunter"]);
 });

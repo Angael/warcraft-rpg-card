@@ -13,6 +13,7 @@ import {
   poolOf,
   useWays,
   usedSummary,
+  usesText,
 } from "./abilityUse";
 
 const VALUES: PoolValues = {
@@ -288,5 +289,37 @@ describe("states", () => {
       "do końca walki",
     );
     expect(effectLeftText({ entryId: "x" })).toBeUndefined();
+  });
+});
+
+describe("uses per day / fight", () => {
+  const spec: UseSpec = { key: "ability:x", name: "Dar", cost: [] };
+  it("shows the count and only warns past the limit", () => {
+    const fresh = checkUse(
+      spec,
+      VALUES,
+      null,
+      {},
+      {
+        used: 1,
+        max: 3,
+        per: "day",
+      },
+    );
+    expect(fresh.reasons).toEqual([]);
+    expect(usesText(fresh.uses!)).toBe("1/3 dziś");
+    const spent = checkUse(
+      spec,
+      VALUES,
+      null,
+      {},
+      {
+        used: 1,
+        max: 1,
+        per: "fight",
+      },
+    );
+    expect(spent.reasons).toEqual(["Wykorzystane: 1/1 użyć w tej walce"]);
+    expect(usesText(spent.uses!)).toBe("1/1 w walce");
   });
 });

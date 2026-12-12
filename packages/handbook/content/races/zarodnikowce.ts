@@ -112,14 +112,7 @@ const data: RaceFile = {
       name: "Rozsianie zarodników",
       page: 50,
       text: "za 0,5 tury, wyzwalasz falę usypiających zarodników. Wszystkie istoty w rozbłysku muszą wykonać test na „Uśpienie (0)”. Możesz użyć tego efektu raz na 10 tur, maksymalnie 3 razy dziennie.",
-      combat: {
-        pending: [
-          {
-            need: "usesPerDay",
-            note: "Raz na 10 tur, maksymalnie 3 razy dziennie.",
-          },
-        ],
-      },
+      combat: { uses: { per: "day", count: 3 } },
       fields: {
         "Czas rzucania": "0,5 tury",
         Odnowienie: "raz na 10 tur, 3 razy dziennie",

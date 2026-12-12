@@ -3,7 +3,8 @@
  * `UseButton` look. It is never disabled: when the moment looks wrong (too little Energy, too few charges, cooldown,
  * someone else's turn, no turn time left) it is muted and its tooltip lists why; using it anyway is one click
  * (undo is in the toast). After a plain use it says "Użyto" for a moment. An entry with several ways of use gets a
- * chevron with one item per way (its cost and cast time). An entry that switches a state on is a toggle: "Wejdź" /
+ * chevron with one item per way (its cost and cast time). An entry limited per day / fight shows "Użyj · 1/3 dziś"
+ * (past the limit it is muted, never blocked). An entry that switches a state on is a toggle: "Wejdź" /
  * "Użyj", then pressed "Aktywny · 2 tury"; pressing it again leaves the state (unless it cannot be left by hand).
  * Use in: AbilityCard headers and BasicActions (`AbilityUse`, wired to the store). `AbilityUseButton` is the
  * store-free view.
@@ -22,6 +23,7 @@ import {
   effectLeftText,
   turnsText,
   usedSummary,
+  usesText,
 } from "./abilityUse";
 import {
   type AbilityUse as AbilityUseState,
@@ -127,7 +129,9 @@ export function AbilityUseButton({
         ? "Zmień stan"
         : effect?.kind === "stance"
           ? "Wejdź"
-          : "Użyj";
+          : check.uses
+            ? `Użyj · ${usesText(check.uses)}`
+            : "Użyj";
   const state = active
     ? "active"
     : used && !effect

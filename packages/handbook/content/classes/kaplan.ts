@@ -478,16 +478,11 @@ const data: ClassFile = {
           page: 304,
           text: "„Wielki Wybuch” (aktywna) – posyła na obszar zarówno Energie Mroku, jak i Światła, które w kontakcie tworzą eksplozję. Można użyć raz na 1+1/10 SPT razy dziennie. Liczy się jako zdolność zarówno z Ksiąg Światła, Dyscypliny, jak i Cienia.",
           combat: {
+            uses: { per: "day", count: "1+1/10 SPT" },
             passive: [
               {
                 kind: "reminder",
                 note: "Wielki Wybuch należy do Ksiąg Światła, Dyscypliny i Cienia.",
-              },
-            ],
-            pending: [
-              {
-                need: "usesPerDay",
-                note: "Możesz użyć 1+1/10 SPT razy dziennie.",
               },
             ],
           },

@@ -165,6 +165,7 @@ const data: LeftoversFile = {
       parentId: "talentTier:krwowego_kultysty:15",
       text: "możesz wyzwolić w sobie lub sojuszniku pierwotny szał. Zadajesz celowi 5 punktów [[prawdziwych|keyword:prawdziwe]] obrażeń, a otrzyma on w zamian dodatkowo 0,5 tury w swojej kolejnej turze, a szansa na sukces wszystkich akcji ofensywnych będzie zwiększona o 10. Można użyć 3 razy na dzień jako darmowej akcji. Nie można objąć tym efektem pojedynczego sojusznika więcej niż raz dziennie.",
       combat: {
+        uses: { per: "day", count: 3 },
         effect: {
           kind: "buff",
           target: "any",
@@ -187,7 +188,6 @@ const data: LeftoversFile = {
           ],
         },
         pending: [
-          { need: "usesPerDay", note: "Do 3 użyć na dzień." },
           {
             need: "buff",
             note: "Jeśli użyjesz na sobie, w następnej turze otrzymujesz dodatkowe 0,5 tury.",

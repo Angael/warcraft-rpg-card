@@ -15,12 +15,14 @@ import {
   combatValues,
 } from "@/domain/combat/combatContext";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { amountValue } from "@/domain/engine/combat";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
 import type { Resources } from "@/types/schemas";
 import { showToast } from "@/ui";
 import {
   type CampaignAction,
+  type CombatState,
   type Outcome,
   type Participant,
   type PoolDelta,
@@ -28,13 +30,15 @@ import {
   setOutcome,
   undoUse,
   useEntry,
+  usesSoFar,
 } from "@wrpg/campaign";
-import { HANDBOOK_COMBAT } from "@wrpg/handbook";
+import { type CombatData, HANDBOOK_COMBAT } from "@wrpg/handbook";
 import { createContext, useContext } from "react";
 import {
   type EffectState,
   type PoolValues,
   type UseCheck,
+  type UseLimit,
   type UseSpec,
   type UseWay,
   checkUse,
@@ -87,6 +91,20 @@ const sideOf = (fight: FightLink | null, key: string) =>
     cooldown: fight.me.cooldowns?.find((entry) => entry.key === key),
   };
 
+/** Uses so far and the limit of an entry with `combat.uses` (the count may be a formula). */
+function useLimit(
+  entryId: string | undefined,
+  combat: CombatData | undefined,
+  battle: CombatState,
+): UseLimit | undefined {
+  const limit = combat?.uses;
+  const character = useCharacterStore.getState().character;
+  if (!entryId || !limit) return undefined;
+  const max = amountValue(deriveCharacter(character), limit.count);
+  if (max === undefined) return undefined;
+  return { used: usesSoFar(battle, entryId), max, per: limit.per };
+}
+
 /** One way of use (`combat.ways`) with its own check and use. */
 export interface WayUse extends UseWay {
   check: UseCheck;
@@ -125,7 +143,8 @@ export function useAbilityUse(baseSpec: UseSpec): AbilityUse {
   const fight = useFightLink();
   const values = stage?.values ?? poolValues(resources);
   const side = sideOf(fight, spec.key);
-  const check = checkUse(spec, values, side, battle.counters);
+  const uses = useLimit(entryId, combat, battle);
+  const check = checkUse(spec, values, side, battle.counters, uses);
 
   const context = (character: Character) =>
     combatContext(character, deriveCharacter(character), {
@@ -151,6 +170,7 @@ export function useAbilityUse(baseSpec: UseSpec): AbilityUse {
       stage?.values ?? poolValues(character.resources),
       side,
       character.battle.counters,
+      uses,
     );
     const { payments, time, cooldown } = now;
     adjustResources(
@@ -277,7 +297,7 @@ export function useAbilityUse(baseSpec: UseSpec): AbilityUse {
   };
   const ways = wayList.map((way) => ({
     ...way,
-    check: checkUse(way.spec, values, side, battle.counters),
+    check: checkUse(way.spec, values, side, battle.counters, uses),
     use: () => useWith(way.spec),
   }));
 

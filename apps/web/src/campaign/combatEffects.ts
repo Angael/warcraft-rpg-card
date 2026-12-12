@@ -7,7 +7,7 @@
 import { effectLeftText } from "@/components/abilities/abilityUse";
 import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import type { CombatState } from "@wrpg/campaign";
-import { HANDBOOK_COMBAT, HANDBOOK_ENTRIES } from "@wrpg/handbook";
+import { HANDBOOK_COMBAT, HANDBOOK_ENTRIES, usesKey } from "@wrpg/handbook";
 
 const ENTRY_NAMES = new Map(
   HANDBOOK_ENTRIES.map((entry) => [entry.id, entry.name]),
@@ -39,12 +39,16 @@ export const ownCombat = (
     left: effectLeftText(effect),
     canLeave: !HANDBOOK_COMBAT[effect.entryId]?.effect?.noManualExit,
   })),
-  counters: Object.entries(battle.counters).map(([key, value]) => {
+  // Use counts (`combat.uses`) are shown on the use button, not as counters.
+  counters: Object.entries(battle.counters).flatMap(([key, value]) => {
     const cut = key.lastIndexOf("#");
     const def = HANDBOOK_COMBAT[key.slice(0, cut)]?.counters?.find(
       ({ id }) => id === key.slice(cut + 1),
     );
-    return { key, name: def?.name ?? key.slice(cut + 1), value, max: def?.max };
+    if (key === usesKey(key.slice(0, cut))) return [];
+    return [
+      { key, name: def?.name ?? key.slice(cut + 1), value, max: def?.max },
+    ];
   }),
 });
 

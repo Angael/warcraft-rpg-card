@@ -770,13 +770,9 @@ const data: ClassFile = {
           page: 352,
           text: "na wybraną pozycję spada z niebios potężny totem. Zadaje 2d8+1/20 SPT obrażeń i pozostaje w danej lokacji, blokując przejście. Trafiony wróg zostaje przesunięty o 1 j. do tyłu względem Szamana. Nie przesuwa celów bardzo dużych lub większych. Totem ma 25 punktów Życia i 4 punkt [[pancerza|keyword:pancerz]]. Można użyć 5 razy na dzień, maksymalnie 3 razy w ciągu godziny.",
           combat: {
-            pending: [
-              {
-                need: "usesPerDay",
-                note: "Maksymalnie 3 użycia na godzinę i 5 na dzień.",
-              },
-            ],
+            uses: { per: "day", count: 5 },
             passive: [
+              { kind: "reminder", note: "Najwyżej 3 użycia na godzinę." },
               {
                 kind: "reminder",
                 note: "Totem blokuje przejście, ma 25 Życia i 4 Pancerza.",

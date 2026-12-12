@@ -133,14 +133,7 @@ const data: RaceFile = {
       name: "Międzygwiezdni Handlarze",
       page: 49,
       text: "możesz zidentyfikować jeden magiczny przedmiot w zasięgu 15 j. w 1 turę (maksymalnie poziomu Artefakt). Efektu można użyć 2 razy na dzień.",
-      combat: {
-        pending: [
-          {
-            need: "usesPerDay",
-            note: "Maksymalnie 2 identyfikacje na dzień.",
-          },
-        ],
-      },
+      combat: { uses: { per: "day", count: 2 } },
       fields: {
         "Czas rzucania": "1 tura",
         Zasięg: "15 j.",

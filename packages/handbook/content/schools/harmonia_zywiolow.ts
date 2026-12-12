@@ -93,14 +93,7 @@ const data: SchoolFile = {
       },
       puCost: 0,
       requirements: ["poziom 5, SPT >=40"],
-      combat: {
-        pending: [
-          {
-            need: "usesPerDay",
-            note: "Wymiana zdolności Mocy Duchów do 3 PU; ponowne użycie od kolejnego wschodu Słońca.",
-          },
-        ],
-      },
+      combat: { uses: { per: "day", count: 1 } },
       minLevel: 5,
       mechanics: {
         cost: [

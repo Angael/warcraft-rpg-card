@@ -199,13 +199,27 @@ export interface UseCheck {
   time: number;
   /** The `useAbility` cooldown value (0 outside a fight). */
   cooldown: number | "fight";
+  /** Uses so far of an entry limited per day / fight (`combat.uses`). */
+  uses?: UseLimit;
 }
+
+/** "Maksymalnie 3 użycia na dzień": how many were used of how many. */
+export interface UseLimit {
+  used: number;
+  max: number;
+  per: "day" | "fight";
+}
+
+/** "1/3 dziś", "0/1 w walce" for the use button. */
+export const usesText = ({ used, max, per }: UseLimit) =>
+  `${used}/${max} ${per === "day" ? "dziś" : "w walce"}`;
 
 export const checkUse = (
   spec: UseSpec,
   values: PoolValues,
   fight: FightSide | null,
   counters: Readonly<Record<string, number>> = {},
+  uses?: UseLimit,
 ): UseCheck => {
   const { payments, uncounted, missing } = planPayments(
     spec.cost ?? [],
@@ -224,6 +238,10 @@ export const checkUse = (
     const paid = Math.min(have, amount);
     if (paid > 0) counterPayments.push({ key, name, amount: paid });
   }
+  if (uses && uses.used >= uses.max)
+    reasons.push(
+      `Wykorzystane: ${uses.used}/${uses.max} ${uses.per === "day" ? "użyć dziś" : "użyć w tej walce"}`,
+    );
   const notes: string[] = [];
   if (spec.cost === null) notes.push("Koszt nie liczony — odejmij ręcznie");
   for (const resource of uncounted)
@@ -256,6 +274,7 @@ export const checkUse = (
     counterPayments,
     time,
     cooldown: fight ? campaignCooldown(spec.cooldown) : 0,
+    ...(uses ? { uses } : {}),
   };
 };
 

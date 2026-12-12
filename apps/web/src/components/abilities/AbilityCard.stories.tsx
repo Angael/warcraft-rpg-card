@@ -370,3 +370,56 @@ export const CombatChance: Story = {
 export const CombatChanceBattle: Story = {
   args: { ...CombatChance.args, variant: "battle" },
 };
+
+const DAR_NAARU = "ability:draenei_draenei_z_exodaru:dar_naaru";
+const darNaaruArgs = {
+  usable: true,
+  variant: "battle" as const,
+  ability: resolveAbility({ abilityId: DAR_NAARU, bought: true }),
+  derived: {
+    legacy: false,
+    chanceBonuses: [],
+    modifications: [],
+    stats: [{ field: "castTime", label: "Czas rzucania", value: "darmowe" }],
+    mechanics: { cost: [], castTime: { free: true } },
+  },
+} satisfies Partial<AbilityCardProps>;
+
+/** Limited to 3 uses a day: the button counts them ("Użyj · 1/3 dziś"). */
+export const UsesPerDay: Story = {
+  args: darNaaruArgs,
+  decorators: [
+    (Story) => (
+      <WithBattle
+        battle={{
+          active: [],
+          counters: { [`${DAR_NAARU}#uses`]: 1 },
+          turn: [],
+          fired: {},
+        }}
+      >
+        <Story />
+      </WithBattle>
+    ),
+    staged({ fight: null, values: POOLS }),
+  ],
+};
+/** All 3 used today: muted with the reason in the tooltip, still usable. */
+export const UsesSpent: Story = {
+  args: darNaaruArgs,
+  decorators: [
+    (Story) => (
+      <WithBattle
+        battle={{
+          active: [],
+          counters: { [`${DAR_NAARU}#uses`]: 3 },
+          turn: [],
+          fired: {},
+        }}
+      >
+        <Story />
+      </WithBattle>
+    ),
+    staged({ fight: null, values: POOLS }),
+  ],
+};

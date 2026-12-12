@@ -1,6 +1,9 @@
 /**
  * Pure character combat transitions shared by the API and web app.
  * Callers supply handbook definitions, pool mappings and already-paid use costs.
+ * Also counts uses of entries with `uses` (per day / per fight, counter `usesKey`), ends primed
+ * effects (`consumedBy`) on the next matching use and starts an entry's effect from a trigger
+ * (`startsEffect`); each is journaled on the use so undo and outcome changes reverse it.
  */
 import type { ResourceId } from "@wrpg/handbook";
 import {
@@ -16,6 +19,7 @@ import {
   conditionsHold,
   counterKey,
   scopeMatches,
+  usesKey,
 } from "@wrpg/handbook/combat";
 import type { ResourceField, ResourceValues } from "./resources.ts";
 
@@ -36,6 +40,8 @@ interface TriggerChanges {
   gained: PoolDelta;
   fired: Record<string, number>;
   ended: ActiveEffect[];
+  /** Effects a `startsEffect` trigger switched on, and what each replaced. */
+  started?: { effect: ActiveEffect; replaced: ActiveEffect[] }[];
 }
 
 export interface UseRecord {
@@ -51,6 +57,10 @@ export interface UseRecord {
   gained: PoolDelta;
   started?: ActiveEffect;
   replaced: ActiveEffect[];
+  /** Primed effects (`consumedBy`) this use ended. */
+  consumed?: ActiveEffect[];
+  /** The use was counted toward the entry's `uses` limit. */
+  counted?: true;
   /** Separate journals let an outcome change preserve the original use triggers. */
   useTriggers?: TriggerChanges;
   outcomeTriggers?: TriggerChanges;
@@ -448,6 +458,12 @@ function runTriggers(
         endEffect(result, ctx, active);
       }
     }
+    const effectDef = ctx.defs(entryId)?.effect;
+    if (trigger.startsEffect && effectDef) {
+      const effect = activeEffect(entryId, undefined, effectDef);
+      const replaced = activate(result, ctx, effect);
+      changes.started = [...(changes.started ?? []), { effect, replaced }];
+    }
   }
 
   for (const event of events) {
@@ -469,7 +485,8 @@ function journal(changes: TriggerChanges): TriggerChanges | undefined {
     Object.keys(changes.gained.values).length ||
     Object.keys(changes.gained.counters).length ||
     Object.keys(changes.fired).length ||
-    changes.ended.length
+    changes.ended.length ||
+    changes.started?.length
   )
     return changes;
 }
@@ -481,6 +498,10 @@ function reverseTriggerState(
   omit?: ActiveEffect,
 ) {
   if (!changes) return;
+  for (const { effect, replaced } of [...(changes.started ?? [])].reverse()) {
+    if (result.state.active.includes(effect)) endEffect(result, ctx, effect);
+    restoreEffects(result, ctx, replaced);
+  }
   for (const [key, count] of Object.entries(changes.fired)) {
     const next = (result.state.fired[key] ?? 0) - count;
     if (next > 0) result.state.fired[key] = next;
@@ -501,8 +522,24 @@ export function useEntry(
   const result = begin(state, ctx);
   if (state.turn.some(({ id }) => id === input.id)) return result;
 
-  const def =
-    input.entryId === undefined ? undefined : ctx.defs(input.entryId)?.effect;
+  // A primed one-shot effect ends on the next use its scope matches (never the one it came from).
+  const consumed = result.state.active.filter((effect) => {
+    const scope = ctx.defs(effect.entryId)?.effect?.consumedBy;
+    return (
+      scope !== undefined &&
+      effect.entryId !== input.entryId &&
+      scopeMatches(scope, input.facts)
+    );
+  });
+  for (const effect of consumed) endEffect(result, ctx, effect, "zużyty");
+  const data =
+    input.entryId === undefined ? undefined : ctx.defs(input.entryId);
+  const counted = data?.uses !== undefined && input.entryId !== undefined;
+  if (counted && input.entryId !== undefined) {
+    const key = usesKey(input.entryId);
+    result.state.counters[key] = (result.state.counters[key] ?? 0) + 1;
+  }
+  const def = data?.effect;
   const started =
     def && input.entryId !== undefined
       ? activeEffect(input.entryId, input.wayId, def)
@@ -514,6 +551,8 @@ export function useEntry(
     gained: emptyDelta(),
     ...(started ? { started } : {}),
     replaced: started ? activate(result, ctx, started) : [],
+    ...(consumed.length ? { consumed } : {}),
+    ...(counted ? { counted: true as const } : {}),
   };
   result.state.turn.push(use);
   const changes = runTriggers(result, ctx, ["use"], use.facts);
@@ -601,6 +640,13 @@ export function undoUse(
   );
   reverseTriggerState(result, ctx, use.useTriggers, use.started);
   if (!failed) rollbackActivation(result, ctx, use);
+  if (use.consumed) restoreEffects(result, ctx, use.consumed);
+  if (use.counted && use.entryId !== undefined)
+    setCounter(
+      result.state,
+      usesKey(use.entryId),
+      Math.max(0, (result.state.counters[usesKey(use.entryId)] ?? 0) - 1),
+    );
   result.state.turn = result.state.turn.filter(({ id }) => id !== useId);
   return result;
 }
@@ -760,6 +806,7 @@ export function fightEnd(state: CombatState, ctx: CombatContext): CombatResult {
       endEffect(result, ctx, effect);
   for (const { def, key } of countersOf(result.state, ctx))
     if (def.resetOn === "fightEnd") delete result.state.counters[key];
+  resetUses(result, ctx, "fight");
   result.state.turn = [];
   result.state.fired = {};
   return result;
@@ -773,8 +820,29 @@ export function timePassed(
 ): CombatResult {
   const result = begin(state, ctx);
   tickEffects(result, ctx, "minutesLeft", minutes);
-  if (newDay)
+  if (newDay) {
     for (const { def, key } of countersOf(result.state, ctx))
       if (def.resetOn === "dayStart") delete result.state.counters[key];
+    resetUses(result, ctx, "day");
+  }
   return result;
 }
+
+/** Clears the use counts of entries limited per `per` (a per-fight limit also resets on a new day). */
+function resetUses(
+  result: CombatResult,
+  ctx: CombatContext,
+  per: "day" | "fight",
+) {
+  for (const key of Object.keys(result.state.counters)) {
+    const entryId = key.slice(0, key.lastIndexOf("#"));
+    if (key !== usesKey(entryId)) continue;
+    const limit = ctx.defs(entryId)?.uses;
+    if (limit && (per === "day" || limit.per === "fight"))
+      delete result.state.counters[key];
+  }
+}
+
+/** Uses of an entry with `uses` so far this day / fight. */
+export const usesSoFar = (state: CombatState, entryId: string): number =>
+  state.counters[usesKey(entryId)] ?? 0;

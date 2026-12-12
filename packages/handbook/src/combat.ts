@@ -252,6 +252,13 @@ export type CombatNeed =
   | "custom";
 
 export interface CombatData {
+  /**
+   * "Maksymalnie 3 użycia na dzień", "raz na walkę": how often the entry may be used. The app
+   * counts uses (counter `usesKey(entryId)`), resets them at the day's start or the fight's end
+   * and shows "1/3 dziś" on the use button; it only warns, never blocks. `count` may be a formula
+   * ("1+1/10 SPT"), computed by the sheet.
+   */
+  uses?: { per: "day" | "fight"; count: Amount };
   /** Two or more ways of use; the use button offers each. */
   ways?: WayOfUse[];
   /** Using the entry switches this on. */
@@ -386,3 +393,9 @@ function conditionHolds(
 /** Storage key of an entry's counter. */
 export const counterKey = (entryId: string, counterId: string): string =>
   `${entryId}#${counterId}`;
+
+/** Counter id reserved for the uses an entry with `uses` has had this day / fight. */
+export const USES_COUNTER = "uses";
+/** Storage key of an entry's use count (`CombatData.uses`). */
+export const usesKey = (entryId: string): string =>
+  counterKey(entryId, USES_COUNTER);

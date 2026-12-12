@@ -2,11 +2,12 @@
  * Validate references and authoring rules for inline combat data. The handbook
  * validator supplies the flattened entries and their combat index.
  */
-import type {
-  ActionScope,
-  CombatPool,
-  HandbookCombat,
-  Trigger,
+import {
+  type ActionScope,
+  type CombatPool,
+  type HandbookCombat,
+  type Trigger,
+  USES_COUNTER,
 } from "../src/combat.ts";
 import { isCombatEntry } from "../src/content.ts";
 import { stripLinks } from "../src/links.ts";
@@ -68,6 +69,19 @@ export function combatIssues(
     }
 
     checkUniqueIds(data.counters ?? [], "counter");
+    if (data.counters?.some((counter) => counter.id === USES_COUNTER))
+      error(`counter id "${USES_COUNTER}" is reserved for uses`);
+    if (data.uses) {
+      const { count, per } = data.uses;
+      if (per !== "day" && per !== "fight")
+        error(`uses.per must be "day" or "fight"`);
+      if (
+        typeof count === "number"
+          ? !Number.isInteger(count) || count < 1
+          : !/\d/.test(count)
+      )
+        error("uses.count must be a positive integer or a formula");
+    }
     checkUniqueIds(data.ways ?? [], "way");
     if (data.ways && data.ways.length < 2)
       error("ways must have at least two items");

@@ -238,3 +238,13 @@ test("flattenContent rejects combat data on an ability school", () => {
     /abilitySchool:test/,
   );
 });
+
+test("uses need a positive count or a formula, and the uses counter id is reserved", () => {
+  assert.deepEqual(check({ uses: { per: "day", count: 3 } }).errors, []);
+  assert.deepEqual(
+    check({ uses: { per: "fight", count: "1+1/10 SPT" } }).errors,
+    [],
+  );
+  assertError({ uses: { per: "day", count: 0 } }, /uses\.count/);
+  assertError({ counters: [{ id: "uses", name: "X" }] }, /reserved/);
+});

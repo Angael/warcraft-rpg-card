@@ -108,14 +108,7 @@ const data: RaceFile = {
           name: "Dar Naaru",
           page: 25,
           text: "przywraca celowi w zasięgu 10 j. 1d6+2 [[Życia|keyword:zycie]]. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
-          combat: {
-            pending: [
-              {
-                need: "usesPerDay",
-                note: "Maksymalnie 3 użycia na dzień.",
-              },
-            ],
-          },
+          combat: { uses: { per: "day", count: 3 } },
           activation: "aktywna",
           fields: {
             Typ: "Inne",
@@ -196,14 +189,7 @@ const data: RaceFile = {
           name: "Gniew Naaru",
           page: 25,
           text: "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych obrażeń [[przebijających|keyword:przebijajace]]. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
-          combat: {
-            pending: [
-              {
-                need: "usesPerDay",
-                note: "Maksymalnie 3 użycia na dzień.",
-              },
-            ],
-          },
+          combat: { uses: { per: "day", count: 3 } },
           activation: "aktywna",
           fields: {
             Typ: "Inne",
@@ -285,6 +271,7 @@ const data: RaceFile = {
           page: 25,
           text: "Złamany ma możliwość wejścia w magiczne Ukrycie. Szansa na sukces równa „Ukrycie”+20, czas rzucania: darmowe, koszt: 2 Energii. Ukrycie utrzymuje się 10 minut. Można użyć trzy razy dziennie, nie częściej niż raz na godzinę.",
           combat: {
+            uses: { per: "day", count: 3 },
             effect: {
               kind: "buff",
               duration: {
@@ -297,12 +284,6 @@ const data: RaceFile = {
                 },
               ],
             },
-            pending: [
-              {
-                need: "usesPerDay",
-                note: "Maksymalnie 3 użycia na dzień.",
-              },
-            ],
           },
           activation: "aktywna",
           fields: {
