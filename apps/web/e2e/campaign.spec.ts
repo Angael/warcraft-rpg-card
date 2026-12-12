@@ -603,9 +603,9 @@ test("a signed-out player joins with the character from their browser", async ({
   });
   await joinCampaign(page, invite, zhaara);
   await expectOrder(table(gm), [sali, zhaara]);
-  // The character stays open: their party is a tab of their sheet.
+  // The character stays open: their campaign is a tab of their sheet.
   await page.goto("/info");
-  await page.getByRole("link", { name: "Drużyna", exact: true }).click();
+  await page.getByRole("link", { name: "Kampania", exact: true }).click();
   await expectOrder(table(page), [sali, zhaara]);
   await context.close();
 });
