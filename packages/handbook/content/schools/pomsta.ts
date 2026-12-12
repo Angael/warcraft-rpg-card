@@ -16,6 +16,20 @@ const data: SchoolFile = {
       name: "Cios Krzyżowca",
       page: 268,
       text: "Twój kolejny atak podstawowy zadaje dodatkowe obrażenia od Mocy Świętej.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 2 },
+          consumedBy: { kind: "basicAttack" },
+          bonuses: [
+            {
+              kind: "damage",
+              scope: { kind: "basicAttack" },
+              amount: "1d4+1/20 SPT",
+            },
+          ],
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -43,6 +57,14 @@ const data: SchoolFile = {
       name: "Egzorcysta",
       page: 268,
       text: "Możesz używać „Świętego Światła”, „Obdarowania Wiarą” oraz „Oczyszczenia”, by ranić przeciwników Światłości. Zadane obrażenia są równe wartości leczenia zdolności +2. Są to obrażenia [[przebijające|keyword:przebijajace]] typu [Moc Święta]. Można użyć w ten sposób przeciwko: Nieumarłym, Demonom, Istotom Pustki.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Święte Światło, Obdarowanie Wiarą i Oczyszczenie mogą zadać Nieumarłym, Demonom i Istotom Pustki przebijające obrażenia od Mocy Świętej równe leczeniu +2.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -52,6 +74,15 @@ const data: SchoolFile = {
       name: "Młot Osądu",
       page: 268,
       text: "Rzucasz we wroga młotem z mocy Światłości. Jeśli otrzyma obrażenia, przywracasz sobie 2 punkty Energii. Można użyć raz na 4 tury.",
+      combat: {
+        triggers: [
+          {
+            on: "hit",
+            scope: { kind: "ability", abilityId: "ability:pomsta:mlot_osadu" },
+            gain: [{ pool: { resource: "energy" }, amount: 2 }],
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -87,6 +118,19 @@ const data: SchoolFile = {
       name: "Niebiański Cel",
       page: 268,
       text: "Kiedy zdasz test na Odwagę, twój następny atak podstawowy zadaje dodatkowo 1d8 [[prawdziwych|keyword:prawdziwe]] obrażeń.",
+      combat: {
+        effect: {
+          kind: "buff",
+          consumedBy: { kind: "basicAttack" },
+          bonuses: [
+            { kind: "damage", scope: { kind: "basicAttack" }, amount: "1d8" },
+            {
+              kind: "reminder",
+              note: "Po udanym teście Odwagi dodatkowe obrażenia są prawdziwe.",
+            },
+          ],
+        },
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -96,6 +140,19 @@ const data: SchoolFile = {
       name: "Przykładna Nagana",
       page: 268,
       text: "Przepełnia twój cios słusznym gniewem. Jeśli powali/zabije on swój cel, wszyscy pozostali wrogowie w zasięgu 6 j. od celu będą musieli zdać test na Odwagę-10.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 2 },
+          consumedBy: { kind: "basicAttack" },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Po powaleniu lub zabiciu celu pozostali wrogowie do 6 j. od niego wykonują test Odwagi −10.",
+            },
+          ],
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -122,6 +179,7 @@ const data: SchoolFile = {
       name: "Święte Porażenie",
       page: 268,
       text: "Strzelasz we wroga pociskiem Świętej Mocy.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -158,6 +216,14 @@ const data: SchoolFile = {
       name: "Święte Uderzenie",
       page: 268,
       text: "Wyprowadzasz we wroga silne uderzenie, które wzmocnione jest świętym uniesieniem. Wymaga broni dwuręcznej. Jeśli zostanie zablokowane lub zniweczone reakcją, zada połowę obrażeń celowi.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Wymaga broni dwuręcznej. Blok lub inna skuteczna reakcja pozostawia połowę obrażeń.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -185,6 +251,11 @@ const data: SchoolFile = {
       name: "Zapał",
       page: 268,
       text: "Trafienia krytyczne przywracają 1 punkt Energii.",
+      combat: {
+        triggers: [
+          { on: "crit", gain: [{ pool: { resource: "energy" }, amount: 1 }] },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -194,6 +265,77 @@ const data: SchoolFile = {
       name: "Moc Pomsty",
       page: 269,
       text: "Zyskujesz dodatkowy zasób: „Moc Pomsty”, który pozwala ci używać potężnych zdolności niniejszego Kręgu III. Za każdym razem kiedy twój Cios Krzyżowca trafi w cel [nie zostanie sparowany czy zablokowany], zyskujesz 1% szansy na trafienie krytyczne do końca walki [maksymalnie 4%] oraz 1 jednostkę „Mocy Pomsty”. Trafienie krytyczne ataku podstawowego wzmocnionego Ciosem Krzyżowca generuje dodatkowo 2 jednostki „Mocy Pomsty”. Jednostki „Mocy Pomsty” nie resetują się po walce.",
+      combat: {
+        counters: [
+          {
+            id: "krytyk",
+            name: "Premia do trafienia krytycznego",
+            max: 4,
+            resetOn: "fightEnd",
+          },
+        ],
+        triggers: [
+          {
+            on: "hit",
+            scope: { kind: "basicAttack" },
+            when: [
+              {
+                kind: "effectActive",
+                entryId: "ability:pomsta:cios_krzyzowca",
+              },
+            ],
+            gain: [
+              { pool: { resource: "vengeance" }, amount: 1 },
+              { pool: { counter: "krytyk" }, amount: 1 },
+            ],
+          },
+          {
+            on: "crit",
+            scope: { kind: "basicAttack" },
+            when: [
+              {
+                kind: "effectActive",
+                entryId: "ability:pomsta:cios_krzyzowca",
+              },
+            ],
+            gain: [{ pool: { resource: "vengeance" }, amount: 2 }],
+          },
+        ],
+        passive: [
+          {
+            kind: "critRange",
+            scope: { kind: "all" },
+            amount: 1,
+            when: [
+              { kind: "poolAtLeast", pool: { counter: "krytyk" }, amount: 1 },
+            ],
+          },
+          {
+            kind: "critRange",
+            scope: { kind: "all" },
+            amount: 1,
+            when: [
+              { kind: "poolAtLeast", pool: { counter: "krytyk" }, amount: 2 },
+            ],
+          },
+          {
+            kind: "critRange",
+            scope: { kind: "all" },
+            amount: 1,
+            when: [
+              { kind: "poolAtLeast", pool: { counter: "krytyk" }, amount: 3 },
+            ],
+          },
+          {
+            kind: "critRange",
+            scope: { kind: "all" },
+            amount: 1,
+            when: [
+              { kind: "poolAtLeast", pool: { counter: "krytyk" }, amount: 4 },
+            ],
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 3,
@@ -208,6 +350,7 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 1,
       requirements: ["zdolność „Moc Pomsty”"],
+      combat: {},
       fields: {
         Typ: "natychmiastowe, rozbłysk, [[ogłuszenie|keyword:ogluszenie_x]] (20)",
         Obrażenia: "1d12+2+1/10 SPT [Moc Święta]",
@@ -241,6 +384,7 @@ const data: SchoolFile = {
       name: "Oko za oko",
       page: 269,
       text: "Zadajesz wybranemu wrogowi obrażenia [[przebijające|keyword:przebijajace]] równe ilości punktów Życia zadanego Ci przez wrogów w ostatniej turze. Można użyć maksymalnie raz na 4 tury. Obrażenia te nie mogą być większe, niż wartość twojego Ducha (SPT).",
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -285,6 +429,7 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 1,
       requirements: ["zdolność „Moc Pomsty”"],
+      combat: {},
       fields: {
         Typ: "pocisk",
         Obrażenia: "d10+1/15 SPT [Moc Święta]",
@@ -327,6 +472,7 @@ const data: SchoolFile = {
       name: "Pięść Sprawiedliwości",
       page: 269,
       text: "Uderzasz we wroga mocą Sprawiedliwości. Może zostać [[ogłuszony|keyword:ogluszenie_x]] na 1 turę. Można użyć raz na 5 tur.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -366,6 +512,14 @@ const data: SchoolFile = {
       name: "Psalm Zemsty",
       page: 269,
       text: "Kiedy otrzymujesz obrażenia z rąk wroga, możesz dać się ponieść emocjom i odzyskać trochę Energii.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Po obrażeniach od wroga udany Psalm Zemsty przywraca 1d4+2 Energii.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -393,6 +547,27 @@ const data: SchoolFile = {
       name: "Wierzchowiec Krzyżowca",
       page: 269,
       text: "Przywołujesz Niebiańskiego Wierzchowca, którego możesz dosiadać. Możesz sam odwołać Wierzchowca – jest to pewna akcja darmowa. Przywołując Wierzchowca można wybrać, aby natychmiast dosiąść Wierzchowca bez wykonywania testu na [[jeździectwo|skill:jezdziectwo]]. Kiedy wierzchowiec zostanie zniszczony, nie można go przywołać do kolejnego wschodu Słońca. Wierzchowiec znika gdy Paladyn utraci przytomność, zaśnie lub zginie.",
+      combat: {
+        effect: {
+          kind: "sustained",
+          upkeep: {
+            cost: [{ resource: "energy", amount: 1 }],
+            at: "turnStart",
+          },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Możesz od razu dosiąść Wierzchowca bez testu. Odwołanie jest darmowe. Znika przy utracie przytomności, śnie lub śmierci.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "summon",
+            note: "Po zniszczeniu Wierzchowca ponowne przywołanie możliwe od kolejnego wschodu Słońca.",
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -421,6 +596,14 @@ const data: SchoolFile = {
       name: "Kontratak",
       page: 270,
       text: "Po sukcesie umiejętności „Parada” możesz natychmiast wyprowadzić darmowy atak podstawowy w istotę, której akcję parujesz (za koszt 1 Kondycji). Szansa na trafienie tego ataku jest zmniejszona o 15. Atak nie może być zniweczony przy użyciu bloku ani innych reakcji, oraz nie może zadać on obrażeń krytycznych.",
+      combat: {
+        pending: [
+          {
+            need: "reaction",
+            note: "Po udanej Paradzie opcjonalny darmowy atak podstawowy w parowany cel za 1 Kondycji z −15 do trafienia, bez reakcji celu i bez trafienia krytycznego.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -435,6 +618,47 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 1,
       requirements: ["zdolność „Moc Pomsty”"],
+      combat: {
+        ways: [
+          {
+            id: "oslona",
+            label: "Osłona Broni",
+            mechanics: {
+              cost: [
+                { resource: "vengeance", amount: 3 },
+                { resource: "energy", amount: 6 },
+                { resource: "stamina", amount: 2 },
+              ],
+              castTime: { turns: 0.5 },
+            },
+          },
+          {
+            id: "ostrzal",
+            label: "Ostrzał",
+            mechanics: {
+              cost: [],
+              castTime: { turns: 0.5 },
+              cooldown: null,
+              range: {
+                base: 4,
+                scale: { characteristic: "PER", add: 1, per: 10 },
+              },
+            },
+            bonuses: [
+              {
+                kind: "reminder",
+                note: "Tylko jeśli Osłona przetrwała do początku kolejnej tury. Wykonaj 4 osobne rzuty na UM.",
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "buff",
+            note: "Osłona (1/10 SPT)d4 + 8 odblokowuje Ostrzał, jeśli przetrwa do początku kolejnej tury.",
+          },
+        ],
+      },
       fields: {
         "Etap 1": "Osłona Broni",
         "Typ (Etap 1)": "wzmocnienie, osłona",
@@ -491,6 +715,21 @@ const data: SchoolFile = {
       name: "Prawdziwy Krzyżowiec",
       page: 270,
       text: "Zdolność „Cios Krzyżowca” staje się pewną akcją darmową. Jeśli atak wzmocniony „Ciosem Krzyżowca” chybi lub zostanie sparowany/uniknięty/zablokowany, cios nie zużywa się, a przechodzi na kolejny atak. „Cios Krzyżowca” może utrzymać się tak maksymalnie przez 1 minutę.",
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Cios Krzyżowca staje się pewny. Po chybieniu, Paradzie, Uniku lub Bloku przechodzi na kolejny atak przez maksymalnie 1 minutę.",
+          },
+        ],
+      },
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:pomsta:cios_krzyzowca",
+          ops: [{ op: "setCastTime", castTime: { free: true } }],
+        },
+      ],
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -501,6 +740,14 @@ const data: SchoolFile = {
       name: "Uświęcony Gniew",
       page: 270,
       text: "Kiedy jeden z twoich sprzymierzeńców traci przytomność, zyskujesz natychmiastowo (od razu po turze istoty, która pozbawiła go przytomności) dodatkową turę. Może się aktywować raz na godzinę za pojedynczego sojusznika.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po utracie przytomności przez sojusznika otrzymujesz dodatkową turę po turze sprawcy. Raz na godzinę na każdego sojusznika.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 3,

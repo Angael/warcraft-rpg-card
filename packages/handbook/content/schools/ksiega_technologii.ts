@@ -23,6 +23,14 @@ const data: SchoolFile = {
       name: "Majster",
       page: 461,
       text: "Umożliwia naprawę uszkodzonych mechanizmów (rzut na „Majsterkowanie”, które czerpie z INT (zamiast AGY) + odpowiedni modyfikator zależny od czasu i zaawansowania uszkodzonej maszynerii).",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy naprawie mechanizmu użyj INT zamiast AGY do Majsterkowania. Uwzględnij modyfikator za czas i zaawansowanie mechanizmu.",
+          },
+        ],
+      },
       activation: "pasywna",
       puCost: 1,
     },
@@ -32,6 +40,14 @@ const data: SchoolFile = {
       name: "Znawca metali",
       page: 462,
       text: "Umożliwia poszukiwanie metali (żelazo, miedź). Wykonujesz rzut na PER+20 lub STA+20 za każde 3 godzin poszukiwań i 1 Punkt Przygotowania. Za każdy stopień sukcesu znajdujesz jedną jednostkę miedzi, oraz dodatkowo 1 jednostkę żelaza za każde 2 osiągnięte stopnie sukcesu.\n\nKorzystanie z kopalni daje bonus +30 do tego testu.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Za 3 godziny poszukiwań wydaj 1 Punkt Przygotowania i rzuć na PER+20 albo STA+20; w kopalni dodatkowo +30.",
+          },
+        ],
+      },
       activation: "pasywna",
       puCost: 1,
     },
