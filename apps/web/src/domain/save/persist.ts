@@ -7,8 +7,8 @@
  * loadCharacterFromStorage returns a promise only when a migration is needed.
  * Mirrors preserve the previous save when an older tab overwrites it with v1.
  */
-import { type Character, createDefaultCharacter } from "@/types/character";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { type Character, createDefaultCharacter } from "@/types/character";
 import type { CombatMeta, ResourceLimits } from "@wrpg/campaign";
 import { HANDBOOK_COMBAT } from "@wrpg/handbook";
 import { migrateLegacySave } from "./migrateLegacySave";

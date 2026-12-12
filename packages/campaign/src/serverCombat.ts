@@ -1,18 +1,13 @@
 /**
- * Why: lets the API run the shared combat rules (combat.ts) on a stored save, without the sheet: it reads the
- * pools, maxima and owned combat entries the sheet wrote into the save and its meta, and turns a list of combat
- * steps into one resource edit (changed values + the new `battle`).
- * Use in: apps/api campaign routes (turn passes, fight start/end, time, GM damage). The web sheet shares
- * `poolOfName` for its own payments.
- * Keep out: storage and HTTP (apps/api), handbook loading (the caller passes `defs`).
+ * Adapts a stored character to the shared combat rules for campaign routes.
+ * The API supplies handbook definitions and saves each event's combined changes.
+ * Sheet payments use the same resource mapping.
  */
 import type { ResourceId } from "@wrpg/handbook";
-import type { CombatData } from "@wrpg/handbook/combat";
 import {
   type CombatContext,
   type CombatResult,
   type CombatState,
-  EMPTY_COMBAT,
   damageTaken,
   fightEnd,
   fightStart,
@@ -22,11 +17,13 @@ import {
   turnStart,
 } from "./combat.ts";
 import {
+  EDIT_FIELDS,
   type ResourceField,
   type ResourceValues,
   applyResourceValues,
   canEditResources,
   fightEndValues,
+  isRagePool,
   readResourceLimits,
   timePassedValues,
   turnStartValues,
@@ -65,7 +62,7 @@ export function readCombatMeta(envelope: unknown): CombatMeta | null {
   )
     return null;
   return {
-    owned: [...new Set(owned as string[])],
+    owned: [...new Set(owned)],
     ...(otherMax === undefined ? {} : { otherMax }),
   };
 }
@@ -80,10 +77,9 @@ const OTHER_NAME: Partial<Record<ResourceId, RegExp>> = {
   comboPoints: /kombinacj|ładunk/i,
 };
 
-// Gniew is kept in the energy pool (`energyName` says which one the character has).
-const FIXED_FIELD: Partial<Record<ResourceId, ResourceField>> = {
+type CombatField = Exclude<ResourceField, "destinyPoints" | "pendingXp">;
+const FIXED_FIELD: Partial<Record<ResourceId, CombatField>> = {
   energy: "energy",
-  rage: "energy",
   stamina: "stamina",
   health: "health",
   preparation: "preparationPoints",
@@ -93,21 +89,26 @@ const FIXED_FIELD: Partial<Record<ResourceId, ResourceField>> = {
 export const poolOfName = (
   resource: ResourceId,
   otherName: string,
-): ResourceField | null =>
-  FIXED_FIELD[resource] ??
-  (OTHER_NAME[resource]?.test(otherName) ? "other" : null);
+  // Sheet payments historically treat rage as energy. Stored saves identify the pool explicitly.
+  rageIsEnergy = true,
+): CombatField | null => {
+  if (resource === "rage") return rageIsEnergy ? "energy" : "other";
+  return (
+    FIXED_FIELD[resource] ??
+    (OTHER_NAME[resource]?.test(otherName) ? "other" : null)
+  );
+};
 
 interface SavedResources {
   health?: number;
   energy?: number;
   stamina?: number;
   preparationPoints?: number;
-  other?: { name?: unknown; current?: unknown; max?: unknown };
+  other?: { name?: unknown; current?: unknown };
 }
 
 const resourcesOf = (character: unknown): SavedResources =>
-  ((character as { resources?: SavedResources } | null)?.resources ??
-    {}) as SavedResources;
+  (character as { resources?: SavedResources } | null)?.resources ?? {};
 
 const finite = (value: unknown): number | undefined =>
   typeof value === "number" && Number.isFinite(value) ? value : undefined;
@@ -117,15 +118,14 @@ export function poolOfSaved(
 ): (resource: ResourceId) => ResourceField | null {
   const name = resourcesOf(character).other?.name;
   const otherName = typeof name === "string" ? name : "";
-  return (resource) => poolOfName(resource, otherName);
+  const rageIsEnergy = isRagePool(character);
+  return (resource) => poolOfName(resource, otherName, rageIsEnergy);
 }
 
 /** The character's battle state from its save, cleaned; empty when it has none. */
 export function readBattle(character: unknown): CombatState {
   const battle = (character as { battle?: unknown } | null)?.battle;
-  return battle === undefined
-    ? structuredClone(EMPTY_COMBAT)
-    : normalizeBattle(battle);
+  return normalizeBattle(battle);
 }
 
 function savedValues(character: unknown): ResourceValues {
@@ -167,105 +167,84 @@ export function serverCombatContext(
   };
 }
 
-/** One step of a combat event: a rule from combat.ts, or a change of values (renewal) between them. */
-export type CombatStep = (
-  state: CombatState,
-  ctx: CombatContext,
-) => Pick<CombatResult, "state" | "values">;
+/** Events that can coincide for one member (including consecutive turns in a solo fight). */
+export type CombatEvent =
+  | { type: "turnStart" | "turnEnd" | "fightStart" | "fightEnd" }
+  | { type: "timePassed"; minutes: number; newDay: boolean }
+  | { type: "resources"; values: ResourceValues };
 
-/** A step that sets pools from the values reached so far (e.g. turn-start renewal, a Gniew reset). */
-export const valuesStep =
-  (
-    change: (values: ResourceValues, state: CombatState) => ResourceValues,
-  ): CombatStep =>
-  (state, ctx) => ({
-    state,
-    values: { ...ctx.values, ...change(ctx.values, state) },
-  });
-
-/** What an edit of the server writes: changed pools and, when it changed, the whole new battle state. */
 export type CombatChange = ResourceValues & { battle?: CombatState };
 
-/**
- * Runs the steps in order on the stored save and returns the edit: the pools that end up different from the
- * save and the battle state when it changed.
- */
+/** Fold all events into one edit, letting each rule see the preceding rule's results. */
 export function combatChange(
   character: unknown,
   envelope: unknown,
   options: Pick<CombatContext, "inFight">,
-  defs: (entryId: string) => CombatData | undefined,
-  steps: readonly CombatStep[],
+  defs: CombatContext["defs"],
+  events: readonly CombatEvent[],
 ): CombatChange {
   if (!canEditResources(character)) return {};
-  const base = serverCombatContext(character, envelope, options, defs);
+  const ctx = serverCombatContext(character, envelope, options, defs);
+  const original = ctx.values;
   const before = readBattle(character);
   let state = before;
-  let values = base.values;
-  for (const step of steps) {
-    const result = step(state, { ...base, values });
-    state = result.state;
-    values = result.values;
-  }
   const change: CombatChange = {};
-  for (const [field, value] of Object.entries(values) as [
-    ResourceField,
-    number,
-  ][])
-    if (value !== base.values[field]) change[field] = value;
+  const apply = (result: CombatResult) => {
+    state = result.state;
+    ctx.values = result.values;
+  };
+  const current = () => applyResourceValues(character, ctx.values);
+  const renew = (values: ResourceValues) => {
+    ctx.values = { ...ctx.values, ...values };
+  };
+  for (const event of events) {
+    switch (event.type) {
+      case "fightStart":
+        apply(fightStart(state, ctx));
+        break;
+      case "turnEnd":
+        apply(turnEnd(state, ctx));
+        break;
+      case "turnStart": {
+        const stopped = new Set(renewalStopped(state, ctx).map(ctx.poolOf));
+        const values = turnStartValues(current(), readResourceLimits(envelope));
+        for (const field of stopped) if (field) delete values[field];
+        renew(values);
+        apply(turnStart(state, ctx));
+        break;
+      }
+      case "fightEnd":
+        apply(fightEnd(state, ctx));
+        renew(fightEndValues(current()));
+        break;
+      case "timePassed":
+        apply(timePassed(state, ctx, event.minutes, event.newDay));
+        renew(timePassedValues(current(), readResourceLimits(envelope), event));
+        break;
+      case "resources": {
+        const health = ctx.values.health;
+        // Preserve explicit GM writes, even when the value is unchanged.
+        Object.assign(change, event.values);
+        renew(event.values);
+        if (
+          ctx.inFight &&
+          health !== undefined &&
+          event.values.health !== undefined &&
+          health > event.values.health
+        )
+          apply(damageTaken(state, ctx, health - event.values.health));
+        break;
+      }
+    }
+  }
+  for (const field of EDIT_FIELDS) {
+    const value = ctx.values[field];
+    if (
+      value !== undefined &&
+      (value !== original[field] || change[field] !== undefined)
+    )
+      change[field] = value;
+  }
   if (JSON.stringify(state) !== JSON.stringify(before)) change.battle = state;
   return change;
 }
-
-/** The character as it would be with `values` applied (to feed renewal rules that read the save). */
-export const withValues = (character: unknown, values: ResourceValues) =>
-  canEditResources(character)
-    ? applyResourceValues(character, values)
-    : character;
-
-/** The turn begins: energy renews (unless an effect stops its renewal), then upkeep and turn-start triggers. */
-export const turnStartSteps = (
-  character: unknown,
-  envelope: unknown,
-): CombatStep[] => [
-  (state, ctx) => {
-    const stopped = new Set(renewalStopped(state, ctx).map(ctx.poolOf));
-    const renewal = turnStartValues(
-      withValues(character, ctx.values),
-      readResourceLimits(envelope),
-    );
-    for (const field of Object.keys(renewal) as ResourceField[])
-      if (stopped.has(field)) delete renewal[field];
-    return { state, values: { ...ctx.values, ...renewal } };
-  },
-  turnStart,
-];
-
-export const turnEndSteps = (): CombatStep[] => [turnEnd];
-
-export const fightStartSteps = (): CombatStep[] => [fightStart];
-
-/** Fight-end triggers and resets first, then Gniew empties. */
-export const fightEndSteps = (character: unknown): CombatStep[] => [
-  fightEnd,
-  valuesStep((values) => fightEndValues(withValues(character, values))),
-];
-
-export const timePassedSteps = (
-  character: unknown,
-  envelope: unknown,
-  elapsed: { minutes: number; newDay: boolean },
-): CombatStep[] => [
-  (state, ctx) => timePassed(state, ctx, elapsed.minutes, elapsed.newDay),
-  valuesStep((values) =>
-    timePassedValues(
-      withValues(character, values),
-      readResourceLimits(envelope),
-      elapsed,
-    ),
-  ),
-];
-
-export const damageTakenSteps = (amount: number): CombatStep[] => [
-  (state, ctx) => damageTaken(state, ctx, amount),
-];

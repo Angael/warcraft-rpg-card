@@ -215,6 +215,7 @@ describe("GM resource edits on the open cloud sheet", () => {
   it("saves newer GM fields and the unsaved player edit together", async () => {
     const { updateScratchNotes, applyGmResourceEdits, exportJSON } =
       useCharacterStore.getState();
+    const battle = { active: [], counters: { charge: 1 }, turn: [], fired: {} };
     updateScratchNotes("unsaved player edit");
     const subscriber = vi.fn();
     const unsubscribe = useCharacterStore.subscribe(subscriber);
@@ -222,6 +223,7 @@ describe("GM resource edits on the open cloud sheet", () => {
       applyGmResourceEdits([
         { field: "health", value: 3, rev: 42 },
         { field: "energy", value: 1, rev: 43 },
+        { field: "battle", value: battle, rev: 43 },
       ]);
       expect(subscriber).toHaveBeenCalledTimes(1);
       expect(
@@ -233,6 +235,7 @@ describe("GM resource edits on the open cloud sheet", () => {
       expect(saveMock.mock.calls[0]?.[1]).toMatchObject({
         meta: { gmRev: 43 },
         character: {
+          battle,
           scratchNotes: "unsaved player edit",
           resources: { health: 3, energy: 1 },
         },

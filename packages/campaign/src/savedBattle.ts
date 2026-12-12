@@ -1,4 +1,5 @@
 /** Cleans stored battle state (a save's `battle`) before the combat rules read it: used by the sheet when it hydrates a save and by the API. */
+import type { ActionFacts, WeaponFilter } from "@wrpg/handbook/combat";
 import type {
   ActiveEffect,
   CombatState,
@@ -6,7 +7,6 @@ import type {
   PoolDelta,
   UseRecord,
 } from "./combat.ts";
-import type { ActionFacts, WeaponFilter } from "@wrpg/handbook/combat";
 
 const POOLS = ["health", "energy", "stamina", "other", "preparationPoints"];
 const KINDS: readonly ActionFacts["kind"][] = [

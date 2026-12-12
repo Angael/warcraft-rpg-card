@@ -1,4 +1,6 @@
 /** Verifies save writing and migration using the committed Dalinar fixture. */
+import { createDefaultCharacter } from "@/types/character";
+import { HANDBOOK_COMBAT } from "@wrpg/handbook";
 import { describe, expect, it, vi } from "vitest";
 import dalinarV1 from "./__fixtures__/v1-exports/dalinar.json";
 import dalinarV2 from "./__fixtures__/v2-saves/export-dalinar.json";
@@ -48,6 +50,17 @@ it("writes derived resource maxima to the envelope metadata", () => {
     stamina: stamina.max,
     preparationPoints: maxPreparationPoints,
   });
+});
+
+it("saves only combat-enabled ownership and the extra pool maximum", () => {
+  const character = createDefaultCharacter();
+  const stance = "ability:orez:stan_bitewny";
+  character.abilities.abilities.push({ abilityId: stance, bought: true });
+  character.resources.other = { name: "Moc Runiczna", current: 2, max: 8 };
+  const combat = toPersistedCharacter(character, now).meta.combat;
+  expect(combat?.owned).toContain(stance);
+  expect(combat?.owned.every((id) => HANDBOOK_COMBAT[id])).toBe(true);
+  expect(combat?.otherMax).toBe(8);
 });
 
 describe("save reader", () => {

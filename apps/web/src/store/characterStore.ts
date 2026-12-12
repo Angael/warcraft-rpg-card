@@ -346,16 +346,21 @@ export const useCharacterStore = create<CharacterState>()(
           if (isCloudLoadInProgress()) return;
           const seen = getGmRevision();
           const values: ResourceValues = {};
+          let battle: Character["battle"] | undefined;
           let newest = seen;
           for (const { field, value, rev } of edits) {
             if (rev <= seen) continue;
-            values[field] = value;
+            if (field === "battle") battle = value;
+            else values[field] = value;
             newest = Math.max(newest, rev);
           }
           if (newest === seen) return;
           set((state) => {
             const character = get().character;
-            const updated = withResourceValues(character, values);
+            const updated = withResourceValues(
+              battle ? { ...character, battle } : character,
+              values,
+            );
             const next =
               values.destinyPoints === undefined
                 ? refillRaisedDestiny(character, updated)

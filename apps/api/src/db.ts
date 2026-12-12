@@ -12,12 +12,9 @@ import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {
   type CombatChange,
-  type CombatState,
   EDIT_FIELDS,
-  type ResourceValues,
   applyResourceValues,
   canEditResources,
-  normalizeBattle,
   pendingXpOf,
   readGmRevision,
 } from "@wrpg/campaign";
@@ -199,14 +196,12 @@ export function openDb(path: string) {
           const edits = campaign
             .resourceEdits(userId, slug)
             .filter(({ rev }) => rev > seen);
-          const battleEdit = campaign.battleEdit(userId, slug);
-          const battle =
-            battleEdit && battleEdit.rev > seen ? battleEdit : undefined;
-          if (edits.length || battle) {
-            const values: ResourceValues = {};
-            let gmRev = Math.max(seen, battle?.rev ?? 0);
+          if (edits.length) {
+            const values: CombatChange = {};
+            let gmRev = seen;
             for (const { field, value, rev } of edits) {
-              values[field] = value;
+              if (field === "battle") values.battle = value;
+              else values[field] = value;
               gmRev = Math.max(gmRev, rev);
             }
             nextData = patchResourceSave(
@@ -214,8 +209,6 @@ export function openDb(path: string) {
               incoming.character,
               values,
               gmRev,
-              undefined,
-              battle?.battle,
             );
           }
         }
@@ -224,10 +217,7 @@ export function openDb(path: string) {
       return true;
     },
   );
-  /**
-   * Computes edits from the stored save. Only a write returns true, so callers can notify its owner.
-   * An edit may carry the whole new `battle` state; it is remembered and reapplied like the values.
-   */
+  /** Computes edits from the stored save. Only a write returns true, so callers can notify its owner. */
   const editResources = db.transaction(
     (
       userId: number,
@@ -240,10 +230,10 @@ export function openDb(path: string) {
       if (!data) return false;
       const envelope = JSON.parse(data) as SaveEnvelope;
       if (!canEditResources(envelope.character)) return false;
-      const { battle, ...values } =
+      const values =
         typeof edit === "function" ? edit(envelope.character, envelope) : edit;
       if (
-        battle === undefined &&
+        values.battle === undefined &&
         !EDIT_FIELDS.some((field) => values[field] !== undefined)
       )
         return "unchanged";
@@ -256,29 +246,23 @@ export function openDb(path: string) {
           now - 1,
           readGmRevision(envelope),
           ...previous.map((edit) => edit.rev),
-          campaign.battleEdit(userId, slug)?.rev ?? 0,
         ) + 1;
       for (const field of EDIT_FIELDS) {
         const value = values[field];
         if (value !== undefined)
           campaign.rememberResourceEdit(userId, slug, { field, value, rev });
       }
-      const cleanBattle =
-        battle === undefined ? undefined : normalizeBattle(battle);
-      if (cleanBattle !== undefined)
-        campaign.rememberBattleEdit(userId, slug, cleanBattle, rev);
+      if (values.battle !== undefined)
+        campaign.rememberResourceEdit(userId, slug, {
+          field: "battle",
+          value: values.battle,
+          rev,
+        });
       keepReplacedSave(userId, slug, now);
       putStmt.run(
         userId,
         slug,
-        patchResourceSave(
-          envelope,
-          envelope.character,
-          values,
-          rev,
-          savedAt,
-          cleanBattle,
-        ),
+        patchResourceSave(envelope, envelope.character, values, rev, savedAt),
         savedAt,
       );
       return true;
@@ -351,16 +335,17 @@ interface SaveEnvelope {
 function patchResourceSave(
   envelope: SaveEnvelope,
   character: Parameters<typeof applyResourceValues>[0],
-  values: ResourceValues,
+  { battle, ...values }: CombatChange,
   gmRev: number,
   savedAt?: string,
-  battle?: CombatState,
 ): string {
   const { saveHash: _saveHash, ...meta } = envelope.meta ?? {};
-  const patched = applyResourceValues(character, values);
   return JSON.stringify({
     ...envelope,
-    character: battle === undefined ? patched : { ...patched, battle },
+    character: {
+      ...applyResourceValues(character, values),
+      ...(battle === undefined ? {} : { battle }),
+    },
     meta: { ...meta, gmRev, ...(savedAt === undefined ? {} : { savedAt }) },
   });
 }

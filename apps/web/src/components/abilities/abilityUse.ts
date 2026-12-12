@@ -1,4 +1,3 @@
-import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 /**
  * Why: what using an ability or a basic action does, as pure values: which of the character's resources a
  * cost is paid from, how much is really paid (clamped at 0; health may go below), the turn time and the
@@ -7,6 +6,7 @@ import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
  * Use in: `useAbilityUse` (the hook that pays and dispatches) and its tests.
  * Keep out: store writes, React, rule data (costs come from the engine's mechanics or `lib/basicActions`).
  */
+import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import type { ResourcePool } from "@/domain/character/mutations/resources";
 import { type AbilityCooldown, poolOfName } from "@wrpg/campaign";
 import type {
@@ -53,9 +53,7 @@ export const poolOf = (
 ): ResourcePool | null => {
   const field = poolOfName(resource, otherName);
   if (field === "preparationPoints") return "preparation";
-  return field === null || field === "destinyPoints" || field === "pendingXp"
-    ? null
-    : field;
+  return field;
 };
 
 /** The costs split into what is paid now (clamped) and what the sheet cannot count. */
