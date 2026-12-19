@@ -30,7 +30,7 @@ const WEIGHT =
 const TOKENS = [...CHARACTERISTICS, "MBB", "MBS", "SM", "UM"].join("|");
 // What the handbook formula grammar leaves alone: "+7 INT" (a bonus), "INT/15", a bare "STR".
 const EXTRA = new RegExp(
-  `(?<![\\p{L}\\d/])(?:([+-]?)\\s*(\\d+)\\s*(${TOKENS})|(${TOKENS})\\s*\\/\\s*(\\d+)|(${TOKENS}))(?![\\p{L}\\d])`,
+  `(?<![\\p{L}\\d/])(?:(?:([+-])[ \\t]*)?(\\d+)[ \\t]*(${TOKENS})|(${TOKENS})\\s*\\/\\s*(\\d+)|(${TOKENS}))(?![\\p{L}\\d])`,
   "gu",
 );
 

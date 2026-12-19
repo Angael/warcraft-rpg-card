@@ -114,10 +114,17 @@ it("backpack notes leave the shared equipment total alone and base corrections r
   let user = await openApp("/equipment");
   const notes = await screen.findByLabelText("Przedmioty i ekwipunek");
   await fill(user, notes, "Pas +2 STA, tarcza -1 STA");
+  await user.tab();
+  await user.click(
+    await screen.findByRole("button", {
+      name: "+2 STA, łącznie z ekwipunku +3",
+    }),
+  );
   const equipment =
     await screen.findByLabelText<HTMLInputElement>("STA ekwipunek");
   expect(equipment.value).toBe("3");
   await fill(user, equipment, "4");
+  await user.keyboard("{Escape}");
   await user.clear(notes);
 
   user = await openApp("/stats");

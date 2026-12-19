@@ -30,6 +30,13 @@ describe("parseBackpackNotes", () => {
     ]);
   });
 
+  it("keeps the spacing before an unsigned bonus outside the editable range", () => {
+    expect(pick("Pas:  2 STR\n  3 STA").map((t) => t.text)).toEqual([
+      "2 STR",
+      "3 STA",
+    ]);
+  });
+
   it("leaves stats alone without a character, keeps weights", () => {
     expect(parseBackpackNotes("INT/15 0,5 j", null).map((t) => t.kind)).toEqual(
       ["weight"],

@@ -1,0 +1,46 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  border-radius: 6px;
+  line-height: 22px;
+  white-space: nowrap;
+  color: var(--tone-magic);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+}
+.badge b {
+  padding-inline: 5px;
+  font-size: 0.94em;
+}
+.badge span {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  padding-inline: 5px 3px;
+  border-left: 1px solid color-mix(in srgb, var(--tone-magic) 22%, transparent);
+  border-radius: 0 6px 6px 0;
+  background: var(--bg-field);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.badge:is(:hover, :focus-visible, [data-open]) {
+  outline: 1px solid currentColor;
+}
+.badge[data-open] svg {
+  transform: rotate(180deg);
+}
+.edit {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--text-link);
+  font-size: var(--fs-sm);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.edit:hover {
+  text-decoration: underline;
+}

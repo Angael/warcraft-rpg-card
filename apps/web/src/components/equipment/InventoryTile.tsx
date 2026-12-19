@@ -2,7 +2,7 @@
  * Why: the backpack: one free-text page, edited in place, plus the alchemy stock kept by the Alchemy tab.
  * What the sheet reads in the text is highlighted (`lib/backpackNotes`): weights ("0,5 j", counted in the
  * load), formulas ("INT/15", "1/10 INT", "STR", shown as this character's number while reading) and item
- * bonuses ("+7 INT"). Notes never change the manual equipment totals shown below them.
+ * bonuses ("+7 INT"). Notes never change the manual equipment totals edited from each inline badge.
  * Use in: EquipmentTab, BattleTab.
  */
 import { AlchemyInventoryList } from "@/components/alchemy/AlchemyInventoryList";
@@ -11,24 +11,30 @@ import {
   useFormulaValues,
 } from "@/components/shared/FormulaText";
 import { type BackpackToken, parseBackpackNotes } from "@/lib/backpackNotes";
+import type { FormulaValues } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
-import { CHARACTERISTICS } from "@/types/enums";
 import {
   Group,
   NumberStepper,
+  PlainButton,
+  Popover,
   Stack,
   Text,
   TextPad,
   type TextPadMark,
   UiTile,
 } from "@/ui";
-import { Backpack } from "lucide-react";
-import { useCallback, useMemo } from "react";
+import { Backpack, ChevronDown, Pencil } from "lucide-react";
+import { useCallback } from "react";
+import s from "./InventoryTile.module.css";
 
 const decimal = (n: number) => String(n).replace(".", ",");
 
-function backpackMarks(tokens: BackpackToken[]): TextPadMark[] {
-  return tokens.map((token): TextPadMark => {
+function backpackMarks(
+  notes: string,
+  values: FormulaValues | null,
+): TextPadMark[] {
+  return parseBackpackNotes(notes, values).map((token): TextPadMark => {
     const range = { start: token.start, end: token.end };
     if (token.kind === "weight")
       return {
@@ -40,7 +46,7 @@ function backpackMarks(tokens: BackpackToken[]): TextPadMark[] {
       return {
         ...range,
         tone: "magic",
-        tooltip: `${token.amount < 0 ? "−" : "+"}${Math.abs(token.amount)} ${token.label} (${token.token}). Sam wpis nie zmienia statystyk.`,
+        control: (edit) => <BonusBadge bonus={token} edit={edit} />,
       };
     return {
       ...range,
@@ -51,66 +57,77 @@ function backpackMarks(tokens: BackpackToken[]): TextPadMark[] {
   });
 }
 
-// A save has one total per stat and no link between that total and individual items.
-function BackpackBonuses({ tokens }: { tokens: BackpackToken[] }) {
-  const stats = useCharacterStore((state) => state.character.characteristics);
-  const update = useCharacterStore((state) => state.updateCharacteristic);
-  const um = useCharacterStore(
-    (state) => state.character.abilities.bumBonusFromEquipment,
-  );
-  const setUm = useCharacterStore((state) => state.updateBumBonusFromEquipment);
-  const bonuses = tokens.filter((token) => token.kind === "bonus");
-  if (!bonuses.length) return null;
+const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
+// A save has one total per stat and no link between that total and individual items.
+function BonusBadge({
+  bonus,
+  edit,
+}: { bonus: Extract<BackpackToken, { kind: "bonus" }>; edit: () => void }) {
+  const { token: stat, amount, label } = bonus;
+  const noteOnly =
+    stat === "MBB" || stat === "MBS" || stat === "SM" || stat === "LVL";
+  const total = useCharacterStore(({ character }) => {
+    if (stat === "UM") return character.abilities.bumBonusFromEquipment ?? 0;
+    if (noteOnly) return null;
+    return character.characteristics[stat].equipment;
+  });
+  const update = useCharacterStore((state) => state.updateCharacteristic);
+  const setUm = useCharacterStore((state) => state.updateBumBonusFromEquipment);
+  const entry = `${signed(amount)} ${stat}`;
+  const summary = total === null ? "notatka" : `EQ ${signed(total)}`;
   return (
-    <Stack gap="xs">
-      <Text size="sm" weight="semibold">
-        Bonusy z ekwipunku
-      </Text>
-      <Text size="sm" color="muted">
-        Podświetlone bonusy nie doliczają się automatycznie. Tutaj ustawisz
-        łączny bonus z używanych przedmiotów bezpośrednio na karcie.
-      </Text>
-      {([...CHARACTERISTICS, "UM", "MBB", "MBS", "SM"] as const).map((stat) => {
-        const entries = bonuses.filter((b) => b.token === stat);
-        if (!entries.length) return null;
-        return (
-          <Group key={stat} justify="space-between" gap="xs">
-            <Text size="sm">
-              <b>{stat}</b> · w plecaku:{" "}
-              {entries
-                .map((b) => (b.amount >= 0 ? `+${b.amount}` : String(b.amount)))
-                .join(", ")}
-            </Text>
-            {stat === "MBB" || stat === "MBS" || stat === "SM" ? (
-              <Text size="xs" color="muted">
-                Tylko notatka
+    <Popover
+      width={292}
+      title={`${label} · ${entry}`}
+      trigger={
+        <PlainButton
+          className={s.badge}
+          aria-label={`${entry}, ${total === null ? "tylko notatka" : `łącznie z ekwipunku ${signed(total)}`}`}
+        >
+          <b>{entry}</b>
+          <span>
+            {summary}
+            <ChevronDown size={12} aria-hidden />
+          </span>
+        </PlainButton>
+      }
+    >
+      {(close) => (
+        <Stack gap="sm">
+          <Text size="sm">
+            {total === null
+              ? "To tylko notatka. Ten wpis nie zmienia poziomu umiejętności."
+              : `Wpis ${entry} nie dolicza się automatycznie. Ustaw sumę ze wszystkich używanych przedmiotów.`}
+          </Text>
+          {noteOnly ? null : (
+            <Group justify="space-between" gap="xs">
+              <Text size="sm" weight="semibold">
+                Łącznie z EQ
               </Text>
-            ) : (
-              <Group gap="xs">
-                <Text size="xs" color="muted">
-                  Na karcie
-                </Text>
-                {stat === "UM" ? (
-                  <NumberStepper
-                    label="Bonus UM z ekwipunku"
-                    min={0}
-                    value={um ?? 0}
-                    onChange={setUm}
-                  />
-                ) : (
-                  <NumberStepper
-                    label={`${stat} ekwipunek`}
-                    value={stats[stat].equipment}
-                    onChange={(equipment) => update(stat, { equipment })}
-                  />
-                )}
-              </Group>
-            )}
-          </Group>
-        );
-      })}
-    </Stack>
+              <NumberStepper
+                label={`${stat} ekwipunek`}
+                value={total ?? 0}
+                min={stat === "UM" ? 0 : undefined}
+                onChange={(equipment) =>
+                  stat === "UM" ? setUm(equipment) : update(stat, { equipment })
+                }
+              />
+            </Group>
+          )}
+          <PlainButton
+            className={s.edit}
+            onClick={() => {
+              close();
+              edit();
+            }}
+          >
+            <Pencil size={13} aria-hidden />
+            Edytuj wpis w plecaku
+          </PlainButton>
+        </Stack>
+      )}
+    </Popover>
   );
 }
 
@@ -122,11 +139,10 @@ export function InventoryTile() {
     (state) => state.updateInventoryNotes,
   );
   const values = useFormulaValues();
-  const tokens = useMemo(
-    () => parseBackpackNotes(inventoryNotes, values),
-    [inventoryNotes, values],
+  const marks = useCallback(
+    (notes: string) => backpackMarks(notes, values),
+    [values],
   );
-  const marks = useCallback(() => backpackMarks(tokens), [tokens]);
 
   return (
     <UiTile
@@ -144,7 +160,6 @@ export function InventoryTile() {
           onChange={updateInventoryNotes}
           marks={marks}
         />
-        <BackpackBonuses tokens={tokens} />
         <AlchemyInventoryList />
       </Stack>
     </UiTile>
