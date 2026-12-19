@@ -24,14 +24,7 @@ import {
   type TextPadMark,
   UiTile,
 } from "@/ui";
-import {
-  Backpack,
-  ChevronDown,
-  CircleDashed,
-  NotebookPen,
-  Pencil,
-  Sigma,
-} from "lucide-react";
+import { Backpack, Pencil } from "lucide-react";
 import { useCallback } from "react";
 import s from "./InventoryTile.module.css";
 
@@ -82,14 +75,10 @@ function BonusBadge({
   const update = useCharacterStore((state) => state.updateCharacteristic);
   const setUm = useCharacterStore((state) => state.updateBumBonusFromEquipment);
   const entry = `${signed(amount)} ${stat}`;
-  const Icon =
-    total === null ? NotebookPen : total === 0 ? CircleDashed : Sigma;
-  const tone =
-    total === null || total === 0
-      ? "neutral"
-      : total > 0
-        ? "success"
-        : "danger";
+  const hint =
+    total === null
+      ? "Tylko notatka"
+      : `Wpis nie dolicza się automatycznie. Łącznie z ekwipunku: ${signed(total)} ${stat}.`;
   return (
     <Popover
       width={292}
@@ -97,14 +86,11 @@ function BonusBadge({
       trigger={
         <PlainButton
           className={s.badge}
+          title={hint}
           aria-label={`${entry}, ${total === null ? "tylko notatka" : `łącznie z ekwipunku ${signed(total)}`}`}
         >
-          <b>{entry}</b>
-          <span data-tone={tone}>
-            <Icon size={14} strokeWidth={2.25} aria-hidden />
-            {total === null ? "Tylko notatka" : `Na karcie ${signed(total)}`}
-            <ChevronDown size={12} aria-hidden />
-          </span>
+          {entry}
+          <Pencil size={11} aria-hidden />
         </PlainButton>
       }
     >
@@ -113,12 +99,12 @@ function BonusBadge({
           <Text size="sm">
             {total === null
               ? "To tylko notatka. Ten wpis nie zmienia poziomu umiejętności."
-              : `Wpis ${entry} nie dolicza się automatycznie. Na karcie liczy się jedna suma dla ${stat} ze wszystkich używanych przedmiotów.`}
+              : `Ten wpis nie dolicza się automatycznie. Ustaw łączny bonus do ${stat} ze wszystkich przedmiotów.`}
           </Text>
           {noteOnly ? null : (
             <Group justify="space-between" gap="xs">
               <Text size="sm" weight="semibold">
-                Suma z ekwipunku
+                Łącznie na karcie
               </Text>
               <NumberStepper
                 label={`${stat} ekwipunek`}

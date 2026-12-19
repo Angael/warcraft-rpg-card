@@ -61,10 +61,8 @@ test("inline bonuses share a total and let the player edit the original text", a
   await field.blur();
   const badge = page.getByRole("button", { name: /^\+2 INT,/ });
   await expect(badge).toHaveAccessibleName("+2 INT, łącznie z ekwipunku 0");
-  await expect(badge).toContainText("Na karcie 0");
-  await expect(page.getByRole("button", { name: /^\+3 STA,/ })).toContainText(
-    "Na karcie +3",
-  );
+  await expect(badge).toHaveText("+2 INT");
+  await expect(badge).toHaveAttribute("title", /nie dolicza się automatycznie/);
   await field.evaluate((el) => el.scrollIntoView({ block: "center" }));
   await page.mouse.move(0, 0);
   const pad = page.locator("[data-text-pad]", { has: field });
@@ -79,15 +77,14 @@ test("inline bonuses share a total and let the player edit the original text", a
   });
   const total = dialog.getByLabel("INT ekwipunek", { exact: true });
   await total.fill("-1");
-  await expect(badge).toContainText("Na karcie -1");
+  await expect(badge).toHaveAccessibleName("+2 INT, łącznie z ekwipunku -1");
   await dialog.getByRole("button", { name: "Zamknij" }).click();
-  await pad.screenshot({ path: testInfo.outputPath("penalty.png") });
   await badge.click();
   await total.fill("2");
   await expect(
     page.getByRole("button", { name: "+1 INT, łącznie z ekwipunku +2" }),
   ).toBeVisible();
-  await expect(badge).toContainText("Na karcie +2");
+  await expect(badge).toHaveText("+2 INT");
   await expect(field).toHaveValue(notes);
   await dialog.getByRole("button", { name: "Edytuj wpis w plecaku" }).click();
   await expect(field).toBeFocused();
