@@ -1,7 +1,7 @@
 # Bare-Min Agent Notes
 
-## Current major effort: campaigns and live combat (#86)
-Players link their characters in a campaign, everyone sees everyone live, and the game master (GM) runs turns and statuses. The GM keeps a tree of notes, pictures and PDFs and shows them to the players. Next: using abilities in combat and active effects that count. Plan and progress: the checkboxes in #86; tick them when the PR that does the work lands.
+## Campaigns and live combat
+Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaign work. It owns release scope, UX decisions, blockers and deferred experiments. Check the current branch against origin/main before assuming a feature shipped. Keep the table playable without logging dice rolls or every action.
 - `packages/campaign` — campaign state, turn rules and actions (pure, shared by API and web). A change of the state is always a `CampaignAction`; add new ones there, with a test.
 - API: `apps/api/src/campaignRoutes.ts` (access, live event stream), `campaignDb.ts` (storage). Web: `src/campaign` (live store, components), `src/pages/campaigns`.
 - Notes: `packages/campaign/src/notes.ts` (tree, `NoteEdit`, what players get), `apps/api/src/campaignNotes*.ts`, `noteFiles.ts` (files in `campaign-files` beside the SQLite file, type checked by bytes, never SVG/HTML), web `src/campaign/notes`. A change is always a `NoteEdit`; players only ever get `notesForPlayers`, and a hidden file is a 404 to them.
@@ -15,7 +15,7 @@ Players link their characters in a campaign, everyone sees everyone live, and th
 - `packages/handbook` — handbook domain files (`content/`), types, validator (`node packages/handbook/scripts/validate.ts`).
 - Content files are typed TS modules (`const data: RaceFile = {...}; export default data;`, file types in `packages/handbook/src/content.ts`), listed in `content/index.ts` (`CONTENT_FILES`); typecheck checks their shape. Never add JSON rule data.
 - Handbook data comes from `@wrpg/handbook` (`CONTENT_FILES` and the catalog `packages/handbook/src/catalog.ts` computes at import: `HANDBOOK_ENTRIES`, `HANDBOOK_GRANTS`, `ENGINE_ABILITY_INDEX`, `ABILITY_TEXT_INDEX`, `SEARCH_ALIASES`), loaded eagerly everywhere (sheet, wizard, wiki); no JSON rule data, no dynamic imports of handbook data.
-- Wiki code: `apps/web/src/wiki` (route code-split only). Its indexes are built once at import: `wiki/lib/handbookIndex.ts` (full entries) and `wiki/lib/wikiIndex.ts` (listing summaries).
+- Wiki code: `apps/web/src/wiki`. Its indexes are built once at import: `wiki/lib/handbookIndex.ts` (full entries) and `wiki/lib/wikiIndex.ts` (listing summaries).
 - Handbook text links: `[[visible text|kind:entry_id]]` for manual wiki links (inflections, unquoted terms); see `packages/handbook/FORMAT.md` › Entry links. Parser: `packages/handbook/src/links.ts`.
 - Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`. The top bar shows only the place you are in (`AppTopBar`); every other place is in `AppMenu`. A player's fight follows them on every page in the `TurnDock` (`campaign/components/TurnDock.tsx`: whose turn, round, order, turn time, end turn); battle mode keeps only their own statuses (`FightPanel.tsx`). The table tools ("Helpery") are a top bar popover on the sheet (`components/helpers/HelpersButton.tsx`).
 
@@ -77,7 +77,7 @@ Players link their characters in a campaign, everyone sees everyone live, and th
 
 ## Deployment
 - `main` auto-deploys to production (Dokploy): whatever lands there goes live.
-- Committing and pushing directly to `main` is fine; no branch or PR needed unless asked.
+- For the campaign release follow [#86](https://github.com/Angael/warcraft-rpg-card/issues/86). Keep changes off `main` until the user authorizes the release.
 
 ## Logic file headers
 - Add a short header comment at the top of every new or significantly edited logic file.

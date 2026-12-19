@@ -1,9 +1,8 @@
 /**
  * Why: the fight follows the player everywhere. While the open character's campaign is in a fight, a small dock in
  * the bottom-right corner says whose turn it is (their portrait, "Twoja tura" with an accent glow) and the round;
- * on the player's own turn it holds the turn time (`TurnTimeMeter`) and "Zakończ turę". Its toggle unfolds, over
- * the page and upward, the order of play with statuses, each character's own effects and counters (one line),
- * the health players may see, and how many enemies
+ * the whole bar and the open queue header toggle the order, with statuses, effects, counters and visible health. On
+ * their own turn players see TurnTimeMeter and a separate end-turn action. The dock shows how many enemies
  * fight. Open or closed is remembered in localStorage. On tablets/phones it sits above the bottom tab bar.
  * Use in: App, once, on every route (`TurnDock`); `TurnDockView` is the store-free view for stories.
  * Keep out: the player's own statuses (FightPanel in battle mode), GM controls (CampaignPage), turn rules
@@ -11,7 +10,7 @@
  */
 import { HEALTH, combatResources } from "@/campaign/characterResources";
 import type { Character } from "@/types/character";
-import { Button, IconButton, PlainButton } from "@/ui";
+import { Button, PlainButton } from "@/ui";
 import type { CampaignAction, CampaignView, Participant } from "@wrpg/campaign";
 import { ChevronDown, ChevronUp, Skull } from "lucide-react";
 import {
@@ -228,13 +227,18 @@ export function TurnDockView({
       <div className={s.card}>
         <div className={s.reveal} id={moreId} inert={!open} aria-hidden={!open}>
           <div className={s.more}>
-            <div className={s.moreHead}>
+            <PlainButton
+              className={s.moreHead}
+              onClick={onToggle}
+              aria-label={`Zwiń kolejność. Wrogowie: ${enemies}`}
+            >
               <span className={s.moreTitle}>Kolejność</span>
               <span className={s.enemies}>
                 <Skull size={14} aria-hidden />
                 Wrogowie: {enemies}
               </span>
-            </div>
+              <ChevronDown size={16} className={s.moreChevron} aria-hidden />
+            </PlainButton>
             <ol className={s.queue} aria-label="Kolejka">
               {queue.map(({ participant, opensRound }) => (
                 <Fragment key={participant.id}>
@@ -256,6 +260,14 @@ export function TurnDockView({
         </div>
 
         <div ref={barRef} className={s.bar}>
+          {/* Covers the whole bar: a tap anywhere but "Zakończ turę" folds or unfolds the order. */}
+          <PlainButton
+            className={s.barToggle}
+            aria-expanded={open}
+            aria-controls={moreId}
+            aria-label={open ? "Zwiń kolejność" : "Pokaż kolejność"}
+            onClick={onToggle}
+          />
           <span className={s.face}>
             {active ? (
               <Face
@@ -292,15 +304,9 @@ export function TurnDockView({
               </Button>
             </div>
           ) : null}
-          <IconButton
-            className={s.toggle}
-            tooltip={open ? "Zwiń kolejność" : "Pokaż kolejność"}
-            aria-expanded={open}
-            aria-controls={moreId}
-            onClick={onToggle}
-          >
+          <span className={s.toggle} aria-hidden>
             {open ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
-          </IconButton>
+          </span>
           {failed ? (
             <span className={s.failed} role="alert">
               Nie udało się. Spróbuj ponownie.
