@@ -1,5 +1,5 @@
-/* Height is mirrored in App.module.css (page bottom padding) and Helpers.module.css (FAB offset)
- * via --sheet-tabbar-h, set here on :root so all three agree. */
+/* Height is mirrored in App.module.css (page bottom padding), PuDock and TurnDock (offsets above the bar)
+ * via --sheet-tabbar-h, set here on :root so they all agree. */
 :root {
   --sheet-tabbar-h: 60px;
 }

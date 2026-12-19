@@ -120,11 +120,11 @@
   display: none;
 }
 
-/* Narrow phones: keep clear of the Helpery FAB on the right. */
+/* Narrow phones: a tighter card. */
 @media (max-width: 420px) {
   .dock {
     gap: 6px;
-    max-width: calc(100vw - 132px);
+    max-width: calc(100vw - 16px);
     padding-right: 8px;
   }
   .iconWrap {

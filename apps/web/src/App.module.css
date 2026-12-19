@@ -4,10 +4,6 @@
   padding: var(--page-pad);
 }
 
-.pageBg[data-has-helpers="true"] {
-  padding-bottom: max(120px, calc(env(safe-area-inset-bottom) + 120px));
-}
-
 .rootShell {
   width: min(100%, 1840px);
   margin: 0 auto;
@@ -35,26 +31,14 @@
     --page-pad: 12px;
   }
 
-  /* mobile bottom tab bar (SheetTabBar, any route with a character) */
+  /* mobile bottom tab bar (SheetTabBar, sheet routes) */
   .pageBg[data-has-tabbar="true"] {
     padding-bottom: calc(
       var(--sheet-tabbar-h, 60px) +
       env(safe-area-inset-bottom) +
-      16px
+      16px +
+      var(--pu-dock-space, 0px)
     );
-  }
-
-  /* sheet: bottom tab bar + helpers FAB above it */
-  .pageBg[data-has-helpers="true"] {
-    padding-bottom: calc(
-      var(--sheet-tabbar-h, 60px) +
-      env(safe-area-inset-bottom) +
-      72px
-    );
-  }
-
-  .shellGrid {
-    grid-template-columns: 1fr;
   }
 }
 

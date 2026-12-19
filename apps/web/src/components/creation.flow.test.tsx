@@ -107,10 +107,13 @@ it.each(characters)(
       expect(summary.getByText(text)).toBeTruthy();
 
     await user.click(summary.getByRole("button", { name: "Utwórz postać" }));
-    const menu = within(await screen.findByLabelText("Menu postaci"));
+    await user.click(await screen.findByLabelText("Menu postaci"));
     expect(
-      menu.getByText(`${character.race} · ${character.characterClass}`),
+      await screen.findByText(
+        `${character.race} · ${character.characterClass}`,
+      ),
     ).toBeTruthy();
+    await user.keyboard("{Escape}");
     await waitFor(() =>
       expect(readSave()).toMatchObject({
         character: {
