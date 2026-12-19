@@ -119,7 +119,7 @@ it("backpack switches survive reload, stack with old equipment and leave base co
     await screen.findByRole("button", { name: "+2 STA, wyłączony" }),
   );
   await user.click(
-    screen.getByRole("switch", { name: "Dolicz +2 STA do ekwipunku" }),
+    screen.getByRole("switch", { name: "Dolicz 2 do aktualnej wartości STA" }),
   );
   await user.keyboard("{Escape}");
 
@@ -134,7 +134,7 @@ it("backpack switches survive reload, stack with old equipment and leave base co
     await screen.findByRole("button", { name: "+2 STA, włączony" }),
   );
   await user.click(
-    screen.getByRole("switch", { name: "Dolicz +2 STA do ekwipunku" }),
+    screen.getByRole("switch", { name: "Dolicz 2 do aktualnej wartości STA" }),
   );
   await user.keyboard("{Escape}");
   user = await openApp("/stats");

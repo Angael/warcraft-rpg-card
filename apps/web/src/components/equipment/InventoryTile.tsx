@@ -71,6 +71,7 @@ function BonusBadge({
   );
   const setBonus = useCharacterStore((state) => state.setBackpackBonus);
   const entry = `${signed(amount)} ${stat}`;
+  const action = `${amount < 0 ? "Odejmij" : "Dolicz"} ${Math.abs(amount)} ${amount < 0 ? "od" : "do"} aktualnej wartości ${stat}`;
   const status = !modifier
     ? "tylko notatka"
     : enabled
@@ -84,7 +85,7 @@ function BonusBadge({
         <PlainButton
           className={s.badge}
           data-active={enabled || undefined}
-          title={modifier ? `Bonus z ekwipunku: ${status}` : "Tylko notatka"}
+          title={modifier ? `${entry} — ${status}` : "Tylko notatka"}
           aria-label={`${entry}, ${status}`}
         >
           {enabled && <Check size={13} strokeWidth={3} aria-hidden />}
@@ -101,7 +102,7 @@ function BonusBadge({
               onChange={(event) =>
                 setBonus(bonus.start, event.currentTarget.checked)
               }
-              label={`Dolicz ${entry} do ekwipunku`}
+              label={action}
             />
           ) : (
             <Text size="sm">Tylko notatka</Text>

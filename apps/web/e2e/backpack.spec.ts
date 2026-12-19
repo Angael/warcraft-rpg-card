@@ -68,7 +68,7 @@ test("backpack switches are independent and editing a bonus turns it off", async
   await badge.click();
   const dialog = page.getByRole("dialog");
   const toggle = dialog.getByRole("switch", {
-    name: "Dolicz +2 INT do ekwipunku",
+    name: "Dolicz 2 do aktualnej wartości INT",
   });
   await expect(toggle).not.toBeChecked();
   await toggle.click();
