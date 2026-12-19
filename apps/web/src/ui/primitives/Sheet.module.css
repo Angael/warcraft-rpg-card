@@ -1,5 +1,7 @@
 /* Bottom sheet. */
 .overlay {
+  /* FloatingOverlay sets overflow: auto inline. Clip the slide-in below the viewport; only .body scrolls. */
+  overflow: clip !important;
   display: flex;
   align-items: flex-end;
   justify-content: center;

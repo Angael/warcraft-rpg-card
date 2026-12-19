@@ -37,8 +37,20 @@ test("a note opened from the phone sheet closes back to the sheet", async ({
   test.skip(!isMobile, "the sheet exists on phones only");
   await seedSave(page, zhaara);
   await page.goto("/stats");
+  // Hold the sheet below the viewport edge to catch a scrollbar during its entrance.
+  const pause = await page.addStyleTag({
+    content: '[role="dialog"] { animation-play-state: paused !important; }',
+  });
   await page.getByRole("button", { name: /zasob/i }).first().click();
   const sheet = page.getByRole("dialog", { name: "Zasoby i notatki" });
+  const overlayScroll = await sheet.locator("..").evaluate((overlay) => {
+    overlay.scrollTop = 1;
+    return overlay.scrollTop;
+  });
+  expect(overlayScroll).toBe(0);
+  await pause.evaluate((style) => {
+    style.parentNode?.removeChild(style);
+  });
   await sheet.getByText(zhaara.notes[0]?.title ?? "").click();
   const editor = page.getByRole("dialog", { name: "Edytuj notatkę" });
   await editor.getByLabel("Treść").click();
