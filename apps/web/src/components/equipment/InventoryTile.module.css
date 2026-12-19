@@ -5,31 +5,37 @@
   border-radius: 6px;
   line-height: 22px;
   white-space: nowrap;
-  color: var(--tone-magic);
-  background: color-mix(in srgb, currentColor 10%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+  color: color-mix(in srgb, var(--tone-magic) 55%, var(--text));
+  background: color-mix(in srgb, var(--tone-magic) 12%, var(--bg-field));
+  font-variant-numeric: tabular-nums;
 }
 .badge b {
-  padding-inline: 5px;
+  padding-inline: 6px;
   font-size: 0.94em;
 }
 .badge span {
+  --ink: var(--text-muted);
   display: inline-flex;
-  gap: 3px;
+  gap: 4px;
   align-items: center;
-  padding-inline: 5px 3px;
-  border-left: 1px solid color-mix(in srgb, var(--tone-magic) 22%, transparent);
+  padding-inline: 6px 4px;
   border-radius: 0 6px 6px 0;
-  background: var(--bg-field);
-  color: var(--text);
+  background: color-mix(in srgb, var(--ink) 85%, var(--bg-art));
+  color: var(--text-on-tone);
   font-size: var(--fs-xs);
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+}
+.badge span[data-tone="success"] {
+  --ink: color-mix(in srgb, var(--tone-success) 72%, var(--text));
+}
+.badge span[data-tone="danger"] {
+  --ink: color-mix(in srgb, var(--tone-danger) 72%, var(--text));
 }
 .badge:is(:hover, :focus-visible, [data-open]) {
   outline: 1px solid currentColor;
+  outline-offset: 1px;
 }
-.badge[data-open] svg {
+.badge[data-open] svg:last-child {
   transform: rotate(180deg);
 }
 .edit {
