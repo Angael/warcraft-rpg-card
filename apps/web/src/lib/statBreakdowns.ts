@@ -179,7 +179,10 @@ export const statBreakdowns = (
     // Given only in prose: the sentences are checked in handbookRules.test.ts.
     thrownWeaponRange: explain("5 + 1/15 STR"),
     chargeDamage: explain(`1/${athleticsBonus.chargeDamageDivisor} AGY`),
-    criticalChance: explainStat("Trafienie Krytyczne"),
+    criticalChance: explainStat(
+      "Trafienie Krytyczne",
+      sources(derived.criticalChanceBonus),
+    ),
     load: explainStat("Obciążenie", [fromAthletics(athleticsBonus.maxLoad)]),
     fistDamage: explain("1 + 1/20 STR"),
     improvisedOneHanded: explain("1d6 - 1 + 1/20 STR"),

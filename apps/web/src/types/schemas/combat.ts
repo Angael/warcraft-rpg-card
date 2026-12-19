@@ -1,5 +1,6 @@
 // Weapon entry
 export interface Weapon {
+  enabledBonuses?: number[];
   name: string;
   type: "melee" | "ranged" | "thrown" | "other";
   damage: string; // e.g., "1d6+2"

@@ -1,5 +1,5 @@
 /**
- * Why: the save format (#35; v7 uses handbook alchemy IDs, v6 uses handbook skills,
+ * Why: the save format (#35; v8 stores enabled equipment bonuses by source offset, v7 uses handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
  * handbook abilities). The save holds only the player's
  * inputs, and everything the engine derives is filled back in on load.
@@ -73,14 +73,15 @@ export const SAVE_V4_VERSION = 4 as const;
 export const SAVE_V5_VERSION = 5 as const;
 /** v6 saves use v1 alchemy IDs. */
 export const SAVE_V6_VERSION = 6 as const;
+export const SAVE_V7_VERSION = 7 as const;
 /** Latest save version written by persist. */
-export const SAVE_VERSION = 7 as const;
+export const SAVE_VERSION = 8 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v7 save: player inputs only, with handbook IDs. */
-export interface SaveV7 {
+/** The v8 save: player inputs only, with handbook IDs. */
+export interface SaveV8 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -158,7 +159,10 @@ export interface SaveV7 {
   migration?: SaveMigrationInfo;
 }
 
-/** A v6 save: alchemy still uses v1 IDs. */
+/** v7 predates equipment switches. */
+export type SaveV7 = Omit<SaveV8, "schemaVersion"> & {
+  schemaVersion: typeof SAVE_V7_VERSION;
+};
 export type SaveV6 = Omit<SaveV7, "schemaVersion"> & {
   schemaVersion: typeof SAVE_V6_VERSION;
 };
@@ -262,7 +266,7 @@ const sortedLevels = (levels: readonly number[]) =>
 /** The extra resource as stored: the class resource's maximum is derived, a player's own one is not. */
 const savedOtherResource = (
   character: Character,
-): SaveV7["resources"]["other"] => {
+): SaveV8["resources"]["other"] => {
   const { max, ...rest } = character.resources.other;
   const name = rest.name.trim().toLocaleLowerCase("pl-PL");
   const isClassResource = CLASS_RESOURCE_RULES.some(
@@ -275,7 +279,7 @@ const savedOtherResource = (
   return isClassResource ? rest : { ...rest, max };
 };
 
-export const toSave = (character: Character): SaveV7 => {
+export const toSave = (character: Character): SaveV8 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -295,7 +299,7 @@ export const toSave = (character: Character): SaveV7 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV7 = {
+  const save: SaveV8 = {
     schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
@@ -415,8 +419,9 @@ export const classResourceAsOther = (
  * as inputs (domain/engine/inputs.ts › inputsFromCharacter).
  */
 export const fillDerivedFields = (character: Character): Character => {
-  const derived = derive(inputsFromCharacter(character));
-  const modifiers = character.modifiers ?? [];
+  const inputs = inputsFromCharacter(character);
+  const derived = derive(inputs);
+  const modifiers = inputs.modifiers;
 
   const characteristics = { ...character.characteristics };
   for (const stat of CHARACTERISTICS) {
@@ -569,12 +574,12 @@ export const fillDerivedFields = (character: Character): Character => {
 };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV7): Character => {
+export const characterFromSave = (save: SaveV8): Character => {
   const defaults = createDefaultCharacter();
   // Saves written before 2026-12-07 also hold `unlockedPerkIds`; quest rewards come from completedQuestIds.
   const { unlockedPerkIds: _unused, ...alchemy } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV7["alchemy"] & { unlockedPerkIds?: string[] };
+  ) as SaveV8["alchemy"] & { unlockedPerkIds?: string[] };
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
     const saved = save.characteristics?.[stat];
@@ -712,6 +717,9 @@ export const isSaveV5 = (value: unknown): value is SaveV5 =>
 export const isSaveV6 = (value: unknown): value is SaveV6 =>
   isSaveShape(value, SAVE_V6_VERSION);
 
+export const isSaveV7 = (value: unknown): value is SaveV7 =>
+  isSaveShape(value, SAVE_V7_VERSION);
+
 /** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV7 =>
+export const isSave = (value: unknown): value is SaveV8 =>
   isSaveShape(value, SAVE_VERSION);

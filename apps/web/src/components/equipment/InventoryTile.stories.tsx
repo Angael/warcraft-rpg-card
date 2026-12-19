@@ -12,3 +12,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Dalinar: Story = {};
+
+export const Accessories: Story = {
+  loaders: [
+    async () => {
+      const { character } = await loadDalinar();
+      character.equipment.inventoryNotes =
+        "Amulet Wilka +5 SPT\nW zasięgu 15 j.\nBroszka +2 INT, 2 SPT";
+      return { character };
+    },
+  ],
+};

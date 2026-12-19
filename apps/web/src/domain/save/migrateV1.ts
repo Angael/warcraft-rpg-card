@@ -46,11 +46,12 @@ import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
+import { migrateV7ToV8 } from "./migrations/v7ToV8";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV7,
+  type SaveV8,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -455,14 +456,14 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV7;
+  save: SaveV8;
   character: Character;
   report: MigrationReportItem[];
 }
 
 /**
  * Migrates a v1 character (already through the v1 load path) to the latest
- * save: the v2 form first, then the v3, v4, v5, v6 and v7 migrations.
+ * save: the v2 form first, then the v3, v4, v5, v6, v7 and v8 migrations.
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
@@ -557,7 +558,9 @@ export const migrateV1 = (
     now,
   ).save;
   const v6 = migrateV5ToV6(v5, now).save;
-  const character = characterFromSave(migrateV6ToV7(v6, now).save);
+  const character = characterFromSave(
+    migrateV7ToV8(migrateV6ToV7(v6, now).save),
+  );
   return {
     save: toSave(character),
     character,

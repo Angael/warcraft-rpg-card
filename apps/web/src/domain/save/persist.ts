@@ -1,6 +1,6 @@
 /**
  * Reads and writes character saves in localStorage, the cloud and JSON files.
- * parseStoredCharacter reads v7 synchronously. needsStoredCharacterMigration
+ * parseStoredCharacter reads v8 synchronously. needsStoredCharacterMigration
  * identifies older records, which parseStoredCharacterAsync upgrades on demand.
  * loadCharacterFromStorage returns a promise only when a migration is needed.
  * Mirrors preserve the previous save when an older tab overwrites it with v1.
@@ -8,7 +8,7 @@
 import { type Character, createDefaultCharacter } from "@/types/character";
 import {
   SAVE_VERSION,
-  type SaveV7,
+  type SaveV8,
   characterFromSave,
   isSave,
   toSave,
@@ -60,7 +60,7 @@ export interface PersistedCharacterEnvelope {
     saveHash: string;
     schemaVersion: typeof SAVE_VERSION;
   };
-  character: SaveV7;
+  character: SaveV8;
 }
 
 const stableStringify = (value: unknown): string => {
@@ -90,7 +90,7 @@ const hashPersistedSave = (serialized: string): string => {
   return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 };
 
-/** The v7 envelope written everywhere. */
+/** The v8 envelope written everywhere. */
 export const toPersistedCharacter = (
   character: Character,
   savedAt: string = new Date().toISOString(),

@@ -3,6 +3,7 @@
  * so a cancelled new weapon leaves no empty entry behind.
  * Use in: WeaponsTile. Mount it only while open; the draft starts from `weapon`.
  */
+import { remapBonuses } from "@/domain/character/backpackBonuses";
 import type { Weapon } from "@/types/schemas";
 import {
   Button,
@@ -82,9 +83,21 @@ export function WeaponEditorDialog({
         </SimpleGrid>
         <Textarea
           label="Opis"
-          placeholder="Opis broni, zasady specjalne, ograniczenia..."
+          placeholder="Np. +4 AGY, obrażenia 1d10+1/10 STR"
+          minRows={5}
+          maxRows={12}
           value={draft.notes}
-          onChange={(event) => change({ notes: event.currentTarget.value })}
+          onChange={({ currentTarget }) =>
+            change({
+              notes: currentTarget.value,
+              enabledBonuses: remapBonuses(
+                draft.notes,
+                currentTarget.value,
+                draft.enabledBonuses,
+                currentTarget.selectionStart,
+              ),
+            })
+          }
         />
         <Group justify="flex-end" gap="xs">
           {onRemove ? (

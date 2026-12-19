@@ -45,7 +45,8 @@ const expectSameNumbers = (character: Character) => {
     throwRange: calculateThrowRange(STR.total, athletics),
     thrownWeaponRange: calculateThrownWeaponRange(STR.total),
     chargeDamage: calculateChargeDamageBonus(AGY.total, athletics),
-    criticalChance: calculateCriticalHitChance(PER.total),
+    criticalChance:
+      calculateCriticalHitChance(PER.total) + derived.criticalChanceBonus.total,
     load: calculateEncumbrance(
       STR.total,
       STA.total,
@@ -102,4 +103,25 @@ describe("statBreakdowns", () => {
     expect(results.improvisedOneHanded).toBe("1d6 + 1");
     expect(results.improvisedTwoHanded).toBe("1d10 + 2");
   });
+});
+
+it("includes active weapon effects in speed and critical chance breakdowns", () => {
+  const character = createDefaultCharacter();
+  const before = expectSameNumbers(structuredClone(character));
+  const notes = "+10 do szansy na trafienie krytyczne\n+2 do „Szybkości”";
+  character.weapons = [
+    {
+      name: "Relikt",
+      notes,
+      type: "melee",
+      weight: 1,
+      count: 1,
+      damage: "",
+      hitModifier: 0,
+      enabledBonuses: [0, notes.indexOf("+2")],
+    },
+  ];
+  const after = expectSameNumbers(character);
+  expect(Number(after.criticalChance)).toBe(Number(before.criticalChance) + 10);
+  expect(Number(after.speed)).toBe(Number(before.speed) + 2);
 });

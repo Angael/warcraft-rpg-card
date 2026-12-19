@@ -203,6 +203,7 @@ export interface DerivedCharacter {
   };
   /** Speed bonus (Szybkość) from grants. */
   speed: Breakdown;
+  criticalChanceBonus: Breakdown;
   /**
    * Explicit custom grants the v1 migrator kept ("<area>:<key>" -> amount),
    * already included in the breakdowns (skill ranks under LEGACY_GRANT_SOURCE,
@@ -488,6 +489,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     addParts(breakdownMap(points, key as PointsBonusKey), parts);
   }
   addParts(armorBonus, stats.armor);
+  const criticalChanceBonus = emptyBreakdown();
   const speed = emptyBreakdown();
   addParts(speed, stats.speed);
   const movementBonus = {
@@ -529,6 +531,12 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       const breakdown = breakdownMap(resourceBonus, target.resource);
       breakdown.parts.push(modifierPart(modifier));
       breakdown.total += modifier.amount;
+    } else if (target.kind === "criticalChance") {
+      criticalChanceBonus.parts.push(modifierPart(modifier));
+      criticalChanceBonus.total += modifier.amount;
+    } else if (target.kind === "speed") {
+      speed.parts.push(modifierPart(modifier));
+      speed.total += modifier.amount;
     } else if (target.kind === "armor") {
       armorBonus.parts.push(modifierPart(modifier));
       armorBonus.total += modifier.amount;
@@ -674,6 +682,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       bonus: movementBonus,
     },
     speed,
+    criticalChanceBonus,
     legacyGrants,
     unresolvedChoices,
     pendingChoices: handbookSkills.pendingChoices,

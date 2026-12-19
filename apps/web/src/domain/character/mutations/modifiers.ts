@@ -5,6 +5,7 @@
  * Use in: store actions behind the characteristic grid and GmBonusDialog.
  * Keep out: calculation (derive), the derived caches (refilled on hydration).
  */
+import { equipmentModifiers } from "@/domain/character/backpackBonuses";
 import { EQUIPMENT_MODIFIER_SOURCE } from "@/domain/save/saveV2";
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
@@ -43,7 +44,10 @@ export const setCharacteristicColumn = (
     modifier.target.stat === stat &&
     modifier.temporary === temporary &&
     (temporary || modifier.source === EQUIPMENT_MODIFIER_SOURCE);
-  const others = (character.modifiers ?? [])
+  const others = [
+    ...(character.modifiers ?? []),
+    ...equipmentModifiers(character),
+  ]
     .filter(inColumn)
     .reduce((sum, modifier) => sum + modifier.amount, 0);
   return withModifier(

@@ -49,3 +49,44 @@ describe("sumInventoryWeightsFromNotes", () => {
     expect(sumInventoryWeightsFromNotes("0,7j 0.1j 2 jednostki")).toBe(2.8);
   });
 });
+
+it("reads relic bonuses and player rolls without counting ranges or an opponent's roll", () => {
+  const notes = `+4 do wszystkich statystyk
+Obrażenia 1d10+1/10 STR. Zapewnia +10 do szansy na trafienie krytyczne. Dodatkowe 1/10 SPT.
+Test na Koncentrację+15, szansa UM-15, test UM-20 (użytkownika) przeciw Koncentracji+20 (worgena).
++5 SPT, +2 INT, 2 SPT
++4 AGY
+Efekt: +2 do "Szybkości".
+W zasięgu 15 j. mają -10 do wszystkich akcji ofensywnych. W obrębie 30 j. Waga 0,5 j.`;
+  const tokens = parseBackpackNotes(notes, {
+    STR: 35,
+    SPT: 45,
+    INT: 21,
+    AGY: 22,
+    UM: 80,
+    skillChances: { Koncentracja: 45 },
+  });
+  expect(
+    tokens.filter((t) => t.kind === "bonus").map((t) => [t.token, t.amount]),
+  ).toEqual([
+    ["all", 4],
+    ["criticalChance", 10],
+    ["SPT", 5],
+    ["INT", 2],
+    ["SPT", 2],
+    ["AGY", 4],
+    ["speed", 2],
+  ]);
+  expect(
+    tokens
+      .filter((t) => t.kind === "formula")
+      .map((t) => [notes.slice(t.start, t.end), t.segment.result]),
+  ).toEqual([
+    ["1d10+1/10 STR", "1d10 + 3"],
+    ["1/10 SPT", "4"],
+    ["Koncentrację+15", "60"],
+    ["UM-15", "65"],
+    ["UM-20", "60"],
+  ]);
+  expect(sumInventoryWeightsFromNotes(notes)).toBe(0.5);
+});

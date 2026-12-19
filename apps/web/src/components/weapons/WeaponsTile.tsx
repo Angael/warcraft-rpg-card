@@ -3,10 +3,16 @@
  * pencil on a weapon opens its form.
  * Use in: EquipmentTab, BattleTab (`readOnly`: no adding or editing in a fight).
  */
-import { FormulaText } from "@/components/shared/FormulaText";
+import { EquipmentBonus } from "@/components/equipment/EquipmentBonus";
+import {
+  FormulaBreakdown,
+  FormulaText,
+  useFormulaValues,
+} from "@/components/shared/FormulaText";
+import { equipmentResult, parseBackpackNotes } from "@/lib/backpackNotes";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
-import { Button, IconButton, Text, UiTile } from "@/ui";
+import { Button, IconButton, Text, Tooltip, UiTile } from "@/ui";
 import {
   Bomb,
   BowArrow,
@@ -41,6 +47,7 @@ function WeaponIcon({ weapon }: { weapon: Weapon }) {
 }
 
 export function WeaponsTile({ readOnly = false }: { readOnly?: boolean }) {
+  const values = useFormulaValues();
   const weapons = useCharacterStore((state) => state.character.weapons);
   const addWeapon = useCharacterStore((state) => state.addWeapon);
   const updateWeapon = useCharacterStore((state) => state.updateWeapon);
@@ -76,7 +83,7 @@ export function WeaponsTile({ readOnly = false }: { readOnly?: boolean }) {
           {weapons.map((weapon, index) => {
             const name = weapon.name.trim() || `Broń ${index + 1}`;
             const damage = weapon.damage.trim();
-            const notes = weapon.notes.trim();
+            const notes = weapon.notes;
             return (
               <li key={index} className={s.weapon}>
                 <span className={s.icon} aria-hidden>
@@ -114,14 +121,14 @@ export function WeaponsTile({ readOnly = false }: { readOnly?: boolean }) {
                     <Pencil size={15} />
                   </IconButton>
                 )}
-                {notes ? (
+                {notes.trim() ? (
                   <Text
                     as="div"
                     size="sm"
                     color="secondary"
                     className={s.notes}
                   >
-                    <FormulaText text={notes} />
+                    {renderNotes(notes, values, index, readOnly)}
                   </Text>
                 ) : null}
               </li>
@@ -156,4 +163,51 @@ export function WeaponsTile({ readOnly = false }: { readOnly?: boolean }) {
       ) : null}
     </UiTile>
   );
+}
+
+// Distinguish effect names from paragraphs without modifying the saved source.
+function prose(text: string, offset: number) {
+  return text
+    .split(
+      /(^[^\n.!?]{2,62}?(?= [–—-] )|^(?:Efekt(?: aktywny)?|Aktywne|Pasywny efekt|Aktywny efekt):)/gmu,
+    )
+    .map((part, i) =>
+      i % 2 ? <strong key={`${offset}:${i}`}>{part}</strong> : part,
+    );
+}
+
+// Keep original offsets (including leading whitespace) for independently switchable entries.
+function renderNotes(
+  notes: string,
+  values: ReturnType<typeof useFormulaValues>,
+  weaponIndex: number,
+  readOnly: boolean,
+) {
+  const pieces = [];
+  let cursor = 0;
+  for (const token of parseBackpackNotes(notes, values)) {
+    if (token.kind === "weight") continue;
+    pieces.push(prose(notes.slice(cursor, token.start), cursor));
+    if (token.kind === "bonus")
+      pieces.push(
+        <EquipmentBonus
+          key={token.start}
+          weaponIndex={weaponIndex}
+          bonus={token}
+          readOnly={readOnly}
+        />,
+      );
+    else
+      pieces.push(
+        <Tooltip
+          key={token.start}
+          content={<FormulaBreakdown segment={token.segment} />}
+        >
+          <span className={s.formula}>{equipmentResult(token.segment)}</span>
+        </Tooltip>,
+      );
+    cursor = token.end;
+  }
+  pieces.push(prose(notes.slice(cursor), cursor));
+  return pieces;
 }

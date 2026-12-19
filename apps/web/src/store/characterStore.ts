@@ -174,7 +174,11 @@ interface CharacterState {
     currency: Partial<{ gold: number; silver: number; copper: number }>,
   ) => void;
   updateInventoryNotes: (notes: string, caret?: number) => void;
-  setBackpackBonus: (start: number, enabled: boolean) => void;
+  setBackpackBonus: (
+    start: number,
+    enabled: boolean,
+    weaponIndex?: number,
+  ) => void;
   updateScratchNotes: (notes: string) => void;
 
   // Alchemy
@@ -451,9 +455,13 @@ export const useCharacterStore = create<CharacterState>()(
             updateCurrencyMutation(character, currency),
           ),
 
-        setBackpackBonus: (start: number, enabled: boolean) =>
+        setBackpackBonus: (
+          start: number,
+          enabled: boolean,
+          weaponIndex?: number,
+        ) =>
           updateCharacter((character) =>
-            setBackpackBonus(character, start, enabled),
+            setBackpackBonus(character, start, enabled, weaponIndex),
           ),
         updateInventoryNotes: (notes: string, caret?: number) =>
           updateCharacter((character) =>

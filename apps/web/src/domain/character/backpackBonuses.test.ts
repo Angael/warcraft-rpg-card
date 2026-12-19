@@ -1,13 +1,20 @@
+// Check that equipment switches survive edits and reloads without storing derived totals.
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { createDefaultLoadedCharacter } from "@/domain/save/persist";
-import { refreshDerivedFields } from "@/domain/save/saveV2";
-// Backpack switches must follow intact tokens without changing the saved note or manual equipment.
+import {
+  characterFromSave,
+  refreshDerivedFields,
+  toSave,
+} from "@/domain/save/saveV2";
 import { calculateUM } from "@/lib/calculations";
+import { CHARACTERISTICS } from "@/types/enums";
 import { expect, it } from "vitest";
 import {
   backpackTotal,
   setBackpackBonus,
   updateInventoryNotes,
 } from "./backpackBonuses";
+import { removeWeapon } from "./mutations";
 
 it("keeps duplicate lines independent when inserting or deleting at the caret", () => {
   const line = "Pas +2 INT\n";
@@ -40,4 +47,36 @@ it("applies penalties and UM independently and clears a bonus absorbed into a fo
   expect(backpackTotal(changed, "STR")).toBe(0);
   expect(backpackTotal(changed, "UM")).toBe(3);
   expect(backpackTotal(setBackpackBonus(changed, 12, false), "UM")).toBe(0);
+});
+
+it("derives weapon bonuses once and drops them with their weapon", () => {
+  const base = createDefaultLoadedCharacter();
+  const notes = '+4 do wszystkich statystyk\n+2 do "Szybkości"';
+  const w = {
+    name: "Kosa",
+    type: "melee" as const,
+    weight: 1,
+    count: 1,
+    damage: "",
+    notes,
+    hitModifier: 0,
+  };
+  base.weapons = [w, w];
+  const active = setBackpackBonus(
+    setBackpackBonus(base, 0, true, 1),
+    notes.indexOf("+2"),
+    true,
+    1,
+  );
+  const save = toSave(active);
+  expect(save.modifiers).toEqual(toSave(base).modifiers);
+  const reloaded = characterFromSave(save);
+  for (const stat of CHARACTERISTICS)
+    expect(reloaded.characteristics[stat].equipment).toBe(4);
+  expect(deriveCharacter(reloaded).speed.total).toBe(
+    deriveCharacter(base).speed.total + 2,
+  );
+  const shifted = removeWeapon(reloaded, 0);
+  expect(backpackTotal(shifted, "STR")).toBe(4);
+  expect(backpackTotal(removeWeapon(shifted, 0), "STR")).toBe(0);
 });

@@ -26,6 +26,8 @@ export type ModifierTarget =
         | "classResource";
     }
   | { kind: "points"; pool: ModifierPointsPool }
+  | { kind: "speed" }
+  | { kind: "criticalChance" }
   | { kind: "armor" }
   | { kind: "damage" }
   | { kind: "um" };

@@ -102,7 +102,7 @@ export function MagicSkillStat() {
         <div className={ed.line}>
           <span>
             Ekwipunek
-            {fromPack !== 0 && <small>W tym z plecaka: {fromPack}</small>}
+            {fromPack !== 0 && <small>W tym z opisów: {fromPack}</small>}
           </span>
           <NumberStepper
             label="Bonus UM z ekwipunku"

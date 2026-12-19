@@ -23,7 +23,7 @@
   border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--tone-accent) 22%, transparent);
   background: color-mix(in srgb, var(--tone-accent) 10%, transparent);
-  color: color-mix(in srgb, var(--accent-9) 55%, #2a1200);
+  color: color-mix(in srgb, var(--tone-accent) 55%, var(--text));
 }
 .head {
   display: grid;
@@ -65,4 +65,14 @@
   padding-top: 8px;
   border-top: 1px solid var(--border);
   white-space: pre-wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.formula {
+  font-weight: 700;
+  color: var(--text-link);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
 }

@@ -51,6 +51,7 @@ import V1_CLASS_SCHOOLS from "./__fixtures__/v1ClassSchools.json";
 import { migratedV1Inputs } from "./migrateV1";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
+import { migrateV7ToV8 } from "./migrations/v7ToV8";
 import {
   parseStoredCharacter,
   parseStoredCharacterAsync,
@@ -60,7 +61,7 @@ import {
   SAVE_V5_VERSION,
   SAVE_V6_VERSION,
   type SaveV4,
-  type SaveV7,
+  type SaveV8,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -276,9 +277,9 @@ const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
 };
 
 /** What toSave leaves out and older saves still hold: free recipes, the perk marker, Triumf's maximum. */
-const withoutDerived = (save: SaveV7) => {
+const withoutDerived = (save: SaveV8) => {
   const { unlockedPerkIds: _perks, ...alchemy } =
-    save.alchemy as SaveV7["alchemy"] & { unlockedPerkIds?: string[] };
+    save.alchemy as SaveV8["alchemy"] & { unlockedPerkIds?: string[] };
   const { max, ...other } = save.resources.other;
   return {
     ...save,
@@ -371,7 +372,9 @@ describe("v1 migration of the real saves (#35)", () => {
         },
         MIGRATED_AT,
       ).save;
-      const expected = withoutDerived(migrateV6ToV7(v6, MIGRATED_AT).save);
+      const expected = withoutDerived(
+        migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save),
+      );
       expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual(
         expected,
       );

@@ -27,6 +27,7 @@ export interface Equipment {
   armor: ArmorPiece[];
   items: Item[];
   inventoryNotes: string;
+  enabledBonuses?: number[];
   currency: Currency;
   encumbrance: number;
 }

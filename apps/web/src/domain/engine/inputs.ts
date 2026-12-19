@@ -2,6 +2,7 @@
  * Builds handbook-ID engine inputs from the player choices on a live character.
  * Use in sheet derivation and save hydration. Computed totals belong in derive.ts.
  */
+import { equipmentModifiers } from "@/domain/character/backpackBonuses";
 import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
@@ -148,6 +149,7 @@ export const inputsFromCharacter = (character: Character): EngineInputs => {
   inputs.modifiers = (character.modifiers ?? []).map((modifier) => ({
     ...modifier,
   }));
+  inputs.modifiers.push(...equipmentModifiers(character));
   inputs.customSkillRanks = { ...(character.customSkillRanks ?? {}) };
   inputs.customAbilityIds = character.abilities.abilities
     .filter(

@@ -1,12 +1,13 @@
 /**
  * Why: players write things the sheet can read in the free-text backpack: weights ("0,5 j", counted in the load), formulas ("1/10 INT", "INT/15", a bare "STR") and item bonuses ("+7 INT"); one tokenizer, so what the backpack highlights is exactly what the load bar counts.
- * Use in: InventoryTile (highlights) and LoadTile (weight sum). Pure: character values come from the caller.
+ * Use in: WeaponsTile, InventoryTile (highlights) and LoadTile (weight sum). Pure: character values come from the caller.
  * Keep out: React and the general handbook formula grammar (`lib/formula`).
  */
 import { roundDown } from "@/lib/calculations";
 import {
   type FormulaSegment,
   type FormulaValues,
+  resolveChance,
   resolveFormulas,
   tokenLabel,
 } from "@/lib/formula";
@@ -20,7 +21,12 @@ export type BackpackToken = { start: number; end: number } & (
   /** A value computed for this character ("1/10 INT", "INT/15", "STR"). */
   | { kind: "formula"; segment: FormulaResult }
   /** An item bonus to a stat ("+7 INT"): named, not computed. */
-  | { kind: "bonus"; amount: number; token: ShortcutToken; label: string }
+  | {
+      kind: "bonus";
+      amount: number;
+      token: ShortcutToken | "all" | "speed" | "criticalChance";
+      label: string;
+    }
 );
 
 // "2j", "0,5 j.", "1 J", "0,5 jednostki", "1 jedn.": a number, then the load unit as a whole word.
@@ -118,29 +124,81 @@ function statTokens(
   return out;
 }
 
-/**
- * Everything the sheet reads in the backpack notes, in text order, never overlapping.
- * `values` null (no created character): only weights and bonuses.
- */
+/** Keep the tested stat or skill readable when displaying a roll in prose. */
+export function equipmentResult(segment: FormulaResult) {
+  const { text, result } = segment;
+  const skill = /^(koncentracj[ęai])/iu.exec(text);
+  if (skill) return `${skill[1]} (${result})`;
+  if (/^[A-Z]+(?:\s*[+-]\s*\d+)?$/.test(text)) return `${text} (${result})`;
+  return result;
+}
+
+// Reserve complete phrases before parsing arithmetic: a radius isn't carried weight,
+// and an opponent's roll must not borrow this character's skill chance.
+const PHRASE =
+  /(?<![\p{L}\d])(?:(?<amount>[+−-]\d+)\s+do\s+(?:(?<all>wszystkich\s+(?:statystyk|cech))|(?<crit>szansy na trafienie krytyczne)|["„”]?szybkości["”]?)|(?<skill>koncentracj[ęai])\s*[+-]\s*\d+)(?![\p{L}\d])/giu;
+const DISTANCE =
+  /(?:zasięgu|obrębie|promieniu|odległości|dystansie|zasięg|odległość|dystans)\s*:?\s*(?:do\s*)?$/iu;
+
 export function parseBackpackNotes(
   notes: string,
   values: FormulaValues | null,
 ): BackpackToken[] {
   const out: BackpackToken[] = [];
   let cursor = 0;
-  for (const m of notes.matchAll(WEIGHT)) {
-    out.push(...statTokens(notes.slice(cursor, m.index), cursor, values));
-    const weight = parseNumber(m[1]!);
-    if (Number.isFinite(weight))
-      out.push({
-        kind: "weight",
-        start: m.index,
-        end: m.index + m[0].length,
-        weight,
-      });
-    cursor = m.index + m[0].length;
+  function flush(end: number) {
+    for (const line of notes.slice(cursor, end).matchAll(/[^\n\r]+/g)) {
+      out.push(...statTokens(line[0], cursor + line.index, values));
+    }
   }
-  out.push(...statTokens(notes.slice(cursor), cursor, values));
+  const matches = [...notes.matchAll(WEIGHT), ...notes.matchAll(PHRASE)].sort(
+    (a, b) => a.index - b.index,
+  );
+  for (const match of matches) {
+    const start = match.index;
+    if (start < cursor) continue;
+    const end = start + match[0].length;
+    flush(start);
+    cursor = end;
+    if (match.groups?.amount) {
+      const all = !!match.groups.all;
+      out.push({
+        kind: "bonus",
+        start,
+        end,
+        amount: Number(match.groups.amount.replace("−", "-")),
+        token: all ? "all" : match.groups.crit ? "criticalChance" : "speed",
+        label: all
+          ? "Wszystkie cechy"
+          : match.groups.crit
+            ? "Trafienie krytyczne"
+            : "Szybkość",
+      });
+    } else if (match.groups?.skill) {
+      if (
+        !values ||
+        /(?:przeciw|przeciwko)\s*$/iu.test(notes.slice(0, start)) ||
+        /^\s*\((?:wrog|cel|przeciwnik)/iu.test(notes.slice(end))
+      )
+        continue;
+      const [segment] = resolveChance(
+        `Koncentracja${match[0].slice(match.groups.skill.length)}`,
+        values,
+      );
+      if (segment?.type === "formula")
+        out.push({
+          kind: "formula",
+          start,
+          end,
+          segment: { ...segment, text: match[0] },
+        });
+    } else if (!DISTANCE.test(notes.slice(Math.max(0, start - 50), start))) {
+      const weight = parseNumber(match[1]!);
+      if (Number.isFinite(weight))
+        out.push({ kind: "weight", start, end, weight });
+    }
+  }
+  flush(notes.length);
   return out.sort((a, b) => a.start - b.start);
 }
 

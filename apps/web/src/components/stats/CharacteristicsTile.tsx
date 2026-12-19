@@ -136,7 +136,7 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
       <div className={ed.line}>
         <span>
           Ekwipunek
-          {fromPack !== 0 && <small>W tym z plecaka: {signed(fromPack)}</small>}
+          {fromPack !== 0 && <small>W tym z opisów: {signed(fromPack)}</small>}
         </span>
         <NumberStepper
           label={`${stat} ekwipunek`}
