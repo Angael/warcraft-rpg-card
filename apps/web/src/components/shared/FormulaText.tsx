@@ -7,6 +7,7 @@
  * line only, and listed in its tooltip.
  * Keep out: parsing/maths (`lib/formula`).
  */
+import { backpackTotal } from "@/domain/character/backpackBonuses";
 import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import {
   type ChanceBonus,
@@ -60,6 +61,7 @@ export function useFormulaValues(): FormulaValues | null {
         bum,
         getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
         character.abilities.bumBonusFromEquipment || 0,
+        backpackTotal(character, "UM"),
       );
     }
     values.skillChances = Object.fromEntries(

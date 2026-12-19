@@ -109,30 +109,38 @@ it("money, armour and weapons", async () => {
   await waitFor(() => expect(weapons()).toHaveLength(3));
 });
 
-it("backpack notes leave the shared equipment total alone and base corrections relock", async () => {
+it("backpack switches survive reload, stack with old equipment and leave base corrections locked", async () => {
   seedSave(dalinar);
   let user = await openApp("/equipment");
   const notes = await screen.findByLabelText("Przedmioty i ekwipunek");
   await fill(user, notes, "Pas +2 STA, tarcza -1 STA");
   await user.tab();
   await user.click(
-    await screen.findByRole("button", {
-      name: "+2 STA, łącznie z ekwipunku +3",
-    }),
+    await screen.findByRole("button", { name: "+2 STA, wyłączony" }),
   );
-  const equipment =
-    await screen.findByLabelText<HTMLInputElement>("STA ekwipunek");
-  expect(equipment.value).toBe("3");
-  await fill(user, equipment, "4");
+  await user.click(
+    screen.getByRole("switch", { name: "Dolicz +2 STA do ekwipunku" }),
+  );
   await user.keyboard("{Escape}");
-  await user.clear(notes);
 
   user = await openApp("/stats");
-  const plate = await screen.findByRole("button", { name: /\(STA\):/ });
+  const findPlate = () => screen.findByRole("button", { name: /\(STA\):/ });
+  await user.click(await findPlate());
+  const getEquipment = () =>
+    screen.findByLabelText<HTMLInputElement>("STA ekwipunek");
+  expect((await getEquipment()).value).toBe("5");
+  user = await openApp("/equipment");
+  await user.click(
+    await screen.findByRole("button", { name: "+2 STA, włączony" }),
+  );
+  await user.click(
+    screen.getByRole("switch", { name: "Dolicz +2 STA do ekwipunku" }),
+  );
+  await user.keyboard("{Escape}");
+  user = await openApp("/stats");
+  const plate = await findPlate();
   await user.click(plate);
-  expect(
-    (await screen.findByLabelText<HTMLInputElement>("STA ekwipunek")).value,
-  ).toBe("4");
+  expect((await getEquipment()).value).toBe("3");
   expect(screen.queryByLabelText("STA baza")).toBeNull();
   await user.click(screen.getByRole("button", { name: "Popraw bazę STA: 20" }));
   await fill(user, screen.getByLabelText("STA baza"), "21");

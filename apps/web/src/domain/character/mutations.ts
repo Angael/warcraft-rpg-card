@@ -1,3 +1,4 @@
+export { updateInventoryNotes } from "./backpackBonuses";
 export {
   addAbility,
   addPermanentBonus,
@@ -26,7 +27,6 @@ export {
   removeWeapon,
   updateArmor,
   updateCurrency,
-  updateInventoryNotes,
   updateItem,
   updateWeapon,
 } from "@/domain/character/mutations/equipment";

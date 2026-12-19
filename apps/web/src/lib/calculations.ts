@@ -377,9 +377,13 @@ export const calculateUM = (
   baseBUM: number,
   smRank: number,
   bumBonusFromEquipment: number,
+  backpackBonus = 0,
 ): number => {
   return roundDown(
-    baseBUM + smRank * 10 + Math.max(0, bumBonusFromEquipment || 0),
+    baseBUM +
+      smRank * 10 +
+      Math.max(0, bumBonusFromEquipment || 0) +
+      backpackBonus,
   );
 };
 

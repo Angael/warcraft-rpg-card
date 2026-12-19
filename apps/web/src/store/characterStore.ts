@@ -1,3 +1,4 @@
+import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 /**
  * Why: expose active character data and actions to the sheet.
  * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
@@ -5,7 +6,7 @@
  * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
-import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import { setBackpackBonus } from "@/domain/character/backpackBonuses";
 import {
   setPathLevelPicks,
   setStartingChoice,
@@ -172,7 +173,8 @@ interface CharacterState {
   updateCurrency: (
     currency: Partial<{ gold: number; silver: number; copper: number }>,
   ) => void;
-  updateInventoryNotes: (notes: string) => void;
+  updateInventoryNotes: (notes: string, caret?: number) => void;
+  setBackpackBonus: (start: number, enabled: boolean) => void;
   updateScratchNotes: (notes: string) => void;
 
   // Alchemy
@@ -449,9 +451,13 @@ export const useCharacterStore = create<CharacterState>()(
             updateCurrencyMutation(character, currency),
           ),
 
-        updateInventoryNotes: (notes: string) =>
+        setBackpackBonus: (start: number, enabled: boolean) =>
           updateCharacter((character) =>
-            updateInventoryNotesMutation(character, notes),
+            setBackpackBonus(character, start, enabled),
+          ),
+        updateInventoryNotes: (notes: string, caret?: number) =>
+          updateCharacter((character) =>
+            updateInventoryNotesMutation(character, notes, caret),
           ),
 
         updateScratchNotes: (notes: string) =>

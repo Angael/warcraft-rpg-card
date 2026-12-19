@@ -66,11 +66,3 @@ export const updateCurrency = (
   produce(character, (draft) => {
     Object.assign(draft.equipment.currency, currency);
   });
-
-export const updateInventoryNotes = (
-  character: Character,
-  notes: string,
-): Character =>
-  produce(character, (draft) => {
-    draft.equipment.inventoryNotes = notes;
-  });

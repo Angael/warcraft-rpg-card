@@ -5,6 +5,7 @@
  * Use in: AbilitiesTab, BattleTab.
  * Keep out: the UM maths (lib/calculations).
  */
+import { backpackTotal } from "@/domain/character/backpackBonuses";
 import {
   CLASS_BUM_FORMULA_BY_CLASS_ID,
   calculateClassBUM,
@@ -22,7 +23,10 @@ import ed from "./statEditor.module.css";
 
 export function MagicSkillStat() {
   const classId = useCharacterStore((state) => state.character.classId);
-  const equipment = useCharacterStore(
+  const fromPack = useCharacterStore((state) =>
+    backpackTotal(state.character, "UM"),
+  );
+  const manual = useCharacterStore(
     (state) => state.character.abilities.bumBonusFromEquipment || 0,
   );
   const setEquipment = useCharacterStore(
@@ -41,7 +45,8 @@ export function MagicSkillStat() {
       )
     : 0;
   const rank = getSkillRankByKey(skillRanks, "skill:sztuka_magiczna");
-  const total = calculateUM(base, rank, equipment);
+  const equipment = manual + fromPack;
+  const total = calculateUM(base, rank, manual, fromPack);
 
   return (
     <Popover
@@ -62,7 +67,12 @@ export function MagicSkillStat() {
             <span className={s.parts}>
               <span>Baza {base}</span>
               {rank > 0 ? <span> + Sztuka Magiczna {rank * 10}</span> : null}
-              {equipment > 0 ? <span> + ekwipunek {equipment}</span> : null}
+              {equipment !== 0 ? (
+                <span>
+                  {" "}
+                  {equipment < 0 ? "−" : "+"} ekwipunek {Math.abs(equipment)}
+                </span>
+              ) : null}
             </span>
           </span>
           <span className={s.total}>{total}%</span>
@@ -90,12 +100,15 @@ export function MagicSkillStat() {
           <b className={ed.fixed}>+{rank * 10}</b>
         </div>
         <div className={ed.line}>
-          <span>Ekwipunek</span>
+          <span>
+            Ekwipunek
+            {fromPack !== 0 && <small>W tym z plecaka: {fromPack}</small>}
+          </span>
           <NumberStepper
             label="Bonus UM z ekwipunku"
-            min={0}
+            min={fromPack}
             value={equipment}
-            onChange={setEquipment}
+            onChange={(value) => setEquipment(value - fromPack)}
           />
         </div>
         <Text size="xs" color="muted" className={ed.rule}>

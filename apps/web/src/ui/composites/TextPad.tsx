@@ -42,7 +42,7 @@ export type TextPadMark = {
 
 export type TextPadProps = {
   value: string;
-  onChange: (value: string) => void;
+  onChange: (value: string, caret: number) => void;
   /** Accessible name; shown above the text unless `hideLabel`. */
   label: string;
   hideLabel?: boolean;
@@ -151,7 +151,9 @@ export function TextPad({
       placeholder={placeholder}
       minRows={minRows}
       value={value}
-      onChange={(event) => onChange(event.currentTarget.value)}
+      onChange={(event) =>
+        onChange(event.currentTarget.value, event.currentTarget.selectionStart)
+      }
       onFocus={() => setEditing(true)}
       onBlur={() => setEditing(false)}
     />

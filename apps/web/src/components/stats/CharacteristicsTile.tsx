@@ -6,6 +6,7 @@
  * the part a player must not forget to take off.
  * Use in: StatsTab, BattleTab.
  */
+import { backpackTotal } from "@/domain/character/backpackBonuses";
 import { sourceLabel } from "@/domain/engine/characterDerived";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
@@ -42,6 +43,9 @@ const signed = (value: number) =>
 
 function CharacteristicEditor({ stat }: { stat: Characteristic }) {
   const [editingBase, setEditingBase] = useState(false);
+  const fromPack = useCharacterStore((state) =>
+    backpackTotal(state.character, stat),
+  );
   const values = useCharacterStore(
     (state) => state.character.characteristics[stat],
   );
@@ -131,7 +135,8 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
 
       <div className={ed.line}>
         <span>
-          Ekwipunek<small>Suma wpisana ręcznie</small>
+          Ekwipunek
+          {fromPack !== 0 && <small>W tym z plecaka: {signed(fromPack)}</small>}
         </span>
         <NumberStepper
           label={`${stat} ekwipunek`}

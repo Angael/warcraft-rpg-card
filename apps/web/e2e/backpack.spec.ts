@@ -49,7 +49,7 @@ test("backpack formulas show numbers and a click edits in place", async ({
   await pad.screenshot({ path: testInfo.outputPath("backpack-edit.png") });
 });
 
-test("inline bonuses share a total and let the player edit the original text", async ({
+test("backpack switches are independent and editing a bonus turns it off", async ({
   page,
 }, testInfo) => {
   await seedSave(page, dalinar);
@@ -60,31 +60,31 @@ test("inline bonuses share a total and let the player edit the original text", a
   await field.fill(notes);
   await field.blur();
   const badge = page.getByRole("button", { name: /^\+2 INT,/ });
-  await expect(badge).toHaveAccessibleName("+2 INT, łącznie z ekwipunku 0");
-  await expect(badge).toHaveText("+2 INT");
-  await expect(badge).toHaveAttribute("title", /nie dolicza się automatycznie/);
+  await expect(badge).toHaveAccessibleName("+2 INT, wyłączony");
   await field.evaluate((el) => el.scrollIntoView({ block: "center" }));
   await page.mouse.move(0, 0);
   const pad = page.locator("[data-text-pad]", { has: field });
   await pad.screenshot({ path: testInfo.outputPath("inline.png") });
   await badge.click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("nie dolicza się automatycznie");
-  await expect(field).not.toBeFocused();
+  const toggle = dialog.getByRole("switch", {
+    name: "Dolicz +2 INT do ekwipunku",
+  });
+  await expect(toggle).not.toBeChecked();
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+  await expect(badge).toHaveAccessibleName("+2 INT, włączony");
+  await expect(
+    page.getByRole("button", { name: "+1 INT, wyłączony" }),
+  ).toBeVisible();
   await page.screenshot({
     animations: "disabled",
     path: testInfo.outputPath("open.png"),
   });
-  const total = dialog.getByLabel("INT ekwipunek", { exact: true });
-  await total.fill("-1");
-  await expect(badge).toHaveAccessibleName("+2 INT, łącznie z ekwipunku -1");
   await dialog.getByRole("button", { name: "Zamknij" }).click();
+  await page.mouse.move(0, 0);
+  await pad.screenshot({ path: testInfo.outputPath("active.png") });
   await badge.click();
-  await total.fill("2");
-  await expect(
-    page.getByRole("button", { name: "+1 INT, łącznie z ekwipunku +2" }),
-  ).toBeVisible();
-  await expect(badge).toHaveText("+2 INT");
   await expect(field).toHaveValue(notes);
   await dialog.getByRole("button", { name: "Edytuj wpis w plecaku" }).click();
   await expect(field).toBeFocused();
@@ -96,6 +96,6 @@ test("inline bonuses share a total and let the player edit the original text", a
   await page.keyboard.insertText("+4 INT");
   await field.blur();
   await expect(
-    page.getByRole("button", { name: "+4 INT, łącznie z ekwipunku +2" }),
+    page.getByRole("button", { name: "+4 INT, wyłączony" }),
   ).toBeVisible();
 });

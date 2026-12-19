@@ -12,6 +12,10 @@
   background: color-mix(in srgb, var(--tone-magic) 12%, var(--bg-field));
   font-variant-numeric: tabular-nums;
 }
+.badge[data-active] {
+  background: color-mix(in srgb, var(--tone-success) 70%, var(--text));
+  color: var(--text-on-tone);
+}
 .badge:is(:hover, :focus-visible, [data-open]) {
   outline: 1px solid currentColor;
   outline-offset: 1px;
