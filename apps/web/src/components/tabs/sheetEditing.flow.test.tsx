@@ -108,3 +108,31 @@ it("money, armour and weapons", async () => {
   await user.click(within(dialog).getByRole("button", { name: "Usuń" }));
   await waitFor(() => expect(weapons()).toHaveLength(3));
 });
+
+it("backpack notes leave the shared equipment total alone and base corrections relock", async () => {
+  seedSave(dalinar);
+  let user = await openApp("/equipment");
+  const notes = await screen.findByLabelText("Przedmioty i ekwipunek");
+  await fill(user, notes, "Pas +2 STA, tarcza -1 STA");
+  const equipment =
+    await screen.findByLabelText<HTMLInputElement>("STA ekwipunek");
+  expect(equipment.value).toBe("3");
+  await fill(user, equipment, "4");
+  await user.clear(notes);
+
+  user = await openApp("/stats");
+  const plate = await screen.findByRole("button", { name: /\(STA\):/ });
+  await user.click(plate);
+  expect(
+    (await screen.findByLabelText<HTMLInputElement>("STA ekwipunek")).value,
+  ).toBe("4");
+  expect(screen.queryByLabelText("STA baza")).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Popraw bazę STA: 20" }));
+  await fill(user, screen.getByLabelText("STA baza"), "21");
+  await user.keyboard("{Escape}");
+  await user.click(plate);
+  expect(
+    await screen.findByRole("button", { name: "Popraw bazę STA: 21" }),
+  ).toBeTruthy();
+  expect(screen.queryByLabelText("STA baza")).toBeNull();
+});

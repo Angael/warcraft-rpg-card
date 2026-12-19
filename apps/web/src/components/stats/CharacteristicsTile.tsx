@@ -17,7 +17,8 @@ import {
   type Characteristic,
 } from "@/types/enums";
 import { NumberStepper, Pips, PlainButton, Popover, Text, UiTile } from "@/ui";
-import { Target } from "lucide-react";
+import { LockKeyhole, Target } from "lucide-react";
+import { useState } from "react";
 import s from "./CharacteristicsTile.module.css";
 import ed from "./statEditor.module.css";
 
@@ -40,6 +41,7 @@ const signed = (value: number) =>
   value < 0 ? `−${Math.abs(value)}` : `+${value}`;
 
 function CharacteristicEditor({ stat }: { stat: Characteristic }) {
+  const [editingBase, setEditingBase] = useState(false);
   const values = useCharacterStore(
     (state) => state.character.characteristics[stat],
   );
@@ -63,12 +65,26 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
   return (
     <div className={ed.editor}>
       <div className={ed.line}>
-        <span>Baza</span>
-        <NumberStepper
-          label={`${stat} baza`}
-          value={values.base}
-          onChange={(base) => updateCharacteristic(stat, { base })}
-        />
+        <span>
+          Baza<small>Wartość z tworzenia postaci</small>
+        </span>
+        {editingBase ? (
+          <NumberStepper
+            label={`${stat} baza`}
+            value={values.base}
+            onChange={(base) => updateCharacteristic(stat, { base })}
+          />
+        ) : (
+          <PlainButton
+            className={s.correctBase}
+            aria-label={`Popraw bazę ${stat}: ${values.base}`}
+            onClick={() => setEditingBase(true)}
+          >
+            <LockKeyhole size={13} aria-hidden />
+            <b>{values.base}</b>
+            <small>Popraw</small>
+          </PlainButton>
+        )}
       </div>
 
       <div className={ed.line}>
@@ -114,7 +130,9 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
       </div>
 
       <div className={ed.line}>
-        <span>Ekwipunek</span>
+        <span>
+          Ekwipunek<small>Suma wpisana ręcznie</small>
+        </span>
         <NumberStepper
           label={`${stat} ekwipunek`}
           value={values.equipment}
