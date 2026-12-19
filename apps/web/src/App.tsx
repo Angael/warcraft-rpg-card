@@ -5,7 +5,6 @@
  * every route so they never remount between sections.
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
  */
-import { FloatingHelpers } from "@/components/helpers/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { OwnerBanner } from "@/components/shell/OwnerBanner";
@@ -81,16 +80,12 @@ function AppFrame() {
   const location = useLocation();
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const isSheetRoute = SHEET_PATHS.includes(location.pathname);
-  const showHelpers = isSheetRoute && isCreated;
+  const onSheet = isSheetRoute && isCreated;
   const isWikiRoute = location.pathname.startsWith("/wiki");
   useDocumentTitle(ROUTE_TITLES[location.pathname], !isWikiRoute);
 
   return (
-    <div
-      className={classes.pageBg}
-      data-has-helpers={showHelpers}
-      data-has-tabbar={isCreated && location.pathname !== "/create"}
-    >
+    <div className={classes.pageBg} data-has-tabbar={onSheet}>
       <div className={classes.rootShell}>
         <AppTopBar />
         <OwnerBanner />
@@ -149,7 +144,6 @@ function AppFrame() {
         </Routes>
 
         <NoteEditorModal />
-        {showHelpers ? <FloatingHelpers /> : null}
         <QuickFindHost />
         <UpdateBanner />
       </div>

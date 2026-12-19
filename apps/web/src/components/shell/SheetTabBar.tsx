@@ -1,9 +1,8 @@
 /**
  * Why: on tablets/phones the sheet tabs don't fit the top bar (they used to scroll sideways, hiding half of
  * them). A fixed bottom tab bar keeps every tab visible and in thumb reach, the standard mobile pattern.
- * Use in: AppTopBar, ≤992px, every route once a character exists (not the wizard), so the sheet stays one tap
- * away from the wiki and the character list. Desktop keeps the tabs in the top bar.
- * Keep out: non-sheet destinations (handbook, character list stay in the top bar).
+ * Use in: AppTopBar, ≤992px, on the sheet. Desktop keeps the tabs in the top bar.
+ * Keep out: non-sheet destinations (AppMenu).
  */
 import {
   Backpack,
@@ -13,6 +12,7 @@ import {
   ScrollText,
   Shield,
   Sparkles,
+  Users,
 } from "lucide-react";
 import { NavLink } from "react-router";
 import classes from "./SheetTabBar.module.css";
@@ -27,19 +27,30 @@ const ICONS: Record<string, LucideIcon> = {
   [TAB_TO_PATH.alchemy]: FlaskConical,
 };
 
+export interface SheetTab {
+  path: string;
+  label: string;
+  short?: string;
+  /** Of a tab outside the sheet. */
+  icon?: LucideIcon;
+  /** Active only at exactly this address. */
+  end?: boolean;
+}
+
 export function SheetTabBar({
   tabs,
-}: {
-  tabs: ReadonlyArray<{ path: string; label: string; short?: string }>;
-}) {
+  label,
+}: { tabs: readonly SheetTab[]; label: string }) {
   return (
-    <nav className={classes.bar} aria-label="Zakładki karty">
+    <nav className={classes.bar} data-bottom-bar aria-label={label}>
       {tabs.map((tab) => {
-        const Icon = ICONS[tab.path] ?? ScrollText;
+        // The party, to a player and to their GM.
+        const Icon = tab.icon ?? ICONS[tab.path] ?? Users;
         return (
           <NavLink
             key={tab.path}
             to={tab.path}
+            end={tab.end}
             className={({ isActive }) =>
               [classes.tab, isActive ? classes.tabActive : ""].join(" ")
             }

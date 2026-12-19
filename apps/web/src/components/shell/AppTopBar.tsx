@@ -1,41 +1,39 @@
 /**
- * Why: the one top bar for every route (character list, sheet, wiki, wizard), mounted once in App so it never
- * remounts between sections. Left: Home (`/`, the character list) + the active character. Middle: sheet tabs +
- * handbook link. Right: quick find (icon button; labelled on wide screens). Always a single row, Home always
- * visible. The character is always a dropdown (CharacterSwitcher): its actions (export, switch, account) are
- * rare, so they stay one tap away and never take over the screen.
- * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), shown on every route once a
- * character exists (wiki, `/` too) so the sheet is always one tap away, like the desktop top-bar tabs. On the
- * sheet itself the bar also gains a second row, the ResourceStrip (health/energy/stamina; tap opens the sidebar bottom sheet in SheetView).
+ * The shared app bar shows local navigation, sheet tools, search and the global portrait menu.
+ * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), the character's name takes their place and the bar gains a second row, the
+ * ResourceStrip (health/energy/stamina; tap opens the sidebar bottom sheet in SheetView).
  * Also publishes `--app-sticky-top` (bar bottom edge + its margin) so sticky elements sit right under it
  * without shifting when they start sticking.
+ * On the sheet the right side also holds the "Helpery" button (HelpersButton), on every width.
  * Use in: App only.
  * Keep out: handbook imports (initial bundle) and per-page actions.
  */
+import { HelpersButton } from "@/components/helpers/HelpersButton";
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
+import { Tooltip, cx } from "@/ui";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import { BookOpen, House } from "lucide-react";
+import { ScrollText } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { NavLink, useLocation } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
+import { AppMenu } from "./AppMenu";
 import classes from "./AppTopBar.module.css";
-import { CharacterSwitcher } from "./CharacterChip";
 import { ResourceStrip } from "./ResourceStrip";
-import { SheetTabBar } from "./SheetTabBar";
+import { type SheetTab, SheetTabBar } from "./SheetTabBar";
 
 const SHEET_TABS = [
   { path: TAB_TO_PATH.info, label: "Informacje", short: "Info" },
-  { path: TAB_TO_PATH.combat, label: "Statystyki" },
+  { path: TAB_TO_PATH.combat, label: "Statystyki", short: "Staty" },
   { path: TAB_TO_PATH.class, label: "Klasa" },
-  { path: TAB_TO_PATH.equipment, label: "Ekwipunek" },
+  { path: TAB_TO_PATH.equipment, label: "Ekwipunek", short: "Ekw." },
   { path: TAB_TO_PATH.abilities, label: "Zdolności" },
 ] as const;
 
-const navClass = ({ isActive }: { isActive: boolean }) =>
-  [classes.navLink, isActive ? classes.navLinkActive : ""].join(" ");
+/** Places with a name instead of tabs. */
+const PLACES = [{ path: "/wiki", label: "Podręcznik" }] as const;
 
 /** Keeps `--app-sticky-top` on <html> equal to the bar's sticky bottom edge plus its margin, i.e. exactly where
  * the content below it starts, so sticky siblings never jump when they engage. */
@@ -64,73 +62,88 @@ function useStickyOffset(ref: React.RefObject<HTMLElement | null>) {
 }
 
 export function AppTopBar() {
-  const location = useLocation();
+  const { pathname } = useLocation();
   const isCreated = useCharacterStore((state) => state.character.isCreated);
+  const characterName = useCharacterStore((state) => state.character.name);
   const hasAlchemy = useCharacterStore((state) =>
     hasAlchemySchoolAccess(state.character),
   );
   const setSheetOpen = useUiStore((state) => state.setSidebarSheetOpen);
   const isMobile = useMediaQuery("(max-width: 992px)");
-  const wideSearch = useMediaQuery("(min-width: 1440px)");
+  const wideSearch = useMediaQuery("(min-width: 1200px)");
   const ref = useRef<HTMLElement>(null);
   useStickyOffset(ref);
 
-  // Any navigation (tab link, chip menu, search result) or growing past tablet width closes the bottom sheet.
+  // Any navigation (tab link, menu, search result) or growing past tablet width closes the bottom sheet.
   // biome-ignore lint/correctness/useExhaustiveDependencies: location/viewport change is the trigger
   useEffect(() => {
     setSheetOpen(false);
-  }, [location.pathname, isMobile, setSheetOpen]);
+  }, [pathname, isMobile, setSheetOpen]);
 
-  const onSheet = isCreated && SHEET_PATHS.includes(location.pathname);
-  const showTabBar = isCreated && location.pathname !== "/create";
-  const tabs = hasAlchemy
-    ? [...SHEET_TABS, { path: TAB_TO_PATH.alchemy, label: "Alchemia" }]
-    : SHEET_TABS;
-
+  const onSheet = isCreated && SHEET_PATHS.includes(pathname);
+  const place = PLACES.find(
+    ({ path }) => pathname === path || pathname.startsWith(`${path}/`),
+  );
+  const sheetTabs = [
+    ...SHEET_TABS,
+    ...(hasAlchemy ? [{ path: TAB_TO_PATH.alchemy, label: "Alchemia" }] : []),
+  ];
+  const tabs: SheetTab[] = onSheet ? sheetTabs : [];
   return (
     <>
       <header ref={ref} className={classes.bar}>
-        <div className={classes.lead}>
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              [
-                classes.navLink,
-                classes.homeLink,
-                isActive ? classes.navLinkActive : "",
-              ].join(" ")
-            }
-            aria-label="Postacie"
-            title="Postacie"
-          >
-            <House size={17} />
-          </NavLink>
-          <CharacterSwitcher />
-        </div>
+        <Tooltip label="Strona główna">
+          <Link to="/" className={classes.home} aria-label="Strona główna">
+            <img src="/warcraft-favicon.png" alt="" width={34} height={34} />
+          </Link>
+        </Tooltip>
 
         <nav className={classes.nav} aria-label="Nawigacja">
-          {isCreated && !isMobile
-            ? tabs.map((tab) => (
-                <NavLink key={tab.path} to={tab.path} className={navClass}>
+          {onSheet && isMobile ? (
+            <Link to={TAB_TO_PATH.info} className={classes.place}>
+              {characterName || "Nowy Bohater"}
+            </Link>
+          ) : null}
+          {place && !onSheet ? (
+            <Link to={place.path} className={classes.place}>
+              {place.label}
+            </Link>
+          ) : null}
+          {isMobile
+            ? null
+            : tabs.map((tab) => (
+                <NavLink
+                  key={tab.path}
+                  to={tab.path}
+                  end={tab.end}
+                  className={({ isActive }) =>
+                    cx(classes.tab, isActive && classes.tabActive)
+                  }
+                >
                   {tab.label}
                 </NavLink>
-              ))
-            : null}
-          {isCreated && !isMobile ? (
-            <span className={classes.navSep} aria-hidden />
-          ) : null}
-          <NavLink to="/wiki" className={navClass} aria-label="Podręcznik">
-            <BookOpen size={15} />
-            <span className={classes.wikiLabel}>Podręcznik</span>
-          </NavLink>
+              ))}
         </nav>
 
-        <QuickFindTrigger
-          compact={!wideSearch}
-          label="Szukaj…"
-          className={wideSearch ? classes.search : classes.searchIcon}
-        />
+        <div className={classes.tools}>
+          {isCreated && !onSheet && pathname !== "/create" ? (
+            <Link
+              to={TAB_TO_PATH.info}
+              className={classes.sheetLink}
+              aria-label="Karta postaci"
+            >
+              <ScrollText size={17} />
+              <span className={classes.sheetLinkLabel}>Karta postaci</span>
+            </Link>
+          ) : null}
+          {onSheet ? <HelpersButton /> : null}
+          <QuickFindTrigger
+            compact={!wideSearch}
+            label="Szukaj…"
+            className={wideSearch ? classes.search : classes.searchIcon}
+          />
+          <AppMenu />
+        </div>
 
         {isMobile ? (
           <div
@@ -146,7 +159,9 @@ export function AppTopBar() {
         ) : null}
       </header>
 
-      {isMobile && showTabBar ? <SheetTabBar tabs={tabs} /> : null}
+      {isMobile && tabs.length ? (
+        <SheetTabBar tabs={tabs} label="Zakładki karty" />
+      ) : null}
     </>
   );
 }

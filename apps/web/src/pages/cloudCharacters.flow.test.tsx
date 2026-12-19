@@ -62,7 +62,7 @@ it("opens, restores and switches cloud characters", async () => {
   const menu = await findMenu("sali");
   await user.click(menu);
   expect(menu.getAttribute("aria-expanded")).toBe("true");
-  await user.click(await screen.findByRole("menuitem", { name: /zhaara/ }));
+  await user.click(await screen.findByRole("menuitem", { name: /^zhaara/ }));
   await waitFor(() => expect(window.location.pathname).toBe("/info"));
   await findMenu("zhaara");
 });
