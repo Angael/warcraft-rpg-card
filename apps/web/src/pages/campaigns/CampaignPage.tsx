@@ -4,8 +4,10 @@
  * the table.
  * The GM starts and ends combat, passes turns, edits resources, prepares creatures, gives statuses and can
  * look at the page as players see it; a player ends their own turn and sets their own initiative.
- * Players also get everything the GM has shown them ("Na stole"), with or without a fight: above the order between
- * fights, under it during one; `/campaigns/:id/materials/:noteId` is the same page with that thing open. The GM gets the
+ * To a player this is the "Kampania" tab of their sheet. They also get everything the GM has shown them ("Na stole",
+ * ShownMaterials: the newest large, the rest as a gallery), with or without a fight: above the order between fights,
+ * under it during one. It is the one place for them (battle mode has none); `/campaigns/:id/materials/:noteId` is the
+ * same page with that thing open, where the card about something new (NewHandout) leads. The GM gets the
  * board in two parts: "na stole" (the order of play, then the materials the players see) and one "Pod stołem" panel
  * (hidden creatures, then hidden materials); materials are dragged between the two (TableBoard, portaled into GmBoard).
  * To the GM that address is their notes (GmNotes).
@@ -24,8 +26,8 @@ import { type BoardRowProps, GmBoard } from "@/campaign/components/GmBoard";
 import { NumberField } from "@/campaign/components/InlineField";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
 import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
-import { HandoutGallery } from "@/campaign/notes/components/HandoutGallery";
 import { HandoutViewer } from "@/campaign/notes/components/HandoutViewer";
+import { ShownMaterials } from "@/campaign/notes/components/ShownMaterials";
 import { TableBoard } from "@/campaign/notes/components/TableBoard";
 import { notePath } from "@/campaign/notes/noteActions";
 import { editNotes, useCampaignNotes } from "@/campaign/notes/notesStore";
@@ -343,6 +345,8 @@ function CampaignContent({
         />
       ) : participants.length ? (
         <div className={s.order}>
+          {/* Between fights the list is the party; in one it is the order of play. */}
+          {combat === null ? <Title order={2}>Drużyna</Title> : null}
           <ol className={s.orderList} aria-label="Kolejność">
             {participants.map((participant) => renderParticipant(participant))}
           </ol>
@@ -380,31 +384,28 @@ function CampaignContent({
   );
 }
 
-/** Everything the GM has shown, newest first. */
+/** Everything the GM has shown, newest first: the newest large, the rest as a gallery. */
 function Handouts({
   campaignId,
+  gmName,
   notes,
   openId,
   onOpen,
 }: {
   campaignId: string;
+  gmName: string;
   notes: CampaignNote[];
   openId: string | null;
   onOpen: (id: string | null) => void;
 }) {
   return (
     <>
-      {notes.length ? (
-        <section className={s.handouts}>
-          <Title order={2}>Na stole</Title>
-          <HandoutGallery
-            campaignId={campaignId}
-            notes={notes}
-            label="Materiały od mistrza gry"
-            onOpen={({ id }) => onOpen(id)}
-          />
-        </section>
-      ) : null}
+      <ShownMaterials
+        campaignId={campaignId}
+        gmName={gmName}
+        notes={notes}
+        onOpen={({ id }) => onOpen(id)}
+      />
       <HandoutViewer
         campaignId={campaignId}
         notes={notes}
@@ -495,6 +496,7 @@ function CampaignScreen({
           ) : (
             <Handouts
               campaignId={view.id}
+              gmName={view.gmName}
               notes={isGm ? notesForPlayers(notes) : notes}
               openId={isGm ? previewNoteId : noteId}
               onOpen={

@@ -7,6 +7,8 @@ import {
   bench,
   button,
   campaignName,
+  dock,
+  dockQueue,
   joinCampaign,
   row,
   sali,
@@ -129,11 +131,19 @@ test("a GM runs a fight for two players", async ({
   await player.goto("/wiki");
   await player.getByRole("link", { name: "Tura: Ork" }).click();
   await expect(player).toHaveURL(/\/battle$/);
-  // Battle mode has the whole fight: the order with the active one first, the player's statuses, their turn.
-  const fight = player.getByRole("region", { name: "Walka" });
-  await expectOrder(table(player), ["Ork", sali, zhaara]);
+  // The dock has the fight: whose turn, the round, the order with the active one first (unfolded), their turn.
+  // Battle mode keeps the player's own statuses.
+  const fight = dock(player);
+  const mine = player.getByRole("region", { name: "Twoje statusy" });
+  await expect(player.getByRole("button", { name: /^Użyj/ })).toHaveCount(0);
+  await button(fight, "Pokaż kolejność").click();
+  await expect(dockQueue(player)).toBeVisible();
+  await button(fight, "Zwiń kolejność").click();
+  await expect(dockQueue(player)).toHaveCount(0);
+  await button(fight, "Pokaż kolejność").click();
+  await expectOrder(dockQueue(player), ["Ork", sali, zhaara]);
   await expect(fight).toContainText("Runda 1, potem ty");
-  await expect(fight).toContainText("Ogłuszenie");
+  await expect(mine).toContainText("Ogłuszenie");
   await gm.getByRole("button", { name: "Zakończ turę" }).click();
   await expect(fight).toContainText("Twoja tura");
   await player.screenshot({
@@ -141,7 +151,7 @@ test("a GM runs a fight for two players", async ({
     path: testInfo.outputPath("fight.png"),
   });
   await fight.getByRole("button", { name: "Zakończ turę" }).click();
-  await expect(fight).toContainText("Minęło: Ogłuszenie");
+  await expect(mine).toContainText("Minęło: Ogłuszenie");
   await button(player, `${zhaara}: pokaż kartę`).click();
   await expect(player.getByRole("dialog", { name: zhaara })).toBeVisible();
   await player.keyboard.press("Escape");
@@ -480,13 +490,16 @@ test("the GM corrects the round without touching statuses", async ({
   await gm.getByRole("textbox", { name: "Runda" }).click();
   await gm.keyboard.type("5");
   await gm.keyboard.press("Enter");
-  await expect(player.getByText("Runda 5", { exact: true })).toBeVisible();
+  await expect(
+    player.getByRole("main").getByText("Runda 5", { exact: true }),
+  ).toBeVisible();
+  await expect(dock(player)).toContainText("Runda 5");
   await expect(status).toHaveText(before ?? "");
 });
 
 test("a player who renames their character keeps their seat", async ({
   campaign: { gm, player },
-}) => {
+}, testInfo) => {
   const renamed = "Sali Nowa";
   await player.goto("/info");
   await button(player, "Edytuj postać").click();
@@ -499,9 +512,9 @@ test("a player who renames their character keeps their seat", async ({
   await expect(player.getByRole("heading", { name: renamed })).toBeVisible();
   await button(gm, "Rozpocznij walkę").click();
   // Their app still knows the seat is theirs: the only one at the table, so it is their turn.
-  await expect(
-    player.getByRole("button", { name: /^Twoja tura/ }).first(),
-  ).toBeVisible();
+  await expect(dock(player)).toContainText("Twoja tura");
+  if (testInfo.project.name === "desktop")
+    await expect(button(player, "Przejdź do Trybu Walki")).toBeVisible();
   const saves = await (await player.request.get("/api/characters")).json();
   expect(saves).toHaveLength(1);
 });
@@ -595,9 +608,9 @@ test("a signed-out player joins with the character from their browser", async ({
   });
   await joinCampaign(page, invite, zhaara);
   await expectOrder(table(gm), [sali, zhaara]);
-  // The character stays open: their party is a tab of their sheet.
+  // The character stays open: their campaign is a tab of their sheet.
   await page.goto("/info");
-  await page.getByRole("link", { name: "Drużyna", exact: true }).click();
+  await page.getByRole("link", { name: "Kampania", exact: true }).click();
   await expectOrder(table(page), [sali, zhaara]);
   await context.close();
 });

@@ -1,213 +1,38 @@
+/* A small block: a label row and the player's own statuses. */
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px 12px;
+  gap: 8px;
+  padding: 10px 14px 12px;
   border: 1px solid var(--border);
   border-radius: var(--r-card);
   background: var(--bg-panel);
   box-shadow: var(--shadow-card);
   color: var(--text);
-  transition: background-color var(--dur-med) ease, border-color var(--dur-med)
-    ease;
-}
-.panel[data-my-turn] {
-  border-color: var(--accent-6);
-  background: color-mix(in srgb, var(--accent-5) 16%, var(--bg-solid));
 }
 
 .head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 36px;
+  gap: 4px 12px;
+  min-height: 32px;
 }
-.turn {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 12px;
-  min-width: 0;
-}
-.heading {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.25;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 100%;
-}
-.hint,
-.round {
+
+.initiative {
   color: var(--text-muted);
-}
-.side {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-left: auto;
-}
-.round {
   font-weight: 600;
   white-space: nowrap;
 }
+
 .failed {
   color: var(--tone-danger);
   font-size: var(--fs-sm);
 }
 
-/* Who plays now stands first; the rest wait behind them. */
-.queue {
-  position: relative;
-  flex: 1 1 480px;
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  min-width: 0;
-  margin: 0 -16px;
-  /* Room for the ring of the one on turn. */
-  padding: 4px 16px;
-  list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.item {
-  --face: 48px;
-  flex: none;
-  width: 72px;
-}
-.open {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  width: 100%;
-  border-radius: 12px;
-}
-.open:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-.face {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 60px;
-}
-.face > :first-child {
-  width: var(--face);
-  height: var(--face);
-  transition: width var(--dur-med) var(--ease-out), height var(--dur-med)
-    var(--ease-out);
-}
-.item[data-active] {
-  --face: 60px;
-  width: 84px;
-}
-.item[data-active] .face > :first-child {
-  border-color: var(--bg-solid);
-  box-shadow: 0 0 0 2px var(--accent-6);
-}
-button.open:hover .name {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* One diamond per status, in its colour; the names are in the tooltip. */
-.gems {
-  position: absolute;
-  bottom: 1px;
-  left: 50%;
-  display: flex;
-  gap: 5px;
-  translate: -50% 0;
-}
-.gems i {
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid var(--bg-solid);
-  border-radius: 2px;
-  background: var(--gem);
-  rotate: 45deg;
-}
-
-.health {
-  width: 48px;
-  height: 4px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--tone-danger) 18%, transparent);
-}
-.health i {
-  display: block;
-  height: 100%;
-  background: var(--tone-danger);
-  transition: width var(--dur-med) var(--ease-out);
-}
-
-/* Keeps names on one line with those that have a bar. */
-.noHealth {
-  height: 4px;
-}
-
-.name {
-  max-width: 100%;
-  overflow: hidden;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.item[data-active] .name {
-  font-weight: 800;
-}
-
-/* The line where the next round begins, with its number. */
-.break {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  height: 60px;
-  padding-inline: 6px;
-  color: var(--text-muted);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-}
-.break::before,
-.break::after {
-  content: "";
-  flex: 1;
-  width: 1px;
-  background: var(--border-strong);
-}
-
-/* The player's own statuses stand beside the queue, under it when there is no room. */
-.body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 24px;
-}
 .mine {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
-}
-
-@media (max-width: 560px) {
-  .turn {
-    flex-direction: column;
-  }
-}
-@media (max-width: 480px) {
-  .queue {
-    gap: 2px;
-  }
 }

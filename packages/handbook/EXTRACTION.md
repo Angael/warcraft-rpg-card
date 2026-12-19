@@ -19,7 +19,7 @@ under `packages/handbook/content/`. Read `FORMAT.md`, `src/content.ts`, and `src
 5. Skip only: page footers `Strona | N`, empty pages, and the legal notice header/footer.
 6. Pages: `page` = page where the heading is; `pageEnd` only when the entry continues to later pages.
 7. If something can't be placed, record the excerpt in the relevant range’s `leftovers` in `meta.ts` with the page and a short reason. Better leftovers than lost text.
-8. Valid JSON only (escape `"` inside strings as `\"`; Polish quotes „ ” can stay as-is).
+8. Edit typed TypeScript modules following `FORMAT.md`. Preserve existing IDs and choice keys.
 
 ## IDs (deterministic — follow exactly)
 `slug(x)` = lowercase, Polish letters → ascii (ą→a ć→c ę→e ł→l ń→n ó→o ś→s ź→z ż→z), every run of other non `[a-z0-9]` chars → `_`, trim `_`.
@@ -62,5 +62,5 @@ If two ids would collide in the handbook, append `_2`, `_3`.
 
 ## Done criteria
 Run `node packages/handbook/scripts/validate.ts <chunkId>` and fix until it prints 0 errors for your chunk
-(coverage ≥ 90% of words per page), then regenerate the indexes as described in `FORMAT.md`.
+(coverage ≥ 90% of words per page), then run `pnpm validate:handbook` and `pnpm test`. Register new modules in `content/index.ts`. Catalog indexes are computed at import.
 Report the page range, edited domain files, entry count, validator summary, and any unresolved questions.

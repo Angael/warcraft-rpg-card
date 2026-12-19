@@ -2,7 +2,7 @@
  * Why: notes, pictures and files laid out on the table: pictures keep their shape, texts look like sheets of paper. To the
  * players it is everything the GM has shown them; the GM gets the same tiles with an eye to show or hide each.
  * With `isDraggable` (inside TableBoard's DndContext) each tile can be dragged; `size="small"` is the strip under the table.
- * Use in: the party page (players), the GM's notes, TableBoard. Keep out: opening them (callers: HandoutViewer or
+ * Use in: the Kampania page (ShownMaterials), the GM's notes, TableBoard. Keep out: opening them (callers: HandoutViewer or
  * navigation) and what a drop does (TableBoard).
  */
 import { PlainButton, Tooltip, cx } from "@/ui";
