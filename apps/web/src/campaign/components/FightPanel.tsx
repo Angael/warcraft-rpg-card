@@ -1,7 +1,8 @@
 /**
  * Why: the player's own part of the fight in battle mode: their statuses, spelled out. What the GM has shown is on
  * the Kampania page (CampaignPage), not here. Whose turn it is, the order of play, the round, the turn time and "Zakończ turę" are in the
- * TurnDock, on every page, so they are not repeated here. Between fights the same block takes the player's
+ * TurnDock, on every page, so they are not repeated here. Without statuses there is nothing to say, so there is no
+ * block at all; one that has just run out stays until the end of the player's next turn. Between fights the same block takes the player's
  * initiative for the next one.
  * Use in: BattleTab (`FightPanel`, wired to the open character's campaign); `FightPanelView` is the store-free view.
  * Keep out: what the TurnDock shows, GM controls (CampaignPage) and the player's own resources (sidebar).
@@ -34,6 +35,8 @@ export function FightPanelView({
   const [failed, setFailed] = useState(false);
   const inFight = turnStateOf(view, me.id) !== null;
   const hasStatuses = me.statuses.length > 0 || me.ended.length > 0;
+
+  if (inFight && !hasStatuses) return null;
 
   const send = async (action: CampaignAction) =>
     setFailed(!(await onSend(action)));
@@ -79,10 +82,6 @@ export function FightPanelView({
           ))}
           <EndedStatuses names={me.ended} />
         </div>
-      ) : inFight ? (
-        <Text size="sm" color="muted">
-          Brak statusów.
-        </Text>
       ) : null}
     </section>
   );

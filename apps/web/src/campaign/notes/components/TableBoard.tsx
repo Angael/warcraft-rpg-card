@@ -3,7 +3,7 @@ import { ghostAtPointer } from "@/lib/dragGhost";
  * Why: the GM's table of materials: what lies on the table (the players see it) and what waits under it. A tile dragged
  * from under the table onto it is shown to the players (a picture with its drawing), dragged back it is hidden again. The
  * eye on every tile does the same by click or keyboard.
- * With `slots` the two zones are portaled into places on the GM's board (on the table / in the "Pod stołem" panel): the
+ * With `slots` the two zones are portaled into places on the GM's board (on the table / in the "Ekran mistrza" panel): the
  * DOM is there, the drag context stays this one, apart from the board's own.
  * Use in: the GM's table page (`compact`: a strip under the table) and the GM's notes overview. Keep out: what an edit
  * does (callers pass `onShare`, which sends a `share` NoteEdit) and what players get (`notesForPlayers`).
@@ -147,7 +147,7 @@ export function TableBoard({
       hint={
         onTable.length
           ? "Gracze to widzą"
-          : "Przeciągnij tu coś spod stołu, a gracze to zobaczą"
+          : "Przeciągnij tu materiał, żeby pokazać go graczom"
       }
       icon={<Eye size={18} />}
       from={from}
@@ -172,7 +172,7 @@ export function TableBoard({
       className={slots ? s.inPanel : undefined}
       zone="under"
       title={
-        slots ? "Materiały" : compact ? "Materiały pod stołem" : "Pod stołem"
+        slots ? "Materiały" : compact ? "Materiały za ekranem" : "Ekran mistrza"
       }
       hint={
         under.length
@@ -188,7 +188,7 @@ export function TableBoard({
         <HandoutGallery
           campaignId={campaignId}
           notes={under}
-          label="Materiały pod stołem"
+          label="Materiały za ekranem"
           onOpen={onOpen}
           onShare={share}
           isDraggable

@@ -7,30 +7,29 @@ import {
   newNpcId,
 } from "@wrpg/campaign";
 import { useState } from "react";
+import { addCreature } from "../addCreature";
 import {
   MOCK_BENCHED_NPC,
   MOCK_CHARACTER_ID,
   MOCK_CHARACTER_PARTICIPANT,
   MOCK_NPC,
 } from "../mockCampaign";
-import { useCreatureTemplate } from "../useCreatureTemplate";
 import { GmBoard } from "./GmBoard";
 import { ParticipantRow } from "./ParticipantRow";
 
 const noop = () => {};
 const character = createMockCharacter();
 
-/** Drag by the handle, use the eye, clone, or fill in the empty row: it all really happens. */
+/** Drag by the handle, use the eye and "⋯", or add a few: it all really happens. */
 function Board({ initial }: { initial: CampaignState }) {
   const [state, setState] = useState(initial);
   const send = (action: CampaignAction) =>
     setState((current) =>
       applyAction(current, action, () => crypto.randomUUID()),
     );
-  const { template, fill } = useCreatureTemplate(state, send);
   return (
     <GmBoard
-      template={template}
+      onAdd={addCreature(state, send)}
       table={state.participants}
       bench={state.bench}
       inCombat={state.combat !== null}
@@ -52,7 +51,7 @@ function Board({ initial }: { initial: CampaignState }) {
           isGm
           combat={state.combat !== null}
           isActive={state.combat?.activeId === participant.id}
-          onSend={row.isTemplate ? fill : send}
+          onSend={send}
           onClone={() =>
             send({
               type: "cloneNpc",

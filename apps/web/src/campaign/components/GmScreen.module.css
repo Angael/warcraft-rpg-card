@@ -1,0 +1,293 @@
+/* A folding screen of four panels: the creases are part of the surface, the glow comes from behind its top edge. */
+.screen {
+  --fold: 25%;
+  position: fixed;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--accent-5) 45%, black);
+  border-bottom: 0;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent-3) 9%, transparent),
+      transparent 5%,
+      transparent 62%,
+      color-mix(in srgb, black 46%, transparent)
+    )
+    0 0 / var(--fold) 100%,
+    radial-gradient(
+      120% 130% at 50% 0%,
+      color-mix(in srgb, var(--accent-9) 42%, black) 0%,
+      color-mix(in srgb, var(--accent-9) 17%, black) 46%,
+      color-mix(in srgb, var(--accent-9) 8%, black) 100%
+    );
+  box-shadow: 0 -14px 44px color-mix(in srgb, black 34%, transparent), 0 -2px
+    26px color-mix(in srgb, var(--accent-5) 26%, transparent), inset 0 1px 0
+    color-mix(in srgb, var(--accent-3) 60%, transparent);
+  transition: box-shadow 280ms var(--ease-out), border-color 200ms
+    var(--ease-out);
+}
+.screen[data-target] {
+  border-color: var(--accent-4);
+  box-shadow: 0 -14px 44px color-mix(in srgb, black 34%, transparent), 0 -4px
+    46px color-mix(in srgb, var(--accent-5) 62%, transparent), inset 0 1px 0
+    var(--accent-2);
+}
+
+.screen ::selection {
+  background: var(--accent-8);
+  color: var(--text-on-tone);
+}
+
+.embers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.screen:not([data-open]) .embers {
+  display: none;
+}
+
+/* ---------- The title folds and unfolds it ---------- */
+.heading {
+  position: relative;
+  margin: 0;
+  font: inherit;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 16px 8px 12px;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  text-align: left;
+  color: var(--text-muted);
+  transition: background-color 160ms var(--ease-out);
+}
+.head:hover {
+  background: var(--bg-hover);
+}
+.head:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.titles {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  min-width: 0;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--accent-5) 70%, transparent);
+}
+.note {
+  font-size: var(--fs-sm);
+}
+.chevron {
+  flex: none;
+  transition: rotate 260ms var(--ease-out);
+}
+.screen:not([data-open]) .chevron {
+  rotate: 180deg;
+}
+
+.ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-6) 42%, transparent),
+    transparent 70%
+  );
+}
+.runes {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--accent-4);
+  transition: rotate 900ms var(--ease-out), filter 200ms var(--ease-out);
+  filter: drop-shadow(
+    0 0 4px color-mix(in srgb, var(--accent-5) 80%, transparent)
+  );
+}
+.screen[data-open] .runes {
+  rotate: 90deg;
+}
+.screen[data-target] .runes {
+  rotate: 210deg;
+  stroke: var(--accent-2);
+}
+.rim {
+  stroke-width: 0.8;
+  opacity: 0.6;
+}
+.ticks {
+  stroke-width: 4;
+  stroke-dasharray: 0.7 1.3 0.7 1.3 0.7 5.3;
+}
+.count {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--text);
+  animation: stamp 380ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.9;
+    filter: blur(4px);
+  }
+}
+
+/* ---------- Opens by growing its row from 0 to the body's height ---------- */
+.bodyFrame {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.screen[data-open] .bodyFrame {
+  grid-template-rows: 1fr;
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 200ms var(--ease-out), translate 320ms
+    cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.screen[data-open] .inner {
+  opacity: 1;
+  translate: none;
+}
+/* The size container of the rows in it. flow-root: the first row's gap stays inside. */
+.body {
+  --gap: 6px;
+  /* Rows cover the creases, or they would look cut. */
+  --bg-inset-2: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--accent-5) 8%, var(--bg-solid)) 90%,
+    transparent
+  );
+  container: order / inline-size;
+  display: flow-root;
+  min-height: 0;
+  /* A low screen (a tablet on its side) keeps room for the table. */
+  max-height: max(150px, min(38dvh, 100dvh - 560px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 12px;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ---------- Adding: on the bottom edge, so a button never moves from under the pointer ---------- */
+.adders {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+.add {
+  --kind-tone: var(--tone-danger);
+  flex: 0 1 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--kind-tone) 42%, transparent);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--kind-tone) 13%, var(--bg-solid));
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text);
+  touch-action: manipulation;
+  transition: background-color 120ms var(--ease-out), scale 120ms
+    var(--ease-out);
+}
+.add[data-kind="npc"] {
+  --kind-tone: var(--tone-info);
+}
+.add[data-kind="ally"] {
+  --kind-tone: var(--tone-success);
+}
+.add:hover {
+  background: color-mix(in srgb, var(--kind-tone) 26%, var(--bg-solid));
+}
+.add:active {
+  scale: 0.97;
+}
+.add:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.add[aria-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.plus {
+  flex: none;
+  margin-right: -3px;
+  color: var(--text-muted);
+}
+.addIcon {
+  flex: none;
+  color: color-mix(in srgb, var(--kind-tone) 75%, var(--text));
+}
+
+@media (max-width: 700px) {
+  .screen {
+    --fold: 50%;
+  }
+  .head {
+    padding-block: 7px;
+  }
+  .titles {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .add {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .bodyFrame,
+  .inner,
+  .runes,
+  .chevron,
+  .count,
+  .add {
+    animation: none;
+    transition: none;
+  }
+}

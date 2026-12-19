@@ -62,3 +62,14 @@
   display: flex;
   justify-content: space-between;
 }
+
+/* What the status does, above the turns. */
+.rule {
+  margin: 0;
+  max-height: 9.5em;
+  overflow-y: auto;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  white-space: pre-line;
+  color: var(--text-secondary);
+}

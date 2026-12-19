@@ -1,9 +1,11 @@
 /**
- * Why: one status on a participant, the same everywhere: a diamond in its colour, the name and the turns
- * left, with the GM's note and the handbook rule on hover, so nobody has to look up what a stun does.
- * Use in: ParticipantRow and FightPanel. `editor` (GM) wraps the mark's button in its editor (StatusPopover).
+ * Why: one status on a participant, the same everywhere: a small plate in its colour with the name and the turns
+ * gone, like a buff under a unit frame. Hover, focus or tap explains it with the GM's note and the handbook rule, so
+ * nobody has to look up what a stun does. For the GM a click opens the same text with the turns to change.
+ * Use in: ParticipantRow, FightPanel and the sidebar. `editor` (GM) wraps the mark's button in its editor
+ * (StatusPopover). `StatusName` is the bare name in its colour, for lists of statuses to pick from.
  */
-import { PlainButton, type Tone, Tooltip, toneVar } from "@/ui";
+import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
 import type { CampaignStatus } from "@wrpg/campaign";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { statusProgress, statusRule, turnsLabel } from "../statuses";
@@ -12,15 +14,34 @@ import s from "./StatusMark.module.css";
 const toneStyle = (tone: Tone) =>
   ({ "--mark-tone": toneVar(tone) }) as CSSProperties;
 
-/** A condition the app works out itself (no turns, nothing to edit). */
-export function ConditionMark({
+/** The name with a diamond in its colour, on no plate. */
+export function StatusName({
   tone,
   children,
 }: { tone: Tone; children: ReactNode }) {
   return (
-    <span className={s.mark} style={toneStyle(tone)}>
+    <span className={s.name} style={toneStyle(tone)}>
       {children}
     </span>
+  );
+}
+
+/** Health at zero: worked out by the app, so there are no turns and nothing to edit. */
+export function UnconsciousMark() {
+  return (
+    <Tooltip
+      title="Nieprzytomność"
+      label="Zdrowie spadło do 0. Zniknie, gdy postać odzyska zdrowie."
+    >
+      <span
+        className={s.mark}
+        style={toneStyle("danger")}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard
+        tabIndex={0}
+      >
+        Nieprzytomność
+      </span>
+    </Tooltip>
   );
 }
 
@@ -38,7 +59,7 @@ export function StatusMark({
     status.turns === null ? undefined : `zostało: ${turnsLabel(status.turns)}`;
   const body = (
     <>
-      {status.name}
+      <span className={s.text}>{status.name}</span>
       {progress ? <span className={s.left}>{progress}</span> : null}
     </>
   );
@@ -74,7 +95,7 @@ export function StatusMark({
 /** Statuses that ran out at the end of the holder's last turn. */
 export function EndedStatuses({ names }: { names: readonly string[] }) {
   return names.map((name) => (
-    <span key={name} className={s.ended}>
+    <span key={name} className={cx(s.mark, s.ended)}>
       Minęło: {name}
     </span>
   ));

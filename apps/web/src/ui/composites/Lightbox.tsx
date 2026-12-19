@@ -19,7 +19,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../primitives";
 import s from "./Lightbox.module.css";
 import { ZoomButton, ZoomControls, ZoomStage } from "./ZoomStage";
-import { useZoom } from "./useZoom";
+import { type Zoom, useZoom } from "./useZoom";
 
 export type LightboxImage = {
   src: string;
@@ -51,7 +51,7 @@ function useIsFullscreen() {
   return isFullscreen;
 }
 
-type LightboxProps = {
+export type LightboxProps = {
   images: readonly LightboxImage[];
   index: number;
   onIndexChange: (index: number) => void;
@@ -62,7 +62,15 @@ type LightboxProps = {
   /** What can be done with the picture on screen: `ZoomButton`s beside the zoom controls. */
   actions?: ReactNode;
   /** Drawn over the picture on screen, in its pixels (ZoomStage `overlay`). */
-  overlay?: (scale: number) => ReactNode;
+  overlay?: (scale: number, quarterTurns: number) => ReactNode;
+  /** Lies over the frame, not zoomed (a map's scale, a hint). */
+  cover?: (zoom: Zoom) => ReactNode;
+  /** A bar of tools under the picture. */
+  toolbar?: (zoom: Zoom) => ReactNode;
+  /** The pointer works on the picture (drawing): no paging, and a click beside it does not close. */
+  isBusy?: boolean;
+  /** Gets every key first; true = handled. */
+  onKey?: (event: KeyboardEvent) => boolean;
 };
 
 export function Lightbox({ opened, ...props }: LightboxProps) {
@@ -79,6 +87,10 @@ function Viewer({
   title,
   actions,
   overlay,
+  cover,
+  toolbar,
+  isBusy = false,
+  onKey: onOwnKey,
   current,
 }: Omit<LightboxProps, "opened"> & { current: LightboxImage }) {
   const titleId = useId();
@@ -92,12 +104,13 @@ function Viewer({
   const { getFloatingProps } = useInteractions([role]);
   const count = images.length;
   const many = count > 1;
+  const canPage = many && !isBusy;
   const go = (d: number) => onIndexChange((index + d + count) % count);
   const zoom = useZoom({
     pictureKey: current.src,
     picture: current,
-    onSwipe: many ? go : undefined,
-    onClickBeside: onClose,
+    onSwipe: canPage ? go : undefined,
+    onClickBeside: isBusy ? undefined : onClose,
   });
 
   const isFullscreen = useIsFullscreen();
@@ -111,10 +124,14 @@ function Viewer({
   // Keys work anywhere while open (focus may sit on a filmstrip button).
   const onKey = useRef<(event: KeyboardEvent) => boolean>(() => false);
   onKey.current = (event) => {
+    if (onOwnKey?.(event)) return true;
+    // Typed into a field over the picture or in a popover.
+    if ((event.target as Element).closest?.("input, textarea, select"))
+      return false;
     if (zoom.onKey(event)) return true;
     if (event.ctrlKey || event.metaKey || event.altKey) return false;
-    if (many && event.key === "ArrowLeft") go(-1);
-    else if (many && event.key === "ArrowRight") go(1);
+    if (canPage && event.key === "ArrowLeft") go(-1);
+    else if (canPage && event.key === "ArrowRight") go(1);
     else if (event.key.toLowerCase() === "f" && document.fullscreenEnabled)
       toggleFullscreen();
     else return false;
@@ -148,10 +165,12 @@ function Viewer({
             {...getFloatingProps({
               className: s.viewer,
               onKeyDown: (e) => {
-                if (e.key === "Escape" && !e.defaultPrevented) {
-                  e.stopPropagation();
-                  onClose();
-                }
+                // A popover opened from here closes itself first.
+                const isInside = e.currentTarget.contains(e.target as Node);
+                if (e.key !== "Escape" || e.defaultPrevented || !isInside)
+                  return;
+                e.stopPropagation();
+                if (!onOwnKey?.(e.nativeEvent)) onClose();
               },
             })}
           >
@@ -198,7 +217,8 @@ function Viewer({
               alt={current.alt}
               overlay={overlay}
             >
-              {many ? (
+              {cover?.(zoom)}
+              {canPage ? (
                 <>
                   <button
                     type="button"
@@ -221,6 +241,9 @@ function Viewer({
             </ZoomStage>
 
             <footer className={s.foot}>
+              {toolbar ? (
+                <div className={s.toolbar}>{toolbar(zoom)}</div>
+              ) : null}
               {current.caption ? (
                 <p className={s.caption}>{current.caption}</p>
               ) : null}

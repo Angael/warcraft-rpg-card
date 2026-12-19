@@ -1,25 +1,20 @@
-/* Spans the whole row and opens to the height of its text (0fr → 1fr). */
-.note {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-rows: 1fr;
-  animation: open 200ms var(--ease-out);
+/* Text on the row until it is touched: then a field, in the same place and size. */
+.note textarea {
+  --ta-pad: 5px;
+  --ta-lh: 1.4em;
+  padding-inline: 9px;
+  border-color: transparent;
+  background: none;
+  color: var(--text-secondary);
 }
-@keyframes open {
-  from {
-    grid-template-rows: 0fr;
-  }
+.note textarea::placeholder {
+  color: var(--text-faint);
 }
-.inner {
-  min-height: 0;
-  overflow: hidden;
+.note textarea:hover {
+  border-color: var(--border-strong);
 }
-.field {
-  padding: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .note {
-    animation: none;
-  }
+.note textarea:focus-visible {
+  border-color: var(--focus-ring);
+  background: var(--bg-field);
+  color: var(--text);
 }

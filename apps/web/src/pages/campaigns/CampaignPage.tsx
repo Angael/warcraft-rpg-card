@@ -1,14 +1,15 @@
+import { addCreature } from "@/campaign/addCreature";
 /**
  * Why: the page at `/campaigns/:id`: everyone's characters in the order of play, live. The same list is
  * the party view between fights and the turn order during one. It holds only what is needed every minute at
  * the table.
  * The GM starts and ends combat, passes turns, edits resources, prepares creatures, gives statuses and can
  * look at the page as players see it; a player ends their own turn and sets their own initiative.
- * To a player this is the "Kampania" tab of their sheet. They also get everything the GM has shown them ("Na stole",
- * ShownMaterials: the newest large, the rest as a gallery), with or without a fight: above the order between fights,
+ * To a player this is the "Kampania" tab of their sheet. They also get everything the GM has shown them ("Materiały",
+ * ShownMaterials: a single gallery), with or without a fight: above the order between fights,
  * under it during one. It is the one place for them (battle mode has none); `/campaigns/:id/materials/:noteId` is the
  * same page with that thing open, where the card about something new (NewHandout) leads. The GM gets the
- * board in two parts: "na stole" (the order of play, then the materials the players see) and one "Pod stołem" panel
+ * board in two parts: "na stole" (the order of play, then the materials the players see) and the "Ekran mistrza"
  * (hidden creatures, then hidden materials); materials are dragged between the two (TableBoard, portaled into GmBoard).
  * To the GM that address is their notes (GmNotes).
  * Use in: App routes. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
@@ -33,7 +34,6 @@ import { notePath } from "@/campaign/notes/noteActions";
 import { editNotes, useCampaignNotes } from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
-import { useCreatureTemplate } from "@/campaign/useCreatureTemplate";
 import { Button, EmptyState, Group, IconButton, Text, Title, cx } from "@/ui";
 import {
   type CampaignAction,
@@ -196,10 +196,6 @@ function CampaignContent({
   const editResources = (id: string, values: ResourceValues) =>
     void report(editCampaignResources(view.id, id, values));
 
-  const { template, fill, materialize } = useCreatureTemplate(
-    view.state,
-    (action) => void send(action),
-  );
   const hasRoom = countNpcs(view.state) < MAX_NPCS;
 
   const target = [...participants, ...bench].find((p) => p.id === dialog?.id);
@@ -213,7 +209,7 @@ function CampaignContent({
       <ParticipantRow
         key={id}
         participant={participant}
-        name={row?.isTemplate ? "" : participantName(view, participant)}
+        name={participantName(view, participant)}
         isMine={view.characters.some((c) => c.participantId === id && c.isMine)}
         character={character}
         isGm={isGm}
@@ -221,7 +217,7 @@ function CampaignContent({
         isActive={combat?.activeId === id}
         gmLayout={preview}
         {...row}
-        onSend={row?.isTemplate ? fill : (action) => void send(action)}
+        onSend={(action) => void send(action)}
         onEditResources={(values) => editResources(id, values)}
         onOpen={character ? () => setDialog({ kind: "sheet", id }) : undefined}
         onRemove={() => setDialog({ kind: "remove", id })}
@@ -338,8 +334,7 @@ function CampaignContent({
           onPlace={(participantId, to, beforeId) =>
             void send({ type: "place", participantId, to, beforeId })
           }
-          template={template}
-          onTemplateDrag={materialize}
+          onAdd={addCreature(view.state, (action) => void send(action))}
           tableEndRef={typeof table === "function" ? setOnSlot : undefined}
           benchEndRef={typeof table === "function" ? setUnderSlot : undefined}
         />
@@ -384,7 +379,7 @@ function CampaignContent({
   );
 }
 
-/** Everything the GM has shown, newest first: the newest large, the rest as a gallery. */
+/** Everything the GM has shown, newest first: a single gallery. */
 function Handouts({
   campaignId,
   gmName,
@@ -453,6 +448,10 @@ function GmTable({
         openId={openId}
         onOpen={onOpen}
         onShare={(note, shared) => share(note, shared)}
+        onDraw={({ id }, drawing) =>
+          editNotes(campaignId, { type: "draw", id, drawing })
+        }
+        onMap={({ id }, map) => editNotes(campaignId, { type: "map", id, map })}
       />
     </>
   );

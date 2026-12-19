@@ -5,7 +5,6 @@ import {
   MOCK_CHARACTER_PARTICIPANT,
   MOCK_NPC,
 } from "../mockCampaign";
-import { emptyCreature } from "../useCreatureTemplate";
 import { ParticipantRow } from "./ParticipantRow";
 
 const noop = () => {};
@@ -51,6 +50,7 @@ export const GmEnemy: Story = {
   args: {
     participant: MOCK_NPC,
     name: "Ogr strażnik",
+    onTogglePlace: noop,
     character: undefined,
     onOpen: undefined,
   },
@@ -61,15 +61,7 @@ export const GmNpcWithoutHealth: Story = {
     participant: { ...MOCK_BENCHED_NPC, health: undefined },
     name: "Wartownik",
     isBenched: true,
-  },
-};
-export const GmTemplate: Story = {
-  args: {
-    ...GmEnemy.args,
-    participant: emptyCreature("npc:template", "enemy"),
-    name: "",
-    isBenched: true,
-    isTemplate: true,
+    onTogglePlace: noop,
   },
 };
 export const OutOfCombat: Story = {

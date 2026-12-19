@@ -85,7 +85,7 @@
 /* As much of the screen as the bar, the title and the caption leave. */
 .picture {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-rows: minmax(0, 1fr) auto;
   height: max(380px, calc(100dvh - var(--app-sticky-top, 80px) - 170px));
   overflow: hidden;
   border-radius: var(--r-card);
@@ -94,28 +94,6 @@
 .picture:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-}
-.stageBox {
-  position: relative;
-  display: grid;
-  min-height: 0;
-}
-.stage {
-  height: 100%;
-}
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 4px 8px;
-  background: var(--bg-art);
-  color: var(--text-on-art);
-}
-.barEnd {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 6px;
 }
 
 .add {

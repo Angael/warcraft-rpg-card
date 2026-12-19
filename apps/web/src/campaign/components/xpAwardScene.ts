@@ -7,8 +7,14 @@
  * Use in: XpAward only. Keep out: XP maths (domain/character/pendingXp) and React.
  */
 import type { XpGain } from "@/domain/character/pendingXp";
-
-type Rgb = readonly [number, number, number];
+import {
+  type Rgb,
+  TAU,
+  glowSprite,
+  rand,
+  readPalette,
+  rgba,
+} from "./emberParts";
 
 export interface XpSceneOptions {
   gain: XpGain;
@@ -30,67 +36,10 @@ export interface XpScene {
   stop: () => void;
 }
 
-/** The accent ramp, light to deep, as the tokens give it now (theme-aware). */
-const readPalette = (host: HTMLElement): Rgb[] => {
-  const probe = document.createElement("span");
-  host.append(probe);
-  const pixel = document.createElement("canvas").getContext("2d", {
-    willReadFrequently: true,
-  });
-  const colours = ["--accent-1", "--accent-3", "--accent-5", "--accent-7"].map(
-    (name, index): Rgb => {
-      probe.style.color = `var(${name})`;
-      const css = getComputedStyle(probe).color;
-      if (!pixel) return FALLBACK[index] as Rgb;
-      pixel.clearRect(0, 0, 1, 1);
-      pixel.fillStyle = css;
-      pixel.fillRect(0, 0, 1, 1);
-      const [r = 0, g = 0, b = 0] = pixel.getImageData(0, 0, 1, 1).data;
-      return [r, g, b];
-    },
-  );
-  probe.remove();
-  return colours;
-};
-const FALLBACK: Rgb[] = [
-  [255, 236, 210],
-  [255, 190, 120],
-  [245, 140, 50],
-  [200, 95, 20],
-];
-
-const rgba = ([r, g, b]: Rgb, a: number) => `rgba(${r},${g},${b},${a})`;
-
-/** A soft round glow of one colour, drawn scaled for every particle (cheaper than shadows). */
-const glowSprite = (colour: Rgb) => {
-  const size = 64;
-  const sprite = document.createElement("canvas");
-  sprite.width = sprite.height = size;
-  const ctx = sprite.getContext("2d");
-  if (!ctx) return sprite;
-  const gradient = ctx.createRadialGradient(
-    size / 2,
-    size / 2,
-    0,
-    size / 2,
-    size / 2,
-    size / 2,
-  );
-  gradient.addColorStop(0, rgba([255, 255, 255], 1));
-  gradient.addColorStop(0.18, rgba(colour, 0.95));
-  gradient.addColorStop(0.45, rgba(colour, 0.28));
-  gradient.addColorStop(1, rgba(colour, 0));
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, size, size);
-  return sprite;
-};
-
 const easeInOut = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
-const rand = (min: number, max: number) => min + Math.random() * (max - min);
-const TAU = Math.PI * 2;
 const TOP = -Math.PI / 2;
 
 interface Ember {

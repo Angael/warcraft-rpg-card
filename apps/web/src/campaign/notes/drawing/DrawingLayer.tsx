@@ -1,20 +1,42 @@
 /**
- * Why: the GM's drawing over a picture, as SVG in the picture's own pixels, so it stays sharp and follows the picture
- * through zoom, drag and turns (it is ZoomStage's `overlay`). Read-only for players; with an `editor` it takes the
- * pointer (mouse, pen or finger) and draws lines, arrows, pen strokes and labels, picks and moves shapes, and draws the
- * segment a map's scale is measured on. On a map with a scale every line shows its length and travel time.
- * Use in: the GM's picture (NotePane) and every viewer of a shared picture (HandoutViewer).
- * Keep out: undo and saving (useDrawingEditor) and the buttons (DrawToolbar).
+ * Why: the GM's drawing over a picture, as SVG in the picture's own pixels: strokes and lettering are sized by the
+ * picture (ink.ts), so the drawing lies on it the same at every zoom, on every screen and before and after saving.
+ * Read-only for players; with an `editor` it takes the pointer (mouse, pen or one finger; two fingers zoom) and draws
+ * lines, arrows, pen strokes and labels, picks and moves shapes, and draws the arrow a map's scale is measured with. A
+ * stroke may start just beside the picture and run off it: it keeps to the edge. Labels are typed in place, in the
+ * lettering they will have. On a map with a scale every line shows its length and travel time.
+ * Use in: the GM's picture, every viewer and preview of a shared picture (any size: it fills the box it is laid over).
+ * Keep out: undo and saving (useDrawingEditor), buttons (DrawBar), pure geometry (ink.ts).
  */
 import {
   type DrawTone,
+  MAX_LABEL,
   type NoteMap,
   type Shape,
   mapLengthLabel,
   pixelLength,
 } from "@wrpg/campaign";
-import { type PointerEvent, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import s from "./DrawingLayer.module.css";
+import {
+  INK,
+  type Spot,
+  inkUnit,
+  keepOnPicture,
+  lengthSpot,
+  movePoints,
+  pairsOf,
+  smoothPath,
+  straightPath,
+  thinStroke,
+  toPicture,
+} from "./ink";
 
 export type DrawTool = "select" | "line" | "arrow" | "pen" | "text" | "scale";
 
@@ -23,380 +45,529 @@ export interface DrawingEditor {
   tone: DrawTone;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
-  /** A finished shape or a moved one: the whole new drawing. */
-  onChange: (shapes: Shape[]) => void;
-  /** Where a label goes; the toolbar asks for its text. */
-  onText: (at: [number, number]) => void;
-  /** The scale's reference segment was drawn. */
+  /** A finished, moved or rewritten shape. */
+  onPut: (shape: Shape) => void;
+  onRemove: (id: string) => void;
+  /** The scale's arrow was drawn. */
   onScaleSegment: (points: number[]) => void;
-  /** The segment being measured, kept on screen while the length is asked. */
+  /** The measured arrow, kept on screen while its length is asked. */
   scaleSegment: number[] | null;
 }
 
-/** Screen pixels: strokes and labels keep their size whatever the zoom. */
-const STROKE = 3;
-const FONT = 15;
-const CONTINUE_WITHIN = 14;
-const MIN_LENGTH = 4;
+/** On screen: what a hand needs does not depend on the picture. */
+const HIT = 22;
+const CONTINUE_WITHIN = 16;
+const MIN_LENGTH = 5;
+/** How far beside the picture a stroke may start. */
+const BESIDE = 56;
 
 export const toneColor = (tone: DrawTone) => `var(--tone-${tone})`;
 
 export const newShapeId = () => Math.random().toString(36).slice(2, 10);
 
-const pairs = (points: readonly number[]) => {
-  const list: [number, number][] = [];
-  for (let i = 0; i + 1 < points.length; i += 2)
-    list.push([points[i] as number, points[i + 1] as number]);
-  return list;
-};
-const pathOf = (points: readonly number[]) =>
-  pairs(points)
-    .map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`)
-    .join("");
+const ENDLESS = { x: -1e6, y: -1e6, width: 2e6, height: 2e6 };
 
-function ArrowHead({ points, unit }: { points: number[]; unit: number }) {
-  const list = pairs(points);
+function Arrow({ points, unit }: { points: readonly number[]; unit: number }) {
+  const list = pairsOf(points);
   const [x, y] = list.at(-1) ?? [0, 0];
-  const [px, py] = list.at(-2) ?? [x - 1, y];
+  // The last leg may have no length yet.
+  const [px, py] = list.filter(([ax, ay]) => ax !== x || ay !== y).at(-1) ?? [
+    x - 1,
+    y,
+  ];
   const angle = Math.atan2(y - py, x - px);
-  const size = 14 * unit;
+  const size = INK.head * unit;
   const wing = (turn: number) =>
     `${x - size * Math.cos(angle + turn)} ${y - size * Math.sin(angle + turn)}`;
-  return <path d={`M${wing(0.45)}L${x} ${y}L${wing(-0.45)}`} />;
+  return <path d={`M${wing(0.5)}L${x} ${y}L${wing(-0.5)}`} />;
 }
 
-function Label({
-  x,
-  y,
+/** The line with a dark edge, so it reads on any picture. */
+function Stroke({
+  d,
+  points,
+  isArrow,
   unit,
-  text,
-  color,
-  anchor = "start",
-}: {
-  x: number;
-  y: number;
-  unit: number;
-  text: string;
-  color: string;
-  anchor?: "start" | "middle";
-}) {
+}: { d: string; points: readonly number[]; isArrow: boolean; unit: number }) {
+  const parts = (
+    <>
+      <path d={d} />
+      {isArrow ? <Arrow points={points} unit={unit} /> : null}
+    </>
+  );
   return (
-    <text
-      x={x}
-      y={y}
-      className={s.label}
-      fill={color}
-      fontSize={FONT * unit}
-      strokeWidth={4 * unit}
-      textAnchor={anchor}
-      dominantBaseline="middle"
-    >
-      {text}
-    </text>
+    <>
+      <g className={s.halo} strokeWidth={INK.halo * unit}>
+        {parts}
+      </g>
+      <g strokeWidth={INK.stroke * unit}>{parts}</g>
+    </>
   );
 }
 
-/** Where a line's length goes: beside the middle of its longest segment. */
-const lengthSpot = (points: number[], unit: number) => {
-  const list = pairs(points);
-  let best = 0;
-  let spot = { x: 0, y: 0 };
-  for (let i = 1; i < list.length; i++) {
-    const [ax, ay] = list[i - 1] as [number, number];
-    const [bx, by] = list[i] as [number, number];
-    const length = Math.hypot(bx - ax, by - ay);
-    if (length < best) continue;
-    best = length;
-    // Off the line on the side that is up on screen when it is not turned.
-    const nx = (ay - by) / (length || 1);
-    const ny = (bx - ax) / (length || 1);
-    const flip = ny > 0 ? -1 : 1;
-    spot = {
-      x: (ax + bx) / 2 + nx * flip * 16 * unit,
-      y: (ay + by) / 2 + ny * flip * 16 * unit,
-    };
-  }
-  return spot;
-};
-
 function ShapeView({
   shape,
-  unit,
+  size,
+  px,
   map,
   isSelected,
 }: {
   shape: Shape;
-  unit: number;
+  size: { width: number; height: number };
+  /** One screen pixel, in picture pixels. */
+  px: number;
   map?: NoteMap;
   isSelected?: boolean;
 }) {
-  const color = toneColor(shape.tone);
-  if (shape.kind === "text") {
-    const [x = 0, y = 0] = shape.points;
+  const unit = inkUnit(size);
+  const { kind, points } = shape;
+  if (kind === "text") {
+    const [x = 0, y = 0] = points;
     return (
       <g data-shape-id={shape.id} className={s.shape}>
-        {isSelected ? (
-          <circle
-            cx={x}
-            cy={y}
-            r={6 * unit}
-            className={s.selection}
-            strokeWidth={2 * unit}
-          />
-        ) : null}
-        <Label
+        <text
           x={x}
           y={y}
-          unit={unit * 1.15}
-          text={shape.text ?? ""}
-          color={color}
-        />
+          className={s.letters}
+          data-picked={isSelected || undefined}
+          fill={toneColor(shape.tone)}
+          fontSize={INK.letters * unit}
+          strokeWidth={INK.halo * 0.75 * unit}
+          dominantBaseline="central"
+        >
+          {shape.text}
+        </text>
       </g>
     );
   }
-  const d = pathOf(shape.points);
-  const length =
-    shape.kind === "pen" ? null : mapLengthLabel(map, shape.points);
-  const spot = length ? lengthSpot(shape.points, unit) : null;
+  const d = kind === "pen" ? smoothPath(points) : straightPath(points);
+  const length = kind === "pen" ? null : mapLengthLabel(map, points);
+  const spot = length ? lengthSpot(points, length, size) : null;
   return (
     <g data-shape-id={shape.id} className={s.shape}>
-      <path d={d} className={s.hit} strokeWidth={18 * unit} />
+      <path
+        d={d}
+        className={s.hit}
+        strokeWidth={Math.max(HIT * px, INK.halo * unit)}
+      />
       {isSelected ? (
-        <path d={d} className={s.selection} strokeWidth={(STROKE + 8) * unit} />
+        <path
+          d={d}
+          className={s.selection}
+          strokeWidth={INK.halo * unit + 8 * px}
+        />
       ) : null}
-      <g
-        className={s.stroke}
-        stroke={color}
-        strokeWidth={STROKE * unit}
-        style={{ "--halo": `${(STROKE + 3) * unit}px` } as never}
-      >
-        <path d={d} className={s.halo} />
-        {shape.kind === "arrow" ? (
-          <g className={s.halo}>
-            <ArrowHead points={shape.points} unit={unit} />
-          </g>
-        ) : null}
-        <path d={d} />
-        {shape.kind === "arrow" ? (
-          <ArrowHead points={shape.points} unit={unit} />
-        ) : null}
+      <g className={s.stroke} stroke={toneColor(shape.tone)}>
+        <Stroke d={d} points={points} isArrow={kind === "arrow"} unit={unit} />
       </g>
       {length && spot ? (
-        <Label
+        <text
           x={spot.x}
           y={spot.y}
-          unit={unit * 0.9}
-          text={length}
-          color="var(--text-on-art)"
-          anchor="middle"
-        />
+          className={s.length}
+          fontSize={INK.length * unit}
+          strokeWidth={INK.halo * 0.75 * unit}
+          textAnchor="middle"
+          dominantBaseline="central"
+        >
+          {length}
+        </text>
       ) : null}
     </g>
   );
 }
 
-type Gesture =
-  | { kind: "draw"; shape: Shape; extends: boolean }
+/** A label being typed where it will stand, looking as it will look. */
+interface Lettering {
+  /** The label it changes, or a new one. */
+  id: string;
+  isNew: boolean;
+  at: Spot;
+  text: string;
+  tone: DrawTone;
+}
+
+function LabelField({
+  lettering,
+  size,
+  onChange,
+  onDone,
+}: {
+  lettering: Lettering;
+  size: { width: number; height: number };
+  onChange: (change: Partial<Lettering>) => void;
+  onDone: (keep: boolean) => void;
+}) {
+  const unit = inkUnit(size);
+  const ref = useRef<HTMLInputElement>(null);
+  const { at, text, tone } = lettering;
+  useLayoutEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+  }, []);
+  // A label near the right edge moves left as it grows, so it is never cut off.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: measured again for every text
+  useLayoutEffect(() => {
+    const width = ref.current?.offsetWidth ?? 0;
+    const rim = INK.halo * unit;
+    const x = Math.max(rim, Math.min(at[0], size.width - width - rim));
+    const half = (INK.letters * unit) / 2 + rim;
+    const y = Math.max(half, Math.min(at[1], size.height - half));
+    if (Math.abs(x - at[0]) > 1 || Math.abs(y - at[1]) > 1)
+      onChange({ at: [Math.round(x), Math.round(y)] });
+  }, [text, at, size.width, size.height, unit]);
+  return (
+    <span
+      className={s.field}
+      data-zoom-skip=""
+      data-surface="night"
+      style={{
+        left: at[0],
+        top: at[1],
+        fontSize: INK.letters * unit,
+        color: toneColor(tone),
+      }}
+    >
+      {/* Gives the field the width of its text. */}
+      <span className={s.sizer} aria-hidden>
+        {text || "Napis"}
+      </span>
+      <input
+        ref={ref}
+        aria-label="Napis"
+        placeholder="Napis"
+        enterKeyHint="done"
+        autoComplete="off"
+        maxLength={MAX_LABEL}
+        value={text}
+        style={{ WebkitTextStrokeWidth: INK.halo * 0.75 * unit }}
+        onChange={(event) => onChange({ text: event.currentTarget.value })}
+        onBlur={() => onDone(true)}
+        onKeyDown={(event: KeyboardEvent) => {
+          event.stopPropagation();
+          if (event.key === "Enter") onDone(true);
+          else if (event.key === "Escape") onDone(false);
+        }}
+      />
+    </span>
+  );
+}
+
+type Gesture = { pointerId: number } & (
+  | { kind: "draw"; shape: Shape }
   | { kind: "scale"; points: number[] }
-  | { kind: "move"; id: string; from: [number, number]; by: [number, number] }
-  | { kind: "text"; at: [number, number] };
+  | { kind: "move"; shape: Shape; from: Spot; by: Spot; wasSelected: boolean }
+  | { kind: "text"; at: Spot }
+);
 
 export function DrawingLayer({
   width,
   height,
-  scale,
+  scale = 1,
+  quarterTurns = 0,
   shapes,
   map,
   editor,
 }: {
   width: number;
   height: number;
-  /** The picture's zoom: 1 picture pixel is this many screen pixels. */
-  scale: number;
+  /** The picture's zoom and turn; only an `editor` needs them. */
+  scale?: number;
+  quarterTurns?: number;
   shapes: readonly Shape[];
   map?: NoteMap;
   editor?: DrawingEditor;
 }) {
-  const unit = 1 / Math.max(scale, 0.01);
+  const size = { width, height };
+  const unit = inkUnit(size);
+  const px = 1 / Math.max(scale, 0.001);
   const svgRef = useRef<SVGSVGElement>(null);
-  const [gesture, setGesture] = useState<Gesture | null>(null);
-
-  const pointOf = (event: PointerEvent): [number, number] => {
-    const svg = svgRef.current;
-    const matrix = svg?.getScreenCTM()?.inverse();
-    if (!svg || !matrix) return [0, 0];
-    const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(
-      matrix,
-    );
-    return [Math.round(at.x * 10) / 10, Math.round(at.y * 10) / 10];
+  // Several moves come between two renders: the stroke grows here, the state only shows it.
+  const live = useRef<Gesture | null>(null);
+  const [gesture, showGesture] = useState<Gesture | null>(null);
+  const setGesture = (next: Gesture | null) => {
+    live.current = next;
+    showGesture(next);
   };
+  const letteringNow = useRef<Lettering | null>(null);
+  const [lettering, showLettering] = useState<Lettering | null>(null);
+  const setLettering = (next: Lettering | null) => {
+    letteringNow.current = next;
+    showLettering(next);
+  };
+
+  const pointOf = (event: { clientX: number; clientY: number }): Spot => {
+    const box = svgRef.current?.getBoundingClientRect();
+    return box ? toPicture(event, box, size, quarterTurns) : [0, 0];
+  };
+
+  const finishLettering = (keep: boolean) => {
+    const done = letteringNow.current;
+    if (!done || !editor) return;
+    setLettering(null);
+    if (!keep) return;
+    const text = done.text.trim();
+    if (text)
+      editor.onPut({
+        id: done.id,
+        kind: "text",
+        tone: done.tone,
+        points: [...done.at],
+        text,
+      });
+    else if (!done.isNew) editor.onRemove(done.id);
+  };
+
+  const rewrite = (shape: Shape) =>
+    setLettering({
+      id: shape.id,
+      isNew: false,
+      at: [shape.points[0] ?? 0, shape.points[1] ?? 0],
+      text: shape.text ?? "",
+      tone: shape.tone,
+    });
 
   const onDown = (event: PointerEvent<SVGSVGElement>) => {
     if (!editor || event.button !== 0) return;
+    const running = live.current;
+    if (running) {
+      // Two fingers move the picture; a palm beside a pen does not count.
+      if (event.pointerType === "touch") setGesture(null);
+      return;
+    }
+    const raw = pointOf(event);
+    const at = keepOnPicture(raw, size);
+    if (Math.hypot(raw[0] - at[0], raw[1] - at[1]) > BESIDE * px) return;
+    // No mouse events after a touch: they would take the focus from a label's field.
+    event.preventDefault();
+    event.currentTarget
+      .closest<HTMLElement>("[tabindex]")
+      ?.focus({ preventScroll: true });
+    finishLettering(true);
     event.currentTarget.setPointerCapture(event.pointerId);
-    const at = pointOf(event);
+
+    const { pointerId } = event;
     const { tool, tone, selectedId } = editor;
     const target = (event.target as Element)
       .closest("[data-shape-id]")
       ?.getAttribute("data-shape-id");
+    const shape = shapes.find(({ id }) => id === target);
     if (tool === "select") {
-      editor.onSelect(target ?? null);
-      setGesture(
-        target ? { kind: "move", id: target, from: at, by: [0, 0] } : null,
-      );
+      editor.onSelect(shape?.id ?? null);
+      if (shape)
+        setGesture({
+          pointerId,
+          kind: "move",
+          shape,
+          from: raw,
+          by: [0, 0],
+          wasSelected: shape.id === selectedId,
+        });
       return;
     }
     if (tool === "text") {
-      setGesture({ kind: "text", at });
+      if (shape?.kind === "text")
+        setGesture({
+          pointerId,
+          kind: "move",
+          shape,
+          from: raw,
+          by: [0, 0],
+          wasSelected: true,
+        });
+      else setGesture({ pointerId, kind: "text", at });
       return;
     }
     if (tool === "scale") {
-      setGesture({ kind: "scale", points: [...at, ...at] });
+      setGesture({ pointerId, kind: "scale", points: [...at, ...at] });
       return;
     }
     // Starting where the chosen line ends goes on with it: a route of several legs.
     const chosen = shapes.find(({ id }) => id === selectedId);
     const end = chosen?.points.slice(-2) ?? [];
-    if (
+    const goesOn =
       chosen &&
       chosen.kind === tool &&
       tool !== "pen" &&
       Math.hypot((end[0] ?? 0) - at[0], (end[1] ?? 0) - at[1]) <
-        CONTINUE_WITHIN * unit
-    ) {
-      setGesture({
-        kind: "draw",
-        extends: true,
-        shape: { ...chosen, points: [...chosen.points, ...at] },
-      });
-      return;
-    }
+        CONTINUE_WITHIN * px;
     setGesture({
+      pointerId,
       kind: "draw",
-      extends: false,
-      shape: { id: newShapeId(), kind: tool, tone, points: [...at, ...at] },
+      shape: goesOn
+        ? { ...chosen, points: [...chosen.points, ...at] }
+        : { id: newShapeId(), kind: tool, tone, points: [...at, ...at] },
     });
   };
 
-  const onMove = (event: PointerEvent<SVGSVGElement>) => {
-    if (!gesture) return;
-    const at = pointOf(event);
-    if (gesture.kind === "move")
-      setGesture({
-        ...gesture,
-        by: [at[0] - gesture.from[0], at[1] - gesture.from[1]],
-      });
-    else if (gesture.kind === "scale")
-      setGesture({
-        kind: "scale",
-        points: [...gesture.points.slice(0, 2), ...at],
-      });
-    else if (gesture.kind === "draw") {
-      const { shape } = gesture;
-      if (shape.kind === "pen") {
-        const last = shape.points.slice(-2);
-        if (
-          Math.hypot((last[0] ?? 0) - at[0], (last[1] ?? 0) - at[1]) <
-          2 * unit
-        )
-          return;
-        setGesture({
-          ...gesture,
-          shape: { ...shape, points: [...shape.points, ...at] },
-        });
-      } else
-        setGesture({
-          ...gesture,
-          shape: { ...shape, points: [...shape.points.slice(0, -2), ...at] },
-        });
-    }
+  /** The running gesture with the pointer at `event` added to it. */
+  const follow = (
+    running: Gesture,
+    event: { clientX: number; clientY: number },
+  ): Gesture => {
+    const raw = pointOf(event);
+    const at = keepOnPicture(raw, size);
+    if (running.kind === "move")
+      return {
+        ...running,
+        by: [raw[0] - running.from[0], raw[1] - running.from[1]],
+      };
+    if (running.kind === "scale")
+      return { ...running, points: [...running.points.slice(0, 2), ...at] };
+    if (running.kind === "text") return running;
+    const { shape } = running;
+    if (shape.kind !== "pen")
+      return {
+        ...running,
+        shape: { ...shape, points: [...shape.points.slice(0, -2), ...at] },
+      };
+    const [x = 0, y = 0] = shape.points.slice(-2);
+    return Math.hypot(x - at[0], y - at[1]) < px
+      ? running
+      : { ...running, shape: { ...shape, points: [...shape.points, ...at] } };
   };
 
-  const onUp = () => {
-    if (!gesture || !editor) return;
+  const onMove = (event: PointerEvent<SVGSVGElement>) => {
+    let running = live.current;
+    if (!running || running.pointerId !== event.pointerId) return;
+    // The button went up where nobody told us (another window).
+    if (event.buttons === 0) {
+      finish();
+      return;
+    }
+    // The browser joins quick moves into one event; a fast curve needs all of them.
+    const moves = event.nativeEvent.getCoalescedEvents?.() ?? [];
+    for (const move of moves.length ? moves : [event])
+      running = follow(running, move);
+    if (running !== live.current) setGesture(running);
+  };
+
+  const finish = () => {
+    const done = live.current;
+    if (!done || !editor) return;
     setGesture(null);
-    if (gesture.kind === "text") editor.onText(gesture.at);
-    else if (gesture.kind === "scale") {
-      if (pixelLength(gesture.points) >= MIN_LENGTH * unit)
-        editor.onScaleSegment(gesture.points);
-    } else if (gesture.kind === "move") {
-      const [dx, dy] = gesture.by;
-      if (!dx && !dy) return;
-      editor.onChange(
-        shapes.map((shape) =>
-          shape.id === gesture.id
-            ? {
-                ...shape,
-                points: shape.points.map(
-                  (value, i) =>
-                    Math.round((value + (i % 2 ? dy : dx)) * 10) / 10,
-                ),
-              }
-            : shape,
-        ),
-      );
+    if (done.kind === "text")
+      setLettering({
+        id: newShapeId(),
+        isNew: true,
+        at: done.at,
+        text: "",
+        tone: editor.tone,
+      });
+    else if (done.kind === "scale") {
+      if (pixelLength(done.points) >= MIN_LENGTH * px)
+        editor.onScaleSegment(done.points);
+    } else if (done.kind === "move") {
+      const { shape, by, wasSelected } = done;
+      if (Math.hypot(...by) >= 3 * px)
+        editor.onPut({ ...shape, points: movePoints(shape.points, by, size) });
+      else if (shape.kind === "text" && wasSelected) rewrite(shape);
     } else {
-      const { shape } = gesture;
-      const last = shape.points.slice(-4);
-      if (pixelLength(last) < MIN_LENGTH * unit) return;
-      editor.onChange(
-        gesture.extends
-          ? shapes.map((other) => (other.id === shape.id ? shape : other))
-          : [...shapes, shape],
-      );
+      const { shape } = done;
+      if (shape.kind === "pen") {
+        // A tap leaves a dot.
+        editor.onPut({
+          ...shape,
+          points: thinStroke(shape.points, Math.max(0.6 * px, 0.4 * unit)),
+        });
+        return;
+      }
+      if (pixelLength(shape.points.slice(-4)) < MIN_LENGTH * px) return;
+      editor.onPut(shape);
       editor.onSelect(shape.id);
     }
   };
 
-  const shown = shapes.map((shape) => {
-    if (gesture?.kind === "move" && gesture.id === shape.id) {
-      const [dx, dy] = gesture.by;
-      return {
-        ...shape,
-        points: shape.points.map((value, i) => value + (i % 2 ? dy : dx)),
-      };
-    }
-    if (gesture?.kind === "draw" && gesture.shape.id === shape.id)
-      return gesture.shape;
-    return shape;
-  });
+  const onUp = (event: PointerEvent<SVGSVGElement>) => {
+    const running = live.current;
+    if (!running || running.pointerId !== event.pointerId) return;
+    // A cancelled pointer has no place of its own; what was drawn so far stays.
+    if (event.type === "pointerup") live.current = follow(running, event);
+    finish();
+  };
+
+  const moved =
+    gesture?.kind === "move" && Math.hypot(...gesture.by) >= 3 * px
+      ? {
+          ...gesture.shape,
+          points: movePoints(gesture.shape.points, gesture.by, size),
+        }
+      : null;
+  const drawn = gesture?.kind === "draw" ? gesture.shape : moved;
+  const shown = shapes
+    .filter(({ id }) => id !== lettering?.id)
+    .map((shape) => (shape.id === drawn?.id ? drawn : shape));
   const drafted =
-    gesture?.kind === "draw" && !gesture.extends ? gesture.shape : null;
+    drawn && !shapes.some(({ id }) => id === drawn.id) ? drawn : null;
   const segment =
     gesture?.kind === "scale" ? gesture.points : editor?.scaleSegment;
+  const tool = editor?.tool;
+  const selected = shapes.find(({ id }) => id === editor?.selectedId);
+  const [endX, endY] = selected?.points.slice(-2) ?? [];
+  const canGoOn = !gesture && selected && selected.kind === tool;
 
   return (
-    <svg
-      ref={svgRef}
-      viewBox={`0 0 ${width} ${height}`}
-      className={s.layer}
-      data-editing={editor ? editor.tool : undefined}
-      data-zoom-skip={editor ? "" : undefined}
-      role="img"
-      aria-label="Rysunek na obrazie"
-      onPointerDown={onDown}
-      onPointerMove={onMove}
-      onPointerUp={onUp}
-      onPointerCancel={() => setGesture(null)}
-    >
-      {shown.map((shape) => (
-        <ShapeView
-          key={shape.id}
-          shape={shape}
-          unit={unit}
-          map={map}
-          isSelected={editor?.selectedId === shape.id}
-        />
-      ))}
-      {drafted ? <ShapeView shape={drafted} unit={unit} map={map} /> : null}
-      {segment ? (
-        <path
-          d={pathOf(segment)}
-          className={s.scale}
-          strokeWidth={STROKE * unit}
-          strokeDasharray={`${8 * unit} ${6 * unit}`}
+    <>
+      <svg
+        ref={svgRef}
+        viewBox={`0 0 ${width} ${height}`}
+        className={s.layer}
+        data-surface="night"
+        data-editing={tool}
+        data-zoom-skip={editor ? "" : undefined}
+        role="img"
+        aria-label="Rysunek na obrazie"
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        onLostPointerCapture={onUp}
+      >
+        {editor ? <rect {...ENDLESS} className={s.paper} /> : null}
+        {shown.map((shape) => (
+          <ShapeView
+            key={shape.id}
+            shape={shape}
+            size={size}
+            px={px}
+            map={map}
+            isSelected={tool === "select" && selected?.id === shape.id}
+          />
+        ))}
+        {drafted ? (
+          <ShapeView shape={drafted} size={size} px={px} map={map} />
+        ) : null}
+        {canGoOn && tool !== "text" ? (
+          <circle
+            cx={endX}
+            cy={endY}
+            r={12 * px}
+            className={s.end}
+            strokeWidth={1.5 * px}
+          />
+        ) : null}
+        {segment ? (
+          <g className={s.stroke} data-measure="">
+            <Stroke
+              d={straightPath(segment)}
+              points={segment}
+              isArrow
+              unit={Math.min(unit, 1.2 * px)}
+            />
+          </g>
+        ) : null}
+      </svg>
+      {lettering && editor ? (
+        <LabelField
+          key={lettering.id}
+          lettering={lettering}
+          size={size}
+          onChange={(change) => {
+            const current = letteringNow.current;
+            if (current) setLettering({ ...current, ...change });
+          }}
+          onDone={finishLettering}
         />
       ) : null}
-    </svg>
+    </>
   );
 }

@@ -1,0 +1,21 @@
+.scale {
+  display: inline-grid;
+  justify-items: center;
+  gap: 2px;
+  color: var(--text-on-art);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/* Half light, half dark, as on a printed map. */
+.bar {
+  height: 6px;
+  border: 1px solid var(--text-on-art);
+  background: linear-gradient(
+    to right,
+    var(--text-on-art) 50%,
+    var(--bg-art) 50%
+  );
+}

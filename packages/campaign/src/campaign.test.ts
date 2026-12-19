@@ -7,6 +7,7 @@ import {
   EMPTY_CAMPAIGN_STATE,
   MAX_NPCS,
   applyAction,
+  freeNpcName,
   isAllowed,
   newNpcId,
   parseAction,
@@ -216,6 +217,25 @@ test("a creature is added once per id and never above the limit", () => {
     ...Array.from({ length: MAX_NPCS }, () => addNpc("Ork")),
   );
   assert.equal(run(full, addNpc("Ork")), full);
+});
+
+test("creatures added without a name are numbered", () => {
+  let state = party;
+  for (let i = 0; i < 3; i++)
+    state = run(state, addNpc(freeNpcName(state, "Wróg")));
+  assert.deepEqual(
+    state.bench.map((p) => p.name),
+    ["Wróg", "Wróg 2", "Wróg 3"],
+  );
+  // Also when one is already on the table, and a free number in between is used again.
+  const [first, second] = state.bench;
+  assert.ok(first && second);
+  const played = run(state, place(first.id, "table", null), {
+    type: "removeNpc",
+    participantId: second.id,
+  });
+  assert.equal(freeNpcName(played, "Wróg"), "Wróg 2");
+  assert.equal(freeNpcName(played, "NPC"), "NPC");
 });
 
 test("a clone copies the creature next to it under the next free name", () => {

@@ -24,8 +24,8 @@ function Demo({ noteId }: { noteId: string }) {
             ...(drawing === undefined ? {} : { drawingHidden: !drawing }),
           })
         }
-        onDraw={(drawing) => change({ drawing })}
-        onMap={(map) => change({ map: map ?? undefined })}
+        onDraw={(_, drawing) => change({ drawing })}
+        onMap={(_, map) => change({ map: map ?? undefined })}
         onOpen={() => {}}
         onRemove={() => {}}
         onAddNote={() => {}}

@@ -3,7 +3,11 @@
   min-height: 100vh;
   padding: var(--page-pad);
   /* The fight's TurnDock (bottom right) never hides the last row of the page: it publishes --turn-dock-space. */
-  padding-bottom: calc(var(--page-pad) + var(--turn-dock-space, 0px));
+  padding-bottom: calc(
+    var(--page-pad) +
+    var(--turn-dock-space, 0px) +
+    var(--handout-space, 0px)
+  );
 }
 
 .rootShell {
@@ -45,6 +49,7 @@
       env(safe-area-inset-bottom) +
       16px +
       var(--turn-dock-space, 0px) +
+      var(--handout-space, 0px) +
       var(--pu-dock-space, 0px)
     );
   }
@@ -66,4 +71,27 @@
   margin: 0 auto var(--page-pad);
   text-align: center;
   color: var(--text-secondary);
+}
+
+.campaignDocks {
+  position: fixed;
+  z-index: 140;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(var(--tabbar-space, env(safe-area-inset-bottom)) + 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  width: min(370px, 100vw - 24px);
+  pointer-events: none;
+}
+.campaignDocks > * {
+  pointer-events: auto;
+}
+
+.pageBg:has(.campaignDocks > output) {
+  --handout-space: 124px;
+}
+.campaignDocks:has(output) {
+  --queue-reserve: 380px;
 }
