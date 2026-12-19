@@ -3,6 +3,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ReactNode, useLayoutEffect } from "react";
 import { AppMenu } from "./AppMenu";
+import { AppTopBar } from "./AppTopBar";
 
 function Fixture({
   signedIn,
@@ -63,6 +64,16 @@ export const SignedOut: Story = {
   render: () => (
     <Fixture signedIn={false}>
       <AppMenu />
+    </Fixture>
+  ),
+};
+
+export const Navigation: Story = {
+  render: () => (
+    <Fixture signedIn>
+      <div style={{ width: "100%" }}>
+        <AppTopBar />
+      </div>
     </Fixture>
   ),
 };

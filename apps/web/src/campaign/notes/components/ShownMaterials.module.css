@@ -1,0 +1,100 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* The newest one: a picture whole on the dark of the table, words beside it on wide screens, under it on narrow. */
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  text-align: left;
+  transition: box-shadow var(--dur-med) ease;
+}
+.featured:hover {
+  box-shadow: var(--shadow-float);
+}
+.featured:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (min-width: 900px) {
+  .featured[data-kind="image"] {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  }
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: clamp(220px, 52vh, 520px);
+  overflow: hidden;
+  background: var(--bg-art);
+}
+/* The small version, blurred and dimmed, fills the room the picture leaves (and stands in until it has come). */
+.art::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: var(--thumb) center / cover no-repeat;
+  filter: blur(20px) brightness(0.5);
+}
+.art img {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 18px 18px;
+}
+.featured[data-kind="paper"] {
+  /* A page to read: lines of a readable length. */
+  max-width: 760px;
+}
+.featured[data-kind="paper"] .words {
+  padding: 20px 22px 22px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .art {
+    height: clamp(200px, 44vh, 380px);
+  }
+  .words {
+    padding: 12px 14px 14px;
+  }
+}

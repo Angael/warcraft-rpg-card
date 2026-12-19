@@ -55,32 +55,25 @@
   white-space: nowrap;
 }
 
-/* A renewal's change takes the value's place for a moment (no room for both), then gives it back. */
+/* A renewal's change takes the value's place while it is on show (no room for both), then gives it back. */
 .meterHead {
   position: relative;
 }
 .meterDelta {
-  position: absolute;
-  right: 0;
-  bottom: 0;
   animation-delay: 150ms;
 }
-.meterHead:has(.meterDelta) .meterValue {
-  animation: giveWay 2600ms var(--ease-out) both;
+.meterValue {
+  transition: opacity 200ms var(--ease-out);
 }
-.meterHead:has(.meterDelta[data-still]) .meterValue {
-  animation: none;
+.meterHead:has(.meterDelta) .meterValue {
   opacity: 0;
 }
-@keyframes giveWay {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  8%,
-  80% {
-    opacity: 0;
-  }
+.meterHead:has(.meterDelta[data-leaving]) .meterValue {
+  opacity: 1;
+  transition-duration: var(--renewal-fade, 500ms);
+}
+.meterHead:has(.meterDelta[data-still]:not([data-leaving])) .meterValue {
+  transition: none;
 }
 
 .meterValue {
@@ -111,21 +104,4 @@
 .chevron {
   flex-shrink: 0;
   color: var(--text-muted);
-}
-
-/* A fight is on and the player looks at another tab. */
-.fight {
-  animation: fight 1.6s ease-in-out infinite;
-}
-@keyframes fight {
-  50% {
-    box-shadow: 0 0 0 4px
-      color-mix(in srgb, var(--tone-accent) 28%, transparent);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fight {
-    animation: none;
-    box-shadow: 0 0 0 2px var(--tone-accent);
-  }
 }

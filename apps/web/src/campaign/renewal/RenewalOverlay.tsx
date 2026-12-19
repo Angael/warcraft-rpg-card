@@ -4,10 +4,10 @@
  * every bar that shows a renewed pool, plus one polite live message for screen readers. Bars and counters take
  * part by carrying `data-renewal-pool` (and `data-renewal-tone`, `data-renewal-kind="points"` for a counter).
  * The text of the moment (the change on each bar, the reason) is in RenewalMarks, in the panels themselves.
- * Use in: the app shell, once (next to XpAward). Keep out: what changed (renewal.ts), when it shows (renewalStore).
+ * Use in: the app shell, once (next to XpAward). Keep out: what changed (renewal.ts), when it shows and goes (renewalStore).
  */
 import { useCharacterStore } from "@/store/characterStore";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import s from "./RenewalMarks.module.css";
 import type { Pool, Renewal } from "./renewal";
@@ -17,7 +17,7 @@ import {
   type SceneTarget,
   startRenewalScene,
 } from "./renewalScene";
-import { useRenewal } from "./renewalStore";
+import { RENEWAL_FADE_MS, useRenewal } from "./renewalStore";
 
 const fraction = (value: number, max: number) =>
   Math.min(1, Math.max(0, value / Math.max(1, max)));
@@ -51,7 +51,6 @@ const targetsOf = (renewal: Renewal): SceneTarget[] =>
 
 export function RenewalOverlay() {
   const shown = useRenewal();
-  const [running, setRunning] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<{ id: number; scene: RenewalScene } | null>(null);
   const energyName = useCharacterStore(
@@ -65,45 +64,39 @@ export function RenewalOverlay() {
     other: otherName.trim() || "Zasób klasy",
   };
 
+  // A new moment starts a scene, a merged part re-aims it; it goes when the moment does (after its fade).
   useLayoutEffect(() => {
-    if (!shown || !canvas.current) return;
+    if (!shown || !canvas.current) {
+      scene.current?.scene.stop();
+      scene.current = null;
+      return;
+    }
     const targets = targetsOf(shown.renewal);
     if (scene.current?.id === shown.id) {
       scene.current.scene.aim(targets);
       return;
     }
     scene.current?.scene.stop();
-    setRunning(true);
-    const id = shown.id;
     scene.current = {
-      id,
+      id: shown.id,
       scene: startRenewalScene(canvas.current, {
         targets,
         reduced: shown.still,
-        onDone: () => {
-          if (scene.current?.id !== id) return;
-          scene.current = null;
-          setRunning(false);
-        },
       }),
     };
-  }, [shown]);
-
-  // A still scene has no end of its own: it goes with the renewal.
-  const still = useRef(false);
-  if (shown) still.current = shown.still;
-  useEffect(() => {
-    if (shown || !scene.current || !still.current) return;
-    scene.current.scene.stop();
-    scene.current = null;
-    setRunning(false);
   }, [shown]);
   useEffect(() => () => scene.current?.scene.stop(), []);
 
   return createPortal(
     <>
-      {shown || running ? (
-        <canvas ref={canvas} className={s.canvas} aria-hidden />
+      {shown ? (
+        <canvas
+          ref={canvas}
+          className={s.canvas}
+          data-leaving={shown.leaving || undefined}
+          style={{ "--renewal-fade": `${RENEWAL_FADE_MS}ms` } as CSSProperties}
+          aria-hidden
+        />
       ) : null}
       <output className={s.srOnly} aria-live="polite">
         {shown ? renewalSentence(shown.renewal, names) : ""}

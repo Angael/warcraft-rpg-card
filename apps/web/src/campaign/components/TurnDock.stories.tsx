@@ -1,0 +1,91 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { CampaignView } from "@wrpg/campaign";
+import { useState } from "react";
+import {
+  MOCK_CHARACTER_ID,
+  MOCK_CHARACTER_PARTICIPANT,
+  MOCK_NPC,
+  mockCampaign,
+} from "../mockCampaign";
+import { TurnDockView } from "./TurnDock";
+
+/** A fight with a few more creatures, so the unfolded order has something to show. */
+const withCrowd = (activeId: string): CampaignView => {
+  const view = mockCampaign(activeId);
+  return {
+    ...view,
+    state: {
+      ...view.state,
+      participants: [
+        ...view.state.participants,
+        ...["Szaman Krwawej Pięści", "Wilk", "Wilk 2", "Wartownik"].map(
+          (name, index) => ({
+            ...MOCK_NPC,
+            id: `npc:crowd-${index}`,
+            kind: index === 3 ? ("ally" as const) : ("enemy" as const),
+            name,
+            health: index === 3 ? { current: 22, max: 30 } : undefined,
+            statuses:
+              index === 0
+                ? [
+                    {
+                      id: "c1",
+                      name: "Ogłuszenie",
+                      note: "",
+                      turns: 1,
+                      tone: "danger" as const,
+                    },
+                  ]
+                : [],
+          }),
+        ),
+      ],
+    },
+  };
+};
+
+const meta = {
+  title: "Composites/Campaign/TurnDock",
+  component: TurnDockView,
+  parameters: { layout: "fullscreen" },
+  args: {
+    view: withCrowd(MOCK_CHARACTER_ID),
+    me: MOCK_CHARACTER_PARTICIPANT,
+    characters: {},
+    onSend: async () => true,
+    open: false,
+    onToggle: () => {},
+  },
+  render: function Render(args) {
+    const [open, setOpen] = useState(args.open);
+    return (
+      <div style={{ minHeight: "100vh" }}>
+        <TurnDockView
+          {...args}
+          open={open}
+          onToggle={() => setOpen((value) => !value)}
+        />
+      </div>
+    );
+  },
+} satisfies Meta<typeof TurnDockView>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** The player's turn: accent glow and "Zakończ turę". */
+export const MyTurn: Story = {};
+/** The player's turn with the order of play unfolded above the bar. */
+export const MyTurnExpanded: Story = { args: { open: true } };
+/** Someone else plays: their portrait, the round and when the player's turn comes. */
+export const OtherTurn: Story = { args: { view: withCrowd(MOCK_NPC.id) } };
+export const OtherTurnExpanded: Story = {
+  args: { view: withCrowd(MOCK_NPC.id), open: true },
+};
+/** Phone width: on the player's turn the controls get their own row. */
+export const Phone: Story = {
+  parameters: { viewport: { defaultViewport: "mobile1" } },
+};
+export const PhoneExpanded: Story = {
+  args: { open: true },
+  parameters: { viewport: { defaultViewport: "mobile1" } },
+};

@@ -71,7 +71,9 @@ test("the GM shows a map and a text, and players get them where they are", async
   await player.goto("/info");
   await expect(player.getByText("Marek pokazuje")).toHaveCount(0);
   await button(gm, "Pokaż graczom").click();
+  // The card leads to the Kampania page, with the thing open there.
   await player.getByRole("button", { name: /Marek pokazuje/ }).click();
+  await expect(player).toHaveURL(/\/campaigns\/[^/]+\/materials\//);
   const viewer = player.getByRole("dialog", { name: "Mapa portu" });
   await loaded(viewer.getByRole("img", { name: "Mapa portu" }));
   await expect(button(viewer, "Kopiuj obraz")).toBeVisible();
@@ -86,13 +88,15 @@ test("the GM shows a map and a text, and players get them where they are", async
   await addNote(gm, "List", "Spotkajmy się o północy");
   await button(gm, "Pokaż graczom").click();
   await expect(player.getByText("Marek pokazuje")).toBeVisible();
-  await player.getByRole("link", { name: "Drużyna", exact: true }).click();
-  const handouts = player.getByRole("list", {
-    name: "Materiały od mistrza gry",
+  await player.getByRole("link", { name: "Kampania", exact: true }).click();
+  // The newest lies large on top, the rest under it.
+  const earlier = player.getByRole("list", {
+    name: "Wcześniej pokazane materiały",
   });
-  await expect(handouts.getByRole("listitem")).toHaveCount(2);
+  await expect(earlier.getByRole("listitem")).toHaveCount(1);
+  await expect(button(earlier, "Mapa portu")).toBeVisible();
   await button(player, "Zamknij").click();
-  await button(handouts, "List").click();
+  await button(player, "Ostatnio pokazane: List").click();
   await expect(player).toHaveURL(/\/materials\//);
   const letter = player.getByRole("dialog", { name: "List" });
   await expect(letter).toContainText("Spotkajmy się o północy");
@@ -107,12 +111,14 @@ test("the GM shows a map and a text, and players get them where they are", async
   await expect(letter).toHaveCount(0);
   await expect(player.getByText("Strażnicy")).toHaveCount(0);
 
-  // In battle mode the map is one tap away.
+  // Battle mode has none of it: it all lies on the Kampania page.
   await player.goto("/battle");
-  await button(
+  await expect(
     player.getByRole("region", { name: "Przy stole" }),
-    "Mapa portu",
-  ).click();
+  ).toBeVisible();
+  await expect(button(player, "Mapa portu")).toHaveCount(0);
+  await player.getByRole("link", { name: "Kampania", exact: true }).click();
+  await button(earlier, "Mapa portu").click();
   await expect(viewer).toBeVisible();
   await player.keyboard.press("Escape");
 
@@ -409,13 +415,13 @@ test("the GM drags things onto the table and off it, and players read Markdown",
 
   // The eye does the same without dragging.
   await button(gm, "Pokaż graczom: Pułapka").click();
-  await player.getByRole("link", { name: "Drużyna", exact: true }).click();
-  const handouts = player.getByRole("list", {
-    name: "Materiały od mistrza gry",
+  await player.getByRole("link", { name: "Kampania", exact: true }).click();
+  const earlier = player.getByRole("list", {
+    name: "Wcześniej pokazane materiały",
   });
-  await expect(handouts.getByRole("listitem")).toHaveCount(2);
+  await expect(earlier.getByRole("listitem")).toHaveCount(1);
   await button(player, "Zamknij").click();
-  await button(handouts, "Pułapka").click();
+  await button(player, "Ostatnio pokazane: Pułapka").click();
   const letter = player.getByRole("dialog", { name: "Pułapka" });
   await expect(letter.getByRole("heading", { name: "Uwaga" })).toBeVisible();
   await expect(letter.locator("strong")).toHaveText("Podłoga");
@@ -425,5 +431,6 @@ test("the GM drags things onto the table and off it, and players read Markdown",
 
   // Off the table again: hidden from the players.
   await button(gm, `Schowaj przed graczami: ${MAP_TITLE}`).click();
-  await expect(handouts.getByRole("listitem")).toHaveCount(1);
+  await expect(earlier).toHaveCount(0);
+  await expect(button(player, "Ostatnio pokazane: Pułapka")).toBeVisible();
 });

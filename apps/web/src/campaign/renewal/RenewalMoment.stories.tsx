@@ -2,6 +2,7 @@ import { ResourceStrip } from "@/components/shell/ResourceStrip";
 /**
  * The renewal moment on the real resource panels (sidebar and the phone's top bar strip), replayed on demand:
  * a gain (time passing), a turn's +1, a drop (Gniew going out at a fight's end) and the still version.
+ * Each stays settled until the page is touched (a click, a key, the wheel, the pointer moved ~40 px), then 8 s more.
  */
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
 import { useCharacterStore } from "@/store/characterStore";
@@ -121,3 +122,20 @@ const meta = {
 export default meta;
 
 export const Replay: StoryObj<typeof meta> = {};
+
+/**
+ * Right after a renewal, settled and waiting for the player: the marks and the light stay until the page is touched.
+ * Do not move the pointer to keep it; the still version, so the screenshot is the same each time.
+ */
+export const WaitingForPlayer: StoryObj<typeof meta> = {
+  play: async () => {
+    replay("still");
+  },
+};
+
+/** The same with motion: the pour, then the settled light that waits. */
+export const WaitingAfterPour: StoryObj<typeof meta> = {
+  play: async () => {
+    replay("time");
+  },
+};

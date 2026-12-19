@@ -1,7 +1,7 @@
 /**
  * Why: opens one thing the GM shares (or prepares): a picture full screen, with the other pictures one swipe away; a text
  * as a page to read; a PDF in the browser's own reader, a video in its own player.
- * Use in: the party page, battle mode, the card about something new, and the GM's notes.
+ * Use in: the Kampania page (players, also opened from the card about something new) and the GM's notes.
  * Keep out: which note is open (callers keep it) and the list itself (HandoutGallery).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
