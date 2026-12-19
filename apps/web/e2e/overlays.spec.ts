@@ -37,8 +37,20 @@ test("a note opened from the phone sheet closes back to the sheet", async ({
   test.skip(!isMobile, "the sheet exists on phones only");
   await seedSave(page, zhaara);
   await page.goto("/stats");
+  // Hold the sheet below the viewport edge to catch a scrollbar during its entrance.
+  const pause = await page.addStyleTag({
+    content: '[role="dialog"] { animation-play-state: paused !important; }',
+  });
   await page.getByRole("button", { name: /zasob/i }).first().click();
   const sheet = page.getByRole("dialog", { name: "Zasoby i notatki" });
+  const overlayScroll = await sheet.locator("..").evaluate((overlay) => {
+    overlay.scrollTop = 1;
+    return overlay.scrollTop;
+  });
+  expect(overlayScroll).toBe(0);
+  await pause.evaluate((style) => {
+    style.parentNode?.removeChild(style);
+  });
   await sheet.getByText(zhaara.notes[0]?.title ?? "").click();
   const editor = page.getByRole("dialog", { name: "Edytuj notatkę" });
   await editor.getByLabel("Treść").click();
@@ -64,4 +76,27 @@ test("quick find takes typing at once and gives focus back", async ({
   await expect(find).toHaveCount(0);
   await expect(page).toHaveURL(/\/wiki$/);
   await expect(trigger).toBeFocused();
+});
+
+test("the sheet fills the mobile layout and stays put under quick find", async ({
+  page,
+}) => {
+  await seedSave(page, zhaara);
+  await page.goto("/abilities");
+  const main = page.locator("main");
+  await expect(main).toBeVisible();
+  const bounds = () =>
+    main.evaluate((element) => {
+      const { left, right } = element.getBoundingClientRect();
+      return { left, right };
+    });
+  const before = await bounds();
+  if ((page.viewportSize()?.width ?? 0) <= 992) {
+    expect(before.right - before.left).toBe(
+      await main.evaluate((element) => element.parentElement?.clientWidth),
+    );
+  }
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect.poll(bounds).toEqual(before);
 });
