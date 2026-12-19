@@ -65,3 +65,26 @@ test("quick find takes typing at once and gives focus back", async ({
   await expect(page).toHaveURL(/\/wiki$/);
   await expect(trigger).toBeFocused();
 });
+
+test("the sheet fills the mobile layout and stays put under quick find", async ({
+  page,
+}) => {
+  await seedSave(page, zhaara);
+  await page.goto("/abilities");
+  const main = page.locator("main");
+  await expect(main).toBeVisible();
+  const bounds = () =>
+    main.evaluate((element) => {
+      const { left, right } = element.getBoundingClientRect();
+      return { left, right };
+    });
+  const before = await bounds();
+  if ((page.viewportSize()?.width ?? 0) <= 992) {
+    expect(before.right - before.left).toBe(
+      await main.evaluate((element) => element.parentElement?.clientWidth),
+    );
+  }
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect.poll(bounds).toEqual(before);
+});

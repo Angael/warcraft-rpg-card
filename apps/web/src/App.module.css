@@ -27,6 +27,10 @@
 }
 
 @media (max-width: 992px) {
+  .shellGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .pageBg {
     --page-pad: 12px;
   }
