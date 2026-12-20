@@ -44,6 +44,11 @@ export interface Participant {
   ended: string[];
   /** NPCs only. The API sends it to the GM alone. */
   health?: { current: number; max: number };
+  /**
+   * What players see of a creature's health instead of its numbers (`stateForPlayers`): the share left, 0–1,
+   * in steps of 1/20. 0 only when it is down; above 0 at least one step. Never set in the stored state.
+   */
+  condition?: number;
   /** The GM's own note on it. Never sent to players (`stateForPlayers`). Absent when empty. */
   gmNote?: string;
 }
@@ -197,11 +202,31 @@ export const syncCharacters = (
   ]);
 };
 
-/** Hides the bench, the health of creatures other than allies and the GM's notes from players. */
+const CONDITION_STEPS = 20;
+
+/** A creature's health as players may judge it by eye: a rounded share, never the numbers. */
+export const healthCondition = ({
+  current,
+  max,
+}: { current: number; max: number }): number => {
+  if (current <= 0) return 0;
+  const share = Math.min(1, current / Math.max(1, max));
+  return Math.max(1, Math.round(share * CONDITION_STEPS)) / CONDITION_STEPS;
+};
+
+/**
+ * Hides the bench, the health of creatures other than allies and the GM's notes from players. Instead of
+ * another creature's health they get its `condition`.
+ */
 export const stateForPlayers = (state: CampaignState): CampaignState => ({
   ...state,
-  participants: state.participants.map(({ health, gmNote: _gmNote, ...p }) =>
-    p.kind === "ally" && health ? { ...p, health } : p,
+  participants: state.participants.map(
+    ({ health, condition: _condition, gmNote: _gmNote, ...p }) =>
+      !health
+        ? p
+        : p.kind === "ally"
+          ? { ...p, health }
+          : { ...p, condition: healthCondition(health) },
   ),
   bench: [],
 });

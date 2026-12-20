@@ -49,6 +49,7 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { isUnnamed } from "../addCreature";
 import { HEALTH, combatResources } from "../characterResources";
+import { ConditionMark } from "./ConditionMark";
 import type { BoardRowProps } from "./GmBoard";
 import { GmNote } from "./GmNote";
 import { IconFact } from "./IconFact";
@@ -178,7 +179,10 @@ export function ParticipantRow({
   /** Narrow rows have no empty note field, only a button that opens it. */
   const [noteOpen, setNoteOpen] = useState(false);
   const unconscious =
-    (character?.resources.health.current ?? health?.current ?? 1) <= 0;
+    (character?.resources.health.current ??
+      health?.current ??
+      participant.condition ??
+      1) <= 0;
   const canSetInitiative = isGm || isMine;
   const isEditable = isGm && kind !== "character";
 
@@ -334,6 +338,9 @@ export function ParticipantRow({
           ) : health ? (
             // An ally's health, which players see too.
             <ResourceValue face={HEALTH} numbers={health} owner={name} />
+          ) : participant.condition !== undefined ? (
+            // Any other creature: players judge its health by the colour alone.
+            <ConditionMark condition={participant.condition} name={name} />
           ) : null}
         </div>
       </div>

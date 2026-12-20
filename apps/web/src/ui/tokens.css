@@ -163,6 +163,14 @@
   --metal-silver: #9aa3ab;
   --metal-copper: #b96a3c;
 
+  /* A creature's condition as players judge it by eye (campaign): healthy → hurt → wounded → dying → down.
+   * Read through healthCondition.ts, which blends between them. Saturated on purpose: the colour is the reading. */
+  --condition-healthy: var(--palette-green-6);
+  --condition-hurt: var(--palette-yellow-5);
+  --condition-wounded: var(--palette-orange-6);
+  --condition-dying: var(--palette-red-8);
+  --condition-down: #0d0907;
+
   /* ---------- Scales ---------- */
   /* Type */
   --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",

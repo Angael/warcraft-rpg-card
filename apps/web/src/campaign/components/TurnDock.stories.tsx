@@ -25,6 +25,8 @@ const withCrowd = (activeId: string): CampaignView => {
             kind: index === 3 ? ("ally" as const) : ("enemy" as const),
             name,
             health: index === 3 ? { current: 22, max: 30 } : undefined,
+            // What players get of an enemy's health: green, yellow, red.
+            condition: index === 3 ? undefined : [0.9, 0.55, 0.15][index],
             statuses:
               index === 0
                 ? [
