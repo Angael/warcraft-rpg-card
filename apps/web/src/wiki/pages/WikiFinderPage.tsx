@@ -24,6 +24,7 @@ import {
   startTransition,
   useDeferredValue,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -219,6 +220,22 @@ export function WikiFinderPage({
     }, URL_AFTER_MS);
   };
 
+  // URL navigation (including Quick Find) bypasses the finder's keyboard scrolling.
+  const pageRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!wide || !urlId || pickedId !== urlId) return;
+    const list =
+      pageRef.current?.querySelector<HTMLElement>('[role="listbox"]');
+    const row = list?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!list || !row) return;
+    const bounds = list.getBoundingClientRect();
+    const item = row.getBoundingClientRect();
+    if (item.top < bounds.top || item.bottom > bounds.bottom) {
+      list.scrollTop +=
+        item.top - bounds.top - (list.clientHeight - item.height) / 2;
+    }
+  }, [wide, urlId, pickedId]);
+
   const anchor = hash ? decodeURIComponent(hash.slice(1)) : "";
   useEffect(() => {
     if (!picked || !wide) return;
@@ -242,7 +259,7 @@ export function WikiFinderPage({
     wide ? finderHref(kind, e.id) : entryHref(e.id);
 
   return (
-    <div className={s.page} data-kind-group={kindGroup(kind)}>
+    <div ref={pageRef} className={s.page} data-kind-group={kindGroup(kind)}>
       <Crumbs items={[<span key="k">{label}</span>]} />
       <Finder
         key={kind}
