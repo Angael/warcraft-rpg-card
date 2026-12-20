@@ -31,7 +31,7 @@ test("Quick Find reveals the selected creature in the sidebar", async ({
   page,
   isMobile,
 }) => {
-  const name = "Wierzchowiec Niebojowy (Duży)";
+  const name = "Wielki Małpiszon";
   await page.goto("/wiki");
   await page.getByLabel("Szukaj w podręczniku (Ctrl+K)").first().waitFor();
   await page.keyboard.press("Control+k");
