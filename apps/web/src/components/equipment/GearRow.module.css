@@ -71,6 +71,9 @@
   min-width: 60px;
   font-weight: 600;
 }
+.damage :placeholder-shown {
+  font-weight: 400;
+}
 .slot {
   display: inline-flex;
   align-items: center;

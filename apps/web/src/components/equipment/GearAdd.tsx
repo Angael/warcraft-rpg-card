@@ -59,7 +59,7 @@ export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
         className={s.input}
         size="sm"
         aria-label="Nazwa nowego przedmiotu"
-        placeholder="Nowy przedmiot, np. Miecz +2 STR"
+        placeholder="Np. Miecz +2 STR"
         autoComplete="off"
         value={text}
         onChange={(event) => setText(event.currentTarget.value)}

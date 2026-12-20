@@ -1,9 +1,9 @@
-import { wornArmorValue } from "@/domain/character/gear";
 /**
  * Why: explain each computed combat number (defence, movement, ranges, load, improvised damage) as a formula with the character's terms.
  * Use in: FormulaBreakdown tooltips of DerivedStatsTile, AttackTile and LoadTile.
  * Keep out: the numbers shown on the sheet (lib/calculations, engine); statBreakdowns.test.ts keeps both equal.
  */
+import { wornArmorValue } from "@/domain/character/gear";
 import {
   type CharacterDerived,
   sourceLabel,
