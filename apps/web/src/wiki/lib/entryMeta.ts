@@ -36,7 +36,7 @@ export function entryMetaLine(
           .join(" · ") || undefined
       );
     case "creature":
-      return [e.size, e.life ? `Życie ${e.life}` : ""]
+      return [e.type ?? e.size, e.life ? `Życie ${e.life}` : ""]
         .filter(Boolean)
         .join(" · ");
     case "recipe":

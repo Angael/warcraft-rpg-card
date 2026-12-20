@@ -266,7 +266,7 @@ export function entryIssues(e: HandbookEntry, byId: Index): string[] {
     out.push(
       `shape-activation: activation ${JSON.stringify(a.activation)} is not a bare lowercase word`,
     );
-  for (const key of ["group", "size", "category"])
+  for (const key of ["group", "size", "type", "category"])
     if (a[key] !== undefined && !isStr(a[key]))
       out.push(`shape-${key}: ${key} must be a string`);
 

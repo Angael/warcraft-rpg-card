@@ -14,6 +14,7 @@ import {
   roman,
 } from "../lib/handbook";
 import { countLabel, kindHref, plural } from "../lib/kinds";
+import type { ListView } from "../lib/listViewPreference";
 import type { WikiIndex } from "../lib/wikiIndex";
 import type { WikiSummary } from "../lib/wikiSummary";
 
@@ -47,11 +48,13 @@ export interface FinderLevelDef {
 export interface KindFinderConfig {
   placeholder: string;
   /**
-   * How much room the picture gets: `list` (default; kinds with no or few pictures: a small icon at most),
-   * `media` (most entries have one and it helps tell them apart: 44px thumbnails), `gallery` (every entry has a
-   * portrait and the art is the point: a grid of picture cards).
+   * The list's starting view, for kinds whose entries have pictures; the person can switch it (ListViewSwitch).
+   * `gallery` (every entry has a portrait and the art is the point), `media` (a picture helps tell entries
+   * apart) or `list`. Left out: few or no pictures, always a compact list with no switch.
    */
-  view?: "list" | "media" | "gallery";
+  view?: ListView;
+  /** Views on offer; default: all of them. */
+  views?: readonly ListView[];
   /** Fixed grouping, outermost first: none (flat list), one level, or groups with sub-groups. */
   levels: [] | [FinderLevelDef] | [FinderLevelDef, FinderLevelDef];
   /** Item order inside the innermost group without a query; default: by name. */
@@ -272,6 +275,7 @@ const classPath: KindFinderConfig = {
 
 const abilitySchool: KindFinderConfig = {
   placeholder: "Szukaj szkoły lub księgi…",
+  view: "list",
   levels: [classLevel],
   // Book order: a class's schools read as its handbook chapter (core school first), advanced books as printed.
   sortItems: (a, b, hb) => {
@@ -289,6 +293,9 @@ const categoryOf = (e: WikiSummary) =>
 
 const recipe: KindFinderConfig = {
   placeholder: "Szukaj receptury: mikstura, gulasz…",
+  view: "list",
+  // 56px icons: they would blur on picture cards.
+  views: ["media", "list"],
   levels: [{ keyOf: categoryOf, headOf: (k) => ({ title: k }) }],
   meta: (e, hb) => {
     const line = entryMetaLine(e, hb);
@@ -498,7 +505,7 @@ const RULE_CHAPTERS: Chapter[] = [
     key: "wierzchowce",
     head: {
       title: "Wierzchowce i towarzysze",
-      linkId: "rule:zasady_walki_na_wierzchowcu",
+      linkId: "rule:suplement_wierzchowcow",
     },
   },
   { from: 499, key: "tabele", head: { title: "Tabele dodatkowe" } },

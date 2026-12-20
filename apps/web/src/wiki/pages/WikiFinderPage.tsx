@@ -6,6 +6,7 @@
  * Desktop keeps the selected entry open beside the list as the full entry (EntryPane): the main way to read these
  * kinds there, entry pages redirect here. ↑/↓, clicks and Enter only select (no navigation): the row highlight is
  * instant, the pane renders deferred (held keys skip the entries in between), `?id=` follows once the keys rest.
+ * Kinds with pictures can switch between picture cards and rows (ListViewSwitch), remembered per kind.
  * Phones open the entry page (tap or Enter). Query and selection live in the URL so Back and shared links keep them.
  * Use in: WikiKindPage, for kinds listed in KIND_FINDERS (mount with `key={kind}`).
  * Keep out: per-kind order and grouping definitions (kindFinders.ts), entry rendering (components/Entry).
@@ -39,9 +40,16 @@ import {
 import { EntryLink, EntryThumb } from "../components/Entry";
 import { Highlighted } from "../components/Highlighted";
 import { KindIcon, kindGroup } from "../components/KindMarker";
+import { ListViewSwitch } from "../components/ListViewSwitch";
 import { entryThumbSrc } from "../lib/alchemyImages";
-import { entryTitle, firstImage } from "../lib/handbook";
+import { entryTitle, firstImage, schoolEmblem } from "../lib/handbook";
 import { KIND_LABELS, entryHref } from "../lib/kinds";
+import {
+  LIST_VIEWS,
+  type ListView,
+  readListView,
+  saveListView,
+} from "../lib/listViewPreference";
 import { recordRecentEntry } from "../lib/recentEntries";
 import { buildSearchDocs, normalize, search } from "../lib/search";
 import type { WikiIndex } from "../lib/wikiIndex";
@@ -61,6 +69,19 @@ import s from "./wikiFinder.module.css";
 const RECENT_AFTER_MS = 1200;
 /** The URL follows the selection once ↑/↓ rests this long: held keys don't churn the router/history. */
 const URL_AFTER_MS = 250;
+
+const ROW_VARIANTS = {
+  gallery: "card",
+  tiles: "tile",
+  media: "media",
+  list: "row",
+} as const satisfies Record<ListView, string>;
+const ICON_SIZES: Record<ListView, number> = {
+  gallery: 36,
+  tiles: 28,
+  media: 20,
+  list: 16,
+};
 
 const entryKey = (e: WikiSummary) => e.id;
 
@@ -206,7 +227,14 @@ export function WikiFinderPage({
   const deferred = useDeferredValue(wanted);
   const shown = deferred?.id === wanted?.id ? deferred : undefined;
   const label = KIND_LABELS[kind];
-  const view = config.view ?? "list";
+  const views = config.views ?? LIST_VIEWS;
+  const [view, setView] = useState<ListView>(
+    () => (config.view && readListView(kind, views)) ?? config.view ?? "list",
+  );
+  const changeView = (next: ListView) => {
+    setView(next);
+    saveListView(kind, next);
+  };
   useDocumentTitle(wide && picked && shown ? shown.name : label);
 
   const select = (e: WikiSummary) => {
@@ -263,6 +291,11 @@ export function WikiFinderPage({
         pending={pending}
         searchLabel={`Szukaj: ${label.toLocaleLowerCase("pl")}`}
         placeholder={config.placeholder}
+        filters={
+          config.view ? (
+            <ListViewSwitch value={view} views={views} onChange={changeView} />
+          ) : undefined
+        }
         groups={groups}
         getKey={entryKey}
         selectedKey={wide ? selected?.id : undefined}
@@ -270,17 +303,16 @@ export function WikiFinderPage({
         selectInPlace={wide}
         onActivate={(e) => navigate(entryHref(e.id))}
         empty={<EmptyState size="sm">Brak wpisów.</EmptyState>}
-        layout={view === "gallery" ? "gallery" : "list"}
+        revealKey={view}
+        layout={view === "gallery" || view === "tiles" ? view : "list"}
         renderItem={(e, option) => (
           <FinderRow
             {...option}
             component={Link}
             to={rowHref(e)}
-            variant={
-              view === "gallery" ? "card" : view === "media" ? "media" : "row"
-            }
+            variant={ROW_VARIANTS[view]}
             aria-current={wide && selected?.id === e.id ? "page" : undefined}
-            leading={rowPicture(e, kind, view)}
+            leading={rowPicture(e, hb, view)}
             title={<Highlighted text={entryTitle(hb, e)} query={searchQ} />}
             meta={config.meta(e, hb)}
           />
@@ -305,15 +337,11 @@ export function WikiFinderPage({
  * A row's picture for the kind's view: the small thumb in lists, the bare picture (sized by the Finder) in media
  * rows and cards, the kind icon standing in where an entry has none (so media rows and cards stay aligned).
  */
-function rowPicture(
-  e: WikiSummary,
-  kind: EntryKind,
-  view: NonNullable<KindFinderConfig["view"]>,
-) {
-  const src = entryThumbSrc(e);
+function rowPicture(e: WikiSummary, hb: WikiIndex, view: ListView) {
+  const src = entryThumbSrc(e) ?? crestSrc(e, hb, view);
   if (view === "list")
     return src ? <EntryThumb entry={e} size={22} /> : undefined;
-  if (!src) return <KindIcon kind={kind} size={view === "gallery" ? 36 : 20} />;
+  if (!src) return <KindIcon kind={e.kind} size={ICON_SIZES[view]} />;
   const art = firstImage(e);
   return (
     <img
@@ -326,6 +354,10 @@ function rowPicture(
     />
   );
 }
+
+/** Class schools have no picture of their own: their class's crest (compact rows leave it to the group head). */
+const crestSrc = (e: WikiSummary, hb: WikiIndex, view: ListView) =>
+  view === "list" ? undefined : schoolEmblem(hb, e)?.image.src;
 
 /**
  * Split `items` by a level's key, keeping item order. With a query (`bookIndex` unset) groups keep first-appearance
