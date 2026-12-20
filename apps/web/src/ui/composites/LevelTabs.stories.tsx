@@ -86,3 +86,19 @@ export const Narrow: Story = {
     ),
   ],
 };
+
+/** All unlocked choices made, previewing the next level. */
+export const NextLevel: Story = {
+  decorators: Narrow.decorators,
+  args: {
+    current: 10,
+    steps: [
+      ...meta.args.steps.map((step) =>
+        step.at === 7
+          ? { key: "7", at: 7, state: "done" as const, title: "Tarcze" }
+          : step,
+      ),
+      { key: "22", at: 22, state: "locked", title: "1 z 4 zdolności" },
+    ],
+  },
+};

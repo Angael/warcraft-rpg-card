@@ -48,7 +48,12 @@ import {
 } from "../components/EntryIllustrations";
 import { KindIcon, kindGroup } from "../components/KindMarker";
 import { WikiNotFound } from "../components/WikiNotFound";
-import { alchemyKey, entryImage, parseIngredient } from "../lib/alchemyImages";
+import {
+  alchemyKey,
+  entryImage,
+  entryThumbSrc,
+  parseIngredient,
+} from "../lib/alchemyImages";
 import { entryMetaLine, snippet } from "../lib/entryMeta";
 import {
   abilityMeta,
@@ -742,7 +747,7 @@ function RefGrid({ hb, entry }: { hb: WikiIndex; entry: HandbookEntry }) {
               component={EntryLink}
               id={e.id}
               leading={
-                entryImage(e) ? (
+                entryThumbSrc(e) ? (
                   <EntryThumb entry={e} size={30} />
                 ) : (
                   <KindIcon kind={e.kind} size={15} />
@@ -755,6 +760,22 @@ function RefGrid({ hb, entry }: { hb: WikiIndex; entry: HandbookEntry }) {
         })}
       </div>
     </section>
+  );
+}
+
+/** Children, then refs; a section without text of its own opens with its "Spis" so the links aren't buried. */
+function ChildrenAndRefs({
+  hb,
+  entry,
+}: { hb: WikiIndex; entry: HandbookEntry }) {
+  const refs = <RefGrid hb={hb} entry={entry} />;
+  const toc = !hasOwnContent(entry);
+  return (
+    <>
+      {toc ? refs : null}
+      <ChildSections hb={hb} entry={entry} />
+      {toc ? null : refs}
+    </>
   );
 }
 
@@ -1008,8 +1029,7 @@ function EntryArticle({ hb, entry }: { hb: WikiIndex; entry: HandbookEntry }) {
         {entry.kind === "classPath" ? (
           <PathLevels hb={hb} path={entry} />
         ) : null}
-        <ChildSections hb={hb} entry={entry} />
-        <RefGrid hb={hb} entry={entry} />
+        <ChildrenAndRefs hb={hb} entry={entry} />
         {entry.kind === "ingredient" ? (
           <UsedInRecipes hb={hb} entry={entry} />
         ) : null}
@@ -1149,8 +1169,7 @@ function EntryPaneArticle({
       )}
       <EntryMainCard entry={entry} quest={questOf(entry)} />
       {entry.kind === "classPath" ? <PathLevels hb={hb} path={entry} /> : null}
-      <ChildSections hb={hb} entry={entry} />
-      <RefGrid hb={hb} entry={entry} />
+      <ChildrenAndRefs hb={hb} entry={entry} />
       {entry.kind === "ingredient" ? (
         <UsedInRecipes hb={hb} entry={entry} />
       ) : null}

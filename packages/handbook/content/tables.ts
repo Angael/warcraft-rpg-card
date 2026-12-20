@@ -741,7 +741,7 @@ const data: TablesFile = {
     {
       id: "table:zbroje_wierzchowcow",
       kind: "table",
-      name: "Zbroje wierzchowców",
+      name: "Zbroje wierzchowców — wartości pancerza",
       page: 487,
       images: [
         {
@@ -1063,7 +1063,7 @@ const data: TablesFile = {
     {
       id: "table:zbroje_dla_wierzchowcow",
       kind: "table",
-      name: "Zbroje dla Wierzchowców",
+      name: "Zbroje wierzchowców — ceny i waga",
       page: 490,
       text: "Waga pancerzy noszonych w ekwipunku liczy się do Obciążenia, a podczas ich noszenia, nie dolicza się ich.",
       columns: ["Nazwa", "Cena", "Waga"],

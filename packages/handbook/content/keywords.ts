@@ -669,8 +669,8 @@ const data: KeywordsFile = {
       kind: "keyword",
       name: "Wierzchowiec",
       page: 497,
-      group: "Suplement wierzchowców – słowa kluczowe",
-      text: "Wierzchowcem może zostać każda chętna istota o rozmiarze większym od jeźdźca. Wyjątkiem są postacie rozmiaru dużego, które mogą dosiadać duże wierzchowce. Warunkiem skutecznego dosiadania jakiejkolwiek istoty, jest posiadanie wykupionej umiejętności „Jeździectwo (1)”. Jeździec zawsze ma pełną kontrolę nad wierzchowcem i dzieli z nim inicjatywę, chyba że inaczej uzna mistrz gry. Wierzchowcem nie może zostać postać kontrolowana przez innego gracza.",
+      parentId: "rule:suplement_wierzchowcow",
+      text: "Wierzchowcem może zostać każda chętna istota o rozmiarze większym od jeźdźca. Wyjątkiem są postacie rozmiaru dużego, które mogą dosiadać duże wierzchowce. Warunkiem skutecznego dosiadania jakiejkolwiek istoty, jest posiadanie wykupionej umiejętności „[[Jeździectwo (1)|skill:jezdziectwo]]”. Jeździec zawsze ma pełną kontrolę nad wierzchowcem i dzieli z nim inicjatywę, chyba że inaczej uzna mistrz gry. Wierzchowcem nie może zostać postać kontrolowana przez innego gracza.",
     },
   ],
 };

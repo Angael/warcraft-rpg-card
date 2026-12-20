@@ -556,6 +556,7 @@ const entryContent = (e: HandbookEntry): string => {
     }
   if (typeof anyE.group === "string") parts.push(anyE.group);
   if (typeof anyE.size === "string") parts.push(anyE.size);
+  if (typeof anyE.type === "string") parts.push(anyE.type);
   if (typeof anyE.activation === "string") parts.push(anyE.activation);
   if (typeof anyE.puCost === "number") parts.push(String(anyE.puCost), "PU");
   const quest = anyE.quest as { task: string; reward: string } | undefined;
