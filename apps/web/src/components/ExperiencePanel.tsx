@@ -181,6 +181,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
         <Stack gap="md">
           <NumberInput
             label="Surowe PD z sesji"
+            autoFocus
             min={0}
             value={addRawXPDraft}
             onChange={setAddRawXPDraft}

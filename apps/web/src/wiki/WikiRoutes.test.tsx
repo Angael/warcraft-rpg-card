@@ -159,6 +159,33 @@ it.each([
   expect(heading("Gnomy") !== null).toBe(isWide);
 });
 
+it("a picture list switches its view and remembers it per kind", async () => {
+  window.localStorage.clear();
+  const view = (name: string) =>
+    page().getByRole<HTMLInputElement>("radio", { name });
+  await open("/istoty");
+  expect(view("Duże").checked).toBe(true);
+  await act(async () => view("Lista").click());
+  expect(page().getByRole("listbox").dataset.layout).toBe("list");
+
+  await act(async () => navigate("/wiki/rasy"));
+  expect(view("Duże").checked).toBe(true);
+  await act(async () => navigate("/wiki/istoty"));
+  expect(view("Lista").checked).toBe(true);
+});
+
+it("the mount supplement gathers its rules and stat blocks", async () => {
+  await openEntry("rule:suplement_wierzchowcow");
+  expect(heading("Zasady walki na wierzchowcu 8")).not.toBeNull();
+  expect(heading("Zasady walki na zwierzęcym towarzyszu 4")).not.toBeNull();
+  expect(page().getByRole("link", { name: /Koń bitewny/ })).toBeTruthy();
+});
+
+it("old links to the mounted combat heading open the supplement", async () => {
+  await openEntry("rule:zasady_walki_na_wierzchowcu");
+  expect(heading("Suplement wierzchowców")).not.toBeNull();
+});
+
 it("a table links its items", async () => {
   await openEntry("table:bronie_jednoreczne");
   expect(heading("Bronie Jednoręczne")).not.toBeNull();

@@ -1,11 +1,7 @@
 /* Over the page and its buttons, under dialogs: an open one is finished first. */
 .card {
-  position: fixed;
-  z-index: 140;
-  right: 20px;
-  bottom: 20px;
   display: flex;
-  width: min(360px, calc(100% - 24px));
+  width: min(360px, 100%);
   overflow: hidden;
   border-radius: var(--r-card);
   background: var(--bg-art);
@@ -33,12 +29,6 @@
   width: 112px;
   height: 104px;
   background: color-mix(in srgb, var(--accent-9) 30%, var(--bg-art));
-}
-.face img {
-  width: 100%;
-  height: 104px;
-  object-fit: cover;
-  object-position: center 25%;
 }
 .words {
   display: flex;
@@ -70,17 +60,6 @@
 }
 .close:hover {
   color: var(--text-on-art);
-}
-
-@media (max-width: 992px) {
-  .card {
-    right: 12px;
-    bottom: calc(
-      var(--sheet-tabbar-h, 60px) +
-      env(safe-area-inset-bottom) +
-      12px
-    );
-  }
 }
 
 @keyframes deal {

@@ -12,8 +12,8 @@ import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { notePath } from "../noteActions";
-import { noteThumbUrl } from "../notesApi";
 import { useCampaignNotes } from "../notesStore";
+import { HandoutArt } from "./HandoutArt";
 import s from "./NewHandout.module.css";
 import { NoteKindIcon } from "./NoteKindIcon";
 
@@ -49,7 +49,7 @@ export function NewHandoutCard({
       <PlainButton className={s.open} onClick={onOpen}>
         <span className={s.face}>
           {note.kind === "image" ? (
-            <img src={noteThumbUrl(campaignId, note.id)} alt="" />
+            <HandoutArt campaignId={campaignId} note={note} />
           ) : (
             <NoteKindIcon note={note} size={30} />
           )}

@@ -15,6 +15,7 @@
  * Layouts: `list` (default) stacks rows; `gallery` lays each group's items out as a grid of picture cards
  * (`FinderRow variant="card"`) for kinds whose art is the point (races, classes, creatures). In a gallery ↑/↓ move
  * to the card visually above/below and ←/→ step through cards once the caret sits at that end of the search text.
+ * `tiles`: the same grid with small cards that only show the name (`FinderRow variant="tile"`).
  * `fill`: for a container of fixed height (a dialog): the Finder takes all of it, and the list and the detail scroll
  * on their own instead of sticking to the page.
  * Use in: list/finder pages and dialogs. Rows are `FinderRow` (render it as a router Link via `component`).
@@ -30,6 +31,7 @@ import {
   startTransition,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -102,8 +104,10 @@ export type FinderProps<T> = {
   onActiveChange?: (item: T) => void;
   /** Master-detail: plain clicks and Enter select the option (→ `onActiveChange`) instead of opening it. */
   selectInPlace?: boolean;
-  /** `gallery`: each group's items form a grid of picture cards (render rows with `variant="card"`). */
-  layout?: "list" | "gallery";
+  /** `gallery`: each group's items form a grid of picture cards (`variant="card"`); `tiles`: small ones (`"tile"`). */
+  layout?: "list" | "gallery" | "tiles";
+  /** Changes when the rows change size (a view switch): scrolls the list back to the selected item. */
+  revealKey?: string;
   /** Fill a fixed-height container instead of the page. */
   fill?: boolean;
   /** Wide-screen detail pane; the list becomes a sticky sidebar beside it. */
@@ -137,6 +141,7 @@ export function Finder<T>({
   onActiveChange,
   selectInPlace,
   layout = "list",
+  revealKey,
   fill,
   detail,
   empty,
@@ -175,6 +180,19 @@ export function Finder<T>({
     return () => window.clearTimeout(t);
   }, []);
 
+  // A linked entry deep in the list, or a view switch: show the selected item in a list that scrolls on its own.
+  const listRef = useRef<HTMLDivElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the rows are complete or change size, not on every selection
+  useLayoutEffect(() => {
+    const el = listRef.current;
+    const item = el?.querySelector('[role="option"][data-selected]');
+    if (!full || !el || !item || el.scrollHeight <= el.clientHeight) return;
+    const box = el.getBoundingClientRect();
+    const r = item.getBoundingClientRect();
+    if (r.top < box.top + 60 || r.bottom > box.bottom)
+      el.scrollTop += r.top - box.top - (box.height - r.height) / 2;
+  }, [full, revealKey]);
+
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
   const indexByKey = useMemo(
     () => new Map(flat.map((item, i) => [getKey(item), i])),
@@ -199,7 +217,7 @@ export function Finder<T>({
     document.getElementById(optionId(i))?.scrollIntoView({ block: "nearest" });
     onActiveChange?.(item);
   };
-  const gallery = layout === "gallery";
+  const gallery = layout !== "list";
   /** Gallery ↑/↓: the card in the nearest row above/below, closest horizontally to the active one. */
   const verticalNeighbour = (dir: 1 | -1): number | undefined => {
     const from = document.getElementById(optionId(activeIndex));
@@ -263,7 +281,10 @@ export function Finder<T>({
   let index = 0;
   const wrapItems = (rows: ReactNode[]) =>
     gallery && rows.length ? (
-      <div role="presentation" className={s.grid}>
+      <div
+        role="presentation"
+        className={cx(s.grid, layout === "tiles" && s.tiles)}
+      >
         {rows}
       </div>
     ) : (
@@ -274,6 +295,7 @@ export function Finder<T>({
       (empty ?? <EmptyState size="sm">Brak wyników.</EmptyState>)
     ) : (
       <div
+        ref={listRef}
         id={listId}
         // biome-ignore lint/a11y/useSemanticElements: ARIA listbox driven by the combobox input (aria-activedescendant)
         role="listbox"
@@ -457,9 +479,9 @@ type FinderRowOwnProps = {
    * `row` (default): one compact line pair with a small icon. `media`: a taller row with a 44px picture
    * (pass the bare <img> or an icon as `leading`) and a two-line meta. `card`: a picture card for
    * `layout="gallery"`; `leading` (an <img>) fills it, title and meta sit on a scrim at the bottom, an icon
-   * `leading` is centred as a placeholder.
+   * `leading` is centred as a placeholder. `tile`: a small card for `layout="tiles"`, without the meta.
    */
-  variant?: "row" | "media" | "card";
+  variant?: "row" | "media" | "card" | "tile";
   /** Main line (name). */
   title: ReactNode;
   /** Muted second line (facts, category). */
@@ -489,15 +511,16 @@ export function FinderRow<C extends ElementType = "div">({
   ...props
 }: FinderRowProps<C>) {
   const C: ElementType = component ?? "div";
-  if (variant === "card")
+  const tile = variant === "tile";
+  if (variant === "card" || tile)
     return (
-      <C {...props} className={cx(s.card, className)}>
+      <C {...props} className={cx(s.card, tile && s.tile, className)}>
         <span className={s.cardArt} aria-hidden>
           {leading}
         </span>
         <span className={s.cardText}>
           <span className={s.cardTitle}>{title}</span>
-          {meta ? <span className={s.cardMeta}>{meta}</span> : null}
+          {meta && !tile ? <span className={s.cardMeta}>{meta}</span> : null}
         </span>
         {trailing ? <span className={s.cardTrailing}>{trailing}</span> : null}
       </C>

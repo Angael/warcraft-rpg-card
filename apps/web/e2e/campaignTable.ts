@@ -49,8 +49,9 @@ export const dock = (page: Page) =>
 /** The dock's order of play; it unfolds with its toggle. */
 export const dockQueue = (page: Page) =>
   page.getByRole("list", { name: "Kolejka" });
+/** The creatures behind the GM's screen. */
 export const bench = (page: Page) =>
-  page.getByRole("list", { name: "Pod stołem" });
+  page.getByRole("list", { name: "Za ekranem" });
 export const row = (list: Locator, name: string) =>
   list.getByRole("listitem", { name, exact: true });
 export const button = (scope: Page | Locator, name: string | RegExp) =>

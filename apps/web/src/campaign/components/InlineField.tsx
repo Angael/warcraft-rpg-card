@@ -3,25 +3,23 @@
  * Every save here goes to the server and to everybody's screen, so the `@/ui` inputs, which report each
  * keystroke, do not fit. A click selects the whole value, so typing replaces it. Escape drops what was typed.
  * Numbers are underlined at rest: in a list of read-only numbers these are the ones you can change.
- * With `commitAfter` it also saves a moment after typing stops, with the cursor still in it (the GM's empty
- * creature: typing its name makes it real, so it can be dragged up before leaving the field).
+ * `onEnter` runs after Enter has saved the value: the caller may move on to the next field.
  * Use in: campaign screens (initiative, round, names of creatures).
  */
 import { cx } from "@/ui";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import s from "./InlineField.module.css";
 
 function InlineField({
   value,
   accepts,
-  commitAfter,
+  onEnter,
   onCommit,
   ...input
 }: {
   value: string;
   accepts?: RegExp;
-  /** Ms after the last key; absent = only on Enter or leaving. */
-  commitAfter?: number;
+  onEnter?: () => void;
   /** Only when the text changed. */
   onCommit: (text: string) => void;
   className?: string;
@@ -32,11 +30,6 @@ function InlineField({
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const cancelled = useRef(false);
-  useEffect(() => {
-    if (commitAfter === undefined || draft === null || draft === value) return;
-    const timer = setTimeout(() => onCommit(draft), commitAfter);
-    return () => clearTimeout(timer);
-  });
   return (
     <input
       {...input}
@@ -59,6 +52,7 @@ function InlineField({
         if (event.key !== "Enter" && event.key !== "Escape") return;
         cancelled.current = event.key === "Escape";
         event.currentTarget.blur();
+        if (event.key === "Enter") onEnter?.();
       }}
     />
   );
@@ -68,12 +62,15 @@ export function NumberField({
   value,
   min,
   max,
+  placeholder = "",
   onCommit,
   "aria-label": label,
 }: {
   value: number | null;
   min: number;
   max: number;
+  /** What goes into an empty field. */
+  placeholder?: string;
   /** Null when the field was cleared. Not called when nothing changed. */
   onCommit: (value: number | null) => void;
   "aria-label": string;
@@ -83,7 +80,7 @@ export function NumberField({
       className={cx(s.field, s.number)}
       aria-label={label}
       inputMode="numeric"
-      placeholder=""
+      placeholder={placeholder}
       accepts={/^-?\d*$/}
       value={String(value ?? "")}
       onCommit={(text) => {
@@ -100,14 +97,14 @@ export function NameField({
   value,
   placeholder,
   maxLength,
-  commitAfter,
+  onEnter,
   onCommit,
   "aria-label": label,
 }: {
   value: string;
   placeholder?: string;
   maxLength: number;
-  commitAfter?: number;
+  onEnter?: () => void;
   onCommit: (name: string) => void;
   "aria-label": string;
 }) {
@@ -117,7 +114,7 @@ export function NameField({
       aria-label={label}
       placeholder={placeholder}
       maxLength={maxLength}
-      commitAfter={commitAfter}
+      onEnter={onEnter}
       value={value}
       onCommit={(text) => {
         const name = text.trim();

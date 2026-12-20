@@ -1,5 +1,5 @@
 /**
- * Why: everything a hand can do to a picture: wheel and trackpad zoom to the cursor, drag with a little glide,
+ * Why: everything a hand can do to a picture: wheel and trackpad zoom to the cursor, drag (also with the middle button) with a little glide,
  * pinch, double click or double tap, keyboard, quarter turns, and a sideways swipe when there is a next picture. The
  * picture keeps filling its frame when the frame changes size.
  * Use in: ZoomStage (the frame) and ZoomControls (the buttons), tied together by one `useZoom`; Lightbox and any
@@ -224,19 +224,26 @@ export function useZoom(options: ZoomOptions) {
     let start: Point | null = null;
     let travelled = 0;
     let pinched = false;
+    /** One finger belongs to what lies over the picture (a drawing); a second one makes it a pinch. */
+    let isSkipped = false;
+    /** The middle button only moves the picture. */
+    let isMiddle = false;
     let velocity: Point = { x: 0, y: 0 };
     let lastMove = 0;
     let lastTap: (Point & { time: number }) | null = null;
 
     const onPointerDown = (event: PointerEvent) => {
-      if (
-        event.button !== 0 ||
-        (event.target as Element).closest("button, a, [data-zoom-skip]")
-      )
+      if (event.button > 1 || (event.target as Element).closest("button, a"))
         return;
-      element.setPointerCapture(event.pointerId);
+      const skips =
+        event.button === 0 &&
+        (event.target as Element).closest("[data-zoom-skip]") !== null;
+      if (skips && event.pointerType !== "touch") return;
+      if (!skips) element.setPointerCapture(event.pointerId);
       const at = fromMiddle(event);
       if (!pointers.size) {
+        isSkipped = skips;
+        isMiddle = event.button === 1;
         start = at;
         travelled = 0;
         pinched = false;
@@ -272,7 +279,7 @@ export function useZoom(options: ZoomOptions) {
         );
         return;
       }
-      if (travelled < TAP_TRAVEL) return;
+      if (travelled < TAP_TRAVEL || isSkipped) return;
       if (state.view) {
         const elapsed = Math.max(event.timeStamp - lastMove, 1);
         lastMove = event.timeStamp;
@@ -294,7 +301,7 @@ export function useZoom(options: ZoomOptions) {
       const { state, view, options } = now.current;
       const { slide } = state;
       if (slide) update({ slide: 0, motion: "quick" });
-      if (event.type === "pointercancel" || pinched) return;
+      if (event.type === "pointercancel" || pinched || isSkipped) return;
       if (travelled >= TAP_TRAVEL) {
         lastTap = null;
         if (Math.abs(slide) > SWIPE) options.onSwipe?.(slide < 0 ? 1 : -1);
@@ -310,6 +317,7 @@ export function useZoom(options: ZoomOptions) {
           );
         return;
       }
+      if (isMiddle) return;
       if (!isOnPicture(at)) {
         options.onClickBeside?.();
         return;
@@ -324,13 +332,20 @@ export function useZoom(options: ZoomOptions) {
       } else lastTap = { ...at, time: event.timeStamp };
     };
 
+    // No autoscroll where the middle button drags.
+    const onMouseDown = (event: MouseEvent) => {
+      if (event.button === 1) event.preventDefault();
+    };
+
     element.addEventListener("wheel", onWheel, { passive: false });
+    element.addEventListener("mousedown", onMouseDown);
     element.addEventListener("pointerdown", onPointerDown);
     element.addEventListener("pointermove", onPointerMove);
     element.addEventListener("pointerup", onPointerEnd);
     element.addEventListener("pointercancel", onPointerEnd);
     return () => {
       element.removeEventListener("wheel", onWheel);
+      element.removeEventListener("mousedown", onMouseDown);
       element.removeEventListener("pointerdown", onPointerDown);
       element.removeEventListener("pointermove", onPointerMove);
       element.removeEventListener("pointerup", onPointerEnd);
@@ -341,6 +356,7 @@ export function useZoom(options: ZoomOptions) {
   return {
     frameRef: setElement,
     isReady: frame.width > 0,
+    frame,
     picture,
     view,
     isWhole,

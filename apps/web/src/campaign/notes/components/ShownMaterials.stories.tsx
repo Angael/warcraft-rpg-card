@@ -20,15 +20,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The newest is a text: a page to start reading, the rest as a gallery. */
 export const NewestText: Story = {
   args: { notes: text ? [text, ...shown.filter((n) => n !== text)] : shown },
 };
-/** The newest is a picture: whole, with the words beside it on wide screens. */
 export const NewestPicture: Story = {
   args: {
     notes: picture ? [picture, ...shown.filter((n) => n !== picture)] : shown,
   },
 };
-/** Only one thing shown so far: no gallery. */
 export const OnlyOne: Story = { args: { notes: shown.slice(0, 1) } };

@@ -241,6 +241,15 @@ const capped = (health: NonNullable<Participant["health"]>) => ({
   current: Math.min(health.current, health.max),
 });
 
+const npcNames = ({ participants, bench }: CampaignState) =>
+  new Set([...participants, ...bench].map((p) => p.name ?? ""));
+
+/** The name itself when nobody has it, otherwise numbered: adding "Wróg" five times gives "Wróg" … "Wróg 5". */
+export const freeNpcName = (state: CampaignState, name: string): string => {
+  const taken = npcNames(state);
+  return taken.has(name) ? cloneName(name, taken) : name;
+};
+
 /** "Ork" → "Ork 2", "Ork 2" → "Ork 3": the first number after the original's that nobody has. */
 const cloneName = (original: string, taken: ReadonlySet<string>): string => {
   const [, base, number] = /^(.*?)(?: (\d{1,3}))?$/s.exec(original) ?? [];
@@ -470,12 +479,11 @@ export const applyAction = (
       const index = list.findIndex((p) => p.id === action.participantId);
       const original = list[index];
       if (!original || original.kind === "character") return state;
-      const names = [...participants, ...bench].map((p) => p.name ?? "");
       const next = [...list];
       next.splice(index + 1, 0, {
         ...original,
         id: action.id,
-        name: cloneName(original.name ?? "", new Set(names)),
+        name: cloneName(original.name ?? "", npcNames(state)),
         ended: [],
       });
       return onTable

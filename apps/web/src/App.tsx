@@ -159,11 +159,13 @@ function AppFrame() {
         </Routes>
 
         <NoteEditorModal />
-        <TurnDock />
         <QuickFindHost />
-        {summary?.role === "player" ? (
-          <NewHandout key={summary.id} campaignId={summary.id} />
-        ) : null}
+        <div className={classes.campaignDocks}>
+          {summary?.role === "player" ? (
+            <NewHandout key={summary.id} campaignId={summary.id} />
+          ) : null}
+          <TurnDock />
+        </div>
         <UpdateBanner />
       </div>
     </div>

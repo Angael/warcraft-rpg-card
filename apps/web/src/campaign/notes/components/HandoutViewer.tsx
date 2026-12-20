@@ -2,14 +2,21 @@
  * Why: opens one thing the GM shares (or prepares): a picture full screen, with the other pictures one swipe away; a text
  * as a page to read; a PDF in the browser's own reader, a video in its own player.
  * Use in: the Kampania page (players, also opened from the card about something new) and the GM's notes.
- * Keep out: which note is open (callers keep it) and the list itself (HandoutGallery).
+ * The GM can draw on the picture and set its scale here too. Keep out: which note is open (callers keep it) and the list itself (HandoutGallery).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
-import { Button, Group, Lightbox, Stack } from "@/ui";
-import { type CampaignNote, isVideoType } from "@wrpg/campaign";
+import { Button, Group, Lightbox, type LightboxProps, Stack } from "@/ui";
+import {
+  type CampaignNote,
+  type NoteMap,
+  type Shape,
+  isVideoType,
+} from "@wrpg/campaign";
 import { Download, ExternalLink } from "lucide-react";
 import { useEffect } from "react";
 import { DrawingLayer } from "../drawing/DrawingLayer";
+import { ScaleBar } from "../drawing/ScaleBar";
+import { usePictureEditor } from "../drawing/usePictureEditor";
 import { downloadName } from "../noteActions";
 import { noteFileUrl, noteThumbUrl } from "../notesApi";
 import s from "./HandoutViewer.module.css";
@@ -22,6 +29,8 @@ export function HandoutViewer({
   openId,
   onOpen,
   onShare,
+  onDraw,
+  onMap,
 }: {
   campaignId: string;
   notes: readonly CampaignNote[];
@@ -30,6 +39,9 @@ export function HandoutViewer({
   onOpen: (id: string | null) => void;
   /** GM only. */
   onShare?: (note: CampaignNote, shared: boolean) => void;
+  /** GM only, both or none: the whole new drawing, and the scale. */
+  onDraw?: (note: CampaignNote, drawing: Shape[]) => void;
+  onMap?: (note: CampaignNote, map: NoteMap | null) => void;
 }) {
   const note = notes.find(({ id }) => id === openId);
   const isGone = openId !== null && !note;
@@ -42,42 +54,16 @@ export function HandoutViewer({
   const close = () => onOpen(null);
   if (note.kind === "image") {
     const pictures = notes.filter(({ kind }) => kind === "image");
+    const View = onDraw && onMap ? PictureWorkshop : PictureView;
     return (
-      <Lightbox
-        opened
-        onClose={close}
-        title={title}
-        index={pictures.indexOf(note)}
-        onIndexChange={(index) => onOpen(pictures[index]?.id ?? null)}
-        images={pictures.map(({ id, title, text, file }) => ({
-          src: noteFileUrl(campaignId, id),
-          previewSrc: noteThumbUrl(campaignId, id),
-          width: file?.width ?? 1,
-          height: file?.height ?? 1,
-          alt: title || "Obraz",
-          caption: text ? <NoteText text={text} /> : undefined,
-        }))}
-        overlay={
-          note.drawing?.length
-            ? (scale) => (
-                <DrawingLayer
-                  width={note.file?.width ?? 1}
-                  height={note.file?.height ?? 1}
-                  scale={scale}
-                  shapes={note.drawing ?? []}
-                  map={note.map}
-                />
-              )
-            : undefined
-        }
-        actions={
-          <PictureActions
-            key={note.id}
-            campaignId={campaignId}
-            note={note}
-            onShare={onShare && ((shared) => onShare(note, shared))}
-          />
-        }
+      <View
+        campaignId={campaignId}
+        pictures={pictures}
+        note={note}
+        onOpen={onOpen}
+        onShare={onShare}
+        onDraw={(drawing) => onDraw?.(note, drawing)}
+        onMap={(map) => onMap?.(note, map)}
       />
     );
   }
@@ -99,6 +85,107 @@ export function HandoutViewer({
         </div>
       )}
     </ResponsiveDialog>
+  );
+}
+
+interface PictureProps {
+  campaignId: string;
+  pictures: readonly CampaignNote[];
+  note: CampaignNote;
+  onOpen: (id: string | null) => void;
+  onShare?: (note: CampaignNote, shared: boolean) => void;
+}
+
+/** One of several pictures, full screen. */
+function PictureLightbox({
+  campaignId,
+  pictures,
+  note,
+  onOpen,
+  onShare,
+  ...tools
+}: PictureProps &
+  Pick<LightboxProps, "overlay" | "cover" | "toolbar" | "isBusy" | "onKey">) {
+  return (
+    <Lightbox
+      opened
+      onClose={() => onOpen(null)}
+      title={note.title || "Bez tytułu"}
+      index={pictures.indexOf(note)}
+      onIndexChange={(index) => onOpen(pictures[index]?.id ?? null)}
+      images={pictures.map(({ id, title, text, file }) => ({
+        src: noteFileUrl(campaignId, id),
+        previewSrc: noteThumbUrl(campaignId, id),
+        width: file?.width ?? 1,
+        height: file?.height ?? 1,
+        alt: title || "Obraz",
+        caption: text ? <NoteText text={text} /> : undefined,
+      }))}
+      actions={
+        <PictureActions
+          key={note.id}
+          campaignId={campaignId}
+          note={note}
+          onShare={onShare && ((shared) => onShare(note, shared))}
+        />
+      }
+      {...tools}
+    />
+  );
+}
+
+/** With the drawing and, on a map, its scale bar in the corner. */
+function PictureView(props: PictureProps) {
+  const { drawing, file, map } = props.note;
+  return (
+    <PictureLightbox
+      {...props}
+      overlay={
+        drawing?.length
+          ? () => (
+              <DrawingLayer
+                width={file?.width ?? 1}
+                height={file?.height ?? 1}
+                shapes={drawing}
+                map={map}
+              />
+            )
+          : undefined
+      }
+      cover={
+        map?.perPx
+          ? (zoom) => (
+              <ScaleBar
+                className={s.scaleBar}
+                map={map}
+                scale={zoom.view.scale}
+              />
+            )
+          : undefined
+      }
+    />
+  );
+}
+
+/** The same for the GM, with the drawing tools. */
+function PictureWorkshop({
+  onDraw,
+  onMap,
+  ...props
+}: PictureProps & {
+  onDraw: (drawing: Shape[]) => void;
+  onMap: (map: NoteMap | null) => void;
+}) {
+  const editor = usePictureEditor({ note: props.note, onDraw, onMap });
+  return (
+    <PictureLightbox
+      {...props}
+      overlay={editor.overlay}
+      cover={editor.guide}
+      toolbar={(zoom) => editor.bar(zoom)}
+      isBusy={editor.isActive}
+      onKey={editor.onKey}
+    />
   );
 }
 

@@ -1,8 +1,10 @@
+/** Sheet sidebar for battle controls, personal statuses, resources and note search. */
 import { OwnStatuses } from "@/campaign/components/OwnTurn";
+import { NotePreview } from "@/components/notes/NotePreview";
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
 import {
   NOTES_PANEL_ANCHOR_ID,
-  getNoteExcerpt,
+  filterNotes,
   sortNotesByCreatedDate,
 } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
@@ -14,9 +16,17 @@ import { createCharacterNote } from "@/types/character";
  * Character identity, switching and account actions live in the top bar chip and on `/`.
  * Use in: SheetView.
  */
-import { Button, IconButton, PlainButton, Stack, Text, UiTile } from "@/ui";
-import { Flame, NotebookText, Pencil, Swords } from "lucide-react";
-import { useMemo } from "react";
+import {
+  Button,
+  IconButton,
+  PlainButton,
+  Stack,
+  Text,
+  TextInput,
+  UiTile,
+} from "@/ui";
+import { Flame, NotebookText, Pencil, Search, Swords } from "lucide-react";
+import { useMemo, useState } from "react";
 import classes from "./AppSidebar.module.css";
 
 interface AppSidebarProps {
@@ -36,11 +46,15 @@ export function AppSidebar({
   const openNoteEditor = useNoteEditorModalStore((state) => state.open);
   const updateBasicInfo = useCharacterStore((state) => state.updateBasicInfo);
 
-  const latestNotes = useMemo(
-    () => sortNotesByCreatedDate(character.notes).slice(0, 3),
+  const [searchQuery, setSearchQuery] = useState("");
+  const sortedNotes = useMemo(
+    () => sortNotesByCreatedDate(character.notes),
     [character.notes],
   );
 
+  const visibleNotes = searchQuery.trim()
+    ? filterNotes(sortedNotes, searchQuery)
+    : sortedNotes.slice(0, 3);
   const handleOpenTodayNote = () => {
     const now = new Date();
     const existing = character.notes.find((note) => {
@@ -136,32 +150,49 @@ export function AppSidebar({
                 </IconButton>
               }
             >
-              {latestNotes.length === 0 ? (
-                <Text color="muted" size="sm">
-                  Brak notatek.
-                </Text>
-              ) : (
-                <Stack gap={8}>
-                  {latestNotes.map((note) => (
-                    <PlainButton
-                      key={note.id}
-                      className={classes.noteChip}
-                      type="button"
-                      onClick={() => openNoteEditor(note.id)}
-                    >
-                      <Stack gap={2} style={{ minWidth: 0 }}>
-                        <Text weight="bold" size="sm" lineClamp={1}>
-                          {note.title || "Bez tytułu"}
-                        </Text>
-                        <Text color="muted" size="xs" lineClamp={2}>
-                          {getNoteExcerpt(note.content, 78) ||
-                            "Brak treści notatki."}
-                        </Text>
-                      </Stack>
-                    </PlainButton>
-                  ))}
-                </Stack>
-              )}
+              <Stack gap={8}>
+                <TextInput
+                  type="search"
+                  aria-label="Szukaj we wszystkich notatkach"
+                  placeholder="Szukaj w notatkach…"
+                  leftSection={<Search size={15} />}
+                  value={searchQuery}
+                  onChange={(event) =>
+                    setSearchQuery(event.currentTarget.value)
+                  }
+                />
+                {visibleNotes.length === 0 ? (
+                  <Text color="muted" size="sm">
+                    {searchQuery.trim()
+                      ? "Nie znaleziono notatek."
+                      : "Brak notatek."}
+                  </Text>
+                ) : (
+                  <Stack gap={8}>
+                    {visibleNotes.map((note) => (
+                      <PlainButton
+                        key={note.id}
+                        className={classes.noteChip}
+                        type="button"
+                        onClick={() => openNoteEditor(note.id)}
+                      >
+                        <Stack gap={2} style={{ minWidth: 0 }}>
+                          <Text weight="bold" size="sm" lineClamp={1}>
+                            {note.title || "Bez tytułu"}
+                          </Text>
+                          <Text color="muted" size="xs" lineClamp={2}>
+                            <NotePreview
+                              content={note.content}
+                              query={searchQuery}
+                              limit={78}
+                            />
+                          </Text>
+                        </Stack>
+                      </PlainButton>
+                    ))}
+                  </Stack>
+                )}
+              </Stack>
             </UiTile>
           </Stack>
         </div>

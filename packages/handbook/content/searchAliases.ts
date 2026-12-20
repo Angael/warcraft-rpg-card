@@ -502,7 +502,11 @@ export const SEARCH_ALIASES: Readonly<Record<EntryId, readonly string[]>> = {
     "zsiadanie",
     "dosiadanie konia",
   ],
-  "rule:zasady_walki_na_wierzchowcu": [
+  "rule:suplement_wierzchowcow": [
+    "zasady walki na wierzchowcu",
+    "zasady walki na zwierzęcym towarzyszu",
+    "wierzchowce",
+    "jazda konna",
     "walka konna",
     "atak z siodła",
     "starcie podczas jazdy",

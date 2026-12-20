@@ -11,6 +11,7 @@ import {
   type AddFileKind,
   AddMenu,
 } from "@/campaign/notes/components/AddMenu";
+import { FolderName } from "@/campaign/notes/components/FolderName";
 import { MoveDialog } from "@/campaign/notes/components/MoveDialog";
 import { NotePane } from "@/campaign/notes/components/NotePane";
 import { NotesTree } from "@/campaign/notes/components/NotesTree";
@@ -85,6 +86,9 @@ export function GmNotes({
   const { server, notes, uploads, offline, refused } = useCampaignNotes(view);
   const navigate = useNavigate();
   // The router changes the address a moment later, but the title of a new note must take the very next key.
+  const [draftFolder, setDraftFolder] = useState<{
+    parentId: string | null;
+  } | null>(null);
   const [newId, setNewId] = useState<string | null>(null);
   const [isArriving, setIsArriving] = useState(false);
   if (isArriving && addressId === newId) setIsArriving(false);
@@ -209,7 +213,7 @@ export function GmNotes({
           <AddMenu
             into={folder ? folder.title || "Bez tytułu" : undefined}
             onAddNote={() => addNote(folder?.id ?? null)}
-            onAddFolder={() => addNote(folder?.id ?? null, "", "", "folder")}
+            onAddFolder={() => setDraftFolder({ parentId: folder?.id ?? null })}
             onAddFiles={(kind) => pickFiles(kind, folder?.id ?? null)}
           />
         </div>
@@ -228,6 +232,15 @@ export function GmNotes({
             {problem}
           </Text>
         ) : null}
+        {draftFolder && (
+          <FolderName
+            onCancel={() => setDraftFolder(null)}
+            onCreate={(name) => {
+              setDraftFolder(null);
+              addNote(draftFolder.parentId, name, "", "folder");
+            }}
+          />
+        )}
         <NotesTree
           campaignId={campaignId}
           notes={notes}
@@ -272,12 +285,10 @@ export function GmNotes({
               })
             }
             onShare={share}
-            onDraw={(drawing) =>
-              editNotes(campaignId, { type: "draw", id: selected.id, drawing })
+            onDraw={(id, drawing) =>
+              editNotes(campaignId, { type: "draw", id, drawing })
             }
-            onMap={(map) =>
-              editNotes(campaignId, { type: "map", id: selected.id, map })
-            }
+            onMap={(id, map) => editNotes(campaignId, { type: "map", id, map })}
             onOpen={(id) => open(id)}
             onRemove={() => setRemoving(selected)}
             onAddNote={() => addNote(selected.id)}

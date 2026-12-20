@@ -1,7 +1,8 @@
 /**
  * Why: the player's own part of the fight in battle mode: their statuses, spelled out. What the GM has shown is on
  * the Kampania page (CampaignPage), not here. Whose turn it is, the order of play, the round and "Zakończ turę" are in the
- * TurnDock, on every page, so they are not repeated here. Between fights the same block takes the player's
+ * TurnDock, on every page, so they are not repeated here. Without statuses a fight leaves only the turn renewal setting,
+ * with no heading; a status that has just run out stays until the end of the player's next turn. Between fights the same block takes the player's
  * initiative for the next one.
  * Use in: BattleTab (`FightPanel`, wired to the open character's campaign); `FightPanelView` is the store-free view.
  * Keep out: what the TurnDock shows, GM controls (CampaignPage) and the player's own resources (sidebar).
@@ -41,36 +42,44 @@ export function FightPanelView({
   return (
     <section
       className={s.panel}
-      aria-label={inFight ? "Twoje statusy" : "Przy stole"}
+      aria-label={
+        !inFight
+          ? "Przy stole"
+          : hasStatuses
+            ? "Twoje statusy"
+            : "Regeneracja w walce"
+      }
     >
-      <header className={s.head}>
-        <Text as="span" size="sm" weight="semibold" color="muted">
-          {inFight ? "Twoje statusy" : "Przed walką"}
-        </Text>
-        {failed ? (
-          <span className={s.failed} role="alert">
-            Nie udało się. Spróbuj ponownie.
-          </span>
-        ) : null}
-        {inFight ? null : (
-          <span className={s.initiative}>
-            Inicjatywa{" "}
-            <NumberField
-              aria-label="Twoja inicjatywa"
-              value={me.initiative}
-              min={MIN_INITIATIVE}
-              max={MAX_INITIATIVE}
-              onCommit={(initiative) =>
-                void send({
-                  type: "setInitiative",
-                  participantId: me.id,
-                  initiative,
-                })
-              }
-            />
-          </span>
-        )}
-      </header>
+      {!inFight || hasStatuses || failed ? (
+        <header className={s.head}>
+          <Text as="span" size="sm" weight="semibold" color="muted">
+            {!inFight ? "Przed walką" : hasStatuses ? "Twoje statusy" : null}
+          </Text>
+          {failed ? (
+            <span className={s.failed} role="alert">
+              Nie udało się. Spróbuj ponownie.
+            </span>
+          ) : null}
+          {inFight ? null : (
+            <span className={s.initiative}>
+              Inicjatywa{" "}
+              <NumberField
+                aria-label="Twoja inicjatywa"
+                value={me.initiative}
+                min={MIN_INITIATIVE}
+                max={MAX_INITIATIVE}
+                onCommit={(initiative) =>
+                  void send({
+                    type: "setInitiative",
+                    participantId: me.id,
+                    initiative,
+                  })
+                }
+              />
+            </span>
+          )}
+        </header>
+      ) : null}
       <div className={s.renewal}>
         <label>
           Energia / Gniew na początku tury{" "}
@@ -105,10 +114,6 @@ export function FightPanelView({
           ))}
           <EndedStatuses names={me.ended} />
         </div>
-      ) : inFight ? (
-        <Text size="sm" color="muted">
-          Brak statusów.
-        </Text>
       ) : null}
     </section>
   );

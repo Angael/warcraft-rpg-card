@@ -27,6 +27,7 @@ import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import { participantName } from "../participantName";
 import { statusProgress, turnsLabel } from "../statuses";
 import { turnQueue } from "../turnQueue";
+import { ConditionMark } from "./ConditionMark";
 import { PartySheetDialog } from "./PartySheetDialog";
 import { CharacterPortrait, CreaturePortrait } from "./Portrait";
 import s from "./TurnDock.module.css";
@@ -102,7 +103,7 @@ function QueueRow({
   isActive: boolean;
   onOpen: () => void;
 }) {
-  // Players get a creature's health only for an ally.
+  // Players get a creature's health only for an ally; of the others, its condition.
   const health = character ? combatResources(character)[0] : participant.health;
   const share = health
     ? Math.min(1, Math.max(0, health.current / Math.max(1, health.max)))
@@ -122,7 +123,13 @@ function QueueRow({
         <span className={s.rowName}>{isMine ? `${name} (ty)` : name}</span>
         {statuses ? <span className={s.rowStatuses}>{statuses}</span> : null}
       </span>
-      {health ? (
+      {!health && participant.condition !== undefined ? (
+        <ConditionMark
+          condition={participant.condition}
+          name={name}
+          size="sm"
+        />
+      ) : health ? (
         <span className={s.rowHealth}>
           <span
             className={s.healthBar}

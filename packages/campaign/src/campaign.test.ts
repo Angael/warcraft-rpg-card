@@ -7,6 +7,8 @@ import {
   EMPTY_CAMPAIGN_STATE,
   MAX_NPCS,
   applyAction,
+  freeNpcName,
+  healthCondition,
   isAllowed,
   newNpcId,
   parseAction,
@@ -218,6 +220,25 @@ test("a creature is added once per id and never above the limit", () => {
     ...Array.from({ length: MAX_NPCS }, () => addNpc("Ork")),
   );
   assert.equal(run(full, addNpc("Ork")), full);
+});
+
+test("creatures added without a name are numbered", () => {
+  let state = party;
+  for (let i = 0; i < 3; i++)
+    state = run(state, addNpc(freeNpcName(state, "Wróg")));
+  assert.deepEqual(
+    state.bench.map((p) => p.name),
+    ["Wróg", "Wróg 2", "Wróg 3"],
+  );
+  // Also when one is already on the table, and a free number in between is used again.
+  const [first, second] = state.bench;
+  assert.ok(first && second);
+  const played = run(state, place(first.id, "table", null), {
+    type: "removeNpc",
+    participantId: second.id,
+  });
+  assert.equal(freeNpcName(played, "Wróg"), "Wróg 2");
+  assert.equal(freeNpcName(played, "NPC"), "NPC");
 });
 
 test("a clone copies the creature next to it under the next free name", () => {
@@ -469,6 +490,30 @@ test("players see an ally's health, not other creatures'", () => {
     current: 5,
     max: 8,
   });
+});
+
+test("players see other creatures' condition, a rounded share of health, never the numbers", () => {
+  const prepared = run(party, {
+    type: "addNpc",
+    id: "npc:ogre-0001",
+    kind: "enemy",
+    name: "Ogr",
+    initiative: null,
+    health: { current: 14, max: 40 },
+  });
+  const state = run(prepared, {
+    type: "place",
+    participantId: "npc:ogre-0001",
+    to: "table",
+    beforeId: null,
+  });
+  const ogre = of(stateForPlayers(state), "npc:ogre-0001");
+  assert.equal("health" in ogre, false);
+  assert.equal(ogre.condition, 0.35);
+  assert.equal(healthCondition({ current: 40, max: 40 }), 1);
+  assert.equal(healthCondition({ current: 1, max: 1000 }), 0.05);
+  assert.equal(healthCondition({ current: 0, max: 40 }), 0);
+  assert.equal(healthCondition({ current: -5, max: 40 }), 0);
 });
 
 test("a status remembers the turns it was given, and setting them starts the count again", () => {

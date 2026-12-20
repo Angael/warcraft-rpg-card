@@ -21,9 +21,9 @@ type Story = StoryObj<typeof meta>;
 
 /** In a fight: the player's own statuses, and the one that just ended. */
 export const InFight: Story = {};
-/** In a fight without statuses. */
-export const NoStatuses: Story = {
-  args: { me: { ...MOCK_CHARACTER_PARTICIPANT, statuses: [], ended: [] } },
+/** The last status has just run out: it stays until the end of the player's next turn, then the block is gone. */
+export const JustEnded: Story = {
+  args: { me: { ...MOCK_CHARACTER_PARTICIPANT, statuses: [] } },
 };
 /** The player's initiative for the next fight. */
 export const BetweenFights: Story = {

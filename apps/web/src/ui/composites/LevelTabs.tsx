@@ -7,23 +7,30 @@
  * Use in: level tracks such as the class tab's path decisions and talents.
  * Keep out: domain data; callers pass titles, captions and the page content.
  */
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, LockKeyhole, Plus } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 import { PlainButton } from "../primitives";
 import s from "./LevelTabs.module.css";
 
 export type LevelStepState = "done" | "pending" | "auto" | "locked";
 
+const statusIcons = {
+  auto: Check,
+  done: Check,
+  pending: Plus,
+  locked: LockKeyhole,
+};
+
 export interface LevelStep {
   key: string;
-  /** The level, written on the tab with the track's `unit`. */
+  /** The level, shown in the panel with the track's `unit`. */
   at: number;
   state: LevelStepState;
   /** The page heading: the picked name(s), or what the level offers. */
   title: ReactNode;
   /** The page body. */
   content?: ReactNode;
-  /** Small caps over the title; defaults to the state ("wybrane", "za 4 poziomy"). */
+  /** Optional status above the title. */
   caption?: string;
   action?: { label: ReactNode; onClick: () => void; "aria-label"?: string };
   testId?: string;
@@ -37,16 +44,12 @@ export interface LevelTabsProps {
   "aria-label"?: string;
 }
 
-/** "za 1 poziom", "za 3 poziomy", "za 5 poziomów". */
-export const levelsAway = (n: number) =>
-  `za ${n} ${n === 1 ? "poziom" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "poziomy" : "poziomów"}`;
-
-const defaultCaption = (step: LevelStep, current: number) =>
+const defaultCaption = (step: LevelStep) =>
   ({
     done: "wybrane",
     pending: "czeka na wybór",
     auto: "przyznane",
-    locked: levelsAway(step.at - current),
+    locked: null,
   })[step.state];
 
 export function LevelTabs({
@@ -62,28 +65,35 @@ export function LevelTabs({
     steps.find((step) => step.state === "pending") ??
     steps.find((step) => step.at > current) ??
     steps.at(-1);
+  const caption = selected && (selected.caption ?? defaultCaption(selected));
   const tabId = (step: LevelStep) => `${id}-tab-${step.key}`;
   return (
     <div className={s.book}>
       <div className={s.inner}>
         <div className={s.tabs} role="tablist" aria-label={ariaLabel}>
-          {steps.map((step) => (
-            <PlainButton
-              key={step.key}
-              id={tabId(step)}
-              role="tab"
-              aria-selected={step === selected}
-              aria-controls={`${id}-page`}
-              aria-label={`${step.at} ${unit}: ${step.caption ?? defaultCaption(step, current)}`}
-              className={s.tab}
-              data-state={step.state}
-              data-testid={step.testId}
-              onClick={() => setSelectedKey(step.key)}
-            >
-              <span className={s.tabAt}>{step.at}</span>
-              <span className={s.tabUnit}>{unit}</span>
-            </PlainButton>
-          ))}
+          {steps.map((step) => {
+            const Status = statusIcons[step.state];
+            return (
+              <PlainButton
+                key={step.key}
+                id={tabId(step)}
+                role="tab"
+                aria-selected={step === selected}
+                aria-controls={`${id}-page`}
+                aria-label={`${step.at} ${unit}: ${step.caption ?? defaultCaption(step) ?? "zablokowane"}`}
+                className={s.tab}
+                data-state={step.state}
+                data-testid={step.testId}
+                onClick={() => setSelectedKey(step.key)}
+              >
+                <span className={s.tabAt}>{step.at}</span>
+                <span className={s.tabUnit}>
+                  <Status size={12} strokeWidth={2.5} aria-hidden />
+                  {unit}
+                </span>
+              </PlainButton>
+            );
+          })}
         </div>
         {selected ? (
           <section
@@ -97,8 +107,8 @@ export function LevelTabs({
           >
             <header className={s.pageHead}>
               <span className={s.kicker}>
-                {selected.at} {unit} ·{" "}
-                {selected.caption ?? defaultCaption(selected, current)}
+                {selected.at} {unit}
+                {caption && <> · {caption}</>}
               </span>
               <h4 className={s.title}>{selected.title}</h4>
               {selected.action ? (

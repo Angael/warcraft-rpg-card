@@ -36,11 +36,11 @@
 .compact .title {
   font-size: var(--fs-lg);
 }
-/* On the GM's board, as big as the "Pod stołem" heading. */
+/* On the GM's board, as big as the "Ekran mistrza" heading. */
 .onBoard .title {
   font-size: var(--fs-xl);
 }
-/* Inside the "Pod stołem" panel: a subheading. */
+/* Inside the "Ekran mistrza" panel: a subheading. */
 .inPanel .title {
   font-size: var(--fs-md);
 }

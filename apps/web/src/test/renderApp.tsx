@@ -33,8 +33,8 @@ export const setViewportWidth = (value: number) => {
 };
 
 /**
- * Opens the app at `path` like a fresh page load: app modules (stores, session) start over and only
- * localStorage is kept. Call it again to go to another URL or to reload.
+ * Opens the app at `path` like a fresh page load: app modules (stores, session) start over and both
+ * localStorage and sessionStorage are kept. Call it again to go to another URL or to reload.
  */
 export async function openApp(path: string) {
   cleanup();

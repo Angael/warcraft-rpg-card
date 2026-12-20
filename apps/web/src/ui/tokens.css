@@ -163,6 +163,14 @@
   --metal-silver: #9aa3ab;
   --metal-copper: #b96a3c;
 
+  /* A creature's condition as players judge it by eye (campaign): healthy → hurt → wounded → dying → down.
+   * Read through healthCondition.ts, which blends between them. Saturated on purpose: the colour is the reading. */
+  --condition-healthy: var(--palette-green-6);
+  --condition-hurt: var(--palette-yellow-5);
+  --condition-wounded: var(--palette-orange-6);
+  --condition-dying: var(--palette-red-8);
+  --condition-down: #0d0907;
+
   /* ---------- Scales ---------- */
   /* Type */
   --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -220,6 +228,35 @@
   --z-float: 300; /* tooltips, popovers, menus: also inside modals */
   --z-overlay: 400;
   --z-toast: 500;
+}
+
+/* Night surface: a dark place on the light page (the GM's screen). Everything inside reads the same semantic tokens,
+ * so components need no dark variant of their own. The element sets its own background. */
+[data-surface="night"] {
+  color-scheme: dark;
+  --text: #f7ecd9;
+  --text-secondary: #e2d3ba;
+  --text-muted: #b9a98f;
+  --text-faint: rgba(236, 217, 186, 0.6);
+
+  --bg-panel: linear-gradient(165deg, #2b2016, #211810);
+  --bg-inset: rgba(255, 226, 184, 0.06);
+  --bg-inset-2: rgba(255, 226, 184, 0.075);
+  --bg-float: linear-gradient(165deg, #2f2419, #231a11);
+  --bg-field: #150e08;
+  --bg-hover: rgba(255, 226, 184, 0.1);
+  --bg-solid: #1d140c;
+
+  --border: rgba(255, 226, 184, 0.15);
+  --border-strong: rgba(255, 226, 184, 0.3);
+
+  --tone-neutral: var(--palette-gray-4);
+  --tone-success: var(--palette-green-5);
+  --tone-warning: var(--palette-yellow-5);
+  --tone-danger: var(--palette-red-7);
+  --tone-info: var(--palette-blue-4);
+  --tone-magic: var(--palette-grape-4);
+  color: var(--text);
 }
 
 /* Accent-derived semantic tokens. Declared on every [data-accent] element too, because a custom property
