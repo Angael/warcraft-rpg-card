@@ -1,55 +1,37 @@
 # Warcraft RPG Card
 
-Web app for creating and managing Warcraft RPG characters (Polish UI).
+A Polish-language character sheet and searchable handbook for **Warcraft RPG 10.1.0**. Build a character, level up between sessions, and track resources during combat. You can play locally without an account or sign in with Google to sync characters across devices.
+
+![Character sheet showing attributes, defenses, skills, and remaining resources][stats]
+
+- **Create a character.** Choose a race, origin, class, and path. The sheet calculates your stats and shows how each total was derived.
+- **Play a turn.** Check attack chances, use abilities, and track health, energy, and stamina alongside your session notes.
+- **Look up a rule.** Search the handbook for abilities, equipment, and alchemy recipes. Follow links between entries or hover to preview them.
+
+| Abilities and costs | Handbook search and categories |
+| --- | --- |
+| ![Ability cards with costs and cooldowns][abilities] | ![Handbook categories and search field][wiki] |
+
+## Run locally
+
+From the repository root with Node.js 24 and pnpm 10 installed, run
+
+```sh
+pnpm install
+pnpm --filter @wrpg/web dev
+```
+
+Open [localhost:5173](http://localhost:5173). Characters are saved in this browser.
+
+For **Google sign-in and cloud saves**, install Bun, copy `apps/api/.env.example` to `apps/api/.env`, and set `GOOGLE_CLIENT_ID` to your Google OAuth web client ID. Register `http://localhost:5173/api/auth/google/callback` as an authorized redirect URI. Replace the web-only command above with `pnpm dev` to start both the web app and API.
 
 ## Stack
 
-- Vite + React + TypeScript
-- Own design system in `apps/web/src/ui` (CSS modules, Floating UI), shown in Storybook
-- Zustand (state)
-- Vitest (tests)
-- Biome (lint/format)
+- **[Web](apps/web)** — React 19, TypeScript, Vite, Zustand, and CSS Modules.
+- **[API](apps/api)** — Bun, Hono, and SQLite.
+- **[Handbook](packages/handbook)** — Typed TypeScript entries shared by the rules engine and wiki.
+- **Development** — Storybook, Vitest, Playwright, and Biome.
 
-## Layout
-
-- `apps/web` — the app (character sheet, hub at `/`, handbook wiki at `/wiki`, tools at `/narzedzia`).
-- `packages/handbook` — the Warcraft RPG 10.1.0 handbook in domain JSON files (`content/`), entry types and
-  validator. Source of truth for the wiki; lazy-loaded by the web app, never in the initial bundle.
-
-## Run
-
-Install Bun for the API. Copy `apps/api/.env.example` to `apps/api/.env` and set `GOOGLE_CLIENT_ID`.
-For Google sign-in, register `http://localhost:5173/api/auth/google/callback` as an authorized redirect URI for that client.
-
-```bash
-pnpm install
-pnpm dev
-```
-
-`pnpm dev` starts Vite and the API together. Open `http://localhost:5173`.
-
-## Storybook
-
-With Node 22.12 or newer, run `pnpm storybook` to open the local workshop on port 6006.
-The Emberwake story shows the animated Warcraft crest used for app loading states.
-`pnpm build-storybook` exports a static preview to `apps/storybook/dist`.
-The Dokploy Docker build excludes the Storybook workspace.
-
-## Useful commands
-
-```bash
-pnpm lint:fix   # default validation (Biome + TS checks)
-pnpm test       # full Vitest suite
-pnpm build      # production build
-```
-
-## Current architecture highlights
-
-- Character creation uses unified grant effects + grant ledger.
-- Path decisions and talent decisions use the same grant ownership model.
-- Ability ownership supports `bought` + multiple `grantedBySourceIds`.
-- PU spending is computed from canonical character state (no manual spent-PU input).
-
-## Note on tests
-
-Rules come from `packages/handbook`; `pnpm validate:handbook` checks its data and `pnpm test` covers the engine and the v1 save migration (golden tests on real saves).
+[stats]: https://raw.githubusercontent.com/Angael/warcraft-rpg-card/00c7e37cbd3f81ec64eca4dabc9679b8c6d56fc0/readme/stats.png
+[abilities]: https://raw.githubusercontent.com/Angael/warcraft-rpg-card/00c7e37cbd3f81ec64eca4dabc9679b8c6d56fc0/readme/abilities.png
+[wiki]: https://raw.githubusercontent.com/Angael/warcraft-rpg-card/00c7e37cbd3f81ec64eca4dabc9679b8c6d56fc0/readme/wiki.png
