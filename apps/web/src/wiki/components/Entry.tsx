@@ -705,9 +705,12 @@ export function CreatureBlock({
           ))}
         </div>
       ) : null}
-      {stats.other.length || entry.size ? (
+      {stats.other.length || entry.size || entry.type ? (
         <StatList
           fields={[
+            ...(entry.type
+              ? ([["Rodzaj", entry.type]] as Array<[string, string]>)
+              : []),
             ...(entry.size
               ? ([["Rozmiar", entry.size]] as Array<[string, string]>)
               : []),
