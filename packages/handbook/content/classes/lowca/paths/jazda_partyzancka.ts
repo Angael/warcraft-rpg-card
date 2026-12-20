@@ -154,7 +154,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Adept Broni Dwuręcznych",
           page: 83,
-          text: "jeśli korzystasz z broni dwuręcznej i dosiadasz wierzchowca, twój zasięg ataku podst. zwiększony jest o 1,5 j., a [[trafienia krytyczne|keyword:trafienie_krytyczne]] zadają +1/20 STR obrażeń (mnoży się wraz z modyfikatorem).",
+          text: "jeśli korzystasz z broni dwuręcznej i dosiadasz [[wierzchowca|keyword:wierzchowiec]], twój zasięg ataku podst. zwiększony jest o 1,5 j., a [[trafienia krytyczne|keyword:trafienie_krytyczne]] zadają +1/20 STR obrażeń (mnoży się wraz z modyfikatorem).",
           classPathId: "classPath:lowca:jazda_partyzancka",
           level: 6,
         },

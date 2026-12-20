@@ -3,11 +3,11 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--portrait-size, 44px);
+  height: var(--portrait-size, 44px);
   overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
+  border: 1px solid var(--portrait-edge, var(--border-strong));
+  border-radius: var(--portrait-radius, 12px);
   background: var(--bg-inset);
   color: var(--text-muted);
   font-weight: 700;
@@ -19,7 +19,10 @@
 }
 
 .portrait[data-kind] {
-  border-color: color-mix(in srgb, var(--kind-tone) 35%, transparent);
+  border-color: var(
+    --portrait-edge,
+    color-mix(in srgb, var(--kind-tone) 35%, transparent)
+  );
   background: color-mix(in srgb, var(--kind-tone) 12%, transparent);
   color: var(--kind-tone);
 }

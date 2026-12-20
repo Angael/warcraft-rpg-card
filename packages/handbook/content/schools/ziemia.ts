@@ -363,7 +363,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Emisariusz Ziemi",
       page: 344,
-      text: "Zwiększa Życie wszystkich twoich Żywiołaków o 4, a [[Pancerz|keyword:pancerz]] o 1. Zwiększa obrażenia ataków podstawowych Żywiołaka Ziemi do 1d10+3, szansę na sukces ataku podstawowego o 10, Życie o 2, a bonus do obrażeń z [[Szarży|rule:szarza]] wzrasta do +3 [zamiast +2].",
+      text: "Zwiększa Życie wszystkich twoich Żywiołaków o 4, a [[Pancerz|keyword:pancerz]] o 1. Zwiększa obrażenia ataków podstawowych Żywiołaka Ziemi do 1d10+3, szansę na sukces ataku podstawowego o 10, Życie o 2, a bonus do obrażeń z [[Szarży|keyword:ruch]] wzrasta do +3 [zamiast +2].",
       circle: 3,
       activation: "pasywna",
       puCost: 0,

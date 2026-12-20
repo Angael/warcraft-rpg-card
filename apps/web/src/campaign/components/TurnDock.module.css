@@ -1,21 +1,10 @@
 /* Pinned to the bottom-right corner; the order of play unfolds above the bar, so the page never moves. */
 .root {
-  position: fixed;
-  right: max(16px, calc(env(safe-area-inset-right) + 12px));
-  bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+  position: relative;
   z-index: 120;
   width: 254px;
-  max-width: calc(100vw - 24px);
+  max-width: 100%;
   transition: width 240ms var(--ease-out);
-}
-
-/* Tablets/phones: above the bottom tab bar when the page has one (`--tabbar-space`, set by App's .pageBg). */
-@media (max-width: 992px) {
-  .root {
-    right: max(8px, calc(env(safe-area-inset-right) + 8px));
-    bottom: calc(var(--tabbar-space, env(safe-area-inset-bottom)) + 8px);
-    max-width: calc(100vw - 16px);
-  }
 }
 
 .card {
@@ -60,6 +49,7 @@
   padding: 8px 8px 8px 10px;
 }
 .face {
+  pointer-events: none;
   position: relative;
   flex: none;
   display: grid;
@@ -205,7 +195,7 @@
   flex-direction: column;
   gap: 2px;
   /* Short screens scroll the list, never the page: the top bar and the dock's own bar stay in view. */
-  max-height: calc(100dvh - 260px);
+  max-height: calc(100dvh - var(--queue-reserve, 260px));
   margin: 0;
   padding: 0 6px 8px;
   overflow-y: auto;

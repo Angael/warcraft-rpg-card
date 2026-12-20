@@ -34,7 +34,7 @@
 .mine {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 18px;
+  gap: 6px;
 }
 
 /* An own effect and its small leave action. */

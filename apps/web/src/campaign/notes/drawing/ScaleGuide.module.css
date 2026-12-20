@@ -1,0 +1,79 @@
+/* Lies over the picture but lets the arrow start under it. */
+.guide {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 4px 6px 4px 14px;
+  border-radius: var(--r-md);
+  background: var(--text-on-art);
+  box-shadow: var(--shadow-float);
+  color: var(--bg-art);
+  font-size: var(--fs-md);
+  line-height: 1.35;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: arrive 180ms var(--ease-out);
+}
+.guide > svg {
+  flex: none;
+}
+.cancel {
+  flex: none;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.cancel:hover {
+  background: color-mix(in srgb, var(--bg-art) 10%, transparent);
+}
+.cancel:focus-visible {
+  outline: 2px solid var(--bg-art);
+  outline-offset: -4px;
+}
+
+.ask {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  padding: 8px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+  cursor: default;
+}
+.distance {
+  width: 84px;
+}
+
+@keyframes arrive {
+  from {
+    translate: 0 -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide {
+    animation: none;
+  }
+}

@@ -1,8 +1,9 @@
+/** Search character notes from the full notes panel. */
+import { NotePreview } from "@/components/notes/NotePreview";
 import {
   NOTES_PANEL_ANCHOR_ID,
   filterNotes,
   formatNoteCreatedAt,
-  getNoteExcerpt,
   sortNotesByCreatedDate,
 } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
@@ -121,8 +122,11 @@ export function CharacterNotesPanel() {
                       lineClamp={5}
                       className={classes.noteContent}
                     >
-                      {getNoteExcerpt(note.content, 230) ||
-                        "Brak treści notatki."}
+                      <NotePreview
+                        content={note.content}
+                        query={searchQuery}
+                        limit={230}
+                      />
                     </Text>
                     <Text
                       size="xs"

@@ -2,7 +2,7 @@
  * Why: giving a status during play has to take a few keys. The popover opens on the add button with the
  * cursor in the name: typing filters the handbook statuses, Enter gives the top one (or a status of the
  * typed name when nothing fits), arrows move through the list. The only other field is the turns; empty =
- * until removed. The same popover on a status mark changes its turns or removes it.
+ * until removed. The same popover on a status mark explains it, changes its turns or removes it.
  * Use in: ParticipantRow (GM only). Keep out: sending (callers pass `onSend`).
  */
 import { Button, PlainButton, Popover, TextInput, cx } from "@/ui";
@@ -18,9 +18,10 @@ import {
   type StatusPreset,
   isPresetName,
   matchPresets,
+  statusRule,
   turnsLabel,
 } from "../statuses";
-import { ConditionMark } from "./StatusMark";
+import { StatusName } from "./StatusMark";
 import s from "./StatusPopover.module.css";
 
 const UNTIL_REMOVED = "do odwołania";
@@ -173,9 +174,7 @@ function AddStatus({
             >
               {preset ? (
                 <>
-                  <ConditionMark tone={preset.tone}>
-                    {preset.name}
-                  </ConditionMark>
+                  <StatusName tone={preset.tone}>{preset.name}</StatusName>
                   <span className={s.usual}>
                     {preset.turns === null ? "" : turnsLabel(preset.turns)}
                   </span>
@@ -219,8 +218,11 @@ function EditStatus({
       });
     close();
   };
+  const rule = statusRule(status);
   return (
     <div className={s.edit}>
+      {status.note ? <p className={s.rule}>{status.note}</p> : null}
+      {rule ? <p className={s.rule}>{rule}</p> : null}
       <TurnsInput value={turns} onChange={setTurns} onEnter={save} />
       <div className={s.buttons}>
         <Button
@@ -267,7 +269,7 @@ export function StatusPopover({
           {status ? status.name : participant.name}
         </span>
       }
-      width={status ? 260 : 300}
+      width={300}
       placement="bottom-start"
       focusField
     >

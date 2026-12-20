@@ -13,6 +13,7 @@
 @layer base {
   html {
     color-scheme: light;
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -48,8 +49,13 @@ body {
       transparent 35%
     ), linear-gradient(140deg, #f0ede6, #ebe4d6 48%, #d8e1d8);
   min-height: 100vh;
-  overflow-y: scroll;
-  scrollbar-gutter: stable;
+}
+
+@supports (scrollbar-gutter: stable) {
+  /* The viewport keeps its gutter while Floating UI locks scrolling. Skip its extra inline compensation. */
+  body {
+    padding-inline-end: 0 !important;
+  }
 }
 
 #root {

@@ -74,7 +74,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Wszystko się upchnie",
       page: 49,
-      text: "zwiększa Maksymalne Obciążenie o 4 j. Może przystosować swojego wierzchowca, by zwiększyć jego Udźwig Sprzętu o 25%.",
+      text: "zwiększa Maksymalne Obciążenie o 4 j. Może przystosować swojego [[wierzchowca|keyword:wierzchowiec]], by zwiększyć jego Udźwig Sprzętu o 25%.",
       combat: {
         passive: [
           {

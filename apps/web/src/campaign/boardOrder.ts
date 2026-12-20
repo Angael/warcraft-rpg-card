@@ -1,6 +1,6 @@
 /**
- * Why: where a dragged row lands on the GM's board. The table (the order of play) and the bench ("pod stołem")
- * are one column for the drag, with the bench's title row (`BENCH_EDGE`) between them: a row that passes the
+ * Why: where a dragged row lands on the GM's board. The table (the order of play) and the bench (behind the GM's screen)
+ * are one column for the drag, with the screen's title row (`BENCH_EDGE`) between them: a row that passes the
  * title changes its list. All places are computed from the layout without the drag, so the answer depends
  * only on where the row is held and cannot swing back and forth at the border.
  * Use in: GmBoard. Everything here is pure. Keep out: dnd-kit, React, and the `place` action itself

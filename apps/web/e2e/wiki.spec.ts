@@ -26,3 +26,24 @@ test("hovering a home link opens its preview", async ({ page, isMobile }) => {
     page.getByText(/Gnomy zostały stworzone przez wszechmocnych Tytanów/),
   ).toBeVisible();
 });
+
+test("Quick Find reveals the selected creature in the sidebar", async ({
+  page,
+  isMobile,
+}) => {
+  const name = "Wielki Małpiszon";
+  await page.goto("/wiki");
+  await page.getByLabel("Szukaj w podręczniku (Ctrl+K)").first().waitFor();
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("combobox").fill(name);
+  await dialog.getByRole("option", { name }).first().click();
+  await expect(
+    page.getByRole("heading", { name, exact: true }).first(),
+  ).toBeVisible();
+  if (!isMobile) {
+    const selected = page.getByRole("listbox").locator('[aria-current="page"]');
+    await expect(selected).toContainText(name);
+    await expect(selected).toBeInViewport({ ratio: 1 });
+  }
+});

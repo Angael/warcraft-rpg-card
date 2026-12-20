@@ -38,15 +38,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
-import {
-  DrawToolbar,
-  ModeSwitch,
-  ScalePrompt,
-  TextPrompt,
-} from "../drawing/DrawToolbar";
-import { DrawingLayer } from "../drawing/DrawingLayer";
-import { MapSettings } from "../drawing/MapSettings";
-import { useDrawingEditor } from "../drawing/useDrawingEditor";
+import { usePictureEditor } from "../drawing/usePictureEditor";
 import { materialsPath, notePath } from "../noteActions";
 import { pathOf } from "../noteTree";
 import { noteFileUrl, noteThumbUrl } from "../notesApi";
@@ -145,8 +137,6 @@ function NoteMenu({
   );
 }
 
-const NO_SHAPES: Shape[] = [];
-
 function Picture({
   campaignId,
   note,
@@ -163,9 +153,7 @@ function Picture({
   const width = note.file?.width ?? 1;
   const height = note.file?.height ?? 1;
   const zoom = useZoom({ pictureKey: note.id, picture: { width, height } });
-  const shapes = note.drawing ?? NO_SHAPES;
-  const session = useDrawingEditor({ noteId: note.id, shapes, onDraw });
-  const isDrawing = session.mode === "draw";
+  const editor = usePictureEditor({ note, onDraw, onMap });
   return (
     <section
       className={s.picture}
@@ -173,79 +161,37 @@ function Picture({
       tabIndex={0}
       aria-label={`Obraz: ${note.title || "bez tytułu"}`}
       onKeyDown={(event) => {
-        if (event.target !== event.currentTarget) return;
-        const isUndo =
-          (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z";
-        if (isDrawing && isUndo) session.undo();
-        else if (
-          isDrawing &&
-          (event.key === "Delete" || event.key === "Backspace")
+        const { target, currentTarget } = event;
+        // Popovers are children only for React.
+        if (!currentTarget.contains(target as Node)) return;
+        if (
+          editor.onKey(event.nativeEvent) ||
+          (target === currentTarget && zoom.onKey(event))
         )
-          session.removeSelected();
-        else if (!zoom.onKey(event)) return;
-        event.preventDefault();
+          event.preventDefault();
       }}
     >
-      <div className={s.stageBox}>
-        <ZoomStage
-          zoom={zoom}
-          className={s.stage}
-          src={noteFileUrl(campaignId, note.id)}
-          previewSrc={noteThumbUrl(campaignId, note.id)}
-          alt={note.title || "Obraz"}
-          overlay={(scale) => (
-            <DrawingLayer
-              width={width}
-              height={height}
-              scale={scale}
-              shapes={shapes}
-              map={note.map}
-              editor={session.editor}
-            />
-          )}
-        />
-        {session.textAt ? (
-          <TextPrompt
-            key={session.textAt.join()}
-            onAdd={session.addText}
-            onCancel={session.cancelText}
-          />
-        ) : null}
-        {session.scaleSegment && note.map ? (
-          <ScalePrompt
-            key={session.scaleSegment.join()}
-            segment={session.scaleSegment}
-            map={note.map}
-            onScale={(map) => {
-              onMap(map);
-              session.doneScale();
-            }}
-            onCancel={session.doneScale}
-          />
-        ) : null}
-      </div>
-      {isDrawing ? (
-        <DrawToolbar session={session} isMap={Boolean(note.map)} />
-      ) : null}
-      <div className={s.bar}>
-        <ZoomControls zoom={zoom}>
-          <ZoomButton label="Pełny ekran" onClick={onExpand}>
-            <Expand size={17} />
-          </ZoomButton>
-        </ZoomControls>
-        <div className={s.barEnd}>
-          <ModeSwitch mode={session.mode} onChange={session.setMode} />
-          <MapSettings
-            map={note.map}
-            onChange={onMap}
-            onMeasure={() => {
-              session.setMode("draw");
-              session.setTool("scale");
-            }}
-          />
+      <ZoomStage
+        zoom={zoom}
+        src={noteFileUrl(campaignId, note.id)}
+        previewSrc={noteThumbUrl(campaignId, note.id)}
+        alt={note.title || "Obraz"}
+        overlay={editor.overlay}
+      >
+        {editor.guide(zoom)}
+      </ZoomStage>
+      {editor.bar(zoom, {
+        zoom: (
+          <ZoomControls zoom={zoom}>
+            <ZoomButton label="Pełny ekran" onClick={onExpand}>
+              <Expand size={17} />
+            </ZoomButton>
+          </ZoomControls>
+        ),
+        actions: (
           <PictureActions key={note.id} campaignId={campaignId} note={note} />
-        </div>
-      </div>
+        ),
+      })}
     </section>
   );
 }
@@ -272,9 +218,9 @@ export function NotePane({
   isNew: boolean;
   onEdit: (change: { title?: string; text?: string }) => void;
   onShare: (note: CampaignNote, shared: boolean, drawing?: boolean) => void;
-  /** Pictures: the whole new drawing, or what makes it a map. */
-  onDraw: (drawing: Shape[]) => void;
-  onMap: (map: NoteMap | null) => void;
+  /** Pictures, this one or one paged to full screen: the whole new drawing, or the scale. */
+  onDraw: (id: string, drawing: Shape[]) => void;
+  onMap: (id: string, map: NoteMap | null) => void;
   onOpen: (id: string) => void;
   onRemove: () => void;
   /** Into this note. */
@@ -341,8 +287,8 @@ export function NotePane({
           campaignId={campaignId}
           note={note}
           onExpand={() => setExpandedId(note.id)}
-          onDraw={onDraw}
-          onMap={onMap}
+          onDraw={(drawing) => onDraw(note.id, drawing)}
+          onMap={(map) => onMap(note.id, map)}
         />
       ) : null}
       {note.kind === "file" ? (
@@ -411,6 +357,8 @@ export function NotePane({
         openId={expandedId}
         onOpen={setExpandedId}
         onShare={onShare}
+        onDraw={({ id }, drawing) => onDraw(id, drawing)}
+        onMap={({ id }, map) => onMap(id, map)}
       />
     </article>
   );

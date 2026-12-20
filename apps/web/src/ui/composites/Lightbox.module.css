@@ -1,6 +1,7 @@
 /* Picture viewer: near-black scrim, light chrome on top. Three rows: bar · stage (image) · footer. */
 .overlay {
-  z-index: var(--z-overlay);
+  /* Like a dialog: its own tooltips and popovers are above it. */
+  z-index: var(--z-modal);
   background: var(--bg-lightbox);
   backdrop-filter: blur(8px);
   animation: lbFade var(--dur-med) var(--ease-out);
@@ -90,6 +91,9 @@
   gap: 10px;
   min-width: 0;
   padding: 8px 16px 16px;
+}
+.toolbar {
+  width: 100%;
 }
 .caption {
   margin: 0;

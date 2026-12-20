@@ -125,7 +125,10 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
 - `refs`: ids of entries the text points to (e.g. Herbalizm → the ingredient table / ingredient
   entries; "tworzenie mikstur z tabeli mikstur specyficznych" → that table / recipe entries).
   Only existing ids.
-- `name` is the handbook heading only. "Nazwa – opis" → `name: "Nazwa"`, description in `text`
+- A heading shared by several entries, or unclear outside its section, gets a telling name: mount stat
+  blocks are named by their "Przykładowy wierzchowiec" with the heading in `type`, and a rule names its
+  subject ("Pancerz" in the mount supplement is "Pancerz wierzchowca").
+- Otherwise `name` is the handbook heading only. "Nazwa – opis" → `name: "Nazwa"`, description in `text`
   (`struct-name-description`); `(aktywna)`/`(pasywna)` after a name → `activation`
   (`struct-activation-in-name`).
 - Unnamed traits (bullets under "Efekty pasywne:" etc.) are never named after their own first words:

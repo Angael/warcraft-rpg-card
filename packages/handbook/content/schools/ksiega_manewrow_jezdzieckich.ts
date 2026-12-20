@@ -6,7 +6,7 @@ const data: SchoolFile = {
     kind: "abilitySchool",
     name: "Księga Manewrów Jeździeckich",
     page: 479,
-    text: "- Zasady ujeżdżania oraz tabele z cechami i statystykami wierzchowców znajdują się w Suplemencie wierzchowców.",
+    text: "- Zasady ujeżdżania oraz tabele z cechami i statystykami wierzchowców znajdują się w [[Suplemencie wierzchowców|rule:suplement_wierzchowcow]].",
     circleNotes: {
       "3": "Dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego.",
     },
@@ -43,7 +43,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Kłus",
       page: 479,
-      text: "Jeździec poświęca całą turę na wydawanie poleceń wierzchowcowi (zamiast połowy), aby zwiększyć zasięg jego ruchów o +1/+1/+3.",
+      text: "Jeździec poświęca całą turę na [[wydawanie poleceń wierzchowcowi|rule:wydawanie_polecen_wierzchowcowi]] (zamiast połowy), aby zwiększyć zasięg jego ruchów o +1/+1/+3.",
       combat: {
         effect: {
           kind: "buff",
@@ -74,7 +74,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Skok przez gnoma",
       page: 479,
-      text: "Wierzchowiec w trakcie swojej akcji biegu, może przeskoczyć nad istotą mniejszą od siebie, z którą nie sąsiaduje w momencie rozpoczynania ruchu. Nie generuje przy tym ataków okazji. Jeździec w trakcie skoku musi wykonać test na „Jeździectwo”+10. Niepowodzenie spowoduje upadek jeźdźca (nie wierzchowca) w miejscu skoku, oraz pozwoli wrogowi wyprowadzić ataki okazji. Skok można wykonać maksymalnie 1 raz na turę.",
+      text: "Wierzchowiec w trakcie swojej akcji biegu, może przeskoczyć nad istotą mniejszą od siebie, z którą nie sąsiaduje w momencie rozpoczynania ruchu. Nie generuje przy tym ataków okazji. Jeździec w trakcie skoku musi wykonać test na „Jeździectwo”+10. Niepowodzenie spowoduje [[upadek jeźdźca|rule:spadanie_z_wierzchowca]] (nie wierzchowca) w miejscu skoku, oraz pozwoli wrogowi wyprowadzić ataki okazji. Skok można wykonać maksymalnie 1 raz na turę.",
       combat: {
         passive: [
           {
@@ -101,7 +101,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Swoboda w siodle",
       page: 479,
-      text: "Zmniejsza karę na wykonywanie „Uników” na koniu o 10.",
+      text: "Zmniejsza [[karę|rule:jezdziec_celem_akcji_ofensywnej]] na wykonywanie „Uników” na koniu o 10.",
       combat: {
         passive: [
           {
@@ -227,7 +227,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Pełne oddanie",
       page: 480,
-      text: "Zwiększa bonus do odwagi zapewniany przez „Wierność” o dodatkowe 5. Panikujący wierzchowiec nie zrzuca już jeźdźca. Wciąż można dobrowolnie zeskoczyć z normalną karą.",
+      text: "Zwiększa bonus do odwagi zapewniany przez „Wierność” o dodatkowe 5. [[Panikujący|rule:panika]] wierzchowiec nie zrzuca już jeźdźca. Wciąż można dobrowolnie [[zeskoczyć|rule:wchodzenie_i_schodzenie_z_wierzchowca]] z normalną karą.",
       circle: 3,
       activation: "pasywna",
       puCost: 2,

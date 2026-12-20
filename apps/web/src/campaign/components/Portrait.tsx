@@ -8,7 +8,7 @@ import { RACE_ART } from "@/components/shared/handbookArt";
 import type { Character } from "@/types/character";
 import { isRaceId } from "@/types/enums";
 import { PlainButton, Tooltip } from "@/ui";
-import { Handshake, Skull, UserRound } from "lucide-react";
+import { Handshake, type LucideIcon, Skull, UserRound } from "lucide-react";
 import s from "./Portrait.module.css";
 
 export function CharacterPortrait({
@@ -41,6 +41,11 @@ const KINDS = {
 } as const;
 
 export type CreatureKind = keyof typeof KINDS;
+export const KIND_ICONS: Record<CreatureKind, LucideIcon> = {
+  ally: Handshake,
+  npc: UserRound,
+  enemy: Skull,
+};
 
 /** Sojusznik → NPC → wróg → sojusznik: what a click on the picture makes of a creature. */
 export const nextKind = (kind: CreatureKind): CreatureKind =>

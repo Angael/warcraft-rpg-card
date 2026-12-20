@@ -40,7 +40,7 @@
 /* The padding is only for the hover box: the text stays lined up with the other names. */
 .name {
   width: 100%;
-  min-height: 34px;
+  min-height: 28px;
   margin-left: -6px;
   padding: 0 6px;
   text-overflow: ellipsis;

@@ -1,7 +1,12 @@
 import { Group } from "@/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MOCK_CHARACTER_PARTICIPANT } from "../mockCampaign";
-import { ConditionMark, EndedStatuses, StatusMark } from "./StatusMark";
+import {
+  EndedStatuses,
+  StatusMark,
+  StatusName,
+  UnconsciousMark,
+} from "./StatusMark";
 
 const [slow, blessing] = MOCK_CHARACTER_PARTICIPANT.statuses;
 
@@ -20,7 +25,8 @@ export const All: Story = {
       <StatusMark status={slow!} />
       <StatusMark status={blessing!} />
       <StatusMark status={slow!} editor={(button) => button} />
-      <ConditionMark tone="danger">Nieprzytomność</ConditionMark>
+      <UnconsciousMark />
+      <StatusName tone="warning">Powalenie</StatusName>
       <EndedStatuses names={["Ogłuszenie"]} />
     </Group>
   ),

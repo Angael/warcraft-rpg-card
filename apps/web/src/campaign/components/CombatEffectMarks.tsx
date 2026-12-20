@@ -7,26 +7,26 @@
 import type { CombatState } from "@wrpg/campaign";
 import { ownCombat } from "../combatEffects";
 import s from "./FightPanel.module.css";
-import { ConditionMark } from "./StatusMark";
+import { EffectMark } from "./StatusMark";
 
 export function CombatEffectMarks({ battle }: { battle: CombatState }) {
   const { effects, counters } = ownCombat(battle);
   return (
     <>
       {effects.map((effect) => (
-        <ConditionMark key={effect.entryId} tone="accent">
+        <EffectMark key={effect.entryId} tone="accent">
           {effect.name}
           <span className={s.left}>{effect.left ?? "do zakończenia"}</span>
-        </ConditionMark>
+        </EffectMark>
       ))}
       {counters.map((counter) => (
-        <ConditionMark key={counter.key} tone="magic">
+        <EffectMark key={counter.key} tone="magic">
           {counter.name}
           <span className={s.count}>
             {counter.value}
             {counter.max === undefined ? "" : `/${counter.max}`}
           </span>
-        </ConditionMark>
+        </EffectMark>
       ))}
     </>
   );

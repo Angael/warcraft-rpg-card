@@ -1,7 +1,8 @@
 /**
  * Why: the player's own part of the fight in battle mode: their statuses, spelled out. What the GM has shown is on
  * the Kampania page (CampaignPage), not here. Whose turn it is, the order of play, the round and "Zakończ turę" are in the
- * TurnDock, on every page, so they are not repeated here. Between fights the same block takes the player's
+ * TurnDock, on every page, so they are not repeated here. Without statuses a fight leaves only the turn renewal setting,
+ * with no heading; a status that has just run out stays until the end of the player's next turn. Between fights the same block takes the player's
  * initiative for the next one.
  * The character's own effects (states, buffs it switched on) and counters ("Napięcie 2/3") are listed with the
  * statuses; they work without a campaign, so the block also shows outside a fight when something is on. Without a
@@ -38,7 +39,7 @@ import { type OwnCounter, type OwnEffect, ownCombat } from "../combatEffects";
 import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import s from "./FightPanel.module.css";
 import { NumberField } from "./InlineField";
-import { ConditionMark, EndedStatuses, StatusMark } from "./StatusMark";
+import { EffectMark, EndedStatuses, StatusMark } from "./StatusMark";
 
 function OwnCombat({
   effects,
@@ -53,10 +54,10 @@ function OwnCombat({
     <>
       {effects.map((effect) => (
         <span key={effect.entryId} className={s.effect}>
-          <ConditionMark tone="accent">
+          <EffectMark tone="accent">
             {effect.name}
             <span className={s.left}>{effect.left ?? "do zakończenia"}</span>
-          </ConditionMark>
+          </EffectMark>
           {effect.canLeave ? (
             <IconButton
               size="xs"
@@ -70,13 +71,13 @@ function OwnCombat({
         </span>
       ))}
       {counters.map((counter) => (
-        <ConditionMark key={counter.key} tone="magic">
+        <EffectMark key={counter.key} tone="magic">
           {counter.name}
           <span className={s.count}>
             {counter.value}
             {counter.max === undefined ? "" : `/${counter.max}`}
           </span>
-        </ConditionMark>
+        </EffectMark>
       ))}
     </>
   );
@@ -121,41 +122,49 @@ export function FightPanelView({
   return (
     <section
       className={s.panel}
-      aria-label={titled ? "Twoje statusy" : "Przy stole"}
+      aria-label={
+        !titled
+          ? "Przy stole"
+          : hasStatuses
+            ? "Twoje statusy"
+            : "Regeneracja w walce"
+      }
     >
-      <header className={s.head}>
-        <Text as="span" size="sm" weight="semibold" color="muted">
-          {titled ? "Twoje statusy" : "Przed walką"}
-        </Text>
-        {onEndTurn && !inFight && effects.some((effect) => effect.turns) ? (
-          <Button size="compact-xs" variant="default" onClick={onEndTurn}>
-            Koniec tury
-          </Button>
-        ) : null}
-        {failed ? (
-          <span className={s.failed} role="alert">
-            Nie udało się. Spróbuj ponownie.
-          </span>
-        ) : null}
-        {inFight || !me ? null : (
-          <span className={s.initiative}>
-            Inicjatywa{" "}
-            <NumberField
-              aria-label="Twoja inicjatywa"
-              value={me.initiative}
-              min={MIN_INITIATIVE}
-              max={MAX_INITIATIVE}
-              onCommit={(initiative) =>
-                void send({
-                  type: "setInitiative",
-                  participantId: me.id,
-                  initiative,
-                })
-              }
-            />
-          </span>
-        )}
-      </header>
+      {!titled || hasStatuses || failed ? (
+        <header className={s.head}>
+          <Text as="span" size="sm" weight="semibold" color="muted">
+            {!titled ? "Przed walką" : hasStatuses ? "Twoje statusy" : null}
+          </Text>
+          {onEndTurn && !inFight && effects.some((effect) => effect.turns) ? (
+            <Button size="compact-xs" variant="default" onClick={onEndTurn}>
+              Koniec tury
+            </Button>
+          ) : null}
+          {failed ? (
+            <span className={s.failed} role="alert">
+              Nie udało się. Spróbuj ponownie.
+            </span>
+          ) : null}
+          {inFight || !me ? null : (
+            <span className={s.initiative}>
+              Inicjatywa{" "}
+              <NumberField
+                aria-label="Twoja inicjatywa"
+                value={me.initiative}
+                min={MIN_INITIATIVE}
+                max={MAX_INITIATIVE}
+                onCommit={(initiative) =>
+                  void send({
+                    type: "setInitiative",
+                    participantId: me.id,
+                    initiative,
+                  })
+                }
+              />
+            </span>
+          )}
+        </header>
+      ) : null}
       {me ? (
         <div className={s.renewal}>
           <label>
@@ -194,10 +203,6 @@ export function FightPanelView({
           {me ? <EndedStatuses names={me.ended} /> : null}
           <ManualTriggerButtons views={triggers} onFire={onFire} />
         </div>
-      ) : inFight ? (
-        <Text size="sm" color="muted">
-          Brak statusów.
-        </Text>
       ) : null}
     </section>
   );

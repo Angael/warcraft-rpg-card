@@ -1,5 +1,9 @@
 /** A campaign in the middle of a fight, for the stories of the campaign components. */
-import type { CampaignView, Participant } from "@wrpg/campaign";
+import {
+  type CampaignView,
+  type Participant,
+  stateForPlayers,
+} from "@wrpg/campaign";
 
 export const MOCK_CHARACTER_ID = "character:1:grommash";
 
@@ -57,11 +61,11 @@ export const mockCampaign = (
   gmName: "Marek",
   version: 1,
   notesVersion: 0,
-  state: {
+  state: ((state) => (role === "gm" ? state : stateForPlayers(state)))({
     combat: { round: 3, activeId },
     participants: [MOCK_CHARACTER_PARTICIPANT, MOCK_NPC],
-    bench: role === "gm" ? [MOCK_BENCHED_NPC] : [],
-  },
+    bench: [MOCK_BENCHED_NPC],
+  }),
   characters: [
     {
       participantId: MOCK_CHARACTER_ID,

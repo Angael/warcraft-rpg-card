@@ -444,6 +444,38 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+/* Small cards: three across the sidebar, name only. */
+.tiles {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+  gap: 8px;
+}
+.tile {
+  aspect-ratio: 1;
+  border-radius: 10px;
+}
+/* The name takes up to three lines here: the scrim reaches higher, for art on white. */
+.tile .cardArt::after {
+  background: linear-gradient(
+    to top,
+    var(--bg-art-scrim) 0%,
+    color-mix(in srgb, var(--bg-art) 70%, transparent) 45%,
+    transparent 80%
+  );
+}
+.tile .cardText {
+  padding: 6px 7px;
+}
+.tile .cardTitle {
+  font-size: var(--fs-sm);
+  line-height: 1.1;
+  hyphens: auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
 @media (hover: hover) {
   .card:hover {
     transform: translateY(-2px);

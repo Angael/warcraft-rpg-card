@@ -46,7 +46,7 @@ vi.mock("@/domain/save/migrationAnalytics", () => ({
 const saveMock = vi.mocked(saveCharacter);
 const createMock = vi.mocked(createCharacter);
 
-/** What CharacterRoster / CharacterChip / useAuthStore do on a cloud open. */
+/** What CharacterRoster / AppMenu / useAuthStore do on a cloud open. */
 const openFromCloud = async (raw: unknown, gmRev?: number, slug = "saved") => {
   setCloudLoadInProgress(true);
   try {

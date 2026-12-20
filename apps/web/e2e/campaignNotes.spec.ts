@@ -89,14 +89,14 @@ test("the GM shows a map and a text, and players get them where they are", async
   await button(gm, "Pokaż graczom").click();
   await expect(player.getByText("Marek pokazuje")).toBeVisible();
   await player.getByRole("link", { name: "Kampania", exact: true }).click();
-  // The newest lies large on top, the rest under it.
-  const earlier = player.getByRole("list", {
-    name: "Wcześniej pokazane materiały",
+  // All shared materials are in one list.
+  const gallery = player.getByRole("list", {
+    name: "Udostępnione materiały",
   });
-  await expect(earlier.getByRole("listitem")).toHaveCount(1);
-  await expect(button(earlier, "Mapa portu")).toBeVisible();
+  await expect(gallery.getByRole("listitem")).toHaveCount(2);
+  await expect(button(gallery, "Mapa portu")).toBeVisible();
   await button(player, "Zamknij").click();
-  await button(player, "Ostatnio pokazane: List").click();
+  await button(player, "List").click();
   await expect(player).toHaveURL(/\/materials\//);
   const letter = player.getByRole("dialog", { name: "List" });
   await expect(letter).toContainText("Spotkajmy się o północy");
@@ -118,7 +118,7 @@ test("the GM shows a map and a text, and players get them where they are", async
   ).toBeVisible();
   await expect(button(player, "Mapa portu")).toHaveCount(0);
   await player.getByRole("link", { name: "Kampania", exact: true }).click();
-  await button(earlier, "Mapa portu").click();
+  await button(gallery, "Mapa portu").click();
   await expect(viewer).toBeVisible();
   await player.keyboard.press("Escape");
 
@@ -202,6 +202,8 @@ test("several rows are picked and dragged into a folder; a right click renames",
   for (const title of ["Miasto", "Karczma", "Wątki"]) await addNote(gm, title);
   await button(gm, "Nowy folder").click();
   await gm.keyboard.type("Akt");
+  await expect(item(gm, "Akt")).toHaveCount(0);
+  await gm.keyboard.press("Enter");
   await expect
     .poll(() => treeShape(gm))
     .toEqual(["1 Miasto", "1 Karczma", "1 Wątki", "1 Akt"]);
@@ -244,6 +246,7 @@ test("folders hold notes, and anything is duplicated and moved from its menu", a
   await openNotes(gm);
   await button(gm, "Nowy folder").click();
   await gm.keyboard.type("Akt I");
+  await gm.keyboard.press("Enter");
   // With the folder open, a new note goes into it.
   await button(gm, "Nowa notatka").click();
   await gm.keyboard.type("Port");
@@ -392,13 +395,13 @@ test("the GM drags things onto the table and off it, and players read Markdown",
 
   // The table page: both lie under the table; the map is dragged onto it.
   await gm.goto(gm.url().split("/materials")[0]);
-  const under = gm.getByRole("list", { name: "Materiały pod stołem" });
+  const under = gm.getByRole("list", { name: "Materiały za ekranem" });
   const onTable = gm.getByRole("region", { name: "Materiały na stole" });
   await expect(under.getByRole("listitem")).toHaveCount(2);
   const map = under.getByRole("listitem").filter({
     has: gm.getByRole("button", { name: MAP_TITLE, exact: true }),
   });
-  // Both in sight: the table's strip lies above the "Pod stołem" panel.
+  // Both in sight: the table's strip lies above the "Ekran mistrza" panel.
   await onTable.evaluate((zone) => zone.scrollIntoView({ block: "start" }));
   const from = await map.boundingBox();
   const to = await onTable.boundingBox();
@@ -416,12 +419,12 @@ test("the GM drags things onto the table and off it, and players read Markdown",
   // The eye does the same without dragging.
   await button(gm, "Pokaż graczom: Pułapka").click();
   await player.getByRole("link", { name: "Kampania", exact: true }).click();
-  const earlier = player.getByRole("list", {
-    name: "Wcześniej pokazane materiały",
+  const gallery = player.getByRole("list", {
+    name: "Udostępnione materiały",
   });
-  await expect(earlier.getByRole("listitem")).toHaveCount(1);
+  await expect(gallery.getByRole("listitem")).toHaveCount(2);
   await button(player, "Zamknij").click();
-  await button(player, "Ostatnio pokazane: Pułapka").click();
+  await button(player, "Pułapka").click();
   const letter = player.getByRole("dialog", { name: "Pułapka" });
   await expect(letter.getByRole("heading", { name: "Uwaga" })).toBeVisible();
   await expect(letter.locator("strong")).toHaveText("Podłoga");
@@ -431,6 +434,35 @@ test("the GM drags things onto the table and off it, and players read Markdown",
 
   // Off the table again: hidden from the players.
   await button(gm, `Schowaj przed graczami: ${MAP_TITLE}`).click();
-  await expect(earlier).toHaveCount(0);
-  await expect(button(player, "Ostatnio pokazane: Pułapka")).toBeVisible();
+  await expect(gallery.getByRole("listitem")).toHaveCount(1);
+  await expect(button(player, "Pułapka")).toBeVisible();
+});
+
+test("new handouts stay above the independent turn queue", async ({
+  campaign: { gm, player },
+}) => {
+  await button(gm, "Rozpocznij walkę").click();
+  await openNotes(gm);
+  await button(gm, "Nowy folder").click();
+  await gm.getByLabel("Nazwa folderu").fill("Tymczasowy");
+  await gm.keyboard.press("Escape");
+  await expect(item(gm, "Tymczasowy")).toHaveCount(0);
+  await addNote(gm, "Rozkaz", "Do portu!");
+  await button(gm, "Pokaż graczom").click();
+  const notice = player.getByRole("button", { name: /Marek pokazuje/ });
+  await expect(notice).toBeVisible();
+  await button(player, "Pokaż kolejność").click({ position: { x: 20, y: 20 } });
+  const queue = player.getByRole("complementary", { name: "Walka" });
+  await expect
+    .poll(async () => (await notice.boundingBox())?.y ?? -1)
+    .toBeGreaterThan(0);
+  await expect
+    .poll(async () => {
+      const a = await notice.boundingBox();
+      const b = await queue.boundingBox();
+      return a && b && a.y + a.height < b.y;
+    })
+    .toBe(true);
+  await button(player, "Zamknij").click();
+  await expect(queue.getByRole("list", { name: "Kolejka" })).toBeVisible();
 });

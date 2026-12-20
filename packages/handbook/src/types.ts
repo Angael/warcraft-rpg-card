@@ -302,6 +302,11 @@ export interface CreatureEntry extends HandbookEntryBase {
   kind: "creature";
   /** Section it belongs to, verbatim (e.g. "ŻYWIOŁAKI", "DEMONY", "ROZDZIAŁ I: BESTIE"). */
   group?: string;
+  /**
+   * The printed stat block heading ("Wierzchowiec Bojowy (Duży)") when several blocks share one and the
+   * creature is named by its example instead ("Koń bitewny").
+   */
+  type?: string;
   /** e.g. "średnia", "duża", "ogromna (4x4 j.)" verbatim. */
   size?: string;
   /** Stat lines verbatim: { "Życie": "11", "Pancerz": "2", "WS": "30", ... }. */

@@ -1,11 +1,11 @@
 import { createMockCharacter } from "@/storybook/mockCharacter";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { stateForPlayers } from "@wrpg/campaign";
 import {
   MOCK_BENCHED_NPC,
   MOCK_CHARACTER_PARTICIPANT,
   MOCK_NPC,
 } from "../mockCampaign";
-import { emptyCreature } from "../useCreatureTemplate";
 import { ParticipantRow } from "./ParticipantRow";
 
 const noop = () => {};
@@ -51,8 +51,28 @@ export const GmEnemy: Story = {
   args: {
     participant: MOCK_NPC,
     name: "Ogr strażnik",
+    onTogglePlace: noop,
     character: undefined,
     onOpen: undefined,
+  },
+};
+/** What a player sees of an enemy's health: a colour, no numbers. */
+export const PlayerEnemy: Story = {
+  args: {
+    ...GmEnemy.args,
+    participant: stateForPlayers({
+      combat: null,
+      participants: [MOCK_NPC],
+      bench: [],
+    }).participants[0]!,
+    isGm: false,
+    onTogglePlace: undefined,
+  },
+};
+export const PlayerEnemyDown: Story = {
+  args: {
+    ...PlayerEnemy.args,
+    participant: { ...PlayerEnemy.args!.participant!, condition: 0 },
   },
 };
 export const GmNpcWithoutHealth: Story = {
@@ -61,15 +81,7 @@ export const GmNpcWithoutHealth: Story = {
     participant: { ...MOCK_BENCHED_NPC, health: undefined },
     name: "Wartownik",
     isBenched: true,
-  },
-};
-export const GmTemplate: Story = {
-  args: {
-    ...GmEnemy.args,
-    participant: emptyCreature("npc:template", "enemy"),
-    name: "",
-    isBenched: true,
-    isTemplate: true,
+    onTogglePlace: noop,
   },
 };
 export const OutOfCombat: Story = {
