@@ -6016,7 +6016,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_niebojowy_sredni",
         kind: "creature",
-        name: "Wierzchowiec Niebojowy (Średni)",
+        name: "Osiodłany Szczurek",
         page: 499,
         images: [
           {
@@ -6027,7 +6027,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "PODSTAWOWE WIERZCHOWCE",
+        type: "Wierzchowiec Niebojowy (Średni)",
+        aliases: ["Wierzchowiec Niebojowy (Średni)"],
         stats: {
           WS: "20",
           BS: "10",
@@ -6038,7 +6040,6 @@ const data: CreaturesFile = {
           INT: "16",
           SPT: "14",
           CHA: "22",
-          "Przykładowy wierzchowiec": "Osiodłany Szczurek",
           "Standardowa cena": "75 srebrnych monet",
           Życie: "8",
           "Zasięg ruchu": "5/-/12",
@@ -6075,7 +6076,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_bojowy_sredni",
         kind: "creature",
-        name: "Wierzchowiec Bojowy (Średni)",
+        name: "Dzik",
         page: 499,
         images: [
           {
@@ -6086,7 +6087,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "PODSTAWOWE WIERZCHOWCE",
+        type: "Wierzchowiec Bojowy (Średni)",
+        aliases: ["Wierzchowiec Bojowy (Średni)"],
         stats: {
           WS: "28",
           BS: "10",
@@ -6097,7 +6100,6 @@ const data: CreaturesFile = {
           INT: "16",
           SPT: "16",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Dzik",
           "Standardowa cena": "3 srebrnych monet",
           Życie: "12",
           "Zasięg ruchu": "5/7/12",
@@ -6134,7 +6136,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_niebojowy_duzy",
         kind: "creature",
-        name: "Wierzchowiec Niebojowy (Duży)",
+        name: "Koń podróżny",
         page: 500,
         images: [
           {
@@ -6145,7 +6147,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "PODSTAWOWE WIERZCHOWCE",
+        type: "Wierzchowiec Niebojowy (Duży)",
+        aliases: ["Wierzchowiec Niebojowy (Duży)"],
         stats: {
           WS: "20",
           BS: "10",
@@ -6156,7 +6160,6 @@ const data: CreaturesFile = {
           INT: "18",
           SPT: "14",
           CHA: "22",
-          "Przykładowy wierzchowiec": "Koń podróżny",
           "Standardowa cena": "1 złota moneta",
           Życie: "11",
           "Zasięg ruchu": "5/-/12",
@@ -6193,7 +6196,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_bojowy_duzy",
         kind: "creature",
-        name: "Wierzchowiec Bojowy (Duży)",
+        name: "Koń bitewny",
         page: 500,
         images: [
           {
@@ -6204,7 +6207,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "PODSTAWOWE WIERZCHOWCE",
+        type: "Wierzchowiec Bojowy (Duży)",
+        aliases: ["Wierzchowiec Bojowy (Duży)"],
         stats: {
           WS: "28",
           BS: "10",
@@ -6215,7 +6220,6 @@ const data: CreaturesFile = {
           INT: "18",
           SPT: "16",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Koń bitewny",
           "Standardowa cena": "4 złote monety",
           Życie: "15",
           "Zasięg ruchu": "5/7/12",
@@ -6252,7 +6256,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_niebojowy_duzy_2",
         kind: "creature",
-        name: "Wierzchowiec Niebojowy (Duży)",
+        name: "Kodo pakunkowy",
         page: 501,
         images: [
           {
@@ -6263,7 +6267,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "PODSTAWOWE WIERZCHOWCE",
+        type: "Wierzchowiec Niebojowy (Duży)",
+        aliases: ["Wierzchowiec Niebojowy (Duży)"],
         stats: {
           WS: "20",
           BS: "10",
@@ -6274,7 +6280,6 @@ const data: CreaturesFile = {
           INT: "16",
           SPT: "16",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Kodo pakunkowy",
           "Standardowa cena": "1,5 złotych monet",
           Życie: "14",
           "Zasięg ruchu": "4/-/10",
@@ -6311,7 +6316,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_bojowy_duzy_2",
         kind: "creature",
-        name: "Wierzchowiec Bojowy (Duży)",
+        name: "Racicznik",
         page: 501,
         images: [
           {
@@ -6322,7 +6327,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "PODSTAWOWE WIERZCHOWCE",
+        type: "Wierzchowiec Bojowy (Duży)",
+        aliases: ["Wierzchowiec Bojowy (Duży)"],
         stats: {
           WS: "28",
           BS: "10",
@@ -6333,7 +6340,6 @@ const data: CreaturesFile = {
           INT: "16",
           SPT: "16",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Racicznik",
           "Standardowa cena": "5 złotych monety",
           Życie: "18",
           "Zasięg ruchu": "4/6/10",
@@ -6370,7 +6376,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_elitarny_lekki_sredni",
         kind: "creature",
-        name: "Wierzchowiec Elitarny lekki (Średni)",
+        name: "Raptor",
         page: 502,
         images: [
           {
@@ -6381,7 +6387,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "ELITARNE WIERZCHOWCE",
+        type: "Wierzchowiec Elitarny lekki (Średni)",
+        aliases: ["Wierzchowiec Elitarny lekki (Średni)"],
         stats: {
           WS: "45",
           BS: "10",
@@ -6392,7 +6400,6 @@ const data: CreaturesFile = {
           INT: "22",
           SPT: "30",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Raptor",
           "Standardowa cena": "6 złotych monet",
           Życie: "16",
           "Zasięg ruchu": "6/8/14",
@@ -6424,7 +6431,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_elitarny_ciezki_sredni",
         kind: "creature",
-        name: "Wierzchowiec Elitarny ciężki (Średni)",
+        name: "Baran bojowy",
         page: 502,
         images: [
           {
@@ -6435,7 +6442,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "ELITARNE WIERZCHOWCE",
+        type: "Wierzchowiec Elitarny ciężki (Średni)",
+        aliases: ["Wierzchowiec Elitarny ciężki (Średni)"],
         stats: {
           WS: "40",
           BS: "10",
@@ -6446,7 +6455,6 @@ const data: CreaturesFile = {
           INT: "22",
           SPT: "30",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Baran bojowy",
           "Standardowa cena": "8 złotych monet",
           Życie: "24",
           "Zasięg ruchu": "5/7/13",
@@ -6478,7 +6486,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_elitarny_lekki_duzy",
         kind: "creature",
-        name: "Wierzchowiec Elitarny Lekki (Duży)",
+        name: "Przerośnięty wilk",
         page: 503,
         images: [
           {
@@ -6489,7 +6497,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "ELITARNE WIERZCHOWCE",
+        type: "Wierzchowiec Elitarny Lekki (Duży)",
+        aliases: ["Wierzchowiec Elitarny Lekki (Duży)"],
         stats: {
           WS: "45",
           BS: "10",
@@ -6500,7 +6510,6 @@ const data: CreaturesFile = {
           INT: "22",
           SPT: "30",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Przerośnięty wilk",
           "Standardowa cena": "8 złotych monet",
           Życie: "22",
           "Zasięg ruchu": "6/8/14",
@@ -6532,7 +6541,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_elitarny_ciezki_duzy",
         kind: "creature",
-        name: "Wierzchowiec Elitarny Ciężki (Duży)",
+        name: "Niedźwiedź w goglach",
         page: 503,
         images: [
           {
@@ -6543,7 +6552,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "ELITARNE WIERZCHOWCE",
+        type: "Wierzchowiec Elitarny Ciężki (Duży)",
+        aliases: ["Wierzchowiec Elitarny Ciężki (Duży)"],
         stats: {
           WS: "40",
           BS: "10",
@@ -6554,7 +6565,6 @@ const data: CreaturesFile = {
           INT: "22",
           SPT: "30",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Niedźwiedź w goglach",
           "Standardowa cena": "10 złotych monet",
           Życie: "30",
           "Zasięg ruchu": "5/7/13",
@@ -6586,7 +6596,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_elitarny_lekki_duzy_2",
         kind: "creature",
-        name: "Wierzchowiec Elitarny Lekki (Duży)",
+        name: "Gibki bazyliszek",
         page: 504,
         images: [
           {
@@ -6597,7 +6607,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "ELITARNE WIERZCHOWCE",
+        type: "Wierzchowiec Elitarny Lekki (Duży)",
+        aliases: ["Wierzchowiec Elitarny Lekki (Duży)"],
         stats: {
           WS: "45",
           BS: "10",
@@ -6608,7 +6620,6 @@ const data: CreaturesFile = {
           INT: "22",
           SPT: "30",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Gibki bazyliszek",
           "Standardowa cena": "12 złotych monet",
           Życie: "28",
           "Zasięg ruchu": "6/8/14",
@@ -6640,7 +6651,7 @@ const data: CreaturesFile = {
       creature: {
         id: "creature:wierzchowiec_elitarny_ciezki_duzy_2",
         kind: "creature",
-        name: "Wierzchowiec Elitarny Ciężki (Duży)",
+        name: "Wyszkolony Elekk",
         page: 504,
         images: [
           {
@@ -6651,7 +6662,9 @@ const data: CreaturesFile = {
           },
         ],
         text: "",
-        group: "WIERZCHOWCE",
+        group: "ELITARNE WIERZCHOWCE",
+        type: "Wierzchowiec Elitarny Ciężki (Duży)",
+        aliases: ["Wierzchowiec Elitarny Ciężki (Duży)"],
         stats: {
           WS: "40",
           BS: "10",
@@ -6662,7 +6675,6 @@ const data: CreaturesFile = {
           INT: "22",
           SPT: "30",
           CHA: "18",
-          "Przykładowy wierzchowiec": "Wyszkolony Elekk",
           "Standardowa cena": "16 złotych monet",
           Życie: "36",
           "Zasięg ruchu": "5/5/11",
@@ -6812,7 +6824,8 @@ const data: CreaturesFile = {
           CHA: "10",
           Życie: "10",
           Pancerz: "1",
-          "Zasięg ruchu": "3/5/8 [bonus do obrażeń [[Szarży|rule:szarza]]: +1]",
+          "Zasięg ruchu":
+            "3/5/8 [bonus do obrażeń [[Szarży|keyword:ruch]]: +1]",
           "Szansa na trafienie krytyczne": "14%",
           "Akcje reakcji": "1x",
           Unik: "32%",

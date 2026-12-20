@@ -269,7 +269,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Ponury Rumak",
       page: 363,
-      text: "Przywołujesz Ponurego Rumaka, które może być twoim Wierzchowcem. Jego wzrok jest twoim wzrokiem. Demon nie pozwala innym istotom, by go ujeżdżały, chyba, że Czarnoksiężnik wydał mu inne polecenie. Po zniknięciu Demona, Maksymalna Energia wraca do normy, jednak obecna Energia nie zmienia się.",
+      text: "Przywołujesz Ponurego Rumaka, które może być twoim [[Wierzchowcem|keyword:wierzchowiec]]. Jego wzrok jest twoim wzrokiem. Demon nie pozwala innym istotom, by go ujeżdżały, chyba, że Czarnoksiężnik wydał mu inne polecenie. Po zniknięciu Demona, Maksymalna Energia wraca do normy, jednak obecna Energia nie zmienia się.",
       activation: "aktywna",
       circle: 2,
       fields: {
