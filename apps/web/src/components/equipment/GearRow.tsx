@@ -31,6 +31,7 @@ import { useEffect, useRef, useState } from "react";
 import { GearBonus, SwitchChip } from "./GearBonus";
 import s from "./GearRow.module.css";
 import { GearTypeMenu } from "./GearTypeMenu";
+import { ARMOR_SLOT_ICON } from "./gearTypes";
 
 function SlotMenu({ item }: { item: GearItem }) {
   const [open, setOpen] = useState(false);
@@ -51,11 +52,18 @@ function SlotMenu({ item }: { item: GearItem }) {
         </PlainButton>
       }
     >
-      {ARMOR_SLOTS.map((slot) => (
-        <MenuItem key={slot} onSelect={() => updateGear(item.id, { slot })}>
-          {slot}
-        </MenuItem>
-      ))}
+      {ARMOR_SLOTS.map((slot) => {
+        const Icon = ARMOR_SLOT_ICON[slot];
+        return (
+          <MenuItem
+            key={slot}
+            leftSection={<Icon size={16} />}
+            onSelect={() => updateGear(item.id, { slot })}
+          >
+            {slot}
+          </MenuItem>
+        );
+      })}
     </Menu>
   );
 }
@@ -156,6 +164,7 @@ export function GearRow({
     <li ref={row} className={s.row} data-new={isNew || undefined}>
       <GearTypeMenu
         type={type}
+        slot={item.slot ?? inferArmorSlot(item.name)}
         itemName={name}
         onChange={(next) => setType(next, true)}
       />

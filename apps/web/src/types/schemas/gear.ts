@@ -5,9 +5,7 @@ export const GEAR_TYPES = [
   "thrown",
   "shield",
   "armor",
-  "accessory",
   "potion",
-  "supply",
   "other",
 ] as const;
 export type GearType = (typeof GEAR_TYPES)[number];

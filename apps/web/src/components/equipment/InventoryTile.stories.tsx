@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Dalinar: Story = {};
 
-/** Every item type, bonuses on and off, rolls and a long description. */
+/** Every item type, bonuses on and off, rolls, a long description and alchemy. */
 export const Full: Story = {
   loaders: [
     async () => {
@@ -30,6 +30,8 @@ export const Full: Story = {
         createGear({ name: "Pawęż Poltriego", weight: 0.4, notes: "+3 STA" }),
         createGear({ name: "Kolczuga", armorValue: 1.25, weight: 2 }),
         createGear({ name: "Hełm", armorValue: 1, weight: 0.5, stowed: true }),
+        createGear({ name: "Skórzane rękawice", armorValue: 0.5 }),
+        createGear({ name: "Skórzane buty", armorValue: 0.5 }),
         createGear({
           name: "Krzyż Świętego Światła",
           notes:
@@ -44,6 +46,17 @@ export const Full: Story = {
           "Skrzynka ze srebrnymi monetami",
         ].map((line) => gearFromText(line)),
       ];
+      character.alchemy = {
+        ...character.alchemy,
+        brewedPotionStockByRecipeId: {
+          "recipe:mikstura_leczaca": 2,
+          "recipe:mikstura_magicznego_oczyszczenia_t": 1,
+        },
+        ingredientStockById: {
+          "ingredient:sloneczna_trawa": 3,
+          "ingredient:krew_krolow": 12,
+        },
+      };
       return { character };
     },
   ],

@@ -87,7 +87,7 @@ it("merges an item written in two places and counts its bonus once", () => {
     }),
   );
   expect(gear).toHaveLength(2);
-  expect(gear[0]).toMatchObject({ type: "accessory", enabledBonuses: [0] });
+  expect(gear[0]).toMatchObject({ type: "other", enabledBonuses: [0] });
   expect(gear[1]).toMatchObject({
     name: "Krzyż Światła",
     notes: "+2 SPT (Wzmacniasz uzdrowienie)",
@@ -101,6 +101,17 @@ it("keeps two items apart when the match is uncertain", () => {
     notes: "Miecz 1 j",
   });
   expect(upgrade(twice)).toHaveLength(3);
+});
+
+it("merges gloves from the backpack into the worn piece that only names the material", () => {
+  const save = v7({ notes: "Skórzane rękawice\nSkórzane buty" });
+  save.equipment.armor = [
+    { slot: "Ręce", name: "Skórzany", armorValue: 0.5, weight: 0, notes: "" },
+  ];
+  expect(upgrade(save)).toMatchObject([
+    { name: "Skórzane rękawice", slot: "Ręce", armorValue: 0.5 },
+    { name: "Skórzane buty", slot: "Nogi", armorValue: 0 },
+  ]);
 });
 
 it("puts totals no description explains into one active item", () => {

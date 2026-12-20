@@ -1,9 +1,13 @@
 /**
  * Why: everything the character owns in one list: weapons, armour, amulets, potions, rope. Sections follow the type
- * of the item. Battle and the load bar read the same items.
+ * of the item; where there is room, weapons and armour stand on the left and the rest on the right. Battle and the
+ * load bar read the same items.
  * Use in: EquipmentTab, BattleTab.
  */
-import { AlchemyInventoryList } from "@/components/alchemy/AlchemyInventoryList";
+import {
+  AlchemyInventoryList,
+  useAlchemyInventory,
+} from "@/components/alchemy/AlchemyInventoryList";
 import { useFormulaValues } from "@/components/shared/FormulaText";
 import { wornArmorValue } from "@/domain/character/gear";
 import { fuzzySearch } from "@/lib/fuzzy";
@@ -13,13 +17,20 @@ import { Backpack, Search, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { GearAdd } from "./GearAdd";
 import { GearRow } from "./GearRow";
+import { InventorySection } from "./InventorySection";
 import s from "./InventoryTile.module.css";
-import { GEAR_SECTIONS, GEAR_TYPE_INFO } from "./gearTypes";
+import {
+  COMBAT_SECTIONS,
+  GEAR_TYPE_INFO,
+  type GearSection,
+  OTHER_SECTIONS,
+} from "./gearTypes";
 
 export function InventoryTile() {
   const gear = useCharacterStore((state) => state.character.gear);
   const values = useFormulaValues();
   const [query, setQuery] = useState("");
+  const alchemy = useAlchemyInventory(query);
   const [addedId, setAddedId] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
 
@@ -32,12 +43,34 @@ export function InventoryTile() {
         ]),
       )
     : null;
-  const sections = GEAR_SECTIONS.map(({ label, types }) => ({
-    label,
-    items: gear.filter(
-      (item) => types.includes(item.type) && (!found || found.has(item)),
-    ),
-  })).filter(({ items }) => items.length > 0);
+  const shown = found ? gear.filter((item) => found.has(item)) : gear;
+
+  const renderSections = (sections: readonly GearSection[]) =>
+    sections.flatMap(({ label, types }) => {
+      const items = types.flatMap((type) =>
+        shown.filter((item) => item.type === type),
+      );
+      if (items.length === 0) return [];
+      const armor = items.reduce((sum, item) => sum + wornArmorValue(item), 0);
+      return [
+        <InventorySection
+          key={label}
+          label={label}
+          note={armor > 0 ? `razem ${armor}` : undefined}
+        >
+          {items.map((item) => (
+            <GearRow
+              key={item.id}
+              item={item}
+              values={values}
+              isNew={item.id === addedId}
+            />
+          ))}
+        </InventorySection>,
+      ];
+    });
+  const combat = renderSections(COMBAT_SECTIONS);
+  const other = renderSections(OTHER_SECTIONS);
 
   return (
     <UiTile
@@ -73,40 +106,27 @@ export function InventoryTile() {
         />
       }
     >
-      <Stack gap="md">
+      <Stack gap="md" className={s.body}>
         <GearAdd
           onAdded={(id) => {
             setQuery("");
             setAddedId(id);
           }}
         />
-        {sections.map(({ label, items }) => {
-          const armor = items.reduce((sum, i) => sum + wornArmorValue(i), 0);
-          return (
-            <section key={label} aria-label={label}>
-              <h3 className={s.heading}>
-                {label}
-                {armor > 0 ? <small>razem {armor}</small> : null}
-              </h3>
-              <ul className={s.list}>
-                {items.map((item) => (
-                  <GearRow
-                    key={item.id}
-                    item={item}
-                    values={values}
-                    isNew={item.id === addedId}
-                  />
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-        {sections.length === 0 ? (
+        {shown.length + alchemy.length === 0 ? (
           <EmptyState size="sm">
             {found ? "Nic nie pasuje." : "Plecak jest pusty."}
           </EmptyState>
         ) : null}
-        <AlchemyInventoryList query={query} />
+        <div className={s.columns}>
+          {combat.length > 0 ? <Stack gap="md">{combat}</Stack> : null}
+          {other.length > 0 || alchemy.length > 0 ? (
+            <Stack gap="md">
+              {other}
+              <AlchemyInventoryList entries={alchemy} />
+            </Stack>
+          ) : null}
+        </div>
       </Stack>
     </UiTile>
   );

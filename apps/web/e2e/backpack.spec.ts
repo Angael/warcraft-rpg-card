@@ -20,7 +20,7 @@ test("focus, typing and switches do not move the list", async ({ page }) => {
   const bonus = page.getByRole("button", { name: "+5 SPT" });
   await bonus.scrollIntoViewIfNeeded();
   await page.evaluate(() => document.fonts.ready);
-  const list = page.getByRole("region", { name: "Ozdoby" });
+  const list = page.getByRole("region", { name: "Inne" });
   const boxes = () =>
     list.evaluate((section) =>
       [...section.querySelectorAll("button, textarea, input")].map((el) => {

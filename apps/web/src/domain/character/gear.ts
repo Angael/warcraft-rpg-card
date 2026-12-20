@@ -17,15 +17,15 @@ export const foldPolish = (text: string) =>
     .replaceAll("ł", "l")
     .trim();
 
-// Word beginnings, so Polish endings don't matter. The first match wins.
+// Word beginnings, so Polish endings don't matter. The first match wins, so "other" lines shield "Bełty do kuszy".
 const TYPE_PATTERNS: readonly (readonly [GearType, RegExp])[] = [
   ["potion", /\b(?:mikstur|eliksir|potion|wywar|antidot|trucizn|olejek)/],
   [
-    "accessory",
+    "other",
     /\b(?:odznak|brosz|pierscie|pierscion|naszyjnik|amulet|krzyz|oponcz|peleryn|plaszcz|talizman|bransolet|kolczyk|medalion|relikt|pas\b|znak lasu)/,
   ],
   ["shield", /\b(?:tarcz|pawez|puklerz)/],
-  ["supply", /\b(?:belt|strzal[ayoe]|amunicj|kolczan|naboj)/],
+  ["other", /\b(?:belt|strzal[ayoe]|amunicj|kolczan|naboj)/],
   [
     "thrown",
     /\b(?:oszczep|shuriken|dynamit|granat|bomb)|\b(?:do miotania|do rzucania|miotan|rzucan)/,
@@ -41,10 +41,6 @@ const TYPE_PATTERNS: readonly (readonly [GearType, RegExp])[] = [
   [
     "melee",
     /\b(?:miecz|topor|siekier|kostur|wloczni|sztylet|noz\b|nozem|maczug|mlot|kij\b|kos[ay]\b|halabard|rapier|szabl|bulaw|buzdygan|katan|glewi|lanc|ostrz)/,
-  ],
-  [
-    "supply",
-    /\b(?:prowiant|pochodni|krzesiw|lin[ay]\b|racj|wytrych|bandaz|namiot|spiwor|jedzen|suchar|chleb|marchew|butelk|manierk|latarni|swiec)/,
   ],
 ];
 
@@ -71,10 +67,12 @@ export const isWeapon = (type: GearType) =>
   type === "thrown" ||
   type === "shield";
 
-/** Gear worth a look in a fight: weapons and shields, plus worn things with a written effect. */
+/** Gear worth a look in a fight: weapons and shields, described armour, and anything else with a written bonus. */
 export const isBattleGear = ({ type, notes }: GearItem) =>
   isWeapon(type) ||
-  ((type === "accessory" || type === "armor") && notes.trim() !== "");
+  (type === "armor" && notes.trim() !== "") ||
+  (type === "other" &&
+    parseBackpackNotes(notes, null).some((token) => token.kind === "bonus"));
 
 export const wornArmorValue = (item: GearItem) =>
   item.type === "armor" && !item.stowed ? item.armorValue || 0 : 0;

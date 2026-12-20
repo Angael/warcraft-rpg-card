@@ -2,26 +2,30 @@
  * Why: the type of an item as an icon that can be clicked to change it.
  * Use in: GearRow (icon) and GearAdd (icon with the name of the guessed type).
  */
-import { GEAR_TYPES, type GearType } from "@/types/schemas";
+import { type ArmorSlot, GEAR_TYPES, type GearType } from "@/types/schemas";
 import { Menu, MenuItem, PlainButton } from "@/ui";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import s from "./GearTypeMenu.module.css";
-import { GEAR_TYPE_INFO } from "./gearTypes";
+import { GEAR_TYPE_INFO, gearIcon } from "./gearTypes";
 
 export function GearTypeMenu({
   type,
+  slot,
   onChange,
   withLabel = false,
   itemName,
 }: {
   type: GearType;
+  /** Armour: the body part picks the icon. */
+  slot?: ArmorSlot;
   onChange: (type: GearType) => void;
   withLabel?: boolean;
   itemName?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const { label, icon: Icon } = GEAR_TYPE_INFO[type];
+  const { label } = GEAR_TYPE_INFO[type];
+  const Icon = gearIcon({ type, slot });
   return (
     <Menu
       opened={open}

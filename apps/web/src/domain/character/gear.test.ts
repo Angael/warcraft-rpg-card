@@ -8,9 +8,9 @@ describe("inferGearType", () => {
     ["Kusza Cichego Zabójcy", "ranged"],
     ["Pawęż Poltriego", "shield"],
     ["Skórzane rękawice", "armor"],
-    ["Pierścionek", "accessory"],
+    ["Pierścionek", "other"],
     ["4 mikstur energii", "potion"],
-    ["40 bełtów", "supply"],
+    ["Bełty do kuszy", "other"],
     ["Pasek papieru", "other"],
     ["", "other"],
   ])("%s → %s", (name, type) => expect(inferGearType(name)).toBe(type));

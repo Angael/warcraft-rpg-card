@@ -18,6 +18,7 @@ export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
   const [text, setText] = useState("");
   const [picked, setPicked] = useState<GearType | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const guess = gearFromText(text);
 
   const add = (source: string) => {
     if (!source.trim()) {
@@ -48,7 +49,8 @@ export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
     >
       <GearTypeMenu
         withLabel
-        type={picked ?? gearFromText(text).type}
+        type={picked ?? guess.type}
+        slot={guess.slot}
         onChange={(type) => {
           setPicked(type);
           requestAnimationFrame(() => input.current?.focus());

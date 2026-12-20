@@ -91,23 +91,19 @@ it("inventory: the name suggests the type, every value is edited in place, remov
   await user.type(weapons.getByLabelText("Obrażenia: Sztylet"), "1d4");
 
   // A new name moves the item to another section once it is finished.
-  await fill(user, name, "Pierścień");
+  await fill(user, name, "Hełm");
   expect(name.isConnected).toBe(true);
   await user.tab();
-  const jewellery = within(
-    await screen.findByRole("region", { name: "Ozdoby" }),
-  );
-  expect(jewellery.getByLabelText("Nazwa: Pierścień")).toBeTruthy();
-  expect(jewellery.getByRole("button", { name: "+2 STR" })).toBeTruthy();
+  const armor = within(await screen.findByRole("region", { name: "Pancerz" }));
+  expect(armor.getByLabelText("Nazwa: Hełm")).toBeTruthy();
+  expect(armor.getByRole("button", { name: "+2 STR" })).toBeTruthy();
 
   // A type the player picked stays.
-  await user.click(
-    jewellery.getByRole("button", { name: "Typ (Pierścień): Ozdoba" }),
-  );
+  await user.click(armor.getByRole("button", { name: "Typ (Hełm): Pancerz" }));
   await user.click(await screen.findByRole("menuitem", { name: "Inne" }));
   const other = () =>
     within(screen.getByRole("region", { name: "Inne" })).getByLabelText(
-      /^Nazwa: (Pierścień|Miecz)$/,
+      /^Nazwa: (Hełm|Miecz)$/,
     );
   await fill(user, other(), "Miecz");
   await user.tab();

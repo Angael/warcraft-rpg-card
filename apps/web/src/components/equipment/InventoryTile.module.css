@@ -1,23 +1,21 @@
 .search {
   width: 190px;
 }
-.heading {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--border-strong);
-  font-size: var(--fs-md);
+.body {
+  container: inventory / inline-size;
 }
-.heading small {
-  font: 500 var(--fs-xs) / 1 var(--font-sans);
-  color: var(--text-muted);
+.columns {
+  display: grid;
+  align-items: start;
+  gap: var(--sp-md) 32px;
 }
-.list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+@container inventory (min-width: 760px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .columns > :only-child {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 560px) {
   .search {

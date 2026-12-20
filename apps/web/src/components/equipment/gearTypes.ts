@@ -1,16 +1,16 @@
 /** Names, icons and list sections of the gear types. */
-import type { GearType } from "@/types/schemas";
+import { HelmetIcon, TrousersIcon } from "@/components/shared/armorIcons";
+import type { ArmorSlot, GearItem, GearType } from "@/types/schemas";
 import {
   Bomb,
   BowArrow,
   FlaskRound,
-  Gem,
+  Hand,
   type LucideIcon,
   Package2,
   Shield,
   Shirt,
   Sword,
-  Tent,
 } from "lucide-react";
 
 export const GEAR_TYPE_INFO: Record<
@@ -22,20 +22,29 @@ export const GEAR_TYPE_INFO: Record<
   thrown: { label: "Broń rzucana", icon: Bomb },
   shield: { label: "Tarcza", icon: Shield },
   armor: { label: "Pancerz", icon: Shirt },
-  accessory: { label: "Ozdoba", icon: Gem },
   potion: { label: "Mikstura", icon: FlaskRound },
-  supply: { label: "Zapasy", icon: Tent },
   other: { label: "Inne", icon: Package2 },
 };
 
-export const GEAR_SECTIONS: readonly {
-  label: string;
-  types: readonly GearType[];
-}[] = [
+export const ARMOR_SLOT_ICON: Record<ArmorSlot, LucideIcon> = {
+  Głowa: HelmetIcon,
+  Tułów: Shirt,
+  Ręce: Hand,
+  Nogi: TrousersIcon,
+};
+
+/** Armour shows its body part, everything else its type. */
+export const gearIcon = ({ type, slot }: Pick<GearItem, "type" | "slot">) =>
+  type === "armor" && slot ? ARMOR_SLOT_ICON[slot] : GEAR_TYPE_INFO[type].icon;
+
+export type GearSection = { label: string; types: readonly GearType[] };
+
+/** The two columns of the inventory: what one fights in, and the rest. */
+export const COMBAT_SECTIONS: readonly GearSection[] = [
   { label: "Broń i tarcze", types: ["melee", "ranged", "thrown", "shield"] },
   { label: "Pancerz", types: ["armor"] },
-  { label: "Ozdoby", types: ["accessory"] },
-  { label: "Mikstury", types: ["potion"] },
-  { label: "Zapasy", types: ["supply"] },
+];
+export const OTHER_SECTIONS: readonly GearSection[] = [
   { label: "Inne", types: ["other"] },
+  { label: "Mikstury", types: ["potion"] },
 ];

@@ -134,7 +134,7 @@ describe("character creation helpers", () => {
       ["Tarcza", "shield"],
       ["Oszczep", "thrown"],
       ["Kolczuga", "armor"],
-      ["Prowiant na 5 dni", "supply"],
+      ["Prowiant na 5 dni", "other"],
     ]);
     expect(character.gear[2]).toMatchObject({ count: 3, weight: 1 });
     expect(character.gear[3]).toMatchObject({

@@ -1,173 +1,133 @@
+/**
+ * Why: brewed potions and gathered plants in the inventory. They look like the other items, but their names and
+ * weights come from the handbook, so only the quantity changes, with − and +.
+ * Use in: InventoryTile.
+ */
+import { InventorySection } from "@/components/equipment/InventorySection";
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
 } from "@/domain/alchemy/handbookAlchemy";
+import { getIngredientWeight, getPotionWeight } from "@/lib/alchemy/engine";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import type {
-  AlchemyIngredientDefinition,
-  AlchemyRecipeDefinition,
-} from "@/types/alchemy";
-import { Group, IconButton, Stack, Text } from "@/ui";
-import { Minus, Plus } from "lucide-react";
-import { memo, useMemo, useState } from "react";
-import classes from "./AlchemyInventoryList.module.css";
+import { NumberStepper } from "@/ui";
+import { FlaskRound, Leaf } from "lucide-react";
+import { useState } from "react";
+import s from "./AlchemyInventoryList.module.css";
 
-type AlchemyInventoryEntry =
-  | {
-      kind: "potion";
-      id: string;
-      name: string;
-      imageSrc?: string;
-      count: number;
-      recipe: AlchemyRecipeDefinition;
-    }
-  | {
-      kind: "ingredient";
-      id: string;
-      name: string;
-      imageSrc?: string;
-      count: number;
-      ingredient: AlchemyIngredientDefinition;
-    };
-
-type PotionInventoryEntry = Extract<AlchemyInventoryEntry, { kind: "potion" }>;
-type IngredientInventoryEntry = Extract<
-  AlchemyInventoryEntry,
-  { kind: "ingredient" }
->;
-
-const InventoryIcon = memo(function InventoryIcon({
-  name,
-  imageSrc,
-}: {
+interface AlchemyEntry {
+  key: string;
+  kind: "potion" | "ingredient";
   name: string;
   imageSrc?: string;
-}) {
-  const [imageMissing, setImageMissing] = useState(false);
-  const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
+  count: number;
+  weight: number;
+  setCount: (count: number) => void;
+}
 
-  return (
-    <div className={classes.imageWrap}>
-      {imageSrc && !imageMissing ? (
-        <img
-          src={imageSrc}
-          alt={name}
-          className={classes.image}
-          onError={() => setImageMissing(true)}
-        />
-      ) : (
-        <div className={classes.fallback}>{initials}</div>
-      )}
-    </div>
-  );
-});
-
-/** `query`: shows only the entries whose name matches. */
-export function AlchemyInventoryList({ query = "" }: { query?: string }) {
-  const ingredientStockById = useCharacterStore(
-    (state) => state.character.alchemy.ingredientStockById,
-  );
-  const brewedPotionStockByRecipeId = useCharacterStore(
+/** Carried alchemy, by name. An entry taken down to 0 stays until the tab is left, so a slip can be undone. */
+export function useAlchemyInventory(query: string): AlchemyEntry[] {
+  const potions = useCharacterStore(
     (state) => state.character.alchemy.brewedPotionStockByRecipeId,
   );
-  const setAlchemyIngredientStock = useCharacterStore(
-    (state) => state.setAlchemyIngredientStock,
+  const ingredients = useCharacterStore(
+    (state) => state.character.alchemy.ingredientStockById,
   );
-  const setAlchemyBrewedPotionStock = useCharacterStore(
+  const setPotion = useCharacterStore(
     (state) => state.setAlchemyBrewedPotionStock,
   );
+  const setIngredient = useCharacterStore(
+    (state) => state.setAlchemyIngredientStock,
+  );
+  const [emptied, setEmptied] = useState<readonly string[]>([]);
 
-  const entries = useMemo<AlchemyInventoryEntry[]>(() => {
-    const potions = Object.entries(brewedPotionStockByRecipeId)
-      .map<PotionInventoryEntry | null>(([recipeId, count]) => {
-        const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
-        if (!recipe || count <= 0) return null;
-        return {
-          kind: "potion" as const,
-          id: recipe.id,
-          name: recipe.name,
-          imageSrc: recipe.imageSrc,
+  const read = (
+    kind: AlchemyEntry["kind"],
+    stock: Record<string, number>,
+    known: Record<string, { name: string; imageSrc?: string } | undefined>,
+    weightOf: (id: string) => number,
+    save: (id: string, count: number) => void,
+  ) =>
+    Object.keys(known).flatMap((id): AlchemyEntry[] => {
+      const definition = known[id];
+      const count = stock[id] ?? 0;
+      const key = `${kind}:${id}`;
+      if (!definition || (count <= 0 && !emptied.includes(key))) return [];
+      return [
+        {
+          key,
+          kind,
+          name: definition.name,
+          imageSrc: definition.imageSrc,
           count,
-          recipe,
-        };
-      })
-      .filter((entry): entry is PotionInventoryEntry => entry !== null);
+          weight: weightOf(id),
+          setCount: (next) => {
+            if (next <= 0) setEmptied((keys) => [...new Set([...keys, key])]);
+            save(id, next);
+          },
+        },
+      ];
+    });
 
-    const ingredients = Object.entries(ingredientStockById)
-      .map<IngredientInventoryEntry | null>(([ingredientId, count]) => {
-        const ingredient = ALCHEMY_INGREDIENTS_BY_ID[ingredientId];
-        if (!ingredient || count <= 0) return null;
-        return {
-          kind: "ingredient" as const,
-          id: ingredient.id,
-          name: ingredient.name,
-          imageSrc: ingredient.imageSrc,
-          count,
-          ingredient,
-        };
-      })
-      .filter((entry): entry is IngredientInventoryEntry => entry !== null);
-
-    return [...potions, ...ingredients].sort((a, b) =>
-      a.name.localeCompare(b.name, "pl"),
-    );
-  }, [brewedPotionStockByRecipeId, ingredientStockById]);
-
-  const shown = query.trim()
+  const entries = [
+    ...read(
+      "potion",
+      potions,
+      ALCHEMY_RECIPES_BY_ID,
+      getPotionWeight,
+      setPotion,
+    ),
+    ...read(
+      "ingredient",
+      ingredients,
+      ALCHEMY_INGREDIENTS_BY_ID,
+      getIngredientWeight,
+      setIngredient,
+    ),
+  ].sort((a, b) => a.name.localeCompare(b.name, "pl"));
+  return query.trim()
     ? fuzzySearch(entries, query, (entry) => [entry.name])
     : entries;
-  if (shown.length === 0) return null;
+}
 
-  const updateEntryCount = (entry: AlchemyInventoryEntry, count: number) => {
-    if (entry.kind === "potion") {
-      setAlchemyBrewedPotionStock(entry.id, count);
-      return;
-    }
-    setAlchemyIngredientStock(entry.id, count);
-  };
-
+function AlchemyIcon({ kind, imageSrc }: AlchemyEntry) {
+  const [missing, setMissing] = useState(false);
+  const Fallback = kind === "potion" ? FlaskRound : Leaf;
   return (
-    <Stack gap="xs">
-      <Text size="xs" color="muted" weight="semibold">
-        Alchemia w ekwipunku
-      </Text>
-      <div className={classes.list}>
-        {shown.map((entry) => (
-          <div key={`${entry.kind}:${entry.id}`} className={classes.row}>
-            <Text className={classes.count}>x{entry.count}</Text>
-            <InventoryIcon name={entry.name} imageSrc={entry.imageSrc} />
-            <Text className={classes.name} truncate>
-              {entry.name}
-            </Text>
-            <Group className={classes.actions} wrap="nowrap">
-              <IconButton
-                size="xs"
-                variant="light"
-                tone="success"
-                tooltip={`Dodaj ${entry.name}`}
-                onClick={() => updateEntryCount(entry, entry.count + 1)}
-              >
-                <Plus size={12} />
-              </IconButton>
-              <IconButton
-                size="xs"
-                variant="light"
-                tone="danger"
-                tooltip={`Usuń ${entry.name}`}
-                onClick={() => updateEntryCount(entry, entry.count - 1)}
-              >
-                <Minus size={12} />
-              </IconButton>
-            </Group>
-          </div>
-        ))}
-      </div>
-    </Stack>
+    <span className={s.icon}>
+      {imageSrc && !missing ? (
+        <img src={imageSrc} alt="" onError={() => setMissing(true)} />
+      ) : (
+        <Fallback size={17} aria-hidden />
+      )}
+    </span>
+  );
+}
+
+export function AlchemyInventoryList({
+  entries,
+}: { entries: readonly AlchemyEntry[] }) {
+  if (entries.length === 0) return null;
+  return (
+    <InventorySection label="Alchemia">
+      {entries.map((entry) => (
+        <li
+          key={entry.key}
+          className={s.row}
+          data-empty={entry.count === 0 || undefined}
+        >
+          <AlchemyIcon {...entry} />
+          <span className={s.name}>{entry.name}</span>
+          <span className={s.weight}>{entry.weight} j</span>
+          <NumberStepper
+            label={`Ilość: ${entry.name}`}
+            min={0}
+            value={entry.count}
+            onChange={entry.setCount}
+          />
+        </li>
+      ))}
+    </InventorySection>
   );
 }

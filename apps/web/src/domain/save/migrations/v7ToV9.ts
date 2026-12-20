@@ -61,16 +61,34 @@ const fromArmor = (piece: LegacyArmorPiece, index: number) =>
       ]
     : [];
 
+const material = (name: string) => foldPolish(name).slice(0, 5);
+
+/**
+ * "Skórzane rękawice" in the backpack and "Skórzany" worn on the hands are one pair: the old armour tile already
+ * said which body part it was, so players wrote only the material there.
+ */
+const namesPiece = (line: GearItem, piece: GearItem) =>
+  line.type === "armor" &&
+  piece.type === "armor" &&
+  line.slot === piece.slot &&
+  !/\s/.test(piece.name) &&
+  /\s/.test(line.name) &&
+  material(line.name) === material(piece.name);
+
 /**
  * Merges a backpack line into the same item from the weapon list. Returns false when there is no certain
- * match: exactly one item with this name, or whose long name the line quotes.
+ * match: exactly one item with this name, or whose long name the line quotes, or a worn piece it names.
  */
 function mergeLine(item: GearItem, line: string, owned: Set<GearItem>) {
   const name = foldPolish(item.name);
   const text = foldPolish(line);
-  const matches = [...owned].filter(({ name: other }) => {
-    const known = foldPolish(other);
-    return known === name || (known.length >= 10 && text.includes(known));
+  const matches = [...owned].filter((other) => {
+    const known = foldPolish(other.name);
+    return (
+      known === name ||
+      (known.length >= 10 && text.includes(known)) ||
+      namesPiece(item, other)
+    );
   });
   const [match] = matches;
   if (
@@ -81,6 +99,7 @@ function mergeLine(item: GearItem, line: string, owned: Set<GearItem>) {
   )
     return false;
   owned.delete(match);
+  if (namesPiece(item, match)) match.name = item.name;
   match.weight ||= item.weight;
   const before = foldPolish(match.notes);
   const added = foldPolish(item.notes);

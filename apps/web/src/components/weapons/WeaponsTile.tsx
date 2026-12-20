@@ -4,7 +4,7 @@
  * Use in: BattleTab.
  */
 import { GearBonus } from "@/components/equipment/GearBonus";
-import { GEAR_TYPE_INFO } from "@/components/equipment/gearTypes";
+import { GEAR_TYPE_INFO, gearIcon } from "@/components/equipment/gearTypes";
 import {
   FormulaBreakdown,
   FormulaText,
@@ -38,7 +38,8 @@ export function WeaponsTile() {
       ) : (
         <ul className={s.rack}>
           {shown.map((item) => {
-            const { label, icon: Icon } = GEAR_TYPE_INFO[item.type];
+            const { label } = GEAR_TYPE_INFO[item.type];
+            const Icon = gearIcon(item);
             const damage = isWeapon(item.type) && item.damage?.trim();
             return (
               <li key={item.id} className={s.weapon}>
@@ -50,7 +51,9 @@ export function WeaponsTile() {
                     {item.name.trim() || label}
                     {item.count !== 1 ? <small> ×{item.count}</small> : null}
                   </span>
-                  <span className={s.kind}>{label}</span>
+                  {item.type === "other" ? null : (
+                    <span className={s.kind}>{label}</span>
+                  )}
                 </div>
                 {damage ? (
                   <span className={s.damage}>

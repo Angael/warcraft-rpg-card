@@ -50,12 +50,13 @@ import type {
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
-import type {
-  Ability,
-  Equipment,
-  GearItem,
-  NamedResource,
-  PermanentBonus,
+import {
+  type Ability,
+  type Equipment,
+  GEAR_TYPES,
+  type GearItem,
+  type NamedResource,
+  type PermanentBonus,
 } from "@/types/schemas";
 import type {
   V1PathDecisionRecord,
@@ -642,7 +643,10 @@ export const characterFromSave = (save: SaveV9): Character => {
         alchemy.knownRecipeIds ?? [],
       ),
     },
-    gear: structuredClone(save.gear ?? []),
+    gear: structuredClone(save.gear ?? []).map((item) =>
+      // Early v9 saves had two more types.
+      GEAR_TYPES.includes(item.type) ? item : { ...item, type: "other" },
+    ),
     equipment: structuredClone(save.equipment ?? defaults.equipment),
     resources: {
       ...defaults.resources,
