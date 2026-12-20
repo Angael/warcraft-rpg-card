@@ -27,6 +27,14 @@ export const Full: Story = {
           notes: "+5 UM",
           enabledBonuses: [0],
         }),
+        createGear({
+          name: "Zaklęta kosa",
+          damage: "1d10+1/10 STR",
+          weight: 2,
+          notes:
+            "Relikt, broń dwuręczna. +4 do wszystkich statystyk\nMagiczne ostrze (pasywne): zapewnia +10 do szansy na trafienie krytyczne, a obrażenia rosną o 1/10 SPT.",
+          enabledBonuses: [24],
+        }),
         createGear({ name: "Pawęż Poltriego", weight: 0.4, notes: "+3 STA" }),
         createGear({ name: "Kolczuga", armorValue: 1.25, weight: 2 }),
         createGear({ name: "Hełm", armorValue: 1, weight: 0.5, stowed: true }),

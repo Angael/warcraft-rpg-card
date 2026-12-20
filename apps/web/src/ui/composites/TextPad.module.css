@@ -33,6 +33,21 @@
   );
 }
 
+/* In a list row: the row draws hover and focus; text keeps the parent's size and leading. */
+.pad[data-variant="inline"] {
+  background: none;
+  box-shadow: none;
+}
+[data-variant="inline"] .page {
+  padding: 0;
+}
+[data-variant="inline"] .lines {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: none;
+}
+
 /* With marks: the read view (mirror) and the textarea share one grid cell, so the page is as tall as
    the taller of the two and focusing moves nothing. */
 .stack {

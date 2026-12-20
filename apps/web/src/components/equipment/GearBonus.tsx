@@ -1,7 +1,7 @@
 /**
  * Why: one thing an item does for the character, as a switch. Off and on take the same space, so a click
  * moves nothing.
- * Use in: `SwitchChip` for worn armour; `GearBonus` for a bonus written in a description (GearRow, WeaponsTile).
+ * Use in: `SwitchChip` for worn armour; `GearBonus` for a bonus written in a description (inline in GearRow's text, WeaponsTile).
  */
 import { gearModifierId, targetsFor } from "@/domain/character/gearEffects";
 import type { BackpackToken } from "@/lib/backpackNotes";
@@ -17,9 +17,12 @@ export function SwitchChip({
   label,
   enabled,
   onToggle,
+  inline = false,
 }: {
   label: string;
   enabled: boolean;
+  /** Inside a line of text: no taller than the line. */
+  inline?: boolean;
   /** Missing = read only. */
   onToggle?: () => void;
 }) {
@@ -31,7 +34,11 @@ export function SwitchChip({
   );
   if (!onToggle)
     return (
-      <span className={s.badge} data-active={enabled || undefined}>
+      <span
+        className={s.badge}
+        data-active={enabled || undefined}
+        data-inline={inline || undefined}
+      >
         {content}
       </span>
     );
@@ -39,6 +46,7 @@ export function SwitchChip({
     <PlainButton
       className={s.badge}
       data-active={enabled || undefined}
+      data-inline={inline || undefined}
       aria-pressed={enabled}
       onClick={onToggle}
     >
@@ -51,10 +59,12 @@ export function GearBonus({
   item,
   bonus,
   readOnly = false,
+  inline = false,
 }: {
   item: GearItem;
   bonus: WrittenBonus;
   readOnly?: boolean;
+  inline?: boolean;
 }) {
   const setGearBonus = useCharacterStore((state) => state.setGearBonus);
   const { equipmentEffects } = useDerivedCharacter();
@@ -76,6 +86,7 @@ export function GearBonus({
           : source
       }
       enabled={enabled}
+      inline={inline}
       onToggle={
         readOnly
           ? undefined

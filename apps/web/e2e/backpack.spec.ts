@@ -21,20 +21,25 @@ test("focus, typing and switches do not move the list", async ({ page }) => {
   await bonus.scrollIntoViewIfNeeded();
   await page.evaluate(() => document.fonts.ready);
   const list = page.getByRole("region", { name: "Inne" });
-  const boxes = () =>
-    list.evaluate((section) =>
-      [...section.querySelectorAll("button, textarea, input")].map((el) => {
-        const box = el.getBoundingClientRect();
-        const top = section.getBoundingClientRect().top;
-        return [box.x, box.y - top, box.width, box.height].map(Math.round);
-      }),
+  // While a description is edited its switches are plain text, so focus is checked on the fields.
+  const boxes = (selector = "button, textarea, input") =>
+    list.evaluate(
+      (section, selector) =>
+        [...section.querySelectorAll(selector)].map((el) => {
+          const box = el.getBoundingClientRect();
+          const top = section.getBoundingClientRect().top;
+          return [box.x, box.y - top, box.width, box.height].map(Math.round);
+        }),
+      selector,
     );
   const before = await boxes();
-  await page.getByLabel("Opis: Amulet").click();
-  expect(await boxes()).toEqual(before);
   await bonus.click();
   await expect(bonus).toHaveAttribute("aria-pressed", "true");
   expect(await boxes()).toEqual(before);
+  const fields = await boxes("textarea, input");
+  await list.locator("span", { hasText: "chroni przed urokami" }).click();
+  await expect(page.getByLabel("Opis: Amulet")).toBeFocused();
+  expect(await boxes("textarea, input")).toEqual(fields);
   await page.getByLabel("Nazwa: Amulet").click();
   expect(await boxes()).toEqual(before);
   expect(
@@ -51,6 +56,7 @@ test("a changed number keeps the bonus on", async ({ page }) => {
   await notes.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(2, 2));
   await page.keyboard.press("Backspace");
   await page.keyboard.insertText("7");
+  await notes.blur();
   await expect(page.getByRole("button", { name: "+7 SPT" })).toHaveAttribute(
     "aria-pressed",
     "true",

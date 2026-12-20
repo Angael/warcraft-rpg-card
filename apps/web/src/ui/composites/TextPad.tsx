@@ -5,12 +5,15 @@
  * `marks` highlight parts of the text the app understands. While editing they are tinted in place (a mirror
  * under the transparent textarea text, so the caret and selection stay native); while reading a mark may
  * show its `display` instead (a computed number) with a tooltip. A click on the read view puts the caret
- * where the click was in the source text.
+ * where the click was in the source text. Interactive marks may instead open an inline control with a
+ * shortcut back to the original text. Only the textarea and controls are exposed to screen readers.
  * Use in: always-visible notes saved on every keystroke. Fields in a dialog are Textarea.
  */
 import {
   type MouseEvent,
   type ReactNode,
+  type Ref,
+  useImperativeHandle,
   useMemo,
   useRef,
   useState,
@@ -33,13 +36,15 @@ export type TextPadMark = {
   tone: TextPadMarkTone;
   /** Shown instead of the source text while not editing (a computed value). */
   display?: ReactNode;
+  /** Read-mode control. edit selects the original range in the textarea. */
+  control?: (edit: () => void) => ReactNode;
   /** Hover hint while not editing. */
   tooltip?: ReactNode;
 };
 
 export type TextPadProps = {
   value: string;
-  onChange: (value: string) => void;
+  onChange: (value: string, caret: number) => void;
   /** Accessible name; shown above the text unless `hideLabel`. */
   label: string;
   hideLabel?: boolean;
@@ -48,6 +53,10 @@ export type TextPadProps = {
   footer?: ReactNode;
   /** Ranges of the text to highlight (see the header). */
   marks?: (value: string) => readonly TextPadMark[];
+  /** `inline`: no page frame or rules, in the parent's type; for a description inside a list row. */
+  variant?: "page" | "inline";
+  className?: string;
+  ref?: Ref<HTMLTextAreaElement>;
 };
 
 type Piece =
@@ -131,8 +140,12 @@ export function TextPad({
   minRows = 2,
   footer,
   marks,
+  variant = "page",
+  className,
+  ref: outerRef,
 }: TextPadProps) {
   const ref = useRef<HTMLTextAreaElement>(null);
+  useImperativeHandle(outerRef, () => ref.current as HTMLTextAreaElement);
   const [editing, setEditing] = useState(false);
   const pieces = useMemo(
     () => (marks ? splitPieces(value, marks(value)) : null),
@@ -148,44 +161,55 @@ export function TextPad({
       placeholder={placeholder}
       minRows={minRows}
       value={value}
-      onChange={(event) => onChange(event.currentTarget.value)}
+      onChange={(event) =>
+        onChange(event.currentTarget.value, event.currentTarget.selectionStart)
+      }
       onFocus={() => setEditing(true)}
       onBlur={() => setEditing(false)}
     />
   );
 
-  const startEditing = (event: MouseEvent) => {
-    if (event.button !== 0) return;
-    event.preventDefault();
-    const at = offsetAtPoint(event.clientX, event.clientY, value.length);
+  const edit = (start: number, end = start) => {
     const textarea = ref.current;
     if (!textarea) return;
     textarea.focus();
-    textarea.setSelectionRange(at, at);
+    textarea.setSelectionRange(start, end);
   };
 
+  const startEditing = (event: MouseEvent) => {
+    if (event.button !== 0 || !(event.target instanceof Element)) return;
+    // Portal events also bubble through the mirror.
+    if (
+      !event.currentTarget.contains(event.target) ||
+      event.target.closest("[data-control]")
+    )
+      return;
+    event.preventDefault();
+    edit(offsetAtPoint(event.clientX, event.clientY, value.length));
+  };
+
+  const Page = pieces ? "div" : "label";
   return (
-    <div className={s.pad}>
-      {/* The whole page is the field's click target. */}
-      <label className={s.page}>
+    <div
+      className={className ? `${s.pad} ${className}` : s.pad}
+      data-variant={variant}
+    >
+      <Page className={s.page} data-text-pad="">
         {hideLabel ? null : <span className={s.label}>{label}</span>}
         {pieces ? (
           <div
             className={`${s.lines} ${s.stack}`}
             data-editing={editing || undefined}
           >
-            {/* biome-ignore lint/a11y/useKeyWithClickEvents: a pointer stand-in for the textarea, which keyboard users reach directly */}
             <div
               className={s.mirror}
-              aria-hidden
               onMouseDown={editing ? undefined : startEditing}
-              // Keep the label from re-focusing the field and moving the caret.
-              onClick={(event) => event.preventDefault()}
             >
               {pieces.map((piece) => {
                 if (piece.type === "text")
                   return (
                     <span
+                      aria-hidden
                       key={piece.start}
                       data-start={piece.start}
                       data-length={piece.text.length}
@@ -193,10 +217,24 @@ export function TextPad({
                       {piece.text}
                     </span>
                   );
+                if (!editing && piece.mark.control) {
+                  const { start, end, control } = piece.mark;
+                  return (
+                    <span
+                      key={start}
+                      data-control=""
+                      data-start={start}
+                      data-length={piece.text.length}
+                    >
+                      {control(() => edit(start, end))}
+                    </span>
+                  );
+                }
                 const shown = !editing && piece.mark.display !== undefined;
                 const span = (
                   <span
                     key={piece.start}
+                    aria-hidden
                     className={s.mark}
                     data-tone={piece.mark.tone}
                     data-start={piece.start}
@@ -222,7 +260,7 @@ export function TextPad({
         ) : (
           field
         )}
-      </label>
+      </Page>
       {footer}
     </div>
   );

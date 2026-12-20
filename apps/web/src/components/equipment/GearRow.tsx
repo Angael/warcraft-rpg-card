@@ -1,7 +1,7 @@
 /**
  * Why: one item of the inventory. Every value is edited where it is shown: the fields look like text until they
- * get focus, so nothing opens and nothing moves. Bonuses found in the description are switches above it, and
- * rolls that depend on the character are shown with their result.
+ * get focus, so nothing opens and nothing moves. Bonuses written in the description are switches right where
+ * they are written, and rolls that depend on the character show their result in place.
  * Use in: InventoryTile.
  */
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
@@ -10,6 +10,7 @@ import {
   inferGearType,
   isWeapon,
 } from "@/domain/character/gear";
+import { targetsFor } from "@/domain/character/gearEffects";
 import { parseBackpackNotes } from "@/lib/backpackNotes";
 import { type FormulaValues, resolveFormulas } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
@@ -21,13 +22,14 @@ import {
   MenuItem,
   NumberInput,
   PlainButton,
+  TextPad,
+  type TextPadMark,
   Textarea,
-  Tooltip,
   closeToast,
   showToast,
 } from "@/ui";
 import { ChevronDown, NotebookPen, Trash2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GearBonus, SwitchChip } from "./GearBonus";
 import s from "./GearRow.module.css";
 import { GearTypeMenu } from "./GearTypeMenu";
@@ -68,6 +70,42 @@ function SlotMenu({ item }: { item: GearItem }) {
   );
 }
 
+/** Bonuses are switches in the text; a roll that depends on the character shows its result. */
+function noteMarks(
+  item: GearItem,
+  notes: string,
+  values: FormulaValues | null,
+): TextPadMark[] {
+  return parseBackpackNotes(notes, values).flatMap((token): TextPadMark[] => {
+    const range = { start: token.start, end: token.end };
+    if (token.kind === "bonus")
+      return targetsFor(token).length
+        ? [
+            {
+              ...range,
+              tone: "magic",
+              control: () => <GearBonus item={item} bonus={token} inline />,
+            },
+          ]
+        : [];
+    // A bare "STR" in a sentence is not a roll.
+    if (
+      token.kind !== "formula" ||
+      !/\d/.test(token.segment.text) ||
+      token.segment.text === token.segment.result
+    )
+      return [];
+    return [
+      {
+        ...range,
+        tone: "accent",
+        display: token.segment.result,
+        tooltip: <FormulaBreakdown segment={token.segment} />,
+      },
+    ];
+  });
+}
+
 /** Damage with the character's numbers: "1d6+1/20 STR" → "1d6+2". */
 const damageResult = (damage: string, values: FormulaValues | null) =>
   values
@@ -99,20 +137,11 @@ export function GearRow({
 
   const { id, notes } = item;
   const name = item.name.trim() || "Przedmiot bez nazwy";
-  const tokens = parseBackpackNotes(notes, values);
-  const bonuses = tokens.filter((token) => token.kind === "bonus");
-  // A bare "STR" in a sentence is not a roll.
-  const rolls = tokens.filter(
-    (token) =>
-      token.kind === "formula" &&
-      /\d/.test(token.segment.text) &&
-      token.segment.text !== token.segment.result,
+  const marks = useCallback(
+    (text: string) => noteMarks(item, text, values),
+    [item, values],
   );
-  // "+2 INT, +2 SPT" is already told by its switches.
-  const prose = bonuses
-    .reduceRight((text, b) => text.slice(0, b.start) + text.slice(b.end), notes)
-    .match(/[\p{L}\d]/u);
-  const showNotes = Boolean(prose) || notesOpen;
+  const showNotes = notes.trim() !== "" || notesOpen;
 
   const guess = inferGearType(item.name);
   const type =
@@ -215,7 +244,7 @@ export function GearRow({
         <span aria-hidden>j</span>
       </label>
       <div className={s.actions}>
-        {prose ? null : (
+        {notes.trim() ? null : (
           <IconButton
             size="sm"
             tooltip={notesOpen ? "Ukryj opis" : "Opis i premie"}
@@ -280,43 +309,18 @@ export function GearRow({
           </div>
         ) : null}
 
-        {bonuses.length + rolls.length > 0 ? (
-          <div className={s.effects}>
-            {bonuses.map((bonus) => (
-              <GearBonus key={bonus.start} item={item} bonus={bonus} />
-            ))}
-            {rolls.map((roll) =>
-              roll.kind === "formula" ? (
-                <Tooltip
-                  key={roll.start}
-                  content={<FormulaBreakdown segment={roll.segment} />}
-                >
-                  <span className={s.roll}>
-                    {roll.segment.text} = <b>{roll.segment.result}</b>
-                  </span>
-                </Tooltip>
-              ) : null,
-            )}
-          </div>
-        ) : null}
-
         {showNotes ? (
-          <Textarea
+          <TextPad
             ref={notesField}
-            variant="plain"
-            minRows={1}
+            variant="inline"
             className={`${s.field} ${s.notes}`}
-            aria-label={`Opis: ${name}`}
+            label={`Opis: ${name}`}
+            hideLabel
+            minRows={1}
             placeholder="Opis albo premia, np. +2 STR"
-            spellCheck={false}
             value={notes}
-            onChange={({ currentTarget }) =>
-              updateGear(
-                id,
-                { notes: currentTarget.value },
-                currentTarget.selectionStart,
-              )
-            }
+            marks={marks}
+            onChange={(next, caret) => updateGear(id, { notes: next }, caret)}
           />
         ) : null}
       </div>

@@ -42,8 +42,14 @@ button.badge:hover {
   justify-content: flex-end;
   color: var(--tone-success);
 }
+/* In running text the line keeps its height when the switch is swapped for its source text. */
+.badge[data-inline] {
+  min-height: 0;
+  line-height: 20px;
+  overflow-wrap: normal;
+}
 @media (pointer: coarse) {
-  button.badge {
+  button.badge:not([data-inline]) {
     min-height: 32px;
   }
 }
