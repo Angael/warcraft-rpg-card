@@ -332,6 +332,41 @@ export const Gallery: Story = {
   },
 };
 
+/** `layout="tiles"` + `variant="tile"`: small picture cards with only the name, for scanning many entries. */
+export const Tiles: Story = {
+  args: {} as never,
+  render: () => {
+    const d = useRaces();
+    return (
+      <div style={{ maxWidth: 420 }}>
+        <Finder
+          title="Rasy"
+          icon={<Users size={20} />}
+          layout="tiles"
+          query={d.query}
+          onQueryChange={d.setQuery}
+          searchLabel="Szukaj rasy"
+          placeholder="Szukaj rasy…"
+          groups={[{ key: "all", items: d.items }]}
+          getKey={(r) => r.id}
+          selectedKey={d.selectedId}
+          onActiveChange={(r) => d.setSelectedId(r.id)}
+          selectInPlace
+          renderItem={(r, option) => (
+            <FinderRow
+              {...option}
+              variant="tile"
+              leading={picture(r, 28)}
+              title={r.name}
+              meta={r.meta}
+            />
+          )}
+        />
+      </div>
+    );
+  },
+};
+
 /** `variant="media"`: a 44px picture and a two-line meta, for kinds where most entries have one (origins). */
 export const MediaRows: Story = {
   args: {} as never,

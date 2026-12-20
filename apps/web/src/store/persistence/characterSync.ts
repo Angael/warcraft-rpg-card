@@ -136,7 +136,7 @@ const saveToStorage = (character: Character) => {
   saveCharacterToStorage(character);
 };
 
-/** localStorage key holding the last opened cloud character per user, restored after a page refresh. */
+/** Restore this tab only. The old localStorage value may belong to a different tab, so never fall back to it. */
 const LAST_CLOUD_CHARACTER_KEY = "wow-rpg-last-cloud-character";
 
 /** Remember (or forget, for an uncreated character) which cloud character the signed-in user has open. */
@@ -150,12 +150,12 @@ const trackActiveCloudCharacter = (
   try {
     // Not in the cloud yet (its first save remembers it) or still in the wizard: nothing to reopen.
     if (character.isCreated && slug) {
-      globalThis.localStorage?.setItem(
+      globalThis.sessionStorage?.setItem(
         LAST_CLOUD_CHARACTER_KEY,
         JSON.stringify({ uid, slug, owner }),
       );
     } else {
-      globalThis.localStorage?.removeItem(LAST_CLOUD_CHARACTER_KEY);
+      globalThis.sessionStorage?.removeItem(LAST_CLOUD_CHARACTER_KEY);
     }
   } catch {
     // Storage unavailable: restore after refresh simply won't happen.
@@ -167,7 +167,7 @@ export const readLastCloudCharacter = (
   uid: string,
 ): { slug: string; owner: CharacterOwner | null } | null => {
   try {
-    const raw = globalThis.localStorage?.getItem(LAST_CLOUD_CHARACTER_KEY);
+    const raw = globalThis.sessionStorage?.getItem(LAST_CLOUD_CHARACTER_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as {
       uid?: unknown;
@@ -185,7 +185,7 @@ export const readLastCloudCharacter = (
 
 export const forgetLastCloudCharacter = () => {
   try {
-    globalThis.localStorage?.removeItem(LAST_CLOUD_CHARACTER_KEY);
+    globalThis.sessionStorage?.removeItem(LAST_CLOUD_CHARACTER_KEY);
   } catch {
     // ignore
   }

@@ -47,6 +47,7 @@ export interface WikiSummary {
   emblem?: HandbookImage;
   snippet?: string;
   fields?: LabeledFields;
+  type?: string;
   size?: string;
   life?: string;
   rowCount?: number;
@@ -62,6 +63,8 @@ export interface WikiSummary {
 export const RETIRED_ENTRY_IDS: Readonly<Record<string, string>> = {
   "table:widzenia_w_ciemnosci_dalszy_ciag": "table:widzenia_w_ciemnosci",
   "origin:plemiona_trolli:trolle_zandalari": "race:trolle_zandalari",
+  "rule:zasady_walki_na_wierzchowcu": "rule:suplement_wierzchowcow",
+  "rule:zasady_walki_na_zwierzecym_towarzyszu": "rule:suplement_wierzchowcow",
 };
 
 export function wikiSearchText(entry: HandbookEntry): string {
@@ -174,6 +177,7 @@ export function wikiSummary(
         ? clipWikiSnippet(snippetText, snippetLength)
         : undefined,
     fields: listingFields(entry),
+    type: entry.kind === "creature" ? entry.type : undefined,
     size: entry.kind === "creature" ? entry.size : undefined,
     life: entry.kind === "creature" ? entry.stats?.Życie : undefined,
     rowCount: entry.kind === "table" ? entry.rows.length : undefined,

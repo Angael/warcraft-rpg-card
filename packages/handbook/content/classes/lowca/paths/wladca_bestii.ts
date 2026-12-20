@@ -147,7 +147,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Adept jeździectwa",
           page: 82,
-          text: "zwiększa zasięg [[ruchu|keyword:ruch]] Towarzyszy o +1/+1/+2. Otrzymujesz dostęp do Księgi Manewrów Jeździeckich oraz umiejętność „Jeździectwo (1) i (2)”. Dodatkowo akcje ofensywne twoje i wierzchowca, nie wytrącają was już z równowagi, niwelując karę do waszych ataków w tej samej turze.",
+          text: "zwiększa zasięg [[ruchu|keyword:ruch]] Towarzyszy o +1/+1/+2. Otrzymujesz dostęp do [[Księgi Manewrów Jeździeckich|abilitySchool:ksiega_manewrow_jezdzieckich]] oraz umiejętność „Jeździectwo (1) i (2)”. Dodatkowo akcje ofensywne twoje i wierzchowca, nie [[wytrącają was już z równowagi|rule:ataki_wierzchowca]], niwelując karę do waszych ataków w tej samej turze.",
           classPathId: "classPath:lowca:wladca_bestii",
           level: 3,
           grants: [

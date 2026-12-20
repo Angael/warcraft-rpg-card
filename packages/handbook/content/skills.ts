@@ -115,7 +115,7 @@ const data: SkillsFile = {
       kind: "skill",
       name: "Jeździectwo",
       page: 183,
-      text: "Umiejętność dosiadania wierzchowców. Pozwala na wykonywanie rzutów na tą umiejętność w przypadku wykonywania trudnych manewrów.",
+      text: "Umiejętność dosiadania [[wierzchowców|rule:suplement_wierzchowcow]]. Pozwala na wykonywanie rzutów na tą umiejętność w przypadku wykonywania trudnych manewrów.",
       category: "basic",
       characteristics: ["AGY"],
       ranks: [
@@ -136,7 +136,7 @@ const data: SkillsFile = {
         },
         {
           rank: 4,
-          text: "+ 5 szansy na sukces; „Jeździec (pasywna)” - postać otrzymuje dostęp do Księgi Manewrów Jeździeckich. Otrzymuje zdolność pasywną „Swoboda w siodle” z tejże księgi. Jeśli postać ma już dostęp do Księgi Jeździectwa, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi.",
+          text: "+ 5 szansy na sukces; „Jeździec (pasywna)” - postać otrzymuje dostęp do [[Księgi Manewrów Jeździeckich|abilitySchool:ksiega_manewrow_jezdzieckich]]. Otrzymuje zdolność pasywną „Swoboda w siodle” z tejże księgi. Jeśli postać ma już dostęp do Księgi Jeździectwa, otrzymuje zamiast powyższych bonusów 2 PU do wykorzystania na zawartość tej księgi.",
           bonus: 5,
         },
         {
