@@ -9,22 +9,20 @@
 
 .tabs {
   display: flex;
-  gap: 4px;
+  gap: 3px;
+  min-width: 0;
   overflow-x: auto;
-  border-bottom: 2px solid var(--border);
 }
 
 .tab {
+  flex: 1 0 40px;
   display: grid;
-  justify-items: center;
-  min-width: 46px;
-  padding: 7px 6px 5px;
-  margin-bottom: -2px;
-  border-radius: var(--r-sm) var(--r-sm) 0 0;
-  border-top: 3px solid var(--edge, transparent);
-  color: var(--text-secondary);
-  line-height: 1;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast);
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 54px;
+  border-radius: var(--r-sm);
+  color: var(--text);
 }
 
 .tab:hover {
@@ -32,47 +30,39 @@
 }
 
 .tab:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 .tabAt {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
-}
-
-.tabUnit {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  opacity: 0.7;
-}
-
-.tab[data-state="done"],
-.tab[data-state="auto"] {
-  --edge: var(--tone-accent);
-  color: var(--tone-accent);
-}
-
-.tab[data-state="pending"] {
-  --edge: var(--tone-warning);
-  color: var(--tone-warning);
+  line-height: 1;
 }
 
 .tab[data-state="locked"] {
-  color: var(--text-faint);
+  color: var(--text-muted);
+}
+
+.tab[data-state="done"] svg,
+.tab[data-state="auto"] svg {
+  color: var(--tone-success);
+}
+
+.tab[data-state="pending"] {
+  color: var(--tone-warning);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .tab[aria-selected="true"] {
-  background: var(--bg-solid);
-  border-inline: 2px solid var(--border);
-  border-bottom: 2px solid var(--bg-solid);
-  box-shadow: var(--shadow-sm);
+  background: var(--text);
+  color: var(--bg-solid);
 }
 
-.tab[aria-selected="true"] .tabAt {
-  font-size: 1.45rem;
+.tab[aria-selected="true"] svg {
+  color: inherit;
 }
 
 .page {
@@ -151,23 +141,10 @@
   .tabs {
     flex-direction: column;
     overflow: visible;
-    border-bottom: 0;
-    border-right: 2px solid var(--border);
-    min-height: 100%;
   }
 
   .tab {
-    width: calc(100% + 2px);
-    margin: 0 -2px 0 0;
-    border-radius: var(--r-sm) 0 0 var(--r-sm);
-    border-top: 0;
-    border-left: 3px solid var(--edge, transparent);
-  }
-
-  .tab[aria-selected="true"] {
-    border-block: 2px solid var(--border);
-    border-right: 2px solid var(--bg-solid);
-    border-left: 3px solid var(--edge, var(--border));
+    flex: none;
   }
 
   .page {
