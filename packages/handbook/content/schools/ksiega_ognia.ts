@@ -16,6 +16,7 @@ const data: SchoolFile = {
       name: "Kula Ognia",
       page: 373,
       text: "Wystrzeliwujesz we wroga [[pocisk ognia|ability:ogien:pocisk_ognia]].",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -52,6 +53,7 @@ const data: SchoolFile = {
       name: "Podpalenie",
       page: 373,
       text: "Podpalasz ogniem wroga. Otrzymuje obrażenia w momencie rzucenia zdolności, jak również na początku 2 swoich kolejnych tur.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -88,6 +90,24 @@ const data: SchoolFile = {
       name: "Ognisty Cios",
       page: 373,
       text: "Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego [[ataku podstawowego|keyword:atak_podstawowy]] i sprawi, że jego trafiony cel musi wykonać rzut na [[Wytrzymałość|skill:wytrzymalosc]] – jeśli nie zda, zostanie odrzucony o 1d4 jednostki [odrzucenie działa na istoty rozmiaru: duży lub mniejsze]. Jeśli wzmocnioną bronią jest „Lodowa Lanca”, trafiony cios spowoduje dodatkowo [[spowolnienie|keyword:spowolnienie_x_y]] celu [2,2].",
+      combat: {
+        effect: {
+          kind: "buff",
+          consumedBy: { kind: "basicAttack" },
+          bonuses: [
+            {
+              kind: "damage",
+              scope: { kind: "basicAttack" },
+              amount: "1d4+1/20 INT",
+            },
+            {
+              kind: "reminder",
+              note: "Trafiony cel (duży lub mniejszy) bez udanego testu Wytrzymałości zostaje odrzucony o 1d4 j. Lodowa Lanca dodatkowo spowalnia trafiony cel (2,2).",
+            },
+          ],
+          duration: { turns: 2 },
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -115,6 +135,21 @@ const data: SchoolFile = {
       name: "Płomienne Ostrze",
       page: 373,
       text: "Po przemieszczeniu się o przynajmniej 5 j., twój kolejny [[atak podstawowy|keyword:atak_podstawowy]] zada dodatkowo 1+1/20 INT obrażeń [nie kumuluje się]. Bonus utrzymuje się do 3 tur.",
+      combat: {
+        passive: [
+          {
+            kind: "damage",
+            scope: { kind: "basicAttack" },
+            amount: "1+1/20 INT",
+            when: [
+              {
+                kind: "judged",
+                note: "Kolejny atak podstawowy po przemieszczeniu się o przynajmniej 5 j.; bonus nie kumuluje się i utrzymuje się do 3 tur.",
+              },
+            ],
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -124,6 +159,7 @@ const data: SchoolFile = {
       name: "Wypalenie rany",
       page: 373,
       text: "Zamykasz rany celu mocą ognia i przywracasz mu część Życia.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -159,6 +195,7 @@ const data: SchoolFile = {
       name: "Spopielenie",
       page: 373,
       text: "Cel wybucha od środka. Otrzymuje obrażenia [[przebijające|keyword:przebijajace]].",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -195,6 +232,17 @@ const data: SchoolFile = {
       name: "Ognista Tarcza",
       page: 374,
       text: "Pierwsze obrażenia od wroga, jaki otrzymasz w danej turze, spowodują wystrzelenie w atakującego Ognistego Pocisku (o ile jest w zasięgu).",
+      combat: {
+        effect: {
+          kind: "stance",
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Po pierwszych obrażeniach od wroga w turze wystrzel w niego Ognisty Pocisk (zasięg 10 j., UM+10, 1d6+1/20 INT obrażeń).",
+            },
+          ],
+        },
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -204,6 +252,9 @@ const data: SchoolFile = {
         "Zasięg (Ognistego Pocisku)": "10",
         "Szansa (aktywacji stanu)": "pewne",
         "Szansa (Ognistego Pocisku)": "UM+10",
+      },
+      mechanicsCurated: {
+        cost: [],
       },
       mechanics: {
         castTime: {
@@ -217,6 +268,53 @@ const data: SchoolFile = {
       name: "Uderzenie Płomieni",
       page: 374,
       text: "Cały obszar staje w morzu płomieni. Możesz zmniejszyć obszar o 1, jednak razem z tym zmniejszasz szansę na sukces zdolności o 5. Możesz zmniejszyć maksymalnie 3 razy (do obszaru 4).",
+      combat: {
+        ways: [
+          { id: "obszar_7", label: "Obszar 7" },
+          {
+            id: "obszar_6",
+            label: "Obszar 6",
+            bonuses: [
+              {
+                kind: "chance",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:ksiega_ognia:uderzenie_plomieni",
+                },
+                amount: -5,
+              },
+            ],
+          },
+          {
+            id: "obszar_5",
+            label: "Obszar 5",
+            bonuses: [
+              {
+                kind: "chance",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:ksiega_ognia:uderzenie_plomieni",
+                },
+                amount: -10,
+              },
+            ],
+          },
+          {
+            id: "obszar_4",
+            label: "Obszar 4",
+            bonuses: [
+              {
+                kind: "chance",
+                scope: {
+                  kind: "ability",
+                  abilityId: "ability:ksiega_ognia:uderzenie_plomieni",
+                },
+                amount: -15,
+              },
+            ],
+          },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -253,6 +351,7 @@ const data: SchoolFile = {
       name: "Runa Ognia",
       page: 374,
       text: "Tworzysz na ziemi (1 pole) ognistą pułapkę. Kiedy jakikolwiek cel (poza samym Magiem) wejdzie w to pole, Runa wybuchnie i zada dotkliwe obrażenia celowi i wszystkim jego sąsiadom. Runa utrzymuje się przez 10 tur. (licząc od kolejnej tury maga, do końca ostatniej tury).",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -280,6 +379,7 @@ const data: SchoolFile = {
       name: "Pirowybuch",
       page: 374,
       text: "Pirowybuch to najpotężniejszy pocisk magiczny, jaki większość Magów jest w stanie wytworzyć. Tajniki tego zaklęcia są przekazywane tylko doświadczonym adeptom sztuki magicznej, gdyż moc, jaką daje Magowi to zaklęcie jest niewyobrażalna.",
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 3,
@@ -317,6 +417,31 @@ const data: SchoolFile = {
       name: "Nagrzewanie",
       page: 374,
       text: "Rzuty w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]] przy rzucaniu zdolności zwiększają Inicjatywę Maga do końca obecnej walki o 1, oraz dają Magowi ładunek „Nagrzania”. Kiedy masz 3 ładunki możesz je zużyć, zwiększyć swoją szansę na trafienie krytyczne o 10% na 3 kolejne tury. Efekt ten nie kumuluje się.",
+      combat: {
+        counters: [{ id: "nagrzanie", name: "Nagrzanie" }],
+        triggers: [
+          {
+            on: "crit",
+            scope: { kind: "abilities" },
+            gain: [{ pool: { counter: "nagrzanie" }, amount: 1 }],
+          },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "Każdy rzut na zdolność w zakresie trafienia krytycznego zwiększa Inicjatywę o 1 do końca walki.",
+          },
+          {
+            need: "counter",
+            note: "Aktywacja niekumulującego się efektu kosztuje 3 ładunki Nagrzania.",
+          },
+        ],
+        effect: {
+          kind: "buff",
+          duration: { turns: 3 },
+          bonuses: [{ kind: "critRange", scope: { kind: "all" }, amount: 10 }],
+        },
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 1,
@@ -327,6 +452,30 @@ const data: SchoolFile = {
       name: "Deszcz Meteorów",
       page: 374,
       text: "Na początku kolejnej tury maga, na obszarze wycentrowanym na nim, spadną z niebios ogniste głazy. Każda istota w obszarze otrzyma dotkliwe obrażenia, oraz może zostać [[ogłuszona|keyword:ogluszenie_x]]. Mag może wpływać na trajektorię meteorytów, aby uchronić do 1/10 INT istot przed trafieniem (w tym siebie), wykonując za każdą z nich test na UM-15. Deszcz można podtrzymać kolejną turę kosztem połowy energii oraz nie zużywając punktu przygotowania, jednak próba uchronienia każdego z pól staje się wtedy trudniejsza o 15.",
+      combat: {
+        effect: {
+          kind: "sustained",
+          duration: { turns: 2 },
+          upkeep: {
+            cost: [{ resource: "energy", amount: 3 }],
+            at: "turnStart",
+          },
+          bonuses: [
+            {
+              kind: "chance",
+              scope: {
+                kind: "reaction",
+                skillIds: ["skill:unik", "skill:parada"],
+              },
+              amount: -10,
+            },
+            {
+              kind: "reminder",
+              note: "Na początku kolejnej tury spadają meteoryty. Próba ocalenia każdej z maksymalnie 1/10 INT istot ma szansę UM−15, a przy podtrzymaniu jest trudniejsza o 15.",
+            },
+          ],
+        },
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 3,
@@ -337,6 +486,18 @@ const data: SchoolFile = {
         Koszt:
           "6 Energii, 1 Punkt Przygotowania (aktywacja) / 3 Energii (podtrzymywanie)",
         Szansa: "UM-15",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 6,
+          },
+          {
+            resource: "preparation",
+            amount: 1,
+          },
+        ],
       },
       mechanics: {
         castTime: {
@@ -354,6 +515,14 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Płomienne Ostrze”"],
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Podnosi dodatkowe obrażenia Płomiennego Ostrza z 1+1/20 INT do 1d4+1/20 INT.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -373,6 +542,30 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Podpalenie”"],
+      combat: {
+        passive: [
+          {
+            kind: "critRange",
+            scope: { kind: "school", schoolId: "abilitySchool:ksiega_ognia" },
+            amount: 4,
+          },
+          {
+            kind: "critMultiplier",
+            scope: { kind: "school", schoolId: "abilitySchool:ksiega_ognia" },
+            percent: 100,
+          },
+          {
+            kind: "reminder",
+            note: "Przy krytyku Księgi Ognia możesz nałożyć Podpalenie za darmo na cele, które otrzymały obrażenia. Pierwotne obrażenia sumują się przed Pancerzem i Odpornością na Magię.",
+          },
+        ],
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Podpalenie po 4 awansach zadaje 2d4+1+1/20 INT obrażeń, po 8 awansach 2d4+1+1/15 INT.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -394,6 +587,24 @@ const data: SchoolFile = {
       requirements: [
         "jeśli wykupiono „Tajemne pociski (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU",
       ],
+      combat: {
+        triggers: [
+          {
+            on: "success",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_ognia:ogniste_pociski",
+            },
+            gain: [{ pool: { resource: "energy" }, amount: 3 }],
+            when: [
+              {
+                kind: "judged",
+                note: "Wykonano rzut na obrażenia przynajmniej 3 pocisków z tej salwy.",
+              },
+            ],
+          },
+        ],
+      },
       fields: {
         Typ: "pocisk, grad (5)",
         Obrażenia: "1d6+1/20 INT",
@@ -429,6 +640,14 @@ const data: SchoolFile = {
       name: "Przyzwanie Feniksa",
       page: 375,
       text: "Posyłasz w niebo Ognistego Feniksa. W momencie przywołania wykona on lot od Ciebie na wskazaną pozycję w zasięgu, obejmując wszystkie cele w linii [szerokość 2 j.] zdolnością „Podpalenie”",
+      combat: {
+        pending: [
+          {
+            need: "summon",
+            note: "Ognisty Feniks pozostaje przywołany przez 6 tur.",
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 3,
@@ -465,6 +684,30 @@ const data: SchoolFile = {
       name: "Płomień Feniksa",
       page: 375,
       text: "Mag otacza się płaszczem płomieni. Otrzymuje bonus +2 do Odporności na Magię. Na początku dwóch kolejnych tur tracisz po 1 punkt Odporności na Magię i możesz wystrzelić w cel w zasięgu [[pocisk ognia|ability:ogien:pocisk_ognia]] (jako akcja darmowa), który zada obrażenia przy trafieniu celu. Jeśli pocisk ten trafi cel (wykonano rzut na obrażenia), wybucha i może trafić swoimi odłamkami w 2 inne cele w zasięgu do 3 j. od pierwotnego celu zdolności (odłamki zadają obrażenia [[natychmiastowe|keyword:natychmiastowe]] [[prawdziwe|keyword:prawdziwe]]).\n\nZdolności tej można użyć jedynie raz na 3 tury. Jeśli w tej lub poprzedniej turze wyprowadziłeś trafienie krytyczne lub rzuciłeś na sukces zdolności w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]] [niezależnie czy wykonano rzut na obrażenia], możesz użyć tej zdolności obok innej zdolności w turze [niezależnie od ograniczeń akcji na turę].",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 3 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Na początku każdej z 2 kolejnych tur możesz wystrzelić darmowy pocisk ognia. Po trafieniu odłamki mogą trafić 2 inne cele w promieniu 3 j.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "buff",
+            note: "+2 Odporności na Magię przy rzuceniu, następnie −1 na początku każdej z 2 kolejnych tur.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po rzucie w zakresie krytycznym w tej lub poprzedniej turze można użyć Płomienia Feniksa obok innej zdolności.",
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       fields: {

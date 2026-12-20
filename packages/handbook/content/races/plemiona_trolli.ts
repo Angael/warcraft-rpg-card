@@ -40,6 +40,21 @@ const data: RaceFile = {
       name: "Trollowa regeneracja",
       page: 31,
       text: "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punkty [[Życia|keyword:zycie]] (1d2-1 jeśli troll jest nieprzytomny).",
+      combat: {
+        triggers: [
+          {
+            on: "manual",
+            label: "Koniec tury bez obrażeń",
+            gain: [{ pool: { resource: "health" }, amount: "1d4-1" }],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Tylko gdy jesteś ranny i nie otrzymałeś obrażeń w tej ani ostatniej turze, na końcu tury. Nieprzytomny: 1d2-1 zamiast 1d4-1.",
+          },
+        ],
+      },
     },
   ],
   origins: [
@@ -96,6 +111,32 @@ const data: RaceFile = {
           name: "Upór Północy",
           page: 31,
           text: "kiedy obecna wartość [[Życia|keyword:zycie]] Trolla spadnie do 1/3 wartości maksymalnej, jego generacja Energii / Gniewu na początku tury wzrasta o 1.",
+          combat: {
+            passive: [
+              {
+                kind: "renewal",
+                resource: "energy",
+                amount: 1,
+                when: [
+                  {
+                    kind: "healthBelowPercent",
+                    percent: 33.333333333333336,
+                  },
+                ],
+              },
+              {
+                kind: "renewal",
+                resource: "rage",
+                amount: 1,
+                when: [
+                  {
+                    kind: "healthBelowPercent",
+                    percent: 33.333333333333336,
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },
@@ -142,7 +183,34 @@ const data: RaceFile = {
           name: "Pomścić Zul’Jina!",
           page: 31,
           text: "Ty i sojusznicy w promieniu 10 j. możecie wykonać w obecnej / najbliższej turze 1 akcję „Ruch” jako akcję darmową. Dodatkowo po wykonaniu tego ruchu, szansa na sukces kolejnej reakcji rośnie o 10. Można użyć raz na godzinę.",
+          combat: {
+            effect: {
+              kind: "buff",
+              duration: { turns: 2 },
+              bonuses: [
+                {
+                  kind: "castTime",
+                  scope: { kind: "basicAction", actionId: "action:ruch" },
+                  castTime: { free: true },
+                },
+                {
+                  kind: "reminder",
+                  note: "Działa na sojuszników do 10 j.: 1 darmowy Ruch w obecnej lub najbliższej turze, a po nim +10 do sukcesu następnej reakcji.",
+                },
+                {
+                  kind: "reminder",
+                  note: "Po tym Ruchu +10 do sukcesu kolejnej reakcji.",
+                },
+              ],
+              consumedBy: { kind: "basicAction", actionId: "action:ruch" },
+              noManualExit: true,
+              target: "ally",
+            },
+          },
           activation: "aktywna",
+          mechanicsCurated: {
+            cost: [],
+          },
           mechanics: {
             cooldown: {
               every: 1,
@@ -197,6 +265,14 @@ const data: RaceFile = {
           name: "Berserker",
           page: 31,
           text: "kiedy obecna wartość życia Trolla jest poniżej 1/3 wartości maksymalnej, może otrzymać on dodatkowo 0,5 tury w obecnej turze. Efekt może być aktywowany nie częściej niż 1 raz na godzinę.",
+          combat: {
+            pending: [
+              {
+                need: "buff",
+                note: "Raz na godzinę, poniżej 1/3 Życia, możesz zyskać +0,5 tury w obecnej turze.",
+              },
+            ],
+          },
         },
       ],
     },
@@ -267,6 +343,7 @@ const data: RaceFile = {
           name: "Bogowie Piasków",
           page: 31,
           text: "wybierz Loa, którego czcisz, a otrzymasz Jego błogosławieństwo:",
+          combat: {},
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:eraka_no_kimbul",
@@ -274,6 +351,7 @@ const data: RaceFile = {
           name: "Eraka no Kimbul",
           page: 31,
           text: "zwiększa Odwagę o 20. Raz na 5 tur możesz wywołać u wybranego wroga w promieniu 3 j. test na Strach (0). Jest to darmowa akcja „Inna”.",
+          combat: {},
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",
@@ -292,6 +370,7 @@ const data: RaceFile = {
               unit: "turn",
             },
           },
+          grants: [{ kind: "derivedStat", stat: "courage", amount: 20 }],
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:elortha_no_shadra",
@@ -299,6 +378,14 @@ const data: RaceFile = {
           name: "Elortha no Shadra",
           page: 31,
           text: "zwiększa szansę na sukces umiejętności „Spostrzegawczość” o 10. Raz na 5 tur możesz wyciszyć istotę w promieniu do 10 j. Jest to pewna akcja darmowa typu „Inne”.",
+          combat: {},
+          grants: [
+            {
+              kind: "skillChance",
+              skillId: "skill:spostrzegawczosc",
+              amount: 10,
+            },
+          ],
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",
@@ -325,6 +412,14 @@ const data: RaceFile = {
           name: "Ueetay no Mueh'Zala",
           page: 31,
           text: "kiedy wróg w promieniu 10 j. traci przytomność lub umiera, regenerujesz 1 Energii / Gniewu. Może wystąpić maksymalnie raz za wroga.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Odzyskaj 1 Energii / Gniewu, gdy wróg do 10 j. umrze lub straci przytomność, maksymalnie raz za wroga.",
+              },
+            ],
+          },
         },
       ],
     },

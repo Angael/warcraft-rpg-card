@@ -64,6 +64,14 @@ const data: RaceFile = {
       name: "Przetrwanie na Pustkowiach",
       page: 47,
       text: "gdy Kolcobestia otrzymuje umiejętność podstawową z rasy lub klasy, może wybrać by zamiast tego zrefundować jej koszt PU. PU z tych umiejętności mogą zostać wykorzystane do zakupienia jedynie innych umiejętności podstawowych. Dodatkowo, rasa ta otrzymuje +2 PU przeznaczone do wydania na umiejętności.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Opcjonalny zwrot kosztu PU za podstawową umiejętność otrzymaną z rasy lub klasy, do wydania na inne podstawowe.",
+          },
+        ],
+      },
       grants: [
         {
           kind: "points",
@@ -78,6 +86,20 @@ const data: RaceFile = {
       name: "Dar Agamaggana",
       page: 47,
       text: "zwiększa Odporność na Magię o 1. Kiedy istota ma poniżej 1/3 maksymalnego [[Życia|keyword:zycie]], jej szansa na sukces akcji ofensywnych rośnie o 5.",
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: { kind: "all" },
+            amount: 5,
+            when: [
+              { kind: "healthBelowPercent", percent: 33.333333333333336 },
+              { kind: "judged", note: "Tylko akcje ofensywne." },
+            ],
+          },
+        ],
+      },
+      grants: [{ kind: "derivedStat", stat: "magicResistance", amount: 1 }],
     },
     {
       id: "ability:kolcobestie:kolce",
@@ -85,6 +107,26 @@ const data: RaceFile = {
       name: "Kolce",
       page: 47,
       text: "Kolcobestia może poświęcić 0,5 tury, by wyprowadzić w cel zasięgu 6 j. specjalny strzał podstawowy jednym ze swoich kolców. Strzał zadaje przy trafieniu 1d6+1/20 STA obrażeń. Szansa na trafienie strzału to 60+poziom. Kiedy jesteś trafiony akcją ofensywną, którą możesz „Uniknąć” lub „Parować”, możesz zamiast tego zużyć reakcję, by wystrzelić w istotę atakującą [o ile jest w zasięgu] jeden z Kolców. Akcja wroga i wystrzelenie kolca dzieją się równolegle i w razie trafień efekty obu tych akcji wchodzą w życie.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po trafieniu akcją, którą możesz Uniknąć lub Parować, zamiast tego możesz zużyć reakcję na strzał Kolcem w napastnika do 6 j. Obie akcje rozpatrz równolegle.",
+          },
+        ],
+        ways: [
+          {
+            id: "strzal",
+            label: "Strzał podstawowy",
+            mechanics: { castTime: { turns: 0.5 }, range: { base: 6 } },
+          },
+          {
+            id: "reakcja",
+            label: "Zamiast Uniku lub Parady",
+            mechanics: { range: { base: 6 } },
+          },
+        ],
+      },
     },
   ],
   origins: [],

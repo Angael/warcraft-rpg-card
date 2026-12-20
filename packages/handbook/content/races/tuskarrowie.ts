@@ -69,6 +69,7 @@ const data: RaceFile = {
       name: "Przetrwanie w Chłodzie",
       page: 34,
       text: "co piąty poziom otrzymuje 2 żywotności (STA) [poziomy: 5, 10, 15, 20, 25].",
+      combat: {},
       grants: [
         {
           kind: "characteristic",
@@ -118,6 +119,44 @@ const data: RaceFile = {
       name: "Łowy w Śnieżycy",
       page: 34,
       text: "jeśli wróg znajduje się w odległości do 4 j., szansa na trafienie strzałem podstawowym lub rzucenie w niego zaklęcia (poza obszarowymi) zwiększa się o 5, jak również ich obrażenia rosną o 1.",
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: { kind: "basicShot" },
+            amount: 5,
+            when: [{ kind: "judged", note: "Wróg w odległości do 4 j." }],
+          },
+          {
+            kind: "damage",
+            scope: { kind: "basicShot" },
+            amount: 1,
+            when: [{ kind: "judged", note: "Wróg w odległości do 4 j." }],
+          },
+          {
+            kind: "chance",
+            scope: { kind: "abilities" },
+            amount: 5,
+            when: [
+              {
+                kind: "judged",
+                note: "Zaklęcie nieobszarowe przeciwko wrogowi w odległości do 4 j.",
+              },
+            ],
+          },
+          {
+            kind: "damage",
+            scope: { kind: "abilities" },
+            amount: 1,
+            when: [
+              {
+                kind: "judged",
+                note: "Zaklęcie nieobszarowe przeciwko wrogowi w odległości do 4 j.",
+              },
+            ],
+          },
+        ],
+      },
     },
     {
       id: "ability:tuskarrowie:znamienici_wielorybnicy",
@@ -125,6 +164,21 @@ const data: RaceFile = {
       name: "Znamienici Wielorybnicy",
       page: 34,
       text: "pierwszy atak podstawowy w turze zadaje obrażenia zwiększone o 2, jeśli jest wymierzony w cel duży lub większy.",
+      combat: {
+        passive: [
+          {
+            kind: "damage",
+            scope: { kind: "basicAttack" },
+            amount: 2,
+            when: [
+              {
+                kind: "judged",
+                note: "Pierwszy atak podstawowy w turze, przeciwko celowi dużemu lub większemu.",
+              },
+            ],
+          },
+        ],
+      },
     },
   ],
   origins: [],

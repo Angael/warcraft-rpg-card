@@ -23,6 +23,33 @@ const data: SchoolFile = {
       name: "Poskromienie Wroga",
       page: 474,
       text: "Harpunnik wykorzystuje swoją determinację, by zwiększyć obrażenia kolejnego ataku podstawowego jaki wyprowadzi z sukcesem we wroga. Koszt zdolności jest zależny od twojej klasy.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "damage",
+              scope: { kind: "basicAttack" },
+              amount: "1d4-1+1/20 PER",
+            },
+          ],
+          triggers: [
+            { on: "success", scope: { kind: "basicAttack" }, endsEffect: true },
+          ],
+        },
+        ways: [
+          {
+            id: "wojownik",
+            label: "Wojownik",
+            mechanics: { cost: [{ resource: "energy", amount: 3 }] },
+          },
+          {
+            id: "inna_klasa",
+            label: "Inna klasa",
+            mechanics: { cost: [{ resource: "energy", amount: 4 }] },
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -31,6 +58,14 @@ const data: SchoolFile = {
         "Czas rzucania": "darmowy",
         Koszt: "3 Energii (Wojownik)/4 Energii (inna klasa)",
         Szansa: "pewne",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
       },
       mechanics: {
         castTime: {
@@ -44,6 +79,58 @@ const data: SchoolFile = {
       name: "Rzut Harpunem",
       page: 474,
       text: "Rzucasz swoim harpunem w cel. Zadajesz mu dotkliwe obrażenia przy trafieniu. Po trafieniu możesz zdecydować czy wyrywasz harpun z celu (zadaje dodatkowe obrażenia i wraca do twojej ręki), czy naprężasz łańcuch i ciągniesz przykuty cel w swoją stronę.\n\nJeśli złapany cel chce wyrwać się z Harpuna, cel i postać wykonują test przeciwstawny na Siłę (d100+STR) – jeśli cel ma więcej stopni sukcesu, uwalnia się on z uścisku. Harpun pozostaje w celu do momentu wyrwania przez rzucającego lub do uwolnienia się przez cel. Cel nie może poruszać się w stronę przeciwną do rzucającego. Można wykonać akcje „przyciągania” 2 razy w ciągu tury.",
+      combat: {
+        ways: [
+          {
+            id: "rzut",
+            label: "Rzut",
+            mechanics: {
+              cost: [{ resource: "stamina", amount: 1 }],
+              castTime: { turns: 0.5 },
+              range: {
+                base: 5,
+                scale: { characteristic: "STR", add: 1, per: 20 },
+              },
+            },
+          },
+          {
+            id: "wyrwanie",
+            label: "Wyrwanie",
+            mechanics: {
+              cost: [
+                { resource: "rage", amount: 2 },
+                { resource: "energy", amount: 1 },
+              ],
+              castTime: { turns: 0.5 },
+              range: null,
+            },
+          },
+          {
+            id: "przyciagniecie",
+            label: "Przyciągnięcie",
+            mechanics: {
+              cost: [],
+              castTime: { turns: 0.5 },
+              range: {
+                base: 1,
+                scale: { characteristic: "STR", add: 1, per: 20 },
+              },
+            },
+          },
+        ],
+        pending: [
+          {
+            need: "scaledCost",
+            note: "Rzut kosztuje dodatkowo 1 Kondycji za każdy przeciwstawny rzut na utrzymanie celu.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Wyrwanie i Przyciągnięcie wymagają harpuna wbitego w cel. Przyciągnięcie do 2 razy na turę.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -65,6 +152,17 @@ const data: SchoolFile = {
         "Koszt przyciągnięcia (akcja przyciągnięcia)": "brak",
         "Szansa (akcja przyciągnięcia)": "pewne",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "stamina",
+            amount: 1,
+          },
+        ],
+        castTime: {
+          turns: 0.5,
+        },
+      },
     },
     {
       id: "ability:ksiega_harpunnika:duch_wielkiego_morza",
@@ -78,6 +176,29 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Duch Zakazanych Mórz”",
         "umiejętność podstawowa Żegluga & Nawigacja (3)",
       ],
+      combat: {
+        triggers: [
+          {
+            on: "crit",
+            scope: { kind: "basicAttack" },
+            gain: [{ pool: { resource: "energy" }, amount: 1 }],
+          },
+          {
+            on: "crit",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:ksiega_harpunnika:rzut_harpunem",
+            },
+            gain: [{ pool: { resource: "energy" }, amount: 1 }],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy pełnej Energii taki krytyk zamiast tego daje +5 do kolejnego ataku podstawowego.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -106,6 +227,14 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Duch Wielkiego Morza”",
         "umiejętność podstawowa Żegluga & Nawigacja (3)",
       ],
+      combat: {
+        pending: [
+          {
+            need: "conditionalBonus",
+            note: "Przy co najmniej 33 Szaleństwa dostęp do Kręgu I Księgi Cieni, 1 PU na nią i +20 UM dla jej zdolności.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -147,6 +276,25 @@ const data: SchoolFile = {
       circle: 2,
       activation: "aktywna",
       requirements: ["zdolność „Heroiczny Rzut (aktywna)”", "STR + AGY >/= 60"],
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 3 },
+          bonuses: [
+            {
+              kind: "damage",
+              scope: { kind: "abilities" },
+              amount: "1/20 STR + 1/20 PER",
+              when: [
+                {
+                  kind: "judged",
+                  note: "Tylko kolejna zdolność po trafieniu atakiem podstawowym w cel duży lub większy; bez kumulacji.",
+                },
+              ],
+            },
+          ],
+        },
+      },
       fields: {
         Typ: "wzmocnienie",
         "Czas rzucania": "darmowy",
@@ -197,6 +345,50 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"],
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "damage",
+              scope: {
+                kind: "ability",
+                abilityId: "ability:protekcja:grzmotniecie_tarcza",
+              },
+              amount: "1/20 STR",
+            },
+          ],
+          consumedBy: {
+            kind: "ability",
+            abilityId: "ability:protekcja:grzmotniecie_tarcza",
+          },
+        },
+        passive: [
+          {
+            kind: "critMultiplier",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:protekcja:grzmotniecie_tarcza",
+            },
+            percent: 100,
+          },
+          {
+            kind: "reminder",
+            note: "Krytyk Grzmotnięcia Tarczą: +1 Pancerza do początku kolejnej tury.",
+          },
+        ],
+        triggers: [
+          { on: "success", scope: { kind: "basicAttack" }, startsEffect: true },
+          {
+            on: "crit",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:protekcja:grzmotniecie_tarcza",
+            },
+            gain: [{ pool: { resource: "energy" }, amount: 1 }],
+          },
+        ],
+      },
       requirementRules: [null],
     },
     {
@@ -208,6 +400,26 @@ const data: SchoolFile = {
       circle: 1,
       activation: "aktywna",
       requirements: ["zdolność „Heroiczny Rzut", "STR + AGY >/= 60"],
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 2 },
+          bonuses: [
+            {
+              kind: "damage",
+              scope: {
+                kind: "ability",
+                abilityId: "ability:orez:heroiczny_rzut",
+              },
+              amount: "1d4-1+1/20 PER",
+            },
+          ],
+          consumedBy: {
+            kind: "ability",
+            abilityId: "ability:orez:heroiczny_rzut",
+          },
+        },
+      },
       fields: {
         Typ: "wzmocnienie",
         Obrażenia: "+1d4-1+1/20 PER",
@@ -243,6 +455,30 @@ const data: SchoolFile = {
       name: "Utrzymanie Stopy na Pokładzie",
       page: 475,
       text: "Aktywna: Możesz wykonać darmowy test na „Wytrzymałość”, który sprawia, że trudniej przesunąć Cię z miejsca. Przeciwko kolejnej akcji lub efektowi, który ma Cię odrzucić (w tej lub kolejnej turze), wykonujesz 2 rzuty przeciwstawne i wybierasz korzystniejszą wartość, a jeśli akcja odrzucająca nie zakłada, że można oprzeć się jej efektowi, zyskujesz możliwość wykonania rzutu na „Wytrzymałość”-10 (bez dodatkowej kostki), by oprzeć się jej efektowi.\n\n### Pasywna\nJeśli wróg odrzuca Cię o X jednostek, możesz wybrać, by być odrzuconym o 1d4-1 j. mniej. Efektu tego można użyć maksymalnie raz na turę.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 2 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Przeciw następnemu odrzuceniu: lepszy z 2 rzutów przeciwstawnych lub Wytrzymałość −10, gdy efekt zwykle nie daje rzutu obronnego.",
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "reaction",
+            note: "Zużycie wzmocnienia przy pierwszej próbie odrzucenia w tej lub kolejnej turze.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Raz na turę można zmniejszyć odrzucenie przez wroga o 1d4-1 j.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna/pasywna",
       fields: {
@@ -274,6 +510,27 @@ const data: SchoolFile = {
       name: "Zasoby Mórz",
       page: 475,
       text: "Zyskujesz dodatkowy zasób – Energię lub Gniew (w zależności od obecnie posiadanego zasobu). Jego maksymalna wartość jest równa 6+1/5 SPT. Bazowo twoja Energia jest pełna i na początku każdej tury generujesz 1 punkt Energii. Poza walką Gniew zawsze wynosi 0. Harpunnik generuje 1 punkt Gniewu za każdym razem, gdy zadaje obrażenia w walce wręcz przy użyciu ataków podstawowych, a także na początku każdej tury walki.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Drugi zasób Energia lub Gniew, maks. 6+1/5 SPT. Energia od początku pełna i +1 na początku tury, Gniew 0 poza walką.",
+          },
+        ],
+        triggers: [
+          {
+            on: "turnStart",
+            when: [{ kind: "inFight" }],
+            gain: [{ pool: { resource: "rage" }, amount: 1 }],
+          },
+          {
+            on: "hit",
+            scope: { kind: "basicAttack", weapon: "melee" },
+            gain: [{ pool: { resource: "rage" }, amount: 1 }],
+            when: [{ kind: "inFight" }],
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },

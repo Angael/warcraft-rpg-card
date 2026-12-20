@@ -56,6 +56,21 @@ const data: RaceFile = {
       name: "Trollowa regeneracja",
       page: 36,
       text: "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punktów [[Życia|keyword:zycie]] (1d2-1 jeśli troll jest nieprzytomny).",
+      combat: {
+        triggers: [
+          {
+            on: "manual",
+            label: "Koniec tury bez obrażeń",
+            gain: [{ pool: { resource: "health" }, amount: "1d4-1" }],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Tylko gdy jesteś ranny i nie otrzymałeś obrażeń w tej ani ostatniej turze, na końcu tury. Nieprzytomny: 1d2-1 zamiast 1d4-1.",
+          },
+        ],
+      },
     },
     {
       id: "ability:plemiona_trolli_trolle_zandalari:kraina_bogow",
@@ -63,6 +78,32 @@ const data: RaceFile = {
       name: "Kraina Bogów",
       page: 36,
       text: "otrzymujesz „Mistycyzm (1)”. Wybierz Loa, którego czcisz, a otrzymasz Jego błogosławieństwo:\n- Rezan, Loa Królów – otrzymujesz 1 dodatkowy Punkt Przeznaczenia. Kiedy używasz Punktu Przeznaczenia w celu przerzutu, rzucasz 2 razy i wybierasz wynik.\n- Gonk, Władca Łowów – zwiększa zasięg ruchów twojej postaci o +1/+1/+2. Zaczynasz z umiejętnością „Sztuka Przetrwania (1)”.\n- Pa’ku, Mistrzyni Wiatrów – zwiększa szansę na sukces „Uniku” i „Parady” o 5.\n- Bwonsamdi, Loa Śmierci – kiedy otrzymujesz obrażenia i masz z tego powodu stracić przytomność, otrzymujesz dodatkową 1 turę (można użyć raz na godzinę). Zdolność nie aktywuje się, jeśli otrzymane obrażenia są wystarczające do zabicia postaci. Tracisz przytomność dopiero, jeśli na jej koniec twoje [[Życie|keyword:zycie]] nadal pozostaje ujemne.\n- Torga, Mądry Loa Żółwi –zyskujesz 3 PU do wykorzystania na zdolności aktywne. Otrzymujesz „Koncentrację (1)”.\n- Krag’wa, Pan Żab – kiedy twoja Energia spadnie poniżej 1/3 wartości maksymalnej, możesz przywrócić sobie 1/3 swojej maksymalnej Energii [efekt można aktywować raz na godzinę i jest to pewna akcja darmowa].\n- Akunda, Loa Nowego Początku – otrzymujesz 2 PU na um. podst., 2 PU na um. bitewne i 2 PU na um. zaawansowane. Twoje nowe imię brzmi „Akunda”.\n- Jani, Władca Śmieci – rzut 99-100 liczy się jak krytyczny sukces. Jeśli poszukujesz przedmiotu o wartości poniżej 10 srebra, masz szansę znaleźć go – rzut to SPT+10-wartość w srebrze [można użyć raz na dzień, a akcja zajmuje 1 minutę]. Znalezionego przedmiotu nie można sprzedać, trzeba zaś wyrzucić w okresie do 5 dni od znalezienia.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Rezan: przy przerzucie za Punkt Przeznaczenia rzuć 2 razy i wybierz wynik.",
+          },
+          {
+            kind: "reminder",
+            note: "Jani: rzut 99–100 liczy się jako krytyczny sukces.",
+          },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "Bwonsamdi: raz na godzinę po obrażeniach powodujących utratę przytomności, ale nie śmierć, zyskujesz 1 turę. Tracisz przytomność, jeśli Życie pozostanie ujemne.",
+          },
+          {
+            need: "trigger",
+            note: "Krag’wa: poniżej 1/3 Energii możesz odzyskać 1/3 maksymalnej Energii jako darmową akcję raz na godzinę.",
+          },
+          {
+            need: "usesPerDay",
+            note: "Jani: raz na dzień 1 minuta na szukanie przedmiotu o wartości poniżej 10 srebra.",
+          },
+        ],
+      },
       grants: [
         {
           kind: "skillRank",

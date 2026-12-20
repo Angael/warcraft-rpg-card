@@ -138,6 +138,51 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
 - Tiers/sections of a path or advanced book hang under that path, not next to the class's own
   same-named ones (`struct-sibling-duplicate`).
 
+## Combat data (`combat`)
+
+Write fight mechanics by hand in `combat` on abilities, talents and path options. Keep the
+handbook prose verbatim. Consumers read the data by entry id from `HANDBOOK_COMBAT`.
+See [`src/combat.ts`](src/combat.ts) for the field types and semantics.
+
+- `effect` defines a stance, buff, form or sustained effect that switches on with use.
+- `passive` defines scoped or conditional bonuses from owning the entry. Standing bonuses
+  belong in `grants`.
+- `counters` define charges or stacks. `triggers` react to outcomes or fight events and may
+  add to or spend counters or standard resources. Effects can have their own triggers.
+- `ways` defines two or more ways to use an entry, each with its own costs or bonuses.
+- `onFail` overrides the default failure cost when the entry says so.
+- `uses: { per: "day" | "fight", count }` limits how often the entry is used ("Maksymalnie 3 użycia
+  na dzień", "1+1/10 SPT razy dziennie": `count` may be a formula). The app counts uses, resets them
+  at the day's start (per day) or the fight's end (per fight), and shows "Użyj · 1/3 dziś" on the
+  use button; past the limit it only warns. A limit on something that is not the entry's own use
+  (a reroll, an effect of a passive) stays a `reminder` or `pending`. The counter id `uses` is
+  reserved.
+- `effect.consumedBy` (an `ActionScope`) makes a primed one-shot: the effect ends after the first
+  use its scope matches ("następny atak podstawowy w tej lub następnej turze" → buff
+  `{ turns: 2 }` with `consumedBy: { kind: "basicAttack" }`).
+- `trigger.startsEffect` starts the entry's `effect` when the trigger fires ("po trafieniu wroga
+  następny strzał podstawowy…" → trigger `{ on: "hit", scope: { kind: "basicShot" }, startsEffect:
+  true }` plus a primed effect). Undo and changed outcomes reverse both.
+
+- `trigger.on: "manual"` with a `label` is an event the app can't see ("Udana Parada"): the card (and
+  Twoje statusy while the trigger's `when` holds or the entry's effect is on) shows a button that fires
+  it through the same rules (gains, `startsEffect`, `endsEffect`, `perTurn`, undo). `label` only on
+  manual triggers.
+- `gain[].amount` may be a formula ("1/10 SPT") or dice ("1d4+1"): the app rolls and the toast lets the
+  player type the real roll. `gain[].or` lists alternative pools ("Energii / Gniewu"): the first the
+  character tracks, or the player's pick on a manual trigger.
+- `uses.per` may also be `"turn"` ("najwyżej raz na turę"), reset at the turn's start.
+- `counterCost` on the combat data spends the entry's own counters on an entry with one way of use;
+  with `ways`, put it on each way.
+- Passive `{ kind: "abilityNote", abilityIds, note, when? }`: a change to other abilities that no grant
+  op expresses, shown on each target ability's card as "Zmienia: <source> — <note>" (only while the
+  source is owned). An exact cost/cooldown change stays a `modifyAbility` grant.
+
+An entry is **classified** once it has `combat`. Use `{}` when there is nothing to model.
+It is **handled** when `pending` is absent. List each mechanic awaiting support in `pending`
+with a need and a short note. Use `textOnly` for rules deliberately left to the table,
+such as enemy debuffs or positioning. Those rules do not reduce handled coverage.
+
 ## Skills
 - Skill `ranks[]` can carry an incremental chance bonus as `bonus` (non-negative number, omit when unspecified).
 - `bonus` is the chance (or UM for Sztuka Magiczna) a rank adds; MBB/MBS/SM use 10 per rank (PDF p.15: rank × 10; SM's scale is not printed, kept at 10 like MBB/MBS).
@@ -181,6 +226,16 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     otrzymujesz zamiast tego +2 PU)": the ability or talent, or the PU when the character already
     owns it (bought, or given by a source gained at the same level or earlier).
   - `armor` `{ amount }`: "zwiększa Pancerz o 1".
+  - `derivedStat` `{ stat, amount }`: the sheet's other derived numbers: `magicResistance`
+    (Odporność na Magię), `insanityThreshold` (Próg Obłędu), `courage` (Odwaga), `carryCapacity`
+    (maximum Obciążenie, j.), `longJump` / `highJump` (Skok w dal / wzwyż, j.; "Zasięgi skoków
+    rosną o 2" is both) and `experienceRate` (Współczynnik Doświadczenia in percent points: "+10%"
+    → 10). The sheet adds them to the stat with the source in its tooltip.
+  - Formula amounts: `characteristic`, `resourceMax` and `derivedStat` take a handbook formula
+    string instead of a number ("3+1/5 poziomu", "1+1/15 STA", "1/5 INT"): terms joined by `+`,
+    each a number or `a/b TOKEN` (a characteristic or `poziom`/`poziomu`); the text must contain
+    the formula. Characteristic formulas may read only the level ("Wszystkie Cechy rosną o
+    2+1/5 poziomu"); one that reads a characteristic ("Charyzma +1+1/10 INT") stays `pending`.
   Standing numeric bonuses can appear inside `choice` options. Keep situational effects (forms,
   stances, worn armor, per item or per ally), formulas of other stats, and bonuses to unmodelled
   stats in `text`.

@@ -132,6 +132,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         mode="manage"
         packed={!groupByCircle}
         onEdit={openEditModal}
+        usable
       />
 
       {abilities.length === 0 ? (

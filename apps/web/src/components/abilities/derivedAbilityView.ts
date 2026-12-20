@@ -1,3 +1,4 @@
+import type { NotCountedNote } from "@/domain/combat/combatChance";
 import { sourceLabel } from "@/domain/engine/characterDerived";
 /**
  * Why: turns an engine ability (#35, `DerivedAbility` from deriveCharacter) into what an ability card
@@ -29,7 +30,7 @@ export type MechanicField = keyof typeof MECHANIC_LABELS;
 const MECHANIC_FIELDS = Object.keys(MECHANIC_LABELS) as MechanicField[];
 
 /** Resource names in the genitive, as the handbook prints a cost ("1 Energii"). */
-const RESOURCE_GENITIVE: Record<ResourceId, string> = {
+export const RESOURCE_GENITIVE: Record<ResourceId, string> = {
   energy: "Energii",
   rage: "Gniewu",
   stamina: "Kondycji",
@@ -43,10 +44,10 @@ const RESOURCE_GENITIVE: Record<ResourceId, string> = {
   comboPoints: "Ładunków Zabójczej Kombinacji",
 };
 
-const decimal = (n: number) => String(n).replace(".", ",");
+export const decimal = (n: number) => String(n).replace(".", ",");
 
 /** Polish count form: 1 → one, 2–4 (not 12–14) → few, else many. */
-const plural = (n: number, one: string, few: string, many: string) => {
+export const plural = (n: number, one: string, few: string, many: string) => {
   if (!Number.isInteger(n)) return few;
   if (n === 1) return one;
   const tens = n % 100;
@@ -58,6 +59,7 @@ const UNIT_FORMS: Record<TimeUnit, [string, string, string]> = {
   minute: ["minutę", "minuty", "minut"],
   hour: ["godzinę", "godziny", "godzin"],
   day: ["dzień", "dni", "dni"],
+  fight: ["walkę", "walki", "walk"],
 };
 
 /** One mechanic as the handbook would print it ("1 Energii", "raz na 5 tur", "0,5 tury"). */
@@ -174,13 +176,17 @@ export interface DerivedAbilityView {
   text?: string;
   /** Every mechanic the engine knows (handbook or modification), changed ones marked. */
   stats: MechanicStat[];
+  /** The effective mechanics, as numbers, for using the ability (`./abilityUse.ts`). */
+  mechanics?: AbilityMechanics;
   modifications: AbilityModificationLine[];
   /** Owned only because v1 had it; no handbook grant gives it (#35 legacy source). */
   legacy: boolean;
   /** Labels of the sources that took it away or refunded its book. */
   lostBy?: string[];
-  /** Book-wide chance bonuses for the card's "Szansa:" line, labelled by source. */
+  /** Book-wide and combat chance bonuses for the card's "Szansa:" line, labelled by source. */
   chanceBonuses: ChanceBonus[];
+  /** What the app can't count about the chance (judged conditions, dice), shown beside it. */
+  notCounted?: NotCountedNote[];
 }
 
 export const derivedAbilityView = (
@@ -229,6 +235,7 @@ export const derivedAbilityView = (
     ...(renamed ? { rename: renamed } : {}),
     ...(ability.text ? { text: ability.text } : {}),
     stats,
+    ...(ability.mechanics ? { mechanics: ability.mechanics } : {}),
     modifications: ability.modifications.map((part, index) => {
       const fields = [
         ...new Set(

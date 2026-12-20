@@ -1,6 +1,6 @@
 /**
  * Why: the sheet and engine's view of the handbook, computed once at import from the typed content
- * modules (content/index.ts): the grants map, each ability's effective mechanics plus the names of
+ * modules (content/index.ts): the grants and combat maps, each ability's effective mechanics plus the names of
  * granted abilities, and the ability/talent/path option text projections (skills, alchemy, schools,
  * class path tree). Replaces the old generated grants/abilities/ability-text JSON indexes.
  * Use in: apps/web sheet and engine code (`import { HANDBOOK_GRANTS, … } from "@wrpg/handbook"`),
@@ -19,6 +19,7 @@ import type {
   SkillTextEntry,
   TalentTierIndexEntry,
 } from "./abilityText.ts";
+import type { HandbookCombat } from "./combat.ts";
 import { flattenContent, sourceEntries } from "./content.ts";
 import type { EngineAbilityIndex, Grant, HandbookGrants } from "./grants.ts";
 import { effectiveMechanics } from "./mechanics.ts";
@@ -293,6 +294,8 @@ export const HANDBOOK_ENTRIES: readonly HandbookEntry[] = entries;
 
 /** Engine rule data: grants by entry id plus reviewed non-grants. */
 export const HANDBOOK_GRANTS: HandbookGrants = buildGrantsIndex(content);
+/** Hand-curated fight mechanics by entry id. */
+export const HANDBOOK_COMBAT: HandbookCombat = content.combat;
 /** Effective mechanics and granted-ability names. */
 export const ENGINE_ABILITY_INDEX: EngineAbilityIndex = buildEngineAbilityIndex(
   entries,

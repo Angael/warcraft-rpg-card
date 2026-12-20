@@ -52,9 +52,16 @@ test("players join by invite, see each other and nobody else gets in", async () 
   expect((await stranger.request(join)).status).toBe(404);
 });
 
-test("shared saves leave out the player's private texts", async () => {
-  const { ala, olek, id, sali } = await table();
+test("shared saves carry the fight state and leave out the player's private texts", async () => {
+  const { gm, ala, olek, id, sali } = await table();
+  const battle = {
+    active: [{ entryId: "ability:orez:stan_bitewny" }],
+    counters: {},
+    turn: [],
+    fired: {},
+  };
   await ala.save("sali", {
+    battle,
     resources: { health: 7 },
     notes: [{ content: "sekret" }],
     scratchNotes: "sekret",
@@ -66,7 +73,13 @@ test("shared saves leave out the player's private texts", async () => {
   const res = await olek.request(`campaigns/${id}/characters/${sali}`);
   const text = await res.text();
   expect(text).toContain('"health":7');
+  expect(JSON.parse(text).character.battle).toEqual(battle);
   expect(text).not.toContain("sekret");
+  // The GM sees the same effects and counters.
+  const forGm = (await (
+    await gm.request(`campaigns/${id}/characters/${sali}`)
+  ).json()) as { character: { battle: unknown } };
+  expect(forGm.character.battle).toEqual(battle);
 });
 
 test("the GM's notes on participants never reach a player", async () => {
@@ -245,7 +258,7 @@ test("turns renew the next character's energy up to its cap and reapply it to st
   const save = {
     character: {
       name: "Dalinar",
-      schemaVersion: 7,
+      schemaVersion: 8,
       resources: { health: 9, energy: 2 },
     },
     meta: {
@@ -377,7 +390,7 @@ test("the GM passes time to renew resources with limits, reset rage and refill d
   expect(
     (
       await ala.request(slot, "PUT", {
-        character: { name: "Sali", schemaVersion: 7, resources },
+        character: { name: "Sali", schemaVersion: 8, resources },
         meta: { limits },
       })
     ).status,
@@ -441,7 +454,7 @@ test("the GM edits a stored resource and only the owner receives its revisions",
   const before = {
     character: {
       name: "Sali",
-      schemaVersion: 7,
+      schemaVersion: 8,
       resources: { health: 9, energy: 7 },
     },
     meta: { savedAt, saveHash: "old" },
@@ -528,7 +541,7 @@ test("the GM awards XP: it adds to what waits in the save, and only the GM may",
   const save = {
     character: {
       name: "Sali",
-      schemaVersion: 7,
+      schemaVersion: 8,
       resources: { health: 9 },
       experience: { level: 2, currentXP: 10, sessionRawXP: 0 },
     },
@@ -576,7 +589,7 @@ test("player and admin saves only lose fields changed by newer GM revisions", as
   const slot = "characters/sali";
   const save = (health: number, stamina: number, gmRev?: number) => ({
     character: {
-      schemaVersion: 7,
+      schemaVersion: 8,
       name: "Sali",
       scratchNotes: "player edit",
       resources: { health, energy: 15, stamina },
@@ -638,7 +651,7 @@ test("PUT keeps the original bytes for a save outside campaigns", async () => {
   const { headers } = await user("ala", "solo");
   const url = "/api/characters/solo";
   const data =
-    '{ "character": { "schemaVersion": 7, "resources": { "health": 10 } }, "meta": { "saveHash": "as sent" } }\n';
+    '{ "character": { "schemaVersion": 8, "resources": { "health": 10 } }, "meta": { "saveHash": "as sent" } }\n';
   expect(
     (await app.request(url, { method: "PUT", headers, body: data })).status,
   ).toBe(204);

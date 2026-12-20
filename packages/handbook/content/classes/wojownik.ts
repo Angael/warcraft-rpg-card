@@ -132,6 +132,7 @@ const data: ClassFile = {
           level: 10,
           activation: "pasywna",
           text: "pozwala na wykupienie zdolności Kręgu III księgi Furii. Zwiększa szansę na sukces wszystkich zdolności typu Furii o 5.",
+          combat: {},
           grants: [
             {
               kind: "schoolCircle",
@@ -154,6 +155,7 @@ const data: ClassFile = {
           level: 10,
           activation: "pasywna",
           text: "pozwala na wykupienie zdolności Kręgu III księgi Oręża. Zwiększa szansę na sukces wszystkich zdolności typu Oręża o 5.",
+          combat: {},
           grants: [
             {
               kind: "schoolCircle",
@@ -176,6 +178,7 @@ const data: ClassFile = {
           level: 10,
           activation: "pasywna",
           text: "pozwala na wykupienie zdolności Kręgu III księgi Protekcji. Zwiększa szansę na sukces wszystkich zdolności typu Protekcji o 5.",
+          combat: {},
           grants: [
             {
               kind: "schoolCircle",
@@ -211,6 +214,14 @@ const data: ClassFile = {
           level: 15,
           activation: "pasywna",
           text: "pierwsza szarża wykonana w ciągu walki, ma zasięg zwiększony o 3 j., jak również jest o -15 trudniejsza do zniweczenia reakcją (nie darmowe reakcje).",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Pierwsza Szarża w walce: +3 j. zasięgu i o 15 trudniej ją zniweczyć reakcją inną niż darmowa.",
+              },
+            ],
+          },
         },
         {
           id: "talent:wojownik:15:smoczy_ryk",
@@ -221,6 +232,14 @@ const data: ClassFile = {
           level: 15,
           activation: "pasywna",
           text: "okrzyki bojowe Wojownika powodują Rozbłysk, który zadaje wszystkim wrogom na polach przyległych do Wojownika 1d4+1/20 CHA obrażeń [[prawdziwych|keyword:prawdziwe]].",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Twoje okrzyki bojowe zadają wrogom na polach przyległych 1d4+1/20 CHA obrażeń prawdziwych.",
+              },
+            ],
+          },
         },
         {
           id: "talent:wojownik:15:utrzymanie_pozycji",
@@ -231,6 +250,14 @@ const data: ClassFile = {
           level: 15,
           activation: "pasywna",
           text: "jeśli nie poruszyłeś się w przeciągu tury, zyskujesz do końca kolejnej swojej tury Ochronę (7).",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Tura bez ruchu daje Ochronę (7) do końca twojej kolejnej tury.",
+              },
+            ],
+          },
         },
         {
           id: "talent:wojownik:15:zapas_gniewu",
@@ -241,6 +268,14 @@ const data: ClassFile = {
           level: 15,
           activation: "pasywna",
           text: "rozpoczynasz walkę z trzema punktami Gniewu.",
+          combat: {
+            triggers: [
+              {
+                on: "fightStart",
+                gain: [{ pool: { resource: "rage" }, amount: 3 }],
+              },
+            ],
+          },
         },
       ],
     },
@@ -264,6 +299,25 @@ const data: ClassFile = {
           level: 20,
           activation: "pasywna",
           text: "kiedy jeden z twoich sojuszników umiera bądź traci przytomność, generujesz 3 Gniewu. Efekt może wystąpić maksymalnie raz za sojusznika na godzinę. Możesz użyć 1 punkt Gniewu, by najbliższa (w tej turze) umiejętność Zabezpieczenie Rany („Pierwsza Pomoc & Medycyna”) użyta wobec nieprzytomnego celu była akcją darmową o pewnym sukcesie.",
+          combat: {
+            triggers: [
+              {
+                on: "manual",
+                label: "Sojusznik padł",
+                gain: [{ pool: { resource: "rage" }, amount: 3 }],
+              },
+            ],
+            passive: [
+              {
+                kind: "reminder",
+                note: "Najwyżej raz za sojusznika na godzinę.",
+              },
+              {
+                kind: "reminder",
+                note: "Za 1 Gniewu najbliższe w tej turze Zabezpieczenie Rany na nieprzytomnym celu jest darmową akcją o pewnym sukcesie.",
+              },
+            ],
+          },
         },
         {
           id: "talent:wojownik:20:heroiczna_szarza",
@@ -274,6 +328,15 @@ const data: ClassFile = {
           level: 20,
           activation: "pasywna",
           text: "sukces akcji „Szarża” pozwala Ci na zadanie jednego „Heroicznego Ciosu” bez kosztu Gniewu.",
+          combat: {
+            passive: [
+              {
+                kind: "abilityNote",
+                abilityIds: ["ability:orez:heroiczny_cios"],
+                note: "po udanej Szarży 1 Heroiczny Cios bez kosztu Gniewu",
+              },
+            ],
+          },
         },
         {
           id: "talent:wojownik:20:rozbicie_czaszki",
@@ -284,6 +347,18 @@ const data: ClassFile = {
           level: 20,
           activation: "aktywna",
           text: "uderzasz swojego wroga w głowę, zadając mu 1d12+1/10 STR. Zadanie obrażeń wrogowi przy pomocy tej zdolności generuje 6 punkty Gniewu. Można użyć raz na 4 tury.",
+          combat: {
+            triggers: [
+              {
+                on: "hit",
+                scope: {
+                  kind: "ability",
+                  abilityId: "talent:wojownik:20:rozbicie_czaszki",
+                },
+                gain: [{ pool: { resource: "rage" }, amount: 6 }],
+              },
+            ],
+          },
           fields: {
             Typ: "uderzenie",
             Koszt: "brak",
@@ -315,6 +390,17 @@ const data: ClassFile = {
             Odnowienie: "raz na godzinę",
           },
           text: "możesz sprawić, by twój następny okrzyk, przywrócił Ci ilość punktów Triumfu równą ilości celów (nie więcej niż 4), jakie obejmie. Można użyć jako darmowej akcji pewnej raz na godzinę.",
+          combat: {
+            pending: [
+              {
+                need: "trigger",
+                note: "Następny okrzyk zwraca po 1 Triumfu za objęty cel, maks. 4.",
+              },
+            ],
+          },
+          mechanicsCurated: {
+            cost: [],
+          },
           mechanics: {
             castTime: {
               free: true,
@@ -347,6 +433,21 @@ const data: ClassFile = {
           level: 25,
           activation: "pasywna",
           text: "jeśli nie otrzymałeś obrażeń od końca swojej ostatniej tury, na początku tury przywracasz sobie 2+1/10 STA punktów Życia. Dodatkowo w turze, w której efekt ten przywrócił Ci punkty Życia, zasięg twoich okrzyków jest zwiększony o 2. Nie działa kiedy jesteś nieprzytomny.",
+          combat: {
+            triggers: [
+              {
+                on: "manual",
+                label: "Początek tury bez obrażeń",
+                gain: [{ pool: { resource: "health" }, amount: "2+1/10 STA" }],
+              },
+            ],
+            passive: [
+              {
+                kind: "reminder",
+                note: "Tylko jeśli od końca ostatniej tury nie otrzymałeś obrażeń i jesteś przytomny. W tej turze zasięg okrzyków +2.",
+              },
+            ],
+          },
         },
         {
           id: "talent:wojownik:25:prawdziwy_berserker",
@@ -357,6 +458,43 @@ const data: ClassFile = {
           level: 25,
           activation: "pasywna",
           text: "będąc w „Trybie Berserkera”, twoje ataki podstawowe zadają dodatkowo 1/20 STR obrażeń, a otrzymanie obrażeń generuje 2 punkty Gniewu (zamiast 1 punktu). Próba wykonania akcji reakcji w tym trybie powoduje spadek szansy na sukces na wszystkie akcje w kolejnej turze o 20.",
+          combat: {
+            triggers: [
+              {
+                on: "damageTaken",
+                when: [
+                  {
+                    kind: "effectActive",
+                    entryId: "ability:furia:stan_berserkera",
+                  },
+                ],
+                gain: [{ pool: { resource: "rage" }, amount: 1 }],
+              },
+            ],
+            passive: [
+              {
+                kind: "damage",
+                scope: { kind: "basicAttack" },
+                amount: "1/20 STR",
+                when: [
+                  {
+                    kind: "effectActive",
+                    entryId: "ability:furia:stan_berserkera",
+                  },
+                ],
+              },
+              {
+                kind: "reminder",
+                note: "Próba reakcji w Stanie Berserkera: −20 do szansy sukcesu wszystkich akcji w kolejnej turze.",
+                when: [
+                  {
+                    kind: "effectActive",
+                    entryId: "ability:furia:stan_berserkera",
+                  },
+                ],
+              },
+            ],
+          },
         },
         {
           id: "talent:wojownik:25:smiertelnie_spokojny",
@@ -371,6 +509,31 @@ const data: ClassFile = {
             Odnowienie: "raz na godzinę",
           },
           text: "w obecnej turze koszt Gniewu wszystkich zdolności wynosi 0. W tej turze nie można używać Heroicznego Ciosu więcej niż raz. Można użyć raz na godzinę, jako darmowej akcji.",
+          combat: {
+            effect: {
+              kind: "buff",
+              bonuses: [
+                {
+                  kind: "reminder",
+                  note: "Koszt Gniewu wszystkich zdolności wynosi 0. Heroiczny Cios najwyżej raz.",
+                },
+              ],
+              duration: { turns: 1 },
+            },
+            pending: [
+              {
+                need: "buff",
+                note: "Koszt Gniewu wszystkich zdolności równy 0 w obecnej turze.",
+              },
+            ],
+            passive: [
+              {
+                kind: "abilityNote",
+                abilityIds: ["ability:orez:heroiczny_cios"],
+                note: "w turze Śmiertelnie Spokojnego najwyżej raz",
+              },
+            ],
+          },
           mechanics: {
             castTime: {
               free: true,
@@ -390,6 +553,39 @@ const data: ClassFile = {
           level: 25,
           activation: "aktywna",
           text: "możesz sprawić, by twoja kolejna akcja „szarża” była akcją darmową. Efekt odnawia się po 1 godzinie lub kiedy cel twojej ostatniej „szarży” stracił przytomność bądź umarł. Można aktywować raz na 2 tury.",
+          combat: {
+            triggers: [
+              {
+                on: "manual",
+                label: "Następna Szarża darmowa",
+                startsEffect: true,
+              },
+            ],
+            effect: {
+              kind: "buff",
+              consumedBy: { kind: "basicAction", actionId: "action:szarza" },
+              bonuses: [
+                {
+                  kind: "castTime",
+                  scope: { kind: "basicAction", actionId: "action:szarza" },
+                  castTime: { free: true },
+                },
+              ],
+            },
+            passive: [
+              {
+                kind: "reminder",
+                note: "Odnawia się po 1 godzinie albo gdy cel ostatniej Szarży stracił przytomność lub zginął. Aktywacja najwyżej raz na 2 tury.",
+              },
+            ],
+          },
+          mechanicsCurated: {
+            cost: [],
+            cooldown: {
+              every: 2,
+              unit: "turn",
+            },
+          },
         },
       ],
     },
@@ -413,6 +609,28 @@ const data: ClassFile = {
           level: 5,
           activation: "pasywna",
           text: "zwiększa wszystkie Cechy o 2+1/5 poziomu oraz zapewnia +0,5 Pancerza, jeśli postać nie nosi elementu pancerza na Głowie.",
+          combat: {
+            passive: [
+              {
+                kind: "stat",
+                grant: { kind: "armor", amount: 0.5 },
+                when: [
+                  { kind: "judged", note: "Postać nie ma pancerza na Głowie." },
+                ],
+              },
+            ],
+          },
+          grants: [
+            { kind: "characteristic", stat: "WS", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "BS", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "STR", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "AGY", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "STA", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "INT", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "SPT", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "CHA", amount: "2+1/5 poziomu" },
+            { kind: "characteristic", stat: "PER", amount: "2+1/5 poziomu" },
+          ],
         },
         {
           id: "talent:wojownik:5:krzykacz",
@@ -423,6 +641,7 @@ const data: ClassFile = {
           level: 5,
           activation: "pasywna",
           text: "otrzymujesz zdolności: Okrzyk Bitewny, Demoralizujący Okrzyk, Prowokujący Okrzyk i Okrzyk Obronny. Jeśli posiadasz którąś z tych zdolności, jej koszt PU zostaje Ci zrefundowany. Zwiększa bazową wartość Triumfu o 1.",
+          combat: {},
           grants: [
             {
               kind: "resourceMax",
@@ -465,6 +684,20 @@ const data: ClassFile = {
             Odnowienie: "raz na 4 tury na cel",
           },
           text: "wojownik wywołuje test na [[Strach|keyword:strach_x]] (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Odnowienie (raz na 4 tury) liczy się osobno dla każdego celu.",
+              },
+            ],
+          },
+          mechanicsCurated: {
+            cost: [],
+            castTime: {
+              turns: 1,
+            },
+          },
         },
         {
           id: "talent:wojownik:5:tratujaca_szarza",
@@ -475,6 +708,14 @@ const data: ClassFile = {
           level: 5,
           activation: "pasywna",
           text: "kiedy wykonujesz akcję „Szarża” w prostej linii do przeciwnika, możesz stratować dzielące was jednostki, zadając im przy tym 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] (efekt liczy się jako pewne, darmowe uderzenie, które może być zniweczone reakcją, jednak nie można wyprowadzić wobec niego kontrataków i zdolności pokrewnych). Obrażenia efektu rosną o +1d4 na poziomach 10-tym, 15-tym i 20-tym.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Szarża w linii prostej: pewne, darmowe uderzenie w mijane jednostki, 1d4 obrażeń prawdziwych (+1d4 na poziomach 10, 15 i 20), bez kontrataków.",
+              },
+            ],
+          },
         },
       ],
     },

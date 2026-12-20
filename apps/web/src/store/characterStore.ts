@@ -5,7 +5,10 @@
  * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
-import { withResourceValues } from "@/campaign/resourceValues";
+import {
+  updateResourceValues,
+  withResourceValues,
+} from "@/campaign/resourceValues";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   characterArmor,
@@ -23,6 +26,7 @@ import {
   addItem as addItemMutation,
   addPermanentBonus as addPermanentBonusMutation,
   addWeapon as addWeaponMutation,
+  adjustResources as adjustResourcesMutation,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
   refillRaisedDestiny,
   removeAbility as removeAbilityMutation,
@@ -35,6 +39,7 @@ import {
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
   setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
   setAlchemyRecipeKnown as setAlchemyRecipeKnownMutation,
+  setAttackWeapon as setAttackWeaponMutation,
   setCharacteristicColumn,
   setSkillRank as setSkillRankMutation,
   updateAbility as updateAbilityMutation,
@@ -52,6 +57,7 @@ import {
   updateTrackedResource,
   updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
+import type { ResourcePool } from "@/domain/character/mutations/resources";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
@@ -94,8 +100,12 @@ import type {
   Resource,
   Weapon,
 } from "@/types/schemas";
-import type { ResourceEdit, ResourceValues } from "@wrpg/campaign";
-import { produce } from "immer";
+import type {
+  CombatResult,
+  ResourceEdit,
+  ResourceValues,
+} from "@wrpg/campaign";
+import { castDraft, produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
@@ -151,6 +161,10 @@ interface CharacterState {
     updates: Partial<Resource>,
   ) => void;
   updatePreparationPoints: (points: number) => void;
+  /** Pays (negative) or refunds an ability's cost, pool by pool. */
+  adjustResources: (
+    deltas: readonly { pool: ResourcePool; delta: number }[],
+  ) => void;
   updateDestinyPoints: (points: number) => void;
   updateOtherResource: (
     updates: Partial<{ name: string; current: number; max: number }>,
@@ -159,10 +173,12 @@ interface CharacterState {
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
+  applyCombatResult: (result: CombatResult) => void;
   updateCombatStats: (updates: Partial<CombatStats>) => void;
   addWeapon: (weapon: Weapon) => void;
   updateWeapon: (index: number, weapon: Weapon) => void;
   removeWeapon: (index: number) => void;
+  setAttackWeapon: (kind: "basicAttack" | "basicShot", index: number) => void;
   getTotalArmor: () => number;
   getSpeed: () => number;
   getInitiative: () => number;
@@ -249,7 +265,7 @@ export const useCharacterStore = create<CharacterState>()(
         options?: Parameters<typeof syncCharacterImmediately>[1],
       ) => {
         set((state) => {
-          state.character = nextCharacter;
+          state.character = castDraft(nextCharacter);
         });
         syncCharacterImmediately(nextCharacter, options);
       };
@@ -267,7 +283,7 @@ export const useCharacterStore = create<CharacterState>()(
             refreshDerivedFields(changed),
           );
           queueCharacterSync(nextCharacter);
-          state.character = nextCharacter;
+          state.character = castDraft(nextCharacter);
         });
       // Every update re-derives; kept as a name for the call sites.
       const updateDerivedCharacter = updateCharacter;
@@ -332,23 +348,28 @@ export const useCharacterStore = create<CharacterState>()(
           if (isCloudLoadInProgress()) return;
           const seen = getGmRevision();
           const values: ResourceValues = {};
+          let battle: Character["battle"] | undefined;
           let newest = seen;
           for (const { field, value, rev } of edits) {
             if (rev <= seen) continue;
-            values[field] = value;
+            if (field === "battle") battle = value;
+            else values[field] = value;
             newest = Math.max(newest, rev);
           }
           if (newest === seen) return;
           set((state) => {
             const character = get().character;
-            const updated = withResourceValues(character, values);
+            const updated = withResourceValues(
+              battle ? { ...character, battle } : character,
+              values,
+            );
             const next =
               values.destinyPoints === undefined
                 ? refillRaisedDestiny(character, updated)
                 : updated;
             setGmRevision(newest);
             queueCharacterSync(next);
-            state.character = next;
+            state.character = castDraft(next);
           });
         },
 
@@ -367,6 +388,18 @@ export const useCharacterStore = create<CharacterState>()(
         updatePreparationPoints: (points: number) =>
           updateCharacter((character) =>
             updatePreparationPointsMutation(character, points),
+          ),
+
+        adjustResources: (
+          deltas: readonly { pool: ResourcePool; delta: number }[],
+        ) =>
+          updateCharacter((character) =>
+            adjustResourcesMutation(character, deltas),
+          ),
+
+        applyCombatResult: ({ state: battle, values }: CombatResult) =>
+          updateCharacter((character) =>
+            updateResourceValues({ ...character, battle }, values),
           ),
 
         updateDestinyPoints: (points: number) =>
@@ -429,6 +462,11 @@ export const useCharacterStore = create<CharacterState>()(
         removeWeapon: (index: number) =>
           updateCharacter((character) =>
             removeWeaponMutation(character, index),
+          ),
+
+        setAttackWeapon: (kind: "basicAttack" | "basicShot", index: number) =>
+          updateCharacter((character) =>
+            setAttackWeaponMutation(character, kind, index),
           ),
 
         addArmor: (armor: ArmorPiece) =>
@@ -670,7 +708,7 @@ export const useCharacterStore = create<CharacterState>()(
                 console.error,
               );
             }
-            // A migrated cloud save is written back as v7 once its load ends.
+            // A migrated cloud save is written back as v8 once its load ends.
             setCharacterImmediately(importedCharacter, {
               syncCloud: true,
               migrated: migratedV1,

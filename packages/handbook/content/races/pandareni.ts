@@ -59,6 +59,14 @@ const data: RaceFile = {
       name: "Dusza podróżnika",
       page: 34,
       text: "za każde 2 jednostki maksymalnego obciążenia zwiększa Ducha (SPT) o 1.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "+1 SPT za każde 2 jednostki maksymalnego Obciążenia.",
+          },
+        ],
+      },
     },
     {
       id: "ability:pandareni:trening_shado_pan",
@@ -66,6 +74,14 @@ const data: RaceFile = {
       name: "Trening Shado-Pan",
       page: 34,
       text: "koszt wykupienia Rangi 3 umiejętności bitewnych jest mniejszy o 1 PU.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Koszt Rangi 3 umiejętności bitewnych jest niższy o 1 PU.",
+          },
+        ],
+      },
     },
     {
       id: "ability:pandareni:wielki_apetyt",
@@ -73,6 +89,25 @@ const data: RaceFile = {
       name: "Wielki apetyt",
       page: 34,
       text: "jeśli nie jesteś głodny, w pierwszych 4 turach walki [w których brakuje ci Energii] regeneracja Energii zwiększa się o 1. Musisz spożywać 1,5x standardowych dziennych porcji prowiantu dziennie. Otrzymujesz dostęp do Księgi Kucharskiej.",
+      combat: {
+        passive: [
+          {
+            kind: "renewal",
+            resource: "energy",
+            amount: 1,
+            when: [
+              { kind: "inFight" },
+              {
+                kind: "judged",
+                note: "Gdy nie jesteś głodny, w pierwszych 4 turach walki, w których brakuje ci Energii.",
+              },
+            ],
+          },
+        ],
+      },
+      grants: [
+        { kind: "schoolAccess", schoolId: "abilitySchool:ksiega_kucharska" },
+      ],
     },
   ],
   origins: [],

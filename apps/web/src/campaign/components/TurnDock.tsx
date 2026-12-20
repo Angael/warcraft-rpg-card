@@ -1,9 +1,8 @@
 /**
  * Why: the fight follows the player everywhere. While the open character's campaign is in a fight, a small dock in
  * the bottom-right corner says whose turn it is (their portrait, "Twoja tura" with an accent glow) and the round;
- * on the player's own turn it holds "Zakończ turę". The whole bar (and the header of the unfolded part) is one big
- * toggle for fingers on a tablet; only "Zakończ turę" and the party rows (open a sheet) are their own buttons. It unfolds, over
- * the page and upward, the order of play with statuses and the health players may see, and how many enemies
+ * the whole bar and the open queue header toggle the order, with statuses, effects, counters and visible health. On
+ * their own turn players see TurnTimeMeter and a separate end-turn action. The dock shows how many enemies
  * fight. Open or closed is remembered in localStorage. On tablets/phones it sits above the bottom tab bar.
  * Use in: App, once, on every route (`TurnDock`); `TurnDockView` is the store-free view for stories.
  * Keep out: the player's own statuses (FightPanel in battle mode), GM controls (CampaignPage), turn rules
@@ -23,6 +22,7 @@ import {
   useState,
 } from "react";
 import { type LiveCampaign, sendCampaignAction } from "../campaignStore";
+import { combatEffectsText } from "../combatEffects";
 import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import { participantName } from "../participantName";
 import { statusProgress, turnsLabel } from "../statuses";
@@ -31,6 +31,7 @@ import { ConditionMark } from "./ConditionMark";
 import { PartySheetDialog } from "./PartySheetDialog";
 import { CharacterPortrait, CreaturePortrait } from "./Portrait";
 import s from "./TurnDock.module.css";
+import { TurnTimeMeter } from "./TurnTimeMeter";
 
 const OPEN_KEY = "wrpg.turnDock.open";
 
@@ -114,6 +115,7 @@ function QueueRow({
         `${status.name}${status.turns === null ? "" : ` ${statusProgress(status)}`}`,
     )
     .join(" · ");
+  const effects = character ? combatEffectsText(character.battle) : "";
   const body = (
     <>
       <span className={s.rowFace}>
@@ -122,6 +124,11 @@ function QueueRow({
       <span className={s.rowText}>
         <span className={s.rowName}>{isMine ? `${name} (ty)` : name}</span>
         {statuses ? <span className={s.rowStatuses}>{statuses}</span> : null}
+        {effects ? (
+          <span className={s.rowEffects} aria-label={`Efekty: ${effects}`}>
+            {effects}
+          </span>
+        ) : null}
       </span>
       {!health && participant.condition !== undefined ? (
         <ConditionMark
@@ -285,6 +292,17 @@ export function TurnDockView({
           </output>
           {turn.isMine ? (
             <div className={s.actions}>
+              <TurnTimeMeter
+                compact
+                spent={me.turnSpent ?? 0}
+                onChange={(spent) =>
+                  void send({
+                    type: "setTurnSpent",
+                    participantId: me.id,
+                    spent,
+                  })
+                }
+              />
               <Button
                 loading={sending}
                 onClick={() => void send({ type: "endTurn", ...combat })}

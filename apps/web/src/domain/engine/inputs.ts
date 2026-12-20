@@ -22,6 +22,7 @@ import {
   isRaceId,
 } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
+import type { HandbookCombat } from "@wrpg/handbook";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -62,6 +63,11 @@ export interface EngineInputs {
   completedAlchemyQuestIds: string[];
   /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
+  /** Handbook entry ids whose effects are switched on. */
+  activeEffects?: readonly string[];
+  inFight?: boolean;
+  /** Override the handbook combat catalog for engine tests. */
+  combatData?: HandbookCombat;
   /**
    * Skill rank levels bought with PU (#35 decision 2), e.g. `{ "skill:atletyka": [2, 3] }`.
    * A level a grant also covers is refunded, not lost.
@@ -139,6 +145,7 @@ export const LEGACY_ABILITY_SOURCE = "v1:legacy-ability";
  */
 export const inputsFromCharacter = (character: Character): EngineInputs => {
   const inputs = characterChoiceInputs(character);
+  inputs.activeEffects = character.battle.active.map(({ entryId }) => entryId);
   const bought: Record<string, number[]> = {};
   for (const [key, progress] of Object.entries(character.skills)) {
     if (progress?.boughtLevels?.length)

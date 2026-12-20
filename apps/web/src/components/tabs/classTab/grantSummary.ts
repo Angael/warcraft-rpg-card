@@ -1,3 +1,7 @@
+import {
+  handbookAbility,
+  handbookSchool,
+} from "@/domain/abilities/handbookAbilities";
 /**
  * Why: short labels for what a path option or talent grants ("+4 STR", "Parada (2)", "Dostęp do
  * Księgi Powietrza"), read from the handbook grant data (`HANDBOOK_GRANTS`), so the
@@ -5,10 +9,7 @@
  * Use in: the class tab's path level and talent cards and the pick dialog.
  * Keep out: rules (domain/engine) and the full text (shown from the ability-text index).
  */
-import {
-  handbookAbility,
-  handbookSchool,
-} from "@/domain/abilities/handbookAbilities";
+import { DERIVED_STAT_LABEL } from "@/domain/engine/derivedStats";
 import {
   type ActiveChoice,
   type WalkResult,
@@ -50,7 +51,10 @@ const POOL_LABEL: Record<GrantPointPool, string> = {
   alchemyRecipePu: "PU na receptury alchemiczne",
 };
 
-const signed = (amount: number) => `${amount >= 0 ? "+" : ""}${amount}`;
+const signed = (amount: number | string) =>
+  typeof amount === "string"
+    ? `+${amount}`
+    : `${amount >= 0 ? "+" : ""}${amount}`;
 const abilityName = (abilityId: string) =>
   handbookAbility(abilityId)?.name ?? abilityId;
 const schoolName = (schoolId: string) =>
@@ -181,6 +185,12 @@ const summarizeEffect = (
       return [{ label: `${signed(grant.amount)} ${POOL_LABEL[grant.pool]}` }];
     case "armor":
       return [{ label: `Pancerz ${signed(grant.amount)}` }];
+    case "derivedStat":
+      return [
+        {
+          label: `${DERIVED_STAT_LABEL[grant.stat]} ${signed(grant.amount)}${grant.stat === "experienceRate" ? "%" : ""}`,
+        },
+      ];
     case "schoolAccess":
       return [
         {

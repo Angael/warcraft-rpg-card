@@ -30,6 +30,8 @@ import type {
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
 
+import { type CombatState, EMPTY_COMBAT } from "@wrpg/campaign";
+
 // Experience tracking
 export interface Experience {
   level: number;
@@ -46,6 +48,11 @@ export interface PhysicalAttributes {
   gender: string;
   appearance: string;
 }
+
+/** Weapon picks of the basic attack and shot: indexes into `Character.weapons`. */
+export type AttackWeapons = Partial<
+  Record<"basicAttack" | "basicShot", number>
+>;
 
 export interface CharacterNote {
   id: string;
@@ -157,7 +164,10 @@ export interface Character {
 
   // Combat
   combatStats: CombatStats;
+  battle: CombatState;
   weapons: Weapon[];
+  /** The weapon (index in `weapons`) the player picked for a basic attack / shot. */
+  attackWeapons: AttackWeapons;
 
   // Skills & talents
   skills: SkillsByKey;
@@ -315,6 +325,8 @@ export const createDefaultCharacter = (): Character => ({
   },
 
   combatStats: createDefaultCombatStats(),
+  battle: structuredClone(EMPTY_COMBAT),
+  attackWeapons: {},
 
   weapons: [],
 

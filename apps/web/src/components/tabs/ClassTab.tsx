@@ -66,7 +66,7 @@ const startingBonuses = (entryId: string, context: GrantContext) => {
   const skills: { skillKey: string; rank: number }[] = [];
   const abilities: { id: string; name: string }[] = [];
   for (const grant of [...base, ...selected.filter(applies)]) {
-    if (grant.kind === "characteristic") {
+    if (grant.kind === "characteristic" && typeof grant.amount === "number") {
       stats[grant.stat] = (stats[grant.stat] ?? 0) + grant.amount;
     } else if (grant.kind === "characteristicChoice") {
       const stat = picks[choiceKey(entryId, grant.id)];

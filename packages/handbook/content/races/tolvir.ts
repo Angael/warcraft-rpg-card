@@ -61,6 +61,24 @@ const data: RaceFile = {
       name: "Istota czteronożna",
       page: 39,
       text: "istota wykorzystuje do przemieszczania się cztery kończyny dolne. Zyskuje efekty z suplementu istoty czworonożnej. Zasięgi skoków postaci wzrastają o 2.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Na schodach prędkość ruchu jest o połowę mniejsza (zaokrąglaj w górę). Przy wspinaczce modyfikator Atletyki ustala Mistrz Gry.",
+          },
+        ],
+        pending: [
+          {
+            need: "passive",
+            note: "Suplement istoty czworonożnej daje +3 do maksymalnego Obciążenia i +2 Kondycji.",
+          },
+        ],
+      },
+      grants: [
+        { kind: "derivedStat", stat: "longJump", amount: 2 },
+        { kind: "derivedStat", stat: "highJump", amount: 2 },
+      ],
     },
     {
       id: "ability:tolvir:kraina_stworcow",
@@ -68,6 +86,14 @@ const data: RaceFile = {
       name: "Kraina Stwórców",
       page: 39,
       text: "za każdy przedmiot magiczny, z którego w danej chwili korzysta Tol’vir, jego Duch (SPT) i Zręczność (AGY) wzrastają o 1.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "+1 SPT i +1 AGY za każdy używany przedmiot magiczny.",
+          },
+        ],
+      },
     },
     {
       id: "ability:tolvir:tytaniczni_straznicy",
@@ -75,6 +101,21 @@ const data: RaceFile = {
       name: "Tytaniczni strażnicy",
       page: 39,
       text: "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko istotom pustki.",
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: { kind: "all" },
+            amount: 5,
+            when: [
+              {
+                kind: "judged",
+                note: "Akcja ofensywna przeciwko istocie Pustki.",
+              },
+            ],
+          },
+        ],
+      },
     },
     {
       id: "ability:tolvir:na_cztery_lapy",
@@ -82,6 +123,14 @@ const data: RaceFile = {
       name: "Na cztery łapy",
       page: 39,
       text: "powstanie z [[Powalenia|keyword:powalenie]] jest akcją darmową. Obrażenia od upadku zmniejszają się o 1/10\n\n",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Wstajesz z Powalenia za darmo. Obrażenia od upadku zmniejszają się o 1/10 AGY.",
+          },
+        ],
+      },
     },
     {
       id: "ability:tolvir:dary_wielkiego_ra",
@@ -89,6 +138,24 @@ const data: RaceFile = {
       name: "Dary Wielkiego Ra",
       page: 39,
       text: "przed zachodem słońca, szansa na sukces „Koncentracji” i „Odwagi” wzrasta o 5.",
+      combat: {
+        passive: [
+          {
+            kind: "stat",
+            grant: {
+              kind: "skillChance",
+              skillId: "skill:koncentracja",
+              amount: 5,
+            },
+            when: [{ kind: "judged", note: "Przed zachodem słońca." }],
+          },
+          {
+            kind: "reminder",
+            note: "+5 do szansy na sukces Odwagi.",
+            when: [{ kind: "judged", note: "Przed zachodem słońca." }],
+          },
+        ],
+      },
     },
   ],
   origins: [],

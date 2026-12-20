@@ -57,6 +57,19 @@
   cursor: help;
 }
 
+/* A combat state or scoped passive is in the number. */
+.chance[data-combat] {
+  color: var(--tone-info);
+  text-decoration-color: color-mix(in srgb, var(--tone-info) 50%, transparent);
+}
+
+.chanceLine {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 4px;
+}
+
 .chance small {
   margin-left: 1px;
   font-size: 0.55em;
@@ -202,6 +215,16 @@
   gap: 8px;
 }
 
+.actions {
+  flex: none;
+  align-items: center;
+}
+
+/* The Use button stands apart from the small icon actions before it. */
+.use {
+  margin-left: 6px;
+}
+
 .titleBlock {
   display: flex;
   flex-direction: column;
@@ -325,4 +348,23 @@
 
 [data-layout="strip"] .main {
   padding: 10px 12px 12px;
+}
+
+/* A state or buff that is on: a quiet accent word with a dot, before the type. */
+.activeMark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tone-accent);
+  cursor: help;
+}
+.activeMark::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone-accent);
+  transform: translateY(-1px);
 }

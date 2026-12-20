@@ -30,6 +30,7 @@ const data: SchoolFile = {
       activation: "zadanie",
       circle: 1,
       requirements: ["umiejętność podstawowa: „Mistycyzm (2)”"],
+      combat: {},
       puCost: 0,
       requirementRules: [
         [
@@ -53,6 +54,8 @@ const data: SchoolFile = {
         task: "Wydaj 3 PU na zdolności z księgi Zaklinania.",
         reward: "+2 Maksymalnej Energii",
       },
+      combat: {},
+      grants: [{ kind: "resourceMax", resource: "energy", amount: 2 }],
     },
     {
       id: "ability:ksiega_zaklinania:zaklinacz_ekspert",
@@ -66,6 +69,11 @@ const data: SchoolFile = {
         task: "Wydaj 5 PU na zdolności z księgi Zaklinania.",
         reward: "+5 do szansy na „Koncentrację”, +5 do szansy na „Mistycyzm”",
       },
+      combat: {},
+      grants: [
+        { kind: "skillChance", skillId: "skill:koncentracja", amount: 5 },
+        { kind: "skillChance", skillId: "skill:mistycyzm", amount: 5 },
+      ],
     },
     {
       id: "ability:ksiega_zaklinania:zaklinacz_mistrz",
@@ -79,6 +87,23 @@ const data: SchoolFile = {
         task: "Wydaj 8 PU na zdolności z księgi Zaklinania.",
         reward: "Wybierz jedno: +5 INT lub +5 SPT",
       },
+      combat: {},
+      grants: [
+        {
+          kind: "choice",
+          id: "cecha",
+          options: [
+            {
+              id: "int",
+              grants: [{ kind: "characteristic", stat: "INT", amount: 5 }],
+            },
+            {
+              id: "spt",
+              grants: [{ kind: "characteristic", stat: "SPT", amount: 5 }],
+            },
+          ],
+        },
+      ],
     },
     {
       id: "ability:ksiega_zaklinania:zaklinacz_legenda",
@@ -95,6 +120,15 @@ const data: SchoolFile = {
         reward:
           "Przy rzucie na „Mistycyzm” rzucasz dwukrotnie i wybierasz lepszy wynik. +1 Odporności na Magię",
       },
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy rzucie na Mistycyzm rzucasz dwukrotnie i wybierasz lepszy wynik.",
+          },
+        ],
+        pending: [{ need: "passive", note: "+1 Odporności na Magię." }],
+      },
       requirementRules: [
         [
           {
@@ -110,6 +144,7 @@ const data: SchoolFile = {
       name: "Odczarowanie",
       page: 458,
       text: "Umożliwia niszczenie przedmiotów przenikniętych Energią magiczną. W wyniku odczarowania powstaje: z Przedmiotu magicznego – 1d4 Magicznego Pyłu; z Artefaktu – 1d4 Magicznych Kryształów; z Relikwii – 1 Serce Magii, 1d4 Magicznych Kryształów. Odczarowanie 1 przedmiotu zajmuje 0,5 godziny.",
+      combat: {},
       activation: "pasywna",
       circle: 1,
     },
@@ -127,6 +162,30 @@ const data: SchoolFile = {
         reward:
           "możesz wybierać, jaką statystykę nadadzą przedmiotowi twoje zaklęcia Zaklinania, które zapewniają bonus do losowej statystyki. Otrzymujesz dodatkowo na stałe +3 SPT lub +3 INT.",
       },
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy zaklinaniu możesz wybrać statystykę zamiast ją losować.",
+          },
+        ],
+      },
+      grants: [
+        {
+          kind: "choice",
+          id: "cecha",
+          options: [
+            {
+              id: "spt",
+              grants: [{ kind: "characteristic", stat: "SPT", amount: 3 }],
+            },
+            {
+              id: "int",
+              grants: [{ kind: "characteristic", stat: "INT", amount: 3 }],
+            },
+          ],
+        },
+      ],
     },
     {
       id: "ability:ksiega_zaklinania:mistrzostwo_magicznego_fachu",
@@ -141,6 +200,14 @@ const data: SchoolFile = {
         task: "Zaklnij 5 przedmiotów oraz odczaruj 5 przedmiotów.",
         reward:
           "Twoje eksperckie, magiczne ręce umieją efektywniej wykorzystać zasoby. Masz szansę na zużycie 1 Magicznego Pyłu/Magicznego kryształu mniej przy zaklinaniu, oraz na otrzymanie 1 więcej przy odczarowywaniu. Szansa wynosi INT+10 %.",
+      },
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Masz INT+10% szansy na zużycie o 1 Pył Magiczny lub Kryształ Magiczny mniej przy zaklinaniu lub uzyskanie o 1 więcej przy odczarowywaniu.",
+          },
+        ],
       },
     },
   ],

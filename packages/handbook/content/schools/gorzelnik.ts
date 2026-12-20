@@ -17,6 +17,24 @@ const data: SchoolFile = {
       name: "Antałek",
       page: 313,
       text: "### Pasywna\n\nNa plecach możesz nosić Antałek wypełniony najwybitniejszymi trunkami. Zaczerpnięcie z Antałka jest możliwe nawet, jeśli ręce Mnicha są zajęte.\n\n### Aktywna\n\nMnich pije ze swojego Antałka, zapewniając sobie [[osłonę|keyword:oslona]]. Co trzecie użycie tej zdolności w okresie krótszym niż 10 minut wywołuje test na „Mocną Głowę”. Osłona utrzymuje się przez 2 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). Ponowne użycie „Antałka” w tym okresie powoduje zastąpienie starej osłony nową.",
+      combat: {
+        effect: { kind: "buff", duration: { turns: 3 }, bonuses: [] },
+        pending: [
+          {
+            need: "buff",
+            note: "Osłona 2d4 + 1/15 STA trwa 2 tury od następnej tury Mnicha; ponowne użycie ją zastępuje.",
+          },
+          {
+            need: "missingCost",
+            note: "Oprócz 1 Energii kosztuje 0,25 litra gorzałki.",
+          },
+          {
+            need: "counter",
+            note: "Co 3. użycie w okresie krótszym niż 10 minut wywołuje test na Mocną Głowę.",
+          },
+        ],
+      },
+      mechanicsCurated: { cost: [{ resource: "energy", amount: 1 }] },
       activation: "pasywna/aktywna",
       circle: 1,
       fields: {
@@ -38,8 +56,12 @@ const data: SchoolFile = {
       name: "Bycze Życie",
       page: 313,
       text: "Zwiększa maksymalną Energię o 1+1/15 STA.",
+      combat: {},
       activation: "pasywna",
       circle: 1,
+      grants: [
+        { kind: "resourceMax", resource: "energy", amount: "1+1/15 STA" },
+      ],
     },
     {
       id: "ability:gorzelnik:cios_gasimy_swiatlo",
@@ -47,6 +69,7 @@ const data: SchoolFile = {
       name: "Cios „Gasimy Światło”",
       page: 313,
       text: "Wzmacniasz siłę kolejnego ciosu swoją masą. Ma on szansę ogłuszyć cel. Wymaga korzystania z kostura, maczugi lub broni drzewcowej.",
+      combat: {},
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -74,6 +97,14 @@ const data: SchoolFile = {
       name: "Długi zasięg",
       page: 313,
       text: "Jeśli Mnich używa broni dwuręcznej, jest w stanie zadawać atak celowi w zasięgu 2,5 jednostki tak, jakby ten znajdował się z nim w zwarciu (o ile pomiędzy nimi nie stoi inny cel). Nie może on jednak wykonywać akcji Ataku Okazji przeciwko celom nie będącym w zwarciu.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Broń dwuręczna sięga na 2,5 j. bez celu po drodze; Atak Okazji nadal wymaga zwarcia.",
+          },
+        ],
+      },
       activation: "pasywna",
       circle: 1,
     },
@@ -86,6 +117,19 @@ const data: SchoolFile = {
       activation: "pasywna",
       circle: 1,
       requirements: ["STA >= 40"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Zwykła ilość trunku nie szkodzi; przy mocnych trunkach lub nadmiarze wynik rzutu na skutek jest niższy o 20.",
+          },
+          {
+            kind: "abilityNote",
+            abilityIds: ["ability:gorzelnik:antalek"],
+            note: "test na Mocną Głowę co 4. użycie w 10 minut zamiast co 3.",
+          },
+        ],
+      },
       puCost: 0,
       requirementRules: [
         [
@@ -103,6 +147,14 @@ const data: SchoolFile = {
       name: "Nie odpływamy!",
       page: 313,
       text: "Możesz używać Punktów Przygotowania, by móc przerzucać nieudane testy na Koncentrację.",
+      combat: {
+        pending: [
+          {
+            need: "reaction",
+            note: "Punkty Przygotowania pozwalają przerzucać nieudane testy na Koncentrację.",
+          },
+        ],
+      },
       activation: "pasywna",
       circle: 1,
     },
@@ -115,6 +167,14 @@ const data: SchoolFile = {
       activation: "aktywna",
       circle: 1,
       requirements: ["zdolność „Antałek”"],
+      combat: {
+        pending: [
+          {
+            need: "missingCost",
+            note: "Oprócz 3 Energii kosztuje 0,15 litra gorzałki.",
+          },
+        ],
+      },
       fields: {
         Typ: "[[pocisk|keyword:pocisk]], stożek",
         Obrażenia:
@@ -122,6 +182,14 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         Koszt: "3 Energii, 0,15 litra gorzałki",
         Szansa: "UM + 10",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
       },
       mechanics: {
         castTime: {
@@ -146,12 +214,28 @@ const data: SchoolFile = {
       activation: "aktywna",
       circle: 1,
       requirements: ["zdolność „Antałek”"],
+      combat: {
+        pending: [
+          {
+            need: "missingCost",
+            note: "Oprócz 1 Energii kosztuje 0,2 litra gorzałki.",
+          },
+        ],
+      },
       fields: {
         Typ: "[[pocisk|keyword:pocisk]], obszarowe (3), [[spowolnienie|keyword:spowolnienie_x_y]] (2,2)",
         "Czas rzucania": "0,5 tury",
         Zasięg: "6",
         Koszt: "1 Energii, 0,2 litra gorzałki",
         Szansa: "UM + 15",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 1,
+          },
+        ],
       },
       mechanics: {
         range: {
@@ -176,6 +260,14 @@ const data: SchoolFile = {
       name: "Czysty umysł, brak zmartwień",
       page: 314,
       text: "Jeśli nie posiadasz żadnych Punktów Szaleństwa, zyskujesz 1 dodatkowy Punkt Przeznaczenia, a szansa na sukces wszystkich zdolności i ataków podstawowych wzrasta o 3.",
+      combat: {
+        pending: [
+          {
+            need: "conditionalBonus",
+            note: "Przy 0 Szaleństwa: +1 Punkt Przeznaczenia i +3 do szansy zdolności oraz ataków podstawowych.",
+          },
+        ],
+      },
       activation: "pasywna",
       circle: 1,
     },
@@ -190,6 +282,14 @@ const data: SchoolFile = {
       requirements: [
         "SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”",
       ],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Trunku nie ubywa przy piciu prosto z antałka; nie można go przelewać ani magazynować poza nim.",
+          },
+        ],
+      },
       puCost: 0,
       requirementRules: [
         [
@@ -216,6 +316,7 @@ const data: SchoolFile = {
       name: "Obrót na drugą nóżkę",
       page: 314,
       text: "Uderza wszystkich pobliskich wrogów pociskami Energii, odsuwa ich od siebie o 1 jednostkę [jeśli rozmiar istot jest duży lub mniejszy]. Ma szansę na [[ogłuszenie|keyword:ogluszenie_x]] celu.",
+      combat: {},
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -243,6 +344,14 @@ const data: SchoolFile = {
       name: "Przeskok",
       page: 314,
       text: "Akcja „Szarża” pozwala na przeskok za wroga (jeśli zakończona sukcesem, przeskok możliwy nad wrogiem rozmiaru bardzo dużego [3x3] lub mniejszego). Wykonana w taki sposób powoduje [[spowolnienie|keyword:spowolnienie_x_y]] celu (1,1).",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Udana Szarża pozwala przeskoczyć za cel 3×3 lub mniejszy i nałożyć Spowolnienie (1,1).",
+          },
+        ],
+      },
       activation: "pasywna",
       circle: 1,
     },
@@ -252,6 +361,29 @@ const data: SchoolFile = {
       name: "Równowaga Gorzelnika",
       page: 314,
       text: "Zwiększa szansę na akcji „Koncentracja” Gorzelnika o 5. Zdanie testu na „Koncentrację” daje Ci [[osłonę|keyword:oslona]] o wartości 1d4+1 do początku twojej następnej tury.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Udana Koncentracja daje Osłonę 1d4+1 do początku następnej tury.",
+          },
+        ],
+        effect: {
+          kind: "buff",
+          bonuses: [],
+          triggers: [{ on: "turnStart", endsEffect: true }],
+        },
+        triggers: [
+          {
+            on: "success",
+            scope: { kind: "reaction", skillIds: ["skill:koncentracja"] },
+            startsEffect: true,
+          },
+        ],
+      },
+      grants: [
+        { kind: "skillChance", skillId: "skill:koncentracja", amount: 5 },
+      ],
       activation: "pasywna",
       circle: 2,
     },
@@ -261,6 +393,14 @@ const data: SchoolFile = {
       name: "Statuetka Czarnego Wołu",
       page: 314,
       text: "Przywołujesz statuetkę przepełnioną energią Ki. Statuetka zwiększa pancerz sojuszników w zasięgu o 1 i oraz zapewnia +10 do „Wytrzymałości” i „Koncentracji”. Statuetka jest średnia, ma 10 Życia i 3 Pancerza. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju).",
+      combat: {
+        pending: [
+          {
+            need: "summon",
+            note: "Statuetka: 2 tury, 10 Życia, 3 Pancerza, maks. 1 statuetka. W 5 j. daje sprzymierzonym +1 Pancerza i +10 do Wytrzymałości oraz Koncentracji.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -293,6 +433,15 @@ const data: SchoolFile = {
       name: "Styl Pijanego Mistrza",
       page: 314,
       text: "Gorzelnik zyskuje Ochronę (5). Utrudnia sukces [[reakcji|keyword:reakcja_2]] wobec ataków Gorzelnika o 10.",
+      combat: {
+        pending: [{ need: "passive", note: "Stała Ochrona (5)." }],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Reakcje przeciw atakom Gorzelnika mają szansę sukcesu mniejszą o 10.",
+          },
+        ],
+      },
       activation: "pasywna",
       circle: 3,
       puCost: 2,
@@ -306,12 +455,41 @@ const data: SchoolFile = {
       activation: "aktywna",
       circle: 1,
       requirements: ["zdolność „Antałek”"],
+      combat: {
+        pending: [
+          {
+            need: "missingCost",
+            note: "Oprócz 1 Energii i 1 Kondycji kosztuje 0,1 litra gorzałki.",
+          },
+          {
+            need: "buff",
+            note: "Osłona 1d4 + 1/20 STA do początku kolejnej tury.",
+          },
+        ],
+        effect: {
+          kind: "buff",
+          bonuses: [],
+          triggers: [{ on: "turnStart", endsEffect: true }],
+        },
+      },
       fields: {
         Typ: "wzmocnienie, [[osłona|keyword:oslona]]",
         "Wartość osłony": "1d4 + 1/20 STA",
         Koszt: "1 Energii, 0,1 litra gorzałki, 1 kondycji",
         "Czas rzucania": "darmowe",
         Szansa: "pewne",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 1,
+          },
+          {
+            resource: "stamina",
+            amount: 1,
+          },
+        ],
       },
       mechanics: {
         castTime: {
@@ -336,12 +514,32 @@ const data: SchoolFile = {
       activation: "aktywna",
       circle: 2,
       requirements: ["zdolność „Antałek”"],
+      combat: {
+        pending: [
+          {
+            need: "missingCost",
+            note: "Oprócz 2 Energii kosztuje 0,15 litra gorzałki.",
+          },
+          {
+            need: "counter",
+            note: "W walce +2 do obrażeń za każdy litr gorzałki zużyty z antałka, maksymalnie +6.",
+          },
+        ],
+      },
       fields: {
         Typ: "uderzenie, [[spowolnienie|keyword:spowolnienie_x_y]] (2,2)",
         Obrażenia: "1d6 + 1/20 STR + 1/20 STA [fizyczne]",
         Koszt: "2 Energii, 0,15 litra gorzałki",
         "Czas rzucania": "0,5 tury",
         Szansa: "WS + MBB + 10",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 2,
+          },
+        ],
       },
       mechanics: {
         castTime: {
@@ -363,6 +561,18 @@ const data: SchoolFile = {
       name: "Dar Byka",
       page: 315,
       text: "Na początku walki pozwala zwiększyć maksymalną wartość Życia wybranego sojusznika o 1+1/10 STA Gorzelnika. Nie można użyć na sobie. Działa do końca walki. Kiedy cel „Daru Byka” zostaje zaatakowany, a Mnich znajduje się na polu przyległym do atakującego, może wyprowadzić w niego darmowy atak podstawowy [niemożliwy do zablokowania czy zniweczenia reakcją]. Efekt może aktywować się maksymalnie raz na turę. Zdolności obszarowe nie aktywują tego efektu.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Na początku walki wybierz innego sojusznika. Do końca walki ma +1+1/10 STA Gorzelnika maksymalnego Życia.",
+          },
+          {
+            kind: "reminder",
+            note: "Raz na turę możesz wykonać darmowy atak podstawowy bez reakcji celu na atakującego obdarzonego sojusznika, jeśli przylegasz do atakującego. Akcje obszarowe nie wyzwalają ataku.",
+          },
+        ],
+      },
       activation: "pasywna",
       circle: 3,
       puCost: 3,
@@ -378,6 +588,14 @@ const data: SchoolFile = {
       requirements: [
         "STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”",
       ],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Połowa obrażeń od upadku, jeśli w ostatniej minucie działała Osłona z Księgi Gorzelnika.",
+          },
+        ],
+      },
       puCost: 0,
       requirementRules: [
         [
@@ -408,11 +626,27 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 2,
       requirements: ["zdolność „Antałek”"],
+      combat: {
+        pending: [
+          {
+            need: "missingCost",
+            note: "Oprócz 2 Energii kosztuje 0,4 litra gorzałki.",
+          },
+        ],
+      },
       fields: {
         Typ: "dotyk, [[spowolnienie|keyword:spowolnienie_x_y]] [2,1]",
         "Czas rzucania": "1 tura",
         Koszt: "2 Energii, 0,4 litra gorzałki",
         Szansa: "Sztuki Walki + 10",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 2,
+          },
+        ],
       },
       mechanics: {
         castTime: {
@@ -438,6 +672,21 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 2,
       requirements: ["zdolność „Antałek”"],
+      combat: {
+        triggers: [
+          {
+            on: "use",
+            scope: { kind: "ability", abilityId: "ability:gorzelnik:antalek" },
+            gain: [{ pool: { resource: "health" }, amount: "1d4" }],
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po Antałku +10 do sukcesu kolejnej akcji ofensywnej (bez kumulacji).",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -467,6 +716,29 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”",
         "zdolność „Antałek”",
       ],
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 3 },
+          bonuses: [
+            {
+              kind: "castTime",
+              scope: {
+                kind: "ability",
+                abilityId: "ability:gorzelnik:antalek",
+              },
+              castTime: { free: true },
+            },
+          ],
+        },
+        passive: [
+          {
+            kind: "abilityNote",
+            abilityIds: ["ability:gorzelnik:antalek"],
+            note: "przez 3 tury raz na turę, Osłona +150%; po użyciu odporność na kontrolę tłumu do początku następnej tury",
+          },
+        ],
+      },
       mechanics: {
         cost: [
           {
@@ -502,6 +774,19 @@ const data: SchoolFile = {
       name: "Złamanie Limitu: Odległość",
       page: 315,
       text: "„Złamanie Limitu”!] Na 3 tury [wliczając obecną] twoje ataki podstawowe mogą być wykonywane na dystans 8+1/20 SPT. Nie mogą być one parowane, a zamiast tego mogą być unikane. Szansa na sukces ataków podstawowych w tym okresie wzrasta o 10. Można użyć raz na 10 tur.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 3 },
+          bonuses: [
+            { kind: "chance", scope: { kind: "basicAttack" }, amount: 10 },
+            {
+              kind: "reminder",
+              note: "Atak podstawowy ma zasięg 8+1/20 SPT; można go uniknąć zamiast parować.",
+            },
+          ],
+        },
+      },
       activation: "aktywna",
       circle: 3,
       puCost: 2,

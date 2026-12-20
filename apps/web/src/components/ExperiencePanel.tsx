@@ -1,10 +1,11 @@
+import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
+import { PuBreakdownDialog } from "@/components/skillPoints/PuBreakdownDialog";
 /**
  * Why: connects the Experience tile (ExperienceSummary, a pure view) to the store, and owns its modals:
  * set level/XP, add session XP, PU breakdown (PuBreakdownDialog, shared with the floating PuDock).
  * Use in: the Info tab. XP maths lives in @/lib/calculations, PU pools in @/lib/puSpending.
  */
-import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
-import { PuBreakdownDialog } from "@/components/skillPoints/PuBreakdownDialog";
+import { experienceRateBonus } from "@/domain/character/combatSummary";
 import { openDecisions } from "@/domain/character/grantPicks";
 import {
   applyExperienceCoefficient,
@@ -42,7 +43,8 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
   const [setCurrentXPDraft, setSetCurrentXPDraft] = useState(0);
   const [addRawXPDraft, setAddRawXPDraft] = useState(0);
 
-  const expCoefficient = calculateExperienceCoefficient(intTotal);
+  const xpBonus = experienceRateBonus(character);
+  const expCoefficient = calculateExperienceCoefficient(intTotal, xpBonus);
   const nextLevelXP = calculateXPForNextLevel(experience.level);
 
   const openSetModal = () => {
@@ -80,7 +82,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
 
   const addExperience = () => {
     const rawXP = Math.max(0, Math.floor(addRawXPDraft));
-    const effectiveXP = applyExperienceCoefficient(rawXP, intTotal);
+    const effectiveXP = applyExperienceCoefficient(rawXP, intTotal, xpBonus);
     if (effectiveXP <= 0) return;
 
     const projected = calculateLevelUps(
@@ -106,6 +108,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
   const addModalEffectiveXP = applyExperienceCoefficient(
     addRawXPDraft,
     intTotal,
+    xpBonus,
   );
   const addModalProjected = calculateLevelUps(
     experience.level,

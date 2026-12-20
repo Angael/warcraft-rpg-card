@@ -2,6 +2,7 @@
  * Types for the domain-grouped handbook files and a pure adapter for consumers of
  * the flat entry and overlay maps. File loading belongs to the caller.
  */
+import type { CombatData } from "./combat.ts";
 import type { Grant, HandbookGrants } from "./grants.ts";
 import { effectiveMechanics } from "./mechanics.ts";
 import type {
@@ -28,7 +29,18 @@ import type {
 
 export type ContentEntry<E extends HandbookEntry = HandbookEntry> = E & {
   grants?: Grant[];
+  combat?: CombatData;
 };
+
+export function isCombatEntry(
+  entry: HandbookEntry,
+): entry is AbilityEntry | TalentEntry | PathOptionEntry {
+  return (
+    entry.kind === "ability" ||
+    entry.kind === "talent" ||
+    entry.kind === "pathOption"
+  );
+}
 
 type NestedEntry<E extends HandbookEntry> = Omit<ContentEntry<E>, "parentId">;
 
@@ -211,10 +223,12 @@ export function entriesInFile(
 export function flattenContent(files: readonly ContentFile[]): {
   entries: HandbookEntry[];
   grants: Record<string, Grant[]>;
+  combat: Record<string, CombatData>;
   mechanics: Record<string, AbilityMechanics>;
   meta: MetaFile | undefined;
 } {
   const grants: Record<string, Grant[]> = {};
+  const combat: Record<string, CombatData> = {};
   const mechanics: Record<string, AbilityMechanics> = {};
   const meta = files.map(({ data }) => data).find((data) => "chunks" in data);
   const groups = files.map(({ path, data }) => {
@@ -235,20 +249,23 @@ export function flattenContent(files: readonly ContentFile[]): {
   });
 
   const entries = groups.flatMap((group) =>
-    group.entries.map(({ grants: entryGrants, ...entry }) => {
-      if (entryGrants !== undefined) grants[entry.id] = entryGrants;
-      if (
-        entry.kind === "ability" ||
-        entry.kind === "talent" ||
-        entry.kind === "pathOption"
-      ) {
-        const effective = effectiveMechanics(entry);
-        if (effective) mechanics[entry.id] = effective;
-      }
-      return entry;
-    }),
+    group.entries.map(
+      ({ grants: entryGrants, combat: entryCombat, ...entry }) => {
+        if (entryGrants !== undefined) grants[entry.id] = entryGrants;
+        if (isCombatEntry(entry)) {
+          if (entryCombat !== undefined) combat[entry.id] = entryCombat;
+          const effective = effectiveMechanics(entry);
+          if (effective) mechanics[entry.id] = effective;
+        } else if (entryCombat !== undefined) {
+          throw new Error(
+            `${entry.id}: ${entry.kind} cannot carry combat data`,
+          );
+        }
+        return entry;
+      },
+    ),
   );
-  return { entries, grants, mechanics, meta };
+  return { entries, grants, combat, mechanics, meta };
 }
 
 /**

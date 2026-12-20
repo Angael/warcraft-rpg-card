@@ -4,13 +4,16 @@
  * in a fixed order (one row per cost resource, cast time, cooldown, range); then the rule text (a
  * transformation's own text when a path replaced it), the other stats, one line per changing
  * source and the player's note. A passive without stats is a frameless inscription.
- * A catalog ability is never edited, only annotated; a custom one has an editor.
+ * A catalog ability is never edited, only annotated; a custom one has an editor. An owned active ability has
+ * a "Użyj" button in its header (`usable`), with the campaign cooldown beside it; a state or buff that is on is
+ * marked "aktywna" before its type.
  * Use in: AbilityList (manage and battle views).
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
 import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
+import { AbilityUse } from "@/components/abilities/AbilityUseButton";
 import {
   AbilityTypeTags,
   renderRuleText,
@@ -32,18 +35,31 @@ import {
   abilityTextView,
   repeatsName,
 } from "@/components/abilities/abilityText";
+import {
+  abilityUseSpec,
+  effectLeftText,
+} from "@/components/abilities/abilityUse";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
+import {
+  ManualTriggerButtons,
+  fireManualTrigger,
+  useManualTriggers,
+} from "@/components/abilities/manualTriggers";
+import { useFightLink } from "@/components/abilities/useAbilityUse";
 import {
   FormulaBreakdown,
   FormulaText,
   useFormulaValues,
 } from "@/components/shared/FormulaText";
+import { NotCounted } from "@/components/shared/NotCounted";
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
+import type { NotCountedNote } from "@/domain/combat/combatChance";
 import {
   type ChanceBonus,
   type FormulaSegment,
   type FormulaValues,
+  hasCombatTerm,
   resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
@@ -81,6 +97,8 @@ interface AbilityCardProps {
   noteEditable?: boolean;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
+  /** The open character owns it: an active one gets a "Użyj" button (pays the cost, campaign cooldown). */
+  usable?: boolean;
 }
 
 const FIELD_ICONS: Record<Exclude<SideField, "cost">, LucideIcon> = {
@@ -103,38 +121,53 @@ const resolvePlain = (value: string, values: FormulaValues | null) => {
   };
 };
 
-/** Success chance as an orange percentage; hover shows how it is built. "Pewne" shows nothing. */
+/** Success chance as an accent percentage (info tone when a combat bonus is in it); hover shows how it is built. "Pewne" shows nothing. */
 function SpellChance({
   stat,
   chanceBonuses,
+  notCounted = [],
   values,
 }: {
   stat?: AbilityTextStat;
   chanceBonuses?: readonly ChanceBonus[];
+  notCounted?: readonly NotCountedNote[];
   values: FormulaValues | null;
 }) {
-  if (!stat) return <span className={s.noRoll}>bez rzutu</span>;
+  if (!stat)
+    return (
+      <span className={s.chanceLine}>
+        <span className={s.noRoll}>bez rzutu</span>
+        <NotCounted notes={notCounted} />
+      </span>
+    );
   const raw = stat.value.trim();
   const seg = values
     ? resolveChance(raw, values, chanceBonuses).find(
         (part): part is Formula => part.type === "formula",
       )
     : undefined;
-  if (!seg && /^pewn/i.test(raw)) return null;
+  if (!seg && /^pewn/i.test(raw))
+    return notCounted.length ? <NotCounted notes={notCounted} /> : null;
   const number = seg ? seg.result : raw;
   const isNumber = /^-?\d+([,.]\d+)?$/.test(number);
   return (
-    <Tooltip
-      kicker="Szansa na sukces"
-      {...(seg
-        ? { content: <FormulaBreakdown segment={seg} /> }
-        : { title: raw })}
-    >
-      <span className={cx(s.chance, !isNumber && s.chanceText)}>
-        {number}
-        {isNumber ? <small>%</small> : null}
-      </span>
-    </Tooltip>
+    <span className={s.chanceLine}>
+      <Tooltip
+        kicker="Szansa na sukces"
+        {...(seg
+          ? { content: <FormulaBreakdown segment={seg} /> }
+          : { title: raw })}
+      >
+        <span
+          className={cx(s.chance, !isNumber && s.chanceText)}
+          data-combat={(seg && hasCombatTerm(seg)) || undefined}
+        >
+          {number}
+          {isNumber ? <small>%</small> : null}
+        </span>
+      </Tooltip>
+      <NotCounted notes={notCounted} />
+    </span>
   );
 }
 
@@ -307,6 +340,7 @@ export function AbilityCard({
   readOnly = false,
   noteEditable = false,
   values: valuesOverride,
+  usable = false,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
@@ -327,6 +361,24 @@ export function AbilityCard({
   const isBattle = variant === "battle";
   const isPhone = useMediaQuery("(max-width: 640px)");
   const isSpell = !ability.isPassive || hasSpellStats(stats);
+  const activeEffect = useCharacterStore((state) =>
+    ability.abilityId
+      ? state.character.battle.active.find(
+          (effect) => effect.entryId === ability.abilityId,
+        )
+      : undefined,
+  );
+  const activeLeft = activeEffect ? effectLeftText(activeEffect) : undefined;
+  const useSpec = useMemo(
+    () => (usable ? abilityUseSpec(ability, derived?.mechanics) : null),
+    [usable, ability, derived?.mechanics],
+  );
+  const fight = useFightLink();
+  const manual = useManualTriggers(
+    usable && ability.abilityId ? [ability.abilityId] : [],
+    "card",
+    Boolean(fight),
+  );
   const handleEdit = useCallback(() => {
     onEdit?.(abilityIndex);
   }, [abilityIndex, onEdit]);
@@ -405,9 +457,21 @@ export function AbilityCard({
             ) : null}
           </h4>
           <span className={s.sub}>
+            {activeEffect ? (
+              <Tooltip
+                label={`Działa${activeLeft ? `: jeszcze ${activeLeft}` : " do zakończenia"}`}
+              >
+                {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard */}
+                <span className={s.activeMark} tabIndex={0}>
+                  aktywna
+                </span>
+              </Tooltip>
+            ) : null}
+            {activeEffect && (stats.type || kind) ? " · " : null}
             {stats.type ? <AbilityTypeTags value={stats.type.value} /> : null}
             {stats.type && kind ? " · " : null}
             {kind}
+            {isSpell ? null : <NotCounted notes={derived?.notCounted ?? []} />}
             {derived?.legacy ? (
               <Tooltip label="Zdolność z dawnego zapisu: podręcznik jej nie przyznaje, a nie została wykupiona.">
                 <span className={s.legacy}> · z dawnego zapisu</span>
@@ -415,13 +479,18 @@ export function AbilityCard({
             ) : null}
           </span>
         </div>
-        {actions.length ? (
-          <Group gap={2} wrap="nowrap">
+        {actions.length || useSpec ? (
+          <Group gap={2} wrap="nowrap" className={s.actions}>
             {actions}
+            {useSpec ? <AbilityUse spec={useSpec} className={s.use} /> : null}
           </Group>
         ) : null}
       </header>
       {derived?.lostBy ? <LostNotice sources={derived.lostBy} /> : null}
+      <ManualTriggerButtons
+        views={manual}
+        onFire={(view, pick) => fireManualTrigger(view, Boolean(fight), pick)}
+      />
 
       {prose || tables ? (
         <AbilityProse
@@ -477,6 +546,7 @@ export function AbilityCard({
         <SpellChance
           stat={stats.chance}
           chanceBonuses={derived?.chanceBonuses}
+          notCounted={derived?.notCounted}
           values={values}
         />
         <SideFacts side={stats.side} values={values} />

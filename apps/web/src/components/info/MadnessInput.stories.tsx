@@ -4,16 +4,24 @@ import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { MadnessField, MadnessMeter } from "./MadnessInput";
 
-function MadnessTile({ initial }: { initial: number }) {
+function MadnessTile({
+  initial,
+  threshold,
+}: {
+  initial: number;
+  threshold?: number;
+}) {
   const [value, setValue] = useState(initial);
   return (
     <UiTile
       title="Szaleństwo i Obłęd"
       titleIcon={<Sparkles size={18} />}
-      rightSection={<MadnessField value={value} onChange={setValue} />}
+      rightSection={
+        <MadnessField value={value} onChange={setValue} threshold={threshold} />
+      }
     >
       <Stack gap="md">
-        <MadnessMeter value={value} />
+        <MadnessMeter value={value} threshold={threshold} />
         <SimpleGrid minColWidth={240}>
           <TextPad
             label="Fobie"
@@ -48,6 +56,11 @@ export const Mania: Story = { args: { initial: 40 } };
 export const TwoManias: Story = { args: { initial: 70 } };
 /** Past the threshold: Obłęd penalty and the extra d100 badge appear. */
 export const Insane: Story = { args: { initial: 112 } };
+
+/** Próg Obłędu raised to 125 by a grant (Przegniły Umysł): 112 is not insane yet. */
+export const RaisedThreshold: Story = {
+  args: { initial: 112, threshold: 125 },
+};
 
 /** Header stepper on a phone-width tile. */
 export const Narrow: Story = {

@@ -17,7 +17,7 @@ Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaig
 - Handbook data comes from `@wrpg/handbook` (`CONTENT_FILES` and the catalog `packages/handbook/src/catalog.ts` computes at import: `HANDBOOK_ENTRIES`, `HANDBOOK_GRANTS`, `ENGINE_ABILITY_INDEX`, `ABILITY_TEXT_INDEX`, `SEARCH_ALIASES`), loaded eagerly everywhere (sheet, wizard, wiki); no JSON rule data, no dynamic imports of handbook data.
 - Wiki code: `apps/web/src/wiki`. Its indexes are built once at import: `wiki/lib/handbookIndex.ts` (full entries) and `wiki/lib/wikiIndex.ts` (listing summaries).
 - Handbook text links: `[[visible text|kind:entry_id]]` for manual wiki links (inflections, unquoted terms); see `packages/handbook/FORMAT.md` › Entry links. Parser: `packages/handbook/src/links.ts`.
-- Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`. The top bar shows only the place you are in (`AppTopBar`); every other place is in `AppMenu`. A player's fight follows them on every page in the `TurnDock` (`campaign/components/TurnDock.tsx`: whose turn, round, order, end turn); battle mode keeps only their own statuses (`FightPanel.tsx`). The table tools ("Helpery") are a top bar popover on the sheet (`components/helpers/HelpersButton.tsx`).
+- Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`. The top bar shows only the place you are in (`AppTopBar`); every other place is in `AppMenu`. A player's fight follows them on every page in the `TurnDock` (`campaign/components/TurnDock.tsx`: whose turn, round, order, turn time, end turn); battle mode keeps only their own statuses (`FightPanel.tsx`). The table tools ("Helpery") are a top bar popover on the sheet (`components/helpers/HelpersButton.tsx`).
 
 ## Non-obvious invariants (keep)
 - The sheet is derived at runtime by `src/domain/engine`; saves hold only player choices, never derived values. Keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
@@ -74,7 +74,7 @@ Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaig
 - Flows (saves, creation, level-up, buy book, alchemy, cloud): `*.flow.test.tsx` in vitest, run by `pnpm test`. They mount the whole app in happy-dom with `src/test/renderApp.tsx` (`openApp` again = reload). New flow tests go here.
 - `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`) is only for what needs a real browser: layout, scrolling, drag, hover, chunk loading. `campaign.spec.ts` runs several players against the real API (`apps/api/e2e/server.ts`); set `E2E_PORT` when another worktree uses port 5197.
 - Changing the save format: bump `SAVE_VERSION`; the API refuses (409) saves whose `character.schemaVersion` is older than the stored one and keeps replaced saves in `character_versions` (`apps/api/src/db.ts`).
-- Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
+- Save migration: `domain/save/migrateLegacySave.ts` upgrades saves older than the current version. The app ships as one bundle (no lazy chunks, `vite.config.ts`); don't reintroduce dynamic imports.
 
 ## Deployment
 - `main` auto-deploys to production (Dokploy): whatever lands there goes live.

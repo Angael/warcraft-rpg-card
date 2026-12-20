@@ -24,6 +24,28 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Astrologia”",
         "4 inne zdolności z księgi Odnowienia",
       ],
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { minutes: 10 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Możesz porozumiewać się z pobliskimi roślinami.",
+            },
+          ],
+        },
+      },
+      mechanicsCurated: {
+        cost: [],
+        castTime: {
+          minutes: 1,
+        },
+        cooldown: {
+          every: 1,
+          unit: "hour",
+        },
+      },
       requirementRules: [
         [
           {
@@ -43,6 +65,7 @@ const data: SchoolFile = {
       name: "Gwałtowny wzrost",
       page: 325,
       text: "Pobudzasz tkanki celu do szybszej regeneracji. Przywracasz sojusznikowi punkty Życia. Użyte na roślinach powoduje jej szybsze dojrzewanie. Im większa roślina, tym więcej użyć potrzeba do osiągnięcia widocznych efektów. Użyte na starszych roślinach przywraca im część sił witalnych.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -74,6 +97,14 @@ const data: SchoolFile = {
       name: "Orzeźwienie",
       page: 325,
       text: "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Możesz użyć obok innej zdolności w tej samej turze, tylko na sojuszniku.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -109,6 +140,7 @@ const data: SchoolFile = {
       name: "Dar Natury",
       page: 325,
       text: "Natura udziela celowi swoją oczyszczającą moc. Zdejmujesz z celu jeden (wybrany) negatywny efekt magiczny, klątwę, obrażenia w czasie lub chorobę.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -135,6 +167,7 @@ const data: SchoolFile = {
       name: "Uzdrawiający Dotyk",
       page: 325,
       text: "Używasz mocy życia, by przywrócić sojusznikowi punkty Życia przy kontakcie. Użyte na Nieumarłym, zamiast tego zada obrażenia.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -162,6 +195,20 @@ const data: SchoolFile = {
       name: "Sadzonki",
       page: 325,
       text: "Przywołujesz 3 Sadzonki na wybranych polach w zasięgu. Rozpoczynają one jako nieaktywne i na początku każdej tury Druida mają szansę obudzić się. Kiedy Sadzonki obudzą się na początku tury Druida, mogą wykonywać swoje akcje od razu po tym, jak Druid wykona swoje. [Po użyciu tej zdolności, możesz za kolejne 0,5 tury ponowić rzucanie „Sadzonek” mimo, że są to akcje tego samego typu.]",
+      combat: {
+        pending: [
+          {
+            need: "summon",
+            note: "3 nieaktywne Sadzonki z szansą przebudzenia na początku każdej tury Druida.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Możesz powtórzyć przywołanie za kolejne 0,5 tury.",
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -197,6 +244,7 @@ const data: SchoolFile = {
       name: "Żywe korzenie",
       page: 326,
       text: "Przywołujesz korzenie, które zadają obrażenia [[prawdziwe|keyword:prawdziwe]] i spowalniają wroga.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -228,6 +276,7 @@ const data: SchoolFile = {
       name: "Oplątujące korzenie",
       page: 326,
       text: "Z ziemi powstają korzenie, które chwytają cel.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -261,6 +310,7 @@ const data: SchoolFile = {
       circle: 1,
       activation: "aktywna",
       requirements: ["zdolność „Oplątujące korzenie”"],
+      combat: {},
       fields: {
         Typ: "[[natychmiastowe|keyword:natychmiastowe]], obszarowe (3), spętanie",
         "Czas rzucania": "1 tura",
@@ -297,6 +347,24 @@ const data: SchoolFile = {
       name: "Dar Dzikich Ostępów",
       page: 326,
       text: "Wzmacniasz wybranego sojusznika, zapewniając mu [[osłonę|keyword:oslona]] oraz zwiększając zadawane przez niego obrażenia od ataków podstawowych na okres 2 tur.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 2 },
+          target: "ally",
+          bonuses: [
+            {
+              kind: "damage",
+              scope: { kind: "basicAttack" },
+              amount: "1+1/20 STA",
+            },
+            {
+              kind: "reminder",
+              note: "Sojusznik otrzymuje też Osłonę 1d6+1/10 SPT.",
+            },
+          ],
+        },
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -329,6 +397,14 @@ const data: SchoolFile = {
       name: "Nasycenie",
       page: 326,
       text: "Na koniec tury odzyskujesz 1 punkt Energii za każde 4 punkty Energii zużyte w tej turze.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Na koniec tury odzyskujesz 1 Energii za każde 4 Energii zużyte w tej turze.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -338,6 +414,7 @@ const data: SchoolFile = {
       name: "Opieka Lasu",
       page: 326,
       text: "Akcja reakcji przeciwko potężnym zaklęciom wroga. Daje wszystkim sprzymierzeńcom w zasięgu dodatkowe punkty [[pancerza|keyword:pancerz]], które zredukują obrażenia od zaklęcia, przeciwko któremu użyta jest ta reakcja.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -346,6 +423,11 @@ const data: SchoolFile = {
         Koszt: "4 Energii",
         Zasięg: "10+1/20 SPT",
         Szansa: "UM",
+      },
+      mechanicsCurated: {
+        castTime: {
+          free: true,
+        },
       },
       mechanics: {
         cost: [
@@ -370,6 +452,7 @@ const data: SchoolFile = {
       name: "Omen Przejrzystości",
       page: 326,
       text: "Zdejmujesz z wszystkich sojuszników wokół ciebie w zasięgu 3j. jeden (wybrany) negatywny efekt magiczny, klątwę, obrażenia w czasie lub chorobę.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -404,6 +487,14 @@ const data: SchoolFile = {
       name: "Strefa Orzeźwienia",
       page: 327,
       text: "Orzeźwienie działa na wszystkich sprzymierzeńców sąsiadujących z wybranym celem.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Orzeźwienie obejmuje też wszystkich sprzymierzeńców sąsiadujących z celem.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -418,6 +509,7 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 1,
       requirements: ["zdolność „Nasionka”"],
+      combat: {},
       fields: {
         Typ: "[[pocisk|keyword:pocisk]]",
         Obrażenia: "1d10+1/10 SPT [Natura]",
@@ -455,6 +547,14 @@ const data: SchoolFile = {
       name: "Znak natury",
       page: 327,
       text: "Na początku walki wybierasz cel (nie siebie). Na koniec swojej tury, regeneruje on 1/20 SPT Życia.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Na początku walki wybierz inną istotę. Na koniec każdej twojej tury odzyskuje 1/20 SPT Życia.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 3,
@@ -465,6 +565,7 @@ const data: SchoolFile = {
       name: "Ukojenie",
       page: 327,
       text: "Wszyscy sojusznicy wokół Druida zostają uzdrowieni.",
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -493,6 +594,14 @@ const data: SchoolFile = {
       name: "Nasionka",
       page: 327,
       text: "Druid rozkłada ręce i wypuszcza dookoła nasiona przepełnione mocą natury. Może rozdzielić je na cele w zasięgu – zarówno sojuszników, jak i wrogów [można użyć na sobie]. Na raz, nie możesz nałożyć na 1 cel więcej niż 5 Nasionek. Nasionka mogą zostać „oczyszczone” ze swojego celu. Jeśli na 1 celu znajdują się przynajmniej 3 Nasionka, 3 Nasionka zostają automatycznie zużyte, by wywołać 1 z poniższych efektów [wybiera Druid]:\n- Zrośnięcie Ran – przywraca istocie 1d4+1 Życia.\n- Wrośnięcie w Ciało – zadaje istocie 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]].\n- Lotki – zwiększa zasięg ruchów celu do końca jej najbliższej tury o +1/+1/+2.\n- Zakorzenianie – wywołuje „Spętanie” celu na okres 1 tury.\n- Wyssanie Zła – wywołuje [[Oczyszczenie|keyword:oczyszczenie]] istoty z negatywnych efektów.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Na cel nałóż najwyżej 5 Nasionek naraz. Za każde 3 wybierz leczenie lub obrażenia prawdziwe 1d4+1, ruch +1/+1/+2 do końca najbliższej tury, Spętanie na 1 turę albo Oczyszczenie.",
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 1,
@@ -525,6 +634,7 @@ const data: SchoolFile = {
       name: "Krąg Życia",
       page: 327,
       text: "Tworzysz krąg z połyskującej, życiodajnej energii, uzdrawiając zarówno sojuszników jak i wrogów, o ile są istotami żywymi. Pierścień pozostaje w miejscu na kolejnej dwie tury Druida.\n\nJeśli jednostka objęta jest zdolnością w momencie rzucania lub po przekroczeniu pola pierścienia w późniejszych turach, dane pole znika, przywracając punkty życia istocie (nie Nieumarły, nie Konstrukt). Dana jednostka może zniszczyć wiele pól w jednej turze, jednak odzyskanie życia może wystąpić maksymalnie (1+1/10 Poziomu celu) razy na turę. Nieumarli nie odzyskują życia, lecz zużywają pole. Konstrukty nie oddziałują z Kręgiem Życia.",
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -563,6 +673,26 @@ const data: SchoolFile = {
       name: "Orzeźwiająca Moc Natury",
       page: 328,
       text: "Wzmacnia kolejną użytą zdolność „Orzeźwienie”. Obejmie ona swój cel jednym z poniższych efektów (w przypadku objęcia zdolnością więcej niż jednej postaci, dla wszystkich wybierany jest ten sam efekt). Efekty utrzymują się na celu do 2 tur.\n- Życiodajne Orzeźwienie – następna zdolność lecząca (rzucona przez Druida) przywróci celowi 150% punktów Życia.\n- Chłonięcie Orzeźwienia – pierwsza zdolność lecząca, jaką Druid będzie chciał wyprowadzić w cel, będzie miała czas rzucania skrócony o 0,5 tury (jeśli zdolność ma uzdrowić więcej niż jeden cel, ten efekt na nią nie wpłynie).\n- Orzeźwiający Pęd – cel będzie mógł wykonać w swojej najbliższej turze 1 darmową akcję „Ruch”.",
+      combat: {
+        effect: {
+          kind: "buff",
+          consumedBy: {
+            kind: "ability",
+            abilityId: "ability:odnowienie:orzezwienie",
+          },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Wybierz jeden efekt dla wszystkich celów na maksymalnie 2 tury. Następne leczenie Druida przywraca 150% Życia, pojedyncze leczenie trwa o 0,5 tury krócej albo cel zyskuje 1 darmowy Ruch w najbliższej turze.",
+            },
+          ],
+        },
+        ways: [
+          { id: "zyciodajne", label: "Życiodajne Orzeźwienie" },
+          { id: "chloniecie", label: "Chłonięcie Orzeźwienia" },
+          { id: "ped", label: "Orzeźwiający Pęd" },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -598,6 +728,29 @@ const data: SchoolFile = {
       name: "Odnowienie Życia",
       page: 328,
       text: "Przelewasz moc natury skupiając się na siłach życiowych, które opuściły żywe stworzenia. Zdolność ma 2 zastosowania:\n- Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać przyrócenie, Druid powinien użyć 1 Kryształu Magicznego jako katalizatora.\n- Przebudzenie natury – energia natury przywraca do życia okoliczne rośliny i zwierzęta. W zasięgu 10 j./metrów od użytkownika, wszystkie zwierzęta i rośliny których resztki organiczne się tam znajdują, wracają do życia w pełni sił. Jeśli w okolicy nie było roślin i zwierząt, miejsce porasta bujną roślinnością. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.",
+      combat: {
+        ways: [
+          {
+            id: "przywrocenie",
+            label: "Przywrócenie",
+            mechanics: { castTime: { minutes: 10 } },
+            bonuses: [
+              { kind: "reminder", note: "Pewne. Użyj 1 Kryształu Magicznego." },
+            ],
+          },
+          {
+            id: "przebudzenie",
+            label: "Przebudzenie natury",
+            mechanics: { castTime: { turns: 3 } },
+            bonuses: [
+              {
+                kind: "reminder",
+                note: "Wykonaj 3 rzuty na UM i zużyj 1 Pył Magiczny.",
+              },
+            ],
+          },
+        ],
+      },
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -606,6 +759,11 @@ const data: SchoolFile = {
         "Czas rzucania": "10 minut / 3 tury",
         Koszt: "8 Energii",
         Szansa: "pewne / 3x rzut na UM",
+      },
+      mechanicsCurated: {
+        castTime: {
+          minutes: 10,
+        },
       },
       mechanics: {
         cost: [
@@ -626,6 +784,20 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Omen Przejrzystości”, poziom: 14"],
+      combat: {
+        pending: [
+          {
+            need: "modifiesOther",
+            note: "Alternatywny Omen Przejrzystości trwa 30 minut i wymaga dodatkowo 1 Pyłu Magicznego.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Co 10 minut wykonaj rzut przeciwstawny na UM. Wygraj 2 z 3, aby usunąć większą klątwę.",
+          },
+        ],
+      },
       minLevel: 14,
       requirementRules: [
         [

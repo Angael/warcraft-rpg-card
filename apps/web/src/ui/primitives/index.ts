@@ -30,3 +30,4 @@ export * from "./Switch";
 export * from "./Segmented";
 export * from "./ChoiceList";
 export * from "./SplitButton";
+export * from "./UseButton";

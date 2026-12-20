@@ -27,6 +27,17 @@ const data: SchoolFile = {
       name: "Duchowe Transakcje",
       page: 437,
       text: "Zyskujesz dodatkowy zasób – Szczodrość Pracodawcy (SP). Możesz posiadać do 1/10 INT + 1/10 PER tego zasobu. Na początku każdego dnia odzyskujesz 1 punkt SP (jeśli INT + PER >/= 70, odzyskujesz zamiast tego 2 punkty SP).",
+      combat: {
+        counters: [
+          { id: "szczodrosc_pracodawcy", name: "Szczodrość Pracodawcy" },
+        ],
+        pending: [
+          {
+            need: "counter",
+            note: "Maksymalnie 1/10 INT + 1/10 PER SP. Na początku dnia odzyskujesz 1 SP lub 2 SP, jeśli INT + PER ≥ 70.",
+          },
+        ],
+      },
       activation: "pasywna",
       circle: 1,
     },
@@ -36,6 +47,14 @@ const data: SchoolFile = {
       name: "Obrót Kruczków Prawnych",
       page: 437,
       text: "Jeśli na koniec dnia masz przynajmniej 2 niewykorzystane Punkty Przygotowania, otrzymujesz dodatkowo 1 punkt Szczodrości Pracodawcy.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Na koniec dnia przy przynajmniej 2 niewykorzystanych Punktach Przygotowania zyskujesz 1 SP.",
+          },
+        ],
+      },
       activation: "pasywna",
       circle: 1,
     },
@@ -45,6 +64,11 @@ const data: SchoolFile = {
       name: "Umowa: Pomniejsza Zmiana Wyglądu",
       page: 438,
       text: "Osoba, która podpisała Umowę może zmienić swój wygląd na kolejne 24 godziny. Nie może zmienić rasy, ani płci. Może zmienić cechy takie jak: fryzurę, zarost, rysy twarzy, stopień umięśnienia (bez wpływu na STR czy STA), wzrost (w zakresie +/- 20 cm), wagę (w zakresie +/- 20 kg), karnacja. Przemiana nie jest Iluzją, a efektem magicznym, który pozostawia na celu aurę mrocznej magii (Cienie) w czasie działania (do wykrycia wymagane „Wyczucie Aury (3)”).",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "1 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -66,6 +90,11 @@ const data: SchoolFile = {
       name: "Umowa: Pomniejsze Wsparcie Fortuny",
       page: 438,
       text: "Istota która podpisała Umowę otrzymuje bonus +10 do wszystkich rzutów na „Targowanie” na kolejne 24 godziny. W tym okresie, może wykonać 1 przerzut testu na „Targowanie” bez kosztu Punktów Przeznaczenia.",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "1 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -87,6 +116,11 @@ const data: SchoolFile = {
       name: "Umowa: Nieczysta Tarcza",
       page: 438,
       text: "Istota która podpisała Umowę otrzymuje ochronę od najcięższych ran. Kiedy życie istoty spada do 1/3 Maksymalnych punktów Życia lub poniżej, automatycznie aktywuje się [[Osłona|keyword:oslona]] o wartości 10 punktów Życia. Efekt może aktywować się raz. Umowa działa przez 24 godziny.",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "2 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -108,6 +142,17 @@ const data: SchoolFile = {
       name: "Umowa: Obietnica Mniejszej Ochrony",
       page: 438,
       text: "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „[[Mniejsze Nieczyste Uzdrowienie|ability:ksiega_paktow:umowa_obietnica_mniejszej_ochrony_2]]”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "1 SP (Szczodrość Pracodawcy)." },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przez 24 godziny możesz używać Mniejszego Nieczystego Uzdrowienia na podpisującym.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -129,6 +174,14 @@ const data: SchoolFile = {
       name: "Mniejsze Nieczyste Uzdrowienie",
       page: 438,
       text: "Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym „[[Umowa: Obietnica Mniejszej Ochrony|ability:ksiega_paktow:umowa_obietnica_mniejszej_ochrony]]”.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Można użyć tylko na celu objętym Obietnicą Mniejszej Ochrony.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -169,6 +222,11 @@ const data: SchoolFile = {
       name: "Umowa: Mniejszy Uśmiech Losu",
       page: 438,
       text: "Istota która podpisała Umowę otrzymuje szansę, że los uśmiechnie się do niej bardziej niż zwykle. Kiedy wykonasz rzut na sukces, możesz wybrać by obniżyć wartość rzutu o 5. Efekt może wywołać trafienie krytyczne; może zanegować efekty krytycznej porażki. Efektu można użyć tylko raz, maksymalnie w ciągu kolejnych 24 godzin.",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "1 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -190,6 +248,11 @@ const data: SchoolFile = {
       name: "Umowa: Zmiana Wyglądu",
       page: 439,
       text: "Istota która podpisała Umowę może zmienić swój wygląd na kolejne 24 godziny. Może zmienić cechy takie jak: rasa, płeć, głos, fryzurę, zarost, rysy twarzy, stopień umięśnienia (bez wpływu na STR czy STA), wzrost (w zakresie +/- 50 cm), wagę (w zakresie +/- 50 kg), karnacja. Przemiana nie jest Iluzją, a efektem magicznym, który pozostawia na celu aurę mrocznej magii (Cienie) w czasie działania (do wykrycia wymagane „Wyczucie Aury (3)”).",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "3 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -211,6 +274,11 @@ const data: SchoolFile = {
       name: "Umowa: Nieskrępowanie",
       page: 439,
       text: "Istota która podpisała Umowę zyskuje siłę fizyczną i mentalną od Patrona. Przez kolejne 24 godziny, istota może próbować zdjąć z siebie efekt kontroli tłumu jako darmowa akcja/reakcja, z szansą zwiększoną o +10. Można użyć tego efektu 3 razy w ciągu trwania paktu.",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "1 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -232,6 +300,11 @@ const data: SchoolFile = {
       name: "Umowa: Ochrona Osobista",
       page: 439,
       text: "Istota która podpisała Umowę zobowiązuje się chronić Prawnika, utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci. W zamian, otrzymuje +5 do wszystkich cech, a efekty leczące rzucone przez podpisującego na Czarnoksiężnika zwiększone są 1. Jeśli podpisujący celowo skrzywdzi Czarnoksiężnika, otrzymuje większą klątwę – poza utratą bonusów, zyskuje -5 do wszystkich cech, a czas trwania Paktu wydłuża się do czasu nieokreślonego.",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "2 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -253,6 +326,11 @@ const data: SchoolFile = {
       name: "Umowa: Nieodparty czar",
       page: 439,
       text: "Istota która podpisała Umowę wydaje się wyjątkowo charyzmatyczna dla rozmówców. Pakt sprawia, że istota wydaje się swoim rozmówcom (z pierwszego wrażenia) bardziej przyjazna i godna zaufania, oraz otrzymuje bonus +5 do wszystkich umiejętności interpersonalnych (Blefowanie, Odgrywanie & Występy, Przekonywanie & Dyplomacja, Targowanie, Wiedza o Świecie, Zastraszanie & Przesłuchiwanie, Zbieranie Informacji)",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "2 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -274,6 +352,27 @@ const data: SchoolFile = {
       name: "Umowa: Nieśmiertelność",
       page: 439,
       text: "Istota która podpisała Umowę dzięki mocy Pracodawcy nagina prawa życia i śmierci. Istota po zawarciu paktu pada nieprzytomna dopiero posiadając –(1/2 poziomu) punktów Życia. Istota przestaje się starzeć i nie może umrzeć z przyczyn naturalnych. Umiera dopiero od obrażeń równych dwukrotności swojego maksymalnego Życia.",
+      combat: {
+        ways: [
+          { id: "zycie_prawnika", label: "4 maksymalnego Życia Prawnika" },
+          {
+            id: "ofiara",
+            label: "Życie innej istoty",
+            bonuses: [
+              {
+                kind: "reminder",
+                note: "Ofiara musi być inteligentną osobą posiadającą duszę.",
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "missingCost",
+            note: "Koszt 8 SP i ewentualna utrata 4 maksymalnego Życia Prawnika.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 3,
       puCost: 2,
@@ -297,6 +396,11 @@ const data: SchoolFile = {
       name: "Umowa: Uśmiech Losu",
       page: 440,
       text: "Istota która podpisała Umowę otrzymuje szansę, że los uśmiechnie się do niej bardziej niż zwykle. Kiedy wykonasz rzut na sukces, możesz wybrać by obniżyć wartość rzutu o 10. Efekt może wywołać trafienie krytyczne; może zanegować efekty krytycznej porażki. Efektu można użyć maksymalnie 3 razy, maksymalnie w ciągu kolejnych 24 godzin.",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "3 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 3,
       puCost: 1,
@@ -319,6 +423,17 @@ const data: SchoolFile = {
       name: "Umowa: Obietnica Ochrony",
       page: 440,
       text: "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „[[Mniejsze Nieczyste Uzdrowienie|ability:ksiega_paktow:umowa_obietnica_mniejszej_ochrony_2]]”, lub „[[Nieczyste Uzdrowienie|ability:ksiega_paktow:umowa_obietnica_ochrony_2]]”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "3 SP (Szczodrość Pracodawcy)." },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przez 24 godziny możesz używać obu Nieczystych Uzdrowień na podpisującym.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 3,
       puCost: 1,
@@ -341,6 +456,14 @@ const data: SchoolFile = {
       name: "Nieczyste Uzdrowienie",
       page: 440,
       text: "Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym „[[Umowa: Obietnica Ochrony|ability:ksiega_paktow:umowa_obietnica_ochrony]]”.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Można użyć tylko na celu objętym Obietnicą Ochrony.",
+          },
+        ],
+      },
       activation: "aktywna",
       circle: 3,
       fields: {
@@ -350,6 +473,11 @@ const data: SchoolFile = {
         "Czas działania": "24 godziny",
         Zasięg: "10+1/20 INT",
         Szansa: "91%",
+      },
+      mechanicsCurated: {
+        castTime: {
+          turns: 1,
+        },
       },
       mechanics: {
         cost: [
@@ -378,6 +506,11 @@ const data: SchoolFile = {
       name: "Umowa: Wzmocnienie Potęgi",
       page: 440,
       text: "Istota która podpisała Umowę staje się awatarem Pracodawcy. Wszystkie obrażenia zadawane przez istotę wzrastają o 1, jej maksymalna Energia wzrasta o 5, szansa na trafienie krytyczne wzrasta o 2, a szansa na trafienie istot przywołanych przez istotę podpisującą umowę o 5. Może otrzymać dodatkowe cechy i elementy wyglądu, zależnie od Patrona. Po upływie 24 godzin, Patron opuszcza ciało istoty, żywiąc się na stałe Życiem istoty.",
+      combat: {
+        pending: [
+          { need: "missingCost", note: "5 SP (Szczodrość Pracodawcy)." },
+        ],
+      },
       activation: "aktywna",
       circle: 3,
       puCost: 1,

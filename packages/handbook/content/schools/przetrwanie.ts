@@ -83,6 +83,9 @@ const data: SchoolFile = {
         "Czas wykonania": "15 minut",
         Szansa: "pewne",
       },
+      mechanicsCurated: {
+        cost: [],
+      },
       mechanics: {
         castTime: {
           turns: 0.5,
@@ -230,6 +233,9 @@ const data: SchoolFile = {
         "Czas wykonania": "15 minut",
         Szansa: "pewne",
       },
+      mechanicsCurated: {
+        cost: [],
+      },
       mechanics: {
         castTime: {
           turns: 0.5,
@@ -358,6 +364,9 @@ const data: SchoolFile = {
         "Czas rzucania": "0,5 tury",
         "Czas wykonania": "30 minut",
         Szansa: "pewne",
+      },
+      mechanicsCurated: {
+        cost: [],
       },
       requirementRules: [
         [

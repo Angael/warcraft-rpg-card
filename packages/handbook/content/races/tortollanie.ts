@@ -58,6 +58,46 @@ const data: RaceFile = {
       name: "Pancerna Skorupa",
       page: 35,
       text: "otrzymanie obrażeń (z rąk wroga) daje ładunek „Utwardzenia”. Po zebraniu 6 ładunków, możesz je zużyć, by zwiększyć swój [[Pancerz|keyword:pancerz]] o 1 do początku swojej następnej tury. Ładunki resetują się po 10-minutowym okresie bez walki.",
+      combat: {
+        counters: [{ id: "utwardzenie", name: "Utwardzenie" }],
+        triggers: [
+          {
+            on: "damageTaken",
+            when: [
+              {
+                kind: "judged",
+                note: "Zyskaj 1 ładunek Utwardzenia, jeśli obrażenia zadał wróg.",
+              },
+            ],
+            gain: [{ pool: { counter: "utwardzenie" }, amount: 1 }],
+          },
+          {
+            on: "manual",
+            label: "Zużyj 6 Utwardzenia",
+            when: [
+              {
+                kind: "poolAtLeast",
+                pool: { counter: "utwardzenie" },
+                amount: 6,
+              },
+            ],
+            gain: [{ pool: { counter: "utwardzenie" }, amount: -6 }],
+            startsEffect: true,
+          },
+        ],
+        effect: {
+          kind: "buff",
+          bonuses: [{ kind: "stat", grant: { kind: "armor", amount: 1 } }],
+          noManualExit: true,
+          triggers: [{ on: "turnStart", endsEffect: true }],
+        },
+        passive: [
+          {
+            kind: "reminder",
+            note: "Ładunki Utwardzenia zerują się po 10 minutach bez walki.",
+          },
+        ],
+      },
     },
     {
       id: "ability:tortollanie:mistrzowie_zwojow",
@@ -65,6 +105,21 @@ const data: RaceFile = {
       name: "Mistrzowie zwojów",
       page: 35,
       text: "Tortollanin zyskuje dostęp do unikatowej Księgi Inskrypcji. Może wybrać za darmo 2 zwoje 1 Kręgu.",
+      combat: {
+        pending: [
+          { need: "passive", note: "Wybór 2 darmowych zwojów Kręgu I." },
+        ],
+      },
+      grants: [
+        {
+          kind: "schoolAccess",
+          schoolId: "abilitySchool:ksiega_inskrypcji_krag_i",
+        },
+        {
+          kind: "schoolAccess",
+          schoolId: "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
+        },
+      ],
     },
     {
       id: "ability:tortollanie:zolw_dotarl_do_wody",
@@ -72,6 +127,7 @@ const data: RaceFile = {
       name: "Żółw dotarł do wody!",
       page: 35,
       text: "Tortollanie mogą oddychać pod wodą. Czują się w niej jak w domu. Otrzymują umiejętność „Pływanie (2)”.",
+      combat: {},
       grants: [
         {
           kind: "skillRank",

@@ -1,6 +1,6 @@
 /**
  * Why: draws the toasts from `showToast` in the top right corner, above everything else. The timer stops while the
- * pointer or focus is on a toast, so it can be read to the end.
+ * pointer or focus is on a toast, so it can be read to the end. A toast may carry actions such as "Cofnij".
  * Use in: mounted once in App. To report something call `showToast`.
  */
 import { X } from "lucide-react";
@@ -10,7 +10,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { IconButton } from "./Surface";
+import { Button, IconButton } from "./Surface";
 import s from "./Toaster.module.css";
 import { toneVar } from "./styleProps";
 import {
@@ -43,7 +43,37 @@ function ToastCard({ toast }: { toast: Toast }) {
         {toast.message ? (
           <div className={s.message}>{toast.message}</div>
         ) : null}
+        {toast.actions?.length ? (
+          <div className={s.actions}>
+            {toast.actions.map(({ label, onClick }) => (
+              <Button
+                key={label}
+                variant="light"
+                size="xs"
+                onClick={() => {
+                  closeToast(toast.id);
+                  onClick();
+                }}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        ) : null}
       </div>
+      {toast.action ? (
+        <Button
+          variant="light"
+          size="xs"
+          className={s.action}
+          onClick={() => {
+            closeToast(toast.id);
+            toast.action?.onClick();
+          }}
+        >
+          {toast.action.label}
+        </Button>
+      ) : null}
       <IconButton
         tooltip={null}
         aria-label="Zamknij powiadomienie"

@@ -1,3 +1,4 @@
+import { createMockCharacter } from "@/storybook/mockCharacter";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CampaignView } from "@wrpg/campaign";
 import { useState } from "react";
@@ -46,13 +47,40 @@ const withCrowd = (activeId: string): CampaignView => {
   };
 };
 
+const FRIEND_ID = "character:2:jaina";
+
+/** Another player's character with a stance on, a timed buff and a counter, so its queue row shows them. */
+const withEffects = (): CampaignView => {
+  const view = withCrowd(MOCK_NPC.id);
+  return {
+    ...view,
+    state: {
+      ...view.state,
+      participants: [
+        ...view.state.participants,
+        { ...MOCK_CHARACTER_PARTICIPANT, id: FRIEND_ID, statuses: [] },
+      ],
+    },
+  };
+};
+const friend = createMockCharacter();
+friend.name = "Jaina";
+friend.battle = {
+  ...friend.battle,
+  active: [
+    { entryId: "ability:orez:stan_bitewny" },
+    { entryId: "ability:cien:slowo_cienia_pustka", turnsLeft: 2 },
+  ],
+  counters: { "ability:cien:slowo_cienia_pustka#pustka": 1 },
+};
+
 const meta = {
   title: "Composites/Campaign/TurnDock",
   component: TurnDockView,
   parameters: { layout: "fullscreen" },
   args: {
     view: withCrowd(MOCK_CHARACTER_ID),
-    me: MOCK_CHARACTER_PARTICIPANT,
+    me: { ...MOCK_CHARACTER_PARTICIPANT, turnSpent: 0.5 },
     characters: {},
     onSend: async () => true,
     open: false,
@@ -74,7 +102,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The player's turn: accent glow and "Zakończ turę". */
+/** The player's turn: accent glow, the turn time and "Zakończ turę". */
 export const MyTurn: Story = {};
 /** The player's turn with the order of play unfolded above the bar. */
 export const MyTurnExpanded: Story = { args: { open: true } };
@@ -89,5 +117,19 @@ export const Phone: Story = {
 };
 export const PhoneExpanded: Story = {
   args: { open: true },
+  parameters: { viewport: { defaultViewport: "mobile1" } },
+};
+/** Another player's own effects and counters in their queue row, under the statuses. */
+export const OthersEffects: Story = {
+  args: {
+    view: withEffects(),
+    open: true,
+    characters: {
+      [FRIEND_ID]: { savedAt: "2026-12-12T08:00:00Z", character: friend },
+    },
+  },
+};
+export const OthersEffectsPhone: Story = {
+  args: OthersEffects.args,
   parameters: { viewport: { defaultViewport: "mobile1" } },
 };

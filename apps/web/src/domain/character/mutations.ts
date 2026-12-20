@@ -24,6 +24,7 @@ export {
   removeArmor,
   removeItem,
   removeWeapon,
+  setAttackWeapon,
   updateArmor,
   updateCurrency,
   updateInventoryNotes,
@@ -31,6 +32,7 @@ export {
   updateWeapon,
 } from "@/domain/character/mutations/equipment";
 export {
+  adjustResources,
   isCustomOtherResource,
   refillRaisedDestiny,
   setSkillRank,

@@ -68,6 +68,14 @@ const data: SchoolFile = {
         Koszt: "3 Energia",
         Szansa: "UM",
       },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
+      },
       mechanics: {
         range: {
           base: 5,
@@ -373,6 +381,9 @@ const data: SchoolFile = {
         Typ: "stan",
         "Czas rzucania": "0,5 tury",
         Szansa: "pewne",
+      },
+      mechanicsCurated: {
+        cost: [],
       },
       mechanics: {
         castTime: {

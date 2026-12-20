@@ -1,11 +1,12 @@
-import { sourceLabel } from "@/domain/engine/characterDerived";
 /**
  * Why: builds the calculation tooltips for skills (where the rank comes from, what adds to the bonus)
  * as Breakdown rows with readable source names ("Klasa: Druid"), so no screen shows raw engine terms.
  * Use in: the skill popover (SkillList).
  */
+import type { ReactionChance } from "@/domain/combat/combatChance";
+import { sourceLabel } from "@/domain/engine/characterDerived";
 import type { DerivedSkill } from "@/domain/engine/derive";
-import { Breakdown, type BreakdownRow } from "@/ui";
+import { Breakdown, type BreakdownRow, Text } from "@/ui";
 import type { ReactNode } from "react";
 
 const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));
@@ -49,6 +50,7 @@ export function SkillBonusBreakdown({
   labels,
   total,
   chanceFrom,
+  combat,
 }: {
   title: ReactNode;
   skill: DerivedSkill;
@@ -60,6 +62,8 @@ export function SkillBonusBreakdown({
     stats: Array<{ stat: string; value: number }>;
     battle: boolean;
   };
+  /** Combat bonuses of a reaction skill: rows in the info tone, added to the chance. */
+  combat?: ReactionChance;
 }) {
   const fmt = (n: number) => String(Math.floor(n * 10) / 10);
   const chanceRows: BreakdownRow[] = chanceFrom
@@ -84,6 +88,18 @@ export function SkillBonusBreakdown({
       label: sourceLabel(part.sourceId, labels),
       value: signed(part.amount),
     })),
+    ...(combat?.bonuses ?? []).map((part) => ({
+      label: (
+        <Text as="span" color="info">
+          {part.label}
+        </Text>
+      ),
+      value: (
+        <Text as="span" color="info">
+          {signed(part.amount)}
+        </Text>
+      ),
+    })),
   ];
   return (
     <Breakdown
@@ -94,7 +110,7 @@ export function SkillBonusBreakdown({
         (chanceFrom
           ? {
               label: "Szansa",
-              value: `${skill.chances.join(" / ")}%`,
+              value: `${(combat?.chances ?? skill.chances).join(" / ")}%`,
             }
           : { label: "Premia", value: signed(skill.bonus) })
       }

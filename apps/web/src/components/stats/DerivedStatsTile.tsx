@@ -2,19 +2,24 @@
  * Why: every number the rules compute from characteristics, skills and armour (defence, reactions, movement,
  * range) in one dense reference block. Nothing here is editable, so nothing here looks like a field: label,
  * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
+ * Reactions add the combat bonuses that cover them (info tone, `domain/combat/combatChance`).
  * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
  */
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
+import { NotCounted } from "@/components/shared/NotCounted";
 import {
   characterArmor,
+  characterCourage,
+  characterJumps,
+  characterMagicResistance,
   characterSpeed,
 } from "@/domain/character/combatSummary";
-import { deriveCharacter } from "@/domain/engine/characterDerived";
 import {
-  calculateCourage,
-  calculateShotRange,
-  calculateThrowRange,
-} from "@/lib/calculations";
+  type NotCountedNote,
+  reactionChance,
+} from "@/domain/combat/combatChance";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { type StatBreakdown, statBreakdowns } from "@/lib/statBreakdowns";
@@ -31,6 +36,9 @@ type StatLine = {
   unit?: string;
   breakdown: StatBreakdown;
   hint?: string;
+  /** A combat bonus is in the value (info tone). */
+  combat?: boolean;
+  notCounted?: readonly NotCountedNote[];
 };
 
 export function DerivedStats({ character }: { character: Character }) {
@@ -38,6 +46,7 @@ export function DerivedStats({ character }: { character: Character }) {
   const { characteristics, movement, skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
+  const jumps = characterJumps(character);
 
   const groups: { title: string; icon: ReactNode; lines: StatLine[] }[] = [
     {
@@ -58,12 +67,15 @@ export function DerivedStats({ character }: { character: Character }) {
         },
         {
           label: "Odwaga",
-          value: calculateCourage(
-            character.experience.level,
-            characteristics.SPT.total,
-          ),
+          value: characterCourage(character),
           breakdown: explained.courage,
           hint: GAME_TOOLTIPS.odwaga,
+        },
+        {
+          label: "Odporność na Magię",
+          value: characterMagicResistance(character),
+          breakdown: explained.magicResistance,
+          hint: GAME_TOOLTIPS.odpornoscNaMagie,
         },
       ],
     },
@@ -77,13 +89,18 @@ export function DerivedStats({ character }: { character: Character }) {
           ["Koncentracja", "skill:koncentracja", "focus"],
           ["Wytrzymałość", "skill:wytrzymalosc", "endurance"],
         ] as const
-      ).map(([label, key, stat]) => ({
-        label,
-        value: derived.skills[key]?.chances[0] ?? 0,
-        unit: "%",
-        breakdown: explained[stat],
-        hint: GAME_TOOLTIPS[key],
-      })),
+      ).map(([label, key, stat]) => {
+        const chance = reactionChance(derived, key);
+        return {
+          label,
+          value: chance.chances[0] ?? 0,
+          unit: "%",
+          breakdown: explained[stat],
+          hint: GAME_TOOLTIPS[key],
+          combat: chance.bonuses.length > 0,
+          notCounted: chance.notCounted,
+        };
+      }),
     },
     {
       title: "Ruch",
@@ -109,6 +126,20 @@ export function DerivedStats({ character }: { character: Character }) {
           unit: "j",
           breakdown: explained.run,
           hint: GAME_TOOLTIPS.bieg,
+        },
+        {
+          label: "Skok w dal",
+          value: jumps.long,
+          unit: "j",
+          breakdown: explained.longJump,
+          hint: "Z rozbiegiem co najmniej 3 j.; bez niego połowa, w dół.",
+        },
+        {
+          label: "Skok wzwyż",
+          value: jumps.high,
+          unit: "j",
+          breakdown: explained.highJump,
+          hint: "Z rozpędem co najmniej 2 j.; bez niego połowa, w dół.",
         },
       ],
     },
@@ -157,9 +188,12 @@ export function DerivedStats({ character }: { character: Character }) {
                   {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard */}
                   <div className={s.line} tabIndex={0}>
                     <dt>{line.label}</dt>
-                    <dd>
+                    <dd data-combat={line.combat || undefined}>
                       {line.value}
                       {line.unit ? <small>{line.unit}</small> : null}
+                      {line.notCounted?.length ? (
+                        <NotCounted notes={line.notCounted} />
+                      ) : null}
                     </dd>
                   </div>
                 </Tooltip>

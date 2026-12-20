@@ -4,6 +4,7 @@
  * Use in: the XP award screen (XpAward) and the GM's award dialog (preview per character).
  * Keep out: sending the award (the API adds it to the save) and anything visual.
  */
+import { experienceRateBonus } from "@/domain/character/combatSummary";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import {
   applyExperienceCoefficient,
@@ -36,11 +37,12 @@ export const formatXp = (xp: number) => String(Number(xp.toFixed(1)));
 export const xpGainOf = (character: Character, raw: number): XpGain => {
   const int = deriveCharacter(character).characteristics.INT.total;
   const { level, currentXP } = character.experience;
-  const gained = applyExperienceCoefficient(raw, int);
+  const bonus = experienceRateBonus(character);
+  const gained = applyExperienceCoefficient(raw, int, bonus);
   const after = calculateLevelUps(level, currentXP, gained);
   return {
     raw,
-    coefficient: calculateExperienceCoefficient(int),
+    coefficient: calculateExperienceCoefficient(int, bonus),
     gained,
     fromLevel: level,
     toLevel: after.newLevel,

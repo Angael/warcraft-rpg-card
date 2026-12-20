@@ -20,6 +20,9 @@ importers:
       '@wrpg/campaign':
         specifier: workspace:*
         version: link:../../packages/campaign
+      '@wrpg/handbook':
+        specifier: workspace:*
+        version: link:../../packages/handbook
       hono:
         specifier: ^5.0.0
         version: 5.0.0
@@ -162,6 +165,10 @@ importers:
         version: 5.1.2(@types/node@24.10.13)(happy-dom@21.0.4)(vite@8.4.0(@types/node@24.10.13)(esbuild@0.27.3)(jiti@2.6.1)(sugarss@5.0.1(postcss@8.5.34)))
 
   packages/campaign:
+    dependencies:
+      '@wrpg/handbook':
+        specifier: workspace:*
+        version: link:../handbook
     devDependencies:
       '@types/node':
         specifier: ^24.10.1

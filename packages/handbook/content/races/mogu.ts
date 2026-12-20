@@ -70,6 +70,14 @@ const data: RaceFile = {
       name: "Dziedzictwo Tytanów",
       page: 39,
       text: "za każdy przedmiot magiczny, z którego w danej chwili korzysta Mogu, jego Duch (SPT) wzrasta o 1. Dodatkowo, otrzymuje bonus o wartości 1 Odporności na Magię, jeśli cały jego ekwipunek składa się z przedmiotów magicznych.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "+1 SPT za każdy używany przedmiot magiczny oraz +1 Odporności na Magię, jeśli cały ekwipunek jest magiczny.",
+          },
+        ],
+      },
     },
     {
       id: "ability:mogu:potega_krola_grzmotu",
@@ -77,6 +85,59 @@ const data: RaceFile = {
       name: "Potęga Króla Grzmotu",
       page: 39,
       text: "za każdym razem, kiedy zadajesz wrogowi obrażenia [nie obrażenia w czasie], zyskujesz 1 ładunek „Grzmotu”. Po zebraniu 5 ładunków, możesz przywrócić sobie 1d4 Energii i sprawić, by kolejny trafiony atak podstawowy, strzał podstawowy lub pocisk użyty w tej turze zadały obrażenia zwiększone o 1/15 SPT. Ładunki resetują się każdego dnia.",
+      combat: {
+        counters: [{ id: "grzmot", name: "Grzmot", resetOn: "dayStart" }],
+        triggers: [
+          {
+            on: "hit",
+            gain: [{ pool: { counter: "grzmot" }, amount: 1 }],
+            when: [
+              {
+                kind: "judged",
+                note: "Zyskaj 1 ładunek Grzmotu za obrażenia zadane wrogowi, z wyłączeniem obrażeń w czasie.",
+              },
+            ],
+          },
+        ],
+        effect: {
+          kind: "buff",
+          duration: { turns: 1 },
+          bonuses: [
+            {
+              kind: "damage",
+              scope: { kind: "basicAttack" },
+              amount: "1/15 SPT",
+            },
+            {
+              kind: "damage",
+              scope: { kind: "basicShot" },
+              amount: "1/15 SPT",
+            },
+            {
+              kind: "damage",
+              scope: { kind: "abilityType", type: "pocisk" },
+              amount: "1/15 SPT",
+            },
+          ],
+          noManualExit: true,
+          triggers: [
+            { on: "hit", scope: { kind: "basicAttack" }, endsEffect: true },
+            { on: "hit", scope: { kind: "basicShot" }, endsEffect: true },
+            {
+              on: "hit",
+              scope: { kind: "abilityType", type: "pocisk" },
+              endsEffect: true,
+            },
+          ],
+        },
+        pending: [
+          {
+            need: "counter",
+            note: "Użycie wymaga zebrania 5 ładunków Grzmotu.",
+          },
+          { need: "trigger", note: "Przy użyciu odzyskujesz 1d4 Energii." },
+        ],
+      },
     },
   ],
   origins: [],

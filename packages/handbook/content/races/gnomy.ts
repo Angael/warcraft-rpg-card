@@ -53,6 +53,53 @@ const data: RaceFile = {
       name: "Mistrzowie Ucieczki",
       page: 23,
       text: "Gnom może zużyć 2 punkty Energii / Gniewu i 1 Kondycji, by w tej turze nie wywoływać ataków okazji.",
+      combat: {
+        effect: {
+          kind: "buff",
+          duration: { turns: 1 },
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "W tej turze nie wywołujesz ataków okazji.",
+            },
+          ],
+          noManualExit: true,
+        },
+        ways: [
+          {
+            id: "energia",
+            label: "Energia",
+            mechanics: {
+              cost: [
+                { resource: "energy", amount: 2 },
+                { resource: "stamina", amount: 1 },
+              ],
+            },
+          },
+          {
+            id: "gniew",
+            label: "Gniew",
+            mechanics: {
+              cost: [
+                { resource: "rage", amount: 2 },
+                { resource: "stamina", amount: 1 },
+              ],
+            },
+          },
+        ],
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 2,
+          },
+          {
+            resource: "stamina",
+            amount: 1,
+          },
+        ],
+      },
     },
     {
       id: "ability:gnomy:inzynieria_gnomow",
@@ -60,6 +107,7 @@ const data: RaceFile = {
       name: "Inżynieria Gnomów",
       page: 23,
       text: "zyskujesz dostęp do Księgi Technologii. Otrzymujesz za darmo zdolność „Majster” oraz 3 PU do wydania na projekty z tejże Księgi.",
+      combat: {},
       grants: [
         {
           kind: "schoolAccess",
@@ -118,12 +166,14 @@ const data: RaceFile = {
           name: "Błyskotliwość",
           page: 23,
           text: "zwiększa Współczynnik Doświadczenia o 10%. Gnom rozpoczyna z dodatkowym Punktem Umiejętności.",
+          combat: {},
           grants: [
             {
               kind: "points",
               pool: "generalPu",
               amount: 1,
             },
+            { kind: "derivedStat", stat: "experienceRate", amount: 10 },
           ],
         },
         {
@@ -132,6 +182,7 @@ const data: RaceFile = {
           name: "Spełniony Geniusz",
           page: 23,
           text: "po osiągnięciu poziomu 20-tego, Gnom otrzymuje 1 dodatkowy PU, a jego Inteligencja (INT) i Charyzma (CHA) rosną o 2.",
+          combat: {},
           grants: [
             {
               kind: "points",
@@ -205,6 +256,18 @@ const data: RaceFile = {
           name: "Analiza Bitewna",
           page: 23,
           text: "jako darmową akcję możesz rozpocząć skanowanie wybranego celu. Możesz skanować na raz tylko jeden cel. Przez cały ten czas musisz widzieć cel. Po upływie 5 tur [30 sekund] szansa na sukces wszystkich akcji ofensywnych wymierzonych w ten cel wzrasta o 5, a zadawane mu obrażenia rosną o 1. Możesz wtedy zacząć skanować kolejny cel. Analiza celu utrzymuje się 10 minut. Możesz mieć zeskanowane na raz do 3 istot.\n\nJeśli zeskanowany cel wejdzie w Ukrycie, nadal możesz go atakować, jednak z karą -20 na sukces. Dodatkowo, wszelkie testy na „Spostrzegawczość” lub „Przeszukiwanie” wobec zeskanowanego celu mają szanse na sukcez zwiększoną o 15.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Skanuj 1 widoczny cel przez 5 tur (30 sekund). Analiza trwa 10 minut, jednocześnie do 3 istot.",
+              },
+              {
+                kind: "reminder",
+                note: "Wobec zeskanowanego celu: +5 do akcji ofensywnych, +1 do zadawanych obrażeń oraz +15 do Spostrzegawczości lub Przeszukiwania. Jeśli cel jest w Ukryciu, nadal możesz go atakować z karą -20 do sukcesu.",
+              },
+            ],
+          },
           fields: {
             "Czas rzucania": "darmowe",
           },

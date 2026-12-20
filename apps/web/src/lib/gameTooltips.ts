@@ -61,6 +61,7 @@ export const GAME_TOOLTIPS = {
   kondycja: ruleText("keyword:kondycja"),
   obciazenie: ruleText("keyword:obciazenie"),
   odwaga: ruleText("keyword:odwaga"),
+  odpornoscNaMagie: ruleText("keyword:odpornosc_na_magie"),
 
   "skill:parada": ruleText("skill:parada"),
   "skill:unik": ruleText("skill:unik"),

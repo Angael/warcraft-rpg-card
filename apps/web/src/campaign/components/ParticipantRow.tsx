@@ -1,6 +1,6 @@
 /**
  * Why: one character or creature of a campaign as a Warcraft unit frame: the portrait, then its name over its
- * resources; next to it the statuses and, for the GM, a free private note. Initiative shows only outside combat,
+ * resources; next to it the statuses, a character's own effects and counters (CombatEffectMarks) and, for the GM, a free private note. Initiative shows only outside combat,
  * where it sorts the order; in combat the order itself says it. The GM edits on it what changes during play, a
  * player only the initiative of their own character.
  * On the right is only what a fight needs every minute: give the turn, or (behind the GM's screen) show to the
@@ -49,6 +49,7 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { isUnnamed } from "../addCreature";
 import { HEALTH, combatResources } from "../characterResources";
+import { CombatEffectMarks } from "./CombatEffectMarks";
 import { ConditionMark } from "./ConditionMark";
 import type { BoardRowProps } from "./GmBoard";
 import { GmNote } from "./GmNote";
@@ -365,6 +366,7 @@ export function ParticipantRow({
             }
           />
         ))}
+        {character ? <CombatEffectMarks battle={character.battle} /> : null}
         <EndedStatuses names={ended} />
         {isGm ? (
           <>

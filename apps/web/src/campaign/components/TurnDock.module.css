@@ -20,13 +20,13 @@
   transition: border-color var(--dur-med) ease, box-shadow var(--dur-med) ease;
 }
 .root[data-my-turn] {
-  width: 350px;
+  width: 420px;
 }
 .root[data-open] {
   width: 370px;
 }
 .root[data-open][data-my-turn] {
-  width: 420px;
+  width: 460px;
 }
 
 /* The player's turn: an accent edge and glow around the whole dock. */
@@ -318,14 +318,14 @@ button.rowInner:focus-visible {
     width: 100%;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 460px) {
   .root[data-my-turn] .bar {
     flex-wrap: wrap;
   }
   .root[data-my-turn] .actions {
     order: 3;
     flex: 1 1 100%;
-    justify-content: flex-end;
+    justify-content: space-between;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -336,4 +336,12 @@ button.rowInner:focus-visible {
   .root[data-my-turn] .face > * {
     animation: none;
   }
+}
+/* A character's own effects and counters (states, buffs, "Napięcie 2/3"). */
+.rowEffects {
+  overflow: hidden;
+  color: var(--tone-accent);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

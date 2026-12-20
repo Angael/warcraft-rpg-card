@@ -55,6 +55,27 @@ const data: RaceFile = {
       name: "Dzieci Loa Błyskawic",
       page: 35,
       text: "jeśli w przeciągu tury zużyłeś 3 punkty Energii / Gniewu lub więcej, zyskujesz na jej koniec 1 ładunek „Napięcia”. Kiedy zbierzesz 3 ładunki, możesz je zużyć, by wywołać u istot na obszarze (4) test na Ogłuszenie (0). Jest to akcja darmowa „Inne” o zasięgu rzucania równym 4+1/15 SPT+1/20 STA. Ładunki nie są przenoszone między walkami.",
+      combat: {
+        counters: [
+          { id: "napiecie", name: "Napięcie", max: 3, resetOn: "fightEnd" },
+        ],
+        triggers: [
+          {
+            on: "turnEnd",
+            when: [
+              { kind: "inFight" },
+              {
+                kind: "spentThisTurn",
+                resources: ["energy", "rage"],
+                atLeast: 3,
+              },
+            ],
+            gain: [{ pool: { counter: "napiecie" }, amount: 1 }],
+          },
+        ],
+        textOnly: "Test na Ogłuszenie (0) u istot na obszarze (4)",
+        counterCost: [{ counter: "napiecie", amount: 3 }],
+      },
       fields: {
         Typ: "Inne",
         "Czas rzucania": "darmowe",
@@ -73,6 +94,14 @@ const data: RaceFile = {
       name: "Toksyna",
       page: 35,
       text: "trafienia krytyczne zatruwają wroga. Będzie on otrzymywał na początku swojej tury 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń przez okres 4 tur. Kolejne trafienia krytyczne odświeżają ten efekt.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Trafienie krytyczne zatruwa wroga na 4 tury: na początku swojej tury otrzymuje 1 punkt prawdziwych obrażeń. Kolejny krytyk odświeża efekt.",
+          },
+        ],
+      },
     },
   ],
   origins: [],

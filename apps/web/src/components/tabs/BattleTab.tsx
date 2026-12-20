@@ -5,6 +5,7 @@ import {
 } from "@/components/abilities/AbilityList";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
 import { AttackTile } from "@/components/stats/AttackTile";
+import { BasicActionsTile } from "@/components/stats/BasicActionsTile";
 
 import { InventoryTile } from "@/components/equipment/InventoryTile";
 import { CharacteristicsTile } from "@/components/stats/CharacteristicsTile";
@@ -76,6 +77,8 @@ export function BattleTab() {
         <Stack gap="md">
           <AttackTile />
 
+          <BasicActionsTile />
+
           <WeaponsTile readOnly />
 
           <CharacteristicsTile />
@@ -120,6 +123,7 @@ export function BattleTab() {
                   <AbilityList
                     groups={filteredBattleAbilityGroups}
                     mode="battle"
+                    usable
                   />
                 </div>
               ) : (

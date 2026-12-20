@@ -119,6 +119,22 @@
   text-align: right;
 }
 
+/* A combat state or scoped passive is in the value. */
+.attackPanelValue[data-combat] {
+  color: var(--tone-info);
+}
+
+/* A row with a tooltip and the not-counted mark after it. */
+.attackPanelRowWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.attackPanelRowWrap > :first-child {
+  flex: 1;
+}
+
 .attackScaleCard {
   gap: 8px;
   container: attackScale / inline-size;

@@ -67,6 +67,25 @@ const data: RaceFile = {
       name: "Farcik",
       page: 44,
       text: "Grummle ma przy sobie „Farciki” – są to bliskie jego sercu drobne przedmioty, które wedle przesądów, dają szczęście. Rozpoczynasz grę z 1 Farcikiem. Ważą one 0,05 j. Każdego dnia, masz 10% szans na znalezienie swoim węchem kolejnego, do maksymalnie 3. Podczas użycia Punktu Przeznaczenia, możesz rzucić 3 kośćmi i wybrać 1 z wyników – efektu można użyć raz za każdy posiadany przy sobie Farcik.",
+      combat: {
+        counters: [
+          {
+            id: "farciki",
+            name: "Farciki",
+            max: 3,
+          },
+        ],
+        pending: [
+          {
+            need: "counter",
+            note: "Zaczynasz z 1 Farcikiem; codziennie 10% szansy na znalezienie kolejnego.",
+          },
+          {
+            need: "custom",
+            note: "Na posiadany Farcik 1 użycie Punktu Przeznaczenia z wyborem 1 z 3 rzutów.",
+          },
+        ],
+      },
     },
     {
       id: "ability:grummle:grummlo_plecak",
@@ -74,6 +93,18 @@ const data: RaceFile = {
       name: "Grummlo-plecak",
       page: 44,
       text: "obciążenie Grummla zwiększa się o 3+1/5 poziomu. Możesz skrócić akcję „Użycie Przedmiotu” o 0,5 tury, kosztem 1 Kondycji. Każdy posiadany Farcik zapewnia 1 użycie efektu dziennie.",
+      combat: {
+        pending: [
+          {
+            need: "usesPerDay",
+            note: "Każdy posiadany Farcik pozwala raz dziennie wydać 1 Kondycji, by skrócić Użycie Przedmiotu o 0,5 tury.",
+          },
+        ],
+      },
+      mechanicsCurated: { cost: [{ resource: "stamina", amount: 1 }] },
+      grants: [
+        { kind: "derivedStat", stat: "carryCapacity", amount: "3+1/5 poziomu" },
+      ],
     },
     {
       id: "ability:grummle:nomadyczny_lud_gor",
@@ -81,6 +112,20 @@ const data: RaceFile = {
       name: "Nomadyczny lud gór",
       page: 44,
       text: "podczas rzucania na przeciwstawienie się trudnym warunkom klimatycznym, rzucasz 2 razy i wybierasz lepszy wynik.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Rzuć 2 razy i wybierz lepszy wynik.",
+            when: [
+              {
+                kind: "judged",
+                note: "Test przeciw trudnym warunkom klimatycznym.",
+              },
+            ],
+          },
+        ],
+      },
     },
     {
       id: "ability:grummle:obladowani_handlarze",
@@ -88,6 +133,14 @@ const data: RaceFile = {
       name: "Obładowani Handlarze",
       page: 44,
       text: "otrzymuje „Targowanie (1)” i „Atletyka (1)”. Możesz przerzucić 2 rzuty na te umiejętności w ciągu dnia bez zużycia Punktu Przeznaczenia.",
+      combat: {
+        pending: [
+          {
+            need: "usesPerDay",
+            note: "Do 2 przerzutów Targowania lub Atletyki na dzień bez Punktu Przeznaczenia.",
+          },
+        ],
+      },
       grants: [
         {
           kind: "skillRank",

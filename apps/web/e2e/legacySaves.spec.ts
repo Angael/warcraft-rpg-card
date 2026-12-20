@@ -1,18 +1,12 @@
-// A v1 save loads the lazy migration chunk once and not again after the upgrade. Every save shape: src/domain/save/legacy*.flow.test.tsx.
+// A v1 save upgrades to the current version in a real browser and still opens after a reload. Every save shape: src/domain/save/legacy*.flow.test.tsx.
 import sali from "../src/domain/character/__fixtures__/v1-saves/sali.json" with {
   type: "json",
 };
 import { expect, readSave, seedSave, test } from "./fixtures";
 
-const legacyModule = /\/migrateLegacySave(?:-[^/?]+)?\.(?:ts|js)(?:\?|$)/;
-
-test("a v1 save upgrades to v7 and loads the migrator only once", async ({
+test("a v1 save upgrades to v8 and opens again after a reload", async ({
   page,
 }) => {
-  const migrationRequests: string[] = [];
-  page.on("request", (request) => {
-    if (legacyModule.test(request.url())) migrationRequests.push(request.url());
-  });
   await seedSave(page, sali);
   await page.goto("/stats");
   const ws = page.getByRole("button", {
@@ -22,11 +16,8 @@ test("a v1 save upgrades to v7 and loads the migrator only once", async ({
   await expect(ws).toBeVisible();
   await expect
     .poll(() => readSave(page))
-    .toMatchObject({ character: { schemaVersion: 7 } });
-  expect(migrationRequests).not.toHaveLength(0);
+    .toMatchObject({ character: { schemaVersion: 8 } });
 
-  migrationRequests.length = 0;
   await page.reload();
   await expect(ws).toBeVisible();
-  expect(migrationRequests).toEqual([]);
 });

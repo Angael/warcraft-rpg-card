@@ -49,6 +49,14 @@ const data: RaceFile = {
       name: "Moc Aspektów",
       page: 45,
       text: "wybierz Smocze Stado z tabeli, a otrzymasz jego błogosławieństwo postaci. Otrzymujesz tożsame błogosławieństwa na poziomach 8-mym, 15-tym i 23-cim.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Za każde błogosławieństwo (na początku oraz na poziomach 8, 15 i 23): Brązowe Stado +4% współczynnika doświadczenia, Niebieskie Stado +2% szansy na trafienie krytyczne.",
+          },
+        ],
+      },
       grants: [
         {
           kind: "choice",
@@ -203,6 +211,17 @@ const data: RaceFile = {
       name: "Dziedzictwo Porządku",
       page: 45,
       text: "zwiększa szansę na sukces Koncentracji o 5. Kiedy postać ma otrzymać Szaleństwo pierwszy raz w ciągu dnia, redukuje jego ilość o 1d4.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Pierwszy przyrost Szaleństwa w ciągu dnia zmniejsza się o 1d4.",
+          },
+        ],
+      },
+      grants: [
+        { kind: "skillChance", skillId: "skill:koncentracja", amount: 5 },
+      ],
     },
   ],
   origins: [
@@ -238,6 +257,34 @@ const data: RaceFile = {
           name: "Smocze Łuski",
           page: 45,
           text: "istota otrzymuje 15/+5 szansy na „Blok”. Istota posiada 15 szansy na „blok” nawet kiedy jest ogłuszona i nieprzytomna. Po udanym „bloku” kolejne obrażenia zadane przez istotę (ma być wykonany rzut) wzrastają o 2 (1 jeśli „grad” lub „obszarowe”).\n- +3 STR, +2 STA, -2 AGY, +10 Odwagi",
+          combat: {
+            pending: [
+              {
+                need: "passive",
+                note: "15/+5 szansy na Blok, w tym 15 nawet przy ogłuszeniu i nieprzytomności.",
+              },
+            ],
+            triggers: [
+              { on: "manual", label: "Udany Blok", startsEffect: true },
+            ],
+            effect: {
+              kind: "buff",
+              consumedBy: { kind: "all" },
+              bonuses: [
+                {
+                  kind: "damage",
+                  scope: { kind: "all" },
+                  amount: 2,
+                  when: [
+                    {
+                      kind: "judged",
+                      note: "Kolejne obrażenia z rzutem; grad lub obszarowe tylko +1.",
+                    },
+                  ],
+                },
+              ],
+            },
+          },
           grants: [
             {
               kind: "characteristic",
@@ -254,6 +301,7 @@ const data: RaceFile = {
               stat: "AGY",
               amount: -2,
             },
+            { kind: "derivedStat", stat: "courage", amount: 10 },
           ],
         },
       ],
@@ -296,6 +344,14 @@ const data: RaceFile = {
           name: "Smocze Skrzydła",
           page: 45,
           text: "istota ma zdolność lotu. W czasie lotu nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Istota nie może zatrzymać się w powietrzu.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "W locie nie możesz się zatrzymać ani wykonywać skomplikowanych akcji, w tym bitewnych.",
+              },
+            ],
+          },
         },
       ],
     },
@@ -343,6 +399,14 @@ const data: RaceFile = {
           name: "Drakoniczna Wiedza",
           page: 45,
           text: "kiedy postać ma wykonać test, może wybrać by wykonać rzut 2 razy i wybrać wynik. Efekt może nastąpić 3 razy dziennie.",
+          combat: {
+            pending: [
+              {
+                need: "usesPerDay",
+                note: "3 razy dziennie możesz wykonać test 2 razy i wybrać wynik.",
+              },
+            ],
+          },
         },
         {
           id: "ability:smoczy_sluzebnicy_smocze_pomioty:istota_czteronozna",
@@ -350,6 +414,20 @@ const data: RaceFile = {
           name: "Istota czteronożna",
           page: 45,
           text: "istota wykorzystuje do przemieszczania się czterech kończyn dolnych. Zyskuje efekty z suplementu istoty czworonożnej.",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Na schodach prędkość ruchu jest o połowę mniejsza (zaokrąglaj w górę). Przy wspinaczce modyfikator Atletyki ustala Mistrz Gry.",
+              },
+            ],
+            pending: [
+              {
+                need: "passive",
+                note: "Suplement istoty czworonożnej daje +3 do maksymalnego Obciążenia i +2 Kondycji.",
+              },
+            ],
+          },
         },
       ],
     },

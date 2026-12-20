@@ -63,3 +63,12 @@
   font-weight: 500;
   color: var(--text-muted);
 }
+/* A combat state or scoped passive is in the value. */
+.line dd[data-combat] {
+  color: var(--tone-info);
+}
+.line dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

@@ -59,6 +59,32 @@ const data: RaceFile = {
       name: "Czas to pieniądz",
       page: 32,
       text: "zwiększa Szybkość o 4. W pierwszej turze walki, zyskujesz dodatkowo 0,5 tury, a zadawane obrażenia rosną o 1. Nie zyskujesz tego bonusu w turze zaskoczenia. Efekt może aktywować się raz na godzinę.",
+      combat: {
+        pending: [
+          {
+            need: "buff",
+            note: "W pierwszej turze działania efektu zyskujesz dodatkowo 0,5 tury.",
+          },
+        ],
+        effect: {
+          kind: "buff",
+          bonuses: [{ kind: "damage", scope: { kind: "all" }, amount: 1 }],
+          noManualExit: true,
+          duration: { turns: 1 },
+        },
+        triggers: [
+          {
+            on: "fightStart",
+            when: [
+              {
+                kind: "judged",
+                note: "Raz na godzinę, z wyjątkiem tury zaskoczenia.",
+              },
+            ],
+            startsEffect: true,
+          },
+        ],
+      },
       grants: [
         {
           kind: "speed",
@@ -72,6 +98,7 @@ const data: RaceFile = {
       name: "Niewyparzona Gęba",
       page: 32,
       text: "co piąty poziom otrzymujesz 2 punkty Charyzmy (CHA) [poziomy: 5, 10, 15, 20, 25].",
+      combat: {},
       grants: [
         {
           kind: "characteristic",
@@ -121,6 +148,7 @@ const data: RaceFile = {
       name: "Inżynieria Goblinów",
       page: 32,
       text: "zyskujesz dostęp do Księgi Technologii. Otrzymujesz za darmo zdolność „Majster” oraz 3 PU do wydania na projekty z tejże Księgi.",
+      combat: {},
       grants: [
         {
           kind: "schoolAccess",

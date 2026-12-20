@@ -5,6 +5,7 @@
  * abilities) and returns the grants per source: skill grants (ranks, rank increases, chance
  * bonuses) and numeric bonuses (characteristics, resource maxima, destiny points, movement,
  * speed, PU pools, armor), so derive() can rebuild them from handbook entries.
+ * Active combat stat bonuses use the same collector, with their own temporary characteristic parts.
  * `walkGrants` is the one traversal (choices, followed abilities) that these and unlocks
  * (./handbookUnlocks.ts) all read.
  * Race and origin abilities are reached through their handbook parent.
@@ -13,11 +14,13 @@
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
 import {
+  type CombatBonus,
   GRANT_CHARACTERISTICS,
   type Grant,
   type GrantCharacteristic,
   type GrantChoiceOption,
   type GrantCondition,
+  type GrantDerivedStat,
   type GrantPointPool,
   type GrantResource,
   HANDBOOK_GRANTS,
@@ -94,6 +97,7 @@ export interface HandbookSkillGrants {
   chances: Record<SkillKey, SkillContribution[]>;
   /** Numeric bonuses (characteristics, resources, destiny, movement, speed, PU, armor). */
   stats: HandbookStatGrants;
+  temporaryCharacteristics: HandbookStatGrants["characteristics"];
   /** Choices with no pick yet (`<entryId>/<choiceId>`). */
   pendingChoices: string[];
   /** Picks for no granted choice or no option, and unknown skills ("<what>:<id>"). */
@@ -404,23 +408,33 @@ export const collectSkillGrants = (
 export const collectWalkedSkillGrants = (
   walked: WalkResult,
   picks: Readonly<Record<string, string>>,
+  combatGrants: readonly {
+    sourceId: string;
+    grant: Extract<CombatBonus, { kind: "stat" }>["grant"];
+  }[] = [],
 ): HandbookSkillGrants => {
   const result: HandbookSkillGrants = {
     ranks: {},
     increases: {},
     chances: {},
     stats: emptyStatGrants(),
+    temporaryCharacteristics: {},
     pendingChoices: walked.pendingChoices,
     unresolved: [...walked.unresolvedPicks],
   };
-  for (const { sourceId, entryId, grant } of walked.grants) {
+  const temporaryStats = {
+    ...result.stats,
+    characteristics: result.temporaryCharacteristics,
+  };
+  for (const reached of [...walked.grants, ...combatGrants]) {
+    const { sourceId, grant } = reached;
     if (isStatGrant(grant)) {
       const problem = addStatGrant(
-        result.stats,
+        "entryId" in reached ? result.stats : temporaryStats,
         sourceId,
         grant,
-        grant.kind === "characteristicChoice"
-          ? picks[choiceKey(entryId, grant.id)]
+        grant.kind === "characteristicChoice" && "entryId" in reached
+          ? picks[choiceKey(reached.entryId, grant.id)]
           : undefined,
       );
       if (problem) result.unresolved.push(problem);
@@ -471,6 +485,20 @@ export interface HandbookStatGrants {
   speed: SkillContribution[];
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
   armor: SkillContribution[];
+  /** Flat `derivedStat` bonuses (magic resistance, courage, carry capacity…). */
+  derived: Partial<Record<GrantDerivedStat, SkillContribution[]>>;
+  /** Formula amounts ("3+1/5 poziomu"), computed by derive() for the character. */
+  formulas: FormulaStatGrant[];
+}
+
+/** A grant whose amount is a handbook formula; `target` says what it raises. */
+export interface FormulaStatGrant {
+  sourceId: string;
+  target:
+    | { kind: "characteristic"; stat: GrantCharacteristic }
+    | { kind: "resourceMax"; resource: GrantResource }
+    | { kind: "derivedStat"; stat: GrantDerivedStat };
+  formula: string;
 }
 
 export const emptyStatGrants = (): HandbookStatGrants => ({
@@ -481,6 +509,8 @@ export const emptyStatGrants = (): HandbookStatGrants => ({
   speed: [],
   points: {},
   armor: [],
+  derived: {},
+  formulas: [],
 });
 
 /** Adds `amount` to the source's part (several grants of one source add up). */
@@ -510,10 +540,32 @@ const addStatGrant = (
   grant: StatGrant,
   pick: string | undefined,
 ): string | undefined => {
+  if (
+    (grant.kind === "characteristic" ||
+      grant.kind === "resourceMax" ||
+      grant.kind === "derivedStat") &&
+    typeof grant.amount === "string"
+  ) {
+    stats.formulas.push({
+      sourceId,
+      target:
+        grant.kind === "resourceMax"
+          ? { kind: grant.kind, resource: grant.resource }
+          : grant.kind === "characteristic"
+            ? { kind: grant.kind, stat: grant.stat }
+            : { kind: grant.kind, stat: grant.stat },
+      formula: grant.amount,
+    });
+    return undefined;
+  }
   switch (grant.kind) {
     case "characteristic":
       stats.characteristics[grant.stat] ??= [];
-      addPart(stats.characteristics[grant.stat] ?? [], sourceId, grant.amount);
+      addPart(
+        stats.characteristics[grant.stat] ?? [],
+        sourceId,
+        Number(grant.amount),
+      );
       return undefined;
     case "characteristicChoice": {
       if (!isGrantCharacteristic(pick)) return `characteristic:${pick}`;
@@ -523,7 +575,11 @@ const addStatGrant = (
     }
     case "resourceMax":
       stats.resourceMax[grant.resource] ??= [];
-      addPart(stats.resourceMax[grant.resource] ?? [], sourceId, grant.amount);
+      addPart(
+        stats.resourceMax[grant.resource] ?? [],
+        sourceId,
+        Number(grant.amount),
+      );
       return undefined;
     case "destinyPoints":
       addPart(stats.destinyPoints, sourceId, grant.amount);
@@ -542,6 +598,10 @@ const addStatGrant = (
       return undefined;
     case "armor":
       addPart(stats.armor, sourceId, grant.amount);
+      return undefined;
+    case "derivedStat":
+      stats.derived[grant.stat] ??= [];
+      addPart(stats.derived[grant.stat] ?? [], sourceId, Number(grant.amount));
       return undefined;
   }
 };

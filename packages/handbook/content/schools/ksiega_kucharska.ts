@@ -23,6 +23,7 @@ const data: SchoolFile = {
       name: "Konserwacja",
       page: 434,
       text: "Możesz poświęcić 30 minut by zakonserwować odpowiednie danie, które normalnie uległoby zepsuciu, by zachować jego świeżość bezterminowo.",
+      combat: {},
       circle: 2,
       activation: "aktywna",
       puCost: 1,
@@ -31,6 +32,12 @@ const data: SchoolFile = {
         Efekty:
           "Sprawiasz, że 1 wybrane danie o typie „Konserwowanie” staje się zdatne do spożycia bezterminowo.",
       },
+      mechanicsCurated: {
+        cost: [],
+        castTime: {
+          minutes: 30,
+        },
+      },
     },
     {
       id: "ability:ksiega_kucharska:podstawy_kuchni",
@@ -38,6 +45,7 @@ const data: SchoolFile = {
       name: "Podstawy Kuchni",
       page: 432,
       text: "Umożliwia korzystanie z przepisów z tabeli Przepisów Podstawowych.",
+      combat: {},
       circle: 1,
       activation: "pasywna",
       puCost: 1,

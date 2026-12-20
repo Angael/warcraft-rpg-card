@@ -50,6 +50,14 @@ const data: RaceFile = {
       name: "Heroiczna Saga",
       page: 46,
       text: "użycie akcji „Trybu Heroicznego” zwiększa współczynnik doświadczenia postaci do początku następnej sesji o 25% (efekt nie kumuluje się). Na początku każdej sesji postać ma szansę zregenerować jeden ze zniszczonych Punktów Przeznaczenia równą 10+1/2 poziomu %.",
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Akcja Trybu Heroicznego: +25% doświadczenia do początku następnej sesji, bez kumulacji. Na początku sesji 10+1/2 poziomu % szansy na odzyskanie 1 zniszczonego Punktu Przeznaczenia.",
+          },
+        ],
+      },
     },
   ],
   origins: [
@@ -101,6 +109,21 @@ const data: RaceFile = {
           name: "Gniew Thorima",
           page: 46,
           text: "pierwsza instancja obrażeń zadana danemu wrogowi w ciągu godziny zostaje zwiększona o 1d4+1 punktów obrażeń [Błyskawica].",
+          combat: {
+            passive: [
+              {
+                kind: "damage",
+                scope: { kind: "all" },
+                amount: "1d4+1",
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Pierwsze obrażenia zadane danemu wrogowi w ciągu godziny (Błyskawica).",
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },
@@ -150,6 +173,23 @@ const data: RaceFile = {
           name: "Wola Nieumarłego",
           page: 46,
           text: "kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących punktów [[Życia|keyword:zycie]]. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.\n- Istota jest Nieumarła. Otrzymuje „Wytrzymałość (1)”",
+          combat: {
+            passive: [
+              {
+                kind: "reminder",
+                note: "Nieudany przerzut testu Koncentracji liczy się jako 1 stopień sukcesu.",
+              },
+            ],
+            triggers: [
+              {
+                on: "manual",
+                label: "Użyty Punkt Przeznaczenia",
+                gain: [
+                  { pool: { resource: "health" }, amount: "(1+1/5 poziomu)d4" },
+                ],
+              },
+            ],
+          },
           grants: [
             {
               kind: "skillRank",
@@ -164,6 +204,10 @@ const data: RaceFile = {
           name: "Przegniły Umysł",
           page: 46,
           text: "podnosi wartość Progu Obłędu o 25.",
+          combat: {},
+          grants: [
+            { kind: "derivedStat", stat: "insanityThreshold", amount: 25 },
+          ],
         },
       ],
     },
@@ -210,6 +254,57 @@ const data: RaceFile = {
           name: "Atak Łupieżcy",
           page: 46,
           text: "postać posiada dodatkowy zasób „Łupienie”(maksymalnie 20 ładunków). Postać zaczyna walkę z ilością ładunków równą ilości widzianych przez siebie wrogów w zasięgu do 25 j. Jeśli w ciągu tury postać wykonała rzut na obrażenia, zyskuje na jej koniec dodatkowy 1 ładunek. Za koszt 5 ładunków, postać może wzmocnić jedną ze swoich akcji ofensywnych (nie obszarowe, nie grad), by zwiększyć jej obrażenia o 1d4. Po ukończonej walce, szansa na sukces „Przeszukiwania” w zamiarze ograbienia celu tego ataku rośnie o 10, a ilość znalezionych monet lub podobnych dóbr niemagicznych może być większa nawet o 20%.",
+          combat: {
+            counters: [{ id: "lupienie", name: "Łupienie", max: 20 }],
+            triggers: [
+              {
+                on: "turnEnd",
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Jeśli w tej turze wykonałeś rzut na obrażenia, zyskaj 1 ładunek Łupienia.",
+                  },
+                ],
+                gain: [{ pool: { counter: "lupienie" }, amount: 1 }],
+              },
+              {
+                on: "manual",
+                label: "Wzmocnij atak (5 Łupienia)",
+                when: [
+                  {
+                    kind: "poolAtLeast",
+                    pool: { counter: "lupienie" },
+                    amount: 5,
+                  },
+                ],
+                gain: [{ pool: { counter: "lupienie" }, amount: -5 }],
+              },
+            ],
+            passive: [
+              {
+                kind: "reminder",
+                note: "Na początku walki ustaw Łupienie na liczbę widocznych wrogów do 25 j.",
+              },
+              {
+                kind: "stat",
+                grant: {
+                  kind: "skillChance",
+                  skillId: "skill:przeszukiwanie",
+                  amount: 10,
+                },
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Po walce przy ograbianiu celu wzmocnionej akcji. Możesz znaleźć do 20% więcej monet lub podobnych dóbr niemagicznych.",
+                  },
+                ],
+              },
+              {
+                kind: "reminder",
+                note: "Wzmocniona akcja ofensywna (nie obszarowa, nie grad) zadaje +1d4 obrażeń.",
+              },
+            ],
+          },
         },
       ],
     },

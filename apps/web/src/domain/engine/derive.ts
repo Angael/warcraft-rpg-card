@@ -1,13 +1,3 @@
-import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
-import {
-  calculateCharge,
-  calculateMaxEnergy,
-  calculateMaxHealth,
-  calculateMaxStamina,
-  calculateMovement,
-  calculatePreparationPoints,
-  calculateRun,
-} from "@/lib/calculations";
 /**
  * Why: pure derive(inputs) for #35. Rebuilds every grant from the player's
  * choices (race, origin, class creation picks, path and talent decisions,
@@ -39,17 +29,37 @@ import {
  * entry merge into one ability instead of overwriting each other.
  * Skills are calculated in ./skills.ts; modifiers (manual edits) are added
  * on top of grants, never as overrides.
+ * Combat bonuses come from the same reached entries (./combat.ts).
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
+import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import {
+  calculateCharge,
+  calculateMaxEnergy,
+  calculateMaxHealth,
+  calculateMaxStamina,
+  calculateMovement,
+  calculatePreparationPoints,
+  calculateRun,
+  roundDown,
+} from "@/lib/calculations";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
   SkillKey,
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
-import type { AbilityMechanics, GrantPointPool } from "@wrpg/handbook";
+import {
+  type AbilityMechanics,
+  GRANT_DERIVED_STATS,
+  type GrantDerivedStat,
+  type GrantPointPool,
+} from "@wrpg/handbook";
+import { type Breakdown, addPart, emptyBreakdown } from "./breakdowns";
 import { CLASS_RESOURCE_RULES } from "./classResources";
+import { type DerivedCombat, deriveCombat } from "./combat";
+import { grantFormulaValue } from "./derivedStats";
 import {
   type GrantedEntry,
   type MovementKey,
@@ -86,17 +96,7 @@ import {
 export type { DerivedSkill } from "./skills";
 
 export type { AbilityPointPool, HandbookSchoolId } from "./handbookUnlocks";
-
-export interface Contribution {
-  sourceId: string;
-  amount: number;
-}
-
-/** A value with the per-source parts it is made of ("+5 from talent X"). */
-export interface Breakdown {
-  total: number;
-  parts: Contribution[];
-}
+export type { Breakdown, Contribution } from "./breakdowns";
 
 export type ResourceBonusKey =
   | keyof UnifiedResourceMaxBonuses
@@ -156,6 +156,9 @@ export type AlchemyCircleKey = "0" | "1" | "2" | "3";
 export interface DerivedCharacter {
   /** Class identity used by rules that check access to class books. */
   classId?: EngineInputs["classId"];
+  combat: DerivedCombat;
+  /** Handbook entries whose combat rules count, from the grant walk. */
+  ownedCombatEntryIds: readonly string[];
   characteristics: Record<Characteristic, DerivedCharacteristic>;
   skills: Record<SkillKey, DerivedSkill>;
   resources: {
@@ -203,6 +206,12 @@ export interface DerivedCharacter {
   };
   /** Speed bonus (Szybkość) from grants. */
   speed: Breakdown;
+  /**
+   * Grant bonuses to the sheet's other derived numbers (Odporność na Magię, Próg Obłędu, Odwaga,
+   * Obciążenie, jumps, Współczynnik Doświadczenia), formula amounts already computed (unrounded:
+   * the stat rounds down once). The sheet adds them to the stat's own formula.
+   */
+  derivedStats: Record<GrantDerivedStat, Breakdown>;
   /**
    * Explicit custom grants the v1 migrator kept ("<area>:<key>" -> amount),
    * already included in the breakdowns (skill ranks under LEGACY_GRANT_SOURCE,
@@ -269,20 +278,6 @@ export { LEGACY_ABILITY_SOURCE } from "./inputs";
 // Unlock grants name books by their handbook id.
 const schoolEntries = <T>(record: Record<string, T>) =>
   Object.entries(record) as [HandbookSchoolId, T][];
-
-const emptyBreakdown = (): Breakdown => ({ total: 0, parts: [] });
-
-const addPart = (
-  target: Breakdown,
-  sourceId: string,
-  amount: number | undefined,
-) => {
-  if (!amount) return;
-  target.total += amount;
-  const existing = target.parts.find((part) => part.sourceId === sourceId);
-  if (existing) existing.amount += amount;
-  else target.parts.push({ sourceId, amount });
-};
 
 const breakdownMap = <K extends string>(
   record: Partial<Record<K, Breakdown>>,
@@ -465,7 +460,18 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     for (const part of parts) addPart(breakdown, part.sourceId, part.amount);
   }
 
-  const handbookSkills = collectWalkedSkillGrants(walked, inputs.grantChoices);
+  const combat = deriveCombat(inputs, walked.reachedIds);
+  const combatStatGrants = combat.bonuses.flatMap(
+    ({ sourceId, bonus, holds }) =>
+      holds === true && bonus.kind === "stat"
+        ? [{ sourceId, grant: bonus.grant }]
+        : [],
+  );
+  const handbookSkills = collectWalkedSkillGrants(
+    walked,
+    inputs.grantChoices,
+    combatStatGrants,
+  );
   unresolvedChoices.push(
     ...handbookSkills.unresolved.map((id) => `handbook:${id}`),
   );
@@ -536,12 +542,22 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     // damage and um targets are typed only until the combat slice.
   }
 
+  // Formula amounts: characteristics read the level only (checked by the validator), the rest
+  // read the characteristics below.
+  for (const { sourceId, target, formula } of stats.formulas) {
+    if (target.kind !== "characteristic") continue;
+    const amount = roundDown(
+      grantFormulaValue(formula, { poziom: inputs.level }),
+    );
+    if (amount) addPart(statGrants[target.stat], sourceId, amount);
+  }
   const characteristics = Object.fromEntries(
     CHARACTERISTICS.map((stat) => {
       const input = inputs.characteristics[stat];
       const grants = statGrants[stat];
       const equipment = statModifiers(stat, false);
       const temporary = statModifiers(stat, true);
+      addParts(temporary, handbook.temporaryCharacteristics[stat]);
       return [
         stat,
         {
@@ -560,6 +576,23 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     }),
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
+  const formulaInput: Record<string, number> = { poziom: inputs.level };
+  for (const stat of CHARACTERISTICS) formulaInput[stat] = total(stat);
+  const derivedStats = Object.fromEntries(
+    GRANT_DERIVED_STATS.map((stat) => {
+      const breakdown = emptyBreakdown();
+      addParts(breakdown, stats.derived[stat]);
+      return [stat, breakdown];
+    }),
+  ) as Record<GrantDerivedStat, Breakdown>;
+  for (const { sourceId, target, formula } of stats.formulas) {
+    if (target.kind === "characteristic") continue;
+    const amount = grantFormulaValue(formula, formulaInput);
+    if (target.kind === "derivedStat")
+      addPart(derivedStats[target.stat], sourceId, amount);
+    else
+      addPart(breakdownMap(resourceBonus, target.resource), sourceId, amount);
+  }
 
   const skillChance = Object.fromEntries(
     Object.entries(handbookSkills.chances).map(([id, parts]) => {
@@ -597,6 +630,8 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
 
   return {
     classId: inputs.classId,
+    combat,
+    ownedCombatEntryIds: [...walked.reachedIds],
     characteristics,
     skills,
     resources: {
@@ -674,6 +709,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       bonus: movementBonus,
     },
     speed,
+    derivedStats,
     legacyGrants,
     unresolvedChoices,
     pendingChoices: handbookSkills.pendingChoices,

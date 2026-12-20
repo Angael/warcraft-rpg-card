@@ -5,6 +5,8 @@
  * before the INT coefficient). The GM never sets it: the API adds an award to it (`parseXpAward`), and the player's
  * sheet turns it into experience.
  */
+import type { CombatState } from "./combat.ts";
+
 export const RESOURCE_FIELDS = [
   "health",
   "energy",
@@ -18,11 +20,10 @@ export const RESOURCE_FIELDS = [
 export const EDIT_FIELDS = [...RESOURCE_FIELDS, "pendingXp"] as const;
 
 export type ResourceField = (typeof EDIT_FIELDS)[number];
-export interface ResourceEdit {
-  field: ResourceField;
-  value: number;
-  rev: number;
-}
+/** The owner receives the battle snapshot and pool edits under the same revision. */
+export type ResourceEdit =
+  | { field: ResourceField; value: number; rev: number }
+  | { field: "battle"; value: CombatState; rev: number };
 export type ResourceValues = Partial<Record<ResourceField, number>>;
 
 export interface ResourceLimits {

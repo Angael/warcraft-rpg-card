@@ -11,8 +11,8 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {
+  type CombatChange,
   EDIT_FIELDS,
-  type ResourceValues,
   applyResourceValues,
   canEditResources,
   pendingXpOf,
@@ -197,10 +197,11 @@ export function openDb(path: string) {
             .resourceEdits(userId, slug)
             .filter(({ rev }) => rev > seen);
           if (edits.length) {
-            const values: ResourceValues = {};
+            const values: CombatChange = {};
             let gmRev = seen;
             for (const { field, value, rev } of edits) {
-              values[field] = value;
+              if (field === "battle") values.battle = value;
+              else values[field] = value;
               gmRev = Math.max(gmRev, rev);
             }
             nextData = patchResourceSave(
@@ -222,8 +223,8 @@ export function openDb(path: string) {
       userId: number,
       slug: string,
       edit:
-        | ResourceValues
-        | ((character: unknown, envelope: SaveEnvelope) => ResourceValues),
+        | CombatChange
+        | ((character: unknown, envelope: SaveEnvelope) => CombatChange),
     ): boolean | "unchanged" => {
       const data = getStmt.get(userId, slug)?.data;
       if (!data) return false;
@@ -231,7 +232,10 @@ export function openDb(path: string) {
       if (!canEditResources(envelope.character)) return false;
       const values =
         typeof edit === "function" ? edit(envelope.character, envelope) : edit;
-      if (!EDIT_FIELDS.some((field) => values[field] !== undefined))
+      if (
+        values.battle === undefined &&
+        !EDIT_FIELDS.some((field) => values[field] !== undefined)
+      )
         return "unchanged";
 
       const now = Date.now();
@@ -248,6 +252,12 @@ export function openDb(path: string) {
         if (value !== undefined)
           campaign.rememberResourceEdit(userId, slug, { field, value, rev });
       }
+      if (values.battle !== undefined)
+        campaign.rememberResourceEdit(userId, slug, {
+          field: "battle",
+          value: values.battle,
+          rev,
+        });
       keepReplacedSave(userId, slug, now);
       putStmt.run(
         userId,
@@ -325,14 +335,17 @@ interface SaveEnvelope {
 function patchResourceSave(
   envelope: SaveEnvelope,
   character: Parameters<typeof applyResourceValues>[0],
-  values: ResourceValues,
+  { battle, ...values }: CombatChange,
   gmRev: number,
   savedAt?: string,
 ): string {
   const { saveHash: _saveHash, ...meta } = envelope.meta ?? {};
   return JSON.stringify({
     ...envelope,
-    character: applyResourceValues(character, values),
+    character: {
+      ...applyResourceValues(character, values),
+      ...(battle === undefined ? {} : { battle }),
+    },
     meta: { ...meta, gmRev, ...(savedAt === undefined ? {} : { savedAt }) },
   });
 }

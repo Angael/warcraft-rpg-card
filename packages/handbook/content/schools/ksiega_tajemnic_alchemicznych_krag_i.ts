@@ -23,6 +23,14 @@ const data: SchoolFile = {
       name: "Herbalizm",
       page: 421,
       text: "Umożliwia poszukiwanie dzikich roślin potrzebnych do tworzenia mikstur. Poszukiwanie trwa godzinę oraz zużywa 1 punkt przygotowania. Na końcu poszukiwania należy wykonać rzut na pomyślność poszukiwań, który zdeterminuje rodzaj oraz ilość znalezionych roślin.\n\nRodzaj roślin, jakie jest szansa zdobyć w trakcie poszukiwania, determinuje się poprzez porównanie wyniku rzutu na pomyślność poszukiwań z pospolitością każdej z roślin – wynik mniejszy lub równy pospolitości danej rośliny oznacza, że jest możliwość jej znalezienia. Można znaleźć tylko 1 rodzaj rośliny na każdym poszukiwaniu. O rodzaju poszukiwanej rośliny można zdecydować po wykonaniu rzutu na pomyślność poszukiwań. Spis roślin znajduje się na końcu tej księgi, za Kręgiem III.\n\nIlość znalezionych roślin determinowana jest przez ilość stopni sukcesu otrzymanych poprzez policzenie stopni sukcesu rzutu na pomyślność poszukiwań, używając pospolitości poszukiwanej rośliny jako progu. Za każdy stopień sukcesu znajdujesz 1 roślinę tego gatunku. Dodatkowe rzuty wymagane na zerwanie rośliny wykonywane są za każdą sztukę rośliny (np. 3 rzuty na „Atletykę” za zerwanie Dzikich Żelaznokwiatów z 3 stopniami sukcesu)\n\nPrzykład: Alchemik Grog wyruszył uzupełnić swoje zapasy lisiego kwiatu. Grog spędził godzinę w lesie poszukując tej rośliny, po czym wykonał rzut na pomyślność poszukiwań którego wynikiem było 37. Z wynikiem 37, Grog nie był w stanie znaleźć żadnego lisiego kwiatu ponieważ rzut był wyższy od pospolitości rośliny – 25.\n\nGrog zdecydował się, na zerwanie rośliny o większej pospolitości – zioła pokoju. Grog policzył, że wynik 37 zapewnia mu 3 stopnie sukcesu względem progu pospolitości zioła pokoju (60) i wrócił do domu z 3 kwiatami tego gatunku. Powinniśmy wyobrażać sobie Groga szczęśliwym – lepsze ziele w garści, niż kwiat na polu.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Godzina poszukiwań zużywa 1 Punkt Przygotowania.",
+          },
+        ],
+      },
       activation: "pasywna",
       refs: [
         "ingredient:korzen_ziemny",
@@ -56,6 +64,7 @@ const data: SchoolFile = {
       activation: "zadanie",
       puCost: 0,
       requirements: ["umiejętność podstawowa: „Sztuka Przetrwania (2)”"],
+      combat: {},
       requirementRules: [
         [
           {
@@ -77,6 +86,14 @@ const data: SchoolFile = {
         task: "Zużyj 10 Punktów Przygotowania w ramach „Herbalizmu”.",
         reward:
           "Jesteś w stanie znaleźć rośliny o pospolitości o 5 niższej niż twój wynik testu na pomyślność Poszukiwań z „Herbalizmu”, +3 PER",
+      },
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy Herbalizmie możesz znaleźć rośliny o pospolitości o 5 niższej od wyniku Poszukiwań.",
+          },
+        ],
       },
       refs: ["ability:ksiega_tajemnic_alchemicznych:herbalizm"],
       alchemyPerkId: "alchemy:perk:herbalism_commonness_minus_5",
@@ -100,6 +117,14 @@ const data: SchoolFile = {
         reward:
           "Jesteś w stanie znaleźć rośliny o pospolitości o 10 niższej niż twój wynik testu na pomyślność Poszukiwań z „Herbalizmu”, +1 kondycji",
       },
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy Herbalizmie możesz znaleźć rośliny o pospolitości o 10 niższej od wyniku Poszukiwań.",
+          },
+        ],
+      },
       refs: ["ability:ksiega_tajemnic_alchemicznych:herbalizm"],
       alchemyPerkId: "alchemy:perk:herbalism_commonness_minus_10",
       grants: [
@@ -122,6 +147,14 @@ const data: SchoolFile = {
         reward:
           "Ilekroć udaje Ci się znaleźć jakąkolwiek ilość roślin danego gatunku, znajdujesz jeszcze jedna taką roślinę. (Nie dotyczy Czarnego Lotosu)",
       },
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Znajdujesz dodatkowo 1 roślinę tego samego gatunku, z wyjątkiem Czarnego Lotosu.",
+          },
+        ],
+      },
       refs: ["ability:ksiega_tajemnic_alchemicznych:herbalizm"],
       alchemyPerkId: "alchemy:perk:extra_plant_except_black_lotus",
     },
@@ -138,6 +171,14 @@ const data: SchoolFile = {
         task: "Zużyj 80 Punktów Przygotowania w ramach „Herbalizmu”.",
         reward:
           "Kiedy wykonujesz rzut na pomyślność Poszukiwań z „Herbalizmu” wykonujesz 2 rzuty i wybierasz lepszy wynik, +3 PER",
+      },
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy Poszukiwaniach z Herbalizmu rzuć 2 razy i wybierz lepszy wynik.",
+          },
+        ],
       },
       refs: ["ability:ksiega_tajemnic_alchemicznych:herbalizm"],
       alchemyPerkId: "alchemy:perk:herbalism_advantage",
@@ -166,6 +207,7 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 0,
       requirements: ["Poziom 5"],
+      combat: {},
       minLevel: 5,
       refs: [
         "recipe:mikstura_prawdziwego_spokoju",

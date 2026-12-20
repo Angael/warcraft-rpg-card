@@ -147,7 +147,6 @@ test("a GM runs a fight for two players", async ({
   // Battle mode keeps the player's own statuses.
   const fight = dock(player);
   const mine = player.getByRole("region", { name: "Twoje statusy" });
-  await expect(player.getByRole("button", { name: /^Użyj/ })).toHaveCount(0);
   await button(fight, "Pokaż kolejność").click();
   await expect(dockQueue(player)).toBeVisible();
   await button(fight, "Zwiń kolejność").click();

@@ -51,6 +51,23 @@ const data: RaceFile = {
       name: "Wola Nieumarłego",
       page: 33,
       text: "kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących punktów [[Życia|keyword:zycie]]. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Nieudany przerzut testu Koncentracji liczy się jako 1 stopień sukcesu.",
+          },
+        ],
+        triggers: [
+          {
+            on: "manual",
+            label: "Użyty Punkt Przeznaczenia",
+            gain: [
+              { pool: { resource: "health" }, amount: "(1+1/5 poziomu)d4" },
+            ],
+          },
+        ],
+      },
     },
     {
       id: "ability:nieumarli:przegnily_umysl",
@@ -58,6 +75,8 @@ const data: RaceFile = {
       name: "Przegniły Umysł",
       page: 33,
       text: "podnosi wartość Progu Obłędu o 25.",
+      combat: {},
+      grants: [{ kind: "derivedStat", stat: "insanityThreshold", amount: 25 }],
     },
   ],
   origins: [
@@ -105,6 +124,7 @@ const data: RaceFile = {
           name: "Krzyk Banshee",
           page: 33,
           text: "wydajesz przeraźliwy krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymają 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń, a ich szansa na sukces kolejnej akcji spadnie o 15. Można wykonać raz na godzinę, jako darmową, pewną akcję.",
+          combat: {},
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",
@@ -168,6 +188,33 @@ const data: RaceFile = {
           name: "Nieczysta Regeneracja",
           page: 33,
           text: "kiedy wartość [[Życia|keyword:zycie]] istoty spadnie poniżej 1/3 maksymalnej wartości, na początku czterech kolejnych tur przywróci sobie 1d4 punktów Życia. Może się aktywować raz na godzinę.",
+          combat: {
+            triggers: [
+              {
+                on: "damageTaken",
+                when: [
+                  { kind: "healthBelowPercent", percent: 33.333333333333336 },
+                  {
+                    kind: "judged",
+                    note: "Życie właśnie spadło poniżej 1/3 maksymalnej wartości, raz na godzinę.",
+                  },
+                ],
+                startsEffect: true,
+              },
+            ],
+            effect: {
+              kind: "buff",
+              duration: { turns: 4 },
+              noManualExit: true,
+              bonuses: [],
+              triggers: [
+                {
+                  on: "turnStart",
+                  gain: [{ pool: { resource: "health" }, amount: "1d4" }],
+                },
+              ],
+            },
+          },
         },
       ],
     },
@@ -216,6 +263,34 @@ const data: RaceFile = {
           name: "Determinacja",
           page: 33,
           text: "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu.",
+          combat: {
+            counters: [
+              {
+                id: "determinacja",
+                name: "Determinacja",
+                max: 7,
+              },
+            ],
+            triggers: [
+              {
+                on: "fail",
+                gain: [
+                  {
+                    pool: {
+                      counter: "determinacja",
+                    },
+                    amount: 1,
+                  },
+                ],
+              },
+            ],
+            pending: [
+              {
+                need: "counter",
+                note: "Wydaj wszystkie ładunki jako darmową akcję, aby obniżyć wynik wybranego nieudanego testu o 2 za ładunek, bez uzyskania sukcesu krytycznego.",
+              },
+            ],
+          },
         },
       ],
     },

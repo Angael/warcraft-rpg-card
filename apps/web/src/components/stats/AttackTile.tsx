@@ -1,5 +1,11 @@
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
+import { NotCounted } from "@/components/shared/NotCounted";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
+import {
+  type BasicAttackChance,
+  type NotCountedNote,
+  basicAttackChance,
+} from "@/domain/combat/combatChance";
 import {
   type WeaponHitCalculation,
   calculateChargeDamageBonus,
@@ -14,6 +20,7 @@ import { ruleList } from "@/lib/handbookRules";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
+import { useAttackWeapon } from "@/store/useAttackWeapon";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 /**
  * Why: centralize battle attack math and universal attack reminders outside the weapon loadout tile.
@@ -30,6 +37,9 @@ interface AttackPanelRow {
   label: string;
   value: string;
   tooltip?: ReactNode;
+  /** A combat bonus is in the value (info tone). */
+  combat?: boolean;
+  notCounted?: readonly NotCountedNote[];
 }
 
 interface AttackPanelCardProps {
@@ -58,6 +68,36 @@ const TARGET_SIZE_MODIFIERS = ruleList("keyword:rozmiar").map(
 
 const formatMetric = (value: number): string =>
   Number.isInteger(value) ? String(value) : value.toFixed(1);
+
+/** The basic attack/shot hit row with this character's combat bonuses, for the weapon picked in the basic actions. */
+const combatHitRow = (chance: BasicAttackChance): AttackPanelRow => ({
+  label: "Trafienie",
+  value: `${chance.total}%`,
+  combat: chance.combat,
+  notCounted: chance.notCounted,
+  tooltip: (
+    <Breakdown
+      title="Szansa trafienia"
+      rows={chance.rows.map((row) =>
+        row.combat
+          ? {
+              label: (
+                <Text as="span" color="info">
+                  {row.label}
+                </Text>
+              ),
+              value: (
+                <Text as="span" color="info">
+                  {row.value}
+                </Text>
+              ),
+            }
+          : row,
+      )}
+      total={{ label: "Razem", value: `${chance.total}%` }}
+    />
+  ),
+});
 
 const hitTooltip = (
   hit: WeaponHitCalculation,
@@ -92,24 +132,40 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
               >
                 {row.label}
               </Text>
-              <Text className={battleClasses.attackPanelValue}>
+              <Text
+                className={battleClasses.attackPanelValue}
+                data-combat={row.combat || undefined}
+              >
                 {row.value}
               </Text>
             </div>
           );
+          const notCounted = row.notCounted?.length ? (
+            <NotCounted notes={row.notCounted} />
+          ) : null;
 
           if (!row.tooltip)
-            return <div key={`${title}-${row.label}`}>{content}</div>;
+            return (
+              <div key={`${title}-${row.label}`}>
+                {content}
+                {notCounted}
+              </div>
+            );
 
           return (
-            <Tooltip
+            <div
               key={`${title}-${row.label}`}
-              {...(typeof row.tooltip === "string"
-                ? { label: row.tooltip, width: 420 }
-                : { content: row.tooltip, size: "sm" as const })}
+              className={battleClasses.attackPanelRowWrap}
             >
-              {content}
-            </Tooltip>
+              <Tooltip
+                {...(typeof row.tooltip === "string"
+                  ? { label: row.tooltip, width: 420 }
+                  : { content: row.tooltip, size: "sm" as const })}
+              >
+                {content}
+              </Tooltip>
+              {notCounted}
+            </div>
           );
         })}
       </div>
@@ -130,6 +186,8 @@ export function AttackTile() {
   const per = getCharacteristicTotal("PER");
   const character = useCharacterStore((state) => state.character);
   const derived = useDerivedCharacter();
+  const attackPick = useAttackWeapon("basicAttack");
+  const shotPick = useAttackWeapon("basicShot");
   const { skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const mbbRank = getSkillRankByKey(
@@ -157,14 +215,6 @@ export function AttackTile() {
     mbsRank,
     10,
   );
-  const shotHit = calculateWeaponHitCalculation(
-    "ranged",
-    ws,
-    bs,
-    mbbRank,
-    mbsRank,
-    0,
-  );
   const throwHit = calculateWeaponHitCalculation(
     "thrown",
     ws,
@@ -188,11 +238,14 @@ export function AttackTile() {
           {
             title: "Atak podstawowy",
             rows: [
-              {
-                label: "Trafienie",
-                value: meleeHit.totalChanceLabel,
-                tooltip: hitTooltip(meleeHit),
-              },
+              combatHitRow(
+                basicAttackChance(
+                  derived,
+                  "basicAttack",
+                  attackPick.weapon,
+                  attackPick.withShield,
+                ),
+              ),
             ],
           },
           {
@@ -218,11 +271,14 @@ export function AttackTile() {
             {
               title: "Strzał podstawowy",
               rows: [
-                {
-                  label: "Trafienie",
-                  value: shotHit.totalChanceLabel,
-                  tooltip: hitTooltip(shotHit),
-                },
+                combatHitRow(
+                  basicAttackChance(
+                    derived,
+                    "basicShot",
+                    shotPick.weapon,
+                    shotPick.withShield,
+                  ),
+                ),
                 {
                   label: "Zasięg",
                   value: `${formatMetric(shotRange)} j`,

@@ -50,6 +50,9 @@ button.row:hover,
   color: var(--text-muted);
 }
 .chance {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: var(--fs-lg);
   font-weight: 700;
   line-height: 1;
@@ -166,4 +169,9 @@ button.row:hover,
 .sum {
   padding-top: 8px;
   border-top: 1px solid var(--border);
+}
+
+/* A combat state or scoped passive is in the chance. */
+.chance[data-combat] {
+  color: var(--tone-info);
 }

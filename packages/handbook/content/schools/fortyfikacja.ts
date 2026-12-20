@@ -17,6 +17,7 @@ const data: SchoolFile = {
       name: "Cios Techniczny",
       page: 395,
       text: "Postać wyprowadza dokładne [[uderzenie|keyword:uderzenie]] we wroga w zwarciu. Obrażenia zdolności rosną o +1 za każdy nadliczbowy stopień sukcesu osiągnięty w rzucie na szansę zdolności.",
+      combat: {},
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -44,6 +45,7 @@ const data: SchoolFile = {
       name: "Podstawy obrony",
       page: 395,
       text: "Umożliwia postaci prawidłowe korzystanie z tarczy.",
+      combat: {},
       circle: 1,
       activation: "pasywna",
     },
@@ -53,6 +55,18 @@ const data: SchoolFile = {
       name: "Pole Prowokujące",
       page: 395,
       text: "Postać otacza się aurą technologicznego pola, które sprawia, że wrogowie będą preferować ją za cel swoich ataków. Każda istota w zasięgu w momencie użycia zostaje sprowokowana. Efekt aktywuje się dodatkowo na początku kolejnej tury Majstra.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            {
+              kind: "reminder",
+              note: "Pole ponownie prowokuje istoty w zasięgu na początku kolejnej tury Majstra.",
+            },
+          ],
+          triggers: [{ on: "turnStart", endsEffect: true }],
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -88,6 +102,26 @@ const data: SchoolFile = {
       name: "Mechanizm: Stacja fortyfikacji",
       page: 395,
       text: "Postać rozstawia maszynę, która wzmacnia możliwości defensywne sojuszników w zasięgu (włączając Majstra). Mechanizm ma 20 punktów Życia, 4 punkty Pancerza i ma rozmiar „średni”. Po upływie czasu działania Mechanizmu kończy się zasilanie efektu stacji (mechanizm przestaje działać), jednak samo urządzenie pozostaje na polu bitwy. Jeśli w ciągu walki mechanizm nie został zniszczony, Majster odzyskuje 1 punkt Złomu.",
+      combat: {
+        pending: [
+          {
+            need: "summon",
+            note: "Stacja: 20 Życia, 4 Pancerza, działa 5 tur, z szansą 67% daje +1 Pancerza w zasięgu 3+1/20 INT.",
+          },
+        ],
+        triggers: [
+          {
+            on: "fightEnd",
+            when: [
+              {
+                kind: "judged",
+                note: "Za każdą rozstawioną Stację fortyfikacji, która przetrwała walkę, odzyskaj 1 Złomu.",
+              },
+            ],
+            gain: [{ pool: { resource: "scrap" }, amount: 1 }],
+          },
+        ],
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -127,6 +161,14 @@ const data: SchoolFile = {
       name: "Ekspertyza w tworzeniu barykad",
       page: 395,
       text: "„Projekt: Rozkładana Barykada” tworzony przez Majstra wymaga kosztu części zredukowanego do 5 srebra (zamiast 30 srebra). Czas budowy Rozkładanej Barykady zostaje skrócony do 1 godziny, a czas naprawy do 30 minut. Waga Rozkładanej Barykady stworzonej przez Majstra jest zredukowana o -2 j..\n\nKRĄG II",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Rozkładana Barykada: 5 srebra zamiast 30, budowa 1 godzinę, naprawa 30 minut, waga −2 j.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
     },
@@ -139,6 +181,20 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["zdolność „Podstawy obrony”"],
+      combat: {
+        pending: [
+          {
+            need: "scopedBonus",
+            note: "Dwie tarcze: wybór tarczy do Bloku, a po turze bez ruchu lub zakończonej przy Barykadzie średnia z obu tarcz +5% do końca kolejnej tury.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Tarcza służy za broń jednoręczną (1d4+1/20 INT); dwie tarcze osłaniają stojących za Majstrem jak Barykada.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -154,6 +210,15 @@ const data: SchoolFile = {
       name: "Ufortyfikowane stacje",
       page: 396,
       text: "Mechanizmy z Ksiąg Majstra zyskują dodatkowo +5 punktów Życia. Kiedy Mechanizm ma otrzymać obrażenia od akcji ofensywnej, która ma objąć więcej niż 1 cel, Majster może wykonać jako darmowa reakcja o koszcie 1 Energii rzut na „Majsterkowanie” z karą -10 – jeśli Majster osiągnie sukces, Mechanizm otrzymuje tylko połowę obrażeń od akcji ofensywnej. Efekt darmowej reakcji może się aktywować nie częściej niż raz na turę na każdy z aktywnych Mechanizmów.",
+      combat: {
+        passive: [{ kind: "reminder", note: "Mechanizmy mają +5 Życia." }],
+        pending: [
+          {
+            need: "reaction",
+            note: "Przy akcji obejmującej ponad 1 cel darmowa reakcja za 1 Energii raz na turę na Mechanizm. Majsterkowanie −10 zmniejsza obrażenia Mechanizmu o połowę przy sukcesie.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -163,6 +228,14 @@ const data: SchoolFile = {
       name: "Barykada kuloodporna",
       page: 396,
       text: "Kiedy sprzymierzona postać znajdująca się na polu przyległym do Rozkładanej Barykady wykonuje „Unik” przeciwko akcji typu „strzał” lub „pocisk”, może wybrać by zamiast przemieścić się na inne pole, móc pozostać na zajmowanym polu. Postać znajdująca się w strefie ochrony Rozkładanej Barykady może wybrać, by użyć „Uniku” jako darmowej reakcji, jednak szansa na sukces takiego użycia „Uniku” jest zredukowany o -20 (jednak nie więcej niż do połowy standardowej szansy na sukces tej reakcji).",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Przy Barykadzie można pozostać na polu po Uniku przed strzałem lub pociskiem; w strefie ochrony także darmowy Unik z karą −20, najwyżej do połowy szansy.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -172,6 +245,25 @@ const data: SchoolFile = {
       name: "Generacja Pędu",
       page: 396,
       text: "Ataki podstawowe wyprowadzone przy użyciu broni dwuręcznej do walki w zwarciu zadają od teraz obrażenia równe 1d12+1/10 STR. Kiedy postać trafia [[atakiem podstawowym|keyword:atak_podstawowy]] lub „Ciosem Technicznym” z wykorzystaniem broni dwuręcznej (wykonano rzut na obrażenia), może wydać 2 punkty Energii, by skrócić czas rzucania kolejnej zdolności typu pocisk lub [[natychmiastowe|keyword:natychmiastowe]] o 0,5 tury.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Atak podstawowy bronią dwuręczną do zwarcia zadaje 1d12+1/10 STR zamiast obrażeń broni.",
+          },
+          {
+            kind: "reminder",
+            note: "Po trafieniu bronią dwuręczną atakiem podstawowym lub Ciosem Technicznym: za 2 Energii kolejny pocisk lub zdolność natychmiastowa krótsze o 0,5 tury.",
+          },
+        ],
+        triggers: [
+          {
+            on: "manual",
+            label: "Skróć kolejny pocisk (2 Energii)",
+            gain: [{ pool: { resource: "energy" }, amount: -2 }],
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -181,6 +273,47 @@ const data: SchoolFile = {
       name: "Wojna okopowa",
       page: 396,
       text: "Kiedy Majster znajduje się na polu przyległym do Rozkładanej Barykady, zasięg jego strzału podstawowego i zdolności typu „strzał” i „pocisk” wzrasta o +1, a ich obrażenia o +1. Kiedy postać wykonuje akcję „Celowanie” na polu przyległym do „Rozkładanej Barykady” może zapłacić 1 punkt Kondycji, by wykonać ją jako akcję darmową, która zwiększa dodatkowo szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] kolejnego strzału podstawowego o +2 %.\n\nKRĄG III",
+      combat: {
+        passive: [
+          {
+            kind: "damage",
+            scope: { kind: "basicShot" },
+            amount: 1,
+            when: [
+              {
+                kind: "judged",
+                note: "Na polu przyległym do Rozkładanej Barykady.",
+              },
+            ],
+          },
+          {
+            kind: "damage",
+            scope: { kind: "abilityType", type: "strzał" },
+            amount: 1,
+            when: [
+              {
+                kind: "judged",
+                note: "Na polu przyległym do Rozkładanej Barykady.",
+              },
+            ],
+          },
+          {
+            kind: "damage",
+            scope: { kind: "abilityType", type: "pocisk" },
+            amount: 1,
+            when: [
+              {
+                kind: "judged",
+                note: "Na polu przyległym do Rozkładanej Barykady.",
+              },
+            ],
+          },
+          {
+            kind: "reminder",
+            note: "Przy Rozkładanej Barykadzie: +1 j. zasięgu strzału podstawowego, strzałów i pocisków. Celowanie za 1 Kondycji jest darmowe i daje +2% krytyka następnego strzału podstawowego.",
+          },
+        ],
+      },
       circle: 2,
       activation: "pasywna",
     },
@@ -193,6 +326,11 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       requirements: ["STR + STA >/= 50; umiejętność „Wytrzymałość (2)”"],
+      combat: {
+        passive: [
+          { kind: "reminder", note: "Możesz korzystać z pancerzy lekkich." },
+        ],
+      },
       puCost: 0,
       requirementRules: [
         [
@@ -208,6 +346,7 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [{ kind: "resourceMax", resource: "health", amount: "1/5 INT" }],
     },
     {
       id: "ability:fortyfikacja:przelamanie_defensywy",
@@ -219,6 +358,23 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Cios Techniczny”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Jeśli Cios Techniczny ma więcej stopni sukcesu niż Parada lub Blok wroga, zadaje mu połowę obrażeń.",
+          },
+          {
+            kind: "chance",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:fortyfikacja:cios_techniczny",
+            },
+            amount: "1/5 INT",
+            when: [{ kind: "judged", note: "Po awansie (4)." }],
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -238,6 +394,18 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 3,
       requirements: ["STR + STA >/= 65"],
+      combat: {
+        pending: [
+          {
+            need: "custom",
+            note: "Mech-Plecak (3 godziny, 4 Złomu) ma wybierany wariant uzbrojenia lub kamuflażu: m.in. Ukrycie +5+1/5 INT i dodatkowy Unik za 3 Energii, raz na turę, do 1/20 INT razy na minutę.",
+          },
+          {
+            need: "reaction",
+            note: "Awans (4): w reakcji na utratę przytomności jednorazowa Osłona (1+1/15 INT)d4 + 10 do następnej tury kosztem plecaka.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -254,6 +422,21 @@ const data: SchoolFile = {
       name: "Energia w defensywie",
       page: 397,
       text: "Po sukcesie akcji „blok” postać może wybrać, by zregenerować 1 punkt Energii lub 1 punkt Kondycji.",
+      combat: {
+        triggers: [
+          {
+            on: "manual",
+            label: "Udany Blok",
+            gain: [
+              {
+                pool: { resource: "energy" },
+                amount: 1,
+                or: [{ resource: "stamina" }],
+              },
+            ],
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 1,
@@ -264,6 +447,21 @@ const data: SchoolFile = {
       name: "Tryby generatora personalnego",
       page: 397,
       text: "Postać zyskuje bonusy zależne od aktualnego poziomu Energii:\n- Poziom Energii 100%: zwiększa zasięg ruchów postaci o +1/+2/+3; postać jest odporna na efekt „spowolnienie”; postać zyskuje +10 bonusu do testów na „Wytrzymałość” w celu przeciwdziałania „Ogłuszeniu”.\n- Poziom Energii 67% i wyższy: zwiększa obrażenia ataku podstawowego postaci o +1/20 STA; zwiększa wartość osłony „Bariery Energii” o +1/20 SPT; obrażenia, zasięg i szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] zdolności „Genialny Strzał” rosną o +1/15 SPT.\n- Poziom Energii pomiędzy wyższy niż 33% i niższy niż 67%: redukuje koszt „Genialnego Strzału” i „Ciosu Technicznego” o 1 punkt Energii, jak również zwiększa ich szansę na sukces o +5. Szansa na aktywację efektów Mechanizmów z Ksiąg Majstra wzrasta o +5%.\n- Poziom Energii 33% i niższy: na koniec tury postać regeneruje 1d4+1 punkt Energii; szansa na sukces [[ataków podstawowych|keyword:atak_podstawowy]], strzałów podstawowych i wszystkich zdolności jest mniejsza o -10, a szansa na trafienie krytyczne postaci o -5%.",
+      combat: {
+        pending: [
+          {
+            need: "conditionalBonus",
+            note: "Progi Energii 100%, ≥67%, >33% i <67%, ≤33% zmieniają ruch, obrażenia, osłonę, zasięg, szanse i koszty, w tym −1 Energii do Genialnego Strzału i Ciosu Technicznego w środkowym trybie.",
+          },
+        ],
+        triggers: [
+          {
+            on: "manual",
+            label: "Koniec tury przy ≤33% Energii",
+            gain: [{ pool: { resource: "energy" }, amount: "1d4+1" }],
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 4,
@@ -274,6 +472,14 @@ const data: SchoolFile = {
       name: "Zasieki",
       page: 397,
       text: "Kiedy wróg wchodzi na pole przyległe do Rozstawianej Barykady stworzonej przez Majstra, musi wykonać on darmowy rzut na „Unik” (nie wywołujący przemieszczenia) – jeśli nie zda, otrzymuje [[natychmiastowe|keyword:natychmiastowe]] obrażenia [[prawdziwe|keyword:prawdziwe]] o wartości 1d4-1+1/5 poziomu Majstra.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Wróg wchodzący na pole przy Barykadzie: darmowy Unik bez ruchu albo 1d4-1+1/5 poziomu prawdziwych obrażeń.",
+          },
+        ],
+      },
       circle: 3,
       activation: "pasywna",
       puCost: 1,
@@ -284,6 +490,7 @@ const data: SchoolFile = {
       name: "Uderzenie Pneumatyczne",
       page: 397,
       text: "Postać wyprowadza potężne [[uderzenie|keyword:uderzenie]], zadając obrażenia fizyczne głównemu celowi w zasięgu [[ataku podstawowego|keyword:atak_podstawowy]], jak również wszystkim wrogom na obszarze rozbłysku wokół Majstra (obrażenia dla głównego celu nie kumulują się). Główny cel musi wykonać rzut na [[Wytrzymałość|skill:wytrzymalosc]] – jeśli go nie zda, zostanie [[ogłuszony|keyword:ogluszenie_x]]. Można użyć nie częściej niż raz na 4 tury.",
+      combat: {},
       circle: 3,
       puCost: 2,
       fields: {

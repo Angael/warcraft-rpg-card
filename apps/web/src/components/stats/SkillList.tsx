@@ -2,11 +2,17 @@
  * Why: skills as something to read during play: name, tested characteristic, rank pips and the chance to roll
  * against. Every row looks the same; only the pips tell how far a skill is trained. A row opens the skill itself: its ladder of ranks
  * (what each gives and costs; pressing one buys or returns it) and how the chance adds up.
+ * Reaction skills add the combat bonuses that cover them (info tone, not-counted mark).
  * Use in: StatsTab, BattleTab (`showEffects`: rank effects under the name, as reminders in a fight).
  * `SkillRows` is the same list to read only, for any character (PartySheetDialog).
  * Keep out: skill maths (domain/engine/skills.ts).
  */
+import { NotCounted } from "@/components/shared/NotCounted";
 import { SkillBonusBreakdown } from "@/components/shared/skillBreakdown";
+import {
+  type ReactionChance,
+  reactionChance,
+} from "@/domain/combat/combatChance";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { DerivedSkill } from "@/domain/engine/derive";
 import {
@@ -56,9 +62,11 @@ const REFUND_REASON: Record<DerivedSkill["refunds"][number]["reason"], string> =
 function SkillEditor({
   reference,
   skill,
+  combat,
 }: {
   reference: SkillReference;
   skill: DerivedSkill;
+  combat?: ReactionChance;
 }) {
   const derived = useDerivedCharacter();
   const character = useCharacterStore((state) => state.character);
@@ -149,6 +157,7 @@ function SkillEditor({
           skill={skill}
           rankBonus={getSkillBonusForRank(reference, skill.rank)}
           labels={derived.modifierLabels}
+          combat={combat}
           chanceFrom={
             skill.chances.length === 0
               ? undefined
@@ -166,16 +175,41 @@ function SkillEditor({
   );
 }
 
-const skillValue = (skill: DerivedSkill) =>
-  skill.chances.length > 0 ? skill.chances.join(" / ") : `+${skill.bonus}`;
+const skillValue = (skill: DerivedSkill, combat?: ReactionChance) =>
+  skill.chances.length > 0
+    ? (combat?.chances ?? skill.chances).join(" / ")
+    : `+${skill.bonus}`;
+
+/** The chance with combat bonuses in the info tone, and the not-counted mark. */
+function SkillChance({
+  skill,
+  combat,
+}: {
+  skill: DerivedSkill;
+  combat?: ReactionChance;
+}) {
+  return (
+    <span
+      className={s.chance}
+      data-combat={combat?.bonuses.length ? true : undefined}
+    >
+      {skillValue(skill, combat)}
+      {combat?.notCounted.length ? (
+        <NotCounted notes={combat.notCounted} />
+      ) : null}
+    </span>
+  );
+}
 
 function SkillRowBody({
   reference,
   skill,
+  combat,
   showEffects = false,
 }: {
   reference: SkillReference;
   skill: DerivedSkill;
+  combat?: ReactionChance;
   showEffects?: boolean;
 }) {
   const effects = showEffects
@@ -200,7 +234,7 @@ function SkillRowBody({
           />
         </span>
       </span>
-      <span className={s.chance}>{skillValue(skill)}</span>
+      <SkillChance skill={skill} combat={combat} />
       {effects.length > 0 ? (
         <span className={s.effects}>{effects.join(" ")}</span>
       ) : null}
@@ -215,7 +249,8 @@ export function SkillRows({
   category: SkillCategory;
   character: Character;
 }) {
-  const { skills } = deriveCharacter(character);
+  const derived = deriveCharacter(character);
+  const { skills } = derived;
   return (
     <div className={s.list}>
       {SKILL_REFERENCES.filter((entry) => entry.category === category).map(
@@ -224,6 +259,7 @@ export function SkillRows({
             <SkillRowBody
               reference={reference}
               skill={skills[reference.id] as DerivedSkill}
+              combat={reactionChance(derived, reference.id)}
             />
           </div>
         ),
@@ -246,24 +282,30 @@ export const SkillList = memo(function SkillList({
       {SKILL_REFERENCES.filter((entry) => entry.category === category).map(
         (reference) => {
           const skill = derived.skills[reference.id] as DerivedSkill;
+          const combat = reactionChance(derived, reference.id);
           return (
             <Popover
               key={reference.id}
               width={380}
               placement="right-start"
               title={reference.name}
-              aside={<span className={s.chance}>{skillValue(skill)}</span>}
+              aside={<SkillChance skill={skill} combat={combat} />}
               trigger={
                 <PlainButton className={s.row}>
                   <SkillRowBody
                     reference={reference}
                     skill={skill}
+                    combat={combat}
                     showEffects={showEffects}
                   />
                 </PlainButton>
               }
             >
-              <SkillEditor reference={reference} skill={skill} />
+              <SkillEditor
+                reference={reference}
+                skill={skill}
+                combat={combat}
+              />
             </Popover>
           );
         },

@@ -4,7 +4,8 @@
  * Use in: any handbook-derived text — wiki entries, ability cards, talents, weapons, alchemy.
  * Renders text unchanged when no created character is active (or `values` is null).
  * Ability cards pass `chanceBonuses` (book-wide talent bonuses): they are added to the "Szansa:"
- * line only, and listed in its tooltip.
+ * line only, and listed in its tooltip. A number with a combat bonus (an active state, a scoped
+ * passive) is drawn in the info tone instead of the accent, the source named in its tooltip.
  * Keep out: parsing/maths (`lib/formula`).
  */
 import { formulaValuesOf } from "@/domain/character/formulaValues";
@@ -13,6 +14,7 @@ import {
   type FormulaSegment,
   type FormulaTerm,
   type FormulaValues,
+  hasCombatTerm,
   resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
@@ -52,8 +54,12 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
     return (
       <>
         {sign}
-        <span className={s.what}>{term.label}</span>
-        <span className={s.value}>{String(term.value).replace(".", ",")}</span>
+        <span className={s.what} data-combat={term.combat || undefined}>
+          {term.label}
+        </span>
+        <span className={s.value} data-combat={term.combat || undefined}>
+          {String(term.value).replace(".", ",")}
+        </span>
       </>
     );
   if (term.kind === "constant")
@@ -101,7 +107,12 @@ export function FormulaBreakdown({
         ))}
         <span className={s.divider} aria-hidden />
         <span className={s.sign}>=</span>
-        <span className={s.total}>{segment.result}</span>
+        <span
+          className={s.total}
+          data-combat={hasCombatTerm(segment) || undefined}
+        >
+          {segment.result}
+        </span>
       </div>
       {note ? <div className={s.note}>{note}</div> : null}
     </div>
@@ -146,7 +157,12 @@ export const FormulaText = memo(function FormulaText({
           <Fragment key={i}>{renderText(seg.text)}</Fragment>
         ) : (
           <Tooltip key={i} content={<FormulaBreakdown segment={seg} />}>
-            <span className={s.formula}>{seg.result}</span>
+            <span
+              className={s.formula}
+              data-combat={hasCombatTerm(seg) || undefined}
+            >
+              {seg.result}
+            </span>
           </Tooltip>
         ),
       )}

@@ -67,10 +67,18 @@ const PREVIOUS_RANKS =
 // (`puSpending.details.abilities`: keys, names) are the handbook's now.
 // Totals are unchanged.
 const HANDBOOK_ABILITY_ROWS = "puSpending.details.abilities";
+// The v8 live battle starts empty for all three v1 saves.
+const BATTLE = "character.battle";
 const INTENDED_DIFFERENCES: Record<string, string[]> = {
-  dalinar: [RACE_CHOICES, ...V2_FIELDS, PREVIOUS_RANKS, HANDBOOK_ABILITY_ROWS],
-  sali: [RACE_CHOICES, ...V2_FIELDS, HANDBOOK_ABILITY_ROWS],
-  zhaara: [RACE_CHOICES, ...V2_FIELDS, HANDBOOK_ABILITY_ROWS],
+  dalinar: [
+    RACE_CHOICES,
+    ...V2_FIELDS,
+    BATTLE,
+    PREVIOUS_RANKS,
+    HANDBOOK_ABILITY_ROWS,
+  ],
+  sali: [RACE_CHOICES, ...V2_FIELDS, BATTLE, HANDBOOK_ABILITY_ROWS],
+  zhaara: [RACE_CHOICES, ...V2_FIELDS, BATTLE, HANDBOOK_ABILITY_ROWS],
 };
 
 const withHandbookAbilityIds = (

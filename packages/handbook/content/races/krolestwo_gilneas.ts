@@ -44,6 +44,19 @@ const data: RaceFile = {
       name: "Widmo Wilka",
       page: 24,
       text: "na początku tury, Bohater ma 25 szansy na oczyszczenie 1 negatywnego (wybranego) efektu magicznego, którym jest objęty.",
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Na początku tury masz 25 szansy na oczyszczenie 1 wybranego negatywnego efektu magicznego, którym jesteś objęty.",
+            when: [
+              {
+                kind: "inFight",
+              },
+            ],
+          },
+        ],
+      },
     },
     {
       id: "ability:krolestwo_gilneas:niestygnacy_gniew",
@@ -51,6 +64,23 @@ const data: RaceFile = {
       name: "Niestygnący gniew",
       page: 24,
       text: "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko Nieumarłym.",
+      combat: {
+        passive: [
+          {
+            kind: "chance",
+            scope: {
+              kind: "all",
+            },
+            amount: 5,
+            when: [
+              {
+                kind: "judged",
+                note: "Tylko akcje ofensywne przeciwko Nieumarłym.",
+              },
+            ],
+          },
+        ],
+      },
     },
   ],
   origins: [
@@ -98,6 +128,34 @@ const data: RaceFile = {
           name: "Determinacja",
           page: 24,
           text: "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu.",
+          combat: {
+            counters: [
+              {
+                id: "determinacja",
+                name: "Determinacja",
+                max: 7,
+              },
+            ],
+            triggers: [
+              {
+                on: "fail",
+                gain: [
+                  {
+                    pool: {
+                      counter: "determinacja",
+                    },
+                    amount: 1,
+                  },
+                ],
+              },
+            ],
+            pending: [
+              {
+                need: "counter",
+                note: "Wydaj wszystkie ładunki jako darmową akcję, aby obniżyć wynik wybranego nieudanego testu o 2 za ładunek, bez uzyskania sukcesu krytycznego.",
+              },
+            ],
+          },
         },
       ],
     },
@@ -158,6 +216,38 @@ const data: RaceFile = {
           name: "Forma Wilka",
           page: 24,
           text: "przeklęty człowiek może zmieniać swoją formę w Worgena. W tej postaci zasięg jego Szarży i Biegu jest zwiększony o 1, a jego szansa na trafienie krytyczne rośnie o 3%. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY (zwarcie). Transformacja jest darmową, pewną akcją. Powrót do formy Człowieka zajmuje 0,5 tury i jest pewną akcją typu „Inne”.",
+          combat: {
+            effect: {
+              kind: "form",
+              exitCastTime: {
+                turns: 0.5,
+              },
+              bonuses: [
+                {
+                  kind: "stat",
+                  grant: {
+                    kind: "movement",
+                    movement: 0,
+                    charge: 1,
+                    run: 1,
+                  },
+                },
+                {
+                  kind: "critRange",
+                  scope: {
+                    kind: "all",
+                  },
+                  amount: 3,
+                },
+              ],
+            },
+            pending: [
+              {
+                need: "transformation",
+                note: "W formie atak bez broni liczy się jako broń jednoręczna do walki w zwarciu i zadaje 1d6+1/20 AGY.",
+              },
+            ],
+          },
         },
         {
           id: "ability:krolestwo_gilneas_worgeni:klatwa_wilka",
@@ -165,6 +255,23 @@ const data: RaceFile = {
           name: "Klątwa Wilka",
           page: 24,
           text: "tej istoty nie można wskrzesić jako nieumarłego. Zwiększa szansę na sukces akcji ofensywnych przeciwko Nieumarłym o 5.",
+          combat: {
+            passive: [
+              {
+                kind: "chance",
+                scope: {
+                  kind: "all",
+                },
+                amount: 5,
+                when: [
+                  {
+                    kind: "judged",
+                    note: "Tylko akcje ofensywne przeciwko Nieumarłym.",
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },

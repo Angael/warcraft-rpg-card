@@ -15,11 +15,38 @@ import {
   handbookAbility,
   resolveAbility,
 } from "@/domain/abilities/handbookAbilities";
+import { combatChance } from "@/domain/combat/combatChance";
+import { actionFacts } from "@/domain/combat/combatContext";
+import { sourceLabel } from "@/domain/engine/characterDerived";
 import type { CharacterDerived } from "@/domain/engine/characterDerived";
+import { abilityNotes } from "@/domain/engine/combat";
 import type { DerivedAbility } from "@/domain/engine/derive";
 import type { Ability } from "@/types/schemas/abilities";
 
 export const NOT_STORED_INDEX = -1;
+
+/** The engine view plus the combat chance bonuses (stance, scoped passives) for this ability. */
+const withCombat = (ability: DerivedAbility, derived: CharacterDerived) => {
+  const view = derivedAbilityView(ability, derived.modifierLabels);
+  const combat = combatChance(
+    derived,
+    actionFacts({ key: ability.handbookId }),
+    derived.modifierLabels,
+  );
+  // Changes other owned entries make to this ability (`abilityNote`), as "not counted" notes.
+  const changes = abilityNotes(derived, ability.handbookId).map(
+    ({ sourceId, note }) => ({
+      source: `Zmienia: ${sourceLabel(sourceId, derived.modifierLabels)}`,
+      note: `— ${note}`,
+    }),
+  );
+  const notCounted = [...changes, ...combat.notCounted];
+  return {
+    ...view,
+    chanceBonuses: [...view.chanceBonuses, ...combat.bonuses],
+    ...(notCounted.length ? { notCounted } : {}),
+  };
+};
 
 /**
  * A free ability of a book the character has open needs no purchase, so a save that lists it
@@ -59,9 +86,7 @@ export const buildAbilityItems = (
       : undefined;
     if (engine) shown.add(engine);
     const catalog = handbookAbility(stored.abilityId);
-    const engineView = engine
-      ? derivedAbilityView(engine, derived.modifierLabels)
-      : undefined;
+    const engineView = engine ? withCombat(engine, derived) : undefined;
     const view = engineView && {
       ...engineView,
       legacy: engineView.legacy && !isFreeFromOpenBook(catalog, derived),
@@ -108,7 +133,7 @@ export const buildAbilityItems = (
         key: rowKey(ability.handbookId, NOT_STORED_INDEX),
         index: NOT_STORED_INDEX,
         ability: { ...resolved, name: ability.name ?? resolved.name },
-        derived: derivedAbilityView(ability, derived.modifierLabels),
+        derived: withCombat(ability, derived),
       };
     });
 

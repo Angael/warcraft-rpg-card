@@ -1,6 +1,19 @@
+import { MOCK_CHARACTER_PARTICIPANT } from "@/campaign/mockCampaign";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
+import { useCharacterStore } from "@/store/characterStore";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Participant } from "@wrpg/campaign";
+import type { CombatState } from "@wrpg/campaign";
+import {
+  type ComponentProps,
+  type ReactElement,
+  type ReactNode,
+  useLayoutEffect,
+} from "react";
 import { AbilityCard } from "./AbilityCard";
+import { AbilityUseStage, type FightLink } from "./useAbilityUse";
+
+type AbilityCardProps = ComponentProps<typeof AbilityCard>;
 
 const ORZEZWIENIE =
   "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury.\n\nTyp: natychmiastowe\nCzas rzucania: darmowe\nWartość: 1d4 Energii\nKoszt: 1 Energii\nZasięg: 10\nSzansa: UM + 10";
@@ -197,5 +210,255 @@ export const Quest: Story = {
       bought: false,
     }),
     derived: undefined,
+  },
+};
+
+const USE_ABILITY = {
+  ...meta.args.ability,
+  description: ORZEZWIENIE.replace("Koszt: 1 Energii", "Koszt: 3 Energii")
+    .replace("Czas rzucania: darmowe", "Czas rzucania: 1 tura")
+    .replace(" Można użyć w jednej turze obok innej zdolności.", ""),
+};
+
+const USE_DERIVED = {
+  legacy: false,
+  chanceBonuses: [],
+  modifications: [],
+  stats: [
+    { field: "cost", label: "Koszt", value: "3 Energii" },
+    { field: "castTime", label: "Czas rzucania", value: "1 tura" },
+    { field: "cooldown", label: "Odnowienie", value: "raz na 4 tury" },
+    { field: "range", label: "Zasięg", value: "10 j." },
+  ],
+  mechanics: {
+    cost: [{ resource: "energy", amount: 3 }],
+    castTime: { turns: 1 },
+    cooldown: { every: 4, unit: "turn" },
+  },
+} satisfies NonNullable<AbilityCardProps["derived"]>;
+
+const POOLS = {
+  energy: 12,
+  stamina: 6,
+  health: 30,
+  preparation: 1,
+  other: 0,
+  otherName: "",
+};
+
+const fightWith = (me: Partial<Participant>, isMine = true) => ({
+  me: { ...MOCK_CHARACTER_PARTICIPANT, ...me },
+  isMine,
+  send: async () => true,
+});
+
+const staged =
+  (stage: { fight: FightLink | null; values: typeof POOLS }) =>
+  (Story: () => ReactElement) => (
+    <AbilityUseStage.Provider value={stage}>
+      <Story />
+    </AbilityUseStage.Provider>
+  );
+
+/** The owner's active ability: "Użyj" in the header pays the cost (and in a fight, turn time and cooldown). */
+export const UseReady: Story = {
+  args: {
+    usable: true,
+    variant: "battle",
+    ability: USE_ABILITY,
+    derived: USE_DERIVED,
+  },
+  decorators: [staged({ fight: fightWith({}), values: POOLS })],
+};
+/** Never blocked: too little Energy and no turn time left mute the button; the tooltip lists why. */
+export const UseMuted: Story = {
+  args: UseReady.args,
+  decorators: [
+    staged({
+      fight: fightWith({ turnSpent: 0.5 }),
+      values: { ...POOLS, energy: 1 },
+    }),
+  ],
+};
+/** A cooldown from the campaign fight sits quietly beside the button. */
+export const UseOnCooldown: Story = {
+  args: UseReady.args,
+  decorators: [
+    staged({
+      fight: fightWith({
+        cooldowns: [
+          {
+            key: meta.args.ability.abilityId,
+            name: "Orzeźwienie",
+            turns: 2,
+          },
+        ],
+      }),
+      values: POOLS,
+    }),
+  ],
+};
+/** Wide card on the abilities tab, outside a fight: only the cost counts. */
+export const UseManage: Story = {
+  args: { usable: true, ability: USE_ABILITY, derived: USE_DERIVED },
+  decorators: [staged({ fight: null, values: POOLS })],
+};
+
+/** Puts a fight state on the store's character for the card to read. */
+function WithBattle({
+  battle,
+  children,
+}: { battle: CombatState; children: ReactNode }) {
+  useLayoutEffect(() => {
+    const previous = useCharacterStore.getState().character;
+    useCharacterStore.setState({ character: { ...previous, battle } });
+    return () => {
+      useCharacterStore.setState({ character: previous });
+    };
+  }, [battle]);
+  return <>{children}</>;
+}
+
+const STANCE = "ability:orez:stan_bitewny";
+const STANCE_BATTLE: CombatState = {
+  active: [{ entryId: STANCE }],
+  counters: {},
+  turn: [],
+  fired: {},
+};
+
+/** A state that is on: "aktywna" in the header, the use button pressed; pressing it again leaves the state. */
+export const ActiveStance: Story = {
+  args: {
+    usable: true,
+    variant: "battle",
+    ability: resolveAbility({ abilityId: STANCE, bought: true }),
+    derived: {
+      legacy: false,
+      chanceBonuses: [],
+      modifications: [],
+      stats: [{ field: "castTime", label: "Czas rzucania", value: "1 tura" }],
+      mechanics: { cost: [], castTime: { turns: 1 } },
+    },
+  },
+  decorators: [
+    (Story) => (
+      <WithBattle battle={STANCE_BATTLE}>
+        <Story />
+      </WithBattle>
+    ),
+    staged({ fight: null, values: POOLS }),
+  ],
+};
+
+/** A combat state adds to the chance: the number is in the info tone, its tooltip names the stance; the mark
+ *  beside it lists what the app leaves to the table. */
+export const CombatChance: Story = {
+  args: {
+    derived: {
+      ...meta.args.derived,
+      chanceBonuses: [{ label: "Stan bitewny", amount: 5, combat: true }],
+      notCounted: [
+        {
+          source: "Ulepszony stan bitewny",
+          note: "Tylko gdy cel stoi w zasięgu ataku. Prowadzący ocenia.",
+        },
+      ],
+    },
+  },
+};
+export const CombatChanceBattle: Story = {
+  args: { ...CombatChance.args, variant: "battle" },
+};
+
+const DAR_NAARU = "ability:draenei_draenei_z_exodaru:dar_naaru";
+const darNaaruArgs = {
+  usable: true,
+  variant: "battle" as const,
+  ability: resolveAbility({ abilityId: DAR_NAARU, bought: true }),
+  derived: {
+    legacy: false,
+    chanceBonuses: [],
+    modifications: [],
+    stats: [{ field: "castTime", label: "Czas rzucania", value: "darmowe" }],
+    mechanics: { cost: [], castTime: { free: true } },
+  },
+} satisfies Partial<AbilityCardProps>;
+
+/** Limited to 3 uses a day: the button counts them ("Użyj · 1/3 dziś"). */
+export const UsesPerDay: Story = {
+  args: darNaaruArgs,
+  decorators: [
+    (Story) => (
+      <WithBattle
+        battle={{
+          active: [],
+          counters: { [`${DAR_NAARU}#uses`]: 1 },
+          turn: [],
+          fired: {},
+        }}
+      >
+        <Story />
+      </WithBattle>
+    ),
+    staged({ fight: null, values: POOLS }),
+  ],
+};
+/** All 3 used today: muted with the reason in the tooltip, still usable. */
+export const UsesSpent: Story = {
+  args: darNaaruArgs,
+  decorators: [
+    (Story) => (
+      <WithBattle
+        battle={{
+          active: [],
+          counters: { [`${DAR_NAARU}#uses`]: 3 },
+          turn: [],
+          fired: {},
+        }}
+      >
+        <Story />
+      </WithBattle>
+    ),
+    staged({ fight: null, values: POOLS }),
+  ],
+};
+
+const WIEKSZA_PARADA = "ability:walka:wieksza_parada";
+/** A passive with a manual trigger: "Udana Parada" is a button the player presses when the parry succeeds. */
+export const ManualTrigger: Story = {
+  args: {
+    usable: true,
+    variant: "battle",
+    ability: resolveAbility({ abilityId: WIEKSZA_PARADA, bought: true }),
+    derived: {
+      legacy: false,
+      chanceBonuses: [],
+      modifications: [],
+      stats: [],
+    },
+  },
+  decorators: [
+    (Story) => (
+      <WithBattle battle={{ active: [], counters: {}, turn: [], fired: {} }}>
+        <Story />
+      </WithBattle>
+    ),
+    staged({ fight: null, values: POOLS }),
+  ],
+};
+
+/** Another owned entry changes this ability in a way no grant op expresses: "Zmienia: …" beside the chance. */
+export const ChangedByAnother: Story = {
+  args: {
+    derived: {
+      ...meta.args.derived,
+      notCounted: [
+        {
+          source: "Zmienia: Mistrz Parady",
+          note: "— kość obrażeń rośnie do d8",
+        },
+      ],
+    },
   },
 };

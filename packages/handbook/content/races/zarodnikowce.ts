@@ -69,6 +69,28 @@ const data: RaceFile = {
       name: "Magia Zarodników",
       page: 50,
       text: "zyskujesz dostęp do Wielkiej Księgi Grzybów. Otrzymujesz zdolność „Zgrzybiały Osobnik” z tej księgi, nawet jeśli nie spełniasz warunków, jednak Awanse liczą się dopiero od poziomu 8mego postaci. Nie możesz wykupić zdolności „Grzyb z Wnętrza” tej księgi. Jeśli nie masz zasobu Energii, otrzymujesz go: wynosi 5+1/5 poziomu.",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Bez zasobu Energii otrzymujesz 5+1/5 poziomu Energii.",
+          },
+          {
+            need: "modifiesOther",
+            note: "Awanse Zgrzybiałego Osobnika liczą się od poziomu 8. Nie możesz wykupić Grzyba z Wnętrza.",
+          },
+        ],
+      },
+      grants: [
+        {
+          kind: "schoolAccess",
+          schoolId: "abilitySchool:wielka_ksiega_grzybow",
+        },
+        {
+          kind: "ability",
+          abilityId: "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik",
+        },
+      ],
     },
     {
       id: "ability:zarodnikowce:znajomosc_botaniki",
@@ -76,6 +98,13 @@ const data: RaceFile = {
       name: "Znajomość botaniki",
       page: 50,
       text: "zyskujesz zdolność „Herbalizm” z Księgi Tajemnic Alchemicznych.",
+      combat: {},
+      grants: [
+        {
+          kind: "ability",
+          abilityId: "ability:ksiega_tajemnic_alchemicznych:herbalizm",
+        },
+      ],
     },
     {
       id: "ability:zarodnikowce:rozsianie_zarodnikow",
@@ -83,6 +112,7 @@ const data: RaceFile = {
       name: "Rozsianie zarodników",
       page: 50,
       text: "za 0,5 tury, wyzwalasz falę usypiających zarodników. Wszystkie istoty w rozbłysku muszą wykonać test na „Uśpienie (0)”. Możesz użyć tego efektu raz na 10 tur, maksymalnie 3 razy dziennie.",
+      combat: { uses: { per: "day", count: 3 } },
       fields: {
         "Czas rzucania": "0,5 tury",
         Odnowienie: "raz na 10 tur, 3 razy dziennie",

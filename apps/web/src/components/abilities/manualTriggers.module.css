@@ -1,0 +1,27 @@
+/* Buttons for events the app can't see, in a wrapping row. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+/* Toast lines. */
+.line,
+.roll {
+  display: block;
+}
+
+.roll {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.rollResult {
+  color: var(--text-muted);
+}
+
+.arrow {
+  margin: 0 4px;
+  vertical-align: -1px;
+  color: var(--text-muted);
+}

@@ -21,6 +21,14 @@ const data: SchoolFile = {
       name: "Zawodowy Inżynier",
       page: 384,
       text: "Postać zyskuje dostęp do „Księgi Technologii”. Zyskuje zdolność „Majster” z tej księgi, jak również pulę 3 PU do wydania na inne zdolności z tej księgi.\n\nPostać może użyć 1 Punktu Przygotowania, by w ciągu 1 godziny czasu móc wykonać przedmioty z Księgi Technologii, których standardowe wytworzenie zajęłoby do 90+INT minut.\n- Awanse (3): postać zyskuje +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].\n- Awanse (6): koszt „części” potrzebnych do wytworzenia przedmiotów z Księgi Technologii jest zredukowany o 20+1/2 INT %.\n- Awanse (9): postać zyskuje +1 dodatkowy Punkt Przygotowania.\n- Awanse (12): użycie Punktu Przygotowania w celu szybszego wykonania przedmiotów w ramach tej zdolności wymaga jedynie 45 minut (zamiast 1 godziny).",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Awanse (3) i (9): po +1 Punkcie Przygotowania; brak warunku grantu opartego na wykupionym awansie.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna",
       grants: [
@@ -45,6 +53,30 @@ const data: SchoolFile = {
       name: "Złom",
       page: 384,
       text: "Pasywna: Postać zyskuje dostęp do dodatkowego zasobu/przedmiotu – „Złom”. Każdy „punkt” Złomu waży 0,15 j.. Na początku każdego dnia postać generuje 1/15 INT j. Złomu (symbolizuje to ogólną zaradność Majstra w znajdywaniu materiałów w otaczającym świecie czy pasywny dostęp do zasobów postaci).\n\nPodczas tworzenia przedmiotów z Księgi Technologii postać może wybrać, by zamiast użyć wymaganych zasobów (części, miedzi, żelaza, pyłu magicznego i/lub Kryształu magicznego) wykorzystać do stworzenia przedmiotu Złom. Każdy wykorzystany punkt Złomu pokrywa zapotrzebowanie na zasoby o koszcie 20+1/5 INT srebra.\n\nPodczas tworzenia przedmiotów można wybrać, by przy pomocy Złomu pokryć całe zapotrzebowanie na składniki lub zrobić to tylko częściowo. Jeśli wartość przedmiotu jest mniejsza niż wartość wykorzystanego Złomu, nadliczbowa „wartość” zostaje zamieniona na zasób „części” o adekwatnej wartości. Złom jest również zasobem wykorzystywanym do użycia niektórych zdolności z Ksiąg Majstra.\n\nAktywna: postać może wybrać, by zezłomować posiadany przed siebie przedmiot, by wygenerować dodatkowy punkt Złomu. Postać niszczy 1 element pancerza (pancerz lekki lub płytowy), tarczę lub broń, by wygenerować 1 punkt Złomu.",
+      combat: {
+        triggers: [
+          {
+            on: "success",
+            scope: {
+              kind: "ability",
+              abilityId: "ability:inzynieria_ogolna:zlom",
+            },
+            gain: [{ pool: { resource: "scrap" }, amount: 1 }],
+          },
+        ],
+        pending: [
+          {
+            need: "renewal",
+            note: "Na początku każdego dnia +1/15 INT Złomu.",
+          },
+        ],
+        passive: [
+          {
+            kind: "reminder",
+            note: "Zezłomowanie wymaga zniszczenia elementu pancerza lekkiego lub płytowego, tarczy albo broni.",
+          },
+        ],
+      },
       circle: 1,
       activation: "pasywna/aktywna",
       fields: {
@@ -67,6 +99,14 @@ const data: SchoolFile = {
       circle: 1,
       activation: "pasywna",
       requirements: ["umiejętność Mistycyzm (3)"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Po 10 minutach badania szczątków Konstruktu udany Mistycyzm daje 1 Złom. Mistrz Gry ocenia modyfikator i liczbę prób dla masywnego Konstruktu.",
+          },
+        ],
+      },
       pageEnd: 385,
       puCost: 0,
       requirementRules: [
@@ -85,6 +125,19 @@ const data: SchoolFile = {
       name: "Naprawa Metalu",
       page: 385,
       text: "Majster przeprowadza szybką konserwację i [[wzmocnienie|keyword:wzmocnienie]] metalowych i technologicznych elementów celu. Na 1+1/20 INT tur pancerz celu wzrasta o +1. Aby użyć na postaci, musi ona mieć elementy metalowe lub przynajmniej 1 element pancerza lekkiego/płytowego. Jeśli cel jest konstruktem, pojazdem lub konstrukcją, zostaje ona dodatkowo uzdrowiona o 2d4+1/15 INT.",
+      combat: {
+        pending: [
+          {
+            need: "buff",
+            note: "Czas działania Naprawy Metalu wynosi 1+1/20 INT tur.",
+          },
+        ],
+        effect: {
+          kind: "buff",
+          target: "any",
+          bonuses: [{ kind: "stat", grant: { kind: "armor", amount: 1 } }],
+        },
+      },
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -118,6 +171,14 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       requirements: ["umiejętność Przeszukiwanie (3); INT>/= 40"],
+      combat: {
+        pending: [
+          {
+            need: "trigger",
+            note: "Po walce i 5 minutach szukania rzut d100 za każdy zużyty przedmiot z Księgi Technologii; wynik w zakresie 5+1/20 INT daje 1 Złom.",
+          },
+        ],
+      },
       puCost: 0,
       requirementRules: [
         [
@@ -140,6 +201,27 @@ const data: SchoolFile = {
       name: "Mecha-Zwierzak",
       page: 385,
       text: "Postać tworzy małego, robotycznego towarzysza, którym możesz sterować i wydawać mu polecenia. Może samodzielnie chodzić i pływać, ale nie latać. Mecha-Zwierzak ma 15 punktów Życia, 3 punkty Pancerza i ma rozmiar „mały”. Zwierzak ma możliwość podstawowego zrozumienia komend, ale nie jest w stanie mówić – może jedynie potwierdzać, lub zaprzeczać na zadane pytania. Niepowodzenie w rzucie tworzy Mechazwierzaka, jednak ma on wbudowaną wadę sprzętową (ocenia Mistrz Gry). Mecha-zwierzak dezaktywuje się po 24 godzinach, chyba, że zostanie zasilony – kosztem 1 Złomu i 5 minut czasu.",
+      combat: {
+        effect: {
+          kind: "buff",
+          bonuses: [
+            { kind: "renewal", resource: "energy", stop: true },
+            {
+              kind: "reminder",
+              note: "Po 24 godzinach ponowne zasilenie wymaga 1 Złomu i 5 minut.",
+            },
+          ],
+          duration: { minutes: 1440 },
+        },
+        onFail: "fullCost",
+        pending: [
+          {
+            need: "summon",
+            note: "Mecha-Zwierzak ma 15 Życia i 3 Pancerza. Porażka daje wadliwego zwierzaka.",
+          },
+          { need: "custom", note: "Czas tworzenia: 60-1/2 INT minut." },
+        ],
+      },
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -147,6 +229,17 @@ const data: SchoolFile = {
         "Czas rzucania": "60-1/2 INT minut",
         Koszt: "wstrzymuje bazową regenerację energii, 1 Złom",
         Szansa: "Majsterkowanie + 20",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "scrap",
+            amount: 1,
+          },
+        ],
+        castTime: {
+          minutes: 60,
+        },
       },
     },
     {
@@ -159,6 +252,15 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 1,
       requirements: ["zdolność „Złom”"],
+      combat: {
+        counters: [{ id: "lepszy_zlom", name: "Lepszy Złom" }],
+        pending: [
+          {
+            need: "renewal",
+            note: "Na początku każdego dnia +1 Lepszego Złomu.",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -178,6 +280,42 @@ const data: SchoolFile = {
       activation: "aktywna",
       puCost: 1,
       requirements: ["umiejętność Majsterkowanie (4); AGY>/= 35"],
+      combat: {
+        triggers: [
+          {
+            on: "success",
+            scope: {
+              kind: "ability",
+              abilityId:
+                "ability:inzynieria_ogolna:natychmiastowa_generacja_czesci",
+            },
+            gain: [{ pool: { resource: "scrap" }, amount: 1 }],
+          },
+          {
+            on: "crit",
+            scope: {
+              kind: "ability",
+              abilityId:
+                "ability:inzynieria_ogolna:natychmiastowa_generacja_czesci",
+            },
+            gain: [
+              {
+                pool: {
+                  counter: "lepszy_zlom",
+                  entryId: "ability:inzynieria_ogolna:wiekszy_zlom",
+                },
+                amount: 1,
+              },
+            ],
+          },
+        ],
+        pending: [
+          {
+            need: "trigger",
+            note: "Dodatkowy 1 Złom za każde 2 nadliczbowe stopnie sukcesu.",
+          },
+        ],
+      },
       fields: {
         Typ: "natychmiastowe",
         "Czas rzucania": "1 minuta",
@@ -220,6 +358,19 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 2,
       requirements: ["zdolność „Naprawa metalu”"],
+      combat: {
+        passive: [
+          {
+            kind: "reminder",
+            note: "Naprawa Metalu leczy cel o +1 za każde 2 nadliczbowe stopnie sukcesu.",
+          },
+          {
+            kind: "abilityNote",
+            abilityIds: ["ability:inzynieria_ogolna:naprawa_metalu"],
+            note: "pierwsze użycie w ciągu minuty nie zajmuje czasu",
+          },
+        ],
+      },
       requirementRules: [
         [
           {
@@ -240,6 +391,14 @@ const data: SchoolFile = {
       requirements: [
         "zdolność „Mecha-zwierzak”, umiejętność Majsterkowanie (5)",
       ],
+      combat: {
+        pending: [
+          {
+            need: "summon",
+            note: "Opcjonalny moduł Mecha-Zwierzaka kosztuje 1 dodatkowy Złom; m.in. Tele-wizjery raz na turę, kamuflaż +30 do Ukrycia przez 10 minut do 1/20 INT razy dziennie.",
+          },
+        ],
+      },
       puCost: 0,
       requirementRules: [
         [
@@ -261,6 +420,7 @@ const data: SchoolFile = {
       name: "Podkręcenie Stacji",
       page: 386,
       text: "Postać skupia swoje technologiczne wysiłki na jednym z Mechanizmów z Ksiąg Majstra znajdującym się obecnie na polu bitwy. Przy sukcesie zdolności Mechanizm aktywuje swój efekt w tej turze 1 dodatkowy raz (bez konieczności wykonywania rzutu na szansę Mechanizmu). Jeśli efektem Mechanizmu ponownie zostanie objęty ten sam cel, efekty działania mogą się kumulować. Można użyć nie częściej niż raz na 3 tury.",
+      combat: {},
       circle: 3,
       activation: "aktywna",
       puCost: 3,

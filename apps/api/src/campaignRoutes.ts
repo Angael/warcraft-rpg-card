@@ -13,6 +13,7 @@ import {
   type CampaignState,
   type CampaignSummary,
   type CampaignView,
+  type CombatEvent,
   FILE_HEAD_BYTES,
   IMAGE_TYPES,
   type InviteCharacter,
@@ -20,19 +21,17 @@ import {
   MAX_NAME,
   applyAction,
   characterParticipantId,
-  fightEndValues,
+  combatChange,
   fileTypeOf,
   isAllowed,
   parseAction,
   parseResourceValues,
   parseTimePassed,
   parseXpAward,
-  readResourceLimits,
   stateForPlayers,
-  timePassedValues,
-  turnStartValues,
   turnStartedBy,
 } from "@wrpg/campaign";
+import { HANDBOOK_COMBAT } from "@wrpg/handbook";
 import type { Context, Hono } from "hono";
 import { streamSSE } from "hono/streaming";
 import type { CampaignRow } from "./campaignDb.ts";
@@ -100,6 +99,14 @@ const readName = async (c: Context) => {
 
 type CampaignEnv = { Variables: { user: UserRow } };
 
+type Member = { user_id: number; slug: string };
+const combatDefs = (entryId: string) => HANDBOOK_COMBAT[entryId];
+
+/** The participant is in the campaign's running fight. */
+const isFighting = (state: CampaignState, participantId: string) =>
+  state.combat !== null &&
+  state.participants.some((p) => p.id === participantId && p.inCombat);
+
 /** The picture's address; the token in it changes with every new picture, so browsers may keep it for long. */
 const coverUrlOf = (campaign: CampaignRow, viaInvite = false) =>
   campaign.cover
@@ -129,12 +136,17 @@ export function addCampaignRoutes(
     notify(id);
   };
 
-  const renewResources = (
-    { user_id, slug }: { user_id: number; slug: string },
-    edit: Parameters<Db["editResources"]>[2],
+  /** A member receives one revision and one notification for the event and all its consequences. */
+  const runCombat = (
+    { user_id, slug }: Member,
+    inFight: boolean,
+    events: readonly CombatEvent[],
   ) => {
-    if (db.editResources(user_id, slug, edit) === true)
-      characterSaved(user_id, slug);
+    const result = db.editResources(user_id, slug, (character, envelope) =>
+      combatChange(character, envelope, { inFight }, combatDefs, events),
+    );
+    if (result === true) characterSaved(user_id, slug);
+    return result;
   };
 
   const ownIds = (id: string, userId: number) =>
@@ -389,22 +401,29 @@ export function addCampaignRoutes(
     if (transition.states) {
       const { before, after } = transition.states;
       const startedId = turnStartedBy(before, action, after);
-      if (startedId !== null) {
-        const member = db
-          .campaignMembers(id)
-          .find((m) => characterParticipantId(m.user_id, m.slug) === startedId);
-        if (member)
-          renewResources(member, (character, envelope) =>
-            turnStartValues(
-              character,
-              readResourceLimits(envelope),
-              after.participants.find((p) => p.id === startedId)?.turnRenewal,
-            ),
+      // The turn that was running ends when another one starts (a round correction starts none).
+      const endedId =
+        startedId !== null && before.combat ? before.combat.activeId : null;
+      const fightStarted = before.combat === null && after.combat !== null;
+      const fightEnded = before.combat !== null && after.combat === null;
+      for (const member of db.campaignMembers(id)) {
+        const pid = characterParticipantId(member.user_id, member.slug);
+        const events: CombatEvent[] = [];
+        if (pid === endedId) events.push({ type: "turnEnd" });
+        if (fightStarted && isFighting(after, pid))
+          events.push({ type: "fightStart" });
+        if (pid === startedId)
+          events.push({
+            type: "turnStart",
+            amount: after.participants.find((p) => p.id === pid)?.turnRenewal,
+          });
+        if (fightEnded) events.push({ type: "fightEnd" });
+        if (events.length)
+          runCombat(
+            member,
+            isFighting(after, pid) || isFighting(before, pid),
+            events,
           );
-      }
-      if (action.type === "endCombat" && before.combat !== null) {
-        for (const member of db.campaignMembers(id))
-          renewResources(member, fightEndValues);
       }
     }
     notify(id);
@@ -436,9 +455,13 @@ export function addCampaignRoutes(
       if (!open || !member) return notFound(c);
       if (!open.isGm) return forbidden(c);
       if (!values) return c.json({ error: "bad resources" }, 400);
-      const result = db.editResources(member.user_id, member.slug, values);
+      const pid = characterParticipantId(member.user_id, member.slug);
+      const result = runCombat(
+        member,
+        isFighting(db.campaignState(open.campaign), pid),
+        [{ type: "resources", values }],
+      );
       if (result === false) return c.json({ error: "old save format" }, 409);
-      if (result === true) characterSaved(member.user_id, member.slug);
       return sendView(c, open.campaign.id);
     },
   );
@@ -479,9 +502,12 @@ export function addCampaignRoutes(
         () => "",
       ),
     );
+    const state = db.campaignState(open.campaign);
     for (const member of db.campaignMembers(id))
-      renewResources(member, (character, envelope) =>
-        timePassedValues(character, readResourceLimits(envelope), elapsed),
+      runCombat(
+        member,
+        isFighting(state, characterParticipantId(member.user_id, member.slug)),
+        [{ type: "timePassed", ...elapsed }],
       );
     notify(id);
     return sendView(c, id);

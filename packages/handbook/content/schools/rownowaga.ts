@@ -86,6 +86,9 @@ const data: SchoolFile = {
         "nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Zielone usta”",
         "SPT + INT >= 50",
       ],
+      mechanicsCurated: {
+        cost: [],
+      },
       requirementRules: [
         [
           {
@@ -318,6 +321,11 @@ const data: SchoolFile = {
         "Czas rzucania": "darmowe / 1 akcja reakcji",
         Szansa: "UM+5",
       },
+      mechanicsCurated: {
+        castTime: {
+          free: true,
+        },
+      },
       mechanics: {
         cost: [
           {
@@ -369,6 +377,17 @@ const data: SchoolFile = {
         "Czas rzucania": "darmowe (aktywacja i podtrzymywanie)",
         "Czas trwania": "2 tury",
         Szansa: "UM",
+      },
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 5,
+          },
+        ],
+        castTime: {
+          free: true,
+        },
       },
       mechanics: {
         cooldown: {

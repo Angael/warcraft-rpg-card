@@ -592,3 +592,53 @@ test("firstRank must be the lowest rank the text names", () => {
     /does not start at firstRank 2/,
   );
 });
+
+test("derivedStat: stat words, percent rates and formula amounts", () => {
+  const check = (text: string, grant: Record<string, unknown>) =>
+    statGrantIssues({ kind: "derivedStat", ...grant }, stat("X", text));
+  assert.deepEqual(
+    check("zwiększa Odporność na Magię o 1.", {
+      stat: "magicResistance",
+      amount: 1,
+    }),
+    [],
+  );
+  assert.deepEqual(
+    check("zwiększa Współczynnik Doświadczenia o 10%.", {
+      stat: "experienceRate",
+      amount: 10,
+    }),
+    [],
+  );
+  assert.deepEqual(
+    check("obciążenie zwiększa się o 3+1/5 poziomu.", {
+      stat: "carryCapacity",
+      amount: "3+1/5 poziomu",
+    }),
+    [],
+  );
+  assert.equal(check("+20 Odwagi.", { stat: "courage", amount: 15 }).length, 1);
+  assert.equal(check("+20 Odwagi.", { stat: "nope", amount: 20 }).length, 1);
+  assert.equal(
+    check("obciążenie rośnie o 3+1/5 poziomu.", {
+      stat: "carryCapacity",
+      amount: "4+1/5 poziomu",
+    }).length,
+    1,
+  );
+  // A characteristic formula may read only the level.
+  assert.equal(
+    statGrantIssues(
+      { kind: "characteristic", stat: "CHA", amount: "1+1/10 INT" },
+      stat("X", "Charyzma wzrasta o 1+1/10 INT."),
+    ).length,
+    1,
+  );
+  assert.deepEqual(
+    statGrantIssues(
+      { kind: "characteristic", stat: "STR", amount: "2+1/5 poziomu" },
+      stat("X", "zwiększa wszystkie Cechy o 2+1/5 poziomu."),
+    ),
+    [],
+  );
+});

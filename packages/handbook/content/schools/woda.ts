@@ -103,6 +103,9 @@ const data: SchoolFile = {
           "wstrzymuje bazową regenerację energii na czas rzucania zdolności",
         Szansa: "pewne",
       },
+      mechanicsCurated: {
+        cost: [],
+      },
       mechanics: {
         castTime: {
           minutes: 10,
@@ -255,6 +258,14 @@ const data: SchoolFile = {
         Szansa: "UM+10",
       },
       requirements: ["umiejętność podstawowa Pływanie (3), SPT >= 30"],
+      mechanicsCurated: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
+      },
       mechanics: {
         range: {
           base: 8,
@@ -562,6 +573,12 @@ const data: SchoolFile = {
         Odnowienie: "raz na walkę",
       },
       puCost: 2,
+      mechanicsCurated: {
+        cooldown: {
+          every: 1,
+          unit: "fight",
+        },
+      },
       mechanics: {
         cost: [
           {
@@ -655,6 +672,9 @@ const data: SchoolFile = {
         Typ: "stan",
         "Czas rzucania": "0,5 tury",
         Szansa: "pewne",
+      },
+      mechanicsCurated: {
+        cost: [],
       },
       mechanics: {
         castTime: {
@@ -751,6 +771,12 @@ const data: SchoolFile = {
         "Czas rzucania": "1 tura",
         Zasięg: "8+1/20 INT (do środka obszaru 3x1 Wodospadu)",
         Szansa: "UM",
+      },
+      mechanicsCurated: {
+        cooldown: {
+          every: 5,
+          unit: "turn",
+        },
       },
       mechanics: {
         cost: [

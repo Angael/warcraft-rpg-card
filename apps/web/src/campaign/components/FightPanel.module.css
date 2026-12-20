@@ -36,6 +36,24 @@
   flex-wrap: wrap;
   gap: 6px;
 }
+
+/* An own effect and its small leave action. */
+.effect {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.left {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.count {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 700;
+}
 .renewal {
   display: flex;
   flex-wrap: wrap;

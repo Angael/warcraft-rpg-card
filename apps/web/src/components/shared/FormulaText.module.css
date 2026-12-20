@@ -95,3 +95,11 @@
   white-space: pre-line;
   color: var(--text-muted);
 }
+
+/* Changed by something other than its own formula: a combat state or a scoped passive. */
+.formula[data-combat],
+.what[data-combat],
+.value[data-combat],
+.total[data-combat] {
+  color: var(--tone-info);
+}

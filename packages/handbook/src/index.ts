@@ -1,10 +1,11 @@
 /**
  * Public entry of @wrpg/handbook. Exposes entry types and slug helper.
- * The catalog (entries, grants, mechanics, ability text) is computed from content at import and
+ * The catalog (entries, grants, combat, mechanics, ability text) is computed from content at import and
  * loaded eagerly; the wiki index and search live in apps/web/src/wiki.
  */
 export * from "./types.ts";
 export * from "./grants.ts";
+export * from "./combat.ts";
 export type * from "./abilityText.ts";
 export type { RequirementRule } from "./requirements.ts";
 export { slugify } from "./slug.ts";
@@ -15,6 +16,7 @@ export * from "./content.ts";
 export { SEARCH_ALIASES } from "../content/searchAliases.ts";
 export {
   ABILITY_TEXT_INDEX,
+  HANDBOOK_COMBAT,
   HANDBOOK_ENTRIES,
   ENGINE_ABILITY_INDEX,
   HANDBOOK_GRANTS,

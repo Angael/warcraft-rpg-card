@@ -74,6 +74,21 @@ const data: RaceFile = {
       name: "Ciało z Energii",
       page: 49,
       text: "Eteryczni nie mają ciała; składają się z czystej magii i bandaży trzymających ich kształt w ryzach. Zyskują następujące cechy: o Początkowe [[Życie|keyword:zycie]] Eterycznego zmniejsza się o 10. Otrzymuje za to dodatkowe Życie o wartości 1/3 SPT. Jeśli nie posiadasz zasobu Energii (np. z powodu zdolności), co piąty poziom otrzymujesz +2 SPT [poziomy: 5, 10, 15, 20, 25]. o Nie możesz stać się Nieumarłym. Nie musisz oddychać ani spać. Musisz spożywać posiłki i pić. o Możesz dostosowywać kształt i rozmiar swojego ciała (+- 40 cm).",
+      combat: {
+        pending: [
+          {
+            need: "passive",
+            note: "Dodatkowe Życie równe 1/3 SPT; bez Energii +2 SPT na poziomach 5, 10, 15, 20 i 25.",
+          },
+        ],
+      },
+      grants: [
+        {
+          kind: "resourceMax",
+          resource: "health",
+          amount: -10,
+        },
+      ],
     },
     {
       id: "ability:eteryczni:technomancja",
@@ -81,6 +96,7 @@ const data: RaceFile = {
       name: "Technomancja",
       page: 49,
       text: "otrzymujesz oba bonusy poziomu 16 ze ścieżki „Zaklinacza Bojowego”. Jeśli zyskasz te bonusy na późniejszym etapie gry (ze ścieżki), zamiast tego otrzymasz +3 do dwóch wybranych cech i 1 PU.",
+      combat: {},
       grants: [
         {
           kind: "characteristicChoice",
@@ -117,6 +133,7 @@ const data: RaceFile = {
       name: "Międzygwiezdni Handlarze",
       page: 49,
       text: "możesz zidentyfikować jeden magiczny przedmiot w zasięgu 15 j. w 1 turę (maksymalnie poziomu Artefakt). Efektu można użyć 2 razy na dzień.",
+      combat: { uses: { per: "day", count: 2 } },
       fields: {
         "Czas rzucania": "1 tura",
         Zasięg: "15 j.",

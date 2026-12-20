@@ -26,6 +26,18 @@ export function StatusName({
   );
 }
 
+/** A character's own effect or counter on the same plate: the caller writes what is inside. */
+export function EffectMark({
+  tone,
+  children,
+}: { tone: Tone; children: ReactNode }) {
+  return (
+    <span className={s.mark} style={toneStyle(tone)}>
+      {children}
+    </span>
+  );
+}
+
 /** Health at zero: worked out by the app, so there are no turns and nothing to edit. */
 export function UnconsciousMark() {
   return (

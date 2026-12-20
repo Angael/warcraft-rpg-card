@@ -10,6 +10,7 @@ import {
   type CampaignState,
   EMPTY_CAMPAIGN_STATE,
   type ResourceEdit,
+  type ResourceField,
   characterParticipantId,
   syncCharacters,
 } from "@wrpg/campaign";
@@ -74,12 +75,17 @@ export function campaignQueries(db: Database) {
     PRIMARY KEY (user_id, slug, field),
     FOREIGN KEY (user_id, slug) REFERENCES campaign_characters(user_id, slug) ON DELETE CASCADE
   )`);
-  const resourceEditsStmt = db.query<ResourceEdit, [number, string]>(
+  // SQLite keeps JSON objects as text even with INTEGER affinity. Reuse the
+  // per-field revision and membership cascade for battle without a migration.
+  type StoredEdit =
+    | { field: ResourceField; value: number; rev: number }
+    | { field: "battle"; value: string; rev: number };
+  const resourceEditsStmt = db.query<StoredEdit, [number, string]>(
     "SELECT field, value, rev FROM campaign_resource_edits WHERE user_id = ? AND slug = ?",
   );
   const upsertResourceEditStmt = db.query<
     unknown,
-    [number, string, string, number, number]
+    [number, string, string, number | string, number]
   >(`
     INSERT INTO campaign_resource_edits (user_id, slug, field, value, rev) VALUES (?, ?, ?, ?, ?)
     ON CONFLICT(user_id, slug, field) DO UPDATE SET value = excluded.value, rev = excluded.rev
@@ -169,13 +175,26 @@ export function campaignQueries(db: Database) {
 
   return {
     resourceEdits: (userId: number, slug: string) =>
-      resourceEditsStmt.all(userId, slug),
+      resourceEditsStmt
+        .all(userId, slug)
+        .map(
+          (edit): ResourceEdit =>
+            edit.field === "battle"
+              ? { ...edit, value: JSON.parse(edit.value) }
+              : edit,
+        ),
     rememberResourceEdit: (
       userId: number,
       slug: string,
       { field, value, rev }: ResourceEdit,
     ) => {
-      upsertResourceEditStmt.run(userId, slug, field, value, rev);
+      upsertResourceEditStmt.run(
+        userId,
+        slug,
+        field,
+        field === "battle" ? JSON.stringify(value) : value,
+        rev,
+      );
     },
     campaign: (id: string): CampaignRow | null => byIdStmt.get(id) ?? null,
     campaignByInvite: (code: string): CampaignRow | null =>
