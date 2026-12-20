@@ -2,9 +2,13 @@
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { UnifiedAlchemyRecipeCircle } from "@/types/grants/unified";
+import type { LegacyInventory } from "../legacyInventory";
 import type { V1SchoolId } from "./schoolIds";
 
 export interface V1CharacterRecord extends Character {
+  weapons?: LegacyInventory["weapons"];
+  equipment: Character["equipment"] & Partial<LegacyInventory["equipment"]>;
+  abilities: Character["abilities"] & { bumBonusFromEquipment?: number };
   grantLedger: GrantLedger;
 }
 

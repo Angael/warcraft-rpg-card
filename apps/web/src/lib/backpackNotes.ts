@@ -1,6 +1,6 @@
 /**
- * Why: players write things the sheet can read in the free-text backpack: weights ("0,5 j", counted in the load), formulas ("1/10 INT", "INT/15", a bare "STR") and item bonuses ("+7 INT"); one tokenizer, so what the backpack highlights is exactly what the load bar counts.
- * Use in: WeaponsTile, InventoryTile (highlights) and LoadTile (weight sum). Pure: character values come from the caller.
+ * Why: one tokenizer for what the sheet can read in item descriptions: weights ("0,5 j"), formulas ("1/10 INT", "INT/15", a bare "STR") and bonuses ("+7 INT").
+ * Use in: the inventory, WeaponsTile, domain/character/gear.ts and gearEffects.ts. Pure: character values come from the caller.
  * Keep out: React and the general handbook formula grammar (`lib/formula`).
  */
 import { roundDown } from "@/lib/calculations";
@@ -13,6 +13,11 @@ import {
 } from "@/lib/formula";
 import type { ShortcutToken } from "@/lib/shortcutText";
 import { CHARACTERISTICS } from "@/types/enums";
+import {
+  type EquipmentKey,
+  calculations,
+  explicitEffects,
+} from "./equipmentExpressions";
 
 type FormulaResult = Extract<FormulaSegment, { type: "formula" }>;
 
@@ -24,7 +29,9 @@ export type BackpackToken = { start: number; end: number } & (
   | {
       kind: "bonus";
       amount: number;
-      token: ShortcutToken | "all" | "speed" | "criticalChance";
+      token: ShortcutToken | EquipmentKey;
+      formula?: string;
+      amounts?: number[];
       label: string;
     }
 );
@@ -136,7 +143,7 @@ export function equipmentResult(segment: FormulaResult) {
 // Reserve complete phrases before parsing arithmetic: a radius isn't carried weight,
 // and an opponent's roll must not borrow this character's skill chance.
 const PHRASE =
-  /(?<![\p{L}\d])(?:(?<amount>[+−-]\d+)\s+do\s+(?:(?<all>wszystkich\s+(?:statystyk|cech))|(?<crit>szansy na trafienie krytyczne)|["„”]?szybkości["”]?)|(?<skill>koncentracj[ęai])\s*[+-]\s*\d+)(?![\p{L}\d])/giu;
+  /(?<![\p{L}\d])(?<skill>koncentracj[ęai])[ \t]*[+-][ \t]*\d+(?![\p{L}\d])/giu;
 const DISTANCE =
   /(?:zasięgu|obrębie|promieniu|odległości|dystansie|zasięg|odległość|dystans)\s*:?\s*(?:do\s*)?$/iu;
 
@@ -148,33 +155,38 @@ export function parseBackpackNotes(
   let cursor = 0;
   function flush(end: number) {
     for (const line of notes.slice(cursor, end).matchAll(/[^\n\r]+/g)) {
-      out.push(...statTokens(line[0], cursor + line.index, values));
+      const base = cursor + line.index;
+      let pos = 0;
+      if (values)
+        for (const calc of calculations(line[0], values)) {
+          out.push(
+            ...statTokens(line[0].slice(pos, calc.start), base + pos, values),
+            { ...calc, start: base + calc.start, end: base + calc.end },
+          );
+          pos = calc.end;
+        }
+      out.push(...statTokens(line[0].slice(pos), base + pos, values));
     }
   }
-  const matches = [...notes.matchAll(WEIGHT), ...notes.matchAll(PHRASE)].sort(
-    (a, b) => a.index - b.index,
-  );
+  const effects = [...explicitEffects(notes, values ?? {})];
+  const matches = [
+    ...effects.map((effect) => ({ index: effect.start, effect })),
+    ...notes.matchAll(WEIGHT),
+    ...notes.matchAll(PHRASE),
+  ].sort((a, b) => a.index - b.index);
   for (const match of matches) {
     const start = match.index;
     if (start < cursor) continue;
+    if ("effect" in match) {
+      flush(start);
+      cursor = match.effect.end;
+      out.push({ kind: "bonus", ...match.effect });
+      continue;
+    }
     const end = start + match[0].length;
     flush(start);
     cursor = end;
-    if (match.groups?.amount) {
-      const all = !!match.groups.all;
-      out.push({
-        kind: "bonus",
-        start,
-        end,
-        amount: Number(match.groups.amount.replace("−", "-")),
-        token: all ? "all" : match.groups.crit ? "criticalChance" : "speed",
-        label: all
-          ? "Wszystkie cechy"
-          : match.groups.crit
-            ? "Trafienie krytyczne"
-            : "Szybkość",
-      });
-    } else if (match.groups?.skill) {
+    if (match.groups?.skill) {
       if (
         !values ||
         /(?:przeciw|przeciwko)\s*$/iu.test(notes.slice(0, start)) ||
@@ -201,11 +213,3 @@ export function parseBackpackNotes(
   flush(notes.length);
   return out.sort((a, b) => a.start - b.start);
 }
-
-/** The load of everything weighed in the notes, to one decimal (rounded down). */
-export const sumInventoryWeightsFromNotes = (notes: string): number => {
-  let total = 0;
-  for (const token of parseBackpackNotes(notes, null))
-    if (token.kind === "weight") total += token.weight;
-  return Math.floor(total * 10 + 1e-9) / 10;
-};

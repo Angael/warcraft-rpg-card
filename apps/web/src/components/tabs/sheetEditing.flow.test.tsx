@@ -52,12 +52,11 @@ it("a characteristic and a skill rank are edited from their popovers", async () 
   expect(getRow().textContent).toContain("45");
 });
 
-it("money, armour and weapons", async () => {
+it("money", async () => {
   seedSave(dalinar);
   let user = await openApp("/equipment");
   const findSilver = async () =>
     (await screen.findAllByLabelText<HTMLInputElement>("Srebro"))[0];
-  const weapons = () => screen.getAllByLabelText(/^Edytuj: /);
 
   const silver = await findSilver();
   expect(silver.value).toBe("82");
@@ -74,73 +73,91 @@ it("money, armour and weapons", async () => {
   await user.click(purse.getByRole("button", { name: "Dodaj" }));
   await waitFor(() => expect(silver.value).toBe("85"));
 
-  const legs = screen.getByRole("button", { name: /^Nogi/ });
-  await user.click(legs);
-  const armour = within(
-    await screen.findByRole("dialog", { name: "Edytuj zbroję" }),
-  );
-  await waitFor(() =>
-    expect(document.activeElement).toBe(armour.getByLabelText("Nogi")),
-  );
-  await fill(user, armour.getByLabelText("Nogi pancerz"), "2,5");
-  await user.click(armour.getByRole("button", { name: "Gotowe" }));
-  await waitFor(() => expect(legs.textContent).toContain("2.5"));
-
-  // A cancelled new weapon leaves nothing behind.
-  expect(weapons()).toHaveLength(3);
-  const openNewWeapon = async () => {
-    await user.click(screen.getByRole("button", { name: "Dodaj broń" }));
-    return screen.findByRole("dialog");
-  };
-  let dialog = await openNewWeapon();
-  await user.click(within(dialog).getByRole("button", { name: "Anuluj" }));
-  await waitFor(() => expect(dialog.isConnected).toBe(false));
-  expect(weapons()).toHaveLength(3);
-  dialog = await openNewWeapon();
-  await fill(user, within(dialog).getByLabelText("Nazwa"), "Sztylet");
-  await user.click(within(dialog).getByRole("button", { name: "Zapisz" }));
-  await waitFor(() => expect(weapons()).toHaveLength(4));
-
   user = await openApp("/equipment");
   expect((await findSilver()).value).toBe("85");
-  await user.click(screen.getByLabelText("Edytuj: Sztylet"));
-  dialog = await screen.findByRole("dialog");
-  await user.click(within(dialog).getByRole("button", { name: "Usuń" }));
-  await waitFor(() => expect(weapons()).toHaveLength(3));
 });
 
-it("backpack switches survive reload, stack with old equipment and leave base corrections locked", async () => {
+it("inventory: the name suggests the type, every value is edited in place, removal can be undone", async () => {
   seedSave(dalinar);
   let user = await openApp("/equipment");
-  const notes = await screen.findByLabelText("Przedmioty i ekwipunek");
-  await fill(user, notes, "Pas +2 STA, tarcza -1 STA");
+  const field = await screen.findByLabelText("Nazwa nowego przedmiotu");
+
+  await user.type(field, "Sztylet +2 STR");
+  expect(screen.getByRole("button", { name: "Typ: Broń biała" })).toBeTruthy();
+  await user.keyboard("{Enter}");
+  const weapons = within(screen.getByRole("region", { name: "Broń i tarcze" }));
+  const name = weapons.getByLabelText<HTMLTextAreaElement>("Nazwa: Sztylet");
+  expect((field as HTMLInputElement).value).toBe("");
+  await user.type(weapons.getByLabelText("Obrażenia: Sztylet"), "1d4");
+
+  // A new name moves the item to another section once it is finished.
+  await fill(user, name, "Pierścień");
+  expect(name.isConnected).toBe(true);
   await user.tab();
-  await user.click(
-    await screen.findByRole("button", { name: "+2 STA, wyłączony" }),
+  const jewellery = within(
+    await screen.findByRole("region", { name: "Ozdoby" }),
   );
+  expect(jewellery.getByLabelText("Nazwa: Pierścień")).toBeTruthy();
+  expect(jewellery.getByRole("button", { name: "+2 STR" })).toBeTruthy();
+
+  // A type the player picked stays.
   await user.click(
-    screen.getByRole("switch", { name: "Dolicz 2 do aktualnej wartości STA" }),
+    jewellery.getByRole("button", { name: "Typ (Pierścień): Ozdoba" }),
   );
-  await user.keyboard("{Escape}");
+  await user.click(await screen.findByRole("menuitem", { name: "Inne" }));
+  const other = () =>
+    within(screen.getByRole("region", { name: "Inne" })).getByLabelText(
+      /^Nazwa: (Pierścień|Miecz)$/,
+    );
+  await fill(user, other(), "Miecz");
+  await user.tab();
+  expect(other()).toBeTruthy();
+
+  await user.click(screen.getByLabelText("Usuń: Miecz"));
+  expect(screen.queryByLabelText("Nazwa: Miecz")).toBeNull();
+  await user.click(await screen.findByRole("button", { name: "Cofnij" }));
+  expect(other()).toBeTruthy();
+
+  user = await openApp("/equipment");
+  await screen.findByLabelText("Nazwa: Miecz");
+  expect(screen.getByRole("button", { name: "+2 STR" })).toBeTruthy();
+
+  const search = screen.getByLabelText<HTMLInputElement>("Szukaj w plecaku");
+  await user.type(search, "miecz");
+  expect(screen.queryByRole("region", { name: "Pancerz" })).toBeNull();
+  await user.click(search);
+  expect([search.selectionStart, search.selectionEnd]).toEqual([0, 5]);
+  await user.click(screen.getByLabelText("Wyczyść wyszukiwanie"));
+  expect(search.value).toBe("");
+  expect(screen.getByRole("region", { name: "Pancerz" })).toBeTruthy();
+});
+
+it("bonus switches survive reload, stack with the migrated equipment and leave base corrections locked", async () => {
+  seedSave({
+    ...dalinar,
+    equipment: {
+      ...dalinar.equipment,
+      inventoryNotes: "Pas +2 STA, tarcza -1 STA",
+    },
+  });
+  let user = await openApp("/equipment");
+  await user.click(await screen.findByRole("button", { name: "+2 STA" }));
 
   user = await openApp("/stats");
   const findPlate = () => screen.findByRole("button", { name: /\(STA\):/ });
   await user.click(await findPlate());
   const getEquipment = () =>
     screen.findByLabelText<HTMLInputElement>("STA ekwipunek");
-  expect((await getEquipment()).value).toBe("5");
+  expect((await getEquipment()).textContent).toBe("+5");
   user = await openApp("/equipment");
   await user.click(
-    await screen.findByRole("button", { name: "+2 STA, włączony" }),
+    await screen.findByRole("button", { name: "+2 STA", pressed: true }),
   );
-  await user.click(
-    screen.getByRole("switch", { name: "Dolicz 2 do aktualnej wartości STA" }),
-  );
-  await user.keyboard("{Escape}");
+
   user = await openApp("/stats");
   const plate = await findPlate();
   await user.click(plate);
-  expect((await getEquipment()).value).toBe("3");
+  expect((await getEquipment()).textContent).toBe("+3");
   expect(screen.queryByLabelText("STA baza")).toBeNull();
   await user.click(screen.getByRole("button", { name: "Popraw bazę STA: 20" }));
   await fill(user, screen.getByLabelText("STA baza"), "21");

@@ -1,13 +1,3 @@
-import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
-import {
-  calculateCharge,
-  calculateMaxEnergy,
-  calculateMaxHealth,
-  calculateMaxStamina,
-  calculateMovement,
-  calculatePreparationPoints,
-  calculateRun,
-} from "@/lib/calculations";
 /**
  * Why: pure derive(inputs) for #35. Rebuilds every grant from the player's
  * choices (race, origin, class creation picks, path and talent decisions,
@@ -42,6 +32,16 @@ import {
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
+import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import {
+  calculateCharge,
+  calculateMaxEnergy,
+  calculateMaxHealth,
+  calculateMaxStamina,
+  calculateMovement,
+  calculatePreparationPoints,
+  calculateRun,
+} from "@/lib/calculations";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
@@ -49,6 +49,12 @@ import type {
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
 import type { AbilityMechanics, GrantPointPool } from "@wrpg/handbook";
+import {
+  BASE_DESTINY_POINTS,
+  type EngineInputs,
+  type EngineModifier,
+  LEGACY_ABILITY_SOURCE,
+} from "./baseInputs";
 import { CLASS_RESOURCE_RULES } from "./classResources";
 import {
   type GrantedEntry,
@@ -65,12 +71,6 @@ import {
   handbookNameOf,
   handbookSchoolOf,
 } from "./handbookUnlocks";
-import {
-  BASE_DESTINY_POINTS,
-  type EngineInputs,
-  type EngineModifier,
-  LEGACY_ABILITY_SOURCE,
-} from "./inputs";
 import { listsAsAbility, progressionState } from "./progression";
 import {
   type DerivedSkill,
@@ -178,6 +178,7 @@ export interface DerivedCharacter {
     };
   };
   armorBonus: Breakdown;
+  resistanceBonus: Breakdown;
   points: Record<PointsBonusKey, Breakdown>;
   abilityPointPools: AbilityPointPool[];
   startingDuplicateRefunds: StartingDuplicateRefunds;
@@ -265,7 +266,7 @@ const grantedHandbookEntries = (
 /** Source of a v1-owned ability no handbook grant gives and nobody bought. */
 const PICKED_ENTRY = /^(pathOption|talent):/;
 
-export { LEGACY_ABILITY_SOURCE } from "./inputs";
+export { LEGACY_ABILITY_SOURCE } from "./baseInputs";
 
 // Unlock grants name books by their handbook id.
 const schoolEntries = <T>(record: Record<string, T>) =>
@@ -353,6 +354,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
+  const resistanceBonus = emptyBreakdown();
 
   const modifierPart = (modifier: EngineModifier) => ({
     sourceId: `modifier:${modifier.id}`,
@@ -537,6 +539,18 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     } else if (target.kind === "speed") {
       speed.parts.push(modifierPart(modifier));
       speed.total += modifier.amount;
+    } else if (
+      target.kind === "movement" ||
+      target.kind === "charge" ||
+      target.kind === "run" ||
+      target.kind === "resistance"
+    ) {
+      const breakdown =
+        target.kind === "resistance"
+          ? resistanceBonus
+          : movementBonus[target.kind];
+      breakdown.parts.push(modifierPart(modifier));
+      breakdown.total += modifier.amount;
     } else if (target.kind === "armor") {
       armorBonus.parts.push(modifierPart(modifier));
       armorBonus.total += modifier.amount;
@@ -658,6 +672,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
           : { bonus: classResourceBonus },
     },
     armorBonus,
+    resistanceBonus,
     points: Object.fromEntries(
       POINTS_BONUS_KEYS.map((key) => [key, points[key] ?? emptyBreakdown()]),
     ) as Record<PointsBonusKey, Breakdown>,

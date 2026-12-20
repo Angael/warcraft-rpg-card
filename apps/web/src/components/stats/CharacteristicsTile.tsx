@@ -6,7 +6,7 @@
  * the part a player must not forget to take off.
  * Use in: StatsTab, BattleTab.
  */
-import { backpackTotal } from "@/domain/character/backpackBonuses";
+
 import { sourceLabel } from "@/domain/engine/characterDerived";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
@@ -17,10 +17,19 @@ import {
   CHARACTERISTIC_NAMES,
   type Characteristic,
 } from "@/types/enums";
-import { NumberStepper, Pips, PlainButton, Popover, Text, UiTile } from "@/ui";
+import {
+  NumberStepper,
+  Pips,
+  PlainButton,
+  Popover,
+  Tooltip,
+  UiTile,
+} from "@/ui";
 import { LockKeyhole, Target } from "lucide-react";
+import { Info } from "lucide-react";
 import { useState } from "react";
 import s from "./CharacteristicsTile.module.css";
+import { EquipmentSources } from "./EquipmentSources";
 import ed from "./statEditor.module.css";
 
 const UPGRADE_STEP = 5;
@@ -43,9 +52,6 @@ const signed = (value: number) =>
 
 function CharacteristicEditor({ stat }: { stat: Characteristic }) {
   const [editingBase, setEditingBase] = useState(false);
-  const fromPack = useCharacterStore((state) =>
-    backpackTotal(state.character, stat),
-  );
   const values = useCharacterStore(
     (state) => state.character.characteristics[stat],
   );
@@ -133,18 +139,7 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
         </div>
       </div>
 
-      <div className={ed.line}>
-        <span>
-          Ekwipunek
-          {fromPack !== 0 && <small>W tym z opisów: {signed(fromPack)}</small>}
-        </span>
-        <NumberStepper
-          label={`${stat} ekwipunek`}
-          value={values.equipment}
-          onChange={(equipment) => updateCharacteristic(stat, { equipment })}
-        />
-      </div>
-
+      <EquipmentSources stat={stat} />
       <div className={ed.line}>
         <span>Tymczasowo</span>
         <NumberStepper
@@ -154,10 +149,6 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
           tone={values.temporary !== 0 ? "magic" : undefined}
         />
       </div>
-
-      <Text size="xs" color="muted" className={ed.rule}>
-        {TOOLTIPS[stat]}
-      </Text>
     </div>
   );
 }
@@ -184,7 +175,19 @@ export function CharacteristicsTile() {
               key={stat}
               width={330}
               placement="bottom-start"
-              title={CHARACTERISTIC_NAMES[stat]}
+              title={
+                <>
+                  {CHARACTERISTIC_NAMES[stat]}
+                  <Tooltip content={TOOLTIPS[stat]}>
+                    <PlainButton
+                      className={ed.info}
+                      aria-label={`Opis ${stat}`}
+                    >
+                      <Info size={15} />
+                    </PlainButton>
+                  </Tooltip>
+                </>
+              }
               aside={<span className={ed.headTotal}>{total}</span>}
               trigger={
                 <PlainButton

@@ -10,7 +10,7 @@ import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
-import { migrateV7ToV8 } from "./migrations/v7ToV8";
+import { migrateV7ToV9 } from "./migrations/v7ToV9";
 import type { ParseOptions } from "./persist";
 import {
   characterFromSave,
@@ -45,7 +45,7 @@ export const migrateLegacySave = (
   const v7 = isSaveV6(v6) ? migrateV6ToV7(v6, options.now).save : v6;
   if (isSaveV7(v7)) {
     return {
-      character: characterFromSave(migrateV7ToV8(v7)),
+      character: characterFromSave(migrateV7ToV9(v7)),
       migratedV1: false,
     };
   }

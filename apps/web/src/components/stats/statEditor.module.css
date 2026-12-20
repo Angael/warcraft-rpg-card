@@ -38,3 +38,31 @@
   margin-top: 10px;
   white-space: pre-line;
 }
+.sources {
+  display: grid;
+  gap: 4px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.sources > div {
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.sources > div > span {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.sources > div > span:last-child {
+  min-width: 88px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.info {
+  vertical-align: middle;
+  margin-left: 6px;
+  color: var(--text-muted);
+}

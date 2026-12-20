@@ -1,3 +1,4 @@
+import { createGear } from "@/domain/character/gear";
 import { loadDalinar, withCharacter } from "@/storybook/CharacterFixture";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AttackTile } from "./AttackTile";
@@ -12,9 +13,13 @@ export const CriticalBonus: StoryObj<typeof meta> = {
   loaders: [
     async () => {
       const { character } = await loadDalinar();
-      character.equipment.inventoryNotes =
-        "+10 do szansy na trafienie krytyczne";
-      character.equipment.enabledBonuses = [0];
+      character.gear = [
+        createGear({
+          name: "Kosa",
+          notes: "+10 do szansy na trafienie krytyczne",
+          enabledBonuses: [0],
+        }),
+      ];
       return { character };
     },
   ],

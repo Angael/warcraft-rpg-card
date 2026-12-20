@@ -39,6 +39,7 @@ import {
   getSkillBonusForRank,
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
+import { withLegacyInventory } from "@/test/legacySave";
 import type { Character } from "@/types/character";
 import { CHARACTERISTICS } from "@/types/enums";
 import { describe, expect, it } from "vitest";
@@ -51,7 +52,7 @@ import V1_CLASS_SCHOOLS from "./__fixtures__/v1ClassSchools.json";
 import { migratedV1Inputs } from "./migrateV1";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
-import { migrateV7ToV8 } from "./migrations/v7ToV8";
+import { migrateV7ToV9 } from "./migrations/v7ToV9";
 import {
   parseStoredCharacter,
   parseStoredCharacterAsync,
@@ -61,7 +62,7 @@ import {
   SAVE_V5_VERSION,
   SAVE_V6_VERSION,
   type SaveV4,
-  type SaveV8,
+  type SaveV9,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -177,7 +178,7 @@ const withHandbookAbilityIds = (
 /** The v1 reference: stored values, as the PR1 golden reads them. */
 const v1View = (v1: V1CharacterRecord): View => {
   const { alchemy } = migrateV6ToV7({
-    ...toSave(v1),
+    ...withLegacyInventory(toSave(v1)),
     schemaVersion: SAVE_V6_VERSION,
   }).save;
   const character = { ...withHandbookAbilityIds(v1), alchemy };
@@ -277,9 +278,9 @@ const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
 };
 
 /** What toSave leaves out and older saves still hold: free recipes, the perk marker, Triumf's maximum. */
-const withoutDerived = (save: SaveV8) => {
+const withoutDerived = (save: SaveV9) => {
   const { unlockedPerkIds: _perks, ...alchemy } =
-    save.alchemy as SaveV8["alchemy"] & { unlockedPerkIds?: string[] };
+    save.alchemy as SaveV9["alchemy"] & { unlockedPerkIds?: string[] };
   const { max, ...other } = save.resources.other;
   return {
     ...save,
@@ -373,7 +374,7 @@ describe("v1 migration of the real saves (#35)", () => {
         MIGRATED_AT,
       ).save;
       const expected = withoutDerived(
-        migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save),
+        migrateV7ToV9(migrateV6ToV7(v6, MIGRATED_AT).save),
       );
       expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual(
         expected,

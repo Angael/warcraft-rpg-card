@@ -58,11 +58,11 @@ describe("handbook tables and lists", () => {
 
   it("gives starter weapons and armour their table stats", () => {
     const items = CLASS_STARTER_KITS["class:wojownik"]!;
-    expect(items.choices[0]!.options[0]!.items[0]!.weapon).toMatchObject({
+    expect(items.choices[0]!.options[0]!.items[0]).toMatchObject({
       damage: "1d10+1/10 STR",
       weight: 2,
     });
-    expect(items.items[0]!.armor).toMatchObject({
+    expect(items.items[0]).toMatchObject({
       armorValue: 1.25,
       weight: 2,
     });

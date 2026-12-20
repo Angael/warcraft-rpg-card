@@ -1,3 +1,4 @@
+import { wornArmorValue } from "@/domain/character/gear";
 /**
  * Why: explain each computed combat number (defence, movement, ranges, load, improvised damage) as a formula with the character's terms.
  * Use in: FormulaBreakdown tooltips of DerivedStatsTile, AttackTile and LoadTile.
@@ -124,9 +125,9 @@ export const statBreakdowns = (
   };
 
   const armorParts: ChanceBonus[] = [
-    ...character.equipment.armor.map((piece) => ({
-      label: piece.name.trim() ? `${piece.slot}: ${piece.name}` : piece.slot,
-      amount: piece.armorValue || 0,
+    ...character.gear.map((item) => ({
+      label: `${item.slot}: ${item.name.trim() || "bez nazwy"}`,
+      amount: wornArmorValue(item),
     })),
     ...sources(derived.armorBonus),
     {
@@ -157,6 +158,22 @@ export const statBreakdowns = (
 
   return {
     armor,
+    resistance: {
+      type: "formula",
+      text: "Odporność na magię",
+      result: String(
+        character.combatStats.resistance + derived.resistanceBonus.total,
+      ),
+      terms: [
+        { label: "Baza", amount: character.combatStats.resistance },
+        ...sources(derived.resistanceBonus),
+      ].map(({ label, amount }) => ({
+        kind: "bonus",
+        sign: amount < 0 ? -1 : 1,
+        label,
+        value: Math.abs(amount),
+      })),
+    } satisfies StatBreakdown,
     speed: explainStat("Szybkość", [
       {
         label: "Spostrzegawczość, ranga 3",

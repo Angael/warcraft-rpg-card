@@ -1,7 +1,8 @@
-// Keeps the explained results equal to the numbers the sheet shows (lib/calculations, engine).
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
 import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
+// Keeps the explained results equal to the numbers the sheet shows (lib/calculations, engine).
+import { createGear } from "@/domain/character/gear";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import {
@@ -109,17 +110,12 @@ it("includes active weapon effects in speed and critical chance breakdowns", () 
   const character = createDefaultCharacter();
   const before = expectSameNumbers(structuredClone(character));
   const notes = "+10 do szansy na trafienie krytyczne\n+2 do „Szybkości”";
-  character.weapons = [
-    {
+  character.gear = [
+    createGear({
       name: "Relikt",
       notes,
-      type: "melee",
-      weight: 1,
-      count: 1,
-      damage: "",
-      hitModifier: 0,
       enabledBonuses: [0, notes.indexOf("+2")],
-    },
+    }),
   ];
   const after = expectSameNumbers(character);
   expect(Number(after.criticalChance)).toBe(Number(before.criticalChance) + 10);

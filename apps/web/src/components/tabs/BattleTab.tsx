@@ -74,7 +74,7 @@ export function BattleTab() {
         <Stack gap="md">
           <AttackTile />
 
-          <WeaponsTile readOnly />
+          <WeaponsTile />
 
           <CharacteristicsTile />
 

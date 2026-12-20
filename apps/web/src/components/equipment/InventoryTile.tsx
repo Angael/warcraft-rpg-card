@@ -1,76 +1,112 @@
-/** Backpack text and alchemy stock on the equipment and battle tabs. */
+/**
+ * Why: everything the character owns in one list: weapons, armour, amulets, potions, rope. Sections follow the type
+ * of the item. Battle and the load bar read the same items.
+ * Use in: EquipmentTab, BattleTab.
+ */
 import { AlchemyInventoryList } from "@/components/alchemy/AlchemyInventoryList";
-import {
-  FormulaBreakdown,
-  useFormulaValues,
-} from "@/components/shared/FormulaText";
-import { equipmentResult, parseBackpackNotes } from "@/lib/backpackNotes";
-import type { FormulaValues } from "@/lib/formula";
+import { useFormulaValues } from "@/components/shared/FormulaText";
+import { wornArmorValue } from "@/domain/character/gear";
+import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, TextPad, type TextPadMark, UiTile } from "@/ui";
-import { Backpack } from "lucide-react";
-import { useCallback } from "react";
-import { EquipmentBonus } from "./EquipmentBonus";
-
-const decimal = (n: number) => String(n).replace(".", ",");
-
-function backpackMarks(
-  notes: string,
-  values: FormulaValues | null,
-): TextPadMark[] {
-  return parseBackpackNotes(notes, values).map((token): TextPadMark => {
-    const range = { start: token.start, end: token.end };
-    if (token.kind === "weight")
-      return {
-        ...range,
-        tone: "info",
-        tooltip: `Waga ${decimal(token.weight)} j, liczona do obciążenia`,
-      };
-    if (token.kind === "bonus")
-      return {
-        ...range,
-        tone: "magic",
-        control: (edit) => <EquipmentBonus bonus={token} edit={edit} />,
-      };
-    return {
-      ...range,
-      tone: "accent",
-      display: equipmentResult(token.segment),
-      tooltip: <FormulaBreakdown segment={token.segment} />,
-    };
-  });
-}
+import { EmptyState, IconButton, Stack, TextInput, UiTile } from "@/ui";
+import { Backpack, Search, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { GearAdd } from "./GearAdd";
+import { GearRow } from "./GearRow";
+import s from "./InventoryTile.module.css";
+import { GEAR_SECTIONS, GEAR_TYPE_INFO } from "./gearTypes";
 
 export function InventoryTile() {
-  const inventoryNotes = useCharacterStore(
-    (state) => state.character.equipment.inventoryNotes,
-  );
-  const updateInventoryNotes = useCharacterStore(
-    (state) => state.updateInventoryNotes,
-  );
+  const gear = useCharacterStore((state) => state.character.gear);
   const values = useFormulaValues();
-  const marks = useCallback(
-    (notes: string) => backpackMarks(notes, values),
-    [values],
-  );
+  const [query, setQuery] = useState("");
+  const [addedId, setAddedId] = useState<string | null>(null);
+  const search = useRef<HTMLInputElement>(null);
+
+  const found = query.trim()
+    ? new Set(
+        fuzzySearch(gear, query, (item) => [
+          item.name,
+          item.notes,
+          GEAR_TYPE_INFO[item.type].label,
+        ]),
+      )
+    : null;
+  const sections = GEAR_SECTIONS.map(({ label, types }) => ({
+    label,
+    items: gear.filter(
+      (item) => types.includes(item.type) && (!found || found.has(item)),
+    ),
+  })).filter(({ items }) => items.length > 0);
 
   return (
     <UiTile
       title="Plecak"
       titleIcon={<Backpack size={18} />}
       collapsible={false}
-    >
-      <Stack gap="sm">
-        <TextPad
-          label="Przedmioty i ekwipunek"
-          hideLabel
-          placeholder="Przedmioty, zasoby, notatki… Waga wpisana jako „0,5 j” liczy się do obciążenia; „INT/15” albo „1/10 INT” pokaże wynik."
-          minRows={6}
-          value={inventoryNotes}
-          onChange={updateInventoryNotes}
-          marks={marks}
+      rightSection={
+        <TextInput
+          ref={search}
+          className={s.search}
+          size="sm"
+          aria-label="Szukaj w plecaku"
+          placeholder="Szukaj"
+          autoComplete="off"
+          value={query}
+          onClick={(event) => event.currentTarget.select()}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+          leftSection={<Search size={14} />}
+          rightSection={
+            query ? (
+              <IconButton
+                size="sm"
+                tooltip="Wyczyść wyszukiwanie"
+                onClick={() => {
+                  setQuery("");
+                  search.current?.focus();
+                }}
+              >
+                <X size={14} />
+              </IconButton>
+            ) : null
+          }
         />
-        <AlchemyInventoryList />
+      }
+    >
+      <Stack gap="md">
+        <GearAdd
+          onAdded={(id) => {
+            setQuery("");
+            setAddedId(id);
+          }}
+        />
+        {sections.map(({ label, items }) => {
+          const armor = items.reduce((sum, i) => sum + wornArmorValue(i), 0);
+          return (
+            <section key={label} aria-label={label}>
+              <h3 className={s.heading}>
+                {label}
+                {armor > 0 ? <small>razem {armor}</small> : null}
+              </h3>
+              <ul className={s.list}>
+                {items.map((item) => (
+                  <GearRow
+                    key={item.id}
+                    item={item}
+                    values={values}
+                    isNew={item.id === addedId}
+                  />
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+        {sections.length === 0 ? (
+          <EmptyState size="sm">
+            {found ? "Nic nie pasuje." : "Plecak jest pusty."}
+          </EmptyState>
+        ) : null}
+        <AlchemyInventoryList query={query} />
       </Stack>
     </UiTile>
   );

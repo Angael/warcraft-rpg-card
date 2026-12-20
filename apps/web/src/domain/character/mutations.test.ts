@@ -1,18 +1,15 @@
 import { createDefaultLoadedCharacter } from "@/domain/save/persist";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
+import { createGear } from "./gear";
 import {
   addAbility,
   addAlchemyHerbalismPrepSpent,
-  addArmor,
-  addItem,
+  addGear,
   addPermanentBonus,
-  addWeapon,
   brewAlchemyRecipe,
   removeAbility,
-  removeArmor,
-  removeItem,
-  removeWeapon,
+  removeGear,
   resourceMaxBonus,
   setAlchemyBrewedPotionStock,
   setAlchemyHerbalismPrepSpentTotal,
@@ -22,15 +19,12 @@ import {
   setSkillRank,
   updateAbility,
   updateAlchemyPreparationPoints,
-  updateArmor,
-  updateBumBonusFromEquipment,
   updateDestinyPoints,
   updateEnergyResourceName,
-  updateItem,
+  updateGear,
   updateOtherResource,
   updatePreparationPoints,
   updateTrackedResource,
-  updateWeapon,
 } from "./mutations";
 
 describe("character mutations", () => {
@@ -133,63 +127,22 @@ describe("character mutations", () => {
     expect(withBonus.abilities.permanentBonuses).toHaveLength(1);
   });
 
-  it("updates list-like equipment collections via pure mutations", () => {
-    const character = createDefaultCharacter();
+  it("adds, changes, removes and restores gear", () => {
+    const sword = createGear({ id: "sword", name: "Miecz" });
+    const rope = createGear({ id: "rope", name: "Lina" });
+    const both = addGear(addGear(createDefaultCharacter(), sword), rope);
+    const sharper = updateGear(both, "sword", { damage: "1d10" });
+    const without = removeGear(sharper, "sword");
 
-    const withWeapon = addWeapon(character, {
-      name: "Sword",
-      type: "melee",
-      damage: "1k10",
-      hitModifier: 0,
-      count: 1,
-      weight: 2,
-      notes: "",
-    });
-    const updatedWeapon = updateWeapon(withWeapon, 0, {
-      name: "Axe",
-      type: "melee",
-      damage: "1k10",
-      hitModifier: 0,
-      count: 1,
-      weight: 2,
-      notes: "",
-    });
-    const withArmor = addArmor(character, {
-      slot: "body",
-      name: "Mail",
-      armorValue: 2,
-      weight: 8,
-      notes: "",
-    });
-    const updatedArmor = updateArmor(withArmor, 0, {
-      slot: "body",
-      name: "Plate",
-      armorValue: 3,
-      weight: 10,
-      notes: "",
-    });
-    const withItem = addItem(character, {
-      name: "Rope",
-      quantity: 1,
-      weight: 2,
-      description: "",
-    });
-    const updatedItem = updateItem(withItem, 0, {
-      name: "Torch",
-      quantity: 2,
-      weight: 1,
-      description: "",
-    });
-
-    expect(removeWeapon(updatedWeapon, 0).weapons).toHaveLength(0);
-    expect(removeArmor(updatedArmor, 0).equipment.armor).toHaveLength(0);
-    expect(removeItem(updatedItem, 0).equipment.items).toHaveLength(0);
-    expect(updatedWeapon.weapons[0]?.name).toBe("Axe");
-    expect(updatedArmor.equipment.armor[0]?.armorValue).toBe(3);
-    expect(updatedItem.equipment.items[0]?.name).toBe("Torch");
+    expect(sharper.gear[0]).toMatchObject({ type: "melee", damage: "1d10" });
+    expect(without.gear.map((item) => item.id)).toEqual(["rope"]);
+    expect(addGear(without, sword, 0).gear.map((item) => item.id)).toEqual([
+      "sword",
+      "rope",
+    ]);
   });
 
-  it("updates resource-adjacent fields and clamps equipment bum bonus", () => {
+  it("updates resource-adjacent fields", () => {
     const character = createDefaultCharacter();
 
     const withOther = updateOtherResource(character, {
@@ -197,11 +150,9 @@ describe("character mutations", () => {
       current: 3,
       max: 9,
     });
-    const withBum = updateBumBonusFromEquipment(character, 4.8);
 
     expect(withOther.resources.other.name).toBe("Mana");
     expect(withOther.resources.other.max).toBe(9);
-    expect(withBum.abilities.bumBonusFromEquipment).toBe(4);
   });
 
   it("syncs alchemy stock and brewing into inventory items", () => {

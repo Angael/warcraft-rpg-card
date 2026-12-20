@@ -1,5 +1,5 @@
 /**
- * Why: the save format (#35; v8 stores enabled equipment bonuses by source offset, v7 uses handbook alchemy IDs, v6 uses handbook skills,
+ * Why: the save format (#35; v9 keeps every owned thing in one typed `gear` list, v7 uses handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
  * handbook abilities). The save holds only the player's
  * inputs, and everything the engine derives is filled back in on load.
@@ -53,14 +53,15 @@ import type { SaveMigrationInfo } from "@/types/saveMigration";
 import type {
   Ability,
   Equipment,
+  GearItem,
   NamedResource,
   PermanentBonus,
-  Weapon,
 } from "@/types/schemas";
 import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
+import type { LegacyInventory } from "./legacyInventory";
 import type { UnmappedV1Decision } from "./v1Decisions";
 
 /** v2 saves name abilities by v1 id; ./migrations/v2ToV3.ts maps them. */
@@ -73,15 +74,16 @@ export const SAVE_V4_VERSION = 4 as const;
 export const SAVE_V5_VERSION = 5 as const;
 /** v6 saves use v1 alchemy IDs. */
 export const SAVE_V6_VERSION = 6 as const;
+/** v7 saves keep weapons, armour and free-text backpack notes apart. */
 export const SAVE_V7_VERSION = 7 as const;
-/** Latest save version written by persist. */
-export const SAVE_VERSION = 8 as const;
+/** Latest save version written by persist. 8 was only written by previews of v9. */
+export const SAVE_VERSION = 9 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v8 save: player inputs only, with handbook IDs. */
-export interface SaveV8 {
+/** The v9 save: player inputs only, with handbook IDs. */
+export interface SaveV9 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -130,11 +132,10 @@ export interface SaveV8 {
    */
   abilityOrder?: string[];
   permanentBonuses: PermanentBonus[];
-  bumBonusFromEquipment: number;
   /** Known recipes, stock, quests, preparation spent… (all player state). */
   alchemy: CharacterAlchemyState;
   // Equipment
-  weapons: Weapon[];
+  gear: GearItem[];
   equipment: Equipment;
   // Gameplay state
   resources: {
@@ -159,10 +160,9 @@ export interface SaveV8 {
   migration?: SaveMigrationInfo;
 }
 
-/** v7 predates equipment switches. */
-export type SaveV7 = Omit<SaveV8, "schemaVersion"> & {
-  schemaVersion: typeof SAVE_V7_VERSION;
-};
+/** A v7 save: weapons, armour and notes in separate places, equipment bonuses typed in as totals. */
+export type SaveV7 = Omit<SaveV9, "schemaVersion" | "gear" | "equipment"> &
+  LegacyInventory & { schemaVersion: typeof SAVE_V7_VERSION | 8 };
 export type SaveV6 = Omit<SaveV7, "schemaVersion"> & {
   schemaVersion: typeof SAVE_V6_VERSION;
 };
@@ -266,7 +266,7 @@ const sortedLevels = (levels: readonly number[]) =>
 /** The extra resource as stored: the class resource's maximum is derived, a player's own one is not. */
 const savedOtherResource = (
   character: Character,
-): SaveV8["resources"]["other"] => {
+): SaveV9["resources"]["other"] => {
   const { max, ...rest } = character.resources.other;
   const name = rest.name.trim().toLocaleLowerCase("pl-PL");
   const isClassResource = CLASS_RESOURCE_RULES.some(
@@ -279,7 +279,7 @@ const savedOtherResource = (
   return isClassResource ? rest : { ...rest, max };
 };
 
-export const toSave = (character: Character): SaveV8 => {
+export const toSave = (character: Character): SaveV9 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -299,7 +299,7 @@ export const toSave = (character: Character): SaveV8 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV8 = {
+  const save: SaveV9 = {
     schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
@@ -341,14 +341,13 @@ export const toSave = (character: Character): SaveV8 => {
     ),
     abilityOrder: abilityOrderKeys(character.abilities.abilities),
     permanentBonuses: structuredClone(character.abilities.permanentBonuses),
-    bumBonusFromEquipment: character.abilities.bumBonusFromEquipment,
     alchemy: {
       ...structuredClone(character.alchemy),
       knownRecipeIds: withoutAlwaysKnownAlchemyRecipeIds(
         character.alchemy.knownRecipeIds,
       ),
     },
-    weapons: structuredClone(character.weapons),
+    gear: structuredClone(character.gear),
     equipment: structuredClone(character.equipment),
     resources: {
       health: resources.health.current,
@@ -574,12 +573,12 @@ export const fillDerivedFields = (character: Character): Character => {
 };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV8): Character => {
+export const characterFromSave = (save: SaveV9): Character => {
   const defaults = createDefaultCharacter();
   // Saves written before 2026-12-07 also hold `unlockedPerkIds`; quest rewards come from completedQuestIds.
   const { unlockedPerkIds: _unused, ...alchemy } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV8["alchemy"] & { unlockedPerkIds?: string[] };
+  ) as SaveV9["alchemy"] & { unlockedPerkIds?: string[] };
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
     const saved = save.characteristics?.[stat];
@@ -636,7 +635,6 @@ export const characterFromSave = (save: SaveV8): Character => {
       ...defaults.abilities,
       abilities: structuredClone(save.abilities ?? []),
       permanentBonuses: structuredClone(save.permanentBonuses ?? []),
-      bumBonusFromEquipment: save.bumBonusFromEquipment ?? 0,
     },
     alchemy: {
       ...alchemy,
@@ -644,7 +642,7 @@ export const characterFromSave = (save: SaveV8): Character => {
         alchemy.knownRecipeIds ?? [],
       ),
     },
-    weapons: structuredClone(save.weapons ?? []),
+    gear: structuredClone(save.gear ?? []),
     equipment: structuredClone(save.equipment ?? defaults.equipment),
     resources: {
       ...defaults.resources,
@@ -717,9 +715,10 @@ export const isSaveV5 = (value: unknown): value is SaveV5 =>
 export const isSaveV6 = (value: unknown): value is SaveV6 =>
   isSaveShape(value, SAVE_V6_VERSION);
 
+/** True for a v7 save, or the same shape written as 8 by a preview. */
 export const isSaveV7 = (value: unknown): value is SaveV7 =>
-  isSaveShape(value, SAVE_V7_VERSION);
+  isSaveShape(value, SAVE_V7_VERSION) || isSaveShape(value, 8);
 
 /** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV8 =>
+export const isSave = (value: unknown): value is SaveV9 =>
   isSaveShape(value, SAVE_VERSION);

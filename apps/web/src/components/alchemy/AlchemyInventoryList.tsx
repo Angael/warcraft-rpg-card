@@ -2,6 +2,7 @@ import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
 } from "@/domain/alchemy/handbookAlchemy";
+import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
 import type {
   AlchemyIngredientDefinition,
@@ -67,7 +68,8 @@ const InventoryIcon = memo(function InventoryIcon({
   );
 });
 
-export function AlchemyInventoryList() {
+/** `query`: shows only the entries whose name matches. */
+export function AlchemyInventoryList({ query = "" }: { query?: string }) {
   const ingredientStockById = useCharacterStore(
     (state) => state.character.alchemy.ingredientStockById,
   );
@@ -117,7 +119,10 @@ export function AlchemyInventoryList() {
     );
   }, [brewedPotionStockByRecipeId, ingredientStockById]);
 
-  if (entries.length === 0) return null;
+  const shown = query.trim()
+    ? fuzzySearch(entries, query, (entry) => [entry.name])
+    : entries;
+  if (shown.length === 0) return null;
 
   const updateEntryCount = (entry: AlchemyInventoryEntry, count: number) => {
     if (entry.kind === "potion") {
@@ -133,7 +138,7 @@ export function AlchemyInventoryList() {
         Alchemia w ekwipunku
       </Text>
       <div className={classes.list}>
-        {entries.map((entry) => (
+        {shown.map((entry) => (
           <div key={`${entry.kind}:${entry.id}`} className={classes.row}>
             <Text className={classes.count}>x{entry.count}</Text>
             <InventoryIcon name={entry.name} imageSrc={entry.imageSrc} />

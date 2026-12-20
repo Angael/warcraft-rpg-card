@@ -1,15 +1,3 @@
-// Weapon entry
-export interface Weapon {
-  enabledBonuses?: number[];
-  name: string;
-  type: "melee" | "ranged" | "thrown" | "other";
-  damage: string; // e.g., "1d6+2"
-  hitModifier: number; // Additional modifier to calculated hit chance
-  count: number;
-  weight: number;
-  notes: string;
-}
-
 // Combat statistics
 export interface CombatStats {
   armorBonus: number; // Armor bonus from equipment

@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  parseBackpackNotes,
-  sumInventoryWeightsFromNotes,
-} from "./backpackNotes";
+import { parseBackpackNotes } from "./backpackNotes";
 
 const values = { INT: 45, STR: 30 };
 const pick = (notes: string) =>
@@ -44,12 +41,6 @@ describe("parseBackpackNotes", () => {
   });
 });
 
-describe("sumInventoryWeightsFromNotes", () => {
-  it("sums to one decimal", () => {
-    expect(sumInventoryWeightsFromNotes("0,7j 0.1j 2 jednostki")).toBe(2.8);
-  });
-});
-
 it("reads relic bonuses and player rolls without counting ranges or an opponent's roll", () => {
   const notes = `+4 do wszystkich statystyk
 Obrażenia 1d10+1/10 STR. Zapewnia +10 do szansy na trafienie krytyczne. Dodatkowe 1/10 SPT.
@@ -88,5 +79,32 @@ W zasięgu 15 j. mają -10 do wszystkich akcji ofensywnych. W obrębie 30 j. Wag
     ["UM-15", "65"],
     ["UM-20", "60"],
   ]);
-  expect(sumInventoryWeightsFromNotes(notes)).toBe(0.5);
+  expect(
+    tokens.filter((t) => t.kind === "weight").map((t) => t.weight),
+  ).toEqual([0.5]);
+});
+
+it("recognizes inflections, triples and explicit targets without granting incidental fractions", () => {
+  const text =
+    "+2 Szybkość, +1 szybkością, +3 szybkosci, +5 do Mistycyzmu, +0/+0/+1, +0,25 pancerza, +1/10 SPT, +(STR/20) STA, +2 * (INT/10) UM";
+  expect(
+    parseBackpackNotes(text, values)
+      .filter((t) => t.kind === "bonus")
+      .map((t) => [t.token, t.amount]),
+  ).toEqual([
+    ["speed", 2],
+    ["speed", 1],
+    ["speed", 3],
+    ["skill:mistycyzm", 5],
+    ["movement", 0],
+    ["armor", 0.25],
+    ["STA", 1],
+    ["UM", 9],
+  ]);
+});
+it("computes explicit arithmetic without activating the referenced stat", () => {
+  expect(pick("+ STR/20, (INT + STR) * 2")).toEqual([
+    { kind: "formula", text: "+ STR/20", result: "1" },
+    { kind: "formula", text: "(INT + STR) * 2", result: "150" },
+  ]);
 });

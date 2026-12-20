@@ -4,7 +4,6 @@
  * resource maximum (Triumf) and the class free basic PU as a handbook grant.
  */
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
-import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import { type FormulaValues, resolveFormulas } from "@/lib/formula";
 import { calculatePuPools } from "@/lib/puSpending";
 import type { ShortcutToken } from "@/lib/shortcutText";
@@ -20,6 +19,7 @@ import dalinarV2 from "../save/__fixtures__/v2-saves/dalinar.json";
 import saliV2 from "../save/__fixtures__/v2-saves/sali.json";
 import zhaaraV2 from "../save/__fixtures__/v2-saves/zhaara.json";
 import { parseStoredCharacterAsync } from "../save/persist";
+import { deriveCharacter } from "./characterDerived";
 import { derive } from "./derive";
 import { collectHandbookGrants } from "./handbookGrants";
 import { inputsFromCharacter } from "./inputs";
@@ -32,7 +32,7 @@ const deriveSave = async (save: unknown) =>
 
 /** What FormulaText's useFormulaValues gives for a character (characteristics, MBB/MBS/SM, UM). */
 const formulaValues = (character: Character): FormulaValues => {
-  const derived = derive(inputsFromCharacter(character));
+  const derived = deriveCharacter(character);
   const values: FormulaValues = {};
   for (const [stat, value] of Object.entries(derived.characteristics))
     values[stat as ShortcutToken] = value.total;
@@ -44,23 +44,7 @@ const formulaValues = (character: Character): FormulaValues => {
   };
   values.MBB = bonus(ADVANCED_SHORTCUT_NAMES.MBB);
   values.SM = bonus(ADVANCED_SHORTCUT_NAMES.SM);
-  if (isClassId(character.classId)) {
-    const bum = calculateClassBUM(
-      character.classId,
-      values.SPT!,
-      values.CHA!,
-      values.STA!,
-      values.INT!,
-    );
-    values.UM =
-      Math.round(
-        calculateUM(
-          bum,
-          derived.skills["skill:sztuka_magiczna"]?.rank ?? 0,
-          character.abilities.bumBonusFromEquipment || 0,
-        ) * 10,
-      ) / 10;
-  }
+  if (isClassId(character.classId)) values.UM = derived.magicSkill.total;
   return values;
 };
 

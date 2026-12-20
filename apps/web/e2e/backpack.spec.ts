@@ -1,101 +1,76 @@
-// The backpack reads weights and formulas in its text: while reading, "INT/15" shows the character's
-// number; a click on the read view puts the caret at that spot of the source, and nothing moves.
+// Browser coverage for the inventory list: nothing moves on focus or on a switch, and the layout fits.
 import dalinar from "../src/domain/character/__fixtures__/v1-saves/dalinar.json" with {
   type: "json",
 };
 import { expect, seedSave, test } from "./fixtures";
 
-test("backpack formulas show numbers and a click edits in place", async ({
-  page,
-}, testInfo) => {
-  await seedSave(page, dalinar);
-  await page.goto("/equipment");
-  const field = page.getByRole("textbox", { name: "Przedmioty i ekwipunek" });
-  await field.fill("Czapka 0,5 j, świeci INT/15 godzin\nKostur 1 j, +7 INT");
-  await field.blur();
-
-  const pad = page.locator("[data-text-pad]", { has: field });
-  const computed = pad.locator("[data-display]");
-  await expect(computed).toHaveCount(1);
-  await expect(computed).not.toHaveText("INT/15");
-  await pad.scrollIntoViewIfNeeded();
-  await computed.hover();
-  await expect(page.getByRole("dialog")).toContainText("INT/15");
-  await pad.screenshot({ path: testInfo.outputPath("backpack-read.png") });
-
-  const before = await pad.boundingBox();
-  // Click inside "Kostur", between "Kos" and "tur".
-  const point = await page.evaluate(() => {
-    const span = [...document.querySelectorAll("[data-start]")].find((el) =>
-      el.textContent?.includes("Kostur"),
-    )!;
-    const node = span.firstChild!;
-    const at = node.textContent!.indexOf("Kostur") + 3;
-    const range = document.createRange();
-    range.setStart(node, at);
-    range.setEnd(node, at + 1);
-    const box = range.getBoundingClientRect();
-    return { x: box.x + 1, y: box.y + box.height / 2 };
+test.beforeEach(async ({ page }) => {
+  await seedSave(page, {
+    ...dalinar,
+    equipment: {
+      ...dalinar.equipment,
+      inventoryNotes:
+        "Kostur 1 j\nBroszka +2 INT, +2 SPT\nAmulet +5 SPT chroni przed urokami\nLampa świeci INT/15 godzin",
+    },
   });
-  await page.mouse.click(point.x, point.y);
-  await expect(field).toBeFocused();
-  const caret = await field.evaluate((el: HTMLTextAreaElement) =>
-    el.value.slice(0, el.selectionStart).split("\n").pop(),
-  );
-  expect(caret).toBe("Kos");
-  await expect(pad.locator("[data-display]")).toHaveCount(0);
-  await expect(pad).toContainText("INT/15");
-  expect(await pad.boundingBox()).toEqual(before);
-  await pad.screenshot({ path: testInfo.outputPath("backpack-edit.png") });
+  await page.goto("/equipment");
 });
 
-test("backpack switches are independent and editing a bonus turns it off", async ({
-  page,
-}, testInfo) => {
-  await seedSave(page, dalinar);
-  await page.goto("/equipment");
-  const field = page.getByRole("textbox", { name: "Przedmioty i ekwipunek" });
-  const notes =
-    "Pierścień uczonego +2 INT, 0,1 j\nPas strażnika +3 STA, 1 j\nStary amulet +1 INT (w zapasie)";
-  await field.fill(notes);
-  await field.blur();
-  const badge = page.getByRole("button", { name: /^\+2 INT,/ });
-  await expect(badge).toHaveAccessibleName("+2 INT, wyłączony");
-  await field.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  await page.mouse.move(0, 0);
-  const pad = page.locator("[data-text-pad]", { has: field });
-  await pad.screenshot({ path: testInfo.outputPath("inline.png") });
-  await badge.click();
-  const dialog = page.getByRole("dialog");
-  const toggle = dialog.getByRole("switch", {
-    name: "Dolicz 2 do aktualnej wartości INT",
-  });
-  await expect(toggle).not.toBeChecked();
-  await toggle.click();
-  await expect(toggle).toBeChecked();
-  await expect(badge).toHaveAccessibleName("+2 INT, włączony");
-  await expect(
-    page.getByRole("button", { name: "+1 INT, wyłączony" }),
-  ).toBeVisible();
-  await page.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("open.png"),
-  });
-  await dialog.getByRole("button", { name: "Zamknij" }).click();
-  await page.mouse.move(0, 0);
-  await pad.screenshot({ path: testInfo.outputPath("active.png") });
-  await badge.click();
-  await expect(field).toHaveValue(notes);
-  await dialog.getByRole("button", { name: "Edytuj wpis w plecaku" }).click();
-  await expect(field).toBeFocused();
+test("focus, typing and switches do not move the list", async ({ page }) => {
+  const bonus = page.getByRole("button", { name: "+5 SPT" });
+  await bonus.scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.fonts.ready);
+  const list = page.getByRole("region", { name: "Ozdoby" });
+  const boxes = () =>
+    list.evaluate((section) =>
+      [...section.querySelectorAll("button, textarea, input")].map((el) => {
+        const box = el.getBoundingClientRect();
+        const top = section.getBoundingClientRect().top;
+        return [box.x, box.y - top, box.width, box.height].map(Math.round);
+      }),
+    );
+  const before = await boxes();
+  await page.getByLabel("Opis: Amulet").click();
+  expect(await boxes()).toEqual(before);
+  await bonus.click();
+  await expect(bonus).toHaveAttribute("aria-pressed", "true");
+  expect(await boxes()).toEqual(before);
+  await page.getByLabel("Nazwa: Amulet").click();
+  expect(await boxes()).toEqual(before);
   expect(
-    await field.evaluate((el: HTMLTextAreaElement) =>
-      el.value.slice(el.selectionStart, el.selectionEnd),
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
-  ).toBe("+2 INT");
-  await page.keyboard.insertText("+4 INT");
-  await field.blur();
-  await expect(
-    page.getByRole("button", { name: "+4 INT, wyłączony" }),
-  ).toBeVisible();
+  ).toBe(true);
+});
+
+test("a changed number keeps the bonus on", async ({ page }) => {
+  await page.getByRole("button", { name: "+5 SPT" }).click();
+  const notes = page.getByLabel("Opis: Amulet");
+  await notes.focus();
+  await notes.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(2, 2));
+  await page.keyboard.press("Backspace");
+  await page.keyboard.insertText("7");
+  await expect(page.getByRole("button", { name: "+7 SPT" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+
+test("a pasted description becomes one item", async ({ page }) => {
+  await page.getByLabel("Nazwa nowego przedmiotu").evaluate((el) => {
+    const data = new DataTransfer();
+    data.setData("text", "Pas strażnika\n+3 STA\nZnaleziony w Dalaranie.");
+    el.dispatchEvent(
+      new ClipboardEvent("paste", { clipboardData: data, bubbles: true }),
+    );
+  });
+  const row = page.getByRole("listitem").filter({
+    has: page.getByLabel("Nazwa: Pas strażnika"),
+  });
+  await expect(row).toBeInViewport();
+  await row.getByRole("button", { name: "+3 STA" }).click();
+  await page.goto("/stats");
+  await page.getByRole("button", { name: /\(STA\):/ }).click();
+  await expect(page.getByText("Pas strażnika", { exact: true })).toBeVisible();
 });

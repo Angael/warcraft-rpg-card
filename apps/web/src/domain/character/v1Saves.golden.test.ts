@@ -1,3 +1,4 @@
+import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 /**
  * Safety net for #35 (derive the character at runtime).
  *
@@ -7,7 +8,7 @@
  * Every engine PR on #35 must keep this snapshot unchanged, except for
  * differences listed in INTENDED_DIFFERENCES below.
  */
-import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
+import { withLegacyInventory } from "@/test/legacySave";
 
 import { derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
@@ -132,7 +133,7 @@ describe("v1 saves golden snapshot (#35)", () => {
       if (!character) return;
 
       const { alchemy, equipment } = migrateV6ToV7({
-        ...toSave(character),
+        ...withLegacyInventory(toSave(character)),
         schemaVersion: SAVE_V6_VERSION,
       }).save;
       const sheet = { ...character, alchemy, equipment };

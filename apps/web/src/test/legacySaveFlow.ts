@@ -1,5 +1,5 @@
 /**
- * Why: every legacy save shape opens in the app, is upgraded to v8 and reloads without the migrator.
+ * Why: every legacy save shape opens in the app, is upgraded to v9 and reloads without the migrator.
  * Use in: the `legacy*.flow.test.tsx` files of domain/save, one per fixture folder so they run in parallel.
  */
 import { readFileSync, readdirSync } from "node:fs";
@@ -75,8 +75,8 @@ async function checkSave(path: string, isMobile: boolean) {
   await within(menu).findByText(name);
   await waitFor(() =>
     expect(readSave()).toMatchObject({
-      meta: { schemaVersion: 8 },
-      character: { schemaVersion: 8, name },
+      meta: { schemaVersion: 9 },
+      character: { schemaVersion: 9, name },
     }),
   );
   expect(migrator.calls).toBeGreaterThan(0);
@@ -119,7 +119,7 @@ async function checkSave(path: string, isMobile: boolean) {
   migrator.calls = 0;
   await openApp(window.location.pathname);
   await screen.findByRole("heading", pathHeading);
-  expect(migrator.calls, "migrator calls after reloading v8").toBe(0);
+  expect(migrator.calls, "migrator calls after reloading v9").toBe(0);
 }
 
 /** Registers the tests for every save in `directory` (absolute path). */
@@ -129,10 +129,10 @@ export function testLegacySaves(directory: string) {
   );
   if (files.length === 0) throw new Error(`No save fixtures in ${directory}`);
 
-  it.each(files)("%s upgrades to v8 and renders the sheet", (file) =>
+  it.each(files)("%s upgrades to v9 and renders the sheet", (file) =>
     checkSave(join(directory, file), false),
   );
   // The phone layout does not depend on the save's shape: one file per folder is enough.
-  it(`${files[0]} upgrades to v8 and renders the sheet on a phone`, () =>
+  it(`${files[0]} upgrades to v9 and renders the sheet on a phone`, () =>
     checkSave(join(directory, files[0]), true));
 }

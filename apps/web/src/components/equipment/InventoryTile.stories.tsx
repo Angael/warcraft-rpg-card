@@ -1,3 +1,4 @@
+import { createGear, gearFromText } from "@/domain/character/gear";
 import { loadDalinar, withCharacter } from "@/storybook/CharacterFixture";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { InventoryTile } from "./InventoryTile";
@@ -13,13 +14,46 @@ type Story = StoryObj<typeof meta>;
 
 export const Dalinar: Story = {};
 
-export const Accessories: Story = {
+/** Every item type, bonuses on and off, rolls and a long description. */
+export const Full: Story = {
   loaders: [
     async () => {
       const { character } = await loadDalinar();
-      character.equipment.inventoryNotes =
-        "Amulet Wilka +5 SPT\nW zasięgu 15 j.\nBroszka +2 INT, 2 SPT";
+      character.gear = [
+        createGear({
+          name: "Kostur",
+          damage: "1d8+1/10 STR",
+          weight: 1.5,
+          notes: "+5 UM",
+          enabledBonuses: [0],
+        }),
+        createGear({ name: "Pawęż Poltriego", weight: 0.4, notes: "+3 STA" }),
+        createGear({ name: "Kolczuga", armorValue: 1.25, weight: 2 }),
+        createGear({ name: "Hełm", armorValue: 1, weight: 0.5, stowed: true }),
+        createGear({
+          name: "Krzyż Świętego Światła",
+          notes:
+            "+2 SPT Wzmacniasz kolejny efekt uzdrowienia na sobie lub sojuszniku o 1/10 SPT. Możesz aktywować raz na godzinę (darmowa akcja „wzmocnienie”).",
+          enabledBonuses: [0],
+        }),
+        ...[
+          "Broszka Alor'el +2 INT, +2 SPT",
+          "4x Mikstura energii (1d6+3)",
+          "Lina 1 j",
+          "Prowiant na 5 dni 0,5 j",
+          "Skrzynka ze srebrnymi monetami",
+        ].map((line) => gearFromText(line)),
+      ];
       return { character };
+    },
+  ],
+};
+
+export const Empty: Story = {
+  loaders: [
+    async () => {
+      const { character } = await loadDalinar();
+      return { character: { ...character, gear: [] } };
     },
   ],
 };

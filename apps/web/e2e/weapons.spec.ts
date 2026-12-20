@@ -35,16 +35,14 @@ Wezwanie Watahy – szansa UM-15. Test przeciwstawny UM-20 (użytkownika) przeci
     ],
   });
   await page.goto("/equipment");
-  const all = page.getByRole("button", { name: /^\+4 do wszystkich cech,/ });
-  await all.click();
-  await page
-    .getByRole("switch", { name: "Dolicz 4 do wszystkich 9 cech" })
-    .click();
-  await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: /^\+2 do szybkości,/ }).click();
-  await page.getByRole("switch", { name: "Dolicz 2 do szybkości" }).click();
-  await page.keyboard.press("Escape");
-  const rack = page.getByRole("list").filter({ has: all });
+  for (const name of ["+4 do wszystkich statystyk", '+2 do "Szybkości"']) {
+    const bonus = page.getByRole("button", { name });
+    await bonus.click();
+    await expect(bonus).toHaveAttribute("aria-pressed", "true");
+  }
+  await page.goto("/battle");
+  const all = page.getByText("+4 do wszystkich statystyk");
+  const rack = page.getByRole("list").filter({ has: all }).first();
   await expect(rack).toContainText("Koncentracji+20 (worgena)");
   await expect(rack).not.toContainText("Koncentrację+15");
   expect(await rack.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
