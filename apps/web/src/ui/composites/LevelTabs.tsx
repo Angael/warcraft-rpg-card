@@ -30,7 +30,7 @@ export interface LevelStep {
   title: ReactNode;
   /** The page body. */
   content?: ReactNode;
-  /** Small caps over the title; defaults to the state ("wybrane", "za 4 poziomy"). */
+  /** Optional status above the title. */
   caption?: string;
   action?: { label: ReactNode; onClick: () => void; "aria-label"?: string };
   testId?: string;
@@ -44,16 +44,12 @@ export interface LevelTabsProps {
   "aria-label"?: string;
 }
 
-/** "za 1 poziom", "za 3 poziomy", "za 5 poziomów". */
-export const levelsAway = (n: number) =>
-  `za ${n} ${n === 1 ? "poziom" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "poziomy" : "poziomów"}`;
-
-const defaultCaption = (step: LevelStep, current: number) =>
+const defaultCaption = (step: LevelStep) =>
   ({
     done: "wybrane",
     pending: "czeka na wybór",
     auto: "przyznane",
-    locked: levelsAway(step.at - current),
+    locked: null,
   })[step.state];
 
 export function LevelTabs({
@@ -69,6 +65,7 @@ export function LevelTabs({
     steps.find((step) => step.state === "pending") ??
     steps.find((step) => step.at > current) ??
     steps.at(-1);
+  const caption = selected && (selected.caption ?? defaultCaption(selected));
   const tabId = (step: LevelStep) => `${id}-tab-${step.key}`;
   return (
     <div className={s.book}>
@@ -83,14 +80,17 @@ export function LevelTabs({
                 role="tab"
                 aria-selected={step === selected}
                 aria-controls={`${id}-page`}
-                aria-label={`${step.at} ${unit}: ${step.caption ?? defaultCaption(step, current)}`}
+                aria-label={`${step.at} ${unit}: ${step.caption ?? defaultCaption(step) ?? "zablokowane"}`}
                 className={s.tab}
                 data-state={step.state}
                 data-testid={step.testId}
                 onClick={() => setSelectedKey(step.key)}
               >
                 <span className={s.tabAt}>{step.at}</span>
-                <Status size={14} strokeWidth={2.5} aria-hidden />
+                <span className={s.tabUnit}>
+                  <Status size={12} strokeWidth={2.5} aria-hidden />
+                  {unit}
+                </span>
               </PlainButton>
             );
           })}
@@ -107,8 +107,8 @@ export function LevelTabs({
           >
             <header className={s.pageHead}>
               <span className={s.kicker}>
-                {selected.at} {unit} ·{" "}
-                {selected.caption ?? defaultCaption(selected, current)}
+                {selected.at} {unit}
+                {caption && <> · {caption}</>}
               </span>
               <h4 className={s.title}>{selected.title}</h4>
               {selected.action ? (
