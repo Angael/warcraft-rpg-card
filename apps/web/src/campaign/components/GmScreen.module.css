@@ -188,12 +188,10 @@
 .leaf[data-leaf="adders"] {
   border-top-left-radius: 14px;
   background: linear-gradient(90deg, var(--leather-deep), var(--leather) 85%);
-  clip-path: polygon(0 10px, 100% 0, 100% 100%, 0 100%);
 }
 .leaf[data-leaf="side"] {
   border-top-right-radius: 14px;
   background: linear-gradient(270deg, var(--leather-deep), var(--leather) 85%);
-  clip-path: polygon(0 0, 100% 10px, 100% 100%, 0 100%);
 }
 /* Its buttons stand on the bottom edge: the screen grows upwards, a button never moves from under the pointer. */
 .leaf[data-leaf="adders"] {
@@ -260,7 +258,9 @@
 /* The size container of the rows in it. flow-root: the first row's gap stays inside. */
 .body {
   --gap: 6px;
-  --bg-inset-2: color-mix(in srgb, var(--leather) 70%, #3a2716);
+  /* Rows are raised tiles of lighter leather, so they stand off the leaf. */
+  --bg-inset-2: color-mix(in srgb, var(--accent-9) 16%, #3d2d21);
+  --border: color-mix(in srgb, var(--brass) 26%, transparent);
   container: order / inline-size;
   display: flow-root;
   min-height: 0;
@@ -341,6 +341,87 @@
   color: color-mix(in srgb, var(--kind-tone) 75%, var(--text));
 }
 
+/* ---------- Vaguely 3D: the side leaves stand turned towards the GM, and the screen unfolds ---------- */
+.leaves {
+  perspective: 1100px;
+  /* Measured from the bottom edge, which never moves: a growing screen keeps its buttons in place. */
+  perspective-origin: 50% calc(100% - 320px);
+  transform-style: preserve-3d;
+  /* Room for the leaves turned towards the GM, which grow a little. */
+  padding-inline: 40px;
+}
+.leaf {
+  transition: transform 520ms cubic-bezier(0.2, 0.9, 0.25, 1.08), filter 520ms
+    var(--ease-out);
+  backface-visibility: hidden;
+}
+.leaf[data-leaf="adders"] {
+  transform-origin: right center;
+  transform: rotateY(20deg);
+  box-shadow: inset 0 1.5px 0 var(--brass), inset -18px 0 24px -14px black;
+}
+.leaf[data-leaf="side"] {
+  transform-origin: left center;
+  transform: rotateY(-20deg);
+  box-shadow: inset 18px 0 24px -14px black;
+}
+.leaf[data-leaf="hidden"] {
+  transform-origin: center bottom;
+  transform: translateZ(0);
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    color-mix(in srgb, var(--accent-8) 22%, var(--leather-deep)),
+    var(--leather-deep) 72%
+  );
+  box-shadow: -1px 0 0 black, 1px 0 0 black, 0 -12px 30px -18px
+    color-mix(in srgb, var(--accent-5) 60%, transparent);
+}
+/* Closing: the leaves fold first, then the screen lies down. Opening: it stands up, then the leaves swing out. */
+.screen:not([data-open]) .bodyFrame,
+.screen:not([data-open]) .inner {
+  transition-delay: 300ms;
+}
+.screen[data-open] .leaf {
+  transition-delay: 140ms;
+}
+/* The board empties the folded list at once: the tipping leaf shows only leather, not "empty". */
+.screen:not([data-open]) .leaf[data-leaf="hidden"] > * {
+  opacity: 0;
+}
+/* Folding: the side leaves swing shut over the middle one, which tips back onto the table. */
+.screen:not([data-open]) .leaf[data-leaf="adders"] {
+  transform: rotateY(78deg);
+  filter: brightness(0.5);
+}
+.screen:not([data-open]) .leaf[data-leaf="side"] {
+  transform: rotateY(-78deg);
+  filter: brightness(0.5);
+}
+.screen:not([data-open]) .leaf[data-leaf="hidden"] {
+  transform: rotateX(-55deg);
+  filter: brightness(0.6);
+}
+/* Rows lift off the leather: a shadow under, a lit top edge. */
+.body li {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--brass) 22%, transparent) inset, 0
+    8px 16px -8px black, 0 2px 4px -1px
+    color-mix(in srgb, black 60%, transparent);
+  transition: box-shadow 160ms var(--ease-out), translate 160ms var(--ease-out);
+}
+.body li:hover {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--brass) 40%, transparent) inset, 0
+    12px 22px -10px black, 0 2px 4px -1px black;
+}
+.add {
+  box-shadow: 0 1px 0 color-mix(in srgb, white 8%, transparent) inset, 0 6px
+    12px -6px black;
+  background: color-mix(in srgb, var(--kind-tone) 16%, #2a1d13);
+  border-color: color-mix(in srgb, var(--kind-tone) 50%, transparent);
+}
+.add:hover {
+  background: color-mix(in srgb, var(--kind-tone) 28%, #2a1d13);
+}
+
 /* ---------- Narrow: the leaves stand one above another, the adders in a row ---------- */
 @media (max-width: 900px) {
   .leaves,
@@ -367,6 +448,16 @@
   .leaf[data-leaf="hidden"]::before,
   .leaf[data-leaf="hidden"]::after {
     display: none;
+  }
+  .leaves {
+    perspective: none;
+    padding-inline: 0;
+  }
+  .leaf,
+  .leaf[data-leaf],
+  .screen:not([data-open]) .leaf[data-leaf] {
+    transform: none;
+    filter: none;
   }
   .leaf[data-leaf="side"] {
     border-top: 1px solid var(--brass-dim);
@@ -405,6 +496,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .crest,
+  .leaf,
   .bodyFrame,
   .inner,
   .runes,
