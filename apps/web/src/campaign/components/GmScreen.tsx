@@ -28,9 +28,6 @@ import s from "./GmScreen.module.css";
 import { type CreatureKind, KIND_ICONS } from "./Portrait";
 import { type GmScreenScene, startGmScreenScene } from "./gmScreenScene";
 
-/** What stays in sight of a folded screen: the crest and the top of the shut doors (GmScreen.module.css). */
-const FOLDED_HEIGHT = 58;
-
 const OPEN_KEY = "wrpg:gm-bench-open";
 const readOpen = () => {
   try {
@@ -71,7 +68,11 @@ const useScreenFrame = (
       panel.style.width = `${width}px`;
       panel.style.bottom = `${bar ? bar.getBoundingClientRect().height : 0}px`;
       // Folded, it flies down and only its crest stays in sight.
-      const seen = open ? panel.offsetHeight : FOLDED_HEIGHT;
+      const seen = open
+        ? panel.offsetHeight
+        : Number.parseFloat(
+            getComputedStyle(panel).getPropertyValue("--folded-height"),
+          );
       area.style.paddingBottom = `${seen + 24}px`;
       document.documentElement.style.scrollPaddingBottom = `${seen + 12}px`;
     };
