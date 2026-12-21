@@ -1,39 +1,29 @@
-/* A folding screen of four panels: the creases are part of the surface, the glow comes from behind its top edge. */
+/* A folding screen of three leaves of dark leather, hinged in brass, standing on the bottom edge of the page. No
+ * texture: the leaves are shaded like a surface turned away from the light, and lit from behind their top edge. */
 .screen {
-  --fold: 25%;
+  --leather: color-mix(in srgb, var(--accent-9) 22%, #160f0a);
+  --leather-deep: color-mix(in srgb, var(--accent-9) 10%, #0d0906);
+  --brass: color-mix(in srgb, var(--accent-3) 70%, #c9a15c);
+  --brass-dim: color-mix(in srgb, var(--brass) 30%, transparent);
   position: fixed;
   bottom: 0;
   z-index: 25;
   display: flex;
   flex-direction: column;
-  border: 1px solid color-mix(in srgb, var(--accent-5) 45%, black);
-  border-bottom: 0;
-  border-radius: var(--r-card) var(--r-card) 0 0;
-  background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--accent-3) 9%, transparent),
-      transparent 5%,
-      transparent 62%,
-      color-mix(in srgb, black 46%, transparent)
-    )
-    0 0 / var(--fold) 100%,
-    radial-gradient(
-      120% 130% at 50% 0%,
-      color-mix(in srgb, var(--accent-9) 42%, black) 0%,
-      color-mix(in srgb, var(--accent-9) 17%, black) 46%,
-      color-mix(in srgb, var(--accent-9) 8%, black) 100%
-    );
-  box-shadow: 0 -14px 44px color-mix(in srgb, black 34%, transparent), 0 -2px
-    26px color-mix(in srgb, var(--accent-5) 26%, transparent), inset 0 1px 0
-    color-mix(in srgb, var(--accent-3) 60%, transparent);
-  transition: box-shadow 280ms var(--ease-out), border-color 200ms
-    var(--ease-out);
+  padding-top: 20px;
+  filter: drop-shadow(0 -10px 26px color-mix(in srgb, black 38%, transparent));
 }
-.screen[data-target] {
-  border-color: var(--accent-4);
-  box-shadow: 0 -14px 44px color-mix(in srgb, black 34%, transparent), 0 -4px
-    46px color-mix(in srgb, var(--accent-5) 62%, transparent), inset 0 1px 0
-    var(--accent-2);
+
+.embers {
+  position: absolute;
+  inset: 20px 0 0;
+  width: 100%;
+  height: calc(100% - 20px);
+  pointer-events: none;
+  z-index: 1;
+}
+.screen:not([data-open]) .embers {
+  display: none;
 }
 
 .screen ::selection {
@@ -41,58 +31,49 @@
   color: var(--text-on-tone);
 }
 
-.embers {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  pointer-events: none;
-}
-.screen:not([data-open]) .embers {
-  display: none;
-}
-
-/* ---------- The title folds and unfolds it ---------- */
+/* ---------- The crest on the top edge: counts, folds and unfolds ---------- */
 .heading {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
   margin: 0;
   font: inherit;
 }
-.head {
+.crest {
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-width: 0;
-  padding: 8px 16px 8px 12px;
-  border-radius: var(--r-card) var(--r-card) 0 0;
-  text-align: left;
+  gap: 10px;
+  height: 46px;
+  padding: 0 16px 0 4px;
+  border: 1.5px solid var(--brass);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--leather) 80%, #3a2716),
+    var(--leather-deep)
+  );
+  box-shadow: 0 8px 18px -6px black, inset 0 1px 0
+    color-mix(in srgb, var(--brass) 45%, transparent);
   color: var(--text-muted);
-  transition: background-color 160ms var(--ease-out);
+  white-space: nowrap;
+  transition: border-color 160ms var(--ease-out), box-shadow 200ms
+    var(--ease-out);
 }
-.head:hover {
-  background: var(--bg-hover);
+.crest:hover {
+  border-color: var(--accent-2);
 }
-.head:focus-visible {
+.crest:focus-visible {
   outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-}
-.titles {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 12px;
-  min-width: 0;
+  outline-offset: 2px;
 }
 .title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1;
   color: var(--text);
-  text-shadow: 0 0 22px color-mix(in srgb, var(--accent-5) 70%, transparent);
 }
 .note {
   font-size: var(--fs-sm);
@@ -110,8 +91,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -146,7 +127,7 @@
 }
 .count {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: lining-nums tabular-nums;
@@ -185,52 +166,143 @@
   opacity: 1;
   translate: none;
 }
-/* The size container of the rows in it. flow-root: the first row's gap stays inside. */
-.body {
-  --gap: 6px;
-  /* Rows cover the creases, or they would look cut. */
-  --bg-inset-2: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--accent-5) 8%, var(--bg-solid)) 90%,
-    transparent
-  );
-  container: order / inline-size;
-  display: flow-root;
+/* ---------- The leaves ---------- */
+.leaves {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(170px, 15%) minmax(0, 1fr) minmax(240px, 27%);
+  align-items: stretch;
   min-height: 0;
-  /* A low screen (a tablet on its side) keeps room for the table. */
-  max-height: max(150px, min(38dvh, 100dvh - 560px));
+}
+.leaves:not(:has([data-leaf="side"])) {
+  grid-template-columns: minmax(170px, 15%) minmax(0, 1fr);
+}
+.leaf {
+  position: relative;
+  min-width: 0;
+  padding: 26px 14px 14px;
+  background: var(--leather);
+  border-top: 1.5px solid var(--brass);
+}
+/* The side leaves stand turned towards the GM: darker to the outer edge, which is a little lower. */
+.leaf[data-leaf="adders"] {
+  border-top-left-radius: 14px;
+  background: linear-gradient(90deg, var(--leather-deep), var(--leather) 85%);
+  clip-path: polygon(0 10px, 100% 0, 100% 100%, 0 100%);
+}
+.leaf[data-leaf="side"] {
+  border-top-right-radius: 14px;
+  background: linear-gradient(270deg, var(--leather-deep), var(--leather) 85%);
+  clip-path: polygon(0 0, 100% 10px, 100% 100%, 0 100%);
+}
+/* Its buttons stand on the bottom edge: the screen grows upwards, a button never moves from under the pointer. */
+.leaf[data-leaf="adders"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-top: 0;
+  box-shadow: inset 0 1.5px 0 var(--brass);
+}
+/* The middle leaf faces the GM and catches the light from behind the screen. */
+.leaf[data-leaf="hidden"] {
+  z-index: 2;
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    color-mix(in srgb, var(--accent-8) 26%, var(--leather)),
+    var(--leather) 70%
+  );
+  box-shadow: -1px 0 0 black, 1px 0 0 black;
+}
+/* Brass hinges on both sides of the middle leaf. */
+.leaf[data-leaf="hidden"]::before,
+.leaf[data-leaf="hidden"]::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 24px;
+  width: 5px;
+  border-radius: 3px;
+  background: linear-gradient(
+    var(--brass),
+    color-mix(in srgb, var(--brass) 35%, black) 18%,
+    var(--brass-dim) 50%,
+    color-mix(in srgb, var(--brass) 35%, black) 82%,
+    var(--brass)
+  );
+  pointer-events: none;
+}
+.leaf[data-leaf="hidden"]::before {
+  left: -3px;
+}
+.leaf[data-leaf="hidden"]::after {
+  right: -3px;
+}
+.screen[data-target] .leaf[data-leaf="hidden"] {
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    color-mix(in srgb, var(--accent-6) 42%, var(--leather)),
+    var(--leather) 75%
+  );
+}
+.leaf[data-leaf="side"] {
   overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0 12px;
+  max-height: var(--leaf-max);
   scrollbar-color: var(--border-strong) transparent;
 }
 
-/* ---------- Adding: on the bottom edge, so a button never moves from under the pointer ---------- */
+.leafTitle {
+  margin: 0 0 10px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* The size container of the rows in it. flow-root: the first row's gap stays inside. */
+.body {
+  --gap: 6px;
+  --bg-inset-2: color-mix(in srgb, var(--leather) 70%, #3a2716);
+  container: order / inline-size;
+  display: flow-root;
+  min-height: 0;
+  /* A low screen keeps room for the table: at 1080p about a third of the window. */
+  max-height: var(--leaf-max);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: 20px;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.leaves {
+  --leaf-max: max(170px, min(40dvh, 100dvh - 520px));
+}
+
+/* ---------- Adding: stacked in the left leaf, so a button never moves from under the pointer ---------- */
 .adders {
-  flex: none;
-  display: flex;
+  display: grid;
   gap: 8px;
-  padding: 10px 12px 12px;
+}
+.addHint {
+  margin: 12px 2px 0;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--text-muted);
 }
 .add {
   --kind-tone: var(--tone-danger);
-  flex: 0 1 190px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  gap: 10px;
   min-width: 0;
-  min-height: 40px;
-  padding: 0 10px;
-  border: 1px solid color-mix(in srgb, var(--kind-tone) 42%, transparent);
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--kind-tone) 34%, transparent);
   border-radius: var(--r-md);
-  background: color-mix(in srgb, var(--kind-tone) 13%, var(--bg-solid));
+  background: color-mix(in srgb, var(--kind-tone) 10%, transparent);
   font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text);
   touch-action: manipulation;
   transition: background-color 120ms var(--ease-out), scale 120ms
-    var(--ease-out);
+    var(--ease-out), border-color 120ms var(--ease-out);
 }
 .add[data-kind="npc"] {
   --kind-tone: var(--tone-info);
@@ -239,7 +311,8 @@
   --kind-tone: var(--tone-success);
 }
 .add:hover {
-  background: color-mix(in srgb, var(--kind-tone) 26%, var(--bg-solid));
+  border-color: color-mix(in srgb, var(--kind-tone) 60%, transparent);
+  background: color-mix(in srgb, var(--kind-tone) 22%, transparent);
 }
 .add:active {
   scale: 0.97;
@@ -252,35 +325,86 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+.addName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .plus {
   flex: none;
-  margin-right: -3px;
-  color: var(--text-muted);
+  color: var(--brass);
 }
 .addIcon {
   flex: none;
   color: color-mix(in srgb, var(--kind-tone) 75%, var(--text));
 }
 
-@media (max-width: 700px) {
-  .screen {
-    --fold: 50%;
+/* ---------- Narrow: the leaves stand one above another, the adders in a row ---------- */
+@media (max-width: 900px) {
+  .leaves,
+  .leaves:not(:has([data-leaf="side"])) {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .head {
-    padding-block: 7px;
+  .leaf,
+  .leaf[data-leaf="adders"],
+  .leaf[data-leaf="side"] {
+    clip-path: none;
+    border-radius: 0;
+    background: var(--leather);
+    padding: 10px 12px;
   }
-  .titles {
-    flex-direction: column;
-    flex-wrap: nowrap;
+  .leaf[data-leaf="adders"] {
+    order: 3;
+    border-radius: 0;
+    padding-top: 8px;
+  }
+  .leaf[data-leaf="hidden"] {
+    border-radius: 14px 14px 0 0;
+    padding-top: 26px;
+  }
+  .leaf[data-leaf="hidden"]::before,
+  .leaf[data-leaf="hidden"]::after {
+    display: none;
+  }
+  .leaf[data-leaf="side"] {
+    border-top: 1px solid var(--brass-dim);
+  }
+  .leaf[data-leaf="side"]:not(:has(* *)) {
+    display: none;
+  }
+  .leafTitle {
+    display: none;
+  }
+  .adders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .add {
-    flex: 1 1 auto;
+    justify-content: center;
     min-height: 44px;
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .addName {
+    flex: 0 1 auto;
+  }
+  .note,
+  .addHint,
+  .plus {
+    display: none;
+  }
+  /* A phone keeps most of the window for the table. */
+  .leaf[data-leaf="side"] {
+    max-height: 22dvh;
+  }
+  .leaves {
+    --leaf-max: max(120px, min(26dvh, 100dvh - 560px));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .screen,
+  .crest,
   .bodyFrame,
   .inner,
   .runes,
@@ -290,4 +414,21 @@
     animation: none;
     transition: none;
   }
+}
+
+/* Folded: the leaves lie flat, a brass-edged ledge under the crest. */
+.screen:not([data-open]) {
+  padding-top: 56px;
+}
+.screen:not([data-open])::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 12px;
+  border-top: 1.5px solid var(--brass);
+  border-radius: 10px 10px 0 0;
+  background: var(--leather);
+}
+.screen:not([data-open]) .heading {
+  top: 2px;
 }

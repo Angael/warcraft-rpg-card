@@ -475,18 +475,21 @@ export function GmBoard({
           screenRef={screen}
           burstAt={burstAt}
           onAdd={onAdd && ((kind) => setAdded(onAdd(kind)))}
+          side={
+            benchEndRef ? (
+              <div ref={benchEndRef} className={s.benchEnd} />
+            ) : undefined
+          }
         >
           <ol ref={benchList} className={s.list} aria-label="Za ekranem">
             {rows(shownBench, true)}
           </ol>
           {shownBench.length ? null : (
             <p className={s.empty}>
-              Dodaj istoty na walkę albo przeciągnij tu kogoś ze stołu.
+              Pusto za parawanem. Dodaj istoty z lewej albo przeciągnij tu kogoś
+              ze stołu.
             </p>
           )}
-          {benchEndRef ? (
-            <div ref={benchEndRef} className={s.benchEnd} />
-          ) : null}
         </BoardScreen>
       </SortableContext>
       <DragOverlay

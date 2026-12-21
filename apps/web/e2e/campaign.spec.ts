@@ -279,7 +279,7 @@ test("the GM drags creatures between the table and behind the screen", async ({
     await mouseDrag(
       gm,
       "Ork",
-      gm.getByRole("heading", { name: /^Ekran mistrza/ }),
+      gm.getByRole("heading", { name: /^Za parawanem/ }),
       "below",
     );
     await expectOrder(table(gm), [sali, "Troll"]);

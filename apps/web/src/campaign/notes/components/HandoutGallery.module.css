@@ -73,7 +73,9 @@
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  /* Whole words to the next line; only one too long for the paper is broken. */
+  overflow-wrap: break-word;
+  hyphens: auto;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }

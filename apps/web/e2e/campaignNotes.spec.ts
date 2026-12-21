@@ -401,7 +401,7 @@ test("the GM drags things onto the table and off it, and players read Markdown",
   const map = under.getByRole("listitem").filter({
     has: gm.getByRole("button", { name: MAP_TITLE, exact: true }),
   });
-  // Both in sight: the table's strip lies above the "Ekran mistrza" panel.
+  // Both in sight: the table's strip lies above the GM screen.
   await onTable.evaluate((zone) => zone.scrollIntoView({ block: "start" }));
   const from = await map.boundingBox();
   const to = await onTable.boundingBox();

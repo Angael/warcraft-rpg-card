@@ -1,13 +1,14 @@
 /**
- * Why: the GM's screen, as the folding one that stands on a real table: a night-dark panel at the bottom of the page
- * with the creatures (and materials) the players do not see yet. It burns with the embers of the XP award, and its
- * rune ring holds the number of hidden creatures, so it cannot be mistaken for the table.
- * The title folds and unfolds it (remembered in this browser); the body scrolls on its own. The add buttons lie on the
- * bottom edge, which never moves: one can be pressed five times in a row for five creatures.
+ * Why: the GM's screen, as the folding one that stands on a real table: three hinged leaves of dark leather at the
+ * bottom of the page, with what the players do not see yet. Left leaf: adding creatures (the buttons never move, so
+ * one can be pressed five times for five creatures). Middle leaf: the hidden creatures. Right leaf: the GM's
+ * materials (`side`). A crest on its top edge holds the number of hidden creatures and folds it away (remembered in
+ * this browser). Embers of the XP award drift behind it, sparks fly where a creature is added or hidden.
+ * Designed for a GM on a 1080p desktop browser; under 900px the leaves stack.
  * Portalled to <body>, lined up with the board; it keeps room under the board, so nothing stays covered.
  * Use in: GmBoard only. Keep out: the list and dragging (GmBoard), what a row shows (ParticipantRow).
  */
-import { PlainButton, Tooltip } from "@/ui";
+import { PlainButton, Tooltip, cx } from "@/ui";
 import { MAX_NPCS } from "@wrpg/campaign";
 import { ChevronDown, Plus } from "lucide-react";
 import {
@@ -114,6 +115,7 @@ export function GmScreen({
   headingRef,
   burstAt,
   onAdd,
+  side,
   children,
 }: {
   open: boolean;
@@ -131,6 +133,8 @@ export function GmScreen({
   burstAt: RefObject<((box: DOMRect) => void) | null>;
   /** Adds one creature. Absent = no room for another. */
   onAdd?: (kind: CreatureKind) => void;
+  /** The right leaf: what else lies behind the screen (the GM's materials). */
+  side?: ReactNode;
   children: ReactNode;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -161,46 +165,69 @@ export function GmScreen({
     >
       <canvas ref={canvas} className={s.embers} aria-hidden />
       <h2 ref={headingRef} className={s.heading}>
-        <PlainButton className={s.head} aria-expanded={open} onClick={onToggle}>
+        <PlainButton
+          className={s.crest}
+          aria-expanded={open}
+          onClick={onToggle}
+        >
           <RuneRing count={count} />
-          <span className={s.titles}>
-            <span className={s.title}>Ekran mistrza</span>
-            <span className={s.note}>Gracze tego nie widzą</span>
-          </span>
-          <ChevronDown size={20} className={s.chevron} aria-hidden />
+          <span className={s.title}>Za parawanem</span>
+          <span className={s.note}>Gracze tego nie widzą</span>
+          <ChevronDown size={18} className={s.chevron} aria-hidden />
         </PlainButton>
       </h2>
       <div className={s.bodyFrame}>
         {/* Rendered also when folded: TableBoard keeps its portal in it. */}
         <div className={s.inner} inert={!open}>
-          <div className={s.body}>{children}</div>
-          <div className={s.adders}>
-            {KINDS.map((kind) => {
-              const Icon = KIND_ICONS[kind];
-              return (
-                <Tooltip
-                  key={kind}
-                  label={
-                    onAdd
-                      ? "Kliknij tyle razy, ile potrzebujesz. Nazwiesz później."
-                      : `W kampanii mieści się ${MAX_NPCS} istot`
-                  }
-                  openDelay={600}
-                >
-                  <PlainButton
-                    className={s.add}
-                    data-kind={kind}
-                    aria-label={ADD_LABELS[kind]}
-                    aria-disabled={!onAdd || undefined}
-                    onClick={() => onAdd?.(kind)}
-                  >
-                    <Plus size={15} aria-hidden className={s.plus} />
-                    <Icon size={17} aria-hidden className={s.addIcon} />
-                    {DEFAULT_NAMES[kind]}
-                  </PlainButton>
-                </Tooltip>
-              );
-            })}
+          <div className={s.leaves}>
+            <section
+              className={s.leaf}
+              data-leaf="adders"
+              aria-label="Dodaj istoty"
+            >
+              <p className={s.leafTitle}>Na walkę</p>
+              <div className={s.adders}>
+                {KINDS.map((kind) => {
+                  const Icon = KIND_ICONS[kind];
+                  return (
+                    <Tooltip
+                      key={kind}
+                      label={
+                        onAdd
+                          ? "Kliknij tyle razy, ile potrzebujesz. Nazwiesz później."
+                          : `W kampanii mieści się ${MAX_NPCS} istot`
+                      }
+                      openDelay={600}
+                    >
+                      <PlainButton
+                        className={s.add}
+                        data-kind={kind}
+                        aria-label={ADD_LABELS[kind]}
+                        aria-disabled={!onAdd || undefined}
+                        onClick={() => onAdd?.(kind)}
+                      >
+                        <Icon size={17} aria-hidden className={s.addIcon} />
+                        <span className={s.addName}>{DEFAULT_NAMES[kind]}</span>
+                        <Plus size={16} aria-hidden className={s.plus} />
+                      </PlainButton>
+                    </Tooltip>
+                  );
+                })}
+              </div>
+              <p className={s.addHint}>
+                {onAdd
+                  ? "Klikaj tyle razy, ile trzeba. Nazwiesz je później."
+                  : `W kampanii mieści się ${MAX_NPCS} istot.`}
+              </p>
+            </section>
+            <div className={cx(s.leaf, s.body)} data-leaf="hidden">
+              {children}
+            </div>
+            {side ? (
+              <div className={s.leaf} data-leaf="side">
+                {side}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>
