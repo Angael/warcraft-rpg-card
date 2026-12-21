@@ -1,6 +1,8 @@
 /**
- * Why: the GM's screen, as the folding one that stands on a real table: three hinged leaves of dark leather at the
- * bottom of the page, with what the players do not see yet. Left leaf: adding creatures (the buttons never move, so
+ * Why: the GM's screen, as the folding one that stands on a real table: a middle leaf and two doors of dark leather,
+ * hinged in brass, at the bottom of the page, with what the players do not see yet. Folding, the doors swing shut over
+ * the middle leaf like a wardrobe's while the whole screen flies down, until only its crest shows; unfolding is the
+ * same backwards. Left leaf: adding creatures (the buttons never move, so
  * one can be pressed five times for five creatures). Middle leaf: the hidden creatures. Right leaf: the GM's
  * materials (`side`). A crest on its top edge holds the number of hidden creatures and folds it away (remembered in
  * this browser). Embers of the XP award drift behind it, sparks fly where a creature is added or hidden.
@@ -25,6 +27,9 @@ import { DEFAULT_NAMES } from "../addCreature";
 import s from "./GmScreen.module.css";
 import { type CreatureKind, KIND_ICONS } from "./Portrait";
 import { type GmScreenScene, startGmScreenScene } from "./gmScreenScene";
+
+/** What stays in sight of a folded screen: the crest and the top of the shut doors (GmScreen.module.css). */
+const FOLDED_HEIGHT = 58;
 
 const OPEN_KEY = "wrpg:gm-bench-open";
 const readOpen = () => {
@@ -52,6 +57,7 @@ export const useScreenOpen = () => {
 const useScreenFrame = (
   board: RefObject<HTMLDivElement | null>,
   screen: RefObject<HTMLDivElement | null>,
+  open: boolean,
 ) => {
   useLayoutEffect(() => {
     const fit = () => {
@@ -64,8 +70,10 @@ const useScreenFrame = (
       panel.style.left = `${left}px`;
       panel.style.width = `${width}px`;
       panel.style.bottom = `${bar ? bar.getBoundingClientRect().height : 0}px`;
-      area.style.paddingBottom = `${panel.offsetHeight + 24}px`;
-      document.documentElement.style.scrollPaddingBottom = `${panel.offsetHeight + 12}px`;
+      // Folded, it flies down and only its crest stays in sight.
+      const seen = open ? panel.offsetHeight : FOLDED_HEIGHT;
+      area.style.paddingBottom = `${seen + 24}px`;
+      document.documentElement.style.scrollPaddingBottom = `${seen + 12}px`;
     };
     fit();
     const observer = new ResizeObserver(fit);
@@ -77,7 +85,7 @@ const useScreenFrame = (
       window.removeEventListener("resize", fit);
       document.documentElement.style.scrollPaddingBottom = "";
     };
-  }, [board, screen]);
+  }, [board, screen, open]);
 };
 
 /** The XP award's ring, small: rune ticks around how many creatures wait behind the screen. */
@@ -138,7 +146,7 @@ export function GmScreen({
   children: ReactNode;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  useScreenFrame(board, screenRef);
+  useScreenFrame(board, screenRef, open);
 
   useEffect(() => {
     if (
@@ -176,15 +184,15 @@ export function GmScreen({
           <ChevronDown size={18} className={s.chevron} aria-hidden />
         </PlainButton>
       </h2>
-      <div className={s.bodyFrame}>
-        {/* Rendered also when folded: TableBoard keeps its portal in it. */}
-        <div className={s.inner} inert={!open}>
-          <div className={s.leaves}>
-            <section
-              className={s.leaf}
-              data-leaf="adders"
-              aria-label="Dodaj istoty"
-            >
+      {/* Rendered also when folded: TableBoard keeps its portal in it. */}
+      <div className={s.inner} inert={!open}>
+        <div className={s.leaves}>
+          <section
+            className={cx(s.leaf, s.door)}
+            data-leaf="adders"
+            aria-label="Dodaj istoty"
+          >
+            <div className={s.face}>
               <p className={s.leafTitle}>Na walkę</p>
               <div className={s.adders}>
                 {KINDS.map((kind) => {
@@ -219,15 +227,15 @@ export function GmScreen({
                   ? "Klikaj tyle razy, ile trzeba. Nazwiesz je później."
                   : `W kampanii mieści się ${MAX_NPCS} istot.`}
               </p>
-            </section>
-            <div className={cx(s.leaf, s.body)} data-leaf="hidden">
-              {children}
             </div>
-            {side ? (
-              <div className={s.leaf} data-leaf="side">
-                {side}
-              </div>
-            ) : null}
+            <span className={s.back} aria-hidden />
+          </section>
+          <div className={cx(s.leaf, s.body)} data-leaf="hidden">
+            {children}
+          </div>
+          <div className={cx(s.leaf, s.door)} data-leaf="side">
+            <div className={s.face}>{side}</div>
+            <span className={s.back} aria-hidden />
           </div>
         </div>
       </div>

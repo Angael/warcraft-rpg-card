@@ -294,7 +294,12 @@ export function GmBoard({
         rowsAbove(tableList.current, held, y).above,
         othersOnTable,
       );
-    return othersOnTable + 1 + rowsAbove(benchList.current, held, y).above;
+    // Folded, its rows are out of sight: a row dropped on it goes to the end.
+    return (
+      othersOnTable +
+      1 +
+      (open ? rowsAbove(benchList.current, held, y).above : 0)
+    );
   };
 
   const detect: CollisionDetection = ({ active, pointerCoordinates }) => {
@@ -390,7 +395,8 @@ export function GmBoard({
 
   // The lists as they look now: while a row is held, its slot stands where it lands.
   const shownTable = table.filter((p) => p !== dragged);
-  const shownBench = benchAll.filter((p) => p !== dragged);
+  // Drawn also when folded: they ride down behind the shutting doors.
+  const shownBench = bench.filter((p) => p !== dragged);
   if (dragged && place && (place.to === "table" || open))
     (place.to === "table" ? shownTable : shownBench).splice(
       place.position - 1,
