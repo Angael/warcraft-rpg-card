@@ -174,27 +174,6 @@
   white-space: nowrap;
 }
 
-/* Campaign you run: the crown sits where a character's portrait is. */
-.gmMark {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  color: var(--tone-warning);
-  background: color-mix(in srgb, var(--tone-warning) 16%, var(--bg-solid));
-}
-
-.gmBanner {
-  background: linear-gradient(
-    120deg,
-    color-mix(in srgb, var(--tone-warning) 45%, var(--bg-art)),
-    var(--bg-art)
-  );
-}
-
-.role {
-  color: var(--tone-warning);
-}
-
 .combat {
   flex-shrink: 0;
 }
