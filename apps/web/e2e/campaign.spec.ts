@@ -469,10 +469,20 @@ test("the app counts a character's renewal and asks what it cannot know", async 
   await answer(hidden, "Tak Energia +1", "renewal-question-turn");
   await energyIs(8);
 
-  // One more by hand is allowed, with a word about what the turn has given.
-  await button(player, "Energia +1").click();
+  // The change waits on its bar until the player points at it, however long that takes.
+  if (!phone) {
+    const change = player.locator("[data-renewal-pool=energy] [data-dir=up]");
+    await player.waitForTimeout(3_000);
+    await expect(change).toBeVisible();
+    await shoot("renewal-waits");
+    await player.getByRole("slider", { name: "Energia" }).hover();
+    await expect(change).toHaveCount(0, { timeout: 1_500 });
+  }
+
+  // The same by hand again is allowed, with a word about what the turn has given.
+  await button(player, "Energia +1").click({ clickCount: 3 });
   await expect(player.getByText("Tura dodała już +3")).toBeVisible();
-  await expect(bar(player, "Energia")).toHaveAttribute("aria-valuenow", "9");
+  await expect(bar(player, "Energia")).toHaveAttribute("aria-valuenow", "11");
   await shoot("renewal-already-added");
   if (phone) await player.keyboard.press("Escape");
 
@@ -485,7 +495,7 @@ test("the app counts a character's renewal and asks what it cannot know", async 
   await expect(row(table(gm), zhaara)).toHaveAttribute("aria-current", "step");
   await player.reload();
   await answer(hidden, "Nie Bez zmian", "renewal-question-again");
-  await energyIs(11);
+  await energyIs(13);
 });
 
 test("the GM edits, clones, removes and previews creatures", async ({

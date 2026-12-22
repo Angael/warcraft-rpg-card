@@ -41,7 +41,7 @@ export function RenewalQuestionView({
       className={s.box}
       initialFocus={titleRef}
     >
-      <div data-surface="night" className={s.stage}>
+      <div data-surface="night" data-hides-renewal className={s.stage}>
         <p className={s.source}>{text.source}</p>
         <h2 ref={titleRef} id={titleId} tabIndex={-1} className={s.title}>
           {text.question}

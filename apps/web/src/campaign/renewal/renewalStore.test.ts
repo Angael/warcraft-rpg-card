@@ -2,6 +2,7 @@
 /** When the renewal moment plays and goes: it waits for a hidden page, then for the player, then lingers. */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Renewal } from "./renewal";
+import { FILL_MS } from "./renewalScene";
 import {
   RENEWAL_FADE_MS,
   RENEWAL_LINGER_MS,
@@ -20,12 +21,28 @@ const setVisibility = (next: DocumentVisibilityState) => {
   visibility = next;
   document.dispatchEvent(new Event("visibilitychange"));
 };
-const pointer = (type: string, x = 0, y = 0) =>
-  window.dispatchEvent(
-    Object.assign(new Event(type), { clientX: x, clientY: y }),
+const pointer = (
+  type: string,
+  x = 0,
+  y = 0,
+  target: EventTarget = document.body,
+) =>
+  target.dispatchEvent(
+    Object.assign(new Event(type, { bubbles: true }), {
+      clientX: x,
+      clientY: y,
+    }),
   );
+const bar = (pool: string) => {
+  const element = document.createElement("div");
+  element.dataset.renewalPool = pool;
+  document.body.append(element);
+  return element;
+};
 
 beforeEach(() => {
+  document.body.replaceChildren();
+  bar("stamina");
   vi.useFakeTimers();
   visibility = "visible";
   vi.spyOn(document, "visibilityState", "get").mockImplementation(
@@ -39,7 +56,7 @@ afterEach(() => {
 });
 
 describe("the renewal moment", () => {
-  it("stays settled without an interaction, then goes ~8 s after one", () => {
+  it("stays settled without an interaction, then goes ~2 s after one", () => {
     announceRenewal(gain(2, 8), { still: false });
     vi.advanceTimersByTime(30_000);
     expect(getRenewal()?.leaving).toBe(false);
@@ -94,6 +111,61 @@ describe("the renewal moment", () => {
     vi.advanceTimersByTime(30_000);
     expect(getRenewal()?.leaving).toBe(false);
     pointer("wheel");
+    vi.advanceTimersByTime(RENEWAL_LINGER_MS + RENEWAL_FADE_MS);
+    expect(getRenewal()).toBeNull();
+  });
+
+  it("ends at once on the pool the player points at, but not before its light lands", () => {
+    const energy = bar("energy");
+    const stamina = document.querySelector("[data-renewal-pool]") as Element;
+    announceRenewal(
+      {
+        changes: [
+          { pool: "stamina", from: 2, to: 8, max: 10 },
+          { pool: "energy", from: 1, to: 2, max: 10 },
+        ],
+        reasons: [{ kind: "turn" }],
+      },
+      { still: false },
+    );
+    pointer("pointermove", 0, 0);
+    pointer("pointermove", 5, 0, energy);
+    expect(getRenewal()?.seen).toEqual([]);
+    vi.advanceTimersByTime(FILL_MS);
+    expect(getRenewal()).toMatchObject({ seen: ["energy"], leaving: false });
+    // The other one waits for the player still: they have hardly moved.
+    vi.advanceTimersByTime(30_000);
+    expect(getRenewal()?.leaving).toBe(false);
+    pointer("pointermove", 10, 0, stamina);
+    expect(getRenewal()?.leaving).toBe(true);
+
+    // A pool already seen starts anew: its next gain does not add up with the old one.
+    clearRenewal();
+    announceRenewal(gain(2, 3), { still: true });
+    pointer("pointerdown", 0, 0, stamina);
+    announceRenewal(gain(3, 4), { still: true });
+    expect(getRenewal()?.renewal.changes).toEqual([
+      { pool: "stamina", from: 3, to: 4, max: 10 },
+    ]);
+  });
+
+  it("does not count what happens where the moment cannot be seen", () => {
+    announceRenewal(gain(2, 8), { still: true });
+    const question = document.createElement("div");
+    question.dataset.hidesRenewal = "";
+    document.body.append(question);
+    pointer("pointerdown", 0, 0, question);
+    vi.advanceTimersByTime(30_000);
+    expect(getRenewal()?.leaving).toBe(false);
+
+    // Another page, without the bars.
+    document.body.replaceChildren();
+    pointer("pointerdown");
+    vi.advanceTimersByTime(30_000);
+    expect(getRenewal()?.leaving).toBe(false);
+
+    bar("stamina");
+    pointer("pointerdown");
     vi.advanceTimersByTime(RENEWAL_LINGER_MS + RENEWAL_FADE_MS);
     expect(getRenewal()).toBeNull();
   });

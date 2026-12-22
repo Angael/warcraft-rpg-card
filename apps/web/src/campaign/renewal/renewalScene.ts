@@ -24,6 +24,8 @@ export interface SceneTarget {
   to: number;
   /** Token of its colour, e.g. `--tone-info`. */
   toneVar: string;
+  /** The player has seen it: its settled light fades while the others stay. */
+  leaving?: boolean;
 }
 
 export interface RenewalScene {
@@ -34,6 +36,8 @@ export interface RenewalScene {
 
 /** How long the settled light takes to come in after a pour lands. */
 const SETTLE_MS = 500;
+/** How long one bar's light takes to go; the marks fade as long (renewalStore › RENEWAL_FADE_MS). */
+const LEAVE_MS = 500;
 
 /** How long a bar's fill takes to move; RenewalOverlay sets the same on the bars' CSS. */
 export const FILL_MS = 1_100;
@@ -116,6 +120,7 @@ interface Run {
   /** The edge drawn last frame. */
   lastEdge: number;
   landed: boolean;
+  leavingAt: number | null;
 }
 interface Mote {
   x: number;
@@ -184,6 +189,7 @@ export function startRenewalScene(
       const run = runs.get(target.key);
       if (run && run.target.to === target.to) {
         run.target = target;
+        run.leavingAt = target.leaving ? (run.leavingAt ?? t) : null;
         continue;
       }
       runs.set(target.key, {
@@ -193,6 +199,7 @@ export function startRenewalScene(
         owed: 0,
         lastEdge: run ? edgeOf(run, t) : target.from,
         landed: false,
+        leavingAt: null,
       });
       order += 1;
     }
@@ -200,6 +207,13 @@ export function startRenewalScene(
   aim(targets);
   const endsAt = () =>
     Math.max(...[...runs.values()].map((run) => run.start + FILL_MS + LAND_MS));
+  /** How much of a bar's settled light is left. */
+  const lightLeft = ({ leavingAt }: Run, t: number) =>
+    leavingAt === null ? 1 : 1 - clamp01((t - leavingAt) / LEAVE_MS);
+  const isFading = (t: number) =>
+    [...runs.values()].some(
+      ({ leavingAt }) => leavingAt !== null && t < leavingAt + LEAVE_MS + 100,
+    );
 
   const emit = (x: number, y: number, colour: Rgb, rising: boolean) => {
     const sprite = rising ? spriteOf(colour, mix(colour, WHITE, 0.75)) : null;
@@ -272,7 +286,7 @@ export function startRenewalScene(
       const settle = reduced
         ? 1
         : clamp01((t - run.start - FILL_MS) / SETTLE_MS);
-      if (settle > 0) drawSettled(run, box, radius, settle);
+      if (settle > 0) drawSettled(run, box, radius, settle * lightLeft(run, t));
     }
     if (reduced) return;
     if (t < run.start) return;
@@ -386,7 +400,7 @@ export function startRenewalScene(
     const y = box.top + box.height / 2;
     const settle = reduced ? 1 : clamp01((t - run.start - FILL_MS) / SETTLE_MS);
     if (settle > 0) {
-      ctx.strokeStyle = rgba(colour, 0.7 * settle);
+      ctx.strokeStyle = rgba(colour, 0.7 * settle * lightLeft(run, t));
       ctx.lineWidth = 1.5;
       roundRect(box.left - 3, box.top - 3, box.width + 6, box.height + 6, 8);
       ctx.stroke();
@@ -422,7 +436,11 @@ export function startRenewalScene(
     const t = now();
     const dt = Math.min(0.05, (t - last) / 1000);
     last = t;
-    if ((reduced || t > endsAt() + SETTLE_MS) && !motes.length) {
+    if (
+      (reduced || t > endsAt() + SETTLE_MS) &&
+      !motes.length &&
+      !isFading(t)
+    ) {
       const at = [...runs.values()]
         .map((run) => {
           const box = run.target.element.getBoundingClientRect();

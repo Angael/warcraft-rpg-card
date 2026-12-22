@@ -2,7 +2,8 @@ import { ResourceStrip } from "@/components/shell/ResourceStrip";
 /**
  * The renewal moment on the real resource panels (sidebar and the phone's top bar strip), replayed on demand:
  * a gain (time passing), a turn's +1, a drop (Gniew going out at a fight's end) and the still version.
- * Each stays settled until the page is touched (a click, a key, the wheel, the pointer moved ~40 px), then 8 s more.
+ * Each stays settled until the page is touched (a click, a key, the wheel, the pointer moved ~40 px), then 2 s more;
+ * a bar the pointer comes onto fades at once.
  */
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
 import { useCharacterStore } from "@/store/characterStore";

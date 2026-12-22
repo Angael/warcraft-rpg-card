@@ -65,7 +65,7 @@ export function RenewalDelta({
       className={cx(s.delta, className)}
       data-dir={change.to > change.from ? "up" : "down"}
       data-still={shown.still || undefined}
-      data-leaving={shown.leaving || undefined}
+      data-leaving={shown.leaving || shown.seen.includes(pool) || undefined}
       style={
         {
           "--renewal-tone": toneVar(tone),

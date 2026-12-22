@@ -227,7 +227,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
 
   const [isEditOpen, setIsEditOpen] = useState(false);
   const { participant, state } = useOwnRenewal();
-  const { added, onRaise } = useAlreadyAdded(state, participant);
+  const { added, onManual } = useAlreadyAdded(state, participant);
 
   const otherConfigured = other.name.trim().length > 0 && other.max > 0;
   const deathThreshold = Math.floor(10 + health.max / 2);
@@ -302,7 +302,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           resource="health"
           added={added("health")}
           onChange={(value) => {
-            if (value > health.current) onRaise("health");
+            onManual("health", value - health.current);
             updateResource("health", { current: value });
           }}
         />
@@ -328,7 +328,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             resource={key}
             added={added(key)}
             onChange={(value) => {
-              if (value > current) onRaise(key);
+              onManual(key, value - current);
               updateResource(key, { current: value });
             }}
           />
@@ -343,7 +343,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           resource="stamina"
           added={added("stamina")}
           onChange={(value) => {
-            if (value > stamina.current) onRaise("stamina");
+            onManual("stamina", value - stamina.current);
             updateResource("stamina", { current: value });
           }}
         />
@@ -357,7 +357,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             resource={resourceKeyOf(other.name)}
             added={added("other")}
             onChange={(value) => {
-              if (value > other.current) onRaise("other");
+              onManual("other", value - other.current);
               updateOtherResource({ current: value });
             }}
           />

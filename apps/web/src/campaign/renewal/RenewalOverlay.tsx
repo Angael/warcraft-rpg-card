@@ -23,7 +23,7 @@ const fraction = (value: number, max: number) =>
   Math.min(1, Math.max(0, value / Math.max(1, max)));
 
 /** Every element on the page that shows a pool of this renewal. */
-const targetsOf = (renewal: Renewal): SceneTarget[] =>
+const targetsOf = (renewal: Renewal, seen: readonly Pool[]): SceneTarget[] =>
   [...document.querySelectorAll<HTMLElement>("[data-renewal-pool]")].flatMap(
     (element, index) => {
       const pool = element.dataset.renewalPool as Pool;
@@ -41,6 +41,7 @@ const targetsOf = (renewal: Renewal): SceneTarget[] =>
           key: `${pool}:${index}`,
           element: measured,
           kind,
+          leaving: seen.includes(pool),
           from: fraction(change.from, change.max),
           to: fraction(change.to, change.max),
           toneVar: `--tone-${element.dataset.renewalTone ?? "accent"}`,
@@ -65,7 +66,7 @@ export function RenewalOverlay() {
       scene.current = null;
       return;
     }
-    const targets = targetsOf(shown.renewal);
+    const targets = targetsOf(shown.renewal, shown.seen);
     if (scene.current?.id === shown.id) {
       scene.current.scene.aim(targets);
       return;
