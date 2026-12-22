@@ -1,6 +1,12 @@
 // The GM's notes and what players get from them, live, in separate signed-in browsers against the real API.
 import { type Locator, type Page, expect } from "@playwright/test";
-import { button, escape, sali, startFight, test } from "./campaignTable";
+import {
+  button,
+  closeWithEscape,
+  sali,
+  startFight,
+  test,
+} from "./campaignTable";
 
 const ART = "public/wiki/images/classPath/";
 const MAP = `${ART}paladyn_rycerz_srebrnej_dloni_06.avif`;
@@ -107,7 +113,7 @@ test("the GM shows a map and a text, and players get them where they are", async
   await player.reload();
   await expect(letter).toBeVisible();
   await expect(letter).toContainText("O świcie");
-  await escape(player, letter);
+  await closeWithEscape(player, letter);
   await expect(player.getByText("Strażnicy")).toHaveCount(0);
 
   // Battle mode has none of it: it all lies on the Kampania page. Nor does it ask for initiative without a fight.
@@ -119,7 +125,7 @@ test("the GM shows a map and a text, and players get them where they are", async
   await expect(button(player, "Mapa portu")).toHaveCount(0);
   await player.getByRole("link", { name: "Kampania", exact: true }).click();
   await button(gallery, "Mapa portu").click();
-  await escape(player, viewer);
+  await closeWithEscape(player, viewer);
 
   if (phone) await gm.getByRole("link", { name: "Wróć do materiałów" }).click();
   // The old address still leads there.
@@ -434,7 +440,7 @@ test("the GM drags things onto the table and off it, and players read Markdown",
   await expect(letter.locator("strong")).toHaveText("Podłoga");
   await expect(letter.locator("[data-callout=warning]")).toContainText("Kolce");
   await expect(letter.locator("b")).toHaveCount(0);
-  await escape(player, letter);
+  await closeWithEscape(player, letter);
 
   // Off the table again: hidden from the players.
   await dragOver(

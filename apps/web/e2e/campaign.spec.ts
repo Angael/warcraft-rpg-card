@@ -7,9 +7,9 @@ import {
   bench,
   button,
   campaignName,
+  closeWithEscape,
   dock,
   dockQueue,
-  escape,
   joinCampaign,
   row,
   sali,
@@ -169,7 +169,7 @@ test("a GM runs a fight for two players", async ({
   await fight.getByRole("button", { name: "Zakończ turę" }).click();
   await expect(mine).toContainText("Minęło: Ogłuszenie");
   await button(player, `${zhaara}: pokaż kartę`).click();
-  await escape(player, player.getByRole("dialog", { name: zhaara }));
+  await closeWithEscape(player, player.getByRole("dialog", { name: zhaara }));
   await expect(row(table(gm), zhaara)).toHaveAttribute("aria-current", "step");
 
   // The player loses health on their sheet and the GM sees it without a reload.
@@ -207,7 +207,7 @@ test("a GM runs a fight for two players", async ({
     animations: "disabled",
     path: testInfo.outputPath("party-sheet.png"),
   });
-  await escape(other, sheet);
+  await closeWithEscape(other, sheet);
 
   await gm.screenshot({
     animations: "disabled",

@@ -42,7 +42,7 @@ async function join(
 }
 
 /** Escape on an open dialog. It gets the focus a frame after it is drawn, and until then the key goes to the page. */
-export const escape = async (page: Page, dialog: Locator) => {
+export const closeWithEscape = async (page: Page, dialog: Locator) => {
   await expect
     .poll(() =>
       dialog.evaluate((element) => element.contains(document.activeElement)),
