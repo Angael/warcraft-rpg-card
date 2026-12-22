@@ -20,7 +20,12 @@
 }
 /* A long name stays on one line: the popover is about the status, the name only says whose. */
 .title {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.title > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -63,13 +68,17 @@
   justify-content: space-between;
 }
 
-/* What the status does, above the turns. */
-.rule {
-  margin: 0;
-  max-height: 9.5em;
-  overflow-y: auto;
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-  white-space: pre-line;
-  color: var(--text-secondary);
+/* What the status does. */
+.about {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+}
+.about:hover {
+  background: var(--bg-hover);
+  color: var(--text);
 }

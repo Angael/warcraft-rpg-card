@@ -1,51 +1,31 @@
-/* The bar of a resource nobody has set yet. */
-.unset {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 100%;
-  height: 30px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 10px;
-  color: var(--text-muted);
-}
-.unset:hover {
-  border-color: var(--tone-danger);
-  color: var(--tone-danger);
-}
-@media (pointer: coarse) {
-  .unset {
-    height: 36px;
-  }
-}
-
-.dialog.dialog {
-  max-width: 320px;
-}
-
-.pair {
+.anchor {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  min-width: 0;
 }
 
-.dialog input {
-  font-size: 1.25rem;
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+.fields input {
+  font-size: 1.2rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   -moz-appearance: textfield;
 }
-.dialog input::-webkit-inner-spin-button,
-.dialog input::-webkit-outer-spin-button {
+.fields input::placeholder {
+  font-weight: 500;
+  color: var(--text-faint);
+}
+.fields input::-webkit-inner-spin-button,
+.fields input::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-
-.single input {
-  padding-right: 4.5rem;
-}
-.suffix {
-  padding-right: 12px;
-  white-space: nowrap;
+.of {
+  align-self: end;
+  padding-bottom: 9px;
+  font-variant-numeric: tabular-nums;
 }

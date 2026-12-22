@@ -20,7 +20,7 @@ import { ParticipantRow } from "./ParticipantRow";
 const noop = () => {};
 const character = createMockCharacter();
 
-/** Drag by the handle, use the eye and "⋯", or add a few: it all really happens. */
+/** Drag by the handle, clone, remove, or add a few: it all really happens. */
 function Board({ initial }: { initial: CampaignState }) {
   const [state, setState] = useState(initial);
   const send = (action: CampaignAction) =>
@@ -32,7 +32,6 @@ function Board({ initial }: { initial: CampaignState }) {
       onAdd={addCreature(state, send)}
       table={state.participants}
       bench={state.bench}
-      inCombat={state.combat !== null}
       nameOf={(participant) => participant.name ?? "Grommash"}
       onPlace={(participantId, to, beforeId) =>
         send({ type: "place", participantId, to, beforeId })
@@ -49,7 +48,7 @@ function Board({ initial }: { initial: CampaignState }) {
           }
           character={participant.kind === "character" ? character : undefined}
           isGm
-          combat={state.combat !== null}
+          rolling={!!state.rolling}
           isActive={state.combat?.activeId === participant.id}
           onSend={send}
           onClone={() =>

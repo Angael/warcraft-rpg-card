@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // When the player's statuses take room in battle mode, and when they do not.
 import { render, screen } from "@testing-library/react";
+import type { CampaignState } from "@wrpg/campaign";
 import { describe, expect, it } from "vitest";
 import {
   MOCK_CHARACTER_PARTICIPANT as ME,
@@ -10,12 +11,14 @@ import {
 } from "../mockCampaign";
 import { FightPanelView } from "./FightPanel";
 
-const show = (me: typeof ME, inFight = true) => {
+const show = (me: typeof ME, state: Partial<CampaignState> = {}) => {
   const view = mockCampaign(MOCK_CHARACTER_ID);
-  const state = inFight ? view.state : { ...view.state, combat: null };
   return render(
     <FightPanelView
-      view={{ ...view, state: { ...state, participants: [me, MOCK_NPC] } }}
+      view={{
+        ...view,
+        state: { ...view.state, participants: [me, MOCK_NPC], ...state },
+      }}
       me={me}
       onSend={async () => true}
     />,
@@ -34,8 +37,12 @@ describe("FightPanel", () => {
     expect(screen.getByText("Minęło: Ogłuszenie")).toBeTruthy();
   });
 
-  it("takes the initiative between fights, with or without statuses", () => {
-    show({ ...ME, statuses: [], ended: [] }, false);
+  it("takes the initiative right before a fight, and says nothing the rest of the time", () => {
+    const me = { ...ME, statuses: [], ended: [] };
+    const { container, unmount } = show(me, { combat: null });
+    expect(container.childElementCount).toBe(0);
+    unmount();
+    show(me, { combat: null, rolling: true });
     expect(screen.getByLabelText("Twoja inicjatywa")).toBeTruthy();
   });
 });

@@ -1,0 +1,39 @@
+.mark {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--bg-solid);
+  border-radius: 50%;
+  background: var(--bg-board);
+  color: var(--text-on-tone);
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 140ms var(--ease-out), scale 200ms var(--ease-out);
+}
+.mark[data-to="table"] {
+  background: var(--tone-accent);
+}
+.mark[data-shown] {
+  opacity: 1;
+  scale: 1;
+}
+.mark svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}

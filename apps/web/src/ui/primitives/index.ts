@@ -15,6 +15,7 @@ export * from "./IconMark";
 export * from "./Table";
 export * from "./NumberInput";
 export * from "./Popover";
+export * from "./ConfirmTip";
 export * from "./Progress";
 export * from "./Textarea";
 export { TONES, color, cx, spacing, toneVar } from "./styleProps";

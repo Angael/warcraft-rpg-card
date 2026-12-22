@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: min(100%, 1480px);
+  width: 100%;
   margin: 0 auto;
   padding-bottom: 32px;
 }
@@ -40,32 +40,16 @@
   white-space: nowrap;
 }
 
-.combat,
-.headIcons {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.head[data-gm] .fight {
+  flex: 1 1 0;
 }
-.headIcons {
-  margin-left: auto;
-}
-.combat:empty {
-  display: none;
-}
-
-/* Title and icons on the first line, the fight under them. */
-@media (max-width: 700px) {
-  .combat {
-    order: 1;
-    flex-basis: 100%;
+/* It stays under the top bar while a long table scrolls. */
+@media (min-width: 901px) {
+  .head[data-gm] {
+    position: sticky;
+    top: calc(var(--page-pad, 16px) + 62px);
+    z-index: 20;
   }
-}
-
-.round {
-  margin-right: 12px;
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  color: var(--text);
 }
 
 /* The GM looks at the players' version of the page. It floats at the bottom, so nothing on the page moves. */
@@ -87,6 +71,25 @@
   border-radius: var(--r-md);
   background: color-mix(in srgb, var(--tone-info) 14%, var(--bg-solid));
   color: var(--text);
+}
+
+/* The players' table, laid out like the GM's (GmBoard). */
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.table[data-materials-first] > .order {
+  order: 1;
+}
+@media (min-width: 1280px) {
+  .table {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .table[data-materials-first] > .order {
+    order: 0;
+  }
 }
 
 /* Size container of ParticipantRow. */

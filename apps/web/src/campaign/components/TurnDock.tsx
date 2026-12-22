@@ -5,6 +5,7 @@
  * toggle for fingers on a tablet; only "Zakończ turę" and the party rows (open a sheet) are their own buttons. It unfolds, over
  * the page and upward, the order of play with statuses and the health players may see, and how many enemies
  * fight. Open or closed is remembered in localStorage. On tablets/phones it sits above the bottom tab bar.
+ * When the GM calls for initiative, the same corner asks for the player's roll (RollDock).
  * Use in: App, once, on every route (`TurnDock`); `TurnDockView` is the store-free view for stories.
  * Keep out: the player's own statuses (FightPanel in battle mode), GM controls (CampaignPage), turn rules
  * (packages/campaign).
@@ -12,8 +13,14 @@
 import { HEALTH, combatResources } from "@/campaign/characterResources";
 import type { Character } from "@/types/character";
 import { Button, PlainButton } from "@/ui";
-import type { CampaignAction, CampaignView, Participant } from "@wrpg/campaign";
-import { ChevronDown, ChevronUp, Skull } from "lucide-react";
+import {
+  type CampaignAction,
+  type CampaignView,
+  MAX_INITIATIVE,
+  MIN_INITIATIVE,
+  type Participant,
+} from "@wrpg/campaign";
+import { ChevronDown, ChevronUp, Skull, Swords } from "lucide-react";
 import {
   Fragment,
   useEffect,
@@ -28,6 +35,7 @@ import { participantName } from "../participantName";
 import { statusProgress, turnsLabel } from "../statuses";
 import { turnQueue } from "../turnQueue";
 import { ConditionMark } from "./ConditionMark";
+import { NumberField } from "./InlineField";
 import { PartySheetDialog } from "./PartySheetDialog";
 import { CharacterPortrait, CreaturePortrait } from "./Portrait";
 import s from "./TurnDock.module.css";
@@ -314,9 +322,65 @@ export function TurnDockView({
   );
 }
 
+/** A fight is about to start: the player types what they rolled, wherever they are in the app. */
+export function RollDock({
+  me,
+  onSend,
+}: {
+  me: Participant;
+  onSend: (action: CampaignAction) => Promise<boolean>;
+}) {
+  const barRef = useDockSpace(true);
+  const [failed, setFailed] = useState(false);
+  return (
+    <aside className={s.root} aria-label="Zaraz walka" data-my-turn>
+      <div className={s.card}>
+        <div ref={barRef} className={s.bar}>
+          <Swords size={26} className={s.swords} aria-hidden />
+          <output className={s.who}>
+            <span className={s.name}>Zaraz walka!</span>
+            <span className={s.hint}>
+              {failed
+                ? "Nie udało się. Spróbuj ponownie."
+                : me.initiative === null
+                  ? "Rzuć i wpisz inicjatywę"
+                  : "Rzut zapisany"}
+            </span>
+          </output>
+          <span className={s.roll}>
+            <NumberField
+              aria-label="Twój rzut na inicjatywę"
+              value={me.initiative}
+              placeholder="d20"
+              min={MIN_INITIATIVE}
+              max={MAX_INITIATIVE}
+              onCommit={async (initiative) =>
+                setFailed(
+                  !(await onSend({
+                    type: "setInitiative",
+                    participantId: me.id,
+                    initiative,
+                  })),
+                )
+              }
+            />
+          </span>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
 export function TurnDock() {
   const own = useOwnCampaign();
   const [open, setOpen] = useState(readOpen);
+  if (own?.view.state.rolling && own.me.inCombat)
+    return (
+      <RollDock
+        me={own.me}
+        onSend={(action) => sendCampaignAction(own.view.id, action)}
+      />
+    );
   if (!own || !turnStateOf(own.view, own.me.id)) return null;
   const { view, campaign, me } = own;
   return (

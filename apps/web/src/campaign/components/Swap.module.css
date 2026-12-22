@@ -1,0 +1,35 @@
+.swap {
+  display: grid;
+  min-width: 0;
+}
+.old,
+.now {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.old {
+  animation: leave 200ms ease-in both;
+}
+.comes {
+  animation: come 340ms 90ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .old {
+    display: none;
+  }
+  .comes {
+    animation: none;
+  }
+}

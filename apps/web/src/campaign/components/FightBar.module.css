@@ -1,0 +1,646 @@
+/* A token's place, readable in px (tokenMotion). It is not animated itself: `translate` is. */
+@property --x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* One dark board for the whole evening. Nothing on it changes its colour while things move: only opacity, translate and
+ * scale are animated, and each light belongs to the one it shines on. */
+.bar {
+  --height: 88px;
+  --move: 520ms cubic-bezier(0.22, 0.9, 0.24, 1);
+  --face: 62px;
+  --who: clamp(130px, 14vw, 240px);
+  --stage: 96px;
+  --step: 74px;
+  --break: 42px;
+  /* The first place of the queue. */
+  --queue: 190px;
+  /* What the buttons cover. */
+  --controls: 14px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--height);
+  padding: 0 14px 0 20px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--bg-board);
+  color: var(--text);
+  box-shadow: 0 14px 30px -16px rgba(20, 14, 8, 0.6);
+}
+.bar[data-fight] {
+  --queue: calc(var(--stage) + var(--face) + 16px + var(--who) + 18px);
+}
+.bar[data-controls="gm"] {
+  --controls: 372px;
+}
+.bar[data-controls="mine"] {
+  --controls: 250px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Peace: a picture in the sun, let into the board. It goes out when a fight comes. */
+.art {
+  position: absolute;
+  inset: 0 200px 0 auto;
+  z-index: -2;
+  width: min(820px, 100% - 200px);
+  opacity: 0;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 45%,
+    #000 60%,
+    transparent
+  );
+  transition: opacity 700ms ease;
+}
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.bar[data-mood="peace"] .art {
+  opacity: 0.85;
+}
+
+/* The start: light runs out of the button once. */
+.flash {
+  position: absolute;
+  top: 50%;
+  right: 126px;
+  z-index: -1;
+  width: 200px;
+  height: 200px;
+  margin: -100px -100px 0 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent-5) 75%, transparent),
+    color-mix(in srgb, var(--accent-5) 30%, transparent) 55%,
+    transparent
+  );
+  opacity: 0;
+  animation: flash 900ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes flash {
+  from {
+    opacity: 1;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(14, 6);
+  }
+}
+
+/* ---------- The round, or what comes before a fight ---------- */
+.left {
+  flex: none;
+  z-index: 1;
+  justify-items: start;
+}
+.round {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 52px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text-muted);
+}
+.count {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--text);
+}
+/* The big number is flying here (RoundCurtain): this one changes when it lands. */
+.count[data-awaits] > span > :last-child {
+  animation: land 120ms var(--lands) backwards;
+}
+.count[data-awaits] > span > [aria-hidden] {
+  animation-delay: calc(var(--lands) - 200ms);
+}
+@keyframes land {
+  from {
+    opacity: 0;
+  }
+}
+.rest {
+  display: flex;
+  flex-direction: column;
+  width: 150px;
+}
+.name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rest .name {
+  font-size: 1.35rem;
+}
+.hint {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* ---------- Everybody who plays ---------- */
+.rail {
+  position: absolute;
+  inset: 0;
+}
+/* A long queue fades out before the buttons. A cover, not a mask: a mask would be drawn anew in every frame. */
+.rail::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(var(--controls) + 44px);
+  background: linear-gradient(90deg, transparent, var(--bg-board) 44px);
+  pointer-events: none;
+}
+.bar[data-mood="peace"] .rail::after {
+  opacity: 0;
+}
+.token,
+.break {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: var(--height);
+  translate: var(--x) 0;
+  transition: translate var(--move), opacity 260ms ease;
+}
+.token {
+  --kind: var(--tone-neutral);
+  width: var(--face);
+  /* The move runs through the queue like a wave. */
+  transition-delay: calc(min(var(--order), 8) * 16ms), 0ms;
+}
+.token:disabled {
+  cursor: default;
+}
+.token[data-kind="enemy"],
+.beats [data-kind="enemy"] {
+  --kind: var(--palette-red-6);
+}
+.token[data-kind="npc"],
+.beats [data-kind="npc"] {
+  --kind: var(--palette-blue-5);
+}
+.token[data-kind="ally"],
+.beats [data-kind="ally"] {
+  --kind: var(--palette-green-6);
+}
+.token[data-kind="character"],
+.beats [data-kind="character"] {
+  --kind: var(--accent-5);
+}
+@starting-style {
+  .token {
+    opacity: 0;
+  }
+}
+
+/* The light goes with whoever it is on. Only the one that is on breathes, slowly. */
+.light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 460px;
+  height: 230px;
+  margin: -115px 0 0 -230px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--kind) 42%, transparent),
+    color-mix(in srgb, var(--kind) 14%, transparent) 55%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+.light i {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 124px;
+  height: 124px;
+  margin: -62px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--kind) 90%, transparent) 42%,
+    color-mix(in srgb, var(--kind) 34%, transparent) 64%,
+    transparent
+  );
+  opacity: 0.55;
+}
+.token[data-on] .light {
+  opacity: 1;
+}
+.token[data-on] .light i {
+  /* Small steps: too fine to see in a soft glow, and the page rests between them instead of drawing 60 times a second. */
+  animation: breathe 3.8s steps(18) infinite;
+}
+@keyframes breathe {
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Drawn at its big size: in the queue it is only scaled down. */
+.face {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--face);
+  height: var(--face);
+  margin-top: calc(var(--face) / -2);
+  overflow: hidden;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--kind) 22%, var(--bg-solid));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--kind) 60%, transparent);
+  color: var(--kind);
+  transform: translateY(-10px) scale(0.65);
+  transition: transform var(--move);
+  transition-delay: calc(min(var(--order), 8) * 16ms);
+}
+.token[data-on] .face {
+  transform: none;
+}
+.face > svg {
+  width: 54%;
+  height: 54%;
+}
+.face > span {
+  --portrait-size: 100%;
+  --portrait-radius: 15px;
+}
+.token:hover:enabled .face {
+  transform: translateY(-13px) scale(0.7);
+  transition: transform 160ms var(--ease-out);
+}
+.token:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+
+.label {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: 70px;
+  margin-left: -35px;
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  transition: opacity 180ms 160ms ease;
+}
+.token[data-on] .label {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+/* The big name goes at once, and comes when the picture is nearly there. */
+.who {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--face) + 16px);
+  display: flex;
+  flex-direction: column;
+  width: var(--who);
+  text-align: left;
+  transform: translate(14px, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease, transform 0ms 120ms;
+}
+.token[data-on] .who {
+  transform: translate(0, -50%);
+  opacity: 1;
+  transition: opacity 280ms 170ms ease, transform 420ms 170ms var(--ease-out);
+}
+
+/* Before the fight: who has rolled what. */
+.initiative {
+  position: absolute;
+  top: 7px;
+  right: 0;
+  min-width: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-solid);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.initiative[data-shown] {
+  opacity: 1;
+}
+.break {
+  display: flex;
+  align-items: center;
+  width: var(--break);
+  margin-left: -2px;
+  opacity: 0;
+  pointer-events: none;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.break::before {
+  content: "";
+  width: 2px;
+  height: 48px;
+  margin-right: 8px;
+  background: var(--border-strong);
+}
+.break[data-shown] {
+  opacity: 1;
+}
+
+/* ---------- The buttons: keys that go down ---------- */
+.controls {
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.main,
+.stop {
+  --key: color-mix(in srgb, var(--accent-6) 62%, #000);
+  height: 58px;
+  border-radius: 13px;
+  box-shadow: 0 5px 0 -1px var(--key), 0 12px 20px -10px rgba(0, 0, 0, 0.5);
+  transition: transform 130ms var(--ease-out), box-shadow 130ms var(--ease-out),
+    background var(--dur-fast);
+}
+:is(.main, .stop):hover:enabled {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 -1px var(--key), 0 16px 24px -10px rgba(0, 0, 0, 0.55);
+}
+:is(.main, .stop):active:enabled,
+.stop[data-open] {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 -1px var(--key), 0 3px 6px -4px rgba(0, 0, 0, 0.5);
+  transition-duration: 30ms;
+}
+.main {
+  width: 224px;
+  padding: 0 14px 0 18px;
+  font-size: 1.05rem;
+}
+.main > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.mainText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+  text-align: left;
+}
+/* The second line opens and closes, so the first one never jumps. */
+.nextPlace {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 260ms var(--ease-out), opacity 200ms ease;
+}
+.nextPlace > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.nextPlace[data-shown] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.next {
+  display: block;
+  max-width: 150px;
+  min-height: 1.25em;
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arrow,
+.swords {
+  display: block;
+  transition: translate var(--dur-med) var(--ease-out), rotate 260ms
+    cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+/* In peace it is only a way out of it: not the loudest thing on the page. */
+.bar[data-mood="peace"] .main {
+  --key: color-mix(in srgb, var(--bg-board) 70%, black);
+  background: color-mix(in srgb, var(--bg-board) 88%, white);
+  color: var(--text);
+}
+.bar[data-mood="peace"] .main:hover:enabled {
+  background: color-mix(in srgb, var(--bg-board) 78%, white);
+}
+.main:hover .arrow {
+  translate: 4px 0;
+}
+.main:hover .swords {
+  rotate: -14deg;
+}
+
+/* The way out: of the rolls at once, of a fight after a question. */
+.stopPlace {
+  width: 0;
+  margin-left: 8px;
+  opacity: 0;
+  transition: width var(--move), opacity 240ms ease;
+}
+.bar:not([data-mood="peace"]) .stopPlace {
+  width: 68px;
+  opacity: 1;
+}
+.stop {
+  --key: color-mix(in srgb, var(--palette-red-8) 60%, #000);
+  width: 58px;
+  background: color-mix(in srgb, var(--palette-red-7) 62%, var(--bg-board));
+  color: var(--text-on-tone);
+}
+.stop:hover:enabled {
+  background: var(--palette-red-7);
+}
+.bar[data-mood="rolls"] .stop {
+  --key: color-mix(in srgb, var(--bg-board) 70%, black);
+  background: color-mix(in srgb, var(--bg-board) 88%, white);
+  color: var(--text);
+}
+
+/* ---------- The round as it fills up, each beat in the colour of its side ---------- */
+.beats {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 3px;
+  height: 4px;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+.bar[data-fight] .beats {
+  opacity: 1;
+}
+.beats i {
+  position: relative;
+  flex: 1;
+  background: color-mix(in srgb, var(--kind) 26%, transparent);
+}
+.beats i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--kind);
+  opacity: 0.62;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--move), opacity 420ms ease;
+}
+.beats [data-beat]::after {
+  transform: none;
+}
+.beats [data-beat="now"]::after {
+  opacity: 1;
+}
+
+/* ---------- A player's bar opens with the fight and closes after it ---------- */
+.fold {
+  order: 1;
+  flex: 1 0 100%;
+  display: grid;
+  grid-template-rows: 1fr;
+  min-width: 0;
+  transition: grid-template-rows 400ms cubic-bezier(0.4, 0, 0.2, 1), opacity
+    300ms ease;
+}
+.fold > div {
+  min-width: 0;
+  min-height: 0;
+}
+.fold[data-closing] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.fold[data-closing] > div {
+  overflow: hidden;
+}
+@starting-style {
+  .fold {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+/* ---------- Narrow: the order itself is right under the bar ---------- */
+@media (max-width: 1100px) {
+  .main {
+    width: 190px;
+  }
+  .bar[data-controls="gm"] {
+    --controls: 338px;
+  }
+}
+@media (max-width: 700px) {
+  .bar {
+    --stage: 78px;
+    --who: calc(100vw - 190px);
+    --queue: 138px;
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    padding: 0 12px;
+  }
+  .art {
+    inset: 0;
+    width: auto;
+  }
+  .bar[data-mood="peace"] .art {
+    opacity: 0.45;
+  }
+  .bar[data-controls] {
+    --controls: 14px;
+    padding-bottom: 16px;
+  }
+  .left {
+    align-items: center;
+    height: var(--height);
+    width: max-content;
+  }
+  .rest {
+    width: 118px;
+  }
+  .rest .name {
+    font-size: 1.2rem;
+  }
+  .bar[data-fight] .token:not([data-on]),
+  .break.break {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .controls {
+    margin: 0;
+  }
+  .main {
+    flex: 1;
+    width: auto;
+  }
+  .main,
+  .stop {
+    height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold,
+  .bar,
+  .bar *,
+  .bar *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

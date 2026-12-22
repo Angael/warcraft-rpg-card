@@ -1,7 +1,6 @@
 /**
- * Why: what the glowing canvases of a campaign share: the accent ramp read from the tokens, and one soft spark drawn
- * in it. So the GM's screen burns with the same embers as the XP award.
- * Use in: xpAwardScene and gmScreenScene. Keep out: any motion or timing (each scene has its own).
+ * Why: what the XP award's glowing canvas is drawn with: the accent ramp read from the tokens, and one soft spark in it.
+ * Use in: xpAwardScene. Keep out: any motion or timing.
  */
 export type Rgb = readonly [number, number, number];
 

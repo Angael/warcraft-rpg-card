@@ -7,12 +7,14 @@ import {
   bench,
   button,
   campaignName,
+  closeWithEscape,
   dock,
   dockQueue,
   joinCampaign,
   row,
   sali,
   settings,
+  startFight,
   table,
   test,
   zhaara,
@@ -49,10 +51,10 @@ async function expectOrder(list: Locator, names: string[]) {
     await expect(rows.nth(index)).toHaveAccessibleName(name);
 }
 
-/** Picks an action from the "⋯" of a row. */
-async function more(gm: Page, name: string, action: string) {
-  await button(gm, `Więcej: ${name}`).click();
-  await gm.getByRole("menuitem", { name: action, exact: true }).click();
+/** Carries a creature to the other list from the keyboard: from behind the screen to the end of the table, or back. */
+async function carry(gm: Page, name: string, key: "ArrowUp" | "ArrowDown") {
+  await button(gm, `Przenieś: ${name}`).focus();
+  for (const press of ["Space", key, "Space"]) await gm.keyboard.press(press);
 }
 
 async function openBattle(page: Page, phone: boolean) {
@@ -68,6 +70,8 @@ test("a GM runs a fight for two players", async ({
   campaign: { gm, player, invite },
   signIn,
 }, testInfo) => {
+  // A whole evening on three pages drawn without a GPU: about 28 s on a busy machine.
+  test.slow();
   const other = await signIn("Olek", { name: zhaara, character: zhaaraSave });
   await joinCampaign(other, invite, zhaara);
   // Both arrive on the GM's open page without a reload, in the order they joined.
@@ -79,16 +83,21 @@ test("a GM runs a fight for two players", async ({
   await expect(
     player.getByRole("listitem", { name: "Ork", exact: true }),
   ).toHaveCount(0);
-  await button(row(bench(gm), "Ork"), "Pokaż graczom: Ork").click();
+  await carry(gm, "Ork", "ArrowUp");
   await expectOrder(table(player), [sali, zhaara, "Ork"]);
+  // Between fights there is no initiative.
+  await expect(gm.getByLabel("Inicjatywa: Ork")).toHaveCount(0);
+  await button(gm, "Zacznij walkę").click();
   await gm.getByLabel("Inicjatywa: Ork").fill("12");
   await gm.getByLabel("Inicjatywa: Ork").press("Enter");
   await gm.getByLabel(`Inicjatywa: ${zhaara}`).fill("4");
   await gm.getByLabel(`Inicjatywa: ${zhaara}`).press("Enter");
-  await player.getByLabel(`Inicjatywa: ${sali}`).fill("9");
-  await player.getByLabel(`Inicjatywa: ${sali}`).press("Enter");
+  // The player types it in the corner of any page.
+  const roll = player.getByLabel("Twój rzut na inicjatywę");
+  await roll.fill("9");
+  await roll.press("Enter");
   await expect(gm.getByLabel(`Inicjatywa: ${sali}`)).toHaveValue("9");
-  await button(gm, "Rozpocznij walkę").click();
+  await button(gm, "Do walki!").click();
   await expectOrder(table(gm), ["Ork", sali, zhaara]);
   await expect(row(table(gm), "Ork")).toHaveAttribute("aria-current", "step");
   await expectOrder(table(other), ["Ork", sali, zhaara]);
@@ -107,10 +116,13 @@ test("a GM runs a fight for two players", async ({
   });
   await gm.keyboard.press("Enter");
   await expect(row(table(gm), sali)).toContainText("Ogłuszenie");
-  // A click on it explains it, next to the turns to change.
+  // A click on it changes its turns; what it does is in a tooltip there.
   await button(gm, "Ogłuszenie: zmień").click();
-  const explained = gm.getByRole("dialog", { name: "Ogłuszenie" });
-  await expect(explained.getByRole("paragraph")).not.toBeEmpty();
+  const about = button(gm, "Co robi: Ogłuszenie");
+  if (testInfo.project.name === "phone") await about.tap();
+  else await about.hover();
+  await expect(gm.getByText(/^Efekt kontroli tłumu/)).toBeVisible();
+  await gm.keyboard.press("Escape");
   await gm.keyboard.press("Escape");
 
   // The GM's note stays with the GM.
@@ -157,8 +169,7 @@ test("a GM runs a fight for two players", async ({
   await fight.getByRole("button", { name: "Zakończ turę" }).click();
   await expect(mine).toContainText("Minęło: Ogłuszenie");
   await button(player, `${zhaara}: pokaż kartę`).click();
-  await expect(player.getByRole("dialog", { name: zhaara })).toBeVisible();
-  await player.keyboard.press("Escape");
+  await closeWithEscape(player, player.getByRole("dialog", { name: zhaara }));
   await expect(row(table(gm), zhaara)).toHaveAttribute("aria-current", "step");
 
   // The player loses health on their sheet and the GM sees it without a reload.
@@ -196,7 +207,7 @@ test("a GM runs a fight for two players", async ({
     animations: "disabled",
     path: testInfo.outputPath("party-sheet.png"),
   });
-  await other.keyboard.press("Escape");
+  await closeWithEscape(other, sheet);
 
   await gm.screenshot({
     animations: "disabled",
@@ -234,7 +245,7 @@ async function mouseDrag(
   await gm.mouse.down();
   const distance = targetTop - source.y;
   await gm.mouse.move(x, y + Math.sign(distance) * 8, { steps: 4 });
-  await expect(gm.locator("[aria-pressed=true]")).toHaveCount(1);
+  await expect(gm.locator("[data-handle][aria-pressed=true]")).toHaveCount(1);
   await gm.mouse.move(x, y + distance, { steps: 12 });
   await gm.mouse.up();
 }
@@ -251,22 +262,19 @@ test("the GM drags creatures between the table and behind the screen", async ({
   await handle.focus();
   await gm.keyboard.press("Space");
   await expect(
-    announcements.filter({ hasText: "Podniesiono. Ork: za ekranem" }),
+    announcements.filter({ hasText: "Podniesiono. Ork: za zasłoną" }),
   ).toHaveCount(1);
-  // dnd-kit ignores arrows for the few milliseconds it measures the rows after the pickup.
-  await expect(async () => {
-    await gm.keyboard.press("ArrowUp");
-    await expect(
-      announcements.filter({ hasText: "Ork: na stole, miejsce 2 z 2" }),
-    ).toHaveCount(1, { timeout: 1_500 });
-  }).toPass();
+  await gm.keyboard.press("ArrowUp");
+  await expect(
+    announcements.filter({ hasText: "Ork: na stole, miejsce 2 z 2" }),
+  ).toHaveCount(1);
   await gm.keyboard.press("Space");
   await expectOrder(table(gm), [sali, "Ork"]);
   await expectOrder(table(player), [sali, "Ork"]);
   await expectOrder(bench(gm), ["Troll"]);
 
   if (testInfo.project.name === "desktop") {
-    await button(row(bench(gm), "Troll"), "Pokaż graczom: Troll").click();
+    await carry(gm, "Troll", "ArrowUp");
     await expectOrder(table(player), [sali, "Ork", "Troll"]);
     await mouseDrag(gm, "Troll", row(table(gm), "Ork"), "above");
     await expectOrder(table(gm), [sali, "Troll", "Ork"]);
@@ -279,7 +287,7 @@ test("the GM drags creatures between the table and behind the screen", async ({
     await mouseDrag(
       gm,
       "Ork",
-      gm.getByRole("heading", { name: /^Za parawanem/ }),
+      gm.getByRole("heading", { name: /^Zasłona Mistrza Gry/ }),
       "below",
     );
     await expectOrder(table(gm), [sali, "Troll"]);
@@ -288,6 +296,30 @@ test("the GM drags creatures between the table and behind the screen", async ({
     await expect(
       player.getByRole("listitem", { name: "Ork", exact: true }),
     ).toHaveCount(0);
+
+    // Escape puts a held row back; a folded screen takes one too.
+    const tab = button(gm, /^Zasłona Mistrza Gry/);
+    await tab.click();
+    const grip = await button(
+      row(table(gm), "Troll"),
+      "Przenieś: Troll",
+    ).boundingBox();
+    if (!grip) throw new Error("Cannot find the handle");
+    const drop = async (end: () => Promise<void>) => {
+      await gm.mouse.move(grip.x + 10, grip.y + 10);
+      await gm.mouse.down();
+      await gm.mouse.move(700, 985, { steps: 10 });
+      await expect(gm.locator("[data-target]")).toHaveCount(1);
+      await end();
+      await expect(gm.locator("[data-target], [data-held]")).toHaveCount(0);
+    };
+    await drop(() => gm.keyboard.press("Escape"));
+    await gm.mouse.up();
+    await expectOrder(table(gm), [sali, "Troll"]);
+    await drop(() => gm.mouse.up());
+    await expectOrder(table(gm), [sali]);
+    await tab.click();
+    await expectOrder(bench(gm), ["Ork", "Troll"]);
   } else {
     await Promise.all([gm.reload(), player.reload()]);
     await expectOrder(table(gm), [sali, "Ork"]);
@@ -311,7 +343,7 @@ test("the GM changes a player's resources while the sheet is open", async ({
   const playerRow = row(table(gm), sali);
   const gmHealth = bar(playerRow, `Zdrowie: ${sali}`);
 
-  // A click opens a dialog with the current value alone: the maximum is the sheet's.
+  // A click opens a popover with the current value alone: the maximum is the sheet's.
   await gmHealth.click();
   const dialog = gm.getByRole("dialog", { name: sali, exact: true });
   await expect(dialog.getByRole("spinbutton")).toHaveCount(1);
@@ -328,6 +360,8 @@ test("the GM changes a player's resources while the sheet is open", async ({
   const box = await gmHealth.boundingBox();
   if (!box) throw new Error("Cannot find the health bar");
   const y = box.y + box.height / 2;
+  // The click has put the hint away until the pointer comes back.
+  await gm.mouse.move(box.x + box.width / 2, box.y - 200);
   await gm.mouse.move(box.x + box.width - 5, y);
   const hint = gm.getByRole("tooltip");
   await expect(hint).toContainText("Zdrowie");
@@ -376,7 +410,7 @@ test("the GM edits, clones, removes and previews creatures", async ({
 }) => {
   await addCreature(gm, "Ork", 20);
   await addCreature(gm, "Troll");
-  await button(row(bench(gm), "Ork"), "Pokaż graczom: Ork").click();
+  await carry(gm, "Ork", "ArrowUp");
   const ork = row(table(gm), "Ork");
   const enemyPortrait = button(ork, "Ork: Wróg, zmień na sojusznika");
   const allyPortrait = button(ork, "Ork: Sojusznik, zmień na NPC");
@@ -411,29 +445,42 @@ test("the GM edits, clones, removes and previews creatures", async ({
   await dialog.getByLabel("Maksimum").press("Enter");
   await expect(guardHealth).toHaveAttribute("aria-valuetext", "12 z 30");
 
-  await more(gm, "Strażnik", "Klonuj");
+  await button(gm, "Klonuj: Strażnik").click();
   await expectOrder(table(player), [sali, "Strażnik", "Strażnik 2"]);
   const clone = row(table(gm), "Strażnik 2");
   await expect(bar(clone, "Zdrowie: Strażnik 2")).toHaveAttribute(
     "aria-valuetext",
     "12 z 30",
   );
-  await more(gm, "Strażnik 2", "Usuń");
-  await button(
-    gm.getByRole("dialog", { name: "Usunąć: Strażnik 2?" }),
-    "Usuń",
-  ).click();
+  // The first bin asks beside it, the next ones do not, until the GM does something else.
+  await button(gm, "Klonuj: Strażnik 2").click();
+  await expectOrder(table(gm), [sali, "Strażnik", "Strażnik 2", "Strażnik 3"]);
+  const question = gm.getByRole("dialog", { name: "Usunąć?" });
+  await button(gm, "Usuń: Strażnik 2").click();
+  await gm.keyboard.press("Escape");
+  await expect(question).toHaveCount(0);
+  await button(gm, "Usuń: Strażnik 2").click();
+  await button(question, "Usuń").click();
+  await expectOrder(table(gm), [sali, "Strażnik", "Strażnik 3"]);
+  // Longer than a double click.
+  await gm.waitForTimeout(300);
+  await button(gm, "Usuń: Strażnik 3").click();
   await expectOrder(table(player), [sali, "Strażnik"]);
+  await gm.waitForTimeout(300);
+  await gm.getByRole("textbox", { name: "Nazwa: Troll" }).click();
+  await button(gm, "Usuń: Troll").click();
+  await expect(question).toBeVisible();
+  await gm.keyboard.press("Escape");
 
-  // Hiding and showing without dragging; the focus stays on the creature's button in the other list.
-  await more(gm, "Strażnik", "Schowaj za ekran");
-  await expectOrder(bench(gm), ["Troll", "Strażnik"]);
+  // The focus stays on the creature's handle in the other list.
+  const handle = button(gm, "Przenieś: Strażnik");
+  await carry(gm, "Strażnik", "ArrowDown");
+  await expectOrder(bench(gm), ["Strażnik", "Troll"]);
   await expectOrder(table(player), [sali]);
-  const show = button(gm, "Pokaż graczom: Strażnik");
-  await expect(show).toBeFocused();
-  await show.press("Enter");
+  await expect(handle).toBeFocused();
+  await carry(gm, "Strażnik", "ArrowUp");
   await expectOrder(table(player), [sali, "Strażnik"]);
-  await expect(button(gm, "Więcej: Strażnik")).toBeFocused();
+  await expect(handle).toBeFocused();
 
   await button(gm, "Widok gracza").click();
   await expect(button(gm, "Wróć do widoku mistrza")).toBeVisible();
@@ -466,7 +513,7 @@ test("the GM adds five creatures in a row and names them later", async ({
     "Wróg 4",
     "Wróg 5",
   ]);
-  // The button stays under the pointer while the list above it grows.
+  // The screen does not grow: the button stays under the pointer.
   expect((await add.boundingBox())?.y).toBeCloseTo(before?.y ?? 0, 0);
   await button(gm, "Dodaj sojusznika").click();
   await expect(row(bench(gm), "Sojusznik")).toBeVisible();
@@ -501,10 +548,118 @@ test("the GM adds five creatures in a row and names them later", async ({
   await expectOrder(table(player), [sali]);
 });
 
+test("the GM pulls the screen up, down and shut", async ({
+  campaign: { gm },
+}) => {
+  const tab = button(gm, /^Zasłona Mistrza Gry/);
+  const top = async () => (await tab.boundingBox())?.y ?? 0;
+  const pull = async (by: number) => {
+    const box = await tab.boundingBox();
+    if (!box) throw new Error("no tab");
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await gm.mouse.move(x, y);
+    await gm.mouse.down();
+    await gm.mouse.move(x, y + by, { steps: 8 });
+    await gm.mouse.up();
+  };
+  const before = await top();
+  await pull(-120);
+  await expect.poll(top).toBeCloseTo(before - 120, 0);
+  await gm.reload();
+  await expect.poll(top).toBeCloseTo(before - 120, 0);
+  // Pulled down it folds, and stands up again to the height it had.
+  await pull(900);
+  await expect(tab).toHaveAttribute("aria-expanded", "false");
+  await tab.click();
+  await expect(tab).toHaveAttribute("aria-expanded", "true");
+  await expect.poll(top).toBeCloseTo(before - 120, 0);
+  await tab.press("ArrowDown");
+  await expect.poll(top).toBeCloseTo(before - 72, 0);
+});
+
+test("the GM pulls out a creature's maximum health, or types it", async ({
+  campaign: { gm },
+}) => {
+  await button(gm, "Dodaj wroga").click();
+  await button(gm, "Dodaj wroga").click();
+  const pulled = row(bench(gm), "Wróg");
+  const empty = pulled.getByRole("button", { name: "Zdrowie: Wróg, ustaw" });
+  await empty.scrollIntoViewIfNeeded();
+  const box = await empty.boundingBox();
+  if (!box) throw new Error("no bar to pull");
+  const y = box.y + box.height / 2;
+  await gm.mouse.move(box.x + 10, y);
+  await gm.mouse.down();
+  await gm.mouse.move(box.x + 190, y, { steps: 6 });
+  await gm.mouse.up();
+  const health = pulled.getByRole("slider");
+  await expect(health).toHaveAttribute("aria-valuemax", /^[1-9]\d$/);
+  const max = await health.getAttribute("aria-valuemax");
+  await expect(health).toHaveAttribute("aria-valuenow", max ?? "");
+  // The pull is no click: nothing opened.
+  await expect(gm.getByRole("dialog")).toHaveCount(0);
+
+  const typed = row(bench(gm), "Wróg 2");
+  await typed.getByRole("button", { name: "Zdrowie: Wróg 2, ustaw" }).click();
+  await gm.getByRole("dialog").getByLabel("Maksimum").fill("30");
+  await gm.keyboard.press("Enter");
+  await expect(typed.getByRole("slider")).toHaveAttribute(
+    "aria-valuemax",
+    "30",
+  );
+});
+
+test("the fight bar starts, passes and ends a fight", async ({
+  campaign: { gm, player },
+}) => {
+  const bar = (page: typeof gm) =>
+    page.getByRole("region", { name: "Przebieg walki" });
+  await expect(bar(player)).toHaveCount(0);
+  // Called off: back to peace.
+  await button(bar(gm), "Zacznij walkę").click();
+  await expect(bar(player)).toContainText("Inicjatywa");
+  await gm.waitForTimeout(400);
+  await button(bar(gm), "Jednak bez walki").click();
+  await expect(bar(player)).toHaveCount(0);
+  await startFight(gm);
+  await expect(bar(player)).toContainText("Twoja tura");
+  // Alone at the table: every turn is a new round. A double click is one turn.
+  await gm.waitForTimeout(400);
+  await button(bar(gm), "Zakończ turę").dblclick();
+  await expect(bar(player)).toContainText("Runda 2");
+  await gm.waitForTimeout(400);
+  await expect(gm.getByRole("textbox", { name: "Runda" })).toHaveValue("2");
+  await button(bar(gm), "Zakończ walkę").click();
+  await button(gm.getByRole("dialog"), "Zakończ").click();
+  await expect(bar(gm)).toContainText("Walka trwała 2 rundy");
+  // Nothing on the rows gives the turn: that is on the bar.
+  await expect(button(row(table(gm), sali), /^Daj turę/)).toHaveCount(0);
+  await expect(bar(player)).toHaveCount(0);
+});
+
+test("a GM who looks something up finds the way back, and formulas without a character", async ({
+  campaign: { gm },
+}) => {
+  const campaign = gm.url();
+  await expect(button(gm, `Menu: ${campaignName}`)).toBeVisible();
+  await gm.goto("/wiki");
+  await expect(button(gm, `Menu: ${campaignName}`)).toBeVisible();
+  await gm.getByRole("link", { name: "Wróć do stołu" }).click();
+  await expect(gm).toHaveURL(campaign);
+  // The switch to the players' view stays under the pointer.
+  const view = button(gm, "Widok gracza");
+  const before = await view.boundingBox();
+  await view.click();
+  await expect(view).toHaveAttribute("aria-pressed", "true");
+  expect(await view.boundingBox()).toEqual(before);
+  await view.click();
+  await expect(bench(gm)).toHaveCount(1);
+});
+
 test("the GM corrects the round without touching statuses", async ({
   campaign: { gm, player },
 }) => {
-  await button(gm, "Rozpocznij walkę").click();
+  await startFight(gm);
   await button(gm, `Dodaj status: ${sali}`).click();
   await gm.keyboard.type("Ogłuszenie");
   await gm.keyboard.press("Enter");
@@ -534,7 +689,7 @@ test("a player who renames their character keeps their seat", async ({
   await expectOrder(table(gm), [renamed]);
   await player.reload();
   await expect(player.getByRole("heading", { name: renamed })).toBeVisible();
-  await button(gm, "Rozpocznij walkę").click();
+  await startFight(gm);
   // Their app still knows the seat is theirs: the only one at the table, so it is their turn.
   await expect(dock(player)).toContainText("Twoja tura");
   if (testInfo.project.name === "desktop")

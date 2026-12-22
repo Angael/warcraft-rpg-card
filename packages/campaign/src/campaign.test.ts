@@ -132,6 +132,32 @@ test("combat starts in initiative order, with tied characters first and unrolled
   assert.deepEqual(state.combat, { round: 1, activeId: "b" });
 });
 
+test("initiative is rolled right before a fight, and forgotten when there is none", () => {
+  const rolls = run(
+    party,
+    { type: "callInitiative" },
+    { type: "setInitiative", participantId: "b", initiative: 15 },
+  );
+  assert.equal(rolls.rolling, true);
+  assert.equal(rolls.combat, null);
+  assert.equal(stateForPlayers(rolls).rolling, true);
+  assert.equal(run(rolls, { type: "callInitiative" }), rolls);
+
+  const fight = run(rolls, { type: "startCombat" });
+  assert.equal(fight.rolling, undefined);
+  assert.deepEqual(fight.combat, { round: 1, activeId: "b" });
+  assert.equal(run(fight, { type: "callInitiative" }), fight);
+
+  const none = run(rolls, { type: "cancelInitiative" });
+  assert.equal(none.rolling, undefined);
+  assert.equal(of(none, "b").initiative, null);
+  assert.equal(run(party, { type: "cancelInitiative" }), party);
+  assert.equal(
+    run(EMPTY_CAMPAIGN_STATE, { type: "callInitiative" }),
+    EMPTY_CAMPAIGN_STATE,
+  );
+});
+
 test("place reorders the table and keeps the current turn and initiative", () => {
   const state = run(started, {
     type: "setInitiative",
@@ -380,6 +406,8 @@ test("rejects malformed actions", () => {
     addNpc("Ork"),
     { type: "cloneNpc", participantId: "npc:1", id: newNpcId() },
     { type: "setRound", round: 2 },
+    { type: "callInitiative" },
+    { type: "cancelInitiative" },
   ])
     assert.deepEqual(parseAction(action), action);
   assert.deepEqual(

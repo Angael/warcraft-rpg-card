@@ -2,17 +2,18 @@
  * Why: giving a status during play has to take a few keys. The popover opens on the add button with the
  * cursor in the name: typing filters the handbook statuses, Enter gives the top one (or a status of the
  * typed name when nothing fits), arrows move through the list. The only other field is the turns; empty =
- * until removed. The same popover on a status mark explains it, changes its turns or removes it.
+ * until removed. The same popover on a status mark changes its turns or removes it. What a status does is in a tooltip:
+ * of each one on the list, and of the "i" beside the name.
  * Use in: ParticipantRow (GM only). Keep out: sending (callers pass `onSend`).
  */
-import { Button, PlainButton, Popover, TextInput, cx } from "@/ui";
+import { Button, PlainButton, Popover, TextInput, Tooltip, cx } from "@/ui";
 import {
   type CampaignAction,
   type CampaignStatus,
   MAX_NAME,
   MAX_TURNS,
 } from "@wrpg/campaign";
-import { Plus, Trash2 } from "lucide-react";
+import { Info, Plus, Trash2 } from "lucide-react";
 import { type KeyboardEvent, type ReactElement, useId, useState } from "react";
 import {
   type StatusPreset,
@@ -161,31 +162,39 @@ function AddStatus({
         {picks.map((pick, i) => {
           const preset = "preset" in pick ? pick.preset : null;
           return (
-            <PlainButton
+            <Tooltip
               key={preset?.keywordId ?? "custom"}
-              // biome-ignore lint/a11y/useSemanticElements: an option of the combobox above
-              id={optionId(i)}
-              role="option"
-              tabIndex={-1}
-              aria-selected={pick === current}
-              className={cx(s.option, pick === current && s.current)}
-              onMouseEnter={() => setIndex(i)}
-              onClick={() => give(pick)}
+              title={preset?.name}
+              label={preset ? statusRule(preset) : undefined}
+              disabled={!preset}
+              placement="right"
+              interactive={false}
             >
-              {preset ? (
-                <>
-                  <StatusName tone={preset.tone}>{preset.name}</StatusName>
-                  <span className={s.usual}>
-                    {preset.turns === null ? "" : turnsLabel(preset.turns)}
+              <PlainButton
+                // biome-ignore lint/a11y/useSemanticElements: an option of the combobox above
+                id={optionId(i)}
+                role="option"
+                tabIndex={-1}
+                aria-selected={pick === current}
+                className={cx(s.option, pick === current && s.current)}
+                onMouseEnter={() => setIndex(i)}
+                onClick={() => give(pick)}
+              >
+                {preset ? (
+                  <>
+                    <StatusName tone={preset.tone}>{preset.name}</StatusName>
+                    <span className={s.usual}>
+                      {preset.turns === null ? "" : turnsLabel(preset.turns)}
+                    </span>
+                  </>
+                ) : (
+                  <span className={s.custom}>
+                    <Plus size={13} aria-hidden />
+                    {"custom" in pick ? pick.custom : null}
                   </span>
-                </>
-              ) : (
-                <span className={s.custom}>
-                  <Plus size={13} aria-hidden />
-                  {"custom" in pick ? pick.custom : null}
-                </span>
-              )}
-            </PlainButton>
+                )}
+              </PlainButton>
+            </Tooltip>
           );
         })}
       </div>
@@ -218,11 +227,8 @@ function EditStatus({
       });
     close();
   };
-  const rule = statusRule(status);
   return (
     <div className={s.edit}>
-      {status.note ? <p className={s.rule}>{status.note}</p> : null}
-      {rule ? <p className={s.rule}>{rule}</p> : null}
       <TurnsInput value={turns} onChange={setTurns} onEnter={save} />
       <div className={s.buttons}>
         <Button
@@ -253,20 +259,39 @@ export function StatusPopover({
   participant,
   status,
   trigger,
+  onOpenChange,
   onSend,
 }: {
+  onOpenChange?: (open: boolean) => void;
   participant: { id: string; name: string };
   /** The status to change; none = give a new one. */
   status?: CampaignStatus;
   trigger: ReactElement;
   onSend: (action: CampaignAction) => void;
 }) {
+  const rule = status && statusRule(status);
   return (
     <Popover
       trigger={trigger}
+      onOpenChange={onOpenChange}
       title={
         <span className={s.title}>
-          {status ? status.name : participant.name}
+          <span>{status ? status.name : participant.name}</span>
+          {status && (rule || status.note) ? (
+            <Tooltip
+              title={status.name}
+              label={status.note || rule}
+              footer={status.note ? rule : undefined}
+              placement="right"
+            >
+              <PlainButton
+                className={s.about}
+                aria-label={`Co robi: ${status.name}`}
+              >
+                <Info size={16} />
+              </PlainButton>
+            </Tooltip>
+          ) : null}
         </span>
       }
       width={300}
