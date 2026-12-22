@@ -24,7 +24,7 @@ When the user asks to retest a covered combination, update its report instead of
 ## Know what is expected
 
 - The rules: `apps/web/public/warcraft-rpg-10.1.0.txt` is the source. `packages/handbook/content` is our transcription, so it can be wrong too; when the app looks off, check the source text before deciding which one is at fault.
-- Known gaps: read issues #64 (rules that are still only text) and #86 (campaigns and combat). On `main` the app may simply not have a "use ability" button or a cooldown counter. Don't file such a gap again as a new bug. Do record what it costs *this* character at the table, because that is what tells us which gap to close first.
+- Known gaps: read issues #64 (rules that are still only text) and #86 (campaigns and combat). On `main` the app may simply not have a "use ability" button or a cooldown counter. Don't file such a gap again as a new bug, unless one concrete case hurts this build a lot; then file that case and name the issue. Do record what it costs *this* character at the table, because that is what tells us which gap to close first.
 - The app is an aid, not a referee. A condition that the ability's own text states clearly ("tylko w Formie Kota") is the player's job. It is a finding when the app hides the condition, contradicts it or gets a number wrong.
 
 ## Drive the app
@@ -47,7 +47,7 @@ await session("dalinar", "/abilities", async (page, shot) => {
 });
 ```
 
-The wizard's draft is not saved, so go from the first step to "Utwórz postać" in one script. Pass `{ phone: true }` as the last argument for a 400px viewport. If port 5198 is taken, use another one and set `PLAYTEST_URL`. `apps/web/e2e/creation.spec.ts` and `src/**/*.flow.test.tsx` have working locators for the wizard, level-up and the buy book.
+The wizard's draft is not saved, so go from the first step to "Utwórz postać" in one script. Pass `{ phone: true }` as the last argument for a 400px viewport. If port 5198 is taken, use another one and set `PLAYTEST_URL`. `apps/web/e2e/creation.spec.ts` and `src/**/*.flow.test.tsx` have working locators for the wizard, level-up and the buy book. Set the level on `/info` with "Ustaw poziom i PD"; pick path levels and talents on `/class` with the "Poziom N: wybierz" buttons; buy on `/abilities` under "Edytuj". Tooltips have no `tooltip` role: hover, then read the body text. Keep your own helpers in one file so each step stays short.
 
 Read the text for facts and look at the screenshots for looks. Always create the character in the wizard: never write a save by hand and never use the real players' saves, since that skips what is being tested.
 
@@ -86,7 +86,8 @@ Copy [report-template.md](report-template.md) to `reports/<race>[-<origin>]--<cl
 - `levels` lists every level you stopped at.
 - `verdict` is `playable`, `playable-with-notes` (works, but with manual work or errors a player can live with) or `not-playable` (something breaks the character or its signature mechanic).
 - "Inne" is for ideas, simplifications and impressions that are not findings. Don't leave it empty.
-- `books` lists handbook school ids whose abilities you checked in full, so later runs can skip them.
+- `books` lists handbook school ids whose abilities you checked in full, so later runs can skip them, for example `abilitySchool:orez, abilitySchool:furia`.
+- `commit` is the `main` commit the app was played at (`git merge-base HEAD origin/main`).
 - Finding headings start with `[open]` or `[fixed]`; the script counts the open ones. On a retest change the tag and keep the text.
 
 Run `status.ts` again: it validates the frontmatter. If you learned that the order should change, edit ORDER.md in the same change.

@@ -61,6 +61,11 @@ export async function session(
   };
   try {
     await page.goto(route);
+    // Lazy routes and the saved character show "Wczytywanie…" first.
+    await page.waitForFunction(() => {
+      const text = document.body.innerText.trim();
+      return text !== "" && !text.includes("Wczytywanie");
+    });
     await play(page, shot);
     // Saves are debounced; let the last edit reach localStorage before the profile closes.
     await page.waitForTimeout(1_000);
