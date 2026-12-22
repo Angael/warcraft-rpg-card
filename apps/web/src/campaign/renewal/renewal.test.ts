@@ -1,4 +1,8 @@
-import { type CampaignState, EMPTY_CAMPAIGN_STATE } from "@wrpg/campaign";
+import {
+  type CampaignState,
+  EMPTY_CAMPAIGN_STATE,
+  type RenewalState,
+} from "@wrpg/campaign";
 import { describe, expect, it } from "vitest";
 import {
   type Renewal,
@@ -116,16 +120,25 @@ describe("renewalReasonsOf", () => {
     ]);
   });
 
-  it("knows a late answer", () => {
-    const answered: CampaignState = {
+  it("knows an answer by the question that no longer waits", () => {
+    const withRenewal = (renewal: RenewalState): CampaignState => ({
       ...fight("npc:wolf"),
       participants: table.participants.map((p) =>
-        p.id === me ? { ...p, renewal: { answers: { rule: true } } } : p,
+        p.id === me ? { ...p, renewal } : p,
       ),
-    };
-    expect(renewalReasonsOf(fight("npc:wolf"), answered, me)).toEqual([
+    });
+    const owing = withRenewal({ owed: { rule: 1 } });
+    expect(renewalReasonsOf(owing, withRenewal({}), me)).toEqual([
       { kind: "answer" },
     ]);
+    // Answered before anything was owed: no points come of it.
+    expect(
+      renewalReasonsOf(
+        withRenewal({}),
+        withRenewal({ answers: { rule: true } }),
+        me,
+      ),
+    ).toEqual([]);
   });
 
   it("knows a new passing of time and the end of a fight", () => {

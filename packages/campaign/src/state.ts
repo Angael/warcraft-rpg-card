@@ -31,16 +31,8 @@ export interface CampaignStatus {
   keywordId?: string;
 }
 
-/** An effect the player switched on (`RENEWAL_RULES`). */
-export interface RenewalMark {
-  id: string;
-  /** Uses left of a timed effect. */
-  left?: number;
-}
-
 export interface RenewalState {
-  on?: RenewalMark[];
-  /** Answers to the rules that ask, by rule id. Kept until the next day. */
+  /** Answers to the day's questions, by rule id. Kept until the next day. */
   answers?: Record<string, boolean>;
   /** This fight: the opening resources were given. */
   started?: true;
@@ -48,7 +40,7 @@ export interface RenewalState {
   round?: number;
   /** Turns used of the rules that work only in the first few, by rule id. */
   used?: Record<string, number>;
-  /** Turns that passed before the player answered, by rule id: a yes pays them back once. */
+  /** Turns that passed before the player answered, by rule id: the answer pays them back once. */
   owed?: Record<string, number>;
   /** What this turn's start already added, so a player adding it by hand can be told. Until the turn ends. */
   gained?: Partial<Record<ResourceField, number>>;
@@ -64,9 +56,7 @@ export interface Participant {
   initiative: number | null;
   /** False: stays on the list, but the turn order skips it. */
   inCombat: boolean;
-  /** What the player typed as the main pool's gain at turn start, instead of the counted one. Cleared after combat. */
-  turnRenewal?: number;
-  /** Characters only: what changes their renewal now (renewal.ts). Absent when nothing does. */
+  /** Characters only: what the counting of their renewal remembers (renewal.ts). Absent when nothing. */
   renewal?: RenewalState;
   statuses: CampaignStatus[];
   /** Names of the statuses that ran out at the end of its last turn, shown until its next one ends. */

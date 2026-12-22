@@ -144,7 +144,7 @@ export function OwnCampaignSync() {
       if (
         (reason.kind !== "turnEnd" ||
           (me && turnLines("end", me, facts).length > 0)) &&
-        (reason.kind !== "fightStart" || opensFight(me ?? {}, facts))
+        (reason.kind !== "fightStart" || opensFight(facts))
       )
         reasons.current = [...reasons.current, { reason, at: now }];
 

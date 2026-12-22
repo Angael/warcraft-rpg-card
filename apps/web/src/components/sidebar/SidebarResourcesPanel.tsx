@@ -1,5 +1,4 @@
 import { AlreadyAdded, useAlreadyAdded } from "@/campaign/renewal/AlreadyAdded";
-import { RenewalDialog } from "@/campaign/renewal/RenewalDialog";
 import {
   RenewalDelta,
   renewalPoolProps,
@@ -32,7 +31,7 @@ import {
   Tooltip,
   showToast,
 } from "@/ui";
-import { Hourglass, Pencil, RefreshCw, RotateCcw } from "lucide-react";
+import { Hourglass, Pencil, RotateCcw } from "lucide-react";
 import { type ReactNode, memo, useState } from "react";
 import { GmBonusDialog } from "./GmBonusDialog";
 import classes from "./SidebarResourcesPanel.module.css";
@@ -223,7 +222,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   );
 
   const [isEditOpen, setIsEditOpen] = useState(false);
-  const [isRenewalOpen, setIsRenewalOpen] = useState(false);
   const { participant, state } = useOwnRenewal();
   const { added, onRaise } = useAlreadyAdded(state, participant);
 
@@ -265,11 +263,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <TimePassedPopover
               placement="right-start"
               onPass={(elapsed) => {
-                const context = {
-                  participant: participant ?? undefined,
-                  clock: state?.clock,
-                };
-                if (!passTimeOnSheet(elapsed, context))
+                if (!passTimeOnSheet(elapsed, state?.clock))
                   showToast({
                     title: "Nic do odnowienia",
                     message: "Zasoby, które odnawia czas, są już pełne.",
@@ -286,14 +280,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                 </IconButton>
               }
             />
-            <IconButton
-              size="sm"
-              variant="subtle"
-              tooltip="Regeneracja: co wraca w turze i dlaczego"
-              onClick={() => setIsRenewalOpen(true)}
-            >
-              <RefreshCw size={14} />
-            </IconButton>
           </Group>
           <Button
             size="compact-xs"
@@ -409,9 +395,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         </Stack>
       </Stack>
 
-      {isRenewalOpen ? (
-        <RenewalDialog onClose={() => setIsRenewalOpen(false)} />
-      ) : null}
       {isEditOpen ? (
         <GmBonusDialog onClose={() => setIsEditOpen(false)} />
       ) : null}

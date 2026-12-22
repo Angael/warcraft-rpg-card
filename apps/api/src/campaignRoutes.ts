@@ -544,18 +544,9 @@ export function addCampaignRoutes(
       ),
     );
     for (const member of db.campaignMembers(id)) {
-      const participantId = characterParticipantId(member.user_id, member.slug);
       renewResources(member, (character, envelope) => {
         const facts = savedRenewalFacts(character, envelope);
-        return facts
-          ? timePassedValues(
-              // Before the new day cleared the effects that shaped this rest.
-              before.participants.find((p) => p.id === participantId) ?? {},
-              facts,
-              elapsed,
-              before.clock,
-            )
-          : {};
+        return facts ? timePassedValues(facts, elapsed, before.clock) : {};
       });
     }
     notify(id);

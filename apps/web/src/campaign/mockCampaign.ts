@@ -95,9 +95,4 @@ export const mockRenewal = (...ids: string[]): SheetRenewal => ({
     destinyPoints: "Przeznaczenie",
     preparationPoints: "Przygotowanie",
   },
-  events: [],
-  maxima: [],
-  missingPools: [],
-  extraName: "",
 });
-export const MOCK_RENEWAL = mockRenewal();

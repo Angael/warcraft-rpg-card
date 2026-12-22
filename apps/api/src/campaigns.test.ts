@@ -705,13 +705,8 @@ test("the GM sets the campaign's picture; members and invitees see it, nobody el
   expect((await ala.request(`campaigns/${id}/cover`)).status).toBe(404);
 });
 
-test("a player can pause renewal, then change the next gain without changing current energy", async () => {
-  const { gm, ala, olek, sali, dalinar, id } = await table();
-  const change = {
-    type: "setTurnRenewal",
-    participantId: sali,
-    amount: 0,
-  } as const;
+test("a turn given back in the same round is not counted again", async () => {
+  const { gm, ala, sali, dalinar, id } = await table();
   const energy = async () =>
     (
       (await (
@@ -719,25 +714,17 @@ test("a player can pause renewal, then change the next gain without changing cur
       ).json()) as ResourceSaveResponse
     ).character.resources.energy;
   await ala.save("sali", { resources: { health: 9, energy: 2 } });
-  expect((await olek.act(id, change)).status).toBe(403);
-  expect((await ala.act(id, change)).status).toBe(200);
   await gm.act(id, { type: "startCombat" });
-  expect(await energy()).toBe(2);
-  await ala.act(id, { ...change, amount: 3 });
-  expect(await energy()).toBe(2);
+  expect(await energy()).toBe(3);
   await gm.act(id, { type: "endTurn", activeId: sali, round: 1 });
-  // The turn given back in the same round is not a new one.
   await gm.act(id, { type: "setTurn", participantId: sali });
-  expect(await energy()).toBe(2);
+  expect(await energy()).toBe(3);
   await gm.act(id, { type: "endTurn", activeId: sali, round: 1 });
   await gm.act(id, { type: "endTurn", activeId: dalinar, round: 1 });
-  expect(await energy()).toBe(5);
-  await gm.act(id, { type: "endCombat" });
-  await gm.act(id, { type: "startCombat" });
-  expect(await energy()).toBe(6);
+  expect(await energy()).toBe(4);
 });
 
-test("the app counts a character's own rules, effects and answers on its save, each turn once", async () => {
+test("the app counts a character's own rules and answers on its save, each turn once", async () => {
   const { gm, ala, olek, sali, dalinar, id } = await table();
   const put = (
     player: typeof ala,
@@ -784,21 +771,16 @@ test("the app counts a character's own rules, effects and answers on its save, e
   await olek.act(id, answer);
   expect(await energy(olek, "dalinar")).toBe(4);
 
-  const effect = {
-    type: "setRenewalEffect",
-    participantId: dalinar,
-    effectId: "ability:cien:siec_mysli",
-    on: true,
-  } as const;
-  expect((await ala.act(id, effect)).status).toBe(403);
-  expect(
-    (await olek.act(id, { ...effect, effectId: "ability:cien:nie_ma" })).status,
-  ).toBe(400);
-  expect((await olek.act(id, effect)).status).toBe(200);
+  // A question of the turn: Mroczne Serce, once per turn.
+  const heart = "ability:mistrzostwo_cieni:mroczne_serce";
+  await put(ala, "sali", { health: 9, energy: 4, energyName: "Gniew" }, []);
+  await put(olek, "dalinar", { health: 9, energy: 4 }, [heart]);
   await olek.act(id, { type: "endTurn", activeId: dalinar, round: 1 });
   await ala.act(id, { type: "endTurn", activeId: sali, round: 2 });
-  // The natural point is blocked; the appetite's is not.
   expect(await energy(olek, "dalinar")).toBe(5);
+  await olek.act(id, { ...answer, ruleId: heart });
+  await olek.act(id, { ...answer, ruleId: heart });
+  expect(await energy(olek, "dalinar")).toBe(6);
 
   await gm.act(id, { type: "endCombat" });
   expect(await energy(ala, "sali")).toBe(0);

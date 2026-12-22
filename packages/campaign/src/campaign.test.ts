@@ -590,68 +590,49 @@ test("passing time is remembered past a fight's end, and never comes from a requ
   assert.equal(parseAction({ type: "timePassed", ...passed }), null);
 });
 
-test("turn renewal belongs to one character and expires after combat", () => {
-  const change = {
-    type: "setTurnRenewal",
-    participantId: "a",
-    amount: 0,
-  } as const;
-  assert.deepEqual(parseAction(change), change);
-  for (const amount of [-1, 0.5, 100, "0"])
-    assert.equal(parseAction({ ...change, amount }), null);
-  assert.ok(isAllowed(change, { isGm: false, ownIds: ["a"] }));
-  assert.ok(!isAllowed(change, { isGm: false, ownIds: ["b"] }));
-  const paused = run(party, change, { type: "startCombat" });
-  assert.equal(of(paused, "a").turnRenewal, 0);
-  assert.equal(of(paused, "b").turnRenewal, undefined);
-  assert.equal(
-    of(run(paused, { type: "endCombat" }), "a").turnRenewal,
-    undefined,
-  );
-});
-
-test("only the owner switches a known effect; a fight's end keeps what outlasts it", () => {
-  const effect = (effectId: string, on = true) =>
+test("only the owner answers a rule that asks; the day's answer lasts until the next day", () => {
+  const answer = (ruleId: string, yes = true) =>
     ({
-      type: "setRenewalEffect",
+      type: "answerRenewal",
       participantId: "a",
-      effectId,
-      on,
+      ruleId,
+      yes,
     }) as const;
-  const web = effect("ability:cien:siec_mysli");
-  const bubble = effect("ability:woda:banka");
-  const cake = effect("recipe:gotowanie_pyszny_czekoladowy_tort");
-  const storm = effect("ability:powietrze:furia_burzy");
-  assert.deepEqual(parseAction(web), web);
-  assert.equal(parseAction(effect("ability:cien:nie_ma")), null);
-  // Counted by itself: nothing to switch.
-  assert.equal(parseAction(effect("talent:wojownik:15:zapas_gniewu")), null);
-  assert.ok(isAllowed(web, { isGm: false, ownIds: ["a"] }));
-  assert.ok(!isAllowed(web, { isGm: false, ownIds: ["b"] }));
+  const appetite = "ability:pandareni:wielki_apetyt";
+  const heart = "ability:mistrzostwo_cieni:mroczne_serce";
+  assert.deepEqual(parseAction(answer(appetite)), answer(appetite));
+  assert.equal(parseAction(answer("ability:cien:nie_ma")), null);
+  // Counted by itself: nothing to answer.
+  assert.equal(parseAction(answer("talent:wojownik:15:zapas_gniewu")), null);
+  assert.ok(isAllowed(answer(heart), { isGm: false, ownIds: ["a"] }));
+  assert.ok(!isAllowed(answer(heart), { isGm: false, ownIds: ["b"] }));
 
-  const on = run(party, web, bubble, cake, storm, { type: "startCombat" });
-  assert.deepEqual(of(on, "a").renewal?.on, [
-    { id: web.effectId },
-    { id: bubble.effectId },
-    { id: cake.effectId },
-    { id: storm.effectId, left: 3 },
-  ]);
-  const after = run(on, { type: "endCombat" });
-  assert.deepEqual(of(after, "a").renewal, {
-    on: [{ id: bubble.effectId }, { id: cake.effectId }],
+  const asked = run(
+    party,
+    { type: "startCombat" },
+    {
+      type: "renewalCounted",
+      participantId: "a",
+      renewal: { started: true, round: 1, owed: { [appetite]: 1, [heart]: 1 } },
+    },
+  );
+  // The screen closes before the API has paid: the action itself clears what was owed.
+  const answered = run(asked, answer(heart), answer(appetite));
+  assert.deepEqual(of(answered, "a").renewal, {
+    started: true,
+    round: 1,
+    answers: { [appetite]: true },
   });
+  const after = run(answered, { type: "endCombat" });
+  assert.deepEqual(of(after, "a").renewal, { answers: { [appetite]: true } });
   const morning = run(after, {
     type: "timePassed",
     minutes: 480,
     newDay: true,
     at: 1,
   });
-  assert.deepEqual(of(morning, "a").renewal, { on: [{ id: bubble.effectId }] });
+  assert.equal(of(morning, "a").renewal, undefined);
   assert.equal(morning.clock, 480);
-  assert.equal(
-    of(run(morning, effect(bubble.effectId, false)), "a").renewal,
-    undefined,
-  );
 });
 
 test("a corrected round neither repeats the turn being played nor skips the next", () => {

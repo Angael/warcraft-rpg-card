@@ -8,16 +8,15 @@ import {
   answerStep,
   fightEndValues,
   fightStartStep,
+  openQuestions,
   parseTimePassed,
   renewalFacts,
   timePassedValues,
   turnEndStep,
-  turnLines,
   turnStartStep,
 } from "./renewal.ts";
-import { RENEWAL_RULES } from "./renewalRules.ts";
 import { type ResourceLimits, isRagePool } from "./resources.ts";
-import type { Participant, RenewalState } from "./state.ts";
+import type { Participant } from "./state.ts";
 
 const limits = { health: 20, energy: 15, stamina: 100, preparationPoints: 4 };
 const resting = {
@@ -37,9 +36,9 @@ const rest = (
   character: unknown,
   max: ResourceLimits | null,
   elapsed: Elapsed,
-) => timePassedValues({}, facts(character, max), elapsed);
+) => timePassedValues(facts(character, max), elapsed);
 
-/** A character with this much, and the renewal it has switched on. */
+/** A character with this much, owning these entries. */
 const pool = (
   resources: Record<string, unknown>,
   ids: string[] = [],
@@ -50,30 +49,20 @@ const pool = (
     { ...limits, ...max },
     ids,
   );
-const marked = (...ids: string[]): RenewalState => ({
-  on: ids.map((id) => {
-    const times = RENEWAL_RULES.find((rule) => rule.id === id)?.times;
-    return { id, ...(times ? { left: times } : {}) };
-  }),
-});
-type Subject = Pick<Participant, "renewal" | "turnRenewal">;
+type Subject = Pick<Participant, "renewal">;
 const startValues = (subject: Subject, f: RenewalFacts) =>
   turnStartStep(subject, f, 1).values;
 const endValues = (subject: Subject, f: RenewalFacts) =>
   turnEndStep(subject, f).values;
 
-const WEB = "ability:cien:siec_mysli";
-const PORTAL = "ability:ksiega_mocy_tajemnych:portal";
 const FORM = "ability:cien:forma_cienia";
-const VOID = "ability:cien:forma_cienia#pustka";
-const ADRENALINE = "ability:walka:naplyw_adrenaliny";
-const FRENZY = "pathOption:wojownik:berserker:23:niepohamowany_szal";
+const HEART = "ability:mistrzostwo_cieni:mroczne_serce";
+const ALONE = "talent:czarnoksieznik:5:potega_samotnosci";
 const APPETITE = "ability:pandareni:wielki_apetyt";
-const CAKE = "recipe:gotowanie_pyszny_czekoladowy_tort";
+const GODDESS =
+  "pathOption:lowca:wybraniec_dzikich_ostepow:6:blogoslawienstwo_bogini";
 const STUBBORN = "ability:plemiona_trolli_trolle_drakkari:upor_polnocy";
 const GNIEW = "ability:furia:gniew";
-const AMPLIFIER =
-  "recipe:suplement_magicznych_wynalazkow:arkano_amplifikator_m4n4";
 
 test("starting a turn gives one energy or rage without reducing an above-cap value", () => {
   const start = (character: unknown, max: ResourceLimits | null) =>
@@ -157,84 +146,6 @@ test("the Drakkari gain one more only at a third of their health", () => {
   assert.deepEqual(startValues({}, eighteen), { energy: 5 });
 });
 
-test("blocks stop the natural point, the whole turn start, or every gain", () => {
-  const plus = ADRENALINE;
-  assert.deepEqual(startValues({ renewal: marked(WEB) }, pool({})), {});
-  assert.deepEqual(startValues({ renewal: marked(WEB, plus) }, pool({})), {
-    energy: 5,
-  });
-  assert.deepEqual(startValues({ renewal: marked(FORM, plus) }, pool({})), {});
-  const totem = "ability:woda:totem_przeplywu_many";
-  assert.deepEqual(endValues({ renewal: marked(FORM, totem) }, pool({})), {
-    energy: 4,
-  });
-  assert.deepEqual(endValues({ renewal: marked(PORTAL, totem) }, pool({})), {});
-  // A block of Energia does not touch a second pool of Gniew, and stops Gniew that replaced Energia.
-  const both = pool({ other: { name: "Gniew", current: 0 } }, [GNIEW], {
-    other: 6,
-  });
-  assert.deepEqual(startValues({ renewal: marked(WEB) }, both), { other: 1 });
-  const warrior = pool({ energyName: "Gniew" });
-  assert.deepEqual(startValues({ renewal: marked(WEB) }, warrior), {});
-});
-
-test("an upkeep takes points down to zero, and the void form then takes health", () => {
-  const aura = marked("ability:ksiega_magii_chaosu:aura_plomieni");
-  assert.deepEqual(startValues({ renewal: aura }, pool({})), {});
-  assert.deepEqual(
-    startValues(
-      { renewal: marked("ability:powietrze:burza_z_piorunami") },
-      pool({ energy: 1 }),
-    ),
-    { energy: 0 },
-  );
-  assert.deepEqual(startValues({ renewal: marked(VOID) }, pool({})), {
-    energy: 2,
-  });
-  assert.deepEqual(
-    startValues({ renewal: marked(VOID) }, pool({ energy: 0 })),
-    { health: 19 },
-  );
-});
-
-test("doublings come last and touch only their own source", () => {
-  const rage = pool({ energyName: "Gniew", health: 1 }, [STUBBORN]);
-  assert.deepEqual(startValues({ renewal: marked(FRENZY) }, rage), {
-    energy: 7,
-  });
-  assert.deepEqual(
-    startValues({ renewal: marked(AMPLIFIER, ADRENALINE) }, pool({})),
-    { energy: 8 },
-  );
-  assert.deepEqual(
-    startValues({ renewal: marked(`${AMPLIFIER}#ladunki`) }, pool({})),
-    { energy: 5 },
-  );
-});
-
-test("a timed effect works its number of turns and goes out by itself", () => {
-  let subject: Subject = { renewal: marked(ADRENALINE) };
-  const seen: (number | undefined)[] = [];
-  for (let round = 1; round <= 4; round++) {
-    const step = turnStartStep(subject, pool({}), round);
-    seen.push(step.values.energy);
-    subject = turnEndStep(step, pool({}));
-  }
-  assert.deepEqual(seen, [6, 6, 6, 4]);
-  assert.equal(subject.renewal?.on, undefined);
-});
-
-test("bonuses for the first turns wait for a pool that is not full", () => {
-  let subject: Subject = { renewal: marked(CAKE) };
-  const seen: (number | undefined)[] = [];
-  for (const [index, energy] of [15, 3, 3, 3, 3].entries()) {
-    const step = turnStartStep(subject, pool({ energy }), index + 1);
-    seen.push(step.values.energy);
-    subject = step;
-  }
-  assert.deepEqual(seen, [undefined, 5, 5, 5, 4]);
-});
-
 test("an unanswered question owes its turns, and a yes pays them once", () => {
   const panda = pool({}, [APPETITE]);
   const first = turnStartStep({}, panda, 1);
@@ -255,33 +166,79 @@ test("an unanswered question owes its turns, and a yes pays them once", () => {
   assert.deepEqual(turnStartStep(no, panda, 3).values, { energy: 4 });
 });
 
-test("a number typed by hand replaces the main pool's turn start and nothing else", () => {
-  const subject = { turnRenewal: 2, renewal: marked(WEB, ADRENALINE) };
-  assert.deepEqual(turnLines("start", subject, pool({})), [
-    { id: "manual", field: "energy", amount: 2 },
-  ]);
-  assert.deepEqual(startValues({ turnRenewal: 0 }, pool({})), {});
+test("the day's answer shapes every later turn and is not asked again", () => {
+  const hunter = pool({}, [GODDESS]);
+  assert.deepEqual(
+    openQuestions({}, hunter).map(({ id }) => id),
+    [GODDESS],
+  );
+  const { values, renewal } = answerStep({}, hunter, GODDESS, true);
+  assert.deepEqual(values, {});
+  assert.deepEqual(renewal, { answers: { [GODDESS]: true } });
+  assert.deepEqual(openQuestions({ renewal }, hunter), []);
+  assert.deepEqual(startValues({ renewal }, hunter), { energy: 5 });
 });
 
-test("a rest respects effects that stop or multiply it", () => {
-  const hour = { minutes: 60, newDay: true };
-  const tired = pool({ stamina: 9, preparationPoints: 0 });
-  const after = (id: string) =>
-    timePassedValues({ renewal: marked(id) }, tired, hour);
-  assert.deepEqual(after("ability:woda:banka"), {
-    stamina: 69,
-    preparationPoints: 4,
-  });
+test("a turn's question comes with every turn, pays its answer once and joins what the turn gave", () => {
+  const rogue = pool({}, [HEART]);
+  assert.deepEqual(openQuestions({}, rogue), []);
+  const first = turnStartStep({}, rogue, 1);
+  assert.deepEqual(first.values, { energy: 4 });
   assert.deepEqual(
-    after("ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz"),
-    {
-      energy: 15,
-    },
+    openQuestions(first, rogue).map(({ id }) => id),
+    [HEART],
   );
-  assert.equal(
-    after("pathOption:kaplan:kaplan_uczty:1:blogoslawiony_posilek").stamina,
-    100,
-  );
+  const renewed = pool({ energy: 4 }, [HEART]);
+  const yes = answerStep(first, renewed, HEART, true);
+  assert.deepEqual(yes.values, { energy: 5 });
+  assert.deepEqual(yes.renewal, { round: 1, gained: { energy: 2 } });
+  assert.deepEqual(answerStep(yes, renewed, HEART, true).values, {});
+  assert.deepEqual(answerStep(first, renewed, HEART, false).values, {});
+  assert.deepEqual(turnStartStep(yes, renewed, 2).renewal.owed, { [HEART]: 1 });
+});
+
+test("a turn's question is left out when the certain point fills the pool", () => {
+  const rogue = pool({ energy: 14 }, [HEART]);
+  assert.equal(turnStartStep({}, rogue, 1).renewal.owed, undefined);
+});
+
+test("Forma Cienia holds the natural point until the player says they are not in it", () => {
+  const priest = pool({}, [FORM]);
+  const start = turnStartStep({}, priest, 1);
+  assert.deepEqual(start.values, {});
+  assert.deepEqual(answerStep(start, priest, FORM, true).values, {});
+  assert.deepEqual(answerStep(start, priest, FORM, false).values, {
+    energy: 4,
+  });
+  // A second pool is not held, and Gniew that replaced Energia is.
+  const both = pool({ other: { name: "Gniew", current: 0 } }, [FORM, GNIEW], {
+    other: 6,
+  });
+  assert.deepEqual(startValues({}, both), { other: 1 });
+  assert.deepEqual(startValues({}, pool({ energyName: "Gniew" }, [FORM])), {});
+});
+
+test("once an answer fills the pool, the turn's other question is dropped", () => {
+  const priest = pool({ energy: 14 }, [FORM, HEART]);
+  const start = turnStartStep({}, priest, 1);
+  assert.deepEqual(start.renewal.owed, { [FORM]: 1, [HEART]: 1 });
+  const paid = answerStep(start, priest, FORM, false);
+  assert.deepEqual(paid.values, { energy: 15 });
+  assert.equal(paid.renewal.owed, undefined);
+});
+
+test("a question of the turn's end waits after the turn has passed on", () => {
+  const warlock = pool({}, [ALONE]);
+  const start = turnStartStep({}, warlock, 1);
+  assert.equal(start.renewal.owed, undefined);
+  const end = turnEndStep(start, warlock);
+  assert.deepEqual(end.renewal.owed, { [ALONE]: 1 });
+  // "No Demon" is the answer that gives.
+  assert.deepEqual(answerStep(end, warlock, ALONE, false), {
+    values: { energy: 4 },
+    renewal: { round: 1 },
+  });
+  assert.deepEqual(answerStep(end, warlock, ALONE, true).values, {});
 });
 
 test("short rests add up to the health and triumph of a long one", () => {
@@ -291,7 +248,7 @@ test("short rests add up to the health and triumph of a long one", () => {
     { other: 9 },
   );
   const minutes = (count: number, clock: number) =>
-    timePassedValues({}, warrior, { minutes: count, newDay: false }, clock);
+    timePassedValues(warrior, { minutes: count, newDay: false }, clock);
   assert.equal(minutes(20, 0).other, undefined);
   assert.equal(minutes(20, 20).other, 1);
   assert.equal(minutes(60, 6 * 60).health, undefined);
@@ -302,7 +259,7 @@ test("a new session alone brings back destiny", () => {
   const spent = pool({ destinyPoints: 0 }, [], { destinyPoints: 3 });
   const elapsed = { minutes: 0, newDay: false, newSession: true };
   assert.deepEqual(parseTimePassed(elapsed), elapsed);
-  assert.deepEqual(timePassedValues({}, spent, elapsed), { destinyPoints: 3 });
+  assert.deepEqual(timePassedValues(spent, elapsed), { destinyPoints: 3 });
 });
 
 test("ending a fight clears positive rage and leaves normal energy alone", () => {

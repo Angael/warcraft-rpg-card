@@ -10,20 +10,10 @@ import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { classResourceAsOther } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
-import {
-  type Elapsed,
-  type Participant,
-  timePassedValues,
-} from "@wrpg/campaign";
+import { type Elapsed, timePassedValues } from "@wrpg/campaign";
 import { sheetRenewalOf } from "./ownRenewal";
 import { type ResourceSnapshot, renewalOf } from "./renewal";
 import { announceRenewal } from "./renewalStore";
-
-/** What the campaign knows about the character: the effects on it and the time that has already passed. */
-export interface RestContext {
-  participant?: Pick<Participant, "renewal">;
-  clock?: number;
-}
 
 /** Current and maximum of every pool, as the sidebar shows them. */
 export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
@@ -48,14 +38,13 @@ export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
   };
 };
 
-/** The character after `elapsed` of rest, by the campaign rules. */
+/** The character after `elapsed` of rest, by the campaign rules. `clock`: the campaign's minutes before it. */
 export const withTimePassed = (
   character: Character,
   elapsed: Elapsed,
-  { participant = {}, clock }: RestContext = {},
+  clock?: number,
 ): Character => {
   const values = timePassedValues(
-    participant,
     sheetRenewalOf(character).facts,
     elapsed,
     clock,
@@ -66,12 +55,9 @@ export const withTimePassed = (
 };
 
 /** Passes time on the open sheet and shows it. False when nothing needed renewing. */
-export const passTimeOnSheet = (
-  elapsed: Elapsed,
-  context?: RestContext,
-): boolean => {
+export const passTimeOnSheet = (elapsed: Elapsed, clock?: number): boolean => {
   const { character, replaceCharacter } = useCharacterStore.getState();
-  const next = withTimePassed(character, elapsed, context);
+  const next = withTimePassed(character, elapsed, clock);
   const renewal = renewalOf(
     resourceSnapshotOf(character),
     resourceSnapshotOf(next),

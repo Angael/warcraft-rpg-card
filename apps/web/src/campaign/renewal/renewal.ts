@@ -37,7 +37,7 @@ export type RenewalReason =
   | { kind: "fightStart" }
   | { kind: "turn" }
   | { kind: "turnEnd" }
-  /** The player answered a question late: the turns before got what they were owed. */
+  /** The player answered a question: the turn got what it was owed. */
   | { kind: "answer" }
   | ({ kind: "time" } & Elapsed)
   | { kind: "fightEnd" }
@@ -106,10 +106,17 @@ export const renewalDirection = ({
       ? "drop"
       : "mixed";
 
-const answersOf = ({ participants }: CampaignState, participantId: string) =>
-  JSON.stringify(
-    participants.find(({ id }) => id === participantId)?.renewal?.answers ?? {},
-  );
+/** A question that waited is gone: its points come with the next save. */
+const hasAnswered = (
+  previous: CampaignState,
+  next: CampaignState,
+  participantId: string,
+) => {
+  const owedIn = ({ participants }: CampaignState) =>
+    participants.find(({ id }) => id === participantId)?.renewal?.owed ?? {};
+  const left = owedIn(next);
+  return Object.keys(owedIn(previous)).some((ruleId) => !left[ruleId]);
+};
 
 /** Why the live campaign changed for this character; empty when nothing in it explains a renewal. */
 export const renewalReasonsOf = (
@@ -138,7 +145,7 @@ export const renewalReasonsOf = (
     reasons.push({ kind: "turnEnd" });
   if (startedTurn(previous, next) === participantId)
     reasons.push({ kind: "turn" });
-  if (answersOf(previous, participantId) !== answersOf(next, participantId))
+  if (hasAnswered(previous, next, participantId))
     reasons.push({ kind: "answer" });
   return reasons;
 };
@@ -224,7 +231,7 @@ export const reasonLabel = (reason: RenewalReason): string => {
     case "turnEnd":
       return "Koniec twojej tury";
     case "answer":
-      return "Za minione tury";
+      return "Twoja odpowiedź";
     case "time":
       return elapsedLabel(reason);
     case "fightEnd":

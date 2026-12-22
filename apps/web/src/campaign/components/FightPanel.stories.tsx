@@ -3,7 +3,6 @@ import {
   MOCK_CHARACTER_ID,
   MOCK_CHARACTER_PARTICIPANT,
   MOCK_NPC,
-  MOCK_RENEWAL,
   mockCampaign,
 } from "../mockCampaign";
 import { FightPanelView } from "./FightPanel";
@@ -14,8 +13,6 @@ const meta = {
   args: {
     view: mockCampaign(MOCK_CHARACTER_ID),
     me: MOCK_CHARACTER_PARTICIPANT,
-    renewal: MOCK_RENEWAL,
-    onRenewal: () => {},
     onSend: async () => true,
   },
 } satisfies Meta<typeof FightPanelView>;
@@ -37,23 +34,6 @@ export const BetweenFights: Story = {
         ...mockCampaign(MOCK_NPC.id).state,
         combat: null,
         rolling: true,
-      },
-    },
-  },
-};
-
-/** Two effects at work, one of them stops the natural point; no statuses, so the row stands alone. */
-export const RenewalChanged: Story = {
-  args: {
-    me: {
-      ...MOCK_CHARACTER_PARTICIPANT,
-      statuses: [],
-      ended: [],
-      renewal: {
-        on: [
-          { id: "ability:cien:siec_mysli" },
-          { id: "ability:walka:naplyw_adrenaliny", left: 2 },
-        ],
       },
     },
   },

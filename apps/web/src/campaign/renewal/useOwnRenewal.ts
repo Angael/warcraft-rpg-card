@@ -1,8 +1,7 @@
 /**
- * Why: the open character's renewal together with what its campaign remembers about it (effects, answers, a number
- * typed by hand), for every place on the sheet that shows or changes it. Without a campaign there is nothing to
- * remember, so `participant` is null and the sheet only explains the rules.
- * Use in: the sidebar's resources, FightPanel and RenewalQuestion. Keep out: drawing.
+ * Why: the open character's renewal together with what its campaign remembers about it (answers, turns owed, what this
+ * turn has already given). Without a campaign there is nothing to remember, so `participant` is null.
+ * Use in: the sidebar's resources and RenewalQuestion. Keep out: drawing.
  */
 import { sendCampaignAction } from "@/campaign/campaignStore";
 import { useOwnCampaign } from "@/campaign/ownCampaign";
@@ -35,12 +34,7 @@ export const useOwnRenewal = (): OwnRenewal => {
   };
 };
 
-export const isFighting = (
-  state: CampaignState | null,
-  participant: Participant | null,
-) => !!state?.combat && !!participant?.inCombat;
-
-/** A question worth stopping the player for: a fight is on or about to start, and a rule of theirs waits for it. */
+/** The question to stop the player for, only around a fight their character is in. */
 export const questionNow = ({
   sheet,
   participant,

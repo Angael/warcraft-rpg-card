@@ -1,19 +1,11 @@
 import { renewalIdsOf } from "@/domain/save/ownedEntries";
-/** What the sheet says about renewal: owned rules by path, variant and choice, and pools without a place. */
+/** What the sheet says about renewal: owned rules by path and choice, and what the questions ask. */
 import { characterFromSave, toSave } from "@/domain/save/saveV2";
 import { type Character, createDefaultCharacter } from "@/types/character";
-import { RENEWAL_RULES, turnLines } from "@wrpg/campaign";
+import { RENEWAL_RULES } from "@wrpg/campaign";
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
-import {
-  ENERGY_BESIDE_RAGE,
-  RAGE_BESIDE_ENERGY,
-  RENEWAL_QUESTIONS,
-  offeredEffects,
-  renewalName,
-  renewalQuote,
-  sheetRenewalOf,
-} from "./ownRenewal";
+import { RENEWAL_QUESTIONS, sheetRenewalOf } from "./ownRenewal";
 
 const buy = (abilityId: string) => ({
   abilityId,
@@ -52,11 +44,10 @@ describe("sheetRenewalOf", () => {
           ...more,
         ]),
       );
-    const { facts, names, missingPools } = knight();
+    const { facts, names } = knight();
     expect(facts.pools).toEqual({ energy: "energy", runic: "other" });
     expect(facts.limits?.other).toBe(6);
     expect(names.other).toBe("Moc Runiczna");
-    expect(missingPools).toEqual([]);
     expect(
       knight("ability:czarna_ksiega_smierci:runy_smierci").facts.limits?.other,
     ).toBe(10);
@@ -78,68 +69,32 @@ describe("sheetRenewalOf", () => {
     expect(cultist("woda")).toContain(`${id}#woda`);
     expect(cultist("ogien")).not.toContain(`${id}#woda`);
   });
-
-  it("points out a second pool that has no place on the sheet", () => {
-    const resources = {
-      ...createDefaultCharacter().resources,
-      energyName: "Energia",
-    };
-    const rogue = (other = resources.other) =>
-      sheetRenewalOf(
-        character(
-          { classId: "class:lotr", resources: { ...resources, other } },
-          [RAGE_BESIDE_ENERGY[0]],
-        ),
-      );
-    expect(rogue().missingPools).toEqual(["Gniew"]);
-    const kept = rogue({ name: "Gniew", current: 1, max: 6 });
-    expect(kept.missingPools).toEqual([]);
-    expect(turnLines("start", {}, kept.facts)).toHaveLength(2);
-  });
 });
 
-describe("texts", () => {
-  const ids = new Set([...HANDBOOK_ENTRIES].map(({ id }) => id));
-
-  it("ask something for every rule that asks", () => {
+describe("questions", () => {
+  it("are worded for every rule that asks, under the handbook's name", () => {
     expect(Object.keys(RENEWAL_QUESTIONS)).toEqual(
-      RENEWAL_RULES.filter(({ use }) => use === "ask").map(({ id }) => id),
+      RENEWAL_RULES.filter(({ use }) => use !== "auto").map(({ id }) => id),
     );
-  });
-
-  it("quote the handbook for every rule the player switches or answers", () => {
-    const silent = RENEWAL_RULES.filter(
-      ({ use, id }) => use !== "auto" && !renewalQuote(id),
-    );
-    expect(silent.map(({ id }) => id)).toEqual([]);
-  });
-
-  it("ask so that a yes is what the handbook wants", () => {
-    const id = "ability:pandareni:wielki_apetyt";
-    expect(renewalQuote(id)).toContain("jeśli nie jesteś głodny");
-    expect(RENEWAL_QUESTIONS[id]?.yes).toBe("Tak, najedzona");
-  });
-
-  it("give every offered effect its own name", () => {
-    const names = RENEWAL_RULES.filter(({ anyone }) => anyone).map(({ id }) =>
-      renewalName(id),
-    );
-    expect(new Set(names).size).toBe(names.length);
-  });
-
-  it("know the entries that bring a second pool", () => {
+    const ids = new Set([...HANDBOOK_ENTRIES].map(({ id }) => id));
     expect(
-      [...ENERGY_BESIDE_RAGE, ...RAGE_BESIDE_ENERGY].filter(
-        (id) => !ids.has(id),
-      ),
+      RENEWAL_RULES.filter(({ id }) => !ids.has(id.split("#")[0] as string)),
     ).toEqual([]);
   });
 
-  it("offer others' effects to everybody and own ones only to the owner", () => {
-    const { own, shared } = offeredEffects(
-      sheetRenewalOf(character({}, ["ability:cien:siec_mysli"])).facts,
-    );
-    expect(own.map(({ id }) => id)).toEqual(["ability:cien:siec_mysli"]);
-    expect(shared.every(({ anyone }) => anyone)).toBe(true);
+  // The answer that pays is typed in RENEWAL_RULES; the handbook's sentence decides which one it is.
+  it.each([
+    ["ability:pandareni:wielki_apetyt", "jeśli nie jesteś głodny"],
+    ["talent:czarnoksieznik:5:potega_samotnosci", "nie kontrolujesz żadnego"],
+    ["ability:cien:forma_cienia", "wstrzymuje regenerację Energii na początku"],
+    ["ability:mistrzostwo_cieni:mroczne_serce", "rozpoczyna turę w Ukryciu"],
+    ["pathOption:lotr:blazen:1:jazda_na_monocyklu", "na koniec każdej tury"],
+    [
+      "pathOption:lowca:wybraniec_dzikich_ostepow:6:blogoslawienstwo_bogini",
+      "na początku każdej tury regenerujesz dodatkowy 1",
+    ],
+  ])("%s asks about what the handbook says", (id, sentence) => {
+    const entry = [...HANDBOOK_ENTRIES].find((e) => e.id === id);
+    expect(JSON.stringify(entry)).toContain(sentence);
   });
 });

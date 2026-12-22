@@ -7,10 +7,10 @@
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { progressionOf } from "@/domain/engine/progression";
 import type { Character } from "@/types/character";
-import { POOL_IDS, RENEWAL_RULES } from "@wrpg/campaign";
+import { RENEWAL_IDS } from "@wrpg/campaign";
 
-/** A picked option of an entry is "<entry id>#<option id>", like the variants in RENEWAL_RULES. */
-export const ownedEntryIds = (character: Character): Set<string> => {
+/** A picked option of an entry is "<entry id>#<option id>", as in RENEWAL_RULES. */
+const ownedEntryIds = (character: Character): Set<string> => {
   const owned = new Set([
     ...Object.keys(deriveCharacter(character).abilities),
     ...progressionOf(character).granted.map(({ entryId }) => entryId),
@@ -22,18 +22,8 @@ export const ownedEntryIds = (character: Character): Set<string> => {
   return owned;
 };
 
-const KNOWN_IDS = [
-  ...new Set([
-    ...RENEWAL_RULES.flatMap(({ id, use, ownedWith }) =>
-      // The app offers a mark by its entry; only the counted rules need the picked variant.
-      use === "auto" ? [id] : [ownedWith ?? id],
-    ),
-    ...POOL_IDS,
-  ]),
-].sort();
-
 /** The owned entries that the counting of renewal asks about, in a stable order. */
 export const renewalIdsOf = (character: Character): string[] => {
   const owned = ownedEntryIds(character);
-  return KNOWN_IDS.filter((id) => owned.has(id));
+  return RENEWAL_IDS.filter((id) => owned.has(id));
 };
