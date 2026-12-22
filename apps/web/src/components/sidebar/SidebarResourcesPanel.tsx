@@ -13,10 +13,12 @@ import {
   mainPoolKey,
   resourceKeyOf,
 } from "@/components/shared/resourceVisuals";
+import { restingValue } from "@/domain/character/secondPool";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { classResourceAsOther } from "@/domain/save/saveV2";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { poolHints } from "@/lib/poolHints";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import {
@@ -227,14 +229,22 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
 
   const otherConfigured = other.name.trim().length > 0 && other.max > 0;
   const isGniew = mainPoolKey(energyName) === "rage";
-  const energyTooltip = isGniew
-    ? `${GAME_TOOLTIPS.energia}\n\n${GAME_TOOLTIPS.gniew}`
-    : GAME_TOOLTIPS.energia;
+  const hints = poolHints(character);
+  const secondPool = character.resources.secondPool &&
+    derived.resources.secondPool && {
+      name: derived.resources.secondPool.name,
+      current: character.resources.secondPool.current,
+      max: derived.resources.secondPool.max,
+    };
   const deathThreshold = Math.floor(10 + health.max / 2);
 
   const handleResourcesReset = () => {
     updateResource("health", { current: health.max });
     updateResource("energy", { current: isGniew ? 0 : energy.max });
+    if (secondPool)
+      updateResource("secondPool", {
+        current: restingValue(secondPool.name, secondPool.max),
+      });
     updateResource("stamina", { current: stamina.max });
     if (otherConfigured) {
       updateOtherResource({ current: other.max });
@@ -318,7 +328,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         <SidebarResourceSlider
           label={energyName.trim() || "Energia"}
           pool="energy"
-          tooltip={energyTooltip}
+          tooltip={hints.main}
           value={energy.current}
           max={energy.max}
           resource={mainPoolKey(energyName)}
@@ -328,6 +338,22 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             updateResource("energy", { current: value });
           }}
         />
+
+        {secondPool ? (
+          <SidebarResourceSlider
+            label={secondPool.name}
+            pool="secondPool"
+            tooltip={hints.second}
+            value={secondPool.current}
+            max={secondPool.max}
+            resource={mainPoolKey(secondPool.name)}
+            added={added("secondPool")}
+            onChange={(value) => {
+              if (value > secondPool.current) onRaise("secondPool");
+              updateResource("secondPool", { current: value });
+            }}
+          />
+        ) : null}
 
         <SidebarResourceSlider
           label="Kondycja"

@@ -23,6 +23,14 @@ export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
   return {
     health: { current: own.health.current, max: resources.health.max },
     energy: { current: own.energy.current, max: resources.energy.max },
+    ...(own.secondPool && resources.secondPool
+      ? {
+          secondPool: {
+            current: own.secondPool.current,
+            max: resources.secondPool.max,
+          },
+        }
+      : {}),
     stamina: { current: own.stamina.current, max: resources.stamina.max },
     ...(other.name.trim() && other.max > 0
       ? { other: { current: other.current, max: other.max } }

@@ -98,6 +98,17 @@ export function ResourceStrip() {
       resource: mainPoolKey(energyName),
       ...energy,
     },
+    ...(resources.secondPool && derived.resources.secondPool
+      ? [
+          {
+            key: "secondPool" as const,
+            label: derived.resources.secondPool.name,
+            resource: mainPoolKey(derived.resources.secondPool.name),
+            current: resources.secondPool.current,
+            max: derived.resources.secondPool.max,
+          },
+        ]
+      : []),
     {
       key: "stamina",
       label: "Kondycja",
@@ -118,6 +129,7 @@ export function ResourceStrip() {
     <div className={classes.strip}>
       <PlainButton
         className={classes.meters}
+        data-crowded={meters.length > 4 || undefined}
         onClick={() => setSheetOpen(true)}
         aria-label="Zasoby i notatki: otwórz panel"
       >

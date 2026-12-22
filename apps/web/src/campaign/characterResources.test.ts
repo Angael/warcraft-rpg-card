@@ -3,6 +3,7 @@ import {
   parseStoredCharacterAsync,
   toPersistedCharacter,
 } from "@/domain/save/persist";
+import { bothPools } from "@/test/bothPools";
 import {
   type RenewalFacts,
   fightEndValues,
@@ -71,4 +72,22 @@ it.each([
   const full = factsOf(max);
   expect(turnStartStep({}, full, 1).values.energy).toBeUndefined();
   expect(fightEndValues(full).energy).toBe(pool === "Gniew" ? 0 : undefined);
+});
+
+it.each([
+  ["a warrior", "pathOption:wojownik:rycerz:1:swiety_wojownik", 1],
+  ["a rogue with Temperament", "ability:ksiega_pojedynkow:temperament", 0],
+  ["a rogue with Zasoby Mórz", "ability:ksiega_harpunnika:zasoby_morz", 1],
+] as const)("renews both pools of %s", (_, entryId, secondGain) => {
+  const character = bothPools(entryId);
+  const keys = combatResources(character).map(({ key }) => key);
+  expect(keys.slice(1, 3)).toEqual(["energy", "secondPool"]);
+  const edited = withResourceValues(character, { energy: 1, secondPool: 2 });
+  const envelope = toPersistedCharacter(edited);
+  const saved = savedRenewalFacts(envelope.character, envelope) as RenewalFacts;
+  expect(saved).toEqual(sheetRenewalOf(edited).facts);
+  expect(turnStartStep({}, saved, 1).values).toEqual({
+    energy: 2,
+    ...(secondGain ? { secondPool: 2 + secondGain } : {}),
+  });
 });

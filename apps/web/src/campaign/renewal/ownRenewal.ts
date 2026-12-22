@@ -60,12 +60,14 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
         ...resources,
         health: resources.health.current,
         energy: resources.energy.current,
+        secondPool: resources.secondPool?.current,
         stamina: resources.stamina.current,
       },
     },
     {
       health: resources.health.max,
       energy: resources.energy.max,
+      ...(resources.secondPool ? { secondPool: resources.secondPool.max } : {}),
       stamina: resources.stamina.max,
       preparationPoints: resources.maxPreparationPoints,
       destinyPoints: resources.maxDestinyPoints,
@@ -78,6 +80,7 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
     names: {
       health: "Zdrowie",
       energy: resources.energyName.trim() || "Energia",
+      secondPool: resources.secondPool?.name ?? "",
       stamina: "Kondycja",
       other: extraName || "Dodatkowy zasób",
       destinyPoints: "Przeznaczenie",

@@ -789,3 +789,61 @@ test("the app counts a character's own rules and answers on its save, each turn 
   );
   expect(after?.renewal).toEqual({ answers: { [apetyt]: true } });
 });
+
+test("both pools of a character renew on its save, and the GM edits each", async () => {
+  const { gm, ala, sali, dalinar, id } = await table();
+  await ala.request("characters/sali", "PUT", {
+    character: {
+      name: "Sali",
+      schemaVersion: 8,
+      resources: {
+        health: 9,
+        energy: 0,
+        energyName: "Gniew",
+        secondPool: 2,
+        other: { name: "Triumf", current: 1 },
+      },
+    },
+    meta: {
+      limits: {
+        health: 20,
+        energy: 10,
+        secondPool: 6,
+        stamina: 9,
+        preparationPoints: 2,
+        other: 3,
+      },
+      renewalIds: ["ability:furia:gniew", "ability:orez:triumf"],
+    },
+  });
+  const pools = async () => {
+    const { character } = (await (
+      await ala.request("characters/sali")
+    ).json()) as ResourceSaveResponse;
+    const { energy, secondPool, other } = character.resources as Record<
+      string,
+      unknown
+    >;
+    return { energy, secondPool, other };
+  };
+  const other = { name: "Triumf", current: 1 };
+
+  await gm.act(id, { type: "startCombat" });
+  await gm.act(id, { type: "setTurn", participantId: dalinar });
+  await gm.act(id, { type: "setTurn", participantId: sali });
+  expect(await pools()).toEqual({ energy: 1, secondPool: 3, other });
+
+  expect(
+    (
+      await gm.request(
+        `campaigns/${id}/characters/${sali}/resources`,
+        "PATCH",
+        { secondPool: 5 },
+      )
+    ).status,
+  ).toBe(200);
+  expect(await pools()).toEqual({ energy: 1, secondPool: 5, other });
+
+  await gm.act(id, { type: "endCombat" });
+  expect(await pools()).toEqual({ energy: 0, secondPool: 5, other });
+});

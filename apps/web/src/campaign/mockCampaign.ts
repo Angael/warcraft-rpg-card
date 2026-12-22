@@ -90,6 +90,7 @@ export const mockRenewal = (...ids: string[]): SheetRenewal => ({
   names: {
     health: "Zdrowie",
     energy: "Energia",
+    secondPool: "Gniew",
     stamina: "Kondycja",
     other: "Dodatkowy zasób",
     destinyPoints: "Przeznaczenie",

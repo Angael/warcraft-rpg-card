@@ -52,6 +52,8 @@ import {
   updateTrackedResource,
   updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
+import type { TrackedResourceKey } from "@/domain/character/mutations/resources";
+import { restingValue } from "@/domain/character/secondPool";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
@@ -148,7 +150,7 @@ interface CharacterState {
 
   // Resources
   updateResource: (
-    resource: "health" | "energy" | "stamina",
+    resource: TrackedResourceKey,
     updates: Partial<Resource>,
   ) => void;
   updatePreparationPoints: (points: number) => void;
@@ -358,7 +360,7 @@ export const useCharacterStore = create<CharacterState>()(
           deriveCharacter(get().character).characteristics[char].total,
 
         updateResource: (
-          resource: "health" | "energy" | "stamina",
+          resource: TrackedResourceKey,
           updates: Partial<Resource>,
         ) =>
           updateCharacter((character) =>
@@ -601,6 +603,17 @@ export const useCharacterStore = create<CharacterState>()(
                 ...derivedCharacter.resources.energy,
                 current: derivedCharacter.resources.energy.max,
               },
+              ...(derivedCharacter.resources.secondPool
+                ? {
+                    secondPool: {
+                      ...derivedCharacter.resources.secondPool,
+                      current: restingValue(
+                        derivedCharacter.resources.secondPool.name,
+                        derivedCharacter.resources.secondPool.max,
+                      ),
+                    },
+                  }
+                : {}),
               stamina: {
                 ...derivedCharacter.resources.stamina,
                 current: derivedCharacter.resources.stamina.max,
@@ -671,7 +684,7 @@ export const useCharacterStore = create<CharacterState>()(
                 console.error,
               );
             }
-            // A migrated cloud save is written back as v7 once its load ends, and so is one the campaign
+            // A migrated cloud save is written back as v8 once its load ends, and so is one the campaign
             // could not count renewal for.
             setCharacterImmediately(importedCharacter, {
               syncCloud: true,

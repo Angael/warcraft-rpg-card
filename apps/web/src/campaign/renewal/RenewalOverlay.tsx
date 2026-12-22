@@ -56,11 +56,15 @@ export function RenewalOverlay() {
   const energyName = useCharacterStore(
     ({ character }) => character.resources.energyName,
   );
+  const secondName = useCharacterStore(
+    ({ character }) => character.resources.secondPool?.name,
+  );
   const otherName = useCharacterStore(
     ({ character }) => character.resources.other.name,
   );
   const names = {
     energy: energyName.trim() || "Energia",
+    ...(secondName ? { secondPool: secondName } : {}),
     other: otherName.trim() || "Zasób klasy",
   };
 

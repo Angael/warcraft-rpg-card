@@ -52,8 +52,81 @@ const pool = (
 type Subject = Pick<Participant, "renewal">;
 const startValues = (subject: Subject, f: RenewalFacts) =>
   turnStartStep(subject, f, 1).values;
+/** Half an hour of rest, resources that fill by themselves left out. */
+const halfHour = (f: RenewalFacts) => {
+  const { stamina: _stamina, ...values } = timePassedValues(f, {
+    minutes: 30,
+    newDay: false,
+  });
+  return values;
+};
 const endValues = (subject: Subject, f: RenewalFacts) =>
   turnEndStep(subject, f).values;
+
+const TEMPERAMENT_MAX = { secondPool: 6 };
+
+test("both pools of a character renew by their own rules", () => {
+  const warrior = pool({ energyName: "Gniew", secondPool: 2 }, [], {
+    secondPool: 6,
+  });
+  assert.deepEqual(startValues({}, warrior), { energy: 4, secondPool: 3 });
+  assert.deepEqual(fightEndValues(warrior), { energy: 0 });
+  assert.deepEqual(halfHour(warrior), { energy: 0, secondPool: 6 });
+
+  // „Temperament” has no point at the turn's start; „Gniew” and „Zasoby Mórz” do.
+  const rogue = { energyName: "Energia", secondPool: 2 };
+  assert.deepEqual(startValues({}, pool(rogue, [], TEMPERAMENT_MAX)), {
+    energy: 4,
+  });
+  for (const id of [
+    "ability:furia:gniew",
+    "ability:ksiega_harpunnika:zasoby_morz",
+  ])
+    assert.deepEqual(startValues({}, pool(rogue, [id], TEMPERAMENT_MAX)), {
+      energy: 4,
+      secondPool: 3,
+    });
+  assert.deepEqual(fightEndValues(pool(rogue)), { secondPool: 0 });
+});
+
+test("the extra resource keeps its own rules beside both pools", () => {
+  const knight = pool(
+    {
+      energyName: "Gniew",
+      secondPool: 1,
+      other: { name: "Triumf", current: 1 },
+    },
+    ["ability:orez:triumf"],
+    { secondPool: 6, other: 3 },
+  );
+  assert.deepEqual(knight.pools, {
+    rage: "energy",
+    energy: "secondPool",
+    triumph: "other",
+  });
+  assert.deepEqual(halfHour(knight), { energy: 0, secondPool: 6, other: 2 });
+});
+
+test("a point of the main pool goes to one pool, a point of Energia to Energia", () => {
+  const warrior = (ids: string[]) =>
+    pool({ health: 5, energyName: "Gniew", secondPool: 1 }, ids, {
+      secondPool: 6,
+    });
+  assert.deepEqual(
+    startValues(
+      {},
+      warrior(["ability:plemiona_trolli_trolle_drakkari:upor_polnocy"]),
+    ),
+    { energy: 5, secondPool: 2 },
+  );
+  assert.deepEqual(
+    startValues(
+      { renewal: { answers: { "ability:pandareni:wielki_apetyt": true } } },
+      warrior(["ability:pandareni:wielki_apetyt"]),
+    ),
+    { energy: 4, secondPool: 3 },
+  );
+});
 
 const FORM = "ability:cien:forma_cienia";
 const HEART = "ability:mistrzostwo_cieni:mroczne_serce";

@@ -17,7 +17,7 @@ import type { Character } from "@/types/character";
 import type { Resource } from "@/types/schemas";
 import { produce } from "immer";
 
-type TrackedResourceKey = "health" | "energy" | "stamina";
+export type TrackedResourceKey = "health" | "energy" | "secondPool" | "stamina";
 
 export const updateTrackedResource = (
   character: Character,
@@ -28,7 +28,7 @@ export const updateTrackedResource = (
   const currentMax =
     updates.max !== undefined
       ? normalizeResourceValue(updates.max)
-      : deriveCharacter(character).resources[resource].max;
+      : (deriveCharacter(character).resources[resource]?.max ?? 0);
 
   if (updates.current !== undefined) {
     normalizedUpdates.current =
@@ -42,7 +42,9 @@ export const updateTrackedResource = (
   }
 
   return produce(character, (draft) => {
-    Object.assign(draft.resources[resource], normalizedUpdates);
+    // Only a character with both pools has a second one.
+    const target = draft.resources[resource];
+    if (target) Object.assign(target, normalizedUpdates);
   });
 };
 

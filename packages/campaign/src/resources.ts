@@ -9,6 +9,7 @@
 export const RESOURCE_FIELDS = [
   "health",
   "energy",
+  "secondPool",
   "stamina",
   "other",
   "destinyPoints",
@@ -31,6 +32,8 @@ export interface ResourceLimits {
   energy: number;
   stamina: number;
   preparationPoints: number;
+  /** Energia beside Gniew or Gniew beside Energia; absent when the character has one of them. */
+  secondPool?: number;
   /** Absent in saves older than these. */
   destinyPoints?: number;
   /** The class resource; a player's own extra resource keeps its maximum in the save. */
@@ -121,8 +124,15 @@ export function readResourceLimits(envelope: unknown): ResourceLimits | null {
     } | null
   )?.meta?.limits;
   if (!limits) return null;
-  const { health, energy, stamina, preparationPoints, destinyPoints, other } =
-    limits;
+  const {
+    health,
+    energy,
+    secondPool,
+    stamina,
+    preparationPoints,
+    destinyPoints,
+    other,
+  } = limits;
   return isResourceLimit(health) &&
     isResourceLimit(energy) &&
     isResourceLimit(stamina) &&
@@ -132,6 +142,7 @@ export function readResourceLimits(envelope: unknown): ResourceLimits | null {
         energy,
         stamina,
         preparationPoints,
+        ...(isResourceLimit(secondPool) ? { secondPool } : {}),
         ...(isResourceLimit(destinyPoints) ? { destinyPoints } : {}),
         ...(isResourceLimit(other) ? { other } : {}),
       }
@@ -147,9 +158,12 @@ export function readRenewalIds(envelope: unknown): string[] {
     : [];
 }
 
+export const isRageName = (name: string): boolean => /gniew/i.test(name);
+
+/** Whether the main pool is Gniew. The second pool, if the save has one, is then Energia, and the other way round. */
 export function isRagePool(character: unknown): boolean {
   const name = (character as SavedCharacter | null)?.resources?.energyName;
-  return typeof name === "string" && /gniew/i.test(name);
+  return typeof name === "string" && isRageName(name);
 }
 
 export function canEditResources(

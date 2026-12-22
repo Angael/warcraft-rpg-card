@@ -10,6 +10,7 @@ import {
   resourceKeyOf,
 } from "@/components/shared/resourceVisuals";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { poolHints } from "@/lib/poolHints";
 import type { Character } from "@/types/character";
 import type { Tone } from "@/ui";
 import type { ResourceField } from "@wrpg/campaign";
@@ -43,23 +44,31 @@ export const HEALTH: ResourceFace = {
 };
 
 /** What a fight needs, always in this order; the extra resource only when the character has one. */
-export const combatResources = ({
-  resources,
-}: Character): CharacterResource[] => {
-  const { health, energy, energyName, stamina, other } = resources;
-  const pool = mainPoolKey(energyName);
+export const combatResources = (character: Character): CharacterResource[] => {
+  const { health, energy, energyName, secondPool, stamina, other } =
+    character.resources;
+  const hints = poolHints(character);
   return [
     { key: "health", ...HEALTH, ...health },
     {
       key: "energy",
-      ...RESOURCE_VISUALS[pool],
+      ...RESOURCE_VISUALS[mainPoolKey(energyName)],
       label: energyName.trim() || "Energia",
-      hint:
-        pool === "rage"
-          ? `${GAME_TOOLTIPS.energia}\n\n${GAME_TOOLTIPS.gniew}`
-          : GAME_TOOLTIPS.energia,
+      hint: hints.main,
       ...energy,
     },
+    ...(secondPool
+      ? [
+          {
+            key: "secondPool" as const,
+            ...RESOURCE_VISUALS[mainPoolKey(secondPool.name)],
+            label: secondPool.name,
+            hint: hints.second,
+            current: secondPool.current,
+            max: secondPool.max,
+          },
+        ]
+      : []),
     {
       key: "stamina",
       ...RESOURCE_VISUALS.stamina,

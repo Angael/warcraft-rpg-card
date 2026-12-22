@@ -61,7 +61,12 @@ export const setCharacteristicColumn = (
 };
 
 /** Maxima the GM can raise (or lower) from the sidebar. */
-export type GmBonusResource = "health" | "energy" | "stamina" | "destinyPoints";
+export type GmBonusResource =
+  | "health"
+  | "energy"
+  | "secondPool"
+  | "stamina"
+  | "destinyPoints";
 
 const isMaxModifierOf = (
   modifier: EngineModifier,

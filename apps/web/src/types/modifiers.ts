@@ -19,6 +19,8 @@ export type ModifierTarget =
       resource:
         | "health"
         | "energy"
+        /** Energia beside Gniew or Gniew beside Energia. */
+        | "secondPool"
         | "stamina"
         | "preparationPoints"
         | "destinyPoints"

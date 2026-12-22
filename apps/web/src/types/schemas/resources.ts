@@ -15,6 +15,8 @@ export interface Resources {
   health: Resource; // Zdrowie (Health Points)
   energy: Resource; // Energia (Energy Points)
   energyName: string; // Energia / Gniew (manual override allowed)
+  /** Energia beside Gniew or Gniew beside Energia: only a character whose rules give both (name and max derived). */
+  secondPool?: NamedResource;
   stamina: Resource; // Kondycja (Stamina Points)
   maxHealthBonus: number; // Stały bonus do maksymalnego Życia
   maxEnergyBonus: number; // Stały bonus do maksymalnej Energii

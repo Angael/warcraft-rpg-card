@@ -9,7 +9,7 @@ import { refreshDerivedFields } from "@/domain/save/saveV2";
 import type { Character } from "@/types/character";
 import { EDIT_FIELDS, type ResourceValues } from "@wrpg/campaign";
 
-const tracked = ["health", "energy", "stamina"] as const;
+const tracked = ["health", "energy", "secondPool", "stamina"] as const;
 
 export function withResourceValues(
   character: Character,
@@ -44,6 +44,10 @@ export function appliedResourceValues(
   const applied: Record<keyof ResourceValues, number> = {
     health: resources.health.current,
     energy: Math.min(resources.energy.current, resources.energy.max),
+    secondPool: Math.min(
+      resources.secondPool?.current ?? 0,
+      resources.secondPool?.max ?? 0,
+    ),
     stamina: Math.min(resources.stamina.current, resources.stamina.max),
     other: Math.min(resources.other.current, resources.other.max),
     destinyPoints: resources.destinyPoints,

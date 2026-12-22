@@ -27,6 +27,7 @@ import type { Participant, RenewalState } from "./state.ts";
 
 export type PoolField =
   | "energy"
+  | "secondPool"
   | "other"
   | "stamina"
   | "health"
@@ -43,7 +44,7 @@ export interface RenewalFacts {
 }
 
 /** What the extra resource is, by the name on the sheet. */
-const extraPool = (name: string) => {
+export const extraPool = (name: string) => {
   const key = name.trim().toLocaleLowerCase("pl-PL");
   if (/^(punkty )?gniewu?$/.test(key)) return "rage";
   if (/^(punkty )?energi[ai]$/.test(key)) return "energy";
@@ -62,12 +63,15 @@ export const renewalFacts = (
   const owned = new Set(ids);
   const main = isRagePool(character) ? "rage" : "energy";
   const pools: RenewalFacts["pools"] = { [main]: "energy" };
+  if (typeof resources.secondPool === "number")
+    pools[main === "rage" ? "energy" : "rage"] = "secondPool";
   const extra = extraPool(resources.other?.name ?? "");
   if (extra && !pools[extra]) pools[extra] = "other";
   return {
     current: {
       health: resources.health,
       energy: resources.energy ?? 0,
+      secondPool: resources.secondPool ?? 0,
       stamina: resources.stamina ?? 0,
       other: resources.other?.current ?? 0,
       destinyPoints: resources.destinyPoints ?? 0,
