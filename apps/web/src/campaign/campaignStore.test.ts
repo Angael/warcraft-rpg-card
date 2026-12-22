@@ -265,13 +265,13 @@ test("shows a bounded edit before the request and rolls back a failure", async (
   await act(async () => {
     result = editCampaignResources(initial.id, MOCK_CHARACTER_ID, {
       other: 999,
-      energy: 999,
+      rage: 999,
       stamina: 999,
     });
   });
   const expected = {
     other: downloaded.resources.other.max,
-    energy: downloaded.resources.energy.max,
+    rage: downloaded.resources.rage?.max,
     stamina: downloaded.resources.stamina.max,
   };
   expect(campaignApi.editResources).toHaveBeenCalledWith(
@@ -280,7 +280,7 @@ test("shows a bounded edit before the request and rolls back a failure", async (
     expected,
   );
   expect(currentResources()?.other.current).toBe(expected.other);
-  expect(currentResources()?.energy.current).toBe(expected.energy);
+  expect(currentResources()?.rage?.current).toBe(expected.rage);
   expect(currentResources()?.stamina.current).toBe(expected.stamina);
 
   await act(async () => {

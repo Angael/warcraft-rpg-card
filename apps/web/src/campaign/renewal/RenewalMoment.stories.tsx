@@ -26,10 +26,7 @@ const setPools = (
     character: withResourceValues(
       {
         ...character,
-        resources: {
-          ...character.resources,
-          energyName: rage ? "Gniew" : "Energia",
-        },
+        classId: rage ? "class:wojownik" : "class:mag",
       },
       values,
     ),
@@ -42,7 +39,7 @@ const replay = (kind: Replay) => {
   const rage = kind === "rage";
   setPools(
     rage
-      ? { energy: 4 }
+      ? { rage: 4 }
       : { health: 9, energy: 2, stamina: 5, preparationPoints: 0 },
     rage,
   );
@@ -52,11 +49,11 @@ const replay = (kind: Replay) => {
     let reason: RenewalReason;
     if (kind === "turn") {
       after = withResourceValues(before, {
-        energy: before.resources.energy.current + 1,
+        energy: (before.resources.energy?.current ?? 0) + 1,
       });
       reason = { kind: "turn" };
     } else if (rage) {
-      after = withResourceValues(before, { energy: 0 });
+      after = withResourceValues(before, { rage: 0 });
       reason = { kind: "fightEnd" };
     } else {
       const elapsed =

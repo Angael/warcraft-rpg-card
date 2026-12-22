@@ -1,7 +1,6 @@
 import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   calculateCharge,
-  calculateMaxEnergy,
   calculateMaxHealth,
   calculateMaxStamina,
   calculateMovement,
@@ -71,8 +70,8 @@ import {
   type EngineModifier,
   LEGACY_ABILITY_SOURCE,
 } from "./inputs";
+import { type PoolRule, poolRules } from "./pools";
 import { listsAsAbility, progressionState } from "./progression";
-import { type PoolName, secondPoolRule } from "./secondPool";
 import {
   type DerivedSkill,
   type SkillContribution,
@@ -102,7 +101,7 @@ export interface Breakdown {
 export type ResourceBonusKey =
   | keyof UnifiedResourceMaxBonuses
   | "classResource"
-  | "secondPool";
+  | "rage";
 export type PointsBonusKey = GrantPointPool | "alchemyRecipePu";
 export const POINTS_BONUS_KEYS: readonly PointsBonusKey[] = [
   "generalPu",
@@ -155,6 +154,12 @@ export interface DerivedAbility {
 
 export type AlchemyCircleKey = "0" | "1" | "2" | "3";
 
+/** A class pool, with the handbook entry that gives it and its maximum as written there. */
+export interface DerivedPool extends Pick<PoolRule, "entryId" | "formula"> {
+  max: number;
+  bonus: Breakdown;
+}
+
 export interface DerivedCharacter {
   /** Class identity used by rules that check access to class books. */
   classId?: EngineInputs["classId"];
@@ -162,16 +167,9 @@ export interface DerivedCharacter {
   skills: Record<SkillKey, DerivedSkill>;
   resources: {
     health: { max: number; bonus: Breakdown };
-    energy: { max: number; bonus: Breakdown };
-    /** Energia beside Gniew or Gniew beside Energia (./secondPool.ts); absent when the character has one of them. */
-    secondPool?: {
-      name: PoolName;
-      /** The handbook entry that gives it, and its maximum as written there. */
-      entryId: string;
-      formula: string;
-      max: number;
-      bonus: Breakdown;
-    };
+    /** Energia and Gniew, each only when the character has it (./pools.ts). */
+    energy?: DerivedPool;
+    rage?: DerivedPool;
     stamina: { max: number; bonus: Breakdown };
     preparationPoints: { max: number; bonus: Breakdown };
     destinyPoints: { max: number; bonus: Breakdown };
@@ -491,11 +489,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   for (const stat of CHARACTERISTICS) {
     addParts(statGrants[stat], stats.characteristics[stat]);
   }
-  const secondPool = secondPoolRule(inputs.classId, (id) => !!abilities[id]);
+  const pools = poolRules(inputs.classId, (id) => !!abilities[id]);
   for (const [key, parts] of Object.entries(stats.resourceMax)) {
-    // "+2 Energii" is about Energia, also when it is the second pool beside Gniew.
-    const target =
-      key === "energy" && secondPool?.name === "Energia" ? "secondPool" : key;
+    // A warrior's "+2 Energii" raises Gniew: "Maksymalna ilość Energii to maksymalna ilość Gniewu".
+    const target = key === "energy" && !pools.energy ? "rage" : key;
     addParts(breakdownMap(resourceBonus, target as ResourceBonusKey), parts);
   }
   addParts(breakdownMap(resourceBonus, "destinyPoints"), stats.destinyPoints);
@@ -599,11 +596,19 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const resource = (key: ResourceBonusKey) =>
     resourceBonus[key] ?? emptyBreakdown();
   const healthBonus = resource("health");
-  const energyBonus = resource("energy");
-  const energyMax = floorNonNegative(
-    calculateMaxEnergy(total("SPT"), inputs.level) + energyBonus.total,
-  );
-  const secondPoolBonus = resource("secondPool");
+  const derivedPool = (
+    key: "energy" | "rage",
+    energyMax: number,
+  ): DerivedPool | undefined => {
+    const rule = pools[key];
+    if (!rule) return undefined;
+    const { base, ...source } = rule;
+    const bonus = resource(key);
+    const value = base({ stat: total, level: inputs.level, energyMax });
+    return { ...source, max: floorNonNegative(value + bonus.total), bonus };
+  };
+  const energy = derivedPool("energy", 0);
+  const rage = derivedPool("rage", energy?.max ?? 0);
   const staminaBonus = resource("stamina");
   const classResourceBonus = resource("classResource");
   const classResourceRule = CLASS_RESOURCE_RULES.find(
@@ -627,27 +632,8 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         ),
         bonus: healthBonus,
       },
-      energy: {
-        max: energyMax,
-        bonus: energyBonus,
-      },
-      ...(secondPool
-        ? {
-            secondPool: {
-              name: secondPool.name,
-              entryId: secondPool.entryId,
-              formula: secondPool.formula,
-              max: floorNonNegative(
-                secondPool.base({
-                  stat: total,
-                  level: inputs.level,
-                  mainMax: energyMax,
-                }) + secondPoolBonus.total,
-              ),
-              bonus: secondPoolBonus,
-            },
-          }
-        : {}),
+      ...(energy ? { energy } : {}),
+      ...(rage ? { rage } : {}),
       stamina: {
         max: floorNonNegative(
           calculateMaxStamina(

@@ -59,15 +59,15 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
       resources: {
         ...resources,
         health: resources.health.current,
-        energy: resources.energy.current,
-        secondPool: resources.secondPool?.current,
+        energy: resources.energy?.current,
+        rage: resources.rage?.current,
         stamina: resources.stamina.current,
       },
     },
     {
       health: resources.health.max,
-      energy: resources.energy.max,
-      ...(resources.secondPool ? { secondPool: resources.secondPool.max } : {}),
+      energy: resources.energy?.max,
+      rage: resources.rage?.max,
       stamina: resources.stamina.max,
       preparationPoints: resources.maxPreparationPoints,
       destinyPoints: resources.maxDestinyPoints,
@@ -79,8 +79,8 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
     facts,
     names: {
       health: "Zdrowie",
-      energy: resources.energyName.trim() || "Energia",
-      secondPool: resources.secondPool?.name ?? "",
+      energy: "Energia",
+      rage: "Gniew",
       stamina: "Kondycja",
       other: extraName || "Dodatkowy zasób",
       destinyPoints: "Przeznaczenie",
@@ -102,7 +102,7 @@ export const questionText = (
   const resultOf = (yes: boolean) => {
     if (rule.use === "day")
       return yes === (rule.paidBy !== "no")
-        ? `${pools[facts.pools.energy ?? "energy"]} +${rule.gain?.energy ?? 0} ${
+        ? `${pools.energy} +${rule.gain?.energy ?? 0} ${
             rule.missing ? `przez ${rule.missing} tury` : "co turę"
           }`
         : NOTHING;
@@ -111,7 +111,7 @@ export const questionText = (
       Object.entries(values)
         .map(([key, value]) => {
           const field = key as PoolField;
-          return `${pools[field]} +${value - facts.current[field]}`;
+          return `${pools[field]} +${value - (facts.current[field] ?? 0)}`;
         })
         .join(", ") || NOTHING
     );

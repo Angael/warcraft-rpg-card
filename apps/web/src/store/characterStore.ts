@@ -43,7 +43,6 @@ import {
   updateBumBonusFromEquipment as updateBumBonusFromEquipmentMutation,
   updateCurrency as updateCurrencyMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
-  updateEnergyResourceName as updateEnergyResourceNameMutation,
   updateInventoryNotes as updateInventoryNotesMutation,
   updateItem as updateItemMutation,
   updateOtherResource as updateOtherResourceMutation,
@@ -53,12 +52,12 @@ import {
   updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
 import type { TrackedResourceKey } from "@/domain/character/mutations/resources";
-import { restingValue } from "@/domain/character/secondPool";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { restingPools } from "@/domain/engine/pools";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
@@ -158,7 +157,6 @@ interface CharacterState {
   updateOtherResource: (
     updates: Partial<{ name: string; current: number; max: number }>,
   ) => void;
-  updateEnergyResourceName: (name: string) => void;
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
@@ -384,11 +382,6 @@ export const useCharacterStore = create<CharacterState>()(
             updateOtherResourceMutation(character, updates),
           ),
 
-        updateEnergyResourceName: (name: string) =>
-          updateCharacter((character) =>
-            updateEnergyResourceNameMutation(character, name),
-          ),
-
         // Maxima are derived on every update; kept for callers.
         recalculateResources: () =>
           updateCharacter((character) => ({ ...character })),
@@ -599,21 +592,7 @@ export const useCharacterStore = create<CharacterState>()(
                 ...derivedCharacter.resources.health,
                 current: derivedCharacter.resources.health.max,
               },
-              energy: {
-                ...derivedCharacter.resources.energy,
-                current: derivedCharacter.resources.energy.max,
-              },
-              ...(derivedCharacter.resources.secondPool
-                ? {
-                    secondPool: {
-                      ...derivedCharacter.resources.secondPool,
-                      current: restingValue(
-                        derivedCharacter.resources.secondPool.name,
-                        derivedCharacter.resources.secondPool.max,
-                      ),
-                    },
-                  }
-                : {}),
+              ...restingPools(derivedCharacter.resources),
               stamina: {
                 ...derivedCharacter.resources.stamina,
                 current: derivedCharacter.resources.stamina.max,

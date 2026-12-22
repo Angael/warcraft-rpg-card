@@ -21,7 +21,7 @@ import classes from "./GmBonusDialog.module.css";
 const RESOURCES: GmBonusResource[] = [
   "health",
   "energy",
-  "secondPool",
+  "rage",
   "stamina",
   "destinyPoints",
 ];
@@ -63,7 +63,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const fromRules = deriveCharacter(withBonuses(character, () => 0)).resources;
   const result = deriveCharacter(edited).resources;
 
-  // The second pool only for a character that has one.
+  // Energia and Gniew only for a character that has them.
   const rows = RESOURCES.flatMap((resource) => {
     const rules = fromRules[resource];
     const total = result[resource];
@@ -74,8 +74,8 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
 
   const labels: Record<GmBonusResource, string> = {
     health: "Zdrowie",
-    energy: character.resources.energyName.trim() || "Energia",
-    secondPool: fromRules.secondPool?.name ?? "",
+    energy: "Energia",
+    rage: "Gniew",
     stamina: "Kondycja",
     destinyPoints: "Przeznaczenie",
   };

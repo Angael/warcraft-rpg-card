@@ -8,17 +8,17 @@ import { passTimeOnSheet } from "@/campaign/renewal/localTime";
 import type { Pool } from "@/campaign/renewal/renewal";
 import { useOwnRenewal } from "@/campaign/renewal/useOwnRenewal";
 import {
+  CLASS_POOLS,
   RESOURCE_VISUALS,
   type ResourceKey,
-  mainPoolKey,
   resourceKeyOf,
 } from "@/components/shared/resourceVisuals";
-import { restingValue } from "@/domain/character/secondPool";
+import { restingPools } from "@/domain/engine/pools";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { classResourceAsOther } from "@/domain/save/saveV2";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { poolHints } from "@/lib/poolHints";
+import { poolHint } from "@/lib/poolHint";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import {
@@ -195,7 +195,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   // Maxima come from the engine (#35): grants from the handbook plus modifiers
   // (GM bonuses). They are never typed in.
   const derived = useDerivedCharacter();
-  const { energyName } = character.resources;
   // The class resource (Triumf) takes its maximum from the engine (#35).
   const other = classResourceAsOther(
     character.resources.other,
@@ -205,10 +204,13 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
     ...character.resources.health,
     max: derived.resources.health.max,
   };
-  const energy = {
-    ...character.resources.energy,
-    max: derived.resources.energy.max,
-  };
+  const pools = CLASS_POOLS.flatMap(({ key, label }) => {
+    const own = character.resources[key];
+    const rules = derived.resources[key];
+    return own && rules
+      ? [{ key, label, current: own.current, max: rules.max }]
+      : [];
+  });
   const stamina = {
     ...character.resources.stamina,
     max: derived.resources.stamina.max,
@@ -228,23 +230,13 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const { added, onRaise } = useAlreadyAdded(state, participant);
 
   const otherConfigured = other.name.trim().length > 0 && other.max > 0;
-  const isGniew = mainPoolKey(energyName) === "rage";
-  const hints = poolHints(character);
-  const secondPool = character.resources.secondPool &&
-    derived.resources.secondPool && {
-      name: derived.resources.secondPool.name,
-      current: character.resources.secondPool.current,
-      max: derived.resources.secondPool.max,
-    };
   const deathThreshold = Math.floor(10 + health.max / 2);
 
   const handleResourcesReset = () => {
     updateResource("health", { current: health.max });
-    updateResource("energy", { current: isGniew ? 0 : energy.max });
-    if (secondPool)
-      updateResource("secondPool", {
-        current: restingValue(secondPool.name, secondPool.max),
-      });
+    const { energy, rage } = restingPools(character.resources);
+    if (energy) updateResource("energy", { current: energy.current });
+    if (rage) updateResource("rage", { current: rage.current });
     updateResource("stamina", { current: stamina.max });
     if (otherConfigured) {
       updateOtherResource({ current: other.max });
@@ -325,35 +317,22 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           />
         ) : null}
 
-        <SidebarResourceSlider
-          label={energyName.trim() || "Energia"}
-          pool="energy"
-          tooltip={hints.main}
-          value={energy.current}
-          max={energy.max}
-          resource={mainPoolKey(energyName)}
-          added={added("energy")}
-          onChange={(value) => {
-            if (value > energy.current) onRaise("energy");
-            updateResource("energy", { current: value });
-          }}
-        />
-
-        {secondPool ? (
+        {pools.map(({ key, label, current, max }) => (
           <SidebarResourceSlider
-            label={secondPool.name}
-            pool="secondPool"
-            tooltip={hints.second}
-            value={secondPool.current}
-            max={secondPool.max}
-            resource={mainPoolKey(secondPool.name)}
-            added={added("secondPool")}
+            key={key}
+            label={label}
+            pool={key}
+            tooltip={poolHint(character, key)}
+            value={current}
+            max={max}
+            resource={key}
+            added={added(key)}
             onChange={(value) => {
-              if (value > secondPool.current) onRaise("secondPool");
-              updateResource("secondPool", { current: value });
+              if (value > current) onRaise(key);
+              updateResource(key, { current: value });
             }}
           />
-        ) : null}
+        ))}
 
         <SidebarResourceSlider
           label="Kondycja"

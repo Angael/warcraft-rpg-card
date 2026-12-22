@@ -44,12 +44,12 @@ const goldenV8 = migrateV7ToV8(migrateV6ToV7(v6, now).save);
 
 it("writes derived resource maxima to the envelope metadata", () => {
   const character = characterFromSave(goldenV8);
-  const { health, energy, stamina, maxPreparationPoints, maxDestinyPoints } =
+  const { health, rage, stamina, maxPreparationPoints, maxDestinyPoints } =
     character.resources;
   const envelope = toPersistedCharacter(character, now);
   expect(envelope.meta.limits).toEqual({
     health: health.max,
-    energy: energy.max,
+    rage: rage?.max,
     stamina: stamina.max,
     preparationPoints: maxPreparationPoints,
     destinyPoints: maxDestinyPoints,
@@ -63,7 +63,7 @@ it("writes derived resource maxima to the envelope metadata", () => {
 });
 
 describe("save reader chunk boundary", () => {
-  it("hydrates v7 synchronously without loading migration code", async () => {
+  it("hydrates v8 synchronously without loading migration code", async () => {
     const envelope = { character: goldenV8 };
     const storage = {
       getItem: (key: string) =>

@@ -13,9 +13,9 @@ import type { Pool } from "@/campaign/renewal/renewal";
  * Keep out: editing controls (they live in SidebarResourcesPanel inside the sheet).
  */
 import {
+  CLASS_POOLS,
   RESOURCE_VISUALS,
   type ResourceKey,
-  mainPoolKey,
   resourceKeyOf,
 } from "@/components/shared/resourceVisuals";
 import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
@@ -80,7 +80,6 @@ export function ResourceStrip() {
   const inBattle = location.pathname === TAB_TO_PATH.battle;
 
   const derived = useDerivedCharacter();
-  const { energyName } = resources;
   // The class resource (Triumf) takes its maximum from the engine and clamps the current value.
   const other = classResourceAsOther(
     resources.other,
@@ -88,27 +87,16 @@ export function ResourceStrip() {
   );
   // Maxima come from the engine (#35); the save keeps only current values here.
   const health = { ...resources.health, max: derived.resources.health.max };
-  const energy = { ...resources.energy, max: derived.resources.energy.max };
   const stamina = { ...resources.stamina, max: derived.resources.stamina.max };
   const meters: Meter[] = [
     { key: "health", label: "Zdrowie", resource: "health", ...health },
-    {
-      key: "energy",
-      label: energyName.trim() || "Energia",
-      resource: mainPoolKey(energyName),
-      ...energy,
-    },
-    ...(resources.secondPool && derived.resources.secondPool
-      ? [
-          {
-            key: "secondPool" as const,
-            label: derived.resources.secondPool.name,
-            resource: mainPoolKey(derived.resources.secondPool.name),
-            current: resources.secondPool.current,
-            max: derived.resources.secondPool.max,
-          },
-        ]
-      : []),
+    ...CLASS_POOLS.flatMap(({ key, label }) => {
+      const own = resources[key];
+      const rules = derived.resources[key];
+      return own && rules
+        ? [{ key, label, resource: key, current: own.current, max: rules.max }]
+        : [];
+    }),
     {
       key: "stamina",
       label: "Kondycja",

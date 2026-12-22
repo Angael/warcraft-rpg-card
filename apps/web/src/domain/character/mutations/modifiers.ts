@@ -64,7 +64,7 @@ export const setCharacteristicColumn = (
 export type GmBonusResource =
   | "health"
   | "energy"
-  | "secondPool"
+  | "rage"
   | "stamina"
   | "destinyPoints";
 

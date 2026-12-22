@@ -16,11 +16,7 @@ const character = (
   patch: Partial<Character>,
   abilities: string[] = [],
 ): Character => {
-  const defaults = createDefaultCharacter();
-  const base = {
-    ...defaults,
-    resources: { ...defaults.resources, energyName: "Energia" },
-  };
+  const base = createDefaultCharacter();
   return characterFromSave(
     toSave({
       ...base,
@@ -45,7 +41,7 @@ describe("sheetRenewalOf", () => {
         ]),
       );
     const { facts, names } = knight();
-    expect(facts.pools).toEqual({ energy: "energy", runic: "other" });
+    expect(facts.extra).toBe("runic");
     expect(facts.limits?.other).toBe(6);
     expect(names.other).toBe("Moc Runiczna");
     expect(

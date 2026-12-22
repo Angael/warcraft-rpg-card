@@ -106,7 +106,7 @@ export const toPersistedCharacter = (
   const {
     health,
     energy,
-    secondPool,
+    rage,
     stamina,
     maxPreparationPoints,
     maxDestinyPoints,
@@ -119,8 +119,8 @@ export const toPersistedCharacter = (
       schemaVersion: SAVE_VERSION,
       limits: {
         health: health.max,
-        energy: energy.max,
-        ...(secondPool ? { secondPool: secondPool.max } : {}),
+        ...(energy ? { energy: energy.max } : {}),
+        ...(rage ? { rage: rage.max } : {}),
         stamina: stamina.max,
         preparationPoints: maxPreparationPoints,
         destinyPoints: maxDestinyPoints,

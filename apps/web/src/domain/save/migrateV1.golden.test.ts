@@ -21,6 +21,7 @@ import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { type DerivedCharacter, derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { legacySaveOf } from "@/domain/save/__fixtures__/legacySave";
 import { getV1CatalogAbility } from "@/domain/save/v1/frozenRules";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
 import { parseV1Character } from "@/domain/save/v1/persistence";
@@ -124,6 +125,10 @@ const flatten = (value: unknown, prefix: string, out: View) => {
   }
 };
 
+/** v1 has one class pool, whichever it is. */
+const classPool = <Pool>({ energy, rage }: { energy?: Pool; rage?: Pool }) =>
+  energy ?? rage;
+
 const common = (character: Character, derived?: DerivedCharacter) => ({
   characteristics: Object.fromEntries(
     CHARACTERISTICS.map((stat) => [
@@ -133,7 +138,7 @@ const common = (character: Character, derived?: DerivedCharacter) => ({
   ),
   current: {
     health: character.resources.health.current,
-    energy: character.resources.energy.current,
+    energy: classPool(character.resources)?.current,
     stamina: character.resources.stamina.current,
     preparationPoints: character.resources.preparationPoints,
     destinyPoints: character.resources.destinyPoints,
@@ -177,7 +182,7 @@ const withHandbookAbilityIds = (
 /** The v1 reference: stored values, as the PR1 golden reads them. */
 const v1View = (v1: V1CharacterRecord): View => {
   const { alchemy } = migrateV6ToV7({
-    ...toSave(v1),
+    ...legacySaveOf(v1),
     schemaVersion: SAVE_V6_VERSION,
   }).save;
   const character = { ...withHandbookAbilityIds(v1), alchemy };
@@ -228,7 +233,7 @@ const v2View = (character: Character): View => {
       ...common(character),
       maxima: {
         health: derived.resources.health.max,
-        energy: derived.resources.energy.max,
+        energy: classPool(derived.resources)?.max,
         stamina: derived.resources.stamina.max,
         preparationPoints: derived.resources.preparationPoints.max,
         destinyPoints: derived.resources.destinyPoints.max,

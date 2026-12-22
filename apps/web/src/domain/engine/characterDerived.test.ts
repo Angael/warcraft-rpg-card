@@ -26,8 +26,15 @@ import { LEGACY_SKILL_GRANT_SOURCE } from "./derive";
 const load = async (
   edit: (character: V1CharacterRecord) => void,
 ): Promise<Character> => {
+  const defaults = createDefaultCharacter();
   const character = {
-    ...createDefaultCharacter(),
+    ...defaults,
+    resources: {
+      ...defaults.resources,
+      energy: { current: 0, max: 10 },
+      energyName: "Gniew",
+      maxEnergyBonus: 0,
+    },
     grantLedger: createEmptyGrantLedger(),
     skills: {} as V1CharacterRecord["skills"],
   };

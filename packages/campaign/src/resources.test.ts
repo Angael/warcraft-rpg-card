@@ -145,19 +145,23 @@ test("preparation points can be edited in a saved character", () => {
   );
 });
 
-test("reads resource limits only when all four are non-negative safe integers", () => {
+test("reads resource limits only when those everyone has are non-negative safe integers", () => {
   assert.deepEqual(readResourceLimits({ meta: { limits, gmRev: 4 } }), limits);
   const edge = { ...limits, health: 0, energy: Number.MAX_SAFE_INTEGER };
   assert.deepEqual(readResourceLimits({ meta: { limits: edge } }), edge);
   for (const invalid of [
     { ...limits, health: -1 },
-    { ...limits, energy: 2.5 },
+    { ...limits, health: 2.5 },
     { ...limits, stamina: Number.MAX_SAFE_INTEGER + 1 },
     { ...limits, preparationPoints: undefined },
     { ...limits, preparationPoints: "4" },
     null,
   ])
     assert.equal(readResourceLimits({ meta: { limits: invalid } }), null);
+  // Energia and Gniew are each only there when the character has them.
+  const { energy: _energy, ...common } = limits;
+  const warrior = { ...common, rage: 12 };
+  assert.deepEqual(readResourceLimits({ meta: { limits: warrior } }), warrior);
   assert.equal(readResourceLimits({ meta: {} }), null);
   assert.equal(readResourceLimits(null), null);
 });

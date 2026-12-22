@@ -10,8 +10,8 @@
  * upkeep or items: the player moves those on the bar.
  */
 
-/** `main` is the character's main pool, Energia or Gniew ("Energii / Gniewu"). */
-export type RenewalPool = "main" | "energy" | "rage" | "destinyPoints";
+/** A rule gives only to a pool the character has. */
+export type RenewalPool = "energy" | "rage" | "destinyPoints";
 
 export interface RenewalRule {
   /** Handbook entry id; `#option` for one picked option of it. */
@@ -26,6 +26,8 @@ export interface RenewalRule {
   paidBy?: "no";
   /** It is the natural +1 of Energia that waits for the answer; there is no `gain` of its own. */
   holdsNatural?: true;
+  /** Every pool that grows by itself at the turn's start ("generacja Energii / Gniewu") grows by 1 more. */
+  raisesNatural?: true;
   /** Works only in the first N turns of a fight in which the pool is not full. */
   missing?: number;
   /** Works only with health at or below 1/3 of its maximum. */
@@ -62,7 +64,7 @@ export const RENEWAL_RULES: readonly RenewalRule[] = [
     id: "ability:plemiona_trolli_trolle_drakkari:upor_polnocy",
     use: "auto",
     at: "start",
-    gain: { main: 1 },
+    raisesNatural: true,
     lowHealth: true,
   },
   {
@@ -119,7 +121,7 @@ export const RENEWAL_RULES: readonly RenewalRule[] = [
 const byId = new Map(RENEWAL_RULES.map((rule) => [rule.id, rule]));
 export const renewalRule = (id: string) => byId.get(id);
 
-/** Entries that decide how a second pool behaves (`renewalFacts`). */
+/** Entries that decide who has Gniew and whether it grows by itself. */
 export const RAGE_ID = "ability:furia:gniew";
 export const HARPOON_ID = "ability:ksiega_harpunnika:zasoby_morz";
 export const RUNIC_ID = "ability:czarna_ksiega_smierci:moc_runiczna";

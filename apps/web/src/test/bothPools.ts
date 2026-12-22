@@ -2,11 +2,7 @@
  * Why: characters that own both Energia and Gniew through a given handbook entry, for tests and stories.
  * Use in: tests and Storybook only.
  */
-import {
-  abilityOrderKeys,
-  characterFromSave,
-  toSave,
-} from "@/domain/save/saveV2";
+import { characterFromSave, toSave } from "@/domain/save/saveV2";
 import { type Character, createDefaultCharacter } from "@/types/character";
 
 /**
@@ -40,16 +36,10 @@ export const bothPools = (
     resources: {
       ...base.resources,
       health: { current: 24, max: 0 },
-      energy: { current: 11, max: 0 },
+      energy: { current: 5, max: 0 },
       stamina: { current: 6, max: 0 },
-      energyName:
-        owner === "wojownik" || !(isPath || isRogue) ? "Gniew" : "Energia",
     },
     isCreated: true,
   });
-  const save = toSave(character);
-  return characterFromSave({
-    ...save,
-    abilityOrder: abilityOrderKeys(character.abilities.abilities),
-  });
+  return characterFromSave(toSave(character));
 };

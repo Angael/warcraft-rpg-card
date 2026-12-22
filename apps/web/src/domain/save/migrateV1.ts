@@ -247,11 +247,11 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
     const handbookTotal =
       key === "classResource"
         ? handbook.resources.classResource.bonus.total
-        : (handbook.resources[key]?.bonus.total ?? 0) +
-          // Points of Energia may count to the second pool, beside a warrior's Gniew.
-          (key === "energy"
-            ? (handbook.resources.secondPool?.bonus.total ?? 0)
-            : 0);
+        : key === "energy"
+          ? // v1 had one class pool; the rules may count its points to Gniew.
+            ((handbook.resources.energy ?? handbook.resources.rage)?.bonus
+              .total ?? 0)
+          : handbook.resources[key].bonus.total;
     keep(
       `resourceMax:${key}`,
       { kind: "resourceMax", resource: key },
@@ -550,6 +550,11 @@ export const migrateV1 = (
   const v2: SaveV2 = {
     ...shared,
     schemaVersion: SAVE_V2_VERSION,
+    resources: {
+      ...shared.resources,
+      energy: v1.resources.energy.current,
+      energyName: v1.resources.energyName,
+    },
     pathDecisionHistory: structuredClone(v1.pathDecisionHistory ?? []),
     talentDecisionHistory: structuredClone(v1.talentDecisionHistory ?? []),
     pendingPathDecisions: [],

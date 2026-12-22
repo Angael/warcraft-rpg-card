@@ -33,10 +33,10 @@ export function make() {
         headers,
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
-    const save = (slug: string, extra: object = {}) =>
+    const save = (slug: string, extra: object = {}, meta: object = {}) =>
       request(`characters/${slug}`, "PUT", {
-        character: { name: slug, schemaVersion: 7, ...extra },
-        meta: { savedAt: new Date().toISOString() },
+        character: { name: slug, schemaVersion: 8, ...extra },
+        meta: { savedAt: new Date().toISOString(), ...meta },
       });
     for (const slug of slugs) await save(slug);
     const campaign = async (id: string) =>

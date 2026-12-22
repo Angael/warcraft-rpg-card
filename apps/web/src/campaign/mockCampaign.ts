@@ -83,14 +83,14 @@ export const mockCampaign = (
 /** Energia 6/12 and Zdrowie 20/30, with these owned rules. */
 export const mockRenewal = (...ids: string[]): SheetRenewal => ({
   facts: renewalFacts(
-    { resources: { health: 20, energy: 6, stamina: 8, energyName: "Energia" } },
+    { resources: { health: 20, energy: 6, stamina: 8 } },
     { health: 30, energy: 12, stamina: 14, preparationPoints: 3 },
     ids,
   ) as RenewalFacts,
   names: {
     health: "Zdrowie",
     energy: "Energia",
-    secondPool: "Gniew",
+    rage: "Gniew",
     stamina: "Kondycja",
     other: "Dodatkowy zasób",
     destinyPoints: "Przeznaczenie",

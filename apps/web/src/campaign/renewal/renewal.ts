@@ -12,7 +12,7 @@ import { startedTurn } from "@wrpg/campaign";
 export const POOLS = [
   "health",
   "energy",
-  "secondPool",
+  "rage",
   "stamina",
   "other",
   "preparationPoints",
@@ -253,7 +253,7 @@ export const signedDelta = ({ from, to }: Pick<PoolChange, "from" | "to">) =>
 const POOL_NAMES: Record<Pool, string> = {
   health: "Zdrowie",
   energy: "Energia",
-  secondPool: "Drugi zasób",
+  rage: "Gniew",
   stamina: "Kondycja",
   other: "Zasób klasy",
   preparationPoints: "Przygotowanie",

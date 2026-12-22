@@ -35,6 +35,12 @@ export const RESOURCE_VISUALS: Record<
   other: { icon: Star, tone: "magic" },
 };
 
+/** The pools of a class, in the order of the bars; a character has one of them or both. */
+export const CLASS_POOLS = [
+  { key: "energy", label: "Energia" },
+  { key: "rage", label: "Gniew" },
+] as const;
+
 const RESOURCE_MATCH: [ResourceKey, RegExp][] = [
   ["energy", /energi/i],
   ["stamina", /kondycj/i],
@@ -46,7 +52,3 @@ const RESOURCE_MATCH: [ResourceKey, RegExp][] = [
 /** The resource a printed cost or a resource's name is about ("4 Energii", "Gniew"). */
 export const resourceKeyOf = (text: string): ResourceKey =>
   RESOURCE_MATCH.find(([, re]) => re.test(text))?.[0] ?? "other";
-
-/** The main pool is Energia unless it is named Gniew; any other name ("Mana") is still energy. */
-export const mainPoolKey = (energyName: string): "energy" | "rage" =>
-  resourceKeyOf(energyName) === "rage" ? "rage" : "energy";

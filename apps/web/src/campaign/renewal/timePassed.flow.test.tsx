@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 /** A player passes time on their own sheet: what time renews comes back, Gniew goes out. */
+import dalinar from "@/domain/save/__fixtures__/v2-saves/dalinar.json";
 import zhaara from "@/domain/save/__fixtures__/v2-saves/zhaara.json";
 import { openApp, seedSave } from "@/test/renderApp";
 import { screen, waitFor, within } from "@testing-library/react";
@@ -50,8 +51,8 @@ it("an hour refills spent stamina and energy, and says why", async () => {
 
 it("an hour puts Gniew out", async () => {
   seedSave({
-    ...zhaara,
-    resources: { ...zhaara.resources, energyName: "Gniew", energy: 3 },
+    ...dalinar,
+    resources: { ...dalinar.resources, energy: 3 },
   });
   const user = await openApp("/info");
   expect(currentOf(await screen.findByRole("slider", { name: "Gniew" }))).toBe(

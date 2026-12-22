@@ -50,44 +50,46 @@ it("looks like the bars on the sheet", async () => {
 });
 
 it.each([
-  ["Dalinar", dalinarSave, "Gniew"],
-  ["Sali", saliSave, "Energia"],
-  ["Zhaara", zhaaraSave, "Energia"],
+  ["Dalinar", dalinarSave, "rage"],
+  ["Sali", saliSave, "energy"],
+  ["Zhaara", zhaaraSave, "energy"],
 ] as const)("renews %s once up to the sheet maximum", async (_, save, pool) => {
   const character = await load(save);
-  const max = combatResources(character).find((r) => r.key === "energy")?.max;
-  if (!max) throw new Error("Missing energy maximum");
-  const factsOf = (energy: number) => {
-    const edited = withResourceValues(character, { energy });
+  const max = combatResources(character).find((r) => r.key === pool)?.max;
+  if (!max) throw new Error("Missing pool maximum");
+  const factsOf = (current: number) => {
+    const edited = withResourceValues(character, { [pool]: current });
     const envelope = toPersistedCharacter(edited);
-    expect(envelope.character.resources.energyName).toBe(pool);
+    const other = pool === "rage" ? "energy" : "rage";
+    expect(envelope.character.resources[pool]).toBe(current);
+    expect(envelope.character.resources).not.toHaveProperty(other);
     const saved = savedRenewalFacts(envelope.character, envelope);
     // The API, which has only the save, counts with the same facts as the sheet that explains the sum.
     expect(saved).toEqual(sheetRenewalOf(edited).facts);
     return saved as RenewalFacts;
   };
   expect(turnStartStep({}, factsOf(max - 1), 1).values).toMatchObject({
-    energy: max,
+    [pool]: max,
   });
   const full = factsOf(max);
-  expect(turnStartStep({}, full, 1).values.energy).toBeUndefined();
-  expect(fightEndValues(full).energy).toBe(pool === "Gniew" ? 0 : undefined);
+  expect(turnStartStep({}, full, 1).values[pool]).toBeUndefined();
+  expect(fightEndValues(full)).toEqual(pool === "rage" ? { rage: 0 } : {});
 });
 
 it.each([
   ["a warrior", "pathOption:wojownik:rycerz:1:swiety_wojownik", 1],
   ["a rogue with Temperament", "ability:ksiega_pojedynkow:temperament", 0],
   ["a rogue with Zasoby Mórz", "ability:ksiega_harpunnika:zasoby_morz", 1],
-] as const)("renews both pools of %s", (_, entryId, secondGain) => {
+] as const)("renews both pools of %s", (_, entryId, rageGain) => {
   const character = bothPools(entryId);
   const keys = combatResources(character).map(({ key }) => key);
-  expect(keys.slice(1, 3)).toEqual(["energy", "secondPool"]);
-  const edited = withResourceValues(character, { energy: 1, secondPool: 2 });
+  expect(keys.slice(1, 3)).toEqual(["energy", "rage"]);
+  const edited = withResourceValues(character, { energy: 1, rage: 2 });
   const envelope = toPersistedCharacter(edited);
   const saved = savedRenewalFacts(envelope.character, envelope) as RenewalFacts;
   expect(saved).toEqual(sheetRenewalOf(edited).facts);
   expect(turnStartStep({}, saved, 1).values).toEqual({
     energy: 2,
-    ...(secondGain ? { secondPool: 2 + secondGain } : {}),
+    ...(rageGain ? { rage: 2 + rageGain } : {}),
   });
 });
