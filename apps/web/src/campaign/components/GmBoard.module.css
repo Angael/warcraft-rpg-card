@@ -1,25 +1,45 @@
-/* Rows of one list have the same gap everywhere, also around an empty list. The gap is a margin of the item,
- * not of the list: rows are measured by their layout places. */
+/* Rows are cards of the same paper on the table and on the dark screen, so a card never changes its colours on the way.
+ * Rows of one list have the same gap everywhere, also around an empty list. The gap is a margin of the item, not of
+ * the list: rows are measured by their layout places. */
 .board {
   --gap: 6px;
-  container: order / inline-size;
   margin-top: calc(-1 * var(--gap));
 }
+.table {
+  container: order / inline-size;
+}
+/* A wide screen: what else lies on the table stands beside the order, in sight while the rows scroll. */
+@media (min-width: 1280px) {
+  .board:has(.tableEnd) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .board .tail {
+    position: sticky;
+    top: calc(var(--app-sticky-top, 80px) + 88px + 16px);
+    margin-top: var(--gap);
+  }
+}
 
+.lane {
+  position: relative;
+}
 .list {
   position: relative;
+  display: flow-root;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
 .item {
   margin-top: var(--gap);
 }
-/* Sliding rows pass over the slot, not under it. */
-.list > .item {
-  position: relative;
-  z-index: 1;
+.list,
+.copy {
+  /* Opaque: the same card over the page and over the dark board. */
+  --bg-inset-2: var(--bg-field);
 }
 
 .handle {
@@ -34,104 +54,116 @@
   touch-action: none;
   -webkit-touch-callout: none;
 }
-/* The row in the air is inert, so it has no :hover: its handle looks held until the row lands. */
+/* The copy in the air is inert, so it has no :hover: its handle looks held until it lands. */
 .handle:hover,
-.lifted .handle {
+.copy[data-lifted] .handle {
   color: var(--text);
   background: var(--bg-hover);
 }
 
-/* The dragged row's own element: the place where it lands, with the row's true height. */
-.list > .slot.slot.slot {
-  z-index: 0;
-  border: 1px dashed var(--tone-accent);
-  box-shadow: none;
-  background: color-mix(in srgb, var(--tone-accent) 8%, transparent);
-  filter: none;
+/* ---------- While a row is held (rowDrag) ---------- */
+.list[data-sorting] > .item,
+.tail[data-sorting] {
+  transition: transform 200ms var(--ease-out);
 }
-.slot.slot.slot > * {
+/* Its own element keeps the place in the layout, and the focus. */
+.item[data-held] {
   opacity: 0;
+}
+/* Where it lands. */
+.slot {
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--text) 11%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.slot[data-shown] {
+  opacity: 1;
+  transition: opacity 120ms var(--ease-out);
+}
+
+/* The card in the air: moved on the compositor, laid out on its own. */
+.copy {
+  --gap: 6px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  container: order / inline-size;
+  contain: layout style;
+  border-radius: var(--r-md);
+  pointer-events: none;
+  will-change: transform;
+}
+.copy > li {
+  margin: 0;
+  list-style: none;
+}
+.copy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 18px 32px -10px rgba(20, 14, 8, 0.5), 0 3px 8px
+    rgba(20, 14, 8, 0.22);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.copy[data-lifted]::before {
+  opacity: 1;
+}
+.copy[data-landing]::before {
+  opacity: 0;
+}
+.copy[data-lifted]:not([data-landing]) {
+  transition: width 200ms var(--ease-out);
+}
+.copy[data-keyed]:not([data-landing]) {
+  transition: width 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+/* Over the page while a row is held: one cursor, and nothing below reacts to the pointer. */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  cursor: grabbing;
 }
 
 /* What else lies on the table, under the order. */
-.tableEnd:not(:empty) {
-  padding-top: 40px;
+@media (max-width: 1279px) {
+  .tableEnd:not(:empty) {
+    padding-top: 40px;
+  }
 }
 
 .empty {
-  margin: 4px 4px 0;
-  padding: 18px 12px;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--r-md);
+  margin: 0;
+  padding: 24px 12px;
   font-size: var(--fs-sm);
   text-align: center;
   color: var(--text-muted);
 }
-.benchEnd:not(:empty) {
-  margin-top: 20px;
+/* The place for the held row is shown there. */
+[data-target="screen"] .empty {
+  visibility: hidden;
 }
 
-.overlay {
-  cursor: grabbing;
-}
-
-/* No transform here: dnd-kit measures this box to find where the row lands, and would miss by the difference. */
-.lifted {
-  position: relative;
-  container: order / inline-size;
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-float);
-  transition: box-shadow 160ms var(--ease-out);
-  animation: lift 160ms var(--ease-out);
-}
-@keyframes lift {
-  from {
-    box-shadow: none;
-  }
-}
-/* Only the surface is see-through, the row's own text stays solid. On landing the surface fills up again. */
-.liftedRow {
-  transition: background-color 160ms var(--ease-out);
-}
-.overlay:not(.landing) .liftedRow.liftedRow {
-  background: color-mix(in srgb, var(--bg-solid) 84%, transparent);
-}
-.overlay:not(.landing) .liftedRow.liftedRow[data-active] {
-  background: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--tone-accent) 16%, var(--bg-solid)) 84%,
-    transparent
-  );
-}
-
-.hint {
+.spoken {
   position: absolute;
-  top: -20px;
-  right: 14px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: var(--r-sm);
-  background: var(--text);
-  color: var(--bg-solid);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  transition: opacity 160ms var(--ease-out);
-}
-
-.landing .lifted {
-  box-shadow: none;
-}
-.landing .hint {
-  opacity: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lifted,
-  .liftedRow,
-  .hint {
-    animation: none;
+  .list[data-sorting] > .item,
+  .tail[data-sorting],
+  .copy.copy.copy,
+  .copy::before {
     transition: none;
   }
 }

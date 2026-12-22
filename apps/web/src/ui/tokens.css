@@ -146,6 +146,10 @@
   --text-on-art-muted: rgba(251, 243, 228, 0.74);
   --border-on-art: rgba(255, 228, 190, 0.2);
 
+  /* The GM's screen: painted greyboard. Its inside, the bare cut edge, and the cover the players look at. */
+  --bg-board: #1f2b28;
+  --bg-board-edge: #cdbf9f;
+
   /* Lines */
   --border: rgba(111, 79, 52, 0.16);
   --border-strong: rgba(111, 79, 52, 0.3);
@@ -228,6 +232,39 @@
   --z-float: 300; /* tooltips, popovers, menus: also inside modals */
   --z-overlay: 400;
   --z-toast: 500;
+}
+
+/* Day surface: a sheet of the page's own paper lying in a dark place (a creature's card on the GM's screen). It puts
+ * back exactly what the night surface below re-points: keep the two lists the same. */
+[data-surface="day"] {
+  color-scheme: light;
+  --text: #2d2418;
+  --text-secondary: #3f3426;
+  --text-muted: #6f6656;
+  --text-faint: rgba(93, 74, 45, 0.72);
+
+  --bg-panel: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 248, 236, 0.93)
+  );
+  --bg-inset: rgba(139, 101, 52, 0.055);
+  --bg-inset-2: rgba(255, 253, 248, 0.88);
+  --bg-float: linear-gradient(165deg, #fffdf8, #fff6e8);
+  --bg-field: #fffdf8;
+  --bg-hover: rgba(111, 79, 52, 0.06);
+  --bg-solid: #fffaf0;
+
+  --border: rgba(111, 79, 52, 0.16);
+  --border-strong: rgba(111, 79, 52, 0.3);
+
+  --tone-neutral: var(--palette-gray-7);
+  --tone-success: var(--palette-green-8);
+  --tone-warning: color-mix(in srgb, var(--palette-yellow-5) 70%, #4d3b00);
+  --tone-danger: var(--palette-red-8);
+  --tone-info: var(--palette-blue-7);
+  --tone-magic: var(--palette-grape-7);
+  color: var(--text);
 }
 
 /* Night surface: a dark place on the light page (the GM's screen). Everything inside reads the same semantic tokens,

@@ -1,24 +1,19 @@
 /**
  * Why: one resource of a participant (health, energy…) as the bar from the character sheet, without its
  * buttons and label: the icon names it, the tooltip explains it. With `onEdit` (GM) it is dragged like on the
- * sheet, and a click opens a small dialog to type the number. A character's maximum comes from its sheet, so
- * only a creature (`editableMax`) has it in the dialog. Everyone else reads the same bar.
+ * sheet, and a click opens the numbers in a popover beside it. A character's maximum comes from its sheet, so
+ * only a creature (`editableMax`) has it there; without one yet, its bar is pulled to the right to set it (MaxPull).
+ * Everyone else reads the same bar.
  * Use in: ParticipantRow and PartySheetDialog.
  * Keep out: how an edit is sent (campaignStore).
  */
-import {
-  Button,
-  Dialog,
-  Group,
-  NudgeSlider,
-  PlainButton,
-  Stack,
-  Text,
-  TextInput,
-  Tooltip,
-} from "@/ui";
-import { type FormEvent, useState } from "react";
+import { IconButton, NudgeSlider, Popover, Text, TextInput } from "@/ui";
+import { healthCondition } from "@wrpg/campaign";
+import { Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { ResourceFace, ResourceNumbers } from "../characterResources";
+import { conditionColor } from "../healthCondition";
+import { MaxPull } from "./MaxPull";
 import s from "./ResourceValue.module.css";
 
 const MAX_VALUE = 99_999;
@@ -30,8 +25,8 @@ const numberIn = (text: string, min: number): number | null => {
     : Math.min(MAX_VALUE, Math.max(min, number));
 };
 
-function ResourceDialog({
-  title,
+/** Enter, ✓ or leaving saves; Escape drops what was typed. */
+function ResourceFields({
   label,
   lowest,
   numbers,
@@ -39,7 +34,6 @@ function ResourceDialog({
   onSave,
   onClose,
 }: {
-  title: string;
   label: string;
   lowest: number;
   numbers: ResourceNumbers | null;
@@ -49,10 +43,11 @@ function ResourceDialog({
 }) {
   const [currentText, setCurrent] = useState(String(numbers?.current ?? ""));
   const [maxText, setMax] = useState(String(numbers?.max ?? ""));
+  const isDirty = useRef(false);
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    onClose();
+  const save = () => {
+    if (!isDirty.current) return;
+    isDirty.current = false;
     const typed = numberIn(currentText, lowest);
     if (!editableMax) {
       if (numbers && typed !== null)
@@ -68,6 +63,11 @@ function ResourceDialog({
     const max = typedMax ?? Math.max(1, typed ?? 1);
     onSave({ current: Math.min(typed ?? max, max), max });
   };
+  // Closed by a press outside or ✕: what was typed still counts.
+  const latest = useRef(save);
+  latest.current = save;
+  useEffect(() => () => latest.current(), []);
+
   const field = (text: string, change: (text: string) => void, min: number) =>
     ({
       type: "number",
@@ -77,45 +77,53 @@ function ResourceDialog({
       min,
       max: MAX_VALUE,
       value: text,
-      onChange: (event) => change(event.currentTarget.value),
+      onChange: (event) => {
+        isDirty.current = true;
+        change(event.currentTarget.value);
+      },
       onFocus: (event) => event.currentTarget.select(),
     }) satisfies Parameters<typeof TextInput>[0];
 
   return (
-    <Dialog opened onClose={onClose} title={title} className={s.dialog}>
-      <form onSubmit={submit} noValidate>
-        <Stack gap="md">
-          {editableMax ? (
-            <div className={s.pair}>
-              <TextInput
-                label={label}
-                autoFocus
-                {...field(currentText, setCurrent, lowest)}
-              />
-              <TextInput label="Maksimum" {...field(maxText, setMax, 1)} />
-            </div>
-          ) : (
-            <TextInput
-              label={label}
-              autoFocus
-              {...field(currentText, setCurrent, lowest)}
-              rightSection={
-                <Text as="span" color="muted" className={s.suffix}>
-                  / {numbers?.max}
-                </Text>
-              }
-              className={s.single}
-            />
-          )}
-          <Group justify="flex-end" gap="sm">
-            <Button variant="default" onClick={onClose}>
-              Anuluj
-            </Button>
-            <Button type="submit">Zapisz</Button>
-          </Group>
-        </Stack>
-      </form>
-    </Dialog>
+    <form
+      className={s.fields}
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        save();
+        onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") isDirty.current = false;
+      }}
+    >
+      <TextInput
+        label={label}
+        placeholder={maxText}
+        {...field(currentText, setCurrent, lowest)}
+      />
+      {editableMax ? (
+        <TextInput
+          label="Maksimum"
+          placeholder={currentText}
+          {...field(maxText, setMax, 1)}
+        />
+      ) : (
+        <Text as="span" color="muted" className={s.of}>
+          / {numbers?.max}
+        </Text>
+      )}
+      <IconButton
+        type="submit"
+        size={40}
+        variant="filled"
+        tone="accent"
+        tooltip={null}
+        aria-label="Zapisz"
+      >
+        <Check size={18} />
+      </IconButton>
+    </form>
   );
 }
 
@@ -129,6 +137,8 @@ interface ResourceValueProps {
   named?: boolean;
   /** A creature's maximum is the GM's to set. Clearing both numbers then gives null. */
   editableMax?: boolean;
+  /** Coloured by how much is left, like the heart players see instead of the numbers (ConditionMark). */
+  byCondition?: boolean;
   /** GM only. */
   onEdit?: (next: ResourceNumbers | null) => void;
 }
@@ -139,6 +149,7 @@ export function ResourceValue({
   owner,
   named = false,
   editableMax = false,
+  byCondition = false,
   onEdit,
 }: ResourceValueProps) {
   const [editing, setEditing] = useState(false);
@@ -148,56 +159,65 @@ export function ResourceValue({
   };
   const name = `${label}: ${owner}`;
   const icon = <Icon size={14} strokeWidth={2.25} />;
+  const save = (next: ResourceNumbers | null) => {
+    if (next?.current !== shown?.current || next?.max !== shown?.max)
+      onEdit?.(next);
+  };
+  const toggle = () => setEditing(!editing);
+  const bar = shown ? (
+    <NudgeSlider
+      compact
+      name={name}
+      label={
+        named ? (
+          <Text size="sm" color="secondary" truncate>
+            {label}
+          </Text>
+        ) : undefined
+      }
+      icon={icon}
+      tone={tone}
+      colorAt={
+        byCondition
+          ? (current) =>
+              conditionColor(healthCondition({ current, max: shown.max }))
+          : undefined
+      }
+      hint={{ title: label, label: hint }}
+      value={shown.current}
+      max={shown.max}
+      // Dragging stops at zero; a number below it is typed.
+      min={Math.min(0, shown.current)}
+      onChange={onEdit && ((current) => onEdit({ current, max: shown.max }))}
+      onTap={toggle}
+    />
+  ) : (
+    <MaxPull
+      name={name}
+      icon={icon}
+      isEditing={editing}
+      onTap={toggle}
+      onPull={(max) => onEdit?.({ current: max, max })}
+    />
+  );
+  if (!onEdit) return bar;
   return (
-    <>
-      {shown ? (
-        <NudgeSlider
-          compact
-          name={name}
-          label={
-            named ? (
-              <Text size="sm" color="secondary" truncate>
-                {label}
-              </Text>
-            ) : undefined
-          }
-          icon={icon}
-          tone={tone}
-          hint={{ title: label, label: hint }}
-          value={shown.current}
-          max={shown.max}
-          // Dragging stops at zero; a number below it is typed.
-          min={Math.min(0, shown.current)}
-          onChange={
-            onEdit && ((current) => onEdit({ current, max: shown.max }))
-          }
-          onTap={() => setEditing(true)}
-        />
-      ) : (
-        <Tooltip label={label} disabled={editing}>
-          <PlainButton
-            className={s.unset}
-            aria-label={`${name}, ustaw`}
-            onClick={() => setEditing(true)}
-          >
-            {icon}–
-          </PlainButton>
-        </Tooltip>
-      )}
-      {editing && onEdit ? (
-        <ResourceDialog
-          title={owner}
-          label={label}
-          lowest={canBeNegative ? -MAX_VALUE : 0}
-          numbers={shown}
-          editableMax={editableMax}
-          onSave={(next) => {
-            if (next?.current !== shown?.current || next?.max !== shown?.max)
-              onEdit(next);
-          }}
-          onClose={() => setEditing(false)}
-        />
-      ) : null}
-    </>
+    <Popover
+      open={editing}
+      onOpenChange={setEditing}
+      title={owner}
+      width={editableMax ? 272 : 230}
+      focusField
+      trigger={<div className={s.anchor}>{bar}</div>}
+    >
+      <ResourceFields
+        label={label}
+        lowest={canBeNegative ? -MAX_VALUE : 0}
+        numbers={shown}
+        editableMax={editableMax}
+        onSave={save}
+        onClose={() => setEditing(false)}
+      />
+    </Popover>
   );
 }

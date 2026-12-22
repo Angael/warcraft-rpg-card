@@ -18,7 +18,7 @@ const meta = {
     name: "Grommash Krwawy Kieł",
     character: createMockCharacter(),
     isGm: true,
-    combat: true,
+    rolling: false,
     isActive: false,
     onSend: noop,
     onEditResources: noop,
@@ -51,7 +51,6 @@ export const GmEnemy: Story = {
   args: {
     participant: MOCK_NPC,
     name: "Ogr strażnik",
-    onTogglePlace: noop,
     character: undefined,
     onOpen: undefined,
   },
@@ -66,7 +65,6 @@ export const PlayerEnemy: Story = {
       bench: [],
     }).participants[0]!,
     isGm: false,
-    onTogglePlace: undefined,
   },
 };
 export const PlayerEnemyDown: Story = {
@@ -81,7 +79,6 @@ export const GmNpcWithoutHealth: Story = {
     participant: { ...MOCK_BENCHED_NPC, health: undefined },
     name: "Wartownik",
     isBenched: true,
-    onTogglePlace: noop,
   },
 };
 export const OutOfCombat: Story = {
@@ -104,7 +101,7 @@ export const GmWithNote: Story = {
 };
 export const BeforeCombat: Story = {
   args: {
-    combat: false,
+    rolling: true,
     participant: { ...MOCK_CHARACTER_PARTICIPANT, initiative: null },
   },
 };

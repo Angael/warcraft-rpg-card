@@ -30,7 +30,11 @@ export const BetweenFights: Story = {
   args: {
     view: {
       ...mockCampaign(MOCK_NPC.id),
-      state: { ...mockCampaign(MOCK_NPC.id).state, combat: null },
+      state: {
+        ...mockCampaign(MOCK_NPC.id).state,
+        combat: null,
+        rolling: true,
+      },
     },
   },
 };

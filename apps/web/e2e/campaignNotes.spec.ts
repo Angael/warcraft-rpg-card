@@ -1,6 +1,12 @@
 // The GM's notes and what players get from them, live, in separate signed-in browsers against the real API.
 import { type Locator, type Page, expect } from "@playwright/test";
-import { button, sali, test } from "./campaignTable";
+import {
+  button,
+  closeWithEscape,
+  sali,
+  startFight,
+  test,
+} from "./campaignTable";
 
 const ART = "public/wiki/images/classPath/";
 const MAP = `${ART}paladyn_rycerz_srebrnej_dloni_06.avif`;
@@ -107,20 +113,19 @@ test("the GM shows a map and a text, and players get them where they are", async
   await player.reload();
   await expect(letter).toBeVisible();
   await expect(letter).toContainText("O świcie");
-  await player.keyboard.press("Escape");
-  await expect(letter).toHaveCount(0);
+  await closeWithEscape(player, letter);
   await expect(player.getByText("Strażnicy")).toHaveCount(0);
 
-  // Battle mode has none of it: it all lies on the Kampania page.
+  // Battle mode has none of it: it all lies on the Kampania page. Nor does it ask for initiative without a fight.
   await player.goto("/battle");
   await expect(
-    player.getByRole("region", { name: "Przy stole" }),
+    player.getByRole("link", { name: "Kampania", exact: true }),
   ).toBeVisible();
+  await expect(player.getByLabel(/inicjatyw/i)).toHaveCount(0);
   await expect(button(player, "Mapa portu")).toHaveCount(0);
   await player.getByRole("link", { name: "Kampania", exact: true }).click();
   await button(gallery, "Mapa portu").click();
-  await expect(viewer).toBeVisible();
-  await player.keyboard.press("Escape");
+  await closeWithEscape(player, viewer);
 
   if (phone) await gm.getByRole("link", { name: "Wróć do materiałów" }).click();
   // The old address still leads there.
@@ -395,29 +400,34 @@ test("the GM drags things onto the table and off it, and players read Markdown",
 
   // The table page: both lie under the table; the map is dragged onto it.
   await gm.goto(gm.url().split("/materials")[0]);
-  const under = gm.getByRole("list", { name: "Materiały za ekranem" });
+  const under = gm.getByRole("list", { name: "Materiały za zasłoną" });
   const onTable = gm.getByRole("region", { name: "Materiały na stole" });
   await expect(under.getByRole("listitem")).toHaveCount(2);
-  const map = under.getByRole("listitem").filter({
-    has: gm.getByRole("button", { name: MAP_TITLE, exact: true }),
-  });
-  // Both in sight: the table's strip lies above the "Ekran mistrza" panel.
-  await onTable.evaluate((zone) => zone.scrollIntoView({ block: "start" }));
-  const from = await map.boundingBox();
-  const to = await onTable.boundingBox();
-  if (!from || !to) throw new Error("not laid out");
-  await gm.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
-  await gm.mouse.down();
-  await gm.mouse.move(from.x + from.width / 2 + 10, from.y + 10, { steps: 3 });
-  await gm.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
-  await gm.mouse.up();
+  const dragOver = async (name: string, target: Locator) => {
+    const tile = gm
+      .getByRole("list", { name: /^Materiały (na stole|za zasłoną)$/ })
+      .getByRole("listitem")
+      .filter({ has: gm.getByRole("button", { name, exact: true }) });
+    // Both in sight: the table's strip lies above the GM screen.
+    await onTable.evaluate((zone) => zone.scrollIntoView({ block: "start" }));
+    await tile.scrollIntoViewIfNeeded();
+    const from = await tile.boundingBox();
+    const to = await target.boundingBox();
+    if (!from || !to) throw new Error("not laid out");
+    const [x, y] = [from.x + from.width / 2, from.y + from.height / 2];
+    await gm.mouse.move(x, y);
+    await gm.mouse.down();
+    await gm.mouse.move(x + 10, y + 10, { steps: 3 });
+    await gm.mouse.move(to.x + to.width / 2, to.y + 60, { steps: 8 });
+    await gm.mouse.up();
+  };
+  await dragOver(MAP_TITLE, onTable);
   await expect(
     gm.getByRole("list", { name: "Materiały na stole" }).getByRole("listitem"),
   ).toHaveCount(1);
   await expect(player.getByText("Marek pokazuje")).toBeVisible();
 
-  // The eye does the same without dragging.
-  await button(gm, "Pokaż graczom: Pułapka").click();
+  await dragOver("Pułapka", onTable);
   await player.getByRole("link", { name: "Kampania", exact: true }).click();
   const gallery = player.getByRole("list", {
     name: "Udostępnione materiały",
@@ -430,10 +440,13 @@ test("the GM drags things onto the table and off it, and players read Markdown",
   await expect(letter.locator("strong")).toHaveText("Podłoga");
   await expect(letter.locator("[data-callout=warning]")).toContainText("Kolce");
   await expect(letter.locator("b")).toHaveCount(0);
-  await player.keyboard.press("Escape");
+  await closeWithEscape(player, letter);
 
   // Off the table again: hidden from the players.
-  await button(gm, `Schowaj przed graczami: ${MAP_TITLE}`).click();
+  await dragOver(
+    MAP_TITLE,
+    gm.getByRole("heading", { name: /^Zasłona Mistrza Gry/ }),
+  );
   await expect(gallery.getByRole("listitem")).toHaveCount(1);
   await expect(button(player, "Pułapka")).toBeVisible();
 });
@@ -441,7 +454,7 @@ test("the GM drags things onto the table and off it, and players read Markdown",
 test("new handouts stay above the independent turn queue", async ({
   campaign: { gm, player },
 }) => {
-  await button(gm, "Rozpocznij walkę").click();
+  await startFight(gm);
   await openNotes(gm);
   await button(gm, "Nowy folder").click();
   await gm.getByLabel("Nazwa folderu").fill("Tymczasowy");

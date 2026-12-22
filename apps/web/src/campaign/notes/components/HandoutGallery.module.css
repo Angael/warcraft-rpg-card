@@ -1,6 +1,7 @@
 /* Rows of one height filled edge to edge; the empty item at the end keeps the last row from being stretched. */
 .gallery {
   --row: 190px;
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -62,6 +63,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 14px;
+  border: 1px solid var(--border-strong);
   background: var(--bg-float);
   color: var(--text);
   text-align: left;
@@ -73,7 +75,9 @@
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  /* Whole words to the next line; only one too long for the paper is broken. */
+  overflow-wrap: break-word;
+  hyphens: auto;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
@@ -139,6 +143,8 @@
 .small {
   --row: 96px;
   flex-wrap: nowrap;
+  /* Not shorter when its only tile is in the hand. */
+  min-height: 100px;
   overflow-x: auto;
   padding-bottom: 4px;
   scrollbar-width: thin;
@@ -170,10 +176,21 @@
 .grab {
   cursor: grab;
 }
-.dragging {
-  opacity: 0.35;
+/* In the hand: its place waits empty, or closes when it would land elsewhere. */
+.source,
+.away {
+  opacity: 0;
+}
+.away {
+  position: absolute;
+  pointer-events: none;
+}
+/* Where it would land. */
+.slot {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-5) 26%, transparent);
 }
 /* A sheet of paper needs room for its title beside the eye. */
-.small .tile:has(.paper) {
+.small .tile:is(:has(.paper), [data-paper]) {
   width: 132px;
 }

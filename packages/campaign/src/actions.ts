@@ -18,6 +18,10 @@ import {
 type NpcKind = Exclude<Participant["kind"], "character">;
 
 export type CampaignAction =
+  /** Before a fight: everybody rolls for initiative. The fight itself starts with `startCombat`. */
+  | { type: "callInitiative" }
+  /** No fight after all. */
+  | { type: "cancelInitiative" }
   | { type: "startCombat" }
   | { type: "endCombat" }
   /** `round` and `activeId` say which turn ends, so two people clicking at once end it only once. */
@@ -123,6 +127,8 @@ export const parseAction = (body: unknown): CampaignAction | null => {
   const a = body as Json;
   const { type } = a;
   switch (type) {
+    case "callInitiative":
+    case "cancelInitiative":
     case "startCombat":
     case "endCombat":
       return { type };
@@ -293,6 +299,24 @@ export const applyAction = (
   newId: () => string,
 ): CampaignState => {
   const { combat, participants, bench } = state;
+  /** Between fights. Initiative is rolled again for every fight. */
+  const atPeace = (): CampaignState => {
+    const reset = ({
+      turnRenewal: _renewal,
+      ...p
+    }: Participant): Participant => ({
+      ...p,
+      initiative: null,
+      ended: [],
+    });
+    const { rolling: _rolling, ...rest } = state;
+    return {
+      ...rest,
+      combat: null,
+      participants: participants.map(reset),
+      bench: bench.map(reset),
+    };
+  };
   const update = (
     id: string,
     change: (participant: Participant) => Participant,
@@ -317,35 +341,26 @@ export const applyAction = (
       const { minutes, newDay, at } = action;
       return { ...state, lastTimePassed: { minutes, newDay, at } };
     }
+    case "callInitiative":
+      return combat || state.rolling || !participants.some((p) => p.inCombat)
+        ? state
+        : { ...state, rolling: true };
+    case "cancelInitiative":
+      return state.rolling ? atPeace() : state;
     case "startCombat": {
       if (combat) return state;
       const sorted = [...participants].sort(byInitiative);
       const first = sorted.find((p) => p.inCombat);
       if (!first) return state;
+      const { rolling: _rolling, ...rest } = state;
       return {
-        ...state,
+        ...rest,
         participants: sorted.map((p) => ({ ...p, ended: [] })),
         combat: { round: 1, activeId: first.id },
       };
     }
-    case "endCombat": {
-      if (!combat) return state;
-      // Initiative is rolled again for every fight.
-      const reset = ({
-        turnRenewal: _renewal,
-        ...p
-      }: Participant): Participant => ({
-        ...p,
-        initiative: null,
-        ended: [],
-      });
-      return {
-        ...state,
-        combat: null,
-        participants: participants.map(reset),
-        bench: bench.map(reset),
-      };
-    }
+    case "endCombat":
+      return combat ? atPeace() : state;
     case "endTurn":
       return combat?.round === action.round &&
         combat.activeId === action.activeId
