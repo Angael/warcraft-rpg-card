@@ -1,6 +1,6 @@
 ---
 name: agent-playtest
-description: Play one race × class × path combination of the Warcraft RPG app end to end, from character creation to "can this be played at the table", and record the findings in a per-combination report. Use when the user invokes /agent-playtest or asks to playtest a character, race, class or path, asks which combinations were already playtested, or what to playtest next.
+description: Use only when user deliberately invokes this skill, play one race × class × path combination of the Warcraft RPG app end to end and record findings
 ---
 
 # Agent playtest
@@ -53,11 +53,13 @@ Read the text for facts and look at the screenshots for looks. Always create the
 
 ## Play it
 
-Work through these in order. Write findings into the report as you go, so an interrupted run leaves a usable `partial` report.
+These steps are what every report has to cover, not a script. Change the order, follow what looks suspicious, try odd builds and spend the time where this class is interesting. Write findings into the report as you go, so an interrupted run leaves a usable `partial` report.
+
+Play it as someone who wants to enjoy this class, and have opinions. The user wants your own ideas too: what would make this class simpler or more fun to run in the app, what you would show, merge, automate or drop. Ideas need no proof and no rulebook quote; they go under "Inne" in the report.
 
 1. **Create.** Go through the wizard with this race, origin, class and path. Is every choice the handbook asks for offered, once, with enough explanation to choose? Does the summary match what you picked?
 2. **Check the numbers at level 1.** Work out from the source text, before looking at the sheet or `derive.ts`: characteristics, max health, energy, stamina, any class resource, movement, starting skills and PU. Then compare. Open the breakdown tooltips and check that every bonus names its source and none is missing or counted twice.
-3. **Level up** to 10, then 20, through the level dialog. Take the path levels and talents that suit the build. Are pending choices visible, are the levels that should ask really asking, do bonuses arrive at the right level, and is everything still there after a reload? Recheck the numbers at each stop. If the path has something later (up to 25), look at that too.
+3. **Level up, stopping at every decision.** After level 1, stop at every level where the path gives something and at every talent level (5, 10, 15, 20, 25), up to 25. Take the levels from the path's file in `packages/handbook/content/classes/<class>/paths/`. At each stop: is the pending choice visible, are all its options there and explained, does what you pick (and what comes without a pick) arrive at this level and not earlier, do the numbers change by exactly that much, and is it still there after a reload? Pick what suits the build, but read the options you leave too.
 4. **Buy abilities.** Spend the PU the way a player of this build would, from every book they can open. Check prices, refunds, circles and locked books. Try to buy what should not be available: a foreign book, too high a circle, an unmet requirement, no PU left. A visible warning is enough where the GM may allow it; silence is not.
 5. **Go through the abilities.** Every ability from the race, origin, class, path and talents, plus the ones you bought. For each one compare the card with the source text:
    - cost, cooldown, range, duration, damage formula and success chance are shown and right, including changes made by talents or path options;
@@ -81,7 +83,9 @@ Say what you didn't get to. A guess marked as a guess is useful; an ability list
 Copy [report-template.md](report-template.md) to `reports/<race>[-<origin>]--<class>-<path>.md`, for example `reports/ludzie-upadle_krolestwa--wojownik-gladiator.md`. Write it in Polish, short and concrete; a developer should be able to act on a finding without replaying the character.
 
 - `status` is `partial` until all eight steps are done, then `done`.
+- `levels` lists every level you stopped at.
 - `verdict` is `playable`, `playable-with-notes` (works, but with manual work or errors a player can live with) or `not-playable` (something breaks the character or its signature mechanic).
+- "Inne" is for ideas, simplifications and impressions that are not findings. Don't leave it empty.
 - `books` lists handbook school ids whose abilities you checked in full, so later runs can skip them.
 - Finding headings start with `[open]` or `[fixed]`; the script counts the open ones. On a retest change the tag and keep the text.
 
