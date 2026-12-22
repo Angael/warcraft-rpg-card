@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test";
-import type {
-  CampaignAction,
-  CampaignInvite,
-  CampaignSummary,
-  CampaignView,
+import {
+  type CampaignAction,
+  type CampaignInvite,
+  type CampaignSummary,
+  type CampaignView,
+  RENEWAL_RULES,
 } from "@wrpg/campaign";
 import { make, table } from "./testTable.ts";
 
@@ -859,3 +860,79 @@ test("both pools of a character renew on its save, and the GM edits each", async
   await gm.act(id, { type: "endCombat" });
   expect(await pools()).toEqual({ energy: 5, rage: 0, other });
 });
+
+const ENERGY_LIMITS = {
+  health: 20,
+  energy: 10,
+  stamina: 9,
+  preparationPoints: 2,
+};
+
+/** Energia of a character with 2 of it: after the first turn's certain point, then after each answer. */
+const ASKED = [
+  ["ability:pandareni:wielki_apetyt", "start", 3, { yes: 4, no: 3 }],
+  [
+    "pathOption:lowca:wybraniec_dzikich_ostepow:6:blogoslawienstwo_bogini",
+    "start",
+    3,
+    { yes: 4, no: 3 },
+  ],
+  ["ability:cien:forma_cienia", "start", 2, { yes: 2, no: 3 }],
+  ["ability:mistrzostwo_cieni:mroczne_serce", "start", 3, { yes: 4, no: 3 }],
+  ["talent:czarnoksieznik:5:potega_samotnosci", "end", 3, { yes: 3, no: 4 }],
+  ["pathOption:lotr:blazen:1:jazda_na_monocyklu", "end", 3, { yes: 4, no: 3 }],
+] as const;
+
+test("every rule that asks is one of the tested ones", () => {
+  expect(ASKED.map(([id]): string => id).sort()).toEqual(
+    RENEWAL_RULES.filter(({ use }) => use !== "auto")
+      .map(({ id }) => id)
+      .sort(),
+  );
+});
+
+test.each(
+  ASKED.flatMap(([ruleId, at, certain, after]) => [
+    { ruleId, at, certain, yes: true, expected: after.yes },
+    { ruleId, at, certain, yes: false, expected: after.no },
+  ]),
+)(
+  "the player's answer is written on the save: $ruleId, $yes",
+  async ({ ruleId, at, certain, yes, expected }) => {
+    const { gm, ala, sali, id } = await table();
+    await ala.save(
+      "sali",
+      { resources: { health: 9, energy: 2 } },
+      { limits: ENERGY_LIMITS, renewalIds: [ruleId] },
+    );
+    const energy = async () =>
+      (
+        (await (
+          await ala.request("characters/sali")
+        ).json()) as ResourceSaveResponse
+      ).character.resources.energy;
+    const owed = async () =>
+      (await ala.campaign(id)).state.participants.find((p) => p.id === sali)
+        ?.renewal?.owed;
+
+    await gm.act(id, { type: "startCombat" });
+    if (at === "end") {
+      expect(await owed()).toBeUndefined();
+      await ala.act(id, { type: "endTurn", activeId: sali, round: 1 });
+    }
+    expect(await owed()).toEqual({ [ruleId]: 1 });
+    expect(await energy()).toBe(certain);
+
+    const answer = {
+      type: "answerRenewal",
+      participantId: sali,
+      ruleId,
+      yes,
+    } as const;
+    expect((await ala.act(id, answer)).status).toBe(200);
+    expect(await energy()).toBe(expected);
+    expect(await owed()).toBeUndefined();
+    await ala.act(id, answer);
+    expect(await energy()).toBe(expected);
+  },
+);
