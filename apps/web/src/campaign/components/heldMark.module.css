@@ -23,15 +23,6 @@
   opacity: 1;
   scale: 1;
 }
-.mark svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 @media (prefers-reduced-motion: reduce) {
   .mark {
     transition: none;

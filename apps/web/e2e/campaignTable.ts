@@ -135,11 +135,16 @@ export const test = base.extend<{
   },
 });
 
+/** Starts the fight once the initiative is called. The button that called it takes a quick second press for a double
+ * click and ignores it, and a test types the rolls faster than that. */
+export async function startRolled(gm: Page) {
+  await gm.waitForTimeout(400);
+  await button(gm, "Do walki!").click();
+}
+
 /** Calls for initiative and starts at once, whoever has rolled. */
 export async function startFight(gm: Page) {
   await button(gm, "Zacznij walkę").click();
   await expect(button(gm, "Jednak bez walki")).toBeVisible();
-  // Longer than a double click.
-  await gm.waitForTimeout(400);
-  await button(gm, "Do walki!").click();
+  await startRolled(gm);
 }

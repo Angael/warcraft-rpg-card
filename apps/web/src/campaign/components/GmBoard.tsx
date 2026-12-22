@@ -19,8 +19,8 @@ import {
   type ReactNode,
   type Ref,
   useId,
+  useMemo,
   useRef,
-  useState,
 } from "react";
 import { flushSync } from "react-dom";
 import type { BoardList } from "../boardOrder";
@@ -193,7 +193,8 @@ export function GmBoard({
     };
   const latest = useRef(readBoard);
   latest.current = readBoard;
-  const [drag] = useState(() => createRowDrag(() => latest.current()));
+  // A memo, not a state: a hot update makes it again. A state would keep the class names of the styles it replaced.
+  const drag = useMemo(() => createRowDrag(() => latest.current()), []);
 
   const see = () =>
     seeRows(

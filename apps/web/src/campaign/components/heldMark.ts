@@ -28,7 +28,7 @@ export const tellHeldMark = (
   // Leaving, it keeps its picture while it fades.
   if (to && mark.dataset.to !== to) {
     mark.dataset.to = to;
-    mark.innerHTML = `<svg viewBox="0 0 24 24">${to === "table" ? EYE : EYE_OFF}</svg>`;
+    mark.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${to === "table" ? EYE : EYE_OFF}</svg>`;
   }
   mark.toggleAttribute("data-shown", to !== null);
 };

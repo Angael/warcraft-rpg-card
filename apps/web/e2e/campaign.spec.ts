@@ -15,6 +15,7 @@ import {
   sali,
   settings,
   startFight,
+  startRolled,
   table,
   test,
   zhaara,
@@ -97,7 +98,7 @@ test("a GM runs a fight for two players", async ({
   await roll.fill("9");
   await roll.press("Enter");
   await expect(gm.getByLabel(`Inicjatywa: ${sali}`)).toHaveValue("9");
-  await button(gm, "Do walki!").click();
+  await startRolled(gm);
   await expectOrder(table(gm), ["Ork", sali, zhaara]);
   await expect(row(table(gm), "Ork")).toHaveAttribute("aria-current", "step");
   await expectOrder(table(other), ["Ork", sali, zhaara]);
