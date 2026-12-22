@@ -1,510 +1,554 @@
-/* A folding screen standing on the bottom edge of the page: a middle leaf and two doors of dark leather, hinged in
- * brass. No texture: the leather is shaded like a surface, lit from behind its top edge. Folding, the doors swing shut
- * over the middle leaf (a wardrobe) while the screen flies down until only the crest shows. Both at once. */
+/* Three leaves of painted board standing on the bottom edge of the page. What makes it a thing is its geometry, not a
+ * texture: the side leaves are turned to the GM, the bare board shows along the cut edge, and each leaf has one flat
+ * shade for the light it gets. The eye is at the height of the table, so the leaves stand on one straight line.
+ * Folding is one move: the leaves turn while it sinks, on the same clock. */
 .screen {
-  --leather: color-mix(in srgb, var(--accent-9) 22%, #160f0a);
-  --leather-deep: color-mix(in srgb, var(--accent-9) 10%, #0d0906);
-  --brass: color-mix(in srgb, var(--accent-3) 70%, #c9a15c);
-  --brass-dim: color-mix(in srgb, var(--brass) 30%, transparent);
-  --folded-height: 72px;
-  --swing: 720ms cubic-bezier(0.65, 0, 0.25, 1);
-  --leaf-max: max(170px, min(40dvh, 100dvh - 520px));
+  --edge: 3px;
+  --tab-height: 36px;
+  /* `--height`: how high the GM pulled it (GmScreen). */
+  --leaf-height: min(var(--height, clamp(236px, 38dvh, 460px)), 100dvh - 110px);
+  /* The tab and a strip of the picture. In px: read by GmScreen and screenResize. */
+  --folded-height: 68px;
+  --swing: 560ms cubic-bezier(0.45, 0.05, 0.25, 1);
   position: fixed;
-  bottom: 0;
+  inset: auto 0 0;
   z-index: 25;
+  width: min(95%, 2100px);
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  padding-top: 20px;
-  filter: drop-shadow(0 -10px 26px color-mix(in srgb, black 38%, transparent));
+  /* Beside the tab the page can be clicked. */
+  pointer-events: none;
   transition: translate var(--swing);
 }
-/* Down until the crest and the top of the shut doors show. */
+.screen > * {
+  pointer-events: auto;
+}
 .screen:not([data-open]) {
   translate: 0 calc(100% - var(--folded-height));
 }
-
-.embers {
-  position: absolute;
-  inset: 20px 0 0;
-  width: 100%;
-  height: calc(100% - 20px);
-  pointer-events: none;
-  z-index: 3;
+/* Something is held that can go behind it: the folded screen opens a crack, and wider when it is over it. */
+.screen:not([data-open])[data-peek] {
+  --swing: 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  translate: 0 calc(100% - var(--folded-height) - 74px);
 }
-.screen:not([data-open]) .embers {
-  display: none;
+.screen:not([data-open])[data-peek][data-target="screen"] {
+  translate: 0 calc(100% - var(--folded-height) - 104px);
 }
-
+/* Pulled by hand: it follows one to one. */
+.screen[data-resizing],
+.screen[data-resizing] :is(.left, .right) {
+  transition: none;
+}
+.screen[data-resizing],
+.screen[data-resizing] * {
+  cursor: ns-resize;
+  user-select: none;
+}
 .screen ::selection {
   background: var(--accent-8);
   color: var(--text-on-tone);
 }
 
-/* ---------- The crest on the top edge: counts, folds and unfolds ---------- */
+/* ---------- The tab: cut from the same board as the middle leaf, so no line runs between them ---------- */
 .heading {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50% 0;
-  z-index: 5;
-  margin: 0;
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  margin: 0 0 calc(-1 * var(--edge));
   font: inherit;
 }
-.crest {
+.tab {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 46px;
-  padding: 0 16px 0 4px;
-  border: 1.5px solid var(--brass);
-  border-radius: 999px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--leather) 80%, #3a2716),
-    var(--leather-deep)
-  );
-  box-shadow: 0 8px 18px -6px black, inset 0 1px 0
-    color-mix(in srgb, var(--brass) 45%, transparent);
-  color: var(--text-muted);
-  white-space: nowrap;
-  transition: border-color 160ms var(--ease-out);
-}
-.crest:hover {
-  border-color: var(--accent-2);
-}
-.crest:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-.title {
+  height: calc(var(--tab-height) + var(--edge));
+  padding: 0 14px;
+  border: var(--edge) solid var(--bg-board-edge);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--bg-board);
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 1;
   color: var(--text);
+  white-space: nowrap;
+  touch-action: none;
 }
-.note {
-  font-size: var(--fs-sm);
+.tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.grip,
+.chevron {
+  color: var(--text-muted);
 }
 .chevron {
-  flex: none;
   transition: rotate var(--swing);
+}
+.tab:hover :is(.grip, .chevron) {
+  color: var(--text);
 }
 .screen:not([data-open]) .chevron {
   rotate: 180deg;
 }
-
-.ring {
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent-6) 42%, transparent),
-    transparent 70%
-  );
-}
-.runes {
+/* The whole top edge can be pulled. */
+.edge {
   position: absolute;
-  inset: 0;
-  fill: none;
-  stroke: var(--accent-4);
-  transition: rotate 900ms var(--ease-out), filter 200ms var(--ease-out);
-  filter: drop-shadow(
-    0 0 4px color-mix(in srgb, var(--accent-5) 80%, transparent)
-  );
-}
-.screen[data-open] .runes {
-  rotate: 90deg;
-}
-.screen[data-target] .runes {
-  rotate: 210deg;
-  stroke: var(--accent-2);
-}
-.rim {
-  stroke-width: 0.8;
-  opacity: 0.6;
-}
-.ticks {
-  stroke-width: 4;
-  stroke-dasharray: 0.7 1.3 0.7 1.3 0.7 5.3;
-}
-.count {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: lining-nums tabular-nums;
-  color: var(--text);
-  animation: stamp 380ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-@keyframes stamp {
-  from {
-    opacity: 0;
-    scale: 1.9;
-    filter: blur(4px);
-  }
+  inset: -7px 0 auto;
+  z-index: 4;
+  height: 16px;
+  cursor: ns-resize;
+  touch-action: none;
 }
 
-/* ---------- The leaves: door, middle leaf, door; each door half as wide as the middle, so shut they cover it ---------- */
-.inner {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
+/* ---------- The leaves ---------- */
 .leaves {
-  position: relative;
+  height: var(--leaf-height);
+}
+/* Scrolls only on narrow screens; here it must not flatten or cut the leaves. */
+.whole {
+  height: 100%;
+}
+.whole::before,
+.whole::after {
+  display: none;
+}
+.wholeScroller.wholeScroller {
+  overflow: visible;
+}
+/* A side leaf is half of the middle one: shut, the two meet. */
+.fold {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-  align-items: stretch;
-  min-height: 0;
-  padding-inline: 34px;
-  perspective: 1500px;
-  /* Measured from the bottom edge, which never moves: a growing screen keeps its buttons in place. */
-  perspective-origin: 50% calc(100% - 320px);
+  height: var(--leaf-height);
+  perspective: 2600px;
+  perspective-origin: 50% 100%;
 }
 .leaf {
   position: relative;
   min-width: 0;
-  border-top: 1.5px solid var(--brass);
-  background: var(--leather);
+  min-height: 0;
 }
-
-/* The middle leaf faces the GM and catches the light from behind the screen. */
-.body {
+.middle,
+.face {
+  border-top: var(--edge) solid var(--bg-board-edge);
+  transition: border-color 160ms var(--ease-out);
+}
+/* Each leaf stands in front of the page: its shadow goes up, not over the next leaf. */
+.middle,
+.face,
+.cover {
+  box-shadow: 0 -14px 26px -16px rgba(52, 38, 16, 0.55);
+}
+.screen[data-target="screen"] :is(.middle, .face, .tab) {
+  border-color: var(--accent-5);
+}
+.middle {
+  display: flex;
+  background: var(--bg-board);
+}
+.list {
+  flex: 1;
+  min-width: 0;
+}
+.order {
   --gap: 6px;
-  /* Rows are raised tiles of lighter leather, so they stand off the leaf. */
-  --bg-inset-2: color-mix(in srgb, var(--accent-9) 16%, #3d2d21);
-  --border: color-mix(in srgb, var(--brass) 26%, transparent);
   container: order / inline-size;
   display: flow-root;
-  max-height: var(--leaf-max);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 26px 14px 14px;
-  background: radial-gradient(
-    120% 90% at 50% 0%,
-    color-mix(in srgb, var(--accent-8) 22%, var(--leather-deep)),
-    var(--leather-deep) 72%
-  );
-  box-shadow: -1px 0 0 black, 1px 0 0 black;
-  scrollbar-color: var(--border-strong) transparent;
-}
-.screen[data-target] .body {
-  background: radial-gradient(
-    120% 90% at 50% 0%,
-    color-mix(in srgb, var(--accent-6) 42%, var(--leather)),
-    var(--leather) 75%
-  );
-}
-/* Rows lift off the leather: a shadow under, a lit top edge. */
-.body li {
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--brass) 22%, transparent) inset, 0
-    8px 16px -8px black, 0 2px 4px -1px
-    color-mix(in srgb, black 60%, transparent);
-  transition: box-shadow 160ms var(--ease-out);
-}
-.body li:hover {
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--brass) 40%, transparent) inset, 0
-    12px 22px -10px black, 0 2px 4px -1px black;
+  margin: 10px 14px 14px;
 }
 
-/* ---------- Hinges: two brass knuckles on each joint, on the middle leaf's edges; the doors turn about them ---------- */
-.leaves::before,
-.leaves::after {
-  content: "";
-  position: absolute;
-  z-index: 4;
-  top: 15px;
-  bottom: 30px;
-  width: 10px;
-  pointer-events: none;
-  /* Dark seams and bright rims split each barrel into interlocking knuckles. */
-  --seams: repeating-linear-gradient(
-    to bottom,
-    transparent 0 13px,
-    var(--leather-deep) 13px 15px,
-    var(--brass) 15px 16px
-  );
-  background:
-    var(--seams) top / 100% 46px no-repeat,
-    var(--seams) bottom / 100% 46px no-repeat,
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--brass) 40%, black),
-      var(--brass) 40%,
-      #fff3d0 55%,
-      var(--brass) 70%,
-      color-mix(in srgb, var(--brass) 40%, black)
-    ) top / 100% 46px no-repeat,
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--brass) 40%, black),
-      var(--brass) 40%,
-      #fff3d0 55%,
-      var(--brass) 70%,
-      color-mix(in srgb, var(--brass) 40%, black)
-    ) bottom / 100% 46px no-repeat,
-    linear-gradient(
-      90deg,
-      transparent 40%,
-      color-mix(in srgb, var(--brass) 55%, black) 40% 60%,
-      transparent 60%
-    ) center / 100% 100% no-repeat;
-  border-radius: 5px;
-  filter: drop-shadow(0 2px 2px black);
-}
-/* On the joints: the doors are a quarter of the inner width each. */
-.leaves::before {
-  left: calc(34px + (100% - 68px) / 4 - 5px);
-}
-.leaves::after {
-  right: calc(34px + (100% - 68px) / 4 - 5px);
-}
-
-/* ---------- The doors ---------- */
-.door {
-  transform-style: preserve-3d;
-  transition: transform var(--swing), filter var(--swing);
+/* The side leaves turn about the folds. The angles are also in screenResize. */
+.left,
+.right {
   z-index: 2;
+  transform-style: preserve-3d;
+  transition: transform var(--swing);
 }
-.door[data-leaf="adders"] {
+.left {
   transform-origin: right center;
-  /* Open: turned a little towards the GM, as a screen stands. */
-  transform: rotateY(14deg);
-  border-top-left-radius: 14px;
-  background: linear-gradient(90deg, var(--leather-deep), var(--leather) 85%);
+  transform: rotateY(13deg);
 }
-.door[data-leaf="side"] {
+.right {
   transform-origin: left center;
-  transform: rotateY(-14deg);
-  border-top-right-radius: 14px;
-  background: linear-gradient(270deg, var(--leather-deep), var(--leather) 85%);
+  transform: rotateY(-13deg);
 }
 /* Shut over the middle leaf, a hair in front of it. */
-.screen:not([data-open]) .door[data-leaf="adders"] {
-  transform: rotateY(180deg) translateZ(-2px);
+.screen:not([data-open]) .left {
+  transform: rotateY(179.5deg);
 }
-.screen:not([data-open]) .door[data-leaf="side"] {
-  transform: rotateY(-180deg) translateZ(-2px);
+.screen:not([data-open]) .right {
+  transform: rotateY(-179.5deg);
+}
+.screen:not([data-open])[data-peek] .left {
+  transform: rotateY(128deg);
+}
+.screen:not([data-open])[data-peek] .right {
+  transform: rotateY(-128deg);
+}
+.screen:not([data-open])[data-peek][data-target="screen"] .left {
+  transform: rotateY(116deg);
+}
+.screen:not([data-open])[data-peek][data-target="screen"] .right {
+  transform: rotateY(-116deg);
+}
+/* ---------- While something is held, the side it can go to is lit, and brighter when it is over it ---------- */
+.middle::after,
+.face::after,
+.tableLight {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: color-mix(in srgb, var(--accent-5) 11%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+}
+.screen[data-peek] :is(.middle, .face)::after {
+  opacity: 0.35;
+}
+.screen[data-target="screen"] :is(.middle, .face)::after {
+  opacity: 1;
+}
+/* The table is all the page behind the screen, so its light has no edge there. */
+.tableLight {
+  position: fixed;
+  z-index: 35;
+  box-shadow: inset 0 0 0 4px var(--accent-5), inset 0 0 90px
+    color-mix(in srgb, var(--accent-5) 45%, transparent);
+}
+.screen[data-reveal] {
+  z-index: 36;
+}
+.screen[data-reveal] + .tableLight {
+  opacity: 0.35;
+}
+.screen[data-target="table"] + .tableLight {
+  opacity: 1;
 }
 .face {
-  height: 100%;
-  max-height: var(--leaf-max);
-  overflow-y: auto;
-  padding: 26px 14px 14px;
-  backface-visibility: hidden;
-  scrollbar-color: var(--border-strong) transparent;
-}
-/* The left door's buttons stand on its bottom edge: the screen grows upwards, a button never moves from under the
- * pointer. */
-.door[data-leaf="adders"] .face {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: safe flex-end;
+  overflow: hidden;
+  background: var(--bg-board);
+  backface-visibility: hidden;
 }
-/* The outside of a door: plain leather, a brass edge and a pull by the edge where the doors meet. */
-.back {
+/* The light comes from the right: one leaf is turned from it, the other to it. The fold itself is a dark crease. */
+.left .face {
+  padding: 14px 14px 0;
+  border-top-left-radius: 10px;
+  background: linear-gradient(
+      270deg,
+      color-mix(in srgb, black 45%, transparent),
+      transparent 12px
+    ), color-mix(in srgb, black 24%, var(--bg-board));
+}
+.right .face {
+  border-top-right-radius: 10px;
+  background: linear-gradient(
+      90deg,
+      color-mix(in srgb, black 45%, transparent),
+      transparent 12px
+    ), color-mix(in srgb, white 5%, var(--bg-board));
+}
+.side {
+  padding: 14px 16px;
+}
+
+/* What the players see of it: one picture printed over both covers, in the colours of the board, inside a thin frame.
+ * The aspects' dragons against the black flight, from the handbook. */
+.cover {
   position: absolute;
-  /* Only to look at: a back turned away still catches clicks in some browsers. */
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
-  inset: -1.5px 0 0;
   transform: rotateY(180deg);
   backface-visibility: hidden;
-  border-top: 1.5px solid var(--brass);
-  background: radial-gradient(
-      circle at var(--pull-x) 39px,
-      #fff3d0 0 2px,
-      var(--brass) 3px 7px,
-      color-mix(in srgb, var(--brass) 30%, black) 8px,
-      transparent 9px
-    ),
-    linear-gradient(
-      var(--pull-dir),
-      var(--leather-deep),
-      color-mix(in srgb, var(--accent-8) 18%, var(--leather))
-    );
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, black 60%, transparent), inset
-    0 0 0 8px var(--leather-deep), inset 0 0 0 9px var(--brass-dim);
+  border-top: var(--edge) solid var(--bg-board-edge);
+  background: var(--bg-board);
 }
-/* Seen from the front when shut, the left door's free edge is on the right. */
-.door[data-leaf="adders"] .back {
-  --pull-x: calc(100% - 22px);
-  --pull-dir: 270deg;
-  border-top-right-radius: 4px;
+.cover::before {
+  content: "";
+  position: absolute;
+  /* The picture has blurred edges: they stay outside. */
+  inset: -4% auto -4% 0;
+  width: 200%;
+  background: url("/wiki/images/supplement/suplement_smoczych_stad_uderzenie_aspektu.avif")
+    50% 22% / 106% auto;
 }
-.door[data-leaf="side"] .back {
-  --pull-x: 22px;
-  --pull-dir: 90deg;
-  border-top-left-radius: 4px;
+.right .cover::before {
+  inset-inline: auto 0;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 8px 0 8px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-3) 70%, transparent);
+  border-right: 0;
+  /* The edge of the picture is darker, and so is the seam. */
+  box-shadow: 0 0 0 8px color-mix(in srgb, black 38%, transparent);
+}
+.right .cover::after {
+  inset: 8px 8px 8px 0;
+  border-right: 1px solid color-mix(in srgb, var(--accent-3) 70%, transparent);
+  border-left: 0;
+}
+.left .cover {
+  border-top-left-radius: 10px;
+}
+.right .cover {
+  border-top-right-radius: 10px;
 }
 
-.leafTitle {
-  margin: 0 0 10px;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-/* ---------- Adding: stacked in the left door ---------- */
-.adders {
+/* ---------- Stacks of blank creatures ---------- */
+.stacks {
+  flex: none;
   display: grid;
-  gap: 8px;
-}
-.addHint {
-  margin: 12px 2px 0;
-  font-size: var(--fs-xs);
-  line-height: 1.4;
-  color: var(--text-muted);
-}
-.add {
-  --kind-tone: var(--tone-danger);
-  display: flex;
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  min-width: 0;
-  min-height: 42px;
-  padding: 0 12px;
-  border: 1px solid color-mix(in srgb, var(--kind-tone) 34%, transparent);
-  border-radius: var(--r-md);
-  background: color-mix(in srgb, var(--kind-tone) 16%, var(--leather));
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--text);
-  touch-action: manipulation;
-  box-shadow: inset 0 1px var(--brass-dim), 0 4px 8px -2px var(--leather-deep);
-  transition: background-color 120ms var(--ease-out), border-color 120ms
-    var(--ease-out);
+  padding-bottom: 18px;
 }
-.add[data-kind="npc"] {
+.stack {
+  --kind-tone: var(--tone-danger);
+  position: relative;
+  flex: none;
+  display: block;
+  width: 100%;
+  touch-action: manipulation;
+}
+.stack[data-kind="npc"] {
   --kind-tone: var(--tone-info);
 }
-.add[data-kind="ally"] {
+.stack[data-kind="ally"] {
   --kind-tone: var(--tone-success);
 }
-.add:hover {
-  border-color: color-mix(in srgb, var(--kind-tone) 60%, transparent);
-  background: color-mix(in srgb, var(--kind-tone) 22%, transparent);
+/* The cards under the top one. */
+.stack::before,
+.stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, #6b5636 26%, var(--bg-field));
+  transform: translateY(8px);
+  clip-path: inset(0 5px 0 5px round 0 0 var(--r-md) var(--r-md));
 }
-.add:active {
-  /* No scale: inside the turned door a shrinking button loses the pointer between down and up, and the click. */
-  filter: brightness(0.85);
+.stack::after {
+  background: color-mix(in srgb, #6b5636 13%, var(--bg-field));
+  transform: translateY(4px);
+  clip-path: inset(0 2px 0 2px round 0 0 var(--r-md) var(--r-md));
 }
-.add:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+.card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 6px 0 5px;
+  border-radius: var(--r-md);
+  background: var(--bg-field);
+  box-shadow: 0 1px 2px rgba(52, 38, 16, 0.4);
+  color: var(--text);
+  transition: transform 140ms var(--ease-out);
 }
-.add[aria-disabled] {
-  opacity: 0.45;
-  cursor: not-allowed;
+.picture {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 36px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--kind-tone) 13%, transparent);
+  color: var(--kind-tone);
 }
-.addName {
+.kind {
   flex: 1;
   min-width: 0;
   overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .plus {
   flex: none;
-  color: var(--brass);
+  color: var(--text-muted);
 }
-.addIcon {
+.stack:hover .card {
+  transform: translateY(-3px);
+}
+.stack:hover .plus {
   flex: none;
-  color: color-mix(in srgb, var(--kind-tone) 75%, var(--text));
+  color: var(--text);
+}
+/* Taken off, towards the middle leaf. */
+.stack:active .card {
+  transform: translate(6px, -1px);
+  transition-duration: 40ms;
+}
+.stack:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--r-md);
+}
+.stack[aria-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.stack[aria-disabled] .card {
+  transform: none;
 }
 
-.add {
-  box-shadow: 0 1px 0 color-mix(in srgb, white 8%, transparent) inset, 0 6px
-    12px -6px black;
-  background: color-mix(in srgb, var(--kind-tone) 16%, #2a1d13);
-  border-color: color-mix(in srgb, var(--kind-tone) 50%, transparent);
-}
-.add:hover {
-  background: color-mix(in srgb, var(--kind-tone) 28%, #2a1d13);
-}
-
-/* ---------- Narrow: no doors, the leaves stand one above another and the screen only flies ---------- */
-@media (max-width: 900px) {
-  .screen {
-    --folded-height: 58px;
-    --leaf-max: max(120px, min(26dvh, 100dvh - 560px));
+/* Three stacks on a narrower leaf: the names stay whole. */
+@media (max-width: 2100px) {
+  .picture {
+    width: 24px;
+    background: none;
   }
-  .leaves {
-    grid-template-columns: minmax(0, 1fr);
-    padding-inline: 0;
-    perspective: none;
+  .kind {
+    font-size: 1rem;
   }
-  .leaves::before,
-  .leaves::after,
-  .back,
-  .leafTitle,
-  .note,
-  .addHint,
+}
+@media (max-width: 1750px) {
   .plus {
     display: none;
   }
-  .door,
-  .door[data-leaf],
-  .screen:not([data-open]) .door[data-leaf] {
-    transform: none;
-    border-radius: 0;
-    background: var(--leather);
+}
+@media (max-width: 1500px) {
+  .card {
+    justify-content: center;
+    gap: 4px;
+    padding: 0 4px;
   }
-  .body {
-    border-radius: 14px 14px 0 0;
-    border-top: 1.5px solid var(--brass);
+  .picture {
+    width: auto;
   }
-  /* A scrolled row would otherwise peek out beside the folded crest. */
-  .screen:not([data-open]) .body > * {
-    visibility: hidden;
+  .kind {
+    flex: 0 1 auto;
+    font-size: 0.95rem;
   }
-  .face {
-    padding: 10px 12px;
-  }
-  .door[data-leaf="adders"] {
-    order: 3;
-  }
-  .door[data-leaf="side"] {
-    border-top: 1px solid var(--brass-dim);
-  }
-  .door[data-leaf="side"] .face {
-    max-height: 22dvh;
-  }
-  .door[data-leaf="side"]:not(:has(.face * *)) {
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .picture {
     display: none;
   }
-  .adders {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Scrolled rows would otherwise peek out of the folded screen. */
+.screen:not([data-open], [data-resizing]) .order {
+  visibility: hidden;
+  transition: visibility 0s 560ms;
+}
+
+/* ---------- Narrow: the leaves lie one under another, scroll as one, and the screen only sinks ---------- */
+@media (max-width: 900px) {
+  .screen {
+    --leaf-height: min(var(--height, 54dvh), 100dvh - 110px);
+    --folded-height: 48px;
+    width: 100%;
   }
-  .add {
+  .leaves {
+    border-top: var(--edge) solid var(--bg-board-edge);
+    background: var(--bg-board);
+  }
+  .whole::before,
+  .whole::after {
+    display: block;
+  }
+  /* The stacks stay at the top: the shadow falls under them. */
+  .whole.whole::before {
+    top: 72px;
+  }
+  .wholeScroller.wholeScroller {
+    overflow: hidden auto;
+  }
+  .part.part {
+    overflow: visible;
+  }
+  .list::before,
+  .list::after,
+  .left section:not(.stacks) div::before,
+  .left section:not(.stacks) div::after {
+    display: none;
+  }
+  .fold {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    perspective: none;
+  }
+  .left,
+  .left .face {
+    display: contents;
+  }
+  .right,
+  .screen:not([data-open]) .right {
+    transform: none !important;
+    transition: none;
+  }
+  .cover,
+  .edge {
+    display: none;
+  }
+  .middle,
+  .right .face {
+    position: static;
+    border: 0;
+    background: none;
+  }
+  .stacks {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    gap: 8px;
+    padding: 12px 12px 16px;
+    background: var(--bg-board);
+  }
+  .card {
+    height: 44px;
     justify-content: center;
-    min-height: 44px;
     gap: 6px;
-    padding: 0 8px;
+    padding: 0 6px;
   }
-  .addName {
+  .picture {
+    width: auto;
+    height: auto;
+    background: none;
+  }
+  .kind {
     flex: 0 1 auto;
+  }
+  .plus {
+    display: none;
+  }
+  .order {
+    margin: 0 12px 12px;
+  }
+  .side {
+    padding: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .left section:not(.stacks) {
+    order: 1;
+    padding: 12px 12px 0;
+    border-top: 1px solid var(--border);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .embers {
-    display: none;
-  }
   .screen,
-  .door,
-  .crest,
-  .runes,
-  .chevron,
-  .count,
-  .body li,
-  .add {
-    animation: none;
-    transition: none;
+  .screen *,
+  .screen *::before,
+  .screen *::after {
+    transition: none !important;
   }
 }

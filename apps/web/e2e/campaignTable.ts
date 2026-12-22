@@ -41,6 +41,17 @@ async function join(
   return context.newPage();
 }
 
+/** Escape on an open dialog. It gets the focus a frame after it is drawn, and until then the key goes to the page. */
+export const escape = async (page: Page, dialog: Locator) => {
+  await expect
+    .poll(() =>
+      dialog.evaluate((element) => element.contains(document.activeElement)),
+    )
+    .toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+};
+
 export const table = (page: Page) =>
   page.getByRole("list", { name: "Kolejność" });
 /** The fight's dock (TurnDock), on every page of a player in a fight. */
@@ -51,7 +62,7 @@ export const dockQueue = (page: Page) =>
   page.getByRole("list", { name: "Kolejka" });
 /** The creatures behind the GM's screen. */
 export const bench = (page: Page) =>
-  page.getByRole("list", { name: "Za ekranem" });
+  page.getByRole("list", { name: "Za zasłoną" });
 export const row = (list: Locator, name: string) =>
   list.getByRole("listitem", { name, exact: true });
 export const button = (scope: Page | Locator, name: string | RegExp) =>
@@ -123,3 +134,12 @@ export const test = base.extend<{
     await use({ gm, player, invite });
   },
 });
+
+/** Calls for initiative and starts at once, whoever has rolled. */
+export async function startFight(gm: Page) {
+  await button(gm, "Zacznij walkę").click();
+  await expect(button(gm, "Jednak bez walki")).toBeVisible();
+  // Longer than a double click.
+  await gm.waitForTimeout(400);
+  await button(gm, "Do walki!").click();
+}

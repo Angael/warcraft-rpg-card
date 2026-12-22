@@ -1,0 +1,12 @@
+.bin {
+  color: var(--text-muted);
+}
+.bin:hover,
+.bin[data-open],
+/* The bins act at once: they look it. */
+  .bin[data-armed] {
+  color: var(--tone-danger);
+}
+.bin[data-armed] {
+  background: color-mix(in srgb, var(--tone-danger) 12%, transparent);
+}

@@ -1,10 +1,10 @@
 /**
  * Why: one character or creature of a campaign as a Warcraft unit frame: the portrait, then its name over its
- * resources; next to it the statuses and, for the GM, a free private note. Initiative shows only outside combat,
- * where it sorts the order; in combat the order itself says it. The GM edits on it what changes during play, a
+ * resources; next to it the statuses and, for the GM, a free private note. Initiative shows only while everybody rolls
+ * for it (`rolling`): in combat the order itself says it, and the rest of the evening there is none. The GM edits on it what changes during play, a
  * player only the initiative of their own character.
- * On the right is only what a fight needs every minute: give the turn, or (behind the GM's screen) show to the
- * players. The rest is under "⋯", with hiding, which is also the way to do it without dragging.
+ * On the right: clone, remove. (The turn is given on FightBar.) Showing a creature to the players and hiding it is only dragging it
+ * (GmBoard's handle, which also works from the keyboard).
  * Use in: CampaignPage, where GmBoard adds the handle and makes it movable.
  * Keep out: dragging, sending actions and dialogs (callers pass handlers), rare changes such as removing a
  * player (CampaignSettingsPage).
@@ -14,17 +14,7 @@ import {
   characterSpeed,
 } from "@/domain/character/combatSummary";
 import type { Character } from "@/types/character";
-import {
-  Button,
-  IconButton,
-  Menu,
-  MenuDivider,
-  MenuItem,
-  PlainButton,
-  Text,
-  Tooltip,
-  cx,
-} from "@/ui";
+import { Button, IconButton, PlainButton, Text, Tooltip, cx } from "@/ui";
 import {
   type CampaignAction,
   MAX_INITIATIVE,
@@ -33,18 +23,7 @@ import {
   type Participant,
   type ResourceValues,
 } from "@wrpg/campaign";
-import {
-  Copy,
-  Eye,
-  EyeOff,
-  Gauge,
-  MoreHorizontal,
-  NotebookPen,
-  Play,
-  Plus,
-  Shield,
-  Trash2,
-} from "lucide-react";
+import { Copy, Gauge, NotebookPen, Plus, Shield } from "lucide-react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { isUnnamed } from "../addCreature";
@@ -56,13 +35,10 @@ import { IconFact } from "./IconFact";
 import { NameField, NumberField } from "./InlineField";
 import s from "./ParticipantRow.module.css";
 import { CharacterPortrait, CreaturePortrait, nextKind } from "./Portrait";
+import { RemoveButton } from "./RemoveButton";
 import { ResourceValue } from "./ResourceValue";
 import { EndedStatuses, StatusMark, UnconsciousMark } from "./StatusMark";
 import { StatusPopover } from "./StatusPopover";
-
-/** The button that shows a creature or leads to hiding it, found again after its row moved to the other list. */
-export const placeButtonId = (participantId: string) =>
-  `place-${participantId}`;
 
 export interface ParticipantRowProps extends Partial<BoardRowProps> {
   participant: Participant;
@@ -73,7 +49,8 @@ export interface ParticipantRowProps extends Partial<BoardRowProps> {
   /** Absent for creatures and until the save is downloaded. */
   character?: Character;
   isGm: boolean;
-  combat: boolean;
+  /** A fight is about to start: initiative is asked for. */
+  rolling: boolean;
   isActive: boolean;
   onSend: (action: CampaignAction) => void;
   /** New current value of a character's resource. */
@@ -94,63 +71,6 @@ const focusNextUnnamed = (inside: HTMLElement | null) => {
   next?.querySelector<HTMLInputElement>("[data-name] input")?.focus();
 };
 
-/** The creature's rare actions. */
-function MoreActions({
-  id,
-  name,
-  onHide,
-  onClone,
-  onRemove,
-}: {
-  id?: string;
-  name: string;
-  /** On the table only. */
-  onHide?: () => void;
-  onClone?: () => void;
-  onRemove: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <Menu
-      opened={open}
-      onChange={setOpen}
-      placement="bottom-end"
-      width={220}
-      trigger={
-        <IconButton
-          id={id}
-          size={34}
-          tooltip={null}
-          aria-label={`Więcej: ${name}`}
-        >
-          <MoreHorizontal size={18} />
-        </IconButton>
-      }
-    >
-      {onHide ? (
-        <MenuItem leftSection={<EyeOff size={16} />} onSelect={onHide}>
-          Schowaj za ekran
-        </MenuItem>
-      ) : null}
-      <MenuItem
-        leftSection={<Copy size={16} />}
-        disabled={!onClone}
-        onSelect={() => onClone?.()}
-      >
-        Klonuj
-      </MenuItem>
-      <MenuDivider />
-      <MenuItem
-        leftSection={<Trash2 size={16} />}
-        tone="danger"
-        onSelect={onRemove}
-      >
-        Usuń
-      </MenuItem>
-    </Menu>
-  );
-}
-
 export function ParticipantRow({
   participant,
   name,
@@ -158,11 +78,9 @@ export function ParticipantRow({
   character,
   isGm,
   gmLayout = false,
-  combat,
+  rolling,
   isActive,
-  isBenched = false,
   handle,
-  onTogglePlace,
   ref,
   className,
   style,
@@ -191,6 +109,7 @@ export function ParticipantRow({
       ref={ref}
       className={cx(s.row, className)}
       style={style}
+      data-row={id}
       data-gm={isGm || undefined}
       data-gm-layout={gmLayout || undefined}
       data-creature={kind !== "character" || undefined}
@@ -198,12 +117,12 @@ export function ParticipantRow({
       data-unnamed={(isEditable && isUnnamed(name)) || undefined}
       data-active={isActive || undefined}
       data-out={!inCombat || undefined}
-      data-combat={combat || undefined}
+      data-ordered={!rolling || undefined}
       aria-current={isActive ? "step" : undefined}
       aria-label={name}
     >
       {handle}
-      {combat ? null : (
+      {rolling ? (
         <Tooltip label="Inicjatywa">
           <span
             className={s.initiative}
@@ -232,7 +151,7 @@ export function ParticipantRow({
             )}
           </span>
         </Tooltip>
-      )}
+      ) : null}
 
       <div className={s.unit}>
         <div className={s.portrait}>
@@ -331,6 +250,8 @@ export function ParticipantRow({
               numbers={health ?? null}
               owner={name}
               editableMax
+              // The colour the players see on its heart. An ally's numbers they simply read.
+              byCondition={kind !== "ally"}
               onEdit={(next) =>
                 onSend({ type: "updateNpc", participantId: id, health: next })
               }
@@ -353,11 +274,12 @@ export function ParticipantRow({
             status={status}
             editor={
               isGm
-                ? (button) => (
+                ? (button, onOpenChange) => (
                     <StatusPopover
                       participant={{ id, name }}
                       status={status}
                       trigger={button}
+                      onOpenChange={onOpenChange}
                       onSend={onSend}
                     />
                   )
@@ -423,39 +345,19 @@ export function ParticipantRow({
 
       {isGm ? (
         <div className={s.actions}>
-          {isBenched && onTogglePlace ? (
-            <IconButton
-              id={placeButtonId(id)}
-              size={34}
-              tone="accent"
-              tooltip="Pokaż graczom"
-              aria-label={`Pokaż graczom: ${name}`}
-              onClick={onTogglePlace}
-            >
-              <Eye size={18} />
-            </IconButton>
-          ) : combat ? (
-            <IconButton
-              size={34}
-              tone="success"
-              tooltip="Daj turę"
-              aria-label={`Daj turę: ${name}`}
-              disabled={isActive || !inCombat}
-              onClick={() => onSend({ type: "setTurn", participantId: id })}
-            >
-              <Play size={17} />
-            </IconButton>
-          ) : null}
           {isEditable ? (
-            <span className={s.more}>
-              <MoreActions
-                id={isBenched ? undefined : placeButtonId(id)}
-                name={name}
-                onHide={isBenched ? undefined : onTogglePlace}
-                onClone={onClone}
-                onRemove={onRemove}
-              />
-            </span>
+            <>
+              <IconButton
+                size={34}
+                tooltip="Klonuj"
+                aria-label={`Klonuj: ${name}`}
+                disabled={!onClone}
+                onClick={onClone}
+              >
+                <Copy size={17} />
+              </IconButton>
+              <RemoveButton id={id} name={name} onRemove={onRemove} />
+            </>
           ) : null}
         </div>
       ) : null}

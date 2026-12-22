@@ -1,16 +1,29 @@
-.section {
-  min-width: 0;
+.title {
+  margin-bottom: 12px;
+  font-size: var(--fs-xl);
+}
+@media (max-width: 1279px) {
+  .section[data-empty] {
+    display: none;
+  }
 }
 .shelf {
   columns: 400px 3;
   column-gap: 24px;
   list-style: none;
-  margin: 12px 0 0;
+  margin: 0;
   padding: 0;
 }
 .shelf li {
   break-inside: avoid;
-  padding-bottom: 20px;
+  padding-bottom: 14px;
+}
+.shelf li:last-child {
+  padding-bottom: 0;
+}
+.shelf li:first-child .item {
+  padding-top: 0;
+  border-top: 0;
 }
 .item {
   display: flex;
@@ -27,7 +40,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 600 var(--fs-xl) / 1.2 var(--font-display);
+  font: 600 var(--fs-lg) / 1.2 var(--font-display);
 }
 .caption svg {
   flex: none;

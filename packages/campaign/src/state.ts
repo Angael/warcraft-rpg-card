@@ -60,6 +60,9 @@ export interface Combat {
 
 export interface CampaignState {
   combat: Combat | null;
+  /** A fight is about to start and everybody rolls for initiative. Absent the rest of the time: outside a fight and this
+   * moment before it there is no initiative. */
+  rolling?: true;
   participants: Participant[];
   /** Creatures prepared by the GM. Hidden from players and outside turn order. No characters. */
   bench: Participant[];

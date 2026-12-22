@@ -1,10 +1,12 @@
-import { ghostAtPointer } from "@/lib/dragGhost";
 /**
  * Why: the GM's table of materials: what lies on the table (the players see it) and what waits under it. A tile dragged
  * from under the table onto it is shown to the players (a picture with its drawing), dragged back it is hidden again. The
  * eye on every tile does the same by click or keyboard.
- * With `slots` the two zones are portaled into places on the GM's board (on the table / in the "Ekran mistrza" panel): the
- * DOM is there, the drag context stays this one, apart from the board's own.
+ * With `slots` there is no eye (the GM drags; an open thing has a button for it), and the two zones are portaled into places on the GM's board (on the table / in the GM's screen): the
+ * DOM is there, the drag context stays this one, apart from the board's own. A tile then needs no aim: anywhere above the
+ * screen is the table, anywhere on it is behind it. It is held like a creature's row (rowDrag): the tile itself is in the
+ * hand with an eye on its corner, the tiles make room where it would land, and the side it can go to lights up (GmScreen
+ * `data-peek`, `data-reveal`, `data-target`), a folded screen opening a crack.
  * Use in: the GM's table page (`compact`: a strip under the table) and the GM's notes overview. Keep out: what an edit
  * does (callers pass `onShare`, which sends a `share` NoteEdit) and what players get (`notesForPlayers`).
  */
@@ -13,26 +15,47 @@ import {
   DndContext,
   type DragEndEvent,
   DragOverlay,
+  type DropAnimation,
   MouseSensor,
   TouchSensor,
+  defaultDropAnimationSideEffects,
   pointerWithin,
   useDroppable,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
 import { type CampaignNote, notesForPlayers } from "@wrpg/campaign";
-import { Eye, EyeOff } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { Eye, EyeOff, Plus } from "lucide-react";
+import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { noteThumbUrl } from "../notesApi";
+import { Link } from "react-router";
+import { createHeldMark, tellHeldMark } from "../../components/heldMark";
+import { lessMotion } from "../../components/rowMotion";
 import { HandoutGallery } from "./HandoutGallery";
-import { NoteKindIcon } from "./NoteKindIcon";
+import panel from "./MaterialsPanel.module.css";
 import s from "./TableBoard.module.css";
 
 type Zone = "on" | "under";
 
-/** The thumbnail of the ghost is held where the tile was grabbed. */
-const HOLD = [ghostAtPointer({ x: 30, y: 30 })];
+/** Lands like a creature's card (rowMotion): it flies to its place, which appears when it arrives. */
+const LAND: DropAnimation = {
+  duration: 240,
+  easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  sideEffects: defaultDropAnimationSideEffects({
+    styles: { active: { opacity: "0" } },
+  }),
+};
+
+/** The held tile's eye (heldMark). */
+function Mark({ to }: { to: Zone | null }) {
+  const place = useRef<HTMLSpanElement>(null);
+  const [mark] = useState(createHeldMark);
+  useLayoutEffect(() => {
+    place.current?.append(mark);
+    tellHeldMark(mark, to && (to === "on" ? "table" : "screen"));
+  }, [mark, to]);
+  return <span ref={place} />;
+}
 
 /** Pictures, files and notes the players do not see; folders are only places. */
 export const underTheTable = (notes: readonly CampaignNote[]) =>
@@ -52,7 +75,7 @@ function DropZone({
   /** Where the tile being dragged lies now. */
   from: Zone | null;
   title: string;
-  hint: string;
+  hint: string | null;
   icon: ReactNode;
   children: ReactNode;
 }) {
@@ -64,8 +87,8 @@ function DropZone({
       className={cx(
         s.zone,
         className,
-        isTarget && s.target,
-        isTarget && isOver && s.over,
+        isTarget && !className && s.target,
+        isTarget && isOver && !className && s.over,
       )}
       aria-label={title}
     >
@@ -74,9 +97,11 @@ function DropZone({
         <Title order={2} className={s.title}>
           {title}
         </Title>
-        <Text as="span" color="muted" size="sm">
-          {hint}
-        </Text>
+        {hint ? (
+          <Text as="span" color="muted" size="sm">
+            {hint}
+          </Text>
+        ) : null}
       </header>
       {children}
     </section>
@@ -102,6 +127,9 @@ export function TableBoard({
   onShare: (note: CampaignNote, shared: boolean, drawing?: boolean) => void;
 }) {
   const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [over, setOver] = useState<Zone | null>(null);
+  /** The GM's screen, when the zones lie on it and above it. */
+  const screen = slots?.under?.closest<HTMLElement>("[data-surface=night]");
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
     useSensor(TouchSensor, {
@@ -109,17 +137,53 @@ export function TableBoard({
     }),
   );
   const byId = new Map(notes.map((note) => [note.id, note]));
-  // The GM's own notes, in the order the players get them.
-  const onTable = notesForPlayers(notes).flatMap(
-    ({ id }) => byId.get(id) ?? [],
-  );
-  const under = underTheTable(notes);
   const dragged = draggedId ? byId.get(draggedId) : undefined;
   const from: Zone | null = dragged
     ? dragged.sharedAt === null
       ? "under"
       : "on"
     : null;
+  const to = over !== from ? over : null;
+  // As they would lie if it were let go now.
+  const laid =
+    dragged && to
+      ? notes.map((note) =>
+          note === dragged
+            ? {
+                ...note,
+                sharedAt: to === "on" ? new Date().toISOString() : null,
+              }
+            : note,
+        )
+      : notes;
+  // The GM's own notes, in the order the players get them. The one in the hand stays in its own zone too, out of the
+  // layout: a finger holds its element.
+  const onTable = notesForPlayers(from === "on" ? notes : laid).flatMap(
+    ({ id }) => byId.get(id) ?? [],
+  );
+  const under = underTheTable(from === "under" ? notes : laid);
+  const heldIn = (zone: Zone) =>
+    dragged &&
+    ({
+      id: dragged.id,
+      as: from !== zone ? "slot" : to ? "away" : "source",
+    } as const);
+  // Both sides of the screen light up like for a creature.
+  useLayoutEffect(() => {
+    if (!screen || !from) return;
+    const can = from === "on" ? "peek" : "reveal";
+    screen.dataset[can] = "";
+    return () => {
+      delete screen.dataset[can];
+    };
+  }, [screen, from]);
+  useLayoutEffect(() => {
+    if (!screen || !to) return;
+    screen.dataset.target = to === "on" ? "table" : "screen";
+    return () => {
+      delete screen.dataset.target;
+    };
+  }, [screen, to]);
   /** Shown first time with the drawing, if it has one. */
   const share = (note: CampaignNote, shared: boolean) =>
     onShare(
@@ -130,8 +194,12 @@ export function TableBoard({
         : undefined,
     );
 
-  const onDragEnd = ({ active, over }: DragEndEvent) => {
+  const letGo = () => {
     setDraggedId(null);
+    setOver(null);
+  };
+  const onDragEnd = ({ active, over }: DragEndEvent) => {
+    letGo();
     const note = byId.get(String(active.id));
     if (!note || !over) return;
     const isShared = note.sharedAt !== null;
@@ -141,14 +209,10 @@ export function TableBoard({
 
   const onZone = (
     <DropZone
-      className={slots ? s.onBoard : undefined}
+      className={slots ? cx(s.onBoard, panel.panel) : undefined}
       zone="on"
       title={compact ? "Materiały na stole" : "Na stole"}
-      hint={
-        onTable.length
-          ? "Gracze to widzą"
-          : "Przeciągnij tu materiał, żeby pokazać go graczom"
-      }
+      hint={onTable.length ? "Gracze to widzą" : null}
       icon={<Eye size={18} />}
       from={from}
     >
@@ -158,12 +222,15 @@ export function TableBoard({
           notes={onTable}
           label="Materiały na stole"
           onOpen={onOpen}
-          onShare={share}
+          onShare={slots ? undefined : share}
           isDraggable
+          held={heldIn("on")}
           size={compact ? "small" : "normal"}
         />
       ) : (
-        <div className={s.empty}>Stół jest pusty</div>
+        <div className={s.empty}>
+          Przeciągnij tu materiał, żeby pokazać go graczom
+        </div>
       )}
     </DropZone>
   );
@@ -172,14 +239,20 @@ export function TableBoard({
       className={slots ? s.inPanel : undefined}
       zone="under"
       title={
-        slots ? "Materiały" : compact ? "Materiały za ekranem" : "Ekran mistrza"
+        slots
+          ? "Materiały"
+          : compact
+            ? "Materiały za zasłoną"
+            : "Zasłona Mistrza Gry"
       }
       hint={
         under.length
           ? slots
-            ? "Przeciągnij na stół albo kliknij oko"
+            ? null
             : "Gracze tego nie widzą. Przeciągnij na stół albo kliknij oko"
-          : "Wszystko leży na stole"
+          : onTable.length || !slots
+            ? "Wszystko leży na stole"
+            : null
       }
       icon={slots ? null : <EyeOff size={18} />}
       from={from}
@@ -188,12 +261,19 @@ export function TableBoard({
         <HandoutGallery
           campaignId={campaignId}
           notes={under}
-          label="Materiały za ekranem"
+          label="Materiały za zasłoną"
           onOpen={onOpen}
-          onShare={share}
+          onShare={slots ? undefined : share}
           isDraggable
+          held={heldIn("under")}
+          data-surface={slots ? "day" : undefined}
           size={compact ? "small" : "normal"}
         />
+      ) : slots ? (
+        <Link className={s.add} to={`/campaigns/${campaignId}/materials`}>
+          <Plus size={16} aria-hidden />
+          Przygotuj obraz albo notatkę
+        </Link>
       ) : null}
     </DropZone>
   );
@@ -201,10 +281,19 @@ export function TableBoard({
   return (
     <DndContext
       sensors={sensors}
-      // The zone under the pointer, not the one the ghost's box overlaps most.
-      collisionDetection={pointerWithin}
+      collisionDetection={(args) => {
+        // The GM's screen and the page above it: the whole of each takes a tile, like it takes a creature.
+        const y = args.pointerCoordinates?.y;
+        if (screen && y !== undefined) {
+          const isOver = y >= screen.getBoundingClientRect().top;
+          return [{ id: isOver ? "under" : "on" }];
+        }
+        // The zone under the pointer, not the one the ghost's box overlaps most.
+        return pointerWithin(args);
+      }}
       onDragStart={({ active }) => setDraggedId(String(active.id))}
-      onDragCancel={() => setDraggedId(null)}
+      onDragOver={({ over }) => setOver((over?.id as Zone) ?? null)}
+      onDragCancel={letGo}
       onDragEnd={onDragEnd}
     >
       {slots ? (
@@ -219,15 +308,17 @@ export function TableBoard({
         </div>
       )}
       {createPortal(
-        <DragOverlay dropAnimation={null} modifiers={HOLD}>
+        <DragOverlay dropAnimation={lessMotion() ? null : LAND}>
           {dragged ? (
-            <div className={s.ghost}>
-              {dragged.kind === "image" ? (
-                <img src={noteThumbUrl(campaignId, dragged.id)} alt="" />
-              ) : (
-                <NoteKindIcon note={dragged} size={26} />
-              )}
-              <span>{dragged.title || "Bez tytułu"}</span>
+            <div className={s.held}>
+              <HandoutGallery
+                campaignId={campaignId}
+                notes={[dragged]}
+                label=""
+                onOpen={onOpen}
+                size={compact ? "small" : "normal"}
+              />
+              <Mark to={to} />
             </div>
           ) : null}
         </DragOverlay>,

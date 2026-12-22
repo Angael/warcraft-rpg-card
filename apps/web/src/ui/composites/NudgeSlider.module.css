@@ -1,5 +1,13 @@
+/* A registered colour can slide: with `colorAt` the whole bar changes its colour as one while it is dragged. */
+@property --nudge-tone {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: gray;
+}
+
 .root {
   --nudge-h: 30px;
+  transition: --nudge-tone 180ms linear;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -293,6 +301,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .root,
   .fill,
   .ghost,
   .track,

@@ -2,11 +2,13 @@
  * Why: the one renderer for handbook formulas ("1/20 STR", "1d8+1/10 INT", "UM + 10"). Replaces each
  * formula with the active character's number and explains it in a tooltip, term by term.
  * Use in: any handbook-derived text — wiki entries, ability cards, talents, weapons, alchemy.
- * Renders text unchanged when no created character is active (or `values` is null).
+ * Renders text unchanged when no created character is active (or `values` is null), and for a GM running a campaign:
+ * there is no character to work it out for (gmPlace).
  * Ability cards pass `chanceBonuses` (book-wide talent bonuses): they are added to the "Szansa:"
  * line only, and listed in its tooltip.
  * Keep out: parsing/maths (`lib/formula`).
  */
+import { useGmPlaceStore } from "@/campaign/gmPlace";
 import { formulaValuesOf } from "@/domain/character/formulaValues";
 import {
   type ChanceBonus,
@@ -21,10 +23,14 @@ import { Tooltip } from "@/ui";
 import { Fragment, type ReactNode, memo, useMemo } from "react";
 import s from "./FormulaText.module.css";
 
-/** Character values for formulas, or null when no created character is selected. */
+/** Character values for formulas, or null when no created character is selected or the user is running a campaign. */
 export function useFormulaValues(): FormulaValues | null {
   const character = useCharacterStore((st) => st.character);
-  return useMemo(() => formulaValuesOf(character), [character]);
+  const isGm = useGmPlaceStore((state) => state.campaignId !== null);
+  return useMemo(
+    () => (isGm ? null : formulaValuesOf(character)),
+    [character, isGm],
+  );
 }
 
 const signText = (term: FormulaTerm, first: boolean) =>

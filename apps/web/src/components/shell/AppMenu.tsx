@@ -3,13 +3,15 @@
  * and then rather than all the time, in groups: "Postacie" (the open character and the others, each with a "⋯" for
  * its rare actions such as the JSON export), "Mistrz gry" (campaigns the user runs, only when there are any), the
  * handbook and the account. Most players have one character and never switch during play, so the bar gives it only
- * a portrait. Without a character (a GM) the portrait is the account's. Creating a campaign lives on `/`.
+ * a portrait. While the user runs a campaign (gmPlace) the corner shows that campaign and its group comes first.
+ * Without a character (a GM) the portrait is the account's. Creating a campaign lives on `/`.
  * A Google badge shows the sign-in state: full colour when signed in, greyed and struck through when signed out.
  * Use in: AppTopBar only.
  * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
  */
 import { analytics } from "@/analytics";
 import { useCampaignList } from "@/campaign/campaignStore";
+import { useGmCampaign } from "@/campaign/gmPlace";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
 import {
   downloadCharacterJson,
@@ -116,6 +118,7 @@ export function AppMenu() {
     (state) => state.characters,
   );
   const campaigns = useCampaignList().list ?? [];
+  const running = useGmCampaign();
   const gmCampaigns = user
     ? campaigns.filter((campaign) => campaign.role === "gm")
     : [];
@@ -133,6 +136,7 @@ export function AppMenu() {
     ? cloudCharacters.filter((meta) => !isCreated || meta.slug !== currentSlug)
     : [];
   const displayName = name || "Nowy Bohater";
+  const shownName = running?.name ?? (isCreated ? displayName : null);
 
   const toggleMore = (key: string) =>
     setMoreOf((current) => (current === key ? null : key));
@@ -162,53 +166,8 @@ export function AppMenu() {
     navigate("/info");
   };
 
-  return (
-    <Menu
-      opened={opened}
-      onChange={setOpened}
-      placement="bottom-end"
-      offset={12}
-      width={280}
-      trigger={
-        <PlainButton
-          className={classes.trigger}
-          aria-label={isCreated ? "Menu postaci" : "Menu"}
-        >
-          {isCreated ? (
-            <span className={classes.name}>{displayName}</span>
-          ) : null}
-          <span className={classes.portrait}>
-            {isCreated ? (
-              <Avatar name={displayName} src={imageUrl} size={34} />
-            ) : user ? (
-              <Avatar
-                name={user.name ?? user.email}
-                src={user.picture}
-                size={34}
-              />
-            ) : (
-              <span className={classes.nobody}>
-                <UserRound size={18} />
-              </span>
-            )}
-            {cloudEnabled ? (
-              <span
-                className={classes.badge}
-                data-off={!user || undefined}
-                role="img"
-                aria-label={
-                  user
-                    ? "Zalogowano przez Google"
-                    : "Nie zalogowano przez Google"
-                }
-              >
-                <GoogleIcon size={9} />
-              </span>
-            ) : null}
-          </span>
-        </PlainButton>
-      }
-    >
+  const characterGroup = (
+    <>
       <MenuLabel>Postacie</MenuLabel>
       {isCreated ? (
         <CharacterRow
@@ -270,30 +229,97 @@ export function AppMenu() {
           Stwórz postać
         </MenuItem>
       )}
-
-      {gmCampaigns.length ? (
-        <>
-          <MenuDivider />
-          <MenuLabel>Mistrz gry</MenuLabel>
-          {gmCampaigns.slice(0, MAX_CAMPAIGNS).map((campaign) => (
-            <MenuItem
-              key={campaign.id}
-              leftSection={<Crown size={16} />}
-              onSelect={() => navigate(`/campaigns/${campaign.id}`)}
-            >
-              {campaign.name}
-            </MenuItem>
-          ))}
-          {gmCampaigns.length > MAX_CAMPAIGNS ? (
-            <MenuItem
-              leftSection={<Crown size={16} />}
-              onSelect={() => navigate("/campaigns")}
-            >
-              Wszystkie kampanie
-            </MenuItem>
-          ) : null}
-        </>
+    </>
+  );
+  const campaignGroup = gmCampaigns.length ? (
+    <>
+      <MenuLabel>Mistrz gry</MenuLabel>
+      {gmCampaigns.slice(0, MAX_CAMPAIGNS).map((campaign) => (
+        <MenuItem
+          key={campaign.id}
+          leftSection={<Crown size={16} />}
+          onSelect={() => navigate(`/campaigns/${campaign.id}`)}
+        >
+          {campaign.name}
+        </MenuItem>
+      ))}
+      {gmCampaigns.length > MAX_CAMPAIGNS ? (
+        <MenuItem
+          leftSection={<Crown size={16} />}
+          onSelect={() => navigate("/campaigns")}
+        >
+          Wszystkie kampanie
+        </MenuItem>
       ) : null}
+    </>
+  ) : null;
+
+  return (
+    <Menu
+      opened={opened}
+      onChange={setOpened}
+      placement="bottom-end"
+      offset={12}
+      width={280}
+      trigger={
+        <PlainButton
+          className={classes.trigger}
+          aria-label={
+            running
+              ? `Menu: ${running.name}`
+              : isCreated
+                ? "Menu postaci"
+                : "Menu"
+          }
+        >
+          {shownName ? (
+            <span className={classes.name} data-gm={!!running || undefined}>
+              {shownName}
+            </span>
+          ) : null}
+          <span className={classes.portrait}>
+            {running ? (
+              <span className={classes.campaign}>
+                {running.coverUrl ? (
+                  <img src={running.coverUrl} alt="" />
+                ) : (
+                  <Crown size={18} />
+                )}
+              </span>
+            ) : isCreated ? (
+              <Avatar name={displayName} src={imageUrl} size={34} />
+            ) : user ? (
+              <Avatar
+                name={user.name ?? user.email}
+                src={user.picture}
+                size={34}
+              />
+            ) : (
+              <span className={classes.nobody}>
+                <UserRound size={18} />
+              </span>
+            )}
+            {cloudEnabled ? (
+              <span
+                className={classes.badge}
+                data-off={!user || undefined}
+                role="img"
+                aria-label={
+                  user
+                    ? "Zalogowano przez Google"
+                    : "Nie zalogowano przez Google"
+                }
+              >
+                <GoogleIcon size={9} />
+              </span>
+            ) : null}
+          </span>
+        </PlainButton>
+      }
+    >
+      {running ? campaignGroup : characterGroup}
+      {gmCampaigns.length ? <MenuDivider /> : null}
+      {running ? characterGroup : campaignGroup}
 
       <MenuDivider />
       <MenuItem

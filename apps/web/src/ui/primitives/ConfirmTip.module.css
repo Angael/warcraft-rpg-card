@@ -1,0 +1,35 @@
+@layer ui {
+  .tip {
+    z-index: var(--z-float);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 5px 5px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--bg-float);
+    box-shadow: var(--shadow-float);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    /* One line where it fits; on a phone a longer question wraps instead of widening the page. */
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    /* Opacity only: floating-ui positions the tip with `transform`. */
+    animation: tipIn var(--dur-fast) var(--ease-out);
+  }
+  .tip > button {
+    flex: none;
+  }
+  @keyframes tipIn {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tip {
+      animation: none;
+    }
+  }
+}

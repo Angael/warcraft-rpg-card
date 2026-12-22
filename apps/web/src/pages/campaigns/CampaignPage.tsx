@@ -9,9 +9,10 @@ import { addCreature } from "@/campaign/addCreature";
  * ShownMaterials: a single gallery), with or without a fight: above the order between fights,
  * under it during one. It is the one place for them (battle mode has none); `/campaigns/:id/materials/:noteId` is the
  * same page with that thing open, where the card about something new (NewHandout) leads. The GM gets the
- * board in two parts: "na stole" (the order of play, then the materials the players see) and the "Ekran mistrza"
+ * board in two parts: "na stole" (the order of play, then the materials the players see) and the "Zasłona Mistrza Gry"
  * (hidden creatures, then hidden materials); materials are dragged between the two (TableBoard, portaled into GmBoard).
- * To the GM that address is their notes (GmNotes).
+ * To the GM that address is their notes (GmNotes). The switch to the players' view is in the top bar (playerView): on the
+ * page itself there is nothing the players do not have.
  * Use in: App routes. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
  * is done once in a while: invites, removing, leaving (CampaignSettingsPage).
  */
@@ -21,10 +22,9 @@ import {
   sendCampaignAction,
 } from "@/campaign/campaignStore";
 import { AwardXpDialog } from "@/campaign/components/AwardXpDialog";
-import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
 import { CopyInviteButton } from "@/campaign/components/CopyInviteButton";
+import { FightBar } from "@/campaign/components/FightBar";
 import { type BoardRowProps, GmBoard } from "@/campaign/components/GmBoard";
-import { NumberField } from "@/campaign/components/InlineField";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
 import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
 import { HandoutViewer } from "@/campaign/notes/components/HandoutViewer";
@@ -34,13 +34,13 @@ import { notePath } from "@/campaign/notes/noteActions";
 import { editNotes, useCampaignNotes } from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
-import { Button, EmptyState, Group, IconButton, Text, Title, cx } from "@/ui";
+import { usePlayerView } from "@/campaign/playerView";
+import { Button, EmptyState, Group, IconButton, Text, cx } from "@/ui";
 import {
   type CampaignAction,
   type CampaignNote,
   type CampaignView,
   MAX_NPCS,
-  MAX_ROUND,
   type Participant,
   type ResourceValues,
   countNpcs,
@@ -48,7 +48,7 @@ import {
   notesForPlayers,
   viewForPlayer,
 } from "@wrpg/campaign";
-import { Eye, EyeOff, Settings, Sparkles, Swords, Users } from "lucide-react";
+import { Settings, Sparkles, Users } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
@@ -58,80 +58,6 @@ import s from "./campaigns.module.css";
 type TableSlots = { on: HTMLElement | null; under: HTMLElement | null };
 
 type Send = (action: CampaignAction) => Promise<boolean>;
-
-function CombatControls({ view, send }: { view: CampaignView; send: Send }) {
-  const [sending, setSending] = useState(false);
-  const [ending, setEnding] = useState(false);
-  const { combat, participants } = view.state;
-  const isGm = view.role === "gm";
-  const canEndTurn =
-    isGm ||
-    view.characters.some(
-      (c) => c.isMine && c.participantId === combat?.activeId,
-    );
-
-  const run = async (action: CampaignAction) => {
-    setSending(true);
-    await send(action);
-    setSending(false);
-  };
-
-  if (!combat)
-    return isGm ? (
-      <Button
-        leftSection={<Swords size={16} />}
-        loading={sending}
-        disabled={!participants.some((p) => p.inCombat)}
-        onClick={() => void run({ type: "startCombat" })}
-      >
-        Rozpocznij walkę
-      </Button>
-    ) : null;
-  return (
-    <>
-      {isGm ? (
-        <span className={s.round}>
-          Runda{" "}
-          <NumberField
-            aria-label="Runda"
-            value={combat.round}
-            min={1}
-            max={MAX_ROUND}
-            onCommit={(round) => {
-              if (round !== null) void send({ type: "setRound", round });
-            }}
-          />
-        </span>
-      ) : (
-        <output className={s.round}>Runda {combat.round}</output>
-      )}
-      {canEndTurn ? (
-        <Button
-          loading={sending}
-          onClick={() => void run({ type: "endTurn", ...combat })}
-        >
-          Zakończ turę
-        </Button>
-      ) : null}
-      {isGm ? (
-        <Button variant="subtle" tone="neutral" onClick={() => setEnding(true)}>
-          Zakończ walkę
-        </Button>
-      ) : null}
-      {ending ? (
-        <ConfirmDialog
-          title="Zakończyć walkę?"
-          confirm="Zakończ walkę"
-          onConfirm={() => void run({ type: "endCombat" })}
-          onClose={() => setEnding(false)}
-        >
-          Licznik rund i inicjatywa zostaną wyczyszczone. Statusy i postacie
-          mistrza gry zostają na liście.
-        </ConfirmDialog>
-      ) : null}
-    </>
-  );
-}
 
 /** Shown while the GM looks at the page as a player. Escape leaves too, unless it closes something open. */
 function PreviewBar({ onLeave }: { onLeave: () => void }) {
@@ -156,28 +82,24 @@ function PreviewBar({ onLeave }: { onLeave: () => void }) {
   );
 }
 
-type OpenDialog = { kind: "sheet" | "remove"; id: string };
-
 function CampaignContent({
   view,
   campaign,
   preview = false,
-  onPreview,
   table,
 }: {
   view: CampaignView;
   campaign: LiveCampaign;
   /** The GM looks as a player: everything players see stays where it was in the GM's view. */
   preview?: boolean;
-  /** GM only: starts or leaves the preview. */
-  onPreview: () => void;
-  /** What lies on the table: above the order for players between fights, otherwise under it. The GM's goes into the
+  /** What lies on the table: beside the order; on a narrow page above it for players between fights, otherwise under it.
+   * The GM's goes into the
    * board's places (on the table, in the panel under it). */
   table?: ReactNode | ((slots: TableSlots) => ReactNode);
 }) {
   const [onSlot, setOnSlot] = useState<HTMLDivElement | null>(null);
   const [underSlot, setUnderSlot] = useState<HTMLDivElement | null>(null);
-  const [dialog, setDialog] = useState<OpenDialog | null>(null);
+  const [sheetId, setSheetId] = useState<string | null>(null);
   const [awarding, setAwarding] = useState(false);
   const [failed, setFailed] = useState(false);
   const { combat, participants, bench } = view.state;
@@ -185,7 +107,7 @@ function CampaignContent({
   const settingsUrl = `/campaigns/${view.id}/settings`;
   // A player looks at the table first between fights; during one, and for the GM running the board, it comes after.
   const tableFirst = !combat && !isGm && !preview;
-  const closeDialog = () => setDialog(null);
+  const closeDialog = () => setSheetId(null);
 
   const report = async (request: Promise<boolean>) => {
     const ok = await request;
@@ -198,8 +120,7 @@ function CampaignContent({
 
   const hasRoom = countNpcs(view.state) < MAX_NPCS;
 
-  const target = [...participants, ...bench].find((p) => p.id === dialog?.id);
-  const targetName = target ? participantName(view, target) : "";
+  const target = [...participants, ...bench].find((p) => p.id === sheetId);
   const openCharacter = target && campaign.characters[target.id]?.character;
 
   const renderParticipant = (participant: Participant, row?: BoardRowProps) => {
@@ -213,14 +134,14 @@ function CampaignContent({
         isMine={view.characters.some((c) => c.participantId === id && c.isMine)}
         character={character}
         isGm={isGm}
-        combat={combat !== null}
+        rolling={!!view.state.rolling}
         isActive={combat?.activeId === id}
         gmLayout={preview}
         {...row}
         onSend={(action) => void send(action)}
         onEditResources={(values) => editResources(id, values)}
-        onOpen={character ? () => setDialog({ kind: "sheet", id }) : undefined}
-        onRemove={() => setDialog({ kind: "remove", id })}
+        onOpen={character ? () => setSheetId(id) : undefined}
+        onRemove={() => void send({ type: "removeNpc", participantId: id })}
         onClone={
           hasRoom
             ? () =>
@@ -237,48 +158,39 @@ function CampaignContent({
 
   return (
     <>
-      <header className={s.head}>
+      <header className={s.head} data-gm={isGm || preview || undefined}>
         {/* The GM has the name in the top bar. */}
         <h1 className={cx(s.title, (isGm || preview) && s.srOnly)}>
           {view.name}
         </h1>
-        <div className={s.combat}>
-          <CombatControls view={view} send={send} />
-        </div>
-        <div className={s.headIcons}>
-          {isGm && !preview && view.characters.length ? (
-            <IconButton
-              size={40}
-              tooltip="Przyznaj doświadczenie"
-              onClick={() => setAwarding(true)}
-            >
-              <Sparkles size={18} />
-            </IconButton>
-          ) : null}
-          {/* The same button leaves the preview: it stays where it was. */}
-          {isGm || preview ? (
-            <IconButton
-              size={40}
-              tone={preview ? "info" : "neutral"}
-              variant={preview ? "light" : "subtle"}
-              tooltip={preview ? "Zakończ podgląd" : "Widok gracza"}
-              onClick={onPreview}
-            >
-              {preview ? <EyeOff size={18} /> : <Eye size={18} />}
-            </IconButton>
-          ) : null}
-          {/* The GM has Ustawienia as a tab in the top bar. */}
-          {isGm || preview ? null : (
-            <IconButton
-              size={40}
-              tooltip="Ustawienia kampanii"
-              component={Link}
-              to={settingsUrl}
-            >
-              <Settings size={18} />
-            </IconButton>
-          )}
-        </div>
+        <FightBar
+          className={s.fight}
+          view={view}
+          characters={campaign.characters}
+          onSend={send}
+          tools={
+            isGm && view.characters.length ? (
+              <IconButton
+                size={40}
+                tooltip="Przyznaj doświadczenie"
+                onClick={() => setAwarding(true)}
+              >
+                <Sparkles size={18} />
+              </IconButton>
+            ) : null
+          }
+        />
+        {/* The GM has Ustawienia as a tab in the top bar. */}
+        {isGm || preview ? null : (
+          <IconButton
+            size={40}
+            tooltip="Ustawienia kampanii"
+            component={Link}
+            to={settingsUrl}
+          >
+            <Settings size={18} />
+          </IconButton>
+        )}
       </header>
 
       <CampaignProblems offline={campaign.offline} failed={failed} />
@@ -322,13 +234,10 @@ function CampaignContent({
         </EmptyState>
       )}
 
-      {tableFirst && typeof table !== "function" ? table : null}
-
       {isGm ? (
         <GmBoard
           table={participants}
           bench={bench}
-          inCombat={combat !== null}
           nameOf={(participant) => participantName(view, participant)}
           renderRow={renderParticipant}
           onPlace={(participantId, to, beforeId) =>
@@ -338,42 +247,32 @@ function CampaignContent({
           tableEndRef={typeof table === "function" ? setOnSlot : undefined}
           benchEndRef={typeof table === "function" ? setUnderSlot : undefined}
         />
-      ) : participants.length ? (
-        <div className={s.order}>
-          {/* Between fights the list is the party; in one it is the order of play. */}
-          {combat === null ? <Title order={2}>Drużyna</Title> : null}
-          <ol className={s.orderList} aria-label="Kolejność">
-            {participants.map((participant) => renderParticipant(participant))}
-          </ol>
+      ) : (
+        // Laid out like the GM's: the creatures, and what the GM has shown beside them.
+        <div className={s.table} data-materials-first={tableFirst || undefined}>
+          <div className={s.order}>
+            <ol className={s.orderList} aria-label="Kolejność">
+              {participants.map((participant) =>
+                renderParticipant(participant),
+              )}
+            </ol>
+          </div>
+          {typeof table === "function" ? null : table}
         </div>
-      ) : null}
+      )}
 
-      {tableFirst
-        ? null
-        : typeof table === "function"
-          ? table({ on: onSlot, under: underSlot })
-          : table}
+      {typeof table === "function"
+        ? table({ on: onSlot, under: underSlot })
+        : null}
 
-      {dialog?.kind === "sheet" && openCharacter ? (
+      {target && openCharacter ? (
         <PartySheetDialog
           character={openCharacter}
           onEdit={
-            isGm ? (values) => editResources(dialog.id, values) : undefined
+            isGm ? (values) => editResources(target.id, values) : undefined
           }
           onClose={closeDialog}
         />
-      ) : null}
-      {dialog?.kind === "remove" && target ? (
-        <ConfirmDialog
-          title={`Usunąć: ${targetName}?`}
-          confirm="Usuń"
-          onConfirm={() =>
-            void send({ type: "removeNpc", participantId: target.id })
-          }
-          onClose={closeDialog}
-        >
-          Zniknie z listy razem ze swoimi statusami.
-        </ConfirmDialog>
       ) : null}
     </>
   );
@@ -464,11 +363,12 @@ function CampaignScreen({
   const { noteId = null } = useParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const [preview, setPreview] = useState(false);
+  const [wantsPreview, setPreview] = usePlayerView();
   const [previewNoteId, setPreviewNoteId] = useState<string | null>(null);
   useOpenMemberCharacter(view);
   const { notes } = useCampaignNotes(view);
   const isGm = view.role === "gm";
+  const preview = isGm && wantsPreview;
   if (isGm && pathname.startsWith(`/campaigns/${view.id}/materials`))
     return <GmNotes view={view} noteId={noteId} />;
   return (
@@ -480,7 +380,6 @@ function CampaignScreen({
         preview={preview}
         view={preview ? viewForPlayer(view) : view}
         campaign={campaign}
-        onPreview={() => setPreview(!preview)}
         table={
           !notes ? null : isGm && !preview ? (
             (slots: TableSlots) => (

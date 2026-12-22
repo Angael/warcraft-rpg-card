@@ -17,11 +17,12 @@
 
 /* The left edge is for the drag handle (GmBoard). */
 .row:is([data-gm], [data-gm-layout]) {
+  --actions: 72px;
   position: relative;
   grid-template-areas: "initiative unit statuses note actions";
   grid-template-columns:
-    auto minmax(330px, 1.35fr) minmax(130px, 1fr) minmax(130px, 1fr)
-    72px;
+    auto minmax(330px, 1.8fr) minmax(112px, 0.5fr) minmax(130px, 1fr)
+    var(--actions);
   padding-left: 32px;
 }
 
@@ -61,8 +62,8 @@
 .initiative input:placeholder-shown:focus {
   box-shadow: 0 0 0 1.5px var(--focus-ring);
 }
-/* In combat the order shows who plays when: the column closes, its gap too. */
-.row[data-combat] .unit {
+/* Only rolling has initiative: otherwise the column closes, its gap too. */
+.row[data-ordered] .unit {
   grid-column: initiative-start / unit-end;
 }
 .initiative:focus-visible {
@@ -181,16 +182,11 @@ button.name:hover:enabled {
   min-width: 0;
 }
 
-/* The menu stays at the edge, also when the row has nothing before it. */
 .actions {
   grid-area: actions;
   display: grid;
-  grid-template-columns: 34px 34px;
-  gap: 4px;
-  justify-content: end;
-}
-.more {
-  grid-column: 2;
+  grid-template-columns: repeat(auto-fill, 34px);
+  gap: 2px;
 }
 
 .resources:empty {
@@ -201,6 +197,13 @@ button.name:hover:enabled {
   .resources :is([role="slider"], [role="meter"]),
   .resources > button {
     height: 34px;
+  }
+}
+
+/* On the GM's screen a creature's only bar takes two places, or its numbers do not fit. */
+@container order (max-width: 1000px) {
+  .row[data-creature] .resources > * {
+    grid-column: span 2;
   }
 }
 
@@ -231,9 +234,6 @@ button.name:hover:enabled {
     grid-template-columns: none;
     grid-auto-flow: column;
     gap: 0;
-  }
-  .more {
-    grid-column: auto;
   }
   .resources {
     grid-template-columns: repeat(4, minmax(0, 1fr));

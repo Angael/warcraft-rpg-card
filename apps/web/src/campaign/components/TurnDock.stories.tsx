@@ -7,7 +7,7 @@ import {
   MOCK_NPC,
   mockCampaign,
 } from "../mockCampaign";
-import { TurnDockView } from "./TurnDock";
+import { RollDock, TurnDockView } from "./TurnDock";
 
 /** A fight with a few more creatures, so the unfolded order has something to show. */
 const withCrowd = (activeId: string): CampaignView => {
@@ -90,4 +90,10 @@ export const Phone: Story = {
 export const PhoneExpanded: Story = {
   args: { open: true },
   parameters: { viewport: { defaultViewport: "mobile1" } },
+};
+/** A fight is about to start: the player types their roll. */
+export const Roll: Story = {
+  render: ({ me }) => (
+    <RollDock me={{ ...me, initiative: null }} onSend={async () => true} />
+  ),
 };

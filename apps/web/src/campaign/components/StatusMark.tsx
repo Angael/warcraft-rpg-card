@@ -7,7 +7,12 @@
  */
 import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
 import type { CampaignStatus } from "@wrpg/campaign";
-import type { CSSProperties, ReactElement, ReactNode } from "react";
+import {
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+  useState,
+} from "react";
 import { statusProgress, statusRule, turnsLabel } from "../statuses";
 import s from "./StatusMark.module.css";
 
@@ -50,9 +55,14 @@ export function StatusMark({
   editor,
 }: {
   status: CampaignStatus;
-  /** Gets the mark as a button and returns it inside an editor that it opens. */
-  editor?: (button: ReactElement) => ReactNode;
+  /** Gets the mark as a button and returns it inside an editor that it opens; says when that opens and closes, so the
+   * tooltip never lies over it. */
+  editor?: (
+    button: ReactElement,
+    onOpenChange: (open: boolean) => void,
+  ) => ReactNode;
 }) {
+  const [isEdited, setEdited] = useState(false);
   const rule = statusRule(status);
   const progress = statusProgress(status);
   const left =
@@ -71,6 +81,7 @@ export function StatusMark({
       footer={status.note ? rule : undefined}
       // The editor owns the button: the hint goes on a span around it.
       wrap={Boolean(editor)}
+      disabled={isEdited}
     >
       {editor ? (
         editor(
@@ -81,6 +92,7 @@ export function StatusMark({
           >
             {body}
           </PlainButton>,
+          setEdited,
         )
       ) : (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard

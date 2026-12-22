@@ -4,32 +4,47 @@
  * name. A player's campaign is a tab of their sheet ("Kampania"), so there is never a campaign to pick; its GM sees the
  * campaign's name with its own tabs instead (the table, the materials, the settings). The app's icon leads to `/`, the portrait on the right opens the menu with every other place (AppMenu).
  * Away from the sheet a player with a character gets one link back to it; during a fight it says when their turn
- * comes and leads to battle mode. A GM in their campaign has no use for it and does not get it.
+ * comes and leads to battle mode. A GM who has gone to look something up gets the same link back to their table.
+ * It also says who the user is now, a GM or a character (gmPlace), and on the GM's table it holds the switch to the
+ * players' view: the bar stays the same in both, so the switch keeps its place.
  * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), the character's name takes their place and the bar gains a second row, the
  * ResourceStrip (health/energy/stamina; tap opens the sidebar bottom sheet in SheetView).
  * Also publishes `--app-sticky-top` (bar bottom edge + its margin) so sticky elements sit right under it
  * without shifting when they start sticking.
  * On the sheet the right side also holds the "Helpery" button (HelpersButton), on every width.
  * Use in: App only.
- * Keep out: handbook imports (initial bundle) and per-page actions.
+ * Keep out: handbook imports (initial bundle) and other per-page actions.
  */
-import { useCampaignList } from "@/campaign/campaignStore";
+import { useCampaign, useCampaignList } from "@/campaign/campaignStore";
 import { XpAward } from "@/campaign/components/XpAward";
+import { setGmPlace, useGmCampaign } from "@/campaign/gmPlace";
 import {
   OwnCampaignSync,
   turnStateOf,
   useOwnCampaign,
   useOwnPlace,
 } from "@/campaign/ownCampaign";
+import { participantName } from "@/campaign/participantName";
+import { PLAYER_VIEW, usePlayerView } from "@/campaign/playerView";
 import { HelpersButton } from "@/components/helpers/HelpersButton";
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
-import { Tooltip, cx } from "@/ui";
+import { useAuthStore } from "@/store/useAuthStore";
+import { IconButton, Tooltip, cx } from "@/ui";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import { NotebookText, ScrollText, Settings, Swords } from "lucide-react";
+import type { CampaignSummary } from "@wrpg/campaign";
+import {
+  Crown,
+  Eye,
+  EyeOff,
+  NotebookText,
+  ScrollText,
+  Settings,
+  Swords,
+} from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { AppMenu } from "./AppMenu";
@@ -99,6 +114,43 @@ function SheetLink() {
   );
 }
 
+/** The way back to the table for its GM, who went to look something up. */
+function TableLink({ campaign: { id } }: { campaign: CampaignSummary }) {
+  const view = useCampaign(id)?.view;
+  const { combat, participants = [] } = view?.state ?? {};
+  const active = participants.find((p) => p.id === combat?.activeId);
+  const label =
+    view && active ? `Tura: ${participantName(view, active)}` : "Wróć do stołu";
+  return (
+    <Link
+      to={`/campaigns/${id}`}
+      className={classes.sheetLink}
+      aria-label={active ? `Wróć do stołu. ${label}` : label}
+    >
+      {active ? <Swords size={17} /> : <Crown size={17} />}
+      <span className={classes.sheetLinkLabel}>{label}</span>
+    </Link>
+  );
+}
+
+/** The table as the players see it, and back. */
+function PlayerViewSwitch() {
+  const [isOn, setOn] = usePlayerView();
+  return (
+    <IconButton
+      size={40}
+      tone={isOn ? "info" : "neutral"}
+      variant={isOn ? "light" : "subtle"}
+      tooltip={isOn ? "Zakończ podgląd" : PLAYER_VIEW}
+      aria-label={PLAYER_VIEW}
+      aria-pressed={isOn}
+      onClick={() => setOn(!isOn)}
+    >
+      {isOn ? <EyeOff size={18} /> : <Eye size={18} />}
+    </IconButton>
+  );
+}
+
 export function AppTopBar() {
   const { pathname } = useLocation();
   const isCreated = useCharacterStore((state) => state.character.isCreated);
@@ -128,6 +180,20 @@ export function AppTopBar() {
   const onParty = partyPath !== null && shownCampaign?.id === ownCampaign?.id;
   const hasTabs = onSheet || onParty;
   const runsThis = shownCampaign?.role === "gm";
+  const gmCampaign = useGmCampaign();
+  const isSignedOut = useAuthStore(
+    ({ user, isAuthLoading }) => !user && !isAuthLoading,
+  );
+  /** Who the user becomes by being here: undefined = as they were. */
+  const becomes = runsThis
+    ? shownCampaign.id
+    : hasTabs || isSignedOut || pathname === "/create" || (list && !gmCampaign)
+      ? null
+      : undefined;
+  // Before paint: the sheet never shows a GM's formulas.
+  useLayoutEffect(() => {
+    if (becomes !== undefined) setGmPlace(becomes);
+  }, [becomes]);
   const place = shownCampaign
     ? { path: `/campaigns/${shownCampaign.id}`, label: shownCampaign.name }
     : PLACES.find(
@@ -195,7 +261,13 @@ export function AppTopBar() {
         </nav>
 
         <div className={classes.tools}>
-          {isCreated && !hasTabs && !runsThis && pathname !== "/create" ? (
+          {runsThis ? (
+            pathname === `/campaigns/${shownCampaign.id}` ? (
+              <PlayerViewSwitch />
+            ) : null
+          ) : gmCampaign ? (
+            <TableLink campaign={gmCampaign} />
+          ) : isCreated && !hasTabs && pathname !== "/create" ? (
             <SheetLink />
           ) : null}
           {onSheet ? <HelpersButton /> : null}

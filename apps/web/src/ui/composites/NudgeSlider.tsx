@@ -37,6 +37,8 @@ export type NudgeSliderProps = {
   /** Lowest value the bar can reach (default 0). Below zero the bar is empty. */
   min?: number;
   tone?: Tone;
+  /** A CSS colour for the value shown, also while it is dragged. Instead of `tone` on the bar itself. */
+  colorAt?: (value: number) => string;
   /** Header label (any node, e.g. a tooltip-wrapped Text). */
   label?: ReactNode;
   /** Decorative icon at the left end of the bar (about 16px). */
@@ -87,6 +89,7 @@ export function NudgeSlider({
   max,
   min = 0,
   tone = "accent",
+  colorAt,
   label,
   icon,
   name,
@@ -355,7 +358,12 @@ export function NudgeSlider({
   return (
     <div
       className={cx(s.root, compact && s.compact, className)}
-      style={{ "--nudge-tone": toneVar(tone), ...style } as CSSProperties}
+      style={
+        {
+          "--nudge-tone": colorAt ? colorAt(shown) : toneVar(tone),
+          ...style,
+        } as CSSProperties
+      }
     >
       {label ? <div className={s.label}>{label}</div> : null}
       <div className={s.row}>
