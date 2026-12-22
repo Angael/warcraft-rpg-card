@@ -8,6 +8,7 @@
  */
 import { randomBytes } from "node:crypto";
 import {
+  type CampaignAction,
   type CampaignCharacter,
   type CampaignInvite,
   type CampaignState,
@@ -18,19 +19,25 @@ import {
   type InviteCharacter,
   MAX_COVER_BYTES,
   MAX_NAME,
+  type Participant,
+  type RenewalFacts,
+  type RenewalStep,
+  answerStep,
   applyAction,
   characterParticipantId,
   fightEndValues,
+  fightStartStep,
   fileTypeOf,
   isAllowed,
   parseAction,
   parseResourceValues,
   parseTimePassed,
   parseXpAward,
-  readResourceLimits,
+  savedRenewalFacts,
   stateForPlayers,
   timePassedValues,
-  turnStartValues,
+  turnEndStep,
+  turnStartStep,
   turnStartedBy,
 } from "@wrpg/campaign";
 import type { Context, Hono } from "hono";
@@ -135,6 +142,76 @@ export function addCampaignRoutes(
   ) => {
     if (db.editResources(user_id, slug, edit) === true)
       characterSaved(user_id, slug);
+  };
+
+  /** Counts one moment of a character's renewal on its save, then remembers it in the campaign. */
+  const renewParticipant = (
+    id: string,
+    participantId: string,
+    count: (participant: Participant, facts: RenewalFacts) => RenewalStep,
+  ) => {
+    const campaign = db.campaign(id);
+    const participant =
+      campaign &&
+      db
+        .campaignState(campaign)
+        .participants.find((p) => p.id === participantId);
+    const member = db
+      .campaignMembers(id)
+      .find((m) => characterParticipantId(m.user_id, m.slug) === participantId);
+    if (!participant || !member) return;
+    renewResources(member, (character, envelope) => {
+      const facts = savedRenewalFacts(character, envelope);
+      if (!facts) return {};
+      const { values, renewal } = count(participant, facts);
+      db.updateCampaignState(id, (state) =>
+        applyAction(
+          state,
+          { type: "renewalCounted", participantId, renewal },
+          () => "",
+        ),
+      );
+      return values;
+    });
+  };
+
+  /** What the action did to turns, counted in the order of the table: fight start, turn end, turn start, fight end. */
+  const countRenewals = (
+    id: string,
+    action: CampaignAction,
+    before: CampaignState,
+    after: CampaignState,
+  ) => {
+    const { combat } = after;
+    if (action.type === "answerRenewal")
+      renewParticipant(id, action.participantId, (_participant, facts) =>
+        // The state before the answer still says what is owed.
+        answerStep(
+          before.participants.find((p) => p.id === action.participantId) ?? {},
+          facts,
+          action.ruleId,
+          action.yes,
+        ),
+      );
+    if (!before.combat && combat)
+      for (const { id: participantId, inCombat } of after.participants)
+        if (inCombat) renewParticipant(id, participantId, fightStartStep);
+    if (action.type === "endTurn" && before.combat && after !== before)
+      renewParticipant(id, before.combat.activeId, turnEndStep);
+    const startedId = turnStartedBy(before, action, after);
+    if (combat && startedId !== null) {
+      // Somebody who came in the middle of the fight opens it with their first turn.
+      renewParticipant(id, startedId, fightStartStep);
+      renewParticipant(id, startedId, (participant, facts) =>
+        turnStartStep(participant, facts, combat.round),
+      );
+    }
+    if (before.combat && !combat)
+      for (const member of db.campaignMembers(id))
+        renewResources(member, (character, envelope) => {
+          const facts = savedRenewalFacts(character, envelope);
+          return facts ? fightEndValues(facts) : {};
+        });
   };
 
   const ownIds = (id: string, userId: number) =>
@@ -386,27 +463,13 @@ export function addCampaignRoutes(
       transition.states = { before, after };
       return after;
     });
-    if (transition.states) {
-      const { before, after } = transition.states;
-      const startedId = turnStartedBy(before, action, after);
-      if (startedId !== null) {
-        const member = db
-          .campaignMembers(id)
-          .find((m) => characterParticipantId(m.user_id, m.slug) === startedId);
-        if (member)
-          renewResources(member, (character, envelope) =>
-            turnStartValues(
-              character,
-              readResourceLimits(envelope),
-              after.participants.find((p) => p.id === startedId)?.turnRenewal,
-            ),
-          );
-      }
-      if (action.type === "endCombat" && before.combat !== null) {
-        for (const member of db.campaignMembers(id))
-          renewResources(member, fightEndValues);
-      }
-    }
+    if (transition.states)
+      countRenewals(
+        id,
+        action,
+        transition.states.before,
+        transition.states.after,
+      );
     notify(id);
     return sendView(c, id);
   });
@@ -471,6 +534,7 @@ export function addCampaignRoutes(
     if (!open.isGm) return forbidden(c);
     if (!elapsed) return c.json({ error: "bad elapsed time" }, 400);
     const { id } = open.campaign;
+    const before = db.campaignState(open.campaign);
     // Recorded first, so a sheet that sees its renewed save already knows why.
     db.updateCampaignState(id, (state) =>
       applyAction(
@@ -479,10 +543,21 @@ export function addCampaignRoutes(
         () => "",
       ),
     );
-    for (const member of db.campaignMembers(id))
-      renewResources(member, (character, envelope) =>
-        timePassedValues(character, readResourceLimits(envelope), elapsed),
-      );
+    for (const member of db.campaignMembers(id)) {
+      const participantId = characterParticipantId(member.user_id, member.slug);
+      renewResources(member, (character, envelope) => {
+        const facts = savedRenewalFacts(character, envelope);
+        return facts
+          ? timePassedValues(
+              // Before the new day cleared the effects that shaped this rest.
+              before.participants.find((p) => p.id === participantId) ?? {},
+              facts,
+              elapsed,
+              before.clock,
+            )
+          : {};
+      });
+    }
     notify(id);
     return sendView(c, id);
   });

@@ -1,6 +1,6 @@
 /**
  * Reads and writes character saves in localStorage, the cloud and JSON files.
- * The envelope carries resource limits for campaign renewal.
+ * The envelope carries what the API needs to count campaign renewal: resource limits and the owned renewal rules.
  * parseStoredCharacter reads v7 synchronously. needsStoredCharacterMigration
  * identifies older records, which parseStoredCharacterAsync upgrades on demand.
  * loadCharacterFromStorage returns a promise only when a migration is needed.
@@ -8,6 +8,7 @@
  */
 import { type Character, createDefaultCharacter } from "@/types/character";
 import type { ResourceLimits } from "@wrpg/campaign";
+import { renewalIdsOf } from "./ownedEntries";
 import {
   SAVE_VERSION,
   type SaveV7,
@@ -62,6 +63,8 @@ export interface PersistedCharacterEnvelope {
     saveHash: string;
     gmRev?: number;
     limits?: ResourceLimits;
+    /** Owned handbook entries that change what the character regains (ownedEntries.ts). */
+    renewalIds?: string[];
     schemaVersion: typeof SAVE_VERSION;
   };
   character: SaveV7;
@@ -100,7 +103,14 @@ export const toPersistedCharacter = (
   savedAt: string = new Date().toISOString(),
 ): PersistedCharacterEnvelope => {
   const save = toSave(character);
-  const { health, energy, stamina, maxPreparationPoints } = character.resources;
+  const {
+    health,
+    energy,
+    stamina,
+    maxPreparationPoints,
+    maxDestinyPoints,
+    other,
+  } = character.resources;
   return {
     meta: {
       savedAt,
@@ -111,7 +121,10 @@ export const toPersistedCharacter = (
         energy: energy.max,
         stamina: stamina.max,
         preparationPoints: maxPreparationPoints,
+        destinyPoints: maxDestinyPoints,
+        ...(other.max > 0 ? { other: other.max } : {}),
       },
+      renewalIds: renewalIdsOf(character),
     },
     character: save,
   };
@@ -131,6 +144,12 @@ export interface ParseOptions {
 export const parseStoredCharacter = (value: unknown): Character | null => {
   const record = recordOf(value);
   return isSave(record) ? characterFromSave(record) : null;
+};
+
+/** A save from before the renewal rules were counted: the API sees none of them until it is written again. */
+export const needsRenewalIds = (value: unknown): boolean => {
+  const meta = (value as { meta?: { renewalIds?: unknown } } | null)?.meta;
+  return !Array.isArray(meta?.renewalIds);
 };
 
 /** Unversioned character records predate schemaVersion and are treated as v1. */

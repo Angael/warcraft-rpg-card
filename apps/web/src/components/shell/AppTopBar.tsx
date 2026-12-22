@@ -27,6 +27,7 @@ import {
 import { participantName } from "@/campaign/participantName";
 import { PLAYER_VIEW, usePlayerView } from "@/campaign/playerView";
 import { RenewalOverlay } from "@/campaign/renewal/RenewalOverlay";
+import { RenewalQuestion } from "@/campaign/renewal/RenewalQuestion";
 import { HelpersButton } from "@/components/helpers/HelpersButton";
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
@@ -228,6 +229,7 @@ export function AppTopBar() {
       <OwnCampaignSync />
       <XpAward />
       <RenewalOverlay />
+      <RenewalQuestion />
       <header ref={ref} className={classes.bar}>
         <Tooltip label="Strona główna">
           <Link to="/" className={classes.home} aria-label="Strona główna">

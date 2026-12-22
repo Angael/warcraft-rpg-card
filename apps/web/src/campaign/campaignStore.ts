@@ -7,12 +7,14 @@
  * Keep out: HTTP details (campaignApi) and the open character (store/characterStore).
  */
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
+import { flushCloudSaves } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { Character } from "@/types/character";
 import {
   type CampaignAction,
   type CampaignSummary,
   type CampaignView,
+  type Elapsed,
   type ResourceValues,
   type XpAward,
   applyAction,
@@ -305,6 +307,12 @@ const enqueue = (
   return request;
 };
 
+/** The API counts these on the character's save, so what the player changed a moment ago has to be there first. */
+const COUNTED_ON_SAVE: ReadonlySet<CampaignAction["type"]> = new Set([
+  "endTurn",
+  "answerRenewal",
+]);
+
 /** Shows the edit immediately and sends actions in order. Returns false if the API call fails. */
 export const sendCampaignAction = (
   id: string,
@@ -313,6 +321,7 @@ export const sendCampaignAction = (
   const optimistic = action.type !== "addStatus";
   const send = async () => {
     let view: CampaignView | null = null;
+    if (COUNTED_ON_SAVE.has(action.type)) await flushCloudSaves();
     try {
       view = await campaignApi.act(id, action);
     } catch {
@@ -397,10 +406,7 @@ export const awardCampaignXp = async (id: string, award: XpAward) => {
 };
 
 /** The GM passes time: the API renews every character's save and remembers it (`lastTimePassed`). */
-export const passCampaignTime = async (
-  id: string,
-  elapsed: { minutes: number; newDay: boolean },
-) => {
+export const passCampaignTime = async (id: string, elapsed: Elapsed) => {
   const view = await campaignApi.passTime(id, elapsed);
   applyView(view);
   void loadCharacters(view);

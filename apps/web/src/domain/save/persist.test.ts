@@ -9,6 +9,7 @@ import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
+  needsRenewalIds,
   needsStoredCharacterMigration,
   parseStoredCharacter,
   parseStoredCharacterAsync,
@@ -42,14 +43,22 @@ const goldenV7 = migrateV6ToV7(v6, now).save;
 
 it("writes derived resource maxima to the envelope metadata", () => {
   const character = characterFromSave(goldenV7);
-  const { health, energy, stamina, maxPreparationPoints } = character.resources;
+  const { health, energy, stamina, maxPreparationPoints, maxDestinyPoints } =
+    character.resources;
   const envelope = toPersistedCharacter(character, now);
   expect(envelope.meta.limits).toEqual({
     health: health.max,
     energy: energy.max,
     stamina: stamina.max,
     preparationPoints: maxPreparationPoints,
+    destinyPoints: maxDestinyPoints,
+    other: character.resources.other.max,
   });
+  // The API has no handbook engine: the save names the owned rules that change renewal.
+  expect(envelope.meta.renewalIds).toContain("ability:orez:triumf");
+  expect(envelope.meta.renewalIds).toContain("ability:furia:gniew");
+  expect(needsRenewalIds(envelope)).toBe(false);
+  expect(needsRenewalIds({ character: goldenV7 })).toBe(true);
 });
 
 describe("save reader chunk boundary", () => {

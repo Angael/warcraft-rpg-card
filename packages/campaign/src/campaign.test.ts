@@ -609,3 +609,67 @@ test("turn renewal belongs to one character and expires after combat", () => {
     undefined,
   );
 });
+
+test("only the owner switches a known effect; a fight's end keeps what outlasts it", () => {
+  const effect = (effectId: string, on = true) =>
+    ({
+      type: "setRenewalEffect",
+      participantId: "a",
+      effectId,
+      on,
+    }) as const;
+  const web = effect("ability:cien:siec_mysli");
+  const bubble = effect("ability:woda:banka");
+  const cake = effect("recipe:gotowanie_pyszny_czekoladowy_tort");
+  const storm = effect("ability:powietrze:furia_burzy");
+  assert.deepEqual(parseAction(web), web);
+  assert.equal(parseAction(effect("ability:cien:nie_ma")), null);
+  // Counted by itself: nothing to switch.
+  assert.equal(parseAction(effect("talent:wojownik:15:zapas_gniewu")), null);
+  assert.ok(isAllowed(web, { isGm: false, ownIds: ["a"] }));
+  assert.ok(!isAllowed(web, { isGm: false, ownIds: ["b"] }));
+
+  const on = run(party, web, bubble, cake, storm, { type: "startCombat" });
+  assert.deepEqual(of(on, "a").renewal?.on, [
+    { id: web.effectId },
+    { id: bubble.effectId },
+    { id: cake.effectId },
+    { id: storm.effectId, left: 3 },
+  ]);
+  const after = run(on, { type: "endCombat" });
+  assert.deepEqual(of(after, "a").renewal, {
+    on: [{ id: bubble.effectId }, { id: cake.effectId }],
+  });
+  const morning = run(after, {
+    type: "timePassed",
+    minutes: 480,
+    newDay: true,
+    at: 1,
+  });
+  assert.deepEqual(of(morning, "a").renewal, { on: [{ id: bubble.effectId }] });
+  assert.equal(morning.clock, 480);
+  assert.equal(
+    of(run(morning, effect(bubble.effectId, false)), "a").renewal,
+    undefined,
+  );
+});
+
+test("a corrected round neither repeats the turn being played nor skips the next", () => {
+  const counted = run(party, { type: "startCombat" });
+  const activeId = counted.combat?.activeId as string;
+  const played = run(counted, {
+    type: "renewalCounted",
+    participantId: activeId,
+    renewal: { started: true, round: 1 },
+  });
+  const corrected = run(played, { type: "setRound", round: 5 });
+  assert.equal(of(corrected, activeId).renewal?.round, 5);
+  assert.equal(
+    parseAction({
+      type: "renewalCounted",
+      participantId: activeId,
+      renewal: {},
+    }),
+    null,
+  );
+});

@@ -6,7 +6,7 @@
  * edit) and the player's own time-passed picker.
  * Use in: renewalStore, OwnCampaignSync, localTime. Keep out: drawing (renewalScene) and React.
  */
-import type { CampaignState, TimePassed } from "@wrpg/campaign";
+import type { CampaignState, Elapsed } from "@wrpg/campaign";
 import { startedTurn } from "@wrpg/campaign";
 
 export const POOLS = [
@@ -34,8 +34,12 @@ export interface PoolChange {
 }
 
 export type RenewalReason =
+  | { kind: "fightStart" }
   | { kind: "turn" }
-  | { kind: "time"; minutes: number; newDay: boolean }
+  | { kind: "turnEnd" }
+  /** The player answered a question late: the turns before got what they were owed. */
+  | { kind: "answer" }
+  | ({ kind: "time" } & Elapsed)
   | { kind: "fightEnd" }
   | { kind: "gm" };
 
@@ -102,19 +106,41 @@ export const renewalDirection = ({
       ? "drop"
       : "mixed";
 
-/** Why the live campaign changed for this character, or null when nothing in it explains a renewal. */
-export const renewalReasonOf = (
+const answersOf = ({ participants }: CampaignState, participantId: string) =>
+  JSON.stringify(
+    participants.find(({ id }) => id === participantId)?.renewal?.answers ?? {},
+  );
+
+/** Why the live campaign changed for this character; empty when nothing in it explains a renewal. */
+export const renewalReasonsOf = (
   previous: CampaignState | null,
   next: CampaignState,
   participantId: string,
-): RenewalReason | null => {
-  if (!previous) return null;
+): RenewalReason[] => {
+  if (!previous) return [];
   const passed = next.lastTimePassed;
   if (passed && passed.at !== previous.lastTimePassed?.at)
-    return { kind: "time", minutes: passed.minutes, newDay: passed.newDay };
-  if (startedTurn(previous, next) === participantId) return { kind: "turn" };
-  if (previous.combat && !next.combat) return { kind: "fightEnd" };
-  return null;
+    return [
+      {
+        kind: "time",
+        minutes: passed.minutes,
+        newDay: passed.newDay,
+        ...(passed.newSession ? { newSession: true } : {}),
+      },
+    ];
+  if (previous.combat && !next.combat) return [{ kind: "fightEnd" }];
+  const reasons: RenewalReason[] = [];
+  if (!previous.combat && next.combat) reasons.push({ kind: "fightStart" });
+  if (
+    previous.combat?.activeId === participantId &&
+    next.combat?.activeId !== participantId
+  )
+    reasons.push({ kind: "turnEnd" });
+  if (startedTurn(previous, next) === participantId)
+    reasons.push({ kind: "turn" });
+  if (answersOf(previous, participantId) !== answersOf(next, participantId))
+    reasons.push({ kind: "answer" });
+  return reasons;
 };
 
 /** A reason seen in the campaign waits this long for the save it explains (they arrive in separate updates). */
@@ -157,7 +183,7 @@ export const formatDuration = (minutes: number): string => {
 /** "Minęła 1 godz.", "Minęły 2 godz.", "Minęło 10 min": the verb agrees with the first number. */
 export const formatTimePassed = ({
   minutes,
-}: Pick<TimePassed, "minutes">): string => {
+}: Pick<Elapsed, "minutes">): string => {
   const first =
     Math.floor(minutes / (24 * 60)) ||
     Math.floor((minutes % (24 * 60)) / 60) ||
@@ -166,12 +192,41 @@ export const formatTimePassed = ({
   return `${verb} ${formatDuration(minutes)}`;
 };
 
+/** "Nowa sesja", "Nowy dzień" or how long it was: the biggest thing that passed. */
+export const elapsedLabel = (elapsed: Elapsed): string =>
+  elapsed.newSession
+    ? "Nowa sesja"
+    : elapsed.newDay
+      ? "Nowy dzień"
+      : formatTimePassed(elapsed);
+
+/** Everything that passed: "Minęło 8 godz. · nowy dzień · nowa sesja". */
+export const elapsedTitle = (
+  elapsed: Elapsed,
+  time = formatTimePassed(elapsed),
+): string => {
+  const text = [
+    elapsed.minutes ? time : "",
+    elapsed.newDay ? "nowy dzień" : "",
+    elapsed.newSession ? "nowa sesja" : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return text.charAt(0).toLocaleUpperCase("pl-PL") + text.slice(1);
+};
+
 export const reasonLabel = (reason: RenewalReason): string => {
   switch (reason.kind) {
+    case "fightStart":
+      return "Początek walki";
     case "turn":
       return "Twoja tura";
+    case "turnEnd":
+      return "Koniec twojej tury";
+    case "answer":
+      return "Za minione tury";
     case "time":
-      return reason.newDay ? "Nowy dzień" : formatTimePassed(reason);
+      return elapsedLabel(reason);
     case "fightEnd":
       return "Koniec walki";
     case "gm":
@@ -208,17 +263,18 @@ export const renewalSentence = (
     )
     .join(", ")}.`;
 
-/** What passing this much time renews, by the rules (resources.ts › timePassedValues), for the GM's summary. */
+/** What passing this much time renews, by the rules (renewal.ts › timePassedValues), for the GM's summary. */
 export const timePassedRules = ({
   minutes,
   newDay,
-}: Pick<TimePassed, "minutes" | "newDay">): string[] => {
+  newSession,
+}: Elapsed): string[] => {
   const health = Math.floor(minutes / (8 * 60));
   return [
-    `Energia +${minutes * 10}`,
-    `Kondycja +${minutes}`,
+    ...(minutes ? [`Energia +${minutes * 10}`, `Kondycja +${minutes}`] : []),
     ...(health ? [`Zdrowie +${health}`] : []),
     ...(newDay ? ["Przygotowanie do pełna"] : []),
+    ...(newSession ? ["Przeznaczenie do pełna"] : []),
     "Gniew wygasa",
   ];
 };

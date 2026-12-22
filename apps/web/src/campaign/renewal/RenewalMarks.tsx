@@ -10,6 +10,7 @@ import { type Tone, cx, toneVar } from "@/ui";
 import {
   Crown,
   Flag,
+  History,
   Hourglass,
   type LucideIcon,
   Sunrise,
@@ -86,13 +87,16 @@ export function RenewalDelta({
 }
 
 const ICONS: Record<RenewalReason["kind"], LucideIcon> = {
+  fightStart: Swords,
   turn: Swords,
+  turnEnd: Swords,
+  answer: History,
   time: Hourglass,
   fightEnd: Flag,
   gm: Crown,
 };
 const iconOf = (reason: RenewalReason | undefined) =>
-  reason?.kind === "time" && reason.newDay
+  reason?.kind === "time" && (reason.newDay || reason.newSession)
     ? Sunrise
     : reason
       ? ICONS[reason.kind]

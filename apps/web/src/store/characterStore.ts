@@ -61,6 +61,7 @@ import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
   createDefaultLoadedCharacter,
+  needsRenewalIds,
   parseStoredCharacterAsync,
   serializeCharacterForExport,
 } from "@/domain/save/persist";
@@ -670,10 +671,15 @@ export const useCharacterStore = create<CharacterState>()(
                 console.error,
               );
             }
-            // A migrated cloud save is written back as v7 once its load ends.
+            // A migrated cloud save is written back as v7 once its load ends, and so is one the campaign
+            // could not count renewal for.
             setCharacterImmediately(importedCharacter, {
               syncCloud: true,
-              migrated: migratedV1,
+              migrated:
+                migratedV1 ||
+                (source === "cloud" &&
+                  !options.owner &&
+                  needsRenewalIds(value)),
               owner: options.owner,
               slug: options.slug,
               gmRev: options.gmRev,

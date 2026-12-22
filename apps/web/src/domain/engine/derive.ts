@@ -593,6 +593,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const classResourceBase = classResourceRule?.base({
     stat: total,
     level: inputs.level,
+    owns: (abilityId) => !!abilities[abilityId],
   });
 
   return {

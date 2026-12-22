@@ -2,6 +2,7 @@
 /** Exercises the live campaign hook with delayed action responses and event-stream reads. */
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
+import { flushCloudSaves } from "@/store/persistence/characterSync";
 import { createDefaultCharacter } from "@/types/character";
 import type { CampaignAction, CampaignView } from "@wrpg/campaign";
 import { act, createElement } from "react";
@@ -18,6 +19,9 @@ import { MOCK_CHARACTER_ID, MOCK_NPC, mockCampaign } from "./mockCampaign";
 vi.mock("@/store/useAuthStore", () => ({ useAuthStore: {} }));
 vi.mock("@/domain/save/persist", () => ({
   parseStoredCharacterAsync: vi.fn(),
+}));
+vi.mock("@/store/persistence/characterSync", () => ({
+  flushCloudSaves: vi.fn(async () => true),
 }));
 vi.mock("./campaignApi", () => ({
   CampaignApiError: class extends Error {},
@@ -111,6 +115,31 @@ test("shows an edit before the API answers and keeps the view stable across rend
     expect(await result).toBe(true);
   });
   expect(live?.view).toBe(answer);
+});
+
+test("saves the sheet before an action the API counts on it, and only then", async () => {
+  let saved!: (ok: boolean) => void;
+  vi.mocked(flushCloudSaves).mockReturnValueOnce(
+    new Promise((resolve) => {
+      saved = resolve;
+    }),
+  );
+  vi.mocked(campaignApi.act).mockResolvedValue(answer);
+  await act(async () => {
+    void sendCampaignAction(initial.id, {
+      type: "answerRenewal",
+      participantId: MOCK_CHARACTER_ID,
+      ruleId: "ability:pandareni:wielki_apetyt",
+      yes: true,
+    });
+  });
+  expect(campaignApi.act).not.toHaveBeenCalled();
+  await act(async () => saved(true));
+  expect(campaignApi.act).toHaveBeenCalledOnce();
+  await act(async () => {
+    await sendCampaignAction(initial.id, edit);
+  });
+  expect(flushCloudSaves).toHaveBeenCalledOnce();
 });
 
 test("rolls back a failed edit", async () => {

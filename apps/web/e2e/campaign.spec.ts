@@ -1,5 +1,8 @@
 // Exercises the campaign board, character sheets and settings in separate signed-in browsers against the real API.
 import { type Locator, type Page, expect } from "@playwright/test";
+import saliSave from "../src/domain/save/__fixtures__/v4-saves/sali.json" with {
+  type: "json",
+};
 import zhaaraSave from "../src/domain/save/__fixtures__/v4-saves/zhaara.json" with {
   type: "json",
 };
@@ -148,14 +151,19 @@ test("a GM runs a fight for two players", async ({
   await player.goto("/wiki");
   await player.getByRole("link", { name: "Tura: Ork" }).click();
   await expect(player).toHaveURL(/\/battle$/);
-  const rate = player.getByLabel("Regeneracja na turę");
-  await expect(rate).toHaveValue("1");
-  await rate.fill("0");
-  await rate.press("Enter");
-  await expect(player.getByText(/Wstrzymana · po walce/)).toBeVisible();
-  await rate
-    .locator("../..")
-    .screenshot({ path: testInfo.outputPath("renewal.png") });
+  // The player's own number stands instead of the counted one, here: nothing.
+  const renewal = button(player, "Regeneracja na turę");
+  await expect(renewal).toContainText("Energia +1");
+  await renewal.click();
+  const dialog = player.getByRole("dialog", { name: "Regeneracja" });
+  await button(dialog, "Wpisz własną liczbę").click();
+  const own = dialog.getByLabel("Energia na początku tury");
+  await expect(own).toHaveValue("1");
+  await own.fill("0");
+  await own.press("Enter");
+  await expect(dialog).toContainText("Energia bez zmian");
+  await button(dialog, "Zamknij").click();
+  await expect(renewal).toContainText("Energia bez zmian");
   // The dock has the fight: whose turn, the round, the order with the active one first (unfolded), their turn.
   // Battle mode keeps the player's own statuses.
   const fight = dock(player);
@@ -412,6 +420,95 @@ test("the GM changes a player's resources while the sheet is open", async ({
     "aria-valuenow",
     "0",
   );
+});
+
+test("the app counts a character's renewal and asks what it cannot know", async ({
+  campaign: { gm, invite },
+  signIn,
+}, testInfo) => {
+  test.slow();
+  const phone = testInfo.project.name === "phone";
+  const buy = (abilityId: string) => ({ abilityId, bought: true });
+  // Saved before the app counted renewal: opening the sheet adds what the API needs.
+  const player = await signIn("Olek", {
+    name: zhaara,
+    character: {
+      ...saliSave,
+      resources: { ...saliSave.resources, energy: 5 },
+      abilities: [
+        ...saliSave.abilities,
+        buy("ability:pandareni:wielki_apetyt"),
+        buy("ability:walka:naplyw_adrenaliny"),
+        buy("ability:cien:siec_mysli"),
+      ],
+    },
+  });
+  await joinCampaign(player, invite, zhaara);
+  await player.goto("/battle");
+  const energyIs = async (value: number) => {
+    if (phone) await button(player, "Zasoby i notatki: otwórz panel").click();
+    await expect(bar(player, "Energia")).toHaveAttribute(
+      "aria-valuenow",
+      String(value),
+    );
+  };
+  const shoot = (name: string) =>
+    player.screenshot({
+      animations: "disabled",
+      path: testInfo.outputPath(`${name}.png`),
+    });
+
+  // The question comes with the call for initiative, and the player puts it off.
+  await button(gm, "Zacznij walkę").click();
+  const question = player.getByRole("dialog", {
+    name: "Czy twoja postać jest teraz najedzona?",
+  });
+  await expect(question).toBeVisible();
+  await shoot("renewal-question");
+  await button(question, "Później").click();
+  const roll = gm.getByLabel(`Inicjatywa: ${zhaara}`);
+  await roll.fill("20");
+  await roll.press("Enter");
+  await startRolled(gm);
+  const renewal = button(player, "Regeneracja na turę");
+  await expect(renewal).toContainText("Energia +1");
+  await expect(renewal).toContainText("Czeka na odpowiedź");
+  await shoot("renewal-row");
+
+  // The certain point came by itself; one more by hand is allowed, with a word about the first.
+  await energyIs(6);
+  await button(player, "Energia +1").click();
+  await expect(player.getByText("Tura dodała już +1")).toBeVisible();
+  await expect(bar(player, "Energia")).toHaveAttribute("aria-valuenow", "7");
+  await shoot("renewal-already-added");
+  if (phone) await player.keyboard.press("Escape");
+
+  // The late answer pays back this turn, once; two effects change the next one.
+  await renewal.click();
+  const dialog = player.getByRole("dialog", { name: "Regeneracja" });
+  await dialog.getByRole("radio", { name: "Tak, najedzona" }).click();
+  await expect(dialog).toContainText("Energia +2");
+  await dialog.getByRole("switch", { name: /^Napływ Adrenaliny/ }).click();
+  await expect(dialog).toContainText("Energia +4");
+  await dialog.getByRole("switch", { name: "Sieć Myśli" }).click();
+  await expect(dialog).toContainText("Energia +3");
+  // The sum stays in the header however far the list is scrolled.
+  await dialog.getByText("Na początku twojej tury").scrollIntoViewIfNeeded();
+  await shoot("renewal-dialog");
+  await closeWithEscape(player, dialog);
+  await energyIs(8);
+
+  // Round the table and back: the effects count, also for a sheet opened again.
+  const next = gm.getByRole("button", { name: "Zakończ turę" });
+  await next.click();
+  await expect(row(table(gm), sali)).toHaveAttribute("aria-current", "step");
+  await gm.waitForTimeout(400);
+  await next.click();
+  await expect(row(table(gm), zhaara)).toHaveAttribute("aria-current", "step");
+  await player.reload();
+  await energyIs(11);
+  await button(player, "Energia +1").click();
+  await expect(player.getByText("Tura dodała już +3")).toBeVisible();
 });
 
 test("the GM edits, clones, removes and previews creatures", async ({

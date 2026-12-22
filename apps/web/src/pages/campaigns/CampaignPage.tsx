@@ -37,7 +37,7 @@ import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
 import { usePlayerView } from "@/campaign/playerView";
 import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
-import { formatTimePassed, timePassedRules } from "@/campaign/renewal/renewal";
+import { elapsedTitle, timePassedRules } from "@/campaign/renewal/renewal";
 import {
   Button,
   EmptyState,
@@ -51,6 +51,7 @@ import {
   type CampaignAction,
   type CampaignNote,
   type CampaignView,
+  type Elapsed,
   MAX_NPCS,
   type Participant,
   type ResourceValues,
@@ -67,10 +68,7 @@ import { GmNotes } from "./GmNotes";
 import s from "./campaigns.module.css";
 
 /** The GM passes time for the whole party; a toast sums up what that renewed. */
-const passTime = async (
-  id: string,
-  elapsed: { minutes: number; newDay: boolean },
-): Promise<boolean> => {
+const passTime = async (id: string, elapsed: Elapsed): Promise<boolean> => {
   try {
     await passCampaignTime(id, elapsed);
   } catch {
@@ -78,7 +76,7 @@ const passTime = async (
   }
   showToast({
     tone: "success",
-    title: `${formatTimePassed(elapsed)}${elapsed.newDay ? " · nowy dzień" : ""}`,
+    title: elapsedTitle(elapsed),
     message: `Zasoby postaci odnowione: ${timePassedRules(elapsed).join(", ")}.`,
   });
   return true;

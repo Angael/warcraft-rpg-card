@@ -21,6 +21,8 @@ import {
   type CampaignView,
   type Participant,
   characterParticipantId,
+  opensFight,
+  turnLines,
   turnsUntil,
 } from "@wrpg/campaign";
 import { useEffect, useRef, useSyncExternalStore } from "react";
@@ -32,10 +34,11 @@ import {
 } from "./campaignStore";
 import { participantName } from "./participantName";
 import { resourceSnapshotOf } from "./renewal/localTime";
+import { sheetRenewalOf } from "./renewal/ownRenewal";
 import {
   type NotedReason,
   renewalOf,
-  renewalReasonOf,
+  renewalReasonsOf,
   takeReasons,
 } from "./renewal/renewal";
 import { announceRenewal } from "./renewal/renewalStore";
@@ -133,9 +136,17 @@ export function OwnCampaignSync() {
     const previous =
       seen.current.id === participantId ? seen.current.state : null;
     seen.current = { id: participantId, state: view.state };
-    const reason = renewalReasonOf(previous, view.state, participantId);
+    const me = previous?.participants.find(({ id }) => id === participantId);
+    const { facts } = sheetRenewalOf(useCharacterStore.getState().character);
     const now = Date.now();
-    if (reason) reasons.current = [...reasons.current, { reason, at: now }];
+    // Most characters get nothing at these two moments: then a hit from the GM right after is not "the turn's end".
+    for (const reason of renewalReasonsOf(previous, view.state, participantId))
+      if (
+        (reason.kind !== "turnEnd" ||
+          (me && turnLines("end", me, facts).length > 0)) &&
+        (reason.kind !== "fightStart" || opensFight(me ?? {}, facts))
+      )
+        reasons.current = [...reasons.current, { reason, at: now }];
 
     const edits = view.characters.find(
       (entry) => entry.isMine && entry.participantId === participantId,

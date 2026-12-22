@@ -131,6 +131,14 @@ describe("numbers typed in code", () => {
     ["pathOption:lotr:truciciel:21:przygotowany_truciciel", "podwaja pulę"],
     // classResources.ts
     ["ability:orez:triumf", "1/5 CHA - 2 + 1/10 poziomu"],
+    [
+      "ability:czarna_ksiega_smierci:moc_runiczna",
+      "maksymalnie 6 punktów tego zasobu",
+    ],
+    [
+      "ability:czarna_ksiega_smierci:runy_smierci",
+      "Zwiększa maksymalną ilość Mocy Runicznej o 4.",
+    ],
   ])("%s still says: %s", (id, sentence) => {
     expect(ruleText(id)).toContain(sentence);
   });

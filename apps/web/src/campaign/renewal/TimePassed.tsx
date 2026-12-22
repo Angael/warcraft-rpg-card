@@ -16,26 +16,26 @@ import {
   Text,
 } from "@/ui";
 import type { Placement } from "@floating-ui/react";
-import { MAX_TIME_MINUTES } from "@wrpg/campaign";
+import { type Elapsed, MAX_TIME_MINUTES } from "@wrpg/campaign";
 import { Hourglass, Sunrise } from "lucide-react";
 import { type FormEvent, type ReactElement, useState } from "react";
 import s from "./TimePassed.module.css";
-import type { Elapsed } from "./localTime";
-import { formatDuration } from "./renewal";
+import { elapsedTitle, formatDuration } from "./renewal";
 
 type Unit = "min" | "h";
-type Preset = "rest" | "hour" | "march" | "night";
+type Preset = "rest" | "hour" | "march" | "night" | "session";
 
 const PRESETS: Record<Preset, { label: string } & Elapsed> = {
   rest: { label: "10 min", minutes: 10, newDay: false },
   hour: { label: "1 godz.", minutes: 60, newDay: false },
   march: { label: "4 godz.", minutes: 240, newDay: false },
   night: { label: "Noc", minutes: 480, newDay: true },
+  session: { label: "Sesja", minutes: 0, newDay: false, newSession: true },
 };
 
-/** What renews, in one breath: the rules of resources.ts › timePassedValues. */
+/** What renews, in one breath: the rules of renewal.ts › timePassedValues. */
 export const TIME_RULES_NOTE =
-  "Co minutę: Energia +10, Kondycja +1. Co 8 godz.: Zdrowie +1. Nowy dzień odnawia Przygotowanie. Gniew poza walką wygasa.";
+  "Co minutę: Energia +10, Kondycja +1. Co 8 godz.: Zdrowie +1. Co 30 min: Triumf +1. Nowy dzień odnawia Przygotowanie, nowa sesja Przeznaczenie. Gniew poza walką wygasa.";
 
 export function TimePassedForm({
   onPass,
@@ -52,6 +52,7 @@ export function TimePassedForm({
   const [amount, setAmount] = useState(1);
   const [unit, setUnit] = useState<Unit>("h");
   const [newDay, setNewDay] = useState(false);
+  const [newSession, setNewSession] = useState(false);
   const minutes = Math.min(
     MAX_TIME_MINUTES,
     Math.max(0, amount) * (unit === "h" ? 60 : 1),
@@ -59,7 +60,9 @@ export function TimePassedForm({
   const preset =
     (Object.keys(PRESETS) as Preset[]).find(
       (key) =>
-        PRESETS[key].minutes === minutes && PRESETS[key].newDay === newDay,
+        PRESETS[key].minutes === minutes &&
+        PRESETS[key].newDay === newDay &&
+        !!PRESETS[key].newSession === newSession,
     ) ?? "custom";
 
   const pick = (key: Preset | "custom") => {
@@ -69,10 +72,17 @@ export function TimePassedForm({
     setUnit(inHours ? "h" : "min");
     setAmount(inHours ? chosen.minutes / 60 : chosen.minutes);
     setNewDay(chosen.newDay);
+    setNewSession(!!chosen.newSession);
   };
+  const elapsed: Elapsed = {
+    minutes,
+    newDay,
+    ...(newSession ? { newSession } : {}),
+  };
+  const isNothing = minutes < 1 && !newDay && !newSession;
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (minutes >= 1 && !sending) onPass({ minutes, newDay });
+    if (!isNothing && !sending) onPass(elapsed);
   };
 
   return (
@@ -80,6 +90,7 @@ export function TimePassedForm({
       <Segmented<Preset | "custom">
         aria-label="Szybki wybór"
         fullWidth
+        size="sm"
         value={preset}
         onChange={pick}
         options={(Object.keys(PRESETS) as Preset[]).map((key) => ({
@@ -92,9 +103,9 @@ export function TimePassedForm({
           aria-label="Ile czasu"
           className={s.amount}
           value={amount}
-          min={1}
+          min={0}
           max={unit === "h" ? MAX_TIME_MINUTES / 60 : MAX_TIME_MINUTES}
-          onChange={(value) => setAmount(Math.max(1, Math.floor(value || 1)))}
+          onChange={(value) => setAmount(Math.max(0, Math.floor(value || 0)))}
         />
         <Segmented<Unit>
           aria-label="Jednostka"
@@ -112,6 +123,11 @@ export function TimePassedForm({
         checked={newDay}
         onChange={(event) => setNewDay(event.currentTarget.checked)}
       />
+      <Switch
+        label="Nowa sesja"
+        checked={newSession}
+        onChange={(event) => setNewSession(event.currentTarget.checked)}
+      />
       <Text size="xs" color="muted">
         {forParty ? "Dla wszystkich postaci kampanii. " : ""}
         {TIME_RULES_NOTE}
@@ -125,10 +141,12 @@ export function TimePassedForm({
         type="submit"
         fullWidth
         loading={sending}
-        disabled={minutes < 1}
+        disabled={isNothing}
         leftSection={newDay ? <Sunrise size={16} /> : <Hourglass size={16} />}
       >
-        {`Mija ${formatDuration(minutes)}${newDay ? " · nowy dzień" : ""}`}
+        {isNothing
+          ? "Mija 0 min"
+          : elapsedTitle(elapsed, `Mija ${formatDuration(minutes)}`)}
       </Button>
     </form>
   );
@@ -151,7 +169,7 @@ export function TimePassedPopover({
     <Popover
       trigger={trigger}
       title="Upływ czasu"
-      width={330}
+      width={360}
       placement={placement}
     >
       {(close) => (

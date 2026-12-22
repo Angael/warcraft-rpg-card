@@ -8,7 +8,7 @@ const meta = {
   args: { onPass: () => {} },
   decorators: [
     (Story) => (
-      <Card padding="md" style={{ width: 330 }}>
+      <Card padding="md" style={{ width: 360 }}>
         <Story />
       </Card>
     ),

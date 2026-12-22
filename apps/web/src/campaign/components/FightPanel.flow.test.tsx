@@ -7,6 +7,7 @@ import {
   MOCK_CHARACTER_PARTICIPANT as ME,
   MOCK_CHARACTER_ID,
   MOCK_NPC,
+  MOCK_RENEWAL,
   mockCampaign,
 } from "../mockCampaign";
 import { FightPanelView } from "./FightPanel";
@@ -20,13 +21,15 @@ const show = (me: typeof ME, state: Partial<CampaignState> = {}) => {
         state: { ...view.state, participants: [me, MOCK_NPC], ...state },
       }}
       me={me}
+      renewal={MOCK_RENEWAL}
+      onRenewal={() => {}}
       onSend={async () => true}
     />,
   );
 };
 
 describe("FightPanel", () => {
-  it("keeps only the renewal setting in a fight without statuses", () => {
+  it("keeps only the renewal row in a fight without statuses", () => {
     show({ ...ME, statuses: [], ended: [] });
     expect(screen.getByLabelText("Regeneracja na turę")).toBeTruthy();
     expect(screen.queryByText("Twoje statusy")).toBeNull();

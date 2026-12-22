@@ -2,13 +2,14 @@ import { type CampaignState, EMPTY_CAMPAIGN_STATE } from "@wrpg/campaign";
 import { describe, expect, it } from "vitest";
 import {
   type Renewal,
+  elapsedTitle,
   formatTimePassed,
   mergeRenewals,
   reasonLabel,
   renewalDirection,
   renewalLabel,
   renewalOf,
-  renewalReasonOf,
+  renewalReasonsOf,
   renewalSentence,
   takeReasons,
   timePassedRules,
@@ -81,7 +82,7 @@ describe("renewalDirection", () => {
   });
 });
 
-describe("renewalReasonOf", () => {
+describe("renewalReasonsOf", () => {
   const me = "character:1:sali";
   const table: CampaignState = {
     ...EMPTY_CAMPAIGN_STATE,
@@ -100,31 +101,47 @@ describe("renewalReasonOf", () => {
   });
 
   it("knows the start of the character's own turn, also a new round on it", () => {
-    expect(renewalReasonOf(fight("npc:wolf"), fight(me), me)).toEqual({
-      kind: "turn",
-    });
-    expect(renewalReasonOf(fight(me), fight(me, 2), me)).toEqual({
-      kind: "turn",
-    });
-    expect(renewalReasonOf(fight(me), fight("npc:wolf"), me)).toBeNull();
+    expect(renewalReasonsOf(fight("npc:wolf"), fight(me), me)).toEqual([
+      { kind: "turn" },
+    ]);
+    expect(renewalReasonsOf(fight(me), fight(me, 2), me)).toEqual([
+      { kind: "turn" },
+    ]);
+    expect(renewalReasonsOf(fight(me), fight("npc:wolf"), me)).toEqual([
+      { kind: "turnEnd" },
+    ]);
+    expect(renewalReasonsOf(table, fight(me), me)).toEqual([
+      { kind: "fightStart" },
+      { kind: "turn" },
+    ]);
+  });
+
+  it("knows a late answer", () => {
+    const answered: CampaignState = {
+      ...fight("npc:wolf"),
+      participants: table.participants.map((p) =>
+        p.id === me ? { ...p, renewal: { answers: { rule: true } } } : p,
+      ),
+    };
+    expect(renewalReasonsOf(fight("npc:wolf"), answered, me)).toEqual([
+      { kind: "answer" },
+    ]);
   });
 
   it("knows a new passing of time and the end of a fight", () => {
     const passed = { minutes: 60, newDay: true, at: 5 };
     const after = { ...table, lastTimePassed: passed };
-    expect(renewalReasonOf(table, after, me)).toEqual({
-      kind: "time",
-      minutes: 60,
-      newDay: true,
-    });
-    expect(renewalReasonOf(after, { ...after }, me)).toBeNull();
-    expect(renewalReasonOf(fight(me), table, me)).toEqual({
-      kind: "fightEnd",
-    });
+    expect(renewalReasonsOf(table, after, me)).toEqual([
+      { kind: "time", minutes: 60, newDay: true },
+    ]);
+    expect(renewalReasonsOf(after, { ...after }, me)).toEqual([]);
+    expect(renewalReasonsOf(fight(me), table, me)).toEqual([
+      { kind: "fightEnd" },
+    ]);
   });
 
   it("has no reason without an earlier state to compare with", () => {
-    expect(renewalReasonOf(null, fight(me), me)).toBeNull();
+    expect(renewalReasonsOf(null, fight(me), me)).toEqual([]);
   });
 });
 
@@ -179,6 +196,15 @@ describe("labels", () => {
       "Kondycja +60",
       "Gniew wygasa",
     ]);
+    expect(
+      timePassedRules({ minutes: 0, newDay: false, newSession: true }),
+    ).toEqual(["Przeznaczenie do pełna", "Gniew wygasa"]);
+    expect(elapsedTitle({ minutes: 480, newDay: true, newSession: true })).toBe(
+      "Minęło 8 godz. · nowy dzień · nowa sesja",
+    );
+    expect(elapsedTitle({ minutes: 0, newDay: false, newSession: true })).toBe(
+      "Nowa sesja",
+    );
     expect(timePassedRules({ minutes: 480, newDay: true })).toEqual([
       "Energia +4800",
       "Kondycja +480",

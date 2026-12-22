@@ -4,9 +4,10 @@ import {
   toPersistedCharacter,
 } from "@/domain/save/persist";
 import {
+  type RenewalFacts,
   fightEndValues,
-  readResourceLimits,
-  turnStartValues,
+  savedRenewalFacts,
+  turnStartStep,
 } from "@wrpg/campaign";
 import { expect, it } from "vitest";
 import dalinarSave from "../domain/save/__fixtures__/v4-saves/dalinar.json";
@@ -14,6 +15,7 @@ import saliSave from "../domain/save/__fixtures__/v4-saves/sali.json";
 /** Checks the resource values shared by the sheet and campaign API against saved characters. */
 import zhaaraSave from "../domain/save/__fixtures__/v4-saves/zhaara.json";
 import { combatResources } from "./characterResources";
+import { sheetRenewalOf } from "./renewal/ownRenewal";
 import { withResourceValues } from "./resourceValues";
 
 const load = async (character: object) => {
@@ -54,16 +56,19 @@ it.each([
   const character = await load(save);
   const max = combatResources(character).find((r) => r.key === "energy")?.max;
   if (!max) throw new Error("Missing energy maximum");
-  const envelope = toPersistedCharacter(
-    withResourceValues(character, { energy: max - 1 }),
-  );
-  const limits = readResourceLimits(envelope);
-  expect(limits?.energy).toBe(max);
-  expect(envelope.character.resources.energyName).toBe(pool);
-  expect(turnStartValues(envelope.character, limits)).toEqual({ energy: max });
-  const full = toPersistedCharacter(
-    withResourceValues(character, { energy: max }),
-  ).character;
-  expect(turnStartValues(full, limits)).toEqual({});
-  expect(fightEndValues(full)).toEqual(pool === "Gniew" ? { energy: 0 } : {});
+  const factsOf = (energy: number) => {
+    const edited = withResourceValues(character, { energy });
+    const envelope = toPersistedCharacter(edited);
+    expect(envelope.character.resources.energyName).toBe(pool);
+    const saved = savedRenewalFacts(envelope.character, envelope);
+    // The API, which has only the save, counts with the same facts as the sheet that explains the sum.
+    expect(saved).toEqual(sheetRenewalOf(edited).facts);
+    return saved as RenewalFacts;
+  };
+  expect(turnStartStep({}, factsOf(max - 1), 1).values).toMatchObject({
+    energy: max,
+  });
+  const full = factsOf(max);
+  expect(turnStartStep({}, full, 1).values.energy).toBeUndefined();
+  expect(fightEndValues(full).energy).toBe(pool === "Gniew" ? 0 : undefined);
 });

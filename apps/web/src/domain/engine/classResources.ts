@@ -6,11 +6,12 @@
  * handbook gives it through that ability, not the class page), so dropping the ability drops it.
  * Use in: derive.ts only. Keep out: UI, save writes, bonuses (`resourceMax` `classResource`
  * grants such as "Krzykacz" are added by derive on top of the base).
- * Checked (2026-12-05): every class page and class book. Only Wojownik's "Triumf" states a
- * formula for a class resource; Gniew (Furia) and the others are Energy replacements or path
- * resources with fixed or path-specific values.
+ * Checked (2026-12-05): every class page and class book. Wojownik's "Triumf" and Rycerz
+ * Śmierci's "Moc Runiczna" state a maximum of their own; Gniew (Furia) and the others are Energy
+ * replacements or path resources with path-specific values.
  */
 import type { Characteristic } from "@/types/enums";
+import { RUNIC_ID } from "@wrpg/campaign";
 
 export interface ClassResourceRule {
   /** Handbook ability that gives the resource. */
@@ -23,6 +24,7 @@ export interface ClassResourceRule {
   base: (values: {
     stat: (stat: Characteristic) => number;
     level: number;
+    owns: (abilityId: string) => boolean;
   }) => number;
 }
 
@@ -33,5 +35,13 @@ export const CLASS_RESOURCE_RULES: readonly ClassResourceRule[] = [
     name: "Triumf",
     formula: "1/5 CHA - 2 + 1/10 poziomu",
     base: ({ stat, level }) => stat("CHA") / 5 - 2 + level / 10,
+  },
+  {
+    // p.400 "Postać może mieć maksymalnie 6 punktów tego zasobu.", p.402 "o 4".
+    abilityId: RUNIC_ID,
+    name: "Moc Runiczna",
+    formula: "6, z Runami Śmierci +4",
+    base: ({ owns }) =>
+      owns("ability:czarna_ksiega_smierci:runy_smierci") ? 10 : 6,
   },
 ];

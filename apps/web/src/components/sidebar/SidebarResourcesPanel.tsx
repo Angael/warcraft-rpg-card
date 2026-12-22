@@ -1,3 +1,5 @@
+import { AlreadyAdded, useAlreadyAdded } from "@/campaign/renewal/AlreadyAdded";
+import { RenewalDialog } from "@/campaign/renewal/RenewalDialog";
 import {
   RenewalDelta,
   renewalPoolProps,
@@ -5,6 +7,7 @@ import {
 import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
 import { passTimeOnSheet } from "@/campaign/renewal/localTime";
 import type { Pool } from "@/campaign/renewal/renewal";
+import { useOwnRenewal } from "@/campaign/renewal/useOwnRenewal";
 import {
   RESOURCE_VISUALS,
   type ResourceKey,
@@ -29,7 +32,7 @@ import {
   Tooltip,
   showToast,
 } from "@/ui";
-import { Hourglass, Pencil, RotateCcw } from "lucide-react";
+import { Hourglass, Pencil, RefreshCw, RotateCcw } from "lucide-react";
 import { type ReactNode, memo, useState } from "react";
 import { GmBonusDialog } from "./GmBonusDialog";
 import classes from "./SidebarResourcesPanel.module.css";
@@ -45,6 +48,8 @@ interface SidebarResourceSliderProps {
   resource: ResourceKey;
   /** Which pool of the save it shows, for the renewal moment. */
   pool: Pool;
+  /** What the app gave it this turn, right after the player raised it by hand; 0 = nothing to say. */
+  added: number;
   onChange: (value: number) => void;
 }
 
@@ -55,6 +60,7 @@ function SidebarResourceSlider({
   max,
   resource,
   pool,
+  added,
   onChange,
 }: SidebarResourceSliderProps) {
   const { icon: Icon, tone } = RESOURCE_VISUALS[resource];
@@ -81,7 +87,8 @@ function SidebarResourceSlider({
             ) : (
               heading
             )}
-            <RenewalDelta pool={pool} tone={tone} withReason />
+            {added ? null : <RenewalDelta pool={pool} tone={tone} withReason />}
+            <AlreadyAdded amount={added} />
           </span>
         }
         value={value}
@@ -216,9 +223,12 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   );
 
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isRenewalOpen, setIsRenewalOpen] = useState(false);
+  const { participant, state } = useOwnRenewal();
+  const { added, onRaise } = useAlreadyAdded(state, participant);
 
   const otherConfigured = other.name.trim().length > 0 && other.max > 0;
-  const isGniew = energyName.trim().toLocaleLowerCase("pl-PL") === "gniew";
+  const isGniew = mainPoolKey(energyName) === "rage";
   const energyTooltip = isGniew
     ? `${GAME_TOOLTIPS.energia}\n\n${GAME_TOOLTIPS.gniew}`
     : GAME_TOOLTIPS.energia;
@@ -255,7 +265,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <TimePassedPopover
               placement="right-start"
               onPass={(elapsed) => {
-                if (!passTimeOnSheet(elapsed))
+                const context = {
+                  participant: participant ?? undefined,
+                  clock: state?.clock,
+                };
+                if (!passTimeOnSheet(elapsed, context))
                   showToast({
                     title: "Nic do odnowienia",
                     message: "Zasoby, które odnawia czas, są już pełne.",
@@ -272,6 +286,14 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                 </IconButton>
               }
             />
+            <IconButton
+              size="sm"
+              variant="subtle"
+              tooltip="Regeneracja: co wraca w turze i dlaczego"
+              onClick={() => setIsRenewalOpen(true)}
+            >
+              <RefreshCw size={14} />
+            </IconButton>
           </Group>
           <Button
             size="compact-xs"
@@ -290,7 +312,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           value={health.current}
           max={health.max}
           resource="health"
-          onChange={(value) => updateResource("health", { current: value })}
+          added={added("health")}
+          onChange={(value) => {
+            if (value > health.current) onRaise("health");
+            updateResource("health", { current: value });
+          }}
         />
         {health.current <= 0 ? (
           <PointsRow
@@ -310,7 +336,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           value={energy.current}
           max={energy.max}
           resource={mainPoolKey(energyName)}
-          onChange={(value) => updateResource("energy", { current: value })}
+          added={added("energy")}
+          onChange={(value) => {
+            if (value > energy.current) onRaise("energy");
+            updateResource("energy", { current: value });
+          }}
         />
 
         <SidebarResourceSlider
@@ -320,7 +350,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           value={stamina.current}
           max={stamina.max}
           resource="stamina"
-          onChange={(value) => updateResource("stamina", { current: value })}
+          added={added("stamina")}
+          onChange={(value) => {
+            if (value > stamina.current) onRaise("stamina");
+            updateResource("stamina", { current: value });
+          }}
         />
 
         {otherConfigured ? (
@@ -330,7 +364,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             pool="other"
             max={other.max}
             resource={resourceKeyOf(other.name)}
-            onChange={(value) => updateOtherResource({ current: value })}
+            added={added("other")}
+            onChange={(value) => {
+              if (value > other.current) onRaise("other");
+              updateOtherResource({ current: value });
+            }}
           />
         ) : null}
 
@@ -371,6 +409,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         </Stack>
       </Stack>
 
+      {isRenewalOpen ? (
+        <RenewalDialog onClose={() => setIsRenewalOpen(false)} />
+      ) : null}
       {isEditOpen ? (
         <GmBonusDialog onClose={() => setIsEditOpen(false)} />
       ) : null}

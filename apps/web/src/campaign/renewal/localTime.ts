@@ -3,18 +3,27 @@
  * on their own sheet, with or without a campaign. It uses the same rules as the GM's (`timePassedValues`), with
  * the maxima the sheet shows.
  * Use in: OwnCampaignSync (snapshots around a live save) and the player's time-passed picker.
- * Keep out: the rules themselves (packages/campaign › resources.ts).
+ * Keep out: the rules themselves (packages/campaign › renewal.ts).
  */
 import { withResourceValues } from "@/campaign/resourceValues";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { classResourceAsOther } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
-import { type TimePassed, timePassedValues } from "@wrpg/campaign";
+import {
+  type Elapsed,
+  type Participant,
+  timePassedValues,
+} from "@wrpg/campaign";
+import { sheetRenewalOf } from "./ownRenewal";
 import { type ResourceSnapshot, renewalOf } from "./renewal";
 import { announceRenewal } from "./renewalStore";
 
-export type Elapsed = Pick<TimePassed, "minutes" | "newDay">;
+/** What the campaign knows about the character: the effects on it and the time that has already passed. */
+export interface RestContext {
+  participant?: Pick<Participant, "renewal">;
+  clock?: number;
+}
 
 /** Current and maximum of every pool, as the sidebar shows them. */
 export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
@@ -43,27 +52,13 @@ export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
 export const withTimePassed = (
   character: Character,
   elapsed: Elapsed,
+  { participant = {}, clock }: RestContext = {},
 ): Character => {
-  const { health, energy, stamina, preparationPoints } =
-    resourceSnapshotOf(character);
-  if (!health || !energy || !stamina || !preparationPoints) return character;
   const values = timePassedValues(
-    {
-      resources: {
-        health: health.current,
-        energy: energy.current,
-        stamina: stamina.current,
-        preparationPoints: preparationPoints.current,
-        energyName: character.resources.energyName,
-      },
-    },
-    {
-      health: health.max,
-      energy: energy.max,
-      stamina: stamina.max,
-      preparationPoints: preparationPoints.max,
-    },
+    participant,
+    sheetRenewalOf(character).facts,
     elapsed,
+    clock,
   );
   return Object.keys(values).length
     ? withResourceValues(character, values)
@@ -71,9 +66,12 @@ export const withTimePassed = (
 };
 
 /** Passes time on the open sheet and shows it. False when nothing needed renewing. */
-export const passTimeOnSheet = (elapsed: Elapsed): boolean => {
+export const passTimeOnSheet = (
+  elapsed: Elapsed,
+  context?: RestContext,
+): boolean => {
   const { character, replaceCharacter } = useCharacterStore.getState();
-  const next = withTimePassed(character, elapsed);
+  const next = withTimePassed(character, elapsed, context);
   const renewal = renewalOf(
     resourceSnapshotOf(character),
     resourceSnapshotOf(next),
