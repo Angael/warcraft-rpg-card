@@ -21,6 +21,7 @@ import classes from "./GmBonusDialog.module.css";
 const RESOURCES: GmBonusResource[] = [
   "health",
   "energy",
+  "rage",
   "stamina",
   "destinyPoints",
 ];
@@ -62,9 +63,19 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const fromRules = deriveCharacter(withBonuses(character, () => 0)).resources;
   const result = deriveCharacter(edited).resources;
 
+  // Energia and Gniew only for a character that has them.
+  const rows = RESOURCES.flatMap((resource) => {
+    const rules = fromRules[resource];
+    const total = result[resource];
+    return rules && total
+      ? [{ resource, rulesMax: rules.max, max: total.max }]
+      : [];
+  });
+
   const labels: Record<GmBonusResource, string> = {
     health: "Zdrowie",
-    energy: character.resources.energyName.trim() || "Energia",
+    energy: "Energia",
+    rage: "Gniew",
     stamina: "Kondycja",
     destinyPoints: "Przeznaczenie",
   };
@@ -105,12 +116,12 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
             Razem
           </Text>
         </div>
-        {RESOURCES.map((resource) => (
+        {rows.map(({ resource, rulesMax, max }) => (
           <div key={resource} className={classes.row}>
             <div>
               <Text weight="semibold">{labels[resource]}</Text>
               <Text size="xs" color="muted">
-                Z zasad: {fromRules[resource].max}
+                Z zasad: {rulesMax}
               </Text>
             </div>
             <TextInput
@@ -125,7 +136,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
               }}
             />
             <Text weight="bold" className={classes.number}>
-              {result[resource].max}
+              {max}
             </Text>
           </div>
         ))}

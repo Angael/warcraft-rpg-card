@@ -28,7 +28,6 @@ import {
   calculateRun,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import {
   type CharacterAlchemyState,
   createDefaultCharacterAlchemyState,
@@ -407,7 +406,7 @@ const normalizeV1Fields = (character: V1CharacterRecord): V1CharacterRecord => {
       },
       energyName:
         character.resources.energyName?.trim() ||
-        getDefaultEnergyResourceNameForClass(rulesIdentity.classId),
+        (rulesIdentity.classId === "class:wojownik" ? "Gniew" : "Energia"),
       maxHealthBonus: character.resources.maxHealthBonus ?? 0,
       maxEnergyBonus: character.resources.maxEnergyBonus ?? 0,
       maxStaminaBonus: character.resources.maxStaminaBonus ?? 0,
@@ -486,7 +485,7 @@ export const parseV1Character = (value: unknown): V1CharacterRecord | null => {
   if (!validateCharacter(parsed)) return null;
 
   return normalizeV1Fields({
-    ...parsed,
+    ...(parsed as Omit<V1CharacterRecord, "grantLedger">),
     grantLedger: normalizeGrantLedger(record.grantLedger),
   });
 };

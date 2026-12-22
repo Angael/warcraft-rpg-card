@@ -22,7 +22,12 @@ export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
   const other = classResourceAsOther(own.other, resources.classResource);
   return {
     health: { current: own.health.current, max: resources.health.max },
-    energy: { current: own.energy.current, max: resources.energy.max },
+    ...(own.energy && resources.energy
+      ? { energy: { current: own.energy.current, max: resources.energy.max } }
+      : {}),
+    ...(own.rage && resources.rage
+      ? { rage: { current: own.rage.current, max: resources.rage.max } }
+      : {}),
     stamina: { current: own.stamina.current, max: resources.stamina.max },
     ...(other.name.trim() && other.max > 0
       ? { other: { current: other.current, max: other.max } }

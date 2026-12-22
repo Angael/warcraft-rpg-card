@@ -19,7 +19,6 @@ import {
   type ResourceLimits,
   type ResourceValues,
   type SavedCharacter,
-  isRagePool,
   readRenewalIds,
   readResourceLimits,
 } from "./resources.ts";
@@ -27,6 +26,7 @@ import type { Participant, RenewalState } from "./state.ts";
 
 export type PoolField =
   | "energy"
+  | "rage"
   | "other"
   | "stamina"
   | "health"
@@ -34,10 +34,11 @@ export type PoolField =
   | "preparationPoints";
 
 export interface RenewalFacts {
-  current: Record<PoolField, number>;
+  /** A pool the character lacks is absent. */
+  current: Partial<Record<PoolField, number>>;
   limits: ResourceLimits | null;
-  /** Which field of the save holds which pool. A pool the character lacks, or has no place for, is absent. */
-  pools: Partial<Record<"energy" | "rage" | "runic" | "triumph", PoolField>>;
+  /** What the extra resource (`other`) is; a player's own one has no rules. */
+  extra?: "runic" | "triumph";
   /** Owned handbook entries that matter here (`renewalIds` in the save's meta). */
   ids: ReadonlySet<string>;
 }
@@ -45,11 +46,9 @@ export interface RenewalFacts {
 /** What the extra resource is, by the name on the sheet. */
 const extraPool = (name: string) => {
   const key = name.trim().toLocaleLowerCase("pl-PL");
-  if (/^(punkty )?gniewu?$/.test(key)) return "rage";
-  if (/^(punkty )?energi[ai]$/.test(key)) return "energy";
   if (/^(moc runiczna|energia runiczna|mr)$/.test(key)) return "runic";
   if (key === "triumf") return "triumph";
-  return null;
+  return undefined;
 };
 
 export const renewalFacts = (
@@ -59,15 +58,13 @@ export const renewalFacts = (
 ): RenewalFacts | null => {
   const resources = (character as SavedCharacter | null)?.resources;
   if (!resources) return null;
-  const owned = new Set(ids);
-  const main = isRagePool(character) ? "rage" : "energy";
-  const pools: RenewalFacts["pools"] = { [main]: "energy" };
+  const { energy, rage } = resources;
   const extra = extraPool(resources.other?.name ?? "");
-  if (extra && !pools[extra]) pools[extra] = "other";
   return {
     current: {
       health: resources.health,
-      energy: resources.energy ?? 0,
+      ...(energy === undefined ? {} : { energy }),
+      ...(rage === undefined ? {} : { rage }),
       stamina: resources.stamina ?? 0,
       other: resources.other?.current ?? 0,
       destinyPoints: resources.destinyPoints ?? 0,
@@ -77,8 +74,8 @@ export const renewalFacts = (
       ...limits,
       other: limits.other ?? resources.other?.max,
     },
-    pools,
-    ids: owned,
+    ...(extra ? { extra } : {}),
+    ids: new Set(ids),
   };
 };
 
@@ -99,28 +96,30 @@ interface RenewalLine {
   amount: number;
 }
 
-/** Where the natural +1 of Energia goes: without Energia a warrior has it turned into Gniew (p. 252). */
-const naturalField = ({ pools }: RenewalFacts): PoolField =>
-  pools.energy ?? "energy";
+/** What grows by itself at the turn's start. Gniew only by its own ability: „Temperament” fills it from hits alone. */
+const naturalLines = ({ current, ids }: RenewalFacts): RenewalLine[] => [
+  ...(current.energy === undefined
+    ? []
+    : [{ field: "energy", amount: 1 } as const]),
+  ...(current.rage !== undefined && (ids.has(RAGE_ID) || ids.has(HARPOON_ID))
+    ? [{ field: "rage", amount: 1 } as const]
+    : []),
+];
 
 const linesOf = (rule: RenewalRule, facts: RenewalFacts): RenewalLine[] => {
-  if (rule.holdsNatural) return [{ field: naturalField(facts), amount: 1 }];
-  const fields: Record<RenewalPool, PoolField | undefined> = {
-    main: "energy",
-    energy: facts.pools.energy,
-    rage: facts.pools.rage,
-    destinyPoints: "destinyPoints",
-  };
+  if (rule.holdsNatural)
+    return naturalLines(facts).filter(({ field }) => field === "energy");
+  if (rule.raisesNatural) return naturalLines(facts);
   return Object.entries(rule.gain ?? {}).flatMap(([pool, amount]) => {
-    const field = fields[pool as RenewalPool];
-    return field ? [{ field, amount }] : [];
+    const field = pool as RenewalPool;
+    return facts.current[field] === undefined ? [] : [{ field, amount }];
   });
 };
 
 /** A pool the rule gives to has room for more. */
 const hasRoom = (rule: RenewalRule, facts: RenewalFacts) =>
   linesOf(rule, facts).some(
-    ({ field }) => facts.current[field] < maxOf(facts, field),
+    ({ field }) => (facts.current[field] ?? 0) < maxOf(facts, field),
   );
 
 type Subject = Pick<Participant, "renewal">;
@@ -160,31 +159,27 @@ export const turnLines = (
   subject: Subject,
   facts: RenewalFacts,
 ): RenewalLine[] => {
-  const { pools, current, ids } = facts;
-  const base: RenewalLine[] = [];
-  if (at === "start") {
-    if (pools.energy) base.push({ field: pools.energy, amount: 1 });
-    // A second pool of Gniew without the ability „Gniew” fills only from hits (Łotr's „Temperament”).
-    if (
-      pools.rage === "energy" ||
-      (pools.rage && (ids.has(RAGE_ID) || ids.has(HARPOON_ID)))
-    )
-      base.push({ field: pools.rage, amount: 1 });
-  } else if (pools.runic) {
-    base.push({ field: pools.runic, amount: 1 });
-  }
-  const isHeld =
-    at === "start" &&
-    ownedRules(facts, "turn").some(({ holdsNatural }) => holdsNatural);
-  const natural = naturalField(facts);
+  const { current } = facts;
+  const isHeld = ownedRules(facts, "turn").some(
+    ({ holdsNatural }) => holdsNatural,
+  );
+  const base: RenewalLine[] =
+    at === "start"
+      ? naturalLines(facts).filter(
+          ({ field }) => !(isHeld && field === "energy"),
+        )
+      : facts.extra === "runic"
+        ? [{ field: "other", amount: 1 }]
+        : [];
 
   return [
-    ...base.filter(({ field }) => !(isHeld && field === natural)),
+    ...base,
     ...activeRules(subject, facts)
       .filter(
         (rule) =>
           rule.at === at &&
-          (!rule.lowHealth || current.health <= maxOf(facts, "health") / 3) &&
+          (!rule.lowHealth ||
+            (current.health ?? 0) <= maxOf(facts, "health") / 3) &&
           (!rule.missing ||
             ((subject.renewal?.used?.[rule.id] ?? 0) < rule.missing &&
               hasRoom(rule, facts))),
@@ -203,8 +198,9 @@ const applied = (
     sums.set(field, (sums.get(field) ?? 0) + amount);
   const values: ResourceValues = {};
   for (const [field, amount] of sums) {
-    const to = Math.min(facts.current[field] + amount, maxOf(facts, field));
-    if (to > facts.current[field]) values[field] = to;
+    const from = facts.current[field] ?? 0;
+    const to = Math.min(from + amount, maxOf(facts, field));
+    if (to > from) values[field] = to;
   }
   return values;
 };
@@ -223,7 +219,7 @@ const gainsOf = (
   const gained = { ...before };
   for (const [key, value] of Object.entries(values)) {
     const field = key as PoolField;
-    gained[field] = (gained[field] ?? 0) + value - current[field];
+    gained[field] = (gained[field] ?? 0) + value - (current[field] ?? 0);
   }
   return Object.keys(gained).length ? gained : undefined;
 };
@@ -236,7 +232,7 @@ export interface RenewalStep {
 
 /** Whether the start of a fight changes anything for the character. */
 export const opensFight = (facts: RenewalFacts) =>
-  !!facts.pools.runic ||
+  facts.extra === "runic" ||
   ownedRules(facts, "auto").some(({ at }) => at === "fightStart");
 
 /** The start of a fight: opening Gniew, Moc Runiczna and the like. Once per fight. */
@@ -252,13 +248,12 @@ export const fightStartStep = (
     rules.flatMap((rule) => linesOf(rule, facts)),
     facts,
   );
-  const { runic } = facts.pools;
-  const runicMax = runic && maxOf(facts, runic);
-  if (runic && runicMax !== undefined && Number.isFinite(runicMax)) {
+  const runicMax = maxOf(facts, "other");
+  if (facts.extra === "runic" && Number.isFinite(runicMax)) {
     const opening = rules.some(({ fullRunic }) => fullRunic)
       ? runicMax
       : Math.floor(runicMax / 2);
-    if (opening !== facts.current[runic]) values[runic] = opening;
+    if (opening !== facts.current.other) values.other = opening;
   }
   return { values, renewal: { ...renewal, started: true } };
 };
@@ -394,11 +389,8 @@ export const answerStep = (
 };
 
 /** „Poza walką Gniew zawsze wynosi 0.” */
-export const fightEndValues = ({
-  pools,
-  current,
-}: RenewalFacts): ResourceValues =>
-  pools.rage && current[pools.rage] > 0 ? { [pools.rage]: 0 } : {};
+export const fightEndValues = ({ current }: RenewalFacts): ResourceValues =>
+  current.rage ? { rage: 0 } : {};
 
 const TURNS_PER_MINUTE = 10;
 const MINUTES_PER_HEALTH = 8 * 60;
@@ -440,19 +432,20 @@ export function timePassedValues(
 ): ResourceValues {
   const values: ResourceValues = fightEndValues(facts);
   if (!facts.limits) return values;
-  const { pools, current } = facts;
+  const { current } = facts;
   const every = (step: number) => Math.floor(((clock % step) + minutes) / step);
 
-  const restore = (field: PoolField | undefined, amount: number) => {
-    if (!field) return;
-    const next = Math.min(current[field] + amount, maxOf(facts, field));
-    if (next > current[field] && Number.isFinite(next)) values[field] = next;
+  const restore = (field: PoolField, amount: number) => {
+    const from = current[field];
+    if (from === undefined) return;
+    const next = Math.min(from + amount, maxOf(facts, field));
+    if (next > from && Number.isFinite(next)) values[field] = next;
   };
-  restore(pools.energy, minutes * TURNS_PER_MINUTE);
+  restore("energy", minutes * TURNS_PER_MINUTE);
   restore("stamina", minutes);
   restore("health", every(MINUTES_PER_HEALTH));
-  if (facts.ids.has(TRIUMPH_ID))
-    restore(pools.triumph, every(MINUTES_PER_TRIUMPH));
+  if (facts.extra === "triumph" && facts.ids.has(TRIUMPH_ID))
+    restore("other", every(MINUTES_PER_TRIUMPH));
   if (newDay) restore("preparationPoints", facts.limits.preparationPoints);
   if (newSession && facts.limits.destinyPoints !== undefined)
     restore("destinyPoints", facts.limits.destinyPoints);

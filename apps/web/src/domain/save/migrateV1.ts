@@ -46,11 +46,12 @@ import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
+import { migrateV7ToV8 } from "./migrations/v7ToV8";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV7,
+  type SaveV8,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -246,7 +247,11 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
     const handbookTotal =
       key === "classResource"
         ? handbook.resources.classResource.bonus.total
-        : handbook.resources[key].bonus.total;
+        : key === "energy"
+          ? // v1 had one class pool; the rules may count its points to Gniew.
+            ((handbook.resources.energy ?? handbook.resources.rage)?.bonus
+              .total ?? 0)
+          : handbook.resources[key].bonus.total;
     keep(
       `resourceMax:${key}`,
       { kind: "resourceMax", resource: key },
@@ -318,7 +323,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
     customAbilityIds: ownedHandbookIds,
   });
   for (const { item, resource } of pendingResourceRows) {
-    item.detail = { effectiveMax: withOwned.resources[resource].max };
+    item.detail = { effectiveMax: withOwned.resources[resource]?.max };
   }
   // A v1 path "ability" that is a handbook bonus row (no card, e.g. "+2
   // wybrane mikstury") is still given by the path: not legacy.
@@ -455,7 +460,7 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV7;
+  save: SaveV8;
   character: Character;
   report: MigrationReportItem[];
 }
@@ -545,6 +550,11 @@ export const migrateV1 = (
   const v2: SaveV2 = {
     ...shared,
     schemaVersion: SAVE_V2_VERSION,
+    resources: {
+      ...shared.resources,
+      energy: v1.resources.energy.current,
+      energyName: v1.resources.energyName,
+    },
     pathDecisionHistory: structuredClone(v1.pathDecisionHistory ?? []),
     talentDecisionHistory: structuredClone(v1.talentDecisionHistory ?? []),
     pendingPathDecisions: [],
@@ -557,7 +567,9 @@ export const migrateV1 = (
     now,
   ).save;
   const v6 = migrateV5ToV6(v5, now).save;
-  const character = characterFromSave(migrateV6ToV7(v6, now).save);
+  const character = characterFromSave(
+    migrateV7ToV8(migrateV6ToV7(v6, now).save),
+  );
   return {
     save: toSave(character),
     character,

@@ -19,6 +19,7 @@ export type ModifierTarget =
       resource:
         | "health"
         | "energy"
+        | "rage"
         | "stamina"
         | "preparationPoints"
         | "destinyPoints"

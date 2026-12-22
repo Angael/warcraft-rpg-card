@@ -2,9 +2,18 @@
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { UnifiedAlchemyRecipeCircle } from "@/types/grants/unified";
+import type { Resource, Resources } from "@/types/schemas";
 import type { V1SchoolId } from "./schoolIds";
 
+/** v1 has one class pool: `energy`, named "Energia" or "Gniew". */
+interface V1Resources extends Resources {
+  energy: Resource;
+  energyName: string;
+  maxEnergyBonus: number;
+}
+
 export interface V1CharacterRecord extends Character {
+  resources: V1Resources;
   grantLedger: GrantLedger;
 }
 

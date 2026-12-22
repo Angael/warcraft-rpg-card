@@ -25,7 +25,6 @@ import {
   updateArmor,
   updateBumBonusFromEquipment,
   updateDestinyPoints,
-  updateEnergyResourceName,
   updateItem,
   updateOtherResource,
   updatePreparationPoints,
@@ -68,16 +67,6 @@ describe("character mutations", () => {
 
     expect(prep.resources.preparationPoints).toBe(3);
     expect(destiny.resources.destinyPoints).toBe(4);
-  });
-
-  it("resets energy current when renamed to gniew", () => {
-    const character = createDefaultCharacter();
-    character.resources.energy.current = 7;
-
-    const next = updateEnergyResourceName(character, "Gniew");
-
-    expect(next.resources.energyName).toBe("Gniew");
-    expect(next.resources.energy.current).toBe(0);
   });
 
   it("does not allow lowering granted skill ranks", () => {

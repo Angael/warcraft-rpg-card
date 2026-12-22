@@ -9,6 +9,7 @@
 export const RESOURCE_FIELDS = [
   "health",
   "energy",
+  "rage",
   "stamina",
   "other",
   "destinyPoints",
@@ -28,9 +29,11 @@ export type ResourceValues = Partial<Record<ResourceField, number>>;
 
 export interface ResourceLimits {
   health: number;
-  energy: number;
   stamina: number;
   preparationPoints: number;
+  /** Energia and Gniew: each only when the character has it. */
+  energy?: number;
+  rage?: number;
   /** Absent in saves older than these. */
   destinyPoints?: number;
   /** The class resource; a player's own extra resource keeps its maximum in the save. */
@@ -105,7 +108,6 @@ export interface SavedCharacter {
     Record<Exclude<ResourceField, "other" | "pendingXp">, number>
   > & {
       other?: { name?: string; current?: number; max?: number };
-      energyName?: string;
     };
   experience?: { sessionRawXP?: number };
 }
@@ -121,17 +123,24 @@ export function readResourceLimits(envelope: unknown): ResourceLimits | null {
     } | null
   )?.meta?.limits;
   if (!limits) return null;
-  const { health, energy, stamina, preparationPoints, destinyPoints, other } =
-    limits;
+  const {
+    health,
+    energy,
+    rage,
+    stamina,
+    preparationPoints,
+    destinyPoints,
+    other,
+  } = limits;
   return isResourceLimit(health) &&
-    isResourceLimit(energy) &&
     isResourceLimit(stamina) &&
     isResourceLimit(preparationPoints)
     ? {
         health,
-        energy,
         stamina,
         preparationPoints,
+        ...(isResourceLimit(energy) ? { energy } : {}),
+        ...(isResourceLimit(rage) ? { rage } : {}),
         ...(isResourceLimit(destinyPoints) ? { destinyPoints } : {}),
         ...(isResourceLimit(other) ? { other } : {}),
       }
@@ -145,11 +154,6 @@ export function readRenewalIds(envelope: unknown): string[] {
   return Array.isArray(ids)
     ? ids.filter((id): id is string => typeof id === "string")
     : [];
-}
-
-export function isRagePool(character: unknown): boolean {
-  const name = (character as SavedCharacter | null)?.resources?.energyName;
-  return typeof name === "string" && /gniew/i.test(name);
 }
 
 export function canEditResources(

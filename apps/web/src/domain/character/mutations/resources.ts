@@ -1,6 +1,6 @@
 /**
- * Why: character mutations for resources (current/max values, energy name,
- * other resource) and the sheet's skill rank purchase (#35: bought levels
+ * Why: character mutations for resources (current/max values, other
+ * resource) and the sheet's skill rank purchase (#35: bought levels
  * chosen by the engine).
  * Use in: the character store actions (re-exported from ../mutations.ts).
  * Keep out: rank and resource maths (domain/engine, lib/calculations).
@@ -17,7 +17,7 @@ import type { Character } from "@/types/character";
 import type { Resource } from "@/types/schemas";
 import { produce } from "immer";
 
-type TrackedResourceKey = "health" | "energy" | "stamina";
+export type TrackedResourceKey = "health" | "energy" | "rage" | "stamina";
 
 export const updateTrackedResource = (
   character: Character,
@@ -28,7 +28,7 @@ export const updateTrackedResource = (
   const currentMax =
     updates.max !== undefined
       ? normalizeResourceValue(updates.max)
-      : deriveCharacter(character).resources[resource].max;
+      : (deriveCharacter(character).resources[resource]?.max ?? 0);
 
   if (updates.current !== undefined) {
     normalizedUpdates.current =
@@ -42,7 +42,9 @@ export const updateTrackedResource = (
   }
 
   return produce(character, (draft) => {
-    Object.assign(draft.resources[resource], normalizedUpdates);
+    // Energia and Gniew are only there when the character has them.
+    const target = draft.resources[resource];
+    if (target) Object.assign(target, normalizedUpdates);
   });
 };
 
@@ -71,23 +73,6 @@ export const updateDestinyPoints = (
 
   return produce(character, (draft) => {
     draft.resources.destinyPoints = Math.min(normalizedPoints, maxPoints);
-  });
-};
-
-export const updateEnergyResourceName = (
-  character: Character,
-  name: string,
-): Character => {
-  const trimmedName = name.trim();
-  const nextName = trimmedName.length > 0 ? trimmedName : "Energia";
-  const shouldResetCurrentToZero =
-    nextName.toLocaleLowerCase("pl-PL") === "gniew";
-
-  return produce(character, (draft) => {
-    draft.resources.energyName = nextName;
-    if (shouldResetCurrentToZero) {
-      draft.resources.energy.current = 0;
-    }
   });
 };
 

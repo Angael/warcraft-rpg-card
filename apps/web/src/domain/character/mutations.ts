@@ -35,7 +35,6 @@ export {
   refillRaisedDestiny,
   setSkillRank,
   updateDestinyPoints,
-  updateEnergyResourceName,
   updateOtherResource,
   updatePreparationPoints,
   updateTrackedResource,

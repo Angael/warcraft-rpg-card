@@ -6,10 +6,10 @@
  */
 import {
   RESOURCE_VISUALS,
-  mainPoolKey,
   resourceKeyOf,
 } from "@/components/shared/resourceVisuals";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { poolHint } from "@/lib/poolHint";
 import type { Character } from "@/types/character";
 import type { Tone } from "@/ui";
 import type { ResourceField } from "@wrpg/campaign";
@@ -43,23 +43,32 @@ export const HEALTH: ResourceFace = {
 };
 
 /** What a fight needs, always in this order; the extra resource only when the character has one. */
-export const combatResources = ({
-  resources,
-}: Character): CharacterResource[] => {
-  const { health, energy, energyName, stamina, other } = resources;
-  const pool = mainPoolKey(energyName);
+export const combatResources = (character: Character): CharacterResource[] => {
+  const { health, energy, rage, stamina, other } = character.resources;
   return [
     { key: "health", ...HEALTH, ...health },
-    {
-      key: "energy",
-      ...RESOURCE_VISUALS[pool],
-      label: energyName.trim() || "Energia",
-      hint:
-        pool === "rage"
-          ? `${GAME_TOOLTIPS.energia}\n\n${GAME_TOOLTIPS.gniew}`
-          : GAME_TOOLTIPS.energia,
-      ...energy,
-    },
+    ...(energy
+      ? [
+          {
+            key: "energy" as const,
+            ...RESOURCE_VISUALS.energy,
+            label: "Energia",
+            hint: poolHint(character, "energy"),
+            ...energy,
+          },
+        ]
+      : []),
+    ...(rage
+      ? [
+          {
+            key: "rage" as const,
+            ...RESOURCE_VISUALS.rage,
+            label: "Gniew",
+            hint: poolHint(character, "rage"),
+            ...rage,
+          },
+        ]
+      : []),
     {
       key: "stamina",
       ...RESOURCE_VISUALS.stamina,

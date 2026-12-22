@@ -53,16 +53,10 @@ export function RenewalOverlay() {
   const shown = useRenewal();
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<{ id: number; scene: RenewalScene } | null>(null);
-  const energyName = useCharacterStore(
-    ({ character }) => character.resources.energyName,
-  );
   const otherName = useCharacterStore(
     ({ character }) => character.resources.other.name,
   );
-  const names = {
-    energy: energyName.trim() || "Energia",
-    other: otherName.trim() || "Zasób klasy",
-  };
+  const names = { other: otherName.trim() || "Zasób klasy" };
 
   // A new moment starts a scene, a merged part re-aims it; it goes when the moment does (after its fade).
   useLayoutEffect(() => {

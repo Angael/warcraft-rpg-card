@@ -75,8 +75,8 @@ async function checkSave(path: string, isMobile: boolean) {
   await waitFor(() => expect(menu.textContent).toContain(name));
   await waitFor(() =>
     expect(readSave()).toMatchObject({
-      meta: { schemaVersion: 7 },
-      character: { schemaVersion: 7, name },
+      meta: { schemaVersion: 8 },
+      character: { schemaVersion: 8, name },
     }),
   );
   expect(migrator.calls).toBeGreaterThan(0);
@@ -129,10 +129,10 @@ export function testLegacySaves(directory: string) {
   );
   if (files.length === 0) throw new Error(`No save fixtures in ${directory}`);
 
-  it.each(files)("%s upgrades to v7 and renders the sheet", (file) =>
+  it.each(files)("%s upgrades to v8 and renders the sheet", (file) =>
     checkSave(join(directory, file), false),
   );
   // The phone layout does not depend on the save's shape: one file per folder is enough.
-  it(`${files[0]} upgrades to v7 and renders the sheet on a phone`, () =>
+  it(`${files[0]} upgrades to v8 and renders the sheet on a phone`, () =>
     checkSave(join(directory, files[0]), true));
 }

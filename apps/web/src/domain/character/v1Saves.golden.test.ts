@@ -1,3 +1,11 @@
+import { derive } from "@/domain/engine/derive";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { legacySaveOf } from "@/domain/save/__fixtures__/legacySave";
+import { migratedV1Inputs } from "@/domain/save/migrateV1";
+import { migrateV6ToV7 } from "@/domain/save/migrations/v6ToV7";
+import { SAVE_V6_VERSION } from "@/domain/save/saveV2";
+import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import { parseV1Character } from "@/domain/save/v1/persistence";
 /**
  * Safety net for #35 (derive the character at runtime).
  *
@@ -8,14 +16,6 @@
  * differences listed in INTENDED_DIFFERENCES below.
  */
 import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
-
-import { derive } from "@/domain/engine/derive";
-import { mapV1Id } from "@/domain/engine/idMap/idMap";
-import { migratedV1Inputs } from "@/domain/save/migrateV1";
-import { migrateV6ToV7 } from "@/domain/save/migrations/v6ToV7";
-import { SAVE_V6_VERSION, toSave } from "@/domain/save/saveV2";
-import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
-import { parseV1Character } from "@/domain/save/v1/persistence";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
   calculateSkillChance,
@@ -132,7 +132,7 @@ describe("v1 saves golden snapshot (#35)", () => {
       if (!character) return;
 
       const { alchemy, equipment } = migrateV6ToV7({
-        ...toSave(character),
+        ...legacySaveOf(character),
         schemaVersion: SAVE_V6_VERSION,
       }).save;
       const sheet = { ...character, alchemy, equipment };

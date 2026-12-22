@@ -43,7 +43,6 @@ import {
   updateBumBonusFromEquipment as updateBumBonusFromEquipmentMutation,
   updateCurrency as updateCurrencyMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
-  updateEnergyResourceName as updateEnergyResourceNameMutation,
   updateInventoryNotes as updateInventoryNotesMutation,
   updateItem as updateItemMutation,
   updateOtherResource as updateOtherResourceMutation,
@@ -52,11 +51,13 @@ import {
   updateTrackedResource,
   updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
+import type { TrackedResourceKey } from "@/domain/character/mutations/resources";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { restingPools } from "@/domain/engine/pools";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
@@ -148,7 +149,7 @@ interface CharacterState {
 
   // Resources
   updateResource: (
-    resource: "health" | "energy" | "stamina",
+    resource: TrackedResourceKey,
     updates: Partial<Resource>,
   ) => void;
   updatePreparationPoints: (points: number) => void;
@@ -156,7 +157,6 @@ interface CharacterState {
   updateOtherResource: (
     updates: Partial<{ name: string; current: number; max: number }>,
   ) => void;
-  updateEnergyResourceName: (name: string) => void;
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
@@ -358,7 +358,7 @@ export const useCharacterStore = create<CharacterState>()(
           deriveCharacter(get().character).characteristics[char].total,
 
         updateResource: (
-          resource: "health" | "energy" | "stamina",
+          resource: TrackedResourceKey,
           updates: Partial<Resource>,
         ) =>
           updateCharacter((character) =>
@@ -380,11 +380,6 @@ export const useCharacterStore = create<CharacterState>()(
         ) =>
           updateCharacter((character) =>
             updateOtherResourceMutation(character, updates),
-          ),
-
-        updateEnergyResourceName: (name: string) =>
-          updateCharacter((character) =>
-            updateEnergyResourceNameMutation(character, name),
           ),
 
         // Maxima are derived on every update; kept for callers.
@@ -597,10 +592,7 @@ export const useCharacterStore = create<CharacterState>()(
                 ...derivedCharacter.resources.health,
                 current: derivedCharacter.resources.health.max,
               },
-              energy: {
-                ...derivedCharacter.resources.energy,
-                current: derivedCharacter.resources.energy.max,
-              },
+              ...restingPools(derivedCharacter.resources),
               stamina: {
                 ...derivedCharacter.resources.stamina,
                 current: derivedCharacter.resources.stamina.max,
@@ -671,7 +663,7 @@ export const useCharacterStore = create<CharacterState>()(
                 console.error,
               );
             }
-            // A migrated cloud save is written back as v7 once its load ends, and so is one the campaign
+            // A migrated cloud save is written back as v8 once its load ends, and so is one the campaign
             // could not count renewal for.
             setCharacterImmediately(importedCharacter, {
               syncCloud: true,

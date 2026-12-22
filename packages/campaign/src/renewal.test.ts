@@ -15,7 +15,7 @@ import {
   turnEndStep,
   turnStartStep,
 } from "./renewal.ts";
-import { type ResourceLimits, isRagePool } from "./resources.ts";
+import type { ResourceLimits } from "./resources.ts";
 import type { Participant } from "./state.ts";
 
 const limits = { health: 20, energy: 15, stamina: 100, preparationPoints: 4 };
@@ -23,7 +23,7 @@ const resting = {
   resources: { health: -2, energy: 3, stamina: 25, preparationPoints: 1 },
 };
 const raging = {
-  resources: { ...resting.resources, energyName: "Punkty GNIEWU" },
+  resources: { health: -2, rage: 3, stamina: 25, preparationPoints: 1 },
 };
 
 const facts = (
@@ -52,8 +52,74 @@ const pool = (
 type Subject = Pick<Participant, "renewal">;
 const startValues = (subject: Subject, f: RenewalFacts) =>
   turnStartStep(subject, f, 1).values;
+/** Half an hour of rest, resources that fill by themselves left out. */
+const halfHour = (f: RenewalFacts) => {
+  const { stamina: _stamina, ...values } = timePassedValues(f, {
+    minutes: 30,
+    newDay: false,
+  });
+  return values;
+};
 const endValues = (subject: Subject, f: RenewalFacts) =>
   turnEndStep(subject, f).values;
+
+const GNIEW = "ability:furia:gniew";
+const TRIUMF = "ability:orez:triumf";
+/** A warrior: Gniew and no Energia, unless `resources` or `max` give it. */
+const warrior = (
+  resources: Record<string, unknown> = {},
+  ids: string[] = [],
+  max: Partial<ResourceLimits> = {},
+) =>
+  pool({ energy: undefined, rage: 3, ...resources }, [GNIEW, ...ids], {
+    energy: undefined,
+    rage: 15,
+    ...max,
+  });
+
+test("both pools of a character renew by their own rules", () => {
+  const knight = warrior({ energy: 2 }, [], { energy: 6 });
+  assert.deepEqual(startValues({}, knight), { energy: 3, rage: 4 });
+  assert.deepEqual(fightEndValues(knight), { rage: 0 });
+  assert.deepEqual(halfHour(knight), { rage: 0, energy: 6 });
+
+  // „Temperament” has no point at the turn's start; „Gniew” and „Zasoby Mórz” do.
+  const rogue = (...ids: string[]) => pool({ rage: 2 }, ids, { rage: 6 });
+  assert.deepEqual(startValues({}, rogue()), { energy: 4 });
+  for (const id of [GNIEW, "ability:ksiega_harpunnika:zasoby_morz"])
+    assert.deepEqual(startValues({}, rogue(id)), { energy: 4, rage: 3 });
+  assert.deepEqual(fightEndValues(rogue()), { rage: 0 });
+});
+
+test("the extra resource keeps its own rules beside both pools", () => {
+  const knight = warrior(
+    { energy: 1, other: { name: "Triumf", current: 1 } },
+    [TRIUMF],
+    { energy: 6, other: 3 },
+  );
+  assert.equal(knight.extra, "triumph");
+  assert.deepEqual(halfHour(knight), { rage: 0, energy: 6, other: 2 });
+});
+
+test("a rule about Energia never touches Gniew, and one about both raises what grows by itself", () => {
+  const appetite = { renewal: { answers: { [APPETITE]: true } } };
+  assert.deepEqual(startValues(appetite, warrior({}, [APPETITE])), { rage: 4 });
+  assert.deepEqual(
+    startValues(appetite, warrior({ energy: 1 }, [APPETITE], { energy: 6 })),
+    { energy: 3, rage: 4 },
+  );
+  const hurt = { health: 5 };
+  assert.deepEqual(startValues({}, warrior(hurt, [STUBBORN])), { rage: 5 });
+  assert.deepEqual(
+    startValues({}, warrior({ ...hurt, energy: 1 }, [STUBBORN], { energy: 6 })),
+    { energy: 3, rage: 5 },
+  );
+  // „Temperament” does not grow by itself, so there is nothing to raise.
+  assert.deepEqual(
+    startValues({}, pool({ ...hurt, rage: 2 }, [STUBBORN], { rage: 6 })),
+    { energy: 5 },
+  );
+});
 
 const FORM = "ability:cien:forma_cienia";
 const HEART = "ability:mistrzostwo_cieni:mroczne_serce";
@@ -62,15 +128,13 @@ const APPETITE = "ability:pandareni:wielki_apetyt";
 const GODDESS =
   "pathOption:lowca:wybraniec_dzikich_ostepow:6:blogoslawienstwo_bogini";
 const STUBBORN = "ability:plemiona_trolli_trolle_drakkari:upor_polnocy";
-const GNIEW = "ability:furia:gniew";
 
-test("starting a turn gives one energy or rage without reducing an above-cap value", () => {
+test("starting a turn gives one energy without reducing an above-cap value", () => {
   const start = (character: unknown, max: ResourceLimits | null) =>
     startValues({}, facts(character, max));
   assert.deepEqual(start(resting, limits), { energy: 4 });
   assert.deepEqual(start(resting, { ...limits, energy: 3 }), {});
   assert.deepEqual(start(resting, { ...limits, energy: 2 }), {});
-  assert.deepEqual(start(raging, limits), { energy: 4 });
   assert.deepEqual(start(resting, null), { energy: 4 });
 });
 
@@ -95,11 +159,11 @@ test("a fight opens with the handbook's rage once, before the first turn's own p
     "talent:wojownik:15:zapas_gniewu",
     "pathOption:wojownik:gladiator:11:opt_2",
   ];
-  const rage = (energy: number) => pool({ energy, energyName: "Gniew" }, ids);
+  const rage = (current: number) => warrior({ rage: current }, ids);
   const opened = fightStartStep({}, rage(0));
-  assert.deepEqual(opened.values, { energy: 4 });
+  assert.deepEqual(opened.values, { rage: 4 });
   assert.deepEqual(fightStartStep(opened, rage(4)).values, {});
-  assert.deepEqual(turnStartStep(opened, rage(4), 1).values, { energy: 5 });
+  assert.deepEqual(turnStartStep(opened, rage(4), 1).values, { rage: 5 });
 });
 
 test("runic power opens at half, or full with the path's rule, and grows at the end of a turn", () => {
@@ -115,27 +179,6 @@ test("runic power opens at half, or full with the path's rule, and grows at the 
   );
   assert.deepEqual(startValues({}, runic(3)), { energy: 4 });
   assert.deepEqual(endValues({}, runic(3)), { other: 4 });
-});
-
-test("a second pool renews like the main one, but bought-in rage only with its ability", () => {
-  const second = (name: string, ids: string[] = []) =>
-    pool({ energyName: "Energia", other: { name, current: 1 } }, ids, {
-      other: 6,
-    });
-  assert.deepEqual(startValues({}, second("Gniew", [GNIEW])), {
-    energy: 4,
-    other: 2,
-  });
-  assert.deepEqual(startValues({}, second("Gniew")), { energy: 4 });
-  assert.deepEqual(fightEndValues(second("Gniew")), { other: 0 });
-  const knight = pool(
-    { energyName: "Gniew", other: { name: "Energia", current: 1 } },
-    [],
-    { other: 6 },
-  );
-  assert.deepEqual(startValues({}, knight), { energy: 4, other: 2 });
-  // Resources the player only named alike are left alone.
-  assert.deepEqual(startValues({}, second("Kryształ energii")), { energy: 4 });
 });
 
 test("the Drakkari gain one more only at a third of their health", () => {
@@ -210,12 +253,9 @@ test("Forma Cienia holds the natural point until the player says they are not in
   assert.deepEqual(answerStep(start, priest, FORM, false).values, {
     energy: 4,
   });
-  // A second pool is not held, and Gniew that replaced Energia is.
-  const both = pool({ other: { name: "Gniew", current: 0 } }, [FORM, GNIEW], {
-    other: 6,
-  });
-  assert.deepEqual(startValues({}, both), { other: 1 });
-  assert.deepEqual(startValues({}, pool({ energyName: "Gniew" }, [FORM])), {});
+  // It holds only Energia ("wstrzymuje regenerację Energii").
+  const both = warrior({ energy: 3 }, [FORM], { energy: 6 });
+  assert.deepEqual(startValues({}, both), { rage: 4 });
 });
 
 test("once an answer fills the pool, the turn's other question is dropped", () => {
@@ -242,13 +282,13 @@ test("a question of the turn's end waits after the turn has passed on", () => {
 });
 
 test("short rests add up to the health and triumph of a long one", () => {
-  const warrior = pool(
-    { health: 5, energyName: "Gniew", other: { name: "Triumf", current: 0 } },
-    ["ability:orez:triumf"],
+  const tired = warrior(
+    { health: 5, other: { name: "Triumf", current: 0 } },
+    [TRIUMF],
     { other: 9 },
   );
   const minutes = (count: number, clock: number) =>
-    timePassedValues(warrior, { minutes: count, newDay: false }, clock);
+    timePassedValues(tired, { minutes: count, newDay: false }, clock);
   assert.equal(minutes(20, 0).other, undefined);
   assert.equal(minutes(20, 20).other, 1);
   assert.equal(minutes(60, 6 * 60).health, undefined);
@@ -263,12 +303,10 @@ test("a new session alone brings back destiny", () => {
 });
 
 test("ending a fight clears positive rage and leaves normal energy alone", () => {
-  assert.equal(isRagePool(raging), true);
-  assert.equal(isRagePool(resting), false);
-  assert.deepEqual(fightEnd(raging), { energy: 0 });
+  assert.deepEqual(fightEnd(raging), { rage: 0 });
   assert.deepEqual(fightEnd(resting), {});
   assert.deepEqual(
-    fightEnd({ resources: { ...raging.resources, energy: 0 } }),
+    fightEnd({ resources: { ...raging.resources, rage: 0 } }),
     {},
   );
 });
@@ -296,11 +334,11 @@ test("rest restores energy and stamina within caps, and health in eight-hour ste
 test("rest resets rage and a new day refills preparation without reducing other values", () => {
   const day = { minutes: 60, newDay: true };
   assert.deepEqual(rest(raging, limits, day), {
-    energy: 0,
+    rage: 0,
     stamina: 85,
     preparationPoints: 4,
   });
-  assert.deepEqual(rest(raging, null, day), { energy: 0 });
+  assert.deepEqual(rest(raging, null, day), { rage: 0 });
   assert.deepEqual(rest(resting, null, day), {});
   assert.deepEqual(
     rest(

@@ -1,13 +1,14 @@
 /** Covers alchemy references in v6 saves and in the shared load path. */
+import { legacySaveOf } from "@/domain/save/__fixtures__/legacySave";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import { parseStoredCharacterAsync } from "../persist";
-import { SAVE_V6_VERSION, SAVE_VERSION, type SaveV6, toSave } from "../saveV2";
+import { SAVE_V6_VERSION, SAVE_V7_VERSION, type SaveV6 } from "../saveV2";
 import { migrateV6ToV7 } from "./v6ToV7";
 
 const now = "2026-12-06T00:00:00.000Z";
 const v6: SaveV6 = {
-  ...toSave(createDefaultCharacter()),
+  ...legacySaveOf(createDefaultCharacter()),
   schemaVersion: SAVE_V6_VERSION,
 };
 const OLD_RECIPE = "recipe:1:mikstura_eksplozji";
@@ -52,7 +53,7 @@ describe("v6 → v7 alchemy migration", () => {
     };
     const original = structuredClone(input);
     const { save, report } = migrateV6ToV7(input, now);
-    expect(save.schemaVersion).toBe(SAVE_VERSION);
+    expect(save.schemaVersion).toBe(SAVE_V7_VERSION);
     expect(save.alchemy).toMatchObject({
       knownRecipeIds: [RECIPE, "recipe:mikstura_mgly_t"],
       completedQuestIds: ["adept", "ekspert", "mistrz", "legenda"].map(
