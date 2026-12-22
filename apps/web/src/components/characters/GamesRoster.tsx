@@ -1,17 +1,17 @@
 /**
- * Why: "Twoje gry" on `/`: the one place to pick what to play. Every character (the active local one plus cloud
- * saves, each with the campaign it plays in) and every campaign the user runs as game master, side by side;
- * the grid ends with two dashed ghost cards, one per role: "Nowa postać" (as a player, with import from a file) and "Nowa kampania" (as a GM, in a
- * dialog). Characters and campaigns are deleted from their cards. Signed out it offers Google sign-in;
- * right after signing in it briefly confirms who is signed in (sign-out lives in AppMenu).
- * Use in: HomePage. Cards are CharacterCard / GmCampaignTile; deletes ask in ConfirmDialog.
+ * Why: "Twoje gry" on `/`, the one place to pick what to play, and the top of the page. Every character (the active
+ * local one plus cloud saves, each with the campaign it plays in) and every campaign the user runs as game master
+ * sit in the rail of GamesStage; the banner above shows the chosen one (picking a cloud character loads it and makes
+ * it the open one; picking a campaign only shows it). The rail ends with "Nowa postać" (with import from a file) and
+ * "Nowa kampania". Signed out it offers Google sign-in under the banner; right after signing in it briefly confirms
+ * who is signed in (sign-out lives in AppMenu).
+ * Use in: HomePage. The view is GamesStage; deletes ask in ConfirmDialog.
  * Keep out: the sheet chrome (top bar character menu lives in components/shell).
  */
 import { analytics } from "@/analytics";
 import { campaignApi } from "@/campaign/campaignApi";
 import { refreshCampaignList, useCampaignList } from "@/campaign/campaignStore";
 import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
-import { GmCampaignTile } from "@/campaign/components/GmCampaignTile";
 import { NewCampaignDialog } from "@/campaign/components/NewCampaignDialog";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { useResetCharacter } from "@/components/shell/useResetCharacter";
@@ -24,18 +24,18 @@ import {
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { takeJustSignedIn, useAuthStore } from "@/store/useAuthStore";
-import { AddCard, Button, Group, Stack, Text } from "@/ui";
+import { Button, Group, Stack, Text } from "@/ui";
 import type { CampaignSummary } from "@wrpg/campaign";
-import { Crown, Plus, ShieldCheck, Upload } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { AccountBanner } from "./AccountBanner";
-import { CharacterCard } from "./CharacterCard";
 import classes from "./GamesRoster.module.css";
+import { GamesStageView, type StageItem } from "./GamesStage";
 import { useCharacterImport } from "./useCharacterImport";
 
 /** How long the "signed in as" confirmation stays after coming back from Google. */
 const WELCOME_MS = 6000;
+const CURRENT_KEY = "character:current";
 
 export function GamesRoster() {
   const navigate = useNavigate();
@@ -63,6 +63,8 @@ export function GamesRoster() {
   const [campaignToDelete, setCampaignToDelete] =
     useState<CampaignSummary | null>(null);
   const [newCampaign, setNewCampaign] = useState(false);
+  /** A campaign of yours shown in the banner instead of the open character. */
+  const [campaignFocus, setCampaignFocus] = useState<string | null>(null);
   const characterImport = useCharacterImport();
   const campaigns = useCampaignList().list;
   const [welcome, setWelcome] = useState(takeJustSignedIn);
@@ -86,11 +88,10 @@ export function GamesRoster() {
     : cloudChars;
   const isBusy = loadingSlug !== null;
 
-  const openSheet = () => navigate("/info");
-
   const handleSelectCloud = async (meta: CharacterMeta) => {
     if (!user || isBusy) return;
     setError(null);
+    setCampaignFocus(null);
     setLoadingSlug(meta.slug);
     const result = await openCloudCharacter({
       userId: user.id,
@@ -99,8 +100,7 @@ export function GamesRoster() {
     setLoadingSlug(null);
     if (result.status === "opened") {
       analytics.track("character_loaded", { source: "cloud" });
-      // Choosing makes it the active character (hero banner); the sheet opens from there.
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // Choosing makes it the active character: the banner above the rail shows it, the sheet opens from there.
     } else if (result.status === "missing") {
       setError("Nie znaleziono postaci w chmurze.");
     } else if (result.status === "invalid") {
@@ -155,20 +155,91 @@ export function GamesRoster() {
   const isResolving =
     isAuthLoading || (Boolean(user) && lastFetchedUserId !== user?.id);
 
+  const stageItems: StageItem[] | undefined = isResolving
+    ? undefined
+    : [
+        ...(showCurrent
+          ? [
+              {
+                kind: "character" as const,
+                key: CURRENT_KEY,
+                name: character.name,
+                raceId: character.raceId,
+                classId: character.classId,
+                originId: character.originId || undefined,
+                pathId: character.pathId || undefined,
+                level: character.experience?.level,
+                imageUrl: character.characterImageUrl,
+                savedAt: currentMeta?.savedAt,
+                campaign: currentCampaign,
+                isCurrent: true,
+                onSelect: () => setCampaignFocus(null),
+                onDelete: () =>
+                  setDeleteConfirm({
+                    name: character.name,
+                    slug: currentMeta ? currentMeta.slug : null,
+                    current: true,
+                  }),
+              },
+            ]
+          : []),
+        ...others.map((meta) => ({
+          kind: "character" as const,
+          key: `character:${meta.slug}`,
+          name: meta.name,
+          raceId: meta.raceId,
+          classId: meta.classId,
+          imageUrl: meta.characterImageUrl,
+          savedAt: meta.savedAt,
+          campaign: campaignOf(meta.slug),
+          isLoading: loadingSlug === meta.slug,
+          onSelect: () => void handleSelectCloud(meta),
+          onDelete: () =>
+            setDeleteConfirm({
+              name: meta.name,
+              slug: meta.slug,
+              current: false,
+            }),
+        })),
+        ...gmCampaigns.map((campaign) => ({
+          kind: "campaign" as const,
+          key: `campaign:${campaign.id}`,
+          id: campaign.id,
+          name: campaign.name,
+          coverUrl: campaign.coverUrl,
+          characterCount: campaign.characterCount,
+          inCombat: campaign.inCombat,
+          onSelect: () => setCampaignFocus(campaign.id),
+          onDelete: () => setCampaignToDelete(campaign),
+        })),
+      ];
+  const focusKey = loadingSlug
+    ? `character:${loadingSlug}`
+    : campaignFocus && gmCampaigns.some(({ id }) => id === campaignFocus)
+      ? `campaign:${campaignFocus}`
+      : showCurrent
+        ? CURRENT_KEY
+        : null;
+
   return (
-    <section className={classes.roster} aria-labelledby="roster-title">
-      <header className={classes.head}>
-        <h2 id="roster-title" className={classes.title}>
-          Twoje gry
-        </h2>
-        <Group gap="xs" wrap="nowrap">
-          {user?.isAdmin ? (
-            <Link to="/admin" className={classes.adminLink}>
-              <ShieldCheck size={14} /> Panel admina
-            </Link>
-          ) : null}
-        </Group>
-      </header>
+    <div className={classes.roster}>
+      <GamesStageView
+        items={stageItems}
+        focusKey={focusKey}
+        onCreate={handleNew}
+        onImport={characterImport.pick}
+        busy={isBusy}
+        isAdmin={user?.isAdmin}
+        newCampaign={
+          cloudEnabled
+            ? {
+                hint: user ? "Jako mistrz gry" : "Wymaga logowania",
+                onClick: () =>
+                  user ? setNewCampaign(true) : void signInWithGoogle(),
+              }
+            : undefined
+        }
+      />
 
       {cloudEnabled && !isAuthLoading ? (
         user ? (
@@ -189,98 +260,6 @@ export function GamesRoster() {
           </div>
         )
       ) : null}
-
-      {isResolving ? (
-        <div className={classes.grid} aria-busy="true">
-          <div className={classes.skeleton} />
-          <div className={classes.skeleton} />
-        </div>
-      ) : (
-        <div className={`${classes.grid} ${classes.reveal}`}>
-          {gmCampaigns.map((campaign) => (
-            <GmCampaignTile
-              key={campaign.id}
-              campaign={campaign}
-              onOpen={() => navigate(`/campaigns/${campaign.id}`)}
-              onDelete={() => setCampaignToDelete(campaign)}
-            />
-          ))}
-          {showCurrent ? (
-            <CharacterCard
-              name={character.name}
-              raceId={character.raceId}
-              classId={character.classId}
-              imageUrl={character.characterImageUrl}
-              savedAt={currentMeta?.savedAt}
-              campaign={currentCampaign?.name}
-              campaignCoverUrl={currentCampaign?.coverUrl}
-              campaignInCombat={currentCampaign?.inCombat}
-              isCurrent
-              disabled={isBusy}
-              onSelect={openSheet}
-              onDelete={() =>
-                setDeleteConfirm({
-                  name: character.name,
-                  slug: currentMeta ? currentMeta.slug : null,
-                  current: true,
-                })
-              }
-            />
-          ) : null}
-          {others.map((meta) => (
-            <CharacterCard
-              key={meta.slug}
-              name={meta.name}
-              raceId={meta.raceId}
-              classId={meta.classId}
-              imageUrl={meta.characterImageUrl}
-              savedAt={meta.savedAt}
-              campaign={campaignOf(meta.slug)?.name}
-              campaignCoverUrl={campaignOf(meta.slug)?.coverUrl}
-              campaignInCombat={campaignOf(meta.slug)?.inCombat}
-              isLoading={loadingSlug === meta.slug}
-              disabled={isBusy}
-              onSelect={() => void handleSelectCloud(meta)}
-              onDelete={() =>
-                setDeleteConfirm({
-                  name: meta.name,
-                  slug: meta.slug,
-                  current: false,
-                })
-              }
-            />
-          ))}
-          <AddCard
-            audience="Jako gracz"
-            label="Nowa postać"
-            hint="Otwórz kreator postaci"
-            icon={<Plus size={22} />}
-            onClick={handleNew}
-            secondary={{
-              label: "Importuj z pliku",
-              icon: <Upload size={14} />,
-              onClick: characterImport.pick,
-            }}
-            disabled={isBusy}
-          />
-          {cloudEnabled ? (
-            <AddCard
-              audience="Jako mistrz gry"
-              label="Nowa kampania"
-              hint={
-                user
-                  ? "Zaproś graczy i poprowadź walkę"
-                  : "Wymaga logowania przez Google"
-              }
-              icon={<Crown size={22} />}
-              onClick={() =>
-                user ? setNewCampaign(true) : void signInWithGoogle()
-              }
-              disabled={isBusy}
-            />
-          ) : null}
-        </div>
-      )}
 
       {error || characterImport.error ? (
         <Text color="danger" size="sm">
@@ -375,6 +354,6 @@ export function GamesRoster() {
           </Group>
         </Stack>
       </ResponsiveDialog>
-    </section>
+    </div>
   );
 }
