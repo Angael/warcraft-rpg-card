@@ -69,7 +69,7 @@ describe("the question", () => {
     expect(within(dialog).getByText("Forma Cienia")).toBeTruthy();
     within(dialog).getByRole("button", { name: "Tak Bez zmian" });
     await userEvent.click(
-      within(dialog).getByRole("button", { name: "Nie Energia +1" }),
+      within(dialog).getByRole("button", { name: "Nie Energia\u00a0+1" }),
     );
     expect(onAnswer).toHaveBeenCalledWith(false);
   });

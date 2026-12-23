@@ -29,7 +29,10 @@ export function RenewalQuestionView({
   const answer = (yes: boolean) => (
     <PlainButton className={s.answer} onClick={() => onAnswer(yes)}>
       <span className={s.word}>{yes ? "Tak" : "Nie"}</span>{" "}
-      <span className={s.result}>{yes ? text.yes : text.no}</span>
+      <span className={s.result}>
+        {/* "Energia +1" never breaks between the two. */}
+        {(yes ? text.yes : text.no).replaceAll(" +", "\u00a0+")}
+      </span>
     </PlainButton>
   );
   return (

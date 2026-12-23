@@ -277,7 +277,10 @@ const turnQuestions = (
 ) => {
   const after = withValues(facts, values);
   return ownedRules(facts, "turn").filter(
-    (rule) => rule.at === at && hasRoom(rule, after),
+    (rule) =>
+      rule.at === at &&
+      (after.current.rage ?? 0) >= (rule.minRage ?? 0) &&
+      hasRoom(rule, after),
   );
 };
 

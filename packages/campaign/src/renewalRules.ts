@@ -11,7 +11,12 @@
  */
 
 /** A rule gives only to a pool the character has. */
-export type RenewalPool = "energy" | "rage" | "destinyPoints";
+export type RenewalPool =
+  | "energy"
+  | "rage"
+  | "destinyPoints"
+  | "health"
+  | "stamina";
 
 export interface RenewalRule {
   /** Handbook entry id; `#option` for one picked option of it. */
@@ -32,6 +37,8 @@ export interface RenewalRule {
   missing?: number;
   /** Works only with health at or below 1/3 of its maximum. */
   lowHealth?: true;
+  /** Works only with at least this much Gniew. */
+  minRage?: number;
 }
 
 export const RENEWAL_RULES: readonly RenewalRule[] = [
@@ -115,6 +122,45 @@ export const RENEWAL_RULES: readonly RenewalRule[] = [
     use: "turn",
     at: "end",
     gain: { energy: 1 },
+  },
+  {
+    id: "pathOption:wojownik:gladiator:16:mistrz_areny",
+    use: "turn",
+    at: "end",
+    gain: { rage: 1 },
+  },
+  {
+    id: "pathOption:wojownik:dziki_barbarzynca:22:bohater_ostepow",
+    use: "turn",
+    at: "start",
+    gain: { rage: 1 },
+  },
+  {
+    id: "pathOption:mag:akolita_kultu_potepionych:18:armia_umarlych",
+    use: "turn",
+    at: "start",
+    gain: { energy: 1 },
+  },
+  {
+    // Earned at a turn's end, but the point comes at the start of the next one, so it is asked there.
+    id: "pathOption:kaplan:dziedzic_starozytnych:17:armie_bogow",
+    use: "turn",
+    at: "start",
+    gain: { energy: 1 },
+  },
+  {
+    // Its Fragment Dusz, Osłona and Szaleństwo are not resources of a fight here: the player adds them.
+    id: "pathOption:majster:inzynieria_plagi:12:duma_konstruktora",
+    use: "turn",
+    at: "end",
+    gain: { health: 1, energy: 1, stamina: 1 },
+  },
+  {
+    id: "ability:furia:ulepszony_stan_berserkera",
+    use: "turn",
+    at: "end",
+    gain: { health: 2 },
+    minRage: 6,
   },
 ];
 

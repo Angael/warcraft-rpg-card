@@ -114,6 +114,9 @@ interface AskCase extends Who {
   no: string;
   pays: "yes" | "no";
   daily?: true;
+  /** What the rule gives, and the pools before the fight; a point of Energia, from 1, when absent. */
+  gives?: ResourceValues;
+  before?: ResourceValues;
 }
 
 const ASKED: AskCase[] = [
@@ -187,6 +190,81 @@ const ASKED: AskCase[] = [
     yes: "Energia +1",
     no: "Bez zmian",
     pays: "yes",
+  },
+  {
+    rule: "pathOption:wojownik:gladiator:16:mistrz_areny",
+    class: "wojownik:gladiator",
+    level: 16,
+    pathOptions: ["pathOption:wojownik:gladiator:16:mistrz_areny"],
+    certain: 1,
+    at: "end",
+    yes: "Gniew +1",
+    no: "Bez zmian",
+    pays: "yes",
+    gives: { rage: 1 },
+    before: { rage: 1 },
+  },
+  {
+    rule: "pathOption:wojownik:dziki_barbarzynca:22:bohater_ostepow",
+    class: "wojownik:dziki_barbarzynca",
+    level: 22,
+    pathOptions: ["pathOption:wojownik:dziki_barbarzynca:22:bohater_ostepow"],
+    certain: 1,
+    at: "start",
+    yes: "Gniew +1",
+    no: "Bez zmian",
+    pays: "yes",
+    gives: { rage: 1 },
+    before: { rage: 1 },
+  },
+  {
+    rule: "pathOption:mag:akolita_kultu_potepionych:18:armia_umarlych",
+    class: "mag:akolita_kultu_potepionych",
+    level: 18,
+    pathOptions: ["pathOption:mag:akolita_kultu_potepionych:18:armia_umarlych"],
+    certain: 1,
+    at: "start",
+    yes: "Energia +1",
+    no: "Bez zmian",
+    pays: "yes",
+  },
+  {
+    rule: "pathOption:kaplan:dziedzic_starozytnych:17:armie_bogow",
+    class: "kaplan:dziedzic_starozytnych",
+    level: 17,
+    pathOptions: ["pathOption:kaplan:dziedzic_starozytnych:17:armie_bogow"],
+    certain: 1,
+    at: "start",
+    yes: "Energia +1",
+    no: "Bez zmian",
+    pays: "yes",
+  },
+  {
+    rule: "pathOption:majster:inzynieria_plagi:12:duma_konstruktora",
+    class: "majster:inzynieria_plagi",
+    level: 12,
+    pathOptions: ["pathOption:majster:inzynieria_plagi:12:duma_konstruktora"],
+    certain: 1,
+    at: "end",
+    yes: "Zdrowie +1, Energia +1, Kondycja +1",
+    no: "Bez zmian",
+    pays: "yes",
+    gives: { health: 1, energy: 1, stamina: 1 },
+    before: { health: 1, energy: 1, stamina: 1 },
+  },
+  {
+    rule: "ability:furia:ulepszony_stan_berserkera",
+    class: "wojownik",
+    level: 10,
+    abilities: ["ability:furia:ulepszony_stan_berserkera"],
+    certain: 0,
+    at: "end",
+    yes: "Zdrowie +2",
+    no: "Bez zmian",
+    pays: "yes",
+    gives: { health: 2 },
+    // The turn's own point makes it the six the rule needs.
+    before: { health: 1, rage: 5 },
   },
 ];
 
@@ -313,9 +391,21 @@ describe.each(COUNTED)("$name", ({ before, begin, start, end, ...who }) => {
 
 describe.each(ASKED)("$rule", (who) => {
   const { rule, certain, at, pays, daily } = who;
+  const { gives = { energy: 1 }, before = { energy: 1 } } = who;
+  const paid = Object.keys(gives) as (keyof ResourceValues)[];
+  /** `before` with the certain points of so many turns and so many paid answers. Kondycja never grows by itself. */
+  const poolsAfter = (turns: number, answers: number) =>
+    Object.fromEntries(
+      paid.map((pool) => [
+        pool,
+        (before[pool] ?? 0) +
+          (pool === "energy" || pool === "rage" ? certain * turns : 0) +
+          (gives[pool] ?? 0) * answers,
+      ]),
+    );
   /** Up to the moment the question is about, in the first turn. */
   const toTheQuestion = () => {
-    const fight = fightOf(who, { energy: 1 });
+    const fight = fightOf(who, before);
     fight.begin();
     expect(fight.ask()?.id).toBe(daily ? rule : undefined);
     fight.startTurn();
@@ -323,7 +413,7 @@ describe.each(ASKED)("$rule", (who) => {
       expect(fight.ask()).toBeUndefined();
       fight.endTurn();
     }
-    expect(fight.pools().energy).toBe(1 + certain);
+    expect(fight.pools()).toMatchObject(poolsAfter(1, 0));
     return fight;
   };
 
@@ -334,19 +424,19 @@ describe.each(ASKED)("$rule", (who) => {
     expect(text?.source).toBeTruthy();
   });
 
-  it("adds the point for the paying answer, once", () => {
+  it("adds the points for the paying answer, once", () => {
     const fight = toTheQuestion();
     fight.answer(rule, pays === "yes");
-    expect(fight.pools().energy).toBe(2 + certain);
+    expect(fight.pools()).toMatchObject(poolsAfter(1, 1));
     expect(fight.ask()).toBeUndefined();
     fight.answer(rule, pays === "yes");
-    expect(fight.pools().energy).toBe(2 + certain);
+    expect(fight.pools()).toMatchObject(poolsAfter(1, 1));
   });
 
   it("adds nothing for the other answer", () => {
     const fight = toTheQuestion();
     fight.answer(rule, pays !== "yes");
-    expect(fight.pools().energy).toBe(1 + certain);
+    expect(fight.pools()).toMatchObject(poolsAfter(1, 0));
     expect(fight.ask()).toBeUndefined();
   });
 
@@ -355,7 +445,6 @@ describe.each(ASKED)("$rule", (who) => {
     : "asks again in the next turn, and pays again", () => {
     const fight = toTheQuestion();
     fight.answer(rule, pays === "yes");
-    const first = fight.pools().energy ?? 0;
     if (at === "start") fight.endTurn();
     fight.startTurn();
     if (at === "end") fight.endTurn();
@@ -363,21 +452,37 @@ describe.each(ASKED)("$rule", (who) => {
       expect(fight.ask()).toBeUndefined();
     } else {
       expect(fight.ask()?.id).toBe(rule);
-      expect(fight.pools().energy).toBe(first + certain);
+      expect(fight.pools()).toMatchObject(poolsAfter(2, 1));
       fight.answer(rule, pays === "yes");
     }
-    expect(fight.pools().energy).toBe(first + certain + 1);
+    expect(fight.pools()).toMatchObject(poolsAfter(2, 2));
   });
 
-  it("does not ask about a point that would not fit", () => {
-    const max = fightOf(who, {}).max()?.energy;
-    if (!max) throw new Error("No maximum");
-    const fight = fightOf(who, { energy: max });
+  it("does not ask about points that would not fit", () => {
+    const max = fightOf(who, {}).max();
+    const full = Object.fromEntries(
+      paid.map((pool) => [
+        pool,
+        (max as ResourceValues | null)?.[pool] ?? Number.NaN,
+      ]),
+    );
+    const fight = fightOf(who, { ...before, ...full });
     fight.begin();
     if (daily) fight.answer(rule, true);
     fight.startTurn();
     fight.endTurn();
     expect(fight.ask()).toBeUndefined();
-    expect(fight.pools().energy).toBe(max);
+    expect(fight.pools()).toMatchObject(full);
   });
+});
+
+it("Ulepszony Stan Berserkera is not asked about below 6 Gniewu", () => {
+  const berserk = ASKED.find(({ rule }) => rule.endsWith("berserkera"));
+  if (!berserk) throw new Error("Missing case");
+  const fight = fightOf(berserk, { health: 1, rage: 4 });
+  fight.begin();
+  fight.startTurn();
+  fight.endTurn();
+  expect(fight.pools().rage).toBe(5);
+  expect(fight.ask()).toBeUndefined();
 });

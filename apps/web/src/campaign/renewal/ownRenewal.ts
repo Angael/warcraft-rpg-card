@@ -26,6 +26,17 @@ export const RENEWAL_QUESTIONS: Record<string, string> = {
   "talent:czarnoksieznik:5:potega_samotnosci": "Czy kontrolujesz Demona?",
   "pathOption:lotr:blazen:1:jazda_na_monocyklu":
     "Czy kończysz turę na Monocyklu?",
+  "pathOption:wojownik:gladiator:16:mistrz_areny":
+    "Czy w pobliżu jest tylko jeden wróg?",
+  "pathOption:wojownik:dziki_barbarzynca:22:bohater_ostepow":
+    "Czy zaczynasz turę w formie zwierzęcej?",
+  "pathOption:mag:akolita_kultu_potepionych:18:armia_umarlych":
+    "Czy kontrolujesz co najmniej 5 istot przywołanych?",
+  "pathOption:kaplan:dziedzic_starozytnych:17:armie_bogow":
+    "Czy na koniec poprzedniej tury twoich istot przywołanych było co najmniej 6?",
+  "pathOption:majster:inzynieria_plagi:12:duma_konstruktora":
+    "Czy kontrolujesz co najmniej 6 istot przywołanych lub mechanizmów?",
+  "ability:furia:ulepszony_stan_berserkera": "Czy jesteś w Stanie Berserkera?",
 };
 
 const names = new Map<string, string>(

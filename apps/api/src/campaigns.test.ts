@@ -881,10 +881,57 @@ const ASKED = [
   ["ability:mistrzostwo_cieni:mroczne_serce", "start", 3, { yes: 4, no: 3 }],
   ["talent:czarnoksieznik:5:potega_samotnosci", "end", 3, { yes: 3, no: 4 }],
   ["pathOption:lotr:blazen:1:jazda_na_monocyklu", "end", 3, { yes: 4, no: 3 }],
+  [
+    "pathOption:mag:akolita_kultu_potepionych:18:armia_umarlych",
+    "start",
+    3,
+    { yes: 4, no: 3 },
+  ],
+  [
+    "pathOption:kaplan:dziedzic_starozytnych:17:armie_bogow",
+    "start",
+    3,
+    { yes: 4, no: 3 },
+  ],
+  [
+    "pathOption:majster:inzynieria_plagi:12:duma_konstruktora",
+    "end",
+    3,
+    { yes: 4, no: 3 },
+  ],
+] as const;
+
+/** The same for rules that give to other pools: the character's resources before, and after a yes. */
+const ASKED_OF_OTHERS = [
+  [
+    "pathOption:wojownik:gladiator:16:mistrz_areny",
+    "end",
+    { health: 9, rage: 2 },
+    { health: 9, rage: 3 },
+  ],
+  [
+    "pathOption:wojownik:dziki_barbarzynca:22:bohater_ostepow",
+    "start",
+    { health: 9, rage: 2 },
+    { health: 9, rage: 3 },
+  ],
+  [
+    "ability:furia:ulepszony_stan_berserkera",
+    "end",
+    { health: 9, rage: 6 },
+    { health: 11, rage: 6 },
+  ],
+  [
+    "pathOption:majster:inzynieria_plagi:12:duma_konstruktora",
+    "end",
+    { health: 9, energy: 2, stamina: 4 },
+    { health: 10, energy: 4, stamina: 5 },
+  ],
 ] as const;
 
 test("every rule that asks is one of the tested ones", () => {
-  expect(ASKED.map(([id]): string => id).sort()).toEqual(
+  const tested = [...ASKED, ...ASKED_OF_OTHERS].map(([id]): string => id);
+  expect([...new Set(tested)].sort()).toEqual(
     RENEWAL_RULES.filter(({ use }) => use !== "auto")
       .map(({ id }) => id)
       .sort(),
@@ -934,5 +981,30 @@ test.each(
     expect(await owed()).toBeUndefined();
     await ala.act(id, answer);
     expect(await energy()).toBe(expected);
+  },
+);
+
+test.each(ASKED_OF_OTHERS.map(([...row]) => row))(
+  "a yes is written on every pool the rule gives to: %s",
+  async (ruleId, at, before, after) => {
+    const { gm, ala, sali, id } = await table();
+    await ala.save(
+      "sali",
+      { resources: before },
+      { limits: { ...ENERGY_LIMITS, rage: 10 }, renewalIds: [ruleId] },
+    );
+    await gm.act(id, { type: "startCombat" });
+    if (at === "end")
+      await ala.act(id, { type: "endTurn", activeId: sali, round: 1 });
+    await ala.act(id, {
+      type: "answerRenewal",
+      participantId: sali,
+      ruleId,
+      yes: true,
+    });
+    const { character } = (await (
+      await ala.request("characters/sali")
+    ).json()) as ResourceSaveResponse;
+    expect(character.resources).toMatchObject(after);
   },
 );

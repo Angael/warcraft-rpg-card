@@ -16,6 +16,7 @@ import {
   renderRuleText,
 } from "@/components/abilities/KeywordText";
 import { LostNotice } from "@/components/abilities/LostNotice";
+import { ManualMark } from "@/components/abilities/ManualMark";
 import {
   type CostPart,
   SIDE_FIELDS,
@@ -413,6 +414,7 @@ export function AbilityCard({
                 <span className={s.legacy}> · z dawnego zapisu</span>
               </Tooltip>
             ) : null}
+            <ManualMark entryId={ability.abilityId} lead=" · " />
           </span>
         </div>
         {actions.length ? (

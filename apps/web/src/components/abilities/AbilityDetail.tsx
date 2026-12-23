@@ -14,6 +14,7 @@ import {
   renderRuleText,
 } from "@/components/abilities/KeywordText";
 import { LostNotice } from "@/components/abilities/LostNotice";
+import { ManualMark } from "@/components/abilities/ManualMark";
 import { OwnershipBadge } from "@/components/abilities/OwnershipBadge";
 import type { EditorEntry } from "@/components/abilities/abilityEditorEntries";
 import {
@@ -152,6 +153,7 @@ export function AbilityDetail({
             {canBuy ? priceLabel(offer) : `${formatPu(offer.price)} PU`}
           </Badge>
         ) : null}
+        <ManualMark entryId={ability.abilityId} />
         {hint ? (
           <Text size="sm" color={hint.danger ? "danger" : "muted"}>
             {hint.text}

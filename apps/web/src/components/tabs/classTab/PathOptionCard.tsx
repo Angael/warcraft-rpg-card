@@ -8,6 +8,7 @@
  */
 import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
+import { ManualMark } from "@/components/abilities/ManualMark";
 import {
   repeatsName,
   splitAbilityText,
@@ -105,6 +106,7 @@ export function PathOptionCard({
             </PlainButton>
           ) : null}
         </Group>
+        <ManualMark entryId={shownId} />
         <OptionEffects
           entryId={shownId}
           picks={picks}

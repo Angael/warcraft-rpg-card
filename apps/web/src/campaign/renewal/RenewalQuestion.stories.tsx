@@ -34,4 +34,17 @@ export const Turn: Story = {
     },
   },
 };
+/** The longest question, and an answer that gives to several pools. */
+export const Long: Story = {
+  args: {
+    text: {
+      ruleId: "pathOption:majster:inzynieria_plagi:12:duma_konstruktora",
+      source: "Duma konstruktora",
+      question:
+        "Czy kontrolujesz co najmniej 6 istot przywołanych lub mechanizmów?",
+      yes: "Zdrowie +1, Energia +1, Kondycja +1",
+      no: "Bez zmian",
+    },
+  },
+};
 export const Failed: Story = { args: { ...Turn.args, failed: true } };
