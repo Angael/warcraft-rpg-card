@@ -8,6 +8,7 @@ import {
   RESOURCE_VISUALS,
   resourceKeyOf,
 } from "@/components/shared/resourceVisuals";
+import { classResourcePools, customPools } from "@/domain/character/extraPools";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { poolHint } from "@/lib/poolHint";
 import type { Character } from "@/types/character";
@@ -42,9 +43,9 @@ export const HEALTH: ResourceFace = {
   canBeNegative: true,
 };
 
-/** What a fight needs, always in this order; the extra resource only when the character has one. */
+/** What a fight needs, always in this order; class resources and the player's own only when there are any. */
 export const combatResources = (character: Character): CharacterResource[] => {
-  const { health, energy, rage, stamina, other } = character.resources;
+  const { health, energy, rage, stamina } = character.resources;
   return [
     { key: "health", ...HEALTH, ...health },
     ...(energy
@@ -76,17 +77,18 @@ export const combatResources = (character: Character): CharacterResource[] => {
       hint: GAME_TOOLTIPS.kondycja,
       ...stamina,
     },
-    ...(other.name.trim() && other.max > 0
-      ? [
-          {
-            key: "other" as const,
-            ...RESOURCE_VISUALS[resourceKeyOf(other.name)],
-            label: other.name,
-            current: other.current,
-            max: other.max,
-          },
-        ]
-      : []),
+    ...classResourcePools(character).map(({ field, ...pool }) => ({
+      key: field,
+      ...RESOURCE_VISUALS[field],
+      ...pool,
+    })),
+    ...customPools(character).map(({ field, label, current, max }) => ({
+      key: field,
+      ...RESOURCE_VISUALS[resourceKeyOf(label)],
+      label,
+      current,
+      max,
+    })),
   ];
 };
 

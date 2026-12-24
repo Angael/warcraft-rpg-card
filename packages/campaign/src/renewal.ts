@@ -12,13 +12,13 @@ import {
   RENEWAL_RULES,
   type RenewalPool,
   type RenewalRule,
-  TRIUMPH_ID,
   renewalRule,
 } from "./renewalRules.ts";
 import {
   type ResourceLimits,
   type ResourceValues,
   type SavedCharacter,
+  editedFields,
   readRenewalIds,
   readResourceLimits,
 } from "./resources.ts";
@@ -27,7 +27,8 @@ import type { Participant, RenewalState } from "./state.ts";
 export type PoolField =
   | "energy"
   | "rage"
-  | "other"
+  | "triumph"
+  | "runicPower"
   | "stamina"
   | "health"
   | "destinyPoints"
@@ -37,19 +38,9 @@ export interface RenewalFacts {
   /** A pool the character lacks is absent. */
   current: Partial<Record<PoolField, number>>;
   limits: ResourceLimits | null;
-  /** What the extra resource (`other`) is; a player's own one has no rules. */
-  extra?: "runic" | "triumph";
   /** Owned handbook entries that matter here (`renewalIds` in the save's meta). */
   ids: ReadonlySet<string>;
 }
-
-/** What the extra resource is, by the name on the sheet. */
-const extraPool = (name: string) => {
-  const key = name.trim().toLocaleLowerCase("pl-PL");
-  if (/^(moc runiczna|energia runiczna|mr)$/.test(key)) return "runic";
-  if (key === "triumf") return "triumph";
-  return undefined;
-};
 
 export const renewalFacts = (
   character: unknown,
@@ -58,23 +49,19 @@ export const renewalFacts = (
 ): RenewalFacts | null => {
   const resources = (character as SavedCharacter | null)?.resources;
   if (!resources) return null;
-  const { energy, rage } = resources;
-  const extra = extraPool(resources.other?.name ?? "");
+  const { energy, rage, triumph, runicPower } = resources;
   return {
     current: {
       health: resources.health,
       ...(energy === undefined ? {} : { energy }),
       ...(rage === undefined ? {} : { rage }),
+      ...(triumph === undefined ? {} : { triumph }),
+      ...(runicPower === undefined ? {} : { runicPower }),
       stamina: resources.stamina ?? 0,
-      other: resources.other?.current ?? 0,
       destinyPoints: resources.destinyPoints ?? 0,
       preparationPoints: resources.preparationPoints ?? 0,
     },
-    limits: limits && {
-      ...limits,
-      other: limits.other ?? resources.other?.max,
-    },
-    ...(extra ? { extra } : {}),
+    limits,
     ids: new Set(ids),
   };
 };
@@ -168,8 +155,8 @@ export const turnLines = (
       ? naturalLines(facts).filter(
           ({ field }) => !(isHeld && field === "energy"),
         )
-      : facts.extra === "runic"
-        ? [{ field: "other", amount: 1 }]
+      : current.runicPower !== undefined
+        ? [{ field: "runicPower", amount: 1 }]
         : [];
 
   return [
@@ -217,7 +204,7 @@ const gainsOf = (
   before: RenewalState["gained"] = {},
 ): RenewalState["gained"] => {
   const gained = { ...before };
-  for (const [key, value] of Object.entries(values)) {
+  for (const [key, value] of editedFields(values)) {
     const field = key as PoolField;
     gained[field] = (gained[field] ?? 0) + value - (current[field] ?? 0);
   }
@@ -232,7 +219,7 @@ export interface RenewalStep {
 
 /** Whether the start of a fight changes anything for the character. */
 export const opensFight = (facts: RenewalFacts) =>
-  facts.extra === "runic" ||
+  facts.current.runicPower !== undefined ||
   ownedRules(facts, "auto").some(({ at }) => at === "fightStart");
 
 /** The start of a fight: opening Gniew, Moc Runiczna and the like. Once per fight. */
@@ -248,12 +235,13 @@ export const fightStartStep = (
     rules.flatMap((rule) => linesOf(rule, facts)),
     facts,
   );
-  const runicMax = maxOf(facts, "other");
-  if (facts.extra === "runic" && Number.isFinite(runicMax)) {
+  const { runicPower } = facts.current;
+  const runicMax = maxOf(facts, "runicPower");
+  if (runicPower !== undefined && Number.isFinite(runicMax)) {
     const opening = rules.some(({ fullRunic }) => fullRunic)
       ? runicMax
       : Math.floor(runicMax / 2);
-    if (opening !== facts.current.other) values.other = opening;
+    if (opening !== runicPower) values.runicPower = opening;
   }
   return { values, renewal: { ...renewal, started: true } };
 };
@@ -447,8 +435,7 @@ export function timePassedValues(
   restore("energy", minutes * TURNS_PER_MINUTE);
   restore("stamina", minutes);
   restore("health", every(MINUTES_PER_HEALTH));
-  if (facts.extra === "triumph" && facts.ids.has(TRIUMPH_ID))
-    restore("other", every(MINUTES_PER_TRIUMPH));
+  restore("triumph", every(MINUTES_PER_TRIUMPH));
   if (newDay) restore("preparationPoints", facts.limits.preparationPoints);
   if (newSession && facts.limits.destinyPoints !== undefined)
     restore("destinyPoints", facts.limits.destinyPoints);

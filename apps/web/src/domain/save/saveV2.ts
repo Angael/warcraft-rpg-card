@@ -1,5 +1,6 @@
 /**
- * Why: the save format (#35; v8 keeps Energia and Gniew apart, v7 uses handbook alchemy IDs, v6 uses handbook skills,
+ * Why: the save format (#35; v10 gives Triumf and Moc Runiczna fields of their own and keeps any number of the player's
+ * own resources, v8 keeps Energia and Gniew apart, v7 uses handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
  * handbook abilities). The save holds only the player's
  * inputs, and everything the engine derives is filled back in on load.
@@ -25,9 +26,7 @@ import {
   normalizeHealthCurrentValue,
   normalizeResourceValue,
 } from "@/domain/character/characterValues";
-import { CLASS_RESOURCE_RULES } from "@/domain/engine/classResources";
 import {
-  type DerivedCharacter,
   type HandbookSchoolId,
   LEGACY_ABILITY_SOURCE,
   derive,
@@ -54,7 +53,6 @@ import type { SaveMigrationInfo } from "@/types/saveMigration";
 import type {
   Ability,
   Equipment,
-  NamedResource,
   PermanentBonus,
   Resource,
   Weapon,
@@ -63,6 +61,7 @@ import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
+import type { CustomResource } from "@wrpg/campaign";
 import type { UnmappedV1Decision } from "./v1Decisions";
 
 /** v2 saves name abilities by v1 id; ./migrations/v2ToV3.ts maps them. */
@@ -77,14 +76,16 @@ export const SAVE_V5_VERSION = 5 as const;
 export const SAVE_V6_VERSION = 6 as const;
 /** v7 saves hold Energia or Gniew in one field, told apart by its name. */
 export const SAVE_V7_VERSION = 7 as const;
-/** Latest save version written by persist. */
-export const SAVE_VERSION = 8 as const;
+/** v8 saves have one slot for Triumf, Moc Runiczna or a resource of the player's own. */
+export const SAVE_V8_VERSION = 8 as const;
+/** Latest save version written by persist. 9 was only written by previews of the item list (#116). */
+export const SAVE_VERSION = 10 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v8 save: player inputs only, with handbook IDs. */
-export interface SaveV8 {
+/** The v10 save: player inputs only, with handbook IDs. */
+export interface SaveV10 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -150,8 +151,11 @@ export interface SaveV8 {
     stamina: number;
     preparationPoints: number;
     destinyPoints: number;
-    /** User-defined extra resource; no `max` when it holds the class resource (Triumf), which derive() computes. */
-    other: Omit<NamedResource, "max"> & Partial<Pick<NamedResource, "max">>;
+    /** Class resources: each only when the character has it; derive() gives the maximum. */
+    triumph?: number;
+    runicPower?: number;
+    /** The player's own resources. */
+    custom: CustomResource[];
   };
   combat: { resistance: number; reactions: number; initiative: number };
   // Notes
@@ -164,6 +168,14 @@ export interface SaveV8 {
   /** Set once, when the save was migrated from v1 (v2→v3 items appended). */
   migration?: SaveMigrationInfo;
 }
+
+/** A v8 save: one extra resource, told apart by its name; no `max` when it holds the class resource. */
+export type SaveV8 = Omit<SaveV10, "schemaVersion" | "resources"> & {
+  schemaVersion: typeof SAVE_V8_VERSION;
+  resources: Omit<SaveV10["resources"], "triumph" | "runicPower" | "custom"> & {
+    other: { name: string; current: number; max?: number };
+  };
+};
 
 /** A v7 save: one class pool in `energy`, which is Gniew when it is named so. */
 export type SaveV7 = Omit<SaveV8, "schemaVersion" | "resources"> & {
@@ -275,23 +287,7 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
-/** The extra resource as stored: the class resource's maximum is derived, a player's own one is not. */
-const savedOtherResource = (
-  character: Character,
-): SaveV8["resources"]["other"] => {
-  const { max, ...rest } = character.resources.other;
-  const name = rest.name.trim().toLocaleLowerCase("pl-PL");
-  const isClassResource = CLASS_RESOURCE_RULES.some(
-    (rule) =>
-      rule.name.toLocaleLowerCase("pl-PL") === name &&
-      character.abilities.abilities.some(
-        (ability) => ability.abilityId === rule.abilityId,
-      ),
-  );
-  return isClassResource ? rest : { ...rest, max };
-};
-
-export const toSave = (character: Character): SaveV8 => {
+export const toSave = (character: Character): SaveV10 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -311,7 +307,7 @@ export const toSave = (character: Character): SaveV8 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV8 = {
+  const save: SaveV10 = {
     schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
@@ -372,7 +368,11 @@ export const toSave = (character: Character): SaveV8 => {
       stamina: resources.stamina.current,
       preparationPoints: resources.preparationPoints,
       destinyPoints: resources.destinyPoints,
-      other: savedOtherResource(character),
+      ...(resources.triumph ? { triumph: resources.triumph.current } : {}),
+      ...(resources.runicPower
+        ? { runicPower: resources.runicPower.current }
+        : {}),
+      custom: structuredClone(resources.custom),
     },
     combat: {
       resistance: combatStats.resistance,
@@ -403,30 +403,8 @@ const sumModifiers = (
     0,
   );
 
-/**
- * The class resource with a handbook formula (Triumf) lives in the sheet's "other" resource
- * slot, which v1 players used for it by hand. When that slot is empty or already holds the
- * class resource (same name), its maximum is the derived one and the current value is clamped.
- * A slot the player uses for something else ("Ładunki") is left alone.
- */
-export const classResourceAsOther = (
-  other: Character["resources"]["other"],
-  classResource: DerivedCharacter["resources"]["classResource"],
-): Character["resources"]["other"] => {
-  const { name, max } = classResource;
-  if (!name || max === undefined) return { ...other };
-  const ownName = other.name.trim();
-  if (
-    ownName &&
-    ownName.toLocaleLowerCase("pl-PL") !== name.toLocaleLowerCase("pl-PL")
-  )
-    return { ...other };
-  return {
-    name: ownName || name,
-    max,
-    current: Math.min(Math.max(0, other.current), max),
-  };
-};
+const clamped = (current: number, max: number) =>
+  Math.min(Math.max(0, current), max);
 
 /**
  * Fills the derived fields of a character from derive(). The stored fields
@@ -480,7 +458,8 @@ export const fillDerivedFields = (character: Character): Character => {
   }
 
   const { resources: res } = derived;
-  const { energy, rage, ...ownResources } = character.resources;
+  const { energy, rage, triumph, runicPower, ...ownResources } =
+    character.resources;
   const healthMax = res.health.max;
   const resources = {
     ...ownResources,
@@ -508,6 +487,29 @@ export const fillDerivedFields = (character: Character): Character => {
           },
         }
       : {}),
+    // Both only leave their maximum in play, so a character that has just got one starts with it full.
+    ...(res.triumph
+      ? {
+          triumph: {
+            current: clamped(
+              triumph?.current ?? res.triumph.max,
+              res.triumph.max,
+            ),
+            max: res.triumph.max,
+          },
+        }
+      : {}),
+    ...(res.runicPower
+      ? {
+          runicPower: {
+            current: clamped(
+              runicPower?.current ?? res.runicPower.max,
+              res.runicPower.max,
+            ),
+            max: res.runicPower.max,
+          },
+        }
+      : {}),
     stamina: {
       current: normalizeResourceValue(character.resources.stamina.current),
       max: res.stamina.max,
@@ -524,7 +526,6 @@ export const fillDerivedFields = (character: Character): Character => {
       normalizeResourceValue(character.resources.destinyPoints),
       res.destinyPoints.max,
     ),
-    other: classResourceAsOther(character.resources.other, res.classResource),
   };
 
   const equipmentArmor = sumModifiers(
@@ -586,7 +587,7 @@ export const fillDerivedFields = (character: Character): Character => {
       run: derived.movement.run,
     },
     talentPointBonuses: {
-      triumfBaseline: res.classResource.bonus.total,
+      triumfBaseline: res.triumph?.bonus.total ?? 0,
       freeBasicPu: derived.points.freeBasicPu.total,
     },
     abilities: {
@@ -604,12 +605,12 @@ const savedPool = (current: number | undefined): Resource | undefined =>
   current === undefined ? undefined : { current, max: 0 };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV8): Character => {
+export const characterFromSave = (save: SaveV10): Character => {
   const defaults = createDefaultCharacter();
   // Saves written before 2026-12-07 also hold `unlockedPerkIds`; quest rewards come from completedQuestIds.
   const { unlockedPerkIds: _unused, ...alchemy } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV8["alchemy"] & { unlockedPerkIds?: string[] };
+  ) as SaveV10["alchemy"] & { unlockedPerkIds?: string[] };
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
     const saved = save.characteristics?.[stat];
@@ -685,7 +686,9 @@ export const characterFromSave = (save: SaveV8): Character => {
       stamina: { current: resources?.stamina ?? 0, max: 0 },
       preparationPoints: resources?.preparationPoints ?? 0,
       destinyPoints: resources?.destinyPoints ?? 0,
-      other: { ...defaults.resources.other, ...resources?.other },
+      triumph: savedPool(resources?.triumph),
+      runicPower: savedPool(resources?.runicPower),
+      custom: structuredClone(resources?.custom ?? []),
     },
     combatStats: {
       ...defaults.combatStats,
@@ -752,6 +755,10 @@ export const isSaveV6 = (value: unknown): value is SaveV6 =>
 export const isSaveV7 = (value: unknown): value is SaveV7 =>
   isSaveShape(value, SAVE_V7_VERSION);
 
+/** True for a v8 save (one extra resource). */
+export const isSaveV8 = (value: unknown): value is SaveV8 =>
+  isSaveShape(value, SAVE_V8_VERSION);
+
 /** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV8 =>
+export const isSave = (value: unknown): value is SaveV10 =>
   isSaveShape(value, SAVE_VERSION);

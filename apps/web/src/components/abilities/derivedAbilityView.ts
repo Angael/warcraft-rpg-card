@@ -1,4 +1,3 @@
-import { sourceLabel } from "@/domain/engine/characterDerived";
 /**
  * Why: turns an engine ability (#35, `DerivedAbility` from deriveCharacter) into what an ability card
  * shows: the effective name, the transformation's text, the stats the rules changed (cost, cast
@@ -8,8 +7,15 @@ import { sourceLabel } from "@/domain/engine/characterDerived";
  * the changed values into its stat rows (./abilityText.ts).
  * Keep out: store writes, UI, rule data.
  */
+import {
+  type CharacterDerived,
+  sourceLabel,
+} from "@/domain/engine/characterDerived";
 import type { DerivedAbility } from "@/domain/engine/derive";
-import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
+import {
+  handbookNameOf,
+  handbookSchoolOf,
+} from "@/domain/engine/handbookUnlocks";
 import type { ChanceBonus } from "@/lib/formula";
 import type {
   AbilityMechanics,
@@ -182,6 +188,22 @@ export interface DerivedAbilityView {
   /** Book-wide chance bonuses for the card's "Szansa:" line, labelled by source. */
   chanceBonuses: ChanceBonus[];
 }
+
+/** The chance bonuses an ability would have once bought, so its price tag shows the chance the player will get. */
+export const offeredChanceBonuses = (
+  abilityId: string,
+  derived: CharacterDerived,
+): ChanceBonus[] => {
+  if (!abilityId.startsWith("ability:")) return [];
+  const book = handbookSchoolOf(abilityId);
+  return [
+    ...derived.abilityChance.parts,
+    ...((book && derived.schoolChance[book]?.parts) || []),
+  ].map(({ sourceId, amount }) => ({
+    label: sourceLabel(sourceId, derived.modifierLabels),
+    amount,
+  }));
+};
 
 export const derivedAbilityView = (
   ability: DerivedAbility,

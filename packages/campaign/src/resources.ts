@@ -5,13 +5,16 @@
  * `pendingXp` is the session XP the GM awarded and the player has not taken yet (`experience.sessionRawXP`, raw,
  * before the INT coefficient). The GM never sets it: the API adds an award to it (`parseXpAward`), and the player's
  * sheet turns it into experience.
+ * Resources the rules know (Triumf, Moc Runiczna…) have a field of their own; those the player made up are a list, and
+ * an edit names one of them by its id (`custom:<id>`).
  */
 export const RESOURCE_FIELDS = [
   "health",
   "energy",
   "rage",
   "stamina",
-  "other",
+  "triumph",
+  "runicPower",
   "destinyPoints",
   "preparationPoints",
 ] as const;
@@ -19,7 +22,15 @@ export const RESOURCE_FIELDS = [
 /** Every field an edit of the GM can carry; `RESOURCE_FIELDS` are those the GM may set directly. */
 export const EDIT_FIELDS = [...RESOURCE_FIELDS, "pendingXp"] as const;
 
-export type ResourceField = (typeof EDIT_FIELDS)[number];
+/** A resource the player made up, by its id in the save. */
+export type CustomField = `custom:${string}`;
+export const customField = (id: string): CustomField => `custom:${id}`;
+/** The id of a player's own resource, or undefined for a field the rules know. */
+export const customIdOf = (field: string): string | undefined =>
+  /^custom:([\w-]{1,64})$/.exec(field)?.[1];
+
+export type KnownField = (typeof EDIT_FIELDS)[number];
+export type ResourceField = KnownField | CustomField;
 export interface ResourceEdit {
   field: ResourceField;
   value: number;
@@ -36,8 +47,9 @@ export interface ResourceLimits {
   rage?: number;
   /** Absent in saves older than these. */
   destinyPoints?: number;
-  /** The class resource; a player's own extra resource keeps its maximum in the save. */
-  other?: number;
+  /** Class resources, each only when the character has it. A player's own ones keep their maximum in the save. */
+  triumph?: number;
+  runicPower?: number;
 }
 
 const fields: ReadonlySet<string> = new Set(RESOURCE_FIELDS);
@@ -80,7 +92,7 @@ export function parseResourceValues(body: unknown): ResourceValues | null {
   if (!entries.length) return null;
   const values: ResourceValues = {};
   for (const [key, value] of entries) {
-    if (!fields.has(key)) return null;
+    if (!fields.has(key) && !customIdOf(key)) return null;
     const field = key as ResourceField;
     const min = field === "health" ? -99_999 : 0;
     if (
@@ -95,6 +107,14 @@ export function parseResourceValues(body: unknown): ResourceValues | null {
   return values;
 }
 
+/** The edited fields with their values, known ones and a player's own. */
+export const editedFields = (
+  values: ResourceValues,
+): [ResourceField, number][] =>
+  Object.entries(values).filter(
+    (entry): entry is [ResourceField, number] => entry[1] !== undefined,
+  );
+
 /** Missing or invalid revision metadata is treated as an unseen edit. */
 export function readGmRevision(envelope: unknown): number {
   const rev = (envelope as { meta?: { gmRev?: unknown } } | null)?.meta?.gmRev;
@@ -103,12 +123,18 @@ export function readGmRevision(envelope: unknown): number {
     : 0;
 }
 
+/** A resource the player made up: the app keeps its numbers and knows no rule about it. */
+export interface CustomResource {
+  id: string;
+  name: string;
+  current: number;
+  max: number;
+}
+
 export interface SavedCharacter {
   resources: { health: number } & Partial<
-    Record<Exclude<ResourceField, "other" | "pendingXp">, number>
-  > & {
-      other?: { name?: string; current?: number; max?: number };
-    };
+    Record<Exclude<KnownField, "pendingXp">, number>
+  > & { custom?: CustomResource[] };
   experience?: { sessionRawXP?: number };
 }
 
@@ -130,7 +156,8 @@ export function readResourceLimits(envelope: unknown): ResourceLimits | null {
     stamina,
     preparationPoints,
     destinyPoints,
-    other,
+    triumph,
+    runicPower,
   } = limits;
   return isResourceLimit(health) &&
     isResourceLimit(stamina) &&
@@ -142,7 +169,8 @@ export function readResourceLimits(envelope: unknown): ResourceLimits | null {
         ...(isResourceLimit(energy) ? { energy } : {}),
         ...(isResourceLimit(rage) ? { rage } : {}),
         ...(isResourceLimit(destinyPoints) ? { destinyPoints } : {}),
-        ...(isResourceLimit(other) ? { other } : {}),
+        ...(isResourceLimit(triumph) ? { triumph } : {}),
+        ...(isResourceLimit(runicPower) ? { runicPower } : {}),
       }
     : null;
 }
@@ -167,8 +195,12 @@ export function canEditResources(
 
 export function applyResourceValues(
   character: SavedCharacter,
-  { other, pendingXp, ...values }: ResourceValues,
+  { pendingXp, ...values }: ResourceValues,
 ): SavedCharacter {
+  const known = Object.fromEntries(
+    Object.entries(values).filter(([field]) => !customIdOf(field)),
+  );
+  const { custom } = character.resources;
   return {
     ...character,
     ...(pendingXp === undefined
@@ -178,10 +210,15 @@ export function applyResourceValues(
         }),
     resources: {
       ...character.resources,
-      ...values,
-      ...(other === undefined
-        ? {}
-        : { other: { ...character.resources.other, current: other } }),
+      ...known,
+      ...(custom
+        ? {
+            custom: custom.map((resource) => ({
+              ...resource,
+              current: values[customField(resource.id)] ?? resource.current,
+            })),
+          }
+        : {}),
     },
   };
 }

@@ -1,3 +1,5 @@
+import type { CustomResource } from "@wrpg/campaign";
+
 // Resource with current/max values
 export interface Resource {
   current: number;
@@ -23,7 +25,11 @@ export interface Resources {
   destinyPoints: number; // Punkty Przeznaczenia
   maxPreparationPoints: number; // Maksymalna liczba Punktów Przygotowania
   maxDestinyPoints: number; // Maksymalna liczba Punktów Przeznaczenia
-  other: NamedResource; // Inny zasób użytkownika
+  /** Zasoby klasowe, które zna podręcznik: każdy tylko wtedy, gdy postać go ma (domain/engine/classResources.ts). */
+  triumph?: Resource;
+  runicPower?: Resource;
+  /** Własne zasoby gracza, w jego kolejności. */
+  custom: CustomResource[];
 }
 
 // Helper to create default resources
@@ -37,5 +43,5 @@ export const createDefaultResources = (): Resources => ({
   destinyPoints: 3,
   maxPreparationPoints: 1,
   maxDestinyPoints: 3,
-  other: { name: "", current: 0, max: 0 },
+  custom: [],
 });

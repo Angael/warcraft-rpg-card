@@ -1,12 +1,19 @@
 /**
- * Why: the sheet's armor and speed for any character, not only the open one: the sheet reads them through
+ * Why: the sheet's armor, speed, Odwaga, Szarża's damage and maximum load for any character, not only the open one: the sheet reads them through
  * the character store, the campaign screens for every member.
- * Use in: characterStore (getTotalArmor, getSpeed) and src/campaign.
+ * Use in: characterStore (getTotalArmor, getSpeed), the stat tiles and src/campaign.
  * Keep out: the formulas (lib/calculations) and grants (domain/engine).
  */
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { calculateSpeed, calculateTotalArmor } from "@/lib/calculations";
+import {
+  calculateChargeDamageBonus,
+  calculateCourage,
+  calculateEncumbrance,
+  calculateSpeed,
+  calculateTotalArmor,
+} from "@/lib/calculations";
 import type { Character } from "@/types/character";
+import type { SheetStat } from "@wrpg/handbook";
 
 export const characterArmor = (character: Character): number => {
   const derived = deriveCharacter(character);
@@ -30,5 +37,47 @@ export const characterSpeed = (character: Character): number => {
       derived.characteristics.AGY.total,
       derived.skills["skill:spostrzegawczosc"]?.rank ?? 0,
     ) + derived.speed.total
+  );
+};
+
+/** What the character's abilities add to a number, not rounded yet. */
+const grantedTo = (character: Character, stat: SheetStat): number => {
+  const { sheetStats, characteristics } = deriveCharacter(character);
+  const { bonus, terms } = sheetStats[stat];
+  return terms.reduce(
+    (sum, { characteristic, points }) =>
+      sum + characteristics[characteristic].total / points,
+    bonus.total,
+  );
+};
+
+const athleticsRank = (character: Character) =>
+  deriveCharacter(character).skills["skill:atletyka"]?.rank ?? 0;
+
+export const characterCourage = (character: Character): number => {
+  const { sheetStats, characteristics } = deriveCharacter(character);
+  return calculateCourage(
+    character.experience.level,
+    characteristics[sheetStats.courage.insteadOf?.to ?? "SPT"].total,
+    grantedTo(character, "courage"),
+  );
+};
+
+export const characterChargeDamage = (character: Character): number =>
+  calculateChargeDamageBonus(
+    deriveCharacter(character).characteristics.AGY.total,
+    athleticsRank(character),
+    grantedTo(character, "chargeDamage"),
+  );
+
+export const characterMaxLoad = (character: Character): number => {
+  const { STR, STA } = deriveCharacter(character).characteristics;
+  const { size } = character.physicalAttributes;
+  return calculateEncumbrance(
+    STR.total,
+    STA.total,
+    size === "Mały" || size === "Duży" ? size : "Średni",
+    athleticsRank(character),
+    grantedTo(character, "maxLoad"),
   );
 };

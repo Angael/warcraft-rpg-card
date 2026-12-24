@@ -84,6 +84,8 @@ const POINTS: readonly string[] = [
   "pathOption:majster:goblinska_inzynieria:5:wybuch_niezbyt_kontrolowany",
   "ability:furia:podwojna_satysfakcja",
   "ability:orez:zwycieski_zryw",
+  "ability:orez:prawdziwa_szarza",
+  "ability:protekcja:plomienna_obrona",
   "ability:swiatlo:szerzenie_slowa",
   "ability:pomsta:zapal",
   "ability:strzelectwo:mierzony_strzal",
@@ -294,7 +296,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:majster:inzynieria_draenei:12:madrosc_wygnanych",
   "pathOption:majster:inzynieria_saperska:12:opt_4",
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza",
-  "ability:furia:kulturystyka",
   "ability:swiatlo:nauki_milosierdzia",
   "ability:mistrzostwo_cieni:szybki_i_ciemny",
   "ability:gorzelnik:bycze_zycie",
@@ -309,7 +310,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "ability:ksiega_kosmosu:wywyzszenie_konstelara",
   "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik",
   "ability:wielka_ksiega_grzybow:usypiajace_zarodniki",
-  "talent:wojownik:5:bohaterski_wizerunek",
   "talent:paladyn:25:fala_swiatlosci",
   "talent:lowca:5:i_po_strachu",
   "talent:kaplan:5:wiara_moja_tarcza",
@@ -324,6 +324,7 @@ const SHEET_NUMBERS: readonly string[] = [
 const PARTS: Readonly<Record<string, string>> = {
   "ability:vrykule_ymirjar:wola_nieumarlego": "Życie po Punkcie Przeznaczenia",
   "ability:jinyu:harmonia_wod": "Energia i Szaleństwo",
+  "ability:orez:prawdziwa_szarza": "Gniew",
   "pathOption:wojownik:pogromca:14:okrzyk_pogromcy": "Triumf",
   "pathOption:lowca:lowca_glow:1:zacieklosc": "Gniew",
   "pathOption:kaplan:wyznawca_swietego_swiatla:7:odrzucenie_mroku":
@@ -351,6 +352,9 @@ const PARTS: Readonly<Record<string, string>> = {
 
 /** Entries that need words of their own. */
 const WORDED: Readonly<Record<string, ManualEntry>> = {
+  "pathOption:wojownik:gladiator:7:specjalizacja_tarcze": {
+    hint: "Karta nie liczy szansy na blok i nie wie, kiedy używasz tarczy. Do bloku dolicz 5, do Pancerza 1.",
+  },
   "pathOption:wojownik:berserker:23:niepohamowany_szal": {
     hint: "Aplikacja nie podwaja Gniewu w szale. Dodaj go na pasku.",
   },
@@ -380,7 +384,7 @@ const KINDS: readonly [ids: readonly string[], hint: string][] = [
   ],
   [
     CHARGES,
-    "Aplikacja nie liczy tych ładunków. Ich stan możesz zapisywać w notatce zdolności.",
+    "Aplikacja nie liczy tych ładunków. Dodaj na nie własny zasób (ołówek przy Zasobach) albo zapisuj stan w notatce zdolności.",
   ],
   [
     SHEET_NUMBERS,

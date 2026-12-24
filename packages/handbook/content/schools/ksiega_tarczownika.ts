@@ -383,6 +383,14 @@ const data: SchoolFile = {
       name: "Wigor Tarczownika",
       page: 472,
       text: 'Tarczownik zyskuje określone bonusy, zależne od wartości Żywotności (STA):\n- 30 STA: Jeśli wykonujesz test na "Atletykę", możesz użyć Żywotności zamiast Siły jako bazy\n- 35 STA: Jeżeli ktoś próbuje przejść przez pole zajęte przez Tarczownika, rzut odbywa się z karą -15\n- 40 STA: Zwiększa maksymalne Obciążenie Tarczownika o 3 j.\n- 45 STA: Jeżeli w trakcie szarży Tarczownik przebył 4 j. w prostej linii, szarża zadaje obrażenia zwiększone o 1\n- 50 STA: Jeśli wykonujesz test na "Sztuki Walki", możesz użyć Żywotności jako bazy\n- 55 STA: Otrzymujesz +2 Maksymalnego Życia',
+      grants: [
+        {
+          kind: "sheetStat",
+          stat: "maxLoad",
+          amount: 3,
+          atLeast: { characteristic: "STA", value: 40 },
+        },
+      ],
       circle: 3,
       activation: "pasywna",
       puCost: 1,

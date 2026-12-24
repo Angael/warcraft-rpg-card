@@ -13,9 +13,9 @@ import {
   type ResourceKey,
   resourceKeyOf,
 } from "@/components/shared/resourceVisuals";
+import { classResourcePools, customPools } from "@/domain/character/extraPools";
 import { restingPools } from "@/domain/engine/pools";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
-import { classResourceAsOther } from "@/domain/save/saveV2";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { poolHint } from "@/lib/poolHint";
@@ -176,8 +176,8 @@ function PointsRow({
 export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const character = useCharacterStore((state) => state.character);
   const updateResource = useCharacterStore((state) => state.updateResource);
-  const updateOtherResource = useCharacterStore(
-    (state) => state.updateOtherResource,
+  const updateCustomResource = useCharacterStore(
+    (state) => state.updateCustomResource,
   );
   const updatePreparationPoints = useCharacterStore(
     (state) => state.updatePreparationPoints,
@@ -195,11 +195,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   // Maxima come from the engine (#35): grants from the handbook plus modifiers
   // (GM bonuses). They are never typed in.
   const derived = useDerivedCharacter();
-  // The class resource (Triumf) takes its maximum from the engine (#35).
-  const other = classResourceAsOther(
-    character.resources.other,
-    derived.resources.classResource,
-  );
+  const classResources = classResourcePools(character);
   const health = {
     ...character.resources.health,
     max: derived.resources.health.max,
@@ -229,18 +225,17 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const { participant, state } = useOwnRenewal();
   const { added, onManual } = useAlreadyAdded(state, participant);
 
-  const otherConfigured = other.name.trim().length > 0 && other.max > 0;
   const deathThreshold = Math.floor(10 + health.max / 2);
 
   const handleResourcesReset = () => {
     updateResource("health", { current: health.max });
-    const { energy, rage } = restingPools(character.resources);
-    if (energy) updateResource("energy", { current: energy.current });
-    if (rage) updateResource("rage", { current: rage.current });
-    updateResource("stamina", { current: stamina.max });
-    if (otherConfigured) {
-      updateOtherResource({ current: other.max });
+    const { custom, ...known } = restingPools(character.resources);
+    for (const key of ["energy", "rage", "triumph", "runicPower"] as const) {
+      const pool = known[key];
+      if (pool) updateResource(key, { current: pool.current });
     }
+    updateResource("stamina", { current: stamina.max });
+    for (const { id, current } of custom) updateCustomResource(id, current);
     updatePreparationPoints(maxPreparationPoints);
     updateAlchemyPreparationPoints(alchemyPreparationMax);
     updateDestinyPoints(maxDestinyPoints);
@@ -257,7 +252,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <IconButton
               size="sm"
               variant="subtle"
-              tooltip="Bonusy od MG i dodatkowy zasób"
+              tooltip="Bonusy od MG i własne zasoby"
               onClick={() => setIsEditOpen(true)}
             >
               <Pencil size={14} />
@@ -348,20 +343,33 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           }}
         />
 
-        {otherConfigured ? (
+        {classResources.map(({ field, label, current, max }) => (
           <SidebarResourceSlider
-            label={other.name}
-            value={other.current}
-            pool="other"
-            max={other.max}
-            resource={resourceKeyOf(other.name)}
-            added={added("other")}
+            key={field}
+            label={label}
+            value={current}
+            pool={field}
+            max={max}
+            resource={field}
+            added={added(field)}
             onChange={(value) => {
-              onManual("other", value - other.current);
-              updateOtherResource({ current: value });
+              onManual(field, value - current);
+              updateResource(field, { current: value });
             }}
           />
-        ) : null}
+        ))}
+        {customPools(character).map(({ id, field, label, current, max }) => (
+          <SidebarResourceSlider
+            key={field}
+            label={label}
+            value={current}
+            pool={field}
+            max={max}
+            resource={resourceKeyOf(label)}
+            added={0}
+            onChange={(value) => updateCustomResource(id, value)}
+          />
+        ))}
 
         <Stack gap={6} className={classes.points}>
           <PointsRow

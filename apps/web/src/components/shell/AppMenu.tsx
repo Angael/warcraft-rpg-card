@@ -35,7 +35,6 @@ import {
   MenuItemMore,
   MenuLabel,
   MenuRow,
-  MenuSub,
   PlainButton,
   Spinner,
 } from "@/ui";
@@ -63,39 +62,26 @@ function TwoLines({ title, sub }: { title: string; sub: string }) {
   );
 }
 
-/** A character's row with its "⋯", and the export it opens. */
+/** A character's row with its "⋯", and the menu it opens. */
 function CharacterRow({
   name,
-  expanded,
-  onToggle,
   onExport,
   children,
 }: {
   name: string;
-  expanded: boolean;
-  onToggle: () => void;
   onExport: () => void;
   /** The row's MenuItem. */
   children: ReactNode;
 }) {
   return (
-    <>
-      <MenuRow>
-        {children}
-        <MenuItemMore
-          label={`Więcej: ${name}`}
-          expanded={expanded}
-          onToggle={onToggle}
-        />
-      </MenuRow>
-      {expanded ? (
-        <MenuSub>
-          <MenuItem leftSection={<Download size={16} />} onSelect={onExport}>
-            Eksportuj do JSON
-          </MenuItem>
-        </MenuSub>
-      ) : null}
-    </>
+    <MenuRow>
+      {children}
+      <MenuItemMore label={`Więcej: ${name}`}>
+        <MenuItem leftSection={<Download size={16} />} onSelect={onExport}>
+          Eksportuj do JSON
+        </MenuItem>
+      </MenuItemMore>
+    </MenuRow>
   );
 }
 
@@ -103,8 +89,6 @@ export function AppMenu() {
   const navigate = useNavigate();
   const [opened, setOpened] = useState(false);
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
-  /** The character whose "⋯" is open: its slug, or "open" for the open one. */
-  const [moreOf, setMoreOf] = useState<string | null>(null);
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const name = useCharacterStore((state) => state.character.name);
   const raceId = useCharacterStore((state) => state.character.raceId);
@@ -138,9 +122,6 @@ export function AppMenu() {
   const displayName = name || "Nowy Bohater";
   const shownName = running?.name ?? (isCreated ? displayName : null);
 
-  const toggleMore = (key: string) =>
-    setMoreOf((current) => (current === key ? null : key));
-
   const exportCloud = async (meta: CharacterMeta) => {
     const envelope = await loadCharacter(meta.slug).catch(() => null);
     if (!envelope) return;
@@ -172,8 +153,6 @@ export function AppMenu() {
       {isCreated ? (
         <CharacterRow
           name={displayName}
-          expanded={moreOf === "open"}
-          onToggle={() => toggleMore("open")}
           onExport={() => {
             analytics.track("character_exported");
             downloadCharacterJson(exportJSON(), name);
@@ -194,8 +173,6 @@ export function AppMenu() {
         <CharacterRow
           key={meta.slug}
           name={meta.name || "Nowy Bohater"}
-          expanded={moreOf === meta.slug}
-          onToggle={() => toggleMore(meta.slug)}
           onExport={() => void exportCloud(meta)}
         >
           <MenuItem

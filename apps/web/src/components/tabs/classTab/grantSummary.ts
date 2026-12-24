@@ -24,6 +24,7 @@ import {
   type GrantCondition,
   type GrantPointPool,
   type GrantResource,
+  type SheetStat,
   choiceKey,
 } from "@wrpg/handbook";
 
@@ -38,7 +39,7 @@ const RESOURCE_LABEL: Record<GrantResource, string> = {
   energy: "maks. Energii",
   stamina: "maks. Kondycji",
   preparationPoints: "Punktów Przygotowania",
-  classResource: "maks. zasobu klasy",
+  triumph: "maks. Triumfu",
 };
 
 const POOL_LABEL: Record<GrantPointPool, string> = {
@@ -50,7 +51,14 @@ const POOL_LABEL: Record<GrantPointPool, string> = {
   alchemyRecipePu: "PU na receptury alchemiczne",
 };
 
-const signed = (amount: number) => `${amount >= 0 ? "+" : ""}${amount}`;
+const signed = (amount: number) =>
+  `${amount >= 0 ? "+" : ""}${String(amount).replace(".", ",")}`;
+
+const SHEET_STAT_LABEL: Record<SheetStat, string> = {
+  courage: "Odwaga",
+  chargeDamage: "Obrażenia szarży",
+  maxLoad: "Maks. obciążenie",
+};
 const abilityName = (abilityId: string) =>
   handbookAbility(abilityId)?.name ?? abilityId;
 const schoolName = (schoolId: string) =>
@@ -64,6 +72,13 @@ const conditionSuffix = (when: GrantCondition | undefined): string => {
       : ` (jeśli masz: ${handbookNameOf(when.has) ?? when.has})`;
   return level + has;
 };
+
+/** "+2", or "+2 i 1/5 poziomu" for a bonus that grows. */
+const characteristicBonus = ({
+  amount,
+  perLevels,
+}: { amount: number; perLevels?: number }) =>
+  `${signed(amount)}${perLevels ? ` i 1/${perLevels} poziomu` : ""}`;
 
 const summarizeEffect = (
   entryId: string,
@@ -154,7 +169,7 @@ const summarizeEffect = (
       return [{ label: `Do wyboru: ${labels.join(" / ")}` }];
     }
     case "characteristic":
-      return [{ label: `${signed(grant.amount)} ${grant.stat}` }];
+      return [{ label: `${characteristicBonus(grant)} ${grant.stat}` }];
     case "characteristicChoice": {
       const pick = picks[choiceKey(entryId, grant.id)];
       return [
@@ -180,7 +195,21 @@ const summarizeEffect = (
     case "points":
       return [{ label: `${signed(grant.amount)} ${POOL_LABEL[grant.pool]}` }];
     case "armor":
-      return [{ label: `Pancerz ${signed(grant.amount)}` }];
+      return [
+        {
+          label: `Pancerz ${signed(grant.amount)}${grant.unlessWorn ? " (bez pancerza na Głowie)" : ""}`,
+        },
+      ];
+    case "sheetStat": {
+      const { stat, amount, per, atLeast, insteadOf } = grant;
+      const parts = [
+        amount === undefined ? "" : signed(amount),
+        per ? `+1/${per.points} ${per.characteristic}` : "",
+        insteadOf ? `${insteadOf.to} zamiast ${insteadOf.from}` : "",
+        atLeast ? `(od ${atLeast.value} ${atLeast.characteristic})` : "",
+      ].filter(Boolean);
+      return [{ label: `${SHEET_STAT_LABEL[stat]} ${parts.join(", ")}` }];
+    }
     case "schoolAccess":
       return [
         {
@@ -227,14 +256,35 @@ const summarize = (
   }));
 };
 
+/** The same bonus to every characteristic reads as one line, not nine. */
+const mergeAllCharacteristics = (
+  grants: readonly Grant[],
+): readonly Grant[] => {
+  const [first] = grants;
+  const same = grants.filter(
+    (grant) =>
+      grant.kind === "characteristic" &&
+      first?.kind === "characteristic" &&
+      grant.amount === first.amount &&
+      grant.perLevels === first.perLevels &&
+      !grant.when,
+  );
+  return same.length === GRANT_CHARACTERISTICS.length ? same : [];
+};
+
 /** Effect labels of a path option or talent, choice picks applied. */
 export const grantSummaries = (
   entryId: string,
   picks: Readonly<Record<string, string>> = {},
-): GrantSummary[] =>
-  handbookGrantsFor(entryId).flatMap((grant) =>
-    summarize(entryId, grant, picks),
-  );
+): GrantSummary[] => {
+  const grants = handbookGrantsFor(entryId);
+  const merged = mergeAllCharacteristics(grants);
+  return grants.flatMap((grant) => {
+    if (!merged.includes(grant)) return summarize(entryId, grant, picks);
+    if (grant !== merged[0] || grant.kind !== "characteristic") return [];
+    return [{ label: `${characteristicBonus(grant)} do wszystkich Cech` }];
+  });
+};
 
 /** Only the effects gained when this path option is selected in place of a talent. */
 export const talentAlternativeSummaries = (

@@ -20,7 +20,7 @@
  * - `choice` gives the grants of the one option the player picked; no pick, no grants (the
  *   engine reports it as pending).
  * - Numeric bonuses (`characteristic`, `characteristicChoice`, `resourceMax`, `destinyPoints`,
- *   `movement`, `speed`, `points`, `armor`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
+ *   `movement`, `speed`, `points`, `armor`, `sheetStat`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
  *   stored under `choiceKey(entryId, id)` like a choice; no pick, no bonus (pending).
  * - `abilityOrPoints`: the ability, or PU when the character already owns it (see the type).
  * - `ability`: the entry gives that ability, so the ability's own grants reach the character
@@ -387,6 +387,8 @@ export interface CharacteristicGrant {
   stat: GrantCharacteristic;
   /** Negative for a penalty. */
   amount: number;
+  /** "o 2+1/5 poziomu" → amount 2, perLevels 5: one more for every full 5 levels. */
+  perLevels?: number;
 }
 
 /** "+2 do wybranej Cechy": the player picks the characteristic (stored as its id). */
@@ -398,15 +400,14 @@ export interface CharacteristicChoiceGrant {
 }
 
 /**
- * Maximum of a resource. `classResource` is the class's own resource baseline ("Zwiększa
- * bazową wartość Triumfu o 1"). Ids stay English, like `ResourceId`.
+ * Maximum of a resource. `triumph` is a warrior's Triumf ("Zwiększa bazową wartość Triumfu o 1"). Ids stay English, like `ResourceId`.
  */
 export const GRANT_RESOURCES = [
   "health",
   "energy",
   "stamina",
   "preparationPoints",
-  "classResource",
+  "triumph",
 ] as const;
 export type GrantResource = (typeof GRANT_RESOURCES)[number];
 
@@ -461,10 +462,30 @@ export interface PointsGrant {
   amount: number;
 }
 
-/** "zwiększa Pancerz o 1": a standing armor bonus. */
+/** "zwiększa Pancerz o 1": a standing armor bonus. Halves count ("+0,5 Pancerza"). */
 export interface ArmorGrant {
   kind: "armor";
   amount: number;
+  /** "jeśli postać nie nosi elementu pancerza na Głowie": the sheet knows its armour slots. */
+  unlessWorn?: "Głowa";
+}
+
+/** Numbers of the sheet with a formula of their own, beside the characteristics: Odwaga, Szarża's damage, Obciążenie. */
+export const SHEET_STATS = ["courage", "chargeDamage", "maxLoad"] as const;
+export type SheetStat = (typeof SHEET_STATS)[number];
+
+/** A standing change of such a number: at least one of `amount`, `per` and `insteadOf`. */
+export interface SheetStatGrant {
+  kind: "sheetStat";
+  stat: SheetStat;
+  /** "Zwiększa Maksymalne Obciążenie o 4 j." */
+  amount?: number;
+  /** "zadaje dodatkowo 1/20 STA obrażeń" → STA, 20. Rounded down once, with the whole sum. */
+  per?: { characteristic: GrantCharacteristic; points: number };
+  /** "40 STR: …": only with at least this much. */
+  atLeast?: { characteristic: GrantCharacteristic; value: number };
+  /** "może zastąpić swoją STA wartość SPT we wzorze": the sheet takes the higher one. */
+  insteadOf?: { from: GrantCharacteristic; to: GrantCharacteristic };
 }
 
 /** The numeric bonus kinds (allowed inside a choice option). */
@@ -476,7 +497,8 @@ export type StatGrant =
   | MovementGrant
   | SpeedGrant
   | PointsGrant
-  | ArmorGrant;
+  | ArmorGrant
+  | SheetStatGrant;
 
 export const STAT_GRANT_KINDS: readonly StatGrant["kind"][] = [
   "characteristic",
@@ -487,6 +509,7 @@ export const STAT_GRANT_KINDS: readonly StatGrant["kind"][] = [
   "speed",
   "points",
   "armor",
+  "sheetStat",
 ];
 
 export const isStatGrant = (grant: { kind: string }): grant is StatGrant =>

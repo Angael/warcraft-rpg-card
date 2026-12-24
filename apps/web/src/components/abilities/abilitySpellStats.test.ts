@@ -24,13 +24,13 @@ describe("side column stats", () => {
 
   it("gives each cost its resource, and unknown ones the catch-all", () => {
     expect(
-      splitCost("2 Gniewu, 1 Kondycji i 1 Triumfu").map((part) => [
-        part.resource,
-        part.amount,
-      ]),
+      splitCost("2 Gniewu, 1 Kondycji i 1 Triumfu, 1 Mocy Pomsty").map(
+        (part) => [part.resource, part.amount],
+      ),
     ).toEqual([
       ["rage", "2"],
       ["stamina", "1"],
+      ["triumph", "1"],
       ["other", undefined],
     ]);
   });

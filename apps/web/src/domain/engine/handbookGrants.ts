@@ -21,6 +21,7 @@ import {
   type GrantPointPool,
   type GrantResource,
   HANDBOOK_GRANTS,
+  type SheetStatGrant,
   type StatGrant,
   type TalentProgressionGrant,
   choiceKey,
@@ -432,6 +433,7 @@ export const collectWalkedSkillGrants = (
         grant.kind === "characteristicChoice"
           ? picks[choiceKey(entryId, grant.id)]
           : undefined,
+        walked.context.level,
       );
       if (problem) result.unresolved.push(problem);
       continue;
@@ -480,7 +482,9 @@ export interface HandbookStatGrants {
   movement: Record<MovementKey, SkillContribution[]>;
   speed: SkillContribution[];
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
-  armor: SkillContribution[];
+  armor: (SkillContribution & { unlessWorn?: string })[];
+  /** Odwaga, Szarża's damage and Obciążenie: derive() has the characteristics their conditions need. */
+  sheet: { sourceId: string; grant: SheetStatGrant }[];
 }
 
 export const emptyStatGrants = (): HandbookStatGrants => ({
@@ -491,6 +495,7 @@ export const emptyStatGrants = (): HandbookStatGrants => ({
   speed: [],
   points: {},
   armor: [],
+  sheet: [],
 });
 
 /** Adds `amount` to the source's part (several grants of one source add up). */
@@ -512,19 +517,26 @@ const isGrantCharacteristic = (
 
 /**
  * Adds one numeric grant under `sourceId`. `pick` is the stored characteristic id for a
- * `characteristicChoice`. Returns an unresolved marker when the pick names no characteristic.
+ * `characteristicChoice`; `level` counts for a bonus that grows with it. Returns an unresolved marker when the pick names no characteristic.
  */
 const addStatGrant = (
   stats: HandbookStatGrants,
   sourceId: string,
   grant: StatGrant,
   pick: string | undefined,
+  level: number,
 ): string | undefined => {
   switch (grant.kind) {
-    case "characteristic":
-      stats.characteristics[grant.stat] ??= [];
-      addPart(stats.characteristics[grant.stat] ?? [], sourceId, grant.amount);
+    case "characteristic": {
+      const { stat, amount, perLevels } = grant;
+      stats.characteristics[stat] ??= [];
+      addPart(
+        stats.characteristics[stat] ?? [],
+        sourceId,
+        amount + (perLevels ? Math.floor(level / perLevels) : 0),
+      );
       return undefined;
+    }
     case "characteristicChoice": {
       if (!isGrantCharacteristic(pick)) return `characteristic:${pick}`;
       stats.characteristics[pick] ??= [];
@@ -550,8 +562,14 @@ const addStatGrant = (
       stats.points[grant.pool] ??= [];
       addPart(stats.points[grant.pool] ?? [], sourceId, grant.amount);
       return undefined;
-    case "armor":
-      addPart(stats.armor, sourceId, grant.amount);
+    case "armor": {
+      const { amount, unlessWorn } = grant;
+      if (unlessWorn) stats.armor.push({ sourceId, amount, unlessWorn });
+      else addPart(stats.armor, sourceId, amount);
+      return undefined;
+    }
+    case "sheetStat":
+      stats.sheet.push({ sourceId, grant });
       return undefined;
   }
 };

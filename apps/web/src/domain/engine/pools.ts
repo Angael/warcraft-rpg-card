@@ -8,7 +8,7 @@
  */
 import { calculateMaxEnergy } from "@/lib/calculations";
 import type { Characteristic } from "@/types/enums";
-import type { Resources } from "@/types/schemas";
+import type { Resource, Resources } from "@/types/schemas";
 import { HARPOON_ID, RAGE_ID } from "@wrpg/campaign";
 
 interface PoolValues {
@@ -114,11 +114,27 @@ export const poolRules = (
     : { energy: CLASS_ENERGY, rage: owned(RAGE_BESIDE_ENERGY) };
 };
 
-/** "Bazowo twoja Energia jest pełna", "Poza walką Gniew zawsze wynosi 0". */
+const full = <T extends Resource>(pool: T): T => ({
+  ...pool,
+  current: pool.max,
+});
+
+type RestingPools = Pick<
+  Resources,
+  "energy" | "rage" | "triumph" | "runicPower" | "custom"
+>;
+
+/** "Bazowo twoja Energia jest pełna", "Poza walką Gniew zawsze wynosi 0"; the rest is full too. */
 export const restingPools = ({
   energy,
   rage,
-}: Pick<Resources, "energy" | "rage">): Pick<Resources, "energy" | "rage"> => ({
-  ...(energy ? { energy: { ...energy, current: energy.max } } : {}),
+  triumph,
+  runicPower,
+  custom,
+}: RestingPools): RestingPools => ({
+  ...(energy ? { energy: full(energy) } : {}),
   ...(rage ? { rage: { ...rage, current: 0 } } : {}),
+  ...(triumph ? { triumph: full(triumph) } : {}),
+  ...(runicPower ? { runicPower: full(runicPower) } : {}),
+  custom: custom.map(full),
 });

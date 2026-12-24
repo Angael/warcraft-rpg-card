@@ -12,6 +12,7 @@ import {
   type RenewalFacts,
   type RenewalRule,
   answerStep,
+  editedFields,
   renewalFacts,
 } from "@wrpg/campaign";
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
@@ -64,7 +65,6 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
   const cached = cache.get(character);
   if (cached) return cached;
   const { resources } = character;
-  const extraName = resources.other.max > 0 ? resources.other.name.trim() : "";
   const facts = renewalFacts(
     {
       resources: {
@@ -73,6 +73,8 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
         energy: resources.energy?.current,
         rage: resources.rage?.current,
         stamina: resources.stamina.current,
+        triumph: resources.triumph?.current,
+        runicPower: resources.runicPower?.current,
       },
     },
     {
@@ -82,7 +84,8 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
       stamina: resources.stamina.max,
       preparationPoints: resources.maxPreparationPoints,
       destinyPoints: resources.maxDestinyPoints,
-      ...(extraName ? { other: resources.other.max } : {}),
+      triumph: resources.triumph?.max,
+      runicPower: resources.runicPower?.max,
     },
     renewalIdsOf(character),
   ) as RenewalFacts;
@@ -93,7 +96,8 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
       energy: "Energia",
       rage: "Gniew",
       stamina: "Kondycja",
-      other: extraName || "Dodatkowy zasób",
+      triumph: "Triumf",
+      runicPower: "Moc Runiczna",
       destinyPoints: "Przeznaczenie",
       preparationPoints: "Przygotowanie",
     },
@@ -119,7 +123,7 @@ export const questionText = (
         : NOTHING;
     const { values } = answerStep(participant, facts, rule.id, yes);
     return (
-      Object.entries(values)
+      editedFields(values)
         .map(([key, value]) => {
           const field = key as PoolField;
           return `${pools[field]} +${value - (facts.current[field] ?? 0)}`;

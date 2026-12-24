@@ -33,3 +33,31 @@ it("opens, moves, closes and picks with keys", async () => {
   await waitFor(() => expect(window.location.pathname).toBe("/info"));
   expect(screen.queryByRole("menu")).toBeNull();
 });
+
+it("opens a row's own actions in a second menu on top", async () => {
+  seedSave(sali);
+  const user = await openApp("/wiki");
+  await user.click(await screen.findByLabelText("Menu postaci"));
+  const more = await screen.findByLabelText(/^Więcej: /);
+
+  await user.click(more);
+  const action = await screen.findByText("Eksportuj do JSON");
+  expect(screen.getAllByRole("menu")).toHaveLength(2);
+  expect(action.closest("[role=menu]")?.contains(more)).toBe(false);
+
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(screen.getAllByRole("menu")).toHaveLength(1));
+  await waitFor(() => expect(document.activeElement).toBe(more));
+
+  // Keyboard: → opens it on its first action, ← goes back.
+  await user.keyboard("{ArrowRight}");
+  await waitFor(() =>
+    expect(document.activeElement?.textContent).toBe("Eksportuj do JSON"),
+  );
+  await user.keyboard("{ArrowLeft}");
+  await waitFor(() => expect(screen.getAllByRole("menu")).toHaveLength(1));
+
+  await user.click(more);
+  await user.click(document.body);
+  await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+});

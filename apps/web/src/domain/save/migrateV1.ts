@@ -47,11 +47,12 @@ import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import { migrateV7ToV8 } from "./migrations/v7ToV8";
+import { migrateV8ToV10 } from "./migrations/v8ToV10";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV8,
+  type SaveV10,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -175,10 +176,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   );
   const pendingResourceRows: {
     item: MigrationReportItem;
-    resource: Exclude<
-      keyof ReturnType<typeof derive>["resources"],
-      "classResource"
-    >;
+    resource: keyof ReturnType<typeof derive>["resources"];
   }[] = [];
   for (const modifier of modifiers) {
     const item: MigrationReportItem = {
@@ -192,10 +190,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
       action: "keptAsModifier",
     };
     add(item);
-    if (
-      modifier.target.kind === "resourceMax" &&
-      modifier.target.resource !== "classResource"
-    )
+    if (modifier.target.kind === "resourceMax")
       pendingResourceRows.push({ item, resource: modifier.target.resource });
   }
 
@@ -246,7 +241,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
     const key = resource as keyof typeof legacy.resourceMax;
     const handbookTotal =
       key === "classResource"
-        ? handbook.resources.classResource.bonus.total
+        ? (handbook.resources.triumph?.bonus.total ?? 0)
         : key === "energy"
           ? // v1 had one class pool; the rules may count its points to Gniew.
             ((handbook.resources.energy ?? handbook.resources.rage)?.bonus
@@ -254,7 +249,10 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
           : handbook.resources[key].bonus.total;
     keep(
       `resourceMax:${key}`,
-      { kind: "resourceMax", resource: key },
+      {
+        kind: "resourceMax",
+        resource: key === "classResource" ? "triumph" : key,
+      },
       total,
       handbookTotal,
     );
@@ -460,14 +458,14 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV8;
+  save: SaveV10;
   character: Character;
   report: MigrationReportItem[];
 }
 
 /**
  * Migrates a v1 character (already through the v1 load path) to the latest
- * save: the v2 form first, then the v3, v4, v5, v6 and v7 migrations.
+ * save: the v2 form first, then the v3, v4, v5, v6, v7, v8 and v10 migrations.
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
@@ -545,13 +543,15 @@ export const migrateV1 = (
     talentIds: _talents,
     grantChoices: _choices,
     legacyDecisions: _legacy,
+    resources: { custom: _custom, ...resources },
     ...shared
   } = toSave(v2Character);
   const v2: SaveV2 = {
     ...shared,
     schemaVersion: SAVE_V2_VERSION,
     resources: {
-      ...shared.resources,
+      ...resources,
+      other: { ...v1.resources.other },
       energy: v1.resources.energy.current,
       energyName: v1.resources.energyName,
     },
@@ -568,7 +568,7 @@ export const migrateV1 = (
   ).save;
   const v6 = migrateV5ToV6(v5, now).save;
   const character = characterFromSave(
-    migrateV7ToV8(migrateV6ToV7(v6, now).save),
+    migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
   );
   return {
     save: toSave(character),

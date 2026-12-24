@@ -61,6 +61,8 @@ export interface EngineInputs {
   /** Handbook talents picked (one per talent level). */
   talentIds: string[];
   completedAlchemyQuestIds: string[];
+  /** Armour slots with something in them ("Głowa"). */
+  wornArmorSlots?: string[];
   /** The player's counters and marks of the other quests (domain/quests). */
   quests?: QuestRecords;
   /** What quests count besides the derived sheet. */
@@ -128,6 +130,9 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
     completedAlchemyQuestIds: [...character.alchemy.completedQuestIds],
+    wornArmorSlots: character.equipment.armor
+      .filter(({ name, armorValue }) => name.trim() || armorValue > 0)
+      .map(({ slot }) => slot),
     quests: character.quests ?? {},
     madness: character.madness,
     herbalismSpent: character.alchemy.herbalismPrepSpentTotal,

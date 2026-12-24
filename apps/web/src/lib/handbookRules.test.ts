@@ -68,6 +68,18 @@ describe("handbook tables and lists", () => {
     });
   });
 
+  it("gives every starter weapon from the tables its effect", () => {
+    const [choice] = CLASS_STARTER_KITS["class:wojownik"]!.choices;
+    const axe = choice!.options
+      .flatMap(({ items }) => items)
+      .find(({ name }) => name === "Topór jednoręczny");
+    expect(axe?.weapon?.notes).toBe(
+      tableRow("table:bronie_jednoreczne", "Topór jednoręczny")[
+        "Efekty dodatkowe"
+      ],
+    );
+  });
+
   it("limits skill ranks by character level", () => {
     const at = (level: number) =>
       (["battle", "basic", "advanced"] as const).map((category) =>

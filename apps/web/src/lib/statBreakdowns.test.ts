@@ -2,13 +2,15 @@
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
 import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
+import {
+  characterChargeDamage,
+  characterCourage,
+  characterMaxLoad,
+} from "@/domain/character/combatSummary";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import {
-  calculateChargeDamageBonus,
-  calculateCourage,
   calculateCriticalHitChance,
-  calculateEncumbrance,
   calculateShotRange,
   calculateThrowRange,
   calculateThrownWeaponRange,
@@ -23,9 +25,8 @@ const expectSameNumbers = (character: Character) => {
   useCharacterStore.setState({ character });
   const store = useCharacterStore.getState();
   const derived = deriveCharacter(store.character);
-  const { STR, STA, AGY, PER, SPT } = derived.characteristics;
+  const { STR, PER } = derived.characteristics;
   const athletics = getSkillRankByKey(derived.skillRanks, "skill:atletyka");
-  const { size } = character.physicalAttributes;
   const explained = statBreakdowns(store.character, derived);
   const results = Object.fromEntries(
     Object.entries(explained).map(([key, { result }]) => [key, result]),
@@ -33,7 +34,7 @@ const expectSameNumbers = (character: Character) => {
   const expected = {
     armor: store.getTotalArmor(),
     speed: store.getSpeed(),
-    courage: calculateCourage(character.experience.level, SPT.total),
+    courage: characterCourage(store.character),
     parry: store.getSkillChance("skill:parada"),
     dodge: store.getSkillChance("skill:unik"),
     focus: store.getSkillChance("skill:koncentracja"),
@@ -44,14 +45,9 @@ const expectSameNumbers = (character: Character) => {
     shotRange: calculateShotRange(PER.total),
     throwRange: calculateThrowRange(STR.total, athletics),
     thrownWeaponRange: calculateThrownWeaponRange(STR.total),
-    chargeDamage: calculateChargeDamageBonus(AGY.total, athletics),
+    chargeDamage: characterChargeDamage(store.character),
     criticalChance: calculateCriticalHitChance(PER.total),
-    load: calculateEncumbrance(
-      STR.total,
-      STA.total,
-      size === "Mały" || size === "Duży" ? size : "Średni",
-      athletics,
-    ),
+    load: characterMaxLoad(store.character),
   };
   expect(results).toMatchObject(
     Object.fromEntries(

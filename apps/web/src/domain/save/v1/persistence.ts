@@ -422,6 +422,7 @@ const normalizeV1Fields = (character: V1CharacterRecord): V1CharacterRecord => {
         normalizeResourceValue(character.resources.destinyPoints),
         normalizedMaxDestinyPoints,
       ),
+      custom: [],
       other: character.resources.other ?? { name: "", current: 0, max: 0 },
     },
     combatStats: {

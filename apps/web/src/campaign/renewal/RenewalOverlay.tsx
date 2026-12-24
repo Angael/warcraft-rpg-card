@@ -6,6 +6,7 @@
  * The text of the moment (the change on each bar, the reason) is in RenewalMarks, in the panels themselves.
  * Use in: the app shell, once (next to XpAward). Keep out: what changed (renewal.ts), when it shows and goes (renewalStore).
  */
+import { customPools } from "@/domain/character/extraPools";
 import { useCharacterStore } from "@/store/characterStore";
 import { type CSSProperties, useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -54,10 +55,10 @@ export function RenewalOverlay() {
   const shown = useRenewal();
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<{ id: number; scene: RenewalScene } | null>(null);
-  const otherName = useCharacterStore(
-    ({ character }) => character.resources.other.name,
+  const character = useCharacterStore((state) => state.character);
+  const names = Object.fromEntries(
+    customPools(character).map(({ field, label }) => [field, label]),
   );
-  const names = { other: otherName.trim() || "Zasób klasy" };
 
   // A new moment starts a scene, a merged part re-aims it; it goes when the moment does (after its fade).
   useLayoutEffect(() => {

@@ -171,11 +171,9 @@ export const renewalRule = (id: string) => byId.get(id);
 export const RAGE_ID = "ability:furia:gniew";
 export const HARPOON_ID = "ability:ksiega_harpunnika:zasoby_morz";
 export const RUNIC_ID = "ability:czarna_ksiega_smierci:moc_runiczna";
-export const TRIUMPH_ID = "ability:orez:triumf";
 /** Every handbook id the API asks about; the sheet reports those the character owns (`meta.renewalIds`). */
 export const RENEWAL_IDS: readonly string[] = [
   ...RENEWAL_RULES.map(({ id }) => id),
   RAGE_ID,
   HARPOON_ID,
-  TRIUMPH_ID,
 ].sort();

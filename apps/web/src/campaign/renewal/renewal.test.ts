@@ -25,7 +25,12 @@ describe("renewalOf", () => {
   it("lists the pools that changed, in sheet order, and skips pools one side lacks", () => {
     expect(
       renewalOf(
-        { stamina: pool(2), energy: pool(1), health: pool(5), other: pool(1) },
+        {
+          stamina: pool(2),
+          energy: pool(1),
+          health: pool(5),
+          triumph: pool(1),
+        },
         { stamina: pool(10), energy: pool(4), health: pool(5) },
         [{ kind: "turn" }, { kind: "turn" }],
       ),

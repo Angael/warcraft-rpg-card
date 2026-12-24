@@ -5,7 +5,7 @@
  * done: the sheet's numbers stay, and the player can take the mark back.
  */
 import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
-import { SAVE_VERSION, type SaveV7, type SaveV8 } from "../saveV2";
+import { SAVE_V8_VERSION, type SaveV7, type SaveV8 } from "../saveV2";
 
 const withOwnedQuests = (
   completed: readonly string[],
@@ -22,7 +22,7 @@ export const migrateV7ToV8 = (save: SaveV7): SaveV8 => {
   const isRage = /gniew/i.test(energyName);
   return {
     ...save,
-    schemaVersion: SAVE_VERSION,
+    schemaVersion: SAVE_V8_VERSION,
     alchemy: {
       ...save.alchemy,
       completedQuestIds: withOwnedQuests(

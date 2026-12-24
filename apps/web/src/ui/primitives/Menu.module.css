@@ -83,11 +83,6 @@
     color: var(--text);
     background: var(--bg-inset);
   }
-  .sub {
-    margin: 0 0 4px 22px;
-    padding-left: 8px;
-    border-left: 1px solid var(--border);
-  }
   .label {
     display: flex;
     align-items: center;

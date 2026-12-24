@@ -25,6 +25,8 @@ import {
   GRANT_RESOURCES,
   type Grant,
   STAT_GRANT_KINDS,
+  type SheetStat,
+  type SheetStatGrant,
   type SkillGrant,
   choiceKey,
   mentionKey,
@@ -818,7 +820,7 @@ const RESOURCE_WORDS: Record<string, RegExp> = {
   energy: /Energi/i,
   stamina: /Kondycj/i,
   preparationPoints: /Przygotowani/i,
-  classResource: /Triumf|Gniew|Furi|Ekscytacj/i,
+  triumph: /Triumf/i,
 };
 
 const DECREASE = /zmniejsz|spada|traci/i;
@@ -826,7 +828,7 @@ const ONE_WORD = /dodatkow|jednorazowo|jeden|jedn[ąa]/i;
 
 /** Whether `text` states `amount` as a standalone number with the right sign. */
 export const amountIn = (text: string, amount: number): boolean => {
-  const abs = Math.abs(amount);
+  const abs = String(Math.abs(amount)).replace(".", ",");
   const re = new RegExp(
     `(^|[^0-9/.,])([+\\-−]?)\\s?${abs}(?![0-9%/]|[.,][0-9])`,
     "g",
@@ -847,7 +849,7 @@ const clausesOf = (entry: HandbookEntry): string[] =>
     stripLinks(raw).split(/[.;\n]|\s[-–]\s|\|/),
   );
 const atomsOf = (clause: string): string[] =>
-  clause.split(/,|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
+  clause.split(/,(?!\d)|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
 
 /**
  * Whether the entry's text states a numeric grant: an atom of a clause (a comma, "lub", "i"
@@ -922,6 +924,43 @@ export const statStated = (
   });
 };
 
+const SHEET_STAT_WORDS: Record<SheetStat, RegExp> = {
+  courage: /Odwa[gd]/i,
+  chargeDamage: /Szarż/i,
+  maxLoad: /Obciążeni/i,
+};
+
+/** What is wrong with a `sheetStat` grant: its shape, or a part the text doesn't state. */
+const sheetStatProblem = (
+  entry: HandbookEntry,
+  grant: Record<string, unknown>,
+): string | undefined => {
+  const { stat, amount, per, atLeast, insteadOf } =
+    grant as unknown as SheetStatGrant;
+  const words = SHEET_STAT_WORDS[stat];
+  if (!words) return "unknown sheet stat";
+  if (amount === undefined && !per && !insteadOf)
+    return "needs an amount, `per` or `insteadOf`";
+  if (amount !== undefined && !nonZeroInt(amount))
+    return "amount must be a non-zero integer";
+  const clause = clausesOf(entry).filter((text) => words.test(text));
+  const stated =
+    (amount === undefined || clause.some((text) => amountIn(text, amount))) &&
+    (!per ||
+      clause.some((text) =>
+        text.includes(`1/${per.points} ${per.characteristic}`),
+      )) &&
+    (!atLeast ||
+      clause.some((text) =>
+        text.includes(`${atLeast.value} ${atLeast.characteristic}:`),
+      )) &&
+    (!insteadOf ||
+      clause.some((text) =>
+        [insteadOf.from, insteadOf.to].every((name) => text.includes(name)),
+      ));
+  return stated ? undefined : "no clause in the text states it";
+};
+
 const MAX_STAT_AMOUNT = 50;
 const nonZeroInt = (value: unknown): value is number =>
   Number.isInteger(value) &&
@@ -934,6 +973,10 @@ export const statGrantIssues = (
   entry: HandbookEntry,
 ): string[] => {
   const kind = String(grant.kind);
+  if (kind === "sheetStat") {
+    const problem = sheetStatProblem(entry, grant);
+    return problem ? [`${kind} ${JSON.stringify(grant)}: ${problem}`] : [];
+  }
   const label = `${kind} ${JSON.stringify({ ...grant, kind: undefined })}`;
   const shape = (): string | undefined => {
     switch (kind) {
@@ -953,6 +996,10 @@ export const statGrantIssues = (
         return positiveInt(grant.amount)
           ? undefined
           : "amount must be positive";
+      case "armor":
+        return nonZeroInt(Number(grant.amount) * 2)
+          ? undefined
+          : "amount must be a non-zero whole or half number";
       case "resourceMax":
         if (
           !(GRANT_RESOURCES as readonly string[]).includes(
@@ -991,6 +1038,13 @@ export const statGrantIssues = (
   };
   const problem = shape();
   if (problem) return [`${label}: ${problem}`];
+  if (
+    grant.perLevels !== undefined &&
+    !clausesOf(entry).some((clause) =>
+      clause.includes(`${grant.amount}+1/${grant.perLevels} poziomu`),
+    )
+  )
+    return [`${label}: no clause in the text states its growth with levels`];
   if (!statStated(entry, grant))
     return [`${label}: no clause in the text states it`];
   return [];

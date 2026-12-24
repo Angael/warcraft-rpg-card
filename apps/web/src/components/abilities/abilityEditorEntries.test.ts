@@ -51,6 +51,25 @@ describe("ability editor entries", () => {
     });
   });
 
+  it("shows an offered ability's chance with the bonuses it will have once bought", () => {
+    const character = createMockCharacter();
+    character.experience.level = 10;
+    const derived = deriveCharacter({
+      ...character,
+      talentIds: ["talent:wojownik:10:specjalizacja_orez"],
+    });
+    const sections = buildAbilityBook(
+      abilityBookInputOf(character, derived, 5),
+    );
+    const entries = buildEditorGroups(sections, [], derived).flatMap(
+      (group) => group.entries,
+    );
+    const bonusesOf = (key: string) =>
+      entries.find((entry) => entry.key === key)?.chanceBonuses;
+    expect(bonusesOf("ability:orez:egzekucja")).toMatchObject([{ amount: 5 }]);
+    expect(bonusesOf("ability:furia:kulturystyka")).toEqual([]);
+  });
+
   it("says what took an ability away, owned or not", () => {
     const character = createMockCharacter();
     const derived = deriveCharacter(character);

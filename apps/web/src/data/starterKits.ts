@@ -53,9 +53,11 @@ const weapon = (
   weight: number,
   count = 1,
   notes = "",
+  /** The weapon's own effect, too long for the wizard's list. */
+  effects = notes,
 ): StarterKitItem => ({
   ...item(name, count, notes, weight),
-  weapon: { name, type, damage, hitModifier: 0, count, weight, notes },
+  weapon: { name, type, damage, hitModifier: 0, count, weight, notes: effects },
 });
 
 const WEAPON_TABLES = {
@@ -69,7 +71,7 @@ const WEAPON_TABLES = {
   rangedTwoHanded: { id: "table:bronie_zasiegowa_dwureczna_2", type: "ranged" },
 } as const;
 
-/** A weapon with the damage and weight of its handbook row (`row`: the row's name when the kit's differs). */
+/** A weapon with the damage, weight and effect of its handbook row (`row`: the row's name when the kit's differs). */
 const tableWeapon = (
   table: keyof typeof WEAPON_TABLES,
   name: string,
@@ -85,6 +87,7 @@ const tableWeapon = (
     ruleNumber(stats.Waga),
     count,
     notes,
+    stats["Efekty dodatkowe"]?.trim() || notes,
   );
 };
 

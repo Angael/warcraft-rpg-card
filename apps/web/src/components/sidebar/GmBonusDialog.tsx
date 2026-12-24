@@ -1,20 +1,22 @@
 /**
  * Why: resource maxima come from the rules; the only thing a player writes down is a bonus the GM gave.
- * Shows each maximum from the rules (read-only), its bonus and the result, plus the custom extra resource.
+ * Shows each maximum from the rules (read-only), its bonus and the result, plus the player's
+ * own resources: a list of names and maxima the rules know nothing about.
  * Use in: SidebarResourcesPanel. Mount it only while open: drafts start from the character.
  * Keep out: typed-in maxima, modifier bookkeeping (domain/character/mutations/modifiers.ts).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import {
   type GmBonusResource,
-  isCustomOtherResource,
   resourceMaxBonus,
   setResourceMaxBonus,
 } from "@/domain/character/mutations";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
-import { Button, Group, Stack, Switch, Text, TextInput } from "@/ui";
+import { Button, Group, IconButton, Stack, Text, TextInput } from "@/ui";
+import type { CustomResource } from "@wrpg/campaign";
+import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import classes from "./GmBonusDialog.module.css";
 
@@ -23,8 +25,23 @@ const RESOURCES: GmBonusResource[] = [
   "energy",
   "rage",
   "stamina",
+  "triumph",
+  "runicPower",
   "destinyPoints",
 ];
+
+/** One of the player's own resources while it is being edited: the maximum as typed. */
+interface CustomDraft extends Omit<CustomResource, "max"> {
+  max: string;
+}
+
+const savedCustom = (drafts: readonly CustomDraft[]): CustomResource[] =>
+  drafts.flatMap(({ id, name, current, max: typed }) => {
+    const max = Math.floor(Number(typed) || 0);
+    return name.trim() && max > 0
+      ? [{ id, name: name.trim(), max, current: Math.min(current, max) }]
+      : [];
+  });
 
 const withBonuses = (
   character: Character,
@@ -49,13 +66,18 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
       ) as Record<GmBonusResource, string>,
   );
 
-  const { other } = character.resources;
-  const otherIsCustom = isCustomOtherResource(character);
-  const [customEnabled, setCustomEnabled] = useState(otherIsCustom);
-  const [customName, setCustomName] = useState(otherIsCustom ? other.name : "");
-  const [customMax, setCustomMax] = useState(
-    otherIsCustom ? String(other.max) : "",
+  const [custom, setCustom] = useState<CustomDraft[]>(() =>
+    character.resources.custom.map((resource) => ({
+      ...resource,
+      max: String(resource.max),
+    })),
   );
+  const editCustom = (id: string, change: Partial<CustomDraft>) =>
+    setCustom((drafts) =>
+      drafts.map((draft) =>
+        draft.id === id ? { ...draft, ...change } : draft,
+      ),
+    );
 
   const edited = withBonuses(character, (resource) =>
     Number(bonuses[resource]),
@@ -63,7 +85,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const fromRules = deriveCharacter(withBonuses(character, () => 0)).resources;
   const result = deriveCharacter(edited).resources;
 
-  // Energia and Gniew only for a character that has them.
+  // Class resources only for a character that has them.
   const rows = RESOURCES.flatMap((resource) => {
     const rules = fromRules[resource];
     const total = result[resource];
@@ -77,25 +99,15 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
     energy: "Energia",
     rage: "Gniew",
     stamina: "Kondycja",
+    triumph: "Triumf",
+    runicPower: "Moc Runiczna",
     destinyPoints: "Przeznaczenie",
   };
 
   const save = () => {
-    const name = customName.trim();
-    const max = Math.max(0, Math.floor(Number(customMax) || 0));
-    let nextOther = other;
-    if (customEnabled && name && max > 0) {
-      nextOther = {
-        name,
-        max,
-        current: otherIsCustom ? Math.min(other.current, max) : 0,
-      };
-    } else if (otherIsCustom) {
-      nextOther = { name: "", current: 0, max: 0 };
-    }
     replaceCharacter({
       ...edited,
-      resources: { ...edited.resources, other: nextOther },
+      resources: { ...edited.resources, custom: savedCustom(custom) },
     });
     onClose();
   };
@@ -142,29 +154,56 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
         ))}
       </Stack>
 
-      <Switch
-        label="Własny dodatkowy zasób"
-        checked={customEnabled}
-        onChange={(event) => setCustomEnabled(event.target.checked)}
-      />
-      {customEnabled ? (
-        <div className={classes.other}>
-          <TextInput
-            label="Nazwa"
-            value={customName}
-            onChange={(event) => setCustomName(event.target.value)}
-          />
-          <TextInput
-            label="Maks"
-            type="number"
-            inputMode="numeric"
-            min={1}
-            step={1}
-            value={customMax}
-            onChange={(event) => setCustomMax(event.target.value)}
-          />
-        </div>
-      ) : null}
+      <Stack gap="xs">
+        <Text weight="semibold">Własne zasoby</Text>
+        <Text size="xs" color="muted">
+          Ładunki i liczniki, których aplikacja nie zna, np. „Determinacja”.
+          Zmieniasz je samodzielnie na pasku.
+        </Text>
+        {custom.map(({ id, name, max }, index) => (
+          <div key={id} className={classes.custom}>
+            <TextInput
+              aria-label={`Nazwa zasobu ${index + 1}`}
+              placeholder="Nazwa"
+              value={name}
+              onChange={(event) => editCustom(id, { name: event.target.value })}
+            />
+            <TextInput
+              aria-label={`Maksimum zasobu ${index + 1}`}
+              placeholder="Maks."
+              type="number"
+              inputMode="numeric"
+              min={1}
+              step={1}
+              value={max}
+              onChange={(event) => editCustom(id, { max: event.target.value })}
+            />
+            <IconButton
+              variant="subtle"
+              tone="danger"
+              tooltip="Usuń zasób"
+              onClick={() =>
+                setCustom((drafts) => drafts.filter((draft) => draft.id !== id))
+              }
+            >
+              <Trash2 size={16} />
+            </IconButton>
+          </div>
+        ))}
+        <Button
+          variant="default"
+          size="sm"
+          leftSection={<Plus size={14} />}
+          onClick={() =>
+            setCustom((drafts) => [
+              ...drafts,
+              { id: Date.now().toString(36), name: "", current: 0, max: "" },
+            ])
+          }
+        >
+          Dodaj zasób
+        </Button>
+      </Stack>
 
       <Group justify="flex-end" gap="sm">
         <Button variant="default" onClick={onClose}>
@@ -176,7 +215,12 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   );
 
   return (
-    <ResponsiveDialog opened onClose={onClose} title="Bonusy od MG" size="sm">
+    <ResponsiveDialog
+      opened
+      onClose={onClose}
+      title="Bonusy od MG i własne zasoby"
+      size="sm"
+    >
       {body}
     </ResponsiveDialog>
   );

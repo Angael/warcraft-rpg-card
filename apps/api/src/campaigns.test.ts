@@ -246,7 +246,7 @@ test("turns renew the next character's energy up to its cap and reapply it to st
   const save = {
     character: {
       name: "Dalinar",
-      schemaVersion: 8,
+      schemaVersion: 10,
       resources: { health: 9, energy: 2 },
     },
     meta: {
@@ -382,7 +382,7 @@ test("the GM passes time to renew resources with limits, reset rage and refill d
   expect(
     (
       await ala.request(slot, "PUT", {
-        character: { name: "Sali", schemaVersion: 8, resources },
+        character: { name: "Sali", schemaVersion: 10, resources },
         meta: { limits },
       })
     ).status,
@@ -446,7 +446,7 @@ test("the GM edits a stored resource and only the owner receives its revisions",
   const before = {
     character: {
       name: "Sali",
-      schemaVersion: 8,
+      schemaVersion: 10,
       resources: { health: 9, energy: 7 },
     },
     meta: { savedAt, saveHash: "old" },
@@ -533,7 +533,7 @@ test("the GM awards XP: it adds to what waits in the save, and only the GM may",
   const save = {
     character: {
       name: "Sali",
-      schemaVersion: 8,
+      schemaVersion: 10,
       resources: { health: 9 },
       experience: { level: 2, currentXP: 10, sessionRawXP: 0 },
     },
@@ -581,7 +581,7 @@ test("player and admin saves only lose fields changed by newer GM revisions", as
   const slot = "characters/sali";
   const save = (health: number, stamina: number, gmRev?: number) => ({
     character: {
-      schemaVersion: 8,
+      schemaVersion: 10,
       name: "Sali",
       scratchNotes: "player edit",
       resources: { health, energy: 15, stamina },
@@ -643,7 +643,7 @@ test("PUT keeps the original bytes for a save outside campaigns", async () => {
   const { headers } = await user("ala", "solo");
   const url = "/api/characters/solo";
   const data =
-    '{ "character": { "schemaVersion": 8, "resources": { "health": 10 } }, "meta": { "saveHash": "as sent" } }\n';
+    '{ "character": { "schemaVersion": 10, "resources": { "health": 10 } }, "meta": { "saveHash": "as sent" } }\n';
   expect(
     (await app.request(url, { method: "PUT", headers, body: data })).status,
   ).toBe(204);
@@ -738,7 +738,7 @@ test("the app counts a character's own rules and answers on its save, each turn 
     renewalIds: string[],
   ) =>
     player.request(`characters/${slug}`, "PUT", {
-      character: { name: slug, schemaVersion: 8, resources },
+      character: { name: slug, schemaVersion: 10, resources },
       meta: {
         limits: {
           health: 20,
@@ -804,17 +804,18 @@ test("the app counts a character's own rules and answers on its save, each turn 
   expect(after?.renewal).toEqual({ answers: { [apetyt]: true } });
 });
 
-test("both pools of a character renew on its save, and the GM edits each", async () => {
+test("the pools of a character renew on its save, and the GM edits each, the player's own too", async () => {
   const { gm, ala, sali, dalinar, id } = await table();
   await ala.request("characters/sali", "PUT", {
     character: {
       name: "Sali",
-      schemaVersion: 8,
+      schemaVersion: 10,
       resources: {
         health: 9,
         energy: 2,
         rage: 0,
-        other: { name: "Triumf", current: 1 },
+        triumph: 1,
+        custom: [{ id: "a", name: "Ładunki", current: 2, max: 5 }],
       },
     },
     meta: {
@@ -824,41 +825,43 @@ test("both pools of a character renew on its save, and the GM edits each", async
         rage: 10,
         stamina: 9,
         preparationPoints: 2,
-        other: 3,
+        triumph: 3,
       },
-      renewalIds: ["ability:furia:gniew", "ability:orez:triumf"],
+      renewalIds: ["ability:furia:gniew"],
     },
   });
   const pools = async () => {
     const { character } = (await (
       await ala.request("characters/sali")
     ).json()) as ResourceSaveResponse;
-    const { energy, rage, other } = character.resources as Record<
+    const { energy, rage, triumph, custom } = character.resources as Record<
       string,
       unknown
     >;
-    return { energy, rage, other };
+    return { energy, rage, triumph, custom };
   };
-  const other = { name: "Triumf", current: 1 };
+  const charges = { id: "a", name: "Ładunki", current: 2, max: 5 };
+  const rest = { triumph: 1, custom: [charges] };
 
   await gm.act(id, { type: "startCombat" });
   await gm.act(id, { type: "setTurn", participantId: dalinar });
   await gm.act(id, { type: "setTurn", participantId: sali });
-  expect(await pools()).toEqual({ energy: 3, rage: 1, other });
+  expect(await pools()).toEqual({ energy: 3, rage: 1, ...rest });
 
   expect(
     (
       await gm.request(
         `campaigns/${id}/characters/${sali}/resources`,
         "PATCH",
-        { energy: 5 },
+        { energy: 5, triumph: 2, "custom:a": 4 },
       )
     ).status,
   ).toBe(200);
-  expect(await pools()).toEqual({ energy: 5, rage: 1, other });
+  const edited = { triumph: 2, custom: [{ ...charges, current: 4 }] };
+  expect(await pools()).toEqual({ energy: 5, rage: 1, ...edited });
 
   await gm.act(id, { type: "endCombat" });
-  expect(await pools()).toEqual({ energy: 5, rage: 0, other });
+  expect(await pools()).toEqual({ energy: 5, rage: 0, ...edited });
 });
 
 const ENERGY_LIMITS = {

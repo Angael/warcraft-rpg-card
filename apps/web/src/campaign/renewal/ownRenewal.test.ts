@@ -41,11 +41,12 @@ describe("sheetRenewalOf", () => {
         ]),
       );
     const { facts, names } = knight();
-    expect(facts.extra).toBe("runic");
-    expect(facts.limits?.other).toBe(6);
-    expect(names.other).toBe("Moc Runiczna");
+    expect(facts.current.runicPower).toBe(6);
+    expect(facts.limits?.runicPower).toBe(6);
+    expect(names.runicPower).toBe("Moc Runiczna");
     expect(
-      knight("ability:czarna_ksiega_smierci:runy_smierci").facts.limits?.other,
+      knight("ability:czarna_ksiega_smierci:runy_smierci").facts.limits
+        ?.runicPower,
     ).toBe(10);
   });
 

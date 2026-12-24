@@ -431,6 +431,7 @@ const data: ClassFile = {
           level: 25,
           activation: "pasywna",
           grants: [
+            { kind: "sheetStat", stat: "courage", amount: 30 },
             {
               kind: "resourceMax",
               resource: "health",
