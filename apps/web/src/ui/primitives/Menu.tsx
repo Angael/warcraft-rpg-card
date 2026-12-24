@@ -2,13 +2,15 @@
  * Why: a dropdown of actions under a button. Click, Enter or ↓ opens it; arrows, Home/End and the first letters move
  * between items; Esc, Tab or a press outside closes it and gives focus back to the trigger.
  * Use in: a handful of rare actions behind one trigger (character switcher). Group them with MenuLabel/MenuDivider.
- * A row's own rare actions fold behind a "⋯" (MenuRow + MenuItemMore) and open under it, indented (MenuSub).
+ * A row's own rare actions fold behind a "⋯" (MenuRow + MenuItemMore), which opens them as a second menu on top.
  * Keep out: forms and editors (Popover), picking a value (Select), hints (Tooltip).
  */
 import {
   FloatingFocusManager,
   FloatingList,
+  FloatingNode,
   FloatingPortal,
+  FloatingTree,
   type Placement,
   type UseInteractionsReturn,
   autoUpdate,
@@ -19,9 +21,11 @@ import {
   useClick,
   useDismiss,
   useFloating,
+  useFloatingNodeId,
   useInteractions,
   useListItem,
   useListNavigation,
+  useMergeRefs,
   useRole,
   useTypeahead,
 } from "@floating-ui/react";
@@ -29,9 +33,11 @@ import { MoreHorizontal } from "lucide-react";
 import {
   type ReactElement,
   type ReactNode,
+  type Ref,
   cloneElement,
   createContext,
   useContext,
+  useEffect,
   useRef,
   useState,
 } from "react";
@@ -41,7 +47,10 @@ import { cx } from "./styleProps";
 type MenuContextValue = {
   activeIndex: number | null;
   getItemProps: UseInteractionsReturn["getItemProps"];
+  /** Closes this menu and the ones it was opened from. */
   close: () => void;
+  /** A "⋯" menu on top reports here, so hovering the rows under it does not take its focus. */
+  setSubmenuOpened: (opened: boolean) => void;
 };
 const MenuContext = createContext<MenuContextValue | null>(null);
 
@@ -59,7 +68,19 @@ export type MenuProps = {
   children: ReactNode;
 };
 
-export function Menu({
+export function Menu(props: MenuProps) {
+  const parent = useContext(MenuContext);
+  // The tree tells the outer menu that a press or focus in the "⋯" menu is not outside it.
+  return parent ? (
+    <MenuLayer {...props} />
+  ) : (
+    <FloatingTree>
+      <MenuLayer {...props} />
+    </FloatingTree>
+  );
+}
+
+function MenuLayer({
   opened,
   onChange,
   trigger,
@@ -68,11 +89,15 @@ export function Menu({
   offset = 8,
   children,
 }: MenuProps) {
+  const parent = useContext(MenuContext);
+  const nodeId = useFloatingNodeId();
+  const [submenuOpened, setSubmenuOpened] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const elementsRef = useRef<(HTMLElement | null)[]>([]);
   const labelsRef = useRef<(string | null)[]>([]);
 
   const { refs, floatingStyles, context } = useFloating({
+    nodeId,
     open: opened,
     onOpenChange: onChange,
     placement,
@@ -100,6 +125,8 @@ export function Menu({
         activeIndex,
         onNavigate: setActiveIndex,
         loop: true,
+        nested: parent !== null,
+        focusItemOnHover: !submenuOpened,
       }),
       useTypeahead(context, {
         listRef: labelsRef,
@@ -109,13 +136,19 @@ export function Menu({
     ],
   );
 
+  const triggerProps = (trigger as ReactElement<Record<string, unknown>>).props;
+  const triggerRef = useMergeRefs([
+    refs.setReference,
+    triggerProps.ref as Ref<Element> | undefined,
+  ]);
+
   return (
-    <>
+    <FloatingNode id={nodeId}>
       {cloneElement(
         trigger as ReactElement<Record<string, unknown>>,
         getReferenceProps({
-          ref: refs.setReference,
-          ...(trigger as ReactElement<Record<string, unknown>>).props,
+          ...triggerProps,
+          ref: triggerRef,
         } as Record<string, unknown>),
       )}
       {opened ? (
@@ -134,7 +167,11 @@ export function Menu({
                 value={{
                   activeIndex,
                   getItemProps,
-                  close: () => onChange(false),
+                  close: () => {
+                    onChange(false);
+                    parent?.close();
+                  },
+                  setSubmenuOpened,
                 }}
               >
                 <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
@@ -145,7 +182,7 @@ export function Menu({
           </FloatingFocusManager>
         </FloatingPortal>
       ) : null}
-    </>
+    </FloatingNode>
   );
 }
 
@@ -198,41 +235,50 @@ export function MenuRow({ children }: { children: ReactNode }) {
   return <div className={s.row}>{children}</div>;
 }
 
-/** The "⋯" of a MenuRow: shows or hides that row's MenuSub. The menu stays open. */
+/** The "⋯" of a MenuRow: opens that row's own actions in a menu on top; the menu below stays open. */
 export function MenuItemMore({
   label,
-  expanded,
-  onToggle,
+  children,
 }: {
   /** Accessible name, e.g. "Więcej: Thrall". */
   label: string;
-  expanded: boolean;
-  onToggle: () => void;
+  /** MenuItem, MenuLabel, MenuDivider. */
+  children: ReactNode;
 }) {
   const menu = useContext(MenuContext);
   const { ref, index } = useListItem({ label: null });
+  const [opened, setOpened] = useState(false);
   if (!menu) throw new Error("MenuItemMore must be inside Menu");
+  const { setSubmenuOpened } = menu;
+  useEffect(() => {
+    if (!opened) return;
+    setSubmenuOpened(true);
+    // Also runs when the whole menu closes and takes this row with it.
+    return () => setSubmenuOpened(false);
+  }, [opened, setSubmenuOpened]);
   return (
-    <button
-      ref={ref}
-      type="button"
-      role="menuitem"
-      aria-label={label}
-      aria-expanded={expanded}
-      tabIndex={menu.activeIndex === index ? 0 : -1}
-      {...menu.getItemProps({
-        className: cx(s.item, s.more),
-        onClick: onToggle,
-      })}
+    <Menu
+      opened={opened}
+      onChange={setOpened}
+      placement="bottom-end"
+      offset={4}
+      width={200}
+      trigger={
+        <button
+          ref={ref}
+          type="button"
+          role="menuitem"
+          aria-label={label}
+          tabIndex={menu.activeIndex === index ? 0 : -1}
+          {...menu.getItemProps({ className: cx(s.item, s.more) })}
+        >
+          <MoreHorizontal size={16} aria-hidden />
+        </button>
+      }
     >
-      <MoreHorizontal size={16} aria-hidden />
-    </button>
+      {children}
+    </Menu>
   );
-}
-
-/** The actions a MenuItemMore opens, indented under their row. */
-export function MenuSub({ children }: { children: ReactNode }) {
-  return <div className={s.sub}>{children}</div>;
 }
 
 /** Names the items below it, or states a fact about them (the signed-in account). */
