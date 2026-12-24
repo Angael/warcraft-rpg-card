@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 747,
       },
     ],
-    text: "### Słudzy Tytanicznego Opiekuna\n\nKamienni Tol’virowie powstali w Kuźni Woli jako jedna z ras służących tytanom. Ruszyli z opiekunem Ra na południe z zadaniem strzeżenia Kuźni Stworzenia, gdzie z biegiem lat, zaadaptowali się do pustynnych warunków i stworzyli swoją własną kulturę. Część Tol’virów z upływem mileniów dotknięta została klątwą ciała. Dlatego też, Tol’viry z klanu Neferset sprzymierzyły się ze Śmiercioskrzydłym, który obiecał przywrócić ich kamienne ciała. W odpowiedzi, organiczny klan Ramkahen rozgromił ich za zbrodnie przeciw tytanom. Chociaż Opiekun Ra zapadł w głęboki stupor, pozostają mu wierni, czekając na jego powrót. Czczą słońce, przewodzeni przez kolejne generacje faraonów i kapłanów słońca, zwalczając przeciwników sił porządku.",
+    text: "### Słudzy Tytanicznego Opiekuna\n\nKamienni Tol’virowie powstali w Kuźni Woli jako jedna z ras służących tytanom. Ruszyli z opiekunem Ra na południe z zadaniem strzeżenia Kuźni Stworzenia, gdzie z biegiem lat, zaadaptowali się do pustynnych warunków i stworzyli swoją własną kulturę.\n\nCzęść Tol’virów z upływem mileniów dotknięta została klątwą ciała. Dlatego też, Tol’viry z klanu Neferset sprzymierzyły się ze Śmiercioskrzydłym, który obiecał przywrócić ich kamienne ciała. W odpowiedzi, organiczny klan Ramkahen rozgromił ich za zbrodnie przeciw tytanom.\n\nChociaż Opiekun Ra zapadł w głęboki stupor, pozostają mu wierni, czekając na jego powrót. Czczą słońce, przewodzeni przez kolejne generacje faraonów i kapłanów słońca, zwalczając przeciwników sił porządku.",
     fields: {
       Rozmiar: "duży [2,1-2,7 m]",
       Języki: "wspólny, tytaniczny",

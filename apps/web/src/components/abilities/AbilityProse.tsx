@@ -39,34 +39,34 @@ export function AbilityProse({
       renderText={renderRuleText}
     />
   );
+  const blocks = (value: string) =>
+    parseProse(value).map((block, i) => {
+      if (block.kind === "heading")
+        return (
+          <h5 key={i} className={s.heading}>
+            {block.text}
+          </h5>
+        );
+      if (block.kind === "paragraph")
+        return (
+          <p key={i} className={s.paragraph}>
+            {rule(block.text)}
+          </p>
+        );
+      const items = block.items.map((item, j) => <li key={j}>{rule(item)}</li>);
+      return block.ordered ? (
+        <ol key={i} className={s.list} start={block.start}>
+          {items}
+        </ol>
+      ) : (
+        <ul key={i} className={s.list}>
+          {items}
+        </ul>
+      );
+    });
   return (
     <div className={cx(s.prose, className)}>
-      {parseProse(text).map((block, i) => {
-        if (block.kind === "heading")
-          return (
-            <h5 key={i} className={s.heading}>
-              {block.text}
-            </h5>
-          );
-        if (block.kind === "paragraph")
-          return (
-            <p key={i} className={s.paragraph}>
-              {rule(block.text)}
-            </p>
-          );
-        const items = block.items.map((item, j) => (
-          <li key={j}>{rule(item)}</li>
-        ));
-        return block.ordered ? (
-          <ol key={i} className={s.list} start={block.start}>
-            {items}
-          </ol>
-        ) : (
-          <ul key={i} className={s.list}>
-            {items}
-          </ul>
-        );
-      })}
+      {blocks(text)}
       {tables.map((table) => (
         <Table key={table.name} density="compact" aria-label={table.name}>
           <thead>
@@ -81,7 +81,11 @@ export function AbilityProse({
               <tr key={i}>
                 {row.map((cell, j) => (
                   <td key={j} className={j === 0 ? s.rowName : undefined}>
-                    {rule(cell)}
+                    {cell.includes("\n") ? (
+                      <div className={s.prose}>{blocks(cell)}</div>
+                    ) : (
+                      rule(cell)
+                    )}
                   </td>
                 ))}
               </tr>

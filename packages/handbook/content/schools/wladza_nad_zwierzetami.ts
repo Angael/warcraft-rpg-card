@@ -16,7 +16,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Zwierzęcy Towarzysz",
       page: 278,
-      text: "Pasywna: Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy. Można wybrać jednego z trzech podstawowych typów towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające (do ustalenia z Mistrzem Gry). Gdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza.\n\nAktywna: Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego]. Typ nowego towarzysza [ofensywny, defensywny, przebiegły] określa Mistrz Gry.",
+      text: "Pasywna: Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy.\n\nMożna wybrać jednego z trzech podstawowych typów towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające (do ustalenia z Mistrzem Gry).\n\nGdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza.\n\nAktywna: Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego]. Typ nowego towarzysza [ofensywny, defensywny, przebiegły] określa Mistrz Gry.",
       circle: 1,
       activation: "pasywna/aktywna",
       fields: {
@@ -162,7 +162,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Skoordynowany atak",
       page: 279,
-      text: "Ty i twój towarzysz razem atakujecie cel, zadając mu obrażenia. Cel musi być w zasięgu ataku/strzału podstawowego zarówno Łowcy jak i Towarzysza. Zdolność może zadawać obrażenia krytyczne, jednak zamiast zadawać 150% obrażeń, jej obrażenia rosną o 1d4+1. Zdolności można użyć nie częściej niż raz na 4 tury. Każde trafienie ataku/strzału podst. twojego Towarzysza (osiągnięto sukces na trafienie, niezależnie od [[reakcji|keyword:reakcja_2]] celu) zmniejsza koszt Energii zdolności o 1.",
+      text: "Ty i twój towarzysz razem atakujecie cel, zadając mu obrażenia. Cel musi być w zasięgu ataku/strzału podstawowego zarówno Łowcy jak i Towarzysza.\n\nZdolność może zadawać obrażenia krytyczne, jednak zamiast zadawać 150% obrażeń, jej obrażenia rosną o 1d4+1. Zdolności można użyć nie częściej niż raz na 4 tury. Każde trafienie ataku/strzału podst. twojego Towarzysza (osiągnięto sukces na trafienie, niezależnie od [[reakcji|keyword:reakcja_2]] celu) zmniejsza koszt Energii zdolności o 1.",
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -199,7 +199,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Drapieżnik doskonały",
       page: 279,
-      text: "Zwiększa zasięg ruchu towarzysza o +1/+1/+1, jak również zapewnia dodatkowy bonus w zależności od typu:\n\n- Ofensywny – +3% szansy na trafienie krytyczne (Towarzysza i Łowcy);\n- Defensywny – +1 punkt pancerza;\n- Przebiegły – +1 dodatkową [[reakcję|keyword:reakcja_2]] na turę.\n\n### Awanse (4)\n\nZwiększa Maksymalne Życie Towarzysza o +8.\n\n### Awanse (8)\n\nZapewnia Towarzyszowi +5 do szansy na sukces ataku/strzału podstawowego. Zwiększa obrażenia ataku/strzału podstawowego Towarzysza o +1.\n\n### Awanse (12)\n\nZapewnia Towarzyszowi dodatkowy bonus zależny od jego typu:\n\n- Ofensywny – zwiększa obrażenia ataku podstawowego o 1d4-1;\n- Defensywny – zapewnia dodatkowo +1 Pancerza, +5 do szansy na „Paradę”, jak również +4 Życia;\n- Przebiegły – zwiększa obrażenia „Trujących Ataków” do 4 punktów obrażeń na turę, jak również\n\nsprawia, że akcja „Bieg” wzmocniona „Zmianą Pozycji” nie generuje ataków okazji.",
+      text: "Zwiększa zasięg ruchu towarzysza o +1/+1/+1, jak również zapewnia dodatkowy bonus w zależności od typu:\n\n- Ofensywny – +3% szansy na trafienie krytyczne (Towarzysza i Łowcy);\n- Defensywny – +1 punkt pancerza;\n- Przebiegły – +1 dodatkową [[reakcję|keyword:reakcja_2]] na turę.\n\n### Awanse (4)\n\nZwiększa Maksymalne Życie Towarzysza o +8.\n\n### Awanse (8)\n\nZapewnia Towarzyszowi +5 do szansy na sukces ataku/strzału podstawowego. Zwiększa obrażenia ataku/strzału podstawowego Towarzysza o +1.\n\n### Awanse (12)\n\nZapewnia Towarzyszowi dodatkowy bonus zależny od jego typu:\n\n- Ofensywny – zwiększa obrażenia ataku podstawowego o 1d4-1;\n- Defensywny – zapewnia dodatkowo +1 Pancerza, +5 do szansy na „Paradę”, jak również +4 Życia;\n- Przebiegły – zwiększa obrażenia „Trujących Ataków” do 4 punktów obrażeń na turę, jak również sprawia, że akcja „Bieg” wzmocniona „Zmianą Pozycji” nie generuje ataków okazji.",
       circle: 3,
       activation: "pasywna",
       puCost: 4,
@@ -298,7 +298,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Sztuczka",
       page: 280,
-      text: "Twój towarzysz może wykonać nagłą sztuczkę w czasie walki. Można użyć zdolności na poniższe sposoby:\n\n- Towarzysz może przeturlać się o 3 j. Jeśli wykonano z sukcesem, towarzysz odzyskuje 0,5 tury.\n\nGeneruje ataki Okazji.\n\n- Towarzysz może przemieścić się za istotę, z którą jest w zwarciu. Kolejny atak/strzał podstawowy\n\nktóry Towarzysz wyprowadzi w cel za który się przemieścił, będzie niemożliwy do zniweczenia [[reakcją|keyword:reakcja_2]].\n\n- Towarzysz może zamienić się z chętnym sojusznikiem [mogącym się przemieścić] w odległości do 2 j.\n\nmiejscami. Nie generuje Ataków Okazji Sztuczki można użyć raz na 3 tury. Nie można użyć, kiedy Łowca jest nieprzytomny.",
+      text: "Twój towarzysz może wykonać nagłą sztuczkę w czasie walki. Można użyć zdolności na poniższe sposoby:\n- Towarzysz może przeturlać się o 3 j. Jeśli wykonano z sukcesem, towarzysz odzyskuje 0,5 tury. Generuje ataki Okazji.\n- Towarzysz może przemieścić się za istotę, z którą jest w zwarciu. Kolejny atak/strzał podstawowy który Towarzysz wyprowadzi w cel za który się przemieścił, będzie niemożliwy do zniweczenia [[reakcją|keyword:reakcja_2]].\n- Towarzysz może zamienić się z chętnym sojusznikiem [mogącym się przemieścić] w odległości do 2 j. miejscami. Nie generuje Ataków Okazji.\n\nSztuczki można użyć raz na 3 tury. Nie można użyć, kiedy Łowca jest nieprzytomny.",
       circle: 3,
       activation: "pasywna",
       fields: {

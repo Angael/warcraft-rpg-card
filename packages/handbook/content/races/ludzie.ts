@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 730,
       },
     ],
-    text: "Ludzie są jedną z najmłodszych ras zamieszkujących Azeroth, jednak w niedługim czasie stali się też jedną z najbardziej liczebnych. Mimo krótszej długości życia niż większość innych ras, udało im się zbudować siedem potężnych państw (Stormwind, Lordaeron, Stromgard, Gilneas, Alterac, Kul’Tiras i Dalaran) i zdominować Wschodnie Królestwa. W ostatnich dziesięcioleciach wiele z tych królestw napotkał jednak koniec: czy to z winy straszliwych najeźdźców czy zdrady i intryg. Obecnie, jedynie Stormwind, Kul’Tiras i Dalaran zachowały część swojej dawnej potęgi.\n\n### Kościół Świętego Światła\nLudzie czczą Świętą Światłość – siłę dobra i szlachetności, która przepływa przez cały świat. Jej wyznawcy pragną stworzyć świat pełen honoru i sprawiedliwości. Kapłani są przewodnikami i wsparciem dla swoich społeczności. Legendy głoszą, że starożytna mądrość została przekazana Ludziom przez Tytana Tyra, najszlachetniejszego ze wszystkich bogów.",
+    text: "Ludzie są jedną z najmłodszych ras zamieszkujących Azeroth, jednak w niedługim czasie stali się też jedną z najbardziej liczebnych. Mimo krótszej długości życia niż większość innych ras, udało im się zbudować siedem potężnych państw (Stormwind, Lordaeron, Stromgard, Gilneas, Alterac, Kul’Tiras i Dalaran) i zdominować Wschodnie Królestwa.\n\nW ostatnich dziesięcioleciach wiele z tych królestw napotkał jednak koniec: czy to z winy straszliwych najeźdźców czy zdrady i intryg. Obecnie, jedynie Stormwind, Kul’Tiras i Dalaran zachowały część swojej dawnej potęgi.\n\n### Kościół Świętego Światła\nLudzie czczą Świętą Światłość – siłę dobra i szlachetności, która przepływa przez cały świat. Jej wyznawcy pragną stworzyć świat pełen honoru i sprawiedliwości. Kapłani są przewodnikami i wsparciem dla swoich społeczności. Legendy głoszą, że starożytna mądrość została przekazana Ludziom przez Tytana Tyra, najszlachetniejszego ze wszystkich bogów.",
     fields: {
       Rozmiar: "średni [1,6 - 1,9]",
       Języki: "wspólny, ludzki",
@@ -159,7 +159,7 @@ const data: RaceFile = {
         kind: "origin",
         name: "Upadłe Królestwa",
         page: 21,
-        text: "Lordaeron, Alterac, Stromgard – wielkie i potężne Królestwa Ludzi, które przez tysiąc lat dominowały na północy kontynentu. Wyniszczone przez inwazje Orków, Plagę Nieumarłych i intrygi polityczne, zniknęły z map Azeroth. Wielu zginęło, jednak Ci, którzy przeżyli walczą o przetrwanie. Niektórzy z nich ciągle marzą o odbudowie swoich domów i odrodzeniu Królestwa ich przodków.",
+        text: "Lordaeron, Alterac, Stromgard – wielkie i potężne Królestwa Ludzi, które przez tysiąc lat dominowały na północy kontynentu. Wyniszczone przez inwazje Orków, Plagę Nieumarłych i intrygi polityczne, zniknęły z map Azeroth.\n\nWielu zginęło, jednak Ci, którzy przeżyli walczą o przetrwanie. Niektórzy z nich ciągle marzą o odbudowie swoich domów i odrodzeniu Królestwa ich przodków.",
         fields: {
           "Cechy rasowe": "+3 SPT",
           Otrzymuje: "„Sztuka Przetrwania (1)”",

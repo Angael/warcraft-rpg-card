@@ -40,12 +40,10 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Wężowe Formy",
           page: 135,
-          text: '„Forma Kota” zmienia się w Formę Kobry. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń (utrzymuje się przez 2 kolejne tury celu).\n\n"Forma Niedźwiedzia" zmienia się w "Formę Żmiji", zwiększając szansę na Unik o 5 i zapewniając Ochronę (10).\n\nKażda z form zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu "Strzał Kobry" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).',
+          text: '„Forma Kota” zmienia się w Formę Kobry. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń (utrzymuje się przez 2 kolejne tury celu).\n\n"Forma Niedźwiedzia" zmienia się w "Formę Żmiji", zwiększając szansę na Unik o 5 i zapewniając Ochronę (10).\n\nKażda z form zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu "Strzał Kobry" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach.\n\nObrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).',
           classPathId: "classPath:druid:druid_kla",
           level: 1,
           grants: [
-            // "Podstawowe efekty Formy Kota i Niedźwiedzia" is read respectively: each form keeps the
-            // stats of the one it replaces (transformations swap effects, they never add up).
             {
               kind: "modifyAbility",
               abilityId: "ability:dzikosc:forma_kota",
@@ -292,7 +290,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Objęcia Koszmaru",
           page: 135,
-          text: "wyzwalasz potężną Energię wypaczonego Szmaragdowego Koszmaru, wykrzywiając okoliczną naturę i mutując zwierzęta. Obejmujesz Uśpieniem (10) wszystkie istoty w zasięgu 10 j., nie licząc siebie i twoich istot przywołanych. Istoty śniące otrzymują 1d8+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i 1 Szaleństwa na początku swojej tury. Można użyć raz na dzień.",
+          text: "wyzwalasz potężną Energię wypaczonego Szmaragdowego Koszmaru, wykrzywiając okoliczną naturę i mutując zwierzęta.\n\nObejmujesz Uśpieniem (10) wszystkie istoty w zasięgu 10 j., nie licząc siebie i twoich istot przywołanych. Istoty śniące otrzymują 1d8+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i 1 Szaleństwa na początku swojej tury. Można użyć raz na dzień.",
           fields: {
             Typ: "natychmiastowe",
             "Czas rzucania": "1 tura",
@@ -326,7 +324,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Oczyszczony Druid Kła",
           page: 135,
-          text: "wypierasz moce Koszmaru, skupiając się na swoim przeznaczeniu – przywracaniu natury do swojej świetności. Wokół Ciebie (10 j.) wyrastają kwiaty, krzewy, ziemia staje się żyzna, a źródła czyste. Wszystkie istoty na obszarze odzyskują 2d4 Życia i 1d4 Energii przez kolejne 3 tury. Przywołujesz 2d4 uśpionych Sadzonek oraz 1d4 Drzewców na okres 10 tur. Można użyć raz na dzień.",
+          text: "wypierasz moce Koszmaru, skupiając się na swoim przeznaczeniu – przywracaniu natury do swojej świetności. Wokół Ciebie (10 j.) wyrastają kwiaty, krzewy, ziemia staje się żyzna, a źródła czyste.\n\nWszystkie istoty na obszarze odzyskują 2d4 Życia i 1d4 Energii przez kolejne 3 tury. Przywołujesz 2d4 uśpionych Sadzonek oraz 1d4 Drzewców na okres 10 tur. Można użyć raz na dzień.",
           classPathId: "classPath:druid:druid_kla",
           level: 22,
           fields: {

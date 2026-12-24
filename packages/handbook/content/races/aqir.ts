@@ -78,7 +78,7 @@ const data: RaceFile = {
             height: 707,
           },
         ],
-        text: "Nerubianie to lud Aqir, który zamieszkuje podziemne królestwo Azjol’Nerub. Jego korytarze rozciągają się niemal pod całym Northrend. Przez tysiąclecia prowadziły wojny z Trollami i Vrykulami, jednak stopniowo ich cywilizacja zaczęła coraz bardziej cenić rozwój kultury i nauki. Kiedy Król Lisz rozszerzał swoje wpływy na Northrendzie, mroczne imperium stało naprzeciwko jego mocy. Po straszliwej wojnie, armie umarłych wdarły się do podziemnych korytarzy. Większość populacji Nerubii straciła życie. Wielu zostało wskrzeszonych do służby po stronie Plagi. Ci którzy przeżyli, schronili się w najbardziej niedostępnych z korytarzy. Upadek Króla Lisza dał Nerubianom szansę na odbudowę swojego państwa. Zadanie to nie będzie łatwe, jednak Nerubianie nie zamierzają się poddawać.",
+        text: "Nerubianie to lud Aqir, który zamieszkuje podziemne królestwo Azjol’Nerub. Jego korytarze rozciągają się niemal pod całym Northrend. Przez tysiąclecia prowadziły wojny z Trollami i Vrykulami, jednak stopniowo ich cywilizacja zaczęła coraz bardziej cenić rozwój kultury i nauki.\n\nKiedy Król Lisz rozszerzał swoje wpływy na Northrendzie, mroczne imperium stało naprzeciwko jego mocy. Po straszliwej wojnie, armie umarłych wdarły się do podziemnych korytarzy. Większość populacji Nerubii straciła życie. Wielu zostało wskrzeszonych do służby po stronie Plagi. Ci którzy przeżyli, schronili się w najbardziej niedostępnych z korytarzy.\n\nUpadek Króla Lisza dał Nerubianom szansę na odbudowę swojego państwa. Zadanie to nie będzie łatwe, jednak Nerubianie nie zamierzają się poddawać.",
         fields: {
           Rozmiar: "duży [1,7 - 2,5 m]",
           "Cechy rasowe": "+5 INT, -2 STA",
@@ -136,7 +136,7 @@ const data: RaceFile = {
             height: 575,
           },
         ],
-        text: "Rasa Aqir, która zamieszkuje rejony zachodniej Pandarii. Tworzą Imperium niezachwianych wojownik i knujących Panów feudalnych. Co sto lat dorasta nowe pokolenie tych istot. Rozpoczynają wtedy wielką inwazję na wschodnią część kontynentu, z której wracają tylko najlepiej przystosowani. Dzięki temu, każde kolejne pokolenie jest szybsze, silniejsze i sprytniejsze.",
+        text: "Rasa Aqir, która zamieszkuje rejony zachodniej Pandarii. Tworzą Imperium niezachwianych wojownik i knujących Panów feudalnych.\n\nCo sto lat dorasta nowe pokolenie tych istot. Rozpoczynają wtedy wielką inwazję na wschodnią część kontynentu, z której wracają tylko najlepiej przystosowani. Dzięki temu, każde kolejne pokolenie jest szybsze, silniejsze i sprytniejsze.",
         fields: {
           Rozmiar: "średni [1,6-2,2 m]",
           "Cechy rasowe": "+3 AGY",

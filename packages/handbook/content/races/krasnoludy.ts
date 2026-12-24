@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 571,
       },
     ],
-    text: "### Dzieci Tytanów\nSami Tytani stworzyli Krasnoludy, by Ci pomagali im kształtować wczesny Świat. Początkowo byli stworzeniami ze skały i metalu, lecz po tysiącleciach ich skóra stała się delikatna, a ich władza nad ziemią przeminęła. Krasnoludy to potężna, dumna rasa, która włada znaczną częścią powierzchni Wschodnich Królestw. Rzadko opuszcza ona swoje fortece, lecz gdy bitwa wzywa, podnoszą się by bronić swoich przyjaciół i sojuszników z niezrównaną odwagą i męstwem.\n\n### Trzy Klany\nSpołeczność Krasnoludów dzieli się na trzy główne klany: Miedziobrodych, Czarnorytnych i Dzikie Młoty. Różnią się one kulturą, tradycjami czy wierzeniami. Niegdyś były w stanie ciągłych konfliktów, obecnie jednak są rządzone wspólnie przez Radę Trzech Młotów.",
+    text: "### Dzieci Tytanów\nSami Tytani stworzyli Krasnoludy, by Ci pomagali im kształtować wczesny Świat. Początkowo byli stworzeniami ze skały i metalu, lecz po tysiącleciach ich skóra stała się delikatna, a ich władza nad ziemią przeminęła.\n\nKrasnoludy to potężna, dumna rasa, która włada znaczną częścią powierzchni Wschodnich Królestw. Rzadko opuszcza ona swoje fortece, lecz gdy bitwa wzywa, podnoszą się by bronić swoich przyjaciół i sojuszników z niezrównaną odwagą i męstwem.\n\n### Trzy Klany\nSpołeczność Krasnoludów dzieli się na trzy główne klany: Miedziobrodych, Czarnorytnych i Dzikie Młoty. Różnią się one kulturą, tradycjami czy wierzeniami. Niegdyś były w stanie ciągłych konfliktów, obecnie jednak są rządzone wspólnie przez Radę Trzech Młotów.",
     fields: {
       Rozmiar: "średni [1,15 - 1,4 m]",
       Języki: "wspólny, krasnoludzki",

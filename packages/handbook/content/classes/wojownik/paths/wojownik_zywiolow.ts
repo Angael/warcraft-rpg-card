@@ -40,7 +40,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Moc Żywiołów",
           page: 62,
-          text: "obok Gniewu, zyskujesz również zasoby [[Energii|keyword:energia]]. Twoja Energia jest równa 5+1/5 poziomu. Możesz wykupywać zdolności 1-wszego Kręgu Szamana z Ksiąg: Powietrza, Ognia, Ziemi i Wody. Przeliczniki do obrażeń z Inteligencji obecne w tych Księgach zostają zamienione na przeliczniki z Ducha (SPT). Zyskujesz 3 PU do wydania na zdolności z tych Ksiąg.",
+          text: "obok Gniewu, zyskujesz również zasoby [[Energii|keyword:energia]]. Twoja Energia jest równa 5+1/5 poziomu.\n\nMożesz wykupywać zdolności 1-wszego Kręgu Szamana z Ksiąg: Powietrza, Ognia, Ziemi i Wody. Przeliczniki do obrażeń z Inteligencji obecne w tych Księgach zostają zamienione na przeliczniki z Ducha (SPT). Zyskujesz 3 PU do wydania na zdolności z tych Ksiąg.",
           classPathId: "classPath:wojownik:wojownik_zywiolow",
           level: 1,
           grants: [
@@ -314,7 +314,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Ryk Żywiołów",
           page: 62,
-          text: "jeśli posiadasz przynajmniej 40 Charyzmy (CHA), możesz wzmocnić Dary Żywiołów. W momencie kiedy decydujesz się użyć Daru Żywiołów, wszystkie wybrane przez Ciebie istoty w promieniu do 10 j. muszą zdać test na Koncentrację. Jeśli go nie zdadzą, otrzymują 2d4 [[obrażeń prawdziwych|keyword:prawdziwe]] i zostają [[Ogłuszone|keyword:ogluszenie_x]]. Jeśli zaś zdadzą, nie zostają Ogłuszone, i otrzymują jedynie połowę obrażeń.",
+          text: "jeśli posiadasz przynajmniej 40 Charyzmy (CHA), możesz wzmocnić Dary Żywiołów.\n\nW momencie kiedy decydujesz się użyć Daru Żywiołów, wszystkie wybrane przez Ciebie istoty w promieniu do 10 j. muszą zdać test na Koncentrację. Jeśli go nie zdadzą, otrzymują 2d4 [[obrażeń prawdziwych|keyword:prawdziwe]] i zostają [[Ogłuszone|keyword:ogluszenie_x]]. Jeśli zaś zdadzą, nie zostają Ogłuszone, i otrzymują jedynie połowę obrażeń.",
           classPathId: "classPath:wojownik:wojownik_zywiolow",
           level: 22,
         },

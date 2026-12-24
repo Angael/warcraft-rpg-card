@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 634,
       },
     ],
-    text: "Plemię Mrocznej Włóczni wyruszyło z dżungli Wschodnich Królestw w ucieczce przed agresją innych plemion, które popadały we wpływy Hakkara, Loa Krwi. Zbudowały okręty i wyruszyły na Zachód przez Ocean. Podczas pobytu na wyspie niedaleko Maelstromu, Trolle zostały zaatakowane przez Murloki pod wodzą Morskiej Wiedźmy. Pomoc uzyskały od podróżujących do Kalimdoru Orków pod przywództwem wodza Thralla. Trolle pamiętają o pomocy w trudnych czasach – zostały zaufanymi sojusznikami Orków i dołączyły do „Nowej Hordy”.",
+    text: "Plemię Mrocznej Włóczni wyruszyło z dżungli Wschodnich Królestw w ucieczce przed agresją innych plemion, które popadały we wpływy Hakkara, Loa Krwi. Zbudowały okręty i wyruszyły na Zachód przez Ocean. Podczas pobytu na wyspie niedaleko Maelstromu, Trolle zostały zaatakowane przez Murloki pod wodzą Morskiej Wiedźmy.\n\nPomoc uzyskały od podróżujących do Kalimdoru Orków pod przywództwem wodza Thralla. Trolle pamiętają o pomocy w trudnych czasach – zostały zaufanymi sojusznikami Orków i dołączyły do „Nowej Hordy”.",
     fields: {
       Rozmiar: "średni [2,0-2,5 m]",
       Języki: "wspólny, zandali, orczy lub taur-ahe",

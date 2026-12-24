@@ -46,7 +46,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Ożywienie przedmiotu",
           page: 169,
-          text: "możesz nadać umysł przedmiotowi, który go nie posiada. Może Ci służyć według tabeli, jednak przedmiot nie posiada i nie zachowuje wspomnień. Możesz ożywić przedmiot Bardzo Mały, od poziomu 5 – Mały, poziomu 10 – Średni, poziomu 15 – Duży, poziomu 20 – Bardzo Duży. Rytuał trwa godzinę. Możesz nadać świadomość 1 przedmiotowi na raz – po nadaniu świadomości innemu przedmiotowi, poprzedni ją traci.",
+          text: "możesz nadać umysł przedmiotowi, który go nie posiada. Może Ci służyć według tabeli, jednak przedmiot nie posiada i nie zachowuje wspomnień. Możesz ożywić przedmiot Bardzo Mały, od poziomu 5 – Mały, poziomu 10 – Średni, poziomu 15 – Duży, poziomu 20 – Bardzo Duży.\n\nRytuał trwa godzinę. Możesz nadać świadomość 1 przedmiotowi na raz – po nadaniu świadomości innemu przedmiotowi, poprzedni ją traci.",
           classPathId: "classPath:mag:arkaniczny_animator",
           level: 1,
           refs: ["table:tabela_nadania_swiadomosci"],
@@ -188,7 +188,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Burza materii",
           page: 169,
-          text: "mag wzbudza wszystkie przedmioty na obszarze, rozpętując chaos. Istoty znajdujące się w burzy dostają karę -10 do wszystkich akcji, a na koniec tury otrzymują obrażenia. Burza liczy się jako trudny teren. Każdy przedmiot ożywiony przez Maga jest odporny na te efekty, ponadto w obrębie burzy otrzymuje bonus +10 do wszystkich akcji, może wykonać darmową akcję „Ruch” raz na turę, oraz zwiększa obrażenia burzy o 1 [max 4]. Można użyć raz na godzinę.",
+          text: "mag wzbudza wszystkie przedmioty na obszarze, rozpętując chaos. Istoty znajdujące się w burzy dostają karę -10 do wszystkich akcji, a na koniec tury otrzymują obrażenia. Burza liczy się jako trudny teren.\n\nKażdy przedmiot ożywiony przez Maga jest odporny na te efekty, ponadto w obrębie burzy otrzymuje bonus +10 do wszystkich akcji, może wykonać darmową akcję „Ruch” raz na turę, oraz zwiększa obrażenia burzy o 1 [max 4]. Można użyć raz na godzinę.",
           fields: {
             Typ: "natychmiastowe, obszarowe (5), efekt powtórny (3)",
             Obrażenia: "1d12+1/10 INT",

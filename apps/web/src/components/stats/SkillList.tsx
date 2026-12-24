@@ -5,6 +5,7 @@
  * Use in: StatsTab, BattleTab (`showEffects`: rank effects under the name, as reminders in a fight).
  * Keep out: skill maths (domain/engine/skills.ts).
  */
+import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { SkillBonusBreakdown } from "@/components/shared/skillBreakdown";
 import type { DerivedSkill } from "@/domain/engine/derive";
 import {
@@ -187,7 +188,9 @@ export const SkillList = memo(function SkillList({
               title={
                 <>
                   {reference.name}
-                  <Tooltip content={reference.description}>
+                  <Tooltip
+                    content={<AbilityProse text={reference.description} />}
+                  >
                     <PlainButton
                       className={ed.info}
                       aria-label={`Opis: ${reference.name}`}

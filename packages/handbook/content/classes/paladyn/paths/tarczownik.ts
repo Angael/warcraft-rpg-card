@@ -430,7 +430,7 @@ const data: PathFile = {
           kind: "talent",
           name: "Ładunek Antymagiczny",
           page: 473,
-          text: "W każdej turze postać gromadzi wokół siebie jeden ładunek „Tarczy Antymagicznej”. Jeśli postać ma przynajmniej 4 ładunki, może zużyć wszystkie swoje ładunki (jako akcja darmowa lub reakcja), by zwiększyć swoją Odporność na Magię o wartość równą liczbie zużytych ładunków – efekt utrzymuje się do początku następnej tury Tarczownika. Postać rozpoczyna swoją pierwszą turę walki z 3 ładunkami, jak również może zebrać maksymalnie 6 ładunków.",
+          text: "W każdej turze postać gromadzi wokół siebie jeden ładunek „Tarczy Antymagicznej”. Jeśli postać ma przynajmniej 4 ładunki, może zużyć wszystkie swoje ładunki (jako akcja darmowa lub reakcja), by zwiększyć swoją Odporność na Magię o wartość równą liczbie zużytych ładunków – efekt utrzymuje się do początku następnej tury Tarczownika.\n\nPostać rozpoczyna swoją pierwszą turę walki z 3 ładunkami, jak również może zebrać maksymalnie 6 ładunków.",
           classId: "class:paladyn",
           level: 25,
           activation: "pasywna",

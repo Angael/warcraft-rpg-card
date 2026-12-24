@@ -202,7 +202,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Trofea Myśliwskie",
           page: 81,
-          text: "po zabiciu wroga dużego lub większego, możesz przygotować z jego truchła Trofeum. Stworzenie trofeum zajmuje 10 minut. Trofeum zapewnia Łowcy 1+1/10 najwyżej Cechy celu. Każde Trofeum waży 1 j. Łowca może korzystać na raz z bonusu zapewnianego przez co najwyżej 3 (wybrane) Trofea (ich ilość rośnie o 1 na poziomach 13 i 18). Ustalenie wartości bonusu wymaga „Mistycyzmu (1)”.",
+          text: "po zabiciu wroga dużego lub większego, możesz przygotować z jego truchła Trofeum. Stworzenie trofeum zajmuje 10 minut.\n\nTrofeum zapewnia Łowcy 1+1/10 najwyżej Cechy celu. Każde Trofeum waży 1 j. Łowca może korzystać na raz z bonusu zapewnianego przez co najwyżej 3 (wybrane) Trofea (ich ilość rośnie o 1 na poziomach 13 i 18). Ustalenie wartości bonusu wymaga „Mistycyzmu (1)”.",
           classPathId: "classPath:lowca:lowca_grubego_zwierza",
           level: 8,
         },

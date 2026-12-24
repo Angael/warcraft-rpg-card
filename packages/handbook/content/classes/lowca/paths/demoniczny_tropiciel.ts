@@ -356,7 +356,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Pieczęcie Łowne",
           page: 87,
-          text: "zyskujesz możliwość używania twoich pułapek w formie magicznej. Jest to zdolność natychmiastowa o zasięgu 8 j., nie wymagająca wcześniejszego przygotowania, kosztująca jednak 3 [[Energii|keyword:energia]]. Tak postawiona pułapka pozostanie na polu do początku twojej następnej tury - wtedy samoistnie wybucha, obejmując swoim efektem obszar 3x3, wycentrowany na pułapce.",
+          text: "zyskujesz możliwość używania twoich pułapek w formie magicznej.\n\nJest to zdolność natychmiastowa o zasięgu 8 j., nie wymagająca wcześniejszego przygotowania, kosztująca jednak 3 [[Energii|keyword:energia]]. Tak postawiona pułapka pozostanie na polu do początku twojej następnej tury - wtedy samoistnie wybucha, obejmując swoim efektem obszar 3x3, wycentrowany na pułapce.",
           classPathId: "classPath:lowca:demoniczny_tropiciel",
           level: 16,
         },
@@ -412,7 +412,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Zwierzęca Forma Demona",
           page: 87,
-          text: 'na 10 tur twój towarzysz uwalnia pełnię mocy swojego Demona. Zadawane przez niego obrażenia wzrastają o 1 oraz zasięg ruchów o +1/+2/+2. Podczas wejścia w stan otrzymuje 1d20 Osłony, która na początku jego kolejnej tury wybucha, zadając wszystkim istotom w zasięgu 3j. natychmiastowe obrażenia [Fel] równe pozostałej osłonie. (dzieli czas odnowienia z "Formą Demona”).',
+          text: 'na 10 tur twój towarzysz uwalnia pełnię mocy swojego Demona. Zadawane przez niego obrażenia wzrastają o 1 oraz zasięg ruchów o +1/+2/+2.\n\nPodczas wejścia w stan otrzymuje 1d20 Osłony, która na początku jego kolejnej tury wybucha, zadając wszystkim istotom w zasięgu 3j. natychmiastowe obrażenia [Fel] równe pozostałej osłonie. (dzieli czas odnowienia z "Formą Demona”).',
           classPathId: "classPath:lowca:demoniczny_tropiciel",
           level: 22,
           fields: {

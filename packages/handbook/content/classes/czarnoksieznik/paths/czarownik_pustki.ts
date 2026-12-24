@@ -193,7 +193,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Władca Pustki",
           page: 157,
-          text: "pasywnie zwiększa szansę na sukces ataków Pomiotów Pustki o 5. Raz na godzinę możesz wzmocnić swojego Wędrowca Pustki. Urośnie on do dużego rozmiaru, obrażenia ataku podstawowego wzrosną o 2, a jego życie wzrośnie o 5. Będzie zadawał wszystkim istotom wokół siebie 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń i uzdrawiał się za wartość zadanych obrażeń. Szansa na sukces akcji wszystkich Pomiotów Pustki w promieniu 5 j. od Władcy Pustki wzrośnie o 5. [[Przemiana|keyword:przemiana]] jest akcją darmową o pewnym sukcesie i trwa 10 tur.",
+          text: "pasywnie zwiększa szansę na sukces ataków Pomiotów Pustki o 5.\n\nRaz na godzinę możesz wzmocnić swojego Wędrowca Pustki. Urośnie on do dużego rozmiaru, obrażenia ataku podstawowego wzrosną o 2, a jego życie wzrośnie o 5. Będzie zadawał wszystkim istotom wokół siebie 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń i uzdrawiał się za wartość zadanych obrażeń. Szansa na sukces akcji wszystkich Pomiotów Pustki w promieniu 5 j. od Władcy Pustki wzrośnie o 5.\n\n[[Przemiana|keyword:przemiana]] jest akcją darmową o pewnym sukcesie i trwa 10 tur.",
           fields: {
             "Czas rzucania": "darmowe",
             Szansa: "pewne",
@@ -229,7 +229,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Skraj Poczytalności",
           page: 157,
-          text: "kiedy poziom [[Szaleństwa|keyword:szalenstwo]] osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może zwiększyć się powyżej tego poziomu. Zamiast tego, za każdym razem, kiedy masz otrzymać kolejne punkty Szaleństwa, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń za każdy nadliczbowy punkt Szaleństwa. Jeśli nie zdasz natomiast tego testu, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się].",
+          text: "kiedy poziom [[Szaleństwa|keyword:szalenstwo]] osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może zwiększyć się powyżej tego poziomu.\n\nZamiast tego, za każdym razem, kiedy masz otrzymać kolejne punkty Szaleństwa, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń za każdy nadliczbowy punkt Szaleństwa. Jeśli nie zdasz natomiast tego testu, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się].",
           classPathId: "classPath:czarnoksieznik:czarownik_pustki",
           level: 14,
         },

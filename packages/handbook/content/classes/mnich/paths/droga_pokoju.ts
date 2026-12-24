@@ -239,7 +239,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Poczęstunek",
           page: 124,
-          text: "wręczasz wybranemu wrogowi prowiant na 0,25 dnia, by nie wywoływać dla niego Ataków Okazji w tej turze. Możesz wykonać darmowy rzut na „Przekonywanie & Dyplomację”. Jeśli zdasz z 3 stopniami sukcesu, szanse na sukces akcji i reakcji wroga zmniejszają się o 5+1/5 poziomu, do czasu pozbycia się prowiantu. Wróg może upuścić prowiant jako darmową akcję. Akcja nie działa na Konstrukty.",
+          text: "wręczasz wybranemu wrogowi prowiant na 0,25 dnia, by nie wywoływać dla niego Ataków Okazji w tej turze. Możesz wykonać darmowy rzut na „Przekonywanie & Dyplomację”. Jeśli zdasz z 3 stopniami sukcesu, szanse na sukces akcji i reakcji wroga zmniejszają się o 5+1/5 poziomu, do czasu pozbycia się prowiantu.\n\nWróg może upuścić prowiant jako darmową akcję. Akcja nie działa na Konstrukty.",
           classPathId: "classPath:mnich:droga_pokoju",
           level: 4,
           fields: {
@@ -274,7 +274,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Natchnienie Niebian",
           page: 124,
-          text: "jeśli korzystasz z instrumentu podczas użycia „Pieśni Chi-Ji”, koszt użycia zmniejsza się o 1, a obszar zwiększa się do obszarowe (4). Przy użyciu tej zdolności możesz wykonać darmowy rzut na „Odgrywanie i Występy” – jeśli zdasz z przynajmniej 3 stopniami sukcesu, zwiększasz próg reakcji i leczenie z efektu „Pieśni Nadziei” oraz kary do szans z efektu „Uspokojającej Pieśni” o 3.",
+          text: "jeśli korzystasz z instrumentu podczas użycia „Pieśni Chi-Ji”, koszt użycia zmniejsza się o 1, a obszar zwiększa się do obszarowe (4).\n\nPrzy użyciu tej zdolności możesz wykonać darmowy rzut na „Odgrywanie i Występy” – jeśli zdasz z przynajmniej 3 stopniami sukcesu, zwiększasz próg reakcji i leczenie z efektu „Pieśni Nadziei” oraz kary do szans z efektu „Uspokojającej Pieśni” o 3.",
           classPathId: "classPath:mnich:droga_pokoju",
           level: 4,
         },

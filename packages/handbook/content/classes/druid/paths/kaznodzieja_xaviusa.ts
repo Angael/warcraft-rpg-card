@@ -40,7 +40,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Znamię Sargerasa",
           page: 136,
-          text: "tracisz dostęp do zdolności z Księgi Równowagi Druida. Zdolności leczące z Księgi Odnowienia zamiast uzdrawiać, zadają obrażenia, a użycia niebitewne zdolności z tej księgi przynoszą odwrotny skutek. Za każdym razem gdy użyjesz [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], otrzymujesz 1 Szaleństwa. Otrzymujesz dostęp do księgi Demonologii Czarnoksiężnika. Otrzymujesz 2 PU do wydania na zdolności z tej księgi.",
+          text: "tracisz dostęp do zdolności z Księgi Równowagi Druida. Zdolności leczące z Księgi Odnowienia zamiast uzdrawiać, zadają obrażenia, a użycia niebitewne zdolności z tej księgi przynoszą odwrotny skutek. Za każdym razem gdy użyjesz [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], otrzymujesz 1 Szaleństwa.\n\nOtrzymujesz dostęp do księgi Demonologii Czarnoksiężnika. Otrzymujesz 2 PU do wydania na zdolności z tej księgi.",
           classPathId: "classPath:druid:kaznodzieja_xaviusa",
           level: 1,
           grants: [
@@ -148,7 +148,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Klątwa Satyra",
           page: 136,
-          text: "twoje nauki u Xaviusa bądź jego naśladownictwo, wykrzywiają twój wizerunek według wizji Sargerasa. Zmieniasz się w Satyra – tracisz zdolność rasową [według tabeli, pozostajesz jednak żywy i stajesz się Demonem]. Zyskujesz +2 Kondycji, +10 do „Zastraszania & Przesłuchiwania” i 1 [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]]. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY + 1/50 Szaleństwa. Możesz przeprowadzić 6 godzinny rytuał na unieruchomionej, przytomnej istocie rozumnej, który zmieni ją w Satyra i zapewni efekty „Klątwy Satyra”.",
+          text: "twoje nauki u Xaviusa bądź jego naśladownictwo, wykrzywiają twój wizerunek według wizji Sargerasa. Zmieniasz się w Satyra – tracisz zdolność rasową [według tabeli, pozostajesz jednak żywy i stajesz się Demonem].\n\nZyskujesz +2 Kondycji, +10 do „Zastraszania & Przesłuchiwania” i 1 [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]]. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY + 1/50 Szaleństwa.\n\nMożesz przeprowadzić 6 godzinny rytuał na unieruchomionej, przytomnej istocie rozumnej, który zmieni ją w Satyra i zapewni efekty „Klątwy Satyra”.",
           classPathId: "classPath:druid:kaznodzieja_xaviusa",
           level: 7,
           grants: [

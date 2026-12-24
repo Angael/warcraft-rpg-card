@@ -82,7 +82,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Rzut smrodkiem",
       page: 50,
-      text: "istota może wykonać w cel rzut posiadanym w ekwipunku wyjątkowo śmierdzącym obiektem  – akcja może się liczyć jako akcja „strzał” lub „inne”. Trafiony staje się wyjątkowo śmierdzący, otrzymując na 2+1/20 poziomu (Niffena) tury karę do sukcesu akcji o wartości -10+1/5 poziomu (Niffena). Efekt nie może być oczyszczony. Dodatkowo, ślad zapachu utrzymuje się na celu, zapewniając Niffenowi bonus +20 do testów na „Sztukę Przetrwania” i „Spostrzegawczość” w celu tropienia i wykrycia celu na okres 1 dnia (lub krócej, jeśli cel się umyje – ocenia Mistrz Gry).",
+      text: "istota może wykonać w cel rzut posiadanym w ekwipunku wyjątkowo śmierdzącym obiektem – akcja może się liczyć jako akcja „strzał” lub „inne”. Trafiony staje się wyjątkowo śmierdzący, otrzymując na 2+1/20 poziomu (Niffena) tury karę do sukcesu akcji o wartości -10+1/5 poziomu (Niffena). Efekt nie może być oczyszczony.\n\nDodatkowo, ślad zapachu utrzymuje się na celu, zapewniając Niffenowi bonus +20 do testów na „Sztukę Przetrwania” i „Spostrzegawczość” w celu tropienia i wykrycia celu na okres 1 dnia (lub krócej, jeśli cel się umyje – ocenia Mistrz Gry).",
       fields: {
         Typ: "strzał",
         "Czas rzucania": "0,5 tury, zasięg: 6+1/20 STR",

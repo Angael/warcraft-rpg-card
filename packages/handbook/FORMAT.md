@@ -50,6 +50,9 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
 ## `text` markup (the only markup allowed)
 - Paragraphs: separated by `\n\n`. No hard line wraps inside a paragraph or list item: a single `\n`
   only appears between list items / list and paragraph. Re-join words hyphenated by line wraps.
+- Start a new paragraph where the topic changes (what it does / what it costs / how often), also when
+  the PDF runs on: players read this mid-session, often on a phone. `readable-descriptions.test.ts`
+  catches the worst walls of text.
 - Bulleted list: each item on its own line starting with `- `. PDF bullet glyphs (private-use chars
   U+E000–U+F8FF, ``, ``, `•`) become `- `. No private-use characters anywhere.
 - Numbered list: `1. `, `2. `…
@@ -63,8 +66,8 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
 ## Tables
 - A table that appears inside an entry's `text` (columns separated by runs of spaces, or level/cost
   grids) is moved into its own `kind: "table"` entry: id `table:<snake_slug>`, `parentId` = owning
-  entry, same `page`, real `columns`/`rows` (each row exactly `columns.length` cells, cell text on one
-  line). Remove it from the owner's `text` (the renderer shows child tables under the parent).
+  entry, same `page`, real `columns`/`rows` (each row exactly `columns.length` cells). A cell is one line;
+  a long one may use the paragraph and list markup above, like `fields` values and skill ranks. Remove it from the owner's `text` (the renderer shows child tables under the parent).
 - A table entry's `text` holds only notes that are not in `rows` (often `""`). Never a raw dump of
   the table.
 - Not a table: a creature's WS…CHA characteristics row is part of its stat block → keys in the

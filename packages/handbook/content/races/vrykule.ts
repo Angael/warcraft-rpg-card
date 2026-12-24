@@ -181,7 +181,7 @@ const data: RaceFile = {
             height: 586,
           },
         ],
-        text: "Większość Vrykuli prowadzi żywot wojowników i łupieżców. Na swoich długich okrętach napadają odległe wybrzeża, grabiąc ich bogactwa, a następnie znikając wśród morza. Największa część populacji Vrykuli zamieszkuje południowo-wschodnie rejony Północnej Grani, jednak osiedla tej rasy odnaleźć można też m.in. na Złamanych Wyspach, okolicach Kul’Tirasu, a nawet na wyspach Mórz Południowych. Żaden statek ani wioska, nie mogą się czuć całkowicie bezpieczne.",
+        text: "Większość Vrykuli prowadzi żywot wojowników i łupieżców. Na swoich długich okrętach napadają odległe wybrzeża, grabiąc ich bogactwa, a następnie znikając wśród morza.\n\nNajwiększa część populacji Vrykuli zamieszkuje południowo-wschodnie rejony Północnej Grani, jednak osiedla tej rasy odnaleźć można też m.in. na Złamanych Wyspach, okolicach Kul’Tirasu, a nawet na wyspach Mórz Południowych. Żaden statek ani wioska, nie mogą się czuć całkowicie bezpieczne.",
         fields: {
           "Cechy rasowe": "+3 PER",
           Otrzymuje: "„Żegluga & Nawigacja (1)”",
@@ -209,7 +209,7 @@ const data: RaceFile = {
           kind: "ability",
           name: "Atak Łupieżcy",
           page: 46,
-          text: "postać posiada dodatkowy zasób „Łupienie”(maksymalnie 20 ładunków). Postać zaczyna walkę z ilością ładunków równą ilości widzianych przez siebie wrogów w zasięgu do 25 j. Jeśli w ciągu tury postać wykonała rzut na obrażenia, zyskuje na jej koniec dodatkowy 1 ładunek. Za koszt 5 ładunków, postać może wzmocnić jedną ze swoich akcji ofensywnych (nie obszarowe, nie grad), by zwiększyć jej obrażenia o 1d4. Po ukończonej walce, szansa na sukces „Przeszukiwania” w zamiarze ograbienia celu tego ataku rośnie o 10, a ilość znalezionych monet lub podobnych dóbr niemagicznych może być większa nawet o 20%.",
+          text: "postać posiada dodatkowy zasób „Łupienie”(maksymalnie 20 ładunków). Postać zaczyna walkę z ilością ładunków równą ilości widzianych przez siebie wrogów w zasięgu do 25 j.\n\nJeśli w ciągu tury postać wykonała rzut na obrażenia, zyskuje na jej koniec dodatkowy 1 ładunek. Za koszt 5 ładunków, postać może wzmocnić jedną ze swoich akcji ofensywnych (nie obszarowe, nie grad), by zwiększyć jej obrażenia o 1d4. Po ukończonej walce, szansa na sukces „Przeszukiwania” w zamiarze ograbienia celu tego ataku rośnie o 10, a ilość znalezionych monet lub podobnych dóbr niemagicznych może być większa nawet o 20%.",
         },
       ],
     },

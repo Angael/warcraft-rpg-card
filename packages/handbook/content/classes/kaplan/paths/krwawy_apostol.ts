@@ -186,7 +186,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Kula Krwi",
           page: 105,
-          text: "masz możliwość przeprowadzenia rytuału, który wyssie z istoty krew i zmagazynuje ją w postaci kuli, lewitującej w odległości do 2 j. od Kapłana i podążającej za jego wolą. Istota musi mieć rozmiar średni lub duży i być żywa [nie Nieumarły, Konstrukt, Demon lub byt Pustki]. Przeprowadzenie rytuału zajmuje 10 minut i ma pewny sukces.\n\nKula znika, kiedy Kapłan straci przytomność, uśnie lub po upływie 24 godzin. Kula ma 7+poziom Kapłana punktów Życia. Istota objęta rytuałem otrzymuje obrażenia [[prawdziwe|keyword:prawdziwe]] o wartości Życia Kuli. Możesz kontrolować jedynie 1 kulę na raz. Kula nie może zostać uleczona.\n\nJako akcję [Inną] zajmującą 0,5 tury o pewnym sukcesie, możesz wyssać z Kuli d8+1/20 SPT Życia i przywrócić je sojusznikowi w zasięgu 10 j od Kapłana. Kula znika po wyczerpaniu zapasów zmagazynowanej krwi.",
+          text: "masz możliwość przeprowadzenia rytuału, który wyssie z istoty krew i zmagazynuje ją w postaci kuli, lewitującej w odległości do 2 j. od Kapłana i podążającej za jego wolą. Istota musi mieć rozmiar średni lub duży i być żywa [nie Nieumarły, Konstrukt, Demon lub byt Pustki]. Przeprowadzenie rytuału zajmuje 10 minut i ma pewny sukces.\n\nKula znika, kiedy Kapłan straci przytomność, uśnie lub po upływie 24 godzin. Kula ma 7+poziom Kapłana punktów Życia. Istota objęta rytuałem otrzymuje obrażenia [[prawdziwe|keyword:prawdziwe]] o wartości Życia Kuli.\n\nMożesz kontrolować jedynie 1 kulę na raz. Kula nie może zostać uleczona.\n\nJako akcję [Inną] zajmującą 0,5 tury o pewnym sukcesie, możesz wyssać z Kuli d8+1/20 SPT Życia i przywrócić je sojusznikowi w zasięgu 10 j od Kapłana. Kula znika po wyczerpaniu zapasów zmagazynowanej krwi.",
           classPathId: "classPath:kaplan:krwawy_apostol",
           level: 12,
         },
@@ -240,7 +240,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Krwawy Księżyc",
           page: 105,
-          text: "na niebie dominować zaczyna ogromny Krwawy Księżyc [niezależnie od pory dnia]. Na 5 kolejnych tur, koszt Energii wszystkich twoich zdolności zostaje zmniejszony o połowę. Zdolności z Księgi Krwi zadają w tym okresie obrażenia [[przebijające|keyword:przebijajace]] [o ile nie zadają już obrażeń przebijających lub prawdziwych]. Użycie „Krwawego Księżyca” jest akcją natychmiastową o pewnym sukcesie. Koszt wynosi 10 punktów Życia, czas rzucania to 1 tura. Można użyć raz na godzinę.",
+          text: "na niebie dominować zaczyna ogromny Krwawy Księżyc [niezależnie od pory dnia]. Na 5 kolejnych tur, koszt Energii wszystkich twoich zdolności zostaje zmniejszony o połowę. Zdolności z Księgi Krwi zadają w tym okresie obrażenia [[przebijające|keyword:przebijajace]] [o ile nie zadają już obrażeń przebijających lub prawdziwych].\n\nUżycie „Krwawego Księżyca” jest akcją natychmiastową o pewnym sukcesie. Koszt wynosi 10 punktów Życia, czas rzucania to 1 tura. Można użyć raz na godzinę.",
           classPathId: "classPath:kaplan:krwawy_apostol",
           level: 21,
           mechanics: {
