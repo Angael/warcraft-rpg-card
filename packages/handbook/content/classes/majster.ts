@@ -20,7 +20,7 @@ const data: ClassFile = {
       width: 280,
       height: 311,
     },
-    text: "Ekwipunek początkowy:\n- Młot dwuręczny lub broń palna dwuręczna + 30 pocisków wraz z prochem\n- Skórzana Kurtka [skóra, tułów]\n- 8 j. Żótego Prochu\n- Części o wartości 50 srebra\n- prowiant na 4 dni\n\nZdolności:\n- „Zawodowy Inżynier” (pasywna)\n- „Złom” (pasywna/aktywna)\n- „Genialny Strzał” (aktywna) lub „Cios Techniczny” (aktywna)\n\nUmiejętności podstawowe: [[Majsterkowanie|skill:majsterkowanie]] (1 i 2), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), + 3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\n[[Wytrzymałość|skill:wytrzymalosc]] (1), [[Koncentracja|skill:koncentracja]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1), [[Mistrzostwo Broni Strzeleckiej|skill:mistrzostwo_broni_strzeleckiej]] (1)",
+    text: "Ekwipunek początkowy:\n- Młot dwuręczny lub broń palna dwuręczna + 30 pocisków wraz z prochem\n- Skórzana Kurtka [skóra, tułów]\n- 8 j. Żótego Prochu\n- Części o wartości 50 srebra\n- prowiant na 4 dni\n\nZdolności:\n- „Zawodowy Inżynier” (pasywna)\n- „Złom” (pasywna/aktywna)\n- „Genialny Strzał” (aktywna) lub „Cios Techniczny” (aktywna)\n\nUmiejętności podstawowe: [[Majsterkowanie|skill:majsterkowanie]] (1 i 2), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), + 3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Koncentracja|skill:koncentracja]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1), [[Mistrzostwo Broni Strzeleckiej|skill:mistrzostwo_broni_strzeleckiej]] (1)",
     fields: {
       "Dostępny typ pancerza": "tkanina, skóra",
       Cechy: "+3 AGY, +3 INT",
@@ -336,7 +336,7 @@ const data: ClassFile = {
           kind: "talent",
           name: "Mechanizm: Stacja Automatycznego Ostrzału",
           page: 398,
-          text: "postać rozstawia mechaniczną wieżyczkę obronną, która ostrzeliwuje pobliskich wrogów. Mechanizm ma 20 Życia, 4 Pancerza i rozmiar „średni”. Po upływie czasu działania Mechanizmu kończy się zasilanie efektu stacji (mechanizm przestaje działać), jednak samo urządzenie pozostaje na polu bitwy. Jeśli w ciągu walki mechanizm nie został zniszczony, Majster odzyskuje 1 punkt Złomu.",
+          text: "postać rozstawia mechaniczną wieżyczkę obronną, która ostrzeliwuje pobliskich wrogów. Mechanizm ma 20 Życia, 4 Pancerza i rozmiar „średni”.\n\nPo upływie czasu działania Mechanizmu kończy się zasilanie efektu stacji (mechanizm przestaje działać), jednak samo urządzenie pozostaje na polu bitwy. Jeśli w ciągu walki mechanizm nie został zniszczony, Majster odzyskuje 1 punkt Złomu.",
           classId: "class:majster",
           level: 20,
           activation: "aktywna",

@@ -20,7 +20,7 @@ const data: ClassFile = {
       width: 250,
       height: 263,
     },
-    text: "Ekwipunek początkowy:\n- Dzida dwuręczna lub łuk + 40 strzał\n- 1x Lina (20 metrów)\n- 5x Pochodnia\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nZdolności:\n- „Duchowy Strzał” (aktywna) lub „Cios Mangusty” (aktywna)\n- „Zwierzęcy Towarzysz” (pasywna)\n\nUmiejętności podstawowe: [[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1 i 2), [[Akrobatyka|skill:akrobatyka]] (1), [[Pierwsza Pomoc|skill:pierwsza_pomoc_medycyna]] (1), [[Pływanie|skill:plywanie]] (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\n[[Unik|skill:unik]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1 i 2) lub [[Mistrzostwo Broni Strzeleckiej|skill:mistrzostwo_broni_strzeleckiej]] (1 i 2)",
+    text: "Ekwipunek początkowy:\n- Dzida dwuręczna lub łuk + 40 strzał\n- 1x Lina (20 metrów)\n- 5x Pochodnia\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nZdolności:\n- „Duchowy Strzał” (aktywna) lub „Cios Mangusty” (aktywna)\n- „Zwierzęcy Towarzysz” (pasywna)\n\nUmiejętności podstawowe: [[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1 i 2), [[Akrobatyka|skill:akrobatyka]] (1), [[Pierwsza Pomoc|skill:pierwsza_pomoc_medycyna]] (1), [[Pływanie|skill:plywanie]] (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Unik|skill:unik]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1 i 2) lub [[Mistrzostwo Broni Strzeleckiej|skill:mistrzostwo_broni_strzeleckiej]] (1 i 2)",
     fields: {
       "Dostępny typ pancerza": "tkanina, skóra, lekki",
       Cechy: "+2 AGY, +2 PER, +2 CHA",

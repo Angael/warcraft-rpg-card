@@ -55,7 +55,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Życie Portowe",
           page: 99,
-          text: "otrzymujesz dostęp do Kręgu I jednej z poniższych ksiąg: Powietrza Szamana, Wody Szamana, Gorzelnika Mnicha, Harpunnika oraz 2 PU do wykorzystania na zdolności z tej księgi. Na kolejnych poziomach możesz, zamiast otrzymać bonus ze ścieżki, wybrać kolejną z dostępnych tu ksiąg. Na poziomie 10-tym i 20-tym otrzymujesz dostęp do Kręgu II jednej z tych ksiąg. Za każdą księgę zdolności do której masz dostęp, zwiększa Żywotność (STA) i Współczynnik Doświadczenia postaci o 1.",
+          text: "otrzymujesz dostęp do Kręgu I jednej z poniższych ksiąg: Powietrza Szamana, Wody Szamana, Gorzelnika Mnicha, Harpunnika oraz 2 PU do wykorzystania na zdolności z tej księgi.\n\nNa kolejnych poziomach możesz, zamiast otrzymać bonus ze ścieżki, wybrać kolejną z dostępnych tu ksiąg. Na poziomie 10-tym i 20-tym otrzymujesz dostęp do Kręgu II jednej z tych ksiąg.\n\nZa każdą księgę zdolności do której masz dostęp, zwiększa Żywotność (STA) i Współczynnik Doświadczenia postaci o 1.",
           classPathId: "classPath:lotr:bukanier",
           level: 1,
           grants: [
@@ -170,7 +170,9 @@ const data: PathFile = {
                   ],
                 },
               ],
-              when: { level: 10 },
+              when: {
+                level: 10,
+              },
             },
             {
               kind: "choice",
@@ -217,7 +219,9 @@ const data: PathFile = {
                   ],
                 },
               ],
-              when: { level: 20 },
+              when: {
+                level: 20,
+              },
             },
           ],
         },
@@ -280,7 +284,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Beczka prochu",
           page: 99,
-          text: 'możesz postawić Beczkę Prochu, która wybuchnie na początku twojej kolejnej tury zadając 1d8+1/4 poziomu natychmiastowych obrażeń fizycznych w zasięgu 2j. wokół beczki. Do wykonania 2 beczek (0,5 j. wagi każda) potrzeba 1 punktu przygotowania, 1 godziny czasu, dostęp do naczynia i prochu. Postawienie beczki zajmuje 0,5 tury, jest pewną akcją typu "inne" o zasięgu 3 j. Beczka jest mała.',
+          text: 'możesz postawić Beczkę Prochu, która wybuchnie na początku twojej kolejnej tury zadając 1d8+1/4 poziomu natychmiastowych obrażeń fizycznych w zasięgu 2j. wokół beczki.\n\nDo wykonania 2 beczek (0,5 j. wagi każda) potrzeba 1 punktu przygotowania, 1 godziny czasu, dostęp do naczynia i prochu. Postawienie beczki zajmuje 0,5 tury, jest pewną akcją typu "inne" o zasięgu 3 j. Beczka jest mała.',
           classPathId: "classPath:lotr:bukanier",
           level: 6,
         },

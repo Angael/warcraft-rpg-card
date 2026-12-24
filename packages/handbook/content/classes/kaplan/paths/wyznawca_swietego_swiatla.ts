@@ -146,7 +146,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Odrzucenie Mroku",
           page: 101,
-          text: "za każdym razem, gdy otrzymujesz punkty [[Szaleństwa|keyword:szalenstwo]], otrzymujesz ich o 1 mniej [nie mniej niż 1]. Uniemożliwia Ci korzystanie ze zdolności Księgi Cienia. Wszystkie PU wykorzystanie na zdolności z tej księgi zostają zwrócone. Możesz wzmocnić swoje zdolności ofensywne. Za nadliczbową jednostkę (1) Energii możesz wzmocnić obrażenia zadawane przez tą zdolność o 1d4 [maksymalnie do 2 jednostek nadliczbowej Energii na użycie]. Decyzja o wzmocnieniu przed rzutem na obrażenia.",
+          text: "za każdym razem, gdy otrzymujesz punkty [[Szaleństwa|keyword:szalenstwo]], otrzymujesz ich o 1 mniej [nie mniej niż 1]. Uniemożliwia Ci korzystanie ze zdolności Księgi Cienia. Wszystkie PU wykorzystanie na zdolności z tej księgi zostają zwrócone.\n\nMożesz wzmocnić swoje zdolności ofensywne. Za nadliczbową jednostkę (1) Energii możesz wzmocnić obrażenia zadawane przez tą zdolność o 1d4 [maksymalnie do 2 jednostek nadliczbowej Energii na użycie]. Decyzja o wzmocnieniu przed rzutem na obrażenia.",
           classPathId: "classPath:kaplan:wyznawca_swietego_swiatla",
           level: 7,
           grants: [
@@ -268,7 +268,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Flary",
           page: 101,
-          text: "wokół Ciebie krążyć zaczynają 3 Kule Mocy Światłości. Jeśli masz zostać trafiony atakiem podstawowym, strzałem podstawowym lub zdolnością typu: „Uderzenie”, „Strzał” lub „Pocisk”, możesz zasłonić się jedną z Kul jako darmowa reakcja, by zmniejszyć obrażenia od tej akcji ofensywnej o 1d8+1/20 SPT. Użycie zużywa 1 kulę. Regenerujesz 1 Kulę na 4 godziny.",
+          text: "wokół Ciebie krążyć zaczynają 3 Kule Mocy Światłości. Jeśli masz zostać trafiony atakiem podstawowym, strzałem podstawowym lub zdolnością typu: „Uderzenie”, „Strzał” lub „Pocisk”, możesz zasłonić się jedną z Kul jako darmowa reakcja, by zmniejszyć obrażenia od tej akcji ofensywnej o 1d8+1/20 SPT.\n\nUżycie zużywa 1 kulę. Regenerujesz 1 Kulę na 4 godziny.",
           classPathId: "classPath:kaplan:wyznawca_swietego_swiatla",
           level: 16,
         },

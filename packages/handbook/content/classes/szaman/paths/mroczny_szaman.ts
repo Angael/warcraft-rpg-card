@@ -55,7 +55,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Mistrz Ewolucji",
           page: 140,
-          text: "na początku sesji otrzymujesz 1 Punkt Ewolucji [PE]. Za każdy nie wykorzystany w czasie sesji [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]], Szaman otrzymuje na koniec sesji 1 dodatkowy PE. Limit PE to 25 punktów. Możesz zużyć zdobyte punkty PE, by wykupić „Ewolucję” z tabelki (dla siebie lub dla innego wybranego celu w zasięgu 10 jednostek). Możesz też zużyć 6 PE by wylosować Ewolucję z tej samej tabelki dla wskazanego celu. Używanie punktów ewolucji to akcja bez kosztu energii, pewna, a czasie rzucania 1 tury. Musisz widzieć cel rzucania. Efekt Ewolucji może zostać oczyszczony przez efekty większego [[oczyszczenia|keyword:oczyszczenie]].",
+          text: "na początku sesji otrzymujesz 1 Punkt Ewolucji [PE]. Za każdy nie wykorzystany w czasie sesji [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]], Szaman otrzymuje na koniec sesji 1 dodatkowy PE. Limit PE to 25 punktów.\n\nMożesz zużyć zdobyte punkty PE, by wykupić „Ewolucję” z tabelki (dla siebie lub dla innego wybranego celu w zasięgu 10 jednostek). Możesz też zużyć 6 PE by wylosować Ewolucję z tej samej tabelki dla wskazanego celu.\n\nUżywanie punktów ewolucji to akcja bez kosztu energii, pewna, a czasie rzucania 1 tury. Musisz widzieć cel rzucania. Efekt Ewolucji może zostać oczyszczony przez efekty większego [[oczyszczenia|keyword:oczyszczenie]].",
           classPathId: "classPath:szaman:mroczny_szaman",
           level: 1,
           refs: ["table:tabela_ewolucji"],

@@ -168,7 +168,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Wewnętrzny Smok",
           page: 122,
-          text: "posyłasz w wybranym kierunku pocisk swojej wewnętrznej Energii. Zadaje on wszystkim wrogom w linii (o szerokości 3 j. i długości 10 jednostek) obrażenia [[przebijające|keyword:przebijajace]] o wysokości 1d8+1/15 SPT oraz przywraca wszystkim sojusznikom w tym obszarze 1d8+1/15 SPT punktów Życia. Można użyć raz na godzinę. Akcja zajmuje 1 turę, a jej sukces jest pewny. Koszt zdolności równy 3 punkty Energii.",
+          text: "posyłasz w wybranym kierunku pocisk swojej wewnętrznej Energii. Zadaje on wszystkim wrogom w linii (o szerokości 3 j. i długości 10 jednostek) obrażenia [[przebijające|keyword:przebijajace]] o wysokości 1d8+1/15 SPT oraz przywraca wszystkim sojusznikom w tym obszarze 1d8+1/15 SPT punktów Życia.\n\nMożna użyć raz na godzinę. Akcja zajmuje 1 turę, a jej sukces jest pewny. Koszt zdolności równy 3 punkty Energii.",
           classPathId: "classPath:mnich:droga_piesci",
           level: 21,
           mechanics: {

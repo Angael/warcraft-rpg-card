@@ -92,7 +92,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Perfekcjonizm",
           page: 173,
-          text: "ilekroć postać wykonuje rzut na sukces i osiąga przynajmniej 5 stopni sukcesu, zyskuje ładunek „Perfekcjonizmu” [można posiadać maksymalnie 1/10 INT ładunków]. Kiedy postać nie zdaje rzutu na sukces, może poświęcić wszystkie zebrane przez siebie ładunki, by zapewnić sobie bonus do szans tego rzutu o wartości 3 x liczba ładunków, potencjalnie zmieniając porażkę na sukces. Na początku każdego dnia postać traci połowę posiadanych ładunków „Perfekcjonizmu”.",
+          text: "ilekroć postać wykonuje rzut na sukces i osiąga przynajmniej 5 stopni sukcesu, zyskuje ładunek „Perfekcjonizmu” [można posiadać maksymalnie 1/10 INT ładunków].\n\nKiedy postać nie zdaje rzutu na sukces, może poświęcić wszystkie zebrane przez siebie ładunki, by zapewnić sobie bonus do szans tego rzutu o wartości 3 x liczba ładunków, potencjalnie zmieniając porażkę na sukces. Na początku każdego dnia postać traci połowę posiadanych ładunków „Perfekcjonizmu”.",
           classPathId: "classPath:majster:gnomia_inzynieria",
           level: 4,
         },

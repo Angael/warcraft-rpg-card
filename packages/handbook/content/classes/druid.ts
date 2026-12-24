@@ -20,7 +20,7 @@ const data: ClassFile = {
       width: 320,
       height: 312,
     },
-    text: "Ekwipunek początkowy:\n- Kostur\n- Znak lasu [talizman] (+2 losowej statystyki, +2 losowej statystyki, 0,25 j.)\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nZdolności:\n- „Orzeźwienie” (aktywna)\n\nUmiejętności podstawowe: [[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\n[[Ukrycie|skill:ukrycie]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Unik|skill:unik]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1), [[Sztuka Magiczna|skill:sztuka_magiczna]] (1)",
+    text: "Ekwipunek początkowy:\n- Kostur\n- Znak lasu [talizman] (+2 losowej statystyki, +2 losowej statystyki, 0,25 j.)\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nZdolności:\n- „Orzeźwienie” (aktywna)\n\nUmiejętności podstawowe: [[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Ukrycie|skill:ukrycie]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Unik|skill:unik]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1), [[Sztuka Magiczna|skill:sztuka_magiczna]] (1)",
     fields: {
       "Dostępny typ pancerza": "tkanina, skóra",
       Cechy: "+2 AGY, +2 SPT, +2 STA",
@@ -341,7 +341,7 @@ const data: ClassFile = {
           kind: "talent",
           name: "Niebieskie Dziecko",
           page: 329,
-          text: "–Księżycowy Ogień przywraca rzucającemu 1d4+1/20 SPT punkty Życia.",
+          text: "Księżycowy Ogień przywraca rzucającemu 1d4+1/20 SPT punkty Życia.",
           classId: "class:druid",
           level: 20,
           activation: "pasywna",

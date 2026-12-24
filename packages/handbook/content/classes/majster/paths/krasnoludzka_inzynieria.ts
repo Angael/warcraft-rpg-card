@@ -46,7 +46,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Dary Kuźni",
           page: 175,
-          text: "masz możliwość wzmocnienia przedmiotów swoich i sojuszników (według tabeli). Kiedy Majster awansuje na kolejny poziom, ma możliwość wymiany jednego znanego Wzmocnienia na inne dostępne. Wzmocnienie przedmiotu wymaga przebywania w Kuźni przez określony czas [podany przy opisie wzmocnienia]. Otrzymuje dodatkowo wzmocnienie „Kowal”, które nie wlicza się do limitu z tabeli. Nie można wielokrotnie wzmocnić jednego przedmiotu.",
+          text: "masz możliwość wzmocnienia przedmiotów swoich i sojuszników (według tabeli). Kiedy Majster awansuje na kolejny poziom, ma możliwość wymiany jednego znanego Wzmocnienia na inne dostępne.\n\nWzmocnienie przedmiotu wymaga przebywania w Kuźni przez określony czas [podany przy opisie wzmocnienia]. Otrzymuje dodatkowo wzmocnienie „Kowal”, które nie wlicza się do limitu z tabeli. Nie można wielokrotnie wzmocnić jednego przedmiotu.",
           classPathId: "classPath:majster:krasnoludzka_inzynieria",
           level: 1,
           refs: ["table:wzmocnienia_kleryka_kuzni"],

@@ -78,7 +78,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Burza, Ziemia i Ogień",
           page: 125,
-          text: "możesz podzielić się na 3 części – esencję Burzy, Ziemi i Ognia, które będą liczyć się jako osobne istoty, według spisanych zasad. Podczas użycia zdolności, wybierz jedną z esencji, która będzię główną. Esencje poboczne są twoimi kopiami poza posiadaniem: 10 Życia, 4 Energii i brakiem Pancerza. Życie i Energia esencji wzrastają z poziomem. Obrażenia, leczenie i [[osłony|keyword:oslona]] wszystkich Esencji są zmniejszone o połowę. Rozdzielenie trwa maksymalnie 10 tur. Esencja główna może wchłonąć esencje poboczne [0,5 tury, pewne] i się scalić.",
+          text: "możesz podzielić się na 3 części – esencję Burzy, Ziemi i Ognia, które będą liczyć się jako osobne istoty, według spisanych zasad. Podczas użycia zdolności, wybierz jedną z esencji, która będzię główną.\n\nEsencje poboczne są twoimi kopiami poza posiadaniem: 10 Życia, 4 Energii i brakiem Pancerza. Życie i Energia esencji wzrastają z poziomem.\n\nObrażenia, leczenie i [[osłony|keyword:oslona]] wszystkich Esencji są zmniejszone o połowę. Rozdzielenie trwa maksymalnie 10 tur. Esencja główna może wchłonąć esencje poboczne [0,5 tury, pewne] i się scalić.",
           classPathId: "classPath:mnich:droga_burzy_ziemi_i_ognia",
           level: 1,
           fields: {
@@ -279,7 +279,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Jedność z ziemią",
           page: 125,
-          text: "otrzymanie [[Osłony|keyword:oslona]] powoduje poniższe efekty, w zależności od środowiska w jakim się znajdujesz (lub jakie jest najbliższe): o Las/teren trawiasty – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Życia. o Góry – Osłona zwiększa się o 1d4. o Woda – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Energii. Powyższe efekty są podwojone na Esencji Ziemi.",
+          text: "otrzymanie [[Osłony|keyword:oslona]] powoduje poniższe efekty, w zależności od środowiska w jakim się znajdujesz (lub jakie jest najbliższe):\n- Las/teren trawiasty – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Życia.\n- Góry – Osłona zwiększa się o 1d4.\n- Woda – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Energii.\n\nPowyższe efekty są podwojone na Esencji Ziemi.",
           classPathId: "classPath:mnich:droga_burzy_ziemi_i_ognia",
           level: 17,
         },

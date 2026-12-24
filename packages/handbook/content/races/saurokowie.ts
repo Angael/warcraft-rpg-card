@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 792,
       },
     ],
-    text: "### Stworzeni do Walki\n\nLud jaszczuroludzi zwanych Saurokami, według legend Pandarii, powstał w wyniku eksperymentów Mogu, którzy stworzyć chcieli rasę sług urodzonych do walki za ich imperium. W ten sposób stworzyli sobie krwiożerczych wrogów – z czasem, rebelianci Sauroków atakowali Mogu, żyjąc ze wszystkiego co zrabują. Obecnie prowadzą podobny, łupieżczy styl życia. Kierowani swoimi morderczymi instynktami i nienasyconym głodem atakują wszystkie ludy Pandarii, zorganizowani w kryjące się po gęstwinach bandy. Ich pierwotny głód mięsa i walki nie pozwala im zorganizować się w złożone społeczeństwo, ale pojedyncze grupy potrafią zorganizować ataki poza Pandarię – najsłynniejsza, poprowadzona przez Vordrakę Koszmar Głębokich Mórz, obrała za cel Wędrującą Wyspę pandarenów.",
+    text: "### Stworzeni do Walki\n\nLud jaszczuroludzi zwanych Saurokami, według legend Pandarii, powstał w wyniku eksperymentów Mogu, którzy stworzyć chcieli rasę sług urodzonych do walki za ich imperium. W ten sposób stworzyli sobie krwiożerczych wrogów – z czasem, rebelianci Sauroków atakowali Mogu, żyjąc ze wszystkiego co zrabują.\n\nObecnie prowadzą podobny, łupieżczy styl życia. Kierowani swoimi morderczymi instynktami i nienasyconym głodem atakują wszystkie ludy Pandarii, zorganizowani w kryjące się po gęstwinach bandy. Ich pierwotny głód mięsa i walki nie pozwala im zorganizować się w złożone społeczeństwo, ale pojedyncze grupy potrafią zorganizować ataki poza Pandarię – najsłynniejsza, poprowadzona przez Vordrakę Koszmar Głębokich Mórz, obrała za cel Wędrującą Wyspę pandarenów.",
     fields: {
       Rozmiar: "średni [1,6-2,1 m]",
       Języki: "wspólny, mogu",

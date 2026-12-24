@@ -128,7 +128,7 @@ const data: RaceFile = {
           kind: "ability",
           name: "Taniec ostrzy",
           page: 42,
-          text: "jeśli w swojej turze przemieściłeś się o co najmniej 4 j., oraz wykonałeś akcję ofensywną, zyskujesz 1 ładunek Zwinności. Możesz posiadać maksymalnie 5 ładunków. Na początku tury, możesz jako darmowa akcja wykorzystać 2 Zwinności by podnieść pierwsze zadawane obrażenia w obecnej turze o 1+1/10 poziomu lub zwiększyć zasięg ruchów o +1/+1/+2 w tej turze.",
+          text: "jeśli w swojej turze przemieściłeś się o co najmniej 4 j., oraz wykonałeś akcję ofensywną, zyskujesz 1 ładunek Zwinności.\n\nMożesz posiadać maksymalnie 5 ładunków. Na początku tury, możesz jako darmowa akcja wykorzystać 2 Zwinności by podnieść pierwsze zadawane obrażenia w obecnej turze o 1+1/10 poziomu lub zwiększyć zasięg ruchów o +1/+1/+2 w tej turze.",
           fields: {
             "Czas rzucania": "darmowe",
             Koszt: "2 ładunki Zwinności",
@@ -169,7 +169,7 @@ const data: RaceFile = {
             height: 694,
           },
         ],
-        text: "Lud Pearlfin w swojej świetności tysiąclecia temu pomógł Hozenom. Z czasem rośli w siłę, aż zepchnęli Jinyu zamieszkujących Pandarię niemal wyłącznie do wioski Pearlfin, ostatniego bastionu, gdzie wodny lud ma przewagę nad wrogiem. Niektórzy Jinyu wsłuchują się w płynący nurt, by czytać przyszłość i pomóc zrozumieć codzienne rozterki. Takich mędrców nazywa się Mówcami Wód i szanowani są nie tylko wśród Jinyu, ale również wśród innych ras.",
+        text: "Lud Pearlfin w swojej świetności tysiąclecia temu pomógł Hozenom. Z czasem rośli w siłę, aż zepchnęli Jinyu zamieszkujących Pandarię niemal wyłącznie do wioski Pearlfin, ostatniego bastionu, gdzie wodny lud ma przewagę nad wrogiem.\n\nNiektórzy Jinyu wsłuchują się w płynący nurt, by czytać przyszłość i pomóc zrozumieć codzienne rozterki. Takich mędrców nazywa się Mówcami Wód i szanowani są nie tylko wśród Jinyu, ale również wśród innych ras.",
         fields: {
           "Cechy rasowe": "+4 INT, -2 STA",
           Otrzymuje: "„Wyczucie Aury (1)”",
@@ -213,7 +213,7 @@ const data: RaceFile = {
           kind: "ability",
           name: "Strumień Świadomości",
           page: 42,
-          text: "Jinyu może zapytać duchy wody o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Nie musi ona zawierać dokładnej odpowiedzi na zadane pytanie. Przeprowadzenie rytuału zajmuje 30 minut i musi odbywać się pod wodą. Możesz przeprowadzić 1 rytuał dziennie.",
+          text: "Jinyu może zapytać duchy wody o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Nie musi ona zawierać dokładnej odpowiedzi na zadane pytanie.\n\nPrzeprowadzenie rytuału zajmuje 30 minut i musi odbywać się pod wodą. Możesz przeprowadzić 1 rytuał dziennie.",
         },
       ],
     },

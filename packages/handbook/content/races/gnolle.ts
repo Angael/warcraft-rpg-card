@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 761,
       },
     ],
-    text: "### Dzicy Łupieżcy\n\nGnolle są rasą dziką, brutalną i drapieżną. Ich plemiona skupiają się wokół najsilniejszych osobników i rządzone są twardą ręką. Gnolle prowadzą w większości koczownicy tryb życia – przemierzają obrzeża ziem ras osiadłych [i bardziej cywilizowanych], grabiąc je, plądrując i mordując pomniejsze grupy oporu. Kiedy przeciwnicy zbierają wobec nich większe siły, Gnolle najczęściej uciekają przez niedostępne dzicze. Czasami zdarza się, że jeden Gnoll, będzie tak silny i charyzmatyczny, że zjednoczy ze sobą wiele pomniejszych plemion. Gnoll taki zostaje obwołany „królem” i ma do swojej dyspozycji armię spragnionych walki grabieżców.",
+    text: "### Dzicy Łupieżcy\n\nGnolle są rasą dziką, brutalną i drapieżną. Ich plemiona skupiają się wokół najsilniejszych osobników i rządzone są twardą ręką.\n\nGnolle prowadzą w większości koczownicy tryb życia – przemierzają obrzeża ziem ras osiadłych [i bardziej cywilizowanych], grabiąc je, plądrując i mordując pomniejsze grupy oporu. Kiedy przeciwnicy zbierają wobec nich większe siły, Gnolle najczęściej uciekają przez niedostępne dzicze.\n\nCzasami zdarza się, że jeden Gnoll, będzie tak silny i charyzmatyczny, że zjednoczy ze sobą wiele pomniejszych plemion. Gnoll taki zostaje obwołany „królem” i ma do swojej dyspozycji armię spragnionych walki grabieżców.",
     fields: {
       Rozmiar: "średni [1,4-1,7 m]",
       Języki: "wspólny",
@@ -52,7 +52,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Drapieżność",
       page: 48,
-      text: "kiedy Gnoll zadaje obrażenia wrogowi [nie w czasie], zyskuje +3% szansy na trafienie krytyczne do końca kolejnej tury [nie kumuluje się]. Po zabiciu wroga, który składał się z ciała, możesz poświęcić 5 minut, by pozyskać z pozostałości określoną liczbę dziennych porcji jedzenia [cel mały: 1 porcja, średni: 2 porcje, duży: 4 porcje].",
+      text: "kiedy Gnoll zadaje obrażenia wrogowi [nie w czasie], zyskuje +3% szansy na trafienie krytyczne do końca kolejnej tury [nie kumuluje się].\n\nPo zabiciu wroga, który składał się z ciała, możesz poświęcić 5 minut, by pozyskać z pozostałości określoną liczbę dziennych porcji jedzenia [cel mały: 1 porcja, średni: 2 porcje, duży: 4 porcje].",
     },
     {
       id: "ability:gnolle:taktyka_stadna",

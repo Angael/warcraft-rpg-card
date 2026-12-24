@@ -454,7 +454,7 @@ function structureIssues(
   const out: string[] = [];
   if (e.kind === "table") {
     const core = (e.columns ?? []).filter((c) => CORE_STATS.has(c.trim()));
-    if (parent?.kind === "creature" || core.length >= 6)
+    if (core.length >= (parent?.kind === "creature" ? 1 : 6))
       out.push(
         "struct-statblock-table: characteristics row of a stat block — put WS…CHA into the creature's stats",
       );

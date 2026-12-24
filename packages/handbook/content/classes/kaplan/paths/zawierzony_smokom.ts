@@ -52,139 +52,199 @@ const data: PathFile = {
                 {
                   id: "czerwone",
                   grants: [
-                    { kind: "characteristic", stat: "STA", amount: 1 },
-                    { kind: "characteristic", stat: "CHA", amount: 1 },
                     {
                       kind: "characteristic",
                       stat: "STA",
                       amount: 1,
-                      when: { level: 4 },
                     },
                     {
                       kind: "characteristic",
                       stat: "CHA",
                       amount: 1,
-                      when: { level: 4 },
                     },
                     {
                       kind: "characteristic",
                       stat: "STA",
                       amount: 1,
-                      when: { level: 12 },
+                      when: {
+                        level: 4,
+                      },
                     },
                     {
                       kind: "characteristic",
                       stat: "CHA",
                       amount: 1,
-                      when: { level: 12 },
+                      when: {
+                        level: 4,
+                      },
                     },
                     {
                       kind: "characteristic",
                       stat: "STA",
                       amount: 1,
-                      when: { level: 16 },
+                      when: {
+                        level: 12,
+                      },
                     },
                     {
                       kind: "characteristic",
                       stat: "CHA",
                       amount: 1,
-                      when: { level: 16 },
+                      when: {
+                        level: 12,
+                      },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "STA",
+                      amount: 1,
+                      when: {
+                        level: 16,
+                      },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "CHA",
+                      amount: 1,
+                      when: {
+                        level: 16,
+                      },
                     },
                   ],
                 },
                 {
                   id: "zielone",
                   grants: [
-                    { kind: "characteristic", stat: "SPT", amount: 2 },
                     {
                       kind: "characteristic",
                       stat: "SPT",
                       amount: 2,
-                      when: { level: 4 },
                     },
                     {
                       kind: "characteristic",
                       stat: "SPT",
                       amount: 2,
-                      when: { level: 12 },
+                      when: {
+                        level: 4,
+                      },
                     },
                     {
                       kind: "characteristic",
                       stat: "SPT",
                       amount: 2,
-                      when: { level: 16 },
+                      when: {
+                        level: 12,
+                      },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "SPT",
+                      amount: 2,
+                      when: {
+                        level: 16,
+                      },
                     },
                   ],
                 },
                 {
                   id: "brazowe",
                   grants: [
-                    { kind: "characteristic", stat: "SPT", amount: 1 },
                     {
                       kind: "characteristic",
                       stat: "SPT",
                       amount: 1,
-                      when: { level: 4 },
                     },
                     {
                       kind: "characteristic",
                       stat: "SPT",
                       amount: 1,
-                      when: { level: 12 },
+                      when: {
+                        level: 4,
+                      },
                     },
                     {
                       kind: "characteristic",
                       stat: "SPT",
                       amount: 1,
-                      when: { level: 16 },
+                      when: {
+                        level: 12,
+                      },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "SPT",
+                      amount: 1,
+                      when: {
+                        level: 16,
+                      },
                     },
                   ],
                 },
                 {
                   id: "niebieskie",
                   grants: [
-                    { kind: "characteristic", stat: "INT", amount: 1 },
                     {
                       kind: "characteristic",
                       stat: "INT",
                       amount: 1,
-                      when: { level: 4 },
                     },
                     {
                       kind: "characteristic",
                       stat: "INT",
                       amount: 1,
-                      when: { level: 12 },
+                      when: {
+                        level: 4,
+                      },
                     },
                     {
                       kind: "characteristic",
                       stat: "INT",
                       amount: 1,
-                      when: { level: 16 },
+                      when: {
+                        level: 12,
+                      },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "INT",
+                      amount: 1,
+                      when: {
+                        level: 16,
+                      },
                     },
                   ],
                 },
                 {
                   id: "czarne",
                   grants: [
-                    { kind: "characteristic", stat: "STA", amount: 2 },
                     {
                       kind: "characteristic",
                       stat: "STA",
                       amount: 2,
-                      when: { level: 4 },
                     },
                     {
                       kind: "characteristic",
                       stat: "STA",
                       amount: 2,
-                      when: { level: 12 },
+                      when: {
+                        level: 4,
+                      },
                     },
                     {
                       kind: "characteristic",
                       stat: "STA",
                       amount: 2,
-                      when: { level: 16 },
+                      when: {
+                        level: 12,
+                      },
+                    },
+                    {
+                      kind: "characteristic",
+                      stat: "STA",
+                      amount: 2,
+                      when: {
+                        level: 16,
+                      },
                     },
                   ],
                 },
@@ -197,7 +257,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Smocze Skrzydła",
           page: 106,
-          text: "jeśli suma twojego Ducha (SPT) i Zręczności (AGY) wynosi co najmniej 70, możesz wezwać moc stada, by użyczyło Ci skrzydeł i zdolności latania na 10 minut. Można użyć 1+1/5 poziomu razy na dzień. W czasie lotu nie możesz wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Jeśli już posiadałeś zdolność do lotu, możesz dać „Smocze Skrzydła” wybranemu sojusznikowi, jednak wówczas efekt ten trwa jedynie 1 minutę.",
+          text: "jeśli suma twojego Ducha (SPT) i Zręczności (AGY) wynosi co najmniej 70, możesz wezwać moc stada, by użyczyło Ci skrzydeł i zdolności latania na 10 minut. Można użyć 1+1/5 poziomu razy na dzień.\n\nW czasie lotu nie możesz wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Jeśli już posiadałeś zdolność do lotu, możesz dać „Smocze Skrzydła” wybranemu sojusznikowi, jednak wówczas efekt ten trwa jedynie 1 minutę.",
           fields: {
             Odnowienie: "1+1/5 poziomu razy na dzień",
           },

@@ -107,7 +107,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Powierzchnia świeci jasno, skrywając cienie",
           page: 102,
-          text: "jeśli masz przynajmniej 50 punktów [[Szaleństwa|keyword:szalenstwo]], twoje zdolności leczące wyprowadzone w zakresie trafienia krytycznego przywrócą 150% Życia. Po osiągnięciu poziomu 16-tego tracisz dostęp do zdolności z księgi Światła Kapłana. PU użyte do wykupienia zdolności z tejże Księgi zostaną zrefundowane. „Uderzenie Umysłu” i „Pocisk Pustki” wyrzucone w zakresie trafienia krytycznego wywołają test na „Ogłuszenie (0)”.",
+          text: "jeśli masz przynajmniej 50 punktów [[Szaleństwa|keyword:szalenstwo]], twoje zdolności leczące wyprowadzone w zakresie trafienia krytycznego przywrócą 150% Życia.\n\nPo osiągnięciu poziomu 16-tego tracisz dostęp do zdolności z księgi Światła Kapłana. PU użyte do wykupienia zdolności z tejże Księgi zostaną zrefundowane.\n\n„Uderzenie Umysłu” i „Pocisk Pustki” wyrzucone w zakresie trafienia krytycznego wywołają test na „Ogłuszenie (0)”.",
           classPathId: "classPath:kaplan:kultysta_przedwiecznych_bogow",
           level: 7,
           grants: [
@@ -164,7 +164,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "N’Zoth, Król Szaleństwa",
           page: 102,
-          text: "twoje Życie rośnie o 1+1/10 twojej Inteligencji; ilość Punktów Przeznaczenia rośnie o 1. Dodatkowo zdolność „Mroczne Wizje” może nakłaniać cel do woli Kapłana. Rzucający i cel wykonują rzut na Duch (SPT) – jeśli Kapłan osiągnie więcej stopni sukcesu, może wywrzeć na celu określoną przez siebie sugestię. Im więcej stopni sukcesu względem celu, tym lepszy skutek.",
+          text: "twoje Życie rośnie o 1+1/10 twojej Inteligencji; ilość Punktów Przeznaczenia rośnie o 1.\n\nDodatkowo zdolność „Mroczne Wizje” może nakłaniać cel do woli Kapłana. Rzucający i cel wykonują rzut na Duch (SPT) – jeśli Kapłan osiągnie więcej stopni sukcesu, może wywrzeć na celu określoną przez siebie sugestię. Im więcej stopni sukcesu względem celu, tym lepszy skutek.",
           classPathId: "classPath:kaplan:kultysta_przedwiecznych_bogow",
           level: 12,
           grants: [
@@ -241,7 +241,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Wrota Ny’Alotha",
           page: 102,
-          text: "otwierasz przejście [3x1 pola] do wymiaru przekraczającego możliwości pojmowania śmiertelników. Z tej niezbadanej przestrzeni nie ma powrotu. Wrota utrzymują się 9 tur i mają szansę (67%) na pochwycenie każdej pobliskiej istoty w zasięgu 15 jednostek (osobny rzut na każdy cel w zasięgu) Obcymi Mackami. Macka ma 10+1/10 STA Życia i będzie przyciągała pochwyconą istotę o 1d4+1 jednostek co turę do momentu jej uwolnienia lub zagłady w odmętach Śniącego Miasta.",
+          text: "otwierasz przejście [3x1 pola] do wymiaru przekraczającego możliwości pojmowania śmiertelników. Z tej niezbadanej przestrzeni nie ma powrotu.\n\nWrota utrzymują się 9 tur i mają szansę (67%) na pochwycenie każdej pobliskiej istoty w zasięgu 15 jednostek (osobny rzut na każdy cel w zasięgu) Obcymi Mackami. Macka ma 10+1/10 STA Życia i będzie przyciągała pochwyconą istotę o 1d4+1 jednostek co turę do momentu jej uwolnienia lub zagłady w odmętach Śniącego Miasta.",
           classPathId: "classPath:kaplan:kultysta_przedwiecznych_bogow",
           level: 23,
           fields: {

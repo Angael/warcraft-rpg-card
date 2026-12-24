@@ -64,7 +64,7 @@ const data: KeywordsFile = {
       name: "Szybkość",
       page: 5,
       parentId: "rule:cechy_i_statystyki",
-      text: "Inicjatywa Bohatera. Na początku walki przez rzut 1d20+Szybkość decydujemy o kolejności akcji postaci – postacie wykonują swoje tury od najwyższej do najniższej Inicjatywy. W przypadku równej Inicjatywy graczy, wybierają oni kto pierwszy będzie podejmować akcje. Jeśli Inicjatywa gracza oraz postaci niezależnej są równe, pierwszy podejmuje akcje gracz.",
+      text: "Inicjatywa Bohatera. Na początku walki przez rzut 1d20+Szybkość decydujemy o kolejności akcji postaci – postacie wykonują swoje tury od najwyższej do najniższej Inicjatywy.\n\nW przypadku równej Inicjatywy graczy, wybierają oni kto pierwszy będzie podejmować akcje. Jeśli Inicjatywa gracza oraz postaci niezależnej są równe, pierwszy podejmuje akcje gracz.",
     },
     {
       id: "keyword:ruch_szarza_bieg",
@@ -136,7 +136,7 @@ const data: KeywordsFile = {
       name: "Szaleństwo",
       page: 6,
       parentId: "rule:cechy_i_statystyki",
-      text: "Podczas swoich podróży, psychika Bohatera może zostać zraniona równie mocno, co jego ciało. Śmierć przyjaciela? Utrata członków drużyny? Niewytłumaczalne zdarzenia? Spotkania z istotami, których moc przekracza wyobrażenia Bohatera? Wiele mroku kryje się w świecie. Postać może w takich sytuacjach musieć wykonać test na Szaleństwo, według tabeli.",
+      text: "Podczas swoich podróży, psychika Bohatera może zostać zraniona równie mocno, co jego ciało. Śmierć przyjaciela? Utrata członków drużyny? Niewytłumaczalne zdarzenia? Spotkania z istotami, których moc przekracza wyobrażenia Bohatera?\n\nWiele mroku kryje się w świecie. Postać może w takich sytuacjach musieć wykonać test na Szaleństwo, według tabeli.",
       refs: ["table:tabele_szalenstwa"],
     },
     {
@@ -145,7 +145,7 @@ const data: KeywordsFile = {
       name: "Atak Podstawowy",
       page: 8,
       parentId: "rule:mechaniki_gry",
-      text: "Akcja „Atak podstawowy” zajmuje 0,5 tury i powoduje wyprowadzania standardowego ataku w walce wręcz. Jego szansa na sukces to WS + MBB. Zadaje on obrażenia od broni (szczegóły w Suplemencie Przedmiotów). Atak podstawowy bez broni zadaje obrażenia równe 1+1/20 STR. Atak podstawowy bronią improwizowaną zadaje obrażenia równe 1d6-1+1/20 STR [broń jednoręczna], lub 1d10-2+1/10 STR [broń dwuręczna]. Szansa na trafienie ataku wyprowadzonego bronią improwizowaną jest zmniejszona o 10.",
+      text: "Akcja „Atak podstawowy” zajmuje 0,5 tury i powoduje wyprowadzania standardowego ataku w walce wręcz. Jego szansa na sukces to WS + MBB. Zadaje on obrażenia od broni (szczegóły w Suplemencie Przedmiotów).\n\nAtak podstawowy bez broni zadaje obrażenia równe 1+1/20 STR. Atak podstawowy bronią improwizowaną zadaje obrażenia równe 1d6-1+1/20 STR [broń jednoręczna], lub 1d10-2+1/10 STR [broń dwuręczna]. Szansa na trafienie ataku wyprowadzonego bronią improwizowaną jest zmniejszona o 10.",
       refs: [
         "table:suplement_przedmiotow",
         "table:bronie_jednoreczne",
@@ -158,7 +158,7 @@ const data: KeywordsFile = {
       name: "Strzał Podstawowy",
       page: 8,
       parentId: "rule:mechaniki_gry",
-      text: "Akcja „Strzał podstawowy” zajmuje 0,5 tury. Jest to standardowa akcja ofensywna przy użyciu broni zasięgowej: łuków, kusz, strzelb i różdżek. Jego szansa to BS+MBS. Zadaje obrażenia od broni (szczegóły w Suplemencie Przedmiotów). Niepowodzenie akcji „Strzał” - kiedy postać nie zdaje testu na akcję typu „strzał”, strzały i tak są wystrzeliwane z broni. Kara za strzał w zwarciu - wszystkie akcje typu „Strzał” posiadają karę o wartości -20 na sukces za oddanie strzału w cel w zwarciu. Strzał w cel poza zwarciem, mimo posiadania innej istoty w zwarciu, odbywa się bez kar. W przeciwieństwie do akcji typu „wzmocnienie ataku”, akcja „wzmocnienie strzału” nie utrzymuje się (w razie chybienia atakiem) do końca kolejnej tury, a tracone są wraz ze strzałem – wzmocniona strzała opuszcza broń strzelecką, w przeciwieństwie do broni białej, która zostałaby w ręce atakującego.",
+      text: "Akcja „Strzał podstawowy” zajmuje 0,5 tury. Jest to standardowa akcja ofensywna przy użyciu broni zasięgowej: łuków, kusz, strzelb i różdżek. Jego szansa to BS+MBS. Zadaje obrażenia od broni (szczegóły w Suplemencie Przedmiotów).\n\nNiepowodzenie akcji „Strzał” - kiedy postać nie zdaje testu na akcję typu „strzał”, strzały i tak są wystrzeliwane z broni.\n\nKara za strzał w zwarciu - wszystkie akcje typu „Strzał” posiadają karę o wartości -20 na sukces za oddanie strzału w cel w zwarciu. Strzał w cel poza zwarciem, mimo posiadania innej istoty w zwarciu, odbywa się bez kar.\n\nW przeciwieństwie do akcji typu „wzmocnienie ataku”, akcja „wzmocnienie strzału” nie utrzymuje się (w razie chybienia atakiem) do końca kolejnej tury, a tracone są wraz ze strzałem – wzmocniona strzała opuszcza broń strzelecką, w przeciwieństwie do broni białej, która zostałaby w ręce atakującego.",
       refs: [
         "table:suplement_przedmiotow",
         "table:bronie_zasiegowa_jednoreczna_2",
@@ -171,7 +171,7 @@ const data: KeywordsFile = {
       name: "Strzał podstawowy bronią miotaną",
       page: 8,
       parentId: "rule:mechaniki_gry",
-      text: "Użytkowanie broni miotanej różni się od typowej broni strzeleckiej. Zasięg strzału podstawowego dla tego typu uzbrojenia wynosi 5+1/15 STR j., natomiast szansa na trafienie jest kalkulowana używając Strzelectwa (BS) i Mistrzostwa Broni Białej (zamiast Mistrzostwa Broni Strzeleckiej), a więc wynosi BS + MBB. Do strzałów podstawowych bronią miotaną przeznaczone jest specjalnie wyważone uzbrojenie: oszczepy, topory i sztylety. Jeśli istota wykonuje rzut inną bronią niż do tego celu przeznaczono, kostka obrażeń spada (z 1d(X) to 1d(X-2), a szansa na sukces zmniejsza się o 20. Wykonanie rzutu standardową bronią strzelecką (łuki, strzelby itp.) zada jedynie 1d4+1/20 STR, a szansa na trafienie jest zmniejszona o 20.",
+      text: "Użytkowanie broni miotanej różni się od typowej broni strzeleckiej. Zasięg strzału podstawowego dla tego typu uzbrojenia wynosi 5+1/15 STR j., natomiast szansa na trafienie jest kalkulowana używając Strzelectwa (BS) i Mistrzostwa Broni Białej (zamiast Mistrzostwa Broni Strzeleckiej), a więc wynosi BS + MBB. Do strzałów podstawowych bronią miotaną przeznaczone jest specjalnie wyważone uzbrojenie: oszczepy, topory i sztylety.\n\nJeśli istota wykonuje rzut inną bronią niż do tego celu przeznaczono, kostka obrażeń spada (z 1d(X) to 1d(X-2), a szansa na sukces zmniejsza się o 20. Wykonanie rzutu standardową bronią strzelecką (łuki, strzelby itp.) zada jedynie 1d4+1/20 STR, a szansa na trafienie jest zmniejszona o 20.",
     },
     {
       id: "keyword:trafienie_krytyczne",
@@ -179,7 +179,7 @@ const data: KeywordsFile = {
       name: "Trafienie krytyczne",
       page: 8,
       parentId: "rule:mechaniki_gry",
-      text: "Rzut w zakresie trafienia krytycznego na akcje typu „atak” lub „strzał” powoduje zadanie 150% obrażeń. Taki rzut nie skutkuje jednak pewnym sukcesem: na przykład, zakładając szansę na trafienie krytyczne o wartości 17, oraz szansę na atak podstawowy o wartości 14, rzut na sukces o wartości 15 kończy się niepowodzeniem. Zdolności nie zadają obrażeń krytycznych (te, które nie posiadają typu akcji „atak” lub „strzał”). Niektóre specjalne zdolności i bonusy umożliwiają również na zadanie obrażeń krytycznych zdolnościami, lub wywołanie innych efektów opisanych w danym bonusie.",
+      text: "Rzut w zakresie trafienia krytycznego na akcje typu „atak” lub „strzał” powoduje zadanie 150% obrażeń. Taki rzut nie skutkuje jednak pewnym sukcesem: na przykład, zakładając szansę na trafienie krytyczne o wartości 17, oraz szansę na atak podstawowy o wartości 14, rzut na sukces o wartości 15 kończy się niepowodzeniem.\n\nZdolności nie zadają obrażeń krytycznych (te, które nie posiadają typu akcji „atak” lub „strzał”). Niektóre specjalne zdolności i bonusy umożliwiają również na zadanie obrażeń krytycznych zdolnościami, lub wywołanie innych efektów opisanych w danym bonusie.",
     },
     {
       id: "keyword:reakcja",
@@ -187,7 +187,7 @@ const data: KeywordsFile = {
       name: "Reakcja",
       page: 9,
       parentId: "rule:mechaniki_gry",
-      text: "Akcja „Reakcja” jako jedyna nie jest używana w czasie tury gracza, lecz w momencie, kiedy gracz jest atakowany. Ten typ akcji może być użyty bazowo raz na turę. Przeciwko pojedynczej akcji wroga, można użyć maksymalnie 1 reakcji, chyba że jedna z nich jest darmowa. „Blok”, darmowa reakcja opisana szczegółowo poniżej, nie czerpie korzyści z bonusów oraz kar do szans wszystkich reakcji, efekt musi konkretnie precyzować, że wpływa blok (a więc +5 do szans reakcji nie zwiększy szans na blok, ale +5 do szans na blok już tak, mimo tego, że Blok jest reakcją). „Blok” jest nietypową, darmową akcją typu „Reakcja”, co znaczy, że można jej używać niezależnie od limitu reakcji na turę, a modyfikacje szans na reakcje nie wpływają na szansę bloku. Może wykonać go osoba korzystająca z tarczy lub istota, która otrzymuje szansę na niego z innych źródeł. Blok to szansa na całkowite uniknięcie obrażeń, o ile nie przekraczają one (15+poziom blokującego) punktów (nadmiar obrażeń większych niż ta wartość jest przekazywany postaci). Blok jest reakcją, więc nie może chronić przed obrażeniami natychmiastowymi. Blok nie chroni przed obrażeniami od upadku. Blok w zakresie 96-100 nie generuje efektów z Tabeli „Pecha”. W związku ze standardowo niską szansą, Blok nie ma interakcji z efektami pasywnymi, które biorą pod uwagę lub aktywują się w momencie nie zdania testu na sukces (np. zdolność rasowa człowieka „Determinacja”) – chyba, że zaznaczono inaczej. Akcja „Atak okazji” jest nietypową akcją typu „Reakcja”. Umożliwia zaatakowanie atakiem podstawowym wroga, który opuszcza twoją strefę zwarcia [promień 1,5 j. wokół Ciebie]. Jeśli wróg opuścił twoją strefę zwarcia w wyniku twojej akcji (pchnięcia, zdolności itp.), wówczas nie możesz wykonać Ataku Okazji. Jeśli wróg w którego próbujesz wykonać Atak Okazji, zarazem wszedł w i opuścił twoją strefę kontroli jedną, nieswoją akcją (pchnięcie, zdolność innej istoty), Atak Okazji w taki cel odbywa się z karą -30 do sukcesu.",
+      text: "Akcja „Reakcja” jako jedyna nie jest używana w czasie tury gracza, lecz w momencie, kiedy gracz jest atakowany. Ten typ akcji może być użyty bazowo raz na turę. Przeciwko pojedynczej akcji wroga, można użyć maksymalnie 1 reakcji, chyba że jedna z nich jest darmowa.\n\n„Blok”, darmowa reakcja opisana szczegółowo poniżej, nie czerpie korzyści z bonusów oraz kar do szans wszystkich reakcji, efekt musi konkretnie precyzować, że wpływa blok (a więc +5 do szans reakcji nie zwiększy szans na blok, ale +5 do szans na blok już tak, mimo tego, że Blok jest reakcją).\n\n„Blok” jest nietypową, darmową akcją typu „Reakcja”, co znaczy, że można jej używać niezależnie od limitu reakcji na turę, a modyfikacje szans na reakcje nie wpływają na szansę bloku. Może wykonać go osoba korzystająca z tarczy lub istota, która otrzymuje szansę na niego z innych źródeł. Blok to szansa na całkowite uniknięcie obrażeń, o ile nie przekraczają one (15+poziom blokującego) punktów (nadmiar obrażeń większych niż ta wartość jest przekazywany postaci).\n\nBlok jest reakcją, więc nie może chronić przed obrażeniami natychmiastowymi. Blok nie chroni przed obrażeniami od upadku. Blok w zakresie 96-100 nie generuje efektów z Tabeli „Pecha”. W związku ze standardowo niską szansą, Blok nie ma interakcji z efektami pasywnymi, które biorą pod uwagę lub aktywują się w momencie nie zdania testu na sukces (np. zdolność rasowa człowieka „Determinacja”) – chyba, że zaznaczono inaczej.\n\nAkcja „Atak okazji” jest nietypową akcją typu „Reakcja”. Umożliwia zaatakowanie atakiem podstawowym wroga, który opuszcza twoją strefę zwarcia [promień 1,5 j. wokół Ciebie].\n\nJeśli wróg opuścił twoją strefę zwarcia w wyniku twojej akcji (pchnięcia, zdolności itp.), wówczas nie możesz wykonać Ataku Okazji. Jeśli wróg w którego próbujesz wykonać Atak Okazji, zarazem wszedł w i opuścił twoją strefę kontroli jedną, nieswoją akcją (pchnięcie, zdolność innej istoty), Atak Okazji w taki cel odbywa się z karą -30 do sukcesu.",
     },
     {
       id: "keyword:ruch",
@@ -195,7 +195,7 @@ const data: KeywordsFile = {
       name: "Ruch",
       page: 9,
       parentId: "rule:mechaniki_gry",
-      text: "Akcja „Ruch” zajmuje 0,5 tury. W jej wyniku postać przemieszcza się o 1+1/10 AGY j. Jako akcja typu „Ruch”, może być wykonana więcej niż raz na turę. Akcja „Szarża” zajmuję 1 turę. Pozwala przemieścić się do wroga (3+1/10 AGY j.) w zasięg zwarcia, po czym wyprowadzić w niego atak podstawowy (z szansą na sukces zwiększoną o 10). Dodatkowo, obrażenia zadane przy użyciu „Szarży” są zwiększone o 1/20 AGY. W trakcie szarży, postać musi poruszyć się o co najmniej 1 j. Nie można użyć przeciwko przeciwnikowi, który na początku szarży znajduje się w zwarciu z postacią. Zużywa 1 Kondycji. Akcja „Bieg” zajmuję 1 turę. W jej wyniku postać przemieszcza się o 4+1/5 AGY j. Zużywa 1 Kondycji. Akcja „Skok” zajmuje 0,5 tury i zużywa 2 Kondycji. Akcja ta dzieli się na dwie osobne akcje: „Skok w dal” i „Skok wzwyż”:\n\n„Skok w dal” ma zasięg 2+1/15 STR j., o ile przed jego wykonaniem wykonałeś rozbieg długości przynajmniej 3 j. w kierunku skoku (jeśli tego nie zrobiłeś, zasięg skoku jest skrócony do połowy tej wartości zaokrąglonej w dół). Podejmując się skoku, możesz wykonać rzut na „Atletykę” – za każde 2 stopnie sukcesu rzutu, zasięg skoku zwiększa się o 1 j., natomiast za każde 2 stopnie porażki, zmniejsza się o 1 j. Niektóre czynniki zmniejszają zasięg „Skoku w dal”. Są to między innymi:\n- rozmiar mały lub mniejszy – zmniejsza o 1 j.\n- używanie pancerzy lekkich (co najmniej 3 elementy lekkie lub cięższe) – zmniejsza o 1 j. [nie kumuluje się z karą za pancerze płytowe]\n- używanie pancerzy płytowych (co najmniej 3 elementy płytowe) – zmniejsza o 2 j.\n- wartość Żywotności (STA) większa od Siły (STR) co najmniej dwukrotnie – zmniejsza o 1 j.\n\n„Skok wzwyż” ma zasięg 1+1/20 STR j. i wymaga co najmniej 2 j. rozpędu (inaczej jego zasięg jest zmniejszony do połowy tej wartości zaokrąglonej w dół). Podejmując się skoku, możesz wykonać rzut na „Atletykę” – za każde 3 stopnie sukcesu rzutu, zasięg skoku zwiększa się o 1 j., natomiast za każde 3 stopnie porażki, zmniejsza się o 1 j.",
+      text: "Akcja „Ruch” zajmuje 0,5 tury. W jej wyniku postać przemieszcza się o 1+1/10 AGY j. Jako akcja typu „Ruch”, może być wykonana więcej niż raz na turę.\n\nAkcja „Szarża” zajmuję 1 turę. Pozwala przemieścić się do wroga (3+1/10 AGY j.) w zasięg zwarcia, po czym wyprowadzić w niego atak podstawowy (z szansą na sukces zwiększoną o 10). Dodatkowo, obrażenia zadane przy użyciu „Szarży” są zwiększone o 1/20 AGY. W trakcie szarży, postać musi poruszyć się o co najmniej 1 j. Nie można użyć przeciwko przeciwnikowi, który na początku szarży znajduje się w zwarciu z postacią. Zużywa 1 Kondycji.\n\nAkcja „Bieg” zajmuję 1 turę. W jej wyniku postać przemieszcza się o 4+1/5 AGY j. Zużywa 1 Kondycji.\n\nAkcja „Skok” zajmuje 0,5 tury i zużywa 2 Kondycji. Akcja ta dzieli się na dwie osobne akcje: „Skok w dal” i „Skok wzwyż”:\n\n„Skok w dal” ma zasięg 2+1/15 STR j., o ile przed jego wykonaniem wykonałeś rozbieg długości przynajmniej 3 j. w kierunku skoku (jeśli tego nie zrobiłeś, zasięg skoku jest skrócony do połowy tej wartości zaokrąglonej w dół). Podejmując się skoku, możesz wykonać rzut na „Atletykę” – za każde 2 stopnie sukcesu rzutu, zasięg skoku zwiększa się o 1 j., natomiast za każde 2 stopnie porażki, zmniejsza się o 1 j. Niektóre czynniki zmniejszają zasięg „Skoku w dal”. Są to między innymi:\n- rozmiar mały lub mniejszy – zmniejsza o 1 j.\n- używanie pancerzy lekkich (co najmniej 3 elementy lekkie lub cięższe) – zmniejsza o 1 j. [nie kumuluje się z karą za pancerze płytowe]\n- używanie pancerzy płytowych (co najmniej 3 elementy płytowe) – zmniejsza o 2 j.\n- wartość Żywotności (STA) większa od Siły (STR) co najmniej dwukrotnie – zmniejsza o 1 j.\n\n„Skok wzwyż” ma zasięg 1+1/20 STR j. i wymaga co najmniej 2 j. rozpędu (inaczej jego zasięg jest zmniejszony do połowy tej wartości zaokrąglonej w dół). Podejmując się skoku, możesz wykonać rzut na „Atletykę” – za każde 3 stopnie sukcesu rzutu, zasięg skoku zwiększa się o 1 j., natomiast za każde 3 stopnie porażki, zmniejsza się o 1 j.",
     },
     {
       id: "keyword:tryb_heroiczny",
@@ -211,7 +211,7 @@ const data: KeywordsFile = {
         },
       ],
       parentId: "rule:mechaniki_gry",
-      text: "Walka z potężnym wrogiem? Starcie z obiektem swojej nienawiści? Stawianie ostatniej linii oporu? Jeśli myślisz, że wszelka nadzieja stracona, mylisz się – nie tak łatwo pokonać prawdziwego Bohatera! W dowolnym momencie walki, gracz może zniszczyć 1 Punkt Przeznaczenia, by nagiąć prawa świata ku swojej korzyści. Punkt nie odnowi się na początku kolejnej sesji, jest tracony bezpowrotnie. W pierwszej kolejności, wykorzystywane są „puste” Punkty Przeznaczenia (to jest użyte już w tej sesji). Oto akcje, dla których można użyć Trybu Heroicznego:\n- Otrzymanie nadliczbowej tury – obowiązuje po zakończeniu tury postaci, podczas której użycie Trybu Heroicznego zostało zadeklarowane. Możliwe zadeklarowanie podczas swojej tury – wtedy postać wykonuje 2 tury pod rząd.\n- Zapewnieniu sukcesu akcji – jeśli jest to akcja ofensywna, staje się niemożliwa do uniknięcia / zablokowania przy użyciu „Parady” lub „bloku”. Sukces akcji jest uznawany jako krytyczny.\n- Przywrócenie połowy maksymalnej wartości Życia – możliwe nawet, jeśli postać jest nieprzytomna.\n- Anulowanie otrzymanych obrażeń – należy określić od razu po zakończeniu tury istoty, która zadała obrażenia.\n- Zwiększenie zadanych obrażeń do 150% - mnoży się z wartością trafienia krytycznego, jeśli takie miało miejsce, jak również innymi modyfikatorami.\n\nTryb Heroiczny nie może być wykorzystany w walce przeciwko innemu graczowi (chyba, że ze względu na szczególne okoliczności Mistrz Gry zezwoli na to). Możliwe jest wykorzystanie wielu akcji Trybu Heroicznego na raz / pod rząd.",
+      text: "Walka z potężnym wrogiem? Starcie z obiektem swojej nienawiści? Stawianie ostatniej linii oporu? Jeśli myślisz, że wszelka nadzieja stracona, mylisz się – nie tak łatwo pokonać prawdziwego Bohatera!\n\nW dowolnym momencie walki, gracz może zniszczyć 1 Punkt Przeznaczenia, by nagiąć prawa świata ku swojej korzyści. Punkt nie odnowi się na początku kolejnej sesji, jest tracony bezpowrotnie. W pierwszej kolejności, wykorzystywane są „puste” Punkty Przeznaczenia (to jest użyte już w tej sesji).\n\nOto akcje, dla których można użyć Trybu Heroicznego:\n- Otrzymanie nadliczbowej tury – obowiązuje po zakończeniu tury postaci, podczas której użycie Trybu Heroicznego zostało zadeklarowane. Możliwe zadeklarowanie podczas swojej tury – wtedy postać wykonuje 2 tury pod rząd.\n- Zapewnieniu sukcesu akcji – jeśli jest to akcja ofensywna, staje się niemożliwa do uniknięcia / zablokowania przy użyciu „Parady” lub „bloku”. Sukces akcji jest uznawany jako krytyczny.\n- Przywrócenie połowy maksymalnej wartości Życia – możliwe nawet, jeśli postać jest nieprzytomna.\n- Anulowanie otrzymanych obrażeń – należy określić od razu po zakończeniu tury istoty, która zadała obrażenia.\n- Zwiększenie zadanych obrażeń do 150% - mnoży się z wartością trafienia krytycznego, jeśli takie miało miejsce, jak również innymi modyfikatorami.\n\nTryb Heroiczny nie może być wykorzystany w walce przeciwko innemu graczowi (chyba, że ze względu na szczególne okoliczności Mistrz Gry zezwoli na to).\n\nMożliwe jest wykorzystanie wielu akcji Trybu Heroicznego na raz / pod rząd.",
     },
     {
       id: "keyword:trudny_teren",
@@ -302,7 +302,7 @@ const data: KeywordsFile = {
       page: 249,
       parentId: "rule:slowa_kluczowe",
       group: "Drugorzędne (decydujące o obszarze działania zdolności)",
-      text: "Zdolność obszarowa. Zdolność, której efekt działa na wszystkie cele na obszarze (X na X j.). Zasięg tego typu zdolności liczy się do środkowego pola obszaru. Jeśli środkowych pól jest więcej niż jedno, gracz wybiera do którego z nich liczy zasięg. Zdolność aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności pokrywają się z polami zajmowanymi przez cel.",
+      text: "Zdolność obszarowa. Zdolność, której efekt działa na wszystkie cele na obszarze (X na X j.).\n\nZasięg tego typu zdolności liczy się do środkowego pola obszaru. Jeśli środkowych pól jest więcej niż jedno, gracz wybiera do którego z nich liczy zasięg.\n\nZdolność aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności pokrywają się z polami zajmowanymi przez cel.",
     },
     {
       id: "keyword:pierscien_x",
@@ -311,7 +311,7 @@ const data: KeywordsFile = {
       page: 249,
       parentId: "rule:slowa_kluczowe",
       group: "Drugorzędne (decydujące o obszarze działania zdolności)",
-      text: "Zdolność obszarowa. Zdolność, która ma efekt na obwodzie obszaru (X na X j.) z wyłączeniem środkowych pól. Zasięg tego typu zdolności liczy się do środkowego pola obszaru. Jeśli środkowych pól jest więcej niż jedno, gracz wybiera do którego z nich liczy zasięg. Zdolność aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności pokrywają się z polami zajmowanymi przez cel.",
+      text: "Zdolność obszarowa. Zdolność, która ma efekt na obwodzie obszaru (X na X j.) z wyłączeniem środkowych pól.\n\nZasięg tego typu zdolności liczy się do środkowego pola obszaru. Jeśli środkowych pól jest więcej niż jedno, gracz wybiera do którego z nich liczy zasięg.\n\nZdolność aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności pokrywają się z polami zajmowanymi przez cel.",
     },
     {
       id: "keyword:pocisk",
@@ -347,7 +347,7 @@ const data: KeywordsFile = {
       page: 249,
       parentId: "rule:slowa_kluczowe",
       group: "Drugorzędne (decydujące o obszarze działania zdolności)",
-      text: "Zdolność obszarowa. Zdolność, której efekt działa na obszarze maksymalnie zbliżonym do linii prostej od źródła, na pierwszy cel zdolności i maksymalnie (X) celów, aż do końca zasięgu. Każdy z celów może wykonać akcję reakcji. Jeśli obok Przeszycia nie znajduje się żadna liczba (X), oznacza to, że zdolność przechodzi przez wszystkie cele w zasięgu bez ograniczeń.",
+      text: "Zdolność obszarowa. Zdolność, której efekt działa na obszarze maksymalnie zbliżonym do linii prostej od źródła, na pierwszy cel zdolności i maksymalnie (X) celów, aż do końca zasięgu.\n\nKażdy z celów może wykonać akcję reakcji. Jeśli obok Przeszycia nie znajduje się żadna liczba (X), oznacza to, że zdolność przechodzi przez wszystkie cele w zasięgu bez ograniczeń.",
     },
     {
       id: "keyword:przywolanie",
@@ -410,7 +410,7 @@ const data: KeywordsFile = {
       page: 249,
       parentId: "rule:slowa_kluczowe",
       group: "Drugorzędne (decydujące o obszarze działania zdolności)",
-      text: "Zdolność obszarowa. Zdolność, która działa na obszarze stożka o bokach długości 4,5 j. (3 pola na ukos w prawą i lewą stronę) zaczynającego się na 1 polu przyległym do użytkownika, w wybranym przez użytkownika kierunku. Zdolność aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności pokrywają się z polami zajmowanymi przez cel.",
+      text: "Zdolność obszarowa. Zdolność, która działa na obszarze stożka o bokach długości 4,5 j. (3 pola na ukos w prawą i lewą stronę) zaczynającego się na 1 polu przyległym do użytkownika, w wybranym przez użytkownika kierunku.\n\nZdolność aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności pokrywają się z polami zajmowanymi przez cel.",
     },
     {
       id: "keyword:strzal",
@@ -428,7 +428,7 @@ const data: KeywordsFile = {
       page: 249,
       parentId: "rule:slowa_kluczowe",
       group: "Główne (decydujące o rodzaju akcji)",
-      text: "Zdolność, która powoduje przemianę postaci w inną istotę. Postać w większości przypadków może używać w tej formie umiejętności, jednak użycie zdolności jest ograniczone (możliwości wedle informacji zawartych w opisach poszególnych zdolności lub w opisie zdolności wywołującej transformację). Będąc objętą tranformacją, postać może użyć innej zdolności transformacji – powoduje to jednak zamianę efektów obecnej zdolności na inne, a nie ich kumulację. Kiedy postać umiera lub traci przytomność, zdolność typu tranformacja automatycznie się kończy i postać powraca do swojej pierwotnej formy.",
+      text: "Zdolność, która powoduje przemianę postaci w inną istotę. Postać w większości przypadków może używać w tej formie umiejętności, jednak użycie zdolności jest ograniczone (możliwości wedle informacji zawartych w opisach poszególnych zdolności lub w opisie zdolności wywołującej transformację).\n\nBędąc objętą tranformacją, postać może użyć innej zdolności transformacji – powoduje to jednak zamianę efektów obecnej zdolności na inne, a nie ich kumulację. Kiedy postać umiera lub traci przytomność, zdolność typu tranformacja automatycznie się kończy i postać powraca do swojej pierwotnej formy.",
     },
     {
       id: "keyword:translokacja",
@@ -464,7 +464,7 @@ const data: KeywordsFile = {
       page: 249,
       parentId: "rule:slowa_kluczowe",
       group: "Główne (decydujące o rodzaju akcji)",
-      text: "Zdolność, której efekt wzmacnia kolejny atak w walce wręcz lub zasięgowej. Obrażenia od wzmocnionego ataku/strzału podstawowego liczą się jako magiczne, jeśli jest obok nich napisany typ obrażeń magicznych [np. Fel] – są wtedy redukowane przez Odporność na magię. Efekt może utrzymać się maksymalnie do końca kolejnej tury rzucającego.",
+      text: "Zdolność, której efekt wzmacnia kolejny atak w walce wręcz lub zasięgowej.\n\nObrażenia od wzmocnionego ataku/strzału podstawowego liczą się jako magiczne, jeśli jest obok nich napisany typ obrażeń magicznych [np. Fel] – są wtedy redukowane przez Odporność na magię. Efekt może utrzymać się maksymalnie do końca kolejnej tury rzucającego.",
     },
     {
       id: "keyword:efekt_powtorny_x",
@@ -473,7 +473,7 @@ const data: KeywordsFile = {
       page: 250,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Po rzuceniu zdolności, efekt wystąpi również na początku X kolejnych tur rzucającego. Jeżeli jest to zdolność obszarowa, użycie zdolności na obszarze objętym efektem powtórnym tej samej zdolności, nie powoduje to wywołania dodatkowego efektu czy dodatkowych obrażeń. Jeżeli postać może zadać obrażenia krytyczne zdolnością, zamiast 150% obrażeń, przedłuża efekt powtórny o turę (do X+1).",
+      text: "Po rzuceniu zdolności, efekt wystąpi również na początku X kolejnych tur rzucającego. Jeżeli jest to zdolność obszarowa, użycie zdolności na obszarze objętym efektem powtórnym tej samej zdolności, nie powoduje to wywołania dodatkowego efektu czy dodatkowych obrażeń.\n\nJeżeli postać może zadać obrażenia krytyczne zdolnością, zamiast 150% obrażeń, przedłuża efekt powtórny o turę (do X+1).",
     },
     {
       id: "keyword:klatwa_x",
@@ -500,7 +500,7 @@ const data: KeywordsFile = {
       page: 250,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Efekt kontroli tłumu. Cel musi wykonać rzut na umiejętność „Wytrzymałość” (z modyfikatorem X). Jeśli go nie zda, zostaje [[ogłuszony|keyword:ogluszenie_x]] i traci 1 kolejną turę, oraz nie może wykonywać reakcji. Ogłuszona postać może poświęcić 0,5 tury aby próbować się ocucić – wykonuje test na „Wytrzymałość” (akcja typu „Inne”). Jeśli go zda, odzyskuje pozostałe 0,5 aktualnej tury. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)",
+      text: "Efekt kontroli tłumu. Cel musi wykonać rzut na umiejętność „Wytrzymałość” (z modyfikatorem X). Jeśli go nie zda, zostaje [[ogłuszony|keyword:ogluszenie_x]] i traci 1 kolejną turę, oraz nie może wykonywać reakcji.\n\nOgłuszona postać może poświęcić 0,5 tury aby próbować się ocucić – wykonuje test na „Wytrzymałość” (akcja typu „Inne”). Jeśli go zda, odzyskuje pozostałe 0,5 aktualnej tury. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)",
     },
     {
       id: "keyword:okrzyk",
@@ -518,7 +518,7 @@ const data: KeywordsFile = {
       page: 250,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Zdolność może być podtrzymana. Jej efekt utrzymuje się przez X następnych tur, chyba, że zostanie przerwana. Kiedy postać traci przytomność lub zostaje objęta efektem [[ogłuszenia|keyword:ogluszenie_x]], [[wyciszenia|keyword:wyciszenie_x]], [[strachu|keyword:strach_x]] lub [[uśpienia|keyword:uspienie_x]], przerywa podtrzymywanie zdolności. Podczas podtrzymywania zdolności postać zyskuje karę o wartości -10 do szans na reakcje „Unik” i „Parada”.",
+      text: "Zdolność może być podtrzymana. Jej efekt utrzymuje się przez X następnych tur, chyba, że zostanie przerwana.\n\nKiedy postać traci przytomność lub zostaje objęta efektem [[ogłuszenia|keyword:ogluszenie_x]], [[wyciszenia|keyword:wyciszenie_x]], [[strachu|keyword:strach_x]] lub [[uśpienia|keyword:uspienie_x]], przerywa podtrzymywanie zdolności. Podczas podtrzymywania zdolności postać zyskuje karę o wartości -10 do szans na reakcje „Unik” i „Parada”.",
     },
     {
       id: "keyword:powalenie",
@@ -527,7 +527,7 @@ const data: KeywordsFile = {
       page: 250,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Cel upada w niekontrolowany sposób. Jego zasięg akcji Ruch jest zmniejszony o połowę, nie może wykonywać „Szarży”, Biegu” ani zdolności typu „Translokacja”(o ile nie zaznaczono inaczej w opisie). Szansa na sukces wszystkich akcji, „Parady” oraz „Uniku” spada o 25 dopóki leży na ziemi. [[Powalona|keyword:powalenie]] postać może poświęcić 0,5 tury aby wstać (akcja pewna). O ile istota nie opiera się, może również zostać podniesiona przez inną istotę za 0,5 tury istoty podnoszącej (Jeżeli podnoszący jest rozmiaru mniejszego niż podnoszony, musi wykonać test na „Atletykę”)",
+      text: "Cel upada w niekontrolowany sposób. Jego zasięg akcji Ruch jest zmniejszony o połowę, nie może wykonywać „Szarży”, Biegu” ani zdolności typu „Translokacja”(o ile nie zaznaczono inaczej w opisie). Szansa na sukces wszystkich akcji, „Parady” oraz „Uniku” spada o 25 dopóki leży na ziemi.\n\n[[Powalona|keyword:powalenie]] postać może poświęcić 0,5 tury aby wstać (akcja pewna). O ile istota nie opiera się, może również zostać podniesiona przez inną istotę za 0,5 tury istoty podnoszącej (Jeżeli podnoszący jest rozmiaru mniejszego niż podnoszony, musi wykonać test na „Atletykę”)",
     },
     {
       id: "keyword:prowokacja_x",
@@ -545,7 +545,7 @@ const data: KeywordsFile = {
       page: 250,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Efekt kontroli tłumu. Uniemożliwia całkowicie ruch celom objętym efektem zdolności na 1 turę. Jeżeli [[Spętaniu|keyword:spetanie]] towarzyszy [[Spowolnienie|keyword:spowolnienie_x_y]], efekt spowolnienia rozpoczyna się w momencie zakończenia efektu spętania. Otrzymanie obrażeń przerywa efekt (nie własne, nie w czasie). Spętana postać może poświęcić 0,5 tury aby próbować się uwolnić – wykonuje test na „Wytrzymałość” (akcja typu „Inne”). Jeśli go zda, odzyskuje pozostałe 0,5 aktualnej tury. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)",
+      text: "Efekt kontroli tłumu. Uniemożliwia całkowicie ruch celom objętym efektem zdolności na 1 turę. Jeżeli [[Spętaniu|keyword:spetanie]] towarzyszy [[Spowolnienie|keyword:spowolnienie_x_y]], efekt spowolnienia rozpoczyna się w momencie zakończenia efektu spętania.\n\nOtrzymanie obrażeń przerywa efekt (nie własne, nie w czasie). Spętana postać może poświęcić 0,5 tury aby próbować się uwolnić – wykonuje test na „Wytrzymałość” (akcja typu „Inne”). Jeśli go zda, odzyskuje pozostałe 0,5 aktualnej tury. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)",
     },
     {
       id: "keyword:spowolnienie_x_y",
@@ -563,7 +563,7 @@ const data: KeywordsFile = {
       page: 250,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Efekt kontroli tłumu. Cel musi wykonać rzut na „Odwagę” (z modyfikatorem X). Jeśli go nie zda, będzie próbował oddalić się możliwie jak najdalej od obiektu [[strachu|keyword:strach_x]] w bezpieczne miejsce i nie będzie w stanie wyprowadzać akcji ofensywnych w obiekt strachu. Na koniec każdej tury może spróbować zdać kolejny darmowy test na „Odwagę”. Jeśli go zda, odzyskuje pełną kontrolę nad swoimi akcjami. Jeśli go nie zda, otrzymuje kumulujący się bonus o wartości 10 do „Odwagi”, do czasu zdania testu. Otrzymanie obrażeń przerywa efekt (nie własne, nie w czasie)",
+      text: "Efekt kontroli tłumu. Cel musi wykonać rzut na „Odwagę” (z modyfikatorem X). Jeśli go nie zda, będzie próbował oddalić się możliwie jak najdalej od obiektu [[strachu|keyword:strach_x]] w bezpieczne miejsce i nie będzie w stanie wyprowadzać akcji ofensywnych w obiekt strachu.\n\nNa koniec każdej tury może spróbować zdać kolejny darmowy test na „Odwagę”. Jeśli go zda, odzyskuje pełną kontrolę nad swoimi akcjami. Jeśli go nie zda, otrzymuje kumulujący się bonus o wartości 10 do „Odwagi”, do czasu zdania testu.\n\nOtrzymanie obrażeń przerywa efekt (nie własne, nie w czasie)",
     },
     {
       id: "keyword:uspienie_x",
@@ -572,7 +572,7 @@ const data: KeywordsFile = {
       page: 250,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Efekt kontroli tłumu. Cel musi wykonać rzut na „Koncentrację” (z modyfikatorem X). Jeśli go nie zda, zasypia, tracąc turę. Na koniec każdej tury może spróbować zdać kolejny darmowy test na „Koncentrację”. Jeśli go zda, odzyskuje pełną kontrolę nad swoimi akcjami. Jeśli go nie zda, otrzymuje kumulujący się bonus o wartości 10 do „Koncentracji”, do czasu zdania testu. Otrzymanie obrażeń przerywa efekt (nie własne, nie w czasie)",
+      text: "Efekt kontroli tłumu. Cel musi wykonać rzut na „Koncentrację” (z modyfikatorem X). Jeśli go nie zda, zasypia, tracąc turę.\n\nNa koniec każdej tury może spróbować zdać kolejny darmowy test na „Koncentrację”. Jeśli go zda, odzyskuje pełną kontrolę nad swoimi akcjami. Jeśli go nie zda, otrzymuje kumulujący się bonus o wartości 10 do „Koncentracji”, do czasu zdania testu.\n\nOtrzymanie obrażeń przerywa efekt (nie własne, nie w czasie)",
     },
     {
       id: "keyword:wyciszenie_x",
@@ -581,7 +581,7 @@ const data: KeywordsFile = {
       page: 250,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Efekt kontroli tłumu. Uniemożliwia celowi korzystanie ze zdolności aktywnych na okres X tur. [[Wyciszona|keyword:wyciszenie_x]] postać może poświęcić 0,5 tury aby próbować się skupić – wykonuje test na „Koncentrację” (akcja typu „Inne”). Jeśli go zda, efekt kończy się. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)",
+      text: "Efekt kontroli tłumu. Uniemożliwia celowi korzystanie ze zdolności aktywnych na okres X tur.\n\n[[Wyciszona|keyword:wyciszenie_x]] postać może poświęcić 0,5 tury aby próbować się skupić – wykonuje test na „Koncentrację” (akcja typu „Inne”). Jeśli go zda, efekt kończy się. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)",
     },
     {
       id: "keyword:awanse_x",
@@ -599,7 +599,7 @@ const data: KeywordsFile = {
       page: 251,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Zdolność wykonuje X instancji. Jeżeli rzut się powiódł trafia 1 + dodatkowo 1 za każde 2 nadliczbowe stopnie sukcesu. Jeżeli postać może zadać obrażenia krytyczne zdolnością, zamiast 150% obrażeń, wykonuje dodatkową, nadliczbową instancję (do X+1). „Parada” lub „Unik” stosowane przeciw akcjom typu „Grad” chronią przed pierwszą instancją obrażeń przy sukcesie i przed każdą kolejną za 2 nadliczbowe stopnie sukcesu; odpowiednie pozostałe reakcje m.in. „Blok”, całkowicie negują wszystkie instancje „Gradu”.",
+      text: "Zdolność wykonuje X instancji. Jeżeli rzut się powiódł trafia 1 + dodatkowo 1 za każde 2 nadliczbowe stopnie sukcesu. Jeżeli postać może zadać obrażenia krytyczne zdolnością, zamiast 150% obrażeń, wykonuje dodatkową, nadliczbową instancję (do X+1).\n\n„Parada” lub „Unik” stosowane przeciw akcjom typu „Grad” chronią przed pierwszą instancją obrażeń przy sukcesie i przed każdą kolejną za 2 nadliczbowe stopnie sukcesu; odpowiednie pozostałe reakcje m.in. „Blok”, całkowicie negują wszystkie instancje „Gradu”.",
     },
     {
       id: "keyword:ochrona_x",
@@ -626,7 +626,7 @@ const data: KeywordsFile = {
       page: 251,
       parentId: "rule:slowa_kluczowe",
       group: "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
-      text: "Zdolność daje dodatkowe, tymczasowe punkty Życia w postaci Osłony. Zatrzymuje ona obrażenia wszelkich typów (zwykłe, [[prawdziwe|keyword:prawdziwe]], [[przebijające|keyword:przebijajace]]), jednak nie obrażenia własne. Obrażenia zadawane Osłonie nie są redukowane przez Pancerz ani Odporność na magię. Obrażenia skierowane w cel z Osłoną, w pierwszej kolejności zmniejszają Osłonę, a po jej przebiciu, reszta obrażeń podlega redukcji przez pancerz czy odporność na magię. Osłony z różnych źródeł nie kumulują się, zamiast tego, zastępowane są wyższą wartością (chyba, że w opisie zaznaczono inaczej, np. osłona o wartości 4/+2 da postaci 4 osłony gdy nie jest objęta inną osłoną, lub doda +2 do wartości obecnej osłony).",
+      text: "Zdolność daje dodatkowe, tymczasowe punkty Życia w postaci Osłony. Zatrzymuje ona obrażenia wszelkich typów (zwykłe, [[prawdziwe|keyword:prawdziwe]], [[przebijające|keyword:przebijajace]]), jednak nie obrażenia własne.\n\nObrażenia zadawane Osłonie nie są redukowane przez Pancerz ani Odporność na magię. Obrażenia skierowane w cel z Osłoną, w pierwszej kolejności zmniejszają Osłonę, a po jej przebiciu, reszta obrażeń podlega redukcji przez pancerz czy odporność na magię.\n\nOsłony z różnych źródeł nie kumulują się, zamiast tego, zastępowane są wyższą wartością (chyba, że w opisie zaznaczono inaczej, np. osłona o wartości 4/+2 da postaci 4 osłony gdy nie jest objęta inną osłoną, lub doda +2 do wartości obecnej osłony).",
     },
     {
       id: "keyword:prawdziwe",
@@ -670,7 +670,7 @@ const data: KeywordsFile = {
       name: "Wierzchowiec",
       page: 497,
       parentId: "rule:suplement_wierzchowcow",
-      text: "Wierzchowcem może zostać każda chętna istota o rozmiarze większym od jeźdźca. Wyjątkiem są postacie rozmiaru dużego, które mogą dosiadać duże wierzchowce. Warunkiem skutecznego dosiadania jakiejkolwiek istoty, jest posiadanie wykupionej umiejętności „[[Jeździectwo (1)|skill:jezdziectwo]]”. Jeździec zawsze ma pełną kontrolę nad wierzchowcem i dzieli z nim inicjatywę, chyba że inaczej uzna mistrz gry. Wierzchowcem nie może zostać postać kontrolowana przez innego gracza.",
+      text: "Wierzchowcem może zostać każda chętna istota o rozmiarze większym od jeźdźca. Wyjątkiem są postacie rozmiaru dużego, które mogą dosiadać duże wierzchowce.\n\nWarunkiem skutecznego dosiadania jakiejkolwiek istoty, jest posiadanie wykupionej umiejętności „[[Jeździectwo (1)|skill:jezdziectwo]]”. Jeździec zawsze ma pełną kontrolę nad wierzchowcem i dzieli z nim inicjatywę, chyba że inaczej uzna mistrz gry. Wierzchowcem nie może zostać postać kontrolowana przez innego gracza.",
     },
   ],
 };

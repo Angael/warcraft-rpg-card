@@ -5,6 +5,7 @@
  * Use in: StatsTab, BattleTab (`showEffects`: rank effects under the name, as reminders in a fight).
  * Keep out: skill maths (domain/engine/skills.ts).
  */
+import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { SkillBonusBreakdown } from "@/components/shared/skillBreakdown";
 import type { DerivedSkill } from "@/domain/engine/derive";
 import {
@@ -65,8 +66,8 @@ function SkillEditor({
 
   return (
     <div className={s.editor}>
-      <Text size="sm" color="secondary">
-        {reference.description}
+      <Text as="div" size="sm" color="secondary">
+        <AbilityProse text={reference.description} />
       </Text>
 
       <div className={s.ladderHead}>

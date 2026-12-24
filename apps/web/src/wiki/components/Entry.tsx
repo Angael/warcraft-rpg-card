@@ -294,6 +294,8 @@ const DICE = /\d+d\d+(?:\s*[+-]\s*\d+(?:\/\d+\s*[A-Z]{2,3})?)?/g;
  * ("[[osłona|keyword:oslona]]") become entry links, or their plain text when `links` is off.
  */
 function StatValue({ text, links }: { text: string; links?: boolean }) {
+  // Long values (table cells, crafting effects) may hold paragraphs and lists.
+  if (text.includes("\n")) return <RichText text={text} links={!!links} />;
   if (!links || !text.includes("[["))
     return (
       <FormulaText text={stripLinks(text)} standalone renderText={diceText} />
@@ -827,7 +829,14 @@ export function TableView({
                       <EntryLink id={itemId}>{cell}</EntryLink>
                     </span>
                   ) : cell ? (
-                    cell.includes("[[") ? (
+                    cell.includes("\n") ? (
+                      <RichText
+                        text={cell}
+                        selfId={tableId}
+                        previews={!compact}
+                        links={links}
+                      />
+                    ) : cell.includes("[[") ? (
                       <InlineText
                         text={cell}
                         selfId={tableId}
