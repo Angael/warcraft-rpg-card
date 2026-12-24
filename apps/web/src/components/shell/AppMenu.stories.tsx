@@ -1,4 +1,5 @@
 import { useCharacterStore } from "@/store/characterStore";
+import { useCloudCharacterListStore } from "@/store/cloudCharacterRepository";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ReactNode, useLayoutEffect } from "react";
@@ -19,8 +20,8 @@ function Fixture({
         ...s.character,
         isCreated: true,
         name: "Grokka Pieśń Burzy",
-        raceId: "orkowie",
-        classId: "szaman",
+        raceId: "race:orkowie",
+        classId: "class:szaman",
       },
     }));
     useAuthStore.setState({
@@ -37,6 +38,19 @@ function Fixture({
   }, [signedIn]);
   return children;
 }
+
+const CLOUD_CHARACTERS = [
+  "Czarnoksiężnik Potęga Pustki",
+  "Dar Gonka",
+  "Drakkari",
+  "Rycerz Śmierci",
+].map((name, index) => ({
+  slug: `postac-${index}`,
+  name,
+  raceId: "race:orkowie",
+  classId: "class:szaman",
+  savedAt: "2026-12-01T12:00:00Z",
+}));
 
 const meta = {
   title: "App shell/AppMenu",
@@ -74,6 +88,28 @@ export const Navigation: Story = {
       <div style={{ width: "100%" }}>
         <AppTopBar />
       </div>
+    </Fixture>
+  ),
+};
+
+function CloudFixture({ children }: { children: ReactNode }) {
+  useLayoutEffect(() => {
+    const previous = useCloudCharacterListStore.getState();
+    useCloudCharacterListStore.setState({
+      characters: CLOUD_CHARACTERS,
+    });
+    return () => useCloudCharacterListStore.setState(previous);
+  }, []);
+  return children;
+}
+
+/** Each row's "⋯" opens its own menu on top of the list. */
+export const ManyCharacters: Story = {
+  render: () => (
+    <Fixture signedIn>
+      <CloudFixture>
+        <AppMenu />
+      </CloudFixture>
     </Fixture>
   ),
 };

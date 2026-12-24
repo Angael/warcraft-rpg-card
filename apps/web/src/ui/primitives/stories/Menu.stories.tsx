@@ -9,7 +9,6 @@ import {
   MenuItemMore,
   MenuLabel,
   MenuRow,
-  MenuSub,
 } from "../index";
 
 const meta = { title: "Shared/Overlays/Menu" } satisfies Meta;
@@ -18,7 +17,6 @@ type Story = StoryObj<typeof meta>;
 
 function Demo({ loading }: { loading?: boolean }) {
   const [opened, setOpened] = useState(true);
-  const [more, setMore] = useState(false);
   return (
     <Menu
       opened={opened}
@@ -30,19 +28,12 @@ function Demo({ loading }: { loading?: boolean }) {
       </MenuItem>
       <MenuRow>
         <MenuItem onSelect={() => {}}>Thrall</MenuItem>
-        <MenuItemMore
-          label="Więcej: Thrall"
-          expanded={more}
-          onToggle={() => setMore(!more)}
-        />
-      </MenuRow>
-      {more ? (
-        <MenuSub>
+        <MenuItemMore label="Więcej: Thrall">
           <MenuItem leftSection={<Download size={15} />} onSelect={() => {}}>
             Eksportuj do JSON
           </MenuItem>
-        </MenuSub>
-      ) : null}
+        </MenuItemMore>
+      </MenuRow>
       <MenuDivider />
       <MenuLabel>Więcej</MenuLabel>
       <MenuItem
