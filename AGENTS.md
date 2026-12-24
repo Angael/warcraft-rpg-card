@@ -81,6 +81,7 @@ Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaig
 - If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
 - Flows (saves, creation, level-up, buy book, alchemy, cloud): `*.flow.test.tsx` in vitest, run by `pnpm test`. They mount the whole app in happy-dom with `src/test/renderApp.tsx` (`openApp` again = reload). New flow tests go here.
 - `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`) is only for what needs a real browser: layout, scrolling, drag, hover, chunk loading. `campaign.spec.ts` runs several players against the real API (`apps/api/e2e/server.ts`); set `E2E_PORT` when another worktree uses port 5197.
+  Browser tests are most of the CI time: a rule covered in `packages/campaign`, the API or a flow test gets no browser test of its own. A test runs on the desktop only; add `@phone` to its title when the phone lays out or handles that thing differently, `@phone-only` for touch.
 - Changing the save format: bump `SAVE_VERSION`; the API refuses (409) saves whose `character.schemaVersion` is older than the stored one and keeps replaced saves in `character_versions` (`apps/api/src/db.ts`).
 - Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
 

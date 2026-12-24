@@ -12,7 +12,13 @@ const ci = Boolean(process.env.CI);
 
 export default defineConfig({
   testDir: "./e2e",
-  workers: 2,
+  // Every test makes its own accounts, campaign and save, so any two can run together.
+  fullyParallel: true,
+  // CI runners have 4 cores. More locally makes the drags miss on a busy machine.
+  workers: ci ? 4 : 2,
+  // The retry is there for its trace: a test that passes only then still fails the run.
+  retries: ci ? 1 : 0,
+  failOnFlakyTests: ci,
   timeout: ci ? 60_000 : 30_000,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
@@ -20,12 +26,20 @@ export default defineConfig({
     actionTimeout: 10_000,
     browserName: "chromium",
     launchOptions: executablePath ? { executablePath } : undefined,
-    trace: "retain-on-failure",
+    // Recording every test costs a quarter of the run, so in CI only a retry of a failed test is recorded.
+    trace: ci ? "on-first-retry" : "retain-on-failure",
   },
   projects: [
-    { name: "desktop", use: { viewport: { width: 1400, height: 1000 } } },
+    // A test runs on the desktop. `@phone` runs it on a phone too: only for what the phone lays out or handles
+    // differently. `@phone-only` is for touch and phone-only parts.
+    {
+      name: "desktop",
+      grepInvert: /@phone-only/,
+      use: { viewport: { width: 1400, height: 1000 } },
+    },
     {
       name: "phone",
+      grep: /@phone/,
       use: {
         viewport: { width: 400, height: 900 },
         isMobile: true,

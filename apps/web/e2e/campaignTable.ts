@@ -6,6 +6,7 @@ import {
   test as base,
   expect,
 } from "@playwright/test";
+import type { CampaignView } from "@wrpg/campaign";
 import saliSave from "../src/domain/save/__fixtures__/v4-saves/sali.json" with {
   type: "json",
 };
@@ -109,26 +110,18 @@ export const test = base.extend<{
       signIn("Ala", { name: sali, character: saliSave }),
     ]);
 
-    await gm.goto("/campaigns");
-    await gm.getByRole("button", { name: /Nowa kampania/ }).click();
-    await gm
-      .getByRole("textbox", { name: "Nazwa kampanii", exact: true })
-      .fill(campaignName);
-    await button(gm, "Załóż kampanię").click();
-    // Right after creating, the invite link is the next step; "Później" goes on to the campaign.
-    await expect(gm).toHaveURL(/\/campaigns\/[^/]+\/start$/);
-    await expect(gm.getByText(/\/join\//)).toBeVisible();
-    await button(gm, "Później").click();
-    await expect(gm.getByRole("heading", { name: campaignName })).toBeVisible();
-    // The GM's tab and the empty state's settings link lead to the same page.
-    await settings(gm).click();
-    await expect(gm).toHaveURL(/\/campaigns\/[^/]+\/settings$/);
-    const invite = await gm
-      .getByRole("textbox", { name: "Link z zaproszeniem" })
-      .inputValue();
-    await gm.getByRole("link", { name: "Stół", exact: true }).click();
-
-    await joinCampaign(player, invite, sali);
+    // Creating one by hand is tested in campaign.spec.ts.
+    const created = await gm.request.post("/api/campaigns", {
+      data: { name: campaignName },
+    });
+    await expect(created).toBeOK();
+    const { id, inviteCode } = (await created.json()) as CampaignView;
+    const invite = `/join/${inviteCode}`;
+    // The player joins on the page: that also opens their character in the app.
+    await Promise.all([
+      gm.goto(`/campaigns/${id}`),
+      joinCampaign(player, invite, sali),
+    ]);
     await expect(row(table(gm), sali)).toBeVisible();
     await expect(row(table(player), sali)).toBeVisible();
     await use({ gm, player, invite });

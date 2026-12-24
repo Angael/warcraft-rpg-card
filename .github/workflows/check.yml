@@ -33,11 +33,9 @@ jobs:
       - name: Typecheck
         run: pnpm -r --if-present typecheck
 
+      # Includes `pnpm validate:handbook` (packages/handbook/scripts/entry-checks.test.ts).
       - name: Test
         run: pnpm test
-
-      - name: Validate handbook
-        run: pnpm validate:handbook
 
       - name: Build
         run: pnpm build
@@ -59,7 +57,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm --filter web exec playwright install --with-deps chromium
+      # The runner has Chrome, so the system libraries are there; `--with-deps` would spend half a minute on apt.
+      - run: pnpm --filter web exec playwright install --only-shell chromium
 
       - run: pnpm e2e
 

@@ -7,7 +7,9 @@ import zhaara from "../src/domain/save/__fixtures__/v2-saves/zhaara.json" with {
 };
 import { expect, seedSave, test } from "./fixtures";
 
-test("a new note saves while typing without losing focus", async ({ page }) => {
+test("a new note saves while typing without losing focus @phone", async ({
+  page,
+}) => {
   await seedSave(page, sali);
   await page.goto("/info");
   const add = page.getByRole("button", { name: "Dodaj notatkę" }).last();
@@ -30,11 +32,9 @@ test("a new note saves while typing without losing focus", async ({ page }) => {
   await expect(page.getByText("Karczma pod Smokiem").last()).toBeVisible();
 });
 
-test("a note opened from the phone sheet closes back to the sheet", async ({
+test("a note opened from the phone sheet closes back to the sheet @phone-only", async ({
   page,
-  isMobile,
 }) => {
-  test.skip(!isMobile, "the sheet exists on phones only");
   await seedSave(page, zhaara);
   await page.goto("/stats");
   // Hold the sheet below the viewport edge to catch a scrollbar during its entrance.
@@ -59,7 +59,7 @@ test("a note opened from the phone sheet closes back to the sheet", async ({
   await expect(sheet).toBeVisible();
 });
 
-test("quick find takes typing at once and gives focus back", async ({
+test("quick find takes typing at once and gives focus back @phone", async ({
   page,
   isMobile,
 }) => {
@@ -78,7 +78,7 @@ test("quick find takes typing at once and gives focus back", async ({
   await expect(trigger).toBeFocused();
 });
 
-test("the sheet fills the mobile layout and stays put under quick find", async ({
+test("the sheet fills the mobile layout and stays put under quick find @phone", async ({
   page,
 }) => {
   await seedSave(page, zhaara);

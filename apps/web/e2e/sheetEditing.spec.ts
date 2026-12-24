@@ -11,7 +11,9 @@ const pageGeometry = (page: Page) =>
     main: document.querySelector("main")?.getBoundingClientRect().toJSON(),
   }));
 
-test("the characteristic popover does not move the page", async ({ page }) => {
+test("the characteristic popover does not move the page @phone", async ({
+  page,
+}) => {
   await seedSave(page, dalinar);
   await page.goto("/stats");
   const plate = page.getByRole("button", { name: /^Walka wręcz \(WS\)/ });
@@ -22,7 +24,7 @@ test("the characteristic popover does not move the page", async ({ page }) => {
   expect(await pageGeometry(page)).toEqual(before);
 });
 
-test("the currency popover does not move the page", async ({ page }) => {
+test("the currency popover does not move the page @phone", async ({ page }) => {
   await seedSave(page, dalinar);
   await page.goto("/equipment");
   const change = page.getByRole("button", { name: "Dodaj / odejmij" });
