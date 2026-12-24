@@ -6,6 +6,8 @@
  * their holder's turn.
  * Use in: actions.ts and the API's storage. Everything here is pure: a change returns a new state.
  */
+import type { ResourceField } from "./resources.ts";
+
 export type StatusTone = "danger" | "warning" | "success" | "info" | "magic";
 export const STATUS_TONES: readonly StatusTone[] = [
   "danger",
@@ -29,6 +31,21 @@ export interface CampaignStatus {
   keywordId?: string;
 }
 
+export interface RenewalState {
+  /** Answers to the day's questions, by rule id. Kept until the next day. */
+  answers?: Record<string, boolean>;
+  /** This fight: the opening resources were given. */
+  started?: true;
+  /** The round whose turn start was already counted. */
+  round?: number;
+  /** Turns used of the rules that work only in the first few, by rule id. */
+  used?: Record<string, number>;
+  /** Turns that passed before the player answered, by rule id: the answer pays them back once. */
+  owed?: Record<string, number>;
+  /** What this turn's start already added, so a player adding it by hand can be told. Until the turn ends. */
+  gained?: Partial<Record<ResourceField, number>>;
+}
+
 export interface Participant {
   /** `characterParticipantId(...)` or `npc:<random>`. */
   id: string;
@@ -39,6 +56,8 @@ export interface Participant {
   initiative: number | null;
   /** False: stays on the list, but the turn order skips it. */
   inCombat: boolean;
+  /** Characters only: what the counting of their renewal remembers (renewal.ts). Absent when nothing. */
+  renewal?: RenewalState;
   statuses: CampaignStatus[];
   /** Names of the statuses that ran out at the end of its last turn, shown until its next one ends. */
   ended: string[];
@@ -58,6 +77,15 @@ export interface Combat {
   activeId: string;
 }
 
+/** The GM's last "time passes": the players' sheets name it as the reason their resources came back. */
+export interface TimePassed {
+  minutes: number;
+  newDay: boolean;
+  newSession?: boolean;
+  /** When the GM passed it (ms since the epoch): tells one passing from the next with the same length. */
+  at: number;
+}
+
 export interface CampaignState {
   combat: Combat | null;
   /** A fight is about to start and everybody rolls for initiative. Absent the rest of the time: outside a fight and this
@@ -66,7 +94,24 @@ export interface CampaignState {
   participants: Participant[];
   /** Creatures prepared by the GM. Hidden from players and outside turn order. No characters. */
   bench: Participant[];
+  /** Absent until the GM first passes time. */
+  lastTimePassed?: TimePassed;
+  /** Minutes the GM has passed in all, so short rests add up. Absent until then. */
+  clock?: number;
 }
+
+/** The participant whose turn began, including a new round with the same active participant. */
+export const startedTurn = (
+  prev: CampaignState,
+  next: CampaignState,
+): string | null => {
+  const { combat } = next;
+  return combat &&
+    (combat.activeId !== prev.combat?.activeId ||
+      combat.round !== prev.combat?.round)
+    ? combat.activeId
+    : null;
+};
 
 export const EMPTY_CAMPAIGN_STATE: CampaignState = {
   combat: null,

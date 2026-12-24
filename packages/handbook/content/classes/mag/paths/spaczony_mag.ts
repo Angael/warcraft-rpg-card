@@ -129,6 +129,14 @@ const data: PathFile = {
           text: "zwiększa twoje UM o wartość równą 10+1/5 STA. Kiedy chcesz rzucić zdolność możesz wybrać, by zadała ona dodatkowo +1/10 STA obrażeń (+1/20 STA w przypadku obrażeń w czasie, obszarowych, gradu), jednak zadała również tobie obrażenia o wartości 2 punktów życia (obrażenia własne [[prawdziwe|keyword:prawdziwe]] otrzymywane niezależnie od wyniku testu na sukces zdolności). Koszt akcji to 1 punkt Kondycji.",
           classPathId: "classPath:mag:spaczony_mag",
           level: 4,
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "magicSkills",
+              amount: 10,
+              per: { of: "STA", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:mag:spaczony_mag:4:opt_2",
@@ -311,6 +319,14 @@ const data: PathFile = {
           text: "zwiększa twoją Maksymalną Wartość Życia o 2+1/5 INT. Możesz użyć „Zielonych Sfer” dodatkowo 2 razy na godzinę.",
           classPathId: "classPath:mag:spaczony_mag",
           level: 20,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 2,
+              per: { of: "INT", every: 5 },
+            },
+          ],
         },
       ],
     },

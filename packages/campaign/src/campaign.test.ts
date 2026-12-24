@@ -12,8 +12,10 @@ import {
   isAllowed,
   newNpcId,
   parseAction,
+  startedTurn,
   stateForPlayers,
   syncCharacters,
+  turnStartedBy,
   turnsUntil,
   viewForPlayer,
 } from "./index.ts";
@@ -562,4 +564,93 @@ test("a status remembers the turns it was given, and setting them starts the cou
     turns: null,
   });
   assert.equal("total" in (of(reset, "a").statuses[0] ?? {}), false);
+});
+
+test("startedTurn detects combat start, a new active participant and a new round", () => {
+  assert.equal(startedTurn(party, started), "a");
+  assert.equal(startedTurn(started, endTurn(started)), "b");
+  assert.equal(startedTurn(started, started), null);
+  assert.equal(
+    startedTurn(started, run(started, { type: "setRound", round: 2 })),
+    "a",
+  );
+  assert.equal(startedTurn(started, run(started, { type: "endCombat" })), null);
+  const setRound = { type: "setRound", round: 2 } as const;
+  assert.equal(turnStartedBy(started, setRound, run(started, setRound)), null);
+  const next = { type: "endTurn", round: 1, activeId: "a" } as const;
+  assert.equal(turnStartedBy(started, next, run(started, next)), "b");
+});
+
+test("passing time is remembered past a fight's end, and never comes from a request", () => {
+  const passed = { minutes: 60, newDay: false, at: 1_000 };
+  const state = run(started, { type: "timePassed", ...passed });
+  assert.deepEqual(state.lastTimePassed, passed);
+  assert.equal(state.combat, started.combat);
+  assert.deepEqual(run(state, { type: "endCombat" }).lastTimePassed, passed);
+  assert.equal(parseAction({ type: "timePassed", ...passed }), null);
+});
+
+test("only the owner answers a rule that asks; the day's answer lasts until the next day", () => {
+  const answer = (ruleId: string, yes = true) =>
+    ({
+      type: "answerRenewal",
+      participantId: "a",
+      ruleId,
+      yes,
+    }) as const;
+  const appetite = "ability:pandareni:wielki_apetyt";
+  const heart = "ability:mistrzostwo_cieni:mroczne_serce";
+  assert.deepEqual(parseAction(answer(appetite)), answer(appetite));
+  assert.equal(parseAction(answer("ability:cien:nie_ma")), null);
+  // Counted by itself: nothing to answer.
+  assert.equal(parseAction(answer("talent:wojownik:15:zapas_gniewu")), null);
+  assert.ok(isAllowed(answer(heart), { isGm: false, ownIds: ["a"] }));
+  assert.ok(!isAllowed(answer(heart), { isGm: false, ownIds: ["b"] }));
+
+  const asked = run(
+    party,
+    { type: "startCombat" },
+    {
+      type: "renewalCounted",
+      participantId: "a",
+      renewal: { started: true, round: 1, owed: { [appetite]: 1, [heart]: 1 } },
+    },
+  );
+  // The screen closes before the API has paid: the action itself clears what was owed.
+  const answered = run(asked, answer(heart), answer(appetite));
+  assert.deepEqual(of(answered, "a").renewal, {
+    started: true,
+    round: 1,
+    answers: { [appetite]: true },
+  });
+  const after = run(answered, { type: "endCombat" });
+  assert.deepEqual(of(after, "a").renewal, { answers: { [appetite]: true } });
+  const morning = run(after, {
+    type: "timePassed",
+    minutes: 480,
+    newDay: true,
+    at: 1,
+  });
+  assert.equal(of(morning, "a").renewal, undefined);
+  assert.equal(morning.clock, 480);
+});
+
+test("a corrected round neither repeats the turn being played nor skips the next", () => {
+  const counted = run(party, { type: "startCombat" });
+  const activeId = counted.combat?.activeId as string;
+  const played = run(counted, {
+    type: "renewalCounted",
+    participantId: activeId,
+    renewal: { started: true, round: 1 },
+  });
+  const corrected = run(played, { type: "setRound", round: 5 });
+  assert.equal(of(corrected, activeId).renewal?.round, 5);
+  assert.equal(
+    parseAction({
+      type: "renewalCounted",
+      participantId: activeId,
+      renewal: {},
+    }),
+    null,
+  );
 });

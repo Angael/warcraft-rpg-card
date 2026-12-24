@@ -12,6 +12,7 @@ import {
   toPersistedCharacter,
 } from "@/domain/save/persist";
 import { SAVE_VERSION } from "@/domain/save/saveV2";
+import type { CharacterOwner } from "@/store/characterOwnerStore";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -46,13 +47,23 @@ vi.mock("@/domain/save/migrationAnalytics", () => ({
 const saveMock = vi.mocked(saveCharacter);
 const createMock = vi.mocked(createCharacter);
 
+/** A save the campaign can already count renewal for, so opening it writes nothing. */
+const withRenewalIds = (raw: unknown) => {
+  const save = raw as { meta?: object };
+  return { ...save, meta: { renewalIds: [], ...save.meta } };
+};
+
 /** What CharacterRoster / AppMenu / useAuthStore do on a cloud open. */
 const openFromCloud = async (raw: unknown, gmRev?: number, slug = "saved") => {
   setCloudLoadInProgress(true);
   try {
     return await useCharacterStore
       .getState()
-      .importJSON(JSON.stringify(raw), { source: "cloud", gmRev, slug });
+      .importJSON(JSON.stringify(withRenewalIds(raw)), {
+        source: "cloud",
+        gmRev,
+        slug,
+      });
   } finally {
     setCloudLoadInProgress(false);
   }
@@ -90,6 +101,30 @@ describe("cloud load write-back (#35)", () => {
     const save = toPersistedCharacter(useCharacterStore.getState().character);
     saveMock.mockClear();
     expect((await openFromCloud(save)).success).toBe(true);
+    expect(saveMock).not.toHaveBeenCalled();
+  });
+
+  it("writes a current save back once when the campaign could not count its renewal", async () => {
+    const save = toPersistedCharacter(useCharacterStore.getState().character);
+    const { renewalIds: _ids, ...meta } = save.meta;
+    const open = async (owner?: CharacterOwner) => {
+      saveMock.mockClear();
+      setCloudLoadInProgress(true);
+      await useCharacterStore
+        .getState()
+        .importJSON(JSON.stringify({ ...save, meta }), {
+          source: "cloud",
+          slug: "saved",
+          owner,
+        });
+      setCloudLoadInProgress(false);
+      await flushCloudSaves();
+    };
+    await open();
+    expect(saveMock).toHaveBeenCalledTimes(1);
+    expect(saveMock.mock.calls[0]?.[1].meta).toHaveProperty("renewalIds");
+    // Looking at somebody else's character changes nothing in their account.
+    await open({ id: "2", name: "Ala" } as CharacterOwner);
     expect(saveMock).not.toHaveBeenCalled();
   });
 

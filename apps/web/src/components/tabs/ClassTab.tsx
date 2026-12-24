@@ -311,6 +311,7 @@ export function ClassTab() {
                     ? level.options.filter((id) => pickedOptionIds.has(id))
                     : level.options,
                   optionIds: level.options,
+                  choose: level.choose,
                   reached: level.level <= character.experience.level,
                   picks: grantChoices,
                   hasChoice: hasChoice || automaticWithChoices.has(level.id),

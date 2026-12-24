@@ -1,5 +1,5 @@
 /**
- * Why: the campaign part of the HTTP API: create, rename, invite, join, leave, read, act, and a live "something
+ * Why: the campaign part of the HTTP API: manage the table, run combat and resource renewal, and provide a live "something
  * changed" stream (server-sent events) that tells every open page to read the campaign again.
  * The GM is whoever created the campaign; a player is anyone with a character in it. To everybody else the
  * campaign does not exist (404).
@@ -8,8 +8,10 @@
  */
 import { randomBytes } from "node:crypto";
 import {
+  type CampaignAction,
   type CampaignCharacter,
   type CampaignInvite,
+  type CampaignState,
   type CampaignSummary,
   type CampaignView,
   FILE_HEAD_BYTES,
@@ -17,14 +19,26 @@ import {
   type InviteCharacter,
   MAX_COVER_BYTES,
   MAX_NAME,
+  type Participant,
+  type RenewalFacts,
+  type RenewalStep,
+  answerStep,
   applyAction,
   characterParticipantId,
+  fightEndValues,
+  fightStartStep,
   fileTypeOf,
   isAllowed,
   parseAction,
   parseResourceValues,
+  parseTimePassed,
   parseXpAward,
+  savedRenewalFacts,
   stateForPlayers,
+  timePassedValues,
+  turnEndStep,
+  turnStartStep,
+  turnStartedBy,
 } from "@wrpg/campaign";
 import type { Context, Hono } from "hono";
 import { streamSSE } from "hono/streaming";
@@ -120,6 +134,84 @@ export function addCampaignRoutes(
     if (!id) return;
     db.touchCampaign(id);
     notify(id);
+  };
+
+  const renewResources = (
+    { user_id, slug }: { user_id: number; slug: string },
+    edit: Parameters<Db["editResources"]>[2],
+  ) => {
+    if (db.editResources(user_id, slug, edit) === true)
+      characterSaved(user_id, slug);
+  };
+
+  /** Counts one moment of a character's renewal on its save, then remembers it in the campaign. */
+  const renewParticipant = (
+    id: string,
+    participantId: string,
+    count: (participant: Participant, facts: RenewalFacts) => RenewalStep,
+  ) => {
+    const campaign = db.campaign(id);
+    const participant =
+      campaign &&
+      db
+        .campaignState(campaign)
+        .participants.find((p) => p.id === participantId);
+    const member = db
+      .campaignMembers(id)
+      .find((m) => characterParticipantId(m.user_id, m.slug) === participantId);
+    if (!participant || !member) return;
+    renewResources(member, (character, envelope) => {
+      const facts = savedRenewalFacts(character, envelope);
+      if (!facts) return {};
+      const { values, renewal } = count(participant, facts);
+      db.updateCampaignState(id, (state) =>
+        applyAction(
+          state,
+          { type: "renewalCounted", participantId, renewal },
+          () => "",
+        ),
+      );
+      return values;
+    });
+  };
+
+  /** What the action did to turns, counted in the order of the table: fight start, turn end, turn start, fight end. */
+  const countRenewals = (
+    id: string,
+    action: CampaignAction,
+    before: CampaignState,
+    after: CampaignState,
+  ) => {
+    const { combat } = after;
+    if (action.type === "answerRenewal")
+      renewParticipant(id, action.participantId, (_participant, facts) =>
+        // The state before the answer still says what is owed.
+        answerStep(
+          before.participants.find((p) => p.id === action.participantId) ?? {},
+          facts,
+          action.ruleId,
+          action.yes,
+        ),
+      );
+    if (!before.combat && combat)
+      for (const { id: participantId, inCombat } of after.participants)
+        if (inCombat) renewParticipant(id, participantId, fightStartStep);
+    if (action.type === "endTurn" && before.combat && after !== before)
+      renewParticipant(id, before.combat.activeId, turnEndStep);
+    const startedId = turnStartedBy(before, action, after);
+    if (combat && startedId !== null) {
+      // Somebody who came in the middle of the fight opens it with their first turn.
+      renewParticipant(id, startedId, fightStartStep);
+      renewParticipant(id, startedId, (participant, facts) =>
+        turnStartStep(participant, facts, combat.round),
+      );
+    }
+    if (before.combat && !combat)
+      for (const member of db.campaignMembers(id))
+        renewResources(member, (character, envelope) => {
+          const facts = savedRenewalFacts(character, envelope);
+          return facts ? fightEndValues(facts) : {};
+        });
   };
 
   const ownIds = (id: string, userId: number) =>
@@ -361,9 +453,23 @@ export function addCampaignRoutes(
     const { id } = open.campaign;
     const actor = { isGm: open.isGm, ownIds: ownIds(id, c.get("user").id) };
     if (!isAllowed(action, actor)) return forbidden(c);
-    db.updateCampaignState(id, (state) =>
-      applyAction(state, action, () => randomBytes(6).toString("base64url")),
-    );
+    const transition: {
+      states?: { before: CampaignState; after: CampaignState };
+    } = {};
+    db.updateCampaignState(id, (before) => {
+      const after = applyAction(before, action, () =>
+        randomBytes(6).toString("base64url"),
+      );
+      transition.states = { before, after };
+      return after;
+    });
+    if (transition.states)
+      countRenewals(
+        id,
+        action,
+        transition.states.before,
+        transition.states.after,
+      );
     notify(id);
     return sendView(c, id);
   });
@@ -393,9 +499,9 @@ export function addCampaignRoutes(
       if (!open || !member) return notFound(c);
       if (!open.isGm) return forbidden(c);
       if (!values) return c.json({ error: "bad resources" }, 400);
-      if (!db.editResources(member.user_id, member.slug, values))
-        return c.json({ error: "old save format" }, 409);
-      characterSaved(member.user_id, member.slug);
+      const result = db.editResources(member.user_id, member.slug, values);
+      if (result === false) return c.json({ error: "old save format" }, 409);
+      if (result === true) characterSaved(member.user_id, member.slug);
       return sendView(c, open.campaign.id);
     },
   );
@@ -419,6 +525,32 @@ export function addCampaignRoutes(
       if (db.awardXp(member.user_id, member.slug, award.xp))
         characterSaved(member.user_id, member.slug);
     return sendView(c, open.campaign.id);
+  });
+
+  app.post("/api/campaigns/:id/time", async (c) => {
+    const elapsed = parseTimePassed(await readBody(c));
+    const open = openCampaign(c);
+    if (!open) return notFound(c);
+    if (!open.isGm) return forbidden(c);
+    if (!elapsed) return c.json({ error: "bad elapsed time" }, 400);
+    const { id } = open.campaign;
+    const before = db.campaignState(open.campaign);
+    // Recorded first, so a sheet that sees its renewed save already knows why.
+    db.updateCampaignState(id, (state) =>
+      applyAction(
+        state,
+        { type: "timePassed", ...elapsed, at: Date.now() },
+        () => "",
+      ),
+    );
+    for (const member of db.campaignMembers(id)) {
+      renewResources(member, (character, envelope) => {
+        const facts = savedRenewalFacts(character, envelope);
+        return facts ? timePassedValues(facts, elapsed, before.clock) : {};
+      });
+    }
+    notify(id);
+    return sendView(c, id);
   });
 
   app.delete("/api/campaigns/:id/characters/:participantId", (c) => {

@@ -1,4 +1,5 @@
 /** Exercises v5 skill migration through the pure step and the shared load path. */
+import { legacySaveOf } from "@/domain/save/__fixtures__/legacySave";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import { parseStoredCharacterAsync } from "../persist";
@@ -12,7 +13,7 @@ import { migrateV5ToV6 } from "./v5ToV6";
 
 const now = "2026-12-06T00:00:00.000Z";
 const v5: SaveV5 = {
-  ...toSave(createDefaultCharacter()),
+  ...legacySaveOf(createDefaultCharacter()),
   schemaVersion: SAVE_V5_VERSION,
 };
 

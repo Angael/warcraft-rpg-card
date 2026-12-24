@@ -32,7 +32,8 @@ export const handbookNameOf = (handbookId: string): string | undefined =>
 /** A handbook ability book id (`abilitySchool:<slug>`). */
 export type HandbookSchoolId = `abilitySchool:${string}`;
 
-export interface AbilityPointPool extends Omit<AbilityPointsGrant, "kind"> {
+export interface AbilityPointPool
+  extends Omit<AbilityPointsGrant, "kind" | "per"> {
   sourceId: string;
 }
 
@@ -132,6 +133,8 @@ export const collectUnlocks = (
     switch (grant.kind) {
       case "abilityPoints": {
         const { amount, schoolIds, maxCircle, activeOnly } = grant;
+        // A pool that grows with a skill the character does not have yet.
+        if (!amount) break;
         result.abilityPointPools.push({
           sourceId,
           amount,

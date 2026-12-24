@@ -24,10 +24,9 @@ import {
   updateAlchemyPreparationPoints,
   updateArmor,
   updateBumBonusFromEquipment,
+  updateCustomResource,
   updateDestinyPoints,
-  updateEnergyResourceName,
   updateItem,
-  updateOtherResource,
   updatePreparationPoints,
   updateTrackedResource,
   updateWeapon,
@@ -68,16 +67,6 @@ describe("character mutations", () => {
 
     expect(prep.resources.preparationPoints).toBe(3);
     expect(destiny.resources.destinyPoints).toBe(4);
-  });
-
-  it("resets energy current when renamed to gniew", () => {
-    const character = createDefaultCharacter();
-    character.resources.energy.current = 7;
-
-    const next = updateEnergyResourceName(character, "Gniew");
-
-    expect(next.resources.energyName).toBe("Gniew");
-    expect(next.resources.energy.current).toBe(0);
   });
 
   it("does not allow lowering granted skill ranks", () => {
@@ -192,15 +181,17 @@ describe("character mutations", () => {
   it("updates resource-adjacent fields and clamps equipment bum bonus", () => {
     const character = createDefaultCharacter();
 
-    const withOther = updateOtherResource(character, {
-      name: "Mana",
-      current: 3,
-      max: 9,
-    });
+    character.resources.custom = [
+      { id: "a", name: "Ładunki", current: 3, max: 9 },
+      { id: "b", name: "Determinacja", current: 1, max: 7 },
+    ];
+
+    const withCustom = updateCustomResource(character, "b", 12);
     const withBum = updateBumBonusFromEquipment(character, 4.8);
 
-    expect(withOther.resources.other.name).toBe("Mana");
-    expect(withOther.resources.other.max).toBe(9);
+    expect(withCustom.resources.custom.map(({ current }) => current)).toEqual([
+      3, 7,
+    ]);
     expect(withBum.abilities.bumBonusFromEquipment).toBe(4);
   });
 

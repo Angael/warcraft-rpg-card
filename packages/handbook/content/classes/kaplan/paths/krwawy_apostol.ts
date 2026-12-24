@@ -129,6 +129,14 @@ const data: PathFile = {
           text: "twoje maksymalne Życie zwiększa się o 1+1/10 SPT. Można wybrać tylko, jeśli nie jesteś istotą Nieumarłą. Jeśli zostajesz wskrzeszony jako Nieumarły, tracisz ten bonus i musisz wybrać inny bonus tego poziomu.",
           classPathId: "classPath:kaplan:krwawy_apostol",
           level: 8,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 1,
+              per: { of: "SPT", every: 10 },
+            },
+          ],
         },
         {
           id: "pathOption:kaplan:krwawy_apostol:8:wampiryzm",

@@ -131,6 +131,7 @@ const data: PathFile = {
           text: "zwiększa [[Odwagę|keyword:odwaga]] Paladyna o 20. Zwiększasz odwagę sprzymierzeńców w promieniu 5+1/20 SPT j. o 5+1/20 SPT.",
           classPathId: "classPath:paladyn:sloncowierca",
           level: 6,
+          grants: [{ kind: "derivedStat", stat: "courage", amount: 20 }],
         },
         {
           id: "pathOption:paladyn:sloncowierca:6:swietliste_kodo",

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it, test } from "node:test";
 import { EMPTY_CAMPAIGN_STATE, viewForPlayer } from "./index.ts";
 import {
   applyResourceValues,
@@ -7,6 +7,7 @@ import {
   parseResourceValues,
   parseXpAward,
   pendingXpOf,
+  readResourceLimits,
 } from "./resources.ts";
 
 describe("GM resource values", () => {
@@ -15,7 +16,8 @@ describe("GM resource values", () => {
       health: -99_999,
       energy: 99_999,
       stamina: 0,
-      other: 2,
+      triumph: 2,
+      "custom:lx3k": 1,
       destinyPoints: 1,
     };
     assert.deepEqual(parseResourceValues(values), values);
@@ -27,7 +29,10 @@ describe("GM resource values", () => {
       { health: 1, mana: 2 },
       { energy: 1.5 },
       { health: -100_000 },
-      { other: 100_000 },
+      { triumph: 100_000 },
+      { other: 1 },
+      { "custom:": 1 },
+      { "custom:a b": 1 },
       { destinyPoints: -1 },
       { otherMax: 4 },
       { healthMaxBonus: 1 },
@@ -46,7 +51,11 @@ describe("GM resource values", () => {
         energy: 2,
         stamina: 1,
         destinyPoints: 0,
-        other: { name: "Charges", max: 4, current: 1 },
+        triumph: 1,
+        custom: [
+          { id: "a", name: "Ładunki", max: 4, current: 1 },
+          { id: "b", name: "Determinacja", max: 7, current: 5 },
+        ],
       },
       modifiers: [{ id: "armor", target: { kind: "armor" }, amount: 4 }],
     };
@@ -56,7 +65,12 @@ describe("GM resource values", () => {
       false,
     );
     assert.deepEqual(
-      applyResourceValues(previous, { health: -10, stamina: 0, other: 3 }),
+      applyResourceValues(previous, {
+        health: -10,
+        stamina: 0,
+        triumph: 2,
+        "custom:a": 3,
+      }),
       {
         ...previous,
         resources: {
@@ -64,7 +78,11 @@ describe("GM resource values", () => {
           energy: 2,
           stamina: 0,
           destinyPoints: 0,
-          other: { name: "Charges", max: 4, current: 3 },
+          triumph: 2,
+          custom: [
+            { id: "a", name: "Ładunki", max: 4, current: 3 },
+            { id: "b", name: "Determinacja", max: 7, current: 5 },
+          ],
         },
       },
     );
@@ -128,4 +146,39 @@ describe("GM XP awards", () => {
       experience: { level: 4, sessionRawXP: 25 },
     });
   });
+});
+
+const limits = { health: 20, energy: 15, stamina: 100, preparationPoints: 4 };
+const resting = {
+  resources: { health: -2, energy: 3, stamina: 25, preparationPoints: 1 },
+};
+test("preparation points can be edited in a saved character", () => {
+  const values = { preparationPoints: 3 };
+  assert.deepEqual(parseResourceValues(values), values);
+  assert.equal(parseResourceValues({ preparationPoints: -1 }), null);
+  assert.equal(
+    applyResourceValues(resting, values).resources.preparationPoints,
+    3,
+  );
+});
+
+test("reads resource limits only when those everyone has are non-negative safe integers", () => {
+  assert.deepEqual(readResourceLimits({ meta: { limits, gmRev: 4 } }), limits);
+  const edge = { ...limits, health: 0, energy: Number.MAX_SAFE_INTEGER };
+  assert.deepEqual(readResourceLimits({ meta: { limits: edge } }), edge);
+  for (const invalid of [
+    { ...limits, health: -1 },
+    { ...limits, health: 2.5 },
+    { ...limits, stamina: Number.MAX_SAFE_INTEGER + 1 },
+    { ...limits, preparationPoints: undefined },
+    { ...limits, preparationPoints: "4" },
+    null,
+  ])
+    assert.equal(readResourceLimits({ meta: { limits: invalid } }), null);
+  // Energia and Gniew are each only there when the character has them.
+  const { energy: _energy, ...common } = limits;
+  const warrior = { ...common, rage: 12 };
+  assert.deepEqual(readResourceLimits({ meta: { limits: warrior } }), warrior);
+  assert.equal(readResourceLimits({ meta: {} }), null);
+  assert.equal(readResourceLimits(null), null);
 });

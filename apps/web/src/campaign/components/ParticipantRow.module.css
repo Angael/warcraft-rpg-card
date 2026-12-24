@@ -149,6 +149,10 @@ button.name:hover:enabled {
   gap: 4px;
   min-width: 0;
 }
+/* Both Energia and Gniew, and a class resource beside them. */
+.resources:has(> :nth-child(5)) {
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+}
 .resources > * {
   min-width: 0;
 }
@@ -237,6 +241,9 @@ button.name:hover:enabled {
   }
   .resources {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .resources:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   /* Its only bar may be longer: a boss has a lot of health. */
   .row[data-creature] .resources > * {

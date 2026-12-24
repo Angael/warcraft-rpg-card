@@ -349,6 +349,7 @@ const data: ClassFile = {
           level: 25,
           activation: "pasywna",
           text: "trafienia krytyczne twoich zdolności leczących powodują, że poza głównym celem zaklęcia, uleczony zostanie również wybrany sojusznik w odległości do 5 j. od pierwotnego celu. Dodatkowo szansa na trafienie krytyczne rośnie o 2%.",
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 2 }],
         },
         {
           id: "talent:paladyn:25:laska_niebios",

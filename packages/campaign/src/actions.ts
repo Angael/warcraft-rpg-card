@@ -3,13 +3,22 @@
  * Use in the API action route and the web app's optimistic updates.
  */
 import {
+  renewalAnswered,
+  renewalOnNewDay,
+  renewalOutsideFight,
+} from "./renewal.ts";
+import { renewalRule } from "./renewalRules.ts";
+import {
   type CampaignState,
   type CampaignStatus,
   type Participant,
+  type RenewalState,
   STATUS_TONES,
   type StatusTone,
+  type TimePassed,
   advanceTurn,
   byInitiative,
+  startedTurn,
   withParticipants,
 } from "./state.ts";
 
@@ -27,6 +36,13 @@ export type CampaignAction =
   /** Corrects the counter alone: statuses and resources stay as they are. */
   | { type: "setRound"; round: number }
   | { type: "setTurn"; participantId: string }
+  /** The answer to a rule that asks; the API also pays back the turns that passed without it. */
+  | {
+      type: "answerRenewal";
+      participantId: string;
+      ruleId: string;
+      yes: boolean;
+    }
   | { type: "setInitiative"; participantId: string; initiative: number | null }
   | {
       type: "place";
@@ -71,7 +87,11 @@ export type CampaignAction =
       kind?: NpcKind;
       health?: NonNullable<Participant["health"]> | null;
     }
-  | { type: "removeNpc"; participantId: string };
+  | { type: "removeNpc"; participantId: string }
+  /** Only the API's `/time` route makes it, after renewing the saves: `parseAction` never accepts it. */
+  | ({ type: "timePassed" } & TimePassed)
+  /** Only the API makes it, after counting a turn on the save: `parseAction` never accepts it. */
+  | { type: "renewalCounted"; participantId: string; renewal: RenewalState };
 
 export const MAX_NAME = 60;
 export const MAX_NOTE = 300;
@@ -160,6 +180,12 @@ export const parseAction = (body: unknown): CampaignAction | null => {
       return { type, participantId };
     case "cloneNpc":
       return isNpcId(a.id) ? { type, participantId, id: a.id } : null;
+    case "answerRenewal":
+      return typeof a.yes === "boolean" &&
+        text(a.ruleId, 200) &&
+        (renewalRule(a.ruleId)?.use ?? "auto") !== "auto"
+        ? { type, participantId, ruleId: a.ruleId, yes: a.yes }
+        : null;
     case "setInitiative":
       return isInitiative(a.initiative)
         ? { type, participantId, initiative: a.initiative }
@@ -233,6 +259,15 @@ const withTurns = (
 ): CampaignStatus =>
   turns === null ? { ...status, turns } : { ...status, turns, total: turns };
 
+/** An empty renewal state is left out. */
+const withRenewal = (
+  { renewal: _renewal, ...participant }: Participant,
+  renewal: RenewalState | undefined,
+): Participant =>
+  renewal && Object.keys(renewal).length
+    ? { ...participant, renewal }
+    : participant;
+
 const capped = (health: NonNullable<Participant["health"]>) => ({
   ...health,
   current: Math.min(health.current, health.max),
@@ -264,10 +299,21 @@ export const isAllowed = (
 ): boolean => {
   if (actor.isGm) return true;
   if (action.type === "endTurn") return actor.ownIds.includes(action.activeId);
-  if (action.type === "setInitiative")
+  if (action.type === "setInitiative" || action.type === "answerRenewal")
     return actor.ownIds.includes(action.participantId);
   return false;
 };
+
+/**
+ * Whose turn the action began: the fight started, the turn passed on, or a new round came back to the
+ * same participant. A GM correcting the round counter starts nobody's turn.
+ */
+export const turnStartedBy = (
+  state: CampaignState,
+  action: CampaignAction,
+  next: CampaignState,
+): string | null =>
+  action.type === "setRound" ? null : startedTurn(state, next);
 
 /**
  * The state after the action. An action that no longer fits (a turn that has already ended, someone who
@@ -282,11 +328,13 @@ export const applyAction = (
   /** Between fights. Initiative is rolled again for every fight. */
   const atPeace = (): CampaignState => {
     const reset = (p: Participant): Participant => ({
-      ...p,
+      ...withRenewal(p, renewalOutsideFight(p.renewal)),
       initiative: null,
       ended: [],
     });
+    const { rolling: _rolling, ...rest } = state;
     return {
+      ...rest,
       combat: null,
       participants: participants.map(reset),
       bench: bench.map(reset),
@@ -312,6 +360,32 @@ export const applyAction = (
     ![...participants, ...bench].some((p) => p.id === id);
 
   switch (action.type) {
+    case "timePassed": {
+      const { type: _type, ...passed } = action;
+      return {
+        ...state,
+        lastTimePassed: passed,
+        clock: (state.clock ?? 0) + passed.minutes,
+        participants: passed.newDay
+          ? participants.map((p) =>
+              p.renewal ? withRenewal(p, renewalOnNewDay(p.renewal)) : p,
+            )
+          : participants,
+      };
+    }
+    case "renewalCounted":
+      return update(action.participantId, (p) =>
+        withRenewal(p, action.renewal),
+      );
+    case "answerRenewal":
+      return update(action.participantId, (p) =>
+        p.kind === "character"
+          ? withRenewal(
+              p,
+              renewalAnswered(p.renewal ?? {}, action.ruleId, action.yes),
+            )
+          : p,
+      );
     case "callInitiative":
       return combat || state.rolling || !participants.some((p) => p.inCombat)
         ? state
@@ -326,7 +400,10 @@ export const applyAction = (
       const { rolling: _rolling, ...rest } = state;
       return {
         ...rest,
-        participants: sorted.map((p) => ({ ...p, ended: [] })),
+        participants: sorted.map((p) => ({
+          ...withRenewal(p, renewalOutsideFight(p.renewal)),
+          ended: [],
+        })),
         combat: { round: 1, activeId: first.id },
       };
     }
@@ -339,7 +416,21 @@ export const applyAction = (
         : state;
     case "setRound":
       return combat && combat.round !== action.round
-        ? { ...state, combat: { ...combat, round: action.round } }
+        ? {
+            ...state,
+            combat: { ...combat, round: action.round },
+            // The turn being played stays counted under its new number; the others are free for theirs.
+            participants: participants.map((p) => {
+              if (p.renewal?.round === undefined) return p;
+              const { round: _round, ...rest } = p.renewal;
+              return withRenewal(
+                p,
+                p.id === combat.activeId
+                  ? { ...rest, round: action.round }
+                  : rest,
+              );
+            }),
+          }
         : state;
     case "setTurn":
       return combat &&

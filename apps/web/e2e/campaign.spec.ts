@@ -1,5 +1,8 @@
 // Exercises the campaign board, character sheets and settings in separate signed-in browsers against the real API.
 import { type Locator, type Page, expect } from "@playwright/test";
+import saliSave from "../src/domain/save/__fixtures__/v4-saves/sali.json" with {
+  type: "json",
+};
 import zhaaraSave from "../src/domain/save/__fixtures__/v4-saves/zhaara.json" with {
   type: "json",
 };
@@ -404,6 +407,95 @@ test("the GM changes a player's resources while the sheet is open", async ({
     "aria-valuenow",
     "0",
   );
+});
+
+test("the app counts a character's renewal and asks what it cannot know", async ({
+  campaign: { gm, invite },
+  signIn,
+}, testInfo) => {
+  test.slow();
+  const phone = testInfo.project.name === "phone";
+  const buy = (abilityId: string) => ({ abilityId, bought: true });
+  // Saved before the app counted renewal: opening the sheet adds what the API needs.
+  const player = await signIn("Olek", {
+    name: zhaara,
+    character: {
+      ...saliSave,
+      resources: { ...saliSave.resources, energy: 5 },
+      abilities: [
+        ...saliSave.abilities,
+        buy("ability:pandareni:wielki_apetyt"),
+        buy("ability:mistrzostwo_cieni:mroczne_serce"),
+      ],
+    },
+  });
+  await joinCampaign(player, invite, zhaara);
+  await player.goto("/battle");
+  const energyIs = async (value: number) => {
+    if (phone) await button(player, "Zasoby i notatki: otwórz panel").click();
+    await expect(bar(player, "Energia")).toHaveAttribute(
+      "aria-valuenow",
+      String(value),
+    );
+  };
+  const shoot = (name: string) =>
+    player.screenshot({
+      animations: "disabled",
+      path: testInfo.outputPath(`${name}.png`),
+    });
+
+  const answer = async (question: string, name: string, shot: string) => {
+    const dialog = player.getByRole("dialog", { name: question });
+    await expect(dialog).toBeVisible();
+    await shoot(shot);
+    await button(dialog, name).click();
+    await expect(dialog).toBeHidden();
+  };
+
+  // The day's question comes with the call for initiative.
+  await button(gm, "Zacznij walkę").click();
+  await answer(
+    "Czy twoja postać jest najedzona?",
+    "Tak Energia +1 przez 4 tury",
+    "renewal-question-day",
+  );
+  const roll = gm.getByLabel(`Inicjatywa: ${zhaara}`);
+  await roll.fill("20");
+  await roll.press("Enter");
+  await startRolled(gm);
+
+  // The turn's own question: two points are certain, the third waits for the answer.
+  const hidden = "Czy zaczynasz turę w Ukryciu?";
+  await answer(hidden, "Tak Energia +1", "renewal-question-turn");
+  await energyIs(8);
+
+  // The change waits on its bar until the player points at it, however long that takes.
+  if (!phone) {
+    const change = player.locator("[data-renewal-pool=energy] [data-dir=up]");
+    await player.waitForTimeout(3_000);
+    await expect(change).toBeVisible();
+    await shoot("renewal-waits");
+    await player.getByRole("slider", { name: "Energia" }).hover();
+    await expect(change).toHaveCount(0, { timeout: 1_500 });
+  }
+
+  // The same by hand again is allowed, with a word about what the turn has given.
+  await button(player, "Energia +1").click({ clickCount: 3 });
+  await expect(player.getByText("Tura dodała już +3")).toBeVisible();
+  await expect(bar(player, "Energia")).toHaveAttribute("aria-valuenow", "11");
+  await shoot("renewal-already-added");
+  if (phone) await player.keyboard.press("Escape");
+
+  // Round the table and back: the day's question is not repeated, the turn's one is, also on a sheet opened again.
+  const next = gm.getByRole("button", { name: "Zakończ turę" });
+  await next.click();
+  await expect(row(table(gm), sali)).toHaveAttribute("aria-current", "step");
+  await gm.waitForTimeout(400);
+  await next.click();
+  await expect(row(table(gm), zhaara)).toHaveAttribute("aria-current", "step");
+  await player.reload();
+  await answer(hidden, "Nie Bez zmian", "renewal-question-again");
+  await energyIs(13);
 });
 
 test("the GM edits, clones, removes and previews creatures", async ({

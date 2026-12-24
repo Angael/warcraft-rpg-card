@@ -42,32 +42,34 @@ import {
   updateArmor as updateArmorMutation,
   updateBumBonusFromEquipment as updateBumBonusFromEquipmentMutation,
   updateCurrency as updateCurrencyMutation,
+  updateCustomResource as updateCustomResourceMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
-  updateEnergyResourceName as updateEnergyResourceNameMutation,
   updateInventoryNotes as updateInventoryNotesMutation,
   updateItem as updateItemMutation,
-  updateOtherResource as updateOtherResourceMutation,
   updatePermanentBonus as updatePermanentBonusMutation,
   updatePreparationPoints as updatePreparationPointsMutation,
   updateTrackedResource,
   updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
+import type { TrackedResourceKey } from "@/domain/character/mutations/resources";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { restingPools } from "@/domain/engine/pools";
+import { setQuestCount, setQuestDone } from "@/domain/quests/quests";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
   createDefaultLoadedCharacter,
+  needsRenewalIds,
   parseStoredCharacterAsync,
   serializeCharacterForExport,
 } from "@/domain/save/persist";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import type { CharacterOwner } from "@/store/characterOwnerStore";
-import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
   characterStorePersistStorage,
   getGmRevision,
@@ -147,15 +149,12 @@ interface CharacterState {
 
   // Resources
   updateResource: (
-    resource: "health" | "energy" | "stamina",
+    resource: TrackedResourceKey,
     updates: Partial<Resource>,
   ) => void;
   updatePreparationPoints: (points: number) => void;
   updateDestinyPoints: (points: number) => void;
-  updateOtherResource: (
-    updates: Partial<{ name: string; current: number; max: number }>,
-  ) => void;
-  updateEnergyResourceName: (name: string) => void;
+  updateCustomResource: (id: string, current: number) => void;
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
@@ -191,7 +190,6 @@ interface CharacterState {
     recipeId: string,
     quantity: number,
   ) => { success: boolean; error?: string };
-  setAlchemyQuestCompleted: (questId: string, completed: boolean) => void;
   setZandalariLoa: (loaId: ZandalariLoaId) => void;
   addAlchemyHerbalismPrepSpent: (amount: number) => void;
   setAlchemyHerbalismPrepSpentTotal: (amount: number) => void;
@@ -202,6 +200,8 @@ interface CharacterState {
   addAbility: (ability: Ability) => void;
   updateAbility: (index: number, ability: Ability) => void;
   removeAbility: (index: number) => void;
+  setQuestCount: (questId: string, index: number, value: number) => void;
+  setQuestDone: (questId: string, done: boolean) => void;
   /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
   setAbilityNote: (
     index: number,
@@ -357,7 +357,7 @@ export const useCharacterStore = create<CharacterState>()(
           deriveCharacter(get().character).characteristics[char].total,
 
         updateResource: (
-          resource: "health" | "energy" | "stamina",
+          resource: TrackedResourceKey,
           updates: Partial<Resource>,
         ) =>
           updateCharacter((character) =>
@@ -374,16 +374,9 @@ export const useCharacterStore = create<CharacterState>()(
             updateDestinyPointsMutation(character, points),
           ),
 
-        updateOtherResource: (
-          updates: Partial<{ name: string; current: number; max: number }>,
-        ) =>
+        updateCustomResource: (id: string, current: number) =>
           updateCharacter((character) =>
-            updateOtherResourceMutation(character, updates),
-          ),
-
-        updateEnergyResourceName: (name: string) =>
-          updateCharacter((character) =>
-            updateEnergyResourceNameMutation(character, name),
+            updateCustomResourceMutation(character, id, current),
           ),
 
         // Maxima are derived on every update; kept for callers.
@@ -510,9 +503,14 @@ export const useCharacterStore = create<CharacterState>()(
           return { success: true };
         },
 
-        setAlchemyQuestCompleted: (questId: string, completed: boolean) =>
-          updateCharacter((character) =>
-            toggleAlchemyQuestCompletion(character, questId, completed),
+        setQuestCount: (questId: string, index: number, value: number) =>
+          updateDerivedCharacter((character) =>
+            setQuestCount(character, questId, index, value),
+          ),
+
+        setQuestDone: (questId: string, done: boolean) =>
+          updateDerivedCharacter((character) =>
+            setQuestDone(character, questId, done),
           ),
 
         setZandalariLoa: (loaId: ZandalariLoaId) =>
@@ -596,17 +594,10 @@ export const useCharacterStore = create<CharacterState>()(
                 ...derivedCharacter.resources.health,
                 current: derivedCharacter.resources.health.max,
               },
-              energy: {
-                ...derivedCharacter.resources.energy,
-                current: derivedCharacter.resources.energy.max,
-              },
+              ...restingPools(derivedCharacter.resources),
               stamina: {
                 ...derivedCharacter.resources.stamina,
                 current: derivedCharacter.resources.stamina.max,
-              },
-              other: {
-                ...derivedCharacter.resources.other,
-                current: derivedCharacter.resources.other.max,
               },
             },
           };
@@ -670,10 +661,15 @@ export const useCharacterStore = create<CharacterState>()(
                 console.error,
               );
             }
-            // A migrated cloud save is written back as v7 once its load ends.
+            // A migrated cloud save is written back as v8 once its load ends, and so is one the campaign
+            // could not count renewal for.
             setCharacterImmediately(importedCharacter, {
               syncCloud: true,
-              migrated: migratedV1,
+              migrated:
+                migratedV1 ||
+                (source === "cloud" &&
+                  !options.owner &&
+                  needsRenewalIds(value)),
               owner: options.owner,
               slug: options.slug,
               gmRev: options.gmRev,

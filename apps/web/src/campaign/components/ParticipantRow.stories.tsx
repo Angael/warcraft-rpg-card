@@ -1,4 +1,5 @@
 import { createMockCharacter } from "@/storybook/mockCharacter";
+import { bothPools } from "@/test/bothPools";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { stateForPlayers } from "@wrpg/campaign";
 import {
@@ -46,6 +47,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const GmCharacter: Story = {};
+/** A knight with Gniew, Energia and Triumf. */
+export const GmBothPools: Story = {
+  args: {
+    character: bothPools("pathOption:wojownik:rycerz:1:swiety_wojownik"),
+  },
+};
 export const GmActive: Story = { args: { isActive: true } };
 export const GmEnemy: Story = {
   args: {

@@ -12,7 +12,7 @@ import {
   useInteractions,
   useRole,
 } from "@floating-ui/react";
-import { type ReactNode, useLayoutEffect, useRef } from "react";
+import { type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
 import s from "./ModalLayer.module.css";
 import { cx } from "./styleProps";
 
@@ -24,6 +24,8 @@ export type ModalLayerProps = {
   className?: string;
   /** Places the box on the screen (align, padding). */
   overlayClassName?: string;
+  /** Gets the focus instead of the first control: for a modal that opens by itself, where a stray Enter would choose. */
+  initialFocus?: RefObject<HTMLElement | null>;
 } & ({ "aria-label": string } | { "aria-labelledby": string });
 
 export function ModalLayer({
@@ -32,6 +34,7 @@ export function ModalLayer({
   children,
   className,
   overlayClassName,
+  initialFocus,
   ...aria
 }: ModalLayerProps) {
   const { refs, context } = useFloating({
@@ -63,7 +66,11 @@ export function ModalLayer({
           if (event.target === event.currentTarget) onClose();
         }}
       >
-        <FloatingFocusManager context={context} returnFocus={returnRef}>
+        <FloatingFocusManager
+          context={context}
+          returnFocus={returnRef}
+          initialFocus={initialFocus}
+        >
           <div
             ref={refs.setFloating}
             aria-modal="true"

@@ -130,6 +130,63 @@ const data: RaceFile = {
           unit: "turn",
         },
       },
+      grants: [
+        { kind: "characteristic", stat: "AGY", amount: 2, when: { level: 3 } },
+        { kind: "characteristic", stat: "STA", amount: 2, when: { level: 3 } },
+        {
+          kind: "choice",
+          id: "rola",
+          when: { level: 11 },
+          options: [
+            {
+              id: "grabiezca",
+              label: "Murlok Grabieżca",
+              grants: [
+                { kind: "characteristic", stat: "WS", amount: 4 },
+                { kind: "characteristic", stat: "STR", amount: 4 },
+                { kind: "characteristic", stat: "AGY", amount: 2 },
+                { kind: "characteristic", stat: "STA", amount: 2 },
+              ],
+            },
+            {
+              id: "brzegowiec_ws",
+              label: "Murlok Brzegowiec (WS)",
+              grants: [
+                { kind: "characteristic", stat: "WS", amount: 2 },
+                { kind: "characteristic", stat: "PER", amount: 4 },
+                { kind: "characteristic", stat: "AGY", amount: 4 },
+                { kind: "characteristic", stat: "SPT", amount: 2 },
+              ],
+            },
+            {
+              id: "brzegowiec_bs",
+              label: "Murlok Brzegowiec (BS)",
+              grants: [
+                { kind: "characteristic", stat: "BS", amount: 2 },
+                { kind: "characteristic", stat: "PER", amount: 4 },
+                { kind: "characteristic", stat: "AGY", amount: 4 },
+                { kind: "characteristic", stat: "SPT", amount: 2 },
+              ],
+            },
+            {
+              id: "wyrocznia",
+              label: "Murlok Wyrocznia",
+              grants: [
+                { kind: "characteristic", stat: "SPT", amount: 4 },
+                { kind: "characteristic", stat: "INT", amount: 4 },
+                { kind: "characteristic", stat: "CHA", amount: 4 },
+              ],
+            },
+          ],
+        },
+        { kind: "characteristic", stat: "STA", amount: 4, when: { level: 18 } },
+        {
+          kind: "characteristicChoice",
+          id: "nadmurlok",
+          amount: 4,
+          when: { level: 18 },
+        },
+      ],
     },
   ],
   origins: [],

@@ -11,10 +11,10 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {
-  EDIT_FIELDS,
   type ResourceValues,
   applyResourceValues,
   canEditResources,
+  editedFields,
   pendingXpOf,
   readGmRevision,
 } from "@wrpg/campaign";
@@ -216,19 +216,23 @@ export function openDb(path: string) {
       return true;
     },
   );
-  /** `edit` gets the stored character, so an award can add to what the save holds. */
+  /** Computes edits from the stored save. Only a write returns true, so callers can notify its owner. */
   const editResources = db.transaction(
     (
       userId: number,
       slug: string,
-      edit: ResourceValues | ((character: unknown) => ResourceValues),
-    ): boolean => {
+      edit:
+        | ResourceValues
+        | ((character: unknown, envelope: SaveEnvelope) => ResourceValues),
+    ): boolean | "unchanged" => {
       const data = getStmt.get(userId, slug)?.data;
       if (!data) return false;
       const envelope = JSON.parse(data) as SaveEnvelope;
       if (!canEditResources(envelope.character)) return false;
       const values =
-        typeof edit === "function" ? edit(envelope.character) : edit;
+        typeof edit === "function" ? edit(envelope.character, envelope) : edit;
+      const edited = editedFields(values);
+      if (!edited.length) return "unchanged";
 
       const now = Date.now();
       const savedAt = new Date(now).toISOString();
@@ -239,11 +243,8 @@ export function openDb(path: string) {
           readGmRevision(envelope),
           ...previous.map((edit) => edit.rev),
         ) + 1;
-      for (const field of EDIT_FIELDS) {
-        const value = values[field];
-        if (value !== undefined)
-          campaign.rememberResourceEdit(userId, slug, { field, value, rev });
-      }
+      for (const [field, value] of edited)
+        campaign.rememberResourceEdit(userId, slug, { field, value, rev });
       keepReplacedSave(userId, slug, now);
       putStmt.run(
         userId,
@@ -268,7 +269,7 @@ export function openDb(path: string) {
     awardXp: (userId: number, slug: string, xp: number) =>
       editResources.immediate(userId, slug, (character) => ({
         pendingXp: pendingXpOf(character) + xp,
-      })),
+      })) === true,
     upsertUser: (u: UpsertUser): UserRow =>
       upsertUserStmt.get(
         u.email.trim().toLowerCase(),

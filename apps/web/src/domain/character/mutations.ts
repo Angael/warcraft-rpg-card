@@ -31,12 +31,10 @@ export {
   updateWeapon,
 } from "@/domain/character/mutations/equipment";
 export {
-  isCustomOtherResource,
   refillRaisedDestiny,
   setSkillRank,
   updateDestinyPoints,
-  updateEnergyResourceName,
-  updateOtherResource,
+  updateCustomResource,
   updatePreparationPoints,
   updateTrackedResource,
 } from "@/domain/character/mutations/resources";

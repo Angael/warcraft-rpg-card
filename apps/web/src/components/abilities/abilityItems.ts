@@ -52,6 +52,11 @@ export const buildAbilityItems = (
     return key;
   };
 
+  const questOf = (id: string | undefined) => {
+    const quest = id ? derived.quests[id] : undefined;
+    return quest ? { quest } : {};
+  };
+
   const stored = abilities.map((stored, index): AbilityListItem => {
     const resolved = resolveAbility(stored);
     const engine = stored.abilityId
@@ -83,6 +88,7 @@ export const buildAbilityItems = (
       ...(catalog ? {} : { isCustom: true }),
       ...(grantedOnly ? { grantedOnly: true } : {}),
       ...(view ? { derived: view } : {}),
+      ...questOf(stored.abilityId),
     };
   });
 
@@ -109,6 +115,7 @@ export const buildAbilityItems = (
         index: NOT_STORED_INDEX,
         ability: { ...resolved, name: ability.name ?? resolved.name },
         derived: derivedAbilityView(ability, derived.modifierLabels),
+        ...questOf(ability.handbookId),
       };
     });
 

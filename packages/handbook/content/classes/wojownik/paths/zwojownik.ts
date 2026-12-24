@@ -118,6 +118,14 @@ const data: PathFile = {
           text: "skraca czas potrzebny na spisywanie zwojów do 20 min. Twoja Inteligencja rośnie o 5+1/5 STR.",
           classPathId: "classPath:wojownik:zwojownik",
           level: 4,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 5,
+              per: { of: "STR", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:zwojownik:4:gniewne_czary",

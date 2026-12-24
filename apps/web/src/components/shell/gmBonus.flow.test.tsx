@@ -10,9 +10,7 @@ const findHealth = async () =>
   (await screen.findAllByRole("slider", { name: /Zdrowie/ }))[0];
 
 const openBonuses = async (user: UserEvent) => {
-  await user.click(
-    screen.getAllByLabelText("Bonusy od MG i dodatkowy zasób")[0],
-  );
+  await user.click(screen.getAllByLabelText("Bonusy od MG i własne zasoby")[0]);
   return screen.findByRole("dialog");
 };
 

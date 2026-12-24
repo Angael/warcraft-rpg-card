@@ -2,6 +2,7 @@
  * Why: the campaign the open character plays in, so the sheet can show the fight without visiting `/campaigns`.
  * `useOwnCampaign` gives the live campaign and the character's place in it; `turnStateOf` says in one value whose
  * turn it is, for every button that mentions it. `OwnCampaignSync` is the single place with the side effects.
+ * `OwnCampaignSync` also announces the renewal moment when a live save changes the sheet's resources.
  * Use in: the shell, the sheet sidebar and battle mode. `OwnCampaignSync` is mounted once, in AppTopBar.
  * Keep out: GM controls (CampaignPage) and the live connection itself (campaignStore).
  */
@@ -16,12 +17,15 @@ import {
 } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
+  type CampaignState,
   type CampaignView,
   type Participant,
   characterParticipantId,
+  opensFight,
+  turnLines,
   turnsUntil,
 } from "@wrpg/campaign";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
   type LiveCampaign,
   refreshCampaignList,
@@ -29,6 +33,15 @@ import {
   useCampaignList,
 } from "./campaignStore";
 import { participantName } from "./participantName";
+import { resourceSnapshotOf } from "./renewal/localTime";
+import { sheetRenewalOf } from "./renewal/ownRenewal";
+import {
+  type NotedReason,
+  renewalOf,
+  renewalReasonsOf,
+  takeReasons,
+} from "./renewal/renewal";
+import { announceRenewal } from "./renewal/renewalStore";
 
 export interface OwnCampaign {
   view: CampaignView;
@@ -111,12 +124,47 @@ export function OwnCampaignSync() {
     subscribeCloudLoad,
     isCloudLoadInProgress,
   );
+  // Why the resources changed: the campaign says it (a turn, time passing, a fight's end), sometimes one update
+  // before the renewed save comes.
+  const seen = useRef<{ id: string | null; state: CampaignState | null }>({
+    id: null,
+    state: null,
+  });
+  const reasons = useRef<NotedReason[]>([]);
   useEffect(() => {
-    const edits = view?.characters.find(
+    if (!view || !participantId) return;
+    const previous =
+      seen.current.id === participantId ? seen.current.state : null;
+    seen.current = { id: participantId, state: view.state };
+    const me = previous?.participants.find(({ id }) => id === participantId);
+    const { facts } = sheetRenewalOf(useCharacterStore.getState().character);
+    const now = Date.now();
+    // Most characters get nothing at these two moments: then a hit from the GM right after is not "the turn's end".
+    for (const reason of renewalReasonsOf(previous, view.state, participantId))
+      if (
+        (reason.kind !== "turnEnd" ||
+          (me && turnLines("end", me, facts).length > 0)) &&
+        (reason.kind !== "fightStart" || opensFight(facts))
+      )
+        reasons.current = [...reasons.current, { reason, at: now }];
+
+    const edits = view.characters.find(
       (entry) => entry.isMine && entry.participantId === participantId,
     )?.resourceEdits;
-    if (!loadingCloud && edits)
-      useCharacterStore.getState().applyGmResourceEdits(edits);
+    if (loadingCloud || !edits) return;
+    const store = useCharacterStore.getState();
+    const before = store.character;
+    store.applyGmResourceEdits(edits);
+    const after = useCharacterStore.getState().character;
+    if (after === before) return;
+    const fresh = takeReasons(reasons.current, now);
+    reasons.current = [];
+    const renewal = renewalOf(
+      resourceSnapshotOf(before),
+      resourceSnapshotOf(after),
+      fresh.length ? fresh : [{ kind: "gm" }],
+    );
+    if (renewal) announceRenewal(renewal);
   }, [view, participantId, loadingCloud]);
   return null;
 }

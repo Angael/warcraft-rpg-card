@@ -244,6 +244,14 @@ const data: PathFile = {
             reward:
               "Otrzymujesz Dar wybranego tytana. Twoja maksymalna Energia wzrasta o 1/10 INT.",
           },
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 0,
+              per: { of: "INT", every: 10 },
+            },
+          ],
         },
       ],
     },

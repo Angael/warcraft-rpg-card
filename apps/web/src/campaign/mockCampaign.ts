@@ -2,8 +2,11 @@
 import {
   type CampaignView,
   type Participant,
+  type RenewalFacts,
+  renewalFacts,
   stateForPlayers,
 } from "@wrpg/campaign";
+import type { SheetRenewal } from "./renewal/ownRenewal";
 
 export const MOCK_CHARACTER_ID = "character:1:grommash";
 
@@ -75,4 +78,23 @@ export const mockCampaign = (
       savedAt: "2026-01-01T00:00:00Z",
     },
   ],
+});
+
+/** Energia 6/12 and Zdrowie 20/30, with these owned rules. */
+export const mockRenewal = (...ids: string[]): SheetRenewal => ({
+  facts: renewalFacts(
+    { resources: { health: 20, energy: 6, stamina: 8 } },
+    { health: 30, energy: 12, stamina: 14, preparationPoints: 3 },
+    ids,
+  ) as RenewalFacts,
+  names: {
+    health: "Zdrowie",
+    energy: "Energia",
+    rage: "Gniew",
+    stamina: "Kondycja",
+    triumph: "Triumf",
+    runicPower: "Moc Runiczna",
+    destinyPoints: "Przeznaczenie",
+    preparationPoints: "Przygotowanie",
+  },
 });

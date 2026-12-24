@@ -1,4 +1,4 @@
-/** Verifies the lazy save reader against the committed Dalinar migration fixture. */
+/** Verifies save writing and the lazy save reader using the committed Dalinar migration fixture. */
 import { describe, expect, it, vi } from "vitest";
 import dalinarV1 from "./__fixtures__/v1-exports/dalinar.json";
 import dalinarV2 from "./__fixtures__/v2-saves/export-dalinar.json";
@@ -6,12 +6,17 @@ import dalinarV4 from "./__fixtures__/v4-saves/export-dalinar.json";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
+import { migrateV7ToV8 } from "./migrations/v7ToV8";
+import { migrateV8ToV10 } from "./migrations/v8ToV10";
+import { migrateV10ToV11 } from "./migrations/v10ToV11";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
+  needsRenewalIds,
   needsStoredCharacterMigration,
   parseStoredCharacter,
   parseStoredCharacterAsync,
+  toPersistedCharacter,
 } from "./persist";
 import { characterFromSave, isSaveV4 } from "./saveV2";
 
@@ -37,16 +42,37 @@ const now = "2026-01-01T00:00:00.000Z";
 if (!isSaveV4(dalinarV4)) throw new Error("Expected a v4 Dalinar fixture");
 const v5 = migrateV4ToV5(dalinarV4, now).save;
 const v6 = migrateV5ToV6(v5, now).save;
-const goldenV7 = migrateV6ToV7(v6, now).save;
+const golden = migrateV10ToV11(
+  migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+);
+
+it("writes derived resource maxima to the envelope metadata", () => {
+  const character = characterFromSave(golden);
+  const { health, rage, stamina, maxPreparationPoints, maxDestinyPoints } =
+    character.resources;
+  const envelope = toPersistedCharacter(character, now);
+  expect(envelope.meta.limits).toEqual({
+    health: health.max,
+    rage: rage?.max,
+    stamina: stamina.max,
+    preparationPoints: maxPreparationPoints,
+    destinyPoints: maxDestinyPoints,
+    triumph: character.resources.triumph?.max,
+  });
+  // The API has no handbook engine: the save names the owned rules that change renewal.
+  expect(envelope.meta.renewalIds).toContain("ability:furia:gniew");
+  expect(needsRenewalIds(envelope)).toBe(false);
+  expect(needsRenewalIds({ character: golden })).toBe(true);
+});
 
 describe("save reader chunk boundary", () => {
-  it("hydrates v7 synchronously without loading migration code", async () => {
-    const envelope = { character: goldenV7 };
+  it("hydrates the current version synchronously without loading migration code", async () => {
+    const envelope = { character: golden };
     const storage = {
       getItem: (key: string) =>
         key === CHARACTER_STORAGE_KEY ? JSON.stringify(envelope) : null,
     };
-    const expected = characterFromSave(goldenV7);
+    const expected = characterFromSave(golden);
 
     expect(needsStoredCharacterMigration(envelope)).toBe(false);
     expect(parseStoredCharacter(envelope)).toEqual(expected);
@@ -67,7 +93,7 @@ describe("save reader chunk boundary", () => {
       expect(parseStoredCharacter(fixture)).toBeNull();
 
       const { migration: _expectedReport, ...expected } =
-        characterFromSave(goldenV7);
+        characterFromSave(golden);
       const character = await parseStoredCharacterAsync(fixture, { now });
       expect(character).not.toBeNull();
       const { migration: _actualReport, ...sheet } = character ?? {};
@@ -75,4 +101,16 @@ describe("save reader chunk boundary", () => {
       expect(migrateLegacy).toHaveBeenCalledTimes(1);
     },
   );
+});
+
+it("upgrades v10 without resetting a custom counter", async () => {
+  const custom = [{ id: "old", name: "Totemy", current: 2, max: 7 }];
+  const loaded = await parseStoredCharacterAsync({
+    character: {
+      ...golden,
+      schemaVersion: 10,
+      resources: { ...golden.resources, custom },
+    },
+  });
+  expect(loaded?.resources.custom).toEqual(custom);
 });

@@ -199,3 +199,26 @@ export const Quest: Story = {
     derived: undefined,
   },
 };
+
+/** Points the app does not count: a mark under the name says so, its hint says what to do. */
+export const Manual: Story = {
+  args: {
+    ability: resolveAbility({
+      abilityId: "ability:zakazana_ksiega_nekromancji:udreczone_fragmenty",
+      bought: true,
+      grantedBySourceIds: [],
+    }),
+    derived: undefined,
+  },
+};
+/** The app counts the ability, only its last step is the player's. */
+export const PartlyManual: Story = {
+  args: {
+    ability: resolveAbility({
+      abilityId: "ability:cien:forma_cienia",
+      bought: true,
+      grantedBySourceIds: [],
+    }),
+    derived: undefined,
+  },
+};

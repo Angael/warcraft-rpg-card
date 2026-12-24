@@ -67,6 +67,13 @@ const data: PathFile = {
           text: "kiedy osiągniesz 40 SPT, zyskujesz 1 dodatkowy [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]].",
           classPathId: "classPath:szaman:prorok",
           level: 1,
+          grants: [
+            {
+              kind: "destinyPoints",
+              amount: 0,
+              per: { of: "SPT", every: 40, max: 1 },
+            },
+          ],
         },
         {
           id: "pathOption:szaman:prorok:1:zaufany",
@@ -76,6 +83,14 @@ const data: PathFile = {
           text: "twoja Charyzma rośnie o 5+1/5 SPT.",
           classPathId: "classPath:szaman:prorok",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 5,
+              per: { of: "SPT", every: 5 },
+            },
+          ],
         },
       ],
     },

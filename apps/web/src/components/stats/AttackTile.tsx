@@ -1,8 +1,8 @@
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
+import { characterChargeDamage } from "@/domain/character/combatSummary";
 import {
   type WeaponHitCalculation,
-  calculateChargeDamageBonus,
   calculateCriticalHitChance,
   calculateShotRange,
   calculateThrownWeaponRange,
@@ -126,7 +126,6 @@ export function AttackTile() {
   const ws = getCharacteristicTotal("WS");
   const bs = getCharacteristicTotal("BS");
   const str = getCharacteristicTotal("STR");
-  const agy = getCharacteristicTotal("AGY");
   const per = getCharacteristicTotal("PER");
   const character = useCharacterStore((state) => state.character);
   const derived = useDerivedCharacter();
@@ -175,11 +174,12 @@ export function AttackTile() {
   );
 
   const improvisedHitChance = Math.floor(ws + mbbRank * 10 - 10);
-  const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
-  const chargeDamageBonus = calculateChargeDamageBonus(agy, athleticsRank);
+  const chargeDamageBonus = characterChargeDamage(character);
   const shotRange = calculateShotRange(per);
   const throwRange = calculateThrownWeaponRange(str);
-  const criticalHitChance = calculateCriticalHitChance(per);
+  const criticalHitChance =
+    calculateCriticalHitChance(per) +
+    derived.derivedStats.criticalChance.bonus.total;
   const criticalDamageMultiplier = getCriticalDamageMultiplier();
 
   const modePanels =

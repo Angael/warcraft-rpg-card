@@ -111,6 +111,14 @@ const data: PathFile = {
           text: "zwiększa UM Druida o 1/3 INT. Zyskujesz odporność na [[spowolnienie|keyword:spowolnienie_x_y]].",
           classPathId: "classPath:druid:druid_plomieni",
           level: 3,
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "magicSkills",
+              amount: 0,
+              per: { of: "INT", every: 3 },
+            },
+          ],
         },
         {
           id: "pathOption:druid:druid_plomieni:3:chroniaca_aura",
@@ -237,6 +245,10 @@ const data: PathFile = {
           text: "będąc w zwierzęcej formie możesz używać zdolności z Księgi Ognia Maga. Zwiększa WS o 4 i INT o 4.",
           classPathId: "classPath:druid:druid_plomieni",
           level: 13,
+          grants: [
+            { kind: "characteristic", stat: "WS", amount: 4 },
+            { kind: "characteristic", stat: "INT", amount: 4 },
+          ],
         },
         {
           id: "pathOption:druid:druid_plomieni:13:lot_feniksa",

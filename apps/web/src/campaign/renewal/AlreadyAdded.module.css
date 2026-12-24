@@ -1,0 +1,14 @@
+/* Over the free end of the label line, so nothing moves when it comes. */
+.hint {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--tone-info);
+  pointer-events: none;
+}

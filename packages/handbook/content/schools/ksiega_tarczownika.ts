@@ -386,6 +386,20 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 1,
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "maxLoad",
+          amount: 0,
+          per: { of: "STA", every: 40, times: 3, max: 3 },
+        },
+        {
+          kind: "resourceMax",
+          resource: "health",
+          amount: 0,
+          per: { of: "STA", every: 55, times: 2, max: 2 },
+        },
+      ],
     },
   ],
 };

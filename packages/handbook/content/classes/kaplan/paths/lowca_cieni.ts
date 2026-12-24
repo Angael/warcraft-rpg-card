@@ -170,6 +170,7 @@ const data: PathFile = {
           text: "zwiększa Szybkość Łowcy Cieni o 1/10 SPT. W turze zaskoczenia, Łowca Cieni zyskuje dodatkowe 0,5 tury.",
           classPathId: "classPath:kaplan:lowca_cieni",
           level: 7,
+          grants: [{ kind: "speed", amount: 0, per: { of: "SPT", every: 10 } }],
         },
       ],
     },

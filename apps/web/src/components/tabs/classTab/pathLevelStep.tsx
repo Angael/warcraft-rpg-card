@@ -21,6 +21,8 @@ export interface PathLevelStepInput {
   reached: boolean;
   talentLevel?: boolean;
   picks?: Readonly<Record<string, string>>;
+  /** How many options the level lets the player pick. */
+  choose?: number;
   /** False when there is nothing to pick: no choice of options and no open pick inside them. */
   hasChoice: boolean;
   pending: boolean;
@@ -33,12 +35,15 @@ const orList = (names: readonly string[]) =>
     ? (names[0] ?? "")
     : `${names.slice(0, -1).join(", ")} lub ${names.at(-1)}`;
 
-/** What a level offers, in one line: "Tarcze lub Topory", "1 z 6 talentów". */
+/** What a level offers, in one line: "Tarcze lub Topory", "2 z 4 zdolności", "1 z 6 talentów". */
 const teaser = (input: PathLevelStepInput) => {
   const names = input.optionIds.map(pathOptionName);
   if (input.talentLevel) return `1 z ${names.length} talentów`;
   if (!input.hasChoice || names.length < 2) return names.join(", ");
-  return names.length > 3 ? `1 z ${names.length} zdolności` : orList(names);
+  const { choose = 1 } = input;
+  return names.length > 3 || choose > 1
+    ? `${choose} z ${names.length} zdolności`
+    : orList(names);
 };
 
 export function pathLevelStep(input: PathLevelStepInput): LevelStep {

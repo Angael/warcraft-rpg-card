@@ -162,6 +162,21 @@ const data: PathFile = {
           text: "zyskujesz +3 PU do wydania na umiejętności podstawowe. Za każdy posiadany poziom umiejętności „Mistycyzm”, otrzymujesz +1 maksymalnej Energii. Za każdy poziom umiejętności „Wiedza o Świecie” posiadany przez postać, otrzymuje ona +1 Kondycji.",
           classPathId: "classPath:mnich:droga_niebian",
           level: 9,
+          grants: [
+            { kind: "points", pool: "freeBasicPu", amount: 3 },
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 0,
+              per: { of: "skill:mistycyzm", every: 1 },
+            },
+            {
+              kind: "resourceMax",
+              resource: "stamina",
+              amount: 0,
+              per: { of: "skill:wiedza_o_swiecie", every: 1 },
+            },
+          ],
         },
         {
           id: "pathOption:mnich:droga_niebian:9:dar_wszystkich_niebian",

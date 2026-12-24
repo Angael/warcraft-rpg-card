@@ -68,6 +68,18 @@ describe("handbook tables and lists", () => {
     });
   });
 
+  it("gives every starter weapon from the tables its effect", () => {
+    const [choice] = CLASS_STARTER_KITS["class:wojownik"]!.choices;
+    const axe = choice!.options
+      .flatMap(({ items }) => items)
+      .find(({ name }) => name === "Topór jednoręczny");
+    expect(axe?.weapon?.notes).toBe(
+      tableRow("table:bronie_jednoreczne", "Topór jednoręczny")[
+        "Efekty dodatkowe"
+      ],
+    );
+  });
+
   it("limits skill ranks by character level", () => {
     const at = (level: number) =>
       (["battle", "basic", "advanced"] as const).map((category) =>
@@ -131,6 +143,14 @@ describe("numbers typed in code", () => {
     ["pathOption:lotr:truciciel:21:przygotowany_truciciel", "podwaja pulę"],
     // classResources.ts
     ["ability:orez:triumf", "1/5 CHA - 2 + 1/10 poziomu"],
+    [
+      "ability:czarna_ksiega_smierci:moc_runiczna",
+      "maksymalnie 6 punktów tego zasobu",
+    ],
+    [
+      "ability:czarna_ksiega_smierci:runy_smierci",
+      "Zwiększa maksymalną ilość Mocy Runicznej o 4.",
+    ],
   ])("%s still says: %s", (id, sentence) => {
     expect(ruleText(id)).toContain(sentence);
   });

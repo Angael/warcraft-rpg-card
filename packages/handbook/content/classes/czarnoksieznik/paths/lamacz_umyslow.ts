@@ -202,6 +202,12 @@ const data: PathFile = {
               kind: "ability",
               abilityId: "ability:ksiega_dominacji:krytyk_wewnetrzny",
             },
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 0,
+              per: { of: "madness", every: 20 },
+            },
           ],
         },
         {

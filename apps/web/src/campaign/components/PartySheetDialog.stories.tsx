@@ -1,4 +1,5 @@
 import { createMockCharacter } from "@/storybook/mockCharacter";
+import { bothPools } from "@/test/bothPools";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PartySheetDialog } from "./PartySheetDialog";
 
@@ -10,3 +11,10 @@ const meta = {
 export default meta;
 
 export const Sheet: StoryObj<typeof meta> = {};
+
+/** A knight with both Gniew and Energia. */
+export const BothPools: StoryObj<typeof meta> = {
+  args: {
+    character: bothPools("pathOption:wojownik:rycerz:1:swiety_wojownik"),
+  },
+};

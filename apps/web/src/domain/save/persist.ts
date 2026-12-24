@@ -1,14 +1,17 @@
-import { type Character, createDefaultCharacter } from "@/types/character";
 /**
  * Reads and writes character saves in localStorage, the cloud and JSON files.
- * parseStoredCharacter reads v7 synchronously. needsStoredCharacterMigration
+ * The envelope carries what the API needs to count campaign renewal: resource limits and the owned renewal rules.
+ * parseStoredCharacter reads v10 synchronously. needsStoredCharacterMigration
  * identifies older records, which parseStoredCharacterAsync upgrades on demand.
  * loadCharacterFromStorage returns a promise only when a migration is needed.
  * Mirrors preserve the previous save when an older tab overwrites it with v1.
  */
+import { type Character, createDefaultCharacter } from "@/types/character";
+import type { ResourceLimits } from "@wrpg/campaign";
+import { renewalIdsOf } from "./ownedEntries";
 import {
   SAVE_VERSION,
-  type SaveV7,
+  type SaveV11,
   characterFromSave,
   isSave,
   toSave,
@@ -59,9 +62,12 @@ export interface PersistedCharacterEnvelope {
     savedAt: string;
     saveHash: string;
     gmRev?: number;
+    limits?: ResourceLimits;
+    /** Owned handbook entries that change what the character regains (ownedEntries.ts). */
+    renewalIds?: string[];
     schemaVersion: typeof SAVE_VERSION;
   };
-  character: SaveV7;
+  character: SaveV11;
 }
 
 const stableStringify = (value: unknown): string => {
@@ -91,17 +97,38 @@ const hashPersistedSave = (serialized: string): string => {
   return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 };
 
-/** The v7 envelope written everywhere. */
+/** The v10 envelope written everywhere. */
 export const toPersistedCharacter = (
   character: Character,
   savedAt: string = new Date().toISOString(),
 ): PersistedCharacterEnvelope => {
   const save = toSave(character);
+  const {
+    health,
+    energy,
+    rage,
+    stamina,
+    maxPreparationPoints,
+    maxDestinyPoints,
+    triumph,
+    runicPower,
+  } = character.resources;
   return {
     meta: {
       savedAt,
       saveHash: hashPersistedSave(stableStringify({ savedAt, save })),
       schemaVersion: SAVE_VERSION,
+      limits: {
+        health: health.max,
+        ...(energy ? { energy: energy.max } : {}),
+        ...(rage ? { rage: rage.max } : {}),
+        stamina: stamina.max,
+        preparationPoints: maxPreparationPoints,
+        destinyPoints: maxDestinyPoints,
+        ...(triumph ? { triumph: triumph.max } : {}),
+        ...(runicPower ? { runicPower: runicPower.max } : {}),
+      },
+      renewalIds: renewalIdsOf(character),
     },
     character: save,
   };
@@ -121,6 +148,12 @@ export interface ParseOptions {
 export const parseStoredCharacter = (value: unknown): Character | null => {
   const record = recordOf(value);
   return isSave(record) ? characterFromSave(record) : null;
+};
+
+/** A save from before the renewal rules were counted: the API sees none of them until it is written again. */
+export const needsRenewalIds = (value: unknown): boolean => {
+  const meta = (value as { meta?: { renewalIds?: unknown } } | null)?.meta;
+  return !Array.isArray(meta?.renewalIds);
 };
 
 /** Unversioned character records predate schemaVersion and are treated as v1. */

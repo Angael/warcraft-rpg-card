@@ -15,7 +15,6 @@ const input = (overrides: Partial<EngineInputs> = {}): EngineInputs => ({
   grantChoices: {},
   pathOptionIds: [],
   talentIds: [],
-  completedAlchemyQuestIds: [],
   boughtAbilityIds: [],
   boughtSkillLevels: {},
   modifiers: [],
@@ -92,7 +91,7 @@ describe("handbook path rules", () => {
       ...character,
       pathOptionIds: [`${path}:1:akolita_starozytnych`, obelisk],
     });
-    expect(acolyte.resources.energy.bonus.total).toBe(10);
+    expect(acolyte.resources.energy?.bonus.total).toBe(10);
     expect(
       acolyte.schoolMaxCircle["abilitySchool:zniszczenie"],
     ).toBeUndefined();
@@ -100,7 +99,7 @@ describe("handbook path rules", () => {
       ...character,
       pathOptionIds: [`${path}:1:straznik_zniszczenia`, obelisk],
     });
-    expect(guardian.resources.energy.bonus.total).toBe(0);
+    expect(guardian.resources.energy?.bonus.total).toBe(0);
     expect(guardian.schoolMaxCircle["abilitySchool:zniszczenie"]).toBe(1);
     expect(guardian.abilities[chaosBolt]?.modifications).toEqual([
       expect.objectContaining({

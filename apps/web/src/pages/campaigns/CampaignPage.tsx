@@ -19,6 +19,7 @@ import { addCreature } from "@/campaign/addCreature";
 import {
   type LiveCampaign,
   editCampaignResources,
+  passCampaignTime,
   sendCampaignAction,
 } from "@/campaign/campaignStore";
 import { AwardXpDialog } from "@/campaign/components/AwardXpDialog";
@@ -35,11 +36,22 @@ import { editNotes, useCampaignNotes } from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
 import { usePlayerView } from "@/campaign/playerView";
-import { Button, EmptyState, Group, IconButton, Text, cx } from "@/ui";
+import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
+import { elapsedTitle, timePassedRules } from "@/campaign/renewal/renewal";
+import {
+  Button,
+  EmptyState,
+  Group,
+  IconButton,
+  Text,
+  cx,
+  showToast,
+} from "@/ui";
 import {
   type CampaignAction,
   type CampaignNote,
   type CampaignView,
+  type Elapsed,
   MAX_NPCS,
   type Participant,
   type ResourceValues,
@@ -48,12 +60,27 @@ import {
   notesForPlayers,
   viewForPlayer,
 } from "@wrpg/campaign";
-import { Settings, Sparkles, Users } from "lucide-react";
+import { Hourglass, Settings, Sparkles, Users } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
 import { GmNotes } from "./GmNotes";
 import s from "./campaigns.module.css";
+
+/** The GM passes time for the whole party; a toast sums up what that renewed. */
+const passTime = async (id: string, elapsed: Elapsed): Promise<boolean> => {
+  try {
+    await passCampaignTime(id, elapsed);
+  } catch {
+    return false;
+  }
+  showToast({
+    tone: "success",
+    title: elapsedTitle(elapsed),
+    message: `Zasoby postaci odnowione: ${timePassedRules(elapsed).join(", ")}.`,
+  });
+  return true;
+};
 
 type TableSlots = { on: HTMLElement | null; under: HTMLElement | null };
 
@@ -170,13 +197,24 @@ function CampaignContent({
           onSend={send}
           tools={
             isGm && view.characters.length ? (
-              <IconButton
-                size={40}
-                tooltip="Przyznaj doświadczenie"
-                onClick={() => setAwarding(true)}
-              >
-                <Sparkles size={18} />
-              </IconButton>
+              <>
+                <TimePassedPopover
+                  forParty
+                  onPass={(elapsed) => passTime(view.id, elapsed)}
+                  trigger={
+                    <IconButton size={40} tooltip="Upływ czasu">
+                      <Hourglass size={18} />
+                    </IconButton>
+                  }
+                />
+                <IconButton
+                  size={40}
+                  tooltip="Przyznaj doświadczenie"
+                  onClick={() => setAwarding(true)}
+                >
+                  <Sparkles size={18} />
+                </IconButton>
+              </>
             ) : null
           }
         />

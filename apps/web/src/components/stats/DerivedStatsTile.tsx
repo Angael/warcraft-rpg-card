@@ -7,14 +7,11 @@
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
   characterArmor,
+  characterCourage,
   characterSpeed,
 } from "@/domain/character/combatSummary";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import {
-  calculateCourage,
-  calculateShotRange,
-  calculateThrowRange,
-} from "@/lib/calculations";
+import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { type StatBreakdown, statBreakdowns } from "@/lib/statBreakdowns";
@@ -58,10 +55,7 @@ export function DerivedStats({ character }: { character: Character }) {
         },
         {
           label: "Odwaga",
-          value: calculateCourage(
-            character.experience.level,
-            characteristics.SPT.total,
-          ),
+          value: characterCourage(character),
           breakdown: explained.courage,
           hint: GAME_TOOLTIPS.odwaga,
         },

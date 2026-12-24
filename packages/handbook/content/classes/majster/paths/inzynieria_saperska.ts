@@ -222,6 +222,7 @@ const data: PathFile = {
               skillId: "skill:spostrzegawczosc",
               amount: 5,
             },
+            { kind: "derivedStat", stat: "courage", amount: 15 },
           ],
         },
         {
@@ -264,6 +265,7 @@ const data: PathFile = {
           text: "+2% do szansy na trafienie krytyczne",
           classPathId: "classPath:majster:inzynieria_saperska",
           level: 12,
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 2 }],
         },
         {
           id: "pathOption:majster:inzynieria_saperska:12:opt_5",

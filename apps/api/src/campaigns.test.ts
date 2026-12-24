@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test";
-import type {
-  CampaignAction,
-  CampaignInvite,
-  CampaignSummary,
-  CampaignView,
+import {
+  type CampaignAction,
+  type CampaignInvite,
+  type CampaignSummary,
+  type CampaignView,
+  RENEWAL_RULES,
 } from "@wrpg/campaign";
 import { make, table } from "./testTable.ts";
 
@@ -238,6 +239,205 @@ interface ResourceSaveResponse {
   meta: { gmRev: number; savedAt: string; saveHash?: string };
 }
 
+test("turns renew the next character's energy up to its cap and reapply it to stale saves", async () => {
+  const { gm, ala, olek, id, sali, dalinar } = await table();
+  const saliSlot = "characters/sali";
+  const dalinarSlot = "characters/dalinar";
+  const save = {
+    character: {
+      name: "Dalinar",
+      schemaVersion: 10,
+      resources: { health: 9, energy: 2 },
+    },
+    meta: {
+      savedAt: "2025-01-01T00:00:00.000Z",
+      gmRev: 1,
+      limits: { health: 10, energy: 4, stamina: 100, preparationPoints: 3 },
+    },
+  };
+  expect((await olek.request(dalinarSlot, "PUT", save)).status).toBe(204);
+  expect(
+    (
+      await ala.request(saliSlot, "PUT", {
+        ...save,
+        character: {
+          ...save.character,
+          name: "Sali",
+          resources: { health: 9, energy: 4 },
+        },
+      })
+    ).status,
+  ).toBe(204);
+  const npc = "npc:test-ork";
+  expect(
+    (
+      await gm.act(id, {
+        type: "addNpc",
+        id: npc,
+        kind: "enemy",
+        name: "Ork",
+        initiative: null,
+        health: null,
+      })
+    ).status,
+  ).toBe(200);
+  expect(
+    (
+      await gm.act(id, {
+        type: "place",
+        participantId: npc,
+        to: "table",
+        beforeId: null,
+      })
+    ).status,
+  ).toBe(200);
+
+  const saliBefore = await (await ala.request(saliSlot)).text();
+  expect((await gm.act(id, { type: "startCombat" })).status).toBe(200);
+  expect(await (await ala.request(saliSlot)).text()).toBe(saliBefore);
+  expect(
+    (await ala.act(id, { type: "endTurn", round: 1, activeId: sali })).status,
+  ).toBe(200);
+  const dalinarAfter = await (await olek.request(dalinarSlot)).text();
+  const renewed = JSON.parse(dalinarAfter) as ResourceSaveResponse;
+  expect(renewed.character.resources.energy).toBe(3);
+  expect(renewed.meta.gmRev).toBeGreaterThan(save.meta.gmRev);
+  const ownerEntry = (await olek.campaign(id)).characters.find(
+    (entry) => entry.participantId === dalinar,
+  );
+  expect(ownerEntry?.resourceEdits).toEqual([
+    { field: "energy", value: 3, rev: renewed.meta.gmRev },
+  ]);
+
+  expect((await gm.act(id, { type: "setRound", round: 2 })).status).toBe(200);
+  expect(await (await olek.request(dalinarSlot)).text()).toBe(dalinarAfter);
+  expect(await (await ala.request(saliSlot)).text()).toBe(saliBefore);
+  expect(
+    (await olek.act(id, { type: "endTurn", round: 2, activeId: dalinar }))
+      .status,
+  ).toBe(200);
+  expect((await olek.campaign(id)).state.combat?.activeId).toBe(npc);
+  expect(await (await olek.request(dalinarSlot)).text()).toBe(dalinarAfter);
+  expect(await (await ala.request(saliSlot)).text()).toBe(saliBefore);
+  expect(
+    (await gm.act(id, { type: "endTurn", round: 2, activeId: npc })).status,
+  ).toBe(200);
+  expect((await ala.campaign(id)).state.combat?.activeId).toBe(sali);
+  expect(await (await ala.request(saliSlot)).text()).toBe(saliBefore);
+
+  expect((await olek.request(dalinarSlot, "PUT", save)).status).toBe(204);
+  expect(await (await olek.request(dalinarSlot)).json()).toMatchObject({
+    character: { resources: { energy: 3 } },
+    meta: { gmRev: renewed.meta.gmRev, limits: save.meta.limits },
+  });
+  expect(
+    (await ala.act(id, { type: "endTurn", round: 3, activeId: sali })).status,
+  ).toBe(200);
+  expect(await (await olek.request(dalinarSlot)).json()).toMatchObject({
+    character: { resources: { energy: 4 } },
+  });
+});
+
+test("rage builds at turn start and clears when the GM ends combat", async () => {
+  const { gm, ala, olek, id } = await table();
+  const slot = "characters/sali";
+  expect(
+    (
+      await ala.save(
+        "sali",
+        {
+          resources: { health: 9, rage: 2 },
+        },
+        { renewalIds: ["ability:furia:gniew"] },
+      )
+    ).status,
+  ).toBe(204);
+  expect(
+    (
+      await olek.save("dalinar", {
+        resources: { health: 9, energy: 2 },
+      })
+    ).status,
+  ).toBe(204);
+  const dalinarBefore = await (await olek.request("characters/dalinar")).text();
+  expect((await gm.act(id, { type: "startCombat" })).status).toBe(200);
+  expect(await (await ala.request(slot)).json()).toMatchObject({
+    character: { resources: { rage: 3 } },
+  });
+  expect((await gm.act(id, { type: "endCombat" })).status).toBe(200);
+  expect(await (await ala.request(slot)).json()).toMatchObject({
+    character: { resources: { rage: 0 } },
+  });
+  expect(await (await olek.request("characters/dalinar")).text()).toBe(
+    dalinarBefore,
+  );
+});
+
+test("the GM passes time to renew resources with limits, reset rage and refill daily preparation", async () => {
+  const { gm, ala, olek, stranger, id, join } = await table();
+  const url = `campaigns/${id}/time`;
+  const slot = "characters/sali";
+  const resources = { health: 9, energy: 2, stamina: 20, preparationPoints: 1 };
+  const limits = { health: 12, energy: 4, stamina: 100, preparationPoints: 3 };
+  expect(
+    (
+      await ala.request(slot, "PUT", {
+        character: { name: "Sali", schemaVersion: 10, resources },
+        meta: { limits },
+      })
+    ).status,
+  ).toBe(204);
+  expect(
+    (
+      await olek.save("dalinar", {
+        resources: { ...resources, energy: undefined, rage: 2 },
+      })
+    ).status,
+  ).toBe(204);
+  const legacy = {
+    character: { name: "Old", resources: { health: { current: 9, max: 10 } } },
+  };
+  expect((await ala.request("characters/old", "PUT", legacy)).status).toBe(204);
+  expect((await ala.request(join, "POST", { slug: "old" })).status).toBe(200);
+  expect((await ala.request(url, "POST", { minutes: 60 })).status).toBe(403);
+  expect((await stranger.request(url, "POST", { minutes: 60 })).status).toBe(
+    404,
+  );
+  expect(
+    (await gm.request(url, "POST", { minutes: 60, newDay: "yes" })).status,
+  ).toBe(400);
+
+  expect((await ala.campaign(id)).state.lastTimePassed).toBeUndefined();
+  const before = Date.now();
+  expect((await gm.request(url, "POST", { minutes: 60 })).status).toBe(200);
+  const { lastTimePassed } = (await ala.campaign(id)).state;
+  expect(lastTimePassed).toMatchObject({ minutes: 60, newDay: false });
+  expect(lastTimePassed?.at).toBeGreaterThanOrEqual(before);
+  expect(await (await ala.request(slot)).json()).toMatchObject({
+    character: { resources: { ...resources, energy: 4, stamina: 80 } },
+  });
+  const rageAfter = await (await olek.request("characters/dalinar")).text();
+  expect(JSON.parse(rageAfter)).toMatchObject({
+    character: { resources: { health: 9, rage: 0, stamina: 20 } },
+  });
+  expect(
+    (await gm.request(url, "POST", { minutes: 480, newDay: true })).status,
+  ).toBe(200);
+  expect((await gm.campaign(id)).state.lastTimePassed).toMatchObject({
+    minutes: 480,
+    newDay: true,
+  });
+  expect(await (await ala.request(slot)).json()).toMatchObject({
+    character: {
+      resources: { health: 10, energy: 4, stamina: 100, preparationPoints: 3 },
+    },
+  });
+  expect(await (await olek.request("characters/dalinar")).text()).toBe(
+    rageAfter,
+  );
+  expect(await (await ala.request("characters/old")).json()).toEqual(legacy);
+});
+
 test("the GM edits a stored resource and only the owner receives its revisions", async () => {
   const { db, gm, ala, olek, id, sali } = await table();
   const slot = "characters/sali";
@@ -246,7 +446,7 @@ test("the GM edits a stored resource and only the owner receives its revisions",
   const before = {
     character: {
       name: "Sali",
-      schemaVersion: 7,
+      schemaVersion: 10,
       resources: { health: 9, energy: 7 },
     },
     meta: { savedAt, saveHash: "old" },
@@ -333,7 +533,7 @@ test("the GM awards XP: it adds to what waits in the save, and only the GM may",
   const save = {
     character: {
       name: "Sali",
-      schemaVersion: 7,
+      schemaVersion: 10,
       resources: { health: 9 },
       experience: { level: 2, currentXP: 10, sessionRawXP: 0 },
     },
@@ -381,7 +581,7 @@ test("player and admin saves only lose fields changed by newer GM revisions", as
   const slot = "characters/sali";
   const save = (health: number, stamina: number, gmRev?: number) => ({
     character: {
-      schemaVersion: 7,
+      schemaVersion: 10,
       name: "Sali",
       scratchNotes: "player edit",
       resources: { health, energy: 15, stamina },
@@ -443,7 +643,7 @@ test("PUT keeps the original bytes for a save outside campaigns", async () => {
   const { headers } = await user("ala", "solo");
   const url = "/api/characters/solo";
   const data =
-    '{ "character": { "schemaVersion": 7, "resources": { "health": 10 } }, "meta": { "saveHash": "as sent" } }\n';
+    '{ "character": { "schemaVersion": 10, "resources": { "health": 10 } }, "meta": { "saveHash": "as sent" } }\n';
   expect(
     (await app.request(url, { method: "PUT", headers, body: data })).status,
   ).toBe(204);
@@ -509,3 +709,305 @@ test("the GM sets the campaign's picture; members and invitees see it, nobody el
   expect(removed.coverUrl).toBeUndefined();
   expect((await ala.request(`campaigns/${id}/cover`)).status).toBe(404);
 });
+
+test("a turn given back in the same round is not counted again", async () => {
+  const { gm, ala, sali, dalinar, id } = await table();
+  const energy = async () =>
+    (
+      (await (
+        await ala.request("characters/sali")
+      ).json()) as ResourceSaveResponse
+    ).character.resources.energy;
+  await ala.save("sali", { resources: { health: 9, energy: 2 } });
+  await gm.act(id, { type: "startCombat" });
+  expect(await energy()).toBe(3);
+  await gm.act(id, { type: "endTurn", activeId: sali, round: 1 });
+  await gm.act(id, { type: "setTurn", participantId: sali });
+  expect(await energy()).toBe(3);
+  await gm.act(id, { type: "endTurn", activeId: sali, round: 1 });
+  await gm.act(id, { type: "endTurn", activeId: dalinar, round: 1 });
+  expect(await energy()).toBe(4);
+});
+
+test("the app counts a character's own rules and answers on its save, each turn once", async () => {
+  const { gm, ala, olek, sali, dalinar, id } = await table();
+  const put = (
+    player: typeof ala,
+    slug: string,
+    resources: Record<string, unknown>,
+    renewalIds: string[],
+  ) =>
+    player.request(`characters/${slug}`, "PUT", {
+      character: { name: slug, schemaVersion: 10, resources },
+      meta: {
+        limits: {
+          health: 20,
+          energy: 10,
+          rage: 10,
+          stamina: 9,
+          preparationPoints: 2,
+        },
+        renewalIds,
+      },
+    });
+  const resourcesOf = async (player: typeof ala, slug: string) =>
+    (
+      (await (
+        await player.request(`characters/${slug}`)
+      ).json()) as ResourceSaveResponse
+    ).character.resources;
+  const energy = async (player: typeof ala, slug: string) =>
+    (await resourcesOf(player, slug)).energy;
+  const zapas = "talent:wojownik:15:zapas_gniewu";
+  const apetyt = "ability:pandareni:wielki_apetyt";
+  await put(ala, "sali", { health: 9, rage: 0 }, [
+    zapas,
+    "ability:furia:gniew",
+  ]);
+  await put(olek, "dalinar", { health: 9, energy: 2 }, [apetyt]);
+
+  await gm.act(id, { type: "startCombat" });
+  // Three points of the opening and the first turn's own one.
+  expect((await resourcesOf(ala, "sali")).rage).toBe(4);
+  await ala.act(id, { type: "endTurn", activeId: sali, round: 1 });
+  // Nobody answered yet: only the certain point.
+  expect(await energy(olek, "dalinar")).toBe(3);
+
+  const answer = {
+    type: "answerRenewal",
+    participantId: dalinar,
+    ruleId: apetyt,
+    yes: true,
+  } as const;
+  expect((await ala.act(id, answer)).status).toBe(403);
+  await olek.act(id, answer);
+  expect(await energy(olek, "dalinar")).toBe(4);
+  await olek.act(id, answer);
+  expect(await energy(olek, "dalinar")).toBe(4);
+
+  // A question of the turn: Mroczne Serce, once per turn.
+  const heart = "ability:mistrzostwo_cieni:mroczne_serce";
+  await put(ala, "sali", { health: 9, rage: 4 }, []);
+  await put(olek, "dalinar", { health: 9, energy: 4 }, [heart]);
+  await olek.act(id, { type: "endTurn", activeId: dalinar, round: 1 });
+  await ala.act(id, { type: "endTurn", activeId: sali, round: 2 });
+  expect(await energy(olek, "dalinar")).toBe(5);
+  await olek.act(id, { ...answer, ruleId: heart });
+  await olek.act(id, { ...answer, ruleId: heart });
+  expect(await energy(olek, "dalinar")).toBe(6);
+
+  await gm.act(id, { type: "endCombat" });
+  expect((await resourcesOf(ala, "sali")).rage).toBe(0);
+  const after = (await olek.campaign(id)).state.participants.find(
+    (p) => p.id === dalinar,
+  );
+  expect(after?.renewal).toEqual({ answers: { [apetyt]: true } });
+});
+
+test("the pools of a character renew on its save, and the GM edits each, the player's own too", async () => {
+  const { gm, ala, sali, dalinar, id } = await table();
+  await ala.request("characters/sali", "PUT", {
+    character: {
+      name: "Sali",
+      schemaVersion: 10,
+      resources: {
+        health: 9,
+        energy: 2,
+        rage: 0,
+        triumph: 1,
+        custom: [{ id: "a", name: "Ładunki", current: 2, max: 5 }],
+      },
+    },
+    meta: {
+      limits: {
+        health: 20,
+        energy: 6,
+        rage: 10,
+        stamina: 9,
+        preparationPoints: 2,
+        triumph: 3,
+      },
+      renewalIds: ["ability:furia:gniew"],
+    },
+  });
+  const pools = async () => {
+    const { character } = (await (
+      await ala.request("characters/sali")
+    ).json()) as ResourceSaveResponse;
+    const { energy, rage, triumph, custom } = character.resources as Record<
+      string,
+      unknown
+    >;
+    return { energy, rage, triumph, custom };
+  };
+  const charges = { id: "a", name: "Ładunki", current: 2, max: 5 };
+  const rest = { triumph: 1, custom: [charges] };
+
+  await gm.act(id, { type: "startCombat" });
+  await gm.act(id, { type: "setTurn", participantId: dalinar });
+  await gm.act(id, { type: "setTurn", participantId: sali });
+  expect(await pools()).toEqual({ energy: 3, rage: 1, ...rest });
+
+  expect(
+    (
+      await gm.request(
+        `campaigns/${id}/characters/${sali}/resources`,
+        "PATCH",
+        { energy: 5, triumph: 2, "custom:a": 4 },
+      )
+    ).status,
+  ).toBe(200);
+  const edited = { triumph: 2, custom: [{ ...charges, current: 4 }] };
+  expect(await pools()).toEqual({ energy: 5, rage: 1, ...edited });
+
+  await gm.act(id, { type: "endCombat" });
+  expect(await pools()).toEqual({ energy: 5, rage: 0, ...edited });
+});
+
+const ENERGY_LIMITS = {
+  health: 20,
+  energy: 10,
+  stamina: 9,
+  preparationPoints: 2,
+};
+
+/** Energia of a character with 2 of it: after the first turn's certain point, then after each answer. */
+const ASKED = [
+  ["ability:pandareni:wielki_apetyt", "start", 3, { yes: 4, no: 3 }],
+  [
+    "pathOption:lowca:wybraniec_dzikich_ostepow:6:blogoslawienstwo_bogini",
+    "start",
+    3,
+    { yes: 4, no: 3 },
+  ],
+  ["ability:cien:forma_cienia", "start", 2, { yes: 2, no: 3 }],
+  ["ability:mistrzostwo_cieni:mroczne_serce", "start", 3, { yes: 4, no: 3 }],
+  ["talent:czarnoksieznik:5:potega_samotnosci", "end", 3, { yes: 3, no: 4 }],
+  ["pathOption:lotr:blazen:1:jazda_na_monocyklu", "end", 3, { yes: 4, no: 3 }],
+  [
+    "pathOption:mag:akolita_kultu_potepionych:18:armia_umarlych",
+    "start",
+    3,
+    { yes: 4, no: 3 },
+  ],
+  [
+    "pathOption:kaplan:dziedzic_starozytnych:17:armie_bogow",
+    "start",
+    3,
+    { yes: 4, no: 3 },
+  ],
+  [
+    "pathOption:majster:inzynieria_plagi:12:duma_konstruktora",
+    "end",
+    3,
+    { yes: 4, no: 3 },
+  ],
+] as const;
+
+/** The same for rules that give to other pools: the character's resources before, and after a yes. */
+const ASKED_OF_OTHERS = [
+  [
+    "pathOption:wojownik:gladiator:16:mistrz_areny",
+    "end",
+    { health: 9, rage: 2 },
+    { health: 9, rage: 3 },
+  ],
+  [
+    "pathOption:wojownik:dziki_barbarzynca:22:bohater_ostepow",
+    "start",
+    { health: 9, rage: 2 },
+    { health: 9, rage: 3 },
+  ],
+  [
+    "ability:furia:ulepszony_stan_berserkera",
+    "end",
+    { health: 9, rage: 6 },
+    { health: 11, rage: 6 },
+  ],
+  [
+    "pathOption:majster:inzynieria_plagi:12:duma_konstruktora",
+    "end",
+    { health: 9, energy: 2, stamina: 4 },
+    { health: 10, energy: 4, stamina: 5 },
+  ],
+] as const;
+
+test("every rule that asks is one of the tested ones", () => {
+  const tested = [...ASKED, ...ASKED_OF_OTHERS].map(([id]): string => id);
+  expect([...new Set(tested)].sort()).toEqual(
+    RENEWAL_RULES.filter(({ use }) => use !== "auto")
+      .map(({ id }) => id)
+      .sort(),
+  );
+});
+
+test.each(
+  ASKED.flatMap(([ruleId, at, certain, after]) => [
+    { ruleId, at, certain, yes: true, expected: after.yes },
+    { ruleId, at, certain, yes: false, expected: after.no },
+  ]),
+)(
+  "the player's answer is written on the save: $ruleId, $yes",
+  async ({ ruleId, at, certain, yes, expected }) => {
+    const { gm, ala, sali, id } = await table();
+    await ala.save(
+      "sali",
+      { resources: { health: 9, energy: 2 } },
+      { limits: ENERGY_LIMITS, renewalIds: [ruleId] },
+    );
+    const energy = async () =>
+      (
+        (await (
+          await ala.request("characters/sali")
+        ).json()) as ResourceSaveResponse
+      ).character.resources.energy;
+    const owed = async () =>
+      (await ala.campaign(id)).state.participants.find((p) => p.id === sali)
+        ?.renewal?.owed;
+
+    await gm.act(id, { type: "startCombat" });
+    if (at === "end") {
+      expect(await owed()).toBeUndefined();
+      await ala.act(id, { type: "endTurn", activeId: sali, round: 1 });
+    }
+    expect(await owed()).toEqual({ [ruleId]: 1 });
+    expect(await energy()).toBe(certain);
+
+    const answer = {
+      type: "answerRenewal",
+      participantId: sali,
+      ruleId,
+      yes,
+    } as const;
+    expect((await ala.act(id, answer)).status).toBe(200);
+    expect(await energy()).toBe(expected);
+    expect(await owed()).toBeUndefined();
+    await ala.act(id, answer);
+    expect(await energy()).toBe(expected);
+  },
+);
+
+test.each(ASKED_OF_OTHERS.map(([...row]) => row))(
+  "a yes is written on every pool the rule gives to: %s",
+  async (ruleId, at, before, after) => {
+    const { gm, ala, sali, id } = await table();
+    await ala.save(
+      "sali",
+      { resources: before },
+      { limits: { ...ENERGY_LIMITS, rage: 10 }, renewalIds: [ruleId] },
+    );
+    await gm.act(id, { type: "startCombat" });
+    if (at === "end")
+      await ala.act(id, { type: "endTurn", activeId: sali, round: 1 });
+    await ala.act(id, {
+      type: "answerRenewal",
+      participantId: sali,
+      ruleId,
+      yes: true,
+    });
+    const { character } = (await (
+      await ala.request("characters/sali")
+    ).json()) as ResourceSaveResponse;
+    expect(character.resources).toMatchObject(after);
+  },
+);

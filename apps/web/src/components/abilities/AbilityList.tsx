@@ -2,6 +2,7 @@ import { AbilityCard } from "@/components/abilities/AbilityCard";
 import { isSpellAbility } from "@/components/abilities/abilitySpellStats";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
+import type { QuestState } from "@/domain/quests/quests";
 import type { FormulaValues } from "@/lib/formula";
 import { Stack, Text } from "@/ui";
 import { memo, useMemo } from "react";
@@ -17,6 +18,8 @@ export interface AbilityListItem {
   grantedOnly?: boolean;
   /** Engine view (#35): effective name, mechanics, modifications, legacy mark. */
   derived?: DerivedAbilityView;
+  /** A quest ability's progress. */
+  quest?: QuestState;
 }
 
 export interface AbilityListGroup {
@@ -69,6 +72,7 @@ function AbilityGroupItems({
       abilityIndex={item.index}
       ability={item.ability}
       derived={item.derived}
+      quest={item.quest}
       readOnly={battle || item.index < 0}
       noteEditable={notesEditable}
       isCustom={item.isCustom}

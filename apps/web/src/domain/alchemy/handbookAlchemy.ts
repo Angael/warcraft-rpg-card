@@ -45,7 +45,12 @@ export const ALCHEMY_QUESTS: readonly AlchemyQuestDefinition[] = Object.entries(
       ? quest.task
       : `Wymagania: poziom ${quest.minLevel}. ${quest.task}`,
   rewardText: stripLinks(quest.reward),
+  ...(quest.minLevel === undefined ? {} : { minLevel: quest.minLevel }),
 }));
+
+/** The free ability that gives the "Zielarz" quests. */
+export const FIELD_EXPERIENCE_ID =
+  "ability:ksiega_tajemnic_alchemicznych:doswiadczenie_polowe";
 
 /** The "Zielarz" quests: how many Preparation Points spent on Herbalizm (in total) each one asks for. */
 export const HERBALISM_QUESTS = ALCHEMY_QUESTS.flatMap((quest) => {
