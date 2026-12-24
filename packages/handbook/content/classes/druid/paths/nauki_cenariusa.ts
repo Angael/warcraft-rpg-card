@@ -276,6 +276,46 @@ const data: PathFile = {
             reward:
               "Wybierz 1 z poniższych:\n- Nordrassil, Korona Niebios – twoje ciało przestaje się starzeć. Nie musisz jeść, pić ani spać, lecz możesz czerpać z nich korzyści. Jeśli w turze wydałeś co najmniej 4 punkty Energii, przywracasz sobie 1d4 punkty Życia. Jeśli w turze utraciłeś przynajmniej 4 punkty Życia, regenerujesz na jej koniec 1d4 Energii.\n- Shaladrassil, Korona Snów – otrzymujesz dostęp do wszystkich zdolności 3. Kręgu Druida. Dodatkowo zyskujesz 3 PU.\n- Teldrassil, Korona Ziemi – twoje Maksymalne Życie rośnie o 1+1/15 SPT. Twoja Maksymalna Energia rośnie o 1+1/15 STA.",
           },
+          grants: [
+            {
+              kind: "choice",
+              id: "drzewo_swiata",
+              options: [
+                {
+                  id: "nordrassil",
+                  label: "Nordrassil, Korona Niebios",
+                  grants: [],
+                },
+                {
+                  id: "shaladrassil",
+                  label: "Shaladrassil, Korona Snów",
+                  grants: [
+                    {
+                      kind: "schoolCircle",
+                      schoolId: "abilitySchool:rownowaga",
+                      circle: 3,
+                    },
+                    {
+                      kind: "schoolCircle",
+                      schoolId: "abilitySchool:dzikosc",
+                      circle: 3,
+                    },
+                    {
+                      kind: "schoolCircle",
+                      schoolId: "abilitySchool:odnowienie",
+                      circle: 3,
+                    },
+                    { kind: "points", pool: "generalPu", amount: 3 },
+                  ],
+                },
+                {
+                  id: "teldrassil",
+                  label: "Teldrassil, Korona Ziemi",
+                  grants: [],
+                },
+              ],
+            },
+          ],
         },
       ],
     },

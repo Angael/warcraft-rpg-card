@@ -1,4 +1,5 @@
 import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import { type QuestState, isQuest, questState } from "@/domain/quests/quests";
 import {
   calculateCharge,
   calculateMaxHealth,
@@ -21,7 +22,8 @@ import {
  * ability modifications (./handbookUnlocks.ts). Class resource maxima with a
  * handbook formula ("Triumf") come from ./classResources.ts. Path options and talents come from
  * the picks and the level (./progression.ts); "the ability, or PU if owned" is a handbook grant
- * (`abilityOrPoints`). Completed alchemy quests contribute their own handbook grants.
+ * (`abilityOrPoints`). An ability that is a quest gives its grants only once it is done (domain/quests);
+ * some quests are done by what the sheet itself says, so derive() repeats until no more of them complete.
  * Old saves: the v1 migrator (domain/save) keeps what the v1 ledger granted
  * above the handbook as explicit save data: custom skill grants
  * (`customSkillRanks`, source LEGACY_GRANT_SOURCE), `v1:legacy-grant`
@@ -218,6 +220,8 @@ export interface DerivedCharacter {
    * the rest as `v1:legacy-grant` modifiers).
    */
   legacyGrants: Record<string, number>;
+  /** The character's quests: their counted steps and whether they are done. */
+  quests: Record<string, QuestState>;
   /** Choices that point at rule data that no longer exists ("<source>:<optionId>"). */
   unresolvedChoices: string[];
   /** Handbook grant choices the player has not picked yet (`<entryId>/<choiceId>`). */
@@ -325,8 +329,7 @@ const withCustomSkillRanks = (
   return result;
 };
 
-/** The grant walk of a character's choices, without deriving the sheet (choice slots, pending picks). */
-export const walkInputs = (inputs: EngineInputs) => {
+const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
   const unresolved: string[] = [];
   const bought = new Set(inputs.boughtAbilityIds);
   // Owned outside the handbook grants: bought and v1 legacy ownership. They
@@ -341,11 +344,46 @@ export const walkInputs = (inputs: EngineInputs) => {
     ownedHandbookIds,
     unresolved,
   );
-  const walked = walkGrants(entries, inputs.grantChoices, inputs.level, bought);
+  const walked = walkGrants(
+    entries,
+    inputs.grantChoices,
+    inputs.level,
+    bought,
+    (id) => isQuest(id) && !doneQuests.has(id),
+  );
   return { bought, picked, unresolved, walked };
 };
 
+/** The sheet with every quest it completes: a reward can complete the next one, and none undoes another. */
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
+  let done: ReadonlySet<string> = new Set(inputs.completedAlchemyQuestIds);
+  for (;;) {
+    const sheet = deriveWith(inputs, done);
+    const next = new Set(done);
+    for (const [id, quest] of Object.entries(sheet.quests))
+      if (quest.done) next.add(id);
+    if (next.size === done.size) return sheet;
+    done = next;
+  }
+};
+
+/** The grant walk of a character's choices (choice slots, pending picks). */
+export const walkInputs = (inputs: EngineInputs) => {
+  // Only a character with a quest needs the sheet to know which of its rewards count.
+  const none = new Set(inputs.completedAlchemyQuestIds);
+  const first = walkWith(inputs, none);
+  if (![...first.walked.reachedIds].some((id) => isQuest(id) && !none.has(id)))
+    return first;
+  const done = Object.entries(derive(inputs).quests).flatMap(([id, quest]) =>
+    quest.done ? [id] : [],
+  );
+  return walkWith(inputs, new Set([...none, ...done]));
+};
+
+const deriveWith = (
+  inputs: EngineInputs,
+  doneQuests: ReadonlySet<string>,
+): DerivedCharacter => {
   // Handbook grants (skills, numeric bonuses, abilities, unlocks) come from one
   // walk of the character's choices; modifiers go on top afterwards.
   const {
@@ -353,7 +391,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     picked,
     unresolved: unresolvedChoices,
     walked,
-  } = walkInputs(inputs);
+  } = walkWith(inputs, doneQuests);
 
   const statGrants = Object.fromEntries(
     CHARACTERISTICS.map((stat) => [stat, emptyBreakdown()]),
@@ -696,6 +734,15 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     },
     speed,
     legacyGrants,
+    quests: Object.fromEntries(
+      [...walked.reachedIds].filter(isQuest).map((id) => {
+        const quest = questState(id, inputs, { characteristics, abilities });
+        const waits = walked.pendingChoices.some((key) =>
+          key.startsWith(`${id}/`),
+        );
+        return [id, waits ? { ...quest, rewardWaits: true } : quest];
+      }),
+    ),
     unresolvedChoices,
     pendingChoices: handbookSkills.pendingChoices,
   };

@@ -212,6 +212,8 @@ export interface Character {
    * Older saves can supply creation picks through the legacy summary fields.
    */
   grantChoices: Record<string, string>;
+  /** Quest abilities: the player's counters and marks (domain/quests). Saved. */
+  quests?: import("@/domain/quests/quests").QuestRecords;
   /** v1 decisions with no handbook counterpart, kept from the v3→v4 migration. Saved. */
   legacyDecisions?: import("@/domain/save/v1Decisions").UnmappedV1Decision[];
 

@@ -257,6 +257,28 @@ const data: PathFile = {
             reward:
               "Zyskujesz dostęp do zdolności Kręgu 3-ciego ze wszystkich Ksiąg Maga. Możesz zapisać w swojej Księdze zaklęcia o dodatkowej wartości 4 PU.",
           },
+          grants: [
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:magia_uniwersalna",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ksiega_ognia",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ksiega_mrozu",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ksiega_mocy_tajemnych",
+              circle: 3,
+            },
+          ],
         },
       ],
     },

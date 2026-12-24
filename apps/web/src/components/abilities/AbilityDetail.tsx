@@ -16,6 +16,7 @@ import {
 import { LostNotice } from "@/components/abilities/LostNotice";
 import { ManualMark } from "@/components/abilities/ManualMark";
 import { OwnershipBadge } from "@/components/abilities/OwnershipBadge";
+import { SheetQuestTracker } from "@/components/abilities/QuestTracker";
 import type { EditorEntry } from "@/components/abilities/abilityEditorEntries";
 import {
   abilityTextView,
@@ -211,7 +212,19 @@ export function AbilityDetail({
       ) : text.prose || ability.quest ? null : (
         <p className={s.prose}>Brak opisu.</p>
       )}
-      {ability.quest ? <AbilityQuest quest={ability.quest} /> : null}
+      {ability.quest ? (
+        <AbilityQuest quest={ability.quest}>
+          {item?.quest && ability.abilityId ? (
+            <SheetQuestTracker
+              questId={ability.abilityId}
+              state={item.quest}
+              onNote={
+                ability.helperNote ? undefined : () => setEditingNote(true)
+              }
+            />
+          ) : null}
+        </AbilityQuest>
+      ) : null}
       {derived ? (
         <AbilityModifications modifications={derived.modifications} />
       ) : null}

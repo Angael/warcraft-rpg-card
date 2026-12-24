@@ -45,3 +45,12 @@ it.each([
   expect(loaded?.resources[pool]?.current).toBe(4);
   expect(loaded?.resources[other]).toBeUndefined();
 });
+
+it("an owned Zielarz quest stays paid: v7 gave its reward done or not", () => {
+  const adept = "ability:ksiega_tajemnic_alchemicznych:zielarz_adept";
+  const save = migrateV7ToV8({
+    ...v7("class:mag", "Energia"),
+    abilities: [{ abilityId: adept, bought: true }],
+  });
+  expect(save.alchemy.completedQuestIds).toEqual([adept]);
+});

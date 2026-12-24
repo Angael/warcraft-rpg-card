@@ -6,6 +6,7 @@ import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
+import type { QuestRecords } from "@/domain/quests/quests";
 import type { Character } from "@/types/character";
 import {
   CHARACTERISTICS,
@@ -60,6 +61,11 @@ export interface EngineInputs {
   /** Handbook talents picked (one per talent level). */
   talentIds: string[];
   completedAlchemyQuestIds: string[];
+  /** The player's counters and marks of the other quests (domain/quests). */
+  quests?: QuestRecords;
+  /** What quests count besides the derived sheet. */
+  madness?: number;
+  herbalismSpent?: number;
   /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
   /**
@@ -122,6 +128,9 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
     completedAlchemyQuestIds: [...character.alchemy.completedQuestIds],
+    quests: character.quests ?? {},
+    madness: character.madness,
+    herbalismSpent: character.alchemy.herbalismPrepSpentTotal,
     boughtAbilityIds: character.abilities.abilities
       .filter((ability) => ability.bought && ability.abilityId)
       .map((ability) => ability.abilityId as string),

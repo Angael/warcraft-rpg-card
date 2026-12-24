@@ -7,6 +7,7 @@
  */
 import { withResourceValues } from "@/campaign/resourceValues";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   characterArmor,
   characterSpeed,
@@ -58,6 +59,7 @@ import {
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { restingPools } from "@/domain/engine/pools";
+import { setQuestCount, setQuestDone } from "@/domain/quests/quests";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
@@ -203,6 +205,8 @@ interface CharacterState {
   addAbility: (ability: Ability) => void;
   updateAbility: (index: number, ability: Ability) => void;
   removeAbility: (index: number) => void;
+  setQuestCount: (questId: string, index: number, value: number) => void;
+  setQuestDone: (questId: string, done: boolean) => void;
   /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
   setAbilityNote: (
     index: number,
@@ -509,6 +513,19 @@ export const useCharacterStore = create<CharacterState>()(
         setAlchemyQuestCompleted: (questId: string, completed: boolean) =>
           updateCharacter((character) =>
             toggleAlchemyQuestCompletion(character, questId, completed),
+          ),
+
+        setQuestCount: (questId: string, index: number, value: number) =>
+          updateDerivedCharacter((character) =>
+            setQuestCount(character, questId, index, value),
+          ),
+
+        // "Zielarz" quests have one state, shared with the alchemy page.
+        setQuestDone: (questId: string, done: boolean) =>
+          updateDerivedCharacter((character) =>
+            ALCHEMY_QUESTS_BY_ID[questId]
+              ? toggleAlchemyQuestCompletion(character, questId, done)
+              : setQuestDone(character, questId, done),
           ),
 
         setZandalariLoa: (loaId: ZandalariLoaId) =>
