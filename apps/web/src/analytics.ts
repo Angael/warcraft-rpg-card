@@ -3,7 +3,7 @@
 // Values read from a save go through an allowlist first (domain/save/analyticsSafe.ts).
 // minalytics adds click breadcrumbs (button text, max 30 chars) to error reports; it has no option to turn that off.
 
-import { scrubErrorInfo } from "@/lib/analyticsScrub";
+import { scrubErrorInfo, scrubPath } from "@/lib/analyticsScrub";
 import { createAnalytics } from "minalytics";
 
 /** All custom events this app sends. `void` = no props. */
@@ -37,6 +37,7 @@ type Events = {
 export const analytics = createAnalytics<Events>({
   endpoint: "https://pulse.widacki.me",
   site: "warcraft",
+  beforeSend: (payload) => ({ ...payload, path: scrubPath(payload.path) }),
   // Error messages may quote save text (malformed or hand-edited saves).
   errors: { beforeSendError: scrubErrorInfo },
 });

@@ -4,13 +4,14 @@
  * live here, keyed by handbook class id. Weapon and armour stats come from the handbook's equipment tables.
  * Source: 10.1.0 class descriptions (pp. 50–56) and equipment tables (pp. 487–492).
  * Use in: the wizard preview and creation's equipment initializer.
- * Unspecified weight stays unset in the equipment notes.
+ * A weight the handbook does not give stays 0.
  * The handbook allows the kit to be adjusted for the campaign, so creation
  * treats the whole kit as optional.
  */
+import { inferGearType } from "@/domain/character/gear";
 import { ruleNumber, tableRow } from "@/lib/handbookRules";
 import type { ClassId } from "@/types/enums";
-import type { ArmorPiece, Item, Weapon } from "@/types/schemas";
+import type { ArmorSlot, GearItem, GearType } from "@/types/schemas";
 
 export interface StarterKitOption {
   /** Stable id within its choice; never rename. */
@@ -34,28 +35,35 @@ export interface ClassStarterKit {
   items: StarterKitItem[];
 }
 
-type StarterKitItem = Item & { weapon?: Weapon; armor?: ArmorPiece };
+export type StarterKitItem = Omit<GearItem, "id"> & {
+  /** What the wizard's list says when the item's own notes are too long for it. */
+  listNote?: string;
+};
 
 const item = (
   name: string,
-  quantity = 1,
-  description = "",
+  count = 1,
+  notes = "",
   weight = 0,
-): Item => ({ name, quantity, weight, description });
+  type: GearType = inferGearType(name),
+): StarterKitItem => ({ name, type, count, weight, notes });
 
-const rations = (days: number): Item =>
+const rations = (days: number) =>
   item(`Prowiant na ${days} dni`, 1, "", days / 10);
 
 const weapon = (
   name: string,
-  type: Weapon["type"],
+  type: GearType,
   damage: string,
   weight: number,
   count = 1,
   notes = "",
+  /** The weapon's own effect, too long for the wizard's list. */
+  effects = notes,
 ): StarterKitItem => ({
-  ...item(name, count, notes, weight),
-  weapon: { name, type, damage, hitModifier: 0, count, weight, notes },
+  ...item(name, count, effects, weight, type),
+  damage,
+  listNote: notes,
 });
 
 const WEAPON_TABLES = {
@@ -69,7 +77,7 @@ const WEAPON_TABLES = {
   rangedTwoHanded: { id: "table:bronie_zasiegowa_dwureczna_2", type: "ranged" },
 } as const;
 
-/** A weapon with the damage and weight of its handbook row (`row`: the row's name when the kit's differs). */
+/** A weapon with the damage, weight and effect of its handbook row (`row`: the row's name when the kit's differs). */
 const tableWeapon = (
   table: keyof typeof WEAPON_TABLES,
   name: string,
@@ -85,6 +93,7 @@ const tableWeapon = (
     ruleNumber(stats.Waga),
     count,
     notes,
+    stats["Efekty dodatkowe"]?.trim() || notes,
   );
 };
 
@@ -97,7 +106,7 @@ const ARMOR_TABLES = {
 /** Ordinary armour with the value and weight the handbook gives its material and slot. */
 const armor = (
   name: string,
-  slot: string,
+  slot: ArmorSlot,
   material: keyof typeof ARMOR_TABLES,
 ): StarterKitItem => {
   const table = ARMOR_TABLES[material];
@@ -106,14 +115,15 @@ const armor = (
     tableRow(`${table}_wartosci_na_element_ekwipunku`, slot).Zwyczajny,
   );
   return {
-    ...item(name, 1, material, weight),
-    armor: { name, slot, armorValue, weight, notes: material },
+    ...item(name, 1, material, weight, "armor"),
+    slot,
+    armorValue,
   };
 };
 
 const twoHandedSword = tableWeapon("twoHanded", "Miecz dwuręczny");
 const oneHandedAxe = tableWeapon("oneHanded", "Topór jednoręczny");
-const shield = weapon("Tarcza", "other", "", 0.4, 1, "15% na Blok");
+const shield = weapon("Tarcza", "shield", "", 0.4, 1, "15% na Blok");
 const staff = tableWeapon("twoHanded", "Kostur", { notes: "+5 UM" });
 const chainmail = armor("Kolczuga", "Tułów", "lekki pancerz");
 const rope = item("Lina (20 metrów)", 1, "", 1);

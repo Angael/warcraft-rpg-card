@@ -7,6 +7,7 @@
 import {
   type AbilityTextStat,
   abilityTextView,
+  splitRepeatedCost,
 } from "@/components/abilities/abilityText";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import {
@@ -43,7 +44,7 @@ export interface SpellStats {
 const LONG_SIDE_VALUE = 28;
 
 /**
- * "6 Energii + 3 Energii za każdą turę" → "6 Energii", "1 tura (aktywacja i …)" → "1 tura".
+ * "2 Gniewu (gdy cel jest ogłuszony…)" → "2 Gniewu", "1 tura (aktywacja i …)" → "1 tura".
  * None when a second cost follows ("1 Energii + 1 Punkt Przygotowania"): the column shows it all.
  */
 const leadOf = (value: string) =>
@@ -59,6 +60,12 @@ export const splitSpellStats = (stats: AbilityTextStat[]): SpellStats => {
     if (label === "szansa" && !out.chance) out.chance = stat;
     else if (label === "typ" && !out.type) out.type = stat;
     else if (field && !out.side[field]) {
+      // A repeated cost is short in the column ("6+3", see splitCost) and worded under the prose.
+      if (field === "cost" && splitRepeatedCost(stat.value)) {
+        out.side.cost = { ...stat, full: stat.value };
+        out.rest.push(stat);
+        continue;
+      }
       // A long value shows its lead in the column and its whole wording under the prose.
       const lead =
         stat.value.length > LONG_SIDE_VALUE ? leadOf(stat.value) : undefined;
@@ -104,8 +111,10 @@ export const isEmptyValue = (value?: string) =>
 export interface CostPart {
   /** The whole part as printed ("4 Energii"). */
   text: string;
-  /** The amount alone ("4"), when the part is only an amount of a known resource. */
+  /** The amount alone ("4"), when the part is only an amount of a known resource; "" when only `again` is paid. */
   amount?: string;
+  /** What is paid again each turn (or for each use): "3" of "6 Energii + 3 Energii za każdą turę". */
+  again?: string;
   resource: ResourceKey;
 }
 
@@ -113,8 +122,7 @@ export interface CostPart {
 const isPlainAmount = (text: string, amount: string) =>
   /^(?:punkt\p{L}* )?\p{L}+$/iu.test(text.slice(amount.length).trim());
 
-/** "4 Energii, 2 Kondycji, 1 Punkt Przygotowania": one part per resource. */
-export const splitCost = (value: string): CostPart[] =>
+const splitPlainCost = (value: string): CostPart[] =>
   value
     .split(/\s*,\s+|\s+(?:i|oraz)\s+/u)
     .map((text) => text.trim())
@@ -132,6 +140,28 @@ export const splitCost = (value: string): CostPart[] =>
           : {}),
       };
     });
+
+/**
+ * "4 Energii, 2 Kondycji, 1 Punkt Przygotowania": one part per resource. A repeated cost joins the
+ * part of its resource ("6+3"), or stands as a part of its own with only `again`.
+ */
+export const splitCost = (value: string): CostPart[] => {
+  const repeated = splitRepeatedCost(value);
+  if (!repeated) return splitPlainCost(value);
+  const parts = splitPlainCost(repeated.first.replace(/\s*\+\s*(?=\d)/g, ", "));
+  const again = /^\d+/.exec(repeated.again)![0];
+  const resource = resourceKeyOf(repeated.again);
+  const same = parts.find(
+    (part) =>
+      part.resource === resource &&
+      // Resources without an icon of their own are told apart by name.
+      (resource !== "other" ||
+        repeated.again.includes(part.text.replace(/^\d+\s+/, ""))),
+  );
+  if (same) same.again = again;
+  else parts.push({ text: repeated.again, amount: "", again, resource });
+  return parts;
+};
 
 /** Card layout of an ability: a spell card unless it is a passive without a roll or core stats. */
 export const isSpellAbility = (

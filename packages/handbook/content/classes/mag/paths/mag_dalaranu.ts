@@ -43,13 +43,21 @@ const data: PathFile = {
           text: "Twoja Maksymalna Energia zwiększa się o 1+1/10 CHA. Zwiększa Współczynnik Doświadczenia o 1/5 CHA %.",
           classPathId: "classPath:mag:mag_dalaranu",
           level: 1,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 1,
+              per: { of: "CHA", every: 10 },
+            },
+          ],
         },
         {
           id: "pathOption:mag:mag_dalaranu:1:ksiega_zaklec",
           kind: "pathOption",
           name: "Księga Zaklęć",
           page: 160,
-          text: "zaczynasz grę z Księgą, którą możesz używać trzymając w drugiej dłoni. Księga zapewnia 1+1/5 poziomu INT oraz CHA. Dodatkowo, daje Ci możliwość korzystania z wybranych zdolności aktywnych z ksiąg Maga, które zapisane są w księdze, bez potrzeby ich wykupywania. Zdolności z księgi mogą być warte 4+1/5 poziomu PU. Możesz zmienić zaklęcie zapisane w księdze za koszt 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]] za każdy PU wartości zdolności.",
+          text: "zaczynasz grę z Księgą, którą możesz używać trzymając w drugiej dłoni. Księga zapewnia 1+1/5 poziomu INT oraz CHA.\n\nDodatkowo, daje Ci możliwość korzystania z wybranych zdolności aktywnych z ksiąg Maga, które zapisane są w księdze, bez potrzeby ich wykupywania. Zdolności z księgi mogą być warte 4+1/5 poziomu PU. Możesz zmienić zaklęcie zapisane w księdze za koszt 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]] za każdy PU wartości zdolności.",
           classPathId: "classPath:mag:mag_dalaranu",
           level: 1,
         },
@@ -257,6 +265,28 @@ const data: PathFile = {
             reward:
               "Zyskujesz dostęp do zdolności Kręgu 3-ciego ze wszystkich Ksiąg Maga. Możesz zapisać w swojej Księdze zaklęcia o dodatkowej wartości 4 PU.",
           },
+          grants: [
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:magia_uniwersalna",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ksiega_ognia",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ksiega_mrozu",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ksiega_mocy_tajemnych",
+              circle: 3,
+            },
+          ],
         },
       ],
     },

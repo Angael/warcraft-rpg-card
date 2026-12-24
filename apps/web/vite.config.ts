@@ -2,14 +2,19 @@ import path from "path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// https://vite.dev/config/
+// App build and dev-server configuration; keep legacy migrations lazy.
 export default defineConfig({
   plugins: [react()],
   // Keep reading .env / .env.local from the repo root (where they lived before the monorepo move).
   envDir: path.resolve(import.meta.dirname, "../.."),
   // Cloud saves API (apps/api, `pnpm dev:api`); in production the API server also serves this app.
   server: {
-    proxy: { "/api": { target: "http://localhost:8787", xfwd: true } },
+    proxy: {
+      "/api": {
+        target: process.env.API_URL ?? "http://localhost:8787",
+        xfwd: true,
+      },
+    },
   },
   resolve: {
     alias: {

@@ -6,7 +6,6 @@
 import { compileFormula, compileStat, tableRow } from "@/lib/handbookRules";
 import { WOW_CLASS_NAMES_BY_ID } from "@/lib/wowReferenceData";
 import type { ClassId, Size } from "@/types/enums";
-import type { Weapon } from "@/types/schemas";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
 
 /**
@@ -128,9 +127,11 @@ export const calculateMaxStamina = (sta: number, athleticsRank = 0): number => {
 export const calculateChargeDamageBonus = (
   agy: number,
   athleticsRank = 0,
+  /** What abilities add, not rounded yet ("1/20 STA"). */
+  extra = 0,
 ): number => {
   return roundDown(
-    agy / getAthleticsBonuses(athleticsRank).chargeDamageDivisor,
+    agy / getAthleticsBonuses(athleticsRank).chargeDamageDivisor + extra,
   );
 };
 
@@ -275,7 +276,7 @@ const hitParts = (
  * Single source of truth for all weapon hit displays.
  */
 export const calculateWeaponHitCalculation = (
-  weaponType: Weapon["type"],
+  weaponType: "melee" | "ranged" | "thrown" | "other",
   ws: number,
   bs: number,
   mbbRank: number,
@@ -362,10 +363,12 @@ export const calculateEncumbrance = (
   sta: number,
   size: Size,
   athleticsRank = 0,
+  extra = 0,
 ): number => {
   return roundDown(
     encumbrance({ STR: str, STA: sta }, size) +
-      getAthleticsBonuses(athleticsRank).maxLoad,
+      getAthleticsBonuses(athleticsRank).maxLoad +
+      extra,
   );
 };
 
@@ -376,11 +379,9 @@ export const calculateEncumbrance = (
 export const calculateUM = (
   baseBUM: number,
   smRank: number,
-  bumBonusFromEquipment: number,
+  equipment: number,
 ): number => {
-  return roundDown(
-    baseBUM + smRank * 10 + Math.max(0, bumBonusFromEquipment || 0),
-  );
+  return roundDown(baseBUM + smRank * 10 + equipment);
 };
 
 /**
@@ -402,10 +403,14 @@ export const calculateExperienceCoefficient = (int: number): number => {
 
 /**
  * Calculate courage (Odwaga)
- * Formula: 20 + Poziom + 1/2 SPT
+ * Formula: 20 + Poziom + 1/2 SPT. `extra`: what abilities add.
  */
-export const calculateCourage = (level: number, spt: number): number => {
-  return roundDown(courage({ poziom: level, SPT: spt }));
+export const calculateCourage = (
+  level: number,
+  spt: number,
+  extra = 0,
+): number => {
+  return roundDown(courage({ poziom: level, SPT: spt }) + extra);
 };
 
 /**

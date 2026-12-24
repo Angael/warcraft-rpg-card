@@ -97,7 +97,7 @@ export function IdentityDetails({
       <Stack gap="md">
         <div className={cx(s.layout, image && s.withImage)}>
           {image ? (
-            <img className={s.image} src={image} alt="" loading="lazy" />
+            <img className={s.image} src={image} alt="" loading="eager" />
           ) : null}
           <Stack gap="sm">
             <Text size="lg" weight="bold">

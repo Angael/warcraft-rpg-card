@@ -21,7 +21,7 @@
   color: var(--text);
   transition: background-color var(--dur-fast);
 }
-.row:hover,
+button.row:hover,
 .row[data-open] {
   background-color: color-mix(in srgb, var(--accent-5) 10%, transparent);
 }
@@ -124,6 +124,7 @@
   font-weight: 600;
 }
 .rungText small {
+  white-space: pre-line;
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }

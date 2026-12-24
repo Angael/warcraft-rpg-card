@@ -38,7 +38,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Fala Pokoju",
       page: 469,
-      text: 'Tarczownik uderza w swoją tarczę uwalniając potężną falę świetlistej energii, która odpycha przeciwników o 3j. i nakłada na nich klątwę "Zakazu agresji" na 2 tury. Cele mogą wykonać darmowy test na „Wytrzymałość”, by zniwelować odepchnięcie. [Odepchniecie działa na istoty bardzo duże [3x3] lub mniejsze, jak również na obiekty o masie do SPT x 10 kg.] Zakaz agresji: Wszystkie obrażenia zadawane przez postać zostają zmniejszone o 2 (nie kumuluje się).',
+      text: 'Tarczownik uderza w swoją tarczę uwalniając potężną falę świetlistej energii, która odpycha przeciwników o 3j. i nakłada na nich klątwę "Zakazu agresji" na 2 tury. Cele mogą wykonać darmowy test na „Wytrzymałość”, by zniwelować odepchnięcie.\n\n[Odepchniecie działa na istoty bardzo duże [3x3] lub mniejsze, jak również na obiekty o masie do SPT x 10 kg.]\n\nZakaz agresji: Wszystkie obrażenia zadawane przez postać zostają zmniejszone o 2 (nie kumuluje się).',
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -64,7 +64,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Niegodziwe narzędzia: Dwie tarcze sprawiedliwości",
       page: 469,
-      text: "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta] pod koniec jego tury. Tarcza podniesiona przez Tarczownika staje się bronią jednoręczną, która zadaje 1d4 + 1/20 SPT obrażeń. Możesz korzystać z dwóch tarcz, wówczas szansa na blok to średnia wartość bloku obu tarcz +5%. Przy trafionym ataku jedną z tarczy, możesz wykonać atak drugą z tarcz w ten sam cel.",
+      text: "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta] pod koniec jego tury.\n\nTarcza podniesiona przez Tarczownika staje się bronią jednoręczną, która zadaje 1d4 + 1/20 SPT obrażeń. Możesz korzystać z dwóch tarcz, wówczas szansa na blok to średnia wartość bloku obu tarcz +5%. Przy trafionym ataku jedną z tarczy, możesz wykonać atak drugą z tarcz w ten sam cel.",
       circle: 1,
       activation: "pasywna",
     },
@@ -73,7 +73,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Niegodziwe narzędzia: Wielka Tarcza Opieki",
       page: 469,
-      text: "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta] pod koniec jego tury. Jakakolwiek tarcza podniesiona przez Tarczownika zostaje świetliście rozszerzona, stając się bronią dwuręczną zadającą 1d6 + 1/20 SPT obrażeń. Szansa na paradę jest obliczana za pomocą średniej wartości Walki Wręcz (WS) i Ducha (SPT) [zamiast WS].",
+      text: "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta] pod koniec jego tury.\n\nJakakolwiek tarcza podniesiona przez Tarczownika zostaje świetliście rozszerzona, stając się bronią dwuręczną zadającą 1d6 + 1/20 SPT obrażeń. Szansa na paradę jest obliczana za pomocą średniej wartości Walki Wręcz (WS) i Ducha (SPT) [zamiast WS].",
       circle: 1,
       activation: "pasywna",
     },
@@ -82,7 +82,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Zakończenie konfliktu",
       page: 469,
-      text: "Tarczownik skupia się na konkretnym przeciwniku. Szansa na sparowanie ataków celu zwiększa się o 20 do kolejnej tury tarczownika. Udane sparowanie liczy się jako próba rozbrojenia przeciwnika. Dodatkowo, cel wykonuje darmowy test na „Wytrzymałość”. Jeśli go nie zda, zostanie odepchnięty o 1 j. do tyłu [o ile jest duży lub mniejszy]. Nie możesz wykonywać akcji ofensywnych wobec tego celu do końca swojej kolejnej tury. Można użyć tylko raz na jednym przeciwniku w ciągu walki. Można użyć maksymalnie raz na turę.",
+      text: "Tarczownik skupia się na konkretnym przeciwniku. Szansa na sparowanie ataków celu zwiększa się o 20 do kolejnej tury tarczownika. Udane sparowanie liczy się jako próba rozbrojenia przeciwnika.\n\nDodatkowo, cel wykonuje darmowy test na „Wytrzymałość”. Jeśli go nie zda, zostanie odepchnięty o 1 j. do tyłu [o ile jest duży lub mniejszy].\n\nNie możesz wykonywać akcji ofensywnych wobec tego celu do końca swojej kolejnej tury. Można użyć tylko raz na jednym przeciwniku w ciągu walki. Można użyć maksymalnie raz na turę.",
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -148,7 +148,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Ściana mocy",
       page: 471,
-      text: "Tarczownik stawia tarczę na ziemi, rozszerzając ja do rozmiarów 3x1 j. Ściana zatrzymuje wszystkie pociski, strzały i wybuchy z obu stron. Wojownik nie może się ruszać ani atakować w trakcie działania umiejętności. Umiejętność dezaktywuje się, jeżeli tarcza otrzyma więcej niż 2 x SPT obrażeń. Podtrzymywanie tarczy nie pobiera energii. Można użyć raz na 10 minut.",
+      text: "Tarczownik stawia tarczę na ziemi, rozszerzając ja do rozmiarów 3x1 j. Ściana zatrzymuje wszystkie pociski, strzały i wybuchy z obu stron. Wojownik nie może się ruszać ani atakować w trakcie działania umiejętności.\n\nUmiejętność dezaktywuje się, jeżeli tarcza otrzyma więcej niż 2 x SPT obrażeń. Podtrzymywanie tarczy nie pobiera energii. Można użyć raz na 10 minut.",
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -386,6 +386,20 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 1,
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "maxLoad",
+          amount: 0,
+          per: { of: "STA", every: 40, times: 3, max: 3 },
+        },
+        {
+          kind: "resourceMax",
+          resource: "health",
+          amount: 0,
+          per: { of: "STA", every: 55, times: 2, max: 2 },
+        },
+      ],
     },
   ],
 };

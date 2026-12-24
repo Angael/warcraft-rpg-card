@@ -28,10 +28,13 @@ export const updateCompanion = (
       draft.riddenCompanionId = null;
   });
 
+/** What it carried goes back to the backpack. */
 export const removeCompanion = (character: Character, id: string): Character =>
   produce(character, (draft) => {
     draft.companions = draft.companions.filter((entry) => entry.id !== id);
     if (draft.riddenCompanionId === id) draft.riddenCompanionId = null;
+    for (const item of draft.gear)
+      if (item.carriedBy === id) item.carriedBy = undefined;
   });
 
 /** Gets on a companion (taking it out of the stable), or off with null. */

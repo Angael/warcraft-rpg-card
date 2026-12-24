@@ -8,6 +8,7 @@ import { MAX_VERSIONS, VERSION_INTERVAL_MS, openDb } from "./db.ts";
 const make = (extra: { staticDir?: string } = {}) => {
   let lastNonce = "";
   const app = createApp({
+    filesDir: "unused",
     db: openDb(":memory:"),
     googleClientId: "client",
     adminEmails: ["Boss@x.com"],
@@ -97,6 +98,19 @@ test("login, character CRUD and logout", async () => {
   expect(
     await (await t.app.request("/api/characters/zhaara", { headers })).json(),
   ).toEqual(envelope);
+  // The first save of a new character never lands on another one's slug.
+  const firstSave = (slug: string) =>
+    t.app.request(`/api/characters/${slug}`, {
+      method: "PUT",
+      headers: { ...headers, "If-None-Match": "*" },
+      body: JSON.stringify(envelope),
+    });
+  expect((await firstSave("zhaara")).status).toBe(412);
+  expect((await firstSave("zhaara_2")).status).toBe(204);
+  await t.app.request("/api/characters/zhaara_2", {
+    method: "DELETE",
+    headers,
+  });
   await t.app.request("/api/characters/zhaara", { method: "DELETE", headers });
   expect(
     (await t.app.request("/api/characters/zhaara", { headers })).status,
@@ -249,6 +263,78 @@ test("admins export every player's full saves; others are refused", async () => 
   );
 });
 
+test("admins import picked saves into chosen accounts", async () => {
+  const t = make();
+  const boss = await login(t, "boss@x.com");
+  const player = await login(t, "p@x.com");
+  const idOf = async (headers: { cookie: string }) =>
+    (
+      (await (await t.app.request("/api/auth/me", { headers })).json()) as {
+        user: { id: string };
+      }
+    ).user.id;
+  const bossId = await idOf(boss);
+  const playerId = await idOf(player);
+  const save = (name: string, schemaVersion = 3) => ({
+    character: { name, schemaVersion },
+    meta: { savedAt: "2026-01-01T00:00:00Z" },
+  });
+  await t.app.request("/api/characters/thrall", {
+    method: "PUT",
+    headers: player,
+    body: JSON.stringify(save("Old Thrall")),
+  });
+  const run = (overwrite: boolean, characters: unknown[]) =>
+    t.app.request("/api/admin/import", {
+      method: "POST",
+      headers: boss,
+      body: JSON.stringify({ overwrite, characters }),
+    });
+  expect(
+    (
+      await t.app.request("/api/admin/import", {
+        method: "POST",
+        headers: player,
+        body: "{}",
+      })
+    ).status,
+  ).toBe(403);
+  expect((await run(false, null as unknown as unknown[])).status).toBe(400);
+
+  const items = [
+    { ownerId: playerId, slug: "thrall", save: save("New Thrall") },
+    { ownerId: bossId, slug: "jaina", save: save("Jaina") },
+    { ownerId: "999", slug: "rexxar", save: save("Rexxar") },
+    { ownerId: bossId, slug: "bad", save: { nope: 1 } },
+  ];
+  const first = (await (await run(false, items)).json()) as {
+    results: { status: string }[];
+  };
+  expect(first.results.map((r) => r.status)).toEqual([
+    "skipped",
+    "imported",
+    "no-owner",
+    "invalid",
+  ]);
+  const read = async (url: string, headers: { cookie: string }) =>
+    (
+      (await (await t.app.request(url, { headers })).json()) as {
+        character: { name: string };
+      }
+    ).character.name;
+  expect(await read("/api/characters/thrall", player)).toBe("Old Thrall");
+  expect(await read("/api/characters/jaina", boss)).toBe("Jaina");
+
+  const second = (await (
+    await run(true, [
+      items[0],
+      { ownerId: bossId, slug: "jaina", save: save("Jaina", 1) },
+    ])
+  ).json()) as { results: { status: string }[] };
+  expect(second.results.map((r) => r.status)).toEqual(["imported", "outdated"]);
+  expect(await read("/api/characters/thrall", player)).toBe("New Thrall");
+});
+
 test("a stale tab cannot replace a save with an older format", async () => {
   const t = make();
   const headers = await login(t, "boss@x.com");
@@ -313,4 +399,30 @@ test("replaced saves are kept: spaced out, on format changes, capped, per charac
   db.deleteCharacter(id, "sali");
   expect(kept()).toEqual([]);
   expect(kept("other")).toEqual([100]);
+});
+
+test("gzip character transfers preserve JSON and enforce the decoded size limit", async () => {
+  const t = make();
+  const headers = await login(t, "a@x.com");
+  const url = "/api/characters/test";
+  const put = (body: RequestInit["body"], encoding = "gzip") =>
+    t.app.request(url, {
+      method: "PUT",
+      headers: { ...headers, "Content-Encoding": encoding },
+      body,
+    });
+  const json = JSON.stringify({ character: { name: "Żółw".repeat(1000) } });
+  expect((await put(Bun.gzipSync(json))).status).toBe(204);
+  expect((await put("invalid")).status).toBe(400);
+  expect((await put(json, "br")).status).toBe(415);
+  expect((await put(Bun.gzipSync("x".repeat(2 ** 21 + 1)))).status).toBe(413);
+  const get = (accept: string) =>
+    t.app.request(url, { headers: { ...headers, "Accept-Encoding": accept } });
+  const res = await get("gzip, deflate, br");
+  expect(res.headers.get("Content-Encoding")).toBe("gzip");
+  expect(res.headers.get("Vary")).toContain("Accept-Encoding");
+  expect(
+    new TextDecoder().decode(Bun.gunzipSync(await res.arrayBuffer())),
+  ).toBe(json);
+  expect(await (await get("gzip;q=0")).text()).toBe(json);
 });

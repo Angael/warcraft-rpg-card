@@ -20,7 +20,7 @@ const data: ClassFile = {
       width: 250,
       height: 222,
     },
-    text: "Ekwipunek początkowy:\n- Kostur\n- Serce Impa [talizman] (+2 Życia, +2 losowej statystyki, 0,25 j.)\n- Fiolka z krwią Eredara [zużywalne, 0,25 j.] (zwiększa szansę na sukces twoich zdolności o 20 i ich obrażenia o 2 na 5 tur)\n- prowiant na 4 dni\n\nZdolności:\n- „Pocisk Chaosu” (aktywna) lub „Demoniczny Pocisk” (aktywna)\n\nUmiejętności podstawowe: [[Mistycyzm|skill:mistycyzm]] (1), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), [[Blefowanie|skill:blefowanie]](1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Wyczucie Aury|skill:wyczucie_aury]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Ukrycie|skill:ukrycie]] (1)\n\nUmiejętności zaawansowane:\n\n[[Sztuka Magiczna|skill:sztuka_magiczna]] (1 i 2)",
+    text: "Ekwipunek początkowy:\n- Kostur\n- Serce Impa [talizman] (+2 Życia, +2 losowej statystyki, 0,25 j.)\n- Fiolka z krwią Eredara [zużywalne, 0,25 j.] (zwiększa szansę na sukces twoich zdolności o 20 i ich obrażenia o 2 na 5 tur)\n- prowiant na 4 dni\n\nZdolności:\n- „Pocisk Chaosu” (aktywna) lub „Demoniczny Pocisk” (aktywna)\n\nUmiejętności podstawowe: [[Mistycyzm|skill:mistycyzm]] (1), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), [[Blefowanie|skill:blefowanie]](1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Wyczucie Aury|skill:wyczucie_aury]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Ukrycie|skill:ukrycie]] (1)\n\nUmiejętności zaawansowane: [[Sztuka Magiczna|skill:sztuka_magiczna]] (1 i 2)",
     fields: {
       "Dostępny typ pancerza": "tkanina",
       Cechy: "+2 INT, +2 SPT, +2 STA lub +2 CHA",
@@ -152,7 +152,7 @@ const data: ClassFile = {
           quest: {
             task: "Posiadaj wykupione zdolności „Przywołanie Impów”, „Demoniczna Siła” i „Imp-lozja”.",
             reward:
-              "Możesz przywołać Żałosnego Impa, który będzie Ci towarzyszył do momentu twojego uśnięcia, utraty przytomności lub opuszczenia zasięgu 100 metrów od Czarnoksiężnika. [[Przywołanie|keyword:przywolanie]] tego Impa jest pewną akcją o czasie rzucania 1 tury. Przywołany Imp zmniejsza Maksymalną Energię Czarnoksiężnika o 1. Na poziomie 10-tym i 15-tym, zyskujesz możliwość przywołania dodatkowych Impów.",
+              "Możesz przywołać Żałosnego Impa, który będzie Ci towarzyszył do momentu twojego uśnięcia, utraty przytomności lub opuszczenia zasięgu 100 metrów od Czarnoksiężnika. [[Przywołanie|keyword:przywolanie]] tego Impa jest pewną akcją o czasie rzucania 1 tury. Przywołany Imp zmniejsza Maksymalną Energię Czarnoksiężnika o 1.\n\nNa poziomie 10-tym i 15-tym, zyskujesz możliwość przywołania dodatkowych Impów.",
           },
         },
         {
@@ -167,7 +167,7 @@ const data: ClassFile = {
           quest: {
             task: "Wytwórz Księgę Mrocznych Mocy. Potrzebne składniki to artykuły papiernicze o wartości 40 srebra, 1 kryształ Magiczny, Serce Dziewicy i Sznur Wisielca. Wytworzenie to rytuał zajmujący 4 godziny, w trakcie którego Czarnoksiężnik otrzymuje 2d4 Szaleństwa.",
             reward:
-              "Otrzymujesz Grymuar Mrocznych Mocy – przedmiot do trzymania w jednej ręce. Kiedy trzymasz Grymuar, daje Ci on 2+1/10 poziomu INT i 2+1/10 poziomu SPT. Zyskujesz pulę Punktów Umiejętności o wartości 2+1/4 poziomu – możesz przeznaczyć je na zdolności aktywne, które możesz normalnie wykupić. Dopóki trzymasz Księgę w jednej z rąk, możesz rzucać te zaklęcia tak, jakbyś poznał je za swoje Punkty Umiejętności. Kiedy awansujesz na kolejny poziom, możesz wymienić zdolności zapisane w tej Księdze na inne o wartości maksymalnie 3 PU.",
+              "Otrzymujesz Grymuar Mrocznych Mocy – przedmiot do trzymania w jednej ręce. Kiedy trzymasz Grymuar, daje Ci on 2+1/10 poziomu INT i 2+1/10 poziomu SPT.\n\nZyskujesz pulę Punktów Umiejętności o wartości 2+1/4 poziomu – możesz przeznaczyć je na zdolności aktywne, które możesz normalnie wykupić. Dopóki trzymasz Księgę w jednej z rąk, możesz rzucać te zaklęcia tak, jakbyś poznał je za swoje Punkty Umiejętności.\n\nKiedy awansujesz na kolejny poziom, możesz wymienić zdolności zapisane w tej Księdze na inne o wartości maksymalnie 3 PU.",
           },
         },
         {
@@ -329,7 +329,7 @@ const data: ClassFile = {
           kind: "talent",
           name: "Demoniczne Opętanie",
           page: 366,
-          text: "możesz przeprowadzić 10 minutowy rytuał na istocie żywej, unieruchomionej (na istocie żyjącej, rozumnej, posiadającej duszę). W jego trakcie składasz dusze owej istoty w ofierze Demonowi z Wirującej Otchłani. Demon ów zamieni się miejscem z duszą istoty, mogąc kontrolować jej ciało. Demon będzie posłuszny Czarnoksiężnikowi.\n\nZa każdą opętaną aktualnie istotę, maksymalna Energia Czarnoksiężnika spada o 2. Jeśli Czarnoksiężnik umrze, Demon musi wykonać rzut na [[Koncentrację|skill:koncentracja]] (jeśli zda: uniezależnia się; jeśli zawiedzie: wraca do Wirującej Otchłani, a kontrolowane przez niego ciało pada martwe.\n\nOpętującym Demonem jest najczęściej Żałosny Imp, jednak możesz próbować zamknąć w ciele potężniejszą (i bardziej kompetentną) istotę – możesz zwiększyć wartość redukcji Maksymalnej Energii z tej zdolności do 4, by wybrać by istotę opętał jeden z Pomniejszych Demonów. Szansa na umiejętności podstawowe opętującego Demona są zwiększone o 30, zaś szansa na umiejętności bitewne i wszelkie akcje ofensywne są odpowiednie wartościom posiadanym przez poprzedniego właściciela ciała, jednak zmniejszone o -20.\n\nNa polecenie Czarnoksiężnika, w wybranym przez siebie momencie lub w przypadku śmierci naczynia, Demon może je opuścić, pojawiając się na wolnym polu przyległym.\n\nOsoby posiadające [[Wyczucie Aury|skill:wyczucie_aury]] (3) mogą próbować wykryć otaczające opętanego piętno energii Fel o ile mają ku temu powody (nie jest to test pasywny) – muszą wykonać test przeciwstawny wobec progu 40+1/2 poziomu (dla Żałosnego Impa) lub 50+poziom (dla Pomniejszego Demona).",
+          text: "możesz przeprowadzić 10 minutowy rytuał na istocie żywej, unieruchomionej (na istocie żyjącej, rozumnej, posiadającej duszę). W jego trakcie składasz dusze owej istoty w ofierze Demonowi z Wirującej Otchłani. Demon ów zamieni się miejscem z duszą istoty, mogąc kontrolować jej ciało. Demon będzie posłuszny Czarnoksiężnikowi.\n\nZa każdą opętaną aktualnie istotę, maksymalna Energia Czarnoksiężnika spada o 2. Jeśli Czarnoksiężnik umrze, Demon musi wykonać rzut na [[Koncentrację|skill:koncentracja]] (jeśli zda: uniezależnia się; jeśli zawiedzie: wraca do Wirującej Otchłani, a kontrolowane przez niego ciało pada martwe.\n\nOpętującym Demonem jest najczęściej Żałosny Imp, jednak możesz próbować zamknąć w ciele potężniejszą (i bardziej kompetentną) istotę – możesz zwiększyć wartość redukcji Maksymalnej Energii z tej zdolności do 4, by wybrać by istotę opętał jeden z Pomniejszych Demonów.\n\nSzansa na umiejętności podstawowe opętującego Demona są zwiększone o 30, zaś szansa na umiejętności bitewne i wszelkie akcje ofensywne są odpowiednie wartościom posiadanym przez poprzedniego właściciela ciała, jednak zmniejszone o -20.\n\nNa polecenie Czarnoksiężnika, w wybranym przez siebie momencie lub w przypadku śmierci naczynia, Demon może je opuścić, pojawiając się na wolnym polu przyległym.\n\nOsoby posiadające [[Wyczucie Aury|skill:wyczucie_aury]] (3) mogą próbować wykryć otaczające opętanego piętno energii Fel o ile mają ku temu powody (nie jest to test pasywny) – muszą wykonać test przeciwstawny wobec progu 40+1/2 poziomu (dla Żałosnego Impa) lub 50+poziom (dla Pomniejszego Demona).",
           classId: "class:czarnoksieznik",
           level: 15,
           activation: "aktywna",
@@ -416,7 +416,7 @@ const data: ClassFile = {
           kind: "talent",
           name: "Moc Łamiąca Przeznaczenie",
           page: 367,
-          text: "Aktywna: ilekroć wykonujesz rzut na sukces kostką d100, możesz złamać los swoją mocą i zamienić wartości dziesiątek i jedności wyniku (np. zmieniając pierwotny rzut 91 na 19). Zdolności nie da się użyć w przypadku rzutu o wartości 100. Po wykonaniu zamiany musisz wykonać rzut 1d12 – przy wartości równej 4 lub mniej, nie możesz korzystać z tego efektu do końca obecnej sesji). Pasywna: rzuty na sukces zdolności ofensywnych o wartościach 11, 22, 33, 44, 55, 66, 77 i 88 sprawiają, że zdolność ta zadaje obrażenia zwiększone o 1d4.",
+          text: "Aktywna: ilekroć wykonujesz rzut na sukces kostką d100, możesz złamać los swoją mocą i zamienić wartości dziesiątek i jedności wyniku (np. zmieniając pierwotny rzut 91 na 19). Zdolności nie da się użyć w przypadku rzutu o wartości 100. Po wykonaniu zamiany musisz wykonać rzut 1d12 – przy wartości równej 4 lub mniej, nie możesz korzystać z tego efektu do końca obecnej sesji).\n\nPasywna: rzuty na sukces zdolności ofensywnych o wartościach 11, 22, 33, 44, 55, 66, 77 i 88 sprawiają, że zdolność ta zadaje obrażenia zwiększone o 1d4.",
           classId: "class:czarnoksieznik",
           level: 25,
           activation: "aktywna/pasywna",
@@ -426,7 +426,7 @@ const data: ClassFile = {
           kind: "talent",
           name: "Demoniczne Wywyższenie",
           page: 367,
-          text: "dusza Czarnoksiężnika jest przesiąknięta Magią Fel dostatecznie, by wykrzywić jego formę i związać go z Otchłanią na wieki. Przestaje się ona starzeć, jak i nie czuje potrzeby snu. Maksymalne Życie postaci rośnie o +10. Odwaga postaci rośnie o +30, a szansa na [[Koncentrację|skill:koncentracja]] i [[Wytrzymałość|skill:wytrzymalosc]] rosną o +10. .Postać liczy się od teraz jako Demon dla innych zdolności i efektów. Po śmierci ciała esencja postaci wraca do Wirującej Otchłani, gdzie reformuje się i może zostać ponownie sprowadzona, jednak postać nie może przez to zostać wskrzeszona (zarówno jako istota żywa, jak i nieumarła).",
+          text: "dusza Czarnoksiężnika jest przesiąknięta Magią Fel dostatecznie, by wykrzywić jego formę i związać go z Otchłanią na wieki. Przestaje się ona starzeć, jak i nie czuje potrzeby snu.\n\nMaksymalne Życie postaci rośnie o +10. Odwaga postaci rośnie o +30, a szansa na [[Koncentrację|skill:koncentracja]] i [[Wytrzymałość|skill:wytrzymalosc]] rosną o +10. .Postać liczy się od teraz jako Demon dla innych zdolności i efektów.\n\nPo śmierci ciała esencja postaci wraca do Wirującej Otchłani, gdzie reformuje się i może zostać ponownie sprowadzona, jednak postać nie może przez to zostać wskrzeszona (zarówno jako istota żywa, jak i nieumarła).",
           classId: "class:czarnoksieznik",
           level: 25,
           activation: "pasywna",
@@ -436,6 +436,9 @@ const data: ClassFile = {
               resource: "health",
               amount: 10,
             },
+            { kind: "derivedStat", stat: "courage", amount: 30 },
+            { kind: "skillChance", skillId: "skill:koncentracja", amount: 10 },
+            { kind: "skillChance", skillId: "skill:wytrzymalosc", amount: 10 },
           ],
         },
         {
@@ -443,7 +446,7 @@ const data: ClassFile = {
           kind: "talent",
           name: "Mistrz Magii Otchłani",
           page: 367,
-          text: "zmniejsza koszt Energii wszystkich zdolności” o 1. Zwiększa maksymalną Energię o 4. Jeśli poziom Życia po rzuceniu zdolności jest nadal większy niż 75% wartości maksymalnej, następna zdolność czarnoksiężnika (w tej lub następnej turze) rzucona z sukcesem, zada dodatkowo +1 obrażeń, lecz zada Czarnoksiężnikowi 1 punkt obrażeń [[prawdziwych|keyword:prawdziwe]].",
+          text: "zmniejsza koszt Energii wszystkich zdolności” o 1. Zwiększa maksymalną Energię o 4.\n\nJeśli poziom Życia po rzuceniu zdolności jest nadal większy niż 75% wartości maksymalnej, następna zdolność czarnoksiężnika (w tej lub następnej turze) rzucona z sukcesem, zada dodatkowo +1 obrażeń, lecz zada Czarnoksiężnikowi 1 punkt obrażeń [[prawdziwych|keyword:prawdziwe]].",
           classId: "class:czarnoksieznik",
           level: 25,
           activation: "pasywna",
@@ -461,7 +464,7 @@ const data: ClassFile = {
           name: "Inwazja",
           page: 367,
           pageEnd: 368,
-          text: "Czarnoksiężnik przeprowadza rytuał, który otwiera wrota do Wirującej Otchłani. W promieniu wybranym przez Czarnoksiężnika (od 20 j. do 1000 j.) zaczynają pojawiać się Demony. Nie są one bezpośrednio kontrolowane przez Czarnoksiężnika, a ich siła i liczba zależy od Mocy Inwazji (MI), którą czarnoksiężnik generuje w czasie rytuału na wiele sposobów:\n- Ofiary – złożenie w czasie rytuału ofiary z rozumnej istoty posiadającej duszę generuje +10 MI. Nie ma górnego limitu MI, jakie można pozyskać przy pomocy składania ofiar.\n- Źródło Mocy Magicznej – poświęcenie 1 j. Pyłu Magicznego zapewnia +2 MI, 1 Kryształu Magicznego +10 MI, 1 Serca Magii +150 MI. Maksymalna ilość punktów Mocy Inwazji, jaką można pozyskać z tego źródła to 300 MI. Niektóre lokacje, takie jak krzyżowania Żył Magicznych Świata, zapewniają maksymalną liczbę MI z tego źródła.\n- Patronat – zawarcie umowy z potężnym Demonem może wzmocnić siły inwazyjne Jego podwładnymi. Zapewnia od +50 do +200 MI (według oceny Mistrza Gry).\n- Czas – rytuał wymaga odpowiedniego przygotowania. Zapewnia +5 MI za każdą godzinę trwania rytuału, do maksimum +120 MI.\n- Inne – niestandardowe akcje do oceny Mistrza Gry. Czas rzucania „Inwazji” to minimum 1 godzina. Jest to akcja pewna, która wymaga podtrzymania rytuału (mogą występować krótkie przerwy w czasie rzucania, jednak nie mogą one stanowić więcej niż 10% całkowitego czasu rzucania, inaczej rytuału nie udaje się utrzymać).",
+          text: "Czarnoksiężnik przeprowadza rytuał, który otwiera wrota do Wirującej Otchłani. W promieniu wybranym przez Czarnoksiężnika (od 20 j. do 1000 j.) zaczynają pojawiać się Demony.\n\nNie są one bezpośrednio kontrolowane przez Czarnoksiężnika, a ich siła i liczba zależy od Mocy Inwazji (MI), którą czarnoksiężnik generuje w czasie rytuału na wiele sposobów:\n- Ofiary – złożenie w czasie rytuału ofiary z rozumnej istoty posiadającej duszę generuje +10 MI. Nie ma górnego limitu MI, jakie można pozyskać przy pomocy składania ofiar.\n- Źródło Mocy Magicznej – poświęcenie 1 j. Pyłu Magicznego zapewnia +2 MI, 1 Kryształu Magicznego +10 MI, 1 Serca Magii +150 MI. Maksymalna ilość punktów Mocy Inwazji, jaką można pozyskać z tego źródła to 300 MI. Niektóre lokacje, takie jak krzyżowania Żył Magicznych Świata, zapewniają maksymalną liczbę MI z tego źródła.\n- Patronat – zawarcie umowy z potężnym Demonem może wzmocnić siły inwazyjne Jego podwładnymi. Zapewnia od +50 do +200 MI (według oceny Mistrza Gry).\n- Czas – rytuał wymaga odpowiedniego przygotowania. Zapewnia +5 MI za każdą godzinę trwania rytuału, do maksimum +120 MI.\n- Inne – niestandardowe akcje do oceny Mistrza Gry.\n\nCzas rzucania „Inwazji” to minimum 1 godzina. Jest to akcja pewna, która wymaga podtrzymania rytuału (mogą występować krótkie przerwy w czasie rzucania, jednak nie mogą one stanowić więcej niż 10% całkowitego czasu rzucania, inaczej rytuału nie udaje się utrzymać).",
           classId: "class:czarnoksieznik",
           level: 25,
           activation: "aktywna",

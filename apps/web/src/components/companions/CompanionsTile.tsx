@@ -13,6 +13,7 @@ import {
   type CatalogCreature,
   UNDEAD_MOUNT_ID,
 } from "@/domain/companions/creatureCatalog";
+import { createId } from "@/lib/createId";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Companion, CompanionKind } from "@/types/companions";
 import { Button, EmptyState, IconButton, Stack, Text, UiTile } from "@/ui";
@@ -46,7 +47,7 @@ const newCompanion = (
   kind: CompanionKind,
   creature?: CatalogCreature,
 ): Companion => ({
-  id: crypto.randomUUID(),
+  id: createId(),
   kind,
   ...(creature
     ? { creatureId: creature.id }
@@ -111,7 +112,7 @@ export function CompanionsTile({ kind }: { kind: CompanionKind }) {
             onDuplicate={() =>
               addCompanion({
                 ...structuredClone(companion),
-                id: crypto.randomUUID(),
+                id: createId(),
                 health: null,
                 note: "",
               })

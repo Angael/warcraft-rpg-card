@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 505,
       },
     ],
-    text: "### Górscy Handlarze\n\nGrummle to przyjazna rasa handlarzy, która krąży po ścieżkach wysokich gór. Nie posiadają swoich ziem czy polityki – są nomadycznym ludem, który skupia się na handlu. Służą oni również pomocą pokojowym ludom Pandarii, obierając rolę przewodników górskich lub tragarzy. Wspaniale odnajdują się w tym fachu, ponieważ są w stanie dźwigać na swoich barkach ciężary wielokrotnie cięższe od nich samych – najczęściej w formie wysokich plecaków i skrzyń związanych ze sobą zwanych „Grummloplecakami”. Ważnymi towarzyszami Grummli są włochate jaki, które pomagają im przenosić najcięższe ładunki.\n\nGrummle są niezwykle przesądne i wierzą w siłę tzw. „Farcików” – miejsc, drobnych przedmiotów, lub nawet konkretnych istot, które mają przynosić im szczęście. Większość Grummli ma wiele takich Farcików przy sobie. Mają one zwykle charakterystyczny zapach, które Grummle wyczuwają swoim czułym zmysłem węchu.",
+    text: "### Górscy Handlarze\n\nGrummle to przyjazna rasa handlarzy, która krąży po ścieżkach wysokich gór. Nie posiadają swoich ziem czy polityki – są nomadycznym ludem, który skupia się na handlu.\n\nSłużą oni również pomocą pokojowym ludom Pandarii, obierając rolę przewodników górskich lub tragarzy. Wspaniale odnajdują się w tym fachu, ponieważ są w stanie dźwigać na swoich barkach ciężary wielokrotnie cięższe od nich samych – najczęściej w formie wysokich plecaków i skrzyń związanych ze sobą zwanych „Grummloplecakami”. Ważnymi towarzyszami Grummli są włochate jaki, które pomagają im przenosić najcięższe ładunki.\n\nGrummle są niezwykle przesądne i wierzą w siłę tzw. „Farcików” – miejsc, drobnych przedmiotów, lub nawet konkretnych istot, które mają przynosić im szczęście. Większość Grummli ma wiele takich Farcików przy sobie. Mają one zwykle charakterystyczny zapach, które Grummle wyczuwają swoim czułym zmysłem węchu.",
     fields: {
       Rozmiar: "mały [0,7-1 m]",
       Języki: "wspólny, mogu",
@@ -66,7 +66,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Farcik",
       page: 44,
-      text: "Grummle ma przy sobie „Farciki” – są to bliskie jego sercu drobne przedmioty, które wedle przesądów, dają szczęście. Rozpoczynasz grę z 1 Farcikiem. Ważą one 0,05 j. Każdego dnia, masz 10% szans na znalezienie swoim węchem kolejnego, do maksymalnie 3. Podczas użycia Punktu Przeznaczenia, możesz rzucić 3 kośćmi i wybrać 1 z wyników – efektu można użyć raz za każdy posiadany przy sobie Farcik.",
+      text: "Grummle ma przy sobie „Farciki” – są to bliskie jego sercu drobne przedmioty, które wedle przesądów, dają szczęście. Rozpoczynasz grę z 1 Farcikiem. Ważą one 0,05 j.\n\nKażdego dnia, masz 10% szans na znalezienie swoim węchem kolejnego, do maksymalnie 3. Podczas użycia Punktu Przeznaczenia, możesz rzucić 3 kośćmi i wybrać 1 z wyników – efektu można użyć raz za każdy posiadany przy sobie Farcik.",
     },
     {
       id: "ability:grummle:grummlo_plecak",
@@ -74,6 +74,14 @@ const data: RaceFile = {
       name: "Grummlo-plecak",
       page: 44,
       text: "obciążenie Grummla zwiększa się o 3+1/5 poziomu. Możesz skrócić akcję „Użycie Przedmiotu” o 0,5 tury, kosztem 1 Kondycji. Każdy posiadany Farcik zapewnia 1 użycie efektu dziennie.",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "maxLoad",
+          amount: 3,
+          per: { of: "level", every: 5 },
+        },
+      ],
     },
     {
       id: "ability:grummle:nomadyczny_lud_gor",

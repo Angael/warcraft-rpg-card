@@ -1,0 +1,13 @@
+.mark {
+  /* In a column it stays as wide as its words, so the hint points at them. */
+  align-self: flex-start;
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  cursor: help;
+}
+
+.icon {
+  margin-right: 3px;
+  vertical-align: -1.5px;
+  color: var(--tone-warning);
+}

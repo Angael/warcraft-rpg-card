@@ -1,0 +1,310 @@
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  --indent: calc(var(--depth) * 16px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-left: calc(var(--indent) + 2px);
+  border-radius: var(--r-md);
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.row:hover {
+  background: var(--bg-hover);
+}
+.row:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.row[aria-selected="true"] {
+  background: color-mix(in srgb, var(--tone-accent) 15%, transparent);
+}
+.row[data-dragged] {
+  opacity: 0.4;
+}
+.list[data-dragging] .row {
+  cursor: grabbing;
+}
+
+/* Where it lands: a line between rows, or the whole row when it goes inside. */
+.row[data-drop="inside"] {
+  background: color-mix(in srgb, var(--tone-accent) 22%, transparent);
+  box-shadow: inset 0 0 0 2px var(--tone-accent);
+}
+.row[data-drop="before"]::after,
+.row[data-drop="after"]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: calc(var(--indent) + 24px);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--tone-accent);
+}
+.row[data-drop="before"]::after {
+  top: -1px;
+}
+.row[data-drop="after"]::after {
+  bottom: -1px;
+}
+.row[data-drop="after"][aria-expanded="true"]::after {
+  left: calc(var(--indent) + 40px);
+}
+
+.fold {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 36px;
+  margin-right: -4px;
+  color: var(--text-muted);
+}
+.fold svg {
+  transition: rotate var(--dur-fast) ease;
+}
+.fold[data-open] svg {
+  rotate: 90deg;
+}
+.icon,
+.thumb {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+.thumb {
+  border-radius: var(--r-sm);
+  background: var(--bg-art);
+  object-fit: cover;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row[aria-selected="true"] .title {
+  font-weight: 700;
+}
+.title small {
+  display: block;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.untitled {
+  color: var(--text-muted);
+}
+
+.eye {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+}
+.eye:hover {
+  color: var(--text);
+}
+.eye[aria-pressed="true"] {
+  color: var(--tone-accent);
+}
+.icon[data-kind="folder"] {
+  color: var(--tone-accent);
+}
+
+.menuHolder {
+  display: contents;
+}
+.more {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 34px;
+  margin-left: -6px;
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+}
+.more:hover {
+  color: var(--text);
+}
+/* A folder has no eye: its menu takes the eye's place at the end of the row. */
+.row:not(:has(.eye)) .more {
+  margin-left: 34px;
+}
+@media (hover: hover) {
+  .eye[aria-pressed="false"],
+  .more {
+    opacity: 0;
+  }
+  .row:hover .eye,
+  .row:focus-visible .eye,
+  .row:hover .more,
+  .row:focus-visible .more,
+  .row[data-menu] .more {
+    opacity: 1;
+  }
+}
+
+.inAir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 260px;
+  padding: 6px 12px 6px 8px;
+  border-radius: var(--r-md);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-float);
+  cursor: grabbing;
+}
+.none {
+  margin: 0;
+  padding: 8px;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.uploads {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uploads li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 4px 4px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+}
+.uploads progress {
+  width: 72px;
+  height: 4px;
+  margin-right: 8px;
+  accent-color: var(--tone-accent);
+}
+.uploads li[data-failed] .title {
+  white-space: normal;
+}
+.problem {
+  display: block;
+  color: var(--tone-danger);
+  font-size: var(--fs-xs);
+}
+.uploadButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-md);
+}
+.uploadButton:hover {
+  background: var(--bg-hover);
+}
+
+/* Fingers need more than a cursor. */
+@media (pointer: coarse) {
+  .row {
+    min-height: 46px;
+  }
+  .fold,
+  .eye {
+    width: 40px;
+    height: 46px;
+  }
+  .fold {
+    width: 30px;
+  }
+  .more {
+    width: 36px;
+    height: 46px;
+  }
+  .row:not(:has(.eye)) .more {
+    margin-left: 40px;
+  }
+  .icon,
+  .thumb {
+    width: 30px;
+    height: 30px;
+  }
+  .title {
+    font-size: var(--fs-md);
+  }
+}
+
+.rename {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--focus-ring);
+  border-radius: var(--r-sm);
+  background: var(--bg-solid);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+}
+.rename:focus {
+  outline: none;
+}
+.clear {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+}
+.clear:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.contextAnchor {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.count {
+  flex: none;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  background: var(--tone-accent);
+  color: var(--bg-solid);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}

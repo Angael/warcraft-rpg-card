@@ -57,7 +57,7 @@ const data: RaceFile = {
             height: 468,
           },
         ],
-        text: "Trolle Drakkari trwały przez tysiąclecia na lodowych połaciach Northrendu. Toczyli wojny z Nerubianami czy Vrykulami, lecz nie mogło się to równać z Inwazją Nieumarłych, która przetoczyła się ostatnio po ich ziemiach. W obliczu zniszczeń trolle zwróciły się przeciwko własnym bóstwom i ukradły im moc. Drakkari przegrały wojnę mimo to, lecz teraz pozbawione są opieki Loa. Czy ich królestwu uda się kiedyś odnaleźć odkupienie?",
+        text: "Trolle Drakkari trwały przez tysiąclecia na lodowych połaciach Northrendu. Toczyli wojny z Nerubianami czy Vrykulami, lecz nie mogło się to równać z Inwazją Nieumarłych, która przetoczyła się ostatnio po ich ziemiach.\n\nW obliczu zniszczeń trolle zwróciły się przeciwko własnym bóstwom i ukradły im moc. Drakkari przegrały wojnę mimo to, lecz teraz pozbawione są opieki Loa. Czy ich królestwu uda się kiedyś odnaleźć odkupienie?",
         fields: {
           "Cechy rasowe": "+3 STA, +3 CHA, -3 SPT",
           Otrzymuje: "„Sztuka Przetrwania (1)”",
@@ -292,6 +292,7 @@ const data: RaceFile = {
               unit: "turn",
             },
           },
+          grants: [{ kind: "derivedStat", stat: "courage", amount: 20 }],
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:elortha_no_shadra",
@@ -318,6 +319,13 @@ const data: RaceFile = {
               unit: "turn",
             },
           },
+          grants: [
+            {
+              kind: "skillChance",
+              skillId: "skill:spostrzegawczosc",
+              amount: 10,
+            },
+          ],
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:ueetay_no_mueh_zala",

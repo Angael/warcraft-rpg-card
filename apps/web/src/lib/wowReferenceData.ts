@@ -26,7 +26,3 @@ export const getWowOriginNameById = (id: string): string | undefined =>
   CHARACTER_IDENTITIES[id]?.kind === "origin"
     ? CHARACTER_IDENTITIES[id].name
     : undefined;
-
-export const getDefaultEnergyResourceNameForClass = (
-  classId: string,
-): string => (classId === "class:wojownik" ? "Gniew" : "Energia");

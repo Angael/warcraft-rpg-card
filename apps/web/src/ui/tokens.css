@@ -146,11 +146,20 @@
   --text-on-art-muted: rgba(251, 243, 228, 0.74);
   --border-on-art: rgba(255, 228, 190, 0.2);
 
+  /* The GM's screen: painted greyboard. Its inside, the bare cut edge, and the cover the players look at. */
+  --bg-board: #1f2b28;
+  --bg-board-edge: #cdbf9f;
+
   /* Lines */
   --border: rgba(111, 79, 52, 0.16);
   --border-strong: rgba(111, 79, 52, 0.3);
 
   /* Tones */
+  --tone-resource-slate: var(--palette-gray-7);
+  --tone-resource-teal: var(--palette-teal-9);
+  --tone-resource-rose: #b32968;
+  --tone-resource-indigo: #4947b5;
+  --tone-resource-umber: #88532d;
   --tone-neutral: var(--palette-gray-7);
   --tone-success: var(--palette-green-8);
   --tone-warning: color-mix(in srgb, var(--palette-yellow-5) 70%, #4d3b00);
@@ -162,6 +171,14 @@
   --metal-gold: #d9a21b;
   --metal-silver: #9aa3ab;
   --metal-copper: #b96a3c;
+
+  /* A creature's condition as players judge it by eye (campaign): healthy → hurt → wounded → dying → down.
+   * Read through healthCondition.ts, which blends between them. Saturated on purpose: the colour is the reading. */
+  --condition-healthy: var(--palette-green-6);
+  --condition-hurt: var(--palette-yellow-5);
+  --condition-wounded: var(--palette-orange-6);
+  --condition-dying: var(--palette-red-8);
+  --condition-down: #0d0907;
 
   /* ---------- Scales ---------- */
   /* Type */
@@ -220,6 +237,78 @@
   --z-float: 300; /* tooltips, popovers, menus: also inside modals */
   --z-overlay: 400;
   --z-toast: 500;
+}
+
+/* Day surface: a sheet of the page's own paper lying in a dark place (a creature's card on the GM's screen). It puts
+ * back exactly what the night surface below re-points: keep the two lists the same. */
+[data-surface="day"] {
+  color-scheme: light;
+  --text: #2d2418;
+  --text-secondary: #3f3426;
+  --text-muted: #6f6656;
+  --text-faint: rgba(93, 74, 45, 0.72);
+
+  --bg-panel: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 248, 236, 0.93)
+  );
+  --bg-inset: rgba(139, 101, 52, 0.055);
+  --bg-inset-2: rgba(255, 253, 248, 0.88);
+  --bg-float: linear-gradient(165deg, #fffdf8, #fff6e8);
+  --bg-field: #fffdf8;
+  --bg-hover: rgba(111, 79, 52, 0.06);
+  --bg-solid: #fffaf0;
+
+  --border: rgba(111, 79, 52, 0.16);
+  --border-strong: rgba(111, 79, 52, 0.3);
+
+  --tone-resource-slate: var(--palette-gray-7);
+  --tone-resource-teal: var(--palette-teal-9);
+  --tone-resource-rose: #b32968;
+  --tone-resource-indigo: #4947b5;
+  --tone-resource-umber: #88532d;
+  --tone-neutral: var(--palette-gray-7);
+  --tone-success: var(--palette-green-8);
+  --tone-warning: color-mix(in srgb, var(--palette-yellow-5) 70%, #4d3b00);
+  --tone-danger: var(--palette-red-8);
+  --tone-info: var(--palette-blue-7);
+  --tone-magic: var(--palette-grape-7);
+  color: var(--text);
+}
+
+/* Night surface: a dark place on the light page (the GM's screen). Everything inside reads the same semantic tokens,
+ * so components need no dark variant of their own. The element sets its own background. */
+[data-surface="night"] {
+  color-scheme: dark;
+  --text: #f7ecd9;
+  --text-secondary: #e2d3ba;
+  --text-muted: #b9a98f;
+  --text-faint: rgba(236, 217, 186, 0.6);
+
+  --bg-panel: linear-gradient(165deg, #2b2016, #211810);
+  --bg-inset: rgba(255, 226, 184, 0.06);
+  --bg-inset-2: rgba(255, 226, 184, 0.075);
+  --bg-float: linear-gradient(165deg, #2f2419, #231a11);
+  --bg-field: #150e08;
+  --bg-hover: rgba(255, 226, 184, 0.1);
+  --bg-solid: #1d140c;
+
+  --border: rgba(255, 226, 184, 0.15);
+  --border-strong: rgba(255, 226, 184, 0.3);
+
+  --tone-resource-slate: var(--palette-gray-4);
+  --tone-resource-teal: var(--palette-teal-4);
+  --tone-resource-rose: #ff91bb;
+  --tone-resource-indigo: #afaaff;
+  --tone-resource-umber: #e4ad85;
+  --tone-neutral: var(--palette-gray-4);
+  --tone-success: var(--palette-green-5);
+  --tone-warning: var(--palette-yellow-5);
+  --tone-danger: var(--palette-red-7);
+  --tone-info: var(--palette-blue-4);
+  --tone-magic: var(--palette-grape-4);
+  color: var(--text);
 }
 
 /* Accent-derived semantic tokens. Declared on every [data-accent] element too, because a custom property

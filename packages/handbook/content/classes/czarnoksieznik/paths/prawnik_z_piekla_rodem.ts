@@ -65,7 +65,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Umowa Współpracy",
           page: 156,
-          text: "możesz podpisać z chętną istotą umowę, o współpracy we wspólnym interesie. Istota zobowiązuje się działać na korzyść mocodawcy Prawnika i pomagać jego przedstawicielom (można dostosować dodatkowe warunki). W zamian, Prawnik może podpisywać z istotą Umowy z księgi Paktów bez konieczności zapłaty przez tą istotę. Można podpisać umowę z maksymalnie 1/10 INT istotami na raz. Podpisanie umowy z kolejną istotą, zniesie efekt umowy z pierwszej. Umowa samoczynnie przestaje działać, jeśli istota wykona działanie sprzeczne z jej postanowieniem.",
+          text: "możesz podpisać z chętną istotą umowę, o współpracy we wspólnym interesie. Istota zobowiązuje się działać na korzyść mocodawcy Prawnika i pomagać jego przedstawicielom (można dostosować dodatkowe warunki). W zamian, Prawnik może podpisywać z istotą Umowy z księgi Paktów bez konieczności zapłaty przez tą istotę.\n\nMożna podpisać umowę z maksymalnie 1/10 INT istotami na raz. Podpisanie umowy z kolejną istotą, zniesie efekt umowy z pierwszej. Umowa samoczynnie przestaje działać, jeśli istota wykona działanie sprzeczne z jej postanowieniem.",
           classPathId: "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
           level: 1,
         },
@@ -178,6 +178,14 @@ const data: PathFile = {
           text: "zwiększa twoją Charyzmę (CHA) o 1/5 Inteligencji (INT). Jeśli posiadasz co najmniej 40 bazowej Charyzmy, otrzymujesz +3 PU do wydania na zdolności z Księgi Paktów.",
           classPathId: "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
           level: 7,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 0,
+              per: { of: "INT", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:jeden_swiadek_zaden_swiadek",

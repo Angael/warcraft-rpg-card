@@ -102,7 +102,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Braterskie zgranie",
           page: 97,
-          text: "jako akcja darmowa postać może wybrać jednego sprzymierzeńca. Jeśli w ciągu kolejki inicjatywy zarówno Ty, jak i sprzymierzeniec zadaliście obrażenia temu samemu wrogowi, na jej koniec wasza szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wzrasta o 1%. Efekt ten może kumulować się do 10 razy i utrzymuje się do minuty poza walką. Dodatkowo, Zwadźca może jednorazowo w ciągu minuty wykonać w stronę swojego sprzymierzeńca darmową akcję „Ruch”.",
+          text: "jako akcja darmowa postać może wybrać jednego sprzymierzeńca. Jeśli w ciągu kolejki inicjatywy zarówno Ty, jak i sprzymierzeniec zadaliście obrażenia temu samemu wrogowi, na jej koniec wasza szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wzrasta o 1%. Efekt ten może kumulować się do 10 razy i utrzymuje się do minuty poza walką.\n\nDodatkowo, Zwadźca może jednorazowo w ciągu minuty wykonać w stronę swojego sprzymierzeńca darmową akcję „Ruch”.",
           fields: {
             "Czas rzucania": "darmowe",
           },
@@ -119,7 +119,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Uczciwy Pojedynek",
           page: 97,
-          text: "jako akcja darmowa postać może wyzwać przeciwnika w zasięgu do 20 j. Zwadźca zyskuje +5 szansy na sukces [[ataku podstawowego|keyword:atak_podstawowy]], jak również +2% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]] przeciwko temu celowi. Efektu można użyć raz na minutę. Jeśli w zasięgu 3j. od wroga nie ma twoich sojuszników, bonusy te są podwajane, a ataki okazji wyprowadzane przez Ciebie zadają mu obrażenia zwiększone o 2.",
+          text: "jako akcja darmowa postać może wyzwać przeciwnika w zasięgu do 20 j. Zwadźca zyskuje +5 szansy na sukces [[ataku podstawowego|keyword:atak_podstawowy]], jak również +2% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]] przeciwko temu celowi.\n\nEfektu można użyć raz na minutę. Jeśli w zasięgu 3j. od wroga nie ma twoich sojuszników, bonusy te są podwajane, a ataki okazji wyprowadzane przez Ciebie zadają mu obrażenia zwiększone o 2.",
           fields: {
             "Czas rzucania": "darmowe",
             Zasięg: "20 j.",

@@ -3,11 +3,12 @@ import { serveStatic } from "@hono/bun";
  * Why: the HTTP surface for Google sign-in, cookie sessions, per-user character CRUD,
  * admin access to every user's characters (emails listed in ADMIN_EMAILS), and (in production) the built SPA with an index.html fallback.
  * Use in: src/server.ts (real server) and tests (app.request with an in-memory DB and fake verifier).
- * Keep out: SQL (src/db.ts) and token crypto (src/google.ts).
+ * Keep out: campaigns (src/campaignRoutes.ts), SQL (src/db.ts) and token crypto (src/google.ts).
  */
 import { type Context, Hono } from "hono";
 import { compress } from "hono/compress";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { addCampaignRoutes } from "./campaignRoutes.ts";
 import {
   type Db,
   SESSION_TTL_MS,
@@ -21,6 +22,7 @@ import {
   googleAuthUrl,
   readState,
 } from "./google.ts";
+import { noteFiles } from "./noteFiles.ts";
 
 const COOKIE = "wrpg_session";
 const GOOGLE_ATTEMPT_COOKIE = "__Host-wrpg_google_attempt";
@@ -36,6 +38,8 @@ const CALLBACK_PATH = "/api/auth/google/callback";
 
 export interface AppOptions {
   db: Db;
+  /** Folder of the pictures and files in campaign notes. */
+  filesDir: string;
   googleClientId: string;
   verifyGoogleToken: VerifyGoogleToken;
   secureCookies: boolean;
@@ -205,6 +209,16 @@ export function createApp(opts: AppOptions) {
     });
   });
 
+  const campaigns = addCampaignRoutes(
+    app,
+    db,
+    noteFiles(opts.filesDir),
+    sessionUser,
+  );
+  const gzip = compress({ encoding: "gzip", threshold: 0 });
+  app.use("/api/characters/*", gzip);
+  app.use("/api/admin/users/:userId/characters/*", gzip);
+
   app.use("/api/characters/*", async (c, next) => {
     const user = sessionUser(c);
     if (!user) return c.json({ error: "unauthorized" }, 401);
@@ -220,10 +234,43 @@ export function createApp(opts: AppOptions) {
   };
 
   const storeCharacter = async (c: Context, userId: number, slug: string) => {
-    const check = checkEnvelope(slug, await c.req.text());
+    const encoding =
+      c.req.header("Content-Encoding")?.toLowerCase() ?? "identity";
+    if (encoding !== "identity" && encoding !== "gzip")
+      return c.json({ error: "unsupported encoding" }, 415);
+
+    let text = "";
+    try {
+      const body = c.req.raw.body;
+      if (!body) return c.json({ error: "missing body" }, 400);
+      const stream =
+        encoding === "gzip"
+          ? body.pipeThrough(new DecompressionStream("gzip"))
+          : body;
+      // Bound the decoded payload before buffering it, even for highly compressible input.
+      const decoder = new TextDecoder();
+      let bytes = 0;
+      for await (const chunk of stream) {
+        bytes += chunk.byteLength;
+        if (bytes > MAX_ENVELOPE_BYTES)
+          return c.json({ error: "too large" }, 413);
+        text += decoder.decode(chunk, { stream: true });
+      }
+      text += decoder.decode();
+    } catch {
+      return c.json({ error: "invalid body" }, 400);
+    }
+    const check = checkEnvelope(slug, text);
     if (!check.ok) return c.json({ error: check.error }, check.status);
+    // `If-None-Match: *` = the first save of a new character: never over another one with the same slug.
+    if (
+      c.req.header("If-None-Match") === "*" &&
+      db.getCharacter(userId, slug) !== null
+    )
+      return c.json({ error: "slug taken" }, 412);
     if (!db.putCharacter(userId, slug, check.text, check.savedAt))
       return c.json(OUTDATED_SAVE, 409);
+    campaigns.characterSaved(userId, slug);
     return c.body(null, 204);
   };
 
@@ -241,7 +288,9 @@ export function createApp(opts: AppOptions) {
   );
 
   app.delete("/api/characters/:slug", (c) => {
-    db.deleteCharacter(c.get("user").id, c.req.param("slug"));
+    const { id } = c.get("user");
+    const slug = c.req.param("slug");
+    campaigns.characterDeleted(id, slug, () => db.deleteCharacter(id, slug));
     return c.body(null, 204);
   });
 
@@ -279,6 +328,52 @@ export function createApp(opts: AppOptions) {
       })),
     }),
   );
+
+  // Puts picked saves from an export file back, each into the account the client chose (its original owner or the
+  // admin's own). Existing saves are kept unless `overwrite`; a replaced save stays in character_versions.
+  app.post("/api/admin/import", async (c) => {
+    let body: unknown;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ error: "invalid json" }, 400);
+    }
+    const { characters, overwrite } = (body ?? {}) as {
+      characters?: unknown;
+      overwrite?: unknown;
+    };
+    if (!Array.isArray(characters))
+      return c.json({ error: "characters must be a list" }, 400);
+    const results = characters.map((item: unknown) => {
+      const {
+        ownerId: rawOwner,
+        slug,
+        save,
+      } = (item ?? {}) as {
+        ownerId?: unknown;
+        slug?: unknown;
+        save?: unknown;
+      };
+      const ownerId = String(rawOwner);
+      const key = { ownerId, slug: String(slug) };
+      const id = Number(rawOwner);
+      if (!Number.isInteger(id) || !db.userById(id))
+        return { ...key, status: "no-owner" as const };
+      if (typeof slug !== "string")
+        return { ...key, status: "invalid" as const };
+      const check = checkEnvelope(slug, JSON.stringify(save ?? null));
+      if (!check.ok) return { ...key, status: "invalid" as const };
+      if (overwrite !== true && db.getCharacter(id, slug) !== null)
+        return { ...key, status: "skipped" as const };
+      return {
+        ...key,
+        status: db.putCharacter(id, slug, check.text, check.savedAt)
+          ? ("imported" as const)
+          : ("outdated" as const),
+      };
+    });
+    return c.json({ results });
+  });
 
   const ownerId = (c: Context) => {
     const id = Number(c.req.param("userId"));

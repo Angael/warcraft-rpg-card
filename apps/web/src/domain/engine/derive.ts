@@ -1,13 +1,3 @@
-import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
-import {
-  calculateCharge,
-  calculateMaxEnergy,
-  calculateMaxHealth,
-  calculateMaxStamina,
-  calculateMovement,
-  calculatePreparationPoints,
-  calculateRun,
-} from "@/lib/calculations";
 /**
  * Why: pure derive(inputs) for #35. Rebuilds every grant from the player's
  * choices (race, origin, class creation picks, path and talent decisions,
@@ -22,7 +12,8 @@ import {
  * ability modifications (./handbookUnlocks.ts). Class resource maxima with a
  * handbook formula ("Triumf") come from ./classResources.ts. Path options and talents come from
  * the picks and the level (./progression.ts); "the ability, or PU if owned" is a handbook grant
- * (`abilityOrPoints`). Completed alchemy quests contribute their own handbook grants.
+ * (`abilityOrPoints`). An ability that is a quest gives its grants only once it is done (domain/quests);
+ * some quests are done by what the sheet itself says, so derive() repeats until no more of them complete.
  * Old saves: the v1 migrator (domain/save) keeps what the v1 ledger granted
  * above the handbook as explicit save data: custom skill grants
  * (`customSkillRanks`, source LEGACY_GRANT_SOURCE), `v1:legacy-grant`
@@ -43,6 +34,20 @@ import {
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
 import {
+  FIELD_EXPERIENCE_ID,
+  HERBALISM_QUESTS,
+} from "@/domain/alchemy/handbookAlchemy";
+import { type QuestState, isQuest, questState } from "@/domain/quests/quests";
+import {
+  calculateCharge,
+  calculateCriticalHitChance,
+  calculateMaxHealth,
+  calculateMaxStamina,
+  calculateMovement,
+  calculatePreparationPoints,
+  calculateRun,
+} from "@/lib/calculations";
+import {
   SKILL_REFERENCES,
   getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
@@ -51,11 +56,24 @@ import type {
   SkillKey,
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
-import type { AbilityMechanics, GrantPointPool } from "@wrpg/handbook";
-import { CLASS_RESOURCE_RULES } from "./classResources";
+import {
+  type AbilityMechanics,
+  DERIVED_STATS,
+  type DerivedStat,
+  type GrantPointPool,
+} from "@wrpg/handbook";
+import {
+  BASE_DESTINY_POINTS,
+  type EngineInputs,
+  type EngineModifier,
+  LEGACY_ABILITY_SOURCE,
+} from "./baseInputs";
+import { CLASS_RESOURCE_RULES, type ClassResourceKey } from "./classResources";
+import { type ScaleValues, hasScales, resolveScales } from "./grantScales";
 import {
   type GrantedEntry,
   type MovementKey,
+  type WalkResult,
   collectWalkedSkillGrants,
   walkGrants,
 } from "./handbookGrants";
@@ -68,12 +86,7 @@ import {
   handbookNameOf,
   handbookSchoolOf,
 } from "./handbookUnlocks";
-import {
-  BASE_DESTINY_POINTS,
-  type EngineInputs,
-  type EngineModifier,
-  LEGACY_ABILITY_SOURCE,
-} from "./inputs";
+import { type PoolRule, poolRules } from "./pools";
 import { listsAsAbility, progressionState } from "./progression";
 import {
   type DerivedRiding,
@@ -111,7 +124,8 @@ export interface Breakdown {
 
 export type ResourceBonusKey =
   | keyof UnifiedResourceMaxBonuses
-  | "classResource";
+  | ClassResourceKey
+  | "rage";
 export type PointsBonusKey = GrantPointPool | "alchemyRecipePu";
 export const POINTS_BONUS_KEYS: readonly PointsBonusKey[] = [
   "generalPu",
@@ -164,6 +178,31 @@ export interface DerivedAbility {
 
 export type AlchemyCircleKey = "0" | "1" | "2" | "3";
 
+/** A class pool, with the handbook entry that gives it and its maximum as written there. */
+export interface DerivedPool extends Pick<PoolRule, "entryId" | "formula"> {
+  max: number;
+  bonus: Breakdown;
+}
+
+/** The grants' part of a number with its own formula (lib/calculations has the formula). */
+export interface DerivedStatModifiers {
+  /** Whole bonuses. */
+  bonus: Breakdown;
+  /** "1/20 STA": further terms of the formula; the sum is rounded down once. */
+  terms: { characteristic: Characteristic; points: number }[];
+  /** Another characteristic counts in place of the formula's own, because it is higher. */
+  useHigherOf?: { from: Characteristic; to: Characteristic; sourceId: string };
+}
+
+export interface DerivedClassResource {
+  formula: string;
+  /** Unfloored, from the handbook formula. */
+  base: number;
+  /** Floor of base + bonus, never below 0. */
+  max: number;
+  bonus: Breakdown;
+}
+
 export interface DerivedCharacter {
   /** Class identity used by rules that check access to class books. */
   classId?: EngineInputs["classId"];
@@ -171,24 +210,20 @@ export interface DerivedCharacter {
   skills: Record<SkillKey, DerivedSkill>;
   resources: {
     health: { max: number; bonus: Breakdown };
-    energy: { max: number; bonus: Breakdown };
+    /** Energia and Gniew, each only when the character has it (./pools.ts). */
+    energy?: DerivedPool;
+    rage?: DerivedPool;
     stamina: { max: number; bonus: Breakdown };
     preparationPoints: { max: number; bonus: Breakdown };
     destinyPoints: { max: number; bonus: Breakdown };
-    /**
-     * The class's own resource (Triumf…). `name`, `base` (unfloored, from the handbook formula)
-     * and `max` (floor of base + bonus, never below 0) exist only when the character owns the
-     * ability that gives a resource with a formula (./classResources.ts); `bonus` always does.
-     */
-    classResource: {
-      name?: string;
-      formula?: string;
-      base?: number;
-      max?: number;
-      bonus: Breakdown;
-    };
+    /** Class resources, each only when the character owns the ability that gives it (./classResources.ts). */
+    triumph?: DerivedClassResource;
+    runicPower?: DerivedClassResource;
   };
   armorBonus: Breakdown;
+  /** What grants and items change in Odwaga, Szarża's damage, Obciążenie, critical chance and UM. */
+  derivedStats: Record<DerivedStat, DerivedStatModifiers>;
+  resistanceBonus: Breakdown;
   points: Record<PointsBonusKey, Breakdown>;
   abilityPointPools: AbilityPointPool[];
   startingDuplicateRefunds: StartingDuplicateRefunds;
@@ -203,6 +238,8 @@ export interface DerivedCharacter {
   lostSchools: Partial<Record<HandbookSchoolId, string[]>>;
   refundedSchools: Partial<Record<HandbookSchoolId, string[]>>;
   schoolCircles: Partial<Record<HandbookSchoolId, Breakdown>>;
+  /** Bonuses to the chance of every ability (`abilityChance`). */
+  abilityChance: Breakdown;
   /** Book-wide ability chance bonuses (`schoolChance`): book → bonus. */
   schoolChance: Partial<Record<HandbookSchoolId, Breakdown>>;
   alchemyFreeRecipeSlots: Partial<Record<AlchemyCircleKey, Breakdown>>;
@@ -224,6 +261,8 @@ export interface DerivedCharacter {
    * the rest as `v1:legacy-grant` modifiers).
    */
   legacyGrants: Record<string, number>;
+  /** The character's quests: their counted steps and whether they are done. */
+  quests: Record<string, QuestState>;
   /** Choices that point at rule data that no longer exists ("<source>:<optionId>"). */
   unresolvedChoices: string[];
   /** Handbook grant choices the player has not picked yet (`<entryId>/<choiceId>`). */
@@ -269,13 +308,10 @@ const grantedHandbookEntries = (
   for (const id of progression.unknownPicks) unresolved.push(id);
   const picked = progression.granted.filter(({ alternative }) => !alternative);
   entries.push(...progression.granted);
-  for (const id of inputs.completedAlchemyQuestIds) {
-    if (ALCHEMY_QUESTS_BY_ID[id]) {
+  // „Doświadczenie Polowe” is the "Zielarz" quests; which are done, their counter says (domain/quests).
+  if (ownedHandbookIds.includes(FIELD_EXPERIENCE_ID))
+    for (const { id } of HERBALISM_QUESTS)
       entries.push({ sourceId: id, entryId: id, order: OWNED_ORDER });
-    } else {
-      unresolved.push(`alchemyQuest:${id}`);
-    }
-  }
   for (const handbookId of ownedHandbookIds) {
     entries.push({
       sourceId: handbookId,
@@ -289,7 +325,7 @@ const grantedHandbookEntries = (
 /** Source of a v1-owned ability no handbook grant gives and nobody bought. */
 const PICKED_ENTRY = /^(pathOption|talent):/;
 
-export { LEGACY_ABILITY_SOURCE } from "./inputs";
+export { LEGACY_ABILITY_SOURCE } from "./baseInputs";
 
 // Unlock grants name books by their handbook id.
 const schoolEntries = <T>(record: Record<string, T>) =>
@@ -341,8 +377,7 @@ const withCustomSkillRanks = (
   return result;
 };
 
-/** The grant walk of a character's choices, without deriving the sheet (choice slots, pending picks). */
-export const walkInputs = (inputs: EngineInputs) => {
+const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
   const unresolved: string[] = [];
   const bought = new Set(inputs.boughtAbilityIds);
   // Owned outside the handbook grants: bought and v1 legacy ownership. They
@@ -357,11 +392,137 @@ export const walkInputs = (inputs: EngineInputs) => {
     ownedHandbookIds,
     unresolved,
   );
-  const walked = walkGrants(entries, inputs.grantChoices, inputs.level, bought);
+  const walked = walkGrants(
+    entries,
+    inputs.grantChoices,
+    inputs.level,
+    bought,
+    (id) => isQuest(id) && !doneQuests.has(id),
+  );
   return { bought, picked, unresolved, walked };
 };
 
+/** The sheet with every quest it completes: a reward can complete the next one, and none undoes another. */
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
+  let done: ReadonlySet<string> = new Set();
+  for (;;) {
+    const sheet = deriveWith(inputs, done);
+    const next = new Set(done);
+    for (const [id, quest] of Object.entries(sheet.quests))
+      if (quest.done) next.add(id);
+    if (next.size === done.size) return sheet;
+    done = next;
+  }
+};
+
+/** The grant walk of a character's choices (choice slots, pending picks). */
+export const walkInputs = (inputs: EngineInputs) => {
+  // Only a character with a quest needs the sheet to know which of its rewards count.
+  const first = walkWith(inputs, new Set());
+  if (![...first.walked.reachedIds].some(isQuest)) return first;
+  const done = Object.entries(derive(inputs).quests).flatMap(([id, quest]) =>
+    quest.done ? [id] : [],
+  );
+  return walkWith(inputs, new Set(done));
+};
+
+/**
+ * The walk with every growing bonus ("1+1/15 SPT") as this character's plain amount. The numbers come in the order
+ * they depend on each other: skill ranks, characteristics (a growing one reads the others without their growing
+ * parts), then critical chance and Ruch.
+ */
+const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
+  if (!hasScales(walked)) return walked;
+  const collect = (values: ScaleValues) =>
+    collectWalkedSkillGrants(
+      resolveScales(walked, values),
+      inputs.grantChoices,
+    );
+  const sum = (parts: readonly { amount: number }[] | undefined) =>
+    (parts ?? []).reduce((total, { amount }) => total + amount, 0);
+
+  const plain: ScaleValues = (source) =>
+    source === "level"
+      ? inputs.level
+      : source === "madness"
+        ? (inputs.madness ?? 0)
+        : undefined;
+  const { ranks, increases } = collect(plain);
+  const skills = deriveSkills({
+    grants: withCustomSkillRanks(ranks, inputs.customSkillRanks ?? {}),
+    increases,
+    chanceGrants: {},
+    boughtLevels: inputs.boughtSkillLevels,
+    modifiers: inputs.modifiers,
+    level: inputs.level,
+    characteristicTotal: () => 0,
+  });
+  const basicSkillsAt = (rank: number) =>
+    SKILL_REFERENCES.filter(
+      ({ id, category }) =>
+        category === "basic" && (skills[id]?.rank ?? 0) >= rank,
+    ).length;
+  const withSkills: ScaleValues = (source) => {
+    if (source === "basicSkillsAt3") return basicSkillsAt(3);
+    if (source === "basicSkillsAt5") return basicSkillsAt(5);
+    return source.startsWith("skill:")
+      ? (skills[source as SkillKey]?.rank ?? 0)
+      : plain(source);
+  };
+
+  const characteristicsOf = (values: ScaleValues): ScaleValues => {
+    const { characteristics } = collect(values).stats;
+    return (source) => {
+      const input = inputs.characteristics[source as Characteristic];
+      if (!input) return values(source);
+      return (
+        input.base +
+        input.development +
+        sum(characteristics[source as Characteristic]) +
+        sum(
+          inputs.modifiers.filter(
+            ({ target }) =>
+              target.kind === "characteristic" && target.stat === source,
+          ),
+        )
+      );
+    };
+  };
+  const before = characteristicsOf(withSkills);
+  const after = characteristicsOf(before);
+  const { stats } = collect(after);
+  const modified = (kind: EngineModifier["target"]["kind"]) =>
+    sum(inputs.modifiers.filter(({ target }) => target.kind === kind));
+  const all: ScaleValues = (source) =>
+    source === "criticalChance"
+      ? calculateCriticalHitChance(after("PER") ?? 0) +
+        sum(
+          stats.sheet.flatMap(({ grant }) =>
+            grant.stat === "criticalChance" ? [grant] : [],
+          ),
+        ) +
+        modified("criticalChance")
+      : source === "movement"
+        ? calculateMovement(after("AGY") ?? 0) +
+          sum(stats.movement.movement) +
+          modified("movement")
+        : after(source);
+  return {
+    ...walked,
+    grants: walked.grants.flatMap(
+      (reached) =>
+        resolveScales(
+          { ...walked, grants: [reached] },
+          reached.grant.kind === "characteristic" ? before : all,
+        ).grants,
+    ),
+  };
+};
+
+const deriveWith = (
+  inputs: EngineInputs,
+  doneQuests: ReadonlySet<string>,
+): DerivedCharacter => {
   // Handbook grants (skills, numeric bonuses, abilities, unlocks) come from one
   // walk of the character's choices; modifiers go on top afterwards.
   const {
@@ -369,7 +530,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     picked,
     unresolved: unresolvedChoices,
     walked,
-  } = walkInputs(inputs);
+  } = walkWith(inputs, doneQuests);
 
   const statGrants = Object.fromEntries(
     CHARACTERISTICS.map((stat) => [stat, emptyBreakdown()]),
@@ -377,6 +538,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
+  const resistanceBonus = emptyBreakdown();
 
   const modifierPart = (modifier: EngineModifier) => ({
     sourceId: `modifier:${modifier.id}`,
@@ -396,7 +558,8 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     }
     return breakdown;
   };
-  const unlocks = collectUnlocks(walked.grants);
+  const scaled = withScales(walked, inputs);
+  const unlocks = collectUnlocks(scaled.grants);
 
   const abilities: Record<string, DerivedAbility> = {};
   const abilityAt = (handbookId: string) => {
@@ -464,6 +627,9 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const schoolCircles: DerivedCharacter["schoolCircles"] = {};
   const schoolChance: DerivedCharacter["schoolChance"] = {};
   const alchemyFreeRecipeSlots: DerivedCharacter["alchemyFreeRecipeSlots"] = {};
+  const abilityChance = emptyBreakdown();
+  for (const { sourceId, amount } of unlocks.abilityChances)
+    addPart(abilityChance, sourceId, amount);
   for (const [schoolId, access] of schoolEntries(unlocks.schoolAccess)) {
     unlockedSchools[schoolId] = [...access.sources];
     schoolMaxCircle[schoolId] = access.maxCircle;
@@ -490,7 +656,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     for (const part of parts) addPart(breakdown, part.sourceId, part.amount);
   }
 
-  const handbookSkills = collectWalkedSkillGrants(walked, inputs.grantChoices);
+  const handbookSkills = collectWalkedSkillGrants(scaled, inputs.grantChoices);
   unresolvedChoices.push(
     ...handbookSkills.unresolved.map((id) => `handbook:${id}`),
   );
@@ -505,14 +671,27 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   for (const stat of CHARACTERISTICS) {
     addParts(statGrants[stat], stats.characteristics[stat]);
   }
+  const pools = poolRules(inputs.classId, (id) => !!abilities[id]);
   for (const [key, parts] of Object.entries(stats.resourceMax)) {
-    addParts(breakdownMap(resourceBonus, key as ResourceBonusKey), parts);
+    // A warrior's "+2 Energii" raises Gniew: "Maksymalna ilość Energii to maksymalna ilość Gniewu".
+    const target = key === "energy" && !pools.energy ? "rage" : key;
+    addParts(breakdownMap(resourceBonus, target as ResourceBonusKey), parts);
   }
   addParts(breakdownMap(resourceBonus, "destinyPoints"), stats.destinyPoints);
   for (const [key, parts] of Object.entries(stats.points)) {
     addParts(breakdownMap(points, key as PointsBonusKey), parts);
   }
-  addParts(armorBonus, stats.armor);
+  addParts(
+    armorBonus,
+    stats.armor.filter(
+      ({ unlessArmorInSlot }) =>
+        !unlessArmorInSlot ||
+        !inputs.wornArmorSlots?.includes(unlessArmorInSlot),
+    ),
+  );
+  const derivedStats = Object.fromEntries(
+    DERIVED_STATS.map((stat) => [stat, { bonus: emptyBreakdown(), terms: [] }]),
+  ) as unknown as Record<DerivedStat, DerivedStatModifiers>;
   const speed = emptyBreakdown();
   addParts(speed, stats.speed);
   const movementBonus = {
@@ -551,7 +730,32 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       breakdown.parts.push(modifierPart(modifier));
       breakdown.total += modifier.amount;
     } else if (target.kind === "resourceMax") {
-      const breakdown = breakdownMap(resourceBonus, target.resource);
+      // An item's "+2 Energii" raises a warrior's Gniew, like a grant's.
+      const breakdown = breakdownMap(
+        resourceBonus,
+        target.resource === "energy" && !pools.energy
+          ? "rage"
+          : target.resource,
+      );
+      breakdown.parts.push(modifierPart(modifier));
+      breakdown.total += modifier.amount;
+    } else if (target.kind === "criticalChance") {
+      const { bonus } = derivedStats.criticalChance;
+      bonus.parts.push(modifierPart(modifier));
+      bonus.total += modifier.amount;
+    } else if (target.kind === "speed") {
+      speed.parts.push(modifierPart(modifier));
+      speed.total += modifier.amount;
+    } else if (
+      target.kind === "movement" ||
+      target.kind === "charge" ||
+      target.kind === "run" ||
+      target.kind === "resistance"
+    ) {
+      const breakdown =
+        target.kind === "resistance"
+          ? resistanceBonus
+          : movementBonus[target.kind];
       breakdown.parts.push(modifierPart(modifier));
       breakdown.total += modifier.amount;
     } else if (target.kind === "armor") {
@@ -585,6 +789,22 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     }),
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
+
+  for (const { sourceId, grant } of stats.sheet) {
+    const { stat, amount, per, useHigherOf } = grant;
+    const target = derivedStats[stat];
+    addPart(target.bonus, sourceId, amount);
+    if (per)
+      target.terms.push({
+        characteristic: per.of as Characteristic,
+        points: per.every,
+      });
+    if (
+      useHigherOf &&
+      total(useHigherOf.to) > total(target.useHigherOf?.to ?? useHigherOf.from)
+    )
+      target.useHigherOf = { ...useHigherOf, sourceId };
+  }
 
   const skillChance = Object.fromEntries(
     Object.entries(handbookSkills.chances).map(([id, parts]) => {
@@ -635,16 +855,34 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const resource = (key: ResourceBonusKey) =>
     resourceBonus[key] ?? emptyBreakdown();
   const healthBonus = resource("health");
-  const energyBonus = resource("energy");
+  const derivedPool = (
+    key: "energy" | "rage",
+    energyMax: number,
+  ): DerivedPool | undefined => {
+    const rule = pools[key];
+    if (!rule) return undefined;
+    const { base, ...source } = rule;
+    const bonus = resource(key);
+    const value = base({ stat: total, level: inputs.level, energyMax });
+    return { ...source, max: floorNonNegative(value + bonus.total), bonus };
+  };
+  const energy = derivedPool("energy", 0);
+  const rage = derivedPool("rage", energy?.max ?? 0);
   const staminaBonus = resource("stamina");
-  const classResourceBonus = resource("classResource");
-  const classResourceRule = CLASS_RESOURCE_RULES.find(
-    (rule) => abilities[rule.abilityId],
-  );
-  const classResourceBase = classResourceRule?.base({
-    stat: total,
-    level: inputs.level,
-  });
+  const classResources: Partial<
+    Record<ClassResourceKey, DerivedClassResource>
+  > = {};
+  for (const { key, abilityId, formula, ...rule } of CLASS_RESOURCE_RULES) {
+    if (!abilities[abilityId]) continue;
+    const base = rule.base({
+      stat: total,
+      level: inputs.level,
+    });
+    const bonus = resource(key);
+    // Whole points: floor once, after the bonuses (p.255 "1/5 CHA - 2 + 1/10 poziomu").
+    const max = floorNonNegative(base + bonus.total);
+    classResources[key] = { formula, base, max, bonus };
+  }
 
   return {
     classId: inputs.classId,
@@ -658,12 +896,8 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         ),
         bonus: healthBonus,
       },
-      energy: {
-        max: floorNonNegative(
-          calculateMaxEnergy(total("SPT"), inputs.level) + energyBonus.total,
-        ),
-        bonus: energyBonus,
-      },
+      ...(energy ? { energy } : {}),
+      ...(rage ? { rage } : {}),
       stamina: {
         max: floorNonNegative(
           calculateMaxStamina(
@@ -686,21 +920,11 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         ),
         bonus: resource("destinyPoints"),
       },
-      classResource:
-        classResourceRule && classResourceBase !== undefined
-          ? {
-              name: classResourceRule.name,
-              formula: classResourceRule.formula,
-              base: classResourceBase,
-              // Whole points: floor once, after the bonuses (p.255 "1/5 CHA - 2 + 1/10 poziomu").
-              max: floorNonNegative(
-                classResourceBase + classResourceBonus.total,
-              ),
-              bonus: classResourceBonus,
-            }
-          : { bonus: classResourceBonus },
+      ...classResources,
     },
     armorBonus,
+    derivedStats,
+    resistanceBonus,
     points: Object.fromEntries(
       POINTS_BONUS_KEYS.map((key) => [key, points[key] ?? emptyBreakdown()]),
     ) as Record<PointsBonusKey, Breakdown>,
@@ -716,6 +940,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     schoolMaxCircle,
     lostSchools,
     schoolCircles,
+    abilityChance,
     schoolChance,
     alchemyFreeRecipeSlots,
     movement: {
@@ -731,6 +956,15 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       ...ridingSkillModifiers.map(({ id, label }) => [`modifier:${id}`, label]),
     ]),
     legacyGrants,
+    quests: Object.fromEntries(
+      [...walked.reachedIds].filter(isQuest).map((id) => {
+        const quest = questState(id, inputs, { characteristics, abilities });
+        const waits = walked.pendingChoices.some((key) =>
+          key.startsWith(`${id}/`),
+        );
+        return [id, waits ? { ...quest, rewardWaits: true } : quest];
+      }),
+    ),
     unresolvedChoices,
     pendingChoices: handbookSkills.pendingChoices,
   };

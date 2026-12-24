@@ -46,7 +46,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Jasnowidzenie",
           page: 138,
-          text: "na początku sesji wykonujesz 3 rzuty d100. Rzuty te mogą odpowiadać akcjom z przyszłości. Gdy istota którą widzisz wykonuje test, którego jesteś świadomy, możesz podmienić wynik rzutu z jedną z wyrzuconych przez Ciebie kości. Możesz zamienić rzuty swoje, sojusznika lub wroga. Podmiana następuje po ujawnieniu efektu rzutu [np. trafienie, trafienie kryt., niepowodzenie itp.]. Rzut sprzed zamiany uważany jest za alternatywną przyszłość, która się nie wydarzyła. Zamiany można użyć 1 raz na turę (obecnej istoty)",
+          text: "na początku sesji wykonujesz 3 rzuty d100. Rzuty te mogą odpowiadać akcjom z przyszłości. Gdy istota którą widzisz wykonuje test, którego jesteś świadomy, możesz podmienić wynik rzutu z jedną z wyrzuconych przez Ciebie kości.\n\nMożesz zamienić rzuty swoje, sojusznika lub wroga. Podmiana następuje po ujawnieniu efektu rzutu [np. trafienie, trafienie kryt., niepowodzenie itp.]. Rzut sprzed zamiany uważany jest za alternatywną przyszłość, która się nie wydarzyła. Zamiany można użyć 1 raz na turę (obecnej istoty)",
           fields: {
             Odnowienie: "raz na turę",
           },
@@ -67,6 +67,13 @@ const data: PathFile = {
           text: "kiedy osiągniesz 40 SPT, zyskujesz 1 dodatkowy [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]].",
           classPathId: "classPath:szaman:prorok",
           level: 1,
+          grants: [
+            {
+              kind: "destinyPoints",
+              amount: 0,
+              per: { of: "SPT", every: 40, max: 1 },
+            },
+          ],
         },
         {
           id: "pathOption:szaman:prorok:1:zaufany",
@@ -76,6 +83,14 @@ const data: PathFile = {
           text: "twoja Charyzma rośnie o 5+1/5 SPT.",
           classPathId: "classPath:szaman:prorok",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 5,
+              per: { of: "SPT", every: 5 },
+            },
+          ],
         },
       ],
     },
@@ -161,7 +176,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Pytanie do Duchów",
           page: 138,
-          text: "możesz pogrążyć się w rytuale, by zapytać siły wyższe o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Duchy nie są wszechwiedzące, są tajemnice ukryte nawet przed nimi. Przeprowadzenie rytuału zajmuje 30 minut. Możesz przeprowadzić 1 rytuał dziennie.",
+          text: "możesz pogrążyć się w rytuale, by zapytać siły wyższe o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Duchy nie są wszechwiedzące, są tajemnice ukryte nawet przed nimi.\n\nPrzeprowadzenie rytuału zajmuje 30 minut. Możesz przeprowadzić 1 rytuał dziennie.",
           classPathId: "classPath:szaman:prorok",
           level: 4,
         },

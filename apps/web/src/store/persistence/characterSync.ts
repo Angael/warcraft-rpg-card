@@ -13,6 +13,8 @@
  * recoverable. `meta.savedAt` orders the writes.
  * In the cloud the API also refuses (409) a save older in format than the
  * stored one; the player is then told to refresh the tab.
+ * Identity: the open character's cloud slug is picked once, at its first cloud save, and kept here (and in
+ * characterOwnerStore) whatever the character is renamed to; it is never derived from the name.
  * Keep out: HTTP details (cloudCharacterRepository) and character mutation logic.
  */
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
@@ -30,7 +32,12 @@ import {
   type CharacterOwner,
   useCharacterOwnerStore,
 } from "@/store/characterOwnerStore";
-import { nameToSlug, saveCharacter } from "@/store/cloudCharacterRepository";
+import {
+  type SaveResult,
+  createCharacter,
+  fetchCharactersForUser,
+  saveCharacter,
+} from "@/store/cloudCharacterRepository";
 import type { Character } from "@/types/character";
 import { showToast } from "@/ui";
 import debounce from "debounce";
@@ -43,6 +50,20 @@ const IS_DEV_MODE = import.meta.env.DEV;
  * is still in flight.
  */
 let cloudLoadInProgress = false;
+let gmRev = 0;
+const cloudLoadListeners = new Set<() => void>();
+
+export const isCloudLoadInProgress = () => cloudLoadInProgress;
+export const subscribeCloudLoad = (listener: () => void) => {
+  cloudLoadListeners.add(listener);
+  return () => {
+    cloudLoadListeners.delete(listener);
+  };
+};
+export const getGmRevision = () => gmRev;
+export const setGmRevision = (rev: number) => {
+  gmRev = rev;
+};
 
 /** Id of the signed-in user (set by useAuthStore before it swaps the character); null = local saves. */
 let cloudUserId: string | null = null;
@@ -53,6 +74,26 @@ export const setCloudUserId = (userId: string | null) => {
 
 const currentOwner = () => useCharacterOwnerStore.getState().owner;
 
+/**
+ * The cloud save of the open character. A new object per opened character, captured with every queued save, so
+ * a slug picked by the first save of one character never goes to another. `slug` is null until that first save.
+ */
+interface CloudIdentity {
+  slug: string | null;
+}
+let identity: CloudIdentity = { slug: null };
+
+/** The open character's cloud slug (null: not in the cloud yet). Its id: never derive it from the name. */
+export const openCloudSlug = () => identity.slug;
+
+const setIdentity = (slug: string | null, owner: CharacterOwner | null) => {
+  identity = { slug };
+  useCharacterOwnerStore.setState({ owner, slug });
+};
+
+/** A signed-in user switch drops the open character's identity with it. */
+export const resetCloudIdentity = () => setIdentity(null, null);
+
 const shouldUseLocalStorage = (): boolean => cloudUserId === null;
 
 /**
@@ -62,15 +103,25 @@ const shouldUseLocalStorage = (): boolean => cloudUserId === null;
 let migratedCloudWriteBack: {
   character: Character;
   owner: CharacterOwner | null;
+  identity: CloudIdentity;
+  gmRev: number;
 } | null = null;
 
 export const setCloudLoadInProgress = (value: boolean) => {
   // Save the pending edit of the character being replaced first (into its own owner's account).
   if (value) debouncedSaveToCloud.flush();
+  const changed = cloudLoadInProgress !== value;
   cloudLoadInProgress = value;
   const pending = migratedCloudWriteBack;
   migratedCloudWriteBack = null;
-  if (!value && pending) saveToCloud(pending.character, pending.owner);
+  if (!value && pending)
+    saveToCloud(
+      pending.character,
+      pending.owner,
+      pending.identity,
+      pending.gmRev,
+    );
+  if (changed) for (const listener of cloudLoadListeners) listener();
 };
 
 const saveToStorage = (character: Character) => {
@@ -92,12 +143,13 @@ const LAST_CLOUD_CHARACTER_KEY = "wow-rpg-last-cloud-character";
 const trackActiveCloudCharacter = (
   character: Character,
   owner: CharacterOwner | null,
+  slug: string | null,
 ) => {
   const uid = cloudUserId;
   if (!uid) return;
   try {
-    if (character.isCreated) {
-      const slug = nameToSlug(character.name || "unnamed");
+    // Not in the cloud yet (its first save remembers it) or still in the wizard: nothing to reopen.
+    if (character.isCreated && slug) {
       globalThis.sessionStorage?.setItem(
         LAST_CLOUD_CHARACTER_KEY,
         JSON.stringify({ uid, slug, owner }),
@@ -141,29 +193,57 @@ export const forgetLastCloudCharacter = () => {
 
 /** Settles when every cloud save started so far has; true when the latest one succeeded. */
 let cloudSaves: Promise<boolean> = Promise.resolve(true);
+let cloudSavePending = false;
 
-/** `owner` is captured when the save is queued, so a debounced save never lands in a different account. */
+/**
+ * `owner` and `target` (the character's cloud identity) are captured when the save is queued, so a debounced
+ * save never lands in a different account or on another character. The first save of a character not in the
+ * cloud yet picks its slug (createCharacter) and keeps it in `target`; later saves, renamed or not, go there.
+ * A character still in the wizard is not saved to the cloud.
+ */
 const saveToCloud = (
   character: Character,
   owner: CharacterOwner | null,
+  target: CloudIdentity,
+  revision: number,
 ): void => {
   const userId = cloudUserId;
   if (!userId) return;
-  trackActiveCloudCharacter(character, owner);
+  trackActiveCloudCharacter(character, owner, target.slug);
   if (cloudLoadInProgress) return;
-  const slug = nameToSlug(character.name || "unnamed");
+  if (!target.slug && !character.isCreated) return;
   const envelope = toPersistedCharacter(character);
-  const previousSaves = cloudSaves;
-  const save = saveCharacter(
-    slug,
-    envelope as unknown as Record<string, unknown>,
-    owner?.id,
-  );
-  cloudSaves = Promise.all([save, previousSaves]).then(
-    ([result]) => result === "saved",
-  );
+  const withRevision = {
+    ...envelope,
+    meta: {
+      ...envelope.meta,
+      ...(revision > 0 ? { gmRev: revision } : {}),
+    },
+  };
+  let slug = target.slug;
+  const send = async (): Promise<SaveResult> => {
+    // An earlier queued save may have created it meanwhile.
+    slug = target.slug;
+    if (slug) return saveCharacter(slug, withRevision, owner?.id);
+    const created = await createCharacter(character.name, withRevision);
+    if (created.slug) {
+      slug = target.slug = created.slug;
+      if (identity === target) {
+        useCharacterOwnerStore.setState({ slug });
+        trackActiveCloudCharacter(character, owner, slug);
+      }
+      void fetchCharactersForUser(userId);
+    }
+    return created.result;
+  };
+  // Send older snapshots first, even when a load or an explicit flush starts a save.
+  const save = cloudSavePending ? cloudSaves.then(send) : send();
+  cloudSavePending = true;
+  const settled = save.then((result) => result === "saved");
+  cloudSaves = settled;
   void save.then((result) => {
-    if (result === "saved") {
+    if (cloudSaves === settled) cloudSavePending = false;
+    if (result === "saved" && slug) {
       // The mirror belongs to the document's account (another player's, for an admin).
       writeCloudMirror(owner?.id ?? userId, slug, envelope);
       return;
@@ -189,8 +269,13 @@ const saveToCloud = (
 };
 
 const debouncedSaveToCloud = debounce(
-  (character: Character, owner: CharacterOwner | null) => {
-    saveToCloud(character, owner);
+  (
+    character: Character,
+    owner: CharacterOwner | null,
+    target: CloudIdentity,
+    revision: number,
+  ) => {
+    saveToCloud(character, owner, target, revision);
   },
   6_000,
 );
@@ -211,11 +296,28 @@ export const flushCloudSaves = (): Promise<boolean> => {
   ]);
 };
 
+/** While others watch the character (a campaign), an edit reaches the cloud this soon, not after the debounce. */
+const LIVE_SAVE_MS = 1_000;
+let liveSync = false;
+let liveSave: ReturnType<typeof setTimeout> | null = null;
+
+export const setLiveCharacterSync = (value: boolean) => {
+  liveSync = value;
+};
+
 export const queueCharacterSync = (character: Character) => {
   if (!cloudUserId || cloudLoadInProgress) {
     return;
   }
-  debouncedSaveToCloud(character, currentOwner());
+  debouncedSaveToCloud(character, currentOwner(), identity, gmRev);
+  if (!liveSync) return;
+  liveSave ??= setTimeout(() => {
+    // One save at a time, so a slow older one cannot land after a newer one.
+    void cloudSaves.then(() => {
+      liveSave = null;
+      debouncedSaveToCloud.flush();
+    });
+  }, LIVE_SAVE_MS);
 };
 
 export const syncCharacterImmediately = (
@@ -223,22 +325,40 @@ export const syncCharacterImmediately = (
   options?: {
     syncCloud?: boolean;
     migrated?: boolean;
+    gmRev?: number;
     owner?: CharacterOwner | null;
+    /** The cloud save it was opened from; none = a new character (wizard, reset, file import). */
+    slug?: string | null;
   },
 ) => {
-  // A pending edit of the previous character still saves into its own account (owner captured at queue time).
+  // A pending edit of the previous character still saves into its own account and save (captured at queue time).
   debouncedSaveToCloud.flush();
+  gmRev = options?.gmRev ?? 0;
   const owner = options?.owner ?? null;
-  useCharacterOwnerStore.setState({ owner });
-  trackActiveCloudCharacter(character, owner);
+  setIdentity(options?.slug ?? null, owner);
+  trackActiveCloudCharacter(character, owner, identity.slug);
   if (options?.migrated && cloudLoadInProgress) {
-    migratedCloudWriteBack = { character, owner };
+    migratedCloudWriteBack = { character, owner, identity, gmRev };
     return;
   }
   if (options?.syncCloud) {
-    saveToCloud(character, owner);
+    saveToCloud(character, owner, identity, gmRev);
     return;
   }
+};
+
+/**
+ * Save the open character to the cloud now (its first save picks its slug) and wait. The slug, or null when it
+ * could not be saved. For flows that need it in the cloud at once (joining a campaign).
+ */
+export const saveOpenCharacterNow = async (
+  character: Character,
+): Promise<string | null> => {
+  debouncedSaveToCloud.flush();
+  const target = identity;
+  if (!target.slug) saveToCloud(character, currentOwner(), target, gmRev);
+  const saved = await cloudSaves;
+  return saved || target.slug ? target.slug : null;
 };
 
 type PersistedCharacterSlice = { character: Character };

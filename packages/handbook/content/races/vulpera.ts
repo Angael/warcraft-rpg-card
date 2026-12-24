@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 648,
       },
     ],
-    text: "### Mieszkańcy Piasków\n\nVulpera zamieszkiwali piaski Vol’dun przez pokolenia. Znani jako lud handlarzy i podróżników, Vulpera opanowali sztukę przetrwania w niegościnnym klimacie do granic możliwości. Przez setki lat koegzystowały w pokoju wraz ze współzamieszkującymi krainę Sethrakami, jednak imperialistyczne zapędy ich nowych przywódców sprawiły, że postanowili zniewolić lud lisków i wykorzystywać ich jako swoich niewolników. Vulpery o pasywnej naturze i braku scentralizowanego państwa, nie były w stanie obronić się przed agresorami.",
+    text: "### Mieszkańcy Piasków\n\nVulpera zamieszkiwali piaski Vol’dun przez pokolenia.\n\nZnani jako lud handlarzy i podróżników, Vulpera opanowali sztukę przetrwania w niegościnnym klimacie do granic możliwości. Przez setki lat koegzystowały w pokoju wraz ze współzamieszkującymi krainę Sethrakami, jednak imperialistyczne zapędy ich nowych przywódców sprawiły, że postanowili zniewolić lud lisków i wykorzystywać ich jako swoich niewolników. Vulpery o pasywnej naturze i braku scentralizowanego państwa, nie były w stanie obronić się przed agresorami.",
     fields: {
       Rozmiar: "mały [0,8-1,1 m]",
       Języki: "wspólny, zandali",
@@ -74,6 +74,7 @@ const data: RaceFile = {
       name: "Wszystko się upchnie",
       page: 49,
       text: "zwiększa Maksymalne Obciążenie o 4 j. Może przystosować swojego [[wierzchowca|keyword:wierzchowiec]], by zwiększyć jego Udźwig Sprzętu o 25%.",
+      grants: [{ kind: "derivedStat", stat: "maxLoad", amount: 4 }],
     },
     {
       id: "ability:vulpera_voldunai:mistrzowie_przetrwania",

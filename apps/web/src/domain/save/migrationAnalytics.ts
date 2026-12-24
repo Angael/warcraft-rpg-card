@@ -1,3 +1,9 @@
+import { analytics } from "@/analytics";
+import type { Character } from "@/types/character";
+import type {
+  MigrationReportItem,
+  MigrationReportKind,
+} from "@/types/saveMigration";
 /**
  * Why: tell the owner's analytics that a v1 save was migrated (#35), with
  * the number of report items per kind, so missed GM rulings or unexpected
@@ -6,12 +12,7 @@
  * Keep out: save text. Only counts, schema versions, level, class and path
  * (known ids only, through ./analyticsSafe.ts) are sent.
  */
-import { analytics } from "@/analytics";
-import type { Character } from "@/types/character";
-import type {
-  MigrationReportItem,
-  MigrationReportKind,
-} from "@/types/saveMigration";
+import { toKnownId, toSafeCount } from "./analyticsSafe";
 
 /** Report item counts per kind (analytics and the notice). */
 const countReportKinds = (
@@ -26,7 +27,6 @@ export const trackSaveMigration = async (
   character: Character,
   source: "local" | "cloud" | "file",
 ) => {
-  const { toKnownId, toSafeCount } = await import("./analyticsSafe");
   const counts = countReportKinds(character.migration?.report ?? []);
   analytics.track("save_migrated", {
     from_version: 1,

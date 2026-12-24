@@ -1,14 +1,16 @@
-// Keeps the explained results equal to the numbers the sheet shows (lib/calculations, engine).
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
 import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
+import {
+  characterChargeDamage,
+  characterCourage,
+  characterMaxLoad,
+} from "@/domain/character/combatSummary";
+import { createGear } from "@/domain/character/gear";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import {
-  calculateChargeDamageBonus,
-  calculateCourage,
   calculateCriticalHitChance,
-  calculateEncumbrance,
   calculateShotRange,
   calculateThrowRange,
   calculateThrownWeaponRange,
@@ -23,9 +25,8 @@ const expectSameNumbers = (character: Character) => {
   useCharacterStore.setState({ character });
   const store = useCharacterStore.getState();
   const derived = deriveCharacter(store.character);
-  const { STR, STA, AGY, PER, SPT } = derived.characteristics;
+  const { STR, PER } = derived.characteristics;
   const athletics = getSkillRankByKey(derived.skillRanks, "skill:atletyka");
-  const { size } = character.physicalAttributes;
   const explained = statBreakdowns(store.character, derived);
   const results = Object.fromEntries(
     Object.entries(explained).map(([key, { result }]) => [key, result]),
@@ -33,7 +34,7 @@ const expectSameNumbers = (character: Character) => {
   const expected = {
     armor: store.getTotalArmor(),
     speed: store.getSpeed(),
-    courage: calculateCourage(character.experience.level, SPT.total),
+    courage: characterCourage(store.character),
     parry: store.getSkillChance("skill:parada"),
     dodge: store.getSkillChance("skill:unik"),
     focus: store.getSkillChance("skill:koncentracja"),
@@ -44,14 +45,11 @@ const expectSameNumbers = (character: Character) => {
     shotRange: calculateShotRange(PER.total),
     throwRange: calculateThrowRange(STR.total, athletics),
     thrownWeaponRange: calculateThrownWeaponRange(STR.total),
-    chargeDamage: calculateChargeDamageBonus(AGY.total, athletics),
-    criticalChance: calculateCriticalHitChance(PER.total),
-    load: calculateEncumbrance(
-      STR.total,
-      STA.total,
-      size === "Mały" || size === "Duży" ? size : "Średni",
-      athletics,
-    ),
+    chargeDamage: characterChargeDamage(store.character),
+    criticalChance:
+      calculateCriticalHitChance(PER.total) +
+      derived.derivedStats.criticalChance.bonus.total,
+    load: characterMaxLoad(store.character),
   };
   expect(results).toMatchObject(
     Object.fromEntries(
@@ -102,4 +100,20 @@ describe("statBreakdowns", () => {
     expect(results.improvisedOneHanded).toBe("1d6 + 1");
     expect(results.improvisedTwoHanded).toBe("1d10 + 2");
   });
+});
+
+it("includes active weapon effects in speed and critical chance breakdowns", () => {
+  const character = createDefaultCharacter();
+  const before = expectSameNumbers(structuredClone(character));
+  const notes = "+10 do szansy na trafienie krytyczne\n+2 do „Szybkości”";
+  character.gear = [
+    createGear({
+      name: "Relikt",
+      notes,
+      enabledBonuses: [0, notes.indexOf("+2")],
+    }),
+  ];
+  const after = expectSameNumbers(character);
+  expect(Number(after.criticalChance)).toBe(Number(before.criticalChance) + 10);
+  expect(Number(after.speed)).toBe(Number(before.speed) + 2);
 });

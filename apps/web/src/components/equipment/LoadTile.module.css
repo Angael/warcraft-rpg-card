@@ -23,6 +23,9 @@
 [data-part] {
   background: var(--tone-accent);
 }
+[data-part="armor"] {
+  background: var(--tone-info);
+}
 [data-part="notes"] {
   background: color-mix(in srgb, var(--accent-9) 55%, #2a1200);
 }

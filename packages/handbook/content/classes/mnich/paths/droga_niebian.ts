@@ -162,6 +162,21 @@ const data: PathFile = {
           text: "zyskujesz +3 PU do wydania na umiejętności podstawowe. Za każdy posiadany poziom umiejętności „Mistycyzm”, otrzymujesz +1 maksymalnej Energii. Za każdy poziom umiejętności „Wiedza o Świecie” posiadany przez postać, otrzymuje ona +1 Kondycji.",
           classPathId: "classPath:mnich:droga_niebian",
           level: 9,
+          grants: [
+            { kind: "points", pool: "freeBasicPu", amount: 3 },
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 0,
+              per: { of: "skill:mistycyzm", every: 1 },
+            },
+            {
+              kind: "resourceMax",
+              resource: "stamina",
+              amount: 0,
+              per: { of: "skill:wiedza_o_swiecie", every: 1 },
+            },
+          ],
         },
         {
           id: "pathOption:mnich:droga_niebian:9:dar_wszystkich_niebian",
@@ -249,7 +264,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Cykl Niebios",
           page: 121,
-          text: "kiedy wykonujesz atak wzmocniony „Dotykiem Niebios”, kolejny atak wzmocniony „Dotykiem Niebios” (maksymalnie w ciągu minuty) ma podwojone wartości liczbowe tego efektu (np. bonus do traf. kryt. rośnie do +20%, a fala ze „Skrzydła Żurawia” ma wartość 2d6+2). Kolejne efekty stanowią trzykrotność, a następnie czterokrotność wartości bazowych. Powtórzenie jakiegokolwiek ze stanów resetuje efekt tej zdolności.",
+          text: "kiedy wykonujesz atak wzmocniony „Dotykiem Niebios”, kolejny atak wzmocniony „Dotykiem Niebios” (maksymalnie w ciągu minuty) ma podwojone wartości liczbowe tego efektu (np. bonus do traf. kryt. rośnie do +20%, a fala ze „Skrzydła Żurawia” ma wartość 2d6+2).\n\nKolejne efekty stanowią trzykrotność, a następnie czterokrotność wartości bazowych. Powtórzenie jakiegokolwiek ze stanów resetuje efekt tej zdolności.",
           classPathId: "classPath:mnich:droga_niebian",
           level: 19,
         },

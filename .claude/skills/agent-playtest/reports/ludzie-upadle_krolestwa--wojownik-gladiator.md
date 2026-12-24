@@ -19,9 +19,11 @@ Buildy, wszystkie utworzone w kreatorze na zalecanym podziale cech:
 - **Dalinar na 10 poziomie:** jak wyżej do 10 poziomu, plus Blok tarczą i Walka oburącz. Nim rozegrano walkę.
 - **Wariant:** Niewolnik zmieniony na Awanturnika, Miecze, Wielkie Ostrze, Bohaterski Wizerunek (potem Straszliwy okrzyk), Specjalizacja: Protekcja, dodatkowy Gniew i +4 CHA, Utrzymanie Pozycji, Rozbicie Czaszki, Ostrze Gniewu, Drugi oddech.
 
+**Po poprawkach (2026-12-24):** Triumf ma własny zasób obok dowolnej liczby zasobów gracza, a stałe premie z pasywnych zdolności wchodzą do statystyk. Blok i „Specjalizacja: Tarcze” dalej liczy gracz; karta oznacza je teraz „liczysz samodzielnie”.
+
 ## Uwagi
 
-### [open] Własny dodatkowy zasób usuwa Triumf
+### [fixed] Własny dodatkowy zasób usuwa Triumf
 
 - **Typ i waga:** błąd, wysoka
 - **Gdzie:** Zasoby › ołówek „Bonusy od MG i dodatkowy zasób” (`GmBonusDialog.tsx`), każdy wojownik
@@ -37,7 +39,7 @@ Buildy, wszystkie utworzone w kreatorze na zalecanym podziale cech:
 - **Źródło:** „jeśli korzystasz z tarczy, jej szansa na blok rośnie o 5, a twój Pancerz o 1” (s. 59); „o ile nie przekraczają one (15+poziom blokującego) punktów” (s. 9)
 - **Jak odtworzyć:** wojownik z tarczą, 7 poziom, wybierz specjalizację, porównaj Statystyki przed i po.
 
-### [open] „Bohaterski Wizerunek” nie podnosi cech
+### [fixed] „Bohaterski Wizerunek” nie podnosi cech
 
 - **Typ i waga:** błąd, wysoka dla każdego, kto weźmie ten talent
 - **Gdzie:** `talent:wojownik:5:bohaterski_wizerunek`, talent bez `grants`
@@ -45,7 +47,7 @@ Buildy, wszystkie utworzone w kreatorze na zalecanym podziale cech:
 - **Źródło:** „zwiększa wszystkie Cechy o 2+1/5 poziomu oraz zapewnia +0,5 Pancerza, jeśli postać nie nosi elementu pancerza na Głowie” (s. 260). Nie jest jasne, czy warunek hełmu dotyczy też cech, ale tu głowa była pusta, więc premia należy się w obu odczytaniach.
 - **Jak odtworzyć:** wojownik na 5 poziomie bez hełmu, wybierz talent, otwórz Statystyki.
 
-### [open] Premie do obrażeń szarży nie są doliczane
+### [fixed] Premie do obrażeń szarży nie są doliczane
 
 - **Typ i waga:** błąd, średnia
 - **Gdzie:** tryb walki › Szarża › „Bonus obrażeń”; `ability:orez:prawdziwa_szarza`, `ability:protekcja:pancerna_szarza`
@@ -53,7 +55,7 @@ Buildy, wszystkie utworzone w kreatorze na zalecanym podziale cech:
 - **Źródło:** „Szarża zadaje obrażenia zwiększone o 1” (s. 255); „Akcja »Szarża« zadaje dodatkowo 1/20 STA obrażeń” (s. 259). Bez warunków.
 - **Jak odtworzyć:** kup Prawdziwą Szarżę, otwórz tryb walki.
 
-### [open] „Wiara w mięśnie” nie zmienia Odwagi
+### [fixed] „Wiara w mięśnie” nie zmienia Odwagi
 
 - **Typ i waga:** błąd, średnia (1 PU za premię, której nie widać)
 - **Gdzie:** `ability:protekcja:wiara_w_miesnie`, Obrona › Odwaga
@@ -61,7 +63,7 @@ Buildy, wszystkie utworzone w kreatorze na zalecanym podziale cech:
 - **Źródło:** „może zastąpić swoją Żywotnością (STA) wartość Ducha (SPT) we wzorze na Odwagę. Zwiększa szansę na zdanie testów na Odwagę o +5” (s. 258)
 - **Jak odtworzyć:** kup zdolność, sprawdź Odwagę i jej dymek.
 
-### [open] „Straszliwy okrzyk” nie podaje kosztu 2 Triumfu
+### [fixed] „Straszliwy okrzyk” nie podaje kosztu 2 Triumfu
 
 - **Typ i waga:** dane podręcznika, średnia
 - **Gdzie:** `talent:wojownik:5:straszliwy_okrzyk` w `packages/handbook/content/classes/wojownik.ts`
@@ -69,7 +71,7 @@ Buildy, wszystkie utworzone w kreatorze na zalecanym podziale cech:
 - **Źródło:** „(Typ: okrzyk. Czas rzucania: darmowe. Koszt: 2 Triumfu. Zasięg: 3+1/20 CHA, Szansa: pewne.)” (s. 260)
 - **Jak odtworzyć:** wybierz talent na 5 poziomie, otwórz tryb walki.
 
-### [open] Startowy topór nie mówi o krwawieniu
+### [fixed] Startowy topór nie mówi o krwawieniu
 
 - **Typ i waga:** brak funkcji, średnia
 - **Gdzie:** Ekwipunek i Uzbrojenie w trybie walki; zestaw startowy
@@ -93,7 +95,7 @@ Buildy, wszystkie utworzone w kreatorze na zalecanym podziale cech:
 - **Źródło:** „zwiększa Siłę (STR) o 4. Rozpoczynasz z umiejętnością »Parada (2)«” (s. 59)
 - **Jak odtworzyć:** kreator → Wojownik → Gladiator.
 
-### [open] Edytor zdolności zaniża szansę przed zakupem
+### [fixed] Edytor zdolności zaniża szansę przed zakupem
 
 - **Typ i waga:** błąd, niska
 - **Gdzie:** Zdolności › Edytuj, zdolności jeszcze nieposiadane, po talencie z 10 poziomu
@@ -101,15 +103,16 @@ Buildy, wszystkie utworzone w kreatorze na zalecanym podziale cech:
 - **Źródło:** „Zwiększa szansę na sukces wszystkich zdolności typu Oręża o 5” (s. 260)
 - **Jak odtworzyć:** weź Specjalizację: Oręż, otwórz Egzekucję w edytorze, zapisz szansę, kup, porównaj.
 
-### [open] Gniew nie startuje od zera i nie zeruje się po walce
+### [fixed] Gniew nie startuje od zera i nie zeruje się po walce
 
+- **Po poprawce:** nowa postać zaczyna z Gniewem 0, a w walce prowadzonej w kampanii aplikacja dodaje punkty startowe i zeruje Gniew po walce (#111). Poza kampanią tryb walki nie rusza zasobów i robi to gracz.
 - **Typ i waga:** brak funkcji (część w #86/#111), niska
 - **Gdzie:** panel Zasoby; opcja 11 poziomu „Zaczynasz każdą walkę z 1 dodatkowym punktem Gniewu”; `talent:wojownik:15:zapas_gniewu`
 - **Jest / powinno być:** nowa postać ma Gniew 8/8, powinna mieć 0. „Reset” ustawia już 0, więc kreator i reset sobie przeczą. Wyjście z trybu walki zostawia Gniew bez zmian, a wejście nie dodaje 1 ani 3 punktów startowych.
 - **Źródło:** „Poza walką Gniew zawsze wynosi 0” (s. 252); „rozpoczynasz walkę z trzema punktami Gniewu” (s. 260)
 - **Jak odtworzyć:** utwórz wojownika i spójrz na Zasoby.
 
-### [open] Podgląd 11 poziomu mówi „1 z 4”, a wybiera się 2
+### [fixed] Podgląd 11 poziomu mówi „1 z 4”, a wybiera się 2
 
 - **Typ i waga:** błąd, niska
 - **Gdzie:** Klasa › Decyzje ścieżki, zablokowany poziom 11; `teaser()` w `classTab/pathLevelStep.tsx` ma na stałe „1 z”
@@ -125,7 +128,7 @@ Buildy, wszystkie utworzone w kreatorze na zalecanym podziale cech:
 - **Źródło:** „5 Gniewu (broń dwuręczna)/ 3 Gniewu (broń jednoręczna)” (s. 253)
 - **Jak odtworzyć:** kup zdolność, otwórz tryb walki.
 
-### [open] „Kulturystyka” nie zwiększa obciążenia
+### [fixed] „Kulturystyka” nie zwiększa obciążenia
 
 - **Typ i waga:** brak funkcji, niska
 - **Gdzie:** `ability:furia:kulturystyka`, Ekwipunek › Obciążenie

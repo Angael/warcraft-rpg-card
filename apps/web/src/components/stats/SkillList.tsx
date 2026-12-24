@@ -3,9 +3,12 @@
  * against. Every row looks the same; only the pips tell how far a skill is trained. A row opens the skill itself: its ladder of ranks
  * (what each gives and costs; pressing one buys or returns it) and how the chance adds up.
  * Use in: StatsTab, BattleTab (`showEffects`: rank effects under the name, as reminders in a fight).
+ * `SkillRows` is the same list to read only, for any character (PartySheetDialog).
  * Keep out: skill maths (domain/engine/skills.ts).
  */
+import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { SkillBonusBreakdown } from "@/components/shared/skillBreakdown";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { DerivedSkill } from "@/domain/engine/derive";
 import {
   ADVANCED_SKILL_RANK_COSTS,
@@ -24,10 +27,12 @@ import {
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
-import { Pips, PlainButton, Popover, Text } from "@/ui";
-import { Lock } from "lucide-react";
+import type { Character } from "@/types/character";
+import { Pips, PlainButton, Popover, Text, Tooltip } from "@/ui";
+import { Info, Lock } from "lucide-react";
 import { memo } from "react";
 import s from "./SkillList.module.css";
+import ed from "./statEditor.module.css";
 
 const RANK_COSTS: Record<SkillCategory, readonly number[]> = {
   battle: BATTLE_SKILL_RANK_COSTS,
@@ -65,10 +70,6 @@ function SkillEditor({
 
   return (
     <div className={s.editor}>
-      <Text size="sm" color="secondary">
-        {reference.description}
-      </Text>
-
       <div className={s.ladderHead}>
         <span>Rangi</span>
         <span>
@@ -163,6 +164,72 @@ function SkillEditor({
   );
 }
 
+const skillValue = (skill: DerivedSkill) =>
+  skill.chances.length > 0 ? skill.chances.join(" / ") : `+${skill.bonus}`;
+
+function SkillRowBody({
+  reference,
+  skill,
+  showEffects = false,
+}: {
+  reference: SkillReference;
+  skill: DerivedSkill;
+  showEffects?: boolean;
+}) {
+  const effects = showEffects
+    ? getUnlockedSkillEffects(reference, skill.rank)
+    : [];
+  return (
+    <>
+      <span className={s.main}>
+        <span className={s.name}>{reference.name}</span>
+        <span className={s.meta}>
+          {skill.chances.length > 0 ? (
+            <span className={s.stat}>
+              {reference.characteristics.join(" / ")}
+            </span>
+          ) : null}
+          <Pips
+            label="Ranga"
+            value={skill.rank}
+            max={maxRankOf(reference)}
+            granted={skill.freeRank}
+            cap={skill.rankCap}
+          />
+        </span>
+      </span>
+      <span className={s.chance}>{skillValue(skill)}</span>
+      {effects.length > 0 ? (
+        <span className={s.effects}>{effects.join(" ")}</span>
+      ) : null}
+    </>
+  );
+}
+
+export function SkillRows({
+  category,
+  character,
+}: {
+  category: SkillCategory;
+  character: Character;
+}) {
+  const { skills } = deriveCharacter(character);
+  return (
+    <div className={s.list}>
+      {SKILL_REFERENCES.filter((entry) => entry.category === category).map(
+        (reference) => (
+          <div key={reference.id} className={s.row}>
+            <SkillRowBody
+              reference={reference}
+              skill={skills[reference.id] as DerivedSkill}
+            />
+          </div>
+        ),
+      )}
+    </div>
+  );
+}
+
 export const SkillList = memo(function SkillList({
   category,
   showEffects = false,
@@ -177,41 +244,34 @@ export const SkillList = memo(function SkillList({
       {SKILL_REFERENCES.filter((entry) => entry.category === category).map(
         (reference) => {
           const skill = derived.skills[reference.id] as DerivedSkill;
-          const tested = skill.chances.length > 0;
-          const value = tested ? skill.chances.join(" / ") : `+${skill.bonus}`;
-          const effects = showEffects
-            ? getUnlockedSkillEffects(reference, skill.rank)
-            : [];
           return (
             <Popover
               key={reference.id}
               width={380}
               placement="right-start"
-              title={reference.name}
-              aside={<span className={s.chance}>{value}</span>}
+              title={
+                <>
+                  {reference.name}
+                  <Tooltip
+                    content={<AbilityProse text={reference.description} />}
+                  >
+                    <PlainButton
+                      className={ed.info}
+                      aria-label={`Opis: ${reference.name}`}
+                    >
+                      <Info size={15} />
+                    </PlainButton>
+                  </Tooltip>
+                </>
+              }
+              aside={<span className={s.chance}>{skillValue(skill)}</span>}
               trigger={
                 <PlainButton className={s.row}>
-                  <span className={s.main}>
-                    <span className={s.name}>{reference.name}</span>
-                    <span className={s.meta}>
-                      {tested ? (
-                        <span className={s.stat}>
-                          {reference.characteristics.join(" / ")}
-                        </span>
-                      ) : null}
-                      <Pips
-                        label="Ranga"
-                        value={skill.rank}
-                        max={maxRankOf(reference)}
-                        granted={skill.freeRank}
-                        cap={skill.rankCap}
-                      />
-                    </span>
-                  </span>
-                  <span className={s.chance}>{value}</span>
-                  {effects.length > 0 ? (
-                    <span className={s.effects}>{effects.join(" ")}</span>
-                  ) : null}
+                  <SkillRowBody
+                    reference={reference}
+                    skill={skill}
+                    showEffects={showEffects}
+                  />
                 </PlainButton>
               }
             >

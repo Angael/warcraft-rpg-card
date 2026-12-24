@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /** Mounts wiki routes on the eager handbook data and checks what each page shows. */
 import { within } from "@testing-library/react";
-import { act } from "react";
+import { Profiler, act } from "react";
 import { type Root, createRoot } from "react-dom/client";
 import {
   MemoryRouter,
@@ -43,12 +43,19 @@ function TestWiki() {
   return <WikiRoutes />;
 }
 
-async function open(path: string) {
+async function open(path: string, onRender = () => {}) {
   await act(async () => {
     root.render(
       <MemoryRouter initialEntries={[`/wiki${path}`]}>
         <Routes>
-          <Route path="/wiki/*" element={<TestWiki />} />
+          <Route
+            path="/wiki/*"
+            element={
+              <Profiler id="wiki" onRender={onRender}>
+                <TestWiki />
+              </Profiler>
+            }
+          />
         </Routes>
       </MemoryRouter>,
     );
@@ -146,6 +153,24 @@ it.each([
     page().queryByText(/Aqir to zdecydowanie jedna z najstarszych ras/) !==
       null,
   ).toBe(isWide);
+});
+
+it("keeps an entry visible through every render when switching finder rows", async () => {
+  wide = true;
+  const titles: string[] = [];
+  await open("/rasy", () => {
+    titles.push(
+      container.querySelector("article h1, article h2")?.textContent ?? "",
+    );
+  });
+  await act(async () =>
+    page()
+      .getByRole("option", { name: /^Gnomy\b/ })
+      .click(),
+  );
+  expect(titles[0]).toBe("Aqir");
+  expect(titles.at(-1)).toBe("Gnomy");
+  expect(new Set(titles)).toEqual(new Set(["Aqir", "Gnomy"]));
 });
 
 it.each([

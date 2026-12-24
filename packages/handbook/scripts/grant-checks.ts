@@ -19,6 +19,11 @@
  */
 import {
   ABILITY_GRANT_ENTRY_KINDS,
+  ARMOR_SLOTS,
+  ARMOR_SLOT_LOCATIVE,
+  DERIVED_STATS,
+  type DerivedStat,
+  type DerivedStatGrant,
   GRANT_CHARACTERISTICS,
   GRANT_ENTRY_KINDS,
   GRANT_POINT_POOLS,
@@ -294,6 +299,16 @@ const skillGrantIssues = (
     return [`unknown grant kind ${String(kind)}`];
   if (typeof skillId !== "string" || !skills.maxRank.has(skillId))
     return [`${kind}: unknown skill ${String(skillId)}`];
+  if (kind === "skillChance" && grant.per !== undefined) {
+    const problem = scaleShapeIssue(grant);
+    if (problem) return [`skillChance ${skillId}: ${problem}`];
+    const named = clausesOf(entry).some(
+      (clause) => namesSkill(clause, skillId) && scaleStated(clause, grant),
+    );
+    return named
+      ? []
+      : [`skillChance ${skillId}: no clause in the text states its formula`];
+  }
   if (kind === "skillChance") {
     if (!positiveInt(grant.amount) || grant.amount > MAX_CHANCE_BONUS)
       return [`skillChance ${skillId}: amount must be 1..${MAX_CHANCE_BONUS}`];
@@ -818,7 +833,8 @@ const RESOURCE_WORDS: Record<string, RegExp> = {
   energy: /Energi/i,
   stamina: /Kondycj/i,
   preparationPoints: /Przygotowani/i,
-  classResource: /Triumf|Gniew|Furi|Ekscytacj/i,
+  triumph: /Triumf/i,
+  runicPower: /Mocy Runicznej/i,
 };
 
 const DECREASE = /zmniejsz|spada|traci/i;
@@ -826,7 +842,7 @@ const ONE_WORD = /dodatkow|jednorazowo|jeden|jedn[ąa]/i;
 
 /** Whether `text` states `amount` as a standalone number with the right sign. */
 export const amountIn = (text: string, amount: number): boolean => {
-  const abs = Math.abs(amount);
+  const abs = String(Math.abs(amount)).replace(".", ",");
   const re = new RegExp(
     `(^|[^0-9/.,])([+\\-−]?)\\s?${abs}(?![0-9%/]|[.,][0-9])`,
     "g",
@@ -847,7 +863,83 @@ const clausesOf = (entry: HandbookEntry): string[] =>
     stripLinks(raw).split(/[.;\n]|\s[-–]\s|\|/),
   );
 const atomsOf = (clause: string): string[] =>
-  clause.split(/,|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
+  clause.split(/,(?!\d|\s+wybran)|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
+
+const DERIVED_STAT_WORDS: Record<DerivedStat, RegExp> = {
+  criticalChance: /krytyczn/i,
+  courage: /Odwa[gd]/i,
+  chargeDamage: /Szarż/i,
+  maxLoad: /Obciążeni/i,
+  magicSkills: /\bUM\b|Umiejętnoś\w* Magiczn/,
+};
+
+/** Every word of the skill's id is in the text, inflected or not. */
+const namesSkill = (text: string, skillId: string): boolean => {
+  const words = wordsOf(text);
+  return wordsOf(skillId.slice("skill:".length).replaceAll("_", " ")).every(
+    (part) => words.some((word) => sameWord(word, part)),
+  );
+};
+
+const SCALE_WORDS: Record<string, RegExp> = {
+  ...STAT_WORDS,
+  level: /poziom/i,
+  madness: /Szaleństw/i,
+  criticalChance: /krytyczn/i,
+  movement: /Ruchu/i,
+  basicSkillsAt3: /podstawow\S* podniesion\S* na poziom 3/i,
+  basicSkillsAt5: /podstawow\S* rozwinięt\S* na poziom 5/i,
+};
+
+export const scaleShapeIssue = (
+  grant: Record<string, unknown>,
+): string | undefined => {
+  const { per, amount } = grant;
+  if (!isObject(per)) return "per must be an object";
+  if (!Number.isInteger(amount) || Math.abs(Number(amount)) > MAX_STAT_AMOUNT)
+    return "amount must be an integer";
+  const { of, every, times, max } = per;
+  if (
+    typeof of !== "string" ||
+    !(Object.hasOwn(SCALE_WORDS, of) || /^skill:[a-z0-9_]+$/.test(of))
+  )
+    return `per: unknown source ${String(of)}`;
+  if (!positiveInt(every)) return "per: every must be a positive integer";
+  for (const value of [times, max])
+    if (value !== undefined && !positiveInt(value))
+      return "per: times and max must be positive integers";
+  return undefined;
+};
+
+/** Whether a clause states a growing bonus: its printed formula, or each of its numbers beside what is counted. */
+const scaleStated = (
+  clause: string,
+  grant: Record<string, unknown>,
+): boolean => {
+  const { of, every, times, max } = grant.per as {
+    of: string;
+    every: number;
+    times?: number;
+    max?: number;
+  };
+  const amount = Number(grant.amount);
+  const names = SCALE_WORDS[of];
+  if (names && times === undefined && max === undefined && every > 1) {
+    const start = amount ? `(^|[^0-9])${amount}\\s*\\+\\s*` : "(^|[^0-9]\\+?)";
+    const formula = new RegExp(
+      `${start}1/${every}\\s+(?:\\S+\\s+){0,2}?\\(?(${names.source})`,
+      names.flags,
+    );
+    if (formula.test(clause)) return true;
+  }
+  return (
+    (names ? names.test(clause) : namesSkill(clause, of)) &&
+    [amount, every === 1 ? 0 : every, times === 1 ? 0 : (times ?? 0)].every(
+      (value) =>
+        !value || new RegExp(`(^|[^0-9])${value}([^0-9]|$)`).test(clause),
+    )
+  );
+};
 
 /**
  * Whether the entry's text states a numeric grant: an atom of a clause (a comma, "lub", "i"
@@ -879,6 +971,9 @@ export const statStated = (
     case "speed":
       names = /Szybkoś/i;
       break;
+    case "derivedStat":
+      names = DERIVED_STAT_WORDS[grant.stat as DerivedStat] ?? /$^/;
+      break;
     case "abilityPoints":
       names = /\bPU\b/;
       break;
@@ -898,10 +993,23 @@ export const statStated = (
     default:
       return false;
   }
-  const states = (text: string) =>
-    names.test(text) &&
-    (amountIn(text, amount) ||
-      (allowOneWord && amount === 1 && ONE_WORD.test(text)));
+  if (grant.per !== undefined)
+    return clausesOf(entry).some(
+      (clause) =>
+        (names.test(clause) ||
+          (grant.kind === "characteristic" && ALL_STATS.test(clause))) &&
+        scaleStated(clause, grant),
+    );
+  const states = (raw: string) => {
+    // "o 3%" is the whole number here, not a share of something.
+    const text =
+      grant.kind === "derivedStat" ? raw.replace(/(\d)\s?%/g, "$1") : raw;
+    return (
+      names.test(text) &&
+      (amountIn(text, amount) ||
+        (allowOneWord && amount === 1 && ONE_WORD.test(text)))
+    );
+  };
   return clausesOf(entry).some((clause) => {
     if (atomsOf(clause).some(states)) return true;
     if (
@@ -922,6 +1030,35 @@ export const statStated = (
   });
 };
 
+/** "może zastąpić swoją Żywotnością (STA) wartość Ducha (SPT) we wzorze": both are named in one clause. */
+const useHigherOfProblem = (
+  entry: HandbookEntry,
+  grant: Record<string, unknown>,
+): string | undefined => {
+  const { useHigherOf, stat, per } = grant as unknown as DerivedStatGrant;
+  if (
+    stat === "chargeDamage" &&
+    per &&
+    (!GRANT_CHARACTERISTICS.includes(per.of) ||
+      per.times !== undefined ||
+      per.max !== undefined)
+  )
+    return "charge damage requires a characteristic divided by every";
+  if (
+    useHigherOf &&
+    (stat !== "courage" ||
+      useHigherOf.from !== "SPT" ||
+      !GRANT_CHARACTERISTICS.includes(useHigherOf.to))
+  )
+    return "only courage can replace SPT";
+  return !useHigherOf ||
+    clausesOf(entry).some((text) =>
+      [useHigherOf.from, useHigherOf.to].every((name) => text.includes(name)),
+    )
+    ? undefined
+    : "no clause in the text states the swap";
+};
+
 const MAX_STAT_AMOUNT = 50;
 const nonZeroInt = (value: unknown): value is number =>
   Number.isInteger(value) &&
@@ -934,8 +1071,18 @@ export const statGrantIssues = (
   entry: HandbookEntry,
 ): string[] => {
   const kind = String(grant.kind);
+  if (kind === "derivedStat") {
+    const problem = useHigherOfProblem(entry, grant);
+    if (problem) return [`${kind} ${JSON.stringify(grant)}: ${problem}`];
+  }
   const label = `${kind} ${JSON.stringify({ ...grant, kind: undefined })}`;
   const shape = (): string | undefined => {
+    if (
+      grant.kind === "derivedStat" &&
+      !(DERIVED_STATS as readonly string[]).includes(String(grant.stat))
+    )
+      return "unknown sheet stat";
+    if (grant.per !== undefined) return scaleShapeIssue(grant);
     switch (kind) {
       case "characteristic":
         if (
@@ -953,6 +1100,20 @@ export const statGrantIssues = (
         return positiveInt(grant.amount)
           ? undefined
           : "amount must be positive";
+      case "armor": {
+        const slot = grant.unlessArmorInSlot;
+        if (
+          slot !== undefined &&
+          !ARMOR_SLOTS.some(
+            (key) =>
+              key === slot && entry.text?.includes(ARMOR_SLOT_LOCATIVE[key]),
+          )
+        )
+          return "unknown armor slot or missing condition in text";
+        return nonZeroInt(Number(grant.amount) * 2)
+          ? undefined
+          : "amount must be a non-zero whole or half number";
+      }
       case "resourceMax":
         if (
           !(GRANT_RESOURCES as readonly string[]).includes(

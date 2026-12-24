@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 415,
       },
     ],
-    text: "### Założenie Quel’thalas\n\nPo zakończonej Wojnie Starożytnych, społeczność Elfów w Kalimdorze odrzuciła użytkowanie mocy tajemnej. Wysokie Elfy są potomkami Wysoko Urodzonych (najwyższej kasty upadłego Imperium Kaldorei), którzy wyruszyli za Ocean, by zbudować własne królestwo i w spokoju kontynuować zgłębianie tajników magii. Porzucili kult księżyca i nocną aktywność, na zawsze wiążąc się ze Słońcem.\n\n### Wojny z Imperium Amani\n\nZiemie, na których osiadły Elfy, nie były niezamieszkałe. Piękne, mistyczne lasy stanowiły dom dla Trolli Amani – dumnego plemienia wojowników. Elfy toczyły z Trollami wojny przez tysiąclecia, wzmagając obustronną nienawiść.\n\n### Zniszczenie Studni Słońca\n\nStudnia Słońca zaopatrywała populację Elfów w energię magiczną. To starożytne miejsce mocy zostało zniszczone podczas niedawnej inwazji Plagi. Wiele Elfów zginęło w tamtych dniach. Rozbite społeczeństwo, bez źródła mocy, rozpadło się na dwie główne frakcje. Większa z nich przyjęła miano Krwawych Elfów i odwróciła się od Przymierza, które odmówiło im pomocy w potrzebie.",
+    text: "### Założenie Quel’thalas\n\nPo zakończonej Wojnie Starożytnych, społeczność Elfów w Kalimdorze odrzuciła użytkowanie mocy tajemnej. Wysokie Elfy są potomkami Wysoko Urodzonych (najwyższej kasty upadłego Imperium Kaldorei), którzy wyruszyli za Ocean, by zbudować własne królestwo i w spokoju kontynuować zgłębianie tajników magii. Porzucili kult księżyca i nocną aktywność, na zawsze wiążąc się ze Słońcem.\n\n### Wojny z Imperium Amani\n\nZiemie, na których osiadły Elfy, nie były niezamieszkałe. Piękne, mistyczne lasy stanowiły dom dla Trolli Amani – dumnego plemienia wojowników. Elfy toczyły z Trollami wojny przez tysiąclecia, wzmagając obustronną nienawiść.\n\n### Zniszczenie Studni Słońca\n\nStudnia Słońca zaopatrywała populację Elfów w energię magiczną. To starożytne miejsce mocy zostało zniszczone podczas niedawnej inwazji Plagi. Wiele Elfów zginęło w tamtych dniach.\n\nRozbite społeczeństwo, bez źródła mocy, rozpadło się na dwie główne frakcje. Większa z nich przyjęła miano Krwawych Elfów i odwróciła się od Przymierza, które odmówiło im pomocy w potrzebie.",
     fields: {
       Rozmiar: "średni [1,7-2,0 m]",
       Języki: "wspólny, thalassian",
@@ -166,7 +166,7 @@ const data: RaceFile = {
           kind: "ability",
           name: "Pakt Upadku",
           page: 27,
-          text: "Krwawy elf kradnie celowi część siły życiowej. Zadaje celowi 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i przywraca sobie Energię o tej samej wartości. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 j.",
+          text: "Krwawy elf kradnie celowi część siły życiowej. Zadaje celowi 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i przywraca sobie Energię o tej samej wartości.\n\nMożna użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 j.",
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",

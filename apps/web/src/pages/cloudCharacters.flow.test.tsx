@@ -70,7 +70,7 @@ it("opens, restores and switches cloud characters", async () => {
 it("the delete confirmation closes without deleting", async () => {
   const user = await openApp("/");
   await user.click(await screen.findByLabelText("Usuń zhaara"));
-  await screen.findByRole("dialog", { name: "Usuń postać z chmury" });
+  await screen.findByRole("dialog", { name: "Usuń postać" });
 
   await user.keyboard("{Escape}");
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

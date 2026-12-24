@@ -6,3 +6,26 @@
   margin-right: 4px;
   vertical-align: -2px;
 }
+
+/* A label with room on its right for the change of a renewal, so it never needs a line of its own. */
+.labelLine {
+  /* The renewal's marks (RenewalDelta) lie over its end. */
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stepper {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--r-md);
+}
+
+.pointsName {
+  flex: 1;
+  min-width: 0;
+}

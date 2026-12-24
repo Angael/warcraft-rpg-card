@@ -12,5 +12,5 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Click to see how the number adds up and to set the equipment bonus. */
+/** Click to see how the number adds up with equipment sources. */
 export const Default: Story = {};

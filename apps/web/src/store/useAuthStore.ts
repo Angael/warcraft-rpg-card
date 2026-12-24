@@ -4,12 +4,12 @@
  * Keep out: character HTTP calls (cloudCharacterRepository).
  */
 import { createDefaultLoadedCharacter } from "@/domain/save/persist";
-import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import {
   useCharacterStore,
   waitForCharacterHydration,
 } from "@/store/characterStore";
 import {
+  type CharacterMeta,
   fetchCharactersForUser,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
@@ -17,6 +17,7 @@ import { openCloudCharacter } from "@/store/openCloudCharacter";
 import {
   forgetLastCloudCharacter,
   readLastCloudCharacter,
+  resetCloudIdentity,
   setCloudUserId,
 } from "@/store/persistence/characterSync";
 import { create } from "zustand";
@@ -43,6 +44,23 @@ interface AuthState {
   signOut: () => Promise<void>;
 }
 
+const JUST_SIGNED_IN = "wrpg:justSignedIn";
+const markSigningIn = () => {
+  try {
+    sessionStorage.setItem(JUST_SIGNED_IN, "1");
+  } catch {}
+};
+/** True once after coming back from Google sign-in, for a brief "signed in" confirmation. */
+export const takeJustSignedIn = (): boolean => {
+  try {
+    const value = sessionStorage.getItem(JUST_SIGNED_IN);
+    sessionStorage.removeItem(JUST_SIGNED_IN);
+    return value === "1";
+  } catch {
+    return false;
+  }
+};
+
 export const useAuthStore = create<AuthState>(() => ({
   user: null,
   isAuthLoading: true,
@@ -50,6 +68,7 @@ export const useAuthStore = create<AuthState>(() => ({
   signInWithGoogle: async () => {
     // The page leaves for Google and comes back signed in; local state is already in localStorage.
     const back = location.pathname + location.search;
+    markSigningIn();
     location.assign(
       `/api/auth/google/start?return=${encodeURIComponent(back)}`,
     );
@@ -67,7 +86,7 @@ export const useAuthStore = create<AuthState>(() => ({
 /** Sole place that switches the signed-in user and the character source with it. */
 async function applyUser(user: AuthUser | null) {
   setCloudUserId(user?.id ?? null);
-  useCharacterOwnerStore.setState({ owner: null });
+  resetCloudIdentity();
   if (!user) {
     useCloudCharacterListStore.getState().clearCharacters();
     useAuthStore.setState({ user: null, isAuthLoading: true });
@@ -77,8 +96,8 @@ async function applyUser(user: AuthUser | null) {
   }
   useCharacterStore.setState({ character: createDefaultLoadedCharacter() });
   useAuthStore.setState({ user, isAuthLoading: true });
-  void fetchCharactersForUser(user.id);
-  void restoreLastCloudCharacter(user.id).finally(() => {
+  const listed = fetchCharactersForUser(user.id);
+  void restoreCloudCharacter(user.id, listed).finally(() => {
     if (useAuthStore.getState().user?.id === user.id) {
       useAuthStore.setState({ isAuthLoading: false });
     }
@@ -103,15 +122,32 @@ async function resolveSession(): Promise<void> {
 
 void resolveSession();
 
-/** Reopen the cloud character the user had open before a refresh; forget it if it can't be loaded. */
-async function restoreLastCloudCharacter(userId: string): Promise<void> {
+/**
+ * Reopen the cloud character the user had open before a refresh; forget it if it can't be loaded. On a new device
+ * there is none to reopen: a player with a single character gets that one, there is nothing to choose.
+ */
+async function restoreCloudCharacter(
+  userId: string,
+  listed: Promise<CharacterMeta[]>,
+): Promise<void> {
+  const shouldApply = () =>
+    useAuthStore.getState().user?.id === userId &&
+    !useCharacterStore.getState().character.isCreated;
   const last = readLastCloudCharacter(userId);
-  if (!last) return;
-  const { status } = await openCloudCharacter({
-    userId,
-    slug: last.slug,
-    owner: last.owner,
-    shouldApply: () => useAuthStore.getState().user?.id === userId,
-  });
-  if (status !== "opened" && status !== "cancelled") forgetLastCloudCharacter();
+  if (last) {
+    const { status } = await openCloudCharacter({
+      userId,
+      slug: last.slug,
+      owner: last.owner,
+      shouldApply: () => useAuthStore.getState().user?.id === userId,
+    });
+    if (status !== "opened" && status !== "cancelled")
+      forgetLastCloudCharacter();
+    return;
+  }
+  // The wizard is making another one.
+  if (location.pathname === "/create") return;
+  const [only, ...others] = await listed;
+  if (only && !others.length && shouldApply())
+    await openCloudCharacter({ userId, slug: only.slug, shouldApply });
 }

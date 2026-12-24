@@ -173,7 +173,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Zmarły Czempion",
           page: 67,
-          text: "jeśli posiadasz talent „Władca Śmierci”, zyskujesz zdolności „Cios Krzyżowca”, „Konsekracja” z Księgi Pomsty Paladyna oraz „Unicestwienie” z Czarnej Księgi Śmierci. Możesz zyskać te bonusy do zdolności Rycerza Śmierci, które pochodzą z wyboru Mocy Krwi. Jeśli posiadasz inny talent poziomu 10, „Krwawienie” trwa o jedną turę dłużej.",
+          text: "jeśli posiadasz talent „Władca Śmierci”, zyskujesz zdolności „Cios Krzyżowca”, „Konsekracja” z Księgi Pomsty Paladyna oraz „Unicestwienie” z Czarnej Księgi Śmierci. Możesz zyskać te bonusy do zdolności Rycerza Śmierci, które pochodzą z wyboru Mocy Krwi.\n\nJeśli posiadasz inny talent poziomu 10, „Krwawienie” trwa o jedną turę dłużej.",
           classPathId: "classPath:wojownik:zolnierz_upadlych",
           level: 14,
           grants: [
@@ -222,6 +222,14 @@ const data: PathFile = {
           text: "postać staje się Nieumarła. Zyskuje zdolności rasowe „Wola Nieumarłego” i „Przegniły Umysł”, a maksymalne [[Życie|keyword:zycie]] wzrasta o 3+1/10 [[Szaleństwa|keyword:szalenstwo]], traci jednak bonus rasowy według tabeli.",
           classPathId: "classPath:wojownik:zolnierz_upadlych",
           level: 19,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 3,
+              per: { of: "madness", every: 10 },
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:zolnierz_upadlych:19:granica_poczytalnosci",

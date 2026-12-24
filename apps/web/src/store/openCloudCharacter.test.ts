@@ -44,6 +44,7 @@ it("opens the user's own character", async () => {
   expect(importMock).toHaveBeenCalledWith('{"character":{}}', {
     source: "cloud",
     owner: null,
+    slug: "sali",
     mirror: "1/sali",
   });
 });
@@ -58,6 +59,12 @@ it("opens another player's character with their account and mirror", async () =>
     owner,
     mirror: "2/sali",
   });
+});
+
+it("passes the revision of the downloaded save to the character store", async () => {
+  loadMock.mockResolvedValue({ character: {}, meta: { gmRev: 123 } });
+  expect(await openCloudCharacter(own)).toEqual({ status: "opened" });
+  expect(importMock.mock.calls[0]?.[1]).toMatchObject({ gmRev: 123 });
 });
 
 it("reports a missing save without importing", async () => {

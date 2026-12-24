@@ -26,7 +26,7 @@ const data: PathFile = {
         height: 811,
       },
     ],
-    text: "Rycerz Śmierci to upadły Paladyn, który porzuca łaskę Światłości i wkracza na drogę mroku. Ścieżkę Rycerza Śmierci można wybrać przy tworzeniu postaci (wtedy postać zaczyna od razu na poziomie trzecim). Dodatkowo istnieje możliwość by Paladyn podążający inną ścieżką sprzedał swoją Duszę jakiejś potężnej istocie związanej ze Śmiercią (np. by ta wybawiła go od niechybnej zagłady z rąk wrogów). W takim przypadku, wszystkie bonusy zapewniane przez poprzednią Ścieżkę Paladyna znikają i otrzymuje nowe premie ze Ścieżki poniżej.",
+    text: "Rycerz Śmierci to upadły Paladyn, który porzuca łaskę Światłości i wkracza na drogę mroku. Ścieżkę Rycerza Śmierci można wybrać przy tworzeniu postaci (wtedy postać zaczyna od razu na poziomie trzecim).\n\nDodatkowo istnieje możliwość by Paladyn podążający inną ścieżką sprzedał swoją Duszę jakiejś potężnej istocie związanej ze Śmiercią (np. by ta wybawiła go od niechybnej zagłady z rąk wrogów). W takim przypadku, wszystkie bonusy zapewniane przez poprzednią Ścieżkę Paladyna znikają i otrzymuje nowe premie ze Ścieżki poniżej.",
     classId: "class:paladyn",
   },
   levels: [
@@ -192,6 +192,7 @@ const data: PathFile = {
           text: "zadanie wrogowi obrażeń [[atakiem podstawowym|keyword:atak_podstawowy]] przywraca Ci 2 punkty [[Życia|keyword:zycie]] (efekt aktywuje się maksymalnie raz na turę). Zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] o 4%.",
           classPathId: "classPath:paladyn:rycerz_smierci",
           level: 11,
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 4 }],
         },
         {
           id: "pathOption:paladyn:rycerz_smierci:11:moc_mrozu",
@@ -543,13 +544,18 @@ const data: PathFile = {
           classId: "class:rycerz_smierci",
           level: 20,
           activation: "pasywna",
+          grants: [
+            { kind: "resourceMax", resource: "health", amount: 5 },
+            { kind: "resourceMax", resource: "energy", amount: 2 },
+            { kind: "derivedStat", stat: "criticalChance", amount: 3 },
+          ],
         },
         {
           id: "talent:rycerz_smierci:20:szkieletowy_giermek",
           kind: "talent",
           name: "Szkieletowy Giermek",
           page: 405,
-          text: "możesz stale kontrolować jeden ze swoich przywołanych szkieletów bez zmniejszenia maksymalnej energii [nie liczy się do limitu „Mrocznej Sztuki Kontroli Zmarłych”]. Ów szkielet ma bonus +1 Pancerza, +1/+1/- do zasięgu ruchów, +5 do szansy na trafienie i +1d4 do obrażeń [[ataku podstawowego|keyword:atak_podstawowy]]. Zyskujesz możliwość widzenia jego oczami i dokładnej kontroli jego ruchów, jednak w tym celu sam musisz znajdować się w stanie medytacji. Maksymalny zasięg na jaki może odejść od Ciebie Szkielet to 1/10 SPT kilometrów.",
+          text: "możesz stale kontrolować jeden ze swoich przywołanych szkieletów bez zmniejszenia maksymalnej energii [nie liczy się do limitu „Mrocznej Sztuki Kontroli Zmarłych”]. Ów szkielet ma bonus +1 Pancerza, +1/+1/- do zasięgu ruchów, +5 do szansy na trafienie i +1d4 do obrażeń [[ataku podstawowego|keyword:atak_podstawowy]].\n\nZyskujesz możliwość widzenia jego oczami i dokładnej kontroli jego ruchów, jednak w tym celu sam musisz znajdować się w stanie medytacji. Maksymalny zasięg na jaki może odejść od Ciebie Szkielet to 1/10 SPT kilometrów.",
           classId: "class:rycerz_smierci",
           level: 20,
           activation: "pasywna",

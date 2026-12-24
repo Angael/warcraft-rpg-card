@@ -1,0 +1,130 @@
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 46px 58px auto;
+  align-items: start;
+  column-gap: 8px;
+  padding: 6px 4px;
+  border-top: 1px solid var(--border);
+  scroll-margin-block: 80px;
+}
+.row:first-child {
+  border-top: 0;
+}
+.row[data-new] {
+  animation: added 2s ease-out;
+}
+@keyframes added {
+  from {
+    background: color-mix(in srgb, var(--tone-success) 22%, transparent);
+  }
+}
+/* Empty for an item that is only a name. */
+.details {
+  grid-column: 2 / -1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+/* Text that is always a field. The frame is a shadow, so it takes no space. */
+.field {
+  border-radius: var(--r-sm);
+  cursor: text;
+}
+.field:hover {
+  box-shadow: 0 0 0 4px var(--bg-hover);
+  background: var(--bg-hover);
+}
+.field:focus-within {
+  background: var(--bg-field);
+  box-shadow: 0 0 0 4px var(--bg-field), 0 0 0 5px var(--focus-ring);
+}
+.name {
+  font-weight: 600;
+  line-height: 24px;
+  margin-block: 4px;
+}
+.notes {
+  font-size: var(--fs-sm);
+  line-height: 24px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+  min-height: 24px;
+  font-size: var(--fs-sm);
+}
+.facts small {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+.damage {
+  flex: 0 1 auto;
+  min-width: 60px;
+  font-weight: 600;
+}
+.damage :placeholder-shown {
+  font-weight: 400;
+}
+.slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 24px;
+  padding-inline: 4px;
+  border-radius: var(--r-sm);
+}
+.slot:hover {
+  background: var(--bg-hover);
+}
+.number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 32px;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.facts .number {
+  min-height: 24px;
+}
+.number[data-empty] {
+  color: var(--text-faint);
+}
+.actions {
+  min-width: 60px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 32px;
+  color: var(--text-muted);
+}
+.actions[data-movable] {
+  min-width: 90px;
+}
+@media (hover: hover) {
+  .actions {
+    opacity: 0.35;
+    transition: opacity var(--dur-fast);
+  }
+  .row:is(:hover, :focus-within) .actions {
+    opacity: 1;
+  }
+}
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    column-gap: 6px;
+    padding-inline: 0;
+  }
+  .actions,
+  .actions[data-movable] {
+    min-width: 0;
+  }
+}

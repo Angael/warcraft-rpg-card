@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /** Adding, riding and dismissing companions on the sheet, and their survival of a reload. */
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
-import { openApp, seedSave } from "@/test/renderApp";
+import { openApp, readSave, seedSave } from "@/test/renderApp";
 import { screen, waitFor, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 
@@ -53,4 +53,33 @@ it("an own creature is described, dismissed and called again at full health", as
   );
   const again = await screen.findByRole("article", { name: "Syl" });
   expect(again.textContent).toMatch(/8\s*\/\s*8/);
+});
+
+it("items go to a mount's bags from the checklist and back from their row", async () => {
+  seedSave(dalinar);
+  let user = await openApp("/companions");
+  await user.click(
+    await screen.findByRole("button", { name: "Dodaj wierzchowca" }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Wybierz: Koń bitewny" }),
+  );
+  await user.click(await screen.findByRole("button", { name: "Spakuj" }));
+  const dialog = within(
+    await screen.findByRole("dialog", { name: "Juki: Koń bitewny" }),
+  );
+  const [box] = dialog.getAllByRole("checkbox");
+  await user.click(box!);
+  await waitFor(() =>
+    expect(readSave().character.gear).toContainEqual(
+      expect.objectContaining({ carriedBy: expect.any(String) }),
+    ),
+  );
+
+  user = await openApp("/equipment");
+  const bag = await screen.findByRole("region", { name: "Juki: Koń bitewny" });
+  await user.click(
+    within(bag).getByRole("button", { name: /^(?:Do plecaka|Przełóż)/ }),
+  );
+  await waitFor(() => expect(bag.textContent).toContain("Puste"));
 });

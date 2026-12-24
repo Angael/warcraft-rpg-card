@@ -1,0 +1,31 @@
+.anchor {
+  display: grid;
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+.fields input {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.fields input::placeholder {
+  font-weight: 500;
+  color: var(--text-faint);
+}
+.fields input::-webkit-inner-spin-button,
+.fields input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.of {
+  align-self: end;
+  padding-bottom: 9px;
+  font-variant-numeric: tabular-nums;
+}

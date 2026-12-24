@@ -106,7 +106,7 @@ describe("character creation helpers", () => {
     ).toBe(true);
   });
 
-  it("puts the handbook kit into the sheet's weapon, armor and notes fields", () => {
+  it("puts the handbook kit into the inventory as typed items", () => {
     const raceId = "race:ludzie";
     const originId = "origin:ludzie:krolestwo_stormwind";
     const classId = "class:wojownik";
@@ -129,26 +129,19 @@ describe("character creation helpers", () => {
       },
     });
 
-    expect(character.weapons.map((weapon) => weapon.name)).toEqual([
-      "Topór jednoręczny",
-      "Tarcza",
-      "Oszczep",
+    expect(character.gear.map(({ name, type }) => [name, type])).toEqual([
+      ["Topór jednoręczny", "melee"],
+      ["Tarcza", "shield"],
+      ["Oszczep", "thrown"],
+      ["Kolczuga", "armor"],
+      ["Prowiant na 5 dni", "other"],
     ]);
-    expect(character.weapons[2]).toMatchObject({
-      type: "thrown",
-      count: 3,
-      weight: 1,
+    expect(character.gear[2]).toMatchObject({ count: 3, weight: 1 });
+    expect(character.gear[3]).toMatchObject({
+      slot: "Tułów",
+      armorValue: 1.25,
     });
-    expect(character.equipment.armor).toEqual([
-      expect.objectContaining({
-        name: "Kolczuga",
-        slot: "Tułów",
-        armorValue: 1.25,
-      }),
-    ]);
-    expect(character.equipment.inventoryNotes).toBe(
-      "Prowiant na 5 dni · 0.5 j.",
-    );
+    expect(character.gear[4]).toMatchObject({ weight: 0.5 });
   });
 });
 

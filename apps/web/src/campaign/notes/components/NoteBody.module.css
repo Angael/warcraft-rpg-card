@@ -1,0 +1,8 @@
+.read {
+  cursor: text;
+  border-radius: var(--r-sm);
+}
+.read:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}

@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 742,
       },
     ],
-    text: "### Świt Imperium\nElfy to starożytna rasa, która rozwinęła się nad brzegami Studni Wieczności. Ich Imperium, które poczęło rozwijać się około 12 000 lat temu zdominowało świat, dzięki mistrzostwu we władaniu magią tajemną. Pokonując stare Imperia Trolli i zapędzając je w najbardziej niedostępne lasy i góry, Imperium Dzieci Gwiazd zdobyło kontrolę niemal nad całym Azeroth.\n\n### Legion i Wielkie Rozdarcie\nPotęga Elfów i ich zaklęć nie uszła uwadze istot z innych planów egzystencji. Demony z Wirującej Otchłani wysłały do Królowej Elfów Azshary swoich posłańców, obiecując wielką moc i spełnienie wszelkich jej marzeń, jeśli ta pomoże przywołać na Azeroth ich armie. Azshara w swojej pysze zgodziła się na układ. Tak rozpoczęła się pierwsza inwazja Legionu na Azeroth. Walki trwały latami, Imperium drżało, miliony umierało. Ostatecznie plany Legionu zostały powstrzymane, lecz odbyło się to wielkim kosztem – Studnia Wieczności eksplodowała, powodując największy kataklizm jaki widział świat. Wielki kontynent rozpadł się, tworząc mapę świata jaką znamy dzisiaj. Pozbawione źródła siły, mniej liczne i wyczerpane wojną, państwo Elfów nigdy nie wróciło już do pełni swojej siły. Wyczekują oni jednak ciągle powrotu Legionu, by być gotowi stanąć z nim do walki i ponownie ocalić Azeroth.",
+    text: "### Świt Imperium\nElfy to starożytna rasa, która rozwinęła się nad brzegami Studni Wieczności. Ich Imperium, które poczęło rozwijać się około 12 000 lat temu zdominowało świat, dzięki mistrzostwu we władaniu magią tajemną. Pokonując stare Imperia Trolli i zapędzając je w najbardziej niedostępne lasy i góry, Imperium Dzieci Gwiazd zdobyło kontrolę niemal nad całym Azeroth.\n\n### Legion i Wielkie Rozdarcie\nPotęga Elfów i ich zaklęć nie uszła uwadze istot z innych planów egzystencji. Demony z Wirującej Otchłani wysłały do Królowej Elfów Azshary swoich posłańców, obiecując wielką moc i spełnienie wszelkich jej marzeń, jeśli ta pomoże przywołać na Azeroth ich armie. Azshara w swojej pysze zgodziła się na układ. Tak rozpoczęła się pierwsza inwazja Legionu na Azeroth.\n\nWalki trwały latami, Imperium drżało, miliony umierało. Ostatecznie plany Legionu zostały powstrzymane, lecz odbyło się to wielkim kosztem – Studnia Wieczności eksplodowała, powodując największy kataklizm jaki widział świat. Wielki kontynent rozpadł się, tworząc mapę świata jaką znamy dzisiaj.\n\nPozbawione źródła siły, mniej liczne i wyczerpane wojną, państwo Elfów nigdy nie wróciło już do pełni swojej siły. Wyczekują oni jednak ciągle powrotu Legionu, by być gotowi stanąć z nim do walki i ponownie ocalić Azeroth.",
     fields: {
       Rozmiar: "średni [2,0 m -2,4 m]",
       Języki: "wspólny, darnassian",
@@ -101,7 +101,7 @@ const data: RaceFile = {
         kind: "origin",
         name: "Kaldorei",
         page: 26,
-        text: "Po katastrofalnej eksplozji Studni Wieczności i rozdarciu Azeroth, potrzebna była znacząca zmiana sposobu życia Elfów. Wielkie Imperium obróciło się w perzynę, wiele milionów niewinnych żyć zostało utraconych. Przywódcy byłej rebelii stanęli na czele nowo powstającej społeczności. Postanowili obarczyć winą za kataklizm lekkomyślne używanie mocy tajemnej, które to miało zwrócić na świat uwagę Legionu. Oficjalnie zakazano studiowania mocy tajemnej – akademie zamykano, a wszelkie księgi jej nauczające zostały niszczone. Postanowiono, że nowe państwo elfów będzie utrzymane w duchu nauk druidycznych i skupione wokół kultu Elune.",
+        text: "Po katastrofalnej eksplozji Studni Wieczności i rozdarciu Azeroth, potrzebna była znacząca zmiana sposobu życia Elfów. Wielkie Imperium obróciło się w perzynę, wiele milionów niewinnych żyć zostało utraconych. Przywódcy byłej rebelii stanęli na czele nowo powstającej społeczności.\n\nPostanowili obarczyć winą za kataklizm lekkomyślne używanie mocy tajemnej, które to miało zwrócić na świat uwagę Legionu. Oficjalnie zakazano studiowania mocy tajemnej – akademie zamykano, a wszelkie księgi jej nauczające zostały niszczone. Postanowiono, że nowe państwo elfów będzie utrzymane w duchu nauk druidycznych i skupione wokół kultu Elune.",
         fields: {
           Przynależność: "Przymierze",
           "Cechy rasowe": "+3 SPT, +2 STA, -2 INT",
@@ -145,6 +145,7 @@ const data: RaceFile = {
           name: "Nocni łowcy",
           page: 26,
           text: "zwiększa szansę na trafienie krytyczne Nocnego Elfa o 2% (4% podczas starć odbywających się po zachodzie Słońca).",
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 2 }],
         },
         {
           id: "ability:nocne_elfy_kaldorei:nocne_istoty",
@@ -169,7 +170,7 @@ const data: RaceFile = {
             height: 499,
           },
         ],
-        text: "Nie wszystkie Elfy porzuciły swoje kontakty z magią tajemną. W różnych zakątkach Azeroth znaleźć można odizolowane kolonie Wysoko Urodzonych, pozostałości po Imperium, które zniknęło 10 000 lat temu. Przeważnie otoczone są potężnymi zaklęciami, które skutecznie zapewniają im bezpieczeństwo niezależnie od zmian w otaczającym świecie. Część z nich przyłączyło się oficjalnie do Przymierza, inne do Hordy, lecz większość pozostała neutralna i obojętna na konflikty gorszych ras.",
+        text: "Nie wszystkie Elfy porzuciły swoje kontakty z magią tajemną. W różnych zakątkach Azeroth znaleźć można odizolowane kolonie Wysoko Urodzonych, pozostałości po Imperium, które zniknęło 10 000 lat temu.\n\nPrzeważnie otoczone są potężnymi zaklęciami, które skutecznie zapewniają im bezpieczeństwo niezależnie od zmian w otaczającym świecie. Część z nich przyłączyło się oficjalnie do Przymierza, inne do Hordy, lecz większość pozostała neutralna i obojętna na konflikty gorszych ras.",
         fields: {
           Przynależność: "Przymierze lub Neutralne lub Horda",
           "Cechy rasowe": "+3 INT, +3 CHA, -3 SPT",

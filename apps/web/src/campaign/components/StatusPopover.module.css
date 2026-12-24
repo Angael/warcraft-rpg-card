@@ -1,0 +1,84 @@
+.add,
+.edit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 8px;
+}
+.name,
+.turns {
+  min-width: 0;
+}
+.unit {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+/* A long name stays on one line: the popover is about the status, the name only says whose. */
+.title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* One column, alphabetical: read top to bottom like a list. */
+.list {
+  display: flex;
+  flex-direction: column;
+  margin-inline: -6px;
+}
+.option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 6px;
+  border-radius: var(--r-sm);
+  text-align: left;
+}
+.current {
+  background: color-mix(in srgb, var(--tone-accent) 14%, transparent);
+}
+.usual {
+  flex: none;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* What the status does. */
+.about {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+}
+.about:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}

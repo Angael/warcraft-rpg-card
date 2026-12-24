@@ -73,6 +73,14 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "maxLoad",
+          amount: 0,
+          per: { of: "STR", every: 40, times: 4, max: 4 },
+        },
+      ],
     },
     {
       id: "ability:furia:podwojna_satysfakcja",
@@ -88,7 +96,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Rozpłatanie",
       page: 252,
-      text: "Po trafieniu wroga atakiem podstawowym z 4 stopniami sukcesu możesz zużyć 4 Gniewu (broń dwuręczna)/2 Gniewu (broń jednoręczna), by wykonać darmowy atak podstawowy w jednego wroga graniczącego zarówno z tobą, jak i celem ataku. Dodatkowy atak z tego efektu może aktywować się wyłącznie raz na turę, oraz jego szansa na trafienie i szansa na trafienie krytyczne są przepołowione.",
+      text: "Po trafieniu wroga atakiem podstawowym z 4 stopniami sukcesu możesz zużyć 4 Gniewu (broń dwuręczna)/2 Gniewu (broń jednoręczna), by wykonać darmowy atak podstawowy w jednego wroga graniczącego zarówno z tobą, jak i celem ataku.\n\nDodatkowy atak z tego efektu może aktywować się wyłącznie raz na turę, oraz jego szansa na trafienie i szansa na trafienie krytyczne są przepołowione.",
       circle: 1,
       activation: "pasywna",
     },
@@ -171,7 +179,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Pragnienie Juchy",
       page: 253,
-      text: "Na początku walki wybierasz cel swojej niepohamowanej Furii (pojedynczego wroga). Kiedy zadajesz mu obrażenia lub otrzymujesz je od niego, zyskujesz ładunek „Juchy”. Mając 7 ładunków, możesz je zużyć, generując w ten sposób 2 punkty Gniewu i przywracając sobie 5 punktów Życia. Kiedy cel padnie nieprzytomny lub zginie, możesz przenieść efekt na innego wroga.",
+      text: "Na początku walki wybierasz cel swojej niepohamowanej Furii (pojedynczego wroga).\n\nKiedy zadajesz mu obrażenia lub otrzymujesz je od niego, zyskujesz ładunek „Juchy”. Mając 7 ładunków, możesz je zużyć, generując w ten sposób 2 punkty Gniewu i przywracając sobie 5 punktów Życia.\n\nKiedy cel padnie nieprzytomny lub zginie, możesz przenieść efekt na innego wroga.",
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -181,7 +189,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Pragnienie Zmiażdżenia",
       page: 253,
-      text: "Kiedy skupiasz swoją furię na celu, nie liczy się czy jest to lekko opancerzony mag czy też olbrzymi smok. Kiedy zużywasz ładunki „Juchy” możesz wybrać, by zamiast otrzymać punkty Gniewu móc z większą łatwością przebijać się przez ciężko uzbrojone cele – dla 4 twoich kolejnych akcji ofensywnych, które zadadzą celowi obrażenia (wykonano rzut na obrażenia), wartość Pancerza celu będzie liczyła się jako 3 (chyba, że wartość Pancerza celu jest mniejsza).",
+      text: "Kiedy skupiasz swoją furię na celu, nie liczy się czy jest to lekko opancerzony mag czy też olbrzymi smok.\n\nKiedy zużywasz ładunki „Juchy” możesz wybrać, by zamiast otrzymać punkty Gniewu móc z większą łatwością przebijać się przez ciężko uzbrojone cele – dla 4 twoich kolejnych akcji ofensywnych, które zadadzą celowi obrażenia (wykonano rzut na obrażenia), wartość Pancerza celu będzie liczyła się jako 3 (chyba, że wartość Pancerza celu jest mniejsza).",
       circle: 3,
       activation: "pasywna",
       puCost: 1,
@@ -232,6 +240,10 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 3,
+      grants: [
+        { kind: "movement", movement: 1, charge: 1, run: 2 },
+        { kind: "speed", amount: 3 },
+      ],
     },
     {
       id: "ability:furia:uscisk_giganta",
@@ -248,7 +260,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Wielocios",
       page: 253,
-      text: "Twój kolejny atak podstawowy przy użyciu broni trafia dodatkowe cele będące w zwarciu (1 + 1 dodatkowy cel za każdy poziom sukcesu w rzucie na atak). Maksymalnie można trafić 4 cele. Jeśli postać używa dwóch broni do walki w zwarciu, może przy użyciu tej zdolności objąć naraz obie bronie - koszt Gniewu jest w tym przypadku podwojony.",
+      text: "Twój kolejny atak podstawowy przy użyciu broni trafia dodatkowe cele będące w zwarciu (1 + 1 dodatkowy cel za każdy poziom sukcesu w rzucie na atak). Maksymalnie można trafić 4 cele.\n\nJeśli postać używa dwóch broni do walki w zwarciu, może przy użyciu tej zdolności objąć naraz obie bronie - koszt Gniewu jest w tym przypadku podwojony.",
       circle: 2,
       activation: "aktywna",
       fields: {

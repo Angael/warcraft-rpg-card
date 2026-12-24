@@ -3,12 +3,23 @@
  * putCharacter refuses a save in an older format than the stored one (a tab left open across a deploy) and
  * keeps replaced saves in `character_versions`, so an overwritten character can be restored by hand.
  * Use in: the Hono app and API tests.
+ * Campaign tables and queries are in campaignDb.ts and campaignNotesDb.ts.
  * Keep out: HTTP, cookies and Google token checks.
  */
 import { Database } from "bun:sqlite";
 import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import {
+  type ResourceValues,
+  applyResourceValues,
+  canEditResources,
+  editedFields,
+  pendingXpOf,
+  readGmRevision,
+} from "@wrpg/campaign";
+import { campaignQueries } from "./campaignDb.ts";
+import { campaignNotesQueries } from "./campaignNotesDb.ts";
 
 export interface UserRow {
   id: number;
@@ -144,6 +155,26 @@ export function openDb(path: string) {
     "DELETE FROM sessions WHERE expires_at <= ?",
   );
 
+  const campaign = campaignQueries(db);
+  const campaignNotes = campaignNotesQueries(db);
+
+  const keepReplacedSave = (
+    userId: number,
+    slug: string,
+    now: number,
+    formatChanged = false,
+  ) => {
+    const last = lastVersionStmt.get(userId, slug);
+    if (
+      formatChanged ||
+      !last ||
+      now - last.replaced_at >= VERSION_INTERVAL_MS
+    ) {
+      keepVersionStmt.run(now, userId, slug);
+      pruneVersionsStmt.run(userId, slug, userId, slug, MAX_VERSIONS);
+    }
+  };
+
   const putCharacter = db.transaction(
     (
       userId: number,
@@ -153,30 +184,92 @@ export function openDb(path: string) {
       now: number,
     ): boolean => {
       const stored = getStmt.get(userId, slug)?.data;
+      let nextData = data;
       if (stored !== undefined) {
         const storedVersion = envelopeSchemaVersion(JSON.parse(stored));
-        const version = envelopeSchemaVersion(JSON.parse(data));
+        const incoming = JSON.parse(data) as SaveEnvelope;
+        const version = envelopeSchemaVersion(incoming);
         if (version < storedVersion) return false;
-        const last = lastVersionStmt.get(userId, slug);
-        if (
-          version > storedVersion ||
-          !last ||
-          now - last.replaced_at >= VERSION_INTERVAL_MS
-        ) {
-          keepVersionStmt.run(now, userId, slug);
-          pruneVersionsStmt.run(userId, slug, userId, slug, MAX_VERSIONS);
+        keepReplacedSave(userId, slug, now, version > storedVersion);
+        if (canEditResources(incoming.character)) {
+          const seen = readGmRevision(incoming);
+          const edits = campaign
+            .resourceEdits(userId, slug)
+            .filter(({ rev }) => rev > seen);
+          if (edits.length) {
+            const values: ResourceValues = {};
+            let gmRev = seen;
+            for (const { field, value, rev } of edits) {
+              values[field] = value;
+              gmRev = Math.max(gmRev, rev);
+            }
+            nextData = patchResourceSave(
+              incoming,
+              incoming.character,
+              values,
+              gmRev,
+            );
+          }
         }
       }
-      putStmt.run(userId, slug, data, savedAt);
+      putStmt.run(userId, slug, nextData, savedAt);
       return true;
     },
   );
+  /** Computes edits from the stored save. Only a write returns true, so callers can notify its owner. */
+  const editResources = db.transaction(
+    (
+      userId: number,
+      slug: string,
+      edit:
+        | ResourceValues
+        | ((character: unknown, envelope: SaveEnvelope) => ResourceValues),
+    ): boolean | "unchanged" => {
+      const data = getStmt.get(userId, slug)?.data;
+      if (!data) return false;
+      const envelope = JSON.parse(data) as SaveEnvelope;
+      if (!canEditResources(envelope.character)) return false;
+      const values =
+        typeof edit === "function" ? edit(envelope.character, envelope) : edit;
+      const edited = editedFields(values);
+      if (!edited.length) return "unchanged";
+
+      const now = Date.now();
+      const savedAt = new Date(now).toISOString();
+      const previous = campaign.resourceEdits(userId, slug);
+      const rev =
+        Math.max(
+          now - 1,
+          readGmRevision(envelope),
+          ...previous.map((edit) => edit.rev),
+        ) + 1;
+      for (const [field, value] of edited)
+        campaign.rememberResourceEdit(userId, slug, { field, value, rev });
+      keepReplacedSave(userId, slug, now);
+      putStmt.run(
+        userId,
+        slug,
+        patchResourceSave(envelope, envelope.character, values, rev, savedAt),
+        savedAt,
+      );
+      return true;
+    },
+  );
+
   const deleteCharacter = db.transaction((userId: number, slug: string) => {
     deleteStmt.run(userId, slug);
     deleteVersionsStmt.run(userId, slug);
   });
 
   return {
+    ...campaign,
+    ...campaignNotes,
+    editResources: editResources.immediate,
+    /** Adds raw session XP to what waits in the save; false for a missing or old-format save. */
+    awardXp: (userId: number, slug: string, xp: number) =>
+      editResources.immediate(userId, slug, (character) => ({
+        pendingXp: pendingXpOf(character) + xp,
+      })) === true,
     upsertUser: (u: UpsertUser): UserRow =>
       upsertUserStmt.get(
         u.email.trim().toLowerCase(),
@@ -219,6 +312,26 @@ export function openDb(path: string) {
       deleteSessionStmt.run(sessionId);
     },
   };
+}
+
+interface SaveEnvelope {
+  character: unknown;
+  meta?: Record<string, unknown>;
+}
+
+function patchResourceSave(
+  envelope: SaveEnvelope,
+  character: Parameters<typeof applyResourceValues>[0],
+  values: ResourceValues,
+  gmRev: number,
+  savedAt?: string,
+): string {
+  const { saveHash: _saveHash, ...meta } = envelope.meta ?? {};
+  return JSON.stringify({
+    ...envelope,
+    character: applyResourceValues(character, values),
+    meta: { ...meta, gmRev, ...(savedAt === undefined ? {} : { savedAt }) },
+  });
 }
 
 export type Db = ReturnType<typeof openDb>;

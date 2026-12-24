@@ -5,7 +5,12 @@
  * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
+import { withResourceValues } from "@/campaign/resourceValues";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import {
+  characterArmor,
+  characterSpeed,
+} from "@/domain/character/combatSummary";
 import {
   setPathLevelPicks,
   setStartingChoice,
@@ -14,63 +19,61 @@ import {
 import {
   addAbility as addAbilityMutation,
   addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,
-  addArmor as addArmorMutation,
   addCompanion as addCompanionMutation,
-  addItem as addItemMutation,
+  addGear as addGearMutation,
   addPermanentBonus as addPermanentBonusMutation,
-  addWeapon as addWeaponMutation,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
+  moveGear as moveGearMutation,
   refillRaisedDestiny,
   removeAbility as removeAbilityMutation,
-  removeArmor as removeArmorMutation,
   removeCompanion as removeCompanionMutation,
-  removeItem as removeItemMutation,
+  removeGear as removeGearMutation,
   removePermanentBonus as removePermanentBonusMutation,
-  removeWeapon as removeWeaponMutation,
   rideCompanion as rideCompanionMutation,
   setAbilityNote as setAbilityNoteMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
   setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
   setAlchemyRecipeKnown as setAlchemyRecipeKnownMutation,
-  setCharacteristicColumn,
+  setGearBonus as setGearBonusMutation,
   setSkillRank as setSkillRankMutation,
+  setTemporaryCharacteristic,
   updateAbility as updateAbilityMutation,
   updateAlchemyPreparationPoints as updateAlchemyPreparationPointsMutation,
-  updateArmor as updateArmorMutation,
-  updateBumBonusFromEquipment as updateBumBonusFromEquipmentMutation,
   updateCompanion as updateCompanionMutation,
   updateCurrency as updateCurrencyMutation,
+  updateCustomResource as updateCustomResourceMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
-  updateEnergyResourceName as updateEnergyResourceNameMutation,
-  updateInventoryNotes as updateInventoryNotesMutation,
-  updateItem as updateItemMutation,
-  updateOtherResource as updateOtherResourceMutation,
+  updateGear as updateGearMutation,
   updatePermanentBonus as updatePermanentBonusMutation,
   updatePreparationPoints as updatePreparationPointsMutation,
   updateTrackedResource,
-  updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
+import type { TrackedResourceKey } from "@/domain/character/mutations/resources";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { restingPools } from "@/domain/engine/pools";
+import { setQuestCount, setQuestDone } from "@/domain/quests/quests";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
   createDefaultLoadedCharacter,
+  needsRenewalIds,
   parseStoredCharacterAsync,
   serializeCharacterForExport,
 } from "@/domain/save/persist";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
-import { calculateSpeed, calculateTotalArmor } from "@/lib/calculations";
 import type { CharacterOwner } from "@/store/characterOwnerStore";
-import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
   characterStorePersistStorage,
+  getGmRevision,
+  isCloudLoadInProgress,
   queueCharacterSync,
+  setGmRevision,
   syncCharacterImmediately,
 } from "@/store/persistence/characterSync";
 import type {
@@ -84,23 +87,19 @@ import type { Characteristic } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
 import type {
   Ability,
-  ArmorPiece,
   CharacteristicValue,
   CombatStats,
-  Item,
+  GearItem,
   PermanentBonus,
   Resource,
-  Weapon,
 } from "@/types/schemas";
+import type { ResourceEdit, ResourceValues } from "@wrpg/campaign";
 import { produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
 // The rank the sheet shows (engine, handbook grants, #35).
-const getEngineSkillRank = (character: Character, key: SkillKey): number =>
-  deriveCharacter(character).skills[key]?.rank ?? 0;
-
 export interface ImportOptions {
   /** Where the JSON came from (analytics of a v1 migration). */
   source?: "file" | "cloud";
@@ -108,10 +107,14 @@ export interface ImportOptions {
   mirror?: unknown;
   /** Owner of a cloud save opened by an admin. */
   owner?: CharacterOwner | null;
+  /** The cloud save it comes from: renaming the character keeps saving there. None = a new character. */
+  slug?: string;
+  gmRev?: number;
 }
 
 interface CharacterState {
   character: Character;
+  applyGmResourceEdits: (edits: ResourceEdit[]) => void;
 
   // Basic updates
   updateBasicInfo: (
@@ -137,33 +140,30 @@ interface CharacterState {
   // Characteristics
   updateCharacteristic: (
     char: Characteristic,
-    updates: Partial<CharacteristicValue>,
+    updates: Partial<
+      Pick<CharacteristicValue, "base" | "development" | "temporary">
+    >,
   ) => void;
   getCharacteristicTotal: (char: Characteristic) => number;
 
   // Resources
   updateResource: (
-    resource: "health" | "energy" | "stamina",
+    resource: TrackedResourceKey,
     updates: Partial<Resource>,
   ) => void;
   updatePreparationPoints: (points: number) => void;
   updateDestinyPoints: (points: number) => void;
-  updateOtherResource: (
-    updates: Partial<{ name: string; current: number; max: number }>,
-  ) => void;
-  updateEnergyResourceName: (name: string) => void;
+  updateCustomResource: (id: string, current: number) => void;
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
   updateCombatStats: (updates: Partial<CombatStats>) => void;
-  addWeapon: (weapon: Weapon) => void;
-  updateWeapon: (index: number, weapon: Weapon) => void;
-  removeWeapon: (index: number) => void;
   addCompanion: (companion: Companion) => void;
   updateCompanion: (
     id: string,
     change: Partial<Omit<Companion, "id" | "kind">>,
   ) => void;
+  /** What it carried goes back to the backpack. */
   removeCompanion: (id: string) => void;
   /** Gets on a companion, or off with null. */
   rideCompanion: (id: string | null) => void;
@@ -176,16 +176,21 @@ interface CharacterState {
   getSkillChance: (key: SkillKey) => number;
 
   // Equipment
-  addArmor: (armor: ArmorPiece) => void;
-  updateArmor: (index: number, armor: ArmorPiece) => void;
-  removeArmor: (index: number) => void;
-  addItem: (item: Item) => void;
-  updateItem: (index: number, item: Item) => void;
-  removeItem: (index: number) => void;
+  /** Adds an item at `index`, or at the end. */
+  addGear: (item: GearItem, index?: number) => void;
+  /** `caret`: the position in a changed description, see the mutation. */
+  updateGear: (
+    id: string,
+    change: Parameters<typeof updateGearMutation>[2],
+    caret?: number,
+  ) => void;
+  removeGear: (id: string) => void;
+  /** Puts items in a companion's bags, or in the backpack with null; `count` moves only some of a stack. */
+  moveGear: (ids: readonly string[], to: string | null, count?: number) => void;
+  setGearBonus: (id: string, start: number, enabled: boolean) => void;
   updateCurrency: (
     currency: Partial<{ gold: number; silver: number; copper: number }>,
   ) => void;
-  updateInventoryNotes: (notes: string) => void;
   updateScratchNotes: (notes: string) => void;
 
   // Alchemy
@@ -195,7 +200,6 @@ interface CharacterState {
     recipeId: string,
     quantity: number,
   ) => { success: boolean; error?: string };
-  setAlchemyQuestCompleted: (questId: string, completed: boolean) => void;
   setZandalariLoa: (loaId: ZandalariLoaId) => void;
   addAlchemyHerbalismPrepSpent: (amount: number) => void;
   setAlchemyHerbalismPrepSpentTotal: (amount: number) => void;
@@ -206,13 +210,14 @@ interface CharacterState {
   addAbility: (ability: Ability) => void;
   updateAbility: (index: number, ability: Ability) => void;
   removeAbility: (index: number) => void;
+  setQuestCount: (questId: string, index: number, value: number) => void;
+  setQuestDone: (questId: string, done: boolean) => void;
   /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
   setAbilityNote: (
     index: number,
     abilityId: string | undefined,
     note: string,
   ) => void;
-  updateBumBonusFromEquipment: (value: number) => void;
   addPermanentBonus: (bonus: PermanentBonus) => void;
   updatePermanentBonus: (index: number, bonus: PermanentBonus) => void;
   removePermanentBonus: (index: number) => void;
@@ -304,40 +309,52 @@ export const useCharacterStore = create<CharacterState>()(
 
         updateCharacteristic: (
           char: Characteristic,
-          updates: Partial<CharacteristicValue>,
+          updates: Partial<
+            Pick<CharacteristicValue, "base" | "development" | "temporary">
+          >,
         ) =>
           updateDerivedCharacter((character) => {
-            // Base and development are inputs; the equipment and temporary
-            // columns are modifiers; the bonus column is derived.
-            const { equipment, temporary, bonus: _bonus, ...inputs } = updates;
-            let next = produce(character, (draft) => {
+            const { temporary, ...inputs } = updates;
+            const next = produce(character, (draft) => {
               Object.assign(draft.characteristics[char], inputs);
             });
-            if (equipment !== undefined)
-              next = setCharacteristicColumn(
-                next,
-                char,
-                "equipment",
-                equipment,
-              );
             if (temporary !== undefined)
-              next = setCharacteristicColumn(
-                next,
-                char,
-                "temporary",
-                temporary,
-              );
+              return setTemporaryCharacteristic(next, char, temporary);
             return next;
           }),
       };
 
       const resourceAndCombatActions = {
+        applyGmResourceEdits: (edits: ResourceEdit[]) => {
+          if (isCloudLoadInProgress()) return;
+          const seen = getGmRevision();
+          const values: ResourceValues = {};
+          let newest = seen;
+          for (const { field, value, rev } of edits) {
+            if (rev <= seen) continue;
+            values[field] = value;
+            newest = Math.max(newest, rev);
+          }
+          if (newest === seen) return;
+          set((state) => {
+            const character = get().character;
+            const updated = withResourceValues(character, values);
+            const next =
+              values.destinyPoints === undefined
+                ? refillRaisedDestiny(character, updated)
+                : updated;
+            setGmRevision(newest);
+            queueCharacterSync(next);
+            state.character = next;
+          });
+        },
+
         // Engine values (#35): grants come from the handbook, not the stored bonus.
         getCharacteristicTotal: (char: Characteristic) =>
           deriveCharacter(get().character).characteristics[char].total,
 
         updateResource: (
-          resource: "health" | "energy" | "stamina",
+          resource: TrackedResourceKey,
           updates: Partial<Resource>,
         ) =>
           updateCharacter((character) =>
@@ -354,16 +371,9 @@ export const useCharacterStore = create<CharacterState>()(
             updateDestinyPointsMutation(character, points),
           ),
 
-        updateOtherResource: (
-          updates: Partial<{ name: string; current: number; max: number }>,
-        ) =>
+        updateCustomResource: (id: string, current: number) =>
           updateCharacter((character) =>
-            updateOtherResourceMutation(character, updates),
-          ),
-
-        updateEnergyResourceName: (name: string) =>
-          updateCharacter((character) =>
-            updateEnergyResourceNameMutation(character, name),
+            updateCustomResourceMutation(character, id, current),
           ),
 
         // Maxima are derived on every update; kept for callers.
@@ -378,31 +388,9 @@ export const useCharacterStore = create<CharacterState>()(
             combatStats: { ...character.combatStats, ...updates },
           })),
 
-        getTotalArmor: () => {
-          const { character } = get();
-          const equipmentArmor = character.equipment.armor.reduce(
-            (sum, piece) => sum + (piece.armorValue || 0),
-            0,
-          );
-          // The engine's armor bonus holds grants, the typed-in bonus and hand edits.
-          return calculateTotalArmor(
-            equipmentArmor,
-            deriveCharacter(character).armorBonus.total,
-            0,
-            getEngineSkillRank(character, "skill:wytrzymalosc"),
-          );
-        },
+        getTotalArmor: () => characterArmor(get().character),
 
-        getSpeed: () => {
-          const { character } = get();
-          const derived = deriveCharacter(character);
-          return (
-            calculateSpeed(
-              derived.characteristics.AGY.total,
-              getEngineSkillRank(character, "skill:spostrzegawczosc"),
-            ) + derived.speed.total
-          );
-        },
+        getSpeed: () => characterSpeed(get().character),
 
         getInitiative: () =>
           get().getSpeed() + get().character.combatStats.initiative,
@@ -420,17 +408,26 @@ export const useCharacterStore = create<CharacterState>()(
       };
 
       const equipmentAndAlchemyActions = {
-        addWeapon: (weapon: Weapon) =>
-          updateCharacter((character) => addWeaponMutation(character, weapon)),
-
-        updateWeapon: (index: number, weapon: Weapon) =>
+        addGear: (item: GearItem, index?: number) =>
           updateCharacter((character) =>
-            updateWeaponMutation(character, index, weapon),
+            addGearMutation(character, item, index),
           ),
 
-        removeWeapon: (index: number) =>
+        updateGear: (
+          id: string,
+          change: Parameters<CharacterState["updateGear"]>[1],
+          caret?: number,
+        ) =>
           updateCharacter((character) =>
-            removeWeaponMutation(character, index),
+            updateGearMutation(character, id, change, caret),
+          ),
+
+        removeGear: (id: string) =>
+          updateCharacter((character) => removeGearMutation(character, id)),
+
+        moveGear: (ids: readonly string[], to: string | null, count?: number) =>
+          updateCharacter((character) =>
+            moveGearMutation(character, ids, to, count),
           ),
 
         addCompanion: (companion: Companion) =>
@@ -454,38 +451,16 @@ export const useCharacterStore = create<CharacterState>()(
         rideCompanion: (id: string | null) =>
           updateCharacter((character) => rideCompanionMutation(character, id)),
 
-        addArmor: (armor: ArmorPiece) =>
-          updateCharacter((character) => addArmorMutation(character, armor)),
-
-        updateArmor: (index: number, armor: ArmorPiece) =>
+        setGearBonus: (id: string, start: number, enabled: boolean) =>
           updateCharacter((character) =>
-            updateArmorMutation(character, index, armor),
+            setGearBonusMutation(character, id, start, enabled),
           ),
-
-        removeArmor: (index: number) =>
-          updateCharacter((character) => removeArmorMutation(character, index)),
-
-        addItem: (item: Item) =>
-          updateCharacter((character) => addItemMutation(character, item)),
-
-        updateItem: (index: number, item: Item) =>
-          updateCharacter((character) =>
-            updateItemMutation(character, index, item),
-          ),
-
-        removeItem: (index: number) =>
-          updateCharacter((character) => removeItemMutation(character, index)),
 
         updateCurrency: (
           currency: Partial<{ gold: number; silver: number; copper: number }>,
         ) =>
           updateCharacter((character) =>
             updateCurrencyMutation(character, currency),
-          ),
-
-        updateInventoryNotes: (notes: string) =>
-          updateCharacter((character) =>
-            updateInventoryNotesMutation(character, notes),
           ),
 
         updateScratchNotes: (notes: string) =>
@@ -533,9 +508,14 @@ export const useCharacterStore = create<CharacterState>()(
           return { success: true };
         },
 
-        setAlchemyQuestCompleted: (questId: string, completed: boolean) =>
-          updateCharacter((character) =>
-            toggleAlchemyQuestCompletion(character, questId, completed),
+        setQuestCount: (questId: string, index: number, value: number) =>
+          updateDerivedCharacter((character) =>
+            setQuestCount(character, questId, index, value),
+          ),
+
+        setQuestDone: (questId: string, done: boolean) =>
+          updateDerivedCharacter((character) =>
+            setQuestDone(character, questId, done),
           ),
 
         setZandalariLoa: (loaId: ZandalariLoaId) =>
@@ -587,11 +567,6 @@ export const useCharacterStore = create<CharacterState>()(
             setAbilityNoteMutation(character, index, abilityId, note),
           ),
 
-        updateBumBonusFromEquipment: (value: number) =>
-          updateCharacter((character) =>
-            updateBumBonusFromEquipmentMutation(character, value),
-          ),
-
         addPermanentBonus: (bonus: PermanentBonus) =>
           updateCharacter((character) =>
             addPermanentBonusMutation(character, bonus),
@@ -619,17 +594,10 @@ export const useCharacterStore = create<CharacterState>()(
                 ...derivedCharacter.resources.health,
                 current: derivedCharacter.resources.health.max,
               },
-              energy: {
-                ...derivedCharacter.resources.energy,
-                current: derivedCharacter.resources.energy.max,
-              },
+              ...restingPools(derivedCharacter.resources),
               stamina: {
                 ...derivedCharacter.resources.stamina,
                 current: derivedCharacter.resources.stamina.max,
-              },
-              other: {
-                ...derivedCharacter.resources.other,
-                current: derivedCharacter.resources.other.max,
               },
             },
           };
@@ -693,11 +661,18 @@ export const useCharacterStore = create<CharacterState>()(
                 console.error,
               );
             }
-            // A migrated cloud save is written back as v7 once its load ends.
+            // A migrated cloud save is written back as v8 once its load ends, and so is one the campaign
+            // could not count renewal for.
             setCharacterImmediately(importedCharacter, {
               syncCloud: true,
-              migrated: migratedV1,
+              migrated:
+                migratedV1 ||
+                (source === "cloud" &&
+                  !options.owner &&
+                  needsRenewalIds(value)),
               owner: options.owner,
+              slug: options.slug,
+              gmRev: options.gmRev,
             });
             return { success: true };
           } catch (error) {

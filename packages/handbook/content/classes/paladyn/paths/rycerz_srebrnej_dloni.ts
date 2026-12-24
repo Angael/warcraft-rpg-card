@@ -294,6 +294,7 @@ const data: PathFile = {
           text: "zmniejsza [[Pancerz|keyword:pancerz]] o 1. Możesz używać jednocześnie broni dwuręcznej i tarczy. Trafienie wroga [[atakiem podstawowym|keyword:atak_podstawowy]] lub szarżą (nawet jeśli atak został zniweczony reakcją), zwiększa twoją szansę na blok o 7 do początku twojej następnej tury.",
           classPathId: "classPath:paladyn:rycerz_srebrnej_dloni",
           level: 11,
+          grants: [{ kind: "armor", amount: -1 }],
         },
         {
           id: "pathOption:paladyn:rycerz_srebrnej_dloni:11:sprawiedliwosc_i_pomsta",
@@ -331,6 +332,24 @@ const data: PathFile = {
             reward:
               "Uzyskujesz dostęp do wszystkich zdolności 3 Kręgu Paladyna. Dodatkowo otrzymujesz 3 PU.",
           },
+          grants: [
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:swiatlo",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ochrona",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:pomsta",
+              circle: 3,
+            },
+            { kind: "points", pool: "generalPu", amount: 3 },
+          ],
         },
       ],
     },
@@ -351,7 +370,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Boska Zemsta",
           page: 72,
-          text: "zwiększa obrażenia zadawane przez twoje [[ataki podstawowe|keyword:atak_podstawowy]] o 1. Szansa na sukces akcji przeciwko wszystkim Nieumarłym, Demonom i Istotom Pustki rośnie o 7. Kiedy zadajesz atak podstawowy Nieumarłemu, Istocie Pustki lub Demonowi, twoje rzuty na szansę o wartościach: 11, 22, 33, 44, 55, 66, 77 i 88 powodują możliwość zadania kolejnego ataku podstawowego jako akcji darmowej.",
+          text: "zwiększa obrażenia zadawane przez twoje [[ataki podstawowe|keyword:atak_podstawowy]] o 1. Szansa na sukces akcji przeciwko wszystkim Nieumarłym, Demonom i Istotom Pustki rośnie o 7.\n\nKiedy zadajesz atak podstawowy Nieumarłemu, Istocie Pustki lub Demonowi, twoje rzuty na szansę o wartościach: 11, 22, 33, 44, 55, 66, 77 i 88 powodują możliwość zadania kolejnego ataku podstawowego jako akcji darmowej.",
           classPathId: "classPath:paladyn:rycerz_srebrnej_dloni",
           level: 22,
         },
@@ -369,6 +388,22 @@ const data: PathFile = {
             reward:
               "Wybierz 1 z poniższych mądrości:\n- Odwaga Tyra– nie utracisz przytomności poniżej 0 punktów Życia.\n- Poświęcenie Tyra – kiedy jeden z twoich sprzymierzeńców (w zasięgu do 5+1/20 SPT j.) otrzymuje obrażenia (po redukcji przez Pancerz), możesz je przekierować na siebie (jako obrażenia prawdziwe, darmowa reakcja raz na turę), jednak zmniejszone o 1 punkt;\n- Niezachwianie Tyra – automatycznie zdajesz wszystkie testy na Szaleństwo. Zwiększasz swojego Ducha (SPT) o 12.\n- Światło Tyra – co trzy ataki podstawowe, które nie zadały obrażeń krytycznych (cios musiał być wyprowadzony, ale nie być w zakresie trafienia krytycznego lub pozostał bez skutku przez akcje reakcji / blok przeciwnika), twój następny atak podstawowy zada 1+1/10 SPT dodatkowych obrażeń i przywróci Ci 2 punkt Energii [nawet jeśli chybisz]. Efekt może wystąpić nie częściej niż raz na 3 tury.",
           },
+          grants: [
+            {
+              kind: "choice",
+              id: "madrosc",
+              options: [
+                { id: "odwaga", label: "Odwaga Tyra", grants: [] },
+                { id: "poswiecenie", label: "Poświęcenie Tyra", grants: [] },
+                {
+                  id: "niezachwianie",
+                  label: "Niezachwianie Tyra",
+                  grants: [{ kind: "characteristic", stat: "SPT", amount: 12 }],
+                },
+                { id: "swiatlo", label: "Światło Tyra", grants: [] },
+              ],
+            },
+          ],
         },
       ],
     },

@@ -111,6 +111,7 @@ const data: PathFile = {
             reward:
               "Mikstury stają się bezpieczniejsze. Można wypić 5 stworzonych przez Ciebie mikstur bez efektów ubocznych. Nie tyczy się mikstur kupionych. Dodatkowo zwiększa twój INT o 4.",
           },
+          grants: [{ kind: "characteristic", stat: "INT", amount: 4 }],
           activation: "zadanie",
         },
         {
@@ -230,6 +231,19 @@ const data: PathFile = {
             reward:
               "Wybierz jedną z ewolucji. Zapewnia +4 STA i +2 do wybranej innej Cechy. Zyskujesz zdolność „Zaczerpnięcie Życia” z Księgi Zniszczenia Czarnoksiężnika, a jej koszt Życia jest obniżony do 2 punktów.",
           },
+          grants: [
+            { kind: "characteristic", stat: "STA", amount: 4 },
+            { kind: "characteristicChoice", id: "a", amount: 2 },
+            {
+              kind: "ability",
+              abilityId: "ability:zniszczenie:zaczerpniecie_zycia",
+            },
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:zniszczenie:zaczerpniecie_zycia",
+              ops: [{ op: "setCost", resource: "health", amount: 2 }],
+            },
+          ],
           activation: "zadanie",
         },
       ],
@@ -305,7 +319,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "„Mikstury balistyczne”",
           page: 167,
-          text: "zwiększa zasięg rzutu i strzału miksturą o +2 j. Zwiększa szasnę na sukces trafienia miksturą w cel (zarówno rzutu, jak i strzału) o +10. Jeśli postać posiada co najmniej 80 Percepcji + Inteligencji, szansa na trafienie krytyczne może oddziaływać na mikstury zadające obrażenia (jednak zamiast zadawać 150% obrażeń, zadają one obrażenia zwiększone o +1/10 PER).",
+          text: "zwiększa zasięg rzutu i strzału miksturą o +2 j. Zwiększa szasnę na sukces trafienia miksturą w cel (zarówno rzutu, jak i strzału) o +10.\n\nJeśli postać posiada co najmniej 80 Percepcji + Inteligencji, szansa na trafienie krytyczne może oddziaływać na mikstury zadające obrażenia (jednak zamiast zadawać 150% obrażeń, zadają one obrażenia zwiększone o +1/10 PER).",
           classPathId: "classPath:mag:alchemik",
           level: 9,
         },
@@ -487,7 +501,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Niestabilne Wzmocnienie",
           page: 167,
-          text: "kiedy wytwarzasz miksturę, możesz wzmocnić ją kosztem jej trwałości – po 1 dniu od wytworzenia przestaje być efektywna. Przy użyciu wzmocnionej mikstury (zadającej obrażenia lub przywracającej zasób) rzuć na „Majsterkowanie” – jeśli zdasz wartość efektu owej mikstury wzrośnie o +3d4, jeśli nie zdasz zaś mikstura traci swoje właściwości i nie daje efektu",
+          text: "kiedy wytwarzasz miksturę, możesz wzmocnić ją kosztem jej trwałości – po 1 dniu od wytworzenia przestaje być efektywna.\n\nPrzy użyciu wzmocnionej mikstury (zadającej obrażenia lub przywracającej zasób) rzuć na „Majsterkowanie” – jeśli zdasz wartość efektu owej mikstury wzrośnie o +3d4, jeśli nie zdasz zaś mikstura traci swoje właściwości i nie daje efektu",
           classPathId: "classPath:mag:alchemik",
           level: 21,
         },
@@ -499,6 +513,14 @@ const data: PathFile = {
           text: "za każdą poznaną zdolność spoza ksiąg Maga lub Księgi Tajemnic Alchemicznych, Alchemik zyskuje +1 INT (maksymalnie +15 INT). Za każdą umiejętność podstawową rozwiniętą na poziom 5-ty, postać zyskuje +1 STA (maksymalnie +10 STA).",
           classPathId: "classPath:mag:alchemik",
           level: 21,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 0,
+              per: { of: "basicSkillsAt5", every: 1, max: 10 },
+            },
+          ],
         },
         {
           id: "pathOption:mag:alchemik:21:panaceum",

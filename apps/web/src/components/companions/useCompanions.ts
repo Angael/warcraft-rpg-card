@@ -1,32 +1,33 @@
 /**
- * Companions of the open character, ready to show: the ones along and the ridden one.
- * Used by the companions tab, the battle tab and tiles whose numbers change on a mount.
+ * The ridden mount of a character, and the bags its companions carry, ready to show.
+ * `riddenMount` works for any character (DerivedStats in the party sheet too); the bags are the open character's.
  */
+import { useFormulaValues } from "@/components/shared/FormulaText";
+import { type Bag, companionBags } from "@/domain/companions/bags";
 import {
   type CompanionView,
   companionView,
 } from "@/domain/companions/companionStats";
-import type { DerivedRiding } from "@/domain/engine/riding";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import type { Character } from "@/types/character";
 import type { Companion } from "@/types/companions";
-import { useMemo } from "react";
 
 export interface RiddenMount {
   companion: Companion;
   view: CompanionView;
-  riding: DerivedRiding;
 }
 
-export function useRiddenMount(): RiddenMount | null {
-  const { companions, riddenCompanionId } = useCharacterStore(
-    (state) => state.character,
-  );
-  const { riding } = useDerivedCharacter();
-  return useMemo(() => {
-    const companion = companions.find(({ id }) => id === riddenCompanionId);
-    return companion
-      ? { companion, view: companionView(companion), riding }
-      : null;
-  }, [companions, riddenCompanionId, riding]);
+export function riddenMount({
+  companions,
+  riddenCompanionId,
+}: Character): RiddenMount | null {
+  const companion = companions.find(({ id }) => id === riddenCompanionId);
+  return companion ? { companion, view: companionView(companion) } : null;
+}
+
+export function useBags(): Bag[] {
+  const companions = useCharacterStore((state) => state.character.companions);
+  const gear = useCharacterStore((state) => state.character.gear);
+  const values = useFormulaValues();
+  return companionBags(companions, gear, values);
 }

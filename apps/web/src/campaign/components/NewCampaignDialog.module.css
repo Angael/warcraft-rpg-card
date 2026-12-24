@@ -1,0 +1,60 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The picture as it will look behind the campaign: a wide banner, dashed while empty. */
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+}
+.cover[data-filled] {
+  border-style: solid;
+  border-color: var(--border);
+}
+.coverImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.coverPick {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: background-color var(--dur-med) var(--ease-out), color
+    var(--dur-med) var(--ease-out);
+}
+.coverPick:hover {
+  background: color-mix(in srgb, var(--accent-5) 8%, transparent);
+  color: var(--text);
+}
+.coverPick:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.coverLabel {
+  font-weight: 700;
+}
+.coverHint {
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+.coverRemove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}

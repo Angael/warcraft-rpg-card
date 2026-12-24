@@ -57,7 +57,7 @@ export interface Companion {
   active: boolean;
   /** Barding worn (handbook item id). */
   armorId?: string;
-  /** Saddlebags and notes, with weights like in the backpack. */
+  /** The player's notes. What it carries is in the gear list (`GearItem.carriedBy`). */
   note: string;
   /** The player's own stat block; absent uses the handbook's. */
   block?: CompanionBlock;

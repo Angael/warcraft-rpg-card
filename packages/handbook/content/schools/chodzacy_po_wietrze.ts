@@ -73,7 +73,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Ognista Pięść",
       page: 305,
-      text: "Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury. Trafienie wroga atakiem podstawowym [jeśli wykonano rzut na obrażenia] skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji [[reakcji|keyword:reakcja_2]] celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje.",
+      text: "Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury.\n\nTrafienie wroga atakiem podstawowym [jeśli wykonano rzut na obrażenia] skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji [[reakcji|keyword:reakcja_2]] celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje.",
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -140,7 +140,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Błyskające Ostrze",
       page: 306,
-      text: "Wzmacniasz swój kolejny atak podstawowy przy użyciu miecza, topora lub broni drzewcowej. Zada on dodatkowo 1/20 WS obrażeń. Jeśli trafi on krytycznie [nawet jeśli zostanie zniweczony [[reakcją|keyword:reakcja_2]] lub blokiem], będziesz mógł wyprowadzić w cel 2 szybkie ataki podstawowe, jednak szansa na sukces każdego z nich będzie zmniejszona o 30. Można użyć raz na turę.",
+      text: "Wzmacniasz swój kolejny atak podstawowy przy użyciu miecza, topora lub broni drzewcowej. Zada on dodatkowo 1/20 WS obrażeń.\n\nJeśli trafi on krytycznie [nawet jeśli zostanie zniweczony [[reakcją|keyword:reakcja_2]] lub blokiem], będziesz mógł wyprowadzić w cel 2 szybkie ataki podstawowe, jednak szansa na sukces każdego z nich będzie zmniejszona o 30. Można użyć raz na turę.",
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -303,6 +303,7 @@ const data: SchoolFile = {
       text: "Zwiększa szansę na Trafienie Krytyczne ataków Mnicha o 4.",
       activation: "pasywna",
       circle: 2,
+      grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 4 }],
     },
     {
       id: "ability:chodzacy_po_wietrze:kopniecie_jak_latajacy_smok",
@@ -356,7 +357,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Połączenie Duszy",
       page: 307,
-      text: "Twoja broń zyskuje połączenie z twoją duszą. W momencie wykupienia tej zdolności wybierz jedną z poniższych esencji, która przeniknie z twojego wnętrza i zasili broń. Dodatkowo możesz dematerializować i materializować swoją broń jako darmową akcję [raz na turę]. Możesz złączyć z duszą maksymalnie 3 bronie na raz. Połączenie broni z duszą wymaga medytacji i zajmuje co najmniej 30 minut. Jeśli nie korzystasz z żadnej broni, twoje nieuzbrojone ataki czerpią korzyści z wybranego efektu.\n- Cień: zwiększa szansę na sukces ataku podstawowego o 5. ataki podstawowe zmniejszają skuteczność leczenia otrzymywanego przez cel do końca kolejnej tury Mnicha o 2.\n- Ogień: pierwsze trafienie atakiem podstawowym w turze zada celowi obrażenia zwiększone o d4.\n- Woda: cel trafiony atakiem [wykonano rzut na obrażenia] zostaje spowolniony [2,1]. Dodatkowo, trafienia krytyczne twoich ataków podstawowych przywracają Ci 2 Energii.\n- Wiatr: akcja „Celowanie” staje się akcją darmową, którą można wykonać raz na turę. Trafienie krytyczne atakiem podstawowym sprawia, że możesz przemieścić się o 1+1/20 SPT j. w wybranym kierunku [generuje ataki okazji].\n- Ziemia: niweluje efekty „Pecha” przy rzutach 96-100. Wciąż liczą się jako niepowodzenie.\n- Błyskawica: trafienia krytyczne twoich ataków wywołują wiązkę błyskawic, która zada celowi 1d4+1 obrażeń [[przebijających|keyword:przebijajace]] [Błyskawica] i przeskoczy na maksymalnie 2 inne cele w zasięgu 3+1/20 SPT j. od celu ataku.\n- Światło: ataki podstawowe nakładają na swoje cele ładunek „Światła”. Póki znajduje się on na celu, szansa na sukces akcji ofensywnych twoich sojuszników [nie Mnicha] w ten cel wzrasta o 10. Kiedy istota otrzyma obrażenia od istoty innej niż Mnich, ładunek ulegnie detonacji i znika. Detonacja ładunku zadaje d4 [[prawdziwych|keyword:prawdziwe]] obrażeń.",
+      text: "Twoja broń zyskuje połączenie z twoją duszą. W momencie wykupienia tej zdolności wybierz jedną z poniższych esencji, która przeniknie z twojego wnętrza i zasili broń.\n\nDodatkowo możesz dematerializować i materializować swoją broń jako darmową akcję [raz na turę]. Możesz złączyć z duszą maksymalnie 3 bronie na raz. Połączenie broni z duszą wymaga medytacji i zajmuje co najmniej 30 minut.\n\nJeśli nie korzystasz z żadnej broni, twoje nieuzbrojone ataki czerpią korzyści z wybranego efektu.\n- Cień: zwiększa szansę na sukces ataku podstawowego o 5. ataki podstawowe zmniejszają skuteczność leczenia otrzymywanego przez cel do końca kolejnej tury Mnicha o 2.\n- Ogień: pierwsze trafienie atakiem podstawowym w turze zada celowi obrażenia zwiększone o d4.\n- Woda: cel trafiony atakiem [wykonano rzut na obrażenia] zostaje spowolniony [2,1]. Dodatkowo, trafienia krytyczne twoich ataków podstawowych przywracają Ci 2 Energii.\n- Wiatr: akcja „Celowanie” staje się akcją darmową, którą można wykonać raz na turę. Trafienie krytyczne atakiem podstawowym sprawia, że możesz przemieścić się o 1+1/20 SPT j. w wybranym kierunku [generuje ataki okazji].\n- Ziemia: niweluje efekty „Pecha” przy rzutach 96-100. Wciąż liczą się jako niepowodzenie.\n- Błyskawica: trafienia krytyczne twoich ataków wywołują wiązkę błyskawic, która zada celowi 1d4+1 obrażeń [[przebijających|keyword:przebijajace]] [Błyskawica] i przeskoczy na maksymalnie 2 inne cele w zasięgu 3+1/20 SPT j. od celu ataku.\n- Światło: ataki podstawowe nakładają na swoje cele ładunek „Światła”. Póki znajduje się on na celu, szansa na sukces akcji ofensywnych twoich sojuszników [nie Mnicha] w ten cel wzrasta o 10. Kiedy istota otrzyma obrażenia od istoty innej niż Mnich, ładunek ulegnie detonacji i znika. Detonacja ładunku zadaje d4 [[prawdziwych|keyword:prawdziwe]] obrażeń.",
       activation: "pasywna",
       circle: 3,
       puCost: 3,
@@ -366,7 +367,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Przeminęło z trafieniem krytycznym",
       page: 307,
-      text: "Wszystkie zdolności, które zadają obrażenia, mogą wywołać trafienie krytyczne [nie działa w przypadku zdolności zapewnianych przez przedmioty]. Zdolności typu „grad” nie zadają 150% obrażeń w przypadku trafienia krytycznego, a zamiast tego powodują wyprowadzenie jednego dodatkowego ciosu z serii – może być nadliczbowy [np. zdolność „grad (4)” może wyprowadzić 5 instancji obrażeń].",
+      text: "Wszystkie zdolności, które zadają obrażenia, mogą wywołać trafienie krytyczne [nie działa w przypadku zdolności zapewnianych przez przedmioty].\n\nZdolności typu „grad” nie zadają 150% obrażeń w przypadku trafienia krytycznego, a zamiast tego powodują wyprowadzenie jednego dodatkowego ciosu z serii – może być nadliczbowy [np. zdolność „grad (4)” może wyprowadzić 5 instancji obrażeń].",
       activation: "pasywna",
       circle: 3,
       puCost: 3,
@@ -411,7 +412,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Złamanie Limitu: Pięści Smoka",
       page: 308,
-      text: '„Złamanie Limitu”!] Na 3 tury [wliczając obecną] twoje zdolności wymagające wolnej ręki oraz ataki podstawowe zadają dodatkowo 1d6+1 obrażeń [[prawdziwych|keyword:prawdziwe]] [Ogień] w [[stożku|keyword:stozek]] za celem (nie wliczając celu). Efekt może aktywować się raz na turę. Podczas trwania zdolności, trafienie krytyczne akcji ofensywnej podwaja te obrażenia i skraca czas odnowienia "Ognistej Pięści" o dodatkową turę. Można użyć raz na 10 tur.',
+      text: '„Złamanie Limitu”!] Na 3 tury [wliczając obecną] twoje zdolności wymagające wolnej ręki oraz ataki podstawowe zadają dodatkowo 1d6+1 obrażeń [[prawdziwych|keyword:prawdziwe]] [Ogień] w [[stożku|keyword:stozek]] za celem (nie wliczając celu). Efekt może aktywować się raz na turę.\n\nPodczas trwania zdolności, trafienie krytyczne akcji ofensywnej podwaja te obrażenia i skraca czas odnowienia "Ognistej Pięści" o dodatkową turę. Można użyć raz na 10 tur.',
       activation: "aktywna",
       fields: {
         Typ: "wzmocnienie, [[prawdziwe|keyword:prawdziwe]]",

@@ -13,6 +13,8 @@
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
 import {
+  type ArmorSlot,
+  type DerivedStatGrant,
   GRANT_CHARACTERISTICS,
   type Grant,
   type GrantCharacteristic,
@@ -184,7 +186,7 @@ export interface WalkResult {
   grants: ReachedGrant[];
   /** Every active choice, once, in reach order. */
   choices: ActiveChoice[];
-  /** Every entry whose own grants count. */
+  /** Every entry the character reaches; the grants of all but open quests count. */
   reachedIds: ReadonlySet<string>;
   context: GrantContext;
   /** Choices with no pick yet (`<entryId>/<choiceId>`). */
@@ -206,6 +208,8 @@ export const walkGrants = (
   level: number,
   /** Abilities the character owns outside grants (bought): an `abilityOrPoints` gives PU. */
   boughtIds: ReadonlySet<string> = new Set(),
+  /** Quests whose reward waits: they are reached, but nothing of theirs counts yet. */
+  isOpenQuest: (entryId: string) => boolean = () => false,
 ): WalkResult => {
   const seen = new Set<string>();
   const usedPicks = new Set<string>();
@@ -277,6 +281,14 @@ export const walkGrants = (
   ) => {
     if (seen.has(entryId)) return;
     seen.add(entryId);
+    if (isOpenQuest(entryId)) {
+      // Its picks stay saved for when the quest is done again.
+      for (const grant of handbookGrantsFor(entryId)) {
+        if (grant.kind === "choice" || grant.kind === "characteristicChoice")
+          usedPicks.add(choiceKey(entryId, grant.id));
+      }
+      return;
+    }
     for (const grant of handbookGrantsFor(entryId)) {
       if (
         grant.kind === "talentOption" ||
@@ -470,7 +482,9 @@ export interface HandbookStatGrants {
   movement: Record<MovementKey, SkillContribution[]>;
   speed: SkillContribution[];
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
-  armor: SkillContribution[];
+  armor: (SkillContribution & { unlessArmorInSlot?: ArmorSlot })[];
+  /** Numbers with a formula of their own (Odwaga, Szarża's damage…): derive() puts them together. */
+  sheet: { sourceId: string; grant: DerivedStatGrant }[];
 }
 
 export const emptyStatGrants = (): HandbookStatGrants => ({
@@ -481,6 +495,7 @@ export const emptyStatGrants = (): HandbookStatGrants => ({
   speed: [],
   points: {},
   armor: [],
+  sheet: [],
 });
 
 /** Adds `amount` to the source's part (several grants of one source add up). */
@@ -511,10 +526,12 @@ const addStatGrant = (
   pick: string | undefined,
 ): string | undefined => {
   switch (grant.kind) {
-    case "characteristic":
-      stats.characteristics[grant.stat] ??= [];
-      addPart(stats.characteristics[grant.stat] ?? [], sourceId, grant.amount);
+    case "characteristic": {
+      const { stat, amount } = grant;
+      stats.characteristics[stat] ??= [];
+      addPart(stats.characteristics[stat] ?? [], sourceId, amount);
       return undefined;
+    }
     case "characteristicChoice": {
       if (!isGrantCharacteristic(pick)) return `characteristic:${pick}`;
       stats.characteristics[pick] ??= [];
@@ -540,8 +557,15 @@ const addStatGrant = (
       stats.points[grant.pool] ??= [];
       addPart(stats.points[grant.pool] ?? [], sourceId, grant.amount);
       return undefined;
-    case "armor":
-      addPart(stats.armor, sourceId, grant.amount);
+    case "armor": {
+      const { amount, unlessArmorInSlot } = grant;
+      if (unlessArmorInSlot)
+        stats.armor.push({ sourceId, amount, unlessArmorInSlot });
+      else addPart(stats.armor, sourceId, amount);
+      return undefined;
+    }
+    case "derivedStat":
+      stats.sheet.push({ sourceId, grant });
       return undefined;
   }
 };

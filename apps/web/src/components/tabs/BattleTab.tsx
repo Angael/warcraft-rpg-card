@@ -1,3 +1,4 @@
+import { FightPanel } from "@/campaign/components/FightPanel";
 import {
   AbilityList,
   type AbilityListGroup,
@@ -70,12 +71,13 @@ export function BattleTab() {
   }, [battleAbilityGroups, abilityQuery, searchedNotes]);
 
   return (
-    <Stack gap="lg">
+    <Stack gap="md">
+      <FightPanel />
       <div className={classes.columns}>
         <Stack gap="md">
           <AttackTile />
 
-          <WeaponsTile readOnly />
+          <WeaponsTile />
 
           <CharacteristicsTile />
 

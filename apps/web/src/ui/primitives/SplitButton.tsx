@@ -1,0 +1,104 @@
+/**
+ * Why: one joined button with a main action, a few visible side actions, and the rest behind a caret menu ("Nowa
+ * notatka | Nowy folder | ▾"). The main part does the usual thing in one click; nothing common hides in a menu.
+ * Use in: an "add" control with one default and a few rarer kinds. Keep out: a choice of value (Segmented), many
+ * equal actions (Menu alone).
+ */
+import { ChevronDown } from "lucide-react";
+import { type ReactNode, useState } from "react";
+import { Menu } from "./Menu";
+import s from "./SplitButton.module.css";
+import { Button, IconButton } from "./Surface";
+import type { Tone } from "./styleProps";
+import { cx } from "./styleProps";
+
+export interface SplitAction {
+  label: string;
+  icon?: ReactNode;
+  /** Only the icon shows, the label is its tooltip (a side action where room is short). */
+  iconOnly?: boolean;
+  onClick: () => void;
+}
+
+export type SplitButtonProps = {
+  /** The first is the main action (filled); the others are quieter parts beside it. */
+  actions: readonly [SplitAction, ...SplitAction[]];
+  /** MenuItem/MenuLabel/MenuDivider behind the caret; no caret without it. */
+  menu?: ReactNode;
+  /** Names the caret, e.g. "Więcej: dodaj…". */
+  menuLabel?: string;
+  menuWidth?: number;
+  tone?: Tone;
+  className?: string;
+};
+
+export function SplitButton({
+  actions: [main, ...rest],
+  menu,
+  menuLabel = "Więcej",
+  menuWidth = 220,
+  tone = "accent",
+  className,
+}: SplitButtonProps) {
+  const [opened, setOpened] = useState(false);
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a group of buttons, not a fieldset of inputs
+    <div className={cx(s.split, className)} role="group">
+      <Button
+        tone={tone}
+        className={s.part}
+        leftSection={main.icon}
+        onClick={main.onClick}
+      >
+        {main.label}
+      </Button>
+      {rest.map((action) =>
+        action.iconOnly ? (
+          <IconButton
+            key={action.label}
+            tone={tone}
+            variant="light"
+            size="md"
+            className={cx(s.part, s.square)}
+            tooltip={action.label}
+            onClick={action.onClick}
+          >
+            {action.icon}
+          </IconButton>
+        ) : (
+          <Button
+            key={action.label}
+            tone={tone}
+            variant="light"
+            className={s.part}
+            leftSection={action.icon}
+            onClick={action.onClick}
+          >
+            {action.label}
+          </Button>
+        ),
+      )}
+      {menu ? (
+        <Menu
+          opened={opened}
+          onChange={setOpened}
+          width={menuWidth}
+          placement="bottom-end"
+          trigger={
+            <IconButton
+              tone={tone}
+              variant="light"
+              size="md"
+              className={cx(s.part, s.caret)}
+              tooltip={menuLabel}
+            >
+              <ChevronDown size={16} />
+            </IconButton>
+          }
+        >
+          {menu}
+        </Menu>
+      ) : null}
+    </div>
+  );
+}

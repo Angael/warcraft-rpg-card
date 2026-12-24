@@ -1,4 +1,5 @@
 .strip {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -39,6 +40,24 @@
   line-height: 1.1;
 }
 
+/* Five pools (Energia and Gniew at once, and a class resource): each is as wide as its numbers need. */
+.meters[data-crowded] {
+  gap: 7px;
+  padding-inline: 2px;
+}
+.meters[data-crowded] .meter {
+  flex-basis: auto;
+}
+.meters[data-crowded] .meterHead {
+  gap: 2px;
+}
+.meters[data-crowded] .meterIcon {
+  width: 12px;
+}
+.meters[data-crowded] .meterValue {
+  font-size: 0.72rem;
+}
+
 .meterIcon {
   flex-shrink: 0;
   align-self: center;
@@ -52,6 +71,27 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* A renewal's change takes the value's place while it is on show (no room for both), then gives it back. */
+.meterHead {
+  position: relative;
+}
+.meterDelta {
+  animation-delay: 150ms;
+}
+.meterValue {
+  transition: opacity 200ms var(--ease-out);
+}
+.meterHead:has(.meterDelta) .meterValue {
+  opacity: 0;
+}
+.meterHead:has(.meterDelta[data-leaving]) .meterValue {
+  opacity: 1;
+  transition-duration: var(--renewal-fade, 500ms);
+}
+.meterHead:has(.meterDelta[data-still]:not([data-leaving])) .meterValue {
+  transition: none;
 }
 
 .meterValue {
@@ -75,7 +115,8 @@
   height: 100%;
   border-radius: inherit;
   background: var(--meter-tone);
-  transition: width var(--dur-med) var(--ease-out);
+  transition: width var(--nudge-fill-dur, var(--dur-med))
+    var(--nudge-fill-ease, var(--ease-out));
 }
 
 .chevron {

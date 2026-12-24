@@ -52,6 +52,14 @@ const data: PathFile = {
           text: "postać otrzymuje bonus do „Majsterkowania” o wartości +1/5 INT.",
           classPathId: "classPath:majster:gnomia_inzynieria",
           level: 1,
+          grants: [
+            {
+              kind: "skillChance",
+              skillId: "skill:majsterkowanie",
+              amount: 0,
+              per: { of: "INT", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:majster:gnomia_inzynieria:1:opt_3",
@@ -92,7 +100,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Perfekcjonizm",
           page: 173,
-          text: "ilekroć postać wykonuje rzut na sukces i osiąga przynajmniej 5 stopni sukcesu, zyskuje ładunek „Perfekcjonizmu” [można posiadać maksymalnie 1/10 INT ładunków]. Kiedy postać nie zdaje rzutu na sukces, może poświęcić wszystkie zebrane przez siebie ładunki, by zapewnić sobie bonus do szans tego rzutu o wartości 3 x liczba ładunków, potencjalnie zmieniając porażkę na sukces. Na początku każdego dnia postać traci połowę posiadanych ładunków „Perfekcjonizmu”.",
+          text: "ilekroć postać wykonuje rzut na sukces i osiąga przynajmniej 5 stopni sukcesu, zyskuje ładunek „Perfekcjonizmu” [można posiadać maksymalnie 1/10 INT ładunków].\n\nKiedy postać nie zdaje rzutu na sukces, może poświęcić wszystkie zebrane przez siebie ładunki, by zapewnić sobie bonus do szans tego rzutu o wartości 3 x liczba ładunków, potencjalnie zmieniając porażkę na sukces. Na początku każdego dnia postać traci połowę posiadanych ładunków „Perfekcjonizmu”.",
           classPathId: "classPath:majster:gnomia_inzynieria",
           level: 4,
         },
@@ -243,6 +251,38 @@ const data: PathFile = {
             reward:
               "Zyskujesz dostęp do zdolności Kręgu 3-ciego ze wszystkich Ksiąg Majstra, jak również 8 PU do wykorzystania na zdolności z Ksiąg Majstra. Postać nie otrzymuje dodatkowych bonusów poziomu 13-tego z tej Ścieżki.",
           },
+          grants: [
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:inzynieria_ogolna",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:rozbiorka",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:wsparcie",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:fortyfikacja",
+              circle: 3,
+            },
+            {
+              kind: "abilityPoints",
+              amount: 8,
+              schoolIds: [
+                "abilitySchool:inzynieria_ogolna",
+                "abilitySchool:rozbiorka",
+                "abilitySchool:wsparcie",
+                "abilitySchool:fortyfikacja",
+              ],
+            },
+          ],
         },
       ],
     },

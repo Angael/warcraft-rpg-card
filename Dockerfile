@@ -6,6 +6,7 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/package.json
 COPY apps/api/package.json apps/api/package.json
+COPY packages/campaign/package.json packages/campaign/package.json
 COPY packages/handbook/package.json packages/handbook/package.json
 RUN corepack enable && corepack prepare pnpm@10.33.2 --activate \
   && pnpm --filter @wrpg/web... --filter @wrpg/api install --frozen-lockfile

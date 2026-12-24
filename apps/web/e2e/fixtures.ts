@@ -13,6 +13,9 @@ export const test = base.extend<{ browserChecks: undefined }>({
       await page.route("**/api/auth/me", (route) =>
         route.fulfill({ json: { user: null } }),
       );
+      await page.route("**/api/campaigns", (route) =>
+        route.fulfill({ json: [] }),
+      );
       await page.route("https://pulse.widacki.me/**", (route) =>
         route.fulfill({
           status: 204,

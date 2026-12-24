@@ -66,18 +66,18 @@ export function StarterKitChoice({
             <MarkerList size="sm" tone="neutral" minColumnWidth={220}>
               {items.map((item, idx) => (
                 <span key={`${item.name}-${idx}`}>
-                  {item.quantity > 1 ? (
+                  {item.count > 1 ? (
                     <Text as="span" weight="bold" color="muted">
-                      {item.quantity}×{" "}
+                      {item.count}×{" "}
                     </Text>
                   ) : null}
                   <Text as="span" weight="medium" color="default">
                     {item.name}
                   </Text>
-                  {item.description ? (
+                  {(item.listNote ?? item.notes) ? (
                     <Text as="span" size="xs" color="muted">
                       {" "}
-                      — {item.description}
+                      — {item.listNote ?? item.notes}
                     </Text>
                   ) : null}
                 </span>

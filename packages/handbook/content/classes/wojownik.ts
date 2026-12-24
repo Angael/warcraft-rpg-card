@@ -20,7 +20,7 @@ const data: ClassFile = {
       width: 325,
       height: 342,
     },
-    text: "Ekwipunek początkowy:\n- miecz dwuręczny lub topór jednoręczny + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 3x Oszczep lub 5x Topór do rzucania\n- prowiant na 5 dni\n\nZdolności:\n- „Gniew” (pasywna)\n- „Heroiczny Cios” (aktywna)\n- „Triumf” (pasywna)\n\nUmiejętności podstawowe: [[Atletyka|skill:atletyka]] (1 i 2), [[Zastraszanie & Przesłuchiwanie|skill:zastraszanie_przesluchiwanie]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Parada|skill:parada]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Sztuki Walki|skill:sztuki_walki]] (1)\n\nUmiejętności zaawansowane:\n\n[[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1 i 2)",
+    text: "Ekwipunek początkowy:\n- miecz dwuręczny lub topór jednoręczny + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 3x Oszczep lub 5x Topór do rzucania\n- prowiant na 5 dni\n\nZdolności:\n- „Gniew” (pasywna)\n- „Heroiczny Cios” (aktywna)\n- „Triumf” (pasywna)\n\nUmiejętności podstawowe: [[Atletyka|skill:atletyka]] (1 i 2), [[Zastraszanie & Przesłuchiwanie|skill:zastraszanie_przesluchiwanie]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Parada|skill:parada]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Sztuki Walki|skill:sztuki_walki]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1 i 2)",
     fields: {
       "Dostępny typ pancerza": "tkanina, skóra, lekki i płytowy",
       Cechy: "+2 WS, +2 STR, +2 STA lub +2 CHA",
@@ -263,7 +263,7 @@ const data: ClassFile = {
           classId: "class:wojownik",
           level: 20,
           activation: "pasywna",
-          text: "kiedy jeden z twoich sojuszników umiera bądź traci przytomność, generujesz 3 Gniewu. Efekt może wystąpić maksymalnie raz za sojusznika na godzinę. Możesz użyć 1 punkt Gniewu, by najbliższa (w tej turze) umiejętność Zabezpieczenie Rany („Pierwsza Pomoc & Medycyna”) użyta wobec nieprzytomnego celu była akcją darmową o pewnym sukcesie.",
+          text: "kiedy jeden z twoich sojuszników umiera bądź traci przytomność, generujesz 3 Gniewu. Efekt może wystąpić maksymalnie raz za sojusznika na godzinę.\n\nMożesz użyć 1 punkt Gniewu, by najbliższa (w tej turze) umiejętność Zabezpieczenie Rany („Pierwsza Pomoc & Medycyna”) użyta wobec nieprzytomnego celu była akcją darmową o pewnym sukcesie.",
         },
         {
           id: "talent:wojownik:20:heroiczna_szarza",
@@ -413,6 +413,67 @@ const data: ClassFile = {
           level: 5,
           activation: "pasywna",
           text: "zwiększa wszystkie Cechy o 2+1/5 poziomu oraz zapewnia +0,5 Pancerza, jeśli postać nie nosi elementu pancerza na Głowie.",
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "WS",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "BS",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "AGY",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "PER",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "armor",
+              amount: 0.5,
+              unlessArmorInSlot: "Głowa",
+            },
+          ],
         },
         {
           id: "talent:wojownik:5:krzykacz",
@@ -426,7 +487,7 @@ const data: ClassFile = {
           grants: [
             {
               kind: "resourceMax",
-              resource: "classResource",
+              resource: "triumph",
               amount: 1,
             },
             {
@@ -461,10 +522,33 @@ const data: ClassFile = {
           level: 5,
           activation: "aktywna",
           fields: {
+            Typ: "okrzyk",
+            "Czas rzucania": "darmowe",
+            Koszt: "2 Triumfu",
+            Zasięg: "3+1/20 CHA",
             Szansa: "pewne",
             Odnowienie: "raz na 4 tury na cel",
           },
           text: "wojownik wywołuje test na [[Strach|keyword:strach_x]] (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
+          mechanics: {
+            cost: [
+              {
+                resource: "triumph",
+                amount: 2,
+              },
+            ],
+            range: {
+              base: 3,
+              scale: {
+                characteristic: "CHA",
+                add: 1,
+                per: 20,
+              },
+            },
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "talent:wojownik:5:tratujaca_szarza",

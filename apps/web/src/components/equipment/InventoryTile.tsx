@@ -1,43 +1,195 @@
 /**
- * Why: the backpack: one free-text page, edited in place, plus the alchemy stock kept by the Alchemy tab.
- * What the sheet reads in the text is highlighted (`lib/backpackNotes`): weights ("0,5 j", counted in the
- * load), formulas ("INT/15", "1/10 INT", "STR", shown as this character's number while reading) and item
- * bonuses ("+7 INT").
+ * Why: everything the character owns in one list: weapons, armour, amulets, potions, rope, and below it what their
+ * mounts carry. Sections follow the type
+ * of the item; where there is room, weapons and armour stand on the left and the rest on the right. Battle and the
+ * load bar read the same items.
  * Use in: EquipmentTab, BattleTab.
  */
-import { AlchemyInventoryList } from "@/components/alchemy/AlchemyInventoryList";
+import {
+  AlchemyInventoryList,
+  useAlchemyInventory,
+} from "@/components/alchemy/AlchemyInventoryList";
+import { useBags } from "@/components/companions/useCompanions";
+import { useFormulaValues } from "@/components/shared/FormulaText";
+import { isOnCharacter, wornArmorValue } from "@/domain/character/gear";
+import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, TextPad, UiTile } from "@/ui";
-import { Backpack } from "lucide-react";
-import { useBackpackMarks } from "./backpackMarks";
+import { Button, EmptyState, IconButton, Stack, TextInput, UiTile } from "@/ui";
+import { Backpack, ListChecks, Search, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { BagLoad } from "./BagLoad";
+import { GearAdd } from "./GearAdd";
+import { GearRow } from "./GearRow";
+import { InventorySection } from "./InventorySection";
+import s from "./InventoryTile.module.css";
+import { PackDialog } from "./PackDialog";
+import {
+  COMBAT_SECTIONS,
+  GEAR_TYPE_INFO,
+  type GearSection,
+  OTHER_SECTIONS,
+} from "./gearTypes";
 
 export function InventoryTile() {
-  const inventoryNotes = useCharacterStore(
-    (state) => state.character.equipment.inventoryNotes,
-  );
-  const updateInventoryNotes = useCharacterStore(
-    (state) => state.updateInventoryNotes,
-  );
-  const marks = useBackpackMarks();
+  const gear = useCharacterStore((state) => state.character.gear);
+  const values = useFormulaValues();
+  const [query, setQuery] = useState("");
+  const alchemy = useAlchemyInventory(query);
+  const bags = useBags();
+  const [packedId, setPackedId] = useState<string | null>(null);
+  const packed = bags.find((bag) => bag.companionId === packedId);
+  const [addedId, setAddedId] = useState<string | null>(null);
+  const search = useRef<HTMLInputElement>(null);
+
+  const found = query.trim()
+    ? new Set(
+        fuzzySearch(gear, query, (item) => [
+          item.name,
+          item.notes,
+          GEAR_TYPE_INFO[item.type].label,
+        ]),
+      )
+    : null;
+  const shown = found ? gear.filter((item) => found.has(item)) : gear;
+  const carried = shown.filter(isOnCharacter);
+  const shownBags = bags.flatMap((bag) => {
+    const items = bag.items.filter((item) => shown.includes(item));
+    return items.length || !found ? [{ bag, items }] : [];
+  });
+
+  const renderSections = (sections: readonly GearSection[]) =>
+    sections.flatMap(({ label, types }) => {
+      const items = types.flatMap((type) =>
+        carried.filter((item) => item.type === type),
+      );
+      if (items.length === 0) return [];
+      const armor = items.reduce((sum, item) => sum + wornArmorValue(item), 0);
+      return [
+        <InventorySection
+          key={label}
+          label={label}
+          note={armor > 0 ? `razem ${armor}` : undefined}
+        >
+          {items.map((item) => (
+            <GearRow
+              key={item.id}
+              item={item}
+              values={values}
+              isNew={item.id === addedId}
+              bags={bags}
+            />
+          ))}
+        </InventorySection>,
+      ];
+    });
+  const combat = renderSections(COMBAT_SECTIONS);
+  const other = renderSections(OTHER_SECTIONS);
 
   return (
     <UiTile
       title="Plecak"
       titleIcon={<Backpack size={18} />}
       collapsible={false}
-    >
-      <Stack gap="sm">
-        <TextPad
-          label="Przedmioty i ekwipunek"
-          hideLabel
-          placeholder="Przedmioty, zasoby, notatki… Waga wpisana jako „0,5 j” liczy się do obciążenia; „INT/15” albo „1/10 INT” pokaże wynik."
-          minRows={6}
-          value={inventoryNotes}
-          onChange={updateInventoryNotes}
-          marks={marks}
+      rightSection={
+        <TextInput
+          ref={search}
+          className={s.search}
+          size="sm"
+          aria-label="Szukaj w plecaku"
+          placeholder="Szukaj"
+          autoComplete="off"
+          value={query}
+          onClick={(event) => event.currentTarget.select()}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+          leftSection={<Search size={14} />}
+          rightSection={
+            query ? (
+              <IconButton
+                size="sm"
+                tooltip="Wyczyść wyszukiwanie"
+                onClick={() => {
+                  setQuery("");
+                  search.current?.focus();
+                }}
+              >
+                <X size={14} />
+              </IconButton>
+            ) : null
+          }
         />
-        <AlchemyInventoryList />
+      }
+    >
+      <Stack gap="md" className={s.body}>
+        <GearAdd
+          onAdded={(id) => {
+            setQuery("");
+            setAddedId(id);
+          }}
+        />
+        {carried.length + alchemy.length === 0 &&
+        !(found && shownBags.length) ? (
+          <EmptyState size="sm">
+            {found ? "Nic nie pasuje." : "Plecak jest pusty."}
+          </EmptyState>
+        ) : null}
+        <div className={s.columns}>
+          {combat.length > 0 ? <Stack gap="md">{combat}</Stack> : null}
+          {other.length > 0 || alchemy.length > 0 ? (
+            <Stack gap="md">
+              {other}
+              <AlchemyInventoryList entries={alchemy} />
+            </Stack>
+          ) : null}
+        </div>
+        {shownBags.length > 0 ? (
+          <div className={s.columns}>
+            {shownBags.map(({ bag, items }) => (
+              <InventorySection
+                key={bag.companionId}
+                label={`Juki: ${bag.name}`}
+                note={
+                  <>
+                    <BagLoad bag={bag} />
+                    {bag.along ? null : " · nie ma go przy tobie"}
+                  </>
+                }
+                action={
+                  bag.along ? (
+                    <Button
+                      size="compact-sm"
+                      variant="light"
+                      leftSection={<ListChecks size={14} />}
+                      aria-label={`Spakuj juki: ${bag.name}`}
+                      onClick={() => setPackedId(bag.companionId)}
+                    >
+                      Spakuj
+                    </Button>
+                  ) : undefined
+                }
+              >
+                {items.length ? (
+                  items.map((item) => (
+                    <GearRow
+                      key={item.id}
+                      item={item}
+                      values={values}
+                      bags={bags}
+                    />
+                  ))
+                ) : (
+                  <li className={s.emptyBag}>
+                    Puste. Rzeczy w jukach nie obciążają postaci, ale też nic
+                    jej nie dają.
+                  </li>
+                )}
+              </InventorySection>
+            ))}
+          </div>
+        ) : null}
       </Stack>
+      {packed ? (
+        <PackDialog bag={packed} onClose={() => setPackedId(null)} />
+      ) : null}
     </UiTile>
   );
 }

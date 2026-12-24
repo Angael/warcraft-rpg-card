@@ -40,7 +40,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Jasnowidzenie",
           page: 108,
-          text: "na początku sesji wykonujesz 3 rzuty d100. Rzuty te mogą odpowiadać akcjom z przyszłości. Gdy istota którą widzisz wykonuje test, którego jesteś świadomy, możesz podmienić wynik rzutu z jedną z wyrzuconych przez Ciebie kości. Możesz zamienić rzuty swoje, sojusznika lub wroga. Podmiana następuje po ujawnieniu efektu rzutu [np. trafienie, trafienie kryt., niepowodzenie itp.]. Rzut sprzed zamiany uważany jest za alternatywną przyszłość, która się nie wydarzyła. Zamiany można użyć 1 raz na turę (obecnej istoty)",
+          text: "na początku sesji wykonujesz 3 rzuty d100. Rzuty te mogą odpowiadać akcjom z przyszłości.\n\nGdy istota którą widzisz wykonuje test, którego jesteś świadomy, możesz podmienić wynik rzutu z jedną z wyrzuconych przez Ciebie kości. Możesz zamienić rzuty swoje, sojusznika lub wroga.\n\nPodmiana następuje po ujawnieniu efektu rzutu [np. trafienie, trafienie kryt., niepowodzenie itp.]. Rzut sprzed zamiany uważany jest za alternatywną przyszłość, która się nie wydarzyła. Zamiany można użyć 1 raz na turę (obecnej istoty)",
           fields: {
             Odnowienie: "raz na turę",
           },
@@ -61,6 +61,13 @@ const data: PathFile = {
           text: "kiedy osiągniesz 40 SPT, zyskujesz 1 dodatkowy Punkt Przeznaczenia.",
           classPathId: "classPath:kaplan:prorok",
           level: 1,
+          grants: [
+            {
+              kind: "destinyPoints",
+              amount: 0,
+              per: { of: "SPT", every: 40, max: 1 },
+            },
+          ],
         },
         {
           id: "pathOption:kaplan:prorok:1:medrzec",
@@ -70,6 +77,14 @@ const data: PathFile = {
           text: "twoja Inteligencja rośnie o 5+1/5 SPT.",
           classPathId: "classPath:kaplan:prorok",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 5,
+              per: { of: "SPT", every: 5 },
+            },
+          ],
         },
       ],
     },
@@ -89,7 +104,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Zamyślenie Proroka",
           page: 108,
-          text: "możesz pogrążyć się w zadumie, by zapytać siły wyższe o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Nie musi ona zawierać dokładnej odpowiedzi na zadane pytanie. Przeprowadzenie rytuału zajmuje 30 minut. Możesz przeprowadzić 1 rytuał dziennie.",
+          text: "możesz pogrążyć się w zadumie, by zapytać siły wyższe o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Nie musi ona zawierać dokładnej odpowiedzi na zadane pytanie.\n\nPrzeprowadzenie rytuału zajmuje 30 minut. Możesz przeprowadzić 1 rytuał dziennie.",
           classPathId: "classPath:kaplan:prorok",
           level: 4,
         },

@@ -1,0 +1,120 @@
+/* Opacity and transforms only: it runs over the whole page while the table under it moves too. */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--text);
+}
+.dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--bg-board) 88%, black) 20%,
+    color-mix(in srgb, var(--bg-board) 45%, black) 100%
+  );
+  animation: dark var(--length) ease both;
+}
+@keyframes dark {
+  0% {
+    opacity: 0;
+  }
+  14%,
+  58% {
+    opacity: 0.86;
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+/* The light the number lands in: a blade across the whole page. */
+.flare {
+  position: absolute;
+  inset: calc(50% - 130px) 0 auto;
+  height: 260px;
+  background: radial-gradient(
+      ellipse 34% 1.5px at center,
+      var(--accent-3),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 30% 50% at center,
+      color-mix(in srgb, var(--accent-5) 48%, transparent),
+      transparent
+    );
+  animation: flare var(--length) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes flare {
+  0%,
+  8% {
+    opacity: 0;
+    transform: scaleX(0.05);
+  }
+  26% {
+    opacity: 1;
+    transform: scaleX(1.5);
+  }
+  60% {
+    opacity: 0.55;
+    transform: scaleX(1.8);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: scaleX(2);
+  }
+}
+.plate {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-display);
+}
+.word,
+.opens {
+  animation: words var(--length) var(--ease-out) both;
+}
+.word {
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.number {
+  font-size: clamp(9rem, 26vmin, 17rem);
+  font-weight: 800;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.05;
+  will-change: transform;
+}
+.opens {
+  min-height: 1.4em;
+  max-width: 80vw;
+  overflow: hidden;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@keyframes words {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  28%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

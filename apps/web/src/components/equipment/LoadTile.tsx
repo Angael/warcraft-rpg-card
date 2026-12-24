@@ -1,14 +1,16 @@
 /**
- * Why: how much the character carries against the limit, as one bar split by what weighs (weapons, backpack
- * notes, alchemy). All computed; the formula and the overload rule are in the tooltip.
+ * Why: how much the character carries against the limit, as one bar split by what weighs (weapons, armour,
+ * other items, alchemy). All computed; the formula and the overload rule are in the tooltip.
  * Use in: EquipmentTab.
  */
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
+import {
+  characterLoad,
+  characterMaxLoad,
+} from "@/domain/character/combatSummary";
+import { gearLoad, isOnCharacter, isWeapon } from "@/domain/character/gear";
 import { calculateAlchemyStockWeight } from "@/lib/alchemy/engine";
-import { sumInventoryWeightsFromNotes } from "@/lib/backpackNotes";
-import { calculateEncumbrance } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -19,36 +21,29 @@ import s from "./LoadTile.module.css";
 const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 
 export function LoadTile() {
-  const inventoryNotes = useCharacterStore(
-    (state) => state.character.equipment.inventoryNotes,
-  );
-  const weapons = useCharacterStore((state) => state.character.weapons);
+  const owned = useCharacterStore((state) => state.character.gear);
+  const gear = owned.filter(isOnCharacter);
   const alchemy = useCharacterStore((state) => state.character.alchemy);
-  const size = useCharacterStore(
-    (state) => state.character.physicalAttributes.size,
-  );
   const character = useCharacterStore((state) => state.character);
   const derived = useDerivedCharacter();
-  const { characteristics, skillRanks } = derived;
-
-  const limit = calculateEncumbrance(
-    characteristics.STR.total,
-    characteristics.STA.total,
-    size === "Mały" || size === "Duży" ? size : "Średni",
-    getSkillRankByKey(skillRanks, "skill:atletyka"),
-  );
+  const limit = characterMaxLoad(character);
   const parts = [
     {
       key: "weapons",
       label: "Broń",
-      load: oneDecimal(
-        weapons.reduce((sum, weapon) => sum + weapon.weight * weapon.count, 0),
-      ),
+      load: gearLoad(gear.filter((item) => isWeapon(item.type))),
+    },
+    {
+      key: "armor",
+      label: "Pancerz",
+      load: gearLoad(gear.filter((item) => item.type === "armor")),
     },
     {
       key: "notes",
-      label: "Plecak",
-      load: sumInventoryWeightsFromNotes(inventoryNotes),
+      label: "Reszta plecaka",
+      load: gearLoad(
+        gear.filter((item) => !isWeapon(item.type) && item.type !== "armor"),
+      ),
     },
     {
       key: "alchemy",
@@ -56,7 +51,7 @@ export function LoadTile() {
       load: calculateAlchemyStockWeight(alchemy),
     },
   ].filter((part) => part.load > 0);
-  const load = oneDecimal(parts.reduce((sum, part) => sum + part.load, 0));
+  const load = characterLoad(character);
   const over = oneDecimal(load - limit);
   const scale = Math.max(load, limit, 0.1);
 

@@ -3,8 +3,10 @@
  * riding it changes. In a fight (`battle`) the saddlebags, barding and editing are left out.
  * Used by CompanionsTile and BattleCompanionsTile. The stat block comes from domain/companions.
  */
-import { useBackpackMarks } from "@/components/equipment/backpackMarks";
+import { BagLoad } from "@/components/equipment/BagLoad";
+import { PackDialog } from "@/components/equipment/PackDialog";
 import { FormulaText, useFormulaValues } from "@/components/shared/FormulaText";
+import type { Bag } from "@/domain/companions/bags";
 import {
   type CompanionView,
   companionView,
@@ -18,7 +20,6 @@ import {
   RIDING_RANKS,
   RIDING_SKILL_ID,
 } from "@/domain/engine/riding";
-import { sumInventoryWeightsFromNotes } from "@/lib/backpackNotes";
 import { ruleName, ruleText } from "@/lib/handbookRules";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -47,6 +48,7 @@ import {
   Copy,
   Ellipsis,
   Heart,
+  ListChecks,
   Moon,
   PawPrint,
   Pencil,
@@ -56,6 +58,7 @@ import {
 import { type ReactNode, useId, useState } from "react";
 import { useNavigate } from "react-router";
 import s from "./CompanionCard.module.css";
+import { useBags } from "./useCompanions";
 
 /** Portrait, or a paw for a creature of the player's own. */
 export function CompanionPortrait({
@@ -245,49 +248,39 @@ function ArmorFigure({
   );
 }
 
-function Saddlebags({
-  companion,
-  view,
-}: { companion: Companion; view: CompanionView }) {
-  const updateCompanion = useCharacterStore((state) => state.updateCompanion);
-  const marks = useBackpackMarks();
-  const values = useFormulaValues();
-  const capacity = statNumber(view.block.stats.capacity, values);
-  const load = sumInventoryWeightsFromNotes(companion.note);
-  const over = capacity !== null && load > capacity;
-  const label = capacity === null ? "Notatki" : "Juki i notatki";
+/** What the mount carries, by name. Items are edited in the backpack; here they are only packed. */
+function Saddlebags({ bag }: { bag: Bag }) {
+  const [packing, setPacking] = useState(false);
   return (
-    <div className={s.bags}>
+    <section className={s.bags} aria-label={`Juki: ${bag.name}`}>
       <div className={s.bagsHead}>
-        <Text size="xs" weight="semibold" color="muted">
-          {label}
+        <Text as="span" size="xs" weight="semibold" color="muted">
+          Juki
         </Text>
-        {capacity === null ? null : (
-          <Text
-            as="span"
-            size="xs"
-            weight="semibold"
-            color={over ? "danger" : "muted"}
-          >
-            {String(load).replace(".", ",")} / {capacity} j
-            {over ? ", za ciężko" : ""}
-          </Text>
-        )}
+        <BagLoad bag={bag} />
+        <Button
+          size="compact-sm"
+          variant="light"
+          leftSection={<ListChecks size={14} />}
+          onClick={() => setPacking(true)}
+        >
+          Spakuj
+        </Button>
       </div>
-      <TextPad
-        label={`${label}: ${view.name}`}
-        hideLabel
-        minRows={2}
-        placeholder={
-          capacity === null
-            ? "Czas trwania, rozkazy, notatki…"
-            : "Co niesie. Waga wpisana jako „2 j” liczy się do udźwigu."
-        }
-        value={companion.note}
-        onChange={(note) => updateCompanion(companion.id, { note })}
-        marks={marks}
-      />
-    </div>
+      <Text size="sm" color={bag.items.length ? undefined : "muted"}>
+        {bag.items.length
+          ? bag.items
+              .map(
+                ({ name, count }) =>
+                  `${name.trim() || "Przedmiot bez nazwy"}${count === 1 ? "" : ` ×${count}`}`,
+              )
+              .join(" · ")
+          : "Puste"}
+      </Text>
+      {packing ? (
+        <PackDialog bag={bag} onClose={() => setPacking(false)} />
+      ) : null}
+    </section>
   );
 }
 
@@ -317,6 +310,7 @@ export function CompanionCard({
   const [open, setOpen] = useState(false);
   const abilitiesId = useId();
 
+  const bag = useBags().find(({ companionId }) => companionId === companion.id);
   const view = companionView(companion);
   const { block, name } = view;
   const { stats } = block;
@@ -529,7 +523,17 @@ export function CompanionCard({
         </div>
       ) : null}
 
-      {battle ? null : <Saddlebags companion={companion} view={view} />}
+      {!battle && bag ? <Saddlebags bag={bag} /> : null}
+      {battle ? null : (
+        <TextPad
+          label={`Notatki: ${name}`}
+          hideLabel
+          minRows={1}
+          placeholder="Notatki: rozkazy, czas trwania, zwyczaje…"
+          value={companion.note}
+          onChange={(note) => updateCompanion(companion.id, { note })}
+        />
+      )}
     </Card>
   );
 }

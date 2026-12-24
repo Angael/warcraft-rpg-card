@@ -1,3 +1,4 @@
+import { createId } from "@/lib/createId";
 import { createDefaultSkillsByKey } from "@/lib/skillReferenceData";
 import {
   type CharacterAlchemyState,
@@ -22,9 +23,9 @@ import type {
   Characteristics,
   CombatStats,
   Equipment,
+  GearItem,
   Resources,
   SkillsByKey,
-  Weapon,
 } from "@/types/schemas";
 import type {
   V1PathDecisionRecord,
@@ -59,16 +60,6 @@ const isValidDateString = (value: string): boolean => {
   return !Number.isNaN(Date.parse(value));
 };
 
-const createCharacterNoteId = (): string => {
-  if (
-    typeof crypto !== "undefined" &&
-    typeof crypto.randomUUID === "function"
-  ) {
-    return crypto.randomUUID();
-  }
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-};
-
 export const createCharacterNote = (
   partial: Partial<CharacterNote>,
 ): CharacterNote => {
@@ -77,7 +68,7 @@ export const createCharacterNote = (
     id:
       typeof partial.id === "string" && partial.id.trim().length > 0
         ? partial.id
-        : createCharacterNoteId(),
+        : createId(),
     title: typeof partial.title === "string" ? partial.title : "",
     content: typeof partial.content === "string" ? partial.content : "",
     createdAt:
@@ -158,7 +149,6 @@ export interface Character {
 
   // Combat
   combatStats: CombatStats;
-  weapons: Weapon[];
 
   /** Mounts, summoned creatures and pets. */
   companions: Companion[];
@@ -174,6 +164,8 @@ export interface Character {
   };
 
   // Equipment
+  /** Everything carried or worn, in the player's order. */
+  gear: GearItem[];
   equipment: Equipment;
 
   // Abilities
@@ -218,6 +210,8 @@ export interface Character {
    * Older saves can supply creation picks through the legacy summary fields.
    */
   grantChoices: Record<string, string>;
+  /** Quest abilities: the player's counters and marks (domain/quests). Saved. */
+  quests?: import("@/domain/quests/quests").QuestRecords;
   /** v1 decisions with no handbook counterpart, kept from the v3→v4 migration. Saved. */
   legacyDecisions?: import("@/domain/save/v1Decisions").UnmappedV1Decision[];
 
@@ -314,15 +308,9 @@ export const createDefaultCharacter = (): Character => ({
     CHA: createDefaultCharacteristic(),
   },
 
-  resources: {
-    ...createDefaultResources(),
-    energyName: "Gniew",
-    energy: { current: 0, max: 10 },
-  },
+  resources: createDefaultResources(),
 
   combatStats: createDefaultCombatStats(),
-
-  weapons: [],
 
   companions: [],
   riddenCompanionId: null,
@@ -334,6 +322,7 @@ export const createDefaultCharacter = (): Character => ({
     freeBasicPu: 0,
   },
 
+  gear: [],
   equipment: createDefaultEquipment(),
 
   abilities: createDefaultAbilities(),

@@ -13,11 +13,11 @@ import {
 } from "@/data/starterKits";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { classFreeBasicPu } from "@/domain/character/creationOptions";
+import { createGear } from "@/domain/character/gear";
 import { handbookChoiceOptions } from "@/domain/engine/handbookGrants";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { ruleText } from "@/lib/handbookRules";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
-import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import { type Character, createDefaultCharacter } from "@/types/character";
 import {
   CHARACTERISTICS,
@@ -127,10 +127,6 @@ export const createCharacterFromWizardInput = (
     classPathId: input.pathId,
     pathId: input.pathId,
     physicalAttributes: { ...character.physicalAttributes, size: input.size },
-    resources: {
-      ...character.resources,
-      energyName: getDefaultEnergyResourceNameForClass(input.classId),
-    },
     characteristics: updatedCharacteristics,
     classCreationChoices: input.classId
       ? classCreationLabels(input.classId, input.grantChoices)
@@ -139,32 +135,12 @@ export const createCharacterFromWizardInput = (
   };
 
   if (input.starterKit) {
-    const kitItems = resolveStarterKitItems(
-      input.starterKit,
-      input.starterKitSelections ?? {},
-    );
-    const kitNotes = kitItems
-      .filter(({ weapon, armor }) => !weapon && !armor)
-      .map(({ name, quantity, weight, description }) =>
-        [
-          quantity > 1 ? `${quantity}× ${name}` : name,
-          description,
-          weight > 0 ? `${Number((quantity * weight).toFixed(2))} j.` : "",
-        ]
-          .filter(Boolean)
-          .join(" · "),
-      )
-      .join("\n");
     character = {
       ...character,
-      weapons: kitItems.flatMap(({ weapon }) =>
-        weapon ? [{ ...weapon }] : [],
-      ),
-      equipment: {
-        ...character.equipment,
-        armor: kitItems.flatMap(({ armor }) => (armor ? [{ ...armor }] : [])),
-        inventoryNotes: kitNotes,
-      },
+      gear: resolveStarterKitItems(
+        input.starterKit,
+        input.starterKitSelections ?? {},
+      ).map(({ listNote: _listNote, ...item }) => createGear(item)),
     };
   }
 

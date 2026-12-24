@@ -1,61 +1,46 @@
-.list {
-  display: grid;
-  gap: 8px;
-}
-
+/* Same measures as a gear row (equipment/GearRow.module.css). */
 .row {
   display: grid;
-  grid-template-columns: auto 24px minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(111, 79, 52, 0.18);
-  border-radius: 10px;
-  background: rgba(255, 248, 236, 0.7);
-  padding: 6px 8px;
+  column-gap: 8px;
+  padding: 6px 4px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
 }
-
-.count {
-  min-width: 3.5ch;
-  color: rgba(102, 52, 24, 0.95);
-  font-size: 0.8rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+.row:first-child {
+  border-top: 0;
 }
-
-.imageWrap {
-  width: 24px;
-  height: 24px;
+.row[data-empty] > :not(:last-child) {
+  opacity: 0.45;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   overflow: hidden;
-  border-radius: 6px;
-  background: linear-gradient(180deg, #efe2cd 0%, #e2d1b4 100%);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--tone-accent) 10%, transparent);
+  color: color-mix(in srgb, var(--tone-accent) 55%, var(--text));
 }
-
-.image {
-  display: block;
-  width: 24px;
-  height: 24px;
+.icon img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
-
-.fallback {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  color: #7a5d3b;
-  font-size: 0.58rem;
-  font-weight: 800;
-}
-
 .name {
-  min-width: 0;
-  color: rgba(52, 36, 20, 0.96);
-  font-size: 0.86rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.3;
 }
-
-.actions {
-  display: flex;
-  gap: 10px;
+.weight {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 560px) {
+  .row {
+    column-gap: 6px;
+    padding-inline: 0;
+  }
 }

@@ -72,7 +72,7 @@ export function ImageMosaic({
         width={img.width}
         height={img.height}
         alt={onOpen ? "" : img.alt}
-        loading={i < 2 ? undefined : "lazy"}
+        loading="eager"
         decoding="async"
         className={s.image}
       />

@@ -1,0 +1,182 @@
+@layer ui {
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 178px;
+    padding: 16px;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+    transition: border-color var(--dur-med) var(--ease-out), background-color
+      var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
+  }
+  .card:hover:not(:disabled) {
+    border-color: var(--accent-5);
+    background: color-mix(in srgb, var(--accent-5) 7%, transparent);
+    color: var(--text);
+  }
+  .card:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .card:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  /* Split: the dashed frame holds the main face and a strip with the second action. */
+  .split {
+    padding: 0;
+    gap: 0;
+    align-items: stretch;
+  }
+  .split:hover {
+    border-color: var(--accent-5);
+  }
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: inherit;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 14px 14px 0 0;
+    color: var(--text-secondary);
+    transition: background-color var(--dur-med) var(--ease-out), color
+      var(--dur-med) var(--ease-out);
+  }
+  .split .main {
+    flex-direction: column;
+  }
+  .main:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent-5) 7%, transparent);
+    color: var(--text);
+  }
+  .main:hover:not(:disabled) .icon {
+    transform: scale(1.06);
+  }
+  .main:focus-visible,
+  .secondary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+  .secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-top: 1.5px dashed var(--border-strong);
+    border-radius: 0 0 14px 14px;
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    transition: background-color var(--dur-med) var(--ease-out), color
+      var(--dur-med) var(--ease-out);
+  }
+  .secondary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent-5) 7%, transparent);
+    color: var(--tone-accent);
+  }
+  .split.card:hover {
+    background: none;
+  }
+  .split[data-compact] .main,
+  .split[data-compact] .main {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .split[data-compact] .text {
+    align-items: flex-start;
+  }
+  .icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tone-accent) 14%, transparent);
+    color: var(--tone-accent);
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+  .card:hover:not(:disabled) .icon {
+    transform: scale(1.06);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: inherit;
+    gap: 2px;
+    min-width: 0;
+  }
+  .audience {
+    color: var(--tone-accent);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .label {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .hint {
+    color: var(--text-faint);
+    font-size: var(--fs-xs);
+  }
+
+  /* Compact, and on a phone (a full card is too tall for "add"): one row, icon beside the text. */
+  .card[data-compact] {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 0;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .card[data-compact] .text {
+    align-items: flex-start;
+  }
+  .card[data-compact] .icon {
+    width: 36px;
+    height: 36px;
+  }
+  @media (max-width: 640px) {
+    .card {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 12px;
+      min-height: 0;
+      padding: 12px 16px;
+      text-align: left;
+    }
+    .text {
+      align-items: flex-start;
+    }
+    .icon {
+      width: 36px;
+      height: 36px;
+    }
+    .hint {
+      display: none;
+    }
+    .split {
+      flex-direction: column;
+      padding: 0;
+      gap: 0;
+    }
+    .split .main {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      text-align: left;
+    }
+  }
+}

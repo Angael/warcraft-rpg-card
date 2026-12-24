@@ -54,7 +54,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Skok przez gnoma",
       page: 479,
-      text: "Wierzchowiec w trakcie swojej akcji biegu, może przeskoczyć nad istotą mniejszą od siebie, z którą nie sąsiaduje w momencie rozpoczynania ruchu. Nie generuje przy tym ataków okazji. Jeździec w trakcie skoku musi wykonać test na „Jeździectwo”+10. Niepowodzenie spowoduje [[upadek jeźdźca|rule:spadanie_z_wierzchowca]] (nie wierzchowca) w miejscu skoku, oraz pozwoli wrogowi wyprowadzić ataki okazji. Skok można wykonać maksymalnie 1 raz na turę.",
+      text: "Wierzchowiec w trakcie swojej akcji biegu, może przeskoczyć nad istotą mniejszą od siebie, z którą nie sąsiaduje w momencie rozpoczynania ruchu. Nie generuje przy tym ataków okazji.\n\nJeździec w trakcie skoku musi wykonać test na „Jeździectwo”+10. Niepowodzenie spowoduje [[upadek jeźdźca|rule:spadanie_z_wierzchowca]] (nie wierzchowca) w miejscu skoku, oraz pozwoli wrogowi wyprowadzić ataki okazji. Skok można wykonać maksymalnie 1 raz na turę.",
       circle: 1,
       activation: "pasywna",
       fields: {

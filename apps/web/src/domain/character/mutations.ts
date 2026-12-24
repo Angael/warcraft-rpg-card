@@ -5,7 +5,6 @@ export {
   removePermanentBonus,
   setAbilityNote,
   updateAbility,
-  updateBumBonusFromEquipment,
   updatePermanentBonus,
 } from "@/domain/character/mutations/abilities";
 export {
@@ -24,30 +23,24 @@ export {
   updateCompanion,
 } from "@/domain/character/mutations/companions";
 export {
-  addArmor,
-  addItem,
-  addWeapon,
-  removeArmor,
-  removeItem,
-  removeWeapon,
-  updateArmor,
+  addGear,
+  moveGear,
+  removeGear,
+  setGearBonus,
   updateCurrency,
-  updateInventoryNotes,
-  updateItem,
-  updateWeapon,
+  updateGear,
 } from "@/domain/character/mutations/equipment";
 export {
   refillRaisedDestiny,
   setSkillRank,
   updateDestinyPoints,
-  updateEnergyResourceName,
-  updateOtherResource,
+  updateCustomResource,
   updatePreparationPoints,
   updateTrackedResource,
 } from "@/domain/character/mutations/resources";
 export {
   type GmBonusResource,
   resourceMaxBonus,
-  setCharacteristicColumn,
+  setTemporaryCharacteristic,
   setResourceMaxBonus,
 } from "@/domain/character/mutations/modifiers";

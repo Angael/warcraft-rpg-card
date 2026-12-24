@@ -24,11 +24,11 @@ export interface AlchemyQuestDefinition {
   name: string;
   requirementText: string;
   rewardText: string;
+  minLevel?: number;
 }
 
 export interface CharacterAlchemyState {
   knownRecipeIds: string[];
-  completedQuestIds: string[];
   ingredientStockById: Record<string, number>;
   brewedPotionStockByRecipeId: Record<string, number>;
   herbalismPrepSpentTotal: number;
@@ -38,7 +38,6 @@ export interface CharacterAlchemyState {
 export const createDefaultCharacterAlchemyState =
   (): CharacterAlchemyState => ({
     knownRecipeIds: [],
-    completedQuestIds: [],
     ingredientStockById: {},
     brewedPotionStockByRecipeId: {},
     herbalismPrepSpentTotal: 0,

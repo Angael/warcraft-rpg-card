@@ -4,21 +4,33 @@
  * one characteristic, without moving the page.
  * Under each total: development upgrades as pips, or the temporary change while one is active, because that is
  * the part a player must not forget to take off.
- * Use in: StatsTab, BattleTab.
+ * Use in: StatsTab, BattleTab. `CharacteristicPlates` is the same block to read only, for any character
+ * (PartySheetDialog).
  */
-import { sourceLabel } from "@/domain/engine/characterDerived";
+import { deriveCharacter, sourceLabel } from "@/domain/engine/characterDerived";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import type { Character } from "@/types/character";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
   type Characteristic,
 } from "@/types/enums";
-import { NumberStepper, Pips, PlainButton, Popover, Text, UiTile } from "@/ui";
-import { Target } from "lucide-react";
+import {
+  NumberStepper,
+  Pips,
+  PlainButton,
+  Popover,
+  Tooltip,
+  UiTile,
+} from "@/ui";
+import { LockKeyhole, Target } from "lucide-react";
+import { Info } from "lucide-react";
+import { useState } from "react";
 import s from "./CharacteristicsTile.module.css";
+import { EquipmentSources } from "./EquipmentSources";
 import ed from "./statEditor.module.css";
 
 const UPGRADE_STEP = 5;
@@ -40,6 +52,7 @@ const signed = (value: number) =>
   value < 0 ? `−${Math.abs(value)}` : `+${value}`;
 
 function CharacteristicEditor({ stat }: { stat: Characteristic }) {
+  const [editingBase, setEditingBase] = useState(false);
   const values = useCharacterStore(
     (state) => state.character.characteristics[stat],
   );
@@ -63,12 +76,26 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
   return (
     <div className={ed.editor}>
       <div className={ed.line}>
-        <span>Baza</span>
-        <NumberStepper
-          label={`${stat} baza`}
-          value={values.base}
-          onChange={(base) => updateCharacteristic(stat, { base })}
-        />
+        <span>
+          Baza<small>Wartość z tworzenia postaci</small>
+        </span>
+        {editingBase ? (
+          <NumberStepper
+            label={`${stat} baza`}
+            value={values.base}
+            onChange={(base) => updateCharacteristic(stat, { base })}
+          />
+        ) : (
+          <PlainButton
+            className={s.correctBase}
+            aria-label={`Popraw bazę ${stat}: ${values.base}`}
+            onClick={() => setEditingBase(true)}
+          >
+            <LockKeyhole size={13} aria-hidden />
+            <b>{values.base}</b>
+            <small>Popraw</small>
+          </PlainButton>
+        )}
       </div>
 
       <div className={ed.line}>
@@ -113,15 +140,7 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
         </div>
       </div>
 
-      <div className={ed.line}>
-        <span>Ekwipunek</span>
-        <NumberStepper
-          label={`${stat} ekwipunek`}
-          value={values.equipment}
-          onChange={(equipment) => updateCharacteristic(stat, { equipment })}
-        />
-      </div>
-
+      <EquipmentSources stat={stat} />
       <div className={ed.line}>
         <span>Tymczasowo</span>
         <NumberStepper
@@ -131,10 +150,57 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
           tone={values.temporary !== 0 ? "magic" : undefined}
         />
       </div>
+    </div>
+  );
+}
 
-      <Text size="xs" color="muted" className={ed.rule}>
-        {TOOLTIPS[stat]}
-      </Text>
+function PlateBody({
+  stat,
+  total,
+  development,
+  temporary,
+}: {
+  stat: Characteristic;
+  total: number;
+  development: number;
+  temporary: number;
+}) {
+  return (
+    <>
+      <span className={s.code}>{stat}</span>
+      <span className={s.total}>{total}</span>
+      <span className={s.name}>{CHARACTERISTIC_NAMES[stat]}</span>
+      <span className={s.foot}>
+        {temporary !== 0 ? (
+          <span className={s.temporary}>{signed(temporary)} tymcz.</span>
+        ) : (
+          <Pips
+            label="Rozwój"
+            value={Math.floor(development / UPGRADE_STEP)}
+            max={UPGRADES}
+          />
+        )}
+      </span>
+    </>
+  );
+}
+
+export function CharacteristicPlates({ character }: { character: Character }) {
+  const { characteristics } = deriveCharacter(character);
+  return (
+    <div className={s.tile}>
+      <div className={s.plates}>
+        {CHARACTERISTICS.map((stat) => (
+          <div key={stat} className={s.plate}>
+            <PlateBody
+              stat={stat}
+              total={Math.round(characteristics[stat].total)}
+              development={character.characteristics[stat].development}
+              temporary={character.characteristics[stat].temporary}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -161,29 +227,31 @@ export function CharacteristicsTile() {
               key={stat}
               width={330}
               placement="bottom-start"
-              title={CHARACTERISTIC_NAMES[stat]}
+              title={
+                <>
+                  {CHARACTERISTIC_NAMES[stat]}
+                  <Tooltip content={TOOLTIPS[stat]}>
+                    <PlainButton
+                      className={ed.info}
+                      aria-label={`Opis ${stat}`}
+                    >
+                      <Info size={15} />
+                    </PlainButton>
+                  </Tooltip>
+                </>
+              }
               aside={<span className={ed.headTotal}>{total}</span>}
               trigger={
                 <PlainButton
                   className={s.plate}
                   aria-label={`${CHARACTERISTIC_NAMES[stat]} (${stat}): ${total}`}
                 >
-                  <span className={s.code}>{stat}</span>
-                  <span className={s.total}>{total}</span>
-                  <span className={s.name}>{CHARACTERISTIC_NAMES[stat]}</span>
-                  <span className={s.foot}>
-                    {temporary !== 0 ? (
-                      <span className={s.temporary}>
-                        {signed(temporary)} tymcz.
-                      </span>
-                    ) : (
-                      <Pips
-                        label="Rozwój"
-                        value={Math.floor(development / UPGRADE_STEP)}
-                        max={UPGRADES}
-                      />
-                    )}
-                  </span>
+                  <PlateBody
+                    stat={stat}
+                    total={total}
+                    development={development}
+                    temporary={temporary}
+                  />
                 </PlainButton>
               }
             >

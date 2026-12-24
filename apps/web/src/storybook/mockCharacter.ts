@@ -3,6 +3,7 @@
  * Use in: Storybook only, via `seedMockCharacter()` before rendering store-connected components.
  */
 import { schoolAbilities } from "@/domain/abilities/handbookAbilities";
+import { createGear } from "@/domain/character/gear";
 import { setZandalariLoa } from "@/domain/character/zandalariLoa";
 import { fillDerivedFields } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
@@ -39,25 +40,19 @@ export function createMockCharacter(): Character {
     affiliation: "Horda",
     background:
       "Weteran wojen z Przymierzem, szuka honoru na dawnych polach bitew.",
-    weapons: [
-      {
+    gear: [
+      createGear({
         name: "Topór bojowy",
-        type: "melee",
         damage: "2k6+3",
-        hitModifier: 5,
-        count: 1,
         weight: 4,
         notes: "Dwuręczny",
-      },
-      {
+      }),
+      createGear({
         name: "Kusza",
-        type: "ranged",
         damage: "1k10+2",
-        hitModifier: 0,
-        count: 1,
         weight: 3,
         notes: "Zasięg 30 m",
-      },
+      }),
     ],
     abilities: {
       ...c.abilities,

@@ -185,6 +185,18 @@ const data: PathFile = {
               stat: "CHA",
               amount: 4,
             },
+            {
+              kind: "resourceMax",
+              resource: "preparationPoints",
+              amount: 0,
+              per: { of: "madness", every: 33 },
+            },
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 0,
+              per: { of: "madness", every: 33, times: 2 },
+            },
           ],
         },
       ],

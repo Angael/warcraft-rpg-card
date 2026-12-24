@@ -7,7 +7,10 @@
 import { normalizeStoredCharacterIdentity } from "@/domain/save/persist";
 import { create } from "zustand";
 
-/** Converts a character name to a stable cloud save key. Persisted: never change the output for a name. */
+/**
+ * The start of a new character's cloud save key (see createCharacter). Only for picking a slug once: a character
+ * keeps its slug when renamed, so never compare a slug with the slug of the current name.
+ */
 export const nameToSlug = (name: string): string =>
   name
     .trim()
@@ -121,11 +124,21 @@ export const saveCharacter = async (
   ownerId?: string | null,
 ): Promise<SaveResult> => {
   try {
+    const json = JSON.stringify(envelope);
+    const headers = new Headers({ "Content-Type": "application/json" });
+    let body: BodyInit = json;
+    if (typeof CompressionStream !== "undefined") {
+      const compressed = new Blob([json])
+        .stream()
+        .pipeThrough(new CompressionStream("gzip"));
+      body = await new Response(compressed).arrayBuffer();
+      headers.set("Content-Encoding", "gzip");
+    }
     const res = await fetch(charUrl(slug, ownerId), {
       method: "PUT",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(envelope),
+      headers,
+      body,
     });
     if (res.status === 409) return "outdated";
     return res.ok ? "saved" : "failed";
@@ -133,6 +146,58 @@ export const saveCharacter = async (
     console.error("[cloudCharacterRepository] Failed to save character:", err);
     return "failed";
   }
+};
+
+/** `base`, else `base_2`, `base_3`…: the first one not in `taken`. */
+export const uniqueSlug = (base: string, taken: Iterable<string>): string => {
+  const used = new Set(taken);
+  if (!used.has(base)) return base;
+  let n = 2;
+  while (used.has(`${base}_${n}`)) n++;
+  return `${base}_${n}`;
+};
+
+/**
+ * First save of a new character: picks its slug from the name, free among `taken` (the cached list) and on the
+ * server (`If-None-Match: *`, refused with 412 when the slug exists), so it never lands on another character.
+ * The slug is the character's id from then on, whatever its name becomes.
+ */
+export const createCharacter = async (
+  name: string,
+  envelope: Record<string, unknown>,
+  taken: Iterable<string> = useCloudCharacterListStore
+    .getState()
+    .characters.map((meta) => meta.slug),
+): Promise<{ result: SaveResult; slug: string | null }> => {
+  const tried = new Set(taken);
+  const base = nameToSlug(name || "unnamed");
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const slug = uniqueSlug(base, tried);
+    tried.add(slug);
+    try {
+      const res = await fetch(charUrl(slug), {
+        method: "PUT",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          "If-None-Match": "*",
+        },
+        body: JSON.stringify(envelope),
+      });
+      if (res.status === 412) continue;
+      if (res.status === 409) return { result: "outdated", slug: null };
+      return res.ok
+        ? { result: "saved", slug }
+        : { result: "failed", slug: null };
+    } catch (err) {
+      console.error(
+        "[cloudCharacterRepository] Failed to create character:",
+        err,
+      );
+      return { result: "failed", slug: null };
+    }
+  }
+  return { result: "failed", slug: null };
 };
 
 /** Delete a character by slug (optimistic; restores the list on failure). */
@@ -157,4 +222,26 @@ export const deleteCharacter = async (slug: string): Promise<void> => {
       err,
     );
   }
+};
+
+/** What happened to one save sent to `/api/admin/import`. */
+export interface AdminImportResult {
+  ownerId: string;
+  slug: string;
+  status: "imported" | "skipped" | "outdated" | "invalid" | "no-owner";
+}
+
+/** Admin only: put saves from an export file into the given accounts; existing ones are kept unless `overwrite`. Throws on failure. */
+export const importCharactersAsAdmin = async (
+  characters: { ownerId: string; slug: string; save: unknown }[],
+  overwrite: boolean,
+): Promise<AdminImportResult[]> => {
+  const res = await fetch("/api/admin/import", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ characters, overwrite }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return ((await res.json()) as { results: AdminImportResult[] }).results;
 };

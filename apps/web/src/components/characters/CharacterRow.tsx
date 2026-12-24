@@ -21,6 +21,12 @@ export interface CharacterRowProps {
   classId?: string;
   imageUrl?: string;
   savedAt?: string;
+  /** Name of the campaign it plays in. */
+  campaign?: string;
+  /** Cover of that campaign: the card's banner shows it instead of the class art. */
+  campaignCoverUrl?: string;
+  /** The campaign is fighting right now. */
+  campaignInCombat?: boolean;
   isCurrent?: boolean;
   isLoading?: boolean;
   disabled?: boolean;

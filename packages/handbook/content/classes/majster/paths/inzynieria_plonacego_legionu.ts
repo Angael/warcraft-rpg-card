@@ -309,7 +309,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Portale kosmiczne",
           page: 178,
-          text: "otrzymujesz dostęp do III kręgu księgi Zniszczenia Czarnoksiężnika oraz zdolność „Mroczny Portal” [nawet jeśli nie spełniasz wymagań]. Możesz zbudować portal, używając 4 Złomu i 2 godzin czasu – wówczas nie zatrzymuje bazowej regeneracji Energii i zostaje w miejscu postawienia bez limitu [przejście z drugiej strony dalej wstrzymuje bazową regenerację Energii i znika]. Portal ma 100 Życia i 3 Pancerza.",
+          text: "otrzymujesz dostęp do III kręgu księgi Zniszczenia Czarnoksiężnika oraz zdolność „Mroczny Portal” [nawet jeśli nie spełniasz wymagań].\n\nMożesz zbudować portal, używając 4 Złomu i 2 godzin czasu – wówczas nie zatrzymuje bazowej regeneracji Energii i zostaje w miejscu postawienia bez limitu [przejście z drugiej strony dalej wstrzymuje bazową regenerację Energii i znika]. Portal ma 100 Życia i 3 Pancerza.",
           classPathId: "classPath:majster:inzynieria_plonacego_legionu",
           level: 18,
           grants: [

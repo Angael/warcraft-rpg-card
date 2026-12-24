@@ -139,6 +139,7 @@ const data: PathFile = {
           text: "rzut na sukces zdolności lub ataku podstawowego w zakresie krytycznym skróci czas rzucania kolejnego „Gwałtownego Wzrostu” o 0,5 tury. Zwiększa szansę na trafienie krytyczne o 3%.",
           classPathId: "classPath:druid:mowca_lasu",
           level: 4,
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 3 }],
         },
       ],
     },
@@ -279,7 +280,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Rozsiewanie",
           page: 129,
-          text: "otrzymujesz zdolność „Nasionka”. „Rzut Sadzonką”, ataki podstawowe Sadzonek i Drzewców nakładają na cel ładunek „Nasionek”. Ataki podstawowe Druida nakładają 2 ładunki „Nasionek” przy zadaniu obrażeń celowi (wykonano rzut na obrażenia). Raz na 4 tury, jako akcje darmową, możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by nałożyć po 4 ładunki „Nasionek” na wszystkie istoty na obszarze [[rozbłysku|keyword:rozblysk]] wokół niej.",
+          text: "otrzymujesz zdolność „Nasionka”. „Rzut Sadzonką”, ataki podstawowe Sadzonek i Drzewców nakładają na cel ładunek „Nasionek”. Ataki podstawowe Druida nakładają 2 ładunki „Nasionek” przy zadaniu obrażeń celowi (wykonano rzut na obrażenia).\n\nRaz na 4 tury, jako akcje darmową, możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by nałożyć po 4 ładunki „Nasionek” na wszystkie istoty na obszarze [[rozbłysku|keyword:rozblysk]] wokół niej.",
           fields: {
             "Czas rzucania": "darmowe",
             Odnowienie: "raz na 4 tury",
@@ -307,7 +308,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Namaszczenie Matecznika",
           page: 129,
-          text: "przy użyciu „Daru Dzikich Ostępów”, jego efekt obejmuje również Druida. W czasie trwania tej zdolności, obrażenia „Drewnianego Młota” zwiększają się do 3+1/10 SPT, jak również przy zadaniu obrażeń (wykonano rzut na obrażenia) przywołują 1 Sadzonkę w zasięgu do 5j. Raz na 4 tury, możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by móc wykonać nadliczbową akcję reakcji w tej turze.",
+          text: "przy użyciu „Daru Dzikich Ostępów”, jego efekt obejmuje również Druida. W czasie trwania tej zdolności, obrażenia „Drewnianego Młota” zwiększają się do 3+1/10 SPT, jak również przy zadaniu obrażeń (wykonano rzut na obrażenia) przywołują 1 Sadzonkę w zasięgu do 5j.\n\nRaz na 4 tury, możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by móc wykonać nadliczbową akcję reakcji w tej turze.",
           fields: {
             Odnowienie: "raz na 4 tury",
           },
@@ -325,7 +326,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Forma Pradrzewca",
           page: 129,
-          text: "w formie Drzewca przyjmujesz rozmiar duży, zwiększa bonus do Życia do +12, a zasięg ruchów wynosi stałe, niemodyfikowalne 2/4/6. Obrażenia zwiększają się do 1d8+1/15 SPT, a „Drewniany Młot” sprawia, że atak nim wzmocniony w zakresie trafienia krytycznego powoduje [[Ogłuszenie|keyword:ogluszenie_x]] (0). Ponadto, raz na 4 tury (jako akcja darmowa) możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by odzyskać 2d4+1/10 STA Życia.",
+          text: "w formie Drzewca przyjmujesz rozmiar duży, zwiększa bonus do Życia do +12, a zasięg ruchów wynosi stałe, niemodyfikowalne 2/4/6. Obrażenia zwiększają się do 1d8+1/15 SPT, a „Drewniany Młot” sprawia, że atak nim wzmocniony w zakresie trafienia krytycznego powoduje [[Ogłuszenie|keyword:ogluszenie_x]] (0).\n\nPonadto, raz na 4 tury (jako akcja darmowa) możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by odzyskać 2d4+1/10 STA Życia.",
           fields: {
             "Czas rzucania": "darmowe",
             Odnowienie: "raz na 4 tury",

@@ -1,76 +1,140 @@
+/** Changes to what the character owns: the gear list, its switched-on bonuses and money. */
+import {
+  remapBonuses,
+  switchableBonuses,
+} from "@/domain/character/gearEffects";
+import { createId } from "@/lib/createId";
 import type { Character } from "@/types/character";
-import type { ArmorPiece, Item, Weapon } from "@/types/schemas";
+import type { Currency, GearItem } from "@/types/schemas";
 import { produce } from "immer";
 
-export const addWeapon = (character: Character, weapon: Weapon): Character =>
-  produce(character, (draft) => {
-    draft.weapons.push(weapon);
-  });
-
-export const updateWeapon = (
+/** Puts an item at `index`, or at the end. */
+export const addGear = (
   character: Character,
-  index: number,
-  weapon: Weapon,
-): Character =>
-  produce(character, (draft) => {
-    draft.weapons[index] = weapon;
-  });
+  item: GearItem,
+  index = character.gear.length,
+): Character => ({
+  ...character,
+  gear: [
+    ...character.gear.slice(0, index),
+    item,
+    ...character.gear.slice(index),
+  ],
+});
 
-export const removeWeapon = (character: Character, index: number): Character =>
-  produce(character, (draft) => {
-    draft.weapons.splice(index, 1);
-  });
-
-export const addArmor = (character: Character, armor: ArmorPiece): Character =>
-  produce(character, (draft) => {
-    draft.equipment.armor.push(armor);
-  });
-
-export const updateArmor = (
+/**
+ * Changes an item. A new description keeps the bonuses whose target did not change;
+ * `caret` tells which of two equal lines was edited.
+ */
+export const updateGear = (
   character: Character,
-  index: number,
-  armor: ArmorPiece,
-): Character =>
-  produce(character, (draft) => {
-    draft.equipment.armor[index] = armor;
-  });
+  id: string,
+  change: Partial<Omit<GearItem, "id" | "enabledBonuses">>,
+  caret?: number,
+): Character => ({
+  ...character,
+  gear: character.gear.map((item) =>
+    item.id === id
+      ? {
+          ...item,
+          ...change,
+          enabledBonuses: remapBonuses(
+            item.notes,
+            change.notes ?? item.notes,
+            item.enabledBonuses,
+            caret,
+          ),
+        }
+      : item,
+  ),
+});
 
-export const removeArmor = (character: Character, index: number): Character =>
-  produce(character, (draft) => {
-    draft.equipment.armor.splice(index, 1);
-  });
+export const removeGear = (character: Character, id: string): Character => ({
+  ...character,
+  gear: character.gear.filter((item) => item.id !== id),
+});
 
-export const addItem = (character: Character, item: Item): Character =>
-  produce(character, (draft) => {
-    draft.equipment.items.push(item);
-  });
+/** Everything the player sees of an item: two that match are one stack. */
+const stackKey = ({ id: _id, count: _count, ...item }: GearItem) =>
+  JSON.stringify(
+    Object.entries({
+      ...item,
+      enabledBonuses: item.enabledBonuses?.length
+        ? item.enabledBonuses
+        : undefined,
+      typePicked: undefined,
+    })
+      .filter(([, value]) => value !== undefined && value !== false)
+      .sort(([a], [b]) => a.localeCompare(b)),
+  );
 
-export const updateItem = (
+/**
+ * Puts items in a companion's bags, or in the backpack (`to` null). `count` moves only that many of each stack.
+ * An item that is already there takes the moved pieces, so packing one by one does not make copies.
+ */
+export const moveGear = (
   character: Character,
-  index: number,
-  item: Item,
-): Character =>
-  produce(character, (draft) => {
-    draft.equipment.items[index] = item;
-  });
+  ids: readonly string[],
+  to: string | null,
+  count?: number,
+): Character => {
+  const target = to ?? undefined;
+  let { gear } = character;
+  for (const id of ids) {
+    const item = gear.find((entry) => entry.id === id);
+    if (!item || item.carriedBy === target) continue;
+    const { carriedBy: _from, ...rest } = item;
+    const part = count !== undefined && count < item.count ? count : item.count;
+    const moved: GearItem = {
+      ...rest,
+      count: part,
+      ...(target ? { carriedBy: target } : {}),
+      // Packed armour is taken off, and comes back unworn.
+      ...(target && item.type === "armor" ? { stowed: true } : {}),
+    };
+    const twin = gear.find((entry) => stackKey(entry) === stackKey(moved));
+    const left = part < item.count;
+    if (!twin && left) moved.id = createId();
+    gear = gear.flatMap((entry) => {
+      if (entry === twin) return [{ ...entry, count: entry.count + part }];
+      if (entry !== item) return [entry];
+      return [
+        ...(left ? [{ ...item, count: item.count - part }] : []),
+        ...(twin ? [] : [moved]),
+      ];
+    });
+  }
+  return { ...character, gear };
+};
 
-export const removeItem = (character: Character, index: number): Character =>
-  produce(character, (draft) => {
-    draft.equipment.items.splice(index, 1);
-  });
+/** Switches the bonus that starts at `start` in the item's description. */
+export const setGearBonus = (
+  character: Character,
+  id: string,
+  start: number,
+  enabled: boolean,
+): Character => ({
+  ...character,
+  gear: character.gear.map((item) => {
+    if (
+      item.id !== id ||
+      !switchableBonuses(item.notes).some((bonus) => bonus.start === start)
+    )
+      return item;
+    const others = (item.enabledBonuses ?? []).filter((at) => at !== start);
+    return {
+      ...item,
+      enabledBonuses: enabled
+        ? [...others, start].sort((a, b) => a - b)
+        : others,
+    };
+  }),
+});
 
 export const updateCurrency = (
   character: Character,
-  currency: Partial<{ gold: number; silver: number; copper: number }>,
+  currency: Partial<Currency>,
 ): Character =>
   produce(character, (draft) => {
     Object.assign(draft.equipment.currency, currency);
-  });
-
-export const updateInventoryNotes = (
-  character: Character,
-  notes: string,
-): Character =>
-  produce(character, (draft) => {
-    draft.equipment.inventoryNotes = notes;
   });

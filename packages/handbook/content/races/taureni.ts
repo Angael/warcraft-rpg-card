@@ -233,7 +233,7 @@ const data: RaceFile = {
             height: 548,
           },
         ],
-        text: "Taureni z Klanu Krwawego Kopyta przeżyli w swojej historii wiele trudności i nieszczęść. Przez inwazje dzikich Centaurów zostali wypchnięci z żyznych pól krainy Mulgore i byli zmuszeni błąkać się po Pustkowiach w poszukiwaniu zasobów potrzebnych do przeżycia. Sytuacja odmieniła się, kiedy do Kalimdoru przybyła Horda pod wodzą Thralla. Orkowie pomogli Taurenom odbić swoją ojczyznę. Okazało się, że oba ludy łączy cześć oddawana przodkom i duchom natury, jak również honor i zaciekłość wykazywana w walce. Taureni dołączyli do Hordy, razem z Orkami i Trollami Mrocznej Włóczni stanowią jeden z jej głównych filarów.\n\n- +3 [[Życia|keyword:zycie]]",
+        text: "Taureni z Klanu Krwawego Kopyta przeżyli w swojej historii wiele trudności i nieszczęść. Przez inwazje dzikich Centaurów zostali wypchnięci z żyznych pól krainy Mulgore i byli zmuszeni błąkać się po Pustkowiach w poszukiwaniu zasobów potrzebnych do przeżycia.\n\nSytuacja odmieniła się, kiedy do Kalimdoru przybyła Horda pod wodzą Thralla. Orkowie pomogli Taurenom odbić swoją ojczyznę. Okazało się, że oba ludy łączy cześć oddawana przodkom i duchom natury, jak również honor i zaciekłość wykazywana w walce. Taureni dołączyli do Hordy, razem z Orkami i Trollami Mrocznej Włóczni stanowią jeden z jej głównych filarów.\n\n- +3 [[Życia|keyword:zycie]]",
         fields: {
           Przynależność: "Horda",
           "Cechy rasowe": "+2 SPT",

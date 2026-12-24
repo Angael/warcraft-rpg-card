@@ -50,6 +50,9 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
 ## `text` markup (the only markup allowed)
 - Paragraphs: separated by `\n\n`. No hard line wraps inside a paragraph or list item: a single `\n`
   only appears between list items / list and paragraph. Re-join words hyphenated by line wraps.
+- Start a new paragraph where the topic changes (what it does / what it costs / how often), also when
+  the PDF runs on: players read this mid-session, often on a phone. `readable-descriptions.test.ts`
+  catches the worst walls of text.
 - Bulleted list: each item on its own line starting with `- `. PDF bullet glyphs (private-use chars
   U+E000–U+F8FF, ``, ``, `•`) become `- `. No private-use characters anywhere.
 - Numbered list: `1. `, `2. `…
@@ -63,8 +66,8 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
 ## Tables
 - A table that appears inside an entry's `text` (columns separated by runs of spaces, or level/cost
   grids) is moved into its own `kind: "table"` entry: id `table:<snake_slug>`, `parentId` = owning
-  entry, same `page`, real `columns`/`rows` (each row exactly `columns.length` cells, cell text on one
-  line). Remove it from the owner's `text` (the renderer shows child tables under the parent).
+  entry, same `page`, real `columns`/`rows` (each row exactly `columns.length` cells). A cell is one line;
+  a long one may use the paragraph and list markup above, like `fields` values and skill ranks. Remove it from the owner's `text` (the renderer shows child tables under the parent).
 - A table entry's `text` holds only notes that are not in `rows` (often `""`). Never a raw dump of
   the table.
 - Not a table: a creature's WS…CHA characteristics row is part of its stat block → keys in the
@@ -156,15 +159,15 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   Other effects stay in `text` until their engine area lands, so a missing kind is not a claim
   that the entry gives nothing else.
 - Numeric bonuses (standing; amounts add up across sources):
-  - `characteristic` `{ stat, amount }`: "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4"; `stat` is one
+  - `characteristic` `{ stat, amount, per? }`: "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4"; `stat` is one
     of the sheet's nine (`WS`, `BS`, `STR`, `AGY`, `STA`, `INT`, `SPT`, `CHA`, `PER`). "+N do
     wszystkich Cech" is nine grants. "X lub Y" is a `choice` (id `characteristic`, option ids the
     lowercase stat), e.g. a class's "+2 STA lub +2 CHA".
   - `characteristicChoice` `{ id, amount }`: "+2 do wybranej Cechy"; the pick is a characteristic
     id saved under `<entryId>/<id>` like a choice ("+2 do trzech wybranych Cech" is ids `a`, `b`, `c`).
   - `resourceMax` `{ resource, amount }`: maximum of `health` (Życie), `energy`, `stamina`
-    (Kondycja), `preparationPoints` (Punkty Przygotowania) or `classResource` (the class's own
-    resource baseline, "bazowa wartość Triumfu"). The class resource's own formula ("Triumf",
+    (Kondycja), `preparationPoints` (Punkty Przygotowania), `runicPower` or `triumph` ("Zwiększa
+    bazową wartość Triumfu"). The class resource's own formula ("Triumf",
     p.255: "1/5 CHA - 2 + 1/10 poziomu") is engine code (`apps/web/src/domain/engine/
     classResources.ts`), floored once after these bonuses.
   - `destinyPoints` `{ amount }`: "+1 Punkt Przeznaczenia", "1 dodatkowy Punkt Przeznaczenia",
@@ -180,14 +183,25 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   - `abilityOrPoints` `{ abilityId, pool, amount }`: "otrzymujesz talent „X” (jeśli już go posiadasz,
     otrzymujesz zamiast tego +2 PU)": the ability or talent, or the PU when the character already
     owns it (bought, or given by a source gained at the same level or earlier).
-  - `armor` `{ amount }`: "zwiększa Pancerz o 1".
+  - `armor` `{ amount, unlessArmorInSlot? }`: "zwiększa Pancerz o 1"; halves count. `unlessArmorInSlot: "Głowa"`: "jeśli postać nie nosi
+    elementu pancerza na Głowie".
+  - `derivedStat` `{ stat, amount, per?, useHigherOf? }`: a standing change of a number with its own formula: `courage`
+    (Odwaga), `chargeDamage` (Szarża's damage), `maxLoad` (Maksymalne Obciążenie), `criticalChance` ("szansa na
+    trafienie krytyczne o 3%" is 3) or `magicSkills` (UM). `useHigherOf` is "może zastąpić STA wartość SPT we wzorze"
+    (only for courage, with `from: "SPT"`). The highest eligible characteristic wins.
+  - `per` `{ of, every, times?, max? }` on `characteristic`, `skillChance`, `resourceMax`, `destinyPoints`, `speed`,
+    `abilityPoints` and `derivedStat`: the part of the bonus that grows with another number of the sheet, added to `amount`. "1+1/15 SPT" is
+    `amount: 1, per: { of: "SPT", every: 15 }`; "+3 za każdy poziom „Ukrycia”" is `amount: 0, per: { of: "skill:ukrycie",
+    every: 1, times: 3 }`; a threshold ("40 STR: … o 4") is `per: { of: "STR", every: 40, times: 4, max: 4 }`. What it can
+    grow with is `GrantScaleSource`. Every step is rounded down. A "wykupiony poziom" of a skill is every rank the
+    character has, bought or given. For `chargeDamage`, only `{ of: characteristic, every }` applies. The sheet rounds once after adding all terms.
   Standing numeric bonuses can appear inside `choice` options. Keep situational effects (forms,
-  stances, worn armor, per item or per ally), formulas of other stats, and bonuses to unmodelled
-  stats in `text`.
+  stances, worn armor or a shield, per item or per ally) and bonuses to unmodelled stats in `text`, and list the entry
+  in `apps/web/src/components/abilities/manualEntries.ts`, so the player knows to count it.
   Skipped entries whose text is broken or needs an inner pick the format cannot hold yet:
   `kopyta` ("+0/+1/+/1" typo), `dary_zywiolow` and `wybraniec_wladcy_zywiolow` (choice within a
-  choice), `przedsiebiorca` (PU only for ranks 1–2), `swiadek_przeznaczenia`.
-  Myrmidon growth, size and skill-rank formulas stay in prose. Eteryczni’s Energy-dependent
+  choice), `swiadek_przeznaczenia`; `przedsiebiorca` counts all but its PU and Reputacja.
+  Size changes stay in prose. Eteryczni’s Energy-dependent
   progression stays in prose. The dragonflight grants use the chosen row’s character blessing.
   TODO(rules): literal readings to confirm: `bukanier` level 13 option grants the "+3 PER" its text states though its name is a skill
   increase; "Otrzymujesz N PU" (`pelne_uswiecenie`, `hold_natury`) and Kolcobestie's "+2 PU (only
@@ -349,6 +363,7 @@ Manual links win over auto-links; search and previews see only the visible text 
   `commonness` is the numeric part of `fields.Pospolitość`. Location, context and harvest checks
   use the wording of the terrain column. `imageSrc` points to a sheet icon in `/ingredients/`.
   Each plant weighs 0.05 (p. 420).
+- `grants` on an entry with a `quest` are its reward: the sheet applies them only once the quest is done.
 - Herbalizm quest abilities carry `alchemyPerkId`, the existing save key used to track their
   unlocked perk. The quest text and optional `minLevel` stay on the ability. Standing bonuses
   from completing the quest live in the quest ability’s inline `grants`. Search-roll

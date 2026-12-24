@@ -3,6 +3,7 @@
  * Use in: FormulaBreakdown tooltips of DerivedStatsTile, AttackTile and LoadTile.
  * Keep out: the numbers shown on the sheet (lib/calculations, engine); statBreakdowns.test.ts keeps both equal.
  */
+import { isWorn, wornArmorValue } from "@/domain/character/gear";
 import {
   type CharacterDerived,
   sourceLabel,
@@ -61,6 +62,8 @@ export const statBreakdowns = (
     return { ...segment, text };
   };
 
+  const { courage, chargeDamage, maxLoad } = derived.derivedStats;
+
   const { size } = character.physicalAttributes;
   const loadSize = size === "Mały" || size === "Duży" ? size : "Średni";
 
@@ -69,13 +72,16 @@ export const statBreakdowns = (
     stat: string,
     bonuses: ChanceBonus[] = [],
     characteristic = "",
+    /** "może zastąpić … wartość Ducha (SPT) we wzorze" */
+    useHigherOf?: { from: string; to: string },
   ): StatBreakdown => {
     const named: ChanceBonus[] = [];
     const chain: string[] = [];
     const quoted: string[] = [];
     const formula = statFormula(stat)
       .replace(/\s*%$/, "")
-      .replace("Cechy", characteristic);
+      .replace("Cechy", characteristic)
+      .replace(useHigherOf?.from ?? "Cechy", useHigherOf?.to ?? characteristic);
     for (const term of formula.split("+").map((part) => part.trim())) {
       const sizes = new Map(
         [...term.matchAll(/(\d+) \((\p{L}+)\*\)/gu)].map(([, amount, name]) => [
@@ -124,9 +130,9 @@ export const statBreakdowns = (
   };
 
   const armorParts: ChanceBonus[] = [
-    ...character.equipment.armor.map((piece) => ({
-      label: piece.name.trim() ? `${piece.slot}: ${piece.name}` : piece.slot,
-      amount: piece.armorValue || 0,
+    ...character.gear.filter(isWorn).map((item) => ({
+      label: `${item.slot}: ${item.name.trim() || "bez nazwy"}`,
+      amount: wornArmorValue(item),
     })),
     ...sources(derived.armorBonus),
     {
@@ -157,6 +163,22 @@ export const statBreakdowns = (
 
   return {
     armor,
+    resistance: {
+      type: "formula",
+      text: "Odporność na magię",
+      result: String(
+        character.combatStats.resistance + derived.resistanceBonus.total,
+      ),
+      terms: [
+        { label: "Baza", amount: character.combatStats.resistance },
+        ...sources(derived.resistanceBonus),
+      ].map(({ label, amount }) => ({
+        kind: "bonus",
+        sign: amount < 0 ? -1 : 1,
+        label,
+        value: Math.abs(amount),
+      })),
+    } satisfies StatBreakdown,
     speed: explainStat("Szybkość", [
       {
         label: "Spostrzegawczość, ranga 3",
@@ -164,12 +186,18 @@ export const statBreakdowns = (
       },
       ...sources(derived.speed),
     ]),
-    courage: explainStat("Odwaga", [
-      {
-        label: "Wierność (w siodle)",
-        amount: derived.riding.mounted ? derived.riding.courage : 0,
-      },
-    ]),
+    courage: explainStat(
+      "Odwaga",
+      [
+        ...sources(courage.bonus),
+        {
+          label: "Wierność (w siodle)",
+          amount: derived.riding.mounted ? derived.riding.courage : 0,
+        },
+      ],
+      "",
+      courage.useHigherOf,
+    ),
     parry: reaction(REACTIONS.parry),
     dodge: reaction(REACTIONS.dodge),
     focus: reaction(REACTIONS.focus),
@@ -183,9 +211,23 @@ export const statBreakdowns = (
     ]),
     // Given only in prose: the sentences are checked in handbookRules.test.ts.
     thrownWeaponRange: explain("5 + 1/15 STR"),
-    chargeDamage: explain(`1/${athleticsBonus.chargeDamageDivisor} AGY`),
-    criticalChance: explainStat("Trafienie Krytyczne"),
-    load: explainStat("Obciążenie", [fromAthletics(athleticsBonus.maxLoad)]),
+    chargeDamage: explain(
+      [
+        `1/${athleticsBonus.chargeDamageDivisor} AGY`,
+        ...chargeDamage.terms.map(
+          ({ characteristic, points }) => `1/${points} ${characteristic}`,
+        ),
+      ].join(" + "),
+      sources(chargeDamage.bonus),
+    ),
+    criticalChance: explainStat(
+      "Trafienie Krytyczne",
+      sources(derived.derivedStats.criticalChance.bonus),
+    ),
+    load: explainStat("Obciążenie", [
+      fromAthletics(athleticsBonus.maxLoad),
+      ...sources(maxLoad.bonus),
+    ]),
     fistDamage: explain("1 + 1/20 STR"),
     improvisedOneHanded: explain("1d6 - 1 + 1/20 STR"),
     improvisedTwoHanded: explain("1d10 - 2 + 1/10 STR"),

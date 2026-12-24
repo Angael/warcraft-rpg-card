@@ -40,7 +40,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Pijak",
           page: 63,
-          text: "postać traci dostęp do Księgi Protekcji, ale zyskuje dostęp do zdolności z Księgi Gorzelnika Mnicha. Szansa na sukces zdolności z tej księgi liczone z UM są zastępowane „Wytrzymałością” postaci. Otrzymujesz za darmo zdolności „Antałek” i Cios „Gasimy Światło””. Karczemny Awanturnik zyskuje zasób [[Energii|keyword:energia]] równy 4+1/5 STA, a na początku każdej swojej tury regeneruje 1 jej punkt. Na poziomie 10-tym może wybrać talent „Zawodowy Alkoholik” z drzewka Mnicha (zamiast „Specjalizacja: Protekcja”).",
+          text: "postać traci dostęp do Księgi Protekcji, ale zyskuje dostęp do zdolności z Księgi Gorzelnika Mnicha. Szansa na sukces zdolności z tej księgi liczone z UM są zastępowane „Wytrzymałością” postaci. Otrzymujesz za darmo zdolności „Antałek” i Cios „Gasimy Światło””.\n\nKarczemny Awanturnik zyskuje zasób [[Energii|keyword:energia]] równy 4+1/5 STA, a na początku każdej swojej tury regeneruje 1 jej punkt. Na poziomie 10-tym może wybrać talent „Zawodowy Alkoholik” z drzewka Mnicha (zamiast „Specjalizacja: Protekcja”).",
           classPathId: "classPath:wojownik:karczemny_awanturnik",
           level: 1,
           grants: [
@@ -218,7 +218,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Pijany Zwycięzca",
           page: 63,
-          text: "jeśli używasz swojego „Ulubionego Kufla” jako talizmanu, możesz sprawić, by przez najbliższą minutę nie być pod wpływem kar do szans na sukces w wyniku negatywnych efektów z Tabeli Mocnej Głowy, Ponadto 3 najbliższe akcje jakich użyjesz otrzymają bonus do szansy na sukces równy wcześniejszej karze. Aktywacja „Pijanego Zwycięzcy” jest darmową, pewną akcją typu „inne”, którą można wykonać raz na godzinę bez kosztu zasobów (każde kolejne użycie wymaga 1 Punktu Przygotowania). Ta zdolność nie wpływa na efekty inne niż kara do szans na sukces.",
+          text: "jeśli używasz swojego „Ulubionego Kufla” jako talizmanu, możesz sprawić, by przez najbliższą minutę nie być pod wpływem kar do szans na sukces w wyniku negatywnych efektów z Tabeli Mocnej Głowy, Ponadto 3 najbliższe akcje jakich użyjesz otrzymają bonus do szansy na sukces równy wcześniejszej karze.\n\nAktywacja „Pijanego Zwycięzcy” jest darmową, pewną akcją typu „inne”, którą można wykonać raz na godzinę bez kosztu zasobów (każde kolejne użycie wymaga 1 Punktu Przygotowania). Ta zdolność nie wpływa na efekty inne niż kara do szans na sukces.",
           fields: {
             Typ: "Inne",
             "Czas rzucania": "darmowe",

@@ -157,7 +157,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Wygnanie",
           page: 161,
-          text: "możesz wygnać wybrany cel ze świata materialnego na okres 1 tury. Cel pojawia się z powrotem na koniec kolejnej tury Maga. W tym czasie cel nie może otrzymywać, ani zadawać obrażeń, ale może się przemieszczać. Można użyć na celu nie częściej niż 1 raz na 10 tur. Cel może zdać test na swoje UM-30, by wyjść z tego stanu (akcja ta wymaga 0,5 tury).",
+          text: "możesz wygnać wybrany cel ze świata materialnego na okres 1 tury. Cel pojawia się z powrotem na koniec kolejnej tury Maga. W tym czasie cel nie może otrzymywać, ani zadawać obrażeń, ale może się przemieszczać.\n\nMożna użyć na celu nie częściej niż 1 raz na 10 tur. Cel może zdać test na swoje UM-30, by wyjść z tego stanu (akcja ta wymaga 0,5 tury).",
           fields: {
             Typ: "„Inne”, klątwa",
             "Czas rzucania": "0,5 tury",
@@ -215,7 +215,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Pierścienie Mocy",
           page: 161,
-          text: "otaczają Cię magiczne znaki (liczba [[Punktów Przygotowania|keyword:punkty_przygotowania]]). Po zostaniu zaatakowanym (nawet jeśli atak nie trafił lub został zniwelowany reakcją), możesz aktywować pierścień (darmowa reakcja), by rzucić wybrane zaklęcie o czasie rzucania do 0,5 tury. Zdolność ta nie zużyje kosztu Energii, ale jej szansa na sukces jest zmniejszona o 15. Znaki odnawiają się wraz z Punktami Przygotowania.",
+          text: "otaczają Cię magiczne znaki (liczba [[Punktów Przygotowania|keyword:punkty_przygotowania]]).\n\nPo zostaniu zaatakowanym (nawet jeśli atak nie trafił lub został zniwelowany reakcją), możesz aktywować pierścień (darmowa reakcja), by rzucić wybrane zaklęcie o czasie rzucania do 0,5 tury. Zdolność ta nie zużyje kosztu Energii, ale jej szansa na sukces jest zmniejszona o 15. Znaki odnawiają się wraz z Punktami Przygotowania.",
           classPathId: "classPath:mag:mag_starszej_drogi",
           level: 17,
         },
@@ -286,27 +286,97 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Osobliwość [Magia Tajemna]",
           page: 162,
-          text: "zakrzywiasz materię rzeczywistości w swojej dłoni, a następnie wysyłasz tą anomalię w wybranym kierunku (w linii prostej). Osobliwość przebija się przez wszystkie cele w linii i zadaje im obrażenia [[prawdziwe|keyword:prawdziwe]]. Mag może dokonać drugi rzut, który dokona detonacji Osobliwości w wybranym punkcie jej trasy [zadając obrażenia obszarowe (3)]. Jeśli Mag sam nie zdetonuje Osobliwości, wybuchnie ona na maksymalnym zasięgu zdolności.\n\nEnergia wpływa też na Maga. Musi zdać darmowy test na Koncentrację – jeśli zawiedzie zostaje Ogłuszony. Typ: pocisk, prawdziwe, obszarowe (3) Czas rzucania: 1 tura Obrażenia: 1d12+1/10 INT (prawdziwe) [osobliwość], 1d20+1/20 INT [detonacja] Koszt: 12 Energii Zasięg: 20+1/5 INT Szansa: UM-15 (1. rzut na sukces, 2. na detonację)",
+          text: "zakrzywiasz materię rzeczywistości w swojej dłoni, a następnie wysyłasz tą anomalię w wybranym kierunku (w linii prostej). Osobliwość przebija się przez wszystkie cele w linii i zadaje im obrażenia [[prawdziwe|keyword:prawdziwe]]. Mag może dokonać drugi rzut, który dokona detonacji Osobliwości w wybranym punkcie jej trasy [zadając obrażenia obszarowe (3)]. Jeśli Mag sam nie zdetonuje Osobliwości, wybuchnie ona na maksymalnym zasięgu zdolności.\n\nEnergia wpływa też na Maga. Musi zdać darmowy test na Koncentrację – jeśli zawiedzie zostaje Ogłuszony.",
+          fields: {
+            Typ: "pocisk, prawdziwe, obszarowe (3)",
+            "Czas rzucania": "1 tura",
+            Obrażenia:
+              "1d12+1/10 INT (prawdziwe) [osobliwość], 1d20+1/20 INT [detonacja]",
+            Koszt: "12 Energii",
+            Zasięg: "20+1/5 INT",
+            Szansa: "UM-15 (1. rzut na sukces, 2. na detonację)",
+          },
           classPathId: "classPath:mag:mag_starszej_drogi",
           level: 22,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 12,
+              },
+            ],
+            range: {
+              base: 20,
+              scale: {
+                characteristic: "INT",
+                add: 1,
+                per: 5,
+              },
+            },
+            castTime: {
+              turns: 1,
+            },
+          },
         },
         {
           id: "pathOption:mag:mag_starszej_drogi:22:meteor_ogien",
           kind: "pathOption",
           name: "Meteor [Ogień]",
           page: 162,
-          text: "zsyłasz z Niebios ognisty głaz. Z opóźnieniem spada on na obszar, zadając olbrzymie obrażenia. Meteor spada z opóźnieniem. Typ: pocisk, obszarowe (5), obszarowe (33) Czas rzucania: 3 tury Obrażenia: 5d10+1/2 INT [epicentrum], 2d10+1/5 INT [obszar zewnętrzny] Koszt: 30 Energii (10 na początek każdej tury) Opóźnienie: 1+1d4 tur (od zakończenia rzucania) Zasięg: 50+1/2 INT Szansa: UM-20 (3x)",
+          text: "zsyłasz z Niebios ognisty głaz. Z opóźnieniem spada on na obszar, zadając olbrzymie obrażenia. Meteor spada z opóźnieniem.",
+          fields: {
+            Typ: "pocisk, obszarowe (5), obszarowe (33)",
+            "Czas rzucania": "3 tury",
+            Obrażenia:
+              "5d10+1/2 INT [epicentrum], 2d10+1/5 INT [obszar zewnętrzny]",
+            Koszt: "30 Energii (10 na początek każdej tury)",
+            Opóźnienie: "1+1d4 tur (od zakończenia rzucania)",
+            Zasięg: "50+1/2 INT",
+            Szansa: "UM-20 (3x)",
+          },
           classPathId: "classPath:mag:mag_starszej_drogi",
           level: 22,
+          mechanics: {
+            range: {
+              base: 50,
+              scale: {
+                characteristic: "INT",
+                add: 1,
+                per: 2,
+              },
+            },
+            castTime: {
+              turns: 3,
+            },
+          },
         },
         {
           id: "pathOption:mag:mag_starszej_drogi:22:fala_glebi_mroz",
           kind: "pathOption",
           name: "Fala Głębi [Mróz]",
           page: 162,
-          text: "przywołujesz falę z Wodnych Żywiołaków. Fala przesuwa się z prędkością do 3 jednostek na turę. Cel, który wejdzie w kontakt z falą otrzyma 1d20+1/10 INT obrażeń i zostanie spowolniony (1,1). Za początek każdej tury przebywania w obszarze fali, cel będzie musiał zdać test na Pływanie - 30 (za własne pół tury) – jeśli zawiedzie, otrzyma (1d4+liczba stopni porażki w teście) [[prawdziwych|keyword:prawdziwe]] obrażeń. Typ: [[przywołanie|keyword:przywolanie]] (okres 4+1/10 INT tur) Wymiary Fali: 3 x 10+1/10 INT Czas rzucania: 2 tury Koszt: 15 Energii Zasięg: 3+1/10 INT j. (najkrótsza odległość) Szansa: UM-20 (2x)",
+          text: "przywołujesz falę z Wodnych Żywiołaków. Fala przesuwa się z prędkością do 3 jednostek na turę. Cel, który wejdzie w kontakt z falą otrzyma 1d20+1/10 INT obrażeń i zostanie spowolniony (1,1). Za początek każdej tury przebywania w obszarze fali, cel będzie musiał zdać test na Pływanie - 30 (za własne pół tury) – jeśli zawiedzie, otrzyma (1d4+liczba stopni porażki w teście) [[prawdziwych|keyword:prawdziwe]] obrażeń.",
+          fields: {
+            Typ: "[[przywołanie|keyword:przywolanie]] (okres 4+1/10 INT tur)",
+            "Wymiary Fali": "3 x 10+1/10 INT",
+            "Czas rzucania": "2 tury",
+            Koszt: "15 Energii",
+            Zasięg: "3+1/10 INT j. (najkrótsza odległość)",
+            Szansa: "UM-20 (2x)",
+          },
           classPathId: "classPath:mag:mag_starszej_drogi",
           level: 22,
+          mechanics: {
+            cost: [
+              {
+                resource: "energy",
+                amount: 15,
+              },
+            ],
+            castTime: {
+              turns: 2,
+            },
+          },
         },
       ],
     },

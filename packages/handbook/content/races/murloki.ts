@@ -20,7 +20,7 @@ const data: RaceFile = {
         height: 477,
       },
     ],
-    text: "### Władcy Wszystkich Mórz i Sadzawek\n\nMurloki to rasa dwunożnych istot wodno-lądowych, które spotkać można praktycznie wszędzie, gdzie jest woda. Zamieszkują głębiny oceanów, jak również wybrzeża, mokradła, okolice rzek i jezior. Mówi się, że Murloki zamieszkiwały Azeroth na długo przed pojawieniem się Trolli. Są uważane przez większość ras za głupie, lecz przepełnia je pewna ukryta na pozór bystrość.\n\n### Murloki w Swoim Środowisku\n\nMurloki żyją w bardzo gęsto zaludnionych wioskach. Ich cykl reprodukcyjny jest dość szybki, dzięki czemu mimo znacznej śmiertelności [ze strony drapieżników, jak i poszukiwaczy przygód i wściekłych chłopów], są w stanie dominować w wodnych ekosystemach. Mimo, że dźwięki wydawane przez Murloki przypominają nieartykułowalne odgłosy, w rzeczywistości rasa ta porozumiewa się w Nerglish, czyli „niższym” językiem mórz i oceanów.",
+    text: "### Władcy Wszystkich Mórz i Sadzawek\n\nMurloki to rasa dwunożnych istot wodno-lądowych, które spotkać można praktycznie wszędzie, gdzie jest woda. Zamieszkują głębiny oceanów, jak również wybrzeża, mokradła, okolice rzek i jezior.\n\nMówi się, że Murloki zamieszkiwały Azeroth na długo przed pojawieniem się Trolli. Są uważane przez większość ras za głupie, lecz przepełnia je pewna ukryta na pozór bystrość.\n\n### Murloki w Swoim Środowisku\n\nMurloki żyją w bardzo gęsto zaludnionych wioskach. Ich cykl reprodukcyjny jest dość szybki, dzięki czemu mimo znacznej śmiertelności [ze strony drapieżników, jak i poszukiwaczy przygód i wściekłych chłopów], są w stanie dominować w wodnych ekosystemach. Mimo, że dźwięki wydawane przez Murloki przypominają nieartykułowalne odgłosy, w rzeczywistości rasa ta porozumiewa się w Nerglish, czyli „niższym” językiem mórz i oceanów.",
     fields: {
       Rozmiar: "mały [0,7-0,9 m]",
       Języki: "nerglish, wspólny (?)",
@@ -130,6 +130,63 @@ const data: RaceFile = {
           unit: "turn",
         },
       },
+      grants: [
+        { kind: "characteristic", stat: "AGY", amount: 2, when: { level: 3 } },
+        { kind: "characteristic", stat: "STA", amount: 2, when: { level: 3 } },
+        {
+          kind: "choice",
+          id: "rola",
+          when: { level: 11 },
+          options: [
+            {
+              id: "grabiezca",
+              label: "Murlok Grabieżca",
+              grants: [
+                { kind: "characteristic", stat: "WS", amount: 4 },
+                { kind: "characteristic", stat: "STR", amount: 4 },
+                { kind: "characteristic", stat: "AGY", amount: 2 },
+                { kind: "characteristic", stat: "STA", amount: 2 },
+              ],
+            },
+            {
+              id: "brzegowiec_ws",
+              label: "Murlok Brzegowiec (WS)",
+              grants: [
+                { kind: "characteristic", stat: "WS", amount: 2 },
+                { kind: "characteristic", stat: "PER", amount: 4 },
+                { kind: "characteristic", stat: "AGY", amount: 4 },
+                { kind: "characteristic", stat: "SPT", amount: 2 },
+              ],
+            },
+            {
+              id: "brzegowiec_bs",
+              label: "Murlok Brzegowiec (BS)",
+              grants: [
+                { kind: "characteristic", stat: "BS", amount: 2 },
+                { kind: "characteristic", stat: "PER", amount: 4 },
+                { kind: "characteristic", stat: "AGY", amount: 4 },
+                { kind: "characteristic", stat: "SPT", amount: 2 },
+              ],
+            },
+            {
+              id: "wyrocznia",
+              label: "Murlok Wyrocznia",
+              grants: [
+                { kind: "characteristic", stat: "SPT", amount: 4 },
+                { kind: "characteristic", stat: "INT", amount: 4 },
+                { kind: "characteristic", stat: "CHA", amount: 4 },
+              ],
+            },
+          ],
+        },
+        { kind: "characteristic", stat: "STA", amount: 4, when: { level: 18 } },
+        {
+          kind: "characteristicChoice",
+          id: "nadmurlok",
+          amount: 4,
+          when: { level: 18 },
+        },
+      ],
     },
   ],
   origins: [],

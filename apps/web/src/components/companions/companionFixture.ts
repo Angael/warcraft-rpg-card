@@ -1,4 +1,5 @@
 /** Dalinar with a ridden horse, a stabled one and two summoned creatures. Stories only. */
+import { gearFromText } from "@/domain/character/gear";
 import { loadDalinar } from "@/storybook/CharacterFixture";
 import type { Companion } from "@/types/companions";
 
@@ -22,7 +23,7 @@ export const STORY_COMPANIONS: Companion[] = [
     name: "Gallant",
     health: 9,
     armorId: "item:zbroja_lekka",
-    note: "Namiot 3 j, racje na tydzień 2 j",
+    note: "Boi się ognia.",
   }),
   companion("bones", "mount", {
     creatureId: "creature:kosciany_wierzchowiec",
@@ -44,6 +45,14 @@ export const loadRider = async () => {
   return {
     character: {
       ...character,
+      gear: [
+        ...character.gear,
+        ...[
+          "Namiot 3 j",
+          "7x Racja żywnościowa 2,1 j",
+          "Hełm zapasowy 1 j",
+        ].map((line) => ({ ...gearFromText(line), carriedBy: "horse" })),
+      ],
       companions: STORY_COMPANIONS,
       riddenCompanionId: "horse",
     },

@@ -1,5 +1,6 @@
+/** Player-owned abilities and permanent bonuses edited on the sheet. */
 import { withAbilityNote } from "@/domain/abilities/editor";
-import { normalizeResourceValue } from "@/domain/character/characterValues";
+
 import type { Character } from "@/types/character";
 import type { Ability, PermanentBonus } from "@/types/schemas";
 import { produce } from "immer";
@@ -67,12 +68,4 @@ export const removePermanentBonus = (
 ): Character =>
   produce(character, (draft) => {
     draft.abilities.permanentBonuses.splice(index, 1);
-  });
-
-export const updateBumBonusFromEquipment = (
-  character: Character,
-  value: number,
-): Character =>
-  produce(character, (draft) => {
-    draft.abilities.bumBonusFromEquipment = normalizeResourceValue(value);
   });
