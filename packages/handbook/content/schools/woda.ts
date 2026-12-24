@@ -16,7 +16,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Kontrola Wody",
       page: 347,
-      text: "Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:\n\n- Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.\n\n- Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra\n\nkwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Szaman tego zażyczy.\n\n- Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].",
+      text: "Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:\n- Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.\n- Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra kwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Szaman tego zażyczy.\n- Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].",
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -93,7 +93,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Rytuał Stworzenia Wody",
       page: 347,
-      text: "Wytwarzasz 100 litrów krystalicznie czystej wody. Możesz wytworzyć je w beczce lub innym zbiorniku, lecz nie możesz dzielić tej wody automatycznie w momencie tworzenia – np. napełniając przy użyciu zdolności 100 osobnych butelek litrowych. Jeśli nie wytwarzasz wody w zbiorniku, po zakończeniu rzucania zaklęcia materializuje się ona jako wielka kula w promieniu do półtora metra od Ciebie. Można użyć w czasie 1 tury, wymaga to jednak wtedy zużycia 1 Punktu Przygotowania.",
+      text: "Wytwarzasz 100 litrów krystalicznie czystej wody. Możesz wytworzyć je w beczce lub innym zbiorniku, lecz nie możesz dzielić tej wody automatycznie w momencie tworzenia – np. napełniając przy użyciu zdolności 100 osobnych butelek litrowych. Jeśli nie wytwarzasz wody w zbiorniku, po zakończeniu rzucania zaklęcia materializuje się ona jako wielka kula w promieniu do półtora metra od Ciebie.\n\nMożna użyć w czasie 1 tury, wymaga to jednak wtedy zużycia 1 Punktu Przygotowania.",
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -180,7 +180,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Pomniejszy Duch Wody",
       page: 348,
-      text: "Wykonujesz rytuał, który przywołuje Pomniejszego Żywiołaka Wody. Do rytuału potrzebna jest 1 jednostka Pyłu Magicznego. Istota jest z tobą Duchowo związana. Wykonuje twoje polecenia, o ile nie stoją w sprzeczności z interesem jego Władcy Żywiołów.\n\nMożesz odwołać przywołanego Ducha do jego Domeny Żywiołu, o ile znajduje się on w promieniu 20 j. od Ciebie [zajmuje to 0,5 tury i jest akcją pewną [„inne”]. Jeśli sam odwołałeś Duszka, jego kolejny czas przywołania spada do 1 tury i nie musisz wydawać Pyłu Magicznego. Jeśli duszek zginie w fizycznym świecie, również powraca do Tronu Głębi, ale musisz go ponownie przyzwać z pełnym czasem przywoływania i ofiarą z Magii dla Neptulona.\n\nDuszek może:\n\n- Komunikować się z Tobą werbalnie i telepatycznie [i wzajemnie], o ile znajdujecie się od siebie w zasięgu do 20 jednostek [metrów].\n\n- Po odwołaniu i zniszczeniu fizycznej powłoki zachowywać swoje wspomnienia.",
+      text: "Wykonujesz rytuał, który przywołuje Pomniejszego Żywiołaka Wody. Do rytuału potrzebna jest 1 jednostka Pyłu Magicznego.\n\nIstota jest z tobą Duchowo związana. Wykonuje twoje polecenia, o ile nie stoją w sprzeczności z interesem jego Władcy Żywiołów.\n\nMożesz odwołać przywołanego Ducha do jego Domeny Żywiołu, o ile znajduje się on w promieniu 20 j. od Ciebie [zajmuje to 0,5 tury i jest akcją pewną [„inne”]. Jeśli sam odwołałeś Duszka, jego kolejny czas przywołania spada do 1 tury i nie musisz wydawać Pyłu Magicznego. Jeśli duszek zginie w fizycznym świecie, również powraca do Tronu Głębi, ale musisz go ponownie przyzwać z pełnym czasem przywoływania i ofiarą z Magii dla Neptulona.\n\nDuszek może:\n\n- Komunikować się z Tobą werbalnie i telepatycznie [i wzajemnie], o ile znajdujecie się od siebie w zasięgu do 20 jednostek [metrów].\n\n- Po odwołaniu i zniszczeniu fizycznej powłoki zachowywać swoje wspomnienia.",
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -324,7 +324,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Przypływ",
       page: 349,
-      text: "Kiedy uzdrawiająca fala przywraca swojemu celowi życie, zyskujesz ładunek „Przypływu”. Generuje ona liczbę ładunków równą liczbie uleczonych celów. Kiedy zbierzesz 7 ładunków, możesz je zużyć, by rzucić 1 „Uzdrawiającą Falę” bez kosztu Energii i jako akcję darmową. Takie użycie „Uzdrawiającej Fali” pozwala objąć oczyszczeniem cele zdolności, usuwając jeden negatywny efekt magiczny z każdego celu.",
+      text: "Kiedy uzdrawiająca fala przywraca swojemu celowi życie, zyskujesz ładunek „Przypływu”. Generuje ona liczbę ładunków równą liczbie uleczonych celów.\n\nKiedy zbierzesz 7 ładunków, możesz je zużyć, by rzucić 1 „Uzdrawiającą Falę” bez kosztu Energii i jako akcję darmową. Takie użycie „Uzdrawiającej Fali” pozwala objąć oczyszczeniem cele zdolności, usuwając jeden negatywny efekt magiczny z każdego celu.",
       circle: 2,
       activation: "pasywna",
     },
@@ -408,7 +408,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Tarcza Orzeźwiających Wód",
       page: 349,
-      text: "Otacza sojusznika tarczą z wodnych kul. Na początku kolejnej tury Szamana tarcza pęka, spowalniając wszystkie wrogie istoty na obszarze rozbłysku wokół celu użycia tarczy. Za każdym razem, gdy cel objęty tarczą otrzymuje obrażenia (nie własne), regeneruje on 1 punkt Energii. Jeśli tarcza objęła rozbłyskiem przynajmniej 3 wrogów, przywraca swojemu celowi 1d4 Życia. Można użyć na sobie. Można użyć raz na turę.",
+      text: "Otacza sojusznika tarczą z wodnych kul. Na początku kolejnej tury Szamana tarcza pęka, spowalniając wszystkie wrogie istoty na obszarze rozbłysku wokół celu użycia tarczy.\n\nZa każdym razem, gdy cel objęty tarczą otrzymuje obrażenia (nie własne), regeneruje on 1 punkt Energii. Jeśli tarcza objęła rozbłyskiem przynajmniej 3 wrogów, przywraca swojemu celowi 1d4 Życia.\n\nMożna użyć na sobie. Można użyć raz na turę.",
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -447,7 +447,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Leczący Deszcz",
       page: 349,
-      text: "Przywołujesz na obszarze przepełnione magiczną wodą chmury, z których padać zaczyna uzdrawiający deszcz. W momencie rzucenia z sukcesem zdolności, wszystkie przyjazne istoty na obszarze zostają uzdrowione. Efekt wystąpi również na początku dwóch kolejnych tur. Użycie zdolności, kiedy występują naturalne opady deszczu, ma koszt zmniejszony o 2 punkty Energii, jak również szansę na szansę na sukces użycia zwiększoną o +10. Zdolności można użyć nie częściej niż raz na 4 tury.",
+      text: "Przywołujesz na obszarze przepełnione magiczną wodą chmury, z których padać zaczyna uzdrawiający deszcz. W momencie rzucenia z sukcesem zdolności, wszystkie przyjazne istoty na obszarze zostają uzdrowione. Efekt wystąpi również na początku dwóch kolejnych tur.\n\nUżycie zdolności, kiedy występują naturalne opady deszczu, ma koszt zmniejszony o 2 punkty Energii, jak również szansę na szansę na sukces użycia zwiększoną o +10. Zdolności można użyć nie częściej niż raz na 4 tury.",
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -647,7 +647,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Dar Tronu Głębin",
       page: 350,
-      text: "Otrzymujesz Błogosławieństwo Łowcy Głębin. Kiedy masz otrzymać obrażenia, możesz przemienić część swojego ciała narażoną na nie w formę wodną, co sprawi, że otrzymasz ich jedynie połowę. Efekt jest darmową reakcją, która ma sukces pewny, a którą wykorzystać można raz na turę, maksymalnie 3+1/15 SPT razy dziennie. Dodatkowo, kiedy aktywny masz ten stan, twój przywołany Żywiołak [o ile nie jest to Żywiołak Ognia] regeneruje na początku każdej twojej tury 1 punkt Życia [2 punkty Życia, jeśli jest to Żywiołak Wody].",
+      text: "Otrzymujesz Błogosławieństwo Łowcy Głębin. Kiedy masz otrzymać obrażenia, możesz przemienić część swojego ciała narażoną na nie w formę wodną, co sprawi, że otrzymasz ich jedynie połowę. Efekt jest darmową reakcją, która ma sukces pewny, a którą wykorzystać można raz na turę, maksymalnie 3+1/15 SPT razy dziennie.\n\nDodatkowo, kiedy aktywny masz ten stan, twój przywołany Żywiołak [o ile nie jest to Żywiołak Ognia] regeneruje na początku każdej twojej tury 1 punkt Życia [2 punkty Życia, jeśli jest to Żywiołak Wody].",
       circle: 3,
       activation: "aktywna",
       puCost: 3,
@@ -694,7 +694,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Oczyszczające Wody",
       page: 351,
-      text: "Przeprowadzasz rytuał zdejmujący potężne klątwy i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego.\n\nW czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę [rzut za każde 10 minut ukończonego rytuału]. Jeśli Szaman wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy. Cel rytuału musi być chętny lub unieruchomiony, jak również musi być przytomny. Po zakończeniu obrzędu, Szaman wie zazwyczaj czy udało mu się zdjąć klątwę.\n\nJeśli Szaman przeprowadza rytuał w miejscu szczególnie ważnym dla Żywiołu Wody, zyskuje bonus +10 do szans rzutu przeciwstawnego, a koszt Pyłu Magiczngo jest zniesiony.",
+      text: "Przeprowadzasz rytuał zdejmujący potężne klątwy i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego.\n\nW czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę [rzut za każde 10 minut ukończonego rytuału]. Jeśli Szaman wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy.\n\nCel rytuału musi być chętny lub unieruchomiony, jak również musi być przytomny. Po zakończeniu obrzędu, Szaman wie zazwyczaj czy udało mu się zdjąć klątwę.\n\nJeśli Szaman przeprowadza rytuał w miejscu szczególnie ważnym dla Żywiołu Wody, zyskuje bonus +10 do szans rzutu przeciwstawnego, a koszt Pyłu Magiczngo jest zniesiony.",
       circle: 3,
       activation: "aktywna",
       puCost: 1,
@@ -739,7 +739,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Wodospad",
       page: 351,
-      text: "Używasz mocy Duchów Wody, by przywołać z Tronu Głębin ścianę czystej wody (3x1 j.). W momencie przywołania z nieba spada potężna masa wody (liczy się jako [[pocisk|keyword:pocisk]]), który zadaje dotkliwe obrażenia – istota chcąca wykonać reakcję unik, musi mieć możliwość opuszczenia obszaru Wodospadu tym ruchem. Każda istota, która rozpoczyna turę lub przejdzie przez pola na terenie objętym Wodospadem otrzymuje obrażenia ([[natychmiastowe|keyword:natychmiastowe]]) i zostaje objęta spowolnieniem (1,2). Wodospad utrzymuje się przez 3 tury. Po przywołaniu z sukcesem, nie można użyć ponownie zdolności przez 5 tur.",
+      text: "Używasz mocy Duchów Wody, by przywołać z Tronu Głębin ścianę czystej wody (3x1 j.). W momencie przywołania z nieba spada potężna masa wody (liczy się jako [[pocisk|keyword:pocisk]]), który zadaje dotkliwe obrażenia – istota chcąca wykonać reakcję unik, musi mieć możliwość opuszczenia obszaru Wodospadu tym ruchem. Każda istota, która rozpoczyna turę lub przejdzie przez pola na terenie objętym Wodospadem otrzymuje obrażenia ([[natychmiastowe|keyword:natychmiastowe]]) i zostaje objęta spowolnieniem (1,2).\n\nWodospad utrzymuje się przez 3 tury. Po przywołaniu z sukcesem, nie można użyć ponownie zdolności przez 5 tur.",
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -786,7 +786,7 @@ const data: SchoolFile = {
         Obrażenia:
           "1d4 + liczba stopni porażki w teście na „Pływanie” [[prawdziwe|keyword:prawdziwe]]",
         "Życie Hydrosfery": "5+1/5 SPT",
-        Szansa: "UM\n\nTALENTY SZAMANA",
+        Szansa: "UM",
       },
       mechanics: {
         cost: [

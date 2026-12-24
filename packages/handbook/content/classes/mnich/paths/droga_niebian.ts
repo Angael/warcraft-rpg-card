@@ -249,7 +249,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Cykl Niebios",
           page: 121,
-          text: "kiedy wykonujesz atak wzmocniony „Dotykiem Niebios”, kolejny atak wzmocniony „Dotykiem Niebios” (maksymalnie w ciągu minuty) ma podwojone wartości liczbowe tego efektu (np. bonus do traf. kryt. rośnie do +20%, a fala ze „Skrzydła Żurawia” ma wartość 2d6+2). Kolejne efekty stanowią trzykrotność, a następnie czterokrotność wartości bazowych. Powtórzenie jakiegokolwiek ze stanów resetuje efekt tej zdolności.",
+          text: "kiedy wykonujesz atak wzmocniony „Dotykiem Niebios”, kolejny atak wzmocniony „Dotykiem Niebios” (maksymalnie w ciągu minuty) ma podwojone wartości liczbowe tego efektu (np. bonus do traf. kryt. rośnie do +20%, a fala ze „Skrzydła Żurawia” ma wartość 2d6+2).\n\nKolejne efekty stanowią trzykrotność, a następnie czterokrotność wartości bazowych. Powtórzenie jakiegokolwiek ze stanów resetuje efekt tej zdolności.",
           classPathId: "classPath:mnich:droga_niebian",
           level: 19,
         },

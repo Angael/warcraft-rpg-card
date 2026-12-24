@@ -161,7 +161,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Pytanie do Duchów",
           page: 138,
-          text: "możesz pogrążyć się w rytuale, by zapytać siły wyższe o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Duchy nie są wszechwiedzące, są tajemnice ukryte nawet przed nimi. Przeprowadzenie rytuału zajmuje 30 minut. Możesz przeprowadzić 1 rytuał dziennie.",
+          text: "możesz pogrążyć się w rytuale, by zapytać siły wyższe o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Duchy nie są wszechwiedzące, są tajemnice ukryte nawet przed nimi.\n\nPrzeprowadzenie rytuału zajmuje 30 minut. Możesz przeprowadzić 1 rytuał dziennie.",
           classPathId: "classPath:szaman:prorok",
           level: 4,
         },

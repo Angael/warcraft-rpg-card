@@ -55,7 +55,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Dary Kuźni",
           page: 74,
-          text: "Kleryk kuźni ma możliwość wzmocnienia przedmiotów swoich i sojuszników (według tabeli). Kiedy Kleryk awansuje na kolejny poziom, ma możliwość wymiany jednego znanego Wzmocnienia na inne dostępne. Wzmocnienie przedmiotu wymaga przebywania w Kuźni przez określony czas [podany przy opisie wzmocnienia]. Otrzymuje dodatkowo wzmocnienie „Kowal”, które nie wlicza się do limitu z tabeli. Nie można wielokrotnie wzmocnić jednego przedmiotu.",
+          text: "Kleryk kuźni ma możliwość wzmocnienia przedmiotów swoich i sojuszników (według tabeli). Kiedy Kleryk awansuje na kolejny poziom, ma możliwość wymiany jednego znanego Wzmocnienia na inne dostępne.\n\nWzmocnienie przedmiotu wymaga przebywania w Kuźni przez określony czas [podany przy opisie wzmocnienia]. Otrzymuje dodatkowo wzmocnienie „Kowal”, które nie wlicza się do limitu z tabeli. Nie można wielokrotnie wzmocnić jednego przedmiotu.",
           classPathId: "classPath:paladyn:kleryk_kuzni",
           level: 1,
         },

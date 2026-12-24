@@ -115,7 +115,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Zamglenie umysłu",
       page: 481,
-      text: 'Umysł celu staje się ociężały, nie pozwalając mu na korzystanie w pełni ze zmysłów. Cel musi zdać darmowy test na "Koncentrację". Jeśli nie zda, przez 2 kolejne tury jego rzuty, które bazują na Inteligencji (w tym potencjalnie na Umiejętności Magiczne) wykonywane są 2 razy i wybierany jest gorszy wynik. Dodatkowo, każdorazowo jeśli chce spostrzec (a więc też obrać na cel) cokolwiek w odległości ponad 6j., musi zdać darmowy test na "Spostrzegawczość".',
+      text: 'Umysł celu staje się ociężały, nie pozwalając mu na korzystanie w pełni ze zmysłów.\n\nCel musi zdać darmowy test na "Koncentrację". Jeśli nie zda, przez 2 kolejne tury jego rzuty, które bazują na Inteligencji (w tym potencjalnie na Umiejętności Magiczne) wykonywane są 2 razy i wybierany jest gorszy wynik. Dodatkowo, każdorazowo jeśli chce spostrzec (a więc też obrać na cel) cokolwiek w odległości ponad 6j., musi zdać darmowy test na "Spostrzegawczość".',
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -260,7 +260,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Śmierć Ego",
       page: 482,
-      text: 'Wywołujesz u celu rozmycie siebie, w obliczach wielkości otaczającego świata. Wywołujesz u celu Średni test na Szaleństwo. Jeśli zda ten test, staje się odporny na Strach, Ogłuszenie, Prowokację i Wyciszenie, zwiększa zadawane obrażenia o 1 i zasięg ruchów o +1/+1/+2 na 2 kolejne tury. Pierwsze użycie na celu daje mu jednorazowo 1 maksymalnej Energii/Gniewu i 20 Doświadczenia. Jeśli cel nie zda testu, otrzymuje efekt "Strachu".',
+      text: 'Wywołujesz u celu rozmycie siebie, w obliczach wielkości otaczającego świata. Wywołujesz u celu Średni test na Szaleństwo.\n\nJeśli zda ten test, staje się odporny na Strach, Ogłuszenie, Prowokację i Wyciszenie, zwiększa zadawane obrażenia o 1 i zasięg ruchów o +1/+1/+2 na 2 kolejne tury. Pierwsze użycie na celu daje mu jednorazowo 1 maksymalnej Energii/Gniewu i 20 Doświadczenia. Jeśli cel nie zda testu, otrzymuje efekt "Strachu".',
       circle: 2,
       activation: "aktywna",
       fields: {
@@ -326,7 +326,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Manipulacja Podświadomością",
       page: 483,
-      text: 'Możesz wybrać co cel zrobi za 0,5 tury w następnej turze. Aby się oprzeć, cel musi zdać darmowy test na "Koncentrację". Istnieje odpowiedni modyfikator, w zależności od celu wybranej przez Ciebie akcji. Można użyć raz na 10 tur na cel.\n- Akcja szkodzi wrogowi celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -20\n- Akcja jest neutralna dla celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -10\n- Akcja szkodzi celowi manipulacji lub jego sojusznikom – brak dodatkowego modyfikatora\n\nZdolności można użyć niebitewnie, by podsunąć komuś myśl do rozważenia, będzie mu się wydawała jego myślą. Jeśli istota uznałaby myśl za zupełnie do niej nie pasującą, może zdawać się sceptyczna, lub aktywnie próbować wykryć ślady magiczne (o ile ma do tego zdolność), jak również zyskuje bonus +10 na rzut przeciw każdemu kolejnemu użyciu "Manipulacji Podświadomością" wykonanego na niej na najbliższe 24 godziny.',
+      text: 'Możesz wybrać co cel zrobi za 0,5 tury w następnej turze.\n\nAby się oprzeć, cel musi zdać darmowy test na "Koncentrację". Istnieje odpowiedni modyfikator, w zależności od celu wybranej przez Ciebie akcji. Można użyć raz na 10 tur na cel.\n- Akcja szkodzi wrogowi celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -20\n- Akcja jest neutralna dla celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -10\n- Akcja szkodzi celowi manipulacji lub jego sojusznikom – brak dodatkowego modyfikatora\n\nZdolności można użyć niebitewnie, by podsunąć komuś myśl do rozważenia, będzie mu się wydawała jego myślą. Jeśli istota uznałaby myśl za zupełnie do niej nie pasującą, może zdawać się sceptyczna, lub aktywnie próbować wykryć ślady magiczne (o ile ma do tego zdolność), jak również zyskuje bonus +10 na rzut przeciw każdemu kolejnemu użyciu "Manipulacji Podświadomością" wykonanego na niej na najbliższe 24 godziny.',
       circle: 3,
       activation: "aktywna",
       fields: {
@@ -430,7 +430,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Łańcuchy Woli",
       page: 484,
-      text: "Pętasz przeciwnika łańcuchami przesyconymi nieczystą magią dominacji. Wróg zostaje Spętany na 2 swoje najbliższe tury. Przebicie łańcuchów jest wyjątkowo trudne – Spętanie przerywane jest dopiero po otrzymaniu 5 instancji obrażeń, zamiast 1. Podczas trwania spętania, szansa na „Koncentrację” i „Wytrzymałość” celu spadają o 10. Można użyć raz na godzinę.",
+      text: "Pętasz przeciwnika łańcuchami przesyconymi nieczystą magią dominacji. Wróg zostaje Spętany na 2 swoje najbliższe tury.\n\nPrzebicie łańcuchów jest wyjątkowo trudne – Spętanie przerywane jest dopiero po otrzymaniu 5 instancji obrażeń, zamiast 1. Podczas trwania spętania, szansa na „Koncentrację” i „Wytrzymałość” celu spadają o 10. Można użyć raz na godzinę.",
       circle: 3,
       activation: "aktywna",
       puCost: 2,
@@ -470,7 +470,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Umysł Szaleńca",
       page: 484,
-      text: "Pasywna: Na początku każdego dnia generujesz 1d4 Szaleństwa. Za każdym razem gdy generujesz Szaleństwo, generujesz go 1 więcej. Aktywna: Możesz przekazać wybranej istocie 1d4+1 twojego Szaleństwa, zadając mu jednocześnie obrażenia przebijające o tej wartości. Można użyć raz na cel na dzień.",
+      text: "Pasywna: Na początku każdego dnia generujesz 1d4 Szaleństwa. Za każdym razem gdy generujesz Szaleństwo, generujesz go 1 więcej.\n\nAktywna: Możesz przekazać wybranej istocie 1d4+1 twojego Szaleństwa, zadając mu jednocześnie obrażenia przebijające o tej wartości. Można użyć raz na cel na dzień.",
       circle: 3,
       activation: "pasywna/aktywna",
       fields: {

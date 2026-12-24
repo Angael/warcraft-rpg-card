@@ -1237,7 +1237,7 @@ function EntryMainCard({
                 {r.rank}
               </Badge>
               <div className={s.rankText}>
-                {r.text.split(/;\s+/).map((part, i) => (
+                {r.text.split(/;\s+|\n+/).map((part, i) => (
                   <div key={i}>
                     <InlineText text={part} selfId={entry.id} />
                   </div>

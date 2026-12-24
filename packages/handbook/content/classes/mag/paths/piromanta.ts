@@ -40,7 +40,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Mag wszelkiego ognia",
           page: 171,
-          text: "daje Magowi dostęp do księgi Ognia Szamana, traci jednak dostęp do zdolności z Księgi Mrozu. Wykupując zdolność z Księgi Ognia Maga, otrzymujesz zdolność o analogicznej nazwie z księgi Szamana (oraz „Pocisk Ognia” i „Uderzenie Dzikich Płomieni” podczas wykupienia „Kuli Ognia” i „Uderzenia Płomieni”). Zdolności pasywne z Ksiąg Ognia [zarówno Szamana i Maga] wpływają na zdolności z obu tych ksiąg.",
+          text: "daje Magowi dostęp do księgi Ognia Szamana, traci jednak dostęp do zdolności z Księgi Mrozu.\n\nWykupując zdolność z Księgi Ognia Maga, otrzymujesz zdolność o analogicznej nazwie z księgi Szamana (oraz „Pocisk Ognia” i „Uderzenie Dzikich Płomieni” podczas wykupienia „Kuli Ognia” i „Uderzenia Płomieni”). Zdolności pasywne z Ksiąg Ognia [zarówno Szamana i Maga] wpływają na zdolności z obu tych ksiąg.",
           classPathId: "classPath:mag:piromanta",
           level: 1,
           grants: [
@@ -209,7 +209,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Furia Żywiołu Ognia",
           page: 171,
-          text: "otrzymujesz talent „Wstrząs Lawy” z poziomu 5 Szamana. Koszt PU zdolności „Wulkan” zmniejszony jest o 1/15 INT, a [[Punkty Przygotowania|keyword:punkty_przygotowania]] postaci podczas rytuały mogą wynieść wartości ujemne – wówczas Piromanta w kolejnych dniach po wypoczynku, zamiast regenerować się do pełni zasobu, dodaje wartość maksymalnych Punktów przygotowania do obecnej wartości.",
+          text: "otrzymujesz talent „Wstrząs Lawy” z poziomu 5 Szamana.\n\nKoszt PU zdolności „Wulkan” zmniejszony jest o 1/15 INT, a [[Punkty Przygotowania|keyword:punkty_przygotowania]] postaci podczas rytuały mogą wynieść wartości ujemne – wówczas Piromanta w kolejnych dniach po wypoczynku, zamiast regenerować się do pełni zasobu, dodaje wartość maksymalnych Punktów przygotowania do obecnej wartości.",
           classPathId: "classPath:mag:piromanta",
           level: 22,
         },

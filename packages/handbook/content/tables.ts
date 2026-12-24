@@ -290,15 +290,15 @@ const data: TablesFile = {
         ],
         [
           "550-749",
-          "Armia Demonów przybywa w znacznej liczbie: 20d10+10 Żałosnych Impów, 4d10+4 Pomniejszych Demonów, 1d4 Większych Demonów. Siły podzielone są na kilka oddziałów, które przyjmują wcześniej zaplanowane działania. Ze względu na obecność wyrw do Wirującej Otchłani, UM wszystkich istot na obszarze (nie licząc Demonów i Czarnoksiężników) spada o -10.",
+          "Armia Demonów przybywa w znacznej liczbie: 20d10+10 Żałosnych Impów, 4d10+4 Pomniejszych Demonów, 1d4 Większych Demonów.\n\nSiły podzielone są na kilka oddziałów, które przyjmują wcześniej zaplanowane działania. Ze względu na obecność wyrw do Wirującej Otchłani, UM wszystkich istot na obszarze (nie licząc Demonów i Czarnoksiężników) spada o -10.",
         ],
         [
           "750-999",
-          "Lokacje nawiedzają czarne chmury, a w powietrzu czuć można zbierający się chaos. Z portali wylewają się 50d10 Żałosnych Impów, 6d10+6 Pomniejszych Demonów, jak i 1d6+1 Większych Demonów. Z nieba spada pojedyncza fala Infernali (2d4+2). Ze względu na chaos wybuchają losowe pożary, a demoniczna magia zakłóca działanie zaklęć (Umiejętności Magiczne spadają o -15 dla wszystkich poza Czarnoksiężnikami i Demonami).",
+          "Lokacje nawiedzają czarne chmury, a w powietrzu czuć można zbierający się chaos.\n\nZ portali wylewają się 50d10 Żałosnych Impów, 6d10+6 Pomniejszych Demonów, jak i 1d6+1 Większych Demonów. Z nieba spada pojedyncza fala Infernali (2d4+2).\n\nZe względu na chaos wybuchają losowe pożary, a demoniczna magia zakłóca działanie zaklęć (Umiejętności Magiczne spadają o -15 dla wszystkich poza Czarnoksiężnikami i Demonami).",
         ],
         [
           "1000 i więcej",
-          "Niebo nad lokacją zakrywa tafla czarnych chmur, a smugi chaotycznej energii przecinają jej powierzchnię. Z nieba spadają potężne Infernale (4d4+4), armia demonów wylewa się z otwierających się po obszarze wyrw i portali: 100d10 Żałosnych Impów, 9d10+10 Pomniejszych Demonów, jak również 2d6+2 Większych Demonów. Wraz z siłami pojawia się potężny dowódca (np. Eredarski Władca lub Anihiliański Pan Otchłani), który zarządza siłami. . Kara do Umiejętności Magicznych na obszarze wzrasta do -20, a skuteczność wszystkich efektów leczących (poza efektami z ksiąg Czarnoksiężnika i Łowcy Demonów) spada o -2.",
+          "Niebo nad lokacją zakrywa tafla czarnych chmur, a smugi chaotycznej energii przecinają jej powierzchnię.\n\nZ nieba spadają potężne Infernale (4d4+4), armia demonów wylewa się z otwierających się po obszarze wyrw i portali: 100d10 Żałosnych Impów, 9d10+10 Pomniejszych Demonów, jak również 2d6+2 Większych Demonów.\n\nWraz z siłami pojawia się potężny dowódca (np. Eredarski Władca lub Anihiliański Pan Otchłani), który zarządza siłami. .\n\nKara do Umiejętności Magicznych na obszarze wzrasta do -20, a skuteczność wszystkich efektów leczących (poza efektami z ksiąg Czarnoksiężnika i Łowcy Demonów) spada o -2.",
         ],
       ],
       aliases: ["moc", "inwazji", "tabela", "zasady", "efekty"],
@@ -993,7 +993,7 @@ const data: TablesFile = {
         ],
         [
           "Garota",
-          "Postać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” + 10 przeciwko „Wytrzymałości” celu. Jeśli cel go nie zda, zostaje wyciszony na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości -20 do szansy na test. 25% szansy na przerwanie po użyciu.",
+          "Postać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” + 10 przeciwko „Wytrzymałości” celu.\n\nJeśli cel go nie zda, zostaje wyciszony na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości -20 do szansy na test. 25% szansy na przerwanie po użyciu.",
           "1 srebra",
           "0,1 j.",
         ],
@@ -1438,7 +1438,7 @@ const data: TablesFile = {
         ],
         [
           "100",
-          "Próbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela on sobie w nogę i sam otrzymuje obrażenia. Siła strzału powoduje, że broń uderza strzelającego w głowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę.",
+          "Próbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela on sobie w nogę i sam otrzymuje obrażenia.\n\nSiła strzału powoduje, że broń uderza strzelającego w głowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę.",
         ],
       ],
       aliases: ["walka", "strzał", "dystans", "wzmocnienie", "obrażenia"],
@@ -1578,10 +1578,7 @@ const data: TablesFile = {
         ["15", "Demofobia: lęk przed tłumami"],
         ["16", "Disposofobia: lęk przed wyrzucaniem rzeczy"],
         ["17", "Ejsoptrofobia: lęk przed odbiciem w lustrze"],
-        [
-          "18",
-          "Eklezjofobia: lęk przed miejscami kultu                  sprawowania ważnego stanowiska",
-        ],
+        ["18", "Eklezjofobia: lęk przed miejscami kultu"],
         ["19", "Entofobia: lęk przed owadami"],
         ["20", "Fasmofobia: lęk przed duchami i zjawami"],
         ["21", "Gerontofobia: lęk przed starymi i starością"],
@@ -1596,35 +1593,17 @@ const data: TablesFile = {
         ["30", "Ligirofobia: lęk przed głośnymi dźwiękami"],
         ["31", "Mechanofobia: lęk przed maszynami"],
         ["32", "Megalofobia: lęk przed dużymi rzeczami / istotami"],
-        [
-          "33",
-          "Mikrofobia: lęk przed małymi rzeczami / istotami                                             melodii",
-        ],
-        [
-          "34",
-          "Mizofobia: lęk przed brudem, zanieczyszczeniami                                   historii",
-        ],
+        ["33", "Mikrofobia: lęk przed małymi rzeczami / istotami"],
+        ["34", "Mizofobia: lęk przed brudem, zanieczyszczeniami"],
         ["35", "Monofobia: lęk przed samotnością"],
-        [
-          "36",
-          "Myksofobia: lęk przed śluzem                         wszystkiego lub konkretnej grupy / osoby",
-        ],
+        ["36", "Myksofobia: lęk przed śluzem"],
         ["37", "Nekrofobia: lęk przed istotami martwymi"],
-        [
-          "38",
-          "Ornitofobia: lęk przed ptakami                       (zdarzeń, myśli itp.) np. przez zapisywanie ich",
-        ],
+        ["38", "Ornitofobia: lęk przed ptakami"],
         ["39", "Parazytofobia: lęk przed pasożytami"],
-        [
-          "40",
-          "Pirofobia: lęk przed ogniem                          maski / zasłaniania twarzy",
-        ],
+        ["40", "Pirofobia: lęk przed ogniem"],
         ["41", "Potofobia: lęk przed alkoholem"],
         ["42", "Rabdofobia: lęk przed magią"],
-        [
-          "43",
-          "Selenofobia: lęk przed księżycem                     śmiertelnej klątwy",
-        ],
+        ["43", "Selenofobia: lęk przed księżycem"],
         ["44", "Skotofobia: lęk przed ciemnością"],
         ["45", "Wikkafobia: lęk przed czarownikami / czarami"],
       ],
@@ -1654,7 +1633,10 @@ const data: TablesFile = {
         ["14", "Dipsomania: potrzeba ciągłego picia alkoholu"],
         ["15", "Egomania: skrajny egocentryzm"],
         ["16", "Ekdemomania: obsesyjna potrzeba wędrówek"],
-        ["17", "Empleomania: nienasycona potrzeba"],
+        [
+          "17",
+          "Empleomania: nienasycona potrzeba sprawowania ważnego stanowiska",
+        ],
         ["18", "Episteomania: nienasycona potrzeba wiedzy"],
         ["19", "Fotomania: patologiczna miłość do światła"],
         ["20", "Hemartomania: przekonanie o byciu grzesznym"],
@@ -1669,13 +1651,25 @@ const data: TablesFile = {
         ["29", "Linonomania: obsesja na punkcie lin i sznurów"],
         ["30", "Lipemania: skłonność do napadów melancholii"],
         ["31", "Mania zadawania pytań"],
-        ["32", "Melomania: obsesja na punkcie muzyki /"],
-        ["33", "Mitomania: patologiczne wyolbrzymianie"],
-        ["34", "Mizomania: obsesyjna nienawiść wobec"],
-        ["35", "Notomania: przymus utrwalania wszystkiego"],
-        ["36", "Personamania: kompulsja ciągłego noszenia"],
+        ["32", "Melomania: obsesja na punkcie muzyki / melodii"],
+        ["33", "Mitomania: patologiczne wyolbrzymianie historii"],
+        [
+          "34",
+          "Mizomania: obsesyjna nienawiść wobec wszystkiego lub konkretnej grupy / osoby",
+        ],
+        [
+          "35",
+          "Notomania: przymus utrwalania wszystkiego (zdarzeń, myśli itp.) np. przez zapisywanie ich",
+        ],
+        [
+          "36",
+          "Personamania: kompulsja ciągłego noszenia maski / zasłaniania twarzy",
+        ],
         ["37", "Piromania: obsesja zaprószania ognia"],
-        ["38", "Tanatomania: przekonanie, że padło się ofiarą"],
+        [
+          "38",
+          "Tanatomania: przekonanie, że padło się ofiarą śmiertelnej klątwy",
+        ],
         ["39", "Teomania: przekonanie o własnej boskości"],
         ["40", "Wikkamania: obsesja na punkcie magii"],
       ],
@@ -1780,7 +1774,7 @@ const data: TablesFile = {
         ["76-77", "Tracisz 1 Energii."],
         [
           "78-80",
-          "Wybierz jeden z poniższych efektów: - Zostajesz wyciszony na 1 turę. - Wybrany sojusznik w promieniu do 10 j. otrzymuje d6+2 obrażeń przebijających. - Tracisz 5 Energii.",
+          "Wybierz jeden z poniższych efektów:\n- Zostajesz wyciszony na 1 turę.\n- Wybrany sojusznik w promieniu do 10 j. otrzymuje d6+2 obrażeń przebijających.\n- Tracisz 5 Energii.",
         ],
         [
           "81-83",
@@ -1833,7 +1827,7 @@ const data: TablesFile = {
         [
           "3",
           "10",
-          "Macka za rękę: Tracisz jedną z rąk, a zamiast jej zyskujesz długą mackę. Możesz używać broni dwuręcznej bez zmian. Nie możesz używać broni jednoręcznej przy użyciu macki. Ręką-Macką możesz atakować cele oddalone do 3 j. (o ile na drodze nie stoi żadna przeszkoda / inna istota) atak zadaje 1d8+3 obrażeń. Możesz go wykonać za 0,5 tury (niezależnie od ataku zdrową ręką), a jeśli jesteś wyszkolony w użytkowaniu dwóch broni na raz, możesz wykonać oba ataki za 0,5 tury. Zmniejsza Siłę (STR) o 5.",
+          "Macka za rękę: Tracisz jedną z rąk, a zamiast jej zyskujesz długą mackę.\n\nMożesz używać broni dwuręcznej bez zmian. Nie możesz używać broni jednoręcznej przy użyciu macki.\n\nRęką-Macką możesz atakować cele oddalone do 3 j. (o ile na drodze nie stoi żadna przeszkoda / inna istota) atak zadaje 1d8+3 obrażeń. Możesz go wykonać za 0,5 tury (niezależnie od ataku zdrową ręką), a jeśli jesteś wyszkolony w użytkowaniu dwóch broni na raz, możesz wykonać oba ataki za 0,5 tury.\n\nZmniejsza Siłę (STR) o 5.",
         ],
         [
           "4",
@@ -1858,12 +1852,12 @@ const data: TablesFile = {
         [
           "8",
           "10",
-          "Śmierć przed oczami: Kiedy spoglądasz przez dłuższy czas (ponad 1 minutę) na daną istotę, zaczynasz dostrzegasz liczne, szaleńcze wizję dotyczące jej zgonu. Możesz zwiększyć kolejne obrażenia zadawane przez Ciebie w ten cel o 2+1/20 Szaleństwa. Musisz pozostawać w kontakcie wzrokowym z tym celem przez przynajmniej 10 tur. Zwiększenie obrażeń jest akcją darmową i tyczy się kolejnego trafionego ciosu wobec danego celu w tej turze. Można użyć raz na walkę (nie częściej niż na godzinę).",
+          "Śmierć przed oczami: Kiedy spoglądasz przez dłuższy czas (ponad 1 minutę) na daną istotę, zaczynasz dostrzegasz liczne, szaleńcze wizję dotyczące jej zgonu. Możesz zwiększyć kolejne obrażenia zadawane przez Ciebie w ten cel o 2+1/20 Szaleństwa.\n\nMusisz pozostawać w kontakcie wzrokowym z tym celem przez przynajmniej 10 tur. Zwiększenie obrażeń jest akcją darmową i tyczy się kolejnego trafionego ciosu wobec danego celu w tej turze.\n\nMożna użyć raz na walkę (nie częściej niż na godzinę).",
         ],
         [
           "9",
           "12",
-          "Przerost Mięśni: Twoje ramiona i barki rosną nieproporcjonalnie do reszty twojego ciała [gdzieniegdzie widać nienaturalne ruchy pod powierzchnią skóry]. Zwiększa Siłę (STR) o 6, ale zmniejsza Inteligencję (INT) o 6. Przelicznik (o ile jest z Siły) do używania broni w zwarciu rośnie do: 1/8 STR (broń dwuręczna), 1/15 STR (broń jednoręczna).",
+          "Przerost Mięśni: Twoje ramiona i barki rosną nieproporcjonalnie do reszty twojego ciała [gdzieniegdzie widać nienaturalne ruchy pod powierzchnią skóry].\n\nZwiększa Siłę (STR) o 6, ale zmniejsza Inteligencję (INT) o 6. Przelicznik (o ile jest z Siły) do używania broni w zwarciu rośnie do: 1/8 STR (broń dwuręczna), 1/15 STR (broń jednoręczna).",
         ],
         [
           "10",
@@ -1873,7 +1867,7 @@ const data: TablesFile = {
         [
           "11",
           "12",
-          "Oko Przedwiecznych: Na twojej klatce piersiowej pojawia się wielkie Oko (rozmiarów zbliżonych do twojej pięści). Jeżeli nie jest zakryte, zwiększa twoją Percepcję (PER) o 10. Ponadto, możesz wysłać z oka pocisk psychiczny, który zada celowi 1d10+4+1/5 poziomu obrażeń [Cień] i odepchnie go o 2+1d4 j. [czas rzucania: 1 tura; Koszt: 4 Energii/Gniewu; Zasięg: 5+1/10 PER; Szansa: PER+20]. Wycięcie otworu tej wielkości na napierśniku (u profesjonalisty) zmniejszy jego Pancerz o 0,5.",
+          "Oko Przedwiecznych: Na twojej klatce piersiowej pojawia się wielkie Oko (rozmiarów zbliżonych do twojej pięści). Jeżeli nie jest zakryte, zwiększa twoją Percepcję (PER) o 10.\n\nPonadto, możesz wysłać z oka pocisk psychiczny, który zada celowi 1d10+4+1/5 poziomu obrażeń [Cień] i odepchnie go o 2+1d4 j. [czas rzucania: 1 tura; Koszt: 4 Energii/Gniewu; Zasięg: 5+1/10 PER; Szansa: PER+20].\n\nWycięcie otworu tej wielkości na napierśniku (u profesjonalisty) zmniejszy jego Pancerz o 0,5.",
         ],
         [
           "12",
@@ -1896,7 +1890,7 @@ const data: TablesFile = {
           height: 946,
         },
       ],
-      text: "Wykonywanie akcji reakcji względem akcji ofensywnych wyprowadzanych przez Ukryty dla Ciebie cel ma karę do sukcesu o wartości -20. Odległość 4 j. od istoty sprawia, że wykonać ona może darmowy rzut na [[Spostrzegawczość|skill:spostrzegawczosc]] w celu wykrycia. Odległość 2 j. od istoty sprawia, że automatycznie zostajesz dla niej ujawniony (chyba, że między wami znajduje się przeszkoda). [[Ukrycie magiczne|skill:ukrycie]] pozwala na negację efektów wykrycia (zarówno darmowego rzutu z 4 j. jak i automatycznego wykrycia z 2 j.).",
+      text: "Wykonywanie akcji reakcji względem akcji ofensywnych wyprowadzanych przez Ukryty dla Ciebie cel ma karę do sukcesu o wartości -20.\n\nOdległość 4 j. od istoty sprawia, że wykonać ona może darmowy rzut na [[Spostrzegawczość|skill:spostrzegawczosc]] w celu wykrycia.\n\nOdległość 2 j. od istoty sprawia, że automatycznie zostajesz dla niej ujawniony (chyba, że między wami znajduje się przeszkoda).\n\n[[Ukrycie magiczne|skill:ukrycie]] pozwala na negację efektów wykrycia (zarówno darmowego rzutu z 4 j. jak i automatycznego wykrycia z 2 j.).",
       columns: [
         "W ukryciu można",
         "Sytuacje, które spowodują wyjście z Ukrycia",
@@ -1964,7 +1958,7 @@ const data: TablesFile = {
         ],
         [
           "41-50",
-          "„Ten Gnom wygląda podejrzanie!”. Przyczepiasz się do pojedynczego osobnika w karczmie, który wygląda najbardziej podejrzanie (według Ciebie). Jesteś wobec niego natarczywy i irytujący – ewidentnie szukasz okazji, żeby go wywalić z lokalu. Szansa na sukces wszystkich akcji w spada o 5, aż do momentu odespania przynajmniej 8 godzin.",
+          "„Ten Gnom wygląda podejrzanie!”. Przyczepiasz się do pojedynczego osobnika w karczmie, który wygląda najbardziej podejrzanie (według Ciebie). Jesteś wobec niego natarczywy i irytujący – ewidentnie szukasz okazji, żeby go wywalić z lokalu.\n\nSzansa na sukces wszystkich akcji w spada o 5, aż do momentu odespania przynajmniej 8 godzin.",
         ],
         [
           "51-60",
@@ -2021,31 +2015,31 @@ const data: TablesFile = {
       rows: [
         [
           "Eonar, Dawczyni Życia",
-          "+7 Ducha (SPT). Ta, która sieje życie we Wszechświecie (pasywna): zyskujesz dostęp do 1-wszego i 2-giego Kręgu Księgi Odnowienia Druida. Zyskujesz 8 PU do wydania na zdolności zawarte w tej Księdze. Na poziomie 18-tym zyskujesz talent „Wielki Uzdrowiciel” z drzewka talentów Druida, jak również 1 talent jego 5-tego poziomu.",
+          "+7 Ducha (SPT).\n\nTa, która sieje życie we Wszechświecie (pasywna): zyskujesz dostęp do 1-wszego i 2-giego Kręgu Księgi Odnowienia Druida. Zyskujesz 8 PU do wydania na zdolności zawarte w tej Księdze. Na poziomie 18-tym zyskujesz talent „Wielki Uzdrowiciel” z drzewka talentów Druida, jak również 1 talent jego 5-tego poziomu.",
         ],
         [
           "Aman’Thul, Wysoki Ojciec Panteonu",
-          "+3 Inteligencji (INT), +3 Ducha (SPT). Pan Czasu (pasywna): otrzymujesz talent „Zakrzywienie Czasu” (tabela talentów Maga, poziom 25-ty). Otrzymujesz zdolność „Zaklęcie spowalniające” z Księgi Mocy Tajemnej Maga (jeśli ją posiadałeś, odzyskujesz 2 PU; możesz użyć go raz na dzień jako darmowej akcji pewnej bez kosztu Energii).",
+          "+3 Inteligencji (INT), +3 Ducha (SPT).\n\nPan Czasu (pasywna): otrzymujesz talent „Zakrzywienie Czasu” (tabela talentów Maga, poziom 25-ty). Otrzymujesz zdolność „Zaklęcie spowalniające” z Księgi Mocy Tajemnej Maga (jeśli ją posiadałeś, odzyskujesz 2 PU; możesz użyć go raz na dzień jako darmowej akcji pewnej bez kosztu Energii).",
         ],
         [
           "Khaz’goroth, Kowal Światów",
-          "+10 Siły (STR), +5 Walki Wręcz (WS). Młot Stworzenia (pasywna): tak długo, jak dzierżysz w dłoniach młot (jednoręczny lub dwuręczny), zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Ziemi” i „Ognia” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Ziemia” lub „Mistrzostwo Żywiołów: Ogień”. Pan Ognia i Ziemi (pasywna): zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Ognia lub Ziemi.",
+          "+10 Siły (STR), +5 Walki Wręcz (WS).\n\nMłot Stworzenia (pasywna): tak długo, jak dzierżysz w dłoniach młot (jednoręczny lub dwuręczny), zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Ziemi” i „Ognia” Szamana.\n\nNa poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Ziemia” lub „Mistrzostwo Żywiołów: Ogień”.\n\nPan Ognia i Ziemi (pasywna): zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Ognia lub Ziemi.",
         ],
         [
           "Golganneth, Pan Niebios i Huczących Oceanów",
-          "+7 SPT. Ten, który stworzył Nieboskłon i Morza: zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Powietrza” i „Wody” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Powietrze” lub „Mistrzostwo Żywiołów: Woda”. Pan Wód i Wiatrów: zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Powietrza lub Wody.",
+          "+7 SPT.\n\nTen, który stworzył Nieboskłon i Morza: zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Powietrza” i „Wody” Szamana.\n\nNa poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Powietrze” lub „Mistrzostwo Żywiołów: Woda”.\n\nPan Wód i Wiatrów: zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Powietrza lub Wody.",
         ],
         [
           "Aggramar, Czempion Panteonu",
-          "+5 WS, +7 STA. Zyskujesz zdolność „Podstawy obrony” paladyna. Kiedy korzystasz z tarczy, twoja szansa na blok rośnie o +1/10 INT. Niebiański Obrońca (pasywna): otrzymujesz dostęp do 1-wszego i 2-giego poziomu Księgi Ochrony Paladyna. Zmniejsz koszt Energii zdolności Paladyna o 1. Otrzymujesz 5 PU do wydania na zawartość tej księgi.",
+          "+5 WS, +7 STA.\n\nZyskujesz zdolność „Podstawy obrony” paladyna. Kiedy korzystasz z tarczy, twoja szansa na blok rośnie o +1/10 INT.\n\nNiebiański Obrońca (pasywna): otrzymujesz dostęp do 1-wszego i 2-giego poziomu Księgi Ochrony Paladyna. Zmniejsz koszt Energii zdolności Paladyna o 1. Otrzymujesz 5 PU do wydania na zawartość tej księgi.",
         ],
         [
           "Norgannon, Strażnik Niebiańskiej Magii i Wiedzy",
-          "+5 Inteligencji (INT). Wiedza Kosmosu (pasywna): Otrzymujesz wszystkie talenty 10-tego poziomu Maga. Uzyskujesz po 8 PU do wydania na zdolności 3 Kręgu. Mistrz Magii (pasywna): rzuty w zakresie 92-94 nie kończą się zawsze pewną porażką. Znosi negatywne efekty za rzuty w zakresie 95-98, ale nadal kończą się one porażką.",
+          "+5 Inteligencji (INT).\n\nWiedza Kosmosu (pasywna): Otrzymujesz wszystkie talenty 10-tego poziomu Maga. Uzyskujesz po 8 PU do wydania na zdolności 3 Kręgu.\n\nMistrz Magii (pasywna): rzuty w zakresie 92-94 nie kończą się zawsze pewną porażką. Znosi negatywne efekty za rzuty w zakresie 95-98, ale nadal kończą się one porażką.",
         ],
         [
           "Sargeras, Mroczny Tytan",
-          "+2 do wszystkich Cech; na poziomie 22-gim nie otrzymujesz bonusu ze ścieżki. Upadek (pasywna): tracisz dostęp do Księgi Mocy Tajemnych Maga (wszystkie zainwestowane PU zostają zrefundowane). Zyskujesz dostęp do Ksiąg Zniszczenia, Cierpienia i Demonologii Czarnoksiężnika (1-wszy i 2-gi Krąg). Na poziomie 18-tym zyskujesz dostęp do wybranego talentu 10-tego poziomu Czarnoksiężnika i 4 PU. Moc Antorusa (pasywna): na 22-gim poziomie Życie postaci zwiększa się o 5+1/10 SPT. Pierwsza instancja obrażeń jaką zadajesz danemu wrogowi zadaje mu +2d4 obrażeń (nie obszarowe; reset co dzień).",
+          "+2 do wszystkich Cech; na poziomie 22-gim nie otrzymujesz bonusu ze ścieżki.\n\nUpadek (pasywna): tracisz dostęp do Księgi Mocy Tajemnych Maga (wszystkie zainwestowane PU zostają zrefundowane). Zyskujesz dostęp do Ksiąg Zniszczenia, Cierpienia i Demonologii Czarnoksiężnika (1-wszy i 2-gi Krąg). Na poziomie 18-tym zyskujesz dostęp do wybranego talentu 10-tego poziomu Czarnoksiężnika i 4 PU.\n\nMoc Antorusa (pasywna): na 22-gim poziomie Życie postaci zwiększa się o 5+1/10 SPT. Pierwsza instancja obrażeń jaką zadajesz danemu wrogowi zadaje mu +2d4 obrażeń (nie obszarowe; reset co dzień).",
         ],
       ],
       aliases: ["dary", "tytanow", "tabela", "zasady", "efekty"],
@@ -2151,7 +2145,7 @@ const data: TablesFile = {
           "Tarcza",
           "1d6+1/10 STR",
           "1+1/5 poziomu do: STR, STA, SPT",
-          "Tarcza ta musi być trzymana oburącz. Kleryk blokuje linię strzału wrogom, przez co nie mogą wystrzelić strzałów i pocisków w cele w linii prostej za Klerykiem. Dodatkowo, raz na turę, kiedy sojusznik znajdujący się obok Kleryka ma zostać uderzony akcją „uderzenie” lub „strzał”, Kleryk może sprawić, by atakujący wykonał 2 rzuty i wybrał gorszy wynik.",
+          "Tarcza ta musi być trzymana oburącz. Kleryk blokuje linię strzału wrogom, przez co nie mogą wystrzelić strzałów i pocisków w cele w linii prostej za Klerykiem.\n\nDodatkowo, raz na turę, kiedy sojusznik znajdujący się obok Kleryka ma zostać uderzony akcją „uderzenie” lub „strzał”, Kleryk może sprawić, by atakujący wykonał 2 rzuty i wybrał gorszy wynik.",
         ],
         [
           "Wierny Towarzysz Kowala",
@@ -2317,31 +2311,31 @@ const data: TablesFile = {
       rows: [
         [
           "01",
-          "SHA ZWĄTPIENIA: Zdolności ofensywne zmniejszają szansę na sukces kolejnej akcji wroga o 5, kiedy zadają obrażenia. Efekt ten nie może się kumulować. Aura Zwątpienia: w razie niepowodzenia wykonywanej akcji, istota otrzyma karę -10 na sukces kolejnej swojej akcji. Tyczy się wszystkich istot w promieniu 20 jednostek.",
+          "SHA ZWĄTPIENIA: Zdolności ofensywne zmniejszają szansę na sukces kolejnej akcji wroga o 5, kiedy zadają obrażenia. Efekt ten nie może się kumulować.\n\nAura Zwątpienia: w razie niepowodzenia wykonywanej akcji, istota otrzyma karę -10 na sukces kolejnej swojej akcji. Tyczy się wszystkich istot w promieniu 20 jednostek.",
         ],
         [
           "02",
-          "SHA ROZPACZY: Kiedy nakładasz na wroga wyciszenie, spętanie lub ogłuszenie, szansa na sukces kolejnej akcji celu zmniejsza się o 10. Aura Rozpaczy: kiedy poziom życia istot w promieniu 20 j. spada poniżej połowy, szansa na sukces ich akcji jest mniejsza o 10.",
+          "SHA ROZPACZY: Kiedy nakładasz na wroga wyciszenie, spętanie lub ogłuszenie, szansa na sukces kolejnej akcji celu zmniejsza się o 10.\n\nAura Rozpaczy: kiedy poziom życia istot w promieniu 20 j. spada poniżej połowy, szansa na sukces ich akcji jest mniejsza o 10.",
         ],
         [
           "03",
-          "SHA PRZEMOCY: Jeśli twoja zdolność zraniła wroga, wszyscy sojusznicy w promieniu 4j. od niego otrzymują bonus +5 do sukcesu akcji ofensywnych wymierzonych w ten cel w ich kolejnej turze. Aura Przemocy: zwiększa zasięg ruchów wszystkich istot w promieniu 20 j. o +1/+1/+2, o ile wykazują one chęć wyrządzenia krzywdy widzianej przez siebie istocie.",
+          "SHA PRZEMOCY: Jeśli twoja zdolność zraniła wroga, wszyscy sojusznicy w promieniu 4j. od niego otrzymują bonus +5 do sukcesu akcji ofensywnych wymierzonych w ten cel w ich kolejnej turze.\n\nAura Przemocy: zwiększa zasięg ruchów wszystkich istot w promieniu 20 j. o +1/+1/+2, o ile wykazują one chęć wyrządzenia krzywdy widzianej przez siebie istocie.",
         ],
         [
           "04",
-          "SHA NIENAWIŚCI: Raz na 10 tur, masz możliwość przelania w istotę otaczających negatywnych emocji. Obrażenia zadawane przez nią wzrosną o 2, ale jej szansa na sukces wszystkich akcji spadnie o 10. Efekt utrzymuje się 3 tury (licząc od kolejnej tury celu, do końca ostatniej tury). Aura Nienawiści: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zwiększy się jej szansa na sukces jej kolejnej akcji o 10. Efekt nie kumuluje się.",
+          "SHA NIENAWIŚCI: Raz na 10 tur, masz możliwość przelania w istotę otaczających negatywnych emocji. Obrażenia zadawane przez nią wzrosną o 2, ale jej szansa na sukces wszystkich akcji spadnie o 10. Efekt utrzymuje się 3 tury (licząc od kolejnej tury celu, do końca ostatniej tury).\n\nAura Nienawiści: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zwiększy się jej szansa na sukces jej kolejnej akcji o 10. Efekt nie kumuluje się.",
         ],
         [
           "05",
-          "SHA GNIEWU: Za każdym razem, gdy rzucisz zdolność i zada ona obrażenia wrogowi, lub otrzymasz obrażenia z rąk wroga, zyskujesz 1 ładunek „Mrocznego Gniewu”. Kiedy zbierzesz 7 ładunków, możesz je wykorzystać, by zyskać dodatkowe 0,5 tury w turze. Aura Gniewu: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zregeneruje 1 punkt Energii (lub Gniewu). Efekt może wystąpić maksymalnie raz na turę.",
+          "SHA GNIEWU: Za każdym razem, gdy rzucisz zdolność i zada ona obrażenia wrogowi, lub otrzymasz obrażenia z rąk wroga, zyskujesz 1 ładunek „Mrocznego Gniewu”. Kiedy zbierzesz 7 ładunków, możesz je wykorzystać, by zyskać dodatkowe 0,5 tury w turze.\n\nAura Gniewu: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zregeneruje 1 punkt Energii (lub Gniewu). Efekt może wystąpić maksymalnie raz na turę.",
         ],
         [
           "06",
-          "SHA STRACHU: Kiedy wróg nie zdaje wywołanego przez Ciebie testu na strach, otrzymuje dodatkowo 1d4+1/5 poziomu prawdziwych obrażeń [nie przerywających efektu strachu]. Aura Strachu: zmniejsza Odwagę wszystkich istot w promieniu 20 j. o 15.",
+          "SHA STRACHU: Kiedy wróg nie zdaje wywołanego przez Ciebie testu na strach, otrzymuje dodatkowo 1d4+1/5 poziomu prawdziwych obrażeń [nie przerywających efektu strachu].\n\nAura Strachu: zmniejsza Odwagę wszystkich istot w promieniu 20 j. o 15.",
         ],
         [
           "07",
-          "SHA PYCHY: Kiedy ginie/przytomność traci istota, której zadałeś obrażenia w przeciągu ostatnich 3 tur, regenerujesz 1 punkt Energii. Efekt może wystąpić tylko raz w przypadku pojedynczej istoty. Aura Pychy: zwiększa szansę na sukces akcji ofensywnych wszystkich istot w promieniu 20 j. o 5, ale zmniejsza szansę na sukces ich akcji reakcji o 5 [nie tyczy się bloku].",
+          "SHA PYCHY: Kiedy ginie/przytomność traci istota, której zadałeś obrażenia w przeciągu ostatnich 3 tur, regenerujesz 1 punkt Energii. Efekt może wystąpić tylko raz w przypadku pojedynczej istoty.\n\nAura Pychy: zwiększa szansę na sukces akcji ofensywnych wszystkich istot w promieniu 20 j. o 5, ale zmniejsza szansę na sukces ich akcji reakcji o 5 [nie tyczy się bloku].",
         ],
       ],
       text: "",
@@ -2414,15 +2408,15 @@ const data: TablesFile = {
       rows: [
         [
           "Rytuał Szybkiego Przywołania",
-          "Zmniejsza czas rzucania zdolności typu „Przywołanie” o 0,5 tury oraz jej koszt Energii o 1, jednak tak użytej zdolności można użyć maksymalnie raz na turę. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału.",
+          "Zmniejsza czas rzucania zdolności typu „Przywołanie” o 0,5 tury oraz jej koszt Energii o 1, jednak tak użytej zdolności można użyć maksymalnie raz na turę.\n\nPodczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej.\n\nRzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału.",
         ],
         [
           "Rytuał Wzmocnienia Pocisku",
-          "Zwiększa zadawane obrażenia przez zdolność typu „Pocisk” o 1d6, ale zwiększa również koszt Energii zdolności o 2. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału.",
+          "Zwiększa zadawane obrażenia przez zdolność typu „Pocisk” o 1d6, ale zwiększa również koszt Energii zdolności o 2.\n\nPodczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej.\n\nRzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału.",
         ],
         [
           "Rytuał Oszczędzania Energii",
-          "Zmniejsza koszt Energii wybranej zdolności o 3. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału.",
+          "Zmniejsza koszt Energii wybranej zdolności o 3. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej.\n\nRzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału.",
         ],
         [
           "Rytuał Przywołania Impów",
@@ -2430,7 +2424,7 @@ const data: TablesFile = {
         ],
         [
           "Rytuał Poświęcenia",
-          "Kiedy masz otrzymać obrażenia ze źródła innego niż zdolności „natychmiastowe”, możesz zużyć swoją reakcję by aktywować ten rytuał. Spowoduje on, że pobliski Imp (w zasięgu do 3j. od celu) skoczy na drogę ciosu / strzału / pocisku i przyjmie go zamiast celu. Jeśli kontrolujesz Impa, możesz wybrać który z nich otrzyma cios. Jeśli nie kontrolujesz w danej chwili Impa również możesz aktywować ten Rytuał, jednak będziesz musiał zapłacić 2 Energii i stracić 0,5 tury z twojej najbliższej tury. Dwukrotne użycie tej reakcji zużywa rytuał.",
+          "Kiedy masz otrzymać obrażenia ze źródła innego niż zdolności „natychmiastowe”, możesz zużyć swoją reakcję by aktywować ten rytuał. Spowoduje on, że pobliski Imp (w zasięgu do 3j. od celu) skoczy na drogę ciosu / strzału / pocisku i przyjmie go zamiast celu.\n\nJeśli kontrolujesz Impa, możesz wybrać który z nich otrzyma cios. Jeśli nie kontrolujesz w danej chwili Impa również możesz aktywować ten Rytuał, jednak będziesz musiał zapłacić 2 Energii i stracić 0,5 tury z twojej najbliższej tury.\n\nDwukrotne użycie tej reakcji zużywa rytuał.",
         ],
         [
           "Rytuał Demonicznej Tarczy",
@@ -2469,7 +2463,7 @@ const data: TablesFile = {
       rows: [
         [
           "Skrzydła",
-          "Mantyd może latać z prędkością 4/-/-. W czasie lotu postać nie może wykonywać skomplikowanych akcji [m.in. ofensywnych]. Jeśli postać otrzyma obrażenia w czasie lotu [nie obrażenia w czasie], musi zdać test na Wytrzymałość, albo jego prędkość ruchu w kolejnej turze zostanie przepołowiona. W przypadku utraty przytomności, zaczyna spadać i może otrzymać obrażenia od upadku.",
+          "Mantyd może latać z prędkością 4/-/-. W czasie lotu postać nie może wykonywać skomplikowanych akcji [m.in. ofensywnych].\n\nJeśli postać otrzyma obrażenia w czasie lotu [nie obrażenia w czasie], musi zdać test na Wytrzymałość, albo jego prędkość ruchu w kolejnej turze zostanie przepołowiona. W przypadku utraty przytomności, zaczyna spadać i może otrzymać obrażenia od upadku.",
         ],
         [
           "Gruczoły Adrenaliny",
@@ -2489,11 +2483,11 @@ const data: TablesFile = {
         ],
         [
           "Naturalny Kamuflaż",
-          "Chitynowy Pancerz Mantyda może dostosować się do otaczającego środowiska, zwiększając szansę na zlanie się z otoczeniem. Przed pójściem spać [co najmniej 6h] wybierz środowisko: las, kamieniste, pustynne, pustynia śnieżna, moczary, miasto. Typ kamuflażu można zmienić tylko we śnie. Kiedy jesteś w wybranym typie środowiska, masz możliwość wejścia w Ukrycie nawet na otwartym terenie, zyskujesz +5 do szansy na sukces tej umiejętności. Dodatkowo, jeśli nie zdasz rzutu na sukces Ukrycia, masz możliwość wykonania przerzutu bez użycia Punktu Przeznaczenia (efekt ten może się aktywować raz na dzień).",
+          "Chitynowy Pancerz Mantyda może dostosować się do otaczającego środowiska, zwiększając szansę na zlanie się z otoczeniem. Przed pójściem spać [co najmniej 6h] wybierz środowisko: las, kamieniste, pustynne, pustynia śnieżna, moczary, miasto. Typ kamuflażu można zmienić tylko we śnie.\n\nKiedy jesteś w wybranym typie środowiska, masz możliwość wejścia w Ukrycie nawet na otwartym terenie, zyskujesz +5 do szansy na sukces tej umiejętności. Dodatkowo, jeśli nie zdasz rzutu na sukces Ukrycia, masz możliwość wykonania przerzutu bez użycia Punktu Przeznaczenia (efekt ten może się aktywować raz na dzień).",
         ],
         [
           "Termowizja",
-          "Możesz wyczuwać temperaturę celów. Ciemność nie stanowi dla ciebie przeszkody w wizji, o ile cel oddaje do środowiska więcej ciepła niż tło. Dodatkowo możesz tropić istoty po śladach ciepła jakie zostawiły po sobie w otoczeniu. Kiedy wykonujesz test na „Sztukę Przetrwania”, by wytropić cel, który znajdował się w twojej lokacji do godziny, zyskujesz +10 szansy na sukces, a kiedy nie zdasz owego testu, możesz go przerzucić bez użycia Punktu Przeznaczenia (raz na dzień).",
+          "Możesz wyczuwać temperaturę celów. Ciemność nie stanowi dla ciebie przeszkody w wizji, o ile cel oddaje do środowiska więcej ciepła niż tło.\n\nDodatkowo możesz tropić istoty po śladach ciepła jakie zostawiły po sobie w otoczeniu. Kiedy wykonujesz test na „Sztukę Przetrwania”, by wytropić cel, który znajdował się w twojej lokacji do godziny, zyskujesz +10 szansy na sukces, a kiedy nie zdasz owego testu, możesz go przerzucić bez użycia Punktu Przeznaczenia (raz na dzień).",
         ],
         [
           "Gruczoł Jadowy",
@@ -2587,27 +2581,27 @@ const data: TablesFile = {
       rows: [
         [
           "Forma Wilka",
-          "Bonus podstawowy: Jeśli dana zdolność ma zaznaczone w opisie, że można użyć jej w Formie Kota lub Niedźwiedzia, można użyć jej również w Formie Wilka. Usuwa koszt Energii zdolności „Duch Wilka”. Bonus zależny od Żywiołu: - Powietrze – zwiększa zasięgi ruchów swoje i sojuszników w promieniu do 3 j. o +1/+1/+2. Będąc w Formie Wilka, postać może używać zdolności typu pocisk z Księgi Powietrza, jednak z karą -20 do szans na sukces. Co trzecie trafienie ataku podst. (niezależnie sukcesu od reakcji celu) skraca czas użycia kolejnej zdolności typu pocisk z Księgi Powietrza o -0,5 tury (może się kumulować). - Ogień – zwiększa obrażenia ataku podstawowego do 1d10+1/20 STR+1/15 SPT. Zwiększa obrażenia ataków i strzałów podstawowych sojuszników w promieniu 3 j. o +1. - Ziemia – zwiększa Pancerz o +1. Co drugie trafienie ataku podstawowego (niezależnie od zniweczenia go przez cel) skraca czas odnowienia odpowiedniego talentu „Wstrząs” o 1 turę. „Wstrząsy” mogą być używane podczas przebywania w tej Formie. - Woda - wrogie istoty, które zaczynają turę w promieniu 3 j. od tej postaci, otrzymują [[spowolnienie|keyword:spowolnienie_x_y]] (1,2). Atak podst. w zakresie trafienia krytycznego nakłada na cel efekt [[spętania|keyword:spetanie]].",
+          "Bonus podstawowy: Jeśli dana zdolność ma zaznaczone w opisie, że można użyć jej w Formie Kota lub Niedźwiedzia, można użyć jej również w Formie Wilka. Usuwa koszt Energii zdolności „Duch Wilka”.\n\nBonus zależny od Żywiołu:\n- Powietrze – zwiększa zasięgi ruchów swoje i sojuszników w promieniu do 3 j. o +1/+1/+2. Będąc w Formie Wilka, postać może używać zdolności typu pocisk z Księgi Powietrza, jednak z karą -20 do szans na sukces. Co trzecie trafienie ataku podst. (niezależnie sukcesu od reakcji celu) skraca czas użycia kolejnej zdolności typu pocisk z Księgi Powietrza o -0,5 tury (może się kumulować).\n- Ogień – zwiększa obrażenia ataku podstawowego do 1d10+1/20 STR+1/15 SPT. Zwiększa obrażenia ataków i strzałów podstawowych sojuszników w promieniu 3 j. o +1.\n- Ziemia – zwiększa Pancerz o +1. Co drugie trafienie ataku podstawowego (niezależnie od zniweczenia go przez cel) skraca czas odnowienia odpowiedniego talentu „Wstrząs” o 1 turę. „Wstrząsy” mogą być używane podczas przebywania w tej Formie.\n- Woda - wrogie istoty, które zaczynają turę w promieniu 3 j. od tej postaci, otrzymują [[spowolnienie|keyword:spowolnienie_x_y]] (1,2). Atak podst. w zakresie trafienia krytycznego nakłada na cel efekt [[spętania|keyword:spetanie]].",
         ],
         [
           "Forma Kota",
-          "Bonus podstawowy: Wartość Ochrony tej formy rośnie do Ochrona (10). Bonus zależny od Żywiołu: - Powietrze – zwiększa szansę na trafienie krytyczne o +1+1/15 SPT %. Ataki podstawowe w zakresie połowy trafienia krytycznego zadają 200% obrażeń. - Ogień – jeśli przy rzucie na wartość obrażeń ataku podstawowego w tej formie wyrzucono (na kości) wartość 10, postać może zwiększyć wartość obrażeń o dodatkowe 1d10. Jeśli postać posiada wykupioną zdolność pasywną „Jedność z Naturą” i wyrzuci na dodanej przez ową zdolność kostce wartość 4, może dorzucić odpowiednio dodatkowo 1d4. W przypadku obu efektów, dodatkowe kości nie mogą generować dodatkowych bonusów. - Ziemia – kiedy postać zada obrażenia swoim atakiem podstawowym (wykonano rzut na obrażenia), skraca czas użycia kolejnej zdolności „Tarcza Ziemi” lub „Fortyfikacja” o 0,5 tury – użycie tak skróconych zdolności zwiększa jednak ich koszt do 5 punktów Energii (zamiast 3). - Woda - trafiony atak podstawowy w tej Formie przywraca 1 punkt Energii (sukces przy rzucie na trafnie, niezależnie od reakcji wroga). Raz na 3 tury postać może użyć zdolności leczącej z Księgi Wody przebywając w Formie Kota. Postać może oddychać pod wodą.",
+          "Bonus podstawowy: Wartość Ochrony tej formy rośnie do Ochrona (10).\n\nBonus zależny od Żywiołu:\n- Powietrze – zwiększa szansę na trafienie krytyczne o +1+1/15 SPT %. Ataki podstawowe w zakresie połowy trafienia krytycznego zadają 200% obrażeń.\n- Ogień – jeśli przy rzucie na wartość obrażeń ataku podstawowego w tej formie wyrzucono (na kości) wartość 10, postać może zwiększyć wartość obrażeń o dodatkowe 1d10. Jeśli postać posiada wykupioną zdolność pasywną „Jedność z Naturą” i wyrzuci na dodanej przez ową zdolność kostce wartość 4, może dorzucić odpowiednio dodatkowo 1d4. W przypadku obu efektów, dodatkowe kości nie mogą generować dodatkowych bonusów.\n- Ziemia – kiedy postać zada obrażenia swoim atakiem podstawowym (wykonano rzut na obrażenia), skraca czas użycia kolejnej zdolności „Tarcza Ziemi” lub „Fortyfikacja” o 0,5 tury – użycie tak skróconych zdolności zwiększa jednak ich koszt do 5 punktów Energii (zamiast 3).\n- Woda - trafiony atak podstawowy w tej Formie przywraca 1 punkt Energii (sukces przy rzucie na trafnie, niezależnie od reakcji wroga). Raz na 3 tury postać może użyć zdolności leczącej z Księgi Wody przebywając w Formie Kota. Postać może oddychać pod wodą.",
         ],
         [
           "Forma Niedźwiedzia",
-          "Bonus podstawowy: Odporność na Magię postaci rośnie o +1. Bonus zależny od Żywiołu: - Powietrze – postać może użyć akcji „Bieg” za 0,5 tury – efekt może nastąpić nie częściej niż raz na 3 tury. Po wykonaniu akcji „Bieg” postać regeneruje 1 punkt Energii, a wartość jej Ochrony wzrasta o +10 do początku kolejnej tury. - Ogień – na początku każdej swojej tury postać zadaje wrogom na obszarze rozbłysku wokół siebie obrażenia natychmiastowe ([[prawdziwe|keyword:prawdziwe]]) o wartości 1+1/20 SPT [Ogień]. - Ziemia – zwiększa bonus od Pancerza zapewniany przez tą formę o +1. Kiedy postać przebywa w tej formie, wartość wszystkich Osłon jakie otrzymuje wzrasta o +2. - Woda - na początku każdej tury w tej formie postać generuje 1d4-1 punktów Życia (jeśli wartość punktów Życia jest pełna, generuje zamiast tego punkty Energii). Postać może wybrać, by zamienić bonus modyfikatora do obrażeń tej formy na +1+1/20 SPT (zamiast +1/15 STR) – jeśli postać posiada zdolność pasywną „Jedność z naturą”, wartość ta wzrasta do +1+1/15 SPT (zamiast +1/10 STR). Postać może oddychać pod wodą.",
+          "Bonus podstawowy: Odporność na Magię postaci rośnie o +1.\n\nBonus zależny od Żywiołu:\n- Powietrze – postać może użyć akcji „Bieg” za 0,5 tury – efekt może nastąpić nie częściej niż raz na 3 tury. Po wykonaniu akcji „Bieg” postać regeneruje 1 punkt Energii, a wartość jej Ochrony wzrasta o +10 do początku kolejnej tury.\n- Ogień – na początku każdej swojej tury postać zadaje wrogom na obszarze rozbłysku wokół siebie obrażenia natychmiastowe ([[prawdziwe|keyword:prawdziwe]]) o wartości 1+1/20 SPT [Ogień].\n- Ziemia – zwiększa bonus od Pancerza zapewniany przez tą formę o +1. Kiedy postać przebywa w tej formie, wartość wszystkich Osłon jakie otrzymuje wzrasta o +2.\n- Woda - na początku każdej tury w tej formie postać generuje 1d4-1 punktów Życia (jeśli wartość punktów Życia jest pełna, generuje zamiast tego punkty Energii). Postać może wybrać, by zamienić bonus modyfikatora do obrażeń tej formy na +1+1/20 SPT (zamiast +1/15 STR) – jeśli postać posiada zdolność pasywną „Jedność z naturą”, wartość ta wzrasta do +1+1/15 SPT (zamiast +1/10 STR). Postać może oddychać pod wodą.",
         ],
         [
           "Forma Jelenia",
-          "Bonus podstawowy: Podczas długich podróży (nie w walce) postać w tej formie jest w stanie wejść w harmonię z otaczającymi ją duchami żywiołów. Tempo podróży poza walką wzrasta o +25%. Szansa na trafienie krytyczne akcji „szarża” wzrasta o +5%. Bonus zależny od Żywiołu: - Powietrze – zwiększa zasięg ruchów postaci do 6/10/14. Jeśli postać posiada wykupioną (za stałe PU) zdolność „Chodzenie po wietrze”, może jej używać przebywając w tej formie z kosztem 1 Energii na turę. - Ogień – po trafieniu celu „szarżą” postać zyskuje możliwość wyjścia (jako akcja darmowa o koszcie 4 punktów Energii) z tej Zwierzęcej Formy, zadając przy tym wszystkim celom na obszarze rozbłysku wokół siebie natychmiastowe [[obrażenia przebijające|keyword:przebijajace]] o wartości 1d6+1/20 SPT. - Ziemia – zmniejsza zasięg ruchów do 4/7/11. Ataki podstawowe w tej formie zadają od teraz obrażenia równe 1d8+1/15 STA (zamiast 1d6+1/20 STA). Forma zapewnia również bonus +2 Pancerza. Jeśli zdolność może być użyta w Formie Kota lub Niedźwiedzia, może być użyta także w tej formie. - Woda - forma zapewnia dodatkowo 2 punkty Odporności na Magię. Przebywając w tej formie postać może przemieszczać się po powierzchni wody jakby była stałą powierzchnią. Postać może oddychać pod wodą.",
+          "Bonus podstawowy: Podczas długich podróży (nie w walce) postać w tej formie jest w stanie wejść w harmonię z otaczającymi ją duchami żywiołów. Tempo podróży poza walką wzrasta o +25%. Szansa na trafienie krytyczne akcji „szarża” wzrasta o +5%.\n\nBonus zależny od Żywiołu:\n- Powietrze – zwiększa zasięg ruchów postaci do 6/10/14. Jeśli postać posiada wykupioną (za stałe PU) zdolność „Chodzenie po wietrze”, może jej używać przebywając w tej formie z kosztem 1 Energii na turę.\n- Ogień – po trafieniu celu „szarżą” postać zyskuje możliwość wyjścia (jako akcja darmowa o koszcie 4 punktów Energii) z tej Zwierzęcej Formy, zadając przy tym wszystkim celom na obszarze rozbłysku wokół siebie natychmiastowe [[obrażenia przebijające|keyword:przebijajace]] o wartości 1d6+1/20 SPT.\n- Ziemia – zmniejsza zasięg ruchów do 4/7/11. Ataki podstawowe w tej formie zadają od teraz obrażenia równe 1d8+1/15 STA (zamiast 1d6+1/20 STA). Forma zapewnia również bonus +2 Pancerza. Jeśli zdolność może być użyta w Formie Kota lub Niedźwiedzia, może być użyta także w tej formie.\n- Woda - forma zapewnia dodatkowo 2 punkty Odporności na Magię. Przebywając w tej formie postać może przemieszczać się po powierzchni wody jakby była stałą powierzchnią. Postać może oddychać pod wodą.",
         ],
         [
           "Forma Wrony",
-          "Bonus podstawowy: Szansa na [[Ukrycie|skill:ukrycie]] postaci w tej formie rośnie o +1/5 SPT. Bonus zależny od Żywiołu: - Powietrze – zwiększa bonusy do zasięgów ruchu w czasie lotu do +1/-/+4. Przebywając w tej formie postać może zaczerpnąć moc z otaczającej energii żywiołu powietrza, by przywrócić sobie punkty Energii i Kondycji o wartości 1+1/15 SPT (efekt to akcja darmowa, można użyć w czasie lotu, może wystąpić nie częściej niż raz na dzień). - Ogień – zmniejsza szansę na [[Ukrycie|skill:ukrycie]] w tej formie o -20 (o ile postać nie znajduję się w pożarze lub innym miejscu silnej aktywności żywiołu Ognia). Postać zyskuje możliwość nagłego przyspieszenia – może jako akcja darmowa dopłacić 2 punkty Energii, by kolejna akcja „bieg” wykonana w czasie lotu kosztowała wymagała jedynie 0,5 tury. Efekt może nastąpić maksymalnie 1/20 SPT razy na godzinę. - Ziemia – przebywając w tej formie, postać może rozpędzić się i zamiast spokojnego lądowania uderzyć w ziemię z impetem. Postać lądując zadaje obrażenia – obszarowe (3) – o wartości 1d10+1/15 STA, jak również ma szanse nałożyć [[Ogłuszenie|keyword:ogluszenie_x]] (-20). Takie lądowanie liczy się jako zmodyfikowana szarża, a więc wymaga 1 tury, może być parowane lub unikane, ma ograniczony nią zasięg, jest jednak akcją pewną. Postać może wybrać, by jako część tej akcji, powrócić do swojej pierwotnej formy lub pozostać w Formie Wrony. - Woda - kiedy postać leci podczas deszczu, znacznego zachmurzenia lub gęstej mgły, jej szansa na [[Ukrycie|skill:ukrycie]] rośnie o dodatkowe +15. Forma Wrony zapewnia dodatkowo 3 Odporności na Magię. Postać może oddychać pod wodą.",
+          "Bonus podstawowy: Szansa na [[Ukrycie|skill:ukrycie]] postaci w tej formie rośnie o +1/5 SPT.\n\nBonus zależny od Żywiołu:\n- Powietrze – zwiększa bonusy do zasięgów ruchu w czasie lotu do +1/-/+4. Przebywając w tej formie postać może zaczerpnąć moc z otaczającej energii żywiołu powietrza, by przywrócić sobie punkty Energii i Kondycji o wartości 1+1/15 SPT (efekt to akcja darmowa, można użyć w czasie lotu, może wystąpić nie częściej niż raz na dzień).\n- Ogień – zmniejsza szansę na [[Ukrycie|skill:ukrycie]] w tej formie o -20 (o ile postać nie znajduję się w pożarze lub innym miejscu silnej aktywności żywiołu Ognia). Postać zyskuje możliwość nagłego przyspieszenia – może jako akcja darmowa dopłacić 2 punkty Energii, by kolejna akcja „bieg” wykonana w czasie lotu kosztowała wymagała jedynie 0,5 tury. Efekt może nastąpić maksymalnie 1/20 SPT razy na godzinę.\n- Ziemia – przebywając w tej formie, postać może rozpędzić się i zamiast spokojnego lądowania uderzyć w ziemię z impetem. Postać lądując zadaje obrażenia – obszarowe (3) – o wartości 1d10+1/15 STA, jak również ma szanse nałożyć [[Ogłuszenie|keyword:ogluszenie_x]] (-20). Takie lądowanie liczy się jako zmodyfikowana szarża, a więc wymaga 1 tury, może być parowane lub unikane, ma ograniczony nią zasięg, jest jednak akcją pewną. Postać może wybrać, by jako część tej akcji, powrócić do swojej pierwotnej formy lub pozostać w Formie Wrony.\n- Woda - kiedy postać leci podczas deszczu, znacznego zachmurzenia lub gęstej mgły, jej szansa na [[Ukrycie|skill:ukrycie]] rośnie o dodatkowe +15. Forma Wrony zapewnia dodatkowo 3 Odporności na Magię. Postać może oddychać pod wodą.",
         ],
         [
           "Forma Morsa",
-          "Bonus podstawowy: Forma zyskuje dodatkowo szansę na Blok o wartości 10+1/10 SPT %. Bonus zależny od Żywiołu: - Powietrze – postać posiada pewien elektryczny ładunek, który może wyzwolić. Jako akcję pewną o czasie rzucania 0,5 tury, może zadać na obszarze rozbłysku wokół siebie obrażenia natychmiastowe o wartości 1d8+1/15 SPT. Efekt może nastąpić raz na 4 tury. Jeśli postać znajduje się w środowisku wodnym, obrażenia stają się [[przebijające|keyword:przebijajace]], obszar działania zwiększa się do 3 j. wokół postaci, a cele muszą wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (-10). - Ogień – zwiększa Odporność na Magię o +1. Postać może pływać w zbiornikach lawy tak, jakby były one wodą. - Ziemia – zwiększa Pancerz postaci o +1. Postać zyskuje możliwość przekopywania się i wytwarzanie odpowiednich dla siebie wielkości tuneli w stałym podłożu – zyskuje możliwość kopania z prędkością od 1/-/- (w przypadku litej skały i innych powierzchni twardych) do 3/-/- (w przypadku podłoży bardziej miękkich, m.in. gleba). - Woda – kiedy postać przemieszcza się pod wodą, zyskuje dodatkową reakcję na turę. Postać może zapewniać istotom w zasięgu 5 j. bonus do prędkości [[pływania|skill:plywanie]] o wartości +1/+1/+2, jak również sprawić, że będą mogły one wstrzymać oddech na minutę dłużej.",
+          "Bonus podstawowy: Forma zyskuje dodatkowo szansę na Blok o wartości 10+1/10 SPT %.\n\nBonus zależny od Żywiołu:\n- Powietrze – postać posiada pewien elektryczny ładunek, który może wyzwolić. Jako akcję pewną o czasie rzucania 0,5 tury, może zadać na obszarze rozbłysku wokół siebie obrażenia natychmiastowe o wartości 1d8+1/15 SPT. Efekt może nastąpić raz na 4 tury. Jeśli postać znajduje się w środowisku wodnym, obrażenia stają się [[przebijające|keyword:przebijajace]], obszar działania zwiększa się do 3 j. wokół postaci, a cele muszą wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (-10).\n- Ogień – zwiększa Odporność na Magię o +1. Postać może pływać w zbiornikach lawy tak, jakby były one wodą.\n- Ziemia – zwiększa Pancerz postaci o +1. Postać zyskuje możliwość przekopywania się i wytwarzanie odpowiednich dla siebie wielkości tuneli w stałym podłożu – zyskuje możliwość kopania z prędkością od 1/-/- (w przypadku litej skały i innych powierzchni twardych) do 3/-/- (w przypadku podłoży bardziej miękkich, m.in. gleba).\n- Woda – kiedy postać przemieszcza się pod wodą, zyskuje dodatkową reakcję na turę. Postać może zapewniać istotom w zasięgu 5 j. bonus do prędkości [[pływania|skill:plywanie]] o wartości +1/+1/+2, jak również sprawić, że będą mogły one wstrzymać oddech na minutę dłużej.",
         ],
       ],
       aliases: [
@@ -2623,7 +2617,7 @@ const data: TablesFile = {
       kind: "table",
       name: "Tabela fanatyzmu",
       page: 540,
-      text: "Fanatyk (pasywna) – postać jest skrajnym przykładem przykładności i interetacji prawideł swojej wiary.\nUzyskuje dostęp do Wskaźnika Fanatyzmu (WF). Startowy poziom WF postaci wynosi 0 (chyba, że Mistrz Gry podejmie inną decyzję). Kiedy poziom WF wynosi 0 lub powyżej, postać posiada bonusy zapewniane przez obecny poziom WF, jak również wszystkie poprzednie bonusy. Jeśli poziom WF ma wartość mniejszą niż 0, postać zyskuje karę zapewnianą przez aktualny poziom ujemnego wskaźnika WF, jak również wszystkie wcześniejsze kary.",
+      text: "Fanatyk (pasywna) – postać jest skrajnym przykładem przykładności i interetacji prawideł swojej wiary.\nUzyskuje dostęp do Wskaźnika Fanatyzmu (WF). Startowy poziom WF postaci wynosi 0 (chyba, że Mistrz Gry podejmie inną decyzję).\n\nKiedy poziom WF wynosi 0 lub powyżej, postać posiada bonusy zapewniane przez obecny poziom WF, jak również wszystkie poprzednie bonusy. Jeśli poziom WF ma wartość mniejszą niż 0, postać zyskuje karę zapewnianą przez aktualny poziom ujemnego wskaźnika WF, jak również wszystkie wcześniejsze kary.",
       columns: ["Wskaźnik Fanatyzmu", "Efekt"],
       rows: [
         [
@@ -2642,15 +2636,15 @@ const data: TablesFile = {
         ["Między 0 a 5", "+2 SPT, +2 CHA"],
         [
           "Między 6 a 12",
-          "„Światło Stosów (aktywna)” – postać może przeprowadzić egzekucję heretyka zgodnie z obrządkami swojej wiary (najczęściej poprzez spalenie na stosie lub powieszenie). Przeprowadzenie egzekucji zgodnie z rytem zajmuje co najmniej 1 godzinę i wymaga 1 Punktu Przygotowania. Skazany na śmierć musi być przytomny tak długo, aż nie straci przytomności w wyniku obrzędu. Po sprowadzeniu kary na grzesznika, Fanatyk i wszystkie istoty które podzielają jego wiarę zyskują +1+1/10 poziomu do wszystkich Cech na kolejną dobę. Istoty, które nie podzielają poglądów Fanatyka (a są obecne podczas egzekucji) zyskują zamiast tego karę -10 do szansy na sukces wszystkich akcji na kolejną dobę.",
+          "„Światło Stosów (aktywna)” – postać może przeprowadzić egzekucję heretyka zgodnie z obrządkami swojej wiary (najczęściej poprzez spalenie na stosie lub powieszenie).\n\nPrzeprowadzenie egzekucji zgodnie z rytem zajmuje co najmniej 1 godzinę i wymaga 1 Punktu Przygotowania. Skazany na śmierć musi być przytomny tak długo, aż nie straci przytomności w wyniku obrzędu.\n\nPo sprowadzeniu kary na grzesznika, Fanatyk i wszystkie istoty które podzielają jego wiarę zyskują +1+1/10 poziomu do wszystkich Cech na kolejną dobę. Istoty, które nie podzielają poglądów Fanatyka (a są obecne podczas egzekucji) zyskują zamiast tego karę -10 do szansy na sukces wszystkich akcji na kolejną dobę.",
         ],
         [
           "Między 13 a 19",
-          "„Ekskomunika (aktywna)” – postać wybiera za cel istotę w zasięgu do 10+1/10 SPT jednostek. Względem bonusów dla zdolności i efektów Fanatyka (i potencjalnie jego istot przywołanych), istota ta może liczyć się jako „Istota Pustki”, „Nieumarły”, jak również „Demon”. Jeśli Fanatyk posiada „Mistrzostwo Broni Białej (3)”, jego akcje ofensywne penetrować będą 1 punkt Pancerza celu „Ekskomuniki”. Jeśli Fanatyk posiada „Sztukę Magiczną (3)”, jego akcje ofensywne ignorować będą 1 punkt Odporności na Magię celu „Ekskomuniki”. Użycie „Ekskomuniki” jest pewną akcją darmową, którą można wykonać maksymalnie 1 raz na dzień [Typ: natychmiastowe, większa [[klątwa|keyword:klatwa_x]]]. Za cel można wybrać jedynie istotę, wobec której Fanatyk ma całkowite przeświadczenie, że jej dusza jest niemożliwa do nawrócenia na słuszną ścieżkę i zasługuje na nieodwołalne potępienie.",
+          "„Ekskomunika (aktywna)” – postać wybiera za cel istotę w zasięgu do 10+1/10 SPT jednostek.\n\nWzględem bonusów dla zdolności i efektów Fanatyka (i potencjalnie jego istot przywołanych), istota ta może liczyć się jako „Istota Pustki”, „Nieumarły”, jak również „Demon”. Jeśli Fanatyk posiada „Mistrzostwo Broni Białej (3)”, jego akcje ofensywne penetrować będą 1 punkt Pancerza celu „Ekskomuniki”. Jeśli Fanatyk posiada „Sztukę Magiczną (3)”, jego akcje ofensywne ignorować będą 1 punkt Odporności na Magię celu „Ekskomuniki”.\n\nUżycie „Ekskomuniki” jest pewną akcją darmową, którą można wykonać maksymalnie 1 raz na dzień [Typ: natychmiastowe, większa [[klątwa|keyword:klatwa_x]]]. Za cel można wybrać jedynie istotę, wobec której Fanatyk ma całkowite przeświadczenie, że jej dusza jest niemożliwa do nawrócenia na słuszną ścieżkę i zasługuje na nieodwołalne potępienie.",
         ],
         [
           "20 i powyżej",
-          "„Wzór Wszystkich Cnót (pasywna)” – postać zyskuje +2 do wszystkich Cech. Fanatyk nie może otrzymać kolejnych punktów Szaleństwa i automatycznie zdaje wszystkie testy na Odwagę. Jeśli postać i tak miałaby automatycznie zdawać testy na Odwagę, zyskuje ona 2 dodatkowe efekty: - ilekroć postać ma się stać celem testu na Odwagę wywołanego akcją wroga, istota wywołująca test otrzymuje 1d6+1/15 SPT natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [Ogień]; - jeśli wróg wywołujący efekt [[strachu|keyword:strach_x]] posiadałby efekt pozwalający na pominięcie odporności na [[Strach|keyword:strach_x]], Fanatyk ignoruje ten efekt i dalej zdaje automatycznie.",
+          "„Wzór Wszystkich Cnót (pasywna)” – postać zyskuje +2 do wszystkich Cech.\n\nFanatyk nie może otrzymać kolejnych punktów Szaleństwa i automatycznie zdaje wszystkie testy na Odwagę. Jeśli postać i tak miałaby automatycznie zdawać testy na Odwagę, zyskuje ona 2 dodatkowe efekty: - ilekroć postać ma się stać celem testu na Odwagę wywołanego akcją wroga, istota wywołująca test otrzymuje 1d6+1/15 SPT natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [Ogień]; - jeśli wróg wywołujący efekt [[strachu|keyword:strach_x]] posiadałby efekt pozwalający na pominięcie odporności na [[Strach|keyword:strach_x]], Fanatyk ignoruje ten efekt i dalej zdaje automatycznie.",
         ],
       ],
       aliases: ["fanatyk", "wiara", "wskaźnik fanatyzmu", "wf"],
@@ -2805,7 +2799,7 @@ const data: TablesFile = {
           height: 1086,
         },
       ],
-      text: "Transmogryfikacja zmienia właściwości przedmiotu dotyczące wyglądu przedmiotu – jednak funkcjonuje on tak samo. Patyk wyglądający jak miecz nie będzie ostry i nie będzie w stanie zadawać większych obrażeń, a ciężki pancerz zmieniony w zwiewną szatę nie będzie mógł być noszony przez przeciętnego Maga – traktować je można jako będące pod silną iluzją pod względem wyglądu oraz dotyku, jednak nawet tak silna magia ma swoje ograniczenia. Wyczuć ją mogą jedynie istoty posiadające co najmniej Wyczucie Aury (3), zdając specjalny rzut przeciwstawny z modyfikatorem -20. Transmogryfikacja jednego przedmiotu zajmuje 30 minut.\nOdczarowanie Transmogryfikacji do stanu pierwotnego odbywa się bez kosztu i trwa 15 minut.",
+      text: "Transmogryfikacja zmienia właściwości przedmiotu dotyczące wyglądu przedmiotu – jednak funkcjonuje on tak samo. Patyk wyglądający jak miecz nie będzie ostry i nie będzie w stanie zadawać większych obrażeń, a ciężki pancerz zmieniony w zwiewną szatę nie będzie mógł być noszony przez przeciętnego Maga – traktować je można jako będące pod silną iluzją pod względem wyglądu oraz dotyku, jednak nawet tak silna magia ma swoje ograniczenia.\n\nWyczuć ją mogą jedynie istoty posiadające co najmniej Wyczucie Aury (3), zdając specjalny rzut przeciwstawny z modyfikatorem -20. Transmogryfikacja jednego przedmiotu zajmuje 30 minut.\nOdczarowanie Transmogryfikacji do stanu pierwotnego odbywa się bez kosztu i trwa 15 minut.",
       columns: ["Koszt Przemiany", "Rodzaj zmiany"],
       rows: [
         [
@@ -2841,7 +2835,7 @@ const data: TablesFile = {
         ],
         [
           "Sukkub",
-          "Zwierzęcy towarzysz może z pomocą niegodziwej magii i naturalnych feromonów uwodzić inne zwierzęta oraz demony. Wybrany cel w zasięgu zostaje uwiedziony i musi podążać w stronę towarzysza. Efekt trwa aż do niego dotrze, do otrzymania przez niego obrażeń lub do upłynięcia 1 minuty. Cel, który podąża za towarzyszem otrzymuje na początku każdej swojej tury [[Spowolnienie|keyword:spowolnienie_x_y]] (1,1). Cel może używać swoich reakcji, by raz na turę spróbować wyrwać się spod wpływu przez test na „[[Koncentrację|skill:koncentracja]]”. Użyte na istotach innych niż zwierzęta i demony, nakłada jedynie [[Spowolnienie|keyword:spowolnienie_x_y]] [2,1]. [Typ: natychmiastowe; Szansa: 55%; Czas rzucania: 0,5 tury; Zasięg: 10 j.].",
+          "Zwierzęcy towarzysz może z pomocą niegodziwej magii i naturalnych feromonów uwodzić inne zwierzęta oraz demony. Wybrany cel w zasięgu zostaje uwiedziony i musi podążać w stronę towarzysza. Efekt trwa aż do niego dotrze, do otrzymania przez niego obrażeń lub do upłynięcia 1 minuty. Cel, który podąża za towarzyszem otrzymuje na początku każdej swojej tury [[Spowolnienie|keyword:spowolnienie_x_y]] (1,1).\n\nCel może używać swoich reakcji, by raz na turę spróbować wyrwać się spod wpływu przez test na „[[Koncentrację|skill:koncentracja]]”. Użyte na istotach innych niż zwierzęta i demony, nakłada jedynie [[Spowolnienie|keyword:spowolnienie_x_y]] [2,1].\n\n[Typ: natychmiastowe; Szansa: 55%; Czas rzucania: 0,5 tury; Zasięg: 10 j.].",
         ],
         [
           "Strażnik Gniewu",
@@ -2853,7 +2847,7 @@ const data: TablesFile = {
         ],
         [
           "Ogar Spaczenia",
-          "Kiedy staje się celem zaklęcia, znajduje się na trajektorii pocisku lub na polu przyległym do istoty rzucającej zaklęcie, ma 30% szansy na jego pożarcie i zniwelowanie. Jest to akcja reakcji. Pożarcie zaklęcia przywraca towarzyszowi 2d4+2 punkty brakującego życia. Można użyć przeciwko zaklęć natychmiastowych. Rzut w przedziale 01-10 powoduje refundację reakcji i możliwość odbicia zaklęcia w rzucającego (zamiast zjedzenia).",
+          "Kiedy staje się celem zaklęcia, znajduje się na trajektorii pocisku lub na polu przyległym do istoty rzucającej zaklęcie, ma 30% szansy na jego pożarcie i zniwelowanie. Jest to akcja reakcji. Pożarcie zaklęcia przywraca towarzyszowi 2d4+2 punkty brakującego życia.\n\nMożna użyć przeciwko zaklęć natychmiastowych. Rzut w przedziale 01-10 powoduje refundację reakcji i możliwość odbicia zaklęcia w rzucającego (zamiast zjedzenia).",
         ],
         [
           "Wędrowiec Pustki",
@@ -2861,7 +2855,7 @@ const data: TablesFile = {
         ],
         [
           "Biesun",
-          "Istota może przemieszczać się po niemal pionowych powierzchniach (o ile nie są one całkowicie gładkie).W czasie wspinaczki szanse na akcje ofensywne spadają o -20. Zakończenie tury na takiej powierzchni kosztuje 1 Kondycji – jeśli towarzysz nie ma Kondycji, zaczyna spadać. Kiedy życie towarzysza spada do zera, z jego ciała wydobywa się fala kwasu i niestabilnej magii, które go wypełniają. Zadaje on wszystkim istotom na obszarze rozbłysku natychmiastowo 3d4+2 punkty obrażeń [[przebijających|keyword:przebijajace]] [Fel]. Efekt może aktywować się raz na dzień.",
+          "Istota może przemieszczać się po niemal pionowych powierzchniach (o ile nie są one całkowicie gładkie).W czasie wspinaczki szanse na akcje ofensywne spadają o -20. Zakończenie tury na takiej powierzchni kosztuje 1 Kondycji – jeśli towarzysz nie ma Kondycji, zaczyna spadać.\n\nKiedy życie towarzysza spada do zera, z jego ciała wydobywa się fala kwasu i niestabilnej magii, które go wypełniają. Zadaje on wszystkim istotom na obszarze rozbłysku natychmiastowo 3d4+2 punkty obrażeń [[przebijających|keyword:przebijajace]] [Fel]. Efekt może aktywować się raz na dzień.",
         ],
         [
           "Mo’Arg Inżynier",
@@ -2873,7 +2867,7 @@ const data: TablesFile = {
         ],
         [
           "Nietoperz Spaczenia",
-          "Istota widzi w zakresie światła nieosiągalnym dla ras Azeroth. Jeśli wykonuje rzut na „Spostrzegawczość” bazujący na wzroku, raz na dzień możesz wykonać przerzut testu bez użycia Punktu Przeznaczenia. Dodatkowo, towarzyszowi wyrastają skrzydła i zyskuje możliwość latania. Zasięg lotu jest tożsamy z zasięgiem ruchu. Towarzysz nie może wykonywać żadnych akcji ofensywnych w czasie lotu.",
+          "Istota widzi w zakresie światła nieosiągalnym dla ras Azeroth. Jeśli wykonuje rzut na „Spostrzegawczość” bazujący na wzroku, raz na dzień możesz wykonać przerzut testu bez użycia Punktu Przeznaczenia.\n\nDodatkowo, towarzyszowi wyrastają skrzydła i zyskuje możliwość latania. Zasięg lotu jest tożsamy z zasięgiem ruchu. Towarzysz nie może wykonywać żadnych akcji ofensywnych w czasie lotu.",
         ],
       ],
       aliases: ["demony", "towarzysz", "efekty", "zwierzęta", "czarnoksiężnik"],
@@ -2883,7 +2877,7 @@ const data: TablesFile = {
       kind: "table",
       name: "Tabela demonicznej krwi",
       page: 552,
-      text: "Krew Demonów wypełniona jest potężną magią Fel. Skaża swoją mocą wszystko - od ujścia wód, sprawiając, że jest ona niezdatna do picia, gleby z którą ma kontakt, wyjaławiając ją, czy mutując i zabijąc zwierzęta które mają z nią styczność. Szczegóły i zakres jej działania, zależą czynników takich jak obecność innej silnej magii w okolicy, siły demona z którego uzyskana jest krew i wielu innych - stąd nietypowe wykorzystania demonicznej krwi wymagają uzgodnienia efektu z Mistrzem Gry.\n\nJej spożywanie wzmaga niszczycielski potencjał w istotach oraz wielką żądzę krwi, jednak kosztem ich klarowności myślenia oraz często moralności. Skóra zażywającego może zmienić kolor, mogą pojawić się deformacje ciała jak kolce, długie zęby, czy nadnaturalny przerost mięśni. W skrajnych przypadkach, użytkownik może sam zmienić się w demona i stracić nad sobą panowanie. Dodatkowo, picie krwi demona może uzależnić - zarówno psychicznie, jak i fizycznie. Nie powstrzymało to jednak wielu śmiałków, lub zdesperowanych osobników, od wypicia krwi, by pozwolić im rozszarpać swoich wrogów na kawałki.\n\nPrzykładowe efekty działania krwi w zależności od mocy demona podane są w poniższej tabeli. Przy spożyciu, istota wykonuje darmowy rzut na „Wytrzymałość” lub „[[Koncentrację|skill:koncentracja]]” z odpowiednim modyfikatorem, by ocenić czy nastąpi uzależnienie. Krew 3 pierwszych kręgów demonów wywołuje Łatwy Test na Szaleństwo, każdy kolejny wywołuje Trudny test na Szaleństwo. Po uzależnieniu, nie spożycie krwi demona w przeciągu 12 h powoduje efekty odstawienne - zmniejszenie szans wszystkich akcji o 5 na kolejne 24 h. Każda kolejna przyjęta dawka zwiększa czas trwania efektów odstawiennych o 1d12 h.",
+      text: "Krew Demonów wypełniona jest potężną magią Fel. Skaża swoją mocą wszystko - od ujścia wód, sprawiając, że jest ona niezdatna do picia, gleby z którą ma kontakt, wyjaławiając ją, czy mutując i zabijąc zwierzęta które mają z nią styczność. Szczegóły i zakres jej działania, zależą czynników takich jak obecność innej silnej magii w okolicy, siły demona z którego uzyskana jest krew i wielu innych - stąd nietypowe wykorzystania demonicznej krwi wymagają uzgodnienia efektu z Mistrzem Gry.\n\nJej spożywanie wzmaga niszczycielski potencjał w istotach oraz wielką żądzę krwi, jednak kosztem ich klarowności myślenia oraz często moralności. Skóra zażywającego może zmienić kolor, mogą pojawić się deformacje ciała jak kolce, długie zęby, czy nadnaturalny przerost mięśni. W skrajnych przypadkach, użytkownik może sam zmienić się w demona i stracić nad sobą panowanie.\n\nDodatkowo, picie krwi demona może uzależnić - zarówno psychicznie, jak i fizycznie. Nie powstrzymało to jednak wielu śmiałków, lub zdesperowanych osobników, od wypicia krwi, by pozwolić im rozszarpać swoich wrogów na kawałki.\n\nPrzykładowe efekty działania krwi w zależności od mocy demona podane są w poniższej tabeli.\n\nPrzy spożyciu, istota wykonuje darmowy rzut na „Wytrzymałość” lub „[[Koncentrację|skill:koncentracja]]” z odpowiednim modyfikatorem, by ocenić czy nastąpi uzależnienie. Krew 3 pierwszych kręgów demonów wywołuje Łatwy Test na Szaleństwo, każdy kolejny wywołuje Trudny test na Szaleństwo.\n\nPo uzależnieniu, nie spożycie krwi demona w przeciągu 12 h powoduje efekty odstawienne - zmniejszenie szans wszystkich akcji o 5 na kolejne 24 h. Każda kolejna przyjęta dawka zwiększa czas trwania efektów odstawiennych o 1d12 h.",
       columns: [
         "Rodzaj Demona",
         "Przykładowy efekt skażenia terenu",
@@ -2933,7 +2927,7 @@ const data: TablesFile = {
       kind: "table",
       name: "Tabela kontroli umysłu",
       page: 553,
-      text: "Kontrola umysłu istoty rozumnej jest niesamowicie delikatną sztuką prawdziwych ekspertów magii umysłu.\nKoszta i trudność w utrzymaniu zaklęcia będą różnić się w zależności od potęgi samej istoty.\nPo wykonaniu rytuału, istota rzuca Rzut Obronny według tabeli i ocenia się skuteczność rytuału. Umysł będzie walczył z obcymi myślami i opiniami – raz na godzinę odbywa się kolejny Rzut Obronny, który jeśli zostanie zdany, przerywa kontrolę. Kolejne nie zdane Rzuty Obronne nie zmieniają efektu rytuału – efekt uzyskany przy pierwszym rzucie pozostaje ten sam, aż do zupełnego przerwania kontroli.\n\nEfekt pierwotny:\n1-2 Stopnie porażki – Istota ma do ciebie pozytywne nastawienie. Traktuje Cię jak osobę godną zaufania, kogoś, komu warto pomóc, jednak będzie działał zgodnie ze swoim sumieniem. Zdecydowanie odrzuci skrajne sugestie i może kwestionować te kłócące się z jej przemyśleniami.\n\n3-5 Stopnie porażki – Istota staje się bardzo przychylna do twoich sugestii. Nie masz pełnej kontroli nad jej akcjami, jednak traktuje Cię jak bliskiego przyjaciela czy członka rodziny. Będzie próbował Cię bronić i działać na twoją korzyść, jednak może odrzucić skrajne sugestie.\n\n5< Stopnie porażki – Istota staje ci się absolutnie posłuszna. Staje się twoim sługą i bezwarunkowo słucha twoich rozkazów, wykonując je najlepiej wedle swoich możliwości.",
+      text: "Kontrola umysłu istoty rozumnej jest niesamowicie delikatną sztuką prawdziwych ekspertów magii umysłu.\nKoszta i trudność w utrzymaniu zaklęcia będą różnić się w zależności od potęgi samej istoty.\nPo wykonaniu rytuału, istota rzuca Rzut Obronny według tabeli i ocenia się skuteczność rytuału.\n\nUmysł będzie walczył z obcymi myślami i opiniami – raz na godzinę odbywa się kolejny Rzut Obronny, który jeśli zostanie zdany, przerywa kontrolę. Kolejne nie zdane Rzuty Obronne nie zmieniają efektu rytuału – efekt uzyskany przy pierwszym rzucie pozostaje ten sam, aż do zupełnego przerwania kontroli.\n\nEfekt pierwotny:\n1-2 Stopnie porażki – Istota ma do ciebie pozytywne nastawienie. Traktuje Cię jak osobę godną zaufania, kogoś, komu warto pomóc, jednak będzie działał zgodnie ze swoim sumieniem. Zdecydowanie odrzuci skrajne sugestie i może kwestionować te kłócące się z jej przemyśleniami.\n\n3-5 Stopnie porażki – Istota staje się bardzo przychylna do twoich sugestii. Nie masz pełnej kontroli nad jej akcjami, jednak traktuje Cię jak bliskiego przyjaciela czy członka rodziny. Będzie próbował Cię bronić i działać na twoją korzyść, jednak może odrzucić skrajne sugestie.\n\n5< Stopnie porażki – Istota staje ci się absolutnie posłuszna. Staje się twoim sługą i bezwarunkowo słucha twoich rozkazów, wykonując je najlepiej wedle swoich możliwości.",
       columns: [
         "Przybliżona Siła istoty",
         "Rzuty Obronne Istoty",
@@ -2962,7 +2956,7 @@ const data: TablesFile = {
       kind: "table",
       name: "Tabela formowania ciała",
       page: 554,
-      text: "Formowanie Ciała jest niesamowicie bolesnym procesem, z użyciem którego Mogu tworzyli potężnych, zmutowanych strażników, jak i część ras Pandarii, które dostosowali jako idealne sługusy. Ze względu na bolesność, proces wymaga unieruchomienia istoty na której jest przeprowadzany, oraz wymaga zdania Średniego Testu na Szaleństwo (w przypadku operacji dłuższych niż 3 godziny, zamiast tego Trudny Test na Szaleństwo). Sam przeprowadzający rytuał wykonuje Łatwy Test na Szaleństwo. Z jego pomocą można zmieniać kształt skóry, kości i narządów istot wedle swojej woli. Kolejne użycia Formowania Ciała na jednej istocie zwiększają koszt o 2 Maksymalnego Życia lub Energii.\n\nStandardowe efekty użycia Formowania Ciała oraz wymagane zasoby podane są poniżej, jednak niestandardowe użycia w celu modyfikacji ciał wymagają konsultacji z Mistrzem Gry.",
+      text: "Formowanie Ciała jest niesamowicie bolesnym procesem, z użyciem którego Mogu tworzyli potężnych, zmutowanych strażników, jak i część ras Pandarii, które dostosowali jako idealne sługusy.\n\nZe względu na bolesność, proces wymaga unieruchomienia istoty na której jest przeprowadzany, oraz wymaga zdania Średniego Testu na Szaleństwo (w przypadku operacji dłuższych niż 3 godziny, zamiast tego Trudny Test na Szaleństwo). Sam przeprowadzający rytuał wykonuje Łatwy Test na Szaleństwo.\n\nZ jego pomocą można zmieniać kształt skóry, kości i narządów istot wedle swojej woli. Kolejne użycia Formowania Ciała na jednej istocie zwiększają koszt o 2 Maksymalnego Życia lub Energii.\n\nStandardowe efekty użycia Formowania Ciała oraz wymagane zasoby podane są poniżej, jednak niestandardowe użycia w celu modyfikacji ciał wymagają konsultacji z Mistrzem Gry.",
       columns: ["Koszt", "Czas", "Efekt"],
       rows: [
         [
@@ -3086,7 +3080,7 @@ const data: TablesFile = {
         [
           "Święto Miłogrodu",
           "pierwsza niedziela po 21 marca",
-          "Święto Miłogrodu (Noblegarden) W momencie aktywacji „Błogosławieństwa Uczty”, Mistrz Gry (potajemnie) rozmieszcza w obszarze 8x8 wycentrowanym na kapłanie 5 jajek (determinowane dwukrotnym rzutem 1d8, pierwszy będący szerokością od lewej do prawej na jakiej zostanie umieszczone jajko, a drugi wysokością.) Są one pułapką, która po przejściu przez pole zadaje (wrogom) 2d8+1/5 STA natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]], lub uzdrawia sojusznika za tę wartość.",
+          "Święto Miłogrodu (Noblegarden) W momencie aktywacji „Błogosławieństwa Uczty”, Mistrz Gry (potajemnie) rozmieszcza w obszarze 8x8 wycentrowanym na kapłanie 5 jajek (determinowane dwukrotnym rzutem 1d8, pierwszy będący szerokością od lewej do prawej na jakiej zostanie umieszczone jajko, a drugi wysokością.)\n\nSą one pułapką, która po przejściu przez pole zadaje (wrogom) 2d8+1/5 STA natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]], lub uzdrawia sojusznika za tę wartość.",
         ],
         [
           "Festiwal Letniego Przesilenia",
@@ -3111,7 +3105,7 @@ const data: TablesFile = {
         [
           "Zimowa Uczta",
           "15 grudnia – 30 grudnia",
-          "Zimowa Uczta (Feast of Winterveil) Efekt „Błogosławieństwa Uczty” jest podwojony. Wszystkie postacie objęte tym efektem muszą jednak w przeciągu 2 tur obdarować dowolną istotę dowolnym przedmiotem z ekwipunku [0,5 tury, zasięg: dotyk], albo otrzymają 2d4+1/5 poziomu Obrażeń [[[prawdziwych|keyword:prawdziwe]]] i stracą tyle samo Kondycji. Istota obdarowana zyskuje +0,5 tury w kolejnej turze i nie może zostać obdarowana ponownie do końca dnia.",
+          "Zimowa Uczta (Feast of Winterveil) Efekt „Błogosławieństwa Uczty” jest podwojony. Wszystkie postacie objęte tym efektem muszą jednak w przeciągu 2 tur obdarować dowolną istotę dowolnym przedmiotem z ekwipunku [0,5 tury, zasięg: dotyk], albo otrzymają 2d4+1/5 poziomu Obrażeń [[[prawdziwych|keyword:prawdziwe]]] i stracą tyle samo Kondycji.\n\nIstota obdarowana zyskuje +0,5 tury w kolejnej turze i nie może zostać obdarowana ponownie do końca dnia.",
         ],
       ],
       aliases: ["święta", "uczty", "błogosławieństwo", "kapłan", "kalendarz"],
@@ -3121,7 +3115,7 @@ const data: TablesFile = {
       kind: "table",
       name: "Tabela nadania świadomości",
       page: 553,
-      text: "Wytworzenie świadomości w przedmiocie może sprawić, że przedmiot będzie Ci służył. Może telepatycznie porozumiewać się z innymi istotami rozumnymi, jak również służyć w walce. Jeśli nie posiada nóg ani innych elementów które mogą pomóc mu się przemieszczać, może unosić się w powietrzu. Gdy obiekt traci świadomość (w wyniku nadania jej innemu przedmiotowi) a następnie zostaje mu ona przywrócona, jest to ta sama świadomość – obiekty zachowują pamięć zarówno sprzed jak i po nadaniu świadomości. Po zniszczeniu przedmiotu, świadomość rozmywa się. Wspomnienia przedmiotu utrzymują się w nim, o ile 50% elementów tego przedmiotu pozostają zachowane. Efekty i statystyki danego przedmiotu w walce będą znacznie różnić się w zależności od natury przedmiotu, do uzgodnienia z Mistrzem Gry (jeśli sprawdziłby się jako broń, może mieć bonus do obrażeń, jeśli jest wykonany z kamienia może mieć bonusy do pancerza itd.) Dla uproszczenia, poniżej wymienione są podstawowe cechy bazowe dla przedmiotów do walki, w zależności od ich wielkości:",
+      text: "Wytworzenie świadomości w przedmiocie może sprawić, że przedmiot będzie Ci służył. Może telepatycznie porozumiewać się z innymi istotami rozumnymi, jak również służyć w walce. Jeśli nie posiada nóg ani innych elementów które mogą pomóc mu się przemieszczać, może unosić się w powietrzu.\n\nGdy obiekt traci świadomość (w wyniku nadania jej innemu przedmiotowi) a następnie zostaje mu ona przywrócona, jest to ta sama świadomość – obiekty zachowują pamięć zarówno sprzed jak i po nadaniu świadomości. Po zniszczeniu przedmiotu, świadomość rozmywa się. Wspomnienia przedmiotu utrzymują się w nim, o ile 50% elementów tego przedmiotu pozostają zachowane.\n\nEfekty i statystyki danego przedmiotu w walce będą znacznie różnić się w zależności od natury przedmiotu, do uzgodnienia z Mistrzem Gry (jeśli sprawdziłby się jako broń, może mieć bonus do obrażeń, jeśli jest wykonany z kamienia może mieć bonusy do pancerza itd.) Dla uproszczenia, poniżej wymienione są podstawowe cechy bazowe dla przedmiotów do walki, w zależności od ich wielkości:",
       columns: [
         "Rozmiar",
         "Życie",
@@ -3259,19 +3253,19 @@ const data: TablesFile = {
         ],
         [
           "Zielone",
-          "Ty i maksymalnie 5 innych osób pogrążasz się we śnie i przechodzicie do Szmaragdowego Snu – alternatywnego niematerialnego wymiaru odzwierciedlającego Azeroth, jakim byłoby bez ingerencji śmiertelnych ras. W tym wymiarze, na czas trwania rytuału możecie porozumieć się z duchami samej natury, zmarłymi Dzikimi Bogami, zwierzętami i potężnymi druidami, a przy odrobinie szczęścia – z samą patronką Yserą. Wokół śpiących ciał uczestników rytuału na Azeroth, natura w obrębie do 1 km odnawia się – np. zwierzęta zdrowieją i stają się silniejsze, a rośliny bujnie rosną i puszczają pąki. Przejście duszą do Szmaragdowego snu zapewnia uczestnikom jednorazowo +1 SPT.",
+          "Ty i maksymalnie 5 innych osób pogrążasz się we śnie i przechodzicie do Szmaragdowego Snu – alternatywnego niematerialnego wymiaru odzwierciedlającego Azeroth, jakim byłoby bez ingerencji śmiertelnych ras. W tym wymiarze, na czas trwania rytuału możecie porozumieć się z duchami samej natury, zmarłymi Dzikimi Bogami, zwierzętami i potężnymi druidami, a przy odrobinie szczęścia – z samą patronką Yserą. Wokół śpiących ciał uczestników rytuału na Azeroth, natura w obrębie do 1 km odnawia się – np. zwierzęta zdrowieją i stają się silniejsze, a rośliny bujnie rosną i puszczają pąki.\n\nPrzejście duszą do Szmaragdowego snu zapewnia uczestnikom jednorazowo +1 SPT.",
         ],
         [
           "Brązowe",
-          "Tobie i maksymalnie 5 innym osobom ukazuje się wizja przeszłości lub przyszłości (wybierasz na początku rytuału). Moce Brązowego Aspektu – Nozdormu, jednak są słabsze i mniej przewidywalne niż przed wiekami. W związku z tym, nie potrafisz określić kiedy dokładnie miały miejsce wydarzenia które zaobserwujesz, niektóre szczegóły mogą zostać pominięte lub rozmyte, widziane zza burzy piasku czasu. Doznanie wyjścia ze swojej linii czasowej po raz pierwszy daje uczestnikom jednorazowo 25 punktów doświadczenia.",
+          "Tobie i maksymalnie 5 innym osobom ukazuje się wizja przeszłości lub przyszłości (wybierasz na początku rytuału). Moce Brązowego Aspektu – Nozdormu, jednak są słabsze i mniej przewidywalne niż przed wiekami. W związku z tym, nie potrafisz określić kiedy dokładnie miały miejsce wydarzenia które zaobserwujesz, niektóre szczegóły mogą zostać pominięte lub rozmyte, widziane zza burzy piasku czasu.\n\nDoznanie wyjścia ze swojej linii czasowej po raz pierwszy daje uczestnikom jednorazowo 25 punktów doświadczenia.",
         ],
         [
           "Niebieskie",
-          "Skupiasz się na żyłach magii tajemnej ukrytej pod ziemią. Możesz wyczuć zakrzywienia w magii na wiele kilometrów – pozwala to określić położenie potężnych repozytoriów magii w postaci silnych użytkowników magii, artefaktów bądź samych węzłów żył magicznych. Jeśli posiadasz „Wyczucie Aury (3)”, jesteś w stanie określić położenie, typ magii oraz kierunek poruszania się w czasie rytuału wszystkich śladów magii w okręgu ok. 20 km – od amatorskich adeptów magii, przez drobne magiczne przedmioty. Odkrycie żył magii w gruncie uszlachetnia umysł twój i maksymalnie 5 innych osób przebywających przy tobie w czasie rytuału, zapewniając jednorazowo +1 INT.",
+          "Skupiasz się na żyłach magii tajemnej ukrytej pod ziemią. Możesz wyczuć zakrzywienia w magii na wiele kilometrów – pozwala to określić położenie potężnych repozytoriów magii w postaci silnych użytkowników magii, artefaktów bądź samych węzłów żył magicznych. Jeśli posiadasz „Wyczucie Aury (3)”, jesteś w stanie określić położenie, typ magii oraz kierunek poruszania się w czasie rytuału wszystkich śladów magii w okręgu ok. 20 km – od amatorskich adeptów magii, przez drobne magiczne przedmioty.\n\nOdkrycie żył magii w gruncie uszlachetnia umysł twój i maksymalnie 5 innych osób przebywających przy tobie w czasie rytuału, zapewniając jednorazowo +1 INT.",
         ],
         [
           "Czarne",
-          "Pogrążasz się w głosach samej ziemi, skałach i magmie tworzących Azeroth. Bliskość żywiołu umożliwia Ci poznanie sekretów pod powierzchnią gruntu jak np. zakopane obiekty czy układ potencjalnych jaskiń. Duchy gruntu mogą udzielić Ci też np. informacji o istotach które niedawno stąpały po tej ziemi i inne pytania – o ile, jako obserwatorzy z ziemi, będą w stanie na nie odpowiedzieć. Moce ziemi wzmacniają Ciebie i maksymalnie 5 innych osób, zapewniając na stałe +5 do „Wytrzymałości”",
+          "Pogrążasz się w głosach samej ziemi, skałach i magmie tworzących Azeroth. Bliskość żywiołu umożliwia Ci poznanie sekretów pod powierzchnią gruntu jak np. zakopane obiekty czy układ potencjalnych jaskiń. Duchy gruntu mogą udzielić Ci też np. informacji o istotach które niedawno stąpały po tej ziemi i inne pytania – o ile, jako obserwatorzy z ziemi, będą w stanie na nie odpowiedzieć.\n\nMoce ziemi wzmacniają Ciebie i maksymalnie 5 innych osób, zapewniając na stałe +5 do „Wytrzymałości”",
         ],
       ],
       parentId: "supplement:suplement_smoczych_stad_blogoslawienstwa_i_rytualy",
@@ -3299,7 +3293,7 @@ const data: TablesFile = {
         ],
         [
           "4",
-          "Odczuwasz, jakby cała siła odpłynęła z twojego ciała. Przewracasz się i nie możesz wykonywać żadnych akcji. Na początek każdej tury wykonaj test na „[[Koncentrację|skill:koncentracja]]” z karą -10 na sukces – jeśli zdasz, przełamujesz paraliż i możesz normalnie wykonywać akcję. Okazuje się wtedy jednak, ze porażenie nie przeminęło całkowicie, a ty otrzymujesz na stałe karę -3 do Zręczności (AGY). Efekt jest usuwany przez wszelkie formy „Wskrzeszenia”.",
+          "Odczuwasz, jakby cała siła odpłynęła z twojego ciała. Przewracasz się i nie możesz wykonywać żadnych akcji.\n\nNa początek każdej tury wykonaj test na „[[Koncentrację|skill:koncentracja]]” z karą -10 na sukces – jeśli zdasz, przełamujesz paraliż i możesz normalnie wykonywać akcję. Okazuje się wtedy jednak, ze porażenie nie przeminęło całkowicie, a ty otrzymujesz na stałe karę -3 do Zręczności (AGY). Efekt jest usuwany przez wszelkie formy „Wskrzeszenia”.",
         ],
         [
           "5",
@@ -3323,7 +3317,7 @@ const data: TablesFile = {
       rows: [
         [
           "81 - 100",
-          "Filantrop – osoba uważana za męża stanu. Każdy zastanowi się dwa razy, nim oskarży takiego czcigodnego osobnika o coś niecnego. Próg szansy na sukces „Nielegalnych Pieniędzy” podnosi się do 55%. +10% szansy na sukces umiejętności „Blefowanie”. Każda akcja Obrotu dodatkowego zapewnia +4 srebra. Zwiększa współczynnik doświadczenia o 10%. Możesz wybrać jeden dodatkowy bonus ścieżki z poziomu 9-tego. Możesz z niego korzystać tak długo, jak twoja Reputacja jest na poziomie Filantrop. +4 Szybkości.",
+          "Filantrop – osoba uważana za męża stanu. Każdy zastanowi się dwa razy, nim oskarży takiego czcigodnego osobnika o coś niecnego.\n\nPróg szansy na sukces „Nielegalnych Pieniędzy” podnosi się do 55%. +10% szansy na sukces umiejętności „Blefowanie”. Każda akcja Obrotu dodatkowego zapewnia +4 srebra. Zwiększa współczynnik doświadczenia o 10%.\n\nMożesz wybrać jeden dodatkowy bonus ścieżki z poziomu 9-tego. Możesz z niego korzystać tak długo, jak twoja Reputacja jest na poziomie Filantrop. +4 Szybkości.",
         ],
         [
           "31 - 80",
@@ -3335,15 +3329,15 @@ const data: TablesFile = {
         ],
         [
           "-35 - 0",
-          "Szumowina – ludzie wiedzą, że przedsiębiorca nie jest osobą, której można ufać. Mogą mieć negatywne nastawienie do jego osoby. Niektórzy, mogą czuć wobec niego [[strach|keyword:strach_x]]. +5% szansy na sukces umiejętności „Zastraszanie”. Każda udana akcja „Nielegalne Pieniądze” zapewnia +15 srebra. Zmniejsza próg powodzenia tej akcji do 45%.",
+          "Szumowina – ludzie wiedzą, że przedsiębiorca nie jest osobą, której można ufać. Mogą mieć negatywne nastawienie do jego osoby. Niektórzy, mogą czuć wobec niego [[strach|keyword:strach_x]]. +5% szansy na sukces umiejętności „Zastraszanie”.\n\nKażda udana akcja „Nielegalne Pieniądze” zapewnia +15 srebra. Zmniejsza próg powodzenia tej akcji do 45%.",
         ],
         [
           "-49 - -34",
-          "Najgorsza Kanalia – przedsiębiorca jest powszechnie nienawidzony. Zwykli ludzie mogą bać się sprzeciwić się jego działaniom ze względu na obawę o własne bezpieczeństwo, jednak organy władzy z pewnością zbierają już na niego listę dowodów. +10% szansy na sukces akcji „Zastraszanie”. Każda udana akcja „Nielegalne Pieniądze” zapewnia +40 srebra. Zmniejsza próg powodzenia tej akcji do 40%. Kiedy wykonujesz rzut na „Zastraszanie”, raz na dzień możesz przerzucić wynik bez korzystania z Punktu Przeznaczenia. +3% szansy na sukces ataku podstawowego i strzału podstawowego.",
+          "Najgorsza Kanalia – przedsiębiorca jest powszechnie nienawidzony. Zwykli ludzie mogą bać się sprzeciwić się jego działaniom ze względu na obawę o własne bezpieczeństwo, jednak organy władzy z pewnością zbierają już na niego listę dowodów. +10% szansy na sukces akcji „Zastraszanie”.\n\nKażda udana akcja „Nielegalne Pieniądze” zapewnia +40 srebra. Zmniejsza próg powodzenia tej akcji do 40%. Kiedy wykonujesz rzut na „Zastraszanie”, raz na dzień możesz przerzucić wynik bez korzystania z Punktu Przeznaczenia. +3% szansy na sukces ataku podstawowego i strzału podstawowego.",
         ],
         [
           "- 50 i niżej",
-          "Kryminalista – organy władzy stawiają kropkę nad Przedsiębiorcą. Po upływie 1d4 godzin od osiągnięcia przez Przedsiębiorcę tego poziomu [rzut Mistrza Gry], firma łotra zostaje zamknięta, wraz z wszystkimi ewentualnymi Filiami [w przypadku filii w innych krajach proces może trwać do kilku dni], wszyscy pracownicy i ochroniarze aresztowani [chyba, że zostaną ewakuowani przez Przedsiębiorcę]. Jeśli tak się stanie: Otrzymujesz status „Kryminalista”. Każda organizacja państwowa, która miała szansę wiedzieć o twoich winach i Cię rozpozna, będzie do Ciebie wrogo nastawiona. Obrót podstawowy zostaje zniesiony. Obrót dodatkowy staje się niemożliwy. +10% szansy na sukces umiejętności „Działanie w przebraniu”. +10% szansy na sukces umiejętności „Zastraszanie”. Każda udana akcja „Nielegalne Pieniądze” zapewnia +80 srebra. Zmniejsza próg powodzenia tej akcji do 40%. Kiedy wykonujesz rzut na „Zastraszanie”, raz na dzień możesz przerzucić wynik bez korzystania z Punktu Przeznaczenia. +5% szansy na sukces ataku i strzału podstawowego.",
+          "Kryminalista – organy władzy stawiają kropkę nad Przedsiębiorcą. Po upływie 1d4 godzin od osiągnięcia przez Przedsiębiorcę tego poziomu [rzut Mistrza Gry], firma łotra zostaje zamknięta, wraz z wszystkimi ewentualnymi Filiami [w przypadku filii w innych krajach proces może trwać do kilku dni], wszyscy pracownicy i ochroniarze aresztowani [chyba, że zostaną ewakuowani przez Przedsiębiorcę].\n\nJeśli tak się stanie: Otrzymujesz status „Kryminalista”. Każda organizacja państwowa, która miała szansę wiedzieć o twoich winach i Cię rozpozna, będzie do Ciebie wrogo nastawiona.\n\nObrót podstawowy zostaje zniesiony. Obrót dodatkowy staje się niemożliwy. +10% szansy na sukces umiejętności „Działanie w przebraniu”. +10% szansy na sukces umiejętności „Zastraszanie”.\n\nKażda udana akcja „Nielegalne Pieniądze” zapewnia +80 srebra. Zmniejsza próg powodzenia tej akcji do 40%. Kiedy wykonujesz rzut na „Zastraszanie”, raz na dzień możesz przerzucić wynik bez korzystania z Punktu Przeznaczenia. +5% szansy na sukces ataku i strzału podstawowego.",
         ],
       ],
       aliases: [
@@ -3353,6 +3347,141 @@ const data: TablesFile = {
         "szumowina",
         "kryminalista",
         "poziomy reputacji",
+      ],
+    },
+    {
+      id: "table:duchowy_obronca_otrzymywane_bonusy",
+      kind: "table",
+      name: "Duchowy Obrońca – otrzymywane bonusy",
+      page: 512,
+      parentId: "creature:duchowy_obronca",
+      text: "",
+      columns: ["Poziom", "Otrzymywane bonusy"],
+      rows: [
+        ["1", "2 wybrane zdolności 1-wszego Kręgu Paladyna"],
+        ["3", "Zwiększa Odwagę Mnicha o 10."],
+        ["5", "2 wybrane zdolności 1-wszego Kręgu Paladyna, +1 Energii"],
+        [
+          "7",
+          "Świetlista Ochrona (aktywna): Jeśli sojusznik w promieniu do 4j. od Manifestacji zostaje objęta celem pocisku lub strzału, Manifestacja może przekierować na siebie atak. Akcji tej można użyć raz na turę. Nie zużywa puli akcji reakcji Manfestacji.",
+        ],
+        ["9", "+1 Pancerza (Manifestacji), +2 Życia Mnicha"],
+        [
+          "11",
+          "Wybierz 1 z poniższych:\n- Determinacja (pasywna): kiedy Manifestacja otrzymuje obrażenia, Mnich regeneruje 1 punkt Życia i Energii. Efekt może aktywować się maksymalnie 2 razy na turę.\n- Płaszcz Światłości (pasywna): Manifestacja i wszyscy sojusznicy w promieniu do 4j. od Manifestacji otrzymują tylko połowę obrażeń od zdolności obszarowych. [obrażenia odliczane już po redukcji przez Pancerz i Odproność na Magię].",
+        ],
+        ["13", "2 wybrane zdolności 2-giego Kręgu Paladyna"],
+        [
+          "15",
+          "Wybierz 1 z poniższych:\n- Taran Światłości (pasywna): obrażenia Szarży rosną o kolejne 1d10 obrażeń, ale koszt Kondycji tej akcji rośnie o 1.\n- Opoka Światła (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur Pancerz Mnicha rośnie o wartość Pancerza Manifestacji, a obrażenia od ataków podst. Mnicha rosną o 1d4+1/20 SPT. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.",
+        ],
+        ["17", "+1 Pancerza (Manifestacji), +2 Życia Mnicha"],
+        [
+          "19",
+          "2 wybrane zdolności 1-wszego Kręgu Paladyna, 2 wybrane zdolności 2-giego Kręgu Paladyna",
+        ],
+        ["21", "+1 Odporności na Magię"],
+        [
+          "23",
+          "Wybierz 1 z poniższych:\n- Światło Serca (pasywna): zwiększa skuteczność zdolności leczących wyprowadzanych przez Manifestację. Wartość przywracanych przez nie punktów Życia rośnie o 2, a szansa na ich sukces rośnie o 10.\n- Stożek Oczyszczenia (aktywna): wystrzeliwujesz promień światła, które zadaje wszystkim wrogom w stożku d10+1/15 SPT obrażeń przebijających. Sojusznicy w stożku zostają oczyszczeni ze wszystkich neagtywnych efektów, którymi są objęci. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.",
+        ],
+        ["25", "+1 Pancerza (Manifestacji), +2 Życia Mnicha"],
+      ],
+    },
+    {
+      id: "table:duchowy_drapieznik_otrzymywane_bonusy",
+      kind: "table",
+      name: "Duchowy Drapieżnik – otrzymywane bonusy",
+      page: 513,
+      parentId: "creature:duchowy_drapieznik",
+      text: "* Kiedy Manifestacja może wybrać zdolności Szamana, nie może wybierać zdolności z Księgi Harmonii, a jedynie 4 Ksiąg Żywiołów: Powietrza, Wody, Ognia lub Ziemi.",
+      columns: ["Poziom", "Otrzymywane bonusy"],
+      rows: [
+        [
+          "1",
+          "1 zdolność 1-wszego Kręgu Szamana, 1 zdolność 1-wszego Kręgu Paladyna",
+        ],
+        [
+          "3",
+          "Maskowanie (aktywna) – jeśli w promieniu 4 j. od Manifestacji nie ma żadnego wroga, może ona wejść [za koszt 1 Punktu Energii] w magiczne Ukrycie. Istoty z „Wykryciem Aury (3)” automatycznie wykrywają zamaskowaną Manifestację. Jest to akcja darmowa.",
+        ],
+        [
+          "5",
+          "1 wybrana zdolność 1-wszego Kręgu Paladyna, 1 wybrana zdolność 2-giego Kręgu Szamana, 1 wybrana darmowa (nie wymagająca kosztu PU) zdolność z Księgi Szamana (musisz spełniać wymagania)",
+        ],
+        ["7", "+2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha"],
+        [
+          "9",
+          "Jeśli Manifestacja trafiła atakiem podstawowym w swojej turze (nawet jeśli został on zniweczony „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 15.",
+        ],
+        [
+          "11",
+          "Wybierz 1 z poniższych:\n- Tarcza Błyskawic (aktywna): Manifestacja otacza się osłoną o wartości 1d6+1/10 SPT do końca kolejnej tury Mnicha. W momencie zniszczenia lub upłynięcia czasu działania tarcza uwalnia z siebie rozbłysk mocy błyskawic – natychmiastowe obrażenia prawdziwe o wartości 1d6. Można użyć raz na godzinę jako darmowej akcji pewnej o koszcie 3 Energii.\n- Prędkość Błyskawicy (aktywna): kolejna „Szarża” Manifestacji spowoduje teleportację do celu i będzie niemożliwa do „Uniknięcia” lub „Parady”. Koszt Energii tej akcji wynosi 3, a szansa na sukces jest pewna (jednak nadal odbywa się rzut na sukces szarży). Jest to akcja darmowa.",
+        ],
+        [
+          "13",
+          "1 wybrana zdolności 2-giego Kręgu Paladyna, 1 wybrana zdolności 2-giego Kręgu Szamana",
+        ],
+        [
+          "15",
+          "Aura Męstwa (pasywna): wszyscy sojusznicy w promieniu 4 j. od Manifestacji, jak również sama Manifestacją, stają się odporni na efekty Strachu.",
+        ],
+        [
+          "17",
+          "Jeśli Manifestacja trafiła w swojej turze dwoma atakami podstawowymi (nawet jeśli zostały one zniweczone „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 30.",
+        ],
+        [
+          "19",
+          "Wybierz 1 z poniższych:\n- +1 Odporności na magię;\n- Opoka Błyskawic (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur obrażenia twoich ataków podstawowych rosną o 1d6+1/20 SPT. Dodatkowo w tym czasie stajesz się odporny na efekty kontroli tłumu. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.",
+        ],
+        ["21", "+1 Pancerza (Manifestacji), +1 Życia Mnicha"],
+        [
+          "23",
+          "Wybierz 1 z poniższych:\n- Manifestacja otrzymuje zdolność „Zamieć” Maga – modyfikator obrażeń zdolności zmienia się z Inteligencji (INT) na Ducha (SPT);\n- Manifestacja otrzymuje zdolność „Grad Pięści” Mnicha",
+        ],
+        ["25", "+2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha"],
+      ],
+    },
+    {
+      id: "table:duchowy_smok_otrzymywane_bonusy",
+      kind: "table",
+      name: "Duchowy Smok – otrzymywane bonusy",
+      page: 514,
+      parentId: "creature:duchowy_smok",
+      text: "",
+      columns: ["Poziom", "Otrzymywane bonusy"],
+      rows: [
+        ["1", "2 wybrane zdolności 1-wszego Kręgu Maga"],
+        ["3", "+2 Energii Mnicha, +1 Życia Mnicha"],
+        ["5", "2 wybrane zdolności 1-wszego Kręgu Maga, +1 Energii"],
+        [
+          "7",
+          "Aura Ochrony przed Magią (pasywna): wszyscy sojusznicy w promieniu do 4 j. od Manifestacji zyskują +1 Odporności na magię. Efekt obejmuje również Manifestację.",
+        ],
+        ["9", "+10 Inteligencji (Manifestacji), +2 Energii Mnicha"],
+        [
+          "11",
+          "Wybierz 1 z poniższych:\n- Wzmocnione Pociski (aktywna) – gdy rzuciłeś z sukcesem Lodowy Pocisk lub Kulę Ognia, możesz dopłacić 1 Energii, by zwiększyć zadane obrażenia o 1d4. Decyzja podejmowana przed akcjami reakcji celu.\n- Aura Chłodu (pasywna): wszyscy wrogowie w promieniu do 4j. od Manifestacji otrzymują spowolnienie [1,1] w momencie wejścia w aurę, a także na początku każdej tury rozpoczętej w jej obszarze.",
+        ],
+        ["13", "2 wybrane zdolności 2-giego Kręgu Maga"],
+        [
+          "15",
+          "Wybierz 1 z poniższych:\n- Eteryczny Byt (pasywna): kiedy Manifestacja wykonuje akcję „Unik” rzucasz dwie kostki i wybierasz korzystniejszy wynik.\n- Opoka Jadeitowego Płomienia (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur regeneracja Energii Mnicha na początku tury jest zwiększona o 2. Wszystkie wrogie istoty na obszarze rozbłysku wokół Ciebie muszą zdać darmowy test na „Unik” – jeśli nie zdadzą, otrzymają 1d4 prawdziwych obrażeń. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.",
+        ],
+        ["17", "+10 Inteligencji (Manifestacji), +1 Pancerza (Manifestacji)"],
+        [
+          "19",
+          "1 wybrana zdolność 1-wszego Kręgu Maga, 1 wybrana zdolność 2-giego Kręgu Maga",
+        ],
+        [
+          "21",
+          "Jeśli Manifestacja zada 1 zdolnością więcej niż 15 obrażeń, regenerujesz 2 punkty Energii.",
+        ],
+        [
+          "23",
+          "Wybierz 1 z poniższych:\n- Mądrość Smoka (pasywna): Manifestacja i Mnich stają się permamentnie odporni na efekt „Wyciszenie”.\n- Oddech Smoka (aktywna): wystrzeliwujesz promień magii, które zadaje wszystkim wrogom w stożku 1d10+5 obrażeń prawdziwych i odrzuca ich o 1d4+1 jednostek do tyłu względem Manifestacji. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.",
+        ],
+        ["25", "+10 Inteligencji (Manifestacji), +2 Energii Mnicha"],
       ],
     },
   ],

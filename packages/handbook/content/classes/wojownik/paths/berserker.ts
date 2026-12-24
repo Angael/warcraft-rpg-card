@@ -261,7 +261,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Niepohamowany szał",
           page: 60,
-          text: "kiedy twoje [[Życie|keyword:zycie]] jest poniżej 1/2 swojej wartości maksymalnej, możesz wejść w szał, trwający 2 tury. W trakcie szału generacja Gniewu jest podwojona, a twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o 10%. Podczas szału nie możesz wykonywać [[akcji reakcji|keyword:reakcja]]. Wejście w szał jest darmową akcją o pewnym sukcesie. Efekt może aktywować się raz na godzinę.",
+          text: "kiedy twoje [[Życie|keyword:zycie]] jest poniżej 1/2 swojej wartości maksymalnej, możesz wejść w szał, trwający 2 tury. W trakcie szału generacja Gniewu jest podwojona, a twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o 10%. Podczas szału nie możesz wykonywać [[akcji reakcji|keyword:reakcja]].\n\nWejście w szał jest darmową akcją o pewnym sukcesie. Efekt może aktywować się raz na godzinę.",
           classPathId: "classPath:wojownik:berserker",
           level: 23,
         },

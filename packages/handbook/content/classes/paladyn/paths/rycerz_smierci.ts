@@ -26,7 +26,7 @@ const data: PathFile = {
         height: 811,
       },
     ],
-    text: "Rycerz Śmierci to upadły Paladyn, który porzuca łaskę Światłości i wkracza na drogę mroku. Ścieżkę Rycerza Śmierci można wybrać przy tworzeniu postaci (wtedy postać zaczyna od razu na poziomie trzecim). Dodatkowo istnieje możliwość by Paladyn podążający inną ścieżką sprzedał swoją Duszę jakiejś potężnej istocie związanej ze Śmiercią (np. by ta wybawiła go od niechybnej zagłady z rąk wrogów). W takim przypadku, wszystkie bonusy zapewniane przez poprzednią Ścieżkę Paladyna znikają i otrzymuje nowe premie ze Ścieżki poniżej.",
+    text: "Rycerz Śmierci to upadły Paladyn, który porzuca łaskę Światłości i wkracza na drogę mroku. Ścieżkę Rycerza Śmierci można wybrać przy tworzeniu postaci (wtedy postać zaczyna od razu na poziomie trzecim).\n\nDodatkowo istnieje możliwość by Paladyn podążający inną ścieżką sprzedał swoją Duszę jakiejś potężnej istocie związanej ze Śmiercią (np. by ta wybawiła go od niechybnej zagłady z rąk wrogów). W takim przypadku, wszystkie bonusy zapewniane przez poprzednią Ścieżkę Paladyna znikają i otrzymuje nowe premie ze Ścieżki poniżej.",
     classId: "class:paladyn",
   },
   levels: [
@@ -549,7 +549,7 @@ const data: PathFile = {
           kind: "talent",
           name: "Szkieletowy Giermek",
           page: 405,
-          text: "możesz stale kontrolować jeden ze swoich przywołanych szkieletów bez zmniejszenia maksymalnej energii [nie liczy się do limitu „Mrocznej Sztuki Kontroli Zmarłych”]. Ów szkielet ma bonus +1 Pancerza, +1/+1/- do zasięgu ruchów, +5 do szansy na trafienie i +1d4 do obrażeń [[ataku podstawowego|keyword:atak_podstawowy]]. Zyskujesz możliwość widzenia jego oczami i dokładnej kontroli jego ruchów, jednak w tym celu sam musisz znajdować się w stanie medytacji. Maksymalny zasięg na jaki może odejść od Ciebie Szkielet to 1/10 SPT kilometrów.",
+          text: "możesz stale kontrolować jeden ze swoich przywołanych szkieletów bez zmniejszenia maksymalnej energii [nie liczy się do limitu „Mrocznej Sztuki Kontroli Zmarłych”]. Ów szkielet ma bonus +1 Pancerza, +1/+1/- do zasięgu ruchów, +5 do szansy na trafienie i +1d4 do obrażeń [[ataku podstawowego|keyword:atak_podstawowy]].\n\nZyskujesz możliwość widzenia jego oczami i dokładnej kontroli jego ruchów, jednak w tym celu sam musisz znajdować się w stanie medytacji. Maksymalny zasięg na jaki może odejść od Ciebie Szkielet to 1/10 SPT kilometrów.",
           classId: "class:rycerz_smierci",
           level: 20,
           activation: "pasywna",

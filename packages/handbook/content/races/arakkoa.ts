@@ -111,7 +111,7 @@ const data: RaceFile = {
             height: 684,
           },
         ],
-        text: "Miasta ze złota i kryształu, wzniesione na niedostępnych dla niższych ras iglicach Araku, były domem dla szlachetnych Arakkoa przez tysiąclecia. Władali potężną magią i magiczną technologią. Niestety ich majestatyczne miasta zostały zaatakowane i splądrowane przez opanowanych przez Demony Orków. Obecnie, szlachetni, nieskalani klątwą Arakkoa są niemałą rzadkością. Jednak w żyłach tych, którzy się ostali, wciąż płynie moc Słońca.",
+        text: "Miasta ze złota i kryształu, wzniesione na niedostępnych dla niższych ras iglicach Araku, były domem dla szlachetnych Arakkoa przez tysiąclecia. Władali potężną magią i magiczną technologią.\n\nNiestety ich majestatyczne miasta zostały zaatakowane i splądrowane przez opanowanych przez Demony Orków. Obecnie, szlachetni, nieskalani klątwą Arakkoa są niemałą rzadkością. Jednak w żyłach tych, którzy się ostali, wciąż płynie moc Słońca.",
         fields: {
           Rozmiar: "średni [1,7-2,4 m]",
           "Cechy rasowe": "+3 CHA",
@@ -150,7 +150,7 @@ const data: RaceFile = {
         kind: "origin",
         name: "Przeklęty Arakkoa",
         page: 37,
-        text: "Większość pozostałych przy życiu Arakkoa znajduje się pod wpływem Klątwy Sethe. Przeklęta moc ciemności splamiła szlachetnych Arakkoa, deformują ich ciała. Niezdolni do lotu, zostali uznani za swoich zdrowych współbraci za niegodnych. Przeklęci nie mieli wyboru, musieli udać się na wygnanie do dolnego świata. Z dala od światła iglic, zaczęli czcić Anzu, bóstwo Cieni, które dawało im opiekę przed Słońcem. Obecnie Arakkoa tułają się po pozostałościach Draenoru. Wiele z nich szuka nowego celu w życiu.",
+        text: "Większość pozostałych przy życiu Arakkoa znajduje się pod wpływem Klątwy Sethe. Przeklęta moc ciemności splamiła szlachetnych Arakkoa, deformują ich ciała. Niezdolni do lotu, zostali uznani za swoich zdrowych współbraci za niegodnych. Przeklęci nie mieli wyboru, musieli udać się na wygnanie do dolnego świata. Z dala od światła iglic, zaczęli czcić Anzu, bóstwo Cieni, które dawało im opiekę przed Słońcem.\n\nObecnie Arakkoa tułają się po pozostałościach Draenoru. Wiele z nich szuka nowego celu w życiu.",
         fields: {
           Rozmiar: "średni [1,6 - 2,2 m]",
           "Cechy rasowe": "+3 SPT",

@@ -154,7 +154,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Ubezpieczenie od nieszczęśliwych wypadków",
           page: 174,
-          text: "postać i jej sojusznicy zyskują o 1 punkt obrażeń mniej od wybuchów sprzętu Inżyniera czy w inny sposób wywołanych przez jego efekty i zdolności. Raz na dzień postać może wykonać test na „Targowanie” z karą -30 – jeśli zda, Ubezpieczyciel wypłaca mu 5+poziom srebrnych monet. Szansa na sukces testu wzrasta o +10 za każdą otrzymaną w ciągu dnia instancję obrażeń własnych.",
+          text: "postać i jej sojusznicy zyskują o 1 punkt obrażeń mniej od wybuchów sprzętu Inżyniera czy w inny sposób wywołanych przez jego efekty i zdolności.\n\nRaz na dzień postać może wykonać test na „Targowanie” z karą -30 – jeśli zda, Ubezpieczyciel wypłaca mu 5+poziom srebrnych monet. Szansa na sukces testu wzrasta o +10 za każdą otrzymaną w ciągu dnia instancję obrażeń własnych.",
           classPathId: "classPath:majster:goblinska_inzynieria",
           level: 5,
         },
@@ -238,7 +238,9 @@ const data: PathFile = {
             {
               kind: "ability",
               abilityId: "ability:rozbiorka:ladunek_improwizowany",
-              when: { has: "talent:majster:10:specjalizacja_rozbiorka" },
+              when: {
+                has: "talent:majster:10:specjalizacja_rozbiorka",
+              },
             },
           ],
         },
@@ -247,7 +249,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Najszybsze rakiety",
           page: 174,
-          text: "[„Specjalizacja: Wsparcie”] – postać zyskuje zdolność „Doczepy Rakietowe” (jeśli ją posiada, refunduje 2 PU). Kiedy postać używa tej zdolności może wybrać, by za koszt 2 dodatkowych punktów Energii użyć mocniejszych rakiet – cel może natychmiastowo za darmową reakcję użyć akcji „Bieg” lub „Szarża” (zamiast „Ruch”), a bonus do zasięgów ruchu wzrasta do +2/+3/+4. Mocniejsze rakiety są mniej stabilne – po upływie 2 tury wybuchają, zadając celowi zdolności obrażenia [[prawdziwe|keyword:prawdziwe]] o wartości 2d4+4 [Ogień].",
+          text: "[„Specjalizacja: Wsparcie”] – postać zyskuje zdolność „Doczepy Rakietowe” (jeśli ją posiada, refunduje 2 PU). Kiedy postać używa tej zdolności może wybrać, by za koszt 2 dodatkowych punktów Energii użyć mocniejszych rakiet – cel może natychmiastowo za darmową reakcję użyć akcji „Bieg” lub „Szarża” (zamiast „Ruch”), a bonus do zasięgów ruchu wzrasta do +2/+3/+4.\n\nMocniejsze rakiety są mniej stabilne – po upływie 2 tury wybuchają, zadając celowi zdolności obrażenia [[prawdziwe|keyword:prawdziwe]] o wartości 2d4+4 [Ogień].",
           classPathId: "classPath:majster:goblinska_inzynieria",
           level: 10,
           grants: [
@@ -256,7 +258,9 @@ const data: PathFile = {
               abilityId: "ability:wsparcie:doczepy_rakietowe",
               pool: "generalPu",
               amount: 2,
-              when: { has: "talent:majster:10:specjalizacja_wsparcie" },
+              when: {
+                has: "talent:majster:10:specjalizacja_wsparcie",
+              },
             },
           ],
         },
@@ -265,14 +269,16 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Złomowa Zbroja",
           page: 174,
-          text: "[„Specjalizacja: Fortyfikacja”] – postać otrzymuje zdolność „Projekt: Mech-Plecak”. Koszt wytworzenia tego projektu spada do 2 j. Złomu, a czas budowy o 1 godzinę (kumuluje się z innymi efektami). Począwszy od poziomu 14-tego, kiedy Mech-Plecak zostaje zniszczony, Majster może wystrzelić w 1+1/20 INT wrogów w zasięgu do 3+1/10 INT j. pociski (szansa na trafienie pewne), które zadadzą 1d6+1/20 INT obrażeń [[przebijających|keyword:przebijajace]].",
+          text: "[„Specjalizacja: Fortyfikacja”] – postać otrzymuje zdolność „Projekt: Mech-Plecak”. Koszt wytworzenia tego projektu spada do 2 j. Złomu, a czas budowy o 1 godzinę (kumuluje się z innymi efektami).\n\nPocząwszy od poziomu 14-tego, kiedy Mech-Plecak zostaje zniszczony, Majster może wystrzelić w 1+1/20 INT wrogów w zasięgu do 3+1/10 INT j. pociski (szansa na trafienie pewne), które zadadzą 1d6+1/20 INT obrażeń [[przebijających|keyword:przebijajace]].",
           classPathId: "classPath:majster:goblinska_inzynieria",
           level: 10,
           grants: [
             {
               kind: "ability",
               abilityId: "ability:fortyfikacja:projekt_mech_plecak",
-              when: { has: "talent:majster:10:specjalizacja_fortyfikacja" },
+              when: {
+                has: "talent:majster:10:specjalizacja_fortyfikacja",
+              },
             },
           ],
         },
@@ -316,7 +322,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Teoria Wielkiego Wybuchu",
           page: 174,
-          text: "postać tworzy ostateczny granat. Wygląda i działa tak samo jak Projekt: Granat, jednak jego obrażenia i pole rażenia są równe tym zadawanym przez Bombę Miedziową. Kiedy postać chce rzucić tym granatem, wykonuje rzut 1d100 dwukrotnie i wybiera gorszy wynik. Granat ten jest niestabilny – może być przechowywany jedynie przez okres INT+10 minut – po tym czasie wybucha.",
+          text: "postać tworzy ostateczny granat. Wygląda i działa tak samo jak Projekt: Granat, jednak jego obrażenia i pole rażenia są równe tym zadawanym przez Bombę Miedziową.\n\nKiedy postać chce rzucić tym granatem, wykonuje rzut 1d100 dwukrotnie i wybiera gorszy wynik. Granat ten jest niestabilny – może być przechowywany jedynie przez okres INT+10 minut – po tym czasie wybucha.",
           classPathId: "classPath:majster:goblinska_inzynieria",
           level: 23,
           fields: {

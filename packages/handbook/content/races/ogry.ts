@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 548,
       },
     ],
-    text: "### Imperium Gorian\n\nOgry pochodzą ze świata o nazwie Draenor. Jeśli wierzyć starożytnym legendom Orków, Ogry stworzyły tam kiedyś podobno działające sprawnie Imperium. Państwo miało mieć zapędy ekspansywne i parać się handlem i wyzyskiem niewolników. Nawet jeśli owo straszliwe państwo kiedyś istniało, na szczęście przepadło w odmętach historii.\n\n### Przybycie na Azeroth\n\nPrymitywne Ogry zostały podporządkowane przez powstającą Orkową Hordę. Plugawa armia wyruszyła przez Mroczny Portal i zaatakowała Azeroth. Orkowie przegrali wojnę, a Ogry rozeszły się po odludnych miejscach. Obecnie Ogry można spotkać w niemal każdym zakątku Draenoru i Azeroth. Niektóre klany na powrót dołączyły w szeregi Hordy.",
+    text: "### Imperium Gorian\n\nOgry pochodzą ze świata o nazwie Draenor. Jeśli wierzyć starożytnym legendom Orków, Ogry stworzyły tam kiedyś podobno działające sprawnie Imperium. Państwo miało mieć zapędy ekspansywne i parać się handlem i wyzyskiem niewolników. Nawet jeśli owo straszliwe państwo kiedyś istniało, na szczęście przepadło w odmętach historii.\n\n### Przybycie na Azeroth\n\nPrymitywne Ogry zostały podporządkowane przez powstającą Orkową Hordę. Plugawa armia wyruszyła przez Mroczny Portal i zaatakowała Azeroth. Orkowie przegrali wojnę, a Ogry rozeszły się po odludnych miejscach.\n\nObecnie Ogry można spotkać w niemal każdym zakątku Draenoru i Azeroth. Niektóre klany na powrót dołączyły w szeregi Hordy.",
     fields: {
       Rozmiar: "duży [2,5-4,0 m]",
       Języki: "wspólny, ogrzy, orczy lub gobliński",

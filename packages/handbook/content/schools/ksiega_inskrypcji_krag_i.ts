@@ -14,7 +14,7 @@ const data: SchoolFile = {
         height: 486,
       },
     ],
-    text: 'KSIĘGA INSKRYPCJI PRAWA INSKRYPCJI\n\n- Sporządzenie zwoju wymaga 0,5 h wolnego czasu, w warunkach pozwalających na swobodne pisanie.\n\n- Aby zapisać zaklęcie, skryba musi je znać i być w stanie go użyć. Do zapisania zaklęcia innej osoby, potrzebna jest ich bliska kooperacja przez całą długość pisania.\n\n- Zapisać można każde zaklęcie typu pocisk, natychmiastowe lub wzmocnienie.\n\n- Zwoje po użyciu zostają doszczętnie zniszczone, chyba że wyspecyfikowano inaczej.\n\n- Aby zapisać jakikolwiek zwój, trzeba posiadać podstawowe materiały takie jak atrament, pióro i pergamin lub inny materiał do pisania (standardowe koszty dostępne w Suplemencie Przedmiotów).\n\n- Użycie zwoju liczy się jako "Użycie przedmiotu" (akcja typu „Inne”).\n\nKRĄG I',
+    text: '- Sporządzenie zwoju wymaga 0,5 h wolnego czasu, w warunkach pozwalających na swobodne pisanie.\n\n- Aby zapisać zaklęcie, skryba musi je znać i być w stanie go użyć. Do zapisania zaklęcia innej osoby, potrzebna jest ich bliska kooperacja przez całą długość pisania.\n\n- Zapisać można każde zaklęcie typu pocisk, natychmiastowe lub wzmocnienie.\n\n- Zwoje po użyciu zostają doszczętnie zniszczone, chyba że wyspecyfikowano inaczej.\n\n- Aby zapisać jakikolwiek zwój, trzeba posiadać podstawowe materiały takie jak atrament, pióro i pergamin lub inny materiał do pisania (standardowe koszty dostępne w Suplemencie Przedmiotów).\n\n- Użycie zwoju liczy się jako "Użycie przedmiotu" (akcja typu „Inne”).',
   },
   abilities: [
     {
@@ -22,7 +22,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Odczarowanie",
       page: 429,
-      text: "Umożliwia niszczenie przedmiotów przenikniętych Energią magiczną. W wyniku odczarowania powstaje: z Przedmiotu magicznego – 1d3 Magicznego Pyłu; z Artefaktu – 1d3 Magicznych Kryształów; z Relikwii – 1 Serce Magii, 1d3 Magicznych Kryształów. Odczarowanie 1 przedmiotu zajmuje pół godziny.",
+      text: "Umożliwia niszczenie przedmiotów przenikniętych Energią magiczną.\n\nW wyniku odczarowania powstaje:\n- z Przedmiotu magicznego – 1d3 Magicznego Pyłu;\n- z Artefaktu – 1d3 Magicznych Kryształów;\n- z Relikwii – 1 Serce Magii, 1d3 Magicznych Kryształów.\n\nOdczarowanie 1 przedmiotu zajmuje pół godziny.",
       activation: "pasywna",
       puCost: 1,
     },
@@ -31,7 +31,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Zwój zapisania pomniejszego zaklęcia",
       page: 429,
-      text: 'Umożliwia zapisanie na zwoju zdolności Kręgu 1 (typu Wzmocnienie, Pocisk, Natychmiastowe, Translokacja). Z jego użyciem, każdy może użyć zdolności za połowę jej kosztu Energii. Sukces zdolności determinuje się za pomocą Umiejętności Magicznych osoby używającej zwoju. Rzucenie zaklęcia ze zwoju zajmuje ilość tur równą czasowi rzucania zaklęcia oraz liczy się jako typ akcji "użycie przedmiotu".',
+      text: 'Umożliwia zapisanie na zwoju zdolności Kręgu 1 (typu Wzmocnienie, Pocisk, Natychmiastowe, Translokacja). Z jego użyciem, każdy może użyć zdolności za połowę jej kosztu Energii. Sukces zdolności determinuje się za pomocą Umiejętności Magicznych osoby używającej zwoju.\n\nRzucenie zaklęcia ze zwoju zajmuje ilość tur równą czasowi rzucania zaklęcia oraz liczy się jako typ akcji "użycie przedmiotu".',
       activation: "aktywna",
       puCost: 1,
       fields: {

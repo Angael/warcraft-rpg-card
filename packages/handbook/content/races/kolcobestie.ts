@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 630,
       },
     ],
-    text: "### Dzieci Agamaggana\n\nKolcobestie są rasą bardzo wytrwałą. Jako śmiertelni potomkowie Dzikiego Boga Agamaggana, Kolcobestie nieraz stawiały czoła Centaurom i Taurenom w walce o dominację nad Pustkowiami środkowego Kalimdoru. Mimo braku siły czy szybkości odpowiedniej dla swoich oponentów, Kolcobestie nadrabiały to niezłamaną wolą przeżycia i łatwością dostosowania się do trudnych warunków środowiska. Kultura tego ludu jest surowa, nieraz uważana przez inne ludy za prymitywną, jednak Kolcobestie są dumne ze swojego dziedzictwa. Ich osiedla znajdują się pośród wielkich krzewów cierniowych, które [jak wierzą Kolcobestie] wyrosły z krwi ich Boga, by dawać jego dzieciom schronienie przed wszelkimi zagrożeniami.",
+    text: "### Dzieci Agamaggana\n\nKolcobestie są rasą bardzo wytrwałą. Jako śmiertelni potomkowie Dzikiego Boga Agamaggana, Kolcobestie nieraz stawiały czoła Centaurom i Taurenom w walce o dominację nad Pustkowiami środkowego Kalimdoru.\n\nMimo braku siły czy szybkości odpowiedniej dla swoich oponentów, Kolcobestie nadrabiały to niezłamaną wolą przeżycia i łatwością dostosowania się do trudnych warunków środowiska. Kultura tego ludu jest surowa, nieraz uważana przez inne ludy za prymitywną, jednak Kolcobestie są dumne ze swojego dziedzictwa. Ich osiedla znajdują się pośród wielkich krzewów cierniowych, które [jak wierzą Kolcobestie] wyrosły z krwi ich Boga, by dawać jego dzieciom schronienie przed wszelkimi zagrożeniami.",
     fields: {
       Rozmiar: "średni [1,5-1,8 m]",
       Języki: "wspólny",
@@ -84,7 +84,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Kolce",
       page: 47,
-      text: "Kolcobestia może poświęcić 0,5 tury, by wyprowadzić w cel zasięgu 6 j. specjalny strzał podstawowy jednym ze swoich kolców. Strzał zadaje przy trafieniu 1d6+1/20 STA obrażeń. Szansa na trafienie strzału to 60+poziom. Kiedy jesteś trafiony akcją ofensywną, którą możesz „Uniknąć” lub „Parować”, możesz zamiast tego zużyć reakcję, by wystrzelić w istotę atakującą [o ile jest w zasięgu] jeden z Kolców. Akcja wroga i wystrzelenie kolca dzieją się równolegle i w razie trafień efekty obu tych akcji wchodzą w życie.",
+      text: "Kolcobestia może poświęcić 0,5 tury, by wyprowadzić w cel zasięgu 6 j. specjalny strzał podstawowy jednym ze swoich kolców. Strzał zadaje przy trafieniu 1d6+1/20 STA obrażeń. Szansa na trafienie strzału to 60+poziom.\n\nKiedy jesteś trafiony akcją ofensywną, którą możesz „Uniknąć” lub „Parować”, możesz zamiast tego zużyć reakcję, by wystrzelić w istotę atakującą [o ile jest w zasięgu] jeden z Kolców. Akcja wroga i wystrzelenie kolca dzieją się równolegle i w razie trafień efekty obu tych akcji wchodzą w życie.",
     },
   ],
   origins: [],

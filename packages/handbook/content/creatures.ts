@@ -563,7 +563,7 @@ const data: CreaturesFile = {
           kind: "ability",
           name: "Powietrzna Forma",
           page: 198,
-          text: "Duch Powietrza rozmywa swoją fizyczną formę (nie może znajdować się pod powierzchnią cieczy czy w próżni), dając sobie 90% szansy na blok akcji ofensywnych zadających tylko obrażenia fizyczne. Będąc w tej formie prędkość jego ruchów zmienia się w 1/-/-, nie może wykonywać akcji ofensywnych, jednak jego szansa na reakcje rośnie o +20.",
+          text: "Duch Powietrza rozmywa swoją fizyczną formę (nie może znajdować się pod powierzchnią cieczy czy w próżni), dając sobie 90% szansy na blok akcji ofensywnych zadających tylko obrażenia fizyczne.\n\nBędąc w tej formie prędkość jego ruchów zmienia się w 1/-/-, nie może wykonywać akcji ofensywnych, jednak jego szansa na reakcje rośnie o +20.",
         },
         {
           id: "ability:istoty_przywolane:pomniejszy_zywiolak_powietrza_mini_podmuch",
@@ -722,7 +722,7 @@ const data: CreaturesFile = {
           kind: "ability",
           name: "Udawanie Skały",
           page: 199,
-          text: "Pomniejszy Duch Ziemi może udawać Skałę. Dopóki nie wykonuje innych akcji, jego aura możliwa jest do wykrycia jedynie przez osoby posiadające „Wyczucie Aury (3)”, posiadając na tą akcję karę o wartości -20 na sukces wykrycia. Jeśli istota znajduje się w kamienistym środowisku, jego szansa na Ukrycie wzrasta o +20 i dodatkowe +20, jeśli istota się nie porusza.",
+          text: "Pomniejszy Duch Ziemi może udawać Skałę.\n\nDopóki nie wykonuje innych akcji, jego aura możliwa jest do wykrycia jedynie przez osoby posiadające „Wyczucie Aury (3)”, posiadając na tą akcję karę o wartości -20 na sukces wykrycia. Jeśli istota znajduje się w kamienistym środowisku, jego szansa na Ukrycie wzrasta o +20 i dodatkowe +20, jeśli istota się nie porusza.",
         },
         {
           id: "ability:istoty_przywolane:pomniejszy_zywiolak_ziemi_zagrzebanie",
@@ -799,7 +799,7 @@ const data: CreaturesFile = {
           kind: "ability",
           name: "Kałuża",
           page: 200,
-          text: "Żywiołak może zamienić się w kałużę. W tym stanie może przeciskać się przez niewielkie przestrzenie. Obranie go za cel jest trudniejsze o 50 [nie wpływa na zdolności obszarowe]. Akcja ta zajmuje 0,5 tury Żywiołaka lub reakcję Szamana. Żywiołak może przebywać w tym stanie nie dłużej niż 1 minutę [10 tur], a później musi powrócić do swojej formy na okres przynajmniej 30 sekund.",
+          text: "Żywiołak może zamienić się w kałużę. W tym stanie może przeciskać się przez niewielkie przestrzenie. Obranie go za cel jest trudniejsze o 50 [nie wpływa na zdolności obszarowe].\n\nAkcja ta zajmuje 0,5 tury Żywiołaka lub reakcję Szamana. Żywiołak może przebywać w tym stanie nie dłużej niż 1 minutę [10 tur], a później musi powrócić do swojej formy na okres przynajmniej 30 sekund.",
         },
         {
           id: "ability:istoty_przywolane:pomniejszy_zywiolak_wody_zlanie_z_woda",
@@ -813,7 +813,7 @@ const data: CreaturesFile = {
           kind: "ability",
           name: "Pomniejsze Uzdrowienie",
           page: 200,
-          text: "Duszek może użyć części swojej mocy, by wspomóc sojusznika. Może uzdrowić istotę w zasięgu do 3 j. za 1 [[punkt Życia|keyword:zycie]]. Akcja ta ma szansę na sukces równą 50%, zajmuje 0,5 tury, ale nie może być użyte w jednej turze wraz ze strzałem podstawowym. Uzdrowiony sojusznik zyskuje bonus +5 do sukcesu kolejnej akcji lub reakcji, jakiej się podejmie.",
+          text: "Duszek może użyć części swojej mocy, by wspomóc sojusznika. Może uzdrowić istotę w zasięgu do 3 j. za 1 [[punkt Życia|keyword:zycie]].\n\nAkcja ta ma szansę na sukces równą 50%, zajmuje 0,5 tury, ale nie może być użyte w jednej turze wraz ze strzałem podstawowym. Uzdrowiony sojusznik zyskuje bonus +5 do sukcesu kolejnej akcji lub reakcji, jakiej się podejmie.",
         },
       ],
     },
@@ -1593,7 +1593,7 @@ const data: CreaturesFile = {
           kind: "ability",
           name: "Esencja Odrodzenia",
           page: 206,
-          text: "kiedy wartość Życia Ducha Uświęconych Płomieni spada do 0, Duch gaśnie i znika z pola bitwy. Na początku kolejnej tury przywłującego Duch odradza się na swojej poprzedniej pozycji (lub najbliższej wolnej pozycji, jeśli poprzednia jest zajęta), a jego Życie jest ustawione na 16 punktów. Efekt może aktywować się jedynie 1 raz na przywołanie istoty. Po akywacji Esencji Odrodzenia, Duch nie może już użyć podczas obecnego przywołania zdolności „Płomień Odrodzenia”.",
+          text: "kiedy wartość Życia Ducha Uświęconych Płomieni spada do 0, Duch gaśnie i znika z pola bitwy. Na początku kolejnej tury przywłującego Duch odradza się na swojej poprzedniej pozycji (lub najbliższej wolnej pozycji, jeśli poprzednia jest zajęta), a jego Życie jest ustawione na 16 punktów.\n\nEfekt może aktywować się jedynie 1 raz na przywołanie istoty. Po akywacji Esencji Odrodzenia, Duch nie może już użyć podczas obecnego przywołania zdolności „Płomień Odrodzenia”.",
         },
         {
           id: "ability:istoty_przywolane:duch_swietych_plomieni_uzdrawiajacy_plomien",
@@ -1624,7 +1624,7 @@ const data: CreaturesFile = {
           kind: "ability",
           name: "Płomień Odrodzenia",
           page: 206,
-          text: "Duch Świętych Płomieni może przelać energię swojego życiodajnego ognia w cel, który zmarł w ciągu ostatnich 1/2 SPT (przywołującego) minut. Cel powraca do Życia posiadają 33% swojego Maksymalnego Życia, a szansa na sukces jej wszystkich akcji i reakcji na okres kolejnej doby jest zmniejszona o -10. Użycie zdolności wywołuje natychmiastowe odwołanie Ducha, a „Esencja Odrodzenia” nie aktywuje się. Jeśli Duch użył już podczas obecnego przywołania „Esencji Odrodzenia”, nie może użyć tej zdolności.",
+          text: "Duch Świętych Płomieni może przelać energię swojego życiodajnego ognia w cel, który zmarł w ciągu ostatnich 1/2 SPT (przywołującego) minut. Cel powraca do Życia posiadają 33% swojego Maksymalnego Życia, a szansa na sukces jej wszystkich akcji i reakcji na okres kolejnej doby jest zmniejszona o -10.\n\nUżycie zdolności wywołuje natychmiastowe odwołanie Ducha, a „Esencja Odrodzenia” nie aktywuje się. Jeśli Duch użył już podczas obecnego przywołania „Esencji Odrodzenia”, nie może użyć tej zdolności.",
           activation: "aktywna",
           fields: {
             Typ: "natychmiastowe",
@@ -2157,7 +2157,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Uwiedzenie",
-            text: "Demon może uwodzić istoty, które czują pożądanie. Wybrany cel w zasięgu do 12 j. zostaje uwiedziony i musi podążać w stronę Sukkuba. Efekt trwa aż do niego dotrze, do otrzymania przez niego obrażeń lub do upłynięcia 1 minuty. Cel, który podąża za Sukkubem otrzymuje na początku każdej swojej tury [[Spowolnienie|keyword:spowolnienie_x_y]] (1,1). Cel może używać swoich reakcji, by raz na turę spróbować wyrwać się spod wpływu przez test na „Koncentrację”. Można użyć raz na 4 tury.",
+            text: "Demon może uwodzić istoty, które czują pożądanie. Wybrany cel w zasięgu do 12 j. zostaje uwiedziony i musi podążać w stronę Sukkuba. Efekt trwa aż do niego dotrze, do otrzymania przez niego obrażeń lub do upłynięcia 1 minuty.\n\nCel, który podąża za Sukkubem otrzymuje na początku każdej swojej tury [[Spowolnienie|keyword:spowolnienie_x_y]] (1,1). Cel może używać swoich reakcji, by raz na turę spróbować wyrwać się spod wpływu przez test na „Koncentrację”. Można użyć raz na 4 tury.",
             fields: {
               Szansa: "55%",
               "Czas rzucania": "1 tura",
@@ -2330,7 +2330,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Łowca Magów",
-            text: "kiedy staje się celem zaklęcia, znajduje się na trajektorii pocisku lub na polu przyległym do istoty rzucającej zaklęcie, ma 30% szansy na jego pożarcie i zniwelowanie. Jest to akcja reakcji. Pożarcie zaklęcia przywraca Ogarowi Fel 2d4+2 punkty brakującego życia. Można użyć przeciwko zaklęciom natychmiastowym. Rzut w przedziale 01-10 powoduje refundację reakcji i możliwość odbicia zaklęcia w rzucającego (zamiast zjedzenia).",
+            text: "kiedy staje się celem zaklęcia, znajduje się na trajektorii pocisku lub na polu przyległym do istoty rzucającej zaklęcie, ma 30% szansy na jego pożarcie i zniwelowanie. Jest to akcja reakcji. Pożarcie zaklęcia przywraca Ogarowi Fel 2d4+2 punkty brakującego życia.\n\nMożna użyć przeciwko zaklęciom natychmiastowym. Rzut w przedziale 01-10 powoduje refundację reakcji i możliwość odbicia zaklęcia w rzucającego (zamiast zjedzenia).",
             activation: "aktywna",
           },
         ],
@@ -2458,7 +2458,7 @@ const data: CreaturesFile = {
             height: 645,
           },
         ],
-        text: "- Istota posiada +30 bonusu do [[Majsterkowania|skill:majsterkowanie]] (60%). Jeśli test dotyczy inżynierii Legionu, postać może wykonać przerzut bez użycia [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] swego Czarnoksiężnika (nie częściej niż raz na dzień).\nW czasie stawiania Barykad, [[Spostrzegawczość|skill:spostrzegawczosc]] Mo’arga Inżyniera spada o -20.",
+        text: "- Istota posiada +30 bonusu do [[Majsterkowania|skill:majsterkowanie]] (60%). Jeśli test dotyczy inżynierii Legionu, postać może wykonać przerzut bez użycia [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] swego Czarnoksiężnika (nie częściej niż raz na dzień). W czasie stawiania Barykad, [[Spostrzegawczość|skill:spostrzegawczosc]] Mo’arga Inżyniera spada o -20.",
         group: "Pomniejsze Demony",
         size: "średnia",
         stats: {
@@ -2503,7 +2503,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Ufortyfikowanie Pozycji",
-            text: "Mo’arg inżynier może spróbować postawić specjalne fortyfikacje w strategicznej pozycji. Przez 10 minut pracy (czas może być inny, wedle oceny Mistrza Gry), Demon stawia Barykady w liczbie równej 2d4+1. Zdolności można użyć raz na dzień (wyjątkiem jest sytuacja, kiedy Demon sam rozbiera swoje Barykady (około 10 minut pracy), co resetuje ten czas odnowienia.",
+            text: "Mo’arg inżynier może spróbować postawić specjalne fortyfikacje w strategicznej pozycji.\n\nPrzez 10 minut pracy (czas może być inny, wedle oceny Mistrza Gry), Demon stawia Barykady w liczbie równej 2d4+1. Zdolności można użyć raz na dzień (wyjątkiem jest sytuacja, kiedy Demon sam rozbiera swoje Barykady (około 10 minut pracy), co resetuje ten czas odnowienia.",
           },
           {
             name: "Granaty Spaczonego Ognia",
@@ -2575,7 +2575,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Stożek Fel",
-            text: "oba łby Bestii Spaczenia zaczynają zbierać spaczoną magię, co zabiera jej 0,5 tury i jest akcją pewną typu „Inne”. Na początku dwóch następnych tur możesz jako akcję darmową wyzwolić z jednej z paszcz Bestii falę energii Fel, która zada wszystkim istotom w stożku obrażenia o wartości 1d10+2 [Fel]. Jeśli w poprzedniej turze od aktywacji podmuchu Czarnoksiężnik użył zdolności „Zaczerpnięcie Życia”, „Inkantacja do Chaosu” lub „Ośmioramienna Gwiazda Chaosu”, Bestia Spaczenia wykonuje rzut na obrażenia dwukrotnie i wybiera większy wynik. Zdolności „Stożek Fel” można użyć nie częściej niż raz na minutę.",
+            text: "oba łby Bestii Spaczenia zaczynają zbierać spaczoną magię, co zabiera jej 0,5 tury i jest akcją pewną typu „Inne”. Na początku dwóch następnych tur możesz jako akcję darmową wyzwolić z jednej z paszcz Bestii falę energii Fel, która zada wszystkim istotom w stożku obrażenia o wartości 1d10+2 [Fel].\n\nJeśli w poprzedniej turze od aktywacji podmuchu Czarnoksiężnik użył zdolności „Zaczerpnięcie Życia”, „Inkantacja do Chaosu” lub „Ośmioramienna Gwiazda Chaosu”, Bestia Spaczenia wykonuje rzut na obrażenia dwukrotnie i wybiera większy wynik. Zdolności „Stożek Fel” można użyć nie częściej niż raz na minutę.",
           },
         ],
       },
@@ -2654,7 +2654,7 @@ const data: CreaturesFile = {
             height: 550,
           },
         ],
-        text: "- Ta istota jest Impem!\n- Istota lewituje 20 cm nad powierzchnią gruntu. Może lewitować nad wodą, kwasem czy magmą.\n- Zwiększa Życie wszystkich Impów w promieniu 5j. o +3.\nPobiera 1 Energii od Czarnoksiężnika. Imp utrzymuje się 2 kolejne tury. Można użyć raz na turę.",
+        text: "- Ta istota jest Impem!\n- Istota lewituje 20 cm nad powierzchnią gruntu. Może lewitować nad wodą, kwasem czy magmą.\n- Zwiększa Życie wszystkich Impów w promieniu 5j. o +3.",
         group: "Większe Demony",
         size: "duża",
         stats: {
@@ -2687,7 +2687,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Przywołanie Impa",
-            text: "może przywołać na sąsiednim polu 1 Żałosnego Impa [pewna akcja darmowa].",
+            text: "może przywołać na sąsiednim polu 1 Żałosnego Impa [pewna akcja darmowa]. Pobiera 1 Energii od Czarnoksiężnika. Imp utrzymuje się 2 kolejne tury. Można użyć raz na turę.",
           },
           {
             name: "Pocisk Plugawych Mocy",
@@ -2782,7 +2782,7 @@ const data: CreaturesFile = {
             height: 599,
           },
         ],
-        text: "- Istota lewituje do 50 cm nad powierzchnią gruntu.\nMoże lewitować nad wodą, kwasem czy magmą.\n- Warta - Na okres 1 dnia, Czarnoksiężnik może związać Mrocznego Patrzącego z lokacją w której się obecnie znajduje. Demon będzie patrolował obszar w promieniu do 25 jednostek od miejsca związania i atakował wszystkie istoty żywe [poza wskazanymi przez Czarnoksiężnika]. Koszt związania to 1 Kryształ Magiczny. Związanie można przedłużać używają 1 Pyłu Magicznego dziennie.",
+        text: "- Istota lewituje do 50 cm nad powierzchnią gruntu. Może lewitować nad wodą, kwasem czy magmą.\n- Warta - Na okres 1 dnia, Czarnoksiężnik może związać Mrocznego Patrzącego z lokacją w której się obecnie znajduje. Demon będzie patrolował obszar w promieniu do 25 jednostek od miejsca związania i atakował wszystkie istoty żywe [poza wskazanymi przez Czarnoksiężnika]. Koszt związania to 1 Kryształ Magiczny. Związanie można przedłużać używają 1 Pyłu Magicznego dziennie.",
         group: "Większe Demony",
         size: "duża",
         stats: {
@@ -2996,7 +2996,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Tom Magii",
-            text: "Imp może poświęcić 1 godzinę, by zapisać w swoim małym impim tomie magii zdolności aktywne Czarnoksiężnika o wartości 3 PU. Imp może ich używać. Kiedy Imp Magik znajduje się na polu przyległym do swego Pana, Czarnoksiężnik może rzucać te wybrane zdolności aktywne tak, jakby sam je znał. Kiedy istota ponownie używa „Tomu Magii” może wymienić znane zdolności aktywne.",
+            text: "Imp może poświęcić 1 godzinę, by zapisać w swoim małym impim tomie magii zdolności aktywne Czarnoksiężnika o wartości 3 PU. Imp może ich używać.\n\nKiedy Imp Magik znajduje się na polu przyległym do swego Pana, Czarnoksiężnik może rzucać te wybrane zdolności aktywne tak, jakby sam je znał. Kiedy istota ponownie używa „Tomu Magii” może wymienić znane zdolności aktywne.",
           },
         ],
       },
@@ -3016,7 +3016,7 @@ const data: CreaturesFile = {
             height: 450,
           },
         ],
-        text: "- Ta istota jest Impem!\n- Szansa na „Atletykę” i „Majsterkowanie”: +10\nEfektu tego można użyć raz na godzinę.",
+        text: "- Ta istota jest Impem!\n- Szansa na „Atletykę” i „Majsterkowanie”: +10",
         group: "Impy Chowańce",
         size: "średnia",
         stats: {
@@ -3052,7 +3052,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Forma ze Złomu",
-            text: "Imp Złomiarz może stać się jednością ze Złomem. Do początku swojej kolejnej tury, jego [[Pancerz|keyword:pancerz]] wzrasta o 5. Dodatkowo, każdy cel koło niego [rozbłysk], musi zdać test na Koncetrację, inaczej będzie wybierał Impa Złomiarza za optymalny cel ataków do początku kolejnej tury Impa.",
+            text: "Imp Złomiarz może stać się jednością ze Złomem. Do początku swojej kolejnej tury, jego [[Pancerz|keyword:pancerz]] wzrasta o 5. Dodatkowo, każdy cel koło niego [rozbłysk], musi zdać test na Koncetrację, inaczej będzie wybierał Impa Złomiarza za optymalny cel ataków do początku kolejnej tury Impa. Efektu tego można użyć raz na godzinę.",
           },
         ],
       },
@@ -3072,7 +3072,7 @@ const data: CreaturesFile = {
             height: 566,
           },
         ],
-        text: "- Ta istota jest Impem!\n- Istota posiada 2 punkty [[Odporności na Magię|keyword:odpornosc_na_magie]].\n- Szansa na „Przeszukiwanie”: +10\nUżycie zdolności zajmuje 0,5 tury. Zdolności tej można użyć raz na dzień.",
+        text: "- Ta istota jest Impem!\n- Istota posiada 2 punkty [[Odporności na Magię|keyword:odpornosc_na_magie]].\n- Szansa na „Przeszukiwanie”: +10",
         group: "Impy Chowańce",
         size: "mała",
         stats: {
@@ -3112,7 +3112,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Dar Podstępnego",
-            text: "możesz nałożyć na wybrany chętny cel w zwarciu niewidzialność. Magiczne ukrycie trwa 10 minut, a w czasie jego działania, cel zyskuje dodatkowo +10 na sukces testów na „Ukrycie”.",
+            text: "możesz nałożyć na wybrany chętny cel w zwarciu niewidzialność. Magiczne ukrycie trwa 10 minut, a w czasie jego działania, cel zyskuje dodatkowo +10 na sukces testów na „Ukrycie”. Użycie zdolności zajmuje 0,5 tury. Zdolności tej można użyć raz na dzień.",
           },
         ],
       },
@@ -3132,7 +3132,7 @@ const data: CreaturesFile = {
             height: 489,
           },
         ],
-        text: "- Ta istota jest Impem!\nAtaki wycelowane w jego Pana nie zadają mu obrażeń. Jeśli znajduje się w obszarze działania zdolności obszarowej, Imp może uniknąć obrażeń, jeśli zużyje 1 [[punkt Energii|keyword:energia]] Czarnoksiężnika.",
+        text: "- Ta istota jest Impem!",
         group: "Impy Chowańce",
         size: "bardzo mała",
         stats: {
@@ -3175,7 +3175,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Zapewnienie Bezpieczeństwa",
-            text: "jeśli Imp przebywa na swoim Panie, może zasłonić się przed atakami.",
+            text: "jeśli Imp przebywa na swoim Panie, może zasłonić się przed atakami. Ataki wycelowane w jego Pana nie zadają mu obrażeń. Jeśli znajduje się w obszarze działania zdolności obszarowej, Imp może uniknąć obrażeń, jeśli zużyje 1 [[punkt Energii|keyword:energia]] Czarnoksiężnika.",
           },
         ],
       },
@@ -3298,7 +3298,7 @@ const data: CreaturesFile = {
             height: 715,
           },
         ],
-        text: "- Istota jest odporna na „Wyciszenie”.\nMożna użyć raz na turę. Jeden cel nie może być objęty częściej niż raz na godzinę.",
+        text: "- Istota jest odporna na „Wyciszenie”.",
         group: "Pozostałe Demony",
         size: "bardzo duża",
         stats: {
@@ -3331,7 +3331,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Wizje mroku",
-            text: "ogar skupia wszystkie swoje oczy na celu, wywołując w nim okropne wizje.",
+            text: "ogar skupia wszystkie swoje oczy na celu, wywołując w nim okropne wizje. Można użyć raz na turę. Jeden cel nie może być objęty częściej niż raz na godzinę.",
             fields: {
               typ: "natychmiastowe, [[strach|keyword:strach_x]] (20)",
               zasięg: "6",
@@ -3368,7 +3368,7 @@ const data: CreaturesFile = {
             height: 460,
           },
         ],
-        text: "Ruch: 4/-/-\n- Oko może wejść w Magiczne Ukrycie. Na potrzeby przeciwstawnych testów na wykrywanie, jej Ukrycie wynosi: 25+INT Czarnoksiężnika.\n- Oko może lewitować do 20 cm nad ziemią.\n- Oko może swobodnie przemieszczać się po pionowych powierzchniach.\n- Przy przeciwstawnym rzucie na wykrycie Ukrytych celów, oko rzuca dwukrotnie i wybiera lepszy wynik.\nPercepcja Oka jest równa Percepcji Czarnoksiężnika",
+        text: "Ruch: 4/-/-\n\n- Oko może wejść w Magiczne Ukrycie. Na potrzeby przeciwstawnych testów na wykrywanie, jej Ukrycie wynosi: 25+INT Czarnoksiężnika.\n- Oko może lewitować do 20 cm nad ziemią.\n- Oko może swobodnie przemieszczać się po pionowych powierzchniach.\n- Przy przeciwstawnym rzucie na wykrycie Ukrytych celów, oko rzuca dwukrotnie i wybiera lepszy wynik.\n\nPercepcja Oka jest równa Percepcji Czarnoksiężnika",
         group: "Pozostałe Demony",
         size: "średni",
         stats: {
@@ -3548,7 +3548,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Ugryzienie Ohydy",
-            text: "istota wykonuje w cel w zwarciu przepełnione zepsutą magią ugryzienie. Przy trafieniu cel otrzymuje 3d6+2+1/15 INT (Nekrolity) obrażeń [Fel]. Ugryziony cel obejmuje do końca następnej tury Nekrolity plugawa klątwa, która zwiększa zadawane mu obrażenia wszystkich innych przywołanych przez Czarnoksiężnika istot nieumarłych o +1. Jeśli cel zniweczył z sukcesem tą akcję przy pomocy swojej reakcji, otrzymuje on mimo to 50% obrażeń, jednak nie obejmuje go klątwa. Jest to akcja typu „Uderzenie” o czasie rzucania 1 tury, koszcie 8 Energii i szansie równej 80%.",
+            text: "istota wykonuje w cel w zwarciu przepełnione zepsutą magią ugryzienie. Przy trafieniu cel otrzymuje 3d6+2+1/15 INT (Nekrolity) obrażeń [Fel].\n\nUgryziony cel obejmuje do końca następnej tury Nekrolity plugawa klątwa, która zwiększa zadawane mu obrażenia wszystkich innych przywołanych przez Czarnoksiężnika istot nieumarłych o +1. Jeśli cel zniweczył z sukcesem tą akcję przy pomocy swojej reakcji, otrzymuje on mimo to 50% obrażeń, jednak nie obejmuje go klątwa.\n\nJest to akcja typu „Uderzenie” o czasie rzucania 1 tury, koszcie 8 Energii i szansie równej 80%.",
           },
           {
             name: "Oplucie Rozkładem",
@@ -3783,7 +3783,7 @@ const data: CreaturesFile = {
           },
         ],
         group: "Nieumarli",
-        text: "- Przywołujący może wydawać mentalne polecenia dłoni, o ile znajduje się ona w zasięgu 1/20 INT km.\nJeśli ręka oddali się na większą odległość, będzie wykonywać ostatnie wydane polecenia.",
+        text: "- Przywołujący może wydawać mentalne polecenia dłoni, o ile znajduje się ona w zasięgu 1/20 INT km. Jeśli ręka oddali się na większą odległość, będzie wykonywać ostatnie wydane polecenia.",
         size: "mała",
         stats: {
           WS: "25",
@@ -4215,7 +4215,7 @@ const data: CreaturesFile = {
         ],
         group: "Konstrukty",
         text: "- Kiedy ataki podstawowe tej istoty zostaną zniweczone przy pomocy „Parady” lub „Bloku”, cel i tak otrzymuje połowę wartości obrażeń.\n- Golem posiada efekty wszystkich Totemów, z których został stworzony.",
-        size: "bardzo\nduża",
+        size: "bardzo duża",
         stats: {
           WS: "40",
           BS: "30",
@@ -4499,7 +4499,7 @@ const data: CreaturesFile = {
           },
         ],
         group: "Konstrukty",
-        text: "- Odporność na [[Spętanie|keyword:spetanie]] i [[Spowolnienie|keyword:spowolnienie_x_y]].\n- Pełny bak - Istota nie posiada Kondycji. Może wykonać jednak akcję „Szarża” oraz „Bieg” nie częściej niż raz na 2 tury.\nPrzeróbka już istniejącego Mecha wymaga 1 Kryształu Magicznego, 3h czasu, oraz zużywa 3x Żelaza (zwiększenie)/dostarcza 2x Żelaza (zmniejszenie).\nZdolności aktywne (można korzystać wyłącznie podczas pilotowania!):",
+        text: "- Odporność na [[Spętanie|keyword:spetanie]] i [[Spowolnienie|keyword:spowolnienie_x_y]].\n- Pełny bak - Istota nie posiada Kondycji. Może wykonać jednak akcję „Szarża” oraz „Bieg” nie częściej niż raz na 2 tury.\n\nZdolności aktywne (można korzystać wyłącznie podczas pilotowania!):",
         size: "duża",
         stats: {
           WS: "40",
@@ -4530,7 +4530,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Rozbudowa",
-            text: "możesz dostosować wielkość Mecha skonstruować go o 1 rozmiar mniejszego lub większego, wykorzystując o 3x żelaza mniej/więcej.",
+            text: "możesz dostosować wielkość Mecha skonstruować go o 1 rozmiar mniejszego lub większego, wykorzystując o 3x żelaza mniej/więcej. Przeróbka już istniejącego Mecha wymaga 1 Kryształu Magicznego, 3h czasu, oraz zużywa 3x Żelaza (zwiększenie)/dostarcza 2x Żelaza (zmniejszenie).",
           },
           {
             name: "Dezaktywacja",
@@ -4546,7 +4546,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Chwytak",
-            text: "przy kolejnym ataku podstawowym, Mech zada obrażenia [[prawdziwe|keyword:prawdziwe]] oraz spróbuje pochwycić cel, o ile jest średni lub mniejszy. Wówczas, cel nie może wykonywać żadnych akcji oraz reakcji, poza próbą wydostania się (test na „Atletykę”, 0,5 tury). W przypadku celów większych niż średni, cel może wykonywać akcje normalnie, poza akcjami typu „Ruch” oraz „Unik” do momentu uwolnienia. Gdy Mech trzyma istotę, nie może wykonywać ataków podstawowych, a gdy trzyma istotę większą niż średnia, nie może również wykonywać akcji typu „Ruch”. Istota może być trzymana maksymalnie 2 tury. Celowe zwolnienie uchwytu trwa 0,5 tury Mecha. Można użyć raz na godzinę na cel.",
+            text: "przy kolejnym ataku podstawowym, Mech zada obrażenia [[prawdziwe|keyword:prawdziwe]] oraz spróbuje pochwycić cel, o ile jest średni lub mniejszy. Wówczas, cel nie może wykonywać żadnych akcji oraz reakcji, poza próbą wydostania się (test na „Atletykę”, 0,5 tury). W przypadku celów większych niż średni, cel może wykonywać akcje normalnie, poza akcjami typu „Ruch” oraz „Unik” do momentu uwolnienia.\n\nGdy Mech trzyma istotę, nie może wykonywać ataków podstawowych, a gdy trzyma istotę większą niż średnia, nie może również wykonywać akcji typu „Ruch”. Istota może być trzymana maksymalnie 2 tury.\n\nCelowe zwolnienie uchwytu trwa 0,5 tury Mecha. Można użyć raz na godzinę na cel.",
             fields: {
               Typ: "wzmocnienie ataku, Czas rzucania: 0,5 tury, Szansa: pewne",
             },
@@ -4630,11 +4630,11 @@ const data: CreaturesFile = {
           },
           {
             name: "Magia ożywionego pancerza",
-            text: "zbroja może czerpać korzyści z efektów pasywnych zapewnianych przez poszczególne elementy pancerza (głowa, tułów, ręce, nogi), jak również do tych z używanej przez nią broni i/lub tarczy. Zbroja czerpie również bonusy z zapewnianych przez nie Cech – za każde 5 punktów zapewniane przez ekwipunek, zyskuje następujący bonus:\n- STR - +1 Życia, +1 Kondycji, +1 do szansy na „Paradę”.\n- AGY - +2 do szansy na „Unik” i „Paradę”, +3 do szansy na „Ukrycie”;\n- STA - +0,5 Pancerza;\n- INT - +4 szansy na sukces ataku podstawowego;\n- SPT - +3 Życia;\n- PER - +2% szansy na trafienie krytyczne, +3 do szansy na „Spostrzegawczość”;\n- CHA - +3 szansy na „Wytrzymałość” i „Koncentrację”.\nBonusy do Cech sumują się również z bazowymi Cechami Ożywionej Zbroi w celu wyliczania szansy na ewentualne umiejętności podstawowe – Zbroja może wykonywać jedynie umiejętności podstawowe opierające się na STR, AGY i STA.",
+            text: "zbroja może czerpać korzyści z efektów pasywnych zapewnianych przez poszczególne elementy pancerza (głowa, tułów, ręce, nogi), jak również do tych z używanej przez nią broni i/lub tarczy.\n\nZbroja czerpie również bonusy z zapewnianych przez nie Cech – za każde 5 punktów zapewniane przez ekwipunek, zyskuje następujący bonus:\n- STR - +1 Życia, +1 Kondycji, +1 do szansy na „Paradę”.\n- AGY - +2 do szansy na „Unik” i „Paradę”, +3 do szansy na „Ukrycie”;\n- STA - +0,5 Pancerza;\n- INT - +4 szansy na sukces ataku podstawowego;\n- SPT - +3 Życia;\n- PER - +2% szansy na trafienie krytyczne, +3 do szansy na „Spostrzegawczość”;\n- CHA - +3 szansy na „Wytrzymałość” i „Koncentrację”.\n\nBonusy do Cech sumują się również z bazowymi Cechami Ożywionej Zbroi w celu wyliczania szansy na ewentualne umiejętności podstawowe – Zbroja może wykonywać jedynie umiejętności podstawowe opierające się na STR, AGY i STA.",
           },
           {
             name: "Ożywienie Zbroi",
-            text: "ożywienie Zbroi wymaga 4 elementów Pancerza (głowa, tułów, ręce, nogi), jak również 1 Kryształu Magicznego, 1 godziny czasu i 4 maksymalnej Energii Maga (Energia wraca do normy gdy Zbroja ginie). Wymiana pojedynczego elementu pancerza na inny lub ponowne ożywienie wcześniej zniszczonej Ożywionej Zbroi (spadek Życia zbroi do <=0) wymaga jedynie 10 minut i 1 j. Pyłu Magicznego.",
+            text: "ożywienie Zbroi wymaga 4 elementów Pancerza (głowa, tułów, ręce, nogi), jak również 1 Kryształu Magicznego, 1 godziny czasu i 4 maksymalnej Energii Maga (Energia wraca do normy gdy Zbroja ginie).\n\nWymiana pojedynczego elementu pancerza na inny lub ponowne ożywienie wcześniej zniszczonej Ożywionej Zbroi (spadek Życia zbroi do <=0) wymaga jedynie 10 minut i 1 j. Pyłu Magicznego.",
           },
         ],
       },
@@ -4719,7 +4719,7 @@ const data: CreaturesFile = {
           },
         ],
         group: "Konstrukty",
-        text: "- Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.\nWypuszczenie 1 przedmiotu z luku jest akcją typu „inne”, o koszcie rzucania 0,5 tury Żyrokoptera, z szansą „Majsterkowanie+20” pilota, do użycia 1 raz na turę.",
+        text: "- Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.",
         size: "duży",
         stats: {
           Życie: "35 [rozmiar duży]",
@@ -4742,15 +4742,15 @@ const data: CreaturesFile = {
           },
           {
             name: "Lot",
-            text: "Żyrokopter ma zdolność do lotu. Jeśli nie jest w trakcie lotu, pierwszą akcją Żyrokoptera jaką musi wykonać jest podniesienie się do lotu (akcja „Ruch” w górę). Akcja „Bieg” nie zabiera kondycji, ale wymaga zdania testu na „Jeździectwo” lub „Majsterkowanie” – w przypadku porażki, Żyrokopter wykonuje standardowe 2 akcje „Ruch” i otrzymuje 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]].",
+            text: "Żyrokopter ma zdolność do lotu.\n\nJeśli nie jest w trakcie lotu, pierwszą akcją Żyrokoptera jaką musi wykonać jest podniesienie się do lotu (akcja „Ruch” w górę). Akcja „Bieg” nie zabiera kondycji, ale wymaga zdania testu na „Jeździectwo” lub „Majsterkowanie” – w przypadku porażki, Żyrokopter wykonuje standardowe 2 akcje „Ruch” i otrzymuje 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]].",
           },
           {
             name: "Dezaktywacja",
-            text: "po pokonaniu Żyrokopter zostaje zdezelowany. Jeśli jest w trakcie lotu, w swojej turze zaczyna spadać z prędkością 15 j. na turę. Można naprawić jego uszkodzenia i aktywować go poprzez użycie 2x żelaza, 1 punktu przygotowania oraz 4 godzin pracy. Jeśli otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.",
+            text: "po pokonaniu Żyrokopter zostaje zdezelowany. Jeśli jest w trakcie lotu, w swojej turze zaczyna spadać z prędkością 15 j. na turę.\n\nMożna naprawić jego uszkodzenia i aktywować go poprzez użycie 2x żelaza, 1 punktu przygotowania oraz 4 godzin pracy. Jeśli otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.",
           },
           {
             name: "Bombardowanie",
-            text: "możesz przechowywać w luku Żyrokoptera ładunki do łącznej masy 10 j.",
+            text: "możesz przechowywać w luku Żyrokoptera ładunki do łącznej masy 10 j. Wypuszczenie 1 przedmiotu z luku jest akcją typu „inne”, o koszcie rzucania 0,5 tury Żyrokoptera, z szansą „Majsterkowanie+20” pilota, do użycia 1 raz na turę.",
           },
         ],
       },
@@ -4771,7 +4771,7 @@ const data: CreaturesFile = {
           },
         ],
         group: "Konstrukty",
-        text: "- Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.\nCzołg nie wykonuje ataków podstawowych poza „Szarżą”, która po zdaniu testu zadaje 2d6+2 obrażeń [[prawdziwych|keyword:prawdziwe]]. Istoty duże lub mniejsze mogą wyłącznie wykonać „Unik” by zniweczyć taką szarżę.\nNiepowodzenie w teście przy obu akcjach powoduje zamiast wybranej akcji, dwukrotną akcję „Ruch”.",
+        text: "- Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.",
         size: "bardzo duży",
         stats: {
           Życie: "75 [rozmiar bardzo duży]",
@@ -4807,7 +4807,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Rozpęd",
-            text: "Akcja „Bieg” i „Szarża” czołgu wymaga zdania testu na „Jeździectwo” lub „Majsterkowanie”.",
+            text: "Akcja „Bieg” i „Szarża” czołgu wymaga zdania testu na „Jeździectwo” lub „Majsterkowanie”. Czołg nie wykonuje ataków podstawowych poza „Szarżą”, która po zdaniu testu zadaje 2d6+2 obrażeń [[prawdziwych|keyword:prawdziwe]]. Istoty duże lub mniejsze mogą wyłącznie wykonać „Unik” by zniweczyć taką szarżę. Niepowodzenie w teście przy obu akcjach powoduje zamiast wybranej akcji, dwukrotną akcję „Ruch”.",
           },
         ],
       },
@@ -4941,7 +4941,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Przerażający Jazgot",
-            text: "każdy kto usłyszał syrenę Grabieżcy Spaczenia, i jakimś cudem uszedł z życiem, zapamięta ją już do końca swoich dni. Grabieżca wydaje okropny, metaliczny ryk, wywołując test na [[Strach|keyword:strach_x]] wszystkich wrogich istot w zasięgu 7 j. Po zakończeniu efektu Strachu, istoty otrzymują karę -15 do swoich akcji w swojej kolejnej turze. Można użyć raz na godzinę.",
+            text: "każdy kto usłyszał syrenę Grabieżcy Spaczenia, i jakimś cudem uszedł z życiem, zapamięta ją już do końca swoich dni.\n\nGrabieżca wydaje okropny, metaliczny ryk, wywołując test na [[Strach|keyword:strach_x]] wszystkich wrogich istot w zasięgu 7 j. Po zakończeniu efektu Strachu, istoty otrzymują karę -15 do swoich akcji w swojej kolejnej turze. Można użyć raz na godzinę.",
             activation: "aktywna",
             fields: {
               Typ: "natychmiastowe, [[strach|keyword:strach_x]] (10)",
@@ -4979,7 +4979,7 @@ const data: CreaturesFile = {
           },
         ],
         group: "Konstrukty",
-        text: "- Odporność na [[Spętanie|keyword:spetanie]]. [[Spowolnienie|keyword:spowolnienie_x_y]] i [[Uśpienie|keyword:uspienie_x]].\nMoże wykonywać akcję „Szarża” i „Bieg” kosztem 3 Życia.\nJeśli golem zostanie dezaktywowany, Kula znika.\nŻycia (golema);",
+        text: "- Odporność na [[Spętanie|keyword:spetanie]], [[Spowolnienie|keyword:spowolnienie_x_y]] i [[Uśpienie|keyword:uspienie_x]].",
         size: "duża",
         stats: {
           WS: "40",
@@ -5010,11 +5010,11 @@ const data: CreaturesFile = {
           },
           {
             name: "Krwawa Szarża",
-            text: "Istota nie posiada Kondycji.",
+            text: "Istota nie posiada Kondycji. Może wykonywać akcję „Szarża” i „Bieg” kosztem 3 Życia.",
           },
           {
             name: "Koncentrat Życia",
-            text: "Krwawy Golem może liczyć się zarówno jako konstrukt, jak i jednostka organiczna. Jeśli „Kula Krwi” jest użyta w celu zbudowania golema, zostaje ona umieszczona w golemie [dalej można z niej korzystać] a Golem otrzymuje dodatkowe Życie o wartości połowy Życia Kuli oraz +5 do szans na akcje ofensywne.",
+            text: "Krwawy Golem może liczyć się zarówno jako konstrukt, jak i jednostka organiczna. Jeśli „Kula Krwi” jest użyta w celu zbudowania golema, zostaje ona umieszczona w golemie [dalej można z niej korzystać] a Golem otrzymuje dodatkowe Życie o wartości połowy Życia Kuli oraz +5 do szans na akcje ofensywne. Jeśli golem zostanie dezaktywowany, Kula znika.",
           },
           {
             name: "Nasycenie",
@@ -5022,7 +5022,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Dezaktywacja",
-            text: "po pokonaniu Golem zostaje dezaktywowany i przestaje liczyć się jak jednostka organiczna. Można naprawić jego uszkodzenia i aktywować go zużywając materiały o wartości 1 złotej monety i 3 litrów krwi. Jeśli Golem otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.",
+            text: "po pokonaniu Golem zostaje dezaktywowany i przestaje liczyć się jak jednostka organiczna.\n\nMożna naprawić jego uszkodzenia i aktywować go zużywając materiały o wartości 1 złotej monety i 3 litrów krwi. Jeśli Golem otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.",
           },
           {
             name: "Karmazynowy wystrzał",
@@ -5447,7 +5447,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Pochłonianie i Ewolucja",
-            text: "Szlam może wchłonąć nieprzytomny lub martwy cel. Musi znajdować się przy nim i wykonać akcję pewną typu „Inne” o czasie 0,5 tury, żeby wchłonąć cel. Nieprzytomny cel otrzymuje 10 obrażeń [[prawdziwych|keyword:prawdziwe]] na turę i zostaje uwolniony dopiero, kiedy Koszmarny Szlam zostanie zniszczony. Kiedy szlam wchłania martwy cel, który nie zdążył się rozłożyć lub nieprzytomny cel umiera w jego wnętrzu, generuje to 1 PE dla Mrocznego Szamana [maksymalnie 4 PE na godzinę; cel musiał być istotą żyjącą]. Jeśli cel wykonał atak podstawowy, który pozbawił celu przytomność, może pochłonąć go jako akcję darmową w tej turze. Koszmarny Szlam może pochłaniać jedynie istoty średnie lub mniejsze.",
+            text: "Szlam może wchłonąć nieprzytomny lub martwy cel. Musi znajdować się przy nim i wykonać akcję pewną typu „Inne” o czasie 0,5 tury, żeby wchłonąć cel. Nieprzytomny cel otrzymuje 10 obrażeń [[prawdziwych|keyword:prawdziwe]] na turę i zostaje uwolniony dopiero, kiedy Koszmarny Szlam zostanie zniszczony.\n\nKiedy szlam wchłania martwy cel, który nie zdążył się rozłożyć lub nieprzytomny cel umiera w jego wnętrzu, generuje to 1 PE dla Mrocznego Szamana [maksymalnie 4 PE na godzinę; cel musiał być istotą żyjącą]. Jeśli cel wykonał atak podstawowy, który pozbawił celu przytomność, może pochłonąć go jako akcję darmową w tej turze.\n\nKoszmarny Szlam może pochłaniać jedynie istoty średnie lub mniejsze.",
           },
           {
             name: "Galaretowata forma",
@@ -5848,12 +5848,12 @@ const data: CreaturesFile = {
           },
           {
             name: "Istota potrafi latać",
-            text: "Istota potrafi latać. Zasięg lotu jest tożsamy z zasięgiem ruchu. Podniebnego Węża można dosiadać, o ile kierujący posiada umiejętność podstawową „Jeździectwo (5)”. Podniebny Wąż może udźwignąć istoty o łącznej wadze ok. 250 kg. Ani Wąż, ani jeźdźcy nie mogą wykonywać akcji ofensywnych w czasie lotu. Prędkość lotu poza walką wynosi ok. 40 km/h.",
+            text: "Istota potrafi latać. Zasięg lotu jest tożsamy z zasięgiem ruchu. Podniebnego Węża można dosiadać, o ile kierujący posiada umiejętność podstawową „Jeździectwo (5)”.\n\nPodniebny Wąż może udźwignąć istoty o łącznej wadze ok. 250 kg. Ani Wąż, ani jeźdźcy nie mogą wykonywać akcji ofensywnych w czasie lotu. Prędkość lotu poza walką wynosi ok. 40 km/h.",
             activation: "pasywna",
           },
           {
             name: "Pikowanie z niebios",
-            text: "Podniebny Wąż wylatuje wysoko w powietrze nie generując Ataków Okazji, przez co nie może być celem żadnych akcji w walce. Na początku swojej następnej tury, ląduje w wybranym miejscu w zasięgu, zadając obrażenia, lub zapewniając osłonę w rozbłysku (Podniebny Wąż wybiera podczas lądowania). Podniebny Wąż będzie preferował lądować na miejscach niezajętych przez inne istoty, jeśli nie będzie to możliwe, zadaje 2d4 obrażeń [[prawdziwych|keyword:prawdziwe]] istotom pod nim, oraz odrzuca je na najbliższe wolne pola. Zdolności można użyć raz na godzinę.",
+            text: "Podniebny Wąż wylatuje wysoko w powietrze nie generując Ataków Okazji, przez co nie może być celem żadnych akcji w walce. Na początku swojej następnej tury, ląduje w wybranym miejscu w zasięgu, zadając obrażenia, lub zapewniając osłonę w rozbłysku (Podniebny Wąż wybiera podczas lądowania). Podniebny Wąż będzie preferował lądować na miejscach niezajętych przez inne istoty, jeśli nie będzie to możliwe, zadaje 2d4 obrażeń [[prawdziwych|keyword:prawdziwe]] istotom pod nim, oraz odrzuca je na najbliższe wolne pola.\n\nZdolności można użyć raz na godzinę.",
             activation: "aktywna",
             fields: {
               Typ: "translokacja, pocisk, rozbłysk",
@@ -6716,7 +6716,7 @@ const data: CreaturesFile = {
             height: 564,
           },
         ],
-        text: "Efekty pasywne i aktywne: Obrażenia „Szarży” zmieniają się na 1d12+1/10 SPT. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Paladyna\n3: Zwiększa Odwagę Mnicha o 10.\n5: 2 wybrane zdolności 1-wszego Kręgu Paladyna, +1 Energii\n7: Świetlista Ochrona (aktywna): Jeśli sojusznik w promieniu do 4j. od Manifestacji zostaje objęta celem pocisku lub strzału, Manifestacja może przekierować na siebie atak. Akcji tej można użyć raz na turę. Nie zużywa puli akcji reakcji Manfestacji.\n9: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n11: Wybierz 1 z poniższych: Determinacja (pasywna): kiedy Manifestacja otrzymuje obrażenia, Mnich regeneruje 1 punkt Życia i Energii. Efekt może aktywować się maksymalnie 2 razy na turę. Płaszcz Światłości (pasywna): Manifestacja i wszyscy sojusznicy w promieniu do 4j. od Manifestacji otrzymują tylko połowę obrażeń od zdolności obszarowych. [obrażenia odliczane już po redukcji przez Pancerz i Odproność na Magię].\n13: 2 wybrane zdolności 2-giego Kręgu Paladyna\n15: Wybierz 1 z poniższych: Taran Światłości (pasywna): obrażenia Szarży rosną o kolejne 1d10 obrażeń, ale koszt Kondycji tej akcji rośnie o 1. Opoka Światła (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur Pancerz Mnicha rośnie o wartość Pancerza Manifestacji, a obrażenia od ataków podst. Mnicha rosną o 1d4+1/20 SPT. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n19: 2 wybrane zdolności 1-wszego Kręgu Paladyna, 2 wybrane zdolności 2-giego Kręgu Paladyna\n21: +1 Odporności na Magię\n23: Wybierz 1 z poniższych: Światło Serca (pasywna): zwiększa skuteczność zdolności leczących wyprowadzanych przez Manifestację. Wartość przywracanych przez nie punktów Życia rośnie o 2, a szansa na ich sukces rośnie o 10. Stożek Oczyszczenia (aktywna): wystrzeliwujesz promień światła, które zadaje wszystkim wrogom w stożku d10+1/15 SPT obrażeń przebijających. Sojusznicy w stożku zostają oczyszczeni ze wszystkich neagtywnych efektów, którymi są objęci. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +1 Pancerza (Manifestacji), +2 Życia Mnicha",
+        text: "Efekty pasywne i aktywne:\n\nObrażenia „Szarży” zmieniają się na 1d12+1/10 SPT. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.",
         stats: {
           "Szansa na trafienie (atak podstawowy)": "SPT + MBB",
           "Obrażenia (atak podstawowy)": "1d6+1/20 SPT",
@@ -6749,7 +6749,7 @@ const data: CreaturesFile = {
             height: 495,
           },
         ],
-        text: "Efekty pasywne i aktywne: Manifestacja może oddalić się maksymalnie 7+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 1 zdolność 1-wszego Kręgu Szamana, 1 zdolność 1-wszego Kręgu Paladyna\n3: Maskowanie (aktywna) – jeśli w promieniu 4 j. od Manifestacji nie ma żadnego wroga, może ona wejść [za koszt 1 Punktu Energii] w magiczne Ukrycie. Istoty z „Wykryciem Aury (3)” automatycznie wykrywają zamaskowaną Manifestację. Jest to akcja darmowa.\n5: 1 wybrana zdolność 1-wszego Kręgu Paladyna, 1 wybrana zdolność 2-giego Kręgu Szamana, 1 wybrana darmowa (nie wymagająca kosztu PU) zdolność z Księgi Szamana (musisz spełniać wymagania)\n7: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n9: Jeśli Manifestacja trafiła atakiem podstawowym w swojej turze (nawet jeśli został on zniweczony „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 15.\n11: Wybierz 1 z poniższych: Tarcza Błyskawic (aktywna): Manifestacja otacza się osłoną o wartości 1d6+1/10 SPT do końca kolejnej tury Mnicha. W momencie zniszczenia lub upłynięcia czasu działania tarcza uwalnia z siebie rozbłysk mocy błyskawic – natychmiastowe obrażenia prawdziwe o wartości 1d6. Można użyć raz na godzinę jako darmowej akcji pewnej o koszcie 3 Energii. Prędkość Błyskawicy (aktywna): kolejna „Szarża” Manifestacji spowoduje teleportację do celu i będzie niemożliwa do „Uniknięcia” lub „Parady”. Koszt Energii tej akcji wynosi 3, a szansa na sukces jest pewna (jednak nadal odbywa się rzut na sukces szarży). Jest to akcja darmowa.\n13: 1 wybrana zdolności 2-giego Kręgu Paladyna, 1 wybrana zdolności 2-giego Kręgu Szamana\n15: Aura Męstwa (pasywna): wszyscy sojusznicy w promieniu 4 j. od Manifestacji, jak również sama Manifestacją, stają się odporni na efekty Strachu.\n17: Jeśli Manifestacja trafiła w swojej turze dwoma atakami podstawowymi (nawet jeśli zostały one zniweczone „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 30.\n19: Wybierz 1 z poniższych: +1 Odporności na magię; Opoka Błyskawic (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur obrażenia twoich ataków podstawowych rosną o 1d6+1/20 SPT. Dodatkowo w tym czasie stajesz się odporny na efekty kontroli tłumu. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n21: +1 Pancerza (Manifestacji), +1 Życia Mnicha\n23: Wybierz 1 z poniższych: Manifestacja otrzymuje zdolność „Zamieć” Maga – modyfikator obrażeń zdolności zmienia się z Inteligencji (INT) na Ducha (SPT); Manifestacja otrzymuje zdolność „Grad Pięści” Mnicha\n25: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n\n* Kiedy Manifestacja może wybrać zdolności Szamana, nie może wybierać zdolności z Księgi Harmonii, a jedynie 4 Ksiąg Żywiołów: Powietrza, Wody, Ognia lub Ziemi.",
+        text: "Efekty pasywne i aktywne:\n\nManifestacja może oddalić się maksymalnie 7+1/5 SPT jednostek od Mnicha.",
         stats: {
           "Szansa na trafienie (atak podstawowy)": "SPT + MBB",
           "Obrażenia (atak podstawowy)": "1d8+1/15 SPT",
@@ -6780,7 +6780,7 @@ const data: CreaturesFile = {
             height: 600,
           },
         ],
-        text: "Efekty pasywne i aktywne: Przeliczniki obrażeń zdolności wymagające Inteligencji nie korzystają ze statystyki Mnicha, a Duchowego Smoka. Bazowa Inteligencja Manifestacji wynosi 30. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Maga\n3: +2 Energii Mnicha, +1 Życia Mnicha\n5: 2 wybrane zdolności 1-wszego Kręgu Maga, +1 Energii\n7: Aura Ochrony przed Magią (pasywna): wszyscy sojusznicy w promieniu do 4 j. od Manifestacji zyskują +1 Odporności na magię. Efekt obejmuje również Manifestację.\n9: +10 Inteligencji (Manifestacji), +2 Energii Mnicha\n11: Wybierz 1 z poniższych: Wzmocnione Pociski (aktywna) – gdy rzuciłeś z sukcesem Lodowy Pocisk lub Kulę Ognia, możesz dopłacić 1 Energii, by zwiększyć zadane obrażenia o 1d4. Decyzja podejmowana przed akcjami reakcji celu. Aura Chłodu (pasywna): wszyscy wrogowie w promieniu do 4j. od Manifestacji otrzymują spowolnienie [1,1] w momencie wejścia w aurę, a także na początku każdej tury rozpoczętej w jej obszarze.\n13: 2 wybrane zdolności 2-giego Kręgu Maga\n15: Wybierz 1 z poniższych: Eteryczny Byt (pasywna): kiedy Manifestacja wykonuje akcję „Unik” rzucasz dwie kostki i wybierasz korzystniejszy wynik. Opoka Jadeitowego Płomienia (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur regeneracja Energii Mnicha na początku tury jest zwiększona o 2. Wszystkie wrogie istoty na obszarze rozbłysku wokół Ciebie muszą zdać darmowy test na „Unik” – jeśli nie zdadzą, otrzymają 1d4 prawdziwych obrażeń. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +10 Inteligencji (Manifestacji), +1 Pancerza (Manifestacji)\n19: 1 wybrana zdolność 1-wszego Kręgu Maga, 1 wybrana zdolność 2-giego Kręgu Maga\n21: Jeśli Manifestacja zada 1 zdolnością więcej niż 15 obrażeń, regenerujesz 2 punkty Energii.\n23: Wybierz 1 z poniższych: Mądrość Smoka (pasywna): Manifestacja i Mnich stają się permamentnie odporni na efekt „Wyciszenie”. Oddech Smoka (aktywna): wystrzeliwujesz promień magii, które zadaje wszystkim wrogom w stożku 1d10+5 obrażeń prawdziwych i odrzuca ich o 1d4+1 jednostek do tyłu względem Manifestacji. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +10 Inteligencji (Manifestacji), +2 Energii Mnicha",
+        text: "Efekty pasywne i aktywne:\n\nPrzeliczniki obrażeń zdolności wymagające Inteligencji nie korzystają ze statystyki Mnicha, a Duchowego Smoka. Bazowa Inteligencja Manifestacji wynosi 30. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.",
         stats: {
           "Szansa na trafienie (atak podstawowy)": "SPT + MBB - 10",
           "Obrażenia (atak podstawowy)": "1d6+1/20 SPT",
@@ -7291,7 +7291,7 @@ const data: CreaturesFile = {
         ],
         group: "1. Nieumarli poziomu pospolitego",
         size: "średnia",
-        text: "Sztuka Przetrwania (2) [34%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] [3], Wyczucie Aury (1) [32%]\nNiewidzialność – Cień może stać się magicznie niewidzialny. Akcja ta zajmuje 0,5 tury [musi wykonać rzut na [[Ukrycie|skill:ukrycie]] + 10], Oczy Pana Umarłych – istota, która przywołała Cienia może połączyć się z jego jaźnią. Widzi ona jego oczami i może wykonywać nim ruchy. Połączenie może być utrzymane na odległość do 10 kilometrów. Kiedy Nekromanta kieruje bezpośrednio Cieniem, nie może robić innych czynności. Cień rozumie proste polecenia, a jeśli natrafi na swój cel, może sam telepatycznie informować mistrza.",
+        text: "Sztuka Przetrwania (2) [34%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] [3], Wyczucie Aury (1) [32%]\nNiewidzialność – Cień może stać się magicznie niewidzialny. Akcja ta zajmuje 0,5 tury [musi wykonać rzut na [[Ukrycie|skill:ukrycie]] + 10], Oczy Pana Umarłych – istota, która przywołała Cienia może połączyć się z jego jaźnią. Widzi ona jego oczami i może wykonywać nim ruchy. Połączenie może być utrzymane na odległość do 10 kilometrów.\n\nKiedy Nekromanta kieruje bezpośrednio Cieniem, nie może robić innych czynności. Cień rozumie proste polecenia, a jeśli natrafi na swój cel, może sam telepatycznie informować mistrza.",
         stats: {
           WS: "20",
           BS: "15",
@@ -7621,7 +7621,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Tornado Kości",
-            text: "Kościany Golem może zadać sobie 4 punkty obrazeń [[prawdziwych|keyword:prawdziwe]] i stworzyć z części kości wir wokół siebie. Każda istota na obszarze rozbłysku wokół Golema otrzymuje 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]] na koniec tury Golema, a Golem zyskuje 15% szansy na blok. Tornado utrzumuje się przez 3 tury i przemieszcza się wraz z Golemem. Można użyć raz na 10 tur.",
+            text: "Kościany Golem może zadać sobie 4 punkty obrazeń [[prawdziwych|keyword:prawdziwe]] i stworzyć z części kości wir wokół siebie. Każda istota na obszarze rozbłysku wokół Golema otrzymuje 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]] na koniec tury Golema, a Golem zyskuje 15% szansy na blok.\n\nTornado utrzumuje się przez 3 tury i przemieszcza się wraz z Golemem. Można użyć raz na 10 tur.",
             fields: {
               Szansa: "pewne, Czas rzucania: 0,5 tury",
             },
@@ -7769,7 +7769,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Pochłonięcie (pocisk)",
-            text: "Abominacja może spróbować pochwycić istotę średnią lub mniejszą przy pomocy swoich jelit i zamknąć ją w klatce ze swoich żeber i mięsa. Można użyć na istocie w zasięgu do 3 j. od Abominacji. Będąc w brzuchu Abominacji, istota pochwycona może próbować uwolnić się z więzów jelit rzucając test na [[Atletykę|skill:atletyka]] (z karą -10) za swoje 0,5 tury. Kiedy istota jest pochwycona przez jelita, nie może wykonywać innych akcji poza mówieniem. Abominacja może użyć tej zdolności nie cześciej niż raz na godzinę (licząc od momentu uwolnienia pochwyconej istoty). Abominacja może wypluć pochwyconą istotą [0,5 tury, „Inne”, pewne]. Istota w środku abominacji nie może być w czasie walki celem akcji.",
+            text: "Abominacja może spróbować pochwycić istotę średnią lub mniejszą przy pomocy swoich jelit i zamknąć ją w klatce ze swoich żeber i mięsa. Można użyć na istocie w zasięgu do 3 j. od Abominacji.\n\nBędąc w brzuchu Abominacji, istota pochwycona może próbować uwolnić się z więzów jelit rzucając test na [[Atletykę|skill:atletyka]] (z karą -10) za swoje 0,5 tury. Kiedy istota jest pochwycona przez jelita, nie może wykonywać innych akcji poza mówieniem.\n\nAbominacja może użyć tej zdolności nie cześciej niż raz na godzinę (licząc od momentu uwolnienia pochwyconej istoty). Abominacja może wypluć pochwyconą istotą [0,5 tury, „Inne”, pewne]. Istota w środku abominacji nie może być w czasie walki celem akcji.",
             fields: {
               "Czas rzucania": "1 tura",
               Szansa: "80%",
@@ -7796,7 +7796,7 @@ const data: CreaturesFile = {
         ],
         group: "3. Nieumarli poziomu rycerskiego",
         size: "bardzo duża",
-        text: "[[Parada|skill:parada]] (1), [[Koncentracja|skill:koncentracja]] (2), Sztuka Przetrwania (1) [64%]\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]\n- Pasywna: każdy atak podstawowy Mięsnego Olbrzyma, który zadał obrażenia (wykonany był rzut na wartość obrażeń), przywraca tej istocie 3 brakujące punkty Życia. By efekt zadziałał, cel musi mieć żywe ciało (nie może być istotą przywołaną, Żywiołakiem, innym Nieumarłym, czy Konstruktem.\n- Aktywna: Mięsny Olbrzym może pożreć ciało martwej istoty. Leczy się w zależności od rozmiaru istoty:\n- istota mała lub mniejsza: 1d4 Życia\n- istota średnia: 2d4 Życia\n- istota duża lub większa 3d4 Życia\nAkcja ta jest pewna, zajmuje 0,5 tury i liczy się jako inne. Jeśli istota wykonała w ciągu tej tury atak podstawowy w tą istotę, może użyć tej akcji jako akcji darmowej.",
+        text: "[[Parada|skill:parada]] (1), [[Koncentracja|skill:koncentracja]] (2), Sztuka Przetrwania (1) [64%]\n\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]",
         stats: {
           WS: "42",
           BS: "-",
@@ -7834,7 +7834,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Przyjęcie Mięsa (pasywna/aktywna)",
-            text: "Mięsny Olbrzym pragnie przyjmować w siebie mięsiwo żywych, pragnąc ich krwi.",
+            text: "Mięsny Olbrzym pragnie przyjmować w siebie mięsiwo żywych, pragnąc ich krwi.\n\nPasywna: każdy atak podstawowy Mięsnego Olbrzyma, który zadał obrażenia (wykonany był rzut na wartość obrażeń), przywraca tej istocie 3 brakujące punkty Życia. By efekt zadziałał, cel musi mieć żywe ciało (nie może być istotą przywołaną, Żywiołakiem, innym Nieumarłym, czy Konstruktem.\n\nAktywna: Mięsny Olbrzym może pożreć ciało martwej istoty. Leczy się w zależności od rozmiaru istoty:\n- istota mała lub mniejsza: 1d4 Życia\n- istota średnia: 2d4 Życia\n- istota duża lub większa 3d4 Życia\n\nAkcja ta jest pewna, zajmuje 0,5 tury i liczy się jako inne. Jeśli istota wykonała w ciągu tej tury atak podstawowy w tą istotę, może użyć tej akcji jako akcji darmowej.",
           },
           {
             name: "Bestia Rzeźni",
@@ -8026,7 +8026,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Przyciągająca Osobliwość",
-            text: "Żywiołak Tajemny przyciąga wybrany cel w zasięgu do 5 jednostek o 1d4+1 jednostki (istota musi być duża lub mniejsza). Jeśli po tej akcji istota znajdzie się na polu przyległym do Żywiołaka, zostaje objęta Prowokacją (1). Zdolności tej można użyć jedynie raz na pojedyncze przywołanie Żywiołaka. Przyciągająca Osobliwość to akcja typu „Inne” i natychmiastowe, pewna, o czasie rzucania 0,5 tury.",
+            text: "Żywiołak Tajemny przyciąga wybrany cel w zasięgu do 5 jednostek o 1d4+1 jednostki (istota musi być duża lub mniejsza). Jeśli po tej akcji istota znajdzie się na polu przyległym do Żywiołaka, zostaje objęta Prowokacją (1).\n\nZdolności tej można użyć jedynie raz na pojedyncze przywołanie Żywiołaka. Przyciągająca Osobliwość to akcja typu „Inne” i natychmiastowe, pewna, o czasie rzucania 0,5 tury.",
             activation: "aktywne",
           },
           {
@@ -8194,7 +8194,7 @@ const data: CreaturesFile = {
         actions: [
           {
             name: "Atak podstawowy (szczęka)",
-            text: "2d6+5 (30%). W przypadku trafienia krytycznego cel musi wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (10). Jeśli cel zostanie ogłuszony, Krokoliszek może wybrać, by pochwycić szczękami cel – liczy się jako „spętanie” możliwe do przerwania przez test na „[[Atletykę|skill:atletyka]]” celu przeciwko „[[Koncentracji|skill:koncentracja]]” Krokoliszka [test zajmuje 0,5 tury i jest akcją typu „Inne”]. Krokoliszek sam może wybrać, by puścić cel [akcja darmowa]. Kiedy krokoliszek ma pochwycony szczękami cel, nie może wykonywać żadnych innych akcji poza ruchem [test przeciwstawny na „Siłę [STR]” z pochwyconym celem] i „Wirem Śmierci”.",
+            text: "2d6+5 (30%).\n\nW przypadku trafienia krytycznego cel musi wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (10). Jeśli cel zostanie ogłuszony, Krokoliszek może wybrać, by pochwycić szczękami cel – liczy się jako „spętanie” możliwe do przerwania przez test na „[[Atletykę|skill:atletyka]]” celu przeciwko „[[Koncentracji|skill:koncentracja]]” Krokoliszka [test zajmuje 0,5 tury i jest akcją typu „Inne”]. Krokoliszek sam może wybrać, by puścić cel [akcja darmowa]. Kiedy krokoliszek ma pochwycony szczękami cel, nie może wykonywać żadnych innych akcji poza ruchem [test przeciwstawny na „Siłę [STR]” z pochwyconym celem] i „Wirem Śmierci”.",
           },
           {
             name: "Stworzenie Wodno-Lądowe",
@@ -8203,7 +8203,7 @@ const data: CreaturesFile = {
           },
           {
             name: "Wir Śmierci",
-            text: "jeśli wróg jest pochwycony przez atak podstawowy Krokoliszka, Krokoliszek może poświęcić 0,5 tury, na wyprowadzenie tego uderzenia. Bestia zaczyna obracać się wokół własnej osi, zadając celowi 3d4 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]]. Akcję tą można powtarzać wielokrotnie w czasie tury. Akcja ta może być wykonana jedynie przez Krokoliszka, który przynajmniej w połowie znajduje się w wodzie.",
+            text: "jeśli wróg jest pochwycony przez atak podstawowy Krokoliszka, Krokoliszek może poświęcić 0,5 tury, na wyprowadzenie tego uderzenia. Bestia zaczyna obracać się wokół własnej osi, zadając celowi 3d4 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]].\n\nAkcję tą można powtarzać wielokrotnie w czasie tury. Akcja ta może być wykonana jedynie przez Krokoliszka, który przynajmniej w połowie znajduje się w wodzie.",
             activation: "aktywna",
           },
         ],

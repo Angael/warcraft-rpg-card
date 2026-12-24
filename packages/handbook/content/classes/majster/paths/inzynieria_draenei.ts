@@ -137,7 +137,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Mechanizm: Stacja Teleportacji",
           page: 176,
-          text: "postać tworzy stację, która ma 20 punktów Życia, 4 pancerza i rozmiar „średni”. Po upływie czasu działania przestaje ona działać, jednak samo urządzenie pozostaje na polu bitwy. Jeśli w ciągu walki nie została zniszczona, Majster odzyskuje 1 Złom.. Efekt stacji jest pasywny: każda postać na polu przyległym do stacji może poświęcić 0,5 tury, by przenieść się na wybrane wolne pole w zasięgu do 8+1/15 INT (Majstra) j..",
+          text: "postać tworzy stację, która ma 20 punktów Życia, 4 pancerza i rozmiar „średni”. Po upływie czasu działania przestaje ona działać, jednak samo urządzenie pozostaje na polu bitwy. Jeśli w ciągu walki nie została zniszczona, Majster odzyskuje 1 Złom..\n\nEfekt stacji jest pasywny: każda postać na polu przyległym do stacji może poświęcić 0,5 tury, by przenieść się na wybrane wolne pole w zasięgu do 8+1/15 INT (Majstra) j..",
           classPathId: "classPath:majster:inzynieria_draenei",
           level: 7,
           fields: {
@@ -293,7 +293,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Aktywacja Sieci Obronnej",
           page: 176,
-          text: "postać przelewa zapasy energii we wszystkie swoje „Mechanizmy: Stacje” – w chwili użycia, a także na początku kolejnej tury z każdej ze Stacji zostanie wystrzelny w zajbliższego wroga (w zasięgu do 20 j.,) pocisk, który zada mu przy trafieniu 1d8+1/15 INT + 1/20 SPT obrażeń [[przebijających|keyword:przebijajace]] [Magia Tajemna]. Aktywacja efektu to pewna akcja darmowa, której użyć można raz na godzinę.",
+          text: "postać przelewa zapasy energii we wszystkie swoje „Mechanizmy: Stacje” – w chwili użycia, a także na początku kolejnej tury z każdej ze Stacji zostanie wystrzelny w zajbliższego wroga (w zasięgu do 20 j.,) pocisk, który zada mu przy trafieniu 1d8+1/15 INT + 1/20 SPT obrażeń [[przebijających|keyword:przebijajace]] [Magia Tajemna].\n\nAktywacja efektu to pewna akcja darmowa, której użyć można raz na godzinę.",
           classPathId: "classPath:majster:inzynieria_draenei",
           level: 22,
         },

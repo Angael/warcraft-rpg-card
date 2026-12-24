@@ -116,7 +116,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Równowaga",
           page: 119,
-          text: "możesz przywrócić sobie trochę brakującej siły. Jeśli twoja Energia jest poniżej połowy, możesz przywrócić sobie 1d4+1 Energii i zyskać +10% szansy na kolejną akcję ofensywną. Jeśli twoje Życie jest poniżej połowy, możesz przywrócić sobie 1d4+1 Życia i otrzymać +10% szansy na kolejną reakcję. Można użyć efektu 1+1/5 poziomu razy na godzinę.",
+          text: "możesz przywrócić sobie trochę brakującej siły.\n\nJeśli twoja Energia jest poniżej połowy, możesz przywrócić sobie 1d4+1 Energii i zyskać +10% szansy na kolejną akcję ofensywną.\n\nJeśli twoje Życie jest poniżej połowy, możesz przywrócić sobie 1d4+1 Życia i otrzymać +10% szansy na kolejną reakcję.\n\nMożna użyć efektu 1+1/5 poziomu razy na godzinę.",
           fields: {
             Odnowienie: "1+1/5 poziomu razy na godzinę",
           },

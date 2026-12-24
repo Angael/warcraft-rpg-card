@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 632,
       },
     ],
-    text: "### Wojownicy i Władcy\n\nLud Mogu pochodzi od kamiennych konstruktów stworzonych przez Tytanów, by strzec Azeroth przed zagrożeniami. Z biegiem tysiącleci kamienne ciała przemieniły się w mięso i kości, nieśmiertelność minęła, a pamięć o stwórcach przepadła. W Mogu pozostała jednak potrzeba do walki – stali się ludem wojowników, którzy walczyli z początku między sobą, a potem, po zjednoczeniu przez Króla Grzmotu, ruszyli do podboju Świata. Z początku Mogu przejęli większą część południa planety, jednak z biegiem stuleci ich Imperium podupadało, aż w końcu musieli zadowolić się stałą domeną w środkowej część Pandarii.\n\n### Mistrzowie Niewolników\n\nGospodarka Mogu opierała się na zniewalaniu podbitych ludów. Za pomocą tysięcy niewolników, inżynierowie Mogu stworzyli wielkie konstrukcje: mury, pałace, fortece. Ich rozmach równał się z włościami Nocnych Elfów czy Krasnoludów. Ostatecznie jednak, ich niewielkie już Imperium upadło niemal całkowicie pod naporem buntów tychże niewolników.",
+    text: "### Wojownicy i Władcy\n\nLud Mogu pochodzi od kamiennych konstruktów stworzonych przez Tytanów, by strzec Azeroth przed zagrożeniami.\n\nZ biegiem tysiącleci kamienne ciała przemieniły się w mięso i kości, nieśmiertelność minęła, a pamięć o stwórcach przepadła. W Mogu pozostała jednak potrzeba do walki – stali się ludem wojowników, którzy walczyli z początku między sobą, a potem, po zjednoczeniu przez Króla Grzmotu, ruszyli do podboju Świata. Z początku Mogu przejęli większą część południa planety, jednak z biegiem stuleci ich Imperium podupadało, aż w końcu musieli zadowolić się stałą domeną w środkowej część Pandarii.\n\n### Mistrzowie Niewolników\n\nGospodarka Mogu opierała się na zniewalaniu podbitych ludów. Za pomocą tysięcy niewolników, inżynierowie Mogu stworzyli wielkie konstrukcje: mury, pałace, fortece. Ich rozmach równał się z włościami Nocnych Elfów czy Krasnoludów.\n\nOstatecznie jednak, ich niewielkie już Imperium upadło niemal całkowicie pod naporem buntów tychże niewolników.",
     fields: {
       Rozmiar: "duży [2,9-3,5 m]",
       Języki: "wspólny, mogu, zandali",
@@ -76,7 +76,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Potęga Króla Grzmotu",
       page: 39,
-      text: "za każdym razem, kiedy zadajesz wrogowi obrażenia [nie obrażenia w czasie], zyskujesz 1 ładunek „Grzmotu”. Po zebraniu 5 ładunków, możesz przywrócić sobie 1d4 Energii i sprawić, by kolejny trafiony atak podstawowy, strzał podstawowy lub pocisk użyty w tej turze zadały obrażenia zwiększone o 1/15 SPT. Ładunki resetują się każdego dnia.",
+      text: "za każdym razem, kiedy zadajesz wrogowi obrażenia [nie obrażenia w czasie], zyskujesz 1 ładunek „Grzmotu”.\n\nPo zebraniu 5 ładunków, możesz przywrócić sobie 1d4 Energii i sprawić, by kolejny trafiony atak podstawowy, strzał podstawowy lub pocisk użyty w tej turze zadały obrażenia zwiększone o 1/15 SPT. Ładunki resetują się każdego dnia.",
     },
   ],
   origins: [],

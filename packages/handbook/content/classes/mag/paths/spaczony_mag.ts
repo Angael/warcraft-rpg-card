@@ -126,7 +126,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Magia Zasilana Życiem",
           page: 164,
-          text: "zwiększa twoje UM o wartość równą 10+1/5 STA. Kiedy chcesz rzucić zdolność możesz wybrać, by zadała ona dodatkowo +1/10 STA obrażeń (+1/20 STA w przypadku obrażeń w czasie, obszarowych, gradu), jednak zadała również tobie obrażenia o wartości 2 punktów życia (obrażenia własne [[prawdziwe|keyword:prawdziwe]] otrzymywane niezależnie od wyniku testu na sukces zdolności). Koszt akcji to 1 punkt Kondycji.",
+          text: "zwiększa twoje UM o wartość równą 10+1/5 STA.\n\nKiedy chcesz rzucić zdolność możesz wybrać, by zadała ona dodatkowo +1/10 STA obrażeń (+1/20 STA w przypadku obrażeń w czasie, obszarowych, gradu), jednak zadała również tobie obrażenia o wartości 2 punktów życia (obrażenia własne [[prawdziwe|keyword:prawdziwe]] otrzymywane niezależnie od wyniku testu na sukces zdolności). Koszt akcji to 1 punkt Kondycji.",
           classPathId: "classPath:mag:spaczony_mag",
           level: 4,
         },
@@ -291,7 +291,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Piromanta",
           page: 164,
-          text: "za każdym razem kiedy wróg otrzymuje obrażenia w czasie (zadane przez jedną z twoich zdolności z księgi Ognia lub Cierpienia), otrzymujesz ładunek 1 ładunek „Piromanty”. Możesz mieć maksymalnie 10 ładunków. Tracisz 1 ładunek na koniec każdej tury, w której nie użyłeś żadnej zdolności ofensywnej. Jako akcję darmową możesz zużywać ładunki, by otrzymać wybrany z poniższych efektów:\n- Regenerujesz 1d4 Energii – koszt: 3 ładunki\n- Regenerujesz 2d4 Życia – koszt: 3 ładunki\n- Zwiększasz zasięg swoich ruchów do końca obecnej tury o +1/+2/+3 – koszt: 3 ładunki\n- Regenerujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] – koszt: 8 ładunków",
+          text: "za każdym razem kiedy wróg otrzymuje obrażenia w czasie (zadane przez jedną z twoich zdolności z księgi Ognia lub Cierpienia), otrzymujesz ładunek 1 ładunek „Piromanty”. Możesz mieć maksymalnie 10 ładunków.\n\nTracisz 1 ładunek na koniec każdej tury, w której nie użyłeś żadnej zdolności ofensywnej. Jako akcję darmową możesz zużywać ładunki, by otrzymać wybrany z poniższych efektów:\n- Regenerujesz 1d4 Energii – koszt: 3 ładunki\n- Regenerujesz 2d4 Życia – koszt: 3 ładunki\n- Zwiększasz zasięg swoich ruchów do końca obecnej tury o +1/+2/+3 – koszt: 3 ładunki\n- Regenerujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] – koszt: 8 ładunków",
           fields: {
             "Czas rzucania": "darmowe",
           },

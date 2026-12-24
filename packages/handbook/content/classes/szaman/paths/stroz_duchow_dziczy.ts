@@ -40,7 +40,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Zwierzęce Duchy",
           page: 142,
-          text: "postać zyskuje dostęp do Księgi Dzikości Druida, jak również 2 PU do wykorzystania na zdolności Zwierzęcych Form. Zwierzęce Formy zamieniają postać nie w zwierzęta z krwi i kości, a w duchy tychże, co zapewnia im bonus w postaci Ochrony (5). Będąc w formach Niedźwiedzia i Kota zyskujesz możliwość używania akcji typu „uderzenie”, „wzmocnienie ataku” i „wzmocnienie” z Ksiąg Żywiołów Szamana.",
+          text: "postać zyskuje dostęp do Księgi Dzikości Druida, jak również 2 PU do wykorzystania na zdolności Zwierzęcych Form.\n\nZwierzęce Formy zamieniają postać nie w zwierzęta z krwi i kości, a w duchy tychże, co zapewnia im bonus w postaci Ochrony (5). Będąc w formach Niedźwiedzia i Kota zyskujesz możliwość używania akcji typu „uderzenie”, „wzmocnienie ataku” i „wzmocnienie” z Ksiąg Żywiołów Szamana.",
           classPathId: "classPath:szaman:stroz_duchow_dziczy",
           level: 1,
           grants: [
@@ -178,7 +178,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Esencja przyjaznych duchów",
           page: 142,
-          text: "kiedy postać używała zdolności leczącej, która uzdrowiła przynajmniej 1 sojusznika (innego niż sam Szaman), może dopłacić 2 punkty Energii, by uzdrowić sojusznika dodatkowo o 1d4+1/20 SPT i zapewnić mu Ochronę (10/+5) na okres 3 tur. Jeśli zdolność uzdrowiła więcej niż 1 cel, koszt użycia efektu rośnie o +1 Energii za każdy dodatkowy cel. Efektu można użyć nie częściej niż raz na 3 tury.",
+          text: "kiedy postać używała zdolności leczącej, która uzdrowiła przynajmniej 1 sojusznika (innego niż sam Szaman), może dopłacić 2 punkty Energii, by uzdrowić sojusznika dodatkowo o 1d4+1/20 SPT i zapewnić mu Ochronę (10/+5) na okres 3 tur.\n\nJeśli zdolność uzdrowiła więcej niż 1 cel, koszt użycia efektu rośnie o +1 Energii za każdy dodatkowy cel. Efektu można użyć nie częściej niż raz na 3 tury.",
           classPathId: "classPath:szaman:stroz_duchow_dziczy",
           level: 7,
           mechanics: {

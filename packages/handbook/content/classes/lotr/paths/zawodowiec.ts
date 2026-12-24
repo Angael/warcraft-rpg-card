@@ -68,7 +68,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Rewolwerowiec",
           page: 90,
-          text: "łotr może używać 2 zasięgowych broni jednoręcznych. Przy strzale podstawowym jedną z nich może wyprowadzić również [[strzał|keyword:strzal]] drugą z broni (akcja darmowa). Darmowy strzał ma szansę na sukces zmniejszoną o 10, ale nie może zostać uniknięty ani zablokowany przy użyciu „bloku”. Może się aktywować raz na turę. Twoje zdolności typu „Wzmocnienie ataku” mogą zamiast tego wzmacniać twój najbliższy strzał.",
+          text: "łotr może używać 2 zasięgowych broni jednoręcznych. Przy strzale podstawowym jedną z nich może wyprowadzić również [[strzał|keyword:strzal]] drugą z broni (akcja darmowa). Darmowy strzał ma szansę na sukces zmniejszoną o 10, ale nie może zostać uniknięty ani zablokowany przy użyciu „bloku”. Może się aktywować raz na turę.\n\nTwoje zdolności typu „Wzmocnienie ataku” mogą zamiast tego wzmacniać twój najbliższy strzał.",
           classPathId: "classPath:lotr:zawodowiec",
           level: 1,
         },

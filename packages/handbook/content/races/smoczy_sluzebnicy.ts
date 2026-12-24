@@ -57,139 +57,199 @@ const data: RaceFile = {
             {
               id: "czerwone",
               grants: [
-                { kind: "characteristic", stat: "STA", amount: 1 },
-                { kind: "characteristic", stat: "CHA", amount: 1 },
                 {
                   kind: "characteristic",
                   stat: "STA",
                   amount: 1,
-                  when: { level: 8 },
                 },
                 {
                   kind: "characteristic",
                   stat: "CHA",
                   amount: 1,
-                  when: { level: 8 },
                 },
                 {
                   kind: "characteristic",
                   stat: "STA",
                   amount: 1,
-                  when: { level: 15 },
+                  when: {
+                    level: 8,
+                  },
                 },
                 {
                   kind: "characteristic",
                   stat: "CHA",
                   amount: 1,
-                  when: { level: 15 },
+                  when: {
+                    level: 8,
+                  },
                 },
                 {
                   kind: "characteristic",
                   stat: "STA",
                   amount: 1,
-                  when: { level: 23 },
+                  when: {
+                    level: 15,
+                  },
                 },
                 {
                   kind: "characteristic",
                   stat: "CHA",
                   amount: 1,
-                  when: { level: 23 },
+                  when: {
+                    level: 15,
+                  },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "STA",
+                  amount: 1,
+                  when: {
+                    level: 23,
+                  },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "CHA",
+                  amount: 1,
+                  when: {
+                    level: 23,
+                  },
                 },
               ],
             },
             {
               id: "zielone",
               grants: [
-                { kind: "characteristic", stat: "SPT", amount: 2 },
                 {
                   kind: "characteristic",
                   stat: "SPT",
                   amount: 2,
-                  when: { level: 8 },
                 },
                 {
                   kind: "characteristic",
                   stat: "SPT",
                   amount: 2,
-                  when: { level: 15 },
+                  when: {
+                    level: 8,
+                  },
                 },
                 {
                   kind: "characteristic",
                   stat: "SPT",
                   amount: 2,
-                  when: { level: 23 },
+                  when: {
+                    level: 15,
+                  },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "SPT",
+                  amount: 2,
+                  when: {
+                    level: 23,
+                  },
                 },
               ],
             },
             {
               id: "brazowe",
               grants: [
-                { kind: "characteristic", stat: "SPT", amount: 1 },
                 {
                   kind: "characteristic",
                   stat: "SPT",
                   amount: 1,
-                  when: { level: 8 },
                 },
                 {
                   kind: "characteristic",
                   stat: "SPT",
                   amount: 1,
-                  when: { level: 15 },
+                  when: {
+                    level: 8,
+                  },
                 },
                 {
                   kind: "characteristic",
                   stat: "SPT",
                   amount: 1,
-                  when: { level: 23 },
+                  when: {
+                    level: 15,
+                  },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "SPT",
+                  amount: 1,
+                  when: {
+                    level: 23,
+                  },
                 },
               ],
             },
             {
               id: "niebieskie",
               grants: [
-                { kind: "characteristic", stat: "INT", amount: 1 },
                 {
                   kind: "characteristic",
                   stat: "INT",
                   amount: 1,
-                  when: { level: 8 },
                 },
                 {
                   kind: "characteristic",
                   stat: "INT",
                   amount: 1,
-                  when: { level: 15 },
+                  when: {
+                    level: 8,
+                  },
                 },
                 {
                   kind: "characteristic",
                   stat: "INT",
                   amount: 1,
-                  when: { level: 23 },
+                  when: {
+                    level: 15,
+                  },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "INT",
+                  amount: 1,
+                  when: {
+                    level: 23,
+                  },
                 },
               ],
             },
             {
               id: "czarne",
               grants: [
-                { kind: "characteristic", stat: "STA", amount: 2 },
                 {
                   kind: "characteristic",
                   stat: "STA",
                   amount: 2,
-                  when: { level: 8 },
                 },
                 {
                   kind: "characteristic",
                   stat: "STA",
                   amount: 2,
-                  when: { level: 15 },
+                  when: {
+                    level: 8,
+                  },
                 },
                 {
                   kind: "characteristic",
                   stat: "STA",
                   amount: 2,
-                  when: { level: 23 },
+                  when: {
+                    level: 15,
+                  },
+                },
+                {
+                  kind: "characteristic",
+                  stat: "STA",
+                  amount: 2,
+                  when: {
+                    level: 23,
+                  },
                 },
               ],
             },
@@ -313,7 +373,7 @@ const data: RaceFile = {
             height: 605,
           },
         ],
-        text: "Smocze Pomioty to najczęstsi przedstawiciele Smoczych Służebników. Wierni czy to danemu Smoczemu Stadu czy to konkretnemu Smokowi, pełnią swoją służbę przez tysiąclecia. Są opiekunami przybytków i skarbów, stróżami jaj i piskląt, a nieraz nawet wysłannikami swoich mistrzów. Istoty te nie raz są bardzo uzdolnione magicznie i wydają się śmiertelnym równie mistyczne co ich mistrzowie.",
+        text: "Smocze Pomioty to najczęstsi przedstawiciele Smoczych Służebników. Wierni czy to danemu Smoczemu Stadu czy to konkretnemu Smokowi, pełnią swoją służbę przez tysiąclecia.\n\nSą opiekunami przybytków i skarbów, stróżami jaj i piskląt, a nieraz nawet wysłannikami swoich mistrzów. Istoty te nie raz są bardzo uzdolnione magicznie i wydają się śmiertelnym równie mistyczne co ich mistrzowie.",
         fields: {
           Rozmiar: "duży [1,8-2,6 m]",
           "Cechy rasowe": "+3 SPT",

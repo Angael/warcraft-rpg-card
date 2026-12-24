@@ -9,13 +9,13 @@
  * of options (see FORMAT.md, "text markup"). A few meaningful breaks are enough; do not put every
  * sentence on its own line to please the test. If the text really reads best in one piece, add it
  * to EXCLUSIONS with the reason.
- * Covers: every ability, talent and path option text the sheet shows.
+ * Covers: every text of every handbook entry: descriptions, creature actions, fields, table cells.
  * Run with pnpm --filter @wrpg/handbook test.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ABILITY_TEXT_INDEX } from "../src/catalog.ts";
 import { stripLinks } from "../src/links.ts";
+import { loadContent } from "./load-content.ts";
 
 /** Visible characters without a line break; about 15 lines on a phone. */
 const MAX_BLOCK_LENGTH = 600;
@@ -28,6 +28,12 @@ const EXCLUSIONS: Record<string, string> = {
     "„Rytuał Większego Oczyszczenia” is one of two list items; a break would look like a third use.",
   "ability:wielka_ksiega_grzybow:niedobre_grzyby":
     "„Muchomor śmierci” is one item of a numbered list; a break would tear it away from its number.",
+  "abilitySchool:ksiega_paktow":
+    "The price of a contract is one item in the list of contract rules.",
+  "recipe:suplement_szalonego_naukowca_ciag_dalszy:operacja_hybrydyzacja":
+    "„Typ przebiegły” is one of three list items to choose from.",
+  "recipe:tarcza_pola":
+    "„Pole Siłowe” is one of the list items that say what the device can do.",
 };
 
 const longestBlock = (text: string): string =>
@@ -38,15 +44,27 @@ const longestBlock = (text: string): string =>
 const isWallOfText = (text: string) =>
   longestBlock(text).length > MAX_BLOCK_LENGTH;
 
-const abilities = Object.entries(ABILITY_TEXT_INDEX.abilities);
+const longTexts = new Map(
+  loadContent().entries.map((entry) => {
+    const texts = [entry.text ?? ""];
+    if ("fields" in entry && entry.fields)
+      texts.push(...Object.values(entry.fields));
+    if (entry.kind === "creature")
+      texts.push(...(entry.actions ?? []).map(({ text }) => text));
+    if (entry.kind === "table") texts.push(...entry.rows.flat());
+    return [entry.id, texts.filter(isWallOfText)] as const;
+  }),
+);
 
-test("players can read ability descriptions: long ones are split into paragraphs or lists", () => {
-  const walls = abilities
-    .filter(([id, { text }]) => !(id in EXCLUSIONS) && isWallOfText(text))
-    .map(([id, { text }]) => {
-      const block = longestBlock(text);
-      return `${id}: ${block.length} characters without a line break: "${block.slice(0, 60)}…"`;
-    });
+test("players can read handbook texts: long ones are split into paragraphs or lists", () => {
+  const walls = [...longTexts]
+    .filter(([id]) => !(id in EXCLUSIONS))
+    .flatMap(([id, texts]) =>
+      texts.map((text) => {
+        const block = longestBlock(text);
+        return `${id}: ${block.length} characters without a line break: "${block.slice(0, 60)}…"`;
+      }),
+    );
   assert.deepEqual(
     walls,
     [],
@@ -55,9 +73,19 @@ test("players can read ability descriptions: long ones are split into paragraphs
 });
 
 test("readability exclusions are still needed", () => {
-  const stale = Object.keys(EXCLUSIONS).filter((id) => {
-    const entry = ABILITY_TEXT_INDEX.abilities[id];
-    return !entry || !isWallOfText(entry.text);
-  });
+  const stale = Object.keys(EXCLUSIONS).filter(
+    (id) => !longTexts.get(id)?.length,
+  );
   assert.deepEqual(stale, [], "Remove these ids from EXCLUSIONS");
+});
+
+test("a minus never turns into a list bullet", () => {
+  const broken = loadContent()
+    .entries.filter((entry) => /[\p{L}\d]\n- -\d/u.test(entry.text ?? ""))
+    .map((entry) => entry.id);
+  assert.deepEqual(
+    broken,
+    [],
+    "The PDF wrapped a line before a negative number; join it to its sentence",
+  );
 });

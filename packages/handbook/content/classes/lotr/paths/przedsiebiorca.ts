@@ -167,7 +167,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Filia",
           page: 96,
-          text: "masz możliwość budowy filii firmy w innym mieście. Koszt budowy filii to 40 srebra. Filia staje się aktywna po 5 dniach. Jest to mniejszy budynek, podległy pod główne Przedsiębiorstwo. Jego koszt utrzymania to 1 srebro dziennie. Nie generuje on dodatkowych zysków Obrotu podstawowego, lecz umożliwia Ci wykonywania w nim akcji Obrotu dodatkowego, jak również stanowi miejsce schronienia.\n\nZyskujesz tam 1 Pracownika – Bohatera Niezależnego, który może wykonać za swój [[Punkt Przygotowania|keyword:punkty_przygotowania]] 1 akcję Obrotu dodatkowego. W Filii znajduje się 2 Ochroniarzy. Możesz używać z niej akcji: specjalnych. Na poziomie 15-tym i 20-tym zyskujesz możliwość otwarcia kolejnych Filii.",
+          text: "masz możliwość budowy filii firmy w innym mieście. Koszt budowy filii to 40 srebra. Filia staje się aktywna po 5 dniach.\n\nJest to mniejszy budynek, podległy pod główne Przedsiębiorstwo. Jego koszt utrzymania to 1 srebro dziennie. Nie generuje on dodatkowych zysków Obrotu podstawowego, lecz umożliwia Ci wykonywania w nim akcji Obrotu dodatkowego, jak również stanowi miejsce schronienia.\n\nZyskujesz tam 1 Pracownika – Bohatera Niezależnego, który może wykonać za swój [[Punkt Przygotowania|keyword:punkty_przygotowania]] 1 akcję Obrotu dodatkowego. W Filii znajduje się 2 Ochroniarzy. Możesz używać z niej akcji: specjalnych. Na poziomie 15-tym i 20-tym zyskujesz możliwość otwarcia kolejnych Filii.",
           classPathId: "classPath:lotr:przedsiebiorca",
           level: 9,
         },

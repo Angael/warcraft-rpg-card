@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 753,
       },
     ],
-    text: "### Kult Pieniądza i Wybuchów\n\nMówi się, że Gobliny wyznają dwie religie – bezgraniczną miłość do bogactwa oraz irracjonalne zamiłowanie do eksperymentów. Technologia Goblinów jest wspaniała, jednak bardzo nieprzewidywalna (stąd też częste Boom!). Ich miłość do pieniędzy, technologii i materiałów wybuchowych czyni z nich niezwykle niebezpieczną rasę, zarówno dla wrogów, jak i dla sprzymierzeńców.",
+    text: "### Kult Pieniądza i Wybuchów\n\nMówi się, że Gobliny wyznają dwie religie – bezgraniczną miłość do bogactwa oraz irracjonalne zamiłowanie do eksperymentów.\n\nTechnologia Goblinów jest wspaniała, jednak bardzo nieprzewidywalna (stąd też częste Boom!). Ich miłość do pieniędzy, technologii i materiałów wybuchowych czyni z nich niezwykle niebezpieczną rasę, zarówno dla wrogów, jak i dla sprzymierzeńców.",
     fields: {
       Rozmiar: "mały [0,7-1,0 m]",
       Języki: "wspólny, gobliński, orczy lub zandali",
@@ -145,7 +145,7 @@ const data: RaceFile = {
         kind: "origin",
         name: "Kartele Goblinów",
         page: 32,
-        text: "Rasa niewielkich istot z Wyspy Kezan. Większość Goblinów utrzymuje neutralne stanowisko wobec konfliktów, jakie dzieją się na Azeroth. Społeczeństwo Goblinów jest podzielone między liczne kartele, które są zarządzane przez wyrachowanych osobników, znanych jako Książęta Handlowe. Najistotniejsze z karteli to Kartel Steamwheedle (największy i najbogatszy z karteli, który zarządza licznymi, neutralnymi miastami) oraz Bilgewater, który oficjalnie dołączył w szeregi Hordy.",
+        text: "Rasa niewielkich istot z Wyspy Kezan. Większość Goblinów utrzymuje neutralne stanowisko wobec konfliktów, jakie dzieją się na Azeroth.\n\nSpołeczeństwo Goblinów jest podzielone między liczne kartele, które są zarządzane przez wyrachowanych osobników, znanych jako Książęta Handlowe. Najistotniejsze z karteli to Kartel Steamwheedle (największy i najbogatszy z karteli, który zarządza licznymi, neutralnymi miastami) oraz Bilgewater, który oficjalnie dołączył w szeregi Hordy.",
       },
       abilities: [],
     },

@@ -141,7 +141,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Lustrzane Odbicia",
           page: 118,
-          text: "Przemieszczasz się o 2j. (nie generuje ataków okazji) tworząc w nowej lokacji 3 Lustrzane Odbicia swojej postaci, w promieniu 2j. od siebie. Powidoki są dla wrogów niemożliwe do odróżnienia i poruszają się w tym samym czasie co mnich, sojusznicy są jednak w stanie rozpoznać właściwą wersję. Odbicia zawsze pozostają w zasięgu 2j. od ciebie, odwzorowując akcje i obierając te same cele ataków.\n\nWróg jest w stanie wykryć, która wersja jest [[prawdziwa|keyword:prawdziwe]], o ile ma „Wyczucie Aury (3)” i zda test z modyfikatorem -10 (automatyczny). Odbicia utrzymują się przez okres 3 tur (począwszy od tury kolejnej). Można użyć raz na 5 tur.",
+          text: "Przemieszczasz się o 2j. (nie generuje ataków okazji) tworząc w nowej lokacji 3 Lustrzane Odbicia swojej postaci, w promieniu 2j. od siebie. Powidoki są dla wrogów niemożliwe do odróżnienia i poruszają się w tym samym czasie co mnich, sojusznicy są jednak w stanie rozpoznać właściwą wersję. Odbicia zawsze pozostają w zasięgu 2j. od ciebie, odwzorowując akcje i obierając te same cele ataków.\n\nWróg jest w stanie wykryć, która wersja jest [[prawdziwa|keyword:prawdziwe]], o ile ma „Wyczucie Aury (3)” i zda test z modyfikatorem -10 (automatyczny).\n\nOdbicia utrzymują się przez okres 3 tur (począwszy od tury kolejnej). Można użyć raz na 5 tur.",
           classPathId: "classPath:mnich:droga_ostrza",
           level: 15,
           fields: {
@@ -194,7 +194,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Przedłużenie istnienia",
           page: 118,
-          text: "łączysz swoją duszę ze swoją bronią. Stanowi ona teraz przedłużenie twojej istoty. Kiedy trafisz krytycznie swoim atakiem podstawowym, możesz [za koszt 2 punktu Energii] wysłać w ten cel Falę Energii Duchowej. Fala ta zadaje 1d6+1/15 SPT obrażeń [[przebijających|keyword:przebijajace]] celowi i wszystkim wrogom w linii za nim [zasięg do 10 j.]. Można wysłać maksymalnie 1 Falę na turę.",
+          text: "łączysz swoją duszę ze swoją bronią. Stanowi ona teraz przedłużenie twojej istoty.\n\nKiedy trafisz krytycznie swoim atakiem podstawowym, możesz [za koszt 2 punktu Energii] wysłać w ten cel Falę Energii Duchowej. Fala ta zadaje 1d6+1/15 SPT obrażeń [[przebijających|keyword:przebijajace]] celowi i wszystkim wrogom w linii za nim [zasięg do 10 j.]. Można wysłać maksymalnie 1 Falę na turę.",
           classPathId: "classPath:mnich:droga_ostrza",
           level: 22,
         },

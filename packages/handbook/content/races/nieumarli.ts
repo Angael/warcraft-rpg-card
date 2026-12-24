@@ -185,7 +185,7 @@ const data: RaceFile = {
             height: 644,
           },
         ],
-        text: "Porzuceni to grupa Nieumarłych, który uwolnili swoją wolę spod wpływu Króla Lisza podczas momentu jego słabości. Większość Porzuconych to zamordowani mieszkańcy ludzkiego Królestwa Lordearon, lecz w ich szeregach znajdują się również Nieumarli przedstawiciele innych ras. W celu ochrony przed agresją Przymierza, Porzuceni zdecydowali się dołączyć do Hordy. Większość Porzuconych porzuca swoje dawne życie i szuka nowego celu. Większość odrzuca dawne wierzenia i oddaje cześć Mrocznej Pani.\n\n- Istota jest Nieumarła. Zyskuje: „Zbieranie Informacji (1)”",
+        text: "Porzuceni to grupa Nieumarłych, który uwolnili swoją wolę spod wpływu Króla Lisza podczas momentu jego słabości. Większość Porzuconych to zamordowani mieszkańcy ludzkiego Królestwa Lordearon, lecz w ich szeregach znajdują się również Nieumarli przedstawiciele innych ras. W celu ochrony przed agresją Przymierza, Porzuceni zdecydowali się dołączyć do Hordy.\n\nWiększość Porzuconych porzuca swoje dawne życie i szuka nowego celu. Większość odrzuca dawne wierzenia i oddaje cześć Mrocznej Pani.\n\n- Istota jest Nieumarła. Zyskuje: „Zbieranie Informacji (1)”",
         fields: {
           Języki: "wspólny, ludzki, gutterspeak",
           Przynależność: "Horda",

@@ -139,7 +139,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Wewnętrzny Żar",
           page: 126,
-          text: "oczyszczasz do 2 negatywnych efektów jakimi jesteś objęty. Za każdy oczyszczony efekt, odzyskujesz 1 Energii, 1 Kondycji i zwiększasz kolejne zadawane obrażenia od Ognia o 1. Można użyć raz na 4 tury, jako darmowej akcji. Dodatkowo, stajesz się odporny na negatywne efekty zimnego klimatu. Postać jest zawsze ciepła w dotyku i stanowi delikatne źródło światła [do 5 j. w całkowitej ciemności, otrzymuje wówczas karę -5 na „Ukrycie”]",
+          text: "oczyszczasz do 2 negatywnych efektów jakimi jesteś objęty. Za każdy oczyszczony efekt, odzyskujesz 1 Energii, 1 Kondycji i zwiększasz kolejne zadawane obrażenia od Ognia o 1. Można użyć raz na 4 tury, jako darmowej akcji.\n\nDodatkowo, stajesz się odporny na negatywne efekty zimnego klimatu. Postać jest zawsze ciepła w dotyku i stanowi delikatne źródło światła [do 5 j. w całkowitej ciemności, otrzymuje wówczas karę -5 na „Ukrycie”]",
           fields: {
             "Czas rzucania": "darmowe",
             Odnowienie: "raz na 4 tury",
@@ -309,7 +309,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Furia Ognistych Kopnięć",
           page: 126,
-          text: "zwiększa zasięg odskoku z „Kopnięcia Wschodzącego Słońca” do 5j. Po wykonaniu zdolności możesz odskoczyć w dowolną stronę i odległość [nie tylko na maksymalną], oraz jeśli wylądujesz na innej istocie, możesz powtórzyć tę zdolność jako akcję darmową, o standardowym koszcie Energii. Darmowe użycia „Kopnięcia Wschodzącego Słońca” z efektu „Nauk Klasztornych” mogą się kumulować.",
+          text: "zwiększa zasięg odskoku z „Kopnięcia Wschodzącego Słońca” do 5j. Po wykonaniu zdolności możesz odskoczyć w dowolną stronę i odległość [nie tylko na maksymalną], oraz jeśli wylądujesz na innej istocie, możesz powtórzyć tę zdolność jako akcję darmową, o standardowym koszcie Energii.\n\nDarmowe użycia „Kopnięcia Wschodzącego Słońca” z efektu „Nauk Klasztornych” mogą się kumulować.",
           classPathId: "classPath:mnich:droga_plomienia",
           level: 21,
         },
