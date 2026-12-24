@@ -431,12 +431,14 @@ const data: ClassFile = {
           level: 25,
           activation: "pasywna",
           grants: [
-            { kind: "sheetStat", stat: "courage", amount: 30 },
             {
               kind: "resourceMax",
               resource: "health",
               amount: 10,
             },
+            { kind: "sheetStat", stat: "courage", amount: 30 },
+            { kind: "skillChance", skillId: "skill:koncentracja", amount: 10 },
+            { kind: "skillChance", skillId: "skill:wytrzymalosc", amount: 10 },
           ],
         },
         {

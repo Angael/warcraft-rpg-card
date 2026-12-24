@@ -43,6 +43,14 @@ const data: PathFile = {
           text: "Twoja Maksymalna Energia zwiększa się o 1+1/10 CHA. Zwiększa Współczynnik Doświadczenia o 1/5 CHA %.",
           classPathId: "classPath:mag:mag_dalaranu",
           level: 1,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 1,
+              per: { of: "CHA", every: 10 },
+            },
+          ],
         },
         {
           id: "pathOption:mag:mag_dalaranu:1:ksiega_zaklec",

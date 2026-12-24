@@ -24,6 +24,8 @@ import {
   type GrantCondition,
   type GrantPointPool,
   type GrantResource,
+  type GrantScale,
+  type GrantScaleSource,
   type SheetStat,
   choiceKey,
 } from "@wrpg/handbook";
@@ -53,12 +55,58 @@ const POOL_LABEL: Record<GrantPointPool, string> = {
 
 const signed = (amount: number) =>
   `${amount >= 0 ? "+" : ""}${String(amount).replace(".", ",")}`;
-
 const SHEET_STAT_LABEL: Record<SheetStat, string> = {
-  courage: "Odwaga",
-  chargeDamage: "Obrażenia szarży",
-  maxLoad: "Maks. obciążenie",
+  criticalChance: "% do trafienia krytycznego",
+  courage: " Odwagi",
+  chargeDamage: " do obrażeń Szarży",
+  maxLoad: " j. Obciążenia",
+  magicSkills: " UM",
 };
+
+const SCALE_LABEL: Partial<Record<GrantScaleSource, string>> = {
+  level: "poziomu",
+  madness: "Szaleństwa",
+  criticalChance: "szansy na trafienie krytyczne",
+  movement: "zasięgu Ruchu",
+};
+
+/** "+4", or with a growing part "+1+1/15 SPT", "+3 za każdy poziom: Ukrycie", "+1 przy 40 SPT". */
+const bonus = ({
+  amount,
+  per,
+}: { amount: number; per?: GrantScale }): { value: string; tail: string } => {
+  if (!per) return { value: signed(amount), tail: "" };
+  const { of, every, times = 1, max } = per;
+  const name = of.startsWith("skill:")
+    ? getSkillNameByKey(of)
+    : (SCALE_LABEL[of] ?? of);
+  if (max === times)
+    return { value: `+${max}`, tail: ` (przy ${every} ${name})` };
+  if (every > 1 && times === 1 && !max)
+    return {
+      value: `${amount ? signed(amount) : ""}+1/${every} ${name}`,
+      tail: "",
+    };
+  const each = of.startsWith("skill:")
+    ? `za każdy poziom: ${name}`
+    : every > 1
+      ? `za każde ${every} ${name}`
+      : of.startsWith("basicSkills")
+        ? `za każdą z umiejętności podstawowych na poziomie ${of.slice(-1)}`
+        : `za każdy punkt ${name}`;
+  return {
+    value: `${amount ? signed(amount) : ""}+${times}`,
+    tail: ` ${each}${max ? ` (maks. ${max})` : ""}`,
+  };
+};
+const bonusLabel = (
+  grant: { amount: number; per?: GrantScale },
+  target: string,
+): string => {
+  const { value, tail } = bonus(grant);
+  return `${value}${target}${tail}`;
+};
+
 const abilityName = (abilityId: string) =>
   handbookAbility(abilityId)?.name ?? abilityId;
 const schoolName = (schoolId: string) =>
@@ -72,13 +120,6 @@ const conditionSuffix = (when: GrantCondition | undefined): string => {
       : ` (jeśli masz: ${handbookNameOf(when.has) ?? when.has})`;
   return level + has;
 };
-
-/** "+2", or "+2 i 1/5 poziomu" for a bonus that grows. */
-const characteristicBonus = ({
-  amount,
-  perLevels,
-}: { amount: number; perLevels?: number }) =>
-  `${signed(amount)}${perLevels ? ` i 1/${perLevels} poziomu` : ""}`;
 
 const summarizeEffect = (
   entryId: string,
@@ -95,7 +136,7 @@ const summarizeEffect = (
     case "skillChance":
       return [
         {
-          label: `${getSkillNameByKey(grant.skillId)}: szansa ${signed(grant.amount)}`,
+          label: `${getSkillNameByKey(grant.skillId)}: szansa ${bonusLabel(grant, "")}`,
         },
       ];
     case "ability":
@@ -169,7 +210,7 @@ const summarizeEffect = (
       return [{ label: `Do wyboru: ${labels.join(" / ")}` }];
     }
     case "characteristic":
-      return [{ label: `${characteristicBonus(grant)} ${grant.stat}` }];
+      return [{ label: bonusLabel(grant, ` ${grant.stat}`) }];
     case "characteristicChoice": {
       const pick = picks[choiceKey(entryId, grant.id)];
       return [
@@ -180,10 +221,10 @@ const summarizeEffect = (
     }
     case "resourceMax":
       return [
-        { label: `${signed(grant.amount)} ${RESOURCE_LABEL[grant.resource]}` },
+        { label: bonusLabel(grant, ` ${RESOURCE_LABEL[grant.resource]}`) },
       ];
     case "destinyPoints":
-      return [{ label: `${signed(grant.amount)} Punkty Przeznaczenia` }];
+      return [{ label: bonusLabel(grant, " Punkty Przeznaczenia") }];
     case "movement":
       return [
         {
@@ -191,7 +232,13 @@ const summarizeEffect = (
         },
       ];
     case "speed":
-      return [{ label: `Szybkość ${signed(grant.amount)}` }];
+      return [{ label: `Szybkość ${bonusLabel(grant, "")}` }];
+    case "sheetStat": {
+      const { stat, insteadOf } = grant;
+      const swap = insteadOf ? `${insteadOf.to} zamiast ${insteadOf.from}` : "";
+      const label = bonusLabel(grant, SHEET_STAT_LABEL[stat]);
+      return [{ label: swap ? `${label}, ${swap}` : label }];
+    }
     case "points":
       return [{ label: `${signed(grant.amount)} ${POOL_LABEL[grant.pool]}` }];
     case "armor":
@@ -200,16 +247,6 @@ const summarizeEffect = (
           label: `Pancerz ${signed(grant.amount)}${grant.unlessWorn ? " (bez pancerza na Głowie)" : ""}`,
         },
       ];
-    case "sheetStat": {
-      const { stat, amount, per, atLeast, insteadOf } = grant;
-      const parts = [
-        amount === undefined ? "" : signed(amount),
-        per ? `+1/${per.points} ${per.characteristic}` : "",
-        insteadOf ? `${insteadOf.to} zamiast ${insteadOf.from}` : "",
-        atLeast ? `(od ${atLeast.value} ${atLeast.characteristic})` : "",
-      ].filter(Boolean);
-      return [{ label: `${SHEET_STAT_LABEL[stat]} ${parts.join(", ")}` }];
-    }
     case "schoolAccess":
       return [
         {
@@ -266,7 +303,8 @@ const mergeAllCharacteristics = (
       grant.kind === "characteristic" &&
       first?.kind === "characteristic" &&
       grant.amount === first.amount &&
-      grant.perLevels === first.perLevels &&
+      grant.per?.of === first.per?.of &&
+      grant.per?.every === first.per?.every &&
       !grant.when,
   );
   return same.length === GRANT_CHARACTERISTICS.length ? same : [];
@@ -282,7 +320,7 @@ export const grantSummaries = (
   return grants.flatMap((grant) => {
     if (!merged.includes(grant)) return summarize(entryId, grant, picks);
     if (grant !== merged[0] || grant.kind !== "characteristic") return [];
-    return [{ label: `${characteristicBonus(grant)} do wszystkich Cech` }];
+    return [{ label: bonusLabel(grant, " do wszystkich Cech") }];
   });
 };
 

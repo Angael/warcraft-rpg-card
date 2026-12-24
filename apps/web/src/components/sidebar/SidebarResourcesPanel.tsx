@@ -7,6 +7,7 @@ import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
 import { passTimeOnSheet } from "@/campaign/renewal/localTime";
 import type { Pool } from "@/campaign/renewal/renewal";
 import { useOwnRenewal } from "@/campaign/renewal/useOwnRenewal";
+import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
   CLASS_POOLS,
   RESOURCE_VISUALS,
@@ -18,7 +19,9 @@ import { restingPools } from "@/domain/engine/pools";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { maxBreakdown } from "@/lib/maxBreakdown";
 import { poolHint } from "@/lib/poolHint";
+import type { StatBreakdown } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import {
@@ -38,12 +41,47 @@ import { type ReactNode, memo, useState } from "react";
 import { GmBonusDialog } from "./GmBonusDialog";
 import classes from "./SidebarResourcesPanel.module.css";
 
+/** The resource's name; pointing at it shows how its maximum comes together, and its rule. */
+function ResourceName({
+  hint,
+  maximum,
+  children,
+}: { hint?: string; maximum?: StatBreakdown; children: ReactNode }) {
+  const name = (
+    <Text
+      size="xs"
+      weight="semibold"
+      color="muted"
+      style={hint || maximum ? { cursor: "help" } : undefined}
+    >
+      {children}
+    </Text>
+  );
+  if (maximum)
+    return (
+      <Tooltip
+        width={460}
+        content={<FormulaBreakdown segment={maximum} note={hint} />}
+      >
+        {name}
+      </Tooltip>
+    );
+  return hint ? (
+    <Tooltip label={hint} width={460}>
+      {name}
+    </Tooltip>
+  ) : (
+    name
+  );
+}
+
 const { icon: PreparationIcon, tone: preparationTone } =
   RESOURCE_VISUALS.preparation;
 
 interface SidebarResourceSliderProps {
   label: string;
   tooltip?: string;
+  maximum?: StatBreakdown;
   value: number;
   max: number;
   resource: ResourceKey;
@@ -57,6 +95,7 @@ interface SidebarResourceSliderProps {
 function SidebarResourceSlider({
   label,
   tooltip,
+  maximum,
   value,
   max,
   resource,
@@ -65,29 +104,15 @@ function SidebarResourceSlider({
   onChange,
 }: SidebarResourceSliderProps) {
   const { icon: Icon, tone } = RESOURCE_VISUALS[resource];
-  const heading = (
-    <Text
-      size="xs"
-      weight="semibold"
-      color="muted"
-      style={tooltip ? { cursor: "help" } : undefined}
-    >
-      {label}
-    </Text>
-  );
   return (
     <div {...renewalPoolProps(pool, tone)}>
       <NudgeSlider
         name={label}
         label={
           <span className={classes.labelLine}>
-            {tooltip ? (
-              <Tooltip label={tooltip} width={460}>
-                {heading}
-              </Tooltip>
-            ) : (
-              heading
-            )}
+            <ResourceName hint={tooltip} maximum={maximum}>
+              {label}
+            </ResourceName>
             {added ? null : <RenewalDelta pool={pool} tone={tone} withReason />}
             <AlreadyAdded amount={added} />
           </span>
@@ -108,6 +133,7 @@ function PointsRow({
   icon,
   description,
   tooltip,
+  maximum,
   value,
   min = 0,
   max,
@@ -120,33 +146,20 @@ function PointsRow({
   icon?: ReactNode;
   description?: string;
   tooltip?: string;
+  maximum?: StatBreakdown;
   value: number;
   min?: number;
   max: number;
   onChange: (value: number) => void;
 }) {
-  const name = (
-    <Text
-      size="xs"
-      weight="semibold"
-      color="muted"
-      style={tooltip ? { cursor: "help" } : undefined}
-    >
-      {icon}
-      {label}
-    </Text>
-  );
   return (
     <Group justify="space-between" gap="xs" wrap="nowrap">
       <div className={classes.pointsName}>
         <span className={classes.labelLine}>
-          {tooltip ? (
-            <Tooltip label={tooltip} width={460}>
-              {name}
-            </Tooltip>
-          ) : (
-            name
-          )}
+          <ResourceName hint={tooltip} maximum={maximum}>
+            {icon}
+            {label}
+          </ResourceName>
           {pool ? (
             <RenewalDelta pool={pool.pool} tone={pool.tone} withReason />
           ) : null}
@@ -291,6 +304,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         <SidebarResourceSlider
           label="Zdrowie"
           tooltip={GAME_TOOLTIPS.zycie}
+          maximum={maxBreakdown(derived, "health")}
           pool="health"
           value={health.current}
           max={health.max}
@@ -318,6 +332,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             label={label}
             pool={key}
             tooltip={poolHint(character, key)}
+            maximum={maxBreakdown(derived, key)}
             value={current}
             max={max}
             resource={key}
@@ -332,6 +347,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         <SidebarResourceSlider
           label="Kondycja"
           tooltip={GAME_TOOLTIPS.kondycja}
+          maximum={maxBreakdown(derived, "stamina")}
           pool="stamina"
           value={stamina.current}
           max={stamina.max}
@@ -349,6 +365,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             label={label}
             value={current}
             pool={field}
+            maximum={maxBreakdown(derived, field)}
             max={max}
             resource={field}
             added={added(field)}
@@ -383,6 +400,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               />
             }
             tooltip={GAME_TOOLTIPS.punktyPrzygotowania}
+            maximum={maxBreakdown(derived, "preparationPoints")}
             pool={{ pool: "preparationPoints", tone: preparationTone }}
             value={preparationPoints}
             max={maxPreparationPoints}
@@ -391,6 +409,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           <PointsRow
             label="Przeznaczenie"
             tooltip={GAME_TOOLTIPS.punktyPrzeznaczenia}
+            maximum={maxBreakdown(derived, "destinyPoints")}
             pool={{ pool: "destinyPoints", tone: "accent" }}
             value={destinyPoints}
             max={maxDestinyPoints}

@@ -24,3 +24,4 @@ export * from "./composites/ZoomStage";
 export * from "./composites/useZoom";
 export * from "./composites/TextLists";
 export * from "./composites/AddCard";
+export * from "./composites/UnlockBurst";

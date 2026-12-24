@@ -340,6 +340,12 @@ const data: PathFile = {
           text: "zyskujesz +10 bonusu do szansy na „Wytrzymałość” i „Koncentrację”. Zyskujesz odporność na efekty „Strachu”. Nie możesz odczuwać już smutku, jak również zyskujesz +4 do Charyzmy (CHA) i +4 do Inteligencji (INT).",
           classPathId: "classPath:lotr:blazen",
           level: 23,
+          grants: [
+            { kind: "skillChance", skillId: "skill:wytrzymalosc", amount: 10 },
+            { kind: "skillChance", skillId: "skill:koncentracja", amount: 10 },
+            { kind: "characteristic", stat: "CHA", amount: 4 },
+            { kind: "characteristic", stat: "INT", amount: 4 },
+          ],
         },
       ],
     },

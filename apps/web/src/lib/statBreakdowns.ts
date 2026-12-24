@@ -197,7 +197,10 @@ export const statBreakdowns = (
       ].join(" + "),
       sources(chargeDamage.bonus),
     ),
-    criticalChance: explainStat("Trafienie Krytyczne"),
+    criticalChance: explainStat(
+      "Trafienie Krytyczne",
+      sources(derived.sheetStats.criticalChance.bonus),
+    ),
     load: explainStat("Obciążenie", [
       fromAthletics(athleticsBonus.maxLoad),
       ...sources(maxLoad.bonus),

@@ -153,6 +153,7 @@ const data: SchoolFile = {
       text: "Zwiększa Odwagę o 10. Zdanie testu na odwagę przywraca 1d4 punkty Energii.",
       activation: "pasywna",
       circle: 1,
+      grants: [{ kind: "sheetStat", stat: "courage", amount: 10 }],
     },
     {
       id: "ability:dyscyplina:slowo_mocy_tarcza",

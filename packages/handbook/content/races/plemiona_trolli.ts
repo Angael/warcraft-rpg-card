@@ -292,6 +292,7 @@ const data: RaceFile = {
               unit: "turn",
             },
           },
+          grants: [{ kind: "sheetStat", stat: "courage", amount: 20 }],
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:elortha_no_shadra",
@@ -318,6 +319,13 @@ const data: RaceFile = {
               unit: "turn",
             },
           },
+          grants: [
+            {
+              kind: "skillChance",
+              skillId: "skill:spostrzegawczosc",
+              amount: 10,
+            },
+          ],
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:ueetay_no_mueh_zala",

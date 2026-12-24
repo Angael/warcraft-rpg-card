@@ -7,7 +7,13 @@
  */
 import type { QuestState } from "@/domain/quests/quests";
 import { useCharacterStore } from "@/store/characterStore";
-import { Button, NumberStepper, Text } from "@/ui";
+import {
+  Button,
+  NumberStepper,
+  Text,
+  UnlockBurst,
+  useJustUnlocked,
+} from "@/ui";
 import { Check, StickyNote } from "lucide-react";
 import s from "./QuestTracker.module.css";
 
@@ -21,11 +27,12 @@ export interface QuestTrackerProps {
 }
 
 export function QuestTracker({
-  state: { steps, done, completesItself, rewardWaits },
+  state: { steps, done, completesItself, countOnly, rewardWaits },
   onCount,
   onDone,
   onNote,
 }: QuestTrackerProps) {
+  const fresh = useJustUnlocked(done);
   let ownIndex = 0;
   return (
     <div className={s.tracker} data-done={done || undefined}>
@@ -52,7 +59,7 @@ export function QuestTracker({
         );
       })}
       <div className={s.actions}>
-        {onDone ? (
+        {onDone && !countOnly ? (
           <Button
             size="xs"
             variant={done ? "light" : "default"}
@@ -68,6 +75,7 @@ export function QuestTracker({
             Ukończone
           </Text>
         ) : null}
+        {fresh ? <UnlockBurst /> : null}
         {onNote && steps.length === 0 && !done ? (
           <Button
             size="xs"

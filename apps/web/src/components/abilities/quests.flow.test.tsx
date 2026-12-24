@@ -2,9 +2,9 @@
 /** A quest ability on the sheet: counting completes it, its reward joins the sheet and both survive a reload. */
 import { toPersistedCharacter } from "@/domain/save/persist";
 import { fillDerivedFields } from "@/domain/save/saveV2";
-import { openApp, readSave, seedSave } from "@/test/renderApp";
+import { openApp, seedSave } from "@/test/renderApp";
 import { createDefaultCharacter } from "@/types/character";
-import { screen, waitFor, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { beforeEach, expect, it } from "vitest";
 
 const POTIONS = "pathOption:mag:alchemik:1:kunsztowne_mikstury";
@@ -55,17 +55,24 @@ it("the last counted potion completes the quest and gives its INT, also after a 
   expect(await stat("Inteligencja \\(INT\\)")).toBe(before + 4);
 });
 
-it("a Zielarz quest marked on its card is the one of the alchemy page", async () => {
+it("the counter on a Zielarz card is the one of the alchemy page, and completes it by itself", async () => {
   const before = await stat("Percepcja \\(PER\\)");
-  const user = await openApp("/abilities");
+  let user = await openApp("/abilities");
   const quest = await card(/Zielarz: Adept/);
+  expect(quest.queryByRole("button", { name: /ukończone/i })).toBeNull();
+  const field = quest.getByLabelText("Herbalizm (PP)");
+  await user.clear(field);
+  await user.type(field, "9{Enter}");
+  user = await openApp("/alchemy");
+  expect(screen.queryAllByTestId("herbalism-reward")).toHaveLength(0);
   await user.click(
-    quest.getByRole("button", { name: "Oznacz jako ukończone" }),
+    await screen.findByRole("button", {
+      name: "Punkty Przygotowania zużyte na Herbalizm: +1",
+    }),
   );
-  await waitFor(() =>
-    expect(JSON.stringify(readSave())).toContain(
-      `"completedQuestIds":["${ADEPT}"]`,
-    ),
+  expect((await screen.findByTestId("herbalism-reward")).textContent).toContain(
+    "Zielarz: Adept",
   );
+  expect(screen.getAllByTestId("unlock-burst")).toHaveLength(1);
   expect(await stat("Percepcja \\(PER\\)")).toBe(before + 3);
 });

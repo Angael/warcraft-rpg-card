@@ -24,6 +24,7 @@ import {
   GRANT_POINT_POOLS,
   GRANT_RESOURCES,
   type Grant,
+  SHEET_STATS,
   STAT_GRANT_KINDS,
   type SheetStat,
   type SheetStatGrant,
@@ -296,6 +297,16 @@ const skillGrantIssues = (
     return [`unknown grant kind ${String(kind)}`];
   if (typeof skillId !== "string" || !skills.maxRank.has(skillId))
     return [`${kind}: unknown skill ${String(skillId)}`];
+  if (kind === "skillChance" && grant.per !== undefined) {
+    const problem = scaleShapeIssue(grant);
+    if (problem) return [`skillChance ${skillId}: ${problem}`];
+    const named = clausesOf(entry).some(
+      (clause) => namesSkill(clause, skillId) && scaleStated(clause, grant),
+    );
+    return named
+      ? []
+      : [`skillChance ${skillId}: no clause in the text states its formula`];
+  }
   if (kind === "skillChance") {
     if (!positiveInt(grant.amount) || grant.amount > MAX_CHANCE_BONUS)
       return [`skillChance ${skillId}: amount must be 1..${MAX_CHANCE_BONUS}`];
@@ -849,7 +860,83 @@ const clausesOf = (entry: HandbookEntry): string[] =>
     stripLinks(raw).split(/[.;\n]|\s[-–]\s|\|/),
   );
 const atomsOf = (clause: string): string[] =>
-  clause.split(/,(?!\d)|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
+  clause.split(/,(?!\d|\s+wybran)|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
+
+const SHEET_STAT_WORDS: Record<SheetStat, RegExp> = {
+  criticalChance: /krytyczn/i,
+  courage: /Odwa[gd]/i,
+  chargeDamage: /Szarż/i,
+  maxLoad: /Obciążeni/i,
+  magicSkills: /\bUM\b|Umiejętnoś\w* Magiczn/,
+};
+
+/** Every word of the skill's id is in the text, inflected or not. */
+const namesSkill = (text: string, skillId: string): boolean => {
+  const words = wordsOf(text);
+  return wordsOf(skillId.slice("skill:".length).replaceAll("_", " ")).every(
+    (part) => words.some((word) => sameWord(word, part)),
+  );
+};
+
+const SCALE_WORDS: Record<string, RegExp> = {
+  ...STAT_WORDS,
+  level: /poziom/i,
+  madness: /Szaleństw/i,
+  criticalChance: /krytyczn/i,
+  movement: /Ruchu/i,
+  basicSkillsAt3: /podstawow\S* podniesion\S* na poziom 3/i,
+  basicSkillsAt5: /podstawow\S* rozwinięt\S* na poziom 5/i,
+};
+
+const scaleShapeIssue = (
+  grant: Record<string, unknown>,
+): string | undefined => {
+  const { per, amount } = grant;
+  if (!isObject(per)) return "per must be an object";
+  if (!Number.isInteger(amount) || Math.abs(Number(amount)) > MAX_STAT_AMOUNT)
+    return "amount must be an integer";
+  const { of, every, times, max } = per;
+  if (
+    typeof of !== "string" ||
+    !(Object.hasOwn(SCALE_WORDS, of) || /^skill:[a-z0-9_]+$/.test(of))
+  )
+    return `per: unknown source ${String(of)}`;
+  if (!positiveInt(every)) return "per: every must be a positive integer";
+  for (const value of [times, max])
+    if (value !== undefined && !positiveInt(value))
+      return "per: times and max must be positive integers";
+  return undefined;
+};
+
+/** Whether a clause states a growing bonus: its printed formula, or each of its numbers beside what is counted. */
+const scaleStated = (
+  clause: string,
+  grant: Record<string, unknown>,
+): boolean => {
+  const { of, every, times, max } = grant.per as {
+    of: string;
+    every: number;
+    times?: number;
+    max?: number;
+  };
+  const amount = Number(grant.amount);
+  const names = SCALE_WORDS[of];
+  if (names && times === undefined && max === undefined && every > 1) {
+    const start = amount ? `(^|[^0-9])${amount}\\s*\\+\\s*` : "(^|[^0-9]\\+?)";
+    const formula = new RegExp(
+      `${start}1/${every}\\s+(?:\\S+\\s+){0,2}?\\(?(${names.source})`,
+      names.flags,
+    );
+    if (formula.test(clause)) return true;
+  }
+  return (
+    (names ? names.test(clause) : namesSkill(clause, of)) &&
+    [amount, every === 1 ? 0 : every, times === 1 ? 0 : (times ?? 0)].every(
+      (value) =>
+        !value || new RegExp(`(^|[^0-9])${value}([^0-9]|$)`).test(clause),
+    )
+  );
+};
 
 /**
  * Whether the entry's text states a numeric grant: an atom of a clause (a comma, "lub", "i"
@@ -881,6 +968,9 @@ export const statStated = (
     case "speed":
       names = /Szybkoś/i;
       break;
+    case "sheetStat":
+      names = SHEET_STAT_WORDS[grant.stat as SheetStat] ?? /$^/;
+      break;
     case "abilityPoints":
       names = /\bPU\b/;
       break;
@@ -900,10 +990,23 @@ export const statStated = (
     default:
       return false;
   }
-  const states = (text: string) =>
-    names.test(text) &&
-    (amountIn(text, amount) ||
-      (allowOneWord && amount === 1 && ONE_WORD.test(text)));
+  if (grant.per !== undefined)
+    return clausesOf(entry).some(
+      (clause) =>
+        (names.test(clause) ||
+          (grant.kind === "characteristic" && ALL_STATS.test(clause))) &&
+        scaleStated(clause, grant),
+    );
+  const states = (raw: string) => {
+    // "o 3%" is the whole number here, not a share of something.
+    const text =
+      grant.kind === "sheetStat" ? raw.replace(/(\d)\s?%/g, "$1") : raw;
+    return (
+      names.test(text) &&
+      (amountIn(text, amount) ||
+        (allowOneWord && amount === 1 && ONE_WORD.test(text)))
+    );
+  };
   return clausesOf(entry).some((clause) => {
     if (atomsOf(clause).some(states)) return true;
     if (
@@ -924,41 +1027,18 @@ export const statStated = (
   });
 };
 
-const SHEET_STAT_WORDS: Record<SheetStat, RegExp> = {
-  courage: /Odwa[gd]/i,
-  chargeDamage: /Szarż/i,
-  maxLoad: /Obciążeni/i,
-};
-
-/** What is wrong with a `sheetStat` grant: its shape, or a part the text doesn't state. */
-const sheetStatProblem = (
+/** "może zastąpić swoją Żywotnością (STA) wartość Ducha (SPT) we wzorze": both are named in one clause. */
+const insteadOfProblem = (
   entry: HandbookEntry,
   grant: Record<string, unknown>,
 ): string | undefined => {
-  const { stat, amount, per, atLeast, insteadOf } =
-    grant as unknown as SheetStatGrant;
-  const words = SHEET_STAT_WORDS[stat];
-  if (!words) return "unknown sheet stat";
-  if (amount === undefined && !per && !insteadOf)
-    return "needs an amount, `per` or `insteadOf`";
-  if (amount !== undefined && !nonZeroInt(amount))
-    return "amount must be a non-zero integer";
-  const clause = clausesOf(entry).filter((text) => words.test(text));
-  const stated =
-    (amount === undefined || clause.some((text) => amountIn(text, amount))) &&
-    (!per ||
-      clause.some((text) =>
-        text.includes(`1/${per.points} ${per.characteristic}`),
-      )) &&
-    (!atLeast ||
-      clause.some((text) =>
-        text.includes(`${atLeast.value} ${atLeast.characteristic}:`),
-      )) &&
-    (!insteadOf ||
-      clause.some((text) =>
-        [insteadOf.from, insteadOf.to].every((name) => text.includes(name)),
-      ));
-  return stated ? undefined : "no clause in the text states it";
+  const { insteadOf } = grant as unknown as SheetStatGrant;
+  return !insteadOf ||
+    clausesOf(entry).some((text) =>
+      [insteadOf.from, insteadOf.to].every((name) => text.includes(name)),
+    )
+    ? undefined
+    : "no clause in the text states the swap";
 };
 
 const MAX_STAT_AMOUNT = 50;
@@ -974,11 +1054,17 @@ export const statGrantIssues = (
 ): string[] => {
   const kind = String(grant.kind);
   if (kind === "sheetStat") {
-    const problem = sheetStatProblem(entry, grant);
-    return problem ? [`${kind} ${JSON.stringify(grant)}: ${problem}`] : [];
+    const problem = insteadOfProblem(entry, grant);
+    if (problem) return [`${kind} ${JSON.stringify(grant)}: ${problem}`];
   }
   const label = `${kind} ${JSON.stringify({ ...grant, kind: undefined })}`;
   const shape = (): string | undefined => {
+    if (
+      grant.kind === "sheetStat" &&
+      !(SHEET_STATS as readonly string[]).includes(String(grant.stat))
+    )
+      return "unknown sheet stat";
+    if (grant.per !== undefined) return scaleShapeIssue(grant);
     switch (kind) {
       case "characteristic":
         if (
@@ -1038,13 +1124,6 @@ export const statGrantIssues = (
   };
   const problem = shape();
   if (problem) return [`${label}: ${problem}`];
-  if (
-    grant.perLevels !== undefined &&
-    !clausesOf(entry).some((clause) =>
-      clause.includes(`${grant.amount}+1/${grant.perLevels} poziomu`),
-    )
-  )
-    return [`${label}: no clause in the text states its growth with levels`];
   if (!statStated(entry, grant))
     return [`${label}: no clause in the text states it`];
   return [];

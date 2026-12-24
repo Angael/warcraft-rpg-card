@@ -156,7 +156,7 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   Other effects stay in `text` until their engine area lands, so a missing kind is not a claim
   that the entry gives nothing else.
 - Numeric bonuses (standing; amounts add up across sources):
-  - `characteristic` `{ stat, amount }`: "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4"; `stat` is one
+  - `characteristic` `{ stat, amount, per? }`: "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4"; `stat` is one
     of the sheet's nine (`WS`, `BS`, `STR`, `AGY`, `STA`, `INT`, `SPT`, `CHA`, `PER`). "+N do
     wszystkich Cech" is nine grants. "X lub Y" is a `choice` (id `characteristic`, option ids the
     lowercase stat), e.g. a class's "+2 STA lub +2 CHA".
@@ -182,17 +182,22 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     owns it (bought, or given by a source gained at the same level or earlier).
   - `armor` `{ amount, unlessWorn? }`: "zwiększa Pancerz o 1"; halves count. `unlessWorn: "Głowa"`: "jeśli postać nie nosi
     elementu pancerza na Głowie".
-  - `characteristic` also takes `perLevels`: "o 2+1/5 poziomu" is `amount: 2, perLevels: 5`.
-  - `sheetStat` `{ stat, amount?, per?, atLeast?, insteadOf? }`: a standing change of `courage` (Odwaga), `chargeDamage`
-    (Szarża's damage) or `maxLoad` (Maksymalne Obciążenie): "+5", "1/20 STA", "40 STR: …", "może zastąpić STA wartość
-    SPT we wzorze" (the sheet takes the higher one).
+  - `sheetStat` `{ stat, amount, per?, insteadOf? }`: a standing change of a number with its own formula: `courage`
+    (Odwaga), `chargeDamage` (Szarża's damage), `maxLoad` (Maksymalne Obciążenie), `criticalChance` ("szansa na
+    trafienie krytyczne o 3%" is 3) or `magicSkills` (UM). `insteadOf` is "może zastąpić STA wartość SPT we wzorze"
+    (the sheet takes the higher one).
+  - `per` `{ of, every, times?, max? }` on `characteristic`, `skillChance`, `resourceMax`, `destinyPoints`, `speed` and
+    `sheetStat`: the part of the bonus that grows with another number of the sheet, added to `amount`. "1+1/15 SPT" is
+    `amount: 1, per: { of: "SPT", every: 15 }`; "+3 za każdy poziom „Ukrycia”" is `amount: 0, per: { of: "skill:ukrycie",
+    every: 1, times: 3 }`; a threshold ("40 STR: … o 4") is `per: { of: "STR", every: 40, times: 4, max: 4 }`. What it can
+    grow with is `GrantScaleSource`. Every step is rounded down.
   Standing numeric bonuses can appear inside `choice` options. Keep situational effects (forms,
-  stances, worn armor, per item or per ally), formulas of other stats, and bonuses to unmodelled
-  stats in `text`.
+  stances, worn armor or a shield, per item or per ally) and bonuses to unmodelled stats in `text`, and list the entry
+  in `apps/web/src/components/abilities/manualEntries.ts`, so the player knows to count it.
   Skipped entries whose text is broken or needs an inner pick the format cannot hold yet:
   `kopyta` ("+0/+1/+/1" typo), `dary_zywiolow` and `wybraniec_wladcy_zywiolow` (choice within a
-  choice), `przedsiebiorca` (PU only for ranks 1–2), `swiadek_przeznaczenia`.
-  Myrmidon growth, size and skill-rank formulas stay in prose. Eteryczni’s Energy-dependent
+  choice), `swiadek_przeznaczenia`; `przedsiebiorca` counts all but its PU and Reputacja.
+  Size changes stay in prose. Eteryczni’s Energy-dependent
   progression stays in prose. The dragonflight grants use the chosen row’s character blessing.
   TODO(rules): literal readings to confirm: `bukanier` level 13 option grants the "+3 PER" its text states though its name is a skill
   increase; "Otrzymujesz N PU" (`pelne_uswiecenie`, `hold_natury`) and Kolcobestie's "+2 PU (only

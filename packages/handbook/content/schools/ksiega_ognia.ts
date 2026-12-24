@@ -381,6 +381,7 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 4 }],
     },
     {
       id: "ability:ksiega_ognia:ogniste_pociski",

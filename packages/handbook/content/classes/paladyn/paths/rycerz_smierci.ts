@@ -192,6 +192,7 @@ const data: PathFile = {
           text: "zadanie wrogowi obrażeń [[atakiem podstawowym|keyword:atak_podstawowy]] przywraca Ci 2 punkty [[Życia|keyword:zycie]] (efekt aktywuje się maksymalnie raz na turę). Zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] o 4%.",
           classPathId: "classPath:paladyn:rycerz_smierci",
           level: 11,
+          grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 4 }],
         },
         {
           id: "pathOption:paladyn:rycerz_smierci:11:moc_mrozu",
@@ -543,6 +544,11 @@ const data: PathFile = {
           classId: "class:rycerz_smierci",
           level: 20,
           activation: "pasywna",
+          grants: [
+            { kind: "resourceMax", resource: "health", amount: 5 },
+            { kind: "resourceMax", resource: "energy", amount: 2 },
+            { kind: "sheetStat", stat: "criticalChance", amount: 3 },
+          ],
         },
         {
           id: "talent:rycerz_smierci:20:szkieletowy_giermek",

@@ -222,6 +222,7 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [{ kind: "resourceMax", resource: "energy", amount: -1 }],
     },
     {
       id: "ability:wielka_ksiega_grzybow:grzybowa_nova",
@@ -350,6 +351,7 @@ const data: SchoolFile = {
       activation: "pasywna",
       circle: 3,
       puCost: 2,
+      grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 2 }],
     },
     {
       id: "ability:wielka_ksiega_grzybow:przeznaczenie_grzybow",

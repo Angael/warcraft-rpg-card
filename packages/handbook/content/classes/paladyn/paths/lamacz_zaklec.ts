@@ -265,6 +265,7 @@ const data: PathFile = {
           text: "zwiększa Inteligencję (INT) Łamacza Zaklęć o 4. Kiedy twój [[atak podstawowy|keyword:atak_podstawowy]] zada obrażenia wrogowi, możesz użyć jednorazowo „Ochrony od Magii” jako akcji darmowej.",
           classPathId: "classPath:paladyn:lamacz_zaklec",
           level: 16,
+          grants: [{ kind: "characteristic", stat: "INT", amount: 4 }],
         },
       ],
     },

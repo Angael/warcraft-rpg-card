@@ -86,6 +86,20 @@ const data: PathFile = {
           text: "za każdą umiejętność podstawową podniesioną na poziom 3-ci, Przedsiębiorca zyskuje +2 INT i +1 CHA [maksymalnie +20 INT / +10 CHA]. Dodatkowo, kiedy posiądziesz co najmniej 7 umiejętności podstawowych na poziomie 3-cim, możesz wybrać by otrzymać +30 lub -30 Reputacji, jak również zyskujesz na stałe +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
           classPathId: "classPath:lotr:przedsiebiorca",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 0,
+              per: { of: "basicSkillsAt3", every: 1, times: 2, max: 20 },
+            },
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 0,
+              per: { of: "basicSkillsAt3", every: 1, max: 10 },
+            },
+          ],
         },
       ],
     },

@@ -549,6 +549,7 @@ export const migrateV1 = (
   const v2: SaveV2 = {
     ...shared,
     schemaVersion: SAVE_V2_VERSION,
+    alchemy: structuredClone(v1.alchemy),
     resources: {
       ...resources,
       other: { ...v1.resources.other },

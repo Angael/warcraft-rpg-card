@@ -1,4 +1,5 @@
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
+import { FIELD_EXPERIENCE_ID } from "@/domain/alchemy/handbookAlchemy";
 /** Quests on a real character: what counts, when they are done, and that only a done one gives its reward. */
 import { walkCharacter } from "@/domain/character/grantPicks";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
@@ -49,11 +50,7 @@ it("counts only what the quest's own text asks for", () => {
   for (const id of COUNTED_QUEST_IDS) {
     const task = handbookAbility(id)?.quest?.task ?? "";
     expect(task, id).not.toBe("");
-    const { steps } = questState(
-      id,
-      { level: 1, completedAlchemyQuestIds: [] },
-      sheet,
-    );
+    const { steps } = questState(id, { level: 1 }, sheet);
     for (const { label, target } of steps)
       if (label !== "Wykupione zdolności" && label !== "Poziom")
         expect(task.match(/\d+/g), id).toContain(String(target));
@@ -189,23 +186,35 @@ it("the four Zaklinacz quests share one counter, and completing one can complete
   ]);
 });
 
-it("a Zielarz quest gives its reward only when marked done, and shows the PP counter", () => {
-  const adept = "ability:ksiega_tajemnic_alchemicznych:zielarz_adept";
-  const owned = buy(mage("alchemik", 1), adept);
-  owned.alchemy = { ...owned.alchemy, herbalismPrepSpentTotal: 12 };
+it("the Herbalizm counter alone completes the Zielarz quests of „Doświadczenie Polowe”", () => {
+  const quest = (tier: string) =>
+    `ability:ksiega_tajemnic_alchemicznych:zielarz_${tier}`;
+  const owned = buy(mage("alchemik", 1), FIELD_EXPERIENCE_ID);
   const per = (character: Character) =>
     deriveCharacter(character).characteristics.PER.total;
-  expect(questOf(owned, adept)).toMatchObject({
+  const at = (points: number) =>
+    setQuestCount(owned, quest("adept"), 0, points);
+  expect(questOf(at(9), quest("adept"))).toMatchObject({
     done: false,
-    completesItself: false,
-    steps: [{ value: 12, target: 10, byHand: false }],
+    countOnly: true,
+    steps: [{ value: 9, target: 10, byHand: true }],
   });
-  const done = {
-    ...owned,
-    alchemy: { ...owned.alchemy, completedQuestIds: [adept] },
+  expect(per(at(10))).toBe(per(at(9)) + 3);
+  // One counter for all four, and the last one also asks for level 15.
+  expect(questOf(at(80), quest("mistrz"))?.done).toBe(true);
+  expect(questOf(at(80), quest("legenda"))?.done).toBe(false);
+  const veteran = {
+    ...at(80),
+    experience: { ...owned.experience, level: 15 },
   };
-  expect(per(done)).toBe(per(owned) + 3);
-  expect(setQuestDone(owned, adept, true)).toBe(owned);
+  expect(questOf(veteran, quest("legenda"))?.done).toBe(true);
+  expect(setQuestDone(owned, quest("adept"), true)).toBe(owned);
+  // Without the ability that sets the quests, the points are only points.
+  const other = {
+    ...mage("alchemik", 1),
+    alchemy: { ...owned.alchemy, herbalismPrepSpentTotal: 80 },
+  };
+  expect(deriveCharacter(other).quests[quest("adept")]).toBeUndefined();
 });
 
 it("the save keeps counters and marks, and drops anything malformed", () => {

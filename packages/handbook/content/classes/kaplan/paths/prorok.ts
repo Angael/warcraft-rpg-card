@@ -61,6 +61,13 @@ const data: PathFile = {
           text: "kiedy osiągniesz 40 SPT, zyskujesz 1 dodatkowy Punkt Przeznaczenia.",
           classPathId: "classPath:kaplan:prorok",
           level: 1,
+          grants: [
+            {
+              kind: "destinyPoints",
+              amount: 0,
+              per: { of: "SPT", every: 40, max: 1 },
+            },
+          ],
         },
         {
           id: "pathOption:kaplan:prorok:1:medrzec",
@@ -70,6 +77,14 @@ const data: PathFile = {
           text: "twoja Inteligencja rośnie o 5+1/5 SPT.",
           classPathId: "classPath:kaplan:prorok",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 5,
+              per: { of: "SPT", every: 5 },
+            },
+          ],
         },
       ],
     },

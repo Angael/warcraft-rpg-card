@@ -220,6 +220,18 @@ const data: SchoolFile = {
           amount: 3,
           when: { has: "talent:lowca:10:mistrz_przetrwania" },
         },
+        {
+          kind: "sheetStat",
+          stat: "criticalChance",
+          amount: 3,
+          when: { has: "talent:czarnoksieznik:10:mistrzostwo_zniszczenia" },
+        },
+        {
+          kind: "sheetStat",
+          stat: "magicSkills",
+          amount: 5,
+          when: { has: "talent:lowca_demonow:10:postrach_wirujacej_otchlani" },
+        },
       ],
       requirements: ["poziom 10"],
       minLevel: 10,

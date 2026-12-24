@@ -1,3 +1,4 @@
+import { FIELD_EXPERIENCE_ID } from "@/domain/alchemy/handbookAlchemy";
 /**
  * Translates choices and ledger-backed values from a v1 record into engine inputs.
  * Use in v1 save migration to preserve purchases, hand edits and old grants.
@@ -12,6 +13,7 @@ import {
 import { mapV1Decisions } from "@/domain/save/v1Decisions";
 import type { Character } from "@/types/character";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
+import { herbalismWithMarks } from "../migrations/v8ToV10";
 import { handbookAlchemyQuestIdFromV1 } from "./alchemyQuestIds";
 import { migrateClassChoiceLabels } from "./classChoiceLabels";
 import { getMinGrantedSkillRank } from "./grantLedgerRanks";
@@ -290,8 +292,14 @@ export const inputsFromV1Character = (
     character.pathDecisionHistory,
     character.talentDecisionHistory,
   );
-  inputs.completedAlchemyQuestIds = inputs.completedAlchemyQuestIds.map(
-    (id) => handbookAlchemyQuestIdFromV1(id) ?? id,
+  // v1 paid its "Zielarz" quests on their own; now they belong to the ability, which v1 may list as a granted one.
+  if (character.alchemy.completedQuestIds.length)
+    inputs.customAbilityIds = [FIELD_EXPERIENCE_ID];
+  inputs.herbalismSpent = herbalismWithMarks(
+    character.alchemy.herbalismPrepSpentTotal,
+    character.alchemy.completedQuestIds.map(
+      (id) => handbookAlchemyQuestIdFromV1(id) ?? id,
+    ),
   );
   inputs.pathOptionIds = mapped.pathOptionIds;
   inputs.talentIds = mapped.talentIds;

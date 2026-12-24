@@ -60,14 +60,6 @@ const data: SchoolFile = {
       name: "Kulturystyka",
       page: 252,
       text: "Wojownik jest niezrównanym siłaczem. Otrzymuje dodatkowe bonusy zależne od wartości swojej Siły (STR).\n\n- 30 STR: Kiedy wykonujesz rzut na atletykę, możesz wybrać by rzucić 2 razy i skorzystać z lepszego rzutu. Efekt może wystąpić maksymalnie raz na godzinę.\n- 35 STR: Możesz zużyć dodatkowo 2 punkty Kondycji, by twoja akcja „Szarża” zadała podwójne obrażenia przeszkodom, takim jak drzwi czy ściany.\n- 40 STR: Zwiększa Maksymalne Obciążenie Wojownika o 4 j.\n- 45 STR: Możesz używać 2 rzutów i wybierać korzystniejszy, przy każdym rzucie na sukces „Atletyki”, a nie tylko raz na godzinę.",
-      grants: [
-        {
-          kind: "sheetStat",
-          stat: "maxLoad",
-          amount: 4,
-          atLeast: { characteristic: "STR", value: 40 },
-        },
-      ],
       circle: 1,
       activation: "pasywna",
       puCost: 0,
@@ -80,6 +72,14 @@ const data: SchoolFile = {
             rank: 3,
           },
         ],
+      ],
+      grants: [
+        {
+          kind: "sheetStat",
+          stat: "maxLoad",
+          amount: 0,
+          per: { of: "STR", every: 40, times: 4, max: 4 },
+        },
       ],
     },
     {
@@ -240,6 +240,10 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 3,
+      grants: [
+        { kind: "movement", movement: 1, charge: 1, run: 2 },
+        { kind: "speed", amount: 3 },
+      ],
     },
     {
       id: "ability:furia:uscisk_giganta",

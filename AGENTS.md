@@ -67,12 +67,12 @@ Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaig
 - Avoid `Record<string, ...>` for race/origin/class/school maps; use typed records.
 - Catalog ability (`abilityId`) => persist only `abilityId`, ownership and the player's note (`helperNote`). Never override its name/text/cost: the engine applies path changes (renames, a transformation's own text, cost/cooldown ops shown in the card's stat rows); a GM's or player's change goes in the note.
 - Custom ability (no `abilityId`, e.g. GM-granted) => persists its own name/description/type/cost.
-- A quest ability (`quest` on the entry) gives its grants only once it is done: rules and counters in `src/domain/quests/quests.ts`, the player's marks in `character.quests`, state for the UI in `derived.quests`. The "Zielarz" quests keep `alchemy.completedQuestIds`. A task the app cannot fully see is counted by the player, never guessed.
+- A quest ability (`quest` on the entry) gives its grants only once it is done: rules and counters in `src/domain/quests/quests.ts`, the player's marks in `character.quests`, state for the UI in `derived.quests`. The "Zielarz" quests have no marks: the Herbalizm counter (`alchemy.herbalismPrepSpentTotal`) alone completes them, on the alchemy page and on a card alike. A task the app cannot fully see is counted by the player, never guessed.
 - Player picks inside a grant (class characteristic, starter ability, skill package, Loa, path-level choices) persist in `grantChoices[choiceKey(entryId, choiceId)]` as the option id.
 
 ## Abilities, schools, paths
 - Saves store handbook ids only: abilities (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`), `pathOptionIds`, `talentIds`, identities. v1 ids exist only in the save migrators.
-- Define character grants inline on their entries in `packages/handbook/content/`.
+- Define character grants inline on their entries in `packages/handbook/content/`. A standing bonus is always a grant, also one that grows with another number (`per`) or changes a number with its own formula (`sheetStat`: Odwaga, critical chance, Obciążenie, UM); it then shows under its source in the breakdowns (`statBreakdowns.ts`, `maxBreakdown.ts`) by itself.
 
 ## Validation commands
 - Package manager: `pnpm`.

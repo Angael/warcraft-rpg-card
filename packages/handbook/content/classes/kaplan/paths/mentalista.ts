@@ -163,6 +163,14 @@ const data: PathFile = {
           text: "trafienia krytyczne zdolności z Księgi Dominacji i Cienia zwiększają kolejną [[Osłonę|keyword:oslona]] rzuconą na sojusznika o 1/10 INT. Zwiększa szansę na trafienie krytyczne o 1/10 INT.",
           classPathId: "classPath:kaplan:mentalista",
           level: 8,
+          grants: [
+            {
+              kind: "sheetStat",
+              stat: "criticalChance",
+              amount: 0,
+              per: { of: "INT", every: 10 },
+            },
+          ],
         },
       ],
     },

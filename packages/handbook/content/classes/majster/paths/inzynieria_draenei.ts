@@ -184,6 +184,14 @@ const data: PathFile = {
           text: "szansa na „Majsterkowanie” postaci rośnie o +1/5 SPT. Bazowe obrażenia broni dzierżonej przez postać (o ile jest ona zaklęta efektem z Księgi Zaklinania) wzrastają o +1.",
           classPathId: "classPath:majster:inzynieria_draenei",
           level: 7,
+          grants: [
+            {
+              kind: "skillChance",
+              skillId: "skill:majsterkowanie",
+              amount: 0,
+              per: { of: "SPT", every: 5 },
+            },
+          ],
         },
       ],
     },

@@ -52,6 +52,14 @@ const data: PathFile = {
           text: "postać otrzymuje bonus do „Majsterkowania” o wartości +1/5 INT.",
           classPathId: "classPath:majster:gnomia_inzynieria",
           level: 1,
+          grants: [
+            {
+              kind: "skillChance",
+              skillId: "skill:majsterkowanie",
+              amount: 0,
+              per: { of: "INT", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:majster:gnomia_inzynieria:1:opt_3",

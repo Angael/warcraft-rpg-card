@@ -433,7 +433,6 @@ export const collectWalkedSkillGrants = (
         grant.kind === "characteristicChoice"
           ? picks[choiceKey(entryId, grant.id)]
           : undefined,
-        walked.context.level,
       );
       if (problem) result.unresolved.push(problem);
       continue;
@@ -483,7 +482,7 @@ export interface HandbookStatGrants {
   speed: SkillContribution[];
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
   armor: (SkillContribution & { unlessWorn?: string })[];
-  /** Odwaga, Szarża's damage and Obciążenie: derive() has the characteristics their conditions need. */
+  /** Numbers with a formula of their own (Odwaga, Szarża's damage…): derive() puts them together. */
   sheet: { sourceId: string; grant: SheetStatGrant }[];
 }
 
@@ -517,24 +516,19 @@ const isGrantCharacteristic = (
 
 /**
  * Adds one numeric grant under `sourceId`. `pick` is the stored characteristic id for a
- * `characteristicChoice`; `level` counts for a bonus that grows with it. Returns an unresolved marker when the pick names no characteristic.
+ * `characteristicChoice`. Returns an unresolved marker when the pick names no characteristic.
  */
 const addStatGrant = (
   stats: HandbookStatGrants,
   sourceId: string,
   grant: StatGrant,
   pick: string | undefined,
-  level: number,
 ): string | undefined => {
   switch (grant.kind) {
     case "characteristic": {
-      const { stat, amount, perLevels } = grant;
+      const { stat, amount } = grant;
       stats.characteristics[stat] ??= [];
-      addPart(
-        stats.characteristics[stat] ?? [],
-        sourceId,
-        amount + (perLevels ? Math.floor(level / perLevels) : 0),
-      );
+      addPart(stats.characteristics[stat] ?? [], sourceId, amount);
       return undefined;
     }
     case "characteristicChoice": {

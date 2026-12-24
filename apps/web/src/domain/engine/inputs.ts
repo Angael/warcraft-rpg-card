@@ -60,7 +60,6 @@ export interface EngineInputs {
   pathOptionIds: string[];
   /** Handbook talents picked (one per talent level). */
   talentIds: string[];
-  completedAlchemyQuestIds: string[];
   /** Armour slots with something in them ("Głowa"). */
   wornArmorSlots?: string[];
   /** The player's counters and marks of the other quests (domain/quests). */
@@ -129,7 +128,6 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     grantChoices,
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
-    completedAlchemyQuestIds: [...character.alchemy.completedQuestIds],
     wornArmorSlots: character.equipment.armor
       .filter(({ name, armorValue }) => name.trim() || armorValue > 0)
       .map(({ slot }) => slot),

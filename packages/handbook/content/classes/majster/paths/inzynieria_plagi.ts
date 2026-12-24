@@ -81,6 +81,18 @@ const data: PathFile = {
               skillId: "skill:pierwsza_pomoc_medycyna",
               rank: 2,
             },
+            {
+              kind: "sheetStat",
+              stat: "magicSkills",
+              amount: 0,
+              per: { of: "skill:pierwsza_pomoc_medycyna", every: 1, times: 2 },
+            },
+            {
+              kind: "sheetStat",
+              stat: "magicSkills",
+              amount: 0,
+              per: { of: "skill:majsterkowanie", every: 1, times: 2 },
+            },
           ],
         },
         {

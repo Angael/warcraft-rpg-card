@@ -7,7 +7,6 @@
  */
 import { withResourceValues } from "@/campaign/resourceValues";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
-import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   characterArmor,
   characterSpeed,
@@ -71,7 +70,6 @@ import {
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import type { CharacterOwner } from "@/store/characterOwnerStore";
-import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
   characterStorePersistStorage,
   getGmRevision,
@@ -192,7 +190,6 @@ interface CharacterState {
     recipeId: string,
     quantity: number,
   ) => { success: boolean; error?: string };
-  setAlchemyQuestCompleted: (questId: string, completed: boolean) => void;
   setZandalariLoa: (loaId: ZandalariLoaId) => void;
   addAlchemyHerbalismPrepSpent: (amount: number) => void;
   setAlchemyHerbalismPrepSpentTotal: (amount: number) => void;
@@ -506,22 +503,14 @@ export const useCharacterStore = create<CharacterState>()(
           return { success: true };
         },
 
-        setAlchemyQuestCompleted: (questId: string, completed: boolean) =>
-          updateCharacter((character) =>
-            toggleAlchemyQuestCompletion(character, questId, completed),
-          ),
-
         setQuestCount: (questId: string, index: number, value: number) =>
           updateDerivedCharacter((character) =>
             setQuestCount(character, questId, index, value),
           ),
 
-        // "Zielarz" quests have one state, shared with the alchemy page.
         setQuestDone: (questId: string, done: boolean) =>
           updateDerivedCharacter((character) =>
-            ALCHEMY_QUESTS_BY_ID[questId]
-              ? toggleAlchemyQuestCompletion(character, questId, done)
-              : setQuestDone(character, questId, done),
+            setQuestDone(character, questId, done),
           ),
 
         setZandalariLoa: (loaId: ZandalariLoaId) =>

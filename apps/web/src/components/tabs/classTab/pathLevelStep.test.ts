@@ -37,7 +37,7 @@ it("tells the same bonus to all characteristics in one line", () => {
       ({ label }) => label,
     ),
   ).toEqual([
-    "+2 i 1/5 poziomu do wszystkich Cech",
+    "+2+1/5 poziomu do wszystkich Cech",
     "Pancerz +0,5 (bez pancerza na Głowie)",
   ]);
 });

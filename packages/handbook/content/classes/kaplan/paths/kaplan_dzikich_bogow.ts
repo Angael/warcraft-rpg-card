@@ -311,6 +311,15 @@ const data: PathFile = {
           text: "zwiększa ilość Punktów Przygotowania o +1/20 SPT. Zyskujesz 4 PU do wydania na umiejętności podstawowe.",
           classPathId: "classPath:kaplan:kaplan_dzikich_bogow",
           level: 17,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "preparationPoints",
+              amount: 0,
+              per: { of: "SPT", every: 20 },
+            },
+            { kind: "points", pool: "freeBasicPu", amount: 4 },
+          ],
         },
       ],
     },

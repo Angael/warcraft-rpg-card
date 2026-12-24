@@ -2,7 +2,7 @@
  * v7 kept a character's one class pool in `energy`, whose name said whether it is Energia or Gniew. v8 has a field for
  * each, so a warrior's points (and hand-made changes of their maximum) move from `energy` to `rage`.
  * Until v8 owning a "Zielarz" quest gave its reward, done or not. Now only a done quest does, so an owned one is marked
- * done: the sheet's numbers stay, and the player can take the mark back.
+ * done: the sheet's numbers stay.
  */
 import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import { SAVE_V8_VERSION, type SaveV7, type SaveV8 } from "../saveV2";

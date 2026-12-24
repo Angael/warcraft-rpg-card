@@ -208,6 +208,14 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [
+        {
+          kind: "resourceMax",
+          resource: "health",
+          amount: 0,
+          per: { of: "INT", every: 5 },
+        },
+      ],
     },
     {
       id: "ability:fortyfikacja:przelamanie_defensywy",

@@ -186,6 +186,7 @@ const data: PathFile = {
           text: "Kapłan, jak i wszystkie wybrane przez niego istoty w promieniu do 10 j. otrzymują +5 Odwagi, jak również bonus +1 do wszystkich obrażeń zadawanych Nieumarłym, jak również postaciom posiadającym dostęp do Księgi Nekromancji (z wyłączeniem Kapłana i innych Strażników Umarłych).",
           classPathId: "classPath:kaplan:straznik_umarlych",
           level: 8,
+          grants: [{ kind: "sheetStat", stat: "courage", amount: 5 }],
         },
       ],
     },

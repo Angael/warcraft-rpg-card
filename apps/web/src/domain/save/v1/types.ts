@@ -3,6 +3,7 @@ import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { UnifiedAlchemyRecipeCircle } from "@/types/grants/unified";
 import type { NamedResource, Resource, Resources } from "@/types/schemas";
+import type { AlchemyWithQuestMarks } from "../saveV2";
 import type { V1SchoolId } from "./schoolIds";
 
 /** v1 has one class pool: `energy`, named "Energia" or "Gniew". */
@@ -16,6 +17,7 @@ interface V1Resources extends Resources {
 
 export interface V1CharacterRecord extends Character {
   resources: V1Resources;
+  alchemy: AlchemyWithQuestMarks;
   grantLedger: GrantLedger;
 }
 

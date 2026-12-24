@@ -1,7 +1,11 @@
-import { ALCHEMY_QUESTS_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import {
+  FIELD_EXPERIENCE_ID,
+  HERBALISM_QUESTS,
+} from "@/domain/alchemy/handbookAlchemy";
 import { type QuestState, isQuest, questState } from "@/domain/quests/quests";
 import {
   calculateCharge,
+  calculateCriticalHitChance,
   calculateMaxHealth,
   calculateMaxStamina,
   calculateMovement,
@@ -43,7 +47,10 @@ import {
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
-import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
+import {
+  SKILL_REFERENCES,
+  getSkillReferenceByKey,
+} from "@/lib/skillReferenceData";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
   SkillKey,
@@ -56,9 +63,11 @@ import {
   type SheetStat,
 } from "@wrpg/handbook";
 import { CLASS_RESOURCE_RULES, type ClassResourceKey } from "./classResources";
+import { type ScaleValues, hasScales, resolveScales } from "./grantScales";
 import {
   type GrantedEntry,
   type MovementKey,
+  type WalkResult,
   collectWalkedSkillGrants,
   walkGrants,
 } from "./handbookGrants";
@@ -204,7 +213,7 @@ export interface DerivedCharacter {
     runicPower?: DerivedClassResource;
   };
   armorBonus: Breakdown;
-  /** What grants change in Odwaga, Szarża's damage and Obciążenie. */
+  /** What grants change in Odwaga, Szarża's damage, Obciążenie, critical chance and UM. */
   sheetStats: Record<SheetStat, DerivedSheetStat>;
   points: Record<PointsBonusKey, Breakdown>;
   abilityPointPools: AbilityPointPool[];
@@ -276,13 +285,10 @@ const grantedHandbookEntries = (
   for (const id of progression.unknownPicks) unresolved.push(id);
   const picked = progression.granted.filter(({ alternative }) => !alternative);
   entries.push(...progression.granted);
-  for (const id of inputs.completedAlchemyQuestIds) {
-    if (ALCHEMY_QUESTS_BY_ID[id]) {
+  // „Doświadczenie Polowe” is the "Zielarz" quests; which are done, their counter says (domain/quests).
+  if (ownedHandbookIds.includes(FIELD_EXPERIENCE_ID))
+    for (const { id } of HERBALISM_QUESTS)
       entries.push({ sourceId: id, entryId: id, order: OWNED_ORDER });
-    } else {
-      unresolved.push(`alchemyQuest:${id}`);
-    }
-  }
   for (const handbookId of ownedHandbookIds) {
     entries.push({
       sourceId: handbookId,
@@ -375,7 +381,7 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
 
 /** The sheet with every quest it completes: a reward can complete the next one, and none undoes another. */
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
-  let done: ReadonlySet<string> = new Set(inputs.completedAlchemyQuestIds);
+  let done: ReadonlySet<string> = new Set();
   for (;;) {
     const sheet = deriveWith(inputs, done);
     const next = new Set(done);
@@ -389,14 +395,100 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
 /** The grant walk of a character's choices (choice slots, pending picks). */
 export const walkInputs = (inputs: EngineInputs) => {
   // Only a character with a quest needs the sheet to know which of its rewards count.
-  const none = new Set(inputs.completedAlchemyQuestIds);
-  const first = walkWith(inputs, none);
-  if (![...first.walked.reachedIds].some((id) => isQuest(id) && !none.has(id)))
-    return first;
+  const first = walkWith(inputs, new Set());
+  if (![...first.walked.reachedIds].some(isQuest)) return first;
   const done = Object.entries(derive(inputs).quests).flatMap(([id, quest]) =>
     quest.done ? [id] : [],
   );
-  return walkWith(inputs, new Set([...none, ...done]));
+  return walkWith(inputs, new Set(done));
+};
+
+/**
+ * The walk with every growing bonus ("1+1/15 SPT") as this character's plain amount. The numbers come in the order
+ * they depend on each other: skill ranks, characteristics (a growing one reads the others without their growing
+ * parts), then critical chance and Ruch.
+ */
+const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
+  if (!hasScales(walked)) return walked;
+  const collect = (values: ScaleValues) =>
+    collectWalkedSkillGrants(
+      resolveScales(walked, values),
+      inputs.grantChoices,
+    );
+  const sum = (parts: readonly { amount: number }[] | undefined) =>
+    (parts ?? []).reduce((total, { amount }) => total + amount, 0);
+
+  const plain: ScaleValues = (source) =>
+    source === "level"
+      ? inputs.level
+      : source === "madness"
+        ? (inputs.madness ?? 0)
+        : undefined;
+  const { ranks, increases } = collect(plain);
+  const skills = deriveSkills({
+    grants: withCustomSkillRanks(ranks, inputs.customSkillRanks ?? {}),
+    increases,
+    chanceGrants: {},
+    boughtLevels: inputs.boughtSkillLevels,
+    modifiers: inputs.modifiers,
+    level: inputs.level,
+    characteristicTotal: () => 0,
+  });
+  const basicSkillsAt = (rank: number) =>
+    SKILL_REFERENCES.filter(
+      ({ id, category }) =>
+        category === "basic" && (skills[id]?.rank ?? 0) >= rank,
+    ).length;
+  const withSkills: ScaleValues = (source) => {
+    if (source === "basicSkillsAt3") return basicSkillsAt(3);
+    if (source === "basicSkillsAt5") return basicSkillsAt(5);
+    return source.startsWith("skill:")
+      ? (skills[source as SkillKey]?.rank ?? 0)
+      : plain(source);
+  };
+
+  const characteristicsOf = (values: ScaleValues): ScaleValues => {
+    const { characteristics } = collect(values).stats;
+    return (source) => {
+      const input = inputs.characteristics[source as Characteristic];
+      if (!input) return values(source);
+      return (
+        input.base +
+        input.development +
+        sum(characteristics[source as Characteristic]) +
+        sum(
+          inputs.modifiers.filter(
+            ({ target }) =>
+              target.kind === "characteristic" && target.stat === source,
+          ),
+        )
+      );
+    };
+  };
+  const before = characteristicsOf(withSkills);
+  const after = characteristicsOf(before);
+  const { stats } = collect(after);
+  const all: ScaleValues = (source) =>
+    source === "criticalChance"
+      ? calculateCriticalHitChance(after("PER") ?? 0) +
+        sum(
+          stats.sheet.flatMap(({ grant }) =>
+            grant.stat === "criticalChance" ? [grant] : [],
+          ),
+        )
+      : source === "movement"
+        ? calculateMovement(after("AGY") ?? 0) + sum(stats.movement.movement)
+        : after(source);
+  return {
+    ...walked,
+    grants: walked.grants.flatMap(
+      (reached) =>
+        resolveScales(
+          { ...walked, grants: [reached] },
+          reached.grant.kind === "characteristic" ? before : all,
+        ).grants,
+    ),
+  };
 };
 
 const deriveWith = (
@@ -534,7 +626,10 @@ const deriveWith = (
     for (const part of parts) addPart(breakdown, part.sourceId, part.amount);
   }
 
-  const handbookSkills = collectWalkedSkillGrants(walked, inputs.grantChoices);
+  const handbookSkills = collectWalkedSkillGrants(
+    withScales(walked, inputs),
+    inputs.grantChoices,
+  );
   unresolvedChoices.push(
     ...handbookSkills.unresolved.map((id) => `handbook:${id}`),
   );
@@ -643,11 +738,14 @@ const deriveWith = (
     SHEET_STATS.map((stat) => [stat, { bonus: emptyBreakdown(), terms: [] }]),
   ) as unknown as Record<SheetStat, DerivedSheetStat>;
   for (const { sourceId, grant } of stats.sheet) {
-    const { stat, amount, per, atLeast, insteadOf } = grant;
-    if (atLeast && total(atLeast.characteristic) < atLeast.value) continue;
+    const { stat, amount, per, insteadOf } = grant;
     const target = sheetStats[stat];
     addPart(target.bonus, sourceId, amount);
-    if (per) target.terms.push(per);
+    if (per)
+      target.terms.push({
+        characteristic: per.of as Characteristic,
+        points: per.every,
+      });
     if (insteadOf && total(insteadOf.to) > total(insteadOf.from))
       target.insteadOf = { ...insteadOf, sourceId };
   }

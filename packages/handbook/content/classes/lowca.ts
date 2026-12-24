@@ -163,6 +163,7 @@ const data: ClassFile = {
           classId: "class:lowca",
           level: 5,
           activation: "pasywna",
+          grants: [{ kind: "sheetStat", stat: "courage", amount: 15 }],
         },
         {
           id: "talent:lowca:5:dzika_bestia",
@@ -399,6 +400,10 @@ const data: ClassFile = {
           classId: "class:lowca",
           level: 20,
           activation: "pasywna",
+          grants: [
+            { kind: "skillChance", skillId: "skill:unik", amount: 3 },
+            { kind: "skillChance", skillId: "skill:parada", amount: 3 },
+          ],
         },
       ],
     },

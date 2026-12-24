@@ -352,7 +352,8 @@ const data: SchoolFile = {
         {
           kind: "sheetStat",
           stat: "chargeDamage",
-          per: { characteristic: "STA", points: 20 },
+          amount: 0,
+          per: { of: "STA", every: 20 },
         },
       ],
       circle: 3,

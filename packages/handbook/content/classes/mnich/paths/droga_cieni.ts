@@ -273,6 +273,9 @@ const data: PathFile = {
           text: "zwiększa szansę na sukces „[[Ukrycia|skill:ukrycie]]” o 10. Jeśli posiadasz „Ukrycie (3)”, szansa na wykrycie Cię przy pomocy „Wyczucia Aury” spada do -50 [zamiast -20]. Wróg, który aktywnie próbuje Cię dostrzec „Spostrzegawczością”, otrzymuje karę o wartości -20.",
           classPathId: "classPath:mnich:droga_cieni",
           level: 21,
+          grants: [
+            { kind: "skillChance", skillId: "skill:ukrycie", amount: 10 },
+          ],
         },
         {
           id: "pathOption:mnich:droga_cieni:21:opt_2",

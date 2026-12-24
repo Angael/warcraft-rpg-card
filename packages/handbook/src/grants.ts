@@ -22,6 +22,8 @@
  * - Numeric bonuses (`characteristic`, `characteristicChoice`, `resourceMax`, `destinyPoints`,
  *   `movement`, `speed`, `points`, `armor`, `sheetStat`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
  *   stored under `choiceKey(entryId, id)` like a choice; no pick, no bonus (pending).
+ * - `sheetStat`: a standing change of a number with its own formula (`SHEET_STATS`).
+ * - `per` on a bonus: the part that grows with another number of the sheet ("1+1/15 SPT").
  * - `abilityOrPoints`: the ability, or PU when the character already owns it (see the type).
  * - `ability`: the entry gives that ability, so the ability's own grants reach the character
  *   through it. On a race or origin it mirrors the handbook's parentage exactly (every child
@@ -66,6 +68,7 @@ export interface SkillChanceGrant {
   kind: "skillChance";
   skillId: string;
   amount: number;
+  per?: GrantScale;
 }
 
 /** An ability or talent given by the entry. On a race or origin it must be a child ability. */
@@ -381,14 +384,43 @@ export const GRANT_CHARACTERISTICS = [
 ] as const;
 export type GrantCharacteristic = (typeof GRANT_CHARACTERISTICS)[number];
 
-/** "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4". */
+/** The numbers of the sheet a bonus can grow with. */
+export type GrantScaleSource =
+  | GrantCharacteristic
+  | "level"
+  /** Punkty Szaleństwa. */
+  | "madness"
+  /** Szansa na trafienie krytyczne, bonuses included. */
+  | "criticalChance"
+  /** Zasięg Ruchu, bonuses included. */
+  | "movement"
+  /** How many basic skills have at least this rank. */
+  | "basicSkillsAt3"
+  | "basicSkillsAt5"
+  /** Rank of a skill. */
+  | `skill:${string}`;
+
+/**
+ * The growing part of a bonus, added to its `amount`: `times` for every full `every` of `of`, at
+ * most `max`. "1+1/15 SPT" is amount 1 and per { of: "SPT", every: 15 }; "+3 CHA za każdy poziom
+ * „Ukrycia”" is per { of: "skill:ukrycie", every: 1, times: 3 }; "kiedy osiągniesz 40 SPT, +1" is
+ * per { of: "SPT", every: 40, max: 1 }. A characteristic that grows with another one reads it
+ * without what other growing bonuses add, so two of them never feed each other.
+ */
+export interface GrantScale {
+  of: GrantScaleSource;
+  every: number;
+  times?: number;
+  max?: number;
+}
+
+/** "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4", "rośnie o 5+1/5 SPT". */
 export interface CharacteristicGrant {
   kind: "characteristic";
   stat: GrantCharacteristic;
-  /** Negative for a penalty. */
+  /** Negative for a penalty; may be 0 with `per`. */
   amount: number;
-  /** "o 2+1/5 poziomu" → amount 2, perLevels 5: one more for every full 5 levels. */
-  perLevels?: number;
+  per?: GrantScale;
 }
 
 /** "+2 do wybranej Cechy": the player picks the characteristic (stored as its id). */
@@ -417,12 +449,14 @@ export interface ResourceMaxGrant {
   resource: GrantResource;
   /** Negative for a penalty ("-1 Życia", "Zmniejsza maksymalną Energię o 4"). */
   amount: number;
+  per?: GrantScale;
 }
 
 /** "+1 Punkt Przeznaczenia", "otrzymujesz 1 dodatkowy Punkt Przeznaczenia". */
 export interface DestinyPointsGrant {
   kind: "destinyPoints";
   amount: number;
+  per?: GrantScale;
 }
 
 /** "zwiększa zasięg ruchów o +1/+1/+2": Ruch / Szarża / Bieg, in units. */
@@ -437,6 +471,7 @@ export interface MovementGrant {
 export interface SpeedGrant {
   kind: "speed";
   amount: number;
+  per?: GrantScale;
 }
 
 /**
@@ -470,20 +505,27 @@ export interface ArmorGrant {
   unlessWorn?: "Głowa";
 }
 
-/** Numbers of the sheet with a formula of their own, beside the characteristics: Odwaga, Szarża's damage, Obciążenie. */
-export const SHEET_STATS = ["courage", "chargeDamage", "maxLoad"] as const;
+/**
+ * Numbers of the sheet with a formula of their own, beside the characteristics: Odwaga, Szarża's damage, Maksymalne
+ * Obciążenie, the chance of a critical hit and Umiejętności Magiczne (UM).
+ */
+export const SHEET_STATS = [
+  "courage",
+  "chargeDamage",
+  "maxLoad",
+  "criticalChance",
+  "magicSkills",
+] as const;
 export type SheetStat = (typeof SHEET_STATS)[number];
 
-/** A standing change of such a number: at least one of `amount`, `per` and `insteadOf`. */
+/** "+10 Odwagi", "Zwiększa szansę na trafienie krytyczne o 3%", "zwiększa UM o 1/3 INT". */
 export interface SheetStatGrant {
   kind: "sheetStat";
   stat: SheetStat;
-  /** "Zwiększa Maksymalne Obciążenie o 4 j." */
-  amount?: number;
-  /** "zadaje dodatkowo 1/20 STA obrażeń" → STA, 20. Rounded down once, with the whole sum. */
-  per?: { characteristic: GrantCharacteristic; points: number };
-  /** "40 STR: …": only with at least this much. */
-  atLeast?: { characteristic: GrantCharacteristic; value: number };
+  /** May be 0 with `per` or `insteadOf`. */
+  amount: number;
+  /** On `chargeDamage` only "1/20 STA": a term of the formula, rounded down once with the whole sum. */
+  per?: GrantScale;
   /** "może zastąpić swoją STA wartość SPT we wzorze": the sheet takes the higher one. */
   insteadOf?: { from: GrantCharacteristic; to: GrantCharacteristic };
 }

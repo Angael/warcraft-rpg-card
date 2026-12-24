@@ -294,6 +294,7 @@ const data: PathFile = {
           text: "zmniejsza [[Pancerz|keyword:pancerz]] o 1. Możesz używać jednocześnie broni dwuręcznej i tarczy. Trafienie wroga [[atakiem podstawowym|keyword:atak_podstawowy]] lub szarżą (nawet jeśli atak został zniweczony reakcją), zwiększa twoją szansę na blok o 7 do początku twojej następnej tury.",
           classPathId: "classPath:paladyn:rycerz_srebrnej_dloni",
           level: 11,
+          grants: [{ kind: "armor", amount: -1 }],
         },
         {
           id: "pathOption:paladyn:rycerz_srebrnej_dloni:11:sprawiedliwosc_i_pomsta",

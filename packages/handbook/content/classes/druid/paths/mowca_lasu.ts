@@ -139,6 +139,7 @@ const data: PathFile = {
           text: "rzut na sukces zdolności lub ataku podstawowego w zakresie krytycznym skróci czas rzucania kolejnego „Gwałtownego Wzrostu” o 0,5 tury. Zwiększa szansę na trafienie krytyczne o 3%.",
           classPathId: "classPath:druid:mowca_lasu",
           level: 4,
+          grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 3 }],
         },
       ],
     },

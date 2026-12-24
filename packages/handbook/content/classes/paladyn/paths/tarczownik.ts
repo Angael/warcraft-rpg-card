@@ -171,6 +171,7 @@ const data: PathFile = {
               pool: "generalPu",
               amount: 1,
             },
+            { kind: "sheetStat", stat: "courage", amount: 10 },
           ],
         },
       ],
@@ -195,6 +196,14 @@ const data: PathFile = {
           text: "twoja Żywotność (STA) podnosi się o 1/5 twojego Ducha (SPT).",
           classPathId: "classPath:paladyn:tarczownik",
           level: 11,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 0,
+              per: { of: "SPT", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:paladyn:tarczownik:11:zakaz_agresji",

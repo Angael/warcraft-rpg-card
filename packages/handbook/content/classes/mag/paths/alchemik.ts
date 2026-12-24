@@ -513,6 +513,14 @@ const data: PathFile = {
           text: "za każdą poznaną zdolność spoza ksiąg Maga lub Księgi Tajemnic Alchemicznych, Alchemik zyskuje +1 INT (maksymalnie +15 INT). Za każdą umiejętność podstawową rozwiniętą na poziom 5-ty, postać zyskuje +1 STA (maksymalnie +10 STA).",
           classPathId: "classPath:mag:alchemik",
           level: 21,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 0,
+              per: { of: "basicSkillsAt5", every: 1, max: 10 },
+            },
+          ],
         },
         {
           id: "pathOption:mag:alchemik:21:panaceum",

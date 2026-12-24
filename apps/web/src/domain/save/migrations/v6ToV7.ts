@@ -60,7 +60,10 @@ export const migrateV6ToV7 = (
     return Object.fromEntries(mapped);
   };
 
-  const alchemy = { ...createDefaultCharacterAlchemyState(), ...save.alchemy };
+  const alchemy = {
+    ...createDefaultCharacterAlchemyState(),
+    ...save.alchemy,
+  };
   const next: SaveV7 = {
     ...save,
     schemaVersion: SAVE_V7_VERSION,
@@ -73,7 +76,9 @@ export const migrateV6ToV7 = (
       ],
       completedQuestIds: [
         ...new Set(
-          alchemy.completedQuestIds.map((id) => handbookId("quests", id)),
+          (alchemy.completedQuestIds ?? []).map((id) =>
+            handbookId("quests", id),
+          ),
         ),
       ],
       ingredientStockById: mapStock("ingredients", alchemy.ingredientStockById),

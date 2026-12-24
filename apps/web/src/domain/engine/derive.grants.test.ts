@@ -52,7 +52,6 @@ const inputs = (override: Partial<EngineInputs> = {}): EngineInputs => ({
   grantChoices: {},
   pathOptionIds: [],
   talentIds: [],
-  completedAlchemyQuestIds: [],
   boughtAbilityIds: [],
   boughtSkillLevels: {},
   modifiers: [],

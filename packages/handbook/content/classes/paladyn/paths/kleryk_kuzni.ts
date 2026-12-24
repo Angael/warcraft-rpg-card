@@ -118,6 +118,7 @@ const data: PathFile = {
           text: "jeśli używasz dwóch broni jednoręcznych, po wykonaniu ataku jedną z nich, możesz wykonać atak drugą z nich jako darmową akcję. Dodatkowy atak może wystąpić raz na turę. Dodatkowo zwiększa WS o 3.",
           classPathId: "classPath:paladyn:kleryk_kuzni",
           level: 4,
+          grants: [{ kind: "characteristic", stat: "WS", amount: 3 }],
         },
         {
           id: "pathOption:paladyn:kleryk_kuzni:4:wewnetrzny_ogien",
@@ -222,6 +223,7 @@ const data: PathFile = {
           text: "[[trafienia krytyczne|keyword:trafienie_krytyczne]] ataków i strzałów podstawowych Kleryka zadają [[obrażenia prawdziwe|keyword:prawdziwe]]. Zwiększa szansę na trafienie krytyczne Kleryka o 3%.",
           classPathId: "classPath:paladyn:kleryk_kuzni",
           level: 9,
+          grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 3 }],
         },
       ],
     },

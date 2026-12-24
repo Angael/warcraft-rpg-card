@@ -90,3 +90,24 @@ it("an old bonus to the class resource's maximum counts for Triumf", () => {
     migrateV8ToV10({ ...save, modifiers: [bonus] }).modifiers[0]?.target,
   ).toEqual({ kind: "resourceMax", resource: "triumph" });
 });
+
+it("quests marked by hand lift the Herbalizm counter to their target, and never lower it", () => {
+  const quest = (tier: string) =>
+    `ability:ksiega_tajemnic_alchemicznych:zielarz_${tier}`;
+  const alchemyOf = (spent: number, ...completedQuestIds: string[]) => {
+    const save = v8(MAGE, { name: "", current: 0, max: 0 });
+    return migrateV8ToV10({
+      ...save,
+      alchemy: {
+        ...save.alchemy,
+        completedQuestIds,
+        herbalismPrepSpentTotal: spent,
+      },
+    }).alchemy;
+  };
+  expect(alchemyOf(4, quest("adept"), quest("ekspert"))).toMatchObject({
+    herbalismPrepSpentTotal: 20,
+  });
+  expect(alchemyOf(33, quest("adept")).herbalismPrepSpentTotal).toBe(33);
+  expect(alchemyOf(7)).not.toHaveProperty("completedQuestIds");
+});

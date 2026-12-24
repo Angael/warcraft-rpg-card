@@ -384,6 +384,7 @@ const data: SchoolFile = {
       activation: "pasywna",
       circle: 3,
       puCost: 2,
+      grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 3 }],
     },
     {
       id: "ability:zniszczenie:mroczny_portal",

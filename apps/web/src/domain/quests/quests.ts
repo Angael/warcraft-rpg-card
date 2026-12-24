@@ -4,16 +4,15 @@
  * - a task the sheet can read (a characteristic, Szaleństwo) counts and completes by itself;
  * - a task with a number the app cannot see gets a counter for the player, and completes at its target;
  * - any other task is only marked done by hand (the ability's note is the place for its story).
- * The player's own mark (`done`) always wins over the count. The "Zielarz" quests keep their old home,
- * `alchemy.completedQuestIds`, and are only marked by hand, as on the alchemy page.
+ * The player's own mark (`done`) always wins over the count. The "Zielarz" quests have none: the one counter of
+ * Preparation Points spent on Herbalizm (`alchemy.herbalismPrepSpentTotal`) says which are done, here and on the
+ * alchemy page. They belong to a character with „Doświadczenie Polowe” (domain/engine/derive.ts).
  * Use in: derive(), the store actions and components/abilities/QuestTracker.tsx.
  * Keep out: quest texts (the handbook has them) and React.
  */
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
-import {
-  ALCHEMY_QUESTS_BY_ID,
-  HERBALISM_QUESTS,
-} from "@/domain/alchemy/handbookAlchemy";
+import { HERBALISM_QUESTS } from "@/domain/alchemy/handbookAlchemy";
+import { setAlchemyHerbalismPrepSpentTotal } from "@/domain/character/mutations/alchemy";
 import type { DerivedCharacter } from "@/domain/engine/derive";
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
@@ -102,12 +101,23 @@ const STEPS: Readonly<Record<string, readonly StepRule[]>> = {
     { label: "Poziom", target: 15, from: { kind: "level" } },
   ],
   ...Object.fromEntries(
-    HERBALISM_QUESTS.map(({ id, target }) => [
+    HERBALISM_QUESTS.map(({ id, target, minLevel }) => [
       id,
-      [{ label: "Herbalizm (PP)", target, from: { kind: "herbalism" } }],
+      [
+        { label: "Herbalizm (PP)", target, from: { kind: "herbalism" } },
+        ...(minLevel
+          ? [{ label: "Poziom", target: minLevel, from: { kind: "level" } }]
+          : []),
+      ],
     ]),
   ),
 };
+
+const HERBALISM_QUEST_IDS: ReadonlySet<string> = new Set(
+  HERBALISM_QUESTS.map(({ id }) => id),
+);
+export const isHerbalismQuest = (id: string): boolean =>
+  HERBALISM_QUEST_IDS.has(id);
 
 /** Quests with a rule above, for the test that keeps it in step with the handbook. */
 export const COUNTED_QUEST_IDS: readonly string[] = Object.keys(STEPS);
@@ -116,8 +126,8 @@ export interface QuestStep {
   label: string;
   value: number;
   target: number;
-  /** How far the counter goes: past the target when other quests share it. */
-  max: number;
+  /** How far the counter goes: past the target when other quests share it; absent: no end. */
+  max?: number;
   /** The player counts it; otherwise the sheet does. */
   byHand: boolean;
 }
@@ -127,6 +137,8 @@ export interface QuestState {
   done: boolean;
   /** Completes by itself when every step is met. */
   completesItself: boolean;
+  /** Only the count decides; there is nothing for the player to mark. */
+  countOnly?: boolean;
   /** Done, but a choice in its reward still waits for a pick. */
   rewardWaits?: boolean;
 }
@@ -138,7 +150,6 @@ export interface QuestFacts {
   /** PP spent on Herbalizm so far. */
   herbalismSpent?: number;
   quests?: QuestRecords;
-  completedAlchemyQuestIds: readonly string[];
 }
 
 type QuestSheet = Pick<DerivedCharacter, "characteristics" | "abilities">;
@@ -187,22 +198,18 @@ export const questState = (
   const steps = (STEPS[id] ?? []).map(({ label, target, from, shared }) => ({
     label,
     target,
-    max: shared?.max ?? target,
-    byHand: !from,
+    ...(from?.kind === "herbalism" ? {} : { max: shared?.max ?? target }),
+    byHand: !from || from.kind === "herbalism",
     value: from
       ? readSheet(from, facts, sheet)
       : shared
         ? (facts.quests?.[shared.id]?.counts?.[0] ?? 0)
         : (record?.counts?.[handIndex++] ?? 0),
   }));
-  if (ALCHEMY_QUESTS_BY_ID[id])
-    return {
-      steps,
-      done: facts.completedAlchemyQuestIds.includes(id),
-      completesItself: false,
-    };
   const met =
     steps.length > 0 && steps.every(({ value, target }) => value >= target);
+  if (isHerbalismQuest(id))
+    return { steps, done: met, completesItself: true, countOnly: true };
   return {
     steps,
     done: record?.done ?? met,
@@ -249,9 +256,14 @@ export const setQuestCount = (
   index: number,
   value: number,
 ): Character => {
+  if (!Number.isFinite(value)) return character;
+  if (isHerbalismQuest(id))
+    return index === 0
+      ? setAlchemyHerbalismPrepSpentTotal(character, value)
+      : character;
   const steps = handSteps(id);
   const step = steps[index];
-  if (!step || !Number.isFinite(value)) return character;
+  if (!step) return character;
   const { shared } = step;
   const old = character.quests?.[shared?.id ?? id]?.counts ?? [];
   const next = Math.min(
@@ -279,13 +291,13 @@ export const setQuestCount = (
   return result;
 };
 
-/** The player's own mark; "Zielarz" quests are marked through the alchemy state instead. */
+/** The player's own mark; the "Zielarz" quests have none. */
 export const setQuestDone = (
   character: Character,
   id: string,
   done: boolean,
 ): Character =>
-  !isQuest(id) || ALCHEMY_QUESTS_BY_ID[id]
+  !isQuest(id) || isHerbalismQuest(id)
     ? character
     : withRecord(character, id, { ...character.quests?.[id], done });
 

@@ -20,6 +20,7 @@ export const legacySaveOf = (
   } = resources;
   return {
     ...save,
+    alchemy: { completedQuestIds: [], ...save.alchemy },
     resources: {
       ...rest,
       other:

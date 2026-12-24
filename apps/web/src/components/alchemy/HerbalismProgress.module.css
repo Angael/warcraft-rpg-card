@@ -18,36 +18,51 @@
 .road {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .step {
   display: grid;
-  gap: 2px;
   justify-items: end;
   width: 100%;
   cursor: help;
 }
-.bar {
+.track {
+  display: flex;
+  align-items: center;
   width: 100%;
-  height: 6px;
   margin-bottom: 4px;
+}
+.bar {
+  flex: 1;
+  height: 6px;
   overflow: hidden;
-  border-radius: 3px;
   background: var(--border);
+}
+.road li:first-child .bar {
+  border-radius: 3px 0 0 3px;
 }
 .bar > span {
   display: block;
   height: 100%;
   background: var(--tone-success);
+  transform-origin: left;
+  transition: transform 320ms var(--ease-out);
+}
+.seal {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: var(--bg-solid);
 }
 .target {
-  display: inline-flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  gap: 3px;
   font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -55,12 +70,127 @@
 }
 .name {
   font-size: var(--fs-xs);
-  line-height: 1.2;
+  line-height: 1.3;
   color: var(--text-muted);
+}
+.step[data-reached] .seal {
+  border-color: var(--tone-success);
+  color: var(--bg-solid);
+  background: var(--tone-success);
 }
 .step[data-reached] .target {
   color: var(--tone-success);
 }
 .step[data-reached] .name {
   color: var(--text);
+}
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.rewards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reward {
+  display: grid;
+  grid-template-rows: 1fr;
+  border-top: 1px solid var(--border);
+}
+.rewardBody {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px 0;
+}
+.rewardBody > svg {
+  margin-top: 3px;
+  color: var(--tone-success);
+}
+.dash {
+  color: var(--text-muted);
+}
+.next {
+  padding-top: 8px;
+}
+.rewards:has(.reward) + .next {
+  border-top: 1px solid var(--border);
+}
+
+/* The bar arrives, the seal is stamped, then the reward unrolls under a streak of light. */
+@media (prefers-reduced-motion: no-preference) {
+  .step[data-fresh] .seal {
+    animation: stamp 620ms cubic-bezier(0.2, 1.4, 0.4, 1) 120ms backwards;
+  }
+  .step[data-fresh] .target {
+    animation: lift 620ms var(--ease-out) 160ms;
+  }
+  .reward[data-fresh] {
+    animation: unroll 420ms var(--ease-out) 260ms backwards;
+  }
+  .reward[data-fresh] .rewardBody {
+    animation: appear 520ms ease-out 380ms backwards;
+  }
+  .reward[data-fresh] .rewardBody::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--tone-accent) 32%, transparent) 50%,
+      transparent 70%
+    );
+    content: "";
+    transform: translateX(-100%);
+    animation: streak 900ms ease-in-out 560ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar > span {
+    transition: none;
+  }
+}
+
+@keyframes stamp {
+  0% {
+    transform: scale(0.3) rotate(-40deg);
+  }
+  55% {
+    transform: scale(1.4) rotate(6deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes lift {
+  40% {
+    transform: translateY(-3px) scale(1.12);
+  }
+}
+@keyframes unroll {
+  from {
+    grid-template-rows: 0fr;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    padding-block: 0;
+  }
+}
+@keyframes streak {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
 }

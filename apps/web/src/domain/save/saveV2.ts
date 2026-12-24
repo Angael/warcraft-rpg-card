@@ -169,9 +169,18 @@ export interface SaveV10 {
   migration?: SaveMigrationInfo;
 }
 
+/** Alchemy up to v8: the "Zielarz" quests were marked done by hand, beside the counter that measures them. */
+export type AlchemyWithQuestMarks = CharacterAlchemyState & {
+  completedQuestIds: string[];
+};
+
 /** A v8 save: one extra resource, told apart by its name; no `max` when it holds the class resource. */
-export type SaveV8 = Omit<SaveV10, "schemaVersion" | "resources"> & {
+export type SaveV8 = Omit<
+  SaveV10,
+  "schemaVersion" | "resources" | "alchemy"
+> & {
   schemaVersion: typeof SAVE_V8_VERSION;
+  alchemy: AlchemyWithQuestMarks;
   resources: Omit<SaveV10["resources"], "triumph" | "runicPower" | "custom"> & {
     other: { name: string; current: number; max?: number };
   };
@@ -607,10 +616,17 @@ const savedPool = (current: number | undefined): Resource | undefined =>
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
 export const characterFromSave = (save: SaveV10): Character => {
   const defaults = createDefaultCharacter();
-  // Saves written before 2026-12-07 also hold `unlockedPerkIds`; quest rewards come from completedQuestIds.
-  const { unlockedPerkIds: _unused, ...alchemy } = structuredClone(
+  // Older saves also hold `unlockedPerkIds` and `completedQuestIds`; the Herbalizm counter says both.
+  const {
+    unlockedPerkIds: _perks,
+    completedQuestIds: _marks,
+    ...alchemy
+  } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV10["alchemy"] & { unlockedPerkIds?: string[] };
+  ) as SaveV10["alchemy"] & {
+    unlockedPerkIds?: string[];
+    completedQuestIds?: string[];
+  };
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
     const saved = save.characteristics?.[stat];

@@ -5,6 +5,7 @@
  * Use in: AbilitiesTab, BattleTab.
  * Keep out: the UM maths (lib/calculations).
  */
+import { sourceLabel } from "@/domain/engine/characterDerived";
 import {
   CLASS_BUM_FORMULA_BY_CLASS_ID,
   calculateClassBUM,
@@ -28,7 +29,9 @@ export function MagicSkillStat() {
   const setEquipment = useCharacterStore(
     (state) => state.updateBumBonusFromEquipment,
   );
-  const { characteristics, skillRanks } = useDerivedCharacter();
+  const { characteristics, skillRanks, sheetStats, modifierLabels } =
+    useDerivedCharacter();
+  const bonus = sheetStats.magicSkills.bonus;
 
   const knownClassId = isClassId(classId) ? classId : null;
   const base = knownClassId
@@ -41,7 +44,7 @@ export function MagicSkillStat() {
       )
     : 0;
   const rank = getSkillRankByKey(skillRanks, "skill:sztuka_magiczna");
-  const total = calculateUM(base, rank, equipment);
+  const total = calculateUM(base, rank, equipment) + bonus.total;
 
   return (
     <Popover
@@ -62,6 +65,7 @@ export function MagicSkillStat() {
             <span className={s.parts}>
               <span>Baza {base}</span>
               {rank > 0 ? <span> + Sztuka Magiczna {rank * 10}</span> : null}
+              {bonus.total ? <span> + zdolności {bonus.total}</span> : null}
               {equipment > 0 ? <span> + ekwipunek {equipment}</span> : null}
             </span>
           </span>
@@ -89,6 +93,12 @@ export function MagicSkillStat() {
           </span>
           <b className={ed.fixed}>+{rank * 10}</b>
         </div>
+        {bonus.parts.map(({ sourceId, amount }) => (
+          <div key={sourceId} className={ed.line}>
+            <span>{sourceLabel(sourceId, modifierLabels)}</span>
+            <b className={ed.fixed}>+{amount}</b>
+          </div>
+        ))}
         <div className={ed.line}>
           <span>Ekwipunek</span>
           <NumberStepper

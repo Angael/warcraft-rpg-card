@@ -18,7 +18,8 @@ import { CHARACTERISTICS, isClassId } from "@/types/enums";
 /** Null for a character that is still being created. */
 export const formulaValuesOf = (character: Character): FormulaValues | null => {
   if (!character.isCreated) return null;
-  const { characteristics, skillRanks, skills } = deriveCharacter(character);
+  const { characteristics, skillRanks, skills, sheetStats } =
+    deriveCharacter(character);
   const values: FormulaValues = {};
   for (const c of CHARACTERISTICS) values[c] = characteristics[c].total;
   const skill = (id: string) => {
@@ -39,11 +40,12 @@ export const formulaValuesOf = (character: Character): FormulaValues | null => {
       characteristics.STA.total,
       characteristics.INT.total,
     );
-    values.UM = calculateUM(
-      bum,
-      getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
-      character.abilities.bumBonusFromEquipment || 0,
-    );
+    values.UM =
+      calculateUM(
+        bum,
+        getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
+        character.abilities.bumBonusFromEquipment || 0,
+      ) + sheetStats.magicSkills.bonus.total;
   }
   values.skillChances = Object.fromEntries(
     SKILL_REFERENCES.flatMap(({ id, name }) => {

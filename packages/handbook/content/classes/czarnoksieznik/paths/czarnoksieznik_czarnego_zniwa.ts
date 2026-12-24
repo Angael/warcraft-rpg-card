@@ -223,6 +223,7 @@ const data: PathFile = {
                 },
               ],
             },
+            { kind: "sheetStat", stat: "courage", amount: 10 },
           ],
         },
         {
@@ -233,6 +234,14 @@ const data: PathFile = {
           text: "skraca czas przygotowania Rytuałów do 10 minut. Zapewnia +1/20 INT [[Punktów Przygotowania|keyword:punkty_przygotowania]].",
           classPathId: "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
           level: 12,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "preparationPoints",
+              amount: 0,
+              per: { of: "INT", every: 20 },
+            },
+          ],
         },
         {
           id: "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:12:porzadkowanie_chaosu",
@@ -349,6 +358,14 @@ const data: PathFile = {
           text: "Żywotność (STA) rośnie o 1+1/10 Ducha (SPT).",
           classPathId: "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
           level: 21,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 1,
+              per: { of: "SPT", every: 10 },
+            },
+          ],
         },
         {
           id: "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:21:perfekcyjne_przygotowanie",

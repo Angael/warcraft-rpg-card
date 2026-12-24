@@ -444,6 +444,7 @@ const data: ClassFile = {
               kind: "speed",
               amount: 1,
             },
+            { kind: "sheetStat", stat: "maxLoad", amount: 1 },
           ],
         },
         {
@@ -455,6 +456,7 @@ const data: ClassFile = {
           classId: "class:kaplan",
           level: 5,
           activation: "pasywna",
+          grants: [{ kind: "armor", amount: -0.5 }],
         },
       ],
     },
