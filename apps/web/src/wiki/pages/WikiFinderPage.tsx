@@ -13,13 +13,7 @@
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import {
-  EmberwakeLoader,
-  EmptyState,
-  Finder,
-  type FinderGroup,
-  FinderRow,
-} from "@/ui";
+import { EmptyState, Finder, type FinderGroup, FinderRow } from "@/ui";
 import type { EntryKind } from "@wrpg/handbook";
 import {
   startTransition,
@@ -224,9 +218,21 @@ export function WikiFinderPage({
   const picked = pickRaw?.kind === kind ? pickRaw : undefined;
   const selected =
     picked ?? (wide ? groups.find((g) => g.items.length)?.items[0] : undefined);
-  const wanted = wide ? selected : undefined;
-  const deferred = useDeferredValue(wanted);
-  const shown = deferred?.id === wanted?.id ? deferred : undefined;
+  // Defer the whole pane so the previous article stays mounted until its replacement is ready.
+  // Keep the anchor with its entry when following a link to a specific path level.
+  const id = wide ? selected?.id : undefined;
+  const pane = useMemo(
+    () =>
+      id ? (
+        <EntryPane
+          key={id}
+          id={id}
+          anchor={hash ? decodeURIComponent(hash.slice(1)) : ""}
+        />
+      ) : null,
+    [id, hash],
+  );
+  const detail = useDeferredValue(pane);
   const label = KIND_LABELS[kind];
   const views = config.views ?? LIST_VIEWS;
   const [view, setView] = useState<ListView>(
@@ -236,7 +242,7 @@ export function WikiFinderPage({
     setView(next);
     saveListView(kind, next);
   };
-  useDocumentTitle(wide && picked && shown ? shown.name : label);
+  useDocumentTitle(wide && picked ? picked.name : label);
 
   const select = (e: WikiSummary) => {
     setPickedId(e.id);
@@ -264,7 +270,6 @@ export function WikiFinderPage({
     }
   }, [wide, urlId, pickedId]);
 
-  const anchor = hash ? decodeURIComponent(hash.slice(1)) : "";
   useEffect(() => {
     if (!picked || !wide) return;
     const t = window.setTimeout(
@@ -335,15 +340,9 @@ export function WikiFinderPage({
           />
         )}
         detail={
-          wide ? (
-            shown ? (
-              <EntryPane key={shown.id} id={shown.id} anchor={anchor} />
-            ) : wanted ? (
-              <EmberwakeLoader label="Wczytywanie wpisu…" />
-            ) : (
-              <EmptyState>Wybierz wpis z listy.</EmptyState>
-            )
-          ) : undefined
+          wide
+            ? (detail ?? <EmptyState>Wybierz wpis z listy.</EmptyState>)
+            : undefined
         }
       />
     </div>
