@@ -92,10 +92,10 @@ import { Crumbs } from "./WikiShared";
 import { FINDER_MIN_WIDTH, KIND_FINDERS, finderHref } from "./kindFinders";
 import s from "./wiki.module.css";
 
-/** Card for an ability / talent / path option / recipe / ingredient inside a parent page. */
 /** A rank's bonuses: split at ";", line breaks and a comma before a named trait („Nazwa (aktywna)”). */
 const RANK_PARTS = /;\s+|\n+|,\s+(?=„[^”]+\((?:aktywna|pasywna)\))/;
 
+/** Card for an ability / talent / path option / recipe / ingredient inside a parent page. */
 function EntryCard({
   entry,
   full,
