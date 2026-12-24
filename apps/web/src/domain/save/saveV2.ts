@@ -32,6 +32,7 @@ import {
   derive,
 } from "@/domain/engine/derive";
 import { inputsFromCharacter } from "@/domain/engine/inputs";
+import { type QuestRecords, cleanQuestRecords } from "@/domain/quests/quests";
 import type { CharacterAlchemyState } from "@/types/alchemy";
 import {
   CHARACTER_SCHEMA_VERSION,
@@ -112,6 +113,8 @@ export interface SaveV10 {
   talentIds: string[];
   /** Picks inside grant choices of path options and talents (`choiceKey` → option id). */
   grantChoices: Record<string, string>;
+  /** Quest abilities: the player's counters and marks (domain/quests); absent when there are none. */
+  quests?: QuestRecords;
   /** v1 decisions with no handbook counterpart, kept (and reported) by the v3→v4 step. */
   legacyDecisions?: UnmappedV1Decision[];
   // Purchases
@@ -324,6 +327,9 @@ export const toSave = (character: Character): SaveV10 => {
     isCreated: character.isCreated,
     classCreationChoices: { ...character.classCreationChoices },
     raceCreationChoices: { ...character.raceCreationChoices },
+    ...(Object.keys(character.quests ?? {}).length
+      ? { quests: structuredClone(character.quests) }
+      : {}),
     pathOptionIds: [...character.pathOptionIds],
     talentIds: [...character.talentIds],
     grantChoices: Object.fromEntries(
@@ -654,6 +660,7 @@ export const characterFromSave = (save: SaveV10): Character => {
     pathOptionIds: [...(save.pathOptionIds ?? [])],
     talentIds: [...(save.talentIds ?? [])],
     grantChoices: { ...save.grantChoices },
+    quests: cleanQuestRecords(save.quests),
     characteristics,
     skills,
     skillChanceBonusesByKey: {},

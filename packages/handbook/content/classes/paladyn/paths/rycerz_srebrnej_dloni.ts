@@ -331,6 +331,24 @@ const data: PathFile = {
             reward:
               "Uzyskujesz dostęp do wszystkich zdolności 3 Kręgu Paladyna. Dodatkowo otrzymujesz 3 PU.",
           },
+          grants: [
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:swiatlo",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:ochrona",
+              circle: 3,
+            },
+            {
+              kind: "schoolCircle",
+              schoolId: "abilitySchool:pomsta",
+              circle: 3,
+            },
+            { kind: "points", pool: "generalPu", amount: 3 },
+          ],
         },
       ],
     },
@@ -369,6 +387,22 @@ const data: PathFile = {
             reward:
               "Wybierz 1 z poniższych mądrości:\n- Odwaga Tyra– nie utracisz przytomności poniżej 0 punktów Życia.\n- Poświęcenie Tyra – kiedy jeden z twoich sprzymierzeńców (w zasięgu do 5+1/20 SPT j.) otrzymuje obrażenia (po redukcji przez Pancerz), możesz je przekierować na siebie (jako obrażenia prawdziwe, darmowa reakcja raz na turę), jednak zmniejszone o 1 punkt;\n- Niezachwianie Tyra – automatycznie zdajesz wszystkie testy na Szaleństwo. Zwiększasz swojego Ducha (SPT) o 12.\n- Światło Tyra – co trzy ataki podstawowe, które nie zadały obrażeń krytycznych (cios musiał być wyprowadzony, ale nie być w zakresie trafienia krytycznego lub pozostał bez skutku przez akcje reakcji / blok przeciwnika), twój następny atak podstawowy zada 1+1/10 SPT dodatkowych obrażeń i przywróci Ci 2 punkt Energii [nawet jeśli chybisz]. Efekt może wystąpić nie częściej niż raz na 3 tury.",
           },
+          grants: [
+            {
+              kind: "choice",
+              id: "madrosc",
+              options: [
+                { id: "odwaga", label: "Odwaga Tyra", grants: [] },
+                { id: "poswiecenie", label: "Poświęcenie Tyra", grants: [] },
+                {
+                  id: "niezachwianie",
+                  label: "Niezachwianie Tyra",
+                  grants: [{ kind: "characteristic", stat: "SPT", amount: 12 }],
+                },
+                { id: "swiatlo", label: "Światło Tyra", grants: [] },
+              ],
+            },
+          ],
         },
       ],
     },

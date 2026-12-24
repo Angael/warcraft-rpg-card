@@ -18,6 +18,10 @@ import {
 import { LostNotice } from "@/components/abilities/LostNotice";
 import { ManualMark } from "@/components/abilities/ManualMark";
 import {
+  QuestTracker,
+  SheetQuestTracker,
+} from "@/components/abilities/QuestTracker";
+import {
   type CostPart,
   SIDE_FIELDS,
   type SideField,
@@ -41,6 +45,7 @@ import {
 } from "@/components/shared/FormulaText";
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
+import type { QuestState } from "@/domain/quests/quests";
 import {
   type ChanceBonus,
   type FormulaSegment,
@@ -70,6 +75,8 @@ interface AbilityCardProps {
   ability: ResolvedAbility;
   /** Engine view (#35); absent for custom abilities. */
   derived?: DerivedAbilityView;
+  /** A quest ability's progress; tracked here when `noteEditable`. */
+  quest?: QuestState;
   /** A custom ability (no catalog entry): marked, and editable via `onEdit`. */
   isCustom?: boolean;
   /** Granted and not bought: the engine restores it, so no remove action. */
@@ -78,7 +85,7 @@ interface AbilityCardProps {
   variant?: "default" | "battle";
   /** No delete/edit (battle view, abilities the save doesn't list yet). */
   readOnly?: boolean;
-  /** The note can be written (counters, GM changes): on in every view. */
+  /** The note can be written (counters, GM changes) and a quest marked: on in every view of the player's own sheet. */
   noteEditable?: boolean;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
@@ -190,10 +197,13 @@ function CostRow({
 }) {
   const { icon: Icon, tone } = RESOURCE_VISUALS[part.resource];
   const full = resolvePlain(whole ?? part.text, values);
-  // The amount alone when the icon says the rest; "3 Energii + 3 Energii za turę" is shown whole.
-  const shown = part.amount
-    ? resolvePlain(part.amount, values).text
-    : resolvePlain(part.text, values).text;
+  // The amount alone when the icon says the rest; a cost paid again follows it ("6+3").
+  const base = resolvePlain(part.amount ?? part.text, values).text;
+  const shown = !part.again
+    ? base
+    : part.amount === ""
+      ? `+${part.again}`
+      : base.replace(/^[\d,.]+/, (first) => `${first}+${part.again}`);
   return (
     <FactTooltip
       label="Koszt zdolności"
@@ -301,6 +311,7 @@ export function AbilityCard({
   abilityIndex,
   ability,
   derived,
+  quest,
   isCustom = false,
   grantedOnly = false,
   onEdit,
@@ -438,7 +449,17 @@ export function AbilityCard({
       )}
 
       {ability.quest ? (
-        <AbilityQuest quest={ability.quest} compact={isBattle} />
+        <AbilityQuest quest={ability.quest} compact={isBattle}>
+          {!quest || !ability.abilityId ? null : noteEditable ? (
+            <SheetQuestTracker
+              questId={ability.abilityId}
+              state={quest}
+              onNote={note ? undefined : () => setEditingNote(true)}
+            />
+          ) : (
+            <QuestTracker state={quest} />
+          )}
+        </AbilityQuest>
       ) : null}
 
       <ExtraStats

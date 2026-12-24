@@ -354,6 +354,7 @@ Manual links win over auto-links; search and previews see only the visible text 
   `commonness` is the numeric part of `fields.Pospolitość`. Location, context and harvest checks
   use the wording of the terrain column. `imageSrc` points to a sheet icon in `/ingredients/`.
   Each plant weighs 0.05 (p. 420).
+- `grants` on an entry with a `quest` are its reward: the sheet applies them only once the quest is done.
 - Herbalizm quest abilities carry `alchemyPerkId`, the existing save key used to track their
   unlocked perk. The quest text and optional `minLevel` stay on the ability. Standing bonuses
   from completing the quest live in the quest ability’s inline `grants`. Search-roll

@@ -21,11 +21,17 @@ import { sameWord, statStated, wordsOf } from "./grant-checks.ts";
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** Name, text and stat fields of an entry, links stripped (a path option's name can be its rule). */
+/** Name, text, stat fields and quest of an entry, links stripped (a path option's name can be its rule). */
 export const plainText = (entry: HandbookEntry): string => {
   const fields = (entry as { fields?: Record<string, string> }).fields ?? {};
+  const { quest } = entry as { quest?: { task: string; reward: string } };
   return stripLinks(
-    [entry.name, entry.text, ...Object.values(fields)].join("\n"),
+    [
+      entry.name,
+      entry.text,
+      ...Object.values(fields),
+      ...(quest ? [quest.task, quest.reward] : []),
+    ].join("\n"),
   );
 };
 

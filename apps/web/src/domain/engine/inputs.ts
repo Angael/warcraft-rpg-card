@@ -6,6 +6,7 @@ import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
+import type { QuestRecords } from "@/domain/quests/quests";
 import type { Character } from "@/types/character";
 import {
   CHARACTERISTICS,
@@ -62,6 +63,11 @@ export interface EngineInputs {
   completedAlchemyQuestIds: string[];
   /** Armour slots with something in them ("Głowa"). */
   wornArmorSlots?: string[];
+  /** The player's counters and marks of the other quests (domain/quests). */
+  quests?: QuestRecords;
+  /** What quests count besides the derived sheet. */
+  madness?: number;
+  herbalismSpent?: number;
   /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
   /**
@@ -127,6 +133,9 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     wornArmorSlots: character.equipment.armor
       .filter(({ name, armorValue }) => name.trim() || armorValue > 0)
       .map(({ slot }) => slot),
+    quests: character.quests ?? {},
+    madness: character.madness,
+    herbalismSpent: character.alchemy.herbalismPrepSpentTotal,
     boughtAbilityIds: character.abilities.abilities
       .filter((ability) => ability.bought && ability.abilityId)
       .map((ability) => ability.abilityId as string),

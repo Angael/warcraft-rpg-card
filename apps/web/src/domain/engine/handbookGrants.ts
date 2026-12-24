@@ -185,7 +185,7 @@ export interface WalkResult {
   grants: ReachedGrant[];
   /** Every active choice, once, in reach order. */
   choices: ActiveChoice[];
-  /** Every entry whose own grants count. */
+  /** Every entry the character reaches; the grants of all but open quests count. */
   reachedIds: ReadonlySet<string>;
   context: GrantContext;
   /** Choices with no pick yet (`<entryId>/<choiceId>`). */
@@ -207,6 +207,8 @@ export const walkGrants = (
   level: number,
   /** Abilities the character owns outside grants (bought): an `abilityOrPoints` gives PU. */
   boughtIds: ReadonlySet<string> = new Set(),
+  /** Quests whose reward waits: they are reached, but nothing of theirs counts yet. */
+  isOpenQuest: (entryId: string) => boolean = () => false,
 ): WalkResult => {
   const seen = new Set<string>();
   const usedPicks = new Set<string>();
@@ -278,6 +280,14 @@ export const walkGrants = (
   ) => {
     if (seen.has(entryId)) return;
     seen.add(entryId);
+    if (isOpenQuest(entryId)) {
+      // Its picks stay saved for when the quest is done again.
+      for (const grant of handbookGrantsFor(entryId)) {
+        if (grant.kind === "choice" || grant.kind === "characteristicChoice")
+          usedPicks.add(choiceKey(entryId, grant.id));
+      }
+      return;
+    }
     for (const grant of handbookGrantsFor(entryId)) {
       if (
         grant.kind === "talentOption" ||
