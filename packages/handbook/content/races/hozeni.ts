@@ -83,6 +83,7 @@ const data: RaceFile = {
           skillId: "skill:unik",
           rank: 1,
         },
+        { kind: "skillChance", skillId: "skill:unik", amount: 3 },
       ],
     },
   ],

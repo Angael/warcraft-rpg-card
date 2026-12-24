@@ -6,6 +6,7 @@
  * Keep out: book access rules (domain/abilities/abilityBook.ts), store access, React.
  */
 import type { AbilityListItem } from "@/components/abilities/AbilityList";
+import { offeredChanceBonuses } from "@/components/abilities/derivedAbilityView";
 import {
   type BookOffer,
   type BookSection,
@@ -21,6 +22,7 @@ import {
   type CharacterDerived,
   sourceLabel,
 } from "@/domain/engine/characterDerived";
+import type { ChanceBonus } from "@/lib/formula";
 import { fuzzySearch } from "@/lib/fuzzy";
 
 /**
@@ -39,6 +41,8 @@ export interface EditorEntry {
   /** The sheet row, when owned. */
   item?: AbilityListItem;
   ownership?: Ownership;
+  /** Not owned: the chance bonuses it would have once bought. */
+  chanceBonuses?: ChanceBonus[];
   /** What grants it, as labels ("Rasa: Orkowie"). */
   grantedBy: string[];
   /** What took it away, as labels; empty when it is not lost. */
@@ -130,6 +134,7 @@ export const buildEditorGroups = (
           ...(item
             ? ownedFields(item, derived)
             : {
+                chanceBonuses: offeredChanceBonuses(id, derived),
                 grantedBy: [],
                 lostBy: (derived.lostAbilities[id] ?? []).map((sourceId) =>
                   sourceLabel(sourceId, derived.modifierLabels),

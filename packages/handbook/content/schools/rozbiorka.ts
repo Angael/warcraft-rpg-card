@@ -375,6 +375,14 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 0,
+          per: { of: "INT", every: 15 },
+        },
+      ],
     },
     {
       id: "ability:rozbiorka:ladunek_krytyczny",

@@ -53,6 +53,7 @@ const data: SchoolFile = {
         task: "Wydaj 3 PU na zdolności z księgi Zaklinania.",
         reward: "+2 Maksymalnej Energii",
       },
+      grants: [{ kind: "resourceMax", resource: "energy", amount: 2 }],
     },
     {
       id: "ability:ksiega_zaklinania:zaklinacz_ekspert",
@@ -66,6 +67,10 @@ const data: SchoolFile = {
         task: "Wydaj 5 PU na zdolności z księgi Zaklinania.",
         reward: "+5 do szansy na „Koncentrację”, +5 do szansy na „Mistycyzm”",
       },
+      grants: [
+        { kind: "skillChance", skillId: "skill:koncentracja", amount: 5 },
+        { kind: "skillChance", skillId: "skill:mistycyzm", amount: 5 },
+      ],
     },
     {
       id: "ability:ksiega_zaklinania:zaklinacz_mistrz",
@@ -79,6 +84,22 @@ const data: SchoolFile = {
         task: "Wydaj 8 PU na zdolności z księgi Zaklinania.",
         reward: "Wybierz jedno: +5 INT lub +5 SPT",
       },
+      grants: [
+        {
+          kind: "choice",
+          id: "cecha",
+          options: [
+            {
+              id: "int",
+              grants: [{ kind: "characteristic", stat: "INT", amount: 5 }],
+            },
+            {
+              id: "spt",
+              grants: [{ kind: "characteristic", stat: "SPT", amount: 5 }],
+            },
+          ],
+        },
+      ],
     },
     {
       id: "ability:ksiega_zaklinania:zaklinacz_legenda",
@@ -127,6 +148,22 @@ const data: SchoolFile = {
         reward:
           "możesz wybierać, jaką statystykę nadadzą przedmiotowi twoje zaklęcia Zaklinania, które zapewniają bonus do losowej statystyki. Otrzymujesz dodatkowo na stałe +3 SPT lub +3 INT.",
       },
+      grants: [
+        {
+          kind: "choice",
+          id: "cecha",
+          options: [
+            {
+              id: "spt",
+              grants: [{ kind: "characteristic", stat: "SPT", amount: 3 }],
+            },
+            {
+              id: "int",
+              grants: [{ kind: "characteristic", stat: "INT", amount: 3 }],
+            },
+          ],
+        },
+      ],
     },
     {
       id: "ability:ksiega_zaklinania:mistrzostwo_magicznego_fachu",

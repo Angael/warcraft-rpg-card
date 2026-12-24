@@ -64,7 +64,7 @@ export function RaceRail({ activeRaceId }: { activeRaceId?: string }) {
                 className={s.img}
                 src={RACE_ART[id].src}
                 alt=""
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
               <span className={s.name}>{WOW_RACE_NAMES_BY_ID[id]}</span>

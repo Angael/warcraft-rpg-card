@@ -162,6 +162,14 @@ const data: PathFile = {
           text: "akcja „Bieg” i „Szarża” (Manifestacji, jak i twoja) refunduje 1d4 Energii. Twoja maksymalna Energia zwiększa się o zasięg twojego „Ruchu”.",
           classPathId: "classPath:mnich:droga_duszy",
           level: 8,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 0,
+              per: { of: "movement", every: 1 },
+            },
+          ],
         },
         {
           id: "pathOption:mnich:droga_duszy:8:mobilnosc",

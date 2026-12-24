@@ -25,6 +25,15 @@ const data: SchoolFile = {
       text: "[[Wizje Legionu|talent:czarnoksieznik:20:wizje_legionu]] otworzyły Ci umysł, lecz pozbawiły wzroku. Nauczyłeś się jednak kontrolować Energię Fel, by móc spoglądać na świat za pomocą magii.\n\nTwoja bazowa Percepcja (PER) spada o 15. Za każdy wykupiony poziom umiejętności „Wyczucie Aury”, twoja Percepcja rośnie o 10. Zyskujesz widzenie w Całkowitej Ciemności na 20 j., ale nie rozpoznajesz kolorów – cały świat postrzegasz w odcieniach zieleni.",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        { kind: "characteristic", stat: "PER", amount: -15 },
+        {
+          kind: "characteristic",
+          stat: "PER",
+          amount: 0,
+          per: { of: "skill:wyczucie_aury", every: 1, times: 10 },
+        },
+      ],
     },
     {
       id: "ability:ksiega_magii_chaosu:slad_duszy",
@@ -229,6 +238,18 @@ const data: SchoolFile = {
           when: {
             has: "talent:lowca:10:mistrz_przetrwania",
           },
+        },
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 3,
+          when: { has: "talent:czarnoksieznik:10:mistrzostwo_zniszczenia" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "magicSkills",
+          amount: 5,
+          when: { has: "talent:lowca_demonow:10:postrach_wirujacej_otchlani" },
         },
       ],
       requirements: ["poziom 10"],

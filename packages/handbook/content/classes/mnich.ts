@@ -494,6 +494,7 @@ const data: ClassFile = {
               charge: 1,
               run: 2,
             },
+            { kind: "derivedStat", stat: "courage", amount: 15 },
           ],
         },
       ],

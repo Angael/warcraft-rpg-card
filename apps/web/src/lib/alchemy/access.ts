@@ -41,8 +41,6 @@ export const recipeLearningWarning = (
     : `Brak dostępu do Kręgu ${ROMAN_CIRCLES[recipe.circle]} Księgi Tajemnic Alchemicznych.`;
 };
 
-const FIELD_EXPERIENCE_ABILITY_ID = `${ALCHEMY_ABILITY_PREFIX}doswiadczenie_polowe`;
-
 export const hasAlchemySchoolAccess = (character: Character): boolean => {
   if (deriveCharacter(character).unlockedSchools[ALCHEMY_SCHOOL_ID]) {
     return true;
@@ -52,8 +50,3 @@ export const hasAlchemySchoolAccess = (character: Character): boolean => {
     ability.abilityId?.startsWith(ALCHEMY_ABILITY_PREFIX),
   );
 };
-
-export const hasFieldExperience = (character: Character): boolean =>
-  character.abilities.abilities.some(
-    (ability) => ability.abilityId === FIELD_EXPERIENCE_ABILITY_ID,
-  );

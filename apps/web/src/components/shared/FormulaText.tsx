@@ -2,12 +2,14 @@
  * Why: the one renderer for handbook formulas ("1/20 STR", "1d8+1/10 INT", "UM + 10"). Replaces each
  * formula with the active character's number and explains it in a tooltip, term by term.
  * Use in: any handbook-derived text — wiki entries, ability cards, talents, weapons, alchemy.
- * Renders text unchanged when no created character is active (or `values` is null).
+ * Renders text unchanged when no created character is active (or `values` is null), and for a GM running a campaign:
+ * there is no character to work it out for (gmPlace).
  * Ability cards pass `chanceBonuses` (book-wide talent bonuses): they are added to the "Szansa:"
  * line only, and listed in its tooltip.
  * Keep out: parsing/maths (`lib/formula`).
  */
-
+import { useGmPlaceStore } from "@/campaign/gmPlace";
+import { formulaValuesOf } from "@/domain/character/formulaValues";
 import {
   type ChanceBonus,
   type FormulaSegment,
@@ -16,47 +18,19 @@ import {
   resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
-import {
-  SKILL_REFERENCES,
-  getSkillBonusForRank,
-  getSkillRankByKey,
-  getSkillReferenceByKey,
-} from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
-import { CHARACTERISTICS, isClassId } from "@/types/enums";
 import { Tooltip } from "@/ui";
 import { Fragment, type ReactNode, memo, useMemo } from "react";
 import s from "./FormulaText.module.css";
 
-/** Character values for formulas, or null when no created character is selected. */
+/** Character values for formulas, or null when no created character is selected or the user is running a campaign. */
 export function useFormulaValues(): FormulaValues | null {
   const character = useCharacterStore((st) => st.character);
-  const { skillRanks, skills, magicSkill } = useDerivedCharacter();
-  return useMemo(() => {
-    if (!character.isCreated) return null;
-    const get = useCharacterStore.getState().getCharacteristicTotal;
-    const values: FormulaValues = {};
-    for (const c of CHARACTERISTICS) values[c] = get(c);
-    const skill = (id: string) => {
-      const ref = getSkillReferenceByKey(id);
-      return ref
-        ? getSkillBonusForRank(ref, getSkillRankByKey(skillRanks, id))
-        : 0;
-    };
-    values.LVL = character.experience.level;
-    values.MBB = skill("skill:mistrzostwo_broni_bialej");
-    values.MBS = skill("skill:mistrzostwo_broni_strzeleckiej");
-    values.SM = skill("skill:sztuka_magiczna");
-    if (isClassId(character.classId)) values.UM = magicSkill.total;
-    values.skillChances = Object.fromEntries(
-      SKILL_REFERENCES.flatMap(({ id, name }) => {
-        const [chance, ...others] = skills[id]?.chances ?? [];
-        return chance === undefined || others.length ? [] : [[name, chance]];
-      }),
-    );
-    return values;
-  }, [character, skillRanks, skills, magicSkill]);
+  const isGm = useGmPlaceStore((state) => state.campaignId !== null);
+  return useMemo(
+    () => (isGm ? null : formulaValuesOf(character)),
+    [character, isGm],
+  );
 }
 
 const signText = (term: FormulaTerm, first: boolean) =>

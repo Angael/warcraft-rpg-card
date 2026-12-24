@@ -20,8 +20,10 @@
  * - `choice` gives the grants of the one option the player picked; no pick, no grants (the
  *   engine reports it as pending).
  * - Numeric bonuses (`characteristic`, `characteristicChoice`, `resourceMax`, `destinyPoints`,
- *   `movement`, `speed`, `points`, `armor`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
+ *   `movement`, `speed`, `points`, `armor`, `derivedStat`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
  *   stored under `choiceKey(entryId, id)` like a choice; no pick, no bonus (pending).
+ * - `derivedStat`: a standing change of a number with its own formula (`DERIVED_STATS`).
+ * - `per` on a bonus: the part that grows with another number of the sheet ("1+1/15 SPT").
  * - `abilityOrPoints`: the ability, or PU when the character already owns it (see the type).
  * - `ability`: the entry gives that ability, so the ability's own grants reach the character
  *   through it. On a race or origin it mirrors the handbook's parentage exactly (every child
@@ -66,6 +68,7 @@ export interface SkillChanceGrant {
   kind: "skillChance";
   skillId: string;
   amount: number;
+  per?: GrantScale;
 }
 
 /** An ability or talent given by the entry. On a race or origin it must be a child ability. */
@@ -224,7 +227,9 @@ export interface SchoolChanceGrant {
 
 export interface AbilityPointsGrant {
   kind: "abilityPoints";
+  /** May be 0 with `per`. */
   amount: number;
+  per?: GrantScale;
   schoolIds?: string[];
   maxCircle?: 1 | 2;
   activeOnly?: true;
@@ -381,12 +386,43 @@ export const GRANT_CHARACTERISTICS = [
 ] as const;
 export type GrantCharacteristic = (typeof GRANT_CHARACTERISTICS)[number];
 
-/** "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4". */
+/** The numbers of the sheet a bonus can grow with. */
+export type GrantScaleSource =
+  | GrantCharacteristic
+  | "level"
+  /** Punkty Szaleństwa. */
+  | "madness"
+  /** Szansa na trafienie krytyczne, bonuses included. */
+  | "criticalChance"
+  /** Zasięg Ruchu, bonuses included. */
+  | "movement"
+  /** How many basic skills have at least this rank. */
+  | "basicSkillsAt3"
+  | "basicSkillsAt5"
+  /** Rank of a skill. */
+  | `skill:${string}`;
+
+/**
+ * The growing part of a bonus, added to its `amount`: `times` for every full `every` of `of`, at
+ * most `max`. "1+1/15 SPT" is amount 1 and per { of: "SPT", every: 15 }; "+3 CHA za każdy poziom
+ * „Ukrycia”" is per { of: "skill:ukrycie", every: 1, times: 3 }; "kiedy osiągniesz 40 SPT, +1" is
+ * per { of: "SPT", every: 40, max: 1 }. A characteristic that grows with another one reads it
+ * without what other growing bonuses add, so two of them never feed each other.
+ */
+export interface GrantScale {
+  of: GrantScaleSource;
+  every: number;
+  times?: number;
+  max?: number;
+}
+
+/** "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4", "rośnie o 5+1/5 SPT". */
 export interface CharacteristicGrant {
   kind: "characteristic";
   stat: GrantCharacteristic;
-  /** Negative for a penalty. */
+  /** Negative for a penalty; may be 0 with `per`. */
   amount: number;
+  per?: GrantScale;
 }
 
 /** "+2 do wybranej Cechy": the player picks the characteristic (stored as its id). */
@@ -398,15 +434,15 @@ export interface CharacteristicChoiceGrant {
 }
 
 /**
- * Maximum of a resource. `classResource` is the class's own resource baseline ("Zwiększa
- * bazową wartość Triumfu o 1"). Ids stay English, like `ResourceId`.
+ * Maximum of a resource. `triumph` is a warrior's Triumf ("Zwiększa bazową wartość Triumfu o 1"). Ids stay English, like `ResourceId`.
  */
 export const GRANT_RESOURCES = [
   "health",
   "energy",
   "stamina",
   "preparationPoints",
-  "classResource",
+  "triumph",
+  "runicPower",
 ] as const;
 export type GrantResource = (typeof GRANT_RESOURCES)[number];
 
@@ -416,12 +452,14 @@ export interface ResourceMaxGrant {
   resource: GrantResource;
   /** Negative for a penalty ("-1 Życia", "Zmniejsza maksymalną Energię o 4"). */
   amount: number;
+  per?: GrantScale;
 }
 
 /** "+1 Punkt Przeznaczenia", "otrzymujesz 1 dodatkowy Punkt Przeznaczenia". */
 export interface DestinyPointsGrant {
   kind: "destinyPoints";
   amount: number;
+  per?: GrantScale;
 }
 
 /** "zwiększa zasięg ruchów o +1/+1/+2": Ruch / Szarża / Bieg, in units. */
@@ -436,6 +474,7 @@ export interface MovementGrant {
 export interface SpeedGrant {
   kind: "speed";
   amount: number;
+  per?: GrantScale;
 }
 
 /**
@@ -461,11 +500,62 @@ export interface PointsGrant {
   amount: number;
 }
 
-/** "zwiększa Pancerz o 1": a standing armor bonus. */
+export const ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;
+export type ArmorSlot = (typeof ARMOR_SLOTS)[number];
+export const ARMOR_SLOT_LOCATIVE: Record<ArmorSlot, string> = {
+  Głowa: "Głowie",
+  Tułów: "Tułowiu",
+  Ręce: "Rękach",
+  Nogi: "Nogach",
+};
+
+/** "zwiększa Pancerz o 1": a standing armor bonus. Halves count ("+0,5 Pancerza"). */
 export interface ArmorGrant {
   kind: "armor";
   amount: number;
+  /** "jeśli postać nie nosi elementu pancerza na Głowie": the sheet knows its armour slots. */
+  unlessArmorInSlot?: ArmorSlot;
 }
+
+/**
+ * Numbers of the sheet with a formula of their own, beside the characteristics: Odwaga, Szarża's damage, Maksymalne
+ * Obciążenie, the chance of a critical hit and Umiejętności Magiczne (UM).
+ */
+export const DERIVED_STATS = [
+  "courage",
+  "chargeDamage",
+  "maxLoad",
+  "criticalChance",
+  "magicSkills",
+] as const;
+export type DerivedStat = (typeof DERIVED_STATS)[number];
+
+/** "+10 Odwagi", "Zwiększa szansę na trafienie krytyczne o 3%", "zwiększa UM o 1/3 INT". */
+export type DerivedStatGrant = {
+  kind: "derivedStat";
+  amount: number;
+} & (
+  | {
+      stat: Exclude<DerivedStat, "chargeDamage" | "courage">;
+      per?: GrantScale;
+      useHigherOf?: never;
+    }
+  | {
+      stat: "chargeDamage";
+      per?: {
+        of: GrantCharacteristic;
+        every: number;
+        times?: never;
+        max?: never;
+      };
+      useHigherOf?: never;
+    }
+  | {
+      stat: "courage";
+      per?: GrantScale;
+      useHigherOf?: { from: "SPT"; to: GrantCharacteristic };
+    }
+);
 
 /** The numeric bonus kinds (allowed inside a choice option). */
 export type StatGrant =
@@ -476,7 +566,8 @@ export type StatGrant =
   | MovementGrant
   | SpeedGrant
   | PointsGrant
-  | ArmorGrant;
+  | ArmorGrant
+  | DerivedStatGrant;
 
 export const STAT_GRANT_KINDS: readonly StatGrant["kind"][] = [
   "characteristic",
@@ -487,6 +578,7 @@ export const STAT_GRANT_KINDS: readonly StatGrant["kind"][] = [
   "speed",
   "points",
   "armor",
+  "derivedStat",
 ];
 
 export const isStatGrant = (grant: { kind: string }): grant is StatGrant =>

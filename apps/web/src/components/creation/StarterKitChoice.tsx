@@ -74,10 +74,10 @@ export function StarterKitChoice({
                   <Text as="span" weight="medium" color="default">
                     {item.name}
                   </Text>
-                  {item.notes ? (
+                  {(item.listNote ?? item.notes) ? (
                     <Text as="span" size="xs" color="muted">
                       {" "}
-                      — {item.notes}
+                      — {item.listNote ?? item.notes}
                     </Text>
                   ) : null}
                 </span>

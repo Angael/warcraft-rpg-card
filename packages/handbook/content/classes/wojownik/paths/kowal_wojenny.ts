@@ -187,6 +187,7 @@ const data: PathFile = {
           text: "Maksymalne Obciążenie kowala zwiększa się o 5.",
           classPathId: "classPath:wojownik:kowal_wojenny",
           level: 3,
+          grants: [{ kind: "derivedStat", stat: "maxLoad", amount: 5 }],
         },
       ],
     },

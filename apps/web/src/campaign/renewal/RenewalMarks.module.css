@@ -1,0 +1,183 @@
+/* The light of the moment: over everything on the page, clicks go through. Above a drawer (a modal) too. */
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: calc(var(--z-modal) + 1);
+  pointer-events: none;
+  transition: opacity var(--renewal-fade, 500ms) ease;
+}
+.canvas[data-leaving] {
+  opacity: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the change on a bar ---------- */
+
+/* Over the end of its label line (the parent is `position: relative`), never in the line's flow: the line keeps
+   its height and every box on the page stays where it was. */
+.delta {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 78%;
+  line-height: 1;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--renewal-tone) 82%, var(--text));
+  pointer-events: none;
+  animation: deltaUp 360ms var(--ease-out) both;
+}
+
+.amount {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Why, before the first change: quieter than the number, in gilt. */
+.reason {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--tone-accent) 70%, var(--text));
+}
+.dot {
+  color: var(--text-faint);
+}
+
+.delta[data-dir="down"]:not([data-leaving]) {
+  animation-name: deltaDown;
+}
+.delta[data-dir="down"] {
+  color: var(--text-muted);
+}
+.delta[data-dir="down"] .amount {
+  font-weight: 600;
+}
+.delta[data-dir="down"] .reason {
+  color: var(--text-muted);
+}
+.delta[data-dir="down"] .captionText {
+  background: none;
+}
+
+/* They come in and stay; when the moment goes (`data-leaving`) they fade with it. */
+@keyframes deltaUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes deltaDown {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes markOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.delta[data-leaving],
+.caption[data-leaving] {
+  animation: markOut var(--renewal-fade, 500ms) ease both;
+}
+
+/* ---------- why, hung under the phone's strip ---------- */
+
+/* A ribbon flush under the strip's edge, as if part of it; over the page for a moment, never in a click's way. */
+.caption {
+  position: absolute;
+  top: 100%;
+  right: 52px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 64px);
+  padding: 3px 10px 5px;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  background: var(--bg-solid);
+  box-shadow: inset 0 -1px 0 var(--border), inset 1px 0 0 var(--border), inset
+    -1px 0 0 var(--border);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--tone-accent) 70%, var(--text));
+  pointer-events: none;
+  transform-origin: top;
+  animation: captionIn 320ms var(--ease-out) both;
+}
+
+.captionIcon {
+  flex-shrink: 0;
+}
+
+.captionText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 2px;
+  /* A gilt hairline drawn under it, left to right, as the light pours. */
+  background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--tone-accent) 10%, transparent),
+      var(--tone-accent) 55%,
+      color-mix(in srgb, var(--tone-accent) 10%, transparent)
+    )
+    no-repeat left bottom / 0% 1px;
+  animation: underline 1100ms 150ms cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+.caption[data-dir="drop"] {
+  color: var(--text-muted);
+}
+.caption[data-dir="drop"] .captionText {
+  background: none;
+}
+
+@keyframes captionIn {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+}
+
+@keyframes underline {
+  to {
+    background-size: 100% 1px;
+  }
+}
+
+/* Still (`data-still`, set from prefers-reduced-motion): there at once, nothing moves; it only fades when it goes. */
+.delta[data-still]:not([data-leaving]),
+.caption[data-still]:not([data-leaving]) {
+  animation: none;
+}
+.delta[data-still] .captionText,
+.caption[data-still] .captionText {
+  animation: none;
+  background-size: 100% 1px;
+}

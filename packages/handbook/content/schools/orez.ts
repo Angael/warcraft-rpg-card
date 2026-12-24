@@ -168,6 +168,7 @@ const data: SchoolFile = {
       name: "Prawdziwa Szarża",
       page: 255,
       text: "Szarża zadaje obrażenia zwiększone o 1. Udany atak podstawowy z szarży generuje dodatkowo 1 punkt Gniewu.",
+      grants: [{ kind: "derivedStat", stat: "chargeDamage", amount: 1 }],
       circle: 1,
       activation: "pasywna",
     },

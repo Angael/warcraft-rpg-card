@@ -40,6 +40,14 @@ const data: SchoolFile = {
       text: "Zwiększa maksymalną Energię o 1+1/15 STA.",
       activation: "pasywna",
       circle: 1,
+      grants: [
+        {
+          kind: "resourceMax",
+          resource: "energy",
+          amount: 1,
+          per: { of: "STA", every: 15 },
+        },
+      ],
     },
     {
       id: "ability:gorzelnik:cios_gasimy_swiatlo",

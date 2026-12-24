@@ -1,0 +1,76 @@
+/* A small square-cornered plate, not a pill: the colour is the status's, the text stays ink. */
+.mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--mark-tone) 38%, transparent);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--mark-tone) 13%, transparent);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  color: color-mix(in srgb, var(--mark-tone) 58%, var(--text));
+}
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+span.mark[tabindex] {
+  cursor: help;
+}
+button.mark:hover,
+button.mark[data-open] {
+  border-color: var(--mark-tone);
+  background: color-mix(in srgb, var(--mark-tone) 22%, transparent);
+}
+.mark:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.left {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.ended {
+  border: 1px dashed var(--border-strong);
+  background: none;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--mark-tone) 80%, var(--text));
+}
+.name::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--mark-tone);
+  transform: translateY(-1px) rotate(45deg);
+}
+
+@media (pointer: coarse) {
+  button.mark {
+    padding-block: 6px;
+  }
+}

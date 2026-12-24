@@ -363,7 +363,7 @@ function rowPicture(e: WikiSummary, hb: WikiIndex, view: ListView) {
     <img
       src={src}
       alt=""
-      loading="lazy"
+      loading="eager"
       decoding="async"
       width={art?.src === src ? art.width : undefined}
       height={art?.src === src ? art.height : undefined}

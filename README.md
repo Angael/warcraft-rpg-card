@@ -50,4 +50,5 @@ For **Google sign-in and cloud saves**, install Bun, copy `apps/api/.env.example
 - **[Web](apps/web)** — React 19, TypeScript, Vite, Zustand, and CSS Modules.
 - **[API](apps/api)** — Bun, Hono, and SQLite.
 - **[Handbook](packages/handbook)** — Typed TypeScript entries shared by the rules engine and wiki.
+- **[Campaigns](packages/campaign)** — Campaign state and turn rules shared by the API and the web app.
 - **Development** — Storybook, Vitest, Playwright, and Biome.

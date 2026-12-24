@@ -24,6 +24,7 @@ import {
   useFocus,
   useHover,
   useInteractions,
+  useMergeRefs,
   useRole,
   useTransitionStyles,
 } from "@floating-ui/react";
@@ -220,12 +221,15 @@ export function Tooltip({
     ) : (
       children
     );
+  const triggerProps = (trigger as ReactElement<Record<string, unknown>>).props;
+  // The trigger may carry a ref of its own (it also opens a Popover).
+  const ref = useMergeRefs([
+    refs.setReference,
+    triggerProps.ref as Ref<Element> | undefined,
+  ]);
   const reference = cloneElement(
     trigger as ReactElement<Record<string, unknown>>,
-    getReferenceProps({
-      ref: refs.setReference,
-      ...(trigger as ReactElement<Record<string, unknown>>).props,
-    }),
+    getReferenceProps({ ...triggerProps, ref }),
   );
 
   const maxW = width ?? WIDTH[resolvedSize];

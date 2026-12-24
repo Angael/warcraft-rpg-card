@@ -46,12 +46,15 @@ import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
-import { migrateV7ToV9 } from "./migrations/v7ToV9";
+import { migrateV7ToV8 } from "./migrations/v7ToV8";
+import { migrateV8ToV10 } from "./migrations/v8ToV10";
+import { migrateV10ToV11 } from "./migrations/v10ToV11";
+import { migrateV11ToV12 } from "./migrations/v11ToV12";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV9,
+  type SaveV12,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -175,10 +178,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
   );
   const pendingResourceRows: {
     item: MigrationReportItem;
-    resource: Exclude<
-      keyof ReturnType<typeof derive>["resources"],
-      "classResource"
-    >;
+    resource: keyof ReturnType<typeof derive>["resources"];
   }[] = [];
   for (const modifier of modifiers) {
     const item: MigrationReportItem = {
@@ -192,10 +192,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
       action: "keptAsModifier",
     };
     add(item);
-    if (
-      modifier.target.kind === "resourceMax" &&
-      modifier.target.resource !== "classResource"
-    )
+    if (modifier.target.kind === "resourceMax")
       pendingResourceRows.push({ item, resource: modifier.target.resource });
   }
 
@@ -246,11 +243,18 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
     const key = resource as keyof typeof legacy.resourceMax;
     const handbookTotal =
       key === "classResource"
-        ? handbook.resources.classResource.bonus.total
-        : handbook.resources[key].bonus.total;
+        ? (handbook.resources.triumph?.bonus.total ?? 0)
+        : key === "energy"
+          ? // v1 had one class pool; the rules may count its points to Gniew.
+            ((handbook.resources.energy ?? handbook.resources.rage)?.bonus
+              .total ?? 0)
+          : handbook.resources[key].bonus.total;
     keep(
       `resourceMax:${key}`,
-      { kind: "resourceMax", resource: key },
+      {
+        kind: "resourceMax",
+        resource: key === "classResource" ? "triumph" : key,
+      },
       total,
       handbookTotal,
     );
@@ -319,7 +323,7 @@ export const migratedV1Inputs = (v1: V1CharacterRecord): MigratedV1Inputs => {
     customAbilityIds: ownedHandbookIds,
   });
   for (const { item, resource } of pendingResourceRows) {
-    item.detail = { effectiveMax: withOwned.resources[resource].max };
+    item.detail = { effectiveMax: withOwned.resources[resource]?.max };
   }
   // A v1 path "ability" that is a handbook bonus row (no card, e.g. "+2
   // wybrane mikstury") is still given by the path: not legacy.
@@ -456,14 +460,14 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV9;
+  save: SaveV12;
   character: Character;
   report: MigrationReportItem[];
 }
 
 /**
  * Migrates a v1 character (already through the v1 load path) to the latest
- * save: the v2 form first, then the v3, v4, v5, v6, v7 and v9 migrations.
+ * save: the v2 form first, then every later migration in turn.
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
@@ -541,12 +545,20 @@ export const migrateV1 = (
     talentIds: _talents,
     grantChoices: _choices,
     legacyDecisions: _legacy,
+    resources: { custom: _custom, ...resources },
     gear: _gear,
     ...shared
   } = toSave(v2Character);
   const v2: SaveV2 = {
     ...shared,
     schemaVersion: SAVE_V2_VERSION,
+    alchemy: structuredClone(v1.alchemy),
+    resources: {
+      ...resources,
+      other: { ...v1.resources.other },
+      energy: v1.resources.energy.current,
+      energyName: v1.resources.energyName,
+    },
     weapons: structuredClone(v1.weapons ?? []),
     equipment: {
       armor: [],
@@ -567,7 +579,11 @@ export const migrateV1 = (
   ).save;
   const v6 = migrateV5ToV6(v5, now).save;
   const character = characterFromSave(
-    migrateV7ToV9(migrateV6ToV7(v6, now).save),
+    migrateV11ToV12(
+      migrateV10ToV11(
+        migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+      ),
+    ),
   );
   return {
     save: toSave(character),

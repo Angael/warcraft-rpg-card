@@ -1,0 +1,38 @@
+/* A small block: a label row and the player's own statuses. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 32px;
+}
+
+.initiative {
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.failed {
+  color: var(--tone-danger);
+  font-size: var(--fs-sm);
+}
+
+.mine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

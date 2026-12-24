@@ -8,6 +8,7 @@ import { MAX_VERSIONS, VERSION_INTERVAL_MS, openDb } from "./db.ts";
 const make = (extra: { staticDir?: string } = {}) => {
   let lastNonce = "";
   const app = createApp({
+    filesDir: "unused",
     db: openDb(":memory:"),
     googleClientId: "client",
     adminEmails: ["Boss@x.com"],
@@ -97,6 +98,19 @@ test("login, character CRUD and logout", async () => {
   expect(
     await (await t.app.request("/api/characters/zhaara", { headers })).json(),
   ).toEqual(envelope);
+  // The first save of a new character never lands on another one's slug.
+  const firstSave = (slug: string) =>
+    t.app.request(`/api/characters/${slug}`, {
+      method: "PUT",
+      headers: { ...headers, "If-None-Match": "*" },
+      body: JSON.stringify(envelope),
+    });
+  expect((await firstSave("zhaara")).status).toBe(412);
+  expect((await firstSave("zhaara_2")).status).toBe(204);
+  await t.app.request("/api/characters/zhaara_2", {
+    method: "DELETE",
+    headers,
+  });
   await t.app.request("/api/characters/zhaara", { method: "DELETE", headers });
   expect(
     (await t.app.request("/api/characters/zhaara", { headers })).status,

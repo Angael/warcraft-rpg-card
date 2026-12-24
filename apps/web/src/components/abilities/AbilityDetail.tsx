@@ -14,7 +14,9 @@ import {
   renderRuleText,
 } from "@/components/abilities/KeywordText";
 import { LostNotice } from "@/components/abilities/LostNotice";
+import { ManualMark } from "@/components/abilities/ManualMark";
 import { OwnershipBadge } from "@/components/abilities/OwnershipBadge";
+import { SheetQuestTracker } from "@/components/abilities/QuestTracker";
 import type { EditorEntry } from "@/components/abilities/abilityEditorEntries";
 import {
   abilityTextView,
@@ -84,6 +86,7 @@ export function AbilityDetail({
     valuesOverride === undefined ? characterValues : valuesOverride;
   const [editingNote, setEditingNote] = useState(false);
   const derived = item?.derived;
+  const chanceBonuses = derived?.chanceBonuses ?? entry.chanceBonuses;
   const text = useMemo(
     () =>
       ownership === "custom"
@@ -152,6 +155,7 @@ export function AbilityDetail({
             {canBuy ? priceLabel(offer) : `${formatPu(offer.price)} PU`}
           </Badge>
         ) : null}
+        <ManualMark entryId={ability.abilityId} />
         {hint ? (
           <Text size="sm" color={hint.danger ? "danger" : "muted"}>
             {hint.text}
@@ -181,7 +185,7 @@ export function AbilityDetail({
                     text={stat.value}
                     standalone
                     chance={stat.label.toLowerCase() === "szansa"}
-                    chanceBonuses={derived?.chanceBonuses}
+                    chanceBonuses={chanceBonuses}
                     values={values}
                     renderText={renderRuleText}
                   />
@@ -202,14 +206,26 @@ export function AbilityDetail({
         <AbilityProse
           text={prose}
           tables={tables}
-          chanceBonuses={derived?.chanceBonuses}
+          chanceBonuses={chanceBonuses}
           values={values}
           className={s.prose}
         />
       ) : text.prose || ability.quest ? null : (
         <p className={s.prose}>Brak opisu.</p>
       )}
-      {ability.quest ? <AbilityQuest quest={ability.quest} /> : null}
+      {ability.quest ? (
+        <AbilityQuest quest={ability.quest}>
+          {item?.quest && ability.abilityId ? (
+            <SheetQuestTracker
+              questId={ability.abilityId}
+              state={item.quest}
+              onNote={
+                ability.helperNote ? undefined : () => setEditingNote(true)
+              }
+            />
+          ) : null}
+        </AbilityQuest>
+      ) : null}
       {derived ? (
         <AbilityModifications modifications={derived.modifications} />
       ) : null}
@@ -220,7 +236,7 @@ export function AbilityDetail({
           editing={editingNote}
           onEditingChange={setEditingNote}
           onSave={onNoteSave}
-          chanceBonuses={derived?.chanceBonuses}
+          chanceBonuses={chanceBonuses}
           values={values}
         />
       ) : null}

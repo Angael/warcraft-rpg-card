@@ -1,8 +1,8 @@
 /**
- * Why: a character on the `/` roster as a small banner card: class art strip, portrait (own picture, else the
- * race portrait, else the initial), class crest, name, race · class and last save. Clicking it opens / loads
+ * Why: a character as a small banner card (picking one to join a campaign): art strip (the cover of its campaign, else the class art), portrait (own picture, else the
+ * race portrait, else the initial), class crest, name, race · class and the campaign it plays in. Clicking it opens / loads
  * the character; cloud saves can be deleted from the corner.
- * Use in: CharacterRoster.
+ * Use in: JoinCampaignPage.
  * Keep out: loading/import logic; callers pass `onSelect` / `onDelete`.
  */
 import {
@@ -12,30 +12,18 @@ import {
 } from "@/components/shared/handbookArt";
 import { isClassId, isRaceId } from "@/types/enums";
 import { Badge, IconButton, PlainButton } from "@/ui";
-import { Loader2, Trash2 } from "lucide-react";
+import { Loader2, ScrollText, Swords, Trash2 } from "lucide-react";
 import s from "./CharacterCard.module.css";
 import { type CharacterRowProps, characterSubtitle } from "./CharacterRow";
-
-const formatSaved = (iso: string) => {
-  try {
-    return new Date(iso).toLocaleString("pl-PL", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return iso;
-  }
-};
 
 export function CharacterCard({
   name,
   raceId,
   classId,
   imageUrl,
-  savedAt,
+  campaign,
+  campaignCoverUrl,
+  campaignInCombat,
   isCurrent,
   isLoading,
   disabled,
@@ -46,6 +34,7 @@ export function CharacterCard({
   const race = raceId && isRaceId(raceId) ? raceId : undefined;
   const portrait = imageUrl || (race ? RACE_ART[race].src : "");
   const displayName = name || "Nowy Bohater";
+  const bannerSrc = campaignCoverUrl || (cls ? classArt(cls) : "");
 
   return (
     <div className={s.card} data-current={isCurrent || undefined}>
@@ -60,12 +49,12 @@ export function CharacterCard({
         }
       >
         <span className={s.banner} aria-hidden="true">
-          {cls ? (
+          {bannerSrc ? (
             <img
               className={s.bannerImg}
-              src={classArt(cls)}
+              src={bannerSrc}
               alt=""
-              loading="lazy"
+              loading="eager"
             />
           ) : null}
           {isCurrent ? (
@@ -78,13 +67,13 @@ export function CharacterCard({
               className={s.crest}
               src={classEmblem(cls)}
               alt=""
-              loading="lazy"
+              loading="eager"
             />
           ) : null}
         </span>
         <span className={s.portrait} aria-hidden="true">
           {portrait ? (
-            <img src={portrait} alt="" loading="lazy" />
+            <img src={portrait} alt="" loading="eager" />
           ) : (
             <span className={s.initial}>
               {(displayName.trim().charAt(0) || "?").toUpperCase()}
@@ -96,8 +85,20 @@ export function CharacterCard({
           <span className={s.sub}>
             {characterSubtitle(raceId, classId) || "—"}
           </span>
-          {savedAt ? (
-            <span className={s.date}>Zapis: {formatSaved(savedAt)}</span>
+          {campaign ? (
+            <span className={s.campaign}>
+              <ScrollText size={12} aria-hidden />
+              <span className={s.campaignName}>Kampania: {campaign}</span>
+              {campaignInCombat ? (
+                <Badge
+                  size="xs"
+                  tone="danger"
+                  leftSection={<Swords size={11} />}
+                >
+                  Walka
+                </Badge>
+              ) : null}
+            </span>
           ) : null}
         </span>
         {isLoading ? (
@@ -114,7 +115,7 @@ export function CharacterCard({
           className={s.delete}
           onClick={onDelete}
           aria-label={`Usuń ${displayName}`}
-          tooltip="Usuń z chmury"
+          tooltip="Usuń postać"
         >
           <Trash2 size={14} />
         </IconButton>

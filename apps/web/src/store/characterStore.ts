@@ -1,5 +1,16 @@
+/**
+ * Why: expose active character data and actions to the sheet.
+ * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
+ * the character holds the v2 save inputs, and stored totals are refilled from
+ * derive(), so a v1 rule write or a stale total can't stick or double-count.
+ * Use in: components that read or update the active character.
+ */
+import { withResourceValues } from "@/campaign/resourceValues";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
-import { wornArmorValue } from "@/domain/character/gear";
+import {
+  characterArmor,
+  characterSpeed,
+} from "@/domain/character/combatSummary";
 import {
   setPathLevelPicks,
   setStartingChoice,
@@ -26,34 +37,38 @@ import {
   updateAbility as updateAbilityMutation,
   updateAlchemyPreparationPoints as updateAlchemyPreparationPointsMutation,
   updateCurrency as updateCurrencyMutation,
+  updateCustomResource as updateCustomResourceMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
-  updateEnergyResourceName as updateEnergyResourceNameMutation,
   updateGear as updateGearMutation,
-  updateOtherResource as updateOtherResourceMutation,
   updatePermanentBonus as updatePermanentBonusMutation,
   updatePreparationPoints as updatePreparationPointsMutation,
   updateTrackedResource,
 } from "@/domain/character/mutations";
+import type { TrackedResourceKey } from "@/domain/character/mutations/resources";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { restingPools } from "@/domain/engine/pools";
+import { setQuestCount, setQuestDone } from "@/domain/quests/quests";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
   createDefaultLoadedCharacter,
+  needsRenewalIds,
   parseStoredCharacterAsync,
   serializeCharacterForExport,
 } from "@/domain/save/persist";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
-import { calculateSpeed, calculateTotalArmor } from "@/lib/calculations";
 import type { CharacterOwner } from "@/store/characterOwnerStore";
-import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
   characterStorePersistStorage,
+  getGmRevision,
+  isCloudLoadInProgress,
   queueCharacterSync,
+  setGmRevision,
   syncCharacterImmediately,
 } from "@/store/persistence/characterSync";
 import type {
@@ -72,22 +87,13 @@ import type {
   PermanentBonus,
   Resource,
 } from "@/types/schemas";
-/**
- * Why: expose active character data and actions to the sheet.
- * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
- * the character holds the v2 save inputs, and stored totals are refilled from
- * derive(), so a v1 rule write or a stale total can't stick or double-count.
- * Use in: components that read or update the active character.
- */
+import type { ResourceEdit, ResourceValues } from "@wrpg/campaign";
 import { produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
 // The rank the sheet shows (engine, handbook grants, #35).
-const getEngineSkillRank = (character: Character, key: SkillKey): number =>
-  deriveCharacter(character).skills[key]?.rank ?? 0;
-
 export interface ImportOptions {
   /** Where the JSON came from (analytics of a v1 migration). */
   source?: "file" | "cloud";
@@ -95,10 +101,14 @@ export interface ImportOptions {
   mirror?: unknown;
   /** Owner of a cloud save opened by an admin. */
   owner?: CharacterOwner | null;
+  /** The cloud save it comes from: renaming the character keeps saving there. None = a new character. */
+  slug?: string;
+  gmRev?: number;
 }
 
 interface CharacterState {
   character: Character;
+  applyGmResourceEdits: (edits: ResourceEdit[]) => void;
 
   // Basic updates
   updateBasicInfo: (
@@ -132,15 +142,12 @@ interface CharacterState {
 
   // Resources
   updateResource: (
-    resource: "health" | "energy" | "stamina",
+    resource: TrackedResourceKey,
     updates: Partial<Resource>,
   ) => void;
   updatePreparationPoints: (points: number) => void;
   updateDestinyPoints: (points: number) => void;
-  updateOtherResource: (
-    updates: Partial<{ name: string; current: number; max: number }>,
-  ) => void;
-  updateEnergyResourceName: (name: string) => void;
+  updateCustomResource: (id: string, current: number) => void;
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
@@ -176,7 +183,6 @@ interface CharacterState {
     recipeId: string,
     quantity: number,
   ) => { success: boolean; error?: string };
-  setAlchemyQuestCompleted: (questId: string, completed: boolean) => void;
   setZandalariLoa: (loaId: ZandalariLoaId) => void;
   addAlchemyHerbalismPrepSpent: (amount: number) => void;
   setAlchemyHerbalismPrepSpentTotal: (amount: number) => void;
@@ -187,6 +193,8 @@ interface CharacterState {
   addAbility: (ability: Ability) => void;
   updateAbility: (index: number, ability: Ability) => void;
   removeAbility: (index: number) => void;
+  setQuestCount: (questId: string, index: number, value: number) => void;
+  setQuestDone: (questId: string, done: boolean) => void;
   /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
   setAbilityNote: (
     index: number,
@@ -300,12 +308,36 @@ export const useCharacterStore = create<CharacterState>()(
       };
 
       const resourceAndCombatActions = {
+        applyGmResourceEdits: (edits: ResourceEdit[]) => {
+          if (isCloudLoadInProgress()) return;
+          const seen = getGmRevision();
+          const values: ResourceValues = {};
+          let newest = seen;
+          for (const { field, value, rev } of edits) {
+            if (rev <= seen) continue;
+            values[field] = value;
+            newest = Math.max(newest, rev);
+          }
+          if (newest === seen) return;
+          set((state) => {
+            const character = get().character;
+            const updated = withResourceValues(character, values);
+            const next =
+              values.destinyPoints === undefined
+                ? refillRaisedDestiny(character, updated)
+                : updated;
+            setGmRevision(newest);
+            queueCharacterSync(next);
+            state.character = next;
+          });
+        },
+
         // Engine values (#35): grants come from the handbook, not the stored bonus.
         getCharacteristicTotal: (char: Characteristic) =>
           deriveCharacter(get().character).characteristics[char].total,
 
         updateResource: (
-          resource: "health" | "energy" | "stamina",
+          resource: TrackedResourceKey,
           updates: Partial<Resource>,
         ) =>
           updateCharacter((character) =>
@@ -322,16 +354,9 @@ export const useCharacterStore = create<CharacterState>()(
             updateDestinyPointsMutation(character, points),
           ),
 
-        updateOtherResource: (
-          updates: Partial<{ name: string; current: number; max: number }>,
-        ) =>
+        updateCustomResource: (id: string, current: number) =>
           updateCharacter((character) =>
-            updateOtherResourceMutation(character, updates),
-          ),
-
-        updateEnergyResourceName: (name: string) =>
-          updateCharacter((character) =>
-            updateEnergyResourceNameMutation(character, name),
+            updateCustomResourceMutation(character, id, current),
           ),
 
         // Maxima are derived on every update; kept for callers.
@@ -346,31 +371,9 @@ export const useCharacterStore = create<CharacterState>()(
             combatStats: { ...character.combatStats, ...updates },
           })),
 
-        getTotalArmor: () => {
-          const { character } = get();
-          const equipmentArmor = character.gear.reduce(
-            (sum, item) => sum + wornArmorValue(item),
-            0,
-          );
-          // The engine's armor bonus holds grants, the typed-in bonus and hand edits.
-          return calculateTotalArmor(
-            equipmentArmor,
-            deriveCharacter(character).armorBonus.total,
-            0,
-            getEngineSkillRank(character, "skill:wytrzymalosc"),
-          );
-        },
+        getTotalArmor: () => characterArmor(get().character),
 
-        getSpeed: () => {
-          const { character } = get();
-          const derived = deriveCharacter(character);
-          return (
-            calculateSpeed(
-              derived.characteristics.AGY.total,
-              getEngineSkillRank(character, "skill:spostrzegawczosc"),
-            ) + derived.speed.total
-          );
-        },
+        getSpeed: () => characterSpeed(get().character),
 
         getInitiative: () =>
           get().getSpeed() + get().character.combatStats.initiative,
@@ -462,9 +465,14 @@ export const useCharacterStore = create<CharacterState>()(
           return { success: true };
         },
 
-        setAlchemyQuestCompleted: (questId: string, completed: boolean) =>
-          updateCharacter((character) =>
-            toggleAlchemyQuestCompletion(character, questId, completed),
+        setQuestCount: (questId: string, index: number, value: number) =>
+          updateDerivedCharacter((character) =>
+            setQuestCount(character, questId, index, value),
+          ),
+
+        setQuestDone: (questId: string, done: boolean) =>
+          updateDerivedCharacter((character) =>
+            setQuestDone(character, questId, done),
           ),
 
         setZandalariLoa: (loaId: ZandalariLoaId) =>
@@ -543,17 +551,10 @@ export const useCharacterStore = create<CharacterState>()(
                 ...derivedCharacter.resources.health,
                 current: derivedCharacter.resources.health.max,
               },
-              energy: {
-                ...derivedCharacter.resources.energy,
-                current: derivedCharacter.resources.energy.max,
-              },
+              ...restingPools(derivedCharacter.resources),
               stamina: {
                 ...derivedCharacter.resources.stamina,
                 current: derivedCharacter.resources.stamina.max,
-              },
-              other: {
-                ...derivedCharacter.resources.other,
-                current: derivedCharacter.resources.other.max,
               },
             },
           };
@@ -617,11 +618,18 @@ export const useCharacterStore = create<CharacterState>()(
                 console.error,
               );
             }
-            // A migrated cloud save is written back as v7 once its load ends.
+            // A migrated cloud save is written back as v8 once its load ends, and so is one the campaign
+            // could not count renewal for.
             setCharacterImmediately(importedCharacter, {
               syncCloud: true,
-              migrated: migratedV1,
+              migrated:
+                migratedV1 ||
+                (source === "cloud" &&
+                  !options.owner &&
+                  needsRenewalIds(value)),
               owner: options.owner,
+              slug: options.slug,
+              gmRev: options.gmRev,
             });
             return { success: true };
           } catch (error) {

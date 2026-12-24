@@ -8,7 +8,9 @@ const NAMES: Record<ResourceKey, string> = {
   rage: "Gniew",
   stamina: "Kondycja",
   preparation: "Punkty Przygotowania",
-  other: "Triumf i inne",
+  triumph: "Triumf",
+  runicPower: "Moc Runiczna",
+  other: "Własne zasoby gracza i inne",
 };
 
 const meta = { title: "Shared/Domain/Resource icons" } satisfies Meta;

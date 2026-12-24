@@ -1,3 +1,4 @@
+import { FIELD_EXPERIENCE_ID } from "@/domain/alchemy/handbookAlchemy";
 import { inputsFromV1Character } from "@/domain/save/v1/engineInputs";
 import { parseV1Character } from "@/domain/save/v1/persistence";
 import { describe, expect, it } from "vitest";
@@ -49,14 +50,18 @@ describe("derive (#35)", () => {
     });
   });
 
-  it("gives +1 maximum Kondycja for Expert and +3 PER for Adept under the quest sources", () => {
+  it("gives +1 maximum Kondycja for Expert and +3 PER for Adept once 20 PP are spent on Herbalizm", () => {
     const inputs = dalinarInputs();
     const baseline = derive(inputs);
     const expert = "ability:ksiega_tajemnic_alchemicznych:zielarz_ekspert";
     const adept = "ability:ksiega_tajemnic_alchemicznych:zielarz_adept";
     const result = derive({
       ...inputs,
-      completedAlchemyQuestIds: [adept, expert],
+      boughtAbilityIds: [
+        ...(inputs.boughtAbilityIds ?? []),
+        FIELD_EXPERIENCE_ID,
+      ],
+      herbalismSpent: 20,
     });
     expect(result.resources.stamina.max).toBe(
       baseline.resources.stamina.max + 1,
@@ -75,16 +80,14 @@ describe("derive (#35)", () => {
     });
   });
 
-  it("reports an unknown alchemy quest and starter picks", () => {
+  it("reports unknown starter picks", () => {
     const inputs = dalinarInputs();
-    inputs.completedAlchemyQuestIds = ["quest:removed"];
     inputs.grantChoices = {
       "class:wojownik/advanced_skill": "removed",
       "class:wojownik/starter_ability": "removed",
     };
     expect(derive(inputs).unresolvedChoices).toEqual(
       expect.arrayContaining([
-        "alchemyQuest:quest:removed",
         "handbook:class:wojownik/starter_ability:removed",
         "handbook:class:wojownik/advanced_skill:removed",
       ]),

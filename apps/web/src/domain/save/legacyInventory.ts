@@ -1,4 +1,4 @@
-/** How saves before v9 kept the inventory. Types only, for the save readers and migrations. */
+/** How saves before v12 (and not v9) kept the inventory. Types only, for the save readers and migrations. */
 import type { Currency, Item } from "@/types/schemas";
 
 export interface LegacyWeapon {

@@ -1,0 +1,365 @@
+/**
+ * Why: one note of the GM, opened for work. Title and text are written straight on the page and save themselves. A picture
+ * fills the space, to zoom and move in place, and goes full screen; what lies in a note is shown under its text.
+ * Use in: the notes page. Keep out: the tree (NotesTree), saving (callers pass `onEdit`).
+ */
+import {
+  Button,
+  IconButton,
+  Menu,
+  MenuDivider,
+  MenuItem,
+  PlainButton,
+  ZoomButton,
+  ZoomControls,
+  ZoomStage,
+  useZoom,
+} from "@/ui";
+import {
+  type CampaignNote,
+  MAX_NOTE_TITLE,
+  type NoteMap,
+  type Shape,
+  canHold,
+  childrenOf,
+} from "@wrpg/campaign";
+import {
+  ArrowLeft,
+  Copy,
+  Expand,
+  Eye,
+  EyeOff,
+  FilePlus2,
+  Image as ImageIcon,
+  ImagePlus,
+  MoreHorizontal,
+  PenLine,
+  Trash2,
+} from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router";
+import { usePictureEditor } from "../drawing/usePictureEditor";
+import { materialsPath, notePath } from "../noteActions";
+import { pathOf } from "../noteTree";
+import { noteFileUrl, noteThumbUrl } from "../notesApi";
+import { HandoutGallery } from "./HandoutGallery";
+import { FileView, HandoutViewer } from "./HandoutViewer";
+import { NoteBody } from "./NoteBody";
+import s from "./NotePane.module.css";
+import { PictureActions } from "./PictureActions";
+
+/**
+ * The one button that matters at the table: shown to the players or not, as one compact toggle. A drawn-on picture is
+ * shown with its drawing; whether the players keep getting the drawing is in the "⋯" menu (NoteMenu).
+ */
+export function ShareButton({
+  isShared,
+  hasDrawing,
+  onShare,
+}: {
+  isShared: boolean;
+  hasDrawing: boolean;
+  onShare: (shared: boolean, drawing?: boolean) => void;
+}) {
+  if (isShared)
+    return (
+      <Button
+        size="compact-md"
+        variant="light"
+        aria-pressed
+        aria-label="Schowaj przed graczami"
+        leftSection={<Eye size={15} />}
+        onClick={() => onShare(false)}
+      >
+        Widoczne
+      </Button>
+    );
+  return (
+    <Button
+      size="compact-md"
+      aria-pressed={false}
+      leftSection={<EyeOff size={15} />}
+      onClick={() => onShare(true, hasDrawing ? true : undefined)}
+    >
+      Pokaż graczom
+    </Button>
+  );
+}
+
+/** The rarer actions of the open item. */
+function NoteMenu({
+  drawing,
+  onDrawing,
+  onDuplicate,
+  onRemove,
+}: {
+  /** A shared picture with a drawing: whether the players get it. */
+  drawing?: { isShown: boolean };
+  onDrawing: (shown: boolean) => void;
+  onDuplicate: () => void;
+  onRemove: () => void;
+}) {
+  const [opened, setOpened] = useState(false);
+  return (
+    <Menu
+      opened={opened}
+      onChange={setOpened}
+      width={240}
+      placement="bottom-end"
+      trigger={
+        <IconButton size={32} tooltip="Więcej">
+          <MoreHorizontal size={17} />
+        </IconButton>
+      }
+    >
+      {drawing ? (
+        <MenuItem
+          leftSection={
+            drawing.isShown ? <ImageIcon size={16} /> : <PenLine size={16} />
+          }
+          onSelect={() => onDrawing(!drawing.isShown)}
+        >
+          {drawing.isShown ? "Pokazuj bez rysunków" : "Pokazuj z rysunkami"}
+        </MenuItem>
+      ) : null}
+      <MenuItem leftSection={<Copy size={16} />} onSelect={onDuplicate}>
+        Duplikuj
+      </MenuItem>
+      <MenuDivider />
+      <MenuItem
+        tone="danger"
+        leftSection={<Trash2 size={16} />}
+        onSelect={onRemove}
+      >
+        Usuń
+      </MenuItem>
+    </Menu>
+  );
+}
+
+function Picture({
+  campaignId,
+  note,
+  onExpand,
+  onDraw,
+  onMap,
+}: {
+  campaignId: string;
+  note: CampaignNote;
+  onExpand: () => void;
+  onDraw: (drawing: Shape[]) => void;
+  onMap: (map: NoteMap | null) => void;
+}) {
+  const width = note.file?.width ?? 1;
+  const height = note.file?.height ?? 1;
+  const zoom = useZoom({ pictureKey: note.id, picture: { width, height } });
+  const editor = usePictureEditor({ note, onDraw, onMap });
+  return (
+    <section
+      className={s.picture}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: + − 0 1 R and arrows work on the picture
+      tabIndex={0}
+      aria-label={`Obraz: ${note.title || "bez tytułu"}`}
+      onKeyDown={(event) => {
+        const { target, currentTarget } = event;
+        // Popovers are children only for React.
+        if (!currentTarget.contains(target as Node)) return;
+        if (
+          editor.onKey(event.nativeEvent) ||
+          (target === currentTarget && zoom.onKey(event))
+        )
+          event.preventDefault();
+      }}
+    >
+      <ZoomStage
+        zoom={zoom}
+        src={noteFileUrl(campaignId, note.id)}
+        previewSrc={noteThumbUrl(campaignId, note.id)}
+        alt={note.title || "Obraz"}
+        overlay={editor.overlay}
+      >
+        {editor.guide(zoom)}
+      </ZoomStage>
+      {editor.bar(zoom, {
+        zoom: (
+          <ZoomControls zoom={zoom}>
+            <ZoomButton label="Pełny ekran" onClick={onExpand}>
+              <Expand size={17} />
+            </ZoomButton>
+          </ZoomControls>
+        ),
+        actions: (
+          <PictureActions key={note.id} campaignId={campaignId} note={note} />
+        ),
+      })}
+    </section>
+  );
+}
+
+export function NotePane({
+  campaignId,
+  notes,
+  note,
+  isNew,
+  onEdit,
+  onShare,
+  onDraw,
+  onMap,
+  onOpen,
+  onRemove,
+  onAddNote,
+  onAddFiles,
+  onDuplicate,
+}: {
+  campaignId: string;
+  notes: readonly CampaignNote[];
+  note: CampaignNote;
+  /** Just made: the GM names it first. */
+  isNew: boolean;
+  onEdit: (change: { title?: string; text?: string }) => void;
+  onShare: (note: CampaignNote, shared: boolean, drawing?: boolean) => void;
+  /** Pictures, this one or one paged to full screen: the whole new drawing, or the scale. */
+  onDraw: (id: string, drawing: Shape[]) => void;
+  onMap: (id: string, map: NoteMap | null) => void;
+  onOpen: (id: string) => void;
+  onRemove: () => void;
+  /** Into this note. */
+  onAddNote: () => void;
+  onAddFiles: () => void;
+  onDuplicate: () => void;
+}) {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const isShared = note.sharedAt !== null;
+  const above = pathOf(notes, note);
+  const children = childrenOf(notes, note.id);
+  const siblings = childrenOf(notes, note.parentId);
+  const isFolder = note.kind === "folder";
+  return (
+    <article
+      className={s.pane}
+      data-note-id={note.id}
+      data-kind={note.kind}
+      aria-label={note.title || "Bez tytułu"}
+    >
+      <header className={s.head}>
+        <IconButton
+          className={s.back}
+          size={40}
+          tooltip="Wróć do materiałów"
+          component={Link}
+          to={materialsPath(campaignId)}
+        >
+          <ArrowLeft size={18} />
+        </IconButton>
+        <div className={s.titles}>
+          {above.length ? (
+            <nav className={s.path} aria-label="Leży w">
+              {above.map((parent) => (
+                <Link key={parent.id} to={notePath(campaignId, parent.id)}>
+                  {parent.title || "Bez tytułu"}
+                </Link>
+              ))}
+            </nav>
+          ) : null}
+          <input
+            className={s.title}
+            aria-label="Tytuł"
+            placeholder="Bez tytułu"
+            // biome-ignore lint/a11y/noAutofocus: the GM has just asked for a new note
+            autoFocus={isNew}
+            maxLength={MAX_NOTE_TITLE}
+            value={note.title}
+            onChange={(event) => onEdit({ title: event.currentTarget.value })}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter") return;
+              event.preventDefault();
+              event.currentTarget
+                .closest("article")
+                ?.querySelector<HTMLElement>("[data-note-body], section")
+                ?.focus();
+            }}
+          />
+        </div>
+      </header>
+
+      {note.kind === "image" ? (
+        <Picture
+          campaignId={campaignId}
+          note={note}
+          onExpand={() => setExpandedId(note.id)}
+          onDraw={(drawing) => onDraw(note.id, drawing)}
+          onMap={(map) => onMap(note.id, map)}
+        />
+      ) : null}
+      {note.kind === "file" ? (
+        <FileView campaignId={campaignId} note={note} />
+      ) : null}
+
+      {isFolder ? null : (
+        <NoteBody
+          key={note.id}
+          className={s.text}
+          text={note.text}
+          label={note.kind === "note" ? "Treść" : "Podpis"}
+          placeholder={
+            note.kind === "note"
+              ? "Pisz tutaj…"
+              : "Podpis, gracze też go zobaczą"
+          }
+          minRows={note.kind === "note" ? 6 : 1}
+          onChange={(text) => onEdit({ text })}
+        />
+      )}
+
+      {/* After the content, so Tab goes from the title straight into the text; the grid shows it beside the title. */}
+      <div className={s.actions}>
+        {isFolder ? null : (
+          <ShareButton
+            isShared={isShared}
+            hasDrawing={Boolean(note.drawing?.length)}
+            onShare={(shared, drawing) => onShare(note, shared, drawing)}
+          />
+        )}
+        <NoteMenu
+          drawing={
+            isShared && note.drawing?.length
+              ? { isShown: !note.drawingHidden }
+              : undefined
+          }
+          onDrawing={(shown) => onShare(note, true, shown)}
+          onDuplicate={onDuplicate}
+          onRemove={onRemove}
+        />
+      </div>
+
+      {canHold(note.kind) ? (
+        <HandoutGallery
+          campaignId={campaignId}
+          notes={children}
+          label={isFolder ? "W tym folderze" : "W tej notatce"}
+          onOpen={({ id }) => onOpen(id)}
+          onShare={onShare}
+        >
+          <li className={s.add}>
+            <PlainButton onClick={onAddFiles}>
+              <ImagePlus size={20} /> Dodaj pliki
+            </PlainButton>
+            <PlainButton onClick={onAddNote}>
+              <FilePlus2 size={20} /> Dodaj notatkę
+            </PlainButton>
+          </li>
+        </HandoutGallery>
+      ) : null}
+
+      <HandoutViewer
+        campaignId={campaignId}
+        notes={siblings}
+        openId={expandedId}
+        onOpen={setExpandedId}
+        onShare={onShare}
+        onDraw={({ id }, drawing) => onDraw(id, drawing)}
+        onMap={({ id }, map) => onMap(id, map)}
+      />
+    </article>
+  );
+}

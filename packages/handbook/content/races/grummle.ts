@@ -74,6 +74,14 @@ const data: RaceFile = {
       name: "Grummlo-plecak",
       page: 44,
       text: "obciążenie Grummla zwiększa się o 3+1/5 poziomu. Możesz skrócić akcję „Użycie Przedmiotu” o 0,5 tury, kosztem 1 Kondycji. Każdy posiadany Farcik zapewnia 1 użycie efektu dziennie.",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "maxLoad",
+          amount: 3,
+          per: { of: "level", every: 5 },
+        },
+      ],
     },
     {
       id: "ability:grummle:nomadyczny_lud_gor",

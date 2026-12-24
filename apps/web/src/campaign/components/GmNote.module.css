@@ -1,0 +1,20 @@
+/* Text on the row until it is touched: then a field, in the same place and size. */
+.note textarea {
+  --ta-pad: 5px;
+  --ta-lh: 1.4em;
+  padding-inline: 9px;
+  border-color: transparent;
+  background: none;
+  color: var(--text-secondary);
+}
+.note textarea::placeholder {
+  color: var(--text-faint);
+}
+.note textarea:hover {
+  border-color: var(--border-strong);
+}
+.note textarea:focus-visible {
+  border-color: var(--focus-ring);
+  background: var(--bg-field);
+  color: var(--text);
+}

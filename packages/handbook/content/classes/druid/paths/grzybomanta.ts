@@ -67,6 +67,14 @@ const data: PathFile = {
           text: "zwiększa pulę [[Punktów Przygotowania|keyword:punkty_przygotowania]] o 1+1/5 poziomu.",
           classPathId: "classPath:druid:grzybomanta",
           level: 1,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "preparationPoints",
+              amount: 1,
+              per: { of: "level", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:druid:grzybomanta:1:3_sta_2_spt",
@@ -197,6 +205,7 @@ const data: PathFile = {
           text: "Zwiększa Szybkość Druida o +3. Użycie „Magicznych Spor” zwiększa Inicjatywę Druida do końca obecnej walki o +1. Efekt kumuluje się do maksymalnie 10 razy.",
           classPathId: "classPath:druid:grzybomanta",
           level: 8,
+          grants: [{ kind: "speed", amount: 3 }],
         },
       ],
     },
@@ -283,6 +292,7 @@ const data: PathFile = {
           text: "zwiększa STA postaci o +4 i jego [[Odporność na Magię|keyword:odpornosc_na_magie]] o +2. Jeśli wartość Życia postaci jest równa lub mniejsza 0 przez dwie tury pod rząd, Grzyby porastają postać i ustawiają jej aktualne Życie na 5+1/5 SPT . Jeśli postać była martwa podczas aktywacji efektu, wraca do życia. Efekt może aktywować się raz na dzień.",
           classPathId: "classPath:druid:grzybomanta",
           level: 21,
+          grants: [{ kind: "characteristic", stat: "STA", amount: 4 }],
         },
       ],
     },
@@ -324,6 +334,7 @@ const data: PathFile = {
               pool: "freeBasicPu",
               amount: 4,
             },
+            { kind: "derivedStat", stat: "courage", amount: 10 },
           ],
         },
       ],

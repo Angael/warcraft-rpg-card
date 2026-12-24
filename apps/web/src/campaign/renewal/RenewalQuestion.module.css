@@ -1,0 +1,95 @@
+/* The whole screen, for one question: dark whatever the theme, like the XP moment. */
+.overlay {
+  /* It comes by itself, so a tooltip or the renewal's light may be on show under it. */
+  z-index: var(--z-overlay);
+  display: grid;
+  background: none;
+}
+.box {
+  width: 100%;
+  min-height: 100%;
+  display: grid;
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    color-mix(in srgb, var(--accent-9) 45%, black) 0%,
+    color-mix(in srgb, var(--accent-9) 16%, black) 60%,
+    black 100%
+  );
+  text-align: center;
+  animation: dusk 260ms var(--ease-out) both;
+}
+@keyframes dusk {
+  from {
+    opacity: 0;
+  }
+}
+.source {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--text-muted);
+}
+.title {
+  margin: 0;
+  outline: none;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vmin, 3.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 36px;
+}
+.answer {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-height: 104px;
+  padding: 16px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-inset);
+  text-align: center;
+  transition: background var(--dur-fast) var(--ease-out), border-color
+    var(--dur-fast) var(--ease-out);
+}
+.answer:hover {
+  border-color: var(--tone-accent);
+  background: var(--bg-hover);
+}
+.word {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.result {
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-wrap: balance;
+  font-variant-numeric: tabular-nums;
+}
+.failed {
+  margin: 20px 0 0;
+  color: var(--tone-warning);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation: none;
+  }
+}

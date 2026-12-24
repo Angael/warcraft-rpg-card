@@ -395,6 +395,10 @@ const data: PathFile = {
           text: "kiedy trafiasz we wroga atakiem podstawowym (wykonano rzut na obrażenia), możesz rzucić na niego zdolność „Agonia” jako akcję darmową. Zapewnia bonus +4 do Walki Wręcz (WS), jak i +2 do Ducha (SPT).",
           classPathId: "classPath:czarnoksieznik:nekrolita",
           level: 17,
+          grants: [
+            { kind: "characteristic", stat: "WS", amount: 4 },
+            { kind: "characteristic", stat: "SPT", amount: 2 },
+          ],
         },
       ],
     },

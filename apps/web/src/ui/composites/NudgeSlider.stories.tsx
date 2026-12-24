@@ -34,21 +34,31 @@ function Live({
   max,
   tone,
   icon,
+  compact,
 }: {
   name: string;
   initial: number;
   max: number;
   tone: Tone;
   icon?: ReactNode;
+  compact?: boolean;
 }) {
   const [value, setValue] = useState(initial);
   return (
     <NudgeSlider
       name={name}
       label={
-        <Text size="xs" weight="semibold" color="muted">
-          {name}
-        </Text>
+        compact ? null : (
+          <Text size="xs" weight="semibold" color="muted">
+            {name}
+          </Text>
+        )
+      }
+      compact={compact}
+      hint={
+        compact
+          ? { title: name, label: "Przeciągnij albo kliknij, aby zmienić." }
+          : undefined
       }
       value={value}
       max={max}
@@ -107,4 +117,51 @@ export const ResourcePanel: Story = {
       </Stack>
     </Card>
   ),
+};
+
+/** Bars side by side: no buttons and no label, so the name is in the tooltip. */
+export const Compact: Story = {
+  render: () => (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(4, 1fr)",
+        gap: 8,
+      }}
+    >
+      <Live
+        compact
+        name="Zdrowie"
+        initial={23}
+        max={40}
+        tone="danger"
+        icon={<Cross size={14} />}
+      />
+      <Live
+        compact
+        name="Gniew"
+        initial={2}
+        max={8}
+        tone="accent"
+        icon={<HandFist size={14} />}
+      />
+      <Live
+        compact
+        name="Mana"
+        initial={112}
+        max={120}
+        tone="info"
+        icon={<Zap size={14} />}
+      />
+    </div>
+  ),
+};
+
+export const ReadOnly: Story = {
+  args: {
+    compact: true,
+    icon: <Cross size={14} />,
+    hint: { title: "Zdrowie", label: "Ile obrażeń jeszcze wytrzyma." },
+    onChange: undefined,
+  },
 };

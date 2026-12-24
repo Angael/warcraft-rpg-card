@@ -19,8 +19,3 @@ export const useQuickFindStore = create<QuickFindState>((set) => ({
   open: (query = "") => set({ opened: true, initialQuery: query }),
   close: () => set({ opened: false }),
 }));
-
-/** Starts downloading the dialog code before the user needs it. */
-export function prefetchQuickFind(): void {
-  void import("../components/QuickFindDialog");
-}

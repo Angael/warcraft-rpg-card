@@ -1,17 +1,31 @@
 # Bare-Min Agent Notes
 
-The sheet is derived at runtime by `src/domain/engine`; saves hold only player choices (#35), never derived values. Keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
+## Campaigns and live combat
+Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaign work. It owns release scope, UX decisions, blockers and deferred experiments. Check the current branch against origin/main before assuming a feature shipped. Keep the table playable without logging dice rolls or every action.
+- `packages/campaign` — campaign state, turn rules and actions (pure, shared by API and web). A change of the state is always a `CampaignAction`; add new ones there, with a test.
+- API: `apps/api/src/campaignRoutes.ts` (access, live event stream), `campaignDb.ts` (storage). Web: `src/campaign` (live store, components), `src/pages/campaigns`.
+- Notes: `packages/campaign/src/notes.ts` (tree, `NoteEdit`, what players get), `apps/api/src/campaignNotes*.ts`, `noteFiles.ts` (files in `campaign-files` beside the SQLite file, type checked by bytes, never SVG/HTML), web `src/campaign/notes`. A change is always a `NoteEdit`; players only ever get `notesForPlayers`, and a hidden file is a 404 to them.
+- GM = the user who created the campaign; there is no separate GM account. A character is in one campaign at a time.
+- Turn order, statuses and NPCs live in the campaign, never in a character's save. A character's numbers live in its save. The GM edits only current values (maxima come from the sheet), through the API's `editResources`, which reapplies them to saves with an older `meta.gmRev`.
+- Saves shared with the campaign go through `sharedSave` (private texts removed). A new private text field in the save must be added there.
+- Statuses count down at the end of their holder's turn (handbook p. 11).
+- Regeneration: the app counts only what comes from the flow of turns and time. The handbook rules that change it are data in `packages/campaign/src/renewalRules.ts` (counted by itself, asked once a day, or asked in the turn); the question's words are in web `campaign/renewal/ownRenewal.ts`. Ask with one full-screen question (`RenewalQuestion`: source, question, result on each answer), never with switches or a settings dialog. Points from using, channelling or failing abilities, hits, upkeep and items are the player's, on the bar. Every owned entry whose standing effect is left to the player (points on an event, charges, numbers the sheet does not add) carries a small mark (`ManualMark`; the reviewed lists and what does not belong there are in `components/abilities/manualEntries.ts`). Once the app counts one, take it off the list. The counting is only in `renewal.ts`, shared by the API (which writes the save) and the sheet. The API has no handbook engine: the save's envelope names the owned rules (`meta.renewalIds`).
+- Energia and Gniew are two separate resources everywhere (character, save, limits, renewal): `resources.energy` is always Energia, `resources.rage` always Gniew, and each exists only when the character has it (a warrior has no `energy`). Never tell them apart by class or name. Who has which, and the maxima, is `domain/engine/pools.ts` (from owned handbook entries). Triumf and Moc Runiczna are known class resources with their own keys (`resources.triumph`, `resources.runicPower`, `domain/engine/classResources.ts`), the same ids handbook costs use; the player's own ones are the list `resources.custom` (`{id, name, current, max, icon?, color?}`), changed only by the player. `domain/character/extraPools.ts` gives both to the UI.
+- Most of a campaign is role-play, not fighting: between fights nothing on the page speaks of one (no initiative, no "before/after the fight"). Initiative exists only while `state.rolling` (`callInitiative` until `startCombat` or `cancelInitiative`).
+- The fight is driven only from `FightBar` (page header; GM's stays under the top bar while scrolling): one main button starts it and ends turns, a click on a waiting picture gives the turn; rows have no such button. Every participant is one DOM element there for the whole fight, moved by CSS and `tokenMotion.ts`; never remount or reorder them, and animate only opacity and transforms. A new round shows `RoundCurtain`. Health is typed in a popover (`ResourceValue`), a creature without a maximum pulls it out (`MaxPull`); health of enemies and NPCs is coloured by condition, the same as the players' heart; an ally's is plain, because players read its numbers.
+- `gmPlace.ts` says whether the user is now a GM of a campaign or a character (the last one opened): the top bar shows it and leads back to it, and `FormulaText` leaves formulas as they are for a GM. The GM's switch to the players' view is in the top bar (`playerView.ts`), never on the page.
 
 ## Layout (pnpm workspace)
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
 - `packages/handbook` — handbook domain files (`content/`), types, validator (`node packages/handbook/scripts/validate.ts`).
 - Content files are typed TS modules (`const data: RaceFile = {...}; export default data;`, file types in `packages/handbook/src/content.ts`), listed in `content/index.ts` (`CONTENT_FILES`); typecheck checks their shape. Never add JSON rule data.
 - Handbook data comes from `@wrpg/handbook` (`CONTENT_FILES` and the catalog `packages/handbook/src/catalog.ts` computes at import: `HANDBOOK_ENTRIES`, `HANDBOOK_GRANTS`, `ENGINE_ABILITY_INDEX`, `ABILITY_TEXT_INDEX`, `SEARCH_ALIASES`), loaded eagerly everywhere (sheet, wizard, wiki); no JSON rule data, no dynamic imports of handbook data.
-- Wiki code: `apps/web/src/wiki` (route code-split only). Its indexes are built once at import: `wiki/lib/handbookIndex.ts` (full entries) and `wiki/lib/wikiIndex.ts` (listing summaries).
+- Wiki code: `apps/web/src/wiki`. Its indexes are built once at import: `wiki/lib/handbookIndex.ts` (full entries) and `wiki/lib/wikiIndex.ts` (listing summaries).
 - Handbook text links: `[[visible text|kind:entry_id]]` for manual wiki links (inflections, unquoted terms); see `packages/handbook/FORMAT.md` › Entry links. Parser: `packages/handbook/src/links.ts`.
-- Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`.
+- Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`. The top bar shows only the place you are in (`AppTopBar`); every other place is in `AppMenu`. A player's fight follows them on every page in the `TurnDock` (`campaign/components/TurnDock.tsx`: whose turn, round, order, end turn); battle mode keeps only their own statuses (`FightPanel.tsx`). The table tools ("Helpery") are a top bar popover on the sheet (`components/helpers/HelpersButton.tsx`).
 
 ## Non-obvious invariants (keep)
+- The sheet is derived at runtime by `src/domain/engine`; saves hold only player choices, never derived values. Keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
 - `Character.isCreated` gates app: `false` wizard, `true` normal tabs.
 - Race/origin/class/path immutable after creation; change requires reset/new character.
 - Existing localStorage chars migrated with `isCreated: true`.
@@ -20,6 +34,8 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 - No component library: build on `@/ui`. If a primitive is missing, add it there (tokens only, story required) instead of hand-rolling it in the feature.
 - Reusable UI lives in `src/ui` and is imported from `@/ui`: `ui/primitives` (Box/Stack/Group/Text/Button/IconButton/Badge/Card/IconMark/Segmented/ChoiceList/Tabs/Table/Tooltip/Popover/Menu/Dialog/Sheet…), `ui/composites` (UiTile, Stat, Readout/FactStrip, MarkerList/InlineList, ActionCard, EmptyState…), `ui/tokens.css`. `src/ui` stays domain-free (no `@/store`, `@/lib`, `@/data`, `@/wiki`, `@/components`); domain-aware shared pieces go in `src/components/shared`. Enforced by `src/ui/uiBoundary.test.ts`.
 - Colours are semantic only: `--text-*`, `--bg-*`, `--border*`, `--tone-{accent,neutral,success,warning,danger,info,magic}`. Never `--palette-*` or hex in components; the accent is `--accent-0..9` (future user theme). Showcase: Storybook › Shared/Foundations/Tokens.
+- A dark place on the light page (the GM's screen, `GmScreen`) is `data-surface="night"` (`tokens.css`): it re-points the semantic tokens, so components inside need no dark styles of their own. `data-surface="day"` inside it puts the light tokens back: the creatures' cards on the GM's screen are the same paper as on the table, so a dragged card never changes colours.
+- The GM's board (`GmBoard`) moves rows without React: `rowDrag.ts` holds one (nothing renders until the drop), `rowMotion.ts` slides the rest (FLIP) after every change of the order. The GM's screen has the height the GM pulled it to (`screenResize.ts`, also without React) and its leaves scroll (`ScrollShade`): adding a creature never moves it. Showing and hiding on the board is only dragging (the handle works from the keyboard too), no eye buttons. Anywhere above the screen is the table and anywhere on it is behind it. Creatures and materials are held the same way: the thing itself in the hand with an eye on its corner (`heldMark.ts`), a mark where it lands, and the whole other side lit (`data-peek`/`data-reveal`/`data-target` on the screen), never a label or button saying "drop here"; a folded screen opens a crack (`data-peek`) while something is held. Its rule cribs are `campaign/ruleCrib.ts`, always handbook text.
 - Primitives take no style shorthand props at all (no `w`/`maw`/`pos`/`m`/`p`/`c`/`fw`…). Space with a parent `gap` or Card `padding`; size/position with `style` or a CSS-module class (a className always beats primitive defaults: primitive CSS is zero-specificity `:where()`). Colour via semantic `tone` (actions, badges) or `color` (Text).
 - `Text` inherits everything you leave out (size, weight, colour) and cascades what you set, like CSS. Props: `as` (`p` default, `span` for inline runs), `size`, `weight` (regular/medium/semibold/bold/black), `color`, `align`, `truncate`, `lineClamp`.
 - No all-caps text: no `text-transform: uppercase`, no tracked small-caps labels, no caps-only typefaces. Headings, names and big numbers use `--font-display` (Alegreya, sentence case; big numbers add `lining-nums tabular-nums`); small labels are sentence case, sans, `--fs-xs` or larger, weight 600, muted, no letter-spacing. Abbreviations that are capitals in the source (WS, AGY, PU) stay as written.
@@ -52,24 +68,25 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 - Avoid `Record<string, ...>` for race/origin/class/school maps; use typed records.
 - Catalog ability (`abilityId`) => persist only `abilityId`, ownership and the player's note (`helperNote`). Never override its name/text/cost: the engine applies path changes (renames, a transformation's own text, cost/cooldown ops shown in the card's stat rows); a GM's or player's change goes in the note.
 - Custom ability (no `abilityId`, e.g. GM-granted) => persists its own name/description/type/cost.
+- A quest ability (`quest` on the entry) gives its grants only once it is done: rules and counters in `src/domain/quests/quests.ts`, the player's marks in `character.quests`, state for the UI in `derived.quests`. The "Zielarz" quests have no marks: the Herbalizm counter (`alchemy.herbalismPrepSpentTotal`) alone completes them, on the alchemy page and on a card alike. A task the app cannot fully see is counted by the player, never guessed.
 - Player picks inside a grant (class characteristic, starter ability, skill package, Loa, path-level choices) persist in `grantChoices[choiceKey(entryId, choiceId)]` as the option id.
 
 ## Abilities, schools, paths
 - Saves store handbook ids only: abilities (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`), `pathOptionIds`, `talentIds`, identities. v1 ids exist only in the save migrators.
-- Define character grants inline on their entries in `packages/handbook/content/`.
+- Define character grants inline on their entries in `packages/handbook/content/`. A standing bonus is always a grant, also one that grows with another number (`per`) or changes a number with its own formula (`derivedStat`: Odwaga, critical chance, Obciążenie, UM); it then shows under its source in the breakdowns (`statBreakdowns.ts`, `maxBreakdown.ts`) by itself.
 
 ## Validation commands
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`. It reformats JSON: list byte-compared fixture dirs in `biome.json` › `files.ignore`.
 - If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
 - Flows (saves, creation, level-up, buy book, alchemy, cloud): `*.flow.test.tsx` in vitest, run by `pnpm test`. They mount the whole app in happy-dom with `src/test/renderApp.tsx` (`openApp` again = reload). New flow tests go here.
-- `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`) is only for what needs a real browser: layout, scrolling, drag, hover, chunk loading.
+- `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`) is only for what needs a real browser: layout, scrolling, drag, hover, chunk loading. `campaign.spec.ts` runs several players against the real API (`apps/api/e2e/server.ts`); set `E2E_PORT` when another worktree uses port 5197.
 - Changing the save format: bump `SAVE_VERSION`; the API refuses (409) saves whose `character.schemaVersion` is older than the stored one and keeps replaced saves in `character_versions` (`apps/api/src/db.ts`).
 - Save migration: `domain/save/migrateLegacySave.ts` is loaded lazily for saves older than the current version; keep the migrator and `domain/save/v1/` out of the main chunk.
 
 ## Deployment
 - `main` auto-deploys to production (Dokploy): whatever lands there goes live.
-- Committing and pushing directly to `main` is fine; no branch or PR needed unless asked.
+- For the campaign release follow [#86](https://github.com/Angael/warcraft-rpg-card/issues/86). Keep changes off `main` until the user authorizes the release.
 
 ## Logic file headers
 - Add a short header comment at the top of every new or significantly edited logic file.

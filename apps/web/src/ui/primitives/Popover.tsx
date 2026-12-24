@@ -5,7 +5,7 @@
  * `focusField` when typing is the only thing to do there. Never `autoFocus` a field inside: it would be focused
  * before the panel is placed and scroll the page to the top.
  * Use in: editing one thing in place (a characteristic, a skill, the purse). `children` may be a function to
- * get `close`.
+ * get `close`. With `open` the caller opens it (a bar that is also dragged): then the trigger is only what it stands by.
  * Keep out: hints (Tooltip), editing a whole section at once (Dialog).
  */
 import {
@@ -37,7 +37,7 @@ import { IconButton } from "./Surface";
 import { cx } from "./styleProps";
 
 export type PopoverProps = {
-  /** A single button-like element. */
+  /** A single button-like element, or with `open` any element. */
   trigger: ReactElement;
   /** Header text; also the panel's accessible name. */
   title: ReactNode;
@@ -46,6 +46,8 @@ export type PopoverProps = {
   /** Panel width in px (never wider than the screen). */
   width?: number;
   placement?: Placement;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   /** Start in the first field instead of on the panel. */
   focusField?: boolean;
   children: ReactNode | ((close: () => void) => ReactNode);
@@ -59,10 +61,18 @@ export function Popover({
   width = 320,
   placement = "bottom",
   focusField = false,
+  open: controlled,
+  onOpenChange,
   children,
   className,
 }: PopoverProps) {
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const isControlled = controlled !== undefined;
+  const open = controlled ?? ownOpen;
+  const setOpen = (next: boolean) => {
+    setOwnOpen(next);
+    onOpenChange?.(next);
+  };
   const titleId = useId();
   const { refs, floatingStyles, context, isPositioned } = useFloating({
     open,
@@ -83,7 +93,7 @@ export function Popover({
     ],
   });
   const { getReferenceProps, getFloatingProps } = useInteractions([
-    useClick(context),
+    useClick(context, { enabled: !isControlled }),
     useDismiss(context),
     useRole(context, { role: "dialog" }),
   ]);
@@ -99,11 +109,13 @@ export function Popover({
     <>
       {cloneElement(
         trigger as ReactElement<Record<string, unknown>>,
-        getReferenceProps({
-          ref: refs.setReference,
-          ...(trigger as ReactElement<Record<string, unknown>>).props,
-          "data-open": open || undefined,
-        } as Record<string, unknown>),
+        isControlled
+          ? { ref: refs.setReference }
+          : getReferenceProps({
+              ref: refs.setReference,
+              ...(trigger as ReactElement<Record<string, unknown>>).props,
+              "data-open": open || undefined,
+            } as Record<string, unknown>),
       )}
       {open ? (
         <FloatingPortal>
@@ -115,7 +127,15 @@ export function Popover({
             <div
               ref={refs.setFloating}
               aria-labelledby={titleId}
-              {...getFloatingProps({ className: cx(s.panel, className) })}
+              {...getFloatingProps({
+                className: cx(s.panel, className),
+                onKeyDown: (event) => {
+                  if (event.key !== "Escape") return;
+                  // A dialog around the trigger stays open.
+                  event.stopPropagation();
+                  setOpen(false);
+                },
+              })}
               style={{ ...floatingStyles, width }}
             >
               <header className={s.header}>

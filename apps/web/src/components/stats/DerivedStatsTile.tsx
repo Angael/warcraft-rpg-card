@@ -2,19 +2,21 @@
  * Why: every number the rules compute from characteristics, skills and armour (defence, reactions, movement,
  * range) in one dense reference block. Nothing here is editable, so nothing here looks like a field: label,
  * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
- * Use in: StatsTab, BattleTab.
+ * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
  */
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
-  calculateCourage,
-  calculateShotRange,
-  calculateThrowRange,
-} from "@/lib/calculations";
+  characterArmor,
+  characterCourage,
+  characterSpeed,
+} from "@/domain/character/combatSummary";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { type StatBreakdown, statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import type { Character } from "@/types/character";
 import { Tooltip, UiTile } from "@/ui";
 import { Crosshair, Footprints, Shield, Swords, Zap } from "lucide-react";
 import type { ReactNode } from "react";
@@ -28,13 +30,8 @@ type StatLine = {
   hint?: string;
 };
 
-export function DerivedStatsTile() {
-  const character = useCharacterStore((state) => state.character);
-  const getTotalArmor = useCharacterStore((state) => state.getTotalArmor);
-  const getSpeed = useCharacterStore((state) => state.getSpeed);
-  const getSkillChance = useCharacterStore((state) => state.getSkillChance);
-  // Subscribes to every character change; the getters above read the same snapshot.
-  const derived = useDerivedCharacter();
+export function DerivedStats({ character }: { character: Character }) {
+  const derived = deriveCharacter(character);
   const { characteristics, movement, skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
@@ -46,7 +43,7 @@ export function DerivedStatsTile() {
       lines: [
         {
           label: "Pancerz",
-          value: getTotalArmor(),
+          value: characterArmor(character),
           breakdown: explained.armor,
           hint: GAME_TOOLTIPS.pancerz,
         },
@@ -58,16 +55,13 @@ export function DerivedStatsTile() {
         },
         {
           label: "Szybkość",
-          value: getSpeed(),
+          value: characterSpeed(character),
           breakdown: explained.speed,
           hint: GAME_TOOLTIPS.szybkosc,
         },
         {
           label: "Odwaga",
-          value: calculateCourage(
-            character.experience.level,
-            characteristics.SPT.total,
-          ),
+          value: characterCourage(character),
           breakdown: explained.courage,
           hint: GAME_TOOLTIPS.odwaga,
         },
@@ -85,7 +79,7 @@ export function DerivedStatsTile() {
         ] as const
       ).map(([label, key, stat]) => ({
         label,
-        value: getSkillChance(key),
+        value: derived.skills[key]?.chances[0] ?? 0,
         unit: "%",
         breakdown: explained[stat],
         hint: GAME_TOOLTIPS[key],
@@ -141,12 +135,7 @@ export function DerivedStatsTile() {
   ];
 
   return (
-    <UiTile
-      title="Obrona i ruch"
-      titleIcon={<Swords size={18} />}
-      collapsible={false}
-      className={s.tile}
-    >
+    <div className={s.tile}>
       <div className={s.groups}>
         {groups.map((group) => (
           <section key={group.title} className={s.group}>
@@ -179,6 +168,19 @@ export function DerivedStatsTile() {
           </section>
         ))}
       </div>
+    </div>
+  );
+}
+
+export function DerivedStatsTile() {
+  const character = useCharacterStore((state) => state.character);
+  return (
+    <UiTile
+      title="Obrona i ruch"
+      titleIcon={<Swords size={18} />}
+      collapsible={false}
+    >
+      <DerivedStats character={character} />
     </UiTile>
   );
 }

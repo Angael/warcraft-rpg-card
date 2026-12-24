@@ -54,7 +54,14 @@ export function setTemporaryCharacteristic(
   );
 }
 /** Maxima the GM can raise (or lower) from the sidebar. */
-export type GmBonusResource = "health" | "energy" | "stamina" | "destinyPoints";
+export type GmBonusResource =
+  | "health"
+  | "energy"
+  | "rage"
+  | "stamina"
+  | "triumph"
+  | "runicPower"
+  | "destinyPoints";
 
 const isMaxModifierOf = (
   modifier: EngineModifier,

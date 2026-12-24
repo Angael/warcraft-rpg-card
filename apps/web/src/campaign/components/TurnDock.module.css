@@ -1,0 +1,365 @@
+/* Pinned to the bottom-right corner; the order of play unfolds above the bar, so the page never moves. */
+.root {
+  position: relative;
+  z-index: 120;
+  width: 254px;
+  max-width: 100%;
+  transition: width 240ms var(--ease-out);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+  transition: border-color var(--dur-med) ease, box-shadow var(--dur-med) ease;
+}
+.root[data-my-turn] {
+  width: 350px;
+}
+.root[data-open] {
+  width: 370px;
+}
+.root[data-open][data-my-turn] {
+  width: 420px;
+}
+
+/* The player's turn: an accent edge and glow around the whole dock. */
+.root[data-my-turn] .card {
+  border-color: var(--accent-6);
+  /* --bg-float is a gradient: the accent goes on top of it as a second layer. */
+  --tint: color-mix(in srgb, var(--accent-5) 12%, transparent);
+  background: linear-gradient(var(--tint), var(--tint)), var(--bg-float);
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--accent-6), 0 0 28px
+    color-mix(in srgb, var(--accent-5) 45%, transparent);
+}
+
+/* ---------- The bar: who plays, the round, the player's turn controls ---------- */
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 8px 8px 10px;
+}
+.face {
+  pointer-events: none;
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.face > * {
+  width: 44px;
+  height: 44px;
+}
+.root[data-my-turn] .face > * {
+  border-color: var(--bg-solid);
+  box-shadow: 0 0 0 2px var(--accent-6), 0 0 14px
+    color-mix(in srgb, var(--accent-5) 60%, transparent);
+  animation: glow 2.4s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    box-shadow: 0 0 0 2px var(--accent-6), 0 0 22px
+      color-mix(in srgb, var(--accent-5) 80%, transparent);
+  }
+}
+
+.who {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 200px;
+}
+.name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.root[data-my-turn] .name {
+  color: var(--accent-8);
+}
+.hint {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+/* The bar's toggle: stretched over the whole bar, under the turn's own buttons. */
+.barToggle {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.barToggle:hover,
+.moreHead:hover {
+  background: var(--bg-hover);
+}
+.barToggle:focus-visible,
+.moreHead:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+/* Looks like the chevron button it replaced; the tap goes to the toggle under it. */
+.toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.bar:has(.barToggle:hover) .toggle {
+  color: var(--text);
+}
+.failed {
+  position: relative;
+  pointer-events: none;
+  flex-basis: 100%;
+  color: var(--tone-danger);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- Unfolded: the order of play ---------- */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms var(--ease-out), opacity 160ms ease;
+}
+.root[data-open] .reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.more {
+  min-height: 0;
+  overflow: hidden;
+  box-shadow: inset 0 -1px var(--border);
+}
+.moreHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.moreChevron {
+  flex: none;
+  color: var(--text-muted);
+}
+.moreTitle {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.enemies {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--tone-danger);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* Short screens scroll the list, never the page: the top bar and the dock's own bar stay in view. */
+  max-height: calc(100dvh - var(--queue-reserve, 260px));
+  margin: 0;
+  padding: 0 6px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+.row {
+  min-width: 0;
+}
+.rowInner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border-radius: var(--r-md);
+  text-align: left;
+}
+button.rowInner {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.rowInner:hover {
+  background: var(--bg-hover);
+}
+button.rowInner:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.row[data-active] .rowInner {
+  background: color-mix(in srgb, var(--accent-5) 16%, transparent);
+}
+.rowFace {
+  flex: none;
+  display: grid;
+}
+.rowFace > * {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+.rowFace svg {
+  width: 17px;
+  height: 17px;
+}
+.row[data-active] .rowFace > * {
+  box-shadow: 0 0 0 2px var(--accent-6);
+}
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.rowName {
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row[data-active] .rowName {
+  font-weight: 800;
+}
+.rowStatuses {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rowHealth {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+.healthBar {
+  width: 56px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--tone-danger) 18%, transparent);
+}
+.healthBar i {
+  display: block;
+  height: 100%;
+  background: var(--tone-danger);
+  transition: width var(--dur-med) var(--ease-out);
+}
+.healthValue {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Where the next round begins. */
+.break {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.break::before,
+.break::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+@media (max-width: 560px) {
+  .root[data-open],
+  .root[data-open][data-my-turn] {
+    width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .root[data-my-turn] .bar {
+    flex-wrap: wrap;
+  }
+  .root[data-my-turn] .actions {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .reveal {
+    transition: none;
+  }
+  .root[data-my-turn] .face > * {
+    animation: none;
+  }
+}
+
+/* ---------- Before a fight: the player's roll ---------- */
+.swords {
+  flex: none;
+  color: var(--accent-6);
+}
+.roll {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 48px;
+  margin-left: auto;
+  border: 2px solid var(--accent-6);
+  border-radius: var(--r-md);
+  background: var(--bg-solid);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+}
+.roll input {
+  width: 100%;
+  text-align: center;
+}

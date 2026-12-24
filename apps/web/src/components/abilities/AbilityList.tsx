@@ -2,6 +2,7 @@ import { AbilityCard } from "@/components/abilities/AbilityCard";
 import { isSpellAbility } from "@/components/abilities/abilitySpellStats";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
+import type { QuestState } from "@/domain/quests/quests";
 import type { FormulaValues } from "@/lib/formula";
 import { Stack, Text } from "@/ui";
 import { memo, useMemo } from "react";
@@ -17,6 +18,8 @@ export interface AbilityListItem {
   grantedOnly?: boolean;
   /** Engine view (#35): effective name, mechanics, modifications, legacy mark. */
   derived?: DerivedAbilityView;
+  /** A quest ability's progress. */
+  quest?: QuestState;
 }
 
 export interface AbilityListGroup {
@@ -33,6 +36,8 @@ interface AbilityListProps {
   onEdit?: (index: number) => void;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
+  /** Off for another player's abilities: notes are then only shown. */
+  notesEditable?: boolean;
 }
 
 /** Spell cards in a grid, then the passive inscriptions under them. */
@@ -42,12 +47,14 @@ function AbilityGroupItems({
   packed,
   onEdit,
   values,
+  notesEditable,
 }: {
   items: AbilityListItem[];
   battle: boolean;
   packed: boolean;
   onEdit?: (index: number) => void;
   values?: FormulaValues | null;
+  notesEditable: boolean;
 }) {
   const [spells, passives] = useMemo(() => {
     const spell = (item: AbilityListItem) =>
@@ -65,8 +72,9 @@ function AbilityGroupItems({
       abilityIndex={item.index}
       ability={item.ability}
       derived={item.derived}
+      quest={item.quest}
       readOnly={battle || item.index < 0}
-      noteEditable
+      noteEditable={notesEditable}
       isCustom={item.isCustom}
       grantedOnly={item.grantedOnly}
       onEdit={onEdit}
@@ -98,6 +106,7 @@ export const AbilityList = memo(function AbilityList({
   packed = false,
   onEdit,
   values,
+  notesEditable = true,
 }: AbilityListProps) {
   const isBattleMode = mode === "battle";
 
@@ -141,6 +150,7 @@ export const AbilityList = memo(function AbilityList({
               packed={packed}
               onEdit={onEdit}
               values={values}
+              notesEditable={notesEditable}
             />
           </Stack>
         );

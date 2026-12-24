@@ -1,0 +1,33 @@
+.text {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+}
+.pdf {
+  width: 100%;
+  height: min(72dvh, 900px);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+}
+@media (pointer: coarse) {
+  .pdf {
+    display: none;
+  }
+}
+.video {
+  display: block;
+  width: 100%;
+  max-height: min(72dvh, 900px);
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+}
+/* On the picture's frame, lower left, as on any map. */
+.scaleBar {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 10px 8px;
+  border-radius: var(--r-md);
+  background: var(--bg-art-scrim);
+  pointer-events: none;
+}

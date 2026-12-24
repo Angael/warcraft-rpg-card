@@ -240,6 +240,7 @@ const data: SchoolFile = {
       text: "Zwiększa Szybkość Łotra o 3. Zwiększa zasięg ruchów podczas przebywania w Ukryciu o +1/+1/+2.",
       circle: 2,
       activation: "pasywna",
+      grants: [{ kind: "speed", amount: 3 }],
     },
     {
       id: "ability:mistrzostwo_cieni:wachlarz_ostrzy",

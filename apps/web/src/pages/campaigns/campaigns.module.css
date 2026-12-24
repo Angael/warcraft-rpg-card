@@ -1,0 +1,153 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+/* The GM's board reaches the bottom of the screen, where its drawer lies. */
+.page:has([data-gm-board]) {
+  padding-bottom: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.head .title {
+  flex: 1 1 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.head[data-gm] .fight {
+  flex: 1 1 0;
+}
+/* It stays under the top bar while a long table scrolls. */
+@media (min-width: 901px) {
+  .head[data-gm] {
+    position: sticky;
+    top: calc(var(--page-pad, 16px) + 62px);
+    z-index: 20;
+  }
+}
+
+/* The GM looks at the players' version of the page. It floats at the bottom, so nothing on the page moves. */
+.preview {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  z-index: var(--z-float);
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 4px 6px 4px 14px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--tone-info) 14%, var(--bg-solid));
+  color: var(--text);
+}
+
+/* The players' table, laid out like the GM's (GmBoard). */
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.table[data-materials-first] > .order {
+  order: 1;
+}
+@media (min-width: 1280px) {
+  .table {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .table[data-materials-first] > .order {
+    order: 0;
+  }
+}
+
+/* Size container of ParticipantRow. */
+.order {
+  container: order / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.orderList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* What the GM has shown lies under the party. */
+.settings {
+  width: min(100%, 760px);
+  gap: 24px;
+}
+
+.back {
+  margin-left: -11px;
+}
+
+.members {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.member {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding-block: 10px;
+  border-top: 1px solid var(--border);
+}
+.member:first-child {
+  border-top: 0;
+}
+.memberIdentity {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.grow {
+  flex: 1 1 200px;
+}
+
+.onArtError {
+  color: var(--accent-3);
+  font-weight: 700;
+}

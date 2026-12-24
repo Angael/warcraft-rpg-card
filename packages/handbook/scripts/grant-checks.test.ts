@@ -408,6 +408,44 @@ test("statGrantIssues: shape errors and unstated grants are reported", () => {
   );
 });
 
+test("statGrantIssues: growing bonuses and numbers with their own formula follow the text", () => {
+  const ok = (grant: Record<string, unknown>, text: string) =>
+    statGrantIssues(grant, stat(text)).length === 0;
+  const health = (every: number) => ({
+    kind: "resourceMax",
+    resource: "health",
+    amount: 1,
+    per: { of: "SPT", every },
+  });
+  assert.ok(ok(health(15), "Życie rośnie o 1+1/15 SPT"));
+  assert.ok(!ok(health(10), "Życie rośnie o 1+1/15 SPT"));
+  assert.ok(!ok({ ...health(15), per: { of: "luck", every: 15 } }, "1+1/15"));
+  const crit = (amount: number) => ({
+    kind: "derivedStat",
+    stat: "criticalChance",
+    amount,
+  });
+  const text = "Zwiększa szansę na trafienie krytyczne o 3%";
+  assert.ok(ok(crit(3), text));
+  assert.ok(!ok(crit(2), text));
+  const load = {
+    kind: "derivedStat",
+    stat: "maxLoad",
+    amount: 0,
+    per: { of: "STR", every: 40, times: 4, max: 4 },
+  };
+  assert.ok(ok(load, "40 STR: Maksymalne Obciążenie rośnie o 4 j"));
+  assert.ok(!ok(load, "30 STR: Maksymalne Obciążenie rośnie o 4 j"));
+  const swap = {
+    kind: "derivedStat",
+    stat: "courage",
+    amount: 5,
+    useHigherOf: { from: "SPT", to: "STA" },
+  };
+  assert.ok(ok(swap, "STA zamiast SPT we wzorze na Odwagę. Odwaga +5"));
+  assert.ok(!ok(swap, "Odwaga +5"));
+});
+
 test("grant conditions check stated levels and existing entries, keys and options", () => {
   const entry = E({
     kind: "pathOption",
@@ -591,4 +629,25 @@ test("firstRank must be the lowest rank the text names", () => {
     issuesFor("Otrzymujesz „Koncentracja (1 i 2)”.").join(),
     /does not start at firstRank 2/,
   );
+});
+
+test("rejects operations the formula or the breakdown cannot apply even when the words match", () => {
+  const entry = E({
+    text: "Odwaga +1/20 STA. Szarża SPT STA. Pancerz +1 na Głowie.",
+  });
+  for (const grant of [
+    {
+      kind: "derivedStat",
+      stat: "chargeDamage",
+      amount: 0,
+      per: { of: "STA", every: 20, times: 2 },
+    },
+    {
+      kind: "derivedStat",
+      stat: "chargeDamage",
+      useHigherOf: { from: "SPT", to: "STA" },
+    },
+    { kind: "armor", amount: 1, unlessArmorInSlot: "Nogi" },
+  ])
+    assert.ok(statGrantIssues(grant, entry).length);
 });

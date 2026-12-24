@@ -1,4 +1,11 @@
-import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
+import { derive } from "@/domain/engine/derive";
+import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { legacySaveOf } from "@/domain/save/__fixtures__/legacySave";
+import { migratedV1Inputs } from "@/domain/save/migrateV1";
+import { migrateV6ToV7 } from "@/domain/save/migrations/v6ToV7";
+import { SAVE_V6_VERSION } from "@/domain/save/saveV2";
+import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
+import { parseV1Character } from "@/domain/save/v1/persistence";
 /**
  * Safety net for #35 (derive the character at runtime).
  *
@@ -8,15 +15,7 @@ import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
  * Every engine PR on #35 must keep this snapshot unchanged, except for
  * differences listed in INTENDED_DIFFERENCES below.
  */
-import { withLegacyInventory } from "@/test/legacySave";
-
-import { derive } from "@/domain/engine/derive";
-import { mapV1Id } from "@/domain/engine/idMap/idMap";
-import { migratedV1Inputs } from "@/domain/save/migrateV1";
-import { migrateV6ToV7 } from "@/domain/save/migrations/v6ToV7";
-import { SAVE_V6_VERSION, toSave } from "@/domain/save/saveV2";
-import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
-import { parseV1Character } from "@/domain/save/v1/persistence";
+import { v1SkillKeyFromHandbook } from "@/domain/save/v1/skillKeys";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
 import {
   calculateSkillChance,
@@ -49,7 +48,12 @@ const RACE_CHOICES = "character.raceCreationChoices";
 // New v2 save fields (#35 save migrator): explicit modifiers and custom skill
 // grants. A v1 record has none; the v1 load path sets them empty and the
 // migrator fills them (domain/save/migrateV1.ts).
-const V2_FIELDS = ["character.modifiers", "character.customSkillRanks"];
+// `resources.custom` (v10): the player's own resources, always empty in a v1 record.
+const V2_FIELDS = [
+  "character.modifiers",
+  "character.customSkillRanks",
+  "character.resources.custom",
+];
 // In-session v1 ledger bookkeeping only (never saved since v2): the load-time
 // reconcile no longer resets a skill's stored rank when it re-applies a path
 // pick, so the "rank before this source" it records is the current one.
@@ -133,7 +137,7 @@ describe("v1 saves golden snapshot (#35)", () => {
       if (!character) return;
 
       const { alchemy, equipment } = migrateV6ToV7({
-        ...withLegacyInventory(toSave(character)),
+        ...legacySaveOf(character),
         schemaVersion: SAVE_V6_VERSION,
       }).save;
       const sheet = { ...character, alchemy, equipment };

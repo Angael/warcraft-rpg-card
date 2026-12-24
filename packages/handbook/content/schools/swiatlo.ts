@@ -18,6 +18,10 @@ const data: SchoolFile = {
       text: "Na stałe zwiększa wartość Ducha (SPT) Paladyna o 6 i Charyzmy (CHA) o 6. Zmniejsza obrażenia zadawane przez twoje ataki podstawowe i strzały podstawowe o 2 [nie dotyczy ataków i strzałów wyprowadzanych w Demony, Istoty Pustki i Nieumarłych].",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        { kind: "characteristic", stat: "SPT", amount: 6 },
+        { kind: "characteristic", stat: "CHA", amount: 6 },
+      ],
     },
     {
       id: "ability:swiatlo:obdarowanie_wiara",

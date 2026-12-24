@@ -486,7 +486,7 @@ export function AlchemyThumb({
       alt=""
       width={size}
       height={size}
-      loading="lazy"
+      loading="eager"
       decoding="async"
       className={cx(s.thumb, className)}
       onError={() => setFailed(true)}

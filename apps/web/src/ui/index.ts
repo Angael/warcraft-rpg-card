@@ -20,4 +20,8 @@ export * from "./composites/ImageMosaic";
 export * from "./composites/Lightbox";
 export * from "./composites/NudgeSlider";
 export * from "./composites/Readout";
+export * from "./composites/ZoomStage";
+export * from "./composites/useZoom";
 export * from "./composites/TextLists";
+export * from "./composites/AddCard";
+export * from "./composites/UnlockBurst";

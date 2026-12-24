@@ -38,3 +38,13 @@ export const Selectable: Story = {
     onToggle: () => {},
   },
 };
+
+/** Points the app does not count. */
+export const Manual: Story = {
+  args: { entryId: "pathOption:wojownik:berserker:23:niepohamowany_szal" },
+};
+
+/** The app asks and counts a part of it. */
+export const PartlyManual: Story = {
+  args: { entryId: "pathOption:majster:inzynieria_plagi:12:duma_konstruktora" },
+};

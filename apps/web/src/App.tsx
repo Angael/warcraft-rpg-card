@@ -1,10 +1,17 @@
 /**
  * Why: app root: router and the page frame. Routes: `/` character list + handbook entry,
  * sheet tabs (/info, /battle, /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create`
- * wizard, `/wiki/*` handbook (lazy chunk), `/admin` every player's characters (admins only, lazy). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
+ * wizard, `/wiki/*` handbook , `/campaigns`, `/campaigns/:id`, `/campaigns/:id/materials/:noteId?` (old `/notes/` addresses redirect),
+ * `/campaigns/:id/start` (invite link after creating), `/campaigns/:id/settings` and `/join/:code`
+ * (invite link) campaigns ,
+ * `/admin` every player's characters (admins only). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
  * every route so they never remount between sections.
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
  */
+import { useCampaignList } from "@/campaign/campaignStore";
+import { TurnDock } from "@/campaign/components/TurnDock";
+import { useOwnPlace } from "@/campaign/ownCampaign";
+import { readPendingInvite } from "@/campaign/pendingInvite";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { OwnerBanner } from "@/components/shell/OwnerBanner";
@@ -15,7 +22,7 @@ import { HomePage } from "@/pages/HomePage";
 import { useCharacterStore } from "@/store/characterStore";
 import { EmberwakeLoader, Toaster } from "@/ui";
 import { QuickFindHost } from "@/wiki/components/QuickFind";
-import { Suspense, lazy, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -23,43 +30,48 @@ import {
   Routes,
   useLocation,
   useNavigate,
+  useParams,
 } from "react-router";
 import classes from "./App.module.css";
 
-const loadWikiRoutes = () => import("@/wiki/WikiRoutes");
-const loadSheetView = () => import("@/components/shell/SheetView");
-const WikiRoutes = lazy(loadWikiRoutes);
-// Route-level code splitting: the hub must not wait for the sheet/wizard graph (ability catalogs, class
-// paths, starting data…), and the wizard/sheet show a loader instead of a blank page while their chunk loads.
-const SheetView = lazy(() =>
-  loadSheetView().then((m) => ({
-    default: m.SheetView,
-  })),
-);
-
-// Warm the two big route chunks once the first page is idle, so switching between "Karta postaci" and
-// "Podręcznik" does not flash the route loader (the module promise is cached by the bundler).
-if (typeof window !== "undefined") {
-  const idle =
-    window.requestIdleCallback ??
-    ((cb: () => void) => window.setTimeout(cb, 1500));
-  idle(() => {
-    loadSheetView().catch(() => {});
-    loadWikiRoutes().catch(() => {});
-  });
+/** The GM's notes became "Materiały": links to the old address still work. */
+function OldNotesRedirect() {
+  const { id = "", noteId } = useParams();
+  return (
+    <Navigate
+      to={`/campaigns/${id}/materials${noteId ? `/${noteId}` : ""}`}
+      replace
+    />
+  );
 }
-const AdminPage = lazy(() =>
-  import("@/pages/admin/AdminPage").then((m) => ({ default: m.AdminPage })),
-);
-const CharacterCreationWizard = lazy(() =>
-  import("@/components/CharacterCreationWizard").then((m) => ({
-    default: m.CharacterCreationWizard,
-  })),
-);
+
+import { NewHandout } from "@/campaign/notes/components/NewHandout";
+import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
+import { SheetView } from "@/components/shell/SheetView";
+import { AdminPage } from "@/pages/admin/AdminPage";
+import { CampaignPage } from "@/pages/campaigns/CampaignPage";
+import { CampaignSettingsPage } from "@/pages/campaigns/CampaignSettingsPage";
+import { CampaignStartPage } from "@/pages/campaigns/CampaignStartPage";
+import { CampaignsPage } from "@/pages/campaigns/CampaignsPage";
+import { JoinCampaignPage } from "@/pages/campaigns/JoinCampaignPage";
+import WikiRoutes from "@/wiki/WikiRoutes";
 
 function WizardRoute() {
   const navigate = useNavigate();
-  return <CharacterCreationWizard onComplete={() => navigate("/info")} />;
+  const invite = readPendingInvite();
+  return (
+    <>
+      {invite ? (
+        <output className={classes.invite}>
+          Tworzysz postać do kampanii <strong>{invite.campaign}</strong>. Po
+          zakończeniu wrócisz do zaproszenia.
+        </output>
+      ) : null}
+      <CharacterCreationWizard
+        onComplete={() => navigate(invite ? `/join/${invite.code}` : "/info")}
+      />
+    </>
+  );
 }
 
 /** Tab titles for non-wiki routes (wiki pages set their own). */
@@ -74,6 +86,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/alchemy": "Alchemia",
   "/create": "Kreator postaci",
   "/admin": "Panel admina",
+  "/campaigns": "Kampanie",
 };
 
 function AppFrame() {
@@ -81,40 +94,35 @@ function AppFrame() {
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const isSheetRoute = SHEET_PATHS.includes(location.pathname);
   const onSheet = isSheetRoute && isCreated;
+  const { summary } = useOwnPlace();
+  const { list } = useCampaignList();
+  // A player's party is a tab of the sheet, and a GM's campaign has tabs of its own.
+  const hasCampaignTabs = list?.some(
+    ({ id, role }) =>
+      location.pathname.startsWith(`/campaigns/${id}`) &&
+      (role === "gm" || id === summary?.id),
+  );
   const isWikiRoute = location.pathname.startsWith("/wiki");
   useDocumentTitle(ROUTE_TITLES[location.pathname], !isWikiRoute);
 
   return (
-    <div className={classes.pageBg} data-has-tabbar={onSheet}>
+    <div
+      className={classes.pageBg}
+      data-has-tabbar={onSheet || hasCampaignTabs || false}
+    >
       <div className={classes.rootShell}>
         <AppTopBar />
         <OwnerBanner />
         <Routes>
           <Route path="/" element={<HomePage />} />
           {SHEET_PATHS.map((path) => (
-            <Route
-              key={path}
-              path={path}
-              element={
-                <Suspense
-                  fallback={<EmberwakeLoader label="Wczytywanie karty…" />}
-                >
-                  <SheetView />
-                </Suspense>
-              }
-            />
+            <Route key={path} path={path} element={<SheetView />} />
           ))}
           <Route
             path="/create"
             element={
               <main>
-                <Suspense
-                  fallback={
-                    <EmberwakeLoader label="Wczytywanie kreatora postaci…" />
-                  }
-                >
-                  <WizardRoute />
-                </Suspense>
+                <WizardRoute />
               </main>
             }
           />
@@ -122,29 +130,42 @@ function AppFrame() {
             path="/wiki/*"
             element={
               <main>
-                <Suspense
-                  fallback={
-                    <EmberwakeLoader label="Wczytywanie podręcznika…" />
-                  }
-                >
-                  <WikiRoutes />
-                </Suspense>
+                <WikiRoutes />
               </main>
             }
           />
-          <Route
-            path="/admin"
-            element={
-              <Suspense fallback={<EmberwakeLoader label="Wczytywanie…" />}>
-                <AdminPage />
-              </Suspense>
-            }
-          />
+          <Route path="/admin" element={<AdminPage />} />
+          {[
+            { path: "/campaigns", page: <CampaignsPage /> },
+            { path: "/campaigns/:id", page: <CampaignPage /> },
+            {
+              path: "/campaigns/:id/materials/:noteId?",
+              page: <CampaignPage />,
+            },
+            {
+              path: "/campaigns/:id/notes/:noteId?",
+              page: <OldNotesRedirect />,
+            },
+            { path: "/campaigns/:id/start", page: <CampaignStartPage /> },
+            {
+              path: "/campaigns/:id/settings",
+              page: <CampaignSettingsPage />,
+            },
+            { path: "/join/:code", page: <JoinCampaignPage /> },
+          ].map(({ path, page }) => (
+            <Route key={path} path={path} element={page} />
+          ))}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 
         <NoteEditorModal />
         <QuickFindHost />
+        <div className={classes.campaignDocks}>
+          {summary?.role === "player" ? (
+            <NewHandout key={summary.id} campaignId={summary.id} />
+          ) : null}
+          <TurnDock />
+        </div>
         <UpdateBanner />
       </div>
     </div>

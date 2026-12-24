@@ -68,6 +68,10 @@ export function GearBonus({
 }) {
   const setGearBonus = useCharacterStore((state) => state.setGearBonus);
   const { equipmentEffects } = useDerivedCharacter();
+  // Another player's item (PartySheetDialog) may share its id with one of the open character's.
+  const isOwn = useCharacterStore((state) =>
+    state.character.gear.includes(item),
+  );
   const enabled = item.enabledBonuses?.includes(bonus.start) ?? false;
   const source = item.notes.slice(bonus.start, bonus.end);
   if (!targetsFor(bonus).length) return <span>{source}</span>;
@@ -75,7 +79,8 @@ export function GearBonus({
   // A formula that depends on other items is only final in the engine.
   const id = gearModifierId(item.id, bonus.start);
   const amount =
-    (bonus.formula &&
+    (isOwn &&
+      bonus.formula &&
       equipmentEffects.find((effect) => effect.id.startsWith(id))?.amount) ||
     bonus.amount;
   const chip = (

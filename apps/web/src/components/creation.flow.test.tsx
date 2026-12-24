@@ -118,7 +118,7 @@ it.each(characters)(
       expect(readSave()).toMatchObject({
         character: {
           name: "Postać testowa",
-          schemaVersion: 9,
+          schemaVersion: 12,
           grantChoices: character.choices,
           characteristics: { WS: { base: 14 }, BS: { base: 24 } },
         },

@@ -416,6 +416,7 @@ const data: PathFile = {
           text: "szansa na trafienie krytyczne rośnie o 3 %. Twoje skuteczne ataki i [[strzały podstawowe|keyword:strzal_podstawowy]] [wykonano rzut na obrażenia] zapewniają Ci 1 ładunek Konstelacji. Możesz mieć maksymalnie 1+1/20 SPT ładunków.\n\nKiedy wykonasz rzut na sukces zdolności w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]], tracisz 1 ładunek, a zdolność ta zada obrażenia krytyczne. Jeśli była to zdolność lecząca, przywróci zamiast tego +1d4 punktów [[Życia|keyword:zycie]]. Ładunki utrzymują się do końca walki.",
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 21,
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 3 }],
         },
         {
           id: "pathOption:lowca:wybraniec_dzikich_ostepow:21:hold_natury",

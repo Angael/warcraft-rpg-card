@@ -121,6 +121,7 @@ const data: PathFile = {
           text: "zmniejsza szansę na trafienie krytyczne o 3. Zadanie wrogowi obrażeń krytycznych przy pomocy ataku podstawowego lub zdolności powoduje, że musi on zdać test na Ogłuszenie (-10).",
           classPathId: "classPath:mnich:droga_piesci",
           level: 14,
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: -3 }],
         },
         {
           id: "pathOption:mnich:droga_piesci:14:rozerwanie",

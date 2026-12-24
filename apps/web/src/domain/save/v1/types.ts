@@ -2,10 +2,23 @@
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { UnifiedAlchemyRecipeCircle } from "@/types/grants/unified";
+import type { NamedResource, Resource, Resources } from "@/types/schemas";
 import type { LegacyInventory } from "../legacyInventory";
+import type { AlchemyWithQuestMarks } from "../saveV2";
 import type { V1SchoolId } from "./schoolIds";
 
+/** v1 has one class pool: `energy`, named "Energia" or "Gniew". */
+interface V1Resources extends Resources {
+  energy: Resource;
+  energyName: string;
+  /** The one extra resource: Triumf typed in by hand, or anything else. */
+  other: NamedResource;
+  maxEnergyBonus: number;
+}
+
 export interface V1CharacterRecord extends Character {
+  resources: V1Resources;
+  alchemy: AlchemyWithQuestMarks;
   weapons?: LegacyInventory["weapons"];
   equipment: Character["equipment"] & Partial<LegacyInventory["equipment"]>;
   abilities: Character["abilities"] & { bumBonusFromEquipment?: number };

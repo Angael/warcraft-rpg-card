@@ -371,6 +371,18 @@ test("restricted ability points need a stated amount and PU, and valid restricti
   );
   assert.deepEqual(check(entry, [grant]), []);
   assert.deepEqual(check(entry, [{ kind: "abilityPoints", amount: 2 }]), []);
+  const growing = {
+    kind: "abilityPoints",
+    amount: 0,
+    per: { of: "skill:mistycyzm", every: 1 },
+  };
+  const mystic = option("za każdy poziom „Mistycyzmu” otrzymujesz 1 PU");
+  assert.deepEqual(check(mystic, [growing]), []);
+  assert.match(check(entry, [growing]).join(), /never states/);
+  assert.match(
+    check(mystic, [{ ...growing, per: { of: "skill:mistycyzm" } }]).join(),
+    /every must be/,
+  );
   assert.match(
     check(entry, [{ ...grant, amount: 3 }]).join(),
     /never states 3 PU/,

@@ -413,6 +413,67 @@ const data: ClassFile = {
           level: 5,
           activation: "pasywna",
           text: "zwiększa wszystkie Cechy o 2+1/5 poziomu oraz zapewnia +0,5 Pancerza, jeśli postać nie nosi elementu pancerza na Głowie.",
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "WS",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "BS",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "AGY",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "PER",
+              amount: 2,
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "armor",
+              amount: 0.5,
+              unlessArmorInSlot: "Głowa",
+            },
+          ],
         },
         {
           id: "talent:wojownik:5:krzykacz",
@@ -426,7 +487,7 @@ const data: ClassFile = {
           grants: [
             {
               kind: "resourceMax",
-              resource: "classResource",
+              resource: "triumph",
               amount: 1,
             },
             {
@@ -461,10 +522,33 @@ const data: ClassFile = {
           level: 5,
           activation: "aktywna",
           fields: {
+            Typ: "okrzyk",
+            "Czas rzucania": "darmowe",
+            Koszt: "2 Triumfu",
+            Zasięg: "3+1/20 CHA",
             Szansa: "pewne",
             Odnowienie: "raz na 4 tury na cel",
           },
           text: "wojownik wywołuje test na [[Strach|keyword:strach_x]] (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
+          mechanics: {
+            cost: [
+              {
+                resource: "triumph",
+                amount: 2,
+              },
+            ],
+            range: {
+              base: 3,
+              scale: {
+                characteristic: "CHA",
+                add: 1,
+                per: 20,
+              },
+            },
+            castTime: {
+              free: true,
+            },
+          },
         },
         {
           id: "talent:wojownik:5:tratujaca_szarza",

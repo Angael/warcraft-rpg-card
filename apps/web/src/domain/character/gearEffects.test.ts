@@ -130,9 +130,26 @@ it("separates initiative and travel, adds skill chance without ranks, and never 
   expect(b.armorBonus.total).toBe(2);
   expect(b.resistanceBonus.total).toBe(3);
   expect(b.resources.health.max - a.resources.health.max).toBe(5);
-  expect(b.resources.energy.max - a.resources.energy.max).toBe(4);
   expect(b.resources.stamina.max - a.resources.stamina.max).toBe(3);
   expect(c.resources.health.current).toEqual(plain.resources.health.current);
+});
+it("adds an item's Energia to Gniew for a warrior, who has no Energia", () => {
+  const pools = (classId: string, enabledBonuses?: number[]) =>
+    deriveCharacter({ ...withNotes("+4 Energii", enabledBonuses), classId })
+      .resources;
+  for (const [classId, key] of [
+    ["class:mag", "energy"],
+    ["class:wojownik", "rage"],
+  ] as const)
+    expect(pools(classId, [0])[key]?.max).toBe(
+      (pools(classId)[key]?.max ?? 0) + 4,
+    );
+});
+it("adds an item's critical chance to the granted one", () => {
+  const { derivedStats } = deriveCharacter(
+    withNotes("+5 szansy na trafienie krytyczne", [0]),
+  );
+  expect(derivedStats.criticalChance.bonus.total).toBe(5);
 });
 it("keeps a switch when the number changes, not when the target does", () => {
   const c = equipped(["+5 STR"]);

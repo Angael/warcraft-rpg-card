@@ -2,16 +2,19 @@ import { INGREDIENT_ICONS, SECTION_ART } from "@/components/shared/handbookArt";
 /**
  * Why: the handbook's sections on `/` as a picture-led grid: the big sections get a tile with their best
  * illustration, the rest a table-of-contents strip, so the home page shows what the book holds instead of a list of
- * words. Counts are left out on purpose: they need the 3 MB handbook, which this page must not load.
+ * words; the head links the PDF. A quick-access bar above the grid opens the quick find and lists the entries opened
+ * last, so returning players jump straight back. Counts are left out on purpose: they need the 3 MB handbook, which this page must not load.
  * Use in: HomePage.
  * Keep out: handbook data imports.
  */
 import { cx } from "@/ui";
 import { KindIcon, kindGroup } from "@/wiki/components/KindMarker";
-import { KIND_LABELS, kindHref } from "@/wiki/lib/kinds";
+import { QuickFindTrigger } from "@/wiki/components/QuickFind";
+import { KIND_LABELS, entryHref, kindHref } from "@/wiki/lib/kinds";
+import { readRecentEntries } from "@/wiki/lib/recentEntries";
 import type { EntryKind } from "@wrpg/handbook";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import type { CSSProperties } from "react";
+import { ArrowRight, ArrowUpRight, Download, History } from "lucide-react";
+import { type CSSProperties, useMemo } from "react";
 import { Link } from "react-router";
 import s from "./HandbookBento.module.css";
 import { SectionHead } from "./SectionHead";
@@ -55,6 +58,41 @@ const LINKS: Array<{ kind: EntryKind; blurb: string }> = [
   { kind: "item", blurb: "Broń, pancerze, ekwipunek" },
 ];
 
+/** Search plus the last opened entries: the way back into the book for a returning player. */
+function QuickAccess() {
+  const recent = useMemo(() => readRecentEntries().slice(0, 6), []);
+  return (
+    <div className={s.quick}>
+      <QuickFindTrigger
+        className={s.quickSearch}
+        label="Zdolność, zasada, istota…"
+      />
+      <div className={s.recent}>
+        <span className={s.recentLabel}>
+          <History size={13} aria-hidden="true" /> Ostatnio otwierane
+        </span>
+        {recent.length ? (
+          <ul className={s.recentList}>
+            {recent.map((r) => (
+              <li key={r.id}>
+                <Link to={entryHref(r.id)} className={s.recentLink}>
+                  <KindIcon kind={r.kind} size={13} />
+                  <span>{r.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <span className={s.recentHint}>
+            Tu pojawią się wpisy, które otworzysz. Najedź na odnośnik, by
+            zobaczyć podgląd bez opuszczania strony.
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function HandbookBento() {
   return (
     <section aria-labelledby="home-handbook">
@@ -62,7 +100,18 @@ export function HandbookBento() {
         id="home-handbook"
         title="Odkryj podręcznik"
         subtitle="Cały podręcznik Warcraft RPG w przeglądarce, z podglądem każdego odnośnika."
+        action={
+          <a
+            className={s.pdf}
+            href="/Warcraft-RPG-10.1.0.pdf"
+            download="Warcraft-RPG-10.1.0.pdf"
+          >
+            <Download size={14} /> Podręcznik w PDF
+            <span className={s.pdfSize}>41 MB</span>
+          </a>
+        }
       />
+      <QuickAccess />
       <div className={s.grid}>
         {TILES.map(({ kind, area, blurb }, i) => (
           <Link
@@ -79,7 +128,7 @@ export function HandbookBento() {
               className={s.img}
               src={SECTION_ART[kind]}
               alt=""
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
             <span className={s.label}>
@@ -100,7 +149,7 @@ export function HandbookBento() {
                 key={src}
                 src={src}
                 alt=""
-                loading="lazy"
+                loading="eager"
                 style={
                   {
                     "--n": i - (INGREDIENT_ICONS.length - 1) / 2,

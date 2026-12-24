@@ -46,8 +46,7 @@
   align-items: flex-start;
 }
 
-.alchemyItemCard,
-.questCard {
+.alchemyItemCard {
   position: relative;
   border: 1px solid var(--line);
   border-radius: 14px;

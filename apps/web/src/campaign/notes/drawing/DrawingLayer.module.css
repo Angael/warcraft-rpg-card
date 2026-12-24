@@ -1,0 +1,122 @@
+/* Fills whatever lies under it. Nothing is cut at the picture's edge: a line along it keeps its whole width. */
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.layer[data-editing] {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+.layer[data-editing="select"] {
+  cursor: default;
+}
+.layer[data-editing="select"] .shape {
+  cursor: move;
+}
+.layer[data-editing="text"] {
+  cursor: text;
+}
+/* Takes the pointer also beside the picture, so a stroke can start at its very edge. */
+.paper {
+  fill: transparent;
+  touch-action: none;
+}
+
+.stroke {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stroke[data-measure] {
+  stroke: var(--text-on-art);
+  pointer-events: none;
+}
+.halo {
+  stroke: color-mix(in srgb, var(--bg-art) 70%, transparent);
+}
+.hit {
+  fill: none;
+  stroke: transparent;
+  stroke-linecap: round;
+}
+.layer[data-editing] .hit {
+  pointer-events: stroke;
+}
+.selection {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-on-art) 55%, transparent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* A ring, so the arrow's head stays in sight. */
+.end {
+  fill: none;
+  stroke: var(--text-on-art);
+  pointer-events: none;
+}
+
+/* Place names are lettered like on a map; lengths are read as numbers. */
+.letters,
+.length {
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--bg-art) 85%, transparent);
+  stroke-linejoin: round;
+  user-select: none;
+}
+.letters {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.letters[data-picked] {
+  text-decoration: underline;
+}
+.length {
+  fill: var(--text-on-art);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.field {
+  position: absolute;
+  width: max-content;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+.sizer,
+.field input {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  line-height: inherit;
+  white-space: pre;
+}
+.sizer {
+  display: block;
+  visibility: hidden;
+  padding-inline-end: 0.15em;
+}
+/* Out of the flow: an input has a width of its own, the label is as wide as its letters. */
+.field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: none;
+  color: inherit;
+  outline: none;
+  box-shadow: 0 0.08em 0 currentColor;
+  paint-order: stroke;
+  -webkit-text-stroke-color: color-mix(in srgb, var(--bg-art) 85%, transparent);
+}
+.field input::placeholder {
+  color: color-mix(in srgb, currentColor 60%, transparent);
+}

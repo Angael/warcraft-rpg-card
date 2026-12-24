@@ -178,6 +178,14 @@ const data: PathFile = {
           text: "zwiększa twoją Charyzmę (CHA) o 1/5 Inteligencji (INT). Jeśli posiadasz co najmniej 40 bazowej Charyzmy, otrzymujesz +3 PU do wydania na zdolności z Księgi Paktów.",
           classPathId: "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
           level: 7,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 0,
+              per: { of: "INT", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:jeden_swiadek_zaden_swiadek",

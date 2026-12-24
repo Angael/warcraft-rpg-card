@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@hono/bun": "^1.0.1",
+    "@wrpg/campaign": "workspace:*",
     "hono": "^5.0.0",
     "jose": "^6.1.0"
   },

@@ -258,6 +258,15 @@ const data: SchoolFile = {
       text: "Siła Szaman rośnie wraz z jego bliskością do Duchów Ziemi. Zyskuje +4 STR. Jeśli wybierze „Mistrzostwo Żywiołów: Ziemia”, otrzymuje kolejne +4 STR. Jeśli jest to jego jedyne Mistrzostwo Żywiołów, Szaman zyskuje premię +4 STA.",
       circle: 2,
       activation: "pasywna",
+      grants: [
+        { kind: "characteristic", stat: "STR", amount: 4 },
+        {
+          kind: "characteristic",
+          stat: "STR",
+          amount: 4,
+          when: { has: "talent:szaman:10:mistrzostwo_zywiolow_ziemia" },
+        },
+      ],
     },
     {
       id: "ability:ziemia:cisniecie_glazem",

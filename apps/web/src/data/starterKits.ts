@@ -35,7 +35,10 @@ export interface ClassStarterKit {
   items: StarterKitItem[];
 }
 
-export type StarterKitItem = Omit<GearItem, "id">;
+export type StarterKitItem = Omit<GearItem, "id"> & {
+  /** What the wizard's list says when the item's own notes are too long for it. */
+  listNote?: string;
+};
 
 const item = (
   name: string,
@@ -55,7 +58,13 @@ const weapon = (
   weight: number,
   count = 1,
   notes = "",
-): StarterKitItem => ({ ...item(name, count, notes, weight, type), damage });
+  /** The weapon's own effect, too long for the wizard's list. */
+  effects = notes,
+): StarterKitItem => ({
+  ...item(name, count, effects, weight, type),
+  damage,
+  listNote: notes,
+});
 
 const WEAPON_TABLES = {
   oneHanded: { id: "table:bronie_jednoreczne", type: "melee" },
@@ -68,7 +77,7 @@ const WEAPON_TABLES = {
   rangedTwoHanded: { id: "table:bronie_zasiegowa_dwureczna_2", type: "ranged" },
 } as const;
 
-/** A weapon with the damage and weight of its handbook row (`row`: the row's name when the kit's differs). */
+/** A weapon with the damage, weight and effect of its handbook row (`row`: the row's name when the kit's differs). */
 const tableWeapon = (
   table: keyof typeof WEAPON_TABLES,
   name: string,
@@ -84,6 +93,7 @@ const tableWeapon = (
     ruleNumber(stats.Waga),
     count,
     notes,
+    stats["Efekty dodatkowe"]?.trim() || notes,
   );
 };
 

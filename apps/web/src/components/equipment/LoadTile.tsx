@@ -4,11 +4,10 @@
  * Use in: EquipmentTab.
  */
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
+import { characterMaxLoad } from "@/domain/character/combatSummary";
 import { gearLoad, isWeapon } from "@/domain/character/gear";
 import { calculateAlchemyStockWeight } from "@/lib/alchemy/engine";
-import { calculateEncumbrance } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -21,19 +20,9 @@ const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 export function LoadTile() {
   const gear = useCharacterStore((state) => state.character.gear);
   const alchemy = useCharacterStore((state) => state.character.alchemy);
-  const size = useCharacterStore(
-    (state) => state.character.physicalAttributes.size,
-  );
   const character = useCharacterStore((state) => state.character);
   const derived = useDerivedCharacter();
-  const { characteristics, skillRanks } = derived;
-
-  const limit = calculateEncumbrance(
-    characteristics.STR.total,
-    characteristics.STA.total,
-    size === "Mały" || size === "Duży" ? size : "Średni",
-    getSkillRankByKey(skillRanks, "skill:atletyka"),
-  );
+  const limit = characterMaxLoad(character);
   const parts = [
     {
       key: "weapons",

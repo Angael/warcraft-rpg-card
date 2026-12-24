@@ -5,7 +5,7 @@
  * Use in: AbilitiesTab, BattleTab.
  * Keep out: the UM maths (lib/calculations).
  */
-
+import { sourceLabel } from "@/domain/engine/characterDerived";
 import { CLASS_BUM_FORMULA_BY_CLASS_ID } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 
@@ -21,7 +21,9 @@ import ed from "./statEditor.module.css";
 
 export function MagicSkillStat() {
   const classId = useCharacterStore((state) => state.character.classId);
-  const { base, rank, equipment, total } = useDerivedCharacter().magicSkill;
+  const { magicSkill, derivedStats, modifierLabels } = useDerivedCharacter();
+  const { base, rank, equipment, total } = magicSkill;
+  const { bonus } = derivedStats.magicSkills;
   const knownClassId = isClassId(classId) ? classId : null;
   return (
     <Popover
@@ -51,6 +53,7 @@ export function MagicSkillStat() {
             <span className={s.parts}>
               <span>Baza {base}</span>
               {rank > 0 ? <span> + Sztuka Magiczna {rank * 10}</span> : null}
+              {bonus.total ? <span> + zdolności {bonus.total}</span> : null}
               {equipment !== 0 ? (
                 <span>
                   {" "}
@@ -83,6 +86,12 @@ export function MagicSkillStat() {
           </span>
           <b className={ed.fixed}>+{rank * 10}</b>
         </div>
+        {bonus.parts.map(({ sourceId, amount }) => (
+          <div key={sourceId} className={ed.line}>
+            <span>{sourceLabel(sourceId, modifierLabels)}</span>
+            <b className={ed.fixed}>+{amount}</b>
+          </div>
+        ))}
         <EquipmentSources stat="UM" />
       </div>
     </Popover>

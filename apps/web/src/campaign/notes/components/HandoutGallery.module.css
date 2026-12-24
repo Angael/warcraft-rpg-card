@@ -1,0 +1,196 @@
+/* Rows of one height filled edge to edge; the empty item at the end keeps the last row from being stretched. */
+.gallery {
+  --row: 190px;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gallery::after {
+  content: "";
+  flex: 1000 1 0;
+}
+.tile {
+  position: relative;
+  flex: var(--shape) 1 calc(var(--shape) * var(--row));
+  max-width: calc(var(--shape) * var(--row) * 2.2);
+  aspect-ratio: var(--shape);
+}
+
+.open {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg-art);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-med) ease;
+}
+.open:hover {
+  box-shadow: var(--shadow-float);
+}
+.open:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px 10px 8px;
+  overflow: hidden;
+  background: linear-gradient(transparent, var(--bg-art-scrim));
+  color: var(--text-on-art);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-float);
+  color: var(--text);
+  text-align: left;
+}
+.paperTitle {
+  display: -webkit-box;
+  flex: none;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  /* Whole words to the next line; only one too long for the paper is broken. */
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+/* The eye lies on that corner. */
+.open:not(:last-child) .paperTitle {
+  padding-right: 34px;
+}
+.paperText {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  mask-image: linear-gradient(black 60%, transparent);
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.eye {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  background: var(--bg-art-scrim);
+  color: var(--text-on-art);
+}
+.eye[aria-pressed="true"] {
+  color: var(--accent-4);
+}
+/* Only what the players see stays marked. */
+@media (hover: hover) {
+  .eye[aria-pressed="false"] {
+    opacity: 0;
+  }
+  .tile:hover .eye,
+  .eye:focus-visible {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .gallery {
+    --row: 140px;
+    gap: 8px;
+  }
+}
+
+/* The strip under the table: small tiles in one row that scrolls sideways. */
+.small {
+  --row: 96px;
+  flex-wrap: nowrap;
+  /* Not shorter when its only tile is in the hand. */
+  min-height: 100px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.small::after {
+  content: none;
+}
+.small .tile {
+  flex: none;
+  width: calc(var(--shape) * var(--row));
+  max-width: none;
+  height: var(--row);
+}
+.small .paper {
+  padding: 10px;
+}
+.small .paperTitle {
+  font-size: var(--fs-sm);
+}
+.small .paperText {
+  display: none;
+}
+.small .eye {
+  top: 4px;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+}
+.grab {
+  cursor: grab;
+}
+/* In the hand: its place waits empty, or closes when it would land elsewhere. */
+.source,
+.away {
+  opacity: 0;
+}
+.away {
+  position: absolute;
+  pointer-events: none;
+}
+/* Where it would land. */
+.slot {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-5) 26%, transparent);
+}
+/* A sheet of paper needs room for its title beside the eye. */
+.small .tile:is(:has(.paper), [data-paper]) {
+  width: 132px;
+}

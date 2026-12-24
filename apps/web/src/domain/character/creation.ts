@@ -18,7 +18,6 @@ import { handbookChoiceOptions } from "@/domain/engine/handbookGrants";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { ruleText } from "@/lib/handbookRules";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
-import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import { type Character, createDefaultCharacter } from "@/types/character";
 import {
   CHARACTERISTICS,
@@ -128,10 +127,6 @@ export const createCharacterFromWizardInput = (
     classPathId: input.pathId,
     pathId: input.pathId,
     physicalAttributes: { ...character.physicalAttributes, size: input.size },
-    resources: {
-      ...character.resources,
-      energyName: getDefaultEnergyResourceNameForClass(input.classId),
-    },
     characteristics: updatedCharacteristics,
     classCreationChoices: input.classId
       ? classCreationLabels(input.classId, input.grantChoices)
@@ -145,7 +140,7 @@ export const createCharacterFromWizardInput = (
       gear: resolveStarterKitItems(
         input.starterKit,
         input.starterKitSelections ?? {},
-      ).map((item) => createGear(item)),
+      ).map(({ listNote: _listNote, ...item }) => createGear(item)),
     };
   }
 

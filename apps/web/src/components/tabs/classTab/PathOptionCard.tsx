@@ -8,12 +8,15 @@
  */
 import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
+import { ManualMark } from "@/components/abilities/ManualMark";
+import { SheetQuestTracker } from "@/components/abilities/QuestTracker";
 import {
   repeatsName,
   splitAbilityText,
 } from "@/components/abilities/abilityText";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { handbookGrantsFor } from "@/domain/engine/handbookGrants";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { Card, Group, PlainButton, Stack, Text, cx } from "@/ui";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
@@ -63,6 +66,8 @@ export function PathOptionCard({
 }: PathOptionCardProps) {
   const shownId = describedBy(entryId);
   const entry = handbookAbility(shownId);
+  // Only an option the character has is among its quests.
+  const quest = useDerivedCharacter().quests[shownId];
   const name = entry?.name ?? entryId;
   // A bare title with no text of its own ("+3 AGY") shows only its effect chips.
   const { prose, stats } = splitAbilityText(entry?.description ?? "");
@@ -105,18 +110,30 @@ export function PathOptionCard({
             </PlainButton>
           ) : null}
         </Group>
-        <OptionEffects
-          entryId={shownId}
-          picks={picks}
-          alternative={alternative}
-        />
+        <ManualMark entryId={shownId} />
+        {/* What a quest gives counts only once it is done; until then its text says it. */}
+        {entry?.quest && !quest?.done ? null : (
+          <OptionEffects
+            entryId={shownId}
+            picks={picks}
+            alternative={alternative}
+          />
+        )}
         {!alternative && (text || entry?.tables) ? (
           <Text as="div" size="sm" color="muted">
             <AbilityProse text={text} tables={entry?.tables} />
           </Text>
         ) : null}
         {!alternative && entry?.quest ? (
-          <AbilityQuest quest={entry.quest} />
+          <AbilityQuest quest={entry.quest}>
+            {quest && !onToggle ? (
+              // This is the class tab itself: the choice waits right here, so there is nowhere to send the player.
+              <SheetQuestTracker
+                questId={shownId}
+                state={{ ...quest, rewardWaits: false }}
+              />
+            ) : null}
+          </AbilityQuest>
         ) : null}
         {footer}
       </Stack>

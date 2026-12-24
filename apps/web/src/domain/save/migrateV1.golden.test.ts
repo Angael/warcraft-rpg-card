@@ -21,6 +21,7 @@ import zhaara from "@/domain/character/__fixtures__/v1-saves/zhaara.json";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { type DerivedCharacter, derive } from "@/domain/engine/derive";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
+import { legacySaveOf } from "@/domain/save/__fixtures__/legacySave";
 import { getV1CatalogAbility } from "@/domain/save/v1/frozenRules";
 import { getMinGrantedSkillRank } from "@/domain/save/v1/grantLedgerRanks";
 import { parseV1Character } from "@/domain/save/v1/persistence";
@@ -39,7 +40,6 @@ import {
   getSkillBonusForRank,
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
-import { withLegacyInventory } from "@/test/legacySave";
 import type { Character } from "@/types/character";
 import { CHARACTERISTICS } from "@/types/enums";
 import { describe, expect, it } from "vitest";
@@ -52,7 +52,10 @@ import V1_CLASS_SCHOOLS from "./__fixtures__/v1ClassSchools.json";
 import { migratedV1Inputs } from "./migrateV1";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
-import { migrateV7ToV9 } from "./migrations/v7ToV9";
+import { migrateV7ToV8 } from "./migrations/v7ToV8";
+import { migrateV8ToV10 } from "./migrations/v8ToV10";
+import { migrateV10ToV11 } from "./migrations/v10ToV11";
+import { migrateV11ToV12 } from "./migrations/v11ToV12";
 import {
   parseStoredCharacter,
   parseStoredCharacterAsync,
@@ -62,7 +65,7 @@ import {
   SAVE_V5_VERSION,
   SAVE_V6_VERSION,
   type SaveV4,
-  type SaveV9,
+  type SaveV12,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -125,6 +128,10 @@ const flatten = (value: unknown, prefix: string, out: View) => {
   }
 };
 
+/** v1 has one class pool, whichever it is. */
+const classPool = <Pool>({ energy, rage }: { energy?: Pool; rage?: Pool }) =>
+  energy ?? rage;
+
 const common = (character: Character, derived?: DerivedCharacter) => ({
   characteristics: Object.fromEntries(
     CHARACTERISTICS.map((stat) => [
@@ -134,7 +141,7 @@ const common = (character: Character, derived?: DerivedCharacter) => ({
   ),
   current: {
     health: character.resources.health.current,
-    energy: character.resources.energy.current,
+    energy: classPool(character.resources)?.current,
     stamina: character.resources.stamina.current,
     preparationPoints: character.resources.preparationPoints,
     destinyPoints: character.resources.destinyPoints,
@@ -178,7 +185,7 @@ const withHandbookAbilityIds = (
 /** The v1 reference: stored values, as the PR1 golden reads them. */
 const v1View = (v1: V1CharacterRecord): View => {
   const { alchemy } = migrateV6ToV7({
-    ...withLegacyInventory(toSave(v1)),
+    ...legacySaveOf(v1),
     schemaVersion: SAVE_V6_VERSION,
   }).save;
   const character = { ...withHandbookAbilityIds(v1), alchemy };
@@ -229,7 +236,7 @@ const v2View = (character: Character): View => {
       ...common(character),
       maxima: {
         health: derived.resources.health.max,
-        energy: derived.resources.energy.max,
+        energy: classPool(derived.resources)?.max,
         stamina: derived.resources.stamina.max,
         preparationPoints: derived.resources.preparationPoints.max,
         destinyPoints: derived.resources.destinyPoints.max,
@@ -277,11 +284,10 @@ const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
   },
 };
 
-/** What toSave leaves out and older saves still hold: free recipes, the perk marker, Triumf's maximum. */
-const withoutDerived = (save: SaveV9) => {
+/** What toSave leaves out and older saves still hold: free recipes, the perk marker. */
+const withoutDerived = (save: SaveV12) => {
   const { unlockedPerkIds: _perks, ...alchemy } =
-    save.alchemy as SaveV9["alchemy"] & { unlockedPerkIds?: string[] };
-  const { max, ...other } = save.resources.other;
+    save.alchemy as SaveV12["alchemy"] & { unlockedPerkIds?: string[] };
   return {
     ...save,
     alchemy: {
@@ -290,10 +296,6 @@ const withoutDerived = (save: SaveV9) => {
         (id) =>
           ALCHEMY_RECIPES.find((recipe) => recipe.id === id)?.puCost !== 0,
       ),
-    },
-    resources: {
-      ...save.resources,
-      other: other.name === "Triumf" ? other : { ...other, max },
     },
   };
 };
@@ -374,7 +376,11 @@ describe("v1 migration of the real saves (#35)", () => {
         MIGRATED_AT,
       ).save;
       const expected = withoutDerived(
-        migrateV7ToV9(migrateV6ToV7(v6, MIGRATED_AT).save),
+        migrateV11ToV12(
+          migrateV10ToV11(
+            migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save)),
+          ),
+        ),
       );
       expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual(
         expected,

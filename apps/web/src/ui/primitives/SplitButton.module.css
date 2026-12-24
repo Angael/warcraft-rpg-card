@@ -1,0 +1,24 @@
+.split {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+}
+.part {
+  border-radius: 0;
+  min-width: 0;
+}
+.part:first-child {
+  border-start-start-radius: var(--r-md);
+  border-end-start-radius: var(--r-md);
+}
+.part:last-child {
+  border-start-end-radius: var(--r-md);
+  border-end-end-radius: var(--r-md);
+}
+.square,
+.caret {
+  flex: none;
+  height: auto;
+  width: 34px;
+}

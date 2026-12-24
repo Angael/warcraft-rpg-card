@@ -1,0 +1,110 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 10px 8px 8px;
+  border: 1px solid var(--border-on-art);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--bg-art) 55%, transparent);
+  color: var(--text-on-art);
+  text-align: left;
+  backdrop-filter: blur(6px);
+  transition: border-color var(--dur-fast) ease, background-color
+    var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.tile:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent-4) 60%, transparent);
+  background: color-mix(in srgb, var(--accent-8) 30%, var(--bg-art));
+}
+.tile:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.tile:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The chosen one: lit like the seat it now takes. */
+.tile[aria-pressed="true"] {
+  border: 2px solid var(--accent-4);
+  padding: 7px 9px 7px 7px;
+  background: color-mix(in srgb, var(--accent-7) 35%, var(--bg-art));
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent-5) 40%, transparent);
+}
+
+.face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-9) 30%, var(--bg-art));
+}
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.initial {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.name {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sub {
+  overflow: hidden;
+  color: var(--text-on-art-muted);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-4);
+  color: var(--bg-art);
+  box-shadow: 0 0 0 2px var(--bg-art);
+}
+
+.create {
+  border-style: dashed;
+  background: transparent;
+}
+.create .face {
+  background: color-mix(in srgb, var(--accent-5) 14%, transparent);
+  color: var(--accent-3);
+}

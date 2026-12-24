@@ -222,6 +222,14 @@ const data: PathFile = {
           text: "postać staje się Nieumarła. Zyskuje zdolności rasowe „Wola Nieumarłego” i „Przegniły Umysł”, a maksymalne [[Życie|keyword:zycie]] wzrasta o 3+1/10 [[Szaleństwa|keyword:szalenstwo]], traci jednak bonus rasowy według tabeli.",
           classPathId: "classPath:wojownik:zolnierz_upadlych",
           level: 19,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 3,
+              per: { of: "madness", every: 10 },
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:zolnierz_upadlych:19:granica_poczytalnosci",

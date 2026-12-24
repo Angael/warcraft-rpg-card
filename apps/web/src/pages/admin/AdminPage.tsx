@@ -13,14 +13,12 @@ import {
   readTextFile,
 } from "@/components/characters/characterFile";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
-import { useCharacterStore } from "@/store/characterStore";
 import {
   type AdminCharacterMeta,
   fetchAllCharactersAsAdmin,
   fetchCharactersExportAsAdmin,
   fetchCharactersForUser,
   importCharactersAsAdmin,
-  nameToSlug,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -42,7 +40,7 @@ export function AdminPage() {
   const user = useAuthStore((s) => s.user);
   const isAuthLoading = useAuthStore((s) => s.isAuthLoading);
   const openOwner = useCharacterOwnerStore((s) => s.owner);
-  const openName = useCharacterStore((s) => s.character.name);
+  const openSlug = useCharacterOwnerStore((s) => s.slug);
   const [chars, setChars] = useState<AdminCharacterMeta[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -226,7 +224,7 @@ export function AdminPage() {
                 const key = `${meta.owner.id}/${meta.slug}`;
                 const isOpen =
                   (openOwner?.id ?? user.id) === meta.owner.id &&
-                  nameToSlug(openName || "unnamed") === meta.slug;
+                  openSlug === meta.slug;
                 return (
                   <CharacterCard
                     key={key}

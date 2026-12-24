@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { Download } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { Button } from "../primitives";
 import { Lightbox, type LightboxImage } from "./Lightbox";
+import { ZoomButton } from "./ZoomStage";
 
 const IMAGES: LightboxImage[] = [
   {
@@ -27,7 +29,10 @@ const IMAGES: LightboxImage[] = [
   },
 ];
 
-function Demo({ images }: { images: LightboxImage[] }) {
+function Demo({
+  images,
+  actions,
+}: { images: LightboxImage[]; actions?: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [opened, setOpened] = useState(true);
   return (
@@ -39,6 +44,7 @@ function Demo({ images }: { images: LightboxImage[] }) {
         onIndexChange={setIndex}
         opened={opened}
         onClose={() => setOpened(false)}
+        actions={actions}
         title="Rycerz Srebrnej Dłoni"
       />
     </>
@@ -56,3 +62,15 @@ type Story = StoryObj<typeof meta>;
 export const Gallery: Story = {};
 
 export const Single: Story = { args: { images: IMAGES.slice(0, 1) } };
+
+/** A picture to study: wheel or pinch to zoom, drag, double click, R to turn; actions sit beside the zoom. */
+export const WithActions: Story = {
+  args: {
+    images: IMAGES.slice(2),
+    actions: (
+      <ZoomButton label="Pobierz" onClick={() => {}}>
+        <Download size={18} />
+      </ZoomButton>
+    ),
+  },
+};

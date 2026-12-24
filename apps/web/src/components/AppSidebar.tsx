@@ -1,4 +1,5 @@
-/** Search character notes from the sheet sidebar. */
+/** Sheet sidebar for battle controls, personal statuses, resources and note search. */
+import { OwnStatuses } from "@/campaign/components/OwnTurn";
 import { NotePreview } from "@/components/notes/NotePreview";
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
 import {
@@ -80,9 +81,10 @@ export function AppSidebar({
     openNoteEditor(note.id);
   };
 
+  const inBattle = activeTab === "battle";
   const battleButtonClass = [
     classes.battleButton,
-    activeTab === "battle" ? classes.battleButtonActive : "",
+    inBattle ? classes.battleButtonActive : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -104,18 +106,14 @@ export function AppSidebar({
                 variant="default"
                 onClick={onOpenBattle}
                 leftSection={
-                  activeTab === "battle" ? (
-                    <Flame size={16} />
-                  ) : (
-                    <Swords size={16} />
-                  )
+                  inBattle ? <Flame size={16} /> : <Swords size={16} />
                 }
                 fullWidth
               >
-                {activeTab === "battle"
-                  ? "Tryb Walki Aktywny"
-                  : "Przejdź do Trybu Walki"}
+                {inBattle ? "Tryb Walki Aktywny" : "Przejdź do Trybu Walki"}
               </Button>
+              {/* Battle mode spells them out itself. */}
+              {inBattle ? null : <OwnStatuses />}
             </div>
 
             <UiTile collapsible={false} className={classes.hideOnCompact}>

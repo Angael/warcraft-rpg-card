@@ -233,6 +233,7 @@ const data: PathFile = {
           text: "zwiększa WS Komandosa o +10. Zwiększa obrażenia ataków podst. o 1/15 INT. Jeśli Łotr posiada broń do walki wręcz w swoim ekwipunku (np. przy pasie), nie otrzymuje kary do [[Parady|skill:parada]] za brak broni do walki wręcz w dłoni.",
           classPathId: "classPath:lotr:komandos",
           level: 17,
+          grants: [{ kind: "characteristic", stat: "WS", amount: 10 }],
         },
         {
           id: "pathOption:lotr:komandos:17:zapasy_mocy_tajemnej",
@@ -242,6 +243,14 @@ const data: PathFile = {
           text: "twoja maksymalna [[Energia|keyword:energia]] rośnie o 1+1/15 INT.",
           classPathId: "classPath:lotr:komandos",
           level: 17,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 1,
+              per: { of: "INT", every: 15 },
+            },
+          ],
         },
         {
           id: "pathOption:lotr:komandos:17:chromatyczny_kamuflaz",

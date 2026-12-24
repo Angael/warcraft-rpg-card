@@ -1,6 +1,10 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://localhost:5197";
+// Another worktree may hold the default ports locally: E2E_PORT moves both servers.
+const port = Number(process.env.E2E_PORT ?? 5197);
+const baseURL = `http://localhost:${port}`;
+const apiPort = port + 1;
+const apiURL = `http://localhost:${apiPort}`;
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
 // CI runs against the production build: the dev server recompiles modules on every
 // navigation and is too slow on shared runners for multi-page flows.
@@ -29,12 +33,22 @@ export default defineConfig({
       },
     },
   ],
-  webServer: {
-    command: ci
-      ? "pnpm exec vite build && pnpm exec vite preview --port 5197 --strictPort"
-      : "pnpm exec vite --port 5197 --strictPort",
-    url: baseURL,
-    timeout: 240_000,
-    reuseExistingServer: !ci,
-  },
+  webServer: [
+    {
+      // The real API with an empty in-memory database and a test sign-in, for tests with several players.
+      command: "bun ../api/e2e/server.ts",
+      env: { PORT: String(apiPort) },
+      url: `${apiURL}/api/health`,
+      reuseExistingServer: !ci,
+    },
+    {
+      command: ci
+        ? `pnpm exec vite build && pnpm exec vite preview --port ${port} --strictPort`
+        : `pnpm exec vite --port ${port} --strictPort --bypass-lock`,
+      env: { API_URL: apiURL },
+      url: baseURL,
+      timeout: 240_000,
+      reuseExistingServer: !ci,
+    },
+  ],
 });

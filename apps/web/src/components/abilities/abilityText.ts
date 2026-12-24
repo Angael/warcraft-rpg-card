@@ -43,6 +43,26 @@ const KNOWN_STAT_LABEL =
 const COOLDOWN_SENTENCE =
   /(^|[.!?][ \t]+|\n)((?:(?:Zdolności |Tej zdolności |Efektu )?[Mm]ożna (?:go |jej |ich |tej zdolności )?użyć )(?:maksymalnie |nie częściej niż )?(?:1 )?(raz na [^.\n]+)\.)[ \t]*/u;
 
+/**
+ * A cost paid again while the ability lasts: "6 Energii + 3 Energii za każdą turę podtrzymania",
+ * "5 Energii (aktywacja)/ 2 Energii (podtrzymywanie)". A second cost without such words is another
+ * way to pay, or simply one more resource.
+ */
+const REPEATED_COST =
+  /^(.+?)\s*(?:\+|\/|\soraz\s)\s*(\d+\s+(?:Punkt\p{L}*\s+)?\p{L}+(?:\s+\p{Lu}\p{L}+)?\s+\(?(?:za każd|na początku|w początku|podtrzym).*)$/u;
+
+/** The first cost and the repeated one ("6 Energii", "3 Energii za każdą turę…"). */
+export const splitRepeatedCost = (
+  value: string,
+): { first: string; again: string } | undefined => {
+  const match = REPEATED_COST.exec(value.trim());
+  if (!match) return undefined;
+  return {
+    first: match[1]!.replace(/\s*\((?:aktywacja|otwarcie)\)/gu, "").trim(),
+    again: match[2]!,
+  };
+};
+
 const FIELD_BY_LABEL = new Map<string, MechanicField>(
   Object.entries(MECHANIC_LABELS).map(([field, label]) => [
     label.toLowerCase(),
@@ -112,14 +132,20 @@ export const abilityTextView = (
     const field = FIELD_BY_LABEL.get(stat.label.toLowerCase());
     const known = field ? engine.get(field) : undefined;
     if (known) engine.delete(field as MechanicField);
+    // The engine computes only the first payment; the repeated one stays as printed.
+    const again =
+      field === "cost" ? splitRepeatedCost(stat.value)?.again : undefined;
     return {
       key: `${stat.label}-${index}`,
       label: stat.label,
       // Unchanged: the handbook's own wording (it can say more than the engine's number).
       ...(known?.changed
         ? {
-            value: known.value,
-            changed: { ...known.changed, was: known.changed.was ?? stat.value },
+            value: again ? `${known.value} + ${again}` : known.value,
+            changed: {
+              ...known.changed,
+              was: again ? stat.value : (known.changed.was ?? stat.value),
+            },
           }
         : { value: stat.value }),
     };

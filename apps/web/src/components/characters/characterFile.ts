@@ -24,20 +24,3 @@ export const readTextFile = (file: File): Promise<string> =>
     reader.onerror = () => reject(reader.error);
     reader.readAsText(file);
   });
-
-/** Name stored in an exported character payload (bare character or `{ character }` wrapper). */
-export const peekCharacterName = (payload: string): string | null => {
-  try {
-    const parsed = JSON.parse(payload) as Record<string, unknown>;
-    const record =
-      parsed.character && typeof parsed.character === "object"
-        ? (parsed.character as Record<string, unknown>)
-        : parsed;
-    const name = record.name;
-    if (typeof name !== "string") return null;
-    const trimmed = name.trim();
-    return trimmed.length > 0 ? trimmed : null;
-  } catch {
-    return null;
-  }
-};

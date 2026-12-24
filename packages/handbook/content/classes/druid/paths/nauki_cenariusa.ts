@@ -155,6 +155,14 @@ const data: PathFile = {
           text: "twoje Maksymalne Życie rośnie o 1+1/15 SPT. Kiedy przemieniasz się w formę Niedźwiedzia, możesz użyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by przemienić się w Lunozwierza. Posiada on bonusy do statystyk z formy Niedźwiedzia, może jednak używać zdolności z innych Ksiąg niż Dzikość, a zasięg tych zdolności rośnie o 2 j.",
           classPathId: "classPath:druid:nauki_cenariusa",
           level: 7,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 1,
+              per: { of: "SPT", every: 15 },
+            },
+          ],
         },
         {
           id: "pathOption:druid:nauki_cenariusa:7:szmaragdowy_calun",
@@ -164,6 +172,14 @@ const data: PathFile = {
           text: "zwiększa Maksymalną Energię o 1+1/20 STA. Po wejściu w jedną ze zwierzęcych form otrzymujesz do początku swojej następnej tury +1 Pancerza i 15% szansy na blok.",
           classPathId: "classPath:druid:nauki_cenariusa",
           level: 7,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 1,
+              per: { of: "STA", every: 20 },
+            },
+          ],
         },
       ],
     },
@@ -276,6 +292,59 @@ const data: PathFile = {
             reward:
               "Wybierz 1 z poniższych:\n- Nordrassil, Korona Niebios – twoje ciało przestaje się starzeć. Nie musisz jeść, pić ani spać, lecz możesz czerpać z nich korzyści. Jeśli w turze wydałeś co najmniej 4 punkty Energii, przywracasz sobie 1d4 punkty Życia. Jeśli w turze utraciłeś przynajmniej 4 punkty Życia, regenerujesz na jej koniec 1d4 Energii.\n- Shaladrassil, Korona Snów – otrzymujesz dostęp do wszystkich zdolności 3. Kręgu Druida. Dodatkowo zyskujesz 3 PU.\n- Teldrassil, Korona Ziemi – twoje Maksymalne Życie rośnie o 1+1/15 SPT. Twoja Maksymalna Energia rośnie o 1+1/15 STA.",
           },
+          grants: [
+            {
+              kind: "choice",
+              id: "drzewo_swiata",
+              options: [
+                {
+                  id: "nordrassil",
+                  label: "Nordrassil, Korona Niebios",
+                  grants: [],
+                },
+                {
+                  id: "shaladrassil",
+                  label: "Shaladrassil, Korona Snów",
+                  grants: [
+                    {
+                      kind: "schoolCircle",
+                      schoolId: "abilitySchool:rownowaga",
+                      circle: 3,
+                    },
+                    {
+                      kind: "schoolCircle",
+                      schoolId: "abilitySchool:dzikosc",
+                      circle: 3,
+                    },
+                    {
+                      kind: "schoolCircle",
+                      schoolId: "abilitySchool:odnowienie",
+                      circle: 3,
+                    },
+                    { kind: "points", pool: "generalPu", amount: 3 },
+                  ],
+                },
+                {
+                  id: "teldrassil",
+                  label: "Teldrassil, Korona Ziemi",
+                  grants: [
+                    {
+                      kind: "resourceMax",
+                      resource: "health",
+                      amount: 1,
+                      per: { of: "SPT", every: 15 },
+                    },
+                    {
+                      kind: "resourceMax",
+                      resource: "energy",
+                      amount: 1,
+                      per: { of: "STA", every: 15 },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
       ],
     },

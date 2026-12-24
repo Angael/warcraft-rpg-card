@@ -1,0 +1,283 @@
+/* A unit frame: the portrait is as tall as the two lines next to it, the name and the resources. Next to the frame
+ * statuses, the GM's note and the actions, each column the same width in every row.
+ * The list (CampaignPage .order, GmBoard .board, GmScreen .body) is the size container. */
+.row {
+  --portrait-size: 54px;
+  --portrait-radius: 6px;
+  display: grid;
+  grid-template-areas: "initiative unit statuses";
+  grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-inset-2);
+}
+
+/* The left edge is for the drag handle (GmBoard). */
+.row:is([data-gm], [data-gm-layout]) {
+  --actions: 72px;
+  position: relative;
+  grid-template-areas: "initiative unit statuses note actions";
+  grid-template-columns:
+    auto minmax(330px, 1.8fr) minmax(112px, 0.5fr) minmax(130px, 1fr)
+    var(--actions);
+  padding-left: 32px;
+}
+
+/* The turn: an even ring and a tint on the whole row, the portrait lit up. */
+.row[data-active] {
+  --portrait-edge: var(--tone-accent);
+  border-color: var(--tone-accent);
+  box-shadow: 0 0 0 1px var(--tone-accent), 0 4px 16px
+    color-mix(in srgb, var(--tone-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--tone-accent) 14%, var(--bg-solid));
+}
+
+.row[data-out] > :is(.initiative, .unit) {
+  opacity: 0.55;
+}
+
+.initiative {
+  grid-area: initiative;
+  width: 40px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+  color: var(--text);
+}
+/* Not rolled yet: a slot to fill, not a stray line. */
+.initiative input:placeholder-shown {
+  width: 36px;
+  border-radius: 6px;
+  box-shadow: inset 0 -1px 0 var(--border-strong);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  text-decoration: none;
+}
+.initiative input:placeholder-shown:focus {
+  box-shadow: 0 0 0 1.5px var(--focus-ring);
+}
+/* Only rolling has initiative: otherwise the column closes, its gap too. */
+.row[data-ordered] .unit {
+  grid-column: initiative-start / unit-end;
+}
+.initiative:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.unit {
+  grid-area: unit;
+  display: grid;
+  grid-template-areas: "portrait name defence" "portrait resources resources";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 10px;
+  min-width: 0;
+}
+
+.portrait {
+  grid-area: portrait;
+  display: grid;
+}
+.portrait button:disabled {
+  cursor: default;
+}
+
+.nameLine {
+  grid-area: name;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* A long name ends with "…": the row keeps one line for it, the full name is on the sheet and in the label. */
+.name,
+.nameEdit {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Nothing is cut here: the field shortens its own text, and its focus ring lies outside of it. */
+.nameEdit {
+  flex: 1;
+}
+button.name:disabled {
+  cursor: default;
+}
+button.name:hover:enabled {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.out {
+  flex: none;
+}
+
+.defence {
+  grid-area: defence;
+  display: flex;
+  gap: 12px;
+}
+
+/* Always the same places, so health is under health even in a creature's row. Set close, like one plate. */
+.resources {
+  grid-area: resources;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 4px;
+  min-width: 0;
+}
+/* Both Energia and Gniew, and a class resource beside them. */
+.resources:has(> :nth-child(5)) {
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+}
+.resources > * {
+  min-width: 0;
+}
+.resources :is([role="slider"], [role="meter"]),
+.resources > button {
+  height: 26px;
+  border-radius: 6px;
+}
+
+.statuses {
+  grid-area: statuses;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.add {
+  color: var(--text-muted);
+}
+/* Alone in the column it lines its label up with the plates of other rows; the padding is only for the hover box. */
+.row[data-bare] .add:first-child {
+  margin-inline-start: -10px;
+}
+.addNote {
+  display: none;
+}
+
+.note {
+  grid-area: note;
+  min-width: 0;
+}
+
+.actions {
+  grid-area: actions;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 34px);
+  gap: 2px;
+}
+
+.resources:empty {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .resources :is([role="slider"], [role="meter"]),
+  .resources > button {
+    height: 34px;
+  }
+}
+
+/* On the GM's screen a creature's only bar takes two places, or its numbers do not fit. */
+@container order (max-width: 1000px) {
+  .row[data-creature] .resources > * {
+    grid-column: span 2;
+  }
+}
+
+/* Narrow: the frame takes the whole row, the statuses and the note go under it. */
+@container order (max-width: 800px) {
+  .row,
+  .row:is([data-gm], [data-gm-layout]) {
+    grid-template-areas:
+      "portrait name initiative defence actions"
+      "portrait resources resources resources resources"
+      "statuses statuses statuses statuses statuses"
+      "note note note note note";
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    gap: 4px 10px;
+    padding: 8px;
+  }
+  .row:is([data-gm], [data-gm-layout]) {
+    padding-left: 30px;
+  }
+  .unit {
+    display: contents;
+  }
+  .initiative {
+    width: auto;
+    min-width: 26px;
+  }
+  .actions {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    gap: 0;
+  }
+  .resources {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .resources:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* Its only bar may be longer: a boss has a lot of health. */
+  .row[data-creature] .resources > * {
+    grid-column: span 2;
+  }
+  .addNote {
+    display: inline-flex;
+  }
+  /* A creature has one bar: with no statuses, what can be added to it fits next to the bar. */
+  .row[data-creature][data-gm][data-bare] {
+    grid-template-areas:
+      "portrait name name initiative actions"
+      "portrait resources statuses statuses statuses"
+      "note note note note note";
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto auto;
+    column-gap: 8px;
+  }
+  .row[data-creature][data-bare] .resources {
+    max-width: 340px;
+  }
+  .row[data-creature][data-bare] .resources > * {
+    grid-column: 1 / -1;
+  }
+  .row[data-creature][data-bare] .statuses {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 0;
+  }
+  .row[data-creature][data-bare] .add {
+    margin: 0;
+    padding-inline: 6px;
+  }
+  .note[data-empty],
+  .statuses:empty {
+    display: none;
+  }
+}

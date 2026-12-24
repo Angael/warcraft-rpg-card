@@ -320,6 +320,10 @@ const data: SchoolFile = {
       text: "Pasywnie zwiększa twoją maksymalną Energię o 2. Ponadto zwiększa ono szansę na sukces umiejętności „Wyczucie Aury” o 10.",
       circle: 2,
       activation: "pasywna",
+      grants: [
+        { kind: "resourceMax", resource: "energy", amount: 2 },
+        { kind: "skillChance", skillId: "skill:wyczucie_aury", amount: 10 },
+      ],
     },
     {
       id: "ability:ksiega_mocy_tajemnych:ciasteczka_magiczne",
@@ -367,6 +371,7 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 1,
+      grants: [{ kind: "characteristic", stat: "AGY", amount: 3 }],
     },
     {
       id: "ability:ksiega_mocy_tajemnych:pryzmat_arkanum",

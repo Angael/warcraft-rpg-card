@@ -1,0 +1,6 @@
+.statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 10px 4px 0;
+}

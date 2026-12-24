@@ -1,5 +1,13 @@
+/* A registered colour can slide: with `colorAt` the whole bar changes its colour as one while it is dragged. */
+@property --nudge-tone {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: gray;
+}
+
 .root {
   --nudge-h: 30px;
+  transition: --nudge-tone 180ms linear;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -70,6 +78,15 @@
     color-mix(in srgb, var(--nudge-tone) 28%, transparent);
 }
 
+.readOnly {
+  cursor: default;
+  touch-action: auto;
+}
+.readOnly:hover:not(:focus-visible) {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--nudge-tone) 22%, var(--border));
+}
+
 .clip {
   position: absolute;
   inset: 0;
@@ -93,7 +110,9 @@
     color-mix(in srgb, var(--nudge-tone) 72%, #fff),
     var(--nudge-tone) 70%
   );
-  transition: width var(--dur-med) var(--ease-out);
+  /* `--nudge-fill-dur`/`--nudge-fill-ease`: a caller may slow the fill down for a moment (a renewal). */
+  transition: width var(--nudge-fill-dur, var(--dur-med))
+    var(--nudge-fill-ease, var(--ease-out));
 }
 
 .track[data-dragging] .fill,
@@ -149,9 +168,18 @@
   display: flex;
 }
 
+.compact .icon {
+  position: static;
+  margin-right: 3px;
+}
+
 .max {
   font-weight: 600;
   opacity: 0.72;
+}
+/* Two three-digit numbers fit next to the icon on a phone. */
+.compact .max {
+  font-size: 0.85em;
 }
 
 /* ---------- delta chip, riding the fill edge ---------- */
@@ -275,6 +303,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .root,
   .fill,
   .ghost,
   .track,

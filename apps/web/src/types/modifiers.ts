@@ -19,11 +19,12 @@ export type ModifierTarget =
       resource:
         | "health"
         | "energy"
+        | "rage"
         | "stamina"
         | "preparationPoints"
         | "destinyPoints"
-        /** Class resource maximum (Triumf baseline…). */
-        | "classResource";
+        | "triumph"
+        | "runicPower";
     }
   | { kind: "points"; pool: ModifierPointsPool }
   | { kind: "movement" | "charge" | "run" | "resistance" }

@@ -60,6 +60,20 @@ const data: PathFile = {
           text: "postać zyskuje +3 CHA za każdy posiadany poziom „Ukrycia”, jak również +1 do Energii za każdy posiadany poziom „Blefowania”. Jeśli postać ma przynajmniej 40 CHA, zyskuje +1 [[Odporności na Magię|keyword:odpornosc_na_magie]].",
           classPathId: "classPath:szaman:kultysta_mlota_zmierzchu",
           level: 14,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 0,
+              per: { of: "skill:ukrycie", every: 1, times: 3 },
+            },
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 0,
+              per: { of: "skill:blefowanie", every: 1 },
+            },
+          ],
         },
         {
           id: "pathOption:szaman:kultysta_mlota_zmierzchu:1:moc_elementium",
@@ -153,6 +167,14 @@ const data: PathFile = {
           text: "Maksymalne Życie Kultysty rośnie o +2 za każde 15 posiadanych przez niego Punktów Szaleństwa. Jeśli punkty Szaleństwa osiągną wartość 80, postać zyskuje +1 [[Odporności na Magię|keyword:odpornosc_na_magie]].",
           classPathId: "classPath:szaman:kultysta_mlota_zmierzchu",
           level: 4,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 0,
+              per: { of: "madness", every: 15, times: 2 },
+            },
+          ],
         },
       ],
     },
@@ -176,6 +198,7 @@ const data: PathFile = {
           text: "obrażenia od zdolności w przedziale trafienia krytycznego stają się obrażeniami [[prawdziwymi|keyword:prawdziwe]]. Jeśli postać zadaje obrażenia prawdziwe, ich wartość rośnie o +1/5 poziomu postaci. Zwiększa szansę na trafienie krytyczne o +2%.",
           classPathId: "classPath:szaman:kultysta_mlota_zmierzchu",
           level: 9,
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 2 }],
         },
         {
           id: "pathOption:szaman:kultysta_mlota_zmierzchu:9:tysiaclecia_zniewolenia",
@@ -256,7 +279,9 @@ const data: PathFile = {
                 {
                   id: "powietrze",
                   label: "Powietrze",
-                  grants: [],
+                  grants: [
+                    { kind: "derivedStat", stat: "criticalChance", amount: 2 },
+                  ],
                 },
                 {
                   id: "ogien",

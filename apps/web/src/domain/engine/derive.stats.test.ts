@@ -50,9 +50,9 @@ describe("handbook numeric grants, one per kind", () => {
       stats("pathOption:mag:technomag:1:podreczny_warsztat").resourceMax
         .preparationPoints,
     ).toEqual(one(1));
-    expect(
-      stats("talent:wojownik:5:krzykacz").resourceMax.classResource,
-    ).toEqual(one(1));
+    expect(stats("talent:wojownik:5:krzykacz").resourceMax.triumph).toEqual(
+      one(1),
+    );
   });
   it("speed, points, armor", () => {
     expect(stats("talent:kaplan:15:pospiech_ku_dobremu").speed).toEqual(one(3));

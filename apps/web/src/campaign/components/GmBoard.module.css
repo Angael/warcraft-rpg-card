@@ -1,0 +1,169 @@
+/* Rows are cards of the same paper on the table and on the dark screen, so a card never changes its colours on the way.
+ * Rows of one list have the same gap everywhere, also around an empty list. The gap is a margin of the item, not of
+ * the list: rows are measured by their layout places. */
+.board {
+  --gap: 6px;
+  margin-top: calc(-1 * var(--gap));
+}
+.table {
+  container: order / inline-size;
+}
+/* A wide screen: what else lies on the table stands beside the order, in sight while the rows scroll. */
+@media (min-width: 1280px) {
+  .board:has(.tableEnd) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .board .tail {
+    position: sticky;
+    top: calc(var(--app-sticky-top, 80px) + 88px + 16px);
+    margin-top: var(--gap);
+  }
+}
+
+.lane {
+  position: relative;
+}
+.list {
+  position: relative;
+  display: flow-root;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  margin-top: var(--gap);
+}
+.list,
+.copy {
+  /* Opaque: the same card over the page and over the dark board. */
+  --bg-inset-2: var(--bg-field);
+}
+
+.handle {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  border-radius: var(--r-md) 0 0 var(--r-md);
+  color: var(--text-faint);
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+/* The copy in the air is inert, so it has no :hover: its handle looks held until it lands. */
+.handle:hover,
+.copy[data-lifted] .handle {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+/* ---------- While a row is held (rowDrag) ---------- */
+.list[data-sorting] > .item,
+.tail[data-sorting] {
+  transition: transform 200ms var(--ease-out);
+}
+/* Its own element keeps the place in the layout, and the focus. */
+.item[data-held] {
+  opacity: 0;
+}
+/* Where it lands. */
+.slot {
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--text) 11%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.slot[data-shown] {
+  opacity: 1;
+  transition: opacity 120ms var(--ease-out);
+}
+
+/* The card in the air: moved on the compositor, laid out on its own. */
+.copy {
+  --gap: 6px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  container: order / inline-size;
+  contain: layout style;
+  border-radius: var(--r-md);
+  pointer-events: none;
+  will-change: transform;
+}
+.copy > li {
+  margin: 0;
+  list-style: none;
+}
+.copy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 18px 32px -10px rgba(20, 14, 8, 0.5), 0 3px 8px
+    rgba(20, 14, 8, 0.22);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.copy[data-lifted]::before {
+  opacity: 1;
+}
+.copy[data-landing]::before {
+  opacity: 0;
+}
+.copy[data-lifted]:not([data-landing]) {
+  transition: width 200ms var(--ease-out);
+}
+.copy[data-keyed]:not([data-landing]) {
+  transition: width 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+/* Over the page while a row is held: one cursor, and nothing below reacts to the pointer. */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  cursor: grabbing;
+}
+
+/* What else lies on the table, under the order. */
+@media (max-width: 1279px) {
+  .tableEnd:not(:empty) {
+    padding-top: 40px;
+  }
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 12px;
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: var(--text-muted);
+}
+/* The place for the held row is shown there. */
+[data-target="screen"] .empty {
+  visibility: hidden;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list[data-sorting] > .item,
+  .tail[data-sorting],
+  .copy.copy.copy,
+  .copy::before {
+    transition: none;
+  }
+}

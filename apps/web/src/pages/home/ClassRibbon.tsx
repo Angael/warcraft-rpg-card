@@ -35,7 +35,7 @@ export function ClassRibbon({ activeClassId }: { activeClassId?: string }) {
                 alt=""
                 width={250}
                 height={250}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
               <span className={s.name}>{WOW_CLASS_NAMES_BY_ID[id]}</span>

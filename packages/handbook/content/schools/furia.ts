@@ -73,6 +73,14 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "maxLoad",
+          amount: 0,
+          per: { of: "STR", every: 40, times: 4, max: 4 },
+        },
+      ],
     },
     {
       id: "ability:furia:podwojna_satysfakcja",
@@ -232,6 +240,10 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 3,
+      grants: [
+        { kind: "movement", movement: 1, charge: 1, run: 2 },
+        { kind: "speed", amount: 3 },
+      ],
     },
     {
       id: "ability:furia:uscisk_giganta",

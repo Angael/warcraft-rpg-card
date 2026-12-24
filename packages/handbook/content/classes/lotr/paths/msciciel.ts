@@ -255,6 +255,15 @@ const data: PathFile = {
           text: "za każde 3% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]], twoje Maksymalne [[Życie|keyword:zycie]] rośnie o 1 [wzrost w trakcie walki nie wpływa na wartość obecną]. Dodatkowo zwiększa PER o 4.",
           classPathId: "classPath:lotr:msciciel",
           level: 3,
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 0,
+              per: { of: "criticalChance", every: 3 },
+            },
+            { kind: "characteristic", stat: "PER", amount: 4 },
+          ],
         },
       ],
     },
