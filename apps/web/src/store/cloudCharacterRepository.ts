@@ -121,11 +121,21 @@ export const saveCharacter = async (
   ownerId?: string | null,
 ): Promise<SaveResult> => {
   try {
+    const json = JSON.stringify(envelope);
+    const headers = new Headers({ "Content-Type": "application/json" });
+    let body: BodyInit = json;
+    if (typeof CompressionStream !== "undefined") {
+      const compressed = new Blob([json])
+        .stream()
+        .pipeThrough(new CompressionStream("gzip"));
+      body = await new Response(compressed).arrayBuffer();
+      headers.set("Content-Encoding", "gzip");
+    }
     const res = await fetch(charUrl(slug, ownerId), {
       method: "PUT",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(envelope),
+      headers,
+      body,
     });
     if (res.status === 409) return "outdated";
     return res.ok ? "saved" : "failed";
