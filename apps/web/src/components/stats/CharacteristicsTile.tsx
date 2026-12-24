@@ -8,7 +8,7 @@
  * (PartySheetDialog).
  */
 import { deriveCharacter, sourceLabel } from "@/domain/engine/characterDerived";
-import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { CHARACTERISTIC_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -35,18 +35,6 @@ import ed from "./statEditor.module.css";
 
 const UPGRADE_STEP = 5;
 const UPGRADES = CHARACTERISTIC_UPGRADE_COSTS.length;
-
-const TOOLTIPS: Record<Characteristic, string> = {
-  WS: GAME_TOOLTIPS.ws,
-  BS: GAME_TOOLTIPS.bs,
-  STR: GAME_TOOLTIPS.str,
-  AGY: GAME_TOOLTIPS.agy,
-  STA: GAME_TOOLTIPS.sta,
-  INT: GAME_TOOLTIPS.int,
-  SPT: GAME_TOOLTIPS.spt,
-  PER: GAME_TOOLTIPS.per,
-  CHA: GAME_TOOLTIPS.cha,
-};
 
 const signed = (value: number) =>
   value < 0 ? `−${Math.abs(value)}` : `+${value}`;
@@ -230,7 +218,7 @@ export function CharacteristicsTile() {
               title={
                 <>
                   {CHARACTERISTIC_NAMES[stat]}
-                  <Tooltip content={TOOLTIPS[stat]}>
+                  <Tooltip content={CHARACTERISTIC_TOOLTIPS[stat]}>
                     <PlainButton
                       className={ed.info}
                       aria-label={`Opis ${stat}`}

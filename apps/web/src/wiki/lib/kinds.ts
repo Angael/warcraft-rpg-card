@@ -4,6 +4,7 @@
  * Use in: hub, wiki pages, quick find, any link into the wiki.
  * Keep out: anything that imports handbook data or React.
  */
+import { plural } from "@/lib/plural";
 import type { EntryKind } from "@wrpg/handbook";
 
 export const WIKI_ROOT = "/wiki";
@@ -139,20 +140,12 @@ const KIND_FORMS: Record<EntryKind, [string, string, string]> = {
   supplement: ["dodatek", "dodatki", "dodatków"],
 };
 
-/** Polish plural form index for n: 0 → one, 1 → few (2–4, not 12–14), 2 → many. */
-export function pluralIndex(n: number): 0 | 1 | 2 {
-  if (n === 1) return 0;
-  const d = n % 10;
-  const dd = n % 100;
-  return d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? 1 : 2;
-}
-
-export const plural = (n: number, forms: [string, string, string]) =>
-  `${n} ${forms[pluralIndex(n)]}`;
+export const countOf = (n: number, forms: [string, string, string]) =>
+  `${n} ${plural(n, ...forms)}`;
 
 /** "12 poziomów", "1 pochodzenie", "3 zdolności". */
 export const countLabel = (kind: EntryKind, n: number) =>
-  plural(n, KIND_FORMS[kind]);
+  countOf(n, KIND_FORMS[kind]);
 
 /** True when `href` (from entryHref) leads to the page at `pathname` with no in-page anchor, i.e. a no-op link. */
 export function isSamePageHref(href: string, pathname: string): boolean {

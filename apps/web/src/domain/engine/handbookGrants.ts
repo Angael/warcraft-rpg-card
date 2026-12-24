@@ -63,18 +63,6 @@ export const handbookChoiceOptions = (
       grant.kind === "choice" && grant.id === choiceId,
   )?.options;
 
-/** The option of a choice whose grants give `abilityId` (class starter ability picks). */
-export const choiceOptionGivingAbility = (
-  entryId: string,
-  choiceId: string,
-  abilityId: string,
-): string | undefined =>
-  handbookChoiceOptions(entryId, choiceId)?.find((option) =>
-    option.grants.some(
-      (grant) => grant.kind === "ability" && grant.abilityId === abilityId,
-    ),
-  )?.id;
-
 /** An entry the character has, and the breakdown source its grants show under. */
 export interface GrantedEntry {
   sourceId: string;

@@ -4,6 +4,7 @@
  * Keep out: persistence concerns and UI state.
  */
 import { compileFormula, compileStat, tableRow } from "@/lib/handbookRules";
+import { signed } from "@/lib/signed";
 import { WOW_CLASS_NAMES_BY_ID } from "@/lib/wowReferenceData";
 import type { ClassId, Size } from "@/types/enums";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
@@ -252,8 +253,6 @@ export interface WeaponHitCalculation {
   isStandard: boolean;
 }
 
-const signedHit = (value: number) => (value >= 0 ? `+${value}` : String(value));
-
 const hitParts = (
   characteristic: string,
   characteristicValue: number,
@@ -264,10 +263,10 @@ const hitParts = (
   { label: `Cecha ${characteristic}`, value: String(characteristicValue) },
   {
     label: `${skillName} (ranga ${skillRank})`,
-    value: signedHit(skillRank * 10),
+    value: signed(skillRank * 10),
   },
   ...(hitModifier !== 0
-    ? [{ label: "Modyfikator", value: signedHit(hitModifier) }]
+    ? [{ label: "Modyfikator", value: signed(hitModifier) }]
     : []),
 ];
 
@@ -382,14 +381,6 @@ export const calculateUM = (
   equipment: number,
 ): number => {
   return roundDown(baseBUM + smRank * 10 + equipment);
-};
-
-/**
- * Calculate attribute modifier (standard d20 style)
- * Used for various checks
- */
-export const calculateAttributeModifier = (value: number): number => {
-  return roundDown((value - 10) / 2);
 };
 
 /**

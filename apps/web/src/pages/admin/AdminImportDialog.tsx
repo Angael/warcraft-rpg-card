@@ -6,6 +6,7 @@
  * Keep out: file reading and HTTP (the caller passes `onImport`).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
+import { plural } from "@/lib/plural";
 import type { AdminImportResult } from "@/store/cloudCharacterRepository";
 import {
   Button,
@@ -40,13 +41,8 @@ export type AdminImportDialogProps = {
 };
 
 /** "1 postać", "3 postacie", "5 postaci". */
-const characters = (n: number) => {
-  const tens = n % 100;
-  if (n === 1) return `${n} postać`;
-  if (n % 10 >= 2 && n % 10 <= 4 && (tens < 12 || tens > 14))
-    return `${n} postacie`;
-  return `${n} postaci`;
-};
+const characters = (n: number) =>
+  `${n} ${plural(n, "postać", "postacie", "postaci")}`;
 
 const formatDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString("pl-PL") : null;

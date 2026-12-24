@@ -10,6 +10,7 @@
  * Use in: the GM's table page (`compact`: a strip under the table) and the GM's notes overview. Keep out: what an edit
  * does (callers pass `onShare`, which sends a `share` NoteEdit) and what players get (`notesForPlayers`).
  */
+import { lessMotion } from "@/lib/lessMotion";
 import { Text, Title, cx } from "@/ui";
 import {
   DndContext,
@@ -30,7 +31,6 @@ import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import { createHeldMark, tellHeldMark } from "../../components/heldMark";
-import { lessMotion } from "../../components/rowMotion";
 import { HandoutGallery } from "./HandoutGallery";
 import panel from "./MaterialsPanel.module.css";
 import s from "./TableBoard.module.css";

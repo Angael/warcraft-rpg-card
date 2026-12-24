@@ -174,10 +174,6 @@
   white-space: nowrap;
 }
 
-.combat {
-  flex-shrink: 0;
-}
-
 .loading {
   position: absolute;
   inset: 0;

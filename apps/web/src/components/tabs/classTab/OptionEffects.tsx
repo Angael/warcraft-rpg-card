@@ -8,16 +8,9 @@
  */
 import { AbilityCard } from "@/components/abilities/AbilityCard";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
-import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
-import { MarkerList, Text, Tooltip } from "@/ui";
+import { MarkerList, Tooltip } from "@/ui";
 import s from "./OptionEffects.module.css";
 import { grantSummaries, talentAlternativeSummaries } from "./grantSummary";
-
-export const statLabel = (stat: string, bonus: number): string => {
-  const sign = bonus >= 0 ? "+" : "";
-  const displayName = CHARACTERISTIC_NAMES[stat as Characteristic] ?? stat;
-  return `${stat} (${displayName}) ${sign}${bonus}`;
-};
 
 /** An ability as the sheet's own card (stats with this character's numbers, or its quest) on hover. */
 export const AbilityTooltip = ({
@@ -41,28 +34,6 @@ export const AbilityTooltip = ({
   >
     {children}
   </Tooltip>
-);
-
-/** A starting ability (race, origin, class) as a dotted name with its text on hover. */
-export const AbilityHoverCard = ({
-  ability,
-}: {
-  ability: { id: string; name: string };
-}) => (
-  <AbilityTooltip abilityId={ability.id}>
-    <Text
-      size="xs"
-      color="muted"
-      style={{
-        textDecoration: "underline",
-        marginRight: "auto",
-        cursor: "help",
-        textDecorationStyle: "dotted",
-      }}
-    >
-      • Zdolność: {ability.name}
-    </Text>
-  </AbilityTooltip>
 );
 
 /** Effects of a path option or talent as a marker list; nothing when it has no grant data. */

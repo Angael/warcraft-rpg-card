@@ -8,7 +8,7 @@ import {
   type BaseCharacteristics,
   swapCharacteristics,
 } from "@/domain/character/creation";
-import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { CHARACTERISTIC_TOOLTIPS } from "@/lib/gameTooltips";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
@@ -18,18 +18,6 @@ import { Button, Group, PlainButton, Stack, Text, Tooltip } from "@/ui";
 import { GripVertical, RotateCcw } from "lucide-react";
 import { type PointerEvent, useRef, useState } from "react";
 import s from "./CharacteristicAssigner.module.css";
-
-const TOOLTIPS: Record<Characteristic, string> = {
-  WS: GAME_TOOLTIPS.ws,
-  BS: GAME_TOOLTIPS.bs,
-  STR: GAME_TOOLTIPS.str,
-  AGY: GAME_TOOLTIPS.agy,
-  STA: GAME_TOOLTIPS.sta,
-  INT: GAME_TOOLTIPS.int,
-  SPT: GAME_TOOLTIPS.spt,
-  PER: GAME_TOOLTIPS.per,
-  CHA: GAME_TOOLTIPS.cha,
-};
 
 /** Pointer travel (px) that turns a press into a drag. */
 const DRAG_THRESHOLD = 5;
@@ -152,7 +140,7 @@ export function CharacteristicAssigner({
               className={s.tile}
               data-over={(drag?.over === c && !dragging) || undefined}
             >
-              <Tooltip label={TOOLTIPS[c]} width={460}>
+              <Tooltip label={CHARACTERISTIC_TOOLTIPS[c]} width={460}>
                 <div className={s.name}>
                   <Text weight="bold">{c}</Text>
                   <Text size="xs" color="muted">

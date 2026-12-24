@@ -252,6 +252,20 @@ export const editNotes = (campaignId: string, edit: NoteEdit) => {
   void send(campaignId);
 };
 
+/** Shows a note to the players or hides it; `drawing` does the same for what the GM drew on it. */
+export const shareNote = (
+  campaignId: string,
+  id: string,
+  shared: boolean,
+  drawing?: boolean,
+) =>
+  editNotes(campaignId, {
+    type: "share",
+    id,
+    shared,
+    ...(drawing === undefined ? {} : { drawing }),
+  });
+
 /* ---------- files ---------- */
 
 let queue: Promise<unknown> = Promise.resolve();

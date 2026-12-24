@@ -6,6 +6,7 @@
  * Use in: ExperiencePanel (store + modals). Keep out: store access, XP maths, modals.
  */
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { plural } from "@/lib/plural";
 import { Button, IconButton, PlainButton, Tooltip, UiTile } from "@/ui";
 import {
   ArrowRight,
@@ -37,14 +38,6 @@ export type ExperienceSummaryProps = {
   onOpenPuDetails: () => void;
   onOpenClassTab: () => void;
 };
-
-/** Polish noun form for a count: 1 → one, 2–4 (not 12–14) → few, else many. */
-function plural(n: number, one: string, few: string, many: string) {
-  if (n === 1) return one;
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  return mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? few : many;
-}
 
 const formatXP = (xp: number) => String(Number(xp.toFixed(2)));
 
