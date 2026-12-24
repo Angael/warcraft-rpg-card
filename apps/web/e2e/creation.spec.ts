@@ -13,7 +13,7 @@ const character = {
   abilities: ["Kraina Bogów"],
 };
 
-test(`creates ${character.race} · ${character.characterClass} · ${character.path}`, async ({
+test(`creates ${character.race} · ${character.characterClass} · ${character.path} @phone`, async ({
   page,
 }) => {
   await page.addInitScript(() => {

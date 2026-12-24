@@ -71,17 +71,16 @@ async function openPicture(gm: Page) {
 
 test("a scale is added to any picture with one arrow, and lines then show distances", async ({
   campaign: { gm, player },
-}, testInfo) => {
-  const at = testInfo.project.name;
+}) => {
   const picture = await openPicture(gm);
   const before = await boxOf(picture);
-  await shot(gm, `${at}-1-picture`);
+  await shot(gm, "1-picture");
 
   // One click: what to do is said on the picture, and the arrow can be drawn at once.
   await button(gm, "Dodaj skalę").click();
   await expect(gm.getByText("Narysuj strzałkę")).toBeVisible();
   await gm.waitForTimeout(SHOTS ? 300 : 0);
-  await shot(gm, `${at}-2-scale-guide`);
+  await shot(gm, "2-scale-guide");
   await drag(gm, picture, [0.25, 0.4], [0.75, 0.4]);
   const length = gm.getByRole("textbox", { name: "Długość w rzeczywistości" });
   await expect(length).toBeFocused();
@@ -89,7 +88,7 @@ test("a scale is added to any picture with one arrow, and lines then show distan
   const ask = await boxOf(gm.getByRole("form", { name: "Długość strzałki" }));
   expect(ask.y - (before.y + before.height * 0.4)).toBeLessThan(40);
   await gm.keyboard.type("100");
-  await shot(gm, `${at}-3-scale-length`);
+  await shot(gm, "3-scale-length");
   await gm.keyboard.press("Enter");
   await expect(
     gm.getByRole("button", { name: "Skala", exact: true }),
@@ -113,7 +112,7 @@ test("a scale is added to any picture with one arrow, and lines then show distan
   const field = gm.getByRole("textbox", { name: "Napis" });
   await expect(field).toBeFocused();
   await gm.keyboard.type("Wrak");
-  await shot(gm, `${at}-4-label`);
+  await shot(gm, "4-label");
   const typed = await placeOn(picture, field);
   await gm.keyboard.press("Enter");
   const label = gm.locator("svg text", { hasText: "Wrak" });
@@ -123,7 +122,7 @@ test("a scale is added to any picture with one arrow, and lines then show distan
     Math.abs(typed.y + typed.height / 2 - written.y - written.height / 2),
   ).toBeLessThan(0.012);
   await expect(shapes(gm)).toHaveCount(2);
-  await shot(gm, `${at}-5-drawn`);
+  await shot(gm, "5-drawn");
 
   // Drawing on, off, saved: the picture and what is on it stay where they are.
   const placed = await placeOn(picture, label);
@@ -149,7 +148,7 @@ test("a scale is added to any picture with one arrow, and lines then show distan
     placed,
   );
   await expect(button(viewer, "Rysuj")).toHaveCount(0);
-  await shot(player, `${at}-6-player`);
+  await shot(player, "6-player");
 
   // Live, without and with the drawing.
   await button(gm, "Rysuj").click();
@@ -169,7 +168,7 @@ test("a scale is added to any picture with one arrow, and lines then show distan
   const preview = button(player, MAP_TITLE);
   await expect(shapes(preview)).toHaveCount(3);
   await expect(preview.locator("svg text", { hasText: "Wrak" })).toBeVisible();
-  await shot(player, `${at}-gallery`);
+  await shot(player, "gallery");
   await button(gm, "Więcej").click();
   await gm.getByRole("menuitem", { name: "Pokazuj bez rysunków" }).click();
   await expect(shapes(preview)).toHaveCount(0);
@@ -177,7 +176,7 @@ test("a scale is added to any picture with one arrow, and lines then show distan
   // The scale's settings and taking it away.
   await gm.getByRole("button", { name: "Skala", exact: true }).click();
   await gm.getByRole("textbox", { name: /dzień podróży/ }).fill("50");
-  await shot(gm, `${at}-7-scale-settings`);
+  await shot(gm, "7-scale-settings");
   await button(gm, "Usuń skalę").click();
   await expect(button(gm, "Dodaj skalę")).toBeVisible();
   await expect(gm.locator("svg text")).toHaveText(["Wrak"]);
@@ -245,10 +244,9 @@ test("strokes are whole: off the edge, from beside it, fast and long", async ({
   await expect(all).toHaveCount(4);
 });
 
-test("a finger draws and two fingers zoom while drawing is on", async ({
+test("a finger draws and two fingers zoom while drawing is on @phone-only", async ({
   campaign: { gm },
-}, testInfo) => {
-  test.skip(testInfo.project.name !== "phone", "fingers");
+}) => {
   const picture = await openPicture(gm);
   await button(gm, "Rysuj").click();
   const box = await boxOf(picture);
@@ -286,7 +284,7 @@ test("a finger draws and two fingers zoom while drawing is on", async ({
 
 test("the GM draws full screen with the same tools", async ({
   campaign: { gm },
-}, testInfo) => {
+}) => {
   await openPicture(gm);
   await button(gm, "Pełny ekran").click();
   const viewer = gm.getByRole("dialog", { name: MAP_TITLE });
@@ -308,7 +306,7 @@ test("the GM draws full screen with the same tools", async ({
   const label = await placeOn(picture, viewer.locator("svg text"));
   expect(label.x + label.width).toBeLessThan(1.01);
   expect(label.x + label.width).toBeGreaterThan(0.95);
-  await shot(gm, `${testInfo.project.name}-8-fullscreen`);
+  await shot(gm, "8-fullscreen");
 
   // Beside the picture while drawing: the viewer stays. Esc puts the pen down first, then closes.
   await gm.mouse.click(before.x + before.width / 2, before.y - 90);
