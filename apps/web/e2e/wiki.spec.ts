@@ -5,18 +5,16 @@ const entry = (id: string) => `/wiki/wpis/${encodeURIComponent(id)}`;
 
 test("a path-level URL preserves its anchor after loading", async ({
   page,
-  isMobile,
 }) => {
   await page.goto(entry("pathLevel:wojownik:rycerz:4"));
   await expect(
     page.getByRole("heading", { name: "Rycerz", exact: true }),
   ).toBeVisible();
   await expect(page.locator("#poziom-4")).toBeInViewport();
-  if (!isMobile) await expect(page).toHaveURL(/#poziom-4$/);
+  await expect(page).toHaveURL(/#poziom-4$/);
 });
 
-test("hovering a home link opens its preview", async ({ page, isMobile }) => {
-  test.skip(isMobile, "Touch navigation does not open hover previews.");
+test("hovering a home link opens its preview", async ({ page }) => {
   await page.goto("/wiki");
   await page.getByRole("link", { name: "Gnomy", exact: true }).hover();
   await expect(
@@ -29,7 +27,6 @@ test("hovering a home link opens its preview", async ({ page, isMobile }) => {
 
 test("Quick Find reveals the selected creature in the sidebar", async ({
   page,
-  isMobile,
 }) => {
   const name = "Wielki Małpiszon";
   await page.goto("/wiki");
@@ -41,9 +38,7 @@ test("Quick Find reveals the selected creature in the sidebar", async ({
   await expect(
     page.getByRole("heading", { name, exact: true }).first(),
   ).toBeVisible();
-  if (!isMobile) {
-    const selected = page.getByRole("listbox").locator('[aria-current="page"]');
-    await expect(selected).toContainText(name);
-    await expect(selected).toBeInViewport({ ratio: 1 });
-  }
+  const selected = page.getByRole("listbox").locator('[aria-current="page"]');
+  await expect(selected).toContainText(name);
+  await expect(selected).toBeInViewport({ ratio: 1 });
 });

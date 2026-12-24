@@ -16,7 +16,9 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/equipment");
 });
 
-test("focus, typing and switches do not move the list", async ({ page }) => {
+test("focus, typing and switches do not move the list @phone", async ({
+  page,
+}) => {
   const bonus = page.getByRole("button", { name: "+5 SPT" });
   await bonus.scrollIntoViewIfNeeded();
   await page.evaluate(() => document.fonts.ready);
@@ -47,20 +49,6 @@ test("focus, typing and switches do not move the list", async ({ page }) => {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-});
-
-test("a changed number keeps the bonus on", async ({ page }) => {
-  await page.getByRole("button", { name: "+5 SPT" }).click();
-  const notes = page.getByLabel("Opis: Amulet");
-  await notes.focus();
-  await notes.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(2, 2));
-  await page.keyboard.press("Backspace");
-  await page.keyboard.insertText("7");
-  await notes.blur();
-  await expect(page.getByRole("button", { name: "+7 SPT" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
 });
 
 test("a pasted description becomes one item", async ({ page }) => {

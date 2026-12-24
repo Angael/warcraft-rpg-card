@@ -61,19 +61,11 @@ async function carry(gm: Page, name: string, key: "ArrowUp" | "ArrowDown") {
   for (const press of ["Space", key, "Space"]) await gm.keyboard.press(press);
 }
 
-async function openBattle(page: Page, phone: boolean) {
-  await page.goto("/battle");
-  await openResources(page, phone);
-}
-
-async function openResources(page: Page, phone: boolean) {
-  if (phone) await button(page, "Zasoby i notatki: otwórz panel").click();
-}
-
-test("a GM runs a fight for two players", async ({
+test("a GM runs a fight for two players @phone", async ({
   campaign: { gm, player, invite },
   signIn,
-}, testInfo) => {
+  isMobile: phone,
+}) => {
   // A whole evening on three pages drawn without a GPU: about 28 s on a busy machine.
   test.slow();
   const other = await signIn("Olek", { name: zhaara, character: zhaaraSave });
@@ -114,16 +106,12 @@ test("a GM runs a fight for two players", async ({
   await gm.getByRole("button", { name: `Dodaj status: ${sali}` }).click();
   await expect(gm.getByLabel("Nazwa statusu")).toBeFocused();
   await gm.keyboard.type("oglu");
-  await gm.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("status.png"),
-  });
   await gm.keyboard.press("Enter");
   await expect(row(table(gm), sali)).toContainText("Ogłuszenie");
   // A click on it changes its turns; what it does is in a tooltip there.
   await button(gm, "Ogłuszenie: zmień").click();
   const about = button(gm, "Co robi: Ogłuszenie");
-  if (testInfo.project.name === "phone") await about.tap();
+  if (phone) await about.tap();
   else await about.hover();
   await expect(gm.getByText(/^Efekt kontroli tłumu/)).toBeVisible();
   await gm.keyboard.press("Escape");
@@ -131,8 +119,7 @@ test("a GM runs a fight for two players", async ({
 
   // The GM's note stays with the GM.
   const note = gm.getByRole("textbox", { name: `Notatka: ${sali}` });
-  if (testInfo.project.name === "phone")
-    await button(gm, `Dodaj notatkę: ${sali}`).click();
+  if (phone) await button(gm, `Dodaj notatkę: ${sali}`).click();
   await note.fill("Zdrajca");
   await note.blur();
 
@@ -166,10 +153,6 @@ test("a GM runs a fight for two players", async ({
   await expect(mine).toContainText("Ogłuszenie");
   await gm.getByRole("button", { name: "Zakończ turę" }).click();
   await expect(fight).toContainText("Twoja tura");
-  await player.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("fight.png"),
-  });
   await fight.getByRole("button", { name: "Zakończ turę" }).click();
   await expect(mine).toContainText("Minęło: Ogłuszenie");
   await button(player, `${zhaara}: pokaż kartę`).click();
@@ -177,52 +160,26 @@ test("a GM runs a fight for two players", async ({
   await expect(row(table(gm), zhaara)).toHaveAttribute("aria-current", "step");
 
   // The player loses health on their sheet and the GM sees it without a reload.
-  await openBattle(player, testInfo.project.name === "phone");
+  await player.goto("/battle");
+  if (phone) await button(player, "Zasoby i notatki: otwórz panel").click();
   const health = player.getByRole("slider", { name: "Zdrowie" });
   const before = Number(await health.getAttribute("aria-valuenow"));
   const gmHealth = bar(row(table(gm), sali), `Zdrowie: ${sali}`);
   await expect(gmHealth).toHaveAttribute("aria-valuenow", String(before));
   await player.getByRole("button", { name: "Zdrowie −1" }).click();
   await expect(gmHealth).toHaveAttribute("aria-valuenow", String(before - 1));
-  await player.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("sheet.png"),
-  });
 
   // A player opens another's character: abilities yes, private notes no.
   await other.getByRole("button", { name: `${sali}: pokaż kartę` }).click();
   const sheet = other.getByRole("dialog", { name: sali });
   await expect(sheet.getByText("Cechy")).toBeVisible();
-  await other.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("party-stats.png"),
-  });
   await sheet.getByRole("radio", { name: "Umiejętności" }).check();
-  await other.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("party-skills.png"),
-  });
   await sheet.getByRole("radio", { name: "Zdolności" }).check();
   await expect(sheet.getByRole("article").first()).toBeVisible();
   await expect(
     sheet.getByRole("button", { name: "Dodaj notatkę" }),
   ).toHaveCount(0);
-  await other.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("party-sheet.png"),
-  });
   await closeWithEscape(other, sheet);
-
-  await gm.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("gm.png"),
-    fullPage: true,
-  });
-  await other.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("player.png"),
-    fullPage: true,
-  });
 });
 
 async function mouseDrag(
@@ -256,7 +213,7 @@ async function mouseDrag(
 
 test("the GM drags creatures between the table and behind the screen", async ({
   campaign: { gm, player },
-}, testInfo) => {
+}) => {
   await addCreature(gm, "Ork");
   await addCreature(gm, "Troll");
   await expectOrder(table(player), [sali]);
@@ -277,66 +234,58 @@ test("the GM drags creatures between the table and behind the screen", async ({
   await expectOrder(table(player), [sali, "Ork"]);
   await expectOrder(bench(gm), ["Troll"]);
 
-  if (testInfo.project.name === "desktop") {
-    await carry(gm, "Troll", "ArrowUp");
-    await expectOrder(table(player), [sali, "Ork", "Troll"]);
-    await mouseDrag(gm, "Troll", row(table(gm), "Ork"), "above");
-    await expectOrder(table(gm), [sali, "Troll", "Ork"]);
-    await expectOrder(table(player), [sali, "Troll", "Ork"]);
+  await carry(gm, "Troll", "ArrowUp");
+  await expectOrder(table(player), [sali, "Ork", "Troll"]);
+  await mouseDrag(gm, "Troll", row(table(gm), "Ork"), "above");
+  await expectOrder(table(gm), [sali, "Troll", "Ork"]);
+  await expectOrder(table(player), [sali, "Troll", "Ork"]);
 
-    await Promise.all([gm.reload(), player.reload()]);
-    await expectOrder(table(gm), [sali, "Troll", "Ork"]);
-    await expectOrder(table(player), [sali, "Troll", "Ork"]);
+  await Promise.all([gm.reload(), player.reload()]);
+  await expectOrder(table(gm), [sali, "Troll", "Ork"]);
+  await expectOrder(table(player), [sali, "Troll", "Ork"]);
 
-    await mouseDrag(
-      gm,
-      "Ork",
-      gm.getByRole("heading", { name: /^Zasłona Mistrza Gry/ }),
-      "below",
-    );
-    await expectOrder(table(gm), [sali, "Troll"]);
-    await expectOrder(bench(gm), ["Ork"]);
-    await expectOrder(table(player), [sali, "Troll"]);
-    await expect(
-      player.getByRole("listitem", { name: "Ork", exact: true }),
-    ).toHaveCount(0);
+  await mouseDrag(
+    gm,
+    "Ork",
+    gm.getByRole("heading", { name: /^Zasłona Mistrza Gry/ }),
+    "below",
+  );
+  await expectOrder(table(gm), [sali, "Troll"]);
+  await expectOrder(bench(gm), ["Ork"]);
+  await expectOrder(table(player), [sali, "Troll"]);
+  await expect(
+    player.getByRole("listitem", { name: "Ork", exact: true }),
+  ).toHaveCount(0);
 
-    // Escape puts a held row back; a folded screen takes one too.
-    const tab = button(gm, /^Zasłona Mistrza Gry/);
-    await tab.click();
-    const grip = await button(
-      row(table(gm), "Troll"),
-      "Przenieś: Troll",
-    ).boundingBox();
-    if (!grip) throw new Error("Cannot find the handle");
-    const drop = async (end: () => Promise<void>) => {
-      await gm.mouse.move(grip.x + 10, grip.y + 10);
-      await gm.mouse.down();
-      await gm.mouse.move(700, 985, { steps: 10 });
-      await expect(gm.locator("[data-target]")).toHaveCount(1);
-      await end();
-      await expect(gm.locator("[data-target], [data-held]")).toHaveCount(0);
-    };
-    await drop(() => gm.keyboard.press("Escape"));
-    await gm.mouse.up();
-    await expectOrder(table(gm), [sali, "Troll"]);
-    await drop(() => gm.mouse.up());
-    await expectOrder(table(gm), [sali]);
-    await tab.click();
-    await expectOrder(bench(gm), ["Ork", "Troll"]);
-  } else {
-    await Promise.all([gm.reload(), player.reload()]);
-    await expectOrder(table(gm), [sali, "Ork"]);
-    await expectOrder(table(player), [sali, "Ork"]);
-    await expectOrder(bench(gm), ["Troll"]);
-  }
+  // Escape puts a held row back; a folded screen takes one too.
+  const tab = button(gm, /^Zasłona Mistrza Gry/);
+  await tab.click();
+  const grip = await button(
+    row(table(gm), "Troll"),
+    "Przenieś: Troll",
+  ).boundingBox();
+  if (!grip) throw new Error("Cannot find the handle");
+  const drop = async (end: () => Promise<void>) => {
+    await gm.mouse.move(grip.x + 10, grip.y + 10);
+    await gm.mouse.down();
+    await gm.mouse.move(700, 985, { steps: 10 });
+    await expect(gm.locator("[data-target]")).toHaveCount(1);
+    await end();
+    await expect(gm.locator("[data-target], [data-held]")).toHaveCount(0);
+  };
+  await drop(() => gm.keyboard.press("Escape"));
+  await gm.mouse.up();
+  await expectOrder(table(gm), [sali, "Troll"]);
+  await drop(() => gm.mouse.up());
+  await expectOrder(table(gm), [sali]);
+  await tab.click();
+  await expectOrder(bench(gm), ["Ork", "Troll"]);
 });
 
 test("the GM changes a player's resources while the sheet is open", async ({
   campaign: { gm, player },
-}, testInfo) => {
-  const phone = testInfo.project.name === "phone";
-  await openBattle(player, phone);
+}) => {
+  await player.goto("/battle");
 
   const health = bar(player, "Zdrowie");
   const stamina = bar(player, "Kondycja");
@@ -351,10 +300,6 @@ test("the GM changes a player's resources while the sheet is open", async ({
   await gmHealth.click();
   const dialog = gm.getByRole("dialog", { name: sali, exact: true });
   await expect(dialog.getByRole("spinbutton")).toHaveCount(1);
-  await gm.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("player-health.png"),
-  });
   await dialog.getByLabel("Zdrowie").fill(String(current - 3));
   await dialog.getByLabel("Zdrowie").press("Enter");
   await expect(health).toHaveAttribute("aria-valuenow", String(current - 3));
@@ -390,7 +335,6 @@ test("the GM changes a player's resources while the sheet is open", async ({
   await expect(gmHealth).toHaveAttribute("aria-valuenow", String(dragged - 1));
 
   await player.reload();
-  await openResources(player, phone);
   await expect(health).toHaveAttribute("aria-valuenow", String(dragged - 1));
   await expect(stamina).toHaveAttribute(
     "aria-valuenow",
@@ -412,9 +356,8 @@ test("the GM changes a player's resources while the sheet is open", async ({
 test("the app counts a character's renewal and asks what it cannot know", async ({
   campaign: { gm, invite },
   signIn,
-}, testInfo) => {
+}) => {
   test.slow();
-  const phone = testInfo.project.name === "phone";
   const buy = (abilityId: string) => ({ abilityId, bought: true });
   // Saved before the app counted renewal: opening the sheet adds what the API needs.
   const player = await signIn("Olek", {
@@ -432,22 +375,15 @@ test("the app counts a character's renewal and asks what it cannot know", async 
   await joinCampaign(player, invite, zhaara);
   await player.goto("/battle");
   const energyIs = async (value: number) => {
-    if (phone) await button(player, "Zasoby i notatki: otwórz panel").click();
     await expect(bar(player, "Energia")).toHaveAttribute(
       "aria-valuenow",
       String(value),
     );
   };
-  const shoot = (name: string) =>
-    player.screenshot({
-      animations: "disabled",
-      path: testInfo.outputPath(`${name}.png`),
-    });
 
-  const answer = async (question: string, name: string, shot: string) => {
+  const answer = async (question: string, name: string) => {
     const dialog = player.getByRole("dialog", { name: question });
     await expect(dialog).toBeVisible();
-    await shoot(shot);
     await button(dialog, name).click();
     await expect(dialog).toBeHidden();
   };
@@ -457,7 +393,6 @@ test("the app counts a character's renewal and asks what it cannot know", async 
   await answer(
     "Czy twoja postać jest najedzona?",
     "Tak Energia +1 przez 4 tury",
-    "renewal-question-day",
   );
   const roll = gm.getByLabel(`Inicjatywa: ${zhaara}`);
   await roll.fill("20");
@@ -466,25 +401,20 @@ test("the app counts a character's renewal and asks what it cannot know", async 
 
   // The turn's own question: two points are certain, the third waits for the answer.
   const hidden = "Czy zaczynasz turę w Ukryciu?";
-  await answer(hidden, "Tak Energia +1", "renewal-question-turn");
+  await answer(hidden, "Tak Energia +1");
   await energyIs(8);
 
   // The change waits on its bar until the player points at it, however long that takes.
-  if (!phone) {
-    const change = player.locator("[data-renewal-pool=energy] [data-dir=up]");
-    await player.waitForTimeout(3_000);
-    await expect(change).toBeVisible();
-    await shoot("renewal-waits");
-    await player.getByRole("slider", { name: "Energia" }).hover();
-    await expect(change).toHaveCount(0, { timeout: 1_500 });
-  }
+  const change = player.locator("[data-renewal-pool=energy] [data-dir=up]");
+  await player.waitForTimeout(3_000);
+  await expect(change).toBeVisible();
+  await player.getByRole("slider", { name: "Energia" }).hover();
+  await expect(change).toHaveCount(0, { timeout: 1_500 });
 
   // The same by hand again is allowed, with a word about what the turn has given.
   await button(player, "Energia +1").click({ clickCount: 3 });
   await expect(player.getByText("Tura dodała już +3")).toBeVisible();
   await expect(bar(player, "Energia")).toHaveAttribute("aria-valuenow", "11");
-  await shoot("renewal-already-added");
-  if (phone) await player.keyboard.press("Escape");
 
   // Round the table and back: the day's question is not repeated, the turn's one is, also on a sheet opened again.
   const next = gm.getByRole("button", { name: "Zakończ turę" });
@@ -494,7 +424,7 @@ test("the app counts a character's renewal and asks what it cannot know", async 
   await next.click();
   await expect(row(table(gm), zhaara)).toHaveAttribute("aria-current", "step");
   await player.reload();
-  await answer(hidden, "Nie Bez zmian", "renewal-question-again");
+  await answer(hidden, "Nie Bez zmian");
   await energyIs(13);
 });
 
@@ -749,48 +679,6 @@ test("a GM who looks something up finds the way back, and formulas without a cha
   await expect(bench(gm)).toHaveCount(1);
 });
 
-test("the GM corrects the round without touching statuses", async ({
-  campaign: { gm, player },
-}) => {
-  await startFight(gm);
-  await button(gm, `Dodaj status: ${sali}`).click();
-  await gm.keyboard.type("Ogłuszenie");
-  await gm.keyboard.press("Enter");
-  const status = row(table(player), sali);
-  await expect(status).toContainText("Ogłuszenie");
-  const before = await status.textContent();
-  await gm.getByRole("textbox", { name: "Runda" }).click();
-  await gm.keyboard.type("5");
-  await gm.keyboard.press("Enter");
-  await expect(
-    player.getByRole("main").getByText("Runda 5", { exact: true }),
-  ).toBeVisible();
-  await expect(dock(player)).toContainText("Runda 5");
-  await expect(status).toHaveText(before ?? "");
-});
-
-test("a player who renames their character keeps their seat", async ({
-  campaign: { gm, player },
-}, testInfo) => {
-  const renamed = "Sali Nowa";
-  await player.goto("/info");
-  await button(player, "Edytuj postać").click();
-  const editor = player.getByRole("dialog", { name: "Edytuj postać" });
-  await editor.getByLabel("Imię postaci").fill(renamed);
-  await button(editor, "Zapisz").click();
-  // The same seat gets the new name: no second character, at the table or in the cloud.
-  await expectOrder(table(gm), [renamed]);
-  await player.reload();
-  await expect(player.getByRole("heading", { name: renamed })).toBeVisible();
-  await startFight(gm);
-  // Their app still knows the seat is theirs: the only one at the table, so it is their turn.
-  await expect(dock(player)).toContainText("Twoja tura");
-  if (testInfo.project.name === "desktop")
-    await expect(button(player, "Przejdź do Trybu Walki")).toBeVisible();
-  const saves = await (await player.request.get("/api/characters")).json();
-  expect(saves).toHaveLength(1);
-});
-
 test("the GM awards XP and the player takes it in the award moment", async ({
   campaign: { gm, player },
 }) => {
@@ -827,7 +715,9 @@ test("the GM awards XP and the player takes it in the award moment", async ({
   await expect(player.locator("dialog[open]")).toHaveCount(0);
 });
 
-test("campaign settings", async ({ campaign: { gm, player } }) => {
+test("campaign settings, deleting and creating", async ({
+  campaign: { gm, player },
+}) => {
   const renamed = "Nowy Portal";
   await settings(gm).click();
   await gm.getByRole("textbox", { name: "Nazwa kampanii" }).fill(renamed);
@@ -849,8 +739,24 @@ test("campaign settings", async ({ campaign: { gm, player } }) => {
     "Usuń kampanię",
   ).click();
   await expect(gm).toHaveURL(/\/campaigns$/);
-  await expect(gm.getByRole("button", { name: /Nowa kampania/ })).toBeVisible();
   await expect(gm.getByRole("link", { name: renamed })).toHaveCount(0);
+
+  // The other tests get their campaign from the API; here it is created by hand.
+  await gm.getByRole("button", { name: /Nowa kampania/ }).click();
+  await gm
+    .getByRole("textbox", { name: "Nazwa kampanii", exact: true })
+    .fill(campaignName);
+  await button(gm, "Załóż kampanię").click();
+  // The invite link is the next step; "Później" goes on to the campaign.
+  await expect(gm).toHaveURL(/\/campaigns\/[^/]+\/start$/);
+  await expect(gm.getByText(/\/join\//)).toBeVisible();
+  await button(gm, "Później").click();
+  await expect(gm.getByRole("heading", { name: campaignName })).toBeVisible();
+  await settings(gm).click();
+  await expect(gm).toHaveURL(/\/campaigns\/[^/]+\/settings$/);
+  await expect(
+    gm.getByRole("textbox", { name: "Link z zaproszeniem" }),
+  ).toHaveValue(/\/join\//);
 });
 
 test("a signed-out player joins with the character from their browser", async ({

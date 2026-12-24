@@ -32,10 +32,7 @@ test.beforeEach(async ({ page }) => {
   await expect(picture(page)).toBeVisible();
 });
 
-test("zooms to the cursor, drags, turns and pages", async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name === "phone", "a mouse and a keyboard");
+test("zooms to the cursor, drags, turns and pages", async ({ page }) => {
   const whole = await restingBox(page);
   const at = { x: whole.x + whole.width * 0.25, y: whole.y + 60 };
   await page.mouse.move(at.x, at.y);
@@ -57,7 +54,6 @@ test("zooms to the cursor, drags, turns and pages", async ({
   await page.mouse.up();
   const dragged = await restingBox(page);
   expect(Math.round(dragged.x - close.x)).toBeGreaterThan(90);
-  await page.screenshot({ path: testInfo.outputPath("zoomed.png") });
 
   // Arrows move a zoomed picture and page a whole one.
   await page.keyboard.press("ArrowRight");
@@ -74,7 +70,6 @@ test("zooms to the cursor, drags, turns and pages", async ({
   await page.keyboard.press("ArrowRight");
   await expect(picture(page)).toHaveAccessibleName(/ilustracja 2/);
   await page.waitForTimeout(400);
-  await page.screenshot({ path: testInfo.outputPath("whole.png") });
 
   const next = await widthOf(page);
   await picture(page).dblclick();
@@ -86,8 +81,7 @@ test("zooms to the cursor, drags, turns and pages", async ({
   await expect(viewer(page)).toHaveCount(0);
 });
 
-test("pinches and swipes", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "phone", "fingers");
+test("pinches and swipes @phone-only", async ({ page }) => {
   await page.waitForTimeout(400);
   const cdp = await page.context().newCDPSession(page);
   const touch = (
@@ -110,7 +104,6 @@ test("pinches and swipes", async ({ page }, testInfo) => {
     await touch("touchMove", [200 - d, 400], [200 + d, 400]);
   await touch("touchEnd");
   await expect.poll(() => widthOf(page)).toBeGreaterThan(whole * 2);
-  await page.screenshot({ path: testInfo.outputPath("pinched.png") });
   // A finger now moves the picture instead of paging.
   await touch("touchStart", [320, 400]);
   for (let x = 300; x >= 100; x -= 25) await touch("touchMove", [x, 402]);

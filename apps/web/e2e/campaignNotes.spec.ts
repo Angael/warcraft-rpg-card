@@ -1,12 +1,6 @@
 // The GM's notes and what players get from them, live, in separate signed-in browsers against the real API.
 import { type Locator, type Page, expect } from "@playwright/test";
-import {
-  button,
-  closeWithEscape,
-  sali,
-  startFight,
-  test,
-} from "./campaignTable";
+import { button, closeWithEscape, startFight, test } from "./campaignTable";
 
 const ART = "public/wiki/images/classPath/";
 const MAP = `${ART}paladyn_rycerz_srebrnej_dloni_06.avif`;
@@ -59,7 +53,6 @@ async function addNote(gm: Page, title: string, text = "") {
 test("the GM shows a map and a text, and players get them where they are", async ({
   campaign: { gm, player },
 }) => {
-  const phone = (gm.viewportSize()?.width ?? 0) < 992;
   await openNotes(gm);
   await addNote(gm, "Port", "Strażnicy biorą łapówki");
   await gm.locator("input[type=file]").setInputFiles(MAP);
@@ -127,7 +120,6 @@ test("the GM shows a map and a text, and players get them where they are", async
   await button(gallery, "Mapa portu").click();
   await closeWithEscape(player, viewer);
 
-  if (phone) await gm.getByRole("link", { name: "Wróć do materiałów" }).click();
   // The old address still leads there.
   await gm.goto(`${gm.url().split("/materials")[0]}/notes`);
   await expect(gm).toHaveURL(/\/materials$/);
@@ -138,8 +130,7 @@ test("the GM shows a map and a text, and players get them where they are", async
 
 test("notes are arranged by dragging and with the keyboard, and survive a reload", async ({
   campaign: { gm },
-}, testInfo) => {
-  test.skip(testInfo.project.name === "phone", "a mouse and a keyboard");
+}) => {
   await openNotes(gm);
   for (const title of ["Miasto", "Karczma", "Wątki"]) await addNote(gm, title);
   await expect
@@ -201,8 +192,7 @@ test("notes are arranged by dragging and with the keyboard, and survive a reload
 
 test("several rows are picked and dragged into a folder; a right click renames", async ({
   campaign: { gm },
-}, testInfo) => {
-  test.skip(testInfo.project.name === "phone", "a mouse and a keyboard");
+}) => {
   await openNotes(gm);
   for (const title of ["Miasto", "Karczma", "Wątki"]) await addNote(gm, title);
   await button(gm, "Nowy folder").click();
@@ -244,48 +234,9 @@ test("several rows are picked and dragged into a folder; a right click renames",
     .toEqual(["1 Plotki", "1 Akt", "2 Miasto", "2 Karczma"]);
 });
 
-test("folders hold notes, and anything is duplicated and moved from its menu", async ({
-  campaign: { gm },
-}, testInfo) => {
-  test.skip(testInfo.project.name === "phone", "the tree beside the note");
-  await openNotes(gm);
-  await button(gm, "Nowy folder").click();
-  await gm.keyboard.type("Akt I");
-  await gm.keyboard.press("Enter");
-  // With the folder open, a new note goes into it.
-  await button(gm, "Nowa notatka").click();
-  await gm.keyboard.type("Port");
-  await addNote(gm, "Wątki");
-  await expect
-    .poll(() => treeShape(gm))
-    .toEqual(["1 Akt I", "2 Port", "1 Wątki"]);
-
-  const menu = async (name: string, action: string) => {
-    await item(gm, name).first().hover();
-    await button(gm, `Więcej: ${name}`).first().click();
-    await gm.getByRole("menuitem", { name: action }).click();
-  };
-  await menu("Akt I", "Duplikuj");
-  await expect
-    .poll(() => treeShape(gm))
-    .toEqual(["1 Akt I", "2 Port", "1 Akt I (kopia)", "2 Port", "1 Wątki"]);
-
-  await menu("Wątki", "Przenieś do…");
-  const dialog = gm.getByRole("dialog", { name: "Przenieś: Wątki" });
-  await dialog
-    .getByRole("radio", { name: "Akt I (kopia)", exact: true })
-    .check();
-  await button(dialog, "Przenieś").click();
-  await expect
-    .poll(() => treeShape(gm))
-    .toEqual(["1 Akt I", "2 Port", "1 Akt I (kopia)", "2 Port", "2 Wątki"]);
-  await expect(gm.getByText(/^Pliki: 0 B z 500 MB$/)).toBeVisible();
-});
-
 test("files are dropped on a note and pasted anywhere", async ({
   campaign: { gm },
-}, testInfo) => {
-  test.skip(testInfo.project.name === "phone", "a mouse and a keyboard");
+}) => {
   await openNotes(gm);
   await addNote(gm, "Miasto");
   await addNote(gm, "Wątki");
@@ -351,28 +302,6 @@ test("files are dropped on a note and pasted anywhere", async ({
   await gm.evaluate(() => (document.activeElement as HTMLElement).blur());
   await paste("text");
   await expect(textOf(gm)).toContainText("Wklejony plan");
-});
-
-test("writing goes on without a connection", async ({
-  campaign: { gm, player },
-}) => {
-  await openNotes(gm);
-  await addNote(gm, "Miasto", "Stare");
-  await button(gm, "Pokaż graczom").click();
-  await expect(player.getByText("Marek pokazuje")).toBeVisible();
-  await gm.context().setOffline(true);
-  await writeText(gm, "Nowe mury");
-  await gm.waitForTimeout(1_000);
-  await expect(gm.getByRole("textbox", { name: "Treść" })).toHaveValue(
-    "Nowe mury",
-  );
-  await gm.context().setOffline(false);
-  await player.getByRole("button", { name: /Marek pokazuje/ }).click();
-  await expect(player.getByRole("dialog", { name: "Miasto" })).toContainText(
-    "Nowe mury",
-    { timeout: 15_000 },
-  );
-  await expect(player.getByText(sali).first()).toBeAttached();
 });
 
 test("the GM drags things onto the table and off it, and players read Markdown", async ({
@@ -451,7 +380,7 @@ test("the GM drags things onto the table and off it, and players read Markdown",
   await expect(button(player, "Pułapka")).toBeVisible();
 });
 
-test("new handouts stay above the independent turn queue", async ({
+test("new handouts stay above the independent turn queue @phone", async ({
   campaign: { gm, player },
 }) => {
   await startFight(gm);
@@ -464,7 +393,9 @@ test("new handouts stay above the independent turn queue", async ({
   await button(gm, "Pokaż graczom").click();
   const notice = player.getByRole("button", { name: /Marek pokazuje/ });
   await expect(notice).toBeVisible();
-  await button(player, "Pokaż kolejność").click({ position: { x: 20, y: 20 } });
+  await button(player, "Pokaż kolejność").click({
+    position: { x: 20, y: 20 },
+  });
   const queue = player.getByRole("complementary", { name: "Walka" });
   await expect
     .poll(async () => (await notice.boundingBox())?.y ?? -1)

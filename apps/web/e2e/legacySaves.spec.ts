@@ -1,4 +1,4 @@
-// A v1 save loads the lazy migration chunk once and not again after the upgrade. Every save shape: src/domain/save/legacy*.flow.test.tsx.
+// A v1 save loads the lazy migration chunk once and not again after the upgrade. Every save shape: the golden and migration tests in src/domain/save.
 import sali from "../src/domain/character/__fixtures__/v1-saves/sali.json" with {
   type: "json",
 };
