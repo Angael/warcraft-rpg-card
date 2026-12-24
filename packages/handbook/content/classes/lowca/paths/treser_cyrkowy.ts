@@ -129,7 +129,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Mistrzostwo Żonglowania",
           page: 88,
-          text: "szansa na sukces „Kuglarstwa” w celu żonglowania wzrasta o +10, a pewna porażka zachodzi dopiero na rzutach w przedziale 95-100. Możesz poświęcić 0,5 tury, by wyjąć ze swojego ekwipunku do 5 przedmiotów i zacząć nimi żonglować. W kolejnych turach możesz rzucić tymi przedmiotami, jako szansę na trafienie traktując szansę na „Kuglarstwo” – rzut taki jest akcją darmową, jaką możesz wykonać 2 razy w ciągu tury. Póki żonglujesz, szansa na sukces wszystkich innych akcji (nie licząc [[reakcji|keyword:reakcja]]) spada o 25, a zasięg ruchów spada o -1/-2/-2 (jeśli przebywasz na monocyklu, kara do [[ruchu|keyword:ruch]] nie obowiązuje).",
+          text: "szansa na sukces „Kuglarstwa” w celu żonglowania wzrasta o +10, a pewna porażka zachodzi dopiero na rzutach w przedziale 95-100.\n\nMożesz poświęcić 0,5 tury, by wyjąć ze swojego ekwipunku do 5 przedmiotów i zacząć nimi żonglować. W kolejnych turach możesz rzucić tymi przedmiotami, jako szansę na trafienie traktując szansę na „Kuglarstwo” – rzut taki jest akcją darmową, jaką możesz wykonać 2 razy w ciągu tury.\n\nPóki żonglujesz, szansa na sukces wszystkich innych akcji (nie licząc [[reakcji|keyword:reakcja]]) spada o 25, a zasięg ruchów spada o -1/-2/-2 (jeśli przebywasz na monocyklu, kara do [[ruchu|keyword:ruch]] nie obowiązuje).",
           classPathId: "classPath:lowca:treser_cyrkowy",
           level: 3,
         },

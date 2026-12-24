@@ -8194,7 +8194,7 @@ const data: CreaturesFile = {
         actions: [
           {
             name: "Atak podstawowy (szczęka)",
-            text: "2d6+5 (30%).\n\nW przypadku trafienia krytycznego cel musi wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (10). Jeśli cel zostanie ogłuszony, Krokoliszek może wybrać, by pochwycić szczękami cel – liczy się jako „spętanie” możliwe do przerwania przez test na „[[Atletykę|skill:atletyka]]” celu przeciwko „[[Koncentracji|skill:koncentracja]]” Krokoliszka [test zajmuje 0,5 tury i jest akcją typu „Inne”]. Krokoliszek sam może wybrać, by puścić cel [akcja darmowa]. Kiedy krokoliszek ma pochwycony szczękami cel, nie może wykonywać żadnych innych akcji poza ruchem [test przeciwstawny na „Siłę [STR]” z pochwyconym celem] i „Wirem Śmierci”.",
+            text: "2d6+5 (30%).\n\nW przypadku trafienia krytycznego cel musi wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (10). Jeśli cel zostanie ogłuszony, Krokoliszek może wybrać, by pochwycić szczękami cel – liczy się jako „spętanie” możliwe do przerwania przez test na „[[Atletykę|skill:atletyka]]” celu przeciwko „[[Koncentracji|skill:koncentracja]]” Krokoliszka [test zajmuje 0,5 tury i jest akcją typu „Inne”]. Krokoliszek sam może wybrać, by puścić cel [akcja darmowa].\n\nKiedy krokoliszek ma pochwycony szczękami cel, nie może wykonywać żadnych innych akcji poza ruchem [test przeciwstawny na „Siłę [STR]” z pochwyconym celem] i „Wirem Śmierci”.",
           },
           {
             name: "Stworzenie Wodno-Lądowe",

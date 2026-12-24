@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 605,
       },
     ],
-    text: "### Tajemnicza Geneza\n\nPowstanie ras służebnych smoków jest owiane mrokami historii. Według niektórych teorii smoki kontrolowały ewolucję pomniejszych istot i nakierowały ją za pomocą magii ku powstaniu owych gatunków. Inne teorie twierdzą, że przedstawicielami tych ras stają się śmiertelni, którzy wiernie służyli Smoczym Bogom. Niektóre teorie głoszą nawet, że niezależnie od rasy każdy może zamienić się w smoczą hybrydę, jeśli przez długi czas przebywa blisko smoków. Odpowiedź na to pytanie znają pewnie tylko najstarsze Smoki i być może sami przedstawiciele tych ras.",
+    text: "### Tajemnicza Geneza\n\nPowstanie ras służebnych smoków jest owiane mrokami historii. Według niektórych teorii smoki kontrolowały ewolucję pomniejszych istot i nakierowały ją za pomocą magii ku powstaniu owych gatunków. Inne teorie twierdzą, że przedstawicielami tych ras stają się śmiertelni, którzy wiernie służyli Smoczym Bogom. Niektóre teorie głoszą nawet, że niezależnie od rasy każdy może zamienić się w smoczą hybrydę, jeśli przez długi czas przebywa blisko smoków.\n\nOdpowiedź na to pytanie znają pewnie tylko najstarsze Smoki i być może sami przedstawiciele tych ras.",
     fields: {
       "Cechy rasowe": "+2 STA",
       Języki: "wspólny, drakoniczny",

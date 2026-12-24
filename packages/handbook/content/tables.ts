@@ -2644,7 +2644,7 @@ const data: TablesFile = {
         ],
         [
           "20 i powyżej",
-          "„Wzór Wszystkich Cnót (pasywna)” – postać zyskuje +2 do wszystkich Cech.\n\nFanatyk nie może otrzymać kolejnych punktów Szaleństwa i automatycznie zdaje wszystkie testy na Odwagę. Jeśli postać i tak miałaby automatycznie zdawać testy na Odwagę, zyskuje ona 2 dodatkowe efekty: - ilekroć postać ma się stać celem testu na Odwagę wywołanego akcją wroga, istota wywołująca test otrzymuje 1d6+1/15 SPT natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [Ogień]; - jeśli wróg wywołujący efekt [[strachu|keyword:strach_x]] posiadałby efekt pozwalający na pominięcie odporności na [[Strach|keyword:strach_x]], Fanatyk ignoruje ten efekt i dalej zdaje automatycznie.",
+          "„Wzór Wszystkich Cnót (pasywna)” – postać zyskuje +2 do wszystkich Cech.\n\nFanatyk nie może otrzymać kolejnych punktów Szaleństwa i automatycznie zdaje wszystkie testy na Odwagę. Jeśli postać i tak miałaby automatycznie zdawać testy na Odwagę, zyskuje ona 2 dodatkowe efekty:\n- ilekroć postać ma się stać celem testu na Odwagę wywołanego akcją wroga, istota wywołująca test otrzymuje 1d6+1/15 SPT natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [Ogień];\n- jeśli wróg wywołujący efekt [[strachu|keyword:strach_x]] posiadałby efekt pozwalający na pominięcie odporności na [[Strach|keyword:strach_x]], Fanatyk ignoruje ten efekt i dalej zdaje automatycznie.",
         ],
       ],
       aliases: ["fanatyk", "wiara", "wskaźnik fanatyzmu", "wf"],
@@ -3253,7 +3253,7 @@ const data: TablesFile = {
         ],
         [
           "Zielone",
-          "Ty i maksymalnie 5 innych osób pogrążasz się we śnie i przechodzicie do Szmaragdowego Snu – alternatywnego niematerialnego wymiaru odzwierciedlającego Azeroth, jakim byłoby bez ingerencji śmiertelnych ras. W tym wymiarze, na czas trwania rytuału możecie porozumieć się z duchami samej natury, zmarłymi Dzikimi Bogami, zwierzętami i potężnymi druidami, a przy odrobinie szczęścia – z samą patronką Yserą. Wokół śpiących ciał uczestników rytuału na Azeroth, natura w obrębie do 1 km odnawia się – np. zwierzęta zdrowieją i stają się silniejsze, a rośliny bujnie rosną i puszczają pąki.\n\nPrzejście duszą do Szmaragdowego snu zapewnia uczestnikom jednorazowo +1 SPT.",
+          "Ty i maksymalnie 5 innych osób pogrążasz się we śnie i przechodzicie do Szmaragdowego Snu – alternatywnego niematerialnego wymiaru odzwierciedlającego Azeroth, jakim byłoby bez ingerencji śmiertelnych ras. W tym wymiarze, na czas trwania rytuału możecie porozumieć się z duchami samej natury, zmarłymi Dzikimi Bogami, zwierzętami i potężnymi druidami, a przy odrobinie szczęścia – z samą patronką Yserą.\n\nWokół śpiących ciał uczestników rytuału na Azeroth, natura w obrębie do 1 km odnawia się – np. zwierzęta zdrowieją i stają się silniejsze, a rośliny bujnie rosną i puszczają pąki.\n\nPrzejście duszą do Szmaragdowego snu zapewnia uczestnikom jednorazowo +1 SPT.",
         ],
         [
           "Brązowe",
