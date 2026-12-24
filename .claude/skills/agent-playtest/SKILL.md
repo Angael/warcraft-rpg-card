@@ -1,0 +1,95 @@
+---
+name: agent-playtest
+description: Use only when user deliberately invokes this skill, play one race × class × path combination of the Warcraft RPG app end to end and record findings
+---
+
+# Agent playtest
+
+Play one combination as a player would and write down everything that would trip them up. One run covers one combination and ends with one report in `reports/`. A playtest reports; it does not fix the app, the handbook data or the tests.
+
+## Pick the combination
+
+```sh
+node .claude/skills/agent-playtest/scripts/status.ts   # --all lists the whole queue
+gh pr list --state open --json number,title,files \
+  --jq '.[] | select(any(.files[]; .path | contains("agent-playtest/reports/"))) | "#\(.number) \(.title)"'
+```
+
+The script derives coverage from the reports and the order from [ORDER.md](ORDER.md). Take what the user named; otherwise an unfinished report, otherwise the first in order. Skip a combination that an open PR already reports on. If the user only asked what is covered or what is next, answer from the script and stop.
+
+Read the reports it lists for the same race or class first. Books, class talents and racial abilities are shared, so don't redo what an earlier report checked: spend the time on what is new here, and link the earlier finding instead of repeating it.
+
+When the user asks to retest a covered combination, update its report instead of adding a second one.
+
+## Know what is expected
+
+- The rules: `apps/web/public/warcraft-rpg-10.1.0.txt` is the source. `packages/handbook/content` is our transcription, so it can be wrong too; when the app looks off, check the source text before deciding which one is at fault.
+- Known gaps: read issues #64 (rules that are still only text) and #86 (campaigns and combat). On `main` the app may simply not have a "use ability" button or a cooldown counter. Don't file such a gap again as a new bug, unless one concrete case hurts this build a lot; then file that case and name the issue. Do record what it costs *this* character at the table, because that is what tells us which gap to close first.
+- The app is an aid, not a referee. A condition that the ability's own text states clearly ("tylko w Formie Kota") is the player's job. It is a finding when the app hides the condition, contradicts it or gets a number wrong.
+
+## Drive the app
+
+If `node_modules` is missing, run `pnpm install`. Start the web app alone in the background (no API, no cloud saves) and stop it when you finish:
+
+```sh
+pnpm --filter @wrpg/web exec vite --port 5198 --strictPort
+```
+
+Play through the real UI with short scripts in `tmp/playtest/` (gitignored). `session` keeps one browser profile per character, so each script continues where the last one stopped:
+
+```ts
+// tmp/playtest/step.ts — run with: PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium node tmp/playtest/step.ts
+import { session } from "../../.claude/skills/agent-playtest/scripts/session.ts";
+
+await session("dalinar", "/abilities", async (page, shot) => {
+  console.log(await page.getByRole("main").innerText());
+  await shot("abilities");
+});
+```
+
+The wizard's draft is not saved, so go from the first step to "Utwórz postać" in one script. Pass `{ phone: true }` as the last argument for a 400px viewport. If port 5198 is taken, use another one and set `PLAYTEST_URL`. `apps/web/e2e/creation.spec.ts` and `src/**/*.flow.test.tsx` have working locators for the wizard, level-up and the buy book. Set the level on `/info` with "Ustaw poziom i PD"; pick path levels and talents on `/class` with the "Poziom N: wybierz" buttons; buy on `/abilities` under "Edytuj". Tooltips have no `tooltip` role: hover, then read the body text. Keep your own helpers in one file so each step stays short.
+
+Read the text for facts and look at the screenshots for looks. Always create the character in the wizard: never write a save by hand and never use the real players' saves, since that skips what is being tested.
+
+## Play it
+
+These steps are what every report has to cover, not a script. Change the order, follow what looks suspicious, try odd builds and spend the time where this class is interesting. Write findings into the report as you go, so an interrupted run leaves a usable `partial` report.
+
+Play it as someone who wants to enjoy this class, and have opinions. The user wants your own ideas too: what would make this class simpler or more fun to run in the app, what you would show, merge, automate or drop. Ideas need no proof and no rulebook quote; they go under "Inne" in the report.
+
+1. **Create.** Go through the wizard with this race, origin, class and path. Is every choice the handbook asks for offered, once, with enough explanation to choose? Does the summary match what you picked?
+2. **Check the numbers at level 1.** Work out from the source text, before looking at the sheet or `derive.ts`: characteristics, max health, energy, stamina, any class resource, movement, starting skills and PU. Then compare. Open the breakdown tooltips and check that every bonus names its source and none is missing or counted twice.
+3. **Level up, stopping at every decision.** After level 1, stop at every level where the path gives something and at every talent level (5, 10, 15, 20, 25), up to 25. Take the levels from the path's file in `packages/handbook/content/classes/<class>/paths/`. At each stop: is the pending choice visible, are all its options there and explained, does what you pick (and what comes without a pick) arrive at this level and not earlier, do the numbers change by exactly that much, and is it still there after a reload? Pick what suits the build, but read the options you leave too.
+4. **Buy abilities.** Spend the PU the way a player of this build would, from every book they can open. Check prices, refunds, circles and locked books. Try to buy what should not be available: a foreign book, too high a circle, an unmet requirement, no PU left. A visible warning is enough where the GM may allow it; silence is not.
+5. **Go through the abilities.** Every ability from the race, origin, class, path and talents, plus the ones you bought. For each one compare the card with the source text:
+   - cost, cooldown, range, duration, damage formula and success chance are shown and right, including changes made by talents or path options;
+   - a passive that changes a number really changes it, exactly once, and one that applies only in some state is not added permanently;
+   - active and passive are told apart, the text is complete and readable, and the card looks good;
+   - what the player must do or remember by hand. Classify it: **obsłużona** (the app does it), **częściowo**, **ręcznie** (the player does it all), and whether manual is fine here.
+6. **Play a fight.** On the battle tab, act out about five rounds against an opponent with an opening, the signature combo, taking damage, a reaction and running low on resources; then rest. Update the resources only through the UI. Count what you had to hold in your head at the worst moment: stacks, durations, cooldowns, stances, companions' health, "once per day".
+7. **Look for what the app has no place for.** Summons and pets with their own statistics, recipes and ingredients, brews, gadgets, runes, totems, marks on enemies, a second resource, a form's replaced statistics. One counter in a note is fine; five things changing every turn are not.
+8. **Look at it.** Every tab at desktop width and at phone width: overflow, cut text, empty or duplicated sections, console errors.
+
+Answer the last question honestly: would you bring this character to a session with only this app open?
+
+## Before you write a finding
+
+Reproduce it once more from a clean reload, and quote the source text with its page. A wrong number needs the expected calculation. If the handbook itself is ambiguous, say so instead of calling it a bug. Search the issues (`gh issue list --search`) and the other reports for the same thing, and link it if it is there. Don't open new issues unless the user asks.
+
+Say what you didn't get to. A guess marked as a guess is useful; an ability listed as checked when it wasn't is worse than a gap.
+
+## Report
+
+Copy [report-template.md](report-template.md) to `reports/<race>[-<origin>]--<class>-<path>.md`, for example `reports/ludzie-upadle_krolestwa--wojownik-gladiator.md`. Write it in Polish, short and concrete; a developer should be able to act on a finding without replaying the character.
+
+- `status` is `partial` until all eight steps are done, then `done`.
+- `levels` lists every level you stopped at.
+- `verdict` is `playable`, `playable-with-notes` (works, but with manual work or errors a player can live with) or `not-playable` (something breaks the character or its signature mechanic).
+- "Inne" is for ideas, simplifications and impressions that are not findings. Don't leave it empty.
+- `books` lists handbook school ids whose abilities you checked in full, so later runs can skip them, for example `abilitySchool:orez, abilitySchool:furia`.
+- `commit` is the `main` commit the app was played at (`git merge-base HEAD origin/main`).
+- Finding headings start with `[open]` or `[fixed]`; the script counts the open ones. On a retest change the tag and keep the text.
+
+Run `status.ts` again: it validates the frontmatter. If you learned that the order should change, edit ORDER.md in the same change.
+
+Finish by committing only the report (and ORDER.md) on a branch and opening a PR titled `Playtest: <race> × <path>`, unless the user asked for something else. Coverage counts for the next run once it is merged. Tell the user the verdict, the worst findings and what comes next.
