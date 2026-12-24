@@ -70,6 +70,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/stats": "Statystyki",
   "/class": "Klasa",
   "/equipment": "Ekwipunek",
+  "/companions": "Towarzysze",
   "/abilities": "Zdolności",
   "/alchemy": "Alchemia",
   "/create": "Kreator postaci",

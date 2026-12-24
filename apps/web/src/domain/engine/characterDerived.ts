@@ -43,12 +43,15 @@ export const deriveCharacter = (character: Character): CharacterDerived => {
         { rank: skill.rank },
       ]),
     ),
-    modifierLabels: Object.fromEntries(
-      inputs.modifiers.map((modifier) => [
-        `modifier:${modifier.id}`,
-        modifier.label,
-      ]),
-    ),
+    modifierLabels: {
+      ...derived.ridingLabels,
+      ...Object.fromEntries(
+        inputs.modifiers.map((modifier) => [
+          `modifier:${modifier.id}`,
+          modifier.label,
+        ]),
+      ),
+    },
   };
   cache.set(character, result);
   return result;

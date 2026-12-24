@@ -7,6 +7,7 @@ import type {
   ClassCreationChoices,
   RaceCreationChoices,
 } from "@/types/classProgression";
+import type { Companion } from "@/types/companions";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
 import {
@@ -158,6 +159,11 @@ export interface Character {
   // Combat
   combatStats: CombatStats;
   weapons: Weapon[];
+
+  /** Mounts, summoned creatures and pets. */
+  companions: Companion[];
+  /** The companion the character sits on. */
+  riddenCompanionId: string | null;
 
   // Skills & talents
   skills: SkillsByKey;
@@ -317,6 +323,9 @@ export const createDefaultCharacter = (): Character => ({
   combatStats: createDefaultCombatStats(),
 
   weapons: [],
+
+  companions: [],
+  riddenCompanionId: null,
 
   skills: createDefaultSkillsByKey(),
   skillChanceBonusesByKey: {},

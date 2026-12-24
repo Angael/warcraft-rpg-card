@@ -82,6 +82,8 @@ export interface EngineInputs {
    * derive() shows them from `v1:legacy-ability`.
    */
   customAbilityIds?: string[];
+  /** The character sits on a mount. */
+  mounted?: boolean;
 }
 
 /** Punkty Przeznaczenia every character starts with (handbook p. 15). */
@@ -157,5 +159,8 @@ export const inputsFromCharacter = (character: Character): EngineInputs => {
         ability.grantedBySourceIds?.includes(LEGACY_ABILITY_SOURCE),
     )
     .map((ability) => ability.abilityId as string);
+  inputs.mounted = (character.companions ?? []).some(
+    ({ id }) => id === character.riddenCompanionId,
+  );
   return inputs;
 };

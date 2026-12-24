@@ -3,13 +3,14 @@
  * race → origin and class → ability school trees (the most common ways players browse the handbook).
  * Use in: WikiRoutes (`/wiki`).
  */
+import { CATALOG_MOUNTS } from "@/domain/companions/creatureCatalog";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { ActionCard, Card, Text, Title } from "@/ui";
 import { Link } from "react-router";
 import { EntryLink } from "../components/Entry";
 import { KindIcon } from "../components/KindMarker";
 import { QuickFindTrigger } from "../components/QuickFind";
-import { BROWSE_KINDS, KIND_LABELS, kindHref } from "../lib/kinds";
+import { BROWSE_KINDS, KIND_LABELS, MOUNTS_HREF, kindHref } from "../lib/kinds";
 import { wikiIndex } from "../lib/wikiIndex";
 import s from "./wiki.module.css";
 
@@ -46,6 +47,17 @@ export function WikiHomePage() {
             }
           />
         ))}
+        <ActionCard
+          component={Link}
+          to={MOUNTS_HREF}
+          leading={<KindIcon kind="creature" size={15} />}
+          title="Wierzchowce"
+          trailing={
+            <Text as="span" size="sm" weight="bold" color="faint">
+              {CATALOG_MOUNTS.length}
+            </Text>
+          }
+        />
       </section>
 
       <div className={s.twoCol}>

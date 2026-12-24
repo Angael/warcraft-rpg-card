@@ -29,6 +29,7 @@ const SHEET_TABS = [
   { path: TAB_TO_PATH.combat, label: "Statystyki", short: "Staty" },
   { path: TAB_TO_PATH.class, label: "Klasa" },
   { path: TAB_TO_PATH.equipment, label: "Ekwipunek", short: "Ekw." },
+  { path: TAB_TO_PATH.companions, label: "Towarzysze", short: "Towarz." },
   { path: TAB_TO_PATH.abilities, label: "Zdolności" },
 ] as const;
 

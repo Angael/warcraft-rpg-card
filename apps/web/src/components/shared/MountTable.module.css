@@ -1,0 +1,106 @@
+.table td {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.table thead th {
+  z-index: 2;
+}
+
+/* The name stays while the numbers scroll sideways. */
+.table .name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 190px;
+  background: var(--bg-solid);
+}
+.table thead .name {
+  z-index: 3;
+  background: color-mix(in srgb, var(--accent-2) 38%, var(--bg-solid));
+}
+.table tbody .name {
+  padding: 4px 10px 4px 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+}
+.table tbody .name > * {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.name img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.label {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+  white-space: normal;
+}
+.label b {
+  font-weight: 700;
+}
+.label small {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.name > *:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font: inherit;
+  color: inherit;
+}
+.sort svg {
+  opacity: 0;
+}
+.sort:hover svg,
+.sort:focus-visible svg {
+  opacity: 0.5;
+}
+.sort[data-active] svg {
+  opacity: 1;
+}
+
+.table .group th {
+  position: static;
+  padding: 10px 10px 4px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-inset);
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  letter-spacing: 0;
+  color: var(--text);
+}
+.group th > span {
+  position: sticky;
+  left: 10px;
+}
+
+@media (max-width: 600px) {
+  .table .name {
+    min-width: 148px;
+    max-width: 148px;
+  }
+  .name img {
+    width: 32px;
+    height: 32px;
+  }
+}

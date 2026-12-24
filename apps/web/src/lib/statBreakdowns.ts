@@ -164,7 +164,12 @@ export const statBreakdowns = (
       },
       ...sources(derived.speed),
     ]),
-    courage: explainStat("Odwaga"),
+    courage: explainStat("Odwaga", [
+      {
+        label: "Wierność (w siodle)",
+        amount: derived.riding.mounted ? derived.riding.courage : 0,
+      },
+    ]),
     parry: reaction(REACTIONS.parry),
     dodge: reaction(REACTIONS.dodge),
     focus: reaction(REACTIONS.focus),

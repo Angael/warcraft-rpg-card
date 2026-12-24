@@ -129,6 +129,36 @@ describe("numbers typed in code", () => {
       "o wartości 1+1/20 INT",
     ],
     ["pathOption:lotr:truciciel:21:przygotowany_truciciel", "podwaja pulę"],
+    // domain/engine/riding.ts and CompanionCard
+    [
+      "rule:jezdziec_celem_akcji_ofensywnej",
+      "wykonuje Unik z karą o wartości -20",
+    ],
+    [
+      "rule:ataki_wierzchowca",
+      "wszystkich akcji ofensywnych jeźdźca w tej turze o 30",
+    ],
+    ["rule:wydawanie_polecen_wierzchowcowi", "poświęcić 0,5 tury"],
+    [
+      "ability:ksiega_manewrow_jezdzieckich:swoboda_w_siodle",
+      "na wykonywanie „Uników” na koniu o 10",
+    ],
+    [
+      "ability:ksiega_manewrow_jezdzieckich:zaufanie",
+      "szansa na „Odwagę” wzrasta o 15",
+    ],
+    [
+      "ability:ksiega_manewrow_jezdzieckich:wiernosc",
+      "o dodatkowe 10. Całość bonusu otrzymuje również jeździec",
+    ],
+    [
+      "ability:ksiega_manewrow_jezdzieckich:pelne_oddanie",
+      "„Wierność” o dodatkowe 5",
+    ],
+    [
+      "ability:ksiega_manewrow_jezdzieckich:jezdziecka_koordynacja",
+      "zwiększa się o 1/10 AGY jeźdźca",
+    ],
     // classResources.ts
     ["ability:orez:triumf", "1/5 CHA - 2 + 1/10 poziomu"],
   ])("%s still says: %s", (id, sentence) => {
@@ -145,6 +175,9 @@ describe("numbers typed in code", () => {
     ["skill:atletyka", 5, "+2 Maksymalnego Obciążenia; +1 [[Kondycji|"],
     ["skill:atletyka", 5, "do +1/10 AGY (z +1/20 AGY)"],
     ["skill:spostrzegawczosc", 3, "zwiększa Szybkość o 3"],
+    ["skill:jezdziectwo", 2, "z modyfikatorem -15 na sukces wszystkich akcji"],
+    ["skill:jezdziectwo", 3, "znosi modyfikator -15"],
+    ["skill:jezdziectwo", 4, "zdolność pasywną „Swoboda w siodle”"],
     ["skill:wytrzymalosc", 3, "zwiększa [[Pancerz|keyword:pancerz]] o 1"],
   ] as const)("%s rank %i still says: %s", (id, rank, sentence) => {
     expect(

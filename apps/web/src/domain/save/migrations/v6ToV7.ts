@@ -10,7 +10,7 @@ import {
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
 import type { MigrationReportItem } from "@/types/saveMigration";
-import { SAVE_VERSION, type SaveV6, type SaveV7 } from "../saveV2";
+import { SAVE_V7_VERSION, type SaveV6, type SaveV7 } from "../saveV2";
 import { handbookAlchemyQuestIdFromV1 } from "../v1/alchemyQuestIds";
 
 const CATALOGS = {
@@ -24,7 +24,7 @@ export const migrateV6ToV7 = (
   save: SaveV6 | SaveV7,
   now: string = new Date().toISOString(),
 ): { save: SaveV7; report: MigrationReportItem[] } => {
-  if (save.schemaVersion === SAVE_VERSION) return { save, report: [] };
+  if (save.schemaVersion === SAVE_V7_VERSION) return { save, report: [] };
 
   const report: MigrationReportItem[] = [];
   const reported = new Set<string>();
@@ -63,7 +63,7 @@ export const migrateV6ToV7 = (
   const alchemy = { ...createDefaultCharacterAlchemyState(), ...save.alchemy };
   const next: SaveV7 = {
     ...save,
-    schemaVersion: SAVE_VERSION,
+    schemaVersion: SAVE_V7_VERSION,
     alchemy: {
       ...alchemy,
       knownRecipeIds: [

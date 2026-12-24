@@ -6,45 +6,10 @@
  * Use in: EquipmentTab, BattleTab.
  */
 import { AlchemyInventoryList } from "@/components/alchemy/AlchemyInventoryList";
-import {
-  FormulaBreakdown,
-  useFormulaValues,
-} from "@/components/shared/FormulaText";
-import { parseBackpackNotes } from "@/lib/backpackNotes";
-import type { FormulaValues } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, TextPad, type TextPadMark, UiTile } from "@/ui";
+import { Stack, TextPad, UiTile } from "@/ui";
 import { Backpack } from "lucide-react";
-import { useCallback } from "react";
-
-const decimal = (n: number) => String(n).replace(".", ",");
-
-function backpackMarks(
-  notes: string,
-  values: FormulaValues | null,
-): TextPadMark[] {
-  return parseBackpackNotes(notes, values).map((token): TextPadMark => {
-    const range = { start: token.start, end: token.end };
-    if (token.kind === "weight")
-      return {
-        ...range,
-        tone: "info",
-        tooltip: `Waga ${decimal(token.weight)} j, liczona do obciążenia`,
-      };
-    if (token.kind === "bonus")
-      return {
-        ...range,
-        tone: "magic",
-        tooltip: `${token.amount < 0 ? "−" : "+"}${Math.abs(token.amount)} ${token.label} (${token.token})`,
-      };
-    return {
-      ...range,
-      tone: "accent",
-      display: token.segment.result,
-      tooltip: <FormulaBreakdown segment={token.segment} />,
-    };
-  });
-}
+import { useBackpackMarks } from "./backpackMarks";
 
 export function InventoryTile() {
   const inventoryNotes = useCharacterStore(
@@ -53,11 +18,7 @@ export function InventoryTile() {
   const updateInventoryNotes = useCharacterStore(
     (state) => state.updateInventoryNotes,
   );
-  const values = useFormulaValues();
-  const marks = useCallback(
-    (notes: string) => backpackMarks(notes, values),
-    [values],
-  );
+  const marks = useBackpackMarks();
 
   return (
     <UiTile

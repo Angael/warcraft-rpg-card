@@ -42,7 +42,10 @@ import {
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
-import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
+import {
+  SKILL_REFERENCES,
+  getSkillReferenceByKey,
+} from "@/lib/skillReferenceData";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type {
   SkillKey,
@@ -73,8 +76,16 @@ import {
 } from "./inputs";
 import { listsAsAbility, progressionState } from "./progression";
 import {
+  type DerivedRiding,
+  RIDING_ACTIONS_LABEL,
+  RIDING_SKILL_ID,
+  ridingEffects,
+  ridingModifiers,
+} from "./riding";
+import {
   type DerivedSkill,
   type SkillContribution,
+  type SkillsInputs,
   deriveSkills,
 } from "./skills";
 
@@ -203,6 +214,10 @@ export interface DerivedCharacter {
   };
   /** Speed bonus (Szybkość) from grants. */
   speed: Breakdown;
+  /** Bonuses and penalties of riding; only `mounted` ones are in the skill totals. */
+  riding: DerivedRiding;
+  /** Labels of the riding penalties by breakdown source id. */
+  ridingLabels: Record<string, string>;
   /**
    * Explicit custom grants the v1 migrator kept ("<area>:<key>" -> amount),
    * already included in the breakdowns (skill ranks under LEGACY_GRANT_SOURCE,
@@ -216,6 +231,16 @@ export interface DerivedCharacter {
 }
 
 const CREATION_ORDER = 0;
+
+const BATTLE_SKILL_IDS = SKILL_REFERENCES.filter(
+  ({ category }) => category === "battle",
+).map(({ id }) => id);
+/** Abilities whose Szansa is a battle skill's ("Unik + 10"). */
+const BATTLE_SKILL_ABILITIES = new Set([
+  "ability:przetrwanie:zaprzestanie_walki",
+  "ability:tkanie_mgiel:medytacja",
+]);
+const RIDING_ACTIONS_SOURCE = "riding:actions";
 
 // The handbook entries the choices point at. Race and origin abilities come
 // through their race or origin (walkGrants follows the handbook parentage and
@@ -568,7 +593,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       return [id, breakdown];
     }),
   );
-  const skills: Record<SkillKey, DerivedSkill> = deriveSkills({
+  const skillsInputs: SkillsInputs = {
     grants: withCustomSkillRanks(
       handbookSkills.ranks,
       inputs.customSkillRanks ?? {},
@@ -579,7 +604,33 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     modifiers: inputs.modifiers,
     level: inputs.level,
     characteristicTotal: total,
+  };
+  // The riding penalties depend on the Jeździectwo rank, so a mounted
+  // character's skills are calculated again with them.
+  const unmounted = deriveSkills(skillsInputs);
+  const riding = ridingEffects({
+    mounted: Boolean(inputs.mounted),
+    rank: unmounted[RIDING_SKILL_ID]?.rank ?? 0,
+    agility: total("AGY"),
+    owns: (abilityId) => {
+      const ability = abilities[abilityId];
+      return Boolean(ability && !ability.lost);
+    },
   });
+  const ridingSkillModifiers = ridingModifiers(riding, BATTLE_SKILL_IDS);
+  const skills: Record<SkillKey, DerivedSkill> = ridingSkillModifiers.length
+    ? deriveSkills({
+        ...skillsInputs,
+        modifiers: [...inputs.modifiers, ...ridingSkillModifiers],
+      })
+    : unmounted;
+  if (riding.mounted && riding.actions) {
+    for (const ability of Object.values(abilities)) {
+      // An ability rolled on a battle skill already carries the penalty.
+      if (!BATTLE_SKILL_ABILITIES.has(ability.handbookId))
+        addPart(ability.chanceBonus, RIDING_ACTIONS_SOURCE, riding.actions);
+    }
+  }
 
   const resource = (key: ResourceBonusKey) =>
     resourceBonus[key] ?? emptyBreakdown();
@@ -674,6 +725,11 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       bonus: movementBonus,
     },
     speed,
+    riding,
+    ridingLabels: Object.fromEntries([
+      [RIDING_ACTIONS_SOURCE, RIDING_ACTIONS_LABEL],
+      ...ridingSkillModifiers.map(({ id, label }) => [`modifier:${id}`, label]),
+    ]),
     legacyGrants,
     unresolvedChoices,
     pendingChoices: handbookSkills.pendingChoices,

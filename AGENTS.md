@@ -41,6 +41,8 @@ The sheet is derived at runtime by `src/domain/engine`; saves hold only player c
 - Runtime engine: `src/domain/engine/derive.ts` (inputs in `inputs.ts`); path levels/talent tiers: `src/domain/engine/progression.ts`.
 - Ability text/price/requirements: `src/domain/abilities/handbookAbilities.ts`; buy book access: `src/domain/abilities/abilityBook.ts`.
 - Creation options (races/origins/classes/paths): `src/domain/character/creationOptions.ts`; starter kits (app data, the handbook only has prose): `src/data/starterKits.ts`.
+- Companions (mounts and summons on the sheet): `src/domain/companions` (catalogue from handbook creatures, stats shown per companion); saves keep the creature id plus the player's changes, a custom companion keeps its own stats. Riding modifiers: `src/domain/engine/riding.ts`.
+- Mount comparison: `src/components/shared/MountTable.tsx`, shown on `/wiki/wierzchowce` and in the mount supplement.
 - Save versions and pure migration steps: `src/domain/save/saveV2.ts`, `src/domain/save/migrations/*`.
 - v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/`. Migrator-only; never import them from sheet code, never regenerate them.
 

@@ -1,5 +1,5 @@
 /**
- * Why: the save format (#35; v7 uses handbook alchemy IDs, v6 uses handbook skills,
+ * Why: the save format (#35; v10 adds companions, v7 uses handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
  * handbook abilities). The save holds only the player's
  * inputs, and everything the engine derives is filled back in on load.
@@ -47,6 +47,7 @@ import type {
   ClassCreationChoices,
   RaceCreationChoices,
 } from "@/types/classProgression";
+import type { Companion } from "@/types/companions";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
@@ -73,14 +74,16 @@ export const SAVE_V4_VERSION = 4 as const;
 export const SAVE_V5_VERSION = 5 as const;
 /** v6 saves use v1 alchemy IDs. */
 export const SAVE_V6_VERSION = 6 as const;
-/** Latest save version written by persist. */
-export const SAVE_VERSION = 7 as const;
+/** v7 saves have no companions. */
+export const SAVE_V7_VERSION = 7 as const;
+/** Latest save version written by persist. 8 and 9 were never released. */
+export const SAVE_VERSION = 10 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v7 save: player inputs only, with handbook IDs. */
-export interface SaveV7 {
+/** The v10 save: player inputs only, with handbook IDs. */
+export interface SaveV10 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -135,6 +138,10 @@ export interface SaveV7 {
   // Equipment
   weapons: Weapon[];
   equipment: Equipment;
+  // Companions
+  companions: Companion[];
+  /** The mount the character sits on. */
+  riddenCompanionId: string | null;
   // Gameplay state
   resources: {
     health: number;
@@ -157,6 +164,14 @@ export interface SaveV7 {
   /** Set once, when the save was migrated from v1 (v2→v3 items appended). */
   migration?: SaveMigrationInfo;
 }
+
+/** A v7 save: no mounts or summoned creatures. */
+export type SaveV7 = Omit<
+  SaveV10,
+  "schemaVersion" | "companions" | "riddenCompanionId"
+> & {
+  schemaVersion: typeof SAVE_V7_VERSION;
+};
 
 /** A v6 save: alchemy still uses v1 IDs. */
 export type SaveV6 = Omit<SaveV7, "schemaVersion"> & {
@@ -262,7 +277,7 @@ const sortedLevels = (levels: readonly number[]) =>
 /** The extra resource as stored: the class resource's maximum is derived, a player's own one is not. */
 const savedOtherResource = (
   character: Character,
-): SaveV7["resources"]["other"] => {
+): SaveV10["resources"]["other"] => {
   const { max, ...rest } = character.resources.other;
   const name = rest.name.trim().toLocaleLowerCase("pl-PL");
   const isClassResource = CLASS_RESOURCE_RULES.some(
@@ -275,7 +290,7 @@ const savedOtherResource = (
   return isClassResource ? rest : { ...rest, max };
 };
 
-export const toSave = (character: Character): SaveV7 => {
+export const toSave = (character: Character): SaveV10 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -295,7 +310,7 @@ export const toSave = (character: Character): SaveV7 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV7 = {
+  const save: SaveV10 = {
     schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
@@ -346,6 +361,8 @@ export const toSave = (character: Character): SaveV7 => {
     },
     weapons: structuredClone(character.weapons),
     equipment: structuredClone(character.equipment),
+    companions: structuredClone(character.companions ?? []),
+    riddenCompanionId: character.riddenCompanionId ?? null,
     resources: {
       health: resources.health.current,
       energy: resources.energy.current,
@@ -569,12 +586,12 @@ export const fillDerivedFields = (character: Character): Character => {
 };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV7): Character => {
+export const characterFromSave = (save: SaveV10): Character => {
   const defaults = createDefaultCharacter();
   // Saves written before 2026-12-07 also hold `unlockedPerkIds`; quest rewards come from completedQuestIds.
   const { unlockedPerkIds: _unused, ...alchemy } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV7["alchemy"] & { unlockedPerkIds?: string[] };
+  ) as SaveV10["alchemy"] & { unlockedPerkIds?: string[] };
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
     const saved = save.characteristics?.[stat];
@@ -641,6 +658,8 @@ export const characterFromSave = (save: SaveV7): Character => {
     },
     weapons: structuredClone(save.weapons ?? []),
     equipment: structuredClone(save.equipment ?? defaults.equipment),
+    companions: structuredClone(save.companions ?? []),
+    riddenCompanionId: save.riddenCompanionId ?? null,
     resources: {
       ...defaults.resources,
       health: { current: resources?.health ?? 0, max: 0 },
@@ -712,6 +731,10 @@ export const isSaveV5 = (value: unknown): value is SaveV5 =>
 export const isSaveV6 = (value: unknown): value is SaveV6 =>
   isSaveShape(value, SAVE_V6_VERSION);
 
+/** True for a v7 save (no companions). */
+export const isSaveV7 = (value: unknown): value is SaveV7 =>
+  isSaveShape(value, SAVE_V7_VERSION);
+
 /** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV7 =>
+export const isSave = (value: unknown): value is SaveV10 =>
   isSaveShape(value, SAVE_VERSION);

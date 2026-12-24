@@ -4,6 +4,7 @@
  * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
  * Use in: StatsTab, BattleTab.
  */
+import { useRiddenMount } from "@/components/companions/useCompanions";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
   calculateCourage,
@@ -35,9 +36,34 @@ export function DerivedStatsTile() {
   const getSkillChance = useCharacterStore((state) => state.getSkillChance);
   // Subscribes to every character change; the getters above read the same snapshot.
   const derived = useDerivedCharacter();
-  const { characteristics, movement, skillRanks } = derived;
+  const { characteristics, movement, riding, skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
+
+  const ridden = useRiddenMount();
+  /** On a mount its movement counts, not the rider's (handbook p. 497). */
+  const movementLine = (
+    label: string,
+    stat: "move" | "charge" | "run",
+    own: number,
+    breakdown: StatBreakdown,
+    hint: string,
+  ): StatLine => {
+    if (!ridden) return { label, value: own, unit: "j", breakdown, hint };
+    const value = ridden.view.block.stats[stat];
+    return {
+      label,
+      value: value ?? "–",
+      unit: value ? "j" : undefined,
+      breakdown: {
+        type: "formula",
+        text: "Zasięg ruchu wierzchowca",
+        result: value ?? "–",
+        terms: [{ kind: "raw", sign: 1, text: ridden.view.name }],
+      },
+      hint: `${hint}\nPieszo: ${own} j.`,
+    };
+  };
 
   const groups: { title: string; icon: ReactNode; lines: StatLine[] }[] = [
     {
@@ -58,10 +84,11 @@ export function DerivedStatsTile() {
         },
         {
           label: "Odwaga",
-          value: calculateCourage(
-            character.experience.level,
-            characteristics.SPT.total,
-          ),
+          value:
+            calculateCourage(
+              character.experience.level,
+              characteristics.SPT.total,
+            ) + (riding.mounted ? riding.courage : 0),
           breakdown: explained.courage,
           hint: GAME_TOOLTIPS.odwaga,
         },
@@ -86,30 +113,30 @@ export function DerivedStatsTile() {
       })),
     },
     {
-      title: "Ruch",
+      title: ridden ? "Ruch w siodle" : "Ruch",
       icon: <Footprints size={15} />,
       lines: [
-        {
-          label: "Ruch",
-          value: movement.movement,
-          unit: "j",
-          breakdown: explained.movement,
-          hint: GAME_TOOLTIPS.ruch,
-        },
-        {
-          label: "Szarża",
-          value: movement.charge,
-          unit: "j",
-          breakdown: explained.charge,
-          hint: GAME_TOOLTIPS.szarza,
-        },
-        {
-          label: "Bieg",
-          value: movement.run,
-          unit: "j",
-          breakdown: explained.run,
-          hint: GAME_TOOLTIPS.bieg,
-        },
+        movementLine(
+          "Ruch",
+          "move",
+          movement.movement,
+          explained.movement,
+          GAME_TOOLTIPS.ruch,
+        ),
+        movementLine(
+          "Szarża",
+          "charge",
+          movement.charge,
+          explained.charge,
+          GAME_TOOLTIPS.szarza,
+        ),
+        movementLine(
+          "Bieg",
+          "run",
+          movement.run,
+          explained.run,
+          GAME_TOOLTIPS.bieg,
+        ),
       ],
     },
     {

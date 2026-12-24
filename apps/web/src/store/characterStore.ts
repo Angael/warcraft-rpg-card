@@ -15,6 +15,7 @@ import {
   addAbility as addAbilityMutation,
   addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,
   addArmor as addArmorMutation,
+  addCompanion as addCompanionMutation,
   addItem as addItemMutation,
   addPermanentBonus as addPermanentBonusMutation,
   addWeapon as addWeaponMutation,
@@ -22,9 +23,11 @@ import {
   refillRaisedDestiny,
   removeAbility as removeAbilityMutation,
   removeArmor as removeArmorMutation,
+  removeCompanion as removeCompanionMutation,
   removeItem as removeItemMutation,
   removePermanentBonus as removePermanentBonusMutation,
   removeWeapon as removeWeaponMutation,
+  rideCompanion as rideCompanionMutation,
   setAbilityNote as setAbilityNoteMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
@@ -36,6 +39,7 @@ import {
   updateAlchemyPreparationPoints as updateAlchemyPreparationPointsMutation,
   updateArmor as updateArmorMutation,
   updateBumBonusFromEquipment as updateBumBonusFromEquipmentMutation,
+  updateCompanion as updateCompanionMutation,
   updateCurrency as updateCurrencyMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
   updateEnergyResourceName as updateEnergyResourceNameMutation,
@@ -75,6 +79,7 @@ import type {
   PhysicalAttributes,
 } from "@/types/character";
 import { createDefaultCharacter } from "@/types/character";
+import type { Companion } from "@/types/companions";
 import type { Characteristic } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
 import type {
@@ -154,6 +159,14 @@ interface CharacterState {
   addWeapon: (weapon: Weapon) => void;
   updateWeapon: (index: number, weapon: Weapon) => void;
   removeWeapon: (index: number) => void;
+  addCompanion: (companion: Companion) => void;
+  updateCompanion: (
+    id: string,
+    change: Partial<Omit<Companion, "id" | "kind">>,
+  ) => void;
+  removeCompanion: (id: string) => void;
+  /** Gets on a companion, or off with null. */
+  rideCompanion: (id: string | null) => void;
   getTotalArmor: () => number;
   getSpeed: () => number;
   getInitiative: () => number;
@@ -419,6 +432,27 @@ export const useCharacterStore = create<CharacterState>()(
           updateCharacter((character) =>
             removeWeaponMutation(character, index),
           ),
+
+        addCompanion: (companion: Companion) =>
+          updateCharacter((character) =>
+            addCompanionMutation(character, companion),
+          ),
+
+        updateCompanion: (
+          id: string,
+          change: Partial<Omit<Companion, "id" | "kind">>,
+        ) =>
+          updateCharacter((character) =>
+            updateCompanionMutation(character, id, change),
+          ),
+
+        removeCompanion: (id: string) =>
+          updateCharacter((character) =>
+            removeCompanionMutation(character, id),
+          ),
+
+        rideCompanion: (id: string | null) =>
+          updateCharacter((character) => rideCompanionMutation(character, id)),
 
         addArmor: (armor: ArmorPiece) =>
           updateCharacter((character) => addArmorMutation(character, armor)),

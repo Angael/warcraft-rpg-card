@@ -6,6 +6,7 @@ import dalinarV4 from "./__fixtures__/v4-saves/export-dalinar.json";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
+import { migrateV7ToV10 } from "./migrations/v7ToV10";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
@@ -37,16 +38,16 @@ const now = "2026-01-01T00:00:00.000Z";
 if (!isSaveV4(dalinarV4)) throw new Error("Expected a v4 Dalinar fixture");
 const v5 = migrateV4ToV5(dalinarV4, now).save;
 const v6 = migrateV5ToV6(v5, now).save;
-const goldenV7 = migrateV6ToV7(v6, now).save;
+const goldenV10 = migrateV7ToV10(migrateV6ToV7(v6, now).save);
 
 describe("save reader chunk boundary", () => {
-  it("hydrates v7 synchronously without loading migration code", async () => {
-    const envelope = { character: goldenV7 };
+  it("hydrates v10 synchronously without loading migration code", async () => {
+    const envelope = { character: goldenV10 };
     const storage = {
       getItem: (key: string) =>
         key === CHARACTER_STORAGE_KEY ? JSON.stringify(envelope) : null,
     };
-    const expected = characterFromSave(goldenV7);
+    const expected = characterFromSave(goldenV10);
 
     expect(needsStoredCharacterMigration(envelope)).toBe(false);
     expect(parseStoredCharacter(envelope)).toEqual(expected);
@@ -67,7 +68,7 @@ describe("save reader chunk boundary", () => {
       expect(parseStoredCharacter(fixture)).toBeNull();
 
       const { migration: _expectedReport, ...expected } =
-        characterFromSave(goldenV7);
+        characterFromSave(goldenV10);
       const character = await parseStoredCharacterAsync(fixture, { now });
       expect(character).not.toBeNull();
       const { migration: _actualReport, ...sheet } = character ?? {};
