@@ -584,6 +584,21 @@
 .firstCol .link {
   font-weight: 700;
 }
+/* Paragraphs inside a cell or a value read like the plain text next to them. */
+.tableWrap td .rich,
+.statRow dd .rich {
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.45;
+}
+@media (max-width: 600px) {
+  .tableWrap td[data-col="long"] {
+    min-width: 200px;
+  }
+  .firstCol {
+    min-width: 0;
+  }
+}
 .emptyCell {
   color: var(--wk-muted);
 }

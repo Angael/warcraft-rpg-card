@@ -93,6 +93,9 @@ import { FINDER_MIN_WIDTH, KIND_FINDERS, finderHref } from "./kindFinders";
 import s from "./wiki.module.css";
 
 /** Card for an ability / talent / path option / recipe / ingredient inside a parent page. */
+/** A rank's bonuses: split at ";", line breaks and a comma before a named trait („Nazwa (aktywna)”). */
+const RANK_PARTS = /;\s+|\n+|,\s+(?=„[^”]+\((?:aktywna|pasywna)\))/;
+
 function EntryCard({
   entry,
   full,
@@ -1237,7 +1240,7 @@ function EntryMainCard({
                 {r.rank}
               </Badge>
               <div className={s.rankText}>
-                {r.text.split(/;\s+|\n+/).map((part, i) => (
+                {r.text.split(RANK_PARTS).map((part, i) => (
                   <div key={i}>
                     <InlineText text={part} selfId={entry.id} />
                   </div>
