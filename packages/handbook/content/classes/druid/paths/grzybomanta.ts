@@ -334,7 +334,7 @@ const data: PathFile = {
               pool: "freeBasicPu",
               amount: 4,
             },
-            { kind: "sheetStat", stat: "courage", amount: 10 },
+            { kind: "derivedStat", stat: "courage", amount: 10 },
           ],
         },
       ],

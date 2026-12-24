@@ -131,7 +131,7 @@ const data: PathFile = {
           level: 4,
           grants: [
             {
-              kind: "sheetStat",
+              kind: "derivedStat",
               stat: "magicSkills",
               amount: 10,
               per: { of: "STA", every: 5 },

@@ -82,13 +82,13 @@ const data: PathFile = {
               rank: 2,
             },
             {
-              kind: "sheetStat",
+              kind: "derivedStat",
               stat: "magicSkills",
               amount: 0,
               per: { of: "skill:pierwsza_pomoc_medycyna", every: 1, times: 2 },
             },
             {
-              kind: "sheetStat",
+              kind: "derivedStat",
               stat: "magicSkills",
               amount: 0,
               per: { of: "skill:majsterkowanie", every: 1, times: 2 },

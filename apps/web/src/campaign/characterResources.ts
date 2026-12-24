@@ -6,7 +6,7 @@
  */
 import {
   RESOURCE_VISUALS,
-  resourceKeyOf,
+  customVisual,
 } from "@/components/shared/resourceVisuals";
 import { classResourcePools, customPools } from "@/domain/character/extraPools";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -26,6 +26,7 @@ export interface ResourceFace {
   label: string;
   icon: LucideIcon;
   tone: Tone;
+  color?: string;
   /** What it is, from the handbook. A resource the player named has none. */
   hint?: string;
   /** Only health goes below zero. */
@@ -82,13 +83,15 @@ export const combatResources = (character: Character): CharacterResource[] => {
       ...RESOURCE_VISUALS[field],
       ...pool,
     })),
-    ...customPools(character).map(({ field, label, current, max }) => ({
-      key: field,
-      ...RESOURCE_VISUALS[resourceKeyOf(label)],
-      label,
-      current,
-      max,
-    })),
+    ...customPools(character).map(
+      ({ field, label, current, max, appearance }) => ({
+        key: field,
+        ...customVisual(appearance),
+        label,
+        current,
+        max,
+      }),
+    ),
   ];
 };
 

@@ -21,7 +21,7 @@ export const scaledPart = (
 
 /** "1/20 STA obrażeń" of a charge is one more term of its formula, which is rounded down once as a whole. */
 const isTerm = (grant: Grant): boolean =>
-  grant.kind === "sheetStat" && grant.stat === "chargeDamage";
+  grant.kind === "derivedStat" && grant.stat === "chargeDamage";
 
 /** Whether any bonus grows with something (most characters have none, and need one pass only). */
 export const hasScales = ({ grants }: WalkResult): boolean =>

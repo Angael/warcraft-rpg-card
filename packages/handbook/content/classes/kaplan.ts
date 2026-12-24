@@ -444,7 +444,7 @@ const data: ClassFile = {
               kind: "speed",
               amount: 1,
             },
-            { kind: "sheetStat", stat: "maxLoad", amount: 1 },
+            { kind: "derivedStat", stat: "maxLoad", amount: 1 },
           ],
         },
         {

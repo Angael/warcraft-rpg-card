@@ -29,7 +29,6 @@ export interface ClassResourceRule {
   base: (values: {
     stat: (stat: Characteristic) => number;
     level: number;
-    owns: (abilityId: string) => boolean;
   }) => number;
 }
 
@@ -47,8 +46,7 @@ export const CLASS_RESOURCE_RULES: readonly ClassResourceRule[] = [
     key: "runicPower",
     abilityId: RUNIC_ID,
     name: "Moc Runiczna",
-    formula: "6, z Runami Śmierci +4",
-    base: ({ owns }) =>
-      owns("ability:czarna_ksiega_smierci:runy_smierci") ? 10 : 6,
+    formula: "6",
+    base: () => 6,
   },
 ];

@@ -57,11 +57,11 @@ import type {
   Resource,
   Weapon,
 } from "@/types/schemas";
+import type { CustomResource } from "@/types/schemas/resources";
 import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
-import type { CustomResource } from "@wrpg/campaign";
 import type { UnmappedV1Decision } from "./v1Decisions";
 
 /** v2 saves name abilities by v1 id; ./migrations/v2ToV3.ts maps them. */
@@ -79,13 +79,13 @@ export const SAVE_V7_VERSION = 7 as const;
 /** v8 saves have one slot for Triumf, Moc Runiczna or a resource of the player's own. */
 export const SAVE_V8_VERSION = 8 as const;
 /** Latest save version written by persist. 9 was only written by previews of the item list (#116). */
-export const SAVE_VERSION = 10 as const;
+export const SAVE_VERSION = 11 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v10 save: player inputs only, with handbook IDs. */
-export interface SaveV10 {
+/** The v11 save (optional icons and colors on custom resources): player inputs only, with handbook IDs. */
+export interface SaveV11 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -169,6 +169,9 @@ export interface SaveV10 {
   migration?: SaveMigrationInfo;
 }
 
+export type SaveV10 = Omit<SaveV11, "schemaVersion"> & { schemaVersion: 10 };
+export const isSaveV10 = (value: unknown): value is SaveV10 =>
+  isSaveShape(value, 10);
 /** Alchemy up to v8: the "Zielarz" quests were marked done by hand, beside the counter that measures them. */
 export type AlchemyWithQuestMarks = CharacterAlchemyState & {
   completedQuestIds: string[];
@@ -176,12 +179,12 @@ export type AlchemyWithQuestMarks = CharacterAlchemyState & {
 
 /** A v8 save: one extra resource, told apart by its name; no `max` when it holds the class resource. */
 export type SaveV8 = Omit<
-  SaveV10,
+  SaveV11,
   "schemaVersion" | "resources" | "alchemy"
 > & {
   schemaVersion: typeof SAVE_V8_VERSION;
   alchemy: AlchemyWithQuestMarks;
-  resources: Omit<SaveV10["resources"], "triumph" | "runicPower" | "custom"> & {
+  resources: Omit<SaveV11["resources"], "triumph" | "runicPower" | "custom"> & {
     other: { name: string; current: number; max?: number };
   };
 };
@@ -296,7 +299,7 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
-export const toSave = (character: Character): SaveV10 => {
+export const toSave = (character: Character): SaveV11 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -316,7 +319,7 @@ export const toSave = (character: Character): SaveV10 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV10 = {
+  const save: SaveV11 = {
     schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
@@ -614,7 +617,7 @@ const savedPool = (current: number | undefined): Resource | undefined =>
   current === undefined ? undefined : { current, max: 0 };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV10): Character => {
+export const characterFromSave = (save: SaveV11 | SaveV10): Character => {
   const defaults = createDefaultCharacter();
   // Older saves also hold `unlockedPerkIds` and `completedQuestIds`; the Herbalizm counter says both.
   const {
@@ -623,7 +626,7 @@ export const characterFromSave = (save: SaveV10): Character => {
     ...alchemy
   } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV10["alchemy"] & {
+  ) as SaveV11["alchemy"] & {
     unlockedPerkIds?: string[];
     completedQuestIds?: string[];
   };
@@ -776,5 +779,5 @@ export const isSaveV8 = (value: unknown): value is SaveV8 =>
   isSaveShape(value, SAVE_V8_VERSION);
 
 /** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV10 =>
+export const isSave = (value: unknown): value is SaveV11 =>
   isSaveShape(value, SAVE_VERSION);

@@ -268,6 +268,8 @@ const SHEET_NUMBERS: readonly string[] = [
 
 /** Entries of the lists above that the app counts in part: what is left for the player. */
 const PARTS: Readonly<Record<string, string>> = {
+  "ability:czarna_ksiega_smierci:runy_smierci":
+    "Moc Runiczna po śmierci istoty",
   "ability:eteryczni:cialo_z_energii": "SPT bez zasobu Energii",
   "ability:murloki:dlugim_marszem_zycie_jest": "Rozmiar i Szarża Grabieżcy",
   "pathOption:wojownik:zolnierz_upadlych:19:odrzucenie_smiertelnosci":

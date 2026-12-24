@@ -74,7 +74,7 @@ const data: RaceFile = {
       name: "Wszystko się upchnie",
       page: 49,
       text: "zwiększa Maksymalne Obciążenie o 4 j. Może przystosować swojego [[wierzchowca|keyword:wierzchowiec]], by zwiększyć jego Udźwig Sprzętu o 25%.",
-      grants: [{ kind: "sheetStat", stat: "maxLoad", amount: 4 }],
+      grants: [{ kind: "derivedStat", stat: "maxLoad", amount: 4 }],
     },
     {
       id: "ability:vulpera_voldunai:mistrzowie_przetrwania",

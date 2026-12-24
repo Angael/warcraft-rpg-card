@@ -303,7 +303,7 @@ const data: SchoolFile = {
       text: "Zwiększa szansę na Trafienie Krytyczne ataków Mnicha o 4.",
       activation: "pasywna",
       circle: 2,
-      grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 4 }],
+      grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 4 }],
     },
     {
       id: "ability:chodzacy_po_wietrze:kopniecie_jak_latajacy_smok",

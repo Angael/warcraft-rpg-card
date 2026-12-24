@@ -163,7 +163,7 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   - `characteristicChoice` `{ id, amount }`: "+2 do wybranej Cechy"; the pick is a characteristic
     id saved under `<entryId>/<id>` like a choice ("+2 do trzech wybranych Cech" is ids `a`, `b`, `c`).
   - `resourceMax` `{ resource, amount }`: maximum of `health` (Życie), `energy`, `stamina`
-    (Kondycja), `preparationPoints` (Punkty Przygotowania) or `triumph` ("Zwiększa
+    (Kondycja), `preparationPoints` (Punkty Przygotowania), `runicPower` or `triumph` ("Zwiększa
     bazową wartość Triumfu"). The class resource's own formula ("Triumf",
     p.255: "1/5 CHA - 2 + 1/10 poziomu") is engine code (`apps/web/src/domain/engine/
     classResources.ts`), floored once after these bonuses.
@@ -180,18 +180,18 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   - `abilityOrPoints` `{ abilityId, pool, amount }`: "otrzymujesz talent „X” (jeśli już go posiadasz,
     otrzymujesz zamiast tego +2 PU)": the ability or talent, or the PU when the character already
     owns it (bought, or given by a source gained at the same level or earlier).
-  - `armor` `{ amount, unlessWorn? }`: "zwiększa Pancerz o 1"; halves count. `unlessWorn: "Głowa"`: "jeśli postać nie nosi
+  - `armor` `{ amount, unlessArmorInSlot? }`: "zwiększa Pancerz o 1"; halves count. `unlessArmorInSlot: "Głowa"`: "jeśli postać nie nosi
     elementu pancerza na Głowie".
-  - `sheetStat` `{ stat, amount, per?, insteadOf? }`: a standing change of a number with its own formula: `courage`
+  - `derivedStat` `{ stat, amount, per?, useHigherOf? }`: a standing change of a number with its own formula: `courage`
     (Odwaga), `chargeDamage` (Szarża's damage), `maxLoad` (Maksymalne Obciążenie), `criticalChance` ("szansa na
-    trafienie krytyczne o 3%" is 3) or `magicSkills` (UM). `insteadOf` is "może zastąpić STA wartość SPT we wzorze"
-    (the sheet takes the higher one).
+    trafienie krytyczne o 3%" is 3) or `magicSkills` (UM). `useHigherOf` is "może zastąpić STA wartość SPT we wzorze"
+    (only for courage, with `from: "SPT"`). The highest eligible characteristic wins.
   - `per` `{ of, every, times?, max? }` on `characteristic`, `skillChance`, `resourceMax`, `destinyPoints`, `speed`,
-    `abilityPoints` and `sheetStat`: the part of the bonus that grows with another number of the sheet, added to `amount`. "1+1/15 SPT" is
+    `abilityPoints` and `derivedStat`: the part of the bonus that grows with another number of the sheet, added to `amount`. "1+1/15 SPT" is
     `amount: 1, per: { of: "SPT", every: 15 }`; "+3 za każdy poziom „Ukrycia”" is `amount: 0, per: { of: "skill:ukrycie",
     every: 1, times: 3 }`; a threshold ("40 STR: … o 4") is `per: { of: "STR", every: 40, times: 4, max: 4 }`. What it can
     grow with is `GrantScaleSource`. Every step is rounded down. A "wykupiony poziom" of a skill is every rank the
-    character has, bought or given.
+    character has, bought or given. For `chargeDamage`, only `{ of: characteristic, every }` applies. The sheet rounds once after adding all terms.
   Standing numeric bonuses can appear inside `choice` options. Keep situational effects (forms,
   stances, worn armor or a shield, per item or per ally) and bonuses to unmodelled stats in `text`, and list the entry
   in `apps/web/src/components/abilities/manualEntries.ts`, so the player knows to count it.

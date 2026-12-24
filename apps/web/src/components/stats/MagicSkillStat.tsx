@@ -29,9 +29,9 @@ export function MagicSkillStat() {
   const setEquipment = useCharacterStore(
     (state) => state.updateBumBonusFromEquipment,
   );
-  const { characteristics, skillRanks, sheetStats, modifierLabels } =
+  const { characteristics, skillRanks, derivedStats, modifierLabels } =
     useDerivedCharacter();
-  const bonus = sheetStats.magicSkills.bonus;
+  const bonus = derivedStats.magicSkills.bonus;
 
   const knownClassId = isClassId(classId) ? classId : null;
   const base = knownClassId

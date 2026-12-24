@@ -292,7 +292,7 @@ const data: RaceFile = {
               unit: "turn",
             },
           },
-          grants: [{ kind: "sheetStat", stat: "courage", amount: 20 }],
+          grants: [{ kind: "derivedStat", stat: "courage", amount: 20 }],
         },
         {
           id: "ability:plemiona_trolli_trolle_farraki:elortha_no_shadra",

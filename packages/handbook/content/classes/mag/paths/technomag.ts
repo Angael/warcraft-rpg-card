@@ -104,7 +104,7 @@ const data: PathFile = {
               resource: "preparationPoints",
               amount: 1,
             },
-            { kind: "sheetStat", stat: "maxLoad", amount: 2 },
+            { kind: "derivedStat", stat: "maxLoad", amount: 2 },
           ],
         },
         {

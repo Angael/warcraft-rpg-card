@@ -351,7 +351,7 @@ const data: SchoolFile = {
       activation: "pasywna",
       circle: 3,
       puCost: 2,
-      grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 2 }],
+      grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 2 }],
     },
     {
       id: "ability:wielka_ksiega_grzybow:przeznaczenie_grzybow",

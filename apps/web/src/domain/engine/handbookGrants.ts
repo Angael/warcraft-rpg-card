@@ -13,6 +13,8 @@
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
 import {
+  type ArmorSlot,
+  type DerivedStatGrant,
   GRANT_CHARACTERISTICS,
   type Grant,
   type GrantCharacteristic,
@@ -21,7 +23,6 @@ import {
   type GrantPointPool,
   type GrantResource,
   HANDBOOK_GRANTS,
-  type SheetStatGrant,
   type StatGrant,
   type TalentProgressionGrant,
   choiceKey,
@@ -481,9 +482,9 @@ export interface HandbookStatGrants {
   movement: Record<MovementKey, SkillContribution[]>;
   speed: SkillContribution[];
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
-  armor: (SkillContribution & { unlessWorn?: string })[];
+  armor: (SkillContribution & { unlessArmorInSlot?: ArmorSlot })[];
   /** Numbers with a formula of their own (Odwaga, Szarża's damage…): derive() puts them together. */
-  sheet: { sourceId: string; grant: SheetStatGrant }[];
+  sheet: { sourceId: string; grant: DerivedStatGrant }[];
 }
 
 export const emptyStatGrants = (): HandbookStatGrants => ({
@@ -557,12 +558,13 @@ const addStatGrant = (
       addPart(stats.points[grant.pool] ?? [], sourceId, grant.amount);
       return undefined;
     case "armor": {
-      const { amount, unlessWorn } = grant;
-      if (unlessWorn) stats.armor.push({ sourceId, amount, unlessWorn });
+      const { amount, unlessArmorInSlot } = grant;
+      if (unlessArmorInSlot)
+        stats.armor.push({ sourceId, amount, unlessArmorInSlot });
       else addPart(stats.armor, sourceId, amount);
       return undefined;
     }
-    case "sheetStat":
+    case "derivedStat":
       stats.sheet.push({ sourceId, grant });
       return undefined;
   }

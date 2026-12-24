@@ -4,7 +4,7 @@ import { bothPools } from "@/test/bothPools";
 import { createDefaultCharacter } from "@/types/character";
 import { expect, it } from "vitest";
 import { parseStoredCharacterAsync } from "../persist";
-import { SAVE_V8_VERSION, SAVE_VERSION, type SaveV8 } from "../saveV2";
+import { SAVE_V8_VERSION, type SaveV8 } from "../saveV2";
 import { migrateV8ToV10 } from "./v8ToV10";
 
 const WARRIOR = bothPools("pathOption:wojownik:rycerz:1:swiety_wojownik");
@@ -47,7 +47,7 @@ it.each([
 ] as const)("%s gets its own field", async (_, character, other, key) => {
   const old = v8(character, other);
   const save = migrateV8ToV10(old);
-  expect(save.schemaVersion).toBe(SAVE_VERSION);
+  expect(save.schemaVersion).toBe(10);
   expect(save.resources).toMatchObject({ [key]: 1, custom: [] });
   expect(save.resources).not.toHaveProperty("other");
   const loaded = await parseStoredCharacterAsync({ character: old });

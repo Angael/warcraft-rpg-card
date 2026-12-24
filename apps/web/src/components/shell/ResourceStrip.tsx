@@ -14,9 +14,9 @@ import type { Pool } from "@/campaign/renewal/renewal";
  */
 import {
   CLASS_POOLS,
-  RESOURCE_VISUALS,
+  type ResourceAppearance,
   type ResourceKey,
-  resourceKeyOf,
+  resourceVisual,
 } from "@/components/shared/resourceVisuals";
 import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { classResourcePools, customPools } from "@/domain/character/extraPools";
@@ -32,7 +32,7 @@ import classes from "./ResourceStrip.module.css";
 type Meter = {
   key: Pool;
   label: string;
-  resource: ResourceKey;
+  resource: ResourceKey | ResourceAppearance;
   current: number;
   max: number;
 };
@@ -41,14 +41,16 @@ type Meter = {
 const MAX_METERS = 6;
 
 function MeterView({ meter }: { meter: Meter }) {
-  const { icon: Icon, tone } = RESOURCE_VISUALS[meter.resource];
+  const { icon: Icon, tone, color } = resourceVisual(meter.resource);
   const max = Math.max(1, Math.floor(meter.max));
   const current = Math.floor(meter.current);
   const pct = Math.min(100, Math.max(0, (current / max) * 100));
   return (
     <span
       className={classes.meter}
-      style={{ "--meter-tone": `var(--tone-${tone})` } as CSSProperties}
+      style={
+        { "--meter-tone": color ?? `var(--tone-${tone})` } as CSSProperties
+      }
       {...renewalPoolProps(meter.key, tone)}
     >
       <span className={classes.meterHead}>
@@ -108,12 +110,14 @@ export function ResourceStrip() {
       ...pool,
     })),
   ];
-  for (const { field, label, current, max } of customPools(character)) {
+  for (const { field, label, current, max, appearance } of customPools(
+    character,
+  )) {
     if (meters.length >= MAX_METERS) break;
     meters.push({
       key: field,
       label,
-      resource: resourceKeyOf(label),
+      resource: appearance,
       current,
       max,
     });

@@ -1,4 +1,7 @@
-import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
+import {
+  CUSTOM_ICONS,
+  RESOURCE_VISUALS,
+} from "@/components/shared/resourceVisuals";
 import {
   parseStoredCharacterAsync,
   toPersistedCharacter,
@@ -91,5 +94,18 @@ it.each([
   expect(turnStartStep({}, saved, 1).values).toEqual({
     energy: 2,
     ...(rageGain ? { rage: 2 + rageGain } : {}),
+  });
+});
+
+it("keeps a custom pool's own icon and color even when named after a built-in pool", async () => {
+  const hero = await load(saliSave);
+  hero.resources.custom = [
+    { id: "a", name: "Gniew", current: 1, max: 4, icon: "leaf", color: "teal" },
+  ];
+  expect(
+    combatResources(hero).find(({ key }) => key === "custom:a"),
+  ).toMatchObject({
+    icon: CUSTOM_ICONS.leaf[0],
+    color: "var(--tone-resource-teal)",
   });
 });

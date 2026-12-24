@@ -198,7 +198,7 @@ const data: PathFile = {
           text: "obrażenia od zdolności w przedziale trafienia krytycznego stają się obrażeniami [[prawdziwymi|keyword:prawdziwe]]. Jeśli postać zadaje obrażenia prawdziwe, ich wartość rośnie o +1/5 poziomu postaci. Zwiększa szansę na trafienie krytyczne o +2%.",
           classPathId: "classPath:szaman:kultysta_mlota_zmierzchu",
           level: 9,
-          grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 2 }],
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 2 }],
         },
         {
           id: "pathOption:szaman:kultysta_mlota_zmierzchu:9:tysiaclecia_zniewolenia",
@@ -280,7 +280,7 @@ const data: PathFile = {
                   id: "powietrze",
                   label: "Powietrze",
                   grants: [
-                    { kind: "sheetStat", stat: "criticalChance", amount: 2 },
+                    { kind: "derivedStat", stat: "criticalChance", amount: 2 },
                   ],
                 },
                 {

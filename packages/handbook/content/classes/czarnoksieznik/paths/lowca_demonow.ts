@@ -442,7 +442,7 @@ const data: PathFile = {
           level: 5,
           activation: "pasywna",
           grants: [
-            { kind: "sheetStat", stat: "courage", amount: 20 },
+            { kind: "derivedStat", stat: "courage", amount: 20 },
             { kind: "skillChance", skillId: "skill:koncentracja", amount: 10 },
           ],
         },

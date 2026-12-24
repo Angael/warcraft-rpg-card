@@ -377,7 +377,7 @@ const data: SchoolFile = {
       ],
       grants: [
         {
-          kind: "sheetStat",
+          kind: "derivedStat",
           stat: "criticalChance",
           amount: 0,
           per: { of: "INT", every: 15 },

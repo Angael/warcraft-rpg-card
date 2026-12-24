@@ -11,8 +11,9 @@ import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
   CLASS_POOLS,
   RESOURCE_VISUALS,
+  type ResourceAppearance,
   type ResourceKey,
-  resourceKeyOf,
+  resourceVisual,
 } from "@/components/shared/resourceVisuals";
 import { classResourcePools, customPools } from "@/domain/character/extraPools";
 import { restingPools } from "@/domain/engine/pools";
@@ -84,7 +85,7 @@ interface SidebarResourceSliderProps {
   maximum?: StatBreakdown;
   value: number;
   max: number;
-  resource: ResourceKey;
+  resource: ResourceKey | ResourceAppearance;
   /** Which pool of the save it shows, for the renewal moment. */
   pool: Pool;
   /** What the app gave it this turn, right after the player raised it by hand; 0 = nothing to say. */
@@ -103,9 +104,14 @@ function SidebarResourceSlider({
   added,
   onChange,
 }: SidebarResourceSliderProps) {
-  const { icon: Icon, tone } = RESOURCE_VISUALS[resource];
+  const { icon: Icon, tone, color } = resourceVisual(resource);
   return (
-    <div {...renewalPoolProps(pool, tone)}>
+    <div
+      style={
+        color ? ({ "--tone-neutral": color } as React.CSSProperties) : undefined
+      }
+      {...renewalPoolProps(pool, tone)}
+    >
       <NudgeSlider
         name={label}
         label={
@@ -375,18 +381,20 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             }}
           />
         ))}
-        {customPools(character).map(({ id, field, label, current, max }) => (
-          <SidebarResourceSlider
-            key={field}
-            label={label}
-            value={current}
-            pool={field}
-            max={max}
-            resource={resourceKeyOf(label)}
-            added={0}
-            onChange={(value) => updateCustomResource(id, value)}
-          />
-        ))}
+        {customPools(character).map(
+          ({ id, field, label, current, max, appearance }) => (
+            <SidebarResourceSlider
+              key={field}
+              label={label}
+              value={current}
+              pool={field}
+              max={max}
+              resource={appearance}
+              added={0}
+              onChange={(value) => updateCustomResource(id, value)}
+            />
+          ),
+        )}
 
         <Stack gap={6} className={classes.points}>
           <PointsRow

@@ -163,7 +163,7 @@ const data: ClassFile = {
           classId: "class:lowca",
           level: 5,
           activation: "pasywna",
-          grants: [{ kind: "sheetStat", stat: "courage", amount: 15 }],
+          grants: [{ kind: "derivedStat", stat: "courage", amount: 15 }],
         },
         {
           id: "talent:lowca:5:dzika_bestia",

@@ -75,7 +75,7 @@ const data: PathFile = {
               per: { of: "skill:mistycyzm", every: 1 },
             },
             {
-              kind: "sheetStat",
+              kind: "derivedStat",
               stat: "magicSkills",
               amount: 0,
               per: { of: "skill:mistycyzm", every: 1, times: 2 },

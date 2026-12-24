@@ -223,7 +223,7 @@ const data: PathFile = {
                 },
               ],
             },
-            { kind: "sheetStat", stat: "courage", amount: 10 },
+            { kind: "derivedStat", stat: "courage", amount: 10 },
           ],
         },
         {

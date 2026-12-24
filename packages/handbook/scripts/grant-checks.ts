@@ -19,15 +19,17 @@
  */
 import {
   ABILITY_GRANT_ENTRY_KINDS,
+  ARMOR_SLOTS,
+  ARMOR_SLOT_LOCATIVE,
+  DERIVED_STATS,
+  type DerivedStat,
+  type DerivedStatGrant,
   GRANT_CHARACTERISTICS,
   GRANT_ENTRY_KINDS,
   GRANT_POINT_POOLS,
   GRANT_RESOURCES,
   type Grant,
-  SHEET_STATS,
   STAT_GRANT_KINDS,
-  type SheetStat,
-  type SheetStatGrant,
   type SkillGrant,
   choiceKey,
   mentionKey,
@@ -832,6 +834,7 @@ const RESOURCE_WORDS: Record<string, RegExp> = {
   stamina: /Kondycj/i,
   preparationPoints: /Przygotowani/i,
   triumph: /Triumf/i,
+  runicPower: /Mocy Runicznej/i,
 };
 
 const DECREASE = /zmniejsz|spada|traci/i;
@@ -862,7 +865,7 @@ const clausesOf = (entry: HandbookEntry): string[] =>
 const atomsOf = (clause: string): string[] =>
   clause.split(/,(?!\d|\s+wybran)|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
 
-const SHEET_STAT_WORDS: Record<SheetStat, RegExp> = {
+const DERIVED_STAT_WORDS: Record<DerivedStat, RegExp> = {
   criticalChance: /krytyczn/i,
   courage: /Odwa[gd]/i,
   chargeDamage: /Szarż/i,
@@ -968,8 +971,8 @@ export const statStated = (
     case "speed":
       names = /Szybkoś/i;
       break;
-    case "sheetStat":
-      names = SHEET_STAT_WORDS[grant.stat as SheetStat] ?? /$^/;
+    case "derivedStat":
+      names = DERIVED_STAT_WORDS[grant.stat as DerivedStat] ?? /$^/;
       break;
     case "abilityPoints":
       names = /\bPU\b/;
@@ -1000,7 +1003,7 @@ export const statStated = (
   const states = (raw: string) => {
     // "o 3%" is the whole number here, not a share of something.
     const text =
-      grant.kind === "sheetStat" ? raw.replace(/(\d)\s?%/g, "$1") : raw;
+      grant.kind === "derivedStat" ? raw.replace(/(\d)\s?%/g, "$1") : raw;
     return (
       names.test(text) &&
       (amountIn(text, amount) ||
@@ -1028,14 +1031,29 @@ export const statStated = (
 };
 
 /** "może zastąpić swoją Żywotnością (STA) wartość Ducha (SPT) we wzorze": both are named in one clause. */
-const insteadOfProblem = (
+const useHigherOfProblem = (
   entry: HandbookEntry,
   grant: Record<string, unknown>,
 ): string | undefined => {
-  const { insteadOf } = grant as unknown as SheetStatGrant;
-  return !insteadOf ||
+  const { useHigherOf, stat, per } = grant as unknown as DerivedStatGrant;
+  if (
+    stat === "chargeDamage" &&
+    per &&
+    (!GRANT_CHARACTERISTICS.includes(per.of) ||
+      per.times !== undefined ||
+      per.max !== undefined)
+  )
+    return "charge damage requires a characteristic divided by every";
+  if (
+    useHigherOf &&
+    (stat !== "courage" ||
+      useHigherOf.from !== "SPT" ||
+      !GRANT_CHARACTERISTICS.includes(useHigherOf.to))
+  )
+    return "only courage can replace SPT";
+  return !useHigherOf ||
     clausesOf(entry).some((text) =>
-      [insteadOf.from, insteadOf.to].every((name) => text.includes(name)),
+      [useHigherOf.from, useHigherOf.to].every((name) => text.includes(name)),
     )
     ? undefined
     : "no clause in the text states the swap";
@@ -1053,15 +1071,15 @@ export const statGrantIssues = (
   entry: HandbookEntry,
 ): string[] => {
   const kind = String(grant.kind);
-  if (kind === "sheetStat") {
-    const problem = insteadOfProblem(entry, grant);
+  if (kind === "derivedStat") {
+    const problem = useHigherOfProblem(entry, grant);
     if (problem) return [`${kind} ${JSON.stringify(grant)}: ${problem}`];
   }
   const label = `${kind} ${JSON.stringify({ ...grant, kind: undefined })}`;
   const shape = (): string | undefined => {
     if (
-      grant.kind === "sheetStat" &&
-      !(SHEET_STATS as readonly string[]).includes(String(grant.stat))
+      grant.kind === "derivedStat" &&
+      !(DERIVED_STATS as readonly string[]).includes(String(grant.stat))
     )
       return "unknown sheet stat";
     if (grant.per !== undefined) return scaleShapeIssue(grant);
@@ -1082,10 +1100,20 @@ export const statGrantIssues = (
         return positiveInt(grant.amount)
           ? undefined
           : "amount must be positive";
-      case "armor":
+      case "armor": {
+        const slot = grant.unlessArmorInSlot;
+        if (
+          slot !== undefined &&
+          !ARMOR_SLOTS.some(
+            (key) =>
+              key === slot && entry.text?.includes(ARMOR_SLOT_LOCATIVE[key]),
+          )
+        )
+          return "unknown armor slot or missing condition in text";
         return nonZeroInt(Number(grant.amount) * 2)
           ? undefined
           : "amount must be a non-zero whole or half number";
+      }
       case "resourceMax":
         if (
           !(GRANT_RESOURCES as readonly string[]).includes(

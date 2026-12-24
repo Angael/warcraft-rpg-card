@@ -52,8 +52,22 @@ export const OwnResources: Story = {
       resources: {
         ...character.resources,
         custom: [
-          { id: "a", name: "Determinacja", current: 5, max: 7 },
-          { id: "b", name: "Totemy", current: 1, max: 3 },
+          {
+            id: "a",
+            icon: "flame",
+            color: "rose",
+            name: "Determinacja",
+            current: 5,
+            max: 7,
+          },
+          {
+            id: "b",
+            icon: "leaf",
+            color: "teal",
+            name: "Totemy",
+            current: 1,
+            max: 3,
+          },
           { id: "c", name: "Błogosławieństwa kapłana", current: 0, max: 2 },
         ],
       },

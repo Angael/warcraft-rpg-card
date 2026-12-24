@@ -471,7 +471,7 @@ const data: ClassFile = {
             {
               kind: "armor",
               amount: 0.5,
-              unlessWorn: "Głowa",
+              unlessArmorInSlot: "Głowa",
             },
           ],
         },

@@ -145,7 +145,7 @@ const data: RaceFile = {
           name: "Nocni łowcy",
           page: 26,
           text: "zwiększa szansę na trafienie krytyczne Nocnego Elfa o 2% (4% podczas starć odbywających się po zachodzie Słońca).",
-          grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 2 }],
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 2 }],
         },
         {
           id: "ability:nocne_elfy_kaldorei:nocne_istoty",

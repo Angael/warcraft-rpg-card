@@ -144,7 +144,7 @@ interface ResourceValueProps {
 }
 
 export function ResourceValue({
-  face: { label, icon: Icon, tone, hint, canBeNegative },
+  face: { label, icon: Icon, tone, color, hint, canBeNegative },
   numbers,
   owner,
   named = false,
@@ -181,7 +181,9 @@ export function ResourceValue({
         byCondition
           ? (current) =>
               conditionColor(healthCondition({ current, max: shown.max }))
-          : undefined
+          : color
+            ? () => color
+            : undefined
       }
       hint={{ title: label, label: hint }}
       value={shown.current}
