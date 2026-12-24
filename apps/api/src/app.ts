@@ -205,6 +205,10 @@ export function createApp(opts: AppOptions) {
     });
   });
 
+  const gzip = compress({ encoding: "gzip", threshold: 0 });
+  app.use("/api/characters/*", gzip);
+  app.use("/api/admin/users/:userId/characters/*", gzip);
+
   app.use("/api/characters/*", async (c, next) => {
     const user = sessionUser(c);
     if (!user) return c.json({ error: "unauthorized" }, 401);
@@ -220,7 +224,33 @@ export function createApp(opts: AppOptions) {
   };
 
   const storeCharacter = async (c: Context, userId: number, slug: string) => {
-    const check = checkEnvelope(slug, await c.req.text());
+    const encoding =
+      c.req.header("Content-Encoding")?.toLowerCase() ?? "identity";
+    if (encoding !== "identity" && encoding !== "gzip")
+      return c.json({ error: "unsupported encoding" }, 415);
+
+    let text = "";
+    try {
+      const body = c.req.raw.body;
+      if (!body) return c.json({ error: "missing body" }, 400);
+      const stream =
+        encoding === "gzip"
+          ? body.pipeThrough(new DecompressionStream("gzip"))
+          : body;
+      // Bound the decoded payload before buffering it, even for highly compressible input.
+      const decoder = new TextDecoder();
+      let bytes = 0;
+      for await (const chunk of stream) {
+        bytes += chunk.byteLength;
+        if (bytes > MAX_ENVELOPE_BYTES)
+          return c.json({ error: "too large" }, 413);
+        text += decoder.decode(chunk, { stream: true });
+      }
+      text += decoder.decode();
+    } catch {
+      return c.json({ error: "invalid body" }, 400);
+    }
+    const check = checkEnvelope(slug, text);
     if (!check.ok) return c.json({ error: check.error }, check.status);
     if (!db.putCharacter(userId, slug, check.text, check.savedAt))
       return c.json(OUTDATED_SAVE, 409);
