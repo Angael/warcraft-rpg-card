@@ -173,7 +173,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Zmarły Czempion",
           page: 67,
-          text: "jeśli posiadasz talent „Władca Śmierci”, zyskujesz zdolności „Cios Krzyżowca”, „Konsekracja” z Księgi Pomsty Paladyna oraz „Unicestwienie” z Czarnej Księgi Śmierci. Możesz zyskać te bonusy do zdolności Rycerza Śmierci, które pochodzą z wyboru Mocy Krwi. Jeśli posiadasz inny talent poziomu 10, „Krwawienie” trwa o jedną turę dłużej.",
+          text: "jeśli posiadasz talent „Władca Śmierci”, zyskujesz zdolności „Cios Krzyżowca”, „Konsekracja” z Księgi Pomsty Paladyna oraz „Unicestwienie” z Czarnej Księgi Śmierci. Możesz zyskać te bonusy do zdolności Rycerza Śmierci, które pochodzą z wyboru Mocy Krwi.\n\nJeśli posiadasz inny talent poziomu 10, „Krwawienie” trwa o jedną turę dłużej.",
           classPathId: "classPath:wojownik:zolnierz_upadlych",
           level: 14,
           grants: [

@@ -4,12 +4,13 @@
  */
 import { type SaveV7, toSave } from "@/domain/save/saveV2";
 import type { V1CharacterRecord } from "@/domain/save/v1/types";
+import { withLegacyInventory } from "@/test/legacySave";
 import type { Character } from "@/types/character";
 
 export const legacySaveOf = (
   character: Character | V1CharacterRecord,
 ): Omit<SaveV7, "schemaVersion"> => {
-  const { schemaVersion: _version, resources, ...save } = toSave(character);
+  const { resources, ...save } = withLegacyInventory(toSave(character));
   const {
     energy,
     rage,

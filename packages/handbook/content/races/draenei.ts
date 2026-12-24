@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 380,
       },
     ],
-    text: "### Eredarowie & Argus\nEredarowie są starożytną rasą, która zrodziła się na odległej planecie o nazwie Argus. Przez tysiące lat, ich cywilizacja rozwijała się w pokoju i dobrobycie. Opanowali oni niemal do perfekcji tajniki magii i wszelkiego rzemiosła. Rządzeni byli przez trójkę najmądrzejszych Eredarów: Velena, Archimonda i Kil’Jaedena, którzy tworzyli Triumwirat. Ich dobrobyt miał być wkrótce jednak zakłócony – ich moc została bowiem dostrzeżona przez samego Sargerasa, Upadłego Tytana i stwórcę Legionu.\n\n### Sargeras & Wygnani\nSargeras ukazał się przywódcom Eredarów. Proponował im moc, wiedzę i dostatek, jakiego nie mogli sobie wyobrazić. Archimond i Kil’Jaeden zostali uwiedzeni przez obietnice boskiej istoty i jej chwałę – zamierzali postępować zgodnie z wszystkimi jej poleceniami. Velen jako jedyny miał wątpliwości. Podczas gdy medytował, objawiło mu się Naaru, istota stworzona z czystego Światła. Ostrzegła przywódcę o złych zamiarach Sargerasa i umożliwiła mu ucieczkę z rąk Tytana. Ona i jej podobne byty, miały przybyć na Argus w okrętach z magii i kryształu, by zabrać w gwiazdy tych, którzy oprą się pokusom. Velen i Ci, którzy mu zaufali, udali się na banicję i przyjęli miano Draenei, co oznacza „Wygnani”.",
+    text: "### Eredarowie & Argus\nEredarowie są starożytną rasą, która zrodziła się na odległej planecie o nazwie Argus. Przez tysiące lat, ich cywilizacja rozwijała się w pokoju i dobrobycie.\n\nOpanowali oni niemal do perfekcji tajniki magii i wszelkiego rzemiosła. Rządzeni byli przez trójkę najmądrzejszych Eredarów: Velena, Archimonda i Kil’Jaedena, którzy tworzyli Triumwirat. Ich dobrobyt miał być wkrótce jednak zakłócony – ich moc została bowiem dostrzeżona przez samego Sargerasa, Upadłego Tytana i stwórcę Legionu.\n\n### Sargeras & Wygnani\nSargeras ukazał się przywódcom Eredarów. Proponował im moc, wiedzę i dostatek, jakiego nie mogli sobie wyobrazić. Archimond i Kil’Jaeden zostali uwiedzeni przez obietnice boskiej istoty i jej chwałę – zamierzali postępować zgodnie z wszystkimi jej poleceniami.\n\nVelen jako jedyny miał wątpliwości. Podczas gdy medytował, objawiło mu się Naaru, istota stworzona z czystego Światła. Ostrzegła przywódcę o złych zamiarach Sargerasa i umożliwiła mu ucieczkę z rąk Tytana. Ona i jej podobne byty, miały przybyć na Argus w okrętach z magii i kryształu, by zabrać w gwiazdy tych, którzy oprą się pokusom. Velen i Ci, którzy mu zaufali, udali się na banicję i przyjęli miano Draenei, co oznacza „Wygnani”.",
     fields: {
       Rozmiar: "duży [1,9-2,5 m]",
       Języki: "wspólny, draenei",
@@ -56,7 +56,7 @@ const data: RaceFile = {
             height: 380,
           },
         ],
-        text: "Velen podróżował wśród gwiazd przez wiele tysiącleci. W tym czasie odnalazł wiele żyznych światów, jednak tym, na którym Draenei zawitali na najdłużej okazała się planeta Draenor. Jej mieszkańcami byli pokojowi, plemienni Orkowie, prymitywne Ogry i zadufane w sobie Arakkoa. Kiedy jednak Legion ponownie odnalazł Draenei i spaczył Orków, by Ci im służyli, Velen musiał znowu ratować się ucieczką. Ponownie wyruszyli w długą drogę, tym razem znajdując planetę zwaną Azeroth.",
+        text: "Velen podróżował wśród gwiazd przez wiele tysiącleci. W tym czasie odnalazł wiele żyznych światów, jednak tym, na którym Draenei zawitali na najdłużej okazała się planeta Draenor. Jej mieszkańcami byli pokojowi, plemienni Orkowie, prymitywne Ogry i zadufane w sobie Arakkoa.\n\nKiedy jednak Legion ponownie odnalazł Draenei i spaczył Orków, by Ci im służyli, Velen musiał znowu ratować się ucieczką. Ponownie wyruszyli w długą drogę, tym razem znajdując planetę zwaną Azeroth.",
         fields: {
           Przynależność: "Przymierze",
           "Cechy rasowe": "+3 STA",
@@ -119,7 +119,7 @@ const data: RaceFile = {
             height: 385,
           },
         ],
-        text: "W dniu ucieczki Draenei z Argus, ku gwiazdom ruszyło wiele kryształowych okrętów. Większość podążyła za Prorokiem Velenem, by odnaleźć gdzieś wśród światła obcych słońc swój nowy dom. Część jednak zdecydowała się obrać drogę zemsty, drogę wojny. Przez tysiąclecia prowadzili oni walki partyzanckie przeciwko Legionowi, tytułując się Armią Światłości. Nie spoczną, póki zło nie zostanie całkowicie wykorzenione.",
+        text: "W dniu ucieczki Draenei z Argus, ku gwiazdom ruszyło wiele kryształowych okrętów. Większość podążyła za Prorokiem Velenem, by odnaleźć gdzieś wśród światła obcych słońc swój nowy dom.\n\nCzęść jednak zdecydowała się obrać drogę zemsty, drogę wojny. Przez tysiąclecia prowadzili oni walki partyzanckie przeciwko Legionowi, tytułując się Armią Światłości. Nie spoczną, póki zło nie zostanie całkowicie wykorzenione.",
         fields: {
           Przynależność: "Przymierze",
           "Cechy rasowe": "+3 STA, +2 SPT, -2 INT",
@@ -192,7 +192,7 @@ const data: RaceFile = {
             height: 477,
           },
         ],
-        text: "Ci Draenei, którym nie udało się opuścić Draenoru, musieli uciekać się do szukania schronień w niedostępnych lasach i moczarach. Wraz z upływem czasu, niestabilna energia Fel wywierała coraz większy wpływ na ich ciała. Z czasem Światło przestało słuchać ich modlitw, a ciała stały się zmutowanymi korpusami. Mimo, że zostali „złamani”, Draenei nie zamierzają się poddać, dopóki tli się jeszcze w ich sercach choćby niewielka nadzieja.\n\n- +1 Odporności na Magię",
+        text: "Ci Draenei, którym nie udało się opuścić Draenoru, musieli uciekać się do szukania schronień w niedostępnych lasach i moczarach. Wraz z upływem czasu, niestabilna energia Fel wywierała coraz większy wpływ na ich ciała. Z czasem Światło przestało słuchać ich modlitw, a ciała stały się zmutowanymi korpusami.\n\nMimo, że zostali „złamani”, Draenei nie zamierzają się poddać, dopóki tli się jeszcze w ich sercach choćby niewielka nadzieja.\n\n- +1 Odporności na Magię",
         fields: {
           Przynależność: "Neutralne",
           "Cechy rasowe": "+3 AGY, +3 PER, -3 CHA",

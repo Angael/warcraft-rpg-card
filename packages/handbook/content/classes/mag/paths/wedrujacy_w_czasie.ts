@@ -56,7 +56,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Skradziony czas",
           page: 172,
-          text: "otrzymujesz zasób Piasków Czasu (PC), który pozwala Ci używać zdolności zdobywanej w tej ścieżce. Możesz posiadać maksymalnie 4 PC. Generujesz 1 PC za każdym razem gdy użyjesz „Zaklęcia Spowalniającego” lub [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] [Tryb Heroiczny zapewnia 2 PC]. Możesz użyć 4 PC, by kolejne użycie „Zaklęcia Spowalniającego” stało się akcją darmową.",
+          text: "otrzymujesz zasób Piasków Czasu (PC), który pozwala Ci używać zdolności zdobywanej w tej ścieżce. Możesz posiadać maksymalnie 4 PC.\n\nGenerujesz 1 PC za każdym razem gdy użyjesz „Zaklęcia Spowalniającego” lub [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] [Tryb Heroiczny zapewnia 2 PC]. Możesz użyć 4 PC, by kolejne użycie „Zaklęcia Spowalniającego” stało się akcją darmową.",
           classPathId: "classPath:mag:wedrujacy_w_czasie",
           level: 1,
         },

@@ -253,7 +253,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Słowo Cienia: Głód",
           page: 116,
-          text: "[„Objęcia Cieni”] – wrogowie na obszarze muszą zdać test na „Wytrzymałość”. Jeśli go nie zdadzą, otrzymują karę -10 do wszystkich akcji. Jeśli cele były głodne, rzut na „Wytrzymałość” wykonują dwukrotnie i wybierają gorszy wynik. Efekt utrzymuje się do momentu zjedzenia jakiegokolwiek pokarmu. Nie działa na cele nie mogące odczuwać głodu.",
+          text: "[„Objęcia Cieni”] – wrogowie na obszarze muszą zdać test na „Wytrzymałość”. Jeśli go nie zdadzą, otrzymują karę -10 do wszystkich akcji. Jeśli cele były głodne, rzut na „Wytrzymałość” wykonują dwukrotnie i wybierają gorszy wynik.\n\nEfekt utrzymuje się do momentu zjedzenia jakiegokolwiek pokarmu. Nie działa na cele nie mogące odczuwać głodu.",
           classPathId: "classPath:kaplan:kaplan_uczty",
           level: 10,
           fields: {

@@ -65,7 +65,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Wykrzywienie Natury",
           page: 132,
-          text: "jeśli postać posiada przynajmniej 50 punktów Szaleństwa, może skażać otaczającą naturę. W miejscach, gdzie używasz wiele magii, rośliny zaczynają chorować, przybierać nienaturalne kształty, a zwierzęta szaleją – wszystkie istoty nie będące sojusznikami Druida zyskują na takim obszarze karę -10 do UM, jak również wartość ich uzdrowień maleje o 1. Czas wymagany do skażenia zależy od obszaru i jest określany przez Mistrza Gry, jednak najczęściej jest bliski 1 godziny.",
+          text: "jeśli postać posiada przynajmniej 50 punktów Szaleństwa, może skażać otaczającą naturę.\n\nW miejscach, gdzie używasz wiele magii, rośliny zaczynają chorować, przybierać nienaturalne kształty, a zwierzęta szaleją – wszystkie istoty nie będące sojusznikami Druida zyskują na takim obszarze karę -10 do UM, jak również wartość ich uzdrowień maleje o 1. Czas wymagany do skażenia zależy od obszaru i jest określany przez Mistrza Gry, jednak najczęściej jest bliski 1 godziny.",
           classPathId: "classPath:druid:druid_koszmaru",
           level: 1,
         },
@@ -199,7 +199,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Ciało Koszmarów",
           page: 132,
-          text: "ciało Druida może stać się amalgamatem posiadanych form, co pozwala mu korzystać z części ich bonusów w bazowej formie. Możesz korzystać z 1 bonusu na raz [wymaga posiadania danej formy jako wykupionej].\n- Forma Niedźwiedzia: +4 Życia, +1 Pancerza\n- Forma Kota: obrażenia ataków podstawowych rosną o +1/20 AGY, +5 szansy na „Unik”\n- Forma Morsa: +6 Życia, +2/+3/+5 do ruchu w wodzie, -1/-2/-3 do ruchu na lądzie\n- Forma Wrony: zwiększa UM o 5, a obrażenia zdolności o 1. Zwiększa zasięg skoków (w dal o 3, a wzwyż o 2).\n- Forma Jelenia: +1/+2/+3 do ruchów (na lądzie), zwiększa obrażenia szarży o 1d4\n\nAktywacja „Ciała Koszmarów” jest akcją darmową o koszcie 1 Punku Przygotowania i trwa do godziny. Użycie zwierzęcej formy przerywa bonus (poza wejściem w formę odpowiadającą bonusowi – wtedy po wyjściu z niej, bonus pozostaje). Podczas gdy bonus jest aktywny, postać zyskuje +10 do testów na „Zastraszanie & Przesłuchiwanie”. Zapewnia postaci +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
+          text: "ciało Druida może stać się amalgamatem posiadanych form, co pozwala mu korzystać z części ich bonusów w bazowej formie. Możesz korzystać z 1 bonusu na raz [wymaga posiadania danej formy jako wykupionej].\n- Forma Niedźwiedzia: +4 Życia, +1 Pancerza\n- Forma Kota: obrażenia ataków podstawowych rosną o +1/20 AGY, +5 szansy na „Unik”\n- Forma Morsa: +6 Życia, +2/+3/+5 do ruchu w wodzie, -1/-2/-3 do ruchu na lądzie\n- Forma Wrony: zwiększa UM o 5, a obrażenia zdolności o 1. Zwiększa zasięg skoków (w dal o 3, a wzwyż o 2).\n- Forma Jelenia: +1/+2/+3 do ruchów (na lądzie), zwiększa obrażenia szarży o 1d4\n\nAktywacja „Ciała Koszmarów” jest akcją darmową o koszcie 1 Punku Przygotowania i trwa do godziny. Użycie zwierzęcej formy przerywa bonus (poza wejściem w formę odpowiadającą bonusowi – wtedy po wyjściu z niej, bonus pozostaje).\n\nPodczas gdy bonus jest aktywny, postać zyskuje +10 do testów na „Zastraszanie & Przesłuchiwanie”. Zapewnia postaci +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
           fields: {
             "Czas rzucania": "darmowe",
             Koszt: "1 Punkt Przygotowania",

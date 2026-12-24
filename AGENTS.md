@@ -56,6 +56,7 @@ Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaig
 - Rule text, stat formulas and rule tables on the sheet (tooltips, BUM, skill prices, starter weapon stats): read them with `src/lib/handbookRules.ts`, never retype them. A number the handbook only gives in prose may be typed in code, with its sentence checked in `handbookRules.test.ts`.
 - Runtime engine: `src/domain/engine/derive.ts` (inputs in `inputs.ts`); path levels/talent tiers: `src/domain/engine/progression.ts`.
 - Ability text/price/requirements: `src/domain/abilities/handbookAbilities.ts`; buy book access: `src/domain/abilities/abilityBook.ts`.
+- Carried items (weapons, armor, backpack) are one list, `character.gear`: types, worn armor and load in `src/domain/character/gear.ts`; the numbers an item adds to the sheet in `src/domain/character/gearEffects.ts`. An item saves only its text and which written bonuses are on.
 - Creation options (races/origins/classes/paths): `src/domain/character/creationOptions.ts`; starter kits (app data, the handbook only has prose): `src/data/starterKits.ts`.
 - Save versions and pure migration steps: `src/domain/save/saveV2.ts`, `src/domain/save/migrations/*`.
 - v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/`. Migrator-only; never import them from sheet code, never regenerate them.

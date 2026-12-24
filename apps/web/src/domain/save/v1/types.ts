@@ -3,6 +3,7 @@ import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { UnifiedAlchemyRecipeCircle } from "@/types/grants/unified";
 import type { NamedResource, Resource, Resources } from "@/types/schemas";
+import type { LegacyInventory } from "../legacyInventory";
 import type { AlchemyWithQuestMarks } from "../saveV2";
 import type { V1SchoolId } from "./schoolIds";
 
@@ -18,6 +19,9 @@ interface V1Resources extends Resources {
 export interface V1CharacterRecord extends Character {
   resources: V1Resources;
   alchemy: AlchemyWithQuestMarks;
+  weapons?: LegacyInventory["weapons"];
+  equipment: Character["equipment"] & Partial<LegacyInventory["equipment"]>;
+  abilities: Character["abilities"] & { bumBonusFromEquipment?: number };
   grantLedger: GrantLedger;
 }
 

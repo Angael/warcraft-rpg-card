@@ -18,9 +18,19 @@ import {
   CHARACTERISTIC_NAMES,
   type Characteristic,
 } from "@/types/enums";
-import { NumberStepper, Pips, PlainButton, Popover, Text, UiTile } from "@/ui";
-import { Target } from "lucide-react";
+import {
+  NumberStepper,
+  Pips,
+  PlainButton,
+  Popover,
+  Tooltip,
+  UiTile,
+} from "@/ui";
+import { LockKeyhole, Target } from "lucide-react";
+import { Info } from "lucide-react";
+import { useState } from "react";
 import s from "./CharacteristicsTile.module.css";
+import { EquipmentSources } from "./EquipmentSources";
 import ed from "./statEditor.module.css";
 
 const UPGRADE_STEP = 5;
@@ -42,6 +52,7 @@ const signed = (value: number) =>
   value < 0 ? `−${Math.abs(value)}` : `+${value}`;
 
 function CharacteristicEditor({ stat }: { stat: Characteristic }) {
+  const [editingBase, setEditingBase] = useState(false);
   const values = useCharacterStore(
     (state) => state.character.characteristics[stat],
   );
@@ -65,12 +76,26 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
   return (
     <div className={ed.editor}>
       <div className={ed.line}>
-        <span>Baza</span>
-        <NumberStepper
-          label={`${stat} baza`}
-          value={values.base}
-          onChange={(base) => updateCharacteristic(stat, { base })}
-        />
+        <span>
+          Baza<small>Wartość z tworzenia postaci</small>
+        </span>
+        {editingBase ? (
+          <NumberStepper
+            label={`${stat} baza`}
+            value={values.base}
+            onChange={(base) => updateCharacteristic(stat, { base })}
+          />
+        ) : (
+          <PlainButton
+            className={s.correctBase}
+            aria-label={`Popraw bazę ${stat}: ${values.base}`}
+            onClick={() => setEditingBase(true)}
+          >
+            <LockKeyhole size={13} aria-hidden />
+            <b>{values.base}</b>
+            <small>Popraw</small>
+          </PlainButton>
+        )}
       </div>
 
       <div className={ed.line}>
@@ -115,15 +140,7 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
         </div>
       </div>
 
-      <div className={ed.line}>
-        <span>Ekwipunek</span>
-        <NumberStepper
-          label={`${stat} ekwipunek`}
-          value={values.equipment}
-          onChange={(equipment) => updateCharacteristic(stat, { equipment })}
-        />
-      </div>
-
+      <EquipmentSources stat={stat} />
       <div className={ed.line}>
         <span>Tymczasowo</span>
         <NumberStepper
@@ -133,10 +150,6 @@ function CharacteristicEditor({ stat }: { stat: Characteristic }) {
           tone={values.temporary !== 0 ? "magic" : undefined}
         />
       </div>
-
-      <Text size="xs" color="muted" className={ed.rule}>
-        {TOOLTIPS[stat]}
-      </Text>
     </div>
   );
 }
@@ -214,7 +227,19 @@ export function CharacteristicsTile() {
               key={stat}
               width={330}
               placement="bottom-start"
-              title={CHARACTERISTIC_NAMES[stat]}
+              title={
+                <>
+                  {CHARACTERISTIC_NAMES[stat]}
+                  <Tooltip content={TOOLTIPS[stat]}>
+                    <PlainButton
+                      className={ed.info}
+                      aria-label={`Opis ${stat}`}
+                    >
+                      <Info size={15} />
+                    </PlainButton>
+                  </Tooltip>
+                </>
+              }
               aside={<span className={ed.headTotal}>{total}</span>}
               trigger={
                 <PlainButton

@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 770,
       },
     ],
-    text: "### Królestwo za Murem\nPodczas gdy reszta Wschodnich Królestw zmagała się z kryzysami Trzeciej Wojny, Królestwo Gilneas postanowiło osłonić się przed zmartwieniami budując ogromny mur. Państwo zerwało kontakty z zewnętrznym światem i rozpoczęło politykę izolacyjną.\n\n### Klątwa Wilka\nW ciągu ostatnich lat, na granicach Gilneas zaczęły pojawiać się dziwne, podobne do wilków humanoidalne istoty. Nie wiadomo dokładnie skąd pochodziły – niektórzy twierdzą, że były efektem eksperymentów\n\n### Magów Królewskich, Mającym na Celu Powstrzymanie\n\nNieumarłych, inni mówią, że to starożytne potwory stworzone przez magię starszą niż ludzkość. Pewnym jest natomiast, że ugryzienie przez taką istotę nakłada na nieszczęsną ofiarę klątwę. Po kilku dniach gorączki i omamów, człowiek przemienia się w potwora.\n\n### Inwazja Porzuconych\nZ kryzysu wewnętrznego wywołanego pojawieniem się Worgenów skorzystali Porzuceni. Wypowiedzieli ukrytemu za murem Królestwu otwartą wojnę, której Gilneas nie mógł wygrać. Większość populacji udała się na tułaczkę po wielkim, nieznanym świecie.",
+    text: "### Królestwo za Murem\nPodczas gdy reszta Wschodnich Królestw zmagała się z kryzysami Trzeciej Wojny, Królestwo Gilneas postanowiło osłonić się przed zmartwieniami budując ogromny mur. Państwo zerwało kontakty z zewnętrznym światem i rozpoczęło politykę izolacyjną.\n\n### Klątwa Wilka\nW ciągu ostatnich lat, na granicach Gilneas zaczęły pojawiać się dziwne, podobne do wilków humanoidalne istoty. Nie wiadomo dokładnie skąd pochodziły – niektórzy twierdzą, że były efektem eksperymentów Magów Królewskich, mającym na celu powstrzymanie Nieumarłych, inni mówią, że to starożytne potwory stworzone przez magię starszą niż ludzkość.\n\nPewnym jest natomiast, że ugryzienie przez taką istotę nakłada na nieszczęsną ofiarę klątwę. Po kilku dniach gorączki i omamów, człowiek przemienia się w potwora.\n\n### Inwazja Porzuconych\nZ kryzysu wewnętrznego wywołanego pojawieniem się Worgenów skorzystali Porzuceni. Wypowiedzieli ukrytemu za murem Królestwu otwartą wojnę, której Gilneas nie mógł wygrać. Większość populacji udała się na tułaczkę po wielkim, nieznanym świecie.",
     fields: {
       Rozmiar: "średni [człowiek: 1,6-1,9 m, Worgen: 1,8-2,1 m]",
       Języki: "wspólny, ludzki",
@@ -115,7 +115,7 @@ const data: RaceFile = {
             height: 770,
           },
         ],
-        text: "Dotknięci Klątwą Wilka obywatele Gilneas uczą się kontrolować swoje zwierzęce instynkty. To co wydało się z początku koszmarem na jawie, rozpoczęło rodzić owoce. Worgeni poprzysięgli przekuć tę klątwę w swoją siłę. Wielu zaciągnęło się do armii Przymierza, inni podróżują po świecie jako poszukiwacze przygód. Każdy chce odnaleźć swoje miejsce w wielkim świecie.",
+        text: "Dotknięci Klątwą Wilka obywatele Gilneas uczą się kontrolować swoje zwierzęce instynkty. To co wydało się z początku koszmarem na jawie, rozpoczęło rodzić owoce.\n\nWorgeni poprzysięgli przekuć tę klątwę w swoją siłę. Wielu zaciągnęło się do armii Przymierza, inni podróżują po świecie jako poszukiwacze przygód. Każdy chce odnaleźć swoje miejsce w wielkim świecie.",
         fields: {
           "Cechy rasowe": "+3 STR, +3 AGY, -3 INT",
           Otrzymuje: "„Zastraszenie & Przesłuchiwanie (1)”",
@@ -157,7 +157,7 @@ const data: RaceFile = {
           kind: "ability",
           name: "Forma Wilka",
           page: 24,
-          text: "przeklęty człowiek może zmieniać swoją formę w Worgena. W tej postaci zasięg jego Szarży i Biegu jest zwiększony o 1, a jego szansa na trafienie krytyczne rośnie o 3%. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY (zwarcie). Transformacja jest darmową, pewną akcją. Powrót do formy Człowieka zajmuje 0,5 tury i jest pewną akcją typu „Inne”.",
+          text: "przeklęty człowiek może zmieniać swoją formę w Worgena. W tej postaci zasięg jego Szarży i Biegu jest zwiększony o 1, a jego szansa na trafienie krytyczne rośnie o 3%. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY (zwarcie).\n\nTransformacja jest darmową, pewną akcją. Powrót do formy Człowieka zajmuje 0,5 tury i jest pewną akcją typu „Inne”.",
         },
         {
           id: "ability:krolestwo_gilneas_worgeni:klatwa_wilka",

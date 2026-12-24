@@ -119,7 +119,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Splot Ducha",
           page: 146,
-          text: "na początku każdej swojej tury, możesz zmniejszyć swoje szanse na sukces akcji\n- -30, aby cel twojego Zaklinania Bojowego otrzymał bonus +10 do sukcesu akcji, +3% szansy na trafienie krytyczne, oraz 2d4/+1d4 [[Osłony|keyword:oslona]] do końca kolejnej tury Szamana.",
+          text: "na początku każdej swojej tury, możesz zmniejszyć swoje szanse na sukces akcji -30, aby cel twojego Zaklinania Bojowego otrzymał bonus +10 do sukcesu akcji, +3% szansy na trafienie krytyczne, oraz 2d4/+1d4 [[Osłony|keyword:oslona]] do końca kolejnej tury Szamana.",
           classPathId: "classPath:szaman:zaklinacz_bojowy",
           level: 4,
         },

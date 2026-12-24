@@ -3,7 +3,7 @@
  * gives the first two a field of their own and keeps the player's as a list, so none pushes another out.
  * v8 also kept the player's marks of the "Zielarz" quests beside the counter of Preparation Points that measures them.
  * v10 has the counter alone, so a marked quest lifts it to its target: no reward is lost.
- * (9 was only written by previews of the item list, #116.)
+ * (9 is the item list of #116, made from v7 at the same time: ./v9ToV12.ts.)
  */
 import { HERBALISM_QUESTS } from "@/domain/alchemy/handbookAlchemy";
 import {
@@ -11,7 +11,12 @@ import {
   type ClassResourceKey,
 } from "@/domain/engine/classResources";
 import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
-import { type SaveV8, type SaveV10, characterFromSave } from "../saveV2";
+import {
+  SAVE_VERSION,
+  type SaveV8,
+  type SaveV10,
+  characterFromSave,
+} from "../saveV2";
 
 /** What the slot was, by the name on the sheet; players shorten Moc Runiczna. */
 const knownKey = (name: string): ClassResourceKey | undefined => {
@@ -61,7 +66,13 @@ export const migrateV8ToV10 = (save: SaveV8): SaveV10 => {
   const name = other?.name.trim() ?? "";
   const key = knownKey(name);
   // Only a character that owns the ability has the resource; otherwise it was the player's own one.
-  if (key && characterFromSave(next).resources[key]) {
+  // Items cannot give one, so the old inventory is left out.
+  const owner = characterFromSave({
+    ...next,
+    schemaVersion: SAVE_VERSION,
+    gear: [],
+  });
+  if (key && owner.resources[key]) {
     next.resources[key] = other.current;
   } else if (name && other.max) {
     const { current, max } = other;

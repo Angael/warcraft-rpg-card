@@ -395,7 +395,7 @@ const data: ClassFile = {
           classId: "class:paladyn",
           level: 25,
           activation: "aktywna",
-          text: "zwiększasz obrażenia sojuszników w promieniu 7 j. Pierwsza akcja ofensywna, jaką dany sojusznik zada obrażenia (wykonano rzut na obrażenia) w swojej najbliższej turze, zwiększy te obrażenia zwiększone o +5 [W przypadku zdolności „grad”, obrażenia dodawane są tylko przy pierwszej instancji. W przypadku zdolności obejmujących więcej niż 1 cel, wartość bonusu wynosi +3]. Można użyć raz na godzinę.",
+          text: "zwiększasz obrażenia sojuszników w promieniu 7 j.\n\nPierwsza akcja ofensywna, jaką dany sojusznik zada obrażenia (wykonano rzut na obrażenia) w swojej najbliższej turze, zwiększy te obrażenia zwiększone o +5 [W przypadku zdolności „grad”, obrażenia dodawane są tylko przy pierwszej instancji. W przypadku zdolności obejmujących więcej niż 1 cel, wartość bonusu wynosi +3]. Można użyć raz na godzinę.",
           fields: {
             Typ: "[[wzmocnienie|keyword:wzmocnienie]]",
             "Czas rzucania": "1 tura",

@@ -20,7 +20,7 @@ const data: ClassFile = {
       width: 400,
       height: 333,
     },
-    text: "Ekwipunek początkowy:\n- Kostur\n- Święty wisiorek [naszyjnik] (+3 losowa cecha, 0,25 j.)\n- 4x Pochodnia\n- prowiant na 4 dni\n\nZdolności:\n- „Uzdrowienie” (aktywna) lub „Uderzenie Umysłu” (aktywna)\n- „Słowo Mocy: Tarcza” (aktywna)\n\nUmiejętności podstawowe: [[Przekonywanie & Dyplomacja|skill:przekonywanie_dyplomacja]] (1), [[Mistycyzm|skill:mistycyzm]] (1), [[Pierwsza Pomoc & Medycyna|skill:pierwsza_pomoc_medycyna]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\n[[Wyczucie Aury|skill:wyczucie_aury]] (1), [[Koncentracja|skill:koncentracja]] (1)\n\nUmiejętności zaawansowane:\n\n[[Sztuka Magiczna|skill:sztuka_magiczna]] (1 i 2)",
+    text: "Ekwipunek początkowy:\n- Kostur\n- Święty wisiorek [naszyjnik] (+3 losowa cecha, 0,25 j.)\n- 4x Pochodnia\n- prowiant na 4 dni\n\nZdolności:\n- „Uzdrowienie” (aktywna) lub „Uderzenie Umysłu” (aktywna)\n- „Słowo Mocy: Tarcza” (aktywna)\n\nUmiejętności podstawowe: [[Przekonywanie & Dyplomacja|skill:przekonywanie_dyplomacja]] (1), [[Mistycyzm|skill:mistycyzm]] (1), [[Pierwsza Pomoc & Medycyna|skill:pierwsza_pomoc_medycyna]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Wyczucie Aury|skill:wyczucie_aury]] (1), [[Koncentracja|skill:koncentracja]] (1)\n\nUmiejętności zaawansowane: [[Sztuka Magiczna|skill:sztuka_magiczna]] (1 i 2)",
     fields: {
       "Dostępny typ pancerza": "tkanina",
       Cechy: "+4 SPT, +2 CHA",
@@ -338,7 +338,7 @@ const data: ClassFile = {
           kind: "talent",
           name: "Chroń mnie, Światłości!",
           page: 304,
-          text: "„Chroń mnie, Światłości!” (pasywna) – kiedy któryś z sojuszników traci przytomność, zyskujesz dodatkowe 0,5 tury w swojej następnej turze (efekt może aktywować się nie częściej, niż raz na sojusznika na godzinę). Dodatkowo, twoje następne zaklęcie leczące (jeśli jest skierowane w kierunku tego nieprzytomnego celu), kosztuje o 1 Energii mniej, jak również automatycznie przywróci maksymalną możliwą wartość uzdrowienia.",
+          text: "„Chroń mnie, Światłości!” (pasywna) – kiedy któryś z sojuszników traci przytomność, zyskujesz dodatkowe 0,5 tury w swojej następnej turze (efekt może aktywować się nie częściej, niż raz na sojusznika na godzinę).\n\nDodatkowo, twoje następne zaklęcie leczące (jeśli jest skierowane w kierunku tego nieprzytomnego celu), kosztuje o 1 Energii mniej, jak również automatycznie przywróci maksymalną możliwą wartość uzdrowienia.",
           classId: "class:kaplan",
           level: 25,
           activation: "pasywna",

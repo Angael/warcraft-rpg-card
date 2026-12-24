@@ -27,6 +27,9 @@ export type ModifierTarget =
         | "runicPower";
     }
   | { kind: "points"; pool: ModifierPointsPool }
+  | { kind: "movement" | "charge" | "run" | "resistance" }
+  | { kind: "speed" }
+  | { kind: "criticalChance" }
   | { kind: "armor" }
   | { kind: "damage" }
   | { kind: "um" };

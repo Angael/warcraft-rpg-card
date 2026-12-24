@@ -14,7 +14,7 @@ const data: RaceFile = {
         height: 698,
       },
     ],
-    text: "### Prości Mieszkańcy Lasów\n\nHozeni to lud podobny do małp, dysponujący jednak większą od nich inteligencją. Rasa ta zamieszkuje Pandarię, z głównymi siedzibami obecnymi w Jadeitowym Lesie na wschodzie kontynentu, jednak osady Hozenów można spotkać na wielu wyspach Wielkiego Morza. Przedstawiciele tej rasy słyną z „niedojrzałego” zachowania, płatania dowcipów i wprowadzania zamętu, jednak też z poszukiwania radości w życiu. Przedstawiciele innych ras, którzy napotkali Hozenów opisują ich jako „Grupę 14-latków biegających i bawiących się w lasach”.\n\nHozeni byli niegdyś jedną z ras podporządkowanych przez straszliwych i brutalnych Mogu. Zbuntowali się oni jednak razem z Pandarenami i uwolnili się z niewoli rasy olbrzymów. Hozeni bardzo cenią sobie swobodę, jednak podchodzą z ciekawością do wszelkich obcych.",
+    text: "### Prości Mieszkańcy Lasów\n\nHozeni to lud podobny do małp, dysponujący jednak większą od nich inteligencją. Rasa ta zamieszkuje Pandarię, z głównymi siedzibami obecnymi w Jadeitowym Lesie na wschodzie kontynentu, jednak osady Hozenów można spotkać na wielu wyspach Wielkiego Morza.\n\nPrzedstawiciele tej rasy słyną z „niedojrzałego” zachowania, płatania dowcipów i wprowadzania zamętu, jednak też z poszukiwania radości w życiu. Przedstawiciele innych ras, którzy napotkali Hozenów opisują ich jako „Grupę 14-latków biegających i bawiących się w lasach”.\n\nHozeni byli niegdyś jedną z ras podporządkowanych przez straszliwych i brutalnych Mogu. Zbuntowali się oni jednak razem z Pandarenami i uwolnili się z niewoli rasy olbrzymów. Hozeni bardzo cenią sobie swobodę, jednak podchodzą z ciekawością do wszelkich obcych.",
     fields: {
       Rozmiar: "średni [1,2-1,6 m]",
       Języki: "wspólny, hozen, pandareński lub mogu",
@@ -69,7 +69,7 @@ const data: RaceFile = {
       kind: "ability",
       name: "Małpia Ucieczka",
       page: 43,
-      text: "możesz wykonać specjalną akcję „Bieg” za 0,5 tury mniej. Jeśli wykorzystasz tą akcję, nie wywołasz ataków okazji, a wszystkie istoty na obszarze rozbłysku wokół punktu początkowego zostają spowolnione (2,1). Małpią Ucieczkę możesz wykonać jedynie jednokrotnie – potem, musisz zjeść 1 porcję dziennego prowiantu, by efektu można było użyć ponownie.",
+      text: "możesz wykonać specjalną akcję „Bieg” za 0,5 tury mniej. Jeśli wykorzystasz tą akcję, nie wywołasz ataków okazji, a wszystkie istoty na obszarze rozbłysku wokół punktu początkowego zostają spowolnione (2,1).\n\nMałpią Ucieczkę możesz wykonać jedynie jednokrotnie – potem, musisz zjeść 1 porcję dziennego prowiantu, by efektu można było użyć ponownie.",
     },
     {
       id: "ability:hozeni:gibka_malpa",

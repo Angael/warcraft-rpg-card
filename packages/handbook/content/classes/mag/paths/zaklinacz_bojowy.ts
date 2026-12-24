@@ -40,7 +40,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Zaklinanie Bojowe",
           page: 170,
-          text: "na początku walki, możesz objąć elementy pancerza jednego sojusznika (nie siebie) jednym typem poznanego Zaklęcia z Księgi Zaklinania. Użycie Zaklęcia Kręgu II i III zawiera w sobie również ulepszenia wcześniejszych kręgów danego rodzaju. Zaklinanie Bojowe kosztuje 4 Energii i 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], nie posiada standardowego kosztu, czasu nakładania ani wymagań, ale znika po minucie poza walką. Można użyć Zaklinania Bojowego na standardowo zaklętym ekwipunku bez utraty pierwotnych wzmocnień.",
+          text: "na początku walki, możesz objąć elementy pancerza jednego sojusznika (nie siebie) jednym typem poznanego Zaklęcia z Księgi Zaklinania. Użycie Zaklęcia Kręgu II i III zawiera w sobie również ulepszenia wcześniejszych kręgów danego rodzaju.\n\nZaklinanie Bojowe kosztuje 4 Energii i 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], nie posiada standardowego kosztu, czasu nakładania ani wymagań, ale znika po minucie poza walką. Można użyć Zaklinania Bojowego na standardowo zaklętym ekwipunku bez utraty pierwotnych wzmocnień.",
           classPathId: "classPath:mag:zaklinacz_bojowy",
           level: 1,
         },

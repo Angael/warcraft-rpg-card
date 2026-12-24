@@ -12,7 +12,7 @@ import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { CharacteristicPlates } from "@/components/stats/CharacteristicsTile";
 import { DerivedStats } from "@/components/stats/DerivedStatsTile";
 import { SkillRows } from "@/components/stats/SkillList";
-import { WeaponRack } from "@/components/weapons/WeaponsTile";
+import { WeaponRack, battleGear } from "@/components/weapons/WeaponsTile";
 import { formulaValuesOf } from "@/domain/character/formulaValues";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { Character } from "@/types/character";
@@ -55,6 +55,7 @@ function StatsView({
   character,
   onEdit,
 }: { character: Character; onEdit?: OnEdit }) {
+  const gear = battleGear(character.gear);
   return (
     <Stack gap="lg">
       <div className={s.resources}>
@@ -86,12 +87,9 @@ function StatsView({
       <Section title="Obrona i ruch">
         <DerivedStats character={character} />
       </Section>
-      {character.weapons.length ? (
+      {gear.length ? (
         <Section title="Uzbrojenie">
-          <WeaponRack
-            weapons={character.weapons}
-            values={formulaValuesOf(character)}
-          />
+          <WeaponRack gear={gear} values={formulaValuesOf(character)} />
         </Section>
       ) : null}
     </Stack>

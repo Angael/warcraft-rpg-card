@@ -22,7 +22,7 @@ test("a v1 save upgrades to the current version and loads the migrator only once
   await expect(ws).toBeVisible();
   await expect
     .poll(() => readSave(page))
-    .toMatchObject({ character: { schemaVersion: 11 } });
+    .toMatchObject({ character: { schemaVersion: 12 } });
   expect(migrationRequests).not.toHaveLength(0);
 
   migrationRequests.length = 0;

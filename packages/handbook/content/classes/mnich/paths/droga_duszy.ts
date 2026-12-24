@@ -262,7 +262,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Ogień zaporowy",
           page: 117,
-          text: "jeśli twoja Manifestacja znajduje się obok Ciebie lub na trajektorii pocisku/strzału skierowanego w Ciebie, możesz poświęcić 0,5 tury z twojej najbliższej tury, by móc wyprowadzić przeciwstawny atak przy pomocy Manifestacji. Wybierasz atak lub zdolność ofensywną Manifestacji, po czym rzucasz na sukces akcji, a następnie na jej obrażenia. Musi być to akcja, którą da się wykonać w 0,5 tury. Odejmujesz obrażenia ciosu od obrażeń wyprowadzonego w Ciebie ciosu. Nie można wyprowadzić przeciwko atakom obszarowym. Można użyć po niepowodzeniu akcji „Unik”.",
+          text: "jeśli twoja Manifestacja znajduje się obok Ciebie lub na trajektorii pocisku/strzału skierowanego w Ciebie, możesz poświęcić 0,5 tury z twojej najbliższej tury, by móc wyprowadzić przeciwstawny atak przy pomocy Manifestacji. Wybierasz atak lub zdolność ofensywną Manifestacji, po czym rzucasz na sukces akcji, a następnie na jej obrażenia. Musi być to akcja, którą da się wykonać w 0,5 tury. Odejmujesz obrażenia ciosu od obrażeń wyprowadzonego w Ciebie ciosu.\n\nNie można wyprowadzić przeciwko atakom obszarowym. Można użyć po niepowodzeniu akcji „Unik”.",
           classPathId: "classPath:mnich:droga_duszy",
           level: 15,
         },

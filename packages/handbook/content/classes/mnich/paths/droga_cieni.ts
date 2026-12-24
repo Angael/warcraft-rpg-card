@@ -218,7 +218,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Zasłona Cieni",
           page: 120,
-          text: "możesz użyć swojej bliskości z Cieniami, by wytworzyć na obszarze (3) z środkiem na twoim polu [jeśli jesteś istotą dużą, jest to obszar (4)] Strefę Mroku, która utrzymuje się 5 tur. Każda istota rozpoczynająca na niej turę, nie może wykonywać ataków okazji i zyskuje karę na sukces wszystkich akcji ofensywnych o wartości -15 [efekty utrzymują się do kolejnego początku jej tury]. Efekt to akcja darmowa o szansie na sukces równej UM+20 i koszcie 3 Energii. Można użyć zdolności raz na 5 tur [jeśli rzut na sukces zakończył się niepowodzeniem, możesz spróbować ponownie w następnej turze].",
+          text: "możesz użyć swojej bliskości z Cieniami, by wytworzyć na obszarze (3) z środkiem na twoim polu [jeśli jesteś istotą dużą, jest to obszar (4)] Strefę Mroku, która utrzymuje się 5 tur. Każda istota rozpoczynająca na niej turę, nie może wykonywać ataków okazji i zyskuje karę na sukces wszystkich akcji ofensywnych o wartości -15 [efekty utrzymują się do kolejnego początku jej tury].\n\nEfekt to akcja darmowa o szansie na sukces równej UM+20 i koszcie 3 Energii. Można użyć zdolności raz na 5 tur [jeśli rzut na sukces zakończył się niepowodzeniem, możesz spróbować ponownie w następnej turze].",
           fields: {
             "Czas rzucania": "darmowe",
             Koszt: "3 Energii",

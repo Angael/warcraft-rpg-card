@@ -40,7 +40,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Doświadczony Strzelec",
           page: 98,
-          text: "Komandos otrzymuje dostęp do Księgi Strzelectwa Łowcy. Na poziomie 10-tym możesz wybrać talent „Strzelec Wyborowy” z drzewka Łowcy, zamiast talentu Łotra. Twoje zdolności typu [[wzmocnienie ataku|keyword:wzmocnienie_ataku_strzalu]] mogą wzmocnić zamiast tego twój najbliższy [[strzał|keyword:strzal]]. Otrzymujesz zdolność „Duchowy Strzał” z tejże księgi i 1 PU do wydania na zdolność z tejże księgi.",
+          text: "Komandos otrzymuje dostęp do Księgi Strzelectwa Łowcy. Na poziomie 10-tym możesz wybrać talent „Strzelec Wyborowy” z drzewka Łowcy, zamiast talentu Łotra. Twoje zdolności typu [[wzmocnienie ataku|keyword:wzmocnienie_ataku_strzalu]] mogą wzmocnić zamiast tego twój najbliższy [[strzał|keyword:strzal]].\n\nOtrzymujesz zdolność „Duchowy Strzał” z tejże księgi i 1 PU do wydania na zdolność z tejże księgi.",
           classPathId: "classPath:lotr:komandos",
           level: 1,
           grants: [

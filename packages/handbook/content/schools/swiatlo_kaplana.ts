@@ -235,7 +235,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Święte Słowo: Pocieszenie",
       page: 293,
-      text: "Wymawiasz słowa nadziei, które splatają się jako Światłość w twych dłoniach. Przy sukcesie zdolności, odzyskujesz 1d4 punktów Energii. Za każde 2 nadliczbowe stopnie sukcesu, wybierasz dodatkowy cel w zasięgu – jeśli będzie to wróg, wystrzelisz w niego pocisk zadający obrażenia i przywrócisz sobie dodatkowo 1 punkt Energi; jeśli natomiast celem będzie sojusznik (inny niż rzucający), zostanie on uleczony i odzyska 1 punkt Energii lub Kondycji. Zdolności można użyć raz na 4 tury. Nie można użyć, jeśli posiada się więcej niż 10 Punktów Szaleństwa.",
+      text: "Wymawiasz słowa nadziei, które splatają się jako Światłość w twych dłoniach. Przy sukcesie zdolności, odzyskujesz 1d4 punktów Energii. Za każde 2 nadliczbowe stopnie sukcesu, wybierasz dodatkowy cel w zasięgu – jeśli będzie to wróg, wystrzelisz w niego pocisk zadający obrażenia i przywrócisz sobie dodatkowo 1 punkt Energi; jeśli natomiast celem będzie sojusznik (inny niż rzucający), zostanie on uleczony i odzyska 1 punkt Energii lub Kondycji.\n\nZdolności można użyć raz na 4 tury. Nie można użyć, jeśli posiada się więcej niż 10 Punktów Szaleństwa.",
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -545,7 +545,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Boska Gwiazda",
       page: 295,
-      text: "Wystrzeliwujesz w cel gwiazdę, która zadaje mu 1d10+1/10 SPT [[prawdziwych|keyword:prawdziwe]] obrażeń (wróg, można unikać) albo przywraca mu tyle samo punktów Życia (sojusznik). Gwiazda uleczy wszystkich sojuszników w promieniu 3 j. od celu o d4+1/20 SPT Życia i zada tyle samo obrażeń prawdziwych wszystkim wrogom w tym promieniu ([[natychmiastowe|keyword:natychmiastowe]]) poza pierwotnym celem. Jeśli gwiazda zostanie uniknięta lub zablokowana, jej efekt obszarowy na promieniu pozostaje aktywny, a pierwotny cel też zostanie nim objęty.",
+      text: "Wystrzeliwujesz w cel gwiazdę, która zadaje mu 1d10+1/10 SPT [[prawdziwych|keyword:prawdziwe]] obrażeń (wróg, można unikać) albo przywraca mu tyle samo punktów Życia (sojusznik).\n\nGwiazda uleczy wszystkich sojuszników w promieniu 3 j. od celu o d4+1/20 SPT Życia i zada tyle samo obrażeń prawdziwych wszystkim wrogom w tym promieniu ([[natychmiastowe|keyword:natychmiastowe]]) poza pierwotnym celem. Jeśli gwiazda zostanie uniknięta lub zablokowana, jej efekt obszarowy na promieniu pozostaje aktywny, a pierwotny cel też zostanie nim objęty.",
       activation: "aktywna",
       circle: 3,
       puCost: 2,
@@ -582,7 +582,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Oczyszczająca Światłość",
       page: 295,
-      text: "Przeprowadzasz rytuał zdejmujący potężne [[klątwy|keyword:klatwa_x]] i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego. W czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę [rzut za każde 10 minut ukończonego rytuału]. Jeśli Kapłan wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy. Cel rytuału musi być chętny lub unieruchomiony, jak również musi być przytomny. Po zakończeniu obrzędu, Kapłan wie zazwyczaj czy udało mu się zdjąć klątwę.",
+      text: "Przeprowadzasz rytuał zdejmujący potężne [[klątwy|keyword:klatwa_x]] i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego.\n\nW czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę [rzut za każde 10 minut ukończonego rytuału]. Jeśli Kapłan wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy.\n\nCel rytuału musi być chętny lub unieruchomiony, jak również musi być przytomny. Po zakończeniu obrzędu, Kapłan wie zazwyczaj czy udało mu się zdjąć klątwę.",
       activation: "aktywna",
       circle: 3,
       requirements: [
@@ -688,7 +688,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Prawdziwe Wskrzeszenie",
       page: 296,
-      text: "Akt ostatecznej łaski. Za wstawiennictwem nieskończonej Światłości Kapłan może być w stanie przywrócić do życia zmarłą istotę. Wskrzeszenie istot, które zmarły w odleglejszych czasach jest trudniejsze (wedle tabeli poniżej).\n\nZdolność wymaga użycia jako katalizatora co najmniej 3 Kryształów Magicznych. Użycie przy przeprowadzaniu „Prawdziwego Wskrzeszenia” potężnych artefaktów, uzyskanie błogosławieństw istot poziomu boskiego lub przeprowadzenie rytu zaklęcia na przecięciu Lini Energetycznych Planety, zapewnia bonusy do szansy na jej sukces (ocenia Mistrz Gry).\n\nW przypadku niepowodzenia, zdolności nie można powtórzyć na tym samym celu w ciągu następnej doby, a wszystkie próby wykonane w ciągu tego samego roku na tym samym celu otrzymują karę -25 na sukces. Rzutu na szansę na sukces zdolności nie można przerzucić standardowo przy użyciu Punktu Przeznaczenia. Wykonanie przerzutu na sukces tej zdolności wymaga stałego zużycia Punkt Przeznaczenia (tak jak w przypadku akcji Trybu Heroicznego).\n\nCzas od zgonu wskrzeszanej istoty Kara do szansy na sukces zdolności do 1 tygodnia Bez dodatkowych modyfikatorów do 1 miesiąca -15 do 1 roku -30 do 100 lat -45 do 1000 lat -60 do 10 000 lat -75 powyżej 10 000 lat -90",
+      text: "Akt ostatecznej łaski. Za wstawiennictwem nieskończonej Światłości Kapłan może być w stanie przywrócić do życia zmarłą istotę. Wskrzeszenie istot, które zmarły w odleglejszych czasach jest trudniejsze (wedle tabeli poniżej).\n\nZdolność wymaga użycia jako katalizatora co najmniej 3 Kryształów Magicznych. Użycie przy przeprowadzaniu „Prawdziwego Wskrzeszenia” potężnych artefaktów, uzyskanie błogosławieństw istot poziomu boskiego lub przeprowadzenie rytu zaklęcia na przecięciu Lini Energetycznych Planety, zapewnia bonusy do szansy na jej sukces (ocenia Mistrz Gry).\n\nW przypadku niepowodzenia, zdolności nie można powtórzyć na tym samym celu w ciągu następnej doby, a wszystkie próby wykonane w ciągu tego samego roku na tym samym celu otrzymują karę -25 na sukces. Rzutu na szansę na sukces zdolności nie można przerzucić standardowo przy użyciu Punktu Przeznaczenia. Wykonanie przerzutu na sukces tej zdolności wymaga stałego zużycia Punkt Przeznaczenia (tak jak w przypadku akcji Trybu Heroicznego).\n\nCzas od zgonu wskrzeszanej istoty – Kara do szansy na sukces zdolności:\n- do 1 tygodnia – Bez dodatkowych modyfikatorów\n- do 1 miesiąca: -15\n- do 1 roku: -30\n- do 100 lat: -45\n- do 1000 lat: -60\n- do 10 000 lat: -75\n- powyżej 10 000 lat: -90",
       activation: "aktywna",
       circle: 3,
       requirements: [

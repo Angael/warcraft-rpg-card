@@ -1,5 +1,5 @@
 /**
- * Upgrades v1–v10 character saves to the current format. Loaded on demand by
+ * Upgrades v1–v11 character saves to the current format. Loaded on demand by
  * persist.ts after it identifies an older record.
  */
 import type { Character } from "@/types/character";
@@ -12,7 +12,9 @@ import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import { migrateV7ToV8 } from "./migrations/v7ToV8";
 import { migrateV8ToV10 } from "./migrations/v8ToV10";
+import { migrateV9ToV12 } from "./migrations/v9ToV12";
 import { migrateV10ToV11 } from "./migrations/v10ToV11";
+import { migrateV11ToV12 } from "./migrations/v11ToV12";
 import type { ParseOptions } from "./persist";
 import {
   characterFromSave,
@@ -24,7 +26,9 @@ import {
   isSaveV6,
   isSaveV7,
   isSaveV8,
+  isSaveV9,
   isSaveV10,
+  isSaveV11,
 } from "./saveV2";
 import { recordOf } from "./storedCharacterRecord";
 import { parseV1Character } from "./v1/persistence";
@@ -47,11 +51,18 @@ export const migrateLegacySave = (
   const v5 = isSaveV4(v4) ? migrateV4ToV5(v4, options.now).save : v4;
   const v6 = isSaveV5(v5) ? migrateV5ToV6(v5, options.now).save : v5;
   const v7 = isSaveV6(v6) ? migrateV6ToV7(v6, options.now).save : v6;
+  if (isSaveV9(record)) {
+    return {
+      character: characterFromSave(migrateV9ToV12(record)),
+      migratedV1: false,
+    };
+  }
   const v8 = isSaveV7(v7) ? migrateV7ToV8(v7) : v7;
   const v10 = isSaveV8(v8) ? migrateV8ToV10(v8) : v8;
-  if (isSaveV10(v10)) {
+  const v11 = isSaveV10(v10) ? migrateV10ToV11(v10) : v10;
+  if (isSaveV11(v11)) {
     return {
-      character: characterFromSave(migrateV10ToV11(v10)),
+      character: characterFromSave(migrateV11ToV12(v11)),
       migratedV1: false,
     };
   }
@@ -64,7 +75,9 @@ export const migrateLegacySave = (
   if (
     mirrorSave &&
     (isSave(mirrorSave) ||
+      isSaveV11(mirrorSave) ||
       isSaveV10(mirrorSave) ||
+      isSaveV9(mirrorSave) ||
       isSaveV8(mirrorSave) ||
       isSaveV7(mirrorSave) ||
       isSaveV6(mirrorSave) ||

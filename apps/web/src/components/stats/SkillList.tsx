@@ -6,6 +6,7 @@
  * `SkillRows` is the same list to read only, for any character (PartySheetDialog).
  * Keep out: skill maths (domain/engine/skills.ts).
  */
+import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { SkillBonusBreakdown } from "@/components/shared/skillBreakdown";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { DerivedSkill } from "@/domain/engine/derive";
@@ -27,10 +28,11 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import type { Character } from "@/types/character";
-import { Pips, PlainButton, Popover, Text } from "@/ui";
-import { Lock } from "lucide-react";
+import { Pips, PlainButton, Popover, Text, Tooltip } from "@/ui";
+import { Info, Lock } from "lucide-react";
 import { memo } from "react";
 import s from "./SkillList.module.css";
+import ed from "./statEditor.module.css";
 
 const RANK_COSTS: Record<SkillCategory, readonly number[]> = {
   battle: BATTLE_SKILL_RANK_COSTS,
@@ -68,10 +70,6 @@ function SkillEditor({
 
   return (
     <div className={s.editor}>
-      <Text size="sm" color="secondary">
-        {reference.description}
-      </Text>
-
       <div className={s.ladderHead}>
         <span>Rangi</span>
         <span>
@@ -251,7 +249,21 @@ export const SkillList = memo(function SkillList({
               key={reference.id}
               width={380}
               placement="right-start"
-              title={reference.name}
+              title={
+                <>
+                  {reference.name}
+                  <Tooltip
+                    content={<AbilityProse text={reference.description} />}
+                  >
+                    <PlainButton
+                      className={ed.info}
+                      aria-label={`Opis: ${reference.name}`}
+                    >
+                      <Info size={15} />
+                    </PlainButton>
+                  </Tooltip>
+                </>
+              }
               aside={<span className={s.chance}>{skillValue(skill)}</span>}
               trigger={
                 <PlainButton className={s.row}>

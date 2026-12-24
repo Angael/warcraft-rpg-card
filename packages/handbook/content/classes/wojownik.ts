@@ -20,7 +20,7 @@ const data: ClassFile = {
       width: 325,
       height: 342,
     },
-    text: "Ekwipunek początkowy:\n- miecz dwuręczny lub topór jednoręczny + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 3x Oszczep lub 5x Topór do rzucania\n- prowiant na 5 dni\n\nZdolności:\n- „Gniew” (pasywna)\n- „Heroiczny Cios” (aktywna)\n- „Triumf” (pasywna)\n\nUmiejętności podstawowe: [[Atletyka|skill:atletyka]] (1 i 2), [[Zastraszanie & Przesłuchiwanie|skill:zastraszanie_przesluchiwanie]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Parada|skill:parada]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Sztuki Walki|skill:sztuki_walki]] (1)\n\nUmiejętności zaawansowane:\n\n[[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1 i 2)",
+    text: "Ekwipunek początkowy:\n- miecz dwuręczny lub topór jednoręczny + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 3x Oszczep lub 5x Topór do rzucania\n- prowiant na 5 dni\n\nZdolności:\n- „Gniew” (pasywna)\n- „Heroiczny Cios” (aktywna)\n- „Triumf” (pasywna)\n\nUmiejętności podstawowe: [[Atletyka|skill:atletyka]] (1 i 2), [[Zastraszanie & Przesłuchiwanie|skill:zastraszanie_przesluchiwanie]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Parada|skill:parada]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Sztuki Walki|skill:sztuki_walki]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1 i 2)",
     fields: {
       "Dostępny typ pancerza": "tkanina, skóra, lekki i płytowy",
       Cechy: "+2 WS, +2 STR, +2 STA lub +2 CHA",
@@ -263,7 +263,7 @@ const data: ClassFile = {
           classId: "class:wojownik",
           level: 20,
           activation: "pasywna",
-          text: "kiedy jeden z twoich sojuszników umiera bądź traci przytomność, generujesz 3 Gniewu. Efekt może wystąpić maksymalnie raz za sojusznika na godzinę. Możesz użyć 1 punkt Gniewu, by najbliższa (w tej turze) umiejętność Zabezpieczenie Rany („Pierwsza Pomoc & Medycyna”) użyta wobec nieprzytomnego celu była akcją darmową o pewnym sukcesie.",
+          text: "kiedy jeden z twoich sojuszników umiera bądź traci przytomność, generujesz 3 Gniewu. Efekt może wystąpić maksymalnie raz za sojusznika na godzinę.\n\nMożesz użyć 1 punkt Gniewu, by najbliższa (w tej turze) umiejętność Zabezpieczenie Rany („Pierwsza Pomoc & Medycyna”) użyta wobec nieprzytomnego celu była akcją darmową o pewnym sukcesie.",
         },
         {
           id: "talent:wojownik:20:heroiczna_szarza",

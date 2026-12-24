@@ -3,6 +3,7 @@
  * Use in: FormulaBreakdown tooltips of DerivedStatsTile, AttackTile and LoadTile.
  * Keep out: the numbers shown on the sheet (lib/calculations, engine); statBreakdowns.test.ts keeps both equal.
  */
+import { wornArmorValue } from "@/domain/character/gear";
 import {
   type CharacterDerived,
   sourceLabel,
@@ -129,9 +130,9 @@ export const statBreakdowns = (
   };
 
   const armorParts: ChanceBonus[] = [
-    ...character.equipment.armor.map((piece) => ({
-      label: piece.name.trim() ? `${piece.slot}: ${piece.name}` : piece.slot,
-      amount: piece.armorValue || 0,
+    ...character.gear.map((item) => ({
+      label: `${item.slot}: ${item.name.trim() || "bez nazwy"}`,
+      amount: wornArmorValue(item),
     })),
     ...sources(derived.armorBonus),
     {
@@ -162,6 +163,22 @@ export const statBreakdowns = (
 
   return {
     armor,
+    resistance: {
+      type: "formula",
+      text: "Odporność na magię",
+      result: String(
+        character.combatStats.resistance + derived.resistanceBonus.total,
+      ),
+      terms: [
+        { label: "Baza", amount: character.combatStats.resistance },
+        ...sources(derived.resistanceBonus),
+      ].map(({ label, amount }) => ({
+        kind: "bonus",
+        sign: amount < 0 ? -1 : 1,
+        label,
+        value: Math.abs(amount),
+      })),
+    } satisfies StatBreakdown,
     speed: explainStat("Szybkość", [
       {
         label: "Spostrzegawczość, ranga 3",

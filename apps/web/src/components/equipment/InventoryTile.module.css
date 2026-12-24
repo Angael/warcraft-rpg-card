@@ -1,0 +1,24 @@
+.search {
+  width: 190px;
+}
+.body {
+  container: inventory / inline-size;
+}
+.columns {
+  display: grid;
+  align-items: start;
+  gap: var(--sp-md) 32px;
+}
+@container inventory (min-width: 760px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .columns > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 560px) {
+  .search {
+    width: 150px;
+  }
+}

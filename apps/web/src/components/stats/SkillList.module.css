@@ -124,6 +124,7 @@ button.row:hover,
   font-weight: 600;
 }
 .rungText small {
+  white-space: pre-line;
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }

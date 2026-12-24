@@ -5,3 +5,4 @@ export * from "./skills";
 export * from "./combat";
 export * from "./equipment";
 export * from "./abilities";
+export * from "./gear";

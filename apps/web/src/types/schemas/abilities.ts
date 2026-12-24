@@ -28,7 +28,6 @@ export interface PermanentBonus {
 export interface Abilities {
   abilities: Ability[];
   permanentBonuses: PermanentBonus[];
-  bumBonusFromEquipment: number;
   /** Books the engine opened (handbook `abilitySchool:` ids). */
   unlockedClassAbilitySchools: `abilitySchool:${string}`[];
   /** Highest circle per book above the default (handbook ids). */
@@ -41,7 +40,6 @@ export interface Abilities {
 export const createDefaultAbilities = (): Abilities => ({
   abilities: [],
   permanentBonuses: [],
-  bumBonusFromEquipment: 0,
   unlockedClassAbilitySchools: [],
   unlockedClassAbilityCircles: {},
 });

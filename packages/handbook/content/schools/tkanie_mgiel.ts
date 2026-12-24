@@ -68,7 +68,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Jedność z wiatrem",
       page: 309,
-      text: "Możesz kontrolować ruchy wiatru. Masz możliwość wytwarzania podmuchów, które mogą przewrócić przedmiot lub istotę o masie do SPT kilogramów lub porwać i ponieść w miejsce wybrane przez Mnicha przedmiot/istotę o masie do 1/4 SPT kilogramów. Istoty mogą wykonywać rzut na Wytrzymałość+15-SPT Mnicha, by oprzeć się Podmuchowi. Dodatkowo zdolności można użyć by osłabić podmuch naturalnego wiatru.",
+      text: "Możesz kontrolować ruchy wiatru. Masz możliwość wytwarzania podmuchów, które mogą przewrócić przedmiot lub istotę o masie do SPT kilogramów lub porwać i ponieść w miejsce wybrane przez Mnicha przedmiot/istotę o masie do 1/4 SPT kilogramów. Istoty mogą wykonywać rzut na Wytrzymałość+15-SPT Mnicha, by oprzeć się Podmuchowi.\n\nDodatkowo zdolności można użyć by osłabić podmuch naturalnego wiatru.",
       activation: "aktywna",
       circle: 1,
       fields: {
@@ -401,7 +401,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Kokon życia",
       page: 311,
-      text: "Otaczasz sojusznika (nie siebie) warstwą Życiodajnej mgły, która chroni przed wszelką szkodą. Sojusznik nie może być celem akcji ofensywnych i objęty jest [[Osłoną|keyword:oslona]] o wartości 5 x SPT do zakończenia trwania zdolności. Postać ta nie może wykonywać żadnych akcji, jak również nie może zostać celem efektów akcji innych istot. Efekt trwa do początku kolejnej tury Mnicha. Po wyjściu z „Kokonu Życia” cel zostaje uleczony o połowę brakującego mu Życia. Wartość uzdrowienia nie może przekroczyć SPT rzucającego. Można użyć raz na 4 tury.",
+      text: "Otaczasz sojusznika (nie siebie) warstwą Życiodajnej mgły, która chroni przed wszelką szkodą. Sojusznik nie może być celem akcji ofensywnych i objęty jest [[Osłoną|keyword:oslona]] o wartości 5 x SPT do zakończenia trwania zdolności. Postać ta nie może wykonywać żadnych akcji, jak również nie może zostać celem efektów akcji innych istot. Efekt trwa do początku kolejnej tury Mnicha.\n\nPo wyjściu z „Kokonu Życia” cel zostaje uleczony o połowę brakującego mu Życia. Wartość uzdrowienia nie może przekroczyć SPT rzucającego. Można użyć raz na 4 tury.",
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -574,7 +574,7 @@ const data: SchoolFile = {
       kind: "ability",
       name: "Złamanie Limitu: Rzeźbiarz Mirażu",
       page: 312,
-      text: "„Złamanie Limitu”! Sprawiasz, że twoja kolejna „Statuetka Jadeitowego Smoka” posiadać będzie dodatkowo 12 Życia i 2 Pancerza, a jej użycie będzie akcją darmową. Jej zasięg leczenia, wartość leczenia oraz czas działania będą zwiększone o 2. Ponadto, tak wzmocniona Statuetka Jadeitowego Smoka nie będzie liczyć się do limitu przywołanych pozostałych statuetek. Można użyć raz na 4 tury.",
+      text: "„Złamanie Limitu”! Sprawiasz, że twoja kolejna „Statuetka Jadeitowego Smoka” posiadać będzie dodatkowo 12 Życia i 2 Pancerza, a jej użycie będzie akcją darmową. Jej zasięg leczenia, wartość leczenia oraz czas działania będą zwiększone o 2.\n\nPonadto, tak wzmocniona Statuetka Jadeitowego Smoka nie będzie liczyć się do limitu przywołanych pozostałych statuetek. Można użyć raz na 4 tury.",
       activation: "aktywna",
       circle: 3,
       puCost: 2,

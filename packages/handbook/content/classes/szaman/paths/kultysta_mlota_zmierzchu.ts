@@ -80,7 +80,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Moc Elementium",
           page: 144,
-          text: "Szaman ma możliwość nasycenia pancerza lub broni do walki wręcz mocą żywiołów. Proces zajmuje 30 minut i wymaga 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]]. Daje elementowi pancerza +0,25 Pancerza, a w przypadku broni zwiększa jej obrażenia o +1, ale zmniejsza szansę na trafienie\n- -5. Kultysta może mieć wzmocnionych na raz do 1/10 SPT przedmiotów. Zdjęcie wzmocnienia trwa 10 minut i nie wymaga obecności przedmiotu.",
+          text: "Szaman ma możliwość nasycenia pancerza lub broni do walki wręcz mocą żywiołów. Proces zajmuje 30 minut i wymaga 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]]. Daje elementowi pancerza +0,25 Pancerza, a w przypadku broni zwiększa jej obrażenia o +1, ale zmniejsza szansę na trafienie -5. Kultysta może mieć wzmocnionych na raz do 1/10 SPT przedmiotów. Zdjęcie wzmocnienia trwa 10 minut i nie wymaga obecności przedmiotu.",
           classPathId: "classPath:szaman:kultysta_mlota_zmierzchu",
           level: 14,
         },

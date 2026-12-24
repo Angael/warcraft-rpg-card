@@ -48,6 +48,12 @@ export function DerivedStats({ character }: { character: Character }) {
           hint: GAME_TOOLTIPS.pancerz,
         },
         {
+          label: "Odporność na magię",
+          value:
+            character.combatStats.resistance + derived.resistanceBonus.total,
+          breakdown: explained.resistance,
+        },
+        {
           label: "Szybkość",
           value: characterSpeed(character),
           breakdown: explained.speed,

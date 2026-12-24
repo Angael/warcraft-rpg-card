@@ -295,7 +295,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Golem Animy",
           page: 180,
-          text: "możesz stworzyć Krwawego Golema. Zajmuje to 6 godzin i wymaga surowców o koszcie 10 złotych monet, 1 Kryształu Magicznego, 5 Maksymalnego Życia i 10 litrów krwi. Do zasilenia golema możesz użyć Kuli Krwi – wówczas Kula znajdować się będzie w golemie i zwiększy jego Życie. Możesz jednocześnie kontrolować 1 Krwawego Golema. Przy jego dezaktywacji, twoje Maksymalne Życie wraca do normy.",
+          text: "możesz stworzyć Krwawego Golema. Zajmuje to 6 godzin i wymaga surowców o koszcie 10 złotych monet, 1 Kryształu Magicznego, 5 Maksymalnego Życia i 10 litrów krwi.\n\nDo zasilenia golema możesz użyć Kuli Krwi – wówczas Kula znajdować się będzie w golemie i zwiększy jego Życie. Możesz jednocześnie kontrolować 1 Krwawego Golema. Przy jego dezaktywacji, twoje Maksymalne Życie wraca do normy.",
           classPathId: "classPath:majster:inzynieria_mogu",
           level: 21,
         },

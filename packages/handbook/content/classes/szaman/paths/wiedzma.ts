@@ -115,7 +115,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Soki Wrogów",
           page: 141,
-          text: "możesz uwarzyć dawkę eliksiru z pozostałości pokonanego wroga. Za 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i 15 minut wytwarzasz miksturę, która daje na 1 dobę bonus równy 1/10 najwyższej Cechy przeciwnika. Wypicie innego eliksiru z tej zdolności usuwa efekty poprzedniego. Z jednego wroga może powstać więcej niż 1 Eliksir. Eliksir jest stabilny przez 3 dni, potem ulega zniszczeniu.",
+          text: "możesz uwarzyć dawkę eliksiru z pozostałości pokonanego wroga. Za 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i 15 minut wytwarzasz miksturę, która daje na 1 dobę bonus równy 1/10 najwyższej Cechy przeciwnika.\n\nWypicie innego eliksiru z tej zdolności usuwa efekty poprzedniego. Z jednego wroga może powstać więcej niż 1 Eliksir. Eliksir jest stabilny przez 3 dni, potem ulega zniszczeniu.",
           classPathId: "classPath:szaman:wiedzma",
           level: 8,
         },

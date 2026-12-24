@@ -19,37 +19,30 @@ import {
 import {
   addAbility as addAbilityMutation,
   addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,
-  addArmor as addArmorMutation,
-  addItem as addItemMutation,
+  addGear as addGearMutation,
   addPermanentBonus as addPermanentBonusMutation,
-  addWeapon as addWeaponMutation,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
   refillRaisedDestiny,
   removeAbility as removeAbilityMutation,
-  removeArmor as removeArmorMutation,
-  removeItem as removeItemMutation,
+  removeGear as removeGearMutation,
   removePermanentBonus as removePermanentBonusMutation,
-  removeWeapon as removeWeaponMutation,
   setAbilityNote as setAbilityNoteMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
   setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
   setAlchemyRecipeKnown as setAlchemyRecipeKnownMutation,
-  setCharacteristicColumn,
+  setGearBonus as setGearBonusMutation,
   setSkillRank as setSkillRankMutation,
+  setTemporaryCharacteristic,
   updateAbility as updateAbilityMutation,
   updateAlchemyPreparationPoints as updateAlchemyPreparationPointsMutation,
-  updateArmor as updateArmorMutation,
-  updateBumBonusFromEquipment as updateBumBonusFromEquipmentMutation,
   updateCurrency as updateCurrencyMutation,
   updateCustomResource as updateCustomResourceMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
-  updateInventoryNotes as updateInventoryNotesMutation,
-  updateItem as updateItemMutation,
+  updateGear as updateGearMutation,
   updatePermanentBonus as updatePermanentBonusMutation,
   updatePreparationPoints as updatePreparationPointsMutation,
   updateTrackedResource,
-  updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
 import type { TrackedResourceKey } from "@/domain/character/mutations/resources";
 import {
@@ -88,13 +81,11 @@ import type { Characteristic } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
 import type {
   Ability,
-  ArmorPiece,
   CharacteristicValue,
   CombatStats,
-  Item,
+  GearItem,
   PermanentBonus,
   Resource,
-  Weapon,
 } from "@/types/schemas";
 import type { ResourceEdit, ResourceValues } from "@wrpg/campaign";
 import { produce } from "immer";
@@ -143,7 +134,9 @@ interface CharacterState {
   // Characteristics
   updateCharacteristic: (
     char: Characteristic,
-    updates: Partial<CharacteristicValue>,
+    updates: Partial<
+      Pick<CharacteristicValue, "base" | "development" | "temporary">
+    >,
   ) => void;
   getCharacteristicTotal: (char: Characteristic) => number;
 
@@ -159,9 +152,6 @@ interface CharacterState {
 
   // Combat
   updateCombatStats: (updates: Partial<CombatStats>) => void;
-  addWeapon: (weapon: Weapon) => void;
-  updateWeapon: (index: number, weapon: Weapon) => void;
-  removeWeapon: (index: number) => void;
   getTotalArmor: () => number;
   getSpeed: () => number;
   getInitiative: () => number;
@@ -171,16 +161,19 @@ interface CharacterState {
   getSkillChance: (key: SkillKey) => number;
 
   // Equipment
-  addArmor: (armor: ArmorPiece) => void;
-  updateArmor: (index: number, armor: ArmorPiece) => void;
-  removeArmor: (index: number) => void;
-  addItem: (item: Item) => void;
-  updateItem: (index: number, item: Item) => void;
-  removeItem: (index: number) => void;
+  /** Adds an item at `index`, or at the end. */
+  addGear: (item: GearItem, index?: number) => void;
+  /** `caret`: the position in a changed description, see the mutation. */
+  updateGear: (
+    id: string,
+    change: Parameters<typeof updateGearMutation>[2],
+    caret?: number,
+  ) => void;
+  removeGear: (id: string) => void;
+  setGearBonus: (id: string, start: number, enabled: boolean) => void;
   updateCurrency: (
     currency: Partial<{ gold: number; silver: number; copper: number }>,
   ) => void;
-  updateInventoryNotes: (notes: string) => void;
   updateScratchNotes: (notes: string) => void;
 
   // Alchemy
@@ -208,7 +201,6 @@ interface CharacterState {
     abilityId: string | undefined,
     note: string,
   ) => void;
-  updateBumBonusFromEquipment: (value: number) => void;
   addPermanentBonus: (bonus: PermanentBonus) => void;
   updatePermanentBonus: (index: number, bonus: PermanentBonus) => void;
   removePermanentBonus: (index: number) => void;
@@ -300,29 +292,17 @@ export const useCharacterStore = create<CharacterState>()(
 
         updateCharacteristic: (
           char: Characteristic,
-          updates: Partial<CharacteristicValue>,
+          updates: Partial<
+            Pick<CharacteristicValue, "base" | "development" | "temporary">
+          >,
         ) =>
           updateDerivedCharacter((character) => {
-            // Base and development are inputs; the equipment and temporary
-            // columns are modifiers; the bonus column is derived.
-            const { equipment, temporary, bonus: _bonus, ...inputs } = updates;
-            let next = produce(character, (draft) => {
+            const { temporary, ...inputs } = updates;
+            const next = produce(character, (draft) => {
               Object.assign(draft.characteristics[char], inputs);
             });
-            if (equipment !== undefined)
-              next = setCharacteristicColumn(
-                next,
-                char,
-                "equipment",
-                equipment,
-              );
             if (temporary !== undefined)
-              next = setCharacteristicColumn(
-                next,
-                char,
-                "temporary",
-                temporary,
-              );
+              return setTemporaryCharacteristic(next, char, temporary);
             return next;
           }),
       };
@@ -411,51 +391,33 @@ export const useCharacterStore = create<CharacterState>()(
       };
 
       const equipmentAndAlchemyActions = {
-        addWeapon: (weapon: Weapon) =>
-          updateCharacter((character) => addWeaponMutation(character, weapon)),
-
-        updateWeapon: (index: number, weapon: Weapon) =>
+        addGear: (item: GearItem, index?: number) =>
           updateCharacter((character) =>
-            updateWeaponMutation(character, index, weapon),
+            addGearMutation(character, item, index),
           ),
 
-        removeWeapon: (index: number) =>
+        updateGear: (
+          id: string,
+          change: Parameters<CharacterState["updateGear"]>[1],
+          caret?: number,
+        ) =>
           updateCharacter((character) =>
-            removeWeaponMutation(character, index),
+            updateGearMutation(character, id, change, caret),
           ),
 
-        addArmor: (armor: ArmorPiece) =>
-          updateCharacter((character) => addArmorMutation(character, armor)),
+        removeGear: (id: string) =>
+          updateCharacter((character) => removeGearMutation(character, id)),
 
-        updateArmor: (index: number, armor: ArmorPiece) =>
+        setGearBonus: (id: string, start: number, enabled: boolean) =>
           updateCharacter((character) =>
-            updateArmorMutation(character, index, armor),
+            setGearBonusMutation(character, id, start, enabled),
           ),
-
-        removeArmor: (index: number) =>
-          updateCharacter((character) => removeArmorMutation(character, index)),
-
-        addItem: (item: Item) =>
-          updateCharacter((character) => addItemMutation(character, item)),
-
-        updateItem: (index: number, item: Item) =>
-          updateCharacter((character) =>
-            updateItemMutation(character, index, item),
-          ),
-
-        removeItem: (index: number) =>
-          updateCharacter((character) => removeItemMutation(character, index)),
 
         updateCurrency: (
           currency: Partial<{ gold: number; silver: number; copper: number }>,
         ) =>
           updateCharacter((character) =>
             updateCurrencyMutation(character, currency),
-          ),
-
-        updateInventoryNotes: (notes: string) =>
-          updateCharacter((character) =>
-            updateInventoryNotesMutation(character, notes),
           ),
 
         updateScratchNotes: (notes: string) =>
@@ -560,11 +522,6 @@ export const useCharacterStore = create<CharacterState>()(
         ) =>
           updateCharacter((character) =>
             setAbilityNoteMutation(character, index, abilityId, note),
-          ),
-
-        updateBumBonusFromEquipment: (value: number) =>
-          updateCharacter((character) =>
-            updateBumBonusFromEquipmentMutation(character, value),
           ),
 
         addPermanentBonus: (bonus: PermanentBonus) =>

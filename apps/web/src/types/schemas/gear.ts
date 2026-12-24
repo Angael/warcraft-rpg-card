@@ -1,0 +1,36 @@
+/** One thing the character owns. The inventory is a single list of these. */
+export const GEAR_TYPES = [
+  "melee",
+  "ranged",
+  "thrown",
+  "shield",
+  "armor",
+  "potion",
+  "other",
+] as const;
+export type GearType = (typeof GEAR_TYPES)[number];
+
+export const ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;
+export type ArmorSlot = (typeof ARMOR_SLOTS)[number];
+
+export interface GearItem {
+  id: string;
+  name: string;
+  type: GearType;
+  /** The player chose the type, so a new name must not change it. */
+  typePicked?: boolean;
+  count: number;
+  /** Weight of one piece, in load units (j). */
+  weight: number;
+  /** Description. Bonuses written in it can be switched on. */
+  notes: string;
+  /** Where each switched-on bonus starts in `notes`. The bonus itself is read from the text. */
+  enabledBonuses?: number[];
+  /** Weapons: the damage roll, e.g. "1d6+1/20 STR". */
+  damage?: string;
+  /** Armour only. */
+  slot?: ArmorSlot;
+  armorValue?: number;
+  /** Armour in the backpack instead of on the character: its armour value does not count. */
+  stowed?: boolean;
+}

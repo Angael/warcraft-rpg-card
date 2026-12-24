@@ -2,27 +2,35 @@
  * Why: the admin page at `/admin`: every player's cloud characters grouped by owner. Opening one loads it as
  * the active character with its owner staged, so the sheet works as usual and autosave writes back into that
  * player's account (the shell shows OwnerBanner meanwhile).
- * "Eksportuj wszystkie" downloads all stored saves as one JSON file, for checking them outside the app.
+ * "Eksportuj wszystkie" downloads all stored saves as one JSON file, for checking them outside the app;
+ * "Importuj" reads such a file back and lets the admin pick what to put on the server (AdminImportDialog).
  * Use in: App route `/admin` (only admins, `isAdmin` from /api/auth/me; the API enforces it too).
  * Keep out: save routing (persistence/characterSync) and HTTP details (cloudCharacterRepository).
  */
 import { CharacterCard } from "@/components/characters/CharacterCard";
-import { downloadJson } from "@/components/characters/characterFile";
+import {
+  downloadJson,
+  readTextFile,
+} from "@/components/characters/characterFile";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import {
   type AdminCharacterMeta,
   fetchAllCharactersAsAdmin,
   fetchCharactersExportAsAdmin,
+  fetchCharactersForUser,
+  importCharactersAsAdmin,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Badge, Button, EmberwakeLoader, EmptyState, Text } from "@/ui";
-import { Download, ShieldCheck, Users } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Badge, Button, EmberwakeLoader, EmptyState, Group, Text } from "@/ui";
+import { Download, ShieldCheck, Upload, Users } from "lucide-react";
+import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
+import { AdminImportDialog } from "./AdminImportDialog";
 import classes from "./AdminPage.module.css";
+import { type ImportEntry, parseCharactersExport } from "./adminImport";
 
-type Group = {
+type OwnerGroup = {
   owner: AdminCharacterMeta["owner"];
   chars: AdminCharacterMeta[];
 };
@@ -37,16 +45,30 @@ export function AdminPage() {
   const [error, setError] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
+  const [pendingImport, setPendingImport] = useState<{
+    fileName: string;
+    entries: ImportEntry[];
+  } | null>(null);
+  const importInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    if (!user?.isAdmin) return;
+  const reload = () =>
     fetchAllCharactersAsAdmin()
       .then(setChars)
       .catch(() => setError("Nie udało się pobrać listy postaci."));
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: load once per admin session
+  useEffect(() => {
+    if (!user?.isAdmin) return;
+    void reload();
   }, [user?.isAdmin]);
 
+  const existingKeys = useMemo(
+    () => new Set((chars ?? []).map((c) => `${c.owner.id}/${c.slug}`)),
+    [chars],
+  );
+
   const groups = useMemo(() => {
-    const byOwner = new Map<string, Group>();
+    const byOwner = new Map<string, OwnerGroup>();
     for (const c of chars ?? []) {
       const g = byOwner.get(c.owner.id) ?? { owner: c.owner, chars: [] };
       g.chars.push(c);
@@ -93,6 +115,28 @@ export function AdminPage() {
     }
   };
 
+  const pickImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.currentTarget.files?.[0];
+    e.currentTarget.value = "";
+    if (!file) return;
+    setError(null);
+    const entries = parseCharactersExport(await readTextFile(file));
+    if (!entries) setError("To nie jest plik eksportu postaci.");
+    else if (entries.length === 0) setError("W pliku nie ma żadnych postaci.");
+    else setPendingImport({ fileName: file.name, entries });
+  };
+
+  // Refresh both lists right away: this page's and the signed-in user's own (roster, top-bar switcher), which
+  // is otherwise fetched only at sign-in, so saves imported into the admin's account show up without a reload.
+  const runImport: typeof importCharactersAsAdmin = async (
+    items,
+    overwrite,
+  ) => {
+    const results = await importCharactersAsAdmin(items, overwrite);
+    await Promise.all([reload(), fetchCharactersForUser(user.id)]);
+    return results;
+  };
+
   return (
     <main className={classes.page}>
       <header className={classes.head}>
@@ -103,17 +147,46 @@ export function AdminPage() {
           Postacie wszystkich graczy. Otwarta postać zapisuje się na koncie
           swojego właściciela.
         </Text>
-        <Button
-          className={classes.export}
-          variant="light"
-          leftSection={<Download size={16} />}
-          loading={isExporting}
-          disabled={!chars?.length}
-          onClick={() => void exportAll()}
-        >
-          Eksportuj wszystkie (JSON)
-        </Button>
+        <Group gap="sm" className={classes.actions}>
+          <Button
+            variant="light"
+            leftSection={<Download size={16} />}
+            loading={isExporting}
+            disabled={!chars?.length}
+            onClick={() => void exportAll()}
+          >
+            Eksportuj wszystkie (JSON)
+          </Button>
+          <Button
+            variant="light"
+            leftSection={<Upload size={16} />}
+            disabled={chars === null}
+            onClick={() => importInputRef.current?.click()}
+          >
+            Importuj z pliku
+          </Button>
+        </Group>
+        <input
+          ref={importInputRef}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          data-testid="admin-import-file"
+          onChange={(e) => void pickImportFile(e)}
+        />
       </header>
+
+      {pendingImport ? (
+        <AdminImportDialog
+          opened
+          onClose={() => setPendingImport(null)}
+          fileName={pendingImport.fileName}
+          entries={pendingImport.entries}
+          adminId={user.id}
+          existingKeys={existingKeys}
+          onImport={runImport}
+        />
+      ) : null}
 
       {error ? (
         <Text color="danger" size="sm">

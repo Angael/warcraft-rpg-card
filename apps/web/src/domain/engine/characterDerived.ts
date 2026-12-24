@@ -2,8 +2,10 @@
  * Converts a live Character to EngineInputs and caches derive() per character snapshot.
  * Use in sheet logic and store mutations, or via useDerivedCharacter in components.
  */
+import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import type { Character } from "@/types/character";
 import { CHARACTER_IDENTITIES } from "@/types/enums";
+import type { EngineModifier } from "@/types/modifiers";
 import type { SkillsByKey } from "@/types/schemas/skills";
 import { ABILITY_TEXT_INDEX } from "@wrpg/handbook";
 import { current, isDraft } from "immer";
@@ -17,7 +19,10 @@ import { inputsFromCharacter } from "./inputs";
 import { classPathEntry, pathLevelEntry, talentTierEntry } from "./progression";
 
 export interface CharacterDerived extends DerivedCharacter {
-  /** Labels of the modifiers by breakdown source id ("modifier:<id>"). */
+  equipmentEffects: EngineModifier[];
+  /** `total` also counts what grants add (`derivedStats.magicSkills`). */
+  magicSkill: { base: number; rank: number; equipment: number; total: number };
+  /** Labels of modifiers by breakdown source id. */
   modifierLabels: Record<string, string>;
   /** Final skill ranks for callers that read a SkillsByKey record. */
   skillRanks: SkillsByKey;
@@ -35,8 +40,35 @@ export const deriveCharacter = (character: Character): CharacterDerived => {
   if (cached) return cached;
   const inputs = inputsFromCharacter(character);
   const derived = derive(inputs);
+  const equipmentEffects = inputs.modifiers.slice(
+    character.modifiers?.length ?? 0,
+  );
+  const { SPT, CHA, STA, INT } = derived.characteristics;
+  const base = inputs.classId
+    ? calculateClassBUM(
+        inputs.classId,
+        SPT.total,
+        CHA.total,
+        STA.total,
+        INT.total,
+      )
+    : 0;
+  const rank = derived.skills["skill:sztuka_magiczna"]?.rank ?? 0;
+  const equipment = equipmentEffects.reduce(
+    (n, m) => (m.target.kind === "um" ? n + m.amount : n),
+    0,
+  );
   const result: CharacterDerived = {
     ...derived,
+    equipmentEffects,
+    magicSkill: {
+      base,
+      rank,
+      equipment,
+      total:
+        calculateUM(base, rank, equipment) +
+        derived.derivedStats.magicSkills.bonus.total,
+    },
     skillRanks: Object.fromEntries(
       Object.entries(derived.skills).map(([key, skill]) => [
         key,

@@ -300,6 +300,52 @@ export function createApp(opts: AppOptions) {
     }),
   );
 
+  // Puts picked saves from an export file back, each into the account the client chose (its original owner or the
+  // admin's own). Existing saves are kept unless `overwrite`; a replaced save stays in character_versions.
+  app.post("/api/admin/import", async (c) => {
+    let body: unknown;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ error: "invalid json" }, 400);
+    }
+    const { characters, overwrite } = (body ?? {}) as {
+      characters?: unknown;
+      overwrite?: unknown;
+    };
+    if (!Array.isArray(characters))
+      return c.json({ error: "characters must be a list" }, 400);
+    const results = characters.map((item: unknown) => {
+      const {
+        ownerId: rawOwner,
+        slug,
+        save,
+      } = (item ?? {}) as {
+        ownerId?: unknown;
+        slug?: unknown;
+        save?: unknown;
+      };
+      const ownerId = String(rawOwner);
+      const key = { ownerId, slug: String(slug) };
+      const id = Number(rawOwner);
+      if (!Number.isInteger(id) || !db.userById(id))
+        return { ...key, status: "no-owner" as const };
+      if (typeof slug !== "string")
+        return { ...key, status: "invalid" as const };
+      const check = checkEnvelope(slug, JSON.stringify(save ?? null));
+      if (!check.ok) return { ...key, status: "invalid" as const };
+      if (overwrite !== true && db.getCharacter(id, slug) !== null)
+        return { ...key, status: "skipped" as const };
+      return {
+        ...key,
+        status: db.putCharacter(id, slug, check.text, check.savedAt)
+          ? ("imported" as const)
+          : ("outdated" as const),
+      };
+    });
+    return c.json({ results });
+  });
+
   const ownerId = (c: Context) => {
     const id = Number(c.req.param("userId"));
     return Number.isInteger(id) && db.userById(id) ? id : null;

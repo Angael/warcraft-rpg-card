@@ -5,8 +5,10 @@ import {
   characterCourage,
   characterMaxLoad,
 } from "@/domain/character/combatSummary";
+import { createGear } from "@/domain/character/gear";
 import { type Character, createDefaultCharacter } from "@/types/character";
 import { CHARACTERISTICS } from "@/types/enums";
+import type { ArmorSlot, GearItem } from "@/types/schemas";
 import { describe, expect, it } from "vitest";
 import { deriveCharacter } from "./characterDerived";
 
@@ -64,23 +66,18 @@ describe("Bohaterski Wizerunek", () => {
   });
 
   it("adds armour only with nothing worn on the head; characteristics stay", () => {
-    const piece = (slot: string, armorValue: number) => ({
-      name: slot,
-      slot,
-      armorValue,
-      weight: 1,
-      notes: "",
-    });
+    const piece = (slot: ArmorSlot, armorValue: number) =>
+      createGear({ name: slot, type: "armor", slot, armorValue });
     // The sheet rounds armour down, so half a point shows with another half worn.
     const bare = warrior(5, {}, [], TALENT);
-    const wearing = (...armor: ReturnType<typeof piece>[]) => ({
-      ...bare,
-      equipment: { ...bare.equipment, armor },
-    });
+    const wearing = (...gear: GearItem[]) => ({ ...bare, gear });
     expect(characterArmor(wearing(piece("Tułów", 0.5)))).toBe(1);
     const worn = wearing(piece("Tułów", 0.5), piece("Głowa", 1));
     expect(characterArmor(worn)).toBe(1);
     expect(totals(worn)).toEqual(totals(bare));
+    // A helmet carried in the backpack is not worn.
+    const stowed = { ...piece("Głowa", 1), stowed: true };
+    expect(characterArmor(wearing(piece("Tułów", 0.5), stowed))).toBe(1);
   });
 });
 

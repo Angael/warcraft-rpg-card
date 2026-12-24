@@ -365,7 +365,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Walący się Nieboskłon",
           page: 80,
-          text: "postać zyskuje zdolność „Spadające Gwiazdy” (jeśli ją posiada, refunduje 2 PU). Zdolność zyskuje słowo kluczowe „efekt powtórny (2)” [zamiast „ efekt powtóny (1)”], a jej obrażenia rosną o +1/20 PER. Jeśli twój Zwierzęcy Towarzysz znajduje się w obszarze „Spadających Gwiazd”, zyskuje bonus +1 do zadawanych obrażeń i regeneruje na koniec swojej tury 3+1/10 SPT punktów [[Życia|keyword:zycie]].",
+          text: "postać zyskuje zdolność „Spadające Gwiazdy” (jeśli ją posiada, refunduje 2 PU).\n\nZdolność zyskuje słowo kluczowe „efekt powtórny (2)” [zamiast „ efekt powtóny (1)”], a jej obrażenia rosną o +1/20 PER. Jeśli twój Zwierzęcy Towarzysz znajduje się w obszarze „Spadających Gwiazd”, zyskuje bonus +1 do zadawanych obrażeń i regeneruje na koniec swojej tury 3+1/10 SPT punktów [[Życia|keyword:zycie]].",
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 16,
           grants: [
@@ -382,7 +382,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Skąpane w świetle gwiazd ostępy",
           page: 80,
-          text: "postać zyskuje zdolność „Dar Dzikich Ostępów” (jeśli ją posiada, refunduje 2 PU). Efekt zdolności wzmacnia również obrażenia od strzałów podstwowych, a czas działania na celu jest zwiększony do 3 tur [zamioast 2 tury]. Jeśli zdolność ta zostanie użyta na twojego Zwierzęcego Towrzysza, wartość bonusu do obrażeń wzrasta dodatkowo o +1/20 SPT, a wartość osłony o +1d6.",
+          text: "postać zyskuje zdolność „Dar Dzikich Ostępów” (jeśli ją posiada, refunduje 2 PU).\n\nEfekt zdolności wzmacnia również obrażenia od strzałów podstwowych, a czas działania na celu jest zwiększony do 3 tur [zamioast 2 tury]. Jeśli zdolność ta zostanie użyta na twojego Zwierzęcego Towrzysza, wartość bonusu do obrażeń wzrasta dodatkowo o +1/20 SPT, a wartość osłony o +1d6.",
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 16,
           grants: [
@@ -413,7 +413,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Potęga Konstelacji",
           page: 80,
-          text: "szansa na trafienie krytyczne rośnie o 3 %. Twoje skuteczne ataki i [[strzały podstawowe|keyword:strzal_podstawowy]] [wykonano rzut na obrażenia] zapewniają Ci 1 ładunek Konstelacji. Możesz mieć maksymalnie 1+1/20 SPT ładunków. Kiedy wykonasz rzut na sukces zdolności w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]], tracisz 1 ładunek, a zdolność ta zada obrażenia krytyczne. Jeśli była to zdolność lecząca, przywróci zamiast tego +1d4 punktów [[Życia|keyword:zycie]]. Ładunki utrzymują się do końca walki.",
+          text: "szansa na trafienie krytyczne rośnie o 3 %. Twoje skuteczne ataki i [[strzały podstawowe|keyword:strzal_podstawowy]] [wykonano rzut na obrażenia] zapewniają Ci 1 ładunek Konstelacji. Możesz mieć maksymalnie 1+1/20 SPT ładunków.\n\nKiedy wykonasz rzut na sukces zdolności w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]], tracisz 1 ładunek, a zdolność ta zada obrażenia krytyczne. Jeśli była to zdolność lecząca, przywróci zamiast tego +1d4 punktów [[Życia|keyword:zycie]]. Ładunki utrzymują się do końca walki.",
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 21,
           grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 3 }],

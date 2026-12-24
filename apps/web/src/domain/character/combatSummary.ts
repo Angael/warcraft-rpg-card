@@ -4,6 +4,7 @@
  * Use in: characterStore (getTotalArmor, getSpeed), the stat tiles and src/campaign.
  * Keep out: the formulas (lib/calculations) and grants (domain/engine).
  */
+import { wornArmorValue } from "@/domain/character/gear";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import {
   calculateChargeDamageBonus,
@@ -17,8 +18,8 @@ import type { DerivedStat } from "@wrpg/handbook";
 
 export const characterArmor = (character: Character): number => {
   const derived = deriveCharacter(character);
-  const equipmentArmor = character.equipment.armor.reduce(
-    (sum, piece) => sum + (piece.armorValue || 0),
+  const equipmentArmor = character.gear.reduce(
+    (sum, item) => sum + wornArmorValue(item),
     0,
   );
   // The engine's armor bonus holds grants, the typed-in bonus and hand edits.

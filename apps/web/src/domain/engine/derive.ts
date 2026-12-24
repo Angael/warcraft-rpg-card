@@ -1,17 +1,3 @@
-import {
-  FIELD_EXPERIENCE_ID,
-  HERBALISM_QUESTS,
-} from "@/domain/alchemy/handbookAlchemy";
-import { type QuestState, isQuest, questState } from "@/domain/quests/quests";
-import {
-  calculateCharge,
-  calculateCriticalHitChance,
-  calculateMaxHealth,
-  calculateMaxStamina,
-  calculateMovement,
-  calculatePreparationPoints,
-  calculateRun,
-} from "@/lib/calculations";
 /**
  * Why: pure derive(inputs) for #35. Rebuilds every grant from the player's
  * choices (race, origin, class creation picks, path and talent decisions,
@@ -48,6 +34,20 @@ import {
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
 import {
+  FIELD_EXPERIENCE_ID,
+  HERBALISM_QUESTS,
+} from "@/domain/alchemy/handbookAlchemy";
+import { type QuestState, isQuest, questState } from "@/domain/quests/quests";
+import {
+  calculateCharge,
+  calculateCriticalHitChance,
+  calculateMaxHealth,
+  calculateMaxStamina,
+  calculateMovement,
+  calculatePreparationPoints,
+  calculateRun,
+} from "@/lib/calculations";
+import {
   SKILL_REFERENCES,
   getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
@@ -62,6 +62,12 @@ import {
   type DerivedStat,
   type GrantPointPool,
 } from "@wrpg/handbook";
+import {
+  BASE_DESTINY_POINTS,
+  type EngineInputs,
+  type EngineModifier,
+  LEGACY_ABILITY_SOURCE,
+} from "./baseInputs";
 import { CLASS_RESOURCE_RULES, type ClassResourceKey } from "./classResources";
 import { type ScaleValues, hasScales, resolveScales } from "./grantScales";
 import {
@@ -80,12 +86,6 @@ import {
   handbookNameOf,
   handbookSchoolOf,
 } from "./handbookUnlocks";
-import {
-  BASE_DESTINY_POINTS,
-  type EngineInputs,
-  type EngineModifier,
-  LEGACY_ABILITY_SOURCE,
-} from "./inputs";
 import { type PoolRule, poolRules } from "./pools";
 import { listsAsAbility, progressionState } from "./progression";
 import {
@@ -213,8 +213,9 @@ export interface DerivedCharacter {
     runicPower?: DerivedClassResource;
   };
   armorBonus: Breakdown;
-  /** What grants change in Odwaga, Szarża's damage, Obciążenie, critical chance and UM. */
+  /** What grants and items change in Odwaga, Szarża's damage, Obciążenie, critical chance and UM. */
   derivedStats: Record<DerivedStat, DerivedStatModifiers>;
+  resistanceBonus: Breakdown;
   points: Record<PointsBonusKey, Breakdown>;
   abilityPointPools: AbilityPointPool[];
   startingDuplicateRefunds: StartingDuplicateRefunds;
@@ -302,7 +303,7 @@ const grantedHandbookEntries = (
 /** Source of a v1-owned ability no handbook grant gives and nobody bought. */
 const PICKED_ENTRY = /^(pathOption|talent):/;
 
-export { LEGACY_ABILITY_SOURCE } from "./inputs";
+export { LEGACY_ABILITY_SOURCE } from "./baseInputs";
 
 // Unlock grants name books by their handbook id.
 const schoolEntries = <T>(record: Record<string, T>) =>
@@ -468,6 +469,8 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
   const before = characteristicsOf(withSkills);
   const after = characteristicsOf(before);
   const { stats } = collect(after);
+  const modified = (kind: EngineModifier["target"]["kind"]) =>
+    sum(inputs.modifiers.filter(({ target }) => target.kind === kind));
   const all: ScaleValues = (source) =>
     source === "criticalChance"
       ? calculateCriticalHitChance(after("PER") ?? 0) +
@@ -475,9 +478,12 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
           stats.sheet.flatMap(({ grant }) =>
             grant.stat === "criticalChance" ? [grant] : [],
           ),
-        )
+        ) +
+        modified("criticalChance")
       : source === "movement"
-        ? calculateMovement(after("AGY") ?? 0) + sum(stats.movement.movement)
+        ? calculateMovement(after("AGY") ?? 0) +
+          sum(stats.movement.movement) +
+          modified("movement")
         : after(source);
   return {
     ...walked,
@@ -510,6 +516,7 @@ const deriveWith = (
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
+  const resistanceBonus = emptyBreakdown();
 
   const modifierPart = (modifier: EngineModifier) => ({
     sourceId: `modifier:${modifier.id}`,
@@ -660,6 +667,9 @@ const deriveWith = (
         !inputs.wornArmorSlots?.includes(unlessArmorInSlot),
     ),
   );
+  const derivedStats = Object.fromEntries(
+    DERIVED_STATS.map((stat) => [stat, { bonus: emptyBreakdown(), terms: [] }]),
+  ) as unknown as Record<DerivedStat, DerivedStatModifiers>;
   const speed = emptyBreakdown();
   addParts(speed, stats.speed);
   const movementBonus = {
@@ -698,7 +708,32 @@ const deriveWith = (
       breakdown.parts.push(modifierPart(modifier));
       breakdown.total += modifier.amount;
     } else if (target.kind === "resourceMax") {
-      const breakdown = breakdownMap(resourceBonus, target.resource);
+      // An item's "+2 Energii" raises a warrior's Gniew, like a grant's.
+      const breakdown = breakdownMap(
+        resourceBonus,
+        target.resource === "energy" && !pools.energy
+          ? "rage"
+          : target.resource,
+      );
+      breakdown.parts.push(modifierPart(modifier));
+      breakdown.total += modifier.amount;
+    } else if (target.kind === "criticalChance") {
+      const { bonus } = derivedStats.criticalChance;
+      bonus.parts.push(modifierPart(modifier));
+      bonus.total += modifier.amount;
+    } else if (target.kind === "speed") {
+      speed.parts.push(modifierPart(modifier));
+      speed.total += modifier.amount;
+    } else if (
+      target.kind === "movement" ||
+      target.kind === "charge" ||
+      target.kind === "run" ||
+      target.kind === "resistance"
+    ) {
+      const breakdown =
+        target.kind === "resistance"
+          ? resistanceBonus
+          : movementBonus[target.kind];
       breakdown.parts.push(modifierPart(modifier));
       breakdown.total += modifier.amount;
     } else if (target.kind === "armor") {
@@ -733,9 +768,6 @@ const deriveWith = (
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
-  const derivedStats = Object.fromEntries(
-    DERIVED_STATS.map((stat) => [stat, { bonus: emptyBreakdown(), terms: [] }]),
-  ) as unknown as Record<DerivedStat, DerivedStatModifiers>;
   for (const { sourceId, grant } of stats.sheet) {
     const { stat, amount, per, useHigherOf } = grant;
     const target = derivedStats[stat];
@@ -844,6 +876,7 @@ const deriveWith = (
     },
     armorBonus,
     derivedStats,
+    resistanceBonus,
     points: Object.fromEntries(
       POINTS_BONUS_KEYS.map((key) => [key, points[key] ?? emptyBreakdown()]),
     ) as Record<PointsBonusKey, Breakdown>,

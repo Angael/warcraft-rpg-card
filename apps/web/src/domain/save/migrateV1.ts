@@ -48,11 +48,13 @@ import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import { migrateV7ToV8 } from "./migrations/v7ToV8";
 import { migrateV8ToV10 } from "./migrations/v8ToV10";
+import { migrateV10ToV11 } from "./migrations/v10ToV11";
+import { migrateV11ToV12 } from "./migrations/v11ToV12";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV11,
+  type SaveV12,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -458,14 +460,14 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV11;
+  save: SaveV12;
   character: Character;
   report: MigrationReportItem[];
 }
 
 /**
  * Migrates a v1 character (already through the v1 load path) to the latest
- * save: the v2 form first, then the v3, v4, v5, v6, v7, v8 and v10 migrations.
+ * save: the v2 form first, then every later migration in turn.
  * `raw` is the original v1 JSON, kept once as `migration.v1Backup`.
  */
 export const migrateV1 = (
@@ -544,6 +546,7 @@ export const migrateV1 = (
     grantChoices: _choices,
     legacyDecisions: _legacy,
     resources: { custom: _custom, ...resources },
+    gear: _gear,
     ...shared
   } = toSave(v2Character);
   const v2: SaveV2 = {
@@ -556,6 +559,13 @@ export const migrateV1 = (
       energy: v1.resources.energy.current,
       energyName: v1.resources.energyName,
     },
+    weapons: structuredClone(v1.weapons ?? []),
+    equipment: {
+      armor: [],
+      inventoryNotes: "",
+      ...structuredClone(v1.equipment),
+    },
+    bumBonusFromEquipment: v1.abilities.bumBonusFromEquipment ?? 0,
     pathDecisionHistory: structuredClone(v1.pathDecisionHistory ?? []),
     talentDecisionHistory: structuredClone(v1.talentDecisionHistory ?? []),
     pendingPathDecisions: [],
@@ -569,7 +579,11 @@ export const migrateV1 = (
   ).save;
   const v6 = migrateV5ToV6(v5, now).save;
   const character = characterFromSave(
-    migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+    migrateV11ToV12(
+      migrateV10ToV11(
+        migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+      ),
+    ),
   );
   return {
     save: toSave(character),

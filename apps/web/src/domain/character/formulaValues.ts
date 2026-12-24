@@ -4,7 +4,6 @@
  * Keep out: parsing and evaluating formulas (lib/formula).
  */
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import type { FormulaValues } from "@/lib/formula";
 import {
   SKILL_REFERENCES,
@@ -18,7 +17,7 @@ import { CHARACTERISTICS, isClassId } from "@/types/enums";
 /** Null for a character that is still being created. */
 export const formulaValuesOf = (character: Character): FormulaValues | null => {
   if (!character.isCreated) return null;
-  const { characteristics, skillRanks, skills, derivedStats } =
+  const { characteristics, skillRanks, skills, magicSkill } =
     deriveCharacter(character);
   const values: FormulaValues = {};
   for (const c of CHARACTERISTICS) values[c] = characteristics[c].total;
@@ -32,21 +31,7 @@ export const formulaValuesOf = (character: Character): FormulaValues | null => {
   values.MBB = skill("skill:mistrzostwo_broni_bialej");
   values.MBS = skill("skill:mistrzostwo_broni_strzeleckiej");
   values.SM = skill("skill:sztuka_magiczna");
-  if (isClassId(character.classId)) {
-    const bum = calculateClassBUM(
-      character.classId,
-      characteristics.SPT.total,
-      characteristics.CHA.total,
-      characteristics.STA.total,
-      characteristics.INT.total,
-    );
-    values.UM =
-      calculateUM(
-        bum,
-        getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
-        character.abilities.bumBonusFromEquipment || 0,
-      ) + derivedStats.magicSkills.bonus.total;
-  }
+  if (isClassId(character.classId)) values.UM = magicSkill.total;
   values.skillChances = Object.fromEntries(
     SKILL_REFERENCES.flatMap(({ id, name }) => {
       const [chance, ...others] = skills[id]?.chances ?? [];

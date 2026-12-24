@@ -57,7 +57,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "Księga Zaklęć",
           page: 160,
-          text: "zaczynasz grę z Księgą, którą możesz używać trzymając w drugiej dłoni. Księga zapewnia 1+1/5 poziomu INT oraz CHA. Dodatkowo, daje Ci możliwość korzystania z wybranych zdolności aktywnych z ksiąg Maga, które zapisane są w księdze, bez potrzeby ich wykupywania. Zdolności z księgi mogą być warte 4+1/5 poziomu PU. Możesz zmienić zaklęcie zapisane w księdze za koszt 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]] za każdy PU wartości zdolności.",
+          text: "zaczynasz grę z Księgą, którą możesz używać trzymając w drugiej dłoni. Księga zapewnia 1+1/5 poziomu INT oraz CHA.\n\nDodatkowo, daje Ci możliwość korzystania z wybranych zdolności aktywnych z ksiąg Maga, które zapisane są w księdze, bez potrzeby ich wykupywania. Zdolności z księgi mogą być warte 4+1/5 poziomu PU. Możesz zmienić zaklęcie zapisane w księdze za koszt 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]] za każdy PU wartości zdolności.",
           classPathId: "classPath:mag:mag_dalaranu",
           level: 1,
         },

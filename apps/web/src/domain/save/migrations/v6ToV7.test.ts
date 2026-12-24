@@ -83,7 +83,7 @@ describe("v6 → v7 alchemy migration", () => {
     expect(character?.alchemy).toMatchObject({
       brewedPotionStockByRecipeId: { [RECIPE]: 2 },
     });
-    expect(character?.equipment).toEqual(save.equipment);
+    expect(character?.equipment.items).toEqual(save.equipment.items);
   });
 
   it("preserves and reports an unknown ID once across multiple fields", () => {
