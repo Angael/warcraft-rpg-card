@@ -61,6 +61,26 @@ const data: PathFile = {
           text: "za każdy wykupiony poziom „Mistycyzmu” otrzymujesz 1 PU do wydania na zdolności z Księgi Zaklinania, +1 INT oraz +2 UM.",
           classPathId: "classPath:mag:zaklinacz_bojowy",
           level: 1,
+          grants: [
+            {
+              kind: "abilityPoints",
+              amount: 0,
+              per: { of: "skill:mistycyzm", every: 1 },
+              schoolIds: ["abilitySchool:ksiega_zaklinania"],
+            },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 0,
+              per: { of: "skill:mistycyzm", every: 1 },
+            },
+            {
+              kind: "sheetStat",
+              stat: "magicSkills",
+              amount: 0,
+              per: { of: "skill:mistycyzm", every: 1, times: 2 },
+            },
+          ],
         },
       ],
     },

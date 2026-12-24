@@ -52,6 +52,63 @@ it("Tajemne Mistrzostwo: +2 Energia and +10 to Wyczucie Aury, both named in the 
   );
 });
 
+it.each([
+  ["class:mag", "pathOption:mag:zaklinacz_bojowy:1:mistyk", 2],
+  ["class:szaman", "pathOption:szaman:zaklinacz_bojowy:1:mistyk", 0],
+] as const)(
+  "Mistyk of %s counts every rank of Mistycyzm, given or bought",
+  (classId, mystic, magicSkills) => {
+    const pathId = `classPath:${mystic.split(":").slice(1, 3).join(":")}`;
+    const owner = (boughtLevels: number[]) =>
+      deriveCharacter(
+        mage({ INT: 30 }, [], {
+          classId,
+          pathId,
+          skills: { "skill:mistycyzm": { rank: 0, boughtLevels } },
+        }),
+      );
+    // Both classes give the first rank for free.
+    for (const [bought, rank] of [
+      [[], 1],
+      [[2, 3], 3],
+    ] as const) {
+      const derived = owner([...bought]);
+      expect(derived.skills["skill:mistycyzm"]?.rank).toBe(rank);
+      expect(derived.characteristics.INT.grants.parts).toContainEqual({
+        sourceId: expect.stringContaining("zaklinacz_bojowy:1"),
+        amount: rank,
+      });
+      const pools = derived.abilityPointPools;
+      expect(pools).toContainEqual(
+        expect.objectContaining({
+          amount: rank,
+          schoolIds: ["abilitySchool:ksiega_zaklinania"],
+        }),
+      );
+      expect(pools.some(({ activeOnly }) => activeOnly)).toBe(!magicSkills);
+      expect(derived.sheetStats.magicSkills.bonus.total).toBe(
+        rank * magicSkills,
+      );
+    }
+  },
+);
+
+it("Wypalone Oczy: PER -15 and +10 for every rank of Wyczucie Aury", () => {
+  const EYES = "ability:ksiega_magii_chaosu:wypalone_oczy";
+  const perception = (abilityIds: string[], boughtLevels: number[]) =>
+    deriveCharacter(
+      mage({ PER: 30 }, abilityIds, {
+        skills: { "skill:wyczucie_aury": { rank: 0, boughtLevels } },
+      }),
+    );
+  const rank = perception([], [1, 2, 3]).skills["skill:wyczucie_aury"]?.rank;
+  expect(rank).toBeGreaterThan(0);
+  expect(
+    perception([EYES], [1, 2, 3]).characteristics.PER.total -
+      perception([], [1, 2, 3]).characteristics.PER.total,
+  ).toBe(-15 + 10 * (rank ?? 0));
+});
+
 it("a growing part counts full steps, times and up to its limit", () => {
   const part = (per: Omit<GrantScale, "of">, value: number) =>
     scaledPart({ of: "SPT", ...per }, value);

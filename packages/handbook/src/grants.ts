@@ -227,7 +227,9 @@ export interface SchoolChanceGrant {
 
 export interface AbilityPointsGrant {
   kind: "abilityPoints";
+  /** May be 0 with `per`. */
   amount: number;
+  per?: GrantScale;
   schoolIds?: string[];
   maxCircle?: 1 | 2;
   activeOnly?: true;

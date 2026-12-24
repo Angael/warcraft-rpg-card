@@ -16,7 +16,12 @@ import { GRANT_POINT_POOLS, UNLOCK_ENTRY_KINDS } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
 import { RESOURCE_IDS } from "../src/types.ts";
 import type { HandbookEntry } from "../src/types.ts";
-import { sameWord, statStated, wordsOf } from "./grant-checks.ts";
+import {
+  sameWord,
+  scaleShapeIssue,
+  statStated,
+  wordsOf,
+} from "./grant-checks.ts";
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -324,7 +329,12 @@ export const unlockGrantIssues = (
   }
   if (kind === "abilityPoints") {
     const issues: string[] = [];
-    if (!Number.isInteger(grant.amount) || (grant.amount as number) <= 0)
+    const shape = grant.per === undefined ? undefined : scaleShapeIssue(grant);
+    if (shape) issues.push(`abilityPoints: ${shape}`);
+    else if (
+      grant.per === undefined &&
+      (!Number.isInteger(grant.amount) || (grant.amount as number) <= 0)
+    )
       issues.push("abilityPoints: amount must be positive");
     else if (!statStated(entry, grant))
       issues.push(

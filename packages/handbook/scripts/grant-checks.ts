@@ -888,7 +888,7 @@ const SCALE_WORDS: Record<string, RegExp> = {
   basicSkillsAt5: /podstawow\S* rozwinięt\S* na poziom 5/i,
 };
 
-const scaleShapeIssue = (
+export const scaleShapeIssue = (
   grant: Record<string, unknown>,
 ): string | undefined => {
   const { per, amount } = grant;

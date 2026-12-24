@@ -186,11 +186,12 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     (Odwaga), `chargeDamage` (Szarża's damage), `maxLoad` (Maksymalne Obciążenie), `criticalChance` ("szansa na
     trafienie krytyczne o 3%" is 3) or `magicSkills` (UM). `insteadOf` is "może zastąpić STA wartość SPT we wzorze"
     (the sheet takes the higher one).
-  - `per` `{ of, every, times?, max? }` on `characteristic`, `skillChance`, `resourceMax`, `destinyPoints`, `speed` and
-    `sheetStat`: the part of the bonus that grows with another number of the sheet, added to `amount`. "1+1/15 SPT" is
+  - `per` `{ of, every, times?, max? }` on `characteristic`, `skillChance`, `resourceMax`, `destinyPoints`, `speed`,
+    `abilityPoints` and `sheetStat`: the part of the bonus that grows with another number of the sheet, added to `amount`. "1+1/15 SPT" is
     `amount: 1, per: { of: "SPT", every: 15 }`; "+3 za każdy poziom „Ukrycia”" is `amount: 0, per: { of: "skill:ukrycie",
     every: 1, times: 3 }`; a threshold ("40 STR: … o 4") is `per: { of: "STR", every: 40, times: 4, max: 4 }`. What it can
-    grow with is `GrantScaleSource`. Every step is rounded down.
+    grow with is `GrantScaleSource`. Every step is rounded down. A "wykupiony poziom" of a skill is every rank the
+    character has, bought or given.
   Standing numeric bonuses can appear inside `choice` options. Keep situational effects (forms,
   stances, worn armor or a shield, per item or per ally) and bonuses to unmodelled stats in `text`, and list the entry
   in `apps/web/src/components/abilities/manualEntries.ts`, so the player knows to count it.

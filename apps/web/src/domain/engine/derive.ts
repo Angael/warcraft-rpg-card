@@ -529,7 +529,8 @@ const deriveWith = (
     }
     return breakdown;
   };
-  const unlocks = collectUnlocks(walked.grants);
+  const scaled = withScales(walked, inputs);
+  const unlocks = collectUnlocks(scaled.grants);
 
   const abilities: Record<string, DerivedAbility> = {};
   const abilityAt = (handbookId: string) => {
@@ -626,10 +627,7 @@ const deriveWith = (
     for (const part of parts) addPart(breakdown, part.sourceId, part.amount);
   }
 
-  const handbookSkills = collectWalkedSkillGrants(
-    withScales(walked, inputs),
-    inputs.grantChoices,
-  );
+  const handbookSkills = collectWalkedSkillGrants(scaled, inputs.grantChoices);
   unresolvedChoices.push(
     ...handbookSkills.unresolved.map((id) => `handbook:${id}`),
   );

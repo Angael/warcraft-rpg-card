@@ -147,7 +147,10 @@ const summarizeEffect = (
       const books = grant.schoolIds?.map(schoolName).join(", ");
       return [
         {
-          label: `${signed(grant.amount)} PU na zdolności${grant.activeOnly ? " aktywne" : ""}${books ? `: ${books}` : ""}`,
+          label: bonusLabel(
+            grant,
+            ` PU na zdolności${grant.activeOnly ? " aktywne" : ""}${books ? `: ${books}` : ""}`,
+          ),
         },
       ];
     }
