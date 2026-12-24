@@ -7,7 +7,7 @@
  * line only, and listed in its tooltip.
  * Keep out: parsing/maths (`lib/formula`).
  */
-import { calculateClassBUM, calculateUM } from "@/lib/calculations";
+
 import {
   type ChanceBonus,
   type FormulaSegment,
@@ -32,7 +32,7 @@ import s from "./FormulaText.module.css";
 /** Character values for formulas, or null when no created character is selected. */
 export function useFormulaValues(): FormulaValues | null {
   const character = useCharacterStore((st) => st.character);
-  const { skillRanks, skills } = useDerivedCharacter();
+  const { skillRanks, skills, magicSkill } = useDerivedCharacter();
   return useMemo(() => {
     if (!character.isCreated) return null;
     const get = useCharacterStore.getState().getCharacteristicTotal;
@@ -48,20 +48,7 @@ export function useFormulaValues(): FormulaValues | null {
     values.MBB = skill("skill:mistrzostwo_broni_bialej");
     values.MBS = skill("skill:mistrzostwo_broni_strzeleckiej");
     values.SM = skill("skill:sztuka_magiczna");
-    if (isClassId(character.classId)) {
-      const bum = calculateClassBUM(
-        character.classId,
-        values.SPT!,
-        values.CHA!,
-        values.STA!,
-        values.INT!,
-      );
-      values.UM = calculateUM(
-        bum,
-        getSkillRankByKey(skillRanks, "skill:sztuka_magiczna"),
-        character.abilities.bumBonusFromEquipment || 0,
-      );
-    }
+    if (isClassId(character.classId)) values.UM = magicSkill.total;
     values.skillChances = Object.fromEntries(
       SKILL_REFERENCES.flatMap(({ id, name }) => {
         const [chance, ...others] = skills[id]?.chances ?? [];
@@ -69,7 +56,7 @@ export function useFormulaValues(): FormulaValues | null {
       }),
     );
     return values;
-  }, [character, skillRanks, skills]);
+  }, [character, skillRanks, skills, magicSkill]);
 }
 
 const signText = (term: FormulaTerm, first: boolean) =>

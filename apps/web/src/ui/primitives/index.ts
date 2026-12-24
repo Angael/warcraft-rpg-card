@@ -8,7 +8,12 @@ export * from "./Dialog";
 export * from "./Menu";
 export * from "./Tabs";
 export * from "./Toaster";
-export { getToasts, showToast, type ToastOptions } from "./toastStore";
+export {
+  getToasts,
+  closeToast,
+  showToast,
+  type ToastOptions,
+} from "./toastStore";
 export * from "./Avatar";
 export * from "./Spinner";
 export * from "./IconMark";
@@ -29,3 +34,4 @@ export * from "./Select";
 export * from "./Switch";
 export * from "./Segmented";
 export * from "./ChoiceList";
+export * from "./Checkbox";

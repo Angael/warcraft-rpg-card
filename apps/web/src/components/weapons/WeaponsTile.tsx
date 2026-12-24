@@ -1,100 +1,59 @@
 /**
- * Why: every weapon at once, readable without clicking through tabs: name, damage and its special rules. The
- * pencil on a weapon opens its form.
- * Use in: EquipmentTab, BattleTab (`readOnly`: no adding or editing in a fight).
+ * Why: in a fight, every weapon and every worn item with a written effect at once: name, damage with the
+ * character's numbers, special rules. Nothing to edit; that is the inventory's job.
+ * Use in: BattleTab.
  */
-import { FormulaText } from "@/components/shared/FormulaText";
-import { useCharacterStore } from "@/store/characterStore";
-import type { Weapon } from "@/types/schemas";
-import { Button, IconButton, Text, UiTile } from "@/ui";
+import { GearBonus } from "@/components/equipment/GearBonus";
+import { GEAR_TYPE_INFO, gearIcon } from "@/components/equipment/gearTypes";
 import {
-  Bomb,
-  BowArrow,
-  Package2,
-  Pencil,
-  Plus,
-  Shield,
-  Sword,
-} from "lucide-react";
-import { useState } from "react";
-import { WeaponEditorDialog } from "./WeaponEditorDialog";
+  FormulaBreakdown,
+  FormulaText,
+  useFormulaValues,
+} from "@/components/shared/FormulaText";
+import { isBattleGear, isWeapon } from "@/domain/character/gear";
+import { equipmentResult, parseBackpackNotes } from "@/lib/backpackNotes";
+import { useCharacterStore } from "@/store/characterStore";
+import type { GearItem } from "@/types/schemas";
+import { Text, Tooltip, UiTile } from "@/ui";
+import { Sword } from "lucide-react";
 import s from "./WeaponsTile.module.css";
-import { WEAPON_TYPE_LABELS } from "./weaponTypes";
 
-const emptyWeapon = (): Weapon => ({
-  name: "",
-  type: "melee",
-  damage: "",
-  hitModifier: 0,
-  count: 1,
-  weight: 1,
-  notes: "",
-});
-
-function WeaponIcon({ weapon }: { weapon: Weapon }) {
-  if (/tarcz|pawęż|puklerz/.test(weapon.name.toLocaleLowerCase("pl-PL")))
-    return <Shield size={18} />;
-  if (weapon.type === "melee") return <Sword size={18} />;
-  if (weapon.type === "ranged") return <BowArrow size={18} />;
-  if (weapon.type === "thrown") return <Bomb size={18} />;
-  return <Package2 size={18} />;
-}
-
-export function WeaponsTile({ readOnly = false }: { readOnly?: boolean }) {
-  const weapons = useCharacterStore((state) => state.character.weapons);
-  const addWeapon = useCharacterStore((state) => state.addWeapon);
-  const updateWeapon = useCharacterStore((state) => state.updateWeapon);
-  const removeWeapon = useCharacterStore((state) => state.removeWeapon);
-  const [edited, setEdited] = useState<number | "new" | null>(null);
-  const close = () => setEdited(null);
-  const editedWeapon = typeof edited === "number" ? weapons[edited] : undefined;
+export function WeaponsTile() {
+  const values = useFormulaValues();
+  const gear = useCharacterStore((state) => state.character.gear);
+  const shown = gear
+    .filter(isBattleGear)
+    .sort((a, b) => Number(isWeapon(b.type)) - Number(isWeapon(a.type)));
 
   return (
     <UiTile
       title="Uzbrojenie"
       titleIcon={<Sword size={18} />}
       collapsible={false}
-      rightSection={
-        readOnly ? undefined : (
-          <Button
-            size="compact-sm"
-            variant="light"
-            leftSection={<Plus size={14} />}
-            onClick={() => setEdited("new")}
-          >
-            Dodaj broń
-          </Button>
-        )
-      }
     >
-      {weapons.length === 0 ? (
+      {shown.length === 0 ? (
         <Text size="sm" color="muted">
-          Nie masz dodanej broni.
+          Nie masz broni w plecaku.
         </Text>
       ) : (
         <ul className={s.rack}>
-          {weapons.map((weapon, index) => {
-            const name = weapon.name.trim() || `Broń ${index + 1}`;
-            const damage = weapon.damage.trim();
-            const notes = weapon.notes.trim();
+          {shown.map((item) => {
+            const { label } = GEAR_TYPE_INFO[item.type];
+            const Icon = gearIcon(item);
+            const damage = isWeapon(item.type) && item.damage?.trim();
             return (
-              <li key={index} className={s.weapon}>
+              <li key={item.id} className={s.weapon}>
                 <span className={s.icon} aria-hidden>
-                  <WeaponIcon weapon={weapon} />
+                  <Icon size={18} />
                 </span>
                 <div className={s.head}>
                   <span className={s.name}>
-                    {name}
-                    {weapon.count !== 1 ? (
-                      <small> ×{weapon.count}</small>
-                    ) : null}
+                    {item.name.trim() || label}
+                    {item.count !== 1 ? <small> ×{item.count}</small> : null}
                   </span>
-                  <span className={s.kind}>
-                    {WEAPON_TYPE_LABELS[weapon.type]}
-                    {weapon.weight > 0
-                      ? ` · ${weapon.weight.toFixed(1)} j`
-                      : ""}
-                  </span>
+                  {item.type === "other" ? null : (
+                    <span className={s.kind}>{label}</span>
+                  )}
                 </div>
                 {damage ? (
                   <span className={s.damage}>
@@ -104,24 +63,14 @@ export function WeaponsTile({ readOnly = false }: { readOnly?: boolean }) {
                     </span>
                   </span>
                 ) : null}
-                {readOnly ? null : (
-                  <IconButton
-                    className={s.edit}
-                    tooltip="Edytuj broń"
-                    aria-label={`Edytuj: ${name}`}
-                    onClick={() => setEdited(index)}
-                  >
-                    <Pencil size={15} />
-                  </IconButton>
-                )}
-                {notes ? (
+                {item.notes.trim() ? (
                   <Text
                     as="div"
                     size="sm"
                     color="secondary"
                     className={s.notes}
                   >
-                    <FormulaText text={notes} />
+                    {renderNotes(item, values)}
                   </Text>
                 ) : null}
               </li>
@@ -129,31 +78,46 @@ export function WeaponsTile({ readOnly = false }: { readOnly?: boolean }) {
           })}
         </ul>
       )}
-
-      {edited === "new" ? (
-        <WeaponEditorDialog
-          weapon={emptyWeapon()}
-          onClose={close}
-          onSave={(weapon) => {
-            addWeapon(weapon);
-            close();
-          }}
-        />
-      ) : null}
-      {typeof edited === "number" && editedWeapon ? (
-        <WeaponEditorDialog
-          weapon={editedWeapon}
-          onClose={close}
-          onSave={(weapon) => {
-            updateWeapon(edited, weapon);
-            close();
-          }}
-          onRemove={() => {
-            removeWeapon(edited);
-            close();
-          }}
-        />
-      ) : null}
     </UiTile>
   );
+}
+
+// Distinguish effect names from paragraphs without modifying the saved source.
+function prose(text: string, offset: number) {
+  return text
+    .split(
+      /(^[^\n.!?]{2,62}?(?= [–—-] )|^(?:Efekt(?: aktywny)?|Aktywne|Pasywny efekt|Aktywny efekt):)/gmu,
+    )
+    .map((part, i) =>
+      i % 2 ? <strong key={`${offset}:${i}`}>{part}</strong> : part,
+    );
+}
+
+function renderNotes(
+  item: GearItem,
+  values: ReturnType<typeof useFormulaValues>,
+) {
+  const { notes } = item;
+  const pieces = [];
+  let cursor = 0;
+  for (const token of parseBackpackNotes(notes, values)) {
+    if (token.kind === "weight") continue;
+    pieces.push(prose(notes.slice(cursor, token.start), cursor));
+    if (token.kind === "bonus")
+      pieces.push(
+        <GearBonus key={token.start} item={item} bonus={token} readOnly />,
+      );
+    else
+      pieces.push(
+        <Tooltip
+          key={token.start}
+          content={<FormulaBreakdown segment={token.segment} />}
+        >
+          <span className={s.formula}>{equipmentResult(token.segment)}</span>
+        </Tooltip>,
+      );
+    cursor = token.end;
+  }
+  pieces.push(prose(notes.slice(cursor), cursor));
+  return pieces;
 }

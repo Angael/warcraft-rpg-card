@@ -1,11 +1,11 @@
 /**
  * Why: manual edits are additive modifiers (#35 decision 1). The sheet's
- * typed-in values (characteristic equipment/temporary columns, GM bonuses to
+ * typed-in values (temporary characteristic changes, GM bonuses to
  * resource maxima) are written here as modifiers, never as stored totals.
  * Use in: store actions behind the characteristic grid and GmBonusDialog.
  * Keep out: calculation (derive), the derived caches (refilled on hydration).
  */
-import { EQUIPMENT_MODIFIER_SOURCE } from "@/domain/save/saveV2";
+
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
@@ -24,42 +24,35 @@ const withModifier = (
   };
 };
 
-/**
- * Sets a characteristic's equipment (permanent) or temporary column to
- * `total`: the column's own modifier takes the difference to the other
- * modifiers in that column.
- */
-export const setCharacteristicColumn = (
+/** Preserve other temporary grants when the player edits their total. */
+export function setTemporaryCharacteristic(
   character: Character,
   stat: Characteristic,
-  column: "equipment" | "temporary",
   total: number,
-): Character => {
-  const temporary = column === "temporary";
-  const id = `${column}:${stat}`;
-  const inColumn = (modifier: EngineModifier) =>
-    modifier.id !== id &&
-    modifier.target.kind === "characteristic" &&
-    modifier.target.stat === stat &&
-    modifier.temporary === temporary &&
-    (temporary || modifier.source === EQUIPMENT_MODIFIER_SOURCE);
+) {
+  const id = `temporary:${stat}`;
   const others = (character.modifiers ?? [])
-    .filter(inColumn)
-    .reduce((sum, modifier) => sum + modifier.amount, 0);
+    .filter(
+      (m) =>
+        m.id !== id &&
+        m.temporary &&
+        m.target.kind === "characteristic" &&
+        m.target.stat === stat,
+    )
+    .reduce((sum, m) => sum + m.amount, 0);
   return withModifier(
     character,
     {
       id,
       target: { kind: "characteristic", stat },
-      source: temporary ? "temporary" : EQUIPMENT_MODIFIER_SOURCE,
-      label: temporary ? "Tymczasowe" : "Ekwipunek",
-      temporary,
+      source: "temporary",
+      label: "Tymczasowe",
+      temporary: true,
       freeFromGm: false,
     },
     (Number.isFinite(total) ? total : 0) - others,
   );
-};
-
+}
 /** Maxima the GM can raise (or lower) from the sidebar. */
 export type GmBonusResource = "health" | "energy" | "stamina" | "destinyPoints";
 

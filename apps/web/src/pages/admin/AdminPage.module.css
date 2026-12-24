@@ -23,7 +23,7 @@
   color: var(--text);
 }
 
-.export {
+.actions {
   align-self: flex-start;
   margin-top: 8px;
 }

@@ -249,6 +249,78 @@ test("admins export every player's full saves; others are refused", async () => 
   );
 });
 
+test("admins import picked saves into chosen accounts", async () => {
+  const t = make();
+  const boss = await login(t, "boss@x.com");
+  const player = await login(t, "p@x.com");
+  const idOf = async (headers: { cookie: string }) =>
+    (
+      (await (await t.app.request("/api/auth/me", { headers })).json()) as {
+        user: { id: string };
+      }
+    ).user.id;
+  const bossId = await idOf(boss);
+  const playerId = await idOf(player);
+  const save = (name: string, schemaVersion = 3) => ({
+    character: { name, schemaVersion },
+    meta: { savedAt: "2026-01-01T00:00:00Z" },
+  });
+  await t.app.request("/api/characters/thrall", {
+    method: "PUT",
+    headers: player,
+    body: JSON.stringify(save("Old Thrall")),
+  });
+  const run = (overwrite: boolean, characters: unknown[]) =>
+    t.app.request("/api/admin/import", {
+      method: "POST",
+      headers: boss,
+      body: JSON.stringify({ overwrite, characters }),
+    });
+  expect(
+    (
+      await t.app.request("/api/admin/import", {
+        method: "POST",
+        headers: player,
+        body: "{}",
+      })
+    ).status,
+  ).toBe(403);
+  expect((await run(false, null as unknown as unknown[])).status).toBe(400);
+
+  const items = [
+    { ownerId: playerId, slug: "thrall", save: save("New Thrall") },
+    { ownerId: bossId, slug: "jaina", save: save("Jaina") },
+    { ownerId: "999", slug: "rexxar", save: save("Rexxar") },
+    { ownerId: bossId, slug: "bad", save: { nope: 1 } },
+  ];
+  const first = (await (await run(false, items)).json()) as {
+    results: { status: string }[];
+  };
+  expect(first.results.map((r) => r.status)).toEqual([
+    "skipped",
+    "imported",
+    "no-owner",
+    "invalid",
+  ]);
+  const read = async (url: string, headers: { cookie: string }) =>
+    (
+      (await (await t.app.request(url, { headers })).json()) as {
+        character: { name: string };
+      }
+    ).character.name;
+  expect(await read("/api/characters/thrall", player)).toBe("Old Thrall");
+  expect(await read("/api/characters/jaina", boss)).toBe("Jaina");
+
+  const second = (await (
+    await run(true, [
+      items[0],
+      { ownerId: bossId, slug: "jaina", save: save("Jaina", 1) },
+    ])
+  ).json()) as { results: { status: string }[] };
+  expect(second.results.map((r) => r.status)).toEqual(["imported", "outdated"]);
+  expect(await read("/api/characters/thrall", player)).toBe("New Thrall");
+});
+
 test("a stale tab cannot replace a save with an older format", async () => {
   const t = make();
   const headers = await login(t, "boss@x.com");

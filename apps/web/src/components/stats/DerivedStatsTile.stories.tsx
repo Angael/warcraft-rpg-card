@@ -1,3 +1,4 @@
+import { createGear } from "@/domain/character/gear";
 import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -40,4 +41,16 @@ export const Veteran: Story = {
       </VeteranFixture>
     ),
   ],
+};
+export const Equipment: StoryObj<typeof meta> = {
+  render: () => <DerivedStatsTile />,
+  beforeEach: () => {
+    const previous = useCharacterStore.getState().character;
+    const character = createDefaultCharacter();
+    character.gear = ["+2 Szybkości", "+0/+0/+1", "+3 odporności na magię"].map(
+      (notes) => createGear({ name: "Pierścień", notes, enabledBonuses: [0] }),
+    );
+    useCharacterStore.setState({ character });
+    return () => useCharacterStore.setState({ character: previous });
+  },
 };

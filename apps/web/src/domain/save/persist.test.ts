@@ -6,6 +6,7 @@ import dalinarV4 from "./__fixtures__/v4-saves/export-dalinar.json";
 import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
+import { migrateV7ToV9 } from "./migrations/v7ToV9";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
@@ -37,16 +38,16 @@ const now = "2026-01-01T00:00:00.000Z";
 if (!isSaveV4(dalinarV4)) throw new Error("Expected a v4 Dalinar fixture");
 const v5 = migrateV4ToV5(dalinarV4, now).save;
 const v6 = migrateV5ToV6(v5, now).save;
-const goldenV7 = migrateV6ToV7(v6, now).save;
+const goldenV9 = migrateV7ToV9(migrateV6ToV7(v6, now).save);
 
 describe("save reader chunk boundary", () => {
-  it("hydrates v7 synchronously without loading migration code", async () => {
-    const envelope = { character: goldenV7 };
+  it("hydrates v9 synchronously without loading migration code", async () => {
+    const envelope = { character: goldenV9 };
     const storage = {
       getItem: (key: string) =>
         key === CHARACTER_STORAGE_KEY ? JSON.stringify(envelope) : null,
     };
-    const expected = characterFromSave(goldenV7);
+    const expected = characterFromSave(goldenV9);
 
     expect(needsStoredCharacterMigration(envelope)).toBe(false);
     expect(parseStoredCharacter(envelope)).toEqual(expected);
@@ -60,6 +61,8 @@ describe("save reader chunk boundary", () => {
   it.each([
     ["v1", dalinarV1],
     ["v2", dalinarV2],
+    ["a v8 preview", { ...migrateV6ToV7(v6, now).save, schemaVersion: 8 }],
+    ["v7", migrateV6ToV7(v6, now).save],
   ])(
     "hydrates %s through the lazy reader with the golden sheet",
     async (_version, fixture) => {
@@ -67,7 +70,7 @@ describe("save reader chunk boundary", () => {
       expect(parseStoredCharacter(fixture)).toBeNull();
 
       const { migration: _expectedReport, ...expected } =
-        characterFromSave(goldenV7);
+        characterFromSave(goldenV9);
       const character = await parseStoredCharacterAsync(fixture, { now });
       expect(character).not.toBeNull();
       const { migration: _actualReport, ...sheet } = character ?? {};

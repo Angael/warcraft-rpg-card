@@ -50,3 +50,25 @@ export const WithMarks: Story = {
       ].sort((a, b) => a.start - b.start),
   },
 };
+
+/** Inside a list row: no frame or rules; a mark may be a control (here a button) while reading. */
+export const InlineWithControl: Story = {
+  args: {
+    label: "Opis",
+    hideLabel: true,
+    variant: "inline",
+    minRows: 1,
+    value: "Świeci w ciemności. +2 SPT, gdy jest noc.",
+    marks: (value: string) => {
+      const start = value.indexOf("+2 SPT");
+      return [
+        {
+          start,
+          end: start + 6,
+          tone: "magic" as const,
+          control: () => <button type="button">+2 SPT</button>,
+        },
+      ];
+    },
+  },
+};

@@ -6,7 +6,7 @@ import { expect, readSave, seedSave, test } from "./fixtures";
 
 const legacyModule = /\/migrateLegacySave(?:-[^/?]+)?\.(?:ts|js)(?:\?|$)/;
 
-test("a v1 save upgrades to v7 and loads the migrator only once", async ({
+test("a v1 save upgrades to v9 and loads the migrator only once", async ({
   page,
 }) => {
   const migrationRequests: string[] = [];
@@ -22,7 +22,7 @@ test("a v1 save upgrades to v7 and loads the migrator only once", async ({
   await expect(ws).toBeVisible();
   await expect
     .poll(() => readSave(page))
-    .toMatchObject({ character: { schemaVersion: 7 } });
+    .toMatchObject({ character: { schemaVersion: 9 } });
   expect(migrationRequests).not.toHaveLength(0);
 
   migrationRequests.length = 0;

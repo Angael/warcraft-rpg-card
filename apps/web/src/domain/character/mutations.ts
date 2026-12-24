@@ -5,7 +5,6 @@ export {
   removePermanentBonus,
   setAbilityNote,
   updateAbility,
-  updateBumBonusFromEquipment,
   updatePermanentBonus,
 } from "@/domain/character/mutations/abilities";
 export {
@@ -18,17 +17,11 @@ export {
   updateAlchemyPreparationPoints,
 } from "@/domain/character/mutations/alchemy";
 export {
-  addArmor,
-  addItem,
-  addWeapon,
-  removeArmor,
-  removeItem,
-  removeWeapon,
-  updateArmor,
+  addGear,
+  removeGear,
+  setGearBonus,
   updateCurrency,
-  updateInventoryNotes,
-  updateItem,
-  updateWeapon,
+  updateGear,
 } from "@/domain/character/mutations/equipment";
 export {
   refillRaisedDestiny,
@@ -42,6 +35,6 @@ export {
 export {
   type GmBonusResource,
   resourceMaxBonus,
-  setCharacteristicColumn,
+  setTemporaryCharacteristic,
   setResourceMaxBonus,
 } from "@/domain/character/mutations/modifiers";

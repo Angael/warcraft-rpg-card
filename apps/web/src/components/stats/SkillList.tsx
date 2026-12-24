@@ -25,10 +25,11 @@ import {
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
-import { Pips, PlainButton, Popover, Text } from "@/ui";
-import { Lock } from "lucide-react";
+import { Pips, PlainButton, Popover, Text, Tooltip } from "@/ui";
+import { Info, Lock } from "lucide-react";
 import { memo } from "react";
 import s from "./SkillList.module.css";
+import ed from "./statEditor.module.css";
 
 const RANK_COSTS: Record<SkillCategory, readonly number[]> = {
   battle: BATTLE_SKILL_RANK_COSTS,
@@ -66,10 +67,6 @@ function SkillEditor({
 
   return (
     <div className={s.editor}>
-      <Text as="div" size="sm" color="secondary">
-        <AbilityProse text={reference.description} />
-      </Text>
-
       <div className={s.ladderHead}>
         <span>Rangi</span>
         <span>
@@ -188,7 +185,21 @@ export const SkillList = memo(function SkillList({
               key={reference.id}
               width={380}
               placement="right-start"
-              title={reference.name}
+              title={
+                <>
+                  {reference.name}
+                  <Tooltip
+                    content={<AbilityProse text={reference.description} />}
+                  >
+                    <PlainButton
+                      className={ed.info}
+                      aria-label={`Opis: ${reference.name}`}
+                    >
+                      <Info size={15} />
+                    </PlainButton>
+                  </Tooltip>
+                </>
+              }
               aside={<span className={s.chance}>{value}</span>}
               trigger={
                 <PlainButton className={s.row}>

@@ -158,3 +158,25 @@ export const deleteCharacter = async (slug: string): Promise<void> => {
     );
   }
 };
+
+/** What happened to one save sent to `/api/admin/import`. */
+export interface AdminImportResult {
+  ownerId: string;
+  slug: string;
+  status: "imported" | "skipped" | "outdated" | "invalid" | "no-owner";
+}
+
+/** Admin only: put saves from an export file into the given accounts; existing ones are kept unless `overwrite`. Throws on failure. */
+export const importCharactersAsAdmin = async (
+  characters: { ownerId: string; slug: string; save: unknown }[],
+  overwrite: boolean,
+): Promise<AdminImportResult[]> => {
+  const res = await fetch("/api/admin/import", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ characters, overwrite }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return ((await res.json()) as { results: AdminImportResult[] }).results;
+};

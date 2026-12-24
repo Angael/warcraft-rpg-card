@@ -1,0 +1,27 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--tone-accent) 10%, transparent);
+  color: color-mix(in srgb, var(--tone-accent) 55%, var(--text));
+}
+.trigger:hover {
+  background: color-mix(in srgb, var(--tone-accent) 20%, transparent);
+}
+.trigger[data-labelled] {
+  width: auto;
+  padding-inline: 9px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .trigger > span {
+    display: none;
+  }
+}

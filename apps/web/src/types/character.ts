@@ -1,3 +1,4 @@
+import { createId } from "@/lib/createId";
 import { createDefaultSkillsByKey } from "@/lib/skillReferenceData";
 import {
   type CharacterAlchemyState,
@@ -21,9 +22,9 @@ import type {
   Characteristics,
   CombatStats,
   Equipment,
+  GearItem,
   Resources,
   SkillsByKey,
-  Weapon,
 } from "@/types/schemas";
 import type {
   V1PathDecisionRecord,
@@ -58,16 +59,6 @@ const isValidDateString = (value: string): boolean => {
   return !Number.isNaN(Date.parse(value));
 };
 
-const createCharacterNoteId = (): string => {
-  if (
-    typeof crypto !== "undefined" &&
-    typeof crypto.randomUUID === "function"
-  ) {
-    return crypto.randomUUID();
-  }
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-};
-
 export const createCharacterNote = (
   partial: Partial<CharacterNote>,
 ): CharacterNote => {
@@ -76,7 +67,7 @@ export const createCharacterNote = (
     id:
       typeof partial.id === "string" && partial.id.trim().length > 0
         ? partial.id
-        : createCharacterNoteId(),
+        : createId(),
     title: typeof partial.title === "string" ? partial.title : "",
     content: typeof partial.content === "string" ? partial.content : "",
     createdAt:
@@ -157,7 +148,6 @@ export interface Character {
 
   // Combat
   combatStats: CombatStats;
-  weapons: Weapon[];
 
   // Skills & talents
   skills: SkillsByKey;
@@ -168,6 +158,8 @@ export interface Character {
   };
 
   // Equipment
+  /** Everything carried or worn, in the player's order. */
+  gear: GearItem[];
   equipment: Equipment;
 
   // Abilities
@@ -316,8 +308,6 @@ export const createDefaultCharacter = (): Character => ({
 
   combatStats: createDefaultCombatStats(),
 
-  weapons: [],
-
   skills: createDefaultSkillsByKey(),
   skillChanceBonusesByKey: {},
   talentPointBonuses: {
@@ -325,6 +315,7 @@ export const createDefaultCharacter = (): Character => ({
     freeBasicPu: 0,
   },
 
+  gear: [],
   equipment: createDefaultEquipment(),
 
   abilities: createDefaultAbilities(),
