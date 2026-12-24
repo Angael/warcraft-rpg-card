@@ -13,13 +13,18 @@ import {
 import type { Character } from "@/types/character";
 import { type CustomField, customField } from "@wrpg/campaign";
 
+import type { CustomResource } from "@/types/schemas/resources";
 interface PoolNumbers {
   label: string;
   current: number;
   max: number;
 }
 export type ClassResourcePool = PoolNumbers & { field: ClassResourceKey };
-export type CustomPool = PoolNumbers & { field: CustomField; id: string };
+export type CustomPool = PoolNumbers & {
+  field: CustomField;
+  id: string;
+  appearance: Pick<CustomResource, "icon" | "color">;
+};
 
 /** Class resources with the maximum the rules give now. */
 export const classResourcePools = (
@@ -43,7 +48,8 @@ export const classResourcePools = (
 };
 
 export const customPools = ({ resources }: Character): CustomPool[] =>
-  resources.custom.map(({ id, name, current, max }) => ({
+  resources.custom.map(({ id, name, current, max, ...appearance }) => ({
+    appearance,
     id,
     field: customField(id),
     label: name,

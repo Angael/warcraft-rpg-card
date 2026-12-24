@@ -61,7 +61,7 @@ export const statBreakdowns = (
     return { ...segment, text };
   };
 
-  const { courage, chargeDamage, maxLoad } = derived.sheetStats;
+  const { courage, chargeDamage, maxLoad } = derived.derivedStats;
 
   const { size } = character.physicalAttributes;
   const loadSize = size === "Mały" || size === "Duży" ? size : "Średni";
@@ -72,7 +72,7 @@ export const statBreakdowns = (
     bonuses: ChanceBonus[] = [],
     characteristic = "",
     /** "może zastąpić … wartość Ducha (SPT) we wzorze" */
-    insteadOf?: { from: string; to: string },
+    useHigherOf?: { from: string; to: string },
   ): StatBreakdown => {
     const named: ChanceBonus[] = [];
     const chain: string[] = [];
@@ -80,7 +80,7 @@ export const statBreakdowns = (
     const formula = statFormula(stat)
       .replace(/\s*%$/, "")
       .replace("Cechy", characteristic)
-      .replace(insteadOf?.from ?? "Cechy", insteadOf?.to ?? characteristic);
+      .replace(useHigherOf?.from ?? "Cechy", useHigherOf?.to ?? characteristic);
     for (const term of formula.split("+").map((part) => part.trim())) {
       const sizes = new Map(
         [...term.matchAll(/(\d+) \((\p{L}+)\*\)/gu)].map(([, amount, name]) => [
@@ -173,7 +173,7 @@ export const statBreakdowns = (
       "Odwaga",
       sources(courage.bonus),
       "",
-      courage.insteadOf,
+      courage.useHigherOf,
     ),
     parry: reaction(REACTIONS.parry),
     dodge: reaction(REACTIONS.dodge),
@@ -199,7 +199,7 @@ export const statBreakdowns = (
     ),
     criticalChance: explainStat(
       "Trafienie Krytyczne",
-      sources(derived.sheetStats.criticalChance.bonus),
+      sources(derived.derivedStats.criticalChance.bonus),
     ),
     load: explainStat("Obciążenie", [
       fromAthletics(athleticsBonus.maxLoad),

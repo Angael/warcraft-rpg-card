@@ -1,4 +1,4 @@
-/** Bonuses to characteristics, armour, Odwaga, Szarża and load that abilities of a warrior give the sheet's numbers. */
+/** Bonuses to characteristics, armour, Odwaga, Szarża and load that handbook entries give the sheet's numbers. */
 import {
   characterArmor,
   characterChargeDamage,
@@ -115,4 +115,40 @@ it("Kulturystyka adds 4 to the maximum load from 40 STR", () => {
     characterMaxLoad(warrior(10, { STR }));
   expect(gain(39)).toBe(0);
   expect(gain(40)).toBe(4);
+});
+
+it.each([
+  ["class:lowca", "talent:lowca:5:i_po_strachu", 15],
+  [
+    "class:czarnoksieznik",
+    "talent:czarnoksieznik:25:demoniczne_wywyzszenie",
+    30,
+  ],
+] as const)(
+  "applies the same courage grant to %s",
+  (classId, talent, amount) => {
+    const base = createDefaultCharacter();
+    const hero = {
+      ...base,
+      classId,
+      isCreated: true,
+      experience: { ...base.experience, level: 25 },
+    };
+    expect(characterCourage({ ...hero, talentIds: [talent] })).toBe(
+      characterCourage(hero) + amount,
+    );
+  },
+);
+
+it("attributes the runic maximum bonus to the ability separately from the base", () => {
+  const sourceId = "ability:czarna_ksiega_smierci:runy_smierci";
+  const hero = warrior(20, {}, [
+    "ability:czarna_ksiega_smierci:moc_runiczna",
+    sourceId,
+  ]);
+  expect(deriveCharacter(hero).resources.runicPower).toMatchObject({
+    base: 6,
+    max: 10,
+    bonus: { parts: [{ sourceId, amount: 4 }] },
+  });
 });

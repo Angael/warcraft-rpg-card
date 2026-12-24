@@ -370,6 +370,7 @@ const data: SchoolFile = {
       id: "ability:czarna_ksiega_smierci:runy_smierci",
       kind: "ability",
       name: "Runy Śmierci",
+      grants: [{ kind: "resourceMax", resource: "runicPower", amount: 4 }],
       page: 402,
       text: "Pasywna: Zwiększa maksymalną ilość Mocy Runicznej o 4. Za każdym razem, kiedy w promieniu 10 j. ginie istota (posiadająca duszę), generujesz dodatkowy punkt (1) Energii Runicznej. Aktywna: Chwytasz duszę wroga który stracił przytomność jednak nadal żyje, zadając jej dotkliwe obrażenia [[przebijające|keyword:przebijajace]]. Można użyć 1 raz na cel na dzień.",
       circle: 3,

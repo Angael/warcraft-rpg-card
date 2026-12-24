@@ -18,12 +18,10 @@ import {
   TextInput,
   UiTile,
 } from "@/ui";
+import { ARMOR_SLOTS, type ArmorSlot } from "@wrpg/handbook";
 import { Footprints, Hand, HardHat, Pencil, Shield, Shirt } from "lucide-react";
 import { memo, useEffect, useState } from "react";
 import s from "./ArmorTile.module.css";
-
-const ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;
-type ArmorSlot = (typeof ARMOR_SLOTS)[number];
 
 const SLOT_ICONS = {
   Głowa: HardHat,

@@ -75,7 +75,7 @@ const data: SchoolFile = {
       ],
       grants: [
         {
-          kind: "sheetStat",
+          kind: "derivedStat",
           stat: "maxLoad",
           amount: 0,
           per: { of: "STR", every: 40, times: 4, max: 4 },

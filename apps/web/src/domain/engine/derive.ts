@@ -58,9 +58,9 @@ import type {
 } from "@/types/grants/unified";
 import {
   type AbilityMechanics,
+  DERIVED_STATS,
+  type DerivedStat,
   type GrantPointPool,
-  SHEET_STATS,
-  type SheetStat,
 } from "@wrpg/handbook";
 import { CLASS_RESOURCE_RULES, type ClassResourceKey } from "./classResources";
 import { type ScaleValues, hasScales, resolveScales } from "./grantScales";
@@ -177,13 +177,13 @@ export interface DerivedPool extends Pick<PoolRule, "entryId" | "formula"> {
 }
 
 /** The grants' part of a number with its own formula (lib/calculations has the formula). */
-export interface DerivedSheetStat {
+export interface DerivedStatModifiers {
   /** Whole bonuses. */
   bonus: Breakdown;
   /** "1/20 STA": further terms of the formula; the sum is rounded down once. */
   terms: { characteristic: Characteristic; points: number }[];
   /** Another characteristic counts in place of the formula's own, because it is higher. */
-  insteadOf?: { from: Characteristic; to: Characteristic; sourceId: string };
+  useHigherOf?: { from: Characteristic; to: Characteristic; sourceId: string };
 }
 
 export interface DerivedClassResource {
@@ -214,7 +214,7 @@ export interface DerivedCharacter {
   };
   armorBonus: Breakdown;
   /** What grants change in Odwaga, Szarża's damage, Obciążenie, critical chance and UM. */
-  sheetStats: Record<SheetStat, DerivedSheetStat>;
+  derivedStats: Record<DerivedStat, DerivedStatModifiers>;
   points: Record<PointsBonusKey, Breakdown>;
   abilityPointPools: AbilityPointPool[];
   startingDuplicateRefunds: StartingDuplicateRefunds;
@@ -655,8 +655,9 @@ const deriveWith = (
   addParts(
     armorBonus,
     stats.armor.filter(
-      ({ unlessWorn }) =>
-        !unlessWorn || !inputs.wornArmorSlots?.includes(unlessWorn),
+      ({ unlessArmorInSlot }) =>
+        !unlessArmorInSlot ||
+        !inputs.wornArmorSlots?.includes(unlessArmorInSlot),
     ),
   );
   const speed = emptyBreakdown();
@@ -732,20 +733,23 @@ const deriveWith = (
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
-  const sheetStats = Object.fromEntries(
-    SHEET_STATS.map((stat) => [stat, { bonus: emptyBreakdown(), terms: [] }]),
-  ) as unknown as Record<SheetStat, DerivedSheetStat>;
+  const derivedStats = Object.fromEntries(
+    DERIVED_STATS.map((stat) => [stat, { bonus: emptyBreakdown(), terms: [] }]),
+  ) as unknown as Record<DerivedStat, DerivedStatModifiers>;
   for (const { sourceId, grant } of stats.sheet) {
-    const { stat, amount, per, insteadOf } = grant;
-    const target = sheetStats[stat];
+    const { stat, amount, per, useHigherOf } = grant;
+    const target = derivedStats[stat];
     addPart(target.bonus, sourceId, amount);
     if (per)
       target.terms.push({
         characteristic: per.of as Characteristic,
         points: per.every,
       });
-    if (insteadOf && total(insteadOf.to) > total(insteadOf.from))
-      target.insteadOf = { ...insteadOf, sourceId };
+    if (
+      useHigherOf &&
+      total(useHigherOf.to) > total(target.useHigherOf?.to ?? useHigherOf.from)
+    )
+      target.useHigherOf = { ...useHigherOf, sourceId };
   }
 
   const skillChance = Object.fromEntries(
@@ -793,7 +797,6 @@ const deriveWith = (
     const base = rule.base({
       stat: total,
       level: inputs.level,
-      owns: (id) => !!abilities[id],
     });
     const bonus = resource(key);
     // Whole points: floor once, after the bonuses (p.255 "1/5 CHA - 2 + 1/10 poziomu").
@@ -840,7 +843,7 @@ const deriveWith = (
       ...classResources,
     },
     armorBonus,
-    sheetStats,
+    derivedStats,
     points: Object.fromEntries(
       POINTS_BONUS_KEYS.map((key) => [key, points[key] ?? emptyBreakdown()]),
     ) as Record<PointsBonusKey, Breakdown>,

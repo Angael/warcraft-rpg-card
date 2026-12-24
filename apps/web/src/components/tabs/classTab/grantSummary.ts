@@ -18,7 +18,9 @@ import {
 import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import {
+  ARMOR_SLOT_LOCATIVE,
   type ChoiceOptionGrant,
+  type DerivedStat,
   GRANT_CHARACTERISTICS,
   type Grant,
   type GrantCondition,
@@ -26,7 +28,6 @@ import {
   type GrantResource,
   type GrantScale,
   type GrantScaleSource,
-  type SheetStat,
   choiceKey,
 } from "@wrpg/handbook";
 
@@ -42,6 +43,7 @@ const RESOURCE_LABEL: Record<GrantResource, string> = {
   stamina: "maks. Kondycji",
   preparationPoints: "Punktów Przygotowania",
   triumph: "maks. Triumfu",
+  runicPower: "maks. Mocy Runicznej",
 };
 
 const POOL_LABEL: Record<GrantPointPool, string> = {
@@ -55,7 +57,7 @@ const POOL_LABEL: Record<GrantPointPool, string> = {
 
 const signed = (amount: number) =>
   `${amount >= 0 ? "+" : ""}${String(amount).replace(".", ",")}`;
-const SHEET_STAT_LABEL: Record<SheetStat, string> = {
+const DERIVED_STAT_LABEL: Record<DerivedStat, string> = {
   criticalChance: "% do trafienia krytycznego",
   courage: " Odwagi",
   chargeDamage: " do obrażeń Szarży",
@@ -236,10 +238,12 @@ const summarizeEffect = (
       ];
     case "speed":
       return [{ label: `Szybkość ${bonusLabel(grant, "")}` }];
-    case "sheetStat": {
-      const { stat, insteadOf } = grant;
-      const swap = insteadOf ? `${insteadOf.to} zamiast ${insteadOf.from}` : "";
-      const label = bonusLabel(grant, SHEET_STAT_LABEL[stat]);
+    case "derivedStat": {
+      const { stat, useHigherOf } = grant;
+      const swap = useHigherOf
+        ? `wyższa z cech ${useHigherOf.from} i ${useHigherOf.to}`
+        : "";
+      const label = bonusLabel(grant, DERIVED_STAT_LABEL[stat]);
       return [{ label: swap ? `${label}, ${swap}` : label }];
     }
     case "points":
@@ -247,7 +251,7 @@ const summarizeEffect = (
     case "armor":
       return [
         {
-          label: `Pancerz ${signed(grant.amount)}${grant.unlessWorn ? " (bez pancerza na Głowie)" : ""}`,
+          label: `Pancerz ${signed(grant.amount)}${grant.unlessArmorInSlot ? ` (bez pancerza na ${ARMOR_SLOT_LOCATIVE[grant.unlessArmorInSlot]})` : ""}`,
         },
       ];
     case "schoolAccess":

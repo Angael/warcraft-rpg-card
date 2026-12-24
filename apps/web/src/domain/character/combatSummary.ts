@@ -13,7 +13,7 @@ import {
   calculateTotalArmor,
 } from "@/lib/calculations";
 import type { Character } from "@/types/character";
-import type { SheetStat } from "@wrpg/handbook";
+import type { DerivedStat } from "@wrpg/handbook";
 
 export const characterArmor = (character: Character): number => {
   const derived = deriveCharacter(character);
@@ -41,9 +41,9 @@ export const characterSpeed = (character: Character): number => {
 };
 
 /** What the character's abilities add to a number, not rounded yet. */
-const grantedTo = (character: Character, stat: SheetStat): number => {
-  const { sheetStats, characteristics } = deriveCharacter(character);
-  const { bonus, terms } = sheetStats[stat];
+const grantedTo = (character: Character, stat: DerivedStat): number => {
+  const { derivedStats, characteristics } = deriveCharacter(character);
+  const { bonus, terms } = derivedStats[stat];
   return terms.reduce(
     (sum, { characteristic, points }) =>
       sum + characteristics[characteristic].total / points,
@@ -55,10 +55,10 @@ const athleticsRank = (character: Character) =>
   deriveCharacter(character).skills["skill:atletyka"]?.rank ?? 0;
 
 export const characterCourage = (character: Character): number => {
-  const { sheetStats, characteristics } = deriveCharacter(character);
+  const { derivedStats, characteristics } = deriveCharacter(character);
   return calculateCourage(
     character.experience.level,
-    characteristics[sheetStats.courage.insteadOf?.to ?? "SPT"].total,
+    characteristics[derivedStats.courage.useHigherOf?.to ?? "SPT"].total,
     grantedTo(character, "courage"),
   );
 };

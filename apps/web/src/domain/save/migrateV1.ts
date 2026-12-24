@@ -52,7 +52,7 @@ import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV10,
+  type SaveV11,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -458,7 +458,7 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV10;
+  save: SaveV11;
   character: Character;
   report: MigrationReportItem[];
 }

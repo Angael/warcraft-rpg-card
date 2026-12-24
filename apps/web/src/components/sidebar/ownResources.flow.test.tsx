@@ -36,10 +36,15 @@ it("keeps Triumf beside two own resources, also after a reload", async () => {
     await user.type(dialog.getByLabelText(`Nazwa zasobu ${index}`), name);
     await user.type(dialog.getByLabelText(`Maksimum zasobu ${index}`), max);
   }
+  await user.click(dialog.getByLabelText("Wygląd zasobu 2"));
+  await user.click(await screen.findByLabelText("Liść"));
+  await user.click(screen.getByLabelText("Turkusowy"));
+  await user.keyboard("{Escape}");
   await save(user, dialog);
   expect((await bar(/Totemy/)).getAttribute("aria-valuemax")).toBe("3");
 
   const { custom } = readSave().character.resources;
+  expect(custom[1]).toMatchObject({ icon: "leaf", color: "teal" });
   expect(new Set(custom.map(({ id }: { id: string }) => id)).size).toBe(2);
 
   user = await openApp("/stats");
@@ -49,6 +54,10 @@ it("keeps Triumf beside two own resources, also after a reload", async () => {
   dialog = await openDialog(user);
   await user.click(dialog.getAllByRole("button", { name: "Usuń zasób" })[0]!);
   await save(user, dialog);
+  expect(readSave().character.resources.custom[0]).toMatchObject({
+    icon: "leaf",
+    color: "teal",
+  });
   expect(screen.queryByRole("slider", { name: /Determinacja/ })).toBeNull();
   expect((await bar(/Totemy/)).getAttribute("aria-valuemax")).toBe("3");
   expect((await bar(/Triumf/)).getAttribute("aria-valuenow")).toBe(triumph);

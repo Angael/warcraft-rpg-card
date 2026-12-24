@@ -20,9 +20,9 @@
  * - `choice` gives the grants of the one option the player picked; no pick, no grants (the
  *   engine reports it as pending).
  * - Numeric bonuses (`characteristic`, `characteristicChoice`, `resourceMax`, `destinyPoints`,
- *   `movement`, `speed`, `points`, `armor`, `sheetStat`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
+ *   `movement`, `speed`, `points`, `armor`, `derivedStat`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
  *   stored under `choiceKey(entryId, id)` like a choice; no pick, no bonus (pending).
- * - `sheetStat`: a standing change of a number with its own formula (`SHEET_STATS`).
+ * - `derivedStat`: a standing change of a number with its own formula (`DERIVED_STATS`).
  * - `per` on a bonus: the part that grows with another number of the sheet ("1+1/15 SPT").
  * - `abilityOrPoints`: the ability, or PU when the character already owns it (see the type).
  * - `ability`: the entry gives that ability, so the ability's own grants reach the character
@@ -442,6 +442,7 @@ export const GRANT_RESOURCES = [
   "stamina",
   "preparationPoints",
   "triumph",
+  "runicPower",
 ] as const;
 export type GrantResource = (typeof GRANT_RESOURCES)[number];
 
@@ -499,38 +500,62 @@ export interface PointsGrant {
   amount: number;
 }
 
+export const ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;
+export type ArmorSlot = (typeof ARMOR_SLOTS)[number];
+export const ARMOR_SLOT_LOCATIVE: Record<ArmorSlot, string> = {
+  Głowa: "Głowie",
+  Tułów: "Tułowiu",
+  Ręce: "Rękach",
+  Nogi: "Nogach",
+};
+
 /** "zwiększa Pancerz o 1": a standing armor bonus. Halves count ("+0,5 Pancerza"). */
 export interface ArmorGrant {
   kind: "armor";
   amount: number;
   /** "jeśli postać nie nosi elementu pancerza na Głowie": the sheet knows its armour slots. */
-  unlessWorn?: "Głowa";
+  unlessArmorInSlot?: ArmorSlot;
 }
 
 /**
  * Numbers of the sheet with a formula of their own, beside the characteristics: Odwaga, Szarża's damage, Maksymalne
  * Obciążenie, the chance of a critical hit and Umiejętności Magiczne (UM).
  */
-export const SHEET_STATS = [
+export const DERIVED_STATS = [
   "courage",
   "chargeDamage",
   "maxLoad",
   "criticalChance",
   "magicSkills",
 ] as const;
-export type SheetStat = (typeof SHEET_STATS)[number];
+export type DerivedStat = (typeof DERIVED_STATS)[number];
 
 /** "+10 Odwagi", "Zwiększa szansę na trafienie krytyczne o 3%", "zwiększa UM o 1/3 INT". */
-export interface SheetStatGrant {
-  kind: "sheetStat";
-  stat: SheetStat;
-  /** May be 0 with `per` or `insteadOf`. */
+export type DerivedStatGrant = {
+  kind: "derivedStat";
   amount: number;
-  /** On `chargeDamage` only "1/20 STA": a term of the formula, rounded down once with the whole sum. */
-  per?: GrantScale;
-  /** "może zastąpić swoją STA wartość SPT we wzorze": the sheet takes the higher one. */
-  insteadOf?: { from: GrantCharacteristic; to: GrantCharacteristic };
-}
+} & (
+  | {
+      stat: Exclude<DerivedStat, "chargeDamage" | "courage">;
+      per?: GrantScale;
+      useHigherOf?: never;
+    }
+  | {
+      stat: "chargeDamage";
+      per?: {
+        of: GrantCharacteristic;
+        every: number;
+        times?: never;
+        max?: never;
+      };
+      useHigherOf?: never;
+    }
+  | {
+      stat: "courage";
+      per?: GrantScale;
+      useHigherOf?: { from: "SPT"; to: GrantCharacteristic };
+    }
+);
 
 /** The numeric bonus kinds (allowed inside a choice option). */
 export type StatGrant =
@@ -542,7 +567,7 @@ export type StatGrant =
   | SpeedGrant
   | PointsGrant
   | ArmorGrant
-  | SheetStatGrant;
+  | DerivedStatGrant;
 
 export const STAT_GRANT_KINDS: readonly StatGrant["kind"][] = [
   "characteristic",
@@ -553,7 +578,7 @@ export const STAT_GRANT_KINDS: readonly StatGrant["kind"][] = [
   "speed",
   "points",
   "armor",
-  "sheetStat",
+  "derivedStat",
 ];
 
 export const isStatGrant = (grant: { kind: string }): grant is StatGrant =>

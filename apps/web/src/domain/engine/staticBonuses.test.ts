@@ -86,7 +86,7 @@ it.each([
         }),
       );
       expect(pools.some(({ activeOnly }) => activeOnly)).toBe(!magicSkills);
-      expect(derived.sheetStats.magicSkills.bonus.total).toBe(
+      expect(derived.derivedStats.magicSkills.bonus.total).toBe(
         rank * magicSkills,
       );
     }
@@ -124,7 +124,7 @@ const RAISING = Object.entries(HANDBOOK_GRANTS.grants).flatMap(
   ([id, grants]) =>
     handbookSchool(`abilitySchool:${id.split(":")[1]}`)
       ? grants.flatMap((grant) =>
-          grant.kind === "sheetStat" &&
+          grant.kind === "derivedStat" &&
           !grant.when &&
           grant.stat !== "magicSkills"
             ? [{ id, stat: grant.stat }]
@@ -140,7 +140,7 @@ it.each(RAISING)("$id is named in the breakdown of $stat", ({ id, stat }) => {
   const explained = statBreakdowns(owner, derived)[
     stat === "maxLoad" ? "load" : stat
   ];
-  const { bonus, terms } = derived.sheetStats[stat];
+  const { bonus, terms } = derived.derivedStats[stat];
   expect(bonus.parts.length + terms.length).toBeGreaterThan(0);
   for (const { sourceId } of bonus.parts)
     expect(labels(explained)).toContain(sourceLabel(sourceId, {}));
@@ -150,7 +150,7 @@ it("Odwaga on the sheet includes the bonus", () => {
   const brave = mage(BASES, [
     RAISING.find(({ stat }) => stat === "courage")?.id ?? "",
   ]);
-  const courage = deriveCharacter(brave).sheetStats.courage.bonus.total;
+  const courage = deriveCharacter(brave).derivedStats.courage.bonus.total;
   expect(courage).toBeGreaterThan(0);
   expect(characterCourage(brave)).toBe(
     characterCourage(mage(BASES, [])) + courage,

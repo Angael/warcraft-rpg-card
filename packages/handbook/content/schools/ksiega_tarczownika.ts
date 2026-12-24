@@ -388,7 +388,7 @@ const data: SchoolFile = {
       puCost: 1,
       grants: [
         {
-          kind: "sheetStat",
+          kind: "derivedStat",
           stat: "maxLoad",
           amount: 0,
           per: { of: "STA", every: 40, times: 3, max: 3 },

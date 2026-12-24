@@ -194,10 +194,10 @@ const data: SchoolFile = {
       text: "Wojownik może zastąpić swoją Żywotnością (STA) wartość Ducha (SPT) we wzorze na Odwagę. Zwiększa szansę na zdanie testów na Odwagę o +5.",
       grants: [
         {
-          kind: "sheetStat",
+          kind: "derivedStat",
           stat: "courage",
           amount: 5,
-          insteadOf: { from: "SPT", to: "STA" },
+          useHigherOf: { from: "SPT", to: "STA" },
         },
       ],
       circle: 1,
@@ -350,7 +350,7 @@ const data: SchoolFile = {
       text: "Akcja „Szarża” zadaje dodatkowo 1/20 STA obrażeń.",
       grants: [
         {
-          kind: "sheetStat",
+          kind: "derivedStat",
           stat: "chargeDamage",
           amount: 0,
           per: { of: "STA", every: 20 },

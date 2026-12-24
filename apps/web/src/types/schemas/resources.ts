@@ -1,4 +1,19 @@
-import type { CustomResource } from "@wrpg/campaign";
+import type { CustomResource as Pool } from "@wrpg/campaign";
+
+export interface CustomResource extends Pool {
+  icon?:
+    | "gem"
+    | "flame"
+    | "moon"
+    | "skull"
+    | "leaf"
+    | "shield"
+    | "sword"
+    | "drop"
+    | "eye"
+    | "potion";
+  color?: "slate" | "teal" | "rose" | "indigo" | "umber";
+}
 
 // Resource with current/max values
 export interface Resource {

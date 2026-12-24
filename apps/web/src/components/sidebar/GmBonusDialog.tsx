@@ -1,10 +1,3 @@
-/**
- * Why: resource maxima come from the rules; the only thing a player writes down is a bonus the GM gave.
- * Shows each maximum from the rules (read-only), its bonus and the result, plus the player's
- * own resources: a list of names and maxima the rules know nothing about.
- * Use in: SidebarResourcesPanel. Mount it only while open: drafts start from the character.
- * Keep out: typed-in maxima, modifier bookkeeping (domain/character/mutations/modifiers.ts).
- */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import {
   type GmBonusResource,
@@ -14,11 +7,19 @@ import {
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
+import type { CustomResource } from "@/types/schemas/resources";
 import { Button, Group, IconButton, Stack, Text, TextInput } from "@/ui";
-import type { CustomResource } from "@wrpg/campaign";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import classes from "./GmBonusDialog.module.css";
+/**
+ * Why: resource maxima come from the rules; the only thing a player writes down is a bonus the GM gave.
+ * Shows each maximum from the rules (read-only), its bonus and the result, plus the player's
+ * own resources: a list of names and maxima the rules know nothing about.
+ * Use in: SidebarResourcesPanel. Mount it only while open: drafts start from the character.
+ * Keep out: typed-in maxima, modifier bookkeeping (domain/character/mutations/modifiers.ts).
+ */
+import { ResourceAppearancePicker } from "./ResourceAppearancePicker";
 
 const RESOURCES: GmBonusResource[] = [
   "health",
@@ -36,10 +37,10 @@ interface CustomDraft extends Omit<CustomResource, "max"> {
 }
 
 const savedCustom = (drafts: readonly CustomDraft[]): CustomResource[] =>
-  drafts.flatMap(({ id, name, current, max: typed }) => {
+  drafts.flatMap(({ name, current, max: typed, ...rest }) => {
     const max = Math.floor(Number(typed) || 0);
     return name.trim() && max > 0
-      ? [{ id, name: name.trim(), max, current: Math.min(current, max) }]
+      ? [{ ...rest, name: name.trim(), max, current: Math.min(current, max) }]
       : [];
   });
 
@@ -160,8 +161,13 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
           Ładunki i liczniki, których aplikacja nie zna, np. „Determinacja”.
           Zmieniasz je samodzielnie na pasku.
         </Text>
-        {custom.map(({ id, name, max }, index) => (
+        {custom.map(({ id, name, max, ...appearance }, index) => (
           <div key={id} className={classes.custom}>
+            <ResourceAppearancePicker
+              index={index}
+              value={appearance}
+              onChange={(change) => editCustom(id, change)}
+            />
             <TextInput
               aria-label={`Nazwa zasobu ${index + 1}`}
               placeholder="Nazwa"

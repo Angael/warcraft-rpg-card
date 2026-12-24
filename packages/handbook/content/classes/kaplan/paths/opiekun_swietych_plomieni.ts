@@ -189,7 +189,7 @@ const data: PathFile = {
           text: "postać zyskuje +2% szansy na trafienie krytyczne. Użycie zdolności w zakresie trafienia krytycznego pozwala użyć jako akcji darmowej zdolności „Podpalenie”. Jeśli postać posiada zdolność „Piromania”, czas działania „Podpalenia” na celu zdolności jest wydłużony o 1 turę, ale efekt darmowego użycia „Podpalenia” z tego bonusu nie jest aktywowany. Efekt może aktywować się nie częściej niż raz na turę.",
           classPathId: "classPath:kaplan:opiekun_swietych_plomieni",
           level: 9,
-          grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 2 }],
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 2 }],
         },
         {
           id: "pathOption:kaplan:opiekun_swietych_plomieni:9:konsekrowane_uderzenie",

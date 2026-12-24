@@ -11,12 +11,7 @@ import {
   type ClassResourceKey,
 } from "@/domain/engine/classResources";
 import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
-import {
-  SAVE_VERSION,
-  type SaveV8,
-  type SaveV10,
-  characterFromSave,
-} from "../saveV2";
+import { type SaveV8, type SaveV10, characterFromSave } from "../saveV2";
 
 /** What the slot was, by the name on the sheet; players shorten Moc Runiczna. */
 const knownKey = (name: string): ClassResourceKey | undefined => {
@@ -53,7 +48,7 @@ export const migrateV8ToV10 = (save: SaveV8): SaveV10 => {
         completedQuestIds ?? [],
       ),
     },
-    schemaVersion: SAVE_VERSION,
+    schemaVersion: 10,
     resources: { ...resources, custom: [] },
     // The one class resource with a bonus to its maximum was Triumf ("Zwiększa bazową wartość Triumfu").
     modifiers: save.modifiers.map((modifier) =>

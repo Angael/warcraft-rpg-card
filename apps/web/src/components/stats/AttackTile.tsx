@@ -179,7 +179,7 @@ export function AttackTile() {
   const throwRange = calculateThrownWeaponRange(str);
   const criticalHitChance =
     calculateCriticalHitChance(per) +
-    derived.sheetStats.criticalChance.bonus.total;
+    derived.derivedStats.criticalChance.bonus.total;
   const criticalDamageMultiplier = getCriticalDamageMultiplier();
 
   const modePanels =

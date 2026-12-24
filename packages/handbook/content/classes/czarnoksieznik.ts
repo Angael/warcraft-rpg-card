@@ -436,7 +436,7 @@ const data: ClassFile = {
               resource: "health",
               amount: 10,
             },
-            { kind: "sheetStat", stat: "courage", amount: 30 },
+            { kind: "derivedStat", stat: "courage", amount: 30 },
             { kind: "skillChance", skillId: "skill:koncentracja", amount: 10 },
             { kind: "skillChance", skillId: "skill:wytrzymalosc", amount: 10 },
           ],

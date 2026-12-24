@@ -421,7 +421,7 @@ test("statGrantIssues: growing bonuses and numbers with their own formula follow
   assert.ok(!ok(health(10), "Życie rośnie o 1+1/15 SPT"));
   assert.ok(!ok({ ...health(15), per: { of: "luck", every: 15 } }, "1+1/15"));
   const crit = (amount: number) => ({
-    kind: "sheetStat",
+    kind: "derivedStat",
     stat: "criticalChance",
     amount,
   });
@@ -429,7 +429,7 @@ test("statGrantIssues: growing bonuses and numbers with their own formula follow
   assert.ok(ok(crit(3), text));
   assert.ok(!ok(crit(2), text));
   const load = {
-    kind: "sheetStat",
+    kind: "derivedStat",
     stat: "maxLoad",
     amount: 0,
     per: { of: "STR", every: 40, times: 4, max: 4 },
@@ -437,10 +437,10 @@ test("statGrantIssues: growing bonuses and numbers with their own formula follow
   assert.ok(ok(load, "40 STR: Maksymalne Obciążenie rośnie o 4 j"));
   assert.ok(!ok(load, "30 STR: Maksymalne Obciążenie rośnie o 4 j"));
   const swap = {
-    kind: "sheetStat",
+    kind: "derivedStat",
     stat: "courage",
     amount: 5,
-    insteadOf: { from: "SPT", to: "STA" },
+    useHigherOf: { from: "SPT", to: "STA" },
   };
   assert.ok(ok(swap, "STA zamiast SPT we wzorze na Odwagę. Odwaga +5"));
   assert.ok(!ok(swap, "Odwaga +5"));
@@ -629,4 +629,25 @@ test("firstRank must be the lowest rank the text names", () => {
     issuesFor("Otrzymujesz „Koncentracja (1 i 2)”.").join(),
     /does not start at firstRank 2/,
   );
+});
+
+test("rejects operations the formula or the breakdown cannot apply even when the words match", () => {
+  const entry = E({
+    text: "Odwaga +1/20 STA. Szarża SPT STA. Pancerz +1 na Głowie.",
+  });
+  for (const grant of [
+    {
+      kind: "derivedStat",
+      stat: "chargeDamage",
+      amount: 0,
+      per: { of: "STA", every: 20, times: 2 },
+    },
+    {
+      kind: "derivedStat",
+      stat: "chargeDamage",
+      useHigherOf: { from: "SPT", to: "STA" },
+    },
+    { kind: "armor", amount: 1, unlessArmorInSlot: "Nogi" },
+  ])
+    assert.ok(statGrantIssues(grant, entry).length);
 });

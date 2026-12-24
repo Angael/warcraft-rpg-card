@@ -223,7 +223,7 @@ const data: PathFile = {
           text: "[[trafienia krytyczne|keyword:trafienie_krytyczne]] ataków i strzałów podstawowych Kleryka zadają [[obrażenia prawdziwe|keyword:prawdziwe]]. Zwiększa szansę na trafienie krytyczne Kleryka o 3%.",
           classPathId: "classPath:paladyn:kleryk_kuzni",
           level: 9,
-          grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 3 }],
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 3 }],
         },
       ],
     },

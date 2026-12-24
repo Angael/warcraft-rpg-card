@@ -155,6 +155,11 @@
   --border-strong: rgba(111, 79, 52, 0.3);
 
   /* Tones */
+  --tone-resource-slate: var(--palette-gray-7);
+  --tone-resource-teal: var(--palette-teal-9);
+  --tone-resource-rose: #b32968;
+  --tone-resource-indigo: #4947b5;
+  --tone-resource-umber: #88532d;
   --tone-neutral: var(--palette-gray-7);
   --tone-success: var(--palette-green-8);
   --tone-warning: color-mix(in srgb, var(--palette-yellow-5) 70%, #4d3b00);
@@ -258,6 +263,11 @@
   --border: rgba(111, 79, 52, 0.16);
   --border-strong: rgba(111, 79, 52, 0.3);
 
+  --tone-resource-slate: var(--palette-gray-7);
+  --tone-resource-teal: var(--palette-teal-9);
+  --tone-resource-rose: #b32968;
+  --tone-resource-indigo: #4947b5;
+  --tone-resource-umber: #88532d;
   --tone-neutral: var(--palette-gray-7);
   --tone-success: var(--palette-green-8);
   --tone-warning: color-mix(in srgb, var(--palette-yellow-5) 70%, #4d3b00);
@@ -287,6 +297,11 @@
   --border: rgba(255, 226, 184, 0.15);
   --border-strong: rgba(255, 226, 184, 0.3);
 
+  --tone-resource-slate: var(--palette-gray-4);
+  --tone-resource-teal: var(--palette-teal-4);
+  --tone-resource-rose: #ff91bb;
+  --tone-resource-indigo: #afaaff;
+  --tone-resource-umber: #e4ad85;
   --tone-neutral: var(--palette-gray-4);
   --tone-success: var(--palette-green-5);
   --tone-warning: var(--palette-yellow-5);

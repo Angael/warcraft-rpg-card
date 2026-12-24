@@ -169,7 +169,7 @@ const data: PathFile = {
           text: "za każdym razem, kiedy ograniczasz kontrolę wroga, twoja kolejna zdolność będzie mogła zadać obrażenia krytyczne. Zwiększa szansę na trafienie krytyczne o 3%.",
           classPathId: "classPath:druid:druid_koszmaru",
           level: 11,
-          grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 3 }],
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 3 }],
         },
         {
           id: "pathOption:druid:druid_koszmaru:11:kosa_spaczonego_snu",

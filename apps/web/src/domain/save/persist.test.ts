@@ -8,6 +8,7 @@ import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import { migrateV7ToV8 } from "./migrations/v7ToV8";
 import { migrateV8ToV10 } from "./migrations/v8ToV10";
+import { migrateV10ToV11 } from "./migrations/v10ToV11";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
@@ -41,7 +42,9 @@ const now = "2026-01-01T00:00:00.000Z";
 if (!isSaveV4(dalinarV4)) throw new Error("Expected a v4 Dalinar fixture");
 const v5 = migrateV4ToV5(dalinarV4, now).save;
 const v6 = migrateV5ToV6(v5, now).save;
-const golden = migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save));
+const golden = migrateV10ToV11(
+  migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+);
 
 it("writes derived resource maxima to the envelope metadata", () => {
   const character = characterFromSave(golden);
@@ -98,4 +101,16 @@ describe("save reader chunk boundary", () => {
       expect(migrateLegacy).toHaveBeenCalledTimes(1);
     },
   );
+});
+
+it("upgrades v10 without resetting a custom counter", async () => {
+  const custom = [{ id: "old", name: "Totemy", current: 2, max: 7 }];
+  const loaded = await parseStoredCharacterAsync({
+    character: {
+      ...golden,
+      schemaVersion: 10,
+      resources: { ...golden.resources, custom },
+    },
+  });
+  expect(loaded?.resources.custom).toEqual(custom);
 });

@@ -70,7 +70,7 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
-              kind: "sheetStat",
+              kind: "derivedStat",
               stat: "magicSkills",
               amount: 0,
               per: { of: "INT", every: 3 },
@@ -365,7 +365,7 @@ const data: PathFile = {
           text: "jeśli przy rzucie na sukces zdolności Kapłana wyrzucisz cyfrę w wartościach trafienia krytycznego, będziesz mógł rzucić „Tajemny Wybuch” lub „Tajemną Eksplozję” jako darmową akcje i bez kosztu Energii. Zwiększa szansę na trafienie krytyczne Kapłana o 3%.",
           classPathId: "classPath:kaplan:kaplan_tytanow",
           level: 23,
-          grants: [{ kind: "sheetStat", stat: "criticalChance", amount: 3 }],
+          grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 3 }],
         },
         {
           id: "pathOption:kaplan:kaplan_tytanow:23:moc_opiekunow",
