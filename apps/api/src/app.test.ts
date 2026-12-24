@@ -400,3 +400,29 @@ test("replaced saves are kept: spaced out, on format changes, capped, per charac
   expect(kept()).toEqual([]);
   expect(kept("other")).toEqual([100]);
 });
+
+test("gzip character transfers preserve JSON and enforce the decoded size limit", async () => {
+  const t = make();
+  const headers = await login(t, "a@x.com");
+  const url = "/api/characters/test";
+  const put = (body: RequestInit["body"], encoding = "gzip") =>
+    t.app.request(url, {
+      method: "PUT",
+      headers: { ...headers, "Content-Encoding": encoding },
+      body,
+    });
+  const json = JSON.stringify({ character: { name: "Żółw".repeat(1000) } });
+  expect((await put(Bun.gzipSync(json))).status).toBe(204);
+  expect((await put("invalid")).status).toBe(400);
+  expect((await put(json, "br")).status).toBe(415);
+  expect((await put(Bun.gzipSync("x".repeat(2 ** 21 + 1)))).status).toBe(413);
+  const get = (accept: string) =>
+    t.app.request(url, { headers: { ...headers, "Accept-Encoding": accept } });
+  const res = await get("gzip, deflate, br");
+  expect(res.headers.get("Content-Encoding")).toBe("gzip");
+  expect(res.headers.get("Vary")).toContain("Accept-Encoding");
+  expect(
+    new TextDecoder().decode(Bun.gunzipSync(await res.arrayBuffer())),
+  ).toBe(json);
+  expect(await (await get("gzip;q=0")).text()).toBe(json);
+});

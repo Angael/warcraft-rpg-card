@@ -1,9 +1,11 @@
-/** Verifies identity normalization where cloud save metadata enters the app. */
+/** Tests the cloud repository boundary for identity normalization and save transport. */
+import { gunzipSync } from "node:zlib";
 import { afterEach, expect, it, vi } from "vitest";
 import {
   createCharacter,
   fetchAllCharactersAsAdmin,
   fetchCharactersForUser,
+  saveCharacter,
   uniqueSlug,
   useCloudCharacterListStore,
 } from "./cloudCharacterRepository";
@@ -61,4 +63,24 @@ it("a new character's slug comes from its name and skips every slug that is take
     slug: "sali_3",
   });
   expect(tried).toEqual(["/api/characters/sali_2", "/api/characters/sali_3"]);
+});
+
+it("uploads gzipped JSON and supports clients without CompressionStream", async () => {
+  const fetch = vi.fn(
+    async (_url: string, _init: RequestInit) =>
+      new Response(null, { status: 204 }),
+  );
+  vi.stubGlobal("fetch", fetch);
+  const envelope = { character: { name: "Żółw" } };
+  expect(await saveCharacter("test", envelope)).toBe("saved");
+  const request = fetch.mock.calls[0][1];
+  expect(new Headers(request.headers).get("Content-Encoding")).toBe("gzip");
+  expect(
+    new TextDecoder().decode(
+      gunzipSync(new Uint8Array(request.body as ArrayBuffer)),
+    ),
+  ).toBe(JSON.stringify(envelope));
+  vi.stubGlobal("CompressionStream", undefined);
+  expect(await saveCharacter("test", envelope)).toBe("saved");
+  expect(fetch.mock.calls[1][1].body).toBe(JSON.stringify(envelope));
 });
