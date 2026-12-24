@@ -1,7 +1,7 @@
 /**
  * Reads and writes character saves in localStorage, the cloud and JSON files.
  * The envelope carries what the API needs to count campaign renewal: resource limits and the owned renewal rules.
- * parseStoredCharacter reads v8 synchronously. needsStoredCharacterMigration
+ * parseStoredCharacter reads v10 synchronously. needsStoredCharacterMigration
  * identifies older records, which parseStoredCharacterAsync upgrades on demand.
  * loadCharacterFromStorage returns a promise only when a migration is needed.
  * Mirrors preserve the previous save when an older tab overwrites it with v1.
@@ -11,7 +11,7 @@ import type { ResourceLimits } from "@wrpg/campaign";
 import { renewalIdsOf } from "./ownedEntries";
 import {
   SAVE_VERSION,
-  type SaveV8,
+  type SaveV10,
   characterFromSave,
   isSave,
   toSave,
@@ -67,7 +67,7 @@ export interface PersistedCharacterEnvelope {
     renewalIds?: string[];
     schemaVersion: typeof SAVE_VERSION;
   };
-  character: SaveV8;
+  character: SaveV10;
 }
 
 const stableStringify = (value: unknown): string => {
@@ -97,7 +97,7 @@ const hashPersistedSave = (serialized: string): string => {
   return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 };
 
-/** The v8 envelope written everywhere. */
+/** The v10 envelope written everywhere. */
 export const toPersistedCharacter = (
   character: Character,
   savedAt: string = new Date().toISOString(),
@@ -110,7 +110,8 @@ export const toPersistedCharacter = (
     stamina,
     maxPreparationPoints,
     maxDestinyPoints,
-    other,
+    triumph,
+    runicPower,
   } = character.resources;
   return {
     meta: {
@@ -124,7 +125,8 @@ export const toPersistedCharacter = (
         stamina: stamina.max,
         preparationPoints: maxPreparationPoints,
         destinyPoints: maxDestinyPoints,
-        ...(other.max > 0 ? { other: other.max } : {}),
+        ...(triumph ? { triumph: triumph.max } : {}),
+        ...(runicPower ? { runicPower: runicPower.max } : {}),
       },
       renewalIds: renewalIdsOf(character),
     },

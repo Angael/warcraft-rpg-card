@@ -32,7 +32,7 @@ it("edits the current value of every resource and leaves its maximum", async () 
     "health",
     "energy",
     "stamina",
-    "other",
+    "custom:1",
   ]);
   for (const { key, max } of resources) {
     const edited = withResourceValues(sali, { [key]: 1 });
@@ -44,9 +44,9 @@ it("edits the current value of every resource and leaves its maximum", async () 
 
 it("looks like the bars on the sheet", async () => {
   const extra = combatResources(await load(dalinarSave)).find(
-    ({ key }) => key === "other",
+    ({ key }) => key === "triumph",
   );
-  expect(extra).toMatchObject({ label: "Triumf", ...RESOURCE_VISUALS.other });
+  expect(extra).toMatchObject({ label: "Triumf", ...RESOURCE_VISUALS.triumph });
 });
 
 it.each([

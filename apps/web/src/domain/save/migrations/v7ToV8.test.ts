@@ -3,7 +3,7 @@ import { legacySaveOf } from "@/domain/save/__fixtures__/legacySave";
 import { createDefaultCharacter } from "@/types/character";
 import { expect, it } from "vitest";
 import { parseStoredCharacterAsync } from "../persist";
-import { SAVE_V7_VERSION, SAVE_VERSION, type SaveV7 } from "../saveV2";
+import { SAVE_V7_VERSION, SAVE_V8_VERSION, type SaveV7 } from "../saveV2";
 import { migrateV7ToV8 } from "./v7ToV8";
 
 const v7 = (classId: string, energyName: string): SaveV7 => {
@@ -32,7 +32,7 @@ it.each([
 ] as const)("%s keeps its %s in `%s`", async (classId, name, pool, other) => {
   const old = v7(classId, name);
   const save = migrateV7ToV8(old);
-  expect(save.schemaVersion).toBe(SAVE_VERSION);
+  expect(save.schemaVersion).toBe(SAVE_V8_VERSION);
   expect(save.resources).toMatchObject({ [pool]: 4 });
   expect(save.resources).not.toHaveProperty(other);
   expect(save.resources).not.toHaveProperty("energyName");

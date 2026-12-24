@@ -240,7 +240,9 @@ const currentResources = () =>
 async function downloadMember() {
   const view = { ...initial, version: 3, characters: [member] };
   const character = createDefaultCharacter();
-  character.resources.other = { name: "Charges", current: 1, max: 2 };
+  character.resources.custom = [
+    { id: "a", name: "Charges", current: 1, max: 2 },
+  ];
   character.resources.health.current = 1;
   const downloaded = refreshDerivedFields(character);
   vi.mocked(campaignApi.get).mockResolvedValue(view);
@@ -264,13 +266,13 @@ test("shows a bounded edit before the request and rolls back a failure", async (
   let result!: Promise<boolean>;
   await act(async () => {
     result = editCampaignResources(initial.id, MOCK_CHARACTER_ID, {
-      other: 999,
+      "custom:a": 999,
       rage: 999,
       stamina: 999,
     });
   });
   const expected = {
-    other: downloaded.resources.other.max,
+    "custom:a": downloaded.resources.custom[0]?.max,
     rage: downloaded.resources.rage?.max,
     stamina: downloaded.resources.stamina.max,
   };
@@ -279,7 +281,7 @@ test("shows a bounded edit before the request and rolls back a failure", async (
     MOCK_CHARACTER_ID,
     expected,
   );
-  expect(currentResources()?.other.current).toBe(expected.other);
+  expect(currentResources()?.custom[0]?.current).toBe(expected["custom:a"]);
   expect(currentResources()?.rage?.current).toBe(expected.rage);
   expect(currentResources()?.stamina.current).toBe(expected.stamina);
 
@@ -307,9 +309,11 @@ test("shares the action queue and keeps a successful resource edit until the new
   let result!: Promise<boolean>;
   await act(async () => {
     void sendCampaignAction(initial.id, edit);
-    result = editCampaignResources(initial.id, MOCK_CHARACTER_ID, { other: 2 });
+    result = editCampaignResources(initial.id, MOCK_CHARACTER_ID, {
+      "custom:a": 2,
+    });
   });
-  expect(currentResources()?.other.current).toBe(2);
+  expect(currentResources()?.custom[0]?.current).toBe(2);
   expect(campaignApi.editResources).not.toHaveBeenCalled();
 
   await act(async () =>
@@ -325,14 +329,17 @@ test("shares the action queue and keeps a successful resource edit until the new
     expect(await result).toBe(true);
   });
   expect(live?.view?.version).toBe(5);
-  expect(currentResources()?.other.current).toBe(2);
+  expect(currentResources()?.custom[0]?.current).toBe(2);
   expect(live?.characters[MOCK_CHARACTER_ID]?.savedAt).toBe("first");
 
   const saved = {
     ...downloaded,
     resources: {
       ...downloaded.resources,
-      other: { ...downloaded.resources.other, current: 2 },
+      custom: downloaded.resources.custom.map((own) => ({
+        ...own,
+        current: 2,
+      })),
       health: { ...downloaded.resources.health, current: 0 },
     },
   };

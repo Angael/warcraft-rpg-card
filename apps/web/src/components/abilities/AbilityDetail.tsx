@@ -85,6 +85,7 @@ export function AbilityDetail({
     valuesOverride === undefined ? characterValues : valuesOverride;
   const [editingNote, setEditingNote] = useState(false);
   const derived = item?.derived;
+  const chanceBonuses = derived?.chanceBonuses ?? entry.chanceBonuses;
   const text = useMemo(
     () =>
       ownership === "custom"
@@ -183,7 +184,7 @@ export function AbilityDetail({
                     text={stat.value}
                     standalone
                     chance={stat.label.toLowerCase() === "szansa"}
-                    chanceBonuses={derived?.chanceBonuses}
+                    chanceBonuses={chanceBonuses}
                     values={values}
                     renderText={renderRuleText}
                   />
@@ -204,7 +205,7 @@ export function AbilityDetail({
         <AbilityProse
           text={prose}
           tables={tables}
-          chanceBonuses={derived?.chanceBonuses}
+          chanceBonuses={chanceBonuses}
           values={values}
           className={s.prose}
         />
@@ -222,7 +223,7 @@ export function AbilityDetail({
           editing={editingNote}
           onEditingChange={setEditingNote}
           onSave={onNoteSave}
-          chanceBonuses={derived?.chanceBonuses}
+          chanceBonuses={chanceBonuses}
           values={values}
         />
       ) : null}

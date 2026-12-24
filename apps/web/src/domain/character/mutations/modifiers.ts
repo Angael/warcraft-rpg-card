@@ -66,6 +66,8 @@ export type GmBonusResource =
   | "energy"
   | "rage"
   | "stamina"
+  | "triumph"
+  | "runicPower"
   | "destinyPoints";
 
 const isMaxModifierOf = (

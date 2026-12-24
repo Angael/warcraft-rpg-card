@@ -19,7 +19,7 @@ import {
   resourceKeyOf,
 } from "@/components/shared/resourceVisuals";
 import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
-import { classResourceAsOther } from "@/domain/save/saveV2";
+import { classResourcePools, customPools } from "@/domain/character/extraPools";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -36,6 +36,9 @@ type Meter = {
   current: number;
   max: number;
 };
+
+/** A phone fits this many readable meters; more of the player's own resources wait in the panel the strip opens. */
+const MAX_METERS = 6;
 
 function MeterView({ meter }: { meter: Meter }) {
   const { icon: Icon, tone } = RESOURCE_VISUALS[meter.resource];
@@ -73,18 +76,14 @@ function MeterView({ meter }: { meter: Meter }) {
 }
 
 export function ResourceStrip() {
-  const resources = useCharacterStore((state) => state.character.resources);
+  const character = useCharacterStore((state) => state.character);
+  const { resources } = character;
   const setSheetOpen = useUiStore((state) => state.setSidebarSheetOpen);
   const location = useLocation();
   const navigate = useNavigate();
   const inBattle = location.pathname === TAB_TO_PATH.battle;
 
   const derived = useDerivedCharacter();
-  // The class resource (Triumf) takes its maximum from the engine and clamps the current value.
-  const other = classResourceAsOther(
-    resources.other,
-    derived.resources.classResource,
-  );
   // Maxima come from the engine (#35); the save keeps only current values here.
   const health = { ...resources.health, max: derived.resources.health.max };
   const stamina = { ...resources.stamina, max: derived.resources.stamina.max };
@@ -103,13 +102,20 @@ export function ResourceStrip() {
       resource: "stamina",
       ...stamina,
     },
+    ...classResourcePools(character).map(({ field, ...pool }) => ({
+      key: field,
+      resource: field,
+      ...pool,
+    })),
   ];
-  if (other.name.trim() && other.max > 0) {
+  for (const { field, label, current, max } of customPools(character)) {
+    if (meters.length >= MAX_METERS) break;
     meters.push({
-      key: "other",
-      label: other.name,
-      resource: resourceKeyOf(other.name),
-      ...other,
+      key: field,
+      label,
+      resource: resourceKeyOf(label),
+      current,
+      max,
     });
   }
 

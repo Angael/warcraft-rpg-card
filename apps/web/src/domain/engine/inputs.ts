@@ -60,6 +60,8 @@ export interface EngineInputs {
   /** Handbook talents picked (one per talent level). */
   talentIds: string[];
   completedAlchemyQuestIds: string[];
+  /** Armour slots with something in them ("Głowa"). */
+  wornArmorSlots?: string[];
   /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
   /**
@@ -122,6 +124,9 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
     completedAlchemyQuestIds: [...character.alchemy.completedQuestIds],
+    wornArmorSlots: character.equipment.armor
+      .filter(({ name, armorValue }) => name.trim() || armorValue > 0)
+      .map(({ slot }) => slot),
     boughtAbilityIds: character.abilities.abilities
       .filter((ability) => ability.bought && ability.abilityId)
       .map((ability) => ability.abilityId as string),

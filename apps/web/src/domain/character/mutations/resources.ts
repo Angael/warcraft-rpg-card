@@ -1,6 +1,6 @@
 /**
- * Why: character mutations for resources (current/max values, other
- * resource) and the sheet's skill rank purchase (#35: bought levels
+ * Why: character mutations for resources (current/max values, the player's
+ * own ones) and the sheet's skill rank purchase (#35: bought levels
  * chosen by the engine).
  * Use in: the character store actions (re-exported from ../mutations.ts).
  * Keep out: rank and resource maths (domain/engine, lib/calculations).
@@ -17,7 +17,13 @@ import type { Character } from "@/types/character";
 import type { Resource } from "@/types/schemas";
 import { produce } from "immer";
 
-export type TrackedResourceKey = "health" | "energy" | "rage" | "stamina";
+export type TrackedResourceKey =
+  | "health"
+  | "energy"
+  | "rage"
+  | "stamina"
+  | "triumph"
+  | "runicPower";
 
 export const updateTrackedResource = (
   character: Character,
@@ -42,7 +48,7 @@ export const updateTrackedResource = (
   }
 
   return produce(character, (draft) => {
-    // Energia and Gniew are only there when the character has them.
+    // Class resources are only there when the character has them.
     const target = draft.resources[resource];
     if (target) Object.assign(target, normalizedUpdates);
   });
@@ -76,27 +82,25 @@ export const updateDestinyPoints = (
   });
 };
 
-export const updateOtherResource = (
+/** Sets the value of one of the player's own resources. */
+export const updateCustomResource = (
   character: Character,
-  updates: Partial<{ name: string; current: number; max: number }>,
-): Character =>
-  produce(character, (draft) => {
-    Object.assign(draft.resources.other, updates);
-  });
-
-/**
- * Whether the extra resource is the player's own one. The class resource (Triumf) sits in the same slot,
- * but its maximum comes from the rules.
- */
-export const isCustomOtherResource = (character: Character): boolean => {
-  const { name, max } = character.resources.other;
-  const key = (text = "") => text.trim().toLocaleLowerCase("pl-PL");
-  return (
-    key(name) !== "" &&
-    max > 0 &&
-    key(name) !== key(deriveCharacter(character).resources.classResource.name)
-  );
-};
+  id: string,
+  current: number,
+): Character => ({
+  ...character,
+  resources: {
+    ...character.resources,
+    custom: character.resources.custom.map((resource) =>
+      resource.id === id
+        ? {
+            ...resource,
+            current: Math.min(normalizeResourceValue(current), resource.max),
+          }
+        : resource,
+    ),
+  },
+});
 
 /**
  * Sets a skill's PU-bought rank. The engine decides which levels that buys or

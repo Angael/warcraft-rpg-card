@@ -6,19 +6,22 @@
  * edit) and the player's own time-passed picker.
  * Use in: renewalStore, OwnCampaignSync, localTime. Keep out: drawing (renewalScene) and React.
  */
-import type { CampaignState, Elapsed } from "@wrpg/campaign";
-import { startedTurn } from "@wrpg/campaign";
+import type { CampaignState, CustomField, Elapsed } from "@wrpg/campaign";
+import { customIdOf, startedTurn } from "@wrpg/campaign";
 
 export const POOLS = [
   "health",
   "energy",
   "rage",
   "stamina",
-  "other",
+  "triumph",
+  "runicPower",
   "preparationPoints",
   "destinyPoints",
 ] as const;
-export type Pool = (typeof POOLS)[number];
+type KnownPool = (typeof POOLS)[number];
+/** A resource of the player's own changes here only by a GM's edit. */
+export type Pool = KnownPool | CustomField;
 
 export interface PoolValue {
   current: number;
@@ -45,11 +48,17 @@ export type RenewalReason =
   | { kind: "gm" };
 
 export interface Renewal {
-  /** In the order of POOLS. */
+  /** In the order of POOLS, the player's own last. */
   changes: PoolChange[];
   /** Unique, oldest first. Empty: unknown. */
   reasons: RenewalReason[];
 }
+
+/** The known pools in their order, then the player's own among `pools`. */
+const inOrder = (pools: readonly string[]): Pool[] => [
+  ...POOLS,
+  ...new Set(pools.filter((pool): pool is CustomField => !!customIdOf(pool))),
+];
 
 /** What changed between two snapshots; null when nothing did. */
 export const renewalOf = (
@@ -58,7 +67,7 @@ export const renewalOf = (
   reasons: readonly RenewalReason[] = [],
 ): Renewal | null => {
   const changes: PoolChange[] = [];
-  for (const pool of POOLS) {
+  for (const pool of inOrder(Object.keys(after))) {
     const from = before[pool];
     const to = after[pool];
     if (from && to && from.current !== to.current)
@@ -84,7 +93,8 @@ export const mergeRenewals = (
   next: Renewal,
 ): Renewal | null => {
   const changes: PoolChange[] = [];
-  for (const pool of POOLS) {
+  const pools = [...first.changes, ...next.changes].map(({ pool }) => pool);
+  for (const pool of inOrder(pools)) {
     const a = first.changes.find((change) => change.pool === pool);
     const b = next.changes.find((change) => change.pool === pool);
     const from = a?.from ?? b?.from;
@@ -250,12 +260,13 @@ export const renewalLabel = ({ reasons }: Renewal): string =>
 export const signedDelta = ({ from, to }: Pick<PoolChange, "from" | "to">) =>
   to > from ? `+${to - from}` : `−${from - to}`;
 
-const POOL_NAMES: Record<Pool, string> = {
+const POOL_NAMES: Record<KnownPool, string> = {
   health: "Zdrowie",
   energy: "Energia",
   rage: "Gniew",
   stamina: "Kondycja",
-  other: "Zasób klasy",
+  triumph: "Triumf",
+  runicPower: "Moc Runiczna",
   preparationPoints: "Przygotowanie",
   destinyPoints: "Przeznaczenie",
 };
@@ -268,7 +279,7 @@ export const renewalSentence = (
   `${renewalLabel(renewal)}: ${renewal.changes
     .map(
       (change) =>
-        `${names[change.pool] ?? POOL_NAMES[change.pool]} ${signedDelta(change)}`,
+        `${names[change.pool] ?? POOL_NAMES[change.pool as KnownPool] ?? "Własny zasób"} ${signedDelta(change)}`,
     )
     .join(", ")}.`;
 

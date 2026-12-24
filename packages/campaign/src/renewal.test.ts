@@ -64,7 +64,6 @@ const endValues = (subject: Subject, f: RenewalFacts) =>
   turnEndStep(subject, f).values;
 
 const GNIEW = "ability:furia:gniew";
-const TRIUMF = "ability:orez:triumf";
 /** A warrior: Gniew and no Energia, unless `resources` or `max` give it. */
 const warrior = (
   resources: Record<string, unknown> = {},
@@ -91,14 +90,12 @@ test("both pools of a character renew by their own rules", () => {
   assert.deepEqual(fightEndValues(rogue()), { rage: 0 });
 });
 
-test("the extra resource keeps its own rules beside both pools", () => {
-  const knight = warrior(
-    { energy: 1, other: { name: "Triumf", current: 1 } },
-    [TRIUMF],
-    { energy: 6, other: 3 },
-  );
-  assert.equal(knight.extra, "triumph");
-  assert.deepEqual(halfHour(knight), { rage: 0, energy: 6, other: 2 });
+test("Triumf keeps its own rules beside both pools", () => {
+  const knight = warrior({ energy: 1, triumph: 1 }, [], {
+    energy: 6,
+    triumph: 3,
+  });
+  assert.deepEqual(halfHour(knight), { rage: 0, energy: 6, triumph: 2 });
 });
 
 test("a rule about Energia never touches Gniew, and one about both raises what grows by itself", () => {
@@ -168,17 +165,17 @@ test("a fight opens with the handbook's rage once, before the first turn's own p
 
 test("runic power opens at half, or full with the path's rule, and grows at the end of a turn", () => {
   const runic = (current: number, ids: string[] = []) =>
-    pool({ other: { name: "Moc Runiczna", current } }, ids, { other: 7 });
-  assert.deepEqual(fightStartStep({}, runic(6)).values, { other: 3 });
+    pool({ runicPower: current }, ids, { runicPower: 7 });
+  assert.deepEqual(fightStartStep({}, runic(6)).values, { runicPower: 3 });
   assert.deepEqual(
     fightStartStep(
       {},
       runic(0, ["pathOption:paladyn:rycerz_smierci:22:ostateczna_moc"]),
     ).values,
-    { other: 7 },
+    { runicPower: 7 },
   );
   assert.deepEqual(startValues({}, runic(3)), { energy: 4 });
-  assert.deepEqual(endValues({}, runic(3)), { other: 4 });
+  assert.deepEqual(endValues({}, runic(3)), { runicPower: 4 });
 });
 
 test("the Drakkari gain one more only at a third of their health", () => {
@@ -282,15 +279,11 @@ test("a question of the turn's end waits after the turn has passed on", () => {
 });
 
 test("short rests add up to the health and triumph of a long one", () => {
-  const tired = warrior(
-    { health: 5, other: { name: "Triumf", current: 0 } },
-    [TRIUMF],
-    { other: 9 },
-  );
+  const tired = warrior({ health: 5, triumph: 0 }, [], { triumph: 9 });
   const minutes = (count: number, clock: number) =>
     timePassedValues(tired, { minutes: count, newDay: false }, clock);
-  assert.equal(minutes(20, 0).other, undefined);
-  assert.equal(minutes(20, 20).other, 1);
+  assert.equal(minutes(20, 0).triumph, undefined);
+  assert.equal(minutes(20, 20).triumph, 1);
   assert.equal(minutes(60, 6 * 60).health, undefined);
   assert.equal(minutes(60, 7 * 60).health, 6);
 });

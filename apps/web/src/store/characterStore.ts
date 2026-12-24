@@ -42,10 +42,10 @@ import {
   updateArmor as updateArmorMutation,
   updateBumBonusFromEquipment as updateBumBonusFromEquipmentMutation,
   updateCurrency as updateCurrencyMutation,
+  updateCustomResource as updateCustomResourceMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
   updateInventoryNotes as updateInventoryNotesMutation,
   updateItem as updateItemMutation,
-  updateOtherResource as updateOtherResourceMutation,
   updatePermanentBonus as updatePermanentBonusMutation,
   updatePreparationPoints as updatePreparationPointsMutation,
   updateTrackedResource,
@@ -154,9 +154,7 @@ interface CharacterState {
   ) => void;
   updatePreparationPoints: (points: number) => void;
   updateDestinyPoints: (points: number) => void;
-  updateOtherResource: (
-    updates: Partial<{ name: string; current: number; max: number }>,
-  ) => void;
+  updateCustomResource: (id: string, current: number) => void;
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
@@ -375,11 +373,9 @@ export const useCharacterStore = create<CharacterState>()(
             updateDestinyPointsMutation(character, points),
           ),
 
-        updateOtherResource: (
-          updates: Partial<{ name: string; current: number; max: number }>,
-        ) =>
+        updateCustomResource: (id: string, current: number) =>
           updateCharacter((character) =>
-            updateOtherResourceMutation(character, updates),
+            updateCustomResourceMutation(character, id, current),
           ),
 
         // Maxima are derived on every update; kept for callers.
@@ -596,10 +592,6 @@ export const useCharacterStore = create<CharacterState>()(
               stamina: {
                 ...derivedCharacter.resources.stamina,
                 current: derivedCharacter.resources.stamina.max,
-              },
-              other: {
-                ...derivedCharacter.resources.other,
-                current: derivedCharacter.resources.other.max,
               },
             },
           };

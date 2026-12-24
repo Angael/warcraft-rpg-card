@@ -33,6 +33,7 @@ const load = async (
       ...defaults.resources,
       energy: { current: 0, max: 10 },
       energyName: "Gniew",
+      other: { name: "", current: 0, max: 0 },
       maxEnergyBonus: 0,
     },
     grantLedger: createEmptyGrantLedger(),
@@ -266,5 +267,8 @@ describe("handbook identity breakdown labels", () => {
 
   it("uses the handbook name for classes", () => {
     expect(sourceLabel("class:wojownik")).toBe("Klasa: Wojownik");
+    expect(sourceLabel("ability:protekcja:wiara_w_miesnie")).toBe(
+      "Zdolność: Wiara w mięśnie",
+    );
   });
 });

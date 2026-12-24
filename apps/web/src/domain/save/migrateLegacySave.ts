@@ -1,5 +1,5 @@
 /**
- * Upgrades v1–v7 character saves to the current format. Loaded on demand by
+ * Upgrades v1–v8 character saves to the current format. Loaded on demand by
  * persist.ts after it identifies an older record.
  */
 import type { Character } from "@/types/character";
@@ -11,6 +11,7 @@ import { migrateV4ToV5 } from "./migrations/v4ToV5";
 import { migrateV5ToV6 } from "./migrations/v5ToV6";
 import { migrateV6ToV7 } from "./migrations/v6ToV7";
 import { migrateV7ToV8 } from "./migrations/v7ToV8";
+import { migrateV8ToV10 } from "./migrations/v8ToV10";
 import type { ParseOptions } from "./persist";
 import {
   characterFromSave,
@@ -21,6 +22,7 @@ import {
   isSaveV5,
   isSaveV6,
   isSaveV7,
+  isSaveV8,
 } from "./saveV2";
 import { recordOf } from "./storedCharacterRecord";
 import { parseV1Character } from "./v1/persistence";
@@ -43,9 +45,10 @@ export const migrateLegacySave = (
   const v5 = isSaveV4(v4) ? migrateV4ToV5(v4, options.now).save : v4;
   const v6 = isSaveV5(v5) ? migrateV5ToV6(v5, options.now).save : v5;
   const v7 = isSaveV6(v6) ? migrateV6ToV7(v6, options.now).save : v6;
-  if (isSaveV7(v7)) {
+  const v8 = isSaveV7(v7) ? migrateV7ToV8(v7) : v7;
+  if (isSaveV8(v8)) {
     return {
-      character: characterFromSave(migrateV7ToV8(v7)),
+      character: characterFromSave(migrateV8ToV10(v8)),
       migratedV1: false,
     };
   }
@@ -58,6 +61,7 @@ export const migrateLegacySave = (
   if (
     mirrorSave &&
     (isSave(mirrorSave) ||
+      isSaveV8(mirrorSave) ||
       isSaveV7(mirrorSave) ||
       isSaveV6(mirrorSave) ||
       isSaveV5(mirrorSave) ||

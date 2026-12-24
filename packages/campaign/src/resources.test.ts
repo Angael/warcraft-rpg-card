@@ -16,7 +16,8 @@ describe("GM resource values", () => {
       health: -99_999,
       energy: 99_999,
       stamina: 0,
-      other: 2,
+      triumph: 2,
+      "custom:lx3k": 1,
       destinyPoints: 1,
     };
     assert.deepEqual(parseResourceValues(values), values);
@@ -28,7 +29,10 @@ describe("GM resource values", () => {
       { health: 1, mana: 2 },
       { energy: 1.5 },
       { health: -100_000 },
-      { other: 100_000 },
+      { triumph: 100_000 },
+      { other: 1 },
+      { "custom:": 1 },
+      { "custom:a b": 1 },
       { destinyPoints: -1 },
       { otherMax: 4 },
       { healthMaxBonus: 1 },
@@ -47,7 +51,11 @@ describe("GM resource values", () => {
         energy: 2,
         stamina: 1,
         destinyPoints: 0,
-        other: { name: "Charges", max: 4, current: 1 },
+        triumph: 1,
+        custom: [
+          { id: "a", name: "Ładunki", max: 4, current: 1 },
+          { id: "b", name: "Determinacja", max: 7, current: 5 },
+        ],
       },
       modifiers: [{ id: "armor", target: { kind: "armor" }, amount: 4 }],
     };
@@ -57,7 +65,12 @@ describe("GM resource values", () => {
       false,
     );
     assert.deepEqual(
-      applyResourceValues(previous, { health: -10, stamina: 0, other: 3 }),
+      applyResourceValues(previous, {
+        health: -10,
+        stamina: 0,
+        triumph: 2,
+        "custom:a": 3,
+      }),
       {
         ...previous,
         resources: {
@@ -65,7 +78,11 @@ describe("GM resource values", () => {
           energy: 2,
           stamina: 0,
           destinyPoints: 0,
-          other: { name: "Charges", max: 4, current: 3 },
+          triumph: 2,
+          custom: [
+            { id: "a", name: "Ładunki", max: 4, current: 3 },
+            { id: "b", name: "Determinacja", max: 7, current: 5 },
+          ],
         },
       },
     );

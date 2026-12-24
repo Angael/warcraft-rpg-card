@@ -5,6 +5,7 @@
 import type { Character } from "@/types/character";
 import { CHARACTER_IDENTITIES } from "@/types/enums";
 import type { SkillsByKey } from "@/types/schemas/skills";
+import { ABILITY_TEXT_INDEX } from "@wrpg/handbook";
 import { current, isDraft } from "immer";
 import {
   type DerivedCharacter,
@@ -12,7 +13,6 @@ import {
   LEGACY_SKILL_GRANT_SOURCE,
   derive,
 } from "./derive";
-import { handbookNameOf } from "./handbookUnlocks";
 import { inputsFromCharacter } from "./inputs";
 import { classPathEntry, pathLevelEntry, talentTierEntry } from "./progression";
 
@@ -88,7 +88,8 @@ export const sourceLabel = (
     return "Dawna zdolność (podręcznik jej nie daje)";
   }
   const handbookName =
-    CHARACTER_IDENTITIES[sourceId]?.name ?? handbookNameOf(sourceId);
+    CHARACTER_IDENTITIES[sourceId]?.name ??
+    ABILITY_TEXT_INDEX.abilities[sourceId]?.name;
   const talentTier = talentTierEntry(sourceId)?.level;
   if (talentTier) return `Talent (poziom ${talentTier})`;
   const path = pathSourceLabel(sourceId);

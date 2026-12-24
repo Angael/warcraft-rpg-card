@@ -7,8 +7,10 @@ import type { Tone } from "@/ui";
 import {
   ClipboardCheck,
   Cross,
+  Gem,
   HandFist,
   type LucideIcon,
+  Snowflake,
   Star,
   Zap,
 } from "lucide-react";
@@ -20,6 +22,8 @@ export type ResourceKey =
   | "preparation"
   | "rage"
   | "health"
+  | "triumph"
+  | "runicPower"
   | "other";
 
 export const RESOURCE_VISUALS: Record<
@@ -31,8 +35,10 @@ export const RESOURCE_VISUALS: Record<
   rage: { icon: HandFist, tone: "accent" },
   stamina: { icon: RunnerIcon, tone: "warning" },
   preparation: { icon: ClipboardCheck, tone: "success" },
-  /** Triumf, Moc Runiczna, a resource the player named… */
-  other: { icon: Star, tone: "magic" },
+  triumph: { icon: Star, tone: "magic" },
+  runicPower: { icon: Snowflake, tone: "magic" },
+  /** A resource the player named, and those of the handbook the app does not keep. */
+  other: { icon: Gem, tone: "neutral" },
 };
 
 /** The pools of a class, in the order of the bars; a character has one of them or both. */
@@ -42,6 +48,9 @@ export const CLASS_POOLS = [
 ] as const;
 
 const RESOURCE_MATCH: [ResourceKey, RegExp][] = [
+  ["triumph", /triumf/i],
+  // Before Energia: some texts call it "Energia Runiczna".
+  ["runicPower", /runiczn|\bMR\b/],
   ["energy", /energi/i],
   ["stamina", /kondycj/i],
   ["preparation", /przygotowa/i],

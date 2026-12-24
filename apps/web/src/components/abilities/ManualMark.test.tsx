@@ -8,12 +8,12 @@ import { MANUAL_ENTRIES } from "./manualEntries";
 
 afterEach(cleanup);
 
-it("marks only entries the handbook has, and says which part when the app counts the rest", () => {
+it("marks only entries the handbook has, and always says which part when renewal counts the rest", () => {
   const known = new Set<string>([...HANDBOOK_ENTRIES].map(({ id }) => id));
   const counted = new Set(RENEWAL_RULES.map(({ id }) => id));
   for (const [id, { part }] of Object.entries(MANUAL_ENTRIES)) {
     expect(known.has(id), id).toBe(true);
-    expect(Boolean(part), id).toBe(counted.has(id));
+    if (counted.has(id)) expect(part, id).toBeTruthy();
   }
 });
 

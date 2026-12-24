@@ -1,15 +1,27 @@
 /** Applies campaign edits to the live character model for the GM preview and the owner's sheet. */
 import {
+  updateCustomResource,
   updateDestinyPoints,
-  updateOtherResource,
   updatePreparationPoints,
   updateTrackedResource,
 } from "@/domain/character/mutations/resources";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import type { Character } from "@/types/character";
-import { EDIT_FIELDS, type ResourceValues } from "@wrpg/campaign";
+import {
+  type KnownField,
+  type ResourceValues,
+  customIdOf,
+  editedFields,
+} from "@wrpg/campaign";
 
-const tracked = ["health", "energy", "rage", "stamina"] as const;
+const tracked = [
+  "health",
+  "energy",
+  "rage",
+  "stamina",
+  "triumph",
+  "runicPower",
+] as const;
 
 export function withResourceValues(
   character: Character,
@@ -23,8 +35,10 @@ export function withResourceValues(
   }
   if (values.destinyPoints !== undefined)
     next = updateDestinyPoints(next, values.destinyPoints);
-  if (values.other !== undefined)
-    next = updateOtherResource(next, { current: values.other });
+  for (const [field, value] of editedFields(values)) {
+    const id = customIdOf(field);
+    if (id) next = updateCustomResource(next, id, value);
+  }
   if (values.preparationPoints !== undefined)
     next = updatePreparationPoints(next, values.preparationPoints);
   if (values.pendingXp !== undefined)
@@ -41,14 +55,15 @@ export function appliedResourceValues(
   values: ResourceValues,
 ): ResourceValues {
   const { resources } = character;
-  const { energy, rage } = resources;
-  // Energia or Gniew the character lacks stays out of the edit.
-  const applied: Record<keyof ResourceValues, number | undefined> = {
+  const { energy, rage, triumph, runicPower } = resources;
+  // A pool the character lacks stays out of the edit.
+  const applied: Record<KnownField, number | undefined> = {
     health: resources.health.current,
     energy: energy && Math.min(energy.current, energy.max),
     rage: rage && Math.min(rage.current, rage.max),
     stamina: Math.min(resources.stamina.current, resources.stamina.max),
-    other: Math.min(resources.other.current, resources.other.max),
+    triumph: triumph?.current,
+    runicPower: runicPower?.current,
     destinyPoints: resources.destinyPoints,
     preparationPoints: Math.min(
       resources.preparationPoints,
@@ -57,8 +72,11 @@ export function appliedResourceValues(
     pendingXp: character.experience.sessionRawXP,
   };
   const result: ResourceValues = {};
-  for (const field of EDIT_FIELDS) {
-    if (values[field] !== undefined) result[field] = applied[field];
+  for (const [field] of editedFields(values)) {
+    const id = customIdOf(field);
+    result[field] = id
+      ? resources.custom.find((resource) => resource.id === id)?.current
+      : applied[field as KnownField];
   }
   return result;
 }

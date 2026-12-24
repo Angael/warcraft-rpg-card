@@ -10,11 +10,24 @@ export const legacySaveOf = (
   character: Character | V1CharacterRecord,
 ): Omit<SaveV7, "schemaVersion"> => {
   const { schemaVersion: _version, resources, ...save } = toSave(character);
-  const { energy, rage, ...rest } = resources;
+  const {
+    energy,
+    rage,
+    triumph,
+    runicPower: _runic,
+    custom,
+    ...rest
+  } = resources;
   return {
     ...save,
     resources: {
       ...rest,
+      other:
+        "other" in character.resources
+          ? character.resources.other
+          : triumph === undefined
+            ? (custom[0] ?? { name: "", current: 0, max: 0 })
+            : { name: "Triumf", current: triumph },
       energy: energy ?? rage ?? 0,
       energyName:
         "energyName" in character.resources

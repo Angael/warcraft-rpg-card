@@ -11,10 +11,10 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {
-  EDIT_FIELDS,
   type ResourceValues,
   applyResourceValues,
   canEditResources,
+  editedFields,
   pendingXpOf,
   readGmRevision,
 } from "@wrpg/campaign";
@@ -231,8 +231,8 @@ export function openDb(path: string) {
       if (!canEditResources(envelope.character)) return false;
       const values =
         typeof edit === "function" ? edit(envelope.character, envelope) : edit;
-      if (!EDIT_FIELDS.some((field) => values[field] !== undefined))
-        return "unchanged";
+      const edited = editedFields(values);
+      if (!edited.length) return "unchanged";
 
       const now = Date.now();
       const savedAt = new Date(now).toISOString();
@@ -243,11 +243,8 @@ export function openDb(path: string) {
           readGmRevision(envelope),
           ...previous.map((edit) => edit.rev),
         ) + 1;
-      for (const field of EDIT_FIELDS) {
-        const value = values[field];
-        if (value !== undefined)
-          campaign.rememberResourceEdit(userId, slug, { field, value, rev });
-      }
+      for (const [field, value] of edited)
+        campaign.rememberResourceEdit(userId, slug, { field, value, rev });
       keepReplacedSave(userId, slug, now);
       putStmt.run(
         userId,

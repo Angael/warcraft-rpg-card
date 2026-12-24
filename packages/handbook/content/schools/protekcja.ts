@@ -192,6 +192,14 @@ const data: SchoolFile = {
       name: "Wiara w mięśnie",
       page: 258,
       text: "Wojownik może zastąpić swoją Żywotnością (STA) wartość Ducha (SPT) we wzorze na Odwagę. Zwiększa szansę na zdanie testów na Odwagę o +5.",
+      grants: [
+        {
+          kind: "sheetStat",
+          stat: "courage",
+          amount: 5,
+          insteadOf: { from: "SPT", to: "STA" },
+        },
+      ],
       circle: 1,
       activation: "pasywna",
     },
@@ -340,6 +348,13 @@ const data: SchoolFile = {
       name: "Pancerna Szarża",
       page: 259,
       text: "Akcja „Szarża” zadaje dodatkowo 1/20 STA obrażeń.",
+      grants: [
+        {
+          kind: "sheetStat",
+          stat: "chargeDamage",
+          per: { characteristic: "STA", points: 20 },
+        },
+      ],
       circle: 3,
       activation: "pasywna",
       puCost: 1,

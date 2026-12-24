@@ -39,7 +39,24 @@ export const BothPools: Story = {
   beforeEach: seed(bothPools("ability:ksiega_pojedynkow:temperament")),
 };
 
-/** A knight: Gniew, Energia beside it, and the warrior's Triumf in the extra slot. */
+/** A knight: Gniew, Energia beside it, and the warrior's Triumf. */
 export const BothPoolsAndTriumf: Story = {
   beforeEach: seed(bothPools("pathOption:wojownik:rycerz:1:swiety_wojownik")),
+};
+
+/** Triumf beside three resources of the player's own: the strip has room for some, the panel shows all. */
+export const OwnResources: Story = {
+  beforeEach: seed(
+    bothPools("pathOption:wojownik:rycerz:1:swiety_wojownik", (character) => ({
+      ...character,
+      resources: {
+        ...character.resources,
+        custom: [
+          { id: "a", name: "Determinacja", current: 5, max: 7 },
+          { id: "b", name: "Totemy", current: 1, max: 3 },
+          { id: "c", name: "Błogosławieństwa kapłana", current: 0, max: 2 },
+        ],
+      },
+    })),
+  ),
 };

@@ -47,8 +47,13 @@ import type {
   SkillKey,
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
-import type { AbilityMechanics, GrantPointPool } from "@wrpg/handbook";
-import { CLASS_RESOURCE_RULES } from "./classResources";
+import {
+  type AbilityMechanics,
+  type GrantPointPool,
+  SHEET_STATS,
+  type SheetStat,
+} from "@wrpg/handbook";
+import { CLASS_RESOURCE_RULES, type ClassResourceKey } from "./classResources";
 import {
   type GrantedEntry,
   type MovementKey,
@@ -100,7 +105,7 @@ export interface Breakdown {
 
 export type ResourceBonusKey =
   | keyof UnifiedResourceMaxBonuses
-  | "classResource"
+  | ClassResourceKey
   | "rage";
 export type PointsBonusKey = GrantPointPool | "alchemyRecipePu";
 export const POINTS_BONUS_KEYS: readonly PointsBonusKey[] = [
@@ -160,6 +165,25 @@ export interface DerivedPool extends Pick<PoolRule, "entryId" | "formula"> {
   bonus: Breakdown;
 }
 
+/** The grants' part of a number with its own formula (lib/calculations has the formula). */
+export interface DerivedSheetStat {
+  /** Whole bonuses. */
+  bonus: Breakdown;
+  /** "1/20 STA": further terms of the formula; the sum is rounded down once. */
+  terms: { characteristic: Characteristic; points: number }[];
+  /** Another characteristic counts in place of the formula's own, because it is higher. */
+  insteadOf?: { from: Characteristic; to: Characteristic; sourceId: string };
+}
+
+export interface DerivedClassResource {
+  formula: string;
+  /** Unfloored, from the handbook formula. */
+  base: number;
+  /** Floor of base + bonus, never below 0. */
+  max: number;
+  bonus: Breakdown;
+}
+
 export interface DerivedCharacter {
   /** Class identity used by rules that check access to class books. */
   classId?: EngineInputs["classId"];
@@ -173,20 +197,13 @@ export interface DerivedCharacter {
     stamina: { max: number; bonus: Breakdown };
     preparationPoints: { max: number; bonus: Breakdown };
     destinyPoints: { max: number; bonus: Breakdown };
-    /**
-     * The class's own resource (Triumf…). `name`, `base` (unfloored, from the handbook formula)
-     * and `max` (floor of base + bonus, never below 0) exist only when the character owns the
-     * ability that gives a resource with a formula (./classResources.ts); `bonus` always does.
-     */
-    classResource: {
-      name?: string;
-      formula?: string;
-      base?: number;
-      max?: number;
-      bonus: Breakdown;
-    };
+    /** Class resources, each only when the character owns the ability that gives it (./classResources.ts). */
+    triumph?: DerivedClassResource;
+    runicPower?: DerivedClassResource;
   };
   armorBonus: Breakdown;
+  /** What grants change in Odwaga, Szarża's damage and Obciążenie. */
+  sheetStats: Record<SheetStat, DerivedSheetStat>;
   points: Record<PointsBonusKey, Breakdown>;
   abilityPointPools: AbilityPointPool[];
   startingDuplicateRefunds: StartingDuplicateRefunds;
@@ -201,6 +218,8 @@ export interface DerivedCharacter {
   lostSchools: Partial<Record<HandbookSchoolId, string[]>>;
   refundedSchools: Partial<Record<HandbookSchoolId, string[]>>;
   schoolCircles: Partial<Record<HandbookSchoolId, Breakdown>>;
+  /** Bonuses to the chance of every ability (`abilityChance`). */
+  abilityChance: Breakdown;
   /** Book-wide ability chance bonuses (`schoolChance`): book → bonus. */
   schoolChance: Partial<Record<HandbookSchoolId, Breakdown>>;
   alchemyFreeRecipeSlots: Partial<Record<AlchemyCircleKey, Breakdown>>;
@@ -448,6 +467,9 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const schoolCircles: DerivedCharacter["schoolCircles"] = {};
   const schoolChance: DerivedCharacter["schoolChance"] = {};
   const alchemyFreeRecipeSlots: DerivedCharacter["alchemyFreeRecipeSlots"] = {};
+  const abilityChance = emptyBreakdown();
+  for (const { sourceId, amount } of unlocks.abilityChances)
+    addPart(abilityChance, sourceId, amount);
   for (const [schoolId, access] of schoolEntries(unlocks.schoolAccess)) {
     unlockedSchools[schoolId] = [...access.sources];
     schoolMaxCircle[schoolId] = access.maxCircle;
@@ -499,7 +521,13 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   for (const [key, parts] of Object.entries(stats.points)) {
     addParts(breakdownMap(points, key as PointsBonusKey), parts);
   }
-  addParts(armorBonus, stats.armor);
+  addParts(
+    armorBonus,
+    stats.armor.filter(
+      ({ unlessWorn }) =>
+        !unlessWorn || !inputs.wornArmorSlots?.includes(unlessWorn),
+    ),
+  );
   const speed = emptyBreakdown();
   addParts(speed, stats.speed);
   const movementBonus = {
@@ -573,6 +601,19 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
+  const sheetStats = Object.fromEntries(
+    SHEET_STATS.map((stat) => [stat, { bonus: emptyBreakdown(), terms: [] }]),
+  ) as unknown as Record<SheetStat, DerivedSheetStat>;
+  for (const { sourceId, grant } of stats.sheet) {
+    const { stat, amount, per, atLeast, insteadOf } = grant;
+    if (atLeast && total(atLeast.characteristic) < atLeast.value) continue;
+    const target = sheetStats[stat];
+    addPart(target.bonus, sourceId, amount);
+    if (per) target.terms.push(per);
+    if (insteadOf && total(insteadOf.to) > total(insteadOf.from))
+      target.insteadOf = { ...insteadOf, sourceId };
+  }
+
   const skillChance = Object.fromEntries(
     Object.entries(handbookSkills.chances).map(([id, parts]) => {
       const breakdown = emptyBreakdown();
@@ -610,15 +651,21 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const energy = derivedPool("energy", 0);
   const rage = derivedPool("rage", energy?.max ?? 0);
   const staminaBonus = resource("stamina");
-  const classResourceBonus = resource("classResource");
-  const classResourceRule = CLASS_RESOURCE_RULES.find(
-    (rule) => abilities[rule.abilityId],
-  );
-  const classResourceBase = classResourceRule?.base({
-    stat: total,
-    level: inputs.level,
-    owns: (abilityId) => !!abilities[abilityId],
-  });
+  const classResources: Partial<
+    Record<ClassResourceKey, DerivedClassResource>
+  > = {};
+  for (const { key, abilityId, formula, ...rule } of CLASS_RESOURCE_RULES) {
+    if (!abilities[abilityId]) continue;
+    const base = rule.base({
+      stat: total,
+      level: inputs.level,
+      owns: (id) => !!abilities[id],
+    });
+    const bonus = resource(key);
+    // Whole points: floor once, after the bonuses (p.255 "1/5 CHA - 2 + 1/10 poziomu").
+    const max = floorNonNegative(base + bonus.total);
+    classResources[key] = { formula, base, max, bonus };
+  }
 
   return {
     classId: inputs.classId,
@@ -656,21 +703,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         ),
         bonus: resource("destinyPoints"),
       },
-      classResource:
-        classResourceRule && classResourceBase !== undefined
-          ? {
-              name: classResourceRule.name,
-              formula: classResourceRule.formula,
-              base: classResourceBase,
-              // Whole points: floor once, after the bonuses (p.255 "1/5 CHA - 2 + 1/10 poziomu").
-              max: floorNonNegative(
-                classResourceBase + classResourceBonus.total,
-              ),
-              bonus: classResourceBonus,
-            }
-          : { bonus: classResourceBonus },
+      ...classResources,
     },
     armorBonus,
+    sheetStats,
     points: Object.fromEntries(
       POINTS_BONUS_KEYS.map((key) => [key, points[key] ?? emptyBreakdown()]),
     ) as Record<PointsBonusKey, Breakdown>,
@@ -686,6 +722,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     schoolMaxCircle,
     lostSchools,
     schoolCircles,
+    abilityChance,
     schoolChance,
     alchemyFreeRecipeSlots,
     movement: {

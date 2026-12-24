@@ -48,7 +48,12 @@ const RACE_CHOICES = "character.raceCreationChoices";
 // New v2 save fields (#35 save migrator): explicit modifiers and custom skill
 // grants. A v1 record has none; the v1 load path sets them empty and the
 // migrator fills them (domain/save/migrateV1.ts).
-const V2_FIELDS = ["character.modifiers", "character.customSkillRanks"];
+// `resources.custom` (v10): the player's own resources, always empty in a v1 record.
+const V2_FIELDS = [
+  "character.modifiers",
+  "character.customSkillRanks",
+  "character.resources.custom",
+];
 // In-session v1 ledger bookkeeping only (never saved since v2): the load-time
 // reconcile no longer resets a skill's stored rank when it re-applies a path
 // pick, so the "rank before this source" it records is the current one.

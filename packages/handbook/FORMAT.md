@@ -163,8 +163,8 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   - `characteristicChoice` `{ id, amount }`: "+2 do wybranej Cechy"; the pick is a characteristic
     id saved under `<entryId>/<id>` like a choice ("+2 do trzech wybranych Cech" is ids `a`, `b`, `c`).
   - `resourceMax` `{ resource, amount }`: maximum of `health` (Życie), `energy`, `stamina`
-    (Kondycja), `preparationPoints` (Punkty Przygotowania) or `classResource` (the class's own
-    resource baseline, "bazowa wartość Triumfu"). The class resource's own formula ("Triumf",
+    (Kondycja), `preparationPoints` (Punkty Przygotowania) or `triumph` ("Zwiększa
+    bazową wartość Triumfu"). The class resource's own formula ("Triumf",
     p.255: "1/5 CHA - 2 + 1/10 poziomu") is engine code (`apps/web/src/domain/engine/
     classResources.ts`), floored once after these bonuses.
   - `destinyPoints` `{ amount }`: "+1 Punkt Przeznaczenia", "1 dodatkowy Punkt Przeznaczenia",
@@ -180,7 +180,12 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   - `abilityOrPoints` `{ abilityId, pool, amount }`: "otrzymujesz talent „X” (jeśli już go posiadasz,
     otrzymujesz zamiast tego +2 PU)": the ability or talent, or the PU when the character already
     owns it (bought, or given by a source gained at the same level or earlier).
-  - `armor` `{ amount }`: "zwiększa Pancerz o 1".
+  - `armor` `{ amount, unlessWorn? }`: "zwiększa Pancerz o 1"; halves count. `unlessWorn: "Głowa"`: "jeśli postać nie nosi
+    elementu pancerza na Głowie".
+  - `characteristic` also takes `perLevels`: "o 2+1/5 poziomu" is `amount: 2, perLevels: 5`.
+  - `sheetStat` `{ stat, amount?, per?, atLeast?, insteadOf? }`: a standing change of `courage` (Odwaga), `chargeDamage`
+    (Szarża's damage) or `maxLoad` (Maksymalne Obciążenie): "+5", "1/20 STA", "40 STR: …", "może zastąpić STA wartość
+    SPT we wzorze" (the sheet takes the higher one).
   Standing numeric bonuses can appear inside `choice` options. Keep situational effects (forms,
   stances, worn armor, per item or per ally), formulas of other stats, and bonuses to unmodelled
   stats in `text`.

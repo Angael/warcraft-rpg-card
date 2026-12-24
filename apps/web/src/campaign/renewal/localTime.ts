@@ -6,8 +6,8 @@
  * Keep out: the rules themselves (packages/campaign › renewal.ts).
  */
 import { withResourceValues } from "@/campaign/resourceValues";
+import { extraPools } from "@/domain/character/extraPools";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { classResourceAsOther } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
 import { type Elapsed, timePassedValues } from "@wrpg/campaign";
@@ -19,7 +19,6 @@ import { announceRenewal } from "./renewalStore";
 export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
   const { resources } = deriveCharacter(character);
   const own = character.resources;
-  const other = classResourceAsOther(own.other, resources.classResource);
   return {
     health: { current: own.health.current, max: resources.health.max },
     ...(own.energy && resources.energy
@@ -29,9 +28,12 @@ export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
       ? { rage: { current: own.rage.current, max: resources.rage.max } }
       : {}),
     stamina: { current: own.stamina.current, max: resources.stamina.max },
-    ...(other.name.trim() && other.max > 0
-      ? { other: { current: other.current, max: other.max } }
-      : {}),
+    ...Object.fromEntries(
+      extraPools(character).map(({ field, current, max }) => [
+        field,
+        { current, max },
+      ]),
+    ),
     preparationPoints: {
       current: own.preparationPoints,
       max: resources.preparationPoints.max,

@@ -91,12 +91,15 @@ describe("who has Energia and Gniew at once", () => {
   });
 });
 
-it("keeps the current value beside a custom resource through a save", () => {
+it("keeps the current value beside custom resources through a save", () => {
   const duelist = bothPools(DUELIST, (character) => ({
     ...character,
     resources: {
       ...character.resources,
-      other: { name: "Ładunki", current: 4, max: 9 },
+      custom: [
+        { id: "a", name: "Ładunki", current: 4, max: 9 },
+        { id: "b", name: "Determinacja", current: 2, max: 7 },
+      ],
     },
   }));
   const save = toSave(duelist);
@@ -104,7 +107,10 @@ it("keeps the current value beside a custom resource through a save", () => {
   const loaded = characterFromSave(save);
   expect(loaded.resources).toMatchObject({
     rage: { current: 5, max: 6 },
-    other: { name: "Ładunki", current: 4, max: 9 },
+    custom: [
+      { id: "a", name: "Ładunki", current: 4, max: 9 },
+      { id: "b", name: "Determinacja", current: 2, max: 7 },
+    ],
   });
   expect(toSave(loaded)).toEqual(save);
 });
