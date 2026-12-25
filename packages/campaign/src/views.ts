@@ -20,6 +20,16 @@ export interface CampaignSummary {
   mySlugs: string[];
 }
 
+/** The campaign a character of the asking user plays in, whatever their `role`: a GM can have a character of their
+ * own at the table they run. */
+export const campaignOfSlug = <T extends Pick<CampaignSummary, "mySlugs">>(
+  campaigns: readonly T[] | null | undefined,
+  slug: string | null,
+): T | undefined =>
+  slug === null
+    ? undefined
+    : campaigns?.find(({ mySlugs }) => mySlugs.includes(slug));
+
 export interface CampaignCharacter {
   participantId: string;
   ownerName: string;

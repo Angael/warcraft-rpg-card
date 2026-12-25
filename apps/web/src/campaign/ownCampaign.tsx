@@ -20,6 +20,7 @@ import {
   type CampaignState,
   type CampaignView,
   type Participant,
+  campaignOfSlug,
   characterParticipantId,
   opensFight,
   turnLines,
@@ -57,10 +58,7 @@ export const useOwnPlace = () => {
   const cloudSlug = useCharacterOwnerStore((state) => state.slug);
   const slug = isCreated ? cloudSlug : null;
   const { list } = useCampaignList();
-  const summary =
-    userId && slug !== null && !isForeign
-      ? list?.find((campaign) => campaign.mySlugs.includes(slug))
-      : undefined;
+  const summary = userId && !isForeign ? campaignOfSlug(list, slug) : undefined;
   return summary && userId && slug !== null
     ? {
         summary,
