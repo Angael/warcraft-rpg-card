@@ -194,7 +194,7 @@
   display: grid;
   gap: 4px;
 }
-.bagsHead {
+.sectionHead {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -209,6 +209,59 @@
     height: 48px;
   }
 }
-.bagsHead > button {
+.sectionHead > button {
   margin-left: auto;
+}
+
+.boosted {
+  color: var(--tone-success);
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.boosted[data-down] {
+  color: var(--tone-danger);
+}
+
+.bonuses {
+  display: grid;
+  gap: 4px;
+}
+.bonuses ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bonuses li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+}
+.bonuses li > button {
+  flex: none;
+}
+.bonuses li + li {
+  border-top: 1px solid var(--border);
+}
+.bonus {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bonus b {
+  color: var(--text);
+}
+.bonus small {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.bonuses li[data-off] b {
+  color: var(--text-muted);
+}
+.attackSources {
+  display: grid;
+  gap: 4px;
 }

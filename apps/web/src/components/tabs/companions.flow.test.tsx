@@ -83,3 +83,42 @@ it("items go to a mount's bags from the checklist and back from their row", asyn
   );
   await waitFor(() => expect(bag.textContent).toContain("Puste"));
 });
+
+it("a bonus is written down once and switched off in a fight", async () => {
+  seedSave(dalinar);
+  let user = await openApp("/companions");
+  await user.click(
+    await screen.findByRole("button", { name: "Dodaj wierzchowca" }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Wybierz: Koń bitewny" }),
+  );
+  const card = await screen.findByRole("article", { name: "Koń bitewny" });
+  const before = card.textContent;
+  await user.click(within(card).getByRole("button", { name: "Dodaj premię" }));
+  const dialog = within(
+    await screen.findByRole("dialog", { name: "Nowa premia" }),
+  );
+  await user.type(dialog.getByLabelText("Skąd premia"), "Tresura");
+  await user.type(dialog.getByLabelText("STR"), "sto");
+  expect(
+    dialog.getByRole<HTMLButtonElement>("button", { name: "Zapisz" }).disabled,
+  ).toBe(true);
+  await user.clear(dialog.getByLabelText("STR"));
+  await user.type(dialog.getByLabelText("STR"), "100");
+  await user.click(dialog.getByRole("button", { name: "Zapisz" }));
+  await waitFor(() => expect(card.textContent).toMatch(/STR1\d\d/));
+  expect(before).not.toMatch(/STR1\d\d/);
+
+  user = await openApp("/battle");
+  const toggle = await screen.findByRole<HTMLInputElement>("switch", {
+    name: "Tresura",
+  });
+  expect(toggle.checked).toBe(true);
+  await user.click(toggle);
+  await waitFor(() =>
+    expect(readSave().character).toMatchObject({
+      companionBonuses: [{ name: "Tresura", active: false }],
+    }),
+  );
+});

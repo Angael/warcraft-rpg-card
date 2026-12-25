@@ -1,8 +1,9 @@
 import { withCharacter } from "@/storybook/CharacterFixture";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { CompanionBonusDialog } from "./CompanionBonusDialog";
 import { CompanionEditorDialog } from "./CompanionEditorDialog";
 import { CompanionPickerDialog } from "./CompanionPickerDialog";
-import { STORY_COMPANIONS, loadRider } from "./companionFixture";
+import { STORY_BONUSES, STORY_COMPANIONS, loadRider } from "./companionFixture";
 
 const noop = () => {};
 const meta = {
@@ -24,6 +25,18 @@ export const Edit: Story = {
       companion={STORY_COMPANIONS[1]!}
       onClose={noop}
       onSave={noop}
+    />
+  ),
+};
+export const Bonus: Story = {
+  render: () => (
+    <CompanionBonusDialog
+      bonus={STORY_BONUSES[1]!}
+      companion={STORY_COMPANIONS[2]!}
+      companionName="Zgryz"
+      onClose={noop}
+      onSave={noop}
+      onRemove={noop}
     />
   ),
 };

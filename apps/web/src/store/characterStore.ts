@@ -23,13 +23,16 @@ import {
   addGear as addGearMutation,
   addPermanentBonus as addPermanentBonusMutation,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
+  duplicateCompanion as duplicateCompanionMutation,
   moveGear as moveGearMutation,
   refillRaisedDestiny,
   removeAbility as removeAbilityMutation,
+  removeCompanionBonus as removeCompanionBonusMutation,
   removeCompanion as removeCompanionMutation,
   removeGear as removeGearMutation,
   removePermanentBonus as removePermanentBonusMutation,
   rideCompanion as rideCompanionMutation,
+  saveCompanionBonus as saveCompanionBonusMutation,
   setAbilityNote as setAbilityNoteMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
@@ -82,7 +85,7 @@ import type {
   PhysicalAttributes,
 } from "@/types/character";
 import { createDefaultCharacter } from "@/types/character";
-import type { Companion } from "@/types/companions";
+import type { Companion, CompanionBonus } from "@/types/companions";
 import type { Characteristic } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
 import type {
@@ -159,12 +162,16 @@ interface CharacterState {
   // Combat
   updateCombatStats: (updates: Partial<CombatStats>) => void;
   addCompanion: (companion: Companion) => void;
+  duplicateCompanion: (id: string) => void;
   updateCompanion: (
     id: string,
     change: Partial<Omit<Companion, "id" | "kind">>,
   ) => void;
   /** What it carried goes back to the backpack. */
   removeCompanion: (id: string) => void;
+  /** Adds a bonus to companions, or replaces the one with its id. */
+  saveCompanionBonus: (bonus: CompanionBonus) => void;
+  removeCompanionBonus: (id: string) => void;
   /** Gets on a companion, or off with null. */
   rideCompanion: (id: string | null) => void;
   getTotalArmor: () => number;
@@ -441,6 +448,21 @@ export const useCharacterStore = create<CharacterState>()(
         ) =>
           updateCharacter((character) =>
             updateCompanionMutation(character, id, change),
+          ),
+
+        duplicateCompanion: (id: string) =>
+          updateCharacter((character) =>
+            duplicateCompanionMutation(character, id),
+          ),
+
+        saveCompanionBonus: (bonus: CompanionBonus) =>
+          updateCharacter((character) =>
+            saveCompanionBonusMutation(character, bonus),
+          ),
+
+        removeCompanionBonus: (id: string) =>
+          updateCharacter((character) =>
+            removeCompanionBonusMutation(character, id),
           ),
 
         removeCompanion: (id: string) =>

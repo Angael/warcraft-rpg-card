@@ -5,13 +5,19 @@
  */
 import { BagLoad } from "@/components/equipment/BagLoad";
 import { PackDialog } from "@/components/equipment/PackDialog";
-import { FormulaText, useFormulaValues } from "@/components/shared/FormulaText";
+import {
+  FormulaBreakdown,
+  FormulaText,
+  useFormulaValues,
+} from "@/components/shared/FormulaText";
 import type { Bag } from "@/domain/companions/bags";
+import { type Boost, boostTotal } from "@/domain/companions/companionBonuses";
 import {
   type CompanionView,
   companionView,
   raisedStat,
   statNumber,
+  statSegments,
   wearableBardings,
 } from "@/domain/companions/companionStats";
 import { riderSizeRank, sizeRank } from "@/domain/companions/creatureCatalog";
@@ -55,8 +61,10 @@ import {
   Shield,
   Trash2,
 } from "lucide-react";
-import { type ReactNode, useId, useState } from "react";
+import { Fragment, type ReactNode, useId, useState } from "react";
 import { useNavigate } from "react-router";
+import { Boosted, BoostedValue, useBoostSegment } from "./BoostedValue";
+import { CompanionBonuses } from "./CompanionBonuses";
 import s from "./CompanionCard.module.css";
 import { useBags } from "./useCompanions";
 
@@ -85,7 +93,10 @@ const kindLine = ({ kindName, block, creature }: CompanionView) =>
     .filter(Boolean)
     .join(" · ");
 
-const REACTIONS: readonly [CompanionStatKey, string][] = [
+const REACTIONS: readonly [
+  Exclude<CompanionStatKey, "attack" | "heaviestArmor">,
+  string,
+][] = [
   ["dodge", "Unik"],
   ["parry", "Parada"],
   ["endurance", "Wytrzymałość"],
@@ -210,6 +221,7 @@ function ArmorFigure({
 }: { companion: Companion; view: CompanionView }) {
   const updateCompanion = useCharacterStore((state) => state.updateCompanion);
   const bardings = wearableBardings(view.block);
+  const boost = view.boosts.armor;
   const value = view.armor ? <FormulaText text={view.armor} standalone /> : "0";
   return (
     <Popover
@@ -219,7 +231,16 @@ function ArmorFigure({
           className={s.edited}
           aria-label={`Zbroja: ${view.barding?.label ?? "brak"}, pancerz ${view.armor ?? 0}`}
         >
-          {value}
+          {boost ? (
+            <span
+              className={s.boosted}
+              data-down={boostTotal(boost) < 0 || undefined}
+            >
+              {value}
+            </span>
+          ) : (
+            value
+          )}
           <Shield size={13} aria-hidden />
         </PlainButton>
       }
@@ -253,7 +274,7 @@ function Saddlebags({ bag }: { bag: Bag }) {
   const [packing, setPacking] = useState(false);
   return (
     <section className={s.bags} aria-label={`Juki: ${bag.name}`}>
-      <div className={s.bagsHead}>
+      <div className={s.sectionHead}>
         <Text as="span" size="xs" weight="semibold" color="muted">
           Juki
         </Text>
@@ -311,12 +332,36 @@ export function CompanionCard({
   const abilitiesId = useId();
 
   const bag = useBags().find(({ companionId }) => companionId === companion.id);
-  const view = companionView(companion);
-  const { block, name } = view;
+  const bonuses = useCharacterStore(
+    (state) => state.character.companionBonuses,
+  );
+  const view = companionView(companion, bonuses);
+  const { block, boosts, name } = view;
+  const boostSegment = useBoostSegment();
   const { stats } = block;
   const isMount = companion.kind === "mount";
   const maxHealth = statNumber(stats.health, values);
-  const formula = (value: string) => <FormulaText text={value} standalone />;
+  const boosted = (value: string, boost: Boost | undefined) => (
+    <BoostedValue value={value} boost={boost} />
+  );
+  /** Riding is one more part of a number that already has bonuses. */
+  const inSaddle = (boost: Boost | undefined, amount: number) =>
+    boost && ridden && amount
+      ? {
+          ...boost,
+          parts: [...boost.parts, { label: "W siodle", amount: `+${amount}` }],
+        }
+      : boost;
+  /** Both kinds of bonuses to the attack by their source. */
+  const attackBoosts = [
+    ...(boosts.attackDamage?.parts ?? []).map(
+      ({ label, amount }) => `${label}: obrażenia ${amount}`,
+    ),
+    ...(boosts.attackChance?.parts ?? []).map(
+      ({ label, amount }) => `${label}: szansa ${amount}`,
+    ),
+  ].map((line) => line.replace(/ -(?=\d)/, " −"));
+  const attackBase = (boosts.attackDamage ?? boosts.attackChance)?.base;
   const courage = raisedStat(
     stats.courage,
     ridden ? riding.mountCourage : 0,
@@ -334,27 +379,44 @@ export function CompanionCard({
       stats.run || stats.charge ? "Ruch / szarża / bieg" : "Ruch",
       [stats.move, stats.charge, stats.run]
         .slice(0, stats.run ? 3 : stats.charge ? 2 : 1)
-        .map((value) => value ?? "–")
-        .join(" / "),
+        .map((value, index) => {
+          const key = (["move", "charge", "run"] as const)[index]!;
+          return (
+            <Fragment key={key}>
+              {index ? " / " : null}
+              {value ? boosted(value, boosts[key]) : "–"}
+            </Fragment>
+          );
+        }),
     ]);
   if (!battle && isMount && wearableBardings(block).length)
     facts.push([
       "Pancerz",
       <ArmorFigure key="armor" companion={companion} view={view} />,
     ]);
-  else if (view.armor) facts.push(["Pancerz", formula(view.armor)]);
-  if (courage) facts.push(["Odwaga", formula(courage)]);
-  if (stats.reactions) facts.push(["Reakcje", formula(stats.reactions)]);
-  if (stamina) facts.push(["Kondycja", formula(stamina)]);
+  else if (view.armor)
+    facts.push(["Pancerz", boosted(view.armor, boosts.armor)]);
+  if (courage)
+    facts.push([
+      "Odwaga",
+      boosted(courage, inSaddle(boosts.courage, riding.mountCourage)),
+    ]);
+  if (stats.reactions)
+    facts.push(["Reakcje", boosted(stats.reactions, boosts.reactions)]);
+  if (stamina)
+    facts.push([
+      "Kondycja",
+      boosted(stamina, inSaddle(boosts.stamina, riding.mountStamina)),
+    ]);
 
   const reactions = REACTIONS.flatMap(([key, label]): [string, ReactNode][] => {
     const value = stats[key];
-    return value ? [[label, formula(value)]] : [];
+    return value ? [[label, boosted(value, boosts[key])]] : [];
   });
   const characteristics = CHARACTERISTICS.flatMap(
     (stat): [string, ReactNode][] => {
       const value = block.characteristics[stat];
-      return value ? [[stat, formula(value)]] : [];
+      return value ? [[stat, boosted(value, boosts[stat])]] : [];
     },
   );
 
@@ -459,6 +521,21 @@ export function CompanionCard({
           label={
             <Text size="xs" weight="semibold" color="muted">
               Życie
+              {boosts.health && stats.health ? (
+                <>
+                  {" "}
+                  <Boosted
+                    up={boostTotal(boosts.health) >= 0}
+                    tooltip={
+                      <FormulaBreakdown
+                        segment={boostSegment(stats.health, boosts.health)}
+                      />
+                    }
+                  >
+                    {`${boostTotal(boosts.health) < 0 ? "−" : "+"}${Math.abs(boostTotal(boosts.health))}`}
+                  </Boosted>
+                </>
+              ) : null}
             </Text>
           }
           value={Math.min(companion.health ?? maxHealth, maxHealth)}
@@ -482,7 +559,27 @@ export function CompanionCard({
         <p className={s.attack}>
           <small>Atak podstawowy</small>
           <span>
-            <FormulaText text={stats.attack} />
+            {attackBase ? (
+              <Boosted
+                up={!attackBoosts.every((line) => line.includes("−"))}
+                tooltip={
+                  <div className={s.attackSources}>
+                    <span>
+                      Bez premii: <FormulaText text={attackBase} />
+                    </span>
+                    {attackBoosts.map((line, index) => (
+                      <span key={index}>{line}</span>
+                    ))}
+                  </div>
+                }
+              >
+                {statSegments(stats.attack, values).map((part) =>
+                  part.type === "formula" ? part.result : part.text,
+                )}
+              </Boosted>
+            ) : (
+              <FormulaText text={stats.attack} />
+            )}
           </span>
         </p>
       ) : null}
@@ -490,6 +587,8 @@ export function CompanionCard({
       {characteristics.length && (!battle || open) ? (
         <Figures items={characteristics} className={s.characteristics} />
       ) : null}
+
+      <CompanionBonuses companion={companion} name={name} />
 
       {block.abilities.length ? (
         <div className={s.abilities}>

@@ -1,9 +1,3 @@
-/**
- * Why: every number the rules compute from characteristics, skills and armour (defence, reactions, movement,
- * range) in one dense reference block. Nothing here is editable, so nothing here looks like a field: label,
- * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
- * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
- */
 import { riddenMount } from "@/components/companions/useCompanions";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
@@ -11,6 +5,13 @@ import {
   characterCourage,
   characterSpeed,
 } from "@/domain/character/combatSummary";
+/**
+ * Why: every number the rules compute from characteristics, skills and armour (defence, reactions, movement,
+ * range) in one dense reference block. Nothing here is editable, so nothing here looks like a field: label,
+ * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
+ * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
+ */
+import { boostTerms } from "@/domain/companions/companionBonuses";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -56,7 +57,10 @@ export function DerivedStats({ character }: { character: Character }) {
         type: "formula",
         text: "Zasięg ruchu wierzchowca",
         result: value ?? "–",
-        terms: [{ kind: "raw", sign: 1, text: ridden.view.name }],
+        terms: [
+          { kind: "raw", sign: 1, text: ridden.view.name },
+          ...boostTerms(ridden.view.boosts[stat]),
+        ],
       },
       hint: `${hint}\nPieszo: ${own} j.`,
     };

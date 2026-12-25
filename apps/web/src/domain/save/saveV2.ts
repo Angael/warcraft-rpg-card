@@ -48,7 +48,7 @@ import type {
   ClassCreationChoices,
   RaceCreationChoices,
 } from "@/types/classProgression";
-import type { Companion } from "@/types/companions";
+import type { Companion, CompanionBonus } from "@/types/companions";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
@@ -153,6 +153,8 @@ export interface SaveV13 {
   companions: Companion[];
   /** The mount the character sits on. */
   riddenCompanionId: string | null;
+  /** Absent when there are none. */
+  companionBonuses?: CompanionBonus[];
   // Gameplay state
   resources: {
     health: number;
@@ -183,7 +185,7 @@ export interface SaveV13 {
 /** A v12 save: no mounts or summoned creatures. */
 export type SaveV12 = Omit<
   SaveV13,
-  "schemaVersion" | "companions" | "riddenCompanionId"
+  "schemaVersion" | "companions" | "riddenCompanionId" | "companionBonuses"
 > & { schemaVersion: typeof SAVE_V12_VERSION };
 /** A v11 save: weapons, armour and notes in separate places, equipment bonuses typed in as totals. */
 export type SaveV11 = Omit<SaveV12, "schemaVersion" | "gear" | "equipment"> &
@@ -398,6 +400,9 @@ export const toSave = (character: Character): SaveV13 => {
     equipment: structuredClone(character.equipment),
     companions: structuredClone(character.companions ?? []),
     riddenCompanionId: character.riddenCompanionId ?? null,
+    ...(character.companionBonuses?.length
+      ? { companionBonuses: structuredClone(character.companionBonuses) }
+      : {}),
     resources: {
       health: resources.health.current,
       ...(resources.energy ? { energy: resources.energy.current } : {}),
@@ -737,6 +742,7 @@ export const characterFromSave = (save: SaveV13): Character => {
     equipment: structuredClone(save.equipment ?? defaults.equipment),
     companions: structuredClone(save.companions ?? []),
     riddenCompanionId: save.riddenCompanionId ?? null,
+    companionBonuses: structuredClone(save.companionBonuses ?? []),
     resources: {
       ...defaults.resources,
       health: { current: resources?.health ?? 0, max: 0 },

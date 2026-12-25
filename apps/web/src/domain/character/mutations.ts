@@ -18,8 +18,11 @@ export {
 } from "@/domain/character/mutations/alchemy";
 export {
   addCompanion,
+  duplicateCompanion,
   removeCompanion,
+  removeCompanionBonus,
   rideCompanion,
+  saveCompanionBonus,
   updateCompanion,
 } from "@/domain/character/mutations/companions";
 export {

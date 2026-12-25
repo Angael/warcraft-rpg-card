@@ -9,8 +9,17 @@ import {
   resolveFormulas,
 } from "@/lib/formula";
 import { ruleNumber, tableRow } from "@/lib/handbookRules";
-import type { Companion, CompanionBlock } from "@/types/companions";
+import type {
+  Companion,
+  CompanionBlock,
+  CompanionBonus,
+} from "@/types/companions";
 import { CHARACTERISTICS } from "@/types/enums";
+import {
+  type AppliedBonuses,
+  applyCompanionBonuses,
+  bonusesFor,
+} from "./companionBonuses";
 import {
   type CatalogCreature,
   HEAVIEST_ARMORS,
@@ -111,24 +120,39 @@ export interface CompanionView {
   kindName: string;
   creature?: CatalogCreature;
   image?: string;
+  /** With the bonuses that are switched on. */
   block: CompanionBlock;
+  /** What each changed number was and what changed it. */
+  boosts: AppliedBonuses["boosts"];
   barding?: Barding;
   /** Unarmoured value and barding, rounded down like the character's; undefined when it has neither. */
   armor?: string;
 }
 
-export const companionView = (companion: Companion): CompanionView => {
+/** `bonuses`: all of the character's; left out, the block is the creature's own. */
+export const companionView = (
+  companion: Companion,
+  bonuses: readonly CompanionBonus[] = [],
+): CompanionView => {
   const creature = getCatalogCreature(companion.creatureId);
   const base = getCatalogCreature(companion.baseCreatureId);
   const catalogBlock =
     creature?.id === UNDEAD_MOUNT_ID
       ? undeadMountBlock(creature.block, base?.block)
       : creature?.block;
-  const block = companion.block ?? catalogBlock ?? EMPTY_BLOCK;
+  const { block, boosts } = applyCompanionBonuses(
+    companion.block ?? catalogBlock ?? EMPTY_BLOCK,
+    bonusesFor(companion, bonuses).filter(({ active }) => active),
+  );
   const barding = wearableBardings(block).find(
     ({ id }) => id === companion.armorId,
   );
   const ownArmor = block.stats.armor;
+  // The calculation starts from what it wears, not from bare skin.
+  if (barding && boosts.armor && /^\d+$/.test(boosts.armor.base))
+    boosts.armor.base = String(
+      Math.floor(Number(boosts.armor.base) + barding.armor),
+    );
   const ownName = companion.name.trim();
   // A bone mount says whose bones they are.
   const bones = creature?.id === UNDEAD_MOUNT_ID ? base?.name : undefined;
@@ -138,6 +162,7 @@ export const companionView = (companion: Companion): CompanionView => {
     ...(creature ? { creature } : {}),
     ...(creature?.image ? { image: creature.image } : {}),
     block,
+    boosts,
     ...(barding ? { barding } : {}),
     ...(barding && /^\d*$/.test(ownArmor ?? "")
       ? { armor: String(Math.floor(Number(ownArmor ?? 0) + barding.armor)) }

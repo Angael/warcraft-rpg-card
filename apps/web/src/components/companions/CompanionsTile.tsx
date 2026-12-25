@@ -61,6 +61,12 @@ const newCompanion = (
 export function CompanionsTile({ kind }: { kind: CompanionKind }) {
   const companions = useCharacterStore((state) => state.character.companions);
   const addCompanion = useCharacterStore((state) => state.addCompanion);
+  const bonuses = useCharacterStore(
+    (state) => state.character.companionBonuses,
+  );
+  const duplicateCompanion = useCharacterStore(
+    (state) => state.duplicateCompanion,
+  );
   const updateCompanion = useCharacterStore((state) => state.updateCompanion);
   const removeCompanion = useCharacterStore((state) => state.removeCompanion);
   const values = useFormulaValues();
@@ -109,14 +115,7 @@ export function CompanionsTile({ kind }: { kind: CompanionKind }) {
             key={companion.id}
             companion={companion}
             onEdit={() => setEdited({ companion, isNew: false })}
-            onDuplicate={() =>
-              addCompanion({
-                ...structuredClone(companion),
-                id: createId(),
-                health: null,
-                note: "",
-              })
-            }
+            onDuplicate={() => duplicateCompanion(companion.id)}
           />
         ))}
         {away.length ? (
@@ -126,8 +125,10 @@ export function CompanionsTile({ kind }: { kind: CompanionKind }) {
             </Text>
             <ul>
               {away.map((companion) => {
-                const { name, kindName, block, image } =
-                  companionView(companion);
+                const { name, kindName, block, image } = companionView(
+                  companion,
+                  bonuses,
+                );
                 const max = statNumber(block.stats.health, values);
                 return (
                   <li key={companion.id}>
