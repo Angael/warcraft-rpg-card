@@ -6,6 +6,7 @@
  * Use in: the Kampania page (ShownMaterials), the GM's notes, TableBoard. Keep out: opening them (callers: HandoutViewer or
  * navigation) and what a drop does (TableBoard).
  */
+import { lessMotion } from "@/lib/lessMotion";
 import { PlainButton, Tooltip, cx } from "@/ui";
 import { useDraggable } from "@dnd-kit/core";
 import type { CampaignNote } from "@wrpg/campaign";
@@ -17,7 +18,6 @@ import {
   useLayoutEffect,
   useRef,
 } from "react";
-import { lessMotion } from "../../components/rowMotion";
 import { plainText } from "../markdown/plainText";
 import { noteThumbUrl } from "../notesApi";
 import s from "./HandoutGallery.module.css";

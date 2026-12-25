@@ -1,15 +1,4 @@
 @layer ui {
-  .root {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  .label {
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--text-secondary);
-  }
   /* The wrapper is the visible field; the native select fills it transparently. */
   .wrap {
     --se-h: 2.5rem;

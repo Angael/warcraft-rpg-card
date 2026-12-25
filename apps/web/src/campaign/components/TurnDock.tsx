@@ -11,6 +11,7 @@
  * (packages/campaign).
  */
 import { HEALTH, combatResources } from "@/campaign/characterResources";
+import { useSubmit } from "@/lib/useSubmit";
 import type { Character } from "@/types/character";
 import { Button, PlainButton } from "@/ui";
 import {
@@ -196,15 +197,14 @@ export function TurnDockView({
   open: boolean;
   onToggle: () => void;
 }) {
-  const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const { sending, error, submit, reset } = useSubmit();
   const [openId, setOpenId] = useState<string | null>(null);
   const moreId = useId();
   const { combat, participants } = view.state;
   const turn = turnStateOf(view, me.id);
   const barRef = useDockSpace(Boolean(combat && turn));
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new turn is the trigger
-  useEffect(() => setFailed(false), [combat?.activeId]);
+  useEffect(reset, [combat?.activeId]);
   if (!combat || !turn) return null;
 
   const active = participants.find((p) => p.id === combat.activeId);
@@ -214,11 +214,8 @@ export function TurnDockView({
   ).length;
   const openCharacter = openId ? characters[openId]?.character : undefined;
 
-  const send = async (action: CampaignAction) => {
-    setSending(true);
-    setFailed(!(await onSend(action)));
-    setSending(false);
-  };
+  const send = (action: CampaignAction) =>
+    submit(() => onSend(action), "Nie udało się. Spróbuj ponownie.");
 
   let hint = `Runda ${turn.round}`;
   if (turn.wait === 1) hint += ", potem ty";
@@ -304,9 +301,9 @@ export function TurnDockView({
           <span className={s.toggle} aria-hidden>
             {open ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
           </span>
-          {failed ? (
+          {error ? (
             <span className={s.failed} role="alert">
-              Nie udało się. Spróbuj ponownie.
+              {error}
             </span>
           ) : null}
         </div>

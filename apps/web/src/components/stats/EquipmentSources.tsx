@@ -1,8 +1,9 @@
 /** Group active effects by their source for the characteristic and magic skill popovers. */
+import { signedOrZero } from "@/lib/signed";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import type { Characteristic } from "@/types/enums";
 import ed from "./statEditor.module.css";
-const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
+
 export function EquipmentSources({ stat }: { stat: Characteristic | "UM" }) {
   const { equipmentEffects } = useDerivedCharacter();
   const groups = new Map<string, string[]>();
@@ -15,14 +16,14 @@ export function EquipmentSources({ stat }: { stat: Characteristic | "UM" }) {
     )
       continue;
     total += amount;
-    groups.set(label, [...(groups.get(label) ?? []), signed(amount)]);
+    groups.set(label, [...(groups.get(label) ?? []), signedOrZero(amount)]);
   }
   return (
     <div className={ed.sources}>
       <div>
         <b>Ekwipunek</b>
         <b aria-label={`${stat} ekwipunek`} className={ed.fixed}>
-          {signed(total)}
+          {signedOrZero(total)}
         </b>
       </div>
       {[...groups].map(([name, amounts]) => (

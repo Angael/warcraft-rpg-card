@@ -6,14 +6,12 @@
  * Use in: GmBoard (changes of the order) and rowDrag (the row in the hand).
  * Keep out: where a row lands (boardOrder), pointers and keys (rowDrag), React.
  */
+import { lessMotion } from "@/lib/lessMotion";
 import s from "./GmBoard.module.css";
 
 const EASE = "cubic-bezier(0.2, 0.7, 0.3, 1)";
 const SLIDE = { duration: 220, easing: EASE };
 const FLY = { duration: 260, easing: EASE };
-
-export const lessMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export const rowsOf = (list: HTMLElement) =>
   Array.from(list.children).filter(

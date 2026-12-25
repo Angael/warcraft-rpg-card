@@ -32,7 +32,11 @@ import { HandoutViewer } from "@/campaign/notes/components/HandoutViewer";
 import { ShownMaterials } from "@/campaign/notes/components/ShownMaterials";
 import { TableBoard } from "@/campaign/notes/components/TableBoard";
 import { notePath } from "@/campaign/notes/noteActions";
-import { editNotes, useCampaignNotes } from "@/campaign/notes/notesStore";
+import {
+  editNotes,
+  shareNote,
+  useCampaignNotes,
+} from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
 import { usePlayerView } from "@/campaign/playerView";
@@ -363,12 +367,7 @@ function GmTable({
   onOpen: (id: string | null) => void;
 }) {
   const share = (note: CampaignNote, shared: boolean, drawing?: boolean) =>
-    editNotes(campaignId, {
-      type: "share",
-      id: note.id,
-      shared,
-      ...(drawing === undefined ? {} : { drawing }),
-    });
+    shareNote(campaignId, note.id, shared, drawing);
   return (
     <>
       <TableBoard

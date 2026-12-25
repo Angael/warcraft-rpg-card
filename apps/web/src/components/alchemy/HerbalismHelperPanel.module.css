@@ -33,12 +33,6 @@
   color: var(--ok);
 }
 
-.ingredientStockBar {
-  width: auto;
-  margin-right: -12px;
-  margin-left: -12px;
-}
-
 .ingredientGrid {
   display: grid;
   gap: 12px;
@@ -66,16 +60,6 @@
   align-items: baseline;
   gap: 6px;
   margin-right: auto;
-}
-
-.inlineCount {
-  font-size: 1.06rem;
-  color: #8c7b64;
-}
-
-.inlineCount[data-has="yes"] {
-  color: var(--ok);
-  font-weight: 800;
 }
 
 .inlinePuBadge {

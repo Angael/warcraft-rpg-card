@@ -23,6 +23,7 @@ import {
   dismissUpload,
   editNotes,
   retryUpload,
+  shareNote,
   useCampaignNotes,
 } from "@/campaign/notes/notesStore";
 import { useFileIntake } from "@/campaign/notes/useFileIntake";
@@ -144,12 +145,7 @@ export function GmNotes({
       open(added[0]);
   };
   const share = (note: CampaignNote, shared: boolean, drawing?: boolean) =>
-    editNotes(campaignId, {
-      type: "share",
-      id: note.id,
-      shared,
-      ...(drawing === undefined ? {} : { drawing }),
-    });
+    shareNote(campaignId, note.id, shared, drawing);
   /** A copy takes as much space as the files in it; the API refuses what does not fit, so it is said here first. */
   const duplicate = (note: CampaignNote) => {
     if (!notes) return;

@@ -150,7 +150,7 @@ function evalChain(
     return null;
   const num = roundDown(constant);
   const result = dice.length
-    ? `${dice.join(" + ")}${num ? (num > 0 ? ` + ${num}` : ` - ${-num}`) : ""}`
+    ? `${dice.join(" + ")}${num ? (num > 0 ? ` + ${num}` : ` − ${-num}`) : ""}`
     : String(num);
   return { type: "formula", text: raw.trim(), result, terms };
 }
@@ -194,7 +194,7 @@ function skillChanceSegment(
   return segment && { ...segment, text: value.trim() };
 }
 
-const signedNumber = (n: number) => (n < 0 ? ` - ${-n}` : ` + ${n}`);
+const signedNumber = (n: number) => (n < 0 ? ` − ${-n}` : ` + ${n}`);
 
 /**
  * The chance value with the bonuses added: the leading formula chain resolved when possible

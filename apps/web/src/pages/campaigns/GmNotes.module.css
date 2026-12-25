@@ -38,19 +38,6 @@
   padding-bottom: 24px;
 }
 
-.overview {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-}
-.sectionHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  margin-bottom: 12px;
-}
-
 .empty {
   display: flex;
   flex-direction: column;

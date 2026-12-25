@@ -6,6 +6,7 @@
  * edit) and the player's own time-passed picker.
  * Use in: renewalStore, OwnCampaignSync, localTime. Keep out: drawing (renewalScene) and React.
  */
+import { plural } from "@/lib/plural";
 import type { CampaignState, CustomField, Elapsed } from "@wrpg/campaign";
 import { customIdOf, startedTurn } from "@wrpg/campaign";
 
@@ -178,13 +179,6 @@ export const takeReasons = (
     .filter(({ at }) => now - at <= REASON_WAIT_MS)
     .map(({ reason }) => reason);
 
-const plural = (n: number, one: string, few: string, many: string) => {
-  const tens = n % 100;
-  const units = n % 10;
-  if (n === 1) return one;
-  return units >= 2 && units <= 4 && (tens < 12 || tens > 14) ? few : many;
-};
-
 /** "1 godz. 30 min", "2 doby", "10 min". */
 export const formatDuration = (minutes: number): string => {
   const days = Math.floor(minutes / (24 * 60));
@@ -260,7 +254,7 @@ export const renewalLabel = ({ reasons }: Renewal): string =>
 export const signedDelta = ({ from, to }: Pick<PoolChange, "from" | "to">) =>
   to > from ? `+${to - from}` : `−${from - to}`;
 
-const POOL_NAMES: Record<KnownPool, string> = {
+export const POOL_NAMES: Record<KnownPool, string> = {
   health: "Zdrowie",
   energy: "Energia",
   rage: "Gniew",

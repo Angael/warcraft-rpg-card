@@ -17,6 +17,8 @@ import {
   handbookSchoolOf,
 } from "@/domain/engine/handbookUnlocks";
 import type { ChanceBonus } from "@/lib/formula";
+import { plural } from "@/lib/plural";
+import { signed } from "@/lib/signed";
 import type {
   AbilityMechanics,
   AbilityMechanicsOp,
@@ -50,14 +52,6 @@ const RESOURCE_GENITIVE: Record<ResourceId, string> = {
 };
 
 const decimal = (n: number) => String(n).replace(".", ",");
-
-/** Polish count form: 1 → one, 2–4 (not 12–14) → few, else many. */
-const plural = (n: number, one: string, few: string, many: string) => {
-  if (!Number.isInteger(n)) return few;
-  if (n === 1) return one;
-  const tens = n % 100;
-  return n % 10 >= 2 && n % 10 <= 4 && (tens < 12 || tens > 14) ? few : many;
-};
 
 const UNIT_FORMS: Record<TimeUnit, [string, string, string]> = {
   turn: ["turę", "tury", "tur"],
@@ -120,8 +114,6 @@ const OP_FIELD: Record<AbilityMechanicsOp["op"], MechanicField> = {
   addRange: "range",
   setCastTime: "castTime",
 };
-
-const signed = (n: number) => (n >= 0 ? `+${n}` : String(n));
 
 /** An op in words, for the "not applied" warning only. */
 const opText = (op: AbilityMechanicsOp): string => {

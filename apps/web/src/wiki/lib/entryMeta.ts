@@ -5,7 +5,7 @@
  * Keep out: React and rendering.
  */
 import { getCatalogCreature } from "@/domain/companions/creatureCatalog";
-import { countLabel, plural } from "./kinds";
+import { countLabel, countOf } from "./kinds";
 import {
   type WikiIndex,
   type WikiSummary,
@@ -54,7 +54,7 @@ export function entryMetaLine(
       return [e.category, e.ingredientTeaser].filter(Boolean).join(" · ");
     case "table":
       return e.rowCount
-        ? `${plural(e.rowCount, ["wiersz", "wiersze", "wierszy"])} · ${e.columns?.join(", ")}`
+        ? `${countOf(e.rowCount, ["wiersz", "wiersze", "wierszy"])} · ${e.columns?.join(", ")}`
         : undefined;
     case "classPath":
     case "abilitySchool":

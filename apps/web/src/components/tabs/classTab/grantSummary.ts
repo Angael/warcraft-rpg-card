@@ -16,6 +16,7 @@ import {
   talentAlternativeFor,
 } from "@/domain/engine/handbookGrants";
 import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
+import { signed as withSign } from "@/lib/signed";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import {
   ARMOR_SLOT_LOCATIVE,
@@ -55,8 +56,8 @@ const POOL_LABEL: Record<GrantPointPool, string> = {
   alchemyRecipePu: "PU na receptury alchemiczne",
 };
 
-const signed = (amount: number) =>
-  `${amount >= 0 ? "+" : ""}${String(amount).replace(".", ",")}`;
+const signed = (amount: number) => withSign(amount).replace(".", ",");
+
 const DERIVED_STAT_LABEL: Record<DerivedStat, string> = {
   criticalChance: "% do trafienia krytycznego",
   courage: " Odwagi",

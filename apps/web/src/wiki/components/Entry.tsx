@@ -9,7 +9,7 @@
  */
 import { FormulaText } from "@/components/shared/FormulaText";
 import { getCatalogCreature } from "@/domain/companions/creatureCatalog";
-import { Badge, Table, type Tone } from "@/ui";
+import { Badge, Table, cx } from "@/ui";
 import {
   type HandbookEntry,
   type LabeledFields,
@@ -75,9 +75,6 @@ import {
 import type { WikiSummary } from "../lib/wikiSummary";
 import s from "./Entry.module.css";
 import { KindIcon, kindGroup } from "./KindMarker";
-
-const cx = (...names: Array<string | false | undefined>) =>
-  names.filter(Boolean).join(" ");
 
 export function EntryLink({
   id,
@@ -260,37 +257,6 @@ export function fieldsOf(e: HandbookEntry): LabeledFields | undefined {
   if (f) return f;
   if (e.kind === "creature" && e.stats) return e.stats;
   return undefined;
-}
-
-const KIND_COLOR: Partial<Record<HandbookEntry["kind"], Tone>> = {
-  ability: "info",
-  talent: "info",
-  pathOption: "info",
-  keyword: "warning",
-  rule: "warning",
-  skill: "success",
-  creature: "danger",
-  recipe: "magic",
-  ingredient: "magic",
-  item: "info",
-  race: "accent",
-  origin: "accent",
-  class: "accent",
-  classPath: "accent",
-  table: "neutral",
-};
-
-export function KindBadge({ entry }: { entry: HandbookEntry }) {
-  return (
-    <Badge
-      size="sm"
-      variant="light"
-      tone={KIND_COLOR[entry.kind] ?? "neutral"}
-      className={s.kindBadge}
-    >
-      {KIND_SINGULAR[entry.kind]}
-    </Badge>
-  );
 }
 
 const DICE = /\d+d\d+(?:\s*[+-]\s*\d+(?:\/\d+\s*[A-Z]{2,3})?)?/g;

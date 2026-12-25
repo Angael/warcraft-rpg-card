@@ -14,12 +14,12 @@ import {
   type CSSProperties,
   type InputHTMLAttributes,
   type ReactNode,
-  useId,
   useState,
 } from "react";
+import { Field } from "./Field";
 import s from "./NumberInput.module.css";
 import { IconButton } from "./Surface";
-import { type Tone, cx, toneVar } from "./styleProps";
+import { type Tone, toneVar } from "./styleProps";
 
 type NativeProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -67,8 +67,6 @@ export function NumberInput({
   onKeyDown,
   ...rest
 }: NumberInputProps) {
-  const autoId = useId();
-  const fieldId = id ?? autoId;
   const [draft, setDraft] = useState<string | null>(null);
 
   const emit = (next: number) => {
@@ -77,7 +75,7 @@ export function NumberInput({
     return limited;
   };
 
-  const input = (
+  const input = (fieldId?: string) => (
     <input
       {...rest}
       id={fieldId}
@@ -112,16 +110,11 @@ export function NumberInput({
     />
   );
 
-  if (variant === "inline") return input;
+  if (variant === "inline") return input(id);
   return (
-    <div className={cx(s.root, className)} style={style}>
-      {label ? (
-        <label className={s.label} htmlFor={fieldId}>
-          {label}
-        </label>
-      ) : null}
+    <Field id={id} label={label} className={className} style={style}>
       {input}
-    </div>
+    </Field>
   );
 }
 

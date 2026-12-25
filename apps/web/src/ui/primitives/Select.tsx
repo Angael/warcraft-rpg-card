@@ -9,8 +9,8 @@ import {
   type CSSProperties,
   type ReactNode,
   type SelectHTMLAttributes,
-  useId,
 } from "react";
+import { Field } from "./Field";
 import s from "./Select.module.css";
 import { cx } from "./styleProps";
 
@@ -54,8 +54,6 @@ export function Select({
   style,
   ...rest
 }: SelectProps) {
-  const autoId = useId();
-  const fieldId = id ?? autoId;
   // Ungrouped options stay in place; grouped ones gather under one <optgroup> at the group's first position.
   const segments: { group?: string; options: SelectOption[] }[] = [];
   const byGroup = new Map<string, SelectOption[]>();
@@ -78,37 +76,34 @@ export function Select({
     </option>
   );
   return (
-    <div className={cx(s.root, className)} style={style}>
-      {label ? (
-        <label className={s.label} htmlFor={fieldId}>
-          {label}
-        </label>
-      ) : null}
-      <div className={cx(s.wrap, s[`size-${size}`], active && s.active)}>
-        {leftSection ? (
-          <span className={s.prefix} aria-hidden>
-            {leftSection}
-          </span>
-        ) : null}
-        <select
-          {...rest}
-          id={fieldId}
-          value={value}
-          onChange={(e) => onChange(e.currentTarget.value)}
-          className={s.field}
-        >
-          {segments.map((seg) =>
-            seg.group ? (
-              <optgroup key={`g:${seg.group}`} label={seg.group}>
-                {seg.options.map(renderOption)}
-              </optgroup>
-            ) : (
-              renderOption(seg.options[0]!)
-            ),
-          )}
-        </select>
-        <ChevronDown size={14} className={s.chevron} aria-hidden />
-      </div>
-    </div>
+    <Field id={id} label={label} className={className} style={style}>
+      {(fieldId) => (
+        <div className={cx(s.wrap, s[`size-${size}`], active && s.active)}>
+          {leftSection ? (
+            <span className={s.prefix} aria-hidden>
+              {leftSection}
+            </span>
+          ) : null}
+          <select
+            {...rest}
+            id={fieldId}
+            value={value}
+            onChange={(e) => onChange(e.currentTarget.value)}
+            className={s.field}
+          >
+            {segments.map((seg) =>
+              seg.group ? (
+                <optgroup key={`g:${seg.group}`} label={seg.group}>
+                  {seg.options.map(renderOption)}
+                </optgroup>
+              ) : (
+                renderOption(seg.options[0]!)
+              ),
+            )}
+          </select>
+          <ChevronDown size={14} className={s.chevron} aria-hidden />
+        </div>
+      )}
+    </Field>
   );
 }

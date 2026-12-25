@@ -4,8 +4,8 @@
  * thing: whoever has played goes round to the end of the queue. That is here: out to the left, in from the right.
  * Use in: FightBar. Keep out: rows of the table (rowMotion), how a token looks (FightBar.module.css).
  */
+import { lessMotion } from "@/lib/lessMotion";
 import { type RefObject, useLayoutEffect, useRef } from "react";
-import { lessMotion } from "./rowMotion";
 
 const ROUND_TRIP = 620;
 /** Of the way round: gone on the left, about to come on the right. */

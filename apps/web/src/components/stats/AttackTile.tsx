@@ -15,6 +15,7 @@ import {
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { ruleList } from "@/lib/handbookRules";
+import { signedOrZero, withMinus } from "@/lib/signed";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
@@ -55,7 +56,7 @@ const TARGET_SIZE_MODIFIERS = ruleList("keyword:rozmiar").map(
       /(\d+) (mniej|więcej) szansy na trafienie/u.exec(text) ?? [];
     return {
       label: name.charAt(0) + name.slice(1).toLocaleLowerCase("pl"),
-      value: amount ? `${direction === "mniej" ? "-" : "+"}${amount}` : "0",
+      value: Number(amount ?? 0) * (direction === "mniej" ? -1 : 1),
     };
   },
 );
@@ -83,15 +84,17 @@ const withRiding = (
 
 const hitTooltip = (
   hit: WeaponHitCalculation,
-  extra?: { label: string; value: string },
+  extra?: { label: string; value: number },
 ): ReactNode => {
-  const rows = extra ? [...hit.breakdownParts, extra] : hit.breakdownParts;
-  const total = extra ? hit.totalChance + Number(extra.value) : hit.totalChance;
+  const rows = extra
+    ? [...hit.breakdownParts, { ...extra, value: signedOrZero(extra.value) }]
+    : hit.breakdownParts;
+  const total = extra ? hit.totalChance + extra.value : hit.totalChance;
   return (
     <Breakdown
       title="Szansa trafienia"
       rows={rows}
-      total={{ label: "Razem", value: `${total}%` }}
+      total={{ label: "Razem", value: `${withMinus(total)}%` }}
     />
   );
 };
@@ -241,7 +244,7 @@ export function AttackTile() {
                 },
                 {
                   label: "W zwarciu",
-                  value: "-20%",
+                  value: "−20%",
                   tooltip: GAME_TOOLTIPS.karaZaStrzalWZwarciu,
                 },
               ],
@@ -289,7 +292,7 @@ export function AttackTile() {
                   },
                   {
                     label: "W zwarciu",
-                    value: "-20",
+                    value: "−20",
                     tooltip: GAME_TOOLTIPS.karaZaStrzalWZwarciu,
                   },
                 ],
@@ -304,10 +307,10 @@ export function AttackTile() {
                     value: `${improvisedHitChance}%`,
                     tooltip: hitTooltip(meleeHit, {
                       label: "Improwizowana broń",
-                      value: "-10",
+                      value: -10,
                     }),
                   },
-                  { label: "Kara improw.", value: "-10 traf." },
+                  { label: "Kara improw.", value: "−10 traf." },
                 ],
               },
               {
@@ -399,7 +402,7 @@ export function AttackTile() {
                   layout="center"
                   size="sm"
                   label={modifier.label}
-                  value={modifier.value}
+                  value={signedOrZero(modifier.value)}
                 />
               ))}
             </div>

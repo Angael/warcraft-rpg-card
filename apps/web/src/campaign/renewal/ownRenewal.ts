@@ -16,6 +16,7 @@ import {
   renewalFacts,
 } from "@wrpg/campaign";
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
+import { POOL_NAMES } from "./renewal";
 
 /** What to ask for each rule of `RENEWAL_RULES` that asks. Which answer pays is the rule's `paidBy`. */
 export const RENEWAL_QUESTIONS: Record<string, string> = {
@@ -91,16 +92,7 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
   ) as RenewalFacts;
   const result: SheetRenewal = {
     facts,
-    names: {
-      health: "Zdrowie",
-      energy: "Energia",
-      rage: "Gniew",
-      stamina: "Kondycja",
-      triumph: "Triumf",
-      runicPower: "Moc Runiczna",
-      destinyPoints: "Przeznaczenie",
-      preparationPoints: "Przygotowanie",
-    },
+    names: POOL_NAMES,
   };
   cache.set(character, result);
   return result;

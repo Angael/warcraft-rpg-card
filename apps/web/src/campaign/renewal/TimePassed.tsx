@@ -6,6 +6,7 @@
  * resources (with localTime › passTimeOnSheet). `TimePassedForm` is the body alone, for stories.
  * Keep out: the rules of what renews (packages/campaign › timePassedValues) and the moment it shows (renewal*).
  */
+import { useSubmit } from "@/lib/useSubmit";
 import {
   Button,
   NumberInput,
@@ -188,15 +189,10 @@ function TimePassedBody({
   close: () => void;
   forParty?: boolean;
 }) {
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { sending, error, submit } = useSubmit();
   const pass = async (elapsed: Elapsed) => {
-    setSending(true);
-    setError(null);
-    const ok = await onPass(elapsed);
-    setSending(false);
-    if (ok) close();
-    else setError("Nie udało się. Spróbuj ponownie.");
+    if (await submit(() => onPass(elapsed), "Nie udało się. Spróbuj ponownie."))
+      close();
   };
   return (
     <Stack gap="sm">

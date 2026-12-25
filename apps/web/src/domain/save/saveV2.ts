@@ -783,12 +783,6 @@ export const characterFromSave = (save: SaveV13): Character => {
 export const refreshDerivedFields = (character: Character): Character =>
   characterFromSave(toSave(character));
 
-/** refreshDerivedFields for a v2 character; a v1-shaped one (v1 load path) is returned as is. */
-export const refreshIfV2 = (character: Character): Character =>
-  character.schemaVersion >= CHARACTER_SCHEMA_VERSION
-    ? refreshDerivedFields(character)
-    : character;
-
 const isSaveShape = (value: unknown, version: number) =>
   Boolean(value) &&
   typeof value === "object" &&

@@ -9,6 +9,7 @@ import {
   ruleText,
   statFormula,
 } from "@/lib/handbookRules";
+import type { Characteristic } from "@/types/enums";
 
 const MOVES = "keyword:ruch";
 const REACTIONS = "keyword:reakcja";
@@ -108,3 +109,15 @@ export const GAME_TOOLTIPS = {
   per: characteristic("PER"),
   cha: characteristic("CHA"),
 } as const;
+
+export const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
+  WS: GAME_TOOLTIPS.ws,
+  BS: GAME_TOOLTIPS.bs,
+  STR: GAME_TOOLTIPS.str,
+  AGY: GAME_TOOLTIPS.agy,
+  STA: GAME_TOOLTIPS.sta,
+  INT: GAME_TOOLTIPS.int,
+  SPT: GAME_TOOLTIPS.spt,
+  PER: GAME_TOOLTIPS.per,
+  CHA: GAME_TOOLTIPS.cha,
+};

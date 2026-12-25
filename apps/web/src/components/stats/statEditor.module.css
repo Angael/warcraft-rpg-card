@@ -34,10 +34,6 @@
   font-variant-numeric: tabular-nums;
   color: var(--tone-success);
 }
-.rule {
-  margin-top: 10px;
-  white-space: pre-line;
-}
 .sources {
   display: grid;
   gap: 4px;

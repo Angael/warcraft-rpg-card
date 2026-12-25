@@ -4,6 +4,7 @@
  * Use in: StatusPopover (quick picks and their filter), StatusMark and FightPanel.
  * Keep out: counting turns (packages/campaign).
  */
+import { plural } from "@/lib/plural";
 import type { CampaignStatus, StatusTone } from "@wrpg/campaign";
 import { HANDBOOK_ENTRIES, stripLinks } from "@wrpg/handbook";
 
@@ -90,13 +91,8 @@ export const statusRule = (status: Pick<CampaignStatus, "keywordId">) => {
 };
 
 /** 1 tura, 2 tury, 5 tur, 12 tur, 22 tury. */
-export const turnsLabel = (turns: number) => {
-  const tens = turns % 100;
-  if (turns === 1) return "1 tura";
-  return turns % 10 >= 2 && turns % 10 <= 4 && (tens < 12 || tens > 14)
-    ? `${turns} tury`
-    : `${turns} tur`;
-};
+export const turnsLabel = (turns: number) =>
+  `${turns} ${plural(turns, "tura", "tury", "tur")}`;
 
 /**
  * How far a timed status has gone: "0/2 tur" when given, "1/2 tur" after the holder's turn, so the GM sees

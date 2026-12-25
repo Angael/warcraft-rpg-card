@@ -1,3 +1,4 @@
+import { POOL_NAMES } from "@/campaign/renewal/renewal";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import {
   type GmBonusResource,
@@ -95,16 +96,6 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
       : [];
   });
 
-  const labels: Record<GmBonusResource, string> = {
-    health: "Zdrowie",
-    energy: "Energia",
-    rage: "Gniew",
-    stamina: "Kondycja",
-    triumph: "Triumf",
-    runicPower: "Moc Runiczna",
-    destinyPoints: "Przeznaczenie",
-  };
-
   const save = () => {
     replaceCharacter({
       ...edited,
@@ -132,7 +123,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
         {rows.map(({ resource, rulesMax, max }) => (
           <div key={resource} className={classes.row}>
             <div>
-              <Text weight="semibold">{labels[resource]}</Text>
+              <Text weight="semibold">{POOL_NAMES[resource]}</Text>
               <Text size="xs" color="muted">
                 Z zasad: {rulesMax}
               </Text>
@@ -141,7 +132,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
               type="number"
               step={1}
               placeholder="0"
-              aria-label={`Bonus od MG: ${labels[resource]}`}
+              aria-label={`Bonus od MG: ${POOL_NAMES[resource]}`}
               value={bonuses[resource]}
               onChange={(event) => {
                 const { value } = event.target;
