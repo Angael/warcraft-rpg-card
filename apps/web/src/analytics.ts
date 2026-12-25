@@ -40,4 +40,10 @@ export const analytics = createAnalytics<Events>({
   beforeSend: (payload) => ({ ...payload, path: scrubPath(payload.path) }),
   // Error messages may quote save text (malformed or hand-edited saves).
   errors: { beforeSendError: scrubErrorInfo },
+  // "Zgłoś problem" in the app menu. The app is in Polish and light only, whatever the browser prefers.
+  feedback: {
+    contactEmail: "krzysztofwidacki@gmail.com",
+    lang: "pl",
+    theme: "light",
+  },
 });
