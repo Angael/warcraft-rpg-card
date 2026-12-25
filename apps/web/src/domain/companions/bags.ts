@@ -6,7 +6,7 @@
  */
 import { gearLoad } from "@/domain/character/gear";
 import type { FormulaValues } from "@/lib/formula";
-import type { Companion, CompanionBonus } from "@/types/companions";
+import type { Companion } from "@/types/companions";
 import type { GearItem } from "@/types/schemas";
 import { companionView, statNumber } from "./companionStats";
 
@@ -29,10 +29,9 @@ export const companionBags = (
   companions: readonly Companion[],
   gear: readonly GearItem[],
   values: FormulaValues | null,
-  bonuses: readonly CompanionBonus[] = [],
 ): Bag[] =>
   companions.flatMap((companion): Bag[] => {
-    const { name, block } = companionView(companion, bonuses);
+    const { name, block } = companionView(companion);
     const capacity = statNumber(block.stats.capacity, values);
     const items = gear.filter(({ carriedBy }) => carriedBy === companion.id);
     const along = companion.active && capacity !== null;

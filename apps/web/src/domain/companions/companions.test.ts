@@ -90,12 +90,12 @@ describe("a companion's stats", () => {
   it("wears barding only up to the heaviest it can carry, rounded down", () => {
     const horse = { creatureId: "creature:wierzchowiec_bojowy_duzy" };
     expect(
-      companionView(companion({ ...horse, armorId: "item:zbroja_lekka" }))
-        .armor,
+      companionView(companion({ ...horse, armorId: "item:zbroja_lekka" })).block
+        .stats.armor,
     ).toBe("3");
     expect(
       companionView(companion({ ...horse, armorId: "item:zbroja_plytowa" }))
-        .armor,
+        .block.stats.armor,
     ).toBeUndefined();
   });
 

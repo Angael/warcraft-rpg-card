@@ -2,9 +2,8 @@
  * Changes to the character's mounts and summoned creatures. Used by the character store.
  * Keep out: stat blocks and rules (domain/companions).
  */
-import { createId } from "@/lib/createId";
 import type { Character } from "@/types/character";
-import type { Companion, CompanionBonus } from "@/types/companions";
+import type { Companion } from "@/types/companions";
 import { produce } from "immer";
 
 export const addCompanion = (
@@ -29,59 +28,11 @@ export const updateCompanion = (
       draft.riddenCompanionId = null;
   });
 
-/** Another one like it: healthy, without notes, with the same bonuses of its own. */
-export const duplicateCompanion = (
-  character: Character,
-  id: string,
-): Character =>
-  produce(character, (draft) => {
-    const companion = character.companions.find((entry) => entry.id === id);
-    if (!companion) return;
-    const copyId = createId();
-    draft.companions.push({
-      ...structuredClone(companion),
-      id: copyId,
-      health: null,
-      note: "",
-    });
-    for (const bonus of character.companionBonuses)
-      if ("companionId" in bonus.scope && bonus.scope.companionId === id)
-        draft.companionBonuses.push({
-          ...structuredClone(bonus),
-          id: createId(),
-          scope: { companionId: copyId },
-        });
-  });
-
-/** Adds a bonus, or replaces the one with its id. */
-export const saveCompanionBonus = (
-  character: Character,
-  bonus: CompanionBonus,
-): Character =>
-  produce(character, (draft) => {
-    const at = draft.companionBonuses.findIndex(({ id }) => id === bonus.id);
-    if (at < 0) draft.companionBonuses.push(bonus);
-    else draft.companionBonuses[at] = bonus;
-  });
-
-export const removeCompanionBonus = (
-  character: Character,
-  id: string,
-): Character =>
-  produce(character, (draft) => {
-    draft.companionBonuses = draft.companionBonuses.filter(
-      (bonus) => bonus.id !== id,
-    );
-  });
-
-/** What it carried goes back to the backpack; its own bonuses go with it. */
+/** What it carried goes back to the backpack. */
 export const removeCompanion = (character: Character, id: string): Character =>
   produce(character, (draft) => {
     draft.companions = draft.companions.filter((entry) => entry.id !== id);
     if (draft.riddenCompanionId === id) draft.riddenCompanionId = null;
-    draft.companionBonuses = draft.companionBonuses.filter(
-      ({ scope }) => !("companionId" in scope && scope.companionId === id),
-    );
     for (const item of draft.gear)
       if (item.carriedBy === id) item.carriedBy = undefined;
   });

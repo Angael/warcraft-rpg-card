@@ -8,7 +8,7 @@ import type {
   ClassCreationChoices,
   RaceCreationChoices,
 } from "@/types/classProgression";
-import type { Companion, CompanionBonus } from "@/types/companions";
+import type { Companion } from "@/types/companions";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
 import {
@@ -154,8 +154,6 @@ export interface Character {
   companions: Companion[];
   /** The companion the character sits on. */
   riddenCompanionId: string | null;
-  /** The player's own bonuses to companions. */
-  companionBonuses: CompanionBonus[];
 
   // Skills & talents
   skills: SkillsByKey;
@@ -316,7 +314,6 @@ export const createDefaultCharacter = (): Character => ({
 
   companions: [],
   riddenCompanionId: null,
-  companionBonuses: [],
 
   skills: createDefaultSkillsByKey(),
   skillChanceBonusesByKey: {},

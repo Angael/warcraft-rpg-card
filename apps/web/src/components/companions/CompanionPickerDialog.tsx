@@ -25,7 +25,7 @@ import {
 } from "@/ui";
 import { PencilRuler, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { CompanionPortrait } from "./CompanionCard";
+import { CompanionPortrait } from "./CompanionDetails";
 import s from "./CompanionPickerDialog.module.css";
 
 const ALL = "";

@@ -1,9 +1,10 @@
 /**
- * Edits a companion: its own name, the mount a bone mount was raised from and, for the player's own or
- * changed creature, the whole stat block. A handbook creature keeps the handbook's numbers until the player
- * asks to change them. Used by CompanionsTile; nothing is saved before „Zapisz”.
+ * Edits a companion's stat block, and names a new one. A handbook creature keeps the handbook's numbers until the
+ * player changes one. Passing changes ("+5") belong to CompanionModificationsDialog, the name to the card.
+ * Used by CompanionsTile; nothing is saved before „Zapisz”.
  */
 import {
+  companionBlock,
   companionView,
   createCompanionBlock,
 } from "@/domain/companions/companionStats";
@@ -229,12 +230,31 @@ export function CompanionEditorDialog({
   onClose: () => void;
   onSave: (companion: Companion) => void;
 }) {
-  const [draft, setDraft] = useState(companion);
-  const change = (next: Partial<Companion>) => setDraft({ ...draft, ...next });
-  const creature = getCatalogCreature(draft.creatureId);
-  const isMount = draft.kind === "mount";
+  const creature = getCatalogCreature(companion.creatureId);
   const undead = creature?.id === UNDEAD_MOUNT_ID;
   const own = !creature;
+  const [draft, setDraft] = useState<Companion>(() =>
+    // A bone mount first says whose bones they are: its numbers depend on it.
+    isNew || undead
+      ? companion
+      : { ...companion, block: structuredClone(companionBlock(companion)) },
+  );
+  const change = (next: Partial<Companion>) => setDraft({ ...draft, ...next });
+  const isMount = draft.kind === "mount";
+
+  const save = () => {
+    const block = tidyBlock(draft.block ?? createCompanionBlock());
+    const handbook = tidyBlock(companionBlock({ ...draft, block: undefined }));
+    onSave({
+      ...draft,
+      name: draft.name.trim(),
+      block:
+        own ||
+        (draft.block && JSON.stringify(block) !== JSON.stringify(handbook))
+          ? block
+          : undefined,
+    });
+  };
 
   return (
     <Dialog
@@ -246,17 +266,31 @@ export function CompanionEditorDialog({
           ? isMount
             ? "Własny wierzchowiec"
             : "Własna istota"
-          : `Edytuj: ${companionView(companion).name}`
+          : isNew
+            ? companionView(companion).name
+            : `Statystyki: ${companionView(companion).name}`
+      }
+      footer={
+        <>
+          <Button variant="default" onClick={onClose}>
+            Anuluj
+          </Button>
+          <Button onClick={save}>Zapisz</Button>
+        </>
       }
     >
       <Stack gap="md">
-        <TextInput
-          label="Imię"
-          placeholder={creature?.name ?? (isMount ? "Np. Widmo" : "Np. Zgryz")}
-          autoFocus
-          value={draft.name}
-          onChange={(event) => change({ name: event.currentTarget.value })}
-        />
+        {isNew ? (
+          <TextInput
+            label="Imię"
+            placeholder={
+              creature?.name ?? (isMount ? "Np. Widmo" : "Np. Zgryz")
+            }
+            autoFocus
+            value={draft.name}
+            onChange={(event) => change({ name: event.currentTarget.value })}
+          />
+        ) : null}
         {undead && !draft.block ? (
           <Select
             label="Czym był za życia"
@@ -296,31 +330,12 @@ export function CompanionEditorDialog({
             style={{ alignSelf: "flex-start" }}
             leftSection={<PencilRuler size={15} />}
             onClick={() =>
-              change({ block: structuredClone(companionView(draft).block) })
+              change({ block: structuredClone(companionBlock(draft)) })
             }
           >
             Zmień statystyki
           </Button>
         )}
-        <Group justify="flex-end" gap="xs">
-          <Button variant="default" onClick={onClose}>
-            Anuluj
-          </Button>
-          <Button
-            onClick={() =>
-              onSave({
-                ...draft,
-                name: draft.name.trim(),
-                block:
-                  own || draft.block
-                    ? tidyBlock(draft.block ?? createCompanionBlock())
-                    : undefined,
-              })
-            }
-          >
-            Zapisz
-          </Button>
-        </Group>
       </Stack>
     </Dialog>
   );

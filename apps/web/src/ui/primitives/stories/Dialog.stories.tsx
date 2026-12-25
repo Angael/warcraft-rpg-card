@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Button, Dialog, Stack, Text } from "../index";
 
 const meta = {
@@ -15,7 +15,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function Demo({ lines, size }: { lines: number; size?: "sm" | "md" | "lg" }) {
+function Demo({
+  lines,
+  size,
+  footer,
+}: { lines: number; size?: "sm" | "md" | "lg"; footer?: ReactNode }) {
   const [opened, setOpened] = useState(true);
   return (
     <>
@@ -25,6 +29,7 @@ function Demo({ lines, size }: { lines: number; size?: "sm" | "md" | "lg" }) {
         onClose={() => setOpened(false)}
         title="Rozliczenie PU"
         size={size}
+        footer={footer}
       >
         <Stack gap={8}>
           {Array.from({ length: lines }, (_, i) => (
@@ -41,3 +46,7 @@ function Demo({ lines, size }: { lines: number; size?: "sm" | "md" | "lg" }) {
 export const Short: Story = { render: () => <Demo lines={4} /> };
 export const Large: Story = { render: () => <Demo lines={8} size="lg" /> };
 export const Scrolling: Story = { render: () => <Demo lines={80} /> };
+/** The actions stay in view while the content scrolls. */
+export const WithFooter: Story = {
+  render: () => <Demo lines={80} footer={<Button>Zapisz</Button>} />,
+};

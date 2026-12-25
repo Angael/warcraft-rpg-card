@@ -20,20 +20,14 @@ export interface RiddenMount {
 export function riddenMount({
   companions,
   riddenCompanionId,
-  companionBonuses,
 }: Character): RiddenMount | null {
   const companion = companions.find(({ id }) => id === riddenCompanionId);
-  return companion
-    ? { companion, view: companionView(companion, companionBonuses) }
-    : null;
+  return companion ? { companion, view: companionView(companion) } : null;
 }
 
 export function useBags(): Bag[] {
   const companions = useCharacterStore((state) => state.character.companions);
-  const bonuses = useCharacterStore(
-    (state) => state.character.companionBonuses,
-  );
   const gear = useCharacterStore((state) => state.character.gear);
   const values = useFormulaValues();
-  return companionBags(companions, gear, values, bonuses);
+  return companionBags(companions, gear, values);
 }

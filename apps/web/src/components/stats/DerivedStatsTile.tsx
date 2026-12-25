@@ -11,7 +11,7 @@ import {
  * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
  * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
  */
-import { boostTerms } from "@/domain/companions/companionBonuses";
+import { boostTerms } from "@/domain/companions/companionModifications";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -49,6 +49,7 @@ export function DerivedStats({ character }: { character: Character }) {
   ): StatLine => {
     if (!ridden) return { label, value: own, unit: "j", breakdown, hint };
     const value = ridden.view.block.stats[stat];
+    const boost = ridden.view.boosts[stat];
     return {
       label,
       value: value ?? "–",
@@ -59,7 +60,7 @@ export function DerivedStats({ character }: { character: Character }) {
         result: value ?? "–",
         terms: [
           { kind: "raw", sign: 1, text: ridden.view.name },
-          ...boostTerms(ridden.view.boosts[stat]),
+          ...(boost ? boostTerms(boost) : []),
         ],
       },
       hint: `${hint}\nPieszo: ${own} j.`,

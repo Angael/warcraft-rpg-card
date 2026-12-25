@@ -1,3 +1,4 @@
+import { STORY_COMPANIONS } from "@/components/companions/companionFixture";
 import { createMockCharacter } from "@/storybook/mockCharacter";
 import { bothPools } from "@/test/bothPools";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -111,6 +112,19 @@ export const BeforeCombat: Story = {
     rolling: true,
     participant: { ...MOCK_CHARACTER_PARTICIPANT, initiative: null },
   },
+};
+/** A mount and two summoned creatures; the one in the stable is left out. */
+export const GmWithCompanions: Story = {
+  args: {
+    character: {
+      ...createMockCharacter(),
+      companions: STORY_COMPANIONS,
+      riddenCompanionId: "horse",
+    },
+  },
+};
+export const PlayerWithCompanions: Story = {
+  args: { ...GmWithCompanions.args, isGm: false },
 };
 export const SeenByPlayer: Story = { args: { isGm: false } };
 export const OwnTurn: Story = {

@@ -1,7 +1,7 @@
 /** Dalinar with a ridden horse, a stabled one and two summoned creatures. Stories only. */
 import { gearFromText } from "@/domain/character/gear";
 import { loadDalinar } from "@/storybook/CharacterFixture";
-import type { Companion, CompanionBonus } from "@/types/companions";
+import type { Companion } from "@/types/companions";
 
 const companion = (
   id: string,
@@ -24,6 +24,10 @@ export const STORY_COMPANIONS: Companion[] = [
     health: 9,
     armorId: "item:zbroja_lekka",
     note: "Boi się ognia.",
+    modifications: {
+      changes: { courage: "+10", armor: "+1", run: "15" },
+      text: "",
+    },
   }),
   companion("bones", "mount", {
     creatureId: "creature:kosciany_wierzchowiec",
@@ -33,46 +37,21 @@ export const STORY_COMPANIONS: Companion[] = [
   companion("pet", "summon", {
     creatureId: "creature:ofensywny_przywolany",
     name: "Zgryz",
+    modifications: {
+      changes: {
+        attackChance: "+5",
+        attackDamage: "+1d4",
+        health: "40",
+        STR: "+10",
+        dodge: "-10",
+      },
+      text: "+1 Odporności na Magię od Wiedźmy",
+    },
   }),
   companion("air", "summon", {
     creatureId: "creature:zywiolak_powietrza_przywolany",
     health: 4,
   }),
-];
-
-export const STORY_BONUSES: CompanionBonus[] = [
-  {
-    id: "witch",
-    name: "Wiedźma",
-    active: true,
-    scope: { kind: "summon" },
-    changes: { attackChance: "+5", attackDamage: "+1" },
-    text: "+1 Odporności na Magię",
-  },
-  {
-    id: "rage",
-    name: "Dziki szał",
-    active: true,
-    scope: { companionId: "pet" },
-    changes: { health: "+4", STR: "+10", dodge: "-10", attackDamage: "+1d4" },
-    text: "",
-  },
-  {
-    id: "tailwind",
-    name: "Pomyślny wiatr",
-    active: false,
-    scope: { companionId: "air" },
-    changes: { move: "+1", charge: "+1", run: "+1" },
-    text: "",
-  },
-  {
-    id: "training",
-    name: "Tresura",
-    active: true,
-    scope: { companionId: "horse" },
-    changes: { courage: "+10", armor: "+1", run: "+2" },
-    text: "",
-  },
 ];
 
 export const loadRider = async () => {
@@ -90,7 +69,6 @@ export const loadRider = async () => {
       ],
       companions: STORY_COMPANIONS,
       riddenCompanionId: "horse",
-      companionBonuses: STORY_BONUSES,
     },
   };
 };

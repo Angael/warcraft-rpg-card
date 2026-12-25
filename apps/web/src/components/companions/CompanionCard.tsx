@@ -5,19 +5,14 @@
  */
 import { BagLoad } from "@/components/equipment/BagLoad";
 import { PackDialog } from "@/components/equipment/PackDialog";
-import {
-  FormulaBreakdown,
-  FormulaText,
-  useFormulaValues,
-} from "@/components/shared/FormulaText";
+import { FormulaText, useFormulaValues } from "@/components/shared/FormulaText";
 import type { Bag } from "@/domain/companions/bags";
-import { type Boost, boostTotal } from "@/domain/companions/companionBonuses";
+import { describeModifications } from "@/domain/companions/companionModifications";
 import {
   type CompanionView,
+  companionHealth,
   companionView,
-  raisedStat,
-  statNumber,
-  statSegments,
+  savedHealth,
   wearableBardings,
 } from "@/domain/companions/companionStats";
 import { riderSizeRank, sizeRank } from "@/domain/companions/creatureCatalog";
@@ -29,8 +24,8 @@ import {
 import { ruleName, ruleText } from "@/lib/handbookRules";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
-import type { Companion, CompanionStatKey } from "@/types/companions";
-import { CHARACTERISTICS, type Size } from "@/types/enums";
+import type { Companion } from "@/types/companions";
+import type { Size } from "@/types/enums";
 import {
   Button,
   Card,
@@ -43,6 +38,7 @@ import {
   PlainButton,
   Popover,
   Text,
+  TextInput,
   TextPad,
   Title,
   Tooltip,
@@ -50,7 +46,6 @@ import {
 import { entryHref } from "@/wiki/lib/kinds";
 import {
   BookOpen,
-  ChevronDown,
   Copy,
   Ellipsis,
   Heart,
@@ -59,68 +54,21 @@ import {
   PawPrint,
   Pencil,
   Shield,
+  SlidersHorizontal,
   Trash2,
 } from "lucide-react";
-import { Fragment, type ReactNode, useId, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Boosted, BoostedValue, useBoostSegment } from "./BoostedValue";
-import { CompanionBonuses } from "./CompanionBonuses";
+import { BoostedValue, isLowered } from "./BoostedValue";
 import s from "./CompanionCard.module.css";
+import {
+  CompanionDetails,
+  CompanionPortrait,
+  kindLine,
+} from "./CompanionDetails";
+import details from "./CompanionDetails.module.css";
+import { CompanionModificationsDialog } from "./CompanionModificationsDialog";
 import { useBags } from "./useCompanions";
-
-/** Portrait, or a paw for a creature of the player's own. */
-export function CompanionPortrait({
-  image,
-  className,
-}: { image?: string; className?: string }) {
-  return (
-    <span className={[s.portrait, className].filter(Boolean).join(" ")}>
-      {image ? (
-        <img src={image} alt="" loading="lazy" />
-      ) : (
-        <PawPrint size={22} aria-hidden />
-      )}
-    </span>
-  );
-}
-
-const kindLine = ({ kindName, block, creature }: CompanionView) =>
-  [
-    kindName,
-    creature?.mount?.role ?? (block.type || creature?.group),
-    block.size && `rozmiar: ${block.size.toLocaleLowerCase("pl")}`,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-
-const REACTIONS: readonly [
-  Exclude<CompanionStatKey, "attack" | "heaviestArmor">,
-  string,
-][] = [
-  ["dodge", "Unik"],
-  ["parry", "Parada"],
-  ["endurance", "Wytrzymałość"],
-  ["focus", "Koncentracja"],
-  ["perception", "Spostrzegawczość"],
-  ["stealth", "Ukrycie"],
-];
-
-/** Label and value lines, like a ledger; absent values are left out. */
-function Figures({
-  items,
-  className,
-}: { items: readonly [string, ReactNode][]; className?: string }) {
-  return (
-    <dl className={[s.figures, className].filter(Boolean).join(" ")}>
-      {items.map(([label, value]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
 
 /** What the player must know in the saddle, and why they may not be able to ride at all. */
 function RidingNotes({
@@ -221,20 +169,21 @@ function ArmorFigure({
 }: { companion: Companion; view: CompanionView }) {
   const updateCompanion = useCharacterStore((state) => state.updateCompanion);
   const bardings = wearableBardings(view.block);
+  const { armor = "0" } = view.block.stats;
   const boost = view.boosts.armor;
-  const value = view.armor ? <FormulaText text={view.armor} standalone /> : "0";
+  const value = <FormulaText text={armor} standalone />;
   return (
     <Popover
       title="Zbroja wierzchowca"
       trigger={
         <PlainButton
           className={s.edited}
-          aria-label={`Zbroja: ${view.barding?.label ?? "brak"}, pancerz ${view.armor ?? 0}`}
+          aria-label={`Zbroja: ${view.barding?.label ?? "brak"}, pancerz ${armor}`}
         >
           {boost ? (
             <span
-              className={s.boosted}
-              data-down={boostTotal(boost) < 0 || undefined}
+              className={details.boosted}
+              data-down={isLowered(armor, boost, null) || undefined}
             >
               {value}
             </span>
@@ -312,6 +261,40 @@ export interface CompanionCardProps {
   onDuplicate?: () => void;
 }
 
+/** The name, with its editor beside it; empty goes back to the handbook's. */
+function NameEditor({
+  companion,
+  view,
+}: { companion: Companion; view: CompanionView }) {
+  const updateCompanion = useCharacterStore((state) => state.updateCompanion);
+  return (
+    <Popover
+      title="Imię"
+      focusField
+      trigger={
+        <PlainButton className={s.name} aria-label={`Zmień imię: ${view.name}`}>
+          <Title order={4}>{view.name}</Title>
+          <Pencil size={13} aria-hidden />
+        </PlainButton>
+      }
+    >
+      {(close) => (
+        <TextInput
+          aria-label="Imię"
+          placeholder={view.creature?.name ?? "Np. Zgryz"}
+          value={companion.name}
+          onChange={(event) =>
+            updateCompanion(companion.id, { name: event.currentTarget.value })
+          }
+          onKeyDown={(event) => {
+            if (event.key === "Enter") close();
+          }}
+        />
+      )}
+    </Popover>
+  );
+}
+
 export function CompanionCard({
   companion,
   battle = false,
@@ -328,97 +311,15 @@ export function CompanionCard({
   const values = useFormulaValues();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [open, setOpen] = useState(false);
-  const abilitiesId = useId();
-
+  const [modifying, setModifying] = useState(false);
   const bag = useBags().find(({ companionId }) => companionId === companion.id);
-  const bonuses = useCharacterStore(
-    (state) => state.character.companionBonuses,
-  );
-  const view = companionView(companion, bonuses);
-  const { block, boosts, name } = view;
-  const boostSegment = useBoostSegment();
-  const { stats } = block;
+
+  const { modifications } = companion;
+  const view = companionView(companion);
+  const { block, name } = view;
   const isMount = companion.kind === "mount";
-  const maxHealth = statNumber(stats.health, values);
-  const boosted = (value: string, boost: Boost | undefined) => (
-    <BoostedValue value={value} boost={boost} />
-  );
-  /** Riding is one more part of a number that already has bonuses. */
-  const inSaddle = (boost: Boost | undefined, amount: number) =>
-    boost && ridden && amount
-      ? {
-          ...boost,
-          parts: [...boost.parts, { label: "W siodle", amount: `+${amount}` }],
-        }
-      : boost;
-  /** Both kinds of bonuses to the attack by their source. */
-  const attackBoosts = [
-    ...(boosts.attackDamage?.parts ?? []).map(
-      ({ label, amount }) => `${label}: obrażenia ${amount}`,
-    ),
-    ...(boosts.attackChance?.parts ?? []).map(
-      ({ label, amount }) => `${label}: szansa ${amount}`,
-    ),
-  ].map((line) => line.replace(/ -(?=\d)/, " −"));
-  const attackBase = (boosts.attackDamage ?? boosts.attackChance)?.base;
-  const courage = raisedStat(
-    stats.courage,
-    ridden ? riding.mountCourage : 0,
-    values,
-  );
-  const stamina = raisedStat(
-    stats.stamina,
-    ridden ? riding.mountStamina : 0,
-    values,
-  );
-
-  const facts: [string, ReactNode][] = [];
-  if (stats.move)
-    facts.push([
-      stats.run || stats.charge ? "Ruch / szarża / bieg" : "Ruch",
-      [stats.move, stats.charge, stats.run]
-        .slice(0, stats.run ? 3 : stats.charge ? 2 : 1)
-        .map((value, index) => {
-          const key = (["move", "charge", "run"] as const)[index]!;
-          return (
-            <Fragment key={key}>
-              {index ? " / " : null}
-              {value ? boosted(value, boosts[key]) : "–"}
-            </Fragment>
-          );
-        }),
-    ]);
-  if (!battle && isMount && wearableBardings(block).length)
-    facts.push([
-      "Pancerz",
-      <ArmorFigure key="armor" companion={companion} view={view} />,
-    ]);
-  else if (view.armor)
-    facts.push(["Pancerz", boosted(view.armor, boosts.armor)]);
-  if (courage)
-    facts.push([
-      "Odwaga",
-      boosted(courage, inSaddle(boosts.courage, riding.mountCourage)),
-    ]);
-  if (stats.reactions)
-    facts.push(["Reakcje", boosted(stats.reactions, boosts.reactions)]);
-  if (stamina)
-    facts.push([
-      "Kondycja",
-      boosted(stamina, inSaddle(boosts.stamina, riding.mountStamina)),
-    ]);
-
-  const reactions = REACTIONS.flatMap(([key, label]): [string, ReactNode][] => {
-    const value = stats[key];
-    return value ? [[label, boosted(value, boosts[key])]] : [];
-  });
-  const characteristics = CHARACTERISTICS.flatMap(
-    (stat): [string, ReactNode][] => {
-      const value = block.characteristics[stat];
-      return value ? [[stat, boosted(value, boosts[stat])]] : [];
-    },
-  );
+  const health = companionHealth(companion, view, values);
+  const healthBoost = view.boosts.health;
 
   return (
     <Card
@@ -432,7 +333,11 @@ export function CompanionCard({
       <header className={s.header}>
         <CompanionPortrait image={view.image} />
         <div className={s.heading}>
-          <Title order={4}>{name}</Title>
+          {battle ? (
+            <Title order={4}>{name}</Title>
+          ) : (
+            <NameEditor companion={companion} view={view} />
+          )}
           <Text size="xs" color="muted">
             {kindLine(view)}
           </Text>
@@ -455,172 +360,137 @@ export function CompanionCard({
             Odwołaj
           </Button>
         )}
-        {battle ? null : (
-          <Menu
-            opened={menuOpen}
-            onChange={setMenuOpen}
-            placement="bottom-end"
-            trigger={
-              <IconButton tooltip={null} aria-label={`Więcej: ${name}`}>
-                <Ellipsis size={18} />
-              </IconButton>
-            }
+        <Menu
+          opened={menuOpen}
+          onChange={setMenuOpen}
+          placement="bottom-end"
+          trigger={
+            <IconButton tooltip={null} aria-label={`Więcej: ${name}`}>
+              <Ellipsis size={18} />
+            </IconButton>
+          }
+        >
+          <MenuItem
+            leftSection={<SlidersHorizontal size={15} />}
+            onSelect={() => setModifying(true)}
           >
-            <MenuItem
-              leftSection={<Pencil size={15} />}
-              onSelect={() => onEdit?.()}
-            >
-              Edytuj
-            </MenuItem>
-            <MenuItem
-              leftSection={<Copy size={15} />}
-              onSelect={() => onDuplicate?.()}
-            >
-              Dodaj drugiego takiego
-            </MenuItem>
-            {isMount ? (
+            Modyfikacje
+          </MenuItem>
+          {battle ? null : (
+            <>
               <MenuItem
-                leftSection={<Moon size={15} />}
-                onSelect={() =>
-                  updateCompanion(companion.id, { active: false })
-                }
+                leftSection={<Pencil size={15} />}
+                onSelect={() => onEdit?.()}
               >
-                Zostaw w stajni
+                Edytuj statystyki
               </MenuItem>
-            ) : ridden ? null : (
               <MenuItem
-                leftSection={<PawPrint size={15} />}
-                onSelect={() => rideCompanion(companion.id)}
+                leftSection={<Copy size={15} />}
+                onSelect={() => onDuplicate?.()}
               >
-                Dosiądź
+                Dodaj drugiego takiego
               </MenuItem>
-            )}
-            {view.creature ? (
-              <MenuItem
-                leftSection={<BookOpen size={15} />}
-                onSelect={() => navigate(entryHref(view.creature?.id ?? ""))}
-              >
-                Otwórz w podręczniku
-              </MenuItem>
-            ) : null}
-            <MenuDivider />
+              {isMount ? (
+                <MenuItem
+                  leftSection={<Moon size={15} />}
+                  onSelect={() =>
+                    updateCompanion(companion.id, { active: false })
+                  }
+                >
+                  Zostaw w stajni
+                </MenuItem>
+              ) : ridden ? null : (
+                <MenuItem
+                  leftSection={<PawPrint size={15} />}
+                  onSelect={() => rideCompanion(companion.id)}
+                >
+                  Dosiądź
+                </MenuItem>
+              )}
+            </>
+          )}
+          {view.creature ? (
             <MenuItem
-              tone="danger"
-              leftSection={<Trash2 size={15} />}
-              onSelect={() => removeCompanion(companion.id)}
+              leftSection={<BookOpen size={15} />}
+              onSelect={() => navigate(entryHref(view.creature?.id ?? ""))}
             >
-              Usuń
+              Otwórz w podręczniku
             </MenuItem>
-          </Menu>
-        )}
+          ) : null}
+          {battle ? null : (
+            <>
+              <MenuDivider />
+              <MenuItem
+                tone="danger"
+                leftSection={<Trash2 size={15} />}
+                onSelect={() => removeCompanion(companion.id)}
+              >
+                Usuń
+              </MenuItem>
+            </>
+          )}
+        </Menu>
       </header>
 
-      {maxHealth === null ? null : (
+      {health ? (
         <NudgeSlider
           name={`Życie: ${name}`}
           label={
             <Text size="xs" weight="semibold" color="muted">
               Życie
-              {boosts.health && stats.health ? (
+              {healthBoost ? (
                 <>
-                  {" "}
-                  <Boosted
-                    up={boostTotal(boosts.health) >= 0}
-                    tooltip={
-                      <FormulaBreakdown
-                        segment={boostSegment(stats.health, boosts.health)}
-                      />
-                    }
-                  >
-                    {`${boostTotal(boosts.health) < 0 ? "−" : "+"}${Math.abs(boostTotal(boosts.health))}`}
-                  </Boosted>
+                  , maks.{" "}
+                  <BoostedValue
+                    value={block.stats.health ?? ""}
+                    boost={healthBoost}
+                    values={values}
+                  />
                 </>
               ) : null}
             </Text>
           }
-          value={Math.min(companion.health ?? maxHealth, maxHealth)}
-          max={maxHealth}
+          value={health.current}
+          max={health.max}
           tone="danger"
           icon={<Heart size={16} strokeWidth={2.25} />}
-          onChange={(health) =>
+          onChange={(current) =>
             updateCompanion(companion.id, {
-              health: health >= maxHealth ? null : health,
+              health: savedHealth(current, health.max),
             })
           }
         />
-      )}
+      ) : null}
 
       {ridden ? (
         <RidingNotes companion={companion} view={view} riding={riding} />
       ) : null}
 
-      {facts.length ? <Figures items={facts} className={s.facts} /> : null}
-      {stats.attack ? (
-        <p className={s.attack}>
-          <small>Atak podstawowy</small>
-          <span>
-            {attackBase ? (
-              <Boosted
-                up={!attackBoosts.every((line) => line.includes("−"))}
-                tooltip={
-                  <div className={s.attackSources}>
-                    <span>
-                      Bez premii: <FormulaText text={attackBase} />
-                    </span>
-                    {attackBoosts.map((line, index) => (
-                      <span key={index}>{line}</span>
-                    ))}
-                  </div>
-                }
-              >
-                {statSegments(stats.attack, values).map((part) =>
-                  part.type === "formula" ? part.result : part.text,
-                )}
-              </Boosted>
-            ) : (
-              <FormulaText text={stats.attack} />
-            )}
-          </span>
-        </p>
-      ) : null}
-      {reactions.length ? <Figures items={reactions} /> : null}
-      {characteristics.length && (!battle || open) ? (
-        <Figures items={characteristics} className={s.characteristics} />
-      ) : null}
-
-      <CompanionBonuses companion={companion} name={name} />
-
-      {block.abilities.length ? (
-        <div className={s.abilities}>
+      <CompanionDetails
+        view={view}
+        values={values}
+        saddle={ridden ? riding : null}
+        compact={battle}
+        armor={
+          !battle && isMount && wearableBardings(block).length ? (
+            <ArmorFigure companion={companion} view={view} />
+          ) : undefined
+        }
+      >
+        {modifications ? (
           <PlainButton
-            className={s.abilitiesToggle}
-            aria-expanded={open}
-            aria-controls={abilitiesId}
-            onClick={() => setOpen(!open)}
+            className={s.modifications}
+            aria-label={`Zmień modyfikacje: ${name}`}
+            onClick={() => setModifying(true)}
           >
             <span>
-              <b>Cechy i zdolności</b>
-              {open ? null : (
-                <small>
-                  {block.abilities
-                    .map((ability) => ability.name)
-                    .filter(Boolean)
-                    .join(", ")}
-                </small>
-              )}
+              <small>Modyfikacje</small>
+              {describeModifications(modifications).join(" · ")}
             </span>
-            <ChevronDown size={16} aria-hidden />
+            <Pencil size={13} aria-hidden />
           </PlainButton>
-          <ul id={abilitiesId} hidden={!open}>
-            {block.abilities.map((ability, index) => (
-              <li key={`${index}:${ability.name}`}>
-                {ability.name ? <b>{ability.name}. </b> : null}
-                <FormulaText text={ability.text} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+        ) : null}
+      </CompanionDetails>
 
       {!battle && bag ? <Saddlebags bag={bag} /> : null}
       {battle ? null : (
@@ -633,6 +503,18 @@ export function CompanionCard({
           onChange={(note) => updateCompanion(companion.id, { note })}
         />
       )}
+      {modifying ? (
+        <CompanionModificationsDialog
+          modifications={modifications}
+          kind={companion.kind}
+          name={name}
+          onClose={() => setModifying(false)}
+          onSave={(next) => {
+            updateCompanion(companion.id, { modifications: next });
+            setModifying(false);
+          }}
+        />
+      ) : null}
     </Card>
   );
 }

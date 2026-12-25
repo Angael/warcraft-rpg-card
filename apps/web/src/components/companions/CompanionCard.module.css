@@ -14,24 +14,6 @@
   align-items: center;
   gap: 10px;
 }
-.portrait {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 60px;
-  height: 60px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-md);
-  background: var(--bg-inset);
-  color: var(--text-muted);
-}
-.portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 20%;
-}
 .heading {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -58,53 +40,6 @@
   text-underline-offset: 3px;
 }
 
-.figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 0 18px;
-  margin: 0;
-}
-.figures > div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 3px 0;
-  border-bottom: 1px solid var(--border);
-}
-.figures dt {
-  min-width: 0;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-muted);
-  overflow-wrap: anywhere;
-}
-.figures dd {
-  margin: 0;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-/* The numbers asked about most: larger, label on top. */
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-}
-.facts > div {
-  display: grid;
-  gap: 0;
-  padding: 0;
-  border: 0;
-}
-.facts dd {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1.2;
-  text-align: left;
-}
 .edited {
   display: inline-flex;
   align-items: center;
@@ -114,80 +49,6 @@
 }
 .edited svg {
   color: var(--tone-accent);
-}
-
-.characteristics {
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 0;
-  text-align: center;
-}
-.characteristics > div {
-  display: grid;
-  gap: 0;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-}
-.characteristics dd {
-  text-align: center;
-}
-
-.attack {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 10px;
-  margin: 0;
-  font-weight: 700;
-}
-.attack small {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.abilities {
-  border-top: 1px solid var(--border);
-}
-.abilitiesToggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 8px 0 0;
-  font-size: var(--fs-sm);
-  text-align: left;
-}
-.abilitiesToggle > span {
-  min-width: 0;
-}
-.abilitiesToggle small {
-  display: block;
-  overflow: hidden;
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.abilitiesToggle svg {
-  flex: none;
-  transition: transform 0.15s;
-}
-.abilitiesToggle[aria-expanded="true"] svg {
-  transform: rotate(180deg);
-}
-.abilities ul {
-  display: grid;
-  gap: 8px;
-  margin: 6px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-}
-.abilities ul[hidden] {
-  display: none;
 }
 
 .bags {
@@ -204,64 +65,38 @@
   .header {
     gap: 8px;
   }
-  .portrait {
-    width: 48px;
-    height: 48px;
-  }
 }
 .sectionHead > button {
   margin-left: auto;
 }
 
-.boosted {
-  color: var(--tone-success);
-  cursor: help;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
+.name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  text-align: left;
 }
-.boosted[data-down] {
-  color: var(--tone-danger);
+.name svg,
+.modifications svg {
+  flex: none;
+  color: var(--text-muted);
 }
 
-.bonuses {
-  display: grid;
-  gap: 4px;
-}
-.bonuses ul {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.bonuses li {
+/* What the player changed, by name; opens the form. */
+.modifications {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 4px 0;
-}
-.bonuses li > button {
-  flex: none;
-}
-.bonuses li + li {
-  border-top: 1px solid var(--border);
-}
-.bonus {
-  display: grid;
-  min-width: 0;
+  gap: 10px;
+  width: 100%;
+  font-size: var(--fs-sm);
+  text-align: left;
   overflow-wrap: anywhere;
 }
-.bonus b {
-  color: var(--text);
-}
-.bonus small {
+.modifications small {
+  display: block;
   font-size: var(--fs-xs);
+  font-weight: 600;
   color: var(--text-muted);
-}
-.bonuses li[data-off] b {
-  color: var(--text-muted);
-}
-.attackSources {
-  display: grid;
-  gap: 4px;
 }

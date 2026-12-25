@@ -61,27 +61,20 @@ export interface Companion {
   note: string;
   /** The player's own stat block; absent uses the handbook's. */
   block?: CompanionBlock;
+  /** What a path, a spell or the GM changes in the numbers above; the block itself stays as it was. */
+  modifications?: CompanionModifications;
 }
 
-/** Numbers of the stat block a bonus can change; the heaviest barding is not one. */
-export type CompanionBonusTarget =
+/** Numbers of the stat block that can be modified; the heaviest barding is not one. */
+export type ModifiedStat =
   | Exclude<CompanionStatKey, "attack" | "heaviestArmor">
   | "attackChance"
   | "attackDamage"
   | Characteristic;
 
-/**
- * A named bonus the player keeps by hand (a path's ability, a spell, the GM's gift), added to the stat block
- * while it is switched on. The block itself never changes.
- */
-export interface CompanionBonus {
-  id: string;
-  name: string;
-  active: boolean;
-  /** One companion's id, or a kind: everyone of it, also those added later. */
-  scope: { companionId: string } | { kind: CompanionKind };
-  /** Signed whole numbers ("+5", "-2"); damage may hold dice ("+1d4"). */
-  changes: Partial<Record<CompanionBonusTarget, string>>;
-  /** What it gives beyond the numbers of the card. */
+export interface CompanionModifications {
+  /** "+5" and "-2" change the value, "35" replaces it; damage may hold dice ("+1d4", "1d6+2"). */
+  changes: Partial<Record<ModifiedStat, string>>;
+  /** What else it gives, beyond the numbers of the card. */
   text: string;
 }

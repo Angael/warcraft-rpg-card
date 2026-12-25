@@ -9,17 +9,9 @@ import {
   resolveFormulas,
 } from "@/lib/formula";
 import { ruleNumber, tableRow } from "@/lib/handbookRules";
-import type {
-  Companion,
-  CompanionBlock,
-  CompanionBonus,
-} from "@/types/companions";
+import type { Companion, CompanionBlock } from "@/types/companions";
 import { CHARACTERISTICS } from "@/types/enums";
-import {
-  type AppliedBonuses,
-  applyCompanionBonuses,
-  bonusesFor,
-} from "./companionBonuses";
+import { type ModifiedBlock, modifyBlock } from "./companionModifications";
 import {
   type CatalogCreature,
   HEAVIEST_ARMORS,
@@ -120,55 +112,60 @@ export interface CompanionView {
   kindName: string;
   creature?: CatalogCreature;
   image?: string;
-  /** With the bonuses that are switched on. */
+  /** With worn barding in `stats.armor` (rounded down like the character's) and the player's modifications. */
   block: CompanionBlock;
-  /** What each changed number was and what changed it. */
-  boosts: AppliedBonuses["boosts"];
+  /** What the modified numbers were and what changed them. */
+  boosts: ModifiedBlock["boosts"];
   barding?: Barding;
-  /** Unarmoured value and barding, rounded down like the character's; undefined when it has neither. */
-  armor?: string;
 }
 
-/** `bonuses`: all of the character's; left out, the block is the creature's own. */
-export const companionView = (
-  companion: Companion,
-  bonuses: readonly CompanionBonus[] = [],
-): CompanionView => {
+const catalogBlock = ({
+  creatureId,
+  baseCreatureId,
+}: Companion): CompanionBlock | undefined => {
+  const creature = getCatalogCreature(creatureId);
+  return creature?.id === UNDEAD_MOUNT_ID
+    ? undeadMountBlock(
+        creature.block,
+        getCatalogCreature(baseCreatureId)?.block,
+      )
+    : creature?.block;
+};
+
+/** The bare stat block: the player's own or the handbook's, without barding and modifications. */
+export const companionBlock = (companion: Companion): CompanionBlock =>
+  companion.block ?? catalogBlock(companion) ?? EMPTY_BLOCK;
+
+export const companionView = (companion: Companion): CompanionView => {
   const creature = getCatalogCreature(companion.creatureId);
-  const base = getCatalogCreature(companion.baseCreatureId);
-  const catalogBlock =
-    creature?.id === UNDEAD_MOUNT_ID
-      ? undeadMountBlock(creature.block, base?.block)
-      : creature?.block;
-  const { block, boosts } = applyCompanionBonuses(
-    companion.block ?? catalogBlock ?? EMPTY_BLOCK,
-    bonusesFor(companion, bonuses).filter(({ active }) => active),
-  );
-  const barding = wearableBardings(block).find(
+  const bare = companionBlock(companion);
+  const barding = wearableBardings(bare).find(
     ({ id }) => id === companion.armorId,
   );
-  const ownArmor = block.stats.armor;
-  // The calculation starts from what it wears, not from bare skin.
-  if (barding && boosts.armor && /^\d+$/.test(boosts.armor.base))
-    boosts.armor.base = String(
-      Math.floor(Number(boosts.armor.base) + barding.armor),
-    );
+  const ownArmor = bare.stats.armor ?? "";
+  const armored =
+    barding && /^\d*$/.test(ownArmor)
+      ? {
+          ...bare,
+          stats: {
+            ...bare.stats,
+            armor: String(Math.floor(Number(ownArmor) + barding.armor)),
+          },
+        }
+      : bare;
   const ownName = companion.name.trim();
   // A bone mount says whose bones they are.
-  const bones = creature?.id === UNDEAD_MOUNT_ID ? base?.name : undefined;
+  const bones =
+    creature?.id === UNDEAD_MOUNT_ID
+      ? getCatalogCreature(companion.baseCreatureId)?.name
+      : undefined;
   return {
     name: ownName || creature?.name || "Bez nazwy",
     kindName: [ownName && creature?.name, bones].filter(Boolean).join(", "),
     ...(creature ? { creature } : {}),
     ...(creature?.image ? { image: creature.image } : {}),
-    block,
-    boosts,
+    ...modifyBlock(armored, companion.modifications),
     ...(barding ? { barding } : {}),
-    ...(barding && /^\d*$/.test(ownArmor ?? "")
-      ? { armor: String(Math.floor(Number(ownArmor ?? 0) + barding.armor)) }
-      : ownArmor
-        ? { armor: ownArmor }
-        : {}),
   };
 };
 
@@ -192,6 +189,20 @@ export const statNumber = (
   const match = /^-?\d+(?!\s*d\d|d)/.exec(text.trim());
   return match ? Number(match[0]) : null;
 };
+
+/** Życie as numbers for this owner; null when the creature has none. */
+export const companionHealth = (
+  { health }: Companion,
+  { block }: CompanionView,
+  values: FormulaValues | null,
+): { current: number; max: number } | null => {
+  const max = statNumber(block.stats.health, values);
+  return max === null ? null : { current: Math.min(health ?? max, max), max };
+};
+
+/** Current Życie as a companion keeps it: full is null, so it stays full when the maximum grows. */
+export const savedHealth = (current: number, max: number): number | null =>
+  current >= max ? null : current;
 
 /** `value` raised by a bonus from riding ("50" to "65"); "pewne" and "∞" stay. */
 export const raisedStat = (
