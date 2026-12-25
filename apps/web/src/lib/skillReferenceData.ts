@@ -83,15 +83,6 @@ export const createDefaultSkillsByKey = (): SkillsByKey =>
 export const getSkillRankByKey = (skills: SkillsByKey, key: string): number =>
   Math.max(0, Math.floor(skills[key]?.rank ?? 0));
 
-export const getSkillRankByName = (
-  skills: SkillsByKey,
-  name: string,
-): number => {
-  const reference = getSkillReferenceByName(name);
-  if (!reference) return 0;
-  return getSkillRankByKey(skills, reference.id);
-};
-
 export const clampSkillRank = (
   reference: SkillReference,
   rank: number,
@@ -133,29 +124,6 @@ export const getSkillBonusForRank = (
 ): number => {
   const normalizedRank = clampSkillRank(reference, rank);
   return reference.bonusByRank[normalizedRank] ?? 0;
-};
-
-export const getSkillEffectForRank = (
-  reference: SkillReference,
-  rank: number,
-): string => {
-  const normalizedRank = clampSkillRank(reference, rank);
-  if (normalizedRank <= 0) {
-    return "";
-  }
-
-  const effects: string[] = [];
-  for (
-    let currentLevel = 1;
-    currentLevel <= normalizedRank;
-    currentLevel += 1
-  ) {
-    const levelEffect = getSkillEffectAtRank(reference, currentLevel);
-    if (levelEffect) {
-      effects.push(`Poziom ${currentLevel}: ${levelEffect}`);
-    }
-  }
-  return effects.join("\n");
 };
 
 export const getSkillEffectAtRank = (

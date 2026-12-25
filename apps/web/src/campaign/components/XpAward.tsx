@@ -12,6 +12,7 @@ import {
   pendingXpGain,
   withPendingXpTaken,
 } from "@/domain/character/pendingXp";
+import { lessMotion } from "@/lib/lessMotion";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import { Button } from "@/ui";
@@ -19,9 +20,6 @@ import { Sparkles } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import s from "./XpAward.module.css";
 import { type XpScene, startXpScene } from "./xpAwardScene";
-
-const lessMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function XpAwardMoment({
   gain,

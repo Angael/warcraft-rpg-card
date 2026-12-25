@@ -13,6 +13,8 @@
  * Use in: CampaignPage. Keep out: turn rules (packages/campaign), the order to edit (GmBoard) and the player's dock on
  * other pages (TurnDock).
  */
+import { lessMotion } from "@/lib/lessMotion";
+import { plural } from "@/lib/plural";
 import { Button, ConfirmTip, IconButton, PlainButton, Tooltip, cx } from "@/ui";
 import {
   type CampaignAction,
@@ -39,7 +41,6 @@ import { NumberField } from "./InlineField";
 import { CharacterPortrait, KIND_ICONS } from "./Portrait";
 import { CURTAIN_LANDS, RoundCurtain } from "./RoundCurtain";
 import { Swap } from "./Swap";
-import { lessMotion } from "./rowMotion";
 import { useTokenMotion } from "./tokenMotion";
 
 /** A double click is one press: the turn has already passed to somebody else. */
@@ -56,11 +57,8 @@ const MAIN = {
   fight: "Zakończ turę",
 };
 
-const rounds = (count: number) => {
-  const tens = count % 100;
-  const isFew = count % 10 >= 2 && count % 10 <= 4 && (tens < 12 || tens > 14);
-  return `${count} ${count === 1 ? "rundę" : isFew ? "rundy" : "rund"}`;
-};
+const rounds = (count: number) =>
+  `${count} ${plural(count, "rundę", "rundy", "rund")}`;
 
 interface FightBarProps {
   view: CampaignView;

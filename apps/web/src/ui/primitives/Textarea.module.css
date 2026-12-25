@@ -1,19 +1,4 @@
 @layer ui {
-  .root {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  .label {
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--text-secondary);
-  }
-  .description {
-    font-size: var(--fs-xs);
-    color: var(--text-muted);
-  }
   .field {
     --ta-lh: 1.55em;
     --ta-pad: 0.5rem;

@@ -13,7 +13,7 @@ import {
   groupOf,
   roman,
 } from "../lib/handbook";
-import { countLabel, kindHref, plural } from "../lib/kinds";
+import { countLabel, countOf, kindHref } from "../lib/kinds";
 import type { ListView } from "../lib/listViewPreference";
 import type { WikiIndex } from "../lib/wikiIndex";
 import type { WikiSummary } from "../lib/wikiSummary";
@@ -423,7 +423,7 @@ const table: KindFinderConfig = {
   meta: (e, hb) =>
     join(
       tableOwner(e, hb),
-      e.rowCount ? plural(e.rowCount, ROW_FORMS) : undefined,
+      e.rowCount ? countOf(e.rowCount, ROW_FORMS) : undefined,
     ),
 };
 

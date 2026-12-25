@@ -16,6 +16,7 @@ import {
   BATTLE_SKILL_RANK_COSTS,
 } from "@/domain/engine/skills";
 import { calculatePuPools } from "@/lib/puSpending";
+import { signed } from "@/lib/signed";
 import {
   SKILL_REFERENCES,
   type SkillCategory,
@@ -165,7 +166,7 @@ function SkillEditor({
 }
 
 const skillValue = (skill: DerivedSkill) =>
-  skill.chances.length > 0 ? skill.chances.join(" / ") : `+${skill.bonus}`;
+  skill.chances.length > 0 ? skill.chances.join(" / ") : signed(skill.bonus);
 
 function SkillRowBody({
   reference,

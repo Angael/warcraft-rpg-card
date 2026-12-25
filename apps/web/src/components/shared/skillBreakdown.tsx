@@ -5,10 +5,9 @@ import { sourceLabel } from "@/domain/engine/characterDerived";
  * Use in: the skill popover (SkillList).
  */
 import type { DerivedSkill } from "@/domain/engine/derive";
+import { signed } from "@/lib/signed";
 import { Breakdown, type BreakdownRow } from "@/ui";
 import type { ReactNode } from "react";
-
-const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));
 
 /** Indented rows explaining how the skill reached its rank. */
 const rankSourceRows = (

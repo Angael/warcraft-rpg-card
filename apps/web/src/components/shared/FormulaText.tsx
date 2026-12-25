@@ -33,6 +33,9 @@ export function useFormulaValues(): FormulaValues | null {
   );
 }
 
+/** The engine's result is a plain number or a text; a number gets a true minus. */
+const resultText = (result: string) => result.replace(/^-(?=\d)/, "−");
+
 const signText = (term: FormulaTerm, first: boolean) =>
   term.sign < 0 ? "−" : first ? "" : "+";
 
@@ -107,7 +110,7 @@ export function FormulaBreakdown({
         ))}
         <span className={s.divider} aria-hidden />
         <span className={s.sign}>=</span>
-        <span className={s.total}>{segment.result}</span>
+        <span className={s.total}>{resultText(segment.result)}</span>
       </div>
       {note ? <div className={s.note}>{note}</div> : null}
     </div>
@@ -152,7 +155,7 @@ export const FormulaText = memo(function FormulaText({
           <Fragment key={i}>{renderText(seg.text)}</Fragment>
         ) : (
           <Tooltip key={i} content={<FormulaBreakdown segment={seg} />}>
-            <span className={s.formula}>{seg.result}</span>
+            <span className={s.formula}>{resultText(seg.result)}</span>
           </Tooltip>
         ),
       )}

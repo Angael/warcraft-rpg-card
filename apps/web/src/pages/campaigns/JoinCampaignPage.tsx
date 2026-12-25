@@ -22,6 +22,7 @@ import {
   loadCharacterFromStorage,
   toPersistedCharacter,
 } from "@/domain/save/persist";
+import { useSubmit } from "@/lib/useSubmit";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -118,8 +119,7 @@ function JoinContent({
   const [pickedSlug, setPickedSlug] = useState(() =>
     open && readPendingInvite()?.code === code ? openKey : null,
   );
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { sending, error, submit, reset } = useSubmit();
 
   const candidates = joinCandidates(
     user ? cloud : [],
@@ -136,44 +136,34 @@ function JoinContent({
 
   const join = async () => {
     if (!user || !picked) return;
-    setBusy(true);
-    setError(null);
-    try {
-      let slug = picked.slug;
-      if (picked.source === "open" && open)
-        slug = await saveOpenCharacter(open);
-      if (picked.source === "browser" && inBrowser)
-        slug = await saveBrowserCharacter(inBrowser);
-      if (picked.source !== "cloud") await fetchCharactersForUser(user.id);
-      if (!isMember) await campaignApi.join(code, slug);
-      rememberInvite(null);
-      await refreshCampaignList();
-      if (slug !== openCloudSlug())
-        await openCloudCharacter({ userId: user.id, slug });
-      navigate(`/campaigns/${invite.id}`);
-    } catch (reason) {
-      setBusy(false);
-      setError(
+    await submit(
+      async () => {
+        let slug = picked.slug;
+        if (picked.source === "open" && open)
+          slug = await saveOpenCharacter(open);
+        if (picked.source === "browser" && inBrowser)
+          slug = await saveBrowserCharacter(inBrowser);
+        if (picked.source !== "cloud") await fetchCharactersForUser(user.id);
+        if (!isMember) await campaignApi.join(code, slug);
+        rememberInvite(null);
+        await refreshCampaignList();
+        if (slug !== openCloudSlug())
+          await openCloudCharacter({ userId: user.id, slug });
+        navigate(`/campaigns/${invite.id}`);
+      },
+      (reason) =>
         reason instanceof CampaignApiError && reason.status === 409
           ? `${picked.name} gra już w innej kampanii.`
           : "Nie udało się dołączyć. Spróbuj ponownie.",
-      );
-    }
+    );
   };
 
   const createCharacter = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      // The wizard replaces the open character, so one that lives only here is saved first.
+    // The wizard replaces the open character, so one that lives only here is saved first.
+    const isSaved = await submit(async () => {
       if (open && !openSlug) await saveOpenCharacter(open);
-    } catch {
-      setBusy(false);
-      setError(
-        `Nie udało się zapisać postaci ${open?.name}. Spróbuj ponownie.`,
-      );
-      return;
-    }
+    }, `Nie udało się zapisać postaci ${open?.name}. Spróbuj ponownie.`);
+    if (!isSaved) return;
     rememberInvite({ code, campaign: invite.name });
     if (open) useCharacterStore.getState().resetCharacter();
     navigate("/create");
@@ -194,10 +184,10 @@ function JoinContent({
               candidates={candidates}
               pickedSlug={picked?.slug}
               canPick={(candidate) => canSit(candidate, invite.id)}
-              disabled={busy}
+              disabled={sending}
               onPick={(candidate) => {
                 setPickedSlug(candidate.slug);
-                setError(null);
+                reset();
               }}
               onCreate={() => void createCharacter()}
             />
@@ -225,7 +215,7 @@ function JoinContent({
           </>
         ) : picked ? (
           <>
-            <Button size="lg" loading={busy} onClick={() => void join()}>
+            <Button size="lg" loading={sending} onClick={() => void join()}>
               {isMember
                 ? `Wróć do gry jako ${picked.name}`
                 : `Dołącz jako ${picked.name}`}
@@ -239,7 +229,7 @@ function JoinContent({
           <>
             <Button
               size="lg"
-              loading={busy}
+              loading={sending}
               leftSection={<Plus size={18} />}
               onClick={() => void createCharacter()}
             >

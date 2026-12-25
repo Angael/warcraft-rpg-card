@@ -5,6 +5,7 @@
  * Use in: the class tab's "Bonusy startowe" drawer, one per race, origin and class.
  * Keep out: grant reading (the caller passes the totals) and choice rules (StartingChoices).
  */
+import { signed } from "@/lib/signed";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
 import { MarkerList, Text, Tooltip } from "@/ui";
@@ -57,10 +58,7 @@ export function StartingBonusCard({
                 label={CHARACTERISTIC_NAMES[stat as Characteristic] ?? stat}
               >
                 <span className={s.stat}>
-                  <span className={s.amount}>
-                    {amount > 0 ? "+" : "−"}
-                    {Math.abs(amount)}
-                  </span>
+                  <span className={s.amount}>{signed(amount)}</span>
                   <span className={s.statKey}>{stat}</span>
                 </span>
               </Tooltip>

@@ -6,6 +6,8 @@
  * Keep out: file reading and HTTP (the caller passes `onImport`).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
+import { plural } from "@/lib/plural";
+import { useSubmit } from "@/lib/useSubmit";
 import type { AdminImportResult } from "@/store/cloudCharacterRepository";
 import {
   Button,
@@ -40,13 +42,8 @@ export type AdminImportDialogProps = {
 };
 
 /** "1 postać", "3 postacie", "5 postaci". */
-const characters = (n: number) => {
-  const tens = n % 100;
-  if (n === 1) return `${n} postać`;
-  if (n % 10 >= 2 && n % 10 <= 4 && (tens < 12 || tens > 14))
-    return `${n} postacie`;
-  return `${n} postaci`;
-};
+const characters = (n: number) =>
+  `${n} ${plural(n, "postać", "postacie", "postaci")}`;
 
 const formatDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString("pl-PL") : null;
@@ -65,8 +62,7 @@ export function AdminImportDialog({
   const [picked, setPicked] = useState<ReadonlySet<string>>(
     () => new Set(entries.map((e) => e.key)),
   );
-  const [isImporting, setIsImporting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { sending, error, submit } = useSubmit();
   const [results, setResults] = useState<AdminImportResult[] | null>(null);
 
   const groups = useMemo(() => {
@@ -101,10 +97,8 @@ export function AdminImportDialog({
   const pickedCount = picked.size;
   const clashes = entries.filter((e) => picked.has(e.key) && exists(e)).length;
 
-  const submit = async () => {
-    setError(null);
-    setIsImporting(true);
-    try {
+  const runImport = () =>
+    submit(async () => {
       const chosen = entries.filter((e) => picked.has(e.key));
       setResults(
         await onImport(
@@ -116,12 +110,7 @@ export function AdminImportDialog({
           overwrite,
         ),
       );
-    } catch {
-      setError("Import się nie udał. Sprawdź połączenie.");
-    } finally {
-      setIsImporting(false);
-    }
-  };
+    }, "Import się nie udał. Sprawdź połączenie.");
 
   if (results) {
     const imported = results.filter((r) => r.status === "imported").length;
@@ -266,9 +255,9 @@ export function AdminImportDialog({
               Anuluj
             </Button>
             <Button
-              loading={isImporting}
+              loading={sending}
               disabled={pickedCount === 0}
-              onClick={() => void submit()}
+              onClick={() => void runImport()}
             >
               Importuj ({pickedCount})
             </Button>

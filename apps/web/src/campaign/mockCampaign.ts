@@ -7,6 +7,7 @@ import {
   stateForPlayers,
 } from "@wrpg/campaign";
 import type { SheetRenewal } from "./renewal/ownRenewal";
+import { POOL_NAMES } from "./renewal/renewal";
 
 export const MOCK_CHARACTER_ID = "character:1:grommash";
 
@@ -87,14 +88,5 @@ export const mockRenewal = (...ids: string[]): SheetRenewal => ({
     { health: 30, energy: 12, stamina: 14, preparationPoints: 3 },
     ids,
   ) as RenewalFacts,
-  names: {
-    health: "Zdrowie",
-    energy: "Energia",
-    rage: "Gniew",
-    stamina: "Kondycja",
-    triumph: "Triumf",
-    runicPower: "Moc Runiczna",
-    destinyPoints: "Przeznaczenie",
-    preparationPoints: "Przygotowanie",
-  },
+  names: POOL_NAMES,
 });

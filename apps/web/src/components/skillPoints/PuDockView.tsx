@@ -5,6 +5,7 @@
  * Use in: PuDock (store + fixed positioning). Keep out: store access, positioning, PU maths.
  */
 import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
+import { withMinus } from "@/lib/signed";
 import { cx } from "@/ui";
 import { BookOpenCheck } from "lucide-react";
 import { NavLink } from "react-router";
@@ -70,9 +71,7 @@ export function PuDockView({
             {parts.map((part, index) => (
               <span key={part.key} className={s.part}>
                 {index > 0 ? <span className={s.sep} aria-hidden /> : null}
-                <span className={s.value}>
-                  {part.value < 0 ? `−${-part.value}` : part.value}
-                </span>
+                <span className={s.value}>{withMinus(part.value)}</span>
                 <span className={s.unit}>{part.unit}</span>
               </span>
             ))}

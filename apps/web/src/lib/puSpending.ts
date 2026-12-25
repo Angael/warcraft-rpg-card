@@ -351,20 +351,3 @@ export const calculatePuPools = (
     },
   };
 };
-
-export interface SkillRefund {
-  skillKey: string;
-  level: number;
-  pu: number;
-  reason: "covered" | "stranded";
-}
-
-/**
- * Skill PU the engine gives back: bought levels a grant now covers or that are
- * stranded above a gap. Already left out of calculateComputedPUSpending.
- */
-export const calculateSkillRefunds = (character: Character): SkillRefund[] =>
-  Object.entries(deriveCharacter(character).skills).flatMap(
-    ([skillKey, skill]) =>
-      skill.refunds.map((refund) => ({ skillKey, ...refund })),
-  );

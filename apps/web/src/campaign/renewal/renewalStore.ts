@@ -11,6 +11,7 @@
  * Use in: `announceRenewal` from whatever changed the resources; `useRenewal` in RenewalOverlay and the marks
  * on the resource bars. Keep out: deciding what a renewal is (renewal.ts) and drawing it.
  */
+import { lessMotion } from "@/lib/lessMotion";
 import { useSyncExternalStore } from "react";
 import { type Pool, type Renewal, mergeRenewals } from "./renewal";
 import { FILL_EASE, FILL_MS } from "./renewalScene";
@@ -29,8 +30,6 @@ export const RENEWAL_INTERACTIONS = [
   "touchstart",
 ] as const;
 
-const lessMotion = () =>
-  globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 const isVisible = () =>
   typeof document === "undefined" || document.visibilityState === "visible";
 

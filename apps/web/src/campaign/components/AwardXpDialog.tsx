@@ -8,6 +8,7 @@
 import { awardCampaignXp } from "@/campaign/campaignStore";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { formatXp, xpGainOf } from "@/domain/character/pendingXp";
+import { useSubmit } from "@/lib/useSubmit";
 import type { Character } from "@/types/character";
 import { Button, Group, NumberInput, PlainButton, Text, cx } from "@/ui";
 import { MAX_XP_AWARD } from "@wrpg/campaign";
@@ -178,18 +179,13 @@ export function AwardXpDialog({
   opened: boolean;
   onClose: () => void;
 }) {
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { sending, error, submit } = useSubmit();
   const award = async (xp: number, participantIds: string[]) => {
-    setSending(true);
-    setError(null);
-    try {
-      await awardCampaignXp(campaignId, { xp, participantIds });
-      onClose();
-    } catch {
-      setError("Nie udało się przyznać PD. Spróbuj ponownie.");
-    }
-    setSending(false);
+    const isAwarded = await submit(
+      () => awardCampaignXp(campaignId, { xp, participantIds }),
+      "Nie udało się przyznać PD. Spróbuj ponownie.",
+    );
+    if (isAwarded) onClose();
   };
   return (
     <ResponsiveDialog

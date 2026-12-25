@@ -76,9 +76,9 @@ import {
   KIND_LABELS,
   KIND_SINGULAR,
   countLabel,
+  countOf,
   entryHref,
   kindHref,
-  plural,
 } from "../lib/kinds";
 import { recordRecentEntry } from "../lib/recentEntries";
 import {
@@ -990,7 +990,7 @@ function EntryArticle({ hb, entry }: { hb: WikiIndex; entry: HandbookEntry }) {
                 <PageRef entry={entry} />
                 {entry.rows.length ? (
                   <span>
-                    {plural(entry.rows.length, [
+                    {countOf(entry.rows.length, [
                       "wiersz",
                       "wiersze",
                       "wierszy",

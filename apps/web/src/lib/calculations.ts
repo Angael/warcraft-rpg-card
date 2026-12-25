@@ -4,6 +4,7 @@
  * Keep out: persistence concerns and UI state.
  */
 import { compileFormula, compileStat, tableRow } from "@/lib/handbookRules";
+import { signed } from "@/lib/signed";
 import { WOW_CLASS_NAMES_BY_ID } from "@/lib/wowReferenceData";
 import type { ClassId, Size } from "@/types/enums";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
@@ -245,14 +246,10 @@ export const calculateThrownWeaponRange = (str: number): number => {
 export interface WeaponHitCalculation {
   totalChance: number;
   totalChanceLabel: string;
-  equationShorthand: string;
-  breakdownLabel: string;
   /** Label → signed value lines for the hit-chance tooltip. */
   breakdownParts: Array<{ label: string; value: string }>;
   isStandard: boolean;
 }
-
-const signedHit = (value: number) => (value >= 0 ? `+${value}` : String(value));
 
 const hitParts = (
   characteristic: string,
@@ -264,10 +261,10 @@ const hitParts = (
   { label: `Cecha ${characteristic}`, value: String(characteristicValue) },
   {
     label: `${skillName} (ranga ${skillRank})`,
-    value: signedHit(skillRank * 10),
+    value: signed(skillRank * 10),
   },
   ...(hitModifier !== 0
-    ? [{ label: "Modyfikator", value: signedHit(hitModifier) }]
+    ? [{ label: "Modyfikator", value: signed(hitModifier) }]
     : []),
 ];
 
@@ -283,20 +280,11 @@ export const calculateWeaponHitCalculation = (
   mbsRank: number,
   hitModifier: number,
 ): WeaponHitCalculation => {
-  const modifierLabel =
-    hitModifier === 0
-      ? ""
-      : hitModifier > 0
-        ? ` + ${hitModifier}`
-        : ` - ${Math.abs(hitModifier)}`;
-
   if (weaponType === "melee") {
     const totalChance = Math.floor(ws + mbbRank * 10 + hitModifier);
     return {
       totalChance,
       totalChanceLabel: `${totalChance}%`,
-      equationShorthand: "WS + MBB + MOD",
-      breakdownLabel: `WS(${ws}) + MBB(${mbbRank * 10})${modifierLabel}`,
       breakdownParts: hitParts(
         "WS",
         ws,
@@ -313,8 +301,6 @@ export const calculateWeaponHitCalculation = (
     return {
       totalChance,
       totalChanceLabel: `${totalChance}%`,
-      equationShorthand: "BS + MBS + MOD",
-      breakdownLabel: `BS(${bs}) + MBS(${mbsRank * 10})${modifierLabel}`,
       breakdownParts: hitParts(
         "BS",
         bs,
@@ -331,8 +317,6 @@ export const calculateWeaponHitCalculation = (
     return {
       totalChance,
       totalChanceLabel: `${totalChance}%`,
-      equationShorthand: "BS + MBB + MOD",
-      breakdownLabel: `BS(${bs}) + MBB(${mbbRank * 10})${modifierLabel}`,
       breakdownParts: hitParts(
         "BS",
         bs,
@@ -347,8 +331,6 @@ export const calculateWeaponHitCalculation = (
   return {
     totalChance: 0,
     totalChanceLabel: "0%",
-    equationShorthand: "—",
-    breakdownLabel: "Brak standardowego równania dla tego typu broni.",
     breakdownParts: [],
     isStandard: false,
   };
@@ -382,14 +364,6 @@ export const calculateUM = (
   equipment: number,
 ): number => {
   return roundDown(baseBUM + smRank * 10 + equipment);
-};
-
-/**
- * Calculate attribute modifier (standard d20 style)
- * Used for various checks
- */
-export const calculateAttributeModifier = (value: number): number => {
-  return roundDown((value - 10) / 2);
 };
 
 /**

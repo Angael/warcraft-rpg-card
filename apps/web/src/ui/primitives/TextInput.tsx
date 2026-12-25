@@ -10,8 +10,8 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
   type Ref,
-  useId,
 } from "react";
+import { Field } from "./Field";
 import s from "./TextInput.module.css";
 import { cx } from "./styleProps";
 
@@ -41,44 +41,39 @@ export function TextInput({
   style,
   ...rest
 }: TextInputProps) {
-  const autoId = useId();
-  const fieldId = id ?? autoId;
-  const descId = description ? `${fieldId}-desc` : undefined;
   return (
-    <div className={cx(s.root, className)} style={style}>
-      {label ? (
-        <label className={s.label} htmlFor={fieldId}>
-          {label}
-        </label>
-      ) : null}
-      {description ? (
-        <span className={s.description} id={descId}>
-          {description}
-        </span>
-      ) : null}
-      <div
-        className={cx(
-          s.wrap,
-          s[`size-${size}`],
-          leftSection != null && s.hasLeft,
-          rightSection != null && s.hasRight,
-        )}
-      >
-        {leftSection != null ? (
-          <span className={cx(s.section, s.left)} aria-hidden>
-            {leftSection}
-          </span>
-        ) : null}
-        <input
-          {...rest}
-          id={fieldId}
-          aria-describedby={descId}
-          className={s.field}
-        />
-        {rightSection != null ? (
-          <span className={cx(s.section, s.right)}>{rightSection}</span>
-        ) : null}
-      </div>
-    </div>
+    <Field
+      id={id}
+      label={label}
+      description={description}
+      className={className}
+      style={style}
+    >
+      {(fieldId, descId) => (
+        <div
+          className={cx(
+            s.wrap,
+            s[`size-${size}`],
+            leftSection != null && s.hasLeft,
+            rightSection != null && s.hasRight,
+          )}
+        >
+          {leftSection != null ? (
+            <span className={cx(s.section, s.left)} aria-hidden>
+              {leftSection}
+            </span>
+          ) : null}
+          <input
+            {...rest}
+            id={fieldId}
+            aria-describedby={descId}
+            className={s.field}
+          />
+          {rightSection != null ? (
+            <span className={cx(s.section, s.right)}>{rightSection}</span>
+          ) : null}
+        </div>
+      )}
+    </Field>
   );
 }
