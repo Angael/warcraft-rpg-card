@@ -8,6 +8,7 @@ import { campaignApi } from "@/campaign/campaignApi";
 import { refreshCampaignList } from "@/campaign/campaignStore";
 import { prepareCover } from "@/campaign/prepareCover";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
+import { useSubmit } from "@/lib/useSubmit";
 import { Button, Group, IconButton, PlainButton, Text, TextInput } from "@/ui";
 import { MAX_NAME } from "@wrpg/campaign";
 import { Crown, ImagePlus, X } from "lucide-react";
@@ -142,27 +143,17 @@ export function NewCampaignDialog({
   onClose: () => void;
 }) {
   const navigate = useNavigate();
-  const [creating, setCreating] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { sending, error, submit } = useSubmit();
 
-  const create = async (name: string, cover: Blob | null) => {
-    setCreating(true);
-    setError(null);
-    let id: string;
-    try {
-      id = (await campaignApi.create(name)).id;
-    } catch {
-      setError("Nie udało się założyć kampanii. Spróbuj ponownie.");
-      setCreating(false);
-      return;
-    }
-    // The campaign exists either way; a picture that did not make it can be added later.
-    if (cover) await campaignApi.setCover(id, cover).catch(() => {});
-    void refreshCampaignList();
-    setCreating(false);
-    onClose();
-    navigate(`/campaigns/${id}/start`);
-  };
+  const create = (name: string, cover: Blob | null) =>
+    submit(async () => {
+      const { id } = await campaignApi.create(name);
+      // The campaign exists either way; a picture that did not make it can be added later.
+      if (cover) await campaignApi.setCover(id, cover).catch(() => {});
+      void refreshCampaignList();
+      onClose();
+      navigate(`/campaigns/${id}/start`);
+    }, "Nie udało się założyć kampanii. Spróbuj ponownie.");
 
   return (
     <ResponsiveDialog
@@ -174,7 +165,7 @@ export function NewCampaignDialog({
       {/* Keyed by opening: every time a clean form. */}
       {opened ? (
         <NewCampaignForm
-          creating={creating}
+          creating={sending}
           error={error}
           onCancel={onClose}
           onCreate={(name, cover) => void create(name, cover)}

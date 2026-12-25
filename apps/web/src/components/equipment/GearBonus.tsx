@@ -5,6 +5,7 @@
  */
 import { gearModifierId, targetsFor } from "@/domain/character/gearEffects";
 import type { BackpackToken } from "@/lib/backpackNotes";
+import { signed, withMinus } from "@/lib/signed";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import type { GearItem } from "@/types/schemas";
@@ -87,7 +88,7 @@ export function GearBonus({
     <SwitchChip
       label={
         bonus.formula && Number.isFinite(amount)
-          ? source.replace(bonus.formula, `${amount < 0 ? "" : "+"}${amount}`)
+          ? source.replace(bonus.formula, signed(amount))
           : source
       }
       enabled={enabled}
@@ -100,7 +101,7 @@ export function GearBonus({
     />
   );
   return bonus.formula ? (
-    <Tooltip label={`${bonus.formula} = ${amount}`}>{chip}</Tooltip>
+    <Tooltip label={`${bonus.formula} = ${withMinus(amount)}`}>{chip}</Tooltip>
   ) : (
     chip
   );

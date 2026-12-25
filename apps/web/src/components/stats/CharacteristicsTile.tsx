@@ -10,6 +10,7 @@
 import { deriveCharacter, sourceLabel } from "@/domain/engine/characterDerived";
 import { CHARACTERISTIC_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
+import { signed } from "@/lib/signed";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import type { Character } from "@/types/character";
@@ -35,9 +36,6 @@ import ed from "./statEditor.module.css";
 
 const UPGRADE_STEP = 5;
 const UPGRADES = CHARACTERISTIC_UPGRADE_COSTS.length;
-
-const signed = (value: number) =>
-  value < 0 ? `−${Math.abs(value)}` : `+${value}`;
 
 function CharacteristicEditor({ stat }: { stat: Characteristic }) {
   const [editingBase, setEditingBase] = useState(false);

@@ -7,6 +7,7 @@
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { plural } from "@/lib/plural";
+import { useSubmit } from "@/lib/useSubmit";
 import type { AdminImportResult } from "@/store/cloudCharacterRepository";
 import {
   Button,
@@ -61,8 +62,7 @@ export function AdminImportDialog({
   const [picked, setPicked] = useState<ReadonlySet<string>>(
     () => new Set(entries.map((e) => e.key)),
   );
-  const [isImporting, setIsImporting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { sending, error, submit } = useSubmit();
   const [results, setResults] = useState<AdminImportResult[] | null>(null);
 
   const groups = useMemo(() => {
@@ -97,10 +97,8 @@ export function AdminImportDialog({
   const pickedCount = picked.size;
   const clashes = entries.filter((e) => picked.has(e.key) && exists(e)).length;
 
-  const submit = async () => {
-    setError(null);
-    setIsImporting(true);
-    try {
+  const runImport = () =>
+    submit(async () => {
       const chosen = entries.filter((e) => picked.has(e.key));
       setResults(
         await onImport(
@@ -112,12 +110,7 @@ export function AdminImportDialog({
           overwrite,
         ),
       );
-    } catch {
-      setError("Import się nie udał. Sprawdź połączenie.");
-    } finally {
-      setIsImporting(false);
-    }
-  };
+    }, "Import się nie udał. Sprawdź połączenie.");
 
   if (results) {
     const imported = results.filter((r) => r.status === "imported").length;
@@ -262,9 +255,9 @@ export function AdminImportDialog({
               Anuluj
             </Button>
             <Button
-              loading={isImporting}
+              loading={sending}
               disabled={pickedCount === 0}
-              onClick={() => void submit()}
+              onClick={() => void runImport()}
             >
               Importuj ({pickedCount})
             </Button>

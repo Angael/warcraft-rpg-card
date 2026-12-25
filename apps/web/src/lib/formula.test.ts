@@ -32,7 +32,7 @@ describe("resolveFormulas", () => {
     expect(res("UM", true)).toBe("[42]");
   });
   it("handles subtraction and unknown tokens", () => {
-    expect(res("1d6+1/10 SPT-10", true)).toBe("[1d6 - 6]");
+    expect(res("1d6+1/10 SPT-10", true)).toBe("[1d6 − 6]");
     expect(res("1/10 CHA")).toBe("1/10 CHA");
   });
   it("resolves the character's level and rounds down the whole sum", () => {

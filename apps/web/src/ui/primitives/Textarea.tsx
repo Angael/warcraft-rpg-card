@@ -9,8 +9,8 @@ import {
   type ReactNode,
   type Ref,
   type TextareaHTMLAttributes,
-  useId,
 } from "react";
+import { Field } from "./Field";
 import s from "./Textarea.module.css";
 import { cx } from "./styleProps";
 
@@ -44,34 +44,29 @@ export function Textarea({
   style,
   ...rest
 }: TextareaProps) {
-  const autoId = useId();
-  const fieldId = id ?? autoId;
-  const descId = description ? `${fieldId}-desc` : undefined;
   return (
-    <div className={cx(s.root, className)} style={style}>
-      {label ? (
-        <label className={s.label} htmlFor={fieldId}>
-          {label}
-        </label>
-      ) : null}
-      {description ? (
-        <span className={s.description} id={descId}>
-          {description}
-        </span>
-      ) : null}
-      <textarea
-        {...rest}
-        id={fieldId}
-        aria-describedby={descId}
-        rows={minRows}
-        className={cx(s.field, variant === "plain" && s.plain)}
-        style={
-          {
-            "--ta-min-rows": minRows,
-            "--ta-max-rows": maxRows ?? "none",
-          } as CSSProperties
-        }
-      />
-    </div>
+    <Field
+      id={id}
+      label={label}
+      description={description}
+      className={className}
+      style={style}
+    >
+      {(fieldId, descId) => (
+        <textarea
+          {...rest}
+          id={fieldId}
+          aria-describedby={descId}
+          rows={minRows}
+          className={cx(s.field, variant === "plain" && s.plain)}
+          style={
+            {
+              "--ta-min-rows": minRows,
+              "--ta-max-rows": maxRows ?? "none",
+            } as CSSProperties
+          }
+        />
+      )}
+    </Field>
   );
 }
