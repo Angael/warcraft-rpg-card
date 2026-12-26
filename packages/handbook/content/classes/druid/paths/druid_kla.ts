@@ -229,6 +229,9 @@ const data: PathFile = {
           text: "otrzymujesz zdolność „Sadzonka”. Zamiast Sadzonek, zdolność przyzywa śpiące Węże o tych samych statystykach, których zasięg ruchu wynosi 4/7/-, a po zadaniu obrażeń, nakładają Jad Węża.",
           classPathId: "classPath:druid:druid_kla",
           level: 12,
+          grants: [
+            { kind: "ability", abilityId: "ability:odnowienie:sadzonki" },
+          ],
         },
         {
           id: "pathOption:druid:druid_kla:12:zwinne_wicie",

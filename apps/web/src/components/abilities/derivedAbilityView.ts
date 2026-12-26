@@ -1,3 +1,4 @@
+import type { AbilityMention } from "@/domain/abilities/abilityMentions";
 /**
  * Why: turns an engine ability (#35, `DerivedAbility` from deriveCharacter) into what an ability card
  * shows: the effective name, the transformation's text, the stats the rules changed (cost, cast
@@ -19,11 +20,13 @@ import {
 import type { ChanceBonus } from "@/lib/formula";
 import { plural } from "@/lib/plural";
 import { signed } from "@/lib/signed";
-import type {
-  AbilityMechanics,
-  AbilityMechanicsOp,
-  ResourceId,
-  TimeUnit,
+import {
+  ABILITY_VALUE_LABELS,
+  type AbilityMechanics,
+  type AbilityMechanicsOp,
+  type ResourceId,
+  type TimeUnit,
+  stripLinks,
 } from "@wrpg/handbook";
 
 /** The mechanics the engine computes, by the stat label the handbook prints for them. */
@@ -104,7 +107,8 @@ export const formatMechanic = (
   }
 };
 
-const OP_FIELD: Record<AbilityMechanicsOp["op"], MechanicField> = {
+type MechanicOp = Exclude<AbilityMechanicsOp, { op: "addValue" | "setValue" }>;
+const OP_FIELD: Record<MechanicOp["op"], MechanicField> = {
   setCost: "cost",
   addCost: "cost",
   convertCost: "cost",
@@ -114,6 +118,18 @@ const OP_FIELD: Record<AbilityMechanicsOp["op"], MechanicField> = {
   addRange: "range",
   setCastTime: "castTime",
 };
+
+const isValueOp = (
+  op: AbilityMechanicsOp,
+): op is Exclude<AbilityMechanicsOp, MechanicOp> =>
+  op.op === "addValue" || op.op === "setValue";
+
+/** The stat an op changes, as its label reads in a sentence. */
+const opField = (op: AbilityMechanicsOp): string =>
+  (isValueOp(op)
+    ? ABILITY_VALUE_LABELS[op.value][0]!
+    : MECHANIC_LABELS[OP_FIELD[op.op]]
+  ).toLowerCase();
 
 /** An op in words, for the "not applied" warning only. */
 const opText = (op: AbilityMechanicsOp): string => {
@@ -136,12 +152,16 @@ const opText = (op: AbilityMechanicsOp): string => {
       return `zasięg ${signed(op.amount)} j.`;
     case "setCastTime":
       return `czas rzucania ${formatMechanic("castTime", { castTime: op.castTime })}`;
+    case "addValue":
+      return `${opField(op)} +${op.formula}`;
+    case "setValue":
+      return `${opField(op)} ${op.formula}`;
   }
 };
 
 /** A stat the engine knows for this ability; `changed` when a modification moved it. */
 export interface MechanicStat {
-  field: MechanicField;
+  field: MechanicField | "value";
   label: string;
   /** Effective value, handbook wording. */
   value: string;
@@ -177,6 +197,8 @@ export interface DerivedAbilityView {
   legacy: boolean;
   /** Labels of the sources that took it away or refunded its book. */
   lostBy?: string[];
+  /** Bought from a circle that is closed now ("Krąg III"). */
+  closedCircle?: string;
   /** Book-wide chance bonuses for the card's "Szansa:" line, labelled by source. */
   chanceBonuses: ChanceBonus[];
 }
@@ -200,6 +222,8 @@ export const offeredChanceBonuses = (
 export const derivedAbilityView = (
   ability: DerivedAbility,
   modifierLabels: Record<string, string> = {},
+  /** What the character's other entries say about it (abilityMentions). */
+  mentions: readonly AbilityMention[] = [],
 ): DerivedAbilityView => {
   const label = (sourceId: string) => sourceLabel(sourceId, modifierLabels);
   const renamed = [...ability.modifications]
@@ -212,7 +236,7 @@ export const derivedAbilityView = (
   const changedBy = new Map<MechanicField, string[]>();
   for (const part of ability.modifications) {
     for (const op of part.ops) {
-      if (part.unapplied.includes(op)) continue;
+      if (part.unapplied.includes(op) || isValueOp(op)) continue;
       const field = OP_FIELD[op.op];
       const sources = changedBy.get(field) ?? [];
       if (!sources.includes(label(part.sourceId)))
@@ -239,34 +263,59 @@ export const derivedAbilityView = (
     ];
   });
 
+  for (const { label: name, value, was, sourceIds } of ability.values ?? [])
+    stats.push({
+      field: "value",
+      label: name,
+      value: stripLinks(value),
+      changed: { was: stripLinks(was), sources: sourceIds.map(label) },
+    });
+  const wordsOfRule = new Map(mentions.map((it) => [it.ruleId, it]));
+  const curated = new Set(ability.modifications.map(({ ruleId }) => ruleId));
+
   return {
     ...(renamed ? { rename: renamed } : {}),
     ...(ability.text ? { text: ability.text } : {}),
     stats,
-    modifications: ability.modifications.map((part, index) => {
-      const fields = [
-        ...new Set(
-          part.ops
-            .filter((op) => !part.unapplied.includes(op))
-            .map((op) => MECHANIC_LABELS[OP_FIELD[op.op]].toLowerCase()),
-        ),
-      ];
-      return {
-        key: `${part.sourceId}-${index}`,
-        source: label(part.sourceId),
-        ...(part.rename
-          ? {
-              rename: {
-                ...(baseName ? { from: baseName } : {}),
-                to: part.rename,
-              },
-            }
-          : {}),
-        fields,
-        ...(part.note ? { note: part.note } : {}),
-        unapplied: part.unapplied.map(opText),
-      };
-    }),
+    modifications: [
+      ...ability.modifications.map((part, index) => {
+        const fields = [
+          ...new Set(
+            part.ops.filter((op) => !part.unapplied.includes(op)).map(opField),
+          ),
+        ];
+        // A change that is only numbers borrows the words of its rule, which often say more.
+        const note =
+          part.note ??
+          (part.rename || part.text
+            ? undefined
+            : wordsOfRule.get(part.ruleId)?.text);
+        return {
+          key: `${part.sourceId}-${index}`,
+          source: label(part.sourceId),
+          ...(part.rename
+            ? {
+                rename: {
+                  ...(baseName ? { from: baseName } : {}),
+                  to: part.rename,
+                },
+              }
+            : {}),
+          fields,
+          ...(note ? { note } : {}),
+          unapplied: part.unapplied.map(opText),
+        };
+      }),
+      ...mentions
+        .filter(({ ruleId }) => !curated.has(ruleId))
+        .map(({ ruleId, source, text }) => ({
+          key: ruleId,
+          source,
+          fields: [],
+          note: text,
+          unapplied: [],
+        })),
+    ],
     legacy: ability.legacy,
     ...(ability.lost?.length ? { lostBy: ability.lost.map(label) } : {}),
     chanceBonuses: ability.chanceBonus.parts.map((part) => ({

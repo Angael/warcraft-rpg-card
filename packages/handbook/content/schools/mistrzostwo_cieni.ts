@@ -193,6 +193,7 @@ const data: SchoolFile = {
       text: "Zwiększa szansę na sukces akcji „Ukrycie” o 5. Kiedy postać rozpoczyna turę w Ukryciu, regeneruje 1 punkt Energii.",
       circle: 2,
       activation: "pasywna",
+      grants: [{ kind: "skillChance", skillId: "skill:ukrycie", amount: 5 }],
     },
     {
       id: "ability:mistrzostwo_cieni:kombinacja",

@@ -53,6 +53,24 @@ const data: PathFile = {
               amount: 2,
               schoolIds: ["abilitySchool:ksiega_mocy_tajemnych"],
             },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 0,
+              per: {
+                of: "boughtAbilities",
+                every: 1,
+                max: 10,
+                abilities: {
+                  schoolIds: [
+                    "abilitySchool:rownowaga",
+                    "abilitySchool:dzikosc",
+                    "abilitySchool:odnowienie",
+                  ],
+                  activeOnly: true,
+                },
+              },
+            },
           ],
         },
         {
@@ -72,6 +90,9 @@ const data: PathFile = {
           text: "Otrzymujesz zdolność „Astrologia”, nawet jeśli nie spełniasz wymagań. Wykonując rzut na sukces „Astrologii” rzucasz 2 razy i wybierasz lepszy wynik.",
           classPathId: "classPath:druid:adept_astromancji",
           level: 1,
+          grants: [
+            { kind: "ability", abilityId: "ability:rownowaga:astrologia" },
+          ],
         },
       ],
     },
@@ -95,6 +116,13 @@ const data: PathFile = {
           text: "sojusznicy objęci „Filarem Słonecznym” otrzymują bonus +1 do wszystkich efektów leczących na okres 3 kolejnych tur. Koszt tej zdolności obniża się o 1.",
           classPathId: "classPath:druid:adept_astromancji",
           level: 3,
+          grants: [
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:rownowaga:filar_sloneczny",
+              ops: [{ op: "addCost", resource: "energy", amount: -1 }],
+            },
+          ],
         },
         {
           id: "pathOption:druid:adept_astromancji:3:ulotna_materia",
@@ -183,12 +211,16 @@ const data: PathFile = {
             {
               kind: "modifySchool",
               schoolId: "abilitySchool:rownowaga",
-              note: "zwiększa zasięg wszystkich zdolności z Księgi Równowagi druida oraz Mocy Tajemnych maga o 1/10 PER.",
+              ops: [
+                { op: "addRange", amount: 0, per: { of: "PER", every: 10 } },
+              ],
             },
             {
               kind: "modifySchool",
               schoolId: "abilitySchool:ksiega_mocy_tajemnych",
-              note: "zwiększa zasięg wszystkich zdolności z Księgi Równowagi druida oraz Mocy Tajemnych maga o 1/10 PER.",
+              ops: [
+                { op: "addRange", amount: 0, per: { of: "PER", every: 10 } },
+              ],
             },
           ],
         },

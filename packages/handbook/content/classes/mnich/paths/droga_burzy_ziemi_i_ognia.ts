@@ -263,6 +263,11 @@ const data: PathFile = {
               kind: "ability",
               abilityId: "ability:powietrze:blyskawica",
             },
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:powietrze:blyskawica",
+              ops: [{ op: "addCost", resource: "energy", amount: -1 }],
+            },
           ],
         },
         {
@@ -305,6 +310,12 @@ const data: PathFile = {
           text: "esencje poboczne mogą korzystać ze zdolności z ksiąg Mnicha. Otrzymujesz zdolność „Połączenie Duszy”, mogąc wybrać Ogień, Błyskawicę lub Ziemię [jeśli już posiadałeś tę zdolność i/lub inną wybraną moc, zamieniona jest na te 3 moce połączone]. Po rozdzieleniu, każda z esencji posiada odpowiadającą jej moc.",
           classPathId: "classPath:mnich:droga_burzy_ziemi_i_ognia",
           level: 22,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:chodzacy_po_wietrze:polaczenie_duszy",
+            },
+          ],
         },
         {
           id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:22:ostateczna_fala_zywiolow",

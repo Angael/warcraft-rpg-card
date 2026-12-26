@@ -118,6 +118,11 @@ const data: PathFile = {
               kind: "abilityLoss",
               abilityId: "ability:harmonia_zywiolow:moc_duchow",
             },
+            {
+              kind: "ability",
+              abilityId:
+                "ability:ksiega_zmierzchu:dziedzictwo_czarnego_imperium",
+            },
           ],
         },
         {

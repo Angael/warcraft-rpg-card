@@ -58,6 +58,14 @@ const data: PathFile = {
               kind: "schoolLoss",
               schoolId: "abilitySchool:wsparcie",
             },
+            {
+              kind: "ability",
+              abilityId: "ability:przetrwanie:ognista_pulapka",
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:przetrwanie:zamrazajaca_pulapka",
+            },
           ],
         },
         {
@@ -78,6 +86,12 @@ const data: PathFile = {
               turns: 0.5,
             },
           },
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:przetrwanie:wyczucie_zagrozenia",
+            },
+          ],
         },
         {
           id: "pathOption:majster:inzynieria_saperska:1:opt_3",
@@ -122,6 +136,12 @@ const data: PathFile = {
           text: 'otrzymujesz zdolność "Wyposażenie Partyzanckie”. Użycie materiału wybuchowego wydłuża działanie bonusu do 2 tur.',
           classPathId: "classPath:majster:inzynieria_saperska",
           level: 3,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:przetrwanie:wyposazenie_partyzanckie",
+            },
+          ],
         },
         {
           id: "pathOption:majster:inzynieria_saperska:3:plan_b",

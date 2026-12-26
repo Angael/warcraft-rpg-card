@@ -90,6 +90,15 @@ const data: PathFile = {
               kind: "ability",
               abilityId: "ability:ksiega_ognia:uderzenie_plomieni",
             },
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:ksiega_ognia:uderzenie_plomieni",
+              ops: [
+                { op: "addCost", resource: "energy", amount: 2 },
+                { op: "addCost", resource: "stamina", amount: 1 },
+                { op: "setValue", value: "damage", formula: "1d8+1/15 SPT" },
+              ],
+            },
           ],
         },
         {

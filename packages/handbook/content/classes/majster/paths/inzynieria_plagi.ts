@@ -66,6 +66,12 @@ const data: PathFile = {
           text: "otrzymujesz zdolność „Recykling Golemów” (nawet jeśli nie spełniasz wymagań). Możesz używać tej zdolności na zwłokach, wykonując rzut na „Pierwszą Pomoc & Medycynę” zamiast „Mistycyzmu”.",
           classPathId: "classPath:majster:inzynieria_plagi",
           level: 1,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:inzynieria_ogolna:recykling_golemow",
+            },
+          ],
         },
         {
           id: "pathOption:majster:inzynieria_plagi:1:eksperymentator",

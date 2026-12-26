@@ -38,7 +38,8 @@ describe("who has Energia and Gniew at once", () => {
   it.each([
     ["ability:furbolgi:dar_ursola", "race:furbolgi", 8],
     ["ability:koboldy:swiecunia", "race:koboldy", 8],
-    ["ability:zarodnikowce:magia_zarodnikow", "race:zarodnikowce", 7],
+    // 5 + 1/5 poziomu, less 1 for Zgrzybiały Osobnik, which comes with it.
+    ["ability:zarodnikowce:magia_zarodnikow", "race:zarodnikowce", 6],
   ])("%s gives Energia only to a warrior", (entryId, race, max) => {
     const warrior = bothPools(entryId, undefined, race);
     expect(warrior.resources.energy?.max).toBe(max);

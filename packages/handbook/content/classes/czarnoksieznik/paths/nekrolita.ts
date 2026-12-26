@@ -222,6 +222,11 @@ const data: PathFile = {
               stat: "CHA",
               amount: -2,
             },
+            {
+              kind: "ability",
+              abilityId: "ability:nieumarli:wola_nieumarlego",
+            },
+            { kind: "ability", abilityId: "ability:nieumarli:przegnily_umysl" },
           ],
         },
         {
@@ -338,6 +343,21 @@ const data: PathFile = {
                 },
               ],
             },
+            {
+              kind: "ability",
+              abilityId: "ability:pomsta:cios_krzyzowca",
+              when: { has: "talent:rycerz_smierci:10:wladca_smierci" },
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:pomsta:swiete_porazenie",
+              when: { has: "talent:rycerz_smierci:10:wladca_smierci" },
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:ochrona:konsekracja",
+              when: { has: "talent:rycerz_smierci:10:wladca_smierci" },
+            },
           ],
         },
       ],
@@ -364,6 +384,13 @@ const data: PathFile = {
           text: "zwiększa obrażenia zdolności „Agonia” o +1.\n\nKiedy cel objęty zdolnością traci przytomność, czas działania „Agonii” zostaje wydłużony o 3 tury. Zdolność ta zadaje 200% obrażeń nieprzytomnym celom.\n\nJeśli cel objęty „Agonią” umrze po otrzymaniu obrażeń od tej zdolności przynajmniej raz w czasie okresu braku przytomności, Nekrolita zregeneruje 1 punkt Energii, jak również będzie mógł użyć na nim zdolności „Ożywione Zwłok” jako akcji darmowej.",
           classPathId: "classPath:czarnoksieznik:nekrolita",
           level: 17,
+          grants: [
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:cierpienie:agonia",
+              ops: [{ op: "addValue", value: "damage", formula: "1" }],
+            },
+          ],
         },
         {
           id: "pathOption:czarnoksieznik:nekrolita:17:umysl_spaczenia_i_smierci",
@@ -374,6 +401,19 @@ const data: PathFile = {
           text: "postać może wygenerować sobie 4 punkty [[Szaleństwa|keyword:szalenstwo]], by jako akcja darmowa uzyskać 1 punkt Mocy Runicznej lub 2 Fragmenty Duszy. Zwiększa zasięg zdolności Nekrolity o 1/25 Szaleństwa. Jeśli postać posiada 90 Szaleństwa lub więcej, zyskuje dodatkowo 2 punkty Odporności na Magię.",
           classPathId: "classPath:czarnoksieznik:nekrolita",
           level: 17,
+          grants: [
+            {
+              kind: "modifySchool",
+              books: "all",
+              ops: [
+                {
+                  op: "addRange",
+                  amount: 0,
+                  per: { of: "madness", every: 25 },
+                },
+              ],
+            },
+          ],
         },
         {
           id: "pathOption:czarnoksieznik:nekrolita:17:infuzja",

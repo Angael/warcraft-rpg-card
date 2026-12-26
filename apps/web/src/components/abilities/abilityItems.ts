@@ -10,6 +10,8 @@
  */
 import type { AbilityListItem } from "@/components/abilities/AbilityList";
 import { derivedAbilityView } from "@/components/abilities/derivedAbilityView";
+import { circleLabel, isCircleClosed } from "@/domain/abilities/abilityBook";
+import { abilityMentions } from "@/domain/abilities/abilityMentions";
 import {
   type HandbookAbility,
   handbookAbility,
@@ -65,10 +67,21 @@ export const buildAbilityItems = (
     if (engine) shown.add(engine);
     const catalog = handbookAbility(stored.abilityId);
     const engineView = engine
-      ? derivedAbilityView(engine, derived.modifierLabels)
+      ? derivedAbilityView(
+          engine,
+          derived.modifierLabels,
+          abilityMentions(derived, engine.handbookId),
+        )
       : undefined;
+    const closed =
+      engine?.bought &&
+      !engine.lost?.length &&
+      !engine.grantedBy.length &&
+      catalog &&
+      isCircleClosed(catalog, derived.classId, derived);
     const view = engineView && {
       ...engineView,
+      ...(closed ? { closedCircle: circleLabel(catalog.circle ?? 0) } : {}),
       legacy: engineView.legacy && !isFreeFromOpenBook(catalog, derived),
     };
     // Granted and not bought: the engine brings it back, so it can't be removed.
@@ -114,7 +127,11 @@ export const buildAbilityItems = (
         key: rowKey(ability.handbookId, NOT_STORED_INDEX),
         index: NOT_STORED_INDEX,
         ability: { ...resolved, name: ability.name ?? resolved.name },
-        derived: derivedAbilityView(ability, derived.modifierLabels),
+        derived: derivedAbilityView(
+          ability,
+          derived.modifierLabels,
+          abilityMentions(derived, ability.handbookId),
+        ),
         ...questOf(ability.handbookId),
       };
     });

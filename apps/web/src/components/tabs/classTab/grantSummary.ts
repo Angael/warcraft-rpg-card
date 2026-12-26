@@ -79,7 +79,7 @@ const bonus = ({
   per,
 }: { amount: number; per?: GrantScale }): { value: string; tail: string } => {
   if (!per) return { value: signed(amount), tail: "" };
-  const { of, every, times = 1, max } = per;
+  const { of, every, times = 1, max, abilities } = per;
   const name = of.startsWith("skill:")
     ? getSkillNameByKey(of)
     : (SCALE_LABEL[of] ?? of);
@@ -96,7 +96,9 @@ const bonus = ({
       ? `za każde ${every} ${name}`
       : of.startsWith("basicSkills")
         ? `za każdą z umiejętności podstawowych na poziomie ${of.slice(-1)}`
-        : `za każdy punkt ${name}`;
+        : of === "boughtAbilities" || of === "knownAbilities"
+          ? `za każdą ${of === "boughtAbilities" ? "wykupioną" : "poznaną"} zdolność${abilities?.activeOnly ? " aktywną" : ""}${abilities?.schoolIds ? ` (${abilities.schoolIds.map(schoolName).join(", ")})` : ""}`
+          : `za każdy punkt ${name}`;
   return {
     value: `${amount ? signed(amount) : ""}+${times}`,
     tail: ` ${each}${max ? ` (maks. ${max})` : ""}`,
@@ -160,9 +162,21 @@ const summarizeEffect = (
     case "abilityLoss":
       return [{ label: `Utrata: ${abilityName(grant.abilityId)}` }];
     case "abilityChance":
-      return [{ label: `Szansa na sukces zdolności ${signed(grant.amount)}` }];
+      return [
+        {
+          label: `${grant.abilityId ? `${abilityName(grant.abilityId)}: szansa` : "Szansa na sukces zdolności"} ${bonusLabel(grant, "")}`,
+        },
+      ];
     case "modifySchool":
-      return [{ label: `Zmienia księgę: ${schoolName(grant.schoolId)}` }];
+      return [
+        {
+          label: grant.schoolId
+            ? `Zmienia księgę: ${schoolName(grant.schoolId)}`
+            : grant.books === "class"
+              ? "Zmienia zdolności z ksiąg klasy"
+              : "Zmienia wszystkie zdolności",
+        },
+      ];
     case "abilityOrPoints":
       return [
         {

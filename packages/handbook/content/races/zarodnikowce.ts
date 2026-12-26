@@ -69,6 +69,12 @@ const data: RaceFile = {
       name: "Magia Zarodników",
       page: 50,
       text: "zyskujesz dostęp do Wielkiej Księgi Grzybów. Otrzymujesz zdolność „Zgrzybiały Osobnik” z tej księgi, nawet jeśli nie spełniasz warunków, jednak Awanse liczą się dopiero od poziomu 8mego postaci. Nie możesz wykupić zdolności „Grzyb z Wnętrza” tej księgi. Jeśli nie masz zasobu Energii, otrzymujesz go: wynosi 5+1/5 poziomu.",
+      grants: [
+        {
+          kind: "ability",
+          abilityId: "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik",
+        },
+      ],
     },
     {
       id: "ability:zarodnikowce:znajomosc_botaniki",
@@ -76,6 +82,12 @@ const data: RaceFile = {
       name: "Znajomość botaniki",
       page: 50,
       text: "zyskujesz zdolność „Herbalizm” z Księgi Tajemnic Alchemicznych.",
+      grants: [
+        {
+          kind: "ability",
+          abilityId: "ability:ksiega_tajemnic_alchemicznych:herbalizm",
+        },
+      ],
     },
     {
       id: "ability:zarodnikowce:rozsianie_zarodnikow",

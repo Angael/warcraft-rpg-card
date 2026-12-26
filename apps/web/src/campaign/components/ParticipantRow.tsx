@@ -1,3 +1,7 @@
+import {
+  characterArmor,
+  characterSpeed,
+} from "@/domain/character/combatSummary";
 /**
  * Why: one character or creature of a campaign as a Warcraft unit frame: the portrait, then its name over its
  * resources; next to it the statuses and, for the GM, a free private note. Initiative shows only while everybody rolls
@@ -9,10 +13,7 @@
  * Keep out: dragging, sending actions and dialogs (callers pass handlers), rare changes such as removing a
  * player (CampaignSettingsPage).
  */
-import {
-  characterArmor,
-  characterSpeed,
-} from "@/domain/character/combatSummary";
+import { vitalPool } from "@/domain/character/vital";
 import type { Character } from "@/types/character";
 import { Button, IconButton, PlainButton, Text, Tooltip, cx } from "@/ui";
 import {
@@ -97,7 +98,7 @@ export function ParticipantRow({
   /** Narrow rows have no empty note field, only a button that opens it. */
   const [noteOpen, setNoteOpen] = useState(false);
   const unconscious =
-    (character?.resources.health.current ??
+    ((character && vitalPool(character.resources).current) ??
       health?.current ??
       participant.condition ??
       1) <= 0;

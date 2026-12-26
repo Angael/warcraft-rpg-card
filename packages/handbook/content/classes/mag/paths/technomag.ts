@@ -221,6 +221,12 @@ const data: PathFile = {
           text: "otrzymujesz zdolność „Mech-Plecak”. Waga „Mech-Plecaka” jest niwelowana, jeśli nosisz jeden z Magicznych Wynalazków („Mech Plecak” staje się ich modyfikacją). Zniszczenie „Mech Plecaka” nie niszczy Magicznego Wynalazku.",
           classPathId: "classPath:mag:technomag",
           level: 16,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:fortyfikacja:projekt_mech_plecak",
+            },
+          ],
         },
         {
           id: "pathOption:mag:technomag:16:opt_4",

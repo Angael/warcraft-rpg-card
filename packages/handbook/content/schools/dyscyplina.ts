@@ -321,6 +321,13 @@ const data: SchoolFile = {
       activation: "pasywna",
       circle: 3,
       puCost: 0,
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:dyscyplina:pokuta",
+          ops: [{ op: "setValue", value: "damage", formula: "1d8+1/20 SPT" }],
+        },
+      ],
     },
     {
       id: "ability:dyscyplina:zarzut",

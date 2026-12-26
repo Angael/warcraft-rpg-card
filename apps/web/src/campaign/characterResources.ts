@@ -1,14 +1,15 @@
+import {
+  RESOURCE_VISUALS,
+  customVisual,
+} from "@/components/shared/resourceVisuals";
+import { classResourcePools, customPools } from "@/domain/character/extraPools";
 /**
  * Why: the resources of a character or creature as the campaign screens show them: the same icons, colours
  * and rules text as the bars on the owner's sheet.
  * Use in: ParticipantRow and PartySheetDialog, with ResourceValue.
  * Keep out: applying an edit to a save (resourceValues, packages/campaign).
  */
-import {
-  RESOURCE_VISUALS,
-  customVisual,
-} from "@/components/shared/resourceVisuals";
-import { classResourcePools, customPools } from "@/domain/character/extraPools";
+import { hasHealth } from "@/domain/character/vital";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { poolHint } from "@/lib/poolHint";
 import type { Character } from "@/types/character";
@@ -44,11 +45,13 @@ export const HEALTH: ResourceFace = {
   canBeNegative: true,
 };
 
-/** What a fight needs, always in this order; class resources and the player's own only when there are any. */
+/** What a fight needs, always in this order and first the pool that hits take from; class resources and the player's own only when there are any. */
 export const combatResources = (character: Character): CharacterResource[] => {
   const { health, energy, rage, stamina } = character.resources;
   return [
-    { key: "health", ...HEALTH, ...health },
+    ...(hasHealth(character.resources)
+      ? [{ key: "health" as const, ...HEALTH, ...health }]
+      : []),
     ...(energy
       ? [
           {

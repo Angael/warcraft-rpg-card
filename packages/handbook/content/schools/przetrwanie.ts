@@ -46,6 +46,9 @@ const data: SchoolFile = {
       text: "Zwiększa szansę na test na Spostrzegawczość o 10.",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        { kind: "skillChance", skillId: "skill:spostrzegawczosc", amount: 10 },
+      ],
     },
     {
       id: "ability:przetrwanie:aspekt_malpy",

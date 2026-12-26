@@ -12,6 +12,8 @@ export interface CustomResource extends Pool {
     | "drop"
     | "eye"
     | "potion";
+  /** Charges gathered in play ("Gwiezdny Pył"): at rest there are none. */
+  startsEmpty?: true;
   color?: "slate" | "teal" | "rose" | "indigo" | "umber";
 }
 

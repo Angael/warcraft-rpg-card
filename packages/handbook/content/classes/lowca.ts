@@ -327,6 +327,7 @@ const data: ClassFile = {
           classId: "class:lowca",
           level: 15,
           activation: "pasywna",
+          grants: [{ kind: "skillChance", skillId: "skill:unik", amount: 5 }],
         },
         {
           id: "talent:lowca:15:duchowa_koncentracja",

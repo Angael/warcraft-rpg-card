@@ -152,6 +152,12 @@ const data: PathFile = {
           text: "zyskujesz zdolność pasywną „Zasoby Rytualne”. O świecie każdego dnia generujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] w Puli Rytualnej.",
           classPathId: "classPath:szaman:mowca_duchow",
           level: 8,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:harmonia_zywiolow:zasoby_rytualne",
+            },
+          ],
         },
         {
           id: "pathOption:szaman:mowca_duchow:8:wierzchowiec_duchow",

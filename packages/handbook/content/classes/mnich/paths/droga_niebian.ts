@@ -221,6 +221,23 @@ const data: PathFile = {
               ],
               activeOnly: true,
             },
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 0,
+              per: {
+                of: "boughtAbilities",
+                every: 1,
+                max: 10,
+                abilities: {
+                  schoolIds: [
+                    "abilitySchool:swiatlo",
+                    "abilitySchool:ochrona",
+                    "abilitySchool:pomsta",
+                  ],
+                },
+              },
+            },
           ],
         },
       ],

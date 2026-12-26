@@ -125,13 +125,22 @@ export const abilityTextView = (
   const split = splitAbilityText(description);
   let prose = derived?.text ?? split.prose;
   const engine = new Map(
-    (derived?.stats ?? []).map((stat) => [stat.field, stat]),
+    (derived?.stats ?? []).flatMap((stat) =>
+      stat.field === "value" ? [] : [[stat.field, stat] as const],
+    ),
+  );
+  const values = new Map(
+    (derived?.stats ?? []).flatMap((stat) =>
+      stat.field === "value" ? [[stat.label.toLowerCase(), stat] as const] : [],
+    ),
   );
 
   const stats: AbilityTextStat[] = split.stats.map((stat, index) => {
     const field = FIELD_BY_LABEL.get(stat.label.toLowerCase());
-    const known = field ? engine.get(field) : undefined;
-    if (known) engine.delete(field as MechanicField);
+    const known = field
+      ? engine.get(field)
+      : values.get(stat.label.toLowerCase());
+    if (known && field) engine.delete(field);
     // The engine computes only the first payment; the repeated one stays as printed.
     const again =
       field === "cost" ? splitRepeatedCost(stat.value)?.again : undefined;

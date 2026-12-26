@@ -62,6 +62,7 @@ import {
   type DerivedStat,
   type GrantPointPool,
 } from "@wrpg/handbook";
+import { abilityCount } from "./abilityCounts";
 import {
   BASE_DESTINY_POINTS,
   type EngineInputs,
@@ -80,6 +81,7 @@ import {
 import {
   type AbilityModification,
   type AbilityPointPool,
+  type ChangedValue,
   type HandbookSchoolId,
   collectUnlocks,
   effectiveAbility,
@@ -160,6 +162,8 @@ export interface DerivedAbility {
   baseMechanics?: AbilityMechanics;
   /** Effective cost, cooldown, range and cast time (handbook + modifications). */
   mechanics?: AbilityMechanics;
+  /** Damage, healing or shield formulas a modification changed. */
+  values?: ChangedValue[];
   /** Per-source modifications (rename, notes, mechanics ops), in apply order. */
   modifications: AbilityModification[];
   /**
@@ -201,7 +205,8 @@ export interface DerivedCharacter {
   characteristics: Record<Characteristic, DerivedCharacteristic>;
   skills: Record<SkillKey, DerivedSkill>;
   resources: {
-    health: { max: number; bonus: Breakdown };
+    /** `replacedBy`: the character has no Życie, and that pool takes the hits (max is 0, ./pools.ts). */
+    health: { max: number; bonus: Breakdown; replacedBy?: "energy" };
     /** Energia and Gniew, each only when the character has it (./pools.ts). */
     energy?: DerivedPool;
     rage?: DerivedPool;
@@ -419,12 +424,17 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
   const sum = (parts: readonly { amount: number }[] | undefined) =>
     (parts ?? []).reduce((total, { amount }) => total + amount, 0);
 
-  const plain: ScaleValues = (source) =>
-    source === "level"
-      ? inputs.level
-      : source === "madness"
-        ? (inputs.madness ?? 0)
-        : undefined;
+  const countAbilities = abilityCount(inputs.boughtAbilityIds, [
+    ...walked.reachedIds,
+  ]);
+  const plain: ScaleValues = (source, abilities) =>
+    source === "boughtAbilities" || source === "knownAbilities"
+      ? countAbilities(source, abilities)
+      : source === "level"
+        ? inputs.level
+        : source === "madness"
+          ? (inputs.madness ?? 0)
+          : undefined;
   const { ranks, increases } = collect(plain);
   const skills = deriveSkills({
     grants: withCustomSkillRanks(ranks, inputs.customSkillRanks ?? {}),
@@ -440,19 +450,19 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
       ({ id, category }) =>
         category === "basic" && (skills[id]?.rank ?? 0) >= rank,
     ).length;
-  const withSkills: ScaleValues = (source) => {
+  const withSkills: ScaleValues = (source, abilities) => {
     if (source === "basicSkillsAt3") return basicSkillsAt(3);
     if (source === "basicSkillsAt5") return basicSkillsAt(5);
     return source.startsWith("skill:")
       ? (skills[source as SkillKey]?.rank ?? 0)
-      : plain(source);
+      : plain(source, abilities);
   };
 
   const characteristicsOf = (values: ScaleValues): ScaleValues => {
     const { characteristics } = collect(values).stats;
-    return (source) => {
+    return (source, abilities) => {
       const input = inputs.characteristics[source as Characteristic];
-      if (!input) return values(source);
+      if (!input) return values(source, abilities);
       return (
         input.base +
         input.development +
@@ -471,7 +481,7 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
   const { stats } = collect(after);
   const modified = (kind: EngineModifier["target"]["kind"]) =>
     sum(inputs.modifiers.filter(({ target }) => target.kind === kind));
-  const all: ScaleValues = (source) =>
+  const all: ScaleValues = (source, abilities) =>
     source === "criticalChance"
       ? calculateCriticalHitChance(after("PER") ?? 0) +
         sum(
@@ -484,7 +494,7 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
         ? calculateMovement(after("AGY") ?? 0) +
           sum(stats.movement.movement) +
           modified("movement")
-        : after(source);
+        : after(source, abilities);
   return {
     ...walked,
     grants: walked.grants.flatMap(
@@ -583,16 +593,21 @@ const deriveWith = (
       ability.handbookId,
       unlocks.modifications,
       book,
+      inputs.classId,
     );
     ability.mechanics = effective.mechanics;
     if (effective.baseMechanics)
       ability.baseMechanics = effective.baseMechanics;
     if (effective.text) ability.text = effective.text;
+    if (effective.values) ability.values = effective.values;
     ability.modifications = effective.modifications;
     const name = effective.name ?? handbookNameOf(ability.handbookId);
     if (name) ability.name = name;
     if (ability.handbookId.startsWith("ability:")) {
-      for (const part of unlocks.abilityChances)
+      for (const part of [
+        ...unlocks.abilityChances,
+        ...(unlocks.ownChances[ability.handbookId] ?? []),
+      ])
         addPart(ability.chanceBonus, part.sourceId, part.amount);
     }
     for (const part of (book && unlocks.schoolChances[book]) || [])
@@ -813,9 +828,14 @@ const deriveWith = (
   ): DerivedPool | undefined => {
     const rule = pools[key];
     if (!rule) return undefined;
-    const { base, ...source } = rule;
+    const { base, replacesHealth: _, ...source } = rule;
     const bonus = resource(key);
-    const value = base({ stat: total, level: inputs.level, energyMax });
+    const value = base({
+      stat: total,
+      level: inputs.level,
+      size: inputs.size,
+      energyMax,
+    });
     return { ...source, max: floorNonNegative(value + bonus.total), bonus };
   };
   const energy = derivedPool("energy", 0);
@@ -842,11 +862,16 @@ const deriveWith = (
     skills,
     resources: {
       health: {
-        max: floorNonNegative(
-          calculateMaxHealth(total("STA"), inputs.level, inputs.size) +
-            healthBonus.total,
-        ),
+        max: pools.energy?.replacesHealth
+          ? 0
+          : floorNonNegative(
+              calculateMaxHealth(total("STA"), inputs.level, inputs.size) +
+                healthBonus.total,
+            ),
         bonus: healthBonus,
+        ...(pools.energy?.replacesHealth
+          ? { replacedBy: "energy" as const }
+          : {}),
       },
       ...(energy ? { energy } : {}),
       ...(rage ? { rage } : {}),

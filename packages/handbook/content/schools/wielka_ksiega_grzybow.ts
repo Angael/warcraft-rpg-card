@@ -306,6 +306,16 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [
+        {
+          kind: "ability",
+          abilityId: "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz",
+        },
+        {
+          kind: "ability",
+          abilityId: "ability:zakazana_ksiega_nekromancji:ozywienie_zwlok",
+        },
+      ],
     },
     {
       id: "ability:wielka_ksiega_grzybow:dobre_grzyby",
