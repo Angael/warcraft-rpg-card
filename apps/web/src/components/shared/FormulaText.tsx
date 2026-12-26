@@ -87,8 +87,15 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
             ×{" "}
           </span>
         )}
-        {term.label}{" "}
-        <span className={s.base}>{String(term.base).replace(".", ",")}</span>
+        {term.token === "LVL" ? term.label : term.token}
+        {term.fraction ? (
+          <>
+            {" "}
+            <span className={s.base}>
+              {String(term.base).replace(".", ",")}
+            </span>
+          </>
+        ) : null}
       </span>
       <span className={s.value}>{String(term.value).replace(".", ",")}</span>
     </>
@@ -96,7 +103,7 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
 }
 
 /**
- * Tooltip body: one row per term with the character's value, then "= result". The handbook formula being
+ * Tooltip body: a two-column table, one row per term (named by the shortcut the formula uses) with the character's value, then the result. The handbook formula being
  * explained is the tooltip's title tab (outside a tooltip: above the rows). Accent is reserved for the result (it matches the inline number).
  */
 export function FormulaBreakdown({
@@ -129,7 +136,7 @@ export function FormulaBreakdown({
         {segment.terms.length > 0 ? (
           <span className={s.divider} aria-hidden />
         ) : null}
-        <span className={s.sign}>=</span>
+        <span className={s.totalLabel}>Wynik</span>
         <span className={s.total}>
           {resultText(segment.result)}
           {unit}

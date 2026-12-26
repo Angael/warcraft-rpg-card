@@ -29,8 +29,14 @@ describe("FormulaText", () => {
     if (seg.type !== "formula") throw new Error("expected formula");
     const html = text(renderToStaticMarkup(<FormulaBreakdown segment={seg} />));
     expect(html).toContain("Rzut kością1d8");
-    expect(html).toContain("1/20 × Siła 522");
-    expect(html).toContain("=1d8 + 2");
+    expect(html).toContain("1/20 × STR 522");
+    expect(html).toContain("Wynik1d8 + 2");
+  });
+  it("gives a whole stat's value once", () => {
+    const seg = resolveFormulas("STR + 10", values, true)[0]!;
+    if (seg.type !== "formula") throw new Error("expected formula");
+    const html = text(renderToStaticMarkup(<FormulaBreakdown segment={seg} />));
+    expect(html).toContain("STR52+Stała10Wynik62");
   });
   it.each([
     ["3+1/20 CHA", "3 + 1/20 CHA"],

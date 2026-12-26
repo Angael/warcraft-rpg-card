@@ -16,14 +16,23 @@
   font-size: var(--fs-sm);
 }
 
-/* sign | term | value; the wide gap before the value column keeps numbers easy to scan. */
+/* sign | term | value, with a rule down the left of the value column. */
 .rows {
+  position: relative;
   display: grid;
   grid-template-columns: 1ch 1fr auto;
   column-gap: 8px;
   row-gap: 4px;
   align-items: baseline;
   font-variant-numeric: tabular-nums;
+}
+
+.rows::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  grid-column: 3;
+  border-left: 1px solid var(--border);
 }
 
 .sign {
@@ -55,7 +64,7 @@
 }
 
 .value {
-  padding-left: 24px;
+  padding-left: 16px;
   text-align: right;
   font-weight: 600;
   color: var(--text);
@@ -67,8 +76,14 @@
   border-top: 1px solid var(--border);
 }
 
+.totalLabel {
+  grid-column: 1 / 3;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
 .total {
-  grid-column: 2 / -1;
+  padding-left: 16px;
   text-align: right;
   font-size: var(--fs-md);
   font-weight: 700;
