@@ -3,7 +3,7 @@
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import { openApp, readSave, seedSave } from "@/test/renderApp";
 import { screen, waitFor, within } from "@testing-library/react";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 
 it("a mount from the handbook is ridden and changes the rider's numbers", async () => {
   seedSave(dalinar);
@@ -190,6 +190,35 @@ it("companions of one name are numbered", async () => {
   await user.click(await screen.findByRole("menuitem", { name: "Duplikuj" }));
   await screen.findByRole("article", { name: "Koń bitewny (1)" });
   await screen.findByRole("article", { name: "Koń bitewny (2)" });
+});
+
+it("creatures called in the battle view are looked for on the companions tab, not among the battle cards", async () => {
+  seedSave(dalinar);
+  await openApp("/abilities");
+  await screen.findByText("Heroiczny cios");
+  await waitFor(() => expect(readSave().character.companions).toEqual([]));
+  const save = readSave();
+  save.character.abilities.push({
+    abilityId: "ability:odnowienie:sadzonki",
+    bought: true,
+  });
+  seedSave(save);
+  const shown: Element[] = [];
+  const scroll = vi
+    .spyOn(Element.prototype, "scrollIntoView")
+    .mockImplementation(function (this: Element) {
+      if (this.matches("[data-companion]")) shown.push(this);
+    });
+
+  const user = await openApp("/battle");
+  await user.click(await screen.findByRole("button", { name: "3 Sadzonki" }));
+  await user.click(await screen.findByRole("button", { name: "Przywołaj" }));
+  await screen.findByRole("button", { name: "Cofnij" });
+
+  expect(window.location.pathname).toBe("/companions");
+  expect(shown).toHaveLength(1);
+  expect(shown[0]?.isConnected).toBe(true);
+  scroll.mockRestore();
 });
 
 it("the words of an ability call its creatures to the companions tab, and it can be undone", async () => {

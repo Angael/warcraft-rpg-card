@@ -47,8 +47,11 @@ const SPARKS = [
   [89, 1200, 260],
 ] as const;
 
+/** Only on the companions tab: the battle view has cards of the same creatures, gone once the tab changes. */
 const cardOf = (id: string) =>
-  document.querySelector<HTMLElement>(`[data-companion="${id}"]`);
+  document.querySelector<HTMLElement>(
+    `[data-companion-board] [data-companion="${id}"]`,
+  );
 
 /** Runs `then` once the new cards are on the page. */
 const whenCardsStand = (
@@ -183,7 +186,8 @@ function Ritual({ summoning }: { summoning: Summoning }) {
           at(left, () => {
             setLeaving(true);
             [...(flyers.current?.children ?? [])].forEach((flyer, i) => {
-              const card = cards[i];
+              // Looked up again: the page may have drawn its cards anew since.
+              const card = cardOf(ids[i] ?? "");
               if (card) fly(flyer as HTMLElement, card, i * BETWEEN);
             });
           });

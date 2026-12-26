@@ -74,7 +74,7 @@ export function CompanionBoard({
         </Card>
       )}
       {shown.length ? (
-        <div className={s.cards}>
+        <div className={s.cards} data-companion-board>
           {shown.map((companion) => {
             const { id } = companion;
             const toName = offers?.offeredTo(id);
