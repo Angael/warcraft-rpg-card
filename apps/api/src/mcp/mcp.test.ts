@@ -1,8 +1,15 @@
 /** Exercise the real HTTP transport, including access changes between calls on the same connection. */
 import { expect, test } from "bun:test";
 import { newNoteId } from "@wrpg/campaign";
+import { PRIVATE_TEXTS } from "../campaignRoutes";
 import { make, table } from "../testTable";
-import { digest, permissions, secret } from "./access";
+import {
+  MAX_PENDING_CLIENTS,
+  type Permission,
+  digest,
+  permissions,
+  secret,
+} from "./access";
 
 type Test = ReturnType<typeof make>;
 function agent(
@@ -370,4 +377,128 @@ test("personal tokens are issued only from the same origin, and cannot administe
   expect(
     (await call("search_handbook", { page: race.page }))[0].text.length,
   ).toBeGreaterThan(10);
+});
+
+test("development is bought in the sheet's paid steps only", async () => {
+  const t = make();
+  const u = await t.user("dev");
+  const call = agent(t, u.id);
+  const { slug, revision } = await call("create_character", {
+    ...input,
+    level: 10,
+  });
+  const develop = (...targets: number[]) =>
+    call("update_character", {
+      slug,
+      revision,
+      actions: targets.map((target) => ({
+        type: "develop",
+        stat: "STR",
+        target,
+      })),
+    });
+  const before = (await call("get_character", { slug })).result;
+  const after = (await develop(5, 20)).summary;
+  expect(after.stats.STR.total - before.stats.STR.total).toBe(20);
+  expect(after.pu.general.spent).toBe(10);
+  for (const wrong of [[1], [4], [25], [100], [10, 5], [5, 5]])
+    await expect(develop(...wrong).then((r) => r ?? "refused")).resolves.toBe(
+      "refused",
+    );
+});
+
+test("a created character starts rested at its level", async () => {
+  const t = make();
+  const u = await t.user("fresh");
+  const { slug } = await agent(t, u.id)("create_character", {
+    ...input,
+    level: 10,
+  });
+  const { character, meta } = JSON.parse(t.db.getCharacter(u.id, slug)!);
+  const { health, stamina, triumph } = meta.limits;
+  expect(character.resources).toMatchObject({
+    health,
+    stamina,
+    triumph,
+    rage: 0,
+  });
+});
+
+test("an agent's edit saved over by a stale tab stays in the history, and edits keep the regular history", async () => {
+  const t = make();
+  const u = await t.user("tab");
+  const call = agent(t, u.id);
+  const created = await call("create_character", input);
+  const { slug } = created;
+  const stale = t.db.getCharacter(u.id, slug)!;
+  const now = Date.now();
+  const day = 86400000;
+  for (let i = 9; i > 0; i--)
+    t.db.putCharacter(u.id, slug, stale, "", now - i * day);
+  const versions = () => t.db.listCharacterVersions(u.id, slug);
+  const daily = () => versions().filter((v) => v.replaced_at < now - day / 2);
+  expect(daily()).toHaveLength(9);
+  let { revision } = await call("get_character", { slug });
+  for (let i = 0; i < 15; i++)
+    ({ revision } = await call("update_character", {
+      slug,
+      revision,
+      dryRun: false,
+      actions: [{ type: "write", field: "background", text: `EDIT ${i}` }],
+    }));
+  expect(daily()).toHaveLength(9);
+  expect(versions()).toHaveLength(20);
+  const tab = { method: "PUT", headers: u.headers, body: stale };
+  // The tab autosaves on: only its first save replaces the agent's edit.
+  for (let i = 0; i < 3; i++)
+    expect((await t.app.request(`/api/characters/${slug}`, tab)).status).toBe(
+      204,
+    );
+  expect(versions()[0].data).toContain("EDIT 14");
+  expect(versions().filter((v) => v.data.includes("EDIT 14"))).toHaveLength(1);
+});
+
+test("a flood of registrations never refuses a new client or drops a consented one", () => {
+  const { db } = make();
+  const { mcp } = db;
+  const { id } = db.upsertUser({ email: "a@x.com" });
+  const client = { name: "x", redirects: ["https://example.org/cb"] };
+  const consented = mcp.register(client);
+  mcp.code({
+    user: id,
+    scopes: [],
+    name: "x",
+    client: consented,
+    redirect: client.redirects[0],
+    challenge: "",
+  });
+  const oldest = mcp.register(client);
+  for (let i = 0; i < MAX_PENDING_CLIENTS; i++) mcp.register(client);
+  expect(mcp.client(oldest)).toBeNull();
+  expect(mcp.client(mcp.register(client))).toEqual(client);
+  expect(mcp.client(consented)).toEqual(client);
+});
+
+test("without the texts permission no private text of the campaign list, nor any note, is returned", async () => {
+  const t = make();
+  const u = await t.user("texts");
+  const { slug } = await agent(t, u.id)("create_character", input);
+  const save = JSON.parse(t.db.getCharacter(u.id, slug)!);
+  for (const key of Object.keys(PRIVATE_TEXTS))
+    if (typeof save.character[key] === "string")
+      save.character[key] = `SECRET ${key}`;
+  save.character.notes = [
+    { id: "n", title: "SECRET", content: "", createdAt: "2026-01-01" },
+  ];
+  t.db.putCharacter(u.id, slug, JSON.stringify(save), "");
+  const read = (scopes: Permission[]) =>
+    agent(
+      t,
+      u.id,
+      t.db.mcp.connect({ user: u.id, name: "r", scopes }),
+    )("get_character", { slug, section: "all" }).then((r) => JSON.stringify(r));
+  expect(await read(["read"])).not.toContain("SECRET");
+  const all = await read(["read", "texts"]);
+  for (const key of Object.keys(PRIVATE_TEXTS))
+    expect(all).toContain(key === "notes" ? "SECRET" : `SECRET ${key}`);
 });

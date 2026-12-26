@@ -17,6 +17,7 @@ import type { Character } from "@/types/character";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
+import { PRIVATE_TEXTS } from "../campaignRoutes";
 import type { Db } from "../db";
 import { type Grant, digest, secret } from "./access";
 import { party } from "./campaign";
@@ -32,6 +33,13 @@ import {
   wizard,
 } from "./characters";
 import { knowledge } from "./knowledge";
+
+/** The texts hidden from the campaign, and the notes on companions and abilities. */
+const privateKeys = new Set([
+  ...Object.keys(PRIVATE_TEXTS),
+  "note",
+  "helperNote",
+]);
 
 export type Register = <T extends z.ZodRawShape>(
   name: string,
@@ -115,18 +123,7 @@ function tools(
     const { migration: _old, characterImageUrl: _image, ...sheet } = c;
     return JSON.parse(
       JSON.stringify(sheet, (key, value) =>
-        !texts &&
-        [
-          "notes",
-          "scratchNotes",
-          "background",
-          "manias",
-          "phobias",
-          "note",
-          "helperNote",
-        ].includes(key)
-          ? undefined
-          : value,
+        !texts && privateKeys.has(key) ? undefined : value,
       ),
     );
   }

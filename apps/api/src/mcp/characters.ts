@@ -11,6 +11,7 @@ import { catalogAbility } from "@/domain/abilities/editor";
 import {
   BASE_CHARACTERISTIC_POOL,
   createCharacterFromWizardInput,
+  readyToPlay,
   recommendedCharacteristics,
 } from "@/domain/character/creation";
 import {
@@ -26,7 +27,11 @@ import {
   setTalentPick,
   walkCharacter,
 } from "@/domain/character/grantPicks";
-import { addAbility, setSkillRank } from "@/domain/character/mutations";
+import {
+  addAbility,
+  refillRaisedDestiny,
+  setSkillRank,
+} from "@/domain/character/mutations";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { ActiveChoice } from "@/domain/engine/handbookGrants";
 import {
@@ -126,10 +131,13 @@ export function create(input: z.infer<typeof wizard>) {
   });
   return {
     complete: true,
-    character: refreshDerivedFields({
-      ...c,
-      experience: { ...c.experience, level: input.level },
-    }),
+    character: refillRaisedDestiny(
+      c,
+      readyToPlay({
+        ...c,
+        experience: { ...c.experience, level: input.level },
+      }),
+    ),
   };
 }
 const talents = (c: Character) =>
@@ -180,7 +188,8 @@ export const actions = z
       z.object({
         type: z.literal("develop"),
         stat: z.enum(CHARACTERISTICS),
-        points: z.int().min(1).max(100),
+        // The handbook sells development only in these steps, as the sheet does.
+        target: z.literal([5, 10, 15, 20]),
       }),
       z.object({
         type: z.literal("train"),
@@ -250,11 +259,12 @@ function change(
     }
     case "develop": {
       const s = c.characteristics[a.stat];
+      check(a.target > s.development, "Cecha ma już ten rozwój");
       return {
         ...c,
         characteristics: {
           ...c.characteristics,
-          [a.stat]: { ...s, development: s.development + a.points },
+          [a.stat]: { ...s, development: a.target },
         },
       };
     }
@@ -281,7 +291,7 @@ export function apply(
   let c = initial;
   for (const action of batch) {
     const before = calculatePuPools(c);
-    c = refreshDerivedFields(change(c, action, texts));
+    c = refillRaisedDestiny(c, refreshDerivedFields(change(c, action, texts)));
     const after = calculatePuPools(c);
     for (const key of ["general", "basic"] as const)
       check(

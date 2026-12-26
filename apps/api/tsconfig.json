@@ -1,14 +1,10 @@
 {
   "compilerOptions": {
     "target": "ES2023",
-    "lib": [
-      "ES2023"
-    ],
+    "lib": ["ES2023"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "types": [
-      "bun"
-    ],
+    "types": ["bun"],
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
@@ -17,14 +13,9 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "paths": {
-      "@/*": [
-        "../web/src/*"
-      ]
+      "@/*": ["../web/src/*"]
     },
     "jsx": "react-jsx"
   },
-  "include": [
-    "src",
-    "e2e"
-  ]
+  "include": ["src", "e2e"]
 }

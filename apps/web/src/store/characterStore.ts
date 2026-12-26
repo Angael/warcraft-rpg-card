@@ -11,6 +11,7 @@ import {
   characterArmor,
   characterSpeed,
 } from "@/domain/character/combatSummary";
+import { readyToPlay } from "@/domain/character/creation";
 import {
   setPathLevelPicks,
   setStartingChoice,
@@ -55,7 +56,6 @@ import {
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { restingPools } from "@/domain/engine/pools";
 import { setQuestCount, setQuestDone } from "@/domain/quests/quests";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
@@ -584,25 +584,8 @@ export const useCharacterStore = create<CharacterState>()(
       };
 
       const dataManagementActions = {
-        setCharacterFromCreation: (character: Character) => {
-          const derivedCharacter = refreshDerivedFields(character);
-          const createdCharacter = {
-            ...derivedCharacter,
-            resources: {
-              ...derivedCharacter.resources,
-              health: {
-                ...derivedCharacter.resources.health,
-                current: derivedCharacter.resources.health.max,
-              },
-              ...restingPools(derivedCharacter.resources),
-              stamina: {
-                ...derivedCharacter.resources.stamina,
-                current: derivedCharacter.resources.stamina.max,
-              },
-            },
-          };
-          setCharacterImmediately(refreshDerivedFields(createdCharacter));
-        },
+        setCharacterFromCreation: (character: Character) =>
+          setCharacterImmediately(readyToPlay(character)),
 
         replaceCharacter: (character: Character) =>
           updateCharacter(() => ({ ...character })),

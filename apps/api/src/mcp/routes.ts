@@ -105,7 +105,6 @@ export function addMcp(
       return c.json({ error: "invalid_client_metadata" }, 400);
     const { client_name: name, redirect_uris: redirects } = result.data;
     const client_id = keys.register({ name, redirects });
-    if (!client_id) return c.json({ error: "temporarily_unavailable" }, 429);
     return c.json(
       {
         ...result.data,

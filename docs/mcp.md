@@ -57,10 +57,12 @@ For example, preview an update using the latest revision from `get_character`.
   "dryRun": true,
   "actions": [
     { "type": "level_up" },
-    { "type": "develop", "stat": "STR", "points": 1 }
+    { "type": "develop", "stat": "STR", "target": 5 }
   ]
 }
 ```
+
+`develop` takes the development to reach: 5, 10, 15 or 20, as on the sheet.
 
 Level changes are manual like the sheet's level selector. The action preserves
 current and pending XP. Other actions select paths and talents, resolve grant
@@ -69,5 +71,7 @@ scratch notes. The API applies a batch atomically using the sheet's domain
 functions and checks the revision before committing. Re-read after a conflict.
 Close tabs editing the same character before committing and reopen the card
 afterwards. The browser's normal autosave can otherwise replace the change.
-Use **Historia zapisów** to restore a version from the last ten snapshots.
-Every MCP update takes a snapshot, shared with the regular cloud history.
+Use **Historia zapisów** to restore an earlier version, also an MCP change that
+an open tab saved over. The regular cloud history keeps ten versions at least
+30 minutes apart. Snapshots around MCP edits taken more often have their own
+limit of ten and never push out the regular ones.

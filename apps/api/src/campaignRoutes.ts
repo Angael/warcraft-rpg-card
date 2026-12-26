@@ -52,7 +52,7 @@ const MAX_CAMPAIGNS = 20;
 const PING_MS = 25_000;
 
 /** The player's own texts: other people in the campaign, the GM included, never get them. */
-const PRIVATE_TEXTS = {
+export const PRIVATE_TEXTS = {
   notes: [],
   scratchNotes: "",
   background: "",

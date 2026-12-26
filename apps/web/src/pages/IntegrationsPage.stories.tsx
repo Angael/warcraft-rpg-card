@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Integrations } from "./IntegrationsPage";
+import { Integrations, SignedOut } from "./IntegrationsPage";
 const data = {
   url: "https://example.org/mcp",
   connections: [],
@@ -14,6 +14,9 @@ export default {
   args: { data, search: "", onChange: () => {} },
 } satisfies Meta<typeof Integrations>;
 export const Settings: StoryObj<typeof Integrations> = {};
+export const SignedOutConsent: StoryObj = {
+  render: () => <SignedOut isConnecting onSignIn={() => {}} />,
+};
 export const Consent: StoryObj<typeof Integrations> = {
   args: {
     search: "?client_id=example",

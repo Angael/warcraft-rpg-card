@@ -40,8 +40,9 @@ export interface UpsertUser {
 
 export const SESSION_TTL_MS = 60 * 24 * 60 * 60 * 1000;
 
-/** Autosave writes every few seconds, so replaced saves are kept at most this often (always on a format change). */
+/** Autosave writes every few seconds, so replaced saves are kept at most this often (always on a format change and around agent edits). */
 export const VERSION_INTERVAL_MS = 30 * 60 * 1000;
+/** Of the regular versions, and separately of the extra ones. */
 export const MAX_VERSIONS = 10;
 
 export function openDb(path: string) {
@@ -72,6 +73,17 @@ export function openDb(path: string) {
     saved_at TEXT NOT NULL,
     replaced_at INTEGER NOT NULL
   )`);
+  // `extra`: kept outside the usual interval (agent edits). They have a limit of their own, so they never push out
+  // the regular history.
+  if (
+    !db
+      .query<{ name: string }, []>("PRAGMA table_info(character_versions)")
+      .all()
+      .some(({ name }) => name === "extra")
+  )
+    db.run(
+      "ALTER TABLE character_versions ADD COLUMN extra INTEGER NOT NULL DEFAULT 0",
+    );
   db.run(
     "CREATE INDEX IF NOT EXISTS character_versions_slot ON character_versions (user_id, slug, id)",
   );
@@ -124,17 +136,17 @@ export function openDb(path: string) {
     "DELETE FROM characters WHERE user_id = ? AND slug = ?",
   );
   const lastVersionStmt = db.query<{ replaced_at: number }, [number, string]>(
-    "SELECT replaced_at FROM character_versions WHERE user_id = ? AND slug = ? ORDER BY id DESC LIMIT 1",
+    "SELECT replaced_at FROM character_versions WHERE user_id = ? AND slug = ? AND extra = 0 ORDER BY id DESC LIMIT 1",
   );
-  const keepVersionStmt = db.query<unknown, [number, number, string]>(`
-    INSERT INTO character_versions (user_id, slug, data, saved_at, replaced_at)
-    SELECT user_id, slug, data, saved_at, ? FROM characters WHERE user_id = ? AND slug = ?`);
+  const keepVersionStmt = db.query<unknown, [number, number, number, string]>(`
+    INSERT INTO character_versions (user_id, slug, data, saved_at, replaced_at, extra)
+    SELECT user_id, slug, data, saved_at, ?, ? FROM characters WHERE user_id = ? AND slug = ?`);
   const pruneVersionsStmt = db.query<
     unknown,
-    [number, string, number, string, number]
+    [number, string, number, number, string, number, number]
   >(`
-    DELETE FROM character_versions WHERE user_id = ? AND slug = ? AND id NOT IN (
-      SELECT id FROM character_versions WHERE user_id = ? AND slug = ? ORDER BY id DESC LIMIT ?)`);
+    DELETE FROM character_versions WHERE user_id = ? AND slug = ? AND extra = ? AND id NOT IN (
+      SELECT id FROM character_versions WHERE user_id = ? AND slug = ? AND extra = ? ORDER BY id DESC LIMIT ?)`);
   const listVersionsStmt = db.query<
     { data: string; saved_at: string; replaced_at: number },
     [number, string]
@@ -161,21 +173,28 @@ export function openDb(path: string) {
   const campaignNotes = campaignNotesQueries(db);
   const unusedFiles = unusedFilesQueries(db);
 
+  /** `always` keeps the save also within the interval, as an extra version. */
   const keepReplacedSave = (
     userId: number,
     slug: string,
     now: number,
-    formatChanged = false,
+    { formatChanged = false, always = false } = {},
   ) => {
     const last = lastVersionStmt.get(userId, slug);
-    if (
-      formatChanged ||
-      !last ||
-      now - last.replaced_at >= VERSION_INTERVAL_MS
-    ) {
-      keepVersionStmt.run(now, userId, slug);
-      pruneVersionsStmt.run(userId, slug, userId, slug, MAX_VERSIONS);
-    }
+    const regular =
+      formatChanged || !last || now - last.replaced_at >= VERSION_INTERVAL_MS;
+    if (!regular && !always) return;
+    const extra = regular ? 0 : 1;
+    keepVersionStmt.run(now, extra, userId, slug);
+    pruneVersionsStmt.run(
+      userId,
+      slug,
+      extra,
+      userId,
+      slug,
+      extra,
+      MAX_VERSIONS,
+    );
   };
 
   const putCharacter = db.transaction(
@@ -190,16 +209,25 @@ export function openDb(path: string) {
       const stored = getStmt.get(userId, slug)?.data;
       let nextData = data;
       if (stored !== undefined) {
-        const storedVersion = envelopeSchemaVersion(JSON.parse(stored));
+        const storedEnvelope = JSON.parse(stored) as SaveEnvelope;
+        const storedVersion = envelopeSchemaVersion(storedEnvelope);
         const incoming = JSON.parse(data) as SaveEnvelope;
         const version = envelopeSchemaVersion(incoming);
         if (version < storedVersion) return false;
-        keepReplacedSave(
-          userId,
-          slug,
-          now,
-          forceVersion || version > storedVersion,
-        );
+        // An open tab may not know an agent's edit yet and save over it: that edit stays in the history.
+        keepReplacedSave(userId, slug, now, {
+          formatChanged: version > storedVersion,
+          always:
+            forceVersion || storedEnvelope.meta?.keepWhenReplaced === true,
+        });
+        // Only the server sets the mark, whatever a client sends back.
+        const { keepWhenReplaced: sent, ...meta } = incoming.meta ?? {};
+        if (forceVersion || sent !== undefined) {
+          incoming.meta = forceVersion
+            ? { ...meta, keepWhenReplaced: true }
+            : meta;
+          nextData = JSON.stringify(incoming);
+        }
         if (canEditResources(incoming.character)) {
           const seen = readGmRevision(incoming);
           const edits = campaign

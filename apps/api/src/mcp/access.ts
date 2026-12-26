@@ -25,6 +25,7 @@ export type Grant = {
 type Code = Grant & { redirect: string; challenge: string };
 type Client = { name: string; redirects: string[] };
 const day = 86400000;
+export const MAX_PENDING_CLIENTS = 1000;
 export function mcpStore(db: Database) {
   db.run(
     `CREATE TABLE IF NOT EXISTS mcp_policy(user INTEGER,slug TEXT,mode TEXT NOT NULL, PRIMARY KEY(user,slug), FOREIGN KEY(user,slug) REFERENCES characters(user_id,slug) ON DELETE CASCADE)`,
@@ -70,15 +71,15 @@ export function mcpStore(db: Database) {
   return {
     policy,
     set,
-    // Registrations are public. Keep at most a bounded number until first consent.
+    // Registrations are public, so those never consented to are bounded. A flood pushes out the oldest ones
+    // instead of refusing new clients.
     register: (client: Client) => {
-      const pending = db
-        .query<{ n: number }, [number]>(
-          "SELECT count(*) AS n FROM mcp_keys WHERE kind='client' AND expires>? AND last_used IS NULL",
-        )
-        .get(Date.now());
-      if ((pending?.n ?? 0) >= 500) return null;
-      return issue("client", client, day);
+      const key = issue("client", client, day);
+      db.run(
+        "DELETE FROM mcp_keys WHERE id IN (SELECT id FROM mcp_keys WHERE kind='client' AND last_used IS NULL ORDER BY id DESC LIMIT -1 OFFSET ?)",
+        [MAX_PENDING_CLIENTS],
+      );
+      return key;
     },
     client: (key: string) => lookup<Client>("client", key),
     code: (data: Code) => {

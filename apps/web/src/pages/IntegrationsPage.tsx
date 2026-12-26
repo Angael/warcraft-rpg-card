@@ -77,13 +77,36 @@ export function IntegrationsPage() {
     };
   }, [user, search]);
   if (!isAuthLoading && !user)
-    return <Button onClick={signInWithGoogle}>Zaloguj przez Google</Button>;
+    return (
+      <SignedOut isConnecting={Boolean(search)} onSignIn={signInWithGoogle} />
+    );
   if (!data)
     return (
       <Text>{error ? "Nie udało się pobrać ustawień." : "Wczytywanie…"}</Text>
     );
   return (
     <Integrations key={search} data={data} search={search} onChange={setData} />
+  );
+}
+
+export function SignedOut({
+  isConnecting,
+  onSignIn,
+}: { isConnecting: boolean; onSignIn: () => void }) {
+  return (
+    <main className={s.page}>
+      <Stack gap="md">
+        <Title>{isConnecting ? "Połącz aplikację" : "Integracje MCP"}</Title>
+        <Text>
+          {isConnecting
+            ? "Aplikacja prosi o dostęp do Twoich postaci. Zaloguj się, by zobaczyć, kto o niego prosi, i wybrać uprawnienia. Samo logowanie niczego nie udostępnia."
+            : "Zaloguj się, by połączyć agenta AI ze swoimi postaciami i zarządzać jego dostępem."}
+        </Text>
+        <Group>
+          <Button onClick={onSignIn}>Zaloguj przez Google</Button>
+        </Group>
+      </Stack>
+    </main>
   );
 }
 
