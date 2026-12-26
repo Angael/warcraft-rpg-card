@@ -35,7 +35,13 @@
   color: var(--text-secondary);
 }
 
-.fraction,
+/* A touch larger than the row, so the stacked digits stay readable. */
+.fraction {
+  font-size: 1.1em;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
 .base {
   color: var(--text-faint);
 }

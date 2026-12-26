@@ -21,7 +21,7 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import { Tooltip, TooltipAbove } from "@/ui";
 import { Fragment, type ReactNode, memo, useMemo } from "react";
-import { FormulaSource } from "./FormulaSource";
+import { FormulaSource, Fraction } from "./FormulaSource";
 import s from "./FormulaText.module.css";
 
 /** Character values for formulas, or null when no created character is selected or the user is running a campaign. */
@@ -80,7 +80,11 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
       <span className={s.what}>
         {term.fraction && (
           <span className={s.fraction}>
-            {term.fraction.numerator}/{term.fraction.denominator} ×{" "}
+            <Fraction
+              numerator={term.fraction.numerator}
+              denominator={term.fraction.denominator}
+            />{" "}
+            ×{" "}
           </span>
         )}
         {term.label}{" "}
@@ -99,12 +103,15 @@ export function FormulaBreakdown({
   segment,
   note,
   inline = false,
+  unit = "",
 }: {
   segment: Extract<FormulaSegment, { type: "formula" }>;
   /** The rule behind the number, under the calculation. */
   note?: ReactNode;
   /** Keep the formula over its own rows: for a tooltip that explains several formulas. */
   inline?: boolean;
+  /** What the result counts, as written after it (" j."). */
+  unit?: string;
 }) {
   return (
     <div className={s.breakdown}>
@@ -123,7 +130,10 @@ export function FormulaBreakdown({
           <span className={s.divider} aria-hidden />
         ) : null}
         <span className={s.sign}>=</span>
-        <span className={s.total}>{resultText(segment.result)}</span>
+        <span className={s.total}>
+          {resultText(segment.result)}
+          {unit}
+        </span>
       </div>
       {note ? <div className={s.note}>{note}</div> : null}
     </div>

@@ -1,10 +1,10 @@
 /**
  * Why: sets a handbook formula ("3+1/20 CHA") the way a rulebook prints it: built-up fractions, even space
  * around the signs, lines broken only before a sign.
- * Use in: FormulaBreakdown (the title tab of the calculation).
+ * Use in: FormulaBreakdown (the title tab of the calculation; `Fraction` also in its rows).
  * Keep out: resolving the formula for a character (lib/formula).
  */
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import s from "./FormulaSource.module.css";
 
 // A hyphen is a minus only next to a space or before a digit, never inside a word. A slash is a fraction only
@@ -31,6 +31,23 @@ function termsOf(text: string): Term[] {
   return terms.filter((term) => term.sign || term.parts.length > 0);
 }
 
+/** A built-up fraction, sized by the text around it. */
+export function Fraction({
+  numerator,
+  denominator,
+}: {
+  numerator: ReactNode;
+  denominator: ReactNode;
+}) {
+  return (
+    <span className={s.fraction}>
+      <span>{numerator}</span>
+      <span className={s.slash}>/</span>
+      <span className={s.denominator}>{denominator}</span>
+    </span>
+  );
+}
+
 export function FormulaSource({ text }: { text: string }) {
   return (
     <span className={s.formula}>
@@ -43,11 +60,7 @@ export function FormulaSource({ text }: { text: string }) {
               typeof part === "string" ? (
                 <Fragment key={j}>{part}</Fragment>
               ) : (
-                <span key={j} className={s.fraction}>
-                  <span>{part[0]}</span>
-                  <span className={s.slash}>/</span>
-                  <span className={s.denominator}>{part[1]}</span>
-                </span>
+                <Fraction key={j} numerator={part[0]} denominator={part[1]} />
               ),
             )}
           </span>

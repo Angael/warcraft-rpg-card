@@ -146,7 +146,19 @@ function SpellChance({
   );
 }
 
-/** Side-column fact hint: what the stat is, its full value and, when a rule changed it, from what. */
+/** The unit after the result when the value is nothing more than that ("7 j."); undefined when it says more. */
+const unitOfResult = (value: string, formulas: Formula[]) => {
+  const [formula] = formulas;
+  if (!formula || formulas.length > 1 || !value.startsWith(formula.result))
+    return undefined;
+  const unit = value.slice(formula.result.length);
+  return /^(\s*\p{L}+\.?)?$/u.test(unit) ? unit : undefined;
+};
+
+/**
+ * Side-column fact hint: what the stat is, its full value and, when a rule changed it, from what.
+ * A value that is only the calculation's result stands once, as that result.
+ */
 function FactTooltip({
   label,
   value,
@@ -160,17 +172,21 @@ function FactTooltip({
   changed?: AbilityTextStat["changed"];
   children: ReactNode;
 }) {
+  const unit = unitOfResult(value, formulas);
   return (
     <Tooltip
       content={
         <div className={s.hint}>
           <span className={s.hintLabel}>{label}</span>
-          <strong className={s.hintValue}>{value}</strong>
+          {unit === undefined ? (
+            <strong className={s.hintValue}>{value}</strong>
+          ) : null}
           {formulas.map((formula, i) => (
             <FormulaBreakdown
               key={i}
               segment={formula}
               inline={formulas.length > 1}
+              unit={unit}
             />
           ))}
           {changed ? (
