@@ -654,3 +654,40 @@ test("a corrected round neither repeats the turn being played nor skips the next
     null,
   );
 });
+
+test("a companion is offered, taken once and finished by its giver", () => {
+  const offer = {
+    type: "offerCompanion",
+    participantId: "a",
+    companionId: "wolf",
+    toId: "b",
+  } as const;
+  const named = { companionId: "wolf", fromId: "a" } as const;
+  assert.deepEqual(parseAction(offer), offer);
+  assert.equal(parseAction({ ...offer, companionId: "../x" }), null);
+  assert.ok(isAllowed(offer, { isGm: false, ownIds: ["a"] }));
+  assert.ok(!isAllowed(offer, { isGm: false, ownIds: ["b"] }));
+
+  const offered = run(party, offer);
+  assert.deepEqual(offered.offers, [
+    { fromId: "a", toId: "b", companionId: "wolf" },
+  ]);
+  assert.equal(run(party, { ...offer, toId: "a" }), party);
+  assert.equal(run(party, { ...offer, toId: "nobody" }), party);
+
+  const take = { type: "takeCompanion", ...named } as const;
+  assert.equal(run(offered, { ...take, participantId: "c" }), offered);
+  const taken = run(offered, { ...take, participantId: "b" });
+  assert.equal(taken.offers?.[0]?.taken, true);
+  // Too late to hand it to somebody else or to refuse it.
+  assert.equal(run(taken, { ...offer, toId: "c" }), taken);
+  const drop = { type: "dropOffer", ...named } as const;
+  assert.equal(run(taken, { ...drop, participantId: "b" }), taken);
+  assert.deepEqual(run(taken, { ...drop, participantId: "a" }), party);
+
+  // Refused, or one side left the campaign.
+  assert.deepEqual(run(offered, { ...drop, participantId: "b" }), party);
+  assert.equal(run(offered, { ...drop, participantId: "c" }), offered);
+  assert.equal(syncCharacters(offered, ["a", "c"]).offers, undefined);
+  assert.equal(syncCharacters(offered, ["a", "b"]).offers?.length, 1);
+});

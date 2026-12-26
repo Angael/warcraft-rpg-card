@@ -8,11 +8,7 @@ import type {
   CompanionModifications,
 } from "@/types/companions";
 import { describe, expect, it } from "vitest";
-import {
-  describeModifications,
-  modifyBlock,
-  readChange,
-} from "./companionModifications";
+import { modifyBlock, readChange } from "./companionModifications";
 import {
   companionHealth,
   companionView,
@@ -32,7 +28,7 @@ const pet: Companion = {
 };
 
 const modified = (block: Partial<CompanionBlock>, changes: Changes) =>
-  modifyBlock({ ...createCompanionBlock(), ...block }, { changes, text: "" });
+  modifyBlock({ ...createCompanionBlock(), ...block }, { changes });
 const attack = (text: string, changes: Changes) =>
   modified({ stats: { attack: text } }, changes).block.stats.attack;
 
@@ -158,7 +154,7 @@ it("modifies the armour a mount wears", () => {
     companionView({
       ...mount,
       ...(change && {
-        modifications: { changes: { armor: change }, text: "" },
+        modifications: { changes: { armor: change } },
       }),
     }).block.stats.armor;
   expect([armor(), armor("+1"), armor("7")]).toEqual(["3", "4", "7"]);
@@ -172,24 +168,13 @@ it("reads what the player typed", () => {
   expect(readChange("attackDamage", "1d4 + 1")).toBe("1d4+1");
   expect(readChange("attackDamage", "+1d4")).toBe("+1d4");
   expect(readChange("attackDamage", "dużo")).toBeUndefined();
-  expect(
-    describeModifications({
-      changes: { dodge: "-5", attackChance: "+5", health: "35" },
-      text: "+1 Odporności na Magię",
-    }),
-  ).toEqual([
-    "Szansa ataku +5",
-    "Maks. Życie 35",
-    "Unik −5",
-    "+1 Odporności na Magię",
-  ]);
 });
 
 it("survives a save and caps the current Życie", () => {
   const owner = updateCompanion(
     { ...createDefaultCharacter(), companions: [pet] },
     "pet",
-    { health: 9, modifications: { changes: { health: "6" }, text: "" } },
+    { health: 9, modifications: { changes: { health: "6" } } },
   );
   const [saved] = characterFromSave(toSave(owner)).companions;
   expect(saved).toEqual(owner.companions[0]);

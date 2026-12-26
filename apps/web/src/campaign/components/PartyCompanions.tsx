@@ -9,7 +9,6 @@ import {
   kindLine,
 } from "@/components/companions/CompanionDetails";
 import { formulaValuesOf } from "@/domain/character/formulaValues";
-import { describeModifications } from "@/domain/companions/companionModifications";
 import {
   companionHealth,
   companionView,
@@ -31,7 +30,7 @@ export function PartyCompanions({
   return (
     <Stack gap="sm">
       {companionsAlong(character).map((companion) => {
-        const view = companionView(companion);
+        const view = companionView(companion, character.companions);
         const health = companionHealth(companion, view, values);
         const ridden = character.riddenCompanionId === companion.id;
         return (
@@ -74,16 +73,7 @@ export function PartyCompanions({
                 view={view}
                 values={values}
                 saddle={ridden ? riding : null}
-              >
-                {companion.modifications ? (
-                  <Text size="sm">
-                    <Text as="span" color="muted">
-                      Modyfikacje:{" "}
-                    </Text>
-                    {describeModifications(companion.modifications).join(" · ")}
-                  </Text>
-                ) : null}
-              </CompanionDetails>
+              />
             </Stack>
           </Card>
         );

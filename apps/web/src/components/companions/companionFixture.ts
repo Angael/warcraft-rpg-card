@@ -1,4 +1,4 @@
-/** Dalinar with a ridden horse, a stabled one and two summoned creatures. Stories only. */
+/** Dalinar with a ridden horse, a hidden one and two summoned creatures. Stories only. */
 import { gearFromText } from "@/domain/character/gear";
 import { loadDalinar } from "@/storybook/CharacterFixture";
 import type { Companion } from "@/types/companions";
@@ -26,7 +26,6 @@ export const STORY_COMPANIONS: Companion[] = [
     note: "Boi się ognia.",
     modifications: {
       changes: { courage: "+10", armor: "+1", run: "15" },
-      text: "",
     },
   }),
   companion("bones", "mount", {
@@ -45,12 +44,18 @@ export const STORY_COMPANIONS: Companion[] = [
         STR: "+10",
         dodge: "-10",
       },
-      text: "+1 Odporności na Magię od Wiedźmy",
+      abilities: [
+        { name: "Od Wiedźmy", text: "+1 Odporności na Magię." },
+        { name: "Wściekłość", text: "Po trafieniu zyskuje +5 do ataku." },
+      ],
     },
   }),
   companion("air", "summon", {
     creatureId: "creature:zywiolak_powietrza_przywolany",
     health: 4,
+  }),
+  companion("air2", "summon", {
+    creatureId: "creature:zywiolak_powietrza_przywolany",
   }),
 ];
 

@@ -22,7 +22,9 @@ export function riddenMount({
   riddenCompanionId,
 }: Character): RiddenMount | null {
   const companion = companions.find(({ id }) => id === riddenCompanionId);
-  return companion ? { companion, view: companionView(companion) } : null;
+  return companion
+    ? { companion, view: companionView(companion, companions) }
+    : null;
 }
 
 export function useBags(): Bag[] {

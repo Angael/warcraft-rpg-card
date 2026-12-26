@@ -11,6 +11,7 @@ import { renewalRule } from "./renewalRules.ts";
 import {
   type CampaignState,
   type CampaignStatus,
+  type CompanionOffer,
   type Participant,
   type RenewalState,
   STATUS_TONES,
@@ -19,6 +20,7 @@ import {
   advanceTurn,
   byInitiative,
   startedTurn,
+  withOffers,
   withParticipants,
 } from "./state.ts";
 
@@ -42,6 +44,26 @@ export type CampaignAction =
       participantId: string;
       ruleId: string;
       yes: boolean;
+    }
+  /** Hands a companion to another character; it moves once they take it. */
+  | {
+      type: "offerCompanion";
+      participantId: string;
+      companionId: string;
+      toId: string;
+    }
+  | {
+      type: "takeCompanion";
+      participantId: string;
+      companionId: string;
+      fromId: string;
+    }
+  /** The giver takes the offer back or finishes a taken one; the other side refuses it. */
+  | {
+      type: "dropOffer";
+      participantId: string;
+      companionId: string;
+      fromId: string;
     }
   | { type: "setInitiative"; participantId: string; initiative: number | null }
   | {
@@ -99,6 +121,7 @@ export const MAX_TURNS = 99;
 export const MAX_GM_NOTE = 2000;
 const MAX_STATUSES = 20;
 export const MAX_NPCS = 40;
+const MAX_OFFERS = 50;
 export const MAX_ROUND = 999;
 export const MIN_INITIATIVE = -99;
 export const MAX_INITIATIVE = 999;
@@ -131,6 +154,8 @@ const isHealth = (
   int((value as Json).current, -99_999, 99_999);
 const isNpcId = (value: unknown): value is string =>
   typeof value === "string" && /^npc:[\w-]{8,64}$/.test(value);
+const isCompanionId = (value: unknown): value is string =>
+  typeof value === "string" && /^[\w-]{1,64}$/.test(value);
 const isTurns = (value: unknown): value is number | null =>
   value === null || int(value, 1, MAX_TURNS);
 const isInitiative = (value: unknown): value is number | null =>
@@ -185,6 +210,15 @@ export const parseAction = (body: unknown): CampaignAction | null => {
         text(a.ruleId, 200) &&
         (renewalRule(a.ruleId)?.use ?? "auto") !== "auto"
         ? { type, participantId, ruleId: a.ruleId, yes: a.yes }
+        : null;
+    case "offerCompanion":
+      return isCompanionId(a.companionId) && text(a.toId, 200)
+        ? { type, participantId, companionId: a.companionId, toId: a.toId }
+        : null;
+    case "takeCompanion":
+    case "dropOffer":
+      return isCompanionId(a.companionId) && text(a.fromId, 200)
+        ? { type, participantId, companionId: a.companionId, fromId: a.fromId }
         : null;
     case "setInitiative":
       return isInitiative(a.initiative)
@@ -259,6 +293,11 @@ const withTurns = (
 ): CampaignStatus =>
   turns === null ? { ...status, turns } : { ...status, turns, total: turns };
 
+const isOffer =
+  (fromId: string, companionId: string) =>
+  (offer: CompanionOffer): boolean =>
+    offer.fromId === fromId && offer.companionId === companionId;
+
 /** An empty renewal state is left out. */
 const withRenewal = (
   { renewal: _renewal, ...participant }: Participant,
@@ -292,6 +331,15 @@ const cloneName = (original: string, taken: ReadonlySet<string>): string => {
   }
 };
 
+/** What players may do as their own characters, besides ending their turn. */
+const PLAYER_ACTIONS: ReadonlySet<CampaignAction["type"]> = new Set([
+  "setInitiative",
+  "answerRenewal",
+  "offerCompanion",
+  "takeCompanion",
+  "dropOffer",
+]);
+
 /** `ownIds`: the participants that are this player's own characters. */
 export const isAllowed = (
   action: CampaignAction,
@@ -299,9 +347,11 @@ export const isAllowed = (
 ): boolean => {
   if (actor.isGm) return true;
   if (action.type === "endTurn") return actor.ownIds.includes(action.activeId);
-  if (action.type === "setInitiative" || action.type === "answerRenewal")
-    return actor.ownIds.includes(action.participantId);
-  return false;
+  return (
+    PLAYER_ACTIONS.has(action.type) &&
+    "participantId" in action &&
+    actor.ownIds.includes(action.participantId)
+  );
 };
 
 /**
@@ -386,6 +436,47 @@ export const applyAction = (
             )
           : p,
       );
+    case "offerCompanion": {
+      const { participantId: fromId, toId, companionId } = action;
+      const isCharacter = (id: string) =>
+        participants.some((p) => p.id === id && p.kind === "character");
+      if (fromId === toId || !isCharacter(fromId) || !isCharacter(toId))
+        return state;
+      const offers = state.offers ?? [];
+      const current = offers.find(isOffer(fromId, companionId));
+      if (current?.taken || (!current && offers.length >= MAX_OFFERS))
+        return state;
+      return withOffers(state, [
+        ...offers.filter((offer) => offer !== current),
+        { fromId, toId, companionId },
+      ]);
+    }
+    case "takeCompanion": {
+      const { participantId, fromId, companionId } = action;
+      const offers = state.offers ?? [];
+      const offer = offers.find(isOffer(fromId, companionId));
+      if (!offer || offer.taken || offer.toId !== participantId) return state;
+      return withOffers(
+        state,
+        offers.map((o) => (o === offer ? { ...o, taken: true } : o)),
+      );
+    }
+    case "dropOffer": {
+      const { participantId, fromId, companionId } = action;
+      const offers = state.offers ?? [];
+      const offer = offers.find(isOffer(fromId, companionId));
+      // A taken one waits for the giver, whose sheet still has the companion.
+      if (
+        !offer ||
+        (participantId !== fromId &&
+          (offer.taken || participantId !== offer.toId))
+      )
+        return state;
+      return withOffers(
+        state,
+        offers.filter((o) => o !== offer),
+      );
+    }
     case "callInitiative":
       return combat || state.rolling || !participants.some((p) => p.inCombat)
         ? state

@@ -31,7 +31,7 @@ export const companionBags = (
   values: FormulaValues | null,
 ): Bag[] =>
   companions.flatMap((companion): Bag[] => {
-    const { name, block } = companionView(companion);
+    const { name, block } = companionView(companion, companions);
     const capacity = statNumber(block.stats.capacity, values);
     const items = gear.filter(({ carriedBy }) => carriedBy === companion.id);
     const along = companion.active && capacity !== null;

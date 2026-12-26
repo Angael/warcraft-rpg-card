@@ -236,6 +236,19 @@ const ORIGIN_SLUGS = new Set([
   "wysokie_elfy_wysokie_elfy_srebrne_przymierze",
 ]);
 
+/** A character's own picture, else its race's portrait; empty when there is neither. */
+export const characterPicture = (
+  character:
+    | { characterImageUrl?: string | null; raceId?: string | null }
+    | undefined,
+): string => {
+  const raceId = character?.raceId;
+  return (
+    character?.characterImageUrl ||
+    (raceId && isRaceId(raceId) ? RACE_ART[raceId].src : "")
+  );
+};
+
 /** Pictures of a race other than its portrait: its origins first, then its plain race picture. */
 const raceAlternates = (raceId: string): string[] => {
   const race = raceId.slice("race:".length);

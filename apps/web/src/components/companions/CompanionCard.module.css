@@ -19,6 +19,13 @@
   overflow-wrap: anywhere;
 }
 
+.offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .riding {
   padding: 8px 12px;
   border-left: 3px solid var(--tone-accent);
@@ -38,17 +45,6 @@
   cursor: help;
   text-decoration: underline dotted var(--border-strong);
   text-underline-offset: 3px;
-}
-
-.edited {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font: inherit;
-  color: inherit;
-}
-.edited svg {
-  color: var(--tone-accent);
 }
 
 .bags {
@@ -77,26 +73,7 @@
   max-width: 100%;
   text-align: left;
 }
-.name svg,
-.modifications svg {
+.name svg {
   flex: none;
-  color: var(--text-muted);
-}
-
-/* What the player changed, by name; opens the form. */
-.modifications {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  font-size: var(--fs-sm);
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-.modifications small {
-  display: block;
-  font-size: var(--fs-xs);
-  font-weight: 600;
   color: var(--text-muted);
 }

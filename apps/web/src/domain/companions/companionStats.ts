@@ -1,7 +1,7 @@
 /**
  * A companion as the sheet shows it: the handbook's stat block (or the player's own), with worn barding,
  * the numbers of the mount a bone mount was raised from, and the owner's values put into formulas.
- * Used by the companions tab and the battle tile. Rider's penalties are in domain/engine/riding.ts.
+ * Used by the companion cards and the campaign. Rider's penalties are in domain/engine/riding.ts.
  */
 import {
   type FormulaSegment,
@@ -136,7 +136,28 @@ const catalogBlock = ({
 export const companionBlock = (companion: Companion): CompanionBlock =>
   companion.block ?? catalogBlock(companion) ?? EMPTY_BLOCK;
 
-export const companionView = (companion: Companion): CompanionView => {
+const plainName = (companion: Companion): string =>
+  companion.name.trim() ||
+  getCatalogCreature(companion.creatureId)?.name ||
+  "Bez nazwy";
+
+/** " (2)" when others of the same owner have this name too; hidden ones count, so numbers stay in a fight. */
+const nameNumber = (
+  companion: Companion,
+  owned: readonly Companion[],
+): string => {
+  const name = plainName(companion);
+  const namesakes = owned.filter((other) => plainName(other) === name);
+  return namesakes.length > 1
+    ? ` (${namesakes.findIndex(({ id }) => id === companion.id) + 1})`
+    : "";
+};
+
+/** `owned`: all companions of its owner, to tell apart those of one name. */
+export const companionView = (
+  companion: Companion,
+  owned: readonly Companion[] = [],
+): CompanionView => {
   const creature = getCatalogCreature(companion.creatureId);
   const bare = companionBlock(companion);
   const barding = wearableBardings(bare).find(
@@ -160,7 +181,7 @@ export const companionView = (companion: Companion): CompanionView => {
       ? getCatalogCreature(companion.baseCreatureId)?.name
       : undefined;
   return {
-    name: ownName || creature?.name || "Bez nazwy",
+    name: plainName(companion) + nameNumber(companion, owned),
     kindName: [ownName && creature?.name, bones].filter(Boolean).join(", "),
     ...(creature ? { creature } : {}),
     ...(creature?.image ? { image: creature.image } : {}),

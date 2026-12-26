@@ -6,7 +6,7 @@ import {
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
 import { AttackTile } from "@/components/stats/AttackTile";
 
-import { BattleCompanionsTile } from "@/components/companions/BattleCompanionsTile";
+import { BattleCompanions } from "@/components/companions/BattleCompanions";
 import { InventoryTile } from "@/components/equipment/InventoryTile";
 import { CharacteristicsTile } from "@/components/stats/CharacteristicsTile";
 import { DerivedStatsTile } from "@/components/stats/DerivedStatsTile";
@@ -83,7 +83,7 @@ export function BattleTab() {
 
           <DerivedStatsTile />
 
-          <BattleCompanionsTile />
+          <BattleCompanions />
 
           <InventoryTile />
         </Stack>

@@ -1,13 +1,18 @@
 /**
  * One mount or summoned creature that is with the character: its Życie, what it can do and, for a mount, what
- * riding it changes. In a fight (`battle`) the saddlebags, barding and editing are left out.
- * Used by CompanionsTile and BattleCompanionsTile. The stat block comes from domain/companions.
+ * riding it changes. In a fight (`battle`) the saddlebags, barding and rarer changes are left out.
+ * Used by CompanionBoard and BattleCompanions. The stat block comes from domain/companions.
  */
+import type { CompanionRecipient } from "@/campaign/companionOffers";
 import { BagLoad } from "@/components/equipment/BagLoad";
 import { PackDialog } from "@/components/equipment/PackDialog";
-import { FormulaText, useFormulaValues } from "@/components/shared/FormulaText";
+import { useFormulaValues } from "@/components/shared/FormulaText";
 import type { Bag } from "@/domain/companions/bags";
-import { describeModifications } from "@/domain/companions/companionModifications";
+import {
+  type EditedStat,
+  editAbilities,
+  missingStats,
+} from "@/domain/companions/companionEdits";
 import {
   type CompanionView,
   companionHealth,
@@ -25,8 +30,9 @@ import { ruleName, ruleText } from "@/lib/handbookRules";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import type { Companion } from "@/types/companions";
-import type { Size } from "@/types/enums";
+import { CHARACTERISTIC_NAMES, type Size } from "@/types/enums";
 import {
+  Avatar,
   Button,
   Card,
   ChoiceList,
@@ -34,11 +40,12 @@ import {
   Menu,
   MenuDivider,
   MenuItem,
+  MenuLabel,
+  MenuSub,
   NudgeSlider,
   PlainButton,
   Popover,
   Text,
-  TextInput,
   TextPad,
   Title,
   Tooltip,
@@ -48,26 +55,31 @@ import {
   BookOpen,
   Copy,
   Ellipsis,
+  EyeOff,
+  HandHeart,
   Heart,
   ListChecks,
-  Moon,
   PawPrint,
   Pencil,
+  Plus,
+  RotateCcw,
   Shield,
-  SlidersHorizontal,
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { BoostedValue, isLowered } from "./BoostedValue";
+import { AddStatDialog } from "./AddStatDialog";
+import { BoostedValue } from "./BoostedValue";
+import { CompanionAbilitiesDialog } from "./CompanionAbilitiesDialog";
 import s from "./CompanionCard.module.css";
 import {
   CompanionDetails,
   CompanionPortrait,
+  type EditValue,
   kindLine,
 } from "./CompanionDetails";
-import details from "./CompanionDetails.module.css";
-import { CompanionModificationsDialog } from "./CompanionModificationsDialog";
+import { IdentityFields } from "./IdentityFields";
+import { StatEditor } from "./StatEditor";
 import { useBags } from "./useCompanions";
 
 /** What the player must know in the saddle, and why they may not be able to ride at all. */
@@ -163,58 +175,30 @@ function RidingNotes({
   );
 }
 
-function ArmorFigure({
+/** The barding a mount wears, beside the plain field for its Pancerz. */
+function BardingChoice({
   companion,
   view,
 }: { companion: Companion; view: CompanionView }) {
   const updateCompanion = useCharacterStore((state) => state.updateCompanion);
-  const bardings = wearableBardings(view.block);
-  const { armor = "0" } = view.block.stats;
-  const boost = view.boosts.armor;
-  const value = <FormulaText text={armor} standalone />;
   return (
-    <Popover
-      title="Zbroja wierzchowca"
-      trigger={
-        <PlainButton
-          className={s.edited}
-          aria-label={`Zbroja: ${view.barding?.label ?? "brak"}, pancerz ${armor}`}
-        >
-          {boost ? (
-            <span
-              className={details.boosted}
-              data-down={isLowered(armor, boost, null) || undefined}
-            >
-              {value}
-            </span>
-          ) : (
-            value
-          )}
-          <Shield size={13} aria-hidden />
-        </PlainButton>
+    <ChoiceList
+      aria-label="Zbroja wierzchowca"
+      value={view.barding?.id ?? "none"}
+      onChange={(id) =>
+        updateCompanion(companion.id, {
+          armorId: id === "none" ? undefined : id,
+        })
       }
-    >
-      {(close) => (
-        <ChoiceList
-          aria-label="Zbroja wierzchowca"
-          value={view.barding?.id ?? "none"}
-          onChange={(id) => {
-            updateCompanion(companion.id, {
-              armorId: id === "none" ? undefined : id,
-            });
-            close();
-          }}
-          options={[
-            { value: "none", label: "Bez zbroi" },
-            ...bardings.map(({ id, label, armor }) => ({
-              value: id,
-              label,
-              description: `Pancerz ${String(armor).replace(".", ",")}`,
-            })),
-          ]}
-        />
-      )}
-    </Popover>
+      options={[
+        { value: "none", label: "Bez zbroi" },
+        ...wearableBardings(view.block).map(({ id, label, armor }) => ({
+          value: id,
+          label,
+          description: `Pancerz ${String(armor).replace(".", ",")}`,
+        })),
+      ]}
+    />
   );
 }
 
@@ -254,11 +238,25 @@ function Saddlebags({ bag }: { bag: Bag }) {
   );
 }
 
+/** Set at the right edge of their column. */
+const CHANCES: ReadonlySet<EditedStat> = new Set([
+  "dodge",
+  "parry",
+  "endurance",
+  "focus",
+  "perception",
+  "stealth",
+]);
+
 export interface CompanionCardProps {
   companion: Companion;
   battle?: boolean;
-  onEdit?: () => void;
   onDuplicate?: () => void;
+  /** Characters it can be handed to; none outside a campaign. */
+  recipients?: readonly CompanionRecipient[];
+  onGive?: (toId: string) => void;
+  /** Handed to another player who has not taken it yet. */
+  offer?: { toName: string; onCancel: () => void };
 }
 
 /** The name, with its editor beside it; empty goes back to the handbook's. */
@@ -269,7 +267,9 @@ function NameEditor({
   const updateCompanion = useCharacterStore((state) => state.updateCompanion);
   return (
     <Popover
-      title="Imię"
+      title="Towarzysz"
+      // The name grows while it is typed; its left edge stays.
+      placement="bottom-start"
       focusField
       trigger={
         <PlainButton className={s.name} aria-label={`Zmień imię: ${view.name}`}>
@@ -279,16 +279,10 @@ function NameEditor({
       }
     >
       {(close) => (
-        <TextInput
-          aria-label="Imię"
-          placeholder={view.creature?.name ?? "Np. Zgryz"}
-          value={companion.name}
-          onChange={(event) =>
-            updateCompanion(companion.id, { name: event.currentTarget.value })
-          }
-          onKeyDown={(event) => {
-            if (event.key === "Enter") close();
-          }}
+        <IdentityFields
+          companion={companion}
+          onChange={(change) => updateCompanion(companion.id, change)}
+          onEnter={close}
         />
       )}
     </Popover>
@@ -298,8 +292,10 @@ function NameEditor({
 export function CompanionCard({
   companion,
   battle = false,
-  onEdit,
   onDuplicate,
+  recipients = [],
+  onGive,
+  offer,
 }: CompanionCardProps) {
   const updateCompanion = useCharacterStore((state) => state.updateCompanion);
   const removeCompanion = useCharacterStore((state) => state.removeCompanion);
@@ -311,21 +307,59 @@ export function CompanionCard({
   const values = useFormulaValues();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modifying, setModifying] = useState(false);
+  const [editing, setEditing] = useState<"stat" | "abilities" | null>(null);
+  const save = (change: Partial<Companion>) => {
+    updateCompanion(companion.id, change);
+    setEditing(null);
+  };
   const bag = useBags().find(({ companionId }) => companionId === companion.id);
 
   const { modifications } = companion;
-  const view = companionView(companion);
+  const companions = useCharacterStore((state) => state.character.companions);
+  const view = companionView(companion, companions);
   const { block, name } = view;
   const isMount = companion.kind === "mount";
   const health = companionHealth(companion, view, values);
-  const healthBoost = view.boosts.health;
+  const missing = missingStats(companion, view);
+  const edit: EditValue = (stat, label, value) => {
+    const wearsBarding =
+      stat === "armor" &&
+      !battle &&
+      isMount &&
+      wearableBardings(block).length > 0;
+    return (
+      <StatEditor
+        companion={companion}
+        boosts={view.boosts}
+        stat={stat}
+        label={label}
+        placement={
+          CHANCES.has(stat)
+            ? "bottom-end"
+            : stat in CHARACTERISTIC_NAMES
+              ? "bottom"
+              : "bottom-start"
+        }
+        value={(quiet) =>
+          wearsBarding ? (
+            <>
+              {value(quiet)} <Shield size={13} aria-hidden />
+            </>
+          ) : (
+            value(quiet)
+          )
+        }
+      >
+        {wearsBarding ? (
+          <BardingChoice companion={companion} view={view} />
+        ) : null}
+      </StatEditor>
+    );
+  };
 
   return (
     <Card
       component="article"
-      surface="inset"
-      padding="sm"
       className={s.card}
       data-ridden={ridden || undefined}
       aria-label={name}
@@ -352,13 +386,7 @@ export function CompanionCard({
             {ridden ? "Zsiądź" : "Dosiądź"}
           </Button>
         ) : (
-          <Button
-            size="compact-sm"
-            variant="light"
-            onClick={() => updateCompanion(companion.id, { active: false })}
-          >
-            Odwołaj
-          </Button>
+          <span />
         )}
         <Menu
           opened={menuOpen}
@@ -370,36 +398,48 @@ export function CompanionCard({
             </IconButton>
           }
         >
-          <MenuItem
-            leftSection={<SlidersHorizontal size={15} />}
-            onSelect={() => setModifying(true)}
-          >
-            Modyfikacje
-          </MenuItem>
           {battle ? null : (
             <>
-              <MenuItem
-                leftSection={<Pencil size={15} />}
-                onSelect={() => onEdit?.()}
-              >
-                Edytuj statystyki
-              </MenuItem>
+              {missing.length ? (
+                <MenuItem
+                  leftSection={<Plus size={15} />}
+                  onSelect={() => setEditing("stat")}
+                >
+                  Dodaj wartość
+                </MenuItem>
+              ) : null}
               <MenuItem
                 leftSection={<Copy size={15} />}
                 onSelect={() => onDuplicate?.()}
               >
-                Dodaj drugiego takiego
+                Duplikuj
               </MenuItem>
-              {isMount ? (
-                <MenuItem
-                  leftSection={<Moon size={15} />}
-                  onSelect={() =>
-                    updateCompanion(companion.id, { active: false })
-                  }
+              {recipients.length && !offer ? (
+                <MenuSub
+                  label="Przekaż graczowi"
+                  leftSection={<HandHeart size={15} />}
                 >
-                  Zostaw w stajni
-                </MenuItem>
-              ) : ridden ? null : (
+                  {recipients.map((recipient) => (
+                    <MenuItem
+                      key={recipient.id}
+                      leftSection={
+                        <Avatar
+                          name={recipient.name}
+                          src={recipient.image}
+                          size={26}
+                        />
+                      }
+                      onSelect={() => onGive?.(recipient.id)}
+                    >
+                      {recipient.name}
+                    </MenuItem>
+                  ))}
+                  {bag?.items.length ? (
+                    <MenuLabel>Juki wrócą do plecaka</MenuLabel>
+                  ) : null}
+                </MenuSub>
+              ) : null}
+              {isMount || ridden ? null : (
                 <MenuItem
                   leftSection={<PawPrint size={15} />}
                   onSelect={() => rideCompanion(companion.id)}
@@ -409,12 +449,31 @@ export function CompanionCard({
               )}
             </>
           )}
+          <MenuItem
+            leftSection={<EyeOff size={15} />}
+            onSelect={() => updateCompanion(companion.id, { active: false })}
+          >
+            Ukryj
+          </MenuItem>
           {view.creature ? (
             <MenuItem
               leftSection={<BookOpen size={15} />}
               onSelect={() => navigate(entryHref(view.creature?.id ?? ""))}
             >
               Otwórz w podręczniku
+            </MenuItem>
+          ) : null}
+          {!battle && view.creature && (modifications || companion.block) ? (
+            <MenuItem
+              leftSection={<RotateCcw size={15} />}
+              onSelect={() =>
+                updateCompanion(companion.id, {
+                  modifications: undefined,
+                  block: undefined,
+                })
+              }
+            >
+              Przywróć wartości z podręcznika
             </MenuItem>
           ) : null}
           {battle ? null : (
@@ -432,22 +491,32 @@ export function CompanionCard({
         </Menu>
       </header>
 
+      {offer ? (
+        <div className={s.offer}>
+          <Text size="sm">
+            Czeka, aż przyjmie: <b>{offer.toName}</b>
+          </Text>
+          <Button size="compact-sm" variant="subtle" onClick={offer.onCancel}>
+            Cofnij
+          </Button>
+        </div>
+      ) : null}
+
       {health ? (
         <NudgeSlider
           name={`Życie: ${name}`}
           label={
             <Text size="xs" weight="semibold" color="muted">
-              Życie
-              {healthBoost ? (
-                <>
-                  , maks.{" "}
-                  <BoostedValue
-                    value={block.stats.health ?? ""}
-                    boost={healthBoost}
-                    values={values}
-                  />
-                </>
-              ) : null}
+              Życie, maks.{" "}
+              {edit("health", "Maks. Życie", (quiet) => (
+                <BoostedValue
+                  quiet={quiet}
+                  value={block.stats.health ?? ""}
+                  boost={view.boosts.health}
+                  values={values}
+                  focusable={false}
+                />
+              ))}
             </Text>
           }
           value={health.current}
@@ -470,27 +539,10 @@ export function CompanionCard({
         view={view}
         values={values}
         saddle={ridden ? riding : null}
-        compact={battle}
-        armor={
-          !battle && isMount && wearableBardings(block).length ? (
-            <ArmorFigure companion={companion} view={view} />
-          ) : undefined
-        }
-      >
-        {modifications ? (
-          <PlainButton
-            className={s.modifications}
-            aria-label={`Zmień modyfikacje: ${name}`}
-            onClick={() => setModifying(true)}
-          >
-            <span>
-              <small>Modyfikacje</small>
-              {describeModifications(modifications).join(" · ")}
-            </span>
-            <Pencil size={13} aria-hidden />
-          </PlainButton>
-        ) : null}
-      </CompanionDetails>
+        battle={battle}
+        edit={edit}
+        onEditAbilities={battle ? undefined : () => setEditing("abilities")}
+      />
 
       {!battle && bag ? <Saddlebags bag={bag} /> : null}
       {battle ? null : (
@@ -498,21 +550,26 @@ export function CompanionCard({
           label={`Notatki: ${name}`}
           hideLabel
           minRows={1}
-          placeholder="Notatki: rozkazy, czas trwania, zwyczaje…"
+          placeholder="Notatki"
           value={companion.note}
           onChange={(note) => updateCompanion(companion.id, { note })}
         />
       )}
-      {modifying ? (
-        <CompanionModificationsDialog
-          modifications={modifications}
-          kind={companion.kind}
+      {editing === "stat" && missing.length ? (
+        <AddStatDialog
+          companion={companion}
+          stats={missing}
           name={name}
-          onClose={() => setModifying(false)}
-          onSave={(next) => {
-            updateCompanion(companion.id, { modifications: next });
-            setModifying(false);
-          }}
+          onClose={() => setEditing(null)}
+          onSave={save}
+        />
+      ) : null}
+      {editing === "abilities" ? (
+        <CompanionAbilitiesDialog
+          abilities={block.abilities}
+          name={name}
+          onClose={() => setEditing(null)}
+          onSave={(abilities) => save(editAbilities(companion, abilities))}
         />
       ) : null}
     </Card>

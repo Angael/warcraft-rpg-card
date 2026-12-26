@@ -1,13 +1,26 @@
-.away {
-  display: grid;
-  gap: 4px;
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.away ul {
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 410px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.hidden {
+  display: grid;
+  gap: 8px;
+}
+.hidden ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.away li {
+.hidden li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;

@@ -94,35 +94,15 @@
 }
 
 .abilities {
+  padding-top: 8px;
   border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
 }
-.abilitiesToggle {
+.abilities header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  width: 100%;
-  padding: 8px 0 0;
-  font-size: var(--fs-sm);
-  text-align: left;
-}
-.abilitiesToggle > span {
-  min-width: 0;
-}
-.abilitiesToggle small {
-  display: block;
-  overflow: hidden;
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.abilitiesToggle svg {
-  flex: none;
-  transition: transform 0.15s;
-}
-.abilitiesToggle[aria-expanded="true"] svg {
-  transform: rotate(180deg);
 }
 .abilities ul {
   display: grid;
@@ -130,11 +110,8 @@
   margin: 6px 0 0;
   padding: 0;
   list-style: none;
-  font-size: var(--fs-sm);
   line-height: 1.45;
-}
-.abilities ul[hidden] {
-  display: none;
+  overflow-wrap: anywhere;
 }
 
 .boosted {

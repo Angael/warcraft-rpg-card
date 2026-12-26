@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/** Adding, riding and dismissing companions on the sheet, and their survival of a reload. */
+/** Adding, changing, riding and hiding companions on the sheet, and their survival of a reload. */
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import { openApp, readSave, seedSave } from "@/test/renderApp";
 import { screen, waitFor, within } from "@testing-library/react";
@@ -9,7 +9,7 @@ it("a mount from the handbook is ridden and changes the rider's numbers", async 
   seedSave(dalinar);
   let user = await openApp("/companions");
   await user.click(
-    await screen.findByRole("button", { name: "Dodaj wierzchowca" }),
+    await screen.findByRole("button", { name: "Dodaj towarzysza" }),
   );
   await user.click(
     await screen.findByRole("button", { name: "Wybierz: Koń bitewny" }),
@@ -25,10 +25,15 @@ it("a mount from the handbook is ridden and changes the rider's numbers", async 
   await waitFor(() => expect(screen.queryByText("Ruch w siodle")).toBeNull());
 });
 
-it("an own creature is described, dismissed and called again at full health", async () => {
+it("an own creature is described, hidden and brought back as it was", async () => {
   seedSave(dalinar);
   let user = await openApp("/companions");
-  await user.click(await screen.findByRole("button", { name: "Dodaj istotę" }));
+  await user.click(
+    await screen.findByRole("button", { name: "Dodaj towarzysza" }),
+  );
+  await user.click(
+    await screen.findByRole("radio", { name: "Przyzwańce i zwierzęta" }),
+  );
   await user.click(
     await screen.findByRole("button", { name: "Własna istota" }),
   );
@@ -37,29 +42,50 @@ it("an own creature is described, dismissed and called again at full health", as
   );
   await user.type(editor.getByLabelText("Imię"), "Syl");
   await user.type(editor.getByLabelText("Życie"), "8");
+  await user.click(editor.getByRole("tab", { name: "Szanse" }));
   await user.type(editor.getByLabelText("Unik"), "20 + 1/2 AGY");
-  await user.click(editor.getByRole("button", { name: "Zapisz" }));
+  await user.click(editor.getByRole("button", { name: "Dodaj" }));
 
   const card = await screen.findByRole("article", { name: "Syl" });
   // Dalinar's AGY is 32.
   expect(card.textContent).toContain("Unik36");
   await user.click(within(card).getAllByRole("button", { name: /[−-]/ })[0]!);
   await waitFor(() => expect(card.textContent).toMatch(/7\s*\/\s*8/));
-  await user.click(within(card).getByRole("button", { name: "Odwołaj" }));
+  await user.click(within(card).getByRole("button", { name: "Zmień: Unik" }));
+  const dodge = await screen.findByRole("textbox", { name: "Unik" });
+  // Emptying the field on the way to a new number keeps the value on the card.
+  await user.clear(dodge);
+  await user.type(dodge, "+5{Enter}");
+  await waitFor(() => expect(card.textContent).toContain("Unik41"));
+
+  await user.click(within(card).getByRole("button", { name: "Więcej: Syl" }));
+  await user.click(
+    await screen.findByRole("menuitem", { name: "Dodaj wartość" }),
+  );
+  const adding = within(
+    await screen.findByRole("dialog", { name: "Nowa wartość: Syl" }),
+  );
+  await user.selectOptions(adding.getByLabelText("Co dodać"), "Parada");
+  await user.type(adding.getByLabelText("Wartość"), "33");
+  await user.click(adding.getByRole("button", { name: "Dodaj" }));
+  await waitFor(() => expect(card.textContent).toContain("Parada33"));
+
+  await user.click(within(card).getByRole("button", { name: "Więcej: Syl" }));
+  await user.click(await screen.findByRole("menuitem", { name: "Ukryj" }));
 
   user = await openApp("/companions");
   await user.click(
-    await screen.findByRole("button", { name: "Przywołaj: Syl" }),
+    await screen.findByRole("button", { name: "Przywróć: Syl" }),
   );
   const again = await screen.findByRole("article", { name: "Syl" });
-  expect(again.textContent).toMatch(/8\s*\/\s*8/);
+  expect(again.textContent).toMatch(/7\s*\/\s*8/);
 });
 
 it("items go to a mount's bags from the checklist and back from their row", async () => {
   seedSave(dalinar);
   let user = await openApp("/companions");
   await user.click(
-    await screen.findByRole("button", { name: "Dodaj wierzchowca" }),
+    await screen.findByRole("button", { name: "Dodaj towarzysza" }),
   );
   await user.click(
     await screen.findByRole("button", { name: "Wybierz: Koń bitewny" }),
@@ -84,11 +110,11 @@ it("items go to a mount's bags from the checklist and back from their row", asyn
   await waitFor(() => expect(bag.textContent).toContain("Puste"));
 });
 
-it("a mount is renamed and modified, on the sheet and in a fight", async () => {
+it("a mount is renamed and changed, on the sheet and in a fight", async () => {
   seedSave(dalinar);
   let user = await openApp("/companions");
   await user.click(
-    await screen.findByRole("button", { name: "Dodaj wierzchowca" }),
+    await screen.findByRole("button", { name: "Dodaj towarzysza" }),
   );
   await user.click(
     await screen.findByRole("button", { name: "Wybierz: Koń bitewny" }),
@@ -102,24 +128,27 @@ it("a mount is renamed and modified, on the sheet and in a fight", async () => {
   );
   const card = await screen.findByRole("article", { name: "Gallant" });
   await user.click(
-    within(card).getByRole("button", { name: "Więcej: Gallant" }),
+    within(card).getByRole("button", { name: "Zmień: Maks. Życie" }),
   );
-  await user.click(
-    await screen.findByRole("menuitem", { name: "Modyfikacje" }),
-  );
-  const dialog = within(
-    await screen.findByRole("dialog", { name: "Modyfikacje: Gallant" }),
-  );
-  const health = dialog.getByLabelText("Maks. Życie");
+  const health = await screen.findByRole("textbox", { name: "Maks. Życie" });
   await user.type(health, "sto");
-  const save = dialog.getByRole<HTMLButtonElement>("button", {
-    name: "Zapisz",
-  });
-  expect(save.disabled).toBe(true);
+  expect(health.getAttribute("aria-invalid")).toBe("true");
   await user.clear(health);
-  await user.type(health, "77");
-  await user.click(save);
+  await user.type(health, "77{Enter}");
   await waitFor(() => expect(card.textContent).toMatch(/77\s*\/\s*77/));
+  await user.click(
+    within(card).getByRole("button", { name: "Zmień cechy i zdolności" }),
+  );
+  const abilities = within(
+    await screen.findByRole("dialog", { name: "Cechy i zdolności: Gallant" }),
+  );
+  await user.click(abilities.getByRole("button", { name: "Dodaj cechę" }));
+  await user.type(
+    abilities.getAllByPlaceholderText("Co robi").at(-1)!,
+    "Widzi w ciemności",
+  );
+  await user.click(abilities.getByRole("button", { name: "Zapisz" }));
+  await within(card).findByText("Widzi w ciemności");
   await waitFor(() =>
     expect(readSave().character).toMatchObject({
       companions: [
@@ -130,14 +159,29 @@ it("a mount is renamed and modified, on the sheet and in a fight", async () => {
 
   user = await openApp("/battle");
   await user.click(
-    await screen.findByRole("button", { name: "Zmień modyfikacje: Gallant" }),
+    await screen.findByRole("button", { name: "Zmień: Maks. Życie" }),
   );
-  await user.click(
-    await screen.findByRole("button", { name: "Usuń wszystkie" }),
-  );
+  await user.click(await screen.findByRole("button", { name: "Przywróć" }));
   await waitFor(() =>
     expect(
-      screen.queryByRole("button", { name: "Zmień modyfikacje: Gallant" }),
-    ).toBeNull(),
+      screen.getByRole("article", { name: "Gallant" }).textContent,
+    ).not.toMatch(/77\s*\/\s*77/),
   );
+});
+
+it("companions of one name are numbered", async () => {
+  seedSave(dalinar);
+  const user = await openApp("/companions");
+  await user.click(
+    await screen.findByRole("button", { name: "Dodaj towarzysza" }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Wybierz: Koń bitewny" }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Więcej: Koń bitewny" }),
+  );
+  await user.click(await screen.findByRole("menuitem", { name: "Duplikuj" }));
+  await screen.findByRole("article", { name: "Koń bitewny (1)" });
+  await screen.findByRole("article", { name: "Koń bitewny (2)" });
 });

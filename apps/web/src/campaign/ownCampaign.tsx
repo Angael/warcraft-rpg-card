@@ -33,6 +33,7 @@ import {
   useCampaign,
   useCampaignList,
 } from "./campaignStore";
+import { useOfferSync } from "./companionOffers";
 import { participantName } from "./participantName";
 import { resourceSnapshotOf } from "./renewal/localTime";
 import { sheetRenewalOf } from "./renewal/ownRenewal";
@@ -117,11 +118,13 @@ export function OwnCampaignSync() {
     return () => setLiveCharacterSync(false);
   }, [campaignId]);
 
-  const view = useCampaign(campaignId)?.view;
+  const campaign = useCampaign(campaignId);
+  const view = campaign?.view;
   const loadingCloud = useSyncExternalStore(
     subscribeCloudLoad,
     isCloudLoadInProgress,
   );
+  useOfferSync(campaign, participantId, loadingCloud);
   // Why the resources changed: the campaign says it (a turn, time passing, a fight's end), sometimes one update
   // before the renewed save comes.
   const seen = useRef<{ id: string | null; state: CampaignState | null }>({

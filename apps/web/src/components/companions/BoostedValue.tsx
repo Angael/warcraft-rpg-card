@@ -17,12 +17,25 @@ import s from "./CompanionDetails.module.css";
 export function Boosted({
   down,
   tooltip,
+  focusable = true,
+  quiet = false,
   children,
-}: { down: boolean; tooltip: ReactNode; children: ReactNode }) {
+}: {
+  down: boolean;
+  tooltip: ReactNode;
+  /** False inside a button. */
+  focusable?: boolean;
+  /** No calculation, while something else explains the number. */
+  quiet?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <Tooltip content={tooltip}>
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the calculation from the keyboard */}
-      <span className={s.boosted} data-down={down || undefined} tabIndex={0}>
+    <Tooltip content={tooltip} disabled={quiet}>
+      <span
+        className={s.boosted}
+        data-down={down || undefined}
+        tabIndex={focusable ? 0 : undefined}
+      >
         {children}
       </span>
     </Tooltip>
@@ -65,11 +78,24 @@ export function BoostedValue({
   value,
   boost,
   values,
-}: { value: string; boost?: Boost; values: FormulaValues | null }) {
+  focusable,
+  quiet = false,
+}: {
+  value: string;
+  boost?: Boost;
+  values: FormulaValues | null;
+  /** False inside a button. */
+  focusable?: boolean;
+  /** No calculation, while something else explains the number. */
+  quiet?: boolean;
+}) {
+  if (!boost && quiet) return resolvedText(value, values);
   if (!boost) return <FormulaText text={value} standalone values={values} />;
   const result = resolvedText(value, values);
   return (
     <Boosted
+      focusable={focusable}
+      quiet={quiet}
       down={isLowered(value, boost, values)}
       tooltip={
         <FormulaBreakdown

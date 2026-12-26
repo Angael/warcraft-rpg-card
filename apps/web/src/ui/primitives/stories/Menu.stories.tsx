@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Copy, Download, Trash2 } from "lucide-react";
+import { Copy, Download, Send, Trash2 } from "lucide-react";
 import { useState } from "react";
 import {
+  Avatar,
   Button,
   Menu,
   MenuDivider,
@@ -9,6 +10,7 @@ import {
   MenuItemMore,
   MenuLabel,
   MenuRow,
+  MenuSub,
 } from "../index";
 
 const meta = { title: "Shared/Overlays/Menu" } satisfies Meta;
@@ -34,6 +36,17 @@ function Demo({ loading }: { loading?: boolean }) {
           </MenuItem>
         </MenuItemMore>
       </MenuRow>
+      <MenuSub label="Wyślij do" leftSection={<Send size={15} />}>
+        {["Sali", "Zhaara"].map((name) => (
+          <MenuItem
+            key={name}
+            leftSection={<Avatar name={name} size={24} />}
+            onSelect={() => {}}
+          >
+            {name}
+          </MenuItem>
+        ))}
+      </MenuSub>
       <MenuDivider />
       <MenuLabel>Więcej</MenuLabel>
       <MenuItem

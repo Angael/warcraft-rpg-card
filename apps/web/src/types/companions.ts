@@ -53,13 +53,13 @@ export interface Companion {
   name: string;
   /** Current Życie; null means full. */
   health: number | null;
-  /** Summoned or taken along; the others wait in the stable. */
+  /** False when the player hid it. */
   active: boolean;
   /** Barding worn (handbook item id). */
   armorId?: string;
   /** The player's notes. What it carries is in the gear list (`GearItem.carriedBy`). */
   note: string;
-  /** The player's own stat block; absent uses the handbook's. */
+  /** The stat block of the player's own creature; absent uses the handbook's. */
   block?: CompanionBlock;
   /** What a path, a spell or the GM changes in the numbers above; the block itself stays as it was. */
   modifications?: CompanionModifications;
@@ -75,6 +75,6 @@ export type ModifiedStat =
 export interface CompanionModifications {
   /** "+5" and "-2" change the value, "35" replaces it; damage may hold dice ("+1d4", "1d6+2"). */
   changes: Partial<Record<ModifiedStat, string>>;
-  /** What else it gives, beyond the numbers of the card. */
-  text: string;
+  /** The whole list of „Cechy i zdolności” once the player changed it. */
+  abilities?: CompanionAbility[];
 }

@@ -1,7 +1,7 @@
 /**
  * Picks a creature from the handbook or starts an own one. Mounts are compared in a table, summoned creatures
  * and beasts are searched by name, section or the ability that calls them.
- * Used by CompanionsTile.
+ * Used by CompanionBoard.
  */
 import { MountTable } from "@/components/shared/MountTable";
 import {
@@ -16,10 +16,10 @@ import {
   EmptyState,
   Group,
   PlainButton,
+  Segmented,
   Select,
   SimpleGrid,
   Stack,
-  Text,
   TextInput,
   Title,
 } from "@/ui";
@@ -110,37 +110,39 @@ function SummonPicker({
   );
 }
 
+const KINDS = [
+  { value: "mount", label: "Wierzchowce" },
+  { value: "summon", label: "Przyzwańce i zwierzęta" },
+] as const;
+
 export function CompanionPickerDialog({
-  kind,
+  initialKind = "mount",
   onClose,
   onPick,
   onCustom,
 }: {
-  kind: CompanionKind;
+  initialKind?: CompanionKind;
   onClose: () => void;
-  onPick: (creature: CatalogCreature) => void;
-  onCustom: () => void;
+  onPick: (kind: CompanionKind, creature: CatalogCreature) => void;
+  onCustom: (kind: CompanionKind) => void;
 }) {
+  const [kind, setKind] = useState(initialKind);
   const isMount = kind === "mount";
   return (
-    <Dialog
-      opened
-      onClose={onClose}
-      size="xl"
-      title={isMount ? "Nowy wierzchowiec" : "Nowy przyzwaniec lub towarzysz"}
-    >
+    <Dialog opened onClose={onClose} size="xl" title="Nowy towarzysz">
       <Stack gap="md">
         <Group justify="space-between" gap="sm">
-          <Text size="sm" color="muted">
-            {isMount
-              ? "Wybierz z podręcznika. Nagłówek kolumny sortuje."
-              : "Wybierz z podręcznika. Wartości zależne od postaci policzą się same."}
-          </Text>
+          <Segmented
+            aria-label="Rodzaj towarzysza"
+            value={kind}
+            options={KINDS}
+            onChange={setKind}
+          />
           <Button
             variant="light"
             size="compact-md"
             leftSection={<PencilRuler size={15} />}
-            onClick={onCustom}
+            onClick={() => onCustom(kind)}
           >
             {isMount ? "Własny wierzchowiec" : "Własna istota"}
           </Button>
@@ -150,14 +152,14 @@ export function CompanionPickerDialog({
             renderName={(mount, content) => (
               <PlainButton
                 aria-label={`Wybierz: ${mount.name}`}
-                onClick={() => onPick(mount)}
+                onClick={() => onPick(kind, mount)}
               >
                 {content}
               </PlainButton>
             )}
           />
         ) : (
-          <SummonPicker onPick={onPick} />
+          <SummonPicker onPick={(creature) => onPick(kind, creature)} />
         )}
       </Stack>
     </Dialog>

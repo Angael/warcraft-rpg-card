@@ -2,8 +2,8 @@
  * Why: the player's changes to a companion's numbers ("+5" adds, "35" sets), put on the stat block when it is shown.
  * The block is text ("1d6+2 [fizyczne], 45%", "20 + 1/2 CHA"), so this file is the one that knows how to change such
  * a text; a part of an attack it cannot find keeps its words and the change is written after it.
- * Use in: companionStats.ts (every view of a companion), the companion card and the modifications dialog.
- * Keep out: riding (domain/engine/riding.ts).
+ * Use in: companionStats.ts (every view of a companion), companionEdits.ts.
+ * Keep out: riding (domain/engine/riding.ts), what the player types and where it is kept (companionEdits.ts).
  */
 import type { FormulaTerm } from "@/lib/formula";
 import type {
@@ -18,60 +18,27 @@ import {
   type Characteristic,
 } from "@/types/enums";
 
-type StatLabel = readonly [ModifiedStat, string];
-
 /** Everything that can be modified, in the order of the card. */
-export const MODIFIED_STAT_GROUPS: readonly {
-  title: string;
-  stats: readonly StatLabel[];
-}[] = [
-  {
-    title: "Atak podstawowy",
-    stats: [
-      ["attackChance", "Szansa"],
-      ["attackDamage", "Obrażenia"],
-    ],
-  },
-  {
-    title: "Zdrowie i siły",
-    stats: [
-      ["health", "Maks. Życie"],
-      ["armor", "Pancerz"],
-      ["courage", "Odwaga"],
-      ["stamina", "Kondycja"],
-      ["reactions", "Akcje reakcji"],
-    ],
-  },
-  {
-    title: "Szanse",
-    stats: [
-      ["dodge", "Unik"],
-      ["parry", "Parada"],
-      ["endurance", "Wytrzymałość"],
-      ["focus", "Koncentracja"],
-      ["perception", "Spostrzegawczość"],
-      ["stealth", "Ukrycie"],
-    ],
-  },
-  {
-    title: "Ruch",
-    stats: [
-      ["move", "Ruch"],
-      ["charge", "Szarża"],
-      ["run", "Bieg"],
-      ["capacity", "Udźwig"],
-    ],
-  },
-  {
-    title: "Cechy",
-    stats: CHARACTERISTICS.map((stat): StatLabel => [stat, stat]),
-  },
+export const MODIFIED_STATS: readonly (readonly [ModifiedStat, string])[] = [
+  ["attackDamage", "Obrażenia ataku"],
+  ["attackChance", "Szansa ataku"],
+  ["health", "Maks. Życie"],
+  ["armor", "Pancerz"],
+  ["courage", "Odwaga"],
+  ["stamina", "Kondycja"],
+  ["reactions", "Akcje reakcji"],
+  ["dodge", "Unik"],
+  ["parry", "Parada"],
+  ["endurance", "Wytrzymałość"],
+  ["focus", "Koncentracja"],
+  ["perception", "Spostrzegawczość"],
+  ["stealth", "Ukrycie"],
+  ["move", "Ruch"],
+  ["charge", "Szarża"],
+  ["run", "Bieg"],
+  ["capacity", "Udźwig"],
+  ...CHARACTERISTICS.map((stat) => [stat, stat] as const),
 ];
-
-const STATS = MODIFIED_STAT_GROUPS.flatMap(({ stats }) => stats);
-const SHORT_LABELS: Partial<Record<ModifiedStat, string>> = {
-  attackChance: "Szansa ataku",
-};
 
 const DAMAGE = /^[+-]?(?:\d+d)?\d+(?:[+-](?:\d+d)?\d+)*$/;
 
@@ -88,22 +55,6 @@ export const readChange = (
 
 /** "35" replaces the value, "+5" and "-5" change it. */
 const isSet = (change: string) => !/^[+-]/.test(change);
-
-const withMinus = (text: string) => text.replace(/-/g, "−");
-
-/** ["Maks. Życie 35", "Obrażenia +1", "+1 Odporności na Magię"] */
-export const describeModifications = ({
-  changes,
-  text,
-}: CompanionModifications): string[] => [
-  ...STATS.flatMap(([stat, label]) => {
-    const change = changes[stat];
-    return change
-      ? [`${SHORT_LABELS[stat] ?? label} ${withMinus(change)}`]
-      : [];
-  }),
-  ...(text ? [text] : []),
-];
 
 /** How a number shown on the card came to be. */
 export interface Boost {
@@ -233,11 +184,8 @@ export const modifyBlock = (
       ? setValue(base || (stat === "capacity" ? "0 j." : ""), change)
       : addToValue(base, Number(change), stat === "health" ? 1 : 0);
 
-  // Damage before the chance: a creature without an attack gets "1d6, 45%".
-  for (const stat of [
-    "attackDamage" as const,
-    ...STATS.map(([key]) => key).filter((key) => key !== "attackDamage"),
-  ]) {
+  // Damage goes before the chance: a creature without an attack gets "1d6, 45%".
+  for (const [stat] of MODIFIED_STATS) {
     const change = modifications.changes[stat];
     if (!change) continue;
     const isAttack = stat === "attackChance" || stat === "attackDamage";
@@ -263,5 +211,13 @@ export const modifyBlock = (
     else
       stats[stat satisfies CompanionStatKey] = changeValue(stat, base, change);
   }
-  return { block: { ...block, stats, characteristics }, boosts };
+  return {
+    block: {
+      ...block,
+      stats,
+      characteristics,
+      abilities: modifications.abilities ?? block.abilities,
+    },
+    boosts,
+  };
 };

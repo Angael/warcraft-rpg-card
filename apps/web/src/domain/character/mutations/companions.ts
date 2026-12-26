@@ -14,7 +14,7 @@ export const addCompanion = (
     draft.companions.push(companion);
   });
 
-/** Sending a mount away or losing it also takes the rider off it. */
+/** Hiding a mount also takes the rider off it. */
 export const updateCompanion = (
   character: Character,
   id: string,
@@ -37,7 +37,7 @@ export const removeCompanion = (character: Character, id: string): Character =>
       if (item.carriedBy === id) item.carriedBy = undefined;
   });
 
-/** Gets on a companion (taking it out of the stable), or off with null. */
+/** Gets on a companion (a hidden one comes back), or off with null. */
 export const rideCompanion = (
   character: Character,
   id: string | null,

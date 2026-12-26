@@ -21,7 +21,7 @@ import s from "./CompanionRows.module.css";
 import { IconFact } from "./IconFact";
 import { ResourceValue } from "./ResourceValue";
 
-/** Those in the stable or dismissed are nobody's business at the table. */
+/** Hidden ones are nobody's business at the table. */
 export const companionsAlong = ({ companions }: Character) =>
   companions.filter(({ active }) => active);
 
@@ -43,7 +43,7 @@ export function CompanionRows({
   return (
     <ul className={s.list} aria-label={`Towarzysze: ${owner}`}>
       {along.map((companion) => {
-        const view = companionView(companion);
+        const view = companionView(companion, character.companions);
         const { name, block } = view;
         const health = companionHealth(companion, view, values);
         const dodge = statNumber(block.stats.dodge, values);

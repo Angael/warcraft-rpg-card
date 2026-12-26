@@ -1,15 +1,18 @@
 /**
- * Everyone who fights or travels at the character's side: mounts on the left, summoned creatures and pets on
- * the right. Riding changes the character's own numbers (domain/engine/riding).
+ * Everyone who fights or travels at the character's side, and what other players hand over. Riding changes the
+ * character's own numbers (domain/engine/riding).
  */
-import { CompanionsTile } from "@/components/companions/CompanionsTile";
-import s from "./CompanionsTab.module.css";
+import { useCompanionOffers } from "@/campaign/companionOffers";
+import { CompanionBoard } from "@/components/companions/CompanionBoard";
+import { IncomingCompanions } from "@/components/companions/IncomingCompanions";
+import { Stack } from "@/ui";
 
 export function CompanionsTab() {
+  const offers = useCompanionOffers();
   return (
-    <div className={s.layout}>
-      <CompanionsTile kind="mount" />
-      <CompanionsTile kind="summon" />
-    </div>
+    <Stack gap="md">
+      {offers ? <IncomingCompanions {...offers} /> : null}
+      <CompanionBoard offers={offers} />
+    </Stack>
   );
 }
