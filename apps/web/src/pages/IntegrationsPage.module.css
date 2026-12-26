@@ -1,0 +1,13 @@
+.page {
+  width: min(100%, 46rem);
+  margin: 1.5rem auto;
+  overflow-wrap: anywhere;
+}
+.grow {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.row {
+  border-top: 1px solid var(--border);
+  padding-top: .75rem;
+}

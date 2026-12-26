@@ -61,7 +61,7 @@ const PRIVATE_TEXTS = {
 } as const;
 
 /** A stored save as the others in the campaign may read it. `migration` holds the whole older save. */
-const sharedSave = (data: string) => {
+export const sharedSave = (data: string) => {
   const { character } = JSON.parse(data) as {
     character: Record<string, unknown>;
   };

@@ -52,3 +52,12 @@ For **Google sign-in and cloud saves**, install Bun, copy `apps/api/.env.example
 - **[Handbook](packages/handbook)** — Typed TypeScript entries shared by the rules engine and wiki.
 - **[Campaigns](packages/campaign)** — Campaign state and turn rules shared by the API and the web app.
 - **Development** — Storybook, Vitest, Playwright, and Biome.
+
+## MCP
+
+Sign in with Google and open **Integracje MCP** from the account menu. Copy the
+server URL into a remote Streamable HTTP client. Authorize the connection in
+the browser after checking the callback address. A client without OAuth can
+use a personal token from the same page in its Authorization header
+(`Bearer <token>`). Keep it in the client's secret store. Connections expire
+after 30 days and can be disconnected earlier. See [MCP access and examples](docs/mcp.md).

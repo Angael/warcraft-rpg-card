@@ -22,6 +22,7 @@ import {
   googleAuthUrl,
   readState,
 } from "./google.ts";
+import { addMcp } from "./mcp/routes";
 import { noteFiles } from "./noteFiles.ts";
 
 const COOKIE = "wrpg_session";
@@ -215,6 +216,7 @@ export function createApp(opts: AppOptions) {
     noteFiles(opts.filesDir),
     sessionUser,
   );
+  addMcp(app, db, origin, sessionUser, campaigns.characterSaved);
   const gzip = compress({ encoding: "gzip", threshold: 0 });
   app.use("/api/characters/*", gzip);
   app.use("/api/admin/users/:userId/characters/*", gzip);

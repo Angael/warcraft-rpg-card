@@ -20,6 +20,7 @@ import {
 } from "@wrpg/campaign";
 import { campaignQueries } from "./campaignDb.ts";
 import { campaignNotesQueries } from "./campaignNotesDb.ts";
+import { mcpStore } from "./mcp/access.ts";
 import { unusedFilesQueries } from "./unusedFilesDb.ts";
 
 export interface UserRow {
@@ -184,6 +185,7 @@ export function openDb(path: string) {
       data: string,
       savedAt: string,
       now: number,
+      forceVersion = false,
     ): boolean => {
       const stored = getStmt.get(userId, slug)?.data;
       let nextData = data;
@@ -192,7 +194,12 @@ export function openDb(path: string) {
         const incoming = JSON.parse(data) as SaveEnvelope;
         const version = envelopeSchemaVersion(incoming);
         if (version < storedVersion) return false;
-        keepReplacedSave(userId, slug, now, version > storedVersion);
+        keepReplacedSave(
+          userId,
+          slug,
+          now,
+          forceVersion || version > storedVersion,
+        );
         if (canEditResources(incoming.character)) {
           const seen = readGmRevision(incoming);
           const edits = campaign
@@ -265,6 +272,7 @@ export function openDb(path: string) {
 
   return {
     ...campaign,
+    mcp: mcpStore(db),
     ...campaignNotes,
     ...unusedFiles,
     editResources: editResources.immediate,
@@ -294,7 +302,9 @@ export function openDb(path: string) {
       data: string,
       savedAt: string,
       now: number = Date.now(),
-    ): boolean => putCharacter.immediate(userId, slug, data, savedAt, now),
+      forceVersion = false,
+    ): boolean =>
+      putCharacter.immediate(userId, slug, data, savedAt, now, forceVersion),
     /** Replaced saves of a character, newest first. */
     listCharacterVersions: (userId: number, slug: string) =>
       listVersionsStmt.all(userId, slug),
