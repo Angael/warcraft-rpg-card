@@ -162,6 +162,9 @@ const data: PathFile = {
           name: "Chmara Kruków",
           page: 86,
           text: "przywołujesz Chmarę Kruków, by rozdziobały twoich przeciwników. Utrzymują się one 10 minut i możesz utrzymać z nimi mentalną więź - widząc oczami wybranego z kruków. Na raz przywołana może być tylko jedna chmara.",
+          summons: [
+            { text: "Chmarę Kruków", creatures: ["creature:chmara_krukow"] },
+          ],
           classPathId: "classPath:lowca:demoniczny_tropiciel",
           level: 4,
           fields: {

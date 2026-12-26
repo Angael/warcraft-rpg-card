@@ -140,6 +140,12 @@ const data: SchoolFile = {
       name: "Mecha-Zwierzak",
       page: 385,
       text: "Postać tworzy małego, robotycznego towarzysza, którym możesz sterować i wydawać mu polecenia. Może samodzielnie chodzić i pływać, ale nie latać.\n\nMecha-Zwierzak ma 15 punktów Życia, 3 punkty Pancerza i ma rozmiar „mały”. Zwierzak ma możliwość podstawowego zrozumienia komend, ale nie jest w stanie mówić – może jedynie potwierdzać, lub zaprzeczać na zadane pytania.\n\nNiepowodzenie w rzucie tworzy Mechazwierzaka, jednak ma on wbudowaną wadę sprzętową (ocenia Mistrz Gry). Mecha-zwierzak dezaktywuje się po 24 godzinach, chyba, że zostanie zasilony – kosztem 1 Złomu i 5 minut czasu.",
+      summons: [
+        {
+          text: "małego, robotycznego towarzysza",
+          creatures: ["creature:mecha_zwierzak"],
+        },
+      ],
       circle: 2,
       activation: "aktywna",
       fields: {

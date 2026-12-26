@@ -3,6 +3,7 @@ import {
   remapBonuses,
   switchableBonuses,
 } from "@/domain/character/gearEffects";
+import { createId } from "@/lib/createId";
 import type { Character } from "@/types/character";
 import type { Currency, GearItem } from "@/types/schemas";
 import { produce } from "immer";
@@ -52,6 +53,59 @@ export const removeGear = (character: Character, id: string): Character => ({
   ...character,
   gear: character.gear.filter((item) => item.id !== id),
 });
+
+/** Everything the player sees of an item: two that match are one stack. */
+const stackKey = ({ id: _id, count: _count, ...item }: GearItem) =>
+  JSON.stringify(
+    Object.entries({
+      ...item,
+      enabledBonuses: item.enabledBonuses?.length
+        ? item.enabledBonuses
+        : undefined,
+      typePicked: undefined,
+    })
+      .filter(([, value]) => value !== undefined && value !== false)
+      .sort(([a], [b]) => a.localeCompare(b)),
+  );
+
+/**
+ * Puts items in a companion's bags, or in the backpack (`to` null). `count` moves only that many of each stack.
+ * An item that is already there takes the moved pieces, so packing one by one does not make copies.
+ */
+export const moveGear = (
+  character: Character,
+  ids: readonly string[],
+  to: string | null,
+  count?: number,
+): Character => {
+  const target = to ?? undefined;
+  let { gear } = character;
+  for (const id of ids) {
+    const item = gear.find((entry) => entry.id === id);
+    if (!item || item.carriedBy === target) continue;
+    const { carriedBy: _from, ...rest } = item;
+    const part = count !== undefined && count < item.count ? count : item.count;
+    const moved: GearItem = {
+      ...rest,
+      count: part,
+      ...(target ? { carriedBy: target } : {}),
+      // Packed armour is taken off, and comes back unworn.
+      ...(target && item.type === "armor" ? { stowed: true } : {}),
+    };
+    const twin = gear.find((entry) => stackKey(entry) === stackKey(moved));
+    const left = part < item.count;
+    if (!twin && left) moved.id = createId();
+    gear = gear.flatMap((entry) => {
+      if (entry === twin) return [{ ...entry, count: entry.count + part }];
+      if (entry !== item) return [entry];
+      return [
+        ...(left ? [{ ...item, count: item.count - part }] : []),
+        ...(twin ? [] : [moved]),
+      ];
+    });
+  }
+  return { ...character, gear };
+};
 
 /** Switches the bonus that starts at `start` in the item's description. */
 export const setGearBonus = (

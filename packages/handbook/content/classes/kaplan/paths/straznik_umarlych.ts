@@ -269,6 +269,13 @@ const data: PathFile = {
           name: "Wsparcie Poległych",
           page: 109,
           text: "Kapłan wzywa na pomoc sprzymierzone duchy. W zasięgu do 12 j. od Kapłana pojawia się dwóch Wiernych Zmarłych. Istoty pomagają w walce, wykonując prośby Strażnika, utrzymując się przez 10 tur.\n\nJest to pewna akcja typu przywołanie o czasie rzucania 0,5 tury, której koszt wynosi 6 Energii i 1 Punkt Przygotowania. Jeśli wartość życia Kapłana jest obecnie niższa niż 50% wartości maksymalnej, zdolność ta staje się akcją darmową.",
+          summons: [
+            {
+              text: "dwóch Wiernych Zmarłych",
+              creatures: ["creature:wierny_zmarly"],
+              count: 2,
+            },
+          ],
           classPathId: "classPath:kaplan:straznik_umarlych",
           level: 21,
         },

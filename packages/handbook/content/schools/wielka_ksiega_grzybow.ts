@@ -378,6 +378,12 @@ const data: SchoolFile = {
       name: "Przywołanie Grzybowego Olbrzyma",
       page: 452,
       text: "Skupiasz potęgę wszechobecnej grzybni, przyzywając Grzybowego Olbrzyma, by zgniótł twoich przeciwników.",
+      summons: [
+        {
+          text: "Grzybowego Olbrzyma",
+          creatures: ["creature:grzybowy_olbrzym_przywolany"],
+        },
+      ],
       activation: "aktywna",
       circle: 3,
       puCost: 3,

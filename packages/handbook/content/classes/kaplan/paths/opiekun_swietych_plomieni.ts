@@ -355,6 +355,12 @@ const data: PathFile = {
           name: "Duch Świętych Płomieni",
           page: 115,
           text: "postać może przywołać na okres 10 tur Ducha Świętych Płomieni. W momencie przywołania Duch uzdrawia do 1/20 SPT (Kapłana) najbardziej rannych sojuszników w promieniu do 20 j. wokół siebie za 1d6+3 punktów Życia. Jest to akcja pewna, o czasie rzucania 0,5 tury, zasięgu 10 j. i koszcie 12 punktów Energii. Można użyć raz na dzień.",
+          summons: [
+            {
+              text: "Ducha Świętych Płomieni",
+              creatures: ["creature:duch_swietych_plomieni_przywolany"],
+            },
+          ],
           classPathId: "classPath:kaplan:opiekun_swietych_plomieni",
           level: 23,
           mechanics: {

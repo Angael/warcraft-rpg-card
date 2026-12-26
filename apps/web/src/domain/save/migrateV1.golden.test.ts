@@ -56,6 +56,7 @@ import { migrateV7ToV8 } from "./migrations/v7ToV8";
 import { migrateV8ToV10 } from "./migrations/v8ToV10";
 import { migrateV10ToV11 } from "./migrations/v10ToV11";
 import { migrateV11ToV12 } from "./migrations/v11ToV12";
+import { migrateV12ToV13 } from "./migrations/v12ToV13";
 import {
   parseStoredCharacter,
   parseStoredCharacterAsync,
@@ -65,7 +66,7 @@ import {
   SAVE_V5_VERSION,
   SAVE_V6_VERSION,
   type SaveV4,
-  type SaveV12,
+  type SaveV13,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -285,9 +286,9 @@ const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
 };
 
 /** What toSave leaves out and older saves still hold: free recipes, the perk marker. */
-const withoutDerived = (save: SaveV12) => {
+const withoutDerived = (save: SaveV13) => {
   const { unlockedPerkIds: _perks, ...alchemy } =
-    save.alchemy as SaveV12["alchemy"] & { unlockedPerkIds?: string[] };
+    save.alchemy as SaveV13["alchemy"] & { unlockedPerkIds?: string[] };
   return {
     ...save,
     alchemy: {
@@ -376,9 +377,13 @@ describe("v1 migration of the real saves (#35)", () => {
         MIGRATED_AT,
       ).save;
       const expected = withoutDerived(
-        migrateV11ToV12(
-          migrateV10ToV11(
-            migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save)),
+        migrateV12ToV13(
+          migrateV11ToV12(
+            migrateV10ToV11(
+              migrateV8ToV10(
+                migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save),
+              ),
+            ),
           ),
         ),
       );

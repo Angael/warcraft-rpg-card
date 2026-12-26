@@ -279,6 +279,12 @@ const data: PathFile = {
           name: "Żywiołak Świata",
           page: 103,
           text: "zyskujesz możliwość przywołania Żywiołaka Świata. Jest to akcja typu „Inne” o czasie rzucania 1 tury, pewna, o koszcie 7 Energii i zasięgu 5 j. Akcję tą możesz wykonać raz na godzinę. Żywiołak po przywołaniu utrzymuje się 1d4+1+1/20 INT tur.",
+          summons: [
+            {
+              text: "Żywiołaka Świata",
+              creatures: ["creature:zywiolak_swiata_przywolany"],
+            },
+          ],
           fields: {
             Typ: "Inne",
             "Czas rzucania": "1 tura",
@@ -314,6 +320,12 @@ const data: PathFile = {
           name: "Żywiołak Tajemny",
           page: 103,
           text: "zyskujesz możliwość przywołania Żywiołaka Tajemnego. Jest to akcja typu „Inne” o czasie rzucania 1 tury, pewna, o koszcie 7 Energii i zasięgu 5 jednostek. Akcję tą możesz wykonać raz na godzinę. Żywiołak po przywołaniu utrzymuje się 1d4+1+1/20 INT tur.",
+          summons: [
+            {
+              text: "Żywiołaka Tajemnego",
+              creatures: ["creature:zywiolak_tajemny_przywolany"],
+            },
+          ],
           fields: {
             Typ: "Inne",
             "Czas rzucania": "1 tura",
@@ -373,6 +385,13 @@ const data: PathFile = {
           name: "Moc Opiekunów",
           page: 103,
           text: "raz na dzień, masz możliwość wezwania na pomoc najbliższą placówkę Tytanów. Jest to akcja darmowa. Rzucasz (1d3) na efekt:\n1. Wsparcie Konstruktów – z portali pojawiają się Tytaniczne Konstrukty (4), które będą Cię wspomagać w walce. Teleportują się do Placówki po upływie 1 minuty.\n2. Płomień Mistrzów – na wybrany przez Ciebie obszar (9) spada Ogień z Nieba. Wszystkie istoty na obszarze otrzymują 3d8+1/5 SPT obrażeń [Magia Tajemna] natychmiastowych.\n3. Portal Ewakuacyjny – w promieniu 4 jednostek od Kapłana pojawia się portal, który prowadzi w głąb bezpiecznej placówki Tytanów. Utrzymuje się przez 5 tur.",
+          summons: [
+            {
+              text: "Tytaniczne Konstrukty (4)",
+              creatures: ["creature:tytaniczny_konstrukt"],
+              count: 4,
+            },
+          ],
           fields: {
             "Czas rzucania": "darmowe",
             Odnowienie: "raz na dzień",

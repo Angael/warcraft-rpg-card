@@ -4,6 +4,7 @@
  * Use in: WikiKindPage rows, entry-page link cards.
  * Keep out: React and rendering.
  */
+import { getCatalogCreature } from "@/domain/companions/creatureCatalog";
 import { countLabel, countOf } from "./kinds";
 import {
   type WikiIndex,
@@ -24,6 +25,16 @@ export function snippet(e: WikiSummary, max = 110): string {
   return clipWikiSnippet(e.snippet ?? "", max);
 }
 
+/** "Bojowy · średni" for a mount, else the book's type or size. */
+const creatureType = (e: WikiSummary): string | undefined => {
+  const creature = getCatalogCreature(e.id);
+  if (creature?.mount)
+    return [creature.mount.role, creature.block.size.toLocaleLowerCase("pl")]
+      .filter(Boolean)
+      .join(" · ");
+  return e.type ?? e.size;
+};
+
 export function entryMetaLine(
   e: WikiSummary,
   hb: WikiIndex,
@@ -36,7 +47,7 @@ export function entryMetaLine(
           .join(" · ") || undefined
       );
     case "creature":
-      return [e.type ?? e.size, e.life ? `Życie ${e.life}` : ""]
+      return [creatureType(e), e.life ? `Życie ${e.life}` : ""]
         .filter(Boolean)
         .join(" · ");
     case "recipe":

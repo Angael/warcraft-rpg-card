@@ -1,12 +1,14 @@
 /** Gives a current save the inventory fields of saves before v12, for tests of the older migration steps. */
-import type { SaveV11, SaveV12 } from "@/domain/save/saveV2";
+import type { SaveV11, SaveV13 } from "@/domain/save/saveV2";
 
 export function withLegacyInventory({
   gear: _gear,
   equipment,
   schemaVersion: _version,
+  companions: _companions,
+  riddenCompanionId: _ridden,
   ...save
-}: SaveV12): Omit<SaveV11, "schemaVersion"> {
+}: SaveV13): Omit<SaveV11, "schemaVersion"> {
   return {
     ...save,
     weapons: [],

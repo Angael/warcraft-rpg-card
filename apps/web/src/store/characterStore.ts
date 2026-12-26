@@ -19,13 +19,17 @@ import {
 import {
   addAbility as addAbilityMutation,
   addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,
+  addCompanion as addCompanionMutation,
   addGear as addGearMutation,
   addPermanentBonus as addPermanentBonusMutation,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
+  moveGear as moveGearMutation,
   refillRaisedDestiny,
   removeAbility as removeAbilityMutation,
+  removeCompanion as removeCompanionMutation,
   removeGear as removeGearMutation,
   removePermanentBonus as removePermanentBonusMutation,
+  rideCompanion as rideCompanionMutation,
   setAbilityNote as setAbilityNoteMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
@@ -36,6 +40,7 @@ import {
   setTemporaryCharacteristic,
   updateAbility as updateAbilityMutation,
   updateAlchemyPreparationPoints as updateAlchemyPreparationPointsMutation,
+  updateCompanion as updateCompanionMutation,
   updateCurrency as updateCurrencyMutation,
   updateCustomResource as updateCustomResourceMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
@@ -77,6 +82,7 @@ import type {
   PhysicalAttributes,
 } from "@/types/character";
 import { createDefaultCharacter } from "@/types/character";
+import type { Companion } from "@/types/companions";
 import type { Characteristic } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
 import type {
@@ -152,6 +158,15 @@ interface CharacterState {
 
   // Combat
   updateCombatStats: (updates: Partial<CombatStats>) => void;
+  addCompanion: (...companions: Companion[]) => void;
+  updateCompanion: (
+    id: string,
+    change: Partial<Omit<Companion, "id" | "kind">>,
+  ) => void;
+  /** What it carried goes back to the backpack. */
+  removeCompanion: (id: string) => void;
+  /** Gets on a companion, or off with null. */
+  rideCompanion: (id: string | null) => void;
   getTotalArmor: () => number;
   getSpeed: () => number;
   getInitiative: () => number;
@@ -170,6 +185,8 @@ interface CharacterState {
     caret?: number,
   ) => void;
   removeGear: (id: string) => void;
+  /** Puts items in a companion's bags, or in the backpack with null; `count` moves only some of a stack. */
+  moveGear: (ids: readonly string[], to: string | null, count?: number) => void;
   setGearBonus: (id: string, start: number, enabled: boolean) => void;
   updateCurrency: (
     currency: Partial<{ gold: number; silver: number; copper: number }>,
@@ -407,6 +424,32 @@ export const useCharacterStore = create<CharacterState>()(
 
         removeGear: (id: string) =>
           updateCharacter((character) => removeGearMutation(character, id)),
+
+        moveGear: (ids: readonly string[], to: string | null, count?: number) =>
+          updateCharacter((character) =>
+            moveGearMutation(character, ids, to, count),
+          ),
+
+        addCompanion: (...companions: Companion[]) =>
+          updateCharacter((character) =>
+            addCompanionMutation(character, ...companions),
+          ),
+
+        updateCompanion: (
+          id: string,
+          change: Partial<Omit<Companion, "id" | "kind">>,
+        ) =>
+          updateCharacter((character) =>
+            updateCompanionMutation(character, id, change),
+          ),
+
+        removeCompanion: (id: string) =>
+          updateCharacter((character) =>
+            removeCompanionMutation(character, id),
+          ),
+
+        rideCompanion: (id: string | null) =>
+          updateCharacter((character) => rideCompanionMutation(character, id)),
 
         setGearBonus: (id: string, start: number, enabled: boolean) =>
           updateCharacter((character) =>

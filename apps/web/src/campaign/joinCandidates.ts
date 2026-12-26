@@ -4,7 +4,7 @@
  * them, so joining is usually one click.
  * Use in: JoinCampaignPage. Keep out: saving and joining.
  */
-import type { CampaignSummary } from "@wrpg/campaign";
+import { type CampaignSummary, campaignOfSlug } from "@wrpg/campaign";
 
 export interface JoinCandidate {
   slug: string;
@@ -32,7 +32,7 @@ export const joinCandidates = (
   const bySlug = new Map(all.map((candidate) => [candidate.slug, candidate]));
   return [...bySlug.values()].map((candidate) => ({
     ...candidate,
-    campaign: campaigns.find(({ mySlugs }) => mySlugs.includes(candidate.slug)),
+    campaign: campaignOfSlug(campaigns, candidate.slug),
   }));
 };
 

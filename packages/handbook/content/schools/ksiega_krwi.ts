@@ -337,6 +337,13 @@ const data: SchoolFile = {
       name: "Krwawe Duchy",
       page: 417,
       text: "Wytwarzasz 3 Upiorne Maski. Możesz użyć 0,5 tury ze swojej tury, by wydać polecenie wszystkim kontrolowanym Maskom [Maski wymagają stymulacji poleceniem co turę, inaczej pozostają nieaktywne]. Zdolności można użyć raz na 5 tur.\n\nPrzywołane Maski utrzymują się przez 3 tury. Maski nie mogą oddalić się od Ciebie na więcej niż 8+1/20 CHA jednostek – jeśli Ty oddalisz się od nich, w swojej turze będą próbowały najpierw zbliżyć się na wymaganą odległość.",
+      summons: [
+        {
+          text: "3 Upiorne Maski",
+          creatures: ["creature:upiorna_maska"],
+          count: 3,
+        },
+      ],
       circle: 3,
       activation: "aktywna",
       puCost: 3,

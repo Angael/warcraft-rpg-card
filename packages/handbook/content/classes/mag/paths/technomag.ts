@@ -301,6 +301,7 @@ const data: PathFile = {
           name: "Cudo Techniki",
           page: 168,
           text: "możesz skonstruować Mecha, do którego jesteś w stanie wsiadać. Koszt to 15 żelaza, części o wartości 10 złota, 3 Kryształy Magiczne oraz 3 [[Punkty Przygotowania|keyword:punkty_przygotowania]]. Konstrukcja Mecha zajmuje 24h (można podzielić na max. 3 razy).",
+          summons: [{ text: "Mecha", creatures: ["creature:mech_sterowany"] }],
           classPathId: "classPath:mag:technomag",
           level: 21,
         },

@@ -86,6 +86,20 @@ export interface TimePassed {
   at: number;
 }
 
+/**
+ * A companion one player hands to another. It stays on the giver's sheet until it is taken, so nothing is lost when the
+ * offer is; then the giver's app takes it off that sheet and drops the entry. Named by `fromId` and `companionId`.
+ */
+export interface CompanionOffer {
+  fromId: string;
+  toId: string;
+  companionId: string;
+  /** The other side wants it, but may not have it yet: the giver still keeps it. */
+  taken?: true;
+  /** It is in the taker's save, so the giver can let it go. */
+  received?: true;
+}
+
 export interface CampaignState {
   combat: Combat | null;
   /** A fight is about to start and everybody rolls for initiative. Absent the rest of the time: outside a fight and this
@@ -98,7 +112,15 @@ export interface CampaignState {
   lastTimePassed?: TimePassed;
   /** Minutes the GM has passed in all, so short rests add up. Absent until then. */
   clock?: number;
+  /** Absent when nobody hands anything over. */
+  offers?: CompanionOffer[];
 }
+
+/** Leaves the list out when it is empty. */
+export const withOffers = (
+  { offers: _offers, ...state }: CampaignState,
+  offers: CompanionOffer[],
+): CampaignState => (offers.length ? { ...state, offers } : state);
 
 /** The participant whose turn began, including a new round with the same active participant. */
 export const startedTurn = (
@@ -235,7 +257,12 @@ export const syncCharacters = (
     (p) => p.kind !== "character" || present.has(p.id),
   );
   if (!joined.length && kept.length === state.participants.length) return state;
-  return withParticipants(state, [
+  // An offer needs both sides at the table; a received one waits only for its giver to let go.
+  const offers = (state.offers ?? []).filter(
+    ({ fromId, toId, received }) =>
+      present.has(fromId) && (received || present.has(toId)),
+  );
+  return withParticipants(withOffers(state, offers), [
     ...kept,
     ...joined.map(
       (id): Participant => ({

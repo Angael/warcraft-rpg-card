@@ -401,6 +401,12 @@ const data: SchoolFile = {
       name: "Cienisty Stwór",
       page: 302,
       text: "Przywołujesz bestię z odmętów Pustki, która przez okres [[przywołania|keyword:przywolanie]] może atakować twoich wrogów. Można kontrolować maksymalnie 1 Stwora na raz.",
+      summons: [
+        {
+          text: "bestię z odmętów Pustki",
+          creatures: ["creature:cienisty_stwor"],
+        },
+      ],
       activation: "aktywna",
       circle: 2,
       fields: {

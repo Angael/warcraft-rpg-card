@@ -214,6 +214,12 @@ const data: PathFile = {
           name: "Golemy z placówek",
           page: 179,
           text: "możesz stworzyć Tytaniczny Konstrukt. Stworzenie go wymaga części o koszcie 2 Złota, 1 [[Punkty Przygotowania|keyword:punkty_przygotowania]] i 3 h czasu. Możesz kontrolować na raz 1/20 INT Tytanicznych Konstruktów.",
+          summons: [
+            {
+              text: "Tytaniczny Konstrukt",
+              creatures: ["creature:tytaniczny_konstrukt"],
+            },
+          ],
           classPathId: "classPath:majster:tytaniczna_inzynieria",
           level: 12,
         },
@@ -272,6 +278,12 @@ const data: PathFile = {
           name: "Inspiracja Placówek",
           page: 179,
           text: "na początku walki, wybierasz jeden z poniższych bonusów:\n- Ulduar – przywołujesz Tytaniczny Konstrukt w zasięgu 5 j. Nie liczy się do limitu kontrolowanych Tytanicznych Konstruktów.\n- Uldaman – tworzysz linię 5x1 j. z bloku skalnego, liczącego się jako „Projekt: Rozkładana Barykada”. Blok ma 100 Życia i 4 Pancerza.\n- Uldir – kolejne użycia „Defibrylacji” nie zmniejszają leczenia. Lecząc sojusznika, możesz oczyścić z niego 1 negatywny efekt.\n- Uldum – wzywasz Stację, która ma 25 Życia, 4 Pancerza i w przeciągu 4 tur zada 1d20+10 obrażeń [[prawdziwych|keyword:prawdziwe]] natychmiastowych wszystkim istotom na obszarze (10) w wybranym miejscu w zasięgu 20 j., po czym dezaktywuje się. Postawienie stacji powoduje utratę pierwszej tury.\n- Uldorus – wybierz Smocze Stado z tabeli. Zdolności „Genialny Strzał” i „Cios Techniczny” otrzymują wzmocnienia Uderzenia Aspektu.",
+          summons: [
+            {
+              text: "Tytaniczny Konstrukt",
+              creatures: ["creature:tytaniczny_konstrukt"],
+            },
+          ],
           classPathId: "classPath:majster:tytaniczna_inzynieria",
           level: 22,
           refs: ["table:tabela_smoczych_blogoslawienstw"],

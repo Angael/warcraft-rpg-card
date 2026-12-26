@@ -20,6 +20,7 @@ import {
   type CampaignState,
   type CampaignView,
   type Participant,
+  campaignOfSlug,
   characterParticipantId,
   opensFight,
   turnLines,
@@ -32,6 +33,7 @@ import {
   useCampaign,
   useCampaignList,
 } from "./campaignStore";
+import { useOfferSync } from "./companionOffers";
 import { participantName } from "./participantName";
 import { resourceSnapshotOf } from "./renewal/localTime";
 import { sheetRenewalOf } from "./renewal/ownRenewal";
@@ -57,10 +59,7 @@ export const useOwnPlace = () => {
   const cloudSlug = useCharacterOwnerStore((state) => state.slug);
   const slug = isCreated ? cloudSlug : null;
   const { list } = useCampaignList();
-  const summary =
-    userId && slug !== null && !isForeign
-      ? list?.find((campaign) => campaign.mySlugs.includes(slug))
-      : undefined;
+  const summary = userId && !isForeign ? campaignOfSlug(list, slug) : undefined;
   return summary && userId && slug !== null
     ? {
         summary,
@@ -119,11 +118,13 @@ export function OwnCampaignSync() {
     return () => setLiveCharacterSync(false);
   }, [campaignId]);
 
-  const view = useCampaign(campaignId)?.view;
+  const campaign = useCampaign(campaignId);
+  const view = campaign?.view;
   const loadingCloud = useSyncExternalStore(
     subscribeCloudLoad,
     isCloudLoadInProgress,
   );
+  useOfferSync(campaign, participantId, loadingCloud);
   // Why the resources changed: the campaign says it (a turn, time passing, a fight's end), sometimes one update
   // before the renewed save comes.
   const seen = useRef<{ id: string | null; state: CampaignState | null }>({

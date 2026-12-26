@@ -1,5 +1,5 @@
 /**
- * Why: the save format (#35; v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
+ * Why: the save format (#35; v13 adds companions, v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
  * fields of their own and keeps any number of the player's own resources, v8 keeps Energia and Gniew apart, v7 uses
  * handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
@@ -48,6 +48,7 @@ import type {
   ClassCreationChoices,
   RaceCreationChoices,
 } from "@/types/classProgression";
+import type { Companion } from "@/types/companions";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SaveMigrationInfo } from "@/types/saveMigration";
@@ -83,14 +84,16 @@ export const SAVE_V7_VERSION = 7 as const;
 export const SAVE_V8_VERSION = 8 as const;
 /** v9 saves have the `gear` list of v12, with everything else still as in v7. */
 export const SAVE_V9_VERSION = 9 as const;
+/** v12 saves have no companions. */
+export const SAVE_V12_VERSION = 12 as const;
 /** Latest save version written by persist. */
-export const SAVE_VERSION = 12 as const;
+export const SAVE_VERSION = 13 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v12 save: player inputs only, with handbook IDs. */
-export interface SaveV12 {
+/** The v13 save: player inputs only, with handbook IDs. */
+export interface SaveV13 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -146,6 +149,10 @@ export interface SaveV12 {
   // Equipment
   gear: GearItem[];
   equipment: Equipment;
+  // Companions
+  companions: Companion[];
+  /** The mount the character sits on. */
+  riddenCompanionId: string | null;
   // Gameplay state
   resources: {
     health: number;
@@ -173,6 +180,11 @@ export interface SaveV12 {
   migration?: SaveMigrationInfo;
 }
 
+/** A v12 save: no mounts or summoned creatures. */
+export type SaveV12 = Omit<
+  SaveV13,
+  "schemaVersion" | "companions" | "riddenCompanionId"
+> & { schemaVersion: typeof SAVE_V12_VERSION };
 /** A v11 save: weapons, armour and notes in separate places, equipment bonuses typed in as totals. */
 export type SaveV11 = Omit<SaveV12, "schemaVersion" | "gear" | "equipment"> &
   LegacyInventory & { schemaVersion: 11 };
@@ -311,7 +323,7 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
-export const toSave = (character: Character): SaveV12 => {
+export const toSave = (character: Character): SaveV13 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -331,7 +343,7 @@ export const toSave = (character: Character): SaveV12 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV12 = {
+  const save: SaveV13 = {
     schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
@@ -384,6 +396,8 @@ export const toSave = (character: Character): SaveV12 => {
     },
     gear: structuredClone(character.gear),
     equipment: structuredClone(character.equipment),
+    companions: structuredClone(character.companions ?? []),
+    riddenCompanionId: character.riddenCompanionId ?? null,
     resources: {
       health: resources.health.current,
       ...(resources.energy ? { energy: resources.energy.current } : {}),
@@ -629,7 +643,7 @@ const savedPool = (current: number | undefined): Resource | undefined =>
   current === undefined ? undefined : { current, max: 0 };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV12): Character => {
+export const characterFromSave = (save: SaveV13): Character => {
   const defaults = createDefaultCharacter();
   // Older saves also hold `unlockedPerkIds` and `completedQuestIds`; the Herbalizm counter says both.
   const {
@@ -638,7 +652,7 @@ export const characterFromSave = (save: SaveV12): Character => {
     ...alchemy
   } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV12["alchemy"] & {
+  ) as SaveV13["alchemy"] & {
     unlockedPerkIds?: string[];
     completedQuestIds?: string[];
   };
@@ -706,11 +720,23 @@ export const characterFromSave = (save: SaveV12): Character => {
         alchemy.knownRecipeIds ?? [],
       ),
     },
-    gear: structuredClone(save.gear ?? []).map((item) =>
-      // Early v9 saves had two more types.
-      GEAR_TYPES.includes(item.type) ? item : { ...item, type: "other" },
-    ),
+    gear: structuredClone(save.gear ?? [])
+      .map((item) =>
+        // Early v9 saves had two more types.
+        GEAR_TYPES.includes(item.type)
+          ? item
+          : { ...item, type: "other" as const },
+      )
+      .map((item) =>
+        // A mount that is gone cannot hold anything: back to the backpack.
+        item.carriedBy &&
+        !(save.companions ?? []).some(({ id }) => id === item.carriedBy)
+          ? { ...item, carriedBy: undefined }
+          : item,
+      ),
     equipment: structuredClone(save.equipment ?? defaults.equipment),
+    companions: structuredClone(save.companions ?? []),
+    riddenCompanionId: save.riddenCompanionId ?? null,
     resources: {
       ...defaults.resources,
       health: { current: resources?.health ?? 0, max: 0 },
@@ -778,14 +804,15 @@ export const isSaveV5 = (value: unknown): value is SaveV5 =>
 export const isSaveV6 = (value: unknown): value is SaveV6 =>
   isSaveShape(value, SAVE_V6_VERSION);
 
-/** Previews of the item list (#116) also wrote 8, in the shape of v7; only that one names its class pool. */
+/** Previews of the item list (#116) also wrote 8 and previews of companions (#127) 10, in the shape of v7; only those name their class pool. */
 const namesItsPool = (value: unknown) =>
   "energyName" in (value as { resources: object }).resources;
 
 /** True for a v7 save (Energia or Gniew in one field). */
 export const isSaveV7 = (value: unknown): value is SaveV7 =>
   isSaveShape(value, SAVE_V7_VERSION) ||
-  (isSaveShape(value, SAVE_V8_VERSION) && namesItsPool(value));
+  ((isSaveShape(value, SAVE_V8_VERSION) || isSaveShape(value, 10)) &&
+    namesItsPool(value));
 
 /** True for a v8 save (one extra resource). */
 export const isSaveV8 = (value: unknown): value is SaveV8 =>
@@ -797,12 +824,16 @@ export const isSaveV9 = (value: unknown): value is SaveV9 =>
 
 /** True for a v10 save (custom resources without icons and colors). */
 export const isSaveV10 = (value: unknown): value is SaveV10 =>
-  isSaveShape(value, 10);
+  isSaveShape(value, 10) && !namesItsPool(value);
 
 /** True for a v11 save (the old inventory). */
 export const isSaveV11 = (value: unknown): value is SaveV11 =>
   isSaveShape(value, 11);
 
+/** True for a v12 save (no companions). */
+export const isSaveV12 = (value: unknown): value is SaveV12 =>
+  isSaveShape(value, SAVE_V12_VERSION);
+
 /** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV12 =>
+export const isSave = (value: unknown): value is SaveV13 =>
   isSaveShape(value, SAVE_VERSION);

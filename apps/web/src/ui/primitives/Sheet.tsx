@@ -20,6 +20,8 @@ export type SheetProps = {
   /** Extra header content (right of the title, before ✕). */
   headerAside?: ReactNode;
   children: ReactNode;
+  /** Actions (Zapisz, Anuluj) that stay in view under the scrolled content. */
+  footer?: ReactNode;
   className?: string;
 };
 
@@ -29,6 +31,7 @@ export function Sheet({
   title,
   headerAside,
   children,
+  footer,
   className,
 }: SheetProps) {
   const titleId = useId();
@@ -51,6 +54,7 @@ export function Sheet({
         </IconButton>
       </header>
       <div className={s.body}>{children}</div>
+      {footer ? <footer className={s.footer}>{footer}</footer> : null}
     </ModalLayer>
   );
 }

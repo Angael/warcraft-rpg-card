@@ -27,7 +27,10 @@ import { CopyInviteButton } from "@/campaign/components/CopyInviteButton";
 import { FightBar } from "@/campaign/components/FightBar";
 import { type BoardRowProps, GmBoard } from "@/campaign/components/GmBoard";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
-import { PartySheetDialog } from "@/campaign/components/PartySheetDialog";
+import {
+  PartySheetDialog,
+  type PartySheetTab,
+} from "@/campaign/components/PartySheetDialog";
 import { HandoutViewer } from "@/campaign/notes/components/HandoutViewer";
 import { ShownMaterials } from "@/campaign/notes/components/ShownMaterials";
 import { TableBoard } from "@/campaign/notes/components/TableBoard";
@@ -130,7 +133,10 @@ function CampaignContent({
 }) {
   const [onSlot, setOnSlot] = useState<HTMLDivElement | null>(null);
   const [underSlot, setUnderSlot] = useState<HTMLDivElement | null>(null);
-  const [sheetId, setSheetId] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<{
+    id: string;
+    tab?: PartySheetTab;
+  } | null>(null);
   const [awarding, setAwarding] = useState(false);
   const [failed, setFailed] = useState(false);
   const { combat, participants, bench } = view.state;
@@ -138,7 +144,7 @@ function CampaignContent({
   const settingsUrl = `/campaigns/${view.id}/settings`;
   // A player looks at the table first between fights; during one, and for the GM running the board, it comes after.
   const tableFirst = !combat && !isGm && !preview;
-  const closeDialog = () => setSheetId(null);
+  const closeDialog = () => setSheet(null);
 
   const report = async (request: Promise<boolean>) => {
     const ok = await request;
@@ -151,7 +157,7 @@ function CampaignContent({
 
   const hasRoom = countNpcs(view.state) < MAX_NPCS;
 
-  const target = [...participants, ...bench].find((p) => p.id === sheetId);
+  const target = [...participants, ...bench].find((p) => p.id === sheet?.id);
   const openCharacter = target && campaign.characters[target.id]?.character;
 
   const renderParticipant = (participant: Participant, row?: BoardRowProps) => {
@@ -171,7 +177,7 @@ function CampaignContent({
         {...row}
         onSend={(action) => void send(action)}
         onEditResources={(values) => editResources(id, values)}
-        onOpen={character ? () => setSheetId(id) : undefined}
+        onOpen={character ? (tab) => setSheet({ id, tab }) : undefined}
         onRemove={() => void send({ type: "removeNpc", participantId: id })}
         onClone={
           hasRoom
@@ -310,6 +316,7 @@ function CampaignContent({
       {target && openCharacter ? (
         <PartySheetDialog
           character={openCharacter}
+          initialTab={sheet?.tab}
           onEdit={
             isGm ? (values) => editResources(target.id, values) : undefined
           }

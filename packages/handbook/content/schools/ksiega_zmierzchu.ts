@@ -166,6 +166,17 @@ const data: SchoolFile = {
       name: "Przywołanie Żywiołaka",
       page: 455,
       text: "Przywołujesz Duchy Żywiołów. Wybierasz, którego z nich chcesz wezwać. Utrzymuje się przez 10 tur. (licząc od kolejnej tury Szamana, do końca ostatniej tury).\n\nŻywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi. Żywiołak wspiera Cię według twoich poleceń. Możesz odwołać przywołanego Żywiołaka [0,5 tury].\n\nDostępne Duchy Żywiołów to:\n1. Żywiołak Powietrza\n2. Żywiołak Wody\n3. Żywiołak Ognia\n4. Żywiołak Ziemi",
+      summons: [
+        {
+          text: "Duchy Żywiołów",
+          creatures: [
+            "creature:zywiolak_ognia_przywolany",
+            "creature:zywiolak_powietrza_przywolany",
+            "creature:zywiolak_wody_przywolany",
+            "creature:zywiolak_ziemi_przywolany",
+          ],
+        },
+      ],
       activation: "aktywna",
       circle: 2,
       fields: {
@@ -202,6 +213,7 @@ const data: SchoolFile = {
       name: "Przywołanie Furiata",
       page: 455,
       text: "Przeprowadzasz rytuał, który ma na celu wyzwolenie rozgniewanego Ducha Żywiołu spod dominacji tytanicznych uzurpatorów. Powstały Furiat nie jest bezpośrednio kontrolowany przez Szamana. Furiat nie ma określonego czas przywołania – utrzymuje się do momentu, gdy jego Życie nie spadnie do 0. Żywiołaki tego typu są agresywne w stosunku do istot innych niż żywiołaki tego samego żywiołu.\n\nPrzebywanie w obszarze odpowiednim dla danego Żywiołu, skraca czas rzucania do 10 minut i obniża koszt do 1 Punkt Przygotowania. Furiat zyskuje dodatkowe bonusy zależne od swego Żywiołu.\n- Powietrze – Furiat może powtarzać w swojej turze akcje jednego typu. Zwiększa zasięg ruchów o +1/+2/+3. Przywołanie ułatwia przebywanie w obszarze burzy lub wichury, a także na szczytach najwyższych gór.\n- Woda – Furiat zyskuje +2 Odporności na Magię. Ataki podstawowe istoty wywołują spowolnienie (1,2), a Pocisk Gniewu wywołuje test na Wytrzymałość celu – jeśli nie zda, cel zostaje spętany. Przywołanie jest łatwiejsze w podwodnych głębinach, w okolicach wirów wodnych, czy w czasie powodzi.\n- Ogień – zwiększa obrażenia ataku podstawowego o +2. Istota może zadawać obrażenia kryt. z szansą 15%. Przywołanie ułatwia przebywanie w bezpośredniej okolicy aktywnego wulkanu lub w obszarze pożaru.\n- Ziemia – zwiększa Pancerz Furiata o +1, jak również jego Maksymalne Życie o +10. Przywołanie ułatwia przebywanie w masywnych podziemnych korytarzach, sieciach jaskiń.",
+      summons: [{ text: "Furiat", creatures: ["creature:furiat_przywolany"] }],
       activation: "aktywna",
       circle: 2,
       fields: {

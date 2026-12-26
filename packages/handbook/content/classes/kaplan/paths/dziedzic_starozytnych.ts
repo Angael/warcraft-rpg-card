@@ -149,6 +149,9 @@ const data: PathFile = {
           name: "Plaga Szarańczy",
           page: 110,
           text: "przywołujesz Rój Szarańczy w zasięgu 8 j. na okres 4 tur. Jest to akcja pewna o czasie rzucania 0,5 tury i koszcie 1 Punktu Przygotowania. Jeśli na użycie zdolności poświęcono zamiast tego 1 minutę, czas przywołania zostaje wydłużony do 1 doby. Na raz można kontrolować jedynie jeden Rój Szarańczy.",
+          summons: [
+            { text: "Rój Szarańczy", creatures: ["creature:roj_szaranczy"] },
+          ],
           classPathId: "classPath:kaplan:dziedzic_starozytnych",
           level: 6,
         },
@@ -188,6 +191,14 @@ const data: PathFile = {
           name: "Plaga Żab",
           page: 110,
           text: "zyskujesz zdolność „Zły Urok” Szamana.\n\nZyskujesz możliwość przywołania dwóch Ogromnych Żab w zasięgu 8 j. które będą słuchać twoich poleceń przez 1/10 SPT tur. Koszt przywołania Ogromnych Żab to 1 Punkt Przygotowania i 4 punkty Energii, a jego czas rzucania to 0,5 tury [akcja typu „Inne”, pewna]. Ilość przywołanych żab zwiększa się o +1 na poziomach 14-tym i 22-gim.",
+          summons: [
+            {
+              text: "dwóch Ogromnych Żab",
+              creatures: ["creature:ogromna_zaba"],
+              count: 2,
+              moreAtLevels: [14, 22],
+            },
+          ],
           classPathId: "classPath:kaplan:dziedzic_starozytnych",
           level: 6,
           grants: [
@@ -217,6 +228,17 @@ const data: PathFile = {
           name: "Zmumifikowani Strażnicy",
           page: 111,
           text: "Kapłan wzywa przodków krainy, by stanęli do walki. Przywołujesz 2 Mikro-mumie i 1 Czcigodną Mumię. Pozostają one pod twoją komendą przez maksymalnie 10 tur. Można użyć nie częściej niż raz dziennie, jako pewną akcję o czasie użycia 1 tury.",
+          summons: [
+            {
+              text: "2 Mikro-mumie",
+              creatures: ["creature:mikro_mumia"],
+              count: 2,
+            },
+            {
+              text: "1 Czcigodną Mumię",
+              creatures: ["creature:czcigodna_mumia"],
+            },
+          ],
           fields: {
             "Czas rzucania": "1 tura",
             Szansa: "pewne",
@@ -359,6 +381,12 @@ const data: PathFile = {
           name: "Tytaniczny Kolos",
           page: 111,
           text: "postać może poświęcić 10 minut, 2 Punkty Przygotowania i 1 Kryształ Magiczny, by przywołać Tytanicznego Kolosa. Kolos nie jest bezpośrednio kontrolowany, jednak jest skłonny wykonywać komendy tak długo, jak są zgodne z wolą jego Mistrzów. Kolos musi wrócić do swojej Placówki w ciągu 1 doby. Nie można przywołać kolejnego Kolosa, póki obecny jest pod twoimi nakazami.\n\nKolos zyskuje dodatkowy efekt, zależny od wybranego bonusu ze ścieżki z poziomu 11-tego:\n- „Zmumifikowani Strażnicy” – kiedy Życie Kolosa spadnie do 0, jego Życie zostanie ustawione na 3d8+8. Efekt może nastąpić maksymalnie 1 raz na dobę.\n- „Straż Obelisku Słońca” – Kapłan otrzymuje efekt „Dar Słońca”, który zapewnia premię +5 do CHA, SPT, STA. Efekt utrzymuje się dopóki Kolos jest w zasięgu do 15 j. od Kapłana.\n- „Kroniki Obelisku Księżyca” - kiedy Kapłan używa zdolności, Kolos może raz na turę zwiększyć wartość jej obrażeń/leczenia/[[osłony|keyword:oslona]] o 1d4. Efekt może być użyty maksymalnie 2d4 razy na godzinę (rzut wykonywany na początku pierwszej walki w ciągu godziny).",
+          summons: [
+            {
+              text: "Tytanicznego Kolosa",
+              creatures: ["creature:tytaniczny_kolos"],
+            },
+          ],
           classPathId: "classPath:kaplan:dziedzic_starozytnych",
           level: 22,
         },

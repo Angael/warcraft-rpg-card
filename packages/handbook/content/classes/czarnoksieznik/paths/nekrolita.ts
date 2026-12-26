@@ -420,6 +420,7 @@ const data: PathFile = {
           page: 154,
           pageEnd: 155,
           text: "możesz przywołać z głębi Otchłani straszliwego Ur’zula. Istota pojawia się na 1 minutę. Akcja zajmuje 1 turę, jest pewna i może być wykonana jedynie raz na dzień. Jej koszt to 4 punkty Życia, 4 Energii jak również 4 Fragmenty Duszy / 2 punkty Mocy Runicznej.",
+          summons: [{ text: "Ur’zula", creatures: ["creature:ur_zul"] }],
           classPathId: "classPath:czarnoksieznik:nekrolita",
           level: 22,
         },

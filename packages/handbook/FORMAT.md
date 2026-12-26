@@ -119,6 +119,11 @@ published key order from `grantOrder` and appends new grant IDs in lexical order
 - `minLevel` (abilities) is hand-curated when a `requirements` string states a level ("poziom 15",
   "poziom >= 20"); the prose requirement stays. The validator checks the number appears next to
   "poziom" in `requirements`. `circle` is not a level.
+- `summons` (abilities, talents, path options) is hand-curated: `[{ text: "3 Sadzonki", creatures:
+  ["creature:sadzonka"], count: 3 }]`. `text` is the phrase exactly as printed in `text` or
+  `quest.reward` (links stripped); the sheet underlines it and calls the creatures from it. Several
+  `creatures` are a choice, `count` is a number or dice ("1d4"), `moreAtLevels: [14, 22]` adds one from
+  each level. Only what comes to the character's side belongs here, not a mention of a creature.
 - Quest abilities (`Zadanie (!): … Nagroda (?): …`) → `activation: "zadanie"`,
   `quest: { task, reward }` (verbatim, without the labels), removed from `text`
   (`text` may become `""` or keep remaining notes).

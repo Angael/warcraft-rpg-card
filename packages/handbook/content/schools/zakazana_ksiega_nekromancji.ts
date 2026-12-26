@@ -74,6 +74,9 @@ const data: SchoolFile = {
       name: "Ożywienie zwłok",
       page: 406,
       text: "Przelewasz w pobliskie zwłoki czarną magię, powołując je do służby jako [[Ożywione Zwłoki|creature:ozywione_zwloki]]. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].",
+      summons: [
+        { text: "Ożywione Zwłoki", creatures: ["creature:ozywione_zwloki"] },
+      ],
       circle: 1,
       activation: "aktywna",
       fields: {
@@ -171,6 +174,9 @@ const data: SchoolFile = {
       name: "Mroczna Sztuka Kontroli Zmarłych",
       page: 407,
       text: "Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Nekromanta jest przytomny.\n\nZa każde przywołane w ten sposób [[Ożywione Zwłoki|creature:ozywione_zwloki]], maksymalna Energia Nekromanty jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
+      summons: [
+        { text: "Ożywione Zwłoki", creatures: ["creature:ozywione_zwloki"] },
+      ],
       circle: 1,
       activation: "pasywna",
       puCost: 0,
@@ -356,6 +362,13 @@ const data: SchoolFile = {
       name: "Straż Przyboczna",
       page: 409,
       text: "Możesz stale kontrolować dodatkowo 3 [[Ożywione Zwłoki|creature:ozywione_zwloki]] swoją „Mroczną Sztuką Kontroli Zmarłych (pasywna)”. Jeśli posiadasz „Armia Szkieletów”, jeden Szkielet z tej puli może być „Rozrywaczem” lub „Magiem”.",
+      summons: [
+        {
+          text: "3 Ożywione Zwłoki",
+          creatures: ["creature:ozywione_zwloki"],
+          count: 3,
+        },
+      ],
       circle: 3,
       activation: "pasywna",
       puCost: 3,
@@ -387,6 +400,13 @@ const data: SchoolFile = {
       name: "Armia Szkieletów",
       page: 409,
       text: "Kiedy przywołujesz [[Ożywione Zwłoki|creature:ozywione_zwloki]], możesz (za dopłatą 1 punktu Energii za sztukę) wybrać jeden z dwóch zaawansowanych wariantów: [[Szkielet Rozrywacz|creature:szkielet_rozrywacz]] lub [[Szkielet Mag|creature:szkielet_mag]]. Wśród Ożywionych Zwłok zapewnianych przez „Mroczną Sztukę Kontroli Zmarłych (pasywna)”, może być obecnych 1/10 poziomu tych zaawansowanych wariantów.",
+      summons: [
+        {
+          text: "Szkielet Rozrywacz",
+          creatures: ["creature:szkielet_rozrywacz"],
+        },
+        { text: "Szkielet Mag", creatures: ["creature:szkielet_mag"] },
+      ],
       circle: 3,
       activation: "pasywna",
       puCost: 2,
@@ -397,6 +417,9 @@ const data: SchoolFile = {
       name: "Ożywiona Ręka",
       page: 409,
       text: "Kiedy przywołujesz [[Ożywione Zwłoki|creature:ozywione_zwloki]], możesz (za dopłatą 1 punktu Energii) przywołać dodatkowo Ożywioną Rękę, która będzie twoim wiernym przywołańcem rozmiaru małego.\n\nOżywiona Ręka nie wlicza się do limitu „Ożywienia Zwłok”, jednak można posiadać przywołaną jedynie 1 rękę na raz. Ręka utrzymuje się do czasu jej zniszczenia, lub utraty przytomności/śmierci przywołującego.",
+      summons: [
+        { text: "Ożywioną Rękę", creatures: ["creature:ozywiona_reka"] },
+      ],
       circle: 3,
       activation: "pasywna",
       puCost: 0,
@@ -416,6 +439,12 @@ const data: SchoolFile = {
       name: "Kościany Wierzchowiec",
       page: 409,
       text: "Przelewasz magię w okoliczne szczątki zwierzęcia tworząc Kościanego Wierzchowca, które może być twoim [[Wierzchowcem|keyword:wierzchowiec]] (o ile spełnia wymagania). Jego wzrok jest twoim wzrokiem. Rumak nie pozwala innym istotom, by go ujeżdżały, chyba, że Nekromanta wydał mu inne polecenie.\n\nTyp rumaka to [[Elitarny Bojowy|rule:suplement_wierzchowcow]], wielkości odpowiadającej zwierzęciu za życia. Jego [[Kondycja|keyword:kondycja]] jest nieskończona, Odwaga pewna, a wszystkie statystyki podstawowe oraz szanse są zwiększone o 5. Gdy Rumak zostaje zniszczony, maksymalna Energia wraca do normy, jednak obecna Energia nie zmienia się.",
+      summons: [
+        {
+          text: "Kościanego Wierzchowca",
+          creatures: ["creature:kosciany_wierzchowiec"],
+        },
+      ],
       circle: 3,
       activation: "aktywna",
       puCost: 1,

@@ -299,6 +299,7 @@ const data: ClassFile = {
           name: "Drzewiec",
           page: 329,
           text: "na okres 4+1/20 SPT tur powołujesz do życia pobliskie drzewo. Staje ono do walki po twojej stronie jako Drzewiec.",
+          summons: [{ text: "Drzewiec", creatures: ["creature:drzewiec"] }],
           classId: "class:druid",
           level: 15,
           activation: "aktywna",

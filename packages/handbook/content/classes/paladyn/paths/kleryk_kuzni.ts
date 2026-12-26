@@ -286,6 +286,9 @@ const data: PathFile = {
           name: "Golem Kuźni",
           page: 74,
           text: "możesz wykuć potężnego Golema. Wykucie zajmuje 12 godzin i wymaga surowców o koszcie 15 złotych monet. Możesz kontrolować na raz maksymalnie 1 Golema.",
+          summons: [
+            { text: "potężnego Golema", creatures: ["creature:golem_kuzni"] },
+          ],
           classPathId: "classPath:paladyn:kleryk_kuzni",
           level: 18,
         },

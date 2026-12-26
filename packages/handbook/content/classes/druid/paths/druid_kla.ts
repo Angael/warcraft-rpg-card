@@ -325,6 +325,18 @@ const data: PathFile = {
           name: "Oczyszczony Druid Kła",
           page: 135,
           text: "wypierasz moce Koszmaru, skupiając się na swoim przeznaczeniu – przywracaniu natury do swojej świetności. Wokół Ciebie (10 j.) wyrastają kwiaty, krzewy, ziemia staje się żyzna, a źródła czyste.\n\nWszystkie istoty na obszarze odzyskują 2d4 Życia i 1d4 Energii przez kolejne 3 tury. Przywołujesz 2d4 uśpionych Sadzonek oraz 1d4 Drzewców na okres 10 tur. Można użyć raz na dzień.",
+          summons: [
+            {
+              text: "2d4 uśpionych Sadzonek",
+              creatures: ["creature:sadzonka"],
+              count: "2d4",
+            },
+            {
+              text: "1d4 Drzewców",
+              creatures: ["creature:drzewiec"],
+              count: "1d4",
+            },
+          ],
           classPathId: "classPath:druid:druid_kla",
           level: 22,
           fields: {

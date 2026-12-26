@@ -293,6 +293,16 @@ const data: PathFile = {
           name: "Wezwanie Władcy",
           page: 82,
           text: "wzywasz na pomoc w walce dzikie istoty. Na końcu następnej tury Łowcy na pole bitwy (10 j. od Łowcy) przybywa dwóch dodatkowych Zwierzęcych Towarzyszy (typów nieposiadanych przez Łowcę) [jednak z [[Życiem|keyword:zycie]] mniejszym o 3]. Istoty nie czerpią z wzmocnień zapewnianych przez zdolności pasywne ze Ścieżki, księgi „Władzy nad Zwierzętami” czy Talentów Łowcy.\n\nIstoty te pozostają do końca walki. Można użyć 2 razy dziennie (nie częściej niż raz na godzinę), jako pewnej akcji darmowej.",
+          summons: [
+            {
+              text: "dwóch dodatkowych Zwierzęcych Towarzyszy",
+              creatures: [
+                "creature:ofensywny_przywolany",
+                "creature:defensyny_przywolany",
+                "creature:przebiegly_przywolany",
+              ],
+            },
+          ],
           fields: {
             "Czas rzucania": "darmowe",
             Szansa: "pewne",

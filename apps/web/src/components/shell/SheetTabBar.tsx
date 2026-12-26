@@ -9,6 +9,7 @@ import {
   BarChart3,
   FlaskConical,
   type LucideIcon,
+  PawPrint,
   ScrollText,
   Shield,
   Sparkles,
@@ -23,6 +24,7 @@ const ICONS: Record<string, LucideIcon> = {
   [TAB_TO_PATH.combat]: BarChart3,
   [TAB_TO_PATH.class]: Shield,
   [TAB_TO_PATH.equipment]: Backpack,
+  [TAB_TO_PATH.companions]: PawPrint,
   [TAB_TO_PATH.abilities]: Sparkles,
   [TAB_TO_PATH.alchemy]: FlaskConical,
 };

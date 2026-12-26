@@ -114,6 +114,9 @@ const data: PathFile = {
           name: "Demony z krwi",
           page: 159,
           text: "po zadaniu obrażeń w czasie, w zasięgu 3j. od celu możesz przywołać Żałosnego Impa. Efekt może wystąpić (1+1/33 [[Szaleństwa|keyword:szalenstwo]]) razy na turę.",
+          summons: [
+            { text: "Żałosnego Impa", creatures: ["creature:zalosny_imp"] },
+          ],
           classPathId: "classPath:czarnoksieznik:plugawiciel_krwi",
           level: 3,
         },

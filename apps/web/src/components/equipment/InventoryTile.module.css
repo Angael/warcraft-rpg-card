@@ -22,3 +22,8 @@
     width: 150px;
   }
 }
+.emptyBag {
+  padding: 8px 4px;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}

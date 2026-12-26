@@ -4,6 +4,7 @@
  * Use in: engine/inputs.ts, and the gear mutations that keep the switches in place while the text is edited.
  * Keep out: reading the text (lib/backpackNotes.ts, lib/equipmentExpressions.ts) and UI.
  */
+import { isOnCharacter } from "@/domain/character/gear";
 import { type EngineInputs, baseInputs } from "@/domain/engine/baseInputs";
 import { derive } from "@/domain/engine/derive";
 import { type BackpackToken, parseBackpackNotes } from "@/lib/backpackNotes";
@@ -79,7 +80,7 @@ export function equipmentModifiers(
     calc: NonNullable<ReturnType<typeof expression>>;
   }[] = [];
   for (const item of character.gear) {
-    if (!item.enabledBonuses?.length) continue;
+    if (!item.enabledBonuses?.length || !isOnCharacter(item)) continue;
     const active = new Set(item.enabledBonuses);
     for (const bonus of bonusesIn(item.notes)) {
       if (!active.has(bonus.start)) continue;

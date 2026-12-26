@@ -313,12 +313,18 @@ const COUNTED_ON_SAVE: ReadonlySet<CampaignAction["type"]> = new Set([
   "answerRenewal",
 ]);
 
+/** Shown only once the API agrees: one makes an ID, the other moves a companion between two saves. */
+const WAITS_FOR_ANSWER: ReadonlySet<CampaignAction["type"]> = new Set([
+  "addStatus",
+  "takeCompanion",
+]);
+
 /** Shows the edit immediately and sends actions in order. Returns false if the API call fails. */
 export const sendCampaignAction = (
   id: string,
   action: CampaignAction,
 ): Promise<boolean> => {
-  const optimistic = action.type !== "addStatus";
+  const optimistic = !WAITS_FOR_ANSWER.has(action.type);
   const send = async () => {
     let view: CampaignView | null = null;
     if (COUNTED_ON_SAVE.has(action.type)) await flushCloudSaves();

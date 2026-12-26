@@ -340,6 +340,16 @@ const data: PathFile = {
           name: "Boski Opiekun",
           page: 104,
           text: "otrzymujesz wiernego sługę bóstwa jako swojego opiekuna – wybierz typ Towarzysza (tabelka).\n\nOtrzyma on Pancerz, jak również bonus do obrażeń ataku/strzału podstawowego o wartości 1/20 SPT. Jeśli Towarzysz umrze, będziesz mógł go ponownie przyzwać po zakończeniu walki (przygotowanie zaklęcia zajmuje 10 minut i wymaga zużycia 1 Punktu Przygotowania, lecz jest to akcja pewna).",
+          summons: [
+            {
+              text: "wiernego sługę bóstwa",
+              creatures: [
+                "creature:ofensywny_przywolany",
+                "creature:defensyny_przywolany",
+                "creature:przebiegly_przywolany",
+              ],
+            },
+          ],
           classPathId: "classPath:kaplan:kaplan_dzikich_bogow",
           level: 21,
         },

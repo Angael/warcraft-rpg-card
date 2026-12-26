@@ -182,3 +182,24 @@ test("reads resource limits only when those everyone has are non-negative safe i
   assert.equal(readResourceLimits({ meta: {} }), null);
   assert.equal(readResourceLimits(null), null);
 });
+
+test("the GM edits the Życie of one companion", () => {
+  const values = { "companion:a-1": 4 } as const;
+  assert.deepEqual(parseResourceValues(values), values);
+  assert.equal(parseResourceValues({ "companion:a-1": -1 }), null);
+  assert.equal(parseResourceValues({ "companion:": 4 }), null);
+  const character = {
+    ...resting,
+    companions: [
+      { id: "a-1", health: null },
+      { id: "b", health: 7 },
+    ],
+  };
+  assert.deepEqual(applyResourceValues(character, values), {
+    ...resting,
+    companions: [
+      { id: "a-1", health: 4 },
+      { id: "b", health: 7 },
+    ],
+  });
+});

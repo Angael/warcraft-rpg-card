@@ -6,7 +6,8 @@
  * before the INT coefficient). The GM never sets it: the API adds an award to it (`parseXpAward`), and the player's
  * sheet turns it into experience.
  * Resources the rules know (Triumf, Moc Runiczna…) have a field of their own; those the player made up are a list, and
- * an edit names one of them by its id (`custom:<id>`).
+ * an edit names one of them by its id (`custom:<id>`). Życie of a mount or a summoned creature is edited the same way
+ * (`companion:<id>`).
  */
 export const RESOURCE_FIELDS = [
   "health",
@@ -29,8 +30,15 @@ export const customField = (id: string): CustomField => `custom:${id}`;
 export const customIdOf = (field: string): string | undefined =>
   /^custom:([\w-]{1,64})$/.exec(field)?.[1];
 
+/** Życie of one of the character's companions, by its id in the save. */
+export type CompanionField = `companion:${string}`;
+export const companionField = (id: string): CompanionField => `companion:${id}`;
+/** The companion's id, or undefined for any other field. */
+export const companionIdOf = (field: string): string | undefined =>
+  /^companion:([\w-]{1,64})$/.exec(field)?.[1];
+
 export type KnownField = (typeof EDIT_FIELDS)[number];
-export type ResourceField = KnownField | CustomField;
+export type ResourceField = KnownField | CustomField | CompanionField;
 export interface ResourceEdit {
   field: ResourceField;
   value: number;
@@ -92,7 +100,8 @@ export function parseResourceValues(body: unknown): ResourceValues | null {
   if (!entries.length) return null;
   const values: ResourceValues = {};
   for (const [key, value] of entries) {
-    if (!fields.has(key) && !customIdOf(key)) return null;
+    if (!fields.has(key) && !customIdOf(key) && !companionIdOf(key))
+      return null;
     const field = key as ResourceField;
     const min = field === "health" ? -99_999 : 0;
     if (
@@ -136,6 +145,8 @@ export interface SavedCharacter {
     Record<Exclude<KnownField, "pendingXp">, number>
   > & { custom?: CustomResource[] };
   experience?: { sessionRawXP?: number };
+  /** `health`: null means full. */
+  companions?: { id: string; health: number | null }[];
 }
 
 function isResourceLimit(value: unknown): value is number {
@@ -198,11 +209,22 @@ export function applyResourceValues(
   { pendingXp, ...values }: ResourceValues,
 ): SavedCharacter {
   const known = Object.fromEntries(
-    Object.entries(values).filter(([field]) => !customIdOf(field)),
+    Object.entries(values).filter(
+      ([field]) => !customIdOf(field) && !companionIdOf(field),
+    ),
   );
   const { custom } = character.resources;
+  const { companions } = character;
   return {
     ...character,
+    ...(companions
+      ? {
+          companions: companions.map((companion) => ({
+            ...companion,
+            health: values[companionField(companion.id)] ?? companion.health,
+          })),
+        }
+      : {}),
     ...(pendingXp === undefined
       ? {}
       : {

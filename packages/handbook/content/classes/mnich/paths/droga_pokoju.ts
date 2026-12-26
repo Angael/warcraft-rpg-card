@@ -184,6 +184,9 @@ const data: PathFile = {
           name: "Wezwanie Podniebnego Węża",
           page: 124,
           text: "postać może poświęcić 10 minut i 2 punkty przygotowania, by przyzwać Podniebnego Węża, który będzie jej służył przez kolejne 9 godzin - po tym czasie traci nad nim kontrolę. Za każdą akcję ofensywną wykonaną w zasięgu 25 j. od Węża (przez dowolną istotę), czas ten skraca się o 15 minut.",
+          summons: [
+            { text: "Podniebnego Węża", creatures: ["creature:podniebny_waz"] },
+          ],
           classPathId: "classPath:mnich:droga_pokoju",
           level: 22,
         },

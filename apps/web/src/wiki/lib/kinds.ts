@@ -107,6 +107,10 @@ export const BROWSE_KINDS: EntryKind[] = [
   "supplement",
 ];
 
+/** The mount comparison: a page of its own beside the kind lists. */
+export const MOUNTS_SLUG = "wierzchowce";
+export const MOUNTS_HREF = `${WIKI_ROOT}/${MOUNTS_SLUG}`;
+
 export const kindHref = (kind: EntryKind) => `${WIKI_ROOT}/${KIND_SLUGS[kind]}`;
 
 /** Entry ids contain ":" so they are URI-encoded. Path levels open their path page at that level. */

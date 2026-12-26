@@ -357,6 +357,12 @@ const data: PathFile = {
           name: "Duch-Zwiadowca",
           page: 80,
           text: "możesz przywołać Duchowego Zwiadowcę. Zdolność może być użyta nie częściej niż raz na godzinę. Jest to akcja typu [[przywołanie|keyword:przywolanie]], o czasie rzucania 1 minuty, szansie pewnej. Duch utrzymuje się przez okres 10+1/2 SPT minut.",
+          summons: [
+            {
+              text: "Duchowego Zwiadowcę",
+              creatures: ["creature:duchowy_zwiadowca"],
+            },
+          ],
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 16,
         },
