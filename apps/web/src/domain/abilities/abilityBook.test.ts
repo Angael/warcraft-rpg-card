@@ -82,6 +82,15 @@ describe("ability book", () => {
     });
   });
 
+  it("opens a warrior's locked circle and mage books only in the full catalog", () => {
+    const warrior = input();
+    const mageSpell = "ability:ksiega_mrozu:zlodowacenie";
+    const all = buildAbilityBook(warrior, "all");
+    expect(offer(all, "ability:orez:masywne_ciecie")?.state.kind).toBe("open");
+    expect(offer(all, mageSpell)?.state.kind).toBe("open");
+    expect(offer(buildAbilityBook(warrior), mageSpell)).toBeUndefined();
+  });
+
   it("warns below the minimum level when the circle is open", () => {
     const book = buildAbilityBook(
       input({

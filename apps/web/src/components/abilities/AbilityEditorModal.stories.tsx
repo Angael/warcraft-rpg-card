@@ -6,6 +6,7 @@ import {
 import type { Character } from "@/types/character";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ReactNode, useLayoutEffect } from "react";
+import { userEvent, within } from "storybook/test";
 import { AbilityEditorModal } from "./AbilityEditorModal";
 
 /** Puts a character in the store for the modal to read. */
@@ -43,4 +44,14 @@ export const Default: Story = {};
 /** A pool for active abilities: in the header and at the prices; warning signs on unmet requirements. */
 export const AbilityPool: Story = {
   parameters: { character: createAbilityPoolCharacter },
+};
+
+export const AllBooks: Story = {
+  play: async () => {
+    await userEvent.click(
+      within(document.body).getByRole("switch", {
+        name: "Wszystkie księgi i kręgi",
+      }),
+    );
+  },
 };
