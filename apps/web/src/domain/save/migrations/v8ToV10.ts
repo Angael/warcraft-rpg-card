@@ -71,6 +71,8 @@ export const migrateV8ToV10 = (save: SaveV8): SaveV10 => {
     ...next,
     schemaVersion: SAVE_VERSION,
     gear: [],
+    companions: [],
+    riddenCompanionId: null,
   });
   if (key && owner.resources[key]) {
     next.resources[key] = other.current;

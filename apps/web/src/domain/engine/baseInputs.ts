@@ -3,6 +3,7 @@
  * Use in sheet derivation and save hydration. Computed totals belong in derive.ts.
  */
 
+import { isWorn } from "@/domain/character/gear";
 import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
@@ -90,6 +91,8 @@ export interface EngineInputs {
    * derive() shows them from `v1:legacy-ability`.
    */
   customAbilityIds?: string[];
+  /** The character sits on a mount. */
+  mounted?: boolean;
 }
 
 /** Punkty Przeznaczenia every character starts with (handbook p. 15). */
@@ -130,8 +133,8 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
     // A v1 record has no item list; the migrator converts its armour last.
-    wornArmorSlots: (character.gear ?? []).flatMap(({ type, slot, stowed }) =>
-      type === "armor" && slot && !stowed ? [slot] : [],
+    wornArmorSlots: (character.gear ?? []).flatMap((item) =>
+      isWorn(item) && item.slot ? [item.slot] : [],
     ),
     quests: character.quests ?? {},
     madness: character.madness,
@@ -172,5 +175,8 @@ export const baseInputs = (character: Character): EngineInputs => {
         ability.grantedBySourceIds?.includes(LEGACY_ABILITY_SOURCE),
     )
     .map((ability) => ability.abilityId as string);
+  inputs.mounted = (character.companions ?? []).some(
+    ({ id }) => id === character.riddenCompanionId,
+  );
   return inputs;
 };

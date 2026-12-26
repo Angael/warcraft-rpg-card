@@ -536,3 +536,25 @@ test("validator warns on truncated circle notes", () => {
   });
   assert.match(r.stderr, /circleNotes\.3 ends inside an unclosed/);
 });
+
+test("summons name words of the text, real creatures and a readable count", () => {
+  const sapling = E({ id: "creature:sadzonka", kind: "creature" });
+  const issues = (summon: Record<string, unknown>) =>
+    entryIssues(
+      E({
+        id: "rule:x",
+        kind: "ability",
+        text: "Przywołujesz [[3 Sadzonki|rule:a]].",
+        summons: [
+          { text: "3 Sadzonki", creatures: ["creature:sadzonka"], ...summon },
+        ],
+      }),
+      idx([sapling]),
+    )
+      .filter((issue) => issue.startsWith("summons"))
+      .map((issue) => issue.slice(0, issue.indexOf(":")));
+  assert.deepEqual(issues({ count: "1d4" }), []);
+  assert.deepEqual(issues({ text: "4 Sadzonki" }), ["summons-text"]);
+  assert.deepEqual(issues({ creatures: ["rule:a"] }), ["summons-creatures"]);
+  assert.deepEqual(issues({ count: "kilka" }), ["summons-count"]);
+});

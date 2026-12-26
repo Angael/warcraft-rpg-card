@@ -4,7 +4,7 @@
  */
 import {
   SAVE_V7_VERSION,
-  SAVE_VERSION,
+  SAVE_V12_VERSION,
   type SaveV9,
   type SaveV12,
 } from "../saveV2";
@@ -30,5 +30,5 @@ export const migrateV9ToV12 = (save: SaveV9): SaveV12 => {
       }),
     ),
   );
-  return { ...upgraded, schemaVersion: SAVE_VERSION, gear, equipment };
+  return { ...upgraded, schemaVersion: SAVE_V12_VERSION, gear, equipment };
 };

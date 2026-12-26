@@ -4,9 +4,8 @@
  * (GM) the creature's picture is the button that goes to the next kind, in the order of KIND_ORDER.
  * Use in: ParticipantRow and the campaign settings.
  */
-import { RACE_ART } from "@/components/shared/handbookArt";
+import { characterPicture } from "@/components/shared/handbookArt";
 import type { Character } from "@/types/character";
-import { isRaceId } from "@/types/enums";
 import { PlainButton, Tooltip } from "@/ui";
 import { Handshake, type LucideIcon, Skull, UserRound } from "lucide-react";
 import s from "./Portrait.module.css";
@@ -19,10 +18,7 @@ export function CharacterPortrait({
   /** Absent until its save is downloaded. */
   character?: Character;
 }) {
-  const raceId = character?.raceId;
-  const src =
-    character?.characterImageUrl ||
-    (raceId && isRaceId(raceId) ? RACE_ART[raceId].src : "");
+  const src = characterPicture(character);
   return (
     <span className={s.portrait} aria-hidden>
       {src ? (

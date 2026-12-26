@@ -635,6 +635,12 @@ const data: SchoolFile = {
       name: "Świetlista Studnia",
       page: 295,
       text: "Przywołujesz Świetlistą Studnię, która na początku każdej tury Kapłana będzie przywracać sojusznikowi w zasięgu część brakujących punktów Życia. Na raz można kontrolować nie więcej niż 1 Studnię.",
+      summons: [
+        {
+          text: "Świetlistą Studnię",
+          creatures: ["creature:swietlista_studnia"],
+        },
+      ],
       activation: "aktywna",
       circle: 3,
       puCost: 2,

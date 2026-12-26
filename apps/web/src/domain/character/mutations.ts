@@ -17,7 +17,14 @@ export {
   updateAlchemyPreparationPoints,
 } from "@/domain/character/mutations/alchemy";
 export {
+  addCompanion,
+  removeCompanion,
+  rideCompanion,
+  updateCompanion,
+} from "@/domain/character/mutations/companions";
+export {
   addGear,
+  moveGear,
   removeGear,
   setGearBonus,
   updateCurrency,

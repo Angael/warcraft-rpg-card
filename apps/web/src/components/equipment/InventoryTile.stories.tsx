@@ -1,3 +1,4 @@
+import { loadRider } from "@/components/companions/companionFixture";
 import { createGear, gearFromText } from "@/domain/character/gear";
 import { loadDalinar, withCharacter } from "@/storybook/CharacterFixture";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -69,6 +70,9 @@ export const Full: Story = {
     },
   ],
 };
+
+/** A horse with packed bags, a second mount in the stable and items to move. */
+export const Saddlebags: Story = { loaders: [loadRider] };
 
 export const Empty: Story = {
   loaders: [

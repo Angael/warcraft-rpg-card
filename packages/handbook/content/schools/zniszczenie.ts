@@ -53,6 +53,9 @@ const data: SchoolFile = {
       name: "Inkantacja do Chaosu",
       page: 354,
       text: "Składasz Energii Fel ofiarę ze swoich myśli. Zdolności tej można użyć w tej samej turze, co innej zdolności lub użyć jej dwukrotnie. Rzucasz na losy z 6 efektów (rzut 1d6):\n- 1. Zadaje wszystkim istotom (w zasięgu 10 j.) i Tobie 1 punkt obrażeń [[prawdziwych|keyword:prawdziwe]].\n- 2. Zwiększa obrażenia zadawane przez następny atak, [[strzał podstawowy|keyword:strzal_podstawowy]] lub [[pocisk|keyword:pocisk]] Twój i twoich sojuszników (maksymalnie 1+1/20 INT istot, w zasięgu 10j. od rzucającego) o 3 w kolejnej turze.\n- 3. Przywraca 3 Energii.\n- 4. Przywołujesz 2 Impy na 2 najbliższych od ciebie wolnych polach.\n- 5. Nakładasz na siebie klątwę. Zadaje Ci ona 1 punkt prawdziwych obrażeń na początku każdej tury przez 4 kolejne tury. Dodatkowo przywracasz najbliższej, innej istocie 3 punkty Życia.\n- 6. Otrzymujesz 1d4 obrażeń prawdziwych, oraz 2d4/+1d4 punkty Osłony, utrzymującej się przez kolejne 2 tury.",
+      summons: [
+        { text: "2 Impy", creatures: ["creature:zalosny_imp"], count: 2 },
+      ],
       activation: "aktywna",
       circle: 1,
       fields: {

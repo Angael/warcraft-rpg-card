@@ -146,6 +146,9 @@ const data: ClassFile = {
           name: "Imp-onujący Ochroniarze",
           page: 366,
           text: "",
+          summons: [
+            { text: "Żałosnego Impa", creatures: ["creature:zalosny_imp"] },
+          ],
           classId: "class:czarnoksieznik",
           level: 5,
           activation: "zadanie",
@@ -314,6 +317,10 @@ const data: ClassFile = {
           name: "Diabelski Krąg",
           page: 366,
           text: "tworzysz magiczny Krąg, który będzie przywoływał na koniec każdej tury 1 Impa. Krąg jest aktywny od momentu przyzwania. Krąg utrzymuje się 6 tur. [[Przywołanie|keyword:przywolanie]] Kręgu jest pewną akcją o koszcie 4 Energii i czasie rzucania 0,5 tury [„Inne”]. Można użyć raz na godzinę.",
+          summons: [
+            { text: "magiczny Krąg", creatures: ["creature:piekielny_krag"] },
+            { text: "1 Impa", creatures: ["creature:zalosny_imp"] },
+          ],
           classId: "class:czarnoksieznik",
           level: 15,
           activation: "aktywna",
@@ -363,6 +370,9 @@ const data: ClassFile = {
           name: "Impy, to muszą być Impy.",
           page: 367,
           text: "pierwsza zdolność, jaką rzuci Czarnoksiężnik w czasie swojej tury, przywołuje Żałosnego Impa na pustym polu w zasięgu 3 j. od Czarnoksiężnika.",
+          summons: [
+            { text: "Żałosnego Impa", creatures: ["creature:zalosny_imp"] },
+          ],
           classId: "class:czarnoksieznik",
           level: 20,
           activation: "pasywna",

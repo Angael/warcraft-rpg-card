@@ -133,6 +133,16 @@ const data: PathFile = {
           name: "Ożywienie nieumarłego [ranga II]",
           page: 163,
           text: "możesz od teraz kontrolować 2 Nieumarłych poziomu pospolitego zapewnianych przez Ożywienie nieumarłego.\n\nDodatkowo, masz możliwość ożywienia istot nieumarłych poziomu awanturniczego, jednak w tym przypadku istota taka liczy się jako dwie istoty poziomu pospolitego, jeśli chodzi o limit kontroli. [[Przywołanie|keyword:przywolanie]] istoty poziomu awanturniczego wymaga 2 ciał [lub jednego rozmiaru dużego], jak również 2 [[Punktów Przygotowania|keyword:punkty_przygotowania]].",
+          summons: [
+            {
+              text: "istot nieumarłych poziomu awanturniczego",
+              creatures: [
+                "creature:dzierzyciel_plagi",
+                "creature:kosciany_golem",
+                "creature:banshee",
+              ],
+            },
+          ],
           classPathId: "classPath:mag:akolita_kultu_potepionych",
           level: 13,
         },
@@ -187,6 +197,17 @@ const data: PathFile = {
           name: "Ożywienie Nieumarłego [ranga I]",
           page: 163,
           text: "możesz powołać do życia Nieumarłą Istotę poziomu pospolitego. Na raz możesz mieć przywołaną jedną taką istotę. Możesz wydawać istocie polecenia myślami o ile znajduje się w odległości do 100 metrów, jednak nie widzisz oczami istoty.\n\nJeśli dystans dzielący Cię od istoty jest większy niż 100 metrów, tracisz przytomność lub umierasz, Nieumarły staje się dziki i wykazuje agresję do wszystkich istot. Jeśli odzyskasz przytomność lub wejdziesz z powrotem w zasięg kontroli (i posiadasz kontakt wzrokowy z Nieumarłym), wykonaj rzut na SPT – jeśli zdasz, przejmujesz kontrolę nad istotą. Możesz pozbawić życia kontrolowanego nieumarłego [1 tura, pewna].",
+          summons: [
+            {
+              text: "Nieumarłą Istotę poziomu pospolitego",
+              creatures: [
+                "creature:ghoul",
+                "creature:zombie",
+                "creature:cien",
+                "creature:fantom",
+              ],
+            },
+          ],
           classPathId: "classPath:mag:akolita_kultu_potepionych",
           level: 4,
           fields: {
@@ -312,6 +333,16 @@ const data: PathFile = {
           name: "Ożywienie nieumarłego [ranga III]",
           page: 163,
           text: "możesz kontrolować 3 nieumarłych poziomu pospolitego.\n\nZyskujesz również możliwość [[przywołania|keyword:przywolanie]] istot nieumarłych poziomu rycerskiego. Do ich utworzenia potrzebne są 6 pobliskich zwłok [zwłoki istoty dużej liczą się za 2 średnie lub mniejsze], jak również 3 [[Punkty Przygotowania|keyword:punkty_przygotowania]]. Istota taka liczy się za 3 istoty poziomu pospolitego.",
+          summons: [
+            {
+              text: "istot nieumarłych poziomu rycerskiego",
+              creatures: [
+                "creature:abominacja",
+                "creature:miesny_olbrzym",
+                "creature:strzyga",
+              ],
+            },
+          ],
           classPathId: "classPath:mag:akolita_kultu_potepionych",
           level: 22,
         },

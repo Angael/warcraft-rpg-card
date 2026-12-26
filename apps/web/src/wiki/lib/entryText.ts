@@ -6,6 +6,7 @@
  * Use in: wiki summaries and snippets, entry renderers and quick-find previews.
  * Keep out: rules logic and DOM code.
  */
+import { tidyCreatureStat } from "@/domain/companions/creatureCatalog";
 import {
   type HandbookEntry,
   type LabeledFields,
@@ -298,10 +299,10 @@ export function creatureStats(stats: LabeledFields): {
   for (const [k, v] of Object.entries(stats)) {
     if (CORE_STATS.includes(k) || k.startsWith("[") || !v.trim()) continue;
     const parts = v.split(/\s{2,}(?=[A-ZĄĆĘŁŃÓŚŹŻ][^:]{0,28}:)/);
-    other.push([k, parts[0]!.trim()]);
+    other.push(tidyCreatureStat(k, parts[0]!.trim()));
     for (const p of parts.slice(1)) {
       const m = PAIR.exec(p);
-      if (m) other.push([m[1]!.trim(), m[2]!]);
+      if (m) other.push(tidyCreatureStat(m[1]!.trim(), m[2]!));
     }
   }
   return { core, other };

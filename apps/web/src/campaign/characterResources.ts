@@ -44,6 +44,12 @@ export const HEALTH: ResourceFace = {
   canBeNegative: true,
 };
 
+/** A mount or summoned creature stops at zero. */
+export const COMPANION_HEALTH: ResourceFace = {
+  ...HEALTH,
+  canBeNegative: false,
+};
+
 /** What a fight needs, always in this order; class resources and the player's own only when there are any. */
 export const combatResources = (character: Character): CharacterResource[] => {
   const { health, energy, rage, stamina } = character.resources;

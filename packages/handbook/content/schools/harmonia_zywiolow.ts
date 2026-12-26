@@ -289,6 +289,17 @@ const data: SchoolFile = {
       name: "Przywołanie Żywiołaka",
       page: 332,
       text: "Prosisz Duchy Podstawowych Żywiołów (Powietrze, Woda, Ogień, Ziemia) o przybycie. Wybierasz, którego z nich chcesz wezwać.\n\nUtrzymuje się przez 10 tur (licząc od kolejnej tury Szamana, do końca ostatniej tury). Żywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi.\n\nŻywiołak wspiera Cię według twoich poleceń. Można kontrolować jednego z Żywiołaków tej zdolności na raz. Możesz odwołać przywołanego Żywiołaka [0,5 tury].\n\nDostępne Duchy Żywiołów to: Żywiołak Ognia, Żywiołak Powietrza, Żywiołak Wody, Żywiołak Ziemi.",
+      summons: [
+        {
+          text: "Duchy Podstawowych Żywiołów",
+          creatures: [
+            "creature:zywiolak_ognia_przywolany",
+            "creature:zywiolak_powietrza_przywolany",
+            "creature:zywiolak_wody_przywolany",
+            "creature:zywiolak_ziemi_przywolany",
+          ],
+        },
+      ],
       circle: 2,
       activation: "aktywna",
       fields: {

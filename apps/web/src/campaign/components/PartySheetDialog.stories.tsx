@@ -1,3 +1,4 @@
+import { STORY_COMPANIONS } from "@/components/companions/companionFixture";
 import { createMockCharacter } from "@/storybook/mockCharacter";
 import { bothPools } from "@/test/bothPools";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -16,5 +17,17 @@ export const Sheet: StoryObj<typeof meta> = {};
 export const BothPools: StoryObj<typeof meta> = {
   args: {
     character: bothPools("pathOption:wojownik:rycerz:1:swiety_wojownik"),
+  },
+};
+
+export const Companions: StoryObj<typeof meta> = {
+  args: {
+    character: {
+      ...createMockCharacter(),
+      companions: STORY_COMPANIONS,
+      riddenCompanionId: "horse",
+    },
+    initialTab: "companions",
+    onEdit: () => {},
   },
 };

@@ -20,7 +20,7 @@ import { ARMOR_SLOTS, type GearItem } from "@/types/schemas";
 import type { LegacyArmorPiece, LegacyWeapon } from "../legacyInventory";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
-  SAVE_VERSION,
+  SAVE_V12_VERSION,
   type SaveV11,
   type SaveV12,
 } from "../saveV2";
@@ -248,7 +248,7 @@ export function migrateV11ToV12(save: SaveV11): SaveV12 {
 
   return {
     ...kept,
-    schemaVersion: SAVE_VERSION,
+    schemaVersion: SAVE_V12_VERSION,
     modifiers,
     gear: [...gear, ...leftover(totals)],
     equipment: {

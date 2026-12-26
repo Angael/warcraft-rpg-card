@@ -21,6 +21,8 @@ export type DialogProps = {
   /** Max width: sm 440px · md 640px · lg 880px · xl 1240px (list + detail). */
   size?: "sm" | "md" | "lg" | "xl";
   children: ReactNode;
+  /** Actions (Zapisz, Anuluj) that stay in view under the scrolled content. */
+  footer?: ReactNode;
   className?: string;
 };
 
@@ -31,6 +33,7 @@ export function Dialog({
   headerAside,
   size = "md",
   children,
+  footer,
   className,
 }: DialogProps) {
   const titleId = useId();
@@ -52,6 +55,7 @@ export function Dialog({
         </IconButton>
       </header>
       <div className={s.body}>{children}</div>
+      {footer ? <footer className={s.footer}>{footer}</footer> : null}
     </ModalLayer>
   );
 }

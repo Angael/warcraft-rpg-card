@@ -442,6 +442,8 @@ export function AbilityCard({
           tables={tables}
           chanceBonuses={derived?.chanceBonuses}
           values={values}
+          summons={ability.summons}
+          canSummon={noteEditable && !derived?.lostBy}
           className={s.prose}
         />
       ) : text.prose || ability.quest ? null : (
@@ -449,7 +451,12 @@ export function AbilityCard({
       )}
 
       {ability.quest ? (
-        <AbilityQuest quest={ability.quest} compact={isBattle}>
+        <AbilityQuest
+          quest={ability.quest}
+          compact={isBattle}
+          summons={ability.summons}
+          canSummon={noteEditable && !derived?.lostBy}
+        >
           {!quest || !ability.abilityId ? null : noteEditable ? (
             <SheetQuestTracker
               questId={ability.abilityId}

@@ -3,6 +3,10 @@
  * Use in: WikiKindPage (does this kind have a finder?) and WikiFinderPage (rendering it).
  * Keep out: React and rendering; search ranking (lib/search).
  */
+import {
+  CATALOG_MOUNTS,
+  getCatalogCreature,
+} from "@/domain/companions/creatureCatalog";
 import { foldText } from "@/lib/fuzzy";
 import type { EntryKind, HandbookImage } from "@wrpg/handbook";
 import { entryMetaLine, snippet } from "../lib/entryMeta";
@@ -223,15 +227,35 @@ const talent: KindFinderConfig = {
 
 const sectionOf = (e: WikiSummary) => groupOf(e) ?? "";
 
+/** Mounts and callable creatures are what players look for; the bestiary's sections are numbered by level. */
+const creatureChapter = (e: WikiSummary) =>
+  getCatalogCreature(e.id)?.mount
+    ? "Wierzchowce"
+    : /^\d+\./.test(sectionOf(e))
+      ? "Bestiariusz"
+      : "Istoty przywoływane";
+const CHAPTERS = ["Wierzchowce", "Istoty przywoływane", "Bestiariusz"];
+const mountOrder = (e: WikiSummary) =>
+  CATALOG_MOUNTS.findIndex(({ id }) => id === e.id);
+
 const creature: KindFinderConfig = {
   placeholder: "Szukaj istoty: wilk, imp, golem…",
   view: "gallery",
   levels: [
     {
-      keyOf: sectionOf,
+      keyOf: creatureChapter,
+      headOf: (title) =>
+        title === "Wierzchowce"
+          ? { title, linkId: "rule:suplement_wierzchowcow" }
+          : { title },
+      sort: (a, b) => CHAPTERS.indexOf(a) - CHAPTERS.indexOf(b),
+    },
+    {
+      keyOf: (e) => getCatalogCreature(e.id)?.mount?.group ?? sectionOf(e),
       headOf: (k) => (k ? groupLabel(k) : { title: "Inne" }),
     },
   ],
+  sortItems: (a, b) => mountOrder(a) - mountOrder(b) || byName(a, b),
   meta: (e, hb) => entryMetaLine(e, hb),
 };
 

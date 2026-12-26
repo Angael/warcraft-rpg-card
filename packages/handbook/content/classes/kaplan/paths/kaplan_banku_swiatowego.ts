@@ -256,6 +256,12 @@ const data: PathFile = {
           name: "Żywiołak Pieniądza",
           page: 113,
           text: "możesz przywołać potężnego Żywiołaka Pieniądza, który będzie walczył po twojej stronie przez najbliższą minutę. Moc Żywiołaka będzie zależna od twojej Charyzmy i posiadanego majątku. Można użyć raz na godzinę.",
+          summons: [
+            {
+              text: "Żywiołaka Pieniądza",
+              creatures: ["creature:zywiolak_pieniadza_przywolany"],
+            },
+          ],
           classPathId: "classPath:kaplan:kaplan_banku_swiatowego",
           level: 21,
           fields: {

@@ -1,0 +1,16 @@
+.ability {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .ability {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ability > :nth-child(2) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}

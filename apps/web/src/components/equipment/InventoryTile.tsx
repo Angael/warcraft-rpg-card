@@ -1,5 +1,6 @@
 /**
- * Why: everything the character owns in one list: weapons, armour, amulets, potions, rope. Sections follow the type
+ * Why: everything the character owns in one list: weapons, armour, amulets, potions, rope, and below it what their
+ * mounts carry. Sections follow the type
  * of the item; where there is room, weapons and armour stand on the left and the rest on the right. Battle and the
  * load bar read the same items.
  * Use in: EquipmentTab, BattleTab.
@@ -8,17 +9,20 @@ import {
   AlchemyInventoryList,
   useAlchemyInventory,
 } from "@/components/alchemy/AlchemyInventoryList";
+import { useBags } from "@/components/companions/useCompanions";
 import { useFormulaValues } from "@/components/shared/FormulaText";
-import { wornArmorValue } from "@/domain/character/gear";
+import { isOnCharacter, wornArmorValue } from "@/domain/character/gear";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import { EmptyState, IconButton, Stack, TextInput, UiTile } from "@/ui";
-import { Backpack, Search, X } from "lucide-react";
+import { Button, EmptyState, IconButton, Stack, TextInput, UiTile } from "@/ui";
+import { Backpack, ListChecks, Search, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { BagLoad } from "./BagLoad";
 import { GearAdd } from "./GearAdd";
 import { GearRow } from "./GearRow";
 import { InventorySection } from "./InventorySection";
 import s from "./InventoryTile.module.css";
+import { PackDialog } from "./PackDialog";
 import {
   COMBAT_SECTIONS,
   GEAR_TYPE_INFO,
@@ -31,6 +35,9 @@ export function InventoryTile() {
   const values = useFormulaValues();
   const [query, setQuery] = useState("");
   const alchemy = useAlchemyInventory(query);
+  const bags = useBags();
+  const [packedId, setPackedId] = useState<string | null>(null);
+  const packed = bags.find((bag) => bag.companionId === packedId);
   const [addedId, setAddedId] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
 
@@ -44,11 +51,16 @@ export function InventoryTile() {
       )
     : null;
   const shown = found ? gear.filter((item) => found.has(item)) : gear;
+  const carried = shown.filter(isOnCharacter);
+  const shownBags = bags.flatMap((bag) => {
+    const items = bag.items.filter((item) => shown.includes(item));
+    return items.length || !found ? [{ bag, items }] : [];
+  });
 
   const renderSections = (sections: readonly GearSection[]) =>
     sections.flatMap(({ label, types }) => {
       const items = types.flatMap((type) =>
-        shown.filter((item) => item.type === type),
+        carried.filter((item) => item.type === type),
       );
       if (items.length === 0) return [];
       const armor = items.reduce((sum, item) => sum + wornArmorValue(item), 0);
@@ -64,6 +76,7 @@ export function InventoryTile() {
               item={item}
               values={values}
               isNew={item.id === addedId}
+              bags={bags}
             />
           ))}
         </InventorySection>,
@@ -113,7 +126,8 @@ export function InventoryTile() {
             setAddedId(id);
           }}
         />
-        {shown.length + alchemy.length === 0 ? (
+        {carried.length + alchemy.length === 0 &&
+        !(found && shownBags.length) ? (
           <EmptyState size="sm">
             {found ? "Nic nie pasuje." : "Plecak jest pusty."}
           </EmptyState>
@@ -127,7 +141,55 @@ export function InventoryTile() {
             </Stack>
           ) : null}
         </div>
+        {shownBags.length > 0 ? (
+          <div className={s.columns}>
+            {shownBags.map(({ bag, items }) => (
+              <InventorySection
+                key={bag.companionId}
+                label={`Juki: ${bag.name}`}
+                note={
+                  <>
+                    <BagLoad bag={bag} />
+                    {bag.along ? null : " · nie ma go przy tobie"}
+                  </>
+                }
+                action={
+                  bag.along ? (
+                    <Button
+                      size="compact-sm"
+                      variant="light"
+                      leftSection={<ListChecks size={14} />}
+                      aria-label={`Spakuj juki: ${bag.name}`}
+                      onClick={() => setPackedId(bag.companionId)}
+                    >
+                      Spakuj
+                    </Button>
+                  ) : undefined
+                }
+              >
+                {items.length ? (
+                  items.map((item) => (
+                    <GearRow
+                      key={item.id}
+                      item={item}
+                      values={values}
+                      bags={bags}
+                    />
+                  ))
+                ) : (
+                  <li className={s.emptyBag}>
+                    Puste. Rzeczy w jukach nie obciążają postaci, ale też nic
+                    jej nie dają.
+                  </li>
+                )}
+              </InventorySection>
+            ))}
+          </div>
+        ) : null}
       </Stack>
+      {packed ? (
+        <PackDialog bag={packed} onClose={() => setPackedId(null)} />
+      ) : null}
     </UiTile>
   );
 }

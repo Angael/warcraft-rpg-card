@@ -1,15 +1,17 @@
-/**
- * Why: every number the rules compute from characteristics, skills and armour (defence, reactions, movement,
- * range) in one dense reference block. Nothing here is editable, so nothing here looks like a field: label,
- * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
- * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
- */
+import { riddenMount } from "@/components/companions/useCompanions";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
   characterArmor,
   characterCourage,
   characterSpeed,
 } from "@/domain/character/combatSummary";
+/**
+ * Why: every number the rules compute from characteristics, skills and armour (defence, reactions, movement,
+ * range) in one dense reference block. Nothing here is editable, so nothing here looks like a field: label,
+ * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
+ * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
+ */
+import { boostTerms } from "@/domain/companions/companionModifications";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -35,6 +37,35 @@ export function DerivedStats({ character }: { character: Character }) {
   const { characteristics, movement, skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
+
+  const ridden = riddenMount(character);
+  /** On a mount its movement counts, not the rider's (handbook p. 497). */
+  const movementLine = (
+    label: string,
+    stat: "move" | "charge" | "run",
+    own: number,
+    breakdown: StatBreakdown,
+    hint: string,
+  ): StatLine => {
+    if (!ridden) return { label, value: own, unit: "j", breakdown, hint };
+    const value = ridden.view.block.stats[stat];
+    const boost = ridden.view.boosts[stat];
+    return {
+      label,
+      value: value ?? "–",
+      unit: value ? "j" : undefined,
+      breakdown: {
+        type: "formula",
+        text: "Zasięg ruchu wierzchowca",
+        result: value ?? "–",
+        terms: [
+          { kind: "raw", sign: 1, text: ridden.view.name },
+          ...(boost ? boostTerms(boost) : []),
+        ],
+      },
+      hint: `${hint}\nPieszo: ${own} j.`,
+    };
+  };
 
   const groups: { title: string; icon: ReactNode; lines: StatLine[] }[] = [
     {
@@ -86,30 +117,30 @@ export function DerivedStats({ character }: { character: Character }) {
       })),
     },
     {
-      title: "Ruch",
+      title: ridden ? "Ruch w siodle" : "Ruch",
       icon: <Footprints size={15} />,
       lines: [
-        {
-          label: "Ruch",
-          value: movement.movement,
-          unit: "j",
-          breakdown: explained.movement,
-          hint: GAME_TOOLTIPS.ruch,
-        },
-        {
-          label: "Szarża",
-          value: movement.charge,
-          unit: "j",
-          breakdown: explained.charge,
-          hint: GAME_TOOLTIPS.szarza,
-        },
-        {
-          label: "Bieg",
-          value: movement.run,
-          unit: "j",
-          breakdown: explained.run,
-          hint: GAME_TOOLTIPS.bieg,
-        },
+        movementLine(
+          "Ruch",
+          "move",
+          movement.movement,
+          explained.movement,
+          GAME_TOOLTIPS.ruch,
+        ),
+        movementLine(
+          "Szarża",
+          "charge",
+          movement.charge,
+          explained.charge,
+          GAME_TOOLTIPS.szarza,
+        ),
+        movementLine(
+          "Bieg",
+          "run",
+          movement.run,
+          explained.run,
+          GAME_TOOLTIPS.bieg,
+        ),
       ],
     },
     {

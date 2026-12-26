@@ -8,6 +8,7 @@
  * Summary lookups supply links and metadata. Inline sections load only the full entries they render.
  */
 import { FormulaText } from "@/components/shared/FormulaText";
+import { getCatalogCreature } from "@/domain/companions/creatureCatalog";
 import { Badge, Table, cx } from "@/ui";
 import {
   type HandbookEntry,
@@ -58,7 +59,12 @@ import {
   pageLabel,
   roman,
 } from "../lib/handbook";
-import { countLabel, entryHref, isSamePageHref } from "../lib/kinds";
+import {
+  MOUNTS_HREF,
+  countLabel,
+  entryHref,
+  isSamePageHref,
+} from "../lib/kinds";
 import { linkify, splitBold, stripMarkup, toBlocks } from "../lib/linkify";
 import {
   type WikiIndex,
@@ -686,6 +692,11 @@ export function CreatureBlock({
           ]}
           inline={compact}
         />
+      ) : null}
+      {!compact && links && getCatalogCreature(entry.id)?.mount ? (
+        <Link className={s.link} to={MOUNTS_HREF}>
+          Porównaj z innymi wierzchowcami
+        </Link>
       ) : null}
       {!compact && actions.length ? (
         <div className={s.actions}>

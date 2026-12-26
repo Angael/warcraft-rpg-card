@@ -5,8 +5,7 @@ import { characterSubtitle } from "@/components/characters/CharacterRow";
  * campaign is shown but cannot be chosen.
  * Use in: JoinCampaignPage, as Invitation's `picker`. Keep out: saving and joining (the page does that).
  */
-import { RACE_ART } from "@/components/shared/handbookArt";
-import { isRaceId } from "@/types/enums";
+import { characterPicture } from "@/components/shared/handbookArt";
 import { PlainButton } from "@/ui";
 import { Check, Plus } from "lucide-react";
 import type { JoinCandidate } from "../joinCandidates";
@@ -33,11 +32,7 @@ export function JoinCharacterPicker({
       {candidates.map((candidate) => {
         const free = canPick(candidate);
         const picked = candidate.slug === pickedSlug;
-        const portrait =
-          candidate.characterImageUrl ||
-          (candidate.raceId && isRaceId(candidate.raceId)
-            ? RACE_ART[candidate.raceId].src
-            : "");
+        const portrait = characterPicture(candidate);
         return (
           <li key={candidate.slug}>
             <PlainButton

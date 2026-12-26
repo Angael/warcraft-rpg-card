@@ -21,6 +21,11 @@
   color: rgba(93, 74, 45, 0.75);
 }
 
+.mountsLead {
+  max-width: 90ch;
+  margin-top: 6px;
+}
+
 /* Landing. */
 .hero {
   max-width: 880px;
@@ -1012,4 +1017,10 @@ a.schoolTab:hover {
   flex: none;
   font-size: var(--fs-xs);
   color: var(--text-muted);
+}
+
+.sectionTitle > a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
 }

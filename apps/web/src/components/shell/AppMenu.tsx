@@ -39,6 +39,7 @@ import {
   PlainButton,
   Spinner,
 } from "@/ui";
+import { campaignOfSlug } from "@wrpg/campaign";
 import {
   BookOpen,
   Bug,
@@ -108,11 +109,9 @@ export function AppMenu() {
   const gmCampaigns = user
     ? campaigns.filter((campaign) => campaign.role === "gm")
     : [];
-  /** "Gracz · <campaign>" for a character playing in one. */
+  /** With the campaign's name for a character playing in one. */
   const subOf = (slug: string | null, race?: string, cls?: string) => {
-    const campaign =
-      slug &&
-      campaigns.find((c) => c.role === "player" && c.mySlugs.includes(slug));
+    const campaign = campaignOfSlug(campaigns, slug);
     const subtitle = characterSubtitle(race, cls);
     return campaign ? `${subtitle} · ${campaign.name}` : subtitle;
   };

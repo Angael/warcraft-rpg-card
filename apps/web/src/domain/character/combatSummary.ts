@@ -4,8 +4,13 @@
  * Use in: characterStore (getTotalArmor, getSpeed), the stat tiles and src/campaign.
  * Keep out: the formulas (lib/calculations) and grants (domain/engine).
  */
-import { wornArmorValue } from "@/domain/character/gear";
+import {
+  gearLoad,
+  isOnCharacter,
+  wornArmorValue,
+} from "@/domain/character/gear";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { calculateAlchemyStockWeight } from "@/lib/alchemy/engine";
 import {
   calculateChargeDamageBonus,
   calculateCourage,
@@ -56,11 +61,13 @@ const athleticsRank = (character: Character) =>
   deriveCharacter(character).skills["skill:atletyka"]?.rank ?? 0;
 
 export const characterCourage = (character: Character): number => {
-  const { derivedStats, characteristics } = deriveCharacter(character);
-  return calculateCourage(
-    character.experience.level,
-    characteristics[derivedStats.courage.useHigherOf?.to ?? "SPT"].total,
-    grantedTo(character, "courage"),
+  const { derivedStats, characteristics, riding } = deriveCharacter(character);
+  return (
+    calculateCourage(
+      character.experience.level,
+      characteristics[derivedStats.courage.useHigherOf?.to ?? "SPT"].total,
+      grantedTo(character, "courage"),
+    ) + (riding.mounted ? riding.courage : 0)
   );
 };
 
@@ -70,6 +77,14 @@ export const characterChargeDamage = (character: Character): number =>
     athleticsRank(character),
     grantedTo(character, "chargeDamage"),
   );
+
+/** What the character carries themselves; a mount's bags are not counted. */
+export const characterLoad = ({ gear, alchemy }: Character): number =>
+  Math.round(
+    (gearLoad(gear.filter(isOnCharacter)) +
+      calculateAlchemyStockWeight(alchemy)) *
+      10,
+  ) / 10;
 
 export const characterMaxLoad = (character: Character): number => {
   const { STR, STA } = deriveCharacter(character).characteristics;

@@ -393,6 +393,12 @@ const data: SchoolFile = {
       name: "Wierzchowiec Krzyżowca",
       page: 269,
       text: "Przywołujesz Niebiańskiego Wierzchowca, którego możesz dosiadać. Możesz sam odwołać Wierzchowca – jest to pewna akcja darmowa.\n\nPrzywołując Wierzchowca można wybrać, aby natychmiast dosiąść Wierzchowca bez wykonywania testu na [[jeździectwo|skill:jezdziectwo]]. Kiedy wierzchowiec zostanie zniszczony, nie można go przywołać do kolejnego wschodu Słońca. Wierzchowiec znika gdy Paladyn utraci przytomność, zaśnie lub zginie.",
+      summons: [
+        {
+          text: "Niebiańskiego Wierzchowca",
+          creatures: ["creature:niebianski_wierzchowiec"],
+        },
+      ],
       circle: 2,
       activation: "aktywna",
       fields: {

@@ -24,6 +24,8 @@ import {
   destinyResource,
   preparationResource,
 } from "../characterResources";
+import { companionsAlong } from "./CompanionRows";
+import { PartyCompanions } from "./PartyCompanions";
 import s from "./PartySheetDialog.module.css";
 import { ResourceValue } from "./ResourceValue";
 
@@ -31,8 +33,9 @@ const TABS = [
   { value: "stats", label: "Statystyki" },
   { value: "skills", label: "Umiejętności" },
   { value: "abilities", label: "Zdolności" },
+  { value: "companions", label: "Towarzysze" },
 ] as const;
-type Tab = (typeof TABS)[number]["value"];
+export type PartySheetTab = (typeof TABS)[number]["value"];
 
 const SKILL_GROUPS = [
   { category: "battle", label: "Bitewne" },
@@ -49,6 +52,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+type Tab = PartySheetTab;
 type OnEdit = (values: ResourceValues) => void;
 
 function StatsView({
@@ -140,15 +144,17 @@ function AbilitiesView({ character }: { character: Character }) {
 
 export function PartySheetDialog({
   character,
+  initialTab = "stats",
   onEdit,
   onClose,
 }: {
   character: Character;
+  initialTab?: PartySheetTab;
   /** GM only. */
   onEdit?: OnEdit;
   onClose: () => void;
 }) {
-  const [tab, setTab] = useState<Tab>("stats");
+  const [tab, setTab] = useState<Tab>(initialTab);
   return (
     <ResponsiveDialog
       opened
@@ -163,9 +169,13 @@ export function PartySheetDialog({
         </Text>
         <Segmented
           aria-label="Część karty"
-          style={{ alignSelf: "flex-start" }}
+          className={s.tabs}
           value={tab}
-          options={TABS}
+          options={
+            companionsAlong(character).length
+              ? TABS
+              : TABS.filter(({ value }) => value !== "companions")
+          }
           onChange={setTab}
         />
         {tab === "stats" ? (
@@ -173,6 +183,9 @@ export function PartySheetDialog({
         ) : null}
         {tab === "skills" ? <SkillsView character={character} /> : null}
         {tab === "abilities" ? <AbilitiesView character={character} /> : null}
+        {tab === "companions" ? (
+          <PartyCompanions character={character} onEdit={onEdit} />
+        ) : null}
       </Stack>
     </ResponsiveDialog>
   );

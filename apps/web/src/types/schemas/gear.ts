@@ -33,4 +33,6 @@ export interface GearItem {
   armorValue?: number;
   /** Armour in the backpack instead of on the character: its armour value does not count. */
   stowed?: boolean;
+  /** The companion whose bags hold it; absent when the character carries it. */
+  carriedBy?: string;
 }

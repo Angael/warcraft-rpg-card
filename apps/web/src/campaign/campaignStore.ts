@@ -271,6 +271,10 @@ export const useCampaign = (id: string | null): LiveCampaign | null => {
   return useCampaignStore((s) => (id ? (s.live[id] ?? NEW_CAMPAIGN) : null));
 };
 
+/** The view as it is now, for code that waited for an action's answer. */
+export const liveCampaignView = (id: string): CampaignView | undefined =>
+  useCampaignStore.getState().live[id]?.view;
+
 export const refreshCampaignList = async () => {
   const userId = useAuthStore.getState().user?.id;
   if (!userId) {

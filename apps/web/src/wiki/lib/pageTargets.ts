@@ -8,7 +8,13 @@ import { typoMatch } from "@/lib/fuzzy";
  * Keep out: React, handbook data, entry ranking (lib/search).
  */
 import type { EntryKind } from "@wrpg/handbook";
-import { BROWSE_KINDS, KIND_LABELS, WIKI_ROOT, kindHref } from "./kinds";
+import {
+  BROWSE_KINDS,
+  KIND_LABELS,
+  MOUNTS_HREF,
+  WIKI_ROOT,
+  kindHref,
+} from "./kinds";
 import { normalize } from "./search";
 
 export interface PageTarget {
@@ -79,6 +85,13 @@ const APP_PAGES: Omit<PageTarget, "id">[] = [
     aliases: ["wiki", "handbook", "księga zasad"],
   },
   {
+    label: "Wierzchowce",
+    href: MOUNTS_HREF,
+    kind: "creature",
+    hint: "Porównanie w podręczniku",
+    aliases: ["mounty", "konie", "jazda konna", "rumaki"],
+  },
+  {
     label: "Karta postaci — Informacje",
     href: TAB_TO_PATH.info,
     hint: "Karta postaci",
@@ -107,6 +120,18 @@ const APP_PAGES: Omit<PageTarget, "id">[] = [
     href: TAB_TO_PATH.equipment,
     hint: "Karta postaci",
     aliases: ["ekwipunek", "przedmioty", "plecak", "eq", "broń", "zbroja"],
+  },
+  {
+    label: "Karta postaci — Towarzysze",
+    href: TAB_TO_PATH.companions,
+    hint: "Karta postaci",
+    aliases: [
+      "wierzchowce postaci",
+      "przyzwańce",
+      "przywołane istoty",
+      "summony",
+      "pet",
+    ],
   },
   {
     label: "Karta postaci — Zdolności",

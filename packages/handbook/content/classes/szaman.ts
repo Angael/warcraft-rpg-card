@@ -791,6 +791,9 @@ const data: ClassFile = {
           name: "Totemiczny Golem",
           page: 353,
           text: "łączysz wszystkie aktualnie aktywne totemy (w zasięgu do 8 j. od Szamana) w Golema. Golem posiada efekty wszystkich Totemów, z których został stworzony. Golem utrzymuje się do 1 minuty. Można użyć raz na godzinę.",
+          summons: [
+            { text: "Golema", creatures: ["creature:totemiczny_golem"] },
+          ],
           classId: "class:szaman",
           level: 25,
           activation: "aktywna",

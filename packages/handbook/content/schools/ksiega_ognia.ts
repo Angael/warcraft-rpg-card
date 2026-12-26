@@ -430,6 +430,12 @@ const data: SchoolFile = {
       name: "Przyzwanie Feniksa",
       page: 375,
       text: "Posyłasz w niebo Ognistego Feniksa. W momencie przywołania wykona on lot od Ciebie na wskazaną pozycję w zasięgu, obejmując wszystkie cele w linii [szerokość 2 j.] zdolnością „Podpalenie”",
+      summons: [
+        {
+          text: "Ognistego Feniksa",
+          creatures: ["creature:feniks_przywolany"],
+        },
+      ],
       circle: 3,
       activation: "aktywna",
       puCost: 3,

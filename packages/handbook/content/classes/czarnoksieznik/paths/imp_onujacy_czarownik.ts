@@ -47,6 +47,17 @@ const data: PathFile = {
           name: "Imp Chowaniec",
           page: 152,
           text: "Czarnoksiężnik otrzymuje Impa Chowańca (wybór z tabelki). Kiedy Imp ten jest przywołany, zmniejsza maksymalną Energię postaci o 1.\n\nImp ten nie znika, kiedy Czarnoksiężnik traci przytomność czy usypia, lecz jedynie w przypadku śmierci swego Pana lub gdy sam zostaje odwołany [1 tura, akcja „Inne”]. Jeśli Imp polegnie w walce, można go przyzwać ponownie [tego samego Demona] rzucając czar przez okres 5 minut.\n\nImp Chowaniec może oddalić się od Czarnoksiężnika na odległość do 1 kilometra.",
+          summons: [
+            {
+              text: "Impa Chowańca",
+              creatures: [
+                "creature:imp_magik",
+                "creature:imp_zlomiarz",
+                "creature:podstepny_diabelek",
+                "creature:imp_biurkowy",
+              ],
+            },
+          ],
           classPathId: "classPath:czarnoksieznik:imp_onujacy_czarownik",
           level: 1,
           refs: ["table:tabela_demonicznego_towarzysza"],
@@ -222,6 +233,18 @@ const data: PathFile = {
           name: "Imp-onująca Zamiana",
           page: 152,
           text: "kiedy masz przywołać Żałosnego Impa, możesz wybrać, by spróbować wezwać na jego miejsce innego przedstawiciela Impiego Rodzaju. Wykonujesz rzut d100 – w zależności od wyniku, masz szansę, by pojawił się potężniejszy Imp:\n- 01-06: Imp-ulsywna Matka\n- 07-12: Imp-erator\n- 13-40: Szef Impów\n- 41-70: Imp Kawalerzysta\n- 71-100: Żałosny Imp\n\nCzas [[przywołania|keyword:przywolanie]] tego Impa jest równy czasowi przywołania Żałosnego Impa, który miał się pojawić. Efektu możesz użyć jako akcji darmowej raz na 4 tury.",
+          summons: [
+            {
+              text: "innego przedstawiciela Impiego Rodzaju",
+              creatures: [
+                "creature:imp_ulsywna_matka",
+                "creature:imp_erator",
+                "creature:szef_impow",
+                "creature:imp_kawalerzysta",
+                "creature:zalosny_imp",
+              ],
+            },
+          ],
           fields: {
             "Czas rzucania": "darmowe",
             Odnowienie: "raz na 4 tury",

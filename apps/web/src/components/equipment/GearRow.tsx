@@ -8,9 +8,11 @@ import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
   inferArmorSlot,
   inferGearType,
+  isOnCharacter,
   isWeapon,
 } from "@/domain/character/gear";
 import { targetsFor } from "@/domain/character/gearEffects";
+import type { Bag } from "@/domain/companions/bags";
 import { parseBackpackNotes } from "@/lib/backpackNotes";
 import { type FormulaValues, resolveFormulas } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
@@ -31,6 +33,7 @@ import {
 import { ChevronDown, NotebookPen, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GearBonus, SwitchChip } from "./GearBonus";
+import { GearMove } from "./GearMove";
 import s from "./GearRow.module.css";
 import { GearTypeMenu } from "./GearTypeMenu";
 import { ARMOR_SLOT_ICON } from "./gearTypes";
@@ -79,7 +82,8 @@ function noteMarks(
   return parseBackpackNotes(notes, values).flatMap((token): TextPadMark[] => {
     const range = { start: token.start, end: token.end };
     if (token.kind === "bonus")
-      return targetsFor(token).length
+      // In a mount's bags it gives nothing, so there is nothing to switch.
+      return targetsFor(token).length && isOnCharacter(item)
         ? [
             {
               ...range,
@@ -117,12 +121,15 @@ const damageResult = (damage: string, values: FormulaValues | null) =>
 export function GearRow({
   item,
   values,
-  isNew,
+  isNew = false,
+  bags = [],
 }: {
   item: GearItem;
   values: FormulaValues | null;
   /** Just added: scrolled into view and highlighted for a moment. */
-  isNew: boolean;
+  isNew?: boolean;
+  /** Mounts' bags the item can be moved between. */
+  bags?: readonly Bag[];
 }) {
   const updateGear = useCharacterStore((state) => state.updateGear);
   const removeGear = useCharacterStore((state) => state.removeGear);
@@ -243,7 +250,7 @@ export function GearRow({
         />
         <span aria-hidden>j</span>
       </label>
-      <div className={s.actions}>
+      <div className={s.actions} data-movable={bags.length > 0 || undefined}>
         {notes.trim() ? null : (
           <IconButton
             size="sm"
@@ -255,6 +262,7 @@ export function GearRow({
             <NotebookPen size={15} />
           </IconButton>
         )}
+        <GearMove item={item} name={name} bags={bags} />
         <IconButton
           size="sm"
           tooltip="Usuń"
@@ -288,11 +296,13 @@ export function GearRow({
 
         {item.type === "armor" ? (
           <div className={s.facts}>
-            <SwitchChip
-              label="Na sobie"
-              enabled={!item.stowed}
-              onToggle={() => updateGear(id, { stowed: !item.stowed })}
-            />
+            {isOnCharacter(item) ? (
+              <SwitchChip
+                label="Na sobie"
+                enabled={!item.stowed}
+                onToggle={() => updateGear(id, { stowed: !item.stowed })}
+              />
+            ) : null}
             <SlotMenu item={item} />
             <label className={s.number}>
               <small>Pancerz</small>

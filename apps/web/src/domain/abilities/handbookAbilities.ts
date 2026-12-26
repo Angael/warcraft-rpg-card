@@ -17,6 +17,7 @@ import {
   ABILITY_TEXT_INDEX,
   type AbilityParentEntry,
   type AbilitySchoolTextEntry,
+  type AbilitySummon,
   type AbilityTable,
   type AbilityTextEntry,
   type RequirementRule,
@@ -64,6 +65,8 @@ export interface HandbookAbility {
   minLevel?: number;
   /** The book it is in, if any. */
   schoolId?: HandbookSchoolId;
+  /** Phrases of the text that call creatures. */
+  summons?: readonly AbilitySummon[];
   source: { category: SourceCategory; label: string };
 }
 
@@ -172,6 +175,7 @@ export const handbookAbility = (
     ...(entry.circle !== undefined ? { circle: entry.circle } : {}),
     ...(entry.minLevel !== undefined ? { minLevel: entry.minLevel } : {}),
     ...(schoolId ? { schoolId } : {}),
+    ...(entry.summons ? { summons: entry.summons } : {}),
     source: sourceOf(entry),
   };
   CACHE.set(id, ability);
@@ -235,6 +239,7 @@ export interface ResolvedAbility {
   isPassive: boolean;
   tables?: readonly AbilityTable[];
   quest?: AbilityQuestText;
+  summons?: readonly AbilitySummon[];
   puCost: number;
   helperNote: string;
   source: string;
@@ -255,6 +260,7 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
     isPassive: entry?.isPassive ?? ability.isPassive ?? false,
     ...(entry?.tables ? { tables: entry.tables } : {}),
     ...(entry?.quest ? { quest: entry.quest } : {}),
+    ...(entry?.summons ? { summons: entry.summons } : {}),
     puCost: granted
       ? 0
       : Math.max(0, entry ? entry.puCost : (ability.puCost ?? 0)),

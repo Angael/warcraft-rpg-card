@@ -248,6 +248,9 @@ const data: PathFile = {
           name: "Osobisty Sekretarz",
           page: 156,
           text: "możesz przyzywać Impa Biurkowego. Kiedy Imp ten jest przywołany, zmniejsza maksymalną Energię postaci o 1, ale zwiększa współczynnik doświadczenia o 3% i Percepcję (PER) o 3. Imp znika dopiero gdy zostanie celowo odwołany [0,5 tury, akcja typu inne] lub Prawnik utraci przytomność lub zginie.",
+          summons: [
+            { text: "Impa Biurkowego", creatures: ["creature:imp_biurkowy"] },
+          ],
           classPathId: "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
           level: 13,
         },

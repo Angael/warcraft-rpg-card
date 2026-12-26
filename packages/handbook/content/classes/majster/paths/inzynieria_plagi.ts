@@ -224,6 +224,9 @@ const data: PathFile = {
           name: "Rzeźnia na kołach",
           page: 177,
           text: "możesz stworzyć Wóz z Mięsem, maszynę do przechowywania i miotania zwłok. Wytworzenie wymaga części o koszcie 10 Złota, 1 Kryształu Magicznego i 6h czasu.",
+          summons: [
+            { text: "Wóz z Mięsem", creatures: ["creature:woz_z_miesem"] },
+          ],
           classPathId: "classPath:majster:inzynieria_plagi",
           level: 12,
         },

@@ -3,3 +3,14 @@
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 12px 20px;
 }
+
+.tabs {
+  align-self: flex-start;
+}
+/* Four names fit a phone only when set close. */
+@media (max-width: 480px) {
+  .tabs label {
+    padding-inline: 7px;
+    font-size: var(--fs-xs);
+  }
+}

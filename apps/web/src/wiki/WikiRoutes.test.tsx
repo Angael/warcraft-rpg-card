@@ -199,6 +199,23 @@ it("a picture list switches its view and remembers it per kind", async () => {
   expect(view("Lista").checked).toBe(true);
 });
 
+it("mounts are compared in one table that sorts by a column", async () => {
+  await open("/wierzchowce");
+  const page = within(container);
+  const names = () =>
+    page
+      .getAllByRole("rowheader")
+      .map((cell) => cell.querySelector("b")?.textContent)
+      .filter(Boolean);
+  expect(names()).toHaveLength(15);
+  expect(names()[0]).toBe("Osiodłany Szczurek");
+  const sort = page.getByRole("button", { name: "Sortuj: Życie" });
+  await act(async () => sort.click());
+  expect(names()[0]).toBe("Wyszkolony Elekk");
+  await act(async () => sort.click());
+  expect(names()[0]).toBe("Osiodłany Szczurek");
+});
+
 it("the mount supplement gathers its rules and stat blocks", async () => {
   await openEntry("rule:suplement_wierzchowcow");
   expect(heading("Zasady walki na wierzchowcu 8")).not.toBeNull();
