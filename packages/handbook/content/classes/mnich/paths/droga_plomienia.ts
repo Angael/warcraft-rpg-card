@@ -54,6 +54,7 @@ const data: PathFile = {
               schoolId: "abilitySchool:ksiega_ognia",
               note: "Wszystkie przeliczniki zmieniają się na SPT, ale zdolności z tej księgi kosztują dodatkowo po 0,1 litra gorzałki za każde 1 Energii zdolności.",
             },
+            { kind: "ability", abilityId: "ability:ksiega_ognia:kula_ognia" },
           ],
         },
         {
@@ -124,6 +125,12 @@ const data: PathFile = {
           text: "otrzymujesz zdolność „Ognista Tarcza” maga. Jeśli Ognisty Pocisk miałby być wystrzelony w przeciwnika w zwarciu, możesz użyć zamiast tego darmowego „Ognistego Ciosu” [jeśli się odnawia, zamiast tego możesz skrócić czas odnowienia o 1 turę] lub „Ognistego Oddechu” wobec niego, bez kosztów.",
           classPathId: "classPath:mnich:droga_plomienia",
           level: 17,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:ksiega_ognia:ognista_tarcza",
+            },
+          ],
         },
         {
           id: "pathOption:mnich:droga_plomienia:17:plonace_statuetki",

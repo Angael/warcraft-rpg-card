@@ -41,6 +41,7 @@ const rootFiles: Record<string, Shape> = {
       grantOrder: ["string"],
       notGrants: RECORD,
       unlockNotGrants: RECORD,
+      abilityNotGrants: RECORD,
     },
   },
 };

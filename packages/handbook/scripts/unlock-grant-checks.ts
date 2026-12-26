@@ -9,19 +9,22 @@
  * Keep out: skill grant checks (./grant-checks.ts), file IO.
  * Limits: the text check proves the book/ability/number is named in the entry, not that the
  * sentence grants it unconditionally; that judgement is the curator's (see FORMAT.md › Grants).
- * Modifications have no completeness check: most "koszt"/"zasięg" sentences are situational.
+ * Completeness checks: `unlockCompletenessIssues` (every entry that speaks of book access) and
+ * `givenAbilityIssues` (every entry that gives a named ability). Modifications have none: most
+ * "koszt"/"zasięg" sentences are situational; the sheet shows those next to the changed ability.
  */
-import type { Grant } from "../src/grants.ts";
-import { GRANT_POINT_POOLS, UNLOCK_ENTRY_KINDS } from "../src/grants.ts";
+import type { AbilityValue, Grant } from "../src/grants.ts";
+import {
+  ABILITY_VALUES,
+  GRANT_ENTRY_KINDS,
+  GRANT_POINT_POOLS,
+  UNLOCK_ENTRY_KINDS,
+} from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
 import { RESOURCE_IDS } from "../src/types.ts";
 import type { HandbookEntry } from "../src/types.ts";
-import {
-  sameWord,
-  scaleShapeIssue,
-  statStated,
-  wordsOf,
-} from "./grant-checks.ts";
+import { sameName, sameWord, wordsOf } from "../src/words.ts";
+import { scaleShapeIssue, scaleStated, statStated } from "./grant-checks.ts";
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -61,6 +64,17 @@ const BOOK_ALIASES: Record<string, string[]> = {
   "abilitySchool:pomsta": ["paladyna"],
   "abilitySchool:wielka_ksiega_grzybow": ["grzybomanty"],
 };
+
+/** Whether these words all stand in the name: the text may shorten it („Mech-Plecak” for „Projekt: Mech-Plecak”). */
+const isPartOf = (words: readonly string[], name: readonly string[]) =>
+  words.length > 0 &&
+  words.every((word) => name.some((other) => sameWord(word, other)));
+
+/** Whether the text quotes the ability by a part of its name („Turlanie” for „Turlanie się”). */
+const quotesPart = (entry: HandbookEntry, name: string): boolean =>
+  [...plainText(entry).matchAll(/[„"]([^„"”“]+)["”“]/gu)].some(([, quoted]) =>
+    isPartOf(wordsOf(quoted!), wordsOf(name)),
+  );
 
 const textWords = (entry: HandbookEntry) => wordsOf(plainText(entry));
 
@@ -112,6 +126,12 @@ const numberStated = (text: string, value: number) => {
   return new RegExp(`(^|[^0-9,])${shown}([^0-9]|$)`).test(text);
 };
 
+const VALUE_WORDS: Record<AbilityValue, RegExp> = {
+  damage: /obraże[nń]/i,
+  healing: /lecz|uzdrow|przywraca|przywróci/i,
+  shield: /osłon/i,
+};
+
 const opIssues = (op: unknown, text: string): string[] => {
   if (!isObject(op)) return ["op must be an object"];
   const resourceOk = (value: unknown) =>
@@ -148,7 +168,8 @@ const opIssues = (op: unknown, text: string): string[] => {
       const cooldown = op.cooldown as { every?: unknown; unit?: unknown };
       if (!isObject(cooldown) || typeof cooldown.every !== "number")
         return ["setCooldown: cooldown needs every/unit or null"];
-      return numberStated(text, cooldown.every)
+      return numberStated(text, cooldown.every) ||
+        (cooldown.every === 1 && /raz (?:na|w) /i.test(text))
         ? []
         : [`setCooldown: text never states ${cooldown.every}`];
     }
@@ -161,6 +182,13 @@ const opIssues = (op: unknown, text: string): string[] => {
       const value = op.op === "setRange" ? op.base : op.amount;
       if (typeof value !== "number") return [`${op.op}: needs a number`];
       if (!/zasięg/i.test(text)) return [`${op.op}: text never says "zasięg"`];
+      if (op.op === "addRange" && op.per !== undefined) {
+        const shape = scaleShapeIssue(op);
+        if (shape) return [`addRange: ${shape}`];
+        return scaleStated(text, op)
+          ? []
+          : ["addRange: text never states how it grows"];
+      }
       return numberStated(text, value)
         ? []
         : [`${op.op}: text never states ${value}`];
@@ -174,6 +202,23 @@ const opIssues = (op: unknown, text: string): string[] => {
       return typeof value === "number" && numberStated(text, value)
         ? []
         : [`setCastTime: text never states ${String(value)}`];
+    }
+    case "addValue":
+    case "setValue": {
+      const { value, formula } = op;
+      if (!(ABILITY_VALUES as readonly unknown[]).includes(value))
+        return [`${op.op}: unknown value ${String(value)}`];
+      if (
+        typeof formula !== "string" ||
+        !/^\d[\d+/dA-Z ]*$/.test(formula) ||
+        !new RegExp(
+          `(^|[^0-9d])${formula.replace(/[+/]/g, "\\$&")}(?![0-9d/])`,
+        ).test(text)
+      )
+        return [`${op.op}: text never states ${String(formula)}`];
+      return VALUE_WORDS[value as AbilityValue].test(text)
+        ? []
+        : [`${op.op}: text never speaks of ${String(value)}`];
     }
     default:
       return [`unknown op ${String(op.op)}`];
@@ -275,6 +320,19 @@ export const unlockGrantIssues = (
   if (!isObject(grant)) return undefined;
   const text = plainText(entry);
   const kind = grant.kind;
+  if (kind === "modifySchool" && grant.schoolId === undefined) {
+    const at = `modifySchool ${String(grant.books)}`;
+    if (grant.books !== "all" && grant.books !== "class")
+      return [`${at}: needs a schoolId, or books "all" or "class"`];
+    const issues = opsAndNoteIssues(grant, text).map(
+      (issue) => `${at}: ${issue}`,
+    );
+    if (!/zdolności/i.test(text))
+      issues.push(`${at}: text never speaks of abilities`);
+    if (grant.books === "class" && !/klasy/i.test(text))
+      issues.push(`${at}: text never names the character's class`);
+    return issues;
+  }
   if (
     kind === "schoolAccess" ||
     kind === "schoolCircle" ||
@@ -373,6 +431,13 @@ export const unlockGrantIssues = (
   }
   if (kind === "abilityChance") {
     const amount = grant.amount;
+    if (grant.abilityId !== undefined) {
+      const ability = byId.get(String(grant.abilityId));
+      if (ability?.kind !== "ability")
+        return [`abilityChance: unknown ability ${String(grant.abilityId)}`];
+      if (!namesAll(entry, ability.name))
+        return [`abilityChance: text does not name "${ability.name}"`];
+    }
     if (!Number.isInteger(amount) || (amount as number) <= 0)
       return ["abilityChance: amount must be positive"];
     return chanceClauseStates(text, amount as number)
@@ -420,6 +485,7 @@ export const unlockGrantIssues = (
     const ability = byId.get(String(grant.abilityId));
     if (!ability) return [`ability: unknown ${String(grant.abilityId)}`];
     return namesAll(entry, ability.name) ||
+      quotesPart(entry, ability.name) ||
       namesTalentTier(entry, ability, byId)
       ? []
       : [`ability ${ability.id}: text does not name "${ability.name}"`];
@@ -539,6 +605,62 @@ export const unlockCompletenessIssues = (
       issues.push(
         `${entry.id}: text speaks of book access but has no school grant and no unlockNotGrants reason`,
       );
+  }
+  return issues;
+};
+
+/** "Otrzymujesz zdolność „Astrologia”…", "Zyskuje zdolności rasowe „X” i „Y”". */
+const GIVES_ABILITY =
+  /(?:otrzymujesz|zyskujesz|(?<!nie )otrzymuje|zyskuje) (?:za darmo |dodatkowe |również )*(?:zdolnoś(?:ć|ci)|zawartą w niej zdolność)(?: (?:pasywną|rasowe|maga))*:? ?[„"]([^„"”“]+)["”“](?:,? (?:i|oraz) [„"]([^„"”“]+)["”“])?/giu;
+
+/**
+ * An entry that says it gives a named ability must have the grant, or a reason in `abilityNotGrants`. Without this
+ * check a path's ability is silently missing from the sheet.
+ */
+export const givenAbilityIssues = (
+  grantsById: Record<string, unknown>,
+  abilityNotGrants: Record<string, unknown>,
+  byId: Map<string, HandbookEntry>,
+): string[] => {
+  const issues: string[] = [];
+  const stated = new Set<string>();
+  for (const entry of byId.values()) {
+    if (!GRANT_ENTRY_KINDS.includes(entry.kind)) continue;
+    // Only rows of a race, class or path, and passives: an activated ability gives things for a while.
+    if (/aktywna/.test((entry as { activation?: string }).activation ?? ""))
+      continue;
+    const given = [
+      ...stripLinks(entry.text ?? "").matchAll(GIVES_ABILITY),
+    ].flatMap(([, ...names]) =>
+      names
+        .filter((name) => name !== undefined)
+        .map((name) => name.replace(/ \(pasywna\)$/, "")),
+    );
+    if (!given.length) continue;
+    stated.add(entry.id);
+    if (entry.id in abilityNotGrants) continue;
+    const granted = JSON.stringify(grantsById[entry.id] ?? []);
+    const names = [
+      ...granted.matchAll(
+        /"kind":"(?:ability|abilityOrPoints)","abilityId":"([^"]+)"/g,
+      ),
+    ].map(([, id]) => wordsOf(byId.get(id!)?.name ?? ""));
+    for (const name of given)
+      if (
+        !names.some(
+          (words) =>
+            sameName(wordsOf(name), words) || isPartOf(wordsOf(name), words),
+        )
+      )
+        issues.push(
+          `${entry.id}: text gives "${name}" but there is no ability grant and no abilityNotGrants reason`,
+        );
+  }
+  for (const [id, reason] of Object.entries(abilityNotGrants)) {
+    if (typeof reason !== "string" || !reason.trim())
+      issues.push(`abilityNotGrants ${id}: needs a reason`);
+    if (!stated.has(id))
+      issues.push(`abilityNotGrants ${id}: stale, the text gives no ability`);
   }
   return issues;
 };

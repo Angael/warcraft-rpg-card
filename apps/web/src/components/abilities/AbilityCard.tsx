@@ -15,7 +15,10 @@ import {
   AbilityTypeTags,
   renderRuleText,
 } from "@/components/abilities/KeywordText";
-import { LostNotice } from "@/components/abilities/LostNotice";
+import {
+  ClosedCircleNotice,
+  LostNotice,
+} from "@/components/abilities/LostNotice";
 import { ManualMark } from "@/components/abilities/ManualMark";
 import {
   QuestTracker,
@@ -455,6 +458,9 @@ export function AbilityCard({
         ) : null}
       </header>
       {derived?.lostBy ? <LostNotice sources={derived.lostBy} /> : null}
+      {derived?.closedCircle ? (
+        <ClosedCircleNotice circle={derived.closedCircle} />
+      ) : null}
 
       {prose || tables ? (
         <AbilityProse

@@ -100,6 +100,7 @@ const data: RaceFile = {
       name: "Walka zaczepna",
       page: 47,
       text: "istota otrzymuje zdolność „Heroiczny rzut” z księgi Oręża Wojownika. Pierwszy wykonany w ciągu godziny „Heroiczny rzut” nie pobiera kosztu w Punkcie Przygotowania.",
+      grants: [{ kind: "ability", abilityId: "ability:orez:heroiczny_rzut" }],
     },
     {
       id: "ability:centaury:stepowy_lupiezca",

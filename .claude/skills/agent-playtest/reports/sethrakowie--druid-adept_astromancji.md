@@ -23,7 +23,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 
 ## Uwagi
 
-### [open] „Moce niebios” nie dodają INT za zdolności druida
+### [fixed] „Moce niebios” nie dodają INT za zdolności druida
 
 - **Typ i waga:** błąd, wysoka
 - **Gdzie:** `pathOption:druid:adept_astromancji:1:moce_niebios`; Statystyki › INT
@@ -31,7 +31,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „Każda wykupiona zdolność aktywna z Ksiąg Druida zapewnia postaci 1 INT [maksymalnie 10 INT]” (s. 134)
 - **Jak odtworzyć:** nowa postać, kup Księżycowy Ogień, przeładuj, sprawdź INT.
 
-### [open] „Niebieski Gniew” nie zmienia obrażeń na kartach
+### [fixed] „Niebieski Gniew” nie zmienia obrażeń na kartach
 
 - **Typ i waga:** błąd, wysoka dla tego buildu
 - **Gdzie:** `ability:rownowaga:niebieski_gniew`; karty Księżycowego Ognia, Słonecznego Blasku i Spadających Gwiazd
@@ -39,7 +39,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „Księżycowy Ogień i Spadające Gwiazdy zadają dodatkowo 1d6 obrażeń. Słoneczny blask zadaje obrażenia zwiększone o 1d4” (s. 319)
 - **Jak odtworzyć:** 10 poziom, Strażnik Równowagi, kup Niebieski Gniew i Księżycowy Ogień.
 
-### [open] „Wywyższenie Konstelara” zostawia stare Życie i Energię
+### [fixed] „Wywyższenie Konstelara” zostawia stare Życie i Energię
 
 - **Typ i waga:** brak funkcji, wysoka od 21 poziomu
 - **Gdzie:** `ability:ksiega_kosmosu:wywyzszenie_konstelara`, przychodzi z „Objęciami Kosmosu”
@@ -47,7 +47,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „nie masz wartości Punktów Życia (…) 1/5 STA + 1/5 SPT + (poziom x (SPT + STA)) / 20 + 10 (mały) lub 12 (średni) lub 14 (duży)” (s. 441)
 - **Jak odtworzyć:** 21 poziom, wybierz Objęcia Kosmosu.
 
-### [open] Ścieżka nie daje „Astrologii”, a edytor zgłasza niespełnione wymaganie
+### [fixed] Ścieżka nie daje „Astrologii”, a edytor zgłasza niespełnione wymaganie
 
 - **Typ i waga:** błąd, średnia
 - **Gdzie:** `pathOption:druid:adept_astromancji:1:astromancja`, bez grantu `ability`
@@ -55,7 +55,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „Otrzymujesz zdolność »Astrologia«, nawet jeśli nie spełniasz wymagań” (s. 134)
 - **Jak odtworzyć:** nowa postać, karta Zdolności, potem Edytuj › Astrologia.
 
-### [open] „Światło poranka” nie obniża kosztu Filaru
+### [fixed] „Światło poranka” nie obniża kosztu Filaru
 
 - **Typ i waga:** błąd, średnia
 - **Gdzie:** `pathOption:druid:adept_astromancji:3:swiatlo_poranka`
@@ -63,7 +63,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „Koszt tej zdolności obniża się o 1” (s. 134)
 - **Jak odtworzyć:** 3 poziom, wybierz opcję, kup Filar.
 
-### [open] „Równowaga to życie” nie podnosi Koncentracji
+### [fixed] „Równowaga to życie” nie podnosi Koncentracji
 
 - **Typ i waga:** błąd, średnia
 - **Gdzie:** `ability:rownowaga:rownowaga_to_zycie`, bez grantu; Statystyki › Koncentracja
@@ -71,7 +71,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „Zwiększa szansę na sukces akcji »Koncentracja« o 10” (s. 318)
 - **Jak odtworzyć:** kup zdolność za 1 PU, porównaj Koncentrację.
 
-### [open] Karty czarów nie wiedzą, co zmieniły w nich ścieżka i talent
+### [fixed] Karty czarów nie wiedzą, co zmieniły w nich ścieżka i talent
 
 - **Typ i waga:** UX, średnia
 - **Gdzie:** Duch nieba, Migoczący na horyzoncie, Oczyszczające Wody, Leczące gwiazdy, Energia astralna
@@ -79,7 +79,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „tracą karę za użycie w zadaszonym miejscu, a bonusy za porę dnia podwajają się” (s. 134)
 - **Jak odtworzyć:** build z 11 poziomu, karta Zdolności.
 
-### [open] „Gwiazda północna” nie zmienia zasięgu
+### [fixed] „Gwiazda północna” nie zmienia zasięgu
 
 - **Typ i waga:** brak funkcji, średnia
 - **Gdzie:** `pathOption:druid:adept_astromancji:12:gwiazda_polnocna`
@@ -87,7 +87,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „zwiększa zasięg wszystkich zdolności z Księgi Równowagi druida oraz Mocy Tajemnych maga o 1/10 PER” (s. 134)
 - **Jak odtworzyć:** 12 poziom, karta Zdolności.
 
-### [open] „Reset” napełnia Gwiezdny Pył i Napięcie do pełna
+### [fixed] „Reset” napełnia Gwiezdny Pył i Napięcie do pełna
 
 - **Typ i waga:** UX, średnia
 - **Gdzie:** Zasoby › Reset i „Upływ czasu”, własne zasoby
@@ -95,7 +95,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „GP znika po 10 minutach bez walki” (s. 134); „Ładunki nie są przenoszone między walkami” (s. 35)
 - **Jak odtworzyć:** dodaj własny zasób z maksimum 7, zmień wartość, kliknij Reset.
 
-### [open] Zmiana talentu z 10 poziomu nie ostrzega o zdolnościach Kręgu III
+### [fixed] Zmiana talentu z 10 poziomu nie ostrzega o zdolnościach Kręgu III
 
 - **Typ i waga:** UX, niska
 - **Gdzie:** `talent:druid:10:druid_pazura` po Strażniku Równowagi
@@ -103,7 +103,7 @@ Build „Sali Astromantka” na 11 poziomie, zalecany podział cech druida (SPT 
 - **Źródło:** „Wykupienie zdolności z Kręgu III (…) zwykle wymaga dedykowanego talentu” (s. 248)
 - **Jak odtworzyć:** kup Niebieski Gniew, zmień talent, otwórz edytor.
 
-### [open] Koszt Omenu Przejrzystości wychodzi poza swoją kolumnę
+### [fixed] Koszt Omenu Przejrzystości wychodzi poza swoją kolumnę
 
 - **Typ i waga:** wygląd, niska
 - **Gdzie:** `ability:odnowienie:omen_przejrzystosci`, Zdolności, 1400 px

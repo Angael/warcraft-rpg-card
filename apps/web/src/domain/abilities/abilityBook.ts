@@ -96,6 +96,25 @@ export const maxCircleOf = (
   return circleIii ? 3 : (derived.schoolMaxCircle[schoolId] ?? 2);
 };
 
+/**
+ * Whether an ability stands in a circle its open book no longer reaches (the talent that opened Krąg III was changed).
+ * A book bought from without access is not judged: that was the player's own choice.
+ */
+export const isCircleClosed = (
+  { schoolId, circle }: Pick<HandbookAbility, "schoolId" | "circle">,
+  classId: string | undefined,
+  derived: Parameters<typeof maxCircleOf>[3] &
+    Parameters<typeof bookSchoolIds>[0]["derived"],
+): boolean => {
+  const book = bookSchoolIds({ classId, derived }).find(
+    (open) => open.schoolId === schoolId,
+  );
+  return Boolean(
+    book &&
+      (circle ?? 0) > maxCircleOf(book.schoolId, book.own, classId, derived),
+  );
+};
+
 /** Capture the sheet state needed to price offers and evaluate purchase warnings. */
 export const abilityBookInputOf = (
   character: Character,

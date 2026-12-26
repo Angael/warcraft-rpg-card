@@ -113,6 +113,9 @@ const data: SchoolFile = {
       text: "Przepełnia Cię harmonia płynąca ze świata. Zwiększa szansę na sukces akcji „Koncentracja” o 10.",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        { kind: "skillChance", skillId: "skill:koncentracja", amount: 10 },
+      ],
     },
     {
       id: "ability:rownowaga:perfekcjonizm",
@@ -260,6 +263,23 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 2,
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:rownowaga:ksiezycowy_ogien",
+          ops: [{ op: "addValue", value: "damage", formula: "1d6" }],
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:rownowaga:spadajace_gwiazdy",
+          ops: [{ op: "addValue", value: "damage", formula: "1d6" }],
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:rownowaga:sloneczny_blask",
+          ops: [{ op: "addValue", value: "damage", formula: "1d4" }],
+        },
+      ],
     },
     {
       id: "ability:rownowaga:znak_ksiezyca",

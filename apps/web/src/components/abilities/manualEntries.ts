@@ -206,6 +206,9 @@ const CHARGES: readonly string[] = [
 ];
 
 const SHEET_NUMBERS: readonly string[] = [
+  "pathOption:lotr:bukanier:1:zycie_portowe",
+  "pathOption:druid:mieszkaniec_moczarow:1:bagienne_zycie",
+  "pathOption:szaman:bagienny_pustelnik:1:bagienne_zycie",
   "ability:krasnoludy:pragnienie_odkryc",
   "ability:mogu:dziedzictwo_tytanow",
   "ability:tolvir:kraina_stworcow",
@@ -228,7 +231,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni",
   "pathOption:kaplan:straznik_umarlych:12:tozsamy_efekt",
   "pathOption:mnich:droga_niebian:1:niebianskie_style",
-  "pathOption:mnich:droga_niebian:9:wojownik_zlotego_lotosu",
   "pathOption:mnich:droga_ziol:19:kolekcjoner_panaceum",
   "pathOption:mnich:droga_pokoju:18:rozwijajaca_sztuka",
   "pathOption:druid:nauki_cenariusa:3:bliskosc_natury",
@@ -238,7 +240,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:13:twarde_prawo_ale_prawo",
   "pathOption:mag:mag_dalaranu:1:autorytet_kirin_tor",
   "pathOption:mag:mag_dalaranu:1:ksiega_zaklec",
-  "pathOption:mag:alchemik:21:iskra_oswiecenia",
   "pathOption:majster:inzynieria_draenei:7:kunszt_exodaru",
   "pathOption:majster:inzynieria_draenei:12:madrosc_wygnanych",
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza",
@@ -247,7 +248,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "ability:ziemia:sila_z_ziemi",
   "ability:zakazana_ksiega_nekromancji:filakterium",
   "ability:ksiega_magii_chaosu:wola_lamiaca_przeznaczenie",
-  "ability:ksiega_kosmosu:wywyzszenie_konstelara",
   "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik",
   "talent:druid:15:oczy_ziemi",
   "talent:szaman:25:wybraniec_wladcy_zywiolow",
@@ -268,12 +268,20 @@ const SHEET_NUMBERS: readonly string[] = [
 
 /** Entries of the lists above that the app counts in part: what is left for the player. */
 const PARTS: Readonly<Record<string, string>> = {
+  "ability:smoczy_sluzebnicy:dziedzictwo_porzadku":
+    "Pierwsze Szaleństwo w ciągu dnia",
+  "pathOption:czarnoksieznik:nekrolita:17:pomor": "Energia po śmierci celu",
+  "pathOption:szaman:mowca_duchow:8:rytualista": "Pula Rytualna",
+  "ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej":
+    "Kosmiczna Moc i obrażenia od Mocy Tajemnej",
+  "pathOption:lotr:bukanier:1:zycie_portowe":
+    "STA i Współczynnik Doświadczenia za księgi",
   "ability:czarna_ksiega_smierci:runy_smierci":
     "Moc Runiczna po śmierci istoty",
   "ability:eteryczni:cialo_z_energii": "SPT bez zasobu Energii",
   "ability:murloki:dlugim_marszem_zycie_jest": "Rozmiar i Szarża Grabieżcy",
   "pathOption:wojownik:zolnierz_upadlych:19:odrzucenie_smiertelnosci":
-    "Zdolności i bonus rasowy",
+    "Utrata bonusu rasowego",
   "pathOption:lotr:komandos:17:pelna_skutecznosc_w_walce_w_zwarciu":
     "Obrażenia",
   "pathOption:lotr:przedsiebiorca:1:przyszlosciowe_umiejetnosci":
@@ -283,7 +291,6 @@ const PARTS: Readonly<Record<string, string>> = {
   "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:zlotousty":
     "PU na Księgę Paktów",
   "pathOption:majster:inzynieria_draenei:7:kunszt_exodaru": "Obrażenia broni",
-  "pathOption:mag:alchemik:21:iskra_oswiecenia": "INT za zdolności spoza ksiąg",
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza": "Dar tytana",
   "ability:swiatlo:nauki_milosierdzia": "Kara do obrażeń",
   "ability:ziemia:sila_z_ziemi": "STA przy jedynym Mistrzostwie",
@@ -311,12 +318,13 @@ const PARTS: Readonly<Record<string, string>> = {
     "Przywrócone Życie",
   "pathOption:lowca:wybraniec_dzikich_ostepow:6:blogoslawienstwo_bogini":
     "STA i SPT za tkaninę",
-  "pathOption:mnich:droga_niebian:9:wojownik_zlotego_lotosu":
-    "CHA za zdolności Paladyna",
 };
 
 /** Entries that need words of their own. */
 const WORDED: Readonly<Record<string, ManualEntry>> = {
+  "ability:ksiega_kosmosu:wywyzszenie_konstelara": {
+    hint: "Obrażenia odejmuj od Energii. Efekt, który przywraca Życie, daje połowę tej wartości jako Energię (minimum 1). Dodaj ją na pasku.",
+  },
   "pathOption:wojownik:gladiator:7:specjalizacja_tarcze": {
     hint: "Karta nie liczy szansy na blok i nie wie, kiedy używasz tarczy. Do bloku dolicz 5, do Pancerza 1.",
   },

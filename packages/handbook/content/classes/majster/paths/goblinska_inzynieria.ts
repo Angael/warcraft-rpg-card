@@ -242,6 +242,18 @@ const data: PathFile = {
                 has: "talent:majster:10:specjalizacja_rozbiorka",
               },
             },
+            {
+              kind: "abilityChance",
+              abilityId: "ability:rozbiorka:ladunek_improwizowany",
+              amount: 10,
+              when: { has: "talent:majster:10:specjalizacja_rozbiorka" },
+            },
+            {
+              kind: "abilityChance",
+              abilityId: "ability:rozbiorka:ladunek_improwizowany",
+              amount: 10,
+              when: { has: "talent:majster:10:specjalizacja_rozbiorka" },
+            },
           ],
         },
         {

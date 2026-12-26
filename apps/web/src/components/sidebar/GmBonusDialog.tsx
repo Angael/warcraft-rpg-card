@@ -9,7 +9,15 @@ import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
 import type { CustomResource } from "@/types/schemas/resources";
-import { Button, Group, IconButton, Stack, Text, TextInput } from "@/ui";
+import {
+  Button,
+  Checkbox,
+  Group,
+  IconButton,
+  Stack,
+  Text,
+  TextInput,
+} from "@/ui";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import classes from "./GmBonusDialog.module.css";
@@ -91,7 +99,9 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const rows = RESOURCES.flatMap((resource) => {
     const rules = fromRules[resource];
     const total = result[resource];
-    return rules && total
+    return rules &&
+      total &&
+      !(resource === "health" && result.health.replacedBy)
       ? [{ resource, rulesMax: rules.max, max: total.max }]
       : [];
   });
@@ -152,11 +162,11 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
           Ładunki i liczniki, których aplikacja nie zna, np. „Determinacja”.
           Zmieniasz je samodzielnie na pasku.
         </Text>
-        {custom.map(({ id, name, max, ...appearance }, index) => (
+        {custom.map(({ id, name, max, startsEmpty, icon, color }, index) => (
           <div key={id} className={classes.custom}>
             <ResourceAppearancePicker
               index={index}
-              value={appearance}
+              value={{ icon, color }}
               onChange={(change) => editCustom(id, change)}
             />
             <TextInput
@@ -185,6 +195,16 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
             >
               <Trash2 size={16} />
             </IconButton>
+            <Checkbox
+              className={classes.startsEmpty}
+              label="Zbierany w walce, na początku 0"
+              checked={Boolean(startsEmpty)}
+              onChange={(event) =>
+                editCustom(id, {
+                  startsEmpty: event.target.checked || undefined,
+                })
+              }
+            />
           </div>
         ))}
         <Button

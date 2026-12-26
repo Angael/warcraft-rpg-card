@@ -54,6 +54,14 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:czarna_ksiega_smierci",
             },
+            {
+              kind: "ability",
+              abilityId: "ability:czarna_ksiega_smierci:moc_runiczna",
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:czarna_ksiega_smierci:krwawy_pakt",
+            },
           ],
         },
         {
@@ -229,6 +237,11 @@ const data: PathFile = {
               amount: 3,
               per: { of: "madness", every: 10 },
             },
+            {
+              kind: "ability",
+              abilityId: "ability:nieumarli:wola_nieumarlego",
+            },
+            { kind: "ability", abilityId: "ability:nieumarli:przegnily_umysl" },
           ],
         },
         {
@@ -270,6 +283,11 @@ const data: PathFile = {
               kind: "characteristic",
               stat: "SPT",
               amount: 4,
+            },
+            {
+              kind: "modifySchool",
+              books: "all",
+              ops: [{ op: "addCost", resource: "health", amount: -1 }],
             },
           ],
         },

@@ -116,6 +116,7 @@ export interface MetaFile {
   grantOrder?: string[];
   notGrants?: HandbookGrants["notGrants"];
   unlockNotGrants?: HandbookGrants["unlockNotGrants"];
+  abilityNotGrants?: HandbookGrants["abilityNotGrants"];
 }
 
 export type ContentData =

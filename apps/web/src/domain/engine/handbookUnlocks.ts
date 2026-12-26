@@ -9,6 +9,8 @@
  */
 import {
   ABILITY_TEXT_INDEX,
+  ABILITY_VALUES,
+  ABILITY_VALUE_LABELS,
   type AbilityMechanics,
   type AbilityMechanicsOp,
   type AbilityPointsGrant,
@@ -16,6 +18,7 @@ import {
   type ModifyAbilityGrant,
   type ModifySchoolGrant,
 } from "@wrpg/handbook";
+import { changedFormula } from "./abilityFormula";
 import type { ReachedGrant } from "./handbookGrants";
 
 const ABILITY_INDEX = ENGINE_ABILITY_INDEX;
@@ -75,6 +78,8 @@ export interface HandbookUnlocks {
   lostAbilities: Record<string, string[]>;
   abilityPointPools: AbilityPointPool[];
   abilityChances: SourcePart[];
+  /** Chance bonuses of one ability: its id → parts. */
+  ownChances: Record<string, SourcePart[]>;
   /** Books the character can use beyond losses: handbook book id → access. */
   schoolAccess: Record<string, SchoolAccess>;
   /** Books lost and not given back: handbook book id → the losing sources. */
@@ -121,6 +126,7 @@ export const collectUnlocks = (
     lostAbilities: {},
     abilityPointPools: [],
     abilityChances: [],
+    ownChances: {},
     schoolAccess: {},
     schoolLosses: {},
     refundedSchools: {},
@@ -149,7 +155,10 @@ export const collectUnlocks = (
         pushUnique(listAt(result.lostAbilities, grant.abilityId), sourceId);
         break;
       case "abilityChance":
-        result.abilityChances.push({ sourceId, amount: grant.amount });
+        (grant.abilityId
+          ? listAt(result.ownChances, grant.abilityId)
+          : result.abilityChances
+        ).push({ sourceId, amount: grant.amount });
         break;
       case "ability": {
         delete result.lostAbilities[grant.abilityId];
@@ -274,6 +283,9 @@ const applyOp = (
     case "setCastTime":
       mechanics.castTime = { ...op.castTime };
       return true;
+    case "addValue":
+    case "setValue":
+      return true; // changedValues()
   }
 };
 
@@ -294,7 +306,80 @@ export const handbookSchoolOf = (
   return undefined;
 };
 
+/** A formula of an ability after the modifications, under the label the handbook prints it with. */
+export interface ChangedValue {
+  label: string;
+  value: string;
+  was: string;
+  sourceIds: string[];
+}
+
+/** Applies the damage, healing and shield ops; one that finds no formula it can read is reported. */
+const changedValues = (
+  handbookId: string,
+  parts: readonly AbilityModification[],
+): ChangedValue[] => {
+  const fields = ABILITY_TEXT_INDEX.abilities[handbookId]?.fields ?? {};
+  return ABILITY_VALUES.flatMap((name): ChangedValue[] => {
+    const label = ABILITY_VALUE_LABELS[name].find((key) => fields[key]);
+    const was = label ? fields[label] : undefined;
+    let value = was;
+    const sourceIds: string[] = [];
+    for (const kind of ["setValue", "addValue"] as const)
+      for (const part of parts)
+        for (const op of part.ops) {
+          if (op.op !== kind || op.value !== name) continue;
+          const next = value && changedFormula(value, op.op, op.formula);
+          if (!next) {
+            part.unapplied.push(op);
+            continue;
+          }
+          value = next;
+          pushUnique(sourceIds, part.sourceId);
+        }
+    return label && was && value && sourceIds.length
+      ? [{ label, value, was, sourceIds }]
+      : [];
+  });
+};
+
+/** What a book-wide op needs the ability to print; "dotyk" and "na siebie" have no distance to change. */
+const OP_FIELD: Partial<Record<AbilityMechanicsOp["op"], string>> = {
+  setCost: "Koszt",
+  addCost: "Koszt",
+  convertCost: "Koszt",
+  addRange: "Zasięg",
+};
+
+/** Whether an op meant for many abilities means this one. */
+const concerns = (
+  op: AbilityMechanicsOp,
+  handbookId: string,
+  base: AbilityMechanics | undefined,
+  /** Resources other changes bring into the cost. */
+  brought: ReadonlySet<string>,
+): boolean => {
+  const fields = ABILITY_TEXT_INDEX.abilities[handbookId]?.fields ?? {};
+  // An unread cost is still reported.
+  if (OP_FIELD[op.op] === "Koszt" && !base?.cost) return Boolean(fields.Koszt);
+  // Cheaper Energia is nothing to an ability that costs none.
+  if (op.op === "addCost")
+    return (
+      brought.has(op.resource) ||
+      base!.cost!.some(({ resource }) => resource === op.resource)
+    );
+  if (OP_FIELD[op.op] === "Koszt") return true;
+  if (op.op === "addValue" || op.op === "setValue")
+    return ABILITY_VALUE_LABELS[op.value].some((label) => fields[label]);
+  const field = OP_FIELD[op.op];
+  if (!field) return true;
+  const text = fields[field];
+  return Boolean(text && (field !== "Zasięg" || /\d/.test(text)));
+};
+
 export interface EffectiveAbility {
+  /** Damage, healing or shield formulas a modification changed. */
+  values?: ChangedValue[];
   /** Effective mechanics, or undefined when neither the handbook nor a modification gives any. */
   mechanics?: AbilityMechanics;
   /** Handbook mechanics before any modification (to show what changed). */
@@ -315,15 +400,39 @@ export const effectiveAbility = (
   handbookId: string,
   modifications: readonly ReachedModification[] = [],
   book = handbookSchoolOf(handbookId),
+  classId?: string,
 ): EffectiveAbility => {
   const base = baseMechanicsOf(handbookId);
   const mechanics: AbilityMechanics = structuredClone(base ?? {});
-  const parts: AbilityModification[] = modifications
-    .filter(({ grant }) =>
-      grant.kind === "modifyAbility"
-        ? grant.abilityId === handbookId
-        : grant.schoolId === book,
-    )
+  const reaching = modifications.filter(({ grant }) => {
+    if (grant.kind === "modifyAbility") return grant.abilityId === handbookId;
+    if (!book) return false;
+    if (grant.books === "all") return true;
+    return grant.books === "class"
+      ? classId !== undefined &&
+          ABILITY_TEXT_INDEX.schools[book]?.classId === classId
+      : grant.schoolId === book;
+  });
+  const brought = new Set(
+    reaching.flatMap(({ grant }) =>
+      (grant.ops ?? []).flatMap((op) =>
+        op.op === "convertCost"
+          ? [op.to]
+          : op.op === "setCost"
+            ? [op.resource]
+            : [],
+      ),
+    ),
+  );
+  const parts: AbilityModification[] = reaching
+    .flatMap((part) => {
+      const { grant } = part;
+      if (grant.kind === "modifyAbility" || !grant.ops) return [part];
+      const ops = grant.ops.filter((op) =>
+        concerns(op, handbookId, base, brought),
+      );
+      return ops.length ? [{ ...part, grant: { ...grant, ops } }] : [];
+    })
     .map(({ sourceId, ruleId, grant }) => ({
       sourceId,
       ruleId,
@@ -348,6 +457,7 @@ export const effectiveAbility = (
       }
     }
   }
+  const values = changedValues(handbookId, parts);
   const name = [...parts].reverse().find((part) => part.rename)?.rename;
   const text = [...parts].reverse().find((part) => part.text)?.text;
   return {
@@ -355,6 +465,7 @@ export const effectiveAbility = (
     ...(base ? { baseMechanics: base } : {}),
     ...(name ? { name } : {}),
     ...(text ? { text } : {}),
+    ...(values.length ? { values } : {}),
     modifications: parts,
   };
 };

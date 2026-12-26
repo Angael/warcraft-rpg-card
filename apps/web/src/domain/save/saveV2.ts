@@ -502,10 +502,13 @@ export const fillDerivedFields = (character: Character): Character => {
   const resources = {
     ...ownResources,
     health: {
-      current: normalizeHealthCurrentValue(
-        character.resources.health.current,
-        healthMax,
-      ),
+      // Without Życie (Konstelar) the last value waits untouched.
+      current: healthMax
+        ? normalizeHealthCurrentValue(
+            character.resources.health.current,
+            healthMax,
+          )
+        : character.resources.health.current,
       max: healthMax,
     },
     // A pool the character has just got starts at rest: Energia full, Gniew at 0.

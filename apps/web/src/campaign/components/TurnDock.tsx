@@ -113,7 +113,8 @@ function QueueRow({
   onOpen: () => void;
 }) {
   // Players get a creature's health only for an ally; of the others, its condition.
-  const health = character ? combatResources(character)[0] : participant.health;
+  const vital = character && combatResources(character)[0];
+  const health = vital ?? participant.health;
   const share = health
     ? Math.min(1, Math.max(0, health.current / Math.max(1, health.max)))
     : 0;
@@ -143,7 +144,7 @@ function QueueRow({
           <span
             className={s.healthBar}
             role="meter"
-            aria-label={`${HEALTH.label}: ${name}`}
+            aria-label={`${vital?.label ?? HEALTH.label}: ${name}`}
             aria-valuenow={health.current}
             aria-valuemin={Math.min(0, health.current)}
             aria-valuemax={health.max}

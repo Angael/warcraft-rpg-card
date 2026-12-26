@@ -105,6 +105,16 @@ const data: PathFile = {
           text: "Kapłan zyskuje zdolność „Studnia Dusz”.\n\nJeśli zmarły jest traktowany z szacunkiem (Kapłan dba o jego spoczynek, jego motywacje są dyktowane spokojem zmarłego), a dusza nie jest wroga Kapłanowi, zyskuje on +30 bonusu do rzutu na Umiejętności Magiczne potrzebne do przywoływania ducha, a limit jednej próby przywołania duszy na dzień zostaje zamieniony na okres 10 minut.",
           classPathId: "classPath:kaplan:straznik_umarlych",
           level: 3,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:zakazana_ksiega_nekromancji:studnia_dusz",
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:zakazana_ksiega_nekromancji:studnia_dusz",
+            },
+          ],
         },
         {
           id: "pathOption:kaplan:straznik_umarlych:3:2_str_2_spt_3_sta",

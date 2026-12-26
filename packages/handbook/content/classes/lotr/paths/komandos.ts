@@ -201,6 +201,12 @@ const data: PathFile = {
           text: "otrzymujesz zdolność maga „Błysk”. Jeśli już wykupiłeś zdolność „Błysk”, użycie jej będzie sprawiało, że otrzymasz do początku swojej następnej tury 10% szansy na blok, a twój kolejny [[strzał podstawowy|keyword:strzal_podstawowy]] będzie niemożliwy do zablokowania czy uniknięcia.",
           classPathId: "classPath:lotr:komandos",
           level: 13,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:ksiega_mocy_tajemnych:blysk",
+            },
+          ],
         },
         {
           id: "pathOption:lotr:komandos:13:tajemny_celownik",

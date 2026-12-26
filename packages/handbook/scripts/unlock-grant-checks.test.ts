@@ -636,3 +636,39 @@ test("ability-or-points accepts a refund for an ability the character already ha
     /condition/,
   );
 });
+
+test("a row that gives a named ability needs its grant or a reason", () => {
+  const gives = option("otrzymujesz zdolność „Orzeźwienie”.");
+  const given = {
+    kind: "ability",
+    abilityId: "ability:odnowienie:orzezwienie",
+  };
+  assert.match(check(gives, []).join("\n"), /text gives "Orzeźwienie"/);
+  assert.deepEqual(check(gives, [given]), []);
+  const explained = (reasons: Record<string, string>, entry = gives) =>
+    grantIssues(
+      {
+        grants: {},
+        notGrants: {},
+        unlockNotGrants: {},
+        abilityNotGrants: reasons,
+      },
+      new Map([...BOOKS, entry].map((e) => [e.id, e])),
+    );
+  assert.deepEqual(explained({ "pathOption:x": "only as a Lich" }), []);
+  assert.match(
+    explained({ "pathOption:x": "x" }, option("nic nie daje")).join("\n"),
+    /stale/,
+  );
+});
+
+test("a changed damage must be stated in the text", () => {
+  const more = option("„Orzeźwienie” zadaje dodatkowo 1d6 obrażeń.");
+  const op = (formula: string) => ({
+    kind: "modifyAbility",
+    abilityId: "ability:odnowienie:orzezwienie",
+    ops: [{ op: "addValue", value: "damage", formula }],
+  });
+  assert.deepEqual(check(more, [op("1d6")]), []);
+  assert.match(check(more, [op("1d8")]).join("\n"), /never states 1d8/);
+});

@@ -81,6 +81,10 @@ const data: PathFile = {
               skillId: "skill:odgrywanie_wystepy",
               rank: 2,
             },
+            {
+              kind: "ability",
+              abilityId: "ability:wladza_nad_zwierzetami:trik",
+            },
           ],
         },
       ],
@@ -114,6 +118,12 @@ const data: PathFile = {
           text: 'otrzymujesz zdolność "Zaprzestanie Walki". Możesz dopłacić 1 [[Kondycji|keyword:kondycja]], by szansa tej zdolności liczyła się z "Akrobatyki" zamiast "Uniku", nie była blokowana przez istoty duże lub mniejsze, oraz wyprowadzała w cele po drodze [[ataki podstawowe|keyword:atak_podstawowy]] bez broni (1+1/20 STR).',
           classPathId: "classPath:lowca:treser_cyrkowy",
           level: 3,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:przetrwanie:zaprzestanie_walki",
+            },
+          ],
         },
         {
           id: "pathOption:lowca:treser_cyrkowy:1:trampolina",

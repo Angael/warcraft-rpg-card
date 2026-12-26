@@ -520,6 +520,25 @@ const data: PathFile = {
               amount: 0,
               per: { of: "basicSkillsAt5", every: 1, max: 10 },
             },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 0,
+              per: {
+                of: "knownAbilities",
+                every: 1,
+                max: 15,
+                abilities: {
+                  exceptSchoolIds: [
+                    "abilitySchool:ksiega_mocy_tajemnych",
+                    "abilitySchool:ksiega_mrozu",
+                    "abilitySchool:ksiega_ognia",
+                    "abilitySchool:magia_uniwersalna",
+                    "abilitySchool:ksiega_tajemnic_alchemicznych",
+                  ],
+                },
+              },
+            },
           ],
         },
         {

@@ -83,6 +83,9 @@ const data: PathFile = {
           text: "otrzymujesz zdolność „Medytacja”, nawet jeśli nie spełniasz warunków. Sojusznicy mnicha również mogą korzystać z efektu zdolności „Medytacja”, poświęcając wraz z nim czas, kosztem jednego dowolnego zioła, lecz bez kosztu Punktów Przygotowania.",
           classPathId: "classPath:mnich:droga_ziol",
           level: 1,
+          grants: [
+            { kind: "ability", abilityId: "ability:tkanie_mgiel:medytacja" },
+          ],
         },
         {
           id: "pathOption:mnich:droga_ziol:1:dobrze_nawodniony",

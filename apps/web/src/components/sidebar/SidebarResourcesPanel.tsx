@@ -16,6 +16,7 @@ import {
   resourceVisual,
 } from "@/components/shared/resourceVisuals";
 import { classResourcePools, customPools } from "@/domain/character/extraPools";
+import { hasHealth, restedHealth } from "@/domain/character/vital";
 import { restingPools } from "@/domain/engine/pools";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
@@ -247,7 +248,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const deathThreshold = Math.floor(10 + health.max / 2);
 
   const handleResourcesReset = () => {
-    updateResource("health", { current: health.max });
+    updateResource("health", restedHealth({ health }));
     const { custom, ...known } = restingPools(character.resources);
     for (const key of ["energy", "rage", "triumph", "runicPower"] as const) {
       const pool = known[key];
@@ -307,21 +308,23 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           </Button>
         </Group>
 
-        <SidebarResourceSlider
-          label="Zdrowie"
-          tooltip={GAME_TOOLTIPS.zycie}
-          maximum={maxBreakdown(derived, "health")}
-          pool="health"
-          value={health.current}
-          max={health.max}
-          resource="health"
-          added={added("health")}
-          onChange={(value) => {
-            onManual("health", value - health.current);
-            updateResource("health", { current: value });
-          }}
-        />
-        {health.current <= 0 ? (
+        {hasHealth({ health }) ? (
+          <SidebarResourceSlider
+            label="Zdrowie"
+            tooltip={GAME_TOOLTIPS.zycie}
+            maximum={maxBreakdown(derived, "health")}
+            pool="health"
+            value={health.current}
+            max={health.max}
+            resource="health"
+            added={added("health")}
+            onChange={(value) => {
+              onManual("health", value - health.current);
+              updateResource("health", { current: value });
+            }}
+          />
+        ) : null}
+        {hasHealth({ health }) && health.current <= 0 ? (
           <PointsRow
             label="Ujemne Zdrowie"
             description={`Próg śmierci: −${deathThreshold}`}

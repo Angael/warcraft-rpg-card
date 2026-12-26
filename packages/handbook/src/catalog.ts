@@ -41,6 +41,7 @@ export function buildGrantsIndex({
     ),
     notGrants: meta?.notGrants ?? {},
     unlockNotGrants: meta?.unlockNotGrants ?? {},
+    abilityNotGrants: meta?.abilityNotGrants ?? {},
   };
 }
 

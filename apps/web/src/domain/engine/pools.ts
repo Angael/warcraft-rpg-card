@@ -7,13 +7,14 @@
  * Checked (2026-12-22): every handbook text that gives a resource named Energia or Gniew.
  */
 import { calculateMaxEnergy } from "@/lib/calculations";
-import type { Characteristic } from "@/types/enums";
+import type { Characteristic, Size } from "@/types/enums";
 import type { Resource, Resources } from "@/types/schemas";
 import { HARPOON_ID, RAGE_ID } from "@wrpg/campaign";
 
 interface PoolValues {
   stat: (stat: Characteristic) => number;
   level: number;
+  size: Size;
   /** Maximum of Energia, bonuses included; 0 without it. */
   energyMax: number;
 }
@@ -25,6 +26,8 @@ export interface PoolRule {
   formula?: string;
   /** Unfloored; derive floors base + bonuses once. */
   base: (values: PoolValues) => number;
+  /** The character has no Życie: hits and healing go to this pool. */
+  replacesHealth?: true;
 }
 
 const levelEnergy = (
@@ -40,6 +43,20 @@ const levelEnergy = (
 
 const CLASS_ENERGY: PoolRule = {
   base: ({ stat, level }) => calculateMaxEnergy(stat("SPT"), level),
+};
+
+const SIZE_LIFE: Record<Size, number> = { Mały: 10, Średni: 12, Duży: 14 };
+
+/** "nie masz wartości Punktów Życia (…) Zyskujesz nowy wzór na Energię": whoever reaches the ability, of any class. */
+const ENERGY_BODY: PoolRule = {
+  entryId: "ability:ksiega_kosmosu:wywyzszenie_konstelara",
+  formula:
+    "1/5 STA + 1/5 SPT + (poziom x (SPT + STA)) / 20 + 10 (mały) lub 12 (średni) lub 14 (duży)",
+  base: ({ stat, level, size }) =>
+    (stat("STA") + stat("SPT")) / 5 +
+    (level * (stat("SPT") + stat("STA"))) / 20 +
+    SIZE_LIFE[size],
+  replacesHealth: true,
 };
 
 const RAGE = {
@@ -100,7 +117,11 @@ const RAGE_BESIDE_ENERGY: readonly PoolRule[] = [
   },
 ];
 
-export const POOL_RULES = [...WARRIOR_ENERGY, ...RAGE_BESIDE_ENERGY];
+export const POOL_RULES = [
+  ENERGY_BODY,
+  ...WARRIOR_ENERGY,
+  ...RAGE_BESIDE_ENERGY,
+];
 
 /** The pools a character has; one it lacks is absent. */
 export const poolRules = (
@@ -109,9 +130,13 @@ export const poolRules = (
 ): { energy?: PoolRule; rage?: PoolRule } => {
   const owned = (rules: readonly PoolRule[]) =>
     rules.find(({ entryId }) => entryId && owns(entryId));
+  const body = owned([ENERGY_BODY]);
   return classId === "class:wojownik" && owns(RAGE_ID)
-    ? { energy: owned(WARRIOR_ENERGY), rage: { ...RAGE, ...CLASS_ENERGY } }
-    : { energy: CLASS_ENERGY, rage: owned(RAGE_BESIDE_ENERGY) };
+    ? {
+        energy: body ?? owned(WARRIOR_ENERGY),
+        rage: { ...RAGE, ...CLASS_ENERGY },
+      }
+    : { energy: body ?? CLASS_ENERGY, rage: owned(RAGE_BESIDE_ENERGY) };
 };
 
 const full = <T extends Resource>(pool: T): T => ({
@@ -124,7 +149,8 @@ type RestingPools = Pick<
   "energy" | "rage" | "triumph" | "runicPower" | "custom"
 >;
 
-/** "Bazowo twoja Energia jest pełna", "Poza walką Gniew zawsze wynosi 0"; the rest is full too. */
+/** "Bazowo twoja Energia jest pełna", "Poza walką Gniew zawsze wynosi 0"; the rest is full too, but for the player's own charges that are
+ * gathered in a fight. */
 export const restingPools = ({
   energy,
   rage,
@@ -136,5 +162,7 @@ export const restingPools = ({
   ...(rage ? { rage: { ...rage, current: 0 } } : {}),
   ...(triumph ? { triumph: full(triumph) } : {}),
   ...(runicPower ? { runicPower: full(runicPower) } : {}),
-  custom: custom.map(full),
+  custom: custom.map((pool) =>
+    pool.startsEmpty ? { ...pool, current: 0 } : full(pool),
+  ),
 });

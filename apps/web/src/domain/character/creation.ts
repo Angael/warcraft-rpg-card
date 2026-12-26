@@ -14,6 +14,7 @@ import {
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { classFreeBasicPu } from "@/domain/character/creationOptions";
 import { createGear } from "@/domain/character/gear";
+import { restedHealth } from "@/domain/character/vital";
 import { handbookChoiceOptions } from "@/domain/engine/handbookGrants";
 import { restingPools } from "@/domain/engine/pools";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
@@ -93,12 +94,12 @@ export const classCreationLabels = (
 /** A new character starts rested: full health and stamina, class pools as they are between fights. */
 export const readyToPlay = (character: Character): Character => {
   const derived = refreshDerivedFields(character);
-  const { health, stamina } = derived.resources;
+  const { stamina } = derived.resources;
   return refreshDerivedFields({
     ...derived,
     resources: {
       ...derived.resources,
-      health: { ...health, current: health.max },
+      health: restedHealth(derived.resources),
       ...restingPools(derived.resources),
       stamina: { ...stamina, current: stamina.max },
     },

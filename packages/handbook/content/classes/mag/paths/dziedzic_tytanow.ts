@@ -150,6 +150,16 @@ const data: PathFile = {
           text: "zwiększa zasięg wszystkich twoich zdolności o 4. Zwiększa obrażenia wszystkich twoich zdolności o 1.",
           classPathId: "classPath:mag:dziedzic_tytanow",
           level: 16,
+          grants: [
+            {
+              kind: "modifySchool",
+              books: "all",
+              ops: [
+                { op: "addRange", amount: 4 },
+                { op: "addValue", value: "damage", formula: "1" },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -191,6 +201,10 @@ const data: PathFile = {
               kind: "abilityPoints",
               amount: 5,
               schoolIds: ["abilitySchool:ksiega_kosmosu"],
+            },
+            {
+              kind: "ability",
+              abilityId: "ability:ksiega_kosmosu:wywyzszenie_konstelara",
             },
           ],
         },

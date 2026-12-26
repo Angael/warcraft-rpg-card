@@ -461,6 +461,16 @@ const data: ClassFile = {
           classId: "class:lotr",
           level: 25,
           activation: "pasywna",
+          grants: [
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:mistrzostwo_cieni:znikniecie",
+              ops: [
+                { op: "setCost", resource: "energy", amount: 4 },
+                { op: "setCastTime", castTime: { free: true } },
+              ],
+            },
+          ],
         },
         {
           id: "talent:lotr:25:brudne_sztuczki",

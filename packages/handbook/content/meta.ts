@@ -5661,6 +5661,16 @@ const data: MetaFile = {
       mentions: ["skill:mistycyzm (2)", "skill:wyczucie_aury (3)"],
     },
   },
+  abilityNotGrants: {
+    "pathOption:druid:kaznodzieja_xaviusa:4:nieczysty_dotyk":
+      "The handbook has no ability called „Dotyk Natury”.",
+    "pathOption:mag:alchemik:12:zielarz_doskonaly":
+      "The handbook has no ability called „Ekspert Herbalizmu”.",
+    "pathOption:czarnoksieznik:nekrolita:13:spaczone_fragmenty_nekromanta_legionu":
+      "Only once the character becomes a Lich, which the sheet does not know.",
+    "ability:zakazana_ksiega_nekromancji:filakterium":
+      "Only a Lich who goes on as a Mage of level 6 gets it.",
+  },
   unlockNotGrants: {
     "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16:bezpiecznie_kroczacy_w_mrok":
       "Mentions other creatures' access to a book (damage bonus), not the character's.",
