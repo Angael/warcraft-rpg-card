@@ -276,6 +276,9 @@ const data: SchoolFile = {
       text: "Zyskujesz dodatkowy zasób – Energię lub Gniew (w zależności od obecnie posiadanego zasobu). Jego maksymalna wartość jest równa 6+1/5 SPT.\n\nBazowo twoja Energia jest pełna i na początku każdej tury generujesz 1 punkt Energii.\n\nPoza walką Gniew zawsze wynosi 0. Harpunnik generuje 1 punkt Gniewu za każdym razem, gdy zadaje obrażenia w walce wręcz przy użyciu ataków podstawowych, a także na początku każdej tury walki.",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        { kind: "pool", resource: "energyOrRage", formula: "6+1/5 SPT" },
+      ],
     },
   ],
 };

@@ -50,6 +50,7 @@ const data: PathFile = {
           classPathId: "classPath:wojownik:rycerz",
           level: 1,
           grants: [
+            { kind: "pool", resource: "energy", formula: "5+1/5 poziomu" },
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:swiatlo",

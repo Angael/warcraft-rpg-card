@@ -1,19 +1,23 @@
 /**
- * Why: Energia and Gniew are two resources, and each class pool on the sheet is always the one it is named after. This
- * says which of them a character has and with what maximum: every class has Energia, a warrior's turns into Gniew, and
- * some handbook entries give the other one beside it.
- * Use in: derive.ts (the maxima) and where a pool is reset. Keep out: UI, save writes, and what a pool regains
- * (packages/campaign › renewal.ts).
- * Checked (2026-12-22): every handbook text that gives a resource named Energia or Gniew.
+ * Why: which of Energia, Gniew, Triumf and Moc Runiczna a character has and with what maximum. Every class has Energia;
+ * everything else is a `pool` grant of an owned handbook entry (packages/handbook › grants.ts). This only says which
+ * grant counts when several give the same resource.
+ * Use in: derive.ts (the maxima), abilityMentions.ts and where a pool is reset. Keep out: single entries and their
+ * formulas (handbook content), UI, save writes, and what a pool regains (packages/campaign › renewal.ts).
  */
 import { calculateMaxEnergy } from "@/lib/calculations";
-import type { Characteristic, Size } from "@/types/enums";
+import { type FormulaInput, compileFormula } from "@/lib/handbookRules";
+import type { Size } from "@/types/enums";
 import type { Resource, Resources } from "@/types/schemas";
-import { HARPOON_ID, RAGE_ID } from "@wrpg/campaign";
+import {
+  HANDBOOK_GRANTS,
+  type PoolGrant,
+  type PoolResource,
+} from "@wrpg/handbook";
 
 interface PoolValues {
-  stat: (stat: Characteristic) => number;
-  level: number;
+  /** Every characteristic and `poziom`. */
+  numbers: FormulaInput;
   size: Size;
   /** Maximum of Energia, bonuses included; 0 without it. */
   energyMax: number;
@@ -30,113 +34,70 @@ export interface PoolRule {
   replacesHealth?: true;
 }
 
-const levelEnergy = (
-  entryId: string,
-  start: number,
-  stat?: Characteristic,
-): PoolRule => ({
-  entryId,
-  formula: `${start}+1/5 poziomu${stat ? `+1/10 ${stat}` : ""}`,
-  base: (values) =>
-    start + values.level / 5 + (stat ? values.stat(stat) / 10 : 0),
-});
-
 const CLASS_ENERGY: PoolRule = {
-  base: ({ stat, level }) => calculateMaxEnergy(stat("SPT"), level),
+  base: ({ numbers }) =>
+    calculateMaxEnergy(numbers.SPT ?? 0, numbers.poziom ?? 0),
 };
 
-const SIZE_LIFE: Record<Size, number> = { Mały: 10, Średni: 12, Duży: 14 };
-
-/** "nie masz wartości Punktów Życia (…) Zyskujesz nowy wzór na Energię": whoever reaches the ability, of any class. */
-const ENERGY_BODY: PoolRule = {
-  entryId: "ability:ksiega_kosmosu:wywyzszenie_konstelara",
-  formula:
-    "1/5 STA + 1/5 SPT + (poziom x (SPT + STA)) / 20 + 10 (mały) lub 12 (średni) lub 14 (duży)",
-  base: ({ stat, level, size }) =>
-    (stat("STA") + stat("SPT")) / 5 +
-    (level * (stat("SPT") + stat("STA"))) / 20 +
-    SIZE_LIFE[size],
-  replacesHealth: true,
+/** The more an entry's own words say about the maximum, the sooner it counts. */
+const precedence = (grant: PoolGrant): number => {
+  if (grant.replacesHealth) return 0;
+  // "Jeśli nie masz zasobu Energii" and "as much as Energia" give way to a number of its own.
+  if (grant.onlyWithout || grant.sameAsEnergy) return 3;
+  return grant.resource === "energyOrRage" ? 2 : 1;
 };
 
-const RAGE = {
-  entryId: RAGE_ID,
-  formula: "Maksymalna ilość Energii to maksymalna ilość Gniewu",
-};
+const GRANTED = Object.entries(HANDBOOK_GRANTS.grants)
+  .flatMap(([entryId, grants]) =>
+    grants.flatMap((grant) => {
+      if (grant.kind !== "pool") return [];
+      const { formula, replacesHealth } = grant;
+      const count = grant.sameAsEnergy ? undefined : compileFormula(formula);
+      const rule: PoolRule = {
+        entryId,
+        formula,
+        base: ({ numbers, size, energyMax }) =>
+          count ? count(numbers, size) : energyMax,
+        ...(replacesHealth ? { replacesHealth } : {}),
+      };
+      return [{ entryId, grant, rule }];
+    }),
+  )
+  .sort((a, b) => precedence(a.grant) - precedence(b.grant));
 
-const HARPOON: PoolRule = {
-  entryId: HARPOON_ID,
-  formula: "6+1/5 SPT",
-  base: ({ stat }) => 6 + stat("SPT") / 5,
-};
-
-/** What gives a warrior Energia beside Gniew. The first owned entry counts. */
-const WARRIOR_ENERGY: readonly PoolRule[] = [
-  levelEnergy("pathOption:wojownik:rycerz:1:swiety_wojownik", 5),
-  levelEnergy("pathOption:wojownik:wojownik_zywiolow:1:moc_zywiolow", 5),
-  levelEnergy(
-    "pathOption:wojownik:zwojownik:1:kompetencje_na_pismie",
-    5,
-    "SPT",
-  ),
-  levelEnergy(
-    "pathOption:wojownik:technologiczna_piechota:1:zasilanie",
-    5,
-    "INT",
-  ),
-  {
-    entryId: "pathOption:wojownik:karczemny_awanturnik:1:pijak",
-    formula: "4+1/5 STA",
-    base: ({ stat }) => 4 + stat("STA") / 5,
-  },
-  HARPOON,
-  // Races give theirs only to those without Energia ("Jeśli nie masz zasobu Energii"), so they come last.
-  levelEnergy("ability:furbolgi:dar_ursola", 6),
-  levelEnergy("ability:koboldy:swiecunia", 6),
-  levelEnergy("ability:zarodnikowce:magia_zarodnikow", 5),
-];
-
-/** What gives Gniew to a character with Energia. */
-const RAGE_BESIDE_ENERGY: readonly PoolRule[] = [
-  {
-    entryId: "ability:ksiega_pojedynkow:temperament",
-    formula: "6",
-    base: () => 6,
-  },
-  HARPOON,
-  {
-    // "Maksymalna wartość Gniewu, jaką możesz zebrać to 6."
-    entryId: "pathOption:mnich:droga_ostrza:1:mistrzostwo_oreza",
-    formula: "6",
-    base: () => 6,
-  },
-  {
-    // Outside the warrior class it always comes with "nie tracisz jednak dostępu do Energii".
-    ...RAGE,
-    base: ({ energyMax }) => energyMax,
-  },
-];
-
-export const POOL_RULES = [
-  ENERGY_BODY,
-  ...WARRIOR_ENERGY,
-  ...RAGE_BESIDE_ENERGY,
-];
+/** The entries that give a resource. */
+export const poolEntryIds = (resource: PoolResource): string[] =>
+  GRANTED.filter(({ grant }) => grant.resource === resource).map(
+    ({ entryId }) => entryId,
+  );
 
 /** The pools a character has; one it lacks is absent. */
 export const poolRules = (
   classId: string | undefined,
   owns: (entryId: string) => boolean,
-): { energy?: PoolRule; rage?: PoolRule } => {
-  const owned = (rules: readonly PoolRule[]) =>
-    rules.find(({ entryId }) => entryId && owns(entryId));
-  const body = owned([ENERGY_BODY]);
-  return classId === "class:wojownik" && owns(RAGE_ID)
-    ? {
-        energy: body ?? owned(WARRIOR_ENERGY),
-        rage: { ...RAGE, ...CLASS_ENERGY },
-      }
-    : { energy: body ?? CLASS_ENERGY, rage: owned(RAGE_BESIDE_ENERGY) };
+): Partial<Record<PoolResource, PoolRule>> => {
+  const owned = GRANTED.filter(({ entryId }) => owns(entryId));
+  // "Energia wojownika zamienia się w Gniew": the class's own maximum goes over to the other resource.
+  const swap = owned.find(
+    ({ grant }) => classId && grant.replacesEnergyOf === classId,
+  );
+  const lacking = swap ? "energy" : "rage";
+  const given = (resource: PoolResource) =>
+    owned.find(
+      ({ grant }) =>
+        grant.resource === resource ||
+        (grant.resource === "energyOrRage" && resource === lacking),
+    )?.rule;
+  const energy = given("energy");
+  return {
+    energy: swap || energy?.replacesHealth ? energy : CLASS_ENERGY,
+    triumph: given("triumph"),
+    runicPower: given("runicPower"),
+    rage: given("rage"),
+    ...(swap
+      ? { [swap.grant.resource]: { ...swap.rule, base: CLASS_ENERGY.base } }
+      : {}),
+  };
 };
 
 const full = <T extends Resource>(pool: T): T => ({

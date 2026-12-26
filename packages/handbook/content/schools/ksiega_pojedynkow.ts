@@ -92,6 +92,7 @@ const data: SchoolFile = {
       text: "Postać zyskuje dodatkowy zasób – Gniew. Zwadźca generuje 1 punkt Gniewu za każdym razem, gdy zadaje obrażenia w walce wręcz przy użyciu ataku podstawowego. Maksymalna ilość Gniewu to 6. Poza walką Gniew zawsze wynosi 0.",
       circle: 1,
       activation: "pasywna",
+      grants: [{ kind: "pool", resource: "rage", formula: "6" }],
     },
     {
       id: "ability:ksiega_pojedynkow:walecznosc",

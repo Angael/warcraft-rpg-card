@@ -35,6 +35,18 @@ describe("handbook formulas", () => {
     );
   });
 
+  it("reads formulas of the abilities that give a resource", () => {
+    expect(
+      compileFormula("1/5 CHA - 2 + 1/10 poziomu")({ CHA: 30, poziom: 10 }),
+    ).toBe(5);
+    const body = compileFormula(
+      "1/5 STA + (poziom x (SPT + STA)) / 20 + 10 (mały) lub 12 (średni)",
+    );
+    const input = { STA: 30, SPT: 10, poziom: 10 };
+    expect(body(input, "Mały")).toBe(36);
+    expect(body(input, "Średni")).toBe(38);
+  });
+
   it("treats an unknown size as medium", () => {
     expect(calculateEncumbrance(30, 20, "Ogromny" as Size)).toBe(
       calculateEncumbrance(30, 20, "Średni"),

@@ -29,6 +29,15 @@ const data: SchoolFile = {
       text: "Twoje ciało staje się złożone jedynie z Mocy Tajemnej. Od tej pory nie masz wartości Punktów Życia; za każdym razem, kiedy otrzymujesz obrażenia, zmniejszają one twoją wartość Punktów Energii.\n\nZyskujesz nowy wzór na Energię, który równy jest: 1/5 STA + 1/5 SPT + (poziom x (SPT + STA)) / 20 + 10 (mały) lub 12 (średni) lub 14 (duży).\n\nWszystkie zdolności i efekty, które przywracają punkty Życia, zamiast tego przywracają Ci Energię, jednak jedynie 50% wartości (jeśli efekt przywróciłby Ci 12 Życia, przywróci zamiast tego 6 Energii, minimum 1). Nie musisz (i nie możesz) jeść, pić, spać ani oddychać.\n\nIlekroć umrzesz na Planie Rzeczywistym, twoja esencja wraca do Wymiaru Porządku, skąd może zostać przywołana (1 Punkt Przygotowania, 30 minut czasu) przez Przyjazną Ci postać z Sztuką Magiczną na poziomie 3 (możesz odmówić przywołania).\n\nMasz możliwość iluzorycznego zachowania swojej pierwotnej formy organicznej – wejście lub wyjście z formy organicznej zajmuje 0,5 tury. Będąc w formie organicznej, szanse wszystkich akcji oraz reakcji są zmniejszone o 10. Iluzję wyczuć mogą jedynie istoty posiadające „Wyczucie Aury (3)”, zdając specjalny rzut przeciwstawny przeciw Ukryciu + 20 postaci konstelara.",
       activation: "pasywna",
       circle: 1,
+      grants: [
+        {
+          kind: "pool",
+          resource: "energy",
+          formula:
+            "1/5 STA + 1/5 SPT + (poziom x (SPT + STA)) / 20 + 10 (mały) lub 12 (średni) lub 14 (duży)",
+          replacesHealth: true,
+        },
+      ],
     },
     {
       id: "ability:ksiega_kosmosu:podroze_przez_wielka_ciemnosc_miedzy_swiatami",

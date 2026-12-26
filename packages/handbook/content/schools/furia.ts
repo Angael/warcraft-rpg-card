@@ -53,6 +53,15 @@ const data: SchoolFile = {
       text: "Energia wojownika zamienia się w Gniew. Poza walką Gniew zawsze wynosi 0. Maksymalna ilość Energii to maksymalna ilość Gniewu. Wojownik generuje 1 punkt Gniewu za każdym razem, gdy zadaje obrażenia w walce wręcz przy użyciu ataków podstawowych, a także na początku każdej tury walki.",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        {
+          kind: "pool",
+          resource: "rage",
+          formula: "Maksymalna ilość Energii to maksymalna ilość Gniewu",
+          sameAsEnergy: true,
+          replacesEnergyOf: "class:wojownik",
+        },
+      ],
     },
     {
       id: "ability:furia:kulturystyka",

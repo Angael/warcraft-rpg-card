@@ -83,6 +83,13 @@ const data: PathFile = {
           text: "obok Gniewu, zyskujesz również zasoby [[Energii|keyword:energia]]. Twoja Energia jest równa 5+1/5 poziomu+1/10 INT.",
           classPathId: "classPath:wojownik:technologiczna_piechota",
           level: 1,
+          grants: [
+            {
+              kind: "pool",
+              resource: "energy",
+              formula: "5+1/5 poziomu+1/10 INT",
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:technologiczna_piechota:1:opt_4",

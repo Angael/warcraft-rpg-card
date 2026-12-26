@@ -66,6 +66,13 @@ const data: PathFile = {
           text: "obok Gniewu, zyskujesz również zasoby [[Energii|keyword:energia]]. Twoja Energia jest równa 5+1/5 poziomu+1/10 SPT. Możesz wykupywać zdolności zdolności 1-wszego Kręgu Maga. Nie możesz jednak dowolnie ich używać, a jedynie tworzyć zwoje na ich podstawie.",
           classPathId: "classPath:wojownik:zwojownik",
           level: 1,
+          grants: [
+            {
+              kind: "pool",
+              resource: "energy",
+              formula: "5+1/5 poziomu+1/10 SPT",
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:zwojownik:1:zasob_wiedzy",

@@ -1,10 +1,8 @@
 /** Who has Energia, Gniew or both, with the handbook's maxima, and how a save keeps them. */
 import { characterFromSave, toSave } from "@/domain/save/saveV2";
 import { bothPools } from "@/test/bothPools";
-import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
 import { setResourceMaxBonus } from "../character/mutations";
-import { POOL_RULES } from "./pools";
 
 const KNIGHT = "pathOption:wojownik:rycerz:1:swiety_wojownik";
 const DUELIST = "ability:ksiega_pojedynkow:temperament";
@@ -55,12 +53,23 @@ describe("who has Energia and Gniew at once", () => {
     expect(mage.resources.rage).toBeUndefined();
   });
 
-  it("quotes every maximum from its entry", () => {
-    const texts = new Map<string, string>(
-      [...HANDBOOK_ENTRIES].map(({ id, text }) => [id, text ?? ""]),
+  it("counts one maximum when several entries give Gniew: the entry's own number first", () => {
+    const monk = bothPools(
+      "pathOption:mnich:droga_ostrza:1:mistrzostwo_oreza",
+      (character) => ({
+        ...character,
+        abilities: {
+          ...character.abilities,
+          abilities: [
+            {
+              abilityId: "ability:ksiega_harpunnika:zasoby_morz",
+              bought: true,
+            },
+          ],
+        },
+      }),
     );
-    for (const { entryId, formula } of POOL_RULES)
-      expect(texts.get(entryId ?? ""), entryId).toContain(formula);
+    expect(monk.resources.rage?.max).toBe(6);
   });
 
   it("adds points of Energia to Energia, and a GM's bonus to the pool it names", () => {

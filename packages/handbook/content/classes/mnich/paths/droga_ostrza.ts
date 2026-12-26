@@ -59,6 +59,7 @@ const data: PathFile = {
           classPathId: "classPath:mnich:droga_ostrza",
           level: 1,
           grants: [
+            { kind: "pool", resource: "rage", formula: "6" },
             {
               kind: "ability",
               abilityId: "ability:furia:gniew",

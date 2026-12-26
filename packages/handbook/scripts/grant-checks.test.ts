@@ -10,6 +10,7 @@ import type { HandbookEntry } from "../src/types.ts";
 import {
   grantIssues,
   matchSkillName,
+  poolGrantIssues,
   skillIndex,
   skillMentions,
   statGrantIssues,
@@ -444,6 +445,34 @@ test("statGrantIssues: growing bonuses and numbers with their own formula follow
   };
   assert.ok(ok(swap, "STA zamiast SPT we wzorze na Odwagę. Odwaga +5"));
   assert.ok(!ok(swap, "Odwaga +5"));
+});
+
+test("poolGrantIssues: a resource and its maximum are quoted from the text", () => {
+  const warrior = E({ kind: "class", id: "class:wojownik", text: "" });
+  const issues = (grant: Record<string, unknown>, text: string) =>
+    poolGrantIssues(
+      { kind: "pool", ...grant },
+      stat("Zasób", text),
+      new Map([[warrior.id, warrior]]),
+    ).length;
+  const energy = { resource: "energy", formula: "5+1/5 poziomu" };
+  const text = "Twoja [[Energia|keyword:energia]] jest równa 5+1/5 poziomu.";
+  assert.equal(issues(energy, text), 0);
+  assert.equal(issues({ ...energy, formula: "6+1/5 poziomu" }, text), 1);
+  assert.equal(issues({ ...energy, resource: "rage" }, text), 1);
+  assert.equal(issues({ ...energy, resource: "luck" }, text), 1);
+  // Only a part of the formula.
+  assert.equal(issues({ ...energy, formula: "5" }, text), 1);
+  assert.equal(issues({ ...energy, onlyWithout: true }, text), 1);
+  assert.equal(issues({ ...energy, replacesHealth: true }, text), 1);
+  const rage = {
+    resource: "rage",
+    formula: "tyle samo",
+    replacesEnergyOf: "class:wojownik",
+  };
+  const swap = "Energia wojownika zamienia się w Gniew: tyle samo.";
+  assert.equal(issues(rage, swap), 0);
+  assert.equal(issues({ ...rage, replacesEnergyOf: "class:x" }, swap), 1);
 });
 
 test("grant conditions check stated levels and existing entries, keys and options", () => {

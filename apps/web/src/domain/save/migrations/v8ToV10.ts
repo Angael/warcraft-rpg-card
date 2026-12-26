@@ -7,7 +7,7 @@
  */
 import { HERBALISM_QUESTS } from "@/domain/alchemy/handbookAlchemy";
 import {
-  CLASS_RESOURCE_RULES,
+  CLASS_RESOURCES,
   type ClassResourceKey,
 } from "@/domain/engine/classResources";
 import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
@@ -22,7 +22,7 @@ import {
 const knownKey = (name: string): ClassResourceKey | undefined => {
   const key = name.trim().toLocaleLowerCase("pl-PL");
   if (/^(energia runiczna|mr)$/.test(key)) return "runicPower";
-  return CLASS_RESOURCE_RULES.find(
+  return CLASS_RESOURCES.find(
     (rule) => rule.name.toLocaleLowerCase("pl-PL") === key,
   )?.key;
 };

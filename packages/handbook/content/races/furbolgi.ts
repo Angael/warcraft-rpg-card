@@ -70,6 +70,12 @@ const data: RaceFile = {
       text: "zyskujesz 2 PU do wydania na zdolności 1-wszego Kręgu z jednej z poniższych Ksiąg: „Ziemi” Szamana, „Odnowienia” Druida lub „Cienia” Kapłana. Na poziomie 10-tym, możesz otrzymać jedną zdolność aktywną 2-giego Kręgu z tej samej Księgi. Jeśli nie masz dostępu do zasobów Energii, twoja Energia równa jest 6+1/5 poziomu.",
       grants: [
         {
+          kind: "pool",
+          resource: "energy",
+          formula: "6+1/5 poziomu",
+          onlyWithout: true,
+        },
+        {
           kind: "choice",
           id: "ksiega",
           options: [

@@ -150,7 +150,7 @@ describe("class resource maximum (Triumf)", () => {
     const triumf = derived.resources.triumph;
     if (!triumf) throw new Error("Dalinar has no Triumf");
     expect(derived.characteristics.CHA.total).toBe(23);
-    expect(triumf.base).toBeCloseTo(3.6);
+    expect(triumf.formula).toBe("1/5 CHA - 2 + 1/10 poziomu");
     expect(triumf.bonus.total).toBe(1);
     expect(triumf.max).toBe(4);
     // The sheet follows it (was the saved 0/3).

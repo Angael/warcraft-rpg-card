@@ -65,6 +65,14 @@ const data: RaceFile = {
       name: "Świecunia",
       page: 48,
       text: "Kobold nie rozstaje się ze swoją Świecunią. Zawsze ma ją na swojej głowie. Kobold musi poświęcić przynajmniej 15 minut dzienne, na zaopatrzenie ją woskowiną ze swoich uszu.\n\nJeśli Świecunia pali się, Kobold zyskuje 10 Odwagi. Na poziomie 1-wszym poznajesz 2 zdolności 1-wszego Kręgu z Księgi Ognia Maga, ale może z nich korzystać tylko, jeśli Świecunia się pali. Świecunia oświetla dodatkowo ciemności, stanowiąc punkt światła. Jeśli nie posiadasz zasobu Energii, wynosi ona 6+1/5 poziomu.",
+      grants: [
+        {
+          kind: "pool",
+          resource: "energy",
+          formula: "6+1/5 poziomu",
+          onlyWithout: true,
+        },
+      ],
     },
     {
       id: "ability:koboldy:lek_przed_ciemnoscia",

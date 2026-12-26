@@ -302,6 +302,9 @@ const PARTS: Readonly<Record<string, string>> = {
   "ability:vrykule_ymirjar:wola_nieumarlego": "Życie po Punkcie Przeznaczenia",
   "ability:jinyu:harmonia_wod": "Energia i Szaleństwo",
   "ability:orez:prawdziwa_szarza": "Gniew",
+  "ability:ksiega_pojedynkow:temperament": "Gniew za trafienie",
+  "ability:ksiega_harpunnika:zasoby_morz": "Gniew za trafienie",
+  "ability:koboldy:swiecunia": "Odwaga przy palącej się Świecuni",
   "pathOption:wojownik:pogromca:14:okrzyk_pogromcy": "Triumf",
   "pathOption:lowca:lowca_glow:1:zacieklosc": "Gniew",
   "pathOption:kaplan:wyznawca_swietego_swiatla:7:odrzucenie_mroku":
@@ -323,6 +326,7 @@ const PARTS: Readonly<Record<string, string>> = {
 /** Entries that need words of their own. */
 const WORDED: Readonly<Record<string, ManualEntry>> = {
   "ability:ksiega_kosmosu:wywyzszenie_konstelara": {
+    part: "Obrażenia i leczenie",
     hint: "Obrażenia odejmuj od Energii. Efekt, który przywraca Życie, daje połowę tej wartości jako Energię (minimum 1). Dodaj ją na pasku.",
   },
   "pathOption:wojownik:gladiator:7:specjalizacja_tarcze": {
