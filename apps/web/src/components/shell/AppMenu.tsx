@@ -46,6 +46,7 @@ import {
   Crown,
   Download,
   LogOut,
+  Plug,
   Plus,
   UserRound,
 } from "lucide-react";
@@ -306,6 +307,14 @@ export function AppMenu() {
       >
         Podręcznik
       </MenuItem>
+      {user?.mcpEnabled && (
+        <MenuItem
+          leftSection={<Plug size={16} />}
+          onSelect={() => navigate("/integracje")}
+        >
+          Integracje MCP
+        </MenuItem>
+      )}
       <MenuItem
         leftSection={<Bug size={16} />}
         onSelect={() => void analytics.openFeedback()}

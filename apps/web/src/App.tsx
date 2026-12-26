@@ -49,6 +49,7 @@ function OldNotesRedirect() {
 import { NewHandout } from "@/campaign/notes/components/NewHandout";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { SheetView } from "@/components/shell/SheetView";
+import { IntegrationsPage } from "@/pages/IntegrationsPage";
 import { AdminPage } from "@/pages/admin/AdminPage";
 import { CampaignPage } from "@/pages/campaigns/CampaignPage";
 import { CampaignSettingsPage } from "@/pages/campaigns/CampaignSettingsPage";
@@ -136,6 +137,7 @@ function AppFrame() {
               </main>
             }
           />
+          <Route path="/integracje" element={<IntegrationsPage />} />
           <Route path="/admin" element={<AdminPage />} />
           {[
             { path: "/campaigns", page: <CampaignsPage /> },

@@ -12,6 +12,7 @@ import { KindIcon } from "../components/KindMarker";
 import { QuickFindTrigger } from "../components/QuickFind";
 import { BROWSE_KINDS, KIND_LABELS, MOUNTS_HREF, kindHref } from "../lib/kinds";
 import { wikiIndex } from "../lib/wikiIndex";
+import { MarkdownLink } from "./WikiShared";
 import s from "./wiki.module.css";
 
 export function WikiHomePage() {
@@ -20,7 +21,9 @@ export function WikiHomePage() {
   return (
     <div className={s.page}>
       <header className={s.hero}>
-        <div className={s.overline}>Podręcznik</div>
+        <div className={s.overline}>
+          Podręcznik · <MarkdownLink />
+        </div>
         <Title order={1}>Warcraft RPG 10.1</Title>
         <p className={s.heroLead}>
           {hb.entries.length} wpisów z podręcznika. Najedź na link, by zobaczyć

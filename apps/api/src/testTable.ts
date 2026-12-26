@@ -10,10 +10,11 @@ import type { CampaignAction, CampaignView } from "@wrpg/campaign";
 import { createApp } from "./app.ts";
 import { openDb } from "./db.ts";
 
-export function make() {
+export function make(mcp?: import("./mcp/access").McpConfig) {
   const db = openDb(":memory:");
   const filesDir = mkdtempSync(joinPath(tmpdir(), "wrpg-test-"));
   const app = createApp({
+    mcp,
     db,
     filesDir,
     googleClientId: "client",

@@ -52,3 +52,10 @@ For **Google sign-in and cloud saves**, install Bun, copy `apps/api/.env.example
 - **[Handbook](packages/handbook)** — Typed TypeScript entries shared by the rules engine and wiki.
 - **[Campaigns](packages/campaign)** — Campaign state and turn rules shared by the API and the web app.
 - **Development** — Storybook, Vitest, Playwright, and Biome.
+
+## MCP and Markdown
+
+The optional MCP key grants access to all cloud characters across accounts,
+including their notes and backstories. Existing characters start read-only. See [setup and
+permissions](docs/mcp.md). Public wiki pages have Markdown alternatives at
+`/wiki.md`, `/wiki/klasy.md` and `/wiki/wpis/class%3Awojownik.md`.

@@ -7,6 +7,7 @@ import { MAX_VIDEO_BYTES } from "@wrpg/campaign";
 import { createApp } from "./app.ts";
 import { openDb } from "./db.ts";
 import { googleVerifier } from "./google.ts";
+import { mcpConfig } from "./mcp/access";
 import { scheduleUnusedFiles } from "./unusedFiles.ts";
 
 const clientId = process.env.GOOGLE_CLIENT_ID;
@@ -20,6 +21,7 @@ const db = openDb(databasePath);
 const filesDir = join(dirname(databasePath), "campaign-files");
 
 const app = createApp({
+  mcp: mcpConfig(process.env),
   db,
   filesDir,
   googleClientId: clientId,

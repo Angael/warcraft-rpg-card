@@ -153,6 +153,24 @@ test("serves the SPA with index.html fallback", async () => {
   writeFileSync(join(dir, "index.html"), "<!doctype html>app");
   writeFileSync(join(dir, "assets", "a.js"), "x");
   const { app } = make({ staticDir: dir });
+  for (const path of [
+    "/wiki",
+    "/wiki/klasy",
+    "/wiki/wierzchowce",
+    "/wiki/wpis/class%3Awojownik",
+    "/wiki/wpis/class:wojownik",
+  ]) {
+    const page = await app.request(path);
+    expect(page.headers.get("link")).toContain(`<${path}.md>`);
+  }
+  for (const path of [
+    "/wiki/nope",
+    "/wiki/wpis/class%3Anope",
+    "/wiki/wpis/%ff",
+  ]) {
+    const page = await app.request(path);
+    expect(page.headers.get("link")).toBeNull();
+  }
   const deep = await app.request("/info");
   expect(await deep.text()).toBe("<!doctype html>app");
   expect(deep.headers.get("cache-control")).toBe("no-cache");

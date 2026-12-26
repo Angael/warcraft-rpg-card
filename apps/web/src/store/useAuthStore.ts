@@ -29,6 +29,7 @@ export interface AuthUser {
   picture: string | null;
   /** Can open and save every player's characters (`/admin`). */
   isAdmin?: boolean;
+  mcpEnabled?: boolean;
 }
 
 interface AuthState {

@@ -15,3 +15,12 @@ const meta = {
 
 export default meta;
 export const Races: StoryObj<typeof meta> = {};
+export const Handbook: StoryObj<typeof meta> = {
+  render: () => (
+    <MemoryRouter initialEntries={["/wiki"]}>
+      <Routes>
+        <Route path="/wiki/*" element={<WikiRoutes />} />
+      </Routes>
+    </MemoryRouter>
+  ),
+};

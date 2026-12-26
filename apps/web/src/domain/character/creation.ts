@@ -14,7 +14,9 @@ import {
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { classFreeBasicPu } from "@/domain/character/creationOptions";
 import { createGear } from "@/domain/character/gear";
+import { restedHealth } from "@/domain/character/vital";
 import { handbookChoiceOptions } from "@/domain/engine/handbookGrants";
+import { restingPools } from "@/domain/engine/pools";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { ruleText } from "@/lib/handbookRules";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
@@ -62,7 +64,7 @@ export const swapCharacteristics = (
 ): BaseCharacteristics => ({ ...values, [a]: values[b], [b]: values[a] });
 
 /** Display labels the class tab still shows for the class picks (the picks themselves are in `grantChoices`). */
-const classCreationLabels = (
+export const classCreationLabels = (
   classId: string,
   grantChoices: Readonly<Record<string, string>>,
 ) => {
@@ -87,6 +89,21 @@ const classCreationLabels = (
     advancedSkillPackage: skills.join(", "),
     freePUBasic: classFreeBasicPu(classId),
   };
+};
+
+/** A new character starts rested: full health and stamina, class pools as they are between fights. */
+export const readyToPlay = (character: Character): Character => {
+  const derived = refreshDerivedFields(character);
+  const { stamina } = derived.resources;
+  return refreshDerivedFields({
+    ...derived,
+    resources: {
+      ...derived.resources,
+      health: restedHealth(derived.resources),
+      ...restingPools(derived.resources),
+      stamina: { ...stamina, current: stamina.max },
+    },
+  });
 };
 
 export interface CreateCharacterFromWizardInput {

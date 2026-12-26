@@ -4,6 +4,7 @@ import {
   characterArmor,
   characterSpeed,
 } from "@/domain/character/combatSummary";
+import { readyToPlay } from "@/domain/character/creation";
 import {
   setPathLevelPicks,
   setStartingChoice,
@@ -50,13 +51,11 @@ import type { TrackedResourceKey } from "@/domain/character/mutations/resources"
  * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
-import { restedHealth } from "@/domain/character/vital";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { restingPools } from "@/domain/engine/pools";
 import { setQuestCount, setQuestDone } from "@/domain/quests/quests";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
@@ -585,22 +584,8 @@ export const useCharacterStore = create<CharacterState>()(
       };
 
       const dataManagementActions = {
-        setCharacterFromCreation: (character: Character) => {
-          const derivedCharacter = refreshDerivedFields(character);
-          const createdCharacter = {
-            ...derivedCharacter,
-            resources: {
-              ...derivedCharacter.resources,
-              health: restedHealth(derivedCharacter.resources),
-              ...restingPools(derivedCharacter.resources),
-              stamina: {
-                ...derivedCharacter.resources.stamina,
-                current: derivedCharacter.resources.stamina.max,
-              },
-            },
-          };
-          setCharacterImmediately(refreshDerivedFields(createdCharacter));
-        },
+        setCharacterFromCreation: (character: Character) =>
+          setCharacterImmediately(readyToPlay(character)),
 
         replaceCharacter: (character: Character) =>
           updateCharacter(() => ({ ...character })),
