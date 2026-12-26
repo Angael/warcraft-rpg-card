@@ -1,7 +1,7 @@
 /**
  * Why: the ability editor's right side: one ability in full (place, stats as a table with the
  * character's numbers, rule text, purchase requirements, path changes, note) and what can be done
- * with it: buy it, remove it (with the PU it gives back), edit a custom one, write a note.
+ * with it: buy it, remove it, edit a custom one, write a note.
  * Use in: AbilityEditorModal. Keep out: store access, access rules.
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
@@ -26,15 +26,13 @@ import { FormulaText, useFormulaValues } from "@/components/shared/FormulaText";
 import type { BookOffer } from "@/domain/abilities/abilityBook";
 import { formatPu } from "@/lib/formatPu";
 import type { FormulaValues } from "@/lib/formula";
-import { Badge, Button, Card, Group, Text, Title } from "@/ui";
+import { Badge, Button, Card, Group, Text, Title, Tooltip } from "@/ui";
 import { Pencil, Plus, StickyNote, Trash2, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import s from "./AbilityDetail.module.css";
 
 export interface AbilityDetailProps {
   entry: EditorEntry;
-  /** PU paid for it now; given back when removed. */
-  paidPu: number;
   onBuy: () => void;
   onRemove: () => void;
   onEdit: () => void;
@@ -49,31 +47,16 @@ const priceLabel = ({ price, generalPrice }: BookOffer) =>
     ? `${formatPu(price)} PU, z puli: ${formatPu(price - generalPrice)}`
     : `${formatPu(price)} PU`;
 
-/** What the action next to the title means: PU returned, why it can't be removed, missing PU. */
-const actionHint = (
-  { ownership, grantedBy, removable, offer }: EditorEntry,
-  paidPu: number,
-): { text: string; danger?: boolean } | undefined => {
-  if (ownership === "granted") {
-    const from = `Za darmo: ${grantedBy.join(", ")}.`;
-    return {
-      text: removable
-        ? `${from} Wykup nic nie kosztuje, a po jego usunięciu zdolność zostaje.`
-        : `${from} Nie można jej usunąć.`,
-    };
-  }
-  if (ownership)
-    return paidPu > 0
-      ? { text: `Usunięcie zwróci ${formatPu(paidPu)} PU.` }
-      : undefined;
-  if (offer?.state.kind === "open" && !offer.state.affordable)
-    return { text: "Za mało wolnych PU", danger: true };
+/** What the main button does not say itself: too few PU, or a purchase of something granted anyway. */
+const actionHint = ({ ownership, offer }: EditorEntry): string | undefined => {
+  if (ownership === "granted") return "Zdolność zostanie, bo jest przyznana";
+  if (!ownership && offer?.state.kind === "open" && !offer.state.affordable)
+    return "Za mało wolnych PU";
   return undefined;
 };
 
 export function AbilityDetail({
   entry,
-  paidPu,
   onBuy,
   onRemove,
   onEdit,
@@ -96,7 +79,7 @@ export function AbilityDetail({
   );
   const tables = derived?.text ? undefined : ability.tables;
   const prose = repeatsName(text.prose, ability.name) ? "" : text.prose;
-  const hint = actionHint(entry, paidPu);
+  const hint = actionHint(entry);
   const canBuy = !ownership && offer?.state.kind === "open";
   // Unmet requirements only warn: the GM may allow the purchase.
   const buyAnyway = canBuy && offer.unmet.length > 0;
@@ -113,32 +96,34 @@ export function AbilityDetail({
         {canBuy || entry.removable ? (
           // One button for both, so the focus stays on it after buying; the second click of a
           // double-click must not undo the first.
-          <Button
-            tone={buyAnyway ? "warning" : canBuy ? "accent" : "danger"}
-            variant={canBuy ? "filled" : "light"}
-            leftSection={
-              buyAnyway ? (
-                <TriangleAlert size={15} />
-              ) : canBuy ? (
-                <Plus size={15} />
-              ) : (
-                <Trash2 size={15} />
-              )
-            }
-            onClick={(event) => {
-              if (event.detail > 1) return;
-              if (canBuy) onBuy();
-              else onRemove();
-            }}
-          >
-            {buyAnyway
-              ? "Kup mimo to"
-              : canBuy
-                ? `Wykup za ${priceLabel(offer)}`
-                : ownership === "granted"
-                  ? "Usuń wykup"
-                  : "Usuń"}
-          </Button>
+          <Tooltip label={hint} disabled={!hint}>
+            <Button
+              tone={buyAnyway ? "warning" : canBuy ? "accent" : "danger"}
+              variant={canBuy ? "filled" : "light"}
+              leftSection={
+                buyAnyway ? (
+                  <TriangleAlert size={15} />
+                ) : canBuy ? (
+                  <Plus size={15} />
+                ) : (
+                  <Trash2 size={15} />
+                )
+              }
+              onClick={(event) => {
+                if (event.detail > 1) return;
+                if (canBuy) onBuy();
+                else onRemove();
+              }}
+            >
+              {buyAnyway
+                ? "Kup mimo to"
+                : canBuy
+                  ? `Wykup za ${priceLabel(offer)}`
+                  : ownership === "granted"
+                    ? "Usuń wykup"
+                    : "Usuń"}
+            </Button>
+          </Tooltip>
         ) : null}
       </header>
 
@@ -155,12 +140,12 @@ export function AbilityDetail({
             {canBuy ? priceLabel(offer) : `${formatPu(offer.price)} PU`}
           </Badge>
         ) : null}
-        <ManualMark entryId={ability.abilityId} />
-        {hint ? (
-          <Text size="sm" color={hint.danger ? "danger" : "muted"}>
-            {hint.text}
-          </Text>
+        {!offer && entry.removable && ability.puCost > 0 ? (
+          <Badge variant="outline" tone="neutral">
+            {formatPu(ability.puCost)} PU
+          </Badge>
         ) : null}
+        <ManualMark entryId={ability.abilityId} />
       </div>
 
       <LostNotice sources={entry.lostBy} />
