@@ -685,6 +685,21 @@ test("a companion is offered, taken once and finished by its giver", () => {
   assert.equal(run(taken, { ...drop, participantId: "b" }), taken);
   assert.deepEqual(run(taken, { ...drop, participantId: "a" }), party);
 
+  // The taker says when their save has it.
+  const receive = { type: "receiveCompanion", ...named } as const;
+  const action = { ...receive, participantId: "b" };
+  assert.deepEqual(parseAction(action), action);
+  assert.ok(isAllowed(action, { isGm: false, ownIds: ["b"] }));
+  assert.equal(run(offered, action), offered);
+  assert.equal(run(taken, { ...receive, participantId: "a" }), taken);
+  const received = run(taken, action);
+  assert.equal(received.offers?.[0]?.received, true);
+  assert.equal(run(received, action), received);
+  // The giver still has to let it go, also when the taker has left.
+  assert.equal(syncCharacters(taken, ["a", "c"]).offers, undefined);
+  assert.equal(syncCharacters(received, ["a", "c"]).offers?.length, 1);
+  assert.equal(syncCharacters(received, ["b", "c"]).offers, undefined);
+
   // Refused, or one side left the campaign.
   assert.deepEqual(run(offered, { ...drop, participantId: "b" }), party);
   assert.equal(run(offered, { ...drop, participantId: "c" }), offered);

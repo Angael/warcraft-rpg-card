@@ -45,7 +45,7 @@ export type CampaignAction =
       ruleId: string;
       yes: boolean;
     }
-  /** Hands a companion to another character; it moves once they take it. */
+  /** Hands a companion to another character; it moves once they take it and confirm that their save has it. */
   | {
       type: "offerCompanion";
       participantId: string;
@@ -53,7 +53,7 @@ export type CampaignAction =
       toId: string;
     }
   | {
-      type: "takeCompanion";
+      type: "takeCompanion" | "receiveCompanion";
       participantId: string;
       companionId: string;
       fromId: string;
@@ -216,6 +216,7 @@ export const parseAction = (body: unknown): CampaignAction | null => {
         ? { type, participantId, companionId: a.companionId, toId: a.toId }
         : null;
     case "takeCompanion":
+    case "receiveCompanion":
     case "dropOffer":
       return isCompanionId(a.companionId) && text(a.fromId, 200)
         ? { type, participantId, companionId: a.companionId, fromId: a.fromId }
@@ -337,6 +338,7 @@ const PLAYER_ACTIONS: ReadonlySet<CampaignAction["type"]> = new Set([
   "answerRenewal",
   "offerCompanion",
   "takeCompanion",
+  "receiveCompanion",
   "dropOffer",
 ]);
 
@@ -459,6 +461,17 @@ export const applyAction = (
       return withOffers(
         state,
         offers.map((o) => (o === offer ? { ...o, taken: true } : o)),
+      );
+    }
+    case "receiveCompanion": {
+      const { participantId, fromId, companionId } = action;
+      const offers = state.offers ?? [];
+      const offer = offers.find(isOffer(fromId, companionId));
+      if (!offer?.taken || offer.received || offer.toId !== participantId)
+        return state;
+      return withOffers(
+        state,
+        offers.map((o) => (o === offer ? { ...o, received: true } : o)),
       );
     }
     case "dropOffer": {

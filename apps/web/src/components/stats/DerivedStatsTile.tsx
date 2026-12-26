@@ -1,3 +1,9 @@
+/**
+ * Why: every number the rules compute from characteristics, skills and armour (defence, reactions, movement,
+ * range) in one dense reference block. Nothing here is editable, so nothing here looks like a field: label,
+ * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
+ * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
+ */
 import { riddenMount } from "@/components/companions/useCompanions";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
@@ -5,13 +11,9 @@ import {
   characterCourage,
   characterSpeed,
 } from "@/domain/character/combatSummary";
-/**
- * Why: every number the rules compute from characteristics, skills and armour (defence, reactions, movement,
- * range) in one dense reference block. Nothing here is editable, so nothing here looks like a field: label,
- * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
- * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
- */
+import { formulaValuesOf } from "@/domain/character/formulaValues";
 import { boostTerms } from "@/domain/companions/companionModifications";
+import { statNumber } from "@/domain/companions/companionStats";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -48,18 +50,28 @@ export function DerivedStats({ character }: { character: Character }) {
     hint: string,
   ): StatLine => {
     if (!ridden) return { label, value: own, unit: "j", breakdown, hint };
-    const value = ridden.view.block.stats[stat];
+    // Written by hand it may be "7 j." or a formula, and a bone mount's is relative to the living one.
+    const written = ridden.view.block.stats[stat];
+    const value = statNumber(written, formulaValuesOf(character));
     const boost = ridden.view.boosts[stat];
+    const base = boost?.set === undefined ? (boost?.base ?? written) : "";
     return {
       label,
       value: value ?? "–",
-      unit: value ? "j" : undefined,
+      unit: value === null ? undefined : "j",
       breakdown: {
         type: "formula",
         text: "Zasięg ruchu wierzchowca",
-        result: value ?? "–",
+        result: String(value ?? "–"),
         terms: [
-          { kind: "raw", sign: 1, text: ridden.view.name },
+          {
+            kind: "raw",
+            sign: 1,
+            text:
+              base && base !== String(value)
+                ? `${ridden.view.name}: ${base}`
+                : ridden.view.name,
+          },
           ...(boost ? boostTerms(boost) : []),
         ],
       },

@@ -1,7 +1,8 @@
 /**
  * Why: a player hands a mount or a summoned creature to another character of the campaign. The offer waits in the
- * campaign's state and the companion stays with its giver until it is taken: then the taker's app copies it from the
- * giver's save and the giver's app removes its own (`useOfferSync`), so an offer nobody takes loses nothing.
+ * campaign's state and the companion stays with its giver until the other side has it: the taker's app copies it from
+ * the giver's save and confirms it once its own save is in the cloud, and only then the giver's app removes its own
+ * (`useOfferSync`). An offer nobody takes, or one interrupted halfway, loses nothing.
  * Use in: the companions tab (`useCompanionOffers`) and OwnCampaignSync (`useOfferSync`).
  * Keep out: the rules of an offer (packages/campaign, actions.ts).
  */
@@ -15,12 +16,8 @@ import {
 import type { Companion } from "@/types/companions";
 import { showToast } from "@/ui";
 import type { CompanionOffer } from "@wrpg/campaign";
-import { useEffect } from "react";
-import {
-  type LiveCampaign,
-  liveCampaignView,
-  sendCampaignAction,
-} from "./campaignStore";
+import { useEffect, useState } from "react";
+import { type LiveCampaign, sendCampaignAction } from "./campaignStore";
 import { useOwnCampaign } from "./ownCampaign";
 
 export interface IncomingCompanion {
@@ -124,26 +121,14 @@ export function useCompanionOffers(): CompanionOffers | null {
         fromId: me.id,
         companionId,
       }),
-    take: async ({ offer: { fromId, companionId }, companion }) => {
-      const sent = await send({
+    // `useOfferSync` copies the companion once the API agrees: the giver may have changed their mind.
+    take: ({ offer: { fromId, companionId } }) =>
+      void send({
         type: "takeCompanion",
         participantId: me.id,
         fromId,
         companionId,
-      });
-      if (!sent) return;
-      // The giver may have changed their mind a moment earlier: the API's answer decides.
-      const taken = liveCampaignView(view.id)?.state.offers?.some(
-        (entry) =>
-          entry.taken &&
-          entry.fromId === fromId &&
-          entry.toId === me.id &&
-          entry.companionId === companionId,
-      );
-      const { character, addCompanion } = useCharacterStore.getState();
-      if (taken && !character.companions.some(({ id }) => id === companionId))
-        addCompanion({ ...structuredClone(companion), active: true });
-    },
+      }),
     refuse: ({ offer: { fromId, companionId } }) =>
       void send({
         type: "dropOffer",
@@ -154,50 +139,80 @@ export function useCompanionOffers(): CompanionOffers | null {
   };
 }
 
-const finishing = new Set<string>();
+const RETRY_MS = 5_000;
+const settling = new Set<string>();
 const announced = new Set<string>();
 const keyOf = ({ fromId, toId, companionId }: CompanionOffer) =>
   `${fromId} ${toId} ${companionId}`;
 
-/** Takes a companion that has a new owner off this sheet, then closes its offer once the save is in the cloud. */
-const finishOffer = async (campaignId: string, offer: CompanionOffer) => {
-  const key = keyOf(offer);
-  if (finishing.has(key)) return;
-  finishing.add(key);
-  try {
-    const { character, removeCompanion } = useCharacterStore.getState();
-    if (character.companions.some(({ id }) => id === offer.companionId))
-      removeCompanion(offer.companionId);
-    if (await flushCloudSaves())
-      await sendCampaignAction(campaignId, {
-        type: "dropOffer",
-        participantId: offer.fromId,
-        fromId: offer.fromId,
-        companionId: offer.companionId,
-      });
-  } finally {
-    finishing.delete(key);
-  }
+/** Tells the campaign about a change of this sheet, once the save with it is in the cloud. */
+const settleOffer = async (
+  campaignId: string,
+  key: string,
+  type: "receiveCompanion" | "dropOffer",
+  participantId: string,
+  { fromId, companionId }: CompanionOffer,
+  retry: () => void,
+) => {
+  settling.add(key);
+  const settled =
+    (await flushCloudSaves()) &&
+    (await sendCampaignAction(campaignId, {
+      type,
+      participantId,
+      fromId,
+      companionId,
+    }));
+  if (settled) settling.delete(key);
+  else
+    setTimeout(() => {
+      settling.delete(key);
+      retry();
+    }, RETRY_MS);
 };
 
-/** The open character's side of every offer: finishes those that were taken, announces those that came. */
+/**
+ * The open character's side of every offer: copies a companion it took, lets go of one that was received, announces
+ * those that came. It works from the campaign's state alone, so a lost answer or a closed page only delays it.
+ */
 export function useOfferSync(
   campaign: LiveCampaign | null,
   participantId: string | null,
   loadingCloud: boolean,
 ) {
+  const [attempt, setAttempt] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` runs it again after a failure
   useEffect(() => {
     const view = campaign?.view;
     if (!view || !participantId || loadingCloud || isCloudLoadInProgress())
       return;
     const offers = view.state.offers ?? [];
-    const owned = useCharacterStore.getState().character.companions;
-    for (const offer of offers)
-      if (
-        offer.fromId === participantId &&
-        (offer.taken || !owned.some(({ id }) => id === offer.companionId))
-      )
-        void finishOffer(view.id, offer);
+    const { character, addCompanion, removeCompanion } =
+      useCharacterStore.getState();
+    for (const offer of offers) {
+      const { fromId, toId, companionId, taken, received } = offer;
+      const isMine = character.companions.some(({ id }) => id === companionId);
+      const settle = (type: "receiveCompanion" | "dropOffer") => {
+        const key = `${type} ${keyOf(offer)}`;
+        if (!settling.has(key))
+          void settleOffer(view.id, key, type, participantId, offer, () =>
+            setAttempt((count) => count + 1),
+          );
+      };
+      if (fromId === participantId && (received || !isMine)) {
+        if (isMine) removeCompanion(companionId);
+        settle("dropOffer");
+      } else if (toId === participantId && taken && !received) {
+        const companion = campaign.characters[
+          fromId
+        ]?.character.companions.find(({ id }) => id === companionId);
+        // Not downloaded yet, or the giver has removed it.
+        if (!isMine && !companion) continue;
+        if (!isMine && companion)
+          addCompanion({ ...structuredClone(companion), active: true });
+        settle("receiveCompanion");
+      }
+    }
 
     const waiting = new Set(offers.map(keyOf));
     // Offered again after a refusal is news again.
@@ -217,5 +232,5 @@ export function useOfferSync(
         autoClose: 10_000,
       });
     }
-  }, [campaign, participantId, loadingCloud]);
+  }, [campaign, participantId, loadingCloud, attempt]);
 }

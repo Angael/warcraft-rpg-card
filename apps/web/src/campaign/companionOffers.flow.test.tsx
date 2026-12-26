@@ -45,6 +45,7 @@ const serve = async (
     mine: saveWith("Dalinar", companions.mine) as { character: unknown },
   };
   let version = 1;
+  const answers = { lost: false };
   const view = (): CampaignView => ({
     id: "stol",
     name: "Stół",
@@ -110,6 +111,7 @@ const serve = async (
       const action = JSON.parse(String(init?.body)) as CampaignAction;
       server.state = applyAction(server.state, action, () => "id");
       version += 1;
+      if (answers.lost) return new Response(null, { status: 502 });
       return Response.json(view());
     }
     if (path.startsWith("/api/campaigns/stol/characters/"))
@@ -125,7 +127,7 @@ const serve = async (
     const { character: save } = server.mine;
     return isSave(save) ? characterFromSave(save).companions : null;
   };
-  return { server, savedCompanions };
+  return { server, answers, savedCompanions };
 };
 
 const openCompanions = async () => {
@@ -148,13 +150,38 @@ it("takes an offered companion", async () => {
   });
   await user.click(within(offer).getByRole("button", { name: "Przyjmij" }));
   await screen.findByRole("article", { name: "Gallant" });
-  expect(server.state.offers).toEqual([{ ...offers[0], taken: true }]);
   await waitFor(() =>
-    expect(savedCompanions()).toMatchObject([{ id: "horse", health: 9 }]),
+    expect(server.state.offers).toEqual([
+      { ...offers[0], taken: true, received: true },
+    ]),
   );
+  // Confirmed only with the companion already in the save.
+  expect(savedCompanions()).toMatchObject([{ id: "horse", health: 9 }]);
 });
 
-it("offers a companion, which stays until it is taken", async () => {
+it("gets a taken companion after a lost answer and a reload", async () => {
+  const offers = [{ fromId: SALI, toId: ME, companionId: "horse" }];
+  const { server, answers, savedCompanions } = await serve(
+    { ...TABLE, offers },
+    { mine: [], theirs: [GALLANT] },
+  );
+  const user = await openCompanions();
+  answers.lost = true;
+  await user.click(await screen.findByRole("button", { name: "Przyjmij" }));
+  await waitFor(() =>
+    expect(server.state.offers).toEqual([{ ...offers[0], taken: true }]),
+  );
+  await screen.findByText("Nie udało się");
+  expect(savedCompanions()).toEqual([]);
+
+  answers.lost = false;
+  await openCompanions();
+  await screen.findByRole("article", { name: "Gallant" });
+  await waitFor(() => expect(server.state.offers?.[0]?.received).toBe(true));
+  expect(savedCompanions()).toMatchObject([{ id: "horse", health: 9 }]);
+});
+
+it("offers a companion, which stays until the other side has it", async () => {
   const { server, savedCompanions } = await serve(TABLE, {
     mine: [GALLANT],
     theirs: [],
@@ -170,16 +197,21 @@ it("offers a companion, which stays until it is taken", async () => {
   await screen.findByRole("button", { name: "Cofnij" });
   expect(savedCompanions()).toHaveLength(1);
 
-  server.state = applyAction(
-    server.state,
-    {
-      type: "takeCompanion",
-      participantId: SALI,
-      fromId: ME,
-      companionId: "horse",
-    },
-    () => "id",
-  );
+  const answer = (type: "takeCompanion" | "receiveCompanion") => {
+    server.state = applyAction(
+      server.state,
+      { type, participantId: SALI, fromId: ME, companionId: "horse" },
+      () => "id",
+    );
+  };
+  answer("takeCompanion");
+  user = await openCompanions();
+  await screen.findByRole("article", { name: "Gallant" });
+  await screen.findByRole("button", { name: "Cofnij" });
+  expect(savedCompanions()).toHaveLength(1);
+  expect(server.state.offers).toHaveLength(1);
+
+  answer("receiveCompanion");
   user = await openCompanions();
   await screen.findByText("Nikt ci nie towarzyszy");
   await waitFor(() => expect(savedCompanions()).toEqual([]));

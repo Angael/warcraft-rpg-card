@@ -23,7 +23,7 @@ type Field = readonly [CompanionStatKey, string, string?];
 const BASIC: readonly Field[] = [
   ["health", "Życie", "20 + 1/2 SPT"],
   ["armor", "Pancerz", "2"],
-  ["move", "Ruch", "7 j."],
+  ["move", "Ruch", "7"],
   ["attack", "Atak podstawowy", "1d6+2, 45%"],
 ];
 const CHANCES: readonly Field[] = [

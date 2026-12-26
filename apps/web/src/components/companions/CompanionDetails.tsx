@@ -260,7 +260,11 @@ export function CompanionDetails({
           : boost,
     });
   };
-  const speeds = MOVEMENT.slice(0, stats.run ? 3 : stats.charge ? 2 : 1);
+  // Up to the last one it has: a creature may have Bieg alone, which reads "– / – / 14".
+  const speeds = MOVEMENT.slice(
+    0,
+    stats.run ? 3 : stats.charge ? 2 : stats.move ? 1 : 0,
+  );
   const reactions = REACTIONS.filter(([stat]) => stats[stat]);
   const characteristics = CHARACTERISTICS.filter(
     (stat) => block.characteristics[stat],
@@ -269,9 +273,11 @@ export function CompanionDetails({
   return (
     <>
       <div className={s.facts}>
-        {stats.move ? (
+        {speeds.length ? (
           <Figure
-            label={speeds.length > 1 ? "Ruch / szarża / bieg" : "Ruch"}
+            label={speeds
+              .map(([, name], index) => (index ? name.toLowerCase() : name))
+              .join(" / ")}
             title="Ruch"
             stats={speeds}
             edit={edit}

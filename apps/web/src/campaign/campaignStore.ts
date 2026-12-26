@@ -271,10 +271,6 @@ export const useCampaign = (id: string | null): LiveCampaign | null => {
   return useCampaignStore((s) => (id ? (s.live[id] ?? NEW_CAMPAIGN) : null));
 };
 
-/** The view as it is now, for code that waited for an action's answer. */
-export const liveCampaignView = (id: string): CampaignView | undefined =>
-  useCampaignStore.getState().live[id]?.view;
-
 export const refreshCampaignList = async () => {
   const userId = useAuthStore.getState().user?.id;
   if (!userId) {
@@ -317,12 +313,18 @@ const COUNTED_ON_SAVE: ReadonlySet<CampaignAction["type"]> = new Set([
   "answerRenewal",
 ]);
 
+/** Shown only once the API agrees: one makes an ID, the other moves a companion between two saves. */
+const WAITS_FOR_ANSWER: ReadonlySet<CampaignAction["type"]> = new Set([
+  "addStatus",
+  "takeCompanion",
+]);
+
 /** Shows the edit immediately and sends actions in order. Returns false if the API call fails. */
 export const sendCampaignAction = (
   id: string,
   action: CampaignAction,
 ): Promise<boolean> => {
-  const optimistic = action.type !== "addStatus";
+  const optimistic = !WAITS_FOR_ANSWER.has(action.type);
   const send = async () => {
     let view: CampaignView | null = null;
     if (COUNTED_ON_SAVE.has(action.type)) await flushCloudSaves();
