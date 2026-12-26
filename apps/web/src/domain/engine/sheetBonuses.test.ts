@@ -144,7 +144,7 @@ it("attributes the runic maximum bonus to the ability separately from the base",
     sourceId,
   ]);
   expect(deriveCharacter(hero).resources.runicPower).toMatchObject({
-    base: 6,
+    formula: "6",
     max: 10,
     bonus: { parts: [{ sourceId, amount: 4 }] },
   });

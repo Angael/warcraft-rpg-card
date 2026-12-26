@@ -44,6 +44,7 @@ const data: PathFile = {
           classPathId: "classPath:wojownik:wojownik_zywiolow",
           level: 1,
           grants: [
+            { kind: "pool", resource: "energy", formula: "5+1/5 poziomu" },
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:powietrze",

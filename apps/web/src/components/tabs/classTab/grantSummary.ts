@@ -29,6 +29,7 @@ import {
   type GrantResource,
   type GrantScale,
   type GrantScaleSource,
+  type PoolGrant,
   choiceKey,
 } from "@wrpg/handbook";
 
@@ -45,6 +46,14 @@ const RESOURCE_LABEL: Record<GrantResource, string> = {
   preparationPoints: "Punktów Przygotowania",
   triumph: "maks. Triumfu",
   runicPower: "maks. Mocy Runicznej",
+};
+
+const GIVEN_RESOURCE: Record<PoolGrant["resource"], string> = {
+  energy: "Energia",
+  rage: "Gniew",
+  energyOrRage: "Energia lub Gniew",
+  triumph: "Triumf",
+  runicPower: "Moc Runiczna",
 };
 
 const POOL_LABEL: Record<GrantPointPool, string> = {
@@ -242,6 +251,12 @@ const summarizeEffect = (
     case "resourceMax":
       return [
         { label: bonusLabel(grant, ` ${RESOURCE_LABEL[grant.resource]}`) },
+      ];
+    case "pool":
+      return [
+        {
+          label: `${GIVEN_RESOURCE[grant.resource]}${grant.onlyWithout ? " (gdy jej nie masz)" : ""}: maks. ${grant.sameAsEnergy ? "jak Energia" : grant.formula}`,
+        },
       ];
     case "destinyPoints":
       return [{ label: bonusLabel(grant, " Punkty Przeznaczenia") }];

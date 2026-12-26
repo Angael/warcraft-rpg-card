@@ -8,8 +8,9 @@
  * and this only adds its words when the grant has no note.
  */
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
-import { CLASS_RESOURCE_RULES } from "@/domain/engine/classResources";
+import { CLASS_RESOURCES } from "@/domain/engine/classResources";
 import type { DerivedCharacter } from "@/domain/engine/derive";
+import { poolEntryIds } from "@/domain/engine/pools";
 import {
   ABILITY_TEXT_INDEX,
   linkTargets,
@@ -73,7 +74,7 @@ const sentencesOf = (entryId: string): Sentence[] => {
 
 /** "Moc Runiczna" without quotes is the resource, not the ability that gives it. */
 const RESOURCE_ABILITIES: ReadonlySet<string> = new Set(
-  CLASS_RESOURCE_RULES.map(({ abilityId }) => abilityId),
+  CLASS_RESOURCES.flatMap(({ key }) => poolEntryIds(key)),
 );
 
 const names = (

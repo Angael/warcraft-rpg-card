@@ -7,7 +7,7 @@
  */
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import {
-  CLASS_RESOURCE_RULES,
+  CLASS_RESOURCES,
   type ClassResourceKey,
 } from "@/domain/engine/classResources";
 import type { Character } from "@/types/character";
@@ -31,7 +31,7 @@ export const classResourcePools = (
   character: Character,
 ): ClassResourcePool[] => {
   const derived = deriveCharacter(character).resources;
-  return CLASS_RESOURCE_RULES.flatMap(({ key, name }) => {
+  return CLASS_RESOURCES.flatMap(({ key, name }) => {
     const own = character.resources[key];
     const rules = derived[key];
     return own && rules

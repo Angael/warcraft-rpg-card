@@ -71,6 +71,12 @@ const data: RaceFile = {
       text: "zyskujesz dostęp do Wielkiej Księgi Grzybów. Otrzymujesz zdolność „Zgrzybiały Osobnik” z tej księgi, nawet jeśli nie spełniasz warunków, jednak Awanse liczą się dopiero od poziomu 8mego postaci. Nie możesz wykupić zdolności „Grzyb z Wnętrza” tej księgi. Jeśli nie masz zasobu Energii, otrzymujesz go: wynosi 5+1/5 poziomu.",
       grants: [
         {
+          kind: "pool",
+          resource: "energy",
+          formula: "5+1/5 poziomu",
+          onlyWithout: true,
+        },
+        {
           kind: "ability",
           abilityId: "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik",
         },

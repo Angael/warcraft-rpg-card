@@ -111,7 +111,9 @@ export type FormulaInput = Readonly<
 type Term = (input: FormulaInput, size: string | undefined) => number;
 
 const variable = (name: string): Term => {
-  const key = /^[A-Z]{2,3}$/.test(name) ? name : name.toLowerCase();
+  const key = /^[A-Z]{2,3}$/.test(name)
+    ? name
+    : name.toLowerCase().replace(/^poziomu$/, "poziom");
   return (input) => {
     const value = input[key];
     if (value === undefined) throw new Error(`Formula needs ${key}`);
@@ -123,8 +125,8 @@ const parseTerm = (raw: string): Term | null => {
   const term = raw.trim();
   // Added by the caller: skill rank, equipment.
   if (term === "odpowiedni modyfikator") return null;
-  // "8 (mały*) lub 10 (średni*) lub 12 (duży*)"
-  const sizes = [...term.matchAll(/(\d+) \((\p{L}+)\*\)/gu)];
+  // "8 (mały*) lub 10 (średni*) lub 12 (duży*)", the star only where a note explains it
+  const sizes = [...term.matchAll(/(\d+) \((\p{L}+)\*?\)/gu)];
   if (sizes.length) {
     const bySize = new Map(sizes.map(([, n, size]) => [size!, Number(n)]));
     const medium = bySize.get("średni");
@@ -148,11 +150,32 @@ const parseTerm = (raw: string): Term | null => {
     return (input, size) =>
       (a(input, size) * b(input, size)) / Number(product[3]);
   }
+  // "(poziom x (SPT + STA)) / 20"
+  const bracketed = /^\((\p{L}+) x \((.+)\)\) \/ (\d+)$/u.exec(term);
+  if (bracketed) {
+    const [a, sum] = [variable(bracketed[1]!), compileFormula(bracketed[2]!)];
+    return (input, size) =>
+      (a(input, size) * sum(input, size)) / Number(bracketed[3]);
+  }
   if (/^\p{L}+$/u.test(term)) return variable(term);
   throw new Error(`Unreadable handbook formula term: ${term}`);
 };
 
-/** Compiles a printed formula: a sum of the terms above, or "1/2 x (SPT + CHA)". Not rounded. */
+/** "1/5 CHA - 2 + 1/10 poziomu" → its terms with their signs; what stands in brackets stays one term. */
+const signedTerms = (formula: string): { sign: 1 | -1; term: string }[] => {
+  const parts: { sign: 1 | -1; term: string }[] = [{ sign: 1, term: "" }];
+  let depth = 0;
+  for (const token of formula.split(/([()+]| - )/)) {
+    if (token === "(") depth++;
+    if (token === ")") depth--;
+    if (depth === 0 && (token === "+" || token === " - "))
+      parts.push({ sign: token === "+" ? 1 : -1, term: "" });
+    else parts[parts.length - 1]!.term += token;
+  }
+  return parts;
+};
+
+/** Compiles a printed formula: terms above added or subtracted, or "1/2 x (SPT + CHA)". Not rounded. */
 export const compileFormula = (
   formula: string,
 ): ((input: FormulaInput, size?: string) => number) => {
@@ -162,12 +185,17 @@ export const compileFormula = (
     return (input, size) =>
       (Number(scaled[1]) * sum(input, size)) / Number(scaled[2]);
   }
-  const terms = formula
-    .replace(/\s*%$/, "")
-    .split("+")
-    .flatMap((term) => parseTerm(term) ?? []);
+  const terms = signedTerms(formula.replace(/\s*%$/, "")).flatMap(
+    ({ sign, term }) => {
+      const value = parseTerm(term);
+      return value ? [{ sign, value }] : [];
+    },
+  );
   return (input, size) =>
-    terms.reduce((total, term) => total + term(input, size), 0);
+    terms.reduce(
+      (total, { sign, value }) => total + sign * value(input, size),
+      0,
+    );
 };
 
 export const compileStat = (stat: string) => compileFormula(statFormula(stat));

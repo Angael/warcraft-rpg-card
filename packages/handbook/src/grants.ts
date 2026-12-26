@@ -23,6 +23,7 @@
  *   `movement`, `speed`, `points`, `armor`, `derivedStat`): standing bonuses only. Several sources add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
  *   stored under `choiceKey(entryId, id)` like a choice; no pick, no bonus (pending).
  * - `derivedStat`: a standing change of a number with its own formula (`DERIVED_STATS`).
+ * - `pool`: a resource the entry gives, with its own maximum (top-level only).
  * - `per` on a bonus: the part that grows with another number of the sheet ("1+1/15 SPT").
  * - `abilityOrPoints`: the ability, or PU when the character already owns it (see the type).
  * - `ability`: the entry gives that ability, so the ability's own grants reach the character
@@ -121,6 +122,7 @@ export type SkillGrant =
 export type Grant =
   | ChoiceOptionGrant
   | Conditional<AbilityOrPointsGrant | ChoiceGrant | ModifyAbilityGrant>
+  | PoolGrant
   | TalentProgressionGrant;
 
 /** A path option can change the choices at a talent level. These grants are top-level only. */
@@ -495,6 +497,37 @@ export interface ResourceMaxGrant {
   /** Negative for a penalty ("-1 Życia", "Zmniejsza maksymalną Energię o 4"). */
   amount: number;
   per?: GrantScale;
+}
+
+/** Resources an entry can give; `resourceMax` only raises one the character already has. */
+export const POOL_RESOURCES = [
+  "energy",
+  "rage",
+  "triumph",
+  "runicPower",
+] as const;
+export type PoolResource = (typeof POOL_RESOURCES)[number];
+
+/**
+ * "zyskujesz również zasoby Energii. Twoja Energia jest równa 5+1/5 poziomu": the resource itself. Every class has
+ * Energia without one. Of several grants of one resource the character has one maximum, never a sum; which one is
+ * decided in apps/web › domain/engine/pools.ts.
+ */
+export interface PoolGrant {
+  kind: "pool";
+  /** `energyOrRage`: "Energię lub Gniew (w zależności od obecnie posiadanego zasobu)", the one the character lacks. */
+  resource: PoolResource | "energyOrRage";
+  /** The maximum word for word as the text gives it; the engine counts it from these words. */
+  formula: string;
+  /** "Maksymalna ilość Energii to maksymalna ilość Gniewu": `formula` is that sentence. */
+  sameAsEnergy?: true;
+  /** "Energia wojownika zamienia się w Gniew": the class that loses its own Energia for this. */
+  replacesEnergyOf?: string;
+  /** "Jeśli nie masz zasobu Energii": gives way to every other source. */
+  onlyWithout?: true;
+  /** "nie masz wartości Punktów Życia": hits and healing go to this pool, and it comes before any other Energia. */
+  replacesHealth?: true;
+  when?: never;
 }
 
 /** "+1 Punkt Przeznaczenia", "otrzymujesz 1 dodatkowy Punkt Przeznaczenia". */

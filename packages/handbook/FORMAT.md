@@ -172,9 +172,15 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     id saved under `<entryId>/<id>` like a choice ("+2 do trzech wybranych Cech" is ids `a`, `b`, `c`).
   - `resourceMax` `{ resource, amount }`: maximum of `health` (Życie), `energy`, `stamina`
     (Kondycja), `preparationPoints` (Punkty Przygotowania), `runicPower` or `triumph` ("Zwiększa
-    bazową wartość Triumfu"). The class resource's own formula ("Triumf",
-    p.255: "1/5 CHA - 2 + 1/10 poziomu") is engine code (`apps/web/src/domain/engine/
-    classResources.ts`), floored once after these bonuses.
+    bazową wartość Triumfu"). The resource itself comes from a
+    `pool` grant and is floored once after these bonuses.
+  - `pool` `{ resource, formula, sameAsEnergy?, replacesEnergyOf?, onlyWithout?, replacesHealth? }`: a resource the entry
+    gives ("Twoja Energia jest równa 5+1/5 poziomu"): `energy`, `rage`, `triumph`, `runicPower`, or `energyOrRage` for the
+    one the character lacks ("Zasoby Mórz"). `formula` quotes the maximum word for word; the sheet counts it from those
+    words (`compileFormula` in `apps/web/src/lib/handbookRules.ts`, which throws on words it cannot read). `sameAsEnergy`:
+    as much as Energia ("Gniew"). `replacesEnergyOf`: the class whose own Energia turns into it. `onlyWithout`: "Jeśli nie
+    masz zasobu Energii". `replacesHealth`: "nie masz wartości Punktów Życia". Top-level only. The Energia every class has
+    needs no grant. Which of several grants counts: `apps/web/src/domain/engine/pools.ts`.
   - `destinyPoints` `{ amount }`: "+1 Punkt Przeznaczenia", "1 dodatkowy Punkt Przeznaczenia",
     also on an ability ("Szczęście Zabójcy": "Daje dodatkowy Punkt Przeznaczenia").
   - `movement` `{ movement, charge, run }`: "zasięg ruchów +1/+1/+2" (Ruch / Szarża / Bieg).

@@ -29,6 +29,7 @@ import {
   GRANT_POINT_POOLS,
   GRANT_RESOURCES,
   type Grant,
+  type PoolGrant,
   STAT_GRANT_KINDS,
   type SkillGrant,
   choiceKey,
@@ -404,6 +405,7 @@ const innerGrantIssues = (
     (grant.kind === "choice" ||
       grant.kind === "modifyAbility" ||
       grant.kind === "abilityOrPoints" ||
+      grant.kind === "pool" ||
       isTalentProgressionKind(grant.kind))
   )
     return [`${grant.kind}: not allowed inside another grant`];
@@ -661,6 +663,11 @@ export const grantIssues = (
         // Existence and parentage: checked below against the handbook.
         continue;
       }
+      if (isObject(grant) && grant.kind === "pool") {
+        for (const msg of poolGrantIssues(grant, entry, byId))
+          issues.push(`${at}: ${msg}`);
+        continue;
+      }
       // Unlocks, ability modifications and abilities of a class/path option/talent.
       const unlockIssues = unlockGrantIssues(grant, entry, byId);
       if (unlockIssues) {
@@ -802,6 +809,49 @@ const RESOURCE_WORDS: Record<string, RegExp> = {
   preparationPoints: /Przygotowani/i,
   triumph: /Triumf/i,
   runicPower: /Mocy Runicznej/i,
+};
+
+const POOL_WORDS: Record<PoolGrant["resource"], readonly RegExp[]> = {
+  energy: [/Energi/],
+  rage: [/Gniew/],
+  energyOrRage: [/Energi/, /Gniew/],
+  triumph: [/Triumf/],
+  runicPower: [/Mocy? Runiczn/],
+};
+
+/** A `pool` grant quotes its maximum from the text, which also names the resource and the class that swaps its own. */
+export const poolGrantIssues = (
+  grant: Record<string, unknown>,
+  entry: HandbookEntry,
+  byId: ReadonlyMap<string, HandbookEntry>,
+): string[] => {
+  const { resource, formula, replacesEnergyOf } = grant;
+  const label = `pool ${String(resource)}`;
+  const text = grantText(entry).map(stripLinks).join("\n");
+  const words = Object.hasOwn(POOL_WORDS, String(resource))
+    ? POOL_WORDS[resource as PoolGrant["resource"]]
+    : undefined;
+  if (!words) return [`${label}: unknown resource`];
+  if (typeof formula !== "string" || !formula)
+    return [`${label}: needs a formula`];
+  const issues: string[] = [];
+  // "6" must not pass on the 6 of "16" or "6+1/5".
+  const quote = formula.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (!new RegExp(`(?<![\\d/+])${quote}(?!\\d|/|\\s*\\+)`).test(text))
+    issues.push(`${label}: the text does not state "${formula}"`);
+  if (!words.every((word) => word.test(text)))
+    issues.push(`${label}: the text does not name the resource`);
+  if (grant.replacesHealth && !/nie masz wartości Punktów Życia/.test(text))
+    issues.push(`${label}: the text does not take Życie away`);
+  if (grant.onlyWithout && !/Jeśli nie (masz|posiadasz)/i.test(text))
+    issues.push(`${label}: the text has no "jeśli nie masz"`);
+  if (
+    replacesEnergyOf !== undefined &&
+    (byId.get(String(replacesEnergyOf))?.kind !== "class" ||
+      !/zamienia się w/.test(text))
+  )
+    issues.push(`${label}: the text does not turn a class's Energia into it`);
+  return issues;
 };
 
 const DECREASE = /zmniejsz|spada|traci/i;

@@ -25,6 +25,7 @@ const data: SchoolFile = {
       text: "Rycerz Śmierci zyskuje dodatkowy zasób w postaci Mocy Runicznej [MR]. Postać może mieć maksymalnie 6 punktów tego zasobu. Każdą walkę zaczynasz z połową maksymalnej Mocy Runicznej. Na koniec każdej tury walki generujesz 1 punkt Mocy Runicznej.",
       circle: 1,
       activation: "pasywna",
+      grants: [{ kind: "pool", resource: "runicPower", formula: "6" }],
     },
     {
       id: "ability:czarna_ksiega_smierci:glod_ostrza",

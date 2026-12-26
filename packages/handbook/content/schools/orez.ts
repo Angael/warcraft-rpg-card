@@ -180,6 +180,13 @@ const data: SchoolFile = {
       text: "Wojownik zyskuje dostęp do specjalnego zasobu – Triumfu. Jego wartość to 1/5 CHA - 2 + 1/10 poziomu. Generujesz 1 punkt „Triumfu” za każde 30 minut poza walką. Triumf jest wykorzystywany do rzucania okrzyków bojowych. Okrzyki wojownika są akcjami darmowymi, ale możliwym jest użycie maksymalnie 1 okrzyku na turę.",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        {
+          kind: "pool",
+          resource: "triumph",
+          formula: "1/5 CHA - 2 + 1/10 poziomu",
+        },
+      ],
     },
     {
       id: "ability:orez:zwycieski_zryw",

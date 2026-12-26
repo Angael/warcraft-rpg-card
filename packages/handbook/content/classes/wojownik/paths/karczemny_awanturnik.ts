@@ -44,6 +44,7 @@ const data: PathFile = {
           classPathId: "classPath:wojownik:karczemny_awanturnik",
           level: 1,
           grants: [
+            { kind: "pool", resource: "energy", formula: "4+1/5 STA" },
             {
               kind: "talentOption",
               level: 10,

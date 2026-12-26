@@ -9,8 +9,8 @@
  * other owned abilities. So do the numeric bonuses (characteristics, resource
  * maxima, destiny points, movement, speed, PU pools, armor), abilities, book
  * access, circles, book-wide ability chance bonuses, free alchemy recipes and
- * ability modifications (./handbookUnlocks.ts). Class resource maxima with a
- * handbook formula ("Triumf") come from ./classResources.ts. Path options and talents come from
+ * ability modifications (./handbookUnlocks.ts). Resources an entry gives
+ * (`pool` grants: Gniew, "Triumf") come from ./pools.ts. Path options and talents come from
  * the picks and the level (./progression.ts); "the ability, or PU if owned" is a handbook grant
  * (`abilityOrPoints`). An ability that is a quest gives its grants only once it is done (domain/quests);
  * some quests are done by what the sheet itself says, so derive() repeats until no more of them complete.
@@ -61,6 +61,7 @@ import {
   DERIVED_STATS,
   type DerivedStat,
   type GrantPointPool,
+  type PoolResource,
 } from "@wrpg/handbook";
 import { abilityCount } from "./abilityCounts";
 import {
@@ -69,7 +70,7 @@ import {
   type EngineModifier,
   LEGACY_ABILITY_SOURCE,
 } from "./baseInputs";
-import { CLASS_RESOURCE_RULES, type ClassResourceKey } from "./classResources";
+import { CLASS_RESOURCES, type ClassResourceKey } from "./classResources";
 import { type ScaleValues, hasScales, resolveScales } from "./grantScales";
 import {
   type GrantedEntry,
@@ -198,15 +199,6 @@ export interface DerivedStatModifiers {
   useHigherOf?: { from: Characteristic; to: Characteristic; sourceId: string };
 }
 
-export interface DerivedClassResource {
-  formula: string;
-  /** Unfloored, from the handbook formula. */
-  base: number;
-  /** Floor of base + bonus, never below 0. */
-  max: number;
-  bonus: Breakdown;
-}
-
 export interface DerivedCharacter {
   /** Class identity used by rules that check access to class books. */
   classId?: EngineInputs["classId"];
@@ -221,9 +213,9 @@ export interface DerivedCharacter {
     stamina: { max: number; bonus: Breakdown };
     preparationPoints: { max: number; bonus: Breakdown };
     destinyPoints: { max: number; bonus: Breakdown };
-    /** Class resources, each only when the character owns the ability that gives it (./classResources.ts). */
-    triumph?: DerivedClassResource;
-    runicPower?: DerivedClassResource;
+    /** Class resources, each only when the character owns the ability that gives it (./pools.ts). */
+    triumph?: DerivedPool;
+    runicPower?: DerivedPool;
   };
   armorBonus: Breakdown;
   /** What grants and items change in Odwaga, Szarża's damage, Obciążenie, critical chance and UM. */
@@ -870,38 +862,39 @@ const deriveWith = (
   const resource = (key: ResourceBonusKey) =>
     resourceBonus[key] ?? emptyBreakdown();
   const healthBonus = resource("health");
+  const poolNumbers = {
+    ...Object.fromEntries(CHARACTERISTICS.map((stat) => [stat, total(stat)])),
+    poziom: inputs.level,
+  };
   const derivedPool = (
-    key: "energy" | "rage",
-    energyMax: number,
+    key: PoolResource,
+    energyMax = 0,
   ): DerivedPool | undefined => {
     const rule = pools[key];
     if (!rule) return undefined;
-    const { base, replacesHealth: _, ...source } = rule;
+    const { entryId, formula } = rule;
     const bonus = resource(key);
-    const value = base({
-      stat: total,
-      level: inputs.level,
+    const base = rule.base({
+      numbers: poolNumbers,
       size: inputs.size,
       energyMax,
     });
-    return { ...source, max: floorNonNegative(value + bonus.total), bonus };
-  };
-  const energy = derivedPool("energy", 0);
-  const rage = derivedPool("rage", energy?.max ?? 0);
-  const staminaBonus = resource("stamina");
-  const classResources: Partial<
-    Record<ClassResourceKey, DerivedClassResource>
-  > = {};
-  for (const { key, abilityId, formula, ...rule } of CLASS_RESOURCE_RULES) {
-    if (!abilities[abilityId]) continue;
-    const base = rule.base({
-      stat: total,
-      level: inputs.level,
-    });
-    const bonus = resource(key);
     // Whole points: floor once, after the bonuses (p.255 "1/5 CHA - 2 + 1/10 poziomu").
     const max = floorNonNegative(base + bonus.total);
-    classResources[key] = { formula, base, max, bonus };
+    return {
+      ...(entryId ? { entryId } : {}),
+      ...(formula ? { formula } : {}),
+      max,
+      bonus,
+    };
+  };
+  const energy = derivedPool("energy");
+  const rage = derivedPool("rage", energy?.max);
+  const staminaBonus = resource("stamina");
+  const classResources: Partial<Record<ClassResourceKey, DerivedPool>> = {};
+  for (const { key } of CLASS_RESOURCES) {
+    const pool = derivedPool(key);
+    if (pool) classResources[key] = pool;
   }
 
   return {
