@@ -10,7 +10,7 @@ export default defineConfig({
   // Cloud saves API (apps/api, `pnpm dev:api`); in production the API server also serves this app.
   server: {
     proxy: {
-      "/.well-known/oauth-": {
+      "^/(?:llms[.]txt|wiki(?:/[^?]*)?[.]md)(?:[?]|$)": {
         target: process.env.API_URL ?? "http://localhost:8787",
         xfwd: true,
       },

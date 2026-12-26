@@ -1,22 +1,17 @@
 /** Exercise the real HTTP transport, including access changes between calls on the same connection. */
 import { expect, test } from "bun:test";
-import { newNoteId } from "@wrpg/campaign";
 import { PRIVATE_TEXTS } from "../campaignRoutes";
-import { make, table } from "../testTable";
-import {
-  MAX_PENDING_CLIENTS,
-  type Permission,
-  digest,
-  permissions,
-  secret,
-} from "./access";
-
+import { make as fixture } from "../testTable";
+import { digest, secret } from "./access";
+const key = secret();
+function make() {
+  const config = { key, user: 1, texts: true };
+  return { ...fixture(config), config };
+}
 type Test = ReturnType<typeof make>;
-function agent(
-  t: Test,
-  user: number,
-  token = t.db.mcp.connect({ user, name: "test", scopes: permissions.options }),
-) {
+function agent(t: Test, user: number) {
+  expect(user).toBe(t.config.user);
+  const token = key;
   return async (name: string, args: object = {}) => {
     const r = await t.app.request("/mcp", {
       method: "POST",
@@ -41,49 +36,6 @@ function agent(
       : JSON.parse(response.result.content[0].text);
   };
 }
-test("MCP never discloses GM notes by search, known ID, hidden parent, or after sharing is revoked", async () => {
-  const t = await table();
-  const call = agent(t, t.ala.id);
-  const edit = async (body: object) =>
-    expect(
-      (await t.gm.request(`campaigns/${t.id}/notes`, "POST", body)).status,
-    ).toBe(200);
-  const hidden = newNoteId();
-  const visible = newNoteId();
-  for (const [id, title, parentId] of [
-    [hidden, "SECRET", null],
-    [visible, "Tawerna", hidden],
-  ])
-    await edit({
-      type: "add",
-      id,
-      title,
-      text: `${title} text`,
-      parentId,
-      beforeId: null,
-    });
-  await edit({ type: "share", id: visible, shared: true });
-  const slug = "sali";
-  expect(
-    await call("search_campaign_notes", { slug, query: "SECRET" }),
-  ).toEqual([]);
-  expect(await call("get_campaign_note", { slug, id: hidden })).toBeNull();
-  expect(await call("search_campaign_notes", { slug })).toEqual([
-    { id: visible, title: "Tawerna", kind: "note" },
-  ]);
-  expect(await call("get_campaign_note", { slug, id: visible })).toEqual({
-    id: visible,
-    title: "Tawerna",
-    kind: "note",
-    text: "Tawerna text",
-  });
-  expect(
-    await agent(t, t.stranger.id)("get_campaign_note", { slug, id: visible }),
-  ).toBeNull();
-  await edit({ type: "share", id: visible, shared: false });
-  expect(await call("get_campaign_note", { slug, id: visible })).toBeNull();
-  expect(await call("search_campaign_notes", { slug })).toEqual([]);
-});
 const input = {
   name: "Varian",
   raceId: "race:ludzie",
@@ -118,7 +70,39 @@ test("wizard, clone, permissions, atomic edits, stale writes and history", async
     }),
   ).toBeNull();
   expect(t.db.listCharacterVersions(u.id, slug)).toHaveLength(0);
-  const edit = () => call("update_character", { ...args, dryRun: false });
+
+  const preview = await call("update_character", args);
+  const edit = () =>
+    call("update_character", {
+      ...args,
+      previewId: preview.previewId,
+      confirmedByUser: true,
+      dryRun: false,
+    });
+  expect(
+    await call("update_character", {
+      ...args,
+      dryRun: false,
+      confirmedByUser: true,
+    }),
+  ).toBeNull();
+  expect(
+    await call("update_character", {
+      ...args,
+      previewId: preview.previewId,
+      dryRun: false,
+    }),
+  ).toBeNull();
+  const other = await call("update_character", args);
+  expect(
+    await call("update_character", {
+      ...args,
+      actions: [...args.actions, ...args.actions],
+      previewId: other.previewId,
+      dryRun: false,
+      confirmedByUser: true,
+    }),
+  ).toBeNull();
   expect((await edit()).summary.experience.level).toBe(2);
   expect(await edit()).toBeNull();
   expect(t.db.listCharacterVersions(u.id, slug)).toHaveLength(1);
@@ -128,89 +112,49 @@ test("wizard, clone, permissions, atomic edits, stale writes and history", async
     dryRun: false,
   });
   expect(copy.slug).not.toBe(slug);
-  t.db.mcp.set(u.id, copy.slug, "read");
+  const copyArgs = { ...args, slug: copy.slug, revision: copy.revision };
+  const beforeLock = await call("update_character", copyArgs);
+  expect(beforeLock.previewId).toBeTruthy();
+  const lock = await t.app.request("/api/mcp/settings", {
+    method: "POST",
+    headers: {
+      ...u.headers,
+      origin: "http://localhost",
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ type: "policy", slug: copy.slug, mode: "read" }),
+  });
+  expect(lock.status).toBe(200);
   expect(
     await call("update_character", {
       ...args,
       slug: copy.slug,
       revision: copy.revision,
+      confirmedByUser: true,
+      previewId: beforeLock.previewId,
       dryRun: false,
     }),
   ).toBeNull();
   t.db.mcp.set(u.id, slug, "private");
   expect(await call("get_character", { slug })).toBeNull();
   expect(await call("list_characters")).toHaveLength(1);
-  expect(
-    await agent(t, (await t.user("two")).id)("get_character", {
-      slug: copy.slug,
-    }),
-  ).toBeNull();
-});
-test("OAuth binds consent, redirect and single-use code to PKCE. Cookies alone never authorize tools", async () => {
-  const t = make();
-  const u = await t.user("oauth");
-  const post = (path: string, data: object) =>
-    t.app.request(`/api/mcp/${path}`, {
-      method: "POST",
-      headers: {
-        ...u.headers,
-        origin: "http://localhost",
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-  expect((await t.app.request("/mcp", { headers: u.headers })).status).toBe(
-    401,
-  );
-  const redirect_uri = "https://example.org/cb";
-  const { client_id } = (await (
-    await post("register", { redirect_uris: [redirect_uri] })
-  ).json()) as { client_id: string };
-  const verifier = secret();
-  const request = {
-    client_id,
-    redirect_uri,
-    code_challenge: digest(verifier),
-    code_challenge_method: "S256",
-    response_type: "code",
-  };
-  const authorize = (q: object) =>
-    post("settings", { type: "authorize", request: q, scopes: ["read"] });
-  expect(
-    (await authorize({ ...request, redirect_uri: "https://evil.example/" }))
-      .status,
-  ).toBe(400);
-  const consent = await authorize(request);
-  expect(consent.status).toBe(200);
-  const code = new URL(
-    ((await consent.json()) as { redirect: string }).redirect,
-  ).searchParams.get("code")!;
-  const redeem = () =>
-    t.app.request("/api/mcp/token", {
-      method: "POST",
-      body: new URLSearchParams({
-        client_id,
-        redirect_uri,
-        code,
-        code_verifier: verifier,
-        grant_type: "authorization_code",
-      }),
-    });
-  const { access_token } = (await (await redeem()).json()) as {
-    access_token: string;
-  };
-  expect(access_token).toBeTruthy();
-  expect((await redeem()).status).toBe(400);
-  const call = agent(t, u.id, access_token);
-  expect((await call("get_game_overview")).version).toBe("10.1.0");
-  expect(await call("create_character", input)).toBeNull();
-  await post("settings", {
-    type: "revoke",
-    id: t.db.mcp.connections(u.id)[0].id,
-  });
-  expect(t.db.mcp.authenticate(access_token)).toBeNull();
-});
 
+  const stranger = await t.user("two", "outside");
+  expect(await call("get_character", { slug: "outside" })).toBeNull();
+  expect((await stranger.request("mcp/settings")).status).toBe(404);
+});
+async function confirmed(call: ReturnType<typeof agent>, args: object) {
+  const { previewId } = await call("update_character", {
+    ...args,
+    dryRun: true,
+  });
+  return call("update_character", {
+    ...args,
+    previewId,
+    confirmedByUser: true,
+    dryRun: false,
+  });
+}
 test("the sheet engine prices purchases and the browser restores the previous version, including private text", async () => {
   const t = make();
   const u = await t.user("builder");
@@ -225,10 +169,9 @@ test("the sheet engine prices purchases and the browser restores the previous ve
     (o: { state: { affordable: boolean }; unmet: unknown[] }) =>
       o.state.affordable && !o.unmet.length,
   ).id;
-  const update = await call("update_character", {
+  const update = await confirmed(call, {
     slug,
     revision,
-    dryRun: false,
     actions: [
       {
         type: "select_path",
@@ -249,14 +192,6 @@ test("the sheet engine prices purchases and the browser restores the previous ve
   expect(
     (await call("explain_stat", { slug, stat: "speed" })).text,
   ).toBeTruthy();
-  const limited = agent(
-    t,
-    u.id,
-    t.db.mcp.connect({ user: u.id, name: "reader", scopes: ["read"] }),
-  );
-  expect(
-    JSON.stringify(await limited("get_character", { slug, section: "all" })),
-  ).not.toContain("PRIVATE");
   expect(
     (await call("get_character", { slug, section: "background" })).result,
   ).toBe("PRIVATE");
@@ -283,100 +218,6 @@ test("the sheet engine prices purchases and the browser restores the previous ve
   expect(t.db.listCharacterVersions(u.id, slug)).toHaveLength(2);
   t.db.deleteCharacter(u.id, slug);
   expect(t.db.mcp.policy(u.id, slug)).toBe("read");
-});
-
-test("party summaries exclude enemies, private text and hidden allies, even with every scope", async () => {
-  const t = await table();
-  const call = agent(t, t.ala.id);
-  await t.olek.save("dalinar", {
-    background: "SECRET",
-    notes: [{ text: "SECRET" }],
-    gear: [{ name: "Topór", notes: "SECRET" }],
-  });
-  for (const [kind, name] of [
-    ["enemy", "SECRET enemy"],
-    ["ally", "Ork"],
-    ["ally", "SECRET hidden"],
-  ] as const) {
-    const id = `npc:test-${name.split(" ").at(-1)}`;
-    expect(
-      (
-        await t.gm.act(t.id, {
-          type: "addNpc",
-          id,
-          kind,
-          name,
-          initiative: null,
-          health: { current: 10, max: 10 },
-        })
-      ).status,
-    ).toBe(200);
-    if (!name.endsWith("hidden"))
-      expect(
-        (
-          await t.gm.act(t.id, {
-            type: "place",
-            participantId: id,
-            to: "table",
-            beforeId: null,
-          })
-        ).status,
-      ).toBe(200);
-  }
-  const result = await call("get_campaign", { slug: "sali" });
-  expect(result.allies).toEqual([
-    { name: "Ork", health: { current: 10, max: 10 } },
-  ]);
-  expect(JSON.stringify(result)).toContain("Topór");
-  expect(JSON.stringify(result)).not.toContain("SECRET");
-  const limited = agent(
-    t,
-    t.ala.id,
-    t.db.mcp.connect({ user: t.ala.id, name: "reader", scopes: ["read"] }),
-  );
-  for (const tool of ["get_campaign", "search_campaign_notes"])
-    expect(await limited(tool, { slug: "sali" })).toBeNull();
-});
-
-test("personal tokens are issued only from the same origin, and cannot administer access", async () => {
-  const t = make();
-  const u = await t.user("owner", "protected");
-  const path = "/api/mcp/settings";
-  const post = (headers: Record<string, string>, body: object) =>
-    t.app.request(path, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        origin: "http://localhost",
-        ...headers,
-      },
-      body: JSON.stringify(body),
-    });
-  const body = { type: "token", name: "test", scopes: permissions.options };
-  expect(
-    (await post({ ...u.headers, origin: "https://other.example" }, body))
-      .status,
-  ).toBe(403);
-  const { token } = (await (await post(u.headers, body)).json()) as {
-    token: string;
-  };
-  expect(token).toBeTruthy();
-  expect(
-    (
-      await post(
-        { authorization: `Bearer ${token}` },
-        { type: "policy", slug: "protected", mode: "write" },
-      )
-    ).status,
-  ).toBe(403);
-  expect(t.db.mcp.policy(u.id, "protected")).toBe("read");
-  expect(await (await u.request("mcp/settings")).text()).not.toContain(token);
-  const call = agent(t, u.id, token);
-  const [race] = await call("search_entries", { kind: "race", limit: 1 });
-  expect((await call("get_entries", { ids: [race.id] }))[0].id).toBe(race.id);
-  expect(
-    (await call("search_handbook", { page: race.page }))[0].text.length,
-  ).toBeGreaterThan(10);
 });
 
 test("development is bought in the sheet's paid steps only", async () => {
@@ -440,10 +281,9 @@ test("an agent's edit saved over by a stale tab stays in the history, and edits 
   expect(daily()).toHaveLength(9);
   let { revision } = await call("get_character", { slug });
   for (let i = 0; i < 15; i++)
-    ({ revision } = await call("update_character", {
+    ({ revision } = await confirmed(call, {
       slug,
       revision,
-      dryRun: false,
       actions: [{ type: "write", field: "background", text: `EDIT ${i}` }],
     }));
   expect(daily()).toHaveLength(9);
@@ -458,27 +298,6 @@ test("an agent's edit saved over by a stale tab stays in the history, and edits 
   expect(versions().filter((v) => v.data.includes("EDIT 14"))).toHaveLength(1);
 });
 
-test("a flood of registrations never refuses a new client or drops a consented one", () => {
-  const { db } = make();
-  const { mcp } = db;
-  const { id } = db.upsertUser({ email: "a@x.com" });
-  const client = { name: "x", redirects: ["https://example.org/cb"] };
-  const consented = mcp.register(client);
-  mcp.code({
-    user: id,
-    scopes: [],
-    name: "x",
-    client: consented,
-    redirect: client.redirects[0],
-    challenge: "",
-  });
-  const oldest = mcp.register(client);
-  for (let i = 0; i < MAX_PENDING_CLIENTS; i++) mcp.register(client);
-  expect(mcp.client(oldest)).toBeNull();
-  expect(mcp.client(mcp.register(client))).toEqual(client);
-  expect(mcp.client(consented)).toEqual(client);
-});
-
 test("without the texts permission no private text of the campaign list, nor any note, is returned", async () => {
   const t = make();
   const u = await t.user("texts");
@@ -491,14 +310,55 @@ test("without the texts permission no private text of the campaign list, nor any
     { id: "n", title: "SECRET", content: "", createdAt: "2026-01-01" },
   ];
   t.db.putCharacter(u.id, slug, JSON.stringify(save), "");
-  const read = (scopes: Permission[]) =>
-    agent(
-      t,
-      u.id,
-      t.db.mcp.connect({ user: u.id, name: "r", scopes }),
-    )("get_character", { slug, section: "all" }).then((r) => JSON.stringify(r));
-  expect(await read(["read"])).not.toContain("SECRET");
-  const all = await read(["read", "texts"]);
+
+  const read = async () =>
+    JSON.stringify(
+      await agent(t, u.id)("get_character", { slug, section: "all" }),
+    );
+  t.config.texts = false;
+  expect(await read()).not.toContain("SECRET");
+  t.config.texts = true;
+  const all = await read();
   for (const key of Object.keys(PRIVATE_TEXTS))
     expect(all).toContain(key === "notes" ? "SECRET" : `SECRET ${key}`);
+});
+
+test("Only the configured key may call character tools. No campaign or wiki tools are exposed", async () => {
+  const t = make();
+  const u = await t.user("one", "original");
+  const list = (token: string) =>
+    t.app.request("/mcp", {
+      method: "POST",
+      headers: {
+        ...u.headers,
+        authorization: `Bearer ${token}`,
+        accept: "application/json, text/event-stream",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+    });
+  expect((await list(secret())).status).toBe(401);
+  expect((await fixture().app.request("/mcp")).status).toBe(404);
+  const { result } = (await (await list(key)).json()) as {
+    result: { tools: { name: string }[] };
+  };
+  expect(result.tools.map((t) => t.name).sort()).toEqual([
+    "clone_character",
+    "create_character",
+    "explain_stat",
+    "get_available_upgrades",
+    "get_character",
+    "get_pending_choices",
+    "get_progression",
+    "list_characters",
+    "update_character",
+  ]);
+  expect((await agent(t, u.id)("list_characters"))[0].editable).toBe(false);
+  expect(
+    (
+      await t.app.request("/api/mcp/settings", {
+        headers: { authorization: `Bearer ${key}` },
+      })
+    ).status,
+  ).toBe(404);
 });

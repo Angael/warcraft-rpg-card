@@ -24,6 +24,7 @@ import {
 } from "./google.ts";
 import { addMcp } from "./mcp/routes";
 import { noteFiles } from "./noteFiles.ts";
+import { addWikiMarkdown } from "./wikiMarkdown";
 
 const COOKIE = "wrpg_session";
 const GOOGLE_ATTEMPT_COOKIE = "__Host-wrpg_google_attempt";
@@ -38,6 +39,7 @@ const SLUG_RE = /^[^/\\\s]{1,128}$/u;
 const CALLBACK_PATH = "/api/auth/google/callback";
 
 export interface AppOptions {
+  mcp?: import("./mcp/access").McpConfig;
   db: Db;
   /** Folder of the pictures and files in campaign notes. */
   filesDir: string;
@@ -206,7 +208,13 @@ export function createApp(opts: AppOptions) {
   app.get("/api/auth/me", (c) => {
     const user = sessionUser(c);
     return c.json({
-      user: user ? { ...publicUser(user), isAdmin: isAdmin(user) } : null,
+      user: user
+        ? {
+            ...publicUser(user),
+            isAdmin: isAdmin(user),
+            ...(opts.mcp?.user === user.id ? { mcpEnabled: true } : {}),
+          }
+        : null,
     });
   });
 
@@ -216,7 +224,8 @@ export function createApp(opts: AppOptions) {
     noteFiles(opts.filesDir),
     sessionUser,
   );
-  addMcp(app, db, origin, sessionUser, campaigns.characterSaved);
+  addWikiMarkdown(app);
+  addMcp(app, db, origin, sessionUser, campaigns.characterSaved, opts.mcp);
   const gzip = compress({ encoding: "gzip", threshold: 0 });
   app.use("/api/characters/*", gzip);
   app.use("/api/admin/users/:userId/characters/*", gzip);

@@ -91,7 +91,7 @@ import {
   wikiIndex,
 } from "../lib/wikiIndex";
 import type { WikiSummary } from "../lib/wikiSummary";
-import { Crumbs } from "./WikiShared";
+import { Crumbs, MarkdownLink } from "./WikiShared";
 import { FINDER_MIN_WIDTH, KIND_FINDERS, finderHref } from "./kindFinders";
 import s from "./wiki.module.css";
 
@@ -1176,6 +1176,7 @@ function EntryPaneArticle({
             <SchoolSiblings hb={hb} entry={entry} />
           </div>
           <span className={s.paneRef}>
+            <MarkdownLink id={entry.id} /> ·
             <PageRef entry={entry} />
           </span>
         </div>

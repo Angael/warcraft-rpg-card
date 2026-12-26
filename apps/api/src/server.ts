@@ -20,6 +20,16 @@ const db = openDb(databasePath);
 const filesDir = join(dirname(databasePath), "campaign-files");
 
 const app = createApp({
+  mcp:
+    process.env.MCP_API_KEY &&
+    process.env.MCP_API_KEY.length >= 32 &&
+    process.env.MCP_USER_ID
+      ? {
+          user: Number(process.env.MCP_USER_ID),
+          key: process.env.MCP_API_KEY,
+          texts: process.env.MCP_PRIVATE_TEXTS === "true",
+        }
+      : undefined,
   db,
   filesDir,
   googleClientId: clientId,

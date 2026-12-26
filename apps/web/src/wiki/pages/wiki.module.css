@@ -1024,3 +1024,14 @@ a.schoolTab:hover {
   text-decoration: underline dotted;
   text-underline-offset: 4px;
 }
+
+.markdown {
+  color: var(--wk-link);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.crumbs .markdown {
+  margin-inline-start: auto;
+}

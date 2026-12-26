@@ -307,7 +307,7 @@ export function AppMenu() {
       >
         Podręcznik
       </MenuItem>
-      {user && (
+      {user?.mcpEnabled && (
         <MenuItem
           leftSection={<Plug size={16} />}
           onSelect={() => navigate("/integracje")}

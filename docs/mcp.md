@@ -1,44 +1,47 @@
-# Warcraft RPG MCP
+# Personal character MCP
 
-## Connect
+The Bun API serves Streamable HTTP at `/mcp` for one configured account.
+Leave the variables unset to disable it. Set these server environment variables
+and restart the API.
 
-The existing Bun server serves Streamable HTTP at `/mcp`. Set `PUBLIC_URL` to
-the canonical HTTPS origin behind a reverse proxy. Forward `/.well-known/*`,
-`/mcp`, `/api/*` and the SPA on the same origin. For local development use the
-Vite origin and the usual Google sign-in configuration. The server supports
-OAuth public clients with dynamic registration, authorization code and S256
-PKCE. Registered callbacks must be HTTPS or loopback HTTP. Tokens expire after
-30 days. Reconnect for a new token. Clients that require a fixed client ID,
-a client secret or refresh tokens can use a manually issued bearer token
-if they support custom headers. Browser session cookies alone cannot call MCP.
+- `MCP_USER_ID` is the numeric account ID from `user.id` in the signed-in
+  browser's `/api/auth/me` response.
+- `MCP_API_KEY` is a random secret of at least 32 characters. Generate one
+  locally with `openssl rand -hex 32`.
+- `MCP_PRIVATE_TEXTS=true` optionally enables private notes, background,
+  phobias, manias, companion and ability notes, and cloning. Off by default.
 
-## Access
+In Hermes and your desktop client, configure the same HTTPS endpoint and
+set the Authorization header to `Bearer <MCP_API_KEY>` using the secret from
+the client's environment. Never put the key in a URL or a browser build.
+Rotate the key on the server to revoke access for both clients.
 
-Every tool requires an active connection, including handbook search. In
-**Integracje MCP** grant only the needed permissions. The connection and the
-individual character must both permit a change. Player-created saves default
-to read-only. Private saves are excluded from the owner's MCP. This setting
-does not change what other players can see at a shared campaign table.
+## Access and confirmation
 
-The private text permission covers notes, backstory, phobias, manias and
-companion and ability notes. Cloning requires that permission. Party access
-shows character summaries and visible allies. Campaign note access includes
-only text currently shared with players, even for the GM's own character.
-Removing access cannot recall data a client has already seen.
+Open **Integracje MCP** on the configured account to hide a character,
+allow reading or allow edits. Player-created saves default to read-only.
+MCP-created characters and copies start editable. The agent cannot change
+permissions, delete characters or read campaigns. All clients share the key.
 
-New slots created with both create and edit permissions are unlocked for all
-connections with edit permission. Change them to read-only when done.
-No MCP tool manages permissions, deletes characters or edits campaigns.
+Creation and cloning default to previews. The agent is instructed to ask
+before saving with `dryRun: false`. Editing an existing slot also requires
+an exact preview. Show the changes and wait for a separate, explicit reply.
+Repeat the same slug, revision and actions with the returned `previewId`,
+`confirmedByUser: true` and `dryRun: false`. The ID is single-use, expires
+after ten minutes and is invalidated on a policy change or server restart.
+The client attests to consent. The server cannot verify a chat reply.
+Keep important characters read-only.
+
+## Public handbook
+
+Start at `/llms.txt` or `/wiki.md` without authentication. Append `.md` to
+a category or entry path, before any query or fragment. Follow the Markdown
+links to related entries. The wiki is independent of the character server.
 
 ## Examples
 
-- Ask for a build review. Start with `get_game_overview`, `list_characters`
-  and `get_character`. Request `section: "all"` for the whole sheet or a
-  single field such as `gear`. Use `explain_stat` for the engine breakdown.
-- Find sources through `search_handbook`, `search_entries`, `get_entries`
-  and `get_related_entries`. Use handbook IDs in choices.
-- Ask about the party using a character slug with `get_campaign`,
-  `search_campaign_notes` and `get_campaign_note`.
+- Use `list_characters` and `get_character` to review a save. Supply
+  `section: "all"` or a field like `gear`. Use `explain_stat` for sources.
 - Start `create_character` with a name, raceId and classId. Repeat with the
   returned originId, pathId and grantChoices. Recommended attributes and
   the default starter kit are preselected. Use `level` for levels 1–25.
