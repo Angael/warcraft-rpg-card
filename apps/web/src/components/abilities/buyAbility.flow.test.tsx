@@ -61,7 +61,6 @@ it("Sali can buy and remove an ability from Dzikość", async () => {
   expect(ownedCard(name)).not.toBeNull();
   editor = await openEditor();
   await user.click(row(editor, name));
-  editor.getByText("Usunięcie zwróci 1 PU.");
   await user.click(editor.getByRole("button", { name: "Usuń" }));
   await editor.findByRole("button", { name: "Wykup za 1 PU" });
   expect(freePu(editor)).toBe(before);
@@ -103,6 +102,28 @@ it("the book select narrows the list to one book", async () => {
   expect(options(editor).length).toBeLessThan(all);
   await user.selectOptions(book, "Wszystkie księgi");
   expect(options(editor)).toHaveLength(all);
+});
+
+it("keeps a foreign circle III purchase after the editor resets to character books", async () => {
+  const { user, openEditor } = await openAbilities();
+  const editor = await openEditor();
+  const toggle = { name: "Wszystkie księgi i kręgi" };
+  const book = editor.getByRole("combobox", { name: "Księga" });
+  expect(within(book).queryByText("Księga Mrozu")).toBeNull();
+  await user.click(editor.getByRole("switch", toggle));
+  await user.selectOptions(book, "Księga Mrozu");
+  await user.click(row(editor, "Pierścień Lodu"));
+  await user.click(
+    editor.getByRole("button", { name: /Wykup za 3 PU|Kup mimo to/ }),
+  );
+  await editor.findByText("Wykupiona");
+
+  const reloaded = await openAbilities();
+  expect(ownedCard("Pierścień Lodu")).not.toBeNull();
+  const reopened = await reloaded.openEditor();
+  reopened.getByRole("switch", { ...toggle, checked: false });
+  row(reopened, "Pierścień Lodu");
+  expect(reopened.queryByText("Zlodowacenie")).toBeNull();
 });
 
 it("a custom ability is added, edited and removed in the editor", async () => {

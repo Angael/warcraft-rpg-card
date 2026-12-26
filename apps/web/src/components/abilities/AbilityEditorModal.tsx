@@ -36,10 +36,7 @@ import {
 } from "@/domain/abilities/editor";
 import { abilityPoolViews } from "@/lib/abilityPoolViews";
 import { formatPu } from "@/lib/formatPu";
-import {
-  calculateAbilityPuPools,
-  calculateComputedPUSpending,
-} from "@/lib/puSpending";
+import { calculateAbilityPuPools } from "@/lib/puSpending";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -59,6 +56,7 @@ import {
   Select,
   Sheet,
   Stack,
+  Switch,
   Title,
   Tooltip,
 } from "@/ui";
@@ -148,6 +146,7 @@ function AbilityEditor({
 
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<EditorFilter>("all");
+  const [allBooks, setAllBooks] = useState(false);
   const [bookId, setBookId] = useState("");
   const [pickedKey, setPickedKey] = useState<string>();
   const [form, setForm] = useState<FormState | null>(() => {
@@ -157,15 +156,6 @@ function AbilityEditor({
       : null;
   });
 
-  const paidPu = useMemo(
-    () =>
-      new Map(
-        calculateComputedPUSpending(character, derived).details.abilities.map(
-          (line) => [line.abilityKey, line.paidCost],
-        ),
-      ),
-    [character, derived],
-  );
   const bookInput = useMemo(
     () => abilityBookInputOf(character, derived),
     [character, derived],
@@ -178,11 +168,11 @@ function AbilityEditor({
   const groups = useMemo(
     () =>
       buildEditorGroups(
-        buildAbilityBook(bookInput),
+        buildAbilityBook(bookInput, allBooks ? "all" : "character"),
         buildAbilityItems(abilities, derived),
         derived,
       ),
-    [bookInput, derived, abilities],
+    [bookInput, derived, abilities, allBooks],
   );
   const books = groups.filter((group) => group.schoolId && group.level === 1);
   // A book lost while the editor is open falls back to all of them.
@@ -295,11 +285,6 @@ function AbilityEditor({
       <AbilityDetail
         key={selected.key}
         entry={selected}
-        paidPu={
-          item
-            ? (paidPu.get(ability.abilityId ?? `custom:${item.index}`) ?? 0)
-            : 0
-        }
         onBuy={() => buy(selected)}
         onRemove={() => remove(selected)}
         onEdit={() => {
@@ -360,17 +345,27 @@ function AbilityEditor({
               count: countEntries(inBook, value),
             }))}
           />
-          <Button
-            variant="subtle"
-            size="compact-sm"
-            leftSection={<Plus size={14} />}
-            style={{ alignSelf: "flex-start" }}
-            onClick={() =>
-              setForm({ index: null, draft: createEmptyAbilityDraft() })
-            }
-          >
-            Dodaj własną
-          </Button>
+          <Group justify="space-between" gap="xs" wrap="wrap">
+            <Button
+              variant="subtle"
+              size="compact-sm"
+              leftSection={<Plus size={14} />}
+              onClick={() =>
+                setForm({ index: null, draft: createEmptyAbilityDraft() })
+              }
+            >
+              Dodaj własną
+            </Button>
+            <Switch
+              label="Wszystkie księgi i kręgi"
+              checked={allBooks}
+              onChange={(event) => {
+                setAllBooks(event.currentTarget.checked);
+                setBookId("");
+                setPickedKey(undefined);
+              }}
+            />
+          </Group>
         </Stack>
       }
       groups={finderGroups}

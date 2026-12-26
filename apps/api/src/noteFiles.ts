@@ -2,7 +2,7 @@
  * Why: the pictures and files of the GM's notes on disk, beside the database and in the same volume: one folder per
  * campaign, `<note id>` for the file and `<note id>.thumb` for its small version, and `cover` for the campaign's picture. Big files (videos) are written as they
  * arrive, never held whole in memory.
- * Use in: campaignNotesRoutes.ts. Keep out: who may read them, and what is known about them (campaignNotesDb.ts).
+ * Use in: campaignNotesRoutes.ts; file names also in unusedFiles.ts. Keep out: who may read them, and what is known about them (campaignNotesDb.ts).
  */
 import { copyFile, mkdir, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
@@ -10,10 +10,24 @@ import { isNoteId } from "@wrpg/campaign";
 
 export type NoteFileVariant = "file" | "thumb";
 
+/** What a file on disk is, by its name; null = not a name this module writes. Keep it equal to the paths below. */
+export type StoredFile =
+  | { kind: "note"; noteId: string }
+  | { kind: "cover" }
+  | { kind: "part" };
+export const storedFileOf = (name: string): StoredFile | null => {
+  if (name.endsWith(".part"))
+    return storedFileOf(name.slice(0, -".part".length)) && { kind: "part" };
+  if (name === "cover") return { kind: "cover" };
+  const noteId = name.replace(/\.thumb$/, "");
+  return isNoteId(noteId) ? { kind: "note", noteId } : null;
+};
+export const isCampaignFolder = (name: string) => /^[\w-]+$/.test(name);
+
 export function noteFiles(root: string) {
   const folder = (campaignId: string) => {
     // Both ids come from URLs; nothing else may ever reach the path.
-    if (!/^[\w-]+$/.test(campaignId)) throw new Error("bad campaign id");
+    if (!isCampaignFolder(campaignId)) throw new Error("bad campaign id");
     return join(root, campaignId);
   };
   const path = (

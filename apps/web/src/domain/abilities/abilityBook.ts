@@ -1,5 +1,5 @@
 /**
- * Why: what the buy book offers (#35): the character's books with each
+ * Why: what the buy book offers (#35): the character's books or the full catalog with each
  * ability's circle, PU price, purchase requirements and access (open,
  * locked and why, affordable), from the handbook text index and the engine's
  * book access (unlocked/lost books, max circle, circle III unlocks). Pure, so
@@ -11,6 +11,7 @@
 import {
   type HandbookAbility,
   type HandbookSchoolId,
+  allSchoolIds,
   handbookAbility,
   handbookSchool,
   schoolAbilities,
@@ -62,7 +63,7 @@ export interface BookCircle {
 export interface BookSection {
   schoolId: HandbookSchoolId;
   name: string;
-  /** Opened by a grant, not one of the class's own books. */
+  /** Outside the class's own books. */
   foreign: boolean;
   circles: BookCircle[];
 }
@@ -123,10 +124,18 @@ export const abilityBookInputOf = (
   };
 };
 
-export const buildAbilityBook = (input: AbilityBookInput): BookSection[] =>
-  bookSchoolIds(input).flatMap(({ schoolId, own }) => {
+export const buildAbilityBook = (
+  input: AbilityBookInput,
+  scope: "character" | "all" = "character",
+): BookSection[] => {
+  const schools =
+    scope === "all"
+      ? allSchoolIds
+      : bookSchoolIds(input).map(({ schoolId }) => schoolId);
+  return schools.flatMap((schoolId) => {
     const school = handbookSchool(schoolId);
     if (!school) return [];
+    const own = school.classId === input.classId;
     const maxCircle = maxCircleOf(schoolId, own, input.classId, input.derived);
     const circles = new Map<number, BookOffer[]>();
     for (const ability of schoolAbilities(schoolId)) {
@@ -137,9 +146,12 @@ export const buildAbilityBook = (input: AbilityBookInput): BookSection[] =>
         text,
       }));
       let state: OfferState;
-      if (Object.hasOwn(input.derived.lostAbilities, ability.id))
+      if (
+        scope === "character" &&
+        Object.hasOwn(input.derived.lostAbilities, ability.id)
+      )
         state = { kind: "locked", reason: "Utracona" };
-      else if (circle > maxCircle)
+      else if (scope === "character" && circle > maxCircle)
         state = {
           kind: "locked",
           reason: `${circleLabel(circle)} niedostępny`,
@@ -168,3 +180,4 @@ export const buildAbilityBook = (input: AbilityBookInput): BookSection[] =>
       },
     ];
   });
+};

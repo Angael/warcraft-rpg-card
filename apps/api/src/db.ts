@@ -3,7 +3,7 @@
  * putCharacter refuses a save in an older format than the stored one (a tab left open across a deploy) and
  * keeps replaced saves in `character_versions`, so an overwritten character can be restored by hand.
  * Use in: the Hono app and API tests.
- * Campaign tables and queries are in campaignDb.ts and campaignNotesDb.ts.
+ * Campaign tables and queries are in campaignDb.ts, campaignNotesDb.ts and unusedFilesDb.ts.
  * Keep out: HTTP, cookies and Google token checks.
  */
 import { Database } from "bun:sqlite";
@@ -20,6 +20,7 @@ import {
 } from "@wrpg/campaign";
 import { campaignQueries } from "./campaignDb.ts";
 import { campaignNotesQueries } from "./campaignNotesDb.ts";
+import { unusedFilesQueries } from "./unusedFilesDb.ts";
 
 export interface UserRow {
   id: number;
@@ -157,6 +158,7 @@ export function openDb(path: string) {
 
   const campaign = campaignQueries(db);
   const campaignNotes = campaignNotesQueries(db);
+  const unusedFiles = unusedFilesQueries(db);
 
   const keepReplacedSave = (
     userId: number,
@@ -264,6 +266,7 @@ export function openDb(path: string) {
   return {
     ...campaign,
     ...campaignNotes,
+    ...unusedFiles,
     editResources: editResources.immediate,
     /** Adds raw session XP to what waits in the save; false for a missing or old-format save. */
     awardXp: (userId: number, slug: string, xp: number) =>

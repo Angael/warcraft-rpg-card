@@ -1,6 +1,6 @@
 /**
  * Why: the GM's materials ("Materiały") at `/campaigns/:id/materials/:noteId?`: the tree of folders, notes, pictures, PDFs and videos on the left,
- * the open one beside it. With nothing open, everything lies on the table or under it, as on the board. Files can be dropped
+ * the open one beside it. With nothing open, everything lies on the table or under it, as on the board. Files and folders can be dropped
  * or pasted anywhere on the page; they go into the open folder or note, and "Dodaj" adds into the open folder. Under the tree: how much space files take.
  * On a phone the tree is the page and a note opens over it.
  * Use in: CampaignPage, for the GM. Keep out: saving and uploading (campaign/notes/notesStore).
@@ -16,10 +16,11 @@ import { MoveDialog } from "@/campaign/notes/components/MoveDialog";
 import { NotePane } from "@/campaign/notes/components/NotePane";
 import { NotesTree } from "@/campaign/notes/components/NotesTree";
 import { TableBoard } from "@/campaign/notes/components/TableBoard";
+import { type DroppedItem, countItems } from "@/campaign/notes/droppedItems";
 import { materialsPath, notePath } from "@/campaign/notes/noteActions";
 import { formatBytes } from "@/campaign/notes/noteTree";
 import {
-  addFiles,
+  addItems,
   dismissUpload,
   editNotes,
   retryUpload,
@@ -32,6 +33,7 @@ import {
   type CampaignNote,
   type CampaignView,
   MAX_CAMPAIGN_FILE_BYTES,
+  MAX_NOTES,
   MAX_NOTE_TEXT,
   branchIds,
   canHold,
@@ -136,12 +138,31 @@ export function GmNotes({
   };
   const here = useRef(noteId);
   here.current = noteId;
-  const add = async (files: File[], parentId: string | null, openIt = true) => {
+  const add = async (
+    source: DroppedItem[] | Promise<DroppedItem[]>,
+    parentId: string | null,
+    openIt = true,
+  ) => {
     const from = noteId;
-    const added = await addFiles(campaignId, files, parentId);
+    setProblem(null);
+    let items: DroppedItem[];
+    try {
+      items = await source;
+    } catch {
+      setProblem("Nie udało się odczytać folderu. Nic nie zostało dodane.");
+      return;
+    }
+    // Half of a folder would be worse than none.
+    if ((notes?.length ?? 0) + countItems(items) > MAX_NOTES) {
+      setProblem(
+        `Za dużo plików: kampania mieści ${MAX_NOTES} materiałów. Nic nie zostało dodane.`,
+      );
+      return;
+    }
+    const added = await addItems(campaignId, items, parentId);
     // One picked or pasted picture is there to be looked at, unless the GM has moved on meanwhile. Dropped files
     // only land in the tree: the GM is often dropping several in a row, or into a folder, and keeps what is open.
-    if (openIt && files.length === 1 && added[0] && here.current === from)
+    if (openIt && items.length === 1 && added[0] && here.current === from)
       open(added[0]);
   };
   const share = (note: CampaignNote, shared: boolean, drawing?: boolean) =>
@@ -163,8 +184,8 @@ export function GmNotes({
     });
   };
   const { isOver, overId } = useFileIntake({
-    onFiles: (files, over, how) =>
-      void add(files, holderOf(over ?? noteId), how !== "drop"),
+    onFiles: (items, over, how) =>
+      void add(items, holderOf(over ?? noteId), how !== "drop"),
     onText: (text) =>
       addNote(holderOf(noteId), "", text.slice(0, MAX_NOTE_TEXT)),
   });

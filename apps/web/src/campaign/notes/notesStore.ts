@@ -10,6 +10,7 @@ import {
   type CampaignNote,
   type CampaignNotes,
   type CampaignView,
+  MAX_NOTE_TITLE,
   type NoteEdit,
   applyNoteEdit,
   newNoteId,
@@ -18,6 +19,7 @@ import {
 import { useEffect } from "react";
 import { create } from "zustand";
 import { CampaignApiError } from "../campaignApi";
+import type { DroppedItem } from "./droppedItems";
 import { type NoteUpload, notesApi } from "./notesApi";
 import { prepareFile, titleFromFileName } from "./prepareFile";
 
@@ -302,11 +304,14 @@ const sendFile = async (id: string): Promise<boolean> => {
   const upload = stateOf(key).uploads.find((other) => other.id === id);
   if (!upload) return false;
   const { parentId, title } = upload;
-  const prepared = await prepareFile(file);
   const refuse = (problem: { error: string; canRetry: boolean }) => {
     updateUpload(key, id, problem);
     return false;
   };
+  // Moved or removed from the disk in the meantime, or not a file at all.
+  const prepared = await prepareFile(file).catch(() => null);
+  if (!prepared)
+    return refuse({ error: "Nie udało się odczytać pliku.", canRetry: true });
   if (prepared.kind === "refused")
     return refuse({ error: prepared.reason, canRetry: false });
   if (prepared.kind === "text") {
@@ -346,7 +351,7 @@ const enqueueFile = (id: string) => {
 };
 
 /** Returns the ids of the notes that were made, in the order of the files. */
-export const addFiles = async (
+const addFiles = async (
   campaignId: string,
   files: readonly File[],
   parentId: string | null,
@@ -368,6 +373,33 @@ export const addFiles = async (
   }));
   const done = await Promise.all(uploads.map(({ id }) => enqueueFile(id)));
   return uploads.filter((_, i) => done[i]).map(({ id }) => id);
+};
+
+/** Files and whole folders, each folder with its files in it. Returns what `addFiles` does, for the loose files. */
+export const addItems = (
+  campaignId: string,
+  items: readonly DroppedItem[],
+  parentId: string | null,
+): Promise<string[]> => {
+  const files: File[] = [];
+  for (const item of items) {
+    if (item instanceof File) {
+      files.push(item);
+      continue;
+    }
+    const id = newNoteId();
+    editNotes(campaignId, {
+      type: "add",
+      id,
+      kind: "folder",
+      title: item.name.slice(0, MAX_NOTE_TITLE),
+      text: "",
+      parentId,
+      beforeId: null,
+    });
+    void addItems(campaignId, item.items, id);
+  }
+  return addFiles(campaignId, files, parentId);
 };
 
 export const retryUpload = (campaignId: string, id: string) => {

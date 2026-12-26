@@ -7,6 +7,7 @@ import { MAX_VIDEO_BYTES } from "@wrpg/campaign";
 import { createApp } from "./app.ts";
 import { openDb } from "./db.ts";
 import { googleVerifier } from "./google.ts";
+import { scheduleUnusedFiles } from "./unusedFiles.ts";
 
 const clientId = process.env.GOOGLE_CLIENT_ID;
 if (!clientId) throw new Error("GOOGLE_CLIENT_ID is required");
@@ -14,10 +15,13 @@ const port = Number(process.env.PORT ?? 8787);
 
 const databasePath = process.env.DATABASE_PATH ?? "./data/wrpg.sqlite";
 
+const db = openDb(databasePath);
+// Beside the database: one volume to mount and back up.
+const filesDir = join(dirname(databasePath), "campaign-files");
+
 const app = createApp({
-  db: openDb(databasePath),
-  // Beside the database: one volume to mount and back up.
-  filesDir: join(dirname(databasePath), "campaign-files"),
+  db,
+  filesDir,
   googleClientId: clientId,
   verifyGoogleToken: googleVerifier(clientId),
   secureCookies: process.env.NODE_ENV === "production",
@@ -34,4 +38,5 @@ Bun.serve({
   idleTimeout: 60,
   maxRequestBodySize: MAX_VIDEO_BYTES + 1024 * 1024,
 });
+scheduleUnusedFiles(db, filesDir);
 console.log(`listening on :${port}`);

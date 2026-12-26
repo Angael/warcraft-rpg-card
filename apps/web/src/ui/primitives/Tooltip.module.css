@@ -2,6 +2,7 @@
 @layer ui {
   .positioner {
     z-index: var(--z-float);
+    width: max-content;
   }
 
   .surface {
@@ -15,6 +16,28 @@
     border-radius: 12px;
     background: var(--bg-float);
     box-shadow: var(--shadow-float);
+  }
+
+  /* The card's title tab: dark (data-surface="night"), tucked under the card's top edge so the two are one piece. */
+  .above {
+    display: flex;
+    margin-bottom: -14px;
+  }
+  .above:empty {
+    display: none;
+  }
+  .tab {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 15px;
+    color: var(--text);
+    border-radius: 12px;
+    background: var(--bg-float);
+  }
+  .above .tab {
+    padding-bottom: 18px;
+    border-radius: 12px 12px 0 0;
   }
 
   .scroll {
@@ -81,6 +104,15 @@
   }
   .arrow path:first-of-type {
     stroke: var(--border-strong);
+  }
+
+  /* The card is never narrower than its tab. */
+  .above:not(:empty) + .surface {
+    min-width: 100%;
+  }
+  /* Under the trigger the tab lies between the card and the trigger: an arrow would point at the tab. */
+  .above:not(:empty) + .surface .arrow[data-side="bottom"] {
+    display: none;
   }
 
   .trigger {

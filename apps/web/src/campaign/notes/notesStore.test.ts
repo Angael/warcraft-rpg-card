@@ -10,7 +10,12 @@ import { type Root, createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { CampaignApiError } from "../campaignApi";
 import { notesApi } from "./notesApi";
-import { type NotesState, editNotes, useCampaignNotes } from "./notesStore";
+import {
+  type NotesState,
+  addItems,
+  editNotes,
+  useCampaignNotes,
+} from "./notesStore";
 
 const ID = "note-0001";
 const start: CampaignNote = {
@@ -108,4 +113,49 @@ it("reads the notes again when another tab changed them", async () => {
   api.version = 5;
   await show(5);
   expect(state.notes?.[0]?.title).toBe("Port");
+});
+
+it("makes a folder with its files out of a dropped folder", async () => {
+  const items = [
+    {
+      name: "chapters",
+      items: [
+        { name: "extra", items: [new File(["Koniec"], "final.md")] },
+        new File(["Mgła"], "start.md"),
+      ],
+    },
+  ];
+  await act(async () => void (await addItems(id, items, ID)));
+  await wait(700);
+  const find = (title: string) =>
+    api.notes.find((note) => note.title === title);
+  expect(find("chapters")).toMatchObject({ kind: "folder", parentId: ID });
+  expect(find("extra")).toMatchObject({
+    kind: "folder",
+    parentId: find("chapters")?.id,
+  });
+  expect(find("final")).toMatchObject({
+    text: "Koniec",
+    parentId: find("extra")?.id,
+  });
+  expect(find("start")).toMatchObject({
+    text: "Mgła",
+    parentId: find("chapters")?.id,
+  });
+  expect(state.uploads).toEqual([]);
+});
+
+it("says when a file cannot be read and goes on with the next one", async () => {
+  const broken = new File([], "chapters");
+  vi.spyOn(broken, "slice").mockImplementation(() => {
+    throw new DOMException("gone", "NotFoundError");
+  });
+  await act(
+    async () =>
+      void (await addItems(id, [broken, new File(["x"], "ok.md")], null)),
+  );
+  expect(state.uploads).toMatchObject([
+    { title: "chapters", error: "Nie udało się odczytać pliku." },
+  ]);
+  expect(state.notes?.map(({ title }) => title)).toContain("ok");
 });
