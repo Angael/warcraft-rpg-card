@@ -191,3 +191,35 @@ it("companions of one name are numbered", async () => {
   await screen.findByRole("article", { name: "Koń bitewny (1)" });
   await screen.findByRole("article", { name: "Koń bitewny (2)" });
 });
+
+it("the words of an ability call its creatures to the companions tab, and it can be undone", async () => {
+  seedSave(dalinar);
+  await openApp("/abilities");
+  await screen.findByText("Heroiczny cios");
+  await waitFor(() => expect(readSave().character.companions).toEqual([]));
+  const save = readSave();
+  save.character.abilities.push({
+    abilityId: "ability:odnowienie:sadzonki",
+    bought: true,
+  });
+  seedSave(save);
+
+  const user = await openApp("/abilities");
+  await user.click(await screen.findByRole("button", { name: "3 Sadzonki" }));
+  const popover = within(
+    await screen.findByRole("dialog", { name: "Przywołanie" }),
+  );
+  // The creature as the handbook has it.
+  expect(popover.getByRole("region", { name: "Sadzonka" })).toBeTruthy();
+  await user.click(popover.getByRole("button", { name: "Przywołaj" }));
+
+  expect(
+    await screen.findAllByRole("article", { name: /^Sadzonka/ }),
+  ).toHaveLength(3);
+  expect(window.location.pathname).toBe("/companions");
+
+  await user.click(await screen.findByRole("button", { name: "Cofnij" }));
+  await waitFor(() =>
+    expect(screen.queryAllByRole("article", { name: /^Sadzonka/ })).toEqual([]),
+  );
+});

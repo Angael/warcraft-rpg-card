@@ -426,6 +426,12 @@ const data: SchoolFile = {
       name: "Żywiołak Mrozu",
       page: 378,
       text: "Mistrz magii chłodu przywołuje potężnego Żywiołaka, który od teraz walczyć będzie u Jego boku przez ograniczony czas. Żywiołak ma dostęp do zdolności „Lodowy pocisk”. Można kontrolować maksymalnie 1 Żywiołaka.\n\nJeśli nie kontrolujesz w danej chwili Żywiołaka, trafienie wroga „Lodowym soplem” zmniejsza koszt następnego użycia Żywiołaka Mrozu o 1 Energii. Kiedy „Kula Lodu” lub [[atak podstawowy|keyword:atak_podstawowy]] Żywiołaka zadają wrogowi obrażenia, generuje Magowi 1 ładunek „Lodowych Sopli”.",
+      summons: [
+        {
+          text: "potężnego Żywiołaka",
+          creatures: ["creature:zywiolak_mrozu_przywolany"],
+        },
+      ],
       circle: 3,
       activation: "aktywna",
       puCost: 3,

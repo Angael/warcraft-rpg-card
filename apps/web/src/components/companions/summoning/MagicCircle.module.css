@@ -1,0 +1,35 @@
+.floor {
+  display: grid;
+  place-items: center;
+}
+.floor > * {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+.floor svg {
+  fill: none;
+  stroke: color-mix(in srgb, var(--light) 72%, white);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glow {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--light) 62%, transparent),
+    color-mix(in srgb, var(--light) 24%, transparent) 52%,
+    transparent 71%
+  );
+}
+.outer {
+  animation: turn 16s linear infinite;
+}
+.inner {
+  animation: turn 11s linear infinite reverse;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

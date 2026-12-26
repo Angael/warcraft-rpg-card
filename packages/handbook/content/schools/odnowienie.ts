@@ -162,6 +162,9 @@ const data: SchoolFile = {
       name: "Sadzonki",
       page: 325,
       text: "Przywołujesz 3 Sadzonki na wybranych polach w zasięgu. Rozpoczynają one jako nieaktywne i na początku każdej tury Druida mają szansę obudzić się.\n\nKiedy Sadzonki obudzą się na początku tury Druida, mogą wykonywać swoje akcje od razu po tym, jak Druid wykona swoje. [Po użyciu tej zdolności, możesz za kolejne 0,5 tury ponowić rzucanie „Sadzonek” mimo, że są to akcje tego samego typu.]",
+      summons: [
+        { text: "3 Sadzonki", creatures: ["creature:sadzonka"], count: 3 },
+      ],
       circle: 1,
       activation: "aktywna",
       fields: {

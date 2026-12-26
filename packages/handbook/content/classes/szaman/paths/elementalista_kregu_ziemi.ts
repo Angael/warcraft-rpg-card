@@ -161,6 +161,17 @@ const data: PathFile = {
           name: "Echo Świata",
           page: 139,
           text: "po użyciu zdolności z każdej Księgi żywiołów dwukrotnie (o czasie rzucania co najmniej 0,5 tury), przywołujesz Żywiołaka podstawowych żywiołów (według „Przywołania Żywiołaka”). Możesz posiadać jednocześnie maksymalnie 1 Żywiołaka danego typu.",
+          summons: [
+            {
+              text: "Żywiołaka podstawowych żywiołów",
+              creatures: [
+                "creature:zywiolak_ognia_przywolany",
+                "creature:zywiolak_powietrza_przywolany",
+                "creature:zywiolak_wody_przywolany",
+                "creature:zywiolak_ziemi_przywolany",
+              ],
+            },
+          ],
           classPathId: "classPath:szaman:elementalista_kregu_ziemi",
           level: 9,
         },

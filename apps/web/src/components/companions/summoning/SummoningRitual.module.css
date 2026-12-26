@@ -1,0 +1,276 @@
+/* Opacity and transforms only: a whole tab is built under it at the same time. Moments follow SummoningRitual.tsx:
+ * the spark flies until 450ms, the circle is open at 900ms, creatures stand by 1600ms and leave at 2050ms. */
+.ritual {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--text);
+}
+.dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 75% 65% at 50% 58%,
+    color-mix(in srgb, var(--light) 20%, #120c07),
+    #0b0704 78%
+  );
+  animation: appear 460ms ease-out both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.96;
+  }
+}
+
+/* From the words that called them to the middle of the circle. */
+.spark {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  margin: -75px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    white,
+    color-mix(in srgb, var(--light) 80%, white) 9%,
+    color-mix(in srgb, var(--light) 40%, transparent) 24%,
+    transparent 62%
+  );
+  animation: spark 560ms cubic-bezier(0.55, 0, 0.7, 0.4) both;
+}
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--from-x) - 50vw), calc(var(--from-y) - 58vh))
+      scale(0.3);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(calc(var(--from-x) - 50vw), calc(var(--from-y) - 58vh))
+      scale(1.1);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+.stage {
+  --width: min(760px, 118vw);
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+.stage > * {
+  position: absolute;
+}
+
+.circle {
+  top: calc(var(--width) / -2);
+  left: calc(var(--width) / -2);
+  width: var(--width);
+  height: var(--width);
+  transform: perspective(1100px) rotateX(68deg);
+  animation: open 760ms cubic-bezier(0.16, 1, 0.3, 1) 440ms both;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(68deg) rotate(-110deg) scale(0.08);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(68deg) rotate(0deg) scale(1);
+  }
+}
+
+/* The pillar of light the creatures come in. */
+.beam {
+  bottom: 0;
+  left: calc(var(--width) * -0.36);
+  width: calc(var(--width) * 0.72);
+  height: 62vh;
+  transform-origin: 50% 100%;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--light) 50%, transparent),
+    color-mix(in srgb, var(--light) 14%, transparent) 55%,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, black 30% 70%, transparent);
+  animation: beam 1500ms cubic-bezier(0.16, 1, 0.3, 1) 720ms both;
+}
+@keyframes beam {
+  from {
+    opacity: 0;
+    transform: scale(0.1, 0);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.05, 1);
+  }
+  to {
+    opacity: 0.45;
+    transform: scale(0.9, 1);
+  }
+}
+.flash {
+  top: -260px;
+  left: calc(var(--width) * -0.6);
+  width: calc(var(--width) * 1.2);
+  height: 400px;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 62%,
+    white,
+    color-mix(in srgb, var(--light) 60%, transparent) 30%,
+    transparent
+  );
+  animation: flash 720ms ease-out 760ms both;
+}
+@keyframes flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  22% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.sparks {
+  bottom: -40px;
+  left: calc(var(--width) * -0.4);
+  width: calc(var(--width) * 0.8);
+  height: 46vh;
+}
+.sparks span {
+  position: absolute;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--light) 45%, white);
+  opacity: 0;
+  animation: rise 1400ms ease-out infinite;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.4);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-44vh) scale(1.1);
+  }
+}
+
+.creatures {
+  --size: clamp(
+    84px,
+    calc((100vw - 40px) / var(--many) - 16px),
+    calc(210px - var(--many) * 12px)
+  );
+  bottom: 6px;
+  left: -50vw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: 100vw;
+  padding: 0 20px;
+}
+.flyer {
+  width: var(--size);
+  height: var(--size);
+  will-change: transform;
+}
+.riser {
+  width: 100%;
+  height: 100%;
+  animation: stand 720ms cubic-bezier(0.2, 1.2, 0.35, 1) both;
+}
+@keyframes stand {
+  from {
+    opacity: 0;
+    transform: translateY(70%) scale(0.35);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.portrait {
+  width: 100%;
+  height: 100%;
+  border: 2px solid color-mix(in srgb, var(--light) 65%, white);
+  border-radius: var(--r-lg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--light) 30%, transparent), 0 0
+    54px color-mix(in srgb, var(--light) 65%, transparent);
+}
+
+.name {
+  top: calc(var(--width) * 0.24 + 26px);
+  left: -50vw;
+  width: 100vw;
+  margin: 0;
+  padding: 0 20px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vmin, 3.4rem);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+  text-align: center;
+  animation: name 600ms var(--ease-out) 1180ms both;
+}
+.name span {
+  color: color-mix(in srgb, var(--light) 60%, white);
+}
+@keyframes name {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+/* The creatures are off to their cards, and the light goes out behind them. */
+.ritual[data-leaving] {
+  pointer-events: none;
+}
+.ritual[data-leaving] .dark {
+  animation: goOut 620ms ease-in both;
+}
+.ritual[data-leaving] :is(.circle, .beam, .flash, .sparks, .name) {
+  opacity: 0;
+  animation: goOut 340ms ease-in;
+}
+@keyframes goOut {
+  from {
+    opacity: 0.96;
+  }
+  to {
+    opacity: 0;
+  }
+}

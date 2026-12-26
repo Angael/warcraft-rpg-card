@@ -1,7 +1,7 @@
 /**
  * Who a companion is: its name, for the player's own creature also its kind and size, for a bone mount whose bones
  * it is (its numbers depend on that).
- * Used by CompanionCard (the popover on the name) and CompanionCreateDialog.
+ * Used by CompanionCard (the popover on the name) and CompanionCreateDialog; the summoning popover asks only for bones.
  */
 import {
   LIVING_MOUNTS,
@@ -11,6 +11,28 @@ import {
 import type { Companion } from "@/types/companions";
 import { SIZES } from "@/types/enums";
 import { Select, SimpleGrid, Stack, TextInput } from "@/ui";
+
+/** Whose bones a bone mount is made of. */
+export function BonesSelect({
+  value,
+  onChange,
+}: { value: string | undefined; onChange: (id: string | undefined) => void }) {
+  return (
+    <Select
+      label="Czym był za życia"
+      value={value ?? ""}
+      onChange={(id) => onChange(id || undefined)}
+      options={[
+        { value: "", label: "Wybierz wierzchowca" },
+        ...LIVING_MOUNTS.map(({ id, name, mount }) => ({
+          value: id,
+          label: name,
+          group: mount.group,
+        })),
+      ]}
+    />
+  );
+}
 
 export function IdentityFields({
   companion,
@@ -42,18 +64,9 @@ export function IdentityFields({
         }}
       />
       {creature?.id === UNDEAD_MOUNT_ID ? (
-        <Select
-          label="Czym był za życia"
-          value={companion.baseCreatureId ?? ""}
-          onChange={(id) => onChange({ baseCreatureId: id || undefined })}
-          options={[
-            { value: "", label: "Wybierz wierzchowca" },
-            ...LIVING_MOUNTS.map(({ id, name, mount }) => ({
-              value: id,
-              label: name,
-              group: mount.group,
-            })),
-          ]}
+        <BonesSelect
+          value={companion.baseCreatureId}
+          onChange={(baseCreatureId) => onChange({ baseCreatureId })}
         />
       ) : null}
       {block ? (

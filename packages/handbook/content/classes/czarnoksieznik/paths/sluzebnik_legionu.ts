@@ -112,6 +112,20 @@ const data: PathFile = {
           name: "Wsparcie Legionu",
           page: 153,
           text: "kiedy Czarnoksiężnik traci przytomność, koło niego pojawia się też 1 Pomniejszy Demon, który będzie próbował bronić Czarnoksiężnika. Począwszy od poziomu 16-tego, pojawiają się również 3 Impy. Demony utrzymują się 5 tur. Efekt może wystąpić maksymalnie raz na dzień.",
+          summons: [
+            {
+              text: "1 Pomniejszy Demon",
+              creatures: [
+                "creature:szef_impow",
+                "creature:sukkub",
+                "creature:straznik_gniewu",
+                "creature:straznik_spaczenia",
+                "creature:ogar_spaczenia",
+                "creature:wedrowiec_pustki",
+              ],
+            },
+            { text: "3 Impy", creatures: ["creature:zalosny_imp"], count: 3 },
+          ],
           classPathId: "classPath:czarnoksieznik:sluzebnik_legionu",
           level: 11,
         },

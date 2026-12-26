@@ -110,6 +110,20 @@ export interface HandbookEntryBase {
   requirementRules?: (RequirementRule[] | null)[];
   /** PU cost ("[N PU]" → N, "[Brak kosztu PU]" → 0), removed from `text`. */
   puCost?: number;
+  /** Creatures this ability, talent or path option calls to the character's side. Hand-curated. */
+  summons?: AbilitySummon[];
+}
+
+/** One phrase of the text that calls creatures ("3 Sadzonki"); the sheet makes it a button. */
+export interface AbilitySummon {
+  /** The words as printed in `text` or `quest.reward` (links stripped); their first occurrence counts. */
+  text: string;
+  /** `creature:` ids. More than one: the player picks which comes. */
+  creatures: string[];
+  /** How many come at once, or the dice for it ("1d4"). Omitted: 1. */
+  count?: number | string;
+  /** Character levels from which one more comes. */
+  moreAtLevels?: number[];
 }
 
 /**

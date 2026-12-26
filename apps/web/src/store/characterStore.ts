@@ -158,7 +158,7 @@ interface CharacterState {
 
   // Combat
   updateCombatStats: (updates: Partial<CombatStats>) => void;
-  addCompanion: (companion: Companion) => void;
+  addCompanion: (...companions: Companion[]) => void;
   updateCompanion: (
     id: string,
     change: Partial<Omit<Companion, "id" | "kind">>,
@@ -430,9 +430,9 @@ export const useCharacterStore = create<CharacterState>()(
             moveGearMutation(character, ids, to, count),
           ),
 
-        addCompanion: (companion: Companion) =>
+        addCompanion: (...companions: Companion[]) =>
           updateCharacter((character) =>
-            addCompanionMutation(character, companion),
+            addCompanionMutation(character, ...companions),
           ),
 
         updateCompanion: (

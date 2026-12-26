@@ -32,7 +32,7 @@ export function CompanionPortrait({
   className,
 }: { image?: string; className?: string }) {
   return (
-    <span className={cx(s.portrait, className)}>
+    <span className={cx(s.portrait, className)} data-portrait>
       {image ? (
         <img src={image} alt="" loading="lazy" />
       ) : (

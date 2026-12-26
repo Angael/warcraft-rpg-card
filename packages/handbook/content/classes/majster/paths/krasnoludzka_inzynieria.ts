@@ -264,6 +264,11 @@ const data: PathFile = {
           name: "Krasnoludzkie wynalazki",
           page: 175,
           text: "możesz stworzyć Golema Kuźni, Żyrokopter i Czołg Parowy. Stworzenie każdego z nich zajmuje 12 godzin i wymaga surowców o koszcie 15 złotych monet. Możesz jednocześnie kontrolować 1 Golema Kuźni.",
+          summons: [
+            { text: "Golema Kuźni", creatures: ["creature:golem_kuzni"] },
+            { text: "Żyrokopter", creatures: ["creature:zyrokopter"] },
+            { text: "Czołg Parowy", creatures: ["creature:czolg_parowy"] },
+          ],
           classPathId: "classPath:majster:krasnoludzka_inzynieria",
           level: 22,
         },

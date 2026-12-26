@@ -204,6 +204,13 @@ const data: PathFile = {
           name: "Dziki Kocioł",
           page: 141,
           text: "jako akcję darmową możesz przelać wiele mocy w swój Kocioł. Kocioł wystrzeli w 3 wybranych wrogów w zasięgu do 10 j. od siebie pociski zadające 1d4+1 obrażeń [[przebijających|keyword:przebijajace]] [Natura], jak również przyzwie na polach w promieniu do 3 j. 2 Żałosne Impy. Efektu można użyć 3 razy dziennie, maksymalnie 1 raz na turę.",
+          summons: [
+            {
+              text: "2 Żałosne Impy",
+              creatures: ["creature:zalosny_imp"],
+              count: 2,
+            },
+          ],
           fields: {
             "Czas rzucania": "darmowe",
             Zasięg: "10 j.",

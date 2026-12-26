@@ -1,0 +1,68 @@
+/* A solid underline is something to do; the dotted ones around it only explain. */
+.phrase {
+  max-width: 100%;
+  color: var(--text-link);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline 1.5px var(--tone-accent);
+  text-underline-offset: 3px;
+}
+.phrase:hover,
+.phrase[data-open] {
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--tone-accent) 14%, transparent);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+/* The button under it stays in sight, however long the entry. */
+.entry {
+  max-height: min(340px, 38vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-inset-2);
+}
+.wiki {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  color: var(--text-link);
+}
+/* Stands at the bottom of the popover while a long one scrolls. */
+.call {
+  position: sticky;
+  bottom: -14px;
+  display: grid;
+  gap: 10px;
+  margin: 0 -14px -14px;
+  padding: 12px 14px 14px;
+  background: var(--bg-float);
+  border-top: 1px solid var(--border);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.main {
+  flex: 1 1 150px;
+}
+.present {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* A phone has room for one thing that scrolls: the popover itself. */
+@media (max-width: 600px) {
+  .entry {
+    max-height: none;
+  }
+}

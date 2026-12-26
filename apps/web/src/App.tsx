@@ -12,6 +12,7 @@ import { useCampaignList } from "@/campaign/campaignStore";
 import { TurnDock } from "@/campaign/components/TurnDock";
 import { useOwnPlace } from "@/campaign/ownCampaign";
 import { readPendingInvite } from "@/campaign/pendingInvite";
+import { SummoningRitual } from "@/components/companions/summoning/SummoningRitual";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { OwnerBanner } from "@/components/shell/OwnerBanner";
@@ -160,6 +161,7 @@ function AppFrame() {
         </Routes>
 
         <NoteEditorModal />
+        <SummoningRitual />
         <QuickFindHost />
         <div className={classes.campaignDocks}>
           {summary?.role === "player" ? (

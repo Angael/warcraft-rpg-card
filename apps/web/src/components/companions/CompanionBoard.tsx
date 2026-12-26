@@ -5,19 +5,12 @@
  */
 import type { CompanionOffers } from "@/campaign/companionOffers";
 import { useFormulaValues } from "@/components/shared/FormulaText";
-import {
-  companionView,
-  createCompanionBlock,
-  statNumber,
-} from "@/domain/companions/companionStats";
-import {
-  type CatalogCreature,
-  HEAVIEST_ARMORS,
-  UNDEAD_MOUNT_ID,
-} from "@/domain/companions/creatureCatalog";
+import { companionView, statNumber } from "@/domain/companions/companionStats";
+import { UNDEAD_MOUNT_ID } from "@/domain/companions/creatureCatalog";
+import { newCompanion } from "@/domain/companions/newCompanion";
 import { createId } from "@/lib/createId";
 import { useCharacterStore } from "@/store/characterStore";
-import type { Companion, CompanionKind } from "@/types/companions";
+import type { Companion } from "@/types/companions";
 import { Button, Card, EmptyState, IconButton, Stack, Text, Title } from "@/ui";
 import { PawPrint, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -26,27 +19,6 @@ import { CompanionCard } from "./CompanionCard";
 import { CompanionCreateDialog } from "./CompanionCreateDialog";
 import { CompanionPortrait } from "./CompanionDetails";
 import { CompanionPickerDialog } from "./CompanionPickerDialog";
-
-/** The player decides what their own mount can wear, so it may be anything. */
-const ownBlock = (kind: CompanionKind) => ({
-  ...createCompanionBlock(),
-  ...(kind === "mount"
-    ? { stats: { heaviestArmor: HEAVIEST_ARMORS.at(-1) } }
-    : {}),
-});
-
-const newCompanion = (
-  kind: CompanionKind,
-  creature?: CatalogCreature,
-): Companion => ({
-  id: createId(),
-  kind,
-  ...(creature ? { creatureId: creature.id } : { block: ownBlock(kind) }),
-  name: "",
-  health: null,
-  active: true,
-  note: "",
-});
 
 export function CompanionBoard({
   offers = null,

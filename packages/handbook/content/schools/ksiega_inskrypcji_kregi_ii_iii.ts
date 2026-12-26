@@ -100,6 +100,12 @@ const data: SchoolFile = {
       name: "Zwój ochrony lokacji",
       page: 430,
       text: 'Zwój można zakląć dowolnym zaklęciem pierwszego kręgu, typu natychmiastowe lub pocisk. Zaklęty zwój ochrony lokacji można przyłożyć do płaskiej powierzchni i aktywować. Jest to pewna akcja typu "inne" zajmująca 2 tury. Po aktywacji zwój zamienia się w Aktywny zaklęty zwój.',
+      summons: [
+        {
+          text: "Aktywny zaklęty zwój",
+          creatures: ["creature:aktywny_zaklety_zwoj"],
+        },
+      ],
       circle: 3,
       activation: "aktywna",
       puCost: 2,

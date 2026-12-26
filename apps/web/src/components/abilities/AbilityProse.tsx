@@ -7,10 +7,11 @@
  * Use in: every sheet view of rule text (AbilityCard, AbilityDetail, PathOptionCard, alchemy).
  * Keep out: stat lines (abilityText.ts splits them off first).
  */
+import { withSummons } from "@/components/companions/summoning/SummonPhrase";
 import { FormulaText } from "@/components/shared/FormulaText";
 import type { ChanceBonus, FormulaValues } from "@/lib/formula";
 import { Table, cx } from "@/ui";
-import type { AbilityTable } from "@wrpg/handbook";
+import type { AbilitySummon, AbilityTable } from "@wrpg/handbook";
 import s from "./AbilityProse.module.css";
 import { renderRuleText } from "./KeywordText";
 import { parseProse } from "./proseBlocks";
@@ -21,6 +22,9 @@ interface AbilityProseProps {
   chanceBonuses?: readonly ChanceBonus[];
   /** Override the character's values (stories); null shows the formulas. */
   values?: FormulaValues | null;
+  /** Phrases that call creatures: each opens the creature, and the sheet's owner calls it from there. */
+  summons?: readonly AbilitySummon[];
+  canSummon?: boolean;
   className?: string;
 }
 
@@ -29,16 +33,18 @@ export function AbilityProse({
   tables = [],
   chanceBonuses,
   values,
+  summons,
+  canSummon,
   className,
 }: AbilityProseProps) {
-  const rule = (value: string) => (
+  const rule = withSummons(summons, canSummon, (value) => (
     <FormulaText
       text={value}
       chanceBonuses={chanceBonuses}
       values={values}
       renderText={renderRuleText}
     />
-  );
+  ));
   const blocks = (value: string) =>
     parseProse(value).map((block, i) => {
       if (block.kind === "heading")

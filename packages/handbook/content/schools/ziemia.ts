@@ -161,6 +161,12 @@ const data: SchoolFile = {
       name: "Pomniejszy Duch Ziemi",
       page: 343,
       text: "Wykonujesz rytuał, który przywołuje Pomniejszego Żywiołaka Ziemi. Do rytuału potrzebna jest 1 jednostka Pyłu Magicznego.\n\nIstota jest z tobą Duchowo związana. Wykonuje twoje polecenia, o ile nie stoją w sprzeczności z interesem jego Władcy Żywiołów.\n\nMożesz odwołać przywołanego Ducha do jego Domeny Żywiołu, o ile znajduje się on w promieniu 20 j. od Ciebie [zajmuje to 0,5 tury i jest akcją pewną [„inne”]. Jeśli sam odwołałeś Duszka, jego kolejny czas przywołania spada do 1 tury i nie musisz wydawać Pyłu Magicznego. Jeśli duszek zginie w fizycznym świecie, również powraca do Deepholm, ale musisz go ponownie przyzwać z pełnym czasem przywoływania i ofiarą z Magii dla Therazane.\n\nDuszek może:\n\n- Komunikować się z Tobą werbalnie i telepatycznie [i wzajemnie], o ile znajdujecie się od siebie w zasięgu do 20 jednostek [metrów].\n\n- Po odwołaniu i zniszczeniu fizycznej powłoki zachowywać swoje wspomnienia.",
+      summons: [
+        {
+          text: "Pomniejszego Żywiołaka Ziemi",
+          creatures: ["creature:pomniejszy_zywiolak_ziemi_przywolany"],
+        },
+      ],
       circle: 1,
       activation: "aktywna",
       fields: {

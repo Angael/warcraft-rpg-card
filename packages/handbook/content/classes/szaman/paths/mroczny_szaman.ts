@@ -221,6 +221,7 @@ const data: PathFile = {
           name: "Ewolucyjny Odrzut",
           page: 140,
           text: "jeśli w ciągu tury zużyłeś 5 punktów Energii, przywołujesz na jej koniec w zasięgu 3 j. Aberrację. Istota ta utrzymywać się będzie 3 tury. Maksymalne Życie Aberracji wzrasta o +2 za każdą Mutację, jakąś jesteś objęty.",
+          summons: [{ text: "Aberrację", creatures: ["creature:aberracja"] }],
           classPathId: "classPath:szaman:mroczny_szaman",
           level: 7,
         },
@@ -244,6 +245,12 @@ const data: PathFile = {
           name: "Koszmarny Szlam",
           page: 140,
           text: "tworzysz potworną aberrację, która będzie utrzymywała się przez okres 10 minut. Przywołanie tego Koszmarnego Szlamu jest akcją pewną, o koszcie 5 Energii i 2 PE, która zajmuje 0,5 tury.",
+          summons: [
+            {
+              text: "potworną aberrację",
+              creatures: ["creature:koszmarny_szlam"],
+            },
+          ],
           classPathId: "classPath:szaman:mroczny_szaman",
           level: 19,
         },

@@ -352,6 +352,7 @@ export function CompanionCard({
     <Card
       component="article"
       className={s.card}
+      data-companion={companion.id}
       data-ridden={ridden || undefined}
       aria-label={name}
     >

@@ -8,10 +8,10 @@ import { produce } from "immer";
 
 export const addCompanion = (
   character: Character,
-  companion: Companion,
+  ...companions: Companion[]
 ): Character =>
   produce(character, (draft) => {
-    draft.companions.push(companion);
+    draft.companions.push(...companions);
   });
 
 /** Hiding a mount also takes the rider off it. */
