@@ -6,6 +6,7 @@ Every class path once, most important first; the race column also gets every rac
 
 - ludzie:upadle_krolestwa × wojownik:gladiator — Dalinar; Gniew, Triumf, shield and axes
 - sethrakowie × druid:druid_kla — Sali; forms, the path's cobra transformation
+- sethrakowie × druid:adept_astromancji — Sali's proposed rebuild; Gwiezdny Pył, a mage's book
 - draenei:draenei_z_exodaru × lotr:truciciel — Zhaara; poisons, alchemy
 
 ## 2. MMO staples
@@ -90,7 +91,6 @@ Common enough to play, and the most likely to need something a text field cannot
 - nieumarli:porzuceni_umarle_elfy × mnich:droga_cieni
 - draenei:armia_swiatlosci × mnich:droga_rownowagi
 - pandareni × mnich:droga_burzy_ziemi_i_ognia
-- nocne_elfy:wysoko_urodzeni × druid:adept_astromancji
 - nocne_elfy:kaldorei × druid:druid_plomieni
 - orkowie:spaczeni_orkowie × szaman:mroczny_szaman
 - krasnoludy:klan_dzikiego_mlota × szaman:zaklinacz_bojowy
