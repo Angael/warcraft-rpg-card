@@ -19,8 +19,9 @@ import {
   resolveFormulas,
 } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
-import { Tooltip } from "@/ui";
+import { Tooltip, TooltipAbove } from "@/ui";
 import { Fragment, type ReactNode, memo, useMemo } from "react";
+import { FormulaSource } from "./FormulaSource";
 import s from "./FormulaText.module.css";
 
 /** Character values for formulas, or null when no created character is selected or the user is running a campaign. */
@@ -82,7 +83,8 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
             {term.fraction.numerator}/{term.fraction.denominator} ×{" "}
           </span>
         )}
-        {term.label} <span className={s.base}>{term.base}</span>
+        {term.label}{" "}
+        <span className={s.base}>{String(term.base).replace(".", ",")}</span>
       </span>
       <span className={s.value}>{String(term.value).replace(".", ",")}</span>
     </>
@@ -90,25 +92,36 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
 }
 
 /**
- * Tooltip body, top to bottom: the handbook formula being explained, one row per term with the
- * character's value, then "= result". Accent is reserved for the result (it matches the inline number).
+ * Tooltip body: one row per term with the character's value, then "= result". The handbook formula being
+ * explained lies on its own slip above the tooltip (outside a tooltip: above the rows). Accent is reserved for the result (it matches the inline number).
  */
 export function FormulaBreakdown({
   segment,
   note,
+  inline = false,
 }: {
   segment: Extract<FormulaSegment, { type: "formula" }>;
   /** The rule behind the number, under the calculation. */
   note?: ReactNode;
+  /** Keep the formula over its own rows: for a tooltip that explains several formulas. */
+  inline?: boolean;
 }) {
   return (
     <div className={s.breakdown}>
-      <code className={s.source}>{segment.text}</code>
+      {inline ? (
+        <FormulaSource text={segment.text} />
+      ) : (
+        <TooltipAbove>
+          <FormulaSource text={segment.text} />
+        </TooltipAbove>
+      )}
       <div className={s.rows}>
         {segment.terms.map((term, i) => (
           <TermRow key={i} term={term} first={i === 0} />
         ))}
-        <span className={s.divider} aria-hidden />
+        {segment.terms.length > 0 ? (
+          <span className={s.divider} aria-hidden />
+        ) : null}
         <span className={s.sign}>=</span>
         <span className={s.total}>{resultText(segment.result)}</span>
       </div>

@@ -16,22 +16,6 @@
   font-size: var(--fs-sm);
 }
 
-/* What is being explained: the quoted formula as a centred title; long formulas wrap. */
-.source {
-  align-self: center;
-  max-width: 100%;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--bg-inset);
-  color: var(--text);
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  text-align: center;
-  overflow-wrap: break-word;
-  text-wrap: balance;
-}
-
 /* sign | term | value; the wide gap before the value column keeps numbers easy to scan. */
 .rows {
   display: grid;

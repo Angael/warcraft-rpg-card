@@ -2,6 +2,7 @@ import { resolveFormulas } from "@/lib/formula";
 /** Covers FormulaText rendering: resolved numbers replace formulas, plain text without a character. */
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { FormulaSource } from "./FormulaSource";
 import { FormulaBreakdown, FormulaText } from "./FormulaText";
 
 const values = { STR: 52, SPT: 45 };
@@ -30,5 +31,16 @@ describe("FormulaText", () => {
     expect(html).toContain("Rzut kością1d8");
     expect(html).toContain("1/20 × Siła 522");
     expect(html).toContain("=1d8 + 2");
+  });
+  it.each([
+    ["3+1/20 CHA", "3 + 1/20 CHA"],
+    ["1d6+1/15 SPT-1/20 AGY", "1d6 + 1/15 SPT − 1/20 AGY"],
+    ["UM - 5", "UM − 5"],
+    ["Zbroja + premie", "Zbroja + premie"],
+    ["Lodowo-ognisty + 10", "Lodowo-ognisty + 10"],
+  ])("sets %s as %s", (source, set) => {
+    expect(text(renderToStaticMarkup(<FormulaSource text={source} />))).toBe(
+      set,
+    );
   });
 });

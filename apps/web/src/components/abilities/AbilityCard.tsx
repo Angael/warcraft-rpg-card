@@ -167,7 +167,11 @@ function FactTooltip({
           <span className={s.hintLabel}>{label}</span>
           <strong className={s.hintValue}>{value}</strong>
           {formulas.map((formula, i) => (
-            <FormulaBreakdown key={i} segment={formula} />
+            <FormulaBreakdown
+              key={i}
+              segment={formula}
+              inline={formulas.length > 1}
+            />
           ))}
           {changed ? (
             <span>

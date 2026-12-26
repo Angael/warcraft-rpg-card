@@ -3,6 +3,7 @@
  *   - `label` only            → compact hint ("Usuń z chmury"), quick open, not hoverable.
  *   - `title`/`aside`/`label` → structured card (rules text, ability summary), hoverable.
  *   - `content`               → fully custom body (wiki entry preview), hoverable, scrolls past maxHeight.
+ * A `content` may put what it explains on a slip of its own above the card: `TooltipAbove`.
  * Behaviour: hover (mouse), focus (keyboard), tap toggles (touch), Esc/outside closes. Built on
  * @floating-ui/react for positioning/flip/shift.
  * Use in: every hover hint. For a delegated hover layer (thousands of links) use TooltipSurface directly.
@@ -34,10 +35,13 @@ import {
   type ReactNode,
   type Ref,
   cloneElement,
+  createContext,
   isValidElement,
+  useContext,
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import s from "./Tooltip.module.css";
 import { cx } from "./styleProps";
 
@@ -116,6 +120,17 @@ export function TooltipBody({
   );
 }
 
+/** Where `TooltipAbove` renders: undefined outside a tooltip, null until the tooltip's place for it is mounted. */
+const AboveContext = createContext<HTMLElement | null | undefined>(undefined);
+
+/** A slip lying just above the tooltip's card: what the card explains (a formula). Outside a tooltip it stays in place. */
+export function TooltipAbove({ children }: { children: ReactNode }) {
+  const place = useContext(AboveContext);
+  const slip = <div className={s.slip}>{children}</div>;
+  if (place === undefined) return slip;
+  return place && createPortal(slip, place);
+}
+
 /** The floating card surface: same look everywhere. `compact` is the one-line hint density. */
 export function TooltipSurface({
   compact,
@@ -171,8 +186,15 @@ export function Tooltip({
   };
   const arrowRef = useRef<SVGSVGElement>(null);
   const [availableHeight, setAvailableHeight] = useState<number>();
+  const aboveRef = useRef<HTMLDivElement>(null);
+  const [above, setAbove] = useState<HTMLDivElement | null>(null);
 
-  const { refs, floatingStyles, context } = useFloating({
+  const {
+    refs,
+    floatingStyles,
+    context,
+    placement: side,
+  } = useFloating({
     open: open && !disabled,
     onOpenChange: setOpen,
     placement,
@@ -183,7 +205,9 @@ export function Tooltip({
       shift({ padding: 8 }),
       sizeMiddleware({
         padding: 8,
-        apply: ({ availableHeight: h }) => setAvailableHeight(h),
+        // The slip above the card takes its part of the free height.
+        apply: ({ availableHeight: h }) =>
+          setAvailableHeight(h - (aboveRef.current?.offsetHeight ?? 0)),
       }),
       withArrow ? arrow({ element: arrowRef }) : null,
     ],
@@ -232,7 +256,9 @@ export function Tooltip({
     getReferenceProps({ ...triggerProps, ref }),
   );
 
+  const placeRef = useMergeRefs([aboveRef, setAbove]);
   const maxW = width ?? WIDTH[resolvedSize];
+  const maxWidth = `min(${maxW}px, calc(100vw - 16px))`;
   const maxH = Math.min(maxHeight ?? 520, availableHeight ?? 520);
 
   return (
@@ -246,22 +272,26 @@ export function Tooltip({
             style={floatingStyles}
             {...getFloatingProps()}
           >
+            <div
+              ref={placeRef}
+              className={s.above}
+              style={{ ...transition, maxWidth }}
+            />
             <TooltipSurface
               compact={compact}
-              style={{
-                ...transition,
-                maxWidth: `min(${maxW}px, calc(100vw - 16px))`,
-                width: "max-content",
-              }}
+              style={{ ...transition, maxWidth, width: "max-content" }}
             >
               <div className={s.scroll} style={{ maxHeight: maxH }}>
-                <TooltipBody {...body} />
+                <AboveContext value={above}>
+                  <TooltipBody {...body} />
+                </AboveContext>
               </div>
               {withArrow ? (
                 <FloatingArrow
                   ref={arrowRef}
                   context={context}
                   className={s.arrow}
+                  data-side={side.split("-")[0]}
                   width={12}
                   height={6}
                   strokeWidth={1}

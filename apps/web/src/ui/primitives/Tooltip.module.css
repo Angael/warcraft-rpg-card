@@ -2,6 +2,7 @@
 @layer ui {
   .positioner {
     z-index: var(--z-float);
+    width: max-content;
   }
 
   .surface {
@@ -15,6 +16,30 @@
     border-radius: 12px;
     background: var(--bg-float);
     box-shadow: var(--shadow-float);
+  }
+
+  /* Slips above the card; the padding is the gap, so the pointer can cross it. */
+  .above {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 6px;
+  }
+  .above:empty {
+    display: none;
+  }
+  .slip {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    padding: 3px 14px;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg-float);
+  }
+  .above .slip {
+    box-shadow: 0 8px 20px rgba(52, 38, 16, 0.18);
   }
 
   .scroll {
@@ -81,6 +106,15 @@
   }
   .arrow path:first-of-type {
     stroke: var(--border-strong);
+  }
+
+  /* The card is never narrower than the slip on it. */
+  .above:not(:empty) + .surface {
+    min-width: 100%;
+  }
+  /* Under the trigger the slip lies between the card and the trigger: an arrow would point at the slip. */
+  .above:not(:empty) + .surface .arrow[data-side="bottom"] {
+    display: none;
   }
 
   .trigger {
