@@ -11,6 +11,7 @@ import {
   parseStoredCharacterAsync,
   toPersistedCharacter,
 } from "@/domain/save/persist";
+import { maxBreakdown } from "@/lib/maxBreakdown";
 import { calculatePuPools } from "@/lib/puSpending";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import type { Character } from "@/types/character";
@@ -171,7 +172,19 @@ function tools(
     async ({ slug, stat }) => {
       const { c } = await load(slug);
       const d = deriveCharacter(c);
-      const formulas = statBreakdowns(c, d);
+      const formulas = {
+        ...statBreakdowns(c, d),
+        ...Object.fromEntries(
+          (Object.keys(d.resources) as (keyof typeof d.resources)[]).flatMap(
+            (key) => {
+              const breakdown = maxBreakdown(d, key);
+              return breakdown
+                ? [[key, { ...d.resources[key], ...breakdown }]]
+                : [];
+            },
+          ),
+        ),
+      };
       const fields = {
         ...d,
         ...d.characteristics,

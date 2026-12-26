@@ -1176,7 +1176,8 @@ function EntryPaneArticle({
             <SchoolSiblings hb={hb} entry={entry} />
           </div>
           <span className={s.paneRef}>
-            <MarkdownLink id={entry.id} /> ·
+            <MarkdownLink id={entry.id} />
+            {" · "}
             <PageRef entry={entry} />
           </span>
         </div>

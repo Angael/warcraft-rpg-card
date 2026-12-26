@@ -293,7 +293,7 @@ export function WikiFinderPage({
 
   return (
     <div ref={pageRef} className={s.page} data-kind-group={kindGroup(kind)}>
-      <Crumbs items={[<span key="k">{label}</span>]} />
+      <Crumbs showMarkdown={!id} items={[<span key="k">{label}</span>]} />
       <Finder
         key={kind}
         title={label}

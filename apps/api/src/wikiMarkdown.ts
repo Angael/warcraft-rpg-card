@@ -180,7 +180,14 @@ export function addWikiMarkdown(app: Hono<{ Variables: { user: UserRow } }>) {
       c.res.headers.get("content-type")?.startsWith("text/html")
     ) {
       const path = c.req.path.replace(/\/$/, "");
-      if (/^\/wiki(?:\/[\w-]+|\/wpis\/[\w%:-]+)?$/.test(path))
+      const slug = /^\/wiki\/([\w-]+)$/.exec(path)?.[1];
+      const entry = /^\/wiki\/wpis\/([\w%:-]+)$/.exec(path)?.[1];
+      if (
+        path === "/wiki" ||
+        path === MOUNTS_HREF ||
+        kindFromSlug(slug) ||
+        (entry && hb.byId.has(entry.replace(/%3a/gi, ":")))
+      )
         c.header("Link", `<${path}.md>; rel="alternate"; type="text/markdown"`);
     }
   });

@@ -36,3 +36,19 @@ test("all wiki articles render with valid entry links and without raw wiki marku
   }
   expect([...broken]).toEqual([]);
 });
+
+test("large Markdown lists negotiate gzip", async () => {
+  const { app } = make();
+  const path = "/wiki/zdolnosci.md";
+  const compressed = await app.request(path, {
+    headers: { "accept-encoding": "gzip" },
+  });
+  expect(compressed.headers.get("content-encoding")).toBe("gzip");
+  const plain = await app.request(path);
+  expect(plain.headers.get("content-encoding")).toBeNull();
+  expect(
+    await new Response(
+      compressed.body!.pipeThrough(new DecompressionStream("gzip")),
+    ).text(),
+  ).toBe(await plain.text());
+});

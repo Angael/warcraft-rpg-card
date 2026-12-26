@@ -7,6 +7,29 @@ export interface McpConfig {
   key: string;
   texts: boolean;
 }
+/** Missing settings disable MCP. Report misconfiguration without logging any credential. */
+export function mcpConfig(
+  env: NodeJS.ProcessEnv,
+  warn: (message: string) => void = console.warn,
+): McpConfig | undefined {
+  const key = env.MCP_API_KEY;
+  const id = env.MCP_USER_ID;
+  if (!id && !key) return;
+  const problems: string[] = [];
+  if (!key) problems.push("MCP_API_KEY is missing");
+  else if (key.length < 32 || /\s/.test(key))
+    problems.push(
+      "MCP_API_KEY must contain at least 32 characters and no whitespace",
+    );
+  if (!id) problems.push("MCP_USER_ID is missing");
+  else if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id)))
+    problems.push("MCP_USER_ID must be a positive integer");
+  if (problems.length || !key) {
+    warn(`MCP disabled. ${problems.join(". ")}`);
+    return;
+  }
+  return { key, user: Number(id), texts: env.MCP_PRIVATE_TEXTS === "true" };
+}
 export const access = z.enum(["private", "read", "write"]);
 export const secret = () => randomBytes(32).toString("base64url");
 export const digest = (s: string) =>

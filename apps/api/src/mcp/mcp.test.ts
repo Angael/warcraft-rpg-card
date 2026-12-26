@@ -2,7 +2,7 @@
 import { expect, test } from "bun:test";
 import { PRIVATE_TEXTS } from "../campaignRoutes";
 import { make as fixture } from "../testTable";
-import { digest, secret } from "./access";
+import { digest, mcpConfig, secret } from "./access";
 const key = secret();
 function make() {
   const config = { key, user: 1, texts: true };
@@ -361,4 +361,55 @@ test("Only the configured key may call character tools. No campaign or wiki tool
       })
     ).status,
   ).toBe(404);
+});
+
+test("explain_stat gives the sheet's formula and terms for every owned pool", async () => {
+  const t = make();
+  const u = await t.user("warrior");
+  const call = agent(t, u.id);
+  const { slug } = await call("create_character", { ...input, level: 10 });
+  const all = await call("explain_stat", { slug });
+  for (const stat of [
+    "health",
+    "stamina",
+    "preparationPoints",
+    "destinyPoints",
+    "rage",
+    "triumph",
+  ]) {
+    const explanation = await call("explain_stat", { slug, stat });
+    expect(explanation.text).toMatch(/^Maksimum: .+/);
+    expect(explanation.result).toBe(String(all.resources[stat].max));
+    expect(explanation.terms[0].value).toBe(
+      explanation.max - explanation.bonus.total,
+    );
+    expect(all.formulas[stat]).toEqual(explanation);
+  }
+  expect(await call("explain_stat", { slug, stat: "energy" })).toBeNull();
+});
+
+test("missing MCP configuration stays quiet and invalid values warn without exposing secrets", () => {
+  const warnings: string[] = [];
+  const warn = (message: string) => warnings.push(message);
+  expect(mcpConfig({}, warn)).toBeUndefined();
+  expect(mcpConfig({ MCP_USER_ID: "1", MCP_API_KEY: key }, warn)).toEqual({
+    user: 1,
+    key,
+    texts: false,
+  });
+  expect(warnings).toEqual([]);
+  for (const env of [
+    { MCP_API_KEY: key },
+    { MCP_USER_ID: "1" },
+    { MCP_API_KEY: "short-secret", MCP_USER_ID: "1" },
+    { MCP_API_KEY: key, MCP_USER_ID: "wrong" },
+  ])
+    expect(mcpConfig(env, warn)).toBeUndefined();
+  expect(warnings).toHaveLength(4);
+  expect(warnings[0]).toContain("MCP_USER_ID");
+  expect(warnings[1]).toContain("MCP_API_KEY");
+  expect(warnings[2]).toContain("32");
+  expect(warnings[3]).toContain("positive integer");
+  expect(warnings.join()).not.toContain(key);
+  expect(warnings.join()).not.toContain("short-secret");
 });

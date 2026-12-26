@@ -5,7 +5,10 @@ import { Link, useLocation } from "react-router";
 import { WIKI_ROOT } from "../lib/kinds";
 import s from "./wiki.module.css";
 
-export function Crumbs({ items }: { items: ReactNode[] }) {
+export function Crumbs({
+  items,
+  showMarkdown = true,
+}: { items: ReactNode[]; showMarkdown?: boolean }) {
   return (
     <nav className={s.crumbs} aria-label="Ścieżka">
       <Link to={WIKI_ROOT}>Podręcznik</Link>
@@ -15,7 +18,7 @@ export function Crumbs({ items }: { items: ReactNode[] }) {
           {item}
         </Fragment>
       ))}
-      <MarkdownLink />
+      {showMarkdown && <MarkdownLink />}
     </nav>
   );
 }

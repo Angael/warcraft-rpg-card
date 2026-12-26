@@ -224,6 +224,11 @@ export function createApp(opts: AppOptions) {
     noteFiles(opts.filesDir),
     sessionUser,
   );
+  const markdownCompression = compress({
+    contentTypeFilter: /^text\/markdown\b/i,
+  });
+  app.use("/wiki.md", markdownCompression);
+  app.use("/wiki/*", markdownCompression);
   addWikiMarkdown(app);
   addMcp(app, db, origin, sessionUser, campaigns.characterSaved, opts.mcp);
   const gzip = compress({ encoding: "gzip", threshold: 0 });
