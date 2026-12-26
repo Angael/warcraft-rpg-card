@@ -45,7 +45,6 @@ const meta = {
   component: AbilityDetail,
   args: {
     entry: find(isOpen),
-    paidPu: 0,
     onBuy: () => {},
     onRemove: () => {},
     onEdit: () => {},
@@ -58,13 +57,19 @@ type Story = StoryObj<typeof meta>;
 export const ToBuy: Story = {};
 export const TooExpensive: Story = { args: { entry: find(isOpen, 0) } };
 export const Bought: Story = {
-  args: { entry: find((e) => e.ownership === "bought"), paidPu: 1 },
+  args: { entry: find((e) => e.ownership === "bought") },
 };
 export const Granted: Story = {
   args: { entry: find((e) => e.ownership === "granted") },
 };
+/** Granted and also bought: only the purchase can be removed. */
+export const GrantedAndBought: Story = {
+  args: {
+    entry: { ...find((e) => e.ownership === "granted"), removable: true },
+  },
+};
 export const Custom: Story = {
-  args: { entry: find((e) => e.ownership === "custom"), paidPu: 1 },
+  args: { entry: find((e) => e.ownership === "custom") },
 };
 export const Locked: Story = {
   args: {
@@ -102,7 +107,6 @@ export const Lost: Story = {
       ...find((e) => e.ownership === "bought"),
       lostBy: ["Ścieżka: Druid Kła (poziom 1)"],
     },
-    paidPu: 1,
   },
 };
 /** Not owned and taken away by a path: it can't be bought. */

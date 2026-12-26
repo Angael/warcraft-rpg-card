@@ -61,7 +61,6 @@ it("Sali can buy and remove an ability from Dzikość", async () => {
   expect(ownedCard(name)).not.toBeNull();
   editor = await openEditor();
   await user.click(row(editor, name));
-  editor.getByText("Usunięcie zwróci 1 PU.");
   await user.click(editor.getByRole("button", { name: "Usuń" }));
   await editor.findByRole("button", { name: "Wykup za 1 PU" });
   expect(freePu(editor)).toBe(before);
