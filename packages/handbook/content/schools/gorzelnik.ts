@@ -262,6 +262,9 @@ const data: SchoolFile = {
       text: "Zwiększa szansę na akcji „Koncentracja” Gorzelnika o 5. Zdanie testu na „Koncentrację” daje Ci [[osłonę|keyword:oslona]] o wartości 1d4+1 do początku twojej następnej tury.",
       activation: "pasywna",
       circle: 2,
+      grants: [
+        { kind: "skillChance", skillId: "skill:koncentracja", amount: 5 },
+      ],
     },
     {
       id: "ability:gorzelnik:statuetka_czarnego_wolu",

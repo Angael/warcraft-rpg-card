@@ -19,3 +19,4 @@ export {
   ENGINE_ABILITY_INDEX,
   HANDBOOK_GRANTS,
 } from "./catalog.ts";
+export { sameName, wordsOf } from "./words.ts";

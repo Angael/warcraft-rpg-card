@@ -111,6 +111,12 @@ const data: SchoolFile = {
       text: "Otrzymujesz dostęp do Księgi Zaklinania. Otrzymujesz zdolność pasywną „Odczarowanie” z tejże księgi.",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        {
+          kind: "ability",
+          abilityId: "ability:ksiega_zaklinania:odczarowanie",
+        },
+      ],
     },
     {
       id: "ability:harmonia_zywiolow:piesn_zywiolow",

@@ -31,6 +31,7 @@ export const OwnResources: Story = {
               icon: "flame",
               color: "rose",
               name: "Determinacja",
+              startsEmpty: true,
               current: 5,
               max: 7,
             },

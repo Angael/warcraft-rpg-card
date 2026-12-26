@@ -514,6 +514,13 @@ const data: SchoolFile = {
         ],
         null,
       ],
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ochrona:modlitwa_obroncy",
+          ops: [{ op: "setCost", resource: "energy", amount: 4 }],
+        },
+      ],
     },
     {
       id: "ability:ochrona:ulepszona_tarcza_swiatlosci",

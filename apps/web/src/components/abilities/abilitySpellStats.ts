@@ -124,7 +124,7 @@ const isPlainAmount = (text: string, amount: string) =>
 
 const splitPlainCost = (value: string): CostPart[] =>
   value
-    .split(/\s*,\s+|\s+(?:i|oraz)\s+/u)
+    .split(/\s*,\s+|\s+(?:i|oraz)\s+|\s*\+\s*(?=\d+ \p{L}{3})/u)
     .map((text) => text.trim())
     .filter(Boolean)
     .map((text) => {

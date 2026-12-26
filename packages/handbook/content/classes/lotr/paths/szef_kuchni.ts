@@ -271,6 +271,12 @@ const data: PathFile = {
           text: "otrzymujesz zdolność „Kolekcjoner Kości” [nawet jeśli nie posiadasz odpowiedniego talentu]. Jeśli już ją posiadałeś, przelicznik bonusu kości wzrasta do 1/8.",
           classPathId: "classPath:lotr:szef_kuchni",
           level: 19,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:mistrzostwo_cieni:kolekcjoner_kosci",
+            },
+          ],
         },
         {
           id: "pathOption:lotr:szef_kuchni:19:musimy_gotowac",

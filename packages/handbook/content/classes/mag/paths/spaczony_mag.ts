@@ -258,6 +258,15 @@ const data: PathFile = {
           text: "zwiększa zasięg wszystkich twoich zdolności o 2+1/8 STA.",
           classPathId: "classPath:mag:spaczony_mag",
           level: 16,
+          grants: [
+            {
+              kind: "modifySchool",
+              books: "all",
+              ops: [
+                { op: "addRange", amount: 2, per: { of: "STA", every: 8 } },
+              ],
+            },
+          ],
         },
         {
           id: "pathOption:mag:spaczony_mag:16:opt_2",

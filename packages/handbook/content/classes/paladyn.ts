@@ -366,6 +366,16 @@ const data: ClassFile = {
           level: 25,
           activation: "pasywna",
           text: "Święta Ochrona obejmuje teraz swoim działaniem wszystkich sojuszników w zasięgu 5 j., ale sprawia, że można jej użyć tylko raz na dzień, a jej koszt Energii rośnie o 4.",
+          grants: [
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:swiatlo:swieta_ochrona",
+              ops: [
+                { op: "addCost", resource: "energy", amount: 4 },
+                { op: "setCooldown", cooldown: { every: 1, unit: "day" } },
+              ],
+            },
+          ],
         },
         {
           id: "talent:paladyn:25:swiatlo_gniewu",

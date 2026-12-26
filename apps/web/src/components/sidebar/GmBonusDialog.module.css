@@ -16,6 +16,10 @@
   gap: 8px;
   align-items: center;
 }
+/** Under the name, in line with it. */
+.startsEmpty {
+  grid-column: 2 / -1;
+}
 .options {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

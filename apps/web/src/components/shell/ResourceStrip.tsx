@@ -20,6 +20,7 @@ import {
 } from "@/components/shared/resourceVisuals";
 import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { classResourcePools, customPools } from "@/domain/character/extraPools";
+import { hasHealth } from "@/domain/character/vital";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -90,7 +91,16 @@ export function ResourceStrip() {
   const health = { ...resources.health, max: derived.resources.health.max };
   const stamina = { ...resources.stamina, max: derived.resources.stamina.max };
   const meters: Meter[] = [
-    { key: "health", label: "Zdrowie", resource: "health", ...health },
+    ...(hasHealth({ health })
+      ? [
+          {
+            key: "health" as const,
+            label: "Zdrowie",
+            resource: "health" as const,
+            ...health,
+          },
+        ]
+      : []),
     ...CLASS_POOLS.flatMap(({ key, label }) => {
       const own = resources[key];
       const rules = derived.resources[key];

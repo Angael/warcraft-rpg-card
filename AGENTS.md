@@ -73,6 +73,8 @@ Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaig
 - Avoid `Record<string, ...>` for race/origin/class/school maps; use typed records.
 - Catalog ability (`abilityId`) => persist only `abilityId`, ownership and the player's note (`helperNote`). Never override its name/text/cost: the engine applies path changes (renames, a transformation's own text, cost/cooldown ops shown in the card's stat rows); a GM's or player's change goes in the note.
 - Custom ability (no `abilityId`, e.g. GM-granted) => persists its own name/description/type/cost.
+- What other owned entries change in an ability shows on its card: numbers come from grants (`modifyAbility`, `modifySchool` with a book or `books`, `abilityChance`), words from `domain/abilities/abilityMentions.ts`, which finds the sentences itself. Never write such a sentence by hand.
+- A character can have no Życie (Wywyższenie Konstelara, `replacedBy`): ask `domain/character/vital.ts` which pool takes the hits, never `resources.health` alone.
 - A quest ability (`quest` on the entry) gives its grants only once it is done: rules and counters in `src/domain/quests/quests.ts`, the player's marks in `character.quests`, state for the UI in `derived.quests`. The "Zielarz" quests have no marks: the Herbalizm counter (`alchemy.herbalismPrepSpentTotal`) alone completes them, on the alchemy page and on a card alike. A task the app cannot fully see is counted by the player, never guessed.
 - Player picks inside a grant (class characteristic, starter ability, skill package, Loa, path-level choices) persist in `grantChoices[choiceKey(entryId, choiceId)]` as the option id.
 

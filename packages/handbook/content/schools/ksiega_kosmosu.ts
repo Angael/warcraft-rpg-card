@@ -58,6 +58,13 @@ const data: SchoolFile = {
       text: "Zmniejsza koszt Energii wszystkich zdolności (z twojej pierwotnej klasy) o 1. Zwiększa o +1 wartość obrażeń ze zdolności zadających obrażenia od Mocy Tajemnej.\n\nZyskujesz nowy zasób – Kosmiczną Moc (KM), który to zasób jest wykorzystywany do używania niektórych potężnych zdolności z Księgi Kosmosu. Ilość Kosmicznej Mocy równa jest 1/5 INT. Na początku każdego dnia, regenerujesz 1d4+1 punktów KM.",
       activation: "pasywna",
       circle: 2,
+      grants: [
+        {
+          kind: "modifySchool",
+          books: "class",
+          ops: [{ op: "addCost", resource: "energy", amount: -1 }],
+        },
+      ],
     },
     {
       id: "ability:ksiega_kosmosu:plaszcz_mglawicy",
@@ -161,6 +168,13 @@ const data: SchoolFile = {
             entryIds: ["ability:ksiega_mocy_tajemnych:blysk"],
           },
         ],
+      ],
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ksiega_mocy_tajemnych:blysk",
+          ops: [{ op: "addRange", amount: 4 }],
+        },
       ],
     },
     {

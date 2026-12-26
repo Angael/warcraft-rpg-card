@@ -466,6 +466,11 @@ const data: ClassFile = {
               resource: "energy",
               amount: 4,
             },
+            {
+              kind: "modifySchool",
+              books: "all",
+              ops: [{ op: "addCost", resource: "energy", amount: -1 }],
+            },
           ],
         },
         {

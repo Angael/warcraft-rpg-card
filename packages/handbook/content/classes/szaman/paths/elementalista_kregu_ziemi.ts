@@ -294,6 +294,10 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:tkanie_mgiel",
             },
+            {
+              kind: "ability",
+              abilityId: "ability:tkanie_mgiel:statuetka_jadeitowego_smoka",
+            },
           ],
         },
       ],

@@ -125,6 +125,10 @@ export const Lost: Story = {
     },
   },
 };
+/** The talent that opened Krąg III is gone; the bought ability stays. */
+export const ClosedCircle: Story = {
+  args: { derived: { ...meta.args.derived, closedCircle: "Krąg III" } },
+};
 /** Two use limits: the shorter period shows in the side column, the tooltip has both. */
 export const TwoUseLimits: Story = {
   args: {

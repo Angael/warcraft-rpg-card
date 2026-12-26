@@ -263,6 +263,9 @@ const data: RaceFile = {
       name: "Dziedzictwo Porządku",
       page: 45,
       text: "zwiększa szansę na sukces Koncentracji o 5. Kiedy postać ma otrzymać Szaleństwo pierwszy raz w ciągu dnia, redukuje jego ilość o 1d4.",
+      grants: [
+        { kind: "skillChance", skillId: "skill:koncentracja", amount: 5 },
+      ],
     },
   ],
   origins: [

@@ -174,7 +174,8 @@ export interface AbilityOrPointsGrant {
 //   ("X zmienia się w Y") is a `rename` plus the new ability's whole `text` (curated prose), so the
 //   sheet shows the new ability, not the old text with a note. Only standing changes are data;
 //   effects such as "po użyciu…" and "w tej turze…" stay text.
-// - `modifySchool`: the same mechanics ops and/or verbatim note for every owned ability of a book.
+// - `modifySchool`: the same mechanics ops and/or verbatim note for every owned ability of a book (or, with
+//   `books`, of all books or the class's own).
 //   Op order: all `set*` ops first, in source order, so on a conflict (two sets of one field) the
 //   later source wins (creation < path level / talent tier by level, then pick order;
 //   TODO(rules): the handbook has no precedence rule, this is the literal "now it is X" reading);
@@ -240,17 +241,26 @@ export interface AbilityLossGrant {
   abilityId: string;
 }
 
+/** "+10 do szansy na sukces wszystkich zdolności"; with `abilityId`, of that one ability only. */
 export interface AbilityChanceGrant {
   kind: "abilityChance";
+  abilityId?: string;
   amount: number;
+  per?: GrantScale;
 }
 
-export interface ModifySchoolGrant {
+/**
+ * One book, or with `books` every ability of the character ("wszystkich twoich zdolności") or of their own
+ * class's books ("z twojej pierwotnej klasy"). An ability it does not change (a passive has no range) does not show it.
+ */
+export type ModifySchoolGrant = {
   kind: "modifySchool";
-  schoolId: string;
   ops?: AbilityMechanicsOp[];
   note?: string;
-}
+} & (
+  | { schoolId: string; books?: never }
+  | { schoolId?: never; books: "all" | "class" }
+);
 
 export type UnlockGrant =
   | AbilityPointsGrant
@@ -277,9 +287,23 @@ export type AbilityMechanicsOp =
   /** "Zasięg zdolności to 100 j." (base only; a characteristic scale is dropped). */
   | { op: "setRange"; base: number }
   /** "zwiększa zasięg zdolności „Defibrylacja” o 5 j." → base + 5 (scale kept). */
-  | { op: "addRange"; amount: number }
+  | { op: "addRange"; amount: number; per?: GrantScale }
   /** "czas rzucania zostaje skrócony do 0,5 tury". */
-  | { op: "setCastTime"; castTime: CastTime };
+  | { op: "setCastTime"; castTime: CastTime }
+  /** "zadają dodatkowo 1d6 obrażeń", "obrażenia rosną o 1": added to the formula the ability prints. */
+  | { op: "addValue"; value: AbilityValue; formula: string }
+  /** "obrażenia rosną do 1d8+1/15 INT". */
+  | { op: "setValue"; value: AbilityValue; formula: string };
+
+/** The formulas an ability prints as a field of its own: damage, healing, shield. */
+export const ABILITY_VALUES = ["damage", "healing", "shield"] as const;
+export type AbilityValue = (typeof ABILITY_VALUES)[number];
+/** The labels the handbook prints them under. */
+export const ABILITY_VALUE_LABELS: Record<AbilityValue, readonly string[]> = {
+  damage: ["Obrażenia"],
+  healing: ["Wartość leczenia", "Leczenie"],
+  shield: ["Wartość osłony", "Wartość Osłony"],
+};
 
 export interface ModifyAbilityGrant {
   kind: "modifyAbility";
@@ -347,6 +371,11 @@ export interface HandbookGrants {
    * the reason. The validator fails on any such entry that is neither granted nor listed.
    */
   unlockNotGrants?: Record<string, string>;
+  /**
+   * Entries whose text gives a named ability ("Otrzymujesz zdolność „X”") but that have no `ability` grant on
+   * purpose: per entry, the reason. The validator fails on any other such entry.
+   */
+  abilityNotGrants?: Record<string, string>;
 }
 
 /** Entry kinds that can give a character something. */
@@ -399,8 +428,19 @@ export type GrantScaleSource =
   /** How many basic skills have at least this rank. */
   | "basicSkillsAt3"
   | "basicSkillsAt5"
+  /** How many abilities from books the character bought with PU ("za każdą wykupioną zdolność"). */
+  | "boughtAbilities"
+  /** …or has in any way ("za każdą poznaną zdolność"). */
+  | "knownAbilities"
   /** Rank of a skill. */
   | `skill:${string}`;
+
+/** Which abilities a scale counts; every field given must hold. */
+export interface AbilityFilter {
+  schoolIds?: string[];
+  exceptSchoolIds?: string[];
+  activeOnly?: true;
+}
 
 /**
  * The growing part of a bonus, added to its `amount`: `times` for every full `every` of `of`, at
@@ -414,6 +454,8 @@ export interface GrantScale {
   every: number;
   times?: number;
   max?: number;
+  /** Only with `boughtAbilities` and `knownAbilities`. */
+  abilities?: AbilityFilter;
 }
 
 /** "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4", "rośnie o 5+1/5 SPT". */

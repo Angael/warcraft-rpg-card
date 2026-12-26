@@ -150,7 +150,7 @@
 /* Long values wrap: a player must read them without opening a tooltip. */
 .factValue {
   min-width: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .srOnly {

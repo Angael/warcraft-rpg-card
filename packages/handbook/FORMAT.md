@@ -33,7 +33,7 @@ modules from their data.
 - `leftovers.ts` holds valid entries without a clear domain owner, with a reason keyed by entry ID.
   These entries still appear in the wiki and count toward source coverage.
 - `meta.ts` holds PDF page ranges, unpublished source excerpts flagged for review, the established
-  entry and grant order, and the `notGrants` and `unlockNotGrants` exceptions. Unpublished excerpts do
+  entry and grant order, and the `notGrants`, `abilityNotGrants` and `unlockNotGrants` exceptions. Unpublished excerpts do
   not count toward coverage.
 
 Use the entry ID's slug as the filename for a race, class, path, or school. Nested entries inherit
@@ -195,10 +195,11 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     trafienie krytyczne o 3%" is 3) or `magicSkills` (UM). `useHigherOf` is "może zastąpić STA wartość SPT we wzorze"
     (only for courage, with `from: "SPT"`). The highest eligible characteristic wins.
   - `per` `{ of, every, times?, max? }` on `characteristic`, `skillChance`, `resourceMax`, `destinyPoints`, `speed`,
-    `abilityPoints` and `derivedStat`: the part of the bonus that grows with another number of the sheet, added to `amount`. "1+1/15 SPT" is
+    `abilityPoints`, `derivedStat`, `abilityChance` and the `addRange` op: the part of the bonus that grows with another number of the sheet, added to `amount`. "1+1/15 SPT" is
     `amount: 1, per: { of: "SPT", every: 15 }`; "+3 za każdy poziom „Ukrycia”" is `amount: 0, per: { of: "skill:ukrycie",
     every: 1, times: 3 }`; a threshold ("40 STR: … o 4") is `per: { of: "STR", every: 40, times: 4, max: 4 }`. What it can
-    grow with is `GrantScaleSource`. Every step is rounded down. A "wykupiony poziom" of a skill is every rank the
+    grow with is `GrantScaleSource`; `boughtAbilities` and `knownAbilities` (bought or given) count abilities from books,
+    narrowed by `abilities: { schoolIds?, exceptSchoolIds?, activeOnly? }`. Every step is rounded down. A "wykupiony poziom" of a skill is every rank the
     character has, bought or given. For `chargeDamage`, only `{ of: characteristic, every }` applies. The sheet rounds once after adding all terms.
   Standing numeric bonuses can appear inside `choice` options. Keep situational effects (forms,
   stances, worn armor or a shield, per item or per ally) and bonuses to unmodelled stats in `text`, and list the entry
@@ -296,8 +297,8 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   "przywraca dostęp" wins. `refund: true` records refund sources while the book is lost.
 - `abilityLoss` `{ abilityId }`: "tracisz dostęp do zdolności X". Removes earlier ownership
   grants for the named ability, leaving bought ownership intact. A later `ability` grant restores it.
-- `schoolChance` `{ schoolId, amount }` and `abilityChance` `{ amount }`: standing success-chance
-  bonuses to the named book's abilities ("Zwiększa szansę na sukces wszystkich zdolności typu Oręża
+- `schoolChance` `{ schoolId, amount }` and `abilityChance` `{ amount, abilityId?, per? }`: standing success-chance
+  bonuses to the named book's abilities, to one ability (`abilityId`) ("Zwiększa szansę na sukces wszystkich zdolności typu Oręża
   o 5") or to every ability ("+10 do szansy na sukces wszystkich zdolności"). The bonuses add up
   on the sheet's "Szansa" line. `abilityChance` applies to `ability:` entries only.
   TODO(rules): Ciemiężyciel's "bonus +5 do wszystkich zdolności z tej księgi" is read as a
@@ -308,7 +309,9 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   `ops`: `setCost`/`addCost` (per resource; `setCost` 0 removes it), `convertCost`
   `{ from, to }` (moves the amount to another resource, adding it to any existing cost there),
   `setCooldown`/`addCooldown`
-  (turns in the cooldown's unit), `setRange`/`addRange`, `setCastTime`. `rename` is a display name
+  (turns in the cooldown's unit), `setRange`/`addRange`, `setCastTime`, and `addValue`/`setValue`
+  `{ value: "damage" | "healing" | "shield", formula }` for the printed formula ("zadaje dodatkowo 1d6 obrażeń"); a value
+  that prints more than one formula stays as it is. `rename` is a display name
   ("„Forma Kota” zmienia się w Formę Kobry"); the id and the save keep the ability's id. `note` is
   a verbatim excerpt of the source text that the sheet shows under the ability (decision 6 of
   #35: descriptions render from data plus these notes, never from rewritten text). A note-only
@@ -319,7 +322,8 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   ability instead of the old text with a note. No stat lines in it (cost, cast time… stay the base
   ability's, changed by `ops`) and no `note` beside it.
 - `modifySchool` `{ schoolId, ops?, note? }`: standing mechanics ops and/or a verbatim note for
-  every owned ability of the book. Book and individual ability modifications share source order.
+  every owned ability of the book. `books: "all"` (every book) or `books: "class"` (the class's own) stands in place of
+  `schoolId`. An op that has nothing to change in an ability (cheaper Energia where none is paid) skips it. Book and individual ability modifications share source order.
 - **Op order**: every `set*` op first, in source order (creation, then path level / talent tier
   by level, then pick order), so on a conflict (two sets of one field) the later source wins
   (TODO(rules): no precedence rule in the handbook; this is the literal "now it is X" reading).
@@ -338,8 +342,10 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   A replacement `text` needs a `rename` and holds no stat lines. Completeness: an entry whose text speaks of book access
   ("dostęp do … Księgi/Kręgu", "wykupienie zdolności … Kręgu", "traci dostęp do zdolności/Księgi")
   must have an unlock or loss grant or a reason in `unlockNotGrants` (`{ "<entryId>": "reason" }`); a
-  listed entry without such wording is stale. Modifications have no completeness check (most cost
-  and range sentences are situational).
+  listed entry without such wording is stale. Likewise a row or passive that gives a named ability ("otrzymujesz
+  zdolność „X”") must have its `ability` grant or a reason in `abilityNotGrants`. Modifications have no completeness check
+  (most cost and range sentences are situational); the sheet puts the sentences of owned passives, talents and path
+  options that name an owned ability on that ability's card (web `domain/abilities/abilityMentions.ts`).
 - `ENGINE_ABILITY_INDEX` (src/catalog.ts) holds the effective mechanics of every
   ability/talent/path option and the names of every entry a grant gives or modifies, so the sheet
   can compute effective costs.

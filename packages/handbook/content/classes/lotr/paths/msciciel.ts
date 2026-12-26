@@ -156,6 +156,10 @@ const data: PathFile = {
           text: "zwiększa szansę na sukces [[reakcji|keyword:reakcja]] „Parada” i „Unik” o 5.",
           classPathId: "classPath:lotr:msciciel",
           level: 17,
+          grants: [
+            { kind: "skillChance", skillId: "skill:parada", amount: 5 },
+            { kind: "skillChance", skillId: "skill:unik", amount: 5 },
+          ],
         },
       ],
     },

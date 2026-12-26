@@ -48,8 +48,8 @@ export const classResourcePools = (
 };
 
 export const customPools = ({ resources }: Character): CustomPool[] =>
-  resources.custom.map(({ id, name, current, max, ...appearance }) => ({
-    appearance,
+  resources.custom.map(({ id, name, current, max, icon, color }) => ({
+    appearance: { ...(icon ? { icon } : {}), ...(color ? { color } : {}) },
     id,
     field: customField(id),
     label: name,

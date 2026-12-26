@@ -146,6 +146,12 @@ const data: PathFile = {
           text: 'otrzymujesz zdolność "Ostrza Wyrzeczeń". Dodatkowe obrażenia z "Ostrzy Wyrzeczeń" po użyciu zdolności obejmują również twój następny [[strzał podstawowy|keyword:strzal_podstawowy]].',
           classPathId: "classPath:lowca:demoniczny_tropiciel",
           level: 4,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:ksiega_magii_chaosu:ostrza_wyrzeczen",
+            },
+          ],
         },
         {
           id: "pathOption:lowca:demoniczny_tropiciel:4:poskromienie_demonicznego_serca",
@@ -155,6 +161,12 @@ const data: PathFile = {
           text: 'otrzymujesz zdolność "Odzyskanie Sił" z Księgi Przetrwania. Podczas użycia "Odzyskania Sił", możesz jako akcję darmową rzucić zdolność z Księgi Magii Chaosu o czasie rzucania 0,5 tury. Dodatkowo, każde użycie zdolności z Księgi Magii Chaosu podnosi leczenie kolejnego "Odzyskania Sił" o 1 [kumuluje się do 4 razy].',
           classPathId: "classPath:lowca:demoniczny_tropiciel",
           level: 4,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:przetrwanie:odzyskanie_sil",
+            },
+          ],
         },
         {
           id: "pathOption:lowca:demoniczny_tropiciel:4:chmara_krukow",

@@ -152,6 +152,12 @@ const data: PathFile = {
           text: "zyskujesz umiejętność podstawową „Akrobatyka (od 1 do 5)”. Otrzymujesz zdolność „Turlanie” Mnicha, zdolność ta jednak nie ma interakcji ze zdolnością „Kombinacja”.",
           classPathId: "classPath:lotr:blazen",
           level: 3,
+          grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:chodzacy_po_wietrze:turlanie_sie",
+            },
+          ],
         },
         {
           id: "pathOption:lotr:blazen:3:sztuczki_festynowe",

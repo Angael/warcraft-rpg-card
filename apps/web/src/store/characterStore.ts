@@ -1,10 +1,3 @@
-/**
- * Why: expose active character data and actions to the sheet.
- * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
- * the character holds the v2 save inputs, and stored totals are refilled from
- * derive(), so a v1 rule write or a stale total can't stick or double-count.
- * Use in: components that read or update the active character.
- */
 import { withResourceValues } from "@/campaign/resourceValues";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
@@ -50,6 +43,14 @@ import {
   updateTrackedResource,
 } from "@/domain/character/mutations";
 import type { TrackedResourceKey } from "@/domain/character/mutations/resources";
+/**
+ * Why: expose active character data and actions to the sheet.
+ * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
+ * the character holds the v2 save inputs, and stored totals are refilled from
+ * derive(), so a v1 rule write or a stale total can't stick or double-count.
+ * Use in: components that read or update the active character.
+ */
+import { restedHealth } from "@/domain/character/vital";
 import {
   type ZandalariLoaId,
   setZandalariLoa,
@@ -590,10 +591,7 @@ export const useCharacterStore = create<CharacterState>()(
             ...derivedCharacter,
             resources: {
               ...derivedCharacter.resources,
-              health: {
-                ...derivedCharacter.resources.health,
-                current: derivedCharacter.resources.health.max,
-              },
+              health: restedHealth(derivedCharacter.resources),
               ...restingPools(derivedCharacter.resources),
               stamina: {
                 ...derivedCharacter.resources.stamina,

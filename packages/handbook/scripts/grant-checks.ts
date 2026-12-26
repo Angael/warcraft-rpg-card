@@ -36,7 +36,9 @@ import {
 } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
 import type { HandbookEntry, SkillEntry } from "../src/types.ts";
+import { sameWord, wordsOf } from "../src/words.ts";
 import {
+  givenAbilityIssues,
   namesAll,
   plainText,
   unlockCompletenessIssues,
@@ -56,50 +58,6 @@ export interface SkillIndex {
   /** Skill id → normalized words of its name. */
   words: Map<string, string[]>;
 }
-
-const SLUG_MAP: Record<string, string> = {
-  ą: "a",
-  ć: "c",
-  ę: "e",
-  ł: "l",
-  ń: "n",
-  ó: "o",
-  ś: "s",
-  ź: "z",
-  ż: "z",
-};
-
-// Normalized words of 3+ letters ("Sztukę Przetrwania" → ["sztuke", "przetrwania"]).
-export const wordsOf = (name: string): string[] =>
-  name
-    .toLowerCase()
-    .replace(/[ąćęłńóśźż]/g, (ch) => SLUG_MAP[ch] ?? ch)
-    .split(/[^a-z0-9]+/)
-    .filter((word) => word.length >= 3);
-
-// At most one inserted, removed or replaced letter (handbook typos: "Koncentacja", "Zastraszenie").
-const oneEditApart = (a: string, b: string) => {
-  if (Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  while (i < a.length && a[i] === b[i]) i += 1;
-  return (
-    a.slice(i + 1) === b.slice(i + 1) ||
-    a.slice(i) === b.slice(i + 1) ||
-    a.slice(i + 1) === b.slice(i)
-  );
-};
-
-// Same word up to an inflected ending ("koncentracje" ~ "koncentracja", "sztuke" ~ "sztuka") or a
-// one-letter typo, but not merely the same start ("przeszycie" ≁ "przeszukiwanie").
-export const sameWord = (a: string, b: string) => {
-  const shorter = Math.min(a.length, b.length);
-  let common = 0;
-  while (common < shorter && a[common] === b[common]) common += 1;
-  return (
-    common >= Math.max(Math.min(5, shorter), shorter - 3) ||
-    (shorter >= 6 && oneEditApart(a, b))
-  );
-};
 
 /** Handbook abbreviations used instead of the skill name. */
 const ABBREVIATIONS: Record<string, string> = {
@@ -622,6 +580,8 @@ export const grantIssues = (
     return ["grant index needs `grants` and `notGrants` objects"];
   if (data.unlockNotGrants !== undefined && !isObject(data.unlockNotGrants))
     return ["grant index `unlockNotGrants` must be an object"];
+  if (data.abilityNotGrants !== undefined && !isObject(data.abilityNotGrants))
+    return ["grant index `abilityNotGrants` must be an object"];
   const skills = skillIndex(byId.values());
   const issues: string[] = [];
   const grantsById = data.grants as Record<string, unknown>;
@@ -801,6 +761,13 @@ export const grantIssues = (
     byId,
   ))
     issues.push(msg);
+  issues.push(
+    ...givenAbilityIssues(
+      grantsById,
+      (data.abilityNotGrants ?? {}) as Record<string, unknown>,
+      byId,
+    ),
+  );
   return issues;
 };
 
@@ -888,6 +855,8 @@ const SCALE_WORDS: Record<string, RegExp> = {
   criticalChance: /krytyczn/i,
   movement: /Ruchu/i,
   basicSkillsAt3: /podstawow\S* podniesion\S* na poziom 3/i,
+  boughtAbilities: /wykupion\S* zdolno/i,
+  knownAbilities: /poznan\S* zdolno/i,
   basicSkillsAt5: /podstawow\S* rozwinięt\S* na poziom 5/i,
 };
 
@@ -898,13 +867,19 @@ export const scaleShapeIssue = (
   if (!isObject(per)) return "per must be an object";
   if (!Number.isInteger(amount) || Math.abs(Number(amount)) > MAX_STAT_AMOUNT)
     return "amount must be an integer";
-  const { of, every, times, max } = per;
+  const { of, every, times, max, abilities } = per;
   if (
     typeof of !== "string" ||
     !(Object.hasOwn(SCALE_WORDS, of) || /^skill:[a-z0-9_]+$/.test(of))
   )
     return `per: unknown source ${String(of)}`;
   if (!positiveInt(every)) return "per: every must be a positive integer";
+  if (
+    abilities !== undefined &&
+    of !== "boughtAbilities" &&
+    of !== "knownAbilities"
+  )
+    return `per: ${of} takes no abilities filter`;
   for (const value of [times, max])
     if (value !== undefined && !positiveInt(value))
       return "per: times and max must be positive integers";
@@ -912,7 +887,7 @@ export const scaleShapeIssue = (
 };
 
 /** Whether a clause states a growing bonus: its printed formula, or each of its numbers beside what is counted. */
-const scaleStated = (
+export const scaleStated = (
   clause: string,
   grant: Record<string, unknown>,
 ): boolean => {
