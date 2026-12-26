@@ -63,7 +63,7 @@ export const swapCharacteristics = (
 ): BaseCharacteristics => ({ ...values, [a]: values[b], [b]: values[a] });
 
 /** Display labels the class tab still shows for the class picks (the picks themselves are in `grantChoices`). */
-const classCreationLabels = (
+export const classCreationLabels = (
   classId: string,
   grantChoices: Readonly<Record<string, string>>,
 ) => {

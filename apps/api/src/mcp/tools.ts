@@ -11,6 +11,7 @@ import {
   parseStoredCharacterAsync,
   toPersistedCharacter,
 } from "@/domain/save/persist";
+import { toSave } from "@/domain/save/saveV2";
 import { maxBreakdown } from "@/lib/maxBreakdown";
 import { calculatePuPools } from "@/lib/puSpending";
 import { statBreakdowns } from "@/lib/statBreakdowns";
@@ -22,10 +23,8 @@ import type { Db } from "../db";
 import { digest, secret } from "./access";
 
 import {
-  Invalid,
   actions,
   apply,
-  check,
   create,
   name,
   offers,
@@ -33,6 +32,9 @@ import {
   wizard,
 } from "./characters";
 
+import { differences, editable } from "./edit";
+import { editSchema } from "./editSchema";
+import { Invalid, check } from "./errors";
 export type Register = <T extends z.ZodRawShape>(
   name: string,
   description: string,
@@ -130,10 +132,16 @@ function tools(register: Register, db: Db, saved: Saved) {
   );
   register(
     "get_character",
-    "Summary and revision. section: all, derived, gear, abilities, skills, alchemy, companions, notes, scratchNotes, background or another sheet field.",
+    "Summary and revision. section inputs returns editable save fields, edit_schema returns JSON Schema for edit.fields. Other sections: all, derived, gear, abilities, skills, alchemy, companions, notes, scratchNotes, background or another sheet field.",
     { ownerId, slug, section: z.string().optional() },
     async ({ ownerId: user, slug, section }) => {
       const { c, revision } = await load(user, slug);
+      if (section === "inputs") return { revision, result: editable(c) };
+      if (section === "edit_schema")
+        return {
+          revision,
+          result: z.toJSONSchema(editSchema, { io: "input" }),
+        };
       const full = sheet(c);
       return {
         revision,
@@ -252,7 +260,7 @@ function tools(register: Register, db: Db, saved: Saved) {
   );
   register(
     "update_character",
-    "DANGER: overwrites a real character. First preview, show the exact changes and ask the user to confirm. Only after explicit confirmation repeat the identical actions with previewId, confirmedByUser:true and dryRun:false. level_up manually advances one level, preserving XP.",
+    "DANGER: overwrites a real character. First preview, show the exact changes and ask the user to confirm. Only after explicit confirmation repeat the identical actions with previewId, confirmedByUser:true and dryRun:false. Use edit with fields from get_character section inputs or edit_schema. Arrays and maps replace, fixed objects merge. Manual edits bypass cost and prerequisites. Show warnings. move_gear moves whole stacks to companion ID or null.",
     {
       ownerId,
       slug,
@@ -275,7 +283,25 @@ function tools(register: Register, db: Db, saved: Saved) {
       check(digest(data) === revision, "Nieaktualna wersja");
       check(dryRun || db.mcp.policy(user, slug) === "write");
       const next = apply(c, actions);
+      const pu = calculatePuPools(next);
+      const warnings = actions.some((a) => a.type === "edit")
+        ? ["Manual edit: costs and prerequisites are not enforced."]
+        : [];
+      for (const pool of ["general", "basic"] as const)
+        if (pu[pool].remaining < 0)
+          warnings.push(`${pool} PU: ${pu[pool].remaining}`);
+      const changes = differences(toSave(c), toSave(next));
+      if (
+        changes.some(({ field }) =>
+          ["raceId", "originId", "classId", "pathId"].includes(field),
+        )
+      )
+        warnings.push(
+          "Identity changed. Review removed choices, retained purchases, gear and pending decisions before approval.",
+        );
       const result = {
+        changes,
+        warnings,
         summary: summary(next),
         pending: progression(next, true),
         decisions: {
@@ -285,7 +311,7 @@ function tools(register: Register, db: Db, saved: Saved) {
         },
         abilities: Object.keys(deriveCharacter(next).abilities),
       };
-      const signature = digest(JSON.stringify([revision, actions]));
+      const signature = digest(JSON.stringify([revision, actions, changes]));
       if (dryRun)
         return {
           ...result,

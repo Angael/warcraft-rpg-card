@@ -93,7 +93,7 @@ export function addMcp(
     }
     return c.json({ ok: true });
   });
-  app.all("/mcp", limit, async (c) => {
+  app.all("/mcp", bodyLimit({ maxSize: 3 * 1024 * 1024 }), async (c) => {
     if (!config || config.key.length < 32) return c.notFound();
     const key = c.req.header("authorization")?.match(/^Bearer (\S+)$/i)?.[1];
     if (

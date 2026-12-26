@@ -10,6 +10,7 @@ import {
 import { catalogAbility } from "@/domain/abilities/editor";
 import {
   BASE_CHARACTERISTIC_POOL,
+  classCreationLabels,
   createCharacterFromWizardInput,
   readyToPlay,
   recommendedCharacteristics,
@@ -29,6 +30,7 @@ import {
 } from "@/domain/character/grantPicks";
 import {
   addAbility,
+  moveGear,
   refillRaisedDestiny,
   setSkillRank,
 } from "@/domain/character/mutations";
@@ -48,23 +50,18 @@ import { handbook } from "@/wiki/lib/handbookIndex";
 import { GRANT_CHARACTERISTICS } from "@wrpg/handbook";
 import { z } from "zod";
 
-export class Invalid extends Error {}
-export function check(
-  condition: unknown,
-  message = "Niedostępne",
-): asserts condition {
-  if (!condition) throw new Invalid(message);
-}
+import { edit } from "./edit";
+import { Invalid, check } from "./errors";
 const id = z.string().min(1).max(300);
 const level = z.int().min(1).max(25);
 const picks = z.record(id, id);
-export const name = z.string().trim().min(1).max(80);
-export const wizard = z.object({
+export const name = z.string().trim().min(1);
+export const wizard = z.strictObject({
   name,
   raceId: id,
   classId: id,
-  originId: id.optional(),
-  pathId: id.optional(),
+  originId: z.union([id, z.literal("")]).optional(),
+  pathId: z.union([id, z.literal("")]).optional(),
   grantChoices: picks.default({}),
   baseCharacteristics: z.record(z.enum(CHARACTERISTICS), z.int()).optional(),
   kit: picks.optional(),
@@ -105,7 +102,7 @@ export function create(input: z.infer<typeof wizard>) {
   if (
     (origins.length && !originId) ||
     (!originId && input.originId) ||
-    (!pathId && paths.length) ||
+    (!pathId && (paths.length || input.pathId)) ||
     choices.some(
       (c) => !c.pick || !(options(c) as readonly string[]).includes(c.pick),
     ) ||
@@ -176,27 +173,40 @@ export function offers(c: Character) {
 export const actions = z
   .array(
     z.discriminatedUnion("type", [
-      z.object({ type: z.literal("level_up") }),
-      z.object({
+      z.strictObject({
+        type: z.literal("edit"),
+        fields: z
+          .record(z.string(), z.unknown())
+          .describe(
+            "Manual inputs; see get_character section edit_schema. Lists and ID maps replace the whole collection.",
+          ),
+      }),
+      z.strictObject({
+        type: z.literal("move_gear"),
+        ids: z.array(id).min(1),
+        to: id.nullable(),
+      }),
+      z.strictObject({ type: z.literal("level_up") }),
+      z.strictObject({
         type: z.literal("select_path"),
         pathLevelId: id,
         optionIds: z.array(id).max(20),
       }),
-      z.object({ type: z.literal("select_talent"), level, talentId: id }),
-      z.object({ type: z.literal("choose"), key: id, optionId: id }),
-      z.object({ type: z.literal("learn_ability"), abilityId: id }),
-      z.object({
+      z.strictObject({ type: z.literal("select_talent"), level, talentId: id }),
+      z.strictObject({ type: z.literal("choose"), key: id, optionId: id }),
+      z.strictObject({ type: z.literal("learn_ability"), abilityId: id }),
+      z.strictObject({
         type: z.literal("develop"),
         stat: z.enum(CHARACTERISTICS),
         // The handbook sells development only in these steps, as the sheet does.
         target: z.literal([5, 10, 15, 20]),
       }),
-      z.object({
+      z.strictObject({
         type: z.literal("train"),
         skillId: z.templateLiteral(["skill:", id]),
         rank: z.int().min(1).max(100),
       }),
-      z.object({
+      z.strictObject({
         type: z.literal("write"),
         field: z.enum(["background", "scratchNotes"]),
         text: z.string().max(20000),
@@ -208,6 +218,15 @@ export const actions = z
 function change(c: Character, a: z.infer<typeof actions>[number]) {
   const current = c.experience.level;
   switch (a.type) {
+    case "edit":
+      return edit(c, a.fields);
+    case "move_gear":
+      check(
+        a.ids.every((id) => c.gear.some((g) => g.id === id)) &&
+          (!a.to || c.companions.some((x) => x.id === a.to)),
+        "Unknown item or companion",
+      );
+      return moveGear(c, a.ids, a.to);
     case "level_up":
       check(current < 25, "Maksymalny poziom");
       return {
@@ -236,14 +255,17 @@ function change(c: Character, a: z.infer<typeof actions>[number]) {
       );
       return setTalentPick(c, a.level, a.talentId);
     case "choose": {
-      const choice = walkCharacter(c).choices.find(
-        (x) => x.key === a.key && !x.pick,
-      );
+      const choice = walkCharacter(c).choices.find((x) => x.key === a.key);
       check(
         choice && (options(choice) as readonly string[]).includes(a.optionId),
         "Nieprawidłowy wybór",
       );
-      return { ...c, grantChoices: { ...c.grantChoices, [a.key]: a.optionId } };
+      const grantChoices = { ...c.grantChoices, [a.key]: a.optionId };
+      return {
+        ...c,
+        grantChoices,
+        classCreationChoices: classCreationLabels(c.classId, grantChoices),
+      };
     }
     case "learn_ability": {
       const o = offers(c).find((o) => o.id === a.abilityId);
@@ -280,15 +302,25 @@ function change(c: Character, a: z.infer<typeof actions>[number]) {
 }
 export function apply(initial: Character, batch: z.infer<typeof actions>) {
   let c = initial;
-  for (const action of batch) {
-    const before = calculatePuPools(c);
-    c = refillRaisedDestiny(c, refreshDerivedFields(change(c, action)));
-    const after = calculatePuPools(c);
-    for (const key of ["general", "basic"] as const)
-      check(
-        after[key].remaining >= Math.min(0, before[key].remaining),
-        "Brak PU",
+  for (const [i, action] of batch.entries()) {
+    try {
+      if (action.type === "edit" || action.type === "move_gear") {
+        c = refreshDerivedFields(change(c, action));
+        continue;
+      }
+      const before = calculatePuPools(c);
+      c = refillRaisedDestiny(c, refreshDerivedFields(change(c, action)));
+      const after = calculatePuPools(c);
+      for (const key of ["general", "basic"] as const)
+        check(
+          after[key].remaining >= Math.min(0, before[key].remaining),
+          "Brak PU",
+        );
+    } catch (e) {
+      throw new Invalid(
+        `actions[${i}] (${action.type}): ${e instanceof Invalid ? e.message : "Invalid character inputs"}`,
       );
+    }
   }
   return c;
 }

@@ -8,7 +8,7 @@ function make() {
   return fixture({ key });
 }
 type Test = ReturnType<typeof make>;
-function agent(t: Test, user: number) {
+function agent(t: Test, user: number, errors = false) {
   const token = key;
   return async (name: string, args: object = {}) => {
     const r = await t.app.request("/mcp", {
@@ -34,7 +34,9 @@ function agent(t: Test, user: number) {
     };
     if (!response.result) throw Error(JSON.stringify(response));
     return response.result.isError
-      ? null
+      ? errors
+        ? response.result.content[0].text
+        : null
       : JSON.parse(response.result.content[0].text);
   };
 }
@@ -462,4 +464,274 @@ test("missing MCP configuration stays quiet and invalid values warn without expo
   expect(warnings[0]).toContain("32");
   expect(warnings.join()).not.toContain(key);
   expect(warnings.join()).not.toContain("short-secret");
+});
+
+test("manual edits round-trip player inputs, show diffs and debt, and can be undone", async () => {
+  const t = make();
+  const u = await t.user("editor");
+  const call = agent(t, u.id);
+  const { slug, revision } = await call("create_character", {
+    ...input,
+    skipKit: true,
+  });
+  const read = async (section = "inputs") =>
+    (await call("get_character", { slug, section })).result;
+  expect((await read("edit_schema")).properties.gear).toBeTruthy();
+  const fields = {
+    name: "Test",
+    physicalAttributes: { appearance: "Blue" },
+    characterImageUrl: "https://example.org/a.png",
+    faithOrPatron: "Sun",
+    affiliation: "Team",
+    profession: "Mage",
+    madness: 3,
+    phobias: "A",
+    manias: "B",
+    background: "History",
+    scratchNotes: "Memo",
+    notes: [
+      {
+        id: "n",
+        createdAt: "2026-01-01",
+        title: "Quest",
+        content: "Find the key",
+      },
+    ],
+    experience: { level: 11, currentXP: 12, sessionRawXP: 8 },
+    characteristics: { STA: { base: 30, development: 15 } },
+    skillRanks: { "skill:akrobatyka": 2 },
+    combat: { reactions: 2 },
+    gear: [
+      {
+        id: "belt",
+        name: "Belt",
+        type: "other",
+        notes: "+5 STR",
+        enabledBonuses: [0],
+      },
+      { id: "cap", name: "Cap", type: "armor", slot: "Głowa", armorValue: 2 },
+    ],
+    equipment: { currency: { gold: 3, copper: 6 } },
+    companions: [
+      {
+        id: "horse",
+        kind: "mount",
+        active: true,
+        name: "Horse",
+        health: null,
+        note: "Fast",
+        block: {
+          type: "Horse",
+          size: "Duży",
+          abilities: [],
+          stats: { capacity: "50" },
+          characteristics: {},
+        },
+      },
+    ],
+    riddenCompanionId: "horse",
+    resources: {
+      health: 10,
+      stamina: 2,
+      rage: 1,
+      custom: [{ id: "a", name: "A", current: 1, max: 4 }],
+    },
+    abilities: [
+      {
+        abilityId: "ability:ludzie:determinacja",
+        bought: false,
+        helperNote: "Reminder",
+      },
+      { name: "Custom", description: "Gift", bought: true, puCost: 1000 },
+    ],
+    permanentBonuses: [{ name: "Bonus", description: "Gift", effect: "Free" }],
+    modifiers: [
+      {
+        id: "m",
+        target: { kind: "characteristic", stat: "STA" },
+        amount: 2,
+        source: "gm",
+        label: "Gift",
+        temporary: false,
+        freeFromGm: true,
+      },
+    ],
+    alchemy: {
+      ingredientStockById: { "ingredient:korzen_ziemny": 3 },
+      herbalismPrepSpentTotal: 4,
+    },
+    quests: {
+      "ability:ksiega_inskrypcji:tajemnica_dalaranu": {
+        counts: [2],
+        done: true,
+      },
+    },
+  };
+  const args = {
+    slug,
+    revision,
+    actions: [
+      { type: "edit", fields },
+      { type: "move_gear", ids: ["cap"], to: "horse" },
+      { type: "choose", key: "class:wojownik/characteristic", optionId: "cha" },
+    ],
+  };
+  const preview = await call("update_character", args);
+  expect(preview.changes).toContainEqual({
+    field: "notes.0",
+    before: null,
+    after: fields.notes[0],
+  });
+  expect(preview.changes).toContainEqual(
+    expect.objectContaining({ field: "gear.0" }),
+  );
+  expect(preview.warnings.join()).toContain("PU: -");
+  expect((await read()).notes).toEqual([]);
+  const edited = await confirmed(call, args);
+  const { skillRanks, ...expected } = fields;
+  const result = await read();
+  expect(result).toMatchObject({
+    ...expected,
+    grantChoices: { "class:wojownik/characteristic": "cha" },
+  });
+  expect(result.gear[1]).toMatchObject({ carriedBy: "horse", stowed: true });
+  expect(result.skills["skill:akrobatyka"].boughtLevels).toHaveLength(2);
+  expect((await read("equipment")).items[0].quantity).toBe(3);
+  const clear = {
+    gear: [],
+    notes: [],
+    companions: [],
+    abilities: [],
+    permanentBonuses: [],
+    modifiers: [],
+    resources: { custom: [] },
+    alchemy: { ingredientStockById: {} },
+    skillRanks: { "skill:akrobatyka": 0 },
+    quests: {},
+    experience: { level: 1 },
+    characteristics: { STA: { development: 0 } },
+  };
+  expect(
+    await confirmed(call, {
+      slug,
+      revision: edited.revision,
+      actions: [{ type: "edit", fields: clear }],
+    }),
+  ).toBeTruthy();
+  const reset = await read();
+  expect(reset).toMatchObject({
+    gear: [],
+    notes: [],
+    companions: [],
+    riddenCompanionId: null,
+    abilities: [],
+    modifiers: [],
+    resources: { custom: [] },
+    experience: { level: 1 },
+    characteristics: { STA: { development: 0 } },
+  });
+  expect(reset.skills["skill:akrobatyka"]).toBeUndefined();
+  expect(reset.quests).toBeUndefined();
+  expect((await read("equipment")).items).toEqual([]);
+});
+
+test("rebuilding a sheet removes lost decisions in the preview and leaves the original intact", async () => {
+  const t = make();
+  const u = await t.user("reroll");
+  const call = agent(t, u.id);
+  const original = await call("create_character", { ...input, level: 11 });
+  const { slug, revision } = await call("clone_character", {
+    slug: original.slug,
+    name: "Copy",
+    targetOwnerId: u.id,
+    dryRun: false,
+  });
+  const { paths, talents } = await call("get_pending_choices", { slug });
+  const first = paths[0];
+  const picked = await confirmed(call, {
+    slug,
+    revision,
+    actions: [
+      {
+        type: "select_path",
+        pathLevelId: first.id,
+        optionIds: first.options.slice(0, first.choose),
+      },
+      {
+        type: "select_talent",
+        level: talents[0].level,
+        talentId: talents[0].talentIds[0],
+      },
+    ],
+  });
+  const args = {
+    slug,
+    revision: picked.revision,
+    actions: [
+      { type: "edit", fields: { pathId: "classPath:wojownik:rycerz" } },
+    ],
+  };
+  const preview = await call("update_character", args);
+  expect(preview.changes).toContainEqual({
+    field: "pathOptionIds.0",
+    before: first.options[0],
+    after: null,
+  });
+  const changed = await confirmed(call, args);
+  expect(changed.decisions.pathOptionIds).toEqual([]);
+  expect((await call("get_character", { slug: original.slug })).revision).toBe(
+    original.revision,
+  );
+  const other = await confirmed(call, {
+    slug,
+    revision: changed.revision,
+    actions: [
+      {
+        type: "edit",
+        fields: {
+          raceId: "race:centaury",
+          originId: "",
+          classId: "class:mag",
+          pathId: "classPath:mag:alchemik",
+        },
+      },
+    ],
+  });
+  expect(other.decisions.talentIds).toEqual([]);
+  expect(other.decisions.grantChoices).toEqual({});
+});
+
+test("invalid inputs reject the entire batch with the action index", async () => {
+  const t = make();
+  const u = await t.user("invalid");
+  const call = agent(t, u.id, true);
+  const { slug, revision } = await call("create_character", input);
+  for (const fields of [
+    { schemaVersion: 13 },
+    { migration: {} },
+    { meta: {} },
+    { stats: {} },
+    { characteristics: { STA: { total: 30 } } },
+    { resources: { health: { max: 1 } } },
+    { gear: [{ id: "a", name: "A", bad: true }] },
+    { raceId: "race:nope" },
+    { pathId: "bad" },
+    { experience: { level: "11" } },
+    { abilities: [{ abilityId: "unknown", bought: true }] },
+    { grantChoices: { "class:wojownik/characteristic": "unknown" } },
+    { skills: { bad: { boughtLevels: [1] } } },
+    { riddenCompanionId: "missing" },
+    { alchemy: { knownRecipeIds: ["bad"] } },
+  ]) {
+    const result = await call("update_character", {
+      slug,
+      revision,
+      actions: [
+        { type: "edit", fields: { name: "Changed" } },
+        { type: "edit", fields },
+      ],
+    });
+    expect(result).toContain("actions[1]");
+  }
+  expect((await call("get_character", { slug })).revision).toBe(revision);
 });
