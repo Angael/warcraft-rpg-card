@@ -18,28 +18,26 @@
     box-shadow: var(--shadow-float);
   }
 
-  /* Slips above the card; the padding is the gap, so the pointer can cross it. */
+  /* The card's title tab: dark (data-surface="night"), tucked under the card's top edge so the two are one piece. */
   .above {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding-bottom: 6px;
+    margin-bottom: -14px;
   }
   .above:empty {
     display: none;
   }
-  .slip {
+  .tab {
     box-sizing: border-box;
     width: fit-content;
     max-width: 100%;
-    padding: 3px 14px;
+    padding: 4px 15px;
     color: var(--text);
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
+    border-radius: 12px;
     background: var(--bg-float);
   }
-  .above .slip {
-    box-shadow: 0 8px 20px rgba(52, 38, 16, 0.18);
+  .above .tab {
+    padding-bottom: 18px;
+    border-radius: 12px 12px 0 0;
   }
 
   .scroll {
@@ -108,11 +106,11 @@
     stroke: var(--border-strong);
   }
 
-  /* The card is never narrower than the slip on it. */
+  /* The card is never narrower than its tab. */
   .above:not(:empty) + .surface {
     min-width: 100%;
   }
-  /* Under the trigger the slip lies between the card and the trigger: an arrow would point at the slip. */
+  /* Under the trigger the tab lies between the card and the trigger: an arrow would point at the tab. */
   .above:not(:empty) + .surface .arrow[data-side="bottom"] {
     display: none;
   }

@@ -91,7 +91,7 @@ export const Breakdowns: Story = {
   ),
 };
 
-/** The formula lies on a slip above the card: a short one, a long one that wraps, words, and one opening downwards. */
+/** The formula is the card's title tab: a short one, a long one that wraps, words, and one opening downwards. */
 export const Tooltips: Story = {
   render: () => (
     <Stack gap="xl" style={{ paddingTop: 200, paddingBottom: 260, gap: 260 }}>

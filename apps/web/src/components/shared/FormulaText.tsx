@@ -93,7 +93,7 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
 
 /**
  * Tooltip body: one row per term with the character's value, then "= result". The handbook formula being
- * explained lies on its own slip above the tooltip (outside a tooltip: above the rows). Accent is reserved for the result (it matches the inline number).
+ * explained is the tooltip's title tab (outside a tooltip: above the rows). Accent is reserved for the result (it matches the inline number).
  */
 export function FormulaBreakdown({
   segment,

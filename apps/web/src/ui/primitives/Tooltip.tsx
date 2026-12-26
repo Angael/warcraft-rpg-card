@@ -3,7 +3,7 @@
  *   - `label` only            → compact hint ("Usuń z chmury"), quick open, not hoverable.
  *   - `title`/`aside`/`label` → structured card (rules text, ability summary), hoverable.
  *   - `content`               → fully custom body (wiki entry preview), hoverable, scrolls past maxHeight.
- * A `content` may put what it explains on a slip of its own above the card: `TooltipAbove`.
+ * A `content` may put what it explains on a title tab on top of the card: `TooltipAbove`.
  * Behaviour: hover (mouse), focus (keyboard), tap toggles (touch), Esc/outside closes. Built on
  * @floating-ui/react for positioning/flip/shift.
  * Use in: every hover hint. For a delegated hover layer (thousands of links) use TooltipSurface directly.
@@ -123,12 +123,16 @@ export function TooltipBody({
 /** Where `TooltipAbove` renders: undefined outside a tooltip, null until the tooltip's place for it is mounted. */
 const AboveContext = createContext<HTMLElement | null | undefined>(undefined);
 
-/** A slip lying just above the tooltip's card: what the card explains (a formula). Outside a tooltip it stays in place. */
+/** A dark tab growing out of the card's top edge: the title of what it explains (a formula). Outside a tooltip it stays in place. */
 export function TooltipAbove({ children }: { children: ReactNode }) {
   const place = useContext(AboveContext);
-  const slip = <div className={s.slip}>{children}</div>;
-  if (place === undefined) return slip;
-  return place && createPortal(slip, place);
+  const tab = (
+    <div className={s.tab} data-surface="night">
+      {children}
+    </div>
+  );
+  if (place === undefined) return tab;
+  return place && createPortal(tab, place);
 }
 
 /** The floating card surface: same look everywhere. `compact` is the one-line hint density. */
@@ -205,7 +209,7 @@ export function Tooltip({
       shift({ padding: 8 }),
       sizeMiddleware({
         padding: 8,
-        // The slip above the card takes its part of the free height.
+        // The tab on the card takes its part of the free height.
         apply: ({ availableHeight: h }) =>
           setAvailableHeight(h - (aboveRef.current?.offsetHeight ?? 0)),
       }),

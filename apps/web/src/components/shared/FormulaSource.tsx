@@ -1,7 +1,7 @@
 /**
  * Why: sets a handbook formula ("3+1/20 CHA") the way a rulebook prints it: built-up fractions, even space
  * around the signs, lines broken only before a sign.
- * Use in: FormulaBreakdown (the slip above the calculation).
+ * Use in: FormulaBreakdown (the title tab of the calculation).
  * Keep out: resolving the formula for a character (lib/formula).
  */
 import { Fragment } from "react";
