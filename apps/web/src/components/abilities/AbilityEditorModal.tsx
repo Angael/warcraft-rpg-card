@@ -36,10 +36,7 @@ import {
 } from "@/domain/abilities/editor";
 import { abilityPoolViews } from "@/lib/abilityPoolViews";
 import { formatPu } from "@/lib/formatPu";
-import {
-  calculateAbilityPuPools,
-  calculateComputedPUSpending,
-} from "@/lib/puSpending";
+import { calculateAbilityPuPools } from "@/lib/puSpending";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -157,15 +154,6 @@ function AbilityEditor({
       : null;
   });
 
-  const paidPu = useMemo(
-    () =>
-      new Map(
-        calculateComputedPUSpending(character, derived).details.abilities.map(
-          (line) => [line.abilityKey, line.paidCost],
-        ),
-      ),
-    [character, derived],
-  );
   const bookInput = useMemo(
     () => abilityBookInputOf(character, derived),
     [character, derived],
@@ -295,11 +283,6 @@ function AbilityEditor({
       <AbilityDetail
         key={selected.key}
         entry={selected}
-        paidPu={
-          item
-            ? (paidPu.get(ability.abilityId ?? `custom:${item.index}`) ?? 0)
-            : 0
-        }
         onBuy={() => buy(selected)}
         onRemove={() => remove(selected)}
         onEdit={() => {

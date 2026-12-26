@@ -1,13 +1,14 @@
 /**
  * Why: one look for "how do I have this ability" in the editor: a mark for list rows and a badge for
  * the detail pane (bought, granted, custom, kept from an old save; open or locked when not owned).
+ * What grants an ability is the badge's hint.
  * Use in: AbilityEditorModal, AbilityDetail.
  */
 import type {
   EditorEntry,
   Ownership,
 } from "@/components/abilities/abilityEditorEntries";
-import { Badge } from "@/ui";
+import { Badge, Tooltip } from "@/ui";
 import {
   Circle,
   CircleCheck,
@@ -17,6 +18,7 @@ import {
   type LucideIcon,
   Pencil,
 } from "lucide-react";
+import s from "./OwnershipBadge.module.css";
 
 type BadgeTone = "success" | "info" | "magic" | "warning";
 
@@ -44,10 +46,19 @@ export function OwnershipMark({ entry }: { entry: EditorEntry }) {
 export function OwnershipBadge({ entry }: { entry: EditorEntry }) {
   if (entry.ownership) {
     const { icon: Icon, tone, label } = OWNERSHIP[entry.ownership];
-    return (
+    const badge = (
       <Badge variant="light" tone={tone} leftSection={<Icon size={12} />}>
         {label}
       </Badge>
+    );
+    if (!entry.grantedBy.length) return badge;
+    return (
+      <Tooltip label={`Za darmo: ${entry.grantedBy.join(", ")}`}>
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the hint must open from the keyboard too */}
+        <span className={s.hinted} tabIndex={0}>
+          {badge}
+        </span>
+      </Tooltip>
     );
   }
   if (entry.offer?.state.kind === "locked")
