@@ -277,3 +277,97 @@ test("the sheet engine prices purchases and the browser restores the previous ve
   t.db.deleteCharacter(u.id, slug);
   expect(t.db.mcp.policy(u.id, slug)).toBe("read");
 });
+
+test("party summaries exclude enemies, private text and hidden allies, even with every scope", async () => {
+  const t = await table();
+  const call = agent(t, t.ala.id);
+  await t.olek.save("dalinar", {
+    background: "SECRET",
+    notes: [{ text: "SECRET" }],
+    gear: [{ name: "Topór", notes: "SECRET" }],
+  });
+  for (const [kind, name] of [
+    ["enemy", "SECRET enemy"],
+    ["ally", "Ork"],
+    ["ally", "SECRET hidden"],
+  ] as const) {
+    const id = `npc:test-${name.split(" ").at(-1)}`;
+    expect(
+      (
+        await t.gm.act(t.id, {
+          type: "addNpc",
+          id,
+          kind,
+          name,
+          initiative: null,
+          health: { current: 10, max: 10 },
+        })
+      ).status,
+    ).toBe(200);
+    if (!name.endsWith("hidden"))
+      expect(
+        (
+          await t.gm.act(t.id, {
+            type: "place",
+            participantId: id,
+            to: "table",
+            beforeId: null,
+          })
+        ).status,
+      ).toBe(200);
+  }
+  const result = await call("get_campaign", { slug: "sali" });
+  expect(result.allies).toEqual([
+    { name: "Ork", health: { current: 10, max: 10 } },
+  ]);
+  expect(JSON.stringify(result)).toContain("Topór");
+  expect(JSON.stringify(result)).not.toContain("SECRET");
+  const limited = agent(
+    t,
+    t.ala.id,
+    t.db.mcp.connect({ user: t.ala.id, name: "reader", scopes: ["read"] }),
+  );
+  for (const tool of ["get_campaign", "search_campaign_notes"])
+    expect(await limited(tool, { slug: "sali" })).toBeNull();
+});
+
+test("personal tokens are issued only from the same origin, and cannot administer access", async () => {
+  const t = make();
+  const u = await t.user("owner", "protected");
+  const path = "/api/mcp/settings";
+  const post = (headers: Record<string, string>, body: object) =>
+    t.app.request(path, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin: "http://localhost",
+        ...headers,
+      },
+      body: JSON.stringify(body),
+    });
+  const body = { type: "token", name: "test", scopes: permissions.options };
+  expect(
+    (await post({ ...u.headers, origin: "https://other.example" }, body))
+      .status,
+  ).toBe(403);
+  const { token } = (await (await post(u.headers, body)).json()) as {
+    token: string;
+  };
+  expect(token).toBeTruthy();
+  expect(
+    (
+      await post(
+        { authorization: `Bearer ${token}` },
+        { type: "policy", slug: "protected", mode: "write" },
+      )
+    ).status,
+  ).toBe(403);
+  expect(t.db.mcp.policy(u.id, "protected")).toBe("read");
+  expect(await (await u.request("mcp/settings")).text()).not.toContain(token);
+  const call = agent(t, u.id, token);
+  const [race] = await call("search_entries", { kind: "race", limit: 1 });
+  expect((await call("get_entries", { ids: [race.id] }))[0].id).toBe(race.id);
+  expect(
+    (await call("search_handbook", { page: race.page }))[0].text.length,
+  ).toBeGreaterThan(10);
+});

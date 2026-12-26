@@ -1,4 +1,6 @@
 /** Only project the player's view, even for an account that also runs the campaign. */
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { parseStoredCharacter } from "@/domain/save/persist";
 import { notesForPlayers, stateForPlayers } from "@wrpg/campaign";
 import { z } from "zod";
 import { sharedSave } from "../campaignRoutes";
@@ -35,7 +37,10 @@ export function party(register: Register, db: Db, { user, scopes }: Grant) {
               r.user_id !== user || db.mcp.policy(user, r.slug) !== "private",
           )
           .map(({ data }) => {
-            const c = sharedSave(data).character as Record<string, unknown>;
+            const shared = sharedSave(data);
+            const c = shared.character as Record<string, unknown>;
+            const sheet = parseStoredCharacter(shared);
+            const derived = sheet ? deriveCharacter(sheet) : null;
             const names = (items: unknown, key: string) =>
               Array.isArray(items)
                 ? items.map((i) => i?.[key]).filter(Boolean)
@@ -46,10 +51,18 @@ export function party(register: Register, db: Db, { user, scopes }: Grant) {
               classId: c.classId,
               pathId: c.pathId,
               experience: c.experience,
-              characteristics: c.characteristics,
+              characteristics: derived
+                ? Object.fromEntries(
+                    Object.entries(derived.characteristics).map(
+                      ([id, stat]) => [id, stat.total],
+                    ),
+                  )
+                : c.characteristics,
               talents: c.talentIds,
               pathOptions: c.pathOptionIds,
-              abilities: names(c.abilities, "abilityId"),
+              abilities: derived
+                ? Object.keys(derived.abilities)
+                : names(c.abilities, "abilityId"),
               gear: names(c.gear, "name"),
             };
           }),
