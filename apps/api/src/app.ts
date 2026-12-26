@@ -212,7 +212,7 @@ export function createApp(opts: AppOptions) {
         ? {
             ...publicUser(user),
             isAdmin: isAdmin(user),
-            ...(opts.mcp?.user === user.id ? { mcpEnabled: true } : {}),
+            ...(opts.mcp ? { mcpEnabled: true } : {}),
           }
         : null,
     });

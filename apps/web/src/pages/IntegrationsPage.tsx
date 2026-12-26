@@ -1,4 +1,4 @@
-/** Only the configured account can change character permissions and recover previous saves here. */
+/** Owners manage MCP edits and recover previous saves for their own characters. */
 import { useAuthStore } from "@/store/useAuthStore";
 import {
   Button,
@@ -17,13 +17,12 @@ import { useEffect, useState } from "react";
 import s from "./IntegrationsPage.module.css";
 
 const modes = [
-  { value: "private", label: "Prywatna" },
   { value: "read", label: "Odczyt" },
   { value: "write", label: "Edycja" },
 ];
 type Settings = {
   url: string;
-  texts: boolean;
+  ownerId: number;
   characters: {
     name: string;
     slug: string;
@@ -109,10 +108,9 @@ export function Integrations({
             <Title order={2}>Serwer MCP</Title>
             <TextInput readOnly label="Adres dla agenta" value={data.url} />
             <Text size="sm">
-              Klucz dostępu jest ustawiony na serwerze.{" "}
-              {data.texts
-                ? "Agent ma dostęp do prywatnych notatek i historii widocznych postaci."
-                : "Prywatne notatki i historie są ukryte."}
+              Numer Twojego konta do tworzenia postaci przez MCP: {data.ownerId}
+              . Agent z kluczem serwera może czytać postacie wszystkich graczy,
+              w tym ich notatki i historie.
             </Text>
           </Stack>
         </Card>
@@ -122,8 +120,8 @@ export function Integrations({
             <Title order={2}>Dostęp do postaci</Title>
             <Text size="sm" color="secondary">
               Twoje postacie są domyślnie tylko do odczytu. Agent może edytować
-              utworzone przez siebie karty i kopie. Wybierz „Prywatna”, by
-              całkowicie ukryć kartę.
+              utworzone przez siebie karty i kopie. Wybierz „Odczyt”, żeby
+              zablokować edycję.
             </Text>
             {!data.characters.length && <Text>Brak postaci w chmurze.</Text>}
             {data.characters.map((c) => (

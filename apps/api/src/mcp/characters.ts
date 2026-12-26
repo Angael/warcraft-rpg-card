@@ -205,11 +205,7 @@ export const actions = z
   )
   .min(1)
   .max(50);
-function change(
-  c: Character,
-  a: z.infer<typeof actions>[number],
-  texts: boolean,
-) {
+function change(c: Character, a: z.infer<typeof actions>[number]) {
   const current = c.experience.level;
   switch (a.type) {
     case "level_up":
@@ -279,19 +275,14 @@ function change(
       return next;
     }
     case "write":
-      check(texts);
       return { ...c, [a.field]: a.text };
   }
 }
-export function apply(
-  initial: Character,
-  batch: z.infer<typeof actions>,
-  texts: boolean,
-) {
+export function apply(initial: Character, batch: z.infer<typeof actions>) {
   let c = initial;
   for (const action of batch) {
     const before = calculatePuPools(c);
-    c = refillRaisedDestiny(c, refreshDerivedFields(change(c, action, texts)));
+    c = refillRaisedDestiny(c, refreshDerivedFields(change(c, action)));
     const after = calculatePuPools(c);
     for (const key of ["general", "basic"] as const)
       check(

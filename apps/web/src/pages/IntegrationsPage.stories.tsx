@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Integrations } from "./IntegrationsPage";
 const data = {
   url: "https://example.org/mcp",
-  texts: false,
+  ownerId: 7,
   characters: [
     { name: "Sali", slug: "sali", mode: "read", revision: "", versions: [] },
   ],

@@ -5,12 +5,10 @@ import { make as fixture } from "../testTable";
 import { digest, mcpConfig, secret } from "./access";
 const key = secret();
 function make() {
-  const config = { key, user: 1, texts: true };
-  return { ...fixture(config), config };
+  return fixture({ key });
 }
 type Test = ReturnType<typeof make>;
 function agent(t: Test, user: number) {
-  expect(user).toBe(t.config.user);
   const token = key;
   return async (name: string, args: object = {}) => {
     const r = await t.app.request("/mcp", {
@@ -24,7 +22,11 @@ function agent(t: Test, user: number) {
         jsonrpc: "2.0",
         id: 1,
         method: "tools/call",
-        params: { name, arguments: args },
+        params: {
+          name,
+          arguments:
+            name === "list_characters" ? args : { ownerId: user, ...args },
+        },
       }),
     });
     const response = (await r.json()) as {
@@ -109,6 +111,7 @@ test("wizard, clone, permissions, atomic edits, stale writes and history", async
   const copy = await call("clone_character", {
     slug,
     name: "Copy",
+    targetOwnerId: u.id,
     dryRun: false,
   });
   expect(copy.slug).not.toBe(slug);
@@ -135,13 +138,69 @@ test("wizard, clone, permissions, atomic edits, stale writes and history", async
       dryRun: false,
     }),
   ).toBeNull();
-  t.db.mcp.set(u.id, slug, "private");
-  expect(await call("get_character", { slug })).toBeNull();
-  expect(await call("list_characters")).toHaveLength(1);
+});
 
-  const stranger = await t.user("two", "outside");
-  expect(await call("get_character", { slug: "outside" })).toBeNull();
-  expect((await stranger.request("mcp/settings")).status).toBe(404);
+test("one key reads identical slugs across accounts, while settings, previews and writes stay scoped", async () => {
+  const t = make();
+  const a = await t.user("one");
+  const b = await t.user("two");
+  const call = agent(t, a.id);
+  const { slug, revision } = await call("create_character", input);
+  const data = t.db.getCharacter(a.id, slug)!;
+  t.db.putCharacter(b.id, slug, data, "");
+  const rows = await call("list_characters");
+  expect(rows).toHaveLength(2);
+  expect(rows).toContainEqual(
+    expect.objectContaining({ ownerId: b.id, slug, editable: false }),
+  );
+  expect(JSON.stringify(rows)).not.toContain("@x.com");
+  expect(
+    (await call("get_character", { ownerId: b.id, slug })).result.name,
+  ).toBe("Varian");
+  const args = { slug, revision, actions: [{ type: "level_up" }] };
+  const { previewId } = await call("update_character", args);
+  const edit = {
+    ...args,
+    ownerId: b.id,
+    previewId,
+    confirmedByUser: true,
+    dryRun: false,
+  };
+  expect(await call("update_character", edit)).toBeNull();
+  const settings = await (await b.request("mcp/settings")).json();
+  expect(settings).toMatchObject({
+    ownerId: b.id,
+    characters: [{ slug, mode: "read" }],
+  });
+  expect(
+    (
+      await t.app.request("/api/mcp/settings", {
+        method: "POST",
+        headers: {
+          ...b.headers,
+          origin: "http://localhost",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ type: "policy", slug, mode: "write" }),
+      })
+    ).status,
+  ).toBe(200);
+  expect(await call("update_character", edit)).toBeNull();
+  expect(t.db.getCharacter(b.id, slug)).toBe(data);
+  expect(
+    (await confirmed(call, { ...args, ownerId: b.id })).summary.experience
+      .level,
+  ).toBe(2);
+  expect(t.db.getCharacter(a.id, slug)).toBe(data);
+  const copy = await call("clone_character", {
+    slug,
+    name: "Copy",
+    targetOwnerId: b.id,
+    dryRun: false,
+  });
+  expect(t.db.getCharacter(b.id, copy.slug)).toBeTruthy();
+  expect(t.db.getCharacter(a.id, copy.slug)).toBeNull();
+  expect(await call("create_character", { ...input, ownerId: 999 })).toBeNull();
 });
 async function confirmed(call: ReturnType<typeof agent>, args: object) {
   const { previewId } = await call("update_character", {
@@ -298,7 +357,7 @@ test("an agent's edit saved over by a stale tab stays in the history, and edits 
   expect(versions().filter((v) => v.data.includes("EDIT 14"))).toHaveLength(1);
 });
 
-test("without the texts permission no private text of the campaign list, nor any note, is returned", async () => {
+test("the key reads notes and all character texts even on another account", async () => {
   const t = make();
   const u = await t.user("texts");
   const { slug } = await agent(t, u.id)("create_character", input);
@@ -311,13 +370,15 @@ test("without the texts permission no private text of the campaign list, nor any
   ];
   t.db.putCharacter(u.id, slug, JSON.stringify(save), "");
 
+  const other = await t.user("other");
   const read = async () =>
     JSON.stringify(
-      await agent(t, u.id)("get_character", { slug, section: "all" }),
+      await agent(t, other.id)("get_character", {
+        ownerId: u.id,
+        slug,
+        section: "all",
+      }),
     );
-  t.config.texts = false;
-  expect(await read()).not.toContain("SECRET");
-  t.config.texts = true;
   const all = await read();
   for (const key of Object.keys(PRIVATE_TEXTS))
     expect(all).toContain(key === "notes" ? "SECRET" : `SECRET ${key}`);
@@ -392,24 +453,13 @@ test("missing MCP configuration stays quiet and invalid values warn without expo
   const warnings: string[] = [];
   const warn = (message: string) => warnings.push(message);
   expect(mcpConfig({}, warn)).toBeUndefined();
-  expect(mcpConfig({ MCP_USER_ID: "1", MCP_API_KEY: key }, warn)).toEqual({
-    user: 1,
-    key,
-    texts: false,
-  });
+  expect(mcpConfig({ MCP_API_KEY: key }, warn)).toEqual({ key });
   expect(warnings).toEqual([]);
-  for (const env of [
-    { MCP_API_KEY: key },
-    { MCP_USER_ID: "1" },
-    { MCP_API_KEY: "short-secret", MCP_USER_ID: "1" },
-    { MCP_API_KEY: key, MCP_USER_ID: "wrong" },
-  ])
-    expect(mcpConfig(env, warn)).toBeUndefined();
-  expect(warnings).toHaveLength(4);
-  expect(warnings[0]).toContain("MCP_USER_ID");
-  expect(warnings[1]).toContain("MCP_API_KEY");
-  expect(warnings[2]).toContain("32");
-  expect(warnings[3]).toContain("positive integer");
+  for (const value of ["short-secret", `${key} `])
+    expect(mcpConfig({ MCP_API_KEY: value }, warn)).toBeUndefined();
+  expect(warnings).toHaveLength(2);
+  expect(warnings[0]).toContain("MCP_API_KEY");
+  expect(warnings[0]).toContain("32");
   expect(warnings.join()).not.toContain(key);
   expect(warnings.join()).not.toContain("short-secret");
 });

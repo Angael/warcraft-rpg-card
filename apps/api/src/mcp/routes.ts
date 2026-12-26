@@ -1,4 +1,4 @@
-/** Bearer access is limited to one configured account. Only its browser session manages policy and recovery. */
+/** The server key reads all characters. Browser sessions manage only their own edits and recovery. */
 import { timingSafeEqual } from "node:crypto";
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import type { Context, Hono } from "hono";
@@ -34,7 +34,7 @@ export function addMcp(
     c.header("Referrer-Policy", "no-referrer");
   });
   app.use("/api/mcp/*", async (c, next) => {
-    if (!config || session(c)?.id !== config.user) return c.notFound();
+    if (!config || !session(c)) return c.notFound();
     c.header("Cache-Control", "no-store");
     await next();
   });
@@ -43,7 +43,7 @@ export function addMcp(
     if (!u) return c.json({ error: "unauthorized" }, 401);
     return c.json({
       url: resource(c),
-      texts: config?.texts,
+      ownerId: u.id,
       characters: db.listCharacters(u.id).map(({ slug, data }) => ({
         slug,
         name: JSON.parse(data).character?.name || slug,
@@ -94,16 +94,14 @@ export function addMcp(
     return c.json({ ok: true });
   });
   app.all("/mcp", limit, async (c) => {
-    if (!config || config.key.length < 32 || !Number.isSafeInteger(config.user))
-      return c.notFound();
+    if (!config || config.key.length < 32) return c.notFound();
     const key = c.req.header("authorization")?.match(/^Bearer (\S+)$/i)?.[1];
     if (
       !key ||
       !timingSafeEqual(
         Buffer.from(digest(key)),
         Buffer.from(digest(config.key)),
-      ) ||
-      !db.userById(config.user)
+      )
     ) {
       c.header("WWW-Authenticate", "Bearer");
       return c.json({ error: "unauthorized" }, 401);
@@ -111,6 +109,6 @@ export function addMcp(
     if (c.req.header("origin") && c.req.header("origin") !== origin(c))
       return c.body(null, 403);
     if (c.req.method !== "POST") return c.body(null, 405, { Allow: "POST" });
-    return serve(c.req.raw, db, config, saved);
+    return serve(c.req.raw, db, saved);
   });
 }

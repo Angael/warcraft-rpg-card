@@ -1,11 +1,9 @@
-/** Per-character policy and short-lived previews for the one configured MCP account. */
+/** Per-character policy and short-lived previews for edits across accounts. */
 import type { Database } from "bun:sqlite";
 import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 export interface McpConfig {
-  user: number;
   key: string;
-  texts: boolean;
 }
 /** Missing settings disable MCP. Report misconfiguration without logging any credential. */
 export function mcpConfig(
@@ -13,24 +11,16 @@ export function mcpConfig(
   warn: (message: string) => void = console.warn,
 ): McpConfig | undefined {
   const key = env.MCP_API_KEY;
-  const id = env.MCP_USER_ID;
-  if (!id && !key) return;
-  const problems: string[] = [];
-  if (!key) problems.push("MCP_API_KEY is missing");
-  else if (key.length < 32 || /\s/.test(key))
-    problems.push(
-      "MCP_API_KEY must contain at least 32 characters and no whitespace",
+  if (!key) return;
+  if (key.length < 32 || /\s/.test(key)) {
+    warn(
+      "MCP disabled. MCP_API_KEY must contain at least 32 characters and no whitespace",
     );
-  if (!id) problems.push("MCP_USER_ID is missing");
-  else if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id)))
-    problems.push("MCP_USER_ID must be a positive integer");
-  if (problems.length || !key) {
-    warn(`MCP disabled. ${problems.join(". ")}`);
     return;
   }
-  return { key, user: Number(id), texts: env.MCP_PRIVATE_TEXTS === "true" };
+  return { key };
 }
-export const access = z.enum(["private", "read", "write"]);
+export const access = z.enum(["read", "write"]);
 export const secret = () => randomBytes(32).toString("base64url");
 export const digest = (s: string) =>
   createHash("sha256").update(s).digest("base64url");
@@ -38,6 +28,8 @@ export function mcpStore(db: Database) {
   db.run(
     `CREATE TABLE IF NOT EXISTS mcp_policy(user INTEGER,slug TEXT,mode TEXT NOT NULL, PRIMARY KEY(user,slug), FOREIGN KEY(user,slug) REFERENCES characters(user_id,slug) ON DELETE CASCADE)`,
   );
+  // Previously hidden slots remain locked for edits.
+  db.run("UPDATE mcp_policy SET mode='read' WHERE mode='private'");
   const policy = (user: number, slug: string) =>
     db
       .query<{ mode: z.infer<typeof access> }, [number, string]>(

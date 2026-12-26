@@ -1,15 +1,13 @@
 # Personal character MCP
 
-The Bun API serves Streamable HTTP at `/mcp` for one configured account.
-Leave the variables unset to disable it. Set these server environment variables
-and restart the API.
+The Bun API serves Streamable HTTP at `/mcp`. Set only `MCP_API_KEY` on
+the server and restart the API. Generate a random secret of at least 32
+characters with `openssl rand -hex 32`. Leave it blank to disable MCP.
 
-- `MCP_USER_ID` is the numeric account ID from `user.id` in the signed-in
-  browser's `/api/auth/me` response.
-- `MCP_API_KEY` is a random secret of at least 32 characters. Generate one
-  locally with `openssl rand -hex 32`.
-- `MCP_PRIVATE_TEXTS=true` optionally enables private notes, background,
-  phobias, manias, companion and ability notes, and cloning. Off by default.
+**Anyone with this key can read every account's cloud characters**, including
+notes, background, companion and ability notes, and create saves on any account.
+Only give the key to trusted clients. Campaign notes, including GM notes,
+are outside the character tools.
 
 In Hermes and your desktop client, configure the same HTTPS endpoint and
 set the Authorization header to `Bearer <MCP_API_KEY>` using the secret from
@@ -18,15 +16,21 @@ Rotate the key on the server to revoke access for both clients.
 
 ## Access and confirmation
 
-Open **Integracje MCP** on the configured account to hide a character,
-allow reading or allow edits. Player-created saves default to read-only.
-MCP-created characters and copies start editable. The agent cannot change
-permissions, delete characters or read campaigns. All clients share the key.
+Each player can open **Integracje MCP** to manage edits and restore versions
+of their own characters. Player-created saves default to read-only. Previously
+hidden saves become read-only. MCP-created characters and copies start editable.
+The agent cannot change permissions, delete characters or read campaigns.
+
+Use `list_characters` to find the `ownerId` and `slug` pair for a character.
+Slugs can repeat across accounts. For creation, specify the destination
+`ownerId`. For cloning, specify the source pair and a `targetOwnerId`.
+Confirm the destination with the player. Their account number is also on
+**Integracje MCP**, even if they have no characters yet.
 
 Creation and cloning default to previews. The agent is instructed to ask
 before saving with `dryRun: false`. Editing an existing slot also requires
 an exact preview. Show the changes and wait for a separate, explicit reply.
-Repeat the same slug, revision and actions with the returned `previewId`,
+Repeat the same ownerId, slug, revision and actions with the returned `previewId`,
 `confirmedByUser: true` and `dryRun: false`. The ID is single-use, expires
 after ten minutes and is invalidated on a policy change or server restart.
 The client attests to consent. The server cannot verify a chat reply.
@@ -55,6 +59,7 @@ For example, preview an update using the latest revision from `get_character`.
 
 ```json
 {
+  "ownerId": 7,
   "slug": "sali",
   "revision": "<revision>",
   "dryRun": true,
