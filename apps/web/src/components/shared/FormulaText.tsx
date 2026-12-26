@@ -19,8 +19,9 @@ import {
   resolveFormulas,
 } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
-import { Tooltip } from "@/ui";
+import { Tooltip, TooltipAbove } from "@/ui";
 import { Fragment, type ReactNode, memo, useMemo } from "react";
+import { FormulaSource, Fraction } from "./FormulaSource";
 import s from "./FormulaText.module.css";
 
 /** Character values for formulas, or null when no created character is selected or the user is running a campaign. */
@@ -36,81 +37,94 @@ export function useFormulaValues(): FormulaValues | null {
 /** The engine's result is a plain number or a text; a number gets a true minus. */
 const resultText = (result: string) => result.replace(/^-(?=\d)/, "−");
 
-const signText = (term: FormulaTerm, first: boolean) =>
-  term.sign < 0 ? "−" : first ? "" : "+";
+/** One decimal is enough: only the whole sum is rounded down. Never rounds up to a whole number (1.95 is "1,9"), which the result would then seem to lose. */
+const tenths = (value: number) => {
+  const rounded = Math.round(value * 10) / 10;
+  const shown =
+    rounded > value && Number.isInteger(rounded) ? rounded - 0.1 : rounded;
+  return shown.toFixed(1).replace(/\.0$/, "").replace(".", ",");
+};
 
-function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
-  const sign = <span className={s.sign}>{signText(term, first)}</span>;
-  if (term.kind === "dice")
-    return (
-      <>
-        {sign}
-        <span className={s.what}>Rzut kością</span>
-        <span className={s.value}>{term.dice}</span>
-      </>
-    );
-  if (term.kind === "raw")
-    return (
-      <>
-        {sign}
-        <span className={s.what}>Podstawa</span>
-        <span className={s.value}>{term.text}</span>
-      </>
-    );
-  if (term.kind === "bonus")
-    return (
-      <>
-        {sign}
-        <span className={s.what}>{term.label}</span>
-        <span className={s.value}>{String(term.value).replace(".", ",")}</span>
-      </>
-    );
-  if (term.kind === "constant")
-    return (
-      <>
-        {sign}
-        <span className={s.what}>Stała</span>
-        <span className={s.value}>{term.value}</span>
-      </>
-    );
+const termName = (term: FormulaTerm): ReactNode => {
+  if (term.kind === "dice") return "Rzut kością";
+  if (term.kind === "raw") return "Podstawa";
+  if (term.kind === "constant") return "Stała";
+  if (term.kind === "bonus") return term.label;
+  const name = term.token === "LVL" ? term.label : term.token;
+  if (!term.fraction) return name;
   return (
     <>
-      {sign}
-      <span className={s.what}>
-        {term.fraction && (
-          <span className={s.fraction}>
-            {term.fraction.numerator}/{term.fraction.denominator} ×{" "}
-          </span>
+      <span className={s.fraction}>
+        <Fraction
+          numerator={term.fraction.numerator}
+          denominator={term.fraction.denominator}
+        />
+      </span>{" "}
+      {name} <span className={s.base}>{tenths(term.base)}</span>
+    </>
+  );
+};
+
+const termValue = (term: FormulaTerm) => {
+  if (term.kind === "dice") return term.dice;
+  if (term.kind === "raw") return term.text;
+  return tenths(term.value);
+};
+
+function TermRow({ term }: { term: FormulaTerm }) {
+  return (
+    <>
+      <span className={s.what}>{termName(term)}</span>
+      <span className={s.value}>
+        {/* A base kept as text is not a number to add. */}
+        {term.kind === "raw" ? null : (
+          <span className={s.sign}>{term.sign < 0 ? "−" : "+"} </span>
         )}
-        {term.label} <span className={s.base}>{term.base}</span>
+        {termValue(term)}
       </span>
-      <span className={s.value}>{String(term.value).replace(".", ",")}</span>
     </>
   );
 }
 
 /**
- * Tooltip body, top to bottom: the handbook formula being explained, one row per term with the
- * character's value, then "= result". Accent is reserved for the result (it matches the inline number).
+ * Tooltip body: a two-column table, one row per term (named by the shortcut the formula uses) with what it adds or takes away, then the result. The handbook formula being
+ * explained is the tooltip's title tab (outside a tooltip: above the rows). Accent is reserved for the result (it matches the inline number).
  */
 export function FormulaBreakdown({
   segment,
   note,
+  inline = false,
+  unit = "",
 }: {
   segment: Extract<FormulaSegment, { type: "formula" }>;
   /** The rule behind the number, under the calculation. */
   note?: ReactNode;
+  /** Keep the formula over its own rows: for a tooltip that explains several formulas. */
+  inline?: boolean;
+  /** What the result counts, as written after it (" j."). */
+  unit?: string;
 }) {
   return (
     <div className={s.breakdown}>
-      <code className={s.source}>{segment.text}</code>
+      {inline ? (
+        <FormulaSource text={segment.text} />
+      ) : (
+        <TooltipAbove>
+          <FormulaSource text={segment.text} />
+        </TooltipAbove>
+      )}
       <div className={s.rows}>
         {segment.terms.map((term, i) => (
-          <TermRow key={i} term={term} first={i === 0} />
+          <TermRow key={i} term={term} />
         ))}
-        <span className={s.divider} aria-hidden />
-        <span className={s.sign}>=</span>
-        <span className={s.total}>{resultText(segment.result)}</span>
+        {segment.terms.length > 0 ? (
+          <span className={s.divider} aria-hidden />
+        ) : null}
+        <span className={s.totalLabel}>Wynik</span>
+        <span className={s.total}>
+          {resultText(segment.result)}
+          {unit}
+        </span>
       </div>
       {note ? <div className={s.note}>{note}</div> : null}
     </div>

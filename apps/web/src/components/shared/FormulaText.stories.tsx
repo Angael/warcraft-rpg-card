@@ -1,5 +1,5 @@
 import { resolveFormulas } from "@/lib/formula";
-import { Stack, Text } from "@/ui";
+import { Stack, Text, Tooltip } from "@/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FormulaBreakdown, FormulaText } from "./FormulaText";
 
@@ -87,6 +87,38 @@ export const Breakdowns: Story = {
         </Text>
         {chanceBreakdown("Szansa: Ukrycie + 10")}
       </Stack>
+    </Stack>
+  ),
+};
+
+/** The formula is the card's title tab: a short one, a long one that wraps, words, and one opening downwards. */
+export const Tooltips: Story = {
+  render: () => (
+    <Stack gap="xl" style={{ paddingTop: 200, paddingBottom: 260, gap: 260 }}>
+      <Stack
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          rowGap: 240,
+        }}
+      >
+        {[
+          "3+1/20 CHA",
+          "1d8+1/10 INT+1/15 SPT-1/20 AGY+1/10 STR+4",
+          "UM - 5",
+        ].map((t) => (
+          <span key={t}>
+            <Tooltip open content={breakdown(t)}>
+              <Text as="span">{t}</Text>
+            </Tooltip>
+          </span>
+        ))}
+      </Stack>
+      <span>
+        <Tooltip open placement="bottom" content={breakdown("5+1/15 STR")}>
+          <Text as="span">Pod spodem</Text>
+        </Tooltip>
+      </span>
     </Stack>
   ),
 };
