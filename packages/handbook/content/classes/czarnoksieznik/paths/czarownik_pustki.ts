@@ -47,6 +47,9 @@ const data: PathFile = {
           name: "Pomioty Pustki",
           page: 157,
           text: "kiedy miałbyś przywołać Impa, przywołujesz Pomiota Pustki. Wszystkie efekty, zdolności, talenty wzmacniające Impy będą wzmacniać Pomioty Pustki.",
+          summons: [
+            { text: "Pomiota Pustki", creatures: ["creature:pomiot_pustki"] },
+          ],
           classPathId: "classPath:czarnoksieznik:czarownik_pustki",
           level: 1,
         },
@@ -87,6 +90,12 @@ const data: PathFile = {
           name: "Niespętany Wędrowiec",
           page: 157,
           text: "Czarownik otrzymuje zdolność „[[Przywołanie|keyword:przywolanie]] Pomniejszego Demona”. Zdolność ta zawsze przyzwie Wędrowca Pustki. Zwiększa szansę na blok tej istoty o dodatkowe 5.",
+          summons: [
+            {
+              text: "Wędrowca Pustki",
+              creatures: ["creature:wedrowiec_pustki"],
+            },
+          ],
           classPathId: "classPath:czarnoksieznik:czarownik_pustki",
           level: 1,
           grants: [
@@ -262,6 +271,9 @@ const data: PathFile = {
           name: "Koszmary z Pustki",
           page: 157,
           text: "wydłuża czas [[przywołania|keyword:przywolanie]] Pomiotów Pustki o 1 turę. Raz na dzień zyskujesz możliwość przywołania potężnego Ogara Pustki. Jest to pewna akcja o czasie rzucania 1 tury. Utrzymuje się maksymalnie 10 tur.",
+          summons: [
+            { text: "Ogara Pustki", creatures: ["creature:ogar_pustki"] },
+          ],
           classPathId: "classPath:czarnoksieznik:czarownik_pustki",
           level: 18,
         },

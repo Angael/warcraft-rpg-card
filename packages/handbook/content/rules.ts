@@ -888,6 +888,9 @@ const data: RulesFile = {
           name: "Rzut Sadzonką",
           page: 524,
           text: "silnie rzucasz we wroga małym sprzymierzeńcem lasów. Zdolność ta przywołuje nieaktywną Sadzonkę na dowolnym polu przyległym do wroga, nawet jeśli zostanie uniknięta lub zniweczona inną reakcją (np. [[blokiem|ability:protekcja:blok_tarcza]]). Możesz użyć w jednej turze obok zdolności „Sadzonki”.",
+          summons: [
+            { text: "nieaktywną Sadzonkę", creatures: ["creature:sadzonka"] },
+          ],
           activation: "aktywna",
           fields: {
             Typ: "pocisk",

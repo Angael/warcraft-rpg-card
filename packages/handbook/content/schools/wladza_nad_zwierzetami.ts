@@ -17,6 +17,16 @@ const data: SchoolFile = {
       name: "Zwierzęcy Towarzysz",
       page: 278,
       text: "Pasywna: Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy.\n\nMożna wybrać jednego z trzech podstawowych typów towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające (do ustalenia z Mistrzem Gry).\n\nGdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza.\n\nAktywna: Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego]. Typ nowego towarzysza [ofensywny, defensywny, przebiegły] określa Mistrz Gry.",
+      summons: [
+        {
+          text: "jednego z trzech podstawowych typów towarzyszy",
+          creatures: [
+            "creature:ofensywny_przywolany",
+            "creature:defensyny_przywolany",
+            "creature:przebiegly_przywolany",
+          ],
+        },
+      ],
       circle: 1,
       activation: "pasywna/aktywna",
       fields: {

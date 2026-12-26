@@ -10,6 +10,7 @@ import { migrateV7ToV8 } from "./migrations/v7ToV8";
 import { migrateV8ToV10 } from "./migrations/v8ToV10";
 import { migrateV10ToV11 } from "./migrations/v10ToV11";
 import { migrateV11ToV12 } from "./migrations/v11ToV12";
+import { migrateV12ToV13 } from "./migrations/v12ToV13";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
@@ -43,8 +44,10 @@ const now = "2026-01-01T00:00:00.000Z";
 if (!isSaveV4(dalinarV4)) throw new Error("Expected a v4 Dalinar fixture");
 const v5 = migrateV4ToV5(dalinarV4, now).save;
 const v6 = migrateV5ToV6(v5, now).save;
-const golden = migrateV11ToV12(
-  migrateV10ToV11(migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save))),
+const golden = migrateV12ToV13(
+  migrateV11ToV12(
+    migrateV10ToV11(migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save))),
+  ),
 );
 
 it("writes derived resource maxima to the envelope metadata", () => {

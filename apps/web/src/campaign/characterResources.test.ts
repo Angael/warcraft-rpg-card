@@ -2,6 +2,7 @@ import {
   CUSTOM_ICONS,
   RESOURCE_VISUALS,
 } from "@/components/shared/resourceVisuals";
+import { createCompanionBlock } from "@/domain/companions/companionStats";
 import {
   parseStoredCharacterAsync,
   toPersistedCharacter,
@@ -20,7 +21,7 @@ import saliSave from "../domain/save/__fixtures__/v4-saves/sali.json";
 import zhaaraSave from "../domain/save/__fixtures__/v4-saves/zhaara.json";
 import { combatResources } from "./characterResources";
 import { sheetRenewalOf } from "./renewal/ownRenewal";
-import { withResourceValues } from "./resourceValues";
+import { appliedResourceValues, withResourceValues } from "./resourceValues";
 
 const load = async (character: object) => {
   const parsed = await parseStoredCharacterAsync({ character, meta: {} });
@@ -108,4 +109,28 @@ it("keeps a custom pool's own icon and color even when named after a built-in po
     icon: CUSTOM_ICONS.leaf[0],
     color: "var(--tone-resource-teal)",
   });
+});
+
+it("edits a companion's Życie up to its maximum, where it is full again", async () => {
+  const sali = await load(saliSave);
+  sali.companions = [
+    {
+      id: "wolf",
+      kind: "summon",
+      name: "Zgryz",
+      health: 2,
+      active: true,
+      note: "",
+      block: { ...createCompanionBlock(), stats: { health: "12" } },
+    },
+  ];
+  const edited = (value: number) => {
+    const next = withResourceValues(sali, { "companion:wolf": value });
+    return [
+      next.companions[0]?.health,
+      appliedResourceValues(next, { "companion:wolf": value }),
+    ];
+  };
+  expect(edited(7)).toEqual([7, { "companion:wolf": 7 }]);
+  expect(edited(99)).toEqual([null, { "companion:wolf": 12 }]);
 });

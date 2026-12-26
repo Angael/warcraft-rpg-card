@@ -61,6 +61,16 @@
   padding: var(--sp-lg);
 }
 
+.footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px var(--sp-lg);
+  border-top: 1px solid var(--border);
+}
+
 @media (max-width: 480px) {
   .overlay {
     padding: 12px;
@@ -70,6 +80,9 @@
   }
   .body {
     padding: var(--sp-md);
+  }
+  .footer {
+    padding-inline: var(--sp-md);
   }
 }
 

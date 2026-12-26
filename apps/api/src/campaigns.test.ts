@@ -62,11 +62,13 @@ test("shared saves leave out the player's private texts", async () => {
     background: "sekret",
     phobias: "sekret",
     manias: "sekret",
+    companions: [{ id: "a", name: "Zgryz", health: 3, note: "sekret" }],
     migration: { original: "sekret" },
   });
   const res = await olek.request(`campaigns/${id}/characters/${sali}`);
   const text = await res.text();
   expect(text).toContain('"health":7');
+  expect(text).toContain("Zgryz");
   expect(text).not.toContain("sekret");
 });
 
@@ -817,6 +819,7 @@ test("the pools of a character renew on its save, and the GM edits each, the pla
         triumph: 1,
         custom: [{ id: "a", name: "Ładunki", current: 2, max: 5 }],
       },
+      companions: [{ id: "wolf", health: null }],
     },
     meta: {
       limits: {
@@ -853,12 +856,15 @@ test("the pools of a character renew on its save, and the GM edits each, the pla
       await gm.request(
         `campaigns/${id}/characters/${sali}/resources`,
         "PATCH",
-        { energy: 5, triumph: 2, "custom:a": 4 },
+        { energy: 5, triumph: 2, "custom:a": 4, "companion:wolf": 6 },
       )
     ).status,
   ).toBe(200);
   const edited = { triumph: 2, custom: [{ ...charges, current: 4 }] };
   expect(await pools()).toEqual({ energy: 5, rage: 1, ...edited });
+  expect(await (await ala.request("characters/sali")).json()).toMatchObject({
+    character: { companions: [{ id: "wolf", health: 6 }] },
+  });
 
   await gm.act(id, { type: "endCombat" });
   expect(await pools()).toEqual({ energy: 5, rage: 0, ...edited });

@@ -1,15 +1,23 @@
 /** Applies campaign edits to the live character model for the GM preview and the owner's sheet. */
+import { formulaValuesOf } from "@/domain/character/formulaValues";
+import { updateCompanion } from "@/domain/character/mutations/companions";
 import {
   updateCustomResource,
   updateDestinyPoints,
   updatePreparationPoints,
   updateTrackedResource,
 } from "@/domain/character/mutations/resources";
+import {
+  companionHealth,
+  companionView,
+  savedHealth,
+} from "@/domain/companions/companionStats";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import type { Character } from "@/types/character";
 import {
   type KnownField,
   type ResourceValues,
+  companionIdOf,
   customIdOf,
   editedFields,
 } from "@wrpg/campaign";
@@ -22,6 +30,18 @@ const tracked = [
   "triumph",
   "runicPower",
 ] as const;
+
+const companionHealthOf = (character: Character, id: string) => {
+  const companion = character.companions.find((entry) => entry.id === id);
+  return (
+    companion &&
+    companionHealth(
+      companion,
+      companionView(companion),
+      formulaValuesOf(character),
+    )
+  );
+};
 
 export function withResourceValues(
   character: Character,
@@ -38,6 +58,12 @@ export function withResourceValues(
   for (const [field, value] of editedFields(values)) {
     const id = customIdOf(field);
     if (id) next = updateCustomResource(next, id, value);
+    const companionId = companionIdOf(field);
+    const health = companionId && companionHealthOf(next, companionId);
+    if (health)
+      next = updateCompanion(next, companionId, {
+        health: savedHealth(value, health.max),
+      });
   }
   if (values.preparationPoints !== undefined)
     next = updatePreparationPoints(next, values.preparationPoints);
@@ -74,9 +100,12 @@ export function appliedResourceValues(
   const result: ResourceValues = {};
   for (const [field] of editedFields(values)) {
     const id = customIdOf(field);
+    const companionId = companionIdOf(field);
     result[field] = id
       ? resources.custom.find((resource) => resource.id === id)?.current
-      : applied[field as KnownField];
+      : companionId
+        ? companionHealthOf(character, companionId)?.current
+        : applied[field as KnownField];
   }
   return result;
 }

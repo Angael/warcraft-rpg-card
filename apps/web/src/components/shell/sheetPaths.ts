@@ -8,6 +8,7 @@ export const TAB_TO_PATH = {
   combat: "/stats",
   class: "/class",
   equipment: "/equipment",
+  companions: "/companions",
   abilities: "/abilities",
   alchemy: "/alchemy",
 } as const;

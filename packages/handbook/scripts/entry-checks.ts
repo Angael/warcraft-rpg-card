@@ -270,6 +270,24 @@ export function entryIssues(e: HandbookEntry, byId: Index): string[] {
     if (a[key] !== undefined && !isStr(a[key]))
       out.push(`shape-${key}: ${key} must be a string`);
 
+  if (e.summons) {
+    if (!["ability", "talent", "pathOption"].includes(e.kind))
+      out.push(`summons-kind: a ${e.kind} cannot summon`);
+    const printed = stripLinks(`${e.text}\n${e.quest?.reward ?? ""}`);
+    for (const { text, creatures, count = 1, moreAtLevels = [] } of e.summons) {
+      if (!text || !printed.includes(text))
+        out.push(`summons-text: "${text}" is not in the text`);
+      if (!creatures.length) out.push(`summons-creatures: "${text}" has none`);
+      for (const id of creatures)
+        if (byId.get(id)?.kind !== "creature")
+          out.push(`summons-creatures: ${id} is not a creature`);
+      if (!/^[1-9]\d*(d[1-9]\d*)?$/.test(String(count)))
+        out.push(`summons-count: ${count} is neither a number nor "1d4"`);
+      if (!moreAtLevels.every((level) => Number.isInteger(level) && level > 1))
+        out.push(`summons-levels: "${text}" has a wrong level`);
+    }
+  }
+
   if (Array.isArray(e.refs))
     for (const id of e.refs)
       if (!byId.has(id)) out.push(`ref-refs: refs target ${id} not found`);

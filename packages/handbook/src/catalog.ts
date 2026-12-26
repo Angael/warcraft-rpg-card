@@ -108,6 +108,7 @@ const ABILITY_KEYS = [
   "parentId",
   "quest",
   "minLevel",
+  "summons",
 ] as const;
 
 export const buildAbilityTextIndex = (

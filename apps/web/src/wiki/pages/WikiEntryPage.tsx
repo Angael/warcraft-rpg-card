@@ -12,6 +12,8 @@
  * Use in: WikiRoutes (`/wiki/wpis/:entryId`); EntryPane in WikiFinderPage.
  * Keep out: generic entry renderers (components/Entry) and data loading.
  */
+import { MountTable } from "@/components/shared/MountTable";
+import { getCatalogCreature } from "@/domain/companions/creatureCatalog";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { ActionCard, Badge, Card, InlineList, Title, cx } from "@/ui";
@@ -75,6 +77,7 @@ import {
 import {
   KIND_LABELS,
   KIND_SINGULAR,
+  MOUNTS_HREF,
   countLabel,
   countOf,
   entryHref,
@@ -732,8 +735,35 @@ const REF_SIDE_LIMIT = 8;
  * and long ref lists (e.g. an ability unlocking a recipe table).
  */
 function RefGrid({ hb, entry }: { hb: WikiIndex; entry: HandbookEntry }) {
-  const refs = (entry.refs ?? []).flatMap((r) => hb.byId.get(r) ?? []);
+  const allRefs = (entry.refs ?? []).flatMap((r) => hb.byId.get(r) ?? []);
   const toc = !hasOwnContent(entry);
+  // Several mounts are for comparing: one table instead of a card each.
+  const mounts = allRefs.filter((e) => getCatalogCreature(e.id)?.mount);
+  if (mounts.length > REF_SIDE_LIMIT)
+    return (
+      <>
+        <section className={s.children}>
+          <h2 className={s.sectionTitle}>
+            <Link to={MOUNTS_HREF}>Porównanie wierzchowców</Link>
+          </h2>
+          <MountTable
+            renderName={(mount, content) => (
+              <EntryLink id={mount.id}>{content}</EntryLink>
+            )}
+          />
+        </section>
+        <RefGrid
+          hb={hb}
+          entry={{
+            ...entry,
+            refs: (entry.refs ?? []).filter(
+              (id) => !mounts.some((mount) => mount.id === id),
+            ),
+          }}
+        />
+      </>
+    );
+  const refs = allRefs;
   if (!refs.length || (!toc && refs.length <= REF_SIDE_LIMIT)) return null;
   return (
     <section className={s.children}>

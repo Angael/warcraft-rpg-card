@@ -29,6 +29,7 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { isUnnamed } from "../addCreature";
 import { HEALTH, combatResources } from "../characterResources";
+import { CompanionRows } from "./CompanionRows";
 import { ConditionMark } from "./ConditionMark";
 import type { BoardRowProps } from "./GmBoard";
 import { GmNote } from "./GmNote";
@@ -56,8 +57,8 @@ export interface ParticipantRowProps extends Partial<BoardRowProps> {
   onSend: (action: CampaignAction) => void;
   /** New current value of a character's resource. */
   onEditResources: (values: ResourceValues) => void;
-  /** Opens the character's sheet. */
-  onOpen?: () => void;
+  /** Opens the character's sheet, or its part about companions. */
+  onOpen?: (tab?: "companions") => void;
   /** Creatures only. */
   onRemove: () => void;
   /** Creatures only. Absent when the campaign has no room for another one. */
@@ -162,7 +163,7 @@ export function ParticipantRow({
               aria-hidden
               tabIndex={-1}
               disabled={!onOpen}
-              onClick={onOpen}
+              onClick={() => onOpen?.()}
             >
               <CharacterPortrait name={name} character={character} />
             </PlainButton>
@@ -189,7 +190,7 @@ export function ParticipantRow({
             <PlainButton
               className={s.name}
               disabled={!onOpen}
-              onClick={onOpen}
+              onClick={() => onOpen?.()}
               aria-label={`${name}: pokaż kartę`}
             >
               {name}
@@ -361,6 +362,15 @@ export function ParticipantRow({
             </>
           ) : null}
         </div>
+      ) : null}
+
+      {character ? (
+        <CompanionRows
+          character={character}
+          owner={name}
+          onEdit={isGm ? onEditResources : undefined}
+          onOpen={onOpen && (() => onOpen("companions"))}
+        />
       ) : null}
     </li>
   );

@@ -265,6 +265,13 @@ const data: PathFile = {
           name: "Pomagier",
           page: 178,
           text: "otrzymujesz zdolność „[[Przywołanie|keyword:przywolanie]] Pomniejszego Demona”, z której możesz dodatkowo przyzwać Mo’Arga Inżyniera. Możesz przyzwać Impa Złomiarza. Mo’Arg skraca czas wykonywania twoich projektów o 25%, a Imp Złomiarz zapewnia dodatkowe 1 Złomu każdego dnia.",
+          summons: [
+            {
+              text: "Mo’Arga Inżyniera",
+              creatures: ["creature:mo_arg_inzynier"],
+            },
+            { text: "Impa Złomiarza", creatures: ["creature:imp_zlomiarz"] },
+          ],
           classPathId: "classPath:majster:inzynieria_plonacego_legionu",
           level: 13,
           fields: {
@@ -354,6 +361,12 @@ const data: PathFile = {
           name: "Technologiczny Szczyt Legionu",
           page: 178,
           text: "możesz skonstruować jedną z najstraszniejszych maszyn destrukcji Płonącego Legionu – Grabieżcę Spaczenia. Koszt to 20 żelaza, części o wartości 15 złota oraz Serce Magii. Konstrukcja zajmuje sumarycznie 48h. Dopóki Grabieżca jest aktywny, zmniejsza maksymalną Energię Majstra o 10.",
+          summons: [
+            {
+              text: "Grabieżcę Spaczenia",
+              creatures: ["creature:grabiezca_spaczenia"],
+            },
+          ],
           classPathId: "classPath:majster:inzynieria_plonacego_legionu",
           level: 22,
         },

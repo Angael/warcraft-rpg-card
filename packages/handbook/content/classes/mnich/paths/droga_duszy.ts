@@ -41,6 +41,16 @@ const data: PathFile = {
           name: "Duchowa Manifestacja",
           page: 117,
           text: "zyskujesz możliwość przyzwania do walki swojej formy astralnej. Ty i twoja Manifestacja macie łącznie 1 turę do rozdysponowania na wykonywane akcje. Możecie wykonywać akcje tego samego typu. Manifestacja jest przedłużeniem twojej duszy.\n\nW tabeli znajdują się zasady działania Manifestacji i typy Manifestacji dostępne do wyboru (wybór rodzaju jest dokonywany raz i do końca życia Mnicha nie ulegnie ona zmianie).\n\nPrzywołanie Manifestacji jest akcją darmową, bez Kosztu Energii, o szansie na sukces równiej 91% i zasięgu 3 j., której można użyć raz na turę. Odwołanie raz przywołanej manifestacji zajmuje 0,5 tury, lecz jest akcją o pewnym sukcesie.",
+          summons: [
+            {
+              text: "swojej formy astralnej",
+              creatures: [
+                "creature:duchowy_obronca",
+                "creature:duchowy_drapieznik",
+                "creature:duchowy_smok",
+              ],
+            },
+          ],
           fields: {
             Typ: "przywołanie",
             "Czas rzucania": "darmowe",

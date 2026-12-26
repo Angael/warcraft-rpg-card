@@ -8,6 +8,7 @@
 import type { RequirementRule } from "./requirements.ts";
 import type {
   AbilityEntry,
+  AbilitySummon,
   AlchemyIngredientData,
   AlchemyRecipeData,
   LabeledFields,
@@ -29,6 +30,8 @@ export interface AbilityTextEntry {
   parentId?: string;
   quest?: { task: string; reward: string };
   minLevel?: number;
+  /** Phrases of the text that call creatures. */
+  summons?: AbilitySummon[];
   /** Tables printed inside the ability ("z tabeli poniżej"), cells verbatim. */
   tables?: AbilityTable[];
 }

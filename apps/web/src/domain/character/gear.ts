@@ -68,14 +68,25 @@ export const isWeapon = (type: GearType) =>
   type === "shield";
 
 /** Gear worth a look in a fight: weapons and shields, described armour, and anything else with a written bonus. */
-export const isBattleGear = ({ type, notes }: GearItem) =>
-  isWeapon(type) ||
-  (type === "armor" && notes.trim() !== "") ||
-  (type === "other" &&
-    parseBackpackNotes(notes, null).some((token) => token.kind === "bonus"));
+export const isBattleGear = (item: GearItem) => {
+  const { type, notes } = item;
+  if (!isOnCharacter(item)) return false;
+  return (
+    isWeapon(type) ||
+    (type === "armor" && notes.trim() !== "") ||
+    (type === "other" &&
+      parseBackpackNotes(notes, null).some((token) => token.kind === "bonus"))
+  );
+};
+
+/** Carried by the character, not in a mount's bags. Only such items weigh on them and give anything. */
+export const isOnCharacter = ({ carriedBy }: GearItem) => !carriedBy;
+
+export const isWorn = (item: GearItem) =>
+  item.type === "armor" && !item.stowed && isOnCharacter(item);
 
 export const wornArmorValue = (item: GearItem) =>
-  item.type === "armor" && !item.stowed ? item.armorValue || 0 : 0;
+  isWorn(item) ? item.armorValue || 0 : 0;
 
 /** Load of a list of items, to one decimal. */
 export const gearLoad = (items: readonly GearItem[]) =>

@@ -54,3 +54,32 @@ export const Equipment: StoryObj<typeof meta> = {
     return () => useCharacterStore.setState({ character: previous });
   },
 };
+/** In the saddle of the player's own mount, with movement written as "7 j." and as a formula. */
+export const OwnMount: StoryObj<typeof meta> = {
+  render: () => <DerivedStatsTile />,
+  beforeEach: () => {
+    const previous = useCharacterStore.getState().character;
+    const character = createDefaultCharacter();
+    character.isCreated = true;
+    character.companions = [
+      {
+        id: "mount",
+        kind: "mount",
+        name: "Gallant",
+        health: null,
+        active: true,
+        note: "",
+        block: {
+          type: "Bestia",
+          size: "Duży",
+          stats: { move: "7 j.", charge: "10", run: "12+1/10 AGY" },
+          characteristics: {},
+          abilities: [],
+        },
+      },
+    ];
+    character.riddenCompanionId = "mount";
+    useCharacterStore.setState({ character });
+    return () => useCharacterStore.setState({ character: previous });
+  },
+};

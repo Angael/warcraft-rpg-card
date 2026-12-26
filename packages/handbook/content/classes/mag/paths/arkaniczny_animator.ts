@@ -79,6 +79,12 @@ const data: PathFile = {
           name: "Bełkoczące Księgi",
           page: 169,
           text: "otrzymujesz zdolność „Zwój Ochrony Lokacji” z Księgi Inskrypcji. Możesz zakląć Zwoje zdolnościami Kręgu II. Możesz połączyć 4 zwoje w Bełkoczącą Księgę, która zna wszystkie zdolności Zwojów i może używać ich wymiennie. Dodatkowo potrafi poruszać się i mówić… najczęściej w najmniej odpowiednim momencie.",
+          summons: [
+            {
+              text: "Bełkoczącą Księgę",
+              creatures: ["creature:belkoczaca_ksiega"],
+            },
+          ],
           classPathId: "classPath:mag:arkaniczny_animator",
           level: 17,
           grants: [
@@ -158,6 +164,12 @@ const data: PathFile = {
           name: "Ożywiona zbroja",
           page: 169,
           text: "możesz ożywić dowolny zestaw zbroi (głowa, tułów, ręce, nogi; dowolny typ) w Ożywioną Zbroję, która będzie walczyć u twojego boku.",
+          summons: [
+            {
+              text: "Ożywioną Zbroję",
+              creatures: ["creature:ozywiona_zbroja"],
+            },
+          ],
           classPathId: "classPath:mag:arkaniczny_animator",
           level: 12,
         },

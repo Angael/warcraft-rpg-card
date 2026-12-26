@@ -65,8 +65,21 @@ const sharedSave = (data: string) => {
   const { character } = JSON.parse(data) as {
     character: Record<string, unknown>;
   };
-  const { migration: _migration, ...rest } = character;
-  return { character: { ...rest, ...PRIVATE_TEXTS } };
+  const { migration: _migration, companions, ...rest } = character;
+  return {
+    character: {
+      ...rest,
+      ...PRIVATE_TEXTS,
+      ...(Array.isArray(companions)
+        ? {
+            companions: companions.map((companion: object) => ({
+              ...companion,
+              note: "",
+            })),
+          }
+        : {}),
+    },
+  };
 };
 
 const characterName = (data: string, fallback: string) => {

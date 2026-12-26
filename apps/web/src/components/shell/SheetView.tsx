@@ -1,6 +1,6 @@
 /**
  * Why: the character sheet (sidebar + tabs) behind the routes /info, /battle, /stats, /class, /equipment,
- * /abilities, /alchemy (and legacy /skills). Moved out of App.tsx when routing switched to react-router;
+ * /companions, /abilities, /alchemy (and legacy /skills). Moved out of App.tsx when routing switched to react-router;
  * the URL is now the single source of truth for the active tab.
  * Tab navigation itself lives in the app-wide AppTopBar (NavLinks; a bottom tab bar on tablets/phones). On
  * tablets/phones the sidebar is a bottom sheet, opened from the top bar's ResourceStrip (`uiStore.sidebarSheetOpen`).
@@ -15,6 +15,7 @@ import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { AlchemyTab } from "@/components/tabs/AlchemyTab";
 import { BattleTab } from "@/components/tabs/BattleTab";
 import { ClassTab } from "@/components/tabs/ClassTab";
+import { CompanionsTab } from "@/components/tabs/CompanionsTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { StatsTab } from "@/components/tabs/StatsTab";
@@ -98,6 +99,7 @@ export function SheetView() {
             {activeTab === "combat" && <StatsTab />}
             {activeTab === "class" && <ClassTab />}
             {activeTab === "equipment" && <EquipmentTab />}
+            {activeTab === "companions" && <CompanionsTab />}
             {activeTab === "abilities" && <AbilitiesTab />}
             {activeTab === "alchemy" && hasAlchemyAccess && <AlchemyTab />}
           </Stack>

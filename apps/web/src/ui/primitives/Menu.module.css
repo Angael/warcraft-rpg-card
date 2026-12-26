@@ -79,6 +79,7 @@
     padding: 0;
     color: var(--text-muted);
   }
+  .sub[aria-expanded="true"],
   .more[aria-expanded="true"] {
     color: var(--text);
     background: var(--bg-inset);

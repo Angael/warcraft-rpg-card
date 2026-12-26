@@ -309,6 +309,7 @@ const data: PathFile = {
           name: "Namaszczenie Matecznika",
           page: 129,
           text: "przy użyciu „Daru Dzikich Ostępów”, jego efekt obejmuje również Druida. W czasie trwania tej zdolności, obrażenia „Drewnianego Młota” zwiększają się do 3+1/10 SPT, jak również przy zadaniu obrażeń (wykonano rzut na obrażenia) przywołują 1 Sadzonkę w zasięgu do 5j.\n\nRaz na 4 tury, możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by móc wykonać nadliczbową akcję reakcji w tej turze.",
+          summons: [{ text: "1 Sadzonkę", creatures: ["creature:sadzonka"] }],
           fields: {
             Odnowienie: "raz na 4 tury",
           },

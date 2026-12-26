@@ -25,7 +25,7 @@ import {
 import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { takeJustSignedIn, useAuthStore } from "@/store/useAuthStore";
 import { Button, Group, Stack, Text } from "@/ui";
-import type { CampaignSummary } from "@wrpg/campaign";
+import { type CampaignSummary, campaignOfSlug } from "@wrpg/campaign";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { AccountBanner } from "./AccountBanner";
@@ -110,15 +110,9 @@ export function GamesRoster() {
     }
   };
 
-  /** The campaign a character of yours plays in (as a player). */
-  const campaignOf = (slug: string) =>
-    campaigns?.find(
-      (campaign) =>
-        campaign.role === "player" && campaign.mySlugs.includes(slug),
-    );
   const gmCampaigns =
     (user && campaigns?.filter(({ role }) => role === "gm")) || [];
-  const currentCampaign = currentSlug ? campaignOf(currentSlug) : undefined;
+  const currentCampaign = campaignOfSlug(campaigns, currentSlug);
 
   const handleNew = () => {
     if (!character.isCreated) {
@@ -191,7 +185,7 @@ export function GamesRoster() {
           classId: meta.classId,
           imageUrl: meta.characterImageUrl,
           savedAt: meta.savedAt,
-          campaign: campaignOf(meta.slug),
+          campaign: campaignOfSlug(campaigns, meta.slug),
           isLoading: loadingSlug === meta.slug,
           onSelect: () => void handleSelectCloud(meta),
           onDelete: () =>

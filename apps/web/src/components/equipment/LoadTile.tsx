@@ -4,8 +4,11 @@
  * Use in: EquipmentTab.
  */
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
-import { characterMaxLoad } from "@/domain/character/combatSummary";
-import { gearLoad, isWeapon } from "@/domain/character/gear";
+import {
+  characterLoad,
+  characterMaxLoad,
+} from "@/domain/character/combatSummary";
+import { gearLoad, isOnCharacter, isWeapon } from "@/domain/character/gear";
 import { calculateAlchemyStockWeight } from "@/lib/alchemy/engine";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { statBreakdowns } from "@/lib/statBreakdowns";
@@ -18,7 +21,8 @@ import s from "./LoadTile.module.css";
 const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 
 export function LoadTile() {
-  const gear = useCharacterStore((state) => state.character.gear);
+  const owned = useCharacterStore((state) => state.character.gear);
+  const gear = owned.filter(isOnCharacter);
   const alchemy = useCharacterStore((state) => state.character.alchemy);
   const character = useCharacterStore((state) => state.character);
   const derived = useDerivedCharacter();
@@ -47,7 +51,7 @@ export function LoadTile() {
       load: calculateAlchemyStockWeight(alchemy),
     },
   ].filter((part) => part.load > 0);
-  const load = oneDecimal(parts.reduce((sum, part) => sum + part.load, 0));
+  const load = characterLoad(character);
   const over = oneDecimal(load - limit);
   const scale = Math.max(load, limit, 0.1);
 

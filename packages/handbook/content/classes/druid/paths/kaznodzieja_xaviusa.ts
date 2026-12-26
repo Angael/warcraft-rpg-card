@@ -70,6 +70,7 @@ const data: PathFile = {
           name: "Chaotyczne Duchy Natury",
           page: 136,
           text: "za każdym razem gdy masz przyzwać Żałosnego Impa, możesz wybrać, by przyzwać Grella.",
+          summons: [{ text: "Grella", creatures: ["creature:grell"] }],
           classPathId: "classPath:druid:kaznodzieja_xaviusa",
           level: 1,
         },
@@ -294,6 +295,13 @@ const data: PathFile = {
           name: "Szczyt zła",
           page: 136,
           text: "podnosi Próg Obłędu o 25. Na początku dnia możesz zmniejszyć swoją Energię lub Kondycję do końca dnia i za każdy zmniejszony punkt zmniejszyć Szaleństwo o 1. Otrzymujesz poniższy efekt w zależności od wybranego bonusu na poziomie 11-tym:\n- „Sługa Legionu” – otrzymujesz talenty Czarnoksiężnika: „Inwazja”, „Demoniczne Wyniesienie”, „Demoniczne Opętanie” oraz zdolność „Mroczny Portal”.\n- „Sługa Pustki” – otrzymujesz 2 wybrane efekty Ewolucji. „Macki Pustki” mogą przeskoczyć do 10 tur po ich użyciu [mimo zakończenia działania [[spętania|keyword:spetanie]] i [[spowolnienia|keyword:spowolnienie_x_y]]]. Po przeskoku Macki, możesz przywołać Cienistego Stwora [jeśli go nie kontrolujesz] lub Żałosnego Impa.",
+          summons: [
+            {
+              text: "Cienistego Stwora",
+              creatures: ["creature:cienisty_stwor"],
+            },
+            { text: "Żałosnego Impa", creatures: ["creature:zalosny_imp"] },
+          ],
           classPathId: "classPath:druid:kaznodzieja_xaviusa",
           level: 22,
         },
