@@ -90,7 +90,9 @@ it("items go to a mount's bags from the checklist and back from their row", asyn
   await user.click(
     await screen.findByRole("button", { name: "Wybierz: Koń bitewny" }),
   );
-  await user.click(await screen.findByRole("button", { name: "Spakuj" }));
+  await user.click(
+    await screen.findByRole("button", { name: "Spakuj juki: Koń bitewny" }),
+  );
   const dialog = within(
     await screen.findByRole("dialog", { name: "Juki: Koń bitewny" }),
   );
@@ -127,15 +129,20 @@ it("a mount is renamed and changed, on the sheet and in a fight", async () => {
     "Gallant{Enter}",
   );
   const card = await screen.findByRole("article", { name: "Gallant" });
-  await user.click(
-    within(card).getByRole("button", { name: "Zmień: Maks. Życie" }),
-  );
+  within(card).getByRole("slider", { name: "Życie: Gallant" }).focus();
+  await user.keyboard("{Enter}");
   const health = await screen.findByRole("textbox", { name: "Maks. Życie" });
   await user.type(health, "sto");
   expect(health.getAttribute("aria-invalid")).toBe("true");
   await user.clear(health);
   await user.type(health, "77{Enter}");
   await waitFor(() => expect(card.textContent).toMatch(/77\s*\/\s*77/));
+  within(card).getByRole("slider", { name: "Życie: Gallant" }).focus();
+  await user.keyboard("{Enter}");
+  const current = await screen.findByRole("textbox", { name: "Teraz" });
+  await user.clear(current);
+  await user.type(current, "-7{Enter}");
+  await waitFor(() => expect(card.textContent).toMatch(/70\s*\/\s*77/));
   await user.click(
     within(card).getByRole("button", { name: "Zmień cechy i zdolności" }),
   );
@@ -158,9 +165,8 @@ it("a mount is renamed and changed, on the sheet and in a fight", async () => {
   );
 
   user = await openApp("/battle");
-  await user.click(
-    await screen.findByRole("button", { name: "Zmień: Maks. Życie" }),
-  );
+  (await screen.findByRole("slider", { name: "Życie: Gallant" })).focus();
+  await user.keyboard("{Enter}");
   await user.click(await screen.findByRole("button", { name: "Przywróć" }));
   await waitFor(() =>
     expect(

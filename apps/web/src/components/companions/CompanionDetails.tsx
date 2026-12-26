@@ -2,6 +2,7 @@
  * What a companion can do, only to read: movement, defence, attack, chances, characteristics and abilities, worked
  * out with its owner's values. Nothing here knows whose character is open, so the campaign shows other players'
  * companions with it too.
+ * A figure that can be changed is a raised tile, clicked anywhere; without `edit` it lies flat.
  * Used by CompanionCard and the campaign's PartySheetDialog. Editing belongs to CompanionCard.
  */
 import { FormulaText } from "@/components/shared/FormulaText";
@@ -19,7 +20,7 @@ import type { DerivedRiding } from "@/domain/engine/riding";
 import type { FormulaValues } from "@/lib/formula";
 import type { CompanionStatKey, ModifiedStat } from "@/types/companions";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
-import { IconButton, cx } from "@/ui";
+import { PlainButton, cx } from "@/ui";
 import { PawPrint, Pencil } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { Boosted, BoostedValue, resolvedText } from "./BoostedValue";
@@ -63,6 +64,12 @@ const REACTIONS: readonly [
   ["stealth", "Ukrycie"],
 ];
 
+const MOVEMENT = [
+  ["move", "Ruch"],
+  ["charge", "Szarża"],
+  ["run", "Bieg"],
+] as const;
+
 /** Physical damage is the usual kind, so only other kinds are named; an attack with both names each. */
 const attackText = (attack: string) =>
   /\[(?!fizyczne\])/.test(attack)
@@ -71,91 +78,100 @@ const attackText = (attack: string) =>
         .replace(/\s*\[fizyczne\],?/g, ",")
         .replace(/,(?=\s*(?:[.,;]|$))/g, "");
 
-/** Label and value lines, like a ledger; absent values are left out. */
-function Figures({
-  items,
+/** A label with its number: one thing to click, and what a click changes. */
+export interface EditedFigure {
+  title: string;
+  stats: readonly (readonly [EditedStat, string])[];
+  className: string;
+  /** `quiet` leaves the calculation out, while the editor is open. */
+  children: (quiet: boolean) => ReactNode;
+}
+export type EditFigure = (figure: EditedFigure) => ReactNode;
+
+function Figure({
+  label,
+  title = label,
+  stats,
+  edit,
   className,
-}: { items: readonly [string, ReactNode][]; className?: string }) {
-  return (
-    <dl className={cx(s.figures, className)}>
-      {items.map(([label, value]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
+  children,
+}: {
+  label: string;
+  title?: string;
+  stats: EditedFigure["stats"];
+  edit?: EditFigure;
+  className?: string;
+  children: (quiet: boolean) => ReactNode;
+}) {
+  const content = (quiet: boolean) => (
+    <>
+      <span className={s.label}>{label}</span>
+      <span className={s.value}>{children(quiet)}</span>
+    </>
+  );
+  return edit ? (
+    edit({
+      title,
+      stats,
+      className: cx(s.figure, s.raised, className) ?? "",
+      children: content,
+    })
+  ) : (
+    <div className={cx(s.figure, className)}>{content(false)}</div>
   );
 }
 
-/**
- * Makes a shown value one that can be changed; `quiet` shows it without its calculation, while the editor is open.
- */
-export type EditValue = (
-  stat: EditedStat,
-  label: string,
-  value: (quiet: boolean) => ReactNode,
-) => ReactNode;
-
-const readOnly: EditValue = (_stat, _label, value) => value(false);
-
-function Attack({
+function AttackValue({
   attack,
   boosts: { attackDamage, attackChance },
   values,
-  edit = readOnly,
+  quiet,
+  focusable,
 }: {
   attack: string;
   boosts: ModifiedBlock["boosts"];
   values: FormulaValues | null;
-  edit?: EditValue;
+  quiet: boolean;
+  focusable: boolean;
 }) {
   const changed = [
     ["Obrażenia", attackDamage] as const,
     ["Szansa", attackChance] as const,
   ].flatMap(([label, boost]) => (boost ? [{ label, boost }] : []));
   const base = changed[0]?.boost.base;
+  if (!changed.length)
+    return quiet ? (
+      resolvedText(attack, values)
+    ) : (
+      <FormulaText text={attack} values={values} />
+    );
   return (
-    <p className={s.attack}>
-      <small>Atak podstawowy</small>
-      <span>
-        {edit("attack", "Atak podstawowy", (quiet) =>
-          changed.length ? (
-            <Boosted
-              quiet={quiet}
-              focusable={edit === readOnly}
-              down={changed.every(({ boost }) =>
-                boost.parts.some(({ amount }) => amount.startsWith("-")),
-              )}
-              tooltip={
-                <div className={s.attackSources}>
-                  {base ? (
-                    <span>
-                      Bez modyfikacji:{" "}
-                      <FormulaText text={base} values={values} />
-                    </span>
-                  ) : null}
-                  {changed.map(({ label, boost: { set, parts } }) => (
-                    <span key={label}>
-                      {label}{" "}
-                      {set === undefined
-                        ? parts[0]?.amount.replace(/-/g, "−")
-                        : `ustawione na ${set}`}
-                    </span>
-                  ))}
-                </div>
-              }
-            >
-              {resolvedText(attack, values)}
-            </Boosted>
-          ) : quiet ? (
-            resolvedText(attack, values)
-          ) : (
-            <FormulaText text={attack} values={values} />
-          ),
-        )}
-      </span>
-    </p>
+    <Boosted
+      quiet={quiet}
+      focusable={focusable}
+      down={changed.every(({ boost }) =>
+        boost.parts.some(({ amount }) => amount.startsWith("-")),
+      )}
+      tooltip={
+        <div className={s.attackSources}>
+          {base ? (
+            <span>
+              Bez modyfikacji: <FormulaText text={base} values={values} />
+            </span>
+          ) : null}
+          {changed.map(({ label, boost: { set, parts } }) => (
+            <span key={label}>
+              {label}{" "}
+              {set === undefined
+                ? parts[0]?.amount.replace(/-/g, "−")
+                : `ustawione na ${set}`}
+            </span>
+          ))}
+        </div>
+      }
+    >
+      {resolvedText(attack, values)}
+    </Boosted>
   );
 }
 
@@ -166,6 +182,7 @@ export function CompanionDetails({
   battle = false,
   edit,
   onEditAbilities,
+  armorMark,
 }: {
   view: CompanionView;
   /** The owner's; null leaves formulas as they are written. */
@@ -175,40 +192,63 @@ export function CompanionDetails({
   /** In a fight nobody packs bags: no Udźwig. */
   battle?: boolean;
   /** Absent: only to read. */
-  edit?: EditValue;
+  edit?: EditFigure;
   onEditAbilities?: () => void;
+  /** Beside Pancerz: there is barding to choose from. */
+  armorMark?: ReactNode;
 }) {
   const { stats } = block;
-  const editable = edit ?? readOnly;
-  const shown = (
+  const number = (
+    stat: ModifiedStat,
+    value: string,
+    quiet: boolean,
+    boost: Boost | undefined = boosts[stat],
+  ) => (
+    <BoostedValue
+      quiet={quiet}
+      value={value}
+      boost={boost}
+      values={values}
+      focusable={!edit}
+    />
+  );
+  const figure = (
     stat: ModifiedStat,
     label: string,
-    value: string,
-    boost: Boost | undefined = boosts[stat],
+    value: string | undefined,
+    {
+      title = label,
+      boost,
+      className,
+    }: { title?: string; boost?: Boost; className?: string } = {},
   ) =>
-    editable(stat, label, (quiet) => (
-      <BoostedValue
-        quiet={quiet}
-        value={value}
-        boost={boost}
-        values={values}
-        focusable={!edit}
-      />
-    ));
+    value ? (
+      <Figure
+        key={stat}
+        label={label}
+        title={title}
+        stats={[[stat, title]]}
+        edit={edit}
+        className={className}
+      >
+        {(quiet) => (
+          <>
+            {number(stat, value, quiet, boost)}
+            {stat === "armor" ? armorMark : null}
+          </>
+        )}
+      </Figure>
+    ) : null;
   /** Riding adds to a number, on top of a modification if there is one. */
   const ridden = (
     stat: "courage" | "stamina",
     label: string,
     amount: number,
   ) => {
-    const value = raisedStat(stats[stat], amount, values);
     const boost = boosts[stat];
-    return (
-      value &&
-      shown(
-        stat,
-        label,
-        value,
+    return figure(stat, label, raisedStat(stats[stat], amount, values), {
+      className: s.fact,
+      boost:
         boost && amount && statNumber(stats[stat], values) !== null
           ? {
               ...boost,
@@ -218,84 +258,101 @@ export function CompanionDetails({
               ],
             }
           : boost,
-      )
-    );
+    });
   };
-
-  const facts: [string, ReactNode][] = [];
-  if (stats.move)
-    facts.push([
-      stats.run || stats.charge ? "Ruch / szarża / bieg" : "Ruch",
-      [stats.move, stats.charge, stats.run]
-        .slice(0, stats.run ? 3 : stats.charge ? 2 : 1)
-        .map((value, index) => {
-          const key = (["move", "charge", "run"] as const)[index]!;
-          const label = ["Ruch", "Szarża", "Bieg"][index]!;
-          return (
-            <Fragment key={key}>
-              {index ? " / " : null}
-              {shown(key, label, value ?? "–")}
-            </Fragment>
-          );
-        }),
-    ]);
-  // Armour is often given by somebody, so there is always a number to click.
-  if (stats.armor || edit)
-    facts.push(["Pancerz", shown("armor", "Pancerz", stats.armor ?? "0")]);
-  const courage = ridden("courage", "Odwaga", saddle?.mountCourage ?? 0);
-  if (courage) facts.push(["Odwaga", courage]);
-  // One reaction is what everybody has.
-  if (stats.reactions && (stats.reactions !== "1" || boosts.reactions))
-    facts.push([
-      "Reakcje",
-      shown("reactions", "Akcje reakcji", stats.reactions),
-    ]);
-  const stamina = ridden("stamina", "Kondycja", saddle?.mountStamina ?? 0);
-  if (stamina) facts.push(["Kondycja", stamina]);
-  if (stats.capacity && !battle)
-    facts.push(["Udźwig", shown("capacity", "Udźwig", stats.capacity)]);
-
-  const reactions = REACTIONS.flatMap(([key, label]): [string, ReactNode][] => {
-    const value = stats[key];
-    return value ? [[label, shown(key, label, value)]] : [];
-  });
-  const characteristics = CHARACTERISTICS.flatMap(
-    (stat): [string, ReactNode][] => {
-      const value = block.characteristics[stat];
-      return value
-        ? [[stat, shown(stat, CHARACTERISTIC_NAMES[stat], value)]]
-        : [];
-    },
+  const speeds = MOVEMENT.slice(0, stats.run ? 3 : stats.charge ? 2 : 1);
+  const reactions = REACTIONS.filter(([stat]) => stats[stat]);
+  const characteristics = CHARACTERISTICS.filter(
+    (stat) => block.characteristics[stat],
   );
 
   return (
     <>
-      {facts.length ? <Figures items={facts} className={s.facts} /> : null}
-      {stats.attack ? (
-        <Attack
-          attack={attackText(stats.attack)}
-          boosts={boosts}
-          values={values}
-          edit={edit}
-        />
+      <div className={s.facts}>
+        {stats.move ? (
+          <Figure
+            label={speeds.length > 1 ? "Ruch / szarża / bieg" : "Ruch"}
+            title="Ruch"
+            stats={speeds}
+            edit={edit}
+            className={s.fact}
+          >
+            {(quiet) =>
+              speeds.map(([stat], index) => (
+                <Fragment key={stat}>
+                  {index ? " / " : null}
+                  {number(stat, stats[stat] ?? "–", quiet)}
+                </Fragment>
+              ))
+            }
+          </Figure>
+        ) : null}
+        {/* Armour is often given by somebody, so there is always a number to click. */}
+        {figure("armor", "Pancerz", stats.armor ?? (edit ? "0" : undefined), {
+          className: s.fact,
+        })}
+        {ridden("courage", "Odwaga", saddle?.mountCourage ?? 0)}
+        {/* One reaction is what everybody has. */}
+        {stats.reactions !== "1" || boosts.reactions
+          ? figure("reactions", "Reakcje", stats.reactions, {
+              title: "Akcje reakcji",
+              className: s.fact,
+            })
+          : null}
+        {ridden("stamina", "Kondycja", saddle?.mountStamina ?? 0)}
+        {battle
+          ? null
+          : figure("capacity", "Udźwig", stats.capacity, { className: s.fact })}
+      </div>
+      {stats.attack || reactions.length ? (
+        <div className={s.chances}>
+          {stats.attack ? (
+            <Figure
+              label="Atak podstawowy"
+              stats={[["attack", "Atak podstawowy"]]}
+              edit={edit}
+              className={s.attack}
+            >
+              {(quiet) => (
+                <AttackValue
+                  attack={attackText(stats.attack ?? "")}
+                  boosts={boosts}
+                  values={values}
+                  quiet={quiet}
+                  focusable={!edit}
+                />
+              )}
+            </Figure>
+          ) : null}
+          {reactions.map(([stat, label]) => figure(stat, label, stats[stat]))}
+        </div>
       ) : null}
-      {reactions.length ? <Figures items={reactions} /> : null}
       {characteristics.length ? (
-        <Figures items={characteristics} className={s.characteristics} />
+        <div className={s.characteristics}>
+          {characteristics.map((stat) =>
+            figure(stat, stat, block.characteristics[stat], {
+              title: CHARACTERISTIC_NAMES[stat],
+            }),
+          )}
+        </div>
       ) : null}
       {block.abilities.length || onEditAbilities ? (
-        <section className={s.abilities} aria-label="Cechy i zdolności">
-          <header>
+        <section
+          className={cx(s.abilities, onEditAbilities && s.clickable)}
+          aria-label="Cechy i zdolności"
+        >
+          {onEditAbilities ? (
+            <PlainButton
+              className={cx(s.stretched, s.abilitiesTitle)}
+              aria-label="Zmień cechy i zdolności"
+              onClick={onEditAbilities}
+            >
+              Cechy i zdolności
+              <Pencil size={14} aria-hidden />
+            </PlainButton>
+          ) : (
             <b>Cechy i zdolności</b>
-            {onEditAbilities ? (
-              <IconButton
-                tooltip="Zmień cechy i zdolności"
-                onClick={onEditAbilities}
-              >
-                <Pencil size={14} />
-              </IconButton>
-            ) : null}
-          </header>
+          )}
           {block.abilities.length ? (
             <ul>
               {block.abilities.map((ability, index) => (

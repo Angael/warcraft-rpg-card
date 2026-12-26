@@ -17,7 +17,6 @@ import {
   type CompanionView,
   companionHealth,
   companionView,
-  savedHealth,
   wearableBardings,
 } from "@/domain/companions/companionStats";
 import { riderSizeRank, sizeRank } from "@/domain/companions/creatureCatalog";
@@ -42,13 +41,13 @@ import {
   MenuItem,
   MenuLabel,
   MenuSub,
-  NudgeSlider,
   PlainButton,
   Popover,
   Text,
   TextPad,
   Title,
   Tooltip,
+  cx,
 } from "@/ui";
 import { entryHref } from "@/wiki/lib/kinds";
 import {
@@ -57,7 +56,6 @@ import {
   Ellipsis,
   EyeOff,
   HandHeart,
-  Heart,
   ListChecks,
   PawPrint,
   Pencil,
@@ -69,15 +67,16 @@ import {
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { AddStatDialog } from "./AddStatDialog";
-import { BoostedValue } from "./BoostedValue";
 import { CompanionAbilitiesDialog } from "./CompanionAbilitiesDialog";
 import s from "./CompanionCard.module.css";
 import {
   CompanionDetails,
   CompanionPortrait,
-  type EditValue,
+  type EditFigure,
   kindLine,
 } from "./CompanionDetails";
+import details from "./CompanionDetails.module.css";
+import { HealthBar } from "./HealthBar";
 import { IdentityFields } from "./IdentityFields";
 import { StatEditor } from "./StatEditor";
 import { useBags } from "./useCompanions";
@@ -206,35 +205,38 @@ function BardingChoice({
 function Saddlebags({ bag }: { bag: Bag }) {
   const [packing, setPacking] = useState(false);
   return (
-    <section className={s.bags} aria-label={`Juki: ${bag.name}`}>
-      <div className={s.sectionHead}>
-        <Text as="span" size="xs" weight="semibold" color="muted">
-          Juki
-        </Text>
-        <BagLoad bag={bag} />
-        <Button
-          size="compact-sm"
-          variant="light"
-          leftSection={<ListChecks size={14} />}
+    <>
+      <section className={cx(details.raised, s.bags)}>
+        <PlainButton
+          className={cx(details.stretched, s.bagsHead)}
+          aria-label={`Spakuj juki: ${bag.name}`}
           onClick={() => setPacking(true)}
         >
-          Spakuj
-        </Button>
-      </div>
-      <Text size="sm" color={bag.items.length ? undefined : "muted"}>
-        {bag.items.length
-          ? bag.items
-              .map(
-                ({ name, count }) =>
-                  `${name.trim() || "Przedmiot bez nazwy"}${count === 1 ? "" : ` ×${count}`}`,
-              )
-              .join(" · ")
-          : "Puste"}
-      </Text>
+          <Text as="span" size="xs" weight="semibold" color="muted">
+            Juki
+          </Text>
+          <BagLoad bag={bag} />
+          <ListChecks size={15} aria-hidden />
+        </PlainButton>
+        {bag.items.length ? (
+          <ul>
+            {bag.items.map(({ id, name, count }) => (
+              <li key={id}>
+                {name.trim() || "Przedmiot bez nazwy"}
+                {count === 1 ? null : ` ×${count}`}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Text size="sm" color="muted">
+            Puste
+          </Text>
+        )}
+      </section>
       {packing ? (
         <PackDialog bag={bag} onClose={() => setPacking(false)} />
       ) : null}
-    </section>
+    </>
   );
 }
 
@@ -321,18 +323,16 @@ export function CompanionCard({
   const isMount = companion.kind === "mount";
   const health = companionHealth(companion, view, values);
   const missing = missingStats(companion, view);
-  const edit: EditValue = (stat, label, value) => {
-    const wearsBarding =
-      stat === "armor" &&
-      !battle &&
-      isMount &&
-      wearableBardings(block).length > 0;
+  const canWearBarding =
+    !battle && isMount && wearableBardings(block).length > 0;
+  const edit: EditFigure = (figure) => {
+    const stat = figure.stats[0]?.[0] ?? "move";
     return (
       <StatEditor
+        key={stat}
         companion={companion}
         boosts={view.boosts}
-        stat={stat}
-        label={label}
+        figure={figure}
         placement={
           CHANCES.has(stat)
             ? "bottom-end"
@@ -340,17 +340,8 @@ export function CompanionCard({
               ? "bottom"
               : "bottom-start"
         }
-        value={(quiet) =>
-          wearsBarding ? (
-            <>
-              {value(quiet)} <Shield size={13} aria-hidden />
-            </>
-          ) : (
-            value(quiet)
-          )
-        }
       >
-        {wearsBarding ? (
+        {stat === "armor" && canWearBarding ? (
           <BardingChoice companion={companion} view={view} />
         ) : null}
       </StatEditor>
@@ -503,32 +494,7 @@ export function CompanionCard({
       ) : null}
 
       {health ? (
-        <NudgeSlider
-          name={`Życie: ${name}`}
-          label={
-            <Text size="xs" weight="semibold" color="muted">
-              Życie, maks.{" "}
-              {edit("health", "Maks. Życie", (quiet) => (
-                <BoostedValue
-                  quiet={quiet}
-                  value={block.stats.health ?? ""}
-                  boost={view.boosts.health}
-                  values={values}
-                  focusable={false}
-                />
-              ))}
-            </Text>
-          }
-          value={health.current}
-          max={health.max}
-          tone="danger"
-          icon={<Heart size={16} strokeWidth={2.25} />}
-          onChange={(current) =>
-            updateCompanion(companion.id, {
-              health: savedHealth(current, health.max),
-            })
-          }
-        />
+        <HealthBar companion={companion} view={view} health={health} />
       ) : null}
 
       {ridden ? (
@@ -541,6 +507,14 @@ export function CompanionCard({
         saddle={ridden ? riding : null}
         battle={battle}
         edit={edit}
+        armorMark={
+          canWearBarding ? (
+            <>
+              {" "}
+              <Shield size={13} aria-hidden />
+            </>
+          ) : null
+        }
         onEditAbilities={battle ? undefined : () => setEditing("abilities")}
       />
 

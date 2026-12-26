@@ -1,7 +1,7 @@
 /**
- * Changing one value of a companion where it stands: a click on the number opens a single field. "35" sets it, "+5"
+ * Changing one value of a companion where it stands: a click on its tile opens a single field. "35" sets it, "+5"
  * adds to it, for a handbook creature and the player's own alike; it is saved while typed.
- * Used by CompanionCard. Where the change is kept is decided by domain/companions/companionEdits.ts.
+ * Used by CompanionCard; HealthBar puts StatField beside the current Życie. Where the change is kept is decided by domain/companions/companionEdits.ts.
  */
 import { FormulaText } from "@/components/shared/FormulaText";
 import {
@@ -17,6 +17,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import type { Companion } from "@/types/companions";
 import { Button, PlainButton, Popover, Stack, Text, TextInput } from "@/ui";
 import { type ReactNode, useState } from "react";
+import type { EditedFigure } from "./CompanionDetails";
 import s from "./StatEditor.module.css";
 
 export const statExample = (companion: Companion, stat: EditedStat): string =>
@@ -28,7 +29,7 @@ export const statExample = (companion: Companion, stat: EditedStat): string =>
         ? "35, +5 albo 20 + 1/2 SPT"
         : "35 albo +5";
 
-function StatField({
+export function StatField({
   companion,
   boosts,
   stat,
@@ -62,7 +63,8 @@ function StatField({
         {...(labelled ? { label } : { "aria-label": label })}
         autoComplete="off"
         onFocus={(event) => event.currentTarget.select()}
-        placeholder={example}
+        // Several fields stand without "Bez zmiany", so an empty one says its number itself.
+        placeholder={labelled && base ? `${base} albo +5` : example}
         aria-invalid={!change || undefined}
         description={change ? undefined : `Wpisz np. ${example}`}
         value={typed}
@@ -104,41 +106,37 @@ function StatField({
 export function StatEditor({
   companion,
   boosts,
-  stat,
-  label,
-  value,
+  figure: { title, stats, className, children: face },
   placement,
   children,
 }: {
   companion: Companion;
   boosts: CompanionView["boosts"];
-  stat: EditedStat;
-  label: string;
-  /** `quiet` while the editor is open: a calculation would cover it. */
-  value: (quiet: boolean) => ReactNode;
+  /** What is clicked and which values it shows. */
+  figure: EditedFigure;
   /** The edge the value is aligned to, so the popover stays while the value grows. */
   placement: "bottom" | "bottom-start" | "bottom-end";
   /** Another way to change it (the barding a mount wears). */
   children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const fields: readonly (readonly [EditedStat, string])[] =
-    stat === "attack" && !companion.block
+  const fields: EditedFigure["stats"] =
+    stats[0]?.[0] === "attack" && !companion.block
       ? [
           ["attackDamage", "Obrażenia"],
           ["attackChance", "Szansa"],
         ]
-      : [[stat, label]];
+      : stats;
   return (
     <Popover
-      title={label}
+      title={title}
       width={280}
       placement={placement}
       focusField
       onOpenChange={setOpen}
       trigger={
-        <PlainButton className={s.value} aria-label={`Zmień: ${label}`}>
-          {value(open)}
+        <PlainButton className={className} aria-label={`Zmień: ${title}`}>
+          {face(open)}
         </PlainButton>
       }
     >

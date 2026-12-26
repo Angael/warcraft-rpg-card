@@ -39,6 +39,7 @@ export function PartyCompanions({
             component="article"
             surface="inset"
             padding="sm"
+            style={{ overflow: "clip" }}
             aria-label={view.name}
           >
             <Stack gap="sm">

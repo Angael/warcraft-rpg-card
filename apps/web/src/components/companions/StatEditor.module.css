@@ -1,18 +1,3 @@
-/* The highlight reaches past the number; the number stays where it would be as plain text. */
-.value {
-  margin: -2px -5px;
-  padding: 2px 5px;
-  border-radius: var(--r-sm);
-  transition: background var(--dur-fast);
-}
-.value:hover,
-.value[data-open] {
-  background: var(--bg-hover);
-}
-.value svg {
-  color: var(--tone-accent);
-  vertical-align: -1px;
-}
 .base {
   display: flex;
   align-items: center;

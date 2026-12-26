@@ -16,102 +16,150 @@
   object-fit: cover;
   object-position: 50% 20%;
 }
-.figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 0 18px;
-  margin: 0;
-}
-.figures > div {
+/* A label with its number. Only to read it has no box. */
+.figure {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  padding: 3px 0;
-  border-bottom: 1px solid var(--border);
-}
-.figures dt {
+  gap: 2px 8px;
   min-width: 0;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+}
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: var(--fs-xs);
   font-weight: 600;
+  line-height: 1.3;
   color: var(--text-muted);
-  overflow-wrap: anywhere;
 }
-.figures dd {
-  margin: 0;
+/* Never narrower than its longest word: a tight place wraps the label, not the number. */
+.value {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+.value svg {
+  color: var(--tone-accent);
+  vertical-align: -1px;
+}
+
+/* What can be clicked has a faint box that darkens under the pointer and goes in when pressed. */
+.raised {
+  position: relative;
+  border-color: color-mix(in srgb, var(--border) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-inset) 55%, transparent);
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.raised:hover,
+.raised[data-open] {
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--border-strong) 48%, transparent);
+}
+.raised:active,
+.raised[data-open] {
+  border-color: var(--tone-accent);
+  box-shadow: inset 0 1px 3px var(--border-strong);
+}
+.raised * {
+  cursor: inherit;
 }
 
 /* The numbers asked about most: larger, label on top. */
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
+  gap: 6px;
 }
-.facts > div {
+.facts:empty {
+  display: none;
+}
+.fact {
   display: grid;
-  gap: 0;
-  padding: 0;
-  border: 0;
+  flex: 1 1 auto;
+  justify-content: start;
 }
-.facts dd {
+.fact .value {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-variant-numeric: lining-nums tabular-nums;
   line-height: 1.2;
   text-align: left;
 }
-.characteristics {
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 0;
-  text-align: center;
+.chances {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
-.characteristics > div {
+.attack {
+  grid-column: 1 / -1;
+}
+.characteristics {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 4px;
+}
+.characteristics > * {
   display: grid;
   gap: 0;
   justify-content: center;
-  padding: 0;
-  border: 0;
+  padding: 4px 0;
 }
-.characteristics dd {
+.characteristics .label,
+.characteristics .value {
   text-align: center;
+  white-space: nowrap;
 }
 
-.attack {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 10px;
-  margin: 0;
-  font-weight: 700;
-}
-.attack small {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
+/* Text to read is a warm, darker band sunk into the card, from edge to edge. */
 .abilities {
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+  --band: color-mix(in srgb, var(--accent-7) 45%, var(--text-muted));
+  position: relative;
+  margin-inline: calc(-1 * var(--card-padding));
+  padding: 10px var(--card-padding) 12px;
+  background: color-mix(in srgb, var(--band) 20%, transparent);
+  box-shadow: inset 0 3px 4px -3px var(--border-strong), inset 0 -1px 0
+    var(--border);
   font-size: var(--fs-sm);
 }
-.abilities header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+.abilities:last-child {
+  margin-bottom: calc(-1 * var(--card-padding));
 }
 .abilities ul {
   display: grid;
   gap: 8px;
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   padding: 0;
   list-style: none;
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+.abilitiesTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  font-weight: 700;
+  text-align: left;
+}
+/* A header button that covers its whole section; what has a tooltip of its own lies above it. */
+.stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.clickable {
+  transition: background var(--dur-fast);
+}
+.clickable:hover {
+  background: color-mix(in srgb, var(--band) 28%, transparent);
+}
+.clickable ul :is([tabindex], a, button) {
+  position: relative;
+  z-index: 1;
 }
 
 .boosted {
