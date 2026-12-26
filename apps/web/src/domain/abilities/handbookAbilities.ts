@@ -219,16 +219,13 @@ export const schoolAbilities = (
   return BY_SCHOOL.get(schoolId) ?? [];
 };
 
+export const allSchoolIds = Object.keys(
+  INDEX.schools,
+) as readonly HandbookSchoolId[];
+
 /** Class books (handbook class id → its book ids), in index order. */
 export const classSchoolIds = (handbookClassId: string): HandbookSchoolId[] =>
-  (
-    Object.entries(INDEX.schools) as [
-      HandbookSchoolId,
-      AbilitySchoolTextEntry,
-    ][]
-  )
-    .filter(([, school]) => school.classId === handbookClassId)
-    .map(([id]) => id);
+  allSchoolIds.filter((id) => INDEX.schools[id].classId === handbookClassId);
 
 /** An owned ability as the sheet shows it (catalog text, or a custom ability's own). */
 export interface ResolvedAbility {
