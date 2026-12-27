@@ -15,11 +15,14 @@ import {
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
 import {
+  flushCloudSaves,
   forgetLastCloudCharacter,
   readLastCloudCharacter,
   resetCloudIdentity,
   setCloudUserId,
+  setSigningOut,
 } from "@/store/persistence/characterSync";
+import { showToast } from "@/ui";
 import { create } from "zustand";
 
 export interface AuthUser {
@@ -75,12 +78,37 @@ export const useAuthStore = create<AuthState>(() => ({
     );
   },
   signOut: async () => {
-    forgetLastCloudCharacter();
-    await fetch("/api/auth/logout", {
-      method: "POST",
-      credentials: "include",
-    }).catch(() => {});
-    await applyUser(null);
+    if (useAuthStore.getState().isAuthLoading) return;
+    setSigningOut(true);
+    useAuthStore.setState({ isAuthLoading: true });
+    try {
+      if (!(await flushCloudSaves())) {
+        showToast({
+          tone: "danger",
+          title: "Nie wylogowano",
+          message:
+            "Nie udało się zapisać ostatnich zmian. Sprawdź połączenie i spróbuj ponownie.",
+        });
+        return;
+      }
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) throw new Error("logout");
+      forgetLastCloudCharacter();
+      await applyUser(null);
+    } catch {
+      showToast({
+        tone: "danger",
+        title: "Nie udało się wylogować",
+        message: "Sprawdź połączenie i spróbuj ponownie.",
+      });
+    } finally {
+      setSigningOut(false);
+      useAuthStore.setState({ isAuthLoading: false });
+    }
   },
 }));
 

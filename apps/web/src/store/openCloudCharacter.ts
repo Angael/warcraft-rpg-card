@@ -1,6 +1,6 @@
 /**
- * Why: the one way to make a cloud save the active character: hold autosave back, download, import with the
- * right owner and mirror, let autosave go again. A skipped step could lose edits or save to the wrong account.
+ * Why: the one way to make a cloud save the active character: flush edits, download, import with the
+ * right owner and mirror, resume live GM edits. A skipped step could lose edits or save to the wrong account.
  * Use in: every place that opens a cloud character (roster, top bar switcher, admin page, restore after refresh).
  * Keep out: messages, navigation, analytics and busy state (callers), HTTP details (cloudCharacterRepository).
  */
@@ -9,6 +9,9 @@ import { useCharacterStore } from "@/store/characterStore";
 import { loadCharacter } from "@/store/cloudCharacterRepository";
 import {
   cloudMirrorFor,
+  flushCloudSaves,
+  isCloudLoadInProgress,
+  isCloudUser,
   setCloudLoadInProgress,
 } from "@/store/persistence/characterSync";
 
@@ -32,16 +35,30 @@ export async function openCloudCharacter({
   /** Asked after the download; false leaves the active character alone (`cancelled`). */
   shouldApply?: () => boolean;
 }): Promise<OpenCloudResult> {
+  if (isCloudLoadInProgress() || !isCloudUser(userId))
+    return { status: "cancelled" };
+  const previous = useCharacterStore.getState().character;
+  const stillCurrent = () =>
+    isCloudUser(userId) &&
+    previous === useCharacterStore.getState().character &&
+    (shouldApply?.() ?? true);
   setCloudLoadInProgress(true);
   try {
+    if (!(await flushCloudSaves()))
+      return {
+        status: "invalid",
+        error: "Nie udało się zapisać otwartej postaci. Spróbuj ponownie.",
+      };
+    if (!stillCurrent()) return { status: "cancelled" };
     const raw = await loadCharacter(slug, owner?.id);
-    if (shouldApply && !shouldApply()) return { status: "cancelled" };
+    if (!stillCurrent()) return { status: "cancelled" };
     if (!raw) return { status: "missing" };
     const gmRev = readGmRevision(raw);
     const result = await useCharacterStore
       .getState()
       .importJSON(JSON.stringify(raw), {
         source: "cloud",
+        shouldApply: stillCurrent,
         owner,
         slug,
         ...(gmRev > 0 ? { gmRev } : {}),

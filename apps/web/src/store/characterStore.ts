@@ -101,6 +101,7 @@ import { immer } from "zustand/middleware/immer";
 
 // The rank the sheet shows (engine, handbook grants, #35).
 export interface ImportOptions {
+  shouldApply?: () => boolean;
   /** Where the JSON came from (analytics of a v1 migration). */
   source?: "file" | "cloud";
   /** v2 mirror of the cloud document, to detect an older tab's v1 write. */
@@ -585,7 +586,7 @@ export const useCharacterStore = create<CharacterState>()(
 
       const dataManagementActions = {
         setCharacterFromCreation: (character: Character) =>
-          setCharacterImmediately(readyToPlay(character)),
+          setCharacterImmediately(readyToPlay(character), { syncCloud: true }),
 
         replaceCharacter: (character: Character) =>
           updateCharacter(() => ({ ...character })),
@@ -633,7 +634,10 @@ export const useCharacterStore = create<CharacterState>()(
             if (!importedCharacter) {
               return { success: false, error: "Invalid character data" };
             }
-            if (get().character !== previous) {
+            if (
+              get().character !== previous ||
+              options.shouldApply?.() === false
+            ) {
               return {
                 success: false,
                 error: "Postać zmieniła się podczas wczytywania.",
@@ -647,7 +651,7 @@ export const useCharacterStore = create<CharacterState>()(
             // A migrated cloud save is written back as v8 once its load ends, and so is one the campaign
             // could not count renewal for.
             setCharacterImmediately(importedCharacter, {
-              syncCloud: true,
+              syncCloud: source !== "cloud",
               migrated:
                 migratedV1 ||
                 (source === "cloud" &&

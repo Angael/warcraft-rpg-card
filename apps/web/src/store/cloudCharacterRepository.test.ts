@@ -84,3 +84,28 @@ it("uploads gzipped JSON and supports clients without CompressionStream", async 
   expect(await saveCharacter("test", envelope)).toBe("saved");
   expect(fetch.mock.calls[1][1].body).toBe(JSON.stringify(envelope));
 });
+
+it("keeps a cached list on failure and clears the error after retry", async () => {
+  const store = useCloudCharacterListStore;
+  const saved = { slug: "sali", name: "Sali", savedAt: "2026-01-01" };
+  store.getState().setCharacters([saved], "1");
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(new Response(null, { status: 503 }))
+        .mockResolvedValueOnce(Response.json([])),
+    );
+    await fetchCharactersForUser("1");
+    expect(store.getState()).toMatchObject({
+      failedFor: "1",
+      characters: [saved],
+    });
+    await fetchCharactersForUser("1");
+    expect(store.getState()).toMatchObject({ failedFor: null, characters: [] });
+  } finally {
+    log.mockRestore();
+  }
+});

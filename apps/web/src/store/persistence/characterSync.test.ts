@@ -425,3 +425,55 @@ describe("a character's cloud slug is its id, not its name", () => {
     expect(useCharacterOwnerStore.getState().slug).toBe("dalinar");
   });
 });
+
+it("saves a finished wizard immediately but never a reset", async () => {
+  setCloudUserId("user-1");
+  const store = useCharacterStore.getState();
+  store.resetCharacter();
+  await flushCloudSaves();
+  createMock.mockClear();
+  store.setCharacterFromCreation({
+    ...useCharacterStore.getState().character,
+    isCreated: true,
+    name: "Thrall",
+  });
+  expect(createMock).toHaveBeenCalledTimes(1);
+  await flushCloudSaves();
+  store.resetCharacter();
+  await flushCloudSaves();
+  expect(createMock).toHaveBeenCalledTimes(1);
+});
+
+it("keeps edits on the old slug when a download fails", async () => {
+  setCloudUserId("user-1");
+  await openFromCloud(sali, undefined, "sali");
+  await flushCloudSaves();
+  saveMock.mockClear();
+  setCloudLoadInProgress(true);
+  useCharacterStore.getState().updateScratchNotes("w trakcie");
+  setCloudLoadInProgress(false);
+  await flushCloudSaves();
+  expect(saveMock.mock.calls[0]?.slice(0, 2)).toMatchObject([
+    "sali",
+    { character: { scratchNotes: "w trakcie" } },
+  ]);
+});
+
+it("saves a file imported during a cloud download under its own identity", async () => {
+  setCloudUserId("user-1");
+  await openFromCloud(sali, undefined, "original");
+  await flushCloudSaves();
+  createMock.mockClear();
+  setCloudLoadInProgress(true);
+  try {
+    const result = await useCharacterStore
+      .getState()
+      .importJSON(JSON.stringify(sali));
+    expect(result.success).toBe(true);
+    await flushCloudSaves();
+    expect(createMock).toHaveBeenCalledTimes(1);
+    expect(useCharacterOwnerStore.getState().slug).not.toBe("original");
+  } finally {
+    setCloudLoadInProgress(false);
+  }
+});

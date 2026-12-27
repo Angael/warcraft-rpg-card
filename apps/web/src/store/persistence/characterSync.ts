@@ -46,8 +46,8 @@ import type { PersistStorage, StorageValue } from "zustand/middleware";
 const IS_DEV_MODE = import.meta.env.DEV;
 
 /**
- * Prevent cloud autosave from overwriting a character while a cloud load
- * is still in flight.
+ * Serialize opens and defer GM updates. Player edits still autosave to the
+ * current identity and invalidate the pending download.
  */
 let cloudLoadInProgress = false;
 let gmRev = 0;
@@ -69,8 +69,21 @@ export const setGmRevision = (rev: number) => {
 let cloudUserId: string | null = null;
 
 export const setCloudUserId = (userId: string | null) => {
+  if (cloudUserId !== userId) {
+    debouncedSaveToCloud.clear();
+    retrySave = null;
+    cloudSaves = Promise.resolve(true);
+    cloudSavePending = false;
+  }
   cloudUserId = userId;
 };
+
+// Refuse a late download as soon as logout starts, even before the cookie is cleared.
+let signingOut = false;
+export const setSigningOut = (value: boolean) => {
+  signingOut = value;
+};
+export const isCloudUser = (id: string) => !signingOut && cloudUserId === id;
 
 const currentOwner = () => useCharacterOwnerStore.getState().owner;
 
@@ -97,8 +110,7 @@ export const resetCloudIdentity = () => setIdentity(null, null);
 const shouldUseLocalStorage = (): boolean => cloudUserId === null;
 
 /**
- * A v1 cloud save migrated while its load was in flight (saves are held
- * back then): written back as v7 once the load ends.
+ * Write a migrated cloud document back once the open finishes.
  */
 let migratedCloudWriteBack: {
   character: Character;
@@ -108,8 +120,6 @@ let migratedCloudWriteBack: {
 } | null = null;
 
 export const setCloudLoadInProgress = (value: boolean) => {
-  // Save the pending edit of the character being replaced first (into its own owner's account).
-  if (value) debouncedSaveToCloud.flush();
   const changed = cloudLoadInProgress !== value;
   cloudLoadInProgress = value;
   const pending = migratedCloudWriteBack;
@@ -194,6 +204,7 @@ export const forgetLastCloudCharacter = () => {
 /** Settles when every cloud save started so far has; true when the latest one succeeded. */
 let cloudSaves: Promise<boolean> = Promise.resolve(true);
 let cloudSavePending = false;
+let retrySave: (() => void) | null = null;
 
 /**
  * `owner` and `target` (the character's cloud identity) are captured when the save is queued, so a debounced
@@ -210,7 +221,7 @@ const saveToCloud = (
   const userId = cloudUserId;
   if (!userId) return;
   trackActiveCloudCharacter(character, owner, target.slug);
-  if (cloudLoadInProgress) return;
+  retrySave = null;
   if (!target.slug && !character.isCreated) return;
   const envelope = toPersistedCharacter(character);
   const withRevision = {
@@ -222,11 +233,12 @@ const saveToCloud = (
   };
   let slug = target.slug;
   const send = async (): Promise<SaveResult> => {
+    if (userId !== cloudUserId) return "failed";
     // An earlier queued save may have created it meanwhile.
     slug = target.slug;
     if (slug) return saveCharacter(slug, withRevision, owner?.id);
     const created = await createCharacter(character.name, withRevision);
-    if (created.slug) {
+    if (created.slug && userId === cloudUserId) {
       slug = target.slug = created.slug;
       if (identity === target) {
         useCharacterOwnerStore.setState({ slug });
@@ -242,7 +254,12 @@ const saveToCloud = (
   const settled = save.then((result) => result === "saved");
   cloudSaves = settled;
   void save.then((result) => {
-    if (cloudSaves === settled) cloudSavePending = false;
+    if (userId !== cloudUserId) return;
+    if (cloudSaves === settled) {
+      cloudSavePending = false;
+      if (result !== "saved" && identity === target)
+        retrySave = () => saveToCloud(character, owner, target, revision);
+    }
     if (result === "saved" && slug) {
       // The mirror belongs to the document's account (another player's, for an admin).
       writeCloudMirror(owner?.id ?? userId, slug, envelope);
@@ -288,6 +305,7 @@ const FLUSH_TIMEOUT_MS = 10_000;
  */
 export const flushCloudSaves = (): Promise<boolean> => {
   debouncedSaveToCloud.flush();
+  retrySave?.();
   return Promise.race([
     cloudSaves,
     new Promise<boolean>((resolve) =>
@@ -306,7 +324,7 @@ export const setLiveCharacterSync = (value: boolean) => {
 };
 
 export const queueCharacterSync = (character: Character) => {
-  if (!cloudUserId || cloudLoadInProgress) {
+  if (!cloudUserId) {
     return;
   }
   debouncedSaveToCloud(character, currentOwner(), identity, gmRev);

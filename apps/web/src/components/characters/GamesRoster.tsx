@@ -23,12 +23,14 @@ import {
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
+import { flushCloudSaves } from "@/store/persistence/characterSync";
 import { takeJustSignedIn, useAuthStore } from "@/store/useAuthStore";
 import { Button, Group, Stack, Text } from "@/ui";
 import { type CampaignSummary, campaignOfSlug } from "@wrpg/campaign";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { AccountBanner } from "./AccountBanner";
+import { CloudListError } from "./CloudListError";
 import classes from "./GamesRoster.module.css";
 import { GamesStageView, type StageItem } from "./GamesStage";
 import { useCharacterImport } from "./useCharacterImport";
@@ -45,6 +47,8 @@ export function GamesRoster() {
   const cloudEnabled = useAuthStore((state) => state.cloudEnabled);
   const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
   const signOut = useAuthStore((state) => state.signOut);
+  const failedFor = useCloudCharacterListStore((state) => state.failedFor);
+  const [deleting, setDeleting] = useState(false);
   const cloudChars = useCloudCharacterListStore((state) => state.characters);
   const lastFetchedUserId = useCloudCharacterListStore(
     (state) => state.lastFetchedUserId,
@@ -86,7 +90,7 @@ export function GamesRoster() {
   const others = showCurrent
     ? cloudChars.filter((meta) => meta.slug !== currentSlug)
     : cloudChars;
-  const isBusy = loadingSlug !== null;
+  const isBusy = deleting || loadingSlug !== null;
 
   const handleSelectCloud = async (meta: CharacterMeta) => {
     if (!user || isBusy) return;
@@ -128,7 +132,19 @@ export function GamesRoster() {
     slug,
     current,
   }: { slug: string | null; current: boolean }) => {
-    if (slug && user) await deleteCharacter(slug);
+    setError(null);
+    if (slug && user) {
+      setDeleting(true);
+      const deleted =
+        (!current || (await flushCloudSaves())) &&
+        (await deleteCharacter(slug));
+      setDeleting(false);
+      if (!deleted) {
+        setError("Nie udało się usunąć postaci. Spróbuj ponownie.");
+        return;
+      }
+      if (current && useCharacterOwnerStore.getState().slug !== slug) return;
+    }
     // The open character goes from this browser too, so it is not saved again.
     if (current) useCharacterStore.getState().resetCharacter();
     analytics.track("character_deleted");
@@ -217,23 +233,28 @@ export function GamesRoster() {
 
   return (
     <div className={classes.roster}>
-      <GamesStageView
-        items={stageItems}
-        focusKey={focusKey}
-        onCreate={handleNew}
-        onImport={characterImport.pick}
-        busy={isBusy}
-        isAdmin={user?.isAdmin}
-        newCampaign={
-          cloudEnabled
-            ? {
-                hint: user ? "Jako mistrz gry" : "Wymaga logowania",
-                onClick: () =>
-                  user ? setNewCampaign(true) : void signInWithGoogle(),
-              }
-            : undefined
-        }
-      />
+      {user && failedFor === user.id ? (
+        <CloudListError userId={user.id} />
+      ) : null}
+      {user && failedFor === user.id && !stageItems ? null : (
+        <GamesStageView
+          items={stageItems}
+          focusKey={focusKey}
+          onCreate={handleNew}
+          onImport={characterImport.pick}
+          busy={isBusy}
+          isAdmin={user?.isAdmin}
+          newCampaign={
+            cloudEnabled
+              ? {
+                  hint: user ? "Jako mistrz gry" : "Wymaga logowania",
+                  onClick: () =>
+                    user ? setNewCampaign(true) : void signInWithGoogle(),
+                }
+              : undefined
+          }
+        />
+      )}
 
       {cloudEnabled && !isAuthLoading ? (
         user ? (

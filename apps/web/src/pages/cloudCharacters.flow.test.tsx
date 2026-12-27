@@ -3,7 +3,7 @@
 import sali from "@/domain/save/__fixtures__/v2-saves/sali.json";
 import zhaara from "@/domain/save/__fixtures__/v2-saves/zhaara.json";
 import { mockApi, openApp } from "@/test/renderApp";
-import { screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, it } from "vitest";
 
 const saves: Record<string, unknown> = {
@@ -12,10 +12,12 @@ const saves: Record<string, unknown> = {
 };
 const MISSING = "Nie znaleziono postaci w chmurze.";
 
+let failWrite = false;
 let requests: string[] = [];
 
 beforeEach(() => {
   requests = [];
+  failWrite = false;
   mockApi((path, init) => {
     const method = init?.method ?? "GET";
     requests.push(`${method} ${path}`);
@@ -38,6 +40,8 @@ beforeEach(() => {
       );
     const slug = /^\/api\/characters\/([^/]+)$/.exec(path)?.[1];
     if (!slug) return undefined;
+    if (failWrite && method !== "GET")
+      return new Response(null, { status: 503 });
     if (method !== "GET") return new Response(null, { status: 204 });
     return Response.json(saves[slug] ?? null);
   });
@@ -79,4 +83,40 @@ it("the delete confirmation closes without deleting", async () => {
   ).not.toBeNull();
   expect(requests).toContain("GET /api/characters");
   expect(requests.filter((r) => r.startsWith("DELETE"))).toEqual([]);
+});
+
+it("keeps the session on a failed save and retries the edit before logout", async () => {
+  const user = await openApp("/");
+  await user.click(await screen.findByLabelText("sali: wybierz"));
+  await findMenu("sali");
+  const { useCharacterStore } = await import("@/store/characterStore");
+  const { useAuthStore } = await import("@/store/useAuthStore");
+  requests = [];
+  failWrite = true;
+  await act(async () => {
+    useCharacterStore.getState().updateScratchNotes("ostatnia zmiana");
+    await useAuthStore.getState().signOut();
+  });
+  expect(useAuthStore.getState().user?.id).toBe("1");
+  expect(requests).toContain("PUT /api/characters/sali");
+  expect(requests).not.toContain("POST /api/auth/logout");
+  failWrite = false;
+  requests = [];
+  await act(async () => await useAuthStore.getState().signOut());
+  expect(requests.filter((r) => !r.startsWith("GET"))).toEqual([
+    "PUT /api/characters/sali",
+    "POST /api/auth/logout",
+  ]);
+  expect(useAuthStore.getState().user).toBeNull();
+});
+
+it("keeps the active character when deletion fails", async () => {
+  const user = await openApp("/");
+  await user.click(await screen.findByLabelText("sali: wybierz"));
+  await findMenu("sali");
+  failWrite = true;
+  await user.click(await screen.findByLabelText("Usuń sali"));
+  await user.click(await screen.findByRole("button", { name: "Usuń" }));
+  await screen.findByText("Nie udało się usunąć postaci. Spróbuj ponownie.");
+  await findMenu("sali");
 });
