@@ -392,7 +392,14 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
   // A lost ability may itself grant bonuses. Resolve losses in source order
   // before following those grants, including any choices or nested abilities.
   const walk = (inactive: (id: string) => boolean) =>
-    walkGrants(entries, inputs.grantChoices, inputs.level, bought, inactive);
+    walkGrants(
+      entries,
+      inputs.grantChoices,
+      inputs.level,
+      bought,
+      inactive,
+      inputs.gearFacts?.conditions,
+    );
   const pending = (id: string) => isQuest(id) && !doneQuests.has(id);
   let walked = walk(pending);
   if (walked.grants.some(({ grant }) => grant.kind === "abilityLoss")) {
@@ -445,13 +452,15 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
     ...walked.reachedIds,
   ]);
   const plain: ScaleValues = (source, abilities) =>
-    source === "boughtAbilities" || source === "knownAbilities"
-      ? countAbilities(source, abilities)
-      : source === "level"
-        ? inputs.level
-        : source === "madness"
-          ? (inputs.madness ?? 0)
-          : undefined;
+    source === "magicalItems" || source === "clothPieces"
+      ? (inputs.gearFacts?.[source] ?? 0)
+      : source === "boughtAbilities" || source === "knownAbilities"
+        ? countAbilities(source, abilities)
+        : source === "level"
+          ? inputs.level
+          : source === "madness"
+            ? (inputs.madness ?? 0)
+            : undefined;
   const { ranks, increases } = collect(plain);
   const skills = deriveSkills({
     grants: withCustomSkillRanks(ranks, inputs.customSkillRanks ?? {}),
@@ -543,7 +552,6 @@ const deriveWith = (
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
-  const resistanceBonus = emptyBreakdown();
 
   const modifierPart = (modifier: EngineModifier) => ({
     sourceId: `modifier:${modifier.id}`,
@@ -702,6 +710,7 @@ const deriveWith = (
   const derivedStats = Object.fromEntries(
     DERIVED_STATS.map((stat) => [stat, { bonus: emptyBreakdown(), terms: [] }]),
   ) as unknown as Record<DerivedStat, DerivedStatModifiers>;
+  const resistanceBonus = derivedStats.resistance.bonus;
   const speed = emptyBreakdown();
   addParts(speed, stats.speed);
   const movementBonus = {

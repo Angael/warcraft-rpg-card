@@ -209,9 +209,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:lotr:bukanier:1:zycie_portowe",
   "pathOption:druid:mieszkaniec_moczarow:1:bagienne_zycie",
   "pathOption:szaman:bagienny_pustelnik:1:bagienne_zycie",
-  "ability:krasnoludy:pragnienie_odkryc",
-  "ability:mogu:dziedzictwo_tytanow",
-  "ability:tolvir:kraina_stworcow",
   "ability:pandareni:dusza_podroznika",
   "ability:eteryczni:cialo_z_energii",
   "ability:murloki:dlugim_marszem_zycie_jest",
@@ -225,9 +222,7 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:paladyn:obronca:7:prowadzace_swiatlo",
   "pathOption:paladyn:obronca:12:ksiega_modlitw",
   "pathOption:paladyn:rycerz_smierci:6:godzina_smierci",
-  "pathOption:lowca:wybraniec_dzikich_ostepow:6:blogoslawienstwo_bogini",
   "pathOption:lotr:przedsiebiorca:1:przyszlosciowe_umiejetnosci",
-  "pathOption:lotr:komandos:17:pelna_skutecznosc_w_walce_w_zwarciu",
   "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni",
   "pathOption:kaplan:straznik_umarlych:12:tozsamy_efekt",
   "pathOption:mnich:droga_niebian:1:niebianskie_style",
@@ -240,7 +235,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:13:twarde_prawo_ale_prawo",
   "pathOption:mag:mag_dalaranu:1:autorytet_kirin_tor",
   "pathOption:mag:mag_dalaranu:1:ksiega_zaklec",
-  "pathOption:majster:inzynieria_draenei:7:kunszt_exodaru",
   "pathOption:majster:inzynieria_draenei:12:madrosc_wygnanych",
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza",
   "ability:swiatlo:nauki_milosierdzia",
@@ -253,21 +247,16 @@ const SHEET_NUMBERS: readonly string[] = [
   "talent:szaman:25:wybraniec_wladcy_zywiolow",
   "talent:czarnoksieznik:5:grymuar",
   "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca",
-  "pathOption:wojownik:kowal_wojenny:3:mlot_kowala",
-  "pathOption:wojownik:piesniarz_bitewny:17:godna_prezencja",
   "pathOption:paladyn:smoczy_czempion:19:smocze_oltarze",
   "pathOption:lotr:zawodowiec:1:sila_strzalu",
   "pathOption:lotr:msciciel:8:pancerz_sprawiedliwosci",
-  "pathOption:mnich:droga_ostrza:11:gola_doskonalosc",
   "pathOption:mnich:droga_rownowagi:7:dobrze_wywazony_kij",
-  "ability:mistrzostwo_cieni:szpon_ciemnosci",
-  "ability:dyscyplina:podstawy_korzystania_z_rozdzek_i_kosturow",
-  "ability:cierpienie:podstawy_korzystania_z_rozdzek_i_kosturow",
-  "ability:ksiega_mocy_tajemnych:podstawy_korzystania_z_rozdzek_i_kosturow",
 ];
 
 /** Entries of the lists above that the app counts in part: what is left for the player. */
 const PARTS: Readonly<Record<string, string>> = {
+  "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca":
+    "Dodatkowa reakcja i szanse zdolności",
   "ability:smoczy_sluzebnicy:dziedzictwo_porzadku":
     "Pierwsze Szaleństwo w ciągu dnia",
   "pathOption:czarnoksieznik:nekrolita:17:pomor": "Energia po śmierci celu",
@@ -282,15 +271,12 @@ const PARTS: Readonly<Record<string, string>> = {
   "ability:murloki:dlugim_marszem_zycie_jest": "Rozmiar i Szarża Grabieżcy",
   "pathOption:wojownik:zolnierz_upadlych:19:odrzucenie_smiertelnosci":
     "Utrata bonusu rasowego",
-  "pathOption:lotr:komandos:17:pelna_skutecznosc_w_walce_w_zwarciu":
-    "Obrażenia",
   "pathOption:lotr:przedsiebiorca:1:przyszlosciowe_umiejetnosci":
     "Reputacja i Punkt Przygotowania",
   "pathOption:mag:mag_dalaranu:1:autorytet_kirin_tor":
     "Współczynnik Doświadczenia",
   "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:zlotousty":
     "PU na Księgę Paktów",
-  "pathOption:majster:inzynieria_draenei:7:kunszt_exodaru": "Obrażenia broni",
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza": "Dar tytana",
   "ability:swiatlo:nauki_milosierdzia": "Kara do obrażeń",
   "ability:ziemia:sila_z_ziemi": "STA przy jedynym Mistrzostwie",
@@ -319,8 +305,6 @@ const PARTS: Readonly<Record<string, string>> = {
   "pathOption:kaplan:straznik_umarlych:8:ryty_auchenai_ow": "Fragmenty Duszy",
   "pathOption:kaplan:opiekun_swietych_plomieni:9:przybylem_oczyscic_te_kraine":
     "Przywrócone Życie",
-  "pathOption:lowca:wybraniec_dzikich_ostepow:6:blogoslawienstwo_bogini":
-    "STA i SPT za tkaninę",
 };
 
 /** Entries that need words of their own. */
@@ -328,9 +312,6 @@ const WORDED: Readonly<Record<string, ManualEntry>> = {
   "ability:ksiega_kosmosu:wywyzszenie_konstelara": {
     part: "Obrażenia i leczenie",
     hint: "Obrażenia odejmuj od Energii. Efekt, który przywraca Życie, daje połowę tej wartości jako Energię (minimum 1). Dodaj ją na pasku.",
-  },
-  "pathOption:wojownik:gladiator:7:specjalizacja_tarcze": {
-    hint: "Karta nie liczy szansy na blok i nie wie, kiedy używasz tarczy. Do bloku dolicz 5, do Pancerza 1.",
   },
   "pathOption:wojownik:berserker:23:niepohamowany_szal": {
     hint: "Aplikacja nie podwaja Gniewu w szale. Dodaj go na pasku.",

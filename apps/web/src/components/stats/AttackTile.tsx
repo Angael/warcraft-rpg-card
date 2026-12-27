@@ -2,9 +2,10 @@ import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import { characterChargeDamage } from "@/domain/character/combatSummary";
 import {
-  type DerivedRiding,
-  RIDING_ACTIONS_LABEL,
-} from "@/domain/engine/riding";
+  type CharacterDerived,
+  sourceLabel,
+} from "@/domain/engine/characterDerived";
+import { RIDING_ACTIONS_LABEL } from "@/domain/engine/riding";
 import {
   type WeaponHitCalculation,
   calculateCriticalHitChance,
@@ -65,19 +66,29 @@ const formatMetric = (value: number): string =>
   Number.isInteger(value) ? String(value) : value.toFixed(1);
 
 /** A hit chance with the penalty for fighting on a mount at Jeździectwo (2). */
-const withRiding = (
+const withHitBonuses = (
   hit: WeaponHitCalculation,
-  riding: DerivedRiding,
+  { riding, derivedStats, modifierLabels }: CharacterDerived,
+  basicMelee = false,
 ): WeaponHitCalculation => {
-  if (!riding.mounted || !riding.actions) return hit;
-  const totalChance = hit.totalChance + riding.actions;
+  const parts = basicMelee ? derivedStats.meleeHit.bonus.parts : [];
+  const penalty = riding.mounted ? riding.actions : 0;
+  if (!penalty && !parts.length) return hit;
+  const totalChance =
+    hit.totalChance + penalty + parts.reduce((sum, p) => sum + p.amount, 0);
   return {
     ...hit,
     totalChance,
     totalChanceLabel: `${totalChance}%`,
     breakdownParts: [
       ...hit.breakdownParts,
-      { label: RIDING_ACTIONS_LABEL, value: String(riding.actions) },
+      ...(penalty
+        ? [{ label: RIDING_ACTIONS_LABEL, value: String(penalty) }]
+        : []),
+      ...parts.map((p) => ({
+        label: sourceLabel(p.sourceId, modifierLabels),
+        value: signedOrZero(p.amount),
+      })),
     ],
   };
 };
@@ -165,21 +176,22 @@ export function AttackTile() {
     "skill:mistrzostwo_broni_strzeleckiej",
   );
 
-  const meleeHit = withRiding(
+  const meleeHit = withHitBonuses(
     calculateWeaponHitCalculation("melee", ws, bs, mbbRank, mbsRank, 0),
-    derived.riding,
+    derived,
+    true,
   );
-  const chargeHit = withRiding(
+  const chargeHit = withHitBonuses(
     calculateWeaponHitCalculation("melee", ws, bs, mbbRank, mbsRank, 10),
-    derived.riding,
+    derived,
   );
-  const shotHit = withRiding(
+  const shotHit = withHitBonuses(
     calculateWeaponHitCalculation("ranged", ws, bs, mbbRank, mbsRank, 0),
-    derived.riding,
+    derived,
   );
-  const throwHit = withRiding(
+  const throwHit = withHitBonuses(
     calculateWeaponHitCalculation("thrown", ws, bs, mbbRank, mbsRank, 0),
-    derived.riding,
+    derived,
   );
 
   const improvisedHitChance = meleeHit.totalChance - 10;

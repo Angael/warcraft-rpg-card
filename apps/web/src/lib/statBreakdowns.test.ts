@@ -27,7 +27,10 @@ const expectSameNumbers = (character: Character) => {
   const derived = deriveCharacter(store.character);
   const { STR, PER } = derived.characteristics;
   const athletics = getSkillRankByKey(derived.skillRanks, "skill:atletyka");
-  const explained = statBreakdowns(store.character, derived);
+  const { blocks: _blocks, ...explained } = statBreakdowns(
+    store.character,
+    derived,
+  );
   const results = Object.fromEntries(
     Object.entries(explained).map(([key, { result }]) => [key, result]),
   );

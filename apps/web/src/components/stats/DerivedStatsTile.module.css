@@ -57,6 +57,9 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.line dd[data-modified] {
+  color: var(--tone-info);
+}
 .line dd small {
   margin-left: 3px;
   font-size: 0.75em;

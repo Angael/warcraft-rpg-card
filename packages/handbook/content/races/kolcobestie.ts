@@ -78,6 +78,7 @@ const data: RaceFile = {
       name: "Dar Agamaggana",
       page: 47,
       text: "zwiększa Odporność na Magię o 1. Kiedy istota ma poniżej 1/3 maksymalnego [[Życia|keyword:zycie]], jej szansa na sukces akcji ofensywnych rośnie o 5.",
+      grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
     },
     {
       id: "ability:kolcobestie:kolce",

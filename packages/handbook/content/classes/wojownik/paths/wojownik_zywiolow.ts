@@ -287,6 +287,26 @@ const data: PathFile = {
           text: "jeśli wszystkie elementy twojego [[Pancerza|keyword:pancerz]] są typu „Skóry”, zyskujesz 1 [[akcję reakcji|keyword:reakcja]] na turę, szansa na sukces zdolności oraz [[ataków podstawowych|keyword:atak_podstawowy]] rośnie o 5, szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o 2%, a maksymalna [[Energia|keyword:energia]] rośnie o 2.",
           classPathId: "classPath:wojownik:wojownik_zywiolow",
           level: 7,
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 5,
+              when: { gear: "allLeather" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 2,
+              when: { gear: "allLeather" },
+            },
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 2,
+              when: { gear: "allLeather" },
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:wojownik_zywiolow:7:gniew_zywiolow",

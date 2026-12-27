@@ -2,12 +2,7 @@ import { legacySaveOf } from "@/domain/save/__fixtures__/legacySave";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import { parseStoredCharacterAsync } from "../persist";
-import {
-  SAVE_V12_VERSION,
-  SAVE_VERSION,
-  type SaveV12,
-  toSave,
-} from "../saveV2";
+import { SAVE_V12_VERSION, type SaveV12, toSave } from "../saveV2";
 import { migrateV12ToV13 } from "./v12ToV13";
 
 const rider = { ...createDefaultCharacter(), name: "Jeździec" };
@@ -22,7 +17,7 @@ describe("v12 to v13", () => {
   it("adds an empty companion list and changes nothing else", () => {
     expect(migrateV12ToV13(v12)).toEqual({
       ...v12,
-      schemaVersion: SAVE_VERSION,
+      schemaVersion: 13,
       companions: [],
       riddenCompanionId: null,
     });

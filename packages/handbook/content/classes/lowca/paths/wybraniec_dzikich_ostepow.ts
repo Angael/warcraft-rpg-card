@@ -295,6 +295,34 @@ const data: PathFile = {
           text: "za każdy element [[pancerza|keyword:pancerz]] typu „tkanina” na wyposażeniu otrzymujesz +1 STA i +1 SPT. Jeśli wszystkie elementy twojego pancerza są typu „tkanina”, twoje ataki i [[strzały podstawowe|keyword:strzal_podstawowy]] zadają dodatkowo +1/15 SPT obrażeń, a na początku każdej tury regenerujesz dodatkowy 1 [[punkt Energii|keyword:energia]].",
           classPathId: "classPath:lowca:wybraniec_dzikich_ostepow",
           level: 6,
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeDamage",
+              amount: 0,
+              when: { gear: "allCloth" },
+              per: { of: "SPT", every: 15 },
+            },
+            {
+              kind: "derivedStat",
+              stat: "shotDamage",
+              amount: 0,
+              when: { gear: "allCloth" },
+              per: { of: "SPT", every: 15 },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 0,
+              per: { of: "clothPieces", every: 1 },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 0,
+              per: { of: "clothPieces", every: 1 },
+            },
+          ],
         },
         {
           id: "pathOption:lowca:wybraniec_dzikich_ostepow:6:obronca_natury",

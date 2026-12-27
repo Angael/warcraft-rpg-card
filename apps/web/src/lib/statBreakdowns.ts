@@ -4,6 +4,7 @@
  * Keep out: the numbers shown on the sheet (lib/calculations, engine); statBreakdowns.test.ts keeps both equal.
  */
 import { isWorn, wornArmorValue } from "@/domain/character/gear";
+import { inUse, shieldBlock } from "@/domain/character/gearFacts";
 import {
   type CharacterDerived,
   sourceLabel,
@@ -161,24 +162,45 @@ export const statBreakdowns = (
     amount,
   });
 
-  return {
-    armor,
-    resistance: {
-      type: "formula",
-      text: "Odporność na magię",
-      result: String(
-        character.combatStats.resistance + derived.resistanceBonus.total,
-      ),
-      terms: [
-        { label: "Baza", amount: character.combatStats.resistance },
-        ...sources(derived.resistanceBonus),
-      ].map(({ label, amount }) => ({
+  const defense = (
+    text: string,
+    label: string,
+    base: number,
+    bonus: typeof derived.resistanceBonus,
+  ): StatBreakdown => ({
+    type: "formula",
+    text,
+    result: String(base + bonus.total),
+    terms: [{ label, amount: base }, ...sources(bonus)].map(
+      ({ label, amount }) => ({
         kind: "bonus",
         sign: amount < 0 ? -1 : 1,
         label,
         value: Math.abs(amount),
-      })),
-    } satisfies StatBreakdown,
+      }),
+    ),
+  });
+  const shields = character.gear.filter(
+    (item) => item.type === "shield" && inUse(item),
+  );
+  return {
+    armor,
+    blocks: shields.map((item) => ({
+      id: item.id,
+      name: item.name,
+      breakdown: defense(
+        "Szansa na blok",
+        item.name || "Tarcza",
+        shieldBlock(item),
+        derived.derivedStats.blockChance.bonus,
+      ),
+    })),
+    resistance: defense(
+      "Odporność na magię",
+      "Baza",
+      character.combatStats.resistance,
+      derived.resistanceBonus,
+    ),
     speed: explainStat("Szybkość", [
       {
         label: "Spostrzegawczość, ranga 3",

@@ -16,6 +16,7 @@ import {
   type ArmorSlot,
   type DerivedStatGrant,
   GRANT_CHARACTERISTICS,
+  type GearCondition,
   type Grant,
   type GrantCharacteristic,
   type GrantChoiceOption,
@@ -138,6 +139,7 @@ export interface ReachedGrant {
 
 /** What a grant's `when` is judged against. */
 export interface GrantContext {
+  gear?: ReadonlySet<GearCondition>;
   level: number;
   /** Entries the character has, and bought ability ids. */
   ownedIds: ReadonlySet<string>;
@@ -147,10 +149,11 @@ export interface GrantContext {
 /** Whether a grant's `when` holds (the only implementation; the UI reads it through the walk). */
 export const grantApplies = (
   when: GrantCondition | undefined,
-  { level, ownedIds, picks }: GrantContext,
+  { level, ownedIds, picks, gear }: GrantContext,
 ): boolean =>
   !when ||
-  ((when.level === undefined || level >= when.level) &&
+  ((when.gear === undefined || gear?.has(when.gear) === true) &&
+    (when.level === undefined || level >= when.level) &&
     (when.has === undefined || ownedIds.has(when.has)) &&
     (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
     (when.notPick === undefined ||
@@ -198,6 +201,7 @@ export const walkGrants = (
   boughtIds: ReadonlySet<string> = new Set(),
   /** Pending quests and lost abilities: they are reached, but nothing of theirs counts yet. */
   inactive: (entryId: string) => boolean = () => false,
+  gear?: GrantContext["gear"],
 ): WalkResult => {
   const seen = new Set<string>();
   const usedPicks = new Set<string>();
@@ -205,7 +209,7 @@ export const walkGrants = (
     ...entries.map(({ entryId }) => entryId),
     ...boughtIds,
   ]);
-  const context: GrantContext = { level, ownedIds, picks };
+  const context: GrantContext = { level, ownedIds, picks, gear };
   const result: WalkResult = {
     grants: [],
     choices: [],

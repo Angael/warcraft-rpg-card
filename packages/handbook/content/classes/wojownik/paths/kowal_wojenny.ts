@@ -145,6 +145,20 @@ const data: PathFile = {
           text: "zwiększa szansę na trafienie [[atakiem podstawowym|keyword:atak_podstawowy]] korzystając z broni do walki wręcz o 5, jak również szansę na sukces „Parady” o 3. Wymaga korzystania z młota.",
           classPathId: "classPath:wojownik:kowal_wojenny",
           level: 3,
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 5,
+              when: { gear: "hammer" },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:parada",
+              amount: 3,
+              when: { gear: "hammer" },
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:kowal_wojenny:3:zaklety_arsenal",

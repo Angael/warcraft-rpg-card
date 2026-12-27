@@ -10,6 +10,19 @@ function VeteranFixture({ children }: { children: ReactNode }) {
     const previous = useCharacterStore.getState().character;
     const character = createDefaultCharacter();
     character.experience.level = 8;
+    character.classId = "class:wojownik";
+    character.pathId = "classPath:wojownik:gladiator";
+    character.pathOptionIds = [
+      "pathOption:wojownik:gladiator:7:specjalizacja_tarcze",
+    ];
+    character.gear = [
+      createGear({
+        name: "Pawęż",
+        type: "shield",
+        inUse: true,
+        blockChance: 15,
+      }),
+    ];
     character.characteristics.AGY.base = 20;
     character.characteristics.STA.base = 20;
     character.skills["skill:spostrzegawczosc"] = { rank: 3 };

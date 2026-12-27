@@ -143,6 +143,14 @@ const data: PathFile = {
           text: "jeśli nie korzystasz z żadnego elementu [[pancerza|keyword:pancerz]] lekkiego, otrzymujesz +10 CHA.",
           classPathId: "classPath:wojownik:piesniarz_bitewny",
           level: 17,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 10,
+              when: { gear: "noLightArmor" },
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:piesniarz_bitewny:17:piesn_potegi",

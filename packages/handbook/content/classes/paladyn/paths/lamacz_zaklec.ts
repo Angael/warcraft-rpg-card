@@ -197,6 +197,15 @@ const data: PathFile = {
           text: "jeśli używasz tarczy, twoja szansa na blok rośnie o 1+1/15 INT. Zmniejsza koszt użycia „Ochrony od Magii” o 1 [[Energii|keyword:energia]].",
           classPathId: "classPath:paladyn:lamacz_zaklec",
           level: 9,
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "blockChance",
+              amount: 1,
+              when: { gear: "shield" },
+              per: { of: "INT", every: 15 },
+            },
+          ],
         },
         {
           id: "pathOption:paladyn:lamacz_zaklec:9:strefa_kontroli",
@@ -289,6 +298,7 @@ const data: PathFile = {
           text: "Łamacz Zaklęć zyskuje na stałe 1 punkt Odporności na Magię. Kiedy cel objęty „Ochroną od Magii” otrzymuje [[obrażenia prawdziwe|keyword:prawdziwe]] od zdolności, liczą się one dla niego jako [[obrażenia przebijające|keyword:przebijajace]].",
           classPathId: "classPath:paladyn:lamacz_zaklec",
           level: 22,
+          grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
         },
         {
           id: "pathOption:paladyn:lamacz_zaklec:22:lamiaca_pieczec",

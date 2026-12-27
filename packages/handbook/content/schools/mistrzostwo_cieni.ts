@@ -68,6 +68,14 @@ const data: SchoolFile = {
           },
         ],
       ],
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 2,
+          when: { gear: "twoHandedMelee" },
+        },
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:kafar",

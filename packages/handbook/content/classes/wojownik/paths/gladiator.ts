@@ -331,6 +331,15 @@ const data: PathFile = {
           text: "jeśli korzystasz z tarczy, jej szansa na blok rośnie o 5, a twój [[Pancerz|keyword:pancerz]] o 1.",
           classPathId: "classPath:wojownik:gladiator",
           level: 7,
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "blockChance",
+              amount: 5,
+              when: { gear: "shield" },
+            },
+            { kind: "armor", amount: 1, when: { gear: "shield" } },
+          ],
         },
         {
           id: "pathOption:wojownik:gladiator:7:specjalizacja_blizniacze_ostrza",

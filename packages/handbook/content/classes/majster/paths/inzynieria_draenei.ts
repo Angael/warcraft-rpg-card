@@ -175,6 +175,7 @@ const data: PathFile = {
           text: "Majster zyskuje +1 punkt Odporności na Magię. Majster i jego sojusznicy będący w zasięgu do 3 j. od „Mechanizów: Stacji” zyskują +1 punkt Odporności na Magię.",
           classPathId: "classPath:majster:inzynieria_draenei",
           level: 7,
+          grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
         },
         {
           id: "pathOption:majster:inzynieria_draenei:7:kunszt_exodaru",
@@ -185,6 +186,7 @@ const data: PathFile = {
           classPathId: "classPath:majster:inzynieria_draenei",
           level: 7,
           grants: [
+            { kind: "derivedStat", stat: "enchantedDamage", amount: 1 },
             {
               kind: "skillChance",
               skillId: "skill:majsterkowanie",

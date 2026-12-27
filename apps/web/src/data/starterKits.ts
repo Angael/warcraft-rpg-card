@@ -9,7 +9,7 @@
  * treats the whole kit as optional.
  */
 import { inferGearType } from "@/domain/character/gear";
-import { ruleNumber, tableRow } from "@/lib/handbookRules";
+import { ruleNumber, tableRow, tableRows } from "@/lib/handbookRules";
 import type { ClassId } from "@/types/enums";
 import type { ArmorSlot, GearItem, GearType } from "@/types/schemas";
 
@@ -117,13 +117,35 @@ const armor = (
   return {
     ...item(name, 1, material, weight, "armor"),
     slot,
+    armorKind:
+      material === "tkanina"
+        ? "cloth"
+        : material === "skóra"
+          ? "leather"
+          : "light",
     armorValue,
   };
 };
 
 const twoHandedSword = tableWeapon("twoHanded", "Miecz dwuręczny");
 const oneHandedAxe = tableWeapon("oneHanded", "Topór jednoręczny");
-const shield = weapon("Tarcza", "shield", "", 0.4, 1, "15% na Blok");
+const shieldRow = tableRows("table:tarcze_3").find(([name]) =>
+  name?.startsWith("Tarcza ("),
+);
+if (!shieldRow) throw new Error("Missing starter shield");
+const shieldChance = ruleNumber(shieldRow[0]);
+const shield = {
+  ...weapon(
+    "Tarcza",
+    "shield",
+    "",
+    ruleNumber(shieldRow[2]),
+    1,
+    `${shieldChance}% na Blok`,
+    "",
+  ),
+  blockChance: shieldChance,
+};
 const staff = tableWeapon("twoHanded", "Kostur", { notes: "+5 UM" });
 const chainmail = armor("Kolczuga", "Tułów", "lekki pancerz");
 const rope = item("Lina (20 metrów)", 1, "", 1);

@@ -93,7 +93,11 @@ function StatsView({
       </Section>
       {gear.length ? (
         <Section title="Uzbrojenie">
-          <WeaponRack gear={gear} values={formulaValuesOf(character)} />
+          <WeaponRack
+            character={character}
+            gear={gear}
+            values={formulaValuesOf(character)}
+          />
         </Section>
       ) : null}
     </Stack>

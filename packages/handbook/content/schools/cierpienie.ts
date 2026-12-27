@@ -55,6 +55,20 @@ const data: SchoolFile = {
       text: "Umożliwia postaci prawidłowe korzystanie z różdżek. Używanie Kostura zwiększa szansę na sukces „Uniku” i „Parady” o 5.",
       activation: "pasywna",
       circle: 1,
+      grants: [
+        {
+          kind: "skillChance",
+          skillId: "skill:parada",
+          amount: 5,
+          when: { gear: "staff" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:unik",
+          amount: 5,
+          when: { gear: "staff" },
+        },
+      ],
     },
     {
       id: "ability:cierpienie:agonia",

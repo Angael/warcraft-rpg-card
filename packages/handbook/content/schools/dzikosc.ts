@@ -395,6 +395,7 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 3,
+      grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
     },
     {
       id: "ability:dzikosc:mocarne_uderzenie",

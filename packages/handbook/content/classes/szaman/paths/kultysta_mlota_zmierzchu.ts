@@ -62,6 +62,12 @@ const data: PathFile = {
           level: 14,
           grants: [
             {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 0,
+              per: { of: "CHA", every: 40, max: 1 },
+            },
+            {
               kind: "characteristic",
               stat: "CHA",
               amount: 0,
@@ -173,6 +179,12 @@ const data: PathFile = {
           classPathId: "classPath:szaman:kultysta_mlota_zmierzchu",
           level: 4,
           grants: [
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 0,
+              per: { of: "madness", every: 80, max: 1 },
+            },
             {
               kind: "resourceMax",
               resource: "health",

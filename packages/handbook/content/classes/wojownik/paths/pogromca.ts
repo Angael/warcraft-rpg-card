@@ -253,6 +253,7 @@ const data: PathFile = {
           text: "zwiększa [[Odporność na Magię|keyword:odpornosc_na_magie]] o 2. Zwiększa [[Kondycję|keyword:kondycja]] o 3.",
           classPathId: "classPath:wojownik:pogromca",
           level: 10,
+          grants: [{ kind: "derivedStat", stat: "resistance", amount: 2 }],
         },
         {
           id: "pathOption:wojownik:pogromca:10:furia_mysliwego_specjalizacja_furia",

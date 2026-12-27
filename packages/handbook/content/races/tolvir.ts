@@ -68,6 +68,20 @@ const data: RaceFile = {
       name: "Kraina Stwórców",
       page: 39,
       text: "za każdy przedmiot magiczny, z którego w danej chwili korzysta Tol’vir, jego Duch (SPT) i Zręczność (AGY) wzrastają o 1.",
+      grants: [
+        {
+          kind: "characteristic",
+          stat: "SPT",
+          amount: 0,
+          per: { of: "magicalItems", every: 1 },
+        },
+        {
+          kind: "characteristic",
+          stat: "AGY",
+          amount: 0,
+          per: { of: "magicalItems", every: 1 },
+        },
+      ],
     },
     {
       id: "ability:tolvir:tytaniczni_straznicy",

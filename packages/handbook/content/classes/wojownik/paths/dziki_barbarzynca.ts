@@ -1,4 +1,5 @@
 import type { PathFile } from "../../../../src/content.ts";
+import { bareChestGrants } from "../../../../src/gearGrants.ts";
 
 const data: PathFile = {
   path: {
@@ -275,6 +276,7 @@ const data: PathFile = {
           text: "jeśli nie nosisz elementu ekwipunku na tułowiu, otrzymujesz 1 [[Pancerza|keyword:pancerz]] oraz 2+1/5 Poziomu do wszystkich Cech.",
           classPathId: "classPath:wojownik:dziki_barbarzynca",
           level: 12,
+          grants: bareChestGrants(1),
         },
         {
           id: "pathOption:wojownik:dziki_barbarzynca:12:bestialska_sila",

@@ -49,6 +49,20 @@ const data: RaceFile = {
       name: "Pragnienie odkryć",
       page: 22,
       text: "za każdy przedmiot magiczny, z którego w danej chwili korzysta Krasnolud, jego Duch (SPT) i Żywotność (STA) wzrastają o 1.",
+      grants: [
+        {
+          kind: "characteristic",
+          stat: "SPT",
+          amount: 0,
+          per: { of: "magicalItems", every: 1 },
+        },
+        {
+          kind: "characteristic",
+          stat: "STA",
+          amount: 0,
+          per: { of: "magicalItems", every: 1 },
+        },
+      ],
     },
     {
       id: "ability:krasnoludy:mocarna_glowa",
