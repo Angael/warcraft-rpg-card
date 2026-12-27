@@ -18,6 +18,8 @@ import {
   MAX_NOTE_TITLE,
   MAX_VIDEO_BYTES,
   applyNoteEdit,
+  canReadHandout,
+  characterParticipantId,
   copiesOf,
   fileTypeOf,
   insertNote,
@@ -75,6 +77,7 @@ export function addCampaignNotesRoutes(
     open: (c: Context<CampaignEnv>) => {
       campaign: CampaignRow;
       isGm: boolean;
+      owned: string[];
     } | null;
     changed: (id: string, forWhom: "all" | "gm") => void;
   },
@@ -98,7 +101,7 @@ export function addCampaignNotesRoutes(
         ? { version, notes, usedBytes: usedBytesOf(notes) }
         : {
             version: shared_version,
-            notes: notesForPlayers(notes),
+            notes: notesForPlayers(notes, open.owned),
           }) satisfies CampaignNotes,
     );
   });
@@ -115,6 +118,15 @@ export function addCampaignNotesRoutes(
     if (!edit) return c.json({ error: "bad edit" }, 400);
     const { id } = open.campaign;
     const notes = db.notes(id);
+    if (
+      edit.type === "deliver" &&
+      !db
+        .campaignMembers(id)
+        .some(
+          (m) => characterParticipantId(m.user_id, m.slug) === edit.recipient,
+        )
+    )
+      return notFound(c);
     if (edit.type === "add" && notes.length >= MAX_NOTES) return tooMany(c);
 
     // A copy of files is a copy on disk too, and it takes space.
@@ -287,7 +299,8 @@ export function addCampaignNotesRoutes(
     const note = db
       .notes(id)
       .find((other) => other.id === c.req.param("noteId"));
-    if (!note?.file || (!open.isGm && !note.sharedAt)) return notFound(c);
+    if (!note?.file || (!open.isGm && !canReadHandout(note, open.owned)))
+      return notFound(c);
     const thumb = Bun.file(files.path(id, note.id, "thumb"));
     // A picture without a small version is its own.
     const isThumb = variant === "thumb" && (await thumb.exists());
@@ -300,8 +313,8 @@ export function addCampaignNotesRoutes(
           ) ?? "application/octet-stream")
         : note.file.type,
       "X-Content-Type-Options": "nosniff",
-      // The bytes under an id never change. Private: only this browser keeps them, not a proxy.
-      "Cache-Control": "private, max-age=604800, immutable",
+      // The recipient may change, including between accounts using one browser.
+      "Cache-Control": "private, no-store",
       "Accept-Ranges": "bytes",
     };
     // Videos are wound by asking for a part of the file.

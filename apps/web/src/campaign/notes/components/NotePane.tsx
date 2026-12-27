@@ -16,6 +16,7 @@ import {
   useZoom,
 } from "@/ui";
 import {
+  type CampaignCharacter,
   type CampaignNote,
   MAX_NOTE_TITLE,
   type NoteMap,
@@ -32,6 +33,7 @@ import {
   FilePlus2,
   Image as ImageIcon,
   ImagePlus,
+  Mail,
   MoreHorizontal,
   PenLine,
   Trash2,
@@ -87,12 +89,21 @@ export function ShareButton({
 }
 
 /** The rarer actions of the open item. */
+type Delivery = {
+  recipients: readonly Pick<
+    CampaignCharacter,
+    "participantId" | "name" | "ownerName"
+  >[];
+  onDeliver: (recipient: string) => void;
+};
 function NoteMenu({
+  delivery,
   drawing,
   onDrawing,
   onDuplicate,
   onRemove,
 }: {
+  delivery?: Delivery;
   /** A shared picture with a drawing: whether the players get it. */
   drawing?: { isShown: boolean };
   onDrawing: (shown: boolean) => void;
@@ -122,6 +133,15 @@ function NoteMenu({
           {drawing.isShown ? "Pokazuj bez rysunków" : "Pokazuj z rysunkami"}
         </MenuItem>
       ) : null}
+      {delivery?.recipients.map(({ participantId, name, ownerName }) => (
+        <MenuItem
+          key={participantId}
+          leftSection={<Mail size={15} />}
+          onSelect={() => delivery.onDeliver(participantId)}
+        >
+          Tylko {name} ({ownerName})
+        </MenuItem>
+      ))}
       <MenuItem leftSection={<Copy size={16} />} onSelect={onDuplicate}>
         Duplikuj
       </MenuItem>
@@ -197,6 +217,8 @@ function Picture({
 }
 
 export function NotePane({
+  recipients,
+  onDeliver,
   campaignId,
   notes,
   note,
@@ -227,7 +249,7 @@ export function NotePane({
   onAddNote: () => void;
   onAddFiles: () => void;
   onDuplicate: () => void;
-}) {
+} & Delivery) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const isShared = note.sharedAt !== null;
   const above = pathOf(notes, note);
@@ -313,7 +335,20 @@ export function NotePane({
 
       {/* After the content, so Tab goes from the title straight into the text; the grid shows it beside the title. */}
       <div className={s.actions}>
-        {isFolder ? null : (
+        {note.recipient ? (
+          <Button
+            size="compact-md"
+            variant="light"
+            leftSection={<Mail size={15} />}
+            aria-label="Cofnij prywatne udostępnienie"
+            onClick={() => onShare(note, false)}
+          >
+            Tylko{" "}
+            {recipients.find((c) => c.participantId === note.recipient)?.name ??
+              "wybrany gracz"}{" "}
+            · Cofnij
+          </Button>
+        ) : isFolder ? null : (
           <ShareButton
             isShared={isShared}
             hasDrawing={Boolean(note.drawing?.length)}
@@ -321,6 +356,9 @@ export function NotePane({
           />
         )}
         <NoteMenu
+          delivery={
+            !isShared && !isFolder ? { recipients, onDeliver } : undefined
+          }
           drawing={
             isShared && note.drawing?.length
               ? { isShown: !note.drawingHidden }

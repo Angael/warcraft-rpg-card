@@ -25,7 +25,7 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { type CampaignNote, notesForPlayers } from "@wrpg/campaign";
+import { type CampaignNote, sharedNotes } from "@wrpg/campaign";
 import { Eye, EyeOff, Plus } from "lucide-react";
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -158,7 +158,7 @@ export function TableBoard({
       : notes;
   // The GM's own notes, in the order the players get them. The one in the hand stays in its own zone too, out of the
   // layout: a finger holds its element.
-  const onTable = notesForPlayers(from === "on" ? notes : laid).flatMap(
+  const onTable = sharedNotes(from === "on" ? notes : laid).flatMap(
     ({ id }) => byId.get(id) ?? [],
   );
   const under = underTheTable(from === "under" ? notes : laid);

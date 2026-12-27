@@ -62,6 +62,8 @@ export interface CampaignNote {
   text: string;
   /** When the players got it; null = only the GM sees it. */
   sharedAt: string | null;
+  /** A handout for the owner of this campaign character only. Never sent to players. */
+  recipient?: string;
   /** Of a picture or a file. */
   file?: NoteFile;
   /** Pictures only: it is a map. */
@@ -91,6 +93,7 @@ export type NoteEdit =
   | { type: "update"; id: string; title?: string; text?: string }
   | ({ type: "place"; id: string } & NotePlace)
   /** `drawing` (pictures): shown with the drawing or without it; left out = as it was. */
+  | { type: "deliver"; id: string; recipient: string }
   | { type: "share"; id: string; shared: boolean; drawing?: boolean }
   /** Pictures only; null = not a map any more. */
   | { type: "map"; id: string; map: NoteMap | null }
@@ -182,6 +185,11 @@ export const parseNoteEdit = (
       return isPlaceId(parentId) && isPlaceId(beforeId)
         ? { type, id, parentId, beforeId }
         : null;
+    case "deliver":
+      return typeof input.recipient === "string" &&
+        input.recipient.startsWith("character:")
+        ? { type, id, recipient: input.recipient }
+        : null;
     case "share":
       return typeof shared === "boolean" &&
         (drawing === undefined || typeof drawing === "boolean")
@@ -267,6 +275,9 @@ export const applyNoteEdit = (
         ? notes
         : replace({ ...note, title, text });
     }
+    case "deliver":
+      if (note.kind === "folder" || note.sharedAt !== null) return notes;
+      return replace({ ...note, sharedAt: now, recipient: edit.recipient });
     case "share": {
       // A folder has nothing of its own to show.
       if (note.kind === "folder") return notes;
@@ -279,7 +290,7 @@ export const applyNoteEdit = (
         hidden === (note.drawingHidden ?? false)
       )
         return notes;
-      const { drawingHidden: _, ...rest } = note;
+      const { drawingHidden: _, recipient, ...rest } = note;
       return replace({
         ...rest,
         sharedAt:
@@ -288,6 +299,7 @@ export const applyNoteEdit = (
             : edit.shared
               ? now
               : null,
+        ...(edit.shared && recipient ? { recipient } : {}),
         ...(hidden ? { drawingHidden: true } : {}),
       });
     }
@@ -354,7 +366,7 @@ export const copiesOf = (
     return null;
   return notes
     .filter((note) => branch.has(note.id))
-    .map((note) => ({
+    .map(({ recipient: _, ...note }) => ({
       ...note,
       id: ids[note.id] as string,
       parentId:
@@ -394,18 +406,28 @@ export const duplicateIds = (
     [...branchIds(notes, id)].map((old) => [old, newNoteId()]),
   );
 
-/** What the GM shows, the newest first. Where it lies in the GM's notes is not the players' business. */
-export const notesForPlayers = (
-  notes: readonly CampaignNote[],
-): CampaignNote[] =>
+/** Same access check for the list, original, thumbnail and byte ranges. */
+export const canReadHandout = (note: CampaignNote, owned: readonly string[]) =>
+  note.sharedAt !== null &&
+  (note.recipient === undefined || owned.includes(note.recipient));
+
+export const sharedNotes = (notes: readonly CampaignNote[]) =>
   notes
     .filter((note) => note.sharedAt !== null)
-    .map(({ drawing, drawingHidden, ...note }) => ({
+    .sort((a, b) => (b.sharedAt ?? "").localeCompare(a.sharedAt ?? ""));
+
+/** The general player preview has no private recipients. */
+export const notesForPlayers = (
+  notes: readonly CampaignNote[],
+  owned: readonly string[] = [],
+): CampaignNote[] =>
+  sharedNotes(notes)
+    .filter((note) => canReadHandout(note, owned))
+    .map(({ drawing, drawingHidden, recipient: _, ...note }) => ({
       ...note,
       parentId: null,
       ...(drawing && !drawingHidden ? { drawing } : {}),
-    }))
-    .sort((a, b) => (b.sharedAt ?? "").localeCompare(a.sharedAt ?? ""));
+    }));
 
 const startsWith = (bytes: Uint8Array, text: string, at = 0) =>
   [...text].every((char, i) => bytes[at + i] === char.charCodeAt(0));

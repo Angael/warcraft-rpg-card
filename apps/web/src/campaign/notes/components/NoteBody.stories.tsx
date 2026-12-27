@@ -6,7 +6,7 @@ const SAMPLE = `## Port w Kul Tiras
 Strażnicy biorą **łapówki**, ale ~~nie wszyscy~~ tylko nocna zmiana.
 
 > [!warning] Pułapka
-> Podłoga w magazynie się zapada.
+> Podłoga w magazynie się zapada. Sprawdź [[Pancerz|keyword:pancerz]].
 
 - [x] Spotkanie z kapitanem
 - [ ] Przemyt skrzyń

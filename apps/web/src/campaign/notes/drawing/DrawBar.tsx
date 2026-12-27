@@ -9,6 +9,7 @@ import { DRAW_TONES, type DrawTone, type NoteMap } from "@wrpg/campaign";
 import {
   BrushCleaning,
   LineSquiggle,
+  MapPin,
   MousePointer2,
   MoveUpRight,
   PenLine,
@@ -31,6 +32,7 @@ const TOOLS: {
   { tool: "pen", label: "Pióro", icon: <LineSquiggle size={18} /> },
   { tool: "arrow", label: "Strzałka", icon: <MoveUpRight size={18} /> },
   { tool: "line", label: "Linia", icon: <Slash size={17} /> },
+  { tool: "pin", label: "Wskaż miejsce", icon: <MapPin size={17} /> },
   { tool: "text", label: "Napis", icon: <Type size={17} /> },
   {
     tool: "select",

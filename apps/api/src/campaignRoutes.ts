@@ -239,9 +239,8 @@ export function addCampaignRoutes(
     const campaign = db.campaign(c.req.param("id") ?? "");
     if (!campaign) return null;
     const isGm = campaign.gm_user_id === userId;
-    return isGm || ownIds(campaign.id, userId).length
-      ? { campaign, isGm }
-      : null;
+    const owned = isGm ? [] : ownIds(campaign.id, userId);
+    return isGm || owned.length ? { campaign, isGm, owned } : null;
   };
 
   const view = (campaign: CampaignRow, userId: number): CampaignView => {
