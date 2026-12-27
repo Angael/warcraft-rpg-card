@@ -272,6 +272,7 @@ export interface AbilitySchoolEntry extends HandbookEntryBase {
 }
 
 export interface AbilityEntry extends HandbookEntryBase {
+  puDiscount?: { boughtId: EntryId; amount: number };
   kind: "ability";
   /** Existing save key for the perk unlocked by completing a Herbalizm quest. */
   alchemyPerkId?: `alchemy:perk:${string}`;

@@ -309,6 +309,17 @@ for (const { chunk, e } of allEntries) {
         errors.push(`${at}: mechanicsCurated ${msg}`);
   } else if ("mechanics" in e || "mechanicsCurated" in e)
     errors.push(`${at}: mechanics only on ability/talent/pathOption`);
+  if (e.kind === "ability" && e.puDiscount) {
+    const { boughtId, amount } = e.puDiscount;
+    if (
+      byId.get(boughtId)?.kind !== "ability" ||
+      boughtId === e.id ||
+      !Number.isInteger(amount) ||
+      amount <= 0 ||
+      !e.requirements?.some((note) => note.includes(`o ${amount} PU`))
+    )
+      errors.push(`${at}: invalid puDiscount or missing discount note`);
+  }
   const requirementRules = e.requirements?.map((text) =>
     parseRequirement(text, { entry: e, entriesById: byId }),
   );

@@ -3,6 +3,7 @@
  * an unlock for some classes), purchase warnings and affordable prices.
  */
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import {
@@ -174,3 +175,31 @@ describe("ability book", () => {
     }
   });
 });
+
+it.each([
+  ["ksiega_ognia:ogniste_pociski", "tajemne_pociski", 1],
+  ["ksiega_mrozu:lodowe_pociski", "tajemne_pociski", 0],
+  ["ksiega_kosmosu:supernowa", "tajemna_eksplozja", 2],
+] as const)(
+  "prices %s consistently before and after purchase",
+  (name, required, price) => {
+    const sheet = createDefaultCharacter();
+    const id = `ability:${name}`;
+    const prerequisite = {
+      abilityId: `ability:ksiega_mocy_tajemnych:${required}`,
+      bought: true,
+    };
+    sheet.abilities.abilities = [prerequisite];
+    expect(
+      offer(buildAbilityBook(abilityBookInputOf(sheet), "all"), id),
+    ).toMatchObject({ price, generalPrice: price });
+    const purchase = { abilityId: id, bought: true };
+    const paid = (abilities: typeof sheet.abilities.abilities) =>
+      calculateComputedPUSpending({
+        ...sheet,
+        abilities: { ...sheet.abilities, abilities },
+      }).details.abilities.find((item) => item.abilityId === id)?.paidCost;
+    expect(paid([purchase, prerequisite])).toBe(price);
+    expect(paid([purchase])).toBe(price + 1);
+  },
+);

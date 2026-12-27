@@ -475,6 +475,10 @@ const data: SchoolFile = {
     },
     {
       id: "ability:ksiega_mrozu:lodowe_pociski",
+      puDiscount: {
+        boughtId: "ability:ksiega_mocy_tajemnych:tajemne_pociski",
+        amount: 1,
+      },
       kind: "ability",
       name: "Lodowe pociski",
       page: 378,

@@ -60,7 +60,7 @@ export const buildAbilityItems = (
   };
 
   const stored = abilities.map((stored, index): AbilityListItem => {
-    const resolved = resolveAbility(stored);
+    const resolved = resolveAbility(stored, derived);
     const engine = stored.abilityId
       ? derived.abilities[stored.abilityId]
       : undefined;

@@ -26,6 +26,7 @@ export interface AbilityTextEntry {
   requirementRules?: (RequirementRule[] | null)[];
   requirements?: string[];
   puCost?: number;
+  puDiscount?: AbilityEntry["puDiscount"];
   circle?: number;
   parentId?: string;
   quest?: { task: string; reward: string };

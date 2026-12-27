@@ -14,6 +14,7 @@ import {
   allSchoolIds,
   handbookAbility,
   handbookSchool,
+  purchasePrice,
   schoolAbilities,
 } from "@/domain/abilities/handbookAbilities";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
@@ -127,7 +128,8 @@ export const abilityBookInputOf = (
     const ability = handbookAbility(owned.handbookId);
     if (!ability?.schoolId) continue;
     boughtPuBySchool[ability.schoolId] =
-      (boughtPuBySchool[ability.schoolId] ?? 0) + ability.puCost;
+      (boughtPuBySchool[ability.schoolId] ?? 0) +
+      purchasePrice(ability, derived);
   }
 
   return {
@@ -159,7 +161,7 @@ export const buildAbilityBook = (
     const circles = new Map<number, BookOffer[]>();
     for (const ability of schoolAbilities(schoolId)) {
       const circle = ability.circle ?? 0;
-      const price = ability.puCost;
+      const price = purchasePrice(ability, input.derived);
       const generalPrice = input.generalCostOf(ability);
       const unmet = unmetRequirements(ability, input).map(({ text }) => ({
         text,

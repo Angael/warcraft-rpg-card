@@ -104,6 +104,7 @@ const ABILITY_KEYS = [
   "requirements",
   "requirementRules",
   "puCost",
+  "puDiscount",
   "circle",
   "parentId",
   "quest",
