@@ -146,6 +146,9 @@ export const openQuestions = (
   ...ownedRules(facts, "turn").filter(({ id }) => subject.renewal?.owed?.[id]),
 ];
 
+const holdingEnergy = (subject: Subject) =>
+  subject.renewal?.timers?.some((timer) => timer.kind === "hold") ?? false;
+
 /** Everything certain that the character regains at the start or the end of its turn. */
 export const turnLines = (
   at: "start" | "end",
@@ -153,9 +156,9 @@ export const turnLines = (
   facts: RenewalFacts,
 ): RenewalLine[] => {
   const { current } = facts;
-  const isHeld = ownedRules(facts, "turn").some(
-    ({ holdsNatural }) => holdsNatural,
-  );
+  const isHeld =
+    holdingEnergy(subject) ||
+    ownedRules(facts, "turn").some(({ holdsNatural }) => holdsNatural);
   const base: RenewalLine[] =
     at === "start"
       ? naturalLines(facts).filter(
@@ -309,7 +312,22 @@ export const turnStartStep = (
   ])
     if (rule.missing) used[rule.id] = (used[rule.id] ?? 0) + 1;
 
-  const { gained: _gained, owed, ...rest } = renewal;
+  const {
+    gained: _gained,
+    owed,
+    timers = [],
+    ready: _ready,
+    ...rest
+  } = renewal;
+  const next = timers.flatMap((t) =>
+    t.turns === null ? [t] : t.turns > 1 ? [{ ...t, turns: t.turns - 1 }] : [],
+  );
+  const ready = timers
+    .filter((t) => t.kind === "cooldown" && t.turns === 1)
+    .map((t) => t.abilityId);
+  const questions = turnQuestions("start", facts, values).filter(
+    (rule) => !rule.holdsNatural || !holdingEnergy(subject),
+  );
   const gained = gainsOf(values, facts);
   return {
     values,
@@ -317,7 +335,9 @@ export const turnStartStep = (
       ...rest,
       round,
       ...(Object.keys(used).length ? { used } : {}),
-      ...owing([...waiting, ...turnQuestions("start", facts, values)], owed),
+      ...(next.length ? { timers: next } : {}),
+      ...(ready.length ? { ready } : {}),
+      ...owing([...waiting, ...questions], owed),
       ...(gained ? { gained } : {}),
     },
   };

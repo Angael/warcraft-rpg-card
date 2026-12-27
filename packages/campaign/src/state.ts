@@ -31,7 +31,16 @@ export interface CampaignStatus {
   keywordId?: string;
 }
 
+/** A player-set reminder. A null hold lasts until dismissed or combat ends. */
+export interface TurnTimer {
+  kind: "cooldown" | "hold";
+  abilityId: string;
+  turns: number | null;
+}
 export interface RenewalState {
+  timers?: TurnTimer[];
+  /** Cooldowns that elapsed at this turn start. */
+  ready?: string[];
   /** Answers to the day's questions, by rule id. Kept until the next day. */
   answers?: Record<string, boolean>;
   /** This fight: the opening resources were given. */

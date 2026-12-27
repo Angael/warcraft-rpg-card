@@ -503,3 +503,46 @@ it("does not heal or ask for an inactive stance on a current sheet", () => {
   expect(fight.pools().health).toBe(1);
   expect(fight.ask()).toBeUndefined();
 });
+
+it("offers only owned holds and uses the effective turn cooldown", async () => {
+  const { ENERGY_HOLDS, parseAction, holdTurns } = await import(
+    "@wrpg/campaign"
+  );
+  const { HANDBOOK_ENTRIES } = await import("@wrpg/handbook");
+  const { reminderOptions } = await import("./TurnReminders");
+  const { deriveCharacter } = await import("@/domain/engine/characterDerived");
+  for (const [abilityId] of ENERGY_HOLDS) {
+    const entry = HANDBOOK_ENTRIES.find((e) => e.id === abilityId);
+    if (entry?.kind !== "ability") throw Error(abilityId);
+    expect([entry.text, entry.fields?.Koszt].join(" "), abilityId).toMatch(
+      /regenerac/i,
+    );
+    expect(
+      parseAction({
+        type: "setTurnTimer",
+        participantId: "a",
+        timer: { kind: "hold", abilityId, turns: holdTurns(abilityId) },
+      }),
+    ).toBeTruthy();
+  }
+  const abilities = [
+    "ability:powietrze:furia_burzy",
+    "ability:taureni_taureni_wysokogorscy:duch_eche_ro",
+  ];
+  const options = reminderOptions(
+    deriveCharacter(characterOf({ class: "szaman", level: 10, abilities })),
+  );
+  expect(options).toContainEqual({
+    abilityId: abilities[0],
+    kind: "hold",
+    turns: 3,
+  });
+  expect(options).toContainEqual({
+    abilityId: abilities[1],
+    kind: "cooldown",
+    turns: 4,
+  });
+  expect(options.some((t) => t.abilityId === "ability:cien:siec_mysli")).toBe(
+    false,
+  );
+});

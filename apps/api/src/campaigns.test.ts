@@ -1017,3 +1017,36 @@ test.each(ASKED_OF_OTHERS.map(([...row]) => row))(
     expect(character.resources).toMatchObject(after);
   },
 );
+
+test("the owner can pause only natural energy for three turn starts without paying for an action", async () => {
+  const { gm, ala, olek, sali, dalinar, id } = await table();
+  await ala.save(
+    "sali",
+    { resources: { health: 9, energy: 2 } },
+    { limits: ENERGY_LIMITS },
+  );
+  const energy = async () =>
+    (
+      (await (
+        await ala.request("characters/sali")
+      ).json()) as ResourceSaveResponse
+    ).character.resources.energy;
+  await gm.act(id, { type: "startCombat" });
+  const action = {
+    type: "setTurnTimer",
+    participantId: sali,
+    timer: {
+      kind: "hold",
+      abilityId: "ability:powietrze:furia_burzy",
+      turns: 3,
+    },
+  } as const;
+  expect((await olek.act(id, action)).status).toBe(403);
+  expect((await ala.act(id, action)).status).toBe(200);
+  expect(await energy()).toBe(3);
+  for (let round = 1; round <= 4; round++) {
+    await gm.act(id, { type: "endTurn", activeId: sali, round });
+    await gm.act(id, { type: "endTurn", activeId: dalinar, round });
+    expect(await energy()).toBe(round <= 3 ? 3 : 4);
+  }
+});

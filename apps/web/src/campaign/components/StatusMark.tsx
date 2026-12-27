@@ -1,3 +1,5 @@
+import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
+import type { CampaignStatus } from "@wrpg/campaign";
 /**
  * Why: one status on a participant, the same everywhere: a small plate in its colour with the name and the turns
  * gone, like a buff under a unit frame. Hover, focus or tap explains it with the GM's note and the handbook rule, so
@@ -5,9 +7,7 @@
  * Use in: ParticipantRow, FightPanel and the sidebar. `editor` (GM) wraps the mark's button in its editor
  * (StatusPopover). `StatusName` is the bare name in its colour, for lists of statuses to pick from.
  */
-import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
-import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
-import type { CampaignStatus } from "@wrpg/campaign";
+import { ABILITY_TEXT_INDEX } from "@wrpg/handbook";
 import {
   type CSSProperties,
   type ReactElement,
@@ -33,7 +33,7 @@ export function StatusName({
 }
 
 export function StanceMark({ id }: { id?: string }) {
-  const name = id && handbookNameOf(id);
+  const name = id && ABILITY_TEXT_INDEX.abilities[id]?.name;
   return name ? (
     <span className={s.mark} style={toneStyle("info")}>
       {name}

@@ -4,6 +4,10 @@ import {
   renewalPoolProps,
 } from "@/campaign/renewal/RenewalMarks";
 import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
+import {
+  TurnReminders,
+  reminderOptions,
+} from "@/campaign/renewal/TurnReminders";
 import { passTimeOnSheet } from "@/campaign/renewal/localTime";
 import type { Pool } from "@/campaign/renewal/renewal";
 import { useOwnRenewal } from "@/campaign/renewal/useOwnRenewal";
@@ -242,7 +246,8 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   );
 
   const [isEditOpen, setIsEditOpen] = useState(false);
-  const { participant, state } = useOwnRenewal();
+  const own = useOwnRenewal();
+  const { participant, state } = own;
   const { added, onManual } = useAlreadyAdded(state, participant);
 
   const deathThreshold = Math.floor(10 + health.max / 2);
@@ -307,6 +312,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             Reset
           </Button>
         </Group>
+        {participant ? (
+          <TurnReminders own={own} options={reminderOptions(derived)} />
+        ) : null}
 
         {hasHealth({ health }) ? (
           <SidebarResourceSlider
