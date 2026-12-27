@@ -4,23 +4,31 @@
  * player's account (the shell shows OwnerBanner meanwhile).
  * "Eksportuj wszystkie" downloads all stored saves as one JSON file, for checking them outside the app;
  * "Importuj" reads such a file back and lets the admin pick what to put on the server (AdminImportDialog).
+ * Any character can be deleted from its card, after a confirmation.
  * Use in: App route `/admin` (only admins, `isAdmin` from /api/auth/me; the API enforces it too).
  * Keep out: save routing (persistence/characterSync) and HTTP details (cloudCharacterRepository).
  */
+import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
 import { CharacterCard } from "@/components/characters/CharacterCard";
 import {
   downloadJson,
   readTextFile,
 } from "@/components/characters/characterFile";
-import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
+import {
+  ownerLabel,
+  useCharacterOwnerStore,
+} from "@/store/characterOwnerStore";
+import { useCharacterStore } from "@/store/characterStore";
 import {
   type AdminCharacterMeta,
+  deleteCharacterAsAdmin,
   fetchAllCharactersAsAdmin,
   fetchCharactersExportAsAdmin,
   fetchCharactersForUser,
   importCharactersAsAdmin,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
+import { flushCloudSaves } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import { Badge, Button, EmberwakeLoader, EmptyState, Group, Text } from "@/ui";
 import { Download, ShieldCheck, Upload, Users } from "lucide-react";
@@ -49,6 +57,7 @@ export function AdminPage() {
     fileName: string;
     entries: ImportEntry[];
   } | null>(null);
+  const [toDelete, setToDelete] = useState<AdminCharacterMeta | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
 
   const reload = () =>
@@ -79,6 +88,9 @@ export function AdminPage() {
     );
   }, [chars]);
 
+  const isOpenCharacter = (meta: AdminCharacterMeta) =>
+    (openOwner?.id ?? user?.id) === meta.owner.id && openSlug === meta.slug;
+
   if (isAuthLoading) return <EmberwakeLoader label="Wczytywanie…" />;
   if (!user?.isAdmin) return <Navigate to="/" replace />;
 
@@ -99,6 +111,26 @@ export function AdminPage() {
     else if (result.status === "invalid")
       setError(result.error || "Nie udało się wczytać postaci.");
     else setError("Nie udało się wczytać postaci. Sprawdź połączenie.");
+  };
+
+  const remove = async (meta: AdminCharacterMeta) => {
+    const isOpen = isOpenCharacter(meta);
+    setError(null);
+    setLoadingKey(`${meta.owner.id}/${meta.slug}`);
+    try {
+      // A queued autosave landing after the delete would bring the character back.
+      if (isOpen) await flushCloudSaves();
+      await deleteCharacterAsAdmin(meta.slug, meta.owner.id);
+      if (isOpen) useCharacterStore.getState().resetCharacter();
+      await Promise.all([
+        reload(),
+        meta.owner.id === user.id ? fetchCharactersForUser(user.id) : null,
+      ]);
+    } catch {
+      setError("Nie udało się usunąć postaci. Sprawdź połączenie.");
+    } finally {
+      setLoadingKey(null);
+    }
   };
 
   const exportAll = async () => {
@@ -188,6 +220,31 @@ export function AdminPage() {
         />
       ) : null}
 
+      {toDelete ? (
+        <ConfirmDialog
+          title="Usuń postać"
+          confirm="Usuń postać"
+          onConfirm={() => void remove(toDelete)}
+          onClose={() => setToDelete(null)}
+        >
+          Postać{" "}
+          <Text as="span" weight="bold">
+            {toDelete.name || "bez imienia"}
+          </Text>{" "}
+          {toDelete.owner.id === user.id ? (
+            "zniknie z Twojego konta"
+          ) : (
+            <>
+              zniknie z konta gracza{" "}
+              <Text as="span" weight="bold">
+                {ownerLabel(toDelete.owner)}
+              </Text>
+            </>
+          )}{" "}
+          i z kampanii, w której gra. Tej operacji nie można cofnąć.
+        </ConfirmDialog>
+      ) : null}
+
       {error ? (
         <Text color="danger" size="sm">
           {error}
@@ -222,9 +279,6 @@ export function AdminPage() {
             <div className={classes.grid}>
               {list.map((meta) => {
                 const key = `${meta.owner.id}/${meta.slug}`;
-                const isOpen =
-                  (openOwner?.id ?? user.id) === meta.owner.id &&
-                  openSlug === meta.slug;
                 return (
                   <CharacterCard
                     key={key}
@@ -233,10 +287,13 @@ export function AdminPage() {
                     classId={meta.classId}
                     imageUrl={meta.characterImageUrl}
                     savedAt={meta.savedAt}
-                    isCurrent={isOpen}
+                    isCurrent={isOpenCharacter(meta)}
                     isLoading={loadingKey === key}
                     disabled={loadingKey !== null}
                     onSelect={() => void open(meta)}
+                    onDelete={
+                      loadingKey === null ? () => setToDelete(meta) : undefined
+                    }
                   />
                 );
               })}

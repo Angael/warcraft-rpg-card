@@ -48,7 +48,7 @@ export interface AppOptions {
   secureCookies: boolean;
   /** Public origin (https://host); derived from forwarded headers when unset. */
   publicUrl?: string;
-  /** Lowercased emails allowed to read and save every user's characters (`/api/admin/*`). */
+  /** Lowercased emails allowed to read, save and delete every user's characters (`/api/admin/*`). */
   adminEmails?: readonly string[];
   /** Built SPA directory to serve; unset in dev (Vite serves the app and proxies /api). */
   staticDir?: string;
@@ -242,7 +242,7 @@ export function createApp(opts: AppOptions) {
     await next();
   });
 
-  // Players and admins read and save under the same rules; only whose character it is differs.
+  // Players and admins read, save and delete under the same rules; only whose character it is differs.
   const sendCharacter = (c: Context, userId: number, slug: string) => {
     const data = db.getCharacter(userId, slug);
     if (data === null) return c.json({ error: "not found" }, 404);
@@ -290,6 +290,13 @@ export function createApp(opts: AppOptions) {
     return c.body(null, 204);
   };
 
+  const removeCharacter = (c: Context, userId: number, slug: string) => {
+    campaigns.characterDeleted(userId, slug, () =>
+      db.deleteCharacter(userId, slug),
+    );
+    return c.body(null, 204);
+  };
+
   app.get("/api/characters", (c) => {
     const rows = db.listCharacters(c.get("user").id);
     return c.json(rows.map(characterMeta));
@@ -303,14 +310,11 @@ export function createApp(opts: AppOptions) {
     storeCharacter(c, c.get("user").id, c.req.param("slug")),
   );
 
-  app.delete("/api/characters/:slug", (c) => {
-    const { id } = c.get("user");
-    const slug = c.req.param("slug");
-    campaigns.characterDeleted(id, slug, () => db.deleteCharacter(id, slug));
-    return c.body(null, 204);
-  });
+  app.delete("/api/characters/:slug", (c) =>
+    removeCharacter(c, c.get("user").id, c.req.param("slug")),
+  );
 
-  // Admin: open and save any user's character (to check other players' sheets still work).
+  // Admin: open, save and delete any user's character.
   app.use("/api/admin/*", async (c, next) => {
     const user = sessionUser(c);
     if (!user) return c.json({ error: "unauthorized" }, 401);
@@ -406,6 +410,12 @@ export function createApp(opts: AppOptions) {
     const id = ownerId(c);
     if (id === null) return c.json({ error: "user not found" }, 404);
     return storeCharacter(c, id, c.req.param("slug"));
+  });
+
+  app.delete("/api/admin/users/:userId/characters/:slug", (c) => {
+    const id = ownerId(c);
+    if (id === null) return c.json({ error: "user not found" }, 404);
+    return removeCharacter(c, id, c.req.param("slug"));
   });
 
   app.all("/api/*", (c) => c.json({ error: "not found" }, 404));

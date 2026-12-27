@@ -1,6 +1,6 @@
 /**
  * Why: talk to our API (`/api/characters`) for the signed-in user's cloud saves and cache the listing.
- * Admins also list, load and save other players' characters through `/api/admin/*` (pass an owner id).
+ * Admins also list, load, save and delete other players' characters through `/api/admin/*` (pass an owner id).
  * Use in: auth store, autosave (persistence/characterSync) and the character pickers.
  * Keep out: auth/session handling (useAuthStore) and the envelope format (domain/save/persist).
  */
@@ -222,6 +222,18 @@ export const deleteCharacter = async (slug: string): Promise<void> => {
       err,
     );
   }
+};
+
+/** Admin only: delete a character from its owner's account. Throws on failure. */
+export const deleteCharacterAsAdmin = async (
+  slug: string,
+  ownerId: string,
+): Promise<void> => {
+  const res = await fetch(charUrl(slug, ownerId), {
+    method: "DELETE",
+    credentials: "include",
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
 };
 
 /** What happened to one save sent to `/api/admin/import`. */
