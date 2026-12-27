@@ -503,7 +503,7 @@ const data: SchoolFile = {
       puCost: 2,
       requirements: [
         "„Modlitwa Obrońcy”",
-        "„[[Koncentracja|skill:koncentracja]] (2)",
+        "umiejętność „[[Koncentracja|skill:koncentracja]] (2)”",
       ],
       requirementRules: [
         [
@@ -512,7 +512,13 @@ const data: SchoolFile = {
             entryIds: ["ability:ochrona:modlitwa_obroncy"],
           },
         ],
-        null,
+        [
+          {
+            kind: "skill",
+            skillId: "skill:koncentracja",
+            rank: 2,
+          },
+        ],
       ],
       grants: [
         {

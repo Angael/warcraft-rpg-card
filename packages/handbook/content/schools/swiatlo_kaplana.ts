@@ -697,10 +697,7 @@ const data: SchoolFile = {
       text: "Akt ostatecznej łaski. Za wstawiennictwem nieskończonej Światłości Kapłan może być w stanie przywrócić do życia zmarłą istotę. Wskrzeszenie istot, które zmarły w odleglejszych czasach jest trudniejsze (wedle tabeli poniżej).\n\nZdolność wymaga użycia jako katalizatora co najmniej 3 Kryształów Magicznych. Użycie przy przeprowadzaniu „Prawdziwego Wskrzeszenia” potężnych artefaktów, uzyskanie błogosławieństw istot poziomu boskiego lub przeprowadzenie rytu zaklęcia na przecięciu Lini Energetycznych Planety, zapewnia bonusy do szansy na jej sukces (ocenia Mistrz Gry).\n\nW przypadku niepowodzenia, zdolności nie można powtórzyć na tym samym celu w ciągu następnej doby, a wszystkie próby wykonane w ciągu tego samego roku na tym samym celu otrzymują karę -25 na sukces. Rzutu na szansę na sukces zdolności nie można przerzucić standardowo przy użyciu Punktu Przeznaczenia. Wykonanie przerzutu na sukces tej zdolności wymaga stałego zużycia Punkt Przeznaczenia (tak jak w przypadku akcji Trybu Heroicznego).\n\nCzas od zgonu wskrzeszanej istoty – Kara do szansy na sukces zdolności:\n- do 1 tygodnia – Bez dodatkowych modyfikatorów\n- do 1 miesiąca: -15\n- do 1 roku: -30\n- do 100 lat: -45\n- do 1000 lat: -60\n- do 10 000 lat: -75\n- powyżej 10 000 lat: -90",
       activation: "aktywna",
       circle: 3,
-      requirements: [
-        "zdolność „Wskrzszenie”; SPT >= 60; poziom 20",
-        "zdolność „Wskrzszenie”",
-      ],
+      requirements: ["zdolność „Wskrzeszenie”", "SPT >= 60", "poziom 20"],
       minLevel: 20,
       fields: {
         Typ: "[[natychmiastowe|keyword:natychmiastowe]], dotyk",
@@ -715,7 +712,27 @@ const data: SchoolFile = {
           minutes: 10,
         },
       },
-      requirementRules: [null, null],
+      requirementRules: [
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:swiatlo_kaplana:wskrzeszenie"],
+          },
+        ],
+        [
+          {
+            kind: "stat",
+            stats: ["SPT"],
+            min: 60,
+          },
+        ],
+        [
+          {
+            kind: "level",
+            min: 20,
+          },
+        ],
+      ],
     },
   ],
 };

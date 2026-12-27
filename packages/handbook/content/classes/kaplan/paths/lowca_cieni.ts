@@ -239,6 +239,7 @@ const data: PathFile = {
           text: "zyskujesz pulę 3 PU do wykorzystania na umiejętności podstawowe. Akcja Celowanie zwiększa również szansę na sukces kolejnej akcji reakcji o 5. Dodatkowo, możesz raz na turę użyć akcji Celowanie jako akcji darmowej, jednak za koszt 1 punktu Kondycji",
           classPathId: "classPath:kaplan:lowca_cieni",
           level: 13,
+          grants: [{ kind: "points", pool: "freeBasicPu", amount: 3 }],
         },
         {
           id: "pathOption:kaplan:lowca_cieni:13:mojo_bestii",

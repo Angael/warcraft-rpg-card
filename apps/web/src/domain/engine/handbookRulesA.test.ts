@@ -370,3 +370,18 @@ describe("handbook ancestry rules", () => {
     }
   });
 });
+
+it("Mojo Myśliwych adds three basic skill PU", () => {
+  const base = input({
+    level: 13,
+    classId: "class:kaplan",
+    pathId: "classPath:kaplan:lowca_cieni",
+  });
+  const picked = derive({
+    ...base,
+    pathOptionIds: ["pathOption:kaplan:lowca_cieni:13:mojo_mysliwych"],
+  });
+  expect(picked.points.freeBasicPu.total).toBe(
+    derive(base).points.freeBasicPu.total + 3,
+  );
+});
