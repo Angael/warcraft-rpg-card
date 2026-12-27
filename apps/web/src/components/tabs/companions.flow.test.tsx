@@ -252,3 +252,25 @@ it("the words of an ability call its creatures to the companions tab, and it can
     expect(screen.queryAllByRole("article", { name: /^Sadzonka/ })).toEqual([]),
   );
 });
+
+it("a companion at 0 Życie is removed from its bar with one click", async () => {
+  seedSave(dalinar);
+  const user = await openApp("/companions");
+  await user.click(
+    await screen.findByRole("button", { name: "Dodaj towarzysza" }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Wybierz: Koń bitewny" }),
+  );
+  const bar = await screen.findByRole("slider", { name: "Życie: Koń bitewny" });
+  expect(
+    screen.queryByRole("button", { name: "Usuń: Koń bitewny" }),
+  ).toBeNull();
+  bar.focus();
+  await user.keyboard("{Home}");
+  await user.click(
+    await screen.findByRole("button", { name: "Usuń: Koń bitewny" }),
+  );
+  await waitFor(() => expect(readSave().character.companions).toEqual([]));
+  expect(screen.queryByRole("article", { name: "Koń bitewny" })).toBeNull();
+});

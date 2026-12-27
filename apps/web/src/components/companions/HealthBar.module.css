@@ -1,0 +1,17 @@
+.root {
+  position: relative;
+}
+/* On the bar, just before its + button; the number in the middle stays readable. */
+.remove {
+  position: absolute;
+  top: 50%;
+  right: 41px;
+  transform: translateY(-50%);
+  box-shadow: var(--shadow-sm);
+}
+@media (pointer: coarse) {
+  .remove {
+    right: 46px;
+    height: 28px;
+  }
+}

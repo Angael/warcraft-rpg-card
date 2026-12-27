@@ -380,107 +380,118 @@ export function CompanionCard({
         ) : (
           <span />
         )}
-        <Menu
-          opened={menuOpen}
-          onChange={setMenuOpen}
-          placement="bottom-end"
-          trigger={
-            <IconButton tooltip={null} aria-label={`Więcej: ${name}`}>
-              <Ellipsis size={18} />
+        <div className={s.actions}>
+          {isMount ? null : (
+            <IconButton
+              tooltip="Usuń"
+              aria-label={`Usuń: ${name}`}
+              onClick={() => removeCompanion(companion.id)}
+            >
+              <Trash2 size={16} />
             </IconButton>
-          }
-        >
-          {battle ? null : (
-            <>
-              {missing.length ? (
-                <MenuItem
-                  leftSection={<Plus size={15} />}
-                  onSelect={() => setEditing("stat")}
-                >
-                  Dodaj wartość
-                </MenuItem>
-              ) : null}
-              <MenuItem
-                leftSection={<Copy size={15} />}
-                onSelect={() => onDuplicate?.()}
-              >
-                Duplikuj
-              </MenuItem>
-              {recipients.length && !offer ? (
-                <MenuSub
-                  label="Przekaż graczowi"
-                  leftSection={<HandHeart size={15} />}
-                >
-                  {recipients.map((recipient) => (
-                    <MenuItem
-                      key={recipient.id}
-                      leftSection={
-                        <Avatar
-                          name={recipient.name}
-                          src={recipient.image}
-                          size={26}
-                        />
-                      }
-                      onSelect={() => onGive?.(recipient.id)}
-                    >
-                      {recipient.name}
-                    </MenuItem>
-                  ))}
-                  {bag?.items.length ? (
-                    <MenuLabel>Juki wrócą do plecaka</MenuLabel>
-                  ) : null}
-                </MenuSub>
-              ) : null}
-              {isMount || ridden ? null : (
-                <MenuItem
-                  leftSection={<PawPrint size={15} />}
-                  onSelect={() => rideCompanion(companion.id)}
-                >
-                  Dosiądź
-                </MenuItem>
-              )}
-            </>
           )}
-          <MenuItem
-            leftSection={<EyeOff size={15} />}
-            onSelect={() => updateCompanion(companion.id, { active: false })}
+          <Menu
+            opened={menuOpen}
+            onChange={setMenuOpen}
+            placement="bottom-end"
+            trigger={
+              <IconButton tooltip={null} aria-label={`Więcej: ${name}`}>
+                <Ellipsis size={18} />
+              </IconButton>
+            }
           >
-            Ukryj
-          </MenuItem>
-          {view.creature ? (
+            {battle ? null : (
+              <>
+                {missing.length ? (
+                  <MenuItem
+                    leftSection={<Plus size={15} />}
+                    onSelect={() => setEditing("stat")}
+                  >
+                    Dodaj wartość
+                  </MenuItem>
+                ) : null}
+                <MenuItem
+                  leftSection={<Copy size={15} />}
+                  onSelect={() => onDuplicate?.()}
+                >
+                  Duplikuj
+                </MenuItem>
+                {recipients.length && !offer ? (
+                  <MenuSub
+                    label="Przekaż graczowi"
+                    leftSection={<HandHeart size={15} />}
+                  >
+                    {recipients.map((recipient) => (
+                      <MenuItem
+                        key={recipient.id}
+                        leftSection={
+                          <Avatar
+                            name={recipient.name}
+                            src={recipient.image}
+                            size={26}
+                          />
+                        }
+                        onSelect={() => onGive?.(recipient.id)}
+                      >
+                        {recipient.name}
+                      </MenuItem>
+                    ))}
+                    {bag?.items.length ? (
+                      <MenuLabel>Juki wrócą do plecaka</MenuLabel>
+                    ) : null}
+                  </MenuSub>
+                ) : null}
+                {isMount || ridden ? null : (
+                  <MenuItem
+                    leftSection={<PawPrint size={15} />}
+                    onSelect={() => rideCompanion(companion.id)}
+                  >
+                    Dosiądź
+                  </MenuItem>
+                )}
+              </>
+            )}
             <MenuItem
-              leftSection={<BookOpen size={15} />}
-              onSelect={() => navigate(entryHref(view.creature?.id ?? ""))}
+              leftSection={<EyeOff size={15} />}
+              onSelect={() => updateCompanion(companion.id, { active: false })}
             >
-              Otwórz w podręczniku
+              Ukryj
             </MenuItem>
-          ) : null}
-          {!battle && view.creature && (modifications || companion.block) ? (
-            <MenuItem
-              leftSection={<RotateCcw size={15} />}
-              onSelect={() =>
-                updateCompanion(companion.id, {
-                  modifications: undefined,
-                  block: undefined,
-                })
-              }
-            >
-              Przywróć wartości z podręcznika
-            </MenuItem>
-          ) : null}
-          {battle ? null : (
-            <>
-              <MenuDivider />
+            {view.creature ? (
               <MenuItem
-                tone="danger"
-                leftSection={<Trash2 size={15} />}
-                onSelect={() => removeCompanion(companion.id)}
+                leftSection={<BookOpen size={15} />}
+                onSelect={() => navigate(entryHref(view.creature?.id ?? ""))}
               >
-                Usuń
+                Otwórz w podręczniku
               </MenuItem>
-            </>
-          )}
-        </Menu>
+            ) : null}
+            {!battle && view.creature && (modifications || companion.block) ? (
+              <MenuItem
+                leftSection={<RotateCcw size={15} />}
+                onSelect={() =>
+                  updateCompanion(companion.id, {
+                    modifications: undefined,
+                    block: undefined,
+                  })
+                }
+              >
+                Przywróć wartości z podręcznika
+              </MenuItem>
+            ) : null}
+            {battle || !isMount ? null : (
+              <>
+                <MenuDivider />
+                <MenuItem
+                  tone="danger"
+                  leftSection={<Trash2 size={15} />}
+                  onSelect={() => removeCompanion(companion.id)}
+                >
+                  Usuń
+                </MenuItem>
+              </>
+            )}
+          </Menu>
+        </div>
       </header>
 
       {offer ? (

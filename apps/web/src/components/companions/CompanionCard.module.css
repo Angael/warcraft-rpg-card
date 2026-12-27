@@ -22,6 +22,10 @@
   overflow-wrap: anywhere;
 }
 
+.actions {
+  display: flex;
+}
+
 .offer {
   display: flex;
   align-items: center;
