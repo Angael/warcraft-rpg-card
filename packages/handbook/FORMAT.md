@@ -190,7 +190,7 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     Alchemicznych recipes: "3 PU do wydania na zawartość tejże księgi").
   - `abilityPoints` `{ amount, schoolIds?, maxCircle?, activeOnly? }`: PU for abilities of the
     listed books (any book when omitted), optionally limited to circle I or II and/or active
-    abilities. These are separate derived pools. Spending them is a later task.
+    abilities. These are separate derived pools. The sheet allocates them before general PU.
   - `abilityOrPoints` `{ abilityId, pool, amount }`: "otrzymujesz talent „X” (jeśli już go posiadasz,
     otrzymujesz zamiast tego +2 PU)": the ability or talent, or the PU when the character already
     owns it (bought, or given by a source gained at the same level or earlier).
@@ -212,7 +212,7 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   in `apps/web/src/components/abilities/manualEntries.ts`, so the player knows to count it.
   Skipped entries whose text is broken or needs an inner pick the format cannot hold yet:
   `kopyta` ("+0/+1/+/1" typo), `dary_zywiolow` and `wybraniec_wladcy_zywiolow` (choice within a
-  choice), `swiadek_przeznaczenia`; `przedsiebiorca` counts all but its PU and Reputacja.
+  choice); `przedsiebiorca` counts all but its PU and Reputacja.
   Size changes stay in prose. Eteryczni’s Energy-dependent
   progression stays in prose. The dragonflight grants use the chosen row’s character blessing.
   TODO(rules): literal readings to confirm: `bukanier` level 13 option grants the "+3 PER" its text states though its name is a skill

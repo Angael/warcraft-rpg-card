@@ -626,12 +626,19 @@ const data: SchoolFile = {
       circle: 3,
       puCost: 2,
       requirements: [
-        "zdolność „Ekspertyza Przywołania Pomniejszego Demona",
+        "zdolność „Ekspertyza Przywołania Pomniejszego Demona”",
         "poziom: 14",
       ],
       minLevel: 14,
       requirementRules: [
-        null,
+        [
+          {
+            kind: "owns",
+            entryIds: [
+              "ability:demonologia:ekspertyza_przywolania_pomniejszego_demona",
+            ],
+          },
+        ],
         [
           {
             kind: "level",

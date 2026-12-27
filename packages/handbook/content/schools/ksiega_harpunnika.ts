@@ -207,7 +207,7 @@ const data: SchoolFile = {
       text: "” Możesz zwiększyć obrażenia kolejnego „Heroicznego Rzutu” (wykonanego w tej lub kolejnej turze).",
       circle: 1,
       activation: "aktywna",
-      requirements: ["zdolność „Heroiczny Rzut", "STR + AGY >/= 60"],
+      requirements: ["zdolność „Heroiczny Rzut”", "STR + AGY >/= 60"],
       fields: {
         Typ: "wzmocnienie",
         Obrażenia: "+1d4-1+1/20 PER",
@@ -227,7 +227,12 @@ const data: SchoolFile = {
         },
       },
       requirementRules: [
-        null,
+        [
+          {
+            kind: "owns",
+            entryIds: ["ability:orez:heroiczny_rzut"],
+          },
+        ],
         [
           {
             kind: "stat",

@@ -161,3 +161,17 @@ it("reads rules from the catalog through the ability text index", () => {
     },
   ]);
 });
+
+it.each([
+  ["ability:swiatlo_kaplana:prawdziwe_wskrzeszenie", ["owns", "stat", "level"]],
+  ["ability:ochrona:wieksza_modlitwa_obroncy", ["owns", "skill"]],
+  ["ability:ksiega_harpunnika:mistrzowski_rzut", ["owns", "stat"]],
+  ["ability:demonologia:mistrzostwo_przywolania_pomniejszego_demona", ["owns"]],
+] as const)("checks the prerequisites for %s", (id, kinds) => {
+  const rules = unmetRequirements(handbookAbility(id)!, context()).flatMap(
+    (note) => note.rules,
+  );
+  expect(rules.map((rule) => rule.kind)).toEqual(
+    expect.arrayContaining([...kinds]),
+  );
+});
