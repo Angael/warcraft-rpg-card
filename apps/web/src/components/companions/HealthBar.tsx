@@ -1,6 +1,7 @@
 /**
  * A companion's Życie: the bar is dragged or stepped, and a click on it opens both numbers, the current one and the
  * maximum. "-7" typed as the current one takes 7 from what it was; everything is saved while typed.
+ * At 0 a "Usuń" button lies on the bar and removes the companion at once.
  * Used by CompanionCard. The maximum is a stat like any other (StatField).
  */
 import {
@@ -9,9 +10,10 @@ import {
 } from "@/domain/companions/companionStats";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Companion } from "@/types/companions";
-import { NudgeSlider, Popover, Stack, TextInput } from "@/ui";
-import { Heart } from "lucide-react";
+import { Button, NudgeSlider, Popover, Stack, TextInput } from "@/ui";
+import { Heart, Trash2 } from "lucide-react";
 import { useState } from "react";
+import s from "./HealthBar.module.css";
 import { StatField } from "./StatEditor";
 
 interface Health {
@@ -64,43 +66,59 @@ export function HealthBar({
   health,
 }: { companion: Companion; view: CompanionView; health: Health }) {
   const updateCompanion = useCharacterStore((state) => state.updateCompanion);
+  const removeCompanion = useCharacterStore((state) => state.removeCompanion);
   const [open, setOpen] = useState(false);
   const save = (current: number) =>
     updateCompanion(companion.id, { health: savedHealth(current, health.max) });
   return (
-    <Popover
-      title="Życie"
-      width={280}
-      open={open}
-      onOpenChange={setOpen}
-      focusField
-      trigger={
-        <div>
-          <NudgeSlider
-            name={`Życie: ${view.name}`}
-            value={health.current}
-            max={health.max}
-            tone="danger"
-            icon={<Heart size={16} strokeWidth={2.25} />}
-            onChange={save}
-            onTap={() => setOpen(!open)}
-          />
-        </div>
-      }
-    >
-      {(close) => (
-        <Stack gap="sm">
-          <CurrentHealth health={health} onChange={save} close={close} />
-          <StatField
-            companion={companion}
-            boosts={view.boosts}
-            stat="health"
-            label="Maks. Życie"
-            labelled
-            close={close}
-          />
-        </Stack>
-      )}
-    </Popover>
+    <div className={s.root}>
+      <Popover
+        title="Życie"
+        width={280}
+        open={open}
+        onOpenChange={setOpen}
+        focusField
+        trigger={
+          <div>
+            <NudgeSlider
+              name={`Życie: ${view.name}`}
+              value={health.current}
+              max={health.max}
+              tone="danger"
+              icon={<Heart size={16} strokeWidth={2.25} />}
+              onChange={save}
+              onTap={() => setOpen(!open)}
+            />
+          </div>
+        }
+      >
+        {(close) => (
+          <Stack gap="sm">
+            <CurrentHealth health={health} onChange={save} close={close} />
+            <StatField
+              companion={companion}
+              boosts={view.boosts}
+              stat="health"
+              label="Maks. Życie"
+              labelled
+              close={close}
+            />
+          </Stack>
+        )}
+      </Popover>
+      {health.current <= 0 && health.max > 0 ? (
+        <Button
+          size="compact-xs"
+          variant="filled"
+          tone="danger"
+          className={s.remove}
+          leftSection={<Trash2 size={13} />}
+          aria-label={`Usuń: ${view.name}`}
+          onClick={() => removeCompanion(companion.id)}
+        >
+          Usuń
+        </Button>
+      ) : null}
+    </div>
   );
 }
