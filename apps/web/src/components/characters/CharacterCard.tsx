@@ -2,7 +2,7 @@
  * Why: a character as a small banner card (picking one to join a campaign): art strip (the cover of its campaign, else the class art), portrait (own picture, else the
  * race portrait, else the initial), class crest, name, race · class and the campaign it plays in. Clicking it opens / loads
  * the character; cloud saves can be deleted from the corner.
- * Use in: JoinCampaignPage.
+ * Use in: JoinCampaignPage, AdminPage.
  * Keep out: loading/import logic; callers pass `onSelect` / `onDelete`.
  */
 import {

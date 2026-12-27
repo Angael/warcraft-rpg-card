@@ -244,6 +244,44 @@ test("admins read and save other players' characters; others get 403", async () 
   ).toBe(404);
 });
 
+test("admins delete other players' characters; others get 403", async () => {
+  const t = make();
+  const boss = await login(t, "boss@x.com");
+  const player = await login(t, "p@x.com");
+  // Same slug on both accounts: only the chosen one goes.
+  for (const headers of [boss, player]) {
+    await t.app.request("/api/characters/thrall", {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        character: { name: "Thrall" },
+        meta: { savedAt: "2026-01-01T00:00:00Z" },
+      }),
+    });
+  }
+  const { user } = (await (
+    await t.app.request("/api/auth/me", { headers: player })
+  ).json()) as { user: { id: string } };
+  const remove = async (headers: Record<string, string>, id = user.id) =>
+    (
+      await t.app.request(`/api/admin/users/${id}/characters/thrall`, {
+        method: "DELETE",
+        headers,
+      })
+    ).status;
+  const saved = async (headers: Record<string, string>) =>
+    (await t.app.request("/api/characters/thrall", { headers })).status;
+
+  expect(await remove({})).toBe(401);
+  expect(await remove(player)).toBe(403);
+  expect(await remove(boss, "999")).toBe(404);
+  expect(await saved(player)).toBe(200);
+
+  expect(await remove(boss)).toBe(204);
+  expect(await saved(player)).toBe(404);
+  expect(await saved(boss)).toBe(200);
+});
+
 test("admins export every player's full saves; others are refused", async () => {
   const t = make();
   expect((await t.app.request("/api/admin/export")).status).toBe(401);
