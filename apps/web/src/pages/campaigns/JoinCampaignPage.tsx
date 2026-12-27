@@ -17,6 +17,7 @@ import {
   joinCandidates,
 } from "@/campaign/joinCandidates";
 import { readPendingInvite, rememberInvite } from "@/campaign/pendingInvite";
+import { CloudListError } from "@/components/characters/CloudListError";
 import { GoogleIcon } from "@/components/shared/GoogleIcon";
 import {
   loadCharacterFromStorage,
@@ -255,6 +256,7 @@ function JoinContent({
 
 function LoadInvite({ code }: { code: string }) {
   const { user, isAuthLoading } = useAuthStore();
+  const failedFor = useCloudCharacterListStore((state) => state.failedFor);
   const listReady = useCloudCharacterListStore(
     (state) => !user || state.lastFetchedUserId === user.id,
   );
@@ -274,6 +276,12 @@ function LoadInvite({ code }: { code: string }) {
       );
   }, [code]);
 
+  if (user && failedFor === user.id)
+    return (
+      <main className={s.page}>
+        <CloudListError userId={user.id} />
+      </main>
+    );
   if (invite === "invalid" || invite === "failed")
     return (
       <main className={s.page}>

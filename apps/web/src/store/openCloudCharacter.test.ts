@@ -3,6 +3,9 @@ import { useCharacterStore } from "@/store/characterStore";
 import { loadCharacter } from "@/store/cloudCharacterRepository";
 import {
   cloudMirrorFor,
+  flushCloudSaves,
+  isCloudLoadInProgress,
+  isCloudUser,
   setCloudLoadInProgress,
 } from "@/store/persistence/characterSync";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -15,7 +18,12 @@ vi.mock("@/store/cloudCharacterRepository", async (importOriginal) => ({
 vi.mock("@/store/persistence/characterSync", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   cloudMirrorFor: vi.fn((uid: string, slug: string) => `${uid}/${slug}`),
-  setCloudLoadInProgress: vi.fn(),
+  isCloudUser: vi.fn(() => true),
+  setCloudLoadInProgress: vi.fn((value: boolean) => {
+    vi.mocked(isCloudLoadInProgress).mockReturnValue(value);
+  }),
+  isCloudLoadInProgress: vi.fn(() => false),
+  flushCloudSaves: vi.fn(async () => true),
 }));
 
 const loadMock = vi.mocked(loadCharacter);
@@ -43,6 +51,7 @@ it("opens the user's own character", async () => {
   expect(loadMock).toHaveBeenCalledWith("sali", undefined);
   expect(importMock).toHaveBeenCalledWith('{"character":{}}', {
     source: "cloud",
+    shouldApply: expect.any(Function),
     owner: null,
     slug: "sali",
     mirror: "1/sali",
@@ -91,5 +100,39 @@ it("leaves the character alone when the caller no longer wants it", async () => 
   expect(await openCloudCharacter({ ...own, shouldApply })).toEqual({
     status: "cancelled",
   });
+  expect(importMock).not.toHaveBeenCalled();
+});
+
+it("cancels a download after an edit and refuses overlapping opens", async () => {
+  let finish!: () => void;
+  loadMock.mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        finish = () => resolve({ character: {} });
+      }),
+  );
+  const pending = openCloudCharacter(own);
+  await vi.waitFor(() => expect(loadMock).toHaveBeenCalledOnce());
+  expect(await openCloudCharacter({ ...own, slug: "other" })).toEqual({
+    status: "cancelled",
+  });
+  useCharacterStore.getState().updateScratchNotes("edit");
+  finish();
+  expect(await pending).toEqual({ status: "cancelled" });
+  expect(importMock).not.toHaveBeenCalled();
+});
+
+it("never reads an older copy when the previous save failed", async () => {
+  vi.mocked(flushCloudSaves).mockResolvedValueOnce(false);
+  expect((await openCloudCharacter({ ...own, owner })).status).toBe("invalid");
+  expect(loadMock).not.toHaveBeenCalled();
+});
+
+it("discards a response after sign-out", async () => {
+  loadMock.mockImplementationOnce(async () => {
+    vi.mocked(isCloudUser).mockReturnValueOnce(false);
+    return { character: {} };
+  });
+  expect(await openCloudCharacter(own)).toEqual({ status: "cancelled" });
   expect(importMock).not.toHaveBeenCalled();
 });
