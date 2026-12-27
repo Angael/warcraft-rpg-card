@@ -78,7 +78,7 @@ const data: PathFile = {
               kind: "abilityPoints",
               amount: 0,
               per: { of: "skill:mistycyzm", every: 1 },
-              activeOnly: true,
+              addTo: "ability:harmonia_zywiolow:moc_duchow",
             },
           ],
         },

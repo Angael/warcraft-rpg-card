@@ -389,13 +389,16 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
     ownedHandbookIds,
     unresolved,
   );
-  const walked = walkGrants(
-    entries,
-    inputs.grantChoices,
-    inputs.level,
-    bought,
-    (id) => isQuest(id) && !doneQuests.has(id),
-  );
+  // A lost ability may itself grant bonuses. Resolve losses in source order
+  // before following those grants, including any choices or nested abilities.
+  const walk = (inactive: (id: string) => boolean) =>
+    walkGrants(entries, inputs.grantChoices, inputs.level, bought, inactive);
+  const pending = (id: string) => isQuest(id) && !doneQuests.has(id);
+  let walked = walk(pending);
+  if (walked.grants.some(({ grant }) => grant.kind === "abilityLoss")) {
+    const { lostAbilities } = collectUnlocks(walked.grants);
+    walked = walk((id) => pending(id) || Object.hasOwn(lostAbilities, id));
+  }
   return { bought, picked, unresolved, walked };
 };
 

@@ -49,6 +49,13 @@ const data: PathFile = {
           text: "pula Punktów Umiejętności zapewniana przez „Moc Duchów” jest zwiększona o 3 PU. Tracisz dostęp do pancerzy lekkich.",
           classPathId: "classPath:szaman:mowca_duchow",
           level: 1,
+          grants: [
+            {
+              kind: "abilityPoints",
+              amount: 3,
+              addTo: "ability:harmonia_zywiolow:moc_duchow",
+            },
+          ],
         },
         {
           id: "pathOption:szaman:mowca_duchow:1:duchowy_wir",

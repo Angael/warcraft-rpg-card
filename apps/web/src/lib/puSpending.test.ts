@@ -255,3 +255,66 @@ describe("ability PU spending", () => {
     expect(generalPuCostOf(character, derived)(offer)).toBe(0);
   });
 });
+
+describe("Moc Duchów", () => {
+  it.each([
+    ["mowca_duchow", 7],
+    ["zaklinacz_bojowy", 5],
+  ] as const)(
+    "adds %s bonuses to the original restricted pool",
+    (path, total) => {
+      const sheet = createDefaultCharacter();
+      sheet.classId = "class:szaman";
+      sheet.pathId = `classPath:szaman:${path}`;
+      const pools = calculateAbilityPuPools(sheet).filter(
+        (pool) => pool.activeOnly,
+      );
+      expect(pools).toEqual([
+        expect.objectContaining({
+          total,
+          exceptAbilityIds: ["ability:harmonia_zywiolow:duch_przodkow"],
+        }),
+      ]);
+    },
+  );
+  it.each([1, 2, 20])(
+    "trades one general PU per advance for active PU at level %i",
+    (level) => {
+      const sheet = createDefaultCharacter();
+      sheet.classId = "class:szaman";
+      sheet.experience.level = level;
+      const derived = deriveCharacter(sheet);
+      expect(derived.points.generalPu.total).toBe(1 - level);
+      expect(calculateAbilityPuPools(sheet, derived)).toContainEqual(
+        expect.objectContaining({
+          sourceId: "ability:harmonia_zywiolow:moc_duchow",
+          total: 3 + level,
+        }),
+      );
+    },
+  );
+  it("only funds active abilities in accessible books and excludes Duch Przodków", () => {
+    const sheet = createDefaultCharacter();
+    sheet.classId = "class:szaman";
+    const ids = [
+      "ability:harmonia_zywiolow:piesn_zywiolow",
+      "ability:harmonia_zywiolow:duch_przodkow",
+      "ability:orez:heroiczny_rzut",
+    ];
+    const cost = generalPuCostOf(sheet, deriveCharacter(sheet));
+    expect(ids.map((id) => cost(handbookAbility(id)!))).toEqual([0, 2, 1]);
+    const owned = {
+      ...sheet,
+      abilities: {
+        ...sheet.abilities,
+        abilities: ids.map((abilityId) => ({ abilityId, bought: true })),
+      },
+    };
+    const lines = calculateComputedPUSpending(owned).details.abilities;
+    expect(
+      ids.map(
+        (id) => lines.find((line) => line.abilityId === id)?.restrictedCost,
+      ),
+    ).toEqual([1, 0, 0]);
+  });
+});

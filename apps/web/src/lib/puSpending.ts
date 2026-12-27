@@ -3,6 +3,7 @@
  * Use in: skill point and progression summary UI.
  * Keep out: component rendering and store mutation logic.
  */
+import { bookSchoolIds } from "@/domain/abilities/bookAccess";
 import {
   type HandbookAbility,
   handbookAbility,
@@ -88,6 +89,7 @@ const handbookPuItem = (
   cost: number,
 ): AbilityPuItem => ({
   key,
+  abilityId: ability?.id,
   schoolId: ability?.schoolId,
   circle: ability?.circle,
   active: ability !== undefined && !ability.isPassive,
@@ -135,7 +137,13 @@ const abilitySpending = (character: Character, derived: DerivedCharacter) => {
     };
   });
 
-  const pools = [...derived.abilityPointPools];
+  const pools = derived.abilityPointPools.map((pool) => {
+    if (!pool.availableBooksOnly) return pool;
+    const schoolIds = bookSchoolIds({ classId: derived.classId, derived })
+      .map((book) => book.schoolId)
+      .filter((id) => !pool.schoolIds || pool.schoolIds.includes(id));
+    return { ...pool, schoolIds };
+  });
   const legacyAmount = derived.points.abilityPu.total;
   if (legacyAmount > 0)
     pools.push({ sourceId: "abilityPu", amount: legacyAmount });

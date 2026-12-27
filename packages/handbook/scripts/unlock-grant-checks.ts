@@ -386,6 +386,19 @@ export const unlockGrantIssues = (
     return issues;
   }
   if (kind === "abilityPoints") {
+    if (
+      grant.addTo !== undefined &&
+      (typeof grant.addTo !== "string" ||
+        byId.get(grant.addTo)?.kind !== "ability" ||
+        grant.schoolIds ||
+        grant.activeOnly ||
+        grant.maxCircle ||
+        grant.availableBooksOnly ||
+        grant.exceptAbilityIds)
+    )
+      return [
+        "abilityPoints: addTo must refer to an ability and inherit its restrictions",
+      ];
     const issues: string[] = [];
     const shape = grant.per === undefined ? undefined : scaleShapeIssue(grant);
     if (shape) issues.push(`abilityPoints: ${shape}`);
@@ -412,6 +425,17 @@ export const unlockGrantIssues = (
       grant.maxCircle !== 2
     )
       issues.push("abilityPoints: maxCircle must be 1 or 2");
+    if (
+      grant.availableBooksOnly !== undefined &&
+      grant.availableBooksOnly !== true
+    )
+      issues.push("abilityPoints: availableBooksOnly must be true");
+    if (
+      grant.exceptAbilityIds !== undefined &&
+      (!Array.isArray(grant.exceptAbilityIds) ||
+        grant.exceptAbilityIds.some((id) => byId.get(id)?.kind !== "ability"))
+    )
+      issues.push("abilityPoints: invalid exceptAbilityIds");
     if (grant.activeOnly !== undefined && grant.activeOnly !== true)
       issues.push("abilityPoints: activeOnly must be true");
     return issues;

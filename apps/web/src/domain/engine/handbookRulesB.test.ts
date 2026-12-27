@@ -141,19 +141,23 @@ describe("handbook grants for class paths and books", () => {
         level,
         talentIds: ["talent:szaman:10:mistrzostwo_zywiolow_powietrze", talent],
       });
-      expect(derive(character).abilityPointPools).toEqual([]);
+      expect(
+        derive(character).abilityPointPools.filter((pool) => pool.schoolIds),
+      ).toEqual([]);
       const picked = derive({
         ...character,
         grantChoices: {
           [`${talent}/extra_talent`]: `mistrzostwo_zywiolow_${school}`,
         },
       });
-      expect(picked.abilityPointPools).toEqual([
-        expect.objectContaining({
-          amount,
-          schoolIds: [`abilitySchool:${school}`],
-        }),
-      ]);
+      expect(picked.abilityPointPools.filter((pool) => pool.schoolIds)).toEqual(
+        [
+          expect.objectContaining({
+            amount,
+            schoolIds: [`abilitySchool:${school}`],
+          }),
+        ],
+      );
     },
   );
 
@@ -196,6 +200,16 @@ describe("handbook grants for class paths and books", () => {
       pathId: "classPath:szaman:kultysta_mlota_zmierzchu",
     });
     expect(cultist.abilities[ability]).toBeUndefined();
+    expect(
+      cultist.abilityPointPools.some((pool) => pool.sourceId === ability),
+    ).toBe(false);
+    expect(
+      derive({
+        ...character,
+        level: 10,
+        pathId: "classPath:szaman:kultysta_mlota_zmierzchu",
+      }).points.generalPu.parts.some((part) => part.sourceId === ability),
+    ).toBe(false);
     expect(cultist.lostAbilities[ability]).toEqual([
       "pathLevel:szaman:kultysta_mlota_zmierzchu:1",
     ]);

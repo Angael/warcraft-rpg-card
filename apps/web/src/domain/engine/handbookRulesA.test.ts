@@ -303,12 +303,18 @@ describe("handbook ancestry rules", () => {
       raceId: "race:furbolgi",
       classId: "class:szaman",
     });
-    expect(derive(character).abilityPointPools).toEqual([]);
+    expect(
+      derive(character).abilityPointPools.filter(
+        (pool) => pool.sourceId === sourceId,
+      ),
+    ).toEqual([]);
     const result = derive({
       ...character,
       grantChoices: { [choiceKey(sourceId, "ksiega")]: "ziemia" },
     });
-    expect(result.abilityPointPools).toEqual([
+    expect(
+      result.abilityPointPools.filter((pool) => pool.sourceId === sourceId),
+    ).toEqual([
       {
         sourceId,
         amount: 2,
