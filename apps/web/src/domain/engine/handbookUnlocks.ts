@@ -121,6 +121,7 @@ const listAt = <K extends string, T>(
 export const collectUnlocks = (
   reached: readonly ReachedGrant[],
 ): HandbookUnlocks => {
+  const increases = new Map<string, number>();
   const result: HandbookUnlocks = {
     abilities: new Map(),
     lostAbilities: {},
@@ -138,16 +139,15 @@ export const collectUnlocks = (
   for (const { sourceId, entryId, grant } of inOrder(reached)) {
     switch (grant.kind) {
       case "abilityPoints": {
-        const { amount, schoolIds, maxCircle, activeOnly } = grant;
-        // A pool that grows with a skill the character does not have yet.
-        if (!amount) break;
-        result.abilityPointPools.push({
-          sourceId,
-          amount,
-          ...(schoolIds === undefined ? {} : { schoolIds: [...schoolIds] }),
-          ...(maxCircle === undefined ? {} : { maxCircle }),
-          ...(activeOnly === undefined ? {} : { activeOnly }),
-        });
+        const { kind, per, when, ...pool } = grant;
+        if (pool.addTo) {
+          increases.set(
+            pool.addTo,
+            (increases.get(pool.addTo) ?? 0) + pool.amount,
+          );
+          break;
+        }
+        if (pool.amount) result.abilityPointPools.push({ sourceId, ...pool });
         break;
       }
       case "abilityLoss":
@@ -222,6 +222,8 @@ export const collectUnlocks = (
         break;
     }
   }
+  for (const pool of result.abilityPointPools)
+    pool.amount += increases.get(pool.sourceId) ?? 0;
   return result;
 };
 

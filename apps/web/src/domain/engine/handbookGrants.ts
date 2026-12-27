@@ -196,8 +196,8 @@ export const walkGrants = (
   level: number,
   /** Abilities the character owns outside grants (bought): an `abilityOrPoints` gives PU. */
   boughtIds: ReadonlySet<string> = new Set(),
-  /** Quests whose reward waits: they are reached, but nothing of theirs counts yet. */
-  isOpenQuest: (entryId: string) => boolean = () => false,
+  /** Pending quests and lost abilities: they are reached, but nothing of theirs counts yet. */
+  inactive: (entryId: string) => boolean = () => false,
 ): WalkResult => {
   const seen = new Set<string>();
   const usedPicks = new Set<string>();
@@ -237,6 +237,20 @@ export const walkGrants = (
       return;
     }
     const order = Math.max(sourceOrder, grant.when?.level ?? sourceOrder);
+    if (grant.kind === "points" && grant.perLevelUp) {
+      if (level <= 1) return;
+      result.grants.push({
+        sourceId,
+        entryId,
+        order,
+        grant: {
+          kind: "points",
+          pool: grant.pool,
+          amount: grant.amount * (level - 1),
+        },
+      });
+      return;
+    }
     if (grant.kind === "abilityOrPoints") {
       deferred.push({ root, sourceId, entryId, order, grant });
       return;
@@ -269,7 +283,7 @@ export const walkGrants = (
   ) => {
     if (seen.has(entryId)) return;
     seen.add(entryId);
-    if (isOpenQuest(entryId)) {
+    if (inactive(entryId)) {
       // Its picks stay saved for when the quest is done again.
       for (const grant of handbookGrantsFor(entryId)) {
         if (grant.kind === "choice" || grant.kind === "characteristicChoice")

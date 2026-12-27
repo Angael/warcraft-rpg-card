@@ -6,6 +6,7 @@ import type { HandbookSchoolId } from "@/domain/abilities/handbookAbilities";
 
 export interface AbilityPuItem {
   key: string;
+  abilityId?: string;
   schoolId?: HandbookSchoolId;
   circle?: number;
   active: boolean;
@@ -17,12 +18,14 @@ export interface AbilityPuPool {
   schoolIds?: readonly string[];
   maxCircle?: number;
   activeOnly?: boolean;
+  exceptAbilityIds?: readonly string[];
 }
 
 export const abilityPuPoolMatches = (
   pool: AbilityPuPool,
   item: AbilityPuItem,
 ): boolean =>
+  !(item.abilityId && pool.exceptAbilityIds?.includes(item.abilityId)) &&
   (!pool.schoolIds ||
     (item.schoolId !== undefined && pool.schoolIds.includes(item.schoolId))) &&
   (pool.maxCircle === undefined ||
@@ -34,7 +37,8 @@ type Edge = { to: number; remaining: number; reverse: number };
 const restrictions = (pool: AbilityPuPool) =>
   Number(pool.schoolIds !== undefined) +
   Number(pool.maxCircle !== undefined) +
-  Number(Boolean(pool.activeOnly));
+  Number(Boolean(pool.activeOnly)) +
+  Number(Boolean(pool.exceptAbilityIds));
 
 export const assignAbilityPuPools = (
   items: readonly AbilityPuItem[],

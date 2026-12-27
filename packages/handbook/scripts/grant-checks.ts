@@ -854,7 +854,7 @@ export const poolGrantIssues = (
   return issues;
 };
 
-const DECREASE = /zmniejsz|spada|traci/i;
+const DECREASE = /zmniejsz|spada|traci|mniej/i;
 const ONE_WORD = /dodatkow|jednorazowo|jeden|jedn[ąa]/i;
 
 /** Whether `text` states `amount` as a standalone number with the right sign. */
@@ -1000,10 +1000,10 @@ export const statStated = (
       names = DERIVED_STAT_WORDS[grant.stat as DerivedStat] ?? /$^/;
       break;
     case "abilityPoints":
-      names = /\bPU\b/;
+      names = /\bPU\b|Punkt[\wó]* Umiejętności/;
       break;
     case "points":
-      names = /\bPU\b|Punkt\w* Umiejętności/;
+      names = /\bPU\b|Punkt[\wó]* Umiejętności/;
       allowOneWord = true;
       break;
     case "armor":
@@ -1151,10 +1151,19 @@ export const statGrantIssues = (
           : "amount must be a non-zero integer";
       case "points":
         if (
+          grant.perLevelUp !== undefined &&
+          (grant.perLevelUp !== true || !/awans/i.test(entry.text))
+        )
+          return "perLevelUp requires an advance in the text";
+        if (
           !(GRANT_POINT_POOLS as readonly string[]).includes(String(grant.pool))
         )
           return "unknown pool";
-        return positiveInt(grant.amount)
+        return (
+          grant.perLevelUp
+            ? nonZeroInt(grant.amount)
+            : positiveInt(grant.amount)
+        )
           ? undefined
           : "amount must be positive";
       case "movement": {

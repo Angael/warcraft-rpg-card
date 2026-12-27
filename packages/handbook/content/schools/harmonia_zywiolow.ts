@@ -19,6 +19,17 @@ const data: SchoolFile = {
       id: "ability:harmonia_zywiolow:moc_duchow",
       kind: "ability",
       name: "Moc Duchów",
+      grants: [
+        { kind: "points", pool: "generalPu", amount: -1, perLevelUp: true },
+        {
+          kind: "abilityPoints",
+          amount: 3,
+          per: { of: "level", every: 1 },
+          activeOnly: true,
+          availableBooksOnly: true,
+          exceptAbilityIds: ["ability:harmonia_zywiolow:duch_przodkow"],
+        },
+      ],
       page: 330,
       text: "Szaman zyskuje o 1 mniej PU przy awansie na kolejne poziomy. W zamian, zyskuje pulę Punktów Umiejętności [3+poziom] do wykorzystania na zdolności aktywne z dostępnych dla siebie Ksiąg.\n\nZdolności poznane w ten sposób reprezentują moc wspierających Szamana Duchów, a nie jego własną siłę.\n\nSzaman może, podczas rytualnej modlitwy [zajmującej co najmniej 1 godzinę w całkowitym skupieniu], wymieniać dowolnie te zdolności aktywne.",
       circle: 1,

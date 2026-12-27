@@ -185,6 +185,9 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     also on an ability ("Szczęście Zabójcy": "Daje dodatkowy Punkt Przeznaczenia").
   - `movement` `{ movement, charge, run }`: "zasięg ruchów +1/+1/+2" (Ruch / Szarża / Bieg).
   - `speed` `{ amount }`: "zwiększa Szybkość o 3".
+  - `perLevelUp: true` on a points grant applies its signed amount once per advance from level 1.
+  - `availableBooksOnly` limits an ability pool to currently accessible books. `exceptAbilityIds` excludes purchases from that pool only.
+  - `addTo` on abilityPoints increases the named ability’s existing pool, inheriting all its restrictions. With no such pool the bonus is inactive.
   - `points` `{ pool, amount }`: PU. `generalPu` ("+1 PU", "Otrzymujesz 2 PU"), `freeBasicPu` (PU for
     basic skills; every class page's "+N PU na wybrane umiejętności podstawowe" is one), `battleSkillPu`, `advancedSkillPu`, `abilityPu`, `alchemyRecipePu` (PU for Księga Tajemnic
     Alchemicznych recipes: "3 PU do wydania na zawartość tejże księgi").

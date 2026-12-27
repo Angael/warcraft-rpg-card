@@ -4,7 +4,10 @@
  * Keep out: allocating the pools (abilityPuPools.ts, puSpending.ts).
  */
 import { circleLabel } from "@/domain/abilities/abilityBook";
-import { handbookSchool } from "@/domain/abilities/handbookAbilities";
+import {
+  handbookAbility,
+  handbookSchool,
+} from "@/domain/abilities/handbookAbilities";
 import type { AbilityPuPool } from "@/lib/abilityPuPools";
 import type { PuPool } from "@/lib/puSpending";
 
@@ -12,9 +15,20 @@ export interface AbilityPoolView extends PuPool {
   label: string;
 }
 
-type Restriction = Omit<AbilityPuPool, "amount">;
+type Restriction = Omit<AbilityPuPool, "amount"> & {
+  availableBooksOnly?: true;
+  sourceId?: string;
+};
 
-const poolLabel = ({ schoolIds, maxCircle, activeOnly }: Restriction) => {
+const poolLabel = ({
+  schoolIds,
+  maxCircle,
+  activeOnly,
+  availableBooksOnly,
+  sourceId,
+}: Restriction) => {
+  const source = availableBooksOnly && handbookAbility(sourceId);
+  if (source) return source.name;
   const books = schoolIds
     ?.map((id) => handbookSchool(id)?.name ?? id)
     .join(", ");

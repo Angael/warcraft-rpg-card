@@ -158,6 +158,15 @@ const summarizeEffect = (
         { label: abilityName(grant.abilityId), abilityId: grant.abilityId },
       ];
     case "abilityPoints": {
+      if (grant.addTo)
+        return [
+          {
+            label: bonusLabel(
+              grant,
+              ` PU do puli „${abilityName(grant.addTo)}”`,
+            ),
+          },
+        ];
       const books = grant.schoolIds?.map(schoolName).join(", ");
       return [
         {
@@ -277,7 +286,11 @@ const summarizeEffect = (
       return [{ label: swap ? `${label}, ${swap}` : label }];
     }
     case "points":
-      return [{ label: `${signed(grant.amount)} ${POOL_LABEL[grant.pool]}` }];
+      return [
+        {
+          label: `${signed(grant.amount)} ${POOL_LABEL[grant.pool]}${grant.perLevelUp ? " za każdy awans" : ""}`,
+        },
+      ];
     case "armor":
       return [
         {

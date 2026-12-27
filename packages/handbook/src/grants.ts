@@ -236,6 +236,9 @@ export interface AbilityPointsGrant {
   schoolIds?: string[];
   maxCircle?: 1 | 2;
   activeOnly?: true;
+  availableBooksOnly?: true;
+  addTo?: string;
+  exceptAbilityIds?: string[];
 }
 
 export interface AbilityLossGrant {
@@ -572,6 +575,7 @@ export type GrantPointPool = (typeof GRANT_POINT_POOLS)[number];
 export interface PointsGrant {
   kind: "points";
   pool: GrantPointPool;
+  perLevelUp?: true;
   amount: number;
 }
 
