@@ -390,6 +390,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "reactions",
+          amount: 1,
+          when: { activeStance: "ability:protekcja:stan_obronny" },
+        },
+      ],
     },
     {
       id: "ability:protekcja:ulepszony_stan_obronny",
@@ -401,6 +409,17 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 3,
       grants: [
+        {
+          kind: "armor",
+          amount: 1,
+          when: { activeStance: "ability:protekcja:stan_obronny" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "meleeDamage",
+          amount: 1,
+          when: { activeStance: "ability:protekcja:stan_obronny" },
+        },
         {
           kind: "resourceMax",
           resource: "health",

@@ -1,3 +1,4 @@
+import { useCharacterStore } from "@/store/characterStore";
 /**
  * Why: the player's own part of the fight in battle mode: their statuses, spelled out. What the GM has shown is on
  * the Kampania page (CampaignPage), not here. Whose turn it is, the order of play, the round, the turn time and "Zakończ turę" are in the
@@ -20,7 +21,7 @@ import { sendCampaignAction } from "../campaignStore";
 import { useOwnCampaign } from "../ownCampaign";
 import s from "./FightPanel.module.css";
 import { NumberField } from "./InlineField";
-import { EndedStatuses, StatusMark } from "./StatusMark";
+import { EndedStatuses, StanceMark, StatusMark } from "./StatusMark";
 
 export function FightPanelView({
   view,
@@ -33,7 +34,8 @@ export function FightPanelView({
   onSend: (action: CampaignAction) => Promise<boolean>;
 }) {
   const [failed, setFailed] = useState(false);
-  const hasStatuses = me.statuses.length > 0 || me.ended.length > 0;
+  const stance = useCharacterStore((state) => state.character.activeStanceId);
+  const hasStatuses = !!stance || me.statuses.length > 0 || me.ended.length > 0;
 
   const { rolling } = view.state;
   if (!rolling && !hasStatuses) return null;
@@ -77,6 +79,7 @@ export function FightPanelView({
 
       {hasStatuses ? (
         <div className={s.mine}>
+          <StanceMark id={stance} />
           {me.statuses.map((status) => (
             <StatusMark key={status.id} status={status} />
           ))}

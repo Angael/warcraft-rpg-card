@@ -110,6 +110,8 @@ export const GEAR_CONDITIONS = [
 ] as const;
 export type GearCondition = (typeof GEAR_CONDITIONS)[number];
 export interface GrantCondition {
+  minRage?: number;
+  activeStance?: string;
   gear?: GearCondition;
   level?: number;
   /** An entry passed to the grant walk, or a bought ability id. */
@@ -262,6 +264,7 @@ export interface AbilityLossGrant {
 /** "+10 do szansy na sukces wszystkich zdolności"; with `abilityId`, of that one ability only. */
 export interface AbilityChanceGrant {
   kind: "abilityChance";
+  strikeOnly?: true;
   abilityId?: string;
   amount: number;
   per?: GrantScale;
@@ -624,6 +627,8 @@ export const DERIVED_STATS = [
   "resistance",
   "blockChance",
   "meleeHit",
+  "shotHit",
+  "reactions",
   "meleeDamage",
   "shotDamage",
   "enchantedDamage",

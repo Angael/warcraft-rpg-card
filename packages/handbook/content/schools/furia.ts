@@ -250,6 +250,12 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 3,
       grants: [
+        {
+          kind: "derivedStat",
+          stat: "meleeDamage",
+          amount: 1,
+          when: { activeStance: "ability:furia:stan_berserkera", minRage: 6 },
+        },
         { kind: "movement", movement: 1, charge: 1, run: 2 },
         { kind: "speed", amount: 3 },
       ],

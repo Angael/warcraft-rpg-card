@@ -139,6 +139,8 @@ export interface ReachedGrant {
 
 /** What a grant's `when` is judged against. */
 export interface GrantContext {
+  rage?: number;
+  activeStanceId?: string;
   gear?: ReadonlySet<GearCondition>;
   level: number;
   /** Entries the character has, and bought ability ids. */
@@ -149,10 +151,14 @@ export interface GrantContext {
 /** Whether a grant's `when` holds (the only implementation; the UI reads it through the walk). */
 export const grantApplies = (
   when: GrantCondition | undefined,
-  { level, ownedIds, picks, gear }: GrantContext,
+  { level, ownedIds, picks, gear, activeStanceId, rage }: GrantContext,
 ): boolean =>
   !when ||
-  ((when.gear === undefined || gear?.has(when.gear) === true) &&
+  ((when.minRage === undefined || (rage ?? 0) >= when.minRage) &&
+    (when.activeStance === undefined ||
+      (when.activeStance === activeStanceId &&
+        ownedIds.has(when.activeStance))) &&
+    (when.gear === undefined || gear?.has(when.gear) === true) &&
     (when.level === undefined || level >= when.level) &&
     (when.has === undefined || ownedIds.has(when.has)) &&
     (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
@@ -201,7 +207,7 @@ export const walkGrants = (
   boughtIds: ReadonlySet<string> = new Set(),
   /** Pending quests and lost abilities: they are reached, but nothing of theirs counts yet. */
   inactive: (entryId: string) => boolean = () => false,
-  gear?: GrantContext["gear"],
+  facts: Pick<GrantContext, "gear" | "activeStanceId" | "rage"> = {},
 ): WalkResult => {
   const seen = new Set<string>();
   const usedPicks = new Set<string>();
@@ -209,7 +215,12 @@ export const walkGrants = (
     ...entries.map(({ entryId }) => entryId),
     ...boughtIds,
   ]);
-  const context: GrantContext = { level, ownedIds, picks, gear };
+  const context: GrantContext = {
+    level,
+    ownedIds,
+    picks,
+    ...facts,
+  };
   const result: WalkResult = {
     grants: [],
     choices: [],

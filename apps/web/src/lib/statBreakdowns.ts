@@ -185,6 +185,12 @@ export const statBreakdowns = (
   );
   return {
     armor,
+    reactions: defense(
+      "Reakcje na turę",
+      "Baza",
+      character.combatStats.reactions,
+      derived.derivedStats.reactions.bonus,
+    ),
     blocks: shields.map((item) => ({
       id: item.id,
       name: item.name,

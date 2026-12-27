@@ -1,5 +1,5 @@
 /**
- * Why: the save format (#35; v14 records held gear, v13 adds companions, v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
+ * Why: the save format (#35; v15 tracks one active stance, v14 records held gear, v13 adds companions, v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
  * fields of their own and keeps any number of the player's own resources, v8 keeps Energia and Gniew apart, v7 uses
  * handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
@@ -19,6 +19,7 @@
  * which re-hydrates after every change (`refreshDerivedFields`).
  * Keep out: the migrations (./migrateV1.ts, ./migrations/) and storage access.
  */
+import { isStance } from "@/domain/abilities/abilityTypes";
 import {
   withAlwaysKnownAlchemyRecipeIds,
   withoutAlwaysKnownAlchemyRecipeIds,
@@ -87,13 +88,13 @@ export const SAVE_V9_VERSION = 9 as const;
 /** v12 saves have no companions. */
 export const SAVE_V12_VERSION = 12 as const;
 /** Latest save version written by persist. */
-export const SAVE_VERSION = 14 as const;
+export const SAVE_VERSION = 15 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v14 save: player inputs only, with handbook IDs. */
-export interface SaveV14 {
+/** The v15 save: player inputs only, with handbook IDs. */
+export interface SaveV15 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -120,6 +121,7 @@ export interface SaveV14 {
   /** Handbook talents picked, one per talent level. */
   talentIds: string[];
   /** Picks inside grant choices of path options and talents (`choiceKey` → option id). */
+  activeStanceId?: string;
   grantChoices: Record<string, string>;
   /** Quest abilities: the player's counters and marks (domain/quests); absent when there are none. */
   quests?: QuestRecords;
@@ -181,13 +183,19 @@ export interface SaveV14 {
 }
 
 /** Before explicit equipment choices. */
+export type SaveV14 = Omit<SaveV15, "schemaVersion" | "activeStanceId"> & {
+  schemaVersion: 14;
+};
+export const isSaveV14 = (value: unknown): value is SaveV14 =>
+  isSaveShape(value, 14);
+
 export type SaveV13 = Omit<SaveV14, "schemaVersion"> & { schemaVersion: 13 };
 export const isSaveV13 = (value: unknown): value is SaveV13 =>
   isSaveShape(value, 13);
 
 /** A v12 save: no mounts or summoned creatures. */
 export type SaveV12 = Omit<
-  SaveV14,
+  SaveV15,
   "schemaVersion" | "companions" | "riddenCompanionId"
 > & { schemaVersion: typeof SAVE_V12_VERSION };
 /** A v11 save: weapons, armour and notes in separate places, equipment bonuses typed in as totals. */
@@ -328,7 +336,7 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
-export const toSave = (character: Character): SaveV14 => {
+export const toSave = (character: Character): SaveV15 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -348,8 +356,11 @@ export const toSave = (character: Character): SaveV14 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV14 = {
+  const save: SaveV15 = {
     schemaVersion: SAVE_VERSION,
+    ...(character.activeStanceId
+      ? { activeStanceId: character.activeStanceId }
+      : {}),
     name: character.name,
     raceId: character.raceId,
     originId: character.originId,
@@ -651,7 +662,7 @@ const savedPool = (current: number | undefined): Resource | undefined =>
   current === undefined ? undefined : { current, max: 0 };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV14): Character => {
+export const characterFromSave = (save: SaveV15): Character => {
   const defaults = createDefaultCharacter();
   // Older saves also hold `unlockedPerkIds` and `completedQuestIds`; the Herbalizm counter says both.
   const {
@@ -660,7 +671,7 @@ export const characterFromSave = (save: SaveV14): Character => {
     ...alchemy
   } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV14["alchemy"] & {
+  ) as SaveV15["alchemy"] & {
     unlockedPerkIds?: string[];
     completedQuestIds?: string[];
   };
@@ -712,6 +723,7 @@ export const characterFromSave = (save: SaveV14): Character => {
     raceCreationChoices: { ...save.raceCreationChoices },
     pathOptionIds: [...(save.pathOptionIds ?? [])],
     talentIds: [...(save.talentIds ?? [])],
+    activeStanceId: save.activeStanceId,
     grantChoices: { ...save.grantChoices },
     quests: cleanQuestRecords(save.quests),
     characteristics,
@@ -772,6 +784,15 @@ export const characterFromSave = (save: SaveV14): Character => {
     character.legacyDecisions = structuredClone(save.legacyDecisions);
   if (save.migration) character.migration = structuredClone(save.migration);
   const filled = fillDerivedFields(character);
+  if (
+    filled.activeStanceId &&
+    (!isStance(filled.activeStanceId) ||
+      !filled.abilities.abilities.some(
+        (a) => a.abilityId === filled.activeStanceId,
+      ))
+  ) {
+    return fillDerivedFields({ ...character, activeStanceId: undefined });
+  }
   return {
     ...filled,
     abilities: {
@@ -843,5 +864,5 @@ export const isSaveV12 = (value: unknown): value is SaveV12 =>
   isSaveShape(value, SAVE_V12_VERSION);
 
 /** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV14 =>
+export const isSave = (value: unknown): value is SaveV15 =>
   isSaveShape(value, SAVE_VERSION);

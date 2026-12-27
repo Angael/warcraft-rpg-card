@@ -214,6 +214,7 @@ interface CharacterState {
   setQuestCount: (questId: string, index: number, value: number) => void;
   setQuestDone: (questId: string, done: boolean) => void;
   /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
+  setStance: (id?: string) => void;
   setAbilityNote: (
     index: number,
     abilityId: string | undefined,
@@ -559,6 +560,8 @@ export const useCharacterStore = create<CharacterState>()(
             removeAbilityMutation(character, index),
           ),
 
+        setStance: (activeStanceId?: string) =>
+          updateCharacter((character) => ({ ...character, activeStanceId })),
         setAbilityNote: (
           index: number,
           abilityId: string | undefined,

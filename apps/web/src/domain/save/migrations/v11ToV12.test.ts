@@ -9,6 +9,7 @@ import { type SaveV11, characterFromSave, toSave } from "../saveV2";
 import { migrateV11ToV12 } from "./v11ToV12";
 import { migrateV12ToV13 } from "./v12ToV13";
 import { migrateV13ToV14 } from "./v13ToV14";
+import { migrateV14ToV15 } from "./v14ToV15";
 
 function v11({
   totals = {},
@@ -57,7 +58,9 @@ function v11({
 
 function upgrade(save: SaveV11) {
   const before = structuredClone(save);
-  const next = migrateV13ToV14(migrateV12ToV13(migrateV11ToV12(save)));
+  const next = migrateV14ToV15(
+    migrateV13ToV14(migrateV12ToV13(migrateV11ToV12(save))),
+  );
   expect(save).toEqual(before);
   expect(next.modifiers.some((m) => m.source === "equipment")).toBe(false);
   const character = characterFromSave(next);

@@ -5,6 +5,7 @@
  * Use in: ParticipantRow, FightPanel and the sidebar. `editor` (GM) wraps the mark's button in its editor
  * (StatusPopover). `StatusName` is the bare name in its colour, for lists of statuses to pick from.
  */
+import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
 import type { CampaignStatus } from "@wrpg/campaign";
 import {
@@ -29,6 +30,15 @@ export function StatusName({
       {children}
     </span>
   );
+}
+
+export function StanceMark({ id }: { id?: string }) {
+  const name = id && handbookNameOf(id);
+  return name ? (
+    <span className={s.mark} style={toneStyle("info")}>
+      {name}
+    </span>
+  ) : null;
 }
 
 /** Health at zero: worked out by the app, so there are no turns and nothing to edit. */

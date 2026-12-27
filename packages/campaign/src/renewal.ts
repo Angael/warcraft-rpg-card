@@ -35,6 +35,8 @@ export type PoolField =
   | "preparationPoints";
 
 export interface RenewalFacts {
+  /** Missing for legacy sheets, null when the player has no active stance. */
+  activeStanceId?: string | null;
   /** A pool the character lacks is absent. */
   current: Partial<Record<PoolField, number>>;
   limits: ResourceLimits | null;
@@ -47,10 +49,14 @@ export const renewalFacts = (
   limits: ResourceLimits | null,
   ids: Iterable<string>,
 ): RenewalFacts | null => {
-  const resources = (character as SavedCharacter | null)?.resources;
+  const save = character as SavedCharacter | null;
+  const resources = save?.resources;
   if (!resources) return null;
   const { energy, rage, triumph, runicPower } = resources;
   return {
+    ...((save.schemaVersion ?? 0) >= 15
+      ? { activeStanceId: save.activeStanceId ?? null }
+      : {}),
     current: {
       health: resources.health,
       ...(energy === undefined ? {} : { energy }),
@@ -161,6 +167,15 @@ export const turnLines = (
 
   return [
     ...base,
+    ...ownedRules(facts, "turn")
+      .filter(
+        (rule) =>
+          rule.at === at &&
+          rule.stance &&
+          rule.stance === facts.activeStanceId &&
+          (current.rage ?? 0) >= (rule.minRage ?? 0),
+      )
+      .flatMap((rule) => linesOf(rule, facts)),
     ...activeRules(subject, facts)
       .filter(
         (rule) =>
@@ -267,6 +282,7 @@ const turnQuestions = (
   return ownedRules(facts, "turn").filter(
     (rule) =>
       rule.at === at &&
+      (!rule.stance || facts.activeStanceId === undefined) &&
       (after.current.rage ?? 0) >= (rule.minRage ?? 0) &&
       hasRoom(rule, after),
   );

@@ -77,6 +77,7 @@ export interface HandbookUnlocks {
   abilities: Map<string, string[]>;
   lostAbilities: Record<string, string[]>;
   abilityPointPools: AbilityPointPool[];
+  strikeChances: SourcePart[];
   abilityChances: SourcePart[];
   /** Chance bonuses of one ability: its id → parts. */
   ownChances: Record<string, SourcePart[]>;
@@ -126,6 +127,7 @@ export const collectUnlocks = (
     abilities: new Map(),
     lostAbilities: {},
     abilityPointPools: [],
+    strikeChances: [],
     abilityChances: [],
     ownChances: {},
     schoolAccess: {},
@@ -155,9 +157,11 @@ export const collectUnlocks = (
         pushUnique(listAt(result.lostAbilities, grant.abilityId), sourceId);
         break;
       case "abilityChance":
-        (grant.abilityId
-          ? listAt(result.ownChances, grant.abilityId)
-          : result.abilityChances
+        (grant.strikeOnly
+          ? result.strikeChances
+          : grant.abilityId
+            ? listAt(result.ownChances, grant.abilityId)
+            : result.abilityChances
         ).push({ sourceId, amount: grant.amount });
         break;
       case "ability": {

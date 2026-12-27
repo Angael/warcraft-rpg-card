@@ -308,6 +308,13 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "armor",
+          amount: 1,
+          when: { activeStance: "ability:ksiega_mrozu:lodowa_tarcza" },
+        },
+      ],
     },
     {
       id: "ability:ksiega_mrozu:zlodowacenie",

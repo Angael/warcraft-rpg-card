@@ -209,6 +209,7 @@ export interface Character {
    * Creation, path and talent grant picks, stored by `choiceKey(entryId, choiceId)`.
    * Older saves can supply creation picks through the legacy summary fields.
    */
+  activeStanceId?: string;
   grantChoices: Record<string, string>;
   /** Quest abilities: the player's counters and marks (domain/quests). Saved. */
   quests?: import("@/domain/quests/quests").QuestRecords;

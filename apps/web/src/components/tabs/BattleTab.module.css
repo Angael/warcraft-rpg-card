@@ -202,3 +202,7 @@
 .abilitySearch {
   width: min(280px, 50vw);
 }
+
+.attackPanelValue[data-modified] {
+  color: var(--tone-info);
+}

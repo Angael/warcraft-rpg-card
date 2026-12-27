@@ -51,7 +51,16 @@ export function DerivedStats({ character }: { character: Character }) {
     breakdown: StatBreakdown,
     hint: string,
   ): StatLine => {
-    if (!ridden) return { label, value: own, unit: "j", breakdown, hint };
+    if (!ridden)
+      return {
+        label,
+        modified:
+          movement.bonus[stat === "move" ? "movement" : stat].total !== 0,
+        value: own,
+        unit: "j",
+        breakdown,
+        hint,
+      };
     // Written by hand it may be "7 j." or a formula, and a bone mount's is relative to the living one.
     const written = ridden.view.block.stats[stat];
     const value = statNumber(written, formulaValuesOf(character));
@@ -128,20 +137,29 @@ export function DerivedStats({ character }: { character: Character }) {
     {
       title: "Reakcje",
       icon: <Zap size={15} />,
-      lines: (
-        [
-          ["Parada", "skill:parada", "parry"],
-          ["Unik", "skill:unik", "dodge"],
-          ["Koncentracja", "skill:koncentracja", "focus"],
-          ["Wytrzymałość", "skill:wytrzymalosc", "endurance"],
-        ] as const
-      ).map(([label, key, stat]) => ({
-        label,
-        value: derived.skills[key]?.chances[0] ?? 0,
-        unit: "%",
-        breakdown: explained[stat],
-        hint: GAME_TOOLTIPS[key],
-      })),
+      lines: [
+        {
+          label: "Na turę",
+          value: explained.reactions.result,
+          breakdown: explained.reactions,
+          modified: derived.derivedStats.reactions.bonus.total !== 0,
+        },
+        ...(
+          [
+            ["Parada", "skill:parada", "parry"],
+            ["Unik", "skill:unik", "dodge"],
+            ["Koncentracja", "skill:koncentracja", "focus"],
+            ["Wytrzymałość", "skill:wytrzymalosc", "endurance"],
+          ] as const
+        ).map(([label, key, stat]) => ({
+          label,
+          modified: !!derived.skills[key]?.chanceBonus.total,
+          value: derived.skills[key]?.chances[0] ?? 0,
+          unit: "%",
+          breakdown: explained[stat],
+          hint: GAME_TOOLTIPS[key],
+        })),
+      ],
     },
     {
       title: ridden ? "Ruch w siodle" : "Ruch",

@@ -260,6 +260,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "reactions",
+          amount: 1,
+          when: { activeStance: "ability:ksiega_pojedynkow:pozycja_obronna" },
+        },
+      ],
     },
     {
       id: "ability:ksiega_pojedynkow:rytm_walki",

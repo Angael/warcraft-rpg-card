@@ -125,6 +125,20 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "skillChance",
+          skillId: "skill:spostrzegawczosc",
+          amount: 10,
+          when: { activeStance: "ability:strzelectwo:aspekt_sokola" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "shotHit",
+          amount: 5,
+          when: { activeStance: "ability:strzelectwo:aspekt_sokola" },
+        },
+      ],
     },
     {
       id: "ability:strzelectwo:duchowe_mistrzostwo",

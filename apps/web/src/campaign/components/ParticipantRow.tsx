@@ -39,7 +39,12 @@ import s from "./ParticipantRow.module.css";
 import { CharacterPortrait, CreaturePortrait, nextKind } from "./Portrait";
 import { RemoveButton } from "./RemoveButton";
 import { ResourceValue } from "./ResourceValue";
-import { EndedStatuses, StatusMark, UnconsciousMark } from "./StatusMark";
+import {
+  EndedStatuses,
+  StanceMark,
+  StatusMark,
+  UnconsciousMark,
+} from "./StatusMark";
 import { StatusPopover } from "./StatusPopover";
 
 export interface ParticipantRowProps extends Partial<BoardRowProps> {
@@ -115,7 +120,14 @@ export function ParticipantRow({
       data-gm={isGm || undefined}
       data-gm-layout={gmLayout || undefined}
       data-creature={kind !== "character" || undefined}
-      data-bare={!(unconscious || statuses.length || ended.length) || undefined}
+      data-bare={
+        !(
+          character?.activeStanceId ||
+          unconscious ||
+          statuses.length ||
+          ended.length
+        ) || undefined
+      }
       data-unnamed={(isEditable && isUnnamed(name)) || undefined}
       data-active={isActive || undefined}
       data-out={!inCombat || undefined}
@@ -270,6 +282,7 @@ export function ParticipantRow({
 
       <div className={s.statuses}>
         {unconscious ? <UnconsciousMark /> : null}
+        <StanceMark id={character?.activeStanceId} />
         {statuses.map((status) => (
           <StatusMark
             key={status.id}

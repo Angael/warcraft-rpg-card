@@ -272,6 +272,20 @@ const skillGrantIssues = (
   if (kind === "skillChance") {
     if (!positiveInt(grant.amount) || grant.amount > MAX_CHANCE_BONUS)
       return [`skillChance ${skillId}: amount must be 1..${MAX_CHANCE_BONUS}`];
+    if (
+      [
+        "skill:unik",
+        "skill:parada",
+        "skill:wytrzymalosc",
+        "skill:koncentracja",
+      ].includes(skillId) &&
+      clausesOf(entry).some(
+        (c) =>
+          /szansę na sukces akcji reakcji/i.test(c) &&
+          amountIn(c, grant.amount as number),
+      )
+    )
+      return [];
     if (!chanceStated(entry, skillId, grant.amount, skills))
       return [
         `skillChance ${skillId} ${grant.amount}: no clause in the text names the skill with ${grant.amount}`,
@@ -352,6 +366,23 @@ const conditionIssues = (
   const { when } = grant;
   if (!isObject(when)) return ["when: must be an object"];
   const issues: string[] = [];
+  if (
+    when.minRage !== undefined &&
+    (!positiveInt(when.minRage) ||
+      !clausesOf(entry).some(
+        (c) => /Gniewu/i.test(c) && amountIn(c, Number(when.minRage)),
+      ))
+  )
+    issues.push("when.minRage: expected a stated rage threshold");
+  const stance =
+    typeof when.activeStance === "string"
+      ? byId.get(when.activeStance)
+      : undefined;
+  if (
+    when.activeStance !== undefined &&
+    (stance?.kind !== "ability" || !/\bstan\b/i.test(stance.fields?.Typ ?? ""))
+  )
+    issues.push("when.activeStance: expected a stance");
   if (
     when.gear !== undefined &&
     !(GEAR_CONDITIONS as readonly unknown[]).includes(when.gear)
@@ -897,7 +928,9 @@ const DERIVED_STAT_WORDS: Record<DerivedStat, RegExp> = {
   chargeDamage: /Szarż/i,
   maxLoad: /Obciążeni/i,
   resistance: /Odporności? na Magię|Odporność na Magię/i,
-  blockChance: /blok/i,
+  blockChance: /blok|szansę na sukces akcji reakcji/i,
+  shotHit: /trafienie Strzałem podstawowym/i,
+  reactions: /dodatkow.+akcj.+reakcji/i,
   meleeHit: /atak/i,
   meleeDamage: /(?=.*atak)(?=.*obraże[ńn])/i,
   shotDamage: /(?=.*strzał)(?=.*obraże[ńn])/i,
@@ -1014,6 +1047,7 @@ export const statStated = (
       names = /Szybkoś/i;
       break;
     case "derivedStat":
+      allowOneWord = grant.stat === "reactions";
       names = DERIVED_STAT_WORDS[grant.stat as DerivedStat] ?? /$^/;
       break;
     case "abilityPoints":
@@ -1024,9 +1058,21 @@ export const statStated = (
       allowOneWord = true;
       break;
     case "armor":
+      if (entry.kind === "ability" && entry.fields?.Pancerz === `+${amount}`)
+        return true;
       names = /Pancerz/i;
       break;
     case "movement": {
+      if (
+        grant.movement === grant.charge &&
+        grant.charge === grant.run &&
+        clausesOf(entry).some(
+          (c) =>
+            /zasięg wszystkich ruchów/i.test(c) &&
+            amountIn(c, grant.movement as number),
+        )
+      )
+        return true;
       const m = `\\+?${grant.movement}\\s*/\\s*\\+?${grant.charge}\\s*/\\s*\\+?${grant.run}(?![0-9])`;
       return clausesOf(entry).some(
         (clause) => /ruch/i.test(clause) && new RegExp(m).test(clause),

@@ -47,6 +47,7 @@ import {
   useFormulaValues,
 } from "@/components/shared/FormulaText";
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
+import { isStance } from "@/domain/abilities/abilityTypes";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import type { QuestState } from "@/domain/quests/quests";
 import {
@@ -58,7 +59,7 @@ import {
 } from "@/lib/formula";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, IconButton, Tooltip, cx } from "@/ui";
+import { Group, IconButton, PlainButton, Tooltip, cx } from "@/ui";
 import {
   Crosshair,
   Edit3,
@@ -72,6 +73,22 @@ import {
 } from "lucide-react";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
 import s from "./AbilityCard.module.css";
+
+function StanceToggle({ id }: { id: string }) {
+  const active = useCharacterStore(
+    (state) => state.character.activeStanceId === id,
+  );
+  const setStance = useCharacterStore((state) => state.setStance);
+  return (
+    <PlainButton
+      className={s.stance}
+      aria-pressed={active}
+      onClick={() => setStance(active ? undefined : id)}
+    >
+      {active ? "Aktywny · zakończ stan" : "Po rzuceniu włącz stan"}
+    </PlainButton>
+  );
+}
 
 interface AbilityCardProps {
   abilityIndex: number;
@@ -141,7 +158,13 @@ function SpellChance({
         ? { content: <FormulaBreakdown segment={seg} /> }
         : { title: raw })}
     >
-      <span className={cx(s.chance, !isNumber && s.chanceText)}>
+      <span
+        className={cx(
+          s.chance,
+          !!chanceBonuses?.length && s.modified,
+          !isNumber && s.chanceText,
+        )}
+      >
         {number}
         {isNumber ? <small>%</small> : null}
       </span>
@@ -450,6 +473,13 @@ export function AbilityCard({
             ) : null}
             <ManualMark entryId={ability.abilityId} lead=" · " />
           </span>
+          {noteEditable &&
+          ability.abilityId &&
+          isStance(ability.abilityId) &&
+          !derived?.lostBy &&
+          !derived?.closedCircle ? (
+            <StanceToggle id={ability.abilityId} />
+          ) : null}
         </div>
         {actions.length ? (
           <Group gap={2} wrap="nowrap">

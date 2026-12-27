@@ -39,6 +39,7 @@ export interface RenewalRule {
   lowHealth?: true;
   /** Works only with at least this much Gniew. */
   minRage?: number;
+  stance?: string;
 }
 
 export const RENEWAL_RULES: readonly RenewalRule[] = [
@@ -161,6 +162,7 @@ export const RENEWAL_RULES: readonly RenewalRule[] = [
     at: "end",
     gain: { health: 2 },
     minRage: 6,
+    stance: "ability:furia:stan_berserkera",
   },
 ];
 

@@ -65,6 +65,8 @@ export interface EngineInputs {
   talentIds: string[];
   /** Armour slots with something worn in them ("Głowa"). */
   wornArmorSlots?: string[];
+  rage?: number;
+  activeStanceId?: string;
   gearFacts?: ReturnType<typeof gearFacts>;
   /** The player's counters and marks of the other quests (domain/quests). */
   quests?: QuestRecords;
@@ -135,6 +137,8 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
     // A v1 record has no item list; the migrator converts its armour last.
+    rage: character.resources?.rage?.current,
+    activeStanceId: character.activeStanceId,
     gearFacts: gearFacts(character.gear ?? []),
     wornArmorSlots: (character.gear ?? []).flatMap((item) =>
       isWorn(item) && item.slot ? [item.slot] : [],

@@ -27,6 +27,7 @@ import { questionText, sheetRenewalOf } from "./ownRenewal";
 import { questionNow } from "./useOwnRenewal";
 
 interface Who {
+  activeStanceId?: string;
   race?: string;
   /** "class" or "class:path". */
   class: string;
@@ -45,6 +46,7 @@ const characterOf = (who: Who): Character => {
     toSave({
       ...base,
       isCreated: true,
+      activeStanceId: who.activeStanceId,
       raceId: `race:${who.race ?? "ludzie"}`,
       classId: `class:${classId}`,
       pathId,
@@ -252,20 +254,6 @@ const ASKED: AskCase[] = [
     gives: { health: 1, energy: 1, stamina: 1 },
     before: { health: 1, energy: 1, stamina: 1 },
   },
-  {
-    rule: "ability:furia:ulepszony_stan_berserkera",
-    class: "wojownik",
-    level: 10,
-    abilities: ["ability:furia:ulepszony_stan_berserkera"],
-    certain: 0,
-    at: "end",
-    yes: "Zdrowie +2",
-    no: "Bez zmian",
-    pays: "yes",
-    gives: { health: 2 },
-    // The turn's own point makes it the six the rule needs.
-    before: { health: 1, rage: 5 },
-  },
 ];
 
 interface CountedCase extends Who {
@@ -278,7 +266,26 @@ interface CountedCase extends Who {
   end: ResourceValues;
 }
 
+const berserk = {
+  class: "wojownik",
+  level: 10,
+  abilities: [
+    "ability:furia:ulepszony_stan_berserkera",
+    "ability:furia:stan_berserkera",
+  ],
+  activeStanceId: "ability:furia:stan_berserkera",
+};
 const COUNTED: CountedCase[] = [
+  {
+    ...berserk,
+    name: "Active Berserker at six rage",
+    rules: [berserk.abilities[0]!],
+    before: { health: 1, rage: 5 },
+    begin: { health: 1 },
+    start: { health: 1, rage: 6 },
+    end: { health: 3 },
+  },
+
   {
     name: "Gladiator with Zapas Gniewu",
     rules: [
@@ -477,12 +484,22 @@ describe.each(ASKED)("$rule", (who) => {
 });
 
 it("Ulepszony Stan Berserkera is not asked about below 6 Gniewu", () => {
-  const berserk = ASKED.find(({ rule }) => rule.endsWith("berserkera"));
-  if (!berserk) throw new Error("Missing case");
   const fight = fightOf(berserk, { health: 1, rage: 4 });
   fight.begin();
   fight.startTurn();
   fight.endTurn();
   expect(fight.pools().rage).toBe(5);
+  expect(fight.ask()).toBeUndefined();
+});
+
+it("does not heal or ask for an inactive stance on a current sheet", () => {
+  const fight = fightOf(
+    { ...berserk, activeStanceId: undefined },
+    { health: 1, rage: 6 },
+  );
+  fight.begin();
+  fight.startTurn();
+  fight.endTurn();
+  expect(fight.pools().health).toBe(1);
   expect(fight.ask()).toBeUndefined();
 });

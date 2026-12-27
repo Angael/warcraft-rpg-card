@@ -295,6 +295,50 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "skillChance",
+          skillId: "skill:unik",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:parada",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:wytrzymalosc",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:koncentracja",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "blockChance",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "meleeHit",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "abilityChance",
+          strikeOnly: true,
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+      ],
     },
     {
       id: "ability:orez:ulepszony_stan_bitewny",

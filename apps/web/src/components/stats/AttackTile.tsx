@@ -35,6 +35,7 @@ type AttackMode = "melee" | "shot" | "throw" | "improvised";
 interface AttackPanelRow {
   label: string;
   value: string;
+  modified?: boolean;
   tooltip?: ReactNode;
 }
 
@@ -69,9 +70,9 @@ const formatMetric = (value: number): string =>
 const withHitBonuses = (
   hit: WeaponHitCalculation,
   { riding, derivedStats, modifierLabels }: CharacterDerived,
-  basicMelee = false,
+  basic?: "meleeHit" | "shotHit",
 ): WeaponHitCalculation => {
-  const parts = basicMelee ? derivedStats.meleeHit.bonus.parts : [];
+  const parts = basic ? derivedStats[basic].bonus.parts : [];
   const penalty = riding.mounted ? riding.actions : 0;
   if (!penalty && !parts.length) return hit;
   const totalChance =
@@ -128,7 +129,10 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
               >
                 {row.label}
               </Text>
-              <Text className={battleClasses.attackPanelValue}>
+              <Text
+                className={battleClasses.attackPanelValue}
+                data-modified={row.modified || undefined}
+              >
                 {row.value}
               </Text>
             </div>
@@ -179,7 +183,7 @@ export function AttackTile() {
   const meleeHit = withHitBonuses(
     calculateWeaponHitCalculation("melee", ws, bs, mbbRank, mbsRank, 0),
     derived,
-    true,
+    "meleeHit",
   );
   const chargeHit = withHitBonuses(
     calculateWeaponHitCalculation("melee", ws, bs, mbbRank, mbsRank, 10),
@@ -188,6 +192,7 @@ export function AttackTile() {
   const shotHit = withHitBonuses(
     calculateWeaponHitCalculation("ranged", ws, bs, mbbRank, mbsRank, 0),
     derived,
+    "shotHit",
   );
   const throwHit = withHitBonuses(
     calculateWeaponHitCalculation("thrown", ws, bs, mbbRank, mbsRank, 0),
@@ -212,6 +217,7 @@ export function AttackTile() {
               {
                 label: "Trafienie",
                 value: meleeHit.totalChanceLabel,
+                modified: derived.derivedStats.meleeHit.bonus.total !== 0,
                 tooltip: hitTooltip(meleeHit),
               },
             ],
@@ -242,6 +248,7 @@ export function AttackTile() {
                 {
                   label: "Trafienie",
                   value: shotHit.totalChanceLabel,
+                  modified: derived.derivedStats.shotHit.bonus.total !== 0,
                   tooltip: hitTooltip(shotHit),
                 },
                 {

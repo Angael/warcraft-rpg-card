@@ -33,6 +33,7 @@
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
+import { isStrike } from "@/domain/abilities/abilityTypes";
 import {
   FIELD_EXPERIENCE_ID,
   HERBALISM_QUESTS,
@@ -392,14 +393,14 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
   // A lost ability may itself grant bonuses. Resolve losses in source order
   // before following those grants, including any choices or nested abilities.
   const walk = (inactive: (id: string) => boolean) =>
-    walkGrants(
-      entries,
-      inputs.grantChoices,
-      inputs.level,
-      bought,
-      inactive,
-      inputs.gearFacts?.conditions,
-    );
+    walkGrants(entries, inputs.grantChoices, inputs.level, bought, inactive, {
+      gear: inputs.gearFacts?.conditions,
+      activeStanceId:
+        inputs.activeStanceId && !inactive(inputs.activeStanceId)
+          ? inputs.activeStanceId
+          : undefined,
+      rage: inputs.rage,
+    });
   const pending = (id: string) => isQuest(id) && !doneQuests.has(id);
   let walked = walk(pending);
   if (walked.grants.some(({ grant }) => grant.kind === "abilityLoss")) {
@@ -631,6 +632,7 @@ const deriveWith = (
     if (ability.handbookId.startsWith("ability:")) {
       for (const part of [
         ...unlocks.abilityChances,
+        ...(isStrike(ability.handbookId) ? unlocks.strikeChances : []),
         ...(unlocks.ownChances[ability.handbookId] ?? []),
       ])
         addPart(ability.chanceBonus, part.sourceId, part.amount);

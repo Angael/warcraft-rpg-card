@@ -70,6 +70,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "reactions",
+          amount: 1,
+          when: { activeStance: "ability:przetrwanie:aspekt_malpy" },
+        },
+      ],
     },
     {
       id: "ability:przetrwanie:ognista_pulapka",
@@ -152,6 +160,31 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "armor",
+          amount: 1,
+          when: { activeStance: "ability:przetrwanie:aspekt_zolwia" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:wytrzymalosc",
+          amount: 10,
+          when: { activeStance: "ability:przetrwanie:aspekt_zolwia" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:koncentracja",
+          amount: 10,
+          when: { activeStance: "ability:przetrwanie:aspekt_zolwia" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "reactions",
+          amount: 3,
+          when: { activeStance: "ability:przetrwanie:aspekt_zolwia" },
+        },
+      ],
     },
     {
       id: "ability:przetrwanie:pulapki_miotane",

@@ -309,6 +309,19 @@ const PARTS: Readonly<Record<string, string>> = {
 
 /** Entries that need words of their own. */
 const WORDED: Readonly<Record<string, ManualEntry>> = {
+  "ability:furia:stan_berserkera": {
+    hint: "Po otrzymaniu obrażeń dodaj Gniew na pasku.",
+  },
+  "ability:ksiega_pojedynkow:pozycja_bojowa": {
+    hint: "Dodaj dodatkowy Gniew za atak podstawowy na pasku.",
+  },
+  "ability:woda:dar_tronu_glebin": {
+    hint: "Zwiększ Życie Żywiołaka na początku tury.",
+  },
+  "ability:wladza_nad_zwierzetami:aspekt_geparda": {
+    part: "Towarzysz",
+    hint: "Dolicz premię do ruchu Towarzysza.",
+  },
   "ability:ksiega_kosmosu:wywyzszenie_konstelara": {
     part: "Obrażenia i leczenie",
     hint: "Obrażenia odejmuj od Energii. Efekt, który przywraca Życie, daje połowę tej wartości jako Energię (minimum 1). Dodaj ją na pasku.",

@@ -75,6 +75,8 @@ const DERIVED_STAT_LABEL: Record<DerivedStat, string> = {
   magicSkills: " UM",
   resistance: " Odporności na Magię",
   blockChance: " do bloku",
+  shotHit: " do trafienia strzałem podstawowym",
+  reactions: " do liczby reakcji",
   meleeHit: " do trafienia atakiem podstawowym",
   meleeDamage: " obrażeń ataku podstawowego",
   shotDamage: " obrażeń strzału podstawowego",

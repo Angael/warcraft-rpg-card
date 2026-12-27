@@ -604,6 +604,15 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      grants: [
+        {
+          kind: "movement",
+          movement: 1,
+          charge: 1,
+          run: 2,
+          when: { activeStance: "ability:powietrze:dar_czterech_wiatrow" },
+        },
+      ],
     },
     {
       id: "ability:powietrze:natarcie_burzy",
