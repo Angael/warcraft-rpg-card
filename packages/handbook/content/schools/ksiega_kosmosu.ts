@@ -188,6 +188,10 @@ const data: SchoolFile = {
     },
     {
       id: "ability:ksiega_kosmosu:supernowa",
+      puDiscount: {
+        boughtId: "ability:ksiega_mocy_tajemnych:tajemna_eksplozja",
+        amount: 1,
+      },
       kind: "ability",
       name: "Supernowa",
       page: 443,

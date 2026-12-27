@@ -385,6 +385,10 @@ const data: SchoolFile = {
     },
     {
       id: "ability:ksiega_ognia:ogniste_pociski",
+      puDiscount: {
+        boughtId: "ability:ksiega_mocy_tajemnych:tajemne_pociski",
+        amount: 1,
+      },
       kind: "ability",
       name: "Ogniste pociski",
       page: 375,

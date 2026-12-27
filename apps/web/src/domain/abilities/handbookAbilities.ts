@@ -28,7 +28,10 @@ import {
 const INDEX = ABILITY_TEXT_INDEX;
 
 export type { HandbookSchoolId } from "@/domain/engine/derive";
-import type { HandbookSchoolId } from "@/domain/engine/derive";
+import type {
+  DerivedCharacter,
+  HandbookSchoolId,
+} from "@/domain/engine/derive";
 
 export type SourceCategory =
   | "race"
@@ -58,6 +61,7 @@ export interface HandbookAbility {
   activation?: string;
   /** PU price when bought from a book (handbook rule, see abilityPuPrice); 0 for others or unprinted. */
   puCost: number;
+  puDiscount?: AbilityTextEntry["puDiscount"];
   /** Purchase requirements, verbatim: for the buy book's "Przy wykupie" box. */
   requirements: readonly string[];
   requirementRules?: readonly (RequirementRule[] | null)[];
@@ -167,6 +171,7 @@ export const handbookAbility = (
         }
       : {}),
     ...(entry.activation ? { activation: entry.activation } : {}),
+    ...(entry.puDiscount ? { puDiscount: entry.puDiscount } : {}),
     puCost: schoolId ? (abilityPuPrice(entry) ?? 0) : 0,
     requirements: (entry.requirements ?? []).map(stripLinks),
     ...(entry.requirementRules
@@ -250,7 +255,10 @@ export interface ResolvedAbility {
  * A saved ability with its handbook text: a catalog ability (`abilityId`)
  * shows the rule text, a custom one its own. Granted abilities cost nothing.
  */
-export const resolveAbility = (ability: Ability): ResolvedAbility => {
+export const resolveAbility = (
+  ability: Ability,
+  derived?: DerivedCharacter,
+): ResolvedAbility => {
   const entry = handbookAbility(ability.abilityId);
   const granted = (ability.grantedBySourceIds ?? []).some((id) => id.trim());
   return {
@@ -263,9 +271,23 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
     ...(entry?.summons ? { summons: entry.summons } : {}),
     puCost: granted
       ? 0
-      : Math.max(0, entry ? entry.puCost : (ability.puCost ?? 0)),
+      : Math.max(
+          0,
+          entry ? purchasePrice(entry, derived) : (ability.puCost ?? 0),
+        ),
     helperNote: ability.helperNote ?? "",
     source: entry?.source.label ?? "",
     sourceCategory: entry?.source.category ?? "custom",
   };
 };
+
+/** Current choices determine the price, including when a prerequisite is removed. */
+export function purchasePrice(
+  ability: HandbookAbility,
+  derived?: DerivedCharacter,
+) {
+  const discount = ability.puDiscount;
+  return discount && derived?.abilities[discount.boughtId]?.bought
+    ? Math.max(0, ability.puCost - discount.amount)
+    : ability.puCost;
+}

@@ -6,6 +6,7 @@
 import {
   type HandbookAbility,
   handbookAbility,
+  purchasePrice,
 } from "@/domain/abilities/handbookAbilities";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { DerivedCharacter } from "@/domain/engine/derive";
@@ -118,7 +119,10 @@ const abilitySpending = (character: Character, derived: DerivedCharacter) => {
     const paidCost =
       granted || (bought && isBookRefunded(catalog, derived))
         ? 0
-        : Math.max(0, catalog?.puCost ?? ability.puCost ?? 0);
+        : Math.max(
+            0,
+            catalog ? purchasePrice(catalog, derived) : (ability.puCost ?? 0),
+          );
 
     return {
       abilityKey: ability.abilityId ?? `custom:${index}`,
@@ -177,8 +181,8 @@ export const generalPuCostOf = (
       isBookRefunded(ability, derived)
     )
       return 0;
-    if (ability.puCost === 0 || totalCapacity <= coveredBefore)
-      return ability.puCost;
+    const price = purchasePrice(ability, derived);
+    if (price === 0 || totalCapacity <= coveredBefore) return price;
 
     const item = handbookPuItem(
       ability,
@@ -186,7 +190,7 @@ export const generalPuCostOf = (
       totalCapacity - coveredBefore,
     );
     const eligible = pools.map((pool) => abilityPuPoolMatches(pool, item));
-    if (!eligible.some(Boolean)) return ability.puCost;
+    if (!eligible.some(Boolean)) return price;
 
     // Offers eligible for the same pools share the same marginal coverage
     // limit, even if they have different costs.
@@ -197,7 +201,7 @@ export const generalPuCostOf = (
       coverage = totalCovered(after.spentByPool) - coveredBefore;
       extraCoverage.set(key, coverage);
     }
-    return Math.max(0, ability.puCost - coverage);
+    return Math.max(0, price - coverage);
   };
 };
 
