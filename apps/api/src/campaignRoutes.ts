@@ -152,8 +152,9 @@ export function addCampaignRoutes(
   const renewResources = (
     { user_id, slug }: { user_id: number; slug: string },
     edit: Parameters<Db["editResources"]>[2],
+    mode?: "turnGain",
   ) => {
-    if (db.editResources(user_id, slug, edit) === true)
+    if (db.editResources(user_id, slug, edit, mode) === true)
       characterSaved(user_id, slug);
   };
 
@@ -162,6 +163,7 @@ export function addCampaignRoutes(
     id: string,
     participantId: string,
     count: (participant: Participant, facts: RenewalFacts) => RenewalStep,
+    mode: "turnGain" | "opening" = "turnGain",
   ) => {
     const campaign = db.campaign(id);
     const participant =
@@ -173,19 +175,23 @@ export function addCampaignRoutes(
       .campaignMembers(id)
       .find((m) => characterParticipantId(m.user_id, m.slug) === participantId);
     if (!participant || !member) return;
-    renewResources(member, (character, envelope) => {
-      const facts = savedRenewalFacts(character, envelope);
-      if (!facts) return {};
-      const { values, renewal } = count(participant, facts);
-      db.updateCampaignState(id, (state) =>
-        applyAction(
-          state,
-          { type: "renewalCounted", participantId, renewal },
-          () => "",
-        ),
-      );
-      return values;
-    });
+    renewResources(
+      member,
+      (character, envelope) => {
+        const facts = savedRenewalFacts(character, envelope);
+        if (!facts) return {};
+        const { values, renewal } = count(participant, facts);
+        db.updateCampaignState(id, (state) =>
+          applyAction(
+            state,
+            { type: "renewalCounted", participantId, renewal },
+            () => "",
+          ),
+        );
+        return values;
+      },
+      mode === "turnGain" ? mode : undefined,
+    );
   };
 
   /** What the action did to turns, counted in the order of the table: fight start, turn end, turn start, fight end. */
@@ -208,13 +214,14 @@ export function addCampaignRoutes(
       );
     if (!before.combat && combat)
       for (const { id: participantId, inCombat } of after.participants)
-        if (inCombat) renewParticipant(id, participantId, fightStartStep);
+        if (inCombat)
+          renewParticipant(id, participantId, fightStartStep, "opening");
     if (action.type === "endTurn" && before.combat && after !== before)
       renewParticipant(id, before.combat.activeId, turnEndStep);
     const startedId = turnStartedBy(before, action, after);
     if (combat && startedId !== null) {
       // Somebody who came in the middle of the fight opens it with their first turn.
-      renewParticipant(id, startedId, fightStartStep);
+      renewParticipant(id, startedId, fightStartStep, "opening");
       renewParticipant(id, startedId, (participant, facts) =>
         turnStartStep(participant, facts, combat.round),
       );

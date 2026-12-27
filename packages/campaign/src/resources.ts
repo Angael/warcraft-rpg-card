@@ -43,6 +43,8 @@ export interface ResourceEdit {
   field: ResourceField;
   value: number;
   rev: number;
+  /** A turn gain can be replayed over a pending spend if the previous edit of this pool was seen. */
+  gain?: { after: number; amount: number };
 }
 export type ResourceValues = Partial<Record<ResourceField, number>>;
 
