@@ -21,7 +21,7 @@ import zhaaraV2 from "../save/__fixtures__/v2-saves/zhaara.json";
 import { parseStoredCharacterAsync } from "../save/persist";
 import { deriveCharacter } from "./characterDerived";
 import { derive } from "./derive";
-import { collectHandbookGrants } from "./handbookGrants";
+import { collectSkillGrants } from "./handbookGrants";
 import { inputsFromCharacter } from "./inputs";
 
 // Load these production v2 fixtures through the same chain as the sheet.
@@ -76,7 +76,7 @@ const chanceOf = async (save: unknown, abilityId: string) => {
 
 describe("schoolChance: book-wide ability chance bonus", () => {
   it("is read from the talent and adds up per book", () => {
-    const grants = collectHandbookGrants(
+    const grants = collectSkillGrants(
       [{ sourceId: "t", entryId: "talent:wojownik:10:specjalizacja_orez" }],
       {},
       10,
@@ -126,7 +126,7 @@ describe("schoolChance: book-wide ability chance bonus", () => {
 describe("destinyPoints from an ability (Szczęście Zabójcy)", () => {
   it("gives +1 destiny point", () => {
     expect(
-      collectHandbookGrants(
+      collectSkillGrants(
         [{ sourceId: "a", entryId: "ability:zabojstwo:szczescie_zabojcy" }],
         {},
         1,
@@ -171,7 +171,7 @@ describe("class resource maximum (Triumf)", () => {
 describe("class free basic PU is a handbook grant", () => {
   it("each class page's '+N PU na wybrane umiejętności podstawowe'", () => {
     const pu = (classId: string) =>
-      collectHandbookGrants([{ sourceId: "c", entryId: classId }], {}, 1).stats
+      collectSkillGrants([{ sourceId: "c", entryId: classId }], {}, 1).stats
         .points.freeBasicPu?.[0]?.amount;
     expect(pu("class:druid")).toBe(3);
     expect(pu("class:lotr")).toBe(5);

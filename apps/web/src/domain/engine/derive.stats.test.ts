@@ -9,7 +9,7 @@ import type { EngineModifier } from "@/types/modifiers";
 import { describe, expect, it } from "vitest";
 import dalinar from "../character/__fixtures__/v1-saves/dalinar.json";
 import { LEGACY_GRANT_SOURCE, derive } from "./derive";
-import { collectHandbookGrants } from "./handbookGrants";
+import { collectSkillGrants } from "./handbookGrants";
 import type { EngineInputs } from "./inputs";
 
 const dalinarInputs = (): EngineInputs => {
@@ -19,7 +19,7 @@ const dalinarInputs = (): EngineInputs => {
 };
 
 const stats = (entryId: string, picks: Record<string, string> = {}) =>
-  collectHandbookGrants([{ sourceId: "src", entryId }], picks, 20).stats;
+  collectSkillGrants([{ sourceId: "src", entryId }], picks, 20).stats;
 const one = (amount: number) => [{ sourceId: "src", amount }];
 
 const LOA = "ability:plemiona_trolli_trolle_zandalari:kraina_bogow";
@@ -34,7 +34,7 @@ describe("handbook numeric grants, one per kind", () => {
     expect(stats(entry, { [`${entry}/a`]: "PER" }).characteristics.PER).toEqual(
       one(2),
     );
-    const pending = collectHandbookGrants(
+    const pending = collectSkillGrants(
       [{ sourceId: "src", entryId: entry }],
       {},
       11,
@@ -67,7 +67,7 @@ describe("handbook numeric grants, one per kind", () => {
 
 // The Loa ability is reached through its race (handbook parentage).
 const loaStats = (loa: string) =>
-  collectHandbookGrants(
+  collectSkillGrants(
     [{ sourceId: "src", entryId: "race:trolle_zandalari" }],
     {
       [LOA_KEY]: loa,
