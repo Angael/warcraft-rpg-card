@@ -1119,6 +1119,12 @@ export const statStated = (
     )
       return amountIn(clause, amount);
     if (grant.kind === "characteristic") {
+      // "oraz 1 Siły (STR) i Żywotności (STA)" shares a single amount.
+      const shared = clause.match(
+        /(?:^|\soraz\s)([+−-]?\d+)\s+\p{L}+\s*\([A-Z]{2,3}\)\s+i\s+\p{L}+\s*\([A-Z]{2,3}\)\s*$/u,
+      );
+      if (shared && names.test(shared[0]) && amountIn(shared[1]!, amount))
+        return true;
       const pair = clause.match(
         /(\p{L}+\s*\([A-Z]{2,3}\))\s+i\s+(\p{L}+\s*\([A-Z]{2,3}\))\s+rosną o\s+([+−-]?\d+)\s*$/u,
       );

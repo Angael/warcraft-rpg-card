@@ -138,17 +138,18 @@ const abilityName = (abilityId: string) =>
 const schoolName = (schoolId: string) =>
   handbookSchool(schoolId)?.name ?? schoolId;
 
-const GEAR_LABEL: Record<NonNullable<GrantCondition["gear"]>, string> = {
-  shield: "z tarczą",
-  staff: "z kosturem",
-  hammer: "z młotem",
-  twoHandedMelee: "z bronią dwuręczną do walki wręcz",
-  bareChest: "bez pancerza na tułowiu",
-  noLightArmor: "bez lekkiego pancerza",
-  allMagical: "cały ekwipunek magiczny",
-  allCloth: "tylko tkanina",
-  allLeather: "tylko skóra",
-};
+const GEAR_LABEL: Partial<Record<NonNullable<GrantCondition["gear"]>, string>> =
+  {
+    shield: "z tarczą",
+    staff: "z kosturem",
+    hammer: "z młotem",
+    twoHandedMelee: "z bronią dwuręczną do walki wręcz",
+    bareChest: "bez pancerza na tułowiu",
+    noLightArmor: "bez lekkiego pancerza",
+    allMagical: "cały ekwipunek magiczny",
+    allCloth: "tylko tkanina",
+    allLeather: "tylko skóra",
+  };
 const conditionSuffix = (when: GrantCondition | undefined): string => {
   const level = when?.level === undefined ? "" : ` (od ${when.level} poz.)`;
   const has =
@@ -156,7 +157,11 @@ const conditionSuffix = (when: GrantCondition | undefined): string => {
       ? ""
       : ` (jeśli masz: ${handbookNameOf(when.has) ?? when.has})`;
   const gear = when?.gear;
-  return level + has + (gear ? ` (${GEAR_LABEL[gear]})` : "");
+  return (
+    level +
+    has +
+    (gear ? ` (${GEAR_LABEL[gear] ?? `w użyciu: ${abilityName(gear)}`})` : "")
+  );
 };
 
 const summarizeEffect = (

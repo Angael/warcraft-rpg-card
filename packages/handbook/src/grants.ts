@@ -96,8 +96,24 @@ export interface GrantChoiceOption {
   grants: ChoiceOptionGrant[];
 }
 
-/** All supplied fields must hold for the grant to apply. */
+/** Handheld rewards, identified by the entry that grants them. */
+export const GEAR_REWARDS = [
+  "pathOption:wojownik:pogromca:1:harpun",
+  "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
+  "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni",
+  "pathOption:mag:mag_dalaranu:1:ksiega_zaklec",
+  "talent:czarnoksieznik:5:grymuar",
+] as const;
+export type GearRewardId = (typeof GEAR_REWARDS)[number];
+export const MAGICAL_REWARDS: ReadonlySet<GearRewardId> = new Set<GearRewardId>(
+  [
+    "pathOption:wojownik:pogromca:1:harpun",
+    "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
+    "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni",
+  ],
+);
 export const GEAR_CONDITIONS = [
+  ...GEAR_REWARDS,
   "shield",
   "staff",
   "hammer",
@@ -109,6 +125,7 @@ export const GEAR_CONDITIONS = [
   "allLeather",
 ] as const;
 export type GearCondition = (typeof GEAR_CONDITIONS)[number];
+/** All supplied fields must hold for the grant to apply. */
 export interface GrantCondition {
   minRage?: number;
   activeStance?: string;

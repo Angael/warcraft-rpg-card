@@ -1,5 +1,5 @@
 /**
- * Why: the save format (#35; v15 tracks one active stance, v14 records held gear, v13 adds companions, v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
+ * Why: the save format (#35; v16 links gear to handbook rewards, v15 tracks one active stance, v14 records held gear, v13 adds companions, v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
  * fields of their own and keeps any number of the player's own resources, v8 keeps Energia and Gniew apart, v7 uses
  * handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
@@ -88,13 +88,13 @@ export const SAVE_V9_VERSION = 9 as const;
 /** v12 saves have no companions. */
 export const SAVE_V12_VERSION = 12 as const;
 /** Latest save version written by persist. */
-export const SAVE_VERSION = 15 as const;
+export const SAVE_VERSION = 16 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v15 save: player inputs only, with handbook IDs. */
-export interface SaveV15 {
+/** The v16 save: player inputs only, with handbook IDs. */
+export interface SaveV16 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -182,7 +182,12 @@ export interface SaveV15 {
   migration?: SaveMigrationInfo;
 }
 
-/** Before explicit equipment choices. */
+/** Before explicit gear reward links. */
+export type SaveV15 = Omit<SaveV16, "schemaVersion"> & { schemaVersion: 15 };
+export const isSaveV15 = (value: unknown): value is SaveV15 =>
+  isSaveShape(value, 15);
+
+/** Before active stances. */
 export type SaveV14 = Omit<SaveV15, "schemaVersion" | "activeStanceId"> & {
   schemaVersion: 14;
 };
@@ -195,7 +200,7 @@ export const isSaveV13 = (value: unknown): value is SaveV13 =>
 
 /** A v12 save: no mounts or summoned creatures. */
 export type SaveV12 = Omit<
-  SaveV15,
+  SaveV16,
   "schemaVersion" | "companions" | "riddenCompanionId"
 > & { schemaVersion: typeof SAVE_V12_VERSION };
 /** A v11 save: weapons, armour and notes in separate places, equipment bonuses typed in as totals. */
@@ -336,7 +341,7 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
-export const toSave = (character: Character): SaveV15 => {
+export const toSave = (character: Character): SaveV16 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -356,7 +361,7 @@ export const toSave = (character: Character): SaveV15 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV15 = {
+  const save: SaveV16 = {
     schemaVersion: SAVE_VERSION,
     ...(character.activeStanceId
       ? { activeStanceId: character.activeStanceId }
@@ -662,7 +667,7 @@ const savedPool = (current: number | undefined): Resource | undefined =>
   current === undefined ? undefined : { current, max: 0 };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV15): Character => {
+export const characterFromSave = (save: SaveV16): Character => {
   const defaults = createDefaultCharacter();
   // Older saves also hold `unlockedPerkIds` and `completedQuestIds`; the Herbalizm counter says both.
   const {
@@ -671,7 +676,7 @@ export const characterFromSave = (save: SaveV15): Character => {
     ...alchemy
   } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV15["alchemy"] & {
+  ) as SaveV16["alchemy"] & {
     unlockedPerkIds?: string[];
     completedQuestIds?: string[];
   };
@@ -864,5 +869,5 @@ export const isSaveV12 = (value: unknown): value is SaveV12 =>
   isSaveShape(value, SAVE_V12_VERSION);
 
 /** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV15 =>
+export const isSave = (value: unknown): value is SaveV16 =>
   isSaveShape(value, SAVE_VERSION);

@@ -1,7 +1,10 @@
-/** Check handbook thresholds against the actual inventory and recipe spending on a live sheet. */
 import { ALCHEMY_RECIPES } from "@/domain/alchemy/handbookAlchemy";
 import { boughtRecipeCount } from "@/domain/alchemy/recipeSlots";
 import { createGear } from "@/domain/character/gear";
+/** Check handbook thresholds against the actual inventory and recipe spending on a live sheet. */
+import { moveGear } from "@/domain/character/mutations/equipment";
+import { parseStoredCharacterAsync } from "@/domain/save/persist";
+import { characterFromSave, toSave } from "@/domain/save/saveV2";
 import { createDefaultCharacter } from "@/types/character";
 import { CHARACTERISTICS } from "@/types/enums";
 import { expect, it } from "vitest";
@@ -71,5 +74,61 @@ it("grants all nine stats every five purchases and destiny strictly above twenty
     expect(
       d.resources.destinyPoints.max - base.resources.destinyPoints.max,
     ).toBe(count > 20 ? 1 : 0);
+  }
+});
+
+it("keeps the harpoon link through renames and a save, never guesses it during migration", async () => {
+  const c = createDefaultCharacter();
+  c.classId = "class:wojownik";
+  c.pathId = "classPath:wojownik:pogromca";
+  c.experience.level = 10;
+  c.pathOptionIds = [
+    "pathOption:wojownik:pogromca:10:orez_pogromcy_specjalizacja_orez",
+  ];
+  const item = createGear({
+    type: "melee",
+    name: "Błękit",
+    rewardId: "pathOption:wojownik:pogromca:1:harpun",
+    inUse: true,
+  });
+  c.gear = [item];
+  const save = toSave(c);
+  const old = await parseStoredCharacterAsync({
+    character: { ...save, schemaVersion: 15 },
+  });
+  if (!old) throw Error("v15 save failed");
+  expect(old.gear[0]?.rewardId).toBeUndefined();
+  const base = deriveCharacter(old);
+  const d = deriveCharacter(characterFromSave(save));
+  for (const stat of ["STR", "STA", "PER", "AGY"] as const)
+    expect(
+      d.characteristics[stat].total - base.characteristics[stat].total,
+    ).toBe(4);
+  expect(d.skills["skill:parada"]?.chanceBonus.total).toBe(
+    (base.skills["skill:parada"]?.chanceBonus.total ?? 0) + 5,
+  );
+  expect(
+    deriveCharacter(moveGear(c, [item.id], "pony")).characteristics.STR.total,
+  ).toBe(base.characteristics.STR.total);
+});
+it("requires both a completed quest and a held grimoire", () => {
+  const c = createDefaultCharacter();
+  c.classId = "class:czarnoksieznik";
+  c.experience.level = 10;
+  const rewardId = "talent:czarnoksieznik:5:grymuar";
+  c.talentIds = [rewardId];
+  c.gear = [
+    createGear({ name: "Grymuar", type: "other", rewardId, inUse: true }),
+  ];
+  const before = deriveCharacter(c);
+  const done = { ...c, quests: { [rewardId]: { done: true } } };
+  const after = deriveCharacter(done);
+  for (const stat of ["INT", "SPT"] as const) {
+    expect(
+      after.characteristics[stat].total - before.characteristics[stat].total,
+    ).toBe(3);
+    expect(
+      deriveCharacter({ ...done, gear: [] }).characteristics[stat].total,
+    ).toBe(before.characteristics[stat].total);
   }
 });

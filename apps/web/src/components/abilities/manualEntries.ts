@@ -215,7 +215,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "ability:koboldy:swiecunia",
   "pathOption:wojownik:pogromca:1:harpun",
   "pathOption:wojownik:pogromca:10:orez_pogromcy_specjalizacja_orez",
-  "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
   "pathOption:wojownik:kowal_wojenny:8:sila_przygotowania",
   "pathOption:wojownik:dziki_barbarzynca:22:bratnia_dusza",
   "pathOption:wojownik:zolnierz_upadlych:19:odrzucenie_smiertelnosci",
@@ -254,6 +253,13 @@ const SHEET_NUMBERS: readonly string[] = [
 
 /** Entries of the lists above that the app counts in part: what is left for the player. */
 const PARTS: Readonly<Record<string, string>> = {
+  "pathOption:wojownik:pogromca:1:harpun": "Obrażenia Harpuna",
+  "pathOption:wojownik:pogromca:10:orez_pogromcy_specjalizacja_orez":
+    "Obrażenia dwuręcznego Harpuna",
+  "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni": "Czas Porcjowania Mięsa",
+  "pathOption:mag:mag_dalaranu:1:ksiega_zaklec":
+    "Pula PU i zmiana zaklęć w księdze",
+  "talent:czarnoksieznik:5:grymuar": "Pula PU i wymiana zaklęć w Grymuarze",
   "pathOption:mnich:droga_ziol:19:kolekcjoner_panaceum":
     "Drugi rzut na efekt mikstury",
   "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca":

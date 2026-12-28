@@ -97,7 +97,7 @@ test(`creates ${character.race} · ${character.characterClass} · ${character.pa
     .toMatchObject({
       character: {
         name: "Postać testowa",
-        schemaVersion: 15,
+        schemaVersion: 16,
         grantChoices: character.choices,
         characteristics: { WS: { base: 14 }, BS: { base: 24 } },
       },

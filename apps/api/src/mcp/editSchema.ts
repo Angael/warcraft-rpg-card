@@ -13,6 +13,7 @@ import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { COMPANION_STAT_KEYS } from "@/types/companions";
 import { CHARACTERISTICS, SIZES } from "@/types/enums";
 import { ARMOR_SLOTS, GEAR_TYPES } from "@/types/schemas";
+import { GEAR_REWARDS } from "@wrpg/handbook";
 import { z } from "zod";
 
 const obj = z.strictObject;
@@ -69,6 +70,7 @@ const gear = obj({
   magical: flag.optional(),
   enchanted: flag.optional(),
   twoHanded: flag.optional(),
+  rewardId: z.enum(GEAR_REWARDS).optional(),
   weaponKind: z.enum(["staff", "hammer", "other"]).optional(),
   armorKind: z.enum(["cloth", "leather", "light", "plate"]).optional(),
   blockChance: z.number().int().min(0).max(100).optional(),

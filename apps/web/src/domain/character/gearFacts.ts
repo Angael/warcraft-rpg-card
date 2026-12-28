@@ -1,8 +1,24 @@
 /** Facts the grant walk can know from explicit equipment choices. Never infer a held item from its name. */
 import type { GearItem } from "@/types/schemas";
-import type { GearCondition } from "@wrpg/handbook";
+import {
+  GEAR_REWARDS,
+  type GearCondition,
+  MAGICAL_REWARDS,
+} from "@wrpg/handbook";
 import { isOnCharacter, isWorn } from "./gear";
 
+export const heldReward = (item: GearItem) =>
+  (item.type === "other" || item.type === "melee") &&
+  item.rewardId &&
+  GEAR_REWARDS.includes(item.rewardId)
+    ? item.rewardId
+    : undefined;
+export const magicalReward = (item: GearItem) => {
+  const id = heldReward(item);
+  return !!id && MAGICAL_REWARDS.has(id);
+};
+export const isMagicGear = (item: GearItem) =>
+  item.magical || magicalReward(item);
 export const inUse = (item: GearItem) =>
   item.count > 0 &&
   isOnCharacter(item) &&
@@ -10,7 +26,7 @@ export const inUse = (item: GearItem) =>
     ? isWorn(item)
     : item.inUse === true &&
       item.type !== "potion" &&
-      (item.type !== "other" || !!item.magical));
+      (item.type !== "other" || !!item.magical || !!heldReward(item)));
 
 export const shieldBlock = (item: GearItem) =>
   item.blockChance ??
@@ -27,9 +43,10 @@ export function gearFacts(items: readonly GearItem[]) {
     conditions.add("allCloth");
   if (armor.length && armor.every((item) => item.armorKind === "leather"))
     conditions.add("allLeather");
-  if (used.length && used.every((item) => item.magical))
-    conditions.add("allMagical");
+  if (used.length && used.every(isMagicGear)) conditions.add("allMagical");
   for (const item of used) {
+    const reward = heldReward(item);
+    if (reward) conditions.add(reward);
     if (item.type === "shield") conditions.add("shield");
     if (item.type === "melee") {
       if (item.twoHanded) conditions.add("twoHandedMelee");
@@ -39,7 +56,7 @@ export function gearFacts(items: readonly GearItem[]) {
   }
   return {
     conditions,
-    magicalItems: used.filter((item) => item.magical).length,
+    magicalItems: used.filter(isMagicGear).length,
     leatherPieces: armor.filter((item) => item.armorKind === "leather").length,
     clothPieces: armor.filter((item) => item.armorKind === "cloth").length,
   };

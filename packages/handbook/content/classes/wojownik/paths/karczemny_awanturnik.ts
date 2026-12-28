@@ -82,6 +82,34 @@ const data: PathFile = {
           text: "rozpoczynasz grę z „Ulubionym Kuflem” – przedmiotem, który zapewnia +2 do STR, jak również +1+1/5 poziomu do STA i CHA. Kufel może liczyć się jako talizman lub maczuga jednoręczna (dla potrzeby bonusów liczy się jako przedmiot magiczny).",
           classPathId: "classPath:wojownik:karczemny_awanturnik",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 2,
+              when: {
+                gear: "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 1,
+              when: {
+                gear: "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
+              },
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 1,
+              when: {
+                gear: "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
+              },
+              per: { of: "level", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:karczemny_awanturnik:1:opt_3",
