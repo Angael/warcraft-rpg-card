@@ -189,3 +189,15 @@
     padding: 0 4px;
   }
 }
+
+@container draw-bar (max-width: 430px) {
+  .bar[data-drawing] .tools button,
+  .bar[data-drawing] .edits button,
+  .bar[data-drawing] .swatch {
+    width: clamp(30px, 9cqw, 36px);
+    min-width: 0;
+  }
+  .bar[data-drawing] .toggle {
+    padding-inline: 5px;
+  }
+}

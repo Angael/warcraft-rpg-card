@@ -124,9 +124,21 @@ const load = (
 
 /** The notes of an open campaign, as its GM or as a player; read again whenever the campaign says they changed. */
 export const useCampaignNotes = (
-  view: Pick<CampaignView, "id" | "role" | "notesVersion"> | null,
+  view:
+    | (Pick<CampaignView, "id" | "role" | "notesVersion"> &
+        Partial<Pick<CampaignView, "characters">>)
+    | null,
 ): NotesState => {
-  const key = view ? notesKey(view) : "";
+  const audience =
+    view?.role === "player"
+      ? JSON.stringify(
+          view.characters
+            ?.filter((c) => c.isMine)
+            .map((c) => c.participantId)
+            .sort(),
+        )
+      : "";
+  const key = view ? notesKey(view) + audience : "";
   const state = useNotesStore((all) => all[key] ?? EMPTY);
   const version = state.server?.version ?? -1;
   const id = view?.id;
