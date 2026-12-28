@@ -96,7 +96,6 @@ export interface GrantChoiceOption {
   grants: ChoiceOptionGrant[];
 }
 
-/** All supplied fields must hold for the grant to apply. */
 export const GEAR_CONDITIONS = [
   "shield",
   "staff",
@@ -109,7 +108,10 @@ export const GEAR_CONDITIONS = [
   "allLeather",
 ] as const;
 export type GearCondition = (typeof GEAR_CONDITIONS)[number];
+
+/** All supplied fields must hold for the grant to apply. */
 export interface GrantCondition {
+  /** Checked against worn armour and equipment marked in use. */
   gear?: GearCondition;
   level?: number;
   /** An entry passed to the grant walk, or a bought ability id. */
@@ -439,7 +441,9 @@ export type GrantScaleSource =
   | "level"
   /** Punkty Szaleństwa. */
   | "madness"
+  /** Used magical items, counting a stack once. */
   | "magicalItems"
+  /** Worn pieces of cloth armour. */
   | "clothPieces"
   /** Szansa na trafienie krytyczne, bonuses included. */
   | "criticalChance"

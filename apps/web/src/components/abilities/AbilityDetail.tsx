@@ -145,7 +145,10 @@ export function AbilityDetail({
             {formatPu(ability.puCost)} PU
           </Badge>
         ) : null}
-        <ManualMark entryId={ability.abilityId} />
+        <ManualMark
+          missingGear={derived?.missingGear}
+          entryId={ability.abilityId}
+        />
       </div>
 
       <LostNotice sources={entry.lostBy} />
