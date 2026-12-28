@@ -69,7 +69,7 @@ export function gearFacts(items: readonly GearItem[]) {
       (item) => item.type === "melee" && !item.weaponKind,
     ),
     hasUsedGear: used.length > 0,
-    candidates: used.some((item) => isWeapon(item.type))
+    candidates: used.some((item) => isWeapon(item.type) || heldReward(item))
       ? []
       : items
           .filter((item) => item.count > 0 && isOnCharacter(item))

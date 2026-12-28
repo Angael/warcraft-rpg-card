@@ -1,5 +1,5 @@
 /** Inventory choices still needed to evaluate an owned entry's grants on the sheet. */
-import { HANDBOOK_GRANTS } from "@wrpg/handbook";
+import { GEAR_REWARDS, HANDBOOK_GRANTS } from "@wrpg/handbook";
 import type { gearFacts } from "./gearFacts";
 
 export type MissingGearFact = "armorKind" | "weaponKind" | "inUse" | "magical";
@@ -18,6 +18,8 @@ export function missingGearFacts(
         (gear === "noLightArmor" ||
           gear === "allCloth" ||
           gear === "allLeather" ||
+          gear === "lightOrPlate" ||
+          scale === "leatherPieces" ||
           scale === "clothPieces") &&
         facts.missingArmorKind
       )
@@ -28,7 +30,16 @@ export function missingGearFacts(
         !facts.magicalItems
       )
         missing[id] = "magical";
-      if (gear === "shield" && facts.candidates.includes("shield"))
+      if (
+        (gear === "shield" || gear === "twoShields") &&
+        facts.candidates.includes("shield")
+      )
+        missing[id] = "inUse";
+      if (
+        GEAR_REWARDS.some((reward) => reward === gear) &&
+        (facts.candidates.includes("melee") ||
+          facts.candidates.includes("other"))
+      )
         missing[id] = "inUse";
       if (gear === "hammer" || gear === "staff" || gear === "twoHandedMelee") {
         if (facts.candidates.includes("melee")) missing[id] = "inUse";

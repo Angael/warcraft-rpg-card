@@ -21,7 +21,7 @@ const gearHints = {
   },
   inUse: {
     label: "zaznacz, czego używasz",
-    hint: "W ekwipunku zaznacz przedmioty, których teraz używasz.",
+    hint: "W ekwipunku zaznacz przedmioty, których teraz używasz. Jeśli to nagroda, przypisz ją w menu przedmiotu.",
   },
   magical: {
     label: "oznacz magiczne przedmioty",

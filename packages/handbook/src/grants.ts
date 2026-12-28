@@ -466,8 +466,11 @@ export type GrantScaleSource =
   | "madness"
   /** Used magical items, counting a stack once. */
   | "magicalItems"
+  /** Worn pieces of leather armour. */
   | "leatherPieces"
+  /** CHA without bonuses. */
   | "baseCHA"
+  /** Alchemy recipes paid for with PU. */
   | "boughtRecipes"
   /** Worn pieces of cloth armour. */
   | "clothPieces"
