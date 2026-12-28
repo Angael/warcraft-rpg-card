@@ -127,10 +127,13 @@ export const GEAR_CONDITIONS = [
   "allLeather",
 ] as const;
 export type GearCondition = (typeof GEAR_CONDITIONS)[number];
+
 /** All supplied fields must hold for the grant to apply. */
 export interface GrantCondition {
   minRage?: number;
+  /** Handbook ability selected as the character’s current stance. */
   activeStance?: string;
+  /** Checked against worn armour and equipment marked in use. */
   gear?: GearCondition;
   level?: number;
   /** An entry passed to the grant walk, or a bought ability id. */
@@ -319,7 +322,7 @@ export type AbilityMechanicsOp =
   /** "kosztują Gniew zamiast Energii, o tej samej wartości". */
   | { op: "convertCost"; from: ResourceId; to: ResourceId }
   /** "koszt rośnie o 1 Mocy Runicznej" → +1; "spada o 1 Energii" → -1. Never below 0. */
-  | { op: "addCost"; resource: ResourceId; amount: number }
+  | { op: "addCost"; resource: ResourceId; amount: number; minimum?: number }
   /** "Orzeźwienia można teraz użyć raz na 5 tur"; null removes the cooldown. */
   | { op: "setCooldown"; cooldown: Cooldown | null }
   /** "czas odnowienia skraca się o 1 turę" → -1, in the cooldown's own unit. */
@@ -461,10 +464,12 @@ export type GrantScaleSource =
   | "level"
   /** Punkty Szaleństwa. */
   | "madness"
+  /** Used magical items, counting a stack once. */
   | "magicalItems"
   | "leatherPieces"
   | "baseCHA"
   | "boughtRecipes"
+  /** Worn pieces of cloth armour. */
   | "clothPieces"
   /** Szansa na trafienie krytyczne, bonuses included. */
   | "criticalChance"
@@ -651,6 +656,7 @@ export const DERIVED_STATS = [
   "blockChance",
   "meleeHit",
   "shotHit",
+  "throwHit",
   "reactions",
   "meleeDamage",
   "shotDamage",

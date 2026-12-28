@@ -142,6 +142,10 @@ export const RESOURCE_IDS = [
   "scrap",
   "soulShard",
   "comboPoints",
+  "patronFavor",
+  "cosmicPower",
+  "voltage",
+  "agilityCharge",
 ] as const;
 export type ResourceId = (typeof RESOURCE_IDS)[number];
 

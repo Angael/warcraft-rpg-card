@@ -120,8 +120,9 @@ export interface SaveV16 {
   pathOptionIds: string[];
   /** Handbook talents picked, one per talent level. */
   talentIds: string[];
-  /** Picks inside grant choices of path options and talents (`choiceKey` → option id). */
+  /** The one stance the player has activated, by handbook ability id. */
   activeStanceId?: string;
+  /** Picks inside grant choices of path options and talents (`choiceKey` → option id). */
   grantChoices: Record<string, string>;
   /** Quest abilities: the player's counters and marks (domain/quests); absent when there are none. */
   quests?: QuestRecords;
@@ -194,6 +195,7 @@ export type SaveV14 = Omit<SaveV15, "schemaVersion" | "activeStanceId"> & {
 export const isSaveV14 = (value: unknown): value is SaveV14 =>
   isSaveShape(value, 14);
 
+/** Before explicit equipment choices. */
 export type SaveV13 = Omit<SaveV14, "schemaVersion"> & { schemaVersion: 13 };
 export const isSaveV13 = (value: unknown): value is SaveV13 =>
   isSaveShape(value, 13);

@@ -5,7 +5,7 @@ import {
   type GearCondition,
   MAGICAL_REWARDS,
 } from "@wrpg/handbook";
-import { isOnCharacter, isWorn } from "./gear";
+import { isOnCharacter, isWeapon, isWorn } from "./gear";
 
 export const heldReward = (item: GearItem) =>
   (item.type === "other" || item.type === "melee") &&
@@ -64,6 +64,16 @@ export function gearFacts(items: readonly GearItem[]) {
   }
   return {
     conditions,
+    missingArmorKind: armor.some((item) => !item.armorKind),
+    missingWeaponKind: used.some(
+      (item) => item.type === "melee" && !item.weaponKind,
+    ),
+    hasUsedGear: used.length > 0,
+    candidates: used.some((item) => isWeapon(item.type))
+      ? []
+      : items
+          .filter((item) => item.count > 0 && isOnCharacter(item))
+          .map((item) => item.type),
     magicalItems: used.filter(isMagicGear).length,
     leatherPieces: armor.filter((item) => item.armorKind === "leather").length,
     clothPieces: armor.filter((item) => item.armorKind === "cloth").length,

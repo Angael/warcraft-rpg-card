@@ -39,6 +39,10 @@ import {
   HERBALISM_QUESTS,
 } from "@/domain/alchemy/handbookAlchemy";
 import { boughtRecipeCount } from "@/domain/alchemy/recipeSlots";
+import {
+  type MissingGearFact,
+  missingGearFacts,
+} from "@/domain/character/missingGearFacts";
 import { type QuestState, isQuest, questState } from "@/domain/quests/quests";
 import {
   calculateCharge,
@@ -221,6 +225,8 @@ export interface DerivedCharacter {
     runicPower?: DerivedPool;
   };
   armorBonus: Breakdown;
+  improvisedHit: Breakdown;
+  missingGear: Partial<Record<string, MissingGearFact>>;
   /** What grants and items change in Odwaga, Szarża's damage, Obciążenie, critical chance and UM. */
   derivedStats: Record<DerivedStat, DerivedStatModifiers>;
   resistanceBonus: Breakdown;
@@ -404,11 +410,17 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
       rage: inputs.rage,
     });
   const pending = (id: string) => isQuest(id) && !doneQuests.has(id);
-  let walked = walk(pending);
+  let inactive = pending;
+  let walked = walk(inactive);
   if (walked.grants.some(({ grant }) => grant.kind === "abilityLoss")) {
     const { lostAbilities } = collectUnlocks(walked.grants);
-    walked = walk((id) => pending(id) || Object.hasOwn(lostAbilities, id));
+    inactive = (id) => pending(id) || Object.hasOwn(lostAbilities, id);
+    walked = walk(inactive);
   }
+  // Only the completed walk knows about stances granted by a path. Ignore a stale
+  // selection even on a live character that has not gone through hydration yet.
+  if (inputs.activeStanceId && !walked.reachedIds.has(inputs.activeStanceId))
+    walked = walk((id) => id === inputs.activeStanceId || inactive(id));
   return { bought, picked, unresolved, walked };
 };
 
@@ -570,6 +582,7 @@ const deriveWith = (
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
+  const improvisedHit = emptyBreakdown();
 
   const modifierPart = (modifier: EngineModifier) => ({
     sourceId: `modifier:${modifier.id}`,
@@ -830,6 +843,15 @@ const deriveWith = (
 
   for (const { sourceId, grant } of stats.sheet) {
     const { stat, amount, per, useHigherOf } = grant;
+    // Improvised attacks are basic attacks, but do not use the held melee weapon.
+    const gear = grant.when?.gear;
+    if (
+      stat === "meleeHit" &&
+      gear !== "hammer" &&
+      gear !== "staff" &&
+      gear !== "twoHandedMelee"
+    )
+      addPart(improvisedHit, sourceId, amount);
     const target = derivedStats[stat];
     if (grant.stat === "blockChance" && grant.averageShields)
       target.averageShields = true;
@@ -974,6 +996,8 @@ const deriveWith = (
       ...classResources,
     },
     armorBonus,
+    improvisedHit,
+    missingGear: missingGearFacts(walked.reachedIds, inputs.gearFacts),
     derivedStats,
     resistanceBonus,
     points: Object.fromEntries(

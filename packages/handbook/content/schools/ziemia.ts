@@ -69,6 +69,12 @@ const data: SchoolFile = {
         Szansa: "UM",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "energy",
+            amount: 3,
+          },
+        ],
         range: {
           base: 5,
           scale: {
@@ -265,12 +271,18 @@ const data: SchoolFile = {
       circle: 2,
       activation: "pasywna",
       grants: [
-        { kind: "characteristic", stat: "STR", amount: 4 },
         {
           kind: "characteristic",
           stat: "STR",
           amount: 4,
-          when: { has: "talent:szaman:10:mistrzostwo_zywiolow_ziemia" },
+        },
+        {
+          kind: "characteristic",
+          stat: "STR",
+          amount: 4,
+          when: {
+            has: "talent:szaman:10:mistrzostwo_zywiolow_ziemia",
+          },
         },
       ],
     },

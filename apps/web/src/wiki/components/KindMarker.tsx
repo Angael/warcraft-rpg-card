@@ -7,12 +7,12 @@
 import type { EntryKind } from "@wrpg/handbook";
 import {
   AppWindow,
+  BookOpen,
   BookPlus,
   Bookmark,
   Compass,
   Crown,
   FlaskConical,
-  GraduationCap,
   Layers,
   Leaf,
   type LucideIcon,
@@ -50,7 +50,7 @@ const KIND_META: Record<
   classPath: { icon: Route, group: "character", short: "Ścieżka" },
   pathLevel: { icon: Layers, group: "character", short: "Poziom" },
   pathOption: { icon: Bookmark, group: "character", short: "Opcja" },
-  abilitySchool: { icon: GraduationCap, group: "power", short: "Szkoła" },
+  abilitySchool: { icon: BookOpen, group: "power", short: "Księga" },
   ability: { icon: Sparkles, group: "power", short: "Zdolność" },
   talentTier: { icon: Layers, group: "power", short: "Próg" },
   talent: { icon: Star, group: "power", short: "Talent" },

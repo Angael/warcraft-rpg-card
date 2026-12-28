@@ -360,6 +360,20 @@ const data: PathFile = {
           text: "zmniejsza koszt wszystkich Paktów o 1 SP (żaden pakt nie może kosztować jednak mniej niż 1 SP).",
           classPathId: "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
           level: 21,
+          grants: [
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:ksiega_paktow",
+              ops: [
+                {
+                  op: "addCost",
+                  resource: "patronFavor",
+                  amount: -1,
+                  minimum: 1,
+                },
+              ],
+            },
+          ],
         },
       ],
     },

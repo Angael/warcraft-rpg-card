@@ -1,4 +1,3 @@
-import { useCharacterStore } from "@/store/characterStore";
 /**
  * Why: the player's own part of the fight in battle mode: their statuses, spelled out. What the GM has shown is on
  * the Kampania page (CampaignPage), not here. Whose turn it is, the order of play, the round, the turn time and "Zakończ turę" are in the
@@ -8,6 +7,7 @@ import { useCharacterStore } from "@/store/characterStore";
  * Use in: BattleTab (`FightPanel`, wired to the open character's campaign); `FightPanelView` is the store-free view.
  * Keep out: what the TurnDock shows, GM controls (CampaignPage) and the player's own resources (sidebar).
  */
+import { useCharacterStore } from "@/store/characterStore";
 import { Text } from "@/ui";
 import {
   type CampaignAction,
@@ -19,6 +19,7 @@ import {
 import { useState } from "react";
 import { sendCampaignAction } from "../campaignStore";
 import { useOwnCampaign } from "../ownCampaign";
+import { SoloPanel } from "../renewal/SoloPanel";
 import s from "./FightPanel.module.css";
 import { NumberField } from "./InlineField";
 import { EndedStatuses, StanceMark, StatusMark } from "./StatusMark";
@@ -92,7 +93,7 @@ export function FightPanelView({
 
 export function FightPanel() {
   const own = useOwnCampaign();
-  if (!own) return null;
+  if (!own) return <SoloPanel />;
   const { view, me } = own;
   return (
     <FightPanelView

@@ -75,6 +75,7 @@ const DERIVED_STAT_LABEL: Record<DerivedStat, string> = {
   magicSkills: " UM",
   resistance: " Odporności na Magię",
   blockChance: " do bloku",
+  throwHit: " do trafienia bronią miotaną",
   shotHit: " do trafienia strzałem podstawowym",
   reactions: " do liczby reakcji",
   meleeHit: " do trafienia atakiem podstawowym",
@@ -162,9 +163,13 @@ const conditionSuffix = (when: GrantCondition | undefined): string => {
       ? ""
       : ` (jeśli masz: ${handbookNameOf(when.has) ?? when.has})`;
   const gear = when?.gear;
+  const stance = when?.activeStance
+    ? ` (${abilityName(when.activeStance)})`
+    : "";
   return (
     level +
     has +
+    stance +
     (gear ? ` (${GEAR_LABEL[gear] ?? `w użyciu: ${abilityName(gear)}`})` : "")
   );
 };
@@ -216,7 +221,7 @@ const summarizeEffect = (
     case "abilityChance":
       return [
         {
-          label: `${grant.abilityId ? `${abilityName(grant.abilityId)}: szansa` : "Szansa na sukces zdolności"} ${bonusLabel(grant, "")}`,
+          label: `${grant.abilityId ? `${abilityName(grant.abilityId)}: szansa` : grant.strikeOnly ? "Szansa na sukces uderzeń" : "Szansa na sukces zdolności"} ${bonusLabel(grant, "")}`,
         },
       ];
     case "modifySchool":

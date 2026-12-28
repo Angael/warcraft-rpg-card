@@ -327,19 +327,6 @@
   padding: 10px 12px 12px;
 }
 
-.stance {
-  display: block;
-  margin-top: 6px;
-  padding: 5px 9px;
-  font-size: 13px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  color: var(--tone-info);
-}
-.stance[aria-pressed="true"],
-.stance:hover {
-  background: color-mix(in srgb, var(--tone-info) 12%, transparent);
-}
 .chance.modified {
   color: var(--tone-info);
 }

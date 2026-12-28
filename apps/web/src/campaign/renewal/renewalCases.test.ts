@@ -24,6 +24,7 @@ import {
 } from "../mockCampaign";
 import { withResourceValues } from "../resourceValues";
 import { questionText, sheetRenewalOf } from "./ownRenewal";
+import { soloStep, soloTable } from "./soloTurns";
 import { questionNow } from "./useOwnRenewal";
 
 interface Who {
@@ -545,4 +546,39 @@ it("offers only owned holds and uses the effective turn cooldown", async () => {
   expect(options.some((t) => t.abilityId === "ability:cien:siec_mysli")).toBe(
     false,
   );
+});
+
+it("uses the same turn limits, reminder expiry and hold rules at a one-person table", () => {
+  const character = withResourceValues(
+    characterOf({ class: "szaman", level: 5 }),
+    { energy: 0 },
+  );
+  let game = soloStep(soloTable, character, { type: "startCombat" });
+  const participantId = game.state.combat?.activeId;
+  if (!participantId) throw Error("no solo participant");
+  const abilityId = "ability:powietrze:furia_burzy";
+  for (const kind of ["hold", "cooldown"] as const)
+    game = soloStep(game.state, game.character, {
+      type: "setTurnTimer",
+      participantId,
+      timer: { kind, abilityId, turns: 3 },
+    });
+  const before = game.character.resources.energy?.current;
+  for (let round = 1; round <= 3; round++) {
+    const end = { type: "endTurn" as const, round, activeId: participantId };
+    game = soloStep(game.state, game.character, end);
+    expect(soloStep(game.state, game.character, end)).toEqual(game);
+    expect(game.character.resources.energy?.current).toBe(before);
+  }
+  expect(game.state.participants[0]?.renewal?.ready).toEqual([abilityId]);
+  game = soloStep(game.state, game.character, {
+    type: "endTurn",
+    round: 4,
+    activeId: participantId,
+  });
+  expect(game.character.resources.energy?.current).toBe((before ?? 0) + 1);
+  expect(
+    soloStep(game.state, game.character, { type: "endCombat" }).state
+      .participants[0]?.renewal?.timers,
+  ).toBeUndefined();
 });

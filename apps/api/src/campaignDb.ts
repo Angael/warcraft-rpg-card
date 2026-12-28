@@ -74,15 +74,25 @@ export function campaignQueries(db: Database) {
     PRIMARY KEY (user_id, slug, field),
     FOREIGN KEY (user_id, slug) REFERENCES campaign_characters(user_id, slug) ON DELETE CASCADE
   )`);
-  const resourceEditsStmt = db.query<ResourceEdit, [number, string]>(
-    "SELECT field, value, rev FROM campaign_resource_edits WHERE user_id = ? AND slug = ?",
+  if (
+    !db
+      .query<{ name: string }, []>("PRAGMA table_info(campaign_resource_edits)")
+      .all()
+      .some((column) => column.name === "gain")
+  )
+    db.run("ALTER TABLE campaign_resource_edits ADD COLUMN gain TEXT");
+  const resourceEditsStmt = db.query<
+    Omit<ResourceEdit, "gain"> & { gain: string | null },
+    [number, string]
+  >(
+    "SELECT field, value, rev, gain FROM campaign_resource_edits WHERE user_id = ? AND slug = ?",
   );
   const upsertResourceEditStmt = db.query<
     unknown,
-    [number, string, string, number, number]
+    [number, string, string, number, number, string | null]
   >(`
-    INSERT INTO campaign_resource_edits (user_id, slug, field, value, rev) VALUES (?, ?, ?, ?, ?)
-    ON CONFLICT(user_id, slug, field) DO UPDATE SET value = excluded.value, rev = excluded.rev
+    INSERT INTO campaign_resource_edits (user_id, slug, field, value, rev, gain) VALUES (?, ?, ?, ?, ?, ?)
+    ON CONFLICT(user_id, slug, field) DO UPDATE SET value = excluded.value, rev = excluded.rev, gain = excluded.gain
   `);
 
   const SELECT = `SELECT c.id, c.name, c.gm_user_id, u.name AS gm_name, c.invite_code, c.state, c.version, c.cover
@@ -169,13 +179,25 @@ export function campaignQueries(db: Database) {
 
   return {
     resourceEdits: (userId: number, slug: string) =>
-      resourceEditsStmt.all(userId, slug),
+      resourceEditsStmt
+        .all(userId, slug)
+        .map(
+          ({ gain, ...edit }): ResourceEdit =>
+            gain ? { ...edit, gain: JSON.parse(gain) } : edit,
+        ),
     rememberResourceEdit: (
       userId: number,
       slug: string,
-      { field, value, rev }: ResourceEdit,
+      { field, value, rev, gain }: ResourceEdit,
     ) => {
-      upsertResourceEditStmt.run(userId, slug, field, value, rev);
+      upsertResourceEditStmt.run(
+        userId,
+        slug,
+        field,
+        value,
+        rev,
+        gain ? JSON.stringify(gain) : null,
+      );
     },
     campaign: (id: string): CampaignRow | null => byIdStmt.get(id) ?? null,
     campaignByInvite: (code: string): CampaignRow | null =>

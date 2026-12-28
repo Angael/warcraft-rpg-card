@@ -122,6 +122,7 @@ it("the hammer and staff affect parry only in hand, without matching names", () 
     (base.skills["skill:parada"]?.chanceBonus.total ?? 0) + 3,
   );
   expect(d.derivedStats.meleeHit.bonus.total).toBe(5);
+  expect(d.improvisedHit.total).toBe(base.improvisedHit.total);
   expect(base.derivedStats.meleeHit.bonus.total).toBe(0);
 });
 
@@ -187,4 +188,22 @@ it("averages only an exact pair held with the Shieldbearer's passive", () => {
   expect(
     blocks({ ...character, grantChoices: { [key]: "wielka_tarcza_opieki" } }),
   ).toEqual(["15", "20"]);
+});
+
+it("Barbarzyńca raises both ordinary and improvised basic attacks", () => {
+  const c = gladiator();
+  c.pathId = "classPath:wojownik:wojownik_zywiolow";
+  c.pathOptionIds = ["pathOption:wojownik:wojownik_zywiolow:7:barbarzynca"];
+  const armor = createGear({ type: "armor", name: "Kaftan" });
+  const base = deriveCharacter({ ...c, gear: [armor] });
+  expect(base.missingGear[c.pathOptionIds[0]!]).toBe("armorKind");
+  const d = deriveCharacter({
+    ...c,
+    gear: [{ ...armor, armorKind: "leather" }],
+  });
+  expect(d.missingGear).toEqual({});
+  expect(d.derivedStats.meleeHit.bonus.total).toBe(
+    base.derivedStats.meleeHit.bonus.total + 5,
+  );
+  expect(d.improvisedHit.total).toBe(base.improvisedHit.total + 5);
 });
