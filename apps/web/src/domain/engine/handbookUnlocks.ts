@@ -253,7 +253,7 @@ const applyOp = (
       if (!mechanics.cost) return false;
       const existing = mechanics.cost.find((c) => c.resource === op.resource);
       const amount = Math.max(
-        0,
+        op.op === "addCost" && existing ? (op.minimum ?? 0) : 0,
         op.op === "setCost" ? op.amount : (existing?.amount ?? 0) + op.amount,
       );
       const rest = mechanics.cost.filter((c) => c.resource !== op.resource);
