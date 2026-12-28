@@ -50,3 +50,14 @@ describe("NoteText", () => {
     );
   });
 });
+
+it("resolves handbook IDs in prose without rewriting code, unknown IDs or existing links", () => {
+  const ref = "[[Pancerz|keyword:pancerz]]";
+  const out = html(
+    `**${ref}** i ${ref}\n\n\`${ref}\` [[x|keyword:missing]] [${ref}](https://example.com)`,
+  );
+  expect(out.match(/href="\/wiki\/wpis\/keyword%3Apancerz"/g)).toHaveLength(2);
+  expect(out).toContain(`<code>${ref}</code>`);
+  expect(out).toContain("[[x|keyword:missing]]");
+  expect(out).toContain(`>${ref}</a>`);
+});

@@ -18,6 +18,7 @@ const NOTE: CampaignNote = {
   sharedAt: null,
   file: { type: "image/avif", size: 1, width: 1335, height: 707 },
   drawing: [
+    { id: "marker", kind: "pin", tone: "danger", points: [950, 490] },
     {
       id: "route",
       kind: "arrow",

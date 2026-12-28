@@ -25,6 +25,7 @@ import {
   Eye,
   EyeOff,
   FolderInput,
+  Mail,
   MoreHorizontal,
   Pencil,
   RotateCcw,
@@ -286,7 +287,13 @@ function Row({
             onShare();
           }}
         >
-          {isShared ? <Eye size={16} /> : <EyeOff size={16} />}
+          {note.recipient ? (
+            <Mail size={16} />
+          ) : isShared ? (
+            <Eye size={16} />
+          ) : (
+            <EyeOff size={16} />
+          )}
         </PlainButton>
       )}
       {/* The menu lives in a portal, but its events still pass through the row: they stop here. */}
