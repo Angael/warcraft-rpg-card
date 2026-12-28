@@ -466,14 +466,6 @@ export const collectWalkedSkillGrants = (
   return result;
 };
 
-/** All handbook grants of the given entries (skills and numeric bonuses); see collectSkillGrants. */
-export const collectHandbookGrants = (
-  entries: readonly GrantedEntry[],
-  picks: Readonly<Record<string, string>>,
-  level: number,
-  boughtIds?: ReadonlySet<string>,
-): HandbookSkillGrants => collectSkillGrants(entries, picks, level, boughtIds);
-
 // ---------------------------------------------------------------------------------------------
 // Numeric bonuses (characteristics and resources area of #35). Kept apart from the skill code
 // above so parallel work on other grant kinds merges cleanly.
