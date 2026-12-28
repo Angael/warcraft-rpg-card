@@ -207,6 +207,7 @@ export const ENERGY_HOLDS: ReadonlyMap<string, "casting" | "effect" | "storm"> =
       "ability:magia_uniwersalna:iluzja",
       "ability:magia_uniwersalna:specjalizacja_w_iluzjach",
       "ability:zniszczenie:mroczny_portal",
+      "ability:demonologia:rytual_komunikacji_z_wirujaca_otchlania",
     ].map((id) => [id, "effect"] as const),
     ["ability:powietrze:furia_burzy", "storm"] as const,
   ]);
