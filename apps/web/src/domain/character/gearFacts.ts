@@ -50,6 +50,8 @@ export function gearFacts(items: readonly GearItem[]) {
   if (armor.length && armor.every((item) => item.armorKind === "leather"))
     conditions.add("allLeather");
   if (used.length && used.every(isMagicGear)) conditions.add("allMagical");
+  if (used.filter((item) => item.type === "shield").length === 2)
+    conditions.add("twoShields");
   for (const item of used) {
     const reward = heldReward(item);
     if (reward) conditions.add(reward);

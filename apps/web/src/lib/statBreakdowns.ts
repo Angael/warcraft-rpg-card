@@ -170,7 +170,9 @@ export const statBreakdowns = (
   ): StatBreakdown => ({
     type: "formula",
     text,
-    result: String(base + bonus.total),
+    result: (base + bonus.total).toLocaleString("pl-PL", {
+      useGrouping: false,
+    }),
     terms: [{ label, amount: base }, ...sources(bonus)].map(
       ({ label, amount }) => ({
         kind: "bonus",
@@ -183,6 +185,22 @@ export const statBreakdowns = (
   const shields = character.gear.filter(
     (item) => item.type === "shield" && inUse(item),
   );
+  const block = derived.derivedStats.blockChance;
+  const blockBases =
+    block.averageShields && shields.length === 2
+      ? [
+          {
+            id: "paired-shields",
+            name: `Średnia (${shields.map((item) => item.name || "Tarcza").join(" + ")})`,
+            value:
+              shields.reduce((sum, item) => sum + shieldBlock(item), 0) / 2,
+          },
+        ]
+      : shields.map((item) => ({
+          id: item.id,
+          name: item.name,
+          value: shieldBlock(item),
+        }));
   return {
     armor,
     reactions: defense(
@@ -191,14 +209,14 @@ export const statBreakdowns = (
       character.combatStats.reactions,
       derived.derivedStats.reactions.bonus,
     ),
-    blocks: shields.map((item) => ({
-      id: item.id,
-      name: item.name,
+    blocks: blockBases.map(({ id, name, value }) => ({
+      id,
+      name,
       breakdown: defense(
         "Szansa na blok",
-        item.name || "Tarcza",
-        shieldBlock(item),
-        derived.derivedStats.blockChance.bonus,
+        name || "Tarcza",
+        value,
+        block.bonus,
       ),
     })),
     resistance: defense(

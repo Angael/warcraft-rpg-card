@@ -193,6 +193,7 @@ export interface DerivedPool extends Pick<PoolRule, "entryId" | "formula"> {
 
 /** The grants' part of a number with its own formula (lib/calculations has the formula). */
 export interface DerivedStatModifiers {
+  averageShields?: true;
   /** Whole bonuses. */
   bonus: Breakdown;
   /** "1/20 STA": further terms of the formula; the sum is rounded down once. */
@@ -830,6 +831,8 @@ const deriveWith = (
   for (const { sourceId, grant } of stats.sheet) {
     const { stat, amount, per, useHigherOf } = grant;
     const target = derivedStats[stat];
+    if (grant.stat === "blockChance" && grant.averageShields)
+      target.averageShields = true;
     addPart(target.bonus, sourceId, amount);
     if (per)
       target.terms.push({

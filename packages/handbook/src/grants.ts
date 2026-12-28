@@ -115,6 +115,7 @@ export const MAGICAL_REWARDS: ReadonlySet<GearRewardId> = new Set<GearRewardId>(
 export const GEAR_CONDITIONS = [
   ...GEAR_REWARDS,
   "shield",
+  "twoShields",
   "staff",
   "hammer",
   "twoHandedMelee",
@@ -663,7 +664,13 @@ export type DerivedStatGrant = {
   amount: number;
 } & (
   | {
-      stat: Exclude<DerivedStat, "chargeDamage" | "courage">;
+      stat: "blockChance";
+      averageShields?: true;
+      per?: GrantScale;
+      useHigherOf?: never;
+    }
+  | {
+      stat: Exclude<DerivedStat, "chargeDamage" | "courage" | "blockChance">;
       per?: GrantScale;
       useHigherOf?: never;
     }

@@ -143,6 +143,7 @@ const schoolName = (schoolId: string) =>
 
 const GEAR_LABEL: Partial<Record<NonNullable<GrantCondition["gear"]>, string>> =
   {
+    twoShields: "z dwiema tarczami",
     shield: "z tarczą",
     staff: "z kosturem",
     hammer: "z młotem",

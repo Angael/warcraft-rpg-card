@@ -63,6 +63,15 @@ const data: SchoolFile = {
       id: "ability:ksiega_tarczownika:niegodziwe_narzedzia_dwie_tarcze_sprawiedliwosci",
       kind: "ability",
       name: "Niegodziwe narzędzia: Dwie tarcze sprawiedliwości",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "blockChance",
+          amount: 5,
+          averageShields: true,
+          when: { gear: "twoShields" },
+        },
+      ],
       page: 469,
       text: "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta] pod koniec jego tury.\n\nTarcza podniesiona przez Tarczownika staje się bronią jednoręczną, która zadaje 1d4 + 1/20 SPT obrażeń. Możesz korzystać z dwóch tarcz, wówczas szansa na blok to średnia wartość bloku obu tarcz +5%. Przy trafionym ataku jedną z tarczy, możesz wykonać atak drugą z tarcz w ten sam cel.",
       circle: 1,
