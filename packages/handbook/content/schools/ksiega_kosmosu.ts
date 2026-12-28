@@ -71,7 +71,13 @@ const data: SchoolFile = {
         {
           kind: "modifySchool",
           books: "class",
-          ops: [{ op: "addCost", resource: "energy", amount: -1 }],
+          ops: [
+            {
+              op: "addCost",
+              resource: "energy",
+              amount: -1,
+            },
+          ],
         },
       ],
     },
@@ -92,6 +98,16 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "cosmicPower",
+            amount: 2,
+          },
+          {
+            resource: "energy",
+            amount: 4,
+          },
+        ],
         castTime: {
           turns: 1,
         },
@@ -117,6 +133,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "cosmicPower",
+            amount: 1,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -140,6 +162,16 @@ const data: SchoolFile = {
         Szansa: "UM",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "cosmicPower",
+            amount: 2,
+          },
+          {
+            resource: "energy",
+            amount: 6,
+          },
+        ],
         castTime: {
           turns: 1,
         },
@@ -182,9 +214,26 @@ const data: SchoolFile = {
         {
           kind: "modifyAbility",
           abilityId: "ability:ksiega_mocy_tajemnych:blysk",
-          ops: [{ op: "addRange", amount: 4 }],
+          ops: [
+            {
+              op: "addRange",
+              amount: 4,
+            },
+          ],
         },
       ],
+      mechanics: {
+        cost: [
+          {
+            resource: "cosmicPower",
+            amount: 1,
+          },
+          {
+            resource: "energy",
+            amount: 1,
+          },
+        ],
+      },
     },
     {
       id: "ability:ksiega_kosmosu:supernowa",
@@ -210,6 +259,16 @@ const data: SchoolFile = {
         "jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU",
       ],
       mechanics: {
+        cost: [
+          {
+            resource: "cosmicPower",
+            amount: 1,
+          },
+          {
+            resource: "energy",
+            amount: 4,
+          },
+        ],
         castTime: {
           turns: 1,
         },

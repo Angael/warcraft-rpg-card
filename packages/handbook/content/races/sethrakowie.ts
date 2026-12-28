@@ -62,6 +62,12 @@ const data: RaceFile = {
         Zasięg: "4+1/15 SPT+1/20 STA",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "voltage",
+            amount: 3,
+          },
+        ],
         castTime: {
           free: true,
         },

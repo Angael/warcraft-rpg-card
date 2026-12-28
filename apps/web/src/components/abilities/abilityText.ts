@@ -1,3 +1,9 @@
+import {
+  type DerivedAbilityView,
+  MECHANIC_LABELS,
+  type MechanicField,
+  type MechanicStat,
+} from "@/components/abilities/derivedAbilityView";
 /**
  * Why: an ability's text on the sheet is prose plus stats. v1 catalog descriptions print the stats
  * as lines inside the prose ("Koszt: 1 Energii", "Można użyć raz na 4 tury."), which go stale as
@@ -6,12 +12,7 @@
  * Use in: AbilityCard (catalog abilities). A custom ability's text is the player's own: not split.
  * Keep out: React, rule data (the changes come from ./derivedAbilityView.ts).
  */
-import {
-  type DerivedAbilityView,
-  MECHANIC_LABELS,
-  type MechanicField,
-  type MechanicStat,
-} from "@/components/abilities/derivedAbilityView";
+import { splitRepeatedCost } from "@wrpg/handbook";
 
 export interface AbilityTextStat {
   key: string;
@@ -42,26 +43,6 @@ const KNOWN_STAT_LABEL =
 /** "(Zdolności) można użyć (maksymalnie) raz na 4 tury." — the handbook's cooldown sentence (src/mechanics.ts reads it too). */
 const COOLDOWN_SENTENCE =
   /(^|[.!?][ \t]+|\n)((?:(?:Zdolności |Tej zdolności |Efektu )?[Mm]ożna (?:go |jej |ich |tej zdolności )?użyć )(?:maksymalnie |nie częściej niż )?(?:1 )?(raz na [^.\n]+)\.)[ \t]*/u;
-
-/**
- * A cost paid again while the ability lasts: "6 Energii + 3 Energii za każdą turę podtrzymania",
- * "5 Energii (aktywacja)/ 2 Energii (podtrzymywanie)". A second cost without such words is another
- * way to pay, or simply one more resource.
- */
-const REPEATED_COST =
-  /^(.+?)\s*(?:\+|\/|\soraz\s)\s*(\d+\s+(?:Punkt\p{L}*\s+)?\p{L}+(?:\s+\p{Lu}\p{L}+)?\s+\(?(?:za każd|na początku|w początku|podtrzym).*)$/u;
-
-/** The first cost and the repeated one ("6 Energii", "3 Energii za każdą turę…"). */
-export const splitRepeatedCost = (
-  value: string,
-): { first: string; again: string } | undefined => {
-  const match = REPEATED_COST.exec(value.trim());
-  if (!match) return undefined;
-  return {
-    first: match[1]!.replace(/\s*\((?:aktywacja|otwarcie)\)/gu, "").trim(),
-    again: match[2]!,
-  };
-};
 
 const FIELD_BY_LABEL = new Map<string, MechanicField>(
   Object.entries(MECHANIC_LABELS).map(([field, label]) => [
