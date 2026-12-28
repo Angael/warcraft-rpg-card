@@ -125,6 +125,27 @@ it("the hammer and staff affect parry only in hand, without matching names", () 
   expect(base.derivedStats.meleeHit.bonus.total).toBe(0);
 });
 
+it("the same passive bought from two books counts once", () => {
+  const parry = (...books: string[]) => {
+    const c = createDefaultCharacter();
+    c.gear = [
+      {
+        ...createGear({ type: "melee", name: "Kij", weaponKind: "staff" }),
+        inUse: true,
+      },
+    ];
+    c.abilities.abilities = books.map((book) => ({
+      abilityId: `ability:${book}:podstawy_korzystania_z_rozdzek_i_kosturow`,
+      bought: true,
+    }));
+    return deriveCharacter(c).skills["skill:parada"]?.chanceBonus.total ?? 0;
+  };
+  expect(parry("dyscyplina")).toBe(parry() + 5);
+  expect(parry("dyscyplina", "cierpienie", "ksiega_mocy_tajemnych")).toBe(
+    parry() + 5,
+  );
+});
+
 it("Goła Doskonałość scales every characteristic and switches off when the torso is covered", () => {
   const c = createDefaultCharacter();
   c.classId = "class:mnich";

@@ -1,14 +1,10 @@
 export {
   addAbility,
-  addPermanentBonus,
   removeAbility,
-  removePermanentBonus,
   setAbilityNote,
   updateAbility,
-  updatePermanentBonus,
 } from "@/domain/character/mutations/abilities";
 export {
-  addAlchemyHerbalismPrepSpent,
   brewAlchemyRecipe,
   setAlchemyBrewedPotionStock,
   setAlchemyHerbalismPrepSpentTotal,
