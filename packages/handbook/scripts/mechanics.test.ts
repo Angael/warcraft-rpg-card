@@ -128,3 +128,59 @@ test("a use limit reads the same with maksymalnie / nie częściej niż / 1 raz 
   assert.deepEqual(parsePeriod("raz na 3 tury"), { every: 3, unit: "turn" });
   assert.equal(parsePeriod("raz na 2 tury, 3 razy na dzień"), undefined);
 });
+
+test("mixed resources and charges stay distinct from alternatives and unpriced costs", () => {
+  assert.deepEqual(parseCost("4 Energii i 4 Gniewu"), [
+    { resource: "energy", amount: 4 },
+    { resource: "rage", amount: 4 },
+  ]);
+  assert.deepEqual(parseCost("2 KM, 4 Energii"), [
+    { resource: "cosmicPower", amount: 2 },
+    { resource: "energy", amount: 4 },
+  ]);
+  assert.deepEqual(parseCost("3 ładunki „Napięcia”"), [
+    { resource: "voltage", amount: 3 },
+  ]);
+  assert.equal(parseCost("3 Energii / Gniewu"), undefined);
+  assert.equal(
+    parseCost("2 SP, 2 maksymalnego Życia istoty (po 24 godzinach)"),
+    undefined,
+  );
+});
+
+test("every explicit choice keeps both ways and never absorbs upkeep", async () => {
+  const { costChoices } = await import("../src/costChoices.ts");
+  const { HANDBOOK_ENTRIES } = await import("../src/catalog.ts");
+  const choices = HANDBOOK_ENTRIES.flatMap((e) =>
+    e.kind === "ability" && e.fields?.Koszt && costChoices(e.fields.Koszt)
+      ? [e.id]
+      : [],
+  );
+  assert.deepEqual(
+    choices.sort(),
+    [
+      "krasnoludy_klan_czarnorytnych:ognista_krew",
+      "furia:wielocios",
+      "zabojstwo:dobijajacy_strzal",
+      "walka:miedzy_oczy",
+      "walka:pchniecie",
+      "walka:smialy_atak",
+      "dyscyplina:slowo_mocy_nagana",
+      "ksiega_magii_chaosu:ciecia_chaosu",
+      "ksiega_harpunnika:poskromienie_wroga",
+      "ksiega_pojedynkow:cios_w_gardlo",
+    ]
+      .map((id) => `ability:${id}`)
+      .sort(),
+  );
+  assert.equal(
+    costChoices("4 Energii (aktywacja) / 3 Energii (podtrzymywanie)"),
+    undefined,
+  );
+  assert.equal(
+    costChoices(
+      "2 Energii (broń dwuręczna) / 3 Energii (broń jednoręczna), 1 kryształ",
+    ),
+    undefined,
+  );
+});

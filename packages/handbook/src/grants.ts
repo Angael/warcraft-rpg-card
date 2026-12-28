@@ -297,7 +297,7 @@ export type AbilityMechanicsOp =
   /** "kosztują Gniew zamiast Energii, o tej samej wartości". */
   | { op: "convertCost"; from: ResourceId; to: ResourceId }
   /** "koszt rośnie o 1 Mocy Runicznej" → +1; "spada o 1 Energii" → -1. Never below 0. */
-  | { op: "addCost"; resource: ResourceId; amount: number }
+  | { op: "addCost"; resource: ResourceId; amount: number; minimum?: number }
   /** "Orzeźwienia można teraz użyć raz na 5 tur"; null removes the cooldown. */
   | { op: "setCooldown"; cooldown: Cooldown | null }
   /** "czas odnowienia skraca się o 1 turę" → -1, in the cooldown's own unit. */

@@ -120,7 +120,7 @@ export function entryMarkdown(e: HandbookEntry) {
     const schools = (hb.byKind.get("abilitySchool") ?? []).filter(
       (s) => s.kind === "abilitySchool" && s.classId === e.id,
     );
-    if (schools.length) sections.push("## Szkoły zdolności", list(schools));
+    if (schools.length) sections.push("## Księgi zdolności", list(schools));
   }
   const children = hb.children.get(e.id) ?? [];
   if (children.length) sections.push("## W tej sekcji", list(children));

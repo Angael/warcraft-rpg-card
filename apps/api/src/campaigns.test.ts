@@ -308,7 +308,12 @@ test("turns renew the next character's energy up to its cap and reapply it to st
     (entry) => entry.participantId === dalinar,
   );
   expect(ownerEntry?.resourceEdits).toEqual([
-    { field: "energy", value: 3, rev: renewed.meta.gmRev },
+    {
+      field: "energy",
+      value: 3,
+      rev: renewed.meta.gmRev,
+      gain: { after: 0, amount: 1 },
+    },
   ]);
 
   expect((await gm.act(id, { type: "setRound", round: 2 })).status).toBe(200);
@@ -1017,3 +1022,32 @@ test.each(ASKED_OF_OTHERS.map(([...row]) => row))(
     expect(character.resources).toMatchObject(after);
   },
 );
+
+test("a spend queued across a turn start keeps the gain exactly once, until a GM correction", async () => {
+  const { gm, ala, id, sali } = await table();
+  const spend = (energy: number, gmRev = 0) =>
+    ala.save(
+      "sali",
+      { resources: { health: 10, energy } },
+      { limits: ENERGY_LIMITS, gmRev },
+    );
+  const read = async () =>
+    (await (
+      await ala.request("characters/sali")
+    ).json()) as ResourceSaveResponse;
+  await spend(3);
+  await gm.act(id, { type: "startCombat" });
+  const turn = await read();
+  expect(turn.character.resources.energy).toBe(4);
+  for (const n of [1, 1, 0]) {
+    expect((await spend(n)).status).toBe(204);
+    expect((await read()).character.resources.energy).toBe(n + 1);
+  }
+  await spend(0, turn.meta.gmRev);
+  expect((await read()).character.resources.energy).toBe(0);
+  await gm.request(`campaigns/${id}/characters/${sali}/resources`, "PATCH", {
+    energy: 3,
+  });
+  await spend(1, turn.meta.gmRev);
+  expect((await read()).character.resources.energy).toBe(3);
+});
