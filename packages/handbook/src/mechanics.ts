@@ -26,7 +26,7 @@ const clean = (s: string): string =>
 
 /** Resource names as printed in `Koszt` (lowercased, any inflection seen in the data). */
 const RESOURCES: [RegExp, ResourceId][] = [
-  [/^energii$/, "energy"],
+  [/^energi[ia]$/, "energy"],
   [/^gniewu$/, "rage"],
   [/^kondycji$/, "stamina"],
   [/^życia$/, "health"],
@@ -35,7 +35,11 @@ const RESOURCES: [RegExp, ResourceId][] = [
   [/^mocy runicznej$/, "runicPower"],
   [/^mocy pomsty$/, "vengeance"],
   [/^złomu?$/, "scrap"],
-  [/^fragment(y|ów)? duszy$/, "soulShard"],
+  [/^fragment(y|ów)? duszy?$/, "soulShard"],
+  [/^sp$/, "patronFavor"],
+  [/^km$/, "cosmicPower"],
+  [/^ładunki „napięcia”$/, "voltage"],
+  [/^ładunki zwinności$/, "agilityCharge"],
   [/^ładunki zabójczej kombinacji$/, "comboPoints"],
 ];
 
@@ -46,7 +50,7 @@ export function parseCost(raw: string): ResourceCost[] | undefined {
   const s = clean(raw);
   if (FREE.test(s)) return [];
   const out: ResourceCost[] = [];
-  for (const part of s.split(/\s*[,+]\s+|\s+\+\s*/)) {
+  for (const part of s.split(/\s*[,+]\s+|\s+\+\s*|\s+i\s+/)) {
     const m = /^(\d+(?:,\d+)?) (.+)$/.exec(part);
     if (!m) return undefined;
     const name = m[2].replace(/^punkt(y|ów)? (?!przygotowania)/, "");
