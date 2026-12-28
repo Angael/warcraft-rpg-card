@@ -206,14 +206,6 @@ export const brewAlchemyRecipe = (
   });
 };
 
-export const addAlchemyHerbalismPrepSpent = (
-  character: Character,
-  amount: number,
-): Character =>
-  produce(character, (draft) => {
-    draft.alchemy.herbalismPrepSpentTotal += Math.max(0, Math.floor(amount));
-  });
-
 export const setAlchemyHerbalismPrepSpentTotal = (
   character: Character,
   amount: number,
