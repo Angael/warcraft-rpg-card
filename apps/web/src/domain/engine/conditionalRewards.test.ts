@@ -1,4 +1,5 @@
 /** Handbook thresholds and restricted rewards on a live sheet. */
+import { isForm } from "@/domain/abilities/abilityTypes";
 import { ALCHEMY_RECIPES } from "@/domain/alchemy/handbookAlchemy";
 import { boughtRecipeCount } from "@/domain/alchemy/recipeSlots";
 import { createGear } from "@/domain/character/gear";
@@ -7,6 +8,7 @@ import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import { characterFromSave, toSave } from "@/domain/save/saveV2";
 import { createDefaultCharacter } from "@/types/character";
 import { CHARACTERISTICS } from "@/types/enums";
+import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { expect, it } from "vitest";
 import { deriveCharacter } from "./characterDerived";
 import { derive } from "./derive";
@@ -197,7 +199,33 @@ it("counts a granted and bought form once, including a different learned animal 
   expect(derive(inputs).characteristics.SPT.total).toBe(base + 6);
 });
 
-it("only base CHA funds the extra pact pool, never the bonus from INT", () => {
+it("the worgen's own form counts for Bliskość Natury, and only true forms do", () => {
+  const c = createDefaultCharacter();
+  c.classId = "class:druid";
+  c.pathId = "classPath:druid:nauki_cenariusa";
+  c.experience.level = 3;
+  const spirit = (level: number) =>
+    derive({ ...inputsFromCharacter(c), level }).characteristics.SPT.total;
+  const bonus = () => spirit(3) - spirit(2);
+  expect(bonus()).toBe(0);
+  c.raceId = "race:krolestwo_gilneas";
+  c.originId = "origin:krolestwo_gilneas:worgeni";
+  expect(bonus()).toBe(3);
+  expect(
+    HANDBOOK_ENTRIES.filter((e) => isForm(e.id)).map((e) => e.name),
+  ).toEqual([
+    "Forma Wilka",
+    "Forma Kota",
+    "Forma Niedźwiedzia",
+    "Forma Wrony",
+    "Forma Jelenia",
+    "Forma Morsa",
+    "Forma Żaby",
+    "Forma Krokoliszka",
+  ]);
+});
+
+it("base CHA with its development funds the extra pact pool, never the bonus from INT", () => {
   const c = createDefaultCharacter();
   c.classId = "class:czarnoksieznik";
   c.pathId = "classPath:czarnoksieznik:prawnik_z_piekla_rodem";
@@ -205,7 +233,8 @@ it("only base CHA funds the extra pact pool, never the bonus from INT", () => {
   const id = "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:zlotousty";
   const sourceId = "pathLevel:czarnoksieznik:prawnik_z_piekla_rodem:7";
   c.pathOptionIds = [id];
-  c.characteristics.CHA.base = 39;
+  c.characteristics.CHA.base = 24;
+  c.characteristics.CHA.development = 15;
   c.characteristics.INT.base = 30;
   const before = deriveCharacter(c);
   expect(before.characteristics.CHA.total).toBeGreaterThan(40);
@@ -213,8 +242,8 @@ it("only base CHA funds the extra pact pool, never the bonus from INT", () => {
     false,
   );
   const inputs = inputsFromCharacter(c);
-  for (const value of [40, 80]) {
-    inputs.characteristics.CHA.base = value;
+  for (const development of [20, 60]) {
+    inputs.characteristics.CHA.development = development;
     expect(
       derive(inputs).abilityPointPools.filter((p) => p.sourceId === sourceId),
     ).toEqual([

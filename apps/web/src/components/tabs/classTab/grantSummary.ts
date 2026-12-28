@@ -113,7 +113,7 @@ const bonus = ({
       value: `${amount ? signed(amount) : ""}+1/${every} ${name}`,
       tail: "",
     };
-  if (abilities?.transformationOnly)
+  if (abilities?.formsOnly)
     return { value: signed(times), tail: " za każdą unikatową formę" };
   const each = of.startsWith("skill:")
     ? `za każdy poziom: ${name}`

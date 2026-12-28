@@ -129,13 +129,7 @@ const data: PathFile = {
                 of: "knownAbilities",
                 every: 1,
                 times: 3,
-                abilities: {
-                  transformationOnly: true,
-                  schoolIds: [
-                    "abilitySchool:dzikosc",
-                    "abilitySchool:ksiega_moczarow",
-                  ],
-                },
+                abilities: { formsOnly: true },
               },
             },
           ],

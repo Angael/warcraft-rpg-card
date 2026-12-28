@@ -468,7 +468,12 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
   ]);
   let boughtRecipes: number | undefined;
   const plain: ScaleValues = (source, abilities) => {
-    if (source === "baseCHA") return inputs.characteristics.CHA.base;
+    // Own interpretation: the handbook does not define "bazowa Charyzma". The highest starting value is 24, so
+    // creation alone never reaches 40: raises bought with PU count too, bonuses (race, class, path, items) do not.
+    if (source === "baseCHA") {
+      const { base, development } = inputs.characteristics.CHA;
+      return base + development;
+    }
     if (source === "boughtRecipes") {
       if (boughtRecipes === undefined) {
         const { alchemyFreeRecipes } = collectUnlocks(walked.grants);

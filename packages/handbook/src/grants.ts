@@ -468,7 +468,7 @@ export type GrantScaleSource =
   | "magicalItems"
   /** Worn pieces of leather armour. */
   | "leatherPieces"
-  /** CHA without bonuses. */
+  /** CHA from creation and development, without bonuses. */
   | "baseCHA"
   /** Alchemy recipes paid for with PU. */
   | "boughtRecipes"
@@ -490,7 +490,8 @@ export type GrantScaleSource =
 
 /** Which abilities a scale counts; every field given must hold. */
 export interface AbilityFilter {
-  transformationOnly?: true;
+  /** Abilities called "Forma …" that transform the character, from any source; no other field narrows them. */
+  formsOnly?: true;
   schoolIds?: string[];
   exceptSchoolIds?: string[];
   activeOnly?: true;
