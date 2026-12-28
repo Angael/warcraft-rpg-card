@@ -952,13 +952,14 @@ const SCALE_WORDS: Record<string, RegExp> = {
   madness: /Szaleństw/i,
   magicalItems: /przedmiot magiczny/i,
   leatherPieces: /skóra/i,
+  baseCHA: /bazowej Charyzmy/i,
   boughtRecipes: /wykupion\S* (?:>\d+ )?mikstur/i,
   clothPieces: /tkanina/i,
   criticalChance: /krytyczn/i,
   movement: /Ruchu/i,
   basicSkillsAt3: /podstawow\S* podniesion\S* na poziom 3/i,
   boughtAbilities: /wykupion\S* zdolno/i,
-  knownAbilities: /poznan\S* zdolno/i,
+  knownAbilities: /poznan\S* zdolno|unikatową „Formę”/i,
   basicSkillsAt5: /podstawow\S* rozwinięt\S* na poziom 5/i,
 };
 

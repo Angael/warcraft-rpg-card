@@ -227,9 +227,7 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:mnich:droga_niebian:1:niebianskie_style",
   "pathOption:mnich:droga_ziol:19:kolekcjoner_panaceum",
   "pathOption:mnich:droga_pokoju:18:rozwijajaca_sztuka",
-  "pathOption:druid:nauki_cenariusa:3:bliskosc_natury",
   "pathOption:szaman:stroz_duchow_dziczy:13:ryty_dzikich_duchow",
-  "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:zlotousty",
   "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:13:twarde_prawo_ale_prawo",
   "pathOption:mag:mag_dalaranu:1:autorytet_kirin_tor",
   "pathOption:mag:mag_dalaranu:1:ksiega_zaklec",
@@ -247,7 +245,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca",
   "pathOption:paladyn:smoczy_czempion:19:smocze_oltarze",
   "pathOption:lotr:zawodowiec:1:sila_strzalu",
-  "pathOption:lotr:msciciel:8:pancerz_sprawiedliwosci",
   "pathOption:mnich:droga_rownowagi:7:dobrze_wywazony_kij",
 ];
 
@@ -282,8 +279,6 @@ const PARTS: Readonly<Record<string, string>> = {
     "Reputacja i Punkt Przygotowania",
   "pathOption:mag:mag_dalaranu:1:autorytet_kirin_tor":
     "Współczynnik Doświadczenia",
-  "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:zlotousty":
-    "PU na Księgę Paktów",
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza": "Dar tytana",
   "ability:swiatlo:nauki_milosierdzia": "Kara do obrażeń",
   "ability:ziemia:sila_z_ziemi": "STA przy jedynym Mistrzostwie",

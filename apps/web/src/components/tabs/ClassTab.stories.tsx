@@ -39,3 +39,15 @@ export const AutomaticExtraTalent: Story = {
     "class:czarnoksieznik",
   ),
 };
+
+export const AnimalForms: Story = {
+  beforeEach: () => {
+    seed("classPath:druid:nauki_cenariusa", 3, "class:druid")();
+    useCharacterStore.setState(({ character }) => ({
+      character: {
+        ...character,
+        pathOptionIds: ["pathOption:druid:nauki_cenariusa:1:druid_pazura"],
+      },
+    }));
+  },
+};

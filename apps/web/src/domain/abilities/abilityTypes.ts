@@ -8,5 +8,7 @@ const types = new Map(
   ]),
 );
 export const isStance = (id: string) => /\bstan\b/i.test(types.get(id) ?? "");
+export const isTransformation = (id: string) =>
+  /\btransformacja\b/i.test(types.get(id) ?? "");
 export const isStrike = (id: string) =>
   /\buderzenie\b/i.test(types.get(id) ?? "");

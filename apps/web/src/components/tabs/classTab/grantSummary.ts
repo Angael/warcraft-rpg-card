@@ -88,6 +88,7 @@ const SCALE_LABEL: Partial<Record<GrantScaleSource, string>> = {
   madness: "Szaleństwa",
   magicalItems: "używanych przedmiotów magicznych",
   leatherPieces: "elementów pancerza ze skóry",
+  baseCHA: "bazowej CHA",
   boughtRecipes: "wykupionych mikstur",
   clothPieces: "elementów pancerza z tkaniny",
   criticalChance: "szansy na trafienie krytyczne",
@@ -111,6 +112,8 @@ const bonus = ({
       value: `${amount ? signed(amount) : ""}+1/${every} ${name}`,
       tail: "",
     };
+  if (abilities?.transformationOnly)
+    return { value: signed(times), tail: " za każdą unikatową formę" };
   const each = of.startsWith("skill:")
     ? `za każdy poziom: ${name}`
     : every > 1
@@ -145,6 +148,7 @@ const GEAR_LABEL: Partial<Record<NonNullable<GrantCondition["gear"]>, string>> =
     hammer: "z młotem",
     twoHandedMelee: "z bronią dwuręczną do walki wręcz",
     bareChest: "bez pancerza na tułowiu",
+    lightOrPlate: "z lekkim lub płytowym pancerzem",
     noLightArmor: "bez lekkiego pancerza",
     allMagical: "cały ekwipunek magiczny",
     allCloth: "tylko tkanina",

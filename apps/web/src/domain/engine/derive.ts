@@ -455,6 +455,7 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
   ]);
   let boughtRecipes: number | undefined;
   const plain: ScaleValues = (source, abilities) => {
+    if (source === "baseCHA") return inputs.characteristics.CHA.base;
     if (source === "boughtRecipes") {
       if (boughtRecipes === undefined) {
         const { alchemyFreeRecipes } = collectUnlocks(walked.grants);

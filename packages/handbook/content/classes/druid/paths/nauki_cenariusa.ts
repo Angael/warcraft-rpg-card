@@ -52,6 +52,10 @@ const data: PathFile = {
           level: 1,
           grants: [
             {
+              kind: "ability",
+              abilityId: "ability:dzikosc:forma_niedzwiedzia",
+            },
+            {
               kind: "characteristic",
               stat: "STA",
               amount: 4,
@@ -67,6 +71,7 @@ const data: PathFile = {
           classPathId: "classPath:druid:nauki_cenariusa",
           level: 1,
           grants: [
+            { kind: "ability", abilityId: "ability:dzikosc:forma_wrony" },
             {
               kind: "characteristic",
               stat: "PER",
@@ -83,6 +88,10 @@ const data: PathFile = {
           classPathId: "classPath:druid:nauki_cenariusa",
           level: 1,
           grants: [
+            {
+              kind: "ability",
+              abilityId: "ability:rownowaga:ksiezycowy_ogien",
+            },
             {
               kind: "characteristic",
               stat: "SPT",
@@ -111,6 +120,25 @@ const data: PathFile = {
           text: "otrzymujesz +3 SPT za każdą posiadaną przez siebie unikatową „Formę”.",
           classPathId: "classPath:druid:nauki_cenariusa",
           level: 3,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 0,
+              per: {
+                of: "knownAbilities",
+                every: 1,
+                times: 3,
+                abilities: {
+                  transformationOnly: true,
+                  schoolIds: [
+                    "abilitySchool:dzikosc",
+                    "abilitySchool:ksiega_moczarow",
+                  ],
+                },
+              },
+            },
+          ],
         },
         {
           id: "pathOption:druid:nauki_cenariusa:3:2_agy_2_sta",

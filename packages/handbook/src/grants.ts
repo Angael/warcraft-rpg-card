@@ -119,6 +119,7 @@ export const GEAR_CONDITIONS = [
   "hammer",
   "twoHandedMelee",
   "bareChest",
+  "lightOrPlate",
   "noLightArmor",
   "allMagical",
   "allCloth",
@@ -461,6 +462,7 @@ export type GrantScaleSource =
   | "madness"
   | "magicalItems"
   | "leatherPieces"
+  | "baseCHA"
   | "boughtRecipes"
   | "clothPieces"
   /** Szansa na trafienie krytyczne, bonuses included. */
@@ -479,6 +481,7 @@ export type GrantScaleSource =
 
 /** Which abilities a scale counts; every field given must hold. */
 export interface AbilityFilter {
+  transformationOnly?: true;
   schoolIds?: string[];
   exceptSchoolIds?: string[];
   activeOnly?: true;

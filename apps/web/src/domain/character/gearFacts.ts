@@ -37,6 +37,12 @@ export function gearFacts(items: readonly GearItem[]) {
   const armor = used.filter((item) => item.type === "armor");
   const conditions = new Set<GearCondition>();
   if (!armor.some((item) => item.slot === "Tułów")) conditions.add("bareChest");
+  if (
+    armor.some(
+      (item) => item.armorKind === "light" || item.armorKind === "plate",
+    )
+  )
+    conditions.add("lightOrPlate");
   if (armor.every((item) => item.armorKind && item.armorKind !== "light"))
     conditions.add("noLightArmor");
   if (armor.length && armor.every((item) => item.armorKind === "cloth"))

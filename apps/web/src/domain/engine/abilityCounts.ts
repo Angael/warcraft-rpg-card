@@ -3,6 +3,7 @@
  * Ksiąg Druida zapewnia postaci 1 INT").
  * Use in: derive.ts, as a source of GrantScale. Keep out: which bonus counts what (handbook grants).
  */
+import { isTransformation } from "@/domain/abilities/abilityTypes";
 import { ABILITY_TEXT_INDEX, type AbilityFilter } from "@wrpg/handbook";
 import { handbookSchoolOf } from "./handbookUnlocks";
 
@@ -11,6 +12,7 @@ const matches = (id: string, filter: AbilityFilter = {}): boolean => {
   if (!book) return false;
   const { schoolIds, exceptSchoolIds, activeOnly } = filter;
   return (
+    (!filter.transformationOnly || isTransformation(id)) &&
     (!schoolIds || schoolIds.includes(book)) &&
     !exceptSchoolIds?.includes(book) &&
     (!activeOnly ||

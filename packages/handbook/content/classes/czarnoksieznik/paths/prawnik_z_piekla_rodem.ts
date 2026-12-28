@@ -180,6 +180,12 @@ const data: PathFile = {
           level: 7,
           grants: [
             {
+              kind: "abilityPoints",
+              amount: 0,
+              schoolIds: ["abilitySchool:ksiega_paktow"],
+              per: { of: "baseCHA", every: 40, times: 3, max: 3 },
+            },
+            {
               kind: "characteristic",
               stat: "CHA",
               amount: 0,
