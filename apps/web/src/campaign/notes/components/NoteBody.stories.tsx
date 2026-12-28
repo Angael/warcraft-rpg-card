@@ -25,7 +25,7 @@ function Demo({ initial }: { initial: string }) {
       <NoteBody
         text={text}
         label="Treść"
-        placeholder="Pisz tutaj…"
+        placeholder="Pisz tutaj… [[ wstawia wpis z wiki"
         minRows={6}
         onChange={setText}
       />
@@ -42,3 +42,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Markdown: Story = { args: { initial: SAMPLE } };
 export const Empty: Story = { args: { initial: "" } };
+/** `[[` and a few letters: the entries open under that line. */
+export const LinkPicker: Story = {
+  args: { initial: "Straż w porcie nosi " },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByLabelText("Treść"));
+    // `[[` types one bracket.
+    await userEvent.type(canvas.getByRole("textbox"), "[[[[panc");
+  },
+};

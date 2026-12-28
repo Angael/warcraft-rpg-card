@@ -325,7 +325,7 @@ export function NotePane({
           label={note.kind === "note" ? "Treść" : "Podpis"}
           placeholder={
             note.kind === "note"
-              ? "Pisz tutaj…"
+              ? "Pisz tutaj… [[ wstawia wpis z wiki"
               : "Podpis, gracze też go zobaczą"
           }
           minRows={note.kind === "note" ? 6 : 1}
