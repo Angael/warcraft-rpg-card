@@ -51,7 +51,11 @@ const RESOURCE_GENITIVE: Record<ResourceId, string> = {
   vengeance: "Mocy Pomsty",
   scrap: "Złomu",
   soulShard: "Fragmentów Duszy",
-  comboPoints: "Ładunków Zabójczej Kombinacji",
+  patronFavor: "SP",
+  cosmicPower: "KM",
+  voltage: "ładunki „Napięcia”",
+  agilityCharge: "ładunki Zwinności",
+  comboPoints: "ładunków Zabójczej Kombinacji",
 };
 
 const decimal = (n: number) => String(n).replace(".", ",");
@@ -76,7 +80,7 @@ export const formatMechanic = (
         ? cost
             .map(
               (part) =>
-                `${decimal(part.amount)} ${RESOURCE_GENITIVE[part.resource]}`,
+                `${decimal(part.amount)} ${part.resource === "comboPoints" ? `${plural(part.amount, "ładunek", "ładunki", "ładunków")} Zabójczej Kombinacji` : RESOURCE_GENITIVE[part.resource]}`,
             )
             .join(", ")
         : "brak";
@@ -186,6 +190,7 @@ export interface AbilityModificationLine {
 }
 
 export interface DerivedAbilityView {
+  missingGear?: CharacterDerived["missingGear"][string];
   /** Effective name when a modification renames the ability. */
   rename?: string;
   /** The ability's prose when a transformation replaced it. */

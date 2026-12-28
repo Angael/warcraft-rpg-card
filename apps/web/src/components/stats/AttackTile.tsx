@@ -69,10 +69,10 @@ const formatMetric = (value: number): string =>
 /** A hit chance with the penalty for fighting on a mount at Jeździectwo (2). */
 const withHitBonuses = (
   hit: WeaponHitCalculation,
-  { riding, derivedStats, modifierLabels }: CharacterDerived,
-  basic?: "meleeHit" | "shotHit",
+  { riding, modifierLabels }: CharacterDerived,
+  bonus?: CharacterDerived["improvisedHit"],
 ): WeaponHitCalculation => {
-  const parts = basic ? derivedStats[basic].bonus.parts : [];
+  const parts = bonus?.parts ?? [];
   const penalty = riding.mounted ? riding.actions : 0;
   if (!penalty && !parts.length) return hit;
   const totalChance =
@@ -180,11 +180,20 @@ export function AttackTile() {
     "skill:mistrzostwo_broni_strzeleckiej",
   );
 
-  const meleeHit = withHitBonuses(
-    calculateWeaponHitCalculation("melee", ws, bs, mbbRank, mbsRank, 0),
-    derived,
-    "meleeHit",
+  const melee = calculateWeaponHitCalculation(
+    "melee",
+    ws,
+    bs,
+    mbbRank,
+    mbsRank,
+    0,
   );
+  const meleeHit = withHitBonuses(
+    melee,
+    derived,
+    derived.derivedStats.meleeHit.bonus,
+  );
+  const improvisedHit = withHitBonuses(melee, derived, derived.improvisedHit);
   const chargeHit = withHitBonuses(
     calculateWeaponHitCalculation("melee", ws, bs, mbbRank, mbsRank, 10),
     derived,
@@ -192,14 +201,14 @@ export function AttackTile() {
   const shotHit = withHitBonuses(
     calculateWeaponHitCalculation("ranged", ws, bs, mbbRank, mbsRank, 0),
     derived,
-    "shotHit",
+    derived.derivedStats.shotHit.bonus,
   );
   const throwHit = withHitBonuses(
     calculateWeaponHitCalculation("thrown", ws, bs, mbbRank, mbsRank, 0),
     derived,
   );
 
-  const improvisedHitChance = meleeHit.totalChance - 10;
+  const improvisedHitChance = improvisedHit.totalChance - 10;
   const chargeDamageBonus = characterChargeDamage(character);
   const shotRange = calculateShotRange(per);
   const throwRange = calculateThrownWeaponRange(str);
@@ -324,7 +333,7 @@ export function AttackTile() {
                   {
                     label: "Trafienie",
                     value: `${improvisedHitChance}%`,
-                    tooltip: hitTooltip(meleeHit, {
+                    tooltip: hitTooltip(improvisedHit, {
                       label: "Improwizowana broń",
                       value: -10,
                     }),

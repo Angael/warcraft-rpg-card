@@ -108,7 +108,7 @@ export function WikiHomePage() {
         </Card>
         <Card padding="md" className={s.homeWide}>
           <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
-            Szkoły i księgi zdolności
+            Księgi zdolności
           </Title>
           <ul className={s.tree}>
             {(hb.byKind.get("class") ?? []).map((c) => {

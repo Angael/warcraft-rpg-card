@@ -471,7 +471,11 @@ export function AbilityCard({
                 <span className={s.legacy}> · z dawnego zapisu</span>
               </Tooltip>
             ) : null}
-            <ManualMark entryId={ability.abilityId} lead=" · " />
+            <ManualMark
+              missingGear={derived?.missingGear}
+              entryId={ability.abilityId}
+              lead=" · "
+            />
           </span>
           {noteEditable &&
           ability.abilityId &&

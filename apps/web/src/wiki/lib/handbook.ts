@@ -226,3 +226,17 @@ export function childCounts(
     if (c.kind !== "table") counts.set(c.kind, (counts.get(c.kind) ?? 0) + 1);
   return [...counts];
 }
+
+const andList = new Intl.ListFormat("pl", { type: "conjunction" });
+
+/** When a class or path gives talents: "na poziomach 5, 10, 15, 20 i 25"; undefined when it has none. */
+export function talentLevelsLabel(
+  index: { children: ReadonlyMap<string, readonly WikiEntry[]> },
+  id: string,
+): string | undefined {
+  const levels = (index.children.get(id) ?? [])
+    .flatMap((c) => (c.kind === "talentTier" && c.level ? [c.level] : []))
+    .sort((a, b) => a - b);
+  if (!levels.length) return undefined;
+  return `na ${levels.length === 1 ? "poziomie" : "poziomach"} ${andList.format(levels.map(String))}`;
+}

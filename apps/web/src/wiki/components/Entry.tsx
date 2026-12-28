@@ -58,6 +58,7 @@ import {
   normalizeName,
   pageLabel,
   roman,
+  talentLevelsLabel,
 } from "../lib/handbook";
 import {
   MOUNTS_HREF,
@@ -1089,7 +1090,8 @@ export function EntryPreview({
   const kids = (hb.children.get(entry.id) ?? []).filter(
     (c) => c.kind !== "table",
   );
-  const counts = childCounts(hb, entry.id);
+  const counts = childCounts(hb, entry.id).filter(([k]) => k !== "talentTier");
+  const talentLevels = talentLevelsLabel(hb, entry.id);
   const own = hasOwnContent(entry);
   const detailed = entry.kind === "pathLevel" || entry.kind === "talentTier";
   const refs = own
@@ -1113,13 +1115,18 @@ export function EntryPreview({
         <PageRef entry={entry} />
       </div>
       <EntryFacts entry={entry} />
-      {counts.length && !detailed ? (
+      {(counts.length || talentLevels) && !detailed ? (
         <div className={s.previewCounts}>
           {counts.map(([k, n]) => (
             <span key={k} data-kind-group={kindGroup(k)}>
               {countLabel(k, n)}
             </span>
           ))}
+          {talentLevels ? (
+            <span data-kind-group={kindGroup("talentTier")}>
+              talenty {talentLevels}
+            </span>
+          ) : null}
         </div>
       ) : null}
       <div className={s.previewBody}>

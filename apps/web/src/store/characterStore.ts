@@ -1,3 +1,4 @@
+import { sheetRenewalOf } from "@/campaign/renewal/ownRenewal";
 import { withResourceValues } from "@/campaign/resourceValues";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
@@ -93,7 +94,7 @@ import type {
   PermanentBonus,
   Resource,
 } from "@/types/schemas";
-import type { ResourceEdit, ResourceValues } from "@wrpg/campaign";
+import { type ResourceEdit, reconcileResourceEdits } from "@wrpg/campaign";
 import { produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -330,14 +331,12 @@ export const useCharacterStore = create<CharacterState>()(
         applyGmResourceEdits: (edits: ResourceEdit[]) => {
           if (isCloudLoadInProgress()) return;
           const seen = getGmRevision();
-          const values: ResourceValues = {};
-          let newest = seen;
-          for (const { field, value, rev } of edits) {
-            if (rev <= seen) continue;
-            values[field] = value;
-            newest = Math.max(newest, rev);
-          }
-          if (newest === seen) return;
+          if (!edits.some(({ rev }) => rev > seen)) return;
+          const { values, newest } = reconcileResourceEdits(
+            edits,
+            seen,
+            sheetRenewalOf(get().character).facts,
+          );
           set((state) => {
             const character = get().character;
             const updated = withResourceValues(character, values);

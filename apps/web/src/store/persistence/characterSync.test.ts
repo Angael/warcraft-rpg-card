@@ -277,6 +277,33 @@ describe("GM resource edits on the open cloud sheet", () => {
     }
   });
 
+  it("applies a turn gain over a pending spend once, respecting the local maximum", async () => {
+    const { updateResource, applyGmResourceEdits, character } =
+      useCharacterStore.getState();
+    const max = character.resources.energy?.max ?? 0;
+    expect(max).toBeGreaterThan(2);
+    updateResource("energy", { current: 1 });
+    const gain = {
+      field: "energy",
+      value: max,
+      rev: 20,
+      gain: { after: 0, amount: 1 },
+    } as const;
+    applyGmResourceEdits([gain]);
+    applyGmResourceEdits([gain]);
+    expect(
+      useCharacterStore.getState().character.resources.energy?.current,
+    ).toBe(2);
+    applyGmResourceEdits([
+      { ...gain, rev: 21, gain: { after: 20, amount: max } },
+    ]);
+    await flushCloudSaves();
+    expect(saveMock.mock.calls[0]?.[1]).toMatchObject({
+      meta: { gmRev: 21 },
+      character: { resources: { energy: max } },
+    });
+  });
+
   it("does not apply an edit the loaded save already contains", async () => {
     expect((await openFromCloud(sali, 40)).success).toBe(true);
     const { updateResource, applyGmResourceEdits } =

@@ -152,6 +152,14 @@ const opIssues = (op: unknown, text: string): string[] => {
         return [`${op.op}: amount must be a number`];
       if (op.op === "setCost" && op.amount < 0)
         return ["setCost: amount must be >= 0"];
+      if (
+        op.op === "addCost" &&
+        op.minimum !== undefined &&
+        (!Number.isSafeInteger(op.minimum) ||
+          Number(op.minimum) < 0 ||
+          !text.includes(`mniej niż ${op.minimum}`))
+      )
+        return ["addCost: minimum must be a stated non-negative integer"];
       if (op.op === "addCost" && op.amount === 0)
         return ["addCost: amount must not be 0"];
       if (!/koszt/i.test(text)) return [`${op.op}: text never says "koszt"`];

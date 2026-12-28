@@ -15,6 +15,7 @@ import {
   renewalRule,
 } from "./renewalRules.ts";
 import {
+  type ResourceEdit,
   type ResourceLimits,
   type ResourceValues,
   type SavedCharacter,
@@ -206,6 +207,30 @@ const applied = (
   }
   return values;
 };
+
+/** Both the live sheet and a late PUT must see the same result. A GM correction, a reset or a
+ * missed earlier edit of this pool takes precedence. Only an observed turn gain is additive. */
+export function reconcileResourceEdits(
+  edits: readonly ResourceEdit[],
+  seen: number,
+  facts: RenewalFacts | null,
+) {
+  const values: ResourceValues = {};
+  let newest = seen;
+  for (const { field, rev, value, gain } of edits) {
+    if (rev <= seen) continue;
+    newest = Math.max(newest, rev);
+    if (gain && seen >= gain.after && facts) {
+      const pool = field as PoolField;
+      const current = facts.current[pool];
+      if (current !== undefined)
+        values[field] =
+          applied([{ field: pool, amount: gain.amount }], facts)[pool] ??
+          current;
+    } else values[field] = value;
+  }
+  return { values, newest };
+}
 
 const withValues = (
   facts: RenewalFacts,

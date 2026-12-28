@@ -1,7 +1,7 @@
 /** Facts the grant walk can know from explicit equipment choices. Never infer a held item from its name. */
 import type { GearItem } from "@/types/schemas";
 import type { GearCondition } from "@wrpg/handbook";
-import { isOnCharacter, isWorn } from "./gear";
+import { isOnCharacter, isWeapon, isWorn } from "./gear";
 
 export const inUse = (item: GearItem) =>
   item.count > 0 &&
@@ -39,6 +39,16 @@ export function gearFacts(items: readonly GearItem[]) {
   }
   return {
     conditions,
+    missingArmorKind: armor.some((item) => !item.armorKind),
+    missingWeaponKind: used.some(
+      (item) => item.type === "melee" && !item.weaponKind,
+    ),
+    hasUsedGear: used.length > 0,
+    candidates: used.some((item) => isWeapon(item.type))
+      ? []
+      : items
+          .filter((item) => item.count > 0 && isOnCharacter(item))
+          .map((item) => item.type),
     magicalItems: used.filter((item) => item.magical).length,
     clothPieces: armor.filter((item) => item.armorKind === "cloth").length,
   };

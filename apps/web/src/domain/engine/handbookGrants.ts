@@ -501,7 +501,10 @@ export interface HandbookStatGrants {
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
   armor: (SkillContribution & { unlessArmorInSlot?: ArmorSlot })[];
   /** Numbers with a formula of their own (Odwaga, Szarża's damage…): derive() puts them together. */
-  sheet: { sourceId: string; grant: DerivedStatGrant }[];
+  sheet: {
+    sourceId: string;
+    grant: DerivedStatGrant & { when?: GrantCondition };
+  }[];
 }
 
 export const emptyStatGrants = (): HandbookStatGrants => ({

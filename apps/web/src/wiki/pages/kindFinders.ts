@@ -298,7 +298,7 @@ const classPath: KindFinderConfig = {
 };
 
 const abilitySchool: KindFinderConfig = {
-  placeholder: "Szukaj szkoły lub księgi…",
+  placeholder: "Szukaj księgi…",
   view: "list",
   levels: [classLevel],
   // Book order: a class's schools read as its handbook chapter (core school first), advanced books as printed.

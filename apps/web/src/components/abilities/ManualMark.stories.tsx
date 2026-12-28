@@ -12,3 +12,9 @@ type Story = StoryObj<typeof meta>;
 export const Whole: Story = {};
 /** The app counts the rest of the entry. */
 export const Part: Story = { args: { entryId: "ability:cien:forma_cienia" } };
+export const Armor: Story = {
+  args: {
+    entryId: "pathOption:wojownik:piesniarz_bitewny:17:godna_prezencja",
+    missingGear: "armorKind",
+  },
+};
