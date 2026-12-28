@@ -93,8 +93,9 @@ export type NoteEdit =
   | { type: "update"; id: string; title?: string; text?: string }
   | ({ type: "place"; id: string } & NotePlace)
   /** `drawing` (pictures): shown with the drawing or without it; left out = as it was. */
-  | { type: "deliver"; id: string; recipient: string }
   | { type: "share"; id: string; shared: boolean; drawing?: boolean }
+  /** Shown to the owner of this campaign character only. */
+  | { type: "deliver"; id: string; recipient: string }
   /** Pictures only; null = not a map any more. */
   | { type: "map"; id: string; map: NoteMap | null }
   /** Pictures only: the whole drawing, so sending it twice is the same as once. */

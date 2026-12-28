@@ -88,7 +88,6 @@ export function ShareButton({
   );
 }
 
-/** The rarer actions of the open item. */
 type Delivery = {
   recipients: readonly Pick<
     CampaignCharacter,
@@ -96,6 +95,8 @@ type Delivery = {
   >[];
   onDeliver: (recipient: string) => void;
 };
+
+/** The rarer actions of the open item. */
 function NoteMenu({
   delivery,
   drawing,
