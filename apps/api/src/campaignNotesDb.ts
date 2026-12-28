@@ -22,32 +22,50 @@ interface NoteRow {
   extra: string | null;
 }
 
-type Extra = Pick<CampaignNote, "map" | "drawing" | "drawingHidden">;
-const extraOf = ({ map, drawing, drawingHidden }: CampaignNote) =>
-  map || drawing || drawingHidden
-    ? JSON.stringify({ map, drawing, drawingHidden } satisfies Extra)
+type Extra = Pick<CampaignNote, "map" | "drawing" | "drawingHidden"> & {
+  delivery?: { recipient: string; sharedAt: string };
+};
+// Keep the public shared_at column empty for private deliveries.
+const extraOf = ({
+  map,
+  drawing,
+  drawingHidden,
+  recipient,
+  sharedAt,
+}: CampaignNote) =>
+  map || drawing || drawingHidden || recipient
+    ? JSON.stringify({
+        map,
+        drawing,
+        drawingHidden,
+        ...(recipient && sharedAt ? { delivery: { recipient, sharedAt } } : {}),
+      } satisfies Extra)
     : null;
 
-const fromRow = (row: NoteRow): CampaignNote => ({
-  id: row.id,
-  parentId: row.parent_id,
-  kind: row.kind,
-  title: row.title,
-  text: row.text,
-  sharedAt: row.shared_at,
-  ...(row.file_type
-    ? {
-        file: {
-          type: row.file_type,
-          size: row.file_size ?? 0,
-          ...(row.width && row.height
-            ? { width: row.width, height: row.height }
-            : {}),
-        },
-      }
-    : {}),
-  ...(row.extra ? (JSON.parse(row.extra) as Extra) : {}),
-});
+const fromRow = (row: NoteRow): CampaignNote => {
+  const { delivery, ...extra }: Extra = row.extra ? JSON.parse(row.extra) : {};
+  return {
+    id: row.id,
+    parentId: row.parent_id,
+    kind: row.kind,
+    title: row.title,
+    text: row.text,
+    sharedAt: row.shared_at,
+    ...(row.file_type
+      ? {
+          file: {
+            type: row.file_type,
+            size: row.file_size ?? 0,
+            ...(row.width && row.height
+              ? { width: row.width, height: row.height }
+              : {}),
+          },
+        }
+      : {}),
+    ...extra,
+    ...delivery,
+  };
+};
 
 export interface NotesChange {
   notes: CampaignNote[];
@@ -165,7 +183,7 @@ export function campaignNotesQueries(db: Database) {
             note.kind,
             note.title,
             note.text,
-            note.sharedAt,
+            note.recipient ? null : note.sharedAt,
             note.file?.type ?? null,
             note.file?.size ?? null,
             note.file?.width ?? null,

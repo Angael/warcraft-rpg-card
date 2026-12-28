@@ -22,7 +22,7 @@ export const DRAW_TONES = [
 ] as const;
 export type DrawTone = (typeof DRAW_TONES)[number];
 
-export const SHAPE_KINDS = ["line", "arrow", "pen", "text"] as const;
+export const SHAPE_KINDS = ["line", "arrow", "pen", "text", "pin"] as const;
 export type ShapeKind = (typeof SHAPE_KINDS)[number];
 
 export interface Shape {
@@ -30,7 +30,7 @@ export interface Shape {
   id: string;
   kind: ShapeKind;
   tone: DrawTone;
-  /** x, y, x, y… in picture pixels. A label has one point (where it starts), the others two or more. */
+  /** x, y, x, y… in picture pixels. A pin or label has one point (where it starts), the others two or more. */
   points: number[];
   /** Labels only. */
   text?: string;
@@ -86,6 +86,10 @@ const parseShape = (input: unknown): Shape | null => {
   )
     return null;
   const rounded = points.map((value) => Math.round(value * 10) / 10);
+  if (kind === "pin")
+    return rounded.length === 2 && text === undefined
+      ? { id, kind, tone, points: rounded }
+      : null;
   if (kind === "text")
     return rounded.length === 2 &&
       typeof text === "string" &&

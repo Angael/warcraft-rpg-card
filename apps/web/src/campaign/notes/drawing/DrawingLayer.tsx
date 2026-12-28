@@ -38,7 +38,7 @@ import {
   toPicture,
 } from "./ink";
 
-export type DrawTool = "select" | "line" | "arrow" | "pen" | "text" | "scale";
+export type DrawTool = "select" | Shape["kind"] | "scale";
 
 export interface DrawingEditor {
   tool: DrawTool;
@@ -121,6 +121,25 @@ function ShapeView({
 }) {
   const unit = inkUnit(size);
   const { kind, points } = shape;
+  if (kind === "pin") {
+    const [x = 0, y = 0] = points;
+    return (
+      <g
+        className={s.shape}
+        data-shape-id={shape.id}
+        transform={`translate(${x} ${y}) scale(${Math.max(px, unit)})`}
+      >
+        <circle r={18} className={s.hit} strokeWidth={12} />
+        <circle
+          r={11}
+          fill={toneColor(shape.tone)}
+          stroke="var(--text-on-art)"
+          strokeWidth={isSelected ? 4 : 2}
+        />
+        <circle r={4} fill="var(--text-on-art)" />
+      </g>
+    );
+  }
   if (kind === "text") {
     const [x = 0, y = 0] = points;
     return (
@@ -142,7 +161,9 @@ function ShapeView({
   }
   const d = kind === "pen" ? smoothPath(points) : straightPath(points);
   const length = kind === "pen" ? null : mapLengthLabel(map, points);
-  const spot = length ? lengthSpot(points, length, size) : null;
+  // Keep the distance legible at fit-to-screen zoom and leave room for the enlarged caption.
+  const labelUnit = Math.max(unit, (14 * px) / INK.length);
+  const spot = length ? lengthSpot(points, length, size, labelUnit) : null;
   return (
     <g data-shape-id={shape.id} className={s.shape}>
       <path
@@ -165,8 +186,8 @@ function ShapeView({
           x={spot.x}
           y={spot.y}
           className={s.length}
-          fontSize={INK.length * unit}
-          strokeWidth={INK.halo * 0.75 * unit}
+          fontSize={INK.length * labelUnit}
+          strokeWidth={INK.halo * 0.75 * labelUnit}
           textAnchor="middle"
           dominantBaseline="central"
         >
@@ -270,7 +291,7 @@ export function DrawingLayer({
 }: {
   width: number;
   height: number;
-  /** The picture's zoom and turn; only an `editor` needs them. */
+  /** The picture's zoom and turn; the zoom also sizes the player's measurements. */
   scale?: number;
   quarterTurns?: number;
   shapes: readonly Shape[];
@@ -362,6 +383,15 @@ export function DrawingLayer({
           by: [0, 0],
           wasSelected: shape.id === selectedId,
         });
+      return;
+    }
+    if (tool === "pin") {
+      const id = shapes.find((s) => s.kind === "pin")?.id ?? newShapeId();
+      setGesture({
+        pointerId,
+        kind: "draw",
+        shape: { id, kind: tool, tone, points: [...at] },
+      });
       return;
     }
     if (tool === "text") {
@@ -471,7 +501,11 @@ export function DrawingLayer({
         });
         return;
       }
-      if (pixelLength(shape.points.slice(-4)) < MIN_LENGTH * px) return;
+      if (
+        shape.kind !== "pin" &&
+        pixelLength(shape.points.slice(-4)) < MIN_LENGTH * px
+      )
+        return;
       editor.onPut(shape);
       editor.onSelect(shape.id);
     }
@@ -536,7 +570,7 @@ export function DrawingLayer({
         {drafted ? (
           <ShapeView shape={drafted} size={size} px={px} map={map} />
         ) : null}
-        {canGoOn && tool !== "text" ? (
+        {canGoOn && tool !== "text" && tool !== "pin" ? (
           <circle
             cx={endX}
             cy={endY}

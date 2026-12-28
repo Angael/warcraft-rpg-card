@@ -261,6 +261,15 @@ test("a finger draws and two fingers zoom while drawing is on @phone-only", asyn
     });
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
+  await button(gm, "Wskaż miejsce").tap();
+  await gm.touchscreen.tap(x, y);
+  await expect(shapes(gm)).toHaveCount(1);
+  await gm.touchscreen.tap(x + 30, y);
+  await expect(shapes(gm)).toHaveCount(1);
+  await button(gm, "Cofnij").tap();
+  await button(gm, "Cofnij").tap();
+  await expect(shapes(gm)).toHaveCount(0);
+  await button(gm, "Pióro").tap();
   // Down the whole picture: the page must not take it for scrolling.
   const scrolled = await gm.evaluate(() => window.scrollY);
   await touch("touchStart", [x, box.y - 10]);

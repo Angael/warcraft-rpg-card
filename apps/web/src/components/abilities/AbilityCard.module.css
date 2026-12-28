@@ -327,6 +327,9 @@
   padding: 10px 12px 12px;
 }
 
+.stance {
+  margin-top: 6px;
+}
 .chance.modified {
   color: var(--tone-info);
 }

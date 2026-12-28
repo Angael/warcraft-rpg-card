@@ -1,3 +1,7 @@
+/* The picker of links measures its place in here. */
+.edit {
+  position: relative;
+}
 .read {
   cursor: text;
   border-radius: var(--r-sm);
