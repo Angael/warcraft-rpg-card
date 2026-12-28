@@ -1,11 +1,13 @@
 /**
  * Why: the open character's renewal together with what its campaign remembers about it (answers, turns owed, what this
- * turn has already given). Without a campaign there is nothing to remember, so `participant` is null.
+ * turn has already given). Standalone turns are available only when the sheet has no campaign.
  * Use in: the sidebar's resources and RenewalQuestion. Keep out: drawing.
  */
-import { sendCampaignAction } from "@/campaign/campaignStore";
-import { useOwnCampaign } from "@/campaign/ownCampaign";
+import { sendCampaignAction, useCampaignList } from "@/campaign/campaignStore";
+import { useOwnCampaign, useOwnPlace } from "@/campaign/ownCampaign";
+import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
+import { useAuthStore } from "@/store/useAuthStore";
 import {
   type CampaignAction,
   type CampaignState,
@@ -14,8 +16,11 @@ import {
   openQuestions,
 } from "@wrpg/campaign";
 import { type SheetRenewal, sheetRenewalOf } from "./ownRenewal";
+import { useSoloTurns } from "./soloStore";
+import { sendSolo, soloTable } from "./soloTurns";
 
 export interface OwnRenewal {
+  solo?: boolean;
   sheet: SheetRenewal;
   participant: Participant | null;
   state: CampaignState | null;
@@ -25,6 +30,22 @@ export interface OwnRenewal {
 export const useOwnRenewal = (): OwnRenewal => {
   const sheet = sheetRenewalOf(useCharacterStore((state) => state.character));
   const own = useOwnCampaign();
+  const { campaignId } = useOwnPlace();
+  const { list } = useCampaignList();
+  const { owner, slug } = useCharacterOwnerStore();
+  const user = useAuthStore((s) => s.user);
+  const loading = useAuthStore((s) => s.isAuthLoading);
+  const local = useSoloTurns();
+  if (!own && !campaignId && !loading && !owner && (!user || (slug && list))) {
+    const state = local ?? soloTable;
+    return {
+      sheet,
+      solo: true,
+      state,
+      participant: local?.participants[0] ?? null,
+      onSend: async (action) => sendSolo(state, action),
+    };
+  }
   return {
     sheet,
     participant: own?.me ?? null,
