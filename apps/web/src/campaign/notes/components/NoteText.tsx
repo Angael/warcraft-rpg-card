@@ -1,8 +1,9 @@
 import { cx } from "@/ui";
+import { WIKI_ROOT } from "@/wiki/lib/kinds";
 /**
  * Why: a note's text as Markdown, the way Obsidian shows it: headings, emphasis, lists and task lists, quotes and callouts,
  * code, tables, rules; web addresses are links. The GM's text reaches players, so HTML in it is dropped, never
- * rendered; pictures by address are left out and only http(s)/mailto links are kept.
+ * rendered; pictures by address are left out and only wiki entry and http(s)/mailto links are kept.
  * Use in: every place that shows a note's text (viewer, captions, the GM's read view). Keep out: editing (NoteBody).
  */
 import ReactMarkdown, {
@@ -12,6 +13,7 @@ import ReactMarkdown, {
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import { remarkCallouts } from "../markdown/callouts";
+import { remarkHandbookLinks } from "../markdown/handbookLinks";
 import s from "./NoteText.module.css";
 
 const SAFE_LINK = /^(https?:|mailto:)/i;
@@ -38,7 +40,7 @@ const components: Components = {
 };
 
 /** One Enter is a new line, as in Obsidian. */
-const REMARK = [remarkGfm, remarkBreaks, remarkCallouts];
+const REMARK = [remarkGfm, remarkBreaks, remarkCallouts, remarkHandbookLinks];
 
 export function NoteText({
   text,
@@ -54,7 +56,9 @@ export function NoteText({
         unwrapDisallowed
         urlTransform={(url) => {
           const safe = defaultUrlTransform(url);
-          return SAFE_LINK.test(safe) ? safe : "";
+          return SAFE_LINK.test(safe) || safe.startsWith(`${WIKI_ROOT}/wpis/`)
+            ? safe
+            : "";
         }}
       >
         {text}

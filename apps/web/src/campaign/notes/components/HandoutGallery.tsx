@@ -10,7 +10,7 @@ import { lessMotion } from "@/lib/lessMotion";
 import { PlainButton, Tooltip, cx } from "@/ui";
 import { useDraggable } from "@dnd-kit/core";
 import type { CampaignNote } from "@wrpg/campaign";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Mail } from "lucide-react";
 import {
   type CSSProperties,
   type ReactNode,
@@ -199,7 +199,13 @@ function Tile({
             aria-pressed={isShared}
             onClick={() => onShare(note, !isShared)}
           >
-            {isShared ? <Eye size={17} /> : <EyeOff size={17} />}
+            {note.recipient ? (
+              <Mail size={17} />
+            ) : isShared ? (
+              <Eye size={17} />
+            ) : (
+              <EyeOff size={17} />
+            )}
           </PlainButton>
         </Tooltip>
       ) : null}

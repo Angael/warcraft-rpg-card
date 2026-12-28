@@ -142,8 +142,9 @@ function PictureView(props: PictureProps) {
       {...props}
       overlay={
         drawing?.length
-          ? () => (
+          ? (scale) => (
               <DrawingLayer
+                scale={scale}
                 width={file?.width ?? 1}
                 height={file?.height ?? 1}
                 shapes={drawing}

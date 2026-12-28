@@ -18,6 +18,8 @@ import {
   MAX_NOTE_TITLE,
   MAX_VIDEO_BYTES,
   applyNoteEdit,
+  canReadHandout,
+  characterParticipantId,
   copiesOf,
   fileTypeOf,
   insertNote,
@@ -67,6 +69,13 @@ export const byteRange = (
   return start > end || start >= size ? "bad" : { start, end };
 };
 
+/** `If-None-Match`: `*` or a list of tags, compared weakly (a proxy that compresses marks them `W/`). */
+const matchesETag = (header: string | undefined, etag: string) =>
+  header
+    ?.split(",")
+    .map((tag) => tag.trim().replace(/^W\//, ""))
+    .some((tag) => tag === "*" || tag === etag) ?? false;
+
 export function addCampaignNotesRoutes(
   app: Hono<CampaignEnv>,
   db: Db,
@@ -75,6 +84,7 @@ export function addCampaignNotesRoutes(
     open: (c: Context<CampaignEnv>) => {
       campaign: CampaignRow;
       isGm: boolean;
+      owned: string[];
     } | null;
     changed: (id: string, forWhom: "all" | "gm") => void;
   },
@@ -98,7 +108,7 @@ export function addCampaignNotesRoutes(
         ? { version, notes, usedBytes: usedBytesOf(notes) }
         : {
             version: shared_version,
-            notes: notesForPlayers(notes),
+            notes: notesForPlayers(notes, open.owned),
           }) satisfies CampaignNotes,
     );
   });
@@ -115,6 +125,15 @@ export function addCampaignNotesRoutes(
     if (!edit) return c.json({ error: "bad edit" }, 400);
     const { id } = open.campaign;
     const notes = db.notes(id);
+    if (
+      edit.type === "deliver" &&
+      !db
+        .campaignMembers(id)
+        .some(
+          (m) => characterParticipantId(m.user_id, m.slug) === edit.recipient,
+        )
+    )
+      return notFound(c);
     if (edit.type === "add" && notes.length >= MAX_NOTES) return tooMany(c);
 
     // A copy of files is a copy on disk too, and it takes space.
@@ -287,21 +306,28 @@ export function addCampaignNotesRoutes(
     const note = db
       .notes(id)
       .find((other) => other.id === c.req.param("noteId"));
-    if (!note?.file || (!open.isGm && !note.sharedAt)) return notFound(c);
+    if (!note?.file || (!open.isGm && !canReadHandout(note, open.owned)))
+      return notFound(c);
     const thumb = Bun.file(files.path(id, note.id, "thumb"));
     // A picture without a small version is its own.
     const isThumb = variant === "thumb" && (await thumb.exists());
     const file = isThumb ? thumb : Bun.file(files.path(id, note.id, "file"));
     if (!(await file.exists())) return notFound(c);
+    // The bytes of a file never change, only who may read them: the browser keeps them but asks each time.
+    const caching = {
+      ETag: `"${note.id}-${isThumb ? "thumb" : "file"}"`,
+      "Cache-Control": "private, no-cache",
+    };
+    if (matchesETag(c.req.header("if-none-match"), caching.ETag))
+      return new Response(null, { status: 304, headers: caching });
     const headers: Record<string, string> = {
+      ...caching,
       "Content-Type": isThumb
         ? (fileTypeOf(
             new Uint8Array(await thumb.slice(0, FILE_HEAD_BYTES).arrayBuffer()),
           ) ?? "application/octet-stream")
         : note.file.type,
       "X-Content-Type-Options": "nosniff",
-      // The bytes under an id never change. Private: only this browser keeps them, not a proxy.
-      "Cache-Control": "private, max-age=604800, immutable",
       "Accept-Ranges": "bytes",
     };
     // Videos are wound by asking for a part of the file.

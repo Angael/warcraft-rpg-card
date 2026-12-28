@@ -3,8 +3,9 @@
  * rules). Rough on purpose; the full text is rendered by NoteText.
  * Use in: HandoutGallery's paper tiles. Keep out: anything that is shown as the note itself.
  */
+import { stripLinks } from "@wrpg/handbook";
 export const plainText = (markdown: string) =>
-  markdown
+  stripLinks(markdown)
     .split("\n")
     .filter((line) => !/^\s*\|?[\s:|-]*-{3,}[\s:|-]*$/.test(line))
     .map((line) =>
