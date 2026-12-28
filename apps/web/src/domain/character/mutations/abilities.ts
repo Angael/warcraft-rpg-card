@@ -1,8 +1,8 @@
-/** Player-owned abilities and permanent bonuses edited on the sheet. */
+/** Player-owned abilities edited on the sheet. */
 import { withAbilityNote } from "@/domain/abilities/editor";
 
 import type { Character } from "@/types/character";
-import type { Ability, PermanentBonus } from "@/types/schemas";
+import type { Ability } from "@/types/schemas";
 import { produce } from "immer";
 
 export const addAbility = (character: Character, ability: Ability): Character =>
@@ -43,29 +43,4 @@ export const setAbilityNote = (
 export const removeAbility = (character: Character, index: number): Character =>
   produce(character, (draft) => {
     draft.abilities.abilities.splice(index, 1);
-  });
-
-export const addPermanentBonus = (
-  character: Character,
-  bonus: PermanentBonus,
-): Character =>
-  produce(character, (draft) => {
-    draft.abilities.permanentBonuses.push(bonus);
-  });
-
-export const updatePermanentBonus = (
-  character: Character,
-  index: number,
-  bonus: PermanentBonus,
-): Character =>
-  produce(character, (draft) => {
-    draft.abilities.permanentBonuses[index] = bonus;
-  });
-
-export const removePermanentBonus = (
-  character: Character,
-  index: number,
-): Character =>
-  produce(character, (draft) => {
-    draft.abilities.permanentBonuses.splice(index, 1);
   });

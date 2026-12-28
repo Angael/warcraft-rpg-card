@@ -248,7 +248,6 @@ export interface WeaponHitCalculation {
   totalChanceLabel: string;
   /** Label → signed value lines for the hit-chance tooltip. */
   breakdownParts: Array<{ label: string; value: string }>;
-  isStandard: boolean;
 }
 
 const hitParts = (
@@ -292,7 +291,6 @@ export const calculateWeaponHitCalculation = (
         mbbRank,
         hitModifier,
       ),
-      isStandard: true,
     };
   }
 
@@ -308,7 +306,6 @@ export const calculateWeaponHitCalculation = (
         mbsRank,
         hitModifier,
       ),
-      isStandard: true,
     };
   }
 
@@ -324,7 +321,6 @@ export const calculateWeaponHitCalculation = (
         mbbRank,
         hitModifier,
       ),
-      isStandard: true,
     };
   }
 
@@ -332,7 +328,6 @@ export const calculateWeaponHitCalculation = (
     totalChance: 0,
     totalChanceLabel: "0%",
     breakdownParts: [],
-    isStandard: false,
   };
 };
 
