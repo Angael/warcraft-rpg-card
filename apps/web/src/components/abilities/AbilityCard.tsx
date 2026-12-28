@@ -484,7 +484,9 @@ export function AbilityCard({
           isStance(ability.abilityId) &&
           !derived?.lostBy &&
           !derived?.closedCircle ? (
-            <StanceToggle id={ability.abilityId} />
+            <div className={s.stance}>
+              <StanceToggle id={ability.abilityId} />
+            </div>
           ) : null}
         </div>
         {actions.length ? (

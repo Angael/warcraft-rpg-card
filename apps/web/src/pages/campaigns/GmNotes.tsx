@@ -289,6 +289,14 @@ export function GmNotes({
       <div className={s.main}>
         {selected ? (
           <NotePane
+            recipients={view.characters}
+            onDeliver={(recipient) =>
+              editNotes(campaignId, {
+                type: "deliver",
+                id: selected.id,
+                recipient,
+              })
+            }
             key={selected.id}
             campaignId={campaignId}
             notes={notes}

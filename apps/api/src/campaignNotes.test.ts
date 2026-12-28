@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import {
   type CampaignNotes,
@@ -303,4 +303,101 @@ test("a map keeps its scale and drawing, and players get the drawing only with i
   expect(seen?.drawing).toBeUndefined();
   expect(seen?.map).toEqual(scale);
   expect((await read(gm)).notes[0]?.drawing).toEqual(drawing);
+});
+
+test("a private handout reaches just the recipient, including thumbnails and ranges", async () => {
+  const { app, gm, ala, olek, sali, edit, read, upload, path } =
+    await notesTable();
+  const { id } = await upload();
+  const deliver = { type: "deliver", id, recipient: sali } as const;
+  expect((await edit(deliver, olek)).status).toBe(403);
+  expect(
+    (await edit({ ...deliver, recipient: "character:999:unknown" })).status,
+  ).toBe(404);
+  expect((await edit(deliver)).status).toBe(200);
+  expect((await read(gm)).notes[0]?.recipient).toBe(sali);
+  expect((await read(ala)).notes[0]?.id).toBe(id);
+  expect((await read(ala)).notes[0]).not.toHaveProperty("recipient");
+  expect((await read(olek)).notes).toEqual([]);
+  for (const variant of ["file", "thumb"]) {
+    const url = `${path}/${id}/${variant}`;
+    expect((await olek.request(url)).status).toBe(404);
+    expect(
+      (
+        await app.request(`/api/${url}`, {
+          headers: { ...olek.headers, Range: "bytes=0-2" },
+        })
+      ).status,
+    ).toBe(404);
+    expect((await ala.request(url)).status).toBe(200);
+  }
+  await edit({ type: "share", id, shared: true, drawing: false });
+  expect((await read(olek)).notes).toEqual([]);
+  await edit({ type: "share", id, shared: false });
+  expect((await ala.request(`${path}/${id}/file`)).status).toBe(404);
+  await edit({ type: "share", id, shared: true });
+  expect((await read(olek)).notes[0]?.id).toBe(id);
+});
+
+test("a kept file is asked about again, and only who may still read it hears that it is unchanged", async () => {
+  const { app, gm, ala, olek, sali, edit, upload, path } = await notesTable();
+  const { id } = await upload();
+  await edit({ type: "deliver", id, recipient: sali });
+  const ask = (
+    variant: string,
+    headers: Record<string, string>,
+    user: typeof gm = ala,
+  ) =>
+    app.request(`/api/${path}/${id}/${variant}`, {
+      headers: { ...user.headers, ...headers },
+    });
+
+  const tags: string[] = [];
+  for (const variant of ["file", "thumb"]) {
+    const first = await ask(variant, {});
+    expect(first.headers.get("cache-control")).toBe("private, no-cache");
+    const etag = first.headers.get("etag") ?? "";
+    tags.push(etag);
+    // Before the range: the browser already has the whole file.
+    const unchanged = { "If-None-Match": etag };
+    for (const headers of [unchanged, { ...unchanged, Range: "bytes=0-2" }]) {
+      const again = await ask(variant, headers);
+      expect(again.status).toBe(304);
+      expect(again.headers.get("etag")).toBe(etag);
+      expect(again.headers.get("cache-control")).toBe("private, no-cache");
+      expect(await again.text()).toBe("");
+    }
+    const listed = `"other", W/${etag}`;
+    expect((await ask(variant, { "If-None-Match": listed })).status).toBe(304);
+    const stale = await ask(variant, { "If-None-Match": '"other"' });
+    expect(stale.status).toBe(200);
+    expect((await ask(variant, { "If-None-Match": etag }, olek)).status).toBe(
+      404,
+    );
+  }
+  const [etag = "", thumbTag] = tags;
+  expect(thumbTag).not.toBe(etag);
+
+  const part = await ask("file", { Range: "bytes=0-2" });
+  expect([part.status, part.headers.get("etag")]).toEqual([206, etag]);
+  const bad = await ask("file", { Range: "bytes=999-" });
+  expect([bad.status, bad.headers.get("etag")]).toEqual([416, etag]);
+
+  await edit({ type: "share", id, shared: false });
+  for (const variant of ["file", "thumb"])
+    for (const tag of [...tags, "*"])
+      expect((await ask(variant, { "If-None-Match": tag })).status).toBe(404);
+});
+
+test("a picture without a small version has the identity of the original", async () => {
+  const { gm, id, filesDir, path, upload } = await notesTable();
+  const picture = await upload();
+  rmSync(join(filesDir, id, `${picture.id}.thumb`));
+  const [file, thumb] = await Promise.all(
+    ["file", "thumb"].map((variant) =>
+      gm.request(`${path}/${picture.id}/${variant}`),
+    ),
+  );
+  expect(Buffer.from(await thumb.arrayBuffer())).toEqual(PNG);
+  expect(thumb.headers.get("etag")).toBe(file.headers.get("etag"));
 });
