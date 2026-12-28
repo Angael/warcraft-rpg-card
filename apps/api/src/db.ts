@@ -11,12 +11,15 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {
+  type PoolField,
   type ResourceValues,
   applyResourceValues,
   canEditResources,
   editedFields,
   pendingXpOf,
   readGmRevision,
+  reconcileResourceEdits,
+  savedRenewalFacts,
 } from "@wrpg/campaign";
 import { campaignQueries } from "./campaignDb.ts";
 import { campaignNotesQueries } from "./campaignNotesDb.ts";
@@ -230,16 +233,13 @@ export function openDb(path: string) {
         }
         if (canEditResources(incoming.character)) {
           const seen = readGmRevision(incoming);
-          const edits = campaign
-            .resourceEdits(userId, slug)
-            .filter(({ rev }) => rev > seen);
-          if (edits.length) {
-            const values: ResourceValues = {};
-            let gmRev = seen;
-            for (const { field, value, rev } of edits) {
-              values[field] = value;
-              gmRev = Math.max(gmRev, rev);
-            }
+          const edits = campaign.resourceEdits(userId, slug);
+          if (edits.some(({ rev }) => rev > seen)) {
+            const { values, newest: gmRev } = reconcileResourceEdits(
+              edits,
+              seen,
+              savedRenewalFacts(incoming.character, incoming),
+            );
             nextData = patchResourceSave(
               incoming,
               incoming.character,
@@ -261,6 +261,7 @@ export function openDb(path: string) {
       edit:
         | ResourceValues
         | ((character: unknown, envelope: SaveEnvelope) => ResourceValues),
+      mode?: "turnGain",
     ): boolean | "unchanged" => {
       const data = getStmt.get(userId, slug)?.data;
       if (!data) return false;
@@ -280,8 +281,25 @@ export function openDb(path: string) {
           readGmRevision(envelope),
           ...previous.map((edit) => edit.rev),
         ) + 1;
-      for (const [field, value] of edited)
-        campaign.rememberResourceEdit(userId, slug, { field, value, rev });
+      for (const [field, value] of edited) {
+        const from =
+          mode === "turnGain"
+            ? envelope.character.resources[field as PoolField]
+            : undefined;
+        const gain =
+          typeof from === "number" && value > from
+            ? {
+                after: previous.find((e) => e.field === field)?.rev ?? 0,
+                amount: value - from,
+              }
+            : undefined;
+        campaign.rememberResourceEdit(userId, slug, {
+          field,
+          value,
+          rev,
+          gain,
+        });
+      }
       keepReplacedSave(userId, slug, now);
       putStmt.run(
         userId,

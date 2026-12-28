@@ -20,3 +20,4 @@ export {
   HANDBOOK_GRANTS,
 } from "./catalog.ts";
 export { sameName, wordsOf } from "./words.ts";
+export * from "./costChoices.ts";

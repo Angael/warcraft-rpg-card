@@ -55,6 +55,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 1,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -76,6 +82,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 1,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -97,6 +109,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 2,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -118,6 +136,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 1,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -179,6 +203,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 1,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -200,6 +230,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 3,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -221,6 +257,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 1,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -242,6 +284,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 2,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -263,6 +311,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 2,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -308,6 +362,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 3,
+          },
+        ],
         castTime: {
           free: true,
         },
@@ -330,6 +390,12 @@ const data: SchoolFile = {
         Szansa: "pewne",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "patronFavor",
+            amount: 3,
+          },
+        ],
         castTime: {
           free: true,
         },

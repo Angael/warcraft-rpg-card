@@ -1,19 +1,22 @@
+import {
+  type AbilityTextStat,
+  abilityTextView,
+} from "@/components/abilities/abilityText";
+import {
+  type DerivedAbilityView,
+  formatMechanic,
+} from "@/components/abilities/derivedAbilityView";
+import {
+  type ResourceKey,
+  resourceKeyOf,
+} from "@/components/shared/resourceVisuals";
 /**
  * Why: the spell-card layout (AbilityCard) pulls the core stats (Szansa, Typ, Koszt, Czas rzucania,
  * Odnowienie, Zasięg) out of an ability's stat rows into a fixed side column; this sorts them, adds
  * the range unit the handbook often omits and splits a cost into one part per resource.
  * Use in: AbilityCard. Keep out: React.
  */
-import {
-  type AbilityTextStat,
-  abilityTextView,
-  splitRepeatedCost,
-} from "@/components/abilities/abilityText";
-import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
-import {
-  type ResourceKey,
-  resourceKeyOf,
-} from "@/components/shared/resourceVisuals";
+import { costChoices, splitRepeatedCost } from "@wrpg/handbook";
 
 export type SideField = "cost" | "castTime" | "cooldown" | "range";
 
@@ -60,6 +63,18 @@ export const splitSpellStats = (stats: AbilityTextStat[]): SpellStats => {
     if (label === "szansa" && !out.chance) out.chance = stat;
     else if (label === "typ" && !out.type) out.type = stat;
     else if (field && !out.side[field]) {
+      const choices = field === "cost" ? costChoices(stat.value) : undefined;
+      if (choices) {
+        out.side.cost = { ...stat, value: "Warianty", full: stat.value };
+        for (const choice of choices)
+          out.rest.push({
+            ...stat,
+            key: `${stat.key}-${choice.id}`,
+            label: choice.label,
+            value: formatMechanic("cost", { cost: choice.cost })!,
+          });
+        continue;
+      }
       // A repeated cost is short in the column ("6+3", see splitCost) and worded under the prose.
       if (field === "cost" && splitRepeatedCost(stat.value)) {
         out.side.cost = { ...stat, full: stat.value };

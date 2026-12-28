@@ -110,7 +110,7 @@ const heading = (name: string) => page().queryByRole("heading", { name });
 
 it("home links the handbook entries and lists the ability schools", async () => {
   await open("/");
-  expect(heading("Szkoły i księgi zdolności")).not.toBeNull();
+  expect(heading("Księgi zdolności")).not.toBeNull();
   expect(page().getByRole("link", { name: "Gnomy" })).toBeTruthy();
 });
 
@@ -128,6 +128,15 @@ it("an ability links its school", async () => {
   expect(
     page().getAllByRole("link", { name: "Księga Ognia" }).length,
   ).toBeGreaterThan(0);
+});
+
+it.each([
+  ["class:druid", "na poziomach 5, 10, 15, 20 i 25"],
+  ["classPath:druid:grzybomanta", "na poziomach 5, 10, 15 i 20"],
+])("%s says at which levels it gives talents", async (id, label) => {
+  await openEntry(id);
+  expect(page().getByText(label)).toBeTruthy();
+  expect(page().queryByText(/progów talentów/)).toBeNull();
 });
 
 it("path levels are listed as links", async () => {

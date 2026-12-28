@@ -155,9 +155,7 @@ export const grantApplies = (
 ): boolean =>
   !when ||
   ((when.minRage === undefined || (rage ?? 0) >= when.minRage) &&
-    (when.activeStance === undefined ||
-      (when.activeStance === activeStanceId &&
-        ownedIds.has(when.activeStance))) &&
+    (when.activeStance === undefined || when.activeStance === activeStanceId) &&
     (when.gear === undefined || gear?.has(when.gear) === true) &&
     (when.level === undefined || level >= when.level) &&
     (when.has === undefined || ownedIds.has(when.has)) &&
@@ -501,7 +499,10 @@ export interface HandbookStatGrants {
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
   armor: (SkillContribution & { unlessArmorInSlot?: ArmorSlot })[];
   /** Numbers with a formula of their own (Odwaga, Szarża's damage…): derive() puts them together. */
-  sheet: { sourceId: string; grant: DerivedStatGrant }[];
+  sheet: {
+    sourceId: string;
+    grant: DerivedStatGrant & { when?: GrantCondition };
+  }[];
 }
 
 export const emptyStatGrants = (): HandbookStatGrants => ({

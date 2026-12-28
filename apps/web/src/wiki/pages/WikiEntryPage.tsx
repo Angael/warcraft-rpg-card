@@ -73,6 +73,7 @@ import {
   groupOf,
   roman,
   schoolEmblem,
+  talentLevelsLabel,
 } from "../lib/handbook";
 import {
   KIND_LABELS,
@@ -336,7 +337,7 @@ function SchoolSiblings({
   );
   if (schools.length < 2) return null;
   return (
-    <nav className={s.schoolSiblings} aria-label="Szkoły tej klasy">
+    <nav className={s.schoolSiblings} aria-label="Księgi tej klasy">
       {schools.map((c) =>
         c.id === entry.id ? (
           <span
@@ -662,7 +663,10 @@ function Infobox({
     Boolean(activationOf(entry)) ||
     (entry.kind === "ability" && entry.circle) ||
     abilityMeta(entry).puCost !== undefined;
-  const counts = childCounts(hb, entry.id).filter(([k]) => k !== "pathLevel");
+  const counts = childCounts(hb, entry.id).filter(
+    ([k]) => k !== "pathLevel" && k !== "talentTier",
+  );
+  const talentLevels = talentLevelsLabel(hb, entry.id);
   const levels = entry.kind === "classPath" ? levelsOf(hb, entry.id) : [];
   return (
     <Card padding="md" className={s.infobox}>
@@ -697,6 +701,12 @@ function Infobox({
           <>
             <dt>Zawiera</dt>
             <dd>{counts.map(([k, n]) => countLabel(k, n)).join(", ")}</dd>
+          </>
+        ) : null}
+        {talentLevels ? (
+          <>
+            <dt>Talenty</dt>
+            <dd>{talentLevels}</dd>
           </>
         ) : null}
         {entry.kind === "table" && entry.rows.length ? (

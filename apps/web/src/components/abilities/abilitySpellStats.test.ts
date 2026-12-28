@@ -105,3 +105,14 @@ describe("side column stats", () => {
     );
   });
 });
+
+it("shows both weapon prices and the common combo cost without treating the first as the actual price", () => {
+  const value =
+    "2 Energii (broń dwuręczna)/6 Energii (broń jednoręczna), 4 ładunki Zabójczej Kombinacji";
+  const { side, rest } = splitSpellStats([stat("Koszt", value)]);
+  expect(side.cost).toMatchObject({ value: "Warianty", full: value });
+  expect(rest.map((r) => [r.label, r.value])).toEqual([
+    ["broń dwuręczna", "2 Energii, 4 ładunki Zabójczej Kombinacji"],
+    ["broń jednoręczna", "6 Energii, 4 ładunki Zabójczej Kombinacji"],
+  ]);
+});

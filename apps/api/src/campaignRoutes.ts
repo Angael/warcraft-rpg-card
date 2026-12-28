@@ -149,8 +149,9 @@ export function addCampaignRoutes(
   const renewResources = (
     { user_id, slug }: { user_id: number; slug: string },
     edit: Parameters<Db["editResources"]>[2],
+    mode?: "turnGain",
   ) => {
-    if (db.editResources(user_id, slug, edit) === true)
+    if (db.editResources(user_id, slug, edit, mode) === true)
       characterSaved(user_id, slug);
   };
 
@@ -172,19 +173,24 @@ export function addCampaignRoutes(
       .campaignMembers(id)
       .find((m) => characterParticipantId(m.user_id, m.slug) === participantId);
     if (!participant || !member) return;
-    renewResources(member, (character, envelope) => {
-      const facts = savedRenewalFacts(character, envelope);
-      if (!facts) return {};
-      const { values, renewal } = count(participant, facts);
-      db.updateCampaignState(id, (state) =>
-        applyAction(
-          state,
-          { type: "renewalCounted", participantId, renewal },
-          () => "",
-        ),
-      );
-      return values;
-    });
+    renewResources(
+      member,
+      (character, envelope) => {
+        const facts = savedRenewalFacts(character, envelope);
+        if (!facts) return {};
+        const { values, renewal } = count(participant, facts);
+        db.updateCampaignState(id, (state) =>
+          applyAction(
+            state,
+            { type: "renewalCounted", participantId, renewal },
+            () => "",
+          ),
+        );
+        return values;
+      },
+      // Opening sets pools to an absolute value. Subsequent turn gains can be replayed.
+      count === fightStartStep ? undefined : "turnGain",
+    );
   };
 
   const countRenewals = (

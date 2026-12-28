@@ -54,6 +54,15 @@ export const buildAbilityItems = (
     return key;
   };
 
+  const viewOf = (ability: DerivedAbility) => ({
+    ...derivedAbilityView(
+      ability,
+      derived.modifierLabels,
+      abilityMentions(derived, ability.handbookId),
+    ),
+    missingGear: derived.missingGear[ability.handbookId],
+  });
+
   const questOf = (id: string | undefined) => {
     const quest = id ? derived.quests[id] : undefined;
     return quest ? { quest } : {};
@@ -66,13 +75,7 @@ export const buildAbilityItems = (
       : undefined;
     if (engine) shown.add(engine);
     const catalog = handbookAbility(stored.abilityId);
-    const engineView = engine
-      ? derivedAbilityView(
-          engine,
-          derived.modifierLabels,
-          abilityMentions(derived, engine.handbookId),
-        )
-      : undefined;
+    const engineView = engine ? viewOf(engine) : undefined;
     const closed =
       engine?.bought &&
       !engine.lost?.length &&
@@ -127,11 +130,7 @@ export const buildAbilityItems = (
         key: rowKey(ability.handbookId, NOT_STORED_INDEX),
         index: NOT_STORED_INDEX,
         ability: { ...resolved, name: ability.name ?? resolved.name },
-        derived: derivedAbilityView(
-          ability,
-          derived.modifierLabels,
-          abilityMentions(derived, ability.handbookId),
-        ),
+        derived: viewOf(ability),
         ...questOf(ability.handbookId),
       };
     });
