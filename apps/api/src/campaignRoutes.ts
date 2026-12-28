@@ -163,7 +163,6 @@ export function addCampaignRoutes(
     id: string,
     participantId: string,
     count: (participant: Participant, facts: RenewalFacts) => RenewalStep,
-    mode: "turnGain" | "opening" = "turnGain",
   ) => {
     const campaign = db.campaign(id);
     const participant =
@@ -190,7 +189,8 @@ export function addCampaignRoutes(
         );
         return values;
       },
-      mode === "turnGain" ? mode : undefined,
+      // Opening sets pools to an absolute value. Subsequent turn gains can be replayed.
+      count === fightStartStep ? undefined : "turnGain",
     );
   };
 
@@ -214,14 +214,13 @@ export function addCampaignRoutes(
       );
     if (!before.combat && combat)
       for (const { id: participantId, inCombat } of after.participants)
-        if (inCombat)
-          renewParticipant(id, participantId, fightStartStep, "opening");
+        if (inCombat) renewParticipant(id, participantId, fightStartStep);
     if (action.type === "endTurn" && before.combat && after !== before)
       renewParticipant(id, before.combat.activeId, turnEndStep);
     const startedId = turnStartedBy(before, action, after);
     if (combat && startedId !== null) {
       // Somebody who came in the middle of the fight opens it with their first turn.
-      renewParticipant(id, startedId, fightStartStep, "opening");
+      renewParticipant(id, startedId, fightStartStep);
       renewParticipant(id, startedId, (participant, facts) =>
         turnStartStep(participant, facts, combat.round),
       );
