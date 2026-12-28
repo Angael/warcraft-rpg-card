@@ -69,6 +69,13 @@ export const byteRange = (
   return start > end || start >= size ? "bad" : { start, end };
 };
 
+/** `If-None-Match`: `*` or a list of tags, compared weakly (a proxy that compresses marks them `W/`). */
+const matchesETag = (header: string | undefined, etag: string) =>
+  header
+    ?.split(",")
+    .map((tag) => tag.trim().replace(/^W\//, ""))
+    .some((tag) => tag === "*" || tag === etag) ?? false;
+
 export function addCampaignNotesRoutes(
   app: Hono<CampaignEnv>,
   db: Db,
@@ -306,15 +313,21 @@ export function addCampaignNotesRoutes(
     const isThumb = variant === "thumb" && (await thumb.exists());
     const file = isThumb ? thumb : Bun.file(files.path(id, note.id, "file"));
     if (!(await file.exists())) return notFound(c);
+    // The bytes of a file never change, only who may read them: the browser keeps them but asks each time.
+    const caching = {
+      ETag: `"${note.id}-${isThumb ? "thumb" : "file"}"`,
+      "Cache-Control": "private, no-cache",
+    };
+    if (matchesETag(c.req.header("if-none-match"), caching.ETag))
+      return new Response(null, { status: 304, headers: caching });
     const headers: Record<string, string> = {
+      ...caching,
       "Content-Type": isThumb
         ? (fileTypeOf(
             new Uint8Array(await thumb.slice(0, FILE_HEAD_BYTES).arrayBuffer()),
           ) ?? "application/octet-stream")
         : note.file.type,
       "X-Content-Type-Options": "nosniff",
-      // The recipient may change, including between accounts using one browser.
-      "Cache-Control": "private, no-store",
       "Accept-Ranges": "bytes",
     };
     // Videos are wound by asking for a part of the file.
