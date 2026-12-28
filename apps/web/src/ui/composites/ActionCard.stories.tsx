@@ -21,7 +21,7 @@ const meta = {
   component: ActionCard,
   args: {
     title: "Zdolności",
-    description: "Szkoły, zdolności klasowe i rasowe",
+    description: "Księgi, zdolności klasowe i rasowe",
     leading: (
       <IconMark tone="info" size="sm">
         <Sparkles size={15} />

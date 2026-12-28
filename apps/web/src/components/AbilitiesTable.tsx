@@ -35,7 +35,7 @@ const SOURCE_CATEGORY_LABELS: Record<SourceCategory, string> = {
   race: "Rasa",
   origin: "Pochodzenie",
   path: "Ścieżka",
-  school: "Szkoła",
+  school: "Księga",
   talent: "Talent klasowy",
   custom: "Własne",
 };
