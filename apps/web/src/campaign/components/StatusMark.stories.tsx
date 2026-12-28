@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MOCK_CHARACTER_PARTICIPANT } from "../mockCampaign";
 import {
   EndedStatuses,
+  StanceMark,
   StatusMark,
   StatusName,
   UnconsciousMark,
@@ -25,6 +26,7 @@ export const All: Story = {
       <StatusMark status={slow!} />
       <StatusMark status={blessing!} />
       <StatusMark status={slow!} editor={(button) => button} />
+      <StanceMark id="ability:orez:stan_bitewny" />
       <UnconsciousMark />
       <StatusName tone="warning">Powalenie</StatusName>
       <EndedStatuses names={["Ogłuszenie"]} />

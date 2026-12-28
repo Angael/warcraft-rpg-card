@@ -134,6 +134,12 @@ const data: RaceFile = {
             Koszt: "2 ładunki Zwinności",
           },
           mechanics: {
+            cost: [
+              {
+                resource: "agilityCharge",
+                amount: 2,
+              },
+            ],
             castTime: {
               free: true,
             },

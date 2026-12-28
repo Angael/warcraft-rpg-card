@@ -4,6 +4,7 @@ import {
   mockCampaign,
   mockRenewal,
 } from "../mockCampaign";
+import { SoloControls } from "./SoloPanel";
 import { TurnReminders } from "./TurnReminders";
 
 const appetite = "ability:pandareni:wielki_apetyt";
@@ -37,3 +38,15 @@ const meta = {
 } satisfies Meta<typeof TurnReminders>;
 export default meta;
 export const InCombat: StoryObj<typeof meta> = {};
+
+export const Solo: StoryObj<typeof meta> = {
+  render: ({ own, options }) => (
+    <>
+      <SoloControls own={own} />
+      <TurnReminders own={own} options={options} />
+    </>
+  ),
+};
+export const SoloStart: StoryObj<typeof meta> = {
+  render: ({ own }) => <SoloControls own={{ ...own, state: null }} />,
+};

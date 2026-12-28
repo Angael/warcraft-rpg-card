@@ -75,7 +75,10 @@ const data: SchoolFile = {
       page: 406,
       text: "Przelewasz w pobliskie zwłoki czarną magię, powołując je do służby jako [[Ożywione Zwłoki|creature:ozywione_zwloki]]. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].",
       summons: [
-        { text: "Ożywione Zwłoki", creatures: ["creature:ozywione_zwloki"] },
+        {
+          text: "Ożywione Zwłoki",
+          creatures: ["creature:ozywione_zwloki"],
+        },
       ],
       circle: 1,
       activation: "aktywna",
@@ -119,6 +122,12 @@ const data: SchoolFile = {
         Szansa: "UM + 10",
       },
       mechanics: {
+        cost: [
+          {
+            resource: "soulShard",
+            amount: 2,
+          },
+        ],
         range: {
           base: 10,
           scale: {
@@ -175,7 +184,10 @@ const data: SchoolFile = {
       page: 407,
       text: "Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Nekromanta jest przytomny.\n\nZa każde przywołane w ten sposób [[Ożywione Zwłoki|creature:ozywione_zwloki]], maksymalna Energia Nekromanty jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
       summons: [
-        { text: "Ożywione Zwłoki", creatures: ["creature:ozywione_zwloki"] },
+        {
+          text: "Ożywione Zwłoki",
+          creatures: ["creature:ozywione_zwloki"],
+        },
       ],
       circle: 1,
       activation: "pasywna",
@@ -405,7 +417,10 @@ const data: SchoolFile = {
           text: "Szkielet Rozrywacz",
           creatures: ["creature:szkielet_rozrywacz"],
         },
-        { text: "Szkielet Mag", creatures: ["creature:szkielet_mag"] },
+        {
+          text: "Szkielet Mag",
+          creatures: ["creature:szkielet_mag"],
+        },
       ],
       circle: 3,
       activation: "pasywna",
@@ -418,7 +433,10 @@ const data: SchoolFile = {
       page: 409,
       text: "Kiedy przywołujesz [[Ożywione Zwłoki|creature:ozywione_zwloki]], możesz (za dopłatą 1 punktu Energii) przywołać dodatkowo Ożywioną Rękę, która będzie twoim wiernym przywołańcem rozmiaru małego.\n\nOżywiona Ręka nie wlicza się do limitu „Ożywienia Zwłok”, jednak można posiadać przywołaną jedynie 1 rękę na raz. Ręka utrzymuje się do czasu jej zniszczenia, lub utraty przytomności/śmierci przywołującego.",
       summons: [
-        { text: "Ożywioną Rękę", creatures: ["creature:ozywiona_reka"] },
+        {
+          text: "Ożywioną Rękę",
+          creatures: ["creature:ozywiona_reka"],
+        },
       ],
       circle: 3,
       activation: "pasywna",

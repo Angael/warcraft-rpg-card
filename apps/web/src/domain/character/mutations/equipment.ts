@@ -89,8 +89,8 @@ export const moveGear = (
       ...rest,
       count: part,
       ...(target ? { carriedBy: target } : {}),
-      // Packed armour is taken off, and comes back unworn.
       ...(target && item.inUse ? { inUse: undefined } : {}),
+      // Packed armour is taken off, and comes back unworn.
       ...(target && item.type === "armor" ? { stowed: true } : {}),
     };
     const twin = gear.find((entry) => stackKey(entry) === stackKey(moved));

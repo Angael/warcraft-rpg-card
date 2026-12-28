@@ -22,9 +22,9 @@ import {
   type Participant,
   type RenewalFacts,
   type RenewalStep,
-  answerStep,
   applyAction,
   characterParticipantId,
+  countTurnRenewals,
   fightEndValues,
   fightStartStep,
   fileTypeOf,
@@ -36,9 +36,6 @@ import {
   savedRenewalFacts,
   stateForPlayers,
   timePassedValues,
-  turnEndStep,
-  turnStartStep,
-  turnStartedBy,
 } from "@wrpg/campaign";
 import type { Context, Hono } from "hono";
 import { streamSSE } from "hono/streaming";
@@ -152,8 +149,9 @@ export function addCampaignRoutes(
   const renewResources = (
     { user_id, slug }: { user_id: number; slug: string },
     edit: Parameters<Db["editResources"]>[2],
+    mode?: "turnGain",
   ) => {
-    if (db.editResources(user_id, slug, edit) === true)
+    if (db.editResources(user_id, slug, edit, mode) === true)
       characterSaved(user_id, slug);
   };
 
@@ -169,57 +167,42 @@ export function addCampaignRoutes(
       db
         .campaignState(campaign)
         .participants.find((p) => p.id === participantId);
+    // Already counted at initiative or on joining. Avoid loading the save a second time.
+    if (count === fightStartStep && participant?.renewal?.started) return;
     const member = db
       .campaignMembers(id)
       .find((m) => characterParticipantId(m.user_id, m.slug) === participantId);
     if (!participant || !member) return;
-    renewResources(member, (character, envelope) => {
-      const facts = savedRenewalFacts(character, envelope);
-      if (!facts) return {};
-      const { values, renewal } = count(participant, facts);
-      db.updateCampaignState(id, (state) =>
-        applyAction(
-          state,
-          { type: "renewalCounted", participantId, renewal },
-          () => "",
-        ),
-      );
-      return values;
-    });
+    renewResources(
+      member,
+      (character, envelope) => {
+        const facts = savedRenewalFacts(character, envelope);
+        if (!facts) return {};
+        const { values, renewal } = count(participant, facts);
+        db.updateCampaignState(id, (state) =>
+          applyAction(
+            state,
+            { type: "renewalCounted", participantId, renewal },
+            () => "",
+          ),
+        );
+        return values;
+      },
+      // Opening sets pools to an absolute value. Subsequent turn gains can be replayed.
+      count === fightStartStep ? undefined : "turnGain",
+    );
   };
 
-  /** What the action did to turns, counted in the order of the table: fight start, turn end, turn start, fight end. */
   const countRenewals = (
     id: string,
     action: CampaignAction,
     before: CampaignState,
     after: CampaignState,
   ) => {
-    const { combat } = after;
-    if (action.type === "answerRenewal")
-      renewParticipant(id, action.participantId, (_participant, facts) =>
-        // The state before the answer still says what is owed.
-        answerStep(
-          before.participants.find((p) => p.id === action.participantId) ?? {},
-          facts,
-          action.ruleId,
-          action.yes,
-        ),
-      );
-    if (!before.combat && combat)
-      for (const { id: participantId, inCombat } of after.participants)
-        if (inCombat) renewParticipant(id, participantId, fightStartStep);
-    if (action.type === "endTurn" && before.combat && after !== before)
-      renewParticipant(id, before.combat.activeId, turnEndStep);
-    const startedId = turnStartedBy(before, action, after);
-    if (combat && startedId !== null) {
-      // Somebody who came in the middle of the fight opens it with their first turn.
-      renewParticipant(id, startedId, fightStartStep);
-      renewParticipant(id, startedId, (participant, facts) =>
-        turnStartStep(participant, facts, combat.round),
-      );
-    }
-    if (before.combat && !combat)
+    countTurnRenewals(action, before, after, (participantId, count) =>
+      renewParticipant(id, participantId, count),
+    );
+    if (before.combat && !after.combat)
       for (const member of db.campaignMembers(id))
         renewResources(member, (character, envelope) => {
           const facts = savedRenewalFacts(character, envelope);

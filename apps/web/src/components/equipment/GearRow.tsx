@@ -54,11 +54,15 @@ function KindMenu<K extends string>({
   value,
   options,
   icons,
+  clearable,
+  width,
   onChange,
 }: {
   label: string;
   value?: K;
   options: Record<K, string>;
+  width: number;
+  clearable: boolean;
   icons?: Record<K, typeof ChevronDown>;
   onChange: (value: K | undefined) => void;
 }) {
@@ -68,7 +72,7 @@ function KindMenu<K extends string>({
     <Menu
       opened={open}
       onChange={setOpen}
-      width={icons ? 140 : 190}
+      width={width}
       offset={4}
       trigger={
         <PlainButton className={s.slot} aria-label={`${label}: ${name}`}>
@@ -89,7 +93,7 @@ function KindMenu<K extends string>({
           </MenuItem>
         );
       })}
-      {value && !icons ? (
+      {value && clearable ? (
         <MenuItem onSelect={() => onChange(undefined)}>Nie określono</MenuItem>
       ) : null}
     </Menu>
@@ -355,6 +359,8 @@ export function GearRow({
                 <KindMenu
                   label="Broń"
                   value={item.weaponKind}
+                  width={190}
+                  clearable
                   options={WEAPONS}
                   onChange={(weaponKind) => updateGear(id, { weaponKind })}
                 />
@@ -407,6 +413,8 @@ export function GearRow({
             <KindMenu
               label="Część ciała"
               value={item.slot}
+              width={140}
+              clearable={false}
               options={SLOTS}
               icons={ARMOR_SLOT_ICON}
               onChange={(slot) => updateGear(id, { slot })}
@@ -414,6 +422,8 @@ export function GearRow({
             <KindMenu
               label="Rodzaj pancerza"
               value={item.armorKind}
+              width={190}
+              clearable
               options={ARMORS}
               onChange={(armorKind) => updateGear(id, { armorKind })}
             />
