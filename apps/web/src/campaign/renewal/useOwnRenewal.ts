@@ -36,7 +36,11 @@ export const useOwnRenewal = (): OwnRenewal => {
   const user = useAuthStore((s) => s.user);
   const loading = useAuthStore((s) => s.isAuthLoading);
   const local = useSoloTurns();
-  if (!own && !campaignId && !loading && !owner && (!user || (slug && list))) {
+  // Do not offer solo turns on another player's sheet or while sign-in and
+  // campaign membership are still loading for the open character.
+  const canPlaySolo =
+    !own && !campaignId && !loading && !owner && (!user || (slug && list));
+  if (canPlaySolo) {
     const state = local ?? soloTable;
     return {
       sheet,
