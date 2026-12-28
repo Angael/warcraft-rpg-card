@@ -408,11 +408,17 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
       rage: inputs.rage,
     });
   const pending = (id: string) => isQuest(id) && !doneQuests.has(id);
-  let walked = walk(pending);
+  let inactive = pending;
+  let walked = walk(inactive);
   if (walked.grants.some(({ grant }) => grant.kind === "abilityLoss")) {
     const { lostAbilities } = collectUnlocks(walked.grants);
-    walked = walk((id) => pending(id) || Object.hasOwn(lostAbilities, id));
+    inactive = (id) => pending(id) || Object.hasOwn(lostAbilities, id);
+    walked = walk(inactive);
   }
+  // Only the completed walk knows about stances granted by a path. Ignore a stale
+  // selection even on a live character that has not gone through hydration yet.
+  if (inputs.activeStanceId && !walked.reachedIds.has(inputs.activeStanceId))
+    walked = walk((id) => id === inputs.activeStanceId || inactive(id));
   return { bought, picked, unresolved, walked };
 };
 

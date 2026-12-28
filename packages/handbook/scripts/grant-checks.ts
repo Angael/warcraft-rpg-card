@@ -281,7 +281,7 @@ const skillGrantIssues = (
       ].includes(skillId) &&
       clausesOf(entry).some(
         (c) =>
-          /szansę na sukces akcji reakcji/i.test(c) &&
+          /szans[ęy] na sukces (?:akcji )?reakcji/i.test(c) &&
           amountIn(c, grant.amount as number),
       )
     )
@@ -646,7 +646,34 @@ export const grantIssues = (
     const choiceIds = new Set<string>();
     const keys = new Set<string>();
     let hasTalentAlternative = false;
-    for (const grant of grants) {
+    for (const raw of grants) {
+      // "wzrasta do +6" states the resulting bonus. Check the increment together
+      // with the matching stance grant. A new effect (throws) has no base.
+      let grant = raw;
+      if (
+        isObject(raw) &&
+        isObject(raw.when) &&
+        typeof raw.when.activeStance === "string" &&
+        typeof raw.amount === "number" &&
+        raw.amount > 0 &&
+        /wzrasta do \+\d/i.test(entry.text)
+      ) {
+        const stance = raw.when.activeStance;
+        const base = grantsById[stance];
+        const match =
+          Array.isArray(base) &&
+          base.find(
+            (g) =>
+              isObject(g) &&
+              isObject(g.when) &&
+              g.kind === raw.kind &&
+              g.when?.activeStance === stance &&
+              g.stat === raw.stat &&
+              g.skillId === raw.skillId &&
+              g.strikeOnly === raw.strikeOnly,
+          );
+        if (match) grant = { ...raw, amount: raw.amount + match.amount };
+      }
       for (const msg of conditionIssues(grant, entry, byId, choices))
         issues.push(`${at}: ${msg}`);
       if (isObject(grant) && isTalentProgressionKind(grant.kind)) {
@@ -928,8 +955,9 @@ const DERIVED_STAT_WORDS: Record<DerivedStat, RegExp> = {
   chargeDamage: /Szarż/i,
   maxLoad: /Obciążeni/i,
   resistance: /Odporności? na Magię|Odporność na Magię/i,
-  blockChance: /blok|szansę na sukces akcji reakcji/i,
+  blockChance: /blok|szans[ęy] na sukces (?:akcji )?reakcji/i,
   shotHit: /trafienie Strzałem podstawowym/i,
+  throwHit: /strzałów podstawowych bronią miotaną/i,
   reactions: /dodatkow.+akcj.+reakcji/i,
   meleeHit: /atak/i,
   meleeDamage: /(?=.*atak)(?=.*obraże[ńn])/i,

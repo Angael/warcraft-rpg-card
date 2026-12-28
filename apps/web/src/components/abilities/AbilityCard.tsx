@@ -59,7 +59,7 @@ import {
 } from "@/lib/formula";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, IconButton, PlainButton, Tooltip, cx } from "@/ui";
+import { Button, Group, IconButton, Tooltip, cx } from "@/ui";
 import {
   Crosshair,
   Edit3,
@@ -80,13 +80,15 @@ function StanceToggle({ id }: { id: string }) {
   );
   const setStance = useCharacterStore((state) => state.setStance);
   return (
-    <PlainButton
-      className={s.stance}
+    <Button
+      tone="info"
+      variant={active ? "filled" : "light"}
+      size="sm"
       aria-pressed={active}
       onClick={() => setStance(active ? undefined : id)}
     >
       {active ? "Aktywny · zakończ stan" : "Po rzuceniu włącz stan"}
-    </PlainButton>
+    </Button>
   );
 }
 

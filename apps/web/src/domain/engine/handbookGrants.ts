@@ -155,9 +155,7 @@ export const grantApplies = (
 ): boolean =>
   !when ||
   ((when.minRage === undefined || (rage ?? 0) >= when.minRage) &&
-    (when.activeStance === undefined ||
-      (when.activeStance === activeStanceId &&
-        ownedIds.has(when.activeStance))) &&
+    (when.activeStance === undefined || when.activeStance === activeStanceId) &&
     (when.gear === undefined || gear?.has(when.gear) === true) &&
     (when.level === undefined || level >= when.level) &&
     (when.has === undefined || ownedIds.has(when.has)) &&

@@ -214,8 +214,9 @@ interface CharacterState {
   removeAbility: (index: number) => void;
   setQuestCount: (questId: string, index: number, value: number) => void;
   setQuestDone: (questId: string, done: boolean) => void;
-  /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
+  /** Activate a stance, replacing the current one, or end it. */
   setStance: (id?: string) => void;
+  /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
   setAbilityNote: (
     index: number,
     abilityId: string | undefined,

@@ -52,3 +52,61 @@ it("checks rage each time instead of storing Berserker damage", () => {
   expect(damage(5, id)).toBe(damage(6));
   expect(damage(6, id)).toBe(damage(6) + 1);
 });
+
+it.each([false, true])(
+  "Kat raises the granted stance even when bought = %s",
+  (bought) => {
+    const c = createDefaultCharacter();
+    c.classId = "class:lowca";
+    c.pathId = "classPath:lowca:lowca_glow";
+    c.experience.level = 16;
+    c.pathOptionIds = ["pathOption:lowca:lowca_glow:16:kat"];
+    c.abilities.abilities = [{ abilityId: strike, bought: true }];
+    if (bought) c.abilities.abilities.push({ abilityId: battle, bought: true });
+    const base = deriveCharacter(c);
+    const active = characterFromSave(toSave({ ...c, activeStanceId: battle }));
+    expect(active.activeStanceId).toBe(battle);
+    const d = deriveCharacter(active);
+    for (const stat of ["meleeHit", "throwHit", "blockChance"] as const)
+      expect(d.derivedStats[stat].bonus.total).toBe(
+        base.derivedStats[stat].bonus.total + 6,
+      );
+    expect(d.improvisedHit.total).toBe(base.improvisedHit.total + 6);
+    expect(d.derivedStats.throwHit.bonus.parts).toContainEqual({
+      sourceId: "pathLevel:lowca:lowca_glow:16",
+      amount: 6,
+    });
+    expect(d.derivedStats.shotHit.bonus.total).toBe(
+      base.derivedStats.shotHit.bonus.total,
+    );
+    expect(d.abilities[strike]?.chanceBonus.total).toBe(6);
+    for (const skill of [
+      "skill:unik",
+      "skill:parada",
+      "skill:koncentracja",
+      "skill:wytrzymalosc",
+    ] as const)
+      expect(d.skills[skill]?.chanceBonus.total).toBe(
+        (base.skills[skill]?.chanceBonus.total ?? 0) + 6,
+      );
+    const without = deriveCharacter({ ...active, pathOptionIds: [] });
+    expect(without.derivedStats.throwHit.bonus.total).toBe(0);
+    expect(without.derivedStats.meleeHit.bonus.total).toBe(bought ? 5 : 0);
+    expect(without.improvisedHit.total).toBe(bought ? 5 : 0);
+  },
+);
+
+it("an improvement alone cannot activate the lost base stance", () => {
+  const c = warrior(guard);
+  const without = {
+    ...c,
+    abilities: {
+      ...c.abilities,
+      abilities: c.abilities.abilities.filter((a) => a.abilityId !== guard),
+    },
+  };
+  expect(deriveCharacter(without).armorBonus.total).toBe(
+    deriveCharacter(warrior()).armorBonus.total,
+  );
+  expect(characterFromSave(toSave(without)).activeStanceId).toBeUndefined();
+});

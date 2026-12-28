@@ -1,3 +1,5 @@
+import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
+import type { CampaignStatus } from "@wrpg/campaign";
 /**
  * Why: one status on a participant, the same everywhere: a small plate in its colour with the name and the turns
  * gone, like a buff under a unit frame. Hover, focus or tap explains it with the GM's note and the handbook rule, so
@@ -5,9 +7,7 @@
  * Use in: ParticipantRow, FightPanel and the sidebar. `editor` (GM) wraps the mark's button in its editor
  * (StatusPopover). `StatusName` is the bare name in its colour, for lists of statuses to pick from.
  */
-import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
-import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
-import type { CampaignStatus } from "@wrpg/campaign";
+import { ABILITY_TEXT_INDEX, stripLinks } from "@wrpg/handbook";
 import {
   type CSSProperties,
   type ReactElement,
@@ -32,31 +32,36 @@ export function StatusName({
   );
 }
 
+function RuleMark({
+  name,
+  text,
+  tone,
+}: { name: string; text: string; tone: Tone }) {
+  return (
+    <Tooltip title={name} label={text}>
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard */}
+      <span className={s.mark} style={toneStyle(tone)} tabIndex={0}>
+        <span className={s.text}>{name}</span>
+      </span>
+    </Tooltip>
+  );
+}
+
 export function StanceMark({ id }: { id?: string }) {
-  const name = id && handbookNameOf(id);
-  return name ? (
-    <span className={s.mark} style={toneStyle("info")}>
-      {name}
-    </span>
+  const ability = id && ABILITY_TEXT_INDEX.abilities[id];
+  return ability ? (
+    <RuleMark name={ability.name} text={stripLinks(ability.text)} tone="info" />
   ) : null;
 }
 
 /** Health at zero: worked out by the app, so there are no turns and nothing to edit. */
 export function UnconsciousMark() {
   return (
-    <Tooltip
-      title="Nieprzytomność"
-      label="Zdrowie spadło do 0. Zniknie, gdy postać odzyska zdrowie."
-    >
-      <span
-        className={s.mark}
-        style={toneStyle("danger")}
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard
-        tabIndex={0}
-      >
-        Nieprzytomność
-      </span>
-    </Tooltip>
+    <RuleMark
+      name="Nieprzytomność"
+      text="Zdrowie spadło do 0. Zniknie, gdy postać odzyska zdrowie."
+      tone="danger"
+    />
   );
 }
 

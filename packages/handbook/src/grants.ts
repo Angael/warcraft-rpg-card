@@ -112,6 +112,7 @@ export type GearCondition = (typeof GEAR_CONDITIONS)[number];
 /** All supplied fields must hold for the grant to apply. */
 export interface GrantCondition {
   minRage?: number;
+  /** Handbook ability selected as the character’s current stance. */
   activeStance?: string;
   /** Checked against worn armour and equipment marked in use. */
   gear?: GearCondition;
@@ -632,6 +633,7 @@ export const DERIVED_STATS = [
   "blockChance",
   "meleeHit",
   "shotHit",
+  "throwHit",
   "reactions",
   "meleeDamage",
   "shotDamage",

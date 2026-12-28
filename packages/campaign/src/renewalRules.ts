@@ -39,6 +39,7 @@ export interface RenewalRule {
   lowHealth?: true;
   /** Works only with at least this much Gniew. */
   minRage?: number;
+  /** Apply only while this handbook stance is active. */
   stance?: string;
 }
 

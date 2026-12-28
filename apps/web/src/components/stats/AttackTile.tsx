@@ -206,6 +206,7 @@ export function AttackTile() {
   const throwHit = withHitBonuses(
     calculateWeaponHitCalculation("thrown", ws, bs, mbbRank, mbsRank, 0),
     derived,
+    derived.derivedStats.throwHit.bonus,
   );
 
   const improvisedHitChance = improvisedHit.totalChance - 10;
@@ -306,6 +307,7 @@ export function AttackTile() {
                   {
                     label: "Trafienie",
                     value: throwHit.totalChanceLabel,
+                    modified: derived.derivedStats.throwHit.bonus.total !== 0,
                     tooltip: hitTooltip(throwHit),
                   },
                   {
