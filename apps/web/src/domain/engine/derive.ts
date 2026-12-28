@@ -38,6 +38,7 @@ import {
   FIELD_EXPERIENCE_ID,
   HERBALISM_QUESTS,
 } from "@/domain/alchemy/handbookAlchemy";
+import { boughtRecipeCount } from "@/domain/alchemy/recipeSlots";
 import { type QuestState, isQuest, questState } from "@/domain/quests/quests";
 import {
   calculateCharge,
@@ -452,8 +453,21 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
   const countAbilities = abilityCount(inputs.boughtAbilityIds, [
     ...walked.reachedIds,
   ]);
-  const plain: ScaleValues = (source, abilities) =>
-    source === "magicalItems" || source === "clothPieces"
+  let boughtRecipes: number | undefined;
+  const plain: ScaleValues = (source, abilities) => {
+    if (source === "boughtRecipes") {
+      if (boughtRecipes === undefined) {
+        const { alchemyFreeRecipes } = collectUnlocks(walked.grants);
+        boughtRecipes = boughtRecipeCount(
+          inputs.knownRecipeIds ?? [],
+          (circle) => sum(alchemyFreeRecipes[circle]),
+        );
+      }
+      return boughtRecipes;
+    }
+    return source === "magicalItems" ||
+      source === "clothPieces" ||
+      source === "leatherPieces"
       ? (inputs.gearFacts?.[source] ?? 0)
       : source === "boughtAbilities" || source === "knownAbilities"
         ? countAbilities(source, abilities)
@@ -462,6 +476,7 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
           : source === "madness"
             ? (inputs.madness ?? 0)
             : undefined;
+  };
   const { ranks, increases } = collect(plain);
   const skills = deriveSkills({
     grants: withCustomSkillRanks(ranks, inputs.customSkillRanks ?? {}),

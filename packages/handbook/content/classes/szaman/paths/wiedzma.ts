@@ -52,6 +52,32 @@ const data: PathFile = {
           text: "za każdy element pancerza typu skóra na wyposażeniu otrzymujesz +1 AGY, +1 STA. Za każdy element pancerza typu tkanina na wyposażeniu otrzymujesz +2 INT, +1 SPT.",
           classPathId: "classPath:szaman:wiedzma",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "AGY",
+              amount: 0,
+              per: { of: "leatherPieces", every: 1 },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 0,
+              per: { of: "leatherPieces", every: 1 },
+            },
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 0,
+              per: { of: "clothPieces", every: 1, times: 2 },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 0,
+              per: { of: "clothPieces", every: 1 },
+            },
+          ],
         },
       ],
     },

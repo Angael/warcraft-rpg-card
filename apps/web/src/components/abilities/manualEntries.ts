@@ -229,7 +229,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:mnich:droga_ziol:19:kolekcjoner_panaceum",
   "pathOption:mnich:droga_pokoju:18:rozwijajaca_sztuka",
   "pathOption:druid:nauki_cenariusa:3:bliskosc_natury",
-  "pathOption:szaman:wiedzma:1:szaty_obrzadkow",
   "pathOption:szaman:stroz_duchow_dziczy:13:ryty_dzikich_duchow",
   "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:zlotousty",
   "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:13:twarde_prawo_ale_prawo",
@@ -255,6 +254,8 @@ const SHEET_NUMBERS: readonly string[] = [
 
 /** Entries of the lists above that the app counts in part: what is left for the player. */
 const PARTS: Readonly<Record<string, string>> = {
+  "pathOption:mnich:droga_ziol:19:kolekcjoner_panaceum":
+    "Drugi rzut na efekt mikstury",
   "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca":
     "Dodatkowa reakcja i szanse zdolności",
   "ability:smoczy_sluzebnicy:dziedzictwo_porzadku":

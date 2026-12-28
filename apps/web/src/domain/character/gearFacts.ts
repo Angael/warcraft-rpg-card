@@ -40,6 +40,7 @@ export function gearFacts(items: readonly GearItem[]) {
   return {
     conditions,
     magicalItems: used.filter((item) => item.magical).length,
+    leatherPieces: armor.filter((item) => item.armorKind === "leather").length,
     clothPieces: armor.filter((item) => item.armorKind === "cloth").length,
   };
 }

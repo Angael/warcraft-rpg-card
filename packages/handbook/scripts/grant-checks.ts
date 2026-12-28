@@ -951,6 +951,8 @@ const SCALE_WORDS: Record<string, RegExp> = {
   level: /poziom/i,
   madness: /Szaleństw/i,
   magicalItems: /przedmiot magiczny/i,
+  leatherPieces: /skóra/i,
+  boughtRecipes: /wykupion\S* (?:>\d+ )?mikstur/i,
   clothPieces: /tkanina/i,
   criticalChance: /krytyczn/i,
   movement: /Ruchu/i,
@@ -999,6 +1001,16 @@ export const scaleStated = (
   };
   const amount = Number(grant.amount);
   const names = SCALE_WORDS[of];
+  // A single reward above a strict threshold (">20 mikstur") starts at the next integer.
+  if (of === "boughtRecipes" && clause.includes(">"))
+    return (
+      names.test(clause) &&
+      amount === 0 &&
+      max === 1 &&
+      times === undefined &&
+      new RegExp(`>\\s*${every - 1}\\s+mikstur`, "i").test(clause) &&
+      amountIn(clause, 1)
+    );
   if (names && times === undefined && max === undefined && every > 1) {
     const start = amount ? `(^|[^0-9])${amount}\\s*\\+\\s*` : "(^|[^0-9]\\+?)";
     const formula = new RegExp(

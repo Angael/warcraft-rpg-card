@@ -72,6 +72,7 @@ export interface EngineInputs {
   quests?: QuestRecords;
   /** What quests count besides the derived sheet. */
   madness?: number;
+  knownRecipeIds?: readonly string[];
   herbalismSpent?: number;
   /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
@@ -139,6 +140,7 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     // A v1 record has no item list; the migrator converts its armour last.
     rage: character.resources?.rage?.current,
     activeStanceId: character.activeStanceId,
+    knownRecipeIds: character.alchemy.knownRecipeIds,
     gearFacts: gearFacts(character.gear ?? []),
     wornArmorSlots: (character.gear ?? []).flatMap((item) =>
       isWorn(item) && item.slot ? [item.slot] : [],

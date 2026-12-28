@@ -87,6 +87,8 @@ const SCALE_LABEL: Partial<Record<GrantScaleSource, string>> = {
   level: "poziomu",
   madness: "Szaleństwa",
   magicalItems: "używanych przedmiotów magicznych",
+  leatherPieces: "elementów pancerza ze skóry",
+  boughtRecipes: "wykupionych mikstur",
   clothPieces: "elementów pancerza z tkaniny",
   criticalChance: "szansy na trafienie krytyczne",
   movement: "zasięgu Ruchu",

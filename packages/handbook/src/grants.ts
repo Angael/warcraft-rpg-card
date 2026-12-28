@@ -443,6 +443,8 @@ export type GrantScaleSource =
   /** Punkty Szaleństwa. */
   | "madness"
   | "magicalItems"
+  | "leatherPieces"
+  | "boughtRecipes"
   | "clothPieces"
   /** Szansa na trafienie krytyczne, bonuses included. */
   | "criticalChance"
