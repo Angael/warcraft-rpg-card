@@ -13,6 +13,7 @@
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
 import {
+  ABILITY_TEXT_INDEX,
   type ArmorSlot,
   type DerivedStatGrant,
   GRANT_CHARACTERISTICS,
@@ -32,6 +33,20 @@ import {
 import type { SkillContribution, SkillRankContribution } from "./skills";
 
 const GRANTS = HANDBOOK_GRANTS.grants;
+
+/**
+ * What the same ability printed in several books shares: its name and grants. Own interpretation: the handbook only
+ * says that effects of one name do not add up (p. 11, "Efekty jednoimienne"), without mentioning passives, and we
+ * hold them to it too. So "Podstawy korzystania z różdżek i kosturów" from two books still gives +5, not +10.
+ */
+const REPRINT_KEYS: ReadonlyMap<string, string> = new Map(
+  Object.entries(GRANTS).flatMap(([id, grants]) => {
+    const name = id.startsWith("ability:")
+      ? ABILITY_TEXT_INDEX.abilities[id]?.name
+      : undefined;
+    return name ? [[id, `${name} ${JSON.stringify(grants)}`] as const] : [];
+  }),
+);
 
 /** Abilities a race or origin gives (`ability` grants): they count only through it. */
 const ENTRY_GRANTED_ABILITIES: ReadonlySet<string> = new Set(
@@ -208,6 +223,7 @@ export const walkGrants = (
   facts: Pick<GrantContext, "gear" | "activeStanceId" | "rage"> = {},
 ): WalkResult => {
   const seen = new Set<string>();
+  const reprints = new Set<string>();
   const usedPicks = new Set<string>();
   const ownedIds = new Set([
     ...entries.map(({ entryId }) => entryId),
@@ -303,6 +319,11 @@ export const walkGrants = (
           usedPicks.add(choiceKey(entryId, grant.id));
       }
       return;
+    }
+    const reprint = REPRINT_KEYS.get(entryId);
+    if (reprint) {
+      if (reprints.has(reprint)) return;
+      reprints.add(reprint);
     }
     for (const grant of handbookGrantsFor(entryId)) {
       if (
@@ -474,14 +495,6 @@ export const collectWalkedSkillGrants = (
   }
   return result;
 };
-
-/** All handbook grants of the given entries (skills and numeric bonuses); see collectSkillGrants. */
-export const collectHandbookGrants = (
-  entries: readonly GrantedEntry[],
-  picks: Readonly<Record<string, string>>,
-  level: number,
-  boughtIds?: ReadonlySet<string>,
-): HandbookSkillGrants => collectSkillGrants(entries, picks, level, boughtIds);
 
 // ---------------------------------------------------------------------------------------------
 // Numeric bonuses (characteristics and resources area of #35). Kept apart from the skill code

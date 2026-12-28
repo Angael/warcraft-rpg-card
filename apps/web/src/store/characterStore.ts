@@ -13,17 +13,14 @@ import {
 } from "@/domain/character/grantPicks";
 import {
   addAbility as addAbilityMutation,
-  addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,
   addCompanion as addCompanionMutation,
   addGear as addGearMutation,
-  addPermanentBonus as addPermanentBonusMutation,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
   moveGear as moveGearMutation,
   refillRaisedDestiny,
   removeAbility as removeAbilityMutation,
   removeCompanion as removeCompanionMutation,
   removeGear as removeGearMutation,
-  removePermanentBonus as removePermanentBonusMutation,
   rideCompanion as rideCompanionMutation,
   setAbilityNote as setAbilityNoteMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
@@ -40,7 +37,6 @@ import {
   updateCustomResource as updateCustomResourceMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
   updateGear as updateGearMutation,
-  updatePermanentBonus as updatePermanentBonusMutation,
   updatePreparationPoints as updatePreparationPointsMutation,
   updateTrackedResource,
 } from "@/domain/character/mutations";
@@ -77,11 +73,7 @@ import {
   setGmRevision,
   syncCharacterImmediately,
 } from "@/store/persistence/characterSync";
-import type {
-  Character,
-  Experience,
-  PhysicalAttributes,
-} from "@/types/character";
+import type { Character, PhysicalAttributes } from "@/types/character";
 import { createDefaultCharacter } from "@/types/character";
 import type { Companion } from "@/types/companions";
 import type { Characteristic } from "@/types/enums";
@@ -89,9 +81,7 @@ import type { SkillKey } from "@/types/grants/unified";
 import type {
   Ability,
   CharacteristicValue,
-  CombatStats,
   GearItem,
-  PermanentBonus,
   Resource,
 } from "@/types/schemas";
 import { type ResourceEdit, reconcileResourceEdits } from "@wrpg/campaign";
@@ -138,7 +128,6 @@ interface CharacterState {
     >,
   ) => void;
   updatePhysicalAttributes: (updates: Partial<PhysicalAttributes>) => void;
-  updateExperience: (updates: Partial<Experience>) => void;
 
   // Characteristics
   updateCharacteristic: (
@@ -157,10 +146,8 @@ interface CharacterState {
   updatePreparationPoints: (points: number) => void;
   updateDestinyPoints: (points: number) => void;
   updateCustomResource: (id: string, current: number) => void;
-  recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
-  updateCombatStats: (updates: Partial<CombatStats>) => void;
   addCompanion: (...companions: Companion[]) => void;
   updateCompanion: (
     id: string,
@@ -172,7 +159,6 @@ interface CharacterState {
   rideCompanion: (id: string | null) => void;
   getTotalArmor: () => number;
   getSpeed: () => number;
-  getInitiative: () => number;
 
   // Skills
   setSkillRank: (key: string, rank: number) => void;
@@ -204,7 +190,6 @@ interface CharacterState {
     quantity: number,
   ) => { success: boolean; error?: string };
   setZandalariLoa: (loaId: ZandalariLoaId) => void;
-  addAlchemyHerbalismPrepSpent: (amount: number) => void;
   setAlchemyHerbalismPrepSpentTotal: (amount: number) => void;
   updateAlchemyPreparationPoints: (points: number) => void;
   setAlchemyRecipeKnown: (recipeId: string, known: boolean) => void;
@@ -223,9 +208,6 @@ interface CharacterState {
     abilityId: string | undefined,
     note: string,
   ) => void;
-  addPermanentBonus: (bonus: PermanentBonus) => void;
-  updatePermanentBonus: (index: number, bonus: PermanentBonus) => void;
-  removePermanentBonus: (index: number) => void;
 
   // Data management
   setCharacterFromCreation: (character: Character) => void;
@@ -304,15 +286,6 @@ export const useCharacterStore = create<CharacterState>()(
             },
           })),
 
-        updateExperience: (
-          updates: Parameters<CharacterState["updateExperience"]>[0],
-        ) =>
-          updateDerivedCharacter((character) =>
-            produce(character, (draft) => {
-              Object.assign(draft.experience, updates);
-            }),
-          ),
-
         updateCharacteristic: (
           char: Characteristic,
           updates: Partial<
@@ -380,24 +353,9 @@ export const useCharacterStore = create<CharacterState>()(
             updateCustomResourceMutation(character, id, current),
           ),
 
-        // Maxima are derived on every update; kept for callers.
-        recalculateResources: () =>
-          updateCharacter((character) => ({ ...character })),
-
-        updateCombatStats: (
-          updates: Parameters<CharacterState["updateCombatStats"]>[0],
-        ) =>
-          updateCharacter((character) => ({
-            ...character,
-            combatStats: { ...character.combatStats, ...updates },
-          })),
-
         getTotalArmor: () => characterArmor(get().character),
 
         getSpeed: () => characterSpeed(get().character),
-
-        getInitiative: () =>
-          get().getSpeed() + get().character.combatStats.initiative,
       };
 
       const skillActions = {
@@ -525,11 +483,6 @@ export const useCharacterStore = create<CharacterState>()(
         setZandalariLoa: (loaId: ZandalariLoaId) =>
           updateCharacter((character) => setZandalariLoa(character, loaId)),
 
-        addAlchemyHerbalismPrepSpent: (amount: number) =>
-          updateCharacter((character) =>
-            addAlchemyHerbalismPrepSpentMutation(character, amount),
-          ),
-
         setAlchemyHerbalismPrepSpentTotal: (amount: number) =>
           updateCharacter((character) =>
             setAlchemyHerbalismPrepSpentTotalMutation(character, amount),
@@ -571,21 +524,6 @@ export const useCharacterStore = create<CharacterState>()(
         ) =>
           updateCharacter((character) =>
             setAbilityNoteMutation(character, index, abilityId, note),
-          ),
-
-        addPermanentBonus: (bonus: PermanentBonus) =>
-          updateCharacter((character) =>
-            addPermanentBonusMutation(character, bonus),
-          ),
-
-        updatePermanentBonus: (index: number, bonus: PermanentBonus) =>
-          updateCharacter((character) =>
-            updatePermanentBonusMutation(character, index, bonus),
-          ),
-
-        removePermanentBonus: (index: number) =>
-          updateCharacter((character) =>
-            removePermanentBonusMutation(character, index),
           ),
       };
 

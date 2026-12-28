@@ -4,9 +4,7 @@ import { describe, expect, it } from "vitest";
 import { createGear } from "./gear";
 import {
   addAbility,
-  addAlchemyHerbalismPrepSpent,
   addGear,
-  addPermanentBonus,
   brewAlchemyRecipe,
   removeAbility,
   removeGear,
@@ -96,7 +94,7 @@ describe("character mutations", () => {
     );
   });
 
-  it("adds, updates, and removes abilities and permanent bonuses", () => {
+  it("adds, updates, and removes abilities", () => {
     const character = createDefaultCharacter();
     const withAbility = addAbility(character, { name: "Test", puCost: 1 });
     const updatedAbility = updateAbility(withAbility, 0, {
@@ -104,16 +102,10 @@ describe("character mutations", () => {
       puCost: 2,
     });
     const withoutAbility = removeAbility(updatedAbility, 0);
-    const withBonus = addPermanentBonus(character, {
-      name: "Blessing",
-      description: "desc",
-      effect: "effect",
-    });
 
     expect(withAbility.abilities.abilities).toHaveLength(1);
     expect(updatedAbility.abilities.abilities[0]?.name).toBe("Changed");
     expect(withoutAbility.abilities.abilities).toHaveLength(0);
-    expect(withBonus.abilities.permanentBonuses).toHaveLength(1);
   });
 
   it("adds, changes, removes and restores gear", () => {
@@ -183,11 +175,9 @@ describe("character mutations", () => {
   it("updates alchemy prep tracking totals and respects derived limits", () => {
     const character = createDefaultCharacter();
 
-    const withSpent = addAlchemyHerbalismPrepSpent(character, 2.9);
-    const withTotal = setAlchemyHerbalismPrepSpentTotal(withSpent, 7.4);
+    const withTotal = setAlchemyHerbalismPrepSpentTotal(character, 7.4);
     const withPrepPoints = updateAlchemyPreparationPoints(withTotal, 5.8);
 
-    expect(withSpent.alchemy.herbalismPrepSpentTotal).toBe(2);
     expect(withTotal.alchemy.herbalismPrepSpentTotal).toBe(7);
     expect(withPrepPoints.alchemy.alchemyPreparationPoints).toBe(0);
   });
