@@ -1,5 +1,5 @@
-import type { GearItem } from "@/types/schemas";
 /** Check inventory prompts against actual handbook grants and explicit player choices. */
+import type { GearItem } from "@/types/schemas";
 import { expect, it } from "vitest";
 import { createGear } from "./gear";
 import { gearFacts } from "./gearFacts";
