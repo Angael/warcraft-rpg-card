@@ -19,6 +19,9 @@ const arrow = {
 const label = { id: "t", kind: "text", tone: "info", points: [5, 5] };
 
 test("a drawing passes only when every shape is whole and within bounds", () => {
+  const pin = { ...label, kind: "pin" };
+  assert.deepEqual(parseDrawing([pin]), [pin]);
+  assert.equal(parseDrawing([{ ...pin, points: arrow.points }]), null);
   assert.deepEqual(parseDrawing([arrow]), [arrow]);
   assert.deepEqual(parseDrawing([{ ...label, text: "Tu" }]), [
     { ...label, text: "Tu" },

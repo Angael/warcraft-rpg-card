@@ -138,8 +138,8 @@ export const lengthSpot = (
   points: readonly number[],
   label: string,
   size: Size,
+  unit = inkUnit(size),
 ) => {
-  const unit = inkUnit(size);
   const list = pairsOf(points);
   let best = -1;
   let spot: Spot = [0, 0];
