@@ -338,3 +338,57 @@ test("a private handout reaches just the recipient, including thumbnails and ran
   await edit({ type: "share", id, shared: true });
   expect((await read(olek)).notes[0]?.id).toBe(id);
 });
+
+test("creature portraits require a public picture and disappear from the board and bench on withdrawal", async () => {
+  const { gm, ala, sali, id, edit, upload, stored } = await notesTable();
+  const picture = (await upload()).id;
+  const who = "npc:example1";
+  await gm.act(id, {
+    type: "addNpc",
+    id: who,
+    name: "Wilk",
+    kind: "enemy",
+    initiative: null,
+    health: null,
+  });
+  const pick = {
+    type: "updateNpc",
+    participantId: who,
+    portraitNoteId: picture,
+  } as const;
+  expect((await gm.act(id, pick)).status).toBe(404);
+  await edit({ type: "deliver", id: picture, recipient: sali });
+  expect((await gm.act(id, pick)).status).toBe(404);
+  await edit({ type: "share", id: picture, shared: false });
+  await edit({ type: "share", id: picture, shared: true });
+  expect((await ala.act(id, pick)).status).toBe(403);
+  expect((await gm.act(id, pick)).status).toBe(200);
+  await gm.act(id, {
+    type: "cloneNpc",
+    participantId: who,
+    id: "npc:example2",
+  });
+  await gm.act(id, {
+    type: "place",
+    participantId: who,
+    to: "table",
+    beforeId: null,
+  });
+  const portrait = async () =>
+    (await ala.campaign(id)).state.participants.find((p) => p.id === who)
+      ?.portraitNoteId;
+  expect(await portrait()).toBe(picture);
+  expect((await gm.campaign(id)).state.bench[0]?.portraitNoteId).toBe(picture);
+  expect(stored()).toHaveLength(2);
+  await edit({ type: "share", id: picture, shared: false });
+  expect(await portrait()).toBeUndefined();
+  expect(
+    (await gm.campaign(id)).state.bench[0]?.portraitNoteId,
+  ).toBeUndefined();
+  await edit({ type: "share", id: picture, shared: true });
+  expect(await portrait()).toBeUndefined();
+  await gm.act(id, pick);
+  await edit({ type: "remove", id: picture });
+  expect(await portrait()).toBeUndefined();
+  expect(stored()).toEqual([]);
+});

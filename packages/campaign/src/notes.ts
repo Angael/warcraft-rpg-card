@@ -411,6 +411,10 @@ export const canReadHandout = (note: CampaignNote, owned: readonly string[]) =>
   note.sharedAt !== null &&
   (note.recipient === undefined || owned.includes(note.recipient));
 
+/** Referencing a portrait must never make a hidden picture or a private handout public. */
+export const canBePortrait = (note: CampaignNote) =>
+  note.kind === "image" && canReadHandout(note, []);
+
 export const sharedNotes = (notes: readonly CampaignNote[]) =>
   notes
     .filter((note) => note.sharedAt !== null)

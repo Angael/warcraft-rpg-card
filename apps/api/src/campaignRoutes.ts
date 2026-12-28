@@ -24,6 +24,7 @@ import {
   type RenewalStep,
   answerStep,
   applyAction,
+  canBePortrait,
   characterParticipantId,
   fightEndValues,
   fightStartStep,
@@ -465,6 +466,16 @@ export function addCampaignRoutes(
     const { id } = open.campaign;
     const actor = { isGm: open.isGm, ownIds: ownIds(id, c.get("user").id) };
     if (!isAllowed(action, actor)) return forbidden(c);
+    if (
+      action.type === "updateNpc" &&
+      action.portraitNoteId &&
+      !db
+        .notes(id)
+        .some(
+          (note) => note.id === action.portraitNoteId && canBePortrait(note),
+        )
+    )
+      return notFound(c);
     const transition: {
       states?: { before: CampaignState; after: CampaignState };
     } = {};

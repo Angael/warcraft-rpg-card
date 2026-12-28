@@ -12,6 +12,7 @@ import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {
   type ResourceValues,
+  applyAction,
   applyResourceValues,
   canEditResources,
   editedFields,
@@ -170,7 +171,20 @@ export function openDb(path: string) {
   );
 
   const campaign = campaignQueries(db);
-  const campaignNotes = campaignNotesQueries(db);
+  const campaignNotes = campaignNotesQueries(db, (id, removed) =>
+    campaign.updateCampaignState(id, (state) => {
+      let next = state;
+      for (const p of [...state.participants, ...state.bench]) {
+        if (p.portraitNoteId && removed.has(p.portraitNoteId))
+          next = applyAction(
+            next,
+            { type: "updateNpc", participantId: p.id, portraitNoteId: null },
+            () => "",
+          );
+      }
+      return next;
+    }),
+  );
   const unusedFiles = unusedFilesQueries(db);
 
   /** `always` keeps the save also within the interval, as an extra version. */

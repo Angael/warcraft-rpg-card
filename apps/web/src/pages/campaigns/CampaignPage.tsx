@@ -62,6 +62,7 @@ import {
   MAX_NPCS,
   type Participant,
   type ResourceValues,
+  canBePortrait,
   countNpcs,
   newNpcId,
   notesForPlayers,
@@ -120,10 +121,12 @@ function CampaignContent({
   view,
   campaign,
   preview = false,
+  portraits,
   table,
 }: {
   view: CampaignView;
   campaign: LiveCampaign;
+  portraits?: CampaignNote[];
   /** The GM looks as a player: everything players see stays where it was in the GM's view. */
   preview?: boolean;
   /** What lies on the table: beside the order; on a narrow page above it for players between fights, otherwise under it.
@@ -165,6 +168,8 @@ function CampaignContent({
     const character = campaign.characters[id]?.character;
     return (
       <ParticipantRow
+        campaignId={view.id}
+        portraits={portraits}
         key={id}
         participant={participant}
         name={participantName(view, participant)}
@@ -421,6 +426,7 @@ function CampaignScreen({
       <CampaignContent
         // Open dialogs of one view do not carry over to the other.
         key={preview ? "player" : "own"}
+        portraits={isGm && !preview ? notes?.filter(canBePortrait) : undefined}
         preview={preview}
         view={preview ? viewForPlayer(view) : view}
         campaign={campaign}

@@ -1,13 +1,10 @@
-/**
- * Why: the square picture of a participant: the character's own image or its race art, and for the GM's
- * creatures an icon that tells an ally (handshake), an NPC (person) and an enemy (skull) apart. With `onToggleKind`
- * (GM) the creature's picture is the button that goes to the next kind, in the order of KIND_ORDER.
- * Use in: ParticipantRow and the campaign settings.
- */
+/** Shared campaign portraits. Public handouts replace the creature picture while
+ * the kind badge and the GM's kind switch remain available on the board. */
 import { characterPicture } from "@/components/shared/handbookArt";
 import type { Character } from "@/types/character";
 import { PlainButton, Tooltip } from "@/ui";
 import { Handshake, type LucideIcon, Skull, UserRound } from "lucide-react";
+import { noteThumbUrl } from "../notes/notesApi";
 import s from "./Portrait.module.css";
 
 export function CharacterPortrait({
@@ -51,12 +48,27 @@ export function CreaturePortrait({
   name,
   kind,
   onToggleKind,
+  campaignId,
+  noteId,
 }: {
   name: string;
   kind: CreatureKind;
+  campaignId?: string;
+  noteId?: string;
   onToggleKind?: () => void;
 }) {
   const { label, icon: Icon, other } = KINDS[kind];
+  const face =
+    campaignId && noteId ? (
+      <>
+        <img src={noteThumbUrl(campaignId, noteId)} alt="" draggable={false} />
+        <span className={s.badge}>
+          <Icon size={13} />
+        </span>
+      </>
+    ) : (
+      <Icon size={22} />
+    );
   const hint = onToggleKind
     ? `${label}. Kliknij, aby zmienić na ${other}`
     : label;
@@ -69,7 +81,7 @@ export function CreaturePortrait({
           aria-label={`${name}: ${label}, zmień na ${other}`}
           onClick={onToggleKind}
         >
-          <Icon size={22} />
+          {face}
         </PlainButton>
       ) : (
         <span
@@ -78,7 +90,7 @@ export function CreaturePortrait({
           role="img"
           aria-label={label}
         >
-          <Icon size={22} />
+          {face}
         </span>
       )}
     </Tooltip>

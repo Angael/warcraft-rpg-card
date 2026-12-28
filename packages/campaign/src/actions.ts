@@ -2,6 +2,7 @@
  * Parses campaign actions, checks permissions and applies turn and bench changes.
  * Use in the API action route and the web app's optimistic updates.
  */
+import { isNoteId } from "./notes.ts";
 import {
   renewalAnswered,
   renewalOnNewDay,
@@ -107,6 +108,7 @@ export type CampaignAction =
       participantId: string;
       name?: string;
       kind?: NpcKind;
+      portraitNoteId?: string | null;
       health?: NonNullable<Participant["health"]> | null;
     }
   | { type: "removeNpc"; participantId: string }
@@ -235,10 +237,16 @@ export const parseAction = (body: unknown): CampaignAction | null => {
         ? { type, participantId, inCombat: a.inCombat }
         : null;
     case "updateNpc": {
-      const { kind, health } = a;
+      const { kind, health, portraitNoteId } = a;
       const name = a.name === undefined ? undefined : npcName(a.name);
       if (
-        (name === undefined && kind === undefined && health === undefined) ||
+        (name === undefined &&
+          kind === undefined &&
+          health === undefined &&
+          portraitNoteId === undefined) ||
+        (portraitNoteId !== undefined &&
+          portraitNoteId !== null &&
+          !isNoteId(portraitNoteId)) ||
         name === null ||
         (kind !== undefined && !isNpcKind(kind)) ||
         (health !== undefined && health !== null && !isHealth(health))
@@ -249,6 +257,7 @@ export const parseAction = (body: unknown): CampaignAction | null => {
         participantId,
         ...(name === undefined ? {} : { name }),
         ...(kind === undefined ? {} : { kind }),
+        ...(portraitNoteId === undefined ? {} : { portraitNoteId }),
         ...(health === undefined
           ? {}
           : { health: health && { current: health.current, max: health.max } }),
@@ -666,7 +675,15 @@ export const applyAction = (
       return update(action.participantId, (p) => {
         if (p.kind === "character") return p;
         const { name, kind, health } = action;
-        const { health: previousHealth, ...rest } = p;
+        const {
+          health: previousHealth,
+          portraitNoteId: previousPortrait,
+          ...rest
+        } = p;
+        const portraitNoteId =
+          action.portraitNoteId === undefined
+            ? previousPortrait
+            : action.portraitNoteId;
         const nextHealth =
           health === undefined ? previousHealth : health && capped(health);
         return {
@@ -674,6 +691,7 @@ export const applyAction = (
           ...(name === undefined ? {} : { name }),
           ...(kind === undefined ? {} : { kind }),
           ...(nextHealth ? { health: nextHealth } : {}),
+          ...(portraitNoteId ? { portraitNoteId } : {}),
         };
       });
     case "removeNpc": {

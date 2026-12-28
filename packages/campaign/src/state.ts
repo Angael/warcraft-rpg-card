@@ -53,6 +53,8 @@ export interface Participant {
   kind: "character" | "ally" | "npc" | "enemy";
   /** Enemies and other NPCs only; a character's name comes from its save. */
   name?: string;
+  /** Creatures only. Removed together with the public handout. */
+  portraitNoteId?: string;
   initiative: number | null;
   /** False: stays on the list, but the turn order skips it. */
   inCombat: boolean;

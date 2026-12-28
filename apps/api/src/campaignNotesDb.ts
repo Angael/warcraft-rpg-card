@@ -5,7 +5,11 @@
  * file contents (noteFiles.ts).
  */
 import type { Database } from "bun:sqlite";
-import type { CampaignNote, NoteFileType } from "@wrpg/campaign";
+import {
+  type CampaignNote,
+  type NoteFileType,
+  canBePortrait,
+} from "@wrpg/campaign";
 
 interface NoteRow {
   id: string;
@@ -75,7 +79,10 @@ export interface NotesChange {
   forPlayers: boolean;
 }
 
-export function campaignNotesQueries(db: Database) {
+export function campaignNotesQueries(
+  db: Database,
+  withdraw: (id: string, noteIds: ReadonlySet<string>) => void,
+) {
   // No foreign key on the parent: the whole list is checked by applyNoteEdit and written in one transaction.
   db.run(`CREATE TABLE IF NOT EXISTS campaign_notes (
     campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
@@ -194,6 +201,16 @@ export function campaignNotesQueries(db: Database) {
         const removed = [...old.values()].map(({ note }) => note);
         for (const { id } of removed) deleteStmt.run(campaignId, id);
         forPlayers ||= removed.some((note) => note.sharedAt !== null);
+        // Revoke references inside the same transaction, including children of a removed folder.
+        if (forPlayers) {
+          const visible = new Set(after.filter(canBePortrait).map((n) => n.id));
+          const withdrawn = new Set(
+            before
+              .filter((n) => canBePortrait(n) && !visible.has(n.id))
+              .map((n) => n.id),
+          );
+          if (withdrawn.size) withdraw(campaignId, withdrawn);
+        }
         const grow = forPlayers ? 1 : 0;
         growStmt.run(campaignId, grow, grow);
         return {

@@ -19,6 +19,7 @@
 }
 
 .portrait[data-kind] {
+  position: relative;
   border-color: var(
     --portrait-edge,
     color-mix(in srgb, var(--kind-tone) 35%, transparent)
@@ -37,4 +38,14 @@
 }
 button.portrait:hover {
   border-color: var(--kind-tone);
+}
+
+.badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  padding: 2px;
+  border-top-left-radius: 6px;
+  background: var(--bg-solid);
 }

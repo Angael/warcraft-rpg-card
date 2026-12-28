@@ -410,3 +410,30 @@ test("new handouts stay above the independent turn queue @phone", async ({
   await button(player, "Zamknij").click();
   await expect(queue.getByRole("list", { name: "Kolejka" })).toBeVisible();
 });
+
+test("a shared picture becomes a creature portrait without changing the kind button @phone", async ({
+  campaign: { gm },
+}) => {
+  const origin = gm.url();
+  await openNotes(gm);
+  await gm.locator("input[type=file]").setInputFiles(PORTRAIT);
+  await expect(gm.getByRole("textbox", { name: "Tytuł" })).toHaveValue(/05$/);
+  await button(gm, "Pokaż graczom").click();
+  await expect(button(gm, "Schowaj przed graczami")).toBeVisible();
+  await gm.goto(origin);
+  await button(gm, "Dodaj wroga").click();
+  const pick = button(gm, "Portret: Wróg");
+  await pick.click();
+  const option = gm.getByRole("menuitem", { name: /05$/ });
+  await loaded(option.locator("img"));
+  await option.click();
+  const toggle = button(gm, "Wróg: Wróg, zmień na sojusznika");
+  await loaded(toggle.locator("img"));
+  await toggle.click();
+  await loaded(button(gm, "Wróg: Sojusznik, zmień na NPC").locator("img"));
+  await pick.click();
+  await gm.getByRole("menuitem", { name: "Usuń portret" }).click();
+  await expect(
+    button(gm, "Wróg: Sojusznik, zmień na NPC").locator("img"),
+  ).toHaveCount(0);
+});

@@ -18,6 +18,7 @@ import type { Character } from "@/types/character";
 import { Button, IconButton, PlainButton, Text, Tooltip, cx } from "@/ui";
 import {
   type CampaignAction,
+  type CampaignNote,
   MAX_INITIATIVE,
   MAX_NAME,
   MIN_INITIATIVE,
@@ -37,6 +38,7 @@ import { IconFact } from "./IconFact";
 import { NameField, NumberField } from "./InlineField";
 import s from "./ParticipantRow.module.css";
 import { CharacterPortrait, CreaturePortrait, nextKind } from "./Portrait";
+import { PortraitPicker } from "./PortraitPicker";
 import { RemoveButton } from "./RemoveButton";
 import { ResourceValue } from "./ResourceValue";
 import { EndedStatuses, StatusMark, UnconsciousMark } from "./StatusMark";
@@ -44,6 +46,8 @@ import { StatusPopover } from "./StatusPopover";
 
 export interface ParticipantRowProps extends Partial<BoardRowProps> {
   participant: Participant;
+  campaignId?: string;
+  portraits?: CampaignNote[];
   name: string;
   isMine?: boolean;
   /** A player's row in the GM's columns: the GM looking as a player sees the rows where they were. */
@@ -75,6 +79,8 @@ const focusNextUnnamed = (inside: HTMLElement | null) => {
 
 export function ParticipantRow({
   participant,
+  campaignId,
+  portraits,
   name,
   isMine = false,
   character,
@@ -169,6 +175,8 @@ export function ParticipantRow({
             </PlainButton>
           ) : (
             <CreaturePortrait
+              campaignId={campaignId}
+              noteId={participant.portraitNoteId}
               name={name}
               kind={kind}
               onToggleKind={
@@ -308,6 +316,23 @@ export function ParticipantRow({
                 </Button>
               }
             />
+            {isEditable &&
+            campaignId &&
+            (portraits?.length || participant.portraitNoteId) ? (
+              <PortraitPicker
+                campaignId={campaignId}
+                pictures={portraits ?? []}
+                name={name}
+                selected={participant.portraitNoteId}
+                onPick={(portraitNoteId) =>
+                  onSend({
+                    type: "updateNpc",
+                    participantId: id,
+                    portraitNoteId,
+                  })
+                }
+              />
+            ) : null}
             {gmNote || noteOpen ? null : (
               <Button
                 className={cx(s.add, s.addNote)}

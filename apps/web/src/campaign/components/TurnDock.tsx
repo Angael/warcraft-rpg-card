@@ -82,10 +82,12 @@ const writeOpen = (open: boolean) => {
 };
 
 function Face({
+  campaignId,
   participant,
   name,
   character,
 }: {
+  campaignId: string;
   participant: Participant;
   name: string;
   character?: Character;
@@ -93,11 +95,17 @@ function Face({
   return participant.kind === "character" ? (
     <CharacterPortrait name={name} character={character} />
   ) : (
-    <CreaturePortrait name={name} kind={participant.kind} />
+    <CreaturePortrait
+      campaignId={campaignId}
+      noteId={participant.portraitNoteId}
+      name={name}
+      kind={participant.kind}
+    />
   );
 }
 
 function QueueRow({
+  campaignId,
   participant,
   name,
   character,
@@ -105,6 +113,7 @@ function QueueRow({
   isActive,
   onOpen,
 }: {
+  campaignId: string;
   participant: Participant;
   name: string;
   character?: Character;
@@ -127,7 +136,12 @@ function QueueRow({
   const body = (
     <>
       <span className={s.rowFace}>
-        <Face participant={participant} name={name} character={character} />
+        <Face
+          campaignId={campaignId}
+          participant={participant}
+          name={name}
+          character={character}
+        />
       </span>
       <span className={s.rowText}>
         <span className={s.rowName}>{isMine ? `${name} (ty)` : name}</span>
@@ -252,6 +266,7 @@ export function TurnDockView({
                     <li className={s.break}>Runda {turn.round + 1}</li>
                   ) : null}
                   <QueueRow
+                    campaignId={view.id}
                     participant={participant}
                     name={participantName(view, participant)}
                     character={characters[participant.id]?.character}
@@ -277,6 +292,7 @@ export function TurnDockView({
           <span className={s.face}>
             {active ? (
               <Face
+                campaignId={view.id}
                 participant={active}
                 name={turn.activeName}
                 character={characters[active.id]?.character}

@@ -281,3 +281,17 @@ button.name:hover:enabled {
     display: none;
   }
 }
+
+/* Leave the health control enough room when a public handout adds a third button. */
+@container order (max-width: 500px) {
+  .row[data-creature][data-gm][data-bare]:has(.statuses > :nth-child(3)) {
+    grid-template-areas:
+      "portrait name name initiative actions"
+      "portrait resources resources resources resources"
+      "statuses statuses statuses statuses statuses"
+      "note note note note note";
+  }
+  .row[data-creature][data-bare] .statuses {
+    flex-wrap: wrap;
+  }
+}

@@ -10,6 +10,7 @@ import {
   freeNpcName,
   healthCondition,
   isAllowed,
+  newNoteId,
   newNpcId,
   parseAction,
   startedTurn,
@@ -276,12 +277,18 @@ test("a clone copies the creature next to it under the next free name", () => {
     participantId,
     id: newNpcId(),
   });
+  const portraitNoteId = newNoteId();
   const hurt = run(
     prepared,
+    updateNpc(enemy.id, { portraitNoteId }),
     stun(enemy.id, 2),
     updateNpc(enemy.id, { health: { current: 7, max: 20 } }),
   );
   const cloned = run(hurt, clone(enemy.id));
+  assert.equal(cloned.bench[1]?.portraitNoteId, portraitNoteId);
+  const clear = updateNpc(enemy.id, { portraitNoteId: null });
+  assert.deepEqual(parseAction(clear), clear);
+  assert.equal(run(cloned, clear).bench[0]?.portraitNoteId, undefined);
   assert.deepEqual(
     cloned.bench.map((p) => p.name),
     ["Ork", "Ork 2", "Goblin"],
@@ -429,6 +436,7 @@ test("rejects malformed actions", () => {
     { ...place("a", "table"), beforeId: 2 },
     { ...place("a", "table"), beforeId: undefined },
     updateNpc("a", {}),
+    updateNpc("a", { portraitNoteId: "invalid" }),
     updateNpc("a", { name: " " }),
     updateNpc("a", { name: "x".repeat(61) }),
     updateNpc("a", { health: { current: 1, max: 0 } }),
