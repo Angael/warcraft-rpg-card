@@ -82,3 +82,9 @@
   background: var(--bg-hover);
   color: var(--text);
 }
+
+.adjust {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px;
+  gap: 8px;
+}

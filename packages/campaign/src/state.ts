@@ -17,7 +17,16 @@ export const STATUS_TONES: readonly StatusTone[] = [
   "magic",
 ];
 
+export const STATUS_STATS = ["armor", "speed", "resistance"] as const;
+export type StatusStat = (typeof STATUS_STATS)[number];
+export interface StatusEffect {
+  stat: StatusStat;
+  amount: number;
+}
+
 export interface CampaignStatus {
+  /** An explicit GM adjustment. Never inferred from the name or note. */
+  effect?: StatusEffect;
   id: string;
   name: string;
   /** What to remember about it, typed by the GM. */

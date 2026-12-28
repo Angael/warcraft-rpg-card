@@ -1,7 +1,3 @@
-import {
-  characterArmor,
-  characterSpeed,
-} from "@/domain/character/combatSummary";
 /**
  * Why: one character or creature of a campaign as a Warcraft unit frame: the portrait, then its name over its
  * resources; next to it the statuses and, for the GM, a free private note. Initiative shows only while everybody rolls
@@ -13,6 +9,10 @@ import {
  * Keep out: dragging, sending actions and dialogs (callers pass handlers), rare changes such as removing a
  * player (CampaignSettingsPage).
  */
+import {
+  characterArmor,
+  characterSpeed,
+} from "@/domain/character/combatSummary";
 import { vitalPool } from "@/domain/character/vital";
 import type { Character } from "@/types/character";
 import { Button, IconButton, PlainButton, Text, Tooltip, cx } from "@/ui";
@@ -29,6 +29,7 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { isUnnamed } from "../addCreature";
 import { HEALTH, combatResources } from "../characterResources";
+import { statusView } from "../statusEffects";
 import { CompanionRows } from "./CompanionRows";
 import { ConditionMark } from "./ConditionMark";
 import type { BoardRowProps } from "./GmBoard";
@@ -108,6 +109,7 @@ export function ParticipantRow({
       health?.current ??
       participant.condition ??
       1) <= 0;
+  const stats = character && statusView(character, statuses);
   const canSetInitiative = isGm || isMine;
   const isEditable = isGm && kind !== "character";
 
@@ -229,13 +231,29 @@ export function ParticipantRow({
           )}
         </div>
 
-        {character ? (
+        {stats ? (
           <div className={s.defence}>
-            <IconFact icon={Shield} label="Pancerz">
-              {characterArmor(character)}
+            <IconFact
+              icon={Shield}
+              label="Pancerz"
+              className={
+                statuses.some((s) => s.effect?.stat === "armor")
+                  ? s.modified
+                  : undefined
+              }
+            >
+              {characterArmor(stats)}
             </IconFact>
-            <IconFact icon={Gauge} label="Szybkość">
-              {characterSpeed(character)}
+            <IconFact
+              icon={Gauge}
+              label="Szybkość"
+              className={
+                statuses.some((s) => s.effect?.stat === "speed")
+                  ? s.modified
+                  : undefined
+              }
+            >
+              {characterSpeed(stats)}
             </IconFact>
           </div>
         ) : null}
@@ -291,7 +309,11 @@ export function ParticipantRow({
               isGm
                 ? (button, onOpenChange) => (
                     <StatusPopover
-                      participant={{ id, name }}
+                      participant={{
+                        id,
+                        name,
+                        isCharacter: kind === "character",
+                      }}
                       status={status}
                       trigger={button}
                       onOpenChange={onOpenChange}
@@ -306,7 +328,7 @@ export function ParticipantRow({
         {isGm ? (
           <>
             <StatusPopover
-              participant={{ id, name }}
+              participant={{ id, name, isCharacter: kind === "character" }}
               onSend={onSend}
               trigger={
                 <Button

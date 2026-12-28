@@ -1,5 +1,3 @@
-import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
-import type { CampaignStatus } from "@wrpg/campaign";
 /**
  * Why: one status on a participant, the same everywhere: a small plate in its colour with the name and the turns
  * gone, like a buff under a unit frame. Hover, focus or tap explains it with the GM's note and the handbook rule, so
@@ -7,6 +5,9 @@ import type { CampaignStatus } from "@wrpg/campaign";
  * Use in: ParticipantRow, FightPanel and the sidebar. `editor` (GM) wraps the mark's button in its editor
  * (StatusPopover). `StatusName` is the bare name in its colour, for lists of statuses to pick from.
  */
+import { signed } from "@/lib/signed";
+import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
+import type { CampaignStatus } from "@wrpg/campaign";
 import { ABILITY_TEXT_INDEX } from "@wrpg/handbook";
 import {
   type CSSProperties,
@@ -14,6 +15,7 @@ import {
   type ReactNode,
   useState,
 } from "react";
+import { STATUS_LABELS } from "../statusEffects";
 import { statusProgress, statusRule, turnsLabel } from "../statuses";
 import s from "./StatusMark.module.css";
 
@@ -77,15 +79,19 @@ export function StatusMark({
   const progress = statusProgress(status);
   const left =
     status.turns === null ? undefined : `zostało: ${turnsLabel(status.turns)}`;
+  const effect =
+    status.effect &&
+    `${STATUS_LABELS[status.effect.stat]} ${signed(status.effect.amount)}`;
   const body = (
     <>
       <span className={s.text}>{status.name}</span>
+      {effect ? <span className={s.effect}>{effect}</span> : null}
       {progress ? <span className={s.left}>{progress}</span> : null}
     </>
   );
   return (
     <Tooltip
-      title={status.name}
+      title={effect ? `${status.name} · ${effect}` : status.name}
       aside={left ?? "do odwołania"}
       label={status.note || rule}
       footer={status.note ? rule : undefined}

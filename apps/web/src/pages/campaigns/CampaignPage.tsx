@@ -45,6 +45,7 @@ import { participantName } from "@/campaign/participantName";
 import { usePlayerView } from "@/campaign/playerView";
 import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
 import { elapsedTitle, timePassedRules } from "@/campaign/renewal/renewal";
+import { statusView } from "@/campaign/statusEffects";
 import {
   Button,
   EmptyState,
@@ -315,7 +316,7 @@ function CampaignContent({
 
       {target && openCharacter ? (
         <PartySheetDialog
-          character={openCharacter}
+          character={statusView(openCharacter, target.statuses)}
           initialTab={sheet?.tab}
           onEdit={
             isGm ? (values) => editResources(target.id, values) : undefined
