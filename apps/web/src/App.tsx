@@ -14,6 +14,7 @@ import { useOwnPlace } from "@/campaign/ownCampaign";
 import { readPendingInvite } from "@/campaign/pendingInvite";
 import { SummoningRitual } from "@/components/companions/summoning/SummoningRitual";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
+import { AppFooter } from "@/components/shell/AppFooter";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { OwnerBanner } from "@/components/shell/OwnerBanner";
 import { UpdateBanner } from "@/components/shell/UpdateBanner";
@@ -161,6 +162,7 @@ function AppFrame() {
           ))}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <AppFooter />
 
         <NoteEditorModal />
         <SummoningRitual />

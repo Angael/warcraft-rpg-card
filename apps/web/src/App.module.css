@@ -1,5 +1,7 @@
 .pageBg {
   --page-pad: 16px;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   padding: var(--page-pad);
   /* The fight's TurnDock (bottom right) never hides the last row of the page: it publishes --turn-dock-space. */
@@ -11,6 +13,8 @@
 }
 
 .rootShell {
+  /* Fills a short page, so the footer sits at the bottom. */
+  flex: 1 0 auto;
   width: min(100%, 1840px);
   margin: 0 auto;
 }

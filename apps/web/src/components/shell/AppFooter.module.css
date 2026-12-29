@@ -1,0 +1,23 @@
+.footer {
+  /* On a short page this pushes the footer down to the end of the shell. */
+  position: sticky;
+  top: 100vh;
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
