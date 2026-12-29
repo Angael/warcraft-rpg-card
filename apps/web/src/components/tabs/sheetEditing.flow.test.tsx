@@ -97,6 +97,16 @@ it("inventory: a handbook item brings its description and weight, a written name
   expect(value("Waga sztuki: Mikstura Lecząca")).toBe("0.25");
   expect(value("Opis: Mikstura Lecząca")).toContain("przywraca 1d8+2");
 
+  // The alchemist's INT counts, not the carrier's: writing the result down ends the reminder.
+  await user.click(
+    screen.getByLabelText("Wpisz wynik alchemika: Mikstura Lecząca"),
+  );
+  await user.keyboard("1d8+5");
+  expect(value("Opis: Mikstura Lecząca")).toBe(
+    "Po wypiciu przywraca 1d8+5 Życia.",
+  );
+  expect(screen.queryByText(/INT alchemika/)).toBeNull();
+
   // Nothing is marked for a part of a name, so Enter adds what is written.
   await user.type(field, "Zestaw do");
   expect(await screen.findByRole("listbox")).toBeTruthy();

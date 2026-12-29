@@ -10,7 +10,7 @@ import {
   ALCHEMY_RECIPES,
 } from "@/domain/alchemy/handbookAlchemy";
 import { getIngredientWeight } from "@/lib/alchemy/engine";
-import { foldText, fuzzySearch } from "@/lib/fuzzy";
+import { foldText, fuzzySearch, splitWords } from "@/lib/fuzzy";
 import { ruleNumber, tableRow } from "@/lib/handbookRules";
 import type { ArmorSlot, GearItem, GearType } from "@/types/schemas";
 import { HANDBOOK_ENTRIES, stripLinks } from "@wrpg/handbook";
@@ -252,18 +252,40 @@ export function suggestGear(name: string): CatalogItem[] {
   return hits.slice(0, MAX_SUGGESTIONS);
 }
 
-export const isSameName = (a: string, b: string) => foldText(a) === foldText(b);
+type Written = Pick<GearItem, "name" | "count" | "weight" | "notes">;
+
+const words = (text: string) => splitWords(foldText(text)).join(" ");
+/** "Butelka Feromonów (T)" → "(T)": a written name ends before a bracket, so this part lands in the notes. */
+const bracketOf = (name: string) => / [([].*$/.exec(name)?.[0] ?? "";
+
+/** The item whose whole name is written; the bracket may be left out when only one item fits then. */
+export function namedItem(
+  items: readonly CatalogItem[],
+  { name, notes }: Pick<Written, "name" | "notes">,
+): CatalogItem | undefined {
+  const full = items.find((found) =>
+    [words(name), words(`${name} ${notes}`)].includes(words(found.name)),
+  );
+  if (full) return full;
+  const short = items.filter(
+    (found) =>
+      words(found.name.replace(bracketOf(found.name), "")) === words(name),
+  );
+  return short.length === 1 ? short[0] : undefined;
+}
 
 /** The handbook item, with the quantity, weight and description the player wrote along ("2x Kostur +3 INT"). */
 export function gearFromCatalog(
   found: CatalogItem,
-  written: Pick<GearItem, "count" | "weight" | "notes">,
+  written: Omit<Written, "name">,
 ): GearItem {
+  const bracket = words(bracketOf(found.name));
+  const own = bracket && words(written.notes) === bracket ? "" : written.notes;
   return createGear({
     ...found,
     count: written.count,
     weight: written.weight || found.weight,
-    notes: [written.notes, found.notes].filter(Boolean).join("\n"),
+    notes: [own, found.notes].filter(Boolean).join("\n"),
     // Otherwise the name would change the type as soon as the player clicks it.
     ...(inferGearType(found.name) === found.type ? {} : { typePicked: true }),
   });

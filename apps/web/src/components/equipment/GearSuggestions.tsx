@@ -6,10 +6,11 @@
  */
 import {
   type CatalogItem,
-  isSameName,
+  namedItem,
   suggestGear,
 } from "@/domain/character/gearCatalog";
 import { decimal } from "@/lib/decimal";
+import type { GearItem } from "@/types/schemas";
 import { PlainButton, cx } from "@/ui";
 import {
   FloatingPortal,
@@ -36,17 +37,18 @@ const facts = ({ damage, armorValue, blockChance, weight }: CatalogItem) =>
 
 /** `field` goes on the input, `list` next to it. `marked` is the item that adding takes. */
 export function useGearSuggestions(
-  name: string,
+  written: Pick<GearItem, "name" | "notes">,
   onPick: (item: CatalogItem) => void,
 ) {
+  const { name } = written;
   const listId = useId();
   const [open, setOpen] = useState(false);
   /** Chosen with the arrows (pointing with the mouse must not change what Enter adds); null = nothing yet, -1 = back on the written text. */
   const [index, setIndex] = useState<number | null>(null);
   const items = useMemo(() => (open ? suggestGear(name) : []), [open, name]);
   const isOpen = items.length > 0;
-  const current =
-    index ?? items.findIndex((item) => isSameName(item.name, name));
+  const named = namedItem(items, written);
+  const current = index ?? (named ? items.indexOf(named) : -1);
   const { refs, floatingStyles } = useFloating({
     open: isOpen,
     placement: "bottom-start",

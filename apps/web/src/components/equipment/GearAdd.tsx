@@ -45,9 +45,7 @@ export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
     suggestions.close();
     input.current?.focus();
   };
-  const suggestions = useGearSuggestions(guess.name, (found) =>
-    add(text, found),
-  );
+  const suggestions = useGearSuggestions(guess, (found) => add(text, found));
   const { marked } = suggestions;
 
   return (

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { gearFromText } from "./gear";
-import { GEAR_CATALOG, gearFromCatalog, suggestGear } from "./gearCatalog";
+import {
+  GEAR_CATALOG,
+  gearFromCatalog,
+  namedItem,
+  suggestGear,
+} from "./gearCatalog";
 
 const named = (name: string) => {
   const found = GEAR_CATALOG.find((item) => item.name === name);
@@ -71,6 +76,27 @@ describe("handbook items for the inventory", () => {
     );
     expect(suggestGear("m")).toEqual([]);
     expect(suggestGear("Broszka Alor'el")).toEqual([]);
+  });
+
+  it("knows a whole name, also with a bracket in it", () => {
+    const written = (text: string) => {
+      const read = gearFromText(text);
+      return namedItem(suggestGear(read.name), read)?.name;
+    };
+    expect(written("2x kostur +3 INT")).toBe("Kostur");
+    expect(written("butelka feromonów (T)")).toBe("Butelka Feromonów (T)");
+    expect(written("Butelka feromonów")).toBe("Butelka Feromonów (T)");
+    expect(written("Lina [10 metrów]")).toBe("Lina [10 metrów]");
+    // Two items have this name, and the bracket tells them apart.
+    expect(written("Radiostacja")).toBeUndefined();
+    expect(written("Radiostacja [Stacjonarna]")).toBe(
+      "Radiostacja [Stacjonarna]",
+    );
+    expect(written("mikstura lecz")).toBeUndefined();
+    const bottle = named("Butelka Feromonów (T)");
+    expect(
+      gearFromCatalog(bottle, gearFromText("butelka feromonów (T)")).notes,
+    ).toBe(bottle.notes);
   });
 
   it("keeps the quantity, weight and bonuses the player wrote", () => {
