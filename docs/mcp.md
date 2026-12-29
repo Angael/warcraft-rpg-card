@@ -5,7 +5,8 @@ the server and restart the API. Generate a random secret of at least 32
 characters with `openssl rand -hex 32`. Leave it blank to disable MCP.
 
 **Anyone with this key can read every account's cloud characters**, including
-notes, background, companion and ability notes, and create saves on any account.
+notes, background, companion and ability notes, create saves on any account and
+change characters with the [admin override](#admin-override).
 Only give the key to trusted clients. Campaign notes, including GM notes,
 are outside the character tools.
 
@@ -20,6 +21,7 @@ Each player can open **Integracje MCP** to manage edits and restore versions
 of their own characters. Player-created saves default to read-only. Previously
 hidden saves become read-only. MCP-created characters and copies start editable.
 The agent cannot change permissions, delete characters or read campaigns.
+Only the admin override below gets past a read-only setting.
 
 Use `list_characters` to find the `ownerId` and `slug` pair for a character.
 Slugs can repeat across accounts. For creation, specify the destination
@@ -36,6 +38,23 @@ after ten minutes and is invalidated on a policy change or server restart.
 The client attests to consent. The server cannot verify a chat reply.
 Keep important characters read-only.
 
+## Admin override
+
+`DANGEROUSLY_ADMIN_OVERRIDE_CHARACTER` lets the holder of the key act as a
+moderator: it changes a character its owner keeps read-only. It takes the same
+input as `update_character` plus a `reason`, written for the owner in Polish.
+**The key therefore allows changing every character**, not only reading it.
+
+- Use it only when the user explicitly asks for an admin override of that
+  character, never as a fallback when `update_character` refuses.
+- Always show the preview (owner, character, reason, every change) and wait for
+  a separate confirmation, also when the user said not to ask. Confirm one
+  character at a time. The preview is bound to the exact changes and reason.
+- Every change is logged with its date, reason and differences. The owner sees
+  the log at **Integracje MCP** and can restore the version from before it.
+  Entries are never pruned and disappear only with the character.
+- It refuses characters that allow edits. It does not change the permission.
+
 ## Editing a sheet
 
 Start with `get_character` using `section: "inputs"` for the editable values
@@ -47,7 +66,10 @@ Use the purchase actions below for normal advancement. Use `edit` for direct
 changes, including exceptions granted by the GM. Manual edits bypass PU and
 prerequisite checks. Read `warnings` for overspending and identity changes.
 Show the user `changes` (field, before, after), including all removals, before
-asking for confirmation. Array positions in the diff start at zero.
+asking for confirmation. Array positions in the diff start at zero. Entries with
+IDs (gear, companions) are matched by ID: an unchanged or removed entry is given
+at its old position, a new one at its new position, with its name in `item`.
+A change of order is listed as `<list>.order`.
 
 - Omitted fields stay unchanged. Fixed objects merge, including experience,
   physical attributes, each characteristic, resources, combat, alchemy and
