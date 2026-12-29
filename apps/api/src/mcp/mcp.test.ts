@@ -406,6 +406,7 @@ test("Only the configured key may call character tools. No campaign or wiki tool
     result: { tools: { name: string }[] };
   };
   expect(result.tools.map((t) => t.name).sort()).toEqual([
+    "DANGEROUSLY_ADMIN_OVERRIDE_CHARACTER",
     "clone_character",
     "create_character",
     "explain_stat",
@@ -734,4 +735,143 @@ test("invalid inputs reject the entire batch with the action index", async () =>
     expect(result).toContain("actions[1]");
   }
   expect((await call("get_character", { slug })).revision).toBe(revision);
+});
+
+test("an admin override changes a read-only character only after its own preview, and the owner sees it", async () => {
+  const t = make();
+  const u = await t.user("owner");
+  const call = agent(t, u.id, true);
+  const created = await call("create_character", input);
+  const { slug } = created;
+  const settings = (body: object) =>
+    t.app.request("/api/mcp/settings", {
+      method: "POST",
+      headers: {
+        ...u.headers,
+        origin: "http://localhost",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ slug, ...body }),
+    });
+  const read = async () => {
+    const { characters } = (await (await u.request("mcp/settings")).json()) as {
+      characters: {
+        revision: string;
+        versions: { id: string; date: number }[];
+        adminEdits: { at: number }[];
+      }[];
+    };
+    return characters[0];
+  };
+  const item = (id: string, name: string) => ({ id, name, type: "other" });
+  const edit = (revision: string, ...gear: object[]) => ({
+    slug,
+    revision,
+    actions: [{ type: "edit", fields: { gear } }],
+  });
+  const tool = "DANGEROUSLY_ADMIN_OVERRIDE_CHARACTER";
+  const reason = "Usunięcie duplikatu";
+  const [a, b, c] = [item("a", "Znak"), item("b", "Znak"), item("c", "Kosa")];
+
+  // The owner allows edits: the regular tool is the one to use.
+  expect(await call(tool, { ...edit(created.revision, a), reason })).toContain(
+    "update_character",
+  );
+  const { revision } = await confirmed(call, edit(created.revision, a, b, c));
+  await settings({ type: "policy", mode: "read" });
+
+  const args = edit(revision, a, { ...c, damage: "1d10" });
+  const commit = { confirmedByUser: true, dryRun: false };
+  const regular = await call("update_character", args);
+  expect(regular.previewId).toBeUndefined();
+  expect(await call(tool, args)).toBeString();
+  expect(await call(tool, { ...args, ...commit, reason })).toContain("podgląd");
+  expect(await call(tool, { ...edit(revision, a, b, c), reason })).toBe(
+    "Brak zmian",
+  );
+
+  const preview = await call(tool, { ...args, reason });
+  expect(preview).toMatchObject({
+    adminOverride: true,
+    ownerId: u.id,
+    ownerName: "owner",
+    character: "Varian",
+    reason,
+  });
+  expect(preview.warning).toContain("STOP");
+  // Removing an item does not report the ones after it as changed.
+  expect(
+    preview.changes.map((d: { field: string; item: string }) => [
+      d.field,
+      d.item,
+    ]),
+  ).toEqual([
+    ["gear.1", "Znak"],
+    ["gear.2.damage", "Kosa"],
+  ]);
+  const { previewId } = preview;
+  for (const wrong of [
+    { reason: "Zupełnie inny powód" },
+    { confirmedByUser: false },
+  ]) {
+    const { previewId } = await call(tool, { ...args, reason });
+    expect(
+      await call(tool, { ...args, reason, previewId, ...commit, ...wrong }),
+    ).toContain("podgląd");
+  }
+  expect(
+    await call("update_character", { ...args, previewId, ...commit }),
+  ).toBe("Niedostępne");
+  expect((await read()).adminEdits).toEqual([]);
+
+  const saved = await call(tool, { ...args, reason, previewId, ...commit });
+  expect(saved.revision).not.toBe(revision);
+  const after = await read();
+  expect(after).toMatchObject({
+    mode: "read",
+    revision: saved.revision,
+    adminEdits: [{ reason, changes: preview.changes }],
+  });
+  // The state from before the change is one click away.
+  expect(after.versions[0].date).toBe(after.adminEdits[0].at);
+  await settings({
+    type: "restore",
+    revision: after.revision,
+    version: after.versions[0].id,
+  });
+  expect(
+    (await call("get_character", { slug, section: "gear" })).result,
+  ).toHaveLength(3);
+  expect((await read()).adminEdits).toHaveLength(1);
+  // The log belongs to the character, not to a new one at the same address.
+  const data = t.db.getCharacter(u.id, slug)!;
+  t.db.deleteCharacter(u.id, slug);
+  t.db.putCharacter(u.id, slug, data, "");
+  expect(t.db.mcp.adminEdits(u.id, slug)).toEqual([]);
+});
+
+test("reordering a list is shown in the preview", async () => {
+  const t = make();
+  const u = await t.user("order");
+  const call = agent(t, u.id);
+  const { slug, revision } = await call("create_character", input);
+  const gear = (...ids: string[]) => [
+    {
+      type: "edit",
+      fields: { gear: ids.map((id) => ({ id, name: id, type: "other" })) },
+    },
+  ];
+  const first = await confirmed(call, {
+    slug,
+    revision,
+    actions: gear("a", "b"),
+  });
+  const { changes } = await call("update_character", {
+    slug,
+    revision: first.revision,
+    actions: gear("b", "a"),
+  });
+  expect(changes).toEqual([
+    { field: "gear.order", before: ["a", "b"], after: ["b", "a"] },
+  ]);
 });

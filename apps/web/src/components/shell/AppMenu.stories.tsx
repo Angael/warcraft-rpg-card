@@ -8,9 +8,11 @@ import { AppTopBar } from "./AppTopBar";
 
 function Fixture({
   signedIn,
+  isAdmin = false,
   children,
 }: {
   signedIn: boolean;
+  isAdmin?: boolean;
   children: ReactNode;
 }) {
   useLayoutEffect(() => {
@@ -26,7 +28,14 @@ function Fixture({
     }));
     useAuthStore.setState({
       user: signedIn
-        ? { id: "1", email: "gracz@example.com", name: "Gracz", picture: null }
+        ? {
+            id: "1",
+            email: "gracz@example.com",
+            name: "Gracz",
+            picture: null,
+            mcpEnabled: true,
+            isAdmin,
+          }
         : null,
       isAuthLoading: false,
       cloudEnabled: true,
@@ -35,7 +44,7 @@ function Fixture({
       useCharacterStore.setState({ character: previous });
       useAuthStore.setState({ user: null, cloudEnabled: false });
     };
-  }, [signedIn]);
+  }, [signedIn, isAdmin]);
   return children;
 }
 
@@ -69,6 +78,14 @@ type Story = StoryObj;
 export const SignedIn: Story = {
   render: () => (
     <Fixture signedIn>
+      <AppMenu />
+    </Fixture>
+  ),
+};
+
+export const Admin: Story = {
+  render: () => (
+    <Fixture signedIn isAdmin>
       <AppMenu />
     </Fixture>
   ),

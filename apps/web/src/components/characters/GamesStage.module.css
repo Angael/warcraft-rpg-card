@@ -300,24 +300,6 @@
   opacity: 0.35;
 }
 
-.adminLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-right: 6px;
-  padding: 4px 10px;
-  border-radius: 8px;
-  color: var(--text-on-art-muted);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.adminLink:hover {
-  color: var(--text-on-art);
-  background: color-mix(in srgb, var(--text-on-art) 10%, transparent);
-}
-
 .track {
   display: flex;
   gap: 10px;

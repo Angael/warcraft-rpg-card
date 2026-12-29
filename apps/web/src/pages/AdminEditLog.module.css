@@ -1,0 +1,10 @@
+.log {
+  padding-left: .75rem;
+  border-left: 3px solid var(--tone-warning);
+}
+.changes {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
