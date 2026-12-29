@@ -23,7 +23,7 @@ import {
   talentLevelsOf,
 } from "@/domain/engine/progression";
 import { maxRank } from "@/domain/engine/skills";
-import { type SaveV14, characterFromSave, toSave } from "@/domain/save/saveV2";
+import { type SaveV15, characterFromSave, toSave } from "@/domain/save/saveV2";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import type { ModifiedStat } from "@/types/companions";
@@ -50,7 +50,7 @@ export function editable(c: Character) {
   };
 }
 
-function identity(s: SaveV14) {
+function identity(s: SaveV15) {
   check(
     raceOptions().some((r) => r.id === s.raceId),
     "Unknown raceId",
@@ -74,7 +74,7 @@ function identity(s: SaveV14) {
 }
 
 type Patch = ReturnType<typeof editSchema.parse>;
-function decisions(s: SaveV14, p: Patch, old: Character) {
+function decisions(s: SaveV15, p: Patch, old: Character) {
   const changedPath = s.pathId !== old.pathId || s.classId !== old.classId;
   const changedRace = s.raceId !== old.raceId || s.originId !== old.originId;
   if (changedRace || changedPath) identity(s);
@@ -189,7 +189,7 @@ export function edit(old: Character, fields: unknown) {
     alchemy,
     ...replace
   } = p;
-  const s: SaveV14 = { ...save, ...replace };
+  const s: SaveV15 = { ...save, ...replace };
   if (p.abilities) {
     const legacy = new Map(
       save.abilities
@@ -291,7 +291,7 @@ export function edit(old: Character, fields: unknown) {
   for (const [key, value] of Object.entries(resources ?? {}))
     if (key !== "custom")
       check(
-        actual.resources[key as keyof SaveV14["resources"]] === value,
+        actual.resources[key as keyof SaveV15["resources"]] === value,
         `resources.${key}: unavailable or outside sheet limits`,
       );
   return c;

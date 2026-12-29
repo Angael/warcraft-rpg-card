@@ -183,6 +183,11 @@ describe("numbers typed in code", () => {
       "ability:ksiega_manewrow_jezdzieckich:jezdziecka_koordynacja",
       "zwiększa się o 1/10 AGY jeźdźca",
     ],
+    // extraPu.ts
+    [
+      "recipe:mikstura_prawdziwego_spokoju",
+      "otrzymuje 1 PU. Mikstura działa na każdego tylko 1 raz w życiu.",
+    ],
     // classResources.ts
     ["ability:orez:triumf", "1/5 CHA - 2 + 1/10 poziomu"],
     [
