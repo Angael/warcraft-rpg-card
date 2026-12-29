@@ -87,7 +87,6 @@ function Stage({ games, start }: { games: Raw[]; start: string | null }) {
       onCreate={noop}
       onImport={noop}
       newCampaign={{ hint: "Jako mistrz gry", onClick: noop }}
-      isAdmin
     />
   );
 }
