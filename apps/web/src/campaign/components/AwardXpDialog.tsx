@@ -2,16 +2,30 @@
  * Why: the GM hands out session XP: one raw number for the chosen characters (all of them at first), with what each
  * one gets after its own INT coefficient and whether it reaches a new level, read from its downloaded save.
  * The API adds the XP to each save; the players see it in a full-screen moment (XpAward) and take it there.
+ * The other tab, `GmPuForm`, sets how many PU the GM has given each character in all, so a mistake is corrected in the
+ * same number. It goes the way of every resource edit (campaignStore › editCampaignResources).
  * Use in: the GM's campaign page header. `AwardXpForm` is the body without the dialog and the request, for stories.
  * Keep out: the XP maths (domain/character/pendingXp) and the request (campaignStore › awardCampaignXp).
  */
-import { awardCampaignXp } from "@/campaign/campaignStore";
+import {
+  awardCampaignXp,
+  editCampaignResources,
+} from "@/campaign/campaignStore";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { formatXp, xpGainOf } from "@/domain/character/pendingXp";
 import { useSubmit } from "@/lib/useSubmit";
 import type { Character } from "@/types/character";
-import { Button, Group, NumberInput, PlainButton, Text, cx } from "@/ui";
-import { MAX_XP_AWARD } from "@wrpg/campaign";
+import {
+  Button,
+  Group,
+  NumberInput,
+  NumberStepper,
+  PlainButton,
+  Segmented,
+  Text,
+  cx,
+} from "@/ui";
+import { MAX_EXTRA_PU, MAX_XP_AWARD, gmPuOf } from "@wrpg/campaign";
 import { Check, Sparkles } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import s from "./AwardXpDialog.module.css";
@@ -168,6 +182,78 @@ export function AwardXpForm({
   );
 }
 
+export function GmPuForm({
+  heroes,
+  sending,
+  error,
+  onCancel,
+  onSave,
+}: {
+  heroes: XpHero[];
+  sending: boolean;
+  error: string | null;
+  onCancel: () => void;
+  /** The new totals, only of the characters whose number changed. */
+  onSave: (totals: [participantId: string, pu: number][]) => void;
+}) {
+  const [draft, setDraft] = useState<ReadonlyMap<string, number>>(
+    () => new Map(),
+  );
+  const changed = heroes.flatMap(
+    ({ participantId, character }): [string, number][] => {
+      const pu = draft.get(participantId);
+      return character && pu !== undefined && pu !== gmPuOf(character.extraPu)
+        ? [[participantId, pu]]
+        : [];
+    },
+  );
+  return (
+    <form
+      className={s.form}
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (changed.length && !sending) onSave(changed);
+      }}
+    >
+      <Text size="sm" color="muted">
+        Ile PU łącznie postać ma od ciebie. Zmniejsz liczbę, żeby je cofnąć.
+      </Text>
+      <ul className={s.heroes} aria-label="PU od MG">
+        {heroes.map(({ participantId, name, character }) => (
+          <li key={participantId} className={s.puHero}>
+            <CharacterPortrait name={name} character={character} />
+            <span className={cx(s.who, s.name)}>{name}</span>
+            {character ? (
+              <NumberStepper
+                label={`PU od MG: ${name}`}
+                value={draft.get(participantId) ?? gmPuOf(character.extraPu)}
+                min={0}
+                max={MAX_EXTRA_PU}
+                onChange={(pu) =>
+                  setDraft(new Map(draft).set(participantId, pu))
+                }
+              />
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      {error ? (
+        <Text size="sm" color="danger">
+          {error}
+        </Text>
+      ) : null}
+      <Group justify="flex-end" gap="sm">
+        <Button variant="default" onClick={onCancel}>
+          Anuluj
+        </Button>
+        <Button type="submit" loading={sending} disabled={!changed.length}>
+          Zapisz PU
+        </Button>
+      </Group>
+    </form>
+  );
+}
+
 export function AwardXpDialog({
   campaignId,
   heroes,
@@ -180,6 +266,18 @@ export function AwardXpDialog({
   onClose: () => void;
 }) {
   const { sending, error, submit } = useSubmit();
+  const [kind, setKind] = useState<"xp" | "pu">("xp");
+  const givePu = async (totals: [string, number][]) => {
+    const isSaved = await submit(async () => {
+      const saved = await Promise.all(
+        totals.map(([id, gmPu]) =>
+          editCampaignResources(campaignId, id, { gmPu }),
+        ),
+      );
+      if (saved.includes(false)) throw new Error("PU not saved");
+    }, "Nie udało się zapisać PU. Spróbuj ponownie.");
+    if (isSaved) onClose();
+  };
   const award = async (xp: number, participantIds: string[]) => {
     const isAwarded = await submit(
       () => awardCampaignXp(campaignId, { xp, participantIds }),
@@ -192,16 +290,38 @@ export function AwardXpDialog({
       size="sm"
       opened={opened}
       onClose={onClose}
-      title="Przyznaj doświadczenie"
+      title="Przyznaj PD lub PU"
     >
       {opened ? (
-        <AwardXpForm
-          heroes={heroes}
-          sending={sending}
-          error={error}
-          onCancel={onClose}
-          onAward={(xp, ids) => void award(xp, ids)}
-        />
+        <div className={s.form}>
+          <Segmented
+            aria-label="Co przyznajesz"
+            fullWidth
+            value={kind}
+            onChange={setKind}
+            options={[
+              { value: "xp", label: "Doświadczenie" },
+              { value: "pu", label: "Punkty umiejętności" },
+            ]}
+          />
+          {kind === "xp" ? (
+            <AwardXpForm
+              heroes={heroes}
+              sending={sending}
+              error={error}
+              onCancel={onClose}
+              onAward={(xp, ids) => void award(xp, ids)}
+            />
+          ) : (
+            <GmPuForm
+              heroes={heroes}
+              sending={sending}
+              error={error}
+              onCancel={onClose}
+              onSave={(totals) => void givePu(totals)}
+            />
+          )}
+        </div>
       ) : null}
     </ResponsiveDialog>
   );

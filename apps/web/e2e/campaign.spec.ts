@@ -682,8 +682,8 @@ test("a GM who looks something up finds the way back, and formulas without a cha
 test("the GM awards XP and the player takes it in the award moment", async ({
   campaign: { gm, player },
 }) => {
-  await button(gm, "Przyznaj doświadczenie").click();
-  const form = gm.getByRole("dialog", { name: "Przyznaj doświadczenie" });
+  await button(gm, "Przyznaj PD lub PU").click();
+  const form = gm.getByRole("dialog", { name: "Przyznaj PD lub PU" });
   await form.getByLabel("Surowe PD z sesji").fill("100");
   // Sali is level 10 with 252.2 of 300: the preview says it reaches 11.
   await expect(

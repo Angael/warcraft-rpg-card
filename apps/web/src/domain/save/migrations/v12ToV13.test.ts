@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { parseStoredCharacterAsync } from "../persist";
 import {
   SAVE_V12_VERSION,
-  SAVE_VERSION,
+  SAVE_V13_VERSION,
   type SaveV12,
   toSave,
 } from "../saveV2";
@@ -14,6 +14,7 @@ const rider = { ...createDefaultCharacter(), name: "Jeździec" };
 const {
   companions: _companions,
   riddenCompanionId: _ridden,
+  extraPu: _extraPu,
   ...shared
 } = toSave(rider);
 const v12: SaveV12 = { ...shared, schemaVersion: SAVE_V12_VERSION };
@@ -22,7 +23,7 @@ describe("v12 to v13", () => {
   it("adds an empty companion list and changes nothing else", () => {
     expect(migrateV12ToV13(v12)).toEqual({
       ...v12,
-      schemaVersion: SAVE_VERSION,
+      schemaVersion: SAVE_V13_VERSION,
       companions: [],
       riddenCompanionId: null,
     });
