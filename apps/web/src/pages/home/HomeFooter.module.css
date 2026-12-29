@@ -1,10 +1,6 @@
 .footer {
-  /* On a short page this pushes the footer down to the end of the shell. */
-  position: sticky;
-  top: 100vh;
   display: flex;
   justify-content: center;
-  padding-top: 24px;
 }
 
 .link {

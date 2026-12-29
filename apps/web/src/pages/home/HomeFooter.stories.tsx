@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AppFooter } from "./AppFooter";
+import { HomeFooter } from "./HomeFooter";
 
 const meta = {
-  title: "App shell/AppFooter",
-  component: AppFooter,
-} satisfies Meta<typeof AppFooter>;
+  title: "Home/HomeFooter",
+  component: HomeFooter,
+} satisfies Meta<typeof HomeFooter>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
