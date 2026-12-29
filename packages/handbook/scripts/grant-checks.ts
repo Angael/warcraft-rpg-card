@@ -24,6 +24,7 @@ import {
   DERIVED_STATS,
   type DerivedStat,
   type DerivedStatGrant,
+  GEAR_CONDITIONS,
   GRANT_CHARACTERISTICS,
   GRANT_ENTRY_KINDS,
   GRANT_POINT_POOLS,
@@ -351,6 +352,11 @@ const conditionIssues = (
   const { when } = grant;
   if (!isObject(when)) return ["when: must be an object"];
   const issues: string[] = [];
+  if (
+    when.gear !== undefined &&
+    !(GEAR_CONDITIONS as readonly unknown[]).includes(when.gear)
+  )
+    issues.push("when.gear: unknown equipment condition");
   if (when.level !== undefined) {
     const level = when.level;
     if (!positiveInt(level))
@@ -877,7 +883,10 @@ export const amountIn = (text: string, amount: number): boolean => {
  */
 const clausesOf = (entry: HandbookEntry): string[] =>
   [entry.name, ...grantText(entry)].flatMap((raw) =>
-    stripLinks(raw).split(/[.;\n]|\s[-–]\s|\|/),
+    stripLinks(raw)
+      .replace(/(\d)\.(?=\d)/g, "$1,")
+      .replace(/\bpodst\./gi, "podstawowych")
+      .split(/[.;\n]|\s[-–]\s|\|/),
   );
 const atomsOf = (clause: string): string[] =>
   clause.split(/,(?!\d|\s+wybran)|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
@@ -887,6 +896,12 @@ const DERIVED_STAT_WORDS: Record<DerivedStat, RegExp> = {
   courage: /Odwa[gd]/i,
   chargeDamage: /Szarż/i,
   maxLoad: /Obciążeni/i,
+  resistance: /Odporności? na Magię|Odporność na Magię/i,
+  blockChance: /blok/i,
+  meleeHit: /atak/i,
+  meleeDamage: /(?=.*atak)(?=.*obraże[ńn])/i,
+  shotDamage: /(?=.*strzał)(?=.*obraże[ńn])/i,
+  enchantedDamage: /obrażeni/i,
   magicSkills: /\bUM\b|Umiejętnoś\w* Magiczn/,
 };
 
@@ -902,6 +917,8 @@ const SCALE_WORDS: Record<string, RegExp> = {
   ...STAT_WORDS,
   level: /poziom/i,
   madness: /Szaleństw/i,
+  magicalItems: /przedmiot magiczny/i,
+  clothPieces: /tkanina/i,
   criticalChance: /krytyczn/i,
   movement: /Ruchu/i,
   basicSkillsAt3: /podstawow\S* podniesion\S* na poziom 3/i,

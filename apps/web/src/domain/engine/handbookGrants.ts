@@ -13,9 +13,11 @@
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
 import {
+  ABILITY_TEXT_INDEX,
   type ArmorSlot,
   type DerivedStatGrant,
   GRANT_CHARACTERISTICS,
+  type GearCondition,
   type Grant,
   type GrantCharacteristic,
   type GrantChoiceOption,
@@ -31,6 +33,20 @@ import {
 import type { SkillContribution, SkillRankContribution } from "./skills";
 
 const GRANTS = HANDBOOK_GRANTS.grants;
+
+/**
+ * What the same ability printed in several books shares: its name and grants. Own interpretation: the handbook only
+ * says that effects of one name do not add up (p. 11, "Efekty jednoimienne"), without mentioning passives, and we
+ * hold them to it too. So "Podstawy korzystania z różdżek i kosturów" from two books still gives +5, not +10.
+ */
+const REPRINT_KEYS: ReadonlyMap<string, string> = new Map(
+  Object.entries(GRANTS).flatMap(([id, grants]) => {
+    const name = id.startsWith("ability:")
+      ? ABILITY_TEXT_INDEX.abilities[id]?.name
+      : undefined;
+    return name ? [[id, `${name} ${JSON.stringify(grants)}`] as const] : [];
+  }),
+);
 
 /** Abilities a race or origin gives (`ability` grants): they count only through it. */
 const ENTRY_GRANTED_ABILITIES: ReadonlySet<string> = new Set(
@@ -138,6 +154,7 @@ export interface ReachedGrant {
 
 /** What a grant's `when` is judged against. */
 export interface GrantContext {
+  gear?: ReadonlySet<GearCondition>;
   level: number;
   /** Entries the character has, and bought ability ids. */
   ownedIds: ReadonlySet<string>;
@@ -147,10 +164,11 @@ export interface GrantContext {
 /** Whether a grant's `when` holds (the only implementation; the UI reads it through the walk). */
 export const grantApplies = (
   when: GrantCondition | undefined,
-  { level, ownedIds, picks }: GrantContext,
+  { level, ownedIds, picks, gear }: GrantContext,
 ): boolean =>
   !when ||
-  ((when.level === undefined || level >= when.level) &&
+  ((when.gear === undefined || gear?.has(when.gear) === true) &&
+    (when.level === undefined || level >= when.level) &&
     (when.has === undefined || ownedIds.has(when.has)) &&
     (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
     (when.notPick === undefined ||
@@ -198,14 +216,16 @@ export const walkGrants = (
   boughtIds: ReadonlySet<string> = new Set(),
   /** Pending quests and lost abilities: they are reached, but nothing of theirs counts yet. */
   inactive: (entryId: string) => boolean = () => false,
+  gear?: GrantContext["gear"],
 ): WalkResult => {
   const seen = new Set<string>();
+  const reprints = new Set<string>();
   const usedPicks = new Set<string>();
   const ownedIds = new Set([
     ...entries.map(({ entryId }) => entryId),
     ...boughtIds,
   ]);
-  const context: GrantContext = { level, ownedIds, picks };
+  const context: GrantContext = { level, ownedIds, picks, gear };
   const result: WalkResult = {
     grants: [],
     choices: [],
@@ -290,6 +310,11 @@ export const walkGrants = (
           usedPicks.add(choiceKey(entryId, grant.id));
       }
       return;
+    }
+    const reprint = REPRINT_KEYS.get(entryId);
+    if (reprint) {
+      if (reprints.has(reprint)) return;
+      reprints.add(reprint);
     }
     for (const grant of handbookGrantsFor(entryId)) {
       if (
@@ -478,7 +503,10 @@ export interface HandbookStatGrants {
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
   armor: (SkillContribution & { unlessArmorInSlot?: ArmorSlot })[];
   /** Numbers with a formula of their own (Odwaga, Szarża's damage…): derive() puts them together. */
-  sheet: { sourceId: string; grant: DerivedStatGrant }[];
+  sheet: {
+    sourceId: string;
+    grant: DerivedStatGrant & { when?: GrantCondition };
+  }[];
 }
 
 export const emptyStatGrants = (): HandbookStatGrants => ({

@@ -11,9 +11,12 @@ import {
   useFormulaValues,
 } from "@/components/shared/FormulaText";
 import { isBattleGear, isWeapon } from "@/domain/character/gear";
+import { inUse } from "@/domain/character/gearFacts";
+import { deriveCharacter, sourceLabel } from "@/domain/engine/characterDerived";
 import { equipmentResult, parseBackpackNotes } from "@/lib/backpackNotes";
 import type { FormulaValues } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
+import type { Character } from "@/types/character";
 import type { GearItem } from "@/types/schemas";
 import { Text, Tooltip, UiTile } from "@/ui";
 import { Sword } from "lucide-react";
@@ -26,18 +29,33 @@ export const battleGear = (gear: readonly GearItem[]) =>
     .sort((a, b) => Number(isWeapon(b.type)) - Number(isWeapon(a.type)));
 
 export function WeaponRack({
+  character,
   gear,
   values,
 }: {
+  character: Character;
   gear: readonly GearItem[];
   values: FormulaValues | null;
 }) {
+  const { derivedStats, modifierLabels } = deriveCharacter(character);
   return (
     <ul className={s.rack}>
       {gear.map((item) => {
         const { label } = GEAR_TYPE_INFO[item.type];
         const Icon = gearIcon(item);
         const damage = isWeapon(item.type) && item.damage?.trim();
+        const basic =
+          item.type === "melee"
+            ? derivedStats.meleeDamage
+            : item.type === "ranged"
+              ? derivedStats.shotDamage
+              : null;
+        const bonuses = [
+          ...(basic?.bonus.parts ?? []),
+          ...(inUse(item) && item.enchanted
+            ? derivedStats.enchantedDamage.bonus.parts
+            : []),
+        ];
         return (
           <li key={item.id} className={s.weapon}>
             <span className={s.icon} aria-hidden>
@@ -57,6 +75,21 @@ export function WeaponRack({
                 <small>Obrażenia</small>
                 <span>
                   <FormulaText text={damage} standalone values={values} />
+                  {bonuses.length ? (
+                    <Tooltip
+                      label={bonuses
+                        .map(
+                          (p) =>
+                            `${sourceLabel(p.sourceId, modifierLabels)} +${p.amount}`,
+                        )
+                        .join(", ")}
+                    >
+                      <Text as="span" color="info">
+                        {" "}
+                        +{bonuses.reduce((sum, p) => sum + p.amount, 0)}
+                      </Text>
+                    </Tooltip>
+                  ) : null}
                 </span>
               </span>
             ) : null}
@@ -74,8 +107,8 @@ export function WeaponRack({
 
 export function WeaponsTile() {
   const values = useFormulaValues();
-  const gear = useCharacterStore((state) => state.character.gear);
-  const shown = battleGear(gear);
+  const character = useCharacterStore((state) => state.character);
+  const shown = battleGear(character.gear);
 
   return (
     <UiTile
@@ -88,7 +121,7 @@ export function WeaponsTile() {
           Nie masz broni w plecaku.
         </Text>
       ) : (
-        <WeaponRack gear={shown} values={values} />
+        <WeaponRack character={character} gear={shown} values={values} />
       )}
     </UiTile>
   );

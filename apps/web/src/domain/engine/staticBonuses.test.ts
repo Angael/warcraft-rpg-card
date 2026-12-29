@@ -126,7 +126,12 @@ const RAISING = Object.entries(HANDBOOK_GRANTS.grants).flatMap(
       ? grants.flatMap((grant) =>
           grant.kind === "derivedStat" &&
           !grant.when &&
-          grant.stat !== "magicSkills"
+          grant.stat !== "magicSkills" &&
+          (grant.stat === "criticalChance" ||
+            grant.stat === "courage" ||
+            grant.stat === "chargeDamage" ||
+            grant.stat === "maxLoad" ||
+            grant.stat === "resistance")
             ? [{ id, stat: grant.stat }]
             : [],
         )

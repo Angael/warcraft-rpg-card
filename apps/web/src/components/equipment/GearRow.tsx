@@ -12,6 +12,7 @@ import {
   isWeapon,
 } from "@/domain/character/gear";
 import { targetsFor } from "@/domain/character/gearEffects";
+import { shieldBlock } from "@/domain/character/gearFacts";
 import type { Bag } from "@/domain/companions/bags";
 import { parseBackpackNotes } from "@/lib/backpackNotes";
 import { type FormulaValues, resolveFormulas } from "@/lib/formula";
@@ -38,41 +39,66 @@ import s from "./GearRow.module.css";
 import { GearTypeMenu } from "./GearTypeMenu";
 import { ARMOR_SLOT_ICON } from "./gearTypes";
 
-function SlotMenu({ item }: { item: GearItem }) {
+const SLOTS = Object.fromEntries(
+  ARMOR_SLOTS.map((slot) => [slot, slot]),
+) as Record<(typeof ARMOR_SLOTS)[number], string>;
+const WEAPONS = { staff: "Kostur", hammer: "Młot", other: "Inna broń" };
+const ARMORS = {
+  cloth: "Tkanina",
+  leather: "Skóra",
+  light: "Lekki",
+  plate: "Płytowy",
+};
+function KindMenu<K extends string>({
+  label,
+  value,
+  options,
+  icons,
+  clearable,
+  width,
+  onChange,
+}: {
+  label: string;
+  value?: K;
+  options: Record<K, string>;
+  width: number;
+  clearable: boolean;
+  icons?: Record<K, typeof ChevronDown>;
+  onChange: (value: K | undefined) => void;
+}) {
   const [open, setOpen] = useState(false);
-  const updateGear = useCharacterStore((state) => state.updateGear);
+  const name = value ? options[value] : label;
   return (
     <Menu
       opened={open}
       onChange={setOpen}
-      width={140}
+      width={width}
       offset={4}
       trigger={
-        <PlainButton
-          className={s.slot}
-          aria-label={`Część ciała: ${item.slot}`}
-        >
-          {item.slot}
-          <ChevronDown size={13} aria-hidden />
+        <PlainButton className={s.slot} aria-label={`${label}: ${name}`}>
+          {name}
+          <ChevronDown size={13} />
         </PlainButton>
       }
     >
-      {ARMOR_SLOTS.map((slot) => {
-        const Icon = ARMOR_SLOT_ICON[slot];
+      {(Object.keys(options) as K[]).map((k) => {
+        const Icon: typeof ChevronDown | undefined = icons?.[k];
         return (
           <MenuItem
-            key={slot}
-            leftSection={<Icon size={16} />}
-            onSelect={() => updateGear(item.id, { slot })}
+            key={k}
+            leftSection={Icon ? <Icon size={16} /> : undefined}
+            onSelect={() => onChange(k)}
           >
-            {slot}
+            {options[k]}
           </MenuItem>
         );
       })}
+      {value && clearable ? (
+        <MenuItem onSelect={() => onChange(undefined)}>Nie określono</MenuItem>
+      ) : null}
     </Menu>
   );
 }
-
 /** Bonuses are switches in the text; a roll that depends on the character shows its result. */
 function noteMarks(
   item: GearItem,
@@ -202,6 +228,38 @@ export function GearRow({
         type={type}
         slot={item.slot ?? inferArmorSlot(item.name)}
         itemName={name}
+        extra={
+          type !== "potion" ? (
+            <>
+              <MenuItem
+                onSelect={() =>
+                  updateGear(id, {
+                    magical: !item.magical,
+                    enchanted: undefined,
+                  })
+                }
+              >
+                {item.magical
+                  ? "Usuń oznaczenie magiczne"
+                  : "Oznacz jako magiczny"}
+              </MenuItem>
+              {isWeapon(type) ? (
+                <MenuItem
+                  onSelect={() =>
+                    updateGear(id, {
+                      enchanted: !item.enchanted,
+                      magical: true,
+                    })
+                  }
+                >
+                  {item.enchanted
+                    ? "Usuń zaklęcie"
+                    : "Zaklęty z Księgi Zaklinania"}
+                </MenuItem>
+              ) : null}
+            </>
+          ) : null
+        }
         onChange={(next) => setType(next, true)}
       />
       <Textarea
@@ -273,6 +331,55 @@ export function GearRow({
         </IconButton>
       </div>
       <div className={s.details}>
+        {isWeapon(item.type) || (item.magical && item.type === "other") ? (
+          <div className={s.facts}>
+            {isOnCharacter(item) ? (
+              <SwitchChip
+                label="W użyciu"
+                enabled={!!item.inUse}
+                onToggle={() => updateGear(id, { inUse: !item.inUse })}
+              />
+            ) : null}
+            {item.type === "shield" ? (
+              <label className={s.number}>
+                <small>Blok</small>
+                <NumberInput
+                  variant="inline"
+                  aria-label={`Blok: ${name}`}
+                  min={0}
+                  max={100}
+                  value={shieldBlock(item)}
+                  onChange={(blockChance) => updateGear(id, { blockChance })}
+                />
+                %
+              </label>
+            ) : null}
+            {item.type === "melee" ? (
+              <>
+                <KindMenu
+                  label="Broń"
+                  value={item.weaponKind}
+                  width={190}
+                  clearable
+                  options={WEAPONS}
+                  onChange={(weaponKind) => updateGear(id, { weaponKind })}
+                />
+                <SwitchChip
+                  label="Oburącz"
+                  enabled={!!item.twoHanded}
+                  onToggle={() =>
+                    updateGear(id, { twoHanded: !item.twoHanded })
+                  }
+                />
+              </>
+            ) : null}
+            {item.enchanted ? (
+              <small>Zaklęty</small>
+            ) : item.magical ? (
+              <small>Magiczny</small>
+            ) : null}
+          </div>
+        ) : null}
         {isWeapon(item.type) && (item.type !== "shield" || damage) ? (
           <div className={s.facts}>
             <small>Obrażenia</small>
@@ -303,7 +410,24 @@ export function GearRow({
                 onToggle={() => updateGear(id, { stowed: !item.stowed })}
               />
             ) : null}
-            <SlotMenu item={item} />
+            <KindMenu
+              label="Część ciała"
+              value={item.slot}
+              width={140}
+              clearable={false}
+              options={SLOTS}
+              icons={ARMOR_SLOT_ICON}
+              onChange={(slot) => updateGear(id, { slot })}
+            />
+            <KindMenu
+              label="Rodzaj pancerza"
+              value={item.armorKind}
+              width={190}
+              clearable
+              options={ARMORS}
+              onChange={(armorKind) => updateGear(id, { armorKind })}
+            />
+            {item.magical ? <small>Magiczny</small> : null}
             <label className={s.number}>
               <small>Pancerz</small>
               <NumberInput

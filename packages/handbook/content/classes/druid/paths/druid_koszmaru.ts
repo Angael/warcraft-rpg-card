@@ -78,6 +78,7 @@ const data: PathFile = {
           classPathId: "classPath:druid:druid_koszmaru",
           level: 1,
           grants: [
+            { kind: "derivedStat", stat: "resistance", amount: 1 },
             {
               kind: "characteristic",
               stat: "STA",

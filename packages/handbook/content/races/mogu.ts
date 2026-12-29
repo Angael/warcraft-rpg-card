@@ -70,6 +70,20 @@ const data: RaceFile = {
       name: "Dziedzictwo Tytanów",
       page: 39,
       text: "za każdy przedmiot magiczny, z którego w danej chwili korzysta Mogu, jego Duch (SPT) wzrasta o 1. Dodatkowo, otrzymuje bonus o wartości 1 Odporności na Magię, jeśli cały jego ekwipunek składa się z przedmiotów magicznych.",
+      grants: [
+        {
+          kind: "characteristic",
+          stat: "SPT",
+          amount: 0,
+          per: { of: "magicalItems", every: 1 },
+        },
+        {
+          kind: "derivedStat",
+          stat: "resistance",
+          amount: 1,
+          when: { gear: "allMagical" },
+        },
+      ],
     },
     {
       id: "ability:mogu:potega_krola_grzmotu",

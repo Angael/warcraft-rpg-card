@@ -292,7 +292,10 @@ const data: PathFile = {
           text: "zwiększa STA postaci o +4 i jego [[Odporność na Magię|keyword:odpornosc_na_magie]] o +2. Jeśli wartość Życia postaci jest równa lub mniejsza 0 przez dwie tury pod rząd, Grzyby porastają postać i ustawiają jej aktualne Życie na 5+1/5 SPT . Jeśli postać była martwa podczas aktywacji efektu, wraca do życia. Efekt może aktywować się raz na dzień.",
           classPathId: "classPath:druid:grzybomanta",
           level: 21,
-          grants: [{ kind: "characteristic", stat: "STA", amount: 4 }],
+          grants: [
+            { kind: "derivedStat", stat: "resistance", amount: 2 },
+            { kind: "characteristic", stat: "STA", amount: 4 },
+          ],
         },
       ],
     },

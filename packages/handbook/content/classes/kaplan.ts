@@ -456,7 +456,10 @@ const data: ClassFile = {
           classId: "class:kaplan",
           level: 5,
           activation: "pasywna",
-          grants: [{ kind: "armor", amount: -0.5 }],
+          grants: [
+            { kind: "derivedStat", stat: "resistance", amount: 2 },
+            { kind: "armor", amount: -0.5 },
+          ],
         },
       ],
     },

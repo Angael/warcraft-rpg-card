@@ -152,6 +152,20 @@ const data: SchoolFile = {
       text: "Umożliwia postaci prawidłowe korzystanie z różdżek. Używanie Kostura zwiększa szansę na sukces „Uniku” i „Parady” o 5.",
       circle: 1,
       activation: "pasywna",
+      grants: [
+        {
+          kind: "skillChance",
+          skillId: "skill:parada",
+          amount: 5,
+          when: { gear: "staff" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:unik",
+          amount: 5,
+          when: { gear: "staff" },
+        },
+      ],
     },
     {
       id: "ability:ksiega_mocy_tajemnych:zebranie_magii",

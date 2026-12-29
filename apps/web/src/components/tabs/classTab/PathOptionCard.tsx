@@ -67,7 +67,8 @@ export function PathOptionCard({
   const shownId = describedBy(entryId);
   const entry = handbookAbility(shownId);
   // Only an option the character has is among its quests.
-  const quest = useDerivedCharacter().quests[shownId];
+  const { quests, missingGear } = useDerivedCharacter();
+  const quest = quests[shownId];
   const name = entry?.name ?? entryId;
   // A bare title with no text of its own ("+3 AGY") shows only its effect chips.
   const { prose, stats } = splitAbilityText(entry?.description ?? "");
@@ -110,7 +111,7 @@ export function PathOptionCard({
             </PlainButton>
           ) : null}
         </Group>
-        <ManualMark entryId={shownId} />
+        <ManualMark missingGear={missingGear[shownId]} entryId={shownId} />
         {/* What a quest gives counts only once it is done; until then its text says it. */}
         {entry?.quest && !quest?.done ? null : (
           <OptionEffects

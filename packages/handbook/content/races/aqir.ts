@@ -54,6 +54,7 @@ const data: RaceFile = {
       name: "Wysłannik Przedwiecznych Bogów",
       page: 38,
       text: "zwiększa Odporność na Magię o 1. Jeśli masz przynajmniej 33 Szaleństwa, uzyskujesz dodatkowo 4 Szybkości.",
+      grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
     },
     {
       id: "ability:aqir:dzieci_pustki",

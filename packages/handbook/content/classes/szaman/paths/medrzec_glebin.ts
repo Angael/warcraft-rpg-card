@@ -152,6 +152,7 @@ const data: PathFile = {
           text: "+1 [[Odporności na Magię|keyword:odpornosc_na_magie]]",
           classPathId: "classPath:szaman:medrzec_glebin",
           level: 4,
+          grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
         },
       ],
     },

@@ -96,8 +96,23 @@ export interface GrantChoiceOption {
   grants: ChoiceOptionGrant[];
 }
 
+export const GEAR_CONDITIONS = [
+  "shield",
+  "staff",
+  "hammer",
+  "twoHandedMelee",
+  "bareChest",
+  "noLightArmor",
+  "allMagical",
+  "allCloth",
+  "allLeather",
+] as const;
+export type GearCondition = (typeof GEAR_CONDITIONS)[number];
+
 /** All supplied fields must hold for the grant to apply. */
 export interface GrantCondition {
+  /** Checked against worn armour and equipment marked in use. */
+  gear?: GearCondition;
   level?: number;
   /** An entry passed to the grant walk, or a bought ability id. */
   has?: string;
@@ -426,6 +441,10 @@ export type GrantScaleSource =
   | "level"
   /** Punkty Szaleństwa. */
   | "madness"
+  /** Used magical items, counting a stack once. */
+  | "magicalItems"
+  /** Worn pieces of cloth armour. */
+  | "clothPieces"
   /** Szansa na trafienie krytyczne, bonuses included. */
   | "criticalChance"
   /** Zasięg Ruchu, bonuses included. */
@@ -606,6 +625,12 @@ export const DERIVED_STATS = [
   "maxLoad",
   "criticalChance",
   "magicSkills",
+  "resistance",
+  "blockChance",
+  "meleeHit",
+  "meleeDamage",
+  "shotDamage",
+  "enchantedDamage",
 ] as const;
 export type DerivedStat = (typeof DERIVED_STATS)[number];
 

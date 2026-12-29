@@ -27,6 +27,8 @@ import type { ReactNode } from "react";
 import s from "./DerivedStatsTile.module.css";
 
 type StatLine = {
+  modified?: boolean;
+  id?: string;
   label: string;
   value: ReactNode;
   unit?: string;
@@ -86,12 +88,25 @@ export function DerivedStats({ character }: { character: Character }) {
       lines: [
         {
           label: "Pancerz",
+          modified: derived.armorBonus.total !== 0,
           value: characterArmor(character),
           breakdown: explained.armor,
           hint: GAME_TOOLTIPS.pancerz,
         },
+        ...explained.blocks.map(({ id, name, breakdown }) => ({
+          id,
+          label:
+            explained.blocks.length === 1
+              ? "Blok"
+              : `Blok · ${name || "Tarcza"}`,
+          modified: derived.derivedStats.blockChance.bonus.total !== 0,
+          value: breakdown.result,
+          unit: "%",
+          breakdown,
+        })),
         {
           label: "Odporność na magię",
+          modified: derived.resistanceBonus.total !== 0,
           value:
             character.combatStats.resistance + derived.resistanceBonus.total,
           breakdown: explained.resistance,
@@ -189,7 +204,7 @@ export function DerivedStats({ character }: { character: Character }) {
             <dl className={s.lines}>
               {group.lines.map((line) => (
                 <Tooltip
-                  key={line.label}
+                  key={line.id ?? line.label}
                   content={
                     <FormulaBreakdown
                       segment={line.breakdown}
@@ -200,7 +215,7 @@ export function DerivedStats({ character }: { character: Character }) {
                   {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard */}
                   <div className={s.line} tabIndex={0}>
                     <dt>{line.label}</dt>
-                    <dd>
+                    <dd data-modified={line.modified || undefined}>
                       {line.value}
                       {line.unit ? <small>{line.unit}</small> : null}
                     </dd>

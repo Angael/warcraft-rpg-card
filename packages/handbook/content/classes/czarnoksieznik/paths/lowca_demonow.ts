@@ -1,4 +1,5 @@
 import type { PathFile } from "../../../../src/content.ts";
+import { bareChestGrants } from "../../../../src/gearGrants.ts";
 
 const data: PathFile = {
   path: {
@@ -185,6 +186,7 @@ const data: PathFile = {
           text: "jeśli nie nosisz elementu ekwipunku na tułowiu, otrzymujesz +0.5 Pancerza oraz 2+1/5 Poziomu do wszystkich Cech.",
           classPathId: "classPath:czarnoksieznik:lowca_demonow",
           level: 8,
+          grants: bareChestGrants(0.5),
         },
         {
           id: "pathOption:czarnoksieznik:lowca_demonow:8:lowca_czarnoksieznikow",

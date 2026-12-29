@@ -190,6 +190,7 @@ export interface AbilityModificationLine {
 }
 
 export interface DerivedAbilityView {
+  missingGear?: CharacterDerived["missingGear"][string];
   /** Effective name when a modification renames the ability. */
   rename?: string;
   /** The ability's prose when a transformation replaced it. */

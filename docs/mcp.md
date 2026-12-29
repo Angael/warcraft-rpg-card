@@ -59,6 +59,7 @@ asking for confirmation. Array positions in the diff start at zero.
   modifiers, skills, quests, stock and decisions. Give new items, companions,
   custom pools and notes distinct stable IDs. Include an ISO date in
   `notes[].createdAt`. Reorder gear by changing its order in the array.
+- Shields use `blockChance` for their base percentage. Mark held weapons and magical accessories with `inUse`, enchanted weapons with `enchanted` and `magical`. Use `weaponKind` and `twoHanded` for melee weapons and `armorKind` for armour.
 - Set `gear[].stowed` for unworn armor and `enabledBonuses` to the starting
   offsets of bonuses in the item text. Use `move_gear` with `ids` and `to`
   (companion ID or null) to move full stacks. To split a stack, supply the

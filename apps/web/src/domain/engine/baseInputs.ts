@@ -4,6 +4,7 @@
  */
 
 import { isWorn } from "@/domain/character/gear";
+import { gearFacts } from "@/domain/character/gearFacts";
 import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
@@ -64,6 +65,7 @@ export interface EngineInputs {
   talentIds: string[];
   /** Armour slots with something worn in them ("Głowa"). */
   wornArmorSlots?: string[];
+  gearFacts?: ReturnType<typeof gearFacts>;
   /** The player's counters and marks of the other quests (domain/quests). */
   quests?: QuestRecords;
   /** What quests count besides the derived sheet. */
@@ -133,6 +135,7 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
     // A v1 record has no item list; the migrator converts its armour last.
+    gearFacts: gearFacts(character.gear ?? []),
     wornArmorSlots: (character.gear ?? []).flatMap((item) =>
       isWorn(item) && item.slot ? [item.slot] : [],
     ),

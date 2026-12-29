@@ -89,6 +89,7 @@ export const moveGear = (
       ...rest,
       count: part,
       ...(target ? { carriedBy: target } : {}),
+      ...(target && item.inUse ? { inUse: undefined } : {}),
       // Packed armour is taken off, and comes back unworn.
       ...(target && item.type === "armor" ? { stowed: true } : {}),
     };

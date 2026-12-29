@@ -139,6 +139,7 @@ const data: SchoolFile = {
       text: "Zapewnia +1 odporności na magię.",
       circle: 1,
       activation: "pasywna",
+      grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
     },
     {
       id: "ability:ochrona:tarcza_swiatlosci",

@@ -28,6 +28,15 @@ export interface GearItem {
   enabledBonuses?: number[];
   /** Weapons: the damage roll, e.g. "1d6+1/20 STR". */
   damage?: string;
+  /** A non-armour item the player is using, as opposed to carrying it. */
+  inUse?: boolean;
+  magical?: boolean;
+  /** Enchanted specifically via Księga Zaklinania. */
+  enchanted?: boolean;
+  blockChance?: number;
+  weaponKind?: "staff" | "hammer" | "other";
+  twoHanded?: boolean;
+  armorKind?: "cloth" | "leather" | "light" | "plate";
   /** Armour only. */
   slot?: ArmorSlot;
   armorValue?: number;

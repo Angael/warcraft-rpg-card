@@ -3,7 +3,7 @@
  * Use in: GearRow (icon) and GearAdd (icon with the name of the guessed type).
  */
 import { type ArmorSlot, GEAR_TYPES, type GearType } from "@/types/schemas";
-import { Menu, MenuItem, PlainButton } from "@/ui";
+import { Menu, MenuDivider, MenuItem, PlainButton } from "@/ui";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import s from "./GearTypeMenu.module.css";
@@ -15,6 +15,7 @@ export function GearTypeMenu({
   onChange,
   withLabel = false,
   itemName,
+  extra,
 }: {
   type: GearType;
   /** Armour: the body part picks the icon. */
@@ -22,6 +23,7 @@ export function GearTypeMenu({
   onChange: (type: GearType) => void;
   withLabel?: boolean;
   itemName?: string;
+  extra?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const { label } = GEAR_TYPE_INFO[type];
@@ -48,6 +50,12 @@ export function GearTypeMenu({
         </PlainButton>
       }
     >
+      {extra ? (
+        <>
+          {extra}
+          <MenuDivider />
+        </>
+      ) : null}
       {GEAR_TYPES.map((option) => {
         const { label: name, icon: OptionIcon } = GEAR_TYPE_INFO[option];
         return (

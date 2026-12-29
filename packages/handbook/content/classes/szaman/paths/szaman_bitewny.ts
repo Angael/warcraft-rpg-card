@@ -180,6 +180,15 @@ const data: PathFile = {
           text: "kiedy korzystasz z tarczy, możesz użyć swojej reakcji, by zmniejszyć obrażenia od ataku, strzału lub pocisku wobec celu znajdującego się na przyległym polu o 1d6+2. Zwiększa szansę na „blok” tarczy o 1/15 SPT.",
           classPathId: "classPath:szaman:szaman_bitewny",
           level: 12,
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "blockChance",
+              amount: 0,
+              when: { gear: "shield" },
+              per: { of: "SPT", every: 15 },
+            },
+          ],
         },
       ],
     },

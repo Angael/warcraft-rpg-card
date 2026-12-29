@@ -66,6 +66,13 @@ const gear = obj({
   slot: z.enum(ARMOR_SLOTS).optional(),
   armorValue: z.number().optional(),
   stowed: flag.optional(),
+  inUse: flag.optional(),
+  magical: flag.optional(),
+  enchanted: flag.optional(),
+  twoHanded: flag.optional(),
+  weaponKind: z.enum(["staff", "hammer", "other"]).optional(),
+  armorKind: z.enum(["cloth", "leather", "light", "plate"]).optional(),
+  blockChance: z.number().int().min(0).max(100).optional(),
   carriedBy: id.optional(),
 });
 const traits = z.array(obj({ name: text, text }));

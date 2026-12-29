@@ -52,11 +52,12 @@ import { migrateV10ToV11 } from "./migrations/v10ToV11";
 import { migrateV11ToV12 } from "./migrations/v11ToV12";
 import { migrateV12ToV13 } from "./migrations/v12ToV13";
 import { migrateV13ToV14 } from "./migrations/v13ToV14";
+import { migrateV14ToV15 } from "./migrations/v14ToV15";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV14,
+  type SaveV15,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -462,7 +463,7 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV14;
+  save: SaveV15;
   character: Character;
   report: MigrationReportItem[];
 }
@@ -581,11 +582,13 @@ export const migrateV1 = (
   ).save;
   const v6 = migrateV5ToV6(v5, now).save;
   const character = characterFromSave(
-    migrateV13ToV14(
-      migrateV12ToV13(
-        migrateV11ToV12(
-          migrateV10ToV11(
-            migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+    migrateV14ToV15(
+      migrateV13ToV14(
+        migrateV12ToV13(
+          migrateV11ToV12(
+            migrateV10ToV11(
+              migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+            ),
           ),
         ),
       ),

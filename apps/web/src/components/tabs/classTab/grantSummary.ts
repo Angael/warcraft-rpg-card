@@ -73,11 +73,19 @@ const DERIVED_STAT_LABEL: Record<DerivedStat, string> = {
   chargeDamage: " do obrażeń Szarży",
   maxLoad: " j. Obciążenia",
   magicSkills: " UM",
+  resistance: " Odporności na Magię",
+  blockChance: " do bloku",
+  meleeHit: " do trafienia atakiem podstawowym",
+  meleeDamage: " obrażeń ataku podstawowego",
+  shotDamage: " obrażeń strzału podstawowego",
+  enchantedDamage: " obrażeń broni z zaklęciem z Księgi Zaklinania",
 };
 
 const SCALE_LABEL: Partial<Record<GrantScaleSource, string>> = {
   level: "poziomu",
   madness: "Szaleństwa",
+  magicalItems: "używanych przedmiotów magicznych",
+  clothPieces: "elementów pancerza z tkaniny",
   criticalChance: "szansy na trafienie krytyczne",
   movement: "zasięgu Ruchu",
 };
@@ -126,13 +134,25 @@ const abilityName = (abilityId: string) =>
 const schoolName = (schoolId: string) =>
   handbookSchool(schoolId)?.name ?? schoolId;
 
+const GEAR_LABEL: Record<NonNullable<GrantCondition["gear"]>, string> = {
+  shield: "z tarczą",
+  staff: "z kosturem",
+  hammer: "z młotem",
+  twoHandedMelee: "z bronią dwuręczną do walki wręcz",
+  bareChest: "bez pancerza na tułowiu",
+  noLightArmor: "bez lekkiego pancerza",
+  allMagical: "cały ekwipunek magiczny",
+  allCloth: "tylko tkanina",
+  allLeather: "tylko skóra",
+};
 const conditionSuffix = (when: GrantCondition | undefined): string => {
   const level = when?.level === undefined ? "" : ` (od ${when.level} poz.)`;
   const has =
     when?.has === undefined
       ? ""
       : ` (jeśli masz: ${handbookNameOf(when.has) ?? when.has})`;
-  return level + has;
+  const gear = when?.gear;
+  return level + has + (gear ? ` (${GEAR_LABEL[gear]})` : "");
 };
 
 const summarizeEffect = (

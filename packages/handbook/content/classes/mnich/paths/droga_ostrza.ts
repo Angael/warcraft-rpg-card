@@ -1,4 +1,5 @@
 import type { PathFile } from "../../../../src/content.ts";
+import { bareChestGrants } from "../../../../src/gearGrants.ts";
 
 const data: PathFile = {
   path: {
@@ -221,6 +222,7 @@ const data: PathFile = {
           text: "jeśli nie nosisz elementu ekwipunku na tułowiu, otrzymujesz +1 Pancerza oraz 2+1/5 Poziomu do wszystkich Cech. Kiedy zadajesz wrogowi obrażenia krytyczne, możesz przywrócić sojusznikowi w promieniu do 4j. od Ciebie 1d4 punktów Energii [maks. 1x na turę].",
           classPathId: "classPath:mnich:droga_ostrza",
           level: 11,
+          grants: bareChestGrants(1),
         },
         {
           id: "pathOption:mnich:droga_ostrza:11:szkolenie_w_pancerzach_lekkich",

@@ -37,6 +37,10 @@ import {
   FIELD_EXPERIENCE_ID,
   HERBALISM_QUESTS,
 } from "@/domain/alchemy/handbookAlchemy";
+import {
+  type MissingGearFact,
+  missingGearFacts,
+} from "@/domain/character/missingGearFacts";
 import { type QuestState, isQuest, questState } from "@/domain/quests/quests";
 import {
   calculateCharge,
@@ -218,6 +222,8 @@ export interface DerivedCharacter {
     runicPower?: DerivedPool;
   };
   armorBonus: Breakdown;
+  improvisedHit: Breakdown;
+  missingGear: Partial<Record<string, MissingGearFact>>;
   /** What grants and items change in Odwaga, Szarża's damage, Obciążenie, critical chance and UM. */
   derivedStats: Record<DerivedStat, DerivedStatModifiers>;
   resistanceBonus: Breakdown;
@@ -392,7 +398,14 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
   // A lost ability may itself grant bonuses. Resolve losses in source order
   // before following those grants, including any choices or nested abilities.
   const walk = (inactive: (id: string) => boolean) =>
-    walkGrants(entries, inputs.grantChoices, inputs.level, bought, inactive);
+    walkGrants(
+      entries,
+      inputs.grantChoices,
+      inputs.level,
+      bought,
+      inactive,
+      inputs.gearFacts?.conditions,
+    );
   const pending = (id: string) => isQuest(id) && !doneQuests.has(id);
   let walked = walk(pending);
   if (walked.grants.some(({ grant }) => grant.kind === "abilityLoss")) {
@@ -445,13 +458,15 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
     ...walked.reachedIds,
   ]);
   const plain: ScaleValues = (source, abilities) =>
-    source === "boughtAbilities" || source === "knownAbilities"
-      ? countAbilities(source, abilities)
-      : source === "level"
-        ? inputs.level
-        : source === "madness"
-          ? (inputs.madness ?? 0)
-          : undefined;
+    source === "magicalItems" || source === "clothPieces"
+      ? (inputs.gearFacts?.[source] ?? 0)
+      : source === "boughtAbilities" || source === "knownAbilities"
+        ? countAbilities(source, abilities)
+        : source === "level"
+          ? inputs.level
+          : source === "madness"
+            ? (inputs.madness ?? 0)
+            : undefined;
   const { ranks, increases } = collect(plain);
   const skills = deriveSkills({
     grants: withCustomSkillRanks(ranks, inputs.customSkillRanks ?? {}),
@@ -543,7 +558,7 @@ const deriveWith = (
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
-  const resistanceBonus = emptyBreakdown();
+  const improvisedHit = emptyBreakdown();
 
   const modifierPart = (modifier: EngineModifier) => ({
     sourceId: `modifier:${modifier.id}`,
@@ -702,6 +717,7 @@ const deriveWith = (
   const derivedStats = Object.fromEntries(
     DERIVED_STATS.map((stat) => [stat, { bonus: emptyBreakdown(), terms: [] }]),
   ) as unknown as Record<DerivedStat, DerivedStatModifiers>;
+  const resistanceBonus = derivedStats.resistance.bonus;
   const speed = emptyBreakdown();
   addParts(speed, stats.speed);
   const movementBonus = {
@@ -802,6 +818,15 @@ const deriveWith = (
 
   for (const { sourceId, grant } of stats.sheet) {
     const { stat, amount, per, useHigherOf } = grant;
+    // Improvised attacks are basic attacks, but do not use the held melee weapon.
+    const gear = grant.when?.gear;
+    if (
+      stat === "meleeHit" &&
+      gear !== "hammer" &&
+      gear !== "staff" &&
+      gear !== "twoHandedMelee"
+    )
+      addPart(improvisedHit, sourceId, amount);
     const target = derivedStats[stat];
     addPart(target.bonus, sourceId, amount);
     if (per)
@@ -944,6 +969,8 @@ const deriveWith = (
       ...classResources,
     },
     armorBonus,
+    improvisedHit,
+    missingGear: missingGearFacts(walked.reachedIds, inputs.gearFacts),
     derivedStats,
     resistanceBonus,
     points: Object.fromEntries(

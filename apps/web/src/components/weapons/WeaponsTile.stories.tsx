@@ -13,6 +13,29 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Dalinar: Story = {};
+export const Commando: Story = {
+  loaders: [
+    async () => {
+      const { character } = await loadDalinar();
+      character.classId = "class:lotr";
+      character.pathId = "classPath:lotr:komandos";
+      character.pathOptionIds = [
+        "pathOption:lotr:komandos:17:pelna_skutecznosc_w_walce_w_zwarciu",
+      ];
+      character.characteristics.INT.base = 35;
+      character.experience.level = 17;
+      character.gear = [
+        createGear({
+          name: "Szabla",
+          type: "melee",
+          inUse: true,
+          damage: "1d8+1/10 STR",
+        }),
+      ];
+      return { character };
+    },
+  ],
+};
 
 export const Relics: Story = {
   loaders: [
