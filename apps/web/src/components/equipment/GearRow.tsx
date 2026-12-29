@@ -5,6 +5,7 @@
  * Use in: InventoryTile.
  */
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
+import { BREWER_RULE, brewerRoll } from "@/domain/character/brewerStats";
 import {
   inferArmorSlot,
   inferGearType,
@@ -130,7 +131,12 @@ function noteMarks(
         ...range,
         tone: "accent",
         display: token.segment.result,
-        tooltip: <FormulaBreakdown segment={token.segment} />,
+        tooltip: (
+          <FormulaBreakdown
+            segment={token.segment}
+            note={brewerRoll(item, [token]) ? BREWER_RULE : undefined}
+          />
+        ),
       },
     ];
   });
@@ -174,6 +180,13 @@ export function GearRow({
     (text: string) => noteMarks(item, text, values),
     [item, values],
   );
+  const roll = values
+    ? brewerRoll(item, parseBackpackNotes(notes, values))
+    : null;
+  const writeRoll = () => {
+    notesField.current?.focus();
+    if (roll) notesField.current?.setSelectionRange(roll.start, roll.end);
+  };
   const showNotes = notes.trim() !== "" || notesOpen;
 
   const guess = inferGearType(item.name);
@@ -456,6 +469,19 @@ export function GearRow({
             marks={marks}
             onChange={(next, caret) => updateGear(id, { notes: next }, caret)}
           />
+        ) : null}
+        {roll ? (
+          <p className={s.brewer}>
+            Policzone z twojego {roll.characteristic}, a liczy się{" "}
+            {roll.characteristic} alchemika.{" "}
+            <PlainButton
+              className={s.write}
+              aria-label={`Wpisz wynik alchemika: ${name}`}
+              onClick={writeRoll}
+            >
+              Wpisz jego wynik
+            </PlainButton>
+          </p>
         ) : null}
       </div>
     </li>

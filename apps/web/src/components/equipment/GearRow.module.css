@@ -49,6 +49,18 @@
   color: var(--text-secondary);
   margin-bottom: 4px;
 }
+.brewer {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+.write {
+  color: var(--tone-accent);
+  font-weight: 600;
+}
+.write:hover {
+  text-decoration: underline;
+}
 .facts {
   display: flex;
   flex-wrap: wrap;
