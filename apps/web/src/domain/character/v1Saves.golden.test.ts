@@ -141,7 +141,7 @@ describe("v1 saves golden snapshot (#35)", () => {
         schemaVersion: SAVE_V6_VERSION,
       }).save;
       const sheet = { ...character, alchemy, equipment };
-      const priced = withHandbookAbilityIds(sheet);
+      const priced = { ...withHandbookAbilityIds(sheet), extraPu: [] };
       const engine = derive(migratedV1Inputs(priced).inputs);
       const derived = structuredClone({
         character: sheet,

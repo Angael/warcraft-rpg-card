@@ -11,7 +11,7 @@ import type { ResourceLimits } from "@wrpg/campaign";
 import { renewalIdsOf } from "./ownedEntries";
 import {
   SAVE_VERSION,
-  type SaveV13,
+  type SaveV14,
   characterFromSave,
   isSave,
   toSave,
@@ -67,7 +67,7 @@ export interface PersistedCharacterEnvelope {
     renewalIds?: string[];
     schemaVersion: typeof SAVE_VERSION;
   };
-  character: SaveV13;
+  character: SaveV14;
 }
 
 const stableStringify = (value: unknown): string => {

@@ -9,6 +9,7 @@ import {
   handbookAbility,
   purchasePrice,
 } from "@/domain/abilities/handbookAbilities";
+import { extraPuTotal } from "@/domain/character/extraPu";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { DerivedCharacter } from "@/domain/engine/derive";
 import {
@@ -345,7 +346,8 @@ export const calculatePuPools = (
   const generalTotal =
     calculateTotalPU(character.experience.level) +
     duplicateRefund.general +
-    grantedGeneralPU;
+    grantedGeneralPU +
+    extraPuTotal(character);
   const basicTotal = calculateTotalBasicPU(
     character.experience.level,
     derivedPoints.freeBasicPu.total + duplicateRefund.basic,
