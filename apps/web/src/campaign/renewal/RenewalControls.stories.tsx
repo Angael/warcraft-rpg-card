@@ -4,13 +4,13 @@ import {
   mockCampaign,
   mockRenewal,
 } from "../mockCampaign";
+import { RenewalControls } from "./RenewalControls";
 import { SoloControls } from "./SoloPanel";
-import { TurnReminders } from "./TurnReminders";
 
 const appetite = "ability:pandareni:wielki_apetyt";
 const meta = {
-  title: "Composites/Campaign/TurnReminders",
-  component: TurnReminders,
+  title: "Composites/Campaign/RenewalControls",
+  component: RenewalControls,
   args: {
     own: {
       sheet: mockRenewal(appetite),
@@ -18,24 +18,15 @@ const meta = {
         ...me,
         renewal: {
           answers: { [appetite]: true },
-          timers: [
-            { abilityId: "ability:cien:siec_mysli", turns: null, kind: "hold" },
-          ],
+          holds: [{ abilityId: "ability:cien:siec_mysli", turns: null }],
         },
       },
       state: mockCampaign(me.id).state,
       onSend: async () => true,
     },
-    options: [
-      { kind: "hold", turns: 3, abilityId: "ability:powietrze:furia_burzy" },
-      {
-        kind: "cooldown",
-        turns: 4,
-        abilityId: "ability:taureni_taureni_wysokogorscy:duch_eche_ro",
-      },
-    ],
+    options: [{ turns: 3, abilityId: "ability:powietrze:furia_burzy" }],
   },
-} satisfies Meta<typeof TurnReminders>;
+} satisfies Meta<typeof RenewalControls>;
 export default meta;
 export const InCombat: StoryObj<typeof meta> = {};
 
@@ -43,7 +34,7 @@ export const Solo: StoryObj<typeof meta> = {
   render: ({ own, options }) => (
     <>
       <SoloControls own={own} />
-      <TurnReminders own={own} options={options} />
+      <RenewalControls own={own} options={options} />
     </>
   ),
 };

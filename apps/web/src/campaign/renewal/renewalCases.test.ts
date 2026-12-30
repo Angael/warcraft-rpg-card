@@ -505,12 +505,12 @@ it("does not heal or ask for an inactive stance on a current sheet", () => {
   expect(fight.ask()).toBeUndefined();
 });
 
-it("offers only owned holds and uses the effective turn cooldown", async () => {
+it("offers only holds of owned abilities", async () => {
   const { ENERGY_HOLDS, parseAction, holdTurns } = await import(
     "@wrpg/campaign"
   );
   const { HANDBOOK_ENTRIES } = await import("@wrpg/handbook");
-  const { reminderOptions } = await import("./TurnReminders");
+  const { holdOptions } = await import("./RenewalControls");
   const { deriveCharacter } = await import("@/domain/engine/characterDerived");
   for (const [abilityId] of ENERGY_HOLDS) {
     const entry = HANDBOOK_ENTRIES.find((e) => e.id === abilityId);
@@ -520,35 +520,20 @@ it("offers only owned holds and uses the effective turn cooldown", async () => {
     );
     expect(
       parseAction({
-        type: "setTurnTimer",
+        type: "setEnergyHold",
         participantId: "a",
-        timer: { kind: "hold", abilityId, turns: holdTurns(abilityId) },
+        hold: { abilityId, turns: holdTurns(abilityId) },
       }),
     ).toBeTruthy();
   }
-  const abilities = [
-    "ability:powietrze:furia_burzy",
-    "ability:taureni_taureni_wysokogorscy:duch_eche_ro",
-  ];
-  const options = reminderOptions(
+  const abilities = ["ability:powietrze:furia_burzy"];
+  const options = holdOptions(
     deriveCharacter(characterOf({ class: "szaman", level: 10, abilities })),
   );
-  expect(options).toContainEqual({
-    abilityId: abilities[0],
-    kind: "hold",
-    turns: 3,
-  });
-  expect(options).toContainEqual({
-    abilityId: abilities[1],
-    kind: "cooldown",
-    turns: 4,
-  });
-  expect(options.some((t) => t.abilityId === "ability:cien:siec_mysli")).toBe(
-    false,
-  );
+  expect(options).toEqual([{ abilityId: abilities[0], turns: 3 }]);
 });
 
-it("uses the same turn limits, reminder expiry and hold rules at a one-person table", () => {
+it("uses the same turn limits, and hold rules at a one-person table", () => {
   const character = withResourceValues(
     characterOf({ class: "szaman", level: 5 }),
     { energy: 0 },
@@ -557,12 +542,11 @@ it("uses the same turn limits, reminder expiry and hold rules at a one-person ta
   const participantId = game.state.combat?.activeId;
   if (!participantId) throw Error("no solo participant");
   const abilityId = "ability:powietrze:furia_burzy";
-  for (const kind of ["hold", "cooldown"] as const)
-    game = soloStep(game.state, game.character, {
-      type: "setTurnTimer",
-      participantId,
-      timer: { kind, abilityId, turns: 3 },
-    });
+  game = soloStep(game.state, game.character, {
+    type: "setEnergyHold",
+    participantId,
+    hold: { abilityId, turns: 3 },
+  });
   const before = game.character.resources.energy?.current;
   for (let round = 1; round <= 3; round++) {
     const end = { type: "endTurn" as const, round, activeId: participantId };
@@ -570,7 +554,7 @@ it("uses the same turn limits, reminder expiry and hold rules at a one-person ta
     expect(soloStep(game.state, game.character, end)).toEqual(game);
     expect(game.character.resources.energy?.current).toBe(before);
   }
-  expect(game.state.participants[0]?.renewal?.ready).toEqual([abilityId]);
+  expect(game.state.participants[0]?.renewal?.holds).toBeUndefined();
   game = soloStep(game.state, game.character, {
     type: "endTurn",
     round: 4,
@@ -579,6 +563,6 @@ it("uses the same turn limits, reminder expiry and hold rules at a one-person ta
   expect(game.character.resources.energy?.current).toBe((before ?? 0) + 1);
   expect(
     soloStep(game.state, game.character, { type: "endCombat" }).state
-      .participants[0]?.renewal?.timers,
+      .participants[0]?.renewal,
   ).toBeUndefined();
 });

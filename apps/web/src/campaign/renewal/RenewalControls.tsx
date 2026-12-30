@@ -1,12 +1,11 @@
-/** The owner's fight reminders by the resource bars. Only the shared turn rules advance them. */
+/** By the resource bars: what stops natural Energia now, and the day's answers to correct. Only the shared turn rules count the turns. */
 import type { CharacterDerived } from "@/domain/engine/characterDerived";
 import { useSubmit } from "@/lib/useSubmit";
 import { Button, Group, Popover, Select, Stack, Text } from "@/ui";
 import {
   ENERGY_HOLDS,
-  MAX_TURNS,
+  type EnergyHold,
   RENEWAL_RULES,
-  type TurnTimer,
   holdTurns,
 } from "@wrpg/campaign";
 import { ABILITY_TEXT_INDEX } from "@wrpg/handbook";
@@ -17,53 +16,34 @@ import { RenewalQuestionView } from "./RenewalQuestion";
 import { questionText } from "./ownRenewal";
 import type { OwnRenewal } from "./useOwnRenewal";
 
-export function reminderOptions(derived: CharacterDerived) {
-  const options: TurnTimer[] = [];
-  for (const a of Object.values(derived.abilities)) {
-    const abilityId = a.handbookId;
-    if (a.lost?.length || !abilityId.startsWith("ability:")) continue;
-    const hold = ENERGY_HOLDS.get(abilityId);
-    if (hold)
-      options.push({
-        abilityId,
-        kind: "hold",
-        turns: holdTurns(abilityId),
-      });
-    const cd = a.mechanics?.cooldown;
-    if (
-      cd?.unit === "turn" &&
-      Number.isInteger(cd.every) &&
-      cd.every > 0 &&
-      cd.every <= MAX_TURNS
-    )
-      options.push({ abilityId, kind: "cooldown", turns: cd.every });
-  }
-  return options;
-}
-const keyOf = (t: TurnTimer) => `${t.kind}/${t.abilityId}`;
-const duration = (t: TurnTimer) =>
-  t.turns === null ? "do wyłączenia" : turnsLabel(t.turns);
+export const holdOptions = (derived: CharacterDerived): EnergyHold[] =>
+  Object.values(derived.abilities).flatMap(({ handbookId, lost }) =>
+    ENERGY_HOLDS.has(handbookId) && !lost?.length
+      ? [{ abilityId: handbookId, turns: holdTurns(handbookId) }]
+      : [],
+  );
+
+const duration = ({ turns }: EnergyHold) =>
+  turns === null ? "do wyłączenia" : turnsLabel(turns);
 const name = (id: string) =>
   ABILITY_TEXT_INDEX.abilities[id]?.name ?? "Zdolność";
-const hint = (t: TurnTimer) =>
-  t.kind === "cooldown"
-    ? "Licznik przypomni o odnowieniu. Koszt rozliczasz na pasku."
-    : ENERGY_HOLDS.get(t.abilityId) === "casting"
-      ? "Wstrzymaj bazową Energię tylko podczas rzucania. Wyłącz po zakończeniu."
-      : t.turns
-        ? "Pomiń bazową Energię na początku trzech kolejnych tur."
-        : "Wstrzymaj bazową Energię, dopóki utrzymujesz efekt. Wyłącz, gdy przestanie działać.";
+const hint = ({ abilityId, turns }: EnergyHold) =>
+  ENERGY_HOLDS.get(abilityId) === "casting"
+    ? "Wstrzymaj bazową Energię tylko podczas rzucania. Wyłącz po zakończeniu."
+    : turns
+      ? "Pomiń bazową Energię na początku trzech kolejnych tur."
+      : "Wstrzymaj bazową Energię, dopóki utrzymujesz efekt. Wyłącz, gdy przestanie działać.";
 
-export function TurnReminders({
+export function RenewalControls({
   own,
   options,
-}: { own: OwnRenewal; options: TurnTimer[] }) {
+}: { own: OwnRenewal; options: EnergyHold[] }) {
   const { sheet, participant, state, onSend } = own;
   const [selected, select] = useState("");
   const [editing, edit] = useState("");
   const { sending, error, submit, reset } = useSubmit();
   if (!participant) return null;
-  const { timers = [], ready = [], answers = {} } = participant.renewal ?? {};
+  const { holds = [], answers = {} } = participant.renewal ?? {};
   const daily = RENEWAL_RULES.filter(
     (r) =>
       r.use === "day" &&
@@ -72,15 +52,18 @@ export function TurnReminders({
   );
   const available =
     state?.combat && participant.inCombat
-      ? options.filter((t) => !timers.some((a) => keyOf(a) === keyOf(t)))
+      ? options.filter(
+          ({ abilityId }) => !holds.some((it) => it.abilityId === abilityId),
+        )
       : [];
-  if (!daily.length && !timers.length && !available.length) return null;
-  const current = available.find((t) => keyOf(t) === selected) ?? available[0];
-  const change = (timer: TurnTimer) =>
+  if (!daily.length && !holds.length && !available.length) return null;
+  const current =
+    available.find((t) => t.abilityId === selected) ?? available[0];
+  const change = (hold: EnergyHold) =>
     void submit(
       () =>
-        onSend({ type: "setTurnTimer", participantId: participant.id, timer }),
-      "Nie udało się zmienić licznika.",
+        onSend({ type: "setEnergyHold", participantId: participant.id, hold }),
+      "Nie udało się zmienić odnowy.",
     );
   const rule = daily.find((r) => r.id === editing);
   return (
@@ -88,28 +71,27 @@ export function TurnReminders({
       <Popover
         placement="right-start"
         width={340}
-        title="Odnowa i przypomnienia"
+        title="Odnowa"
         trigger={
           <Button
             size="compact-xs"
             variant="subtle"
             leftSection={<Bell size={13} />}
           >
-            Odnowa{timers.length ? ` · ${timers.length}` : ""}
+            Odnowa{holds.length ? ` · ${holds.length}` : ""}
           </Button>
         }
       >
         {(close) => (
           <Stack gap="sm">
-            {timers.map((t) => (
-              <Group key={keyOf(t)} justify="space-between">
+            {holds.map((t) => (
+              <Group key={t.abilityId} justify="space-between">
                 <Stack gap={2}>
                   <Text size="sm" weight="bold">
                     {name(t.abilityId)}
                   </Text>
                   <Text size="xs" color="muted">
-                    {t.kind === "hold" ? "Bez bazowej Energii" : "Odnowienie"} ·{" "}
-                    {duration(t)}
+                    Bez bazowej Energii · {duration(t)}
                   </Text>
                 </Stack>
                 <Button
@@ -126,24 +108,18 @@ export function TurnReminders({
               <>
                 <Select
                   label="Zdolność"
-                  value={keyOf(current)}
+                  value={current.abilityId}
                   onChange={select}
                   options={available.map((t) => ({
-                    value: keyOf(t),
+                    value: t.abilityId,
                     label: `${name(t.abilityId)} · ${duration(t)}`,
-                    group:
-                      t.kind === "hold"
-                        ? "Wstrzymanie odnowy"
-                        : "Przypomnienia",
                   }))}
                 />
                 <Text size="xs" color="muted">
-                  {hint(current)} Liczniki znikają po walce.
+                  {hint(current)} Blokada znika po walce.
                 </Text>
                 <Button disabled={sending} onClick={() => change(current)}>
-                  {current.kind === "hold"
-                    ? "Wstrzymaj odnowę Energii"
-                    : "Włącz przypomnienie"}
+                  Wstrzymaj odnowę Energii
                 </Button>
               </>
             ) : null}
@@ -181,11 +157,6 @@ export function TurnReminders({
           </Stack>
         )}
       </Popover>
-      {ready.map((id) => (
-        <Text key={id} size="xs" color="info">
-          Odnowiono · {name(id)}
-        </Text>
-      ))}
       {rule ? (
         <RenewalQuestionView
           text={questionText(rule, sheet, participant)}
