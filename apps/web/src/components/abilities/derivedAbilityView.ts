@@ -206,6 +206,8 @@ export interface DerivedAbilityView {
   closedCircle?: string;
   /** Book-wide chance bonuses for the card's "Szansa:" line, labelled by source. */
   chanceBonuses: ChanceBonus[];
+  /** A stance or another temporary bonus changes the chance now. */
+  chanceChanged?: boolean;
 }
 
 /** The chance bonuses an ability would have once bought, so its price tag shows the chance the player will get. */

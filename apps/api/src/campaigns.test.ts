@@ -778,10 +778,9 @@ test("the owner can pause only natural energy for three turn starts without payi
     ).character.resources.energy;
   await gm.act(id, { type: "startCombat" });
   const action = {
-    type: "setTurnTimer",
+    type: "setEnergyHold",
     participantId: sali,
-    timer: {
-      kind: "hold",
+    hold: {
       abilityId: "ability:powietrze:furia_burzy",
       turns: 3,
     },

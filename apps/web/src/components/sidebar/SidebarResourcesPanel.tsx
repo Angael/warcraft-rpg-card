@@ -1,13 +1,13 @@
 import { AlreadyAdded, useAlreadyAdded } from "@/campaign/renewal/AlreadyAdded";
 import {
+  RenewalControls,
+  holdOptions,
+} from "@/campaign/renewal/RenewalControls";
+import {
   RenewalDelta,
   renewalPoolProps,
 } from "@/campaign/renewal/RenewalMarks";
 import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
-import {
-  TurnReminders,
-  reminderOptions,
-} from "@/campaign/renewal/TurnReminders";
 import { passTimeOnSheet } from "@/campaign/renewal/localTime";
 import type { Pool } from "@/campaign/renewal/renewal";
 import { useOwnRenewal } from "@/campaign/renewal/useOwnRenewal";
@@ -313,7 +313,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           </Button>
         </Group>
         {participant ? (
-          <TurnReminders own={own} options={reminderOptions(derived)} />
+          <RenewalControls own={own} options={holdOptions(derived)} />
         ) : null}
 
         {hasHealth({ health }) ? (

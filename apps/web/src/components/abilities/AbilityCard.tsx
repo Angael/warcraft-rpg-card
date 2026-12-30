@@ -87,7 +87,7 @@ function StanceToggle({ id }: { id: string }) {
       aria-pressed={active}
       onClick={() => setStance(active ? undefined : id)}
     >
-      {active ? "Aktywny · zakończ stan" : "Po rzuceniu włącz stan"}
+      {active ? "Zakończ stan" : "Aktywuj"}
     </Button>
   );
 }
@@ -137,10 +137,13 @@ const resolvePlain = (value: string, values: FormulaValues | null) => {
 function SpellChance({
   stat,
   chanceBonuses,
+  changed,
   values,
 }: {
   stat?: AbilityTextStat;
   chanceBonuses?: readonly ChanceBonus[];
+  /** A temporary bonus counts in it now. */
+  changed?: boolean;
   values: FormulaValues | null;
 }) {
   if (!stat) return <span className={s.noRoll}>bez rzutu</span>;
@@ -163,7 +166,7 @@ function SpellChance({
       <span
         className={cx(
           s.chance,
-          !!chanceBonuses?.length && s.modified,
+          changed && s.modified,
           !isNumber && s.chanceText,
         )}
       >
@@ -571,6 +574,7 @@ export function AbilityCard({
         <SpellChance
           stat={stats.chance}
           chanceBonuses={derived?.chanceBonuses}
+          changed={derived?.chanceChanged}
           values={values}
         />
         <SideFacts side={stats.side} values={values} />

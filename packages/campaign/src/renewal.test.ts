@@ -377,18 +377,9 @@ test("holds suppress only natural energy, overlap and expire once per own turn",
   const first = turnStartStep(
     {
       renewal: {
-        timers: [
-          {
-            kind: "hold",
-            abilityId: "ability:powietrze:furia_burzy",
-            turns: 3,
-          },
-          { kind: "hold", abilityId: "ability:cien:siec_mysli", turns: 1 },
-          {
-            kind: "cooldown",
-            abilityId: "ability:orez:heroiczny_cios",
-            turns: 2,
-          },
+        holds: [
+          { abilityId: "ability:powietrze:furia_burzy", turns: 3 },
+          { abilityId: "ability:cien:siec_mysli", turns: 1 },
         ],
       },
     },
@@ -399,10 +390,8 @@ test("holds suppress only natural energy, overlap and expire once per own turn",
   assert.deepEqual(openQuestions(first, priest), []);
   assert.deepEqual(turnStartStep(first, priest, 1).renewal, first.renewal);
   const second = turnStartStep(first, priest, 2);
-  assert.deepEqual(second.renewal.ready, ["ability:orez:heroiczny_cios"]);
   const third = turnStartStep(second, priest, 3);
-  assert.equal(third.renewal.ready, undefined);
-  assert.equal(third.renewal.timers, undefined);
+  assert.equal(third.renewal.holds, undefined);
   assert.deepEqual(openQuestions(third, priest), []);
   assert.equal(
     openQuestions(turnStartStep(third, priest, 4), priest)[0]?.id,

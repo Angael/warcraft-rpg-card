@@ -157,25 +157,24 @@ describe("a point added by hand in the player's own turn", () => {
 it("reopens the daily question and sends the corrected answer from the resource bar", async () => {
   const user = userEvent.setup();
   const onSend = vi.fn(async () => true);
-  const { TurnReminders } = await import("./TurnReminders");
+  const { RenewalControls } = await import("./RenewalControls");
   const participant = { ...ME, renewal: { answers: { [APPETITE]: true } } };
-  const timer = {
-    kind: "hold" as const,
+  const hold = {
     abilityId: "ability:powietrze:furia_burzy",
     turns: 3,
   };
   render(
-    <TurnReminders
+    <RenewalControls
       own={{ participant, sheet: mockRenewal(APPETITE), state, onSend }}
-      options={[timer]}
+      options={[hold]}
     />,
   );
   await user.click(screen.getByRole("button", { name: "Odnowa" }));
   await user.click(await screen.findByText("Wstrzymaj odnowę Energii"));
   expect(onSend).toHaveBeenCalledWith({
-    type: "setTurnTimer",
+    type: "setEnergyHold",
     participantId: ME.id,
-    timer,
+    hold,
   });
   await user.click(screen.getByText("Zmień odpowiedź"));
   await user.click(

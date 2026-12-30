@@ -40,6 +40,8 @@ const isFreeFromOpenBook = (
 export const buildAbilityItems = (
   abilities: readonly Ability[],
   derived: CharacterDerived,
+  /** The sheet without temporary bonuses (deriveLasting), to mark the chances they change. */
+  lasting: CharacterDerived = derived,
 ): AbilityListItem[] => {
   const shown = new Set<DerivedAbility>();
   const usedKeys = new Set<string>();
@@ -61,6 +63,9 @@ export const buildAbilityItems = (
       abilityMentions(derived, ability.handbookId),
     ),
     missingGear: derived.missingGear[ability.handbookId],
+    chanceChanged:
+      ability.chanceBonus.total !==
+      lasting.abilities[ability.handbookId]?.chanceBonus.total,
   });
 
   const questOf = (id: string | undefined) => {

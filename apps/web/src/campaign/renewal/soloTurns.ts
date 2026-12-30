@@ -27,7 +27,7 @@ export type SoloAction = Extract<
       | "startCombat"
       | "endCombat"
       | "endTurn"
-      | "setTurnTimer"
+      | "setEnergyHold"
       | "answerRenewal";
   }
 >;
@@ -63,7 +63,7 @@ export function sendSolo(before: CampaignState, action: CampaignAction) {
     action.type !== "startCombat" &&
     action.type !== "endCombat" &&
     action.type !== "endTurn" &&
-    action.type !== "setTurnTimer" &&
+    action.type !== "setEnergyHold" &&
     action.type !== "answerRenewal"
   )
     return false;
