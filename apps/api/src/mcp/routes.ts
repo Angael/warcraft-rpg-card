@@ -52,6 +52,7 @@ export function addMcp(
         versions: db
           .listCharacterVersions(u.id, slug)
           .map((v) => ({ id: digest(v.data), date: v.replaced_at })),
+        adminEdits: keys.adminEdits(u.id, slug),
       })),
     });
   });

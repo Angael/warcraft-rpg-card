@@ -297,10 +297,54 @@ export function edit(old: Character, fields: unknown) {
   return c;
 }
 
-interface Difference {
+export interface Difference {
   field: string;
   before: unknown;
   after: unknown;
+  /** Name of the list entry the change is in, e.g. the item's. */
+  item?: string;
+}
+type Entry = { id: string; name?: unknown };
+/** A list of entries with distinct IDs, such as gear. */
+function isEntryList(value: unknown): value is Entry[] {
+  return (
+    Array.isArray(value) &&
+    value.every((v) => typeof v?.id === "string") &&
+    new Set(value.map((v) => v.id)).size === value.length
+  );
+}
+/** Matches entries by ID, so removing one does not report every later entry as changed. */
+function entryDifferences(
+  before: Entry[],
+  after: Entry[],
+  field: string,
+): Difference[] {
+  const compare = (a: Entry | undefined, b: Entry | undefined, i: number) => {
+    const name = (a ?? b)?.name;
+    return differences(a, b, `${field}.${i}`).map((d) =>
+      typeof name === "string" ? { item: name, ...d } : d,
+    );
+  };
+  const has = (list: Entry[], { id }: Entry) => list.some((e) => e.id === id);
+  const order = (list: Entry[], other: Entry[]) =>
+    list.filter((e) => has(other, e)).map(({ id }) => id);
+  const result = [
+    ...before.flatMap((entry, i) =>
+      compare(
+        entry,
+        after.find(({ id }) => id === entry.id),
+        i,
+      ),
+    ),
+    ...after.flatMap((entry, i) =>
+      has(before, entry) ? [] : compare(undefined, entry, i),
+    ),
+  ];
+  const was = order(before, after);
+  const is = order(after, before);
+  if (was.some((id, i) => id !== is[i]))
+    result.push({ field: `${field}.order`, before: was, after: is });
+  return result;
 }
 export function differences(
   before: unknown,
@@ -308,6 +352,8 @@ export function differences(
   field = "",
 ): Difference[] {
   if (Object.is(before, after)) return [];
+  if (isEntryList(before) && isEntryList(after))
+    return entryDifferences(before, after, field);
   if (
     before &&
     after &&

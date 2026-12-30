@@ -14,6 +14,7 @@ import {
 import { History } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { type AdminEdit, AdminEditLog } from "./AdminEditLog";
 import s from "./IntegrationsPage.module.css";
 
 const modes = [
@@ -29,6 +30,7 @@ type Settings = {
     mode: string;
     revision: string;
     versions: { id: string; date: number }[];
+    adminEdits: AdminEdit[];
   }[];
 };
 const date = (n: number) => new Date(n).toLocaleString("pl-PL");
@@ -121,7 +123,9 @@ export function Integrations({
             <Text size="sm" color="secondary">
               Twoje postacie są domyślnie tylko do odczytu. Agent może edytować
               utworzone przez siebie karty i kopie. Wybierz „Odczyt”, żeby
-              zablokować edycję.
+              zablokować edycję. Administrator może wyjątkowo zmienić także
+              postać tylko do odczytu. Zobaczysz wtedy przy niej, co i dlaczego
+              zmienił.
             </Text>
             {!data.characters.length && <Text>Brak postaci w chmurze.</Text>}
             {data.characters.map((c) => (
@@ -138,6 +142,7 @@ export function Integrations({
                     }
                   />
                 </Group>
+                <AdminEditLog edits={c.adminEdits} />
                 {c.versions.length > 0 && (
                   <Group>
                     <Button
@@ -161,7 +166,9 @@ export function Integrations({
                         { value: "", label: "Wybierz datę" },
                         ...c.versions.map((v) => ({
                           value: v.id,
-                          label: date(v.date),
+                          label: c.adminEdits.some(({ at }) => at === v.date)
+                            ? `${date(v.date)}, przed zmianą administratora`
+                            : date(v.date),
                         })),
                       ]}
                       onChange={setVersion}

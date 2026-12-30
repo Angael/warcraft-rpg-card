@@ -56,6 +56,7 @@ For **Google sign-in and cloud saves**, install Bun, copy `apps/api/.env.example
 ## MCP and Markdown
 
 The optional MCP key grants access to all cloud characters across accounts,
-including their notes and backstories. Existing characters start read-only. See [setup and
+including their notes and backstories. Existing characters start read-only. A
+separate, logged admin override can still change them. See [setup and
 permissions](docs/mcp.md). Public wiki pages have Markdown alternatives at
 `/wiki.md`, `/wiki/klasy.md` and `/wiki/wpis/class%3Awojownik.md`.

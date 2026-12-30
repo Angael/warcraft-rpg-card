@@ -243,7 +243,6 @@ export function GamesRoster() {
           onCreate={handleNew}
           onImport={characterImport.pick}
           busy={isBusy}
-          isAdmin={user?.isAdmin}
           newCampaign={
             cloudEnabled
               ? {
