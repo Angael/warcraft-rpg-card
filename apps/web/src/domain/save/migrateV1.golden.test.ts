@@ -384,19 +384,21 @@ describe("v1 migration of the real saves (#35)", () => {
         MIGRATED_AT,
       ).save;
       const expected = withoutDerived(
-        migrateV15ToV16(migrateV14ToV15(
-          migrateV13ToV14(
-            migrateV12ToV13(
-              migrateV11ToV12(
-                migrateV10ToV11(
-                  migrateV8ToV10(
-                    migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save),
+        migrateV15ToV16(
+          migrateV14ToV15(
+            migrateV13ToV14(
+              migrateV12ToV13(
+                migrateV11ToV12(
+                  migrateV10ToV11(
+                    migrateV8ToV10(
+                      migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save),
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        )),
+        ),
       );
       expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual(
         expected,

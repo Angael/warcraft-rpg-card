@@ -47,17 +47,19 @@ const now = "2026-01-01T00:00:00.000Z";
 if (!isSaveV4(dalinarV4)) throw new Error("Expected a v4 Dalinar fixture");
 const v5 = migrateV4ToV5(dalinarV4, now).save;
 const v6 = migrateV5ToV6(v5, now).save;
-const golden = migrateV15ToV16(migrateV14ToV15(
-  migrateV13ToV14(
-    migrateV12ToV13(
-      migrateV11ToV12(
-        migrateV10ToV11(
-          migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+const golden = migrateV15ToV16(
+  migrateV14ToV15(
+    migrateV13ToV14(
+      migrateV12ToV13(
+        migrateV11ToV12(
+          migrateV10ToV11(
+            migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+          ),
         ),
       ),
     ),
   ),
-));
+);
 
 it("writes derived resource maxima to the envelope metadata", () => {
   const character = characterFromSave(golden);

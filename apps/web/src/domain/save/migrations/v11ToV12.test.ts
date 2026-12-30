@@ -59,9 +59,9 @@ function v11({
 
 function upgrade(save: SaveV11) {
   const before = structuredClone(save);
-  const next = migrateV15ToV16(migrateV14ToV15(
-    migrateV13ToV14(migrateV12ToV13(migrateV11ToV12(save))),
-  ));
+  const next = migrateV15ToV16(
+    migrateV14ToV15(migrateV13ToV14(migrateV12ToV13(migrateV11ToV12(save)))),
+  );
   expect(save).toEqual(before);
   expect(next.modifiers.some((m) => m.source === "equipment")).toBe(false);
   const character = characterFromSave(next);
