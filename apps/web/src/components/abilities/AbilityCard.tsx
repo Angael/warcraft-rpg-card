@@ -11,6 +11,7 @@ import { AbilityModifications } from "@/components/abilities/AbilityModification
 import { AbilityNote } from "@/components/abilities/AbilityNote";
 import {
   AbilityProse,
+  ActionRow,
   placeActions,
 } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
@@ -44,7 +45,7 @@ import {
   repeatsName,
 } from "@/components/abilities/abilityText";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
-import { UseButton } from "@/components/abilities/use/UseButton";
+import { UseButton, stockOf } from "@/components/abilities/use/UseButton";
 import type { UseTable } from "@/components/abilities/use/useTable";
 import {
   FormulaBreakdown,
@@ -65,7 +66,7 @@ import {
 import { lessMotion } from "@/lib/lessMotion";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, IconButton, Tooltip, cx } from "@/ui";
+import { IconButton, Tooltip, cx } from "@/ui";
 import {
   Crosshair,
   Edit3,
@@ -79,6 +80,7 @@ import {
   Trash2,
 } from "lucide-react";
 import {
+  Fragment,
   type ReactNode,
   useCallback,
   useEffect,
@@ -486,8 +488,7 @@ export function AbilityCard({
         <Trash2 size={15} />
       </IconButton>,
     );
-  // In the strip's empty corner; by the name when there is no strip. The header's right side belongs to
-  // what is done with the ability, and a star by the name would wrap it on phones.
+  // With the stats there is room for the card's own actions; beside the name they would wrap it.
   const isStrip = isSpell && (isBattle || isPhone);
   const star = noteEditable ? (
     <IconButton
@@ -528,16 +529,23 @@ export function AbilityCard({
     ? uses.map((own) => ({
         at: own.at ?? "",
         button: <UseButton key={own.key} use={own} table={table} />,
+        stock: stockOf(own, table),
       }))
     : [];
-  const use = buttons.filter(({ at }) => !at).map(({ button }) => button);
+  const named = buttons.filter(({ at }) => !at);
   const useActions = buttons.filter(({ at }) => at);
   const placed = new Set([...placeActions(prose, useActions).values()].flat());
 
   const body = (
     <>
       <header className={s.head}>
-        <div className={s.titleBlock}>
+        {(actions.length && !isSpell) || named.length ? (
+          <div className={s.headEnd}>
+            {isSpell ? null : actions}
+            {named.map(({ button }) => button)}
+          </div>
+        ) : null}
+        <div>
           <div className={s.nameRow}>
             <h4 className={s.name}>
               {isSpell ? null : (
@@ -566,18 +574,16 @@ export function AbilityCard({
               entryId={ability.abilityId}
               lead=" · "
             />
+            {named.map(({ stock }, i) =>
+              stock ? (
+                <Fragment key={i}>
+                  {" · "}
+                  {stock}
+                </Fragment>
+              ) : null,
+            )}
           </span>
         </div>
-        {actions.length || use.length ? (
-          <Group gap="xs" wrap="nowrap">
-            {actions.length ? (
-              <Group gap={2} wrap="nowrap">
-                {actions}
-              </Group>
-            ) : null}
-            {use}
-          </Group>
-        ) : null}
       </header>
       {derived?.lostBy ? <LostNotice sources={derived.lostBy} /> : null}
       {derived?.closedCircle ? (
@@ -600,11 +606,10 @@ export function AbilityCard({
 
       {useActions
         .filter((action) => !placed.has(action))
-        .map(({ at, button }) => (
-          <div key={at} className={s.looseAction}>
-            <strong>{at}</strong>
-            {button}
-          </div>
+        .map((action) => (
+          <ActionRow key={action.at} actions={[action]}>
+            <strong>{action.at}</strong>
+          </ActionRow>
         ))}
 
       {ability.quest ? (
@@ -659,7 +664,7 @@ export function AbilityCard({
       className={cx(s.card, isBattle && s.battle)}
       data-layout={isStrip ? "strip" : "side"}
     >
-      <aside className={s.side}>
+      <aside className={s.side} lang="pl">
         <SpellChance
           stat={stats.chance}
           chanceBonuses={derived?.chanceBonuses}
@@ -667,7 +672,15 @@ export function AbilityCard({
           values={values}
         />
         <SideFacts side={stats.side} values={values} />
-        {isStrip && star ? <div className={s.corner}>{star}</div> : null}
+        {(isStrip && star) || actions.length ? (
+          <div
+            className={s.corner}
+            data-count={actions.length + (isStrip && star ? 1 : 0)}
+          >
+            {isStrip ? star : null}
+            {actions}
+          </div>
+        ) : null}
       </aside>
       <div className={s.main}>{body}</div>
     </article>

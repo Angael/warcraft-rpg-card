@@ -33,19 +33,40 @@
   font-weight: 600;
 }
 
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
 /* The button stands at the card's edge, in one line with those of the other cards. */
-.withAction {
+.actionRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
-.list > li:has(.withAction) + li:has(.withAction) {
-  margin-top: 0.3em;
+.actionRow .heading {
+  margin: 0;
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.actionRow .actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Under a paragraph or a list item: each button with what is left for it. */
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 16px;
+  margin: 6px 0 4px;
+}
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
 }

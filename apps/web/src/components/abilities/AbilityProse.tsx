@@ -24,6 +24,8 @@ import { parseProse } from "./proseBlocks";
 export interface ProseAction {
   at: string;
   button: ReactNode;
+  /** What is left of the things it takes. */
+  stock?: ReactNode;
 }
 
 /** The block of the text each action belongs to. An action whose words a path has replaced is left out. */
@@ -53,6 +55,28 @@ export const placeActions = <A extends { at: string }>(
   }
   return placed;
 };
+
+/** The name of an action, what is left for it under the name, and its button at the end of the row. */
+export function ActionRow({
+  actions,
+  children,
+}: { actions: readonly ProseAction[]; children: ReactNode }) {
+  return (
+    <div className={s.actionRow}>
+      <div className={s.about}>
+        {children}
+        {actions.map(({ at, stock }) => (
+          <Fragment key={at}>{stock}</Fragment>
+        ))}
+      </div>
+      <div className={s.actions}>
+        {actions.map(({ at, button }) => (
+          <Fragment key={at}>{button}</Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 interface AbilityProseProps {
   text: string;
@@ -85,29 +109,39 @@ export function AbilityProse({
     />
   ));
   const placed = placeActions(text, actions);
+  /** Long words keep the whole width: their buttons stand under them. */
   const withAction = (block: string, content: ReactNode) => {
     const here = placed.get(block);
     return here ? (
-      <div className={s.withAction}>
-        <div>{content}</div>
-        <div className={s.actions}>
-          {here.map(({ at, button }) => (
-            <Fragment key={at}>{button}</Fragment>
+      <>
+        {content}
+        <div className={s.under}>
+          {here.map(({ at, button, stock }) => (
+            <div key={at} className={s.action}>
+              {stock}
+              {button}
+            </div>
           ))}
         </div>
-      </div>
+      </>
     ) : (
       content
     );
   };
   const blocks = (value: string) =>
     parseProse(value).map((block, i) => {
-      if (block.kind === "heading")
-        return (
+      if (block.kind === "heading") {
+        const here = placed.get(block.text);
+        return here ? (
+          <ActionRow key={i} actions={here}>
+            <h5 className={s.heading}>{block.text}</h5>
+          </ActionRow>
+        ) : (
           <h5 key={i} className={s.heading}>
-            {withAction(block.text, block.text)}
+            {block.text}
           </h5>
         );
+      }
       if (block.kind === "paragraph")
         return placed.has(block.text) ? (
           <div key={i} className={s.paragraph}>

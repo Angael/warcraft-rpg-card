@@ -333,55 +333,60 @@ function Callings({
   });
 }
 
-/** How much of what the action takes is in the backpack, or how many hits are left of what it put on. */
-const stockOf = (use: OwnUse, hits: number | undefined, table: UseTable) => {
+/**
+ * How much of what the action takes is in the backpack, or how many hits are left of what it put on. It stands with the
+ * words about the action, not at the button: the button keeps its place and size. Null when there is nothing to count.
+ */
+export const stockOf = (use: OwnUse, table: UseTable) => {
+  const { character, now } = table;
+  const record = character.uses?.[use.key];
+  const isOn =
+    statusOf(use, record, now, character.activeStanceId).kind === "on";
+  const hits = isOn ? record?.on?.hits : undefined;
   if (hits)
     return (
       <span className={s.stock} data-hits>
         <span>
-          Zostało <Swap id={String(hits)}>{hits}</Swap>
+          Zostało <Swap id={String(hits)}>{hits}</Swap>{" "}
+          {plural(hits, "trafienie", "trafienia", "trafień")}
         </span>
         <Tooltip label="Trafienie zatrutą bronią">
           <PlainButton
             aria-label={`${use.name}: jedno trafienie mniej`}
             onClick={() => table.wear(use.key)}
           >
-            <Minus size={14} />
+            <Minus size={13} />
           </PlainButton>
         </Tooltip>
       </span>
     );
   const things = thingsOf(use).filter(
-    (thing) => THING_RULES[thing].isMade || countOf(table.character, thing),
+    (thing) => THING_RULES[thing].isMade || countOf(character, thing),
   );
   if (!things.length) return null;
-  return (
-    <span className={s.stocks}>
-      {things.map((thing) => {
-        const count = countOf(table.character, thing);
-        const names = itemsOf(table.character, thing)
-          .map((item) => `${item.name} × ${item.count}`)
-          .join(", ");
-        const chip = (
-          <span key={thing} className={s.stock} data-none={!count || undefined}>
-            <span>
-              {use.makes || things.length > 1
-                ? THING_RULES[thing].name
-                : "W plecaku"}{" "}
-              <Swap id={String(count)}>{count}</Swap>
-            </span>
-          </span>
-        );
-        return names ? (
-          <Tooltip key={thing} label={names}>
-            {chip}
-          </Tooltip>
-        ) : (
-          chip
-        );
-      })}
-    </span>
-  );
+  return things.map((thing) => {
+    const count = countOf(character, thing);
+    const names = itemsOf(character, thing)
+      .map((item) => `${item.name} × ${item.count}`)
+      .join(", ");
+    const chip = (
+      <span key={thing} className={s.stock}>
+        <span>
+          {use.makes || things.length > 1
+            ? THING_RULES[thing].name
+            : "W plecaku"}{" "}
+          <Swap id={String(count)}>{count}</Swap>
+        </span>
+      </span>
+    );
+    return names ? (
+      <Tooltip key={thing} label={names}>
+        {chip}
+      </Tooltip>
+    ) : (
+      chip
+    );
+  });
 };
 
 /** Things of the backpack the action takes. */
@@ -840,7 +845,7 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     </PlainButton>
   );
 
-  const button = (
+  return (
     <div
       ref={slot}
       className={s.slot}
@@ -878,19 +883,6 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
         </section>
       ) : null}
     </div>
-  );
-  const stock = stockOf(
-    use,
-    status.kind === "on" ? character.uses?.[use.key]?.on?.hits : undefined,
-    table,
-  );
-  return stock ? (
-    <div className={s.withStock}>
-      {stock}
-      {button}
-    </div>
-  ) : (
-    button
   );
 }
 

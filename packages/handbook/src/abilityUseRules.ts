@@ -293,7 +293,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:paladyn:kleryk_kuzni:9:swiety_kuzni": {
     limits: [{ times: 1, every: 1, unit: "turn" }],
-    verb: "Wykorzystaj akcję",
+    verb: "Użyj akcji",
   },
   "pathOption:paladyn:rycerz_srebrnej_dloni:1:spowiednik": {
     byHand: ["10 Punktów Doświadczenia spowiadanego"],
@@ -524,7 +524,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     ],
   },
   "pathOption:lotr:zawodowiec:9:zniwiarz": {
-    verb: "Wywołaj strach",
+    verb: "Przestrasz",
     certain: true,
     limits: [{ unit: "minute", times: 1, every: 10 }],
   },
@@ -556,13 +556,13 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     limits: [{ unit: "turn", times: 1, every: 1 }],
   },
   "pathOption:lotr:blazen:3:polykacz_plomieni": {
-    verb: "Połknij ogień",
+    verb: "Połknij",
     certain: true,
     limits: [],
     stays: { minutes: 10, single: true },
   },
   "pathOption:lotr:blazen:23:kuglarz_doskonaly": {
-    verb: "Zyskaj reakcję",
+    verb: "Reakcja",
     certain: true,
     limits: [{ unit: "day", times: 1, every: 1 }],
     takes: [{ resource: "sztuczki-kuglarza", amount: 1 }],
@@ -1022,7 +1022,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     actions: [
       {
         at: "Zyskuje możliwość dokonania wymiany broni",
-        verb: "Zmień broń",
+        verb: "Przemień",
         certain: true,
         limits: [{ times: "3+1/5 poziomu", every: 1, unit: "day" }],
       },
@@ -1105,7 +1105,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
 
   // Paths · druid
   "pathOption:druid:mowca_lasu:8:wladca_drzew": {
-    verb: "Rzuć w dwa cele",
+    verb: "Dwa cele",
     certain: false,
     limits: [],
     cost: [{ amount: 3, resource: "energy" }],
@@ -1263,14 +1263,14 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:szaman:prorok:13:wykorzystanie_zmian": {
     limits: [{ times: 1, every: 1, unit: "turn" }],
-    verb: "Wykorzystaj akcję",
+    verb: "Użyj akcji",
   },
   "pathOption:szaman:szaman_bitewny:9:wyladowanie": {
     limits: [{ times: 1, every: 1, unit: "turn" }],
-    verb: "Wyzwól pocisk",
+    verb: "Wystrzel",
   },
   "pathOption:szaman:stroz_duchow_dziczy:22:harmoniczne_duchy": {
-    verb: "Wybierz dwa bonusy",
+    verb: "Dwa bonusy",
     cost: [{ resource: "preparation", amount: 2 }],
   },
   "pathOption:szaman:mroczny_szaman:3:szalencze_starania": {
@@ -1735,7 +1735,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "pathOption:mag:technomag:4:wzmocniony_lancuch": {
     cost: [{ resource: "energy", amount: 3 }],
     certain: false,
-    verb: "Atakuj oburącz",
+    verb: "Oburącz",
   },
   "pathOption:mag:spaczony_mag:12:plomien_i_bol": {
     cost: [{ resource: "preparation", amount: 1 }],
@@ -1760,7 +1760,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     stays: { turns: 3 },
   },
   "pathOption:mag:arkaniczny_animator:12:telekinetyczne_ostrza": {
-    verb: "Atakuj ponownie",
+    verb: "Ponów atak",
     certain: false,
     limits: [{ times: 1, every: 1, unit: "turn" }],
   },
@@ -2716,7 +2716,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "Po zakończeniu rytuału",
         stays: { minutes: 360 },
-        verb: "Rozpocznij wypływ",
+        verb: "Wypływ",
       },
     ],
   },
@@ -3285,7 +3285,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       },
       {
         at: "Jeśli posiadasz poziom 10-ty",
-        verb: "Użyj ponownie",
+        verb: "Ponów",
         certain: true,
         limits: [{ unit: "hour", times: 1, every: 1 }],
       },
@@ -3368,14 +3368,14 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     actions: [
       {
         at: "Pozwala Magowi na przeniesienie się",
-        verb: "Rzuć w 2 tury",
+        verb: "W 2 tury",
         castTurns: 2,
         cost: [{ amount: 3, resource: "energy" }],
         certain: false,
       },
       {
         at: "Czas rzucania można wydłużyć",
-        verb: "Rzuć w 5 tur",
+        verb: "W 5 tur",
         castTurns: 5,
         cost: [{ amount: 3, resource: "energy" }],
         certain: true,
@@ -3585,7 +3585,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       },
       {
         at: "Ładunek autodestrukcji",
-        verb: "Zamontuj granat",
+        verb: "Zamontuj",
         takes: [{ resource: "granat", amount: 1 }],
       },
       {
@@ -3795,7 +3795,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     takes: [{ resource: "grzmot", amount: 5 }],
   },
   "ability:ksiega_kosmosu:wywyzszenie_konstelara": {
-    verb: "Przyjmij formę",
+    verb: "Przemień",
     certain: true,
     stays: { single: true },
   },
@@ -3922,7 +3922,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     actions: [
       {
         at: "postać może użyć zdolności",
-        verb: "Zamaszysty Cios",
+        verb: "Zadaj cios",
         cost: [
           { resource: "energy", amount: 2 },
           { resource: "stamina", amount: 1 },
@@ -3945,13 +3945,13 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     actions: [
       {
         at: "W zamian za godzinę",
-        verb: "Medytuj godzinę",
+        verb: "Godzina",
         certain: true,
         cost: [{ resource: "preparation", amount: 2 }],
       },
       {
         at: "Można użyć alternatywnie",
-        verb: "Medytuj 15 minut",
+        verb: "15 minut",
         certain: false,
         cost: [{ resource: "preparation", amount: 2 }],
       },
@@ -4116,7 +4116,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     limits: [{ times: 1, every: 1, unit: "turn" }],
   },
   "ability:chodzacy_po_wietrze:polaczenie_duszy": {
-    verb: "Zmień postać broni",
+    verb: "Przemień",
     limits: [{ times: 1, every: 1, unit: "turn" }],
   },
   "ability:chodzacy_po_wietrze:ognista_piesc": { againOnFail: true },
@@ -4258,7 +4258,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     actions: [
       {
         at: "Możesz sprawić, że woda na polu",
-        verb: "Zmień temperaturę",
+        verb: "Zmień",
         cost: [{ resource: "energy", amount: 1 }],
       },
       {
