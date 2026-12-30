@@ -5,7 +5,7 @@ import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import type { QuestState } from "@/domain/quests/quests";
 import type { FormulaValues } from "@/lib/formula";
 import { Stack, Text } from "@/ui";
-import { memo, useMemo } from "react";
+import { type ComponentProps, memo, useMemo } from "react";
 import s from "./AbilityList.module.css";
 
 export interface AbilityListItem {
@@ -28,6 +28,11 @@ export interface AbilityListGroup {
   items: AbilityListItem[];
 }
 
+type UseOfAbility = Pick<
+  ComponentProps<typeof AbilityCard>,
+  "use" | "useActions"
+>;
+
 interface AbilityListProps {
   groups: AbilityListGroup[];
   mode?: "manage" | "battle";
@@ -38,6 +43,8 @@ interface AbilityListProps {
   values?: FormulaValues | null;
   /** Off for another player's abilities: notes are then only shown. */
   notesEditable?: boolean;
+  /** Prototype (#164): the "use" button of each ability. */
+  renderUse?: (item: AbilityListItem) => UseOfAbility;
 }
 
 /** Spell cards in a grid, then the passive inscriptions under them. */
@@ -48,6 +55,7 @@ function AbilityGroupItems({
   onEdit,
   values,
   notesEditable,
+  renderUse,
 }: {
   items: AbilityListItem[];
   battle: boolean;
@@ -55,6 +63,7 @@ function AbilityGroupItems({
   onEdit?: (index: number) => void;
   values?: FormulaValues | null;
   notesEditable: boolean;
+  renderUse?: (item: AbilityListItem) => UseOfAbility;
 }) {
   const [spells, passives] = useMemo(() => {
     const spell = (item: AbilityListItem) =>
@@ -80,6 +89,7 @@ function AbilityGroupItems({
       onEdit={onEdit}
       variant={battle ? "battle" : "default"}
       values={values}
+      {...renderUse?.(item)}
     />
   );
   return (
@@ -107,6 +117,7 @@ export const AbilityList = memo(function AbilityList({
   onEdit,
   values,
   notesEditable = true,
+  renderUse,
 }: AbilityListProps) {
   const isBattleMode = mode === "battle";
 
@@ -151,6 +162,7 @@ export const AbilityList = memo(function AbilityList({
               onEdit={onEdit}
               values={values}
               notesEditable={notesEditable}
+              renderUse={renderUse}
             />
           </Stack>
         );

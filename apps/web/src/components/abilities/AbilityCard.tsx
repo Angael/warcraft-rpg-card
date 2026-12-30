@@ -9,7 +9,10 @@
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
-import { AbilityProse } from "@/components/abilities/AbilityProse";
+import {
+  AbilityProse,
+  type ProseAction,
+} from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import {
   AbilityTypeTags,
@@ -57,6 +60,7 @@ import {
   resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
+import { lessMotion } from "@/lib/lessMotion";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { Button, Group, IconButton, Tooltip, cx } from "@/ui";
@@ -71,7 +75,14 @@ import {
   StickyNote,
   Trash2,
 } from "lucide-react";
-import { type ReactNode, useCallback, useMemo, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import s from "./AbilityCard.module.css";
 
 function StanceToggle({ id }: { id: string }) {
@@ -111,6 +122,10 @@ interface AbilityCardProps {
   noteEditable?: boolean;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
+  /** Prototype (#164): the "use" button, always the last thing in the name's row. Replaces the stance button. */
+  use?: ReactNode;
+  /** Prototype (#164): an ability with several actions has a button at the words about each, and none by its name. */
+  useActions?: readonly ProseAction[];
 }
 
 const FIELD_ICONS: Record<Exclude<SideField, "cost">, LucideIcon> = {
@@ -157,6 +172,47 @@ function SpellChance({
   const number = seg ? seg.result : raw;
   const isNumber = /^-?\d+([,.]\d+)?$/.test(number);
   return (
+    <ChanceNumber
+      number={number}
+      isNumber={isNumber}
+      changed={changed}
+      seg={seg}
+      raw={raw}
+    />
+  );
+}
+
+/** It jumps when the number changes on screen: a stance taken on one card shows on the cards it helps. */
+function ChanceNumber({
+  number,
+  isNumber,
+  changed,
+  seg,
+  raw,
+}: {
+  number: string;
+  isNumber: boolean;
+  changed?: boolean;
+  seg?: Formula;
+  raw: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useRef(number);
+  useEffect(() => {
+    if (seen.current === number) return;
+    seen.current = number;
+    if (lessMotion()) return;
+    ref.current?.animate(
+      [
+        { scale: 1 },
+        { scale: 1.32, offset: 0.35 },
+        { scale: 0.96, offset: 0.7 },
+        { scale: 1 },
+      ],
+      { duration: 520, easing: "ease-out" },
+    );
+  }, [number]);
+  return (
     <Tooltip
       kicker="Szansa na sukces"
       {...(seg
@@ -164,6 +220,7 @@ function SpellChance({
         : { title: raw })}
     >
       <span
+        ref={ref}
         className={cx(
           s.chance,
           changed && s.modified,
@@ -370,6 +427,8 @@ export function AbilityCard({
   readOnly = false,
   noteEditable = false,
   values: valuesOverride,
+  use,
+  useActions,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
@@ -387,6 +446,7 @@ export function AbilityCard({
   );
   const stats = useMemo(() => splitSpellStats(text.stats), [text.stats]);
   const note = ability.helperNote ?? "";
+  const hasUse = Boolean(use || useActions);
   const isBattle = variant === "battle";
   const isPhone = useMediaQuery("(max-width: 640px)");
   const isSpell = !ability.isPassive || hasSpellStats(stats);
@@ -482,7 +542,8 @@ export function AbilityCard({
               lead=" · "
             />
           </span>
-          {noteEditable &&
+          {!hasUse &&
+          noteEditable &&
           ability.abilityId &&
           isStance(ability.abilityId) &&
           !derived?.lostBy &&
@@ -492,9 +553,10 @@ export function AbilityCard({
             </div>
           ) : null}
         </div>
-        {actions.length ? (
+        {actions.length || use ? (
           <Group gap={2} wrap="nowrap">
             {actions}
+            {use}
           </Group>
         ) : null}
       </header>
@@ -510,7 +572,8 @@ export function AbilityCard({
           chanceBonuses={derived?.chanceBonuses}
           values={values}
           summons={ability.summons}
-          canSummon={noteEditable && !derived?.lostBy}
+          canSummon={noteEditable && !hasUse && !derived?.lostBy}
+          actions={useActions}
           className={s.prose}
         />
       ) : text.prose || ability.quest ? null : (
@@ -522,7 +585,7 @@ export function AbilityCard({
           quest={ability.quest}
           compact={isBattle}
           summons={ability.summons}
-          canSummon={noteEditable && !derived?.lostBy}
+          canSummon={noteEditable && !hasUse && !derived?.lostBy}
         >
           {!quest || !ability.abilityId ? null : noteEditable ? (
             <SheetQuestTracker

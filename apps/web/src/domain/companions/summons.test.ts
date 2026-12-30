@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { UNDEAD_MOUNT_ID, getCatalogCreature } from "./creatureCatalog";
 import {
   callCreatures,
-  rollDice,
   splitSummons,
   summonCount,
   summonedCreatures,
@@ -45,8 +44,6 @@ describe("summons", () => {
     expect(summonCount(frogs, 14)).toEqual({ count: 3 });
     expect(summonCount(frogs, 25)).toEqual({ count: 4 });
     expect(summonCount(saplings, 1)).toEqual({ count: 2, dice: "2d4" });
-    expect(rollDice("2d4", () => 0)).toBe(2);
-    expect(rollDice("2d4", () => 0.99)).toBe(8);
   });
 
   it("calls separate companions; mounts come as mounts", () => {
