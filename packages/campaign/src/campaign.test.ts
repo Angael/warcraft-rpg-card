@@ -753,27 +753,25 @@ test("a companion is offered, taken once and finished by its giver", () => {
   assert.equal(syncCharacters(offered, ["a", "b"]).offers?.length, 1);
 });
 
-test("turn reminders are bounded, owner controlled and cleared after the fight", () => {
-  const timer = {
-    kind: "hold",
+test("energy holds are known, owner controlled and cleared after the fight", () => {
+  const hold = {
     abilityId: "ability:cien:siec_mysli",
     turns: null,
   } as const;
-  const a = { type: "setTurnTimer", participantId: "a", timer } as const;
+  const a = { type: "setEnergyHold", participantId: "a", hold } as const;
   assert.deepEqual(parseAction(a), a);
   for (const bad of [
-    { ...timer, kind: "cooldown" },
-    { ...timer, turns: 100 },
-    { ...timer, abilityId: "unknown" },
+    { ...hold, turns: 100 },
+    { ...hold, abilityId: "ability:orez:heroiczny_cios" },
   ])
-    assert.equal(parseAction({ ...a, timer: bad }), null);
+    assert.equal(parseAction({ ...a, hold: bad }), null);
   assert.equal(isAllowed(a, { isGm: false, ownIds: ["b"] }), false);
   assert.equal(isAllowed(a, { isGm: false, ownIds: ["a"] }), true);
   assert.equal(run(party, a), party);
   const active = run(started, a, a);
-  assert.deepEqual(of(active, "a").renewal?.timers, [timer]);
+  assert.deepEqual(of(active, "a").renewal?.holds, [hold]);
   assert.equal(
-    of(run(active, { ...a, timer: { ...timer, turns: 0 } }), "a").renewal,
+    of(run(active, { ...a, hold: { ...hold, turns: 0 } }), "a").renewal,
     undefined,
   );
   assert.equal(of(run(active, { type: "endCombat" }), "a").renewal, undefined);

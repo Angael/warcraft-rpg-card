@@ -330,6 +330,8 @@
 .stance {
   margin-top: 6px;
 }
+
+/* A temporary bonus counts in it now. */
 .chance.modified {
   color: var(--tone-info);
 }

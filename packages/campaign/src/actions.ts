@@ -12,6 +12,7 @@ import {
   type CampaignState,
   type CampaignStatus,
   type CompanionOffer,
+  type EnergyHold,
   type Participant,
   type RenewalState,
   STATUS_STATS,
@@ -19,7 +20,6 @@ import {
   type StatusStat,
   type StatusTone,
   type TimePassed,
-  type TurnTimer,
   advanceTurn,
   byInitiative,
   startedTurn,
@@ -41,7 +41,7 @@ export type CampaignAction =
   /** Corrects the counter alone: statuses and resources stay as they are. */
   | { type: "setRound"; round: number }
   | { type: "setTurn"; participantId: string }
-  | { type: "setTurnTimer"; participantId: string; timer: TurnTimer }
+  | { type: "setEnergyHold"; participantId: string; hold: EnergyHold }
   /** The answer to a rule that asks; the API also pays back the turns that passed without it. */
   | {
       type: "answerRenewal";
@@ -211,24 +211,18 @@ export const parseAction = (body: unknown): CampaignAction | null => {
       return { type, participantId };
     case "cloneNpc":
       return isNpcId(a.id) ? { type, participantId, id: a.id } : null;
-    case "setTurnTimer": {
-      if (!a.timer || typeof a.timer !== "object") return null;
-      const { kind, abilityId, turns } = a.timer as Json;
-      if (
-        (kind !== "cooldown" && kind !== "hold") ||
-        !text(abilityId, 200) ||
-        !/^ability:[a-z0-9_]+:[a-z0-9_]+$/.test(abilityId) ||
-        !(turns === 0 || isTurns(turns)) ||
-        (kind === "cooldown" && turns === null)
-      )
-        return null;
-      if (
-        kind === "hold" &&
-        (!ENERGY_HOLDS.has(abilityId) ||
-          (turns !== 0 && turns !== holdTurns(abilityId)))
-      )
-        return null;
-      return { type, participantId, timer: { kind, abilityId, turns } };
+    case "setEnergyHold": {
+      if (!a.hold || typeof a.hold !== "object") return null;
+      const { abilityId, turns } = a.hold as Json;
+      if (!text(abilityId, 200) || !ENERGY_HOLDS.has(abilityId)) return null;
+      const full = holdTurns(abilityId);
+      return turns === 0 || turns === full
+        ? {
+            type,
+            participantId,
+            hold: { abilityId, turns: turns === 0 ? 0 : full },
+          }
+        : null;
     }
     case "answerRenewal":
       return typeof a.yes === "boolean" &&
@@ -393,7 +387,7 @@ const cloneName = (original: string, taken: ReadonlySet<string>): string => {
 const PLAYER_ACTIONS: ReadonlySet<CampaignAction["type"]> = new Set([
   "setInitiative",
   "answerRenewal",
-  "setTurnTimer",
+  "setEnergyHold",
   "offerCompanion",
   "takeCompanion",
   "receiveCompanion",
@@ -483,24 +477,17 @@ export const applyAction = (
           : participants,
       };
     }
-    case "setTurnTimer": {
+    case "setEnergyHold": {
       if (!state.combat) return state;
-      const { timer } = action;
+      const { hold } = action;
       return update(action.participantId, (p) => {
         if (p.kind !== "character" || !p.inCombat) return p;
-        const { timers = [], ready = [], ...rest } = p.renewal ?? {};
-        const next = timers.filter(
-          (t) => t.kind !== timer.kind || t.abilityId !== timer.abilityId,
-        );
-        if (timer.turns !== 0) next.push(timer);
-        if (next.length > 32) return p;
-        const remaining = ready.filter(
-          (id) => timer.kind !== "cooldown" || id !== timer.abilityId,
-        );
+        const { holds = [], ...rest } = p.renewal ?? {};
+        const next = holds.filter((it) => it.abilityId !== hold.abilityId);
+        if (hold.turns !== 0) next.push(hold);
         return withRenewal(p, {
           ...rest,
-          ...(next.length ? { timers: next } : {}),
-          ...(remaining.length ? { ready: remaining } : {}),
+          ...(next.length ? { holds: next } : {}),
         });
       });
     }

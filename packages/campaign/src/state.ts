@@ -40,16 +40,13 @@ export interface CampaignStatus {
   keywordId?: string;
 }
 
-/** A player-set reminder. A null hold lasts until dismissed or combat ends. */
-export interface TurnTimer {
-  kind: "cooldown" | "hold";
+/** An ability stops natural Energia. Without a number of turns it lasts until dismissed or the fight ends. */
+export interface EnergyHold {
   abilityId: string;
   turns: number | null;
 }
 export interface RenewalState {
-  timers?: TurnTimer[];
-  /** Cooldowns that elapsed at this turn start. */
-  ready?: string[];
+  holds?: EnergyHold[];
   /** Answers to the day's questions, by rule id. Kept until the next day. */
   answers?: Record<string, boolean>;
   /** This fight: the opening resources were given. */
