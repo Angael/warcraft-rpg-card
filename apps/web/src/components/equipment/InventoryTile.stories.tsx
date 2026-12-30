@@ -2,6 +2,7 @@ import { loadRider } from "@/components/companions/companionFixture";
 import { createGear, gearFromText } from "@/domain/character/gear";
 import { loadDalinar, withCharacter } from "@/storybook/CharacterFixture";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { userEvent, within } from "storybook/test";
 import { InventoryTile } from "./InventoryTile";
 
 const meta = {
@@ -77,6 +78,16 @@ export const Full: Story = {
       return { character };
     },
   ],
+};
+
+/** Handbook items offered while a name is typed. */
+export const Suggestions: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.type(
+      within(canvasElement).getByLabelText("Nazwa nowego przedmiotu"),
+      "2x mikstura",
+    );
+  },
 };
 
 /** A horse with packed bags, a second mount in the stable and items to move. */

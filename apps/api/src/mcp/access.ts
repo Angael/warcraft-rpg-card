@@ -1,7 +1,8 @@
-/** Per-character policy and short-lived previews for edits across accounts. */
+/** Per-character policy, short-lived previews for edits across accounts and the log of admin overrides. */
 import type { Database } from "bun:sqlite";
 import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
+import type { Difference } from "./edit";
 export interface McpConfig {
   key: string;
 }
@@ -30,6 +31,13 @@ export function mcpStore(db: Database) {
   );
   // Previously hidden slots remain locked for edits.
   db.run("UPDATE mcp_policy SET mode='read' WHERE mode='private'");
+  // Shown to the owner, so entries are never pruned. They go only with the character.
+  db.run(
+    `CREATE TABLE IF NOT EXISTS mcp_admin_edits(id INTEGER PRIMARY KEY, user INTEGER NOT NULL, slug TEXT NOT NULL, at INTEGER NOT NULL, reason TEXT NOT NULL, changes TEXT NOT NULL, FOREIGN KEY(user,slug) REFERENCES characters(user_id,slug) ON DELETE CASCADE)`,
+  );
+  db.run(
+    "CREATE INDEX IF NOT EXISTS mcp_admin_edits_slot ON mcp_admin_edits(user,slug,id)",
+  );
   const policy = (user: number, slug: string) =>
     db
       .query<{ mode: z.infer<typeof access> }, [number, string]>(
@@ -77,6 +85,30 @@ export function mcpStore(db: Database) {
         p.signature === signature
       );
     },
+    logAdminEdit(
+      user: number,
+      slug: string,
+      edit: { at: number; reason: string; changes: Difference[] },
+    ) {
+      db.run(
+        "INSERT INTO mcp_admin_edits(user,slug,at,reason,changes) VALUES(?,?,?,?,?)",
+        [user, slug, edit.at, edit.reason, JSON.stringify(edit.changes)],
+      );
+    },
+    /** Changes an admin made past the owner's setting, newest first. */
+    adminEdits: (user: number, slug: string) =>
+      db
+        .query<
+          { at: number; reason: string; changes: string },
+          [number, string]
+        >(
+          "SELECT at,reason,changes FROM mcp_admin_edits WHERE user=? AND slug=? ORDER BY id DESC",
+        )
+        .all(user, slug)
+        .map((edit) => ({
+          ...edit,
+          changes: JSON.parse(edit.changes) as Difference[],
+        })),
     atomic: <T>(fn: () => T) => db.transaction(fn).immediate(),
   };
 }

@@ -20,6 +20,8 @@ import {
   companionIdOf,
   customIdOf,
   editedFields,
+  gmPuOf,
+  withGmPu,
 } from "@wrpg/campaign";
 
 const tracked = [
@@ -72,6 +74,8 @@ export function withResourceValues(
       ...next,
       experience: { ...next.experience, sessionRawXP: values.pendingXp },
     };
+  if (values.gmPu !== undefined)
+    next = { ...next, extraPu: withGmPu(next.extraPu, values.gmPu) };
   return refreshDerivedFields(next);
 }
 
@@ -96,6 +100,7 @@ export function appliedResourceValues(
       resources.maxPreparationPoints,
     ),
     pendingXp: character.experience.sessionRawXP,
+    gmPu: gmPuOf(character.extraPu),
   };
   const result: ResourceValues = {};
   for (const [field] of editedFields(values)) {

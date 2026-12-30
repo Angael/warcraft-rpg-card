@@ -220,7 +220,7 @@ function CampaignContent({
                 />
                 <IconButton
                   size={40}
-                  tooltip="Przyznaj doświadczenie"
+                  tooltip="Przyznaj PD lub PU"
                   onClick={() => setAwarding(true)}
                 >
                   <Sparkles size={18} />

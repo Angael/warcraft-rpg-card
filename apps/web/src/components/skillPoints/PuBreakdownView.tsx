@@ -1,7 +1,7 @@
 /**
  * Why: the pure view of the PU settlement ("Rozliczenie PU"): the general, basic and ability pools
  * (remaining / total, usage bar) and
- * the lists of what costs PU and what came free. Props only, so every state (fresh, unspent, overspent, long
+ * the PU from play (`extra`, ExtraPuList), the lists of what costs PU and what came free. Props only, so every state (fresh, unspent, overspent, long
  * lists) is reproducible in Storybook.
  * Use in: SkillPointsPanel (connected wrapper), shown inside PuBreakdownDialog. Keep out: store access, PU maths.
  */
@@ -15,6 +15,7 @@ import {
   type Tone,
   Tooltip,
 } from "@/ui";
+import type { ReactNode } from "react";
 import s from "./PuBreakdownView.module.css";
 
 export type PuPoolView = { total: number; spent: number; remaining: number };
@@ -38,6 +39,8 @@ export type PuBreakdownViewProps = {
   basicHint?: string;
   paid: PuLineView[];
   free: PuLineView[];
+  /** The editable list of PU from play. */
+  extra?: ReactNode;
 };
 
 function Pool({
@@ -137,6 +140,7 @@ export function PuBreakdownView({
   basicHint,
   paid,
   free,
+  extra,
 }: PuBreakdownViewProps) {
   return (
     <Stack gap="lg">
@@ -152,6 +156,7 @@ export function PuBreakdownView({
           <Pool key={label} label={`Pula: ${label}`} pool={pool} tone="magic" />
         ))}
       </SimpleGrid>
+      {extra}
       <SimpleGrid minColWidth={280} spacing="lg">
         <Lines
           title="Co zużywa PU"
