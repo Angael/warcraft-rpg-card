@@ -13,6 +13,7 @@ import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { COMPANION_STAT_KEYS } from "@/types/companions";
 import { CHARACTERISTICS, SIZES } from "@/types/enums";
 import { ARMOR_SLOTS, GEAR_TYPES } from "@/types/schemas";
+import { MAX_EXTRA_PU } from "@wrpg/campaign";
 import { z } from "zod";
 
 const obj = z.strictObject;
@@ -206,6 +207,9 @@ export const editSchema = obj({
     currentXP: z.number().nonnegative(),
     sessionRawXP: z.number().nonnegative(),
   }).partial(),
+  extraPu: list(
+    obj({ id, pu: int.min(1).max(MAX_EXTRA_PU), reason: text }),
+  ).describe("PU from play, added to the general pool"),
   characteristics: z.partialRecord(
     stat,
     obj({ base: int, development: count }).partial(),

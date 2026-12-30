@@ -203,3 +203,22 @@ test("the GM edits the Życie of one companion", () => {
     ],
   });
 });
+
+test("the GM sets all the PU they gave: added, corrected and taken back", () => {
+  assert.deepEqual(parseResourceValues({ gmPu: 2 }), { gmPu: 2 });
+  for (const gmPu of [-1, 1.5, 100])
+    assert.equal(parseResourceValues({ gmPu }), null);
+  const own = { id: "a", pu: 1, reason: "Trening" };
+  const given = applyResourceValues(
+    { ...resting, extraPu: [own] },
+    { gmPu: 2 },
+  );
+  assert.deepEqual(given, {
+    ...resting,
+    extraPu: [own, { id: "gm", pu: 2, reason: "" }],
+  });
+  assert.equal(applyResourceValues(given, { gmPu: 5 }).extraPu?.[1]?.pu, 5);
+  assert.deepEqual(applyResourceValues(given, { gmPu: 0 }).extraPu, [own]);
+  // A save from before the list.
+  assert.equal(applyResourceValues(resting, { gmPu: 1 }).extraPu?.length, 1);
+});

@@ -18,6 +18,7 @@ import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTIC_NAMES } from "@/types/enums";
 import { useMemo } from "react";
+import { ExtraPuList } from "./ExtraPuList";
 import { PuBreakdownView, type PuLineView } from "./PuBreakdownView";
 
 const skillName = (skillKey: string) =>
@@ -25,6 +26,9 @@ const skillName = (skillKey: string) =>
 
 export function SkillPointsPanel() {
   const character = useCharacterStore((state) => state.character);
+  const addExtraPu = useCharacterStore((state) => state.addExtraPu);
+  const updateExtraPu = useCharacterStore((state) => state.updateExtraPu);
+  const removeExtraPu = useCharacterStore((state) => state.removeExtraPu);
 
   const { pools, abilityPools, paid, free } = useMemo(() => {
     const pools = calculatePuPools(character);
@@ -161,6 +165,14 @@ export function SkillPointsPanel() {
       basicHint={GAME_TOOLTIPS.puPodstawowe}
       paid={paid}
       free={free}
+      extra={
+        <ExtraPuList
+          entries={character.extraPu}
+          onAdd={addExtraPu}
+          onUpdate={updateExtraPu}
+          onRemove={removeExtraPu}
+        />
+      }
     />
   );
 }

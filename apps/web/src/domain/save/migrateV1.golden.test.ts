@@ -59,6 +59,7 @@ import { migrateV11ToV12 } from "./migrations/v11ToV12";
 import { migrateV12ToV13 } from "./migrations/v12ToV13";
 import { migrateV13ToV14 } from "./migrations/v13ToV14";
 import { migrateV14ToV15 } from "./migrations/v14ToV15";
+import { migrateV15ToV16 } from "./migrations/v15ToV16";
 import {
   parseStoredCharacter,
   parseStoredCharacterAsync,
@@ -68,7 +69,7 @@ import {
   SAVE_V5_VERSION,
   SAVE_V6_VERSION,
   type SaveV4,
-  type SaveV15,
+  type SaveV16,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -191,7 +192,11 @@ const v1View = (v1: V1CharacterRecord): View => {
     ...legacySaveOf(v1),
     schemaVersion: SAVE_V6_VERSION,
   }).save;
-  const character = { ...withHandbookAbilityIds(v1), alchemy };
+  const character = {
+    ...withHandbookAbilityIds(v1),
+    alchemy,
+    extraPu: [],
+  };
   const view: View = {};
   flatten(
     {
@@ -288,9 +293,9 @@ const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
 };
 
 /** What toSave leaves out and older saves still hold: free recipes, the perk marker. */
-const withoutDerived = (save: SaveV15) => {
+const withoutDerived = (save: SaveV16) => {
   const { unlockedPerkIds: _perks, ...alchemy } =
-    save.alchemy as SaveV15["alchemy"] & { unlockedPerkIds?: string[] };
+    save.alchemy as SaveV16["alchemy"] & { unlockedPerkIds?: string[] };
   return {
     ...save,
     alchemy: {
@@ -379,13 +384,15 @@ describe("v1 migration of the real saves (#35)", () => {
         MIGRATED_AT,
       ).save;
       const expected = withoutDerived(
-        migrateV14ToV15(
-          migrateV13ToV14(
-            migrateV12ToV13(
-              migrateV11ToV12(
-                migrateV10ToV11(
-                  migrateV8ToV10(
-                    migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save),
+        migrateV15ToV16(
+          migrateV14ToV15(
+            migrateV13ToV14(
+              migrateV12ToV13(
+                migrateV11ToV12(
+                  migrateV10ToV11(
+                    migrateV8ToV10(
+                      migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save),
+                    ),
                   ),
                 ),
               ),
