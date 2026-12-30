@@ -111,6 +111,8 @@ interface AbilityCardProps {
   noteEditable?: boolean;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
+  /** Prototype (#164): where a "use" control may sit. Replaces the stance button. */
+  useSlots?: { strip?: ReactNode; head?: ReactNode; foot?: ReactNode };
 }
 
 const FIELD_ICONS: Record<Exclude<SideField, "cost">, LucideIcon> = {
@@ -370,6 +372,7 @@ export function AbilityCard({
   readOnly = false,
   noteEditable = false,
   values: valuesOverride,
+  useSlots,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
@@ -482,7 +485,8 @@ export function AbilityCard({
               lead=" · "
             />
           </span>
-          {noteEditable &&
+          {!useSlots &&
+          noteEditable &&
           ability.abilityId &&
           isStance(ability.abilityId) &&
           !derived?.lostBy &&
@@ -492,9 +496,10 @@ export function AbilityCard({
             </div>
           ) : null}
         </div>
-        {actions.length ? (
+        {actions.length || useSlots?.head ? (
           <Group gap={2} wrap="nowrap">
             {actions}
+            {useSlots?.head}
           </Group>
         ) : null}
       </header>
@@ -578,8 +583,10 @@ export function AbilityCard({
           values={values}
         />
         <SideFacts side={stats.side} values={values} />
+        {useSlots?.strip}
       </aside>
       <div className={s.main}>{body}</div>
+      {useSlots?.foot}
     </article>
   );
 }
