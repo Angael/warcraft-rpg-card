@@ -12,9 +12,15 @@ import { FormulaText } from "@/components/shared/FormulaText";
 import type { ChanceBonus, FormulaValues } from "@/lib/formula";
 import { Table, cx } from "@/ui";
 import type { AbilitySummon, AbilityTable } from "@wrpg/handbook";
+import type { ReactNode } from "react";
 import s from "./AbilityProse.module.css";
 import { renderRuleText } from "./KeywordText";
 import { parseProse } from "./proseBlocks";
+
+export interface ProseAction {
+  at: string;
+  button: ReactNode;
+}
 
 interface AbilityProseProps {
   text: string;
@@ -25,6 +31,8 @@ interface AbilityProseProps {
   /** Phrases that call creatures: each opens the creature, and the sheet's owner calls it from there. */
   summons?: readonly AbilitySummon[];
   canSummon?: boolean;
+  /** Prototype (#164): a button at the heading or list item that starts with these words. */
+  actions?: readonly ProseAction[];
   className?: string;
 }
 
@@ -35,6 +43,7 @@ export function AbilityProse({
   values,
   summons,
   canSummon,
+  actions = [],
   className,
 }: AbilityProseProps) {
   const rule = withSummons(summons, canSummon, (value) => (
@@ -45,12 +54,23 @@ export function AbilityProse({
       renderText={renderRuleText}
     />
   ));
+  const withAction = (words: string, content: ReactNode) => {
+    const action = actions.find(({ at }) => words.startsWith(at));
+    return action ? (
+      <div className={s.withAction}>
+        <div>{content}</div>
+        {action.button}
+      </div>
+    ) : (
+      content
+    );
+  };
   const blocks = (value: string) =>
     parseProse(value).map((block, i) => {
       if (block.kind === "heading")
         return (
           <h5 key={i} className={s.heading}>
-            {block.text}
+            {withAction(block.text, block.text)}
           </h5>
         );
       if (block.kind === "paragraph")
@@ -59,7 +79,9 @@ export function AbilityProse({
             {rule(block.text)}
           </p>
         );
-      const items = block.items.map((item, j) => <li key={j}>{rule(item)}</li>);
+      const items = block.items.map((item, j) => (
+        <li key={j}>{withAction(item, rule(item))}</li>
+      ));
       return block.ordered ? (
         <ol key={i} className={s.list} start={block.start}>
           {items}

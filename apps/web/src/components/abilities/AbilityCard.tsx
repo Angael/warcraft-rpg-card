@@ -9,7 +9,10 @@
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
-import { AbilityProse } from "@/components/abilities/AbilityProse";
+import {
+  AbilityProse,
+  type ProseAction,
+} from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import {
   AbilityTypeTags,
@@ -121,6 +124,8 @@ interface AbilityCardProps {
   values?: FormulaValues | null;
   /** Prototype (#164): the "use" button, always the last thing in the name's row. Replaces the stance button. */
   use?: ReactNode;
+  /** Prototype (#164): an ability with several actions has a button at the words about each, and none by its name. */
+  useActions?: readonly ProseAction[];
 }
 
 const FIELD_ICONS: Record<Exclude<SideField, "cost">, LucideIcon> = {
@@ -423,6 +428,7 @@ export function AbilityCard({
   noteEditable = false,
   values: valuesOverride,
   use,
+  useActions,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
@@ -440,6 +446,7 @@ export function AbilityCard({
   );
   const stats = useMemo(() => splitSpellStats(text.stats), [text.stats]);
   const note = ability.helperNote ?? "";
+  const hasUse = Boolean(use || useActions);
   const isBattle = variant === "battle";
   const isPhone = useMediaQuery("(max-width: 640px)");
   const isSpell = !ability.isPassive || hasSpellStats(stats);
@@ -535,7 +542,7 @@ export function AbilityCard({
               lead=" · "
             />
           </span>
-          {!use &&
+          {!hasUse &&
           noteEditable &&
           ability.abilityId &&
           isStance(ability.abilityId) &&
@@ -565,7 +572,8 @@ export function AbilityCard({
           chanceBonuses={derived?.chanceBonuses}
           values={values}
           summons={ability.summons}
-          canSummon={noteEditable && !derived?.lostBy}
+          canSummon={noteEditable && !hasUse && !derived?.lostBy}
+          actions={useActions}
           className={s.prose}
         />
       ) : text.prose || ability.quest ? null : (
@@ -577,7 +585,7 @@ export function AbilityCard({
           quest={ability.quest}
           compact={isBattle}
           summons={ability.summons}
-          canSummon={noteEditable && !derived?.lostBy}
+          canSummon={noteEditable && !hasUse && !derived?.lostBy}
         >
           {!quest || !ability.abilityId ? null : noteEditable ? (
             <SheetQuestTracker

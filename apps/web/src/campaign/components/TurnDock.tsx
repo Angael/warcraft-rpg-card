@@ -341,7 +341,7 @@ export function RollDock({
               {failed
                 ? "Nie udało się. Spróbuj ponownie."
                 : me.initiative === null
-                  ? "Rzuć i wpisz inicjatywę"
+                  ? "Wpisz inicjatywę"
                   : "Rzut zapisany"}
             </span>
           </output>

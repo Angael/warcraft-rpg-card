@@ -6,7 +6,6 @@
 import { BonesSelect } from "@/components/companions/IdentityFields";
 import { UNDEAD_MOUNT_ID } from "@/domain/companions/creatureCatalog";
 import {
-  rollDice,
   splitSummons,
   summonCount,
   summonedCreatures,
@@ -17,7 +16,7 @@ import { EntryPreview } from "@/wiki/components/Entry";
 import { entryHref } from "@/wiki/lib/kinds";
 import { getEntry } from "@/wiki/lib/wikiIndex";
 import type { AbilitySummon } from "@wrpg/handbook";
-import { BookOpen, Dices, Sparkles } from "lucide-react";
+import { BookOpen, Sparkles } from "lucide-react";
 import { Fragment, type ReactNode, useRef, useState } from "react";
 import { Link } from "react-router";
 import s from "./SummonPhrase.module.css";
@@ -83,15 +82,6 @@ function SummonPanel({
               value={count}
               onChange={setCount}
             />
-            {rule.dice ? (
-              <Button
-                variant="light"
-                leftSection={<Dices size={16} />}
-                onClick={() => setCount(rollDice(rule.dice!))}
-              >
-                Rzuć {rule.dice}
-              </Button>
-            ) : null}
             <Button
               className={s.main}
               leftSection={<Sparkles size={16} />}

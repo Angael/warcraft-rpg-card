@@ -32,3 +32,14 @@
 .rowName {
   font-weight: 600;
 }
+
+/* The button stands at the card's edge, in one line with those of the other cards. */
+.withAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.list > li:has(.withAction) + li:has(.withAction) {
+  margin-top: 0.3em;
+}

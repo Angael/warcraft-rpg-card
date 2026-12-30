@@ -27,6 +27,7 @@ These files are rules, not background. Put new detail there and keep this file s
 - Existing localStorage chars migrated with `isCreated: true`.
 
 ## UI
+- Players roll real dice at their table. The app never rolls for them and never tells them to roll: it only takes the result.
 - Build on `@/ui` with semantic tokens only; no component library, raw colours, all-caps text or native `title=` hints.
 - Visual changes are done only after you have looked at them. Typecheck/lint/tests can't catch layout bugs. Run the app (`pnpm dev`) or the story (`pnpm storybook`), screenshot at desktop width (~1400px) and phone width (~400px), and check width use, alignment, overflow. Say in your report what you looked at; if you couldn't render it, say so plainly instead of implying it's done.
 

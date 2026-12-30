@@ -1,15 +1,17 @@
 /**
  * Prototype for #164, stories only: the one button by which any ability is used. It has one place (the end of the
  * name's row) and one size in every view and state: ready, on, resting, to be kept up. A click either does the thing
- * or asks one question; the three designs differ only in where the question shows: the button parts in place, a
- * bubble grows out of it, or the turn dock asks.
+ * or asks one question; the two designs differ only in where the question shows: the button parts in place, or a
+ * bubble grows out of it. One button is one action: an ability with several has a button at the words about each.
+ * It never rolls for the player and never tells them to roll.
  */
 import {
   RESOURCE_VISUALS,
   type ResourceKey,
 } from "@/components/shared/resourceVisuals";
+import { lessMotion } from "@/lib/lessMotion";
 import { plural } from "@/lib/plural";
-import { NumberStepper, PlainButton, Tooltip, toneVar } from "@/ui";
+import { PlainButton, Tooltip, toneVar } from "@/ui";
 import {
   FloatingPortal,
   autoUpdate,
@@ -18,7 +20,7 @@ import {
   shift,
   useFloating,
 } from "@floating-ui/react";
-import { Check, Hourglass, Undo2, X } from "lucide-react";
+import { Check, Hourglass, Minus, Plus, Undo2, X } from "lucide-react";
 import {
   type CSSProperties,
   type ReactNode,
@@ -27,7 +29,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { createPortal } from "react-dom";
 import s from "./Use.module.css";
 import {
   type Act,
@@ -36,9 +37,9 @@ import {
   type Status,
   priceOf,
 } from "./demoTable";
-import { flyBack, flyName, flyPrice } from "./flights";
+import { flyBack, flyPrice } from "./flights";
 
-export type Place = "split" | "bubble" | "dock";
+export type Place = "split" | "bubble";
 
 const CLOSING = 170;
 const TOLD_FOR = 900;
@@ -48,32 +49,32 @@ interface Choice {
   label: string;
   tone: "success" | "danger" | "accent" | "info" | "neutral";
   price?: { resource: ResourceKey; amount: number };
-  /** Weight of the side: the chance. */
-  share?: number;
-  hint?: string;
   isMissing?: boolean;
+  /** Pale until the number is given. */
+  isWaiting?: boolean;
   onPick: (from: Element) => void;
+}
+
+interface Stepper {
+  label: string;
+  /** null: not said yet, and nothing succeeds without it. */
+  value: number | null;
+  min: number;
+  max: number;
+  onChange: (value: number | null) => void;
 }
 
 interface Question {
   key: string;
   title: string;
-  stepper?: {
-    label: string;
-    value: number;
-    min: number;
-    max: number;
-    onChange: (value: number) => void;
-  };
+  stepper?: Stepper;
   choices: Choice[];
 }
 
 export interface UseButtonProps {
   name: string;
-  acts: readonly Act[];
+  act: Act;
   table: DemoTable;
-  /** Success chance now; undefined when certain. */
-  chance?: number;
   place: Place;
 }
 
@@ -137,38 +138,81 @@ function useLeaving<T>(value: T | undefined): [T | undefined, boolean] {
   return [value ?? kept, isLeaving];
 }
 
+/** How many. It may start empty: then the first "+" or a typed number says it. */
+function Count({ label, value, min, max, onChange }: Stepper) {
+  const nudge = (by: number) =>
+    onChange(value === null ? min : Math.min(max, Math.max(min, value + by)));
+  return (
+    <span className={s.count} data-empty={value === null || undefined}>
+      <PlainButton
+        aria-label={`${label}: mniej`}
+        disabled={value === null || value <= min}
+        onClick={() => nudge(-1)}
+      >
+        <Minus size={15} />
+      </PlainButton>
+      <input
+        aria-label={label}
+        inputMode="numeric"
+        placeholder="ile?"
+        value={value ?? ""}
+        onFocus={(event) => event.currentTarget.select()}
+        onChange={(event) => {
+          const digits = event.currentTarget.value.replace(/\D/g, "");
+          onChange(
+            digits ? Math.min(max, Math.max(min, Number(digits))) : null,
+          );
+        }}
+      />
+      <PlainButton
+        aria-label={`${label}: więcej`}
+        disabled={value !== null && value >= max}
+        onClick={() => nudge(1)}
+      >
+        <Plus size={15} />
+      </PlainButton>
+    </span>
+  );
+}
+
+/** The missing number asks for attention instead of the use. */
+const askForCount = (from: Element) => {
+  const field = from
+    .closest("[data-ask]")
+    ?.querySelector<HTMLElement>("[data-empty]");
+  field?.querySelector("input")?.focus();
+  if (!lessMotion())
+    field?.animate(
+      [0, -6, 5, -3, 2, 0].map((x) => ({ translate: `${x}px 0` })),
+      { duration: 340, easing: "ease-out" },
+    );
+};
+
 function Choices({
   question,
-  isTrack,
-}: { question: Question; isTrack?: boolean }) {
+  isWide,
+}: { question: Question; isWide?: boolean }) {
   const { stepper, choices } = question;
   return (
     <>
       {stepper ? (
         <span className={s.stepper}>
-          {isTrack ? stepper.label : null}
-          <NumberStepper {...stepper} />
+          {isWide ? stepper.label : null}
+          <Count {...stepper} />
         </span>
       ) : null}
-      <span className={s.choices} data-track={isTrack || undefined}>
+      <span className={s.choices} data-wide={isWide || undefined}>
         {choices.map((choice, i) => (
           <PlainButton
             key={choice.key}
             className={s.choice}
             data-tone={choice.tone}
             disabled={choice.isMissing}
-            style={
-              {
-                "--i": i,
-                flexGrow: isTrack ? (choice.share ?? 1) : undefined,
-              } as CSSProperties
-            }
+            data-waiting={choice.isWaiting || undefined}
+            style={{ "--i": i } as CSSProperties}
             onClick={(event) => choice.onPick(event.currentTarget)}
           >
-            <span className={s.choiceText}>
-              {choice.label}
-              {isTrack && choice.hint ? <small>{choice.hint}</small> : null}
-            </span>
+            <span className={s.choiceText}>{choice.label}</span>
             {choice.price ? <Price {...choice.price} /> : null}
           </PlainButton>
         ))}
@@ -182,7 +226,6 @@ interface AskProps {
   isLeaving: boolean;
   slot: RefObject<HTMLElement | null>;
   panel: RefObject<HTMLDivElement | null>;
-  onClose: () => void;
 }
 
 /** B: a bubble over the card. */
@@ -210,37 +253,10 @@ function Bubble({ question, isLeaving, slot, panel }: AskProps) {
           data-ask
           aria-label={question.title}
         >
-          <Choices question={question} isTrack />
+          <Choices question={question} isWide />
         </section>
       </div>
     </FloatingPortal>
-  );
-}
-
-/** C: the turn dock turns its bar over; the dock itself neither grows nor moves the page. */
-function DockQuestion({ question, isLeaving, panel, onClose }: AskProps) {
-  const dock = document.querySelector("[data-use-dock]");
-  if (!dock) return null;
-  return createPortal(
-    <section
-      ref={panel}
-      className={s.dockAsk}
-      data-counts={question.stepper ? true : undefined}
-      data-leaving={isLeaving || undefined}
-      data-ask
-      aria-label={question.title}
-    >
-      <strong className={s.dockName}>{question.title}</strong>
-      <Choices question={question} />
-      <PlainButton
-        className={s.dockClose}
-        aria-label="Anuluj"
-        onClick={onClose}
-      >
-        <X size={16} />
-      </PlainButton>
-    </section>,
-    dock,
   );
 }
 
@@ -269,21 +285,14 @@ const faceOf = (act: Act, status: Status, verb: string) => {
   return { kind: "ready", label: verb };
 };
 
-export function UseButton({
-  name,
-  acts,
-  table,
-  chance,
-  place,
-}: UseButtonProps) {
+export function UseButton({ name, act, table, place }: UseButtonProps) {
   const slot = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  /** The question is about this action, or about which one. */
-  const [asked, ask] = useState<Act | "which">();
-  const [count, setCount] = useState(1);
+  const [asked, ask] = useState(false);
+  const usual = act.calls ? act.calls.usual : 1;
+  const [count, setCount] = useState<number | null>(usual);
   const [told, tell] = useState<{ label: string; isFailed: boolean }>();
-  const first = acts[0];
-  const close = () => ask(undefined);
+  const close = () => ask(false);
 
   useEffect(() => {
     if (!told) return;
@@ -296,10 +305,10 @@ export function UseButton({
     const onDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (!slot.current?.contains(target) && !panel.current?.contains(target))
-        ask(undefined);
+        ask(false);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") ask(undefined);
+      if (event.key === "Escape") ask(false);
     };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
@@ -309,45 +318,41 @@ export function UseButton({
     };
   }, [asked]);
 
-  const use = (
-    act: Act,
-    result: Result,
-    price: number,
-    from: Element | null,
-  ) => {
+  const use = (result: Result, price: number, from: Element | null) => {
     const paid = table.use(act, result, price);
     flyPrice(from, act.resource, paid);
     close();
-    setCount(1);
+    setCount(usual);
     // What stays on or rests says so by itself.
     if (result === "failure") tell({ label: "Nieudane", isFailed: true });
     else if (!act.stays && result !== "ended")
       tell({
-        label: act.done ?? (result === "success" ? "Udane" : "Użyte"),
+        label:
+          act.calls && count
+            ? `+${count} ${count === 1 ? "istota" : plural(count, "istota", "istoty", "istot")}`
+            : (act.done ?? (result === "success" ? "Udane" : "Użyte")),
         isFailed: false,
       });
   };
 
-  const missing = (act: Act, price: number) =>
-    price > (table.pools[act.resource] ?? 0);
+  const missing = (price: number) => price > (table.pools[act.resource] ?? 0);
 
   /** Does it at once when there is nothing to ask. */
-  const start = (act: Act, from: Element | null) => {
-    const status = table.statusOf(act.id);
-    if (status.kind === "on" && !status.isDue)
-      return use(act, "ended", 0, from);
+  const status = table.statusOf(act.id);
+  const start = (from: Element | null) => {
+    if (status.kind === "on" && !status.isDue) return use("ended", 0, from);
     const isPlain =
       status.kind === "ready" &&
       act.isCertain &&
       !act.options &&
       !act.per &&
+      !act.calls &&
       act.cost !== null;
-    if (isPlain) return use(act, "certain", act.cost ?? 0, from);
-    ask(act);
+    if (isPlain) return use("certain", act.cost ?? 0, from);
+    ask(true);
   };
 
-  const questionAbout = (act: Act): Question => {
-    const status = table.statusOf(act.id);
+  const questionNow = (): Question => {
     const one = (
       result: Result,
       label: string,
@@ -359,8 +364,8 @@ export function UseButton({
       label,
       tone,
       price: { resource: act.resource, amount: priceOf(act, price, result) },
-      isMissing: missing(act, price),
-      onPick: (from) => use(act, result, price, from),
+      isMissing: missing(price),
+      onPick: (from) => use(result, price, from),
       ...extra,
     });
     if (status.kind === "on")
@@ -380,80 +385,56 @@ export function UseButton({
           one("certain", label, "accent", cost),
         ),
       };
-    const price = act.cost === null ? count : act.cost * (act.per ? count : 1);
-    const hit = Math.min(chance ?? 100, 99);
+    const number = count ?? 0;
+    const price =
+      act.cost === null ? number : act.cost * (act.per ? number : 1);
+    const counted = act.calls ?? act.per;
     return {
       key: "result",
       title: name,
       stepper:
-        act.per || act.cost === null
+        counted || act.cost === null
           ? {
-              label: act.per?.label ?? "Koszt",
+              label: counted?.label ?? "Koszt",
               value: count,
               min: 1,
-              max: act.per?.max ?? 30,
+              max: counted?.max ?? 30,
               onChange: setCount,
             }
           : undefined,
       choices: [
-        one("success", "Udane", "success", price, {
-          share: hit,
-          hint: `rzut 1–${hit}`,
-        }),
-        one("failure", "Nieudane", "danger", price, {
-          share: 100 - hit,
-          hint: `${hit + 1}–100`,
-        }),
+        one(
+          act.isCertain ? "certain" : "success",
+          act.isCertain ? (act.verb ?? "Użyj") : "Udane",
+          "success",
+          price,
+          {
+            isWaiting: count === null,
+            onPick: (from) =>
+              count === null
+                ? askForCount(from)
+                : use(act.isCertain ? "certain" : "success", price, from),
+          },
+        ),
+        ...(act.isCertain ? [] : [one("failure", "Nieudane", "danger", price)]),
       ],
     };
   };
 
-  const which = (): Question => ({
-    key: "which",
-    title: name,
-    choices: acts.map((act) => {
-      const isOn = table.statusOf(act.id).kind === "on";
-      return {
-        key: act.id,
-        label: isOn ? "Zakończ działanie" : (act.verb ?? "Użyj"),
-        tone: isOn ? "neutral" : "accent",
-        price: isOn
-          ? undefined
-          : { resource: act.resource, amount: act.cost ?? 0 },
-        isMissing: !isOn && missing(act, act.cost ?? 0),
-        onPick: (from) => start(act, from),
-      };
-    }),
-  });
-
-  const question =
-    asked === undefined
-      ? undefined
-      : asked === "which"
-        ? which()
-        : questionAbout(asked);
+  const question = asked ? questionNow() : undefined;
   // The way out needs what was asked, not what it would say now.
   const lastQuestion = useRef<Question>(undefined);
   if (question) lastQuestion.current = question;
   const [isShown, isLeaving] = useLeaving(question ? true : undefined);
   const visible = question ?? (isShown ? lastQuestion.current : undefined);
 
-  if (!first) return null;
-  const busy =
-    acts.find(({ id }) => table.statusOf(id).kind !== "ready") ?? first;
-  const status = table.statusOf(busy.id);
-  const face = faceOf(
-    busy,
-    status,
-    acts.length > 1 ? "Użyj" : (first.verb ?? "Użyj"),
-  );
-  const canUndo = acts.some(({ id }) => id === table.last?.act.id);
+  const face = faceOf(act, status, act.verb ?? "Użyj");
+  const canUndo = act.id === table.last?.act.id;
   const cheapest =
-    first.cost === null
+    act.cost === null
       ? 1
-      : Math.min(first.cost, ...(first.options ?? []).map(({ cost }) => cost));
-  const isShort =
-    face.kind === "ready" && acts.length === 1 && missing(first, cheapest);
+      : Math.min(act.cost, ...(act.options ?? []).map(({ cost }) => cost));
+  const isShort = face.kind === "ready" && missing(cheapest);
   const isOff = status.kind === "rest" || isShort;
   const undo = () => {
     if (!table.last) return;
@@ -466,7 +447,6 @@ export function UseButton({
     isLeaving,
     slot,
     panel,
-    onClose: close,
   };
   const main = (
     <PlainButton
@@ -479,14 +459,7 @@ export function UseButton({
         if (isOff) return;
         tell(undefined);
         if (question) return close();
-        if (place === "dock")
-          flyName(
-            slot.current,
-            document.querySelector("[data-use-dock]"),
-            name,
-          );
-        if (acts.length > 1) ask("which");
-        else start(first, slot.current);
+        start(slot.current);
       }}
     >
       <Swap id={told ? `told-${told.label}` : `${face.kind}-${face.label}`}>
@@ -554,7 +527,6 @@ export function UseButton({
         </section>
       ) : null}
       {place === "bubble" && askProps ? <Bubble {...askProps} /> : null}
-      {place === "dock" && askProps ? <DockQuestion {...askProps} /> : null}
     </div>
   );
 }

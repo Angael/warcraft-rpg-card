@@ -81,16 +81,3 @@ export const flyBack = (
   const pool = poolOf(resource);
   if (to && pool && amount) fly(priceTag(resource, `+${amount}`), pool, to);
 };
-
-/** The ability's name on its way between its card and the dock. */
-export const flyName = (
-  from: Element | null,
-  to: Element | null,
-  name: string,
-) => {
-  if (!from || !to) return;
-  const tag = document.createElement("span");
-  tag.className = s.flyingName ?? "";
-  tag.textContent = name;
-  fly(tag, from, to, 380);
-};

@@ -24,6 +24,10 @@ export interface Act {
   options?: { label: string; cost: number }[];
   /** The price is per one of these. */
   per?: { label: string; max: number };
+  /** Creatures it calls: how many is said before the use. `usual` null: the rule leaves it to dice. */
+  calls?: { label: string; usual: number | null; max: number };
+  /** The words of the rule this action stands at, when the ability has more than one. */
+  at?: string;
   /** Stays on: until ended, or for some turns with a price each turn. */
   stays?: { turns?: number; upkeep?: number; isStance?: boolean };
   /** Turns, or words for a rest that turns do not count. */
@@ -55,6 +59,13 @@ const stance = (abilityId: string) => ({
   isCertain: true,
   verb: "Aktywuj",
   stays: { isStance: true },
+});
+const fury = (at: string, cost: number) => ({
+  abilityId: "pathOption:szaman:szaman_bitewny:3:furia_przodkow",
+  at,
+  resource: "other" as const,
+  cost,
+  isCertain: true,
 });
 const LIST: Omit<Act, "id">[] = [
   {
@@ -102,10 +113,17 @@ const LIST: Omit<Act, "id">[] = [
     abilityId: "ability:demonologia:przywolanie_impow",
     resource: "energy",
     cost: 2,
-    done: "Przywołane",
+    calls: { label: "Ile istot", usual: null, max: 12 },
+  },
+  {
+    abilityId: "ability:odnowienie:sadzonki",
+    resource: "energy",
+    cost: 3,
+    calls: { label: "Ile istot", usual: 3, max: 12 },
   },
   {
     abilityId: POISONS,
+    at: "Wytworzenie Trucizny",
     resource: "preparation",
     cost: 1,
     isCertain: true,
@@ -114,12 +132,16 @@ const LIST: Omit<Act, "id">[] = [
   },
   {
     abilityId: POISONS,
+    at: "Użycie Trucizny",
     resource: "other",
-    cost: 1,
+    cost: 0,
     isCertain: true,
     verb: "Zatruj broń",
     stays: {},
   },
+  fury("Przelanie", 4),
+  fury("Przyspieszenie", 4),
+  { ...fury("Naładowanie", 6), stays: { turns: 1 } },
   {
     abilityId: "ability:wysokie_elfy_krwawe_elfy_pakt_upadku:pakt_upadku",
     resource: "health",
@@ -175,7 +197,7 @@ export function useDemoTable() {
     energy: 14,
     rage: 11,
     preparation: 3,
-    other: 2,
+    other: 6,
   });
   const [statuses, setStatuses] = useState<Statuses>({});
   const [last, setLast] = useState<Last>();

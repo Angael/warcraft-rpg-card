@@ -1,19 +1,15 @@
 /**
- * #164: one button for using any ability, in three designs that differ in where its question shows. Both places where
+ * #164: one button for using any ability, in two designs that differ in where its question shows. Both places where
  * a player has abilities (Walka, Zdolności) are here at once on the same state; on a narrow screen they are tabs.
  * Click through a whole turn: use, undo, "Następna tura".
  */
-import dock from "@/campaign/components/TurnDock.module.css";
 import {
   AbilityList,
   type AbilityListItem,
 } from "@/components/abilities/AbilityList";
-import { splitSpellStats } from "@/components/abilities/abilitySpellStats";
-import { abilityTextView } from "@/components/abilities/abilityText";
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
 import type { ResourceKey } from "@/components/shared/resourceVisuals";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
-import { type ChanceBonus, resolveChance } from "@/lib/formula";
 import { lessMotion } from "@/lib/lessMotion";
 import { Button, Segmented, toneVar } from "@/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -26,7 +22,13 @@ import {
 } from "react";
 import s from "./Use.module.css";
 import { type Place, Swap, UseButton } from "./UseButton";
-import { ACTS, type DemoTable, type Status, useDemoTable } from "./demoTable";
+import {
+  ACTS,
+  type Act,
+  type DemoTable,
+  type Status,
+  useDemoTable,
+} from "./demoTable";
 import { FLIGHT } from "./flights";
 
 const VALUES = {
@@ -43,18 +45,7 @@ const VALUES = {
 };
 const STANCE = ACTS.find(({ stays }) => stays?.isStance)?.id ?? "";
 const abilityIds = [...new Set(ACTS.map(({ abilityId }) => abilityId))];
-const POOLS = ["health", "energy", "rage", "preparation"] as const;
-
-const chanceOf = (id: string, bonuses: readonly ChanceBonus[]) => {
-  const { description } = resolveAbility({ abilityId: id });
-  const raw =
-    splitSpellStats(abilityTextView(description).stats).chance?.value ?? "";
-  const formula = resolveChance(raw, VALUES, bonuses).find(
-    (part) => part.type === "formula",
-  );
-  const chance = Number(formula?.result);
-  return Number.isFinite(chance) ? chance : undefined;
-};
+const POOLS = ["health", "energy", "rage", "preparation", "other"] as const;
 
 const itemsFor = (table: DemoTable): AbilityListItem[] =>
   abilityIds.map((abilityId, index) => {
@@ -114,42 +105,6 @@ function PoolCount({ name, value }: { name: ResourceKey; value: number }) {
   );
 }
 
-/** The bar of the real TurnDock, with room for the question in it. */
-function Dock({ onEnd }: { onEnd: () => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isAsking, setAsking] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const look = () =>
-      setAsking(!!el.querySelector("[data-ask]:not([data-leaving])"));
-    const observer = new MutationObserver(look);
-    observer.observe(el, {
-      childList: true,
-      subtree: true,
-      attributeFilter: ["data-leaving"],
-    });
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <div className={s.dockPlace} data-asking={isAsking || undefined}>
-      <aside className={dock.root} data-my-turn>
-        <div className={dock.card}>
-          <div ref={ref} className={s.dockBar} data-use-dock>
-            <div className={s.dockTurn}>
-              <span className={dock.who}>
-                <span className={dock.name}>Twoja tura</span>
-                <span className={dock.hint}>Runda 3</span>
-              </span>
-              <Button onClick={onEnd}>Zakończ turę</Button>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </div>
-  );
-}
-
 function Page({ place }: { place: Place }) {
   const table = useDemoTable();
   const [view, setView] = useState("battle");
@@ -160,18 +115,28 @@ function Page({ place }: { place: Place }) {
       mode={mode}
       packed={mode === "manage"}
       values={VALUES}
-      renderUse={({ ability, derived }) => (
-        <UseButton
-          name={ability.name}
-          acts={ACTS.filter(({ abilityId }) => abilityId === ability.abilityId)}
-          table={table}
-          chance={
-            chanceOf(ability.abilityId ?? "", derived?.chanceBonuses ?? []) ??
-            63
-          }
-          place={place}
-        />
-      )}
+      renderUse={({ ability }) => {
+        const acts = ACTS.filter(
+          ({ abilityId }) => abilityId === ability.abilityId,
+        );
+        const button = (act: Act) => (
+          <UseButton
+            name={act.at ?? ability.name}
+            act={act}
+            table={table}
+            place={place}
+          />
+        );
+        const [only] = acts;
+        return acts.length === 1 && only
+          ? { use: button(only) }
+          : {
+              useActions: acts.map((act) => ({
+                at: act.at ?? "",
+                button: button(act),
+              })),
+            };
+      }}
     />
   );
   return (
@@ -213,7 +178,6 @@ function Page({ place }: { place: Place }) {
           {list("manage")}
         </section>
       </div>
-      {place === "dock" ? <Dock onEnd={table.nextTurn} /> : null}
     </div>
   );
 }
@@ -230,16 +194,10 @@ export const A_Rozdzielenie: StoryObj = {
   render: () => <Page place="split" />,
 };
 
-/** A bubble grows out of the button over the text: more room, the chance drawn as a track. */
+/** A bubble grows out of the button over the text: more room for fingers. */
 export const B_Dymek: StoryObj = {
   name: "B · Dymek z guzika",
   render: () => <Page place="bubble" />,
-};
-
-/** The turn dock, already on screen in a fight, turns over and asks. It takes no more of the screen. */
-export const C_PasekTury: StoryObj = {
-  name: "C · Pasek tury pyta",
-  render: () => <Page place="dock" />,
 };
 
 const HIT = ACTS[0]!;
@@ -269,8 +227,7 @@ export const Stany: StoryObj = {
             {label}
             <UseButton
               name={label}
-              acts={[act]}
-              chance={63}
+              act={act}
               place="split"
               table={{
                 ...table,
