@@ -135,7 +135,7 @@ export function DerivedStats({ character }: { character: Character }) {
         },
         {
           label: "Szybkość",
-          modified: derived.speed.total !== 0,
+          modified: changed((sheet) => sheet.speed.total),
           value: characterSpeed(character),
           breakdown: explained.speed,
           hint: GAME_TOOLTIPS.szybkosc,
